@@ -7,7 +7,7 @@
 - **Prioridad:** media
 - **Significativo para la arquitectura:** no; reutiliza ffprobe, ya incluido
 - **Estado:** aceptado (Responsable, 2026-11-26). Implementación: ausente. Condiciones técnicas: D-9 y D-15.
-- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `scripts/check_requirements_model.py`.
+- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `tools/requirements/check_requirements_model.py`.
 - **Origen:**
   - **FFmpeg:** ffprobe (streams, duración, contenedor).
   - **Producto:** la propiedad por reclamaciones; la evidencia de T42 (cola 5.7-r2) y R-25.

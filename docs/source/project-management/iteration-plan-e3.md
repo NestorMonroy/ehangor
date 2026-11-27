@@ -6,7 +6,7 @@
   - [diseño, Parte 3](../architecture/03-target-architecture-and-evolution.md): arquitectura objetivo, contratos públicos, arquitectura de ejecución (§16), realización de los 26 casos de uso;
   - [ADR-0032](../architecture/decisions/adr-0032-reusable-engine-and-platform-capabilities.md), [ADR-0033](../architecture/decisions/adr-0033-output-identity-and-storage-references.md), [ADR-0034](../architecture/decisions/adr-0034-single-coordinator-and-isolated-execution.md);
   - [análisis de requisitos](../requirements/requirements-analysis.md) y [lista de riesgos](risk-list.md).
-- **Verificación del plan:** `scripts/check_requirements_model.py` comprueba:
+- **Verificación del plan:** `tools/requirements/check_requirements_model.py` comprueba:
   - que cada flujo no implementado de los 38 casos de uso aceptados y de los candidatos tiene una sola fila de planificación: «Planificado» con una unidad de E3, «Futuro» o «Candidato» con un horizonte de la hoja de ruta, «Bloqueado» con una decisión pendiente o «No aplicable» con su motivo (§6 y §12);
   - que las unidades existen y su grafo no tiene ciclos (§3);
   - que cada business rule aprobada y cada requisito suplementario pendiente aparecen en el plan.
@@ -26,7 +26,7 @@ Se conservan las garantías vigentes y las instalaciones existentes.
 **Frontera.** E3 termina cuando:
 1. Todas las unidades cumplen su condición de terminación.
 2. Los flujos pendientes tienen sus criterios de aceptación cubiertos por pruebas, o una condición pendiente explícita (UC-02 A14 y UC-03 A19 por R-29; UC-19 A10; UC-27 A2). Son 181 flujos alternativos y de excepción y 16 flujos básicos sin implementar.
-3. Pasan las comprobaciones de `scripts/run_checks.py` (seis en el predecesor; siete en ehangor, con `docs`) y las reglas AR-03 y AR-05 están activas.
+3. Pasan las comprobaciones de `tools/verification/run_checks.py` (seis en el predecesor; siete en ehangor, con `docs`) y las reglas AR-03 y AR-05 están activas.
 4. El producto queda listo para la campaña integral de Windows, que es posterior a E3.
 
 **Fuera de E3:**
@@ -169,7 +169,7 @@ Cada unidad sigue el ciclo del caso de desarrollo:
 3. pruebas;
 4. implementación;
 5. verificación y corrección inmediata;
-6. las comprobaciones de `scripts/run_checks.py`;
+6. las comprobaciones de `tools/verification/run_checks.py`;
 7. evidencia;
 8. trazabilidad;
 9. publicación.
@@ -602,7 +602,7 @@ Cada unidad tiene su objetivo, alcance, requisitos, contratos, datos, pruebas, c
 | Actividades | Contrato, criterios, pruebas, implementación, revisión, comprobaciones (caso de desarrollo, ciclo de la unidad) |
 | Recursos | Agente de implementación en Linux; Evaluador en Windows solo para la evidencia de Windows al final del alcance aprobado (§9) |
 | Estado | Planificada; ejecución no autorizada |
-| Condición de terminación | La de la unidad, con las comprobaciones de `scripts/run_checks.py` satisfactorias y sus flujos de §6 implementados |
+| Condición de terminación | La de la unidad, con las comprobaciones de `tools/verification/run_checks.py` satisfactorias y sus flujos de §6 implementados |
 
 ### 12.3 Contratos necesarios antes de implementar
 

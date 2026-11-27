@@ -70,7 +70,7 @@ R ejecuta, A aprueba y rinde cuentas, C es consultado, I es informado. «Resp.»
 | Evidencia en Windows (T42 y siguientes) | A | C | R |
 | Plan de iteración, EDT y líneas base | A | R | I |
 | Lista de riesgos y registros de este documento | A | R | C |
-| Comprobaciones locales (`scripts/run_checks.py`) | I | R | — |
+| Comprobaciones locales (`tools/verification/run_checks.py`) | I | R | — |
 | Integración en `main` | A | R cuando se delega | — |
 | Autorización de E3 | A, R | — | I |
 
@@ -196,7 +196,7 @@ Las cinco áreas de enfoque (inicio, planificación, ejecución, seguimiento y c
 | La versión de Google Play de GreenTuber no está disponible para análisis | Abierta; la capacidad de descarga en esa versión es una declaración del Responsable |
 | El commit `46b897e` se publicó con dos líneas de cuerpo de 73 caracteres (defecto demostrado) | Corregida la causa con hooks y pruebas negativas (`cc6660a`); el commit se conserva sin reescribir ([caso de desarrollo](../engineering/development-case.md#procedimiento-de-commit-y-publicación-stop-on-error)) |
 | UC-29 A1 contradecía BR-32 y el diseño, §6.2, sobre el destino en la identidad | Corregida: identidad portable y local (UC-29, matriz de modificaciones) |
-| Un clon nuevo no tiene los hooks hasta instalarlos (Git no los instala al clonar) | Abierta como limitación; `scripts/git_hooks.py check` la detecta |
+| Un clon nuevo no tiene los hooks hasta instalarlos (Git no los instala al clonar) | Abierta como limitación; `tools/repository/git_hooks.py check` la detecta |
 
 ### 7.3 Cambios
 

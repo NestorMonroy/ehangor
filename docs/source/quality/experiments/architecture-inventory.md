@@ -1,7 +1,7 @@
 # Experimento: inventario estructural y grafo de componentes
 
 - **Fecha:** 2026-11-26
-- **Script:** `scripts/experiments/architecture_inventory.py` (no es código de producción)
+- **Script:** `tools/experiments/architecture_inventory.py` (no es código de producción)
 - **Resultados en bruto:** [architecture-inventory-linux.json](architecture-inventory-linux.json)
 - **Ambiente:** Linux x86_64, Python 3.13.18, grimp 3.20 (la librería de import-linter 2.17); commit base `b4ac64a`
 - **Aislamiento:**
@@ -14,7 +14,7 @@
 | Pregunta | ¿Qué componentes dependen de mecanismos que varían entre interfaces o plataformas, y cómo es el grafo real entre componentes? |
 | Hipótesis | Las reglas y los casos de uso (`jobs`, `job_queue`) no importan mecanismos variables. Estos se concentran en `workers`, `job_storage`, `ffmpeg_discovery` y `command_line` |
 | Entradas | `queued_media_downloader/` y `tests/` en `b4ac64a` más los cambios de esta rama, que no tocan el código productivo |
-| Procedimiento | `uv run python scripts/experiments/architecture_inventory.py --output RUTA` |
+| Procedimiento | `uv run python tools/experiments/architecture_inventory.py --output RUTA` |
 | Resultado esperado | Ningún mecanismo variable en `jobs` ni en `job_queue`; un grafo sin ciclos |
 | Resultado observado | Coincide con el esperado (detalle abajo) |
 | Código de salida | 0 (dos ejecuciones con el mismo grafo) |

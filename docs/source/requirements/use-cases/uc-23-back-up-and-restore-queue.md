@@ -7,7 +7,7 @@
 - **Prioridad:** baja
 - **Significativo para la arquitectura:** sí: copia coherente con `run` activo y restauración con el owner token
 - **Estado:** aceptado (Responsable, 2026-11-26). Implementación: parcial (el owner token y las reclamaciones protegen una base de datos restaurada, UC-06 A8; el respaldo no existe). Condiciones técnicas: D-9 y D-21.
-- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `scripts/check_requirements_model.py`.
+- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `tools/requirements/check_requirements_model.py`.
 - **Origen:**
   - **Revisión de las restricciones de UC-06 A8:** restaurar a mano es una limitación, no una necesidad satisfecha.
   - **SQLite:** su API de copia de seguridad hace una copia coherente con la base de datos abierta.

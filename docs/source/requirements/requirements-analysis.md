@@ -1436,7 +1436,7 @@ La cobertura de T52 a T67 se reconcilia en el [plan de E3](../project-management
 | 10.38 Risk Analysis and Management | R-34 a R-36 con la evidencia oficial y sin estimar una probabilidad que no se puede cualificar |
 | 10.1 Acceptance and Evaluation Criteria | Criterios de aceptación de UC-29 a UC-32 y de cada SUP propuesto |
 | 5.1 Trace Requirements y 5.4 Assess Requirements Changes | Cada capacidad tiene disposición y requisito canónico (§15.6); el verificador separa aceptado y propuesto |
-| 7.2 Verify Requirements y 7.3 Validate Requirements | `scripts/check_requirements_model.py` (verificación documental); la validación con el Responsable queda en las propuestas pendientes |
+| 7.2 Verify Requirements y 7.3 Validate Requirements | `tools/requirements/check_requirements_model.py` (verificación documental); la validación con el Responsable queda en las propuestas pendientes |
 
 **Procedimiento reproducible** (los recursos de `/tmp` pueden desaparecer):
 1. Ambiente aislado de investigación, fuera del producto: `uv venv` con androguard 4.1.3 y py7zr; no se modificaron las dependencias fijadas.

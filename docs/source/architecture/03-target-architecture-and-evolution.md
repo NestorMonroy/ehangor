@@ -14,7 +14,7 @@
 | Nivel | Significado |
 |---|---|
 | **Código** | Inspección del código de este repositorio o de una dependencia instalada (yt-dlp 2026.11.23, yt-dlp-ejs 0.8.0) |
-| **Inventario** | [Experimento reproducible](../quality/experiments/architecture-inventory-linux.json) (`scripts/experiments/architecture_inventory.py`) |
+| **Inventario** | [Experimento reproducible](../quality/experiments/architecture-inventory-linux.json) (`tools/experiments/architecture_inventory.py`) |
 | **Referencia** | Lo hace un proyecto de referencia, en su código |
 | **Documental** | Documentación oficial de la plataforma o de la dependencia |
 | **Inferido** | Deducido de lo anterior, sin demostrar |

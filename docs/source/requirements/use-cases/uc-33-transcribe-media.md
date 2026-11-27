@@ -6,7 +6,7 @@
 - **Prioridad:** media.
 - **Significativo para la arquitectura:** sí: primer resultado derivado (BR-55, ADR-0035), con recursos, cancelación y recuperación distintos de los de yt-dlp.
 - **Estado:** aceptado (Responsable, instrucción 2.7.0): el objetivo y su flujo básico están en el alcance del producto. Los flujos alternativos y de excepción son propuestas (instrucciones 2.6.0 y 2.7.0) pendientes de aprobación: aceptar el objetivo no aprueba todos sus flujos, mecanismos, modelos ni runtimes. Implementación: ausente.
-- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `scripts/check_requirements_model.py`.
+- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `tools/requirements/check_requirements_model.py`.
 - **Origen:** VoiceStudio (`asr_backend.py`, `subprocess_asr_base.py`; historial de transcripciones; exportación de texto) como evidencia de flujos; orientación estratégica aprobada en la instrucción 2.6.0 y objetivo aceptado en la 2.7.0. Evidencia en el [análisis, §16.2 y §17](../requirements-analysis.md#17-consolidación-270).
 - **Independencia:** UC-24 **obtiene** subtítulos o transcripciones que ya publica el sitio; aquí se **generan** a partir del audio. UC-36 convierte una transcripción en subtítulos sincronizados. UC-34 traduce.
 

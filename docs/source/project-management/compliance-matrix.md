@@ -3,7 +3,7 @@
 - **Responsabilidad:** reconciliar, obligación por obligación, el cumplimiento de las instrucciones operativas del Responsable y derivar de ellas el estado de cada ámbito.
 - **Estado:** autoridad persistente. Creada en la instrucción 1.1.0 como matriz de la 1.0.0 por ámbitos (`succession/compliance-1-0-0.md`) y convertida en la 1.1.1 en esta autoridad única: inventario individual de obligaciones de todas las instrucciones y vista por ámbitos generada. Se mantiene con cada instrucción; no se crea una matriz por instrucción. Última comprobación: 2026-11-27.
 - **Procedencia de las obligaciones:** el texto de cada instrucción entregado por el Responsable. Cada obligación conserva la sección de la que procede; no se usa ningún registro de conversaciones y no se inventa contenido que no esté en el texto.
-- **Verificación:** `scripts/check_requirements_model.py` comprueba que cada obligación tenga un identificador único y un estado conocido, y regenera la vista por ámbitos (§3).
+- **Verificación:** `tools/governance/check_compliance.py` comprueba que cada obligación tenga un identificador único y un estado conocido, y regenera la vista por ámbitos (§3).
 
 ## 1. Unidades y criterios
 
@@ -38,7 +38,7 @@ El estado de un ámbito es el **más grave** de los estados de sus obligaciones 
 
 ## 3. Vista por ámbitos (generada)
 
-Calculada a partir del §4 con `uv run python scripts/check_requirements_model.py --write`; no se edita a mano.
+Calculada a partir del §4 con `uv run python -m tools.governance.check_compliance --write`; no se edita a mano.
 
 <!-- compliance-scopes:start -->
 | Ámbito | Obligaciones | Aplicables | `SATISFIED` | `PARTIAL` | `NONCOMPLIANT` | Otras | Estado consolidado |

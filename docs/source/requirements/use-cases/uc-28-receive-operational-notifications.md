@@ -10,7 +10,7 @@
 - **Prioridad:** baja
 - **Significativo para la arquitectura:** no; un consumidor más de los job events
 - **Estado:** aceptado (Responsable, 2026-11-26). Implementación: ausente. Condición técnica: D-14.
-- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `scripts/check_requirements_model.py`.
+- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `tools/requirements/check_requirements_model.py`.
 - **Origen:**
   - **Seal:** notificaciones por descarga y al terminar.
   - **Revisión de exclusiones:** «`run` ya resume al terminar» no avisa a quien no mira la consola ([análisis, §12](../requirements-analysis.md#12-reconciliación-de-exclusiones)).

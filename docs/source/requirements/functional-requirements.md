@@ -8,7 +8,7 @@
 
 1. **Origen:** cada paso del **flujo básico** de una especificación de caso de uso cuyo sujeto es el sistema o uno de sus workers («El sistema…», «Durante la descarga, el worker…»). Los pasos de un actor (User, Media site, uv) no derivan FR: son interacciones, no capacidades del sistema.
 2. **Identificador:** `FR-NN.S`, donde `NN` es el caso de uso y `S` el número del paso. Un FR nombra así su origen sin una tabla de correspondencias.
-3. **Texto:** el del paso, sin enlaces. El catálogo **se genera** con `uv run python scripts/check_requirements_model.py --write` y la verificación `requirements` falla si no coincide con las especificaciones: no hay copias divergentes.
+3. **Texto:** el del paso, sin enlaces. El catálogo **se genera** con `uv run python -m tools.requirements.check_requirements_model --write` y la verificación `requirements` falla si no coincide con las especificaciones: no hay copias divergentes.
 4. **Estado de implementación:** el del flujo básico del caso de uso (implementado o pendiente), según su campo «Estado».
 
 ## 2. Alcance de esta derivación y trabajo pendiente
@@ -169,7 +169,7 @@ Instrucción ehangor 1.1.0, §42 a §44, 2026-11-27. Esta sección no cambia nin
 
 | Elemento | Situación |
 |---|---|
-| Generador | `functional_requirements()` de `scripts/check_requirements_model.py` |
+| Generador | `functional_requirements()` de `tools/requirements/check_requirements_model.py` |
 | Parser | La sección «Flujo básico» de cada especificación (`section()`), pasos con la forma `N. texto` (expresión `STEP`) |
 | Regla de derivación | Un paso deriva un FR si su sujeto es «El sistema» o «el worker» (expresión `SYSTEM_STEP`, que también acepta el sujeto tras una coma o un punto y coma) |
 | Población | 41 especificaciones, 213 pasos de flujo básico |

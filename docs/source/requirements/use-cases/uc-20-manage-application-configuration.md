@@ -8,7 +8,7 @@
 - **Prioridad:** media
 - **Significativo para la arquitectura:** no; reutiliza `configuration` y la precedencia existente (SUP-F03)
 - **Estado:** aceptado (Responsable, 2026-11-26). Implementación: parcial (la carga con precedencia y la validación existen; la consulta, la modificación y el traslado no).
-- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `scripts/check_requirements_model.py`.
+- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `tools/requirements/check_requirements_model.py`.
 - **Ampliaciones aceptadas (instrucción 2.6.0):** A8, A9 y A10, propuestas en la 2.5.0; [análisis de requisitos, §15](../requirements-analysis.md#15-descubrimiento-funcional-250).
 - **Origen:**
   - **Seal y YTDownload-2026:** pantallas de ajustes.

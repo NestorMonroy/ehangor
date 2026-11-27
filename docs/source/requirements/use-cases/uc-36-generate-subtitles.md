@@ -6,7 +6,7 @@
 - **Prioridad:** media.
 - **Significativo para la arquitectura:** no por sí solo: da formato y sincronización a un resultado derivado; reutiliza la identidad y el registro de outputs.
 - **Estado:** aceptado (Responsable, instrucción 2.7.0): el objetivo y su flujo básico están en el alcance del producto. Los flujos alternativos y de excepción son propuestas (instrucciones 2.6.0 y 2.7.0) pendientes de aprobación: aceptar el objetivo no aprueba todos sus flujos, mecanismos, modelos ni runtimes. Implementación: ausente.
-- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `scripts/check_requirements_model.py`.
+- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `tools/requirements/check_requirements_model.py`.
 - **Origen:** VoiceStudio (`subtitle_segmenter.py`, `fitted_subtitles.py`, validación de SRT sin crear job). Objetivo aceptado en la instrucción 2.7.0.
 - **Independencia:** UC-24 **obtiene** subtítulos existentes; UC-33 genera el texto; UC-34 traduce (también subtítulos); aquí se generan subtítulos sincronizados, se ajustan y se exportan.
 

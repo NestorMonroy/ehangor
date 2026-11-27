@@ -7,7 +7,7 @@
 - **Prioridad:** baja
 - **Significativo para la arquitectura:** no (reutiliza `diagnose` y el log)
 - **Estado:** aceptado (Responsable, 2026-11-26). Implementación: ausente (`diagnose` de UC-01 sí existe).
-- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `scripts/check_requirements_model.py`.
+- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `tools/requirements/check_requirements_model.py`.
 - **Origen:**
   - **VoiceStudio:** "Save diagnostic bundle" (`backend/core/diagnostic_bundle.py`: autodiagnóstico, diario de errores clasificados, final del log, todo limpiado de datos sensibles).
   - **Seal:** "copy error report" y la pantalla de fallos.

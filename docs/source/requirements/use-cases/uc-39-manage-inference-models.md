@@ -6,7 +6,7 @@
 - **Prioridad:** media.
 - **Significativo para la arquitectura:** sí: descarga, integridad y recuperación de archivos grandes con los mecanismos existentes (diseño, §18.5 y §18.6).
 - **Estado:** aceptado (Responsable, instrucción 2.7.0): el objetivo y su flujo básico están en el alcance del producto. Los flujos alternativos y de excepción son propuestas (instrucciones 2.6.0 y 2.7.0) pendientes de aprobación: aceptar el objetivo no aprueba todos sus flujos, mecanismos, modelos ni runtimes. Implementación: ausente.
-- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `scripts/check_requirements_model.py`.
+- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `tools/requirements/check_requirements_model.py`.
 - **Origen:** VoiceStudio (descarga segmentada con verificación; `model_licenses.py`), Edge0 (licencia del modelo distinta de la del motor; presupuesto de memoria al cargar), Janas (descarga tras preguntar; configuración medida por máquina y modelo). Objetivo aceptado en la instrucción 2.7.0.
 - **Independencia:** UC-27 administra las dependencias del producto (yt-dlp, FFmpeg, Deno); UC-32 actualiza la aplicación; un modelo es un recurso de una operación, con su propia licencia y compatibilidad.
 

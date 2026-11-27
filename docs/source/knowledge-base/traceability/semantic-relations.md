@@ -32,7 +32,7 @@
 
 | Comprobación | Relación que protege | Mecanismo |
 |---|---|---|
-| Identificadores citados que existen en su artefacto canónico | Todas (extremo inexistente) | `scripts/check_requirements_model.py` |
+| Identificadores citados que existen en su artefacto canónico | Todas (extremo inexistente) | `tools/requirements/check_requirements_model.py` |
 | Cobertura de la realización y de la aplicabilidad por plataforma | `REALIZES` | Idem (tablas `uc-realization` y `platform-applicability`) |
 | Cada flujo pendiente con una sola unidad, grafo sin ciclos | `DEPENDS_ON` (unidades) | Idem (tablas `e3-coverage` y `e3-dependencies`) |
 | FR generados que coinciden con los pasos de los UC | `DERIVES_FROM` | Idem (catálogo de FR entre marcas) |

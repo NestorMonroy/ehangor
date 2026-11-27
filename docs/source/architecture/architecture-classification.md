@@ -26,7 +26,7 @@
 | Pool fijo de workers en procesos | Proceso | `QUALIFIED` en Linux; validación en Windows pendiente | ADR-0008 (revisada por ADR-0034) | `tests/workers`; experimentos de alternativas de ejecución |
 | Terminación del árbol de procesos (Job Objects en Windows, grupos en POSIX) | Proceso, física | `QUALIFIED` en Linux; Windows parcial (T33) | ADR-0013, ADR-0029 | `tests/workers`; experimento T33 |
 | Reclamaciones de nombres finales | Lógica | `IMPLEMENTED`; Windows pendiente | ADR-0030 | `tests/command_line/test_output_ownership.py` |
-| Localización y verificación de ffmpeg | Física | `IMPLEMENTED` | ADR-0006, ADR-0038 | `tests/ffmpeg_discovery`, `tests/test_acquire_ffmpeg.py` |
+| Localización y verificación de ffmpeg | Física | `IMPLEMENTED` | ADR-0006, ADR-0038 | `tests/ffmpeg_discovery`, `tests/scripts/test_acquire_ffmpeg.py` |
 | Obtención reproducible de la build de ffmpeg | Física | `QUALIFIED` (descarga verificada el 2026-11-27) | ADR-0038 | Prueba `network`; manifiesto |
 | Motor reutilizable con contratos independientes de la interfaz | Lógica | `ACCEPTED_DIRECTION` (regla de `argparse` vigente; resto pendiente) | ADR-0032 | Contrato «Only command_line imports argparse» |
 | Identidad de los outputs separada de su ubicación | Lógica | `PROPOSED` (cualificada) | ADR-0033 | Diseño, Parte 3 |

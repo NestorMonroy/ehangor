@@ -10,7 +10,7 @@
 - **Prioridad:** media
 - **Significativo para la arquitectura:** sí: control de admisión por unidad e identificación de la condición en toda la cadena de causas
 - **Estado:** aceptado (Responsable, 2026-11-26). Implementación: ausente; hoy cada condición termina el job `FAILED` (catálogo de condiciones, §3.2). Condiciones técnicas: D-5 y D-12.
-- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `scripts/check_requirements_model.py`.
+- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `tools/requirements/check_requirements_model.py`.
 - **Origen:**
   - la evidencia de la cadena de causas de yt-dlp 2026.11.23 (catálogo, §3.2);
   - VoiceStudio y VoiceBlueprintPro: disco lleno por `errno` y `winerror` en toda la cadena, comprobación previa del destino, espacio de una carpeta que aún no existe, volumen no confiable;
