@@ -11,7 +11,9 @@ Comprobaciones (todas con stop-on-error en el código de salida):
    existe en su artefacto canónico (una especificación o el modelo para los
    casos de uso retirados, el catálogo de reglas, la especificación
    complementaria, el análisis (encabezado «### D-N.» o fila «| D-N» de su tabla de
-   resolución) y la lista de riesgos). Las decisiones son D-N
+   resolución) y la lista de riesgos), y ninguno se define dos veces (casos de
+   uso, BR fuera de «Reglas retiradas», SUP y encabezados de decisión). Las
+   decisiones son D-N
    sin cero inicial: D-0N identifica los hallazgos de la auditoría previa a la
    aceptación, que no son decisiones.
 3. Matriz de completitud: la tabla entre los marcadores
@@ -292,6 +294,54 @@ def defined_identifiers(root: Path) -> dict[str, set[str]]:
             for requirement in functional_requirements(root)[0]
         },
     }
+
+
+RETIRED_RULES = "4. Reglas retiradas"
+
+
+def without_section(text: str, title: str) -> str:
+    """El texto sin la sección `## title` (hasta el siguiente encabezado ##)."""
+    kept: list[str] = []
+    skipping = False
+    for line in text.splitlines():
+        if line.startswith("## "):
+            skipping = line[3:].strip() == title
+        if not skipping:
+            kept.append(line)
+    return "\n".join(kept)
+
+
+def duplicate_definition_problems(root: Path) -> list[str]:
+    """Identificadores definidos más de una vez en su artefacto canónico.
+
+    Cuenta las especificaciones de casos de uso por número, las filas de BR
+    fuera de «Reglas retiradas» (que conserva versiones anteriores con el mismo
+    identificador), las filas de SUP y los encabezados «### D-n» del análisis.
+    La lista de riesgos y el modelo de casos de uso repiten identificadores en
+    varias tablas a propósito y no se miden aquí.
+    """
+    rules = without_section((root / BUSINESS_RULES).read_text("utf-8"), RETIRED_RULES)
+    definitions = {
+        USE_CASE_DIRECTORY: [
+            f"UC-{path.name[3:5]}"
+            for path in (root / USE_CASE_DIRECTORY).glob("uc-*.md")
+        ],
+        BUSINESS_RULES: re.findall(r"^\| (BR-\d{2})\b", rules, re.MULTILINE),
+        SUPPLEMENTARY: re.findall(
+            r"^\| (SUP-[A-Z]+\d{2}) \|",
+            (root / SUPPLEMENTARY).read_text("utf-8"),
+            re.MULTILINE,
+        ),
+        ANALYSIS: re.findall(
+            r"^### (D-\d{1,2})\b", (root / ANALYSIS).read_text("utf-8"), re.MULTILINE
+        ),
+    }
+    return [
+        f"{source.as_posix()}: {identifier} defined {count} times"
+        for source, identifiers in definitions.items()
+        for identifier, count in sorted(Counter(identifiers).items())
+        if count > 1
+    ]
 
 
 def identifier_problems(root: Path) -> list[str]:
@@ -1063,6 +1113,7 @@ def main() -> int:
         *(problem for row in use_case_rows(root) for problem in row.problems),
         *own_links,
         *identifier_problems(root),
+        *duplicate_definition_problems(root),
         *matrix_problems(root, write=arguments.write),
         *functional_problems(root, write=arguments.write),
         *traceability_problems(root, write=arguments.write),

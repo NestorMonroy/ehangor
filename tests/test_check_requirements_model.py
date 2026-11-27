@@ -661,6 +661,50 @@ def test_a_missing_decision_register_fails(repository: Path) -> None:
     assert "governance.md: missing" in check(repository).stdout
 
 
+def test_a_business_rule_defined_twice_fails(repository: Path) -> None:
+    rules = repository / "docs/source/requirements/business-rules.md"
+    rules.write_text(rules.read_text("utf-8") + "| BR-01 | C | Otra regla |\n", "utf-8")
+
+    result = check(repository)
+
+    assert result.returncode == 1
+    assert "business-rules.md: BR-01 defined 2 times" in result.stdout
+
+
+def test_a_retired_version_of_a_rule_is_not_a_duplicate(repository: Path) -> None:
+    rules = repository / "docs/source/requirements/business-rules.md"
+    rules.write_text(
+        rules.read_text("utf-8")
+        + "\n## 4. Reglas retiradas\n\n| BR-01 (versión 1.0) | Antes |\n",
+        "utf-8",
+    )
+
+    result = check(repository)
+
+    assert result.returncode == 0, result.stdout
+
+
+def test_a_supplementary_requirement_defined_twice_fails(repository: Path) -> None:
+    supplementary = (
+        repository / "docs/source/requirements/supplementary-specification.md"
+    )
+    supplementary.write_text(
+        supplementary.read_text("utf-8") + "| SUP-F01 | Otra salida |\n", "utf-8"
+    )
+
+    assert "SUP-F01 defined 2 times" in check(repository).stdout
+
+
+def test_two_specifications_with_the_same_number_fail(repository: Path) -> None:
+    specifications = repository / "docs/source/requirements/use-cases"
+    write(
+        specifications / "uc-01-copy.md",
+        (specifications / "uc-01-enqueue.md").read_text("utf-8"),
+    )
+
+    assert "use-cases: UC-01 defined 2 times" in check(repository).stdout
+
+
 def test_an_empty_root_is_refused_without_a_verdict(tmp_path: Path) -> None:
     result = check(tmp_path)
 
