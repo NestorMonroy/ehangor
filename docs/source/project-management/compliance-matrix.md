@@ -601,23 +601,25 @@ Cada apartado de las instrucciones tiene al menos una fila en el §4 (con su ide
 
 Unidades que no se mezclan: **apartado** (sección numerada de una instrucción, contado en el texto de la instrucción) y **obligación individual** (fila del §4). Un apartado reiterado o sin obligación no es una obligación; una obligación reiterada cuenta una vez, en su primera procedencia. No se publica ningún porcentaje: los estados se cuentan en obligaciones.
 
-Medido el 2026-11-27 sobre el texto de las tres instrucciones (encabezados numerados) y sobre las tablas del §4 y del §4.1, con un recuento que comprueba además que cada apartado tiene fila o correspondencia, que ninguna fila cita un apartado inexistente y que ningún apartado subdividido conserva una fila sin sufijo.
+Medido el 2026-11-27 sobre el texto de las cuatro instrucciones (encabezados numerados) y sobre las tablas del §4 y del §4.1, con un recuento que comprueba además que cada apartado tiene fila o correspondencia, que ninguna fila cita un apartado inexistente y que ningún apartado subdividido conserva una fila sin sufijo.
 
 | Instrucción | Apartados | Con fila propia | Sin obligación propia | Reiterados | Reiterados en parte (con fila) | Obligaciones |
 |---|---|---|---|---|---|---|
 | 1.0.0 | 97 | 90 (9 subdivididos) | 7 (2 de contexto, 5 criterios) | 0 | 6 | 106 |
 | 1.1.0 | 81 | 71 (5 subdivididos) | 6 (2 de contexto, 4 criterios) | 4 | 4 | 83 |
 | 1.1.1 | 102 | 89 (3 subdivididos) | 7 (3 de contexto, 4 criterios) | 6 | 5 | 98 |
-| Total | 280 | 250 | 20 | 10 | 15 | 287 |
+| 1.2.0 | 138 | 108 (3 subdivididos) | 13 (5 de contexto, 8 criterios) | 17 | 3 | 119 |
+| Total | 418 | 358 | 33 | 27 | 18 | 406 |
 
-Lectura: 250 + 20 + 10 = 280 apartados; las 287 obligaciones salen de los 250 apartados con fila (17 subdivididos). El apartado con más obligaciones tiene 9 (`I110-04a` a `I110-04i`), dentro del límite de una letra. 103 obligaciones tienen más de una procedencia (reiteraciones y criterios que las repiten).
+Lectura: 358 + 33 + 27 = 418 apartados; las 406 obligaciones salen de los 358 apartados con fila (20 subdivididos). El apartado con más obligaciones tiene 10 (`I120-05a` a `I120-05j`), dentro del límite de una letra. 160 obligaciones tienen más de una procedencia (reiteraciones y criterios que las repiten). Las 17 obligaciones `PENDING` de la 1.2.0 dependen del cierre de su ejecución (integración en `develop`, verificación final, clon limpio, plan de continuidad, informe y estado objetivo) y figuran con «Pendiente: cierre de la ejecución».
 
 | Instrucción | `SATISFIED` | `PARTIAL` | `PENDING` | `DEFERRED` | `NOT_VERIFIED` | `NONCOMPLIANT` | `NOT_APPLICABLE` | Total |
 |---|---|---|---|---|---|---|---|---|
 | 1.0.0 | 85 | 14 | 1 | 1 | 4 | 1 | 0 | 106 |
 | 1.1.0 | 72 | 7 | 0 | 0 | 4 | 0 | 0 | 83 |
 | 1.1.1 | 87 | 3 | 0 | 0 | 7 | 1 | 0 | 98 |
-| Total | 244 | 24 | 1 | 1 | 15 | 2 | 0 | 287 |
+| 1.2.0 | 95 | 4 | 17 | 0 | 2 | 1 | 0 | 119 |
+| Total | 339 | 28 | 18 | 1 | 17 | 3 | 0 | 406 |
 
 `NOT_APPLICABLE` queda en 0 porque los apartados sin obligación ya no son filas. Recuento de estados por instrucción, reproducible desde la raíz del repositorio:
 
@@ -654,3 +656,4 @@ Recalculada el 2026-11-27 con las funciones de `scripts/check_requirements_model
 | Instrucción 1.1.0 | Matriz de la 1.0.0 en 32 ámbitos, con el estado al iniciar y tras la 1.1.0 (`succession/compliance-1-0-0.md`, conservada en el historial de Git) |
 | Instrucción 1.1.1 | Renombrada a `compliance-matrix.md` y trasladada a `project-management/`; obligaciones individuales de la 1.0.0, la 1.1.0 y la 1.1.1; vista por ámbitos derivada por mecanismo. Los 32 ámbitos ejecutivos se conservan como nombres de ámbito; se añaden los ámbitos de las instrucciones posteriores |
 | Instrucción 1.2.0 | Unidad corregida (§77 a §81): la obligación individual sustituye al apartado (§1). Los 280 apartados de la 1.0.0, la 1.1.0 y la 1.1.1 se reconcilian, uno por uno y en tres lotes, en 287 obligaciones, 20 apartados sin obligación propia y 10 reiterados, con la correspondencia del §4.1 y el recuento del §5.1; nada se renumera y las subdivisiones usan sufijos. Los estados se revisan abriendo la evidencia de cada fila; respecto de la 1.1.1 cambian así: (1) de `SATISFIED` a `PARTIAL`, porque la evidencia era la existencia de un documento sin el contenido exigido: I100-23, I100-28, I100-29, I100-32, I100-34, I100-36, I100-38, I100-42, I100-43, I110-14, I110-18, I110-39, I110-55, I110-70, y las partes nuevas I100-30b e I110-11b; (2) de `SATISFIED` a `PENDING`: I100-46 (no hay evaluación registrada de tablas de decisión ni de las demás representaciones); (3) de `SATISFIED` a `NOT_VERIFIED`, porque no hay registro comprobable: I100-60 (estado previo del repositorio destino), I110-03b (revisión terminológica), I111-91, I111-99, I111-100 e I111-101 (la respuesta final de la 1.1.1 no se versionó), y las conductas sin rastro en Git separadas de sus apartados (I100-05d, I100-05g, I100-06c, I110-04f, I110-04i, I110-05b, I111-05e, I111-05h, I111-06b); (4) de `SATISFIED` a `NONCOMPLIANT`: I111-89b, porque la recomendación de la 1.2.0 se emitió con una condición del §89 no cumplida; (5) de `PARTIAL` a `SATISFIED` o a otro estado por separar lo que es de otra obligación: I100-72 (Linux `SATISFIED` en I100-72a; Windows `DEFERRED` en I100-72b, porque la propia 1.0.0 aplaza la campaña), I100-96 e I110-80 (la obligación es informar estados reales y se cumplió; cada componente del estado objetivo se evalúa en su obligación), I111-12 (los campos de cada registro pertenecen a I110-11b); (6) de `NOT_APPLICABLE` a obligaciones: I100-97, I110-81 e I111-102, cuya directiva final exige una propuesta y no iniciar la fase siguiente; (7) apartados que eran filas y ya no lo son: los de contexto, los criterios que repiten obligaciones (I100-84, I100-85, I100-88 a I100-90, I110-71 a I110-74, I111-92 a I111-95; los `PARTIAL` de I100-84, I100-85, I100-89, I110-72 e I111-92 siguen visibles en las obligaciones a las que remiten) y los reiterados |
+| Instrucción 1.2.0 (obligaciones propias) | Se añaden con el mismo método los 138 apartados de la 1.2.0: 119 obligaciones (`I120-…`), 13 apartados sin obligación propia y 17 reiterados, cuyas procedencias se añaden a las filas canónicas (por ejemplo, la identidad del §4 a I100-03a). Estados con la evidencia del repositorio integrado (`2a8922c`): `I120-05a` es `NONCOMPLIANT` porque el Responsable ordenó usar subagentes (desviación autorizada); `I120-14` es `PARTIAL` por el borrado remoto rechazado (H-37); `I120-08`, `I120-68` e `I120-90` son `PARTIAL`; las 17 `PENDING` dependen del cierre de la ejecución y las actualiza quien la cierre |
