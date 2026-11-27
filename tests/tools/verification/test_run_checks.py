@@ -139,3 +139,55 @@ def test_the_requirements_gate_runs_the_requirements_and_compliance_verifiers() 
     ]
     names = [command[-1] for commands in gates.values() for command in commands]
     assert names.count("tools.governance.check_compliance") == 1
+
+
+def test_the_record_names_the_branch_mechanism_and_command(tmp_path: Path) -> None:
+    subprocess.run(["git", "init", "-q", "-b", "topic", str(tmp_path)], check=True)
+
+    code, record = run_driver(tmp_path, [("only", "pass")])
+
+    assert code == 0
+    assert record["record_format"] == 2
+    assert record["branch"] == "topic"
+    assert record["mechanism"] == "tools/verification/run_checks.py"
+    assert record["command"][-2:] == ["--record", str(tmp_path / "record.json")]
+    assert record["tests"] is None
+
+
+def test_the_record_keeps_the_test_population_and_its_exclusions(
+    tmp_path: Path,
+) -> None:
+    driver = tmp_path / "driver.py"
+    record = tmp_path / "record.json"
+    driver.write_text(
+        "import sys\n"
+        f"sys.path.insert(0, {str(ROOT)!r})\n"
+        "from tools.verification import run_checks\n"
+        "run_checks.CHECKS = (\n"
+        "    ('tests', ([sys.executable, '-m', 'pytest', '-q', '-p',"
+        " 'no:cacheprovider'],)),\n"
+        ")\n"
+        "sys.exit(run_checks.main())\n",
+        encoding="utf-8",
+    )
+    tests = [
+        "tests/jobs/test_media_key.py",
+        "tests/command_line/test_youtube_challenge_solving.py",
+    ]
+
+    result = subprocess.run(
+        [sys.executable, str(driver), "--record", str(record), "--", *tests],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=300,
+    )
+
+    assert result.returncode == 0, result.stdout
+    population = json.loads(record.read_text("utf-8"))["tests"]
+    assert population["markexpr"] == "not windows and not network"
+    assert population["populations"]["product"]["passed"] == 4
+    assert population["populations"]["product"]["deselected"] == 1
+    assert population["totals"]["total"] == 5
+    assert population["deselected_by_condition"]["network"] == {"product": 1}

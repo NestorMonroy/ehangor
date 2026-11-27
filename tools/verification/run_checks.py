@@ -11,12 +11,15 @@ Uso, desde la raíz del repositorio (Linux o Windows):
     uv run python -m tools.verification.run_checks -- -m windows   # para pytest
     uv run python -m tools.verification.run_checks --record evidencia.json
 
-Con --record, escribe además un registro JSON de la ejecución: commit
-examinado, si el árbol de trabajo estaba limpio, fecha UTC, plataforma, versión
-de Python y de las herramientas, SHA-256 de uv.lock, y por cada verificación
-ejecutada las órdenes de sus verificadores con su código de salida y su
-duración, con las verificaciones que no se ejecutaron. El registro se escribe
-también si una verificación falla, y no cambia el código de salida.
+Con --record, escribe además un registro JSON de la ejecución: mecanismo y
+orden, commit y rama examinados, si el árbol de trabajo estaba limpio, fecha
+UTC, plataforma, versión de Python y de las herramientas, SHA-256 de uv.lock,
+la población de pytest (expresión de marcadores en vigor y conteos passed,
+failed, skipped y deselected por población, de tests/populations.py), y por
+cada verificación ejecutada las órdenes de sus verificadores con su código de
+salida y su duración, con las verificaciones que no se ejecutaron. El
+registro se escribe también si una verificación falla, y no cambia el código
+de salida.
 """
 
 import hashlib
@@ -24,13 +27,18 @@ import json
 import platform
 import subprocess
 import sys
+import tempfile
 import time
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 from tools.documentation.layout import DOCUMENTATION_ROOT
 
+TESTS_GATE = "tests"
+MECHANISM = "tools/verification/run_checks.py"
+RECORD_FORMAT = 2
 DOCS_COMMAND = [
     "sphinx-build",
     "-E",
@@ -63,7 +71,7 @@ CHECKS: tuple[tuple[str, tuple[list[str], ...]], ...] = (
     # Construcción completa (-E: sin el entorno guardado, para que un aviso de
     # un documento sin cambios no desaparezca) y todo aviso es un error (-W).
     ("docs", (DOCS_COMMAND,)),
-    ("tests", (["pytest"],)),
+    (TESTS_GATE, (["pytest"],)),
 )
 
 
@@ -112,12 +120,31 @@ class GateResult:
         return sum(seconds for _, _, seconds in self.runs)
 
 
-def write_record(path: str, results: list[GateResult], exit_code: int) -> None:
+def population_summary(path: Path) -> dict[str, Any] | None:
+    """Conteos por población que escribió pytest, o None si no los escribió."""
+    try:
+        summary: dict[str, Any] = json.loads(path.read_text("utf-8"))
+    except (OSError, ValueError):
+        return None
+    return summary
+
+
+def write_record(
+    path: str,
+    results: list[GateResult],
+    exit_code: int,
+    tests: dict[str, Any] | None = None,
+) -> None:
     """Escribe el registro JSON de una ejecución de las verificaciones."""
     status = git_output("status", "--porcelain")
     lock = Path("uv.lock")
     record = {
+        "record_format": RECORD_FORMAT,
+        "mechanism": MECHANISM,
+        "command": sys.argv,
         "commit": git_output("rev-parse", "HEAD"),
+        # None con HEAD separado (detached): no hay rama que registrar.
+        "branch": git_output("symbolic-ref", "--short", "HEAD"),
         "worktree_clean": None if status is None else status == "",
         "date_utc": datetime.now(UTC).isoformat(timespec="seconds"),
         "platform": platform.platform(),
@@ -143,6 +170,9 @@ def write_record(path: str, results: list[GateResult], exit_code: int) -> None:
             for result in results
         ],
         "not_run": [name for name, _ in CHECKS[len(results) :]],
+        # Población, exclusiones (expresión de marcadores) y resultados de
+        # pytest por población; None si la verificación de pruebas no se ejecutó.
+        "tests": tests,
         "exit_code": exit_code,
     }
     Path(path).write_text(
@@ -169,12 +199,18 @@ def main() -> int:
     record = own[own.index("--record") + 1] if "--record" in own[:-1] else None
     pytest_arguments = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
     results: list[GateResult] = []
-    for name, commands in CHECKS:
-        if name == "tests":
-            commands = tuple([*command, *pytest_arguments] for command in commands)
-        results.append(run_gate(name, commands))
-        if results[-1].exit_code != 0:
-            break
+    with tempfile.TemporaryDirectory() as temporary:
+        summary_path = Path(temporary) / "populations.json"
+        recorded = ["--population-summary", str(summary_path)] if record else []
+        for name, commands in CHECKS:
+            if name == TESTS_GATE:
+                commands = tuple(
+                    [*command, *recorded, *pytest_arguments] for command in commands
+                )
+            results.append(run_gate(name, commands))
+            if results[-1].exit_code != 0:
+                break
+        tests = population_summary(summary_path) if record else None
     print("\n=== summary")
     for result in results:
         code = result.exit_code
@@ -185,7 +221,7 @@ def main() -> int:
         print(f"not run (stop-on-error): {', '.join(skipped)}")
     exit_code = next((r.exit_code for r in results if r.exit_code != 0), 0)
     if record:
-        write_record(record, results, exit_code)
+        write_record(record, results, exit_code, tests)
     return exit_code
 
 
