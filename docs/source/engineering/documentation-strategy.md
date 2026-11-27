@@ -82,7 +82,7 @@ Población: archivos versionados bajo `docs/source/` el 2026-11-27 (`git ls-file
 | Metadatos | Encabezado de viñetas | Campos o `.. meta::` con significado fijo |
 | Plantillas | — | Directivas propias si se necesitan, con verificador |
 | Diagramas | Mermaid por gancho | Mermaid y PlantUML como directivas |
-| Verificación | Verificador propio sobre texto | El mismo verificador con lector RST; posibles gates de Thyrox (`check_rst_toctree.py`) |
+| Verificación | Verificador propio sobre texto | El mismo verificador con lector RST; el detector propio `tools/documentation/check_toctree.py` (1.2.0) |
 | Construcción reproducible | Versiones fijadas | Igual |
 | Mantenibilidad | Buena para prosa | Mejor para tablas largas y referencias |
 | Consumo automatizado | Expresiones regulares | Árbol de docutils, sin expresiones regulares frágiles |
@@ -94,7 +94,7 @@ Población: archivos versionados bajo `docs/source/` el 2026-11-27 (`git ls-file
 **Antes de convertir cualquier documento:**
 
 1. El verificador tiene un lector RST con pruebas que demuestran poblaciones idénticas a las del lector Markdown sobre contenido equivalente.
-2. Existe un detector de entradas de `toctree` rotas y de documentos huérfanos que funcione con las dos sintaxis (la construcción con `-W` lo da hoy; `check_rst_toctree.py` de Thyrox es el candidato si se decide consumirlo).
+2. Existe un detector de entradas de `toctree` rotas y de documentos huérfanos que funcione con las dos sintaxis (desde la 1.2.0 lo cubre `tools/documentation/check_toctree.py`: MyST y RST, raíz por argumento).
 3. Hay una tabla de correspondencia de anclas antiguas a etiquetas nuevas, para que ningún enlace quede roto.
 
 **Antes de retirar un documento Markdown convertido:**
@@ -123,7 +123,7 @@ Y además: las siete verificaciones pasan y el clon limpio también.
 | PlantUML | No | `sphinxcontrib.plantuml` más la extensión propia `plantuml_cached.py`, que sirve SVG prerenderizados sin Java; 897 directivas; una hoja de estilos `plantuml-styles.puml` versionada (no hay JAR en el repositorio) | — |
 | Mermaid | 22 diagramas | No observado | — |
 | Etiquetas y referencias | Anclas de GitHub | `autosectionlabel` y etiquetas | Gates de `:ref:` y `:doc:` |
-| Referencias rotas y huérfanos | Construcción con `-W` | Gates de Thyrox | `check_rst_referencias.py`, `check_rst_toctree.py` |
+| Referencias rotas y huérfanos | Construcción con `-W` y, desde la 1.2.0, `tools/documentation/check_toctree.py` | Gates de Thyrox | `check_rst_referencias.py`, `check_rst_toctree.py` |
 
 **Criterio por responsabilidad del modelo:**
 
@@ -258,7 +258,7 @@ Navegación candidata por necesidad del lector, no por carpeta: cinco `toctree` 
 | Ingeniería y calidad | Ingeniería, arquitectura, calidad |
 | Referencias | Glosario, material de terceros, inventario de referencias |
 
-**Criterios de documento no navegable:** (1) fuera de todo `toctree` (la construcción con `-W` ya falla); (2) solo alcanzable con `:hidden:` o `:glob:` sin estar enlazado desde ningún documento; (3) material de terceros sin entrada en el índice de referencias. El (1) ya es ejecutable; el (2) y el (3) se comprobarían con el detector de `toctree` del §5.
+**Criterios de documento no navegable:** (1) fuera de todo `toctree` (la construcción con `-W` ya falla); (2) solo alcanzable con `:hidden:` o `:glob:` sin estar enlazado desde ningún documento; (3) material de terceros sin entrada en el índice de referencias. El (1) ya es ejecutable con la construcción y con `tools/documentation/check_toctree.py`, que también detecta los huérfanos; el (2) y el (3) siguen sin control.
 
 ## 14. Dependencias de rutas (1.1.1, §60)
 

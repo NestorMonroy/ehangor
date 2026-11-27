@@ -107,7 +107,7 @@ Las relaciones entre productos están en [relaciones semánticas](../traceabilit
 | PMBOK 8 ([§13](framework-integration.md#13-pmbok-8-configuración-cambios-conocimiento-y-cierre-111-27)) | Producto de trabajo y entregable como conceptos distintos | Línea base = versión **aprobada**; elemento de configuración | Reglas de nombres: PMBOK no las da |
 | GRAPPLE y UML ([§14](framework-integration.md#14-uml-en-24-horas-parte-ii-y-grapple-111-28)) | Cada acción produce un producto de trabajo con un responsable | Multiplicidades en el modelo de dominio donde el dominio las fija | Mezclar dispositivo y pasos en los casos de uso (contraejemplo del libro) |
 | RUP | Caso de desarrollo e iteraciones (conocimiento documentado) | — | Nada nuevo: fuente no disponible |
-| Thyrox ([análisis, §9](../research/thyrox-analysis.md#9-mecanismos-priorizados-111-33)) | La evidencia citada debe existir y estar versionada | «Candidato, no veredicto» para estados declarados que pueden haber caducado | Sus mecanismos como dependencia (decisión pendiente) |
+| Thyrox ([análisis, §9](../research/thyrox-analysis.md#9-mecanismos-priorizados-111-33)) | La evidencia citada debe existir y estar versionada | «Candidato, no veredicto» para estados declarados que pueden haber caducado | Sus mecanismos como dependencia: descartado por la 1.2.0, §18 (Thyrox es referencia, no proveedor; la 1.1.1 lo dejó como decisión pendiente) |
 | Sphinx ([análisis](../research/sphinx-analysis.md)) | Autoridad única incluida, no copiada (`CHANGES.rst`, `AUTHORS.rst`) | Registro vivo sin versión frente a registros cerrados con versión | Su tema y su lista de excepciones |
 
 ## 7. Campos del contrato semántico (1.1.1, §65)

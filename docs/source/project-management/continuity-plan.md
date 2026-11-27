@@ -78,7 +78,7 @@ La instrucción 1.1.0 propone una secuencia candidata de versiones. Se reconcili
 | Versión candidata | Propósito | Entrada (dependencias reales) | Contenido fundamentado por esta instrucción |
 |---|---|---|---|
 | 1.1.0 | Reconciliación y cualificación de fundamentos | Instrucción 1.0.0 cerrada | Esta instrucción ([informe](succession/report-1-1-0.md)) |
-| 1.2.0 | Infraestructura normativa, documental y de verificación | Decisión sobre Thyrox como dependencia de verificación (§8, decisión 1) | Área normativa si se justifica; verificación de identidad de commit; evidencia versionada; lectura completa del principio rector y de los procedimientos de la referencia |
+| 1.2.0 | Infraestructura normativa, documental y de verificación | Ninguna sobre Thyrox: la 1.2.0, §18, la resolvió (no es dependencia; la 1.1.1 la planteó) | Área normativa si se justifica; verificación de identidad de commit; evidencia versionada; lectura completa del principio rector y de los procedimientos de la referencia |
 | 1.3.0 | Reconciliación documental y transición a RST | 1.2.0 (verificadores) | Lector RST del verificador, detector de huérfanos, piloto en `knowledge-base/methodology/` ([estrategia documental, §5](../engineering/documentation-strategy.md#5-condiciones-para-migrar-y-para-retirar-originales)) |
 | 1.4.0 | Negocio, interesados y dominio | Aprobaciones PR-06 y PR-07 | Interesados con necesidades; objetivos y BReq aprobados; clasificación de BR |
 | 1.5.0 | Reconciliación semántica de requisitos y modelos | 1.4.0 (para la necesidad de cada FR); PR-01, PR-02 | Atomización de FR con los [criterios](../requirements/functional-requirements.md#4-cualificación-preliminar-110); modelos de estados de la cola y del resultado; SUP-C13 con fecha y condición de revisión |
@@ -112,7 +112,7 @@ Cada pendiente remite a su registro canónico; esta tabla no crea un segundo sis
 | Investigaciones | Comportamiento real en Android 17; libvlc nativa; páginas oficiales específicas | Pendientes de cada investigación | Abierto | Experimento en dispositivo, si se cualifica H3 o H8 |
 | Investigaciones | SUP-C13 sin fecha de comprobación ni condición de revisión | H-16 | Abierto | Cambio de requisito aprobado (1.5.0) |
 | Kaupamex | Principio rector y procedimientos sin leer completos | [Matriz de aplicabilidad](../knowledge-base/research/applicability-matrix.md), filas 13 y 15 | `NOT_EVALUATED` | Lectura completa (1.2.0) |
-| Thyrox | ¿Dependencia de verificación? | §8 de este plan, decisión 1 | Pendiente | Decisión del Responsable |
+| Thyrox | ¿Dependencia de verificación? | §8 de este plan, decisión 1 | Resuelta (1.2.0, §18: no) | — |
 | Fundamentos | Relación `refines` | [Relaciones, §4](../knowledge-base/traceability/semantic-relations.md#4-reconciliación-con-las-relaciones-de-la-instrucción-110) | Diferido | Atomización de FR |
 | Documentación | Transición a RST | [Estrategia documental](../engineering/documentation-strategy.md) | No iniciada | Condiciones del §5 de la estrategia |
 | Requisitos | Limitaciones de los FR preliminares | H-20, PR-05 | Abierto | Atomización (1.5.0) |
@@ -122,7 +122,7 @@ Cada pendiente remite a su registro canónico; esta tabla no crea un segundo sis
 
 **Decisiones que requieren aprobación humana:**
 
-1. Si Thyrox será una dependencia de verificación de ehangor (condiciona `commit_identity.py`, `check_identifier_language.py` y los gates RST).
+1. Si Thyrox será una dependencia de verificación de ehangor (condiciona `commit_identity.py`, `check_identifier_language.py` y los gates RST). *Resuelta por la 1.2.0, §18: Thyrox no será dependencia; los mecanismos se resuelven con soluciones propias ([Thyrox, §13](../knowledge-base/research/thyrox-analysis.md#13-evaluación-de-los-mecanismos-prioritarios-120-25-y-26)).*
 2. Si se adopta la dirección hacia RST propuesta en la [estrategia documental](../engineering/documentation-strategy.md#4-dirección-hacia-restructuredtext) y la secuencia de su §5.
 3. Si se crea un área normativa separada del gobierno (1.2.0).
 4. Si se adopta PlantUML para los modelos UML formales, y cómo se renderiza.
@@ -153,7 +153,7 @@ Cada pendiente remite a su registro canónico; esta tabla no crea un segundo sis
 | Matrices reconciliadas | Cumplida | Matriz de aplicabilidad (60 elementos, §5 de investigación y cobertura) y matriz de cumplimiento con 1.0.0, 1.1.0 y 1.1.1 |
 | Brechas pendientes clasificadas | Cumplida | H-23 a H-31 y §8 de este plan |
 
-**Recomendación:** la 1.2.0 puede recomendarse **si** el Responsable resuelve antes dos decisiones: (1) si Thyrox será dependencia de verificación, y (2) si aprueba la gestión de configuración propuesta. Las condiciones parciales (contratos de los mecanismos no priorizados y contradicciones C1, C3 y C4 del modelo) no bloquean la infraestructura normativa; se tratan dentro de la 1.2.0 y la 1.5.0. **No se inicia la 1.2.0**: la recomendación no se basa en los commits publicados sino en esta tabla.
+**Recomendación:** la 1.2.0 puede recomendarse **si** el Responsable resuelve antes dos decisiones: (1) si Thyrox será dependencia de verificación (resuelta después por la propia instrucción 1.2.0, §18: no lo será), y (2) si aprueba la gestión de configuración propuesta. Las condiciones parciales (contratos de los mecanismos no priorizados y contradicciones C1, C3 y C4 del modelo) no bloquean la infraestructura normativa; se tratan dentro de la 1.2.0 y la 1.5.0. **No se inicia la 1.2.0**: la recomendación no se basa en los commits publicados sino en esta tabla.
 
 **Decisiones nuevas que requieren aprobación humana:**
 

@@ -2,7 +2,7 @@
 
 - **Estado:** Aceptada
 - **Fecha:** 2026-11-23
-- **Nota:** ehangor no usa Git LFS: ningún recurso lo necesita desde [ADR-0038](adr-0038-ffmpeg-outside-the-repository.md). Alojamiento y ramas siguen vigentes.
+- **Nota:** ehangor no usa Git LFS: ningún recurso lo necesita desde [ADR-0038](adr-0038-ffmpeg-outside-the-repository.md). El alojamiento sigue vigente; la estrategia de ramas queda sustituida desde la instrucción 1.2.0 por el [estándar de ramas, commits y hooks](../../standards/git-branches-commits-and-hooks.md).
 
 ## Contexto
 
