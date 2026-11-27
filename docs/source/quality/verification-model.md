@@ -153,6 +153,8 @@ Instrucción ehangor 1.1.1, §76. **No se versionan todas las salidas**, y **no 
 
 El registro de cierre se versiona en `quality/experiments/` con la instrucción en su nombre: es evidencia histórica de una ejecución, no una autoridad. La comprobación desde un **clon limpio**, después de publicar, se registra igual.
 
+**Registros de la 1.1.1:** [`closure-1-1-1-checks.json`](experiments/closure-1-1-1-checks.json), sobre `b8ee8f7` con el árbol limpio: siete verificaciones con código 0; `pytest` informó 691 pruebas satisfactorias y 15 deseleccionadas (10 `windows`, 5 `network`) en la misma ejecución. El registro del clon limpio se añade al publicar.
+
 **Mecanismos existentes que lo permiten:** en ehangor, las secciones generadas, los instrumentos de `scripts/experiments/` y el registro de `run_checks.py`; en Thyrox, `check_evidence_tracked.py` (evidencia citada que existe y está versionada), clasificado `DEFER` ([análisis de Thyrox, §5](../knowledge-base/research/thyrox-analysis.md#5-contratos-providerconsumer-y-aplicabilidad)).
 
 ## 10. Controles de la instrucción 1.1.1

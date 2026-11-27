@@ -46,7 +46,7 @@ Qué se hace con cada autoridad afectada por la 1.1.1, sin sustituciones destruc
 ## 3. Matriz
 
 <!-- document-disposition:start -->
-Archivos: **230**.
+Archivos: **231**.
 
 | Área | Total | `MOVE` | `RENAME` | `UPDATE` | `DEFER` |
 |---|---|---|---|---|---|
@@ -58,9 +58,9 @@ Archivos: **230**.
 | knowledge-base | 77 | 75 | 0 | 2 | 0 |
 | product | 3 | 2 | 0 | 1 | 0 |
 | project-management | 18 | 15 | 0 | 2 | 1 |
-| quality | 15 | 14 | 0 | 1 | 0 |
+| quality | 16 | 15 | 0 | 1 | 0 |
 | requirements | 51 | 50 | 0 | 1 | 0 |
-| **Total** | **230** | 211 | 1 | 14 | 4 |
+| **Total** | **231** | 212 | 1 | 14 | 4 |
 
 | Ruta actual | Responsabilidad | Autoridad | Formato | Estado | Dependencias | Entrantes | Salientes | Disposición | Destino candidato | Justificación | Riesgos | Pruebas necesarias |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -232,6 +232,7 @@ Archivos: **230**.
 | `quality/experiments/android-17-absence-searches.txt` | Resultados en bruto de un experimento | Evidencia | Texto | No declarado en la cabecera | — | 1 | 0 | `MOVE` | `doc/quality/experiments/android-17-absence-searches.txt` | Evidencia: se mueve con su documento y no se edita | — | Enlaces desde su documento resueltos |
 | `quality/experiments/architecture-inventory-linux.json` | Resultados en bruto de un experimento | Evidencia | JSON | No declarado en la cabecera | — | 2 | 0 | `MOVE` | `doc/quality/experiments/architecture-inventory-linux.json` | Evidencia: se mueve con su documento y no se edita | — | Enlaces desde su documento resueltos |
 | `quality/experiments/architecture-inventory.md` | Experimento: inventario estructural y grafo de componentes | Evidencia | Markdown | No declarado en la cabecera | — | 0 | 2 | `MOVE` | `doc/quality/experiments/architecture-inventory.md` | Evidencia: se mueve con su documento y no se edita | — | Construcción con `-W`; enlaces del verificador |
+| `quality/experiments/closure-1-1-1-checks.json` | Resultados en bruto de un experimento | Evidencia | JSON | No declarado en la cabecera | — | 1 | 0 | `MOVE` | `doc/quality/experiments/closure-1-1-1-checks.json` | Evidencia: se mueve con su documento y no se edita | — | Enlaces desde su documento resueltos |
 | `quality/experiments/execution-alternatives-linux-run2.json` | Resultados en bruto de un experimento | Evidencia | JSON | No declarado en la cabecera | — | 1 | 0 | `MOVE` | `doc/quality/experiments/execution-alternatives-linux-run2.json` | Evidencia: se mueve con su documento y no se edita | — | Enlaces desde su documento resueltos |
 | `quality/experiments/execution-alternatives-linux.json` | Resultados en bruto de un experimento | Evidencia | JSON | No declarado en la cabecera | — | 2 | 0 | `MOVE` | `doc/quality/experiments/execution-alternatives-linux.json` | Evidencia: se mueve con su documento y no se edita | — | Enlaces desde su documento resueltos |
 | `quality/experiments/execution-alternatives.md` | Experimentos: alternativas de arquitectura de ejecución | Evidencia | Markdown | No declarado en la cabecera | — | 3 | 4 | `MOVE` | `doc/quality/experiments/execution-alternatives.md` | Evidencia: se mueve con su documento y no se edita | — | Construcción con `-W`; enlaces del verificador |
@@ -242,7 +243,7 @@ Archivos: **230**.
 | `quality/experiments/t33-windows-results-candidate-1.json` | Resultados en bruto de un experimento | Evidencia | JSON | No declarado en la cabecera | — | 2 | 0 | `MOVE` | `doc/quality/experiments/t33-windows-results-candidate-1.json` | Evidencia: se mueve con su documento y no se edita | — | Enlaces desde su documento resueltos |
 | `quality/experiments/t33-windows-results-f3e041a.json` | Resultados en bruto de un experimento | Evidencia | JSON | No declarado en la cabecera | — | 2 | 0 | `MOVE` | `doc/quality/experiments/t33-windows-results-f3e041a.json` | Evidencia: se mueve con su documento y no se edita | — | Enlaces desde su documento resueltos |
 | `quality/index.md` | Índice de quality | Índice | Markdown | No declarado en la cabecera | `README.md` | 4 | 1 | `UPDATE` | `doc/quality/index.rst` | Navegación por necesidad del lector (§13), en el paso 5 | Documentos huérfanos | Construcción con `-W`: 0 huérfanos |
-| `quality/verification-model.md` | Inventariar los verificadores de ehangor y los candidatos, fijar los criterios con que se cualifican, analizar el contrato de veredictos, separar los niveles … | Canónica | Markdown | Instrucción ehangor 1.1.0 (§51 a §57), 2026-11-27; ampliado en la 1.1.1 (§76 a §80) con … | — | 14 | 8 | `MOVE` | `doc/quality/verification-model.md` | Misma responsabilidad; cambio de raíz (paso 2 del §16); conversión a RST en el paso 3 | — | Construcción con `-W`; enlaces del verificador |
+| `quality/verification-model.md` | Inventariar los verificadores de ehangor y los candidatos, fijar los criterios con que se cualifican, analizar el contrato de veredictos, separar los niveles … | Canónica | Markdown | Instrucción ehangor 1.1.0 (§51 a §57), 2026-11-27; ampliado en la 1.1.1 (§76 a §80) con … | — | 14 | 9 | `MOVE` | `doc/quality/verification-model.md` | Misma responsabilidad; cambio de raíz (paso 2 del §16); conversión a RST en el paso 3 | — | Construcción con `-W`; enlaces del verificador |
 | `requirements/business-requirements.md` | Catálogo canónico de los requisitos de negocio (BReq): por qué existe ehangor y qué debe lograr, de forma medible, en el nivel 2 de la jerarquía. | Canónica | Markdown | Todos candidatos, identificados en la instrucción ehangor 1.0.0 (§29) a partir de la … | `scripts/check_requirements_model.py`, `tests/test_check_requirements_model.py` | 6 | 3 | `MOVE` | `doc/requirements/business-requirements.md` | Misma responsabilidad; cambio de raíz (paso 2 del §16); conversión a RST en el paso 3 | Ruta fija en el verificador | Mismas poblaciones y tablas generadas del verificador antes y después |
 | `requirements/business-rules.md` | Reglas de negocio | Canónica | Markdown | No declarado en la cabecera | `scripts/check_requirements_model.py`, `tests/test_check_requirements_model.py` | 45 | 8 | `MOVE` | `doc/requirements/business-rules.md` | Misma responsabilidad; cambio de raíz (paso 2 del §16); conversión a RST en el paso 3 | Ruta fija en el verificador | Mismas poblaciones y tablas generadas del verificador antes y después |
 | `requirements/failure-conditions.md` | Autoridad única sobre qué condiciones impiden o interrumpen una descarga, a qué alcanzan y qué garantiza el producto ante cada una. Los casos de uso enlazan … | Canónica | Markdown | No declarado en la cabecera | — | 14 | 5 | `MOVE` | `doc/requirements/failure-conditions.md` | Misma responsabilidad; cambio de raíz (paso 2 del §16); conversión a RST en el paso 3 | — | Construcción con `-W`; enlaces del verificador |
