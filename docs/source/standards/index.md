@@ -80,6 +80,27 @@ Cada condición declara cómo se comprueba (§59). **No se automatiza con expres
 | Estándar | Ámbitos (§57) | Necesidad que satisface |
 |---|---|---|
 | [Gestión de configuración documental](configuration-management.md) | Identidad documental, gestión de configuración, nomenclatura, metadatos | Que cada producto de trabajo tenga una identidad estable por su responsabilidad, un estado declarado y un nombre comprobable, sin copias por instrucción operativa |
+| [Ramas, commits y hooks](git-branches-commits-and-hooks.md) | Git, ramas, hooks | Que ramas, integraciones, promociones a `main` y cierres sigan reglas comprobables sin perder historia ni identidad, ahora que existen `develop` y ramas temporales por responsabilidad |
+| [Representación en reStructuredText](rst-representation.md) | Referencias, metadatos y modelado en el formato canónico objetivo (§93) | Una sola forma por construcción RST, para que la conversión se pueda comprobar con un lector RST del verificador |
+| [Requisitos, modelado, trazabilidad y productos de trabajo](requirements-and-modeling.md) | Modelado, requisitos, trazabilidad, cualificación de productos de trabajo | Saber qué reglas de requisitos y modelos son obligatorias y cuáles comprueba un mecanismo, sin duplicar sus autoridades |
+| [Referencias e investigación externa](references-and-external-research.md) | Referencias, investigación externa | Que toda referencia sea conocimiento y no dependencia, se cite de forma comprobable y solo entre en ehangor por decisión |
+| [Verificación, calidad y evidencia](verification-and-evidence.md) | Verificación, calidad, evidencia | Que las reglas de verificación y evidencia tengan control, para que un falso verde o una evidencia temporal no pasen inadvertidos |
+| [Separación de responsabilidades y mecanismos de ingeniería](engineering-mechanisms.md) | Separación de responsabilidades, herramientas de ingeniería | Que separar o trasladar un mecanismo dependa de su responsabilidad y su contrato, no de su ubicación ni de otro repositorio |
+
+Los dieciocho ámbitos del §57 quedan cubiertos: identidad documental, gestión de configuración, nomenclatura y metadatos por la gestión de configuración; Git, ramas y hooks por su estándar; referencias e investigación externa por el suyo; modelado, requisitos, trazabilidad y cualificación de productos de trabajo por el de requisitos; calidad, evidencia y verificación por el de verificación; separación de responsabilidades y herramientas de ingeniería por el de mecanismos. La representación RST no es un ámbito del §57: la exige el §93.
+
+**Recuento de condiciones por clase de verificación** (una condición mixta cuenta en cada clase que la verifica; detalle en el último apartado de cada estándar):
+
+| Estándar | Condiciones | Automática | Automática (candidata) | Revisión semántica | Evidencia experimental | Aprobación | Externa |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Gestión de configuración documental | 21 | 5 | 8 | 12 | 0 | 2 | 0 |
+| Ramas, commits y hooks | 17 | 7 | 5 | 6 | 1 | 1 | 2 |
+| Representación en reStructuredText | 13 | 1 | 8 | 7 | 0 | 0 | 0 |
+| Requisitos, modelado, trazabilidad y productos de trabajo | 11 | 4 | 0 | 6 | 0 | 1 | 0 |
+| Referencias e investigación externa | 10 | 2 | 1 | 6 | 2 | 1 | 1 |
+| Verificación, calidad y evidencia | 10 | 4 | 0 | 5 | 3 | 0 | 1 |
+| Separación de responsabilidades y mecanismos de ingeniería | 9 | 0 | 2 | 6 | 2 | 0 | 0 |
+| **Total** | **91** | **23** | **24** | **48** | **8** | **5** | **4** |
 
 ## 6. Plantillas
 
@@ -89,5 +110,11 @@ Las plantillas metodológicas están en [`templates/`](templates/index.md), prep
 :maxdepth: 1
 
 configuration-management
+git-branches-commits-and-hooks
+rst-representation
+requirements-and-modeling
+references-and-external-research
+verification-and-evidence
+engineering-mechanisms
 templates/index
 ```
