@@ -1,7 +1,7 @@
 # Relaciones semánticas
 
 - **Responsabilidad:** definir las relaciones entre artefactos, su dirección, su cardinalidad y cómo se declaran y verifican en ehangor.
-- **Estado:** vigente desde la instrucción ehangor 1.0.0 (§54).
+- **Estado:** vigente desde la instrucción ehangor 1.0.0 (§54); reconciliado con las relaciones de la instrucción 1.1.0 (§40) en el §4.
 - **Procedencia:** FND_04 de `kaupamex-docs` (enlaces *influye*, *genera*, *deriva*, *implementa*, *verifica*, *satisface*), ampliado con las relaciones de la instrucción.
 
 ## 1. Catálogo
@@ -39,3 +39,28 @@
 | Enlaces y anclas | Navegación entre extremos | Idem y la construcción de Sphinx con `-W` |
 
 Lo que no se comprueba automáticamente se revisa al cambiar el artefacto, y se registra como limitación en la [trazabilidad](../../requirements/traceability.md#7-limitaciones).
+
+## 4. Reconciliación con las relaciones de la instrucción 1.1.0
+
+La instrucción 1.1.0 (§40) enumera doce relaciones. Se reconcilian con el catálogo del §1 **sin crear sinónimos**: donde una relación ya existe con otro nombre, se conserva el nombre existente.
+
+| Relación de la instrucción | Equivalente en ehangor | Decisión | Fundamento |
+|---|---|---|---|
+| `influences` | `INFLUENCES` | Se conserva | Misma semántica |
+| `justifies` | `JUSTIFIES` | Se conserva | Misma semántica |
+| `constrains` | `CONSTRAINS` | Se conserva | Misma semántica |
+| `triggers` | `GENERATES` (de una BR desencadenadora) | Se conserva `GENERATES` | Una BR desencadenadora origina un comportamiento completo; un evento del dominio que dispara un flujo se describe en el flujo, no como relación entre artefactos. Añadir `TRIGGERS` duplicaría `GENERATES` |
+| `derives_from` | `DERIVES_FROM` | Se conserva | Misma semántica. **No** se usa para la transformación ni para la influencia ([jerarquía, §5](../foundations/requirements-hierarchy.md#5-derivar-no-transformar)) |
+| `refines` | **No existe** | No se añade todavía | Ningún artefacto actual refina a otro del mismo nivel sin derivarlo: la atomización de FR (PR-05) es el primer caso posible. Se añadirá con su verificador cuando esa atomización produzca FR hijos de un FR de paso |
+| `realizes` | `REALIZES` | Se conserva | Misma semántica |
+| `verifies` | `VERIFIES` | Se conserva | Misma semántica; no se comprueba por prueba (H-07) |
+| `supersedes` | `SUPERSEDES` | Se conserva | Misma semántica |
+| `depends_on` | `DEPENDS_ON` | Se conserva | Misma semántica |
+| `conflicts_with` | **No existe como relación** | Se registra como hallazgo, no como relación | Una contradicción entre artefactos (por ejemplo, BR-13 frente a D-16) es un defecto por resolver, no una relación estable. Se registra en el [registro de hallazgos](../../requirements/traceability.md#6-solicitudes-de-cambio-y-hallazgos) y desaparece al resolverse |
+| `supports` | `SATISFIES` (contribución a un requisito superior) y `EVIDENCES` (aporte de evidencia) | Se conservan los dos | `supports` mezcla dos sentidos que ehangor ya separa: contribuir a un objetivo y aportar evidencia a una decisión |
+
+**Reglas que añade la reconciliación:**
+
+1. Derivación, transformación, influencia y realización no se confunden: solo `DERIVES_FROM` hace explícito lo implícito de su origen; `INFLUENCES` condiciona sin originar; `REALIZES` va del diseño o el código al requisito.
+2. Ninguna relación es exclusivamente 1 : 1 salvo `SUPERSEDES`. Una obligación puede tener varios orígenes y un origen puede no producir ninguno.
+3. Una referencia textual («ver UC-03») no es una relación verificada: lo es cuando aparece en el lugar de declaración del §1 y el verificador la comprueba.

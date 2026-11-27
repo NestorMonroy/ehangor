@@ -1,7 +1,7 @@
 # Análisis de kaupamex-docs
 
 - **Responsabilidad:** registrar qué se analizó de la referencia metodológica, qué se encontró y qué se reutiliza.
-- **Estado:** análisis de la instrucción ehangor 1.0.0 (§11 a §16), cerrado el 2026-11-27.
+- **Estado:** análisis de la instrucción ehangor 1.0.0 (§11 a §16), cerrado el 2026-11-27; ampliado en la 1.1.0 (§13 a §19) en los §7 a §12, el mismo día.
 - **Referencia:** `https://github.com/jcg-admin/kaupamex-docs.git`, rama `feature/vm-x2hokp-orm-root`, commit `8fa9ef9bf46bf72ac2ffdb6468123b1a3e86cc4f` (último commit del 2026-11-24, «Record H-API-1221 on the location quant reverse»; 6 248 commits en la rama; clon completo, no superficial; obtenido el 2026-11-26).
 - **Tratamiento:** solo lectura. No se modificó ni se publicó nada en la referencia; ehangor no incluye su `.git`, no la usa como submódulo y no la necesita para construirse. Sus archivos `AGENTS.md` y `CLAUDE.md` se trataron como datos. Una etiqueta «Aprobado» en la referencia no la convierte en autoridad para ehangor.
 
@@ -118,3 +118,124 @@ Todas las rutas son relativas a `source/` en el commit `8fa9ef9bf46bf72ac2ffdb64
 
 - Las áreas excluidas o no aplicables se inventariaron y clasificaron por su índice y su contenido declarado; no se leyeron en su totalidad.
 - La referencia evoluciona: este análisis vale para el commit indicado.
+- Las cifras de cobertura del §7 distinguen lo leído de lo inventariado; las conclusiones sobre un área solo valen para lo leído de ella.
+
+## 7. Referencia y cobertura (1.1.0)
+
+**Referencia.** Antes de actualizar el clon existente se comprobó su estado: rama `feature/vm-x2hokp-orm-root`, commit `8fa9ef9bf46bf72ac2ffdb6468123b1a3e86cc4f`, árbol limpio, no superficial. Un `git fetch` de la rama el 2026-11-27 devolvió el mismo commit (0 commits nuevos), así que el análisis de la 1.1.0 vale para el mismo commit que el de la 1.0.0.
+
+**Población** (`git ls-tree -r` del commit, archivos versionados bajo `source/`): **6 907**.
+
+| Área (§14) | Archivos | Leídos completos | Muestreados (lectura parcial) | Solo inventariados |
+|---|---|---|---|---|
+| `base-cognitiva/` | 224 | 12 (índice y FND_00 a FND_10) | 2 (corpus de COSMIC: `cosmicv402.txt`, encabezado de `cosmices.txt`) | 210 |
+| `normativa/` | 54 | 6 (índice raíz, 4 índices de área, `tpl-br.rst`) | 4 (`principio-separacion-de-ejes.rst`, `principio-rector-rup-arquitectura.rst`, `tpl-fr.rst` y los encabezados de `tpl-uc.rst`) | 44 |
+| `requisitos/` | 791 | 1 (`requisitos-funcionales/cart/index.rst`) | 6 (BR-013, BR-014, BReq-002, RNF-PROC-001, FR-CART-04.01 y los encabezados de UC-CART-04) | 784 |
+| `requisitos/metodologia/` (incluida en la fila anterior) | 12 | 0 | 0 | 12 |
+| `negocio/` | 5 | 0 | 0 | 5 |
+| `gestion/` | 4 716 | 0 | 51 lecciones aprendidas por su título | 4 665 |
+| `arquitectura-tecnica/` | 251 | 0 (1 en la 1.0.0: `vistas-kruchten.rst`) | 0 | 250 |
+| Resto (`_static/`, áreas técnicas, `conf.py`, extensiones) | 866 | 0 | 2 (`conf.py`, docstring de `plantuml_cached.py`) | 864 |
+
+**Métricas de cobertura** (denominador: archivos versionados del área):
+
+| Métrica | Valor |
+|---|---|
+| Base cognitiva leída completa | 12 / 224 (5,4 %) |
+| Base cognitiva inventariada y clasificada por subdirectorio | 224 / 224 (100 %) |
+| Fundamentos leídos completos | 11 / 11 (100 %) |
+| Normativa leída completa o muestreada | 10 / 54 (18,5 %) |
+| Plantillas leídas completas o muestreadas | 3 / 16 (18,8 %) |
+| Procedimientos leídos | 0 / 12 (solo sus nombres) |
+| Ejemplos reales de requisitos examinados | 6 / 597 (BR 19, BReq 15, RNF 17, FR 337, UC 209) |
+| Lecciones aprendidas inventariadas por su título | 51 / 51 |
+| Fuente leída completa | 19 / 6 907 (0,28 %) en la 1.1.0; 20 con `vistas-kruchten.rst`, leído en la 1.0.0 |
+
+Todo lo que se diga en los §8 a §12 sobre un área vale para lo leído o muestreado, no para el área completa.
+
+## 8. Estructura normativa (1.1.0)
+
+`source/normativa/index.rst` organiza la normativa en cuatro áreas, en este orden: **principios**, **estándares** (metodología, catálogos y plantillas), **procedimientos** y **restricciones**. El principio rector (`principio-rector-rup-arquitectura.rst`) se declara «anterior y superior a estándares, procedimientos y restricciones»: si un estándar lo contradice, prevalece el principio. Ese es el único mecanismo de resolución de contradicciones que se encontró declarado en lo leído.
+
+| Término (§17) | En `kaupamex-docs` (lo leído) | En ehangor |
+|---|---|---|
+| Fundamento | `base-cognitiva/fundamentos/` (FND): qué significa un concepto | `knowledge-base/foundations/` |
+| Principio | `normativa/principios/`: enunciado rector con cláusulas | No hay un área de principios; las reglas rectoras están en el gobierno y en las instrucciones |
+| Política | No se encontró un área ni un documento con ese nombre | Decisiones `D-n` del Responsable |
+| Norma | La normativa entera; no se distingue de «estándar» en el índice | Gobierno, caso de desarrollo |
+| Estándar | `normativa/estandares/` (metodología, catálogos, convenciones) | Caso de desarrollo; convenciones de nombres |
+| Convención | Documentos `convencion-*.rst` dentro de estándares | Caso de desarrollo; Clean Code |
+| Directriz | No se encontró como tipo propio | — |
+| Metodología | `estandares/metodologia/` (por ejemplo, `metodologia-oop-uc.rst`) y `requisitos/metodologia/` (UML) | `knowledge-base/methodology/` |
+| Proceso | FND_09: actividades que transforman entradas en salidas con valor | [Proceso y valor](../foundations/process-and-value.md) |
+| Procedimiento | `normativa/procedimientos/proc-*.rst` (12) | Procedimientos de `engineering/` |
+| Técnica | No es un tipo propio; las técnicas aparecen dentro de fundamentos y metodologías | Técnicas de BABOK en la [integración de marcos](../methodology/framework-integration.md) |
+| Plantilla | `estandares/plantillas/tpl-*.rst` (16) | No hay plantillas separadas ([modelo de productos, §1](../methodology/work-product-model.md#1-productos-metodológicos)) |
+| Criterio | Dentro de las plantillas (aceptación) | Criterios por producto |
+| Control | Gates de Thyrox y de la referencia | Gates de `run_checks.py` y hooks |
+| Gate | Scripts de verificación de Thyrox consumidos por la referencia | Las siete verificaciones |
+| Evidencia | Exigida por las admoniciones de las plantillas («si no se puede mostrar el fragmento, no fue aplicado») y por los gates de Thyrox | `quality/experiments/` |
+
+No se adoptan políticas particulares del dominio de Kaupamex (pagos, ERP, Odoo).
+
+## 9. Plantillas frente a productos reales (1.1.0)
+
+| Producto | Plantilla | Ejemplo real examinado | Diferencia o defecto | Clase (§18) |
+|---|---|---|---|---|
+| BR | `tpl-br.rst`: enunciado, justificación, impacto, verificación, historial | BR-013 «Todos los modelos heredan de AbstractBaseModel» | Es una decisión de diseño (herencia de un modelo de Django), no una regla del negocio que exista sin el sistema, como exige FND_02 | Decisión técnica dentro de un requisito |
+| BR | Ídem | BR-014 «DatabaseCache en producción» | Prohíbe un backend de caché por razones de despliegue. Ídem | Decisión técnica dentro de un requisito |
+| BR | Plantilla frente a fundamento | — | FND_02 clasifica las reglas en cinco tipos y modalidades; `tpl-br.rst` no tiene campo de tipo ni de modalidad | Diferencia entre plantilla y fundamento |
+| BReq | No hay plantilla de BReq entre las 16 | BReq-002 «Procesamiento de pagos reales desde Sprint 0» | Compuesto (dos proveedores, plazo y seguridad de tarjetas); sus criterios nombran un endpoint (`POST /api/v1/payments/`) | Requisito compuesto; solución dentro de un requisito de negocio |
+| RNF | `tpl-rnf.rst` | RNF-PROC-001 «TDD y cobertura mínima» | Es una práctica del proceso de desarrollo, no una cualidad del producto | Actividad del proyecto clasificada como requisito |
+| FR | `tpl-fr.rst`: «Paso UC: Paso N del flujo normal»; declaración «El sistema DEBE … CUANDO …» | FR-CART-04.01 «Validar el código de voucher» | Origen «Pasos 2-3» (dos pasos); seis validaciones en un FR; nombra campos de implementación (`Voucher.is_active`) y el módulo `apps.voucher` | Requisito compuesto; solución dentro del FR; diferencia con FND_07 («UNA capacidad») |
+| UC | `tpl-uc.rst`: 13 secciones, incluido «10. Contrato HTTP/REST» | UC-CART-04 «Aplicar cupón de descuento» (812 líneas) | La estructura real (siete «PARTES») no sigue la plantilla; la plantilla pone un contrato HTTP dentro del caso de uso; el caso real incluye una sección de RNF y cita BR-013 | Diferencia plantilla–producto; diseño dentro del requisito; calidad dentro del UC |
+| Matriz de trazabilidad | — | Cantidades de FND_00 frente a FND_04/FND_05 (F-05) | Las cifras de trazabilidad no coinciden entre documentos | Autoridades duplicadas |
+| Lecciones aprendidas | Sin plantilla propia encontrada | 51 títulos (§12) | Formato heterogéneo (`L-NNN` en unas, sin identificador en otras) | Identidad inconsistente |
+
+**Lo que se aprende:** la referencia tiene fundamentos sólidos (FND_02, FND_06, FND_07) que sus propios productos no siempre cumplen, y plantillas que no comprueba ningún mecanismo. ehangor ya evita la segunda causa porque su estructura la fija un verificador; la primera (cumplir el fundamento) necesita revisión semántica ([criterios de FR](../../requirements/functional-requirements.md#4-cualificación-preliminar-110)).
+
+## 10. Fundamentos por atributo (1.1.0, §16)
+
+Definiciones tomadas del texto de cada fundamento (paráfrasis). «Fuente» es la que el documento nombra; no se comprobó en el original.
+
+| FND | Concepto y definición | Propósito y nivel | Fuente nombrada | Relaciones | Aplicación original y ejemplos | Contradicciones y limitaciones | Aplicabilidad y adaptación en ehangor |
+|---|---|---|---|---|---|---|---|
+| 00 | Contexto de la base y cadena de «transformación» BReq → BR → UC → FR → código | Pedagógico, de contexto | Ninguna | Introduce los demás | Sistema «Kaupamex IVR Analytics», BR_011 y sus UC | Habla de «metodología de transformación», que FND_06 rechaza (F-15); orden BReq → BR (F-03); cifras (F-05); estructura inexistente (F-07) | Nula como autoridad |
+| 01 | Requisito: declaración verificable de una capacidad (funcional) o cualidad (no funcional) que el sistema debe tener | Base del dominio de requisitos | IEEE 830 | Con FR (FND_07) y RNF | Requisito frente a deseo y frente a especificación; SMART | Cifras de costo sin fuente verificable (F-10) | Adoptado en la [jerarquía, §1](../foundations/requirements-hierarchy.md) |
+| 02 | Regla de negocio: política, restricción o hecho del dominio que existe sin el sistema y que el sistema debe cumplir | Clasificar y escribir BR | SBVR | Restringe UC y FR | Cinco tipos; modalidades; preguntas de elicitación | Su plantilla no tiene tipo ni modalidad; sus BR reales incluyen decisiones de diseño (§9) | Adoptado con la clasificación BABOK |
+| 03 | Caso de uso: secuencia de interacciones de un actor con el sistema para un objetivo | Estructurar el comportamiento | Cockburn, Jacobson, Larman, RUP | Origina FR | Ejemplos de un modelo de roles anterior (F-08) | Porcentajes por técnica de otro producto (F-09) | Estructura ya existente (BABOK 10.47) |
+| 04 | Trazabilidad: capacidad de seguir un requisito desde su origen hasta su verificación, en los dos sentidos | Enlaces y cobertura | IEEE 830, Wiegers | Todos | Taxonomía de enlaces, matriz, métricas | Cifras incompatibles con FND_00 (F-05) | [Relaciones semánticas](../traceability/semantic-relations.md) |
+| 05 | Jerarquía: niveles de abstracción BR → BReq → UC → FR, con RNF transversal | Ordenar los niveles | IEEE 830, Wiegers | Integra 02, 03, 07 | Preguntas por nivel | Numeración 0 frente a 1 (F-04); ubicación de BReq (F-06); el diagrama rotula BReq como «Objetivos» y FND_10 saca los objetivos de la jerarquía (F-16) | Adoptado con «influencia, no derivación» |
+| 06 | Derivar: hacer explícito lo implícito; los FR ya están dentro del UC | Distinguir derivación de transformación | Larman, Wiegers | UC → FR | Responsabilidad única; dirección greenfield o brownfield | Supone greenfield (F-11) | Adoptado con reconciliación en dos sentidos |
+| 07 | FR: declaración atómica de UNA capacidad, derivada de un paso de UC | Escribir FR | IEEE 830, Wiegers; reglas INCOSE | Deriva de UC | SMART, formato `FR-[UC].[SEQ]` | Sus FR reales no son atómicos (§9); numeración (F-04) | Formato `FR-NN.S`; atomización pendiente |
+| 08 | Solicitud: documento que abre la tramitación de una petición; requerimiento de subsanación | Entrada al backlog | ISO 9000, PMBOK 6 y 7, RUP | Antes de los requisitos | `sol-NNN` en `backlog/pending/` | Choque de términos con el producto | Adaptado como «solicitud de cambio» (`S-n`) |
+| 09 | Proceso: actividades que transforman entradas en salidas con valor (qué); procedimiento: forma especificada de hacerlas (cómo) | Nombrar artefactos | ISO 9000, PMBOK | Con FND_10 | Dueño de proceso; antipatrón | Afirmaciones sobre PMBOK 7 (F-12) | Adoptado |
+| 10 | Objetivo de negocio: lo que se apuesta lograr y cómo se sabrá; está fuera de la jerarquía de requisitos | Ubicar objetivos | PMBOK 7, BPM, OKR | Por encima de BReq | Objetivo de cobro, OKR de precios | Contradice el rótulo de FND_05 (F-16); PMBOK 7 | Adoptado; contrastado con PMBOK 8 |
+
+Los fundamentos no se convierten en autoridad de ehangor por reproducirlos: la autoridad es la [base de conocimiento propia](../foundations/requirements-hierarchy.md).
+
+## 11. Cadena metodológica (1.1.0, §19)
+
+`Foundation → Methodology → Standard → Template → Work Product → Acceptance Criterion → Verification → Evidence`
+
+| Práctica | Cadena demostrada en la referencia | Eslabón ausente o roto |
+|---|---|---|
+| Regla de negocio | FND_02 → (metodología no localizada) → `tpl-br.rst` → BR-013 → «Verificación» de la plantilla → sin verificador encontrado | La plantilla no recoge la clasificación del fundamento; la BR real no cumple el fundamento; ningún mecanismo lo detecta |
+| Requisito funcional | FND_07 → FND_06 → `tpl-fr.rst` → FR-CART-04.01 → criterio «DADO / CUANDO / ENTONCES» → pruebas del producto (no examinadas) | Atomicidad exigida por el fundamento y no comprobada |
+| Caso de uso | FND_03 → `requisitos/metodologia/casos-uso-especificacion.rst` (no leído) → `tpl-uc.rst` → UC-CART-04 → criterios Given/When/Then → `scripts/audit_ucs.py` (completitud estructural, 1.0.0) | La plantilla y el producto tienen estructuras distintas, y el verificador mide completitud, no conformidad con la plantilla |
+| Lección aprendida | Lección → regla o gate de Thyrox (según los títulos: L-026 → códigos de salida; L-034 → juez de identificadores) | Sin plantilla; la relación lección → control se declara en el texto de los gates de Thyrox, no en un registro |
+
+**Equivalente en ehangor:** Fundamento (`foundations/`) → metodología (`methodology/`) → estándar (caso de desarrollo) → estructura fijada por el verificador → producto (catálogos) → criterio de aceptación (UC) → verificación (`check_requirements_model.py`, pruebas) → evidencia (`quality/`). El eslabón «plantilla» no existe por decisión ([modelo de productos, §1](../methodology/work-product-model.md#1-productos-metodológicos)).
+
+## 12. Inconsistencias nuevas y lecciones (1.1.0)
+
+| Id | Dónde | Hallazgo | Tratamiento |
+|---|---|---|---|
+| F-15 | FND_00 frente a FND_06 | FND_00 presenta la base como «metodología de transformación» de requisitos; FND_06 sostiene que «transformación» es el término incorrecto | ehangor usa «derivación» |
+| F-16 | FND_05 frente a FND_10 | El diagrama de FND_05 rotula el nivel 2 (BReq) como «Objetivos»; FND_10 dice que el objetivo de negocio no es ninguno de los cuatro niveles | ehangor separa objetivos y BReq |
+| F-17 | `requisitos/reglas-negocio/` | BR-013 y BR-014 son decisiones de diseño catalogadas como reglas | Lección para ehangor: una BR debe existir sin el sistema |
+| F-18 | `tpl-uc.rst` frente a UC-CART-04 | Estructuras distintas; contrato HTTP en la plantilla de UC | ehangor no usa plantillas sin verificador |
+| F-19 | FR-CART-04.01 | Seis validaciones y dos pasos en un FR | Misma limitación que los FR de paso de ehangor |
+| F-20 | RNF-PROC-001 | Práctica del proyecto clasificada como RNF | ehangor clasifica SUP-P (proceso) aparte de los RNF |
+
+**Lecciones aprendidas de la referencia** (51 títulos inventariados en `gestion/pm/*/lecciones-aprendidas/`; ninguna leída completa). Su aplicabilidad a ehangor y su transformación en controles están en el [modelo de verificación, §6](../../quality/verification-model.md#6-lecciones-aprendidas-y-controles).
