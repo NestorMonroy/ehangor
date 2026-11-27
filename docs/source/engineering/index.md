@@ -7,6 +7,7 @@ Cómo se construye y se mantiene ehangor: el caso de desarrollo (proceso), y los
 
 development-case
 dependency-register
+documentation-strategy
 validation-use-case-model
 yt-dlp-update-procedure
 ```

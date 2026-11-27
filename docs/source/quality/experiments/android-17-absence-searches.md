@@ -3,6 +3,7 @@
 - **Responsabilidad:** respaldar las afirmaciones de ausencia de [LibVLCSharp en Android y Android 17](../../knowledge-base/research/libvlcsharp-android-17.md) y de [vlc-android y Android 17](../../knowledge-base/research/vlc-android-android-17.md) con una búsqueda reproducible, sin truncar y con su código de salida.
 - **Script:** `scripts/experiments/android_17_absence_searches.sh` (instrumento de investigación, no código de producción).
 - **Resultados en bruto:** [android-17-absence-searches.txt](android-17-absence-searches.txt). Se ejecutó dos veces con salida idéntica el 2026-11-27.
+- **Procedimiento aplicado:** el de las [afirmaciones de ausencia](../../knowledge-base/methodology/external-research.md#5-afirmaciones-de-ausencia).
 
 ## 1. Instrumento
 
@@ -37,4 +38,4 @@
 
 ## 3. Correcciones derivadas
 
-Las dos coincidencias inesperadas corrigen afirmaciones anteriores de los documentos de investigación. Ambos documentos se actualizaron para citar esta evidencia. Las búsquedas de la primera versión de los documentos se hicieron con filtros de presentación (`head`) y sin conservar el código de salida, de modo que no podían respaldar una ausencia. Es el defecto que registra la lección L-026 de `kaupamex-docs`.
+Las dos coincidencias inesperadas corrigen afirmaciones anteriores de los documentos de investigación. Ambos documentos se actualizaron para citar esta evidencia. Las búsquedas de la primera versión de los documentos se hicieron con filtros de presentación (`head`) y sin conservar el código de salida, de modo que no podían respaldar una ausencia. Es el defecto que registra la lección L-026 de `kaupamex-docs` ([modelo de verificación, §6](../verification-model.md#6-lecciones-aprendidas-y-controles)); se registra como hallazgo H-13.

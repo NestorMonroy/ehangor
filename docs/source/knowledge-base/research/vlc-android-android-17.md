@@ -66,7 +66,7 @@ Fuente: la documentación oficial de Android, en sus páginas «Behavior changes
 
 ## 5. Clasificación del conocimiento
 
-Los tipos son los de la instrucción ehangor 1.1.0, §32.
+Los tipos son los de la [metodología de investigación externa](../methodology/external-research.md#2-tipos-de-conocimiento) (instrucción ehangor 1.1.0, §32).
 
 | Tipo | Qué contiene en este documento |
 |---|---|

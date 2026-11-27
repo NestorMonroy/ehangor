@@ -77,7 +77,7 @@ Se leyeron completos el índice y los once documentos FND_00 a FND_10 (definicio
 | Navegación | `toctree` por área desde `source/index.rst` | Igual |
 | Referencias cruzadas | Etiquetas `.. _id:` y `autosectionlabel` | Enlaces Markdown con anclas de GitHub, verificados por el verificador y por Sphinx |
 | Metadatos | `.. meta::` con artefacto, tipo, dominio, estado, versión, fechas, autor, clasificación | Encabezado de viñetas (versión, responsabilidad, estado, procedencia) que el predecesor ya usaba; sin campos sin uso (§51) |
-| Diagramas | PlantUML con JAR incluido y caché de prerenderizado | Mermaid (19 diagramas existentes); PlantUML no se introduce |
+| Diagramas | PlantUML con la extensión propia `plantuml_cached.py`, que sirve SVG prerenderizados sin Java. La 1.0.0 decía «JAR incluido»; en la 1.1.0 se comprobó que no hay ningún JAR versionado, solo la hoja de estilos `plantuml-styles.puml` | Mermaid (19 diagramas en la 1.0.0; 26 el 2026-11-27); PlantUML no se introduce |
 | Verificadores | `audit_ucs.py` (completitud de UC y `:ref:` rotos), `check_canon_language.py` (idioma de identificadores) | `check_requirements_model.py` (más amplio) y la construcción con `-W` |
 | Separación de áreas | `negocio/` (con `objetivos/`), `normativa/`, `requisitos/`, `arquitectura-tecnica/`, `gestion/` (decisiones, PM), y áreas técnicas del stack | `business/`, `product/`, `analysis/`, `requirements/`, `architecture/`, `engineering/`, `project-management/`, `quality/`, `knowledge-base/` |
 

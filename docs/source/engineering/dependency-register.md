@@ -45,3 +45,22 @@ Las herramientas de desarrollo (Ruff, mypy, import-linter, pytest, Sphinx, Furo,
 | yt-dlp, yt-dlp-ejs, deno | Actualización controlada y reversible | UC-27, BR-44, D-8 |
 | Firma de los binarios | Los binarios que el proyecto ejecuta no están firmados | ADR-0026 |
 | Plataformas móviles | Disponibilidad de ffmpeg y de un intérprete | H3, H4; diseño, Parte 3, §18.9 |
+
+## 4. Estado de ffmpeg (1.1.0)
+
+Comprobado el 2026-11-27 sobre el árbol versionado (`git ls-files`), en la instrucción ehangor 1.1.0 (§61 y §62).
+
+| Pregunta | Resultado | Evidencia |
+|---|---|---|
+| ¿Hay binarios en el repositorio? | No | 0 archivos `.exe` o `.dll` versionados |
+| ¿Hay contenido en `vendor/`? | No | 0 archivos versionados; el directorio no existe |
+| ¿Se usa Git LFS? | No | Sin `.gitattributes` y sin `filter=lfs` en el árbol |
+| ¿Cómo se resuelven `ffmpeg` y `ffprobe`? | En el orden de `FfmpegSource` (`ehangor/ffmpeg_discovery/ffmpeg_locator.py`): ruta configurada, build gestionada, `PATH` (ADR-0006) | Código y FR-01.6 |
+| ¿Cómo se establece la procedencia? | Manifiesto `third_party/ffmpeg/SOURCE.md`: URL fechada de la release, nombre de la build y código fuente | Único archivo versionado de `third_party/` |
+| ¿Cómo se comprueba la versión? | `-version` en `diagnose` y en `run`; en Linux, aviso si la versión del `PATH` no está validada | §2 |
+| ¿Cómo se comprueba la integridad? | SHA-256 del zip y de cada archivo, en la obtención y en el localizador | §2 |
+| ¿Diferencias de plataforma? | La build gestionada es la de Windows (`win64-lgpl-shared`); Linux usa el ffmpeg del sistema | §1 |
+| ¿Licencias y atribuciones? | LGPL v3 o posterior de la build, declarada en `LICENSE` y en el manifiesto | §1 |
+| ¿Mecanismo de preparación? | `scripts/acquire_ffmpeg.py`, idempotente; deja la build en `third_party/ffmpeg/<build>/`, ignorada por `.gitignore` (regla de la línea 23) | Script y `.gitignore` |
+
+**Conclusión:** la transición de la 1.0.0 se mantiene. Los binarios no son código fuente de ehangor, `vendor/` no se usa y la resolución es reproducible. **Condiciones sin resolver**, que dependen de decisiones abiertas y no se corrigen aquí: la adecuación comercial de la build (H-10), su arranque en Windows (campaña no iniciada) y la firma de binarios (ADR-0026). Siguen en el §3.

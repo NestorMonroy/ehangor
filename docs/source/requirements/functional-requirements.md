@@ -1,7 +1,7 @@
 # Requisitos funcionales
 
 - **Responsabilidad:** catálogo de los requisitos funcionales (FR) derivados de los casos de uso.
-- **Estado:** primera derivación, instrucción ehangor 1.0.0 (2026-11-27). Los FR heredan el estado de su caso de uso (aceptado o candidato); derivarlos no aprueba nada nuevo.
+- **Estado:** primera derivación, instrucción ehangor 1.0.0 (2026-11-27); cualificación preliminar del procedimiento en la 1.1.0 (§4). Los FR heredan el estado de su caso de uso (aceptado o candidato); derivarlos no aprueba nada nuevo.
 - **Fundamento:** [jerarquía de requisitos, §5](../knowledge-base/foundations/requirements-hierarchy.md#5-derivar-no-transformar).
 
 ## 1. Cómo se derivan
@@ -160,3 +160,89 @@ Pasos de flujos básicos: **213**. FR derivados (pasos con el sistema como sujet
 | FR-42.3 | UC-42 paso 3 | El sistema guarda el proyecto. | candidato | pendiente |
 | FR-43.2 | UC-43 paso 2 | El sistema genera una muestra con la voz. | candidato | pendiente |
 <!-- functional-requirements:end -->
+
+## 4. Cualificación preliminar (1.1.0)
+
+Instrucción ehangor 1.1.0, §42 a §44, 2026-11-27. Esta sección no cambia ningún FR ni su estado: cualifica el procedimiento y registra sus límites. No se inicia la reconciliación masiva.
+
+### 4.1 Cómo se obtuvieron (§42)
+
+| Elemento | Situación |
+|---|---|
+| Generador | `functional_requirements()` de `scripts/check_requirements_model.py` |
+| Parser | La sección «Flujo básico» de cada especificación (`section()`), pasos con la forma `N. texto` (expresión `STEP`) |
+| Regla de derivación | Un paso deriva un FR si su sujeto es «El sistema» o «el worker» (expresión `SYSTEM_STEP`, que también acepta el sujeto tras una coma o un punto y coma) |
+| Población | 41 especificaciones, 213 pasos de flujo básico |
+| Resultado | 133 FR de 41 casos de uso |
+| Exclusiones | 80 pasos no derivan FR: los de un actor (User, Media site, uv…) y los del sistema con otro sujeto o con construcción impersonal. **El reparto entre los dos grupos no se ha medido** (`NOT_AVAILABLE`). Tampoco derivan FR los 310 flujos alternativos ni los 86 de excepción |
+| Referencias | Se quitan los enlaces del texto del paso |
+| Agrupación | Por caso de uso y número de paso (`FR-NN.S`) |
+| Pruebas | `test_fr_are_derived_only_from_steps_of_the_system`, `test_a_cited_fr_must_exist`, `test_an_outdated_fr_catalog_fails_until_it_is_regenerated`, `test_a_fr_catalog_without_markers_fails` |
+
+**Generación documental frente a derivación semántica.** El catálogo es una **generación documental**: copia el texto de los pasos que cumplen una regla léxica. Una **derivación semántica** (FND_06) haría explícitas las capacidades que el paso contiene, una por FR. Que un FR se haya generado desde un paso no lo cualifica: lo hace cumplir los criterios del §4.3.
+
+### 4.2 Procedimiento de cobertura semántica (§43)
+
+Para cada caso de uso, en este orden:
+
+1. **Flujo básico:** cada paso del sistema se descompone en las capacidades que contiene; cada capacidad es un FR candidato.
+2. **Flujos alternativos y de excepción:** cada flujo se lee para decidir si añade una capacidad nueva (un FR), si solo restringe una existente (una condición del FR) o si no añade nada.
+3. **Reglas de negocio:** cada BR que el UC cita se clasifica según actúe como restricción (condición de un FR), cálculo (FR propio, si no existe ya), desencadenador (origen de un flujo) o hecho (vocabulario).
+4. **Necesidades y BReq:** se comprueba que cada BReq que justifica el UC tenga al menos un FR que contribuya a satisfacerlo.
+5. **Estados:** cada transición del modelo de estados que el UC provoca tiene un FR que la realiza.
+6. **Restricciones y SUP:** se registran como condiciones de calidad del FR (`CONSTRAINS`), no como FR.
+7. **Capacidades e interacciones:** se comprueba la correspondencia con la capacidad y la secuencia del UC.
+8. **Condiciones transversales:** idioma de la salida, códigos de salida o privacidad se tratan como SUP, no se repiten en cada FR.
+
+No hay relación fija entre pasos y FR: una obligación puede aparecer en varias fuentes, una fuente puede contener varias obligaciones y otra puede no originar ninguna.
+
+### 4.3 Criterios de cualificación de un FR (§44)
+
+| Criterio | Pregunta | Cómo se comprueba |
+|---|---|---|
+| Atomicidad | ¿Expresa una sola capacidad? | Revisión: una sola acción verificable del sistema |
+| Claridad | ¿Tiene una sola interpretación? | Revisión: sin términos vagos («razonable», «si hace falta») |
+| Necesidad | ¿Desaparecería un comportamiento necesario si se quitara? | Trazabilidad a su paso y a su BReq |
+| Corrección | ¿Dice lo que el UC aprobado dice? | Comparación con la especificación |
+| Ausencia de ambigüedad | ¿Sus condiciones están definidas? | Revisión de parámetros y umbrales |
+| Consistencia | ¿Contradice otro FR, una BR o un SUP? | Revisión cruzada |
+| Verificabilidad | ¿Se puede escribir una prueba que falle sin él? | Criterio de aceptación del UC o prueba existente |
+| Trazabilidad | ¿Nombra su origen? | `DERIVES_FROM` (automático) |
+| Ausencia de duplicación | ¿Lo dice ya otro FR? | Revisión del catálogo del UC y de los UC relacionados |
+| Necesidad frente a solución | ¿Dice qué, no cómo? | Revisión: sin componentes, rutas ni bibliotecas no exigidas por una decisión aprobada |
+| Funcionalidad frente a calidad | ¿Mezcla una capacidad con una condición de calidad? | La condición pasa a un SUP o a la condición del FR |
+| Independencia de decisiones no aprobadas | ¿Depende de una decisión técnica pendiente? | Revisión contra el registro de decisiones y los ADR |
+
+No se fija una cantidad objetivo de FR.
+
+### 4.4 Aplicación a una muestra representativa
+
+Muestra de 12 FR de 6 casos de uso, con FR implementados y pendientes. **No se modifica ninguno**: el resultado alimenta la atomización pendiente (PR-05).
+
+| FR | Resultado | Criterios incumplidos |
+|---|---|---|
+| FR-01.6 | Localiza ffmpeg «siguiendo el orden de ADR-0006» y nombra la ruta `third_party/ffmpeg/<build>/` | Necesidad frente a solución (la ruta es de diseño; la decisión está aprobada, así que no incumple la independencia) |
+| FR-01.7 | Verifica la existencia y la respuesta de dos programas y calcula un hash con caché | Atomicidad (tres capacidades); necesidad frente a solución (caché) |
+| FR-01.8 | Verifica deno, abre la base de datos y aplica migraciones | Atomicidad (tres capacidades) |
+| FR-01.9 | Muestra versiones y resultados, «en inglés», y termina con código 0 | Atomicidad; funcionalidad frente a calidad (el idioma es transversal) |
+| FR-03.4 | Toma un job pendiente, lo envía y cambia su estado | Atomicidad (selección y transición); cumple los demás |
+| FR-03.5 | El worker extrae, publica un evento y el job cambia de tipo y de estado | Atomicidad; interacción con el Media site dentro del FR |
+| FR-03.9 | Publica el progreso «como máximo cada `progress_interval_seconds`» y lo muestra «en inglés» | Funcionalidad frente a calidad (frecuencia e idioma) |
+| FR-03.12 | Detiene el pool y termina con código 0 | Atomicidad (dos obligaciones) |
+| FR-19.2 | Valida el archivo de cookies: formato, «tamaño razonable» y sitio | Claridad y ausencia de ambigüedad («tamaño razonable»); atomicidad |
+| FR-19.5 | Borra la copia temporal al terminar el job | Cumple |
+| FR-25.2 | Lee los resultados registrados del job | Cumple |
+| FR-28.3 | Emite un aviso con su alcance y, «si hace falta», la acción esperada | Claridad («si hace falta» no está definido) |
+
+**Resultado de la muestra:** 2 de 12 cumplen todos los criterios. Los incumplimientos más frecuentes son la atomicidad (7) y la mezcla de funcionalidad y calidad (2). Ningún FR de la muestra depende de una decisión técnica no aprobada.
+
+### 4.5 Limitaciones de los FR actuales
+
+1. Son de paso, no atómicos (ya declarado en el §2); la muestra lo confirma en 7 de 12.
+2. Incluyen condiciones de calidad (idioma, frecuencia) que corresponden a SUP.
+3. Contienen términos vagos en pasos pendientes de implementación.
+4. Sus identificadores cambian si se inserta un paso.
+5. La regla léxica del sujeto deja fuera pasos del sistema con otro sujeto, en una cantidad no medida.
+6. No cubren los flujos alternativos ni los de excepción, que son la mayor parte del comportamiento (396 de 437 flujos).
+
+Estas limitaciones se registran en el hallazgo H-20 del [registro](traceability.md#6-solicitudes-de-cambio-y-hallazgos) y se tratan en la fase 1.5.0 del [plan de continuidad](../project-management/continuity-plan.md#6-secuencia-de-continuidad-110).

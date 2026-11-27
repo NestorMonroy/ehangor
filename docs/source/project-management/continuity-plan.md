@@ -1,7 +1,7 @@
 # Plan de continuidad
 
 - **Responsabilidad:** preservar la planificación y el trabajo pendiente tras la transición a ehangor, y proponer la siguiente fase sin iniciarla.
-- **Estado:** establecido en la instrucción ehangor 1.0.0 (§58, §59 y §97). **E3 no se ha iniciado; la campaña final de Windows y la implementación móvil tampoco.**
+- **Estado:** establecido en la instrucción ehangor 1.0.0 (§58, §59 y §97); reconciliado en la 1.1.0 (§63 a §68) en los §6 a §8, el 2026-11-27. **E3 no se ha iniciado; la campaña final de Windows y la implementación móvil tampoco.** La propuesta del §5 sigue vigente y el §6 la ordena dentro de la secuencia candidata.
 
 ## 1. Planificación preservada (§59)
 
@@ -70,3 +70,62 @@ Después, E3 empezaría por U1 (defectos y divergencia sin contratos nuevos: R-2
 **Fundamento:** las brechas G-01 y G-02 afectan a unidades centrales del plan; resolverlas durante la implementación repetiría el problema que la instrucción pide evitar (diseño elegido antes de cualificar el conocimiento). La fase no requiere código nuevo del producto.
 
 Esta propuesta no se ha iniciado y no autoriza ningún trabajo.
+
+## 6. Secuencia de continuidad (1.1.0)
+
+La instrucción 1.1.0 propone una secuencia candidata de versiones. Se reconcilia con la planificación real; **ninguna versión posterior está autorizada** y la secuencia no es una cascada.
+
+| Versión candidata | Propósito | Entrada (dependencias reales) | Contenido fundamentado por esta instrucción |
+|---|---|---|---|
+| 1.1.0 | Reconciliación y cualificación de fundamentos | Instrucción 1.0.0 cerrada | Esta instrucción ([informe](succession/report-1-1-0.md)) |
+| 1.2.0 | Infraestructura normativa, documental y de verificación | Decisión sobre Thyrox como dependencia de verificación (§8, decisión 1) | Área normativa si se justifica; verificación de identidad de commit; evidencia versionada; lectura completa del principio rector y de los procedimientos de la referencia |
+| 1.3.0 | Reconciliación documental y transición a RST | 1.2.0 (verificadores) | Lector RST del verificador, detector de huérfanos, piloto en `knowledge-base/methodology/` ([estrategia documental, §5](../engineering/documentation-strategy.md#5-condiciones-para-migrar-y-para-retirar-originales)) |
+| 1.4.0 | Negocio, interesados y dominio | Aprobaciones PR-06 y PR-07 | Interesados con necesidades; objetivos y BReq aprobados; clasificación de BR |
+| 1.5.0 | Reconciliación semántica de requisitos y modelos | 1.4.0 (para la necesidad de cada FR); PR-01, PR-02 | Atomización de FR con los [criterios](../requirements/functional-requirements.md#4-cualificación-preliminar-110); modelos de estados de la cola y del resultado; SUP-C13 con fecha y condición de revisión |
+| 1.6.0 | Cualificación integral y planificación | 1.5.0 | Reconciliar el plan de E3 con los FR atómicos; decisión de autorizar E3 |
+
+**Actividades que no dependen de la secuencia** (pueden hacerse en cualquier versión): registrar hallazgos, corregir referencias, preservar investigaciones y ejecutar los verificadores. **Iterativas:** cualificación de verificadores y de la metodología de investigación, que se revisan con cada uso.
+
+**Criterios de secuenciación aplicados:** dependencias semánticas (no se atomizan FR sin BReq aprobados), dependencias documentales (no se convierte a RST sin verificador), autoridad (las aprobaciones del Responsable bloquean 1.4.0), disponibilidad de evidencia y coste de reprocesamiento (convertir antes de atomizar obligaría a convertir dos veces). Ninguna decisión arquitectónica se adelanta.
+
+## 7. Alcance, modelo comercial y horizontes (1.1.0, §63 a §65)
+
+**Alcance estratégico.** Se conserva la evolución de ehangor más allá de un descargador, en sus autoridades: obtención, organización, continuidad, recuperación y gestión de resultados (UC aceptados); información complementaria y procesamiento (UC-33 a UC-40 aceptados, UC-42 y UC-43 candidatos; H5 y H6); colecciones (UC-40, H7); acceso multiplataforma (H2 a H4); reproducción integrada (H8, objetivo por cualificar). Que una capacidad esté en un horizonte no la hace parte del alcance aprobado de una versión.
+
+**Modelo comercial**, comprobado en el [modelo de negocio, §4](../business/business-model-and-case.md) sin cambios: 15 días iniciales sin publicidad en todas las plataformas; Android e iOS, después, con publicidad o adquisición sin publicidad; Windows (GUI y CLI) sin publicidad; los datos del usuario no se borran al vencer el periodo (BR-54). Siguen abiertas D-25 a D-28; no se inventan precios, modalidades ni condiciones.
+
+**Horizontes y unidades.** H1 a H9 de la [hoja de ruta](../product/product-roadmap.md) y U1 a U16 del [plan de E3](iteration-plan-e3.md) sin cambios ni renumeración. H3 (Android) sigue como futuro con viabilidad por cualificar; H8 sigue como objetivo por cualificar. Las investigaciones de Android 17 aportan evidencia a H3 y H8, no los convierten en casos de uso. E3, la campaña final de Windows y la implementación móvil no se han iniciado.
+
+## 8. Pendientes reconciliados (1.1.0, §66)
+
+Cada pendiente remite a su registro canónico; esta tabla no crea un segundo sistema. Los nuevos se registraron como `H-n` en el [registro de hallazgos](../requirements/traceability.md#6-solicitudes-de-cambio-y-hallazgos).
+
+| Origen | Pendiente | Registro canónico | Estado | Criterio de resolución |
+|---|---|---|---|---|
+| Predecesor | Defectos y divergencia R-24, R-25, R-28 | H-12, lista de riesgos, U1 | Abierto | U1 implementada |
+| Instrucción 1.0.0 | Aprobaciones (OBJ, BReq, clasificación de BR, UC-41 a UC-43, SUP-P10, D-25 a D-28) | §4 de este plan | Abierto | Decisión del Responsable |
+| Instrucción 1.0.0 | Brechas de modelos G-01 a G-04 | H-11 | Abierto | Modelos elaborados (1.5.0) |
+| Instrucción 1.0.0 | Prácticas sin clasificar (§18) | H-17 | Resuelto en la 1.1.0 | [Integración de marcos, §6](../knowledge-base/methodology/framework-integration.md#6-clasificación-de-las-prácticas-100-18) |
+| Instrucción 1.0.0 | Productos metodológicos sin distinguir (§20) | H-18 | Resuelto en la 1.1.0 | [Modelo de productos, §1](../knowledge-base/methodology/work-product-model.md#1-productos-metodológicos) |
+| Transición | Adecuación comercial de la build de ffmpeg | H-10, registro de dependencias | Abierto | Cualificación de licencias |
+| Transición | Campaña de Windows | Campaña | No iniciada | Autorización |
+| Investigaciones | Comportamiento real en Android 17; libvlc nativa; páginas oficiales específicas | Pendientes de cada investigación | Abierto | Experimento en dispositivo, si se cualifica H3 o H8 |
+| Investigaciones | SUP-C13 sin fecha de comprobación ni condición de revisión | H-16 | Abierto | Cambio de requisito aprobado (1.5.0) |
+| Kaupamex | Principio rector y procedimientos sin leer completos | [Matriz de aplicabilidad](../knowledge-base/research/applicability-matrix.md), filas 13 y 15 | `NOT_EVALUATED` | Lectura completa (1.2.0) |
+| Thyrox | ¿Dependencia de verificación? | §8 de este plan, decisión 1 | Pendiente | Decisión del Responsable |
+| Fundamentos | Relación `refines` | [Relaciones, §4](../knowledge-base/traceability/semantic-relations.md#4-reconciliación-con-las-relaciones-de-la-instrucción-110) | Diferido | Atomización de FR |
+| Documentación | Transición a RST | [Estrategia documental](../engineering/documentation-strategy.md) | No iniciada | Condiciones del §5 de la estrategia |
+| Requisitos | Limitaciones de los FR preliminares | H-20, PR-05 | Abierto | Atomización (1.5.0) |
+| Pruebas | `VERIFIES` sin comprobación por prueba | H-07, PR-04 | Abierto | Convención de trazabilidad de pruebas |
+| Distribución | Canales y Windows tras el periodo inicial | D-27 | Pendiente | Decisión del Responsable |
+| Arquitectura futura | Decisiones del §4 de la clasificación | ADR propuestos | Diferido | Fuera del alcance de la 1.1.0 |
+
+**Decisiones que requieren aprobación humana:**
+
+1. Si Thyrox será una dependencia de verificación de ehangor (condiciona `commit_identity.py`, `check_identifier_language.py` y los gates RST).
+2. Si se adopta la dirección hacia RST propuesta en la [estrategia documental](../engineering/documentation-strategy.md#4-dirección-hacia-restructuredtext) y la secuencia de su §5.
+3. Si se crea un área normativa separada del gobierno (1.2.0).
+4. Si se adopta PlantUML para los modelos UML formales, y cómo se renderiza.
+5. Las aprobaciones ya pendientes: PR-01 a PR-07 y D-25 a D-28.
+
+**Propuesta para la siguiente fase (no iniciada):** la 1.2.0, empezando por la decisión 1, porque varias mejoras de verificación dependen de ella y no requieren tocar el producto. En paralelo, sin esperar a la 1.2.0, el Responsable puede resolver PR-06 y PR-07, que desbloquean la 1.4.0.

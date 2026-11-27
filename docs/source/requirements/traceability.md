@@ -89,7 +89,7 @@ Del código existente a las necesidades (§35): qué tenemos realmente.
 |---|---|---|
 | Código existente | 10 paquetes y 85 módulos en el paquete `ehangor`; 8 comandos (`enqueue`, `run`, `cancel`, `retry`, `list`, `show`, `purge`, `diagnose`) | [Inventario del predecesor](../project-management/succession/predecessor-inventory.md); `uv run ehangor --help` |
 | Comportamiento observable | Cada comando corresponde a un UC implementado: UC-01 (`diagnose`), UC-02, UC-03 y UC-04 (`run`), UC-05, UC-06 (`run`), UC-07, UC-08, UC-09, UC-10 | Especificaciones de esos UC |
-| Pruebas y evidencia | 640 pruebas satisfactorias en Linux (15 deseleccionadas: 10 `windows` y 5 `network`); evidencia de Windows parcial (T42) | [Equivalencia de pruebas](../project-management/succession/test-equivalence.md) |
+| Pruebas y evidencia | 665 pruebas satisfactorias en Linux el 2026-11-27 (15 deseleccionadas: 10 `windows` y 5 `network`); evidencia de Windows parcial (T42) | [Equivalencia de pruebas](../project-management/succession/test-equivalence.md) |
 | Requisitos satisfechos | Flujos básicos de UC-01 a UC-10 implementados; 43 FR implementados de 133; 72 flujos alternativos o de excepción implementados de 396 | §3 y [matriz de completitud](use-case-model.md#5-matriz-de-completitud) |
 | Implementaciones parciales | 2 flujos parciales (UC-04, UC-09) | Matriz de completitud |
 | Defectos | 2 flujos con defecto: UC-03 A2 (R-28) y UC-06 A4 (R-25) | Idem; lista de riesgos |
@@ -120,11 +120,11 @@ Cuatro dimensiones, cada una con su medida; no se resumen en un único porcentaj
 | ¿Qué RNF existen? | 76 SUP | 53 RNF, 15 restricciones de diseño, 4 funcionales transversales, 3 legales, 1 de proceso | Los marcados vigentes | Parcial |
 | ¿Qué elementos están aprobados? | 38 UC, 55 BR, 75 SUP, ADR aceptados | — | — | — |
 | ¿Qué elementos están pendientes? | 3 UC candidatos, SUP-P10, 72 flujos propuestos, 5 OBJ, 7 BReq, D-25 a D-28 | 4 brechas de modelos (G-01 a G-04) | 28 UC con flujo básico pendiente | Campaña de Windows |
-| ¿Qué evidencia permite verificarlos? | — | — | — | 640 pruebas satisfactorias en Linux; evidencia parcial de Windows (T42); no hay evidencia de Android ni iOS |
+| ¿Qué evidencia permite verificarlos? | — | — | — | 665 pruebas satisfactorias en Linux (2026-11-27; 640 al escribirse esta tabla); evidencia parcial de Windows (T42); no hay evidencia de Android ni iOS |
 
 ## 6. Solicitudes de cambio y hallazgos
 
-Registro único de la transición. No es un segundo backlog: cada entrada termina en un mecanismo existente (catálogos, lista de riesgos, registro de decisiones, plan de E3) o queda como pendiente del Responsable. Una observación de la ejecución no se convierte por sí sola en tarea, regla ni requisito aprobado.
+Registro único de la transición y de las instrucciones posteriores. No es un segundo backlog: cada entrada termina en un mecanismo existente (catálogos, lista de riesgos, registro de decisiones, plan de E3) o queda como pendiente del Responsable. Una observación de la ejecución no se convierte por sí sola en tarea, regla ni requisito aprobado.
 
 | Id | Tipo | Descripción | Disposición |
 |---|---|---|---|
@@ -141,6 +141,17 @@ Registro único de la transición. No es un segundo backlog: cada entrada termin
 | H-10 | Investigación | Adecuación comercial de la build de ffmpeg (licencias de bibliotecas, derechos sobre códecs) | Pendiente; registrada en el [registro de dependencias](../engineering/dependency-register.md) |
 | H-11 | Trabajo pendiente | Brechas de modelos G-01 a G-04 | Asociadas a las unidades U3, U5, U7 y U10 de E3 |
 | H-12 | Defecto | Los defectos y la divergencia existentes (R-24, R-25, R-28) | Sin cambios; siguen en la lista de riesgos y en U1 |
+| S-02 | Solicitud de cambio | Instrucción operativa ehangor 1.1.0 del Responsable (reconciliación y cualificación de fundamentos) | Ejecutada; [informe](../project-management/succession/report-1-1-0.md) |
+| H-13 | Defecto (documentación) | Dos afirmaciones de ausencia falsas en las investigaciones de Android 17: una muestra de LibVLCSharp declara `WAKE_LOCK`, y vlc-android tiene una propiedad propia `messageQueue` | Corregido con [búsquedas reproducibles](../quality/experiments/android-17-absence-searches.md) |
+| H-14 | Defecto (verificador) | `check_requirements_model.py` terminaba con una traza (código 1) si faltaba una entrada canónica: un fallo del instrumento parecía un defecto del modelo | Corregido: rehúsa con código 2; 4 pruebas negativas |
+| H-15 | Defecto (documentación) | El caso de desarrollo omitía la verificación `docs` en la descripción de `run_checks.py` y tres scripts en su tabla | Corregido en el [caso de desarrollo](../engineering/development-case.md) |
+| H-16 | Hallazgo | SUP-C13 fija un valor externo cambiante sin fecha de comprobación ni condición de revisión junto al valor | Pendiente: cambio de requisito ([investigación externa, §6](../knowledge-base/methodology/external-research.md#6-restricciones-externas-cambiantes)) |
+| H-17 | Incumplimiento de la instrucción 1.0.0 | No se habían clasificado las prácticas en obligatorias, recomendadas, opcionales, condicionadas, no aplicables y pendientes (§18) | Resuelto en la [integración de marcos, §6](../knowledge-base/methodology/framework-integration.md#6-clasificación-de-las-prácticas-100-18) |
+| H-18 | Incumplimiento de la instrucción 1.0.0 | No se habían distinguido los diez productos metodológicos (§20) | Resuelto en el [modelo de productos, §1](../knowledge-base/methodology/work-product-model.md#1-productos-metodológicos) |
+| H-19 | Defecto (documentación) | La integración de marcos llamaba «mapa de flujo de valor (10.34)» a una técnica que BABOK titula «Process Analysis»; el análisis de `kaupamex-docs` decía que la referencia incluye el JAR de PlantUML, y no lo incluye | Corregidos |
+| H-20 | Hallazgo | Limitaciones de los FR preliminares: en una muestra de 12, solo 2 cumplen todos los criterios | Pendiente: atomización (PR-05); [FR, §4](functional-requirements.md#4-cualificación-preliminar-110) |
+| H-21 | Defecto (verificador) | Un identificador definido dos veces en su catálogo (BR, SUP, UC, D) no se detectaba | Corregido: `duplicate_definition_problems`, con 4 pruebas |
+| H-22 | Hallazgo | `lint-imports` devuelve 1 cuando falta su configuración, como si hubiera un incumplimiento | Registrado; herramienta de terceros sin modificar ([modelo de verificación, §2](../quality/verification-model.md#2-contrato-de-veredictos)) |
 
 ## 7. Limitaciones
 
