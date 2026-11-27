@@ -1,7 +1,7 @@
 # Plan de continuidad
 
 - **Responsabilidad:** preservar la planificación y el trabajo pendiente tras la transición a ehangor, y proponer la siguiente fase sin iniciarla.
-- **Estado:** establecido en la instrucción ehangor 1.0.0 (§58, §59 y §97); reconciliado en la 1.1.0 (§63 a §68) en los §6 a §8, y en la 1.1.1 (§84 a §89) en el §9, el 2026-11-27. **E3 no se ha iniciado; la campaña final de Windows y la implementación móvil tampoco.** La propuesta del §5 sigue vigente y el §6 la ordena dentro de la secuencia candidata.
+- **Estado:** establecido en la instrucción ehangor 1.0.0 (§58, §59 y §97); reconciliado en la 1.1.0 (§63 a §68) en los §6 a §8, en la 1.1.1 (§84 a §89) en el §9, y en la 1.2.0 (§106, §110 a §113) en el §10, el 2026-11-27. **E3 no se ha iniciado; la campaña final de Windows y la implementación móvil tampoco.** La propuesta del §5 sigue vigente y el §6 la ordena dentro de la secuencia candidata.
 
 ## 1. Planificación preservada (§59)
 
@@ -160,3 +160,34 @@ Cada pendiente remite a su registro canónico; esta tabla no crea un segundo sis
 6. Aprobar la [gestión de configuración](../standards/configuration-management.md) y su estándar de nombres.
 7. Aprobar el formato de los identificadores asignados de FR antes de la atomización ([FR, §6](../requirements/functional-requirements.md#6-identidad-de-los-requisitos-111)).
 8. Decidir cómo se renderiza PlantUML (en la construcción o con salida versionada) antes de sustituir los 10 modelos UML formales.
+
+## 10. Continuidad tras la 1.2.0 (§106, §110 a §113)
+
+**Frontera de continuación.** Esta sección es la autoridad persistente de la frontera (§106); no se crea otro documento por ejecución. El trabajo de la 1.2.0 está integrado en `develop` ([registro de ramas](repository-branches.md)); `main` conserva la línea base de la 1.1.1.
+
+| Aspecto | Estado al cerrar la 1.2.0 | Autoridad |
+|---|---|---|
+| Hecho | Normativa propia (7 estándares, 91 condiciones), contratos individuales (43 tipos, 40 con contrato), 7 plantillas, matriz de cumplimiento por obligación individual, herramientas separadas en `tools/`, hooks en `.githooks/`, poblaciones de pruebas, Thyrox como referencia, matriz de aplicabilidad reconciliada (63 elementos), detector propio de `toctree` | [Normativa](../standards/index.md); [modelo de productos](../knowledge-base/methodology/work-product-model.md); [inventario de mecanismos](../engineering/mechanism-inventory.md); [modelo de verificación](../quality/verification-model.md) |
+| Pendiente | Aprobación de los estándares (todos propuestos); lector RST del verificador de requisitos; separación de enlaces, plan de E3 y decisiones del verificador de requisitos; contratos de requisito de stakeholder, registros de gestión y obligación; 4 tipos con campos desconocidos; vocabularios de estado controlados (H-35); generador de FR (H-34); prueba en Windows de las rutas nuevas de la campaña | Inventario, §11; modelo de productos, §21; [registro de hallazgos](../requirements/traceability.md#6-solicitudes-de-cambio-y-hallazgos) |
+| Bloqueos | Borrado de ramas remotas temporales (H-37): depende del Responsable | Registro de ramas |
+| Decisiones pendientes | Aprobar los estándares; el formato de identificadores asignados de FR; el renderizado de PlantUML; si una BR que cambia de significado conserva su identificador (H-32); PR-01 a PR-07 y D-25 a D-28 | §8 de este plan |
+| Investigación | Profundidad por necesidad (§101): BABOK capítulos 3, 4, 6, 7 y 8 al cualificar requisitos de negocio (1.4.0); COSMIC al dimensionar; los 161 excluidos de Kaupamex reclasificados con su condición de reingreso | [Inventario de kaupamex-docs](../knowledge-base/research/kaupamex-inventory.md) |
+| Condiciones para reanudar | Clonar, `uv sync`, `uv run python -m tools.repository.git_hooks install`, partir de `develop`; las siete verificaciones en verde | [Estándar de Git](../standards/git-branches-commits-and-hooks.md) |
+
+**Preservado (§107 a §110):** el mecanismo de ffmpeg (sin cambiar `scripts/acquire_ffmpeg.py` porque su orden aparece en mensajes del producto y en SUP-U01), las capacidades y sus estados de aprobación, el modelo comercial con D-25 a D-28 pendientes, E3, U1 a U16, horizontes (H3, H8), la campaña de Windows, riesgos, criterios e identificadores.
+
+**Secuencia (§113):** se conserva la del §6, con la 1.2.0 como «normativa, productos de trabajo e infraestructura propia». Las versiones son una secuencia candidata, no fases del producto.
+
+**Condiciones para recomendar la 1.3.0** (reorganización documental y reconciliación de formatos):
+
+| Condición | Estado | Evidencia o brecha |
+|---|---|---|
+| Raíz documental configurable en los verificadores | Cumplida | `DOCUMENTATION_ROOT` y `--documentation-root`, con pruebas bajo `docs/source` y `doc` |
+| Detector de entradas rotas y huérfanos que lea MyST y RST | Cumplida | `tools/documentation/check_toctree.py` (23 pruebas, 3 controles de anulación) |
+| Dependencias de rutas e inventario de disposición actualizados | Cumplida | [Estrategia documental, §14](../engineering/documentation-strategy.md#14-dependencias-de-rutas-111-60); matriz de 249 elementos |
+| Estándar de representación RST | Cumplida como propuesta | [Estándar RST](../standards/rst-representation.md), pendiente de aprobación |
+| Lector RST del verificador de requisitos con poblaciones iguales a las del lector Markdown | **No cumplida** | Condición 1 del §5 de la estrategia; sin ella, convertir `requirements/` dejaría al verificador sin población (rehusaría con 2) |
+| Separación de cambios por clase | Cumplida | Estrategia, §16 |
+| Aprobación de la normativa | **Pendiente** | Decisión del Responsable |
+
+**Recomendación:** la 1.3.0 puede empezar por el paso 1 de su secuencia (preparación de verificadores: el lector RST) y por la reorganización física, que no depende del formato; la conversión de `requirements/` no puede empezar hasta que el lector RST exista. **No se inicia la 1.3.0.**
