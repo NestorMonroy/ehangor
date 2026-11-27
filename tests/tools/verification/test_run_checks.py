@@ -6,7 +6,9 @@ import sys
 from pathlib import Path
 from typing import Any
 
-SCRIPTS = Path(__file__).parents[3] / "tools" / "verification"
+from tools.verification import run_checks
+
+ROOT = Path(__file__).resolve().parents[3]
 
 
 def run_driver(
@@ -16,11 +18,11 @@ def run_driver(
     record = tmp_path / "record.json"
     lines = [
         "import sys",
-        f"sys.path.insert(0, {str(SCRIPTS)!r})",
-        "import run_checks",
+        f"sys.path.insert(0, {str(ROOT)!r})",
+        "from tools.verification import run_checks",
         "run_checks.CHECKS = (",
         *(
-            f"    ({name!r}, [sys.executable, '-c', {code!r}]),"
+            f"    ({name!r}, ([sys.executable, '-c', {code!r}],)),"
             for name, code in checks
         ),
         ")",
@@ -49,7 +51,9 @@ def test_the_record_keeps_each_exit_code_and_what_did_not_run(tmp_path: Path) ->
         ("second", 3),
     ]
     assert record["not_run"] == ["third"]
-    assert record["checks"][1]["command"][-1] == "import sys; sys.exit(3)"
+    assert record["checks"][1]["commands"][0]["command"][-1] == (
+        "import sys; sys.exit(3)"
+    )
 
 
 def test_the_record_names_its_environment_and_tools(tmp_path: Path) -> None:
@@ -71,11 +75,11 @@ def test_run_checks_stops_at_the_first_failure_with_its_code(tmp_path: Path) -> 
     second = f"open({str(marker)!r}, 'w')"
     driver.write_text(
         "import sys\n"
-        f"sys.path.insert(0, {str(SCRIPTS)!r})\n"
-        "import run_checks\n"
+        f"sys.path.insert(0, {str(ROOT)!r})\n"
+        "from tools.verification import run_checks\n"
         "run_checks.CHECKS = (\n"
-        f"    ('first', [sys.executable, '-c', {failing!r}]),\n"
-        f"    ('second', [sys.executable, '-c', {second!r}]),\n"
+        f"    ('first', ([sys.executable, '-c', {failing!r}],)),\n"
+        f"    ('second', ([sys.executable, '-c', {second!r}],)),\n"
         ")\n"
         "sys.exit(run_checks.main())\n",
         encoding="utf-8",
@@ -88,3 +92,50 @@ def test_run_checks_stops_at_the_first_failure_with_its_code(tmp_path: Path) -> 
     assert result.returncode == 4
     assert "not run (stop-on-error): second" in result.stdout
     assert not marker.exists()
+
+
+def test_a_gate_stops_at_its_first_failing_verifier(tmp_path: Path) -> None:
+    driver = tmp_path / "driver.py"
+    record = tmp_path / "record.json"
+    marker = tmp_path / "second_verifier_ran"
+    second = f"open({str(marker)!r}, 'w')"
+    driver.write_text(
+        "import sys\n"
+        f"sys.path.insert(0, {str(ROOT)!r})\n"
+        "from tools.verification import run_checks\n"
+        "run_checks.CHECKS = (\n"
+        "    ('gate', (\n"
+        "        [sys.executable, '-c', 'import sys; sys.exit(1)'],\n"
+        f"        [sys.executable, '-c', {second!r}],\n"
+        "    )),\n"
+        "    ('next', ([sys.executable, '-c', 'pass'],)),\n"
+        ")\n"
+        "sys.exit(run_checks.main())\n",
+        encoding="utf-8",
+    )
+
+    result = subprocess.run(
+        [sys.executable, str(driver), "--record", str(record)],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+    assert result.returncode == 1
+    assert not marker.exists()
+    gates = json.loads(record.read_text("utf-8"))
+    assert [len(gate["commands"]) for gate in gates["checks"]] == [1]
+    assert gates["not_run"] == ["next"]
+
+
+def test_the_requirements_gate_runs_the_requirements_and_compliance_verifiers() -> None:
+    gates = dict(run_checks.CHECKS)
+
+    assert len(run_checks.CHECKS) == 7
+    assert [command[-1] for command in gates["requirements"]] == [
+        "tools.requirements.check_requirements_model",
+        "tools.governance.check_compliance",
+    ]
+    names = [command[-1] for commands in gates.values() for command in commands]
+    assert names.count("tools.governance.check_compliance") == 1

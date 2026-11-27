@@ -1,8 +1,9 @@
 """Ejecuta las siete verificaciones del proyecto, en orden y con stop-on-error.
 
-Cada verificación conserva su salida completa y su código de salida. Si una
-falla, las siguientes no se ejecutan y el script termina con ese código, para
-corregir la causa antes de seguir (sin commits, merges ni publicaciones).
+Cada verificación (gate) ejecuta uno o más verificadores; cada uno conserva su
+salida completa y su código de salida. Si uno falla, no se ejecuta nada más y
+el script termina con ese código, para corregir la causa antes de seguir (sin
+commits, merges ni publicaciones).
 
 Uso, desde la raíz del repositorio (Linux o Windows):
 
@@ -12,10 +13,10 @@ Uso, desde la raíz del repositorio (Linux o Windows):
 
 Con --record, escribe además un registro JSON de la ejecución: commit
 examinado, si el árbol de trabajo estaba limpio, fecha UTC, plataforma, versión
-de Python y de las herramientas, SHA-256 de uv.lock, y la orden, el código de
-salida y la duración de cada verificación ejecutada, con las que no se
-ejecutaron. El registro se escribe también si una verificación falla, y no
-cambia el código de salida.
+de Python y de las herramientas, SHA-256 de uv.lock, y por cada verificación
+ejecutada las órdenes de sus verificadores con su código de salida y su
+duración, con las verificaciones que no se ejecutaron. El registro se escribe
+también si una verificación falla, y no cambia el código de salida.
 """
 
 import hashlib
@@ -24,6 +25,7 @@ import platform
 import subprocess
 import sys
 import time
+from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -38,19 +40,28 @@ DOCS_COMMAND = [
     "docs/source",
     "docs/build/html",
 ]
-CHECKS: tuple[tuple[str, list[str]], ...] = (
-    ("format", ["ruff", "format", "--check", "."]),
-    ("lint", ["ruff", "check", "."]),
-    ("types", ["mypy"]),
-    ("architecture", ["lint-imports"]),
-    (
-        "requirements",
-        [sys.executable, "-m", "tools.requirements.check_requirements_model"],
-    ),
+REQUIREMENTS_COMMAND = [
+    sys.executable,
+    "-m",
+    "tools.requirements.check_requirements_model",
+]
+COMPLIANCE_COMMAND = [sys.executable, "-m", "tools.governance.check_compliance"]
+# Cada gate es una condición de control con uno o más verificadores, que se
+# ejecutan en orden con stop-on-error. El gate «requirements» agrupa la
+# consistencia documental del modelo de requisitos y la de la matriz de
+# cumplimiento: son verificadores distintos (responsabilidades distintas) que
+# antes estaban en un solo script, y el gate sigue fallando ante los mismos
+# defectos.
+CHECKS: tuple[tuple[str, tuple[list[str], ...]], ...] = (
+    ("format", (["ruff", "format", "--check", "."],)),
+    ("lint", (["ruff", "check", "."],)),
+    ("types", (["mypy"],)),
+    ("architecture", (["lint-imports"],)),
+    ("requirements", (REQUIREMENTS_COMMAND, COMPLIANCE_COMMAND)),
     # Construcción completa (-E: sin el entorno guardado, para que un aviso de
     # un documento sin cambios no desaparezca) y todo aviso es un error (-W).
-    ("docs", DOCS_COMMAND),
-    ("tests", ["pytest"]),
+    ("docs", (DOCS_COMMAND,)),
+    ("tests", (["pytest"],)),
 )
 
 
@@ -81,9 +92,25 @@ def tool_versions() -> dict[str, str | None]:
     return versions
 
 
-def write_record(
-    path: str, results: list[tuple[str, list[str], int, float]], exit_code: int
-) -> None:
+@dataclass
+class GateResult:
+    """Órdenes ejecutadas de un gate con su código de salida y su duración."""
+
+    name: str
+    runs: list[tuple[list[str], int, float]] = field(default_factory=list)
+
+    @property
+    def exit_code(self) -> int:
+        """Código de la primera orden que falló, o 0."""
+        return next((code for _, code, _ in self.runs if code != 0), 0)
+
+    @property
+    def seconds(self) -> float:
+        """Duración total de las órdenes ejecutadas."""
+        return sum(seconds for _, _, seconds in self.runs)
+
+
+def write_record(path: str, results: list[GateResult], exit_code: int) -> None:
     """Escribe el registro JSON de una ejecución de las verificaciones."""
     status = git_output("status", "--porcelain")
     lock = Path("uv.lock")
@@ -99,12 +126,19 @@ def write_record(
         ),
         "checks": [
             {
-                "name": name,
-                "command": command,
-                "exit_code": code,
-                "seconds": round(seconds, 1),
+                "name": result.name,
+                "commands": [
+                    {
+                        "command": command,
+                        "exit_code": code,
+                        "seconds": round(seconds, 1),
+                    }
+                    for command, code, seconds in result.runs
+                ],
+                "exit_code": result.exit_code,
+                "seconds": round(result.seconds, 1),
             }
-            for name, command, code, seconds in results
+            for result in results
         ],
         "not_run": [name for name, _ in CHECKS[len(results) :]],
         "exit_code": exit_code,
@@ -114,29 +148,40 @@ def write_record(
     )
 
 
+def run_gate(name: str, commands: tuple[list[str], ...]) -> GateResult:
+    """Ejecuta las órdenes de un gate en orden y se detiene en la que falle."""
+    result = GateResult(name)
+    for command in commands:
+        print(f"\n=== {name}: {' '.join(command)}", flush=True)
+        started = time.monotonic()
+        code = subprocess.run(command, check=False).returncode
+        result.runs.append((command, code, time.monotonic() - started))
+        if code != 0:
+            break
+    return result
+
+
 def main() -> int:
     """Ejecuta las verificaciones y devuelve el código de la primera que falle."""
     own = sys.argv[1 : sys.argv.index("--")] if "--" in sys.argv else sys.argv[1:]
     record = own[own.index("--record") + 1] if "--record" in own[:-1] else None
     pytest_arguments = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
-    results: list[tuple[str, list[str], int, float]] = []
-    for name, command in CHECKS:
+    results: list[GateResult] = []
+    for name, commands in CHECKS:
         if name == "tests":
-            command = [*command, *pytest_arguments]
-        print(f"\n=== {name}: {' '.join(command)}", flush=True)
-        started = time.monotonic()
-        return_code = subprocess.run(command, check=False).returncode
-        results.append((name, command, return_code, time.monotonic() - started))
-        if return_code != 0:
+            commands = tuple([*command, *pytest_arguments] for command in commands)
+        results.append(run_gate(name, commands))
+        if results[-1].exit_code != 0:
             break
     print("\n=== summary")
-    for name, _, return_code, seconds in results:
-        verdict = "PASSED" if return_code == 0 else f"FAILED (exit code {return_code})"
-        print(f"{name:<13} {verdict:<26} {seconds:6.1f} s")
+    for result in results:
+        code = result.exit_code
+        verdict = "PASSED" if code == 0 else f"FAILED (exit code {code})"
+        print(f"{result.name:<13} {verdict:<26} {result.seconds:6.1f} s")
     skipped = [name for name, _ in CHECKS[len(results) :]]
     if skipped:
         print(f"not run (stop-on-error): {', '.join(skipped)}")
-    exit_code = next((code for _, _, code, _ in results if code != 0), 0)
+    exit_code = next((r.exit_code for r in results if r.exit_code != 0), 0)
     if record:
         write_record(record, results, exit_code)
     return exit_code

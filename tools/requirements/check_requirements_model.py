@@ -65,15 +65,9 @@ Comprobaciones (todas con stop-on-error en el código de salida):
    capacidad que lo citan, y la matriz entre <!-- traceability-matrix:start -->
    y <!-- traceability-matrix:end --> coincide con la calculada.
 
-9. Cumplimiento (docs/source/project-management/compliance-matrix.md): cada
-   obligación de la tabla entre <!-- compliance-obligations:start --> y
-   <!-- compliance-obligations:end --> tiene un identificador I<instrucción>-<sección>
-   único y un estado conocido, y la vista por ámbitos entre
-   <!-- compliance-scopes:start --> y <!-- compliance-scopes:end --> coincide con
-   la derivada de ellas: el estado de un ámbito es el más grave de sus
-   obligaciones aplicables (NONCOMPLIANT, PENDING, NOT_VERIFIED, PARTIAL,
-   DEFERRED, SATISFIED), o NOT_APPLICABLE si no tiene ninguna. Con --write, la
-   vista se reescribe.
+La matriz de cumplimiento de las instrucciones operativas no es parte del
+modelo de requisitos: la verifica tools/governance/check_compliance.py, en el
+mismo gate «requirements» de run_checks.py.
 
 Estado de un flujo (alternativo o de excepción): la marca explícita
 `[estado: IMPLEMENTACIÓN]`, con los sufijos opcionales `; condicionado` y
@@ -109,6 +103,11 @@ import unicodedata
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
+
+from tools.documentation.generated_sections import (
+    generated_section_problems,
+    marked_rows,
+)
 
 DOCUMENTATION = Path("docs/source")
 THIRD_PARTY_DIRECTORY = Path("docs/source/knowledge-base/references")
@@ -484,26 +483,6 @@ def completeness_matrix(root: Path) -> str:
     return "\n".join(lines)
 
 
-def generated_section_problems(
-    root: Path, relative: Path, markers: tuple[str, str], expected: str, *, write: bool
-) -> list[str]:
-    """Diferencias entre una sección generada publicada y la calculada."""
-    path = root / relative
-    text = path.read_text("utf-8")
-    start, end = markers
-    if start not in text or end not in text:
-        return [f"{relative}: missing {start.split()[1].split(':')[0]} markers"]
-    before, rest = text.split(start, 1)
-    published, after = rest.split(end, 1)
-    if published.strip() == expected:
-        return []
-    if write:
-        path.write_text(f"{before}{start}\n{expected}\n{end}{after}", "utf-8")
-        return []
-    name = start.split()[1].split(":")[0]
-    return [f"{relative}: {name} is out of date (run with --write)"]
-
-
 def matrix_problems(root: Path, *, write: bool) -> list[str]:
     """Diferencias entre la matriz publicada y la calculada."""
     return generated_section_problems(
@@ -785,113 +764,6 @@ def design_problems(root: Path) -> list[str]:
                 " without automated tests"
             )
     return problems
-
-
-def marked_rows(text: str, name: str) -> list[list[str]] | None:
-    """Celdas de las filas de datos de una tabla entre marcadores."""
-    start, end = f"<!-- {name}:start -->", f"<!-- {name}:end -->"
-    if start not in text or end not in text:
-        return None
-    table = text.split(start, 1)[1].split(end, 1)[0]
-    rows = [
-        [cell.strip() for cell in line.strip().strip("|").split("|")]
-        for line in table.splitlines()
-        if line.startswith("|")
-    ]
-    return [row for row in rows[2:] if row]
-
-
-COMPLIANCE = Path("docs/source/project-management/compliance-matrix.md")
-OBLIGATION_TABLE = "compliance-obligations"
-SCOPES_START = "<!-- compliance-scopes:start -->"
-SCOPES_END = "<!-- compliance-scopes:end -->"
-OBLIGATION_ID = re.compile(r"^I\d{3}-\d{2,3}[a-z]?$")
-# Orden de precedencia: el estado consolidado de un ámbito es el primero de esta
-# lista presente entre sus obligaciones aplicables. Un ámbito con una sola
-# obligación pendiente o incumplida no puede figurar como satisfecho.
-COMPLIANCE_STATES = (
-    "NONCOMPLIANT",
-    "PENDING",
-    "NOT_VERIFIED",
-    "PARTIAL",
-    "DEFERRED",
-    "SATISFIED",
-)
-NOT_APPLICABLE_STATE = "NOT_APPLICABLE"
-
-
-def consolidated_state(states: list[str]) -> str:
-    """Estado de un ámbito derivado de los estados de sus obligaciones."""
-    applicable = [state for state in states if state != NOT_APPLICABLE_STATE]
-    if not applicable:
-        return NOT_APPLICABLE_STATE
-    return min(applicable, key=COMPLIANCE_STATES.index)
-
-
-def compliance_scopes(rows: list[list[str]]) -> str:
-    """Vista por ámbitos calculada a partir de las obligaciones individuales."""
-    scopes: dict[str, list[str]] = {}
-    for row in rows:
-        scopes.setdefault(row[4], []).append(row[5].strip("`"))
-    lines = [
-        "| Ámbito | Obligaciones | Aplicables | `SATISFIED` | `PARTIAL` "
-        "| `NONCOMPLIANT` | Otras | Estado consolidado |",
-        "|---|---|---|---|---|---|---|---|",
-    ]
-    for scope, states in scopes.items():
-        counts = Counter(states)
-        applicable = len(states) - counts[NOT_APPLICABLE_STATE]
-        others = applicable - counts["SATISFIED"] - counts["PARTIAL"]
-        others -= counts["NONCOMPLIANT"]
-        lines.append(
-            f"| {scope} | {len(states)} | {applicable} | {counts['SATISFIED']} "
-            f"| {counts['PARTIAL']} | {counts['NONCOMPLIANT']} | {others} "
-            f"| `{consolidated_state(states)}` |"
-        )
-    return "\n".join(lines)
-
-
-def obligation_row_problems(name: str, rows: list[list[str]]) -> list[str]:
-    """Filas de obligaciones con columnas, identificador o estado inválidos."""
-    problems: list[str] = []
-    known = {*COMPLIANCE_STATES, NOT_APPLICABLE_STATE}
-    for row in rows:
-        if len(row) != 8:
-            problems.append(f"{name}: {row[0]} has {len(row)} columns")
-            continue
-        if not OBLIGATION_ID.match(row[0]):
-            problems.append(f"{name}: invalid obligation id {row[0]!r}")
-        if row[5].strip("`") not in known:
-            problems.append(f"{name}: {row[0]} has unknown state {row[5]!r}")
-    problems.extend(
-        f"{name}: {identifier} is listed {count} times"
-        for identifier, count in sorted(Counter(row[0] for row in rows).items())
-        if count > 1
-    )
-    return problems
-
-
-def compliance_problems(root: Path, *, write: bool) -> list[str]:
-    """Obligaciones válidas y vista por ámbitos coincidente con ellas."""
-    name = COMPLIANCE.as_posix()
-    path = root / COMPLIANCE
-    if not path.exists():
-        return [f"{name}: missing"]
-    rows = marked_rows(path.read_text("utf-8"), OBLIGATION_TABLE)
-    if rows is None:
-        return [f"{name}: missing {OBLIGATION_TABLE} markers"]
-    if not rows:
-        return [f"{name}: {OBLIGATION_TABLE} has no obligation"]
-    problems = obligation_row_problems(name, rows)
-    if problems:
-        return problems
-    return generated_section_problems(
-        root,
-        COMPLIANCE,
-        (SCOPES_START, SCOPES_END),
-        compliance_scopes(rows),
-        write=write,
-    )
 
 
 def has_cycle(edges: dict[str, set[str]]) -> bool:
@@ -1223,7 +1095,6 @@ def main() -> int:
         *design_problems(root),
         *plan_problems(root),
         *decision_problems(root),
-        *compliance_problems(root, write=arguments.write),
     ]
     for problem in problems:
         print(problem)
