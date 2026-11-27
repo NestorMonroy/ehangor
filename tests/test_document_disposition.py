@@ -1,0 +1,134 @@
+import csv
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+SCRIPT = (
+    Path(__file__).parents[1] / "scripts" / "experiments" / "document_disposition.py"
+)
+HEADER = [
+    "path",
+    "responsibility",
+    "authority",
+    "state",
+    "disposition",
+    "target",
+    "justification",
+    "risks",
+    "tests",
+]
+DOCUMENTS = {
+    "docs/source/index.md": "# Inicio\n\n[Guía](area/guide.md#uno)\n",
+    "docs/source/area/guide.md": "# Guía\n\n[Inicio](../index.md)\n",
+    "README.md": "# Proyecto\n\n[Guía](docs/source/area/guide.md)\n",
+    "scripts/tool.py": 'GUIDE = "docs/source/area/guide.md"\n',
+}
+
+
+@pytest.fixture
+def repository(tmp_path: Path) -> Path:
+    root = tmp_path / "repository"
+    for name, text in DOCUMENTS.items():
+        (root / name).parent.mkdir(parents=True, exist_ok=True)
+        (root / name).write_text(text, "utf-8")
+    subprocess.run(["git", "init", "-q", str(root)], check=True)
+    subprocess.run(["git", "-C", str(root), "add", "."], check=True)
+    return root
+
+
+def write_data(path: Path, rows: list[dict[str, str]]) -> Path:
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=HEADER)
+        writer.writeheader()
+        writer.writerows(rows)
+    return path
+
+
+def row(path: str, disposition: str = "MOVE", target: str = "doc/x") -> dict[str, str]:
+    return {
+        "path": path,
+        "responsibility": "r",
+        "authority": "a",
+        "state": "s",
+        "disposition": disposition,
+        "target": target,
+        "justification": "j",
+        "risks": "",
+        "tests": "t",
+    }
+
+
+def run(
+    repository: Path, data: Path, output: Path | None = None
+) -> subprocess.CompletedProcess[str]:
+    command = [sys.executable, str(SCRIPT), "--repository", str(repository)]
+    command += ["--data", str(data)]
+    if output:
+        command += ["--output", str(output)]
+    return subprocess.run(command, capture_output=True, text=True, check=False)
+
+
+def test_a_complete_matrix_passes_and_measures_references(
+    repository: Path, tmp_path: Path
+) -> None:
+    data = write_data(tmp_path / "d.csv", [row("index.md"), row("area/guide.md")])
+    output = tmp_path / "out.md"
+
+    result = run(repository, data, output)
+
+    assert result.returncode == 0, result.stdout
+    guide = next(
+        line
+        for line in output.read_text("utf-8").splitlines()
+        if "area/guide.md" in line
+    )
+    cells = [cell.strip() for cell in guide.split("|")]
+    assert cells[6] == "`README.md`, `scripts/tool.py`"
+    assert cells[7] == "2"
+    assert cells[8] == "1"
+
+
+def test_a_missing_document_fails(repository: Path, tmp_path: Path) -> None:
+    data = write_data(tmp_path / "d.csv", [row("index.md")])
+
+    result = run(repository, data)
+
+    assert result.returncode == 1
+    assert "missing row: area/guide.md" in result.stdout
+
+
+def test_an_unknown_disposition_fails(repository: Path, tmp_path: Path) -> None:
+    rows = [row("index.md"), row("area/guide.md", disposition="KEEP")]
+
+    result = run(repository, write_data(tmp_path / "d.csv", rows))
+
+    assert result.returncode == 1
+    assert "unknown disposition 'KEEP'" in result.stdout
+
+
+def test_a_move_without_target_fails(repository: Path, tmp_path: Path) -> None:
+    rows = [row("index.md"), row("area/guide.md", target="")]
+
+    result = run(repository, write_data(tmp_path / "d.csv", rows))
+
+    assert result.returncode == 1
+    assert "MOVE without target: area/guide.md" in result.stdout
+
+
+def test_a_deferred_document_needs_no_target(repository: Path, tmp_path: Path) -> None:
+    rows = [row("index.md"), row("area/guide.md", disposition="DEFER", target="")]
+
+    assert run(repository, write_data(tmp_path / "d.csv", rows)).returncode == 0
+
+
+def test_an_empty_documentation_is_refused(tmp_path: Path) -> None:
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    subprocess.run(["git", "init", "-q", str(empty)], check=True)
+
+    result = run(empty, write_data(tmp_path / "d.csv", []))
+
+    assert result.returncode == 2
+    assert "REFUSED" in result.stdout

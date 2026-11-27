@@ -1,7 +1,7 @@
 # Estrategia documental
 
 - **Responsabilidad:** inventariar el sistema documental de ehangor, fijar la dirección hacia reStructuredText y las condiciones verificables de la transición, y evaluar una organización documental candidata, sin iniciar la conversión.
-- **Estado:** propuesta normativa de la instrucción ehangor 1.1.0 (§46 a §50), 2026-11-27. **La conversión masiva no se ha iniciado** y no está autorizada: los documentos Markdown vigentes son la autoridad hasta que se cumplan las condiciones del §5.
+- **Estado:** propuesta normativa de la instrucción ehangor 1.1.0 (§46 a §50), 2026-11-27, completada en la 1.1.1 (§43 a §50 y §60 a §63) con la raíz objetivo `doc/` (§8 a §13) y la preparación de la reorganización (§14 a §16). **Ni la migración física ni la conversión masiva se han iniciado**: los documentos Markdown de `docs/source/` son la autoridad hasta que se cumplan las condiciones del §5 y del §16.
 
 ## 1. Inventario documental
 
@@ -31,7 +31,7 @@ Población: archivos versionados bajo `docs/source/` el 2026-11-27 (`git ls-file
 | Elemento | Situación |
 |---|---|
 | Índices | `index.md` raíz y uno por área, con `toctree` (algunos con `:glob:`) |
-| Diagramas | 26 bloques Mermaid, convertidos en directivas por un gancho `source-read` de `conf.py`; `mermaid_version = "11.4.1"` |
+| Diagramas | 22 bloques Mermaid (cifra corregida en la 1.1.1; la 1.1.0 registró 26, y un recuento por bloque da 22; detalle en el §11), convertidos en directivas por un gancho `source-read` de `conf.py`; `mermaid_version = "11.4.1"` |
 | Plantillas | No hay plantillas documentales separadas ([modelo de productos, §1](../knowledge-base/methodology/work-product-model.md#1-productos-metodológicos)) |
 | Secciones generadas | 8 tablas entre marcas `<!-- nombre:start -->` y `<!-- nombre:end -->` en 6 documentos: `completeness-matrix`, `functional-requirements`, `traceability-matrix`, `uc-realization`, `platform-applicability`, `decision-register`, `e3-coverage`, `e3-dependencies` |
 | Evidencia | `quality/experiments/` (Markdown con resultados en JSON o texto) |
@@ -121,7 +121,7 @@ Y además: las siete verificaciones pasan y el clon limpio también.
 | Sphinx y tema | 8.2.3 y Furo | 8.2.3 y Furo | Gates que cargan Sphinx (`check_rst_sintaxis.py`) |
 | Formato | MyST | RST | RST (lo que verifica) |
 | PlantUML | No | `sphinxcontrib.plantuml` más la extensión propia `plantuml_cached.py`, que sirve SVG prerenderizados sin Java; 897 directivas; una hoja de estilos `plantuml-styles.puml` versionada (no hay JAR en el repositorio) | — |
-| Mermaid | 26 diagramas | No observado | — |
+| Mermaid | 22 diagramas | No observado | — |
 | Etiquetas y referencias | Anclas de GitHub | `autosectionlabel` y etiquetas | Gates de `:ref:` y `:doc:` |
 | Referencias rotas y huérfanos | Construcción con `-W` | Gates de Thyrox | `check_rst_referencias.py`, `check_rst_toctree.py` |
 
@@ -134,9 +134,9 @@ Y además: las siete verificaciones pasan y el clon limpio también.
 
 **PlantUML queda pendiente de cualificación:** requiere decidir cómo se renderiza (Java y JAR en la construcción, o SVG prerenderizados como en la referencia) y cómo se fija su versión. Ningún diagrama Mermaid se sustituye por obligación estética.
 
-## 7. Organización documental candidata
+## 7. Organización documental candidata (1.1.0)
 
-Matriz de disposición para una futura reorganización. **No se crea ningún directorio** en esta instrucción.
+Matriz de la 1.1.0, conservada como antecedente; la evaluación vigente con la raíz `doc/` está en el §9. **No se crea ningún directorio** en esta instrucción.
 
 | Área candidata (§50) | Hoy | Disposición | Condición |
 |---|---|---|---|
@@ -156,3 +156,155 @@ Matriz de disposición para una futura reorganización. **No se crea ningún dir
 | Incorporación | No existe: `README.md` y caso de desarrollo | Diferir | — |
 
 Ninguna estructura se declara definitiva sin reconciliar antes las autoridades actuales.
+
+## 8. Dirección documental aprobada (1.1.1, §43)
+
+El Responsable fija en la 1.1.1 esta dirección. **Su aprobación no autoriza la migración general**: esta instrucción la cualifica.
+
+| Elemento | Dirección | Estado en ehangor | Condición de adopción |
+|---|---|---|---|
+| Raíz documental | `doc/` | `docs/source/` | Inventario de dependencias (§14) y cambios del §16 |
+| Directorio `source/` | No se conserva | Existe | Ídem |
+| Sistema documental | Sphinx | Sphinx 8.2.3 | Ya cumplido |
+| Formato canónico propio | reStructuredText | Markdown con MyST | Condiciones del §5 |
+| Tema | Furo | Furo | Ya cumplido |
+| Directorio generado | `doc/_build/` | `docs/build/` | Un solo directorio de salida para la orden, `.gitignore` y `exclude_patterns`; el análisis de Sphinx muestra el problema de tener dos ([§3](../knowledge-base/research/sphinx-analysis.md#3-construcción-y-raíces-40)) |
+| Modelos UML formales | PlantUML preferente | Mermaid | Decidir renderizado y versión (§11) |
+| Referencias | Etiquetas estables y referencias semánticas | Anclas derivadas del título | Tabla de correspondencia de anclas (§5) |
+| Nombres | Estables, por responsabilidad | Ver [gestión de configuración](configuration-management.md#8-estándar-de-nombres-59) | Censo y disposición |
+| Versiones documentales | Gestión de configuración | [Gestión de configuración](configuration-management.md) | Aprobación de esa propuesta |
+| Plantillas | Metodológicas separadas de las de presentación | No hay ninguna de las dos | §10 |
+
+## 9. Estructura candidata con raíz `doc/` (1.1.1, §44 a §46)
+
+Cada área se juzga por contenido real, necesidad, autoridad y relaciones. **No se crea ningún directorio** ahora; `_build/` nunca se versiona y `_themes/` solo existiría con un tema propio.
+
+| Área candidata | Responsabilidad (§45) | Contenido real hoy | Disposición | Condición |
+|---|---|---|---|---|
+| `knowledge-base/` | Conocimiento y fundamentos | `knowledge-base/` (77 archivos; 59 de terceros) | Crear al migrar | — |
+| `standards/` | Normativa y convenciones | Disperso: caso de desarrollo, convenciones de código (ADR-0011), [gestión de configuración](configuration-management.md), modelo de verificación | `DEFER` | Reconciliar qué es normativa y qué es ingeniería; la referencia separa principio, estándar, procedimiento y restricción ([kaupamex, §13](../knowledge-base/research/kaupamex-analysis.md)). Prioridad de cualificación de esta etapa (§46) |
+| `business/` | Negocio y valor | 3 archivos | Crear al migrar | — |
+| `product/` | Identidad, visión, alcance, evolución | 3 archivos | Crear al migrar | — |
+| `analysis/` | Problema y modelos | 7 archivos | Crear al migrar | — |
+| `requirements/` | Requisitos y su ciclo de vida | 51 archivos | Crear al migrar, en el último paso (§16) | Lector RST del verificador |
+| `project-management/` | Gobierno, planificación y continuidad | 18 archivos | Crear al migrar | — |
+| `engineering/` | Prácticas y procedimientos de ingeniería | 9 archivos (con los dos creados en la 1.1.1) | Crear al migrar | Separar la normativa a `standards/` cuando se cualifique |
+| `architecture/` | Arquitectura existente y conocimiento preservado | 45 archivos | Crear al migrar | — |
+| `quality/` | Cualificación, pruebas y evidencia | 15 archivos | Crear al migrar | — |
+| `distribution/` | Empaquetado y distribución | Ninguno propio | `DEFER` | Decisión de canales (D-27) |
+| `compliance/` | Licencias y obligaciones **externas** | `LICENSE`, manifiesto de ffmpeg, registro de dependencias | `DEFER` | Cualificación comercial de la build de ffmpeg. **No** reúne el cumplimiento de instrucciones, que sigue en `project-management/compliance-matrix` |
+| `operations/` | Operación y mantenimiento | Un procedimiento (actualizar yt-dlp) | `DEFER` | Más de un procedimiento operativo |
+| `development/` | Guías para desarrolladores | `README.md` y caso de desarrollo | `DEFER` | — |
+| `usage/`, `tutorial/`, `man/` | Uso, aprendizaje, referencia de órdenes | Ninguno: la CLI existe pero no hay guía aprobada | `NOT_APPLICABLE` en esta etapa | No se escriben tutoriales ni manuales de capacidades no aprobadas (§46) |
+| `changes/` | Historial de versiones **del producto** | Ninguno: no hay publicaciones | `NOT_APPLICABLE` | Primera publicación. Las versiones de instrucciones **no** son versiones del producto |
+| `glossary.rst` | Navegación del vocabulario | `architecture/00-vocabulary.md` | Ver §12 | — |
+| `authors.rst`, `faq.rst`, `support.rst` | — | Ninguno | `NOT_APPLICABLE` | Sin contenido real |
+| `conf.py`, `Makefile`, `make.bat`, `index.rst` | Configuración y entrada | `conf.py` e `index.md` | `conf.py` e índice: mover. `Makefile` y `make.bat`: `NOT_APPLICABLE` | La construcción sigue por `uv` y `run_checks.py`; no se añaden órdenes paralelas |
+| `_static/`, `_templates/`, `_themes/` | Presentación | Ninguno | Solo si hacen falta | — |
+
+**Prioridad de la etapa (§46):** cualificar base cognitiva, normativa, negocio, producto, análisis, requisitos, gestión y calidad. Ingeniería, arquitectura, operaciones y distribución se **preservan** como están.
+
+## 10. Plantillas (1.1.1, §47)
+
+| Tipo | Ubicación objetivo | Contenido | Hoy |
+|---|---|---|---|
+| Presentación | `doc/_templates/` | Plantillas Jinja o HTML de Sphinx | Ninguna |
+| Metodológicas | `doc/standards/templates/` | Estructura de requisitos, casos de uso, reglas, decisiones, hallazgos, riesgos, evidencias | Ninguna separada: la estructura del UC la fija ADR-0014 y la de cada catálogo, su propio documento |
+
+No se mezclan las dos. Una plantilla metodológica solo se crea con un verificador que la compruebe o un artefacto real que la use; la referencia muestra el riesgo de plantillas duplicadas (dos de ADR en dos áreas, [kaupamex](../knowledge-base/research/kaupamex-analysis.md)).
+
+## 11. Recursos gráficos (1.1.1, §48)
+
+**Inventario:** 22 bloques Mermaid en 10 documentos; ninguna imagen ni fuente PlantUML.
+
+| Clase | Diagramas actuales | Tipo Mermaid | Ubicación objetivo |
+|---|---|---|---|
+| Recursos de presentación | Ninguno | — | `doc/_static/` |
+| Imágenes documentales | Ninguna | — | Junto al documento que las usa |
+| Diagramas de análisis | Contexto, procesos, dominio | `flowchart`, `flowchart`, `classDiagram` | En su documento; el dominio es **modelo UML** |
+| Modelos UML | Dominio; clases, estados y secuencias de la arquitectura (`01-…`, `02-…`); estados de requisitos | `classDiagram` (2), `stateDiagram-v2` (2), `sequenceDiagram` (5), `erDiagram` (1) | Candidatos a PlantUML, con la fuente editable junto al documento |
+| Diagramas de procesos | Procesos de negocio, validación, plan de E3, modelo de UC, análisis de causas | `flowchart` (5), `ishikawa-beta` (1) | Mermaid |
+| Arquitectura existente | `01-…` y `03-…` | `graph` (2), `flowchart` (3) | Mermaid, preservados |
+| Artefactos generados | Ninguno versionado | — | Generados en la construcción |
+
+Ningún diagrama se mueve a `_static/` por ser un diagrama: un modelo conserva su fuente editable en su documento, su autoridad y sus relaciones. **Sustitución por PlantUML:** solo para los 10 modelos UML formales, uno a uno, cuando se decida entre generar en la construcción (exige Java y el JAR en cada entorno) o versionar la salida con una regla que la regenere desde la fuente, como hace Sphinx con su único `.puml` ([análisis de Sphinx, §8](../knowledge-base/research/sphinx-analysis.md#8-gráficos-plantillas-y-presentación-39)).
+
+## 12. Glosario (1.1.1, §49)
+
+**Autoridad actual:** `architecture/00-vocabulary.md`, declarado diccionario canónico (una palabra por concepto). El [modelo conceptual](../analysis/domain-model.md) remite a él y no define de nuevo. Las 22 entradas de `references/clean-code-guidelines/glossary/` son material de terceros y no forman parte del vocabulario propio.
+
+| Vocabulario | Dónde está hoy |
+|---|---|
+| Metodológico | [Modelo de productos de trabajo](../knowledge-base/methodology/work-product-model.md), [relaciones](../knowledge-base/traceability/semantic-relations.md), §4 del vocabulario («Conceptos del proceso») |
+| Del negocio | [Objetivos y modelo de negocio](../business/index.md) |
+| Del dominio | §1 del vocabulario |
+| De la solución | §2 y §3 del vocabulario (ejecución y estructura) |
+| Técnico | §5 a §7 del vocabulario (verbos de datos, forma, terceros) |
+
+**Propuesta:** al migrar, `doc/glossary.rst` **sustituye** al vocabulario con la directiva `glossary` (una entrada por término, en secciones por tipo de vocabulario) y los documentos lo citan con `:term:`. No conviven dos glosarios: el vocabulario se convierte, no se copia. El glosario nombra y define; el modelo conceptual sigue siendo quien relaciona los conceptos.
+
+## 13. Navegación (1.1.1, §50)
+
+Navegación candidata por necesidad del lector, no por carpeta: cinco `toctree` con título en `doc/index.rst`.
+
+| Bloque | Documentos de entrada |
+|---|---|
+| Fundamentos y normativa | Base de conocimiento; normativa cuando exista |
+| Negocio y producto | Negocio; visión y hoja de ruta |
+| Análisis y requisitos | Análisis; requisitos; trazabilidad |
+| Gestión del proyecto | Gobierno, planes, cumplimiento, continuidad, sucesión |
+| Ingeniería y calidad | Ingeniería, arquitectura, calidad |
+| Referencias | Glosario, material de terceros, inventario de referencias |
+
+**Criterios de documento no navegable:** (1) fuera de todo `toctree` (la construcción con `-W` ya falla); (2) solo alcanzable con `:hidden:` o `:glob:` sin estar enlazado desde ningún documento; (3) material de terceros sin entrada en el índice de referencias. El (1) ya es ejecutable; el (2) y el (3) se comprobarían con el detector de `toctree` del §5.
+
+## 14. Dependencias de rutas (1.1.1, §60)
+
+Búsqueda de `docs/`, `docs/source`, `docs/build` y referencias a `.md` en todos los archivos versionados fuera de `docs/` y en los documentos, el 2026-11-27. No hay CI ni `Makefile` en el repositorio; los ganchos (`scripts/hooks/`, `scripts/git_hooks.py`) no dependen de rutas documentales.
+
+| Origen | Dependencia | Efecto de pasar a `doc/` sin `source/` |
+|---|---|---|
+| `scripts/run_checks.py` | `DOCS_COMMAND` construye `docs/source` en `docs/build/html` | Cambiar las dos rutas |
+| `docs/source/conf.py` | `REPOSITORY_ROOT = Path(__file__).resolve().parents[2]`: supone dos niveles hasta la raíz; `source_suffix` solo `.md`; `exclude_patterns` | `parents[1]` en `doc/conf.py`; añadir `.rst`; excluir `_build` |
+| `scripts/check_requirements_model.py` | 18 constantes `Path("docs/source/…")`; `rglob("*.md")` y `glob("uc-*.md")`; `REQUIRED_INPUTS`; docstring con las rutas | Rutas y sufijos (§15) |
+| `tests/test_check_requirements_model.py` | 47 apariciones de `docs/source` en los datos de prueba | Cambiar junto con el verificador |
+| `tests/test_documentation_build.py` | Copia `docs/source/conf.py` a `tmp/docs/source/` | Cambiar ruta y profundidad |
+| `scripts/experiments/reference_inventory.py` | Ejemplo de uso con `docs/source/…` en el docstring | Actualizar el ejemplo |
+| `scripts/experiments/predecessor_disposition.py` | Tabla de correspondencia del predecesor (`doc/…` → `docs/source/…`) y salida en `docs/source/…` | **No cambiar**: es la evidencia de una disposición histórica. El predecesor ya usaba `doc/` |
+| `scripts/windows/validation_campaign.ps1` | Comentario con la ruta del documento de la campaña | Actualizar el comentario |
+| `pyproject.toml` | `extend-exclude` de Ruff: `docs/build`, `docs/source/**/*.md` | Cambiar las dos |
+| `.gitignore` | `/docs/build/` | `/doc/_build/` |
+| `README.md` | 13 enlaces a `docs/source/…` (índice general, 9 índices de área y 3 documentos) y la orden de construcción | Cambiar |
+| `third_party/ffmpeg/SOURCE.md` | Enlaces a ADR-0018 y ADR-0038 con `../../docs/source/…` | Cambiar |
+| Documentos de `docs/source/` | 16 documentos citan la ruta `docs/source` en el texto (ejemplos, evidencias, órdenes); 1 enlace relativo sale de `docs/source` hacia `scripts/`; 2 enlaces absolutos a GitHub apuntan a `third_party/ffmpeg` | Los del texto, según sean vigentes o históricos (§16); el enlace relativo cambia de profundidad |
+| Enlaces internos | 1 168 enlaces a `.md` entre documentos | Siguen válidos si se mueve el árbol entero sin cambiar rutas relativas; cambian al convertir a RST |
+| Evidencia | Resultados JSON en `quality/experiments/`, excluidos de la construcción | Se mueven con su documento |
+
+La disposición de cada documento está en la [matriz de disposición documental](document-disposition.md).
+
+## 15. Compatibilidad de los verificadores (1.1.1, §63)
+
+| Mecanismo | Depende de | Debe cambiar antes de adoptar RST en exclusiva |
+|---|---|---|
+| `check_requirements_model.py` | Markdown (enlaces, encabezados `##`, tablas con barras, listas, marcas en comentarios HTML), rutas fijas (18 constantes), identificadores por expresión regular, anclas de GitHub (`github_anchor`) | Un lector por formato que produzca el mismo modelo, y rutas desde una sola raíz configurable (§3) |
+| `run_checks.py` | Las dos rutas de construcción | Solo las rutas |
+| `test_check_requirements_model.py` | Documentos Markdown de prueba en `docs/source/` | Repetir cada prueba con su documento RST equivalente; las mismas poblaciones con los dos lectores |
+| `test_documentation_build.py` | `conf.py` en `docs/source/`; documentos `.md`; MyST | Ruta, profundidad de `conf.py` y casos RST |
+| `conf.py` | MyST y `myst_heading_slug_func` del verificador | Mantener MyST mientras haya Markdown (terceros, transición); etiquetas en RST |
+
+**No se retira ningún Markdown** hasta demostrar, con las salidas del verificador, que se conservan identificadores, estados, relaciones, criterios y enlaces (§5).
+
+## 16. Separación de cambios (1.1.1, §62)
+
+Seis clases de cambio, cada una en commits propios y verificables por separado, en este orden:
+
+| Orden | Clase | Contenido | Verificación independiente |
+|---|---|---|---|
+| 1 | Corrección de mecanismos | Raíz configurable en el verificador, `conf.py` sin profundidad fija, lector RST con pruebas | Las 7 verificaciones sin mover nada |
+| 2 | Reorganización física | `git mv docs/source doc` y las rutas del §14 | Mismas poblaciones del verificador antes y después; construcción con `-W`; diferencia solo de renombrados |
+| 3 | Cambios de formato | Conversión a RST por áreas (§5) | Poblaciones idénticas por área |
+| 4 | Reconciliación semántica | Mover contenido entre áreas (`standards/`), fusionar o dividir | Matriz de disposición y trazabilidad |
+| 5 | Navegación | Índices y `toctree` del §13 | Construcción con `-W`; 0 huérfanos |
+| 6 | Retirada de autoridades anteriores | Borrar el Markdown convertido; renombrar registros (`final-report.md`) | Condiciones del §5 |
+
+Mezclar 2 y 3 en un commit impediría comprobar que el movimiento no perdió contenido: `git` deja de reconocer el renombrado cuando el contenido cambia a la vez.

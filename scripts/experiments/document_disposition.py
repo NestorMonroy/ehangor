@@ -1,0 +1,238 @@
+"""Matriz de disposición documental: una fila por archivo de la documentación.
+
+Lee un CSV con los campos que decide una persona (ruta, responsabilidad,
+autoridad, estado, disposición, destino, justificación, riesgos, pruebas) y
+comprueba que corresponda uno a uno con los archivos de la raíz documental
+(versionados o nuevos sin ignorar). Calcula los campos que se pueden medir:
+formato, referencias entrantes y salientes (enlaces relativos de Markdown entre
+documentos, más README.md y los Markdown de third_party/) y dependencias (otros
+archivos versionados que citan la ruta completa). Si todo corresponde, escribe
+el resumen y la tabla.
+
+Uso, desde la raíz del repositorio:
+
+    uv run python scripts/experiments/document_disposition.py
+        --data docs/source/engineering/document-disposition.csv
+        --output docs/source/engineering/document-disposition.md
+
+Salidas: 0 si el CSV corresponde a la población y cada fila es válida; 1 si
+falta o sobra un archivo, una disposición es desconocida o falta un dato
+obligatorio; 2 (sin veredicto) si no se puede leer la población o está vacía.
+Si el documento de salida contiene las marcas <!-- document-disposition:start
+--> y <!-- document-disposition:end -->, solo reescribe lo que hay entre
+ellas. No es código de producción.
+"""
+
+import argparse
+import csv
+import re
+import subprocess
+import sys
+from collections import Counter
+from pathlib import Path, PurePosixPath
+from typing import Any
+
+DISPOSITIONS = (
+    "PRESERVE",
+    "MOVE",
+    "RENAME",
+    "UPDATE",
+    "SPLIT",
+    "MERGE",
+    "ARCHIVE",
+    "EXCLUDE",
+    "DEFER",
+)
+NEEDS_TARGET = {"MOVE", "RENAME", "UPDATE", "SPLIT", "MERGE", "ARCHIVE"}
+REQUIRED = ("responsibility", "authority", "state", "justification", "tests")
+FORMATS = {
+    ".md": "Markdown",
+    ".json": "JSON",
+    ".txt": "Texto",
+    ".py": "Python",
+    ".csv": "CSV",
+}
+LINK = re.compile(r"\]\(([^)\s]+)\)")
+REFUSED = 2
+
+
+def listed_files(repository: Path, *paths: str) -> list[str]:
+    """Archivos versionados o nuevos sin ignorar bajo las rutas dadas."""
+    result = subprocess.run(
+        [
+            *("git", "-C", str(repository), "ls-files"),
+            *("--cached", "--others", "--exclude-standard", "--", *paths),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        raise OSError(result.stderr.strip() or "git ls-files failed")
+    return sorted(set(result.stdout.split()))
+
+
+def link_targets(repository: Path, document: str) -> set[str]:
+    """Rutas del repositorio a las que enlaza un documento Markdown."""
+    text = (repository / document).read_text("utf-8")
+    targets = set()
+    for raw in LINK.findall(text):
+        if raw.startswith(("http:", "https:", "mailto:", "#")):
+            continue
+        relative = raw.split("#", 1)[0]
+        if not relative:
+            continue
+        joined = PurePosixPath(document).parent / relative
+        parts: list[str] = []
+        for part in joined.parts:
+            if part == "..":
+                if parts:
+                    parts.pop()
+            elif part != ".":
+                parts.append(part)
+        targets.add("/".join(parts))
+    return targets
+
+
+def measured(
+    repository: Path, root: str, population: list[str]
+) -> dict[str, dict[str, Any]]:
+    """Formato, referencias y dependencias de cada archivo de la población."""
+    linking = [f"{root}/{p}" for p in population if p.endswith(".md")]
+    linking += [
+        p
+        for p in listed_files(repository, "README.md", "third_party")
+        if p.endswith(".md")
+    ]
+    outgoing = {doc: link_targets(repository, doc) - {doc} for doc in linking}
+    others = [
+        p
+        for p in listed_files(repository, ".")
+        if not p.startswith(f"{root}/")
+        and (repository / p).is_file()
+        and p.endswith((".py", ".toml", ".ps1", ".sh", ".md", ".gitignore"))
+    ]
+    texts = {p: (repository / p).read_text("utf-8", errors="replace") for p in others}
+    result = {}
+    for path in population:
+        full = f"{root}/{path}"
+        result[path] = {
+            "format": FORMATS.get(PurePosixPath(path).suffix, "Otro"),
+            "incoming": sum(full in targets for targets in outgoing.values()),
+            "outgoing": len(outgoing.get(full, set())),
+            "dependencies": sorted(p for p, text in texts.items() if full in text),
+        }
+    return result
+
+
+def row_problems(population: list[str], rows: list[dict[str, str]]) -> list[str]:
+    """Archivos sin fila, filas sin archivo, duplicados y filas inválidas."""
+    listed = Counter(row["path"] for row in rows)
+    problems = [f"missing row: {p}" for p in sorted(set(population) - set(listed))]
+    problems += [f"not a document: {p}" for p in sorted(set(listed) - set(population))]
+    problems += [f"listed {n} times: {p}" for p, n in sorted(listed.items()) if n > 1]
+    for row in rows:
+        if row["disposition"] not in DISPOSITIONS:
+            problems.append(
+                f"unknown disposition {row['disposition']!r}: {row['path']}"
+            )
+        if row["disposition"] in NEEDS_TARGET and not row["target"]:
+            problems.append(f"{row['disposition']} without target: {row['path']}")
+        problems += [
+            f"empty {field}: {row['path']}" for field in REQUIRED if not row[field]
+        ]
+    return problems
+
+
+def render(rows: list[dict[str, str]], facts: dict[str, dict[str, Any]]) -> str:
+    """Resumen por área y disposición, y tabla completa."""
+
+    def area(path: str) -> str:
+        return path.split("/", 1)[0] if "/" in path else "(raíz)"
+
+    areas = sorted({area(r["path"]) for r in rows})
+    counts = Counter((area(r["path"]), r["disposition"]) for r in rows)
+    used = [d for d in DISPOSITIONS if any(r["disposition"] == d for r in rows)]
+    lines = [
+        f"Archivos: **{len(rows)}**.",
+        "",
+        "| Área | Total | " + " | ".join(f"`{d}`" for d in used) + " |",
+        "|---|---|" + "---|" * len(used),
+    ]
+    for name in areas:
+        total = sum(counts[(name, d)] for d in DISPOSITIONS)
+        cells = " | ".join(str(counts[(name, d)]) for d in used)
+        lines.append(f"| {name} | {total} | {cells} |")
+    totals = " | ".join(str(sum(counts[(a, d)] for a in areas)) for d in used)
+    lines += [f"| **Total** | **{len(rows)}** | {totals} |", ""]
+    lines += [
+        "| Ruta actual | Responsabilidad | Autoridad | Formato | Estado "
+        "| Dependencias | Entrantes | Salientes | Disposición | Destino candidato "
+        "| Justificación | Riesgos | Pruebas necesarias |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+    ]
+    for row in sorted(rows, key=lambda r: r["path"]):
+        fact = facts[row["path"]]
+        dependencies = ", ".join(f"`{d}`" for d in fact["dependencies"]) or "—"
+        target = f"`{row['target']}`" if row["target"] else "—"
+        lines.append(
+            f"| `{row['path']}` | {row['responsibility']} | {row['authority']} "
+            f"| {fact['format']} | {row['state']} | {dependencies} "
+            f"| {fact['incoming']} | {fact['outgoing']} | `{row['disposition']}` "
+            f"| {target} | {row['justification']} | {row['risks'] or '—'} "
+            f"| {row['tests']} |"
+        )
+    return "\n".join(lines) + "\n"
+
+
+START = "<!-- document-disposition:start -->"
+END = "<!-- document-disposition:end -->"
+
+
+def write_output(path: Path, table: str) -> None:
+    """Escribe la tabla entre las marcas del documento, o el archivo completo."""
+    text = path.read_text("utf-8") if path.exists() else ""
+    if START in text and END in text:
+        before, rest = text.split(START, 1)
+        after = rest.split(END, 1)[1]
+        path.write_text(f"{before}{START}\n{table}{END}{after}", "utf-8")
+    else:
+        path.write_text(table, "utf-8")
+
+
+def main() -> int:
+    """Comprueba la correspondencia y escribe la matriz."""
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--repository", type=Path, default=Path())
+    parser.add_argument("--root", default="docs/source")
+    parser.add_argument("--data", type=Path, required=True)
+    parser.add_argument("--output", type=Path)
+    arguments = parser.parse_args()
+    root = arguments.root.rstrip("/")
+    try:
+        files = listed_files(arguments.repository, root)
+    except OSError as error:
+        print(f"REFUSED: cannot list the documentation ({error})")
+        return REFUSED
+    population = [p.removeprefix(f"{root}/") for p in files]
+    if not population:
+        print("REFUSED: empty population")
+        return REFUSED
+    with arguments.data.open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    problems = row_problems(population, rows)
+    for problem in problems:
+        print(problem)
+    print(
+        f"population: {len(population)}; rows: {len(rows)}; problems: {len(problems)}"
+    )
+    if problems:
+        return 1
+    if arguments.output:
+        facts = measured(arguments.repository, root, population)
+        write_output(arguments.output, render(rows, facts))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

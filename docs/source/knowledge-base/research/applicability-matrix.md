@@ -91,7 +91,7 @@
 | 9 | Objetivos de negocio | `ADAPT` | Implementado | Preliminar | Objetivos pendientes (PR-06) | 1.4.0 | Disponible | Contrastado con PMBOK 8 |
 | 10 | — | `NOT_APPLICABLE` | No procede | — | No requiere | — | Disponible | Histórico y contradictorio |
 | 11 | Especificaciones de UC | `PRESERVE` | Implementado | Cualificado (verificador y pruebas) | No requiere | — | Disponible | ehangor ya tiene estructura verificada |
-| 12 | Gobierno y caso de desarrollo; no hay área normativa | `ADAPT` | No implementado | Preliminar | Pendiente | 1.2.0 | Parcial | Separar principios, estándares y procedimientos si su volumen lo justifica ([estrategia documental, §7](../../engineering/documentation-strategy.md#7-organización-documental-candidata)) |
+| 12 | Gobierno y caso de desarrollo; no hay área normativa | `ADAPT` | No implementado | Preliminar | Pendiente | 1.2.0 | Parcial | Separar principios, estándares y procedimientos si su volumen lo justifica ([estrategia documental, §7](../../engineering/documentation-strategy.md#7-organización-documental-candidata-110)) |
 | 13 | Instrucciones y gobierno | `NOT_EVALUATED` | — | — | — | 1.2.0 | Parcial | Requiere leerlo completo; su cláusula «el estado heredado incorrecto se corrige en el caso actual» coincide con la práctica de la 1.1.0 |
 | 14 | Estructura fijada por el verificador | `NOT_APPLICABLE` como plantillas sueltas | No procede | — | No requiere | — | Disponible | Sin verificador, la plantilla y el producto divergen (F-18) |
 | 15 | Procedimientos de `engineering/` | `NOT_EVALUATED` | — | — | — | 1.2.0 | Ausente | Solo se leyeron sus nombres |
