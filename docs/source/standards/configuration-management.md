@@ -56,7 +56,7 @@ Discriminador: **¿el documento sobrevive a la ejecución que lo produjo?** Si s
 |---|---|---|---|---|---|---|
 | `compliance-matrix.md` (antes `succession/compliance-1-0-0.md`) | Cumplimiento de todas las instrucciones por obligación | Única del cumplimiento | Canónica | Ninguno: la vista por ámbitos se genera | Plan de continuidad, informes históricos, trazabilidad | Se actualiza en cada instrucción; el verificador la comprueba |
 | `succession/report-1-1-0.md` | Ejecución de la 1.1.0 | Ninguna vigente | Histórica | Sus cifras del cumplimiento, válidas para su fecha | Índice de sucesión | Inmutable salvo enlaces rotos por movimientos |
-| `succession/final-report.md` | Ejecución de la 1.0.0 | Ninguna vigente | Histórica | Ídem | Índice de sucesión, plan de continuidad | Ídem. Su nombre no dice de qué ejecución es; renombrarlo a un nombre con la ejecución exige actualizar sus referencias y queda para la reorganización ([disposición](document-disposition.md)) |
+| `succession/final-report.md` | Ejecución de la 1.0.0 | Ninguna vigente | Histórica | Ídem | Índice de sucesión, plan de continuidad | Ídem. Su nombre no dice de qué ejecución es; renombrarlo a un nombre con la ejecución exige actualizar sus referencias y queda para la reorganización ([disposición](../engineering/document-disposition.md)) |
 
 **En la 1.1.1 no se crean** `compliance-1-1-1.md` ni `report-1-1-1.md`. El cierre de esta instrucción se registra en la matriz de cumplimiento (obligaciones `I111-…`) y en la evidencia de cierre ([política de evidencia](../quality/verification-model.md#9-política-de-evidencia)); su informe es la respuesta final de la ejecución, que no se versiona como autoridad.
 
@@ -67,7 +67,7 @@ Git es el mecanismo de control de versiones. **No sustituye** los estados de apr
 | Aspecto | Criterio |
 |---|---|
 | Identificación | Elemento de configuración: todo documento canónico, código, prueba, manifiesto y dato versionado. Se identifica por su ruta estable; los requisitos y decisiones, además, por su identificador |
-| Revisión | Cada cambio es un commit con mensaje que explica el porqué; un cambio por responsabilidad (§62 de la instrucción; [estrategia documental](documentation-strategy.md#16-separación-de-cambios-111-62)) |
+| Revisión | Cada cambio es un commit con mensaje que explica el porqué; un cambio por responsabilidad (§62 de la instrucción; [estrategia documental](../engineering/documentation-strategy.md#16-separación-de-cambios-111-62)) |
 | Estado | Lo declara el propio artefacto (cabecera del documento o columna del catálogo) con un vocabulario fijo; el estado no se infiere del historial |
 | Autoridad | Una sola por responsabilidad; las vistas derivadas se generan y el verificador rechaza la copia manual |
 | Aprobación | Decisión del Responsable registrada en el artefacto o en el registro de decisiones (`D-n`); BABOK 5.5 |

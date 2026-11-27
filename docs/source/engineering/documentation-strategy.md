@@ -171,8 +171,8 @@ El Responsable fija en la 1.1.1 esta dirección. **Su aprobación no autoriza la
 | Directorio generado | `doc/_build/` | `docs/build/` | Un solo directorio de salida para la orden, `.gitignore` y `exclude_patterns`; el análisis de Sphinx muestra el problema de tener dos ([§3](../knowledge-base/research/sphinx-analysis.md#3-construcción-y-raíces-40)) |
 | Modelos UML formales | PlantUML preferente | Mermaid | Decidir renderizado y versión (§11) |
 | Referencias | Etiquetas estables y referencias semánticas | Anclas derivadas del título | Tabla de correspondencia de anclas (§5) |
-| Nombres | Estables, por responsabilidad | Ver [gestión de configuración](configuration-management.md#8-estándar-de-nombres-59) | Censo y disposición |
-| Versiones documentales | Gestión de configuración | [Gestión de configuración](configuration-management.md) | Aprobación de esa propuesta |
+| Nombres | Estables, por responsabilidad | Ver [gestión de configuración](../standards/configuration-management.md#8-estándar-de-nombres-59) | Censo y disposición |
+| Versiones documentales | Gestión de configuración | [Gestión de configuración](../standards/configuration-management.md) | Aprobación de esa propuesta |
 | Plantillas | Metodológicas separadas de las de presentación | No hay ninguna de las dos | §10 |
 
 ## 9. Estructura candidata con raíz `doc/` (1.1.1, §44 a §46)
@@ -182,7 +182,7 @@ Cada área se juzga por contenido real, necesidad, autoridad y relaciones. **No 
 | Área candidata | Responsabilidad (§45) | Contenido real hoy | Disposición | Condición |
 |---|---|---|---|---|
 | `knowledge-base/` | Conocimiento y fundamentos | `knowledge-base/` (77 archivos; 59 de terceros) | Crear al migrar | — |
-| `standards/` | Normativa y convenciones | Disperso: caso de desarrollo, convenciones de código (ADR-0011), [gestión de configuración](configuration-management.md), modelo de verificación | `DEFER` | Reconciliar qué es normativa y qué es ingeniería; la referencia separa principio, estándar, procedimiento y restricción ([kaupamex, §13](../knowledge-base/research/kaupamex-analysis.md)). Prioridad de cualificación de esta etapa (§46) |
+| `standards/` | Normativa y convenciones | Disperso: caso de desarrollo, convenciones de código (ADR-0011), [gestión de configuración](../standards/configuration-management.md), modelo de verificación | `DEFER` | Reconciliar qué es normativa y qué es ingeniería; la referencia separa principio, estándar, procedimiento y restricción ([kaupamex, §13](../knowledge-base/research/kaupamex-analysis.md)). Prioridad de cualificación de esta etapa (§46) |
 | `business/` | Negocio y valor | 3 archivos | Crear al migrar | — |
 | `product/` | Identidad, visión, alcance, evolución | 3 archivos | Crear al migrar | — |
 | `analysis/` | Problema y modelos | 7 archivos | Crear al migrar | — |
