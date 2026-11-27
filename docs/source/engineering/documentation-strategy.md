@@ -278,9 +278,11 @@ Búsqueda de `docs/`, `docs/source`, `docs/build` y referencias a `.md` en todos
 | `.gitignore` | `/docs/build/` | `/doc/_build/` |
 | `README.md` | 13 enlaces a `docs/source/…` (índice general, 9 índices de área y 3 documentos) y la orden de construcción | Cambiar |
 | `third_party/ffmpeg/SOURCE.md` | Enlaces a ADR-0018 y ADR-0038 con `../../docs/source/…` | Cambiar |
-| Documentos de `docs/source/` | 16 documentos citan la ruta `docs/source` en el texto (ejemplos, evidencias, órdenes); 1 enlace relativo sale de `docs/source` hacia `scripts/`; 2 enlaces absolutos a GitHub apuntan a `third_party/ffmpeg` | Los del texto, según sean vigentes o históricos (§16); el enlace relativo cambia de profundidad |
-| Enlaces internos | 1 168 enlaces a `.md` entre documentos | Siguen válidos si se mueve el árbol entero sin cambiar rutas relativas; cambian al convertir a RST |
+| Documentos de `docs/source/` | 34 documentos citan la ruta `docs/source` en el texto en la 1.2.0 (16 en la 1.1.1); la mayoría son registros históricos y órdenes de ejemplo; 1 enlace relativo sale de la raíz documental; 2 enlaces absolutos a GitHub apuntan a `third_party/ffmpeg` | Los vigentes se actualizan en la reorganización física; los históricos no se reescriben |
+| Enlaces internos | 1 811 líneas con enlaces a `.md` y 2 171 enlaces en la 1.2.0 (en `2409ffe`, 1 305 líneas y 1 543 enlaces, con la misma orden; la 1.1.1 registró 1 168 líneas en `b590979`) | Siguen válidos si se mueve el árbol entero sin cambiar rutas relativas; cambian al convertir a RST |
 | Evidencia | Resultados JSON en `quality/experiments/`, excluidos de la construcción | Se mueven con su documento |
+
+**Recálculo de la 1.2.0** (`git ls-files` y `grep` sobre el árbol integrado, 2026-11-27): la matriz de disposición pasa de 232 a 249 elementos (normativa, plantillas, inventario de mecanismos, registro de ramas); las 18 rutas fijas del verificador son ahora 17 constantes relativas en `tools/requirements/check_requirements_model.py` y 1 en `tools/governance/check_compliance.py`, todas resueltas desde una sola constante `DOCUMENTATION_ROOT` (`tools/documentation/layout.py`); las herramientas trasladadas no añaden dependencias nuevas de `docs/source` fuera de esa constante, de sus pruebas, del ejemplo de `reference_inventory.py` y de la evidencia histórica de `predecessor_disposition.py`.
 
 La disposición de cada documento está en la [matriz de disposición documental](document-disposition.md).
 

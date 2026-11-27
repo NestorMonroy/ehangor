@@ -25,7 +25,8 @@
 | `tools/documentation/document_disposition.py` | Una fila por documento en la matriz de disposición; referencias y dependencias medidas | Instrumento de preparación (1.1.1) | Salidas 0, 1, 2; no es un gate |
 | `run_checks.py --record` | Registro JSON de una ejecución de las siete verificaciones | Evidencia de cierre (1.1.1) | Opcional; no cambia el código de salida |
 | Clon limpio | Reproducibilidad desde GitHub | Procedimiento manual de publicación | Ejecutado en cada cierre de instrucción |
-| `check_rst_toctree.py`, `check_identifier_language.py`, `commit_identity.py`, `check_evidence_tracked.py` (Thyrox) | Ver el [análisis de Thyrox](../knowledge-base/research/thyrox-analysis.md) | Candidatos externos | `DEFER`; pendientes de la decisión sobre Thyrox |
+| `tools/documentation/check_toctree.py` | Entradas de `toctree` rotas y documentos huérfanos en MyST y RST, con la raíz documental por argumento | Propio (1.2.0), adaptado como concepto de una referencia | Vigente como instrumento, **no es gate**: con la raíz actual la construcción con `-W` ya detecta los huérfanos y añadirlo duplicaría la condición (§100 de la 1.2.0); pasa a gate al adoptar `doc/` y RST. Anulación: 4, 7 y 2 pruebas caen al quitar la detección de huérfanos, de entradas rotas y el rechazo de población vacía |
+| `check_identifier_language.py`, `commit_identity.py`, `check_evidence_tracked.py` (Thyrox) | Referencias de conocimiento, no candidatos a dependencia (1.2.0, §18) | Referencias | Clasificaciones vigentes en [Thyrox, §13](../knowledge-base/research/thyrox-analysis.md#13-evaluación-de-los-mecanismos-prioritarios-120-25-y-26) |
 
 ## 2. Contrato de veredictos
 
@@ -157,7 +158,7 @@ El registro de cierre se versiona en `quality/experiments/` con la instrucción 
 
 **Registros de la 1.1.1:** [`closure-1-1-1-checks.json`](experiments/closure-1-1-1-checks.json), sobre `b8ee8f7` con el árbol limpio: siete verificaciones con código 0; `pytest` informó 691 pruebas satisfactorias y 15 deseleccionadas (10 `windows`, 5 `network`) en la misma ejecución. [`closure-1-1-1-clean-clone.json`](experiments/closure-1-1-1-clean-clone.json), desde un clon limpio de GitHub en `da8f949` (`main` publicado), con un entorno virtual nuevo: siete verificaciones con código 0; `pytest` informó 689 satisfactorias, 2 omitidas y 15 deseleccionadas. Las 2 omitidas son las de la build gestionada de ffmpeg, que un clon no trae porque no se versiona (ADR-0038); en el repositorio de trabajo la build está obtenida y pasan.
 
-**Mecanismos existentes que lo permiten:** en ehangor, las secciones generadas, los instrumentos de `tools/research/` y `tools/experiments/` y el registro de `run_checks.py`; en Thyrox, `check_evidence_tracked.py` (evidencia citada que existe y está versionada), clasificado `DEFER` ([análisis de Thyrox, §5](../knowledge-base/research/thyrox-analysis.md#5-contratos-providerconsumer-y-aplicabilidad)).
+**Mecanismos existentes que lo permiten:** en ehangor, las secciones generadas, los instrumentos de `tools/research/` y `tools/experiments/` y el registro de `run_checks.py`; en Thyrox, `check_evidence_tracked.py` (evidencia citada que existe y está versionada), como referencia de conocimiento, clasificado `DEFER` ([análisis de Thyrox, §13](../knowledge-base/research/thyrox-analysis.md#13-evaluación-de-los-mecanismos-prioritarios-120-25-y-26)).
 
 ## 10. Controles de la instrucción 1.1.1
 
