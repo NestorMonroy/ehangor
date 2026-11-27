@@ -1,0 +1,91 @@
+{
+  "commit": "da8f9490601f4f257b8e783ac31dc503ec65910a",
+  "worktree_clean": true,
+  "date_utc": "2026-11-27T22:03:45+00:00",
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "tools": {
+    "ruff": "0.17.6",
+    "mypy": "2.4.1",
+    "import-linter": "2.17",
+    "sphinx": "8.2.3",
+    "furo": "2025.9.25",
+    "myst-parser": "4.0.1",
+    "pytest": "9.2.0"
+  },
+  "uv_lock_sha256": "6af0478f04b5c09a9cf269f310084b3a75c340f96ad7e6aa845de6691bad7f77",
+  "checks": [
+    {
+      "name": "format",
+      "command": [
+        "ruff",
+        "format",
+        "--check",
+        "."
+      ],
+      "exit_code": 0,
+      "seconds": 0.0
+    },
+    {
+      "name": "lint",
+      "command": [
+        "ruff",
+        "check",
+        "."
+      ],
+      "exit_code": 0,
+      "seconds": 0.1
+    },
+    {
+      "name": "types",
+      "command": [
+        "mypy"
+      ],
+      "exit_code": 0,
+      "seconds": 3.1
+    },
+    {
+      "name": "architecture",
+      "command": [
+        "lint-imports"
+      ],
+      "exit_code": 0,
+      "seconds": 0.5
+    },
+    {
+      "name": "requirements",
+      "command": [
+        "/tmp/ehangor-clean-111-venv/bin/python3",
+        "scripts/check_requirements_model.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.3
+    },
+    {
+      "name": "docs",
+      "command": [
+        "sphinx-build",
+        "-E",
+        "-W",
+        "--keep-going",
+        "-q",
+        "-b",
+        "html",
+        "docs/source",
+        "docs/build/html"
+      ],
+      "exit_code": 0,
+      "seconds": 40.2
+    },
+    {
+      "name": "tests",
+      "command": [
+        "pytest"
+      ],
+      "exit_code": 0,
+      "seconds": 128.0
+    }
+  ],
+  "not_run": [],
+  "exit_code": 0
+}
