@@ -8,6 +8,7 @@
 | [Línea base de procedencia](provenance-baseline.md) | Estado heredado verificado, exclusiones, licencias y diferencias funcionales |
 | [Inventario y matriz de disposición](predecessor-inventory.md) | Censo de los 359 archivos del predecesor y la disposición de cada uno (generado) |
 | [Equivalencia de pruebas](test-equivalence.md) | Correspondencia entre cada prueba de procedencia y su resultado en ehangor |
+| [Informe final](final-report.md) | Informe cuantitativo y respuestas a las preguntas de la instrucción (§94 y §95) |
 
 El trabajo pendiente y la propuesta de la siguiente fase están en el [plan de continuidad](../continuity-plan.md).
 
@@ -17,4 +18,5 @@ El trabajo pendiente y la propuesta de la siguiente fase están en el [plan de c
 provenance-baseline
 predecessor-inventory
 test-equivalence
+final-report
 ```
