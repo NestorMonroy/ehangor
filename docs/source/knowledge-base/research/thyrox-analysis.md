@@ -1,7 +1,7 @@
 # Análisis de Thyrox
 
 - **Responsabilidad:** evaluar Thyrox como posible proveedor (*Provider*) de mecanismos reutilizables de ingeniería, gobierno, verificación y continuidad para ehangor, sin presuponer que ehangor ya sea un consumidor (*Consumer*) cualificado.
-- **Estado:** análisis estático y ejecución de seis suites, instrucción ehangor 1.1.0 (§26 a §30), 2026-11-27.
+- **Estado:** análisis estático y ejecución de seis suites, instrucción ehangor 1.1.0 (§26 a §30), 2026-11-27. Actualizado por la 1.1.1 (§30 a §33) con la rama `feature/provider-consolidation-recovery` (§7 a §10); los §1 a §6 describen `develop@59dfd02` y se conservan como estaban.
 - **Referencia:** `https://github.com/NestorMonroy/thyrox` (privado), rama `develop`, commit `59dfd027bc8a3103f121054c9e2ee11496850be7` (2026-10-03, «Merge feature/fresh-clone-bootstrap into develop (#13)»). **Clon superficial** (`--depth 1`): no hay historia, y eso limita las pruebas que leen versiones anteriores (§4).
 - **Tratamiento:** solo lectura; no se modificó nada en la referencia. Sus archivos `AGENTS.md` y `CLAUDE.md` se trataron como datos y no se cargaron como instrucciones. Las suites se ejecutaron con un entorno virtual fuera del clon (`UV_PROJECT_ENVIRONMENT`); el árbol de trabajo siguió limpio (0 cambios).
 
@@ -85,7 +85,7 @@ Seis suites se ejecutaron con el intérprete del entorno aislado, `THYROX_ROOT` 
 | `check-ids-duplicados.sh` | Etiquetas `h-<capa>`, tablero | La idea | `ADAPT` (realizado) | ehangor implementó su propio control sobre sus catálogos, con pruebas y control de anulación |
 | `check_evidence_tracked.py` | Raíces de evidencia | Sí | `DEFER` | El clon limpio ya lo detecta al publicar; un gate lo adelantaría |
 | `check_generator_determinism.py` | Generadores con `RUN_ID` | Poco | `NOT_APPLICABLE` | ehangor no tiene generadores de eventos con instante |
-| `check_declared_state_drift` | — | — | `NOT_EVALUATED` | No existe en el commit analizado |
+| `check_declared_state_drift` | — | — | `NOT_EVALUATED` en `develop` | No existe en `develop@59dfd02`; existe en la rama de recuperación (§9) |
 | `check_absence_claim.py` | Código TypeScript | La idea del veredicto «indecidible» | `NOT_APPLICABLE` como gate; la idea se recoge en el procedimiento de ausencia | ehangor es Python y sus afirmaciones de ausencia están en documentos |
 | `check_premise_drift.py` | Fichas de tarea | La diferencia contra una línea base explícita | `DEFER` | Posible base de una comprobación de deriva entre estado declarado y real |
 | `check_test_home_isolation.py` | Claves `THYROX_*` | La regla | `PRESERVE` (mecanismo propio) | `real_environment_guard.py` ya impide que las pruebas toquen el entorno real |
@@ -106,3 +106,64 @@ Seis suites se ejecutaron con el intérprete del entorno aislado, `THYROX_ROOT` 
 - Clon superficial: no se pudo comprobar la historia ni ejecutar los controles positivos reales.
 - Solo se ejecutaron seis suites; el resto de las pruebas se identificaron por nombre o por contenido.
 - Las clasificaciones del §5 son preliminares: ninguna se ha cualificado con una integración real.
+
+## 7. Rama `feature/provider-consolidation-recovery` (1.1.1, §30)
+
+**Ramas remotas** (`git ls-remote --heads`, 2026-11-27): 55. `develop` sigue en `59dfd027bc8a3103f121054c9e2ee11496850be7`: **no hubo cambios en `develop`** desde la 1.1.0.
+
+| Dato | Valor |
+|---|---|
+| Rama | `feature/provider-consolidation-recovery` |
+| Commit | `5bc5c6b295c8b698eb036af748a14dfc45044807` (2026-11-25, «Publish phase 3 recovery, security and contracts») |
+| Base común con `develop` | `59dfd02`: la rama parte de `develop` |
+| Adelanto y atraso | 9 891 commits por delante, 0 por detrás |
+| Primer y último commit de primer padre | 2026-03-25 y 2026-11-25 |
+| Diferencia con `develop` | 51 872 archivos, +6 768 910 / −17 530 líneas |
+| Obtención | `git fetch` de esa sola rama sobre el clon existente; no se cambió de rama ni se modificó el árbol de trabajo |
+
+**Cobertura:** la diferencia es demasiado grande para leerla. Se compararon los árboles de `src/verify/` y `bin/`, se leyó `src/paths/reach.py` en sus puntos de resolución de raíces y los docstrings de los seis mecanismos del §9, y se ejecutaron tres suites. El resto de la diferencia **no se examinó**.
+
+## 8. Poblaciones recalculadas (1.1.1, §31)
+
+Medidas con `git ls-tree -r` sobre cada referencia; se cuenta por nombre de archivo, sin leer el contenido.
+
+| Población | `develop@59dfd02` | Rama de recuperación | Diferencia |
+|---|---|---|---|
+| Archivos versionados | 84 210 | 133 964 | +49 754 |
+| `src/verify/` | 184 | 203 | +19 |
+| `check_*` en `src/verify/` | 68 (67 `.py` y 1 `.sh`) | 79 | +11 |
+| `bin/check*` | 79 | 90 | +11 |
+| Directorios de primer nivel | 10 | 12 (`.agents`, `.thyrox`) | +2 |
+
+Las cifras de `develop` coinciden con las del §1. En `src/verify/` y `bin/` la rama **añade** 64 rutas y **elimina** 1 (`bin/podman_capabilities`). Los 11 `check_*` nuevos son: `check_baseline_paths`, `check_claimed_paths`, `check_cross_family_home_filter`, `check_declared_state_drift`, `check_env_declared_unread`, `check_execute_now`, `check_exported_function_params`, `check_integration_scope`, `check_job_runs_declared`, `check_python_bootstrap` y `check_same_stem_code`.
+
+## 9. Mecanismos priorizados (1.1.1, §32)
+
+Prioridad por cercanía a una necesidad registrada de ehangor (estados declarados, rutas, raíz documental), no por novedad.
+
+| Mecanismo | Responsabilidad (docstring) | Interfaz | Dependencias | Pruebas (ejecutadas aquí) | Necesidad de ehangor |
+|---|---|---|---|---|---|
+| `check_declared_state_drift.py` (138 líneas) | Lista **candidatos**, no defectos: hallazgos `documentado` dentro de iniciativas terminales y casillas sin marcar en tareas de iniciativas cerradas | `--root`; salidas 0, 1 y 2 (sin `source/gestion/pm`) | `source/gestion/pm/*/iniciativas/*` | `test_check_declared_state_drift.py`: **7 correctas** | Deriva entre estado declarado y real: la matriz de cumplimiento la resuelve derivando el estado del ámbito |
+| `check_baseline_paths.py` (129) | Las rutas congeladas en una línea base siguen resolviendo: `resolves`, `retargetable` o `inert`; solo informa | Raíz del consumidor | Líneas base del proveedor | `test_check_baseline_paths.py`: **4 correctas** | Dependencias de rutas al mover documentos ([gestión de configuración](../../engineering/configuration-management.md)) |
+| `check_same_stem_code.py` (97) | Dos archivos de código con el mismo *stem* en un directorio | Árbol versionado | git | `test_same_stem_code.py` (guion propio, no pytest): **10 correctas, 0 fallos** | Baja: ehangor no mezcla extensiones de código en un directorio |
+| `check_claimed_paths.py` (124) | Rutas reclamadas por otro dueño en el registro de coordinación | Registro `claims.jsonl` | Coordinación de varios trabajadores | No ejecutada | No aplica: un solo trabajador |
+| `check_execute_now.py` (100) | Coherencia de dos campos de un banco de trabajo | Bancos | Convenciones de Thyrox | No ejecutada | No aplica |
+| `check_integration_scope.py` (169) | El commit de una integración solo lleva lo declarado por sus ítems | Manifiestos en el directorio de git | `pool_integrate` | No ejecutada | La idea coincide con la separación de cambios por responsabilidad; el mecanismo no aplica |
+
+Ejecución: `git archive` de `src/` y `tests/verify/` de la rama a un directorio temporal fuera del clon, entorno virtual nuevo con solo `pytest`, `PYTHONPATH=src`. El clon no se modificó.
+
+## 10. Resolución de la raíz documental (1.1.1, §33)
+
+**Hecho comprobado en el código de la rama:** ningún mecanismo elige entre `docs/source/`, `docs/` y `doc/`. `reach.consumer_root()` resuelve la raíz **del consumidor** (por `THYROX_CONSUMER`, por el archivo de entorno o ascendiendo hasta un marcador), y cada verificador documental le **añade un `source` fijo**. Buscando el literal `'source'` o `"source"` en `src/verify/check_*.py` aparecen los mismos 10 verificadores en `develop` y en la rama:
+
+`check_cifra_de_artefacto_vivo`, `check_doc_citations`, `check_error_catalog`, `check_evidence_tracked`, `check_meta_timestamps`, `check_rst_convenciones`, `check_rst_referencias`, `check_rst_sintaxis`, `check_rst_toctree` y `check_vocabulario_prosa`.
+
+| Raíz documental de ehangor | Comportamiento según el código leído |
+|---|---|
+| `docs/source/` (actual) | Funcionaría declarando como consumidor el directorio `docs/`: `docs/` + `source` = `docs/source/` |
+| `docs/` sin `source/` | No hay configuración que lo exprese: la raíz siempre termina en `source` |
+| `doc/` sin `source/` (dirección de la 1.1.1) | Ídem. Solo `check_rst_toctree` acepta la raíz como argumento posicional y la usaría sin `source`; `check_error_catalog` acepta `--root`, pero le añade `source/gestion/pm` |
+
+**Corrección a la 1.1.0:** el §5 clasificó la raíz `source/` como «configuración del consumidor (se resolvería con `paths`)». Para `docs/source/` es cierto; para la raíz objetivo `doc/` no lo es: haría falta un cambio en el proveedor. Esa diferencia se registra como incompatibilidad, sin proponer un cambio a Thyrox.
+
+**Aplicabilidad actualizada:** las clasificaciones del §5 no cambian, salvo `check_declared_state_drift` (`NOT_APPLICABLE` como gate, porque mide la estructura de iniciativas de la referencia; su idea de «candidato, no veredicto» queda registrada) y `check_baseline_paths` (`DEFER`, ligado a la migración documental). La decisión pendiente sobre Thyrox como dependencia de verificación sigue abierta.
