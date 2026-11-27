@@ -56,7 +56,7 @@ Calculada a partir del §4 con `uv run python -m tools.governance.check_complian
 | Consolidación del predecesor | 8 | 8 | 7 | 0 | 0 | 1 | `NOT_VERIFIED` |
 | Propósito y restricciones | 27 | 27 | 19 | 0 | 1 | 7 | `NONCOMPLIANT` |
 | Publicación | 24 | 24 | 20 | 0 | 0 | 4 | `NOT_VERIFIED` |
-| Verificación y evidencia | 19 | 19 | 17 | 2 | 0 | 0 | `PARTIAL` |
+| Verificación y evidencia | 19 | 19 | 18 | 1 | 0 | 0 | `PARTIAL` |
 | Inventario y disposición | 2 | 2 | 2 | 0 | 0 | 0 | `SATISFIED` |
 | Fundamentos de Kaupamex | 20 | 20 | 16 | 4 | 0 | 0 | `PARTIAL` |
 | Base cognitiva | 3 | 3 | 3 | 0 | 0 | 0 | `SATISFIED` |
@@ -70,7 +70,7 @@ Calculada a partir del §4 con `uv run python -m tools.governance.check_complian
 | Modelos de análisis | 12 | 12 | 5 | 6 | 0 | 1 | `PENDING` |
 | Arquitectura documental | 23 | 23 | 22 | 1 | 0 | 0 | `PARTIAL` |
 | Gobernanza | 3 | 3 | 3 | 0 | 0 | 0 | `SATISFIED` |
-| Planificación | 16 | 16 | 13 | 0 | 1 | 2 | `NONCOMPLIANT` |
+| Planificación | 16 | 16 | 14 | 0 | 1 | 1 | `NONCOMPLIANT` |
 | Procedencia | 1 | 1 | 1 | 0 | 0 | 0 | `SATISFIED` |
 | Arquitectura existente | 4 | 4 | 4 | 0 | 0 | 0 | `SATISFIED` |
 | Preservación funcional | 2 | 2 | 2 | 0 | 0 | 0 | `SATISFIED` |
@@ -90,7 +90,7 @@ Calculada a partir del §4 con `uv run python -m tools.governance.check_complian
 | Investigación por lotes | 4 | 4 | 4 | 0 | 0 | 0 | `SATISFIED` |
 | Sphinx | 8 | 8 | 8 | 0 | 0 | 0 | `SATISFIED` |
 | Gestión de configuración | 19 | 19 | 17 | 1 | 0 | 1 | `PENDING` |
-| Reorganización documental | 12 | 12 | 11 | 1 | 0 | 0 | `PARTIAL` |
+| Reorganización documental | 12 | 12 | 12 | 0 | 0 | 0 | `SATISFIED` |
 | Herramientas de ingeniería | 19 | 19 | 19 | 0 | 0 | 0 | `SATISFIED` |
 | Normativa propia | 5 | 5 | 5 | 0 | 0 | 0 | `SATISFIED` |
 <!-- compliance-scopes:end -->
@@ -402,7 +402,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
 | I120-06a | 1.2.0, §6 | Obligación | Ejecución integral con bloqueos registrados, actividades independientes continuadas y frontera de continuación persistida | Reconciliación de instrucciones | `SATISFIED` | Bloqueo del borrado remoto registrado (H-37) sin detener lo demás; fronteras en las autoridades ([mecanismos, §11](../engineering/mechanism-inventory.md#11-pendientes), inventario de Kaupamex, esta matriz) | — |
 | I120-06b | 1.2.0, §6; reiterada en §112 | Restricción | Sin solicitar autorizaciones intermedias | Propósito y restricciones | `NOT_VERIFIED` | Conducta de la ejecución que no deja rastro en el repositorio ni en Git | No comprobable a posteriori |
 | I120-07 | 1.2.0, §7; criterio en §116 | Actividad | Comprobar el estado real con `2409ffe` como referencia | Gestión de configuración | `SATISFIED` | [Registro de ramas, §1](repository-branches.md#1-estado-inicial-de-la-120) | — |
-| I120-08 | 1.2.0, §8 | Actividad | Recalcular las poblaciones históricas y explicar las diferencias | Verificación y evidencia | `PARTIAL` | Pruebas recalculadas por población con su diferencia explicada ([verificación, §11.8](../quality/verification-model.md#118-poblaciones-y-métricas-de-pruebas-51-a-53)); UC, flujos, BR, SUP y FR comprobados por el verificador sin registro comparativo | Registrar la comparación de UC, flujos, pasos, BR, SUP, FR, decisiones, riesgos y criterios con las referencias del §8 |
+| I120-08 | 1.2.0, §8 | Actividad | Recalcular las poblaciones históricas y explicar las diferencias | Verificación y evidencia | `SATISFIED` | Recalculadas el 2026-11-27 con las funciones del verificador (`use_case_rows`, `functional_requirements`, `defined_identifiers`) sobre la integración de la 1.2.0: UC 43 (38 / 3 / 2), flujos 41 / 310 / 86 (437), pasos 213, BR 55, SUP 76, FR 133, decisiones 28, riesgos 42, criterios 137, gates 7: iguales a las referencias del §8. Pruebas: 787 satisfactorias y 15 deseleccionadas frente a 691 / 15; la diferencia son pruebas de herramientas (561 del producto, sin cambios) ([verificación, §11.8](../quality/verification-model.md#118-poblaciones-y-métricas-de-pruebas-51-a-53)) | — |
 | I120-09 | 1.2.0, §9 | Obligación | Recuperar y preservar los resultados anteriores sin reconstruirlos | Reconciliación de instrucciones | `SATISFIED` | Las autoridades existentes se ampliaron con secciones de la 1.2.0 (verificación §11, modelo de productos §9 a §23, Thyrox §11 a §15, estrategia §17 y §18); ninguna se recreó | — |
 | I120-10 | 1.2.0, §10 | Actividad | Verificar la organización Git antes de cualquier otra modificación | Gestión de configuración | `SATISFIED` | `cf43cf5`, primer commit de la 1.2.0, registra las ramas y `develop` ([registro de ramas](repository-branches.md)) | — |
 | I120-11 | 1.2.0, §11; criterio en §116 | Obligación | Estrategia de ramas adaptada, sin Gitflow íntegro | Gestión de configuración | `SATISFIED` | [Normativa de ramas, §2 a §4](../standards/git-branches-commits-and-hooks.md#2-tipos-de-rama) y su procedencia (§15) | — |
@@ -476,7 +476,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
 | I120-87 | 1.2.0, §87; criterio en §122 | Obligación | Aplicar las decisiones documentales confirmadas sin pedir de nuevo su aprobación | Reorganización documental | `SATISFIED` | [Estrategia, §17](../engineering/documentation-strategy.md#17-decisiones-confirmadas-120-87) | — |
 | I120-88 | 1.2.0, §88 | Obligación | Recuperar la investigación de Sphinx sin repetirla | Sphinx | `SATISFIED` | [Análisis de Sphinx](../knowledge-base/research/sphinx-analysis.md) conservado; usado por la normativa RST | — |
 | I120-89 | 1.2.0, §89 | Obligación | Evaluar la estructura objetivo sin directorios vacíos ni documentación de capacidades no aprobadas | Reorganización documental | `SATISFIED` | [Estrategia, §9 y §17](../engineering/documentation-strategy.md#17-decisiones-confirmadas-120-87) | — |
-| I120-90 | 1.2.0, §90; criterio en §122 | Actividad | Recalcular las dependencias de rutas con las herramientas nuevas | Reorganización documental | `PARTIAL` | [Estrategia, §14](../engineering/documentation-strategy.md#14-dependencias-de-rutas-111-60) actualizada con `tools/` y `DOCUMENTATION_ROOT`; la [matriz de disposición](../engineering/document-disposition.md) sigue con los 232 archivos de la 1.1.1 y los 1 168 enlaces no se recontaron | Regenerar la matriz de disposición y recontar enlaces antes de migrar |
+| I120-90 | 1.2.0, §90; criterio en §122 | Actividad | Recalcular las dependencias de rutas con las herramientas nuevas | Reorganización documental | `SATISFIED` | [Estrategia, §14](../engineering/documentation-strategy.md#14-dependencias-de-rutas-111-60): matriz de disposición regenerada con 249 elementos, enlaces recontados (1 811 líneas y 2 171 enlaces; 1 305 y 1 543 en `2409ffe`), rutas del verificador relativas a `DOCUMENTATION_ROOT` | — |
 | I120-91 | 1.2.0, §91 | Obligación | Mecanismos preparados para la raíz objetivo, con fixtures aislados y sin dos autoridades | Reorganización documental | `SATISFIED` | [Verificación, §11.7](../quality/verification-model.md#117-raíz-documental-configurable-91) | — |
 | I120-92 | 1.2.0, §92 | Obligación | Estrategia de transición diferenciada sin migración general | Reorganización documental | `SATISFIED` | [Estrategia, §18](../engineering/documentation-strategy.md#18-transición-en-ocho-pasos-120-92) | — |
 | I120-93 | 1.2.0, §93; criterio en §122 | Obligación | Criterios de representación RST sin conversión masiva | Reorganización documental | `SATISFIED` | [Representación en reStructuredText](../standards/rst-representation.md) | — |
@@ -488,7 +488,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
 | I120-101 | 1.2.0, §101 | Obligación | Investigación vinculada a necesidades concretas | Metodologías | `SATISFIED` | [Integración, §16](../knowledge-base/methodology/framework-integration.md#16-naturaleza-de-referencia-de-los-marcos-120-19-20-y-101) | — |
 | I120-102 | 1.2.0, §102 | Obligación | Reconciliar las exclusiones de la base cognitiva | Fundamentos de Kaupamex | `SATISFIED` | [Inventario de Kaupamex](../knowledge-base/research/kaupamex-inventory.md#reconciliación-de-exclusiones-120-102) | — |
 | I120-104 | 1.2.0, §104 | Obligación | Preservar la capacidad de registrar ejecuciones tras el traslado | Verificación y evidencia | `SATISFIED` | `tools/verification/run_checks.py --record` con sus pruebas en `tests/tools/verification/test_run_checks.py` | — |
-| I120-106 | 1.2.0, §106 | Obligación | Autoridad persistente de continuidad reconciliada con la 1.2.0 | Planificación | `PENDING` | El [plan de continuidad](continuity-plan.md) termina en la 1.1.1 (§9) | Pendiente: cierre de la ejecución (reconciliar el plan con la 1.2.0) |
+| I120-106 | 1.2.0, §106 | Obligación | Autoridad persistente de continuidad reconciliada con la 1.2.0 | Planificación | `SATISFIED` | [Plan de continuidad, §10](continuity-plan.md#10-continuidad-tras-la-120-106-110-a-113): hecho, pendiente, bloqueos, decisiones, investigación, frontera y condiciones para reanudar | — |
 | I120-107 | 1.2.0, §107 | Restricción | Preservar el mecanismo de ffmpeg durante la 1.2.0 | FFmpeg | `SATISFIED` | `git diff cf43cf5 2a8922c -- scripts/acquire_ffmpeg.py ehangor`: vacío. Sin binarios ni Git LFS: I100-66 e I100-73 | — |
 | I120-112 | 1.2.0, §112 | Actividad | Empezar por la recuperación del estado, la reconciliación Git y `develop` | Gestión de configuración | `SATISFIED` | El primer commit de la 1.2.0 (`cf43cf5`) registra el estado, las ramas y `develop` | — |
 | I120-114 | 1.2.0, §114 | Entregable | Los treinta y cuatro entregables en sus autoridades | Condiciones de cierre | `PENDING` | Faltan el plan de continuidad reconciliado (32) y el resultado de publicación (34); el resto tiene autoridad | Pendiente: cierre de la ejecución |
