@@ -1,7 +1,7 @@
 # Integración de marcos
 
 - **Responsabilidad:** decir qué aporta cada marco a ehangor, dónde se aplica, con qué fuente y con qué límites.
-- **Estado:** vigente desde la instrucción ehangor 1.0.0 (§18); ampliado en la 1.1.0 (§20 a §25) con la cualificación de las fuentes (§5), la clasificación de las prácticas (§6) y los aportes de cada marco a un producto existente (§7 a §11), y en la 1.1.1 (§25 a §29) con el ciclo de vida de requisitos de BABOK (§12), la gestión de configuración de PMBOK 8 (§13), la Parte II de *UML en 24 horas* con inspección visual (§14) y el contrato de cada práctica integrada (§15).
+- **Estado:** vigente desde la instrucción ehangor 1.0.0 (§18); ampliado en la 1.1.0 (§20 a §25) con la cualificación de las fuentes (§5), la clasificación de las prácticas (§6) y los aportes de cada marco a un producto existente (§7 a §11), y en la 1.1.1 (§25 a §29) con el ciclo de vida de requisitos de BABOK (§12), la gestión de configuración de PMBOK 8 (§13), la Parte II de *UML en 24 horas* con inspección visual (§14) y el contrato de cada práctica integrada (§15); en la 1.2.0 (§19, §20 y §101), con la naturaleza de referencia de los marcos y su incorporación (§16).
 - **Relación:** reparte la autoridad metodológica igual que el [gobierno, §1](../../project-management/governance.md#1-fuentes-y-división-de-responsabilidades-metodológicas); este documento añade la fuente concreta de cada marco y su aplicación.
 
 ## 1. Marcos y aplicación
@@ -260,3 +260,19 @@ Cada práctica conserva su fuente y su contrato en un solo lugar. No hay una met
 | Modelo de dominio con multiplicidades | *UML en 24 horas*, Hora 17 | Fijar las reglas estructurales del dominio | Recomendada | Modelo conceptual | Vocabulario | Multiplicidad solo donde el dominio la fija | Figura 17.6 |
 | Identidad por evento desencadenante | COSMIC 5.0, guía de formato de requisitos, §2.2 | Identificar procesos funcionales sin depender de la posición de un paso | Adoptada como criterio para identificadores futuros | FR | Atomización | El identificador no cambia al reordenar pasos | [FR, §6](../../requirements/functional-requirements.md#6-identidad-de-los-requisitos-111) |
 | Clasificación vigente frente a histórico | Referencia, `clasificacion-documental-por-tipo.rst` | Saber qué documento es autoridad | Adoptada | Documentos | Gestión de configuración | «¿Sobrevive a la ejecución que lo produjo?» | Censo de denominaciones |
+
+## 16. Naturaleza de referencia de los marcos (1.2.0, §19, §20 y §101)
+
+Los marcos de este documento son **referencias**: fuentes de conocimiento, no dependencias instaladas ([investigación externa, §9](external-research.md#9-naturaleza-común-de-las-referencias-120-19)). Su incorporación sigue el proceso `Reference → … → Own Work Product` y sus distinciones (adoptar, adaptar, trasladar, reutilizar, sustituir, conservar, posponer) del [§10 de la investigación externa](external-research.md#10-proceso-de-incorporación-de-conocimiento-120-20). La clasificación de las prácticas del §6 (obligatoria, recomendada, condicionada…) dice **cuándo** se aplica una práctica ya incorporada; la [matriz de aplicabilidad](../research/applicability-matrix.md) dice **cómo** se incorporó. Son dimensiones distintas.
+
+| Marco | Incorporación (matriz) | Fundamento |
+|---|---|---|
+| BABOK v3, técnicas (§7) | `ADOPT` (elemento 24) | Las técnicas se aplican como las define la guía; las secciones se comprobaron en el texto |
+| PMBOK 8, prácticas (§8) | `ADAPT` (elemento 25) | Se aplican mediante la adaptación del caso de desarrollo; por ejemplo, el dominio de cronograma se aplica como iteraciones delimitadas por alcance (ADR-0023) |
+| GRAPPLE (§14) | `ADAPT` (elemento 26) | Iterativo, sin cascada |
+| COSMIC (§10) | `DEFER` (elemento 20) | Requiere FR atómicos y la decisión de dimensionar |
+| BPM CBOK | Corpus como `REFERENCE` | Las síntesis se examinaron; el corpus se consulta para verificar una cita ([inventario de kaupamex-docs](../research/kaupamex-inventory.md)) |
+| PMBOK 7 (`PMBOK7_AC.pdf` de la referencia) | `REFERENCE` | ehangor usa PMBOK 8; la copia de PMBOK 7 solo sirve para comprobar las citas de la síntesis de la referencia (§3). La 1.1.1 la había clasificado `SUPERSEDE`, que en el vocabulario de la 1.2.0 significa sustituir un mecanismo **propio** |
+| RUP, Kruchten, Rozanski y Woods | Sin cambio | Fuentes no disponibles (§4 y §5): no se citan capítulos ni contenidos |
+
+**Investigación por necesidad (§101):** no se repite una lectura general de los marcos. Cada lectura nueva se vincula a la norma o al producto de trabajo que la necesita; las fronteras de continuación siguen en la [matriz, §5](../research/applicability-matrix.md#5-estado-de-investigación-y-cobertura-por-fuente-111-82).

@@ -1,7 +1,7 @@
 # Metodología de investigación externa
 
 - **Responsabilidad:** decir cómo se investigan productos, repositorios, bibliotecas, plataformas, estándares, metodologías, documentación y comportamientos externos a ehangor, y cómo su resultado se convierte en conocimiento cualificado sin cambiar por sí solo el alcance del producto.
-- **Estado:** establecida en la instrucción ehangor 1.1.0 (§31 a §36 y §45), el 2026-11-27. Es una metodología **propuesta y aplicada a dos casos reales** (§7), no una metodología cualificada por uso repetido.
+- **Estado:** establecida en la instrucción ehangor 1.1.0 (§31 a §36 y §45), el 2026-11-27; ampliada en la 1.2.0 (§19, §20, §22 y §23) con la naturaleza común de las referencias (§9), el proceso de incorporación de conocimiento (§10), los requisitos de independencia (§11) y los pasos de licencia y procedencia (§12). Es una metodología **propuesta y aplicada a casos reales** (§7 y, desde la 1.2.0, el detector de `toctree` del §10), no una metodología cualificada por uso repetido.
 - **Autoridad:** gobierna los documentos de `knowledge-base/research/` y las búsquedas de `quality/experiments/`. No aprueba requisitos, decisiones ni riesgos: esos siguen sus propios catálogos.
 
 ## 1. Principio
@@ -163,12 +163,100 @@ La 1.1.1 nombra nueve clases. Se reconcilian con los tipos del §2 sin crear otr
 | Requisito candidato | `REQUIREMENT_CANDIDATE` | No obliga hasta su aprobación |
 | Decisión candidata | `DECISION_CANDIDATE` | No decide hasta su aprobación |
 
-**Evidencia de aplicación:** las investigaciones de LibVLCSharp y vlc-android (§7) separan estas clases; no se abrieron investigaciones multimedia nuevas en la 1.1.1. Las investigaciones de la 1.1.1 aplican la misma separación: por ejemplo, en Thyrox la ausencia de resolución entre `docs/source/`, `docs/` y `doc/` es un **hecho** leído en el código, y su consecuencia para la raíz `doc/` se declara como incompatibilidad, sin proponer un cambio al proveedor ([análisis de Thyrox, §10](../research/thyrox-analysis.md#10-resolución-de-la-raíz-documental-111-34)).
+**Evidencia de aplicación:** las investigaciones de LibVLCSharp y vlc-android (§7) separan estas clases; no se abrieron investigaciones multimedia nuevas en la 1.1.1. Las investigaciones de la 1.1.1 aplican la misma separación: por ejemplo, en Thyrox la ausencia de resolución entre `docs/source/`, `docs/` y `doc/` es un **hecho** leído en el código, y su consecuencia para la raíz `doc/` se declara como incompatibilidad, sin proponer un cambio al proveedor ([análisis de Thyrox, §10](../research/thyrox-analysis.md#10-resolución-de-la-raíz-documental-111-34)). *(Nota de la 1.2.0: «proveedor» era el término de la 1.1.1; Thyrox es una referencia y no Provider de ehangor, y la responsabilidad se resuelve con un mecanismo propio: §9 y §10.)*
 
 **Afirmaciones de ausencia (§75):** a los campos del §5 se añaden, de forma explícita, el **commit** (dentro de «población encontrada»), la **herramienta** con su versión, las **limitaciones** y el **veredicto**, que es uno de: ausencia del patrón en la población examinada; presencia; o sin veredicto (población vacía o fallo del instrumento). Una ausencia de coincidencias no es una ausencia semántica (regla 4 del §5).
 
-## 9. Límites
+## 9. Naturaleza común de las referencias (1.2.0, §19)
+
+**Cada referencia es una fuente de conocimiento.** Ser referencia no implica ser una dependencia instalada: ninguna de estas fuentes se necesita para construir, verificar o ejecutar ehangor, salvo las dependencias declaradas en `uv.lock` (que no son referencias de investigación).
+
+| Referencia | Conocimiento aprovechable | Dónde se registra en ehangor |
+|---|---|---|
+| Thyrox | Gestión, verificación, gobierno, automatización y continuidad | [Análisis de Thyrox](../research/thyrox-analysis.md) |
+| `kaupamex-docs` | Fundamentos, normativa, metodologías, procedimientos y productos de trabajo | [Análisis](../research/kaupamex-analysis.md) e [inventario](../research/kaupamex-inventory.md) |
+| Sphinx (repositorio fuente) | Organización documental, construcción, navegación y referencias | [Análisis de la documentación de Sphinx](../research/sphinx-analysis.md) |
+| BABOK v3 | Análisis del negocio e ingeniería de requisitos | [Integración de marcos, §7 y §12](framework-integration.md#7-babok-v3-para-un-producto-existente-21) |
+| PMBOK 8 | Gestión, configuración, conocimiento y gobierno | [Integración de marcos, §8 y §13](framework-integration.md#8-pmbok-8-22) |
+| *UML en 24 horas* | Modelado y aplicación de GRAPPLE | [GRAPPLE](grapple.md); [integración de marcos, §14](framework-integration.md#14-uml-en-24-horas-parte-ii-y-grapple-111-28) |
+| RUP | Desarrollo iterativo y productos de trabajo | Sin texto fuente; [caso de desarrollo](../../engineering/development-case.md) |
+| BPM CBOK | Análisis y gestión de procesos | Síntesis de `kaupamex-docs`; corpus como conocimiento de consulta ([inventario](../research/kaupamex-inventory.md)) |
+| COSMIC | Dimensionamiento funcional | [Integración de marcos, §10](framework-integration.md#10-cosmic-24) |
+| Clean Code | Cohesión, responsabilidades y mantenibilidad | [Material de referencia](../references/index.md) |
+| Productos externos | Descubrimiento de capacidades y comportamientos | [Análisis de requisitos, §5.1](../../requirements/requirements-analysis.md#51-referencias) |
+
+**Sphinx tiene dos papeles que no se confunden.** Como **herramienta**, Sphinx 8.2.3 con Furo y MyST es una dependencia de construcción declarada en el grupo `docs` de `pyproject.toml`: se usa, se fija su versión y la construcción con `-W` es una verificación de ehangor. Como **referencia**, su repositorio fuente (`035a07c`) se lee para aprender cómo organiza y gobierna una documentación con raíz `doc/`; ninguna verificación necesita ese clon. Adoptar la herramienta en la 1.0.0 no convirtió el repositorio en dependencia, y estudiar el repositorio no obliga a cambiar la herramienta.
+
+## 10. Proceso de incorporación de conocimiento (1.2.0, §20)
+
+`Reference → Research → Understanding → Applicability → Selection → Adaptation → Qualification → Own Work Product`
+
+| Paso | Qué se hace | Producto en ehangor | Relación con la secuencia del §3 |
+|---|---|---|---|
+| Reference | Se identifica la fuente y su versión exacta, con su licencia (§13) | Encabezado «Referencia» e [inventario de referencias](../research/reference-inventory.md) | Fuente |
+| Research | Se obtiene evidencia reproducible dentro de una población declarada | Búsquedas y ejecuciones con orden y código de salida | Evidencia y observación |
+| Understanding | Se describe el problema que resuelve, su responsabilidad, contrato, entradas, salidas, dependencias, pruebas y limitaciones | Ficha del mecanismo o del concepto en el análisis de la referencia | Clasificación |
+| Applicability | Se comprueba si el problema existe en ehangor, con evidencia, y qué equivalente propio hay | Columna «evidencia en ehangor» y [matriz de aplicabilidad](../research/applicability-matrix.md) | Aplicabilidad |
+| Selection | Se elige una de las clasificaciones de la tabla siguiente, con su justificación y sus condiciones | Fila de la matriz | Trazabilidad |
+| Adaptation | Se diseña o adapta la solución para la configuración propia, sin rutas ni configuración de la referencia | Mecanismo, norma o producto de trabajo propio | — |
+| Qualification | Pruebas positivas y negativas, población vacía, códigos de salida y control de anulación ([modelo de verificación, §8](../../quality/verification-model.md#8-criterios-de-cualificación-de-un-verificador)) | Pruebas y registro del control | Cualificación |
+| Own Work Product | El resultado pertenece a ehangor, con su procedencia registrada y sin necesitar la referencia | Archivo versionado en ehangor | — |
+
+**Distinciones que no se confunden**, con su clasificación en la matriz:
+
+| Acción | Significado | Clasificación |
+|---|---|---|
+| Adoptar una práctica | Se aplica una práctica, principio o convención tal como se define | `ADOPT` |
+| Adaptar un concepto | Se toma la idea o el mecanismo y se rehace para el contexto propio | `ADAPT` |
+| Trasladar una implementación | Se copia código con sus pruebas, solo si la licencia lo autoriza (§13) | `PORT` |
+| Reutilizar un mecanismo propio | ehangor ya tiene un mecanismo que cubre la responsabilidad y lo conserva | `PRESERVE` |
+| Sustituir un mecanismo | Un mecanismo propio se reemplaza por otro, con justificación | `SUPERSEDE` |
+| Conservar conocimiento de consulta | Se registra lo aprendido sin aplicarlo | `REFERENCE` |
+| Posponer su aplicación | Se aplicará cuando se cumpla una condición explícita | `DEFER` |
+
+Las otras dos clasificaciones de la matriz no son acciones: `NOT_APPLICABLE` (inaplicabilidad fundamentada) y `NOT_EVALUATED` (evaluación pendiente).
+
+**No se traslada código solo porque existe en otro repositorio.** La existencia de una implementación externa no justifica por sí sola su adopción: primero se demuestra el problema en ehangor.
+
+**Caso aplicado (1.2.0):** el detector de entradas de `toctree` rotas y de documentos huérfanos. Reference: `src/verify/check_rst_toctree.py` de Thyrox en `5bc5c6b`. Research y Understanding: [análisis de Thyrox, §13](../research/thyrox-analysis.md#13-evaluación-de-los-mecanismos-prioritarios-120-25-y-26). Applicability: la condición 2 del [§5 de la estrategia documental](../../engineering/documentation-strategy.md#5-condiciones-para-migrar-y-para-retirar-originales) lo exige antes de convertir un documento a RST. Selection: `ADAPT`, no `PORT`, porque Thyrox no declara una licencia que autorice copiar. Adaptation, Qualification y Own Work Product: `tools/documentation/check_toctree.py` con 23 pruebas y tres controles de anulación ([análisis de Thyrox, §14](../research/thyrox-analysis.md#14-resolución-propia-de-la-raíz-documental-y-de-la-navegación-120-27-y-28)).
+
+## 11. Independencia de ehangor (1.2.0, §22)
+
+Un mecanismo incorporado funciona **solo** con el repositorio propio, sus dependencias declaradas, su configuración, sus pruebas, sus autoridades documentales y sus mecanismos de construcción y verificación.
+
+| No puede requerir | Cómo se comprueba |
+|---|---|
+| Un clon de Thyrox, de `kaupamex-docs` o del código fuente de Sphinx | Búsqueda en el mecanismo y sus pruebas de nombres y rutas de las referencias (por ejemplo, `git grep -n -i -e thyrox -e kaupamex -e /tmp/ -- <mecanismo> <pruebas>`): solo se admiten las menciones de procedencia en comentarios o docstrings |
+| Rutas particulares de esos proyectos (`source/`, `source/gestion/pm`, raíces de Odoo) | La raíz y la población llegan por argumento o por la configuración propia; las pruebas las construyen en `tmp_path` |
+| Sus archivos de configuración privados (`.env`, `THYROX_ROOT`, `KAUPAMEX_ROOT`) | Ninguna variable de entorno de una referencia se lee |
+| Sus mecanismos de ejecución (envoltorios `bin/`, `PYTHONPATH=src`) | Se ejecuta con `uv run python …` desde la raíz de ehangor |
+| Sus entornos de trabajo | Las pruebas pasan en el entorno de ehangor y desde un clon limpio |
+| Acceso permanente a sus repositorios | La referencia se necesita para investigar o actualizar el conocimiento, no para usar el mecanismo |
+
+**Aplicación al detector de `toctree`** (sobre `2bbb041`): la búsqueda anterior sobre `tools` y `tests/tools` devolvió código 0 con dos coincidencias, ambas en la nota de procedencia del docstring; las 23 pruebas usan solo `tmp_path`; ninguna lee una variable de entorno. La comprobación desde un clon limpio corresponde al cierre de la instrucción.
+
+## 12. Licencias y procedencia (1.2.0, §23)
+
+Antes de trasladar una implementación se recorren diez pasos. Si el cuarto no autoriza copiar, se detiene el traslado: se conserva el conocimiento conceptual y se evalúa una solución propia.
+
+| # | Paso | Qué se registra | Caso de Thyrox (1.2.0) |
+|---|---|---|---|
+| 1 | Identificar el repositorio | URL y visibilidad | `https://github.com/NestorMonroy/thyrox`, privado |
+| 2 | Identificar el commit | SHA completo y rama | `5bc5c6b295c8b698eb036af748a14dfc45044807`, `feature/provider-consolidation-recovery` |
+| 3 | Identificar el archivo o símbolo | Ruta en el commit | `src/verify/check_rst_toctree.py` |
+| 4 | Comprobar la licencia | Archivo de licencia, metadatos del paquete y cabeceras, con la orden usada | Sin archivo de licencia fuera de `_references/` y del material de terceros de `src/packages/`; `package.json` declara `"license": "UNLICENSED"`; `pyproject.toml` sin campo de licencia; sin cabeceras de licencia en `src/verify/` ni `src/paths/`. **No autoriza copiar** |
+| 5 | Conservar las atribuciones | Nota de procedencia en el mecanismo propio | Docstring de `tools/documentation/check_toctree.py` |
+| 6 | Determinar qué puede trasladarse | Código, pruebas, datos o solo ideas | Solo ideas: el problema y tres lecciones |
+| 7 | Registrar las adaptaciones | Diferencias con la referencia | [Análisis de Thyrox, §14](../research/thyrox-analysis.md#14-resolución-propia-de-la-raíz-documental-y-de-la-navegación-120-27-y-28) |
+| 8 | Identificar sus dependencias | Módulos, rutas, variables | `paths.reach` y `THYROX_ROOT` en la referencia; ninguna en el propio |
+| 9 | Incorporar o adaptar sus pruebas | Pruebas propias que expresan el comportamiento | 23 pruebas propias; las 19 de la referencia no se copiaron |
+| 10 | Verificar el funcionamiento independiente | Ejecución en ehangor sin la referencia (§11) | Pruebas en `tmp_path`; ejecución sobre `docs/source/` |
+
+No se trasladan indiscriminadamente materiales bibliográficos protegidos: los textos de BABOK, PMBOK 8 y *UML en 24 horas* se parafrasean y se citan por sección ([integración de marcos, §4](framework-integration.md#4-límites-de-las-fuentes)).
+
+## 13. Límites
 
 - La metodología no se ha aplicado todavía a una investigación dinámica ni a un experimento en un dispositivo.
 - La clasificación de los tipos del §2 es manual; no hay un verificador que la compruebe.
 - No sustituye la revisión semántica: un patrón bien buscado puede no capturar el fenómeno.
+- El proceso de incorporación (§10) se ha aplicado de punta a punta a un solo mecanismo; los requisitos de independencia (§11) se comprueban con una búsqueda y con las pruebas, no con un verificador automático.
