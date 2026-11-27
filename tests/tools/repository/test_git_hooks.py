@@ -242,48 +242,99 @@ def test_push_does_not_depend_on_git_lfs(repository: Path) -> None:
     assert "git-lfs was called" not in result.stderr
 
 
-def test_install_replaces_the_git_lfs_stub(repository: Path) -> None:
-    stub = repository / ".git" / "hooks" / "pre-push"
+def hooks_path(repository: Path) -> str:
+    result = run(repository, "git", "config", "--local", "--get", "core.hooksPath")
+    return result.stdout.strip()
+
+
+def install(repository: Path) -> subprocess.CompletedProcess[str]:
+    return run(
+        repository, sys.executable, "-m", "tools.repository.git_hooks", "install"
+    )
+
+
+def check(repository: Path) -> subprocess.CompletedProcess[str]:
+    return run(repository, sys.executable, "-m", "tools.repository.git_hooks", "check")
+
+
+def test_install_activates_the_versioned_entry_points(repository: Path) -> None:
+    assert hooks_path(repository) == ".githooks"
+    assert check(repository).returncode == 0
+
+
+def test_a_clean_clone_validates_nothing_until_it_activates_the_hooks(
+    repository: Path,
+) -> None:
+    clone = repository.parent / "clone"
+    cloned = run(repository.parent, "git", "clone", "-q", str(repository), str(clone))
+    assert cloned.returncode == 0, cloned.stderr
+    assert check(clone).returncode == 1
+    assert commit_file(clone, "a.txt", INVALID).returncode == 0
+
+    assert install(clone).returncode == 0
+
+    before = head(clone)
+    rejected = commit_file(clone, "b.txt", INVALID)
+    assert rejected.returncode != 0
+    assert "commit rejected" in rejected.stdout + rejected.stderr
+    assert head(clone) == before
+    assert commit_file(clone, "c.txt", VALID).returncode == 0
+
+
+def test_install_removes_the_git_lfs_stub_and_superseded_copies(
+    repository: Path,
+) -> None:
+    hooks = repository / ".git" / "hooks"
+    stub = hooks / "pre-push"
     stub.write_text(
         "#!/bin/sh\n# This repository is configured for Git LFS but 'git-lfs'"
         ' was not found on your path.\ngit lfs pre-push "$@"\n',
         encoding="utf-8",
     )
+    copy = hooks / "commit-msg"
+    shutil.copy(HOOKS / "commit-msg", copy)
 
-    result = run(
-        repository, sys.executable, "-m", "tools.repository.git_hooks", "install"
-    )
+    result = install(repository)
 
     assert result.returncode == 0, result.stdout + result.stderr
-    assert stub.read_text(encoding="utf-8") == (HOOKS / "pre-push").read_text(
-        encoding="utf-8"
-    )
+    assert not stub.exists()
+    assert not copy.exists()
+    assert hooks_path(repository) == ".githooks"
 
 
-def test_the_check_command_reports_missing_hooks(repository: Path) -> None:
-    assert (
-        run(
-            repository, sys.executable, "-m", "tools.repository.git_hooks", "check"
-        ).returncode
-        == 0
-    )
-    (repository / ".git" / "hooks" / "commit-msg").unlink()
+def test_the_check_command_reports_hooks_that_are_not_activated(
+    repository: Path,
+) -> None:
+    run(repository, "git", "config", "--local", "--unset", "core.hooksPath")
 
-    result = run(
-        repository, sys.executable, "-m", "tools.repository.git_hooks", "check"
-    )
+    result = check(repository)
 
     assert result.returncode == 1
-    assert "commit-msg" in result.stdout
+    assert "not activated" in result.stdout
 
 
-def test_install_keeps_a_foreign_hook(repository: Path) -> None:
-    foreign = repository / ".git" / "hooks" / "commit-msg"
+def test_install_keeps_a_foreign_hook_and_activates_nothing(tmp_path: Path) -> None:
+    work = tmp_path / "work"
+    run(tmp_path, "git", "init", "-q", "-b", "main", str(work))
+    (work / "tools" / "repository").mkdir(parents=True)
+    for name in ("git_hooks.py", "check_commit_message.py"):
+        shutil.copy(REPOSITORY_TOOLS / name, work / "tools" / "repository" / name)
+    shutil.copytree(HOOKS, work / ".githooks")
+    foreign = work / ".git" / "hooks" / "pre-commit"
     foreign.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
 
-    result = run(
-        repository, sys.executable, "-m", "tools.repository.git_hooks", "install"
-    )
+    result = install(work)
 
     assert result.returncode == 1
+    assert "would stop running" in result.stdout
     assert foreign.read_text(encoding="utf-8") == "#!/bin/sh\nexit 0\n"
+    assert hooks_path(work) == ""
+
+
+def test_install_keeps_another_hooks_path(repository: Path) -> None:
+    run(repository, "git", "config", "--local", "core.hooksPath", "elsewhere")
+
+    result = install(repository)
+
+    assert result.returncode == 1
+    assert hooks_path(repository) == "elsewhere"
