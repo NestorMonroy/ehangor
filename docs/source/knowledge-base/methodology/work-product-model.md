@@ -1,8 +1,9 @@
 # Modelo de productos de trabajo
 
-- **Responsabilidad:** decir qué productos de trabajo necesita ehangor, cuál es la responsabilidad de cada uno, dónde está su autoridad y cómo se relacionan.
-- **Estado:** establecido en la instrucción ehangor 1.1.0 (§37 a §39) el 2026-11-27, reconciliando la población de la instrucción con los artefactos que ya existen. Completa también la distinción de productos metodológicos que pedía la instrucción 1.0.0, §20, y que no se había hecho (hallazgo H-18). Ampliado en la 1.1.1 (§64 a §66) en los §6 a §8, sobre el mismo modelo: no hay otro.
+- **Responsabilidad:** decir qué productos de trabajo necesita ehangor, cuál es la responsabilidad de cada uno, dónde está su autoridad, cuál es su contrato semántico individual y cómo se relacionan.
+- **Estado:** establecido en la instrucción ehangor 1.1.0 (§37 a §39) el 2026-11-27, reconciliando la población de la instrucción con los artefactos que ya existen. Completa también la distinción de productos metodológicos que pedía la instrucción 1.0.0, §20, y que no se había hecho (hallazgo H-18). Ampliado en la 1.1.1 (§64 a §66) en los §6 a §8. Ampliado en la 1.2.0 (§66 a §76) sobre el mismo modelo, sin crear otro: población verificada y organizada por familias (§2 y §9), un contrato individual de 24 campos por tipo (§10 a §18, que sustituyen a la tabla resumen que tenía el §3), diferencias semánticas (§19), cualificación con artefactos reales (§20), métrica de completitud (§21), criterios de calidad de los requisitos (§22) y plantillas derivadas de los contratos (§23). **Ningún contrato está aprobado:** los propone el agente de implementación y los aprueba el Responsable.
 - **Regla:** un producto de trabajo no es un archivo. Puede estar representado por un catálogo, una sección, una tabla generada, una prueba o un mecanismo. Ninguna fila de este modelo crea un documento; donde un producto no existe, se dice y se explica por qué no se crea.
+- **Decisión de organización (1.2.0):** los contratos viven en este documento, una sección por familia y una subsección por tipo, y no en documentos hijos. El documento crece, pero sigue siendo una sola autoridad navegable por sus encabezados (el repositorio ya tiene documentos más largos, como el [análisis de requisitos](../../requirements/requirements-analysis.md)); repartirlo por familias obligaría a repetir los campos comunes y las reglas de lectura en cada hijo.
 
 ## 1. Productos metodológicos
 
@@ -16,98 +17,86 @@ Responden a la pregunta «¿por qué trabajamos así?» y viven en la base de co
 | Proceso | ¿Qué actividades producen valor? | [Modelo de procesos](../../analysis/processes.md) (del producto); [caso de desarrollo](../../engineering/development-case.md) (del proyecto) | P2 operar la cola |
 | Procedimiento | ¿Cómo se hace una actividad? | Procedimientos de `engineering/`; secuencias de pasos de las metodologías | [Actualizar yt-dlp](../../engineering/yt-dlp-update-procedure.md) |
 | Modelo | ¿Cómo representamos el conocimiento? | `analysis/`, diseño | Modelo conceptual |
-| Plantilla | ¿Cómo estructuramos un artefacto? | **No hay plantillas separadas.** La estructura de cada artefacto la fija su verificador (por ejemplo, las secciones obligatorias de un UC en `check_requirements_model.py`) y los ejemplos existentes | — |
+| Plantilla | ¿Cómo estructuramos un artefacto? | [Plantillas metodológicas](../../standards/templates/index.md), derivadas de los contratos de este modelo (§23). Donde no hay plantilla, la estructura la fija el propio catálogo o su verificador | [Plantilla de caso de uso](../../standards/templates/use-case.md) |
 | Matriz | ¿Qué relaciones existen? | Tablas generadas entre marcas `<!-- …:start -->` | Matriz de trazabilidad |
-| Criterio | ¿Cómo evaluamos la calidad? | Criterios de cada producto (§3); criterios de cualificación de [verificadores](../../quality/verification-model.md) y de [FR](../../requirements/functional-requirements.md#4-cualificación-preliminar-110) | Atomicidad de un FR |
+| Criterio | ¿Cómo evaluamos la calidad? | Criterios de cada contrato (campos 14 y 15, §10 a §18); criterios de los requisitos (§22); criterios de cualificación de [verificadores](../../quality/verification-model.md) y de [FR](../../requirements/functional-requirements.md#4-cualificación-preliminar-110) | Atomicidad de un FR |
 | Evidencia | ¿Qué demuestra el resultado? | `quality/experiments/`, resultados de campañas, salidas de pruebas | Búsquedas de ausencia |
 
-**Plantillas.** La referencia `kaupamex-docs` separa plantillas (`normativa/estandares/plantillas/`) de productos, y sus productos reales se apartan de ellas ([análisis, §8](../research/kaupamex-analysis.md#9-plantillas-frente-a-productos-reales-110)). ehangor no crea plantillas vacías; si una se necesita, se deriva del verificador y de un ejemplo real, y se publica junto a la prueba que comprueba que los productos la siguen ([estrategia documental, §4](../../engineering/documentation-strategy.md#4-dirección-hacia-restructuredtext)).
+**Plantillas.** La referencia `kaupamex-docs` separa plantillas (`normativa/estandares/plantillas/`) de productos, y sus productos reales se apartan de ellas ([análisis, §9](../research/kaupamex-analysis.md#9-plantillas-frente-a-productos-reales-110)). ehangor no crea plantillas vacías: cada plantilla se deriva de un contrato de este modelo, nombra su contrato, sus campos obligatorios y un ejemplo real, y dice cómo se comprueba que los productos la siguen (§23). Las plantillas de presentación de Sphinx (`_templates/`) son otra responsabilidad y no se mezclan con estas ([estrategia documental, §10](../../engineering/documentation-strategy.md#10-plantillas-111-47)).
 
 ## 2. Población reconciliada
 
-Estados de la columna «Situación»: **existe** (con autoridad e identificador), **parcial** (existe sin alguno de sus elementos), **no existe** (y la razón por la que no se crea ahora).
+Población verificada en la 1.2.0 (§66 y §67) y organizada por las familias de la instrucción, con una familia más, **Conocimiento**, para la investigación externa, que no cabía en ninguna de las siete. El método, las diferencias con la población anterior de 29 tipos y lo que no se considera un tipo están en el §9.
 
-| Producto | Situación | Representación en ehangor | Identidad |
-|---|---|---|---|
-| Objetivo de negocio | Existe (candidatos) | [Objetivos de negocio](../../business/business-objectives.md) | `OBJ-NN` |
-| Propuesta de valor | Existe | [Visión](../../product/vision.md); relación con los objetivos | Sin identificador |
-| Modelo de negocio | Existe | [Modelo y caso de negocio](../../business/business-model-and-case.md) | Sin identificador |
-| Modelo comercial | Existe | Mismo documento, §4; decisiones D-25 a D-28 | `D-n` para lo pendiente |
-| Stakeholder (interesado) | Parcial | [Visión, §3](../../product/vision.md#3-interesados): interés y responsabilidad, sin necesidades enunciadas por interesado | Por nombre |
-| Actor | Existe | [Modelo de actores](../../analysis/actors.md) | Por nombre |
-| Contexto del sistema | Existe | [Contexto del sistema](../../analysis/system-context.md) | — |
-| Proceso de negocio | Existe | [Procesos](../../analysis/processes.md) | `P1` a `P6` |
-| Capacidad | Existe | [Capacidades](../../analysis/capabilities.md) | `C01` a `C18` |
-| Modelo de dominio | Existe | [Modelo conceptual](../../analysis/domain-model.md) | Conceptos por nombre; ambigüedades `A-NN` |
-| Diccionario del modelo | Existe | [Vocabulario](../../architecture/00-vocabulary.md) | Término |
-| BR | Existe | [Reglas de negocio](../../requirements/business-rules.md) | `BR-NN` |
-| BReq | Existe (candidatos) | [Requisitos de negocio](../../requirements/business-requirements.md) | `BReq-NN` |
-| Requisito de stakeholder | **No existe** | Las necesidades están en la visión y en los BReq. Crear un catálogo intermedio sin necesidades elicitadas por interesado sería artificial; la cualificación de interesados está prevista para la fase 1.4.0 del [plan de continuidad](../../project-management/continuity-plan.md#6-secuencia-de-continuidad-110) | — |
-| UC | Existe | [Modelo](../../requirements/use-case-model.md) y especificaciones | `UC-NN`; flujos `UC-NN A<n>`, `E<n>` |
-| FR | Existe (preliminar) | [Requisitos funcionales](../../requirements/functional-requirements.md), generado | `FR-NN.S` |
-| RNF | Existe como clasificación | SUP clasificados como RNF en la [clasificación](../../requirements/requirements-classification.md#3-requisitos-suplementarios) | El del SUP |
-| SUP | Existe | [Especificación suplementaria](../../requirements/supplementary-specification.md) | `SUP-<letra>NN` |
-| Restricción | Existe como clasificación | SUP de restricción (`SUP-C…`), BR de restricción, ADR | El del artefacto |
-| Modelo de estado | Parcial | [Comportamiento, §1](../../analysis/behavior-models.md#1-modelos-de-estados): 2 modelos y 3 brechas (G-01 a G-03) | Por nombre |
-| Modelo de interacción | Parcial | [Comportamiento, §2](../../analysis/behavior-models.md#2-modelos-de-interacción): 5 secuencias, 1 brecha (G-04) | Por nombre |
-| Criterio de aceptación | Existe | Sección de cada UC (137) | `UC-NN` + número |
-| Realización | Existe | [Diseño, Parte 3, §12](../../architecture/03-target-architecture-and-evolution.md#12-realización-de-los-26-casos-de-uso), tabla generada | Por UC |
-| Prueba | Existe | `tests/` | Nombre de la prueba |
-| Evidencia | Existe | `quality/experiments/`, [resultados de T42](../../project-management/t42-results.md) | Ruta |
-| Decisión | Existe | Registro de decisiones y ADR | `D-n`, `ADR-NNNN` |
-| Riesgo | Existe | [Lista de riesgos](../../project-management/risk-list.md) | `R-NN` |
-| Hallazgo | Existe | [Registro](../../requirements/traceability.md#6-solicitudes-de-cambio-y-hallazgos); brechas y ambigüedades en sus modelos | `H-NN`, `G-NN`, `A-NN` |
-| Solicitud | Existe | Mismo registro | `S-NN` |
+Estados de la columna «Situación»: **existe** (con autoridad e identificador), **parcial** (existe sin alguno de sus elementos), **clasificación** (no tiene catálogo propio: es una categoría de artefactos de otro tipo), **no existe** (y la razón por la que no se crea ahora). «Nuevo» marca los tipos que la población de 29 no tenía.
+
+| Familia | Producto | Situación | Representación en ehangor | Identidad | Contrato |
+|---|---|---|---|---|---|
+| Negocio | Objetivo de negocio | Existe (5 candidatos) | [Objetivos de negocio](../../business/business-objectives.md) | `OBJ-NN` | §11.1 |
+| Negocio | Propuesta de valor | Existe en dos formulaciones (§20) | [Modelo de negocio, §2](../../business/business-model-and-case.md#2-modelo-de-negocio) (aprobada); posicionamiento en la [visión, §2](../../product/vision.md#2-posicionamiento) | Sin identificador | §11.2 |
+| Negocio | Modelo de negocio | Existe | [Modelo y caso de negocio, §2](../../business/business-model-and-case.md#2-modelo-de-negocio) | Sin identificador | §11.3 |
+| Negocio | Modelo comercial | Existe | Mismo documento, §3; decisiones D-25 a D-28 | `D-n` para lo pendiente | §11.4 |
+| Negocio | Caso de negocio | Existe (nuevo) | Mismo documento, [§8](../../business/business-model-and-case.md#8-caso-de-negocio) | Sin identificador | §11.5 |
+| Stakeholders | Interesado | Parcial | [Visión, §3](../../product/vision.md#3-interesados): interés y responsabilidad, sin necesidades enunciadas por interesado | Por nombre | §12.1 |
+| Stakeholders | Necesidad de interesado | Parcial (nuevo) | [Visión, §1](../../product/vision.md#1-problema) y [análisis, §1](../../requirements/requirements-analysis.md#1-necesidad-61), en prosa | Sin identificador | §12.2 |
+| Stakeholders | Requisito de stakeholder | **No existe** | Crear un catálogo intermedio sin necesidades elicitadas por interesado sería artificial; la cualificación de interesados está prevista para la fase 1.4.0 del [plan de continuidad](../../project-management/continuity-plan.md#6-secuencia-de-continuidad-110) | — | §12.3 |
+| Stakeholders | Actor | Existe | [Modelo de casos de uso, §1](../../requirements/use-case-model.md#1-actores) (autoridad) y [modelo de actores](../../analysis/actors.md) | Por nombre | §12.4 |
+| Análisis | Contexto del sistema | Existe | [Contexto del sistema](../../analysis/system-context.md) | — | §13.1 |
+| Análisis | Proceso de negocio | Existe | [Procesos](../../analysis/processes.md) | `P1` a `P6` | §13.2 |
+| Análisis | Capacidad | Existe | [Capacidades](../../analysis/capabilities.md) | `C01` a `C18` | §13.3 |
+| Análisis | Modelo de dominio | Existe | [Modelo conceptual](../../analysis/domain-model.md) | Conceptos por nombre; ambigüedades `A-NN` | §13.4 |
+| Análisis | Diccionario del modelo | Existe | [Vocabulario](../../architecture/00-vocabulary.md) | Término | §13.5 |
+| Análisis | Modelo de estado | Parcial | [Comportamiento, §1](../../analysis/behavior-models.md#1-modelos-de-estados): 2 modelos y 3 brechas (G-01 a G-03) | Por nombre | §13.6 |
+| Análisis | Modelo de interacción | Parcial | [Comportamiento, §2](../../analysis/behavior-models.md#2-modelos-de-interacción): 6 secuencias, 1 brecha (G-04) | Por nombre | §13.7 |
+| Requisitos | BR | Existe | [Reglas de negocio](../../requirements/business-rules.md) | `BR-NN` | §14.1 |
+| Requisitos | Parámetro de regla | Existe (nuevo) | [Reglas de negocio, §3](../../requirements/business-rules.md#3-parámetros) | Clave de configuración | §14.2 |
+| Requisitos | BReq | Existe (candidatos) | [Requisitos de negocio](../../requirements/business-requirements.md) | `BReq-NN` | §14.3 |
+| Requisitos | UC | Existe | [Modelo](../../requirements/use-case-model.md) y especificaciones | `UC-NN`; flujos `UC-NN A<n>`, `E<n>` | §14.4 |
+| Requisitos | FR | Existe (preliminar) | [Requisitos funcionales](../../requirements/functional-requirements.md), generado | `FR-NN.S` (histórico, posicional) | §14.5 |
+| Requisitos | SUP | Existe | [Especificación suplementaria](../../requirements/supplementary-specification.md) | `SUP-<letra>NN` | §14.6 |
+| Requisitos | RNF | Clasificación | SUP clasificados como RNF en la [clasificación](../../requirements/requirements-classification.md#3-requisitos-suplementarios) | El del SUP | §14.7 |
+| Requisitos | Restricción | Clasificación | SUP de restricción (`SUP-C…`), BR de restricción, ADR | El del artefacto | §14.8 |
+| Requisitos | Condición de fallo | Existe (nuevo) | [Catálogo de condiciones de fallo](../../requirements/failure-conditions.md) | Nombre de la condición y valor de `FailureReason` | §14.9 |
+| Gobernanza | Decisión de análisis | Existe | [Análisis, §9](../../requirements/requirements-analysis.md#9-decisiones) y [registro de decisiones](../../project-management/governance.md#8-registro-de-decisiones) | `D-n` | §15.1 |
+| Gobernanza | Decisión de arquitectura | Existe (separada de la anterior) | [Registro de ADR](../../architecture/decisions/index.md) | `ADR-NNNN` | §15.2 |
+| Gobernanza | Solicitud de cambio | Existe | [Registro de solicitudes y hallazgos](../../requirements/traceability.md#6-solicitudes-de-cambio-y-hallazgos) | `S-NN` | §15.3 |
+| Gobernanza | Riesgo | Existe | [Lista de riesgos](../../project-management/risk-list.md) | `R-NN` | §15.4 |
+| Gobernanza | Hallazgo | Existe | Mismo registro que las solicitudes; brechas y ambigüedades en sus modelos | `H-NN`, `G-NN`, `A-NN` | §15.5 |
+| Calidad | Criterio de aceptación | Existe | Sección de cada UC (137) | `UC-NN` + número | §16.1 |
+| Calidad | Realización | Existe | [Diseño, Parte 3, §12](../../architecture/03-target-architecture-and-evolution.md#12-realización-de-los-26-casos-de-uso), tabla generada | Por UC | §16.2 |
+| Calidad | Prueba | Existe | `tests/` | Nombre de la prueba | §16.3 |
+| Calidad | Experimento | Existe (separado de la evidencia) | [`quality/experiments/`](../../quality/index.md) (documento y script) | Nombre del experimento (T33…) | §16.4 |
+| Calidad | Evidencia | Existe | Salidas versionadas de experimentos y cierres; [resultados de T42](../../project-management/t42-results.md) | Ruta | §16.5 |
+| Gestión | Plan de iteración | Existe (nuevo) | [Planes de E1, E2 y E3](../../project-management/iteration-plan-e3.md) | Iteración `E<n>`; unidades `U<n>` | §17.1 |
+| Gestión | Hoja de ruta | Existe (nuevo) | [Hoja de ruta del producto](../../product/product-roadmap.md) | Horizontes `H<n>` | §17.2 |
+| Gestión | Línea base | Existe (nuevo) | [Gobierno, §6](../../project-management/governance.md#6-líneas-base); [hoja de ruta, §6](../../product/product-roadmap.md#6-líneas-base-del-producto) | Nombre de la línea base | §17.3 |
+| Gestión | Plan de continuidad | Existe (nuevo) | [Plan de continuidad](../../project-management/continuity-plan.md) | — | §17.4 |
+| Gestión | Registro histórico | Existe (nuevo) | `project-management/succession/`, registros de cierre en `quality/experiments/` | Ruta con la ejecución en el nombre | §17.5 |
+| Gestión | Registros de gestión | Existe (nuevo) | [Gobierno, §7](../../project-management/governance.md#7-registros): supuestos, incidencias, cambios, lecciones | Por fila, sin identificador | §17.6 |
+| Gestión | Obligación de una instrucción | Existe (nuevo) | [Matriz de cumplimiento](../../project-management/compliance-matrix.md) | `I<instrucción>-<sección>` | §17.7 |
+| Conocimiento | Investigación externa | Existe (nuevo) | `knowledge-base/research/`, gobernada por la [metodología de investigación externa](external-research.md) | Ruta del análisis | §18.1 |
 
 ## 3. Contratos
 
-Campos comunes que no se repiten por fila:
+Campos comunes a todos los contratos. Cada contrato individual (§10 a §18) los cita cuando se aplican sin cambios y dice lo que añade o lo que se aparta:
 
 - **Autoridad de aprobación:** el Responsable del proyecto aprueba BR, BReq, UC, SUP, decisiones y objetivos. El agente de implementación propone, deriva y verifica; nunca aprueba.
 - **Actualización:** se edita el artefacto canónico con su identificador; los derivados (matrices, catálogo de FR) se regeneran con `check_requirements_model.py --write`, nunca a mano.
 - **Retirada:** el identificador no se reutiliza ni se borra; el artefacto pasa a «retirado» o «sustituido» y conserva su historia (`SUPERSEDES`).
 - **Fecha de comprobación:** en el encabezado «Estado» del documento.
 
-| Producto | Definición y propósito | Nivel | Fuente y entradas → salidas | Estados | Relaciones permitidas (obligatorias en negrita) | Criterios de calidad y aceptación | Evidencia mínima y revisión | Plantilla y verificador |
-|---|---|---|---|---|---|---|---|---|
-| Objetivo de negocio | Resultado y valor que se apuesta lograr, con cómo se sabrá | Negocio, por encima de la jerarquía de requisitos | Visión, modelo de negocio → BReq | Candidato, aprobado | `JUSTIFIES` BReq; **indicador** | Medible, sin solución técnica | Aprobación del Responsable | Sin plantilla; enlaces verificados |
-| Propuesta de valor | Beneficio que el producto ofrece a quién | Negocio | Necesidades → objetivos | Vigente | `INFLUENCES` objetivos | Distinguible del modelo comercial | Revisión al cambiar el alcance | — |
-| Modelo de negocio | Cómo se crea y sostiene valor | Negocio | Estrategia → modelo comercial | Vigente; partes pendientes como `D-n` | `INFLUENCES` objetivos, decisiones | Cada afirmación con su decisión o marcada pendiente | Decisiones `D-n` | — |
-| Modelo comercial | Condiciones de acceso y comercialización | Negocio | Modelo de negocio → BR, UC-41 | Aprobado en lo decidido; D-25 a D-28 pendientes | `CONSTRAINS` UC; **decisión** de cada condición | Sin precios ni condiciones inventadas | Registro de decisiones | Verificador de decisiones |
-| Interesado | Interés, necesidad y responsabilidad | Negocio | Visión → actores, BReq | Vigente | `INFLUENCES` BReq | Interés y responsabilidad explícitos | Revisión en 1.4.0 | — |
-| Actor | Rol que interactúa con el sistema | Análisis | Interesados → UC | Vigente | Participa en UC | Rol, no persona ni componente | — | — |
-| Contexto del sistema | Fronteras y relaciones externas | Análisis | Actores, dependencias → UC | Vigente | — | Cada actor externo aparece | — | Construcción `-W` (diagrama) |
-| Proceso de negocio | Actividades que producen valor | Análisis | Objetivos → capacidades, UC | Vigente | `SATISFIES` objetivo; **cada UC en un proceso** | Dueño, entrada, salida | Matriz descendente | `check_requirements_model.py` (trazabilidad) |
-| Capacidad | Aptitud del producto | Análisis | Procesos → UC | Vigente | **cada UC en una capacidad** | No es un componente | Ídem | Ídem |
-| Modelo de dominio | Conceptos y relaciones | Análisis | Vocabulario, BR → diseño | Vigente; ambigüedades abiertas | — | Sin clases de diseño | — | — |
-| Diccionario | Significado canónico de los términos | Análisis | — → todos | Borrador para revisión | Usado por todos | Un término, un significado | — | — |
-| BR | Directiva del negocio, atómica y comprobable, independiente del sistema | Requisito, nivel 1 | Negocio, regulación → UC, FR | Aprobada, propuesta, retirada | `CONSTRAINS` UC, FR; `INFLUENCES` BReq; `GENERATES` UC (desencadenadoras) | Atómica; tipo y modalidad clasificados | Catálogo; existencia de las citadas verificada | Verificador de identificadores |
-| BReq | Lo que el negocio necesita del producto | Requisito, nivel 2 | Objetivos → UC | Candidato, aprobado | **`JUSTIFIES` UC**, `SATISFIES` | Sin solución técnica | Matriz descendente | Verificador de trazabilidad |
-| UC | Objetivo de un actor e interacción observable | Requisito, nivel 3 | BReq, BR → FR, pruebas | Aceptado, candidato, retirado; flujos con `[estado: …]` | **BReq, proceso y capacidad**; `DEPENDS_ON`; `CONSTRAINS` recibidas | Secciones obligatorias; cada flujo con estado explícito | Criterios de aceptación; verificación declarada | `check_requirements_model.py` (completitud) |
-| FR | Obligación funcional | Requisito, nivel 4 | Paso del flujo básico → diseño, pruebas | Hereda el del UC | **`DERIVES_FROM` paso** | Atómico, verificable, sin solución no aprobada ([§4 de FR](../../requirements/functional-requirements.md#4-cualificación-preliminar-110)) | Catálogo generado y coincidente | Ídem (catálogo FR) |
-| RNF | Condición de calidad | Transversal | SUP → criterios | La del SUP | `CONSTRAINS` UC | Medible | Medición o prueba | Clasificación |
-| SUP | Requisito suplementario | Transversal | Negocio, plataforma, ley → UC | Aceptado, propuesto, sin implementar, parcial… | `CONSTRAINS` UC, FR | Obligación separada del valor cambiante ([investigación externa, §6](external-research.md#6-restricciones-externas-cambiantes)) | Criterio de cada SUP | Verificador (identificadores y plan) |
-| Restricción | Condición que limita las alternativas | Transversal | Externa o de diseño → diseño | La de su artefacto | `CONSTRAINS` | Fuente y fecha si cambia | — | — |
-| Modelo de estado | Ciclo de vida y transiciones | Análisis | UC, dominio → diseño | Vigente; brechas | Refiere UC | Estados alcanzables y finales | — | Construcción `-W` |
-| Modelo de interacción | Colaboración y comportamiento observable | Análisis | UC → diseño | Vigente; brechas | Refiere UC y flujo | Un flujo por secuencia | — | Construcción `-W` |
-| Criterio de aceptación | Condición verificable de satisfacción | Requisito | UC → pruebas | El del UC | `VERIFIES` recibida | Observable y comprobable | Prueba que lo cubre | Conteo del verificador |
-| Realización | Correspondencia con la solución | Diseño | UC → código | Realizado, definido, condicionado, candidato | **`REALIZES` UC** | Una fila por UC aceptado o candidato | Tabla generada | Verificador (diseño) |
-| Prueba | Mecanismo de comprobación | Verificación | Criterio → evidencia | Satisfactoria, fallida, deseleccionada | `VERIFIES` | Discrimina (falla sin el comportamiento) | Código de salida de pytest | `run_checks.py` |
-| Evidencia | Resultado verificable con fecha y entorno | Verificación | Experimento → decisión | Fechada | `EVIDENCES` | Reproducible, versionada | Archivo en el repositorio | — |
-| Decisión | Resolución autorizada | Gobierno | Análisis → todo | Aprobada, pendiente, sustituida | `SUPERSEDES`; `CONSTRAINS` | Quién decide | Registro | Verificador (registro) |
-| Riesgo | Incertidumbre y efecto potencial | Gobierno | Análisis → plan | Abierto, cerrado | Asociado a unidades | Causa, efecto, respuesta | Lista | Verificador (identificadores) |
-| Hallazgo | Resultado significativo del análisis | Gobierno | Análisis, investigación → catálogo destino | Abierto, dispuesto | Termina en un mecanismo existente | Tipo y disposición | Registro | — |
-| Solicitud | Petición que requiere tratamiento | Gobierno | Responsable → plan | Pendiente, ejecutada | Origina hallazgos o cambios | Origen | Registro | — |
+La tabla resumen que este apartado tenía desde la 1.1.0 (una fila por producto, con definición, nivel, entradas, estados, relaciones, criterios, evidencia y plantilla) se sustituyó en la 1.2.0 por los contratos individuales: cada celda se revisó al escribir el contrato del tipo y las correcciones están en el §19.3. La tabla anterior se conserva en la historia de Git del documento.
 
 ## 4. Relaciones
 
-Las relaciones entre productos están en [relaciones semánticas](../traceability/semantic-relations.md). Solo son obligatorias las marcadas en negrita en el §3, que son las que ya comprueba un verificador. No se imponen otras relaciones obligatorias sin fundamento semántico: un SUP no tiene que citar un UC, y una fuente puede no originar requisitos.
+Las relaciones entre productos están en [relaciones semánticas](../traceability/semantic-relations.md). Solo son obligatorias las que ya comprueba un verificador (campos 11 y 12 de cada contrato, marcadas «verificada»). No se imponen otras relaciones obligatorias sin fundamento semántico: un SUP no tiene que citar un UC, y una fuente puede no originar requisitos.
 
 ## 5. Límites
 
-- Los contratos del §3 describen el estado actual; las relaciones obligatorias nuevas requieren un verificador con pruebas antes de declararse.
+- Las relaciones obligatorias nuevas requieren un verificador con pruebas antes de declararse.
 - El producto «Requisito de stakeholder» no existe y no se crea en esta instrucción.
-- Los criterios de calidad de BR, BReq y SUP no tienen todavía un verificador semántico: se revisan al cambiar el artefacto.
+- Los criterios de calidad de BR, BReq y SUP no tienen todavía un verificador semántico: se revisan al cambiar el artefacto (§22).
+- Los contratos de los §10 a §18 están **elaborados y no aprobados**. Un contrato no cambia ningún artefacto: donde un artefacto real no lo cumple, se registra en el §20 y no se corrige el artefacto en esta instrucción.
 
 ## 6. Contraste con las fuentes investigadas (1.1.1, §64)
 
@@ -123,24 +112,24 @@ Las relaciones entre productos están en [relaciones semánticas](../traceabilit
 
 ## 7. Campos del contrato semántico (1.1.1, §65)
 
-El §3 ya fija definición, propósito, nivel, entradas y salidas, estados, relaciones, criterios y evidencia. La 1.1.1 exige además identidad, autoridad, criterios de aceptación separados de los de calidad, condiciones de cambio y de retirada. Dónde está cada campo:
+La 1.1.1 fijó dónde vivía cada campo. Desde la 1.2.0 todos viven en el contrato individual de cada tipo (§10 a §18), con la numeración del §10; esta tabla conserva la regla común de cada campo.
 
 | Campo | Dónde se fija | Regla común |
 |---|---|---|
-| Definición, propósito, responsabilidad | §3, primera columna | Un producto, una responsabilidad |
-| Nivel de abstracción | §3 | Nivel de abstracción, no de descomposición (§8) |
-| Entradas y salidas | §3 | — |
-| Relaciones | §3 y [relaciones, §5](../traceability/semantic-relations.md#5-cualificación-de-las-relaciones-111) | Solo las obligatorias en negrita se verifican |
-| Identidad | §2, columna «Identidad» | Identificador asignado y no reutilizado; la posición no forma parte de la identidad ([FR, §6](../../requirements/functional-requirements.md#6-identidad-de-los-requisitos-111)) |
-| Estados | §3 | Vocabulario fijo de su catálogo |
-| Autoridad | §2, «Representación» | Una por producto; las vistas se generan |
-| Criterios de calidad | §3 | Propiedades del artefacto (atómico, medible) |
-| Criterios de aceptación | §3 | Condición para aprobarlo: **la decisión del Responsable** sobre un artefacto que cumple sus criterios de calidad |
-| Evidencia mínima | §3 | — |
-| Condiciones de cambio | Común: solicitud `S-n` con impacto para un artefacto aprobado (BABOK 5.4) | Ver [gestión de configuración, §6](../../engineering/configuration-management.md#6-criterios-de-gestión-de-configuración-57) |
-| Condiciones de retirada | Común (§3): el identificador se conserva con estado retirado o sustituido y su motivo | — |
+| Definición, propósito, responsabilidad | Campos 1 a 3 | Un producto, una responsabilidad |
+| Nivel de abstracción | Campo 4 | Nivel de abstracción, no de descomposición (§8) |
+| Entradas y salidas | Campos 6 y 7 | — |
+| Relaciones | Campos 11 y 12 y [relaciones, §5](../traceability/semantic-relations.md#5-cualificación-de-las-relaciones-111) | Solo las marcadas «verificada» se comprueban |
+| Identidad | Campo 8 y columna «Identidad» del §2 | Identificador asignado y no reutilizado; la posición no forma parte de la identidad ([FR, §6](../../requirements/functional-requirements.md#6-identidad-de-los-requisitos-111)) |
+| Estados | Campos 9 y 10 | Vocabulario fijo de su catálogo, **medido** en el catálogo real |
+| Autoridad | Campo 5 | Una por producto; las vistas se generan |
+| Criterios de calidad | Campo 14 | Propiedades del artefacto (atómico, medible) |
+| Criterios de aceptación | Campo 15 | Condición para aprobarlo: **la decisión del Responsable** sobre un artefacto que cumple sus criterios de calidad |
+| Evidencia mínima | Campo 16 | — |
+| Condiciones de cambio | Campo 17; común: solicitud `S-n` con impacto para un artefacto aprobado (BABOK 5.4) | Ver [gestión de configuración, §6](../../engineering/configuration-management.md#6-criterios-de-gestión-de-configuración-57) |
+| Condiciones de sustitución y de retirada | Campos 18 y 19; común (§3): el identificador se conserva con estado retirado o sustituido y su motivo | — |
 
-Un producto **no** se considera cualificado por tener una plantilla, ni por pasar un verificador estructural: lo está cuando cada campo de esta tabla tiene valor y su autoridad lo aprobó.
+Un producto **no** se considera cualificado por tener una plantilla, ni por pasar un verificador estructural: lo está cuando cada campo de su contrato tiene valor, el contrato se aplicó a artefactos reales (§20) y su autoridad lo aprobó.
 
 ## 8. Diferenciación de conceptos (1.1.1, §66)
 
@@ -162,13 +151,1195 @@ Un producto **no** se considera cualificado por tener una plantilla, ni por pasa
 | Verification | Comprobación de que se cumple | Evidencia en una fecha y un entorno | Verificación |
 | Evidence | Resultado fechado y reproducible | Una prueba que protege el comportamiento | Verificación |
 
+La 1.2.0 profundiza esta tabla en el §19 y añade la noción que faltaba (*Test*).
+
 **Contradicciones y diferencias encontradas en las definiciones existentes:**
 
 | Contradicción | Dónde | Resolución propuesta |
 |---|---|---|
-| C1. La tabla de «Niveles» de la [jerarquía](../foundations/requirements-hierarchy.md#2-niveles) numera BR, BReq, UC y FR del 1 al 4, y el §3 de este modelo los llama «Requisito, nivel 1…4». BR y FR son **categorías**; UC es un modelo; solo el eje de abstracción les da un número. La propia jerarquía (§3) dice que nada se ubica por su nivel numérico | Jerarquía, §2; modelo, §3 | Leer «nivel» como nivel de abstracción y no como nivel de descomposición; la descomposición la expresan las relaciones (`DERIVES_FROM`, `refines`). Se corrige al migrar el documento |
+| C1. La tabla de «Niveles» de la [jerarquía](../foundations/requirements-hierarchy.md#2-niveles) numera BR, BReq, UC y FR del 1 al 4, y el §3 de este modelo los llamaba «Requisito, nivel 1…4». BR y FR son **categorías**; UC es un modelo; solo el eje de abstracción les da un número. La propia jerarquía (§3) dice que nada se ubica por su nivel numérico | Jerarquía, §2; modelo, §3 | Leer «nivel» como nivel de abstracción y no como nivel de descomposición; la descomposición la expresan las relaciones (`DERIVES_FROM`, `refines`). **Corregida en la 1.2.0** en la jerarquía, §2, y en el campo 4 de cada contrato |
 | C2. `DERIVES_FROM` figuraba como N : 1 | Relaciones, §1 | Corregida a N : N ([relaciones, §5](../traceability/semantic-relations.md#5-cualificación-de-las-relaciones-111)) |
 | C3. El §3 de FR se llama «Catálogo» y es una vista generada | FR, §3 | Registrada en [FR, §7](../../requirements/functional-requirements.md#7-autoridad-del-catálogo-111) |
 | C4. El identificador de FR y el de criterio de aceptación («`UC-NN` + número») dependen de la posición | §2 | [FR, §6](../../requirements/functional-requirements.md#6-identidad-de-los-requisitos-111) |
 | C5. «Criterio de aceptación» nombra dos cosas: el de un UC (condición del comportamiento) y el de un producto de trabajo (condición para aprobarlo) | §3 y §7 | Distinguidos en el §7 y en la tabla anterior |
 | C6. La guía de COSMIC sobre requisitos no funcionales (v1.0a, 2015, capítulo 2, en el corpus de la referencia) llama «no funcional» a **todo** requisito que no sea funcional del usuario, en tres clases: de calidad, del entorno y técnicos, y separa los requisitos y restricciones **del proyecto**. ehangor llama RNF solo a los atributos de calidad y «restricción» a lo técnico y lo del entorno | Jerarquía, §2; clasificación de SUP | Diferencia de vocabulario, no de contenido: los SUP ya separan las tres clases. Se conserva el vocabulario de ehangor y se registra la correspondencia. Según la misma guía, solo los requisitos de calidad pueden evolucionar total o parcialmente a requisitos funcionales; es el caso 9 del [procedimiento de FR](../../requirements/functional-requirements.md#54-casos-de-cualificación-71) |
+
+## 9. Verificación de la población
+
+Instrucción ehangor 1.2.0, §66 y §67, 2026-11-27.
+
+**Método.** Se partió de los 29 tipos del §2 de la 1.1.1 y se recorrió cada documento de `docs/source/` fuera del material de terceros buscando artefactos con identificador propio, estados propios o una responsabilidad que ningún tipo cubría. Los estados de los catálogos se midieron leyendo los catálogos con expresiones regulares sobre las tablas y los campos (`- **Estado:**`, marcas `[estado: …]`, columnas «Estado»); las cifras de este modelo citan el catálogo del que salen y se pueden repetir contando las filas de esas tablas.
+
+**Resultado: 43 tipos**, frente a 29. No se forzó la cifra:
+
+| Cambio | Tipos | Motivo |
+|---|---|---|
+| Añadidos por existir con responsabilidad propia y sin tipo | Caso de negocio; Necesidad de interesado; Parámetro de regla; Condición de fallo; Plan de iteración; Hoja de ruta; Línea base; Plan de continuidad; Registro histórico; Registros de gestión; Obligación; Investigación externa | Cada uno tiene una representación real (columna «Representación» del §2) y una responsabilidad que no es la de ningún otro tipo. Ejemplos: un parámetro (`retries`) tiene clave, valor, evidencia y estado propios, distintos de la regla BR-07 que lo usa; una condición de fallo tiene causa, alcance, temporalidad y valor de `FailureReason` |
+| Separados de un tipo existente | Decisión de arquitectura (de «Decisión»); Experimento (de «Evidencia») | Distinta autoridad, identidad y vocabulario de estados: `D-n` se aprueba en el registro de decisiones con «Aprobada, Pendiente, Sustituida»; un ADR se acepta en su archivo con «Aceptada, Propuesta, Reemplazada». Un experimento es un procedimiento diseñado para una pregunta; la evidencia es su resultado fechado |
+| Sin cambios | Los otros 27 | — |
+
+**Lo que no se considera un tipo** (y dónde queda su contrato):
+
+| Artefacto | Por qué no es un tipo | Dónde queda |
+|---|---|---|
+| Flujo alternativo o de excepción (`UC-NN A<n>`, `E<n>`) | Tiene identidad y estado propios, pero no existe sin su UC: es una parte del caso de uso | Contrato del UC (§14.4), campos 8 a 10 |
+| Escenario de prueba | Sección obligatoria de cada especificación de UC | Contrato del UC |
+| Unidad de planificación `U<n>` y horizonte `H<n>` | Partes del plan de iteración y de la hoja de ruta | §17.1 y §17.2 |
+| Brecha `G-NN` y ambigüedad `A-NN` | Hallazgos que viven en el modelo que los detecta | §15.5 |
+| `VUC-NN` y `VBR-NN` | Casos de uso y reglas del sistema de validación, no del producto: instancias de los tipos UC y BR con otro sujeto | §14.1 y §14.4 |
+| Supuesto, incidencia, cambio, lección aprendida | Clases de los registros de gestión (§17.6) | §17.6 |
+| Verificador (`check_requirements_model.py`, `run_checks.py`) | Es un mecanismo de ingeniería, no un producto del análisis | [Modelo de verificación](../../quality/verification-model.md) y el contrato de mecanismos de la instrucción (§34) |
+| Matriz de trazabilidad, matriz de completitud | Vistas generadas (producto metodológico «Matriz», §1) | [FR, §7](../../requirements/functional-requirements.md#7-autoridad-del-catálogo-111) |
+
+**Estados medidos** (2026-11-27, catálogos de la rama):
+
+| Catálogo | Población | Estados encontrados | Observación |
+|---|---|---|---|
+| Especificaciones de UC (campo «Estado») | 41 especificaciones; 2 retirados más en el modelo (UC-12, UC-13) | aceptado 38, candidato 3; retirado 2 | Vocabulario controlado y verificado |
+| Flujos (`[estado: …]`) | 310 alternativos, 86 de excepción | Alternativos: ausente 246, implementado 58, defecto 2, divergente 2, parcial 2. Excepción: ausente 72, implementado 14. 4 condicionados, 72 propuestos | Vocabulario controlado y verificado |
+| Criterios de aceptación | 137 elementos numerados en 41 especificaciones | Sin estado propio | — |
+| BR (`business-rules.md`) | 55 vigentes en tablas, 2 filas retiradas, 4 `VBR` | Por sección: vigentes 10, aprobadas sin implementar 45, retiradas 2, propuestas 0. Columna «Estado» del §2: «Aprobada» 43, «Aprobada en su orientación» 1, un valor libre 1 | El estado lo da la **sección**, y además una columna solo en el §2 |
+| Parámetros de regla | Filas del §3 de reglas | «Pendiente», «Pendiente de medición», «Propuesta» y variantes con texto | Sin vocabulario declarado |
+| SUP | 76 filas | 30 sin marca (vigentes), 46 con una marca en negrita al empezar el texto, con **13 grafías distintas que corresponden a 11 valores** («Aceptado, sin implementar» 28, con y sin dos puntos; «Aceptado (2.6.0), sin implementar» 7; «Pendiente de medición» 3 con dos grafías; «Propuesto (2.7.0), pendiente de aprobación» 1; …) | Vocabulario no controlado; el verificador solo busca palabras como «sin implementar» o «propuesto» |
+| Decisiones (registro) | 28 | Aprobada 24, Pendiente 4 | Vocabulario controlado y verificado; en el análisis, D-22 a D-24 dicen «resuelta» (§20) |
+| ADR | 38 | Aceptada 31, Orientación aceptada 2, Reemplazada 2, Propuesta 3 (con tres grafías) | Sin verificador de estados |
+| Riesgos (tabla principal) | 42 | Empiezan por «Abierto» 25, «Mitigado» 8 (3 «Mitigado (Linux)»), «Cerrado» 5 (tres con calificación), «Defecto» 2, «Divergencia» 1, «Condicionado» 1 | La lista declara cuatro estados; la columna mezcla el estado con la clasificación (defecto, divergencia) |
+| Solicitudes y hallazgos | 3 `S`, 31 `H` | Columna «Tipo» con 13 valores distintos, 12 en las filas `H` («Hallazgo» 14, «Defecto (documentación)» 5, «Solicitud de cambio» 3, …, «Requisito candidato» 1, «Trabajo pendiente» 1, «Riesgo» 1) | Vocabulario no controlado |
+| Objetivos y BReq | 5 y 7 | Candidato | — |
+| Realización (tabla `uc-realization`) | 41 | Definido 24, Condicionado 10, Realizado 4, Candidato 3 | Vocabulario controlado y verificado |
+
+## 10. Contratos individuales: cómo leerlos
+
+Instrucción ehangor 1.2.0, §68. Cada tipo tiene una subsección con sus 24 campos, siempre en este orden y con este número:
+
+1. Definición · 2. Propósito · 3. Responsabilidad (quién lo elabora y quién responde por él) · 4. Nivel de abstracción · 5. Autoridad · 6. Entradas válidas · 7. Salidas · 8. Identidad · 9. Estados (medidos) · 10. Transiciones · 11. Relaciones entrantes · 12. Relaciones salientes · 13. Restricciones · 14. Criterios de calidad · 15. Criterios de aceptación · 16. Evidencia mínima · 17. Condiciones de modificación · 18. Condiciones de sustitución · 19. Condiciones de retirada · 20. Plantilla aplicable · 21. Ejemplo real · 22. Contraejemplo · 23. Mecanismo de revisión · 24. Mecanismo de verificación.
+
+Convenciones:
+
+- **«Común (§3)»** remite a la regla común sin cambios; solo se usa cuando el tipo no añade nada. Lo que el tipo añade se escribe a continuación.
+- **«No aplica»** dice que el campo no tiene sentido para el tipo, con el motivo. **«Desconocido»** dice que el campo tiene sentido y su valor no se ha establecido: un contrato con un campo desconocido está **incompleto** y el tipo no se declara cualificado (§21).
+- Las relaciones van con su nombre del [catálogo de relaciones](../traceability/semantic-relations.md); «verificada» marca las que comprueba hoy `check_requirements_model.py`.
+- El ejemplo y el contraejemplo son artefactos reales con su ruta e identificador; el contraejemplo es un artefacto real que **no** pertenece al tipo o que lo incumple, con el motivo.
+
+## 11. Familia Negocio
+
+### 11.1 Objetivo de negocio
+
+1. **Definición:** apuesta del negocio sobre un resultado de valor, con la medida que dirá si se logró.
+2. **Propósito:** justificar los BReq y permitir juzgar el producto por resultados y no por casos de uso completados.
+3. **Responsabilidad:** lo propone el agente a partir de la visión y del modelo de negocio; responde por él el Responsable (Gestión del producto).
+4. **Nivel:** negocio, por encima de la jerarquía de requisitos ([jerarquía, §4](../foundations/requirements-hierarchy.md#4-objetivos-de-negocio-por-encima-de-la-jerarquía)).
+5. **Autoridad:** [objetivos de negocio, §1](../../business/business-objectives.md).
+6. **Entradas válidas:** visión (problema y criterios de éxito), modelo de negocio, decisiones comerciales aprobadas. No lo es una necesidad técnica ni un caso de uso.
+7. **Salidas:** BReq justificados (columna «Justificado por» de los BReq).
+8. **Identidad:** `OBJ-NN` asignado, no reutilizable.
+9. **Estados:** candidato (los 5). El catálogo no declara otros; la aprobación está prevista («Aprobación pendiente», §3 del catálogo).
+10. **Transiciones:** candidato → aprobado por decisión del Responsable, que fija enunciado, medida y horizonte de revisión. Desconocido el estado de un objetivo abandonado o alcanzado: el catálogo no lo prevé.
+11. **Relaciones entrantes:** `INFLUENCES` desde BR (declarada en la relación, sin lugar de declaración: §19.3).
+12. **Relaciones salientes:** `JUSTIFIES` → BReq (verificada como relación documental en la matriz descendente).
+13. **Restricciones:** no contiene solución técnica; no inventa cifras: una medida que la fuente no da queda «pendiente».
+14. **Criterios de calidad:** medible o declarado sin medida; independiente de un proyecto (sobrevive a varias iteraciones); distinto de una iniciativa.
+15. **Criterios de aceptación:** decisión del Responsable con enunciado, medida y horizonte.
+16. **Evidencia mínima:** la fuente de cada objetivo (columna «Fuente»).
+17. **Modificación:** común (§3); mientras es candidato, se edita en el catálogo con la instrucción que lo cambia en el encabezado.
+18. **Sustitución:** desconocido; ningún objetivo se ha sustituido y el catálogo no fija cómo.
+19. **Retirada:** común (§3).
+20. **Plantilla:** ninguna (§23).
+21. **Ejemplo:** OBJ-01 en [objetivos de negocio](../../business/business-objectives.md): resultado (trabajo encolado que no se pierde) y medida tomada de los criterios de éxito de la visión.
+22. **Contraejemplo:** BReq-02 «ehangor administra obtenciones … mediante una cola persistente» ([BReq](../../requirements/business-requirements.md)): dice qué debe lograr el producto, no qué apuesta el negocio; si se guardara como objetivo, quedaría ligado a este vehículo.
+23. **Revisión:** del Responsable al aprobar; el agente revisa la fuente al cambiar la visión o el modelo de negocio.
+24. **Verificación:** enlaces verificados; ningún mecanismo comprueba la medida.
+
+**Contrato incompleto:** campos 10 y 18 desconocidos.
+
+### 11.2 Propuesta de valor
+
+1. **Definición:** beneficio que el producto ofrece y a quién, frente a las alternativas.
+2. **Propósito:** orientar los objetivos y separar lo que el producto da de cómo se cobra (modelo comercial).
+3. **Responsabilidad:** Gestión del producto; la decide el Responsable.
+4. **Nivel:** negocio.
+5. **Autoridad:** [modelo de negocio, §2](../../business/business-model-and-case.md#2-modelo-de-negocio), fila «Propuesta de valor», según el §2 de los [objetivos de negocio](../../business/business-objectives.md). La [visión, §2](../../product/vision.md#2-posicionamiento) contiene la declaración de posicionamiento («Para … ehangor es … a diferencia de …»), que es otra cosa: diferencia frente a competidores (§20).
+6. **Entradas válidas:** problema de la visión, segmentos, alternativas existentes.
+7. **Salidas:** objetivos de negocio; el posicionamiento de la visión.
+8. **Identidad:** sin identificador; se cita por documento y sección.
+9. **Estados:** el del documento («aprobado» para el modelo de §3; la fila de §2 está marcada como «aprobado o declarado» sin distinguir). No tiene estado propio.
+10. **Transiciones:** no aplica: no tiene estado propio.
+11. **Relaciones entrantes:** ninguna declarada.
+12. **Relaciones salientes:** `INFLUENCES` → objetivos (tabla del §2 de los objetivos, sin verificador).
+13. **Restricciones:** no incluye precio ni modalidad (son del modelo comercial).
+14. **Criterios de calidad:** distinguible del modelo comercial y del posicionamiento; una sola formulación con autoridad.
+15. **Criterios de aceptación:** aprobación del Responsable de la formulación con autoridad.
+16. **Evidencia mínima:** la decisión del Responsable que la aprueba (instrucción 2.7.0 para el modelo de negocio).
+17. **Modificación:** al cambiar el alcance del producto (visión) o el modelo de negocio; se revisan los objetivos que influye.
+18. **Sustitución:** común (§3).
+19. **Retirada:** no aplica: el producto siempre tiene una propuesta de valor.
+20. **Plantilla:** ninguna.
+21. **Ejemplo:** fila «Propuesta de valor» del [modelo de negocio, §2](../../business/business-model-and-case.md#2-modelo-de-negocio): «obtener, organizar y administrar resultados multimedia de forma persistente y recuperable».
+22. **Contraejemplo:** la fila «Ingresos» del mismo §2 (modo con anuncios o sin anuncios): es modelo comercial, no beneficio para el usuario.
+23. **Revisión:** del Responsable al cambiar el alcance.
+24. **Verificación:** ninguna automática; enlaces.
+
+### 11.3 Modelo de negocio
+
+1. **Definición:** descripción de cómo el producto crea, entrega y sostiene valor: segmentos, canales, ingresos, costes y relación.
+2. **Propósito:** dar el marco del que salen el modelo comercial, los objetivos y las decisiones de negocio.
+3. **Responsabilidad:** Gestión del producto (PMBOK 8, §2.3); decide el Responsable.
+4. **Nivel:** negocio; sobrevive a los proyectos.
+5. **Autoridad:** [modelo de negocio, §2](../../business/business-model-and-case.md#2-modelo-de-negocio).
+6. **Entradas válidas:** decisiones del Responsable (D-24), visión, investigación de canales.
+7. **Salidas:** modelo comercial (§3 del mismo documento), objetivos OBJ-03 y OBJ-04, decisiones pendientes D-25 a D-28.
+8. **Identidad:** sin identificador; elementos por nombre (Segmentos, Canales…).
+9. **Estados:** por elemento: «aprobado o declarado» y «pendiente» (columna «Pendiente» con la decisión de la que depende).
+10. **Transiciones:** pendiente → aprobado cuando se resuelve la decisión citada.
+11. **Relaciones entrantes:** decisiones `D-n` que fijan cada elemento.
+12. **Relaciones salientes:** `INFLUENCES` → objetivos y decisiones (sin verificador).
+13. **Restricciones:** ningún importe inventado; los límites de autorización no se presentan como restricciones del producto (corrección de la 2.7.0).
+14. **Criterios de calidad:** cada afirmación con su decisión o marcada pendiente.
+15. **Criterios de aceptación:** ratificación del Responsable (2.7.0).
+16. **Evidencia mínima:** decisiones `D-n` del registro.
+17. **Modificación:** por decisión del Responsable registrada (`D-n`).
+18. **Sustitución:** común (§3).
+19. **Retirada:** no aplica mientras exista el producto.
+20. **Plantilla:** ninguna.
+21. **Ejemplo:** fila «Canales» del §2: distribución directa en Windows; tiendas pendientes de D-27.
+22. **Contraejemplo:** la tabla de mecanismos de cada canal (§6 del mismo documento): documentación oficial de terceros, es conocimiento investigado, no modelo de negocio.
+23. **Revisión:** del Responsable al resolver D-25 a D-28.
+24. **Verificación:** las decisiones citadas existen (verificador de identificadores).
+
+### 11.4 Modelo comercial
+
+1. **Definición:** condiciones de acceso y comercialización del producto por plataforma.
+2. **Propósito:** fijar qué puede hacer el usuario según el periodo y la modalidad, sin tocar el núcleo multimedia.
+3. **Responsabilidad:** Gestión del producto; los mecanismos técnicos, Arquitectura.
+4. **Nivel:** negocio, con efecto en requisitos (BR-49, BR-54, UC-41).
+5. **Autoridad:** [modelo de negocio, §3](../../business/business-model-and-case.md#3-modelo-comercial-aprobado).
+6. **Entradas válidas:** decisiones del Responsable; modelo de negocio.
+7. **Salidas:** BR-49 y BR-54, UC-41 (candidato), BReq-05, decisiones D-25 a D-28.
+8. **Identidad:** sin identificador; condiciones numeradas en el §3; lo pendiente, por su `D-n`.
+9. **Estados:** aprobado en lo decidido (seis condiciones del §3); pendiente en D-25 a D-28 (registro: Pendiente).
+10. **Transiciones:** una condición pendiente pasa a aprobada al resolverse su `D-n` en el registro.
+11. **Relaciones entrantes:** decisiones `D-n`.
+12. **Relaciones salientes:** `CONSTRAINS` → UC-41; origina BR-54 (preservación).
+13. **Restricciones:** no autoriza implementar anuncios, pagos, licencias ni cuentas; ningún precio inventado.
+14. **Criterios de calidad:** cada condición con su decisión; lo pendiente no se completa por deducción.
+15. **Criterios de aceptación:** ratificación del Responsable.
+16. **Evidencia mínima:** registro de decisiones.
+17. **Modificación:** por decisión registrada.
+18. **Sustitución:** común (§3).
+19. **Retirada:** común (§3).
+20. **Plantilla:** ninguna.
+21. **Ejemplo:** condición 5 del §3 (preservación, BR-54): el vencimiento no borra ni altera el trabajo del usuario.
+22. **Contraejemplo:** ADR-0036 ([decisiones](../../architecture/decisions/index.md)): separa los componentes de los proveedores comerciales; es una decisión de arquitectura que **realiza** el modelo, no una condición comercial.
+23. **Revisión:** del Responsable.
+24. **Verificación:** el registro de decisiones exige una fila por decisión con estado conocido (verificada).
+
+### 11.5 Caso de negocio
+
+1. **Definición:** justificación de la inversión: necesidad, opciones, beneficios, costes, riesgos, supuestos y recomendación.
+2. **Propósito:** permitir decidir si y cómo invertir en el producto (PMBOK 8).
+3. **Responsabilidad:** Gestión del producto; decide el Responsable.
+4. **Nivel:** negocio.
+5. **Autoridad:** [modelo de negocio, §8](../../business/business-model-and-case.md#8-caso-de-negocio).
+6. **Entradas válidas:** modelo de negocio, variables financieras (§5 del mismo documento), riesgos R-34 a R-41, supuestos del gobierno.
+7. **Salidas:** recomendación al Responsable (hoy, ninguna).
+8. **Identidad:** sin identificador.
+9. **Estados:** no tiene vocabulario; su fila «Recomendación» dice «ninguna todavía: depende de D-25 a D-28».
+10. **Transiciones:** sin recomendación → con recomendación → decidido. Implícitas: el documento no las declara.
+11. **Relaciones entrantes:** riesgos, supuestos, modelo de negocio.
+12. **Relaciones salientes:** ninguna declarada.
+13. **Restricciones:** sin cifras inventadas: beneficios cualitativos donde no hay importe.
+14. **Criterios de calidad:** opciones comparables; cada beneficio y coste con su fuente o marcado sin cifra.
+15. **Criterios de aceptación:** recomendación aceptada o rechazada por el Responsable.
+16. **Evidencia mínima:** riesgos y supuestos citados existentes.
+17. **Modificación:** al resolver D-25 a D-28 o al cambiar los costes.
+18. **Sustitución:** común (§3).
+19. **Retirada:** común (§3).
+20. **Plantilla:** ninguna.
+21. **Ejemplo:** el [§8](../../business/business-model-and-case.md#8-caso-de-negocio) con tres opciones (a) a (c).
+22. **Contraejemplo:** el modelo comercial del §3: es lo decidido, no la justificación de decidirlo.
+23. **Revisión:** del Responsable.
+24. **Verificación:** los riesgos citados existen (verificador de identificadores).
+
+## 12. Familia Stakeholders
+
+### 12.1 Interesado
+
+1. **Definición:** persona, grupo u organización con interés en el producto o afectada por él, con su responsabilidad.
+2. **Propósito:** saber de quién vienen las necesidades y quién valida los requisitos.
+3. **Responsabilidad:** el agente los identifica; el Responsable los confirma.
+4. **Nivel:** negocio.
+5. **Autoridad:** [visión, §3](../../product/vision.md#3-interesados).
+6. **Entradas válidas:** visión, modelo de negocio, gobierno (§4.5).
+7. **Salidas:** actores (los interesados que interactúan con el sistema), necesidades.
+8. **Identidad:** por nombre; sin identificador.
+9. **Estados:** ninguno declarado.
+10. **Transiciones:** no aplica.
+11. **Relaciones entrantes:** ninguna.
+12. **Relaciones salientes:** `INFLUENCES` → BReq (sin lugar de declaración ni verificador).
+13. **Restricciones:** un interesado no es un actor: puede no interactuar con el sistema.
+14. **Criterios de calidad:** interés y responsabilidad explícitos; todos los interesados que el gobierno trata como tales aparecen.
+15. **Criterios de aceptación:** confirmación del Responsable (prevista en la fase 1.4.0).
+16. **Evidencia mínima:** fuente de cada interesado.
+17. **Modificación:** al cambiar el alcance, los canales o el modelo comercial.
+18. **Sustitución:** no aplica: se añaden o retiran filas.
+19. **Retirada:** desconocido: la visión no fija cómo se retira un interesado.
+20. **Plantilla:** ninguna.
+21. **Ejemplo:** «Usuario final» de la visión, §3: interés (descargar sin perder trabajo) y responsabilidad (instalar y usar).
+22. **Contraejemplo:** «Media site» ([actores](../../analysis/actors.md)): es un actor secundario del sistema, no un interesado con interés propio en ehangor.
+23. **Revisión:** cualificación de interesados de la fase 1.4.0.
+24. **Verificación:** ninguna.
+
+**Contrato incompleto:** campo 19 desconocido.
+
+### 12.2 Necesidad de interesado
+
+1. **Definición:** problema u oportunidad de un interesado que el producto debe atender, expresado sin solución.
+2. **Propósito:** ser el origen identificable de los requisitos de negocio y de los casos de uso.
+3. **Responsabilidad:** el agente la elicita y la redacta; el interesado (aquí, el Responsable) la confirma.
+4. **Nivel:** problema (BABOK: *needs*), antes de cualquier requisito.
+5. **Autoridad:** hoy no tiene catálogo: [visión, §1](../../product/vision.md#1-problema) (problema del producto) y [análisis, §1](../../requirements/requirements-analysis.md#1-necesidad-61) (necesidad de la continuidad).
+6. **Entradas válidas:** declaraciones del interesado, observación del uso, evidencia de campañas (T42).
+7. **Salidas:** BReq y UC que la atienden.
+8. **Identidad:** sin identificador; se cita por documento y sección.
+9. **Estados:** no aplica mientras no haya catálogo.
+10. **Transiciones:** no aplica.
+11. **Relaciones entrantes:** interesado que la tiene (implícita en la fila «afecta a»).
+12. **Relaciones salientes:** ninguna declarada: ningún BReq cita una necesidad.
+13. **Restricciones:** sin solución técnica; separa hecho, declaración e hipótesis.
+14. **Criterios de calidad:** atribuida a un interesado; con impacto observable.
+15. **Criterios de aceptación:** confirmación del interesado.
+16. **Evidencia mínima:** la fuente (declaración del Responsable, campaña).
+17. **Modificación:** al recibir nueva evidencia del interesado.
+18. **Sustitución:** no aplica.
+19. **Retirada:** no aplica mientras no tenga identidad propia.
+20. **Plantilla:** ninguna.
+21. **Ejemplo:** [análisis, §1](../../requirements/requirements-analysis.md#1-necesidad-61): «una cola que no reacciona a lo que pasa fuera de ella», que afecta al User y al Evaluador.
+22. **Contraejemplo:** «no depender de PO Tokens» (misma sección): es una **restricción** del Responsable, no una necesidad.
+23. **Revisión:** fase 1.4.0 del plan de continuidad.
+24. **Verificación:** ninguna.
+
+### 12.3 Requisito de stakeholder
+
+**No existe en ehangor**, y no se elabora su contrato: no hay ningún artefacto al que aplicarlo, y escribir sus 24 campos sería definir un catálogo antes de tener necesidades elicitadas por interesado. Lo que se sabe del tipo: según BABOK, expresa lo que un interesado necesita de la solución y hace de puente entre los requisitos de negocio y los de la solución; en ehangor ese papel lo cumplen hoy los BReq y los UC. Su creación depende de la cualificación de interesados (fase 1.4.0).
+
+### 12.4 Actor
+
+1. **Definición:** rol (persona, sistema o tiempo) que interactúa con ehangor en un caso de uso.
+2. **Propósito:** delimitar quién inicia o participa en cada objetivo y fijar la frontera del sistema.
+3. **Responsabilidad:** el agente lo propone en el modelo de casos de uso; el Responsable lo aprueba con el modelo.
+4. **Nivel:** análisis.
+5. **Autoridad:** [modelo de casos de uso, §1](../../requirements/use-case-model.md#1-actores); el [modelo de actores](../../analysis/actors.md) añade clase, objetivos y procesos sin redefinir la lista.
+6. **Entradas válidas:** interesados, sucesos externos y temporales ([análisis, §4.2](../../requirements/requirements-analysis.md#42-lista-de-sucesos-externos-y-temporales)).
+7. **Salidas:** campos «Actor principal» y «Actor secundario» de cada UC.
+8. **Identidad:** por nombre canónico en inglés del vocabulario (`User`, `Media site`).
+9. **Estados:** ninguno propio; los de los UC en que participa.
+10. **Transiciones:** no aplica.
+11. **Relaciones entrantes:** ninguna.
+12. **Relaciones salientes:** participa en UC (campo del UC; no es una relación del catálogo).
+13. **Restricciones:** un rol, no una persona concreta ni un componente interno; los actores del proceso de desarrollo (Responsable, Evaluador) no son actores del producto.
+14. **Criterios de calidad:** cada actor externo aparece en el contexto; cada UC tiene un actor principal.
+15. **Criterios de aceptación:** aprobación del modelo de casos de uso.
+16. **Evidencia mínima:** UC en los que participa.
+17. **Modificación:** al aceptar un UC con un actor nuevo.
+18. **Sustitución:** común (§3).
+19. **Retirada:** desconocido: ningún actor se ha retirado y no se fija qué pasa con los UC que lo nombran.
+20. **Plantilla:** ninguna (§23).
+21. **Ejemplo:** «Programa cliente» ([actores, §1](../../analysis/actors.md#1-actores-del-producto)): sistema, principal, usa las operaciones sin interpretar texto.
+22. **Contraejemplo:** «Responsable» ([actores, §2](../../analysis/actors.md#2-actores-del-proceso-de-desarrollo-y-validación)): actúa sobre el proyecto, no sobre el sistema.
+23. **Revisión:** al revisar el modelo de casos de uso.
+24. **Verificación:** el campo «Actor principal» existe en las 41 especificaciones (medido: 41 de 41); sin verificador.
+
+**Contrato incompleto:** campo 19 desconocido.
+
+## 13. Familia Análisis
+
+### 13.1 Contexto del sistema
+
+1. **Definición:** delimitación de lo que está dentro de ehangor y de los elementos externos con los que se relaciona (actores, dependencias, plataformas).
+2. **Propósito:** decidir qué es responsabilidad del sistema y qué de su entorno, antes de escribir casos de uso o diseño.
+3. **Responsabilidad:** el agente lo consolida; el Responsable lo revisa con el alcance.
+4. **Nivel:** análisis (sistema como caja negra).
+5. **Autoridad:** [contexto del sistema](../../analysis/system-context.md).
+6. **Entradas válidas:** modelo de casos de uso, visión, diseño implementado, registro de dependencias.
+7. **Salidas:** frontera usada por los UC y por el diseño; lista de elementos externos.
+8. **Identidad:** documento único; elementos por nombre.
+9. **Estados:** por elemento externo: «Implementado», «Aceptado, sin implementar» (columna «Estado» del §2 del documento).
+10. **Transiciones:** un elemento pasa a «Implementado» cuando lo está el UC o la dependencia que lo usa.
+11. **Relaciones entrantes:** actores (§12.4), dependencias del registro.
+12. **Relaciones salientes:** ninguna del catálogo; delimita los UC.
+13. **Restricciones:** describe la línea base implementada; las plataformas futuras van aparte (§3 del documento).
+14. **Criterios de calidad:** cada actor externo y cada dependencia aparecen una vez; dentro y fuera sin solapamiento.
+15. **Criterios de aceptación:** revisión del Responsable al cambiar el alcance.
+16. **Evidencia mínima:** fuente de cada elemento (columna «Fuente»).
+17. **Modificación:** al aceptar un actor o una dependencia nuevos.
+18. **Sustitución:** no aplica: documento único que se actualiza.
+19. **Retirada:** no aplica mientras exista el producto.
+20. **Plantilla:** ninguna.
+21. **Ejemplo:** fila «yt-dlp» del §2: dependencia (librería) dentro de la frontera de extracción, versión fijada por ADR-0002.
+22. **Contraejemplo:** el [diagrama de componentes del diseño](../../architecture/01-architecture.md): describe el interior del sistema, no su frontera.
+23. **Revisión:** al cambiar el registro de dependencias o el modelo de casos de uso.
+24. **Verificación:** la construcción de Sphinx con `-W` comprueba que el diagrama se procesa; nada comprueba la completitud de los elementos.
+
+### 13.2 Proceso de negocio
+
+1. **Definición:** conjunto de actividades que transforma una entrada en un resultado con valor para un dueño, y que el producto soporta con casos de uso.
+2. **Propósito:** agrupar los UC por el resultado que persiguen y encontrar actividades sin soporte.
+3. **Responsabilidad:** el agente lo modela; el dueño del resultado (User) y el Responsable lo validan.
+4. **Nivel:** análisis (negocio que el producto automatiza).
+5. **Autoridad:** [procesos](../../analysis/processes.md).
+6. **Entradas válidas:** objetivos del actor ([análisis, §4.1](../../requirements/requirements-analysis.md#41-lista-de-actores-y-objetivos)), UC existentes.
+7. **Salidas:** brechas de procesos (§4 del documento); agrupación de UC.
+8. **Identidad:** `P1` a `P6`, asignados.
+9. **Estados:** columna «Estado» en texto libre que resume el estado de sus UC («Núcleo implementado…», «Horizonte H9…»).
+10. **Transiciones:** derivadas de las de sus UC; no tiene transiciones propias.
+11. **Relaciones entrantes:** objetivos (implícita: no hay columna de objetivo; §19.3).
+12. **Relaciones salientes:** agrupa UC (columna «Casos de uso»; **verificada**: cada UC en un proceso).
+13. **Restricciones:** no añade comportamiento: cada actividad remite a un UC existente.
+14. **Criterios de calidad:** dueño, entrada y resultado explícitos; cada UC aceptado o candidato en al menos un proceso.
+15. **Criterios de aceptación:** revisión del Responsable.
+16. **Evidencia mínima:** UC citados existentes.
+17. **Modificación:** al aceptar o retirar un UC.
+18. **Sustitución:** común (§3).
+19. **Retirada:** común (§3).
+20. **Plantilla:** ninguna.
+21. **Ejemplo:** P3 «Conservar y recuperar el trabajo»: transforma un cierre, un fallo o una condición externa en el trabajo intacto y retomado (UC-06, UC-11, UC-17, UC-22, UC-23).
+22. **Contraejemplo:** la [campaña de validación en Windows](../../project-management/windows-validation-campaign.md): es un procedimiento del proyecto, no un proceso de negocio del producto.
+23. **Revisión:** al revisar el modelo de casos de uso.
+24. **Verificación:** `check_requirements_model.py` comprueba que cada UC esté en un proceso (trazabilidad).
+
+### 13.3 Capacidad
+
+1. **Definición:** aptitud del producto para lograr un objetivo funcional, independiente de cómo se implemente.
+2. **Propósito:** ordenar lo que el producto debe ser capaz de hacer y conectar los UC con los BReq y la hoja de ruta.
+3. **Responsabilidad:** el agente la modela; el Responsable la revisa.
+4. **Nivel:** análisis.
+5. **Autoridad:** [capacidades](../../analysis/capabilities.md).
+6. **Entradas válidas:** capacidades de la visión (§4), UC y SUP aceptados.
+7. **Salidas:** agrupación de UC y SUP; horizonte de la hoja de ruta.
+8. **Identidad:** `C01` a `C18`, asignados.
+9. **Estados:** no tiene estado propio; la columna «Implementación en la línea base» resume la de sus UC.
+10. **Transiciones:** no aplica.
+11. **Relaciones entrantes:** ninguna.
+12. **Relaciones salientes:** `SATISFIES` → BReq (columna «Requisito de negocio»); agrupa UC (**verificada**: cada UC en una capacidad).
+13. **Restricciones:** no es un componente ni un paquete; no se añade sin un UC o un SUP de origen.
+14. **Criterios de calidad:** cada UC aceptado o candidato en al menos una capacidad; nombre de capacidad, no de módulo.
+15. **Criterios de aceptación:** revisión del Responsable.
+16. **Evidencia mínima:** UC y SUP citados existentes.
+17. **Modificación:** al aceptar un UC sin capacidad.
+18. **Sustitución:** común (§3).
+19. **Retirada:** común (§3).
+20. **Plantilla:** ninguna.
+21. **Ejemplo:** C02 «Información complementaria» → UC-24, UC-02 A7, UC-03 A16; BReq-02.
+22. **Contraejemplo:** el paquete `media_extraction` del código: es un componente que **realiza** C01, no una capacidad.
+23. **Revisión:** al revisar el modelo de casos de uso.
+24. **Verificación:** `check_requirements_model.py` (trazabilidad).
+
+### 13.4 Modelo de dominio
+
+1. **Definición:** conceptos del dominio de ehangor y sus relaciones, sin atributos técnicos, tipos ni tablas.
+2. **Propósito:** dar un significado común a los términos que usan las reglas, los UC y el diseño.
+3. **Responsabilidad:** el agente lo elabora con el vocabulario; el Responsable lo revisa.
+4. **Nivel:** análisis (conceptual).
+5. **Autoridad:** [modelo conceptual](../../analysis/domain-model.md); el significado de cada término lo fija el diccionario (§13.5).
+6. **Entradas válidas:** vocabulario, reglas de tipo hecho (BR-29, BR-32, BR-40, BR-46, BR-50, BR-52).
+7. **Salidas:** conceptos para el diseño; ambigüedades `A-NN`.
+8. **Identidad:** conceptos por nombre; ambigüedades `A-01` a `A-05`.
+9. **Estados:** por concepto, columna «Implementación» (Implementado, Parcial, Sin implementar); por ambigüedad, «Resuelta» o «Abierta» (3 resueltas, 2 abiertas: A-04, A-05).
+10. **Transiciones:** una ambigüedad abierta se resuelve en el vocabulario o por una regla; queda con su resolución.
+11. **Relaciones entrantes:** reglas de tipo hecho que definen conceptos.
+12. **Relaciones salientes:** ninguna del catálogo; el diseño lo usa.
+13. **Restricciones:** sin clases de diseño ni atributos técnicos.
+14. **Criterios de calidad:** cada concepto con su regla o artefacto que lo define; multiplicidades solo donde el dominio las fija.
+15. **Criterios de aceptación:** revisión del Responsable.
+16. **Evidencia mínima:** regla o artefacto de cada concepto.
+17. **Modificación:** al aprobar una regla de tipo hecho o añadir un término.
+18. **Sustitución:** común (§3).
+19. **Retirada:** un concepto sin uso se retira con su motivo; las ambigüedades resueltas se conservan con su resolución (práctica observada en el §3 del modelo, no regla declarada).
+20. **Plantilla:** ninguna.
+21. **Ejemplo:** concepto «Reclamación» (BR-17, BR-31; ADR-0030).
+22. **Contraejemplo:** la entidad de diseño `Job` con sus campos (`attempt_count`, `selected_format_id`): es diseño, no dominio.
+23. **Revisión:** al cambiar el vocabulario.
+24. **Verificación:** la construcción de Sphinx procesa el diagrama; nada comprueba que cada concepto exista en el vocabulario.
+
+### 13.5 Diccionario
+
+1. **Definición:** significado canónico de cada término del proyecto, con una palabra por concepto.
+2. **Propósito:** que requisitos, diseño y código usen el mismo término para lo mismo.
+3. **Responsabilidad:** el agente lo mantiene; el Responsable lo revisa.
+4. **Nivel:** análisis, transversal a todos los documentos.
+5. **Autoridad:** [vocabulario](../../architecture/00-vocabulary.md).
+6. **Entradas válidas:** principios de nombres, términos nuevos de cualquier artefacto (se añaden aquí antes de usarse).
+7. **Salidas:** términos usados por todos los productos; identificadores del código.
+8. **Identidad:** el término.
+9. **Estados:** el del documento («Borrador para revisión»); términos propuestos marcados por instrucción.
+10. **Transiciones:** borrador → aprobado por el Responsable; no ha ocurrido.
+11. **Relaciones entrantes:** ninguna.
+12. **Relaciones salientes:** usado por todos (no es una relación del catálogo).
+13. **Restricciones:** un término, un significado; el código usa la forma inglesa.
+14. **Criterios de calidad:** sin sinónimos para un mismo concepto; sin homónimos sin desambiguar.
+15. **Criterios de aceptación:** aprobación del Responsable.
+16. **Evidencia mínima:** fuente o decisión de cada término nuevo.
+17. **Modificación:** antes de usar un término nuevo en cualquier artefacto.
+18. **Sustitución:** un término sustituido conserva una entrada que remite al nuevo (por ejemplo, el prefijo de variables de entorno cambiado por ADR-0037).
+19. **Retirada:** común (§3).
+20. **Plantilla:** ninguna.
+21. **Ejemplo:** «reintentable» y «cancelable» ([vocabulario, §1.1](../../architecture/00-vocabulary.md#11-estados-terminados-reintentables-y-cancelables)), que BR-14 usa.
+22. **Contraejemplo:** el [glosario de términos de terceros](../../architecture/00-vocabulary.md#7-términos-de-terceros) dentro del mismo documento: registra términos de yt-dlp y ffmpeg que no son conceptos del dominio.
+23. **Revisión:** al aprobar el documento.
+24. **Verificación:** ninguna automática.
+
+### 13.6 Modelo de estado
+
+1. **Definición:** ciclo de vida de una entidad del dominio: estados, transiciones permitidas y sucesos que las provocan.
+2. **Propósito:** que cada transición que un UC provoca tenga un estado de origen y de destino definidos.
+3. **Responsabilidad:** el agente lo modela; el Responsable lo revisa con el diseño.
+4. **Nivel:** análisis (comportamiento).
+5. **Autoridad:** [comportamiento, §1](../../analysis/behavior-models.md#1-modelos-de-estados), que enlaza el diagrama de cada modelo.
+6. **Entradas válidas:** UC, reglas, código implementado (`job_status.py`, `job_lifecycle.py`).
+7. **Salidas:** transiciones que los FR deben realizar (paso 5 del procedimiento de FR); brechas `G-NN`.
+8. **Identidad:** por nombre del modelo; brechas `G-01` a `G-03`.
+9. **Estados:** por modelo: implementado y probado (ciclo de vida del job), aceptado sin implementar (ciclo ampliado), sin modelo (cola, resultado, acceso comercial).
+10. **Transiciones:** brecha → modelado cuando se diseña su unidad de E3 (G-01 en U7 y U10, G-02 en U3 y U5).
+11. **Relaciones entrantes:** UC que provocan las transiciones.
+12. **Relaciones salientes:** ninguna del catálogo.
+13. **Restricciones:** no se dibuja un modelo que no exista en el análisis («no presentar como modelo algo que no lo es»).
+14. **Criterios de calidad:** estados alcanzables y finales; cada transición con su suceso.
+15. **Criterios de aceptación:** revisión del Responsable.
+16. **Evidencia mínima:** para el modelo implementado, las pruebas de `job_lifecycle`.
+17. **Modificación:** al aceptar un UC que añade estados o transiciones.
+18. **Sustitución:** común (§3).
+19. **Retirada:** común (§3).
+20. **Plantilla:** ninguna.
+21. **Ejemplo:** ciclo de vida del job: siete estados (`PENDING` … `SKIPPED`) con transiciones en `job_lifecycle.py`.
+22. **Contraejemplo:** el estado de implementación de un flujo (`[estado: ausente]`): es un estado del **artefacto** de requisitos, no de una entidad del dominio.
+23. **Revisión:** al diseñar la unidad de E3 correspondiente.
+24. **Verificación:** las pruebas de `tests/jobs` protegen las transiciones implementadas; Sphinx procesa los diagramas.
+
+### 13.7 Modelo de interacción
+
+1. **Definición:** secuencia de mensajes entre participantes que realiza un flujo de un caso de uso.
+2. **Propósito:** mostrar qué participante hace qué y en qué orden en los flujos que lo necesitan.
+3. **Responsabilidad:** el agente lo modela en el diseño; el Responsable lo revisa.
+4. **Nivel:** análisis y diseño (comportamiento observable entre partes).
+5. **Autoridad:** [comportamiento, §2](../../analysis/behavior-models.md#2-modelos-de-interacción), que enlaza las secuencias del diseño.
+6. **Entradas válidas:** flujos de UC, componentes del diseño.
+7. **Salidas:** comprobación de que la obligación aparece en la secuencia (procedimiento de FR, paso 17 del §5.5).
+8. **Identidad:** por flujo («Encolar», «Descarga»…); brecha `G-04`.
+9. **Estados:** implementado (6 secuencias); brecha (G-04: reintentar, consultar, purgar, inspeccionar, diagnosticar, pausar).
+10. **Transiciones:** brecha → modelado al diseñar la unidad de E3.
+11. **Relaciones entrantes:** el flujo del UC que realiza.
+12. **Relaciones salientes:** ninguna del catálogo.
+13. **Restricciones:** un flujo por secuencia; no se dibuja lo no diseñado.
+14. **Criterios de calidad:** los participantes coinciden con los componentes reales o declarados.
+15. **Criterios de aceptación:** revisión del Responsable.
+16. **Evidencia mínima:** el flujo y las pruebas del comportamiento.
+17. **Modificación:** al cambiar el flujo o los componentes.
+18. **Sustitución:** común (§3); la reconstrucción desde el código (Parte 3, §16.2) convive con las secuencias originales sin sustituirlas.
+19. **Retirada:** común (§3).
+20. **Plantilla:** ninguna.
+21. **Ejemplo:** «Cancelación» ([diseño, Parte 2, §1.4](../../architecture/02-flows-persistence-and-operations.md#14-cancelación)): User, inbox de solicitudes, `run`, terminador del árbol.
+22. **Contraejemplo:** el flujo básico de UC-05: es la interacción del actor con el sistema como caja negra, no la colaboración interna.
+23. **Revisión:** al diseñar la unidad de E3.
+24. **Verificación:** Sphinx procesa los diagramas; nada comprueba la correspondencia con el código.
+
+## 14. Familia Requisitos
+
+### 14.1 Regla de negocio
+
+1. **Definición:** directiva declarativa del negocio que define algo (definicional, D) o lo obliga o prohíbe (de conducta, C), y que existiría sin el sistema.
+2. **Propósito:** tener una sola autoridad para cada directiva que restringe, desencadena o define comportamientos, enlazada desde los pasos que la aplican.
+3. **Responsabilidad:** el agente la propone y la clasifica; el Responsable la aprueba.
+4. **Nivel:** categoría de requisito; en el eje de abstracción, la más estable (nivel 1, [jerarquía, §2](../foundations/requirements-hierarchy.md#2-niveles)). No es un nivel de descomposición: una BR no se descompone en BReq.
+5. **Autoridad:** [reglas de negocio](../../requirements/business-rules.md) (texto, tipo y estado); [clasificación](../../requirements/requirements-classification.md#2-reglas-de-negocio) (tipo BABOK y modalidad); los valores, en los parámetros (§14.2).
+6. **Entradas válidas:** política o hecho del dominio, regulación, decisión funcional aprobada (`D-n`), comportamiento vigente de `main` (reglas vigentes).
+7. **Salidas:** relaciones con UC y flujos; parámetros; condiciones de FR.
+8. **Identidad:** `BR-NN`. **Práctica vigente que se aparta de la regla común:** al cambiar el significado se conserva el identificador y la versión anterior pasa a «Reglas retiradas» con su número de versión (BR-07 versión 1.0; BR-08 y BR-09 versión 2.0). Ver §19.3, C7.
+9. **Estados:** por sección: vigente (10), aprobada sin implementar (45), propuesta (0), retirada (2 filas que agrupan 3 versiones). El §2 tiene además una columna «Estado» con «Aprobada» 43, «Aprobada en su orientación» 1 y un valor libre 1 («PO Tokens: decisión del Responsable»).
+10. **Transiciones:** propuesta → aprobada sin implementar (decisión del Responsable) → vigente (implementada y probada en `main`); cualquiera → retirada (con motivo). Una vigente puede quedar «divergente» de una resolución aprobada (BR-13 frente a D-16) sin cambiar de sección.
+11. **Relaciones entrantes:** decisiones `D-n` de las que sale (columna «Estado» del §2).
+12. **Relaciones salientes:** `CONSTRAINS` → UC, flujo, FR (columna «Usada en»; existencia de los extremos verificada); `INFLUENCES` → BReq (columna «Influido por» de los BReq); `GENERATES` → UC o flujo, solo las desencadenadoras (8 según la clasificación).
+13. **Restricciones:** sin valores numéricos (van a parámetros); sin mecanismos de implementación; existe sin el sistema.
+14. **Criterios de calidad:** atómica (15 compuestas registradas en H-04); tipo C o D coherente con su forma (H-03); clasificada por tipo BABOK y modalidad; sin solución técnica.
+15. **Criterios de aceptación:** aprobación del Responsable de su redacción (registrada en la versión del catálogo).
+16. **Evidencia mínima:** para una vigente, pruebas automáticas de `main`; para una aprobada sin implementar, la decisión de origen.
+17. **Modificación:** nueva versión del catálogo con la instrucción en el encabezado «Versión»; si cambia el significado, la versión anterior se conserva en «Reglas retiradas».
+18. **Sustitución:** hoy, por versión con el mismo identificador (campo 8); una regla nueva que sustituye a otra con otro identificador declara a cuál sustituye (BR-13 «BR-32 lo sustituirá»).
+19. **Retirada:** fila en «Reglas retiradas» con el motivo; el identificador se conserva.
+20. **Plantilla:** [regla de negocio](../../standards/templates/business-rule.md).
+21. **Ejemplo:** BR-15 (C): solo un reintento pedido por el User incrementa `attempt_count`, con las exclusiones enumeradas; usada en UC-06, UC-07, UC-11 y UC-17.
+22. **Contraejemplo:** BR-25 (D, cálculo): describe el recorrido de `DownloadError.exc_info`, `__cause__` y `__context__` y la precedencia de `winerror`; es un procedimiento de implementación dentro de una regla (§20), como BR-013 de la referencia ([análisis de kaupamex, §9](../research/kaupamex-analysis.md#9-plantillas-frente-a-productos-reales-110)).
+23. **Revisión:** del Responsable al aprobar; revisión semántica del agente al cambiar la regla (atomicidad, tipo, ausencia de solución).
+24. **Verificación:** `check_requirements_model.py`: identificador definido una sola vez fuera de las retiradas y existencia de cada `BR-NN` citado. No se verifica el tipo, la atomicidad ni la ausencia de valores.
+
+### 14.2 Parámetro de regla
+
+1. **Definición:** valor configurable que una regla usa, con su clave, su valor propuesto, la evidencia que lo respalda y su estado.
+2. **Propósito:** sacar los números de las reglas, para que una regla no cambie cuando cambia un valor y para que ningún valor sin evidencia se presente como regla.
+3. **Responsabilidad:** el agente propone el valor con su evidencia; el Responsable lo aprueba al implementar la regla.
+4. **Nivel:** requisito, por debajo de la regla que lo usa.
+5. **Autoridad:** [reglas de negocio, §3](../../requirements/business-rules.md#3-parámetros).
+6. **Entradas válidas:** medición, valor por defecto de una dependencia con su fuente, decisión del Responsable.
+7. **Salidas:** clave de configuración del producto; condición de la regla.
+8. **Identidad:** la clave de configuración (`retries`, `site_block_wait_minutes`); varias claves pueden compartir fila.
+9. **Estados:** «Pendiente», «Pendiente de medición» (con la decisión que lo pide), «Propuesta»; con texto añadido y sin vocabulario declarado.
+10. **Transiciones:** pendiente → propuesta (con evidencia) → fijado al implementar la regla. El estado «fijado» no aparece todavía en el catálogo.
+11. **Relaciones entrantes:** la regla que lo usa (columna «Regla»).
+12. **Relaciones salientes:** ninguna.
+13. **Restricciones:** un valor sin evidencia queda pendiente; una referencia externa no es un valor aprobado.
+14. **Criterios de calidad:** evidencia con fuente; regla existente y no retirada.
+15. **Criterios de aceptación:** valor aprobado al implementar la regla.
+16. **Evidencia mínima:** la de la columna «Evidencia» (medición, fuente de la dependencia).
+17. **Modificación:** al obtener una medición; no cambia la regla.
+18. **Sustitución:** no aplica: el valor se actualiza en su fila.
+19. **Retirada:** con la regla que lo usa.
+20. **Plantilla:** sección de parámetros de la plantilla de [regla de negocio](../../standards/templates/business-rule.md).
+21. **Ejemplo:** `retries`, `fragment_retries` → BR-07; 10 y 10; evidencia: valores por defecto de la línea de comandos de yt-dlp (`options.py`); estado «Propuesta».
+22. **Contraejemplo:** «1 GiB» dentro de la antigua BR-08 versión 2.0 (retirada): un valor dentro de la regla, que es lo que este tipo evita.
+23. **Revisión:** al implementar la regla.
+24. **Verificación:** la regla citada existe (verificador de identificadores); nada comprueba el estado ni la evidencia.
+
+### 14.3 Requisito de negocio
+
+1. **Definición:** lo que el negocio necesita que el producto logre, de forma medible, y por qué existe.
+2. **Propósito:** justificar los casos de uso y conectar los objetivos con el comportamiento.
+3. **Responsabilidad:** el agente lo identifica; el Responsable lo aprueba.
+4. **Nivel:** categoría de requisito; nivel 2 del eje de abstracción.
+5. **Autoridad:** [requisitos de negocio](../../requirements/business-requirements.md).
+6. **Entradas válidas:** objetivos de negocio, visión, necesidades, decisiones aceptadas.
+7. **Salidas:** UC que lo satisfacen; medida para evaluar el producto.
+8. **Identidad:** `BReq-NN`.
+9. **Estados:** candidato (los 7).
+10. **Transiciones:** candidato → aprobado con su objetivo; no ha ocurrido.
+11. **Relaciones entrantes:** `JUSTIFIES` desde un objetivo; `INFLUENCES` desde BR; `SATISFIES` desde UC y capacidades (matriz descendente verificada).
+12. **Relaciones salientes:** `GENERATES` → UC (sin ninguna instancia: los BReq no generaron UC, §2 del catálogo).
+13. **Restricciones:** sin solución técnica; no cambia el alcance aceptado.
+14. **Criterios de calidad:** medible (BReq-06 sin medida); un solo resultado de negocio por BReq; distinto de una regla.
+15. **Criterios de aceptación:** aprobación del Responsable junto con su objetivo.
+16. **Evidencia mínima:** cobertura: cada UC aceptado o candidato con al menos un BReq (§3 del catálogo: 38 de 38 y 3 de 3).
+17. **Modificación:** común (§3).
+18. **Sustitución:** común (§3).
+19. **Retirada:** común (§3).
+20. **Plantilla:** ninguna (§23).
+21. **Ejemplo:** BReq-01: preservar el trabajo encolado; medido por los criterios de aceptación de UC-06, UC-11, UC-17 y por SUP-R01, SUP-R06, SUP-R07 y SUP-R09.
+22. **Contraejemplo:** BR-54 (preservación ante el vencimiento comercial): es una directiva que el sistema debe cumplir, no una necesidad del negocio; por eso **influye** en BReq-05 y no lo es.
+23. **Revisión:** del Responsable con los objetivos.
+24. **Verificación:** `check_requirements_model.py` genera la matriz descendente y comprueba que cada UC tenga un BReq.
+
+### 14.4 Caso de uso
+
+1. **Definición:** objetivo de un actor con el sistema y la interacción observable que lo logra, con sus flujos alternativos y de excepción, garantías, reglas asociadas y criterios de aceptación.
+2. **Propósito:** describir el comportamiento del producto desde el actor y contener, de forma implícita, las obligaciones funcionales que los FR hacen explícitas.
+3. **Responsabilidad:** el agente lo especifica; el Responsable lo acepta (objetivo y flujo básico) y acepta o propone sus flujos.
+4. **Nivel:** modelo de requisitos; nivel 3 del eje de abstracción. **No es un FR** ni una lista de FR.
+5. **Autoridad:** su especificación en `requirements/use-cases/`; el modelo de casos de uso es la lista, el formato (§2) y las vistas generadas.
+6. **Entradas válidas:** objetivo del actor, BReq, BR desencadenadoras, decisiones aprobadas.
+7. **Salidas:** FR (derivados), escenarios de prueba, criterios de aceptación, filas de realización y de cobertura de E3.
+8. **Identidad:** `UC-NN`, asignado y no reutilizado (UC-12 y UC-13 retirados conservan el suyo). Sus flujos, `UC-NN A<n>` y `UC-NN E<n>`, con identidad propia dentro del UC.
+9. **Estados:** tres dimensiones independientes (modelo, §5): definición (aceptado 38, candidato 3, retirado 2); implementación de cada flujo (ausente 318, implementado 72, defecto 2, divergente 2, parcial 2; 4 condicionados y 72 propuestos); verificación («prueba en desarrollo» o «sin evidencia»).
+10. **Transiciones:** candidato → aceptado (Responsable); aceptado → retirado (Responsable, con motivo); un flujo: ausente → parcial → implementado, o implementado → defecto o divergente cuando la evidencia lo muestra; «propuesto» se quita al aceptar el flujo.
+11. **Relaciones entrantes:** `JUSTIFIES` desde BReq; `CONSTRAINS` desde BR, SUP y ADR (sección «Reglas, requisitos y restricciones asociados»); `GENERATES` desde BR desencadenadoras; `REALIZES` desde componentes; `VERIFIES` desde pruebas (no verificada, H-07).
+12. **Relaciones salientes:** `SATISFIES` → BReq; `DEPENDS_ON` → UC (sección «Dependencias»); pertenencia a proceso y a capacidad (**verificadas**).
+13. **Restricciones:** el sujeto de cada paso es un actor o el sistema; las condiciones de fallo y las reglas transversales se enlazan, no se copian (modelo, §2).
+14. **Criterios de calidad:** secciones obligatorias del modelo, §2; cada flujo con estado explícito; un objetivo por UC; sin diseño interno en los pasos.
+15. **Criterios de aceptación:** aceptación del Responsable registrada en su campo «Estado».
+16. **Evidencia mínima:** criterios de aceptación; verificación declarada; para flujos implementados, pruebas.
+17. **Modificación:** solicitud con impacto para un UC aceptado; se registra en su campo de ampliaciones o historial y en el registro de cambios del gobierno.
+18. **Sustitución:** un UC nuevo que asume una responsabilidad de otro lo declara; UC-17 asume y amplía lo que UC-13 retirado cubría sin ser su reactivación ([análisis, §13.9](../../requirements/requirements-analysis.md#139-gobierno-de-los-identificadores)).
+19. **Retirada:** fila «Retirado» en el modelo con fecha y destino; la especificación desaparece y el identificador no se reutiliza.
+20. **Plantilla:** [caso de uso](../../standards/templates/use-case.md); los criterios de aceptación (§16.1) son una sección suya.
+21. **Ejemplo:** [UC-25](../../requirements/use-cases/uc-25-manage-downloaded-media.md): objetivo, actores, disparador, estado con implementación y condiciones técnicas, flujos con marca, reglas asociadas y criterios.
+22. **Contraejemplo:** FR-03.4 (catálogo de FR): una obligación del sistema dentro de un paso; no tiene actor ni objetivo propio, así que no es un caso de uso.
+23. **Revisión:** del Responsable al aceptar; del agente contra el formato del modelo al cambiar.
+24. **Verificación:** `check_requirements_model.py`: título y campo «Estado», marca `[estado: …]` válida en cada flujo, matriz de completitud, trazabilidad, realización y cobertura de E3 generadas y al día.
+
+### 14.5 Requisito funcional
+
+1. **Definición:** obligación funcional atómica del sistema, expresada como «qué», derivada de una o varias fuentes (pasos, flujos, reglas de cálculo).
+2. **Propósito:** hacer explícita y verificable, una a una, cada obligación que los casos de uso contienen.
+3. **Responsabilidad:** el agente lo deriva con el procedimiento de [FR, §5](../../requirements/functional-requirements.md#5-procedimiento-de-derivación-cualificado-111); su aprobación la hereda del UC aprobado o la da el Responsable si su fuente no está aprobada.
+4. **Nivel:** categoría de requisito; nivel 4 del eje de abstracción. No es el nivel «por debajo» de toda BR ni de todo UC: una BR puede no originar ningún FR y un UC no es un FR.
+5. **Autoridad:** **hoy no tiene catálogo canónico** ([FR, §7](../../requirements/functional-requirements.md#7-autoridad-del-catálogo-111)): su autoridad es el paso del UC y el §3 es una vista generada.
+6. **Entradas válidas:** paso o flujo de un UC; BR de cálculo; condición de calidad que evoluciona a función (caso 9). No lo son un SUP transversal ni una restricción.
+7. **Salidas:** realización y pruebas (`REALIZES`, `VERIFIES`).
+8. **Identidad:** hoy `FR-NN.S`, posicional (C4). Propuesta: identificador asignado, con `FR-NN.S` como identificador histórico ([FR, §6 y §7](../../requirements/functional-requirements.md#6-identidad-de-los-requisitos-111)).
+9. **Estados:** heredados: definición del UC (aceptado 129, candidato 4 de los 133) y estado del flujo básico (implementado 43, pendiente 90, medidos en la vista).
+10. **Transiciones:** hoy, las de su UC. Con catálogo propio: propuesto → aprobado; pendiente → implementado; vigente → sustituido (atomizado) o retirado.
+11. **Relaciones entrantes:** `CONSTRAINS` desde BR, SUP y ADR; `REALIZES` desde componentes; `VERIFIES` desde pruebas.
+12. **Relaciones salientes:** `DERIVES_FROM` → paso, flujo o BR (**verificada** para los pasos del flujo básico); `refines` → FR (sin uso).
+13. **Restricciones:** no copia restricciones ni condiciones transversales; no nombra soluciones no exigidas por una decisión aprobada.
+14. **Criterios de calidad:** los doce de [FR, §4.3](../../requirements/functional-requirements.md#43-criterios-de-cualificación-de-un-fr-44), con los generales del §22.
+15. **Criterios de aceptación:** cumple sus criterios de calidad y su fuente está aprobada.
+16. **Evidencia mínima:** fuente citada; criterio de verificación (criterio del UC o prueba).
+17. **Modificación:** hoy, cambiando el paso del UC y regenerando. Con catálogo propio: en el catálogo, con su procedencia.
+18. **Sustitución:** atomización: los FR nuevos declaran el histórico que sustituyen (correspondencia 1 : N).
+19. **Retirada:** el identificador histórico conserva su disposición (sustituido, retirado, sin obligación).
+20. **Plantilla:** [requisito funcional](../../standards/templates/functional-requirement.md).
+21. **Ejemplo:** FR-25.2 (UC-25 paso 2): «leer los resultados registrados del job»; una obligación, verificable, sin solución.
+22. **Contraejemplo:** FR-15.5 (UC-15 paso 5): «termina con código 0. La cola no cambia.»: el código lo fija SUP-F02 y «la cola no cambia» es una garantía del UC; no contiene una obligación propia (§20).
+23. **Revisión:** contra los criterios de [FR, §4.3](../../requirements/functional-requirements.md#43-criterios-de-cualificación-de-un-fr-44).
+24. **Verificación:** hoy, coincidencia de la vista con las especificaciones y existencia de cada `FR-NN.S` citado; nada semántico.
+
+### 14.6 Requisito suplementario
+
+1. **Definición:** requisito que no pertenece a un caso de uso concreto: atributo de calidad, restricción de diseño o de licencia, o función transversal, organizado por FURPS+.
+2. **Propósito:** tener una sola autoridad para lo que se aplica a muchos comportamientos, con un criterio verificable.
+3. **Responsabilidad:** el agente lo propone; el Responsable lo acepta.
+4. **Nivel:** transversal; contenedor de varias categorías (no es sinónimo de RNF).
+5. **Autoridad:** [especificación suplementaria](../../requirements/supplementary-specification.md); su clase, en la [clasificación](../../requirements/requirements-classification.md#3-requisitos-suplementarios).
+6. **Entradas válidas:** decisiones de arquitectura, regulación y licencias, evidencia de campañas, decisiones funcionales.
+7. **Salidas:** condiciones sobre UC y FR; criterios de prueba.
+8. **Identidad:** `SUP-<categoría>NN` (13 categorías medidas: C, R, P, SEC, U, S, I, F, O, V, D, L, M).
+9. **Estados:** 30 sin marca (vigentes) y 46 con una marca libre: 13 grafías, 11 valores (§9). Sin vocabulario declarado más allá de «Aceptado, sin implementar» y «pendiente».
+10. **Transiciones:** propuesto → aceptado sin implementar → vigente; cualquiera → divergente o parcial según la evidencia. Implícitas: el catálogo no las declara.
+11. **Relaciones entrantes:** ADR y decisiones (columna «Origen»).
+12. **Relaciones salientes:** `CONSTRAINS` → UC, FR (en la sección de cada UC; no se verifica que cada SUP esté citado).
+13. **Restricciones:** un valor externo cambiante lleva su fuente y su fecha de comprobación (H-16); la obligación se separa del valor.
+14. **Criterios de calidad:** criterio verificable; una sola clase; sin repetir lo que dice otro SUP o una BR.
+15. **Criterios de aceptación:** aceptación del Responsable (fecha en el encabezado «Versión»).
+16. **Evidencia mínima:** criterio y origen de cada SUP.
+17. **Modificación:** nueva versión del catálogo con la instrucción; H-08 muestra un cambio con los mismos identificadores (SUP-C03, SUP-L02, SUP-U01 por ADR-0038).
+18. **Sustitución:** común (§3).
+19. **Retirada:** común (§3); ninguno retirado.
+20. **Plantilla:** [requisito suplementario](../../standards/templates/supplementary-requirement.md).
+21. **Ejemplo:** SUP-U02: «el progreso se muestra como máximo cada `progress_interval_seconds`»: condición transversal de calidad que el FR-03.9 no debería repetir (caso 9 de FR).
+22. **Contraejemplo:** SUP-V02 («quien ejecuta una prueba no emite su veredicto»): es una práctica del proceso de validación, no una cualidad del producto, como RNF-PROC-001 de la referencia (§20).
+23. **Revisión:** del Responsable al aceptar.
+24. **Verificación:** `check_requirements_model.py`: identificador único y existencia de los citados; la columna de suplementarios de la matriz de completitud busca palabras de estado pendiente. No se verifica el vocabulario de la marca.
+
+### 14.7 Requisito no funcional
+
+1. **Definición:** atributo de calidad del producto (fiabilidad, rendimiento, usabilidad, seguridad, mantenibilidad).
+2. **Propósito:** expresar con qué calidad debe comportarse el producto, con una medida.
+3. **Responsabilidad:** la de su SUP.
+4. **Nivel:** transversal; categoría de una clasificación, no un catálogo ni un nivel.
+5. **Autoridad:** la del SUP clasificado como RNF en la [clasificación, §3](../../requirements/requirements-classification.md#3-requisitos-suplementarios).
+6. **Entradas válidas:** las del SUP.
+7. **Salidas:** criterios de medición.
+8. **Identidad:** la del SUP.
+9. **Estados:** los del SUP.
+10. **Transiciones:** las del SUP.
+11. **Relaciones entrantes:** las del SUP.
+12. **Relaciones salientes:** `CONSTRAINS` → UC, FR.
+13. **Restricciones:** en ehangor «RNF» es solo calidad; lo técnico y lo del entorno son restricciones (C6).
+14. **Criterios de calidad:** medible; según COSMIC, solo un requisito de calidad puede evolucionar a requisitos funcionales.
+15. **Criterios de aceptación:** los del SUP.
+16. **Evidencia mínima:** medición o prueba.
+17. **Modificación:** la del SUP.
+18. **Sustitución:** la del SUP.
+19. **Retirada:** la del SUP.
+20. **Plantilla:** la del SUP, con el campo de clasificación.
+21. **Ejemplo:** SUP-R03 (fiabilidad): el fallo de un job no detiene el resto de la cola.
+22. **Contraejemplo:** SUP-C13 (condiciones de Google Play): restricción externa, no atributo de calidad.
+23. **Revisión:** la del SUP.
+24. **Verificación:** la del SUP.
+
+### 14.8 Restricción
+
+1. **Definición:** condición que limita las alternativas de solución o de comportamiento sin ser una obligación funcional.
+2. **Propósito:** que el diseño y los FR respeten límites externos o decididos sin copiarlos.
+3. **Responsabilidad:** la de su artefacto (Responsable para SUP y BR; Arquitectura para ADR).
+4. **Nivel:** categoría transversal en tres catálogos.
+5. **Autoridad:** SUP de restricción (`SUP-C…`, 13), BR de restricción (30 según la clasificación) y ADR (38).
+6. **Entradas válidas:** plataforma, licencias, tiendas, decisiones de arquitectura, decisiones del Responsable.
+7. **Salidas:** relaciones `CONSTRAINS`.
+8. **Identidad:** la del artefacto.
+9. **Estados:** los del artefacto.
+10. **Transiciones:** las del artefacto.
+11. **Relaciones entrantes:** decisiones que la originan.
+12. **Relaciones salientes:** `CONSTRAINS` → UC, flujo, FR.
+13. **Restricciones:** una restricción externa cambiante lleva fuente y fecha ([investigación externa, §6](external-research.md#6-restricciones-externas-cambiantes)); un límite de autorización del proyecto no es una restricción del producto (corrección de la 2.7.0).
+14. **Criterios de calidad:** origen identificable; no se presenta como FR.
+15. **Criterios de aceptación:** los del artefacto.
+16. **Evidencia mínima:** fuente y fecha si cambia.
+17. **Modificación:** la del artefacto; las externas, cuando cambia la fuente.
+18. **Sustitución:** la del artefacto (`SUPERSEDES` en ADR).
+19. **Retirada:** la del artefacto.
+20. **Plantilla:** la del artefacto que la contiene.
+21. **Ejemplo:** ADR-0038 restringe UC-01 (ffmpeg fuera del repositorio, obtenido y verificado).
+22. **Contraejemplo:** «no autorizado implementar cuentas obligatorias» ([modelo de negocio, §2](../../business/business-model-and-case.md#2-modelo-de-negocio)): límite de autorización del proyecto, no restricción del producto, como dice el propio documento.
+23. **Revisión:** la del artefacto.
+24. **Verificación:** existencia de los identificadores citados.
+
+### 14.9 Condición de fallo
+
+1. **Definición:** situación de fallo reconocible, con su causa y detección, alcance, temporalidad, tratamiento actual y garantía para el usuario.
+2. **Propósito:** documentar una sola vez los flujos de fallo transversales que muchos UC enlazan.
+3. **Responsabilidad:** el agente la cualifica con la evidencia de yt-dlp y del producto; el Responsable aprueba las garantías.
+4. **Nivel:** requisito transversal de comportamiento ante fallos.
+5. **Autoridad:** [catálogo de condiciones de fallo](../../requirements/failure-conditions.md).
+6. **Entradas válidas:** excepciones de yt-dlp y del sistema, evidencia de campañas, reglas BR-22 y BR-25.
+7. **Salidas:** valores de `FailureReason`, mensajes al User (SUP-U05), flujos alternativos que la enlazan.
+8. **Identidad:** nombre de la condición y valor de `FailureReason` (`UNSUPPORTED_URL`); sin identificador del catálogo.
+9. **Estados:** columna «Hoy» (tratamiento implementado) frente a «Garantía» (aceptada); algunas «Sin regla» (transmisión en directo, R-26); propuestas de la 2.5.0 «pendientes de aprobación».
+10. **Transiciones:** propuesta → garantía aceptada → implementada.
+11. **Relaciones entrantes:** BR-22 y BR-25 (clasificación de la causa).
+12. **Relaciones salientes:** enlazada desde flujos de UC (referencia, no relación del catálogo).
+13. **Restricciones:** sin evasión de restricciones de los sitios.
+14. **Criterios de calidad:** alcance y temporalidad explícitos; indica si reintentar sirve.
+15. **Criterios de aceptación:** garantía aprobada con su UC.
+16. **Evidencia mínima:** excepción o código que la detecta.
+17. **Modificación:** al cambiar yt-dlp o el clasificador.
+18. **Sustitución:** desconocido: no hay identidad que conservar.
+19. **Retirada:** desconocido.
+20. **Plantilla:** ninguna.
+21. **Ejemplo:** «URL no soportada»: `UnsupportedError`, alcance job, definitiva, `FAILED` `UNSUPPORTED_URL`, reintentar no sirve.
+22. **Contraejemplo:** la transmisión programada como fallo: el propio catálogo remite a BR-24, que la trata como aplazamiento, no como fallo.
+23. **Revisión:** al actualizar yt-dlp.
+24. **Verificación:** SUP-U05 exige una prueba que recorra `FailureReason` (aceptado sin implementar); nada comprueba el catálogo.
+
+**Contrato incompleto:** campos 18 y 19 desconocidos (sin identificador propio).
+
+## 15. Familia Gobernanza
+
+### 15.1 Decisión de análisis
+
+1. **Definición:** resolución de una cuestión funcional o de producto que el análisis no puede cerrar solo, con su resolución funcional aprobada separada de su cualificación técnica.
+2. **Propósito:** que una necesidad con varias respuestas posibles quede resuelta por quien tiene la autoridad, con alternativas, evidencia e impacto.
+3. **Responsabilidad:** el agente la plantea con alternativas y evidencia; decide el Responsable o la responsabilidad que el registro nombra (Requisitos, Arquitectura, Gestión del producto).
+4. **Nivel:** gobierno del análisis.
+5. **Autoridad:** definición y argumento en el [análisis de requisitos](../../requirements/requirements-analysis.md#9-decisiones) (D-1 a D-21 en la tabla del §9.1 y su detalle en el §9.2; D-22 a D-28 como encabezados `### D-n` en los §15 y §16); estado en el [registro de decisiones](../../project-management/governance.md#8-registro-de-decisiones).
+6. **Entradas válidas:** necesidad que admite varias respuestas; evidencia de experimentos e inspección; referencias.
+7. **Salidas:** reglas (columna «Estado» del §2 de reglas), UC afectados, condiciones técnicas de flujos, ADR.
+8. **Identidad:** `D-n` sin ceros a la izquierda, asignado y no reutilizado.
+9. **Estados:** en el registro, Aprobada 24 y Pendiente 4 (vocabulario «Aprobada, Pendiente, Sustituida»). Además, un **estado técnico** en el análisis con siete valores declarados («Cualificada», «Recomendada con evidencia», «Condicionada», «Pendiente de medición», «Pendiente de Windows», …). En la prosa de D-22 a D-24 el estado se escribe «resuelta» (§20).
+10. **Transiciones:** pendiente → aprobada (resolución funcional del Responsable); aprobada → sustituida por otra `D-n`; el estado técnico evoluciona con la evidencia sin cambiar la resolución.
+11. **Relaciones entrantes:** `EVIDENCES` desde experimentos; `DEPENDS_ON` desde otras decisiones (análisis, §13.10).
+12. **Relaciones salientes:** origina BR y condiciones de flujos; `SUPERSEDES` → la decisión que sustituye.
+13. **Restricciones:** no excede la autoridad que la originó (gobierno, §9); la resolución funcional no elige tecnología.
+14. **Criterios de calidad:** necesidad, alternativas con motivo de descarte, evidencia, impacto, criterios de aceptación y limitación declarados (lista del §9.2 del análisis).
+15. **Criterios de aceptación:** resolución del Responsable registrada con la instrucción.
+16. **Evidencia mínima:** la evidencia citada en su fila o detalle.
+17. **Modificación:** la resolución aprobada solo cambia por otra decisión; el estado técnico, con nueva evidencia.
+18. **Sustitución:** estado «Sustituida» en el registro (ninguna hoy).
+19. **Retirada:** no prevista: una decisión se sustituye, no se retira.
+20. **Plantilla:** [decisión](../../standards/templates/decision.md).
+21. **Ejemplo:** D-16 (identidad): resolución aprobada, alternativa recomendada, evidencia por inspección, UC afectados y la divergencia de BR-13 registrada.
+22. **Contraejemplo:** ADR-0030 (reclamación de archivos finales): decisión **técnica** de arquitectura con su propio registro y estados (§15.2).
+23. **Revisión:** del Responsable; control semántico de las significativas ([gobierno, §9](../../project-management/governance.md#9-control-semántico-de-las-decisiones-significativas)).
+24. **Verificación:** `check_requirements_model.py`: cada `D-n` definida tiene una fila en el registro con un estado del vocabulario, y cada `D-n` citada existe.
+
+### 15.2 Decisión de arquitectura
+
+1. **Definición:** registro de una decisión técnica significativa: contexto, opciones consideradas, decisión y consecuencias.
+2. **Propósito:** conservar por qué la solución es como es y qué sustituye a qué.
+3. **Responsabilidad:** Arquitectura (el agente la redacta); la acepta el Responsable.
+4. **Nivel:** diseño.
+5. **Autoridad:** su archivo `architecture/decisions/adr-NNNN-…md`; índice en el [registro de ADR](../../architecture/decisions/index.md), que fija su formato.
+6. **Entradas válidas:** requisitos y decisiones de análisis, experimentos, inspección del código.
+7. **Salidas:** restricciones sobre UC, FR y SUP; realización.
+8. **Identidad:** `ADR-NNNN` con cuatro cifras y el archivo `adr-NNNN-<tema>.md`.
+9. **Estados:** campo «Estado» de cada archivo: Aceptada 31, Orientación aceptada 2, Reemplazada 2, Propuesta 3 (en tres grafías: «Propuesta», «Propuesta **cualificada**», «Propuesta, recomendada con evidencia»).
+10. **Transiciones:** propuesta → aceptada (u orientación aceptada) → reemplazada por otro ADR. El índice registra además «ajustada», «aclarada», «completada» por otros ADR sin cambiar el estado.
+11. **Relaciones entrantes:** `EVIDENCES` desde experimentos (T33 → ADR-0029).
+12. **Relaciones salientes:** `SUPERSEDES` («Reemplaza»: ADR-0038 → ADR-0005); `CONSTRAINS` → UC, FR.
+13. **Restricciones:** no aprueba requisitos; una decisión técnica no se escribe como regla de negocio.
+14. **Criterios de calidad:** contexto, opciones con motivo y consecuencias; la decisión sustituida declara a su sucesor.
+15. **Criterios de aceptación:** aceptación del Responsable en su campo «Estado» y en el índice.
+16. **Evidencia mínima:** la de su contexto (experimento, inspección).
+17. **Modificación:** una aceptada no se reescribe: se ajusta con otro ADR que lo declara («Ajusta»).
+18. **Sustitución:** «Reemplaza» en el nuevo y «Reemplazada por» en el anterior.
+19. **Retirada:** por sustitución; no hay retirada sin sucesor.
+20. **Plantilla:** ninguna nueva: el formato lo fija el [registro de ADR](../../architecture/decisions/index.md); una plantilla aquí lo duplicaría, como las dos plantillas de ADR de la referencia (F-22).
+21. **Ejemplo:** ADR-0038: «Reemplaza» ADR-0005 y «Ajusta» ADR-0006, ADR-0007, ADR-0018 y ADR-0020.
+22. **Contraejemplo:** D-19 (perfiles fijados al encolar): resolución funcional de análisis, no decisión de arquitectura.
+23. **Revisión:** del Responsable al aceptar.
+24. **Verificación:** enlaces del índice; nada comprueba el estado ni la reciprocidad de «Reemplaza».
+
+### 15.3 Solicitud de cambio
+
+1. **Definición:** petición formal del Responsable que requiere tratamiento: cambiar productos de trabajo, la planificación o el alcance.
+2. **Propósito:** dar origen trazable a los cambios y separarlos de las observaciones de la ejecución.
+3. **Responsabilidad:** la emite el Responsable; el agente la registra y la ejecuta.
+4. **Nivel:** gobierno del proyecto.
+5. **Autoridad:** [registro de solicitudes y hallazgos](../../requirements/traceability.md#6-solicitudes-de-cambio-y-hallazgos).
+6. **Entradas válidas:** instrucción operativa del Responsable. No lo es una tarea técnica ni una decisión de diseño (lección de la referencia, [kaupamex, §14](../research/kaupamex-analysis.md#14-ejemplos-reales-ampliados-111-22)).
+7. **Salidas:** cambios en productos, hallazgos, obligaciones de la matriz de cumplimiento.
+8. **Identidad:** `S-NN`.
+9. **Estados:** columna «Disposición» en texto: «Ejecutada…» (S-01 a S-03).
+10. **Transiciones:** recibida → en ejecución → ejecutada (ciclo 6 de la [gestión de configuración, §2](../../engineering/configuration-management.md#2-ciclos-de-vida-52)).
+11. **Relaciones entrantes:** ninguna.
+12. **Relaciones salientes:** origina hallazgos y cambios (texto; no es una relación del catálogo).
+13. **Restricciones:** «petición» y «solicitud externa» son conceptos del dominio; esta es «solicitud de cambio» ([jerarquía, §7](../foundations/requirements-hierarchy.md#7-requisito-solicitud-y-requerimiento-de-subsanación)).
+14. **Criterios de calidad:** origen y disposición explícitos.
+15. **Criterios de aceptación:** no aplica: la solicitud la emite la autoridad.
+16. **Evidencia mínima:** el texto de la instrucción y la matriz de cumplimiento.
+17. **Modificación:** no aplica: una instrucción entregada no cambia.
+18. **Sustitución:** no aplica.
+19. **Retirada:** no aplica.
+20. **Plantilla:** ninguna (§23).
+21. **Ejemplo:** S-03: instrucción ehangor 1.1.1, ejecutada, con su cumplimiento en la matriz.
+22. **Contraejemplo:** H-05 («5 objetivos de negocio y 7 BReq»): requisitos candidatos, no una petición del Responsable.
+23. **Revisión:** cierre de la instrucción.
+24. **Verificación:** la matriz de cumplimiento verifica las obligaciones de cada instrucción.
+
+### 15.4 Riesgo
+
+1. **Definición:** incertidumbre que, si ocurre, afecta al producto o al proyecto, con probabilidad, impacto, exposición, mitigación y estado.
+2. **Propósito:** ordenar el trabajo para neutralizar primero lo de mayor exposición y no cerrar en falso lo que depende de Windows.
+3. **Responsabilidad:** el agente lo identifica y propone su tratamiento; el Responsable decide la respuesta.
+4. **Nivel:** gobierno (PMBOK, riesgo).
+5. **Autoridad:** [lista de riesgos](../../project-management/risk-list.md).
+6. **Entradas válidas:** análisis, campañas, investigación de plataformas y canales.
+7. **Salidas:** mitigaciones asignadas a iteraciones y unidades; criterios de regresión o de cierre.
+8. **Identidad:** `R-NN`.
+9. **Estados:** la lista declara cuatro («Abierto», «Mitigado (Linux)», «Mitigado», «Cerrado») y una clasificación aparte. La columna real tiene 25 que empiezan por «Abierto», 8 «Mitigado», 5 «Cerrado», 2 «Defecto», 1 «Divergencia», 1 «Condicionado» (§9).
+10. **Transiciones:** abierto → mitigado (Linux) → mitigado (con evidencia en Windows) o cerrado (sin dependencia de Windows). Ninguno que dependa de Windows se cierra con evidencia de Linux.
+11. **Relaciones entrantes:** `EVIDENCES` desde experimentos y campañas.
+12. **Relaciones salientes:** asociado a flujos y unidades (columna «Escenario»).
+13. **Restricciones:** un riesgo no se elimina porque exista una solución documentada; un defecto no se corrige con un cambio documental.
+14. **Criterios de calidad:** causa, efecto, respuesta y criterio de cierre; estado y clasificación en columnas distintas.
+15. **Criterios de aceptación:** respuesta decidida por el Responsable.
+16. **Evidencia mínima:** criterio de regresión o de cierre comprobable.
+17. **Modificación:** al cerrar cada iteración (campo «Revisión» de la lista).
+18. **Sustitución:** no prevista.
+19. **Retirada:** «Cerrado» con su evidencia; en ehangor, cerrados por la transición (R-08 y R-09, H-09).
+20. **Plantilla:** ninguna (§23).
+21. **Ejemplo:** R-14: «Mitigado (Linux)», escenario UC-03 A7, UC-06 A7 y A8, criterio de cierre en las pruebas `windows`.
+22. **Contraejemplo:** R-24 con estado «Divergencia»: describe un comportamiento que ya contradice una resolución (BR-07, SUP-R11); es un defecto conocido, no una incertidumbre (§20).
+23. **Revisión:** al cerrar cada iteración.
+24. **Verificación:** existencia de los `R-NN` citados; nada comprueba el vocabulario de estados.
+
+### 15.5 Hallazgo
+
+1. **Definición:** resultado significativo del análisis, la investigación o la verificación que exige una disposición: defecto, incumplimiento, brecha, ambigüedad o divergencia.
+2. **Propósito:** que ninguna observación se pierda ni se convierta sola en tarea, regla o requisito: termina en un mecanismo existente.
+3. **Responsabilidad:** el agente lo registra con su disposición propuesta; el Responsable decide las que le corresponden.
+4. **Nivel:** gobierno.
+5. **Autoridad:** [registro de solicitudes y hallazgos](../../requirements/traceability.md#6-solicitudes-de-cambio-y-hallazgos) para `H-NN`; las brechas `G-NN` y ambigüedades `A-NN`, en el modelo que las detecta.
+6. **Entradas válidas:** ejecución de una instrucción, investigación, verificador, revisión.
+7. **Salidas:** corrección, riesgo, decisión pendiente, requisito propuesto o limitación registrada.
+8. **Identidad:** `H-NN` en el registro; `G-NN` y `A-NN` en sus modelos.
+9. **Estados:** no hay columna de estado: la «Disposición» dice «Corregido», «Pendiente…», «Registrado», «Resuelto». La columna «Tipo» tiene 12 valores en las 31 filas `H` (§9).
+10. **Transiciones:** abierto → dispuesto (corregido, trasladado a su mecanismo o pendiente del Responsable).
+11. **Relaciones entrantes:** la solicitud o la verificación que lo produce.
+12. **Relaciones salientes:** el mecanismo destino (riesgo, decisión, catálogo); `conflicts_with` se registra como hallazgo, no como relación ([relaciones, §4](../traceability/semantic-relations.md#4-reconciliación-con-las-relaciones-de-la-instrucción-110)).
+13. **Restricciones:** no es un segundo backlog; un hallazgo no es una obligación.
+14. **Criterios de calidad:** un tipo de un vocabulario cerrado; disposición con destino; evidencia del hecho.
+15. **Criterios de aceptación:** disposición registrada; las del Responsable, con su decisión.
+16. **Evidencia mínima:** la comprobación que lo demuestra (orden, archivo).
+17. **Modificación:** solo la disposición cambia.
+18. **Sustitución:** no aplica.
+19. **Retirada:** no: queda dispuesto con su identificador.
+20. **Plantilla:** [hallazgo](../../standards/templates/finding.md).
+21. **Ejemplo:** H-21: defecto del verificador (identificador definido dos veces no detectado), corregido con `duplicate_definition_problems` y 4 pruebas.
+22. **Contraejemplo:** H-05 («Requisito candidato»: 5 objetivos y 7 BReq): no es un hallazgo sino el estado de unos requisitos; y H-11 («Trabajo pendiente»): es planificación (§20).
+23. **Revisión:** al cerrar la instrucción.
+24. **Verificación:** ninguna sobre el registro.
+
+## 16. Familia Calidad
+
+### 16.1 Criterio de aceptación
+
+1. **Definición:** condición observable y comprobable que el comportamiento de un caso de uso debe cumplir para considerarse satisfecho.
+2. **Propósito:** dar a cada UC una medida de satisfacción de la que salgan las pruebas.
+3. **Responsabilidad:** el agente lo escribe con el UC; se acepta con el UC.
+4. **Nivel:** verificación del requisito; dentro del UC. Distinto del criterio de aceptación de un **producto de trabajo** (campo 15 de cada contrato; C5).
+5. **Autoridad:** sección «Criterios de aceptación» de cada especificación.
+6. **Entradas válidas:** objetivo, garantías y flujos del UC; reglas y SUP asociados.
+7. **Salidas:** escenarios de prueba; criterios de medida de BReq y SUP que lo citan (SUP-R06 → «UC-11, criterio 1»).
+8. **Identidad:** «`UC-NN`, criterio n», posicional (C4).
+9. **Estados:** ninguno propio; el de su UC.
+10. **Transiciones:** no aplica.
+11. **Relaciones entrantes:** `VERIFIES` desde pruebas (no verificada, H-07).
+12. **Relaciones salientes:** ninguna.
+13. **Restricciones:** observable desde fuera del sistema; sin detalles de implementación.
+14. **Criterios de calidad:** discriminante (falla si el comportamiento falta); uno por condición.
+15. **Criterios de aceptación:** los del UC.
+16. **Evidencia mínima:** una prueba o un escenario que lo cubre.
+17. **Modificación:** con su UC; un cambio de numeración rompe las citas posicionales.
+18. **Sustitución:** con su UC.
+19. **Retirada:** con su UC.
+20. **Plantilla:** sección de la plantilla de [caso de uso](../../standards/templates/use-case.md).
+21. **Ejemplo:** UC-11, criterio 1: «una restricción del sitio o un corte de conectividad nunca dejan un job `FAILED` ni incrementan su `attempt_count`».
+22. **Contraejemplo:** «Criterio de aceptación» de un contrato de este modelo (campo 15): condición para aprobar un artefacto, no comportamiento.
+23. **Revisión:** con el UC.
+24. **Verificación:** el verificador los cuenta (137, columna «Criterios» de la matriz de completitud); nada comprueba su cobertura por pruebas.
+
+### 16.2 Realización
+
+1. **Definición:** correspondencia entre un caso de uso y la solución: responsabilidades, componentes actuales, contratos que faltan, persistencia, pruebas que demostrarán la conformidad, unidades y estado de diseño.
+2. **Propósito:** saber qué parte de la solución hace posible cada UC y qué falta.
+3. **Responsabilidad:** Arquitectura.
+4. **Nivel:** diseño.
+5. **Autoridad:** tabla `uc-realization` del [diseño, Parte 3, §12](../../architecture/03-target-architecture-and-evolution.md#12-realización-de-los-26-casos-de-uso), generada y comprobada.
+6. **Entradas válidas:** UC aceptados y candidatos; componentes y contratos del diseño.
+7. **Salidas:** unidades de E3; pruebas previstas.
+8. **Identidad:** por UC (una fila).
+9. **Estados:** «Definido» 24, «Condicionado» 10, «Realizado» 4, «Candidato» 3 (vocabulario controlado).
+10. **Transiciones:** candidato → definido → realizado; definido → condicionado cuando depende de una decisión o de una medición.
+11. **Relaciones entrantes:** ninguna.
+12. **Relaciones salientes:** `REALIZES` → UC (**verificada**: una fila por UC aceptado o candidato).
+13. **Restricciones:** no es evidencia de que el comportamiento funcione.
+14. **Criterios de calidad:** una fila por UC; componentes que existen o declarados como faltantes.
+15. **Criterios de aceptación:** revisión de Arquitectura.
+16. **Evidencia mínima:** la tabla generada al día.
+17. **Modificación:** al cambiar el diseño; se regenera.
+18. **Sustitución:** no aplica.
+19. **Retirada:** con su UC.
+20. **Plantilla:** ninguna: la estructura la fija el verificador.
+21. **Ejemplo:** fila UC-01: verificar dependencias y capacidades, `diagnostics`, `ffmpeg_discovery`, `media_extraction`, U6, U8, U12, «Definido».
+22. **Contraejemplo:** el resultado de T33 en Windows: evidencia de una decisión, no correspondencia de un UC con componentes.
+23. **Revisión:** de Arquitectura.
+24. **Verificación:** `check_requirements_model.py` (tablas `uc-realization` y `platform-applicability`).
+
+### 16.3 Prueba
+
+1. **Definición:** mecanismo automático que comprueba un comportamiento y falla si el comportamiento falta.
+2. **Propósito:** proteger el comportamiento frente a regresiones y verificar flujos y criterios.
+3. **Responsabilidad:** el agente la escribe con TDD (ADR-0021, ADR-0024).
+4. **Nivel:** verificación.
+5. **Autoridad:** `tests/`; su selección y ejecución, `run_checks.py` y pytest.
+6. **Entradas válidas:** criterios de aceptación, flujos, reglas, contratos.
+7. **Salidas:** resultado de pytest (código de salida, conteo).
+8. **Identidad:** ruta y nombre de la prueba.
+9. **Estados:** satisfactoria, fallida, deseleccionada (marcas `windows` y `network`); en el cierre de la 1.1.1: 691 satisfactorias y 15 deseleccionadas ([política de evidencia](../../quality/verification-model.md#9-política-de-evidencia)).
+10. **Transiciones:** roja → verde (TDD); verde → roja ante una regresión.
+11. **Relaciones entrantes:** ninguna.
+12. **Relaciones salientes:** `VERIFIES` → FR, flujo, criterio (no declarada por convención: H-07).
+13. **Restricciones:** una prueba en Linux no es evidencia de Windows, Android ni iOS; no escribe en el estado real del usuario.
+14. **Criterios de calidad:** discriminante; independiente del entorno real; nombre que dice el comportamiento.
+15. **Criterios de aceptación:** pasa en `run_checks.py`.
+16. **Evidencia mínima:** código de salida de pytest en el registro de cierre.
+17. **Modificación:** con el comportamiento que protege.
+18. **Sustitución:** no aplica.
+19. **Retirada:** con el comportamiento.
+20. **Plantilla:** ninguna: la estructura la dictan pytest y las convenciones del código.
+21. **Ejemplo:** `test_keep_waiting_runs_jobs_enqueued_after_the_queue_emptied` (`tests/job_queue/test_run_queue_job_requests.py`), con el comentario «UC-03 A5».
+22. **Contraejemplo:** `scripts/experiments/process_tree_termination.py` (T33): instrumento de un experimento que aporta evidencia en una fecha y un entorno; no protege el comportamiento en cada ejecución.
+23. **Revisión:** revisión centrada en las pruebas (ADR-0024).
+24. **Verificación:** `run_checks.py` (pytest).
+
+### 16.4 Experimento
+
+1. **Definición:** procedimiento diseñado para responder una pregunta concreta que una decisión, un riesgo o un requisito necesitan, con su instrumento, entorno y resultados.
+2. **Propósito:** obtener evidencia antes de decidir o de cerrar un riesgo.
+3. **Responsabilidad:** el agente lo diseña y lo ejecuta; en Windows lo ejecuta el Evaluador.
+4. **Nivel:** verificación (cualificación de decisiones).
+5. **Autoridad:** su documento en [`quality/experiments/`](../../quality/index.md) con su script en `scripts/experiments/`.
+6. **Entradas válidas:** una pregunta o hipótesis ligada a una decisión, un riesgo o un requisito.
+7. **Salidas:** evidencia (§16.5) y su interpretación.
+8. **Identidad:** nombre del documento y, si lo tiene, de la tarea (T33).
+9. **Estados:** no declarados; en la práctica, diseñado, ejecutado en Linux, ejecutado en Windows (secciones de resultados por plataforma de T33).
+10. **Transiciones:** diseñado → ejecutado por entorno → interpretado por su consumidor.
+11. **Relaciones entrantes:** la decisión o el riesgo que lo pide.
+12. **Relaciones salientes:** `EVIDENCES` → decisión, flujo, riesgo.
+13. **Restricciones:** solo actúa sobre lo que crea; el resultado crudo se versiona.
+14. **Criterios de calidad:** pregunta, instrumento, entorno, aislamiento, consumidor y resultados declarados.
+15. **Criterios de aceptación:** su consumidor acepta la interpretación.
+16. **Evidencia mínima:** resultado en bruto versionado.
+17. **Modificación:** un experimento ejecutado no se reescribe; se añade una ejecución.
+18. **Sustitución:** no aplica.
+19. **Retirada:** no aplica: queda como registro.
+20. **Plantilla:** [experimento](../../standards/templates/experiment.md).
+21. **Ejemplo:** [T33](../../quality/experiments/t33-process-tree-termination.md): árbol de procesos, escenarios, resultados en Linux y en Windows, al servicio de ADR-0029.
+22. **Contraejemplo:** [`closure-1-1-1-checks.json`](../../quality/experiments/closure-1-1-1-checks.json): registro de cierre producido por un mecanismo, sin pregunta ni hipótesis: es evidencia (§16.5).
+23. **Revisión:** de su consumidor.
+24. **Verificación:** ninguna automática.
+
+### 16.5 Evidencia
+
+1. **Definición:** resultado fechado y reproducible, con su entorno, que demuestra un hecho.
+2. **Propósito:** respaldar estados, decisiones y cierres sin depender del contexto conversacional.
+3. **Responsabilidad:** la produce el mecanismo o el experimento; la versiona el agente.
+4. **Nivel:** verificación.
+5. **Autoridad:** archivo versionado; su clase la fija la [política de evidencia](../../quality/verification-model.md#9-política-de-evidencia).
+6. **Entradas válidas:** ejecución de un experimento, de un verificador o de una campaña.
+7. **Salidas:** respaldo citado por decisiones, riesgos y matrices.
+8. **Identidad:** ruta del archivo, con el commit o la ejecución en su nombre (`t33-windows-results-f3e041a.json`).
+9. **Estados:** clases de la política: durable, reproducible, temporal, histórica, generada, descartable (ciclo 7: producida → versionada → citada).
+10. **Transiciones:** producida → versionada → citada; o temporal → descartada.
+11. **Relaciones entrantes:** el experimento o el mecanismo que la produce.
+12. **Relaciones salientes:** `EVIDENCES` → decisión, flujo, riesgo.
+13. **Restricciones:** una cita a evidencia temporal no vale; una evidencia de Linux no lo es de Windows.
+14. **Criterios de calidad:** commit, entorno, versiones, fecha y código de salida registrados (los doce campos de la política para los cierres).
+15. **Criterios de aceptación:** no aplica: se acepta la interpretación, no la evidencia.
+16. **Evidencia mínima:** no aplica (es la evidencia).
+17. **Modificación:** no se modifica.
+18. **Sustitución:** una ejecución nueva añade otro archivo.
+19. **Retirada:** solo la descartable; la durable se conserva.
+20. **Plantilla:** ninguna: la producen los mecanismos (`run_checks.py --record`) y los scripts de experimentos (§23).
+21. **Ejemplo:** [`t33-windows-results-f3e041a.json`](../../quality/experiments/t33-windows-results-f3e041a.json): resultado de T33 en Windows sobre un commit identificado.
+22. **Contraejemplo:** una salida truncada para presentarla (clase «descartable» de la política): no prueba nada.
+23. **Revisión:** del consumidor que la cita.
+24. **Verificación:** la evidencia citada existe (enlaces del verificador); `run_checks.py --record` registra `worktree_clean`.
+
+## 17. Familia Gestión
+
+### 17.1 Plan de iteración
+
+1. **Definición:** alcance, unidades, dependencias, criterios de terminación y migración de una iteración.
+2. **Propósito:** ordenar la ejecución de un alcance aceptado y decir cuándo termina.
+3. **Responsabilidad:** el agente lo propone; el Responsable autoriza su ejecución.
+4. **Nivel:** gestión del proyecto.
+5. **Autoridad:** [plan de E1](../../project-management/iteration-plan-e1.md), [plan de E2](../../project-management/iteration-plan-e2.md), [plan de E3](../../project-management/iteration-plan-e3.md).
+6. **Entradas válidas:** UC aceptados, realización, riesgos, decisiones.
+7. **Salidas:** unidades `U<n>`, tablas `e3-coverage` y `e3-dependencies`.
+8. **Identidad:** iteración `E<n>`; unidades `U<n>` dentro de la iteración.
+9. **Estados:** de la iteración, en su encabezado (E3: «Planificada; ejecución no autorizada»); de cada flujo en la planificación: «Planificado», «Futuro», «Candidato», «Bloqueado», «No aplicable» (verificados).
+10. **Transiciones:** planificada → autorizada → en ejecución → cerrada (cierre delimitado por alcance, ADR-0023).
+11. **Relaciones entrantes:** realización (unidades por UC).
+12. **Relaciones salientes:** `DEPENDS_ON` entre unidades (**verificada**: grafo sin ciclos).
+13. **Restricciones:** aceptar un UC no autoriza implementarlo; iteraciones por alcance, no por duración.
+14. **Criterios de calidad:** cada flujo pendiente en una sola unidad; dependencias sin ciclos.
+15. **Criterios de aceptación:** autorización del Responsable.
+16. **Evidencia mínima:** tablas generadas al día.
+17. **Modificación:** por solicitud del Responsable; el registro de cambios del gobierno la anota.
+18. **Sustitución:** no aplica.
+19. **Retirada:** al cerrar la iteración, queda como registro.
+20. **Plantilla:** ninguna.
+21. **Ejemplo:** E3 con U1 a U16 y su grafo de dependencias.
+22. **Contraejemplo:** la [hoja de ruta](../../product/product-roadmap.md): horizontes sin fechas ni unidades; la 2.7.0 la separó de la planificación.
+23. **Revisión:** del Responsable al autorizar.
+24. **Verificación:** `check_requirements_model.py` (cobertura y dependencias de E3).
+
+### 17.2 Hoja de ruta
+
+1. **Definición:** orden de los horizontes del producto por valor y dependencia, sin fechas.
+2. **Propósito:** decir qué viene después de la iteración en curso sin comprometer calendario ni unidades.
+3. **Responsabilidad:** Gestión del producto; decide el Responsable.
+4. **Nivel:** gestión del producto.
+5. **Autoridad:** [hoja de ruta](../../product/product-roadmap.md).
+6. **Entradas válidas:** UC aceptados con horizonte, decisiones de negocio.
+7. **Salidas:** horizontes `H<n>` citados por capacidades y por el plan de E3.
+8. **Identidad:** `H1` a `H9`.
+9. **Estados:** por horizonte: «E3 planificada; ejecución no autorizada», «Futuro», «Futuro; viabilidad por cualificar», «Objetivo por cualificar».
+10. **Transiciones:** futuro → planificado cuando un plan de iteración lo recoge.
+11. **Relaciones entrantes:** decisiones (D-27, D-28).
+12. **Relaciones salientes:** `DEPENDS_ON` entre horizontes (columna de dependencia).
+13. **Restricciones:** no es una unidad de trabajo ni un compromiso de calendario.
+14. **Criterios de calidad:** cada horizonte con sus UC y su dependencia.
+15. **Criterios de aceptación:** orientación aprobada por el Responsable.
+16. **Evidencia mínima:** UC y decisiones citados existentes.
+17. **Modificación:** por decisión de Gestión del producto.
+18. **Sustitución:** común (§3).
+19. **Retirada:** no aplica.
+20. **Plantilla:** ninguna.
+21. **Ejemplo:** H5 «Procesamiento, primer grupo»: UC-33, UC-36, UC-39; depende de H1.
+22. **Contraejemplo:** la unidad U9 de E3: unidad de trabajo de una iteración, no horizonte.
+23. **Revisión:** del Responsable.
+24. **Verificación:** el verificador comprueba los horizontes citados en la planificación.
+
+### 17.3 Línea base
+
+1. **Definición:** versión **aprobada** de un conjunto de productos de trabajo que solo cambia por control de cambios (PMBOK 8).
+2. **Propósito:** saber contra qué se mide el cambio y qué está comprometido.
+3. **Responsabilidad:** el Responsable la aprueba; el agente la registra.
+4. **Nivel:** gestión de la configuración.
+5. **Autoridad:** [gobierno, §6](../../project-management/governance.md#6-líneas-base) y [hoja de ruta, §6](../../product/product-roadmap.md#6-líneas-base-del-producto).
+6. **Entradas válidas:** productos aprobados (alcance aceptado, reglas aprobadas).
+7. **Salidas:** referencia del control de cambios ([gobierno, §5](../../project-management/governance.md#5-control-de-cambios)).
+8. **Identidad:** nombre de la línea base («Alcance del producto»).
+9. **Estados:** no declarados; las filas mezclan contenido aprobado («38 casos aceptados»), propuesto («Propuesta, no aprobada») y planificado (§20).
+10. **Transiciones:** propuesta → aprobada → sustituida por otra versión aprobada. Implícitas.
+11. **Relaciones entrantes:** los productos que la componen.
+12. **Relaciones salientes:** ninguna.
+13. **Restricciones:** solo contiene lo aprobado; un commit publicado no es una aprobación.
+14. **Criterios de calidad:** cada línea base nombra la versión aprobada de sus productos.
+15. **Criterios de aceptación:** aprobación del Responsable.
+16. **Evidencia mínima:** la decisión de aprobación.
+17. **Modificación:** solo por control de cambios.
+18. **Sustitución:** nueva versión aprobada; la anterior se conserva en Git.
+19. **Retirada:** no aplica.
+20. **Plantilla:** ninguna.
+21. **Ejemplo:** «Alcance del producto» (gobierno, §6): 38 casos aceptados, las reglas aprobadas y los requisitos aceptados.
+22. **Contraejemplo:** «Alcance de publicación propuesto» (misma tabla): propuesta no aprobada; por la definición de PMBOK no es una línea base.
+23. **Revisión:** del Responsable.
+24. **Verificación:** ninguna.
+
+### 17.4 Plan de continuidad
+
+1. **Definición:** registro vivo del trabajo pendiente, de la secuencia de fases propuesta y de la frontera desde la que se reanuda.
+2. **Propósito:** reanudar sin reconstruir el contexto y sin iniciar fases no autorizadas.
+3. **Responsabilidad:** el agente lo mantiene en cada instrucción; el Responsable autoriza cada fase.
+4. **Nivel:** gestión del proyecto.
+5. **Autoridad:** [plan de continuidad](../../project-management/continuity-plan.md).
+6. **Entradas válidas:** instrucciones del Responsable, hallazgos pendientes, estado de la matriz de cumplimiento.
+7. **Salidas:** propuesta de la siguiente fase (no iniciada).
+8. **Identidad:** documento único; fases por versión de instrucción propuesta (1.3.0, 1.4.0…).
+9. **Estados:** por fase: propuesta, no iniciada; E3 «no se ha iniciado».
+10. **Transiciones:** propuesta → autorizada por una instrucción nueva.
+11. **Relaciones entrantes:** hallazgos pendientes (H-20, H-27…).
+12. **Relaciones salientes:** ninguna del catálogo.
+13. **Restricciones:** no inicia la fase que propone.
+14. **Criterios de calidad:** cada pendiente con su destino; frontera de reanudación explícita.
+15. **Criterios de aceptación:** el Responsable decide la siguiente instrucción.
+16. **Evidencia mínima:** la matriz de cumplimiento y el registro de hallazgos.
+17. **Modificación:** al cierre de cada instrucción, con una sección por instrucción.
+18. **Sustitución:** no aplica.
+19. **Retirada:** no aplica.
+20. **Plantilla:** ninguna.
+21. **Ejemplo:** [§6 secuencia de continuidad](../../project-management/continuity-plan.md#6-secuencia-de-continuidad-110): la fase 1.4.0 para interesados y la 1.5.0 para la atomización de FR.
+22. **Contraejemplo:** el plan de E3: planifica una iteración del producto, no la continuidad del análisis.
+23. **Revisión:** al cierre de cada instrucción.
+24. **Verificación:** enlaces; nada semántico.
+
+### 17.5 Registro histórico
+
+1. **Definición:** documento que registra un hecho cerrado (ejecución de una instrucción, cierre, resultado de una campaña) y que no sobrevive como autoridad a la ejecución que lo produjo.
+2. **Propósito:** conservar lo que ocurrió sin competir con las autoridades vigentes.
+3. **Responsabilidad:** el agente lo produce al cerrar; no se edita después.
+4. **Nivel:** gestión de la configuración.
+5. **Autoridad:** ninguna vigente; su naturaleza la fija la [gestión de configuración, §5](../../engineering/configuration-management.md#5-registros-históricos-55-y-56).
+6. **Entradas válidas:** el cierre de una ejecución.
+7. **Salidas:** referencias de continuidad.
+8. **Identidad:** ruta con la ejecución en el nombre (`succession/report-1-1-0.md`, `closure-1-1-1-checks.json`).
+9. **Estados:** cerrado (inmutable salvo enlaces rotos por movimientos).
+10. **Transiciones:** no aplica tras el cierre.
+11. **Relaciones entrantes:** ninguna.
+12. **Relaciones salientes:** cita las autoridades de su fecha.
+13. **Restricciones:** sus cifras valen para su fecha; no se crea uno por frente ni por instrucción si la matriz de cumplimiento basta.
+14. **Criterios de calidad:** el nombre dice de qué ejecución es (H-30).
+15. **Criterios de aceptación:** no aplica.
+16. **Evidencia mínima:** commit y fecha.
+17. **Modificación:** solo enlaces rotos por movimientos.
+18. **Sustitución:** no aplica.
+19. **Retirada:** no: se conserva.
+20. **Plantilla:** ninguna.
+21. **Ejemplo:** `succession/report-1-1-0.md` (ejecución de la 1.1.0).
+22. **Contraejemplo:** la [matriz de cumplimiento](../../project-management/compliance-matrix.md): sobrevive a cada ejecución y no lleva la ejecución en el nombre: es canónica.
+23. **Revisión:** no aplica tras el cierre.
+24. **Verificación:** el registro de cierre conserva `worktree_clean` y el commit.
+
+### 17.6 Registros de gestión
+
+Supuestos, incidencias, cambios y lecciones aprendidas del [gobierno, §7](../../project-management/governance.md#7-registros). **Identificados y examinados; contrato no elaborado en esta instrucción.** Son cuatro clases con significado distinto (un supuesto se valida, una incidencia se resuelve, un cambio se decide y una lección se adopta como práctica), y un contrato común las confundiría; ninguno de los productos de requisitos los consume, y sus filas no tienen identificador, de modo que los campos de identidad, sustitución y retirada no tienen hoy valor. Su contrato corresponde a la normativa de gestión del proyecto.
+
+### 17.7 Obligación de una instrucción
+
+Inventario individual de obligaciones de las instrucciones del Responsable en la [matriz de cumplimiento](../../project-management/compliance-matrix.md). **Identificado y examinado; su contrato tiene autoridad propia** en el [§1 de la matriz](../../project-management/compliance-matrix.md#1-unidades-y-criterios) (unidad, tipos, estados `SATISFIED` … `NOT_APPLICABLE` y regla de consolidación verificada), y lo trata otra parte de esta instrucción (§77 a §82); repetirlo aquí crearía una segunda autoridad.
+
+## 18. Familia Conocimiento
+
+### 18.1 Investigación externa
+
+1. **Definición:** análisis de un producto, repositorio, biblioteca, plataforma o fuente metodológica externa, con su procedencia, su método y su aplicabilidad a ehangor.
+2. **Propósito:** producir conocimiento cualificado que pueda alimentar después otros productos, sin cambiar por sí solo el alcance.
+3. **Responsabilidad:** el agente la ejecuta según la metodología; el Responsable decide su aplicación.
+4. **Nivel:** conocimiento, fuera de los requisitos.
+5. **Autoridad:** su análisis en `knowledge-base/research/`, gobernado por la [metodología de investigación externa](external-research.md).
+6. **Entradas válidas:** una necesidad concreta de ehangor y una referencia identificada con su commit o versión.
+7. **Salidas:** hallazgos, entradas de la matriz de aplicabilidad, candidatos de adaptación.
+8. **Identidad:** ruta del análisis; la referencia, por su commit.
+9. **Estados:** el del documento; la metodología se declara «propuesta y aplicada a dos casos reales».
+10. **Transiciones:** no declaradas.
+11. **Relaciones entrantes:** la necesidad que la motiva.
+12. **Relaciones salientes:** alimenta hallazgos y la matriz de aplicabilidad (referencias, no relaciones del catálogo).
+13. **Restricciones:** la referencia no se modifica ni se convierte en dependencia; una afirmación de ausencia necesita población, patrón y alcance.
+14. **Criterios de calidad:** procedencia con commit; hecho, declaración e hipótesis separados; aplicabilidad explícita.
+15. **Criterios de aceptación:** revisión del Responsable de las aplicaciones propuestas.
+16. **Evidencia mínima:** commit de la referencia y órdenes reproducibles.
+17. **Modificación:** al reexaminar la referencia en otro commit.
+18. **Sustitución:** común (§3).
+19. **Retirada:** común (§3).
+20. **Plantilla:** ninguna (§23).
+21. **Ejemplo:** [análisis de kaupamex-docs](../research/kaupamex-analysis.md): commit fijado, inventario medido por elemento y aplicabilidad por práctica.
+22. **Contraejemplo:** el [análisis de requisitos, §15](../../requirements/requirements-analysis.md#15-descubrimiento-funcional-250): usa evidencia de productos externos para proponer flujos; es análisis del producto, no investigación externa.
+23. **Revisión:** del Responsable.
+24. **Verificación:** inventario de referencias y búsquedas de ausencia reproducibles.
+
+
+```{toctree}
+:hidden:
+
+../../standards/templates/index
+```
