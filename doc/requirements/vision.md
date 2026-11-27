@@ -1,6 +1,6 @@
 # Visión
 
-- **Proyecto:** queued-media-downloader
+- **Proyecto:** ehangor
 - **Fase RUP:** Inicio
 - **Versión:** 1.6 (2026-11-26; instrucción 2.7.0: 38 casos de uso aceptados con UC-33 a UC-40; modelo comercial ratificado). 1.5 (2026-11-26; instrucción 2.6.0: 30 casos de uso aceptados; orientación estratégica de IA y modelo comercial; la transcripción, la traducción y la síntesis de voz dejan de estar fuera del dominio y pasan a candidatos con horizonte futuro). 1.4 (2026-11-26; ampliaciones propuestas del descubrimiento funcional, instrucción 2.5.0, pendientes de aprobación). 1.3 (2026-11-26; **orientación multiplataforma**, instrucción 2.3.0). 1.2: alcance de 26 casos de uso aceptado por el Responsable. 1.1: alcance revisado en la reconciliación de exclusiones. 1.0: 2026-11-23, borrador para revisión
 
@@ -33,7 +33,7 @@
 |---|---|
 | **Para** | usuarios de Windows que descargan contenidos con frecuencia |
 | **que** | necesitan descargar muchos contenidos sin vigilar cada descarga |
-| **queued-media-downloader es** | un descargador con cola persistente construido sobre la librería yt-dlp |
+| **ehangor es** | un descargador con cola persistente construido sobre la librería yt-dlp |
 | **que** | encola, ejecuta, cancela, reintenta y reanuda descargas, con ffmpeg incluido |
 | **a diferencia de** | yt-dlp por línea de comandos (sin cola persistente ni cancelación por elemento) y de interfaces gráficas como yt-dlp-gui (que delegan en ejecutables externos que el usuario debe obtener y colocar) |
 | **nuestro producto** | usa yt-dlp como librería, con un motor cuyas reglas y contratos reutilizarán sin duplicarse las interfaces futuras (gráfica, Android, iOS) |

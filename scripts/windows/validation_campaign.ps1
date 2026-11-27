@@ -8,7 +8,7 @@
 # Cada ejecución se identifica por el commit evaluado y su instante de
 # arranque, sin etiquetas de Git: <raíz>\runs\<aaaammdd-hhmmss>-<commit>\.
 # La raíz es, por orden: el parámetro -EvidenceRoot, la variable de entorno
-# QMD_VALIDATION_ROOT o C:\qmd-validation.
+# EHANGOR_VALIDATION_ROOT o C:\ehangor-validation.
 #
 # Nunca usa la cola, la configuración ni las descargas reales del usuario, y
 # ninguna función borra archivos: cada ejecución y cada cola usan carpetas
@@ -16,7 +16,7 @@
 
 Set-StrictMode -Version Latest
 
-$script:DefaultEvidenceRoot = "C:\qmd-validation"
+$script:DefaultEvidenceRoot = "C:\ehangor-validation"
 $script:RunDirectory = $null
 $script:RunCommit = $null
 # Bloque de la cola activa en esta sesión (New- o Use-ValidationQueue).
@@ -25,8 +25,8 @@ $script:ValidationQueue = $null
 function Get-ValidationEvidenceRoot {
     param([string]$EvidenceRoot)
     if ($EvidenceRoot) { return $EvidenceRoot }
-    if (Test-Path Env:QMD_VALIDATION_ROOT) {
-        return $env:QMD_VALIDATION_ROOT
+    if (Test-Path Env:EHANGOR_VALIDATION_ROOT) {
+        return $env:EHANGOR_VALIDATION_ROOT
     }
     return $script:DefaultEvidenceRoot
 }
@@ -149,7 +149,7 @@ function Save-ValidationEnvironment {
     Write-Host "Saved $path"
     Invoke-ValidationStep "dependencies" @("uv", "pip", "freeze") | Out-Null
     New-ValidationQueue "diagnose"
-    Invoke-ValidationStep "diagnose" @("uv", "run", "queued-media-downloader", "diagnose") | Out-Null
+    Invoke-ValidationStep "diagnose" @("uv", "run", "ehangor", "diagnose") | Out-Null
 }
 
 function New-ValidationQueue {
@@ -180,12 +180,12 @@ function Use-ValidationQueue {
 function Set-ValidationQueue {
     # Apunta el programa a la cola del bloque en esta sesión de PowerShell.
     param([string]$Block, [string]$Root)
-    $env:QUEUED_MEDIA_DOWNLOADER_STATE_DIRECTORY = Join-Path $Root "state"
-    $env:QUEUED_MEDIA_DOWNLOADER_DOWNLOAD_DIRECTORY = Join-Path $Root "downloads"
+    $env:EHANGOR_STATE_DIRECTORY = Join-Path $Root "state"
+    $env:EHANGOR_DOWNLOAD_DIRECTORY = Join-Path $Root "downloads"
     $script:ValidationQueue = $Block
     Write-Host "Queue for block ${Block}:"
-    Write-Host "  state     $env:QUEUED_MEDIA_DOWNLOADER_STATE_DIRECTORY"
-    Write-Host "  downloads $env:QUEUED_MEDIA_DOWNLOADER_DOWNLOAD_DIRECTORY"
+    Write-Host "  state     $env:EHANGOR_STATE_DIRECTORY"
+    Write-Host "  downloads $env:EHANGOR_DOWNLOAD_DIRECTORY"
 }
 
 function Invoke-ValidationStep {
@@ -231,7 +231,7 @@ function Invoke-ValidationSuites {
     # las órdenes siguientes usarían la carpeta real del usuario.
     Assert-ValidationRun
     $previousQueue = $script:ValidationQueue
-    Remove-Item Env:QUEUED_MEDIA_DOWNLOADER_STATE_DIRECTORY, Env:QUEUED_MEDIA_DOWNLOADER_DOWNLOAD_DIRECTORY -ErrorAction SilentlyContinue
+    Remove-Item Env:EHANGOR_STATE_DIRECTORY, Env:EHANGOR_DOWNLOAD_DIRECTORY -ErrorAction SilentlyContinue
     $script:ValidationQueue = $null
     $results = [ordered]@{}
     $results["run_checks"] = Invoke-ValidationStep "suite-run-checks" @("uv", "run", "python", "scripts/run_checks.py")
@@ -264,10 +264,10 @@ function Invoke-ProcessTreeExperiment {
 function Save-ValidationQueueState {
     # Salida de list en la cola aislada actual.
     param([Parameter(Mandatory)][string]$Name)
-    if (-not (Test-Path Env:QUEUED_MEDIA_DOWNLOADER_STATE_DIRECTORY)) {
+    if (-not (Test-Path Env:EHANGOR_STATE_DIRECTORY)) {
         throw "No validation queue is active: call New-ValidationQueue first"
     }
-    Invoke-ValidationStep "queue-$Name" @("uv", "run", "queued-media-downloader", "list") | Out-Null
+    Invoke-ValidationStep "queue-$Name" @("uv", "run", "ehangor", "list") | Out-Null
 }
 
 function Save-ValidationProcesses {
@@ -303,7 +303,7 @@ function Watch-ValidationMemory {
                 if ($candidate.Name -eq "ffmpeg.exe") { $role = "ffmpeg" }
                 elseif ($candidate.Name -eq "deno.exe") { $role = "deno" }
                 elseif ("$($candidate.CommandLine)" -match "--multiprocessing-fork") { $role = "worker" }
-                elseif ("$($candidate.CommandLine)" -match "queued-media-downloader") { $role = "main" }
+                elseif ("$($candidate.CommandLine)" -match "ehangor") { $role = "main" }
                 if ($role -in "worker", "main") {
                     if ("$($candidate.ExecutablePath)" -like "$venv*") { $role += " launcher" } else { $role += " real" }
                 }

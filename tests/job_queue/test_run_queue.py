@@ -2,8 +2,8 @@ from collections.abc import Mapping, Sequence
 from dataclasses import replace
 from pathlib import Path
 
-from queued_media_downloader.job_queue import RunQueue
-from queued_media_downloader.jobs import (
+from ehangor.job_queue import RunQueue
+from ehangor.jobs import (
     DownloadOptions,
     DownloadProgressed,
     FailureReason,
@@ -22,7 +22,7 @@ from queued_media_downloader.jobs import (
     PlaylistEntry,
     SingleMediaFound,
 )
-from queued_media_downloader.workers import WorkerMessage
+from ehangor.workers import WorkerMessage
 from tests.doubles.in_memory_job_request_inbox import InMemoryJobRequestInbox
 from tests.doubles.in_memory_job_store import InMemoryJobStore
 from tests.doubles.scripted_worker_pool import ScriptedWorkerPool, ScriptKey

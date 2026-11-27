@@ -638,7 +638,7 @@ def memory_growth_experiment(base: str, work: Path, context: Any) -> dict[str, A
 
 def consumer_without_cli_experiment(base: str, work: Path) -> dict[str, Any]:
     """Ciclo completo con los componentes del producto, sin command_line."""
-    from queued_media_downloader.job_queue import (
+    from ehangor.job_queue import (
         CancelJob,
         EnqueueMedia,
         ListJobs,
@@ -646,26 +646,26 @@ def consumer_without_cli_experiment(base: str, work: Path) -> dict[str, Any]:
         RunQueue,
         ShowJob,
     )
-    from queued_media_downloader.job_storage.sqlite_connection import (
+    from ehangor.job_storage.sqlite_connection import (
         open_database,
     )
-    from queued_media_downloader.job_storage.sqlite_job_request_inbox import (
+    from ehangor.job_storage.sqlite_job_request_inbox import (
         SqliteJobRequestInbox,
     )
-    from queued_media_downloader.job_storage.sqlite_job_store import (
+    from ehangor.job_storage.sqlite_job_store import (
         SqliteJobStore,
     )
-    from queued_media_downloader.jobs import DownloadOptions
-    from queued_media_downloader.media_extraction import (
+    from ehangor.jobs import DownloadOptions
+    from ehangor.media_extraction import (
         MediaSourceSettings,
     )
-    from queued_media_downloader.media_extraction.yt_dlp_media_source import (
+    from ehangor.media_extraction.yt_dlp_media_source import (
         YtDlpMediaSource,
     )
-    from queued_media_downloader.workers.posix_process_tree_terminator import (
+    from ehangor.workers.posix_process_tree_terminator import (
         PosixProcessTreeTerminator,
     )
-    from queued_media_downloader.workers.process_worker_pool import (
+    from ehangor.workers.process_worker_pool import (
         ProcessWorkerPool,
     )
 
@@ -708,7 +708,7 @@ def consumer_without_cli_experiment(base: str, work: Path) -> dict[str, Any]:
     cancel = CancelJob(store, inbox).execute([enqueued[0]])
     connection.close()
     return {
-        "imported_command_line": "queued_media_downloader.command_line" in sys.modules,
+        "imported_command_line": "ehangor.command_line" in sys.modules,
         "jobs": [(job.kind.name, job.status.name) for job in jobs],
         "output_present": details.job.output_path is not None,
         "failed_job_count": result.failed_job_count,

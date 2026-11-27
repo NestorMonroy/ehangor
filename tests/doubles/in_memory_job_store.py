@@ -3,12 +3,12 @@
 from collections.abc import Collection, Sequence
 from dataclasses import replace
 
-from queued_media_downloader.job_storage import (
+from ehangor.job_storage import (
     DuplicateActiveDownloadError,
     DuplicateOutputPathError,
     JobNotFoundError,
 )
-from queued_media_downloader.jobs import Job, JobId, JobKind, JobStatus, MediaKey
+from ehangor.jobs import Job, JobId, JobKind, JobStatus, MediaKey
 
 
 class InMemoryJobStore:

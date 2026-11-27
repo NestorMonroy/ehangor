@@ -19,7 +19,7 @@ El User vuelve a poner en la cola jobs que fallaron o que canceló. Como `cancel
 
 ## Flujo básico
 
-1. El User ejecuta `uv run queued-media-downloader retry JOB_ID...`.
+1. El User ejecuta `uv run ehangor retry JOB_ID...`.
 2. El sistema registra, en una sola transacción, una job request `RETRY` por cada job `FAILED` o `CANCELLED` (una sola por job aunque se repita el id), informa de cada una y termina con código `0`.
 3. El proceso de `run` lee las job requests pendientes (al arrancar o en su siguiente ciclo).
 4. El job vuelve a `PENDING`, incrementa `attempt_count` y borra su failure reason y su mensaje. Conserva `selected_format_id` y su carpeta de parciales, para reanudar (UC-06).

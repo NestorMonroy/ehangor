@@ -6,7 +6,7 @@ import pytest
 from yt_dlp import YoutubeDL
 from yt_dlp.utils import PostProcessingError
 
-from queued_media_downloader.jobs import (
+from ehangor.jobs import (
     DownloadOptions,
     DownloadProgressed,
     FailureReason,
@@ -23,25 +23,25 @@ from queued_media_downloader.jobs import (
     PlaylistEntry,
     SingleMediaFound,
 )
-from queued_media_downloader.media_extraction import (
+from ehangor.media_extraction import (
     JobCancelledError,
     MediaSourceSettings,
 )
-from queued_media_downloader.media_extraction import (
+from ehangor.media_extraction import (
     yt_dlp_media_source as yt_dlp_media_source_module,
 )
-from queued_media_downloader.media_extraction.output_claims import OutputClaims
-from queued_media_downloader.media_extraction.partial_files import (
+from ehangor.media_extraction.output_claims import OutputClaims
+from ehangor.media_extraction.partial_files import (
     PARTIAL_OWNER_FILE_NAME,
     prepare_partial_directory,
 )
-from queued_media_downloader.media_extraction.recording_postprocessors import (
+from ehangor.media_extraction.recording_postprocessors import (
     FinalPathRecorder,
 )
-from queued_media_downloader.media_extraction.yt_dlp_expansion import (
+from ehangor.media_extraction.yt_dlp_expansion import (
     playlist_entry_count_of,
 )
-from queued_media_downloader.media_extraction.yt_dlp_media_source import (
+from ehangor.media_extraction.yt_dlp_media_source import (
     YtDlpMediaSource,
 )
 from tests.conftest import SAMPLE_MEDIA_CONTENT, SLOW_MEDIA_NAME

@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from queued_media_downloader.job_storage.sqlite_connection import open_database
-from queued_media_downloader.job_storage.sqlite_migrations import (
+from ehangor.job_storage.sqlite_connection import open_database
+from ehangor.job_storage.sqlite_migrations import (
     LATEST_SCHEMA_VERSION,
     load_migrations,
 )
@@ -336,7 +336,7 @@ class ClosingSpy:
 def test_a_failing_migration_leaves_the_database_as_it_was_and_closed(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    from queued_media_downloader.job_storage import sqlite_migrations
+    from ehangor.job_storage import sqlite_migrations
 
     database_path = tmp_path / "queue.sqlite3"
     version_2 = database_at_version_2(database_path)

@@ -8,15 +8,15 @@ from pathlib import Path
 
 import pytest
 
-from queued_media_downloader.configuration import project_root
-from queued_media_downloader.ffmpeg_discovery.file_system_ffmpeg_locator import (
+from ehangor.configuration import project_root
+from ehangor.ffmpeg_discovery.file_system_ffmpeg_locator import (
     VENDORED_BUILD_NAME,
 )
-from queued_media_downloader.job_storage.sqlite_connection import open_database
-from queued_media_downloader.job_storage.sqlite_job_store import SqliteJobStore
-from queued_media_downloader.jobs import Job, JobId
+from ehangor.job_storage.sqlite_connection import open_database
+from ehangor.job_storage.sqlite_job_store import SqliteJobStore
+from ehangor.jobs import Job, JobId
 
-ENVIRONMENT_PREFIX = "QUEUED_MEDIA_DOWNLOADER_"
+ENVIRONMENT_PREFIX = "EHANGOR_"
 
 
 @pytest.fixture

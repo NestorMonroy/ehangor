@@ -1,4 +1,4 @@
-# queued-media-downloader
+# ehangor
 
 Descargador de contenidos con cola persistente, construido sobre la librería yt-dlp.
 
@@ -23,7 +23,7 @@ Descargador de contenidos con cola persistente, construido sobre la librería yt
 ## Estructura
 
 ```text
-queued-media-downloader/
+ehangor/
 ├── README.md
 ├── LICENSE            The Unlicense + excepción de vendor/ffmpeg (LGPL)
 ├── .gitignore
@@ -36,7 +36,7 @@ queued-media-downloader/
     └── reference/           Material de referencia aportado
 ```
 
-El paquete `queued_media_downloader/`, `tests/` y `vendor/` se crearán en la etapa de implementación, según el [diseño](doc/design/01-architecture.md#2-estructura-de-paquetes).
+El paquete `ehangor/`, `tests/` y `vendor/` se crearán en la etapa de implementación, según el [diseño](doc/design/01-architecture.md#2-estructura-de-paquetes).
 
 ## Licencia
 

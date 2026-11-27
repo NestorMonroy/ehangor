@@ -1,5 +1,5 @@
 [project]
-name = "queued-media-downloader"
+name = "ehangor"
 version = "0.1.0"
 description = "Media downloader with a persistent queue, built on the yt-dlp library"
 readme = "README.md"
@@ -10,7 +10,7 @@ dependencies = [
 ]
 
 [project.scripts]
-queued-media-downloader = "queued_media_downloader.__main__:main"
+ehangor = "ehangor.__main__:main"
 
 [dependency-groups]
 dev = [
@@ -70,7 +70,7 @@ max-complexity = 8
 [tool.mypy]
 python_version = "3.11"
 strict = true
-files = ["queued_media_downloader", "tests", "scripts"]
+files = ["ehangor", "tests", "scripts"]
 # Nombres de módulo desde la raíz del proyecto, como los importan las pruebas
 # (tests.doubles.fake_media_source), aunque tests/ no tenga __init__.py.
 explicit_package_bases = true
@@ -97,7 +97,7 @@ markers = [
 ]
 
 [tool.importlinter]
-root_package = "queued_media_downloader"
+root_package = "ehangor"
 # Necesario para el contrato sobre yt_dlp, que es un paquete externo.
 include_external_packages = true
 
@@ -106,7 +106,7 @@ include_external_packages = true
 [[tool.importlinter.contracts]]
 name = "Components only depend on lower components"
 type = "layers"
-containers = ["queued_media_downloader"]
+containers = ["ehangor"]
 layers = [
     "command_line",
     "job_queue | diagnostics",
@@ -123,89 +123,89 @@ layers = [
 [[tool.importlinter.contracts]]
 name = "jobs is only used through its public API"
 type = "protected"
-protected_modules = ["queued_media_downloader.jobs.*"]
+protected_modules = ["ehangor.jobs.*"]
 allowed_importers = [
-    "queued_media_downloader.jobs",
-    "queued_media_downloader.command_line.composition_root",
+    "ehangor.jobs",
+    "ehangor.command_line.composition_root",
 ]
 
 [[tool.importlinter.contracts]]
 name = "job_queue is only used through its public API"
 type = "protected"
-protected_modules = ["queued_media_downloader.job_queue.*"]
+protected_modules = ["ehangor.job_queue.*"]
 allowed_importers = [
-    "queued_media_downloader.job_queue",
-    "queued_media_downloader.command_line.composition_root",
+    "ehangor.job_queue",
+    "ehangor.command_line.composition_root",
 ]
 
 [[tool.importlinter.contracts]]
 name = "job_storage is only used through its public API"
 type = "protected"
-protected_modules = ["queued_media_downloader.job_storage.*"]
+protected_modules = ["ehangor.job_storage.*"]
 allowed_importers = [
-    "queued_media_downloader.job_storage",
-    "queued_media_downloader.command_line.composition_root",
+    "ehangor.job_storage",
+    "ehangor.command_line.composition_root",
 ]
 
 [[tool.importlinter.contracts]]
 name = "workers is only used through its public API"
 type = "protected"
-protected_modules = ["queued_media_downloader.workers.*"]
+protected_modules = ["ehangor.workers.*"]
 allowed_importers = [
-    "queued_media_downloader.workers",
-    "queued_media_downloader.command_line.composition_root",
+    "ehangor.workers",
+    "ehangor.command_line.composition_root",
 ]
 
 [[tool.importlinter.contracts]]
 name = "media_extraction is only used through its public API"
 type = "protected"
-protected_modules = ["queued_media_downloader.media_extraction.*"]
+protected_modules = ["ehangor.media_extraction.*"]
 allowed_importers = [
-    "queued_media_downloader.media_extraction",
-    "queued_media_downloader.command_line.composition_root",
+    "ehangor.media_extraction",
+    "ehangor.command_line.composition_root",
 ]
 
 [[tool.importlinter.contracts]]
 name = "ffmpeg_discovery is only used through its public API"
 type = "protected"
-protected_modules = ["queued_media_downloader.ffmpeg_discovery.*"]
+protected_modules = ["ehangor.ffmpeg_discovery.*"]
 allowed_importers = [
-    "queued_media_downloader.ffmpeg_discovery",
-    "queued_media_downloader.command_line.composition_root",
+    "ehangor.ffmpeg_discovery",
+    "ehangor.command_line.composition_root",
 ]
 
 [[tool.importlinter.contracts]]
 name = "diagnostics is only used through its public API"
 type = "protected"
-protected_modules = ["queued_media_downloader.diagnostics.*"]
+protected_modules = ["ehangor.diagnostics.*"]
 allowed_importers = [
-    "queued_media_downloader.diagnostics",
-    "queued_media_downloader.command_line.composition_root",
+    "ehangor.diagnostics",
+    "ehangor.command_line.composition_root",
 ]
 
 [[tool.importlinter.contracts]]
 name = "configuration is only used through its public API"
 type = "protected"
-protected_modules = ["queued_media_downloader.configuration.*"]
+protected_modules = ["ehangor.configuration.*"]
 allowed_importers = [
-    "queued_media_downloader.configuration",
-    "queued_media_downloader.command_line.composition_root",
+    "ehangor.configuration",
+    "ehangor.command_line.composition_root",
 ]
 
 [[tool.importlinter.contracts]]
 name = "command_line is only used through its public API"
 type = "protected"
-protected_modules = ["queued_media_downloader.command_line.*"]
-allowed_importers = ["queued_media_downloader.command_line"]
+protected_modules = ["ehangor.command_line.*"]
+allowed_importers = ["ehangor.command_line"]
 
 # yt_dlp solo dentro de media_extraction (ADR-0017). El patrón autoriza a todo
 # el componente: que media_source.py no lo importe se revisa en código.
 [[tool.importlinter.contracts]]
 name = "Only media_extraction imports yt_dlp"
 type = "forbidden"
-source_modules = ["queued_media_downloader"]
+source_modules = ["ehangor"]
 forbidden_modules = ["yt_dlp"]
-ignore_imports = ["queued_media_downloader.media_extraction.** -> yt_dlp"]
+ignore_imports = ["ehangor.media_extraction.** -> yt_dlp"]
 # Hasta que exista media_extraction, la excepción no coincide con ningún import.
 unmatched_ignore_imports_alerting = "none"
 
@@ -215,14 +215,14 @@ unmatched_ignore_imports_alerting = "none"
 name = "Only command_line imports argparse"
 type = "forbidden"
 source_modules = [
-    "queued_media_downloader.configuration",
-    "queued_media_downloader.diagnostics",
-    "queued_media_downloader.ffmpeg_discovery",
-    "queued_media_downloader.job_queue",
-    "queued_media_downloader.job_storage",
-    "queued_media_downloader.jobs",
-    "queued_media_downloader.media_extraction",
-    "queued_media_downloader.workers",
+    "ehangor.configuration",
+    "ehangor.diagnostics",
+    "ehangor.ffmpeg_discovery",
+    "ehangor.job_queue",
+    "ehangor.job_storage",
+    "ehangor.jobs",
+    "ehangor.media_extraction",
+    "ehangor.workers",
 ]
 forbidden_modules = ["argparse"]
 
@@ -231,7 +231,7 @@ forbidden_modules = ["argparse"]
 [[tool.importlinter.contracts]]
 name = "jobs does not import variable mechanisms"
 type = "forbidden"
-source_modules = ["queued_media_downloader.jobs"]
+source_modules = ["ehangor.jobs"]
 forbidden_modules = [
     "argparse",
     "ctypes",
@@ -248,5 +248,5 @@ forbidden_modules = [
 [[tool.importlinter.contracts]]
 name = "job_queue does not import execution mechanisms"
 type = "forbidden"
-source_modules = ["queued_media_downloader.job_queue"]
+source_modules = ["ehangor.job_queue"]
 forbidden_modules = ["ctypes", "multiprocessing", "signal", "subprocess"]

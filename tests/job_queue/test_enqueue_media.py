@@ -3,10 +3,10 @@ from pathlib import Path
 
 import pytest
 
-from queued_media_downloader.job_queue import EnqueueMedia, InvalidUrlError
-from queued_media_downloader.job_storage.sqlite_connection import open_database
-from queued_media_downloader.job_storage.sqlite_job_store import SqliteJobStore
-from queued_media_downloader.jobs import DownloadOptions, JobKind, JobStatus
+from ehangor.job_queue import EnqueueMedia, InvalidUrlError
+from ehangor.job_storage.sqlite_connection import open_database
+from ehangor.job_storage.sqlite_job_store import SqliteJobStore
+from ehangor.jobs import DownloadOptions, JobKind, JobStatus
 
 DOWNLOAD_OPTIONS = DownloadOptions(
     format_selector="bv*+ba/b",

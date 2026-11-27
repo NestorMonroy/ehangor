@@ -12,7 +12,7 @@ class FakeProcessTreeTerminator:
 
     def register_root_process(self, process_id: int) -> None:
         """Anota el registro; falla si así se pidió."""
-        from queued_media_downloader.workers.process_tree_terminator import (
+        from ehangor.workers.process_tree_terminator import (
             ProcessTreeTerminationError,
         )
 

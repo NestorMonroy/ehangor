@@ -13,8 +13,8 @@ from pathlib import Path
 
 import pytest
 
-from queued_media_downloader.command_line import main
-from queued_media_downloader.jobs import Job, JobStatus
+from ehangor.command_line import main
+from ehangor.jobs import Job, JobStatus
 
 VIDEO_URL = "https://www.youtube.com/watch?v=jNQXAC9IVRw"
 # Avisos de yt-dlp cuando un reto no se resuelve (yt_dlp/extractor/youtube).
@@ -30,9 +30,7 @@ def test_a_youtube_download_solves_its_javascript_challenges(
 
     exit_code = main(["run"])
 
-    log_text = (state_directory / "logs" / "queued-media-downloader.log").read_text(
-        encoding="utf-8"
-    )
+    log_text = (state_directory / "logs" / "ehangor.log").read_text(encoding="utf-8")
     job = read_stored_job(1)
     assert exit_code == 0
     assert job.status is JobStatus.COMPLETED

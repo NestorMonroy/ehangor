@@ -63,7 +63,7 @@ El Responsable del proyecto decidió implementar en E2 los casos de uso restante
 | Gestión del proyecto | Lista de riesgos | [project-management/risk-list.md](../project-management/risk-list.md) | Al cerrar cada iteración |
 | Gestión del proyecto | Plan de iteración (slices, tareas y camino crítico) | `project-management/iteration-plan-<id>.md` | Al empezar cada iteración; se completa con su evaluación al cerrarla. El plan de la iteración siguiente puede publicarse antes de autorizarla, con su estado («planificada, ejecución no autorizada») |
 | Entorno | Caso de desarrollo | Este documento | Si cambia el proceso |
-| Implementación y pruebas | Código, pruebas y configuración | `queued_media_downloader/`, `tests/`, `pyproject.toml` | Continuo |
+| Implementación y pruebas | Código, pruebas y configuración | `ehangor/`, `tests/`, `pyproject.toml` | Continuo |
 
 ### Dirección del proyecto y del producto: PMBOK 8
 

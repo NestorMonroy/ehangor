@@ -20,7 +20,7 @@ El User cancela uno o varios jobs. Si el job aún no empezó, se cancela de inme
 
 ## Flujo básico
 
-1. El User ejecuta `uv run queued-media-downloader cancel JOB_ID...`.
+1. El User ejecuta `uv run ehangor cancel JOB_ID...`.
 2. El sistema registra una job request `CANCEL` por cada job y termina con código `0`.
 3. El proceso de `run` lee las job requests pendientes.
 4. El job está `RUNNING`: el sistema lo pasa a `CANCELLATION_REQUESTED` y pide la cancelación al worker.

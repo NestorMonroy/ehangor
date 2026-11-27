@@ -18,7 +18,7 @@ Cada decisión se registra en un archivo con: contexto, opciones consideradas, d
 | [0012](adr-0012-no-download-archive-no-database-triggers.md) | Sin `download_archive` ni triggers con reglas de negocio | Aceptada |
 | [0013](adr-0013-process-tree-terminator-abstraction.md) | Abstracción `ProcessTreeTerminator` | Aceptada |
 | [0014](adr-0014-use-case-structure-and-vocabulary.md) | Estructura por casos de uso y vocabulario | Aceptada (estructura reemplazada por 0016; prefijo actualizado por 0015) |
-| [0015](adr-0015-project-and-package-name.md) | Nombre del proyecto y del paquete: `queued_media_downloader` | Aceptada (carpeta ajustada por 0016) |
+| [0015](adr-0015-project-and-package-name.md) | Nombre del proyecto y del paquete: `queued_media_downloader` | Reemplazada por 0037 |
 | [0016](adr-0016-component-packages-and-flat-layout.md) | Paquetes por componente y paquete en la raíz del proyecto | Aceptada (completada por 0017) |
 | [0017](adr-0017-ffmpeg-inspired-public-api-and-dependency-graph.md) | API pública por componente, ensamblaje en el programa y grafo comprobado | Aceptada (A ampliada por 0032: un ensamblaje del producto) |
 | [0018](adr-0018-ffmpeg-build-selection.md) | Build de ffmpeg: BtbN, rama 9.0, LGPL compartida win64 | Aceptada |
@@ -38,6 +38,9 @@ Cada decisión se registra en un archivo con: contexto, opciones consideradas, d
 | [0032](adr-0032-reusable-engine-and-platform-capabilities.md) | Motor reutilizable con contratos independientes de la interfaz y capacidades de plataforma por responsabilidad | Aceptada (diseño concreto propuesto) |
 | [0033](adr-0033-output-identity-and-storage-references.md) | Identidad de los outputs separada de su ubicación | Propuesta cualificada (contrato definido para E3) |
 | [0034](adr-0034-single-coordinator-and-isolated-execution.md) | Coordinación única con ejecución intercambiable; el pool de procesos como mecanismo de escritorio | Propuesta, recomendada con evidencia |
+| [0035](adr-0035-derived-results-and-stage-composition.md) | Resultados derivados con identidad propia y composición de operaciones | Orientación aceptada; realización pendiente de cualificación |
+| [0036](adr-0036-commercial-entitlement-boundary.md) | Separación de las responsabilidades comerciales respecto del núcleo multimedia | Orientación aceptada; integración e implementación pendientes |
+| [0037](adr-0037-product-identity-ehangor.md) | Identidad del producto: `ehangor` | Aceptada |
 
 ## Convenciones de este registro
 

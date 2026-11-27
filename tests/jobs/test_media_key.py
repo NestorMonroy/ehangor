@@ -1,6 +1,6 @@
 import pytest
 
-from queued_media_downloader.jobs import MediaKey
+from ehangor.jobs import MediaKey
 
 
 @pytest.mark.parametrize(

@@ -9,8 +9,8 @@ from pathlib import Path
 
 import pytest
 
-from queued_media_downloader.command_line.command_parser import main
-from queued_media_downloader.jobs import Job, JobStatus
+from ehangor.command_line.command_parser import main
+from ehangor.jobs import Job, JobStatus
 from tests.conftest import SLOW_MEDIA_CONTENT, SLOW_MEDIA_NAME
 
 pytestmark = pytest.mark.skipif(
@@ -25,7 +25,7 @@ def start_run(state_directory: Path, *options: str) -> subprocess.Popen[str]:
     """Arranca run como lo haría el User, con el mismo entorno de la prueba."""
     del state_directory
     return subprocess.Popen(
-        [sys.executable, "-m", "queued_media_downloader", "run", *options],
+        [sys.executable, "-m", "ehangor", "run", *options],
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
         text=True,
@@ -76,10 +76,10 @@ def test_second_ctrl_c_stops_run_at_once(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     # Con un plazo de cancelación largo, solo el segundo Ctrl+C acaba ya.
-    monkeypatch.setenv("QUEUED_MEDIA_DOWNLOADER_CANCELLATION_GRACE_SECONDS", "60")
+    monkeypatch.setenv("EHANGOR_CANCELLATION_GRACE_SECONDS", "60")
     main(["enqueue", f"{local_media_server}/{SLOW_MEDIA_NAME}"])
     # Sin avances publicados, la cancelación cooperativa no llega a verse.
-    monkeypatch.setenv("QUEUED_MEDIA_DOWNLOADER_PROGRESS_INTERVAL_SECONDS", "30")
+    monkeypatch.setenv("EHANGOR_PROGRESS_INTERVAL_SECONDS", "30")
     run = start_run(state_directory)
     wait_for_partial_file(tmp_path / "downloads")
 
@@ -130,9 +130,9 @@ def test_more_ctrl_c_while_stopping_at_once_are_ignored(
 ) -> None:
     # Un User impaciente: Ctrl+C repetidos no deben cortar el apagado a medias
     # ni dejar una traza; el job y su parcial siguen para la próxima vez.
-    monkeypatch.setenv("QUEUED_MEDIA_DOWNLOADER_CANCELLATION_GRACE_SECONDS", "60")
+    monkeypatch.setenv("EHANGOR_CANCELLATION_GRACE_SECONDS", "60")
     main(["enqueue", f"{local_media_server}/{SLOW_MEDIA_NAME}"])
-    monkeypatch.setenv("QUEUED_MEDIA_DOWNLOADER_PROGRESS_INTERVAL_SECONDS", "30")
+    monkeypatch.setenv("EHANGOR_PROGRESS_INTERVAL_SECONDS", "30")
     run = start_run(state_directory)
     partial_path = wait_for_partial_file(tmp_path / "downloads")
 
@@ -145,6 +145,6 @@ def test_more_ctrl_c_while_stopping_at_once_are_ignored(
     assert "Traceback" not in output
     assert read_stored_job(1).status is JobStatus.RUNNING
     assert partial_path.stat().st_size > 0
-    monkeypatch.delenv("QUEUED_MEDIA_DOWNLOADER_PROGRESS_INTERVAL_SECONDS")
+    monkeypatch.delenv("EHANGOR_PROGRESS_INTERVAL_SECONDS")
     assert main(["run"]) == 0
     assert read_stored_job(1).status is JobStatus.COMPLETED

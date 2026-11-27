@@ -5,14 +5,14 @@ from pathlib import Path
 
 import pytest
 
-from queued_media_downloader.job_storage import (
+from ehangor.job_storage import (
     DuplicateActiveDownloadError,
     DuplicateOutputPathError,
     JobNotFoundError,
 )
-from queued_media_downloader.job_storage.sqlite_connection import open_database
-from queued_media_downloader.job_storage.sqlite_job_store import SqliteJobStore
-from queued_media_downloader.jobs import (
+from ehangor.job_storage.sqlite_connection import open_database
+from ehangor.job_storage.sqlite_job_store import SqliteJobStore
+from ehangor.jobs import (
     DownloadOptions,
     FailureReason,
     Job,

@@ -13,7 +13,7 @@ from tests.doubles.process_tree import start_tree
 def main() -> None:
     """Crea el terminador de Windows, arranca un árbol y espera."""
     if sys.platform == "win32":
-        from queued_media_downloader.workers.windows_process_tree_terminator import (
+        from ehangor.workers.windows_process_tree_terminator import (
             WindowsProcessTreeTerminator,
         )
 

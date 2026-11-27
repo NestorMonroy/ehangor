@@ -2,17 +2,17 @@ import sqlite3
 from collections.abc import Callable
 from pathlib import Path
 
-from queued_media_downloader.diagnostics import (
+from ehangor.diagnostics import (
     CheckOutcome,
     DiagnoseEnvironment,
     EnvironmentCheck,
 )
-from queued_media_downloader.ffmpeg_discovery import (
+from ehangor.ffmpeg_discovery import (
     FfmpegInstallation,
     FfmpegSource,
     FfmpegUnavailableError,
 )
-from queued_media_downloader.media_extraction import JavaScriptRuntime, YtDlpVersions
+from ehangor.media_extraction import JavaScriptRuntime, YtDlpVersions
 
 BUNDLED_FFMPEG = FfmpegInstallation(
     source=FfmpegSource.VENDORED,

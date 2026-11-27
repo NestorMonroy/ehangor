@@ -6,7 +6,7 @@ from typing import get_args
 
 import pytest
 
-from queued_media_downloader.jobs import (
+from ehangor.jobs import (
     DownloadProgressed,
     FailureReason,
     FormatSelected,

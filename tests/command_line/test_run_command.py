@@ -5,10 +5,10 @@ from pathlib import Path
 
 import pytest
 
-from queued_media_downloader.command_line import main
-from queued_media_downloader.job_storage.sqlite_connection import open_database
-from queued_media_downloader.job_storage.sqlite_job_store import SqliteJobStore
-from queued_media_downloader.jobs import (
+from ehangor.command_line import main
+from ehangor.job_storage.sqlite_connection import open_database
+from ehangor.job_storage.sqlite_job_store import SqliteJobStore
+from ehangor.jobs import (
     FailureReason,
     Job,
     JobId,
@@ -166,7 +166,7 @@ def test_failed_job_shows_its_error_once_and_in_full_in_the_log(
     main(["run"])
 
     console = capfd.readouterr()
-    log_file = state_directory / "logs" / "queued-media-downloader.log"
+    log_file = state_directory / "logs" / "ehangor.log"
     assert console.err == ""
     assert console.out.count("HTTP Error 404") == 1
     assert f"See the log for details: {log_file}" in console.out
@@ -186,7 +186,7 @@ def test_internal_steps_are_hidden_and_logging_is_released(
     assert "MoveFiles" not in console.out
     assert "[download] Download completed" not in console.out
     assert console.err == ""
-    log_file = state_directory / "logs" / "queued-media-downloader.log"
+    log_file = state_directory / "logs" / "ehangor.log"
     assert "[download] Download completed" in log_file.read_text(encoding="utf-8")
     assert str(log_file) not in {
         getattr(handler, "baseFilename", None)

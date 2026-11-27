@@ -8,13 +8,13 @@ from contextlib import contextmanager
 from dataclasses import replace
 from pathlib import Path
 
-from queued_media_downloader.job_queue import EnqueueMedia, RunQueue
-from queued_media_downloader.job_storage.sqlite_connection import open_database
-from queued_media_downloader.job_storage.sqlite_job_request_inbox import (
+from ehangor.job_queue import EnqueueMedia, RunQueue
+from ehangor.job_storage.sqlite_connection import open_database
+from ehangor.job_storage.sqlite_job_request_inbox import (
     SqliteJobRequestInbox,
 )
-from queued_media_downloader.job_storage.sqlite_job_store import SqliteJobStore
-from queued_media_downloader.jobs import (
+from ehangor.job_storage.sqlite_job_store import SqliteJobStore
+from ehangor.jobs import (
     DownloadOptions,
     DownloadProgressed,
     Job,
@@ -27,12 +27,12 @@ from queued_media_downloader.jobs import (
     MediaKey,
     SingleMediaFound,
 )
-from queued_media_downloader.media_extraction import MediaSource, MediaSourceSettings
-from queued_media_downloader.media_extraction.yt_dlp_media_source import (
+from ehangor.media_extraction import MediaSource, MediaSourceSettings
+from ehangor.media_extraction.yt_dlp_media_source import (
     YtDlpMediaSource,
 )
-from queued_media_downloader.workers import WorkerMessage
-from queued_media_downloader.workers.process_worker_pool import ProcessWorkerPool
+from ehangor.workers import WorkerMessage
+from ehangor.workers.process_worker_pool import ProcessWorkerPool
 from tests.conftest import SLOW_MEDIA_NAME
 from tests.doubles.fake_media_source import (
     FakeMediaSource,

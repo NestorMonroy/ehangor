@@ -1,5 +1,5 @@
 #!/bin/sh
-# queued-media-downloader git hook: commit-msg.
+# ehangor git hook: commit-msg.
 # Instalado con `uv run python -m scripts.git_hooks install`. El código de
 # salida del validador decide si Git crea el commit; nada lo enmascara.
 if command -v uv >/dev/null 2>&1; then

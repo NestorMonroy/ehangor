@@ -18,7 +18,7 @@ El User consulta los jobs de la cola, opcionalmente filtrados por estado o por p
 
 ## Flujo básico
 
-1. El User ejecuta `uv run queued-media-downloader list [--status STATUS] [--parent JOB_ID]`.
+1. El User ejecuta `uv run ehangor list [--status STATUS] [--parent JOB_ID]`.
 2. El sistema lee los jobs en orden de creación, con los filtros indicados.
 3. El sistema escribe una línea por job: id, tipo, estado, título (o la URL, si aún no tiene título) y, si falló, su failure reason. Termina con código `0`.
 

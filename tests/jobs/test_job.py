@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from queued_media_downloader.jobs import (
+from ehangor.jobs import (
     DownloadOptions,
     FailureReason,
     InvalidJobTransitionError,

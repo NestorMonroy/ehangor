@@ -21,7 +21,7 @@ El User ejecuta la cola. El sistema toma un job pendiente, descubre que la URL e
 
 ## Flujo básico
 
-1. El User ejecuta `uv run queued-media-downloader run`.
+1. El User ejecuta `uv run ehangor run`.
 2. El sistema recupera los jobs interrumpidos (UC-06) y verifica ffmpeg con el estado guardado.
 3. El sistema arranca el pool con `worker_count` workers.
 4. El sistema toma un job `EXPANSION` pendiente y lo envía a un worker libre; el job pasa a `RUNNING`.

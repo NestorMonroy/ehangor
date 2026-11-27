@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from queued_media_downloader.command_line.command_parser import main
-from queued_media_downloader.job_storage import sqlite_connection
+from ehangor.command_line.command_parser import main
+from ehangor.job_storage import sqlite_connection
 
 
 def test_locked_database_queues_nothing_and_exits_with_1(

@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from queued_media_downloader.jobs import (
+from ehangor.jobs import (
     DownloadOptions,
     DownloadProgressed,
     FailureReason,
@@ -23,15 +23,15 @@ from queued_media_downloader.jobs import (
     MediaKey,
     SingleMediaFound,
 )
-from queued_media_downloader.workers import (
+from ehangor.workers import (
     NoIdleWorkerError,
     WorkerMessage,
     WorkerPool,
 )
-from queued_media_downloader.workers.process_tree_terminator import (
+from ehangor.workers.process_tree_terminator import (
     ProcessTreeTerminationError,
 )
-from queued_media_downloader.workers.process_worker_pool import ProcessWorkerPool
+from ehangor.workers.process_worker_pool import ProcessWorkerPool
 from tests.doubles.fake_media_source import (
     CRASH,
     RAISE,
@@ -313,7 +313,7 @@ def test_shut_down_terminates_the_tree_of_a_worker_that_does_not_stop(
         ("download", "https://hangs"): SpawnChild(str(pid_file), then_crash=False)
     }
     monkeypatch.setattr(
-        "queued_media_downloader.workers.process_worker_pool.SHUT_DOWN_TIMEOUT_SECONDS",
+        "ehangor.workers.process_worker_pool.SHUT_DOWN_TIMEOUT_SECONDS",
         0.5,
     )
     pool = ProcessWorkerPool(

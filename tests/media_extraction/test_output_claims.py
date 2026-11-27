@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from queued_media_downloader.media_extraction.output_claims import (
+from ehangor.media_extraction.output_claims import (
     OutputClaimedError,
     OutputClaims,
     canonical_stem_path,

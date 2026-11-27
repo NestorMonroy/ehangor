@@ -2,13 +2,13 @@ from pathlib import Path
 
 import pytest
 
-from queued_media_downloader.configuration import (
+from ehangor.configuration import (
     SettingsError,
     load_settings,
     project_root,
 )
 
-ENVIRONMENT_PREFIX = "QUEUED_MEDIA_DOWNLOADER_"
+ENVIRONMENT_PREFIX = "EHANGOR_"
 
 
 def write_config(tmp_path: Path, content: str) -> Path:
@@ -24,9 +24,7 @@ def test_defaults_apply_when_no_source_sets_a_value(tmp_path: Path) -> None:
         config_file=tmp_path / "missing.toml",
     )
 
-    assert settings.download_directory == (
-        Path.home() / "Downloads" / "queued-media-downloader"
-    )
+    assert settings.download_directory == (Path.home() / "Downloads" / "ehangor")
     assert settings.state_directory == project_root() / "state"
     assert settings.worker_count == 1
     assert settings.progress_interval_seconds == 0.5

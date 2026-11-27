@@ -26,7 +26,7 @@ El Evaluador sigue los pasos en orden y anota cada resultado en el [registro](#r
 - Una carpeta de trabajo nueva. Todas las órdenes se ejecutan en PowerShell, en la carpeta del clon, salvo que se indique otra cosa.
 - Ningún `config.toml` en la carpeta del clon (la suite se detiene si lo encuentra).
 
-Para ver el estado de la cola en cualquier momento: `uv run queued-media-downloader list`.
+Para ver el estado de la cola en cualquier momento: `uv run ehangor list`.
 
 ## Entorno aislado y evidencia
 
@@ -39,9 +39,9 @@ La validación **nunca** usa ni borra la cola, la configuración ni la carpeta d
     queues\<bloque>\ una cola aislada por bloque (state\ y downloads\)
 ```
 
-La raíz es, por orden: el parámetro `-EvidenceRoot` de `Start-ValidationRun`, la variable de entorno `QMD_VALIDATION_ROOT` o `C:\qmd-validation`. Repetir la validación tras una corrección crea otra carpeta en `runs\`; las anteriores se conservan.
+La raíz es, por orden: el parámetro `-EvidenceRoot` de `Start-ValidationRun`, la variable de entorno `EHANGOR_VALIDATION_ROOT` o `C:\ehangor-validation`. Repetir la validación tras una corrección crea otra carpeta en `runs\`; las anteriores se conservan.
 
-`New-ValidationQueue "<bloque>"` crea la cola del bloque (si ya existe, se detiene sin borrar nada; para repetir, otro nombre, como `5.1-r2`) y fija `QUEUED_MEDIA_DOWNLOADER_STATE_DIRECTORY` y `QUEUED_MEDIA_DOWNLOADER_DOWNLOAD_DIRECTORY` en la sesión de PowerShell. Las rutas de este guion (`state\`, `.partial\job-1`, `audio\`) se refieren a la cola activa.
+`New-ValidationQueue "<bloque>"` crea la cola del bloque (si ya existe, se detiene sin borrar nada; para repetir, otro nombre, como `5.1-r2`) y fija `EHANGOR_STATE_DIRECTORY` y `EHANGOR_DOWNLOAD_DIRECTORY` en la sesión de PowerShell. Las rutas de este guion (`state\`, `.partial\job-1`, `audio\`) se refieren a la cola activa.
 
 ## Automatización
 
@@ -71,8 +71,8 @@ El script se revisó de forma estática en el entorno de desarrollo (Linux, sin 
 Un clon nuevo:
 
 ```powershell
-git clone https://github.com/NestorMonroy/queued-media-downloader.git
-cd queued-media-downloader
+git clone https://github.com/NestorMonroy/ehangor.git
+cd ehangor
 ```
 
 Un clon existente, aunque esté en *detached HEAD* (por ejemplo, tras evaluar una etiqueta): las órdenes no descartan cambios locales; si los hay, se detienen y hay que resolverlos antes.
@@ -132,11 +132,11 @@ Antes de cada bloque, partir de una cola vacía y aislada: `New-ValidationQueue 
 **5.1 Video con unión de audio y video, como solo audio y duplicado (UC-02, UC-03; A1)**
 
 ```powershell
-uv run queued-media-downloader enqueue "https://www.youtube.com/watch?v=jNQXAC9IVRw"
-uv run queued-media-downloader enqueue --audio-only "https://www.youtube.com/watch?v=jNQXAC9IVRw"
-uv run queued-media-downloader enqueue "https://www.youtube.com/watch?v=jNQXAC9IVRw"
-uv run queued-media-downloader run
-uv run queued-media-downloader list
+uv run ehangor enqueue "https://www.youtube.com/watch?v=jNQXAC9IVRw"
+uv run ehangor enqueue --audio-only "https://www.youtube.com/watch?v=jNQXAC9IVRw"
+uv run ehangor enqueue "https://www.youtube.com/watch?v=jNQXAC9IVRw"
+uv run ehangor run
+uv run ehangor list
 ```
 
 **Se espera:** el primer job termina con un archivo unido, el segundo en `audio\`, el tercero `SKIPPED`. Ninguna carpeta `.partial\job-N` queda con contenido.
@@ -146,11 +146,11 @@ uv run queued-media-downloader list
 Elegir una playlist pública pequeña (5 a 15 videos) y otra que repita uno de sus videos.
 
 ```powershell
-uv run queued-media-downloader enqueue "https://www.youtube.com/playlist?list=<LISTA>"
-uv run queued-media-downloader enqueue "https://www.youtube.com/playlist?list=<OTRA_LISTA>"
-uv run queued-media-downloader run
-uv run queued-media-downloader show 1
-uv run queued-media-downloader list --parent 1
+uv run ehangor enqueue "https://www.youtube.com/playlist?list=<LISTA>"
+uv run ehangor enqueue "https://www.youtube.com/playlist?list=<OTRA_LISTA>"
+uv run ehangor run
+uv run ehangor show 1
+uv run ehangor list --parent 1
 ```
 
 **Se espera:** una carpeta por playlist, con los archivos numerados; el video repetido descargado una sola vez y su otra copia `SKIPPED`; `show 1` resume las entradas por estado.
@@ -158,16 +158,16 @@ uv run queued-media-downloader list --parent 1
 **5.3 Video dentro de una lista (`--playlist`, ADR-0027)**
 
 ```powershell
-uv run queued-media-downloader enqueue "https://www.youtube.com/watch?v=<VIDEO>&list=<LISTA>"
-uv run queued-media-downloader enqueue --playlist "https://www.youtube.com/watch?v=<VIDEO>&list=<LISTA>"
-uv run queued-media-downloader run
+uv run ehangor enqueue "https://www.youtube.com/watch?v=<VIDEO>&list=<LISTA>"
+uv run ehangor enqueue --playlist "https://www.youtube.com/watch?v=<VIDEO>&list=<LISTA>"
+uv run ehangor run
 ```
 
 **Se espera:** el primer job descarga solo el video; el segundo, la lista entera (el video aparece como duplicado).
 
 **5.4 `--keep-waiting` y dos terminales (UC-03 A5; UC-02 A2)**
 
-En una terminal: `uv run queued-media-downloader run --keep-waiting`. En otra: `uv run queued-media-downloader enqueue "<URL>"`.
+En una terminal: `uv run ehangor run --keep-waiting`. En otra: `uv run ehangor enqueue "<URL>"`.
 
 **Se espera:** `run` descarga el job sin reiniciarse y sigue esperando. Terminarlo con `Ctrl+C` (código 130).
 
@@ -180,10 +180,10 @@ En una terminal: `uv run queued-media-downloader run --keep-waiting`. En otra: `
 **5.6 Reintentar y purgar (UC-07, UC-10)**
 
 ```powershell
-uv run queued-media-downloader retry --all-failed
-uv run queued-media-downloader run
-uv run queued-media-downloader purge --completed
-uv run queued-media-downloader list
+uv run ehangor retry --all-failed
+uv run ehangor run
+uv run ehangor purge --completed
+uv run ehangor list
 ```
 
 **Se espera:** los jobs reintentados muestran `queued again (attempt N)`; `purge` borra los terminados y conserva los archivos descargados.
@@ -193,12 +193,12 @@ uv run queued-media-downloader list
 Cada orden debe tener algo que escribir: con nada que cambiar (`retry` de un job `PENDING`, `purge` sin jobs terminados), responde sin escribir y el bloqueo no la afecta. Antes del bloqueo, preparar un job `CANCELLED` (reintentable), uno `COMPLETED` (purgable) y uno `PENDING` (cancelable):
 
 ```powershell
-uv run queued-media-downloader enqueue "https://www.youtube.com/watch?v=jNQXAC9IVRw"
-uv run queued-media-downloader cancel 1
-uv run queued-media-downloader enqueue "https://www.youtube.com/watch?v=HQ_FRYebb3o"
-uv run queued-media-downloader run
-uv run queued-media-downloader enqueue "https://www.youtube.com/watch?v=gqZRlHBPVVE"
-uv run queued-media-downloader list
+uv run ehangor enqueue "https://www.youtube.com/watch?v=jNQXAC9IVRw"
+uv run ehangor cancel 1
+uv run ehangor enqueue "https://www.youtube.com/watch?v=HQ_FRYebb3o"
+uv run ehangor run
+uv run ehangor enqueue "https://www.youtube.com/watch?v=gqZRlHBPVVE"
+uv run ehangor list
 ```
 
 **Se espera:** job 1 `CANCELLED`, job 2 `COMPLETED`, job 3 `PENDING`.
@@ -206,16 +206,16 @@ uv run queued-media-downloader list
 En la segunda ventana (con la cola del bloque, `Use-ValidationQueue "5.7"`), retener un bloqueo de escritura durante 60 s:
 
 ```powershell
-uv run python -c "import os,sqlite3,time; c=sqlite3.connect(os.path.join(os.environ['QUEUED_MEDIA_DOWNLOADER_STATE_DIRECTORY'],'queue.sqlite3')); c.execute('BEGIN IMMEDIATE'); print('locked'); time.sleep(60)"
+uv run python -c "import os,sqlite3,time; c=sqlite3.connect(os.path.join(os.environ['EHANGOR_STATE_DIRECTORY'],'queue.sqlite3')); c.execute('BEGIN IMMEDIATE'); print('locked'); time.sleep(60)"
 ```
 
 Mientras dice `locked`, en la primera ventana:
 
 ```powershell
-uv run queued-media-downloader enqueue "https://www.youtube.com/watch?v=0qXESF0jcBE"; $LASTEXITCODE
-uv run queued-media-downloader cancel 3; $LASTEXITCODE
-uv run queued-media-downloader retry 1; $LASTEXITCODE
-uv run queued-media-downloader purge --completed; $LASTEXITCODE
+uv run ehangor enqueue "https://www.youtube.com/watch?v=0qXESF0jcBE"; $LASTEXITCODE
+uv run ehangor cancel 3; $LASTEXITCODE
+uv run ehangor retry 1; $LASTEXITCODE
+uv run ehangor purge --completed; $LASTEXITCODE
 ```
 
 **Se espera:** cada orden, tras unos 5 s, `the queue is busy … no job was queued` (`enqueue`) o `… nothing was changed` (las demás), y `1`. Al terminar el bloqueo, `list` igual que antes: 1 `CANCELLED`, 2 `COMPLETED`, 3 `PENDING`.
@@ -260,9 +260,9 @@ Con un video largo descargándose en cada caso, y comprobando después procesos 
 Interrumpir una descarga (paso 7, caso a). Con `run` parado, forzar un formato que ya no exista:
 
 ```powershell
-uv run python -c "import os,sqlite3; c=sqlite3.connect(os.path.join(os.environ['QUEUED_MEDIA_DOWNLOADER_STATE_DIRECTORY'],'queue.sqlite3')); c.execute(\"UPDATE jobs SET selected_format_id='999999' WHERE id=1\"); c.commit()"
-uv run queued-media-downloader run
-uv run queued-media-downloader show 1
+uv run python -c "import os,sqlite3; c=sqlite3.connect(os.path.join(os.environ['EHANGOR_STATE_DIRECTORY'],'queue.sqlite3')); c.execute(\"UPDATE jobs SET selected_format_id='999999' WHERE id=1\"); c.commit()"
+uv run ehangor run
+uv run ehangor show 1
 ```
 
 **Se espera:** el job termina `COMPLETED` con un formato nuevo en `show 1`, y `.partial\job-1` ya no existe.
@@ -282,10 +282,10 @@ Para cada archivo descargado en los pasos 5 a 9:
 Con una plantilla sin `%(id)s` que haga coincidir los nombres:
 
 ```powershell
-$env:QUEUED_MEDIA_DOWNLOADER_SINGLE_MEDIA_OUTPUT_TEMPLATE = "video.%(ext)s"
-uv run queued-media-downloader enqueue "<URL_A>" "<URL_B>"
-uv run queued-media-downloader run --worker-count 2
-Remove-Item Env:QUEUED_MEDIA_DOWNLOADER_SINGLE_MEDIA_OUTPUT_TEMPLATE
+$env:EHANGOR_SINGLE_MEDIA_OUTPUT_TEMPLATE = "video.%(ext)s"
+uv run ehangor enqueue "<URL_A>" "<URL_B>"
+uv run ehangor run --worker-count 2
+Remove-Item Env:EHANGOR_SINGLE_MEDIA_OUTPUT_TEMPLATE
 ```
 
 **Se espera:** un job `COMPLETED` y el otro `FAILED` con `FILESYSTEM` y un mensaje que nombra al dueño (`belongs to job N`); ninguno `COMPLETED` con el archivo del otro; el reintento de uno nunca borra los parciales del otro.
@@ -299,7 +299,7 @@ Después, en la misma cola:
 
 ### Paso 12. Estado persistido
 
-Tras los pasos 6 a 9: `uv run queued-media-downloader list`.
+Tras los pasos 6 a 9: `uv run ehangor list`.
 
 **Se espera:** ningún job `RUNNING` o `CANCELLATION_REQUESTED` sin un `run` activo, salvo los que el siguiente `run` recupere (paso 7, casos a, d y e).
 

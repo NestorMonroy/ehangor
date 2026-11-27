@@ -29,7 +29,7 @@
 ## 2. Estructura de paquetes
 
 ```text
-queued-media-downloader/               Proyecto (nombre de la distribución)
+ehangor/               Proyecto (nombre de la distribución)
 ├── pyproject.toml                     module-root = "" y contratos de import-linter
 ├── uv.lock
 ├── README.md
@@ -38,7 +38,7 @@ queued-media-downloader/               Proyecto (nombre de la distribución)
 ├── doc/
 ├── tests/                             Mismos paquetes que el código (tests/jobs/, tests/job_queue/…)
 │   └── doubles/                       Dobles de los contratos
-└── queued_media_downloader/           Paquete de Python (espacio de nombres)
+└── ehangor/           Paquete de Python (espacio de nombres)
     ├── __main__.py                    Llama a command_line; incluye el guard de spawn
     │
     ├── jobs/                          Qué es un job
@@ -140,7 +140,7 @@ queued-media-downloader/               Proyecto (nombre de la distribución)
 
 ## 3. Reglas de dependencia
 
-1. **Cada componente se usa solo a través de su `__init__.py`.** `job_queue/` escribe `from queued_media_downloader.job_storage import JobStore`; nunca importa `job_storage.sqlite_job_store`.
+1. **Cada componente se usa solo a través de su `__init__.py`.** `job_queue/` escribe `from ehangor.job_storage import JobStore`; nunca importa `job_storage.sqlite_job_store`.
 2. **El `__init__.py` exporta contratos y tipos, nunca implementaciones.** `job_storage/__init__.py` exporta `JobStore`, no `SqliteJobStore`.
 3. **Solo `command_line/composition_root.py` importa módulos internos de otros componentes**, para crear las implementaciones. Cumple la función de los registros de yt-dlp (`get_suitable_downloader`) y de FFmpeg (`allcodecs.c`), pero explícito y en un solo lugar.
 4. **Dentro de un componente, los módulos se importan entre sí libremente.**
@@ -207,7 +207,7 @@ Las reglas se declaran en `pyproject.toml` y las comprueba `import-linter` (depe
 
 ```toml
 [tool.importlinter]
-root_package = "queued_media_downloader"
+root_package = "ehangor"
 include_external_packages = true   # necesario para la regla 5 (yt_dlp)
 
 # Regla 6: sin ciclos. Un nivel solo depende de niveles inferiores;
@@ -215,7 +215,7 @@ include_external_packages = true   # necesario para la regla 5 (yt_dlp)
 [[tool.importlinter.contracts]]
 name = "Components only depend on lower components"
 type = "layers"
-containers = ["queued_media_downloader"]
+containers = ["ehangor"]
 layers = [
     "command_line",
     "job_queue | diagnostics",
@@ -229,10 +229,10 @@ layers = [
 [[tool.importlinter.contracts]]
 name = "job_storage is only used through its public API"
 type = "protected"
-protected_modules = ["queued_media_downloader.job_storage.*"]
+protected_modules = ["ehangor.job_storage.*"]
 allowed_importers = [
-    "queued_media_downloader.job_storage",
-    "queued_media_downloader.command_line.composition_root",
+    "ehangor.job_storage",
+    "ehangor.command_line.composition_root",
 ]
 
 # ... un contrato igual para jobs, job_queue, workers, media_extraction,
@@ -242,9 +242,9 @@ allowed_importers = [
 [[tool.importlinter.contracts]]
 name = "Only media_extraction imports yt_dlp"
 type = "forbidden"
-source_modules = ["queued_media_downloader"]
+source_modules = ["ehangor"]
 forbidden_modules = ["yt_dlp"]
-ignore_imports = ["queued_media_downloader.media_extraction.** -> yt_dlp"]
+ignore_imports = ["ehangor.media_extraction.** -> yt_dlp"]
 ```
 
 - **Un contrato `protected` por componente, no uno compartido:** en la prueba, proteger varios componentes en un solo contrato autoriza a cada paquete a usar el interior de los demás.

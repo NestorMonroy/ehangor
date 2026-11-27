@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pytest
 
-from queued_media_downloader.workers.process_tree_terminator import (
+from ehangor.workers.process_tree_terminator import (
     ProcessTreeTerminationError,
     ProcessTreeTerminator,
 )

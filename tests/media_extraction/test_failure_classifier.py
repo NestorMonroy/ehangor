@@ -12,8 +12,8 @@ from yt_dlp.utils import (
     UnsupportedError,
 )
 
-from queued_media_downloader.jobs import FailureReason
-from queued_media_downloader.media_extraction.failure_classifier import (
+from ehangor.jobs import FailureReason
+from ehangor.media_extraction.failure_classifier import (
     classify_failure,
 )
 

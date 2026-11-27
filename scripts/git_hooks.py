@@ -31,7 +31,7 @@ from scripts.check_commit_message import commit_message_problems
 
 HOOK_NAMES = ("commit-msg", "pre-push")
 HOOK_SOURCES = Path(__file__).parent / "hooks"
-HOOK_MARKER = "queued-media-downloader git hook"
+HOOK_MARKER = "ehangor git hook"
 LFS_STUB_MARKER = "This repository is configured for Git LFS"
 ZERO_SHA = "0" * 40
 SCISSORS = "------------------------ >8 ------------------------"

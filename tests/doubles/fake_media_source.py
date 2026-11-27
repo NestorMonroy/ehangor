@@ -11,8 +11,8 @@ from enum import Enum
 from pathlib import Path
 from typing import Literal, NoReturn
 
-from queued_media_downloader.jobs import DownloadProgressed, Job, JobEvent
-from queued_media_downloader.media_extraction import Publish
+from ehangor.jobs import DownloadProgressed, Job, JobEvent
+from ehangor.media_extraction import Publish
 
 
 class ScriptedFailure(Enum):

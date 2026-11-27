@@ -18,7 +18,7 @@ El User consulta todos los datos de un job; si es una playlist, también el resu
 
 ## Flujo básico
 
-1. El User ejecuta `uv run queued-media-downloader show JOB_ID`.
+1. El User ejecuta `uv run ehangor show JOB_ID`.
 2. El sistema lee el job.
 3. El sistema escribe: id, tipo, estado, URL, título, intento (`attempt_count + 1`), formato elegido (o el format selector), solo audio, carpeta de descargas y archivo final. Termina con código `0`.
 

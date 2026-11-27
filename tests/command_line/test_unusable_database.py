@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from queued_media_downloader.command_line.command_parser import main
-from queued_media_downloader.job_storage import sqlite_migrations
+from ehangor.command_line.command_parser import main
+from ehangor.job_storage import sqlite_migrations
 
 
 def test_a_failing_migration_is_reported_and_leaves_the_queue_as_it_was(

@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from queued_media_downloader.command_line.command_parser import main
+from ehangor.command_line.command_parser import main
 
 
 def test_purge_forgets_finished_jobs_and_keeps_their_files(

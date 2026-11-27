@@ -23,7 +23,7 @@
 
 ## Flujo básico
 
-1. El User ejecuta `uv run queued-media-downloader inspect URL`.
+1. El User ejecuta `uv run ehangor inspect URL`.
 2. El sistema valida la URL, como en UC-02.
 3. El sistema extrae la información del contenido con yt-dlp, sin descargar.
 4. El sistema muestra:

@@ -10,11 +10,11 @@ from pathlib import Path
 
 import pytest
 
-from queued_media_downloader.command_line import composition_root
-from queued_media_downloader.command_line.command_parser import main
-from queued_media_downloader.jobs import Job, JobStatus
-from queued_media_downloader.workers import ProcessTreeTerminationError
-from queued_media_downloader.workers.process_worker_pool import ProcessWorkerPool
+from ehangor.command_line import composition_root
+from ehangor.command_line.command_parser import main
+from ehangor.jobs import Job, JobStatus
+from ehangor.workers import ProcessTreeTerminationError
+from ehangor.workers.process_worker_pool import ProcessWorkerPool
 from tests.doubles.fake_process_tree_terminator import FakeProcessTreeTerminator
 
 

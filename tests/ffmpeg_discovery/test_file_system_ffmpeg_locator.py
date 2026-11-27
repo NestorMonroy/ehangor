@@ -6,12 +6,12 @@ from pathlib import Path
 
 import pytest
 
-from queued_media_downloader.ffmpeg_discovery import (
+from ehangor.ffmpeg_discovery import (
     FfmpegInstallation,
     FfmpegSource,
     FfmpegUnavailableError,
 )
-from queued_media_downloader.ffmpeg_discovery.file_system_ffmpeg_locator import (
+from ehangor.ffmpeg_discovery.file_system_ffmpeg_locator import (
     FileSystemFfmpegLocator,
     read_program_version,
 )

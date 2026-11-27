@@ -20,7 +20,7 @@ En la sesión de validación del 2026-11-25, el Evaluador pasó un 51 % del tiem
 |---|---|---|
 | **Evaluador** | Principal | Persona que valida en Windows un commit publicado de `main` |
 | **Analista** | Secundario | Rol que interpreta resultados, clasifica defectos y corrige; recibe la evidencia |
-| **queued-media-downloader** | Secundario (sistema validado) | El programa que se valida |
+| **ehangor** | Secundario (sistema validado) | El programa que se valida |
 | **Sitio de medios local** | Secundario | Servidor HTTP local con medios de prueba (VUC-05) |
 | **Media site** | Secundario | Sitio real (YouTube), solo en los bloques que lo prueban (VBR-01) |
 
@@ -58,7 +58,7 @@ config:
 flowchart LR
     Evaluator(["Evaluador"])
     Analyst(["Analista"])
-    Program(["queued-media-downloader"])
+    Program(["ehangor"])
     LocalMediaSite(["Sitio de medios local"])
     MediaSite(["Media site"])
 
@@ -126,7 +126,7 @@ flowchart LR
 ### VUC-04 Ejecutar un bloque con comprobación automática
 
 - **Objetivo:** el Evaluador ejecuta un bloque de la campaña con una sola orden y obtiene su resultado (pasa, falla o bloqueado) sin interpretar la salida ni esperar instrucciones.
-- **Actor principal:** Evaluador. **Secundarios:** queued-media-downloader, Sitio de medios local, Media site.
+- **Actor principal:** Evaluador. **Secundarios:** ehangor, Sitio de medios local, Media site.
 - **Disparador:** el Evaluador llega a un bloque del guion.
 - **Precondiciones:** ejecución abierta (VUC-01); para los bloques locales, el sitio de medios local en marcha (VUC-05).
 - **Flujo básico:**
@@ -155,7 +155,7 @@ flowchart LR
 ### VUC-05 Servir medios de prueba locales
 
 - **Objetivo:** los bloques que prueban procesos, cierres, reanudación y archivos tienen medios que no dependen de YouTube ni de internet.
-- **Actor principal:** Evaluador. **Secundario:** queued-media-downloader.
+- **Actor principal:** Evaluador. **Secundario:** ehangor.
 - **Disparador:** el Evaluador va a ejecutar bloques locales.
 - **Flujo básico:**
   1. El Evaluador ejecuta `Start-ValidationMediaSite` (o VUC-04 lo arranca solo).

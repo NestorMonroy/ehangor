@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from queued_media_downloader.job_queue.job_event_applier import JobEventApplier
-from queued_media_downloader.jobs import (
+from ehangor.job_queue.job_event_applier import JobEventApplier
+from ehangor.jobs import (
     DownloadOptions,
     FailureReason,
     Job,
@@ -22,7 +22,7 @@ from queued_media_downloader.jobs import (
     PlaylistEntry,
     SingleMediaFound,
 )
-from queued_media_downloader.workers import WorkerMessage
+from ehangor.workers import WorkerMessage
 from tests.doubles.in_memory_job_store import InMemoryJobStore
 
 DOWNLOAD_OPTIONS = DownloadOptions(

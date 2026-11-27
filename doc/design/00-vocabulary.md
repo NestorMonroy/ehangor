@@ -173,7 +173,7 @@ Términos de UC-33 a UC-40 (aceptados en la 2.7.0) y de los candidatos UC-41 a U
 | **contract** | Interfaz (`Protocol`) que un componente expone a los demás; el archivo se llama como el contrato (`job_store.py`) | port, interface (en nombres), common |
 | **implementation** | Clase que cumple un contrato (`SqliteJobStore`); es interna de su componente y solo la importa `command_line/composition_root.py` | adapter, impl |
 | **public API** | Lo que exporta el `__init__.py` de un componente: contratos y tipos. Es lo único que otros componentes pueden importar | facade, exports |
-| **product** (producto) | `queued-media-downloader`: sus reglas, contratos y capacidades, independientes de la interfaz ([ADR-0032](../notes/adr-0032-reusable-engine-and-platform-capabilities.md)) | app (para el producto) |
+| **product** (producto) | `ehangor`: sus reglas, contratos y capacidades, independientes de la interfaz ([ADR-0032](../notes/adr-0032-reusable-engine-and-platform-capabilities.md)) | app (para el producto) |
 | **application** (aplicación) | Un programa distribuible para una plataforma que ofrece el producto: la CLI de Windows y, en el futuro, la GUI de Windows y las aplicaciones de Android e iOS | product |
 | **interface** (interfaz) | La forma de interacción de una aplicación con el User (línea de comandos, ventana, pantalla táctil) | UI layer, frontend (a secas) |
 | **consumer** (consumidor) | Toda interfaz o programa cliente que usa los contratos públicos | client (a secas) |
@@ -232,7 +232,7 @@ Siguiendo la guía de verbos por concepto (`create`, `get`, `update`):
 - **Sin categorías técnicas como nombres de paquete** (#9): `domain`, `application`, `infrastructure`, `use_cases`, `utils`, `common`, `helpers` no se usan; cada paquete se llama como el componente que representa.
 - **Sin argumentos booleanos que cambien el comportamiento**: si un flag elige entre dos acciones, son dos funciones (`request_cancellation` y `terminate_worker_running`).
 - **Booleanos en positivo**: `has_active_download`, no `is_not_downloaded`.
-- **Pronunciables** (#4): `QUEUED_MEDIA_DOWNLOADER_` como prefijo de variables de entorno, no `YTDLPGC_`.
+- **Pronunciables** (#4): `EHANGOR_` como prefijo de variables de entorno, no `YTDLPGC_`.
 - **Longitud según el alcance** (#5): nombres cortos solo en ámbitos muy pequeños (un índice de bucle); nombres completos en todo lo público.
 
 ## 7. Términos de terceros

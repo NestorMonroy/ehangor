@@ -11,7 +11,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from queued_media_downloader.job_storage.sqlite_connection import open_database
+from ehangor.job_storage.sqlite_connection import open_database
 
 # Título real de la validación: emojis y una barra de ancho completo (U+FF5C).
 TITLE_WITH_EMOJI = "Setup 100% works \U0001f60e\U0001f60e \uff5c guide"
@@ -20,7 +20,7 @@ TITLE_WITH_EMOJI = "Setup 100% works \U0001f60e\U0001f60e \uff5c guide"
 def run_program(*arguments: str) -> subprocess.CompletedProcess[bytes]:
     environment = {**os.environ, "PYTHONIOENCODING": "cp1252", "PYTHONUTF8": "0"}
     return subprocess.run(
-        [sys.executable, "-m", "queued_media_downloader", *arguments],
+        [sys.executable, "-m", "ehangor", *arguments],
         capture_output=True,
         env=environment,
         check=False,

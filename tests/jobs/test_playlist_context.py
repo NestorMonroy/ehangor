@@ -1,6 +1,6 @@
 import pytest
 
-from queued_media_downloader.jobs import PlaylistContext
+from ehangor.jobs import PlaylistContext
 
 
 def test_playlist_context_keeps_its_values() -> None:

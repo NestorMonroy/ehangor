@@ -31,7 +31,7 @@ Todo pasa por una limpieza de datos sensibles. La evidencia de validación (VUC-
 
 ## Flujo básico
 
-1. El User ejecuta `uv run queued-media-downloader report`.
+1. El User ejecuta `uv run ehangor report`.
 2. El sistema ejecuta las comprobaciones de `diagnose` (UC-01).
 3. El sistema recoge:
    - las versiones del programa, de yt-dlp, de yt-dlp-ejs, de deno, de ffmpeg y de Windows;

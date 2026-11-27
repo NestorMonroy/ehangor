@@ -1,7 +1,7 @@
 import os
 from pathlib import Path
 
-from queued_media_downloader.command_line.command_settings import (
+from ehangor.command_line.command_settings import (
     load_command_settings,
 )
 from tests.real_environment_guard import RealDataSnapshot, real_locations

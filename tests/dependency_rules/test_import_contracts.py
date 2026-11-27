@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-PACKAGE_NAME = "queued_media_downloader"
+PACKAGE_NAME = "ehangor"
 LINT_IMPORTS = Path(sys.executable).with_name("lint-imports")
 
 
@@ -60,19 +60,19 @@ def test_package_without_violations_keeps_every_contract(tmp_path: Path) -> None
     [
         pytest.param(
             "jobs/upward_import.py",
-            "import queued_media_downloader.job_queue\n",
+            "import ehangor.job_queue\n",
             "Components only depend on lower components",
             id="lower component imports a higher one",
         ),
         pytest.param(
             "job_queue/internal_import.py",
-            "import queued_media_downloader.job_storage.internal_module\n",
+            "import ehangor.job_storage.internal_module\n",
             "job_storage is only used through its public API",
             id="component imports an internal module of another",
         ),
         pytest.param(
             "command_line/internal_import.py",
-            "import queued_media_downloader.job_storage.internal_module\n",
+            "import ehangor.job_storage.internal_module\n",
             "job_storage is only used through its public API",
             id="command_line outside composition_root imports an internal module",
         ),

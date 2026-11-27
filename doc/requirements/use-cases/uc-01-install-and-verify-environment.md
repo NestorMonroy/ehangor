@@ -25,7 +25,7 @@ El User obtiene el proyecto, prepara el entorno con uv y comprueba que ffmpeg, f
 1. El User clona el repositorio (`git clone`); Git LFS descarga los binarios de `vendor/ffmpeg/`.
 2. El User ejecuta `uv sync`.
 3. uv descarga un Python ≥3.11 si no hay uno compatible, crea `.venv` e instala las versiones exactas de `uv.lock` (yt-dlp, deno y el resto de dependencias).
-4. El User ejecuta `uv run queued-media-downloader diagnose`.
+4. El User ejecuta `uv run ehangor diagnose`.
 5. El sistema carga y valida la configuración.
 6. El sistema localiza ffmpeg siguiendo el orden de ADR-0006 (ruta configurada, `vendor/ffmpeg/`, `PATH`).
 7. El sistema verifica que `ffmpeg.exe` y `ffprobe.exe` existen y responden a `-version`, y calcula su SHA-256 si no lo tiene en caché o si el archivo cambió.

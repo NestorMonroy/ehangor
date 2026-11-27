@@ -20,7 +20,7 @@ El User añade una o varias URLs a la cola, con sus download options. El sistema
 
 ## Flujo básico
 
-1. El User ejecuta `uv run queued-media-downloader enqueue URL... [--format SELECTOR] [--audio-only] [--playlist] [--download-directory DIR]`.
+1. El User ejecuta `uv run ehangor enqueue URL... [--format SELECTOR] [--audio-only] [--playlist] [--download-directory DIR]`.
 2. El sistema construye las download options combinando los argumentos con la configuración (argumentos > variables de entorno > `config.toml` > valores por defecto).
 3. El sistema valida cada URL (forma de URL) y las download options.
 4. Para cada URL, el sistema crea un job `EXPANSION` en estado `PENDING` con sus download options fijadas.

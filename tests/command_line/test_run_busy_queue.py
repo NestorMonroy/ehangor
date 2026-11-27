@@ -14,8 +14,8 @@ from pathlib import Path
 
 import pytest
 
-from queued_media_downloader.command_line import main
-from queued_media_downloader.jobs import Job, JobStatus
+from ehangor.command_line import main
+from ehangor.jobs import Job, JobStatus
 
 # Más que busy_timeout (5 s): sin esperar, la primera escritura de run falla.
 LOCK_SECONDS = 6.5

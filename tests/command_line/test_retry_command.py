@@ -3,8 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from queued_media_downloader.command_line.command_parser import main
-from queued_media_downloader.jobs import Job, JobStatus
+from ehangor.command_line.command_parser import main
+from ehangor.jobs import Job, JobStatus
 
 
 def test_failed_job_is_retried_by_the_next_run(

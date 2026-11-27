@@ -463,7 +463,7 @@ principal        ├──────────── cancellation_queue (por
 ```
 
 - **Colas de salida por worker (T20):** el bloqueo de escritura de una cola de `multiprocessing` se comparte entre los procesos que escriben en ella. Un worker que muere mientras escribe (caída o terminación forzada, UC-05) dejaría bloqueados a los demás. En el proceso principal, un hilo por cola pasa los mensajes a una cola interna que lee `collect_events`, y los registros al `logging` del proceso. Esos hilos nunca escriben en las colas: detenerlos no se bloquea aunque el worker muriera a mitad de una escritura.
-- **Un solo escritor del log:** los workers arrancados con *spawn* no heredan la configuración de `logging`. Envían sus registros por `log_queue`, y `run` los escribe en `state/logs/queued-media-downloader.log` (con rotación: 5 MiB y tres archivos anteriores). La consola queda para la presentación.
+- **Un solo escritor del log:** los workers arrancados con *spawn* no heredan la configuración de `logging`. Envían sus registros por `log_queue`, y `run` los escribe en `state/logs/ehangor.log` (con rotación: 5 MiB y tres archivos anteriores). La consola queda para la presentación.
 
 - **`cancellation_queue` separada:** el hilo principal del worker está ocupado en yt-dlp y no puede leer; el hilo de cancelación sí.
 - **`sequence_number`** cuenta los mensajes de cada worker, para detectar en los logs mensajes perdidos o desordenados.
@@ -512,11 +512,11 @@ Los comandos usan los mismos verbos que los casos de uso, para que haya una sola
 
 ### 4.2 Configuración
 
-**Precedencia:** argumentos de la línea de comandos > variables de entorno (`QUEUED_MEDIA_DOWNLOADER_*`) > `config.toml` > valores por defecto. El archivo se lee con `tomllib`.
+**Precedencia:** argumentos de la línea de comandos > variables de entorno (`EHANGOR_*`) > `config.toml` > valores por defecto. El archivo se lee con `tomllib`.
 
 | Clave | Por defecto | Uso |
 |---|---|---|
-| `download_directory` | `%USERPROFILE%\Downloads\queued-media-downloader` | Destino de las descargas |
+| `download_directory` | `%USERPROFILE%\Downloads\ehangor` | Destino de las descargas |
 | `state_directory` | `<proyecto>\state` | Base de datos, log, caché de yt-dlp, estado de verificación de ffmpeg y reclamaciones de nombres finales (`output-claims/`) |
 | `worker_count` | `1` | Tamaño del pool |
 | `max_jobs_per_worker` | `20` | Reciclado de workers |

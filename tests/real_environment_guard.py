@@ -5,7 +5,7 @@ caché de yt-dlp, carpetas de parciales), las descargas reales ni config.toml.
 Dos defensas:
 
 1. isolate_environment: cada prueba recibe carpetas de estado y descargas
-   propias (variables QUEUED_MEDIA_DOWNLOADER_*) y un config.toml propio.
+   propias (variables EHANGOR_*) y un config.toml propio.
 2. RealDataSnapshot: antes y después de la sesión se toma una huella de cada
    archivo de las ubicaciones reales (ruta relativa, tamaño, fecha de
    modificación en ns y SHA-256). Cualquier archivo creado, borrado o
@@ -20,10 +20,10 @@ from pathlib import Path
 
 import pytest
 
-from queued_media_downloader.command_line import command_settings
-from queued_media_downloader.configuration import project_root
+from ehangor.command_line import command_settings
+from ehangor.configuration import project_root
 
-ENVIRONMENT_PREFIX = "QUEUED_MEDIA_DOWNLOADER_"
+ENVIRONMENT_PREFIX = "EHANGOR_"
 # Se copia al importar, antes de que isolate_environment lo reemplace.
 REAL_CONFIG_FILE_NAME = command_settings.CONFIG_FILE_NAME
 
@@ -32,7 +32,10 @@ def real_locations() -> dict[str, Path]:
     """Ubicaciones por defecto del programa, las que usa el Responsable."""
     return {
         "state": project_root() / "state",
-        "downloads": Path.home() / "Downloads" / "queued-media-downloader",
+        "downloads": Path.home() / "Downloads" / "ehangor",
+        # Descargas por defecto del producto predecesor (ADR-0037): tampoco
+        # se tocan aunque ehangor ya no las use.
+        "predecessor_downloads": Path.home() / "Downloads" / "queued-media-downloader",
         "config": project_root() / REAL_CONFIG_FILE_NAME,
     }
 

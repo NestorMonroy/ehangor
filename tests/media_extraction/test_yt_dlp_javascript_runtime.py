@@ -1,6 +1,6 @@
 import re
 
-from queued_media_downloader.media_extraction.yt_dlp_javascript_runtime import (
+from ehangor.media_extraction.yt_dlp_javascript_runtime import (
     find_deno,
 )
 

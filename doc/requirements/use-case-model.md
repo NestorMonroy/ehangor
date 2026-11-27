@@ -64,7 +64,7 @@ flowchart LR
     MediaSite(["Media site"])
     Maintainer(["Mantenedor"])
 
-    subgraph System["queued-media-downloader"]
+    subgraph System["ehangor"]
         InstallAndVerify["UC-01 Install and verify environment"]
         InspectMedia["UC-15 Inspect media before enqueueing"]
         EnqueueMedia["UC-02 Enqueue media"]

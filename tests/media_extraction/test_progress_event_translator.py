@@ -1,12 +1,12 @@
 from typing import Any
 
-from queued_media_downloader.jobs import (
+from ehangor.jobs import (
     DownloadProgressed,
     JobEvent,
     PostprocessingProgressed,
     PostprocessingStage,
 )
-from queued_media_downloader.media_extraction.progress_event_translator import (
+from ehangor.media_extraction.progress_event_translator import (
     DownloadProgressTranslator,
     PostprocessingProgressTranslator,
 )

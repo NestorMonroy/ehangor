@@ -1,6 +1,6 @@
 import pytest
 
-from queued_media_downloader.command_line.command_parser import main
+from ehangor.command_line.command_parser import main
 
 
 @pytest.fixture

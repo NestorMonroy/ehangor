@@ -20,7 +20,7 @@ Tras un cierre inesperado (corte de luz, cierre de la terminal, fallo), el User 
 
 ## Flujo básico
 
-1. El User ejecuta `uv run queued-media-downloader run`.
+1. El User ejecuta `uv run ehangor run`.
 2. El sistema pasa los jobs `RUNNING` a `PENDING` y los `CANCELLATION_REQUESTED` a `CANCELLED`.
 3. El sistema procesa las job requests pendientes (por ejemplo, cancelaciones registradas mientras `run` no estaba activo).
 4. El sistema envía un job de descarga interrumpido a un worker.

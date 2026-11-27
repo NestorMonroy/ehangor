@@ -7,7 +7,7 @@ yt-dlp se usa como librería fijada a una versión. Se actualiza a propósito, c
 
 ## 1. Cualificar la versión candidata
 
-1. **Versiones actuales:** `uv run queued-media-downloader diagnose` (línea `yt-dlp`: yt-dlp y yt-dlp-ejs; línea `deno`) y `uv pip freeze`.
+1. **Versiones actuales:** `uv run ehangor diagnose` (línea `yt-dlp`: yt-dlp y yt-dlp-ejs; línea `deno`) y `uv pip freeze`.
 2. **Versiones disponibles:** `https://pypi.org/pypi/yt-dlp/json`, `…/yt-dlp-ejs/json` y `…/deno/json`. Solo versiones estables de yt-dlp; nunca las `.devN` (nightly).
 3. **Evidencia:** descargar la distribución de código de la candidata (`pip download --no-deps --no-binary :all: yt-dlp==<versión>`) y leer en su `Changelog.md` los cambios desde la versión fijada. Buscar en el código el arreglo concreto del defecto; si no se encuentra, la candidata no está justificada.
 4. **Compatibilidad:** comprobar en su `pyproject.toml` la versión que exige de yt-dlp-ejs (yt-dlp rechaza cualquier otra) y la mínima de deno.

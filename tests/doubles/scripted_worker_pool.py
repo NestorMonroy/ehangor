@@ -4,7 +4,7 @@ from collections import deque
 from collections.abc import Mapping, Sequence
 from enum import Enum
 
-from queued_media_downloader.jobs import (
+from ehangor.jobs import (
     Job,
     JobCancelled,
     JobEvent,
@@ -12,7 +12,7 @@ from queued_media_downloader.jobs import (
     JobKind,
     JobStarted,
 )
-from queued_media_downloader.workers import NoIdleWorkerError, WorkerMessage
+from ehangor.workers import NoIdleWorkerError, WorkerMessage
 
 # (tipo de job, URL) o, para distinguir video de solo audio, que en realidad
 # guardan archivos distintos, (tipo de job, URL, audio_only).

@@ -1,10 +1,10 @@
 from pathlib import Path
 
-from queued_media_downloader.job_queue import (
+from ehangor.job_queue import (
     RecoverInterruptedJobs,
     RecoveryResult,
 )
-from queued_media_downloader.jobs import DownloadOptions, Job, JobId, JobStatus
+from ehangor.jobs import DownloadOptions, Job, JobId, JobStatus
 from tests.doubles.in_memory_job_store import InMemoryJobStore
 
 DOWNLOAD_OPTIONS = DownloadOptions(

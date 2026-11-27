@@ -14,7 +14,7 @@ from yt_dlp.networking.exceptions import HTTPError
 from yt_dlp.utils import DownloadError, ExtractorError
 from yt_dlp.version import __version__ as installed_yt_dlp_version
 
-from queued_media_downloader.media_extraction.failure_classifier import (
+from ehangor.media_extraction.failure_classifier import (
     FORMAT_UNAVAILABLE_MESSAGE,
     is_format_unavailable,
 )

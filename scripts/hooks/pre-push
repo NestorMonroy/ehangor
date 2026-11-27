@@ -1,5 +1,5 @@
 #!/bin/sh
-# queued-media-downloader git hook: pre-push.
+# ehangor git hook: pre-push.
 # Instalado con `uv run python -m scripts.git_hooks install`; sustituye al
 # stub de Git LFS y lo encadena. Cada paso termina el hook con su propio
 # código si falla. En cada tubería, el comando que decide es el último, cuyo

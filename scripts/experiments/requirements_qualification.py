@@ -44,12 +44,12 @@ from yt_dlp import YoutubeDL
 from yt_dlp.postprocessor.ffmpeg import FFmpegPostProcessorError
 from yt_dlp.utils import DownloadError, UnavailableVideoError
 
-from queued_media_downloader.jobs import DownloadOptions
-from queued_media_downloader.media_extraction import MediaSourceSettings
-from queued_media_downloader.media_extraction.failure_classifier import (
+from ehangor.jobs import DownloadOptions
+from ehangor.media_extraction import MediaSourceSettings
+from ehangor.media_extraction.failure_classifier import (
     classify_failure,
 )
-from queued_media_downloader.media_extraction.yt_dlp_parameters import (
+from ehangor.media_extraction.yt_dlp_parameters import (
     build_yt_dlp_parameters,
 )
 
@@ -142,14 +142,14 @@ def retries_experiment() -> dict[str, Any]:
         ("product_parameters", {}),
         ("with_retries_10", {"retries": 10, "fragment_retries": 10}),
     ):
-        with tempfile.TemporaryDirectory(prefix="qmd-retries-") as directory:
+        with tempfile.TemporaryDirectory(prefix="ehangor-retries-") as directory:
             results[name] = download_with(Path(directory), extra)
     return results
 
 
 def sqlite_backup_experiment() -> dict[str, Any]:
     """UC-23: copia con la API de SQLite mientras otro hilo escribe en WAL."""
-    with tempfile.TemporaryDirectory(prefix="qmd-backup-") as directory:
+    with tempfile.TemporaryDirectory(prefix="ehangor-backup-") as directory:
         source_path = Path(directory) / "queue.sqlite3"
         setup = sqlite3.connect(source_path)
         setup.execute("PRAGMA journal_mode=WAL")

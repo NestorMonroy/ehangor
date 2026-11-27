@@ -7,12 +7,12 @@ import pytest
 from yt_dlp import YoutubeDL
 from yt_dlp.utils import DownloadError
 
-from queued_media_downloader.jobs import DownloadOptions, PlaylistContext
-from queued_media_downloader.media_extraction import MediaSourceSettings
-from queued_media_downloader.media_extraction.failure_classifier import (
+from ehangor.jobs import DownloadOptions, PlaylistContext
+from ehangor.media_extraction import MediaSourceSettings
+from ehangor.media_extraction.failure_classifier import (
     classify_failure,
 )
-from queued_media_downloader.media_extraction.yt_dlp_parameters import (
+from ehangor.media_extraction.yt_dlp_parameters import (
     YtDlpLogger,
     build_yt_dlp_parameters,
 )
@@ -76,7 +76,7 @@ def test_yt_dlp_output_goes_to_python_logging(
     caplog: pytest.LogCaptureFixture,
 ) -> None:
     parameters = build_yt_dlp_parameters(DOWNLOAD_OPTIONS, MEDIA_SOURCE_SETTINGS)
-    caplog.set_level(logging.DEBUG, logger="queued_media_downloader.yt_dlp")
+    caplog.set_level(logging.DEBUG, logger="ehangor.yt_dlp")
 
     with YoutubeDL(parameters) as youtube_dl:
         youtube_dl.to_screen("[info] screen message")

@@ -2,7 +2,7 @@ import sqlite3
 
 import pytest
 
-from queued_media_downloader.job_storage import BusyQueueWaiting, JobStoreLockedError
+from ehangor.job_storage import BusyQueueWaiting, JobStoreLockedError
 
 
 class FailingTimes:

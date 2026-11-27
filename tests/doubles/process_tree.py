@@ -21,7 +21,7 @@ from multiprocessing.synchronize import Event
 from pathlib import Path
 from typing import Any
 
-from queued_media_downloader.workers.process_tree_terminator import (
+from ehangor.workers.process_tree_terminator import (
     ProcessTreeTerminator,
     become_process_tree_root,
 )
@@ -35,12 +35,12 @@ PARTIAL_CHUNK = b"x" * 4096
 def platform_process_tree_terminator() -> ProcessTreeTerminator:
     """El terminador de la plataforma, como lo elige composition_root."""
     if sys.platform == "win32":
-        from queued_media_downloader.workers.windows_process_tree_terminator import (
+        from ehangor.workers.windows_process_tree_terminator import (
             WindowsProcessTreeTerminator,
         )
 
         return WindowsProcessTreeTerminator()
-    from queued_media_downloader.workers.posix_process_tree_terminator import (
+    from ehangor.workers.posix_process_tree_terminator import (
         PosixProcessTreeTerminator,
     )
 

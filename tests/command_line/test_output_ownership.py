@@ -12,8 +12,8 @@ from pathlib import Path
 
 import pytest
 
-from queued_media_downloader.command_line import main
-from queued_media_downloader.jobs import FailureReason, Job, JobStatus
+from ehangor.command_line import main
+from ehangor.jobs import FailureReason, Job, JobStatus
 from tests.command_line.conftest import (
     ENVIRONMENT_PREFIX,
     MP4_CODEC_ARGUMENTS,

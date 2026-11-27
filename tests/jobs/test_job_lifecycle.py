@@ -2,8 +2,8 @@ from itertools import product
 
 import pytest
 
-from queued_media_downloader.jobs import InvalidJobTransitionError, JobStatus
-from queued_media_downloader.jobs.job_lifecycle import (
+from ehangor.jobs import InvalidJobTransitionError, JobStatus
+from ehangor.jobs.job_lifecycle import (
     ensure_transition_allowed,
     is_transition_allowed,
 )

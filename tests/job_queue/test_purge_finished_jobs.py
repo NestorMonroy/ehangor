@@ -3,16 +3,16 @@ from pathlib import Path
 
 import pytest
 
-from queued_media_downloader.job_queue import PurgeFinishedJobs
-from queued_media_downloader.jobs import (
+from ehangor.job_queue import PurgeFinishedJobs
+from ehangor.jobs import (
     DownloadOptions,
     Job,
     JobId,
     JobKind,
     JobStatus,
 )
-from queued_media_downloader.media_extraction import OutputClaims
-from queued_media_downloader.media_extraction.partial_files import (
+from ehangor.media_extraction import OutputClaims
+from ehangor.media_extraction.partial_files import (
     PARTIAL_OWNER_FILE_NAME,
     prepare_partial_directory,
 )

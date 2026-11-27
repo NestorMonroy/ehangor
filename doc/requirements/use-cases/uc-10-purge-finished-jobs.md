@@ -20,7 +20,7 @@ El User borra de la cola los jobs `COMPLETED` y/o `CANCELLED`. Los archivos desc
 
 ## Flujo básico
 
-1. El User ejecuta `uv run queued-media-downloader purge [--completed] [--cancelled]`.
+1. El User ejecuta `uv run ehangor purge [--completed] [--cancelled]`.
 2. El sistema elige los estados: los indicados o, **sin opciones, `COMPLETED` y `CANCELLED`** (decisión del Responsable).
 3. Por cada job en esos estados, el sistema reúne sus descendientes (si es una playlist).
 4. El sistema borra los jobs en una sola transacción (con sus job requests, por `ON DELETE CASCADE`).

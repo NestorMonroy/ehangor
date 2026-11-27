@@ -1,4 +1,4 @@
-"""Inventario estructural y grafo de componentes de queued_media_downloader.
+"""Inventario estructural y grafo de componentes de ehangor.
 
 Experimento de Analysis and Design (instrucción 2.3.0, §14 a §18). No es código
 de producción ni lo ejecuta pytest. Solo lee el código fuente: no importa el
@@ -21,7 +21,7 @@ from typing import Any
 
 import grimp
 
-PACKAGE = "queued_media_downloader"
+PACKAGE = "ehangor"
 # Módulos de la biblioteca estándar que ligan a un mecanismo que varía entre
 # interfaces o plataformas (§18). Usarlos no es un defecto: el inventario dice
 # dónde están para comprobar que no están en una responsabilidad estable.

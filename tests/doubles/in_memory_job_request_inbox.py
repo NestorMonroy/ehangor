@@ -3,8 +3,8 @@
 from collections.abc import Sequence
 from dataclasses import replace
 
-from queued_media_downloader.job_storage import JobStore
-from queued_media_downloader.jobs import JobRequest, JobRequestId
+from ehangor.job_storage import JobStore
+from ehangor.jobs import JobRequest, JobRequestId
 
 
 class InMemoryJobRequestInbox:

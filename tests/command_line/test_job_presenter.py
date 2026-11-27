@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from queued_media_downloader.command_line.job_presenter import JobPresenter
-from queued_media_downloader.jobs import (
+from ehangor.command_line.job_presenter import JobPresenter
+from ehangor.jobs import (
     DownloadOptions,
     DownloadProgressed,
     FailureReason,
@@ -26,7 +26,7 @@ from queued_media_downloader.jobs import (
     PostprocessingStage,
     SingleMediaFound,
 )
-from queued_media_downloader.workers import WorkerMessage
+from ehangor.workers import WorkerMessage
 
 
 def presented_line(job_event: JobEvent, job: Job | None = None) -> str:

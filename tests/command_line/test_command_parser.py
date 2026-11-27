@@ -3,9 +3,9 @@ import sys
 
 import pytest
 
-from queued_media_downloader.command_line import main
+from ehangor.command_line import main
 
-EXPECTED_VERSION_LINE = "queued-media-downloader 0.1.0"
+EXPECTED_VERSION_LINE = "ehangor 0.1.0"
 
 
 def test_version_option_prints_distribution_name_and_version(
@@ -19,7 +19,7 @@ def test_version_option_prints_distribution_name_and_version(
 
 def test_package_runs_as_module_through_its_entry_point() -> None:
     completed_process = subprocess.run(
-        [sys.executable, "-m", "queued_media_downloader", "--version"],
+        [sys.executable, "-m", "ehangor", "--version"],
         capture_output=True,
         text=True,
         check=False,

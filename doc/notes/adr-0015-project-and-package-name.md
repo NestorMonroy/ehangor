@@ -1,6 +1,6 @@
 # ADR-0015: Nombre del proyecto y del paquete
 
-- **Estado:** Aceptada
+- **Estado:** Reemplazada por [ADR-0037](adr-0037-product-identity-ehangor.md) (identidad `ehangor`)
 - **Fecha:** 2026-11-22
 - **Nota:** la carpeta del proyecto se llama `queued-media-downloader/` (con guiones) desde [ADR-0016](adr-0016-component-packages-and-flat-layout.md).
 - **Ajusta:** el nombre de trabajo usado en ADR-0001 a ADR-0014

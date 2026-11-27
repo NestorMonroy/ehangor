@@ -4,8 +4,8 @@ from typing import Any
 import pytest
 from yt_dlp import YoutubeDL
 
-from queued_media_downloader.jobs import JobKind, MediaKey, PlaylistEntry
-from queued_media_downloader.media_extraction.yt_dlp_playlist_entries import (
+from ehangor.jobs import JobKind, MediaKey, PlaylistEntry
+from ehangor.media_extraction.yt_dlp_playlist_entries import (
     playlist_entry_from,
 )
 

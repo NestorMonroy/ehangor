@@ -3,9 +3,9 @@ from pathlib import Path
 
 import pytest
 
-from queued_media_downloader.job_queue import RetryJob
-from queued_media_downloader.job_storage import JobNotFoundError
-from queued_media_downloader.jobs import (
+from ehangor.job_queue import RetryJob
+from ehangor.job_storage import JobNotFoundError
+from ehangor.jobs import (
     DownloadOptions,
     Job,
     JobId,

@@ -2,7 +2,7 @@ import signal
 
 import pytest
 
-from queued_media_downloader.command_line.console_interruption import (
+from ehangor.command_line.console_interruption import (
     InterruptionRequest,
     handling_interruptions,
 )

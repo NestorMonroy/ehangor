@@ -2,8 +2,8 @@ from pathlib import Path
 
 import pytest
 
-from queued_media_downloader.command_line import main
-from queued_media_downloader.job_storage.sqlite_migrations import LATEST_SCHEMA_VERSION
+from ehangor.command_line import main
+from ehangor.job_storage.sqlite_migrations import LATEST_SCHEMA_VERSION
 from tests.command_line.conftest import ENVIRONMENT_PREFIX
 
 

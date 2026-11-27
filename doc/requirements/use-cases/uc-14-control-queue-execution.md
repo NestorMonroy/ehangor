@@ -23,10 +23,10 @@
 
 ## Flujo básico
 
-1. El User ejecuta `uv run queued-media-downloader pause`.
+1. El User ejecuta `uv run ehangor pause`.
 2. El sistema registra la pausa, informa (`Queue paused; running jobs will finish`) y termina con código `0`.
 3. El proceso de `run` deja de enviar jobs y deja terminar los que están en curso ([BR-10](../business-rules.md)). Avisa de que la cola está en pausa ([BR-11](../business-rules.md)).
-4. El User ejecuta `uv run queued-media-downloader resume`.
+4. El User ejecuta `uv run ehangor resume`.
 5. El sistema registra la continuación, informa (`Queue resumed`) y termina con código `0`.
 6. El proceso de `run` vuelve a enviar jobs.
 

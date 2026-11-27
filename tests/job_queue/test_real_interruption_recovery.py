@@ -18,28 +18,28 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
-from queued_media_downloader.job_queue import (
+from ehangor.job_queue import (
     EnqueueMedia,
     RecoverInterruptedJobs,
     RunQueue,
 )
-from queued_media_downloader.job_queue.job_event_applier import JobEventApplier
-from queued_media_downloader.job_storage.sqlite_connection import open_database
-from queued_media_downloader.job_storage.sqlite_job_request_inbox import (
+from ehangor.job_queue.job_event_applier import JobEventApplier
+from ehangor.job_storage.sqlite_connection import open_database
+from ehangor.job_storage.sqlite_job_request_inbox import (
     SqliteJobRequestInbox,
 )
-from queued_media_downloader.job_storage.sqlite_job_store import SqliteJobStore
-from queued_media_downloader.jobs import (
+from ehangor.job_storage.sqlite_job_store import SqliteJobStore
+from ehangor.jobs import (
     DownloadOptions,
     Job,
     JobKind,
     JobStatus,
 )
-from queued_media_downloader.media_extraction import MediaSourceSettings
-from queued_media_downloader.media_extraction.yt_dlp_media_source import (
+from ehangor.media_extraction import MediaSourceSettings
+from ehangor.media_extraction.yt_dlp_media_source import (
     YtDlpMediaSource,
 )
-from queued_media_downloader.workers.process_worker_pool import ProcessWorkerPool
+from ehangor.workers.process_worker_pool import ProcessWorkerPool
 from tests.conftest import SLOW_MEDIA_CONTENT, SLOW_MEDIA_NAME
 from tests.doubles.process_tree import platform_process_tree_terminator
 

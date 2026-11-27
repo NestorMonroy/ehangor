@@ -3,8 +3,8 @@ from pathlib import Path, PureWindowsPath
 import pytest
 from yt_dlp import YoutubeDL
 
-from queued_media_downloader.jobs import PlaylistContext
-from queued_media_downloader.media_extraction.playlist_output_template import (
+from ehangor.jobs import PlaylistContext
+from ehangor.media_extraction.playlist_output_template import (
     build_playlist_output_template,
 )
 

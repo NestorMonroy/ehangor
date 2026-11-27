@@ -4,13 +4,13 @@ from pathlib import Path
 
 import pytest
 
-from queued_media_downloader.command_line.command_parser import main
-from queued_media_downloader.job_storage.sqlite_connection import open_database
-from queued_media_downloader.job_storage.sqlite_job_request_inbox import (
+from ehangor.command_line.command_parser import main
+from ehangor.job_storage.sqlite_connection import open_database
+from ehangor.job_storage.sqlite_job_request_inbox import (
     SqliteJobRequestInbox,
 )
-from queued_media_downloader.job_storage.sqlite_job_store import SqliteJobStore
-from queued_media_downloader.jobs import Job, JobId, JobKind, JobRequestType, JobStatus
+from ehangor.job_storage.sqlite_job_store import SqliteJobStore
+from ehangor.jobs import Job, JobId, JobKind, JobRequestType, JobStatus
 
 
 def unprocessed_requests(state_directory: Path) -> list[tuple[int, JobRequestType]]:

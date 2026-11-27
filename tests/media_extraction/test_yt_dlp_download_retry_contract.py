@@ -11,8 +11,8 @@ from yt_dlp.downloader.http import HttpFD
 from yt_dlp.networking.exceptions import TransportError
 from yt_dlp.utils import DownloadError
 
-from queued_media_downloader.jobs import FailureReason
-from queued_media_downloader.media_extraction.failure_classifier import (
+from ehangor.jobs import FailureReason
+from ehangor.media_extraction.failure_classifier import (
     classify_failure,
 )
 

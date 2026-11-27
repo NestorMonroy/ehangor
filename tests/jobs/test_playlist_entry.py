@@ -1,6 +1,6 @@
 import pytest
 
-from queued_media_downloader.jobs import JobKind, MediaKey, PlaylistEntry
+from ehangor.jobs import JobKind, MediaKey, PlaylistEntry
 
 
 def playlist_entry(url: str, playlist_index: int) -> PlaylistEntry:
