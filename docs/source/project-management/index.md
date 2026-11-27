@@ -1,0 +1,17 @@
+# Gestión del proyecto
+
+Gobierno, riesgos, planes de iteración y registros de su ejecución. Los planes de E1 y E2, la guía de evaluación de E1, la auditoría previa a la aceptación y los resultados de T42 son registros históricos del predecesor: se conservan con el nombre de entonces.
+
+```{toctree}
+:maxdepth: 1
+
+governance
+risk-list
+iteration-plan-e3
+windows-validation-campaign
+iteration-plan-e1
+evaluation-guide-e1
+iteration-plan-e2
+pre-acceptance-audit
+t42-results
+```

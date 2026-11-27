@@ -26,7 +26,7 @@ Se conservan las garantías vigentes y las instalaciones existentes.
 **Frontera.** E3 termina cuando:
 1. Todas las unidades cumplen su condición de terminación.
 2. Los flujos pendientes tienen sus criterios de aceptación cubiertos por pruebas, o una condición pendiente explícita (UC-02 A14 y UC-03 A19 por R-29; UC-19 A10; UC-27 A2). Son 181 flujos alternativos y de excepción y 16 flujos básicos sin implementar.
-3. Pasan las seis comprobaciones y las reglas AR-03 y AR-05 están activas.
+3. Pasan las comprobaciones de `scripts/run_checks.py` (seis en el predecesor; siete en ehangor, con `docs`) y las reglas AR-03 y AR-05 están activas.
 4. El producto queda listo para la campaña integral de Windows, que es posterior a E3.
 
 **Fuera de E3:**
@@ -169,7 +169,7 @@ Cada unidad sigue el ciclo del caso de desarrollo:
 3. pruebas;
 4. implementación;
 5. verificación y corrección inmediata;
-6. seis comprobaciones;
+6. las comprobaciones de `scripts/run_checks.py`;
 7. evidencia;
 8. trazabilidad;
 9. publicación.
@@ -602,7 +602,7 @@ Cada unidad tiene su objetivo, alcance, requisitos, contratos, datos, pruebas, c
 | Actividades | Contrato, criterios, pruebas, implementación, revisión, comprobaciones (caso de desarrollo, ciclo de la unidad) |
 | Recursos | Agente de implementación en Linux; Evaluador en Windows solo para la evidencia de Windows al final del alcance aprobado (§9) |
 | Estado | Planificada; ejecución no autorizada |
-| Condición de terminación | La de la unidad, con las seis comprobaciones satisfactorias y sus flujos de §6 implementados |
+| Condición de terminación | La de la unidad, con las comprobaciones de `scripts/run_checks.py` satisfactorias y sus flujos de §6 implementados |
 
 ### 12.3 Contratos necesarios antes de implementar
 

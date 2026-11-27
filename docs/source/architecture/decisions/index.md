@@ -47,3 +47,10 @@ Cada decisión se registra en un archivo con: contexto, opciones consideradas, d
 
 - Nombre de archivo: `adr-NNNN-<titulo-en-ingles>.md` ([ADR-0011](adr-0011-code-conventions.md)).
 - Una decisión aceptada no se edita para cambiarla: se crea un ADR nuevo que la reemplaza y se marca la anterior como *Reemplazada por ADR-NNNN*. Si el ADR nuevo solo ajusta una parte o renombra términos, la anterior recibe una nota que remite a él.
+
+```{toctree}
+:hidden:
+:glob:
+
+adr-*
+```

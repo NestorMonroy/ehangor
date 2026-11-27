@@ -147,7 +147,7 @@ Todos funcionan desde un clon del repositorio, sin herramientas externas al proy
 
 | Script | Responsabilidad | Alcance |
 |---|---|---|
-| `scripts/run_checks.py` | Las seis comprobaciones con stop-on-error y el código de salida real de cada una | Reutilizable, cualquier sistema |
+| `scripts/run_checks.py` | Las siete comprobaciones (formato, lint, tipos, arquitectura, requisitos, documentación y pruebas) con stop-on-error y el código de salida real de cada una | Reutilizable, cualquier sistema |
 | `scripts/check_requirements_model.py` | Enlaces, identificadores y matriz de completitud del modelo de requisitos; cobertura y estados de la realización de los casos de uso y de su aplicabilidad por plataforma (Parte 3 del diseño); cobertura del plan de E3: cada flujo pendiente con una sola unidad, grafo de unidades sin ciclos, reglas y suplementarios pendientes con estrategia (consistencia documental, no evidencia de implementación); `--write` regenera la matriz | Reutilizable, cualquier sistema |
 | `scripts/check_commit_message.py` | Convenciones de los mensajes de commit | Reutilizable, cualquier sistema |
 | `scripts/git_hooks.py` y `scripts/hooks/` | Hooks `commit-msg` (el validador decide si Git crea el commit) y `pre-push` (mensajes de los commits nuevos, HEAD publicado, árbol limpio y las comprobaciones de `run_checks.py`; sin Git LFS desde ADR-0038); `install` y `check` | Reutilizable, cualquier sistema con `sh` (Git for Windows lo incluye) |
@@ -184,7 +184,7 @@ uv run python scripts/run_checks.py > checks.log 2>&1; code=$?; tail -8 checks.l
 | Estado | Qué significa | Quién lo establece y con qué evidencia |
 |---|---|---|
 | **Implementación completa** (`IMPLEMENTATION_COMPLETE`) | Todos los escenarios de los casos de uso del alcance están implementados | Agente de implementación; matriz del plan de la iteración |
-| **Verificación de desarrollo** (`DEVELOPMENT_VERIFICATION_PASSED`) | Las seis comprobaciones pasan en el entorno de desarrollo (Linux), con las pruebas que no requieren Windows ni red | Agente de implementación; salida de `scripts/run_checks.py` sobre un commit identificado |
+| **Verificación de desarrollo** (`DEVELOPMENT_VERIFICATION_PASSED`) | Las comprobaciones de `scripts/run_checks.py` pasan en el entorno de desarrollo (Linux), con las pruebas que no requieren Windows ni red | Agente de implementación; salida de `scripts/run_checks.py` sobre un commit identificado |
 | **Validación en la plataforma** (`WINDOWS_VALIDATION_PENDING` / `..._PASSED`) | Las pruebas `windows` y los pasos manuales pasan en Windows 10/11 x64 sobre el commit evaluado | Evaluador en Windows; registro de resultados de la campaña. La evidencia de Linux **nunca** cuenta como validación en Windows |
 | **Evaluación de la iteración** | Comparación de los resultados con los criterios del plan, riesgos y decisiones actualizados | Agente de implementación redacta; Responsable del proyecto decide el cierre |
 | **Aceptación final** (`FINAL_ACCEPTANCE_PENDING` / `..._ACCEPTED`) | El Responsable del proyecto acepta el producto de la iteración | Responsable del proyecto, solo con los resultados reales de Windows |
@@ -194,7 +194,7 @@ Una prueba no ejecutada nunca cuenta como satisfactoria; se informa como pendien
 ### Definición de terminado (por cambio)
 
 - El cambio tiene pruebas escritas antes del código.
-- Las seis comprobaciones locales pasan (`scripts/run_checks.py`), y ninguna prueba toca los datos reales del usuario (la sesión de pruebas falla si cambia algún archivo del estado, de las descargas o de `config.toml` reales).
+- Las comprobaciones locales pasan (`scripts/run_checks.py`), y ninguna prueba toca los datos reales del usuario (la sesión de pruebas falla si cambia algún archivo del estado, de las descargas o de `config.toml` reales).
 - Los nombres nuevos están en el vocabulario.
 - Si el cambio toma una decisión de arquitectura, hay un ADR.
 

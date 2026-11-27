@@ -1,45 +1,65 @@
 # ehangor
 
-Descargador de contenidos con cola persistente, construido sobre la librería yt-dlp.
+Descargador de contenidos multimedia con cola persistente, construido sobre la librería yt-dlp. Encola, ejecuta, cancela, reintenta y reanuda descargas desde la línea de comandos; la primera plataforma es Windows x64.
 
-> **Estado:** fin de la fase de Inicio (RUP). Todavía no hay código; la siguiente iteración es E1 de Elaboración.
+ehangor es el producto sucesor de `queued-media-downloader` (commit `d40f2d1b621c53b7fa1f45beb4294aeff5154e93`), con historia Git independiente. La procedencia está registrada en su primer commit y en [ADR-0037](docs/source/architecture/decisions/adr-0037-product-identity-ehangor.md).
+
+## Instalación
+
+Requisitos: [uv](https://docs.astral.sh/uv/) y Git. No hace falta Python preinstalado ni Git LFS.
+
+```shell
+git clone https://github.com/NestorMonroy/ehangor.git
+cd ehangor
+uv sync
+uv run python -m scripts.acquire_ffmpeg
+```
+
+Verificación del entorno (UC-01):
+
+```shell
+uv run ehangor diagnose
+```
+
+`scripts.acquire_ffmpeg` obtiene la build de ffmpeg fijada en [`third_party/ffmpeg/SOURCE.md`](third_party/ffmpeg/SOURCE.md) desde su URL fechada, comprueba el SHA-256 del zip y de cada archivo y la deja en `third_party/ffmpeg/<build>/`, fuera del control de versiones ([ADR-0038](docs/source/architecture/decisions/adr-0038-ffmpeg-outside-the-repository.md)). Esa build es de Windows; en otro sistema se usa el ffmpeg del `PATH`, y también se puede configurar `ffmpeg_path`.
+
+## Uso
+
+```shell
+uv run ehangor enqueue URL...      # añadir a la cola
+uv run ehangor run                 # descargar lo encolado
+uv run ehangor list                # ver la cola
+uv run ehangor --help              # todos los comandos
+```
+
+## Desarrollo
+
+```shell
+uv run python -m scripts.git_hooks install   # una vez por clon
+uv run python scripts/run_checks.py          # siete verificaciones con stop-on-error
+```
+
+Las verificaciones son: formato, lint, tipos, arquitectura (import-linter), modelo de requisitos, documentación (Sphinx con avisos como errores) y pruebas. El proceso está en el [caso de desarrollo](docs/source/engineering/development-case.md).
 
 ## Documentación
 
-| Documento | Contenido |
-|---|---|
-| [docs/source/product/vision.md](docs/source/product/vision.md) | Visión: problema, posicionamiento, alcance y criterios de éxito |
-| [docs/source/requirements/use-case-model.md](docs/source/requirements/use-case-model.md) | Modelo de casos de uso y especificaciones |
-| [docs/source/requirements/supplementary-specification.md](docs/source/requirements/supplementary-specification.md) | Requisitos no funcionales (FURPS+) |
-| [docs/source/project-management/risk-list.md](docs/source/project-management/risk-list.md) | Lista de riesgos |
-| [docs/source/project-management/iteration-plan-e1.md](docs/source/project-management/iteration-plan-e1.md) | Plan de la iteración E1: slices, tareas y camino crítico |
-| [docs/source/engineering/development-case.md](docs/source/engineering/development-case.md) | Caso de desarrollo: RUP con enfoque híbrido, slices, tareas y roles |
-| [docs/source/architecture/decisions/index.md](docs/source/architecture/decisions/index.md) | Decisiones de arquitectura (ADR) |
-| [docs/source/architecture/00-vocabulary.md](docs/source/architecture/00-vocabulary.md) | Vocabulario: una palabra por concepto |
-| [docs/source/architecture/01-architecture.md](docs/source/architecture/01-architecture.md) | Paquetes por componente, API pública, grafo de dependencias comprobado, entidades y ciclo de vida de un job |
-| [docs/source/architecture/02-flows-persistence-and-operations.md](docs/source/architecture/02-flows-persistence-and-operations.md) | Flujos, esquema SQLite, contrato del worker, línea de comandos y pruebas |
-| [docs/source/knowledge-base/references/](docs/source/knowledge-base/references/clean-code-guidelines/README.md) | Guías de clean code y principios de nombres (referencia obligatoria, ADR-0011) |
+La documentación está en [`docs/source/`](docs/source/index.md) (Markdown con MyST) y se construye con Sphinx y Furo:
 
-## Estructura
-
-```text
-ehangor/
-├── README.md
-├── LICENSE            The Unlicense; ffmpeg se obtiene aparte y conserva su LGPL
-├── .gitignore
-└── docs/source/
-    ├── business/            Modelo y caso de negocio
-    ├── product/             Visión y hoja de ruta
-    ├── requirements/        Casos de uso, reglas, especificación complementaria
-    ├── architecture/        Vocabulario, diseño por partes y ADR (decisions/)
-    ├── engineering/         Caso de desarrollo y procedimientos
-    ├── project-management/  Gobierno, riesgos y planes de iteración
-    ├── quality/             Experimentos y evidencia
-    └── knowledge-base/      Material de referencia aportado (references/)
+```shell
+uv run sphinx-build -W --keep-going -b html docs/source docs/build/html
 ```
 
-El paquete `ehangor/` y `tests/` siguen, según el [diseño](docs/source/architecture/01-architecture.md#2-estructura-de-paquetes).
+| Sección | Contenido |
+|---|---|
+| [Negocio](docs/source/business/index.md) | Modelo de negocio, propuesta de valor y modelo comercial |
+| [Producto](docs/source/product/index.md) | Visión y hoja de ruta |
+| [Requisitos](docs/source/requirements/index.md) | Reglas, casos de uso y requisitos suplementarios |
+| [Arquitectura](docs/source/architecture/index.md) | Diseño, arquitectura objetivo y decisiones (ADR) |
+| [Ingeniería](docs/source/engineering/index.md) | Caso de desarrollo y procedimientos |
+| [Gestión del proyecto](docs/source/project-management/index.md) | Gobierno, riesgos y planes |
+| [Calidad](docs/source/quality/index.md) | Experimentos y evidencia |
+| [Material de referencia](docs/source/knowledge-base/references/index.md) | Guías de clean code y principios de nombres |
 
 ## Licencia
 
-[The Unlicense](LICENSE). La build de ffmpeg no está en el repositorio: se obtiene con `uv run python -m scripts.acquire_ffmpeg` y conserva su licencia LGPL ([ADR-0038](docs/source/architecture/decisions/adr-0038-ffmpeg-outside-the-repository.md)).
+[The Unlicense](LICENSE). La build de ffmpeg no está en el repositorio y conserva su licencia LGPL.

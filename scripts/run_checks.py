@@ -1,4 +1,4 @@
-"""Ejecuta las seis verificaciones del proyecto, en orden y con stop-on-error.
+"""Ejecuta las siete verificaciones del proyecto, en orden y con stop-on-error.
 
 Cada verificación conserva su salida completa y su código de salida. Si una
 falla, las siguientes no se ejecutan y el script termina con ese código, para
@@ -6,7 +6,7 @@ corregir la causa antes de seguir (sin commits, merges ni publicaciones).
 
 Uso, desde la raíz del repositorio (Linux o Windows):
 
-    uv run python scripts/run_checks.py            # las seis
+    uv run python scripts/run_checks.py            # las siete
     uv run python scripts/run_checks.py -- -m windows   # argumentos para pytest
 """
 
@@ -14,12 +14,26 @@ import subprocess
 import sys
 import time
 
+DOCS_COMMAND = [
+    "sphinx-build",
+    "-E",
+    "-W",
+    "--keep-going",
+    "-q",
+    "-b",
+    "html",
+    "docs/source",
+    "docs/build/html",
+]
 CHECKS: tuple[tuple[str, list[str]], ...] = (
     ("format", ["ruff", "format", "--check", "."]),
     ("lint", ["ruff", "check", "."]),
     ("types", ["mypy"]),
     ("architecture", ["lint-imports"]),
     ("requirements", [sys.executable, "scripts/check_requirements_model.py"]),
+    # Construcción completa (-E: sin el entorno guardado, para que un aviso de
+    # un documento sin cambios no desaparezca) y todo aviso es un error (-W).
+    ("docs", DOCS_COMMAND),
     ("tests", ["pytest"]),
 )
 

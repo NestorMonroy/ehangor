@@ -21,3 +21,6 @@ htmlcov/
 # Build de ffmpeg obtenida con scripts/acquire_ffmpeg.py (ADR-0038): solo el
 # manifiesto se versiona.
 /third_party/ffmpeg/*/
+
+# Construcción de la documentación (scripts/run_checks.py, verificación docs)
+/docs/build/

@@ -19,6 +19,12 @@ dev = [
     "pytest>=8.4",
     "ruff>=0.14",
 ]
+docs = [
+    "furo==2025.9.25",
+    "myst-parser==4.0.1",
+    "sphinx==8.2.3",
+    "sphinxcontrib-mermaid==1.0.0",
+]
 
 [build-system]
 requires = ["uv_build>=0.11,<0.12"]
@@ -30,6 +36,9 @@ module-root = ""
 
 # Plataforma soportada (ADR-0004) y plataforma del Agente de implementación.
 [tool.uv]
+# uv sync instala también la documentación, que es una comprobación más
+# (scripts/run_checks.py, verificación "docs").
+default-groups = ["dev", "docs"]
 environments = [
     "sys_platform == 'win32' and platform_machine == 'AMD64'",
     "sys_platform == 'linux' and platform_machine == 'x86_64'",
@@ -38,8 +47,9 @@ environments = [
 [tool.ruff]
 target-version = "py311"
 line-length = 88
-# Ruff también formatea Markdown; la documentación y los binarios no son código.
-extend-exclude = ["doc", "vendor"]
+# La documentación Markdown y la build de ffmpeg obtenida no son código; la
+# configuración de Sphinx (docs/source/conf.py) sí se formatea y revisa.
+extend-exclude = ["docs/build", "docs/source/**/*.md", "third_party"]
 
 [tool.ruff.lint]
 select = [
