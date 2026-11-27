@@ -6,6 +6,7 @@ Cómo se construye y se mantiene ehangor: el caso de desarrollo (proceso), y los
 :maxdepth: 1
 
 development-case
+mechanism-inventory
 dependency-register
 documentation-strategy
 configuration-management
