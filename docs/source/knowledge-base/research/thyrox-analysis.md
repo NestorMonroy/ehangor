@@ -229,3 +229,133 @@ Los registros históricos (informes de `project-management/succession/` y las ob
 
 **Referencias que siguen siendo necesarias solo para investigar:** Thyrox (este análisis), `kaupamex-docs` ([inventario](kaupamex-inventory.md)) y el código fuente de Sphinx ([análisis](sphinx-analysis.md)). Sphinx como **herramienta** instalada (grupo `docs` de `pyproject.toml`) es otra cosa: es una dependencia de construcción declarada de ehangor, no una referencia ([investigación externa, §9](../methodology/external-research.md#9-naturaleza-común-de-las-referencias-120-19)).
 
+## 12. Disponibilidad, licencia y procedencia (1.2.0, §23 y §24)
+
+**Disponibilidad de la referencia** (2026-11-27): `git -C /tmp/thyrox fetch -q origin` terminó con código 0, sin cambiar de rama (el clon sigue en `develop`, con 0 cambios en el árbol de trabajo). `origin/feature/provider-consolidation-recovery` resuelve a `5bc5c6b295c8b698eb036af748a14dfc45044807`, el mismo commit de la 1.1.1. Es suficiente para los 17 mecanismos del §13: los 17 existen en ese commit (búsqueda del §15). No se tomó la rama más reciente como evidencia de mayor calidad, y no se repitió el inventario general (§1 y §8).
+
+**Licencia** (`git ls-tree -r --name-only 5bc5c6b`, 133 964 rutas):
+
+| Fuente de la licencia | Resultado |
+|---|---|
+| Archivos `LICENSE*`, `LICENCE*` o `COPYING*` | 29 en todo el árbol; fuera de `_references/` solo `src/packages/shell/vendor/ripgrep/COPYING` (material de terceros). **Ninguno en la raíz** |
+| `package.json` de la raíz | `"license": "UNLICENSED"` |
+| `pyproject.toml` de la raíz | Sin campo de licencia |
+| `README.md` | Sin mención de licencia ni de *copyright* |
+| Cabeceras de `src/verify/` y `src/paths/` | `git grep -l -i -E "SPDX-License\|Copyright"`: sin coincidencias |
+
+**Consecuencia:** no hay autorización para copiar implementaciones ni pruebas de Thyrox. Ningún mecanismo se clasifica `PORT`. Se conserva el conocimiento conceptual (`ADOPT`, `ADAPT`, `REFERENCE`) y, donde hay una necesidad demostrada, se diseña una solución propia (§14), con la procedencia registrada según los diez pasos de la [investigación externa, §12](../methodology/external-research.md#12-licencias-y-procedencia-120-23).
+
+## 13. Evaluación de los mecanismos prioritarios (1.2.0, §25 y §26)
+
+Población: los 17 mecanismos del §25 de la instrucción, en `5bc5c6b`. Fuentes: docstrings y código leídos en la 1.1.0 y la 1.1.1 (§3 y §9), más la lectura en la 1.2.0 de `check_rst_toctree.py` completo, de los docstrings y `main` de `check_unbounded_pipe.py` y `check_reference_root_resolution.py`, y de las opciones de `argparse` y los `import` de los 17. Las líneas son las del commit de la rama. «Evidencia en ehangor» se midió sobre `2bbb041` salvo donde se indica; donde no se midió, se dice.
+
+**Criterios 1 a 8: problema, evidencia, responsabilidad, implementación, contrato, entradas, salidas y dependencias.**
+
+| Mecanismo | Problema que resuelve | Evidencia de que existe en ehangor | Responsabilidad | Implementación | Contrato | Entradas | Salidas | Dependencias |
+|---|---|---|---|---|---|---|---|---|
+| `check_rst_sintaxis.py` (411) | Defectos RST que un filtro de mensajes escrito a mano ocultaba (dio OK con cuatro defectos sembrados) | No hay RST: `find docs/source -name '*.rst'` = 0. La lección ya se aplicó: el filtro de terceros de `conf.py` es por ruta, no por mensaje | Sintaxis con el motor real de Sphinx y las extensiones de `conf.py` | Carga Sphinx y `conf.py` (`importlib`, `subprocess`, `tempfile`) | `--strict`, `--quiet`, `--nuevos`; salidas 0 y 2 | Raíz del consumidor + `source/` | Mensajes de Sphinx clasificados | Sphinx, `paths.reach`, `conf.py` |
+| `check_rst_referencias.py` (218) | `:ref:` y `:doc:` sin destino | No hay RST. En Markdown, los enlaces y anclas ya los comprueba `check_requirements_model.py` | Referencias cruzadas RST | Expresiones regulares y una réplica de `docname_join` | `--strict`, `--quiet`; 0, 1, 2 | `source/**.rst` | Referencias sin destino | `paths.reach` |
+| `check_rst_toctree.py` (180) | Entradas de `toctree` rotas y documentos huérfanos que un `:doc:` no ve | **Necesidad registrada:** condición 2 del [§5 de la estrategia documental](../../engineering/documentation-strategy.md#5-condiciones-para-migrar-y-para-retirar-originales) para convertir a RST. `conf.py` aparta los avisos de `knowledge-base/references/` antes de `-W` (lo dice su docstring), así que un huérfano allí no haría fallar la construcción. **Defecto actual:** ninguno; el detector propio mide 0 entradas rotas y 0 huérfanos, 220 de 220 documentos alcanzables | Navegación | Recorrido desde `index.rst` con expresiones regulares; expande `:glob:`; salta directivas literales | Informe con salida 0; `--strict`: 1; sin salida 2 (si falta `index.rst`, `SystemExit` con mensaje, código 1) | Raíz posicional o `consumer_root()/source` | Líneas `ROTA` y `HUERFANO` y alcance medido | `paths.reach` (solo para la raíz por omisión) |
+| `check_rst_convenciones.py` (295) | `:autor:` con el nombre de un agente; tablas simples en lugar de `list-table` | No hay RST; la regla de autoría de ehangor es otra (roles, no productos: [vocabulario](../../architecture/00-vocabulary.md)) | Convenciones de la referencia | Expresiones regulares y git | `--strict`, `--nuevos` | `source/**.rst` | Incumplimientos | `paths.reach`, git |
+| `check_veredicto_de_gate.py` (163) | El idioma de shell `${VAR:-0}` convierte un rechazo (2) en 0 | Población de shell: 3 archivos (`git ls-files -- '*.sh' 'scripts/hooks/*'`); `git grep -n -E ':-0\}' -- '*.sh' 'scripts/hooks/*' scripts`: código 1, sin coincidencias | Contrato de veredictos en guiones | Expresiones regulares sobre guiones | `--strict`, `--root`, `--baseline`, `--write-baseline`, `--quiet`; 0, 1 y 2 | Raíces de guiones | Sitios que enmascaran | Ninguna |
+| `check_githooks_activos.py` (141) | Hooks no activos (`core.hooksPath` sin fijar o no ejecutables) | ehangor instala sus hooks en `.git/hooks` con `git_hooks.py install` y los comprueba con `git_hooks.py check` | Hooks efectivos | git y sistema de archivos | `--provider`, `--strict`, `--quiet` | Clones declarados | Hooks inactivos | `paths.reach`, git |
+| `check_evidence_tracked.py` (186) | Evidencia citada que no existe o no está versionada | Los enlaces se comprueban en disco (incluye archivos sin versionar); que estén versionados lo detecta el clon limpio al publicar. No se buscó un caso histórico | Preservación de evidencia | git y expresiones regulares | `--strict`, `--write-baseline`, `--quiet` | Raíces de evidencia | Citas sin evidencia versionada | git |
+| `check_generator_determinism.py` (177) | Generadores de eventos que toman el instante del reloj | Las secciones generadas se comparan con las versionadas; un generador no determinista fallaría esa comparación. No se midió | Determinismo | AST | `--strict` | Generadores de eventos | Llamadas al reloj | `paths.reach` |
+| `check_unbounded_pipe.py` (438) | Bajo `set -o pipefail`, un escritor sin fin seguido de un consumidor que corta sale 141 e invierte el veredicto | Población de shell: 3 archivos. `pipefail`: código 1, sin coincidencias; escritores sin fin (`yes`, `tail -f`, `journalctl`): código 1, sin coincidencias | Patrones de ejecución problemáticos | Análisis léxico de tuberías | `--root`, `--baseline`, `--write-baseline`, `--quiet`; 0, 1 y 2 (raíz inexistente o sin guiones) | Guiones `.sh`, `.bash` | Sitios y alcance medido | Ninguna |
+| `check_identifier_language.py` (791) | Identificadores que no están en inglés o comentarios que no están en español | Convención de ehangor (identificadores en inglés, docstrings en español); Ruff comprueba el estilo de los nombres, no su idioma. No se midió ningún incumplimiento | Nomenclatura | AST y léxico, con línea base | `paths`, `--write-baseline`; salida 2 | Raíces del consumidor | Identificadores fuera de idioma | `paths.reach`, módulos de `verify` |
+| `check_absence_claim.py` (257) | Comentarios TypeScript que afirman que un símbolo no existe | ehangor es Python; sus afirmaciones de ausencia están en documentos ([procedimiento](../methodology/external-research.md#5-afirmaciones-de-ausencia)) | Cualificación de ausencias | Expresiones regulares contra los `export` | `files`, `--root`, `--quiet`, `--strict`; 0, 1 y 2 | Código TypeScript | `UPHELD`, `FALSE`, `UNDECIDABLE` | Ninguna |
+| `check_declared_state_drift.py` (138) | Estados declarados que pueden haber caducado (hallazgos `documentado` en iniciativas terminales) | La matriz de cumplimiento deriva el estado del ámbito de sus obligaciones, con pruebas | Deriva de estado | Expresiones regulares y git | `--root`; 0, 1 y 2 | `source/gestion/pm/*/iniciativas/*` | **Candidatos**, no defectos | git |
+| `check_premise_drift.py` (162) | Cambios de veredicto de las premisas de las fichas de tarea | ehangor no tiene fichas de tarea con premisas | Deriva de premisas | Diferencia contra una línea base escrita a propósito | `--tasks-dir`, `--baseline`, `--strict`, `--write-baseline`, `--quiet` | Fichas de tarea | Premisas que cambiaron | `lib.jsonl`, detector de premisas |
+| `commit_message.py` (196) | Ancho del cuerpo medido en bytes en lugar de puntos de código | `check_commit_message.py` mide con `len()` de `str` | Convenciones Git | Biblioteca estándar (`unicodedata`) | Función y CLI | Mensaje | Incumplimientos | Ninguna |
+| `commit_identity.py` (396) | La identidad que git usaría no es la declarada; remolques prohibidos | **Brecha sin defecto observado:** la identidad se fija por variables de entorno en cada commit y nada la verifica; `check_commit_message.py` tampoco comprueba remolques. En la historia (`cf43cf5`, 31 commits): un único par autor/committer, el declarado, y 0 remolques | Identidad Git | `git var GIT_AUTHOR_IDENT` contra lo declarado; en la rama, cada commit nuevo de un *push* | `--repo`, `message_file`, `remote`; salida 2 si el rango no se resuelve | Repositorio, mensaje, rango | Discrepancias | `paths.reach`, git |
+| `check_reference_root_resolution.py` (159) | Rutas a los *addons* de Odoo compuestas a mano contra una sola raíz o con la lista de raíces duplicada | ehangor no tiene *addons* de Odoo ni un módulo `reference_roots` | Resolución de raíces de una referencia de Kaupamex | AST y expresiones regulares | Raíces posicionales, `--strict`, `--quiet`; 0 y 1. **Sin salida 2:** una raíz inexistente se salta y el resultado es 0 | Raíces de `kaupamex-api` y `kaupamex-docs` (`KAUPAMEX_ROOT`) | Incumplidores y alcance | Ninguna de Python; rutas de Kaupamex |
+| `check_test_home_isolation.py` (83) | Suites que exportan claves globales de directorios sin aislarlas | `tests/real_environment_guard.py` y su prueba impiden que las pruebas toquen el entorno real | Aislamiento de pruebas | Expresiones regulares sobre suites | `--repo`, `paths` | Suites | Exportaciones sin aislar | git |
+
+**Criterios 9 a 16: pruebas, limitaciones, equivalente propio, diferencias, costo, riesgos, clasificación y condiciones.** El costo es una estimación cualitativa a partir del tamaño y de las dependencias, no una medida.
+
+| Mecanismo | Pruebas (resultado medido) | Limitaciones | Equivalente propio | Diferencias | Costo de adaptación | Riesgos | Clasificación | Condiciones de incorporación |
+|---|---|---|---|---|---|---|---|---|
+| `check_rst_sintaxis.py` | Por contenido en `tests/verify/test_rst_gate_*.py`; no ejecutadas | Raíz `source/` fija (§10); solo RST | `sphinx-build -E -W` (gate `docs`) | ehangor hace fallar la construcción con cualquier aviso propio; no hay filtro por mensaje | Alto e innecesario | Duplicar la construcción | `PRESERVE` | Ninguna: al entrar RST, la misma construcción lo valida |
+| `check_rst_referencias.py` | `tests/verify/test_consumer_root_gates.py`; no ejecutadas | Raíz `source/`; réplica de la resolución de Sphinx, que puede divergir | `check_requirements_model.py` (Markdown) y `-W` | ehangor usa anclas de GitHub, no etiquetas | Medio | Divergir de Sphinx | `DEFER` | Primer documento RST (piloto del §5 de la estrategia documental) y lector RST del verificador propio; diseño propio |
+| `check_rst_toctree.py` | 19 / 19 (1.1.0, 1.1.1 y 1.2.0, ejecutada como guion sobre una extracción) | Solo RST; salta las entradas con `<` (títulos explícitos sin comprobar); no respeta `:orphan:`; completa con `/index`, que Sphinx no hace; sin salida 2 | Construcción con `-W`, salvo el material de terceros | Ver §14 | Bajo a medio | Divergencia semántica con Sphinx, mitigada (§14) | `ADAPT` (implementado) | Conectarlo a la orquestación de gates (pendiente del integrador) |
+| `check_rst_convenciones.py` | Por contenido; no ejecutadas | Canon de autor de la referencia | Normativa propia de ehangor | Otra regla y otro formato | — | — | `NOT_APPLICABLE` | — |
+| `check_veredicto_de_gate.py` | Por contenido; no ejecutadas | Solo guiones de shell | `run_checks.py` lee `returncode`; los hooks usan `exec` y `\|\| exit $?` | La regla ya está en el [contrato de veredictos](../../quality/verification-model.md#2-contrato-de-veredictos) | — | — | `ADOPT` (la regla); gate no aplicable | Si ehangor incorpora guiones que consuman códigos de salida, la regla se revisa en ellos; un gate solo con un caso medido |
+| `check_githooks_activos.py` | `test-githooks-activos.sh`; no ejecutada | Lista de clones de la referencia | `git_hooks.py check` y `tests/test_git_hooks.py` | `.git/hooks` frente a `core.hooksPath` | — | — | `PRESERVE` | Reevaluar si ehangor pasa a `core.hooksPath` |
+| `check_evidence_tracked.py` | `test-evidence-tracked.sh`; no ejecutada | Raíces de evidencia de la referencia | Enlaces en disco más clon limpio | Detecta al publicar, no al comprobar | Bajo (comparar enlaces con `git ls-files`) | Falsos positivos con archivos nuevos aún sin añadir | `DEFER` | Que la política de evidencia exija detectarlo antes de publicar; diseño propio |
+| `check_generator_determinism.py` | `test-generator-determinism.sh`; no ejecutada | Generadores de eventos con `RUN_ID` | Comparación de secciones generadas | Mide el efecto, no la causa | — | — | `PRESERVE` | — |
+| `check_unbounded_pipe.py` | `test_unbounded_pipe.py` ejecutada como guion sobre una extracción: **59 correctas, 0 fallos** | Sus cegueras declaradas: escritor acotado pero grande, posición de la marca, consumidores que leen hasta el final, tuberías en variables o `eval` | Política de stop-on-error del [modelo de verificación, §10](../../quality/verification-model.md#10-controles-de-la-instrucción-111) | ehangor no tiene población sobre la que medir | — | — | `REFERENCE` | Si ehangor incorpora guiones con `pipefail`, la regla se revisa en ellos |
+| `check_identifier_language.py` | 25 / 25 en clon; 24 / 1 en extracción (§9) | Léxico y línea base propios de la referencia | Ruff (estilo de nombres) y revisión | No comprueba el idioma | Alto (791 líneas y léxico) | Falsos positivos con vocabulario técnico | `DEFER` | Una norma propia que exija comprobar el idioma automáticamente y un caso medido |
+| `check_absence_claim.py` | 16 / 19 (3 fallos del entorno, §4) | TypeScript | [Procedimiento de ausencia](../methodology/external-research.md#5-afirmaciones-de-ausencia) | Afirmaciones en documentos, no en código | — | — | `ADAPT` (el concepto de veredicto indecidible, como «sin veredicto») | — |
+| `check_declared_state_drift.py` | 7 / 7 (§9) | Estructura de iniciativas de la referencia | Estado del ámbito derivado de sus obligaciones | ehangor deriva el estado en lugar de detectar su deriva | — | — | `REFERENCE` (la idea «candidato, no veredicto») | — |
+| `check_premise_drift.py` | `test-premise-drift.sh`; no ejecutada | Fichas de tarea | Ninguno | — | — | — | `REFERENCE` | — |
+| `commit_message.py` | 15 / 15 | — | `check_commit_message.py` y su prueba | Equivalentes en la medida | — | — | `PRESERVE` | — |
+| `commit_identity.py` | 15 / 15 (`test_commit_identity.py`); `test_commit_identity_push.py` no ejecutada | Parámetros `THYROX_COMMIT_*` | No existe | — | Medio (consulta a `git var` en el hook) | Bloquear un *push* legítimo si la identidad declarada no está configurada | `DEFER` | Que la normativa propia fije la identidad de los commits como norma y que el frente de herramientas la implemente en los hooks propios; diseño propio |
+| `check_reference_root_resolution.py` | `test_reference_root_resolution.py`: **no ejecutable** fuera del entorno de Thyrox (falla al recoger: `KeyError: "raíz desconocida: 'docs'"` de `reach.root`) | Específico de Odoo; sin salida 2 | La raíz documental llega por argumento (§14) | — | — | — | `NOT_APPLICABLE` | — |
+| `check_test_home_isolation.py` | 8 / 9 (1 fallo del entorno, §4) | Claves `THYROX_*` | `tests/real_environment_guard.py` | Equivalente en la regla | — | — | `PRESERVE` | — |
+
+**Prácticas adoptadas:** la regla «un rechazo no es un 0» (`check_veredicto_de_gate.py`). **Adaptados:** el detector de navegación (`check_rst_toctree.py`, con implementación propia) y el veredicto indecidible (`check_absence_claim.py`, como concepto). **Trasladados:** ninguno (§12). **Pruebas trasladadas:** ninguna; las del detector propio son nuevas (§14).
+
+## 14. Resolución propia de la raíz documental y de la navegación (1.2.0, §27 y §28)
+
+**Cómo lo resuelve Thyrox** (hecho, §10): `reach.consumer_root()` resuelve la raíz del consumidor y cada verificador documental le añade un `source` fijo. **Cómo lo resuelve ehangor:** el mecanismo recibe la raíz documental como argumento (`--root`), sin componerla ni leer variables de entorno. Hoy se invoca con `--root docs/source`; con la raíz objetivo, con `--root doc`. No se crea un adaptador para consumir Thyrox ni se incorpora ninguna ruta de Kaupamex.
+
+**Mecanismo propio:** `tools/documentation/check_toctree.py` (commit `2bbb041`), con pruebas en `tests/tools/documentation/test_check_toctree.py`. Es el único mecanismo incorporado en la 1.2.0: la necesidad está demostrada por la condición 2 del §5 de la estrategia documental. **No está conectado a `run_checks.py`**: la orquestación de gates la reorganiza otro frente, y su integración queda pendiente.
+
+| Aspecto | Thyrox (`check_rst_toctree.py`) | ehangor (`check_toctree.py`) |
+|---|---|---|
+| Raíz | `consumer_root()/source` o argumento | `--root`, obligatorio; documento raíz configurable (`--root-document`, por omisión `index`) |
+| Sintaxis | RST | MyST (comillas invertidas, virgulillas, dos puntos; opciones en forma `:clave:` o YAML) y RST |
+| Semántica de una entrada | Completa con `/index` si no hay `<entrada>.rst` | Nombre de documento de Sphinx, relativo al documento o a la raíz si empieza por `/`; sin completar con `/index` |
+| Títulos explícitos `Título <destino>` | Se saltan sin comprobar | Se comprueba el destino |
+| `self` y direcciones externas | No tratados | No son documentos; no se comprueban |
+| `:glob:` | Se expande | Se expande, sin incluir el propio documento; un patrón sin coincidencias es una entrada rota |
+| Huérfanos declarados (`:orphan:`, `orphan: true`) | Ciego a ellos | Se informan aparte y no fallan |
+| Población | `*.rst` | Sufijos configurables (por omisión `.md` y `.rst`) menos los patrones de `--exclude` |
+| Contrato | 0 en informe; 1 con `--strict`; sin 2 | 0 sin defectos; 1 con defectos; 2 si la raíz no existe, la población está vacía o falta el documento raíz |
+| Dependencias | `paths.reach`, `THYROX_ROOT` | Solo la biblioteca estándar |
+
+**Pruebas** (23, todas con `tmp_path`): árbol navegable; entrada rota con su línea; huérfano; huérfanos declarados en MyST y en RST; `:glob:` que alcanza a sus documentos; `:glob:` sin coincidencias; `*` sin `:glob:`; títulos explícitos; `self` y direcciones externas; sin completar con `/index`; entradas absolutas, relativas y con sufijo; `toctree` dentro de un bloque literal de Markdown; bloques de dos puntos con opciones YAML; árbol RST bajo `doc/`; bloques literales de RST; entradas de un documento huérfano; `--exclude`; `--suffix`; `--root-document`; población vacía y sin documentos del sufijo (2); documento raíz ausente (2); raíz inexistente (2).
+
+**Controles de anulación** (sobre `2bbb041`, restaurado después; ninguna expectativa se cambió):
+
+| Anulación | Pruebas que fallaron |
+|---|---|
+| No informar nunca de huérfanos | 4: huérfano, sin completar con `/index`, entradas de un huérfano, `--exclude` |
+| No informar nunca de entradas rotas | 7: entrada rota, `:glob:` sin coincidencias, `*` sin `:glob:`, títulos explícitos, sin completar con `/index`, árbol RST bajo `doc/`, entradas de un huérfano |
+| Quitar el rechazo de la población vacía | 2: los dos casos de población vacía |
+
+Restaurado: 23 correctas.
+
+**Ejecuciones reales** (orden `uv run python tools/documentation/check_toctree.py --root <raíz>`):
+
+| Raíz | Resultado | Código |
+|---|---|---|
+| `docs/source/` de ehangor (`2bbb041`) | 0 entradas rotas, 0 huérfanos, 0 huérfanos declarados; 220 de 220 documentos alcanzables | 0 |
+| `doc/` de Sphinx (`035a07c`, extraída con `git archive` a un directorio temporal) | 0 entradas rotas, 0 huérfanos, 3 huérfanos declarados (`:orphan:`); 152 de 155 alcanzables | 0 |
+
+La segunda ejecución contrasta la semántica con un árbol RST real con raíz `doc/` y sin `source/`; es evidencia de que el detector lee ese árbol sin defectos falsos, no de que coincida con Sphinx en todos los casos.
+
+**Independencia:** búsqueda `git grep -n -i -e thyrox -e kaupamex -e /tmp/ -- tools tests/tools` → código 0, 2 coincidencias, ambas en la nota de procedencia del docstring. El mecanismo no importa nada fuera de la biblioteca estándar.
+
+**Cegueras declaradas:** no evalúa si el orden del índice tiene sentido; no detecta un documento alcanzable pero no enlazado desde ningún texto; no interpreta `exclude_patterns` de `conf.py` (se pasan con `--exclude`); solo reconoce como literales las directivas `code-block`, `code`, `sourcecode`, `literalinclude` y `raw` y los párrafos que terminan en `::`.
+
+## 15. Búsqueda de los mecanismos y límites de la 1.2.0
+
+**Búsqueda de `check_unbounded_pipe.py` y `check_reference_root_resolution.py`** (no evaluados antes), en el commit `5bc5c6b295c8b698eb036af748a14dfc45044807`, con git 2.43.0:
+
+| Paso | Población | Patrón | Resultado | Código |
+|---|---|---|---|---|
+| Población de `src/verify/` | `git ls-tree -r --name-only <commit> -- src/verify` | — | 203 rutas | 0 |
+| Existencia en la rama | `git cat-file -e <commit>:<ruta>` para `src/verify/check_unbounded_pipe.py`, `src/verify/check_reference_root_resolution.py`, `tests/verify/test_unbounded_pipe.py` y `tests/verify/test_reference_root_resolution.py` | Ruta exacta | Los cuatro existen | 0 en los cuatro |
+| Existencia en `develop@59dfd02` | Igual | Ruta exacta | Los cuatro existen: ya estaban en la población de la 1.1.0, inventariados solo por nombre | 0 en los cuatro |
+| Menciones fuera de `_references/` y `_archived/` | `git grep -l -F` sobre el árbol del commit | `check_unbounded_pipe` | 60 archivos, entre ellos `bin/check_unbounded_pipe`, `src/verify/registry.py` y `src/verify/check_unsized_writer_pipe.py` (mecanismo hermano no evaluado) | 0 |
+| Ídem | Ídem | `check_reference_root_resolution` | 69 archivos, entre ellos `bin/check_reference_root_resolution` y `src/verify/registry.py` | 0 |
+
+Ninguno estaba ausente ni con otro nombre. Los 17 mecanismos del §25 existen en el commit con el nombre de la instrucción (`git ls-tree` del commit filtrado por nombre exacto, excluidos `_references/` y `_archived/`).
+
+**Límites:**
+
+- La licencia se comprobó por archivos, metadatos del paquete y cabeceras; no se consultó al titular. Si el titular autorizara la copia, la clasificación `PORT` podría reconsiderarse, siempre con necesidad demostrada.
+- De los 17 mecanismos, solo `check_rst_toctree.py` se leyó completo en la 1.2.0; para los demás se usaron los docstrings, `main`, las opciones y los `import`.
+- Tres suites se ejecutaron en la 1.2.0 (`test_unbounded_pipe.py`, `test_check_rst_toctree.py` y `test_reference_root_resolution.py`, esta sin poder recogerse), con `PYTHONPATH=src` sobre una extracción con `git archive`, en un entorno virtual temporal con solo `pytest`; el clon no se modificó.
+- El costo de adaptación es una estimación cualitativa, no una medida.
