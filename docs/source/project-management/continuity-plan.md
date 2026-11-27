@@ -145,7 +145,7 @@ Cada pendiente remite a su registro canónico; esta tabla no crea un segundo sis
 | Referencia actualizada de Thyrox | Cumplida | Rama de recuperación analizada ([Thyrox, §7 a §10](../knowledge-base/research/thyrox-analysis.md#7-rama-featureprovider-consolidation-recovery-111-31)) |
 | Contratos de mecanismos identificados | Parcial | Interfaz, dependencias y pruebas de los mecanismos priorizados; los demás `check_*` solo por nombre |
 | Modelo de productos de trabajo cualificado | Parcial | Contrato completo y conceptos diferenciados; cinco contradicciones registradas, dos corregidas |
-| Gestión de configuración documental definida | Cumplida como propuesta | [Gestión de configuración](../engineering/configuration-management.md), pendiente de aprobación |
+| Gestión de configuración documental definida | Cumplida como propuesta | [Gestión de configuración](../standards/configuration-management.md), pendiente de aprobación |
 | Estrategia de adopción de `doc/` | Cumplida | Estrategia documental, §8 a §16 |
 | Dependencias de rutas inventariadas | Cumplida | Estrategia, §14; [matriz de disposición](../engineering/document-disposition.md) |
 | Estrategia de transición hacia RST | Cumplida | Estrategia, §5 y §15 |
@@ -157,6 +157,6 @@ Cada pendiente remite a su registro canónico; esta tabla no crea un segundo sis
 
 **Decisiones nuevas que requieren aprobación humana:**
 
-6. Aprobar la [gestión de configuración](../engineering/configuration-management.md) y su estándar de nombres.
+6. Aprobar la [gestión de configuración](../standards/configuration-management.md) y su estándar de nombres.
 7. Aprobar el formato de los identificadores asignados de FR antes de la atomización ([FR, §6](../requirements/functional-requirements.md#6-identidad-de-los-requisitos-111)).
 8. Decidir cómo se renderiza PlantUML (en la construcción o con salida versionada) antes de sustituir los 10 modelos UML formales.

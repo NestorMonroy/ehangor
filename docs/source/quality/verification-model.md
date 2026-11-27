@@ -132,7 +132,7 @@ Instrucción ehangor 1.1.1, §76. **No se versionan todas las salidas**, y **no 
 | Durable | Respalda un estado vigente o una decisión y no se puede regenerar igual | Versionada en `quality/experiments/` o junto a su documento | Resultados de T33 en Windows; resultados de T42 |
 | Reproducible | Se regenera con una orden versionada sobre un commit fijado | Se versiona la orden y el resumen; la salida completa solo si respalda una ausencia o es pequeña | Búsquedas de ausencia de Android 17; inventario de kaupamex-docs; matriz de disposición |
 | Temporal | Útil durante el trabajo, sin valor después | Fuera del repositorio; no se cita | Salidas intermedias de una sesión |
-| Histórica | Registro cerrado de una ejecución | Versionada, con su naturaleza declarada ([gestión de configuración, §5](../engineering/configuration-management.md#5-registros-históricos-55-y-56)) | Informes de sucesión |
+| Histórica | Registro cerrado de una ejecución | Versionada, con su naturaleza declarada ([gestión de configuración, §5](../standards/configuration-management.md#5-registros-históricos-55-y-56)) | Informes de sucesión |
 | Generada | Calculada desde fuentes versionadas | Versionada **solo** como sección generada comprobada por un verificador | Tablas entre marcas |
 | Descartable | Sin valor probatorio | No se conserva | Salida truncada para presentar |
 

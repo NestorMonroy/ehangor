@@ -178,7 +178,7 @@ Se preservan las aportaciones de Clean Code ya aplicadas: nombres que describen 
 | 5.2 Maintain Requirements | Mantener requisitos y diseños exactos a lo largo de su ciclo; mantener sus atributos; reutilizarlos | Identificadores estables, atributos (estado, origen) en el artefacto canónico, sin copias |
 | 5.3 Prioritize Requirements | Priorizar según criterios | Plan de E3 (prioridad por unidad) |
 | 5.4 Assess Requirements Changes | Formalidad de la evaluación; análisis de impacto por beneficio, coste, impacto, plazo y urgencia; resolución del impacto | Toda solicitud de cambio `S-n` que toque requisitos lleva su análisis de impacto antes de aprobarse; una revisión de una instrucción operativa **no** es una revisión de cada requisito |
-| 5.5 Approve Requirements | Obtener acuerdo y aprobación para continuar: roles, gestión de conflictos, consenso, registrar y comunicar la aprobación | La aprobación es del Responsable y se registra en el catálogo del artefacto; un commit publicado no es una aprobación ([gestión de configuración](../../engineering/configuration-management.md)) |
+| 5.5 Approve Requirements | Obtener acuerdo y aprobación para continuar: roles, gestión de conflictos, consenso, registrar y comunicar la aprobación | La aprobación es del Responsable y se registra en el catálogo del artefacto; un commit publicado no es una aprobación ([gestión de configuración](../../standards/configuration-management.md)) |
 
 **Mantenimiento por tipo de elemento:**
 
@@ -200,7 +200,7 @@ Se preservan las aportaciones de Clean Code ya aplicadas: nombres que describen 
 | Concepto | Lo que establece PMBOK 8 (paráfrasis del texto leído) | Convención que adopta ehangor |
 |---|---|---|
 | Línea base | Versión **aprobada** de un producto de trabajo que solo cambia mediante control de cambios formal y sirve de base de comparación (glosario) | Una línea base es un commit **más** una aprobación registrada; un commit solo no lo es |
-| Plan de gestión de configuración | Procedimientos para seguir los artefactos del proyecto y controlar sus cambios: qué elementos están bajo control de configuración y cómo se registran y comunican sus cambios | [Gestión de configuración](../../engineering/configuration-management.md) |
+| Plan de gestión de configuración | Procedimientos para seguir los artefactos del proyecto y controlar sus cambios: qué elementos están bajo control de configuración y cómo se registran y comunican sus cambios | [Gestión de configuración](../../standards/configuration-management.md) |
 | Actividades de configuración | Identificar los elementos de configuración, registrar e informar su estado, verificarlos y auditarlos | Identificación estable, estados, verificadores, auditoría por Git |
 | Gestión de configuración en el plan de requisitos | Cómo se inician los cambios, cómo se analiza su impacto, cómo se trazan y comunican, y qué niveles de autorización los aprueban | Solicitud `S-n`, impacto, aprobación del Responsable |
 | Repositorios de conocimiento organizacional | Activos de procesos de la organización que se actualizan durante el proyecto; incluyen repositorios de gestión de configuración con las versiones (Estándar, 2.2.4) | La base de conocimiento y el repositorio Git |
@@ -254,7 +254,7 @@ Cada práctica conserva su fuente y su contrato en un solo lugar. No hay una met
 | Trazabilidad con tipos de relación limitados | BABOK 5.1; FND_04 | Seguir el efecto de un cambio | Obligatoria; solo las relaciones con mecanismo o uso real | Matrices, relaciones | Identificadores estables | Cada UC con BReq, proceso y capacidad | Verificador del modelo |
 | Evaluación de cambios con impacto | BABOK 5.4; PMBOK 8 (control de cambios) | Decidir con el impacto conocido | Obligatoria para requisitos aprobados | Solicitudes `S-n` | Trazabilidad | Impacto escrito antes de aprobar | Registro de hallazgos y solicitudes |
 | Aprobación registrada | BABOK 5.5; PMBOK 8 (línea base) | Saber qué está aprobado | Obligatoria | Catálogos | Autoridad del Responsable | Estado de aprobación en el artefacto | Catálogos y registro de decisiones |
-| Gestión de configuración | PMBOK 8 | Identidad y control de cambios de los artefactos | Obligatoria | Todos los documentos canónicos | Git | Criterios de la [gestión de configuración](../../engineering/configuration-management.md) | Historial de Git y verificadores |
+| Gestión de configuración | PMBOK 8 | Identidad y control de cambios de los artefactos | Obligatoria | Todos los documentos canónicos | Git | Criterios de la [gestión de configuración](../../standards/configuration-management.md) | Historial de Git y verificadores |
 | Lecciones convertidas en controles | PMBOK 8 (registro de lecciones); «Formas probadas» de la referencia | Prevenir la reincidencia | Recomendada | Verificadores | Hallazgos | Control ejecutable o procedimiento | Modelo de verificación, §6 |
 | Segmentos y acciones de GRAPPLE | *UML en 24 horas*, Horas 15–20 | Ordenar el análisis sin cascada | Recomendada | Modelos de análisis | UML | Cada acción con su producto | [GRAPPLE](grapple.md) |
 | Modelo de dominio con multiplicidades | *UML en 24 horas*, Hora 17 | Fijar las reglas estructurales del dominio | Recomendada | Modelo conceptual | Vocabulario | Multiplicidad solo donde el dominio la fija | Figura 17.6 |

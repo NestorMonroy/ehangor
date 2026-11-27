@@ -108,7 +108,7 @@ Se leyeron **completos** los doce archivos que exige la instrucción.
 
 `index.rst` y los índices de sección usan **etiquetas explícitas** (`.. _get-started:`, `.. _user-guides:`, `.. _extending-sphinx:`) y las referencias apuntan a la etiqueta, no a la ruta. En `doc/` hay 155 etiquetas explícitas en 88 archivos y 51 usos de `:term:`.
 
-**Lección para la [gestión de configuración](../../engineering/configuration-management.md):** mover un documento cambia su nombre de documento; una etiqueta estable y una redirección conservan su identidad para quien enlaza. ehangor no publica su documentación en un sitio, así que la redirección no aplica hoy; la etiqueta estable sí.
+**Lección para la [gestión de configuración](../../standards/configuration-management.md):** mover un documento cambia su nombre de documento; una etiqueta estable y una redirección conservan su identidad para quien enlaza. ehangor no publica su documentación en un sitio, así que la redirección no aplica hoy; la etiqueta estable sí.
 
 ## 6. Registro de cambios: `CHANGES.rst` frente a `doc/changes/` (§42)
 
@@ -129,9 +129,9 @@ La guía de contribución pide una línea en `CHANGES.rst` para todo cambio no t
 | Registro de decisiones | No hay registro de decisiones en `doc/` | Registro de decisiones y ADR |
 | Informe de ejecución | No hay | Registros históricos de cada instrucción (`succession/`) |
 | Evidencia | No se versiona evidencia en `doc/` | `quality/experiments/` y la evidencia de cierre |
-| Línea base | La publicación de una versión (flujo `create-release.yml`); las etiquetas no se examinaron (clon superficial) | Commit aprobado y registrado ([gestión de configuración](../../engineering/configuration-management.md)) |
+| Línea base | La publicación de una versión (flujo `create-release.yml`); las etiquetas no se examinaron (clon superficial) | Commit aprobado y registrado ([gestión de configuración](../../standards/configuration-management.md)) |
 
-**Lección:** un nombre con versión es correcto cuando el documento **es** el registro de esa versión y no cambiará; el documento vivo no lleva versión en su nombre. Es el mismo criterio que la [gestión de configuración](../../engineering/configuration-management.md) aplica a ehangor: la matriz de cumplimiento es canónica y sin versión; el informe de la 1.1.0 es un registro histórico.
+**Lección:** un nombre con versión es correcto cuando el documento **es** el registro de esa versión y no cambiará; el documento vivo no lleva versión en su nombre. Es el mismo criterio que la [gestión de configuración](../../standards/configuration-management.md) aplica a ehangor: la matriz de cumplimiento es canónica y sin versión; el informe de la 1.1.0 es un registro histórico.
 
 ## 7. Gobierno y contribución (§41)
 

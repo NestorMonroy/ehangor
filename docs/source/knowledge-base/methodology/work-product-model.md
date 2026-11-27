@@ -113,7 +113,7 @@ Las relaciones entre productos están en [relaciones semánticas](../traceabilit
 
 | Fuente | Lo que confirma del modelo | Lo que cambia o añade | Lo que no se adopta |
 |---|---|---|---|
-| Kaupamex ([análisis](../research/kaupamex-analysis.md)) | Jerarquía principio → estándar → procedimiento; cadena fundamento → … → evidencia; plantillas separadas de productos | El discriminador «¿sobrevive a la ejecución que lo produjo?» para separar canónicos de registros ([gestión de configuración, §5](../../engineering/configuration-management.md#5-registros-históricos-55-y-56)) | La «versión nueva al lado», que contradice la identidad persistente; el vocabulario de estados sin control |
+| Kaupamex ([análisis](../research/kaupamex-analysis.md)) | Jerarquía principio → estándar → procedimiento; cadena fundamento → … → evidencia; plantillas separadas de productos | El discriminador «¿sobrevive a la ejecución que lo produjo?» para separar canónicos de registros ([gestión de configuración, §5](../../standards/configuration-management.md#5-registros-históricos-55-y-56)) | La «versión nueva al lado», que contradice la identidad persistente; el vocabulario de estados sin control |
 | BABOK v3 ([§12](framework-integration.md#12-babok-v3-ciclo-de-vida-de-los-requisitos-111-26)) | Requisitos con atributos, trazabilidad con tipos de relación limitados | Mantenimiento, evaluación de cambios con impacto y aprobación registrada como condiciones de cambio y retirada (§7) | — |
 | PMBOK 8 ([§13](framework-integration.md#13-pmbok-8-configuración-cambios-conocimiento-y-cierre-111-27)) | Producto de trabajo y entregable como conceptos distintos | Línea base = versión **aprobada**; elemento de configuración | Reglas de nombres: PMBOK no las da |
 | GRAPPLE y UML ([§14](framework-integration.md#14-uml-en-24-horas-parte-ii-y-grapple-111-28)) | Cada acción produce un producto de trabajo con un responsable | Multiplicidades en el modelo de dominio donde el dominio las fija | Mezclar dispositivo y pasos en los casos de uso (contraejemplo del libro) |
@@ -137,7 +137,7 @@ El §3 ya fija definición, propósito, nivel, entradas y salidas, estados, rela
 | Criterios de calidad | §3 | Propiedades del artefacto (atómico, medible) |
 | Criterios de aceptación | §3 | Condición para aprobarlo: **la decisión del Responsable** sobre un artefacto que cumple sus criterios de calidad |
 | Evidencia mínima | §3 | — |
-| Condiciones de cambio | Común: solicitud `S-n` con impacto para un artefacto aprobado (BABOK 5.4) | Ver [gestión de configuración, §6](../../engineering/configuration-management.md#6-criterios-de-gestión-de-configuración-57) |
+| Condiciones de cambio | Común: solicitud `S-n` con impacto para un artefacto aprobado (BABOK 5.4) | Ver [gestión de configuración, §6](../../standards/configuration-management.md#6-criterios-de-gestión-de-configuración-57) |
 | Condiciones de retirada | Común (§3): el identificador se conserva con estado retirado o sustituido y su motivo | — |
 
 Un producto **no** se considera cualificado por tener una plantilla, ni por pasar un verificador estructural: lo está cuando cada campo de esta tabla tiene valor y su autoridad lo aprobó.

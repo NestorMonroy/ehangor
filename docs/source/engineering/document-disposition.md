@@ -1,7 +1,7 @@
 # Matriz de disposición documental
 
 - **Responsabilidad:** asignar a cada archivo de la documentación una disposición para la reorganización hacia la raíz `doc/`, con su responsabilidad, autoridad, dependencias, referencias, destino, justificación, riesgos y pruebas.
-- **Estado:** preparación de la instrucción ehangor 1.1.1 (§61), 2026-11-27. **La reorganización no se ha ejecutado**: ningún archivo se ha movido a la nueva raíz; el único renombrado de la 1.1.1 es el de la matriz de cumplimiento (§2). Las disposiciones son propuestas sujetas a la [estrategia documental](documentation-strategy.md#16-separación-de-cambios-111-62) y a la [gestión de configuración](configuration-management.md).
+- **Estado:** preparación de la instrucción ehangor 1.1.1 (§61), 2026-11-27. **La reorganización no se ha ejecutado**: ningún archivo se ha movido a la nueva raíz; el único renombrado de la 1.1.1 es el de la matriz de cumplimiento (§2). Las disposiciones son propuestas sujetas a la [estrategia documental](documentation-strategy.md#16-separación-de-cambios-111-62) y a la [gestión de configuración](../standards/configuration-management.md).
 - **Fuente y mecanismo:** los campos que decide una persona están en [`document-disposition.csv`](document-disposition.csv); formato, referencias y dependencias los mide `scripts/experiments/document_disposition.py`, que también comprueba que haya exactamente una fila por archivo (salida 1 si falta o sobra alguno) y escribe la tabla del §2.
 - **Condición de actualización:** se regenera cuando se añade, mueve o retira un documento, y siempre antes de empezar la reorganización:
 
@@ -39,9 +39,9 @@ Qué se hace con cada autoridad afectada por la 1.1.1, sin sustituciones destruc
 | Consolidar | Vocabulario y glosario en `doc/glossary.rst` al migrar ([estrategia, §12](documentation-strategy.md#12-glosario-111-49)) |
 | Archivar | Ninguna en la 1.1.1: los informes de sucesión ya están en su área histórica y declaran su naturaleza |
 | Sustituir posteriormente | El §3 de FR, como vista generada, por un catálogo canónico al atomizar ([FR, §7](../requirements/functional-requirements.md#7-autoridad-del-catálogo-111)) |
-| Crear (con responsabilidad nueva) | [Gestión de configuración](configuration-management.md), esta matriz, el [análisis de Sphinx](../knowledge-base/research/sphinx-analysis.md) y el [inventario de kaupamex-docs](../knowledge-base/research/kaupamex-inventory.md) |
+| Crear (con responsabilidad nueva) | [Gestión de configuración](../standards/configuration-management.md), esta matriz, el [análisis de Sphinx](../knowledge-base/research/sphinx-analysis.md) y el [inventario de kaupamex-docs](../knowledge-base/research/kaupamex-inventory.md) |
 
-**Renombrado de la matriz de cumplimiento**, con los siete pasos del §83: (1) identidad comprobada: misma responsabilidad, ampliada a todas las instrucciones; (2) referencias entrantes actualizadas (índice de sucesión, informe de la 1.1.0, plan de continuidad, trazabilidad); (3) historial conservado con `git mv`; (4) navegación: entrada en el índice de gestión del proyecto y retirada del de sucesión; (5) verificador dependiente actualizado (`COMPLIANCE` en `check_requirements_model.py`, con sus pruebas); (6) siete verificaciones satisfactorias; (7) disposición registrada en su §6 y en la [gestión de configuración, §5](configuration-management.md#5-registros-históricos-55-y-56).
+**Renombrado de la matriz de cumplimiento**, con los siete pasos del §83: (1) identidad comprobada: misma responsabilidad, ampliada a todas las instrucciones; (2) referencias entrantes actualizadas (índice de sucesión, informe de la 1.1.0, plan de continuidad, trazabilidad); (3) historial conservado con `git mv`; (4) navegación: entrada en el índice de gestión del proyecto y retirada del de sucesión; (5) verificador dependiente actualizado (`COMPLIANCE` en `check_requirements_model.py`, con sus pruebas); (6) siete verificaciones satisfactorias; (7) disposición registrada en su §6 y en la [gestión de configuración, §5](../standards/configuration-management.md#5-registros-históricos-55-y-56).
 
 ## 3. Matriz
 
