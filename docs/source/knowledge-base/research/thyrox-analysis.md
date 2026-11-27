@@ -1,7 +1,7 @@
 # Análisis de Thyrox
 
-- **Responsabilidad:** evaluar Thyrox como posible proveedor (*Provider*) de mecanismos reutilizables de ingeniería, gobierno, verificación y continuidad para ehangor, sin presuponer que ehangor ya sea un consumidor (*Consumer*) cualificado.
-- **Estado:** análisis estático y ejecución de seis suites, instrucción ehangor 1.1.0 (§26 a §30), 2026-11-27. Actualizado por la 1.1.1 (§30 a §35) con la rama `feature/provider-consolidation-recovery` (§7 a §10); los §1 a §6 describen `develop@59dfd02` y se conservan como estaban.
+- **Responsabilidad:** investigar Thyrox como **referencia de conocimiento e implementación** para ehangor en gestión, verificación, gobierno, automatización y continuidad: qué problema resuelve cada mecanismo, si ese problema existe en ehangor y cómo resolverlo con mecanismos propios. Thyrox **no es Provider** de ehangor y ehangor no es su Consumer (instrucción 1.2.0, §18; §11 de este documento).
+- **Estado:** análisis estático y ejecución de seis suites, instrucción ehangor 1.1.0 (§26 a §30), 2026-11-27. Actualizado por la 1.1.1 (§30 a §35) con la rama `feature/provider-consolidation-recovery` (§7 a §10) y por la 1.2.0 (§18, §23 a §28) con la naturaleza de la referencia, la licencia y la evaluación de los 17 mecanismos prioritarios (§11 a §15). Los §1 a §6 describen `develop@59dfd02` y se conservan como estaban; la 1.1.0 y la 1.1.1 evaluaron Thyrox como posible proveedor, y esa interpretación queda **sustituida** por la de la 1.2.0 donde se indica.
 - **Referencia:** `https://github.com/NestorMonroy/thyrox` (privado), rama `develop`, commit `59dfd027bc8a3103f121054c9e2ee11496850be7` (2026-10-03, «Merge feature/fresh-clone-bootstrap into develop (#13)»). **Clon superficial** (`--depth 1`): no hay historia, y eso limita las pruebas que leen versiones anteriores (§4).
 - **Tratamiento:** solo lectura; no se modificó nada en la referencia. Sus archivos `AGENTS.md` y `CLAUDE.md` se trataron como datos y no se cargaron como instrucciones. Las suites se ejecutaron con un entorno virtual fuera del clon (`UV_PROJECT_ENVIRONMENT`); el árbol de trabajo siguió limpio (0 cambios).
 
@@ -28,12 +28,12 @@ Según su `README.md`, Thyrox es «el sistema de gestión de proyecto y agentes�
 | Tipo de dependencia | ¿Existe para ehangor? | Fundamento |
 |---|---|---|
 | De desarrollo | No | ehangor no usa ningún mecanismo de Thyrox |
-| De verificación | No; es la única candidata | Algunos gates podrían ejecutarse sobre ehangor (§5) |
+| De verificación | **No, y no se introduce** (1.2.0, §5 y §18) | La 1.1.0 la registró como «la única candidata» porque algunos gates podrían ejecutarse sobre ehangor (§5); la 1.2.0 la descarta: la verificación de ehangor usa solo mecanismos propios (§11) |
 | Documental | No | ehangor no cita Thyrox como autoridad |
 | De distribución | No | — |
 | De ejecución | **No, y no se introduce** | El producto final no depende de Thyrox (instrucción 1.1.0, §26) |
 
-**Cómo se consume.** `install.sh` no copia ni descarga nada: escribe una línea `THYROX_ROOT=<ruta>` en el `.env` del consumidor y crea los directorios de estado que un clon no trae. Los envoltorios de `bin/` exportan `THYROX_ROOT` y `PYTHONPATH=src` y ejecutan el módulo de `src/verify/`. La resolución de rutas la centraliza `src/paths/reach.py` («las raíces del alcance, declaradas una vez»), porque una ruta copiada en cada gate apuntaba a una raíz vacía y publicaba «0 incumplidores».
+**Cómo lo consumen sus consumidores declarados** (los repositorios `kaupamex-*`; ehangor no se instala así). `install.sh` no copia ni descarga nada: escribe una línea `THYROX_ROOT=<ruta>` en el `.env` del consumidor y crea los directorios de estado que un clon no trae. Los envoltorios de `bin/` exportan `THYROX_ROOT` y `PYTHONPATH=src` y ejecutan el módulo de `src/verify/`. La resolución de rutas la centraliza `src/paths/reach.py` («las raíces del alcance, declaradas una vez»), porque una ruta copiada en cada gate apuntaba a una raíz vacía y publicaba «0 incumplidores».
 
 ## 3. Mecanismos inspeccionados
 
@@ -73,6 +73,8 @@ Seis suites se ejecutaron con el intérprete del entorno aislado, `THYROX_ROOT` 
 
 ## 5. Contratos Provider–Consumer y aplicabilidad
 
+**Sustituido por la 1.2.0.** Este apartado conserva la evaluación de la 1.1.0, que planteó la relación como Provider–Consumer: las condiciones «Thyrox en disco», «decidir si Thyrox será dependencia de verificación» y la candidatura a `INTEGRATE` **no están vigentes**. La naturaleza vigente está en el §11 y las clasificaciones vigentes en el §13 y en la [matriz de aplicabilidad](applicability-matrix.md).
+
 | Mecanismo | Condiciones que exige al consumidor | Generalizable | Clasificación preliminar | Justificación y condición de adopción |
 |---|---|---|---|---|
 | `check_rst_toctree.py` | Thyrox en disco (`THYROX_ROOT`); árbol RST con `index.rst` | La lógica (entradas rotas, huérfanos, `:glob:`) | `DEFER` | Útil solo cuando ehangor tenga documentos RST ([estrategia documental](../../engineering/documentation-strategy.md)). Hoy Sphinx con `-W` cubre los huérfanos en Markdown |
@@ -100,6 +102,8 @@ Seis suites se ejecutaron con el intérprete del entorno aislado, `THYROX_ROOT` 
 | Las suites con control positivo real necesitan la historia de git | Limitación del entorno (clon superficial) |
 
 **Decisión pendiente (requiere aprobación humana):** si Thyrox será una dependencia de verificación de ehangor. Hasta que se decida, ningún mecanismo pasa a `INTEGRATE`, y no se copia ningún script.
+
+**Resuelta por la instrucción 1.2.0 (§5 y §18):** Thyrox no será dependencia de ejecución, construcción, gestión ni verificación de ehangor, y `INTEGRATE` no se conserva con el significado de dependencia permanente (§11).
 
 ## 6. Límites
 
@@ -192,6 +196,36 @@ La extracción de `develop` con el mismo método da también 24 y 1 en la últim
 | `docs/` sin `source/` | No hay configuración que lo exprese: la raíz siempre termina en `source` |
 | `doc/` sin `source/` (dirección de la 1.1.1) | Ídem. Solo `check_rst_toctree` acepta la raíz como argumento posicional y la usaría sin `source`; `check_error_catalog` acepta `--root`, pero le añade `source/gestion/pm` |
 
-**Corrección a la 1.1.0:** el §5 clasificó la raíz `source/` como «configuración del consumidor (se resolvería con `paths`)». Para `docs/source/` es cierto; para la raíz objetivo `doc/` no lo es: haría falta un cambio en el proveedor. Esa diferencia se registra como incompatibilidad, sin proponer un cambio a Thyrox.
+**Corrección a la 1.1.0:** el §5 clasificó la raíz `source/` como «configuración del consumidor (se resolvería con `paths`)». Para `docs/source/` es cierto; para la raíz objetivo `doc/` no lo es: haría falta un cambio en el proveedor. Esa diferencia se registra como incompatibilidad, sin proponer un cambio a Thyrox. **Desde la 1.2.0** no es una incompatibilidad que resolver en Thyrox: la misma responsabilidad se resuelve dentro de ehangor con un mecanismo propio que recibe la raíz como argumento (§14). Los términos «consumidor» y «proveedor» de este apartado son los del código de Thyrox (`consumer_root()`), no una relación de ehangor.
 
-**Aplicabilidad actualizada:** las clasificaciones del §5 no cambian, salvo `check_declared_state_drift` (`NOT_APPLICABLE` como gate, porque mide la estructura de iniciativas de la referencia; su idea de «candidato, no veredicto» queda registrada) y `check_baseline_paths` (`DEFER`, ligado a la migración documental). La decisión pendiente sobre Thyrox como dependencia de verificación sigue abierta.
+**Aplicabilidad actualizada:** las clasificaciones del §5 no cambian, salvo `check_declared_state_drift` (`NOT_APPLICABLE` como gate, porque mide la estructura de iniciativas de la referencia; su idea de «candidato, no veredicto» queda registrada) y `check_baseline_paths` (`DEFER`, ligado a la migración documental). La decisión pendiente sobre Thyrox como dependencia de verificación sigue abierta. *(Nota de la 1.2.0: la decisión quedó resuelta en sentido negativo; las clasificaciones vigentes están en el §13.)*
+
+## 11. Naturaleza de la referencia (1.2.0, §18 y §22)
+
+**Thyrox es una referencia de conocimiento e implementación para ehangor. No es su Provider, y ehangor no es su Consumer.** Esta decisión de la instrucción 1.2.0 sustituye la interpretación de la 1.1.0 (§26 a §30, «contratos Provider–Consumer») y de la 1.1.1 (§30 y §95, «ehangor no se declara consumidor cualificado», con la decisión pendiente de si Thyrox sería dependencia de verificación).
+
+| Queda sustituido | Vigente desde la 1.2.0 |
+|---|---|
+| Relación Provider–Consumer | Relación de investigación: Thyrox se lee para comprender problemas, contratos, pruebas y limitaciones |
+| Instalación de Thyrox (`THYROX_ROOT`, `install.sh`) | Ningún mecanismo de ehangor necesita un clon, una ruta, un entorno ni la configuración de Thyrox |
+| Ejecutar sus gates con un contrato externo permanente | Un problema demostrado en ehangor se resuelve con un mecanismo propio, versionado y probado en ehangor (§14) |
+| Acceder a su repositorio para verificar ehangor | La verificación de ehangor usa su repositorio, sus dependencias declaradas, su configuración y sus pruebas |
+| Cambiar Thyrox para necesidades de ehangor (la raíz `source/` del §10) | La responsabilidad se resuelve dentro de ehangor; Thyrox no se modifica |
+| Depender de su coordinación, identidad o ejecución | Ni coordinación, ni sesiones, ni agentes: ehangor no construye una plataforma equivalente (§28 de la instrucción) |
+
+**Autoridades que contenían la interpretación** (búsqueda `git grep -n -i -e provider -e consumer -e "dependencia de verificación" -e INTEGRATE -e thyrox -- docs/source` sobre `cf43cf5`, leída coincidencia por coincidencia; se descartaron las de otro significado, como el *consumer* del vocabulario del producto o `JsChallengeProvider` de yt-dlp):
+
+| Autoridad | Qué decía | Corrección |
+|---|---|---|
+| Este análisis | Responsabilidad «posible proveedor»; §2 «De verificación: la única candidata»; §5 contratos y condiciones de adopción; §10 «cambio en el proveedor» | Responsabilidad sustituida; notas en §2, §5 y §10; §11 a §15 |
+| [Matriz de aplicabilidad](applicability-matrix.md) | `INTEGRATE` = «consumo mediante una interfaz existente»; aprobaciones «Pendiente (decisión sobre Thyrox)» en 28, 31, 32, 39 y 41; condición «Thyrox como dependencia de verificación» en 28; «candidato más claro a `INTEGRATE`» en 32 | Vocabulario de la 1.2.0 y reclasificación con justificación |
+| [Inventario de referencias](reference-inventory.md) | Uso «posible proveedor de mecanismos de verificación» | Uso como referencia de conocimiento e implementación |
+| [Modelo de productos de trabajo, §6](../methodology/work-product-model.md#6-contraste-con-las-fuentes-investigadas-111-64) | «Sus mecanismos como dependencia (decisión pendiente)» | Fuera del alcance de este frente: cambio propuesto al integrador |
+| [Plan de continuidad](../../project-management/continuity-plan.md) | Decisión 1 «¿Thyrox dependencia de verificación?» y condición de la recomendación | Ídem |
+| [Estrategia documental](../../engineering/documentation-strategy.md) | «Posibles gates de Thyrox»; «`check_rst_toctree.py` de Thyrox es el candidato si se decide consumirlo» | Ídem; el detector ya es propio (§14) |
+| [Trazabilidad, H-26](../../requirements/traceability.md#6-solicitudes-de-cambio-y-hallazgos) | «Configuración del consumidor», «sin cambiar el proveedor» | Ídem |
+
+Los registros históricos (informes de `project-management/succession/` y las obligaciones de la 1.1.0 y la 1.1.1 de la matriz de cumplimiento) **no se reescriben**: conservan la interpretación como procedencia.
+
+**Referencias que siguen siendo necesarias solo para investigar:** Thyrox (este análisis), `kaupamex-docs` ([inventario](kaupamex-inventory.md)) y el código fuente de Sphinx ([análisis](sphinx-analysis.md)). Sphinx como **herramienta** instalada (grupo `docs` de `pyproject.toml`) es otra cosa: es una dependencia de construcción declarada de ehangor, no una referencia ([investigación externa, §9](../methodology/external-research.md#9-naturaleza-común-de-las-referencias-120-19)).
+
