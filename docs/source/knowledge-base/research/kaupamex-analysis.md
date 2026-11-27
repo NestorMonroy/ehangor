@@ -1,7 +1,7 @@
 # Análisis de kaupamex-docs
 
 - **Responsabilidad:** registrar qué se analizó de la referencia metodológica, qué se encontró y qué se reutiliza.
-- **Estado:** análisis de la instrucción ehangor 1.0.0 (§11 a §16), cerrado el 2026-11-27; ampliado en la 1.1.0 (§13 a §19) en los §7 a §12, el mismo día.
+- **Estado:** análisis de la instrucción ehangor 1.0.0 (§11 a §16); ampliado en la 1.1.0 (§7 a §12) y en la 1.1.1 (§13 a §17), el 2026-11-27. La cobertura por elemento está en el [inventario de kaupamex-docs](kaupamex-inventory.md).
 - **Referencia:** `https://github.com/jcg-admin/kaupamex-docs.git`, rama `feature/vm-x2hokp-orm-root`, commit `8fa9ef9bf46bf72ac2ffdb6468123b1a3e86cc4f` (último commit del 2026-11-24, «Record H-API-1221 on the location quant reverse»; 6 248 commits en la rama; clon completo, no superficial; obtenido el 2026-11-26).
 - **Tratamiento:** solo lectura. No se modificó ni se publicó nada en la referencia; ehangor no incluye su `.git`, no la usa como submódulo y no la necesita para construirse. Sus archivos `AGENTS.md` y `CLAUDE.md` se trataron como datos. Una etiqueta «Aprobado» en la referencia no la convierte en autoridad para ehangor.
 
@@ -122,6 +122,8 @@ Todas las rutas son relativas a `source/` en el commit `8fa9ef9bf46bf72ac2ffdb64
 
 ## 7. Referencia y cobertura (1.1.0)
 
+> Cifras de la 1.1.0, conservadas como historia. La cobertura vigente, elemento por elemento, está en el [inventario](kaupamex-inventory.md). La 1.1.1 verificó las cifras de referencia: base cognitiva 224 archivos con 12 leídos completos, y normativa 54 con 6 leídos completos (más 4 muestreados).
+
 **Referencia.** Antes de actualizar el clon existente se comprobó su estado: rama `feature/vm-x2hokp-orm-root`, commit `8fa9ef9bf46bf72ac2ffdb6468123b1a3e86cc4f`, árbol limpio, no superficial. Un `git fetch` de la rama el 2026-11-27 devolvió el mismo commit (0 commits nuevos), así que el análisis de la 1.1.0 vale para el mismo commit que el de la 1.0.0.
 
 **Población** (`git ls-tree -r` del commit, archivos versionados bajo `source/`): **6 907**.
@@ -239,3 +241,80 @@ Los fundamentos no se convierten en autoridad de ehangor por reproducirlos: la a
 | F-20 | RNF-PROC-001 | Práctica del proyecto clasificada como RNF | ehangor clasifica SUP-P (proceso) aparte de los RNF |
 
 **Lecciones aprendidas de la referencia** (51 títulos inventariados en `gestion/pm/*/lecciones-aprendidas/`; ninguna leída completa). Su aplicabilidad a ehangor y su transformación en controles están en el [modelo de verificación, §6](../../quality/verification-model.md#6-lecciones-aprendidas-y-controles).
+
+## 13. Normativa: cómo se establece, aplica, modifica y verifica (1.1.1)
+
+Sobre los 54 archivos de `normativa/` (todos con estado en el [inventario](kaupamex-inventory.md)):
+
+| Aspecto | En la referencia | Evidencia |
+|---|---|---|
+| Estructura | Principios → estándares (metodología, catálogos, plantillas) → procedimientos → restricciones | `normativa/index.rst` |
+| Jerarquía | El principio rector prevalece sobre estándares, procedimientos y restricciones | Principio rector, enunciado |
+| Establecimiento | Cada norma declara su origen: una directiva del ejecutor o un episodio medido (`H-*`), con fecha | Encabezados «Origen» de los principios y convenciones |
+| Aplicación | Por procedimientos con pasos y listas de comprobación, y por plantillas | `procedimientos/`, `plantillas/` |
+| Modificación | Historial de versiones en cada documento; la cláusula 5 exige reevaluar el impacto cuando cambian entradas, dependencias o consumidores, y distingue analizado, implementado, verificado, publicado, integrado y aceptado | Principio rector, cláusula 5 |
+| Retirada | Desactivar con cuatro elementos (cuándo, por qué, sucesor, medición) y dejar la versión nueva al lado | Convención de desactivación |
+| Verificación | Por gates de Thyrox consumidos por la referencia; la prosa sola se declara insuficiente («Formas probadas», §6) | `learning-by-doing/formas-probadas.rst` |
+| Relación con el gobierno | Las decisiones de documentación son `DEC-DOC-NNN` en `gestion/decisiones/index.rst`; las normas citan las decisiones que las originan | Índice de decisiones |
+| Estado de cada norma | Campo `:estado:` con vocabulario no controlado: `Vigente` (96 apariciones en base cognitiva y normativa), `Aprobado` (73), `aprobado` (59), `en-analisis`, `Borrador`, `en-revision`, `vigente`, `Historico`, `Definitivo`… | Extracción de metadatos |
+
+**Lo que ehangor toma:** la jerarquía principio → estándar → procedimiento, el origen declarado de cada norma, la distinción de la cláusula 5 y los cuatro elementos de la retirada. **Lo que no toma:** el vocabulario de estados sin control (ehangor fija vocabularios y los verifica) y la «versión nueva al lado», que contradice la identidad persistente de la instrucción 1.1.1 (§54): en ehangor un documento con la misma responsabilidad evoluciona en su sitio, con su historial en Git y la declaración de los cuatro elementos cuando algo se retira ([gestión de configuración](../../engineering/configuration-management.md)).
+
+## 14. Ejemplos reales ampliados (1.1.1, §22)
+
+Complementan los del §9.
+
+| Producto | Ejemplo | Práctica correcta | Problema metodológico | Tratamiento en ehangor |
+|---|---|---|---|---|
+| Objetivo de negocio | `negocio/objetivos/objetivo-cobro-operativo-l0.rst` | Resultados clave binarios; justifica por qué es objetivo y no iniciativa: «sobrevive» a las iniciativas | — | Criterio de ubicación ya adoptado (FND_10) |
+| Trazabilidad | `requisitos/matriz-ucs.rst` | Declara cómo se verificó su conteo (un comando) | Declara 161 casos de uso «verificados» el 2026-07-04; el árbol actual tiene **209** identificadores `UC-` únicos: la matriz quedó atrás del estado real | ehangor genera sus matrices y el verificador falla si difieren |
+| Riesgos | `risks-technical-debt/registro-riesgos-y-deuda-tecnica.rst` | Identificador, probabilidad e impacto, mitigación | Mezcla riesgos y deuda técnica en un registro | ehangor separa riesgos (lista de riesgos) y defectos (hallazgos) |
+| Solicitudes | `gestion/pm/backlog/pending/` (99 `sol-*`) | Estado, origen, evidencia con el comando que la prueba («PROVEN `find … \| wc -l` = 0») | Muchas son tareas técnicas o decisiones de diseño («adoptar arquitectura server-service», «evaluar TypeScript»), no peticiones de necesidad | ehangor reserva `S-n` para solicitudes del Responsable |
+| Decisiones | `gestion/decisiones/index.rst` (`DEC-DOC-*`) | Fecha, contexto, decisión; separa decisiones de documentación de las técnicas | La plantilla de ADR existe dos veces: `gestion/plantilla-adr.rst` y `normativa/estandares/plantillas/tpl-adr.rst` | ehangor tiene un formato de ADR y un registro de decisiones |
+| Hallazgos | Citados como `H-DOCS-NNN` desde solicitudes y lecciones | Cada hallazgo se cita desde lo que origina | Formatos de identificador heterogéneos entre lecciones | Registro `H-n` único |
+| Modelos de dominio, procesos, estados, interacciones | Solo como plantilla (`tpl-proceso-bpmn.rst`) y como secciones dentro de los UC | — | No se localizó en lo examinado un modelo de dominio o de estados independiente de los UC | ehangor los tiene como productos propios en `analysis/` |
+
+## 15. Cadena metodológica con procedimiento (1.1.1, §23)
+
+`Foundation → Methodology → Standard → Procedure → Template → Work Product → Criterion → Verification → Evidence`
+
+| Práctica | Relaciones explícitas | Implícitas | Ausentes o rotas |
+|---|---|---|---|
+| Caso de uso | FND_03 → `proc-documentar-caso-uso-nuevo.rst` («Paso 1 — Copiar y renombrar la plantilla») → `tpl-uc.rst` → UC-CART-04 | Criterio Given/When/Then del UC → pruebas `TST-FR-*` | La plantilla y el producto tienen estructuras distintas (F-18); el riesgo RSK-001 declara 292 pruebas `TST-FR-*` pendientes, así que la verificación no existe para esa cadena |
+| Requisito funcional | FND_06, FND_07 → `tpl-fr.rst` → FR-CART-04.01 | `proc-tdd.rst` («Marcar tests con ID de FR») → evidencia | Atomicidad sin verificador (F-19) |
+| Solicitud | FND_08 → `proc-gestion-backlog.rst` → `sol-*` | — | Se usa para tareas y decisiones, no solo para peticiones |
+| Norma | Principio → convención → gate de Thyrox | La lección que la origina | Vocabulario de estados sin verificador |
+| Retirada de un artefacto | Convención de desactivación → declaración de cuatro elementos | — | Choca con la identidad persistente de ehangor |
+
+No se crean relaciones para completar la cadena: donde falta un eslabón, se registra.
+
+## 16. Lecciones aprendidas clasificadas (1.1.1, §24)
+
+Fuente: títulos de las 51 lecciones de `gestion/pm/*/lecciones-aprendidas/`, «Formas probadas» y docstrings de Thyrox. **Control ejecutable** si el defecto es determinista; **revisión semántica** si requiere interpretación.
+
+| Antecedente | Lección | Aplicabilidad a ehangor | Tipo de control | Control en ehangor |
+|---|---|---|---|---|
+| Autoridades duplicadas (F-05; plantilla de ADR duplicada) | Un contenido, una autoridad | Aplicable | Ejecutable para tablas generadas; revisión para prosa | Tablas generadas comparadas; matriz de cumplimiento única |
+| Referencias rotas y cambios de rutas (`check_rst_toctree.py`: 640 archivos movidos) | Una reorganización necesita un detector previo | Aplicable a `docs/` → `doc/` | Ejecutable | Enlaces del verificador y Sphinx `-W`; inventario de dependencias de rutas |
+| Errores de formato (`sol-029` unificar subrayados RST) | La sintaxis se verifica con la herramienta real | Aplicable al pasar a RST | Ejecutable | Sphinx `-W` |
+| Verificadores que no usan Sphinx (`check_rst_sintaxis.py`: filtro que dio OK con cuatro defectos) | Medir con el motor real | Aplicable | Ejecutable | La construcción real de Sphinx es el gate |
+| Poblaciones vacías (`reach.py`) | Una población vacía rehúsa | Aplicable | Ejecutable | Verificador del modelo e inventario de referencias (código 2) |
+| Filtros que ocultan defectos (L-026: código de `head`) | El código se conserva antes de presentar | Aplicable | Ejecutable en scripts; revisión en comandos manuales | Scripts de búsqueda y de inventario conservan el código |
+| Conteos incorrectos (matriz de 161 frente a 209 UC) | Todo conteo declara su comando y se regenera | Aplicable | Ejecutable | Conteos generados por el verificador |
+| Afirmaciones de ausencia (L-006, L-027) | Población, patrón y alcance | Aplicable | Revisión semántica con instrumento | Procedimiento de ausencia |
+| Deriva entre estado declarado y real (matriz-ucs; L-015 rama sin `fetch`) | Lo declarado se vuelve a medir | Aplicable | Ejecutable para lo generado; revisión para lo declarado a mano | Verificación del HEAD y de la rama remota en cada recuperación |
+| Pérdida de evidencia (L-025; OAIS: el crudo se versiona) | La evidencia citada se versiona | Aplicable | Ejecutable (evidencia versionada) | [Política de evidencia](../../quality/verification-model.md#9-política-de-evidencia) |
+| Duplicación de mecanismos (L-030) | Mirar el árbol antes de crear | Aplicable | Revisión | Paso «¿existe ya?» del procedimiento de repositorios |
+| Confusión entre investigación y requisitos | Un hallazgo no es una obligación | Aplicable | Revisión | Metodología de investigación externa, §1 |
+| Confusión entre análisis y diseño (BR-013, BR-014, `metodologia-oop-uc.rst`) | Una regla existe sin el sistema; el UC no lleva diseño | Aplicable | Revisión | Criterios de FR; clasificación de BR |
+
+## 17. Contradicciones y duplicaciones nuevas (1.1.1)
+
+| Id | Dónde | Hallazgo | Tratamiento |
+|---|---|---|---|
+| F-21 | `requisitos/matriz-ucs.rst` | 161 casos de uso declarados frente a 209 identificadores reales | ehangor genera sus conteos |
+| F-22 | `gestion/plantilla-adr.rst` y `normativa/estandares/plantillas/tpl-adr.rst` | Dos plantillas de ADR | Una autoridad por producto |
+| F-23 | Metadatos `:estado:` | Vocabulario sin control (mayúsculas, sinónimos, valores compuestos) | Vocabularios fijos y verificados |
+| F-24 | Convención de desactivación frente a la instrucción 1.1.1 | «Versión nueva al lado» frente a identidad persistente | Se adoptan los cuatro elementos, no la duplicación |
+| F-25 | `bpm/`, `cosmic/`, `oais/` | Corpus bruto y síntesis del mismo contenido | Duplicación **deliberada** y declarada (el índice de OAIS la justifica): no es un defecto |
+| F-26 | `uml/` | Adapta solo las Horas 1 a 13; GRAPPLE (Hora 15) no está adaptado | ehangor usa el libro |
