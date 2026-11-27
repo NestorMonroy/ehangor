@@ -1,0 +1,47 @@
+# Registro de dependencias
+
+- **Responsabilidad:** las dependencias externas que ehangor usa realmente: qué son, de dónde salen, cómo se verifican y qué capacidad aportan.
+- **Estado:** registro de la instrucción ehangor 1.0.0 (§67 a §72), comprobado el 2026-11-27 contra `uv.lock`, el manifiesto de ffmpeg y el entorno de desarrollo (Linux x86_64).
+
+## 1. Registro
+
+| Dependencia | Naturaleza | Versión | Procedencia | Plataforma y arquitectura | Licencia | Integridad | Descubrimiento | Capacidad requerida | Pruebas | Restricciones |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Python | Intérprete | ≥ 3.11 (`requires-python`); 3.13.18 en desarrollo | El que uv descarga o encuentra | Windows x64, Linux x86_64 (`[tool.uv] environments`) | PSF | Gestionada por uv | uv | Ejecutar el producto | Todas | Sin Python preinstalado obligatorio (UC-01) |
+| uv | Gestor de entorno | La que instale el User; 0.11.32 en desarrollo; el backend de construcción es `uv_build>=0.11,<0.12` | Instalación del User | Ambas | MIT o Apache 2.0 | — | `PATH` | Instalar versiones exactas de `uv.lock` | Hook `pre-push` y gates | ADR-0003 |
+| yt-dlp | Librería | `2026.11.23` (fijada, ADR-0002) | PyPI, por `uv.lock` | Independiente | The Unlicense | Hash de `uv.lock` | Import (solo `media_extraction`) | Extracción, selección de formatos, descarga, postprocesadores | `tests/media_extraction` (contrato y servidor local) | Procedimiento de actualización (SUP-S01) |
+| yt-dlp-ejs | Librería (extra `default`) | 0.8.0 | PyPI | Independiente | Según su paquete | Hash de `uv.lock` | Import por yt-dlp | Resolver retos de JavaScript de YouTube | Indirectas | Cambia con yt-dlp |
+| deno | Programa (extra `deno`, rueda de PyPI) | 2.9.8 | PyPI | Ruedas por plataforma | MIT | Hash de `uv.lock` | Paquete `deno` del entorno | Ejecutar el JavaScript que yt-dlp-ejs necesita | `diagnose` (UC-01) | — |
+| Otras transitivas de yt-dlp | Librerías | brotli 1.2.1, certifi 2026.11.20, mutagen 1.48.1, pycryptodomex 3.24.2, requests 2.34.2, urllib3 2.8.0, websockets 17.4 | PyPI | Según su paquete | Según su paquete | Hash de `uv.lock` | Import | Red, cifrado, metadatos | Indirectas | Cambian con yt-dlp |
+| ffmpeg y ffprobe (Windows) | Programas de terceros | `n9.0.2-39-g7adfbe40dc` (`win64-lgpl-shared`) | Release fechada de BtbN `autobuild-2026-10-31-12-59` | Windows x64 | LGPL v3 o posterior (comprobada en los binarios) | SHA-256 del zip y de cada archivo en [el manifiesto](https://github.com/NestorMonroy/ehangor/blob/main/third_party/ffmpeg/SOURCE.md); caché por tamaño y fecha | Orden de ADR-0006: `ffmpeg_path`, build gestionada, `PATH` | Unir audio y video (Merger), extraer audio (FFmpegExtractAudio), comprobar resultados (ffprobe) | `tests/ffmpeg_discovery`, `tests/test_acquire_ffmpeg.py`; pruebas `windows` de arranque | Obtenida con `scripts.acquire_ffmpeg`; nunca versionada (ADR-0038) |
+| DLL de la build | Bibliotecas compartidas | `avcodec-63`, `avdevice-63`, `avfilter-12`, `avformat-63`, `avutil-61`, `swresample-7`, `swscale-10` | Las de la build | Windows x64 | LGPL v3 o posterior | SHA-256 del manifiesto | Junto a `ffmpeg.exe` | Las de ffmpeg | Las de la build | Sustituibles por otras compiladas desde el código fuente |
+| ffmpeg y ffprobe (Linux, desarrollo) | Programas del sistema | 6.1.1 en el entorno de desarrollo | Paquete del sistema | Linux x86_64 | Según la distribución | No se verifica (fuente `SYSTEM_PATH`, «version not validated») | `PATH` | Las mismas | Pruebas de integración de `tests/command_line` | No es evidencia de la build de Windows |
+| SQLite | Biblioteca del intérprete | 3.53.1 en desarrollo | Módulo `sqlite3` de Python | Ambas | Dominio público | — | Stdlib | Cola persistente | `tests/job_storage` | Solo `run` cambia el estado (SUP-C04) |
+| Sistema operativo | Plataforma | Windows 10/11 x64 (objetivo); Linux (desarrollo) | — | — | — | — | — | Procesos de los workers; Job Objects en Windows; grupos de procesos en POSIX | `tests/workers`; pruebas `windows` | Smart App Control desactivado (ADR-0026) |
+
+Las herramientas de desarrollo (Ruff, mypy, import-linter, pytest, Sphinx, Furo, MyST, sphinxcontrib-mermaid) están fijadas en `uv.lock` por los grupos `dev` y `docs`; no las usa el producto.
+
+## 2. Equivalencia de ffmpeg (§72)
+
+| Comprobación | Linux (este entorno) | Windows |
+|---|---|---|
+| `ffmpeg -version` y `ffprobe -version` | El localizador lee la versión del ffmpeg del `PATH` (6.1.1) en `diagnose` y en `run` | Pruebas `windows` de arranque de la build gestionada; no ejecutadas aquí |
+| Configuración de la build | — | Lectura estática de los binarios: `LGPL version 3 or later`, `--enable-version3`, sin `--enable-gpl` ni `--enable-nonfree` |
+| Unión de audio y video | `test_separate_video_and_audio_are_merged_with_ffmpeg` (MPEG-4 y AAC) y `test_audio_only_never_reuses_or_deletes_the_video_of_another_job` (WebM: VP9 y Opus), con un servidor local | Pendiente de la campaña |
+| Extracción de audio | `test_audio_only_keeps_only_the_audio` (FFmpegExtractAudio) | Pendiente de la campaña |
+| Remux | **No aplica al alcance implementado:** el producto no configura conversión de contenedor; pertenece a UC-02 (contenedor y conversión), sin implementar | — |
+| Integridad de los resultados | Las pruebas comprueban con ffprobe los streams del archivo final | Pendiente de la campaña |
+| Cancelación con ffmpeg en curso | Pruebas de terminación del árbol de procesos (`tests/workers`) con grupos de procesos POSIX | Job Objects: pendiente de la campaña (ADR-0029) |
+| Procedencia e integridad de la build | — | Descarga del 2026-11-27 desde la URL fechada: SHA-256 del zip y de los 9 archivos de `bin/` y de `LICENSE.txt` coinciden con el manifiesto (prueba `network`) |
+
+**Declaración:** no hubo un entorno Windows real en esta instrucción. Las pruebas de Linux usan otro ffmpeg (6.1.1, del sistema) y no son evidencia del comportamiento de la build de Windows.
+
+## 3. Pendiente de cualificación
+
+| Elemento | Pendiente | Asociado a |
+|---|---|---|
+| Build de ffmpeg | Adecuación comercial: licencias de cada biblioteca enlazada (por ejemplo, `libopenh264`) y derechos sobre códecs. El nombre `lgpl` no basta (§69) | H-10; D-18 y R-29 (recodificación) |
+| Build de ffmpeg | Arranque y capacidades en Windows | Campaña de Windows (no iniciada) |
+| yt-dlp, yt-dlp-ejs, deno | Actualización controlada y reversible | UC-27, BR-44, D-8 |
+| Firma de los binarios | Los binarios que el proyecto ejecuta no están firmados | ADR-0026 |
+| Plataformas móviles | Disponibilidad de ffmpeg y de un intérprete | H3, H4; diseño, Parte 3, §18.9 |

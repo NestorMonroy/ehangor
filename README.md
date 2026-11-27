@@ -2,7 +2,7 @@
 
 Descargador de contenidos multimedia con cola persistente, construido sobre la librería yt-dlp. Encola, ejecuta, cancela, reintenta y reanuda descargas desde la línea de comandos; la primera plataforma es Windows x64.
 
-ehangor es el producto sucesor de `queued-media-downloader` (commit `d40f2d1b621c53b7fa1f45beb4294aeff5154e93`), con historia Git independiente. La procedencia está registrada en su primer commit y en [ADR-0037](docs/source/architecture/decisions/adr-0037-product-identity-ehangor.md).
+ehangor es el producto sucesor de `queued-media-downloader` (commit `d40f2d1b621c53b7fa1f45beb4294aeff5154e93`), con historia Git independiente. La procedencia está en la [sucesión](docs/source/project-management/succession/index.md).
 
 ## Instalación
 
@@ -51,14 +51,15 @@ uv run sphinx-build -W --keep-going -b html docs/source docs/build/html
 
 | Sección | Contenido |
 |---|---|
-| [Negocio](docs/source/business/index.md) | Modelo de negocio, propuesta de valor y modelo comercial |
+| [Negocio](docs/source/business/index.md) | Objetivos, modelo de negocio, propuesta de valor y modelo comercial |
 | [Producto](docs/source/product/index.md) | Visión y hoja de ruta |
-| [Requisitos](docs/source/requirements/index.md) | Reglas, casos de uso y requisitos suplementarios |
+| [Análisis](docs/source/analysis/index.md) | Contexto, actores, procesos, capacidades, dominio y comportamiento |
+| [Requisitos](docs/source/requirements/index.md) | Reglas, requisitos de negocio, casos de uso, requisitos funcionales y suplementarios, trazabilidad |
 | [Arquitectura](docs/source/architecture/index.md) | Diseño, arquitectura objetivo y decisiones (ADR) |
-| [Ingeniería](docs/source/engineering/index.md) | Caso de desarrollo y procedimientos |
-| [Gestión del proyecto](docs/source/project-management/index.md) | Gobierno, riesgos y planes |
+| [Ingeniería](docs/source/engineering/index.md) | Caso de desarrollo, dependencias y procedimientos |
+| [Gestión del proyecto](docs/source/project-management/index.md) | Gobierno, riesgos, planes, continuidad y sucesión |
 | [Calidad](docs/source/quality/index.md) | Experimentos y evidencia |
-| [Material de referencia](docs/source/knowledge-base/references/index.md) | Guías de clean code y principios de nombres |
+| [Base de conocimiento](docs/source/knowledge-base/index.md) | Fundamentos, metodología y material de referencia |
 
 ## Licencia
 

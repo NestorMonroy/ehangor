@@ -13,6 +13,12 @@ USE_CASE = """# UC-01: Encolar
 - **Estado:** aceptado (Responsable). Implementación: parcial.
 - **Verificación:** pruebas automáticas en desarrollo.
 
+## Flujo básico
+
+1. El User ejecuta `encolar` (ver [UC-01](uc-01-enqueue.md)).
+2. El sistema valida la URL | sin errores.
+3. Durante la extracción, el worker publica el título.
+
 ## Flujos alternativos
 
 - **A1. Uno vigente:** `[estado: implementado]` con los valores por defecto.
@@ -77,6 +83,7 @@ ROADMAP = """# Hoja de ruta
 
 PLAN_PATH = "docs/source/project-management/iteration-plan-e3.md"
 GOVERNANCE_PATH = "docs/source/project-management/governance.md"
+FUNCTIONAL_PATH = "docs/source/requirements/functional-requirements.md"
 GOVERNANCE = """# Gobierno
 
 <!-- decision-register:start -->
@@ -133,6 +140,11 @@ def repository(tmp_path: Path) -> Path:
         DESIGN,
     )
     write(tmp_path / "docs/source/project-management/iteration-plan-e3.md", PLAN)
+    write(
+        tmp_path / FUNCTIONAL_PATH,
+        "# FR\n\n<!-- functional-requirements:start -->\n"
+        "<!-- functional-requirements:end -->\n",
+    )
     write(tmp_path / GOVERNANCE_PATH, GOVERNANCE)
     write(tmp_path / ROADMAP_PATH, ROADMAP)
     subprocess.run(
@@ -199,7 +211,9 @@ def test_a_broken_link_in_third_party_material_is_reported_but_does_not_fail(
     assert "third-party (not modified, not failing): 1" in result.stdout
 
 
-@pytest.mark.parametrize("reference", ["BR-07", "SUP-X09", "D-9", "R-55", "UC-44"])
+@pytest.mark.parametrize(
+    "reference", ["BR-07", "SUP-X09", "D-9", "R-55", "UC-44", "FR-01.9"]
+)
 def test_an_undefined_identifier_fails(repository: Path, reference: str) -> None:
     write(repository / "docs/source/notes.md", f"Ver {reference}.\n")
 
@@ -645,3 +659,118 @@ def test_a_missing_decision_register_fails(repository: Path) -> None:
     (repository / GOVERNANCE_PATH).unlink()
 
     assert "governance.md: missing" in check(repository).stdout
+
+
+def test_fr_are_derived_only_from_steps_of_the_system(repository: Path) -> None:
+    catalog = (repository / FUNCTIONAL_PATH).read_text("utf-8")
+
+    assert "| FR-01.2 | UC-01 paso 2 | El sistema valida la URL \\| sin errores." in (
+        catalog
+    )
+    assert "| FR-01.3 | UC-01 paso 3 | Durante la extracción, el worker" in catalog
+    assert "FR-01.1" not in catalog
+    assert "Pasos de flujos básicos: **3**" in catalog
+
+
+def test_a_cited_fr_must_exist(repository: Path) -> None:
+    write(repository / "docs/source/notes.md", "Ver FR-01.2 y FR-01.3.\n")
+
+    assert check(repository).returncode == 0
+
+
+def test_an_outdated_fr_catalog_fails_until_it_is_regenerated(
+    repository: Path,
+) -> None:
+    use_case = repository / "docs/source/requirements/use-cases/uc-01-enqueue.md"
+    use_case.write_text(
+        USE_CASE.replace("El sistema valida la URL", "El sistema normaliza la URL"),
+        encoding="utf-8",
+    )
+
+    result = check(repository)
+
+    assert result.returncode == 1
+    assert "functional-requirements is out of date" in result.stdout
+    subprocess.run(
+        [sys.executable, str(SCRIPT), "--root", str(repository), "--write"],
+        check=True,
+        capture_output=True,
+        timeout=60,
+    )
+    assert check(repository).returncode == 0
+    assert "normaliza" in (repository / FUNCTIONAL_PATH).read_text("utf-8")
+
+
+def test_a_fr_catalog_without_markers_fails(repository: Path) -> None:
+    write(repository / FUNCTIONAL_PATH, "# FR\n")
+
+    result = check(repository)
+
+    assert result.returncode == 1
+    assert "missing functional-requirements markers" in result.stdout
+
+
+def write_traceability(
+    root: Path, capabilities: str = "| C01 | Encolar | UC-01 |"
+) -> None:
+    write(
+        root / "docs/source/requirements/business-requirements.md",
+        "# BReq\n\n| BReq-01 | Encolar | UC-01 |\n",
+    )
+    write(
+        root / "docs/source/analysis/processes.md", "# P\n\n| P1 | Obtener | UC-01 |\n"
+    )
+    write(root / "docs/source/analysis/capabilities.md", f"# C\n\n{capabilities}\n")
+    write(
+        root / "docs/source/requirements/traceability.md",
+        "# T\n\n<!-- traceability-matrix:start -->\n<!-- traceability-matrix:end -->\n",
+    )
+    subprocess.run(
+        [sys.executable, str(SCRIPT), "--root", str(root), "--write"],
+        check=False,
+        capture_output=True,
+        timeout=60,
+    )
+
+
+def test_the_traceability_matrix_relates_each_use_case(repository: Path) -> None:
+    write_traceability(repository)
+
+    matrix = (repository / "docs/source/requirements/traceability.md").read_text(
+        "utf-8"
+    )
+    assert check(repository).returncode == 0
+    assert "| UC-01 | aceptado | BReq-01 | P1 | C01 | 2 | 1 | 2 | 1 |" in matrix
+
+
+def test_ranges_of_use_cases_count_as_relations() -> None:
+    module = load_script()
+
+    assert module.use_cases_in("UC-33 a UC-35; UC-41") == {
+        "UC-33",
+        "UC-34",
+        "UC-35",
+        "UC-41",
+    }
+
+
+def test_a_use_case_without_capability_fails(repository: Path) -> None:
+    write_traceability(repository, capabilities="| C01 | Otra cosa | UC-02 |")
+
+    result = check(repository)
+
+    assert result.returncode == 1
+    assert "UC-01 has no capability" in result.stdout
+
+
+def test_an_outdated_traceability_matrix_fails(repository: Path) -> None:
+    write_traceability(repository)
+    write(
+        repository / "docs/source/requirements/business-requirements.md",
+        "# BReq\n\n| BReq-01 | Encolar | UC-01 |\n| BReq-02 | Más | UC-01 |\n",
+    )
+
+    result = check(repository)
+
+    assert result.returncode == 1
+    assert "traceability-matrix is out of date" in result.stdout

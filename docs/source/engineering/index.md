@@ -6,6 +6,7 @@ Cómo se construye y se mantiene ehangor: el caso de desarrollo (proceso), y los
 :maxdepth: 1
 
 development-case
+dependency-register
 validation-use-case-model
 yt-dlp-update-procedure
 ```

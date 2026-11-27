@@ -1,0 +1,149 @@
+# Trazabilidad
+
+- **Responsabilidad:** navegar de las necesidades a la evidencia y de la evidencia a las necesidades; registrar la completitud del análisis y las solicitudes y hallazgos de la transición.
+- **Estado:** establecida en la instrucción ehangor 1.0.0 (§35, §54 a §57). La matriz descendente del §3 se **genera** desde las relaciones canónicas (catálogo de BReq, modelo de procesos, modelo de capacidades y especificaciones) con `uv run python scripts/check_requirements_model.py --write`, y la verificación `requirements` falla si un caso de uso no tiene BReq, proceso o capacidad, o si la matriz no coincide.
+- **Fundamento:** [relaciones semánticas](../knowledge-base/traceability/semantic-relations.md).
+
+## 1. Relaciones
+
+Las once relaciones (INFLUENCES, CONSTRAINS, JUSTIFIES, GENERATES, DERIVES_FROM, SATISFIES, REALIZES, VERIFIES, EVIDENCES, DEPENDS_ON, SUPERSEDES) y su verificación están en la base de conocimiento. Este documento no repite el contenido de los artefactos: los enlaza por identificador.
+
+## 2. Navegación bidireccional
+
+| Elemento | Autoridad | Hacia arriba | Hacia abajo |
+|---|---|---|---|
+| Objetivo (`OBJ-NN`) | [Objetivos de negocio](../business/business-objectives.md) | — | JUSTIFIES → BReq |
+| Requisito de negocio (`BReq-NN`) | [Requisitos de negocio](business-requirements.md) | ← JUSTIFIES objetivo; ← INFLUENCES BR | ← SATISFIES UC |
+| Regla (`BR-NN`) | [Reglas de negocio](business-rules.md), [clasificación](requirements-classification.md) | INFLUENCES → BReq | CONSTRAINS → UC, flujo; GENERATES → flujo (desencadenadores) |
+| Actor | [Actores](../analysis/actors.md) | Proceso | Inicia o participa en UC |
+| Proceso (`P<n>`) | [Procesos](../analysis/processes.md) | Objetivo | Actividades → UC |
+| Capacidad (`C<nn>`) | [Capacidades](../analysis/capabilities.md) | SATISFIES → BReq | Agrupa UC y SUP |
+| Concepto | [Vocabulario](../architecture/00-vocabulary.md), [modelo conceptual](../analysis/domain-model.md) | Reglas de tipo hecho | Términos de UC y FR |
+| Caso de uso (`UC-NN`) | [Modelo](use-case-model.md) y especificaciones | SATISFIES → BReq | Flujos; DERIVES_FROM ← FR |
+| Flujo (`UC-NN A<n>`, `E<n>`) | Especificación del UC | UC | Estado de implementación; unidad de E3 |
+| Requisito funcional (`FR-NN.S`) | [Requisitos funcionales](functional-requirements.md) | DERIVES_FROM → paso de UC | REALIZES ← código |
+| Suplementario y RNF (`SUP-XNN`) | [Especificación complementaria](supplementary-specification.md) | — | CONSTRAINS → UC, FR |
+| Criterio de aceptación | Especificación del UC | UC | VERIFIES ← prueba |
+| Decisión (`D-NN`) | [Análisis, §9](requirements-analysis.md#9-decisiones), [gobierno](../project-management/governance.md) | — | CONSTRAINS → reglas y flujos |
+| Riesgo (`R-NN`) | [Lista de riesgos](../project-management/risk-list.md) | — | Flujos, defectos |
+| ADR | [Decisiones de arquitectura](../architecture/decisions/index.md) | Drivers | REALIZES ← diseño; SUPERSEDES |
+| Realización | [Diseño, Parte 3, §12](../architecture/03-target-architecture-and-evolution.md#12-realización-de-los-26-casos-de-uso) | UC | Componentes |
+| Prueba | `tests/` | VERIFIES → flujo, criterio | — |
+| Evidencia | [Experimentos](../quality/index.md), [T42](../project-management/t42-results.md), [equivalencia](../project-management/succession/test-equivalence.md) | EVIDENCES → decisión, flujo, riesgo | — |
+
+## 3. Matriz descendente
+
+Objetivo → BReq → proceso y capacidad → caso de uso → flujos → FR → criterios. Columnas BReq, Procesos y Capacidades: las filas de esos catálogos que citan el caso de uso. Generada; no se edita a mano.
+
+<!-- traceability-matrix:start -->
+| UC | Definición | BReq | Procesos | Capacidades | Alternativos | Excepciones | FR | Criterios | Flujo básico | Verificación |
+|---|---|---|---|---|---|---|---|---|---|---|
+| UC-01 | aceptado | BReq-03 | P4 | C11, C13 | 11 | 0 | 5 | 3 | implementado | prueba en desarrollo |
+| UC-02 | aceptado | BReq-02 | P1 | C01, C02 | 18 | 1 | 4 | 3 | implementado | prueba en desarrollo |
+| UC-03 | aceptado | BReq-02 | P1 | C01, C02 | 19 | 2 | 11 | 4 | implementado | prueba en desarrollo |
+| UC-04 | aceptado | BReq-02 | P1 | C01 | 8 | 0 | 5 | 3 | implementado | prueba en desarrollo |
+| UC-05 | aceptado | BReq-02 | P2 | C03 | 10 | 3 | 3 | 4 | implementado | prueba en desarrollo |
+| UC-06 | aceptado | BReq-01 | P3 | C05 | 12 | 0 | 4 | 4 | implementado | prueba en desarrollo |
+| UC-07 | aceptado | BReq-02 | P2 | C03 | 8 | 3 | 2 | 3 | implementado | prueba en desarrollo |
+| UC-08 | aceptado | BReq-02 | P2 | C03 | 6 | 3 | 2 | 2 | implementado | prueba en desarrollo |
+| UC-09 | aceptado | BReq-02 | P2 | C03 | 6 | 2 | 2 | 2 | implementado | prueba en desarrollo |
+| UC-10 | aceptado | BReq-02 | P2 | C03 | 7 | 2 | 5 | 3 | implementado | prueba en desarrollo |
+| UC-11 | aceptado | BReq-01 | P3 | C07 | 9 | 4 | 4 | 5 | pendiente | sin evidencia |
+| UC-14 | aceptado | BReq-02 | P2 | C07 | 9 | 2 | 2 | 4 | pendiente | sin evidencia |
+| UC-15 | aceptado | BReq-02 | P1 | C01 | 6 | 3 | 4 | 3 | pendiente | sin evidencia |
+| UC-16 | aceptado | BReq-03 | P4 | C11 | 2 | 1 | 4 | 3 | pendiente | sin evidencia |
+| UC-17 | aceptado | BReq-01 | P3 | C07 | 10 | 2 | 1 | 5 | pendiente | sin evidencia |
+| UC-18 | aceptado | BReq-03 | P4 | C06 | 10 | 3 | 2 | 3 | pendiente | sin evidencia |
+| UC-19 | aceptado | BReq-07 | P4 | C08 | 11 | 3 | 4 | 4 | pendiente | sin evidencia |
+| UC-20 | aceptado | BReq-03, BReq-07 | P4 | C06, C12 | 10 | 2 | 2 | 3 | pendiente | sin evidencia |
+| UC-21 | aceptado | BReq-02 | P2 | C07 | 10 | 2 | 1 | 3 | pendiente | sin evidencia |
+| UC-22 | aceptado | BReq-01 | P3 | C12 | 6 | 3 | 5 | 4 | pendiente | sin evidencia |
+| UC-23 | aceptado | BReq-01 | P3 | C05, C12 | 3 | 3 | 2 | 3 | pendiente | sin evidencia |
+| UC-24 | aceptado | BReq-02 | P1 | C02 | 8 | 2 | 3 | 3 | pendiente | sin evidencia |
+| UC-25 | aceptado | BReq-02 | P1 | C04 | 10 | 4 | 2 | 3 | pendiente | sin evidencia |
+| UC-26 | aceptado | BReq-01 | P1 | C05 | 4 | 2 | 2 | 3 | pendiente | sin evidencia |
+| UC-27 | aceptado | BReq-03 | P4 | C13 | 5 | 2 | 1 | 3 | pendiente | sin evidencia |
+| UC-28 | aceptado | BReq-02 | P2 | C07 | 4 | 1 | 2 | 2 | pendiente | sin evidencia |
+| UC-29 | aceptado | BReq-02 | P2 | C14 | 6 | 2 | 4 | 5 | pendiente | sin evidencia |
+| UC-30 | aceptado | BReq-02 | P2 | C14 | 8 | 3 | 3 | 4 | pendiente | sin evidencia |
+| UC-31 | aceptado | BReq-02 | P2 | C14 | 7 | 2 | 5 | 4 | pendiente | sin evidencia |
+| UC-32 | aceptado | BReq-03 | P4 | C15 | 5 | 3 | 2 | 3 | pendiente | sin evidencia |
+| UC-33 | aceptado | BReq-06 | P5 | C16 | 9 | 3 | 5 | 5 | pendiente | sin evidencia |
+| UC-34 | aceptado | BReq-06 | P5 | C16 | 7 | 2 | 4 | 4 | pendiente | sin evidencia |
+| UC-35 | aceptado | BReq-06 | P5 | C16 | 5 | 1 | 4 | 3 | pendiente | sin evidencia |
+| UC-36 | aceptado | BReq-06 | P5 | C16 | 7 | 2 | 4 | 4 | pendiente | sin evidencia |
+| UC-37 | aceptado | BReq-06 | P5 | C16 | 5 | 2 | 4 | 3 | pendiente | sin evidencia |
+| UC-38 | aceptado | BReq-06 | P5 | C16 | 7 | 2 | 5 | 4 | pendiente | sin evidencia |
+| UC-39 | aceptado | BReq-06 | P5 | C16 | 8 | 4 | 4 | 4 | pendiente | sin evidencia |
+| UC-40 | aceptado | BReq-06 | P5 | C17 | 6 | 1 | 1 | 3 | pendiente | sin evidencia |
+| UC-41 | candidato | BReq-05 | P6 | C18 | 4 | 2 | 2 | 3 | pendiente | sin evidencia |
+| UC-42 | candidato | BReq-06 | P5 | C16 | 2 | 1 | 1 | 2 | pendiente | sin evidencia |
+| UC-43 | candidato | BReq-06 | P5 | C16 | 2 | 1 | 1 | 1 | pendiente | sin evidencia |
+<!-- traceability-matrix:end -->
+
+## 4. Análisis ascendente
+
+Del código existente a las necesidades (§35): qué tenemos realmente.
+
+| Paso | Resultado | Evidencia |
+|---|---|---|
+| Código existente | 10 paquetes y 85 módulos en el paquete `ehangor`; 8 comandos (`enqueue`, `run`, `cancel`, `retry`, `list`, `show`, `purge`, `diagnose`) | [Inventario del predecesor](../project-management/succession/predecessor-inventory.md); `uv run ehangor --help` |
+| Comportamiento observable | Cada comando corresponde a un UC implementado: UC-01 (`diagnose`), UC-02, UC-03 y UC-04 (`run`), UC-05, UC-06 (`run`), UC-07, UC-08, UC-09, UC-10 | Especificaciones de esos UC |
+| Pruebas y evidencia | 640 pruebas satisfactorias en Linux (15 deseleccionadas: 10 `windows` y 5 `network`); evidencia de Windows parcial (T42) | [Equivalencia de pruebas](../project-management/succession/test-equivalence.md) |
+| Requisitos satisfechos | Flujos básicos de UC-01 a UC-10 implementados; 43 FR implementados de 133; 72 flujos alternativos o de excepción implementados de 396 | §3 y [matriz de completitud](use-case-model.md#5-matriz-de-completitud) |
+| Implementaciones parciales | 2 flujos parciales (UC-04, UC-09) | Matriz de completitud |
+| Defectos | 2 flujos con defecto: UC-03 A2 (R-28) y UC-06 A4 (R-25) | Idem; lista de riesgos |
+| Divergencias | 2 flujos divergentes en UC-03: A1 (BR-13 frente a D-16) y A15 (R-24) | Idem |
+| Comportamientos no trazados | La opción `--version` no está en ninguna especificación (hallazgo H-06) | `ehangor --help` |
+| Pruebas sin relación identificada | Las pruebas no declaran el flujo que verifican: 18 de los 62 archivos de prueba citan un UC; la relación VERIFIES está en los «Escenarios de prueba» de cada UC, por escenario, no por prueba (hallazgo H-07) | `grep -l "UC-[0-9][0-9]" tests` |
+| Requisitos sin evidencia | Los 28 UC aceptados con el flujo básico pendiente; los 318 flujos ausentes | Matriz de completitud |
+| Propuestas sin aprobación | 72 flujos propuestos; 3 UC candidatos; SUP-P10; todos los OBJ y BReq | Idem; catálogos |
+
+**Reconciliación:** el análisis descendente (§3) y el ascendente coinciden en el alcance implementado: no hay código sin caso de uso (salvo `--version`) ni caso de uso implementado sin código. El alcance futuro se deriva de los requisitos aceptados, no del código.
+
+## 5. Matriz de completitud del análisis
+
+Cuatro dimensiones, cada una con su medida; no se resumen en un único porcentaje.
+
+| Pregunta | Documental | Del análisis | Funcional | De verificación |
+|---|---|---|---|---|
+| ¿Qué necesidades están identificadas? | Necesidad del análisis (§1), problema de la visión, 13 necesidades de la visión (§4) | Agrupadas en 18 capacidades | — | — |
+| ¿Qué objetivos justifican las capacidades? | 5 objetivos | Candidatos; cada capacidad SATISFIES un BReq justificado por un objetivo | — | — |
+| ¿Qué BReq existen? | 7 | Candidatos; cubren los 41 UC | — | — |
+| ¿Qué reglas afectan cada comportamiento? | 55 BR | Clasificadas (5 tipos y modalidad); 15 compuestas | 10 implementadas (§1 del catálogo) | Las vigentes, por las pruebas de sus UC |
+| ¿Qué actores intervienen? | 7 actores del producto | Con objetivos y procesos | — | — |
+| ¿Qué procesos están representados? | 6 | P1 con diagrama; P5 y P6 sin actividades | P1 a P4 con UC implementados | — |
+| ¿Qué conceptos pertenecen al dominio? | 144 términos del vocabulario | 16 conceptos en el modelo conceptual; 2 ambigüedades abiertas | — | — |
+| ¿Qué casos de uso existen? | 43 identificadores: 38 aceptados, 3 candidatos, 2 retirados | Especificados con BABOK 10.47 | 10 con el flujo básico implementado | 10 con pruebas automáticas |
+| ¿Qué flujos están especificados? | 41 básicos, 310 alternativos, 86 de excepción | Con estado explícito | 72 alternativos o de excepción implementados, 2 parciales, 2 con defecto, 2 divergentes | Los implementados, por pruebas en Linux |
+| ¿Qué FR han sido derivados? | 133 | A nivel de paso; atomización pendiente | 43 implementados | Por las pruebas de sus UC |
+| ¿Qué RNF existen? | 76 SUP | 53 RNF, 15 restricciones de diseño, 4 funcionales transversales, 3 legales, 1 de proceso | Los marcados vigentes | Parcial |
+| ¿Qué elementos están aprobados? | 38 UC, 55 BR, 75 SUP, ADR aceptados | — | — | — |
+| ¿Qué elementos están pendientes? | 3 UC candidatos, SUP-P10, 72 flujos propuestos, 5 OBJ, 7 BReq, D-25 a D-28 | 4 brechas de modelos (G-01 a G-04) | 28 UC con flujo básico pendiente | Campaña de Windows |
+| ¿Qué evidencia permite verificarlos? | — | — | — | 640 pruebas satisfactorias en Linux; evidencia parcial de Windows (T42); no hay evidencia de Android ni iOS |
+
+## 6. Solicitudes de cambio y hallazgos
+
+Registro único de la transición. No es un segundo backlog: cada entrada termina en un mecanismo existente (catálogos, lista de riesgos, registro de decisiones, plan de E3) o queda como pendiente del Responsable. Una observación de la ejecución no se convierte por sí sola en tarea, regla ni requisito aprobado.
+
+| Id | Tipo | Descripción | Disposición |
+|---|---|---|---|
+| S-01 | Solicitud de cambio | Instrucción operativa ehangor 1.0.0 del Responsable | Ejecutada en esta línea base |
+| H-01 | Hallazgo | El índice de ADR del predecesor no tenía las filas de 0035 y 0036 | Corregido (filas añadidas) |
+| H-02 | Hallazgo | La visión decía «26 casos de uso aceptados» en su posicionamiento y 38 en su §4 | Corregido: 38 aceptados, 26 en el alcance de E3 |
+| H-03 | Hallazgo | BR-22 está marcada de conducta (C) pero su forma es definicional | Pendiente del Responsable ([clasificación](requirements-classification.md#2-reglas-de-negocio)) |
+| H-04 | Hallazgo | 15 reglas son compuestas (BABOK 10.9 pide reglas atómicas) | Pendiente del Responsable; no se dividen sin su decisión |
+| H-05 | Requisito candidato | 5 objetivos de negocio y 7 BReq | Pendientes de aprobación |
+| H-06 | Hallazgo | `--version` no está trazada a ninguna especificación | Pendiente: incorporarla a UC-01 o registrarla como capacidad transversal |
+| H-07 | Hallazgo | Las pruebas no declaran el flujo que verifican | Pendiente: decidir una convención (por ejemplo, el identificador del flujo en el docstring) antes de E3 |
+| H-08 | Cambio | UC-01 A1 y A2, SUP-C03, SUP-L02 y SUP-U01 revisados por ADR-0038 | Aplicado con los mismos identificadores; el Responsable puede revisarlo |
+| H-09 | Riesgo | R-08 (cuota de Git LFS) y R-09 dejan de aplicar a ehangor | Cerrados en ehangor; siguen en el predecesor |
+| H-10 | Investigación | Adecuación comercial de la build de ffmpeg (licencias de bibliotecas, derechos sobre códecs) | Pendiente; registrada en el [registro de dependencias](../engineering/dependency-register.md) |
+| H-11 | Trabajo pendiente | Brechas de modelos G-01 a G-04 | Asociadas a las unidades U3, U5, U7 y U10 de E3 |
+| H-12 | Defecto | Los defectos y la divergencia existentes (R-24, R-25, R-28) | Sin cambios; siguen en la lista de riesgos y en U1 |
+
+## 7. Limitaciones
+
+- La relación VERIFIES no se comprueba automáticamente por prueba (H-07).
+- Las relaciones CONSTRAINS de los SUP se declaran en cada UC, pero no se verifica que cada SUP esté citado por al menos un UC.
+- Las relaciones de los objetivos y BReq son candidatas: la matriz las verifica como relaciones documentales, no como aprobadas.

@@ -1,6 +1,6 @@
 # Lista de riesgos
 
-- **Versión:** 2.1 (instrucción 2.7.0, 2026-11-26: R-42). 2.0 (IA y modelo comercial, instrucción 2.6.0, 2026-11-26: R-37 a R-41). 1.9 (descubrimiento funcional y condiciones de distribución, instrucción 2.5.0, 2026-11-26: R-34 a R-36; R-31 y R-33 distinguen la evidencia documental). 1.8 (cierre de Analysis and Design: arquitectura de ejecución, 2026-11-26). 1.7: Analysis and Design multiplataforma. 1.6: alcance aceptado y resolución de decisiones
+- **Versión:** 2.2 (2026-11-27; ehangor 1.0.0: R-03 y R-12 actualizados y R-08 y R-09 cerrados en ehangor por ADR-0038). 2.1 (instrucción 2.7.0, 2026-11-26: R-42). 2.0 (IA y modelo comercial, instrucción 2.6.0, 2026-11-26: R-37 a R-41). 1.9 (descubrimiento funcional y condiciones de distribución, instrucción 2.5.0, 2026-11-26: R-34 a R-36; R-31 y R-33 distinguen la evidencia documental). 1.8 (cierre de Analysis and Design: arquitectura de ejecución, 2026-11-26). 1.7: Analysis and Design multiplataforma. 1.6: alcance aceptado y resolución de decisiones
 - **Fecha:** 2026-11-26
 - **Revisión:** al cerrar cada iteración
 

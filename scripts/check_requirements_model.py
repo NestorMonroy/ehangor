@@ -53,6 +53,15 @@ Comprobaciones (todas con stop-on-error en el código de salida):
    tabla entre <!-- decision-register:start --> y <!-- decision-register:end -->
    tiene una fila por cada decisión D-n definida en el análisis de requisitos, y
    solo esas, sin repetir, con un estado de DECISION_STATES.
+7. Requisitos funcionales (docs/source/requirements/functional-requirements.md):
+   el catálogo entre <!-- functional-requirements:start --> y
+   <!-- functional-requirements:end --> coincide con los FR derivados de los
+   pasos del flujo básico cuyo sujeto es el sistema o un worker (FR-NN.S). Los
+   FR citados en la documentación existen. Con --write, se reescribe.
+8. Trazabilidad descendente (docs/source/requirements/traceability.md): cada
+   caso de uso tiene al menos un requisito de negocio, un proceso y una
+   capacidad que lo citan, y la matriz entre <!-- traceability-matrix:start -->
+   y <!-- traceability-matrix:end --> coincide con la calculada.
 
 Estado de un flujo (alternativo o de excepción): la marca explícita
 `[estado: IMPLEMENTACIÓN]`, con los sufijos opcionales `; condicionado` y
@@ -93,6 +102,21 @@ BUSINESS_RULES = Path("docs/source/requirements/business-rules.md")
 SUPPLEMENTARY = Path("docs/source/requirements/supplementary-specification.md")
 ANALYSIS = Path("docs/source/requirements/requirements-analysis.md")
 RISK_LIST = Path("docs/source/project-management/risk-list.md")
+FUNCTIONAL = Path("docs/source/requirements/functional-requirements.md")
+FUNCTIONAL_START = "<!-- functional-requirements:start -->"
+FUNCTIONAL_END = "<!-- functional-requirements:end -->"
+STEP = re.compile(r"^(\d+)\. (.+)$", re.MULTILINE)
+# Un paso del flujo básico deriva FR si su sujeto es el sistema o un worker
+# (parte del sistema), al principio o tras una cláusula inicial.
+SYSTEM_STEP = re.compile(r"(?:^|[,;] )(?:El|el) (?:sistema|worker)\b")
+INLINE_LINK = re.compile(r"\[([^\]]*)\]\([^)]*\)")
+TRACEABILITY = Path("docs/source/requirements/traceability.md")
+TRACEABILITY_START = "<!-- traceability-matrix:start -->"
+TRACEABILITY_END = "<!-- traceability-matrix:end -->"
+BUSINESS_REQUIREMENTS = Path("docs/source/requirements/business-requirements.md")
+PROCESSES = Path("docs/source/analysis/processes.md")
+CAPABILITIES = Path("docs/source/analysis/capabilities.md")
+UC_RANGE = re.compile(r"\bUC-(\d{2}) a UC-(\d{2})\b")
 MATRIX_START = "<!-- completeness-matrix:start -->"
 MATRIX_END = "<!-- completeness-matrix:end -->"
 DESIGN = Path("docs/source/architecture/03-target-architecture-and-evolution.md")
@@ -150,6 +174,7 @@ REFERENCES = {
     "SUP": re.compile(r"\bSUP-([A-Z]+\d{2})\b"),
     "D": re.compile(r"(?<![\w-])D-([1-9]\d?)\b"),
     "R": re.compile(r"(?<![A-Z\w-])R-(\d{2})\b"),
+    "FR": re.compile(r"\bFR-(\d{2}\.\d+)\b"),
 }
 
 
@@ -258,6 +283,10 @@ def defined_identifiers(root: Path) -> dict[str, set[str]]:
                 r"^\| R-(\d{2}) \|", (root / RISK_LIST).read_text("utf-8"), re.MULTILINE
             )
         ),
+        "FR": {
+            requirement.identifier.removeprefix("FR-")
+            for requirement in functional_requirements(root)[0]
+        },
     }
 
 
@@ -391,23 +420,208 @@ def completeness_matrix(root: Path) -> str:
     return "\n".join(lines)
 
 
-def matrix_problems(root: Path, *, write: bool) -> list[str]:
-    """Diferencias entre la matriz publicada y la calculada."""
-    model_path = root / USE_CASE_MODEL
-    text = model_path.read_text("utf-8")
-    if MATRIX_START not in text or MATRIX_END not in text:
-        return [f"{USE_CASE_MODEL}: missing completeness-matrix markers"]
-    before, rest = text.split(MATRIX_START, 1)
-    published, after = rest.split(MATRIX_END, 1)
-    expected = completeness_matrix(root)
+def generated_section_problems(
+    root: Path, relative: Path, markers: tuple[str, str], expected: str, *, write: bool
+) -> list[str]:
+    """Diferencias entre una sección generada publicada y la calculada."""
+    path = root / relative
+    text = path.read_text("utf-8")
+    start, end = markers
+    if start not in text or end not in text:
+        return [f"{relative}: missing {start.split()[1].split(':')[0]} markers"]
+    before, rest = text.split(start, 1)
+    published, after = rest.split(end, 1)
     if published.strip() == expected:
         return []
     if write:
-        model_path.write_text(
-            f"{before}{MATRIX_START}\n{expected}\n{MATRIX_END}{after}", "utf-8"
-        )
+        path.write_text(f"{before}{start}\n{expected}\n{end}{after}", "utf-8")
         return []
-    return [f"{USE_CASE_MODEL}: completeness matrix is out of date (run with --write)"]
+    name = start.split()[1].split(":")[0]
+    return [f"{relative}: {name} is out of date (run with --write)"]
+
+
+def matrix_problems(root: Path, *, write: bool) -> list[str]:
+    """Diferencias entre la matriz publicada y la calculada."""
+    return generated_section_problems(
+        root,
+        USE_CASE_MODEL,
+        (MATRIX_START, MATRIX_END),
+        completeness_matrix(root),
+        write=write,
+    )
+
+
+@dataclass(frozen=True, slots=True)
+class FunctionalRequirement:
+    """FR derivado de un paso del flujo básico en el que actúa el sistema."""
+
+    identifier: str
+    use_case: str
+    step: int
+    capability: str
+    definition: str
+    basic_pending: bool
+
+
+def functional_requirements(root: Path) -> tuple[list[FunctionalRequirement], int]:
+    """FR derivados de los flujos básicos y número total de pasos básicos."""
+    requirements: list[FunctionalRequirement] = []
+    steps = 0
+    for path in sorted((root / USE_CASE_DIRECTORY).glob("uc-*.md")):
+        counts = use_case_counts(path)
+        basic_flow = section(path.read_text("utf-8"), "Flujo básico")
+        for number, step in STEP.findall(basic_flow):
+            steps += 1
+            if not SYSTEM_STEP.search(step):
+                continue
+            requirements.append(
+                FunctionalRequirement(
+                    identifier=f"FR-{counts.identifier[3:]}.{number}",
+                    use_case=counts.identifier,
+                    step=int(number),
+                    capability=INLINE_LINK.sub(r"\1", step.strip()),
+                    definition=counts.definition,
+                    basic_pending=counts.basic_pending,
+                )
+            )
+    return requirements, steps
+
+
+def functional_requirements_catalog(root: Path) -> str:
+    """Tabla Markdown del catálogo de FR."""
+    requirements, steps = functional_requirements(root)
+    use_cases = {requirement.use_case for requirement in requirements}
+    lines = [
+        f"Pasos de flujos básicos: **{steps}**. FR derivados (pasos con el "
+        f"sistema como sujeto): **{len(requirements)}**, de **{len(use_cases)}** "
+        "casos de uso.",
+        "",
+        "| FR | Origen | Capacidad (paso del sistema) | Definición del UC "
+        "| Flujo básico |",
+        "|---|---|---|---|---|",
+    ]
+    for requirement in requirements:
+        capability = requirement.capability.replace("|", "\\|")
+        state = "pendiente" if requirement.basic_pending else "implementado"
+        lines.append(
+            f"| {requirement.identifier} | {requirement.use_case} paso "
+            f"{requirement.step} | {capability} | {requirement.definition} "
+            f"| {state} |"
+        )
+    return "\n".join(lines)
+
+
+def use_cases_in(text: str) -> set[str]:
+    """Casos de uso citados en un texto, con los rangos «UC-NN a UC-MM»."""
+    cited = set(REFERENCES["UC"].findall(text))
+    for first, last in UC_RANGE.findall(text):
+        cited |= {f"{number:02d}" for number in range(int(first), int(last) + 1)}
+    return {f"UC-{number}" for number in cited}
+
+
+def relation_rows(root: Path, relative: Path, prefix: str) -> dict[str, set[str]]:
+    """Casos de uso de cada fila `| <prefijo>… |` de una tabla de relaciones."""
+    path = root / relative
+    if not path.is_file():
+        return {}
+    rows: dict[str, set[str]] = {}
+    pattern = rf"^\| ({re.escape(prefix)}\d+) \|(.*)$"
+    for identifier, rest in re.findall(pattern, path.read_text("utf-8"), re.M):
+        rows[identifier] = use_cases_in(rest)
+    return rows
+
+
+def related(rows: dict[str, set[str]], use_case: str) -> list[str]:
+    """Identificadores de las filas que citan un caso de uso."""
+    return sorted(identifier for identifier, cited in rows.items() if use_case in cited)
+
+
+@dataclass(frozen=True, slots=True)
+class TraceabilityRow:
+    """Relaciones descendentes de un caso de uso."""
+
+    use_case: UseCaseCounts
+    business: list[str]
+    processes: list[str]
+    capabilities: list[str]
+
+
+def traceability_rows(root: Path) -> list[TraceabilityRow]:
+    """Por caso de uso: sus conteos, BReq, procesos y capacidades relacionados."""
+    business = relation_rows(root, BUSINESS_REQUIREMENTS, "BReq-")
+    processes = relation_rows(root, PROCESSES, "P")
+    capabilities = relation_rows(root, CAPABILITIES, "C")
+    return [
+        TraceabilityRow(
+            use_case=row,
+            business=related(business, row.identifier),
+            processes=related(processes, row.identifier),
+            capabilities=related(capabilities, row.identifier),
+        )
+        for row in use_case_rows(root)
+    ]
+
+
+def traceability_matrix(root: Path) -> str:
+    """Tabla Markdown de la matriz descendente por caso de uso."""
+    requirements, _ = functional_requirements(root)
+    fr_counts = Counter(requirement.use_case for requirement in requirements)
+    lines = [
+        "| UC | Definición | BReq | Procesos | Capacidades | Alternativos "
+        "| Excepciones | FR | Criterios | Flujo básico | Verificación |",
+        "|---|---|---|---|---|---|---|---|---|---|---|",
+    ]
+    for trace in traceability_rows(root):
+        row = trace.use_case
+        cells = [
+            row.identifier,
+            row.definition,
+            ", ".join(trace.business) or "—",
+            ", ".join(trace.processes) or "—",
+            ", ".join(trace.capabilities) or "—",
+            str(row.alternatives),
+            str(row.exceptions),
+            str(fr_counts[row.identifier]),
+            str(row.criteria),
+            "pendiente" if row.basic_pending else "implementado",
+            row.verification,
+        ]
+        lines.append("| " + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
+def traceability_problems(root: Path, *, write: bool) -> list[str]:
+    """Casos de uso sin relación descendente y matriz desactualizada."""
+    if not (root / TRACEABILITY).is_file():
+        return []
+    problems = [
+        f"{trace.use_case.identifier} has no {name}"
+        for trace in traceability_rows(root)
+        for name, values in (
+            ("business requirement", trace.business),
+            ("process", trace.processes),
+            ("capability", trace.capabilities),
+        )
+        if not values
+    ]
+    return problems + generated_section_problems(
+        root,
+        TRACEABILITY,
+        (TRACEABILITY_START, TRACEABILITY_END),
+        traceability_matrix(root),
+        write=write,
+    )
+
+
+def functional_problems(root: Path, *, write: bool) -> list[str]:
+    """Diferencias entre el catálogo de FR publicado y el calculado."""
+    return generated_section_problems(
+        root,
+        FUNCTIONAL,
+        (FUNCTIONAL_START, FUNCTIONAL_END),
+        functional_requirements_catalog(root),
+        write=write,
+    )
 
 
 def marked_table_rows(text: str, name: str) -> list[list[str]] | None:
@@ -809,7 +1023,9 @@ def main() -> int:
     """Ejecuta las verificaciones y devuelve 0 si el modelo es coherente."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--root", type=Path, default=Path.cwd())
-    parser.add_argument("--write", action="store_true", help="regenerate the matrix")
+    parser.add_argument(
+        "--write", action="store_true", help="regenerate the generated sections"
+    )
     arguments = parser.parse_args()
     root = arguments.root.resolve()
     own_links, third_party_links = link_problems(root)
@@ -818,6 +1034,8 @@ def main() -> int:
         *own_links,
         *identifier_problems(root),
         *matrix_problems(root, write=arguments.write),
+        *functional_problems(root, write=arguments.write),
+        *traceability_problems(root, write=arguments.write),
         *design_problems(root),
         *plan_problems(root),
         *decision_problems(root),

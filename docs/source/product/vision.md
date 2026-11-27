@@ -2,7 +2,7 @@
 
 - **Proyecto:** ehangor
 - **Fase RUP:** Inicio
-- **Versión:** 1.6 (2026-11-26; instrucción 2.7.0: 38 casos de uso aceptados con UC-33 a UC-40; modelo comercial ratificado). 1.5 (2026-11-26; instrucción 2.6.0: 30 casos de uso aceptados; orientación estratégica de IA y modelo comercial; la transcripción, la traducción y la síntesis de voz dejan de estar fuera del dominio y pasan a candidatos con horizonte futuro). 1.4 (2026-11-26; ampliaciones propuestas del descubrimiento funcional, instrucción 2.5.0, pendientes de aprobación). 1.3 (2026-11-26; **orientación multiplataforma**, instrucción 2.3.0). 1.2: alcance de 26 casos de uso aceptado por el Responsable. 1.1: alcance revisado en la reconciliación de exclusiones. 1.0: 2026-11-23, borrador para revisión
+- **Versión:** 1.7 (2026-11-27; ehangor 1.0.0: identidad ehangor (ADR-0037); ffmpeg fijado y verificado fuera del repositorio (ADR-0038); alcance funcional corregido a 38 casos de uso aceptados). 1.6 (2026-11-26; instrucción 2.7.0: 38 casos de uso aceptados con UC-33 a UC-40; modelo comercial ratificado). 1.5 (2026-11-26; instrucción 2.6.0: 30 casos de uso aceptados; orientación estratégica de IA y modelo comercial; la transcripción, la traducción y la síntesis de voz dejan de estar fuera del dominio y pasan a candidatos con horizonte futuro). 1.4 (2026-11-26; ampliaciones propuestas del descubrimiento funcional, instrucción 2.5.0, pendientes de aprobación). 1.3 (2026-11-26; **orientación multiplataforma**, instrucción 2.3.0). 1.2: alcance de 26 casos de uso aceptado por el Responsable. 1.1: alcance revisado en la reconciliación de exclusiones. 1.0: 2026-11-23, borrador para revisión
 
 ---
 
@@ -21,7 +21,7 @@
 
 | Dimensión | Disposición |
 |---|---|
-| Alcance funcional | Los 26 casos de uso aceptados, un único modelo para todas las interfaces |
+| Alcance funcional | Los 38 casos de uso aceptados (26 en el alcance de E3), un único modelo para todas las interfaces |
 | Interfaz inicial | Línea de comandos |
 | Plataforma inicial | Windows x64: la primera que se implementa y se acepta, no una restricción permanente |
 | Alcance de implementación inmediato | La CLI de Windows (E3, cuando se autorice) |
@@ -34,7 +34,7 @@
 | **Para** | usuarios de Windows que descargan contenidos con frecuencia |
 | **que** | necesitan descargar muchos contenidos sin vigilar cada descarga |
 | **ehangor es** | un descargador con cola persistente construido sobre la librería yt-dlp |
-| **que** | encola, ejecuta, cancela, reintenta y reanuda descargas, con ffmpeg incluido |
+| **que** | encola, ejecuta, cancela, reintenta y reanuda descargas, con una build de ffmpeg fijada y verificada ([ADR-0038](../architecture/decisions/adr-0038-ffmpeg-outside-the-repository.md)) |
 | **a diferencia de** | yt-dlp por línea de comandos (sin cola persistente ni cancelación por elemento) y de interfaces gráficas como yt-dlp-gui (que delegan en ejecutables externos que el usuario debe obtener y colocar) |
 | **nuestro producto** | usa yt-dlp como librería, con un motor cuyas reglas y contratos reutilizarán sin duplicarse las interfaces futuras (gráfica, Android, iOS) |
 
