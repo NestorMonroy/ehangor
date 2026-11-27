@@ -88,7 +88,7 @@ def test_a_run_reports_each_population_and_the_deselected_conditions(
         [
             *(sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider"),
             *files,
-            *("--population-summary", str(output)),
+            f"--population-summary={output}",
         ],
         cwd=ROOT,
         capture_output=True,

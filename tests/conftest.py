@@ -113,7 +113,7 @@ def pytest_addoption(parser: pytest.Parser) -> None:
     parser.addoption(
         "--population-summary",
         metavar="PATH",
-        help="write the counts by test population to PATH as JSON",
+        help="write the counts by population as JSON (--population-summary=PATH)",
     )
 
 

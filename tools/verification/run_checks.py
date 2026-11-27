@@ -201,7 +201,9 @@ def main() -> int:
     results: list[GateResult] = []
     with tempfile.TemporaryDirectory() as temporary:
         summary_path = Path(temporary) / "populations.json"
-        recorded = ["--population-summary", str(summary_path)] if record else []
+        # Con «=»: una ruta suelta que ya existe la tomaría pytest por una ruta
+        # de pruebas al elegir su directorio raíz, antes de conocer la opción.
+        recorded = [f"--population-summary={summary_path}"] if record else []
         for name, commands in CHECKS:
             if name == TESTS_GATE:
                 commands = tuple(
