@@ -3,7 +3,7 @@
 - **Responsabilidad:** reconciliar, obligación por obligación, el cumplimiento de las instrucciones operativas del Responsable y derivar de ellas el estado de cada ámbito.
 - **Estado:** autoridad persistente. Creada en la instrucción 1.1.0 como matriz de la 1.0.0 por ámbitos (`succession/compliance-1-0-0.md`) y convertida en la 1.1.1 en esta autoridad única: inventario de obligaciones de todas las instrucciones y vista por ámbitos generada. En la 1.2.0 (§77 a §81) su unidad pasó de apartado a obligación individual. Se mantiene con cada instrucción; no se crea una matriz por instrucción. Última comprobación: 2026-11-27.
 - **Procedencia de las obligaciones:** el texto de cada instrucción entregado por el Responsable. Cada obligación conserva la sección de la que procede; no se usa ningún registro de conversaciones y no se inventa contenido que no esté en el texto.
-- **Verificación:** `scripts/check_requirements_model.py` comprueba que cada obligación tenga un identificador único, ocho columnas y un estado conocido, y regenera la vista por ámbitos (§3). No comprueba que una fila sea una obligación individual ni que su estado corresponda a la evidencia (§2).
+- **Verificación:** `tools/governance/check_compliance.py` comprueba que cada obligación tenga un identificador único, ocho columnas y un estado conocido, y regenera la vista por ámbitos (§3). No comprueba que una fila sea una obligación individual ni que su estado corresponda a la evidencia (§2).
 
 ## 1. Unidades y criterios
 
@@ -43,11 +43,11 @@ La existencia de un documento no basta como evidencia de completitud semántica;
 
 El estado de un ámbito es el **más grave** de los estados de sus obligaciones aplicables, en este orden: `NONCOMPLIANT`, `PENDING`, `NOT_VERIFIED`, `PARTIAL`, `DEFERRED`, `SATISFIED`. Un ámbito sin obligaciones aplicables es `NOT_APPLICABLE`. Por tanto, un ámbito con una sola obligación pendiente o incumplida no puede figurar como satisfecho. Ningún porcentaje se publica sin su unidad (obligaciones) y su denominador (obligaciones aplicables).
 
-**Cualificación del mecanismo (1.2.0, §81).** `consolidated_state` y `compliance_scopes` de `scripts/check_requirements_model.py` cuentan **filas** del §4 por el valor de la columna «Ámbito»: «Obligaciones» es el número de filas, «Aplicables» descuenta las `NOT_APPLICABLE` y «Otras» reúne `PENDING`, `NOT_VERIFIED` y `DEFERRED`. Las cifras solo son cifras de obligaciones si cada fila es una obligación individual; por eso los apartados sin obligación y las reiteraciones no tienen fila (§1), y una reiterada cuenta una vez, en el ámbito de su fila canónica. El mecanismo comprueba identificadores, columnas y estados conocidos y deriva el estado de cada ámbito; **no** descubre obligaciones ausentes, no juzga si una fila es una obligación individual ni si su estado corresponde a la evidencia: eso es revisión semántica, registrada en esta matriz.
+**Cualificación del mecanismo (1.2.0, §81).** `consolidated_state` y `compliance_scopes` de `tools/governance/check_compliance.py` (antes en `scripts/check_requirements_model.py`) cuentan **filas** del §4 por el valor de la columna «Ámbito»: «Obligaciones» es el número de filas, «Aplicables» descuenta las `NOT_APPLICABLE` y «Otras» reúne `PENDING`, `NOT_VERIFIED` y `DEFERRED`. Las cifras solo son cifras de obligaciones si cada fila es una obligación individual; por eso los apartados sin obligación y las reiteraciones no tienen fila (§1), y una reiterada cuenta una vez, en el ámbito de su fila canónica. El mecanismo comprueba identificadores, columnas y estados conocidos y deriva el estado de cada ámbito; **no** descubre obligaciones ausentes, no juzga si una fila es una obligación individual ni si su estado corresponde a la evidencia: eso es revisión semántica, registrada en esta matriz.
 
 ## 3. Vista por ámbitos (generada)
 
-Calculada a partir del §4 con `uv run python scripts/check_requirements_model.py --write`; no se edita a mano.
+Calculada a partir del §4 con `uv run python -m tools.governance.check_compliance --write`; no se edita a mano.
 
 <!-- compliance-scopes:start -->
 | Ámbito | Obligaciones | Aplicables | `SATISFIED` | `PARTIAL` | `NONCOMPLIANT` | Otras | Estado consolidado |

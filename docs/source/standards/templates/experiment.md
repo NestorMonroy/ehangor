@@ -12,7 +12,7 @@
 | **Pregunta** | Sí | La pregunta que el experimento responde | 1 y 6 |
 | **Hipótesis** | Si la hay | Lo que se espera y por qué | 14 |
 | **Consumidor** | Sí | Decisión, riesgo o requisito que usa el resultado (`D-<n>`, `ADR-<nnnn>`, `R-<nn>`) | 11 y 12 |
-| **Script** | Sí | Enlace al instrumento versionado en `scripts/experiments/` | 5 |
+| **Script** | Sí | Enlace al instrumento versionado en `tools/experiments/` | 5 |
 | **Entorno** | Sí | Sistema, versiones y commit | 14 |
 | **Aislamiento** | Sí | Qué crea y qué no toca; solo actúa sobre lo que crea | 13 |
 | **Fecha** | Sí | De cada ejecución | 9 |
@@ -30,7 +30,7 @@
 - **Pregunta:** <…>
 - **Hipótesis:** <…>
 - **Consumidor:** <D-<n>, ADR-<nnnn>, R-<nn>>
-- **Script:** <enlace a scripts/experiments/…>
+- **Script:** <enlace a tools/experiments/…>
 - **Entorno:** <sistema, versiones, commit>
 - **Aislamiento:** <qué crea y qué no toca>
 - **Fecha:** <AAAA-MM-DD>

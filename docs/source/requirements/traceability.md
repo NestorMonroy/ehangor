@@ -1,7 +1,7 @@
 # Trazabilidad
 
 - **Responsabilidad:** navegar de las necesidades a la evidencia y de la evidencia a las necesidades; registrar la completitud del análisis y las solicitudes y hallazgos de la transición.
-- **Estado:** establecida en la instrucción ehangor 1.0.0 (§35, §54 a §57). La matriz descendente del §3 se **genera** desde las relaciones canónicas (catálogo de BReq, modelo de procesos, modelo de capacidades y especificaciones) con `uv run python scripts/check_requirements_model.py --write`, y la verificación `requirements` falla si un caso de uso no tiene BReq, proceso o capacidad, o si la matriz no coincide.
+- **Estado:** establecida en la instrucción ehangor 1.0.0 (§35, §54 a §57). La matriz descendente del §3 se **genera** desde las relaciones canónicas (catálogo de BReq, modelo de procesos, modelo de capacidades y especificaciones) con `uv run python -m tools.requirements.check_requirements_model --write`, y la verificación `requirements` falla si un caso de uso no tiene BReq, proceso o capacidad, o si la matriz no coincide.
 - **Fundamento:** [relaciones semánticas](../knowledge-base/traceability/semantic-relations.md).
 
 ## 1. Relaciones

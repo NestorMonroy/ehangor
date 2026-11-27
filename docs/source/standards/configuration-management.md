@@ -129,7 +129,7 @@ No se introduce un sistema nuevo de identificadores globales: las rutas y los id
 | Registros históricos | `succession/report-1-1-0.md`, `t42-results.md`, `t33-windows-results-f3e041a.json` | La ejecución forma parte de su responsabilidad (§5, N6) |
 | Material bibliográfico | `knowledge-base/references/` (incluido su `README.md`) | Material de terceros: conserva sus nombres |
 | Configuración | `pyproject.toml`, `uv.lock`, `document-disposition.csv` | Formato estructurado cuyo nombre fija la herramienta o su consumidor |
-| Código | `scripts/check_requirements_model.py`, módulos de `ehangor/`, migraciones `0001_…` | Las convenciones del lenguaje (PEP 8: `snake_case`) y del mecanismo de migraciones ([ADR-0011](../architecture/decisions/adr-0011-code-conventions.md)) |
+| Código | `tools/requirements/check_requirements_model.py`, módulos de `ehangor/`, migraciones `0001_…` | Las convenciones del lenguaje (PEP 8: `snake_case`) y del mecanismo de migraciones ([ADR-0011](../architecture/decisions/adr-0011-code-conventions.md)) |
 
 **Situación medida:** de los 163 `.md` propios de `docs/source/` fuera de `references/`, 0 incumplen la expresión de N1 (`git ls-files` y la expresión de N1 sobre el nombre base, 2026-11-27, antes de crear esta sección).
 
@@ -172,7 +172,7 @@ Las reglas de nombres N1 a N9 del §8 y las condiciones de identidad y configura
 | Condición | Criterio de cumplimiento | Verificación | Mecanismo |
 |---|---|---|---|
 | CM1. La identidad la fija la responsabilidad: ningún documento canónico lleva en su nombre una versión de instrucción, una fecha o un sufijo temporal | Ningún nombre fuera de los registros históricos contiene `n-n-n`, una fecha o los sufijos de N3 | Automática (candidata) | Expresión de N3 sobre `git ls-files`, con la lista de registros históricos del §3 |
-| CM2. Una sola autoridad por responsabilidad; las vistas derivadas se generan | Las secciones generadas coinciden con su cálculo | Automática | `scripts/check_requirements_model.py` (secciones entre marcas) |
+| CM2. Una sola autoridad por responsabilidad; las vistas derivadas se generan | Las secciones generadas coinciden con su cálculo | Automática | `tools/requirements/check_requirements_model.py` (secciones entre marcas) |
 | CM3. Una autoridad sin sección generada no se duplica en otro documento | Ningún documento repite el contenido normativo de otro; remite a él | Revisión semántica | Revisión al crear o ampliar un documento (§115) |
 | CM4. El estado lo declara el artefacto con un vocabulario fijo | El documento o la fila tiene su estado | Revisión semántica; automática donde el verificador fija vocabularios | `check_requirements_model.py` para los estados de diseño, plataformas y planificación; revisión para el resto |
 | CM5. Aprobar, aceptar o retirar es una decisión del Responsable | La decisión consta en el artefacto o en el registro de decisiones | Aprobación | Registro de decisiones del [gobierno, §8](../project-management/governance.md#8-registro-de-decisiones) |

@@ -8,7 +8,7 @@
 - **Prioridad:** media
 - **Significativo para la arquitectura:** sí; contradice en parte ADR-0002 si D-8 admite versiones no cualificadas
 - **Estado:** aceptado (Responsable, 2026-11-26). Implementación: ausente (`diagnose` informa de las versiones). Condición técnica: D-8; la versión candidata no cualificada (A2) queda condicionada.
-- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `scripts/check_requirements_model.py`.
+- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `tools/requirements/check_requirements_model.py`.
 - **Origen:**
   - **VoiceStudio:** capa de yt-dlp actualizada desde PyPI y «Restore tested version».
   - **Seal:** canales de actualización.

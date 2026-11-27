@@ -36,6 +36,6 @@ ehangor investiga repositorios (`kaupamex-docs`, Thyrox, Sphinx), libros (BABOK 
 | RF7. El material de terceros no se modifica | Sus enlaces rotos se informan aparte; ningún commit lo cambia salvo su incorporación | Automática para el informe; revisión semántica para el cambio | `check_requirements_model.py` (terceros) |
 | RF8. El material incorporado declara licencia y procedencia | — | Revisión semántica | Inventario de referencias |
 | RF9. Una restricción externa cambiante se cita con su fecha de consulta | — | Externa y revisión semántica | — |
-| RF10. Un inventario de una referencia corresponde uno a uno con los archivos del commit examinado | `reference_inventory.py` termina con 0 | Automática (candidata) | `scripts/experiments/reference_inventory.py`, con pruebas propias pero fuera de las siete verificaciones |
+| RF10. Un inventario de una referencia corresponde uno a uno con los archivos del commit examinado | `reference_inventory.py` termina con 0 | Automática (candidata) | `tools/research/reference_inventory.py`, con pruebas propias pero fuera de las siete verificaciones |
 
 **Recuento:** 10 condiciones. Por clase (una condición mixta cuenta en cada clase que la verifica): automática 2 (RF1, RF7), automática candidata 1 (RF10), revisión semántica 6 (RF2, RF3, RF5, RF7, RF8, RF9), evidencia experimental 2 (RF3, RF4), aprobación 1 (RF6), externa 1 (RF9).

@@ -1,10 +1,10 @@
 # Experimentos: alternativas de arquitectura de ejecución
 
 - **Fecha:** 2026-11-26
-- **Script:** `scripts/experiments/execution_alternatives.py` (no es código de producción)
+- **Script:** `tools/experiments/execution_alternatives.py` (no es código de producción)
 - **Resultados en bruto:** [execution-alternatives-linux.json](execution-alternatives-linux.json)
 - **Ambiente:** Linux x86_64 (kernel 6.18), 2 CPU, Python 3.13.18, yt-dlp 2026.11.23; commit base `ff21776`
-- **Procedimiento:** `uv run python scripts/experiments/execution_alternatives.py --output RUTA`; código de salida 0
+- **Procedimiento:** `uv run python tools/experiments/execution_alternatives.py --output RUTA`; código de salida 0
 - **Aislamiento:**
   - servidor HTTP en 127.0.0.1, que limita cada conexión a 2 MiB/s o no responde (`/stall`);
   - directorios temporales;

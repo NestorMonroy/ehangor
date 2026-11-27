@@ -47,7 +47,7 @@ Adaptación propia: se toman de Gitflow los nombres `develop`, `release/*` y `ho
 | Criterio | Cómo se comprueba | Clase |
 |---|---|---|
 | P1. `main` es antecesora de `develop`: la promoción es un avance rápido | `git merge-base --is-ancestor origin/main origin/develop` termina con 0 | Automática |
-| P2. Las siete verificaciones pasan sobre el HEAD exacto de `develop`, con el árbol limpio | `uv run python scripts/run_checks.py --record <registro>`: `exit_code` 0 y `worktree_clean` verdadero | Automática |
+| P2. Las siete verificaciones pasan sobre el HEAD exacto de `develop`, con el árbol limpio | `uv run python tools/verification/run_checks.py --record <registro>`: `exit_code` 0 y `worktree_clean` verdadero | Automática |
 | P3. Las siete verificaciones pasan desde un clon limpio de `origin/develop` con un entorno virtual nuevo y sin los repositorios de referencia | Registro de clon limpio versionado ([política de evidencia](../quality/verification-model.md#9-política-de-evidencia)) | Evidencia experimental |
 | P4. Ningún trabajo de `develop` queda fuera de su rama de origen ni sin registrar | Toda rama temporal integrada aparece en el registro de ramas con su SHA final | Revisión semántica |
 | P5. Lo que se promueve está dentro del alcance autorizado: sin capacidades funcionales no autorizadas ni cambios de estados de aprobación sin su autoridad | Revisión del diff `origin/main..origin/develop` contra las instrucciones y el registro de decisiones | Revisión semántica |
@@ -60,7 +60,7 @@ Adaptación propia: se toman de Gitflow los nombres `develop`, `release/*` y `ho
 ## 5. Resolución de conflictos
 
 1. Un conflicto se resuelve en el commit de integración, entendiendo las dos partes: no se descarta una con `-X ours` o `-X theirs` ni se elige un lado entero sin analizarlo.
-2. Las **secciones generadas** no se resuelven a mano: se regenera su fuente con la orden que las genera (`uv run python scripts/check_requirements_model.py --write`) y se comprueba.
+2. Las **secciones generadas** no se resuelven a mano: se regenera su fuente con la orden que las genera (`uv run python tools/requirements/check_requirements_model.py --write`) y se comprueba.
 3. Un conflicto entre dos autoridades sobre el mismo contenido se registra como hallazgo; no se resuelve copiando el texto en los dos sitios.
 4. El cuerpo del commit de integración nombra los archivos en conflicto y cómo se resolvieron.
 5. Después de resolver, las siete verificaciones se ejecutan de nuevo antes de publicar.
@@ -99,18 +99,18 @@ Los 30 commits de `main` tienen ese par (`git log --format='%an|%cn' main | sort
 
 ## 9. Mensajes de commit
 
-Estilo de Tim Pope, en inglés: asunto en imperativo de 50 caracteres como máximo, con mayúscula inicial y sin punto final; una línea en blanco; cuerpo con líneas de 72 caracteres como máximo, que explica qué y por qué. Vale también para los commits de *merge* (§3). Nunca Conventional Commits. `scripts/check_commit_message.py` valida la longitud del asunto, la mayúscula, el punto final, la línea en blanco con cuerpo y la longitud de las líneas del cuerpo; **no** valida el modo imperativo ni los remolques, que se revisan (§14).
+Estilo de Tim Pope, en inglés: asunto en imperativo de 50 caracteres como máximo, con mayúscula inicial y sin punto final; una línea en blanco; cuerpo con líneas de 72 caracteres como máximo, que explica qué y por qué. Vale también para los commits de *merge* (§3). Nunca Conventional Commits. `tools/repository/check_commit_message.py` valida la longitud del asunto, la mayúscula, el punto final, la línea en blanco con cuerpo y la longitud de las líneas del cuerpo; **no** valida el modo imperativo ni los remolques, que se revisan (§14).
 
 ## 10. Hooks y gates
 
 | Hook | Qué hace | Mecanismo |
 |---|---|---|
-| `commit-msg` | Aplica el validador al mensaje tal como Git lo guardará; si falla, Git no crea el commit | `scripts/hooks/commit-msg` → `python -m scripts.git_hooks commit-msg` |
-| `pre-push` | Rechaza si algún commit nuevo tiene un mensaje inválido, si lo publicado no es el HEAD, si el árbol tiene cambios o si fallan las siete verificaciones | `scripts/hooks/pre-push` → `python -m scripts.git_hooks pre-push` → `scripts/run_checks.py` |
+| `commit-msg` | Aplica el validador al mensaje tal como Git lo guardará; si falla, Git no crea el commit | `.githooks/commit-msg` → `python -m tools.repository.git_hooks commit-msg` |
+| `pre-push` | Rechaza si algún commit nuevo tiene un mensaje inválido, si lo publicado no es el HEAD, si el árbol tiene cambios o si fallan las siete verificaciones | `.githooks/pre-push` → `python -m tools.repository.git_hooks pre-push` → `tools/verification/run_checks.py` |
 
-Las siete verificaciones (los *gates*), en orden y con stop-on-error: `ruff format --check`, `ruff check`, `mypy`, `lint-imports`, `scripts/check_requirements_model.py`, construcción de la documentación con `-W` y `pytest`. Los dos hooks rehúsan con 2 si no encuentran `uv`.
+Las siete verificaciones (los *gates*), en orden y con stop-on-error: `ruff format --check`, `ruff check`, `mypy`, `lint-imports`, `tools/requirements/check_requirements_model.py`, construcción de la documentación con `-W` y `pytest`. Los dos hooks rehúsan con 2 si no encuentran `uv`.
 
-**Instalación:** una vez por clon, `uv run python -m scripts.git_hooks install`; `uv run python -m scripts.git_hooks check` termina con 1 si faltan o están desactualizados. Los *worktrees* de un clon comparten el directorio de hooks del repositorio principal (`git rev-parse --git-path hooks` en un *worktree* devuelve `<repositorio>/.git/hooks`). Los hooks están en el repositorio y no dependen de ningún otro.
+**Instalación:** una vez por clon, `uv run python -m tools.repository.git_hooks install`; `uv run python -m tools.repository.git_hooks check` termina con 1 si faltan o están desactualizados. Los *worktrees* de un clon comparten el directorio de hooks del repositorio principal (`git rev-parse --git-path hooks` en un *worktree* devuelve `<repositorio>/.git/hooks`). Los hooks están en el repositorio y no dependen de ningún otro.
 
 ## 11. Líneas base, *releases* y etiquetas
 
@@ -164,9 +164,9 @@ Las siete verificaciones (los *gates*), en orden y con stop-on-error: `ruff form
 | G9. Sin `--force`, `--no-verify` ni reescritura de historia publicada | Ningún SHA publicado desaparece de su rama | Externa (protección de ramas en GitHub, no documentada) y revisión semántica | — |
 | G10. Autor y *committer* son los vigentes en los commits nuevos | `git log --format='%an <%ae>|%cn <%ce>' origin/develop..HEAD` solo da el par del §8 | Automática (candidata) | La orden; Thyrox mide la identidad con `git var` (§15) |
 | G11. Sin remolques en los mensajes | `git interpret-trailers --parse` del mensaje vacío | Automática (candidata) | La orden; es la técnica de los hooks de `kaupamex-docs` y Thyrox (§15) |
-| G12. Formato del mensaje: asunto ≤ 50, mayúscula, sin punto, línea en blanco, cuerpo ≤ 72 | — | Automática | `scripts/check_commit_message.py` en `commit-msg` y `pre-push` |
+| G12. Formato del mensaje: asunto ≤ 50, mayúscula, sin punto, línea en blanco, cuerpo ≤ 72 | — | Automática | `tools/repository/check_commit_message.py` en `commit-msg` y `pre-push` |
 | G13. Asunto en imperativo y cuerpo que explica el porqué | — | Revisión semántica | — |
-| G14. Hooks instalados en el clon | `python -m scripts.git_hooks check` termina con 0 | Automática | `scripts/git_hooks.py check` |
+| G14. Hooks instalados en el clon | `python -m tools.repository.git_hooks check` termina con 0 | Automática | `tools/repository/git_hooks.py check` |
 | G15. Las siete verificaciones pasan antes de publicar | — | Automática | `pre-push` → `run_checks.py` |
 | G16. Sin etiquetas salvo versiones publicadas del producto | `git tag` vacío mientras no haya publicaciones | Automática (candidata) | La orden |
 | G17. El borrado de referencias remotas depende del permiso del entorno | El borrado remoto termina con 0 | Externa | Política de red del entorno (HTTP 403 en la 1.2.0) |
@@ -183,7 +183,7 @@ Referencias examinadas en solo lectura: `kaupamex-docs` en `8fa9ef9bf46bf72ac2ff
 | Mensajes `<tipo>(<alcance>): <descripción>` (Conventional Commits) | `kaupamex-docs`: `proc-git-workflow.rst` | No adopta | ehangor usa el estilo de Tim Pope. La propia referencia se contradice: su hook `.githooks/commit-msg` valida el estilo de Tim Pope (asunto ≤ 72, mayúscula, sin punto, imperativo heurístico), no el formato del procedimiento |
 | Lista de comprobación de *pull request* en la que cada punto marcado se demuestra con evidencia | `kaupamex-docs`: `proc-git-workflow.rst` | Adapta | Cada criterio de integración, promoción y cierre lleva su comprobación (§4, §6); no se exige *pull request* |
 | Rechazo de remolques analizando el bloque real de remolques con `git interpret-trailers --parse` | `kaupamex-docs`: `.githooks/commit-msg`; Thyrox: `src/verify/commit_identity.py` (subcomando `trailers`, invocado por `.githooks/commit-msg`) | Adapta como candidata (G11) | La regla ya rige; su automatización exige cambiar `scripts/`, fuera del alcance de este estándar |
-| `pre-push` que delega en un *script* de otro repositorio y rehúsa con 2 si no lo encuentra | `kaupamex-docs`: `.githooks/pre-push` | No adopta la delegación | Independencia: los hooks de ehangor son propios (`scripts/hooks/`). Rehusar con 2 cuando no se puede medir ya lo hacen los hooks de ehangor si falta `uv` |
+| `pre-push` que delega en un *script* de otro repositorio y rehúsa con 2 si no lo encuentra | `kaupamex-docs`: `.githooks/pre-push` | No adopta la delegación | Independencia: los hooks de ehangor son propios (`.githooks/`). Rehusar con 2 cuando no se puede medir ya lo hacen los hooks de ehangor si falta `uv` |
 | Aviso tras `merge` por colisiones de identificadores (`post-merge`, no bloquea) | `kaupamex-docs`: `.githooks/post-merge` | No adopta | Los duplicados de identificadores ya los rechaza `check_requirements_model.py` en el `pre-push` |
 | Ancho del mensaje medido en columnas; el hook avisa y no bloquea | Thyrox: `.githooks/commit-msg`, `src/verify/commit_message.py` | No adopta | En ehangor el formato bloquea: el incumplimiento de `46b897e` mostró qué pasa sin bloqueo. `check_commit_message.py` cuenta caracteres con `len()`; para mensajes en inglés coincide con las columnas |
 | Identidad medida con `git var GIT_AUTHOR_IDENT` / `GIT_COMMITTER_IDENT` contra una identidad declarada, con salidas 0, 1 y 2 | Thyrox: `src/verify/commit_identity.py` | Adapta como candidata (G10) | Medir la identidad efectiva y no la configuración es correcto porque las variables de entorno prevalecen; la identidad declarada es la del §8, no un `.env` |

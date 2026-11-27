@@ -37,7 +37,7 @@ module-root = ""
 # Plataforma soportada (ADR-0004) y plataforma del Agente de implementación.
 [tool.uv]
 # uv sync instala también la documentación, que es una comprobación más
-# (scripts/run_checks.py, verificación "docs").
+# (tools/verification/run_checks.py, verificación "docs").
 default-groups = ["dev", "docs"]
 environments = [
     "sys_platform == 'win32' and platform_machine == 'AMD64'",
@@ -80,7 +80,7 @@ max-complexity = 8
 [tool.mypy]
 python_version = "3.11"
 strict = true
-files = ["ehangor", "tests", "scripts"]
+files = ["ehangor", "tests", "scripts", "tools"]
 # Nombres de módulo desde la raíz del proyecto, como los importan las pruebas
 # (tests.doubles.fake_media_source), aunque tests/ no tenga __init__.py.
 explicit_package_bases = true

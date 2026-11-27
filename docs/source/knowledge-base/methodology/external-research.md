@@ -54,7 +54,7 @@ Los diez tipos de la instrucción se reconcilian con lo que ehangor ya tiene. **
 | 9 | Leer el código y la documentación relacionados | El archivo completo que se cita, no solo la línea |
 | 10 | Contrastar con pruebas | Si la referencia tiene pruebas del comportamiento, se ejecutan en un entorno aislado (sin modificar la referencia) o se declara que no se ejecutaron |
 | 11 | Identificar limitaciones | Clon superficial, código nativo ausente, dependencias binarias, entorno distinto |
-| 12 | Asegurar la reproducibilidad | El comando o script exacto queda en el documento o en `scripts/experiments/` |
+| 12 | Asegurar la reproducibilidad | El comando o script exacto queda en el documento o en `tools/research/` |
 | 13 | Clasificar | Tipos del §2 |
 | 14 | Establecer la correspondencia con ehangor | Identificador existente o «sin correspondencia»; nunca un UC nuevo |
 | 15 | Preservar el conocimiento | Commit en una rama propia, publicación e integración |
@@ -96,7 +96,7 @@ Aplica a «no existe», «no se implementa», «no se utiliza», «no se encontr
 4. Una búsqueda léxica prueba la ausencia del patrón, no la del comportamiento. Si la afirmación es semántica («no hace X»), se declara como inferencia a partir de la ausencia del patrón.
 5. Una coincidencia inesperada corrige la afirmación, y la corrección se registra en el documento.
 
-**Mecanismo:** las búsquedas se escriben como un script reproducible en `scripts/experiments/`, que imprime población, patrón, coincidencias y código de salida, y su salida completa se guarda en `docs/source/quality/experiments/`. Primer caso: [búsquedas de ausencia de Android 17](../../quality/experiments/android-17-absence-searches.md).
+**Mecanismo:** las búsquedas se escriben como un script reproducible en `tools/research/`, que imprime población, patrón, coincidencias y código de salida, y su salida completa se guarda en `docs/source/quality/experiments/`. Primer caso: [búsquedas de ausencia de Android 17](../../quality/experiments/android-17-absence-searches.md).
 
 **Relación con Thyrox:** `src/verify/check_absence_claim.py` de Thyrox mide otra cosa: comentarios de código TypeScript que afirman que un símbolo no existe, contrastados con los `export` del árbol, con el veredicto `UNDECIDABLE` cuando la afirmación no nombra un símbolo. No sustituye a este procedimiento; se toma de él la idea de un tercer veredicto «indecidible» ([análisis de Thyrox](../research/thyrox-analysis.md)).
 

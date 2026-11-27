@@ -1,9 +1,10 @@
 #!/bin/sh
 # ehangor git hook: pre-push.
-# Instalado con `uv run python -m scripts.git_hooks install`. El repositorio no
+# Activado con `uv run python -m tools.repository.git_hooks install`
+# (core.hooksPath = .githooks). El repositorio no
 # usa Git LFS (ADR-0038), así que no se encadena su hook. El código del hook es
 # el del último comando de la tubería; printf solo reenvía las referencias.
 command -v uv >/dev/null 2>&1 || { echo >&2 "pre-push: uv not found; push refused"; exit 2; }
 refs=$(cat)
-if [ -n "$refs" ]; then printf '%s\n' "$refs"; fi | uv run --quiet python -m scripts.git_hooks pre-push "$@" || exit $?
+if [ -n "$refs" ]; then printf '%s\n' "$refs"; fi | uv run --quiet python -m tools.repository.git_hooks pre-push "$@" || exit $?
 exit 0

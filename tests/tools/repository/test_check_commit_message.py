@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-SCRIPT = Path(__file__).parents[1] / "scripts" / "check_commit_message.py"
+SCRIPT = Path(__file__).parents[3] / "tools" / "repository" / "check_commit_message.py"
 VALID_MESSAGE = "Claim each final name before downloading\n\nBody line.\n"
 
 

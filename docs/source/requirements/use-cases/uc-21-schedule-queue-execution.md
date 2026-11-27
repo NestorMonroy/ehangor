@@ -8,7 +8,7 @@
 - **Prioridad:** media
 - **Significativo para la arquitectura:** sí; la programación es una capacidad del producto (D-13, resuelta funcionalmente)
 - **Estado:** aceptado (Responsable, 2026-11-26). Implementación: ausente. Condición técnica: D-13.
-- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `scripts/check_requirements_model.py`.
+- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `tools/requirements/check_requirements_model.py`.
 - **Ampliaciones aceptadas (instrucción 2.6.0):** A10, propuestas en la 2.5.0; [análisis de requisitos, §15](../requirements-analysis.md#15-descubrimiento-funcional-250).
 - **Origen:** revisión de la exclusión «lo cubre el Programador de tareas de Windows»: esa herramienta puede arrancar `run`, pero no ofrece ventanas de descarga ni las combina con la pausa, los aplazamientos y la recuperación de la cola ([análisis, §12](../requirements-analysis.md#12-reconciliación-de-exclusiones)).
 

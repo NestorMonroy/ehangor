@@ -37,7 +37,7 @@ Población: archivos versionados bajo `docs/source/` el 2026-11-27 (`git ls-file
 | Evidencia | `quality/experiments/` (Markdown con resultados en JSON o texto) |
 | Verificadores | `check_requirements_model.py` y la construcción con `-W` ([modelo de verificación](../quality/verification-model.md)) |
 | Dependencias de construcción | Sphinx 8.2.3, Furo 2025.9.25, MyST 4.0.1, sphinxcontrib-mermaid 1.0.0, fijadas en `uv.lock` (grupo `docs`) |
-| Acoplamiento | `conf.py` usa `scripts.check_requirements_model.github_anchor` como función de anclas de MyST: el sitio y el verificador calculan las anclas igual |
+| Acoplamiento | `conf.py` usa `tools.documentation.anchors.github_anchor` como función de anclas de MyST: el sitio y el verificador calculan las anclas igual |
 | Documentos huérfanos | 0: la construcción con `-W` falla con un documento fuera de todo `toctree` (prueba `test_a_document_outside_every_toctree_fails`) |
 | Duplicaciones | Ninguna copia manual de las tablas generadas: el verificador falla si difieren |
 | Contenido histórico | `project-management/succession/` (transición), planes de E1 y E2, resultados de T42 |
@@ -262,17 +262,17 @@ Navegación candidata por necesidad del lector, no por carpeta: cinco `toctree` 
 
 ## 14. Dependencias de rutas (1.1.1, §60)
 
-Búsqueda de `docs/`, `docs/source`, `docs/build` y referencias a `.md` en todos los archivos versionados fuera de `docs/` y en los documentos, el 2026-11-27. No hay CI ni `Makefile` en el repositorio; los ganchos (`scripts/hooks/`, `scripts/git_hooks.py`) no dependen de rutas documentales.
+Búsqueda de `docs/`, `docs/source`, `docs/build` y referencias a `.md` en todos los archivos versionados fuera de `docs/` y en los documentos, el 2026-11-27. No hay CI ni `Makefile` en el repositorio; los ganchos (`.githooks/`, `tools/repository/git_hooks.py`) no dependen de rutas documentales.
 
 | Origen | Dependencia | Efecto de pasar a `doc/` sin `source/` |
 |---|---|---|
-| `scripts/run_checks.py` | `DOCS_COMMAND` construye `docs/source` en `docs/build/html` | Cambiar las dos rutas |
-| `docs/source/conf.py` | `REPOSITORY_ROOT = Path(__file__).resolve().parents[2]`: supone dos niveles hasta la raíz; `source_suffix` solo `.md`; `exclude_patterns` | `parents[1]` en `doc/conf.py`; añadir `.rst`; excluir `_build` |
-| `scripts/check_requirements_model.py` | 18 constantes `Path("docs/source/…")`; `rglob("*.md")` y `glob("uc-*.md")`; `REQUIRED_INPUTS`; docstring con las rutas | Rutas y sufijos (§15) |
-| `tests/test_check_requirements_model.py` | 47 apariciones de `docs/source` en los datos de prueba | Cambiar junto con el verificador |
-| `tests/test_documentation_build.py` | Copia `docs/source/conf.py` a `tmp/docs/source/` | Cambiar ruta y profundidad |
-| `scripts/experiments/reference_inventory.py` | Ejemplo de uso con `docs/source/…` en el docstring | Actualizar el ejemplo |
-| `scripts/experiments/predecessor_disposition.py` | Tabla de correspondencia del predecesor (`doc/…` → `docs/source/…`) y salida en `docs/source/…` | **No cambiar**: es la evidencia de una disposición histórica. El predecesor ya usaba `doc/` |
+| `tools/verification/run_checks.py` | `DOCS_COMMAND` construye `DOCUMENTATION_ROOT` (`tools/documentation/layout.py`, hoy `docs/source`) en `docs/build/html` (1.2.0) | Cambiar la constante y la salida |
+| `docs/source/conf.py` | La raíz del repositorio es la carpeta con `pyproject.toml` más cercana, sin suponer la profundidad (1.2.0); `source_suffix` solo `.md`; `exclude_patterns` | Añadir `.rst`; excluir `_build` |
+| `tools/requirements/check_requirements_model.py` y `tools/governance/check_compliance.py` | Rutas relativas a `DOCUMENTATION_ROOT` y opción `--documentation-root` (1.2.0; en `cf43cf5`, 18 constantes `Path("docs/source/…")`); `rglob("*.md")` y `glob("uc-*.md")` | Sufijos (§15) |
+| `tests/tools/requirements/test_check_requirements_model.py` | 49 apariciones de `docs/source` en los datos de prueba; las pruebas de raíz documental construyen el mismo modelo bajo `doc` | Cambiar junto con el verificador |
+| `tests/documentation/test_documentation_build.py` | Copia `conf.py` a la raíz documental de una carpeta temporal; construye también bajo `doc` | Ninguno: sigue la constante |
+| `tools/research/reference_inventory.py` | Ejemplo de uso con `docs/source/…` en el docstring | Actualizar el ejemplo |
+| `tools/research/predecessor_disposition.py` | Tabla de correspondencia del predecesor (`doc/…` → `docs/source/…`) y salida en `docs/source/…` | **No cambiar**: es la evidencia de una disposición histórica. El predecesor ya usaba `doc/` |
 | `scripts/windows/validation_campaign.ps1` | Comentario con la ruta del documento de la campaña | Actualizar el comentario |
 | `pyproject.toml` | `extend-exclude` de Ruff: `docs/build`, `docs/source/**/*.md` | Cambiar las dos |
 | `.gitignore` | `/docs/build/` | `/doc/_build/` |

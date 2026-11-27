@@ -1,7 +1,7 @@
 # Experimentos de cualificación de las decisiones de requisitos
 
 - **Fecha:** 2026-11-26
-- **Script:** `scripts/experiments/requirements_qualification.py` (no es código de producción)
+- **Script:** `tools/experiments/requirements_qualification.py` (no es código de producción)
 - **Resultados en bruto:** [requirements-qualification-linux.json](requirements-qualification-linux.json)
 - **Entorno:** Linux x86_64, Python 3.13, yt-dlp 2026.11.23 (la versión fijada), commit base `7dc9842`
 - **Aislamiento:**

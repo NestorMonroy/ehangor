@@ -6,7 +6,7 @@
 - **Prioridad:** baja.
 - **Significativo para la arquitectura:** sí: modelo de lenguaje local o remoto con recursos distintos de los de la transcripción.
 - **Estado:** aceptado (Responsable, instrucción 2.7.0): el objetivo y su flujo básico están en el alcance del producto. Los flujos alternativos y de excepción son propuestas (instrucciones 2.6.0 y 2.7.0) pendientes de aprobación: aceptar el objetivo no aprueba todos sus flujos, mecanismos, modelos ni runtimes. Implementación: ausente.
-- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `scripts/check_requirements_model.py`.
+- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `tools/requirements/check_requirements_model.py`.
 - **Origen:** Necesidad aceptada en la instrucción 2.7.0 con independencia de las referencias: en las revisadas no se identificó un flujo completo de resumen de contenido (las funciones llamadas `summary` de VoiceStudio son estadísticas, no un flujo de resumen).
 - **Independencia:** UC-33 produce el texto; aquí se condensa. La descripción que publica el sitio (UC-24) no es un resumen del contenido.
 

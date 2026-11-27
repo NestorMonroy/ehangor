@@ -10,7 +10,7 @@
 - **Prioridad:** media
 - **Significativo para la arquitectura:** sí: un job cuyo resultado no es un archivo multimedia (D-15)
 - **Estado:** aceptado (Responsable, 2026-11-26). Implementación: ausente. Condiciones técnicas: D-15 y D-16.
-- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `scripts/check_requirements_model.py`.
+- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `tools/requirements/check_requirements_model.py`.
 - **Origen:**
   - **yt-dlp:** `skip_download` con `writesubtitles`, `writeautomaticsub`, `subtitleslangs`, `convertsubtitles`, `writedescription`, `writeinfojson`, `writethumbnail`.
   - **YTDownload-2026:** archivos complementarios por defecto y su guía, «modo A».

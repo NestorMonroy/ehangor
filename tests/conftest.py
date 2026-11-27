@@ -12,6 +12,7 @@ from typing import Any
 
 import pytest
 
+from tests.populations import from_terminal_stats, table, write_summary
 from tests.real_environment_guard import (
     RealDataSnapshot,
     isolate_environment,
@@ -105,6 +106,35 @@ class SlowReader:
 
 
 _REAL_DATA_BEFORE: dict[str, RealDataSnapshot] = {}
+
+
+def pytest_addoption(parser: pytest.Parser) -> None:
+    """Opción para guardar los conteos por población (tests/populations.py)."""
+    parser.addoption(
+        "--population-summary",
+        metavar="PATH",
+        help="write the counts by population as JSON (--population-summary=PATH)",
+    )
+
+
+def pytest_terminal_summary(
+    terminalreporter: Any, exitstatus: int, config: pytest.Config
+) -> None:
+    """Informa los conteos por población y, si se pide, los guarda en JSON."""
+    summary = from_terminal_stats(terminalreporter.stats)
+    terminalreporter.section("test populations")
+    for line in table(summary):
+        terminalreporter.write_line(line)
+    path = config.getoption("--population-summary")
+    if path:
+        write_summary(
+            Path(path),
+            summary,
+            arguments=list(config.invocation_params.args),
+            markexpr=config.option.markexpr,
+            keywordexpr=config.option.keyword,
+            exit_status=int(exitstatus),
+        )
 
 
 def pytest_sessionstart() -> None:

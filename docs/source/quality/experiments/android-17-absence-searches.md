@@ -1,7 +1,7 @@
 # Búsquedas de ausencia de las investigaciones sobre Android 17
 
 - **Responsabilidad:** respaldar las afirmaciones de ausencia de [LibVLCSharp en Android y Android 17](../../knowledge-base/research/libvlcsharp-android-17.md) y de [vlc-android y Android 17](../../knowledge-base/research/vlc-android-android-17.md) con una búsqueda reproducible, sin truncar y con su código de salida.
-- **Script:** `scripts/experiments/android_17_absence_searches.sh` (instrumento de investigación, no código de producción).
+- **Script:** `tools/research/android_17_absence_searches.sh` (instrumento de investigación, no código de producción).
 - **Resultados en bruto:** [android-17-absence-searches.txt](android-17-absence-searches.txt). Se ejecutó dos veces con salida idéntica el 2026-11-27.
 - **Procedimiento aplicado:** el de las [afirmaciones de ausencia](../../knowledge-base/methodology/external-research.md#5-afirmaciones-de-ausencia).
 
@@ -9,7 +9,7 @@
 
 | Elemento | Valor |
 |---|---|
-| Uso | `sh scripts/experiments/android_17_absence_searches.sh <clon-de-libvlcsharp> <clon-de-vlc-android>` |
+| Uso | `sh tools/research/android_17_absence_searches.sh <clon-de-libvlcsharp> <clon-de-vlc-android>` |
 | Método | `git grep -n -I -E -i` sobre el árbol de un commit fijo, no sobre el directorio de trabajo. Los mensajes de commit se buscan con `git log -i -E --grep` |
 | Población | Archivos versionados del commit dentro del alcance (`git ls-tree -r`). Para los commits, los alcanzables desde el commit; solo se buscan sus mensajes, no sus cambios |
 | Exclusiones | Archivos binarios (`-I`). Fuera del alcance indicado en cada búsqueda |

@@ -6,7 +6,7 @@
 - **Prioridad:** baja. Hoy hay una alternativa: `Ctrl+C` en la terminal de `run` (UC-05 A6) y volver a ejecutarlo.
 - **Significativo para la arquitectura:** no (reutiliza las job requests de UC-05 y la interrupción de UC-05 A6)
 - **Estado:** aceptado (Responsable, 2026-11-26). Implementación: ausente (la interrupción con `Ctrl+C` de UC-05 A6 sí existe). Condición técnica: D-6.
-- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `scripts/check_requirements_model.py`.
+- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `tools/requirements/check_requirements_model.py`.
 - **Ampliaciones aceptadas (instrucción 2.6.0):** A7, A8, A9 y E2, propuestas en la 2.5.0; [análisis de requisitos, §15](../requirements-analysis.md#15-descubrimiento-funcional-250).
 - **Origen:**
   - referencias: Seal (estados reanudables de sus tareas) y la interfaz gráfica futura que reutilizará el motor ([visión](../../product/vision.md));

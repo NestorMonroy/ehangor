@@ -1,9 +1,10 @@
 #!/bin/sh
 # ehangor git hook: commit-msg.
-# Instalado con `uv run python -m scripts.git_hooks install`. El código de
+# Activado con `uv run python -m tools.repository.git_hooks install`
+# (core.hooksPath = .githooks). El código de
 # salida del validador decide si Git crea el commit; nada lo enmascara.
 if command -v uv >/dev/null 2>&1; then
-  exec uv run --quiet python -m scripts.git_hooks commit-msg "$1"
+  exec uv run --quiet python -m tools.repository.git_hooks commit-msg "$1"
 fi
 echo >&2 "commit-msg: uv not found; the commit message cannot be validated"
 exit 2

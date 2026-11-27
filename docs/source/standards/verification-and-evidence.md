@@ -28,7 +28,7 @@ El modelo de verificación describe qué garantiza cada verificador y qué no; e
 | Condición | Criterio de cumplimiento | Verificación | Mecanismo |
 |---|---|---|---|
 | VE1. Todo verificador distingue coherente (0), incoherente (1) y sin veredicto (2); una población vacía nunca es un resultado satisfactorio | Pruebas negativas del verificador | Automática | Pruebas de `tests/` de cada verificador, ejecutadas por `pytest` |
-| VE2. El código que decide si se continúa se lee directamente, sin tuberías que lo enmascaren | — | Automática en `run_checks.py` y los hooks; revisión semántica en secuencias manuales | `scripts/run_checks.py` (stop-on-error); procedimiento del caso de desarrollo |
+| VE2. El código que decide si se continúa se lee directamente, sin tuberías que lo enmascaren | — | Automática en `run_checks.py` y los hooks; revisión semántica en secuencias manuales | `tools/verification/run_checks.py` (stop-on-error); procedimiento del caso de desarrollo |
 | VE3. Las siete verificaciones pasan antes de publicar | — | Automática | Hook `pre-push` |
 | VE4. Una prueba no ejecutada nunca cuenta como satisfactoria; la evidencia de Linux nunca cuenta como validación en Windows | Los resultados distinguen ejecutadas, omitidas y no ejecutadas | Revisión semántica y externa (requiere el entorno Windows) | — |
 | VE5. Lo que respalda un estado vigente se versiona o se regenera con una orden versionada; la evidencia temporal no se cita | Clase de evidencia de la política | Revisión semántica | — |

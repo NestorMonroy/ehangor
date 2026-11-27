@@ -91,7 +91,7 @@ La disciplina de Requisitos de RUP produce los artefactos de la tabla; BABOK v3 
 - **Verificación:** características de BABOK 7.2 y criterios de aceptación (10.1) en cada caso de uso.
 
 Reglas del modelo:
-- la matriz de completitud no se edita a mano: la genera `scripts/check_requirements_model.py --write`, y `run_checks` comprueba que esté al día;
+- la matriz de completitud no se edita a mano: la genera `tools/requirements/check_requirements_model.py --write`, y `run_checks` comprueba que esté al día;
 - un solo modelo canónico: los hallazgos de una referencia se integran en sus artefactos, nunca en catálogos paralelos con identificadores propios;
 - los identificadores de los casos de uso no se renumeran; un caso de uso retirado conserva su id, que no se reutiliza;
 - cada concepto tiene una sola autoridad, y los demás documentos la enlazan;
@@ -100,7 +100,7 @@ Reglas del modelo:
 ### Análisis y diseño: arquitectura multiplataforma
 
 - **Evidencia con su nivel:** código, inventario reproducible, referencia, documental, inferido o pendiente ([Parte 3](../architecture/03-target-architecture-and-evolution.md)). Una capacidad inferida no se declara demostrada.
-- **Inventario estructural:** se obtiene con `scripts/experiments/architecture_inventory.py`; los documentos citan sus conteos, no los copian a mano en catálogos paralelos.
+- **Inventario estructural:** se obtiene con `tools/experiments/architecture_inventory.py`; los documentos citan sus conteos, no los copian a mano en catálogos paralelos.
 - **Reglas de dependencia:**
   - una regla de arquitectura entra en `lint-imports` cuando el código actual ya la cumple;
   - las reglas objetivo se documentan con su criterio de activación (Parte 3, §9.1);
@@ -123,7 +123,7 @@ No se usan: modelo de negocio, caso de negocio, modelo de análisis separado del
 
 ### Propuestas frente a alcance aceptado
 
-- Un flujo propuesto lleva `[estado: ...; propuesto]`; un objetivo nuevo, el estado «candidato» en su especificación. En el plan de E3 ambos tienen el alcance «Propuesto» y en el diseño el candidato tiene el estado «Candidato». `scripts/check_requirements_model.py` impide mezclar propuestas con requisitos aprobados.
+- Un flujo propuesto lleva `[estado: ...; propuesto]`; un objetivo nuevo, el estado «candidato» en su especificación. En el plan de E3 ambos tienen el alcance «Propuesto» y en el diseño el candidato tiene el estado «Candidato». `tools/requirements/check_requirements_model.py` impide mezclar propuestas con requisitos aprobados.
 - El descubrimiento funcional con referencias registra su evidencia en el análisis de requisitos (§15), con nivel L0 a L5 y localizador; no crea modelos ni identificadores por referencia.
 
 ### Comprobaciones locales antes de integrar en `main`
@@ -131,10 +131,10 @@ No se usan: modelo de negocio, caso de negocio, modelo de análisis separado del
 Se ejecutan antes de integrar una rama temporal en `develop` y antes de promover `develop` a `main` ([estándar de ramas, §3 y §4](../standards/git-branches-commits-and-hooks.md#3-ciclo-de-vida-de-una-rama-temporal)).
 
 ```text
-uv run python scripts/run_checks.py
+uv run python -m tools.verification.run_checks
 ```
 
-Ejecuta, en orden, `ruff format --check .`, `ruff check .`, `mypy`, `lint-imports`, `scripts/check_requirements_model.py` (enlaces, identificadores, matriz de completitud y tablas de realización y aplicabilidad por plataforma), `sphinx-build -E -W --keep-going` (documentación) y `pytest`, conserva la salida y el código de salida de cada uno y se detiene en el primero que falla (stop-on-error), con su código. No se usan tuberías ni truncados que oculten el código de salida real. Si alguna falla, no se hace commit, merge ni publicación.
+Ejecuta, en orden, `ruff format --check .`, `ruff check .`, `mypy`, `lint-imports`, la verificación `requirements` (dos verificadores: `tools/requirements/check_requirements_model.py`, con enlaces, identificadores, secciones generadas, diseño, plan y trazabilidad, y `tools/governance/check_compliance.py`, con la matriz de cumplimiento), `sphinx-build -E -W --keep-going` (documentación) y `pytest`, conserva la salida y el código de salida de cada uno y se detiene en el primero que falla (stop-on-error), con su código. No se usan tuberías ni truncados que oculten el código de salida real. Si alguna falla, no se hace commit, merge ni publicación. `pytest` informa al final los conteos por población (producto, verificadores, gobierno, documentación, herramientas e infraestructura de pruebas); el número total de pruebas no es evidencia del producto ([modelo de verificación, §11](../quality/verification-model.md#11-infraestructura-de-verificación-120)).
 
 ### Cierre de cada iteración (evaluación)
 
@@ -145,53 +145,56 @@ Ejecuta, en orden, `ruff format --check .`, `ruff check .`, `mypy`, `lint-import
 5. Actualizar la lista de riesgos y registrar las decisiones nuevas como ADR.
 6. Escribir la evaluación en el plan de la iteración; el Responsable del proyecto decide si la iteración se cierra.
 
-### Scripts del proyecto
+### Herramientas del proyecto
 
-Todos funcionan desde un clon del repositorio, sin herramientas externas al proyecto. Los nombres describen su responsabilidad, no la tarea que los creó.
+Todas funcionan desde un clon del repositorio, sin herramientas externas al proyecto. Los nombres describen su responsabilidad, no la tarea que los creó. La ubicación responde a la responsabilidad principal: `tools/<área>/` para las herramientas de ingeniería, `scripts/` para las órdenes que opera quien instala o valida el producto, y `.githooks/` para los puntos de entrada de Git. El contrato, los consumidores y la disposición de cada mecanismo están en el [inventario de mecanismos](mechanism-inventory.md). Las que importan otras herramientas se ejecutan como módulo desde la raíz (`uv run python -m tools...`).
 
-| Script | Responsabilidad | Alcance |
+| Herramienta | Responsabilidad | Alcance |
 |---|---|---|
-| `scripts/run_checks.py` | Las siete comprobaciones (formato, lint, tipos, arquitectura, requisitos, documentación y pruebas) con stop-on-error y el código de salida real de cada una | Reutilizable, cualquier sistema |
-| `scripts/check_requirements_model.py` | Enlaces, identificadores y matriz de completitud del modelo de requisitos; cobertura y estados de la realización de los casos de uso y de su aplicabilidad por plataforma (Parte 3 del diseño); cobertura del plan de E3: cada flujo pendiente con una sola unidad, grafo de unidades sin ciclos, reglas y suplementarios pendientes con estrategia (consistencia documental, no evidencia de implementación); `--write` regenera la matriz. Termina con 0 (coherente), 1 (incoherente) o 2 (rehúsa: falta una entrada canónica o no hay casos de uso) | Reutilizable, cualquier sistema |
-| `scripts/check_commit_message.py` | Convenciones de los mensajes de commit | Reutilizable, cualquier sistema |
+| `tools/verification/run_checks.py` | Las siete comprobaciones (formato, lint, tipos, arquitectura, requisitos, documentación y pruebas) con stop-on-error y el código de salida real de cada verificador; `--record` escribe el registro de la ejecución con la población de pytest | Reutilizable, cualquier sistema |
+| `tools/requirements/check_requirements_model.py` | Enlaces, identificadores y matriz de completitud del modelo de requisitos; cobertura y estados de la realización de los casos de uso y de su aplicabilidad por plataforma (Parte 3 del diseño); cobertura del plan de E3 y registro de decisiones (consistencia documental, no evidencia de implementación); `--write` regenera las secciones generadas; `--documentation-root` elige la raíz documental. Termina con 0 (coherente), 1 (incoherente) o 2 (rehúsa: falta una entrada canónica o no hay casos de uso) | Reutilizable, cualquier sistema |
+| `tools/governance/check_compliance.py` | Matriz de cumplimiento: identificadores, procedencia, tipos, estados, evidencia, secciones consecutivas y vista por ámbitos (`--write`). 0, 1 o 2 (falta la matriz o no tiene obligaciones) | Reutilizable, cualquier sistema |
+| `tools/documentation/` | `layout.py` (la raíz documental, una sola constante), `anchors.py` (anclas con las reglas de GitHub, también para Sphinx), `generated_sections.py` (secciones entre marcadores) y `document_disposition.py` (matriz de disposición documental) | Reutilizable, cualquier sistema |
+| `tools/repository/check_commit_message.py` | Convenciones de los mensajes de commit | Reutilizable, cualquier sistema |
+| `tools/repository/git_hooks.py` y `.githooks/` | Hooks `commit-msg` (el validador decide si Git crea el commit) y `pre-push` (mensajes de los commits nuevos, HEAD publicado, árbol limpio y las comprobaciones de `run_checks.py`; sin Git LFS desde ADR-0038); `install` (activa `.githooks/` con `core.hooksPath`) y `check` | Reutilizable, cualquier sistema con `sh` (Git for Windows lo incluye) |
 | `scripts/acquire_ffmpeg.py` | Obtiene la build gestionada de ffmpeg desde su URL fechada y verifica los hashes del manifiesto (ADR-0038) | Reutilizable, cualquier sistema; la build que obtiene es la de Windows |
-| `scripts/git_hooks.py` y `scripts/hooks/` | Hooks `commit-msg` (el validador decide si Git crea el commit) y `pre-push` (mensajes de los commits nuevos, HEAD publicado, árbol limpio y las comprobaciones de `run_checks.py`; sin Git LFS desde ADR-0038); `install` y `check` | Reutilizable, cualquier sistema con `sh` (Git for Windows lo incluye) |
 | `scripts/windows/validation_campaign.ps1` | Ejecuciones de la validación en Windows identificadas por commit, colas aisladas y evidencia | Reutilizable, Windows |
-| `scripts/experiments/process_tree_termination.py` | Experimento de terminación de árboles de procesos (T33, ADR-0029), que la validación repite en Windows | Experimento; sus resultados históricos están en `docs/source/quality/experiments/` |
-| `scripts/experiments/requirements_qualification.py` | Experimentos de cualificación de decisiones de requisitos (reintentos de yt-dlp, copia de SQLite, cadena de causas) | Experimento; resultados en `docs/source/quality/experiments/requirements-qualification.md` |
-| `scripts/experiments/architecture_inventory.py` | Inventario estructural (módulos, clases por tipo, API pública, mecanismos variables, pruebas) y grafo de componentes con grimp | Experimento; resultados en `docs/source/quality/experiments/architecture-inventory-linux.json` |
-| `scripts/experiments/predecessor_disposition.py` | Matriz de disposición de los archivos del predecesor (instrucción 1.0.0) | Experimento; resultados en `docs/source/project-management/succession/predecessor-inventory.md` |
-| `scripts/experiments/android_17_absence_searches.sh` | Búsquedas de ausencia reproducibles de las investigaciones sobre Android 17 | Experimento; resultados en `docs/source/quality/experiments/android-17-absence-searches.md` |
-| `scripts/experiments/execution_alternatives.py` | Comparación de alternativas de ejecución: arranque, concurrencia, cancelación bloqueada, descendientes, aislamiento ante fallos, event loop, coste de eventos, memoria, programa cliente | Experimento; resultados en `docs/source/quality/experiments/execution-alternatives.md` |
+| `tools/research/reference_inventory.py` | Correspondencia uno a uno de un inventario de referencia con el árbol de su commit | Instrumento de investigación; resultado en `docs/source/knowledge-base/research/kaupamex-inventory.md` |
+| `tools/research/predecessor_disposition.py` | Matriz de disposición de los archivos del predecesor (instrucción 1.0.0) | Instrumento de investigación; resultados en `docs/source/project-management/succession/predecessor-inventory.md` |
+| `tools/research/android_17_absence_searches.sh` | Búsquedas de ausencia reproducibles de las investigaciones sobre Android 17 | Instrumento de investigación; resultados en `docs/source/quality/experiments/android-17-absence-searches.md` |
+| `tools/experiments/process_tree_termination.py` | Experimento de terminación de árboles de procesos (T33, ADR-0029), que la validación repite en Windows | Experimento; sus resultados históricos están en `docs/source/quality/experiments/` |
+| `tools/experiments/requirements_qualification.py` | Experimentos de cualificación de decisiones de requisitos (reintentos de yt-dlp, copia de SQLite, cadena de causas) | Experimento; resultados en `docs/source/quality/experiments/requirements-qualification.md` |
+| `tools/experiments/architecture_inventory.py` | Inventario estructural (módulos, clases por tipo, API pública, mecanismos variables, pruebas) y grafo de componentes con grimp | Experimento; resultados en `docs/source/quality/experiments/architecture-inventory-linux.json` |
+| `tools/experiments/execution_alternatives.py` | Comparación de alternativas de ejecución: arranque, concurrencia, cancelación bloqueada, descendientes, aislamiento ante fallos, event loop, coste de eventos, memoria, programa cliente | Experimento; resultados en `docs/source/quality/experiments/execution-alternatives.md` |
 
 ### Mensajes de commit
 
 Estilo de Tim Pope, en inglés: asunto en imperativo de 50 caracteres como máximo, con mayúscula y sin punto final; una línea en blanco; cuerpo que explica qué y por qué, con líneas de 72 caracteres como máximo. El hook `commit-msg` lo comprueba en cada commit; también se puede comprobar a mano:
 
 ```text
-uv run python scripts/check_commit_message.py RUTA_DEL_MENSAJE
+uv run python tools/repository/check_commit_message.py RUTA_DEL_MENSAJE
 ```
 
 ### Procedimiento de commit y publicación (stop-on-error)
 
-1. **Una vez por clon:** `uv run python -m scripts.git_hooks install`. Git no instala hooks al clonar; `uv run python -m scripts.git_hooks check` termina con 1 si faltan o están desactualizados. El instalador sustituye el stub que Git LFS pueda dejar por el `pre-push` del proyecto, que ya no lo encadena (ADR-0038), y no sobrescribe ningún otro hook ajeno.
+1. **Una vez por clon:** `uv run python -m tools.repository.git_hooks install`. Los puntos de entrada están versionados en `.githooks/`, pero Git no activa hooks al clonar ni versiona su configuración: `install` configura `core.hooksPath = .githooks` en el repositorio local (vale para todos sus worktrees) y `uv run python -m tools.repository.git_hooks check` termina con 1 si no están activados. El instalador retira de `.git/hooks` el stub que Git LFS pueda dejar (ADR-0038) y las copias que instalaba la versión anterior; si encuentra allí un hook ajeno u otro `core.hooksPath`, no activa nada y termina con 1. Un clon donde los hooks se instalaron por copia antes de la 1.2.0 debe ejecutar `install` una vez.
 2. **Commit:** el hook `commit-msg` valida el mensaje tal como Git lo guardará; si no cumple, Git no crea el commit y HEAD no cambia.
-3. **Publicación:** `git push`. El hook `pre-push` rechaza la publicación si algún commit nuevo tiene un mensaje inválido (también los creados sin hook), si lo publicado no es el HEAD verificado, si el árbol de trabajo tiene cambios o si `scripts/run_checks.py` falla. Cada paso termina con su propio código.
+3. **Publicación:** `git push`. El hook `pre-push` rechaza la publicación si algún commit nuevo tiene un mensaje inválido (también los creados sin hook), si lo publicado no es el HEAD verificado, si el árbol de trabajo tiene cambios o si `tools/verification/run_checks.py` falla. Cada paso termina con su propio código.
 4. **Prohibido:** `--no-verify`, push forzado y reescritura de la historia publicada de cualquier rama ([estándar de ramas, §7](../standards/git-branches-commits-and-hooks.md#7-preservación-de-la-historia)).
 5. **Secuencias manuales:** el comando cuyo código decide si se continúa no puede ir seguido de una tubería, porque una tubería devuelve el código de su **último** comando (`validador | tail -1 && git commit` continúa aunque el validador falle). Se ejecuta directamente, o con `set -o pipefail`, o se guarda su salida en un archivo y se comprueba `$?` antes de resumirla:
 
 ```text
-uv run python scripts/run_checks.py > checks.log 2>&1; code=$?; tail -8 checks.log; [ "$code" -eq 0 ] || exit "$code"
+uv run python -m tools.verification.run_checks > checks.log 2>&1; code=$?; tail -8 checks.log; [ "$code" -eq 0 ] || exit "$code"
 ```
 
-**Incumplimiento histórico corregido:** el commit `46b897e` se publicó con dos líneas de cuerpo de 73 caracteres. La causa comprobada fue doble: no existía ningún hook `commit-msg` (solo los stubs de Git LFS en `.git/hooks`), y el validador se ejecutó como `check_commit_message.py ... | tail -1 && git commit`, de modo que `&&` evaluó el código de `tail`. El commit se conserva sin reescribir; las pruebas negativas de `tests/test_git_hooks.py` demuestran la corrección.
+**Incumplimiento histórico corregido:** el commit `46b897e` se publicó con dos líneas de cuerpo de 73 caracteres. La causa comprobada fue doble: no existía ningún hook `commit-msg` (solo los stubs de Git LFS en `.git/hooks`), y el validador se ejecutó como `check_commit_message.py ... | tail -1 && git commit`, de modo que `&&` evaluó el código de `tail`. El commit se conserva sin reescribir; las pruebas negativas de `tests/tools/repository/test_git_hooks.py` demuestran la corrección.
 
 ### Estados del producto: cinco conceptos distintos
 
 | Estado | Qué significa | Quién lo establece y con qué evidencia |
 |---|---|---|
 | **Implementación completa** (`IMPLEMENTATION_COMPLETE`) | Todos los escenarios de los casos de uso del alcance están implementados | Agente de implementación; matriz del plan de la iteración |
-| **Verificación de desarrollo** (`DEVELOPMENT_VERIFICATION_PASSED`) | Las comprobaciones de `scripts/run_checks.py` pasan en el entorno de desarrollo (Linux), con las pruebas que no requieren Windows ni red | Agente de implementación; salida de `scripts/run_checks.py` sobre un commit identificado |
+| **Verificación de desarrollo** (`DEVELOPMENT_VERIFICATION_PASSED`) | Las comprobaciones de `tools/verification/run_checks.py` pasan en el entorno de desarrollo (Linux), con las pruebas que no requieren Windows ni red | Agente de implementación; salida de `tools/verification/run_checks.py` sobre un commit identificado |
 | **Validación en la plataforma** (`WINDOWS_VALIDATION_PENDING` / `..._PASSED`) | Las pruebas `windows` y los pasos manuales pasan en Windows 10/11 x64 sobre el commit evaluado | Evaluador en Windows; registro de resultados de la campaña. La evidencia de Linux **nunca** cuenta como validación en Windows |
 | **Evaluación de la iteración** | Comparación de los resultados con los criterios del plan, riesgos y decisiones actualizados | Agente de implementación redacta; Responsable del proyecto decide el cierre |
 | **Aceptación final** (`FINAL_ACCEPTANCE_PENDING` / `..._ACCEPTED`) | El Responsable del proyecto acepta el producto de la iteración | Responsable del proyecto, solo con los resultados reales de Windows |
@@ -201,7 +204,7 @@ Una prueba no ejecutada nunca cuenta como satisfactoria; se informa como pendien
 ### Definición de terminado (por cambio)
 
 - El cambio tiene pruebas escritas antes del código.
-- Las comprobaciones locales pasan (`scripts/run_checks.py`), y ninguna prueba toca los datos reales del usuario (la sesión de pruebas falla si cambia algún archivo del estado, de las descargas o de `config.toml` reales).
+- Las comprobaciones locales pasan (`tools/verification/run_checks.py`), y ninguna prueba toca los datos reales del usuario (la sesión de pruebas falla si cambia algún archivo del estado, de las descargas o de `config.toml` reales).
 - Los nombres nuevos están en el vocabulario.
 - Si el cambio toma una decisión de arquitectura, hay un ADR.
 

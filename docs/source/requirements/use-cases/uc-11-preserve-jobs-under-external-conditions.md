@@ -8,7 +8,7 @@
 - **Prioridad:** alta
 - **Significativo para la arquitectura:** sí (nuevo job event, control de admisión en la planificación de `run`)
 - **Estado:** aceptado (Responsable, 2026-11-26). Implementación: ausente. Condiciones técnicas: D-2, D-3 y D-4 ([análisis, §9](../requirements-analysis.md#9-decisiones)).
-- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `scripts/check_requirements_model.py`.
+- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `tools/requirements/check_requirements_model.py`.
 - **Origen:** campaña T42 (corte de red en el paso 5.2; bloqueo antibots desde el paso 5.7) y las referencias del [análisis, §6](../requirements-analysis.md#6-hallazgos-de-las-referencias-y-su-incorporación).
 - **Historial:** consolidó los antiguos UC-11 (bloqueo del sitio), UC-12 (red) y UC-13 (disco), propuestos y retirados el 2026-11-26. El mismo día, el almacenamiento salió de nuevo a UC-17: sus condiciones no se reducen a esperar. Los tres seguían el mismo flujo: reconocer, aplazar, no insistir, informar y continuar. Solo diferían en la regla que los reconoce y en su alcance, que aquí son escenarios.
 

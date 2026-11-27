@@ -8,7 +8,7 @@
 - **Prioridad:** media
 - **Significativo para la arquitectura:** sí: formato de intercambio versionado e identidad de los jobs importados
 - **Estado:** aceptado (Responsable, 2026-11-26). Implementación: ausente. Condiciones técnicas: D-16 y D-21.
-- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `scripts/check_requirements_model.py`.
+- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `tools/requirements/check_requirements_model.py`.
 - **Origen:**
   - **Seal:** exportar e importar el historial y las listas de URLs.
   - **Revisión de exclusiones:** la exclusión «la cola no es un historial» no se sostiene: los jobs terminados ya forman un historial que `list` muestra ([análisis, §12](../requirements-analysis.md#12-reconciliación-de-exclusiones)).

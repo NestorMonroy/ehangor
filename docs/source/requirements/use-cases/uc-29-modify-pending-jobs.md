@@ -6,7 +6,7 @@
 - **Prioridad:** media. Hoy la alternativa es cancelar (UC-05) y volver a encolar (UC-02), que pierde el orden y crea otro job.
 - **Significativo para la arquitectura:** sí: toca la identidad de la petición (D-16, ADR-0033), la detección de duplicados, las reclamaciones de outputs y la admisión.
 - **Estado:** aceptado (Responsable, instrucción 2.6.0; propuesto en la 2.5.0). Implementación: ausente. La aceptación no autoriza implementar.
-- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `scripts/check_requirements_model.py`.
+- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `tools/requirements/check_requirements_model.py`.
 - **Origen:** YTDLnis (cambio de formato de varios jobs en cola con `UpdateMultipleDownloadsFormatsWorker` y `DownloadItemConfigureMultiple`; estados `Saved`, `Scheduled` y `QueuedPaused`; pausar y reanudar un job es UC-14 A7); evidencia y nivel en el [análisis de requisitos, §15](../requirements-analysis.md#15-descubrimiento-funcional-250).
 - **Independencia:** UC-02 crea jobs, UC-05 los cancela, UC-07 reintenta los fallidos y UC-18 gestiona los perfiles que se aplicarán a jobs futuros. Ninguno cambia la petición de un job existente; hacerlo con cancelar y encolar cambia la identidad del job y pierde el orden, la procedencia y el historial.
 

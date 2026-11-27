@@ -6,7 +6,10 @@ from types import ModuleType
 
 import pytest
 
-SCRIPT = Path(__file__).parents[1] / "scripts" / "check_requirements_model.py"
+SCRIPT = (
+    Path(__file__).parents[3] / "tools" / "requirements" / "check_requirements_model.py"
+)
+MODULE = "tools.requirements.check_requirements_model"
 
 USE_CASE = """# UC-01: Encolar
 
@@ -92,20 +95,6 @@ GOVERNANCE = """# Gobierno
 | D-1 | Algo | Requisitos | Aprobada |
 <!-- decision-register:end -->
 """
-COMPLIANCE_PATH = "docs/source/project-management/compliance-matrix.md"
-COMPLIANCE = """# Cumplimiento
-
-<!-- compliance-scopes:start -->
-<!-- compliance-scopes:end -->
-
-<!-- compliance-obligations:start -->
-| Id | Procedencia | Tipo | Obligación | Ámbito | Estado | Evidencia | Pendiente |
-|---|---|---|---|---|---|---|---|
-| I100-01 | 1.0.0, §1 | Apartado | Objetivo | Propósito | `NOT_APPLICABLE` | — | — |
-| I100-02 | 1.0.0, §2 | Obligación | Identidad | Identidad | `SATISFIED` | ADR | — |
-| I100-03 | 1.0.0, §3 | Obligación | Nombre | Identidad | `SATISFIED` | ADR | — |
-<!-- compliance-obligations:end -->
-"""
 
 
 def load_script() -> ModuleType:
@@ -160,10 +149,9 @@ def repository(tmp_path: Path) -> Path:
         "<!-- functional-requirements:end -->\n",
     )
     write(tmp_path / GOVERNANCE_PATH, GOVERNANCE)
-    write(tmp_path / COMPLIANCE_PATH, COMPLIANCE)
     write(tmp_path / ROADMAP_PATH, ROADMAP)
     subprocess.run(
-        [sys.executable, str(SCRIPT), "--root", str(tmp_path), "--write"],
+        [sys.executable, "-m", MODULE, "--root", str(tmp_path), "--write"],
         check=True,
         capture_output=True,
         timeout=60,
@@ -173,7 +161,7 @@ def repository(tmp_path: Path) -> Path:
 
 def check(root: Path) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
-        [sys.executable, str(SCRIPT), "--root", str(root)],
+        [sys.executable, "-m", MODULE, "--root", str(root)],
         capture_output=True,
         text=True,
         check=False,
@@ -256,7 +244,7 @@ def test_an_outdated_matrix_fails_until_it_is_regenerated(repository: Path) -> N
     write(repository / PLAN_PATH, PLAN.replace("| E1 | U2 |", "| E1, A3 | U2 |"))
     assert check(repository).returncode == 1
     subprocess.run(
-        [sys.executable, str(SCRIPT), "--root", str(repository), "--write"],
+        [sys.executable, "-m", MODULE, "--root", str(repository), "--write"],
         check=True,
         capture_output=True,
         timeout=60,
@@ -305,23 +293,6 @@ def test_a_flow_without_a_mark_fails(repository: Path) -> None:
 
     assert result.returncode == 1
     assert "A3 has no valid [estado: ...] mark" in result.stdout
-
-
-@pytest.mark.parametrize(
-    ("heading", "anchor"),
-    [
-        (
-            "8.2 Clasificación de las pruebas (2026-11-26, `main`)",
-            "82-clasificación-de-las-pruebas-2026-11-26-main",
-        ),
-        (
-            "D-8. Actualizar yt-dlp desde el programa",
-            "d-8-actualizar-yt-dlp-desde-el-programa",
-        ),
-    ],
-)
-def test_anchors_follow_github_rules(heading: str, anchor: str) -> None:
-    assert load_script().github_anchor(heading) == anchor
 
 
 DESIGN_PATH = "docs/source/architecture/03-target-architecture-and-evolution.md"
@@ -377,7 +348,7 @@ def test_available_on_windows_requires_automated_tests(repository: Path) -> None
         encoding="utf-8",
     )
     subprocess.run(
-        [sys.executable, str(SCRIPT), "--root", str(repository), "--write"],
+        [sys.executable, "-m", MODULE, "--root", str(repository), "--write"],
         check=False,
         capture_output=True,
         timeout=60,
@@ -470,7 +441,7 @@ def add_proposed_flow(repository: Path) -> None:
         encoding="utf-8",
     )
     subprocess.run(
-        [sys.executable, str(SCRIPT), "--root", str(repository), "--write"],
+        [sys.executable, "-m", MODULE, "--root", str(repository), "--write"],
         check=False,
         capture_output=True,
         timeout=60,
@@ -581,7 +552,7 @@ def test_a_candidate_use_case_is_planned_as_a_proposal_and_designed_as_a_candida
         repository / "docs/source/requirements/use-cases/uc-02-candidate.md", CANDIDATE
     )
     subprocess.run(
-        [sys.executable, str(SCRIPT), "--root", str(repository), "--write"],
+        [sys.executable, "-m", MODULE, "--root", str(repository), "--write"],
         check=False,
         capture_output=True,
         timeout=60,
@@ -674,84 +645,6 @@ def test_a_missing_decision_register_fails(repository: Path) -> None:
     (repository / GOVERNANCE_PATH).unlink()
 
     assert "governance.md: missing" in check(repository).stdout
-
-
-def set_obligation_state(repository: Path, identifier: str, state: str) -> None:
-    path = repository / COMPLIANCE_PATH
-    lines = path.read_text("utf-8").splitlines()
-    for index, line in enumerate(lines):
-        if line.startswith(f"| {identifier} |"):
-            cells = line.split("|")
-            cells[6] = f" {state} "
-            lines[index] = "|".join(cells)
-    path.write_text("\n".join(lines) + "\n", "utf-8")
-
-
-@pytest.mark.parametrize(
-    ("states", "expected"),
-    [
-        (["SATISFIED", "SATISFIED"], "SATISFIED"),
-        (["SATISFIED", "PARTIAL"], "PARTIAL"),
-        (["SATISFIED", "PENDING", "PARTIAL"], "PENDING"),
-        (["DEFERRED", "SATISFIED"], "DEFERRED"),
-        (["PARTIAL", "NONCOMPLIANT", "PENDING"], "NONCOMPLIANT"),
-        (["NOT_APPLICABLE", "SATISFIED"], "SATISFIED"),
-        (["NOT_APPLICABLE"], "NOT_APPLICABLE"),
-    ],
-)
-def test_a_scope_takes_the_most_severe_state_of_its_obligations(
-    states: list[str], expected: str
-) -> None:
-    assert load_script().consolidated_state(states) == expected
-
-
-def test_the_scope_view_is_derived_from_the_obligations(repository: Path) -> None:
-    text = (repository / COMPLIANCE_PATH).read_text("utf-8")
-
-    assert "| Identidad | 2 | 2 | 2 | 0 | 0 | 0 | `SATISFIED` |" in text
-    assert "| Propósito | 1 | 0 | 0 | 0 | 0 | 0 | `NOT_APPLICABLE` |" in text
-
-
-def test_a_pending_obligation_makes_its_scope_pending(repository: Path) -> None:
-    set_obligation_state(repository, "I100-03", "`PENDING`")
-
-    assert "compliance-scopes is out of date" in check(repository).stdout
-    subprocess.run(
-        [sys.executable, str(SCRIPT), "--root", str(repository), "--write"],
-        check=True,
-        capture_output=True,
-        timeout=60,
-    )
-    text = (repository / COMPLIANCE_PATH).read_text("utf-8")
-    assert "| Identidad | 2 | 2 | 1 | 0 | 0 | 1 | `PENDING` |" in text
-    assert check(repository).returncode == 0
-
-
-def test_an_unknown_compliance_state_fails(repository: Path) -> None:
-    set_obligation_state(repository, "I100-02", "`DONE`")
-
-    assert "I100-02 has unknown state" in check(repository).stdout
-
-
-def test_an_obligation_listed_twice_fails(repository: Path) -> None:
-    path = repository / COMPLIANCE_PATH
-    text = path.read_text("utf-8")
-    row = next(line for line in text.splitlines() if line.startswith("| I100-02 |"))
-    path.write_text(text.replace(row, f"{row}\n{row}"), "utf-8")
-
-    assert "I100-02 is listed 2 times" in check(repository).stdout
-
-
-def test_an_empty_obligation_table_fails(repository: Path) -> None:
-    path = repository / COMPLIANCE_PATH
-    kept = [
-        line
-        for line in path.read_text("utf-8").splitlines()
-        if not line.startswith("| I100-")
-    ]
-    path.write_text("\n".join(kept) + "\n", "utf-8")
-
-    assert "compliance-obligations has no obligation" in check(repository).stdout
 
 
 def test_a_business_rule_defined_twice_fails(repository: Path) -> None:
@@ -873,7 +766,7 @@ def test_an_outdated_fr_catalog_fails_until_it_is_regenerated(
     assert result.returncode == 1
     assert "functional-requirements is out of date" in result.stdout
     subprocess.run(
-        [sys.executable, str(SCRIPT), "--root", str(repository), "--write"],
+        [sys.executable, "-m", MODULE, "--root", str(repository), "--write"],
         check=True,
         capture_output=True,
         timeout=60,
@@ -907,7 +800,7 @@ def write_traceability(
         "# T\n\n<!-- traceability-matrix:start -->\n<!-- traceability-matrix:end -->\n",
     )
     subprocess.run(
-        [sys.executable, str(SCRIPT), "--root", str(root), "--write"],
+        [sys.executable, "-m", MODULE, "--root", str(root), "--write"],
         check=False,
         capture_output=True,
         timeout=60,
@@ -955,3 +848,80 @@ def test_an_outdated_traceability_matrix_fails(repository: Path) -> None:
 
     assert result.returncode == 1
     assert "traceability-matrix is out of date" in result.stdout
+
+
+def move_documentation_to_doc(repository: Path) -> None:
+    (repository / "docs" / "source").rename(repository / "doc")
+    (repository / "docs").rmdir()
+    write(
+        repository / "README.md",
+        "# Proyecto\n\n[Modelo](doc/requirements/use-case-model.md)\n",
+    )
+
+
+def check_with(root: Path, documentation: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            MODULE,
+            "--root",
+            str(root),
+            "--documentation-root",
+            documentation,
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=60,
+    )
+
+
+@pytest.mark.parametrize("documentation", ["docs/source", "doc"])
+def test_the_model_is_verified_under_the_configured_documentation_root(
+    repository: Path, documentation: str
+) -> None:
+    if documentation == "doc":
+        move_documentation_to_doc(repository)
+
+    assert check_with(repository, documentation).returncode == 0
+    write(repository / documentation / "notes.md", "[Falta](missing.md) UC-99\n")
+    result = check_with(repository, documentation)
+    assert result.returncode == 1
+    assert f"{documentation}/notes.md: missing missing.md" in result.stdout
+    assert f"{documentation}/notes.md: undefined UC-99" in result.stdout
+
+
+def test_a_documentation_root_that_does_not_exist_is_refused(
+    repository: Path,
+) -> None:
+    move_documentation_to_doc(repository)
+
+    result = check_with(repository, "docs/source")
+
+    assert result.returncode == 2
+    assert "docs/source: canonical input missing" in result.stdout
+
+
+def test_generated_sections_are_written_under_the_configured_root(
+    repository: Path,
+) -> None:
+    move_documentation_to_doc(repository)
+    model = repository / "doc/requirements/use-case-model.md"
+    text = model.read_text("utf-8")
+    start = text.index("<!-- completeness-matrix:start -->")
+    end = text.index("<!-- completeness-matrix:end -->")
+    model.write_text(text[: start + 34] + "\n" + text[end:], "utf-8")
+    assert "completeness-matrix is out of date" in check_with(repository, "doc").stdout
+
+    subprocess.run(
+        [
+            *(sys.executable, "-m", MODULE, "--root", str(repository)),
+            *("--documentation-root", "doc", "--write"),
+        ],
+        check=True,
+        capture_output=True,
+        timeout=60,
+    )
+
+    assert check_with(repository, "doc").returncode == 0

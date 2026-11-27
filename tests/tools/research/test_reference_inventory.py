@@ -5,9 +5,7 @@ from pathlib import Path
 
 import pytest
 
-SCRIPT = (
-    Path(__file__).parents[1] / "scripts" / "experiments" / "reference_inventory.py"
-)
+SCRIPT = Path(__file__).parents[3] / "tools" / "research" / "reference_inventory.py"
 HEADER = ["path", "area", "category", "depth", "state", "applicability", "relation"]
 
 

@@ -6,7 +6,7 @@
 - **Prioridad:** media.
 - **Significativo para la arquitectura:** sí: resultado derivado de otro resultado o de una entrada del User; motores locales o remotos con secretos del User.
 - **Estado:** aceptado (Responsable, instrucción 2.7.0): el objetivo y su flujo básico están en el alcance del producto. Los flujos alternativos y de excepción son propuestas (instrucciones 2.6.0 y 2.7.0) pendientes de aprobación: aceptar el objetivo no aprueba todos sus flujos, mecanismos, modelos ni runtimes. Implementación: ausente.
-- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `scripts/check_requirements_model.py`.
+- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `tools/requirements/check_requirements_model.py`.
 - **Origen:** VoiceStudio (`docs/dubbing/translation-engines.md`: motores sin conexión, servicios en línea y traducción aportada por el User). Objetivo aceptado en la instrucción 2.7.0.
 - **Independencia:** UC-33 genera la transcripción; UC-36 da formato de subtítulos; UC-37 genera voz. La traducción de subtítulos se hace aquí (A2) y UC-36 se limita a la sincronización y al formato.
 

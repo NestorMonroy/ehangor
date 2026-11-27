@@ -6,7 +6,7 @@
 - **Prioridad:** baja.
 - **Significativo para la arquitectura:** sí, moderadamente: una colección guarda referencias a elementos de naturalezas distintas, cuya representación persistente se elige después de definir sus relaciones (diseño, §18.2).
 - **Estado:** aceptado (Responsable, instrucción 2.7.0): el objetivo y su flujo básico están en el alcance del producto. Los flujos alternativos y de excepción son propuestas (instrucciones 2.6.0 y 2.7.0) pendientes de aprobación: aceptar el objetivo no aprueba todos sus flujos, mecanismos, modelos ni runtimes. Implementación: ausente.
-- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `scripts/check_requirements_model.py`.
+- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `tools/requirements/check_requirements_model.py`.
 - **Origen:** Listas locales de NewPipe; exportación M3U de UC-25 A10. Objetivo aceptado en la instrucción 2.7.0.
 - **Independencia:** Distinta de una playlist remota (UC-04), de una suscripción de contenido (UC-30), de un lote de descarga (una petición de UC-02), de la cola de jobs (UC-14), del historial de descargas y de un proyecto de procesamiento (UC-42, candidato).
 

@@ -53,7 +53,7 @@ La raíz es, por orden: el parámetro `-EvidenceRoot` de `Start-ValidationRun`, 
 | `Resume-ValidationRun [-RunDirectory <ruta>]` | Retoma la ejecución en otra ventana (sin ruta, la más reciente) | — |
 | `New-ValidationQueue "<bloque>"` | Cola aislada (sección anterior) | Carpeta `queues\<bloque>` |
 | `Use-ValidationQueue "<bloque>"` | Vuelve a una cola ya creada: en una segunda ventana (tras `Resume-ValidationRun`) o para continuar un bloque | — |
-| `Invoke-ValidationSuites` | `scripts/run_checks.py`, `pytest -m windows` y `pytest -m network`, cada uno con su código de salida real; borra de la sesión las variables de la cola | `suite-*.log`, `exit-codes.txt` |
+| `Invoke-ValidationSuites` | `tools/verification/run_checks.py`, `pytest -m windows` y `pytest -m network`, cada uno con su código de salida real; borra de la sesión las variables de la cola | `suite-*.log`, `exit-codes.txt` |
 | `Invoke-ProcessTreeExperiment` | Experimento de terminación de árboles de procesos (ADR-0029) | `process-tree-termination.log` y `.json` |
 | `Invoke-ValidationStep "<nombre>" @("programa", "arg"…)` | Ejecuta un programa, muestra y guarda su salida y anota su código de salida real | `<nombre>.log`, `exit-codes.txt` |
 | `Save-ValidationQueueState "<nombre>"` | Salida de `list` de la cola activa | `queue-<nombre>.log` |
@@ -110,7 +110,7 @@ Invoke-ValidationSuites
 Equivale a ejecutar, cada uno con su código de salida:
 
 ```powershell
-uv run python scripts/run_checks.py               # formato, linter, tipos, importaciones y pytest (stop-on-error)
+uv run python -m tools.verification.run_checks               # formato, linter, tipos, importaciones y pytest (stop-on-error)
 uv run pytest -m windows -o addopts=
 uv run pytest -m network -o addopts=
 ```
@@ -355,7 +355,7 @@ Un defecto de *Entorno* se repite en un entorno corregido antes de clasificarlo 
 
 1. El Agente de implementación crea una tarea por defecto del producto o de prueba, en su propia rama.
 2. Escribe primero la prueba de regresión: automatizada en Linux si el defecto se reproduce allí; si es específico de Windows, una prueba `windows` (no ejecutable en desarrollo: se anota así, nunca como satisfactoria).
-3. Corrige, ejecuta `scripts/run_checks.py` con stop-on-error, integra en `main` sin forzar nada y publica.
+3. Corrige, ejecuta `tools/verification/run_checks.py` con stop-on-error, integra en `main` sin forzar nada y publica.
 4. El Agente indica en el registro qué evidencia anterior sigue valiendo y qué pasos hay que repetir: el paso 3 completo, los pasos donde aparecieron los defectos y los que dependen del código o de las dependencias que cambiaron.
 5. El Evaluador actualiza su clon a `main` (paso 1) y hace una ejecución nueva con `Start-ValidationRun`; solo repite los pasos indicados. No se crean etiquetas.
 6. El registro guarda los resultados de cada commit por separado; la aceptación se decide sobre el último commit evaluado, con la evidencia vigente de los anteriores.

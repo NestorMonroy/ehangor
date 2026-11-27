@@ -1,6 +1,6 @@
 # Experimento de T33: terminar el árbol de procesos de un worker
 
-- **Script:** [`scripts/experiments/process_tree_termination.py`](../../../../scripts/experiments/process_tree_termination.py)
+- **Script:** [`tools/experiments/process_tree_termination.py`](../../../../tools/experiments/process_tree_termination.py)
 - **Decisión a la que sirve:** D1 ([ADR-0029](../../architecture/decisions/adr-0029-process-tree-termination-on-windows.md))
 
 ## Qué reproduce
@@ -35,7 +35,7 @@ Estrategias: `worker_kill_only` (lo que hace hoy `ProcessWorkerPool`), `process_
 Desde la raíz del repositorio:
 
 ```powershell
-uv run python scripts/experiments/process_tree_termination.py --json doc/notes/experiments/t33-windows-results.json
+uv run python tools/experiments/process_tree_termination.py --json doc/notes/experiments/t33-windows-results.json
 ```
 
 Tarda menos de un minuto. Escribe una tabla Markdown en la consola y, con `--json`, los datos completos. No necesita privilegios de administrador.

@@ -10,7 +10,7 @@
 - **Prioridad:** media
 - **Significativo para la arquitectura:** sí: ciclo de vida de credenciales, aislamiento por worker y limpieza tras un cierre
 - **Estado:** aceptado (Responsable, 2026-11-26). Implementación: ausente. Condiciones técnicas: D-1 y D-7; la lectura de cookies del navegador (A10) queda condicionada.
-- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `scripts/check_requirements_model.py`.
+- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `tools/requirements/check_requirements_model.py`.
 - **Propuestas pendientes de aprobación (2.5.0):** A11, marcada como propuesta; [análisis de requisitos, §15](../requirements-analysis.md#15-descubrimiento-funcional-250).
 - **Origen:**
   - análisis del acceso, [§7.4](../requirements-analysis.md#74-acceso-proxy-y-cookies-en-una-cola-persistente);

@@ -17,7 +17,7 @@ las descargas ni la configuración reales:
 
 Uso, desde la raíz del repositorio:
 
-    uv run python scripts/experiments/requirements_qualification.py [--output RUTA]
+    uv run python tools/experiments/requirements_qualification.py [--output RUTA]
 
 Escribe un JSON con la versión de yt-dlp, la plataforma y el resultado de cada
 experimento. No es código de producción: no lo importa el paquete ni lo

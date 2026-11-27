@@ -257,7 +257,7 @@ El inventario de exclusiones y su cualificación están en el [análisis, §12](
 
 ## 5. Matriz de completitud
 
-La genera `scripts/check_requirements_model.py` a partir de las especificaciones, y `scripts/run_checks.py` comprueba que esté al día. No se edita a mano.
+La genera `tools/requirements/check_requirements_model.py` a partir de las especificaciones, y `tools/verification/run_checks.py` comprueba que esté al día. No se edita a mano.
 
 Tiene tres dimensiones independientes:
 - **Definición** del caso de uso (campo Estado): aceptado o retirado. Los 38 vigentes están aceptados (Responsable: 26 el 2026-11-26, UC-29 a UC-32 en la instrucción 2.6.0 y UC-33 a UC-40 en la 2.7.0); los candidatos son objetivos propuestos pendientes de aprobación. Los retirados no tienen especificación y no aparecen.
@@ -318,7 +318,7 @@ Que un requisito esté aceptado o especificado no significa que esté implementa
 Las columnas Reglas y Suplementarios cuentan los identificadores distintos que enlaza cada caso de uso.
 
 **Verificación:**
-- **Herramienta documental:** `scripts/check_requirements_model.py` comprueba la coherencia y los conteos, no la conformidad funcional.
+- **Herramienta documental:** `tools/requirements/check_requirements_model.py` comprueba la coherencia y los conteos, no la conformidad funcional.
 - **Implementados:** pasan las pruebas automáticas de `main` (verificados en desarrollo).
 - **Correcciones T42-D7 a D12:** esperan su confirmación en Windows ([plan de E2, §8](../project-management/iteration-plan-e2.md#8-matriz-de-casos-de-uso-implementación-y-validación)).
 - **Propuestos y condicionados:** no están implementados ni validados.

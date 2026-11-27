@@ -2,11 +2,11 @@
 
 - **Responsabilidad:** asignar a cada archivo de la documentación una disposición para la reorganización hacia la raíz `doc/`, con su responsabilidad, autoridad, dependencias, referencias, destino, justificación, riesgos y pruebas.
 - **Estado:** preparación de la instrucción ehangor 1.1.1 (§61), 2026-11-27. **La reorganización no se ha ejecutado**: ningún archivo se ha movido a la nueva raíz; el único renombrado de la 1.1.1 es el de la matriz de cumplimiento (§2). Las disposiciones son propuestas sujetas a la [estrategia documental](documentation-strategy.md#16-separación-de-cambios-111-62) y a la [gestión de configuración](../standards/configuration-management.md).
-- **Fuente y mecanismo:** los campos que decide una persona están en [`document-disposition.csv`](document-disposition.csv); formato, referencias y dependencias los mide `scripts/experiments/document_disposition.py`, que también comprueba que haya exactamente una fila por archivo (salida 1 si falta o sobra alguno) y escribe la tabla del §2.
+- **Fuente y mecanismo:** los campos que decide una persona están en [`document-disposition.csv`](document-disposition.csv); formato, referencias y dependencias los mide `tools/documentation/document_disposition.py`, que también comprueba que haya exactamente una fila por archivo (salida 1 si falta o sobra alguno) y escribe la tabla del §2.
 - **Condición de actualización:** se regenera cuando se añade, mueve o retira un documento, y siempre antes de empezar la reorganización:
 
   ```
-  uv run python scripts/experiments/document_disposition.py --data docs/source/engineering/document-disposition.csv --output docs/source/engineering/document-disposition.md
+  uv run python -m tools.documentation.document_disposition --data docs/source/engineering/document-disposition.csv --output docs/source/engineering/document-disposition.md
   ```
 
 ## 1. Disposiciones y campos

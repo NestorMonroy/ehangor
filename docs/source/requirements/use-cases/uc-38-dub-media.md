@@ -6,7 +6,7 @@
 - **Prioridad:** baja.
 - **Significativo para la arquitectura:** sí: composición de operaciones con entradas existentes, resultados intermedios, recuperación por etapa y varios outputs (ADR-0035).
 - **Estado:** aceptado (Responsable, instrucción 2.7.0): el objetivo y su flujo básico están en el alcance del producto. Los flujos alternativos y de excepción son propuestas (instrucciones 2.6.0 y 2.7.0) pendientes de aprobación: aceptar el objetivo no aprueba todos sus flujos, mecanismos, modelos ni runtimes. Implementación: ausente.
-- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `scripts/check_requirements_model.py`.
+- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `tools/requirements/check_requirements_model.py`.
 - **Origen:** VoiceStudio (`dub_pipeline.py`, `dub_resume.py`, `incremental.py`, proyectos guardados). Objetivo aceptado en la instrucción 2.7.0.
 - **Independencia:** Compone UC-33, UC-34, UC-36 y UC-37 cuando hacen falta; no es un diseñador genérico de flujos de trabajo.
 

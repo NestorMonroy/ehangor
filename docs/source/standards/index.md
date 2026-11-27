@@ -34,7 +34,7 @@ Cada término nombra una cosa distinta. **No se usan como sinónimos** (§55): u
 | Técnica | Forma de realizar una tarea, independiente de quién la exige. No obliga por sí misma: la exige un procedimiento o un estándar | No | `git merge-base --is-ancestor` para comprobar la ascendencia; técnicas de BABOK v3 ([integración de marcos](../knowledge-base/methodology/framework-integration.md)) |
 | Plantilla | Estructura reutilizable para producir un producto de trabajo. Deriva del contrato del producto y no lo sustituye | No; obliga el contrato | [Plantillas metodológicas](templates/index.md) |
 | Criterio | Condición que permite decidir si algo cumple | — (lo usa una norma o un control) | Criterio de cumplimiento de una norma; criterios de promoción de `develop` a `main` |
-| Control | Mecanismo o actividad que comprueba un criterio y actúa sobre el resultado: bloquea, avisa o registra. Un *gate* es un control que bloquea el avance | — | Hook `commit-msg`, hook `pre-push`, las siete verificaciones de `scripts/run_checks.py`, revisión del Responsable |
+| Control | Mecanismo o actividad que comprueba un criterio y actúa sobre el resultado: bloquea, avisa o registra. Un *gate* es un control que bloquea el avance | — | Hook `commit-msg`, hook `pre-push`, las siete verificaciones de `tools/verification/run_checks.py`, revisión del Responsable |
 | Evidencia | Registro que demuestra que un hecho ocurrió o que un criterio se cumplió | — | Registro de cierre con códigos de salida ([política de evidencia](../quality/verification-model.md#9-política-de-evidencia)) |
 
 **Fundamento frente a obligación (§58).** Un fundamento de la base de conocimiento explica qué significa un concepto o qué recomienda una fuente; una norma de ehangor es una decisión propia. Un estándar cita sus fuentes, pero **no atribuye a BABOK, PMBOK 8, UML ni GRAPPLE convenciones decididas para ehangor**: cuando una regla es propia, el estándar lo dice.
@@ -68,7 +68,7 @@ Cada condición declara cómo se comprueba (§59). **No se automatiza con expres
 
 | Clase | Significado | Ejemplo |
 |---|---|---|
-| Automática | Un mecanismo ejecutable versionado la decide con un código de salida. Se indica el mecanismo | Longitud del asunto del commit (`scripts/check_commit_message.py`) |
+| Automática | Un mecanismo ejecutable versionado la decide con un código de salida. Se indica el mecanismo | Longitud del asunto del commit (`tools/repository/check_commit_message.py`) |
 | Automática (candidata) | Es decidible por una orden, pero ningún control integrado la ejecuta todavía. Se indica la orden; se cuenta aparte, nunca como verificación existente | Identidad de autor y *committer* de los commits nuevos |
 | Revisión semántica | Exige juicio sobre el significado; la hace un rol con criterio explícito | Asunto en imperativo; que un nombre describa la responsabilidad |
 | Evidencia experimental | Se demuestra ejecutando algo y conservando el resultado | Verificación desde un clon limpio |

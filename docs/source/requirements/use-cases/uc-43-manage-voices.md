@@ -6,7 +6,7 @@
 - **Prioridad:** baja.
 - **Significativo para la arquitectura:** no por sí solo: entidad referenciada por UC-37 y UC-38.
 - **Estado:** candidato (propuesta de la instrucción 2.7.0, pendiente de aprobación del Responsable). Implementación: ausente.
-- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `scripts/check_requirements_model.py`.
+- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `tools/requirements/check_requirements_model.py`.
 - **Origen:** VoiceStudio: tabla `voice_profiles` como entidad propia (nombre, idioma, instrucciones, tipo, receta de diseño, campos de consentimiento) referenciada por el historial de generación; borrar un proyecto no borra voces. [Análisis, §17.4](../requirements-analysis.md#174-proyectos-voces-regeneración-y-perfiles).
 - **Independencia:** UC-37 genera audio con una voz; aquí se crean, consultan y eliminan voces. La clonación a partir de audio de referencia está fuera del dominio según la Visión; este candidato no la incluye y su revisión es una cuestión abierta del Responsable.
 

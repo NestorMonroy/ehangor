@@ -234,7 +234,7 @@ function Invoke-ValidationSuites {
     Remove-Item Env:EHANGOR_STATE_DIRECTORY, Env:EHANGOR_DOWNLOAD_DIRECTORY -ErrorAction SilentlyContinue
     $script:ValidationQueue = $null
     $results = [ordered]@{}
-    $results["run_checks"] = Invoke-ValidationStep "suite-run-checks" @("uv", "run", "python", "scripts/run_checks.py")
+    $results["run_checks"] = Invoke-ValidationStep "suite-run-checks" @("uv", "run", "python", "-m", "tools.verification.run_checks")
     $results["pytest_windows"] = Invoke-ValidationStep "suite-pytest-windows" @("uv", "run", "pytest", "-m", "windows", "-o", "addopts=")
     $results["pytest_network"] = Invoke-ValidationStep "suite-pytest-network" @("uv", "run", "pytest", "-m", "network", "-o", "addopts=")
     foreach ($entry in $results.GetEnumerator()) {
@@ -257,7 +257,7 @@ function Invoke-ProcessTreeExperiment {
     # queda en la evidencia de la ejecución.
     $json = Get-NewEvidencePath "process-tree-termination" "json"
     Invoke-ValidationStep "process-tree-termination" @(
-        "uv", "run", "python", "scripts/experiments/process_tree_termination.py", "--json", $json
+        "uv", "run", "python", "tools/experiments/process_tree_termination.py", "--json", $json
     )
 }
 

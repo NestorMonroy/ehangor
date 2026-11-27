@@ -8,7 +8,7 @@
 - **Prioridad:** media
 - **Significativo para la arquitectura:** no; las download options ya se fijan por job al encolar
 - **Estado:** aceptado (Responsable, 2026-11-26). Implementación: ausente. Condición técnica: D-19.
-- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `scripts/check_requirements_model.py`.
+- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `tools/requirements/check_requirements_model.py`.
 - **Ampliaciones aceptadas (instrucción 2.6.0):** A8 y A9, propuestas en la 2.5.0; [análisis de requisitos, §15](../requirements-analysis.md#15-descubrimiento-funcional-250).
 - **Origen:**
   - **Seal:** preferencias globales y por descarga; plantillas de comandos, con la necesidad de reutilizar sin ejecutar comandos arbitrarios.

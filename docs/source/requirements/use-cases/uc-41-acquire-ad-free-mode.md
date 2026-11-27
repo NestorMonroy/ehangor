@@ -6,7 +6,7 @@
 - **Prioridad:** baja.
 - **Significativo para la arquitectura:** sí: el acceso se evalúa con un contrato compartido por todas las interfaces y fuera de los componentes multimedia (ADR-0036).
 - **Estado:** candidato (propuesta de la instrucción 2.7.0, pendiente de aprobación del Responsable). Implementación: ausente.
-- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `scripts/check_requirements_model.py`.
+- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `tools/requirements/check_requirements_model.py`.
 - **Origen:** Modelo comercial aprobado y ratificado (instrucciones 2.6.0 y 2.7.0, [modelo de negocio, §3](../../business/business-model-and-case.md#3-modelo-comercial-aprobado)); mecanismos documentados de Google Play y App Store (§6 del mismo documento). Reconciliado en la instrucción 2.7.0: el objetivo anterior («Adquirir el modo sin anuncios») no tenía sentido en Windows.
 - **Independencia:** El periodo inicial empieza por un comportamiento del sistema (evento pendiente en D-25), no por una petición del User. El modo privado (UC-20 A8) no cambia la publicidad y la modalidad comercial no cambia qué datos se guardan.
 

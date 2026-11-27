@@ -36,7 +36,7 @@ Las reglas sobre requisitos y modelos están repartidas entre la base de conocim
 | Relaciones | §2; [gestión de configuración](configuration-management.md) (identificadores, estados, retirada); [verificación y evidencia](verification-and-evidence.md) |
 | Procedimiento de aplicación | Los de cada autoridad del §2; para un producto de trabajo nuevo, primero su contrato en el modelo de productos de trabajo y después su documento o plantilla |
 | Mecanismos de verificación | §4 |
-| Evidencia | Salida de `scripts/check_requirements_model.py`; secciones generadas; registro de decisiones |
+| Evidencia | Salida de `tools/requirements/check_requirements_model.py`; secciones generadas; registro de decisiones |
 | Condiciones de revisión | Al iniciar la reconciliación semántica del catálogo de FR (pospuesta en la 1.2.0); al añadir un tipo de producto de trabajo; al convertir `requirements/` a RST |
 
 ## 4. Condiciones y verificación

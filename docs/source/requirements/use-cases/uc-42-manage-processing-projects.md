@@ -6,7 +6,7 @@
 - **Prioridad:** baja.
 - **Significativo para la arquitectura:** sí: un proyecto es una entidad persistente distinta del job, de la colección y del output (diseño, §18.2).
 - **Estado:** candidato (propuesta de la instrucción 2.7.0, pendiente de aprobación del Responsable). Implementación: ausente.
-- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `scripts/check_requirements_model.py`.
+- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `tools/requirements/check_requirements_model.py`.
 - **Origen:** VoiceStudio: tabla `studio_projects` con estado editable y glosario por proyecto, distinta de `jobs` y de `dub_history`; borrar un proyecto no borra medios, voces ni audio generado; `project_bundle.py`: intercambio versionado de proyectos sin credenciales, pesos ni rutas absolutas. VoiceBlueprintPro endurece la validación de ese intercambio. [Análisis, §17.4](../requirements-analysis.md#174-proyectos-voces-regeneración-y-perfiles).
 - **Independencia:** Un job es una ejecución; una colección agrupa contenido; un output es un resultado; un proyecto conserva el borrador y las decisiones entre ejecuciones. Guardar un proyecto no es conservar un job terminado.
 

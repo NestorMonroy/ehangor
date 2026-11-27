@@ -1,7 +1,7 @@
 # Modelo de verificación
 
 - **Responsabilidad:** inventariar los verificadores de ehangor y los candidatos, fijar los criterios con que se cualifican, analizar el contrato de veredictos, separar los niveles de verificación y convertir las lecciones aprendidas en controles.
-- **Estado:** instrucción ehangor 1.1.0 (§51 a §57), 2026-11-27; ampliado en la 1.1.1 (§76 a §80) con la política de evidencia (§9) y los controles de esta instrucción (§10). Los códigos de salida citados se **midieron** en este entorno con las versiones de `uv.lock`, salvo donde se indica.
+- **Estado:** instrucción ehangor 1.1.0 (§51 a §57), 2026-11-27; ampliado en la 1.1.1 (§76 a §80) con la política de evidencia (§9) y los controles de esta instrucción (§10). Los códigos de salida citados se **midieron** en este entorno con las versiones de `uv.lock`, salvo donde se indica. Ampliado en la 1.2.0 (§51 a §54, §82, §91, §94 a §100, §104, §105) con la infraestructura de verificación (§11).
 - **Relación:** el caso de desarrollo fija las verificaciones obligatorias ([caso de desarrollo](../engineering/development-case.md)); este documento explica qué garantiza cada una y qué no.
 
 ## 1. Inventario de verificadores
@@ -12,15 +12,17 @@
 | `ruff check` | Lint, incluidas reglas de nombres | Propio (configuración) | Vigente, gate `lint` |
 | `mypy` (estricto) | Tipos | Propio (configuración) | Vigente, gate `types` |
 | `lint-imports` | Dependencias entre componentes | Propio (contratos de import-linter) | Vigente, gate `architecture` |
-| `scripts/check_requirements_model.py` | Coherencia del modelo de requisitos, enlaces, identificadores, matrices generadas, plan y trazabilidad | Propio | Vigente, gate `requirements`; ampliado en esta instrucción (rechazo y duplicados) |
+| `tools/requirements/check_requirements_model.py` | Coherencia del modelo de requisitos, enlaces, identificadores, matrices generadas, diseño, plan, decisiones y trazabilidad | Propio | Vigente, gate `requirements`; la verificación de cumplimiento salió de él en la 1.2.0 |
+| `tools/governance/check_compliance.py` | Matriz de cumplimiento de las instrucciones operativas | Propio (1.2.0, separado del anterior) | Vigente, gate `requirements` |
 | `sphinx-build -E -W --keep-going` | Construcción de la documentación, sin avisos propios | Propio (configuración) | Vigente, gate `docs` |
 | `pytest` | Pruebas del producto y de los verificadores | Propio | Vigente, gate `tests` |
-| `scripts/run_checks.py` | Las siete verificaciones en orden, con stop-on-error | Propio | Vigente |
-| `scripts/check_commit_message.py` | Mensajes de commit (Tim Pope) | Propio | Vigente, hook `commit-msg` |
-| `scripts/git_hooks.py` | Hooks `commit-msg` y `pre-push` | Propio | Vigente |
-| `scripts/experiments/android_17_absence_searches.sh` | Búsquedas de ausencia reproducibles | Instrumento de investigación | Nuevo; no es un gate |
-| `scripts/experiments/reference_inventory.py` | Correspondencia uno a uno de un inventario de referencia con el árbol de su commit | Instrumento de investigación (1.1.1) | Salidas 0, 1, 2; no es un gate |
-| `scripts/experiments/document_disposition.py` | Una fila por documento en la matriz de disposición; referencias y dependencias medidas | Instrumento de preparación (1.1.1) | Salidas 0, 1, 2; no es un gate |
+| `tools/verification/run_checks.py` | Las siete verificaciones en orden, con stop-on-error; un gate puede tener varios verificadores | Propio | Vigente |
+| `tests/populations.py` (con `tests/conftest.py`) | Conteo de pruebas por población, sin doble conteo | Propio (1.2.0) | Vigente; informa en cada ejecución de pytest |
+| `tools/repository/check_commit_message.py` | Mensajes de commit (Tim Pope) | Propio | Vigente, hook `commit-msg` |
+| `tools/repository/git_hooks.py` y `.githooks/` | Hooks `commit-msg` y `pre-push`; activación con `core.hooksPath` (1.2.0) | Propio | Vigente |
+| `tools/research/android_17_absence_searches.sh` | Búsquedas de ausencia reproducibles | Instrumento de investigación | Nuevo; no es un gate |
+| `tools/research/reference_inventory.py` | Correspondencia uno a uno de un inventario de referencia con el árbol de su commit | Instrumento de investigación (1.1.1) | Salidas 0, 1, 2; no es un gate |
+| `tools/documentation/document_disposition.py` | Una fila por documento en la matriz de disposición; referencias y dependencias medidas | Instrumento de preparación (1.1.1) | Salidas 0, 1, 2; no es un gate |
 | `run_checks.py --record` | Registro JSON de una ejecución de las siete verificaciones | Evidencia de cierre (1.1.1) | Opcional; no cambia el código de salida |
 | Clon limpio | Reproducibilidad desde GitHub | Procedimiento manual de publicación | Ejecutado en cada cierre de instrucción |
 | `check_rst_toctree.py`, `check_identifier_language.py`, `commit_identity.py`, `check_evidence_tracked.py` (Thyrox) | Ver el [análisis de Thyrox](../knowledge-base/research/thyrox-analysis.md) | Candidatos externos | `DEFER`; pendientes de la decisión sobre Thyrox |
@@ -65,7 +67,7 @@ Contrato analizado (instrucción 1.1.0, §51): `PASS` = 0 (sin incumplimientos),
 | Nivel | Qué comprueba | Cómo se ejecuta | Cuándo basta |
 |---|---|---|---|
 | Local | Un cambio de código | `ruff`, `mypy` y las pruebas del módulo | Durante el desarrollo |
-| Incremental | Un cambio acotado | La suite del componente tocado (por ejemplo, `pytest tests/test_check_requirements_model.py`) | Entre commits intermedios |
+| Incremental | Un cambio acotado | La suite del componente tocado (por ejemplo, `pytest tests/tools/requirements/test_check_requirements_model.py`) | Entre commits intermedios |
 | Documental | Un cambio de documentación | `check_requirements_model.py` y `sphinx-build -E -W` | Cambios solo de documentos |
 | Estructural | Forma de los artefactos: identificadores, secciones, tablas generadas, correspondencias | `check_requirements_model.py`; los instrumentos de inventario y disposición | Cambios en catálogos o inventarios |
 | Semántica | Significado de requisitos y afirmaciones | Revisión con los criterios de [FR](../requirements/functional-requirements.md#4-cualificación-preliminar-110) y el procedimiento de [ausencia](../knowledge-base/methodology/external-research.md#5-afirmaciones-de-ausencia) | No es automática |
@@ -82,12 +84,12 @@ Relación: `Finding → Root Cause → Lesson Learned → Preventive Control →
 |---|---|---|---|---|---|---|
 | L-026 (código de salida enmascarado por una tubería) | Las primeras búsquedas de ausencia de la investigación de Android 17 usaban `head` y no conservaban el código (H-13) | Presentación mezclada con medición | El código y la salida completa se conservan antes de presentar | Script reproducible que imprime población, patrón y código | Ejecución repetida con salida idéntica | [Búsquedas de ausencia](experiments/android-17-absence-searches.md) |
 | L-027 y L-006 (el cero de un instrumento no validado; un hueco afirmado sobre una búsqueda incompleta) | Dos afirmaciones de ausencia falsas corregidas (H-13) | Ausencia afirmada sin población ni instrumento validado | Toda ausencia declara población, patrón y alcance | [Procedimiento de ausencia](../knowledge-base/methodology/external-research.md#5-afirmaciones-de-ausencia) | Revisión semántica (no automatizable) | Las dos correcciones |
-| `paths/reach.py` de Thyrox (una raíz vacía publicó «0 incumplidores») | El verificador del modelo terminaba con una traza ante una raíz vacía (H-14) | Población vacía no distinguida | Una población vacía rehúsa | Rechazo con código 2 | 4 pruebas negativas; caen al anular la guarda | `tests/test_check_requirements_model.py` |
+| `paths/reach.py` de Thyrox (una raíz vacía publicó «0 incumplidores») | El verificador del modelo terminaba con una traza ante una raíz vacía (H-14) | Población vacía no distinguida | Una población vacía rehúsa | Rechazo con código 2 | 4 pruebas negativas; caen al anular la guarda | `tests/tools/requirements/test_check_requirements_model.py` |
 | `check-ids-duplicados.sh` de Thyrox (un identificador repetido resuelve al equivocado) | Un BR o un SUP repetido pasaba la verificación | Las definiciones se recogían en conjuntos | Los identificadores se comprueban únicos en su catálogo | `duplicate_definition_problems` | 3 pruebas caen al anular el control | Ídem |
 | L-030 (el instrumento ya existía) | Antes de escribir el instrumento de ausencia se inspeccionó `check_absence_claim.py` de Thyrox | — | Mirar el árbol antes de crear un mecanismo | Paso «¿existe ya?» del procedimiento de repositorios | Revisión | [Análisis de Thyrox, §3](../knowledge-base/research/thyrox-analysis.md#3-mecanismos-inspeccionados) |
-| L-028 y L-034 (gate existente que nadie corre) | — (control preventivo ya presente) | — | Un gate que no corre no es un control | `pre-push` ejecuta las siete verificaciones; `git_hooks.py check` | `test_a_commit_that_skipped_the_hook_cannot_be_published` | `tests/test_git_hooks.py` |
+| L-028 y L-034 (gate existente que nadie corre) | — (control preventivo ya presente) | — | Un gate que no corre no es un control | `pre-push` ejecuta las siete verificaciones; `git_hooks.py check` | `test_a_commit_that_skipped_the_hook_cannot_be_published` | `tests/tools/repository/test_git_hooks.py` |
 | L-025 (trabajo sin commit borrado) | Al empezar esta instrucción, la investigación de Android 17 seguía sin commit en una rama local | Trabajo de una sesión anterior sin preservar | Preservar pronto en una rama publicada | Commit y push de la rama antes de cualquier otra tarea | Estado recuperado y publicado | Commit `18a2de0` |
-| `check_rst_sintaxis.py` de Thyrox (filtro de mensajes que ocultaba defectos) | — | — | Un filtro escrito a mano confirma su propio encuadre | La construcción falla con cualquier aviso propio; solo el material de terceros se cuenta aparte, por ruta | `test_a_broken_link_in_own_material_fails` | `tests/test_documentation_build.py` |
+| `check_rst_sintaxis.py` de Thyrox (filtro de mensajes que ocultaba defectos) | — | — | Un filtro escrito a mano confirma su propio encuadre | La construcción falla con cualquier aviso propio; solo el material de terceros se cuenta aparte, por ruta | `test_a_broken_link_in_own_material_fails` | `tests/documentation/test_documentation_build.py` |
 | `check_rst_toctree.py` (referencias rotas tras reorganizar) | Riesgo para la transición a RST | — | Una reorganización necesita un detector de entradas rotas y huérfanos | Sphinx con `-W` hoy; un detector propio antes de reorganizar ([estrategia documental, §5](../engineering/documentation-strategy.md#5-condiciones-para-migrar-y-para-retirar-originales)) | `test_a_document_outside_every_toctree_fails` | Ídem |
 | L-021 (la métrica elegida decide la conclusión) | La cobertura de la referencia podía leerse como completa por tener un clon completo | Denominador implícito | Toda métrica declara su denominador | Tablas de cobertura con denominador explícito | Revisión | [Análisis de kaupamex-docs, §7](../knowledge-base/research/kaupamex-analysis.md#7-referencia-y-cobertura-110) |
 | F-17 de la referencia (decisión de diseño catalogada como regla) | FR de ehangor con decisiones técnicas (FR-01.6 cita ADR-0006) | Mezcla de análisis y diseño | Un requisito no incorpora decisiones no aprobadas | Criterio de FR «independencia de decisiones no aprobadas» | Revisión semántica | [Criterios de FR](../requirements/functional-requirements.md#4-cualificación-preliminar-110) |
@@ -142,10 +144,10 @@ Instrucción ehangor 1.1.1, §76. **No se versionan todas las salidas**, y **no 
 
 | Campo | Cómo se obtiene |
 |---|---|
-| Commit examinado | `run_checks.py --record` (`commit`) |
-| Mecanismo y orden | `checks[].name` y `checks[].command` |
+| Commit examinado | `run_checks.py --record` (`commit`; desde la 1.2.0 también `branch`) |
+| Mecanismo y orden | `checks[].name` y `checks[].command` (formato 1, 1.1.1); desde la 1.2.0 (formato 2): `mechanism`, `command` y `checks[].commands[].command` |
 | Entorno y versiones | `platform`, `python`, `tools`, `uv_lock_sha256` |
-| Población y exclusiones | Las de cada verificador (§3); el registro **no** las repite |
+| Población y exclusiones | Las de cada verificador (§3); desde la 1.2.0, el registro incluye la de pytest (`tests`: expresión de marcadores, conteos por población y deseleccionadas por condición) |
 | Fecha | `date_utc` |
 | Código de salida y resultado | `checks[].exit_code`, `not_run`, `exit_code` |
 | Referencia a la evidencia | Ruta del registro versionado |
@@ -155,7 +157,7 @@ El registro de cierre se versiona en `quality/experiments/` con la instrucción 
 
 **Registros de la 1.1.1:** [`closure-1-1-1-checks.json`](experiments/closure-1-1-1-checks.json), sobre `b8ee8f7` con el árbol limpio: siete verificaciones con código 0; `pytest` informó 691 pruebas satisfactorias y 15 deseleccionadas (10 `windows`, 5 `network`) en la misma ejecución. [`closure-1-1-1-clean-clone.json`](experiments/closure-1-1-1-clean-clone.json), desde un clon limpio de GitHub en `da8f949` (`main` publicado), con un entorno virtual nuevo: siete verificaciones con código 0; `pytest` informó 689 satisfactorias, 2 omitidas y 15 deseleccionadas. Las 2 omitidas son las de la build gestionada de ffmpeg, que un clon no trae porque no se versiona (ADR-0038); en el repositorio de trabajo la build está obtenida y pasan.
 
-**Mecanismos existentes que lo permiten:** en ehangor, las secciones generadas, los instrumentos de `scripts/experiments/` y el registro de `run_checks.py`; en Thyrox, `check_evidence_tracked.py` (evidencia citada que existe y está versionada), clasificado `DEFER` ([análisis de Thyrox, §5](../knowledge-base/research/thyrox-analysis.md#5-contratos-providerconsumer-y-aplicabilidad)).
+**Mecanismos existentes que lo permiten:** en ehangor, las secciones generadas, los instrumentos de `tools/research/` y `tools/experiments/` y el registro de `run_checks.py`; en Thyrox, `check_evidence_tracked.py` (evidencia citada que existe y está versionada), clasificado `DEFER` ([análisis de Thyrox, §5](../knowledge-base/research/thyrox-analysis.md#5-contratos-providerconsumer-y-aplicabilidad)).
 
 ## 10. Controles de la instrucción 1.1.1
 
@@ -175,3 +177,97 @@ El registro de cierre se versiona en `quality/experiments/` con la instrucción 
 Ninguna expectativa de prueba se cambió para obtener un resultado satisfactorio.
 
 **Eficiencia (§80):** durante el trabajo se ejecutaron verificaciones acotadas (formato, lint, tipos, la suite del componente y el verificador del modelo); las siete verificaciones completas se ejecutan antes de publicar y en el clon limpio.
+
+## 11. Infraestructura de verificación (1.2.0)
+
+Instrucción ehangor 1.2.0, §51 a §54, §82, §91 y §94 a §100. El contrato, los consumidores y la disposición de cada mecanismo están en el [inventario de mecanismos](../engineering/mechanism-inventory.md); aquí, qué garantiza cada uno. Cifras medidas el 2026-11-27 en Linux con las versiones de `uv.lock`.
+
+### 11.1 Gates (§100)
+
+| Gate | Condición | Verificadores | Pruebas de los verificadores | Evidencia | Cuándo |
+|---|---|---|---|---|---|
+| `format` | Código formateado | `ruff format --check` (configuración propia) | — (herramienta de terceros) | Salida y código | Cada ejecución del orquestador |
+| `lint` | Sin hallazgos de lint ni de nombres | `ruff check` | — | Ídem | Ídem |
+| `types` | Tipos estrictos en `ehangor`, `tests`, `scripts` y `tools` | `mypy` | — | Ídem | Ídem |
+| `architecture` | 14 contratos de dependencias | `lint-imports` | 5 en `tests/dependency_rules/` | Ídem | Ídem |
+| `requirements` | Consistencia documental del modelo de requisitos **y** de la matriz de cumplimiento | `check_requirements_model.py`, después `check_compliance.py` | 73 y 45 | Ídem | Ídem |
+| `docs` | Construcción sin avisos propios | `sphinx-build -E -W --keep-going` | 10 en `tests/documentation/` | Ídem | Ídem |
+| `tests` | Pruebas satisfactorias | `pytest` | 17 de poblaciones y 4 de la guarda de datos reales | Ídem y conteo por población | Ídem |
+
+**Orquestador:** `tools/verification/run_checks.py`; un gate ejecuta sus verificadores en orden y se detiene en el primero que falla. **Política:** las siete antes de publicar (hook `pre-push`) y en el clon limpio de cierre; durante el trabajo, verificaciones acotadas (§5). Siguen siendo siete: la separación del verificador de cumplimiento no añadió un gate, y una prueba comprueba que `check_compliance` aparece una sola vez entre todos los gates.
+
+**Redundancia justificada:** los enlaces y las anclas los comprueban `check_requirements_model.py` y Sphinx (`myst.xref_missing`). No es la misma condición: el primero examina también `README.md`, aplica las reglas de GitHub (donde se leen los documentos en el repositorio) e informa aparte el material de terceros; Sphinx examina lo que publica el sitio. Ninguna otra condición se verifica dos veces.
+
+### 11.2 Cobertura (§95)
+
+| Verificador | Responsabilidad | Población esperada | Encontrada y examinada | Exclusiones | Configuración | Limitaciones | Resultado |
+|---|---|---|---|---|---|---|---|
+| `check_requirements_model.py` | Consistencia del modelo de requisitos | Markdown de la raíz documental y `README.md`; especificaciones; catálogos | 220 documentos Markdown + `README.md`; 41 especificaciones; definidos 43 UC (41 especificaciones y 2 retirados del modelo), 55 BR, 76 SUP, 28 D, 42 R, 133 FR de 213 pasos básicos | 11 enlaces rotos del material de terceros, informados sin fallar | `--documentation-root` (por defecto `docs/source`) | Estructura, no significado; enlaces, plan y decisiones aún dentro (inventario, §6) | OK, código 0 |
+| `check_compliance.py` | Consistencia de la matriz de cumplimiento | Todas las obligaciones de las instrucciones entregadas | 280 obligaciones de 3 instrucciones (1.0.0, 1.1.0, 1.1.1), 271 aplicables, 39 ámbitos | — | Ídem | No descubre obligaciones de una instrucción ni juzga si la evidencia citada basta; solo exige que exista | OK, código 0 |
+| `run_checks.py` | Orquestación | 7 gates, 8 verificadores | Los ejecutados hasta el primer fallo | Los no ejecutados se listan (`not_run`) | `CHECKS` | — | Código del primer fallo |
+| `pytest` | Pruebas | `tests/` con `-m "not windows and not network"` | 777 recogidas: 760 satisfactorias, 2 omitidas, 15 deseleccionadas | 10 `windows`, 5 `network`, todas del producto | `pyproject.toml` | Sin Windows real ni red externa | Código 0 |
+
+### 11.3 Contrato de veredictos (§94)
+
+`check_compliance.py` adopta 0, 1 y 2. **Cambio deliberado:** una matriz ausente o una tabla de obligaciones vacía era un fallo (1) dentro del verificador del modelo; ahora es un rechazo (2), porque no se midió nada. El gate falla en ambos casos. `git_hooks.py` conserva 0, 1 (rechazo o activación rehusada) y 2 (uso). El orquestador sigue propagando el código real de cada verificador.
+
+### 11.4 Generadores (§97)
+
+| Generador | Vista | Autoridad canónica | Garantías comprobadas |
+|---|---|---|---|
+| `check_requirements_model.py --write` | Matriz de completitud, catálogo de FR, matriz de trazabilidad | Especificaciones de casos de uso y catálogos | Escribe solo entre marcas; el catálogo de FR es **preliminar** y no aprueba ni renumera FR; no escribe estados |
+| `check_compliance.py --write` | Vista por ámbitos | Obligaciones individuales | Derivada por la regla de consolidación; no cambia estados de obligaciones |
+| `tools/documentation/generated_sections.py` | Mecánica común de las dos anteriores | — | Escribir dos veces da el mismo texto; no toca el texto fuera de las marcas; sin marcas, informa y no escribe (4 pruebas directas) |
+| `document_disposition.py`, `reference_inventory.py`, `predecessor_disposition.py` | Matrices de disposición e inventarios | CSV de datos; árboles de commits fijados | Fallan o rehúsan si los datos no corresponden a la población |
+
+### 11.5 Stop-on-error (§98)
+
+Un gate con varios verificadores se detiene en el primero que falla y no ejecuta los siguientes (`test_a_gate_stops_at_its_first_failing_verifier`). Fallo encontrado durante esta instrucción: con `--population-summary RUTA` y una `RUTA` existente, pytest la tomó por una ruta de pruebas al elegir su directorio raíz y terminó con «unrecognized arguments». Clasificación: fallo del instrumento, no del producto. Corrección: la opción se pasa como `--population-summary=RUTA` (commit `6a20209`); se repitió la ejecución completa.
+
+### 11.6 Controles de anulación (§99)
+
+Cada corrección se anuló temporalmente en el árbol de trabajo, se ejecutó la suite afectada y se restauró; ninguna expectativa se cambió para obtener un resultado satisfactorio.
+
+| Corrección | Anulación | Consecuencia observada | Restaurado |
+|---|---|---|---|
+| Activación con `core.hooksPath` | `install` no configura `core.hooksPath` | 9 de 15 pruebas de hooks fallaron | 15 correctas |
+| Estado consolidado de un ámbito (repetido tras separar el verificador) | `consolidated_state` devuelve siempre `SATISFIED` | 8 de 45 fallaron (4 casos de la regla y 2 pruebas en cada raíz documental) | 45 correctas |
+| Evidencia exigida a un veredicto | Regla desactivada | 6 fallaron | 45 |
+| Secciones consecutivas | Sin secciones ausentes | 2 fallaron | 45 |
+| Identificador coherente con la procedencia | Regla desactivada | 2 fallaron | 45 |
+| Un apartado es `NOT_APPLICABLE` | Regla desactivada | 2 fallaron | 45 |
+| Rechazo de una tabla vacía | Rechazo desactivado | 2 fallaron | 45 |
+| El gate `requirements` ejecuta los dos verificadores | Gate solo con el del modelo | 1 de 5 falló | 5 |
+| Stop-on-error dentro de un gate | El gate sigue tras un fallo | 1 de 5 falló | 5 |
+| Raíz documental configurable | `main` ignora `--documentation-root` | 2 de 73 fallaron | 73 |
+| Reescritura solo entre marcas | Se escribe el archivo entero con la sección | 31 fallaron (1 directa y 30 del verificador de cumplimiento); **ninguna** del verificador del modelo | 16 de documentación correctas |
+| Población por directorio | Todo es `product` | 13 de 17 fallaron | 17 |
+| Una prueba cuenta una vez | Se cuentan todos los informes | 1 de 17 falló | 17 |
+| Población de pytest en el registro | No se pasa `--population-summary` | 1 de 7 falló | 7 |
+| Rama en el registro | `branch` siempre nulo | 1 de 7 falló | 7 |
+
+La anulación de la reescritura mostró una ceguera: las pruebas del verificador del modelo no detectaban que `--write` destruyera el texto fuera de las marcas. Las pruebas directas de `generated_sections.py` la cubren ahora.
+
+### 11.7 Raíz documental configurable (§91)
+
+Una sola constante, `DOCUMENTATION_ROOT` en `tools/documentation/layout.py`, que los verificadores usan como valor por defecto de `--documentation-root` y el orquestador como fuente de Sphinx; `conf.py` encuentra la raíz del repositorio por su `pyproject.toml`. Pruebas en carpetas temporales con `docs/source` y con `doc`: las 19 situaciones del verificador de cumplimiento en las dos raíces; el verificador del modelo verifica, falla con enlaces e identificadores rotos y regenera secciones bajo `doc`, y rehúsa una raíz inexistente; la construcción de Sphinx y la matriz de disposición funcionan bajo `doc`. No se creó `doc/` en el repositorio ni hay dos autoridades documentales.
+
+### 11.8 Poblaciones y métricas de pruebas (§51 a §53)
+
+Regla: la población primaria de una prueba es la naturaleza del mecanismo que verifica y se toma del directorio de su archivo (`tests/populations.py`); cada archivo está en un solo directorio, así que no hay doble conteo, y una prueba con varios informes cuenta una vez, con su resultado más grave. La plataforma (`windows`) y los recursos externos (`network`) son condiciones de ejecución, contadas aparte. Una prueba exige que todo archivo de pruebas tenga población.
+
+Orden reproducible: `uv run pytest --population-summary=RUTA` (o `run_checks.py --record`, que la incluye en el registro). Resultado sobre el árbol de la 1.2.0:
+
+| Población | Directorios | Total | Passed | Failed | Skipped | Deselected |
+|---|---|---|---|---|---|---|
+| Producto | `tests/<componente>/` | 561 | 544 | 0 | 2 | 15 |
+| Verificadores | `tests/tools/requirements/`, `tests/tools/verification/`, `tests/dependency_rules/` | 85 | 85 | 0 | 0 | 0 |
+| Gobierno | `tests/tools/governance/`, `tests/tools/repository/` | 66 | 66 | 0 | 0 | 0 |
+| Documentación | `tests/documentation/`, `tests/tools/documentation/` | 26 | 26 | 0 | 0 | 0 |
+| Herramientas | `tests/scripts/`, `tests/tools/research/` | 18 | 18 | 0 | 0 | 0 |
+| Infraestructura de pruebas | Raíz de `tests/` | 21 | 21 | 0 | 0 | 0 |
+| **Total** | | **777** | **760** | **0** | **2** | **15** |
+
+Condiciones: las 15 deseleccionadas son del producto (10 `windows`, 5 `network`); las 2 omitidas son las de la build gestionada de ffmpeg, que este árbol no ha obtenido. En `cf43cf5` se recogían 706 (689 satisfactorias, 2 omitidas, 15 deseleccionadas); las 561 del producto son las mismas. **Las 760 satisfactorias no son evidencia del comportamiento del producto: lo son 544.**
+
+No se mide todavía: el nivel (unitaria, integración, aceptación), porque ninguna prueba lo declara y asignarlo exigiría clasificar cada una, no deducirlo; los experimentos, que por diseño no tienen pruebas (población 0); y la plataforma Windows, que se mide en la campaña. El número de pruebas no es cobertura ni porcentaje de requisitos satisfechos.

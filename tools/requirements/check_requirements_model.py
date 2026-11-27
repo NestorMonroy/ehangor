@@ -1,27 +1,30 @@
 """Verifica la coherencia del modelo de requisitos y genera su matriz de completitud.
 
+Las rutas son relativas a la raíz documental (`--documentation-root`, por
+defecto DOCUMENTATION_ROOT de tools/documentation/layout.py: docs/source).
+
 Comprobaciones (todas con stop-on-error en el código de salida):
 
-1. Enlaces: cada enlace relativo de Markdown en docs/source/ y README.md apunta
-   a un archivo existente y, si lleva ancla, a un encabezado de ese archivo
-   (con las reglas de anclas de GitHub). El material de terceros de
-   docs/source/knowledge-base/references/ se informa aparte y no hace fallar
+1. Enlaces: cada enlace relativo de Markdown en la raíz documental y en
+   README.md apunta a un archivo existente y, si lleva ancla, a un encabezado
+   de ese archivo (con las reglas de anclas de GitHub). El material de
+   terceros de knowledge-base/references/ se informa aparte y no hace fallar
    la verificación: no se modifica.
-2. Identificadores: cada UC-NN, BR-NN, SUP-XNN, D-NN y R-NN citado en docs/source/
-   existe en su artefacto canónico (una especificación o el modelo para los
-   casos de uso retirados, el catálogo de reglas, la especificación
-   complementaria, el análisis (encabezado «### D-N.» o fila «| D-N» de su tabla de
-   resolución) y la lista de riesgos), y ninguno se define dos veces (casos de
-   uso, BR fuera de «Reglas retiradas», SUP y encabezados de decisión). Las
-   decisiones son D-N
-   sin cero inicial: D-0N identifica los hallazgos de la auditoría previa a la
-   aceptación, que no son decisiones.
+2. Identificadores: cada UC-NN, BR-NN, SUP-XNN, D-NN y R-NN citado en la
+   documentación existe en su artefacto canónico (una especificación o el
+   modelo para los casos de uso retirados, el catálogo de reglas, la
+   especificación complementaria, el análisis (encabezado «### D-N.» o fila
+   «| D-N» de su tabla de resolución) y la lista de riesgos), y ninguno se
+   define dos veces (casos de uso, BR fuera de «Reglas retiradas», SUP y
+   encabezados de decisión). Las decisiones son D-N sin cero inicial: D-0N
+   identifica los hallazgos de la auditoría previa a la aceptación, que no son
+   decisiones.
 3. Matriz de completitud: la tabla entre los marcadores
    <!-- completeness-matrix:start --> y <!-- completeness-matrix:end --> de
-   docs/source/requirements/use-case-model.md coincide con la que se calcula
+   requirements/use-case-model.md coincide con la que se calcula
    a partir de las especificaciones. Con --write, la reescribe.
 4. Diseño y plataformas: en
-   docs/source/architecture/03-target-architecture-and-evolution.md, las tablas
+   architecture/03-target-architecture-and-evolution.md, las tablas
    entre <!-- uc-realization:start --> y <!-- uc-realization:end -->
    y entre <!-- platform-applicability:start --> y
    <!-- platform-applicability:end --> tienen una fila por cada caso de uso
@@ -29,7 +32,7 @@ Comprobaciones (todas con stop-on-error en el código de salida):
    y PLATFORM_STATES). Un candidato tiene el estado de diseño «Candidato» y un
    aceptado no. «Disponible» en Windows CLI exige que el caso de uso tenga
    pruebas automáticas (campo Verificación).
-5. Plan de E3 (docs/source/project-management/iteration-plan-e3.md): la tabla
+5. Plan de E3 (project-management/iteration-plan-e3.md): la tabla
    entre
    <!-- e3-coverage:start --> y <!-- e3-coverage:end --> asigna una sola unidad
    a cada flujo no implementado de cada caso de uso aceptado o candidato, y
@@ -51,29 +54,23 @@ Comprobaciones (todas con stop-on-error en el código de salida):
    condicionado o propuesto) aparece en el plan. Una regla propuesta no está
    también entre las aprobadas y un requisito propuesto no se declara aceptado.
    Es consistencia documental, no evidencia de implementación.
-6. Registro de decisiones (docs/source/project-management/governance.md): la
+6. Registro de decisiones (project-management/governance.md): la
    tabla entre <!-- decision-register:start --> y <!-- decision-register:end -->
    tiene una fila por cada decisión D-n definida en el análisis de requisitos, y
    solo esas, sin repetir, con un estado de DECISION_STATES.
-7. Requisitos funcionales (docs/source/requirements/functional-requirements.md):
+7. Requisitos funcionales (requirements/functional-requirements.md):
    el catálogo entre <!-- functional-requirements:start --> y
    <!-- functional-requirements:end --> coincide con los FR derivados de los
    pasos del flujo básico cuyo sujeto es el sistema o un worker (FR-NN.S). Los
    FR citados en la documentación existen. Con --write, se reescribe.
-8. Trazabilidad descendente (docs/source/requirements/traceability.md): cada
+8. Trazabilidad descendente (requirements/traceability.md): cada
    caso de uso tiene al menos un requisito de negocio, un proceso y una
    capacidad que lo citan, y la matriz entre <!-- traceability-matrix:start -->
    y <!-- traceability-matrix:end --> coincide con la calculada.
 
-9. Cumplimiento (docs/source/project-management/compliance-matrix.md): cada
-   obligación de la tabla entre <!-- compliance-obligations:start --> y
-   <!-- compliance-obligations:end --> tiene un identificador I<instrucción>-<sección>
-   único y un estado conocido, y la vista por ámbitos entre
-   <!-- compliance-scopes:start --> y <!-- compliance-scopes:end --> coincide con
-   la derivada de ellas: el estado de un ámbito es el más grave de sus
-   obligaciones aplicables (NONCOMPLIANT, PENDING, NOT_VERIFIED, PARTIAL,
-   DEFERRED, SATISFIED), o NOT_APPLICABLE si no tiene ninguna. Con --write, la
-   vista se reescribe.
+La matriz de cumplimiento de las instrucciones operativas no es parte del
+modelo de requisitos: la verifica tools/governance/check_compliance.py, en el
+mismo gate «requirements» de run_checks.py.
 
 Estado de un flujo (alternativo o de excepción): la marca explícita
 `[estado: IMPLEMENTACIÓN]`, con los sufijos opcionales `; condicionado` y
@@ -91,13 +88,14 @@ menciona pruebas automáticas; si no, «sin evidencia».
 
 Uso, desde la raíz del repositorio:
 
-    uv run python scripts/check_requirements_model.py            # verificar
-    uv run python scripts/check_requirements_model.py --write    # regenerar la matriz
-    uv run python scripts/check_requirements_model.py --root RUTA
+    uv run python -m tools.requirements.check_requirements_model          # verificar
+    uv run python -m tools.requirements.check_requirements_model --write  # regenerar
+    uv run python -m tools.requirements.check_requirements_model --root RUTA \
+        --documentation-root doc
 
 Termina con 0 si todo es coherente y con 1 si no. Rehúsa con 2, sin emitir
-veredicto, si no puede medir: falta una entrada canónica (README.md,
-docs/source/, el directorio de especificaciones o el modelo de casos de uso) o
+veredicto, si no puede medir: falta una entrada canónica (README.md, la raíz
+documental, el directorio de especificaciones o el modelo de casos de uso) o
 no hay ninguna especificación de caso de uso. Una población vacía no es un
 modelo coherente, y un fallo del instrumento no es un defecto del modelo.
 """
@@ -105,20 +103,27 @@ modelo coherente, y un fallo del instrumento no es un defecto del modelo.
 import argparse
 import re
 import sys
-import unicodedata
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
-DOCUMENTATION = Path("docs/source")
-THIRD_PARTY_DIRECTORY = Path("docs/source/knowledge-base/references")
-USE_CASE_DIRECTORY = Path("docs/source/requirements/use-cases")
-USE_CASE_MODEL = Path("docs/source/requirements/use-case-model.md")
-BUSINESS_RULES = Path("docs/source/requirements/business-rules.md")
-SUPPLEMENTARY = Path("docs/source/requirements/supplementary-specification.md")
-ANALYSIS = Path("docs/source/requirements/requirements-analysis.md")
-RISK_LIST = Path("docs/source/project-management/risk-list.md")
-FUNCTIONAL = Path("docs/source/requirements/functional-requirements.md")
+from tools.documentation.anchors import CODE_BLOCK, anchors_of
+from tools.documentation.generated_sections import (
+    generated_section_problems,
+    marked_rows,
+)
+from tools.documentation.layout import DOCUMENTATION_ROOT, THIRD_PARTY_MATERIAL
+
+# Raíz documental examinada: DOCUMENTATION_ROOT salvo que main reciba
+# --documentation-root. Las rutas canónicas son relativas a ella.
+DOCUMENTATION = DOCUMENTATION_ROOT
+USE_CASE_DIRECTORY = Path("requirements/use-cases")
+USE_CASE_MODEL = Path("requirements/use-case-model.md")
+BUSINESS_RULES = Path("requirements/business-rules.md")
+SUPPLEMENTARY = Path("requirements/supplementary-specification.md")
+ANALYSIS = Path("requirements/requirements-analysis.md")
+RISK_LIST = Path("project-management/risk-list.md")
+FUNCTIONAL = Path("requirements/functional-requirements.md")
 FUNCTIONAL_START = "<!-- functional-requirements:start -->"
 FUNCTIONAL_END = "<!-- functional-requirements:end -->"
 STEP = re.compile(r"^(\d+)\. (.+)$", re.MULTILINE)
@@ -126,16 +131,16 @@ STEP = re.compile(r"^(\d+)\. (.+)$", re.MULTILINE)
 # (parte del sistema), al principio o tras una cláusula inicial.
 SYSTEM_STEP = re.compile(r"(?:^|[,;] )(?:El|el) (?:sistema|worker)\b")
 INLINE_LINK = re.compile(r"\[([^\]]*)\]\([^)]*\)")
-TRACEABILITY = Path("docs/source/requirements/traceability.md")
+TRACEABILITY = Path("requirements/traceability.md")
 TRACEABILITY_START = "<!-- traceability-matrix:start -->"
 TRACEABILITY_END = "<!-- traceability-matrix:end -->"
-BUSINESS_REQUIREMENTS = Path("docs/source/requirements/business-requirements.md")
-PROCESSES = Path("docs/source/analysis/processes.md")
-CAPABILITIES = Path("docs/source/analysis/capabilities.md")
+BUSINESS_REQUIREMENTS = Path("requirements/business-requirements.md")
+PROCESSES = Path("analysis/processes.md")
+CAPABILITIES = Path("analysis/capabilities.md")
 UC_RANGE = re.compile(r"\bUC-(\d{2}) a UC-(\d{2})\b")
 MATRIX_START = "<!-- completeness-matrix:start -->"
 MATRIX_END = "<!-- completeness-matrix:end -->"
-DESIGN = Path("docs/source/architecture/03-target-architecture-and-evolution.md")
+DESIGN = Path("architecture/03-target-architecture-and-evolution.md")
 REALIZATION_TABLE = "uc-realization"
 APPLICABILITY_TABLE = "platform-applicability"
 DESIGN_STATES = ("Realizado", "Definido", "Condicionado", "Candidato")
@@ -146,10 +151,10 @@ BLOCKED = "Bloqueado"
 NOT_APPLICABLE = "No aplicable"
 PLANNING_STATES = (PLANNED, "Futuro", CANDIDATE_PLANNING, BLOCKED, NOT_APPLICABLE)
 NO_UNIT = "—"
-ROADMAP = Path("docs/source/product/product-roadmap.md")
+ROADMAP = Path("product/product-roadmap.md")
 HORIZON = re.compile(r"\bH\d+\b")
 DECISION = re.compile(r"\bD-\d+\b")
-GOVERNANCE = Path("docs/source/project-management/governance.md")
+GOVERNANCE = Path("project-management/governance.md")
 DECISION_TABLE = "decision-register"
 DECISION_STATES = ("Aprobada", "Pendiente", "Sustituida")
 PLATFORM_STATES = (
@@ -161,7 +166,7 @@ PLATFORM_STATES = (
     "No aplicable",
 )
 PLATFORMS = ("Windows CLI", "Windows GUI", "Android", "iOS")
-PLAN = Path("docs/source/project-management/iteration-plan-e3.md")
+PLAN = Path("project-management/iteration-plan-e3.md")
 COVERAGE_TABLE = "e3-coverage"
 DEPENDENCY_TABLE = "e3-dependencies"
 BASIC_FLOW = "Básico"
@@ -181,8 +186,6 @@ FLOW_STATES = (
 FLOW_STATE = re.compile(r"^\s*`\[estado: ([a-z ]+?)(; condicionado)?(; propuesto)?\]`")
 PROPOSED_RULES = "5. Reglas propuestas"
 LINK = re.compile(r"\]\(([^)\s]+)\)")
-HEADING = re.compile(r"^#{1,6} (.+)$", re.MULTILINE)
-CODE_BLOCK = re.compile(r"```.*?```", re.DOTALL)
 FLOW = re.compile(r"^- \*\*([AE]\d+)\.[^\n]*?\*\*(.*)$", re.MULTILINE)
 REFERENCES = {
     "UC": re.compile(r"\bUC-(\d{2})\b"),
@@ -216,26 +219,9 @@ class UseCaseCounts:
     needs_windows: bool = False
 
 
-def github_anchor(heading: str) -> str:
-    """Ancla que GitHub genera para un encabezado."""
-    text = re.sub(r"[`*_]|\[([^\]]*)\]\([^)]*\)", r"\1", heading.strip()).lower()
-    kept = "".join(
-        character
-        for character in text
-        if character in " -" or unicodedata.category(character)[0] in "LN"
-    )
-    return kept.replace(" ", "-")
-
-
-def anchors_of(text: str) -> set[str]:
-    """Anclas de los encabezados, con sufijos para los repetidos."""
-    seen: Counter[str] = Counter()
-    anchors: set[str] = set()
-    for heading in HEADING.findall(CODE_BLOCK.sub("", text)):
-        anchor = github_anchor(heading)
-        anchors.add(anchor if not seen[anchor] else f"{anchor}-{seen[anchor]}")
-        seen[anchor] += 1
-    return anchors
+def document_path(relative: Path) -> Path:
+    """Ruta, relativa a la raíz del repositorio, de un artefacto canónico."""
+    return DOCUMENTATION / relative
 
 
 def link_problems(root: Path) -> tuple[list[str], list[str]]:
@@ -266,37 +252,44 @@ def link_problems(root: Path) -> tuple[list[str], list[str]]:
                 problem = f"{path.relative_to(root)}: missing anchor {target}"
             if problem:
                 relative = path.relative_to(root)
-                is_third_party = relative.is_relative_to(THIRD_PARTY_DIRECTORY)
+                is_third_party = relative.is_relative_to(
+                    document_path(THIRD_PARTY_MATERIAL)
+                )
                 (third_party if is_third_party else own).append(problem)
     return own, third_party
 
 
 def defined_identifiers(root: Path) -> dict[str, set[str]]:
     """Identificadores definidos en cada artefacto canónico."""
-    model = (root / USE_CASE_MODEL).read_text("utf-8")
-    use_cases = {path.name[3:5] for path in (root / USE_CASE_DIRECTORY).glob("uc-*.md")}
+    model = (root / document_path(USE_CASE_MODEL)).read_text("utf-8")
+    use_cases = {
+        path.name[3:5]
+        for path in (root / document_path(USE_CASE_DIRECTORY)).glob("uc-*.md")
+    }
     use_cases |= set(re.findall(r"^\| UC-(\d{2}) \|", model, re.MULTILINE))
-    rules = (root / BUSINESS_RULES).read_text("utf-8")
+    rules = (root / document_path(BUSINESS_RULES)).read_text("utf-8")
     return {
         "UC": use_cases,
         "BR": set(re.findall(r"^\| BR-(\d{2})\b", rules, re.MULTILINE)),
         "SUP": set(
             re.findall(
                 r"^\| SUP-([A-Z]+\d{2}) \|",
-                (root / SUPPLEMENTARY).read_text("utf-8"),
+                (root / document_path(SUPPLEMENTARY)).read_text("utf-8"),
                 re.MULTILINE,
             )
         ),
         "D": set(
             re.findall(
                 r"^(?:### |\| )D-(\d{1,2})\b",
-                (root / ANALYSIS).read_text("utf-8"),
+                (root / document_path(ANALYSIS)).read_text("utf-8"),
                 re.MULTILINE,
             )
         ),
         "R": set(
             re.findall(
-                r"^\| R-(\d{2}) \|", (root / RISK_LIST).read_text("utf-8"), re.MULTILINE
+                r"^\| R-(\d{2}) \|",
+                (root / document_path(RISK_LIST)).read_text("utf-8"),
+                re.MULTILINE,
             )
         ),
         "FR": {
@@ -330,20 +323,26 @@ def duplicate_definition_problems(root: Path) -> list[str]:
     La lista de riesgos y el modelo de casos de uso repiten identificadores en
     varias tablas a propósito y no se miden aquí.
     """
-    rules = without_section((root / BUSINESS_RULES).read_text("utf-8"), RETIRED_RULES)
+    rules = without_section(
+        (root / document_path(BUSINESS_RULES)).read_text("utf-8"), RETIRED_RULES
+    )
     definitions = {
-        USE_CASE_DIRECTORY: [
+        document_path(USE_CASE_DIRECTORY): [
             f"UC-{path.name[3:5]}"
-            for path in (root / USE_CASE_DIRECTORY).glob("uc-*.md")
+            for path in (root / document_path(USE_CASE_DIRECTORY)).glob("uc-*.md")
         ],
-        BUSINESS_RULES: re.findall(r"^\| (BR-\d{2})\b", rules, re.MULTILINE),
-        SUPPLEMENTARY: re.findall(
+        document_path(BUSINESS_RULES): re.findall(
+            r"^\| (BR-\d{2})\b", rules, re.MULTILINE
+        ),
+        document_path(SUPPLEMENTARY): re.findall(
             r"^\| (SUP-[A-Z]+\d{2}) \|",
-            (root / SUPPLEMENTARY).read_text("utf-8"),
+            (root / document_path(SUPPLEMENTARY)).read_text("utf-8"),
             re.MULTILINE,
         ),
-        ANALYSIS: re.findall(
-            r"^### (D-\d{1,2})\b", (root / ANALYSIS).read_text("utf-8"), re.MULTILINE
+        document_path(ANALYSIS): re.findall(
+            r"^### (D-\d{1,2})\b",
+            (root / document_path(ANALYSIS)).read_text("utf-8"),
+            re.MULTILINE,
         ),
     }
     return [
@@ -360,7 +359,7 @@ def identifier_problems(root: Path) -> list[str]:
     problems: list[str] = []
     for path in sorted((root / DOCUMENTATION).rglob("*.md")):
         relative = path.relative_to(root)
-        if relative.is_relative_to(THIRD_PARTY_DIRECTORY):
+        if relative.is_relative_to(document_path(THIRD_PARTY_MATERIAL)):
             continue
         text = path.read_text("utf-8")
         for kind, pattern in REFERENCES.items():
@@ -434,7 +433,7 @@ def use_case_rows(root: Path) -> list[UseCaseCounts]:
     """Conteos de todas las especificaciones de casos de uso."""
     return [
         use_case_counts(path)
-        for path in sorted((root / USE_CASE_DIRECTORY).glob("uc-*.md"))
+        for path in sorted((root / document_path(USE_CASE_DIRECTORY)).glob("uc-*.md"))
     ]
 
 
@@ -484,31 +483,11 @@ def completeness_matrix(root: Path) -> str:
     return "\n".join(lines)
 
 
-def generated_section_problems(
-    root: Path, relative: Path, markers: tuple[str, str], expected: str, *, write: bool
-) -> list[str]:
-    """Diferencias entre una sección generada publicada y la calculada."""
-    path = root / relative
-    text = path.read_text("utf-8")
-    start, end = markers
-    if start not in text or end not in text:
-        return [f"{relative}: missing {start.split()[1].split(':')[0]} markers"]
-    before, rest = text.split(start, 1)
-    published, after = rest.split(end, 1)
-    if published.strip() == expected:
-        return []
-    if write:
-        path.write_text(f"{before}{start}\n{expected}\n{end}{after}", "utf-8")
-        return []
-    name = start.split()[1].split(":")[0]
-    return [f"{relative}: {name} is out of date (run with --write)"]
-
-
 def matrix_problems(root: Path, *, write: bool) -> list[str]:
     """Diferencias entre la matriz publicada y la calculada."""
     return generated_section_problems(
         root,
-        USE_CASE_MODEL,
+        document_path(USE_CASE_MODEL),
         (MATRIX_START, MATRIX_END),
         completeness_matrix(root),
         write=write,
@@ -531,7 +510,7 @@ def functional_requirements(root: Path) -> tuple[list[FunctionalRequirement], in
     """FR derivados de los flujos básicos y número total de pasos básicos."""
     requirements: list[FunctionalRequirement] = []
     steps = 0
-    for path in sorted((root / USE_CASE_DIRECTORY).glob("uc-*.md")):
+    for path in sorted((root / document_path(USE_CASE_DIRECTORY)).glob("uc-*.md")):
         counts = use_case_counts(path)
         basic_flow = section(path.read_text("utf-8"), "Flujo básico")
         for number, step in STEP.findall(basic_flow):
@@ -612,9 +591,9 @@ class TraceabilityRow:
 
 def traceability_rows(root: Path) -> list[TraceabilityRow]:
     """Por caso de uso: sus conteos, BReq, procesos y capacidades relacionados."""
-    business = relation_rows(root, BUSINESS_REQUIREMENTS, "BReq-")
-    processes = relation_rows(root, PROCESSES, "P")
-    capabilities = relation_rows(root, CAPABILITIES, "C")
+    business = relation_rows(root, document_path(BUSINESS_REQUIREMENTS), "BReq-")
+    processes = relation_rows(root, document_path(PROCESSES), "P")
+    capabilities = relation_rows(root, document_path(CAPABILITIES), "C")
     return [
         TraceabilityRow(
             use_case=row,
@@ -656,7 +635,7 @@ def traceability_matrix(root: Path) -> str:
 
 def traceability_problems(root: Path, *, write: bool) -> list[str]:
     """Casos de uso sin relación descendente y matriz desactualizada."""
-    if not (root / TRACEABILITY).is_file():
+    if not (root / document_path(TRACEABILITY)).is_file():
         return []
     problems = [
         f"{trace.use_case.identifier} has no {name}"
@@ -670,7 +649,7 @@ def traceability_problems(root: Path, *, write: bool) -> list[str]:
     ]
     return problems + generated_section_problems(
         root,
-        TRACEABILITY,
+        document_path(TRACEABILITY),
         (TRACEABILITY_START, TRACEABILITY_END),
         traceability_matrix(root),
         write=write,
@@ -681,7 +660,7 @@ def functional_problems(root: Path, *, write: bool) -> list[str]:
     """Diferencias entre el catálogo de FR publicado y el calculado."""
     return generated_section_problems(
         root,
-        FUNCTIONAL,
+        document_path(FUNCTIONAL),
         (FUNCTIONAL_START, FUNCTIONAL_END),
         functional_requirements_catalog(root),
         write=write,
@@ -707,16 +686,17 @@ def coverage_problems(
     """Casos de uso aceptados o candidatos ausentes, repetidos o desconocidos."""
     found = Counter(row[0] for row in rows)
     problems = [
-        f"{DESIGN}: {name} lacks {identifier}"
+        f"{document_path(DESIGN)}: {name} lacks {identifier}"
         for identifier in sorted(accepted - set(found))
     ]
     problems += [
-        f"{DESIGN}: {name} repeats {identifier}"
+        f"{document_path(DESIGN)}: {name} repeats {identifier}"
         for identifier, count in sorted(found.items())
         if count > 1
     ]
     problems += [
-        f"{DESIGN}: {name} has {identifier}, which is not an accepted or candidate"
+        f"{document_path(DESIGN)}: {name} has {identifier}, which is not an"
+        " accepted or candidate"
         " use case"
         for identifier in sorted(set(found) - accepted)
     ]
@@ -725,9 +705,9 @@ def coverage_problems(
 
 def design_problems(root: Path) -> list[str]:
     """Cobertura y estados de la realización y de la aplicabilidad por plataforma."""
-    design_path = root / DESIGN
+    design_path = root / document_path(DESIGN)
     if not design_path.exists():
-        return [f"{DESIGN}: missing"]
+        return [f"{document_path(DESIGN)}: missing"]
     text = design_path.read_text("utf-8")
     use_cases = {row.identifier: row for row in use_case_rows(root)}
     candidates = {
@@ -743,25 +723,28 @@ def design_problems(root: Path) -> list[str]:
     problems: list[str] = []
     realization = marked_table_rows(text, REALIZATION_TABLE)
     if realization is None:
-        problems.append(f"{DESIGN}: missing {REALIZATION_TABLE} markers")
+        problems.append(f"{document_path(DESIGN)}: missing {REALIZATION_TABLE} markers")
     else:
         problems += coverage_problems(
             REALIZATION_TABLE, realization, accepted | candidates
         )
         problems += [
-            f"{DESIGN}: {row[0]} has unknown design state {row[-1]!r}"
+            f"{document_path(DESIGN)}: {row[0]} has unknown design state {row[-1]!r}"
             for row in realization
             if row[-1] not in DESIGN_STATES
         ]
         problems += [
-            f"{DESIGN}: {row[0]} must be {CANDIDATE_DESIGN_STATE!r} only if it is"
+            f"{document_path(DESIGN)}: {row[0]} must be {CANDIDATE_DESIGN_STATE!r}"
+            " only if it is"
             " a candidate"
             for row in realization
             if (row[0] in candidates) != (row[-1] == CANDIDATE_DESIGN_STATE)
         ]
     applicability = marked_table_rows(text, APPLICABILITY_TABLE)
     if applicability is None:
-        problems.append(f"{DESIGN}: missing {APPLICABILITY_TABLE} markers")
+        problems.append(
+            f"{document_path(DESIGN)}: missing {APPLICABILITY_TABLE} markers"
+        )
         return problems
     problems += coverage_problems(
         APPLICABILITY_TABLE, applicability, accepted | candidates
@@ -772,7 +755,8 @@ def design_problems(root: Path) -> list[str]:
         ):
             if state not in PLATFORM_STATES:
                 problems.append(
-                    f"{DESIGN}: {row[0]} has unknown {platform} state {state!r}"
+                    f"{document_path(DESIGN)}: {row[0]} has unknown {platform}"
+                    f" state {state!r}"
                 )
         use_case = use_cases.get(row[0])
         if (
@@ -781,117 +765,10 @@ def design_problems(root: Path) -> list[str]:
             and use_case.verification == "sin evidencia"
         ):
             problems.append(
-                f"{DESIGN}: {row[0]} is Disponible on Windows CLI"
+                f"{document_path(DESIGN)}: {row[0]} is Disponible on Windows CLI"
                 " without automated tests"
             )
     return problems
-
-
-def marked_rows(text: str, name: str) -> list[list[str]] | None:
-    """Celdas de las filas de datos de una tabla entre marcadores."""
-    start, end = f"<!-- {name}:start -->", f"<!-- {name}:end -->"
-    if start not in text or end not in text:
-        return None
-    table = text.split(start, 1)[1].split(end, 1)[0]
-    rows = [
-        [cell.strip() for cell in line.strip().strip("|").split("|")]
-        for line in table.splitlines()
-        if line.startswith("|")
-    ]
-    return [row for row in rows[2:] if row]
-
-
-COMPLIANCE = Path("docs/source/project-management/compliance-matrix.md")
-OBLIGATION_TABLE = "compliance-obligations"
-SCOPES_START = "<!-- compliance-scopes:start -->"
-SCOPES_END = "<!-- compliance-scopes:end -->"
-OBLIGATION_ID = re.compile(r"^I\d{3}-\d{2,3}[a-z]?$")
-# Orden de precedencia: el estado consolidado de un ámbito es el primero de esta
-# lista presente entre sus obligaciones aplicables. Un ámbito con una sola
-# obligación pendiente o incumplida no puede figurar como satisfecho.
-COMPLIANCE_STATES = (
-    "NONCOMPLIANT",
-    "PENDING",
-    "NOT_VERIFIED",
-    "PARTIAL",
-    "DEFERRED",
-    "SATISFIED",
-)
-NOT_APPLICABLE_STATE = "NOT_APPLICABLE"
-
-
-def consolidated_state(states: list[str]) -> str:
-    """Estado de un ámbito derivado de los estados de sus obligaciones."""
-    applicable = [state for state in states if state != NOT_APPLICABLE_STATE]
-    if not applicable:
-        return NOT_APPLICABLE_STATE
-    return min(applicable, key=COMPLIANCE_STATES.index)
-
-
-def compliance_scopes(rows: list[list[str]]) -> str:
-    """Vista por ámbitos calculada a partir de las obligaciones individuales."""
-    scopes: dict[str, list[str]] = {}
-    for row in rows:
-        scopes.setdefault(row[4], []).append(row[5].strip("`"))
-    lines = [
-        "| Ámbito | Obligaciones | Aplicables | `SATISFIED` | `PARTIAL` "
-        "| `NONCOMPLIANT` | Otras | Estado consolidado |",
-        "|---|---|---|---|---|---|---|---|",
-    ]
-    for scope, states in scopes.items():
-        counts = Counter(states)
-        applicable = len(states) - counts[NOT_APPLICABLE_STATE]
-        others = applicable - counts["SATISFIED"] - counts["PARTIAL"]
-        others -= counts["NONCOMPLIANT"]
-        lines.append(
-            f"| {scope} | {len(states)} | {applicable} | {counts['SATISFIED']} "
-            f"| {counts['PARTIAL']} | {counts['NONCOMPLIANT']} | {others} "
-            f"| `{consolidated_state(states)}` |"
-        )
-    return "\n".join(lines)
-
-
-def obligation_row_problems(name: str, rows: list[list[str]]) -> list[str]:
-    """Filas de obligaciones con columnas, identificador o estado inválidos."""
-    problems: list[str] = []
-    known = {*COMPLIANCE_STATES, NOT_APPLICABLE_STATE}
-    for row in rows:
-        if len(row) != 8:
-            problems.append(f"{name}: {row[0]} has {len(row)} columns")
-            continue
-        if not OBLIGATION_ID.match(row[0]):
-            problems.append(f"{name}: invalid obligation id {row[0]!r}")
-        if row[5].strip("`") not in known:
-            problems.append(f"{name}: {row[0]} has unknown state {row[5]!r}")
-    problems.extend(
-        f"{name}: {identifier} is listed {count} times"
-        for identifier, count in sorted(Counter(row[0] for row in rows).items())
-        if count > 1
-    )
-    return problems
-
-
-def compliance_problems(root: Path, *, write: bool) -> list[str]:
-    """Obligaciones válidas y vista por ámbitos coincidente con ellas."""
-    name = COMPLIANCE.as_posix()
-    path = root / COMPLIANCE
-    if not path.exists():
-        return [f"{name}: missing"]
-    rows = marked_rows(path.read_text("utf-8"), OBLIGATION_TABLE)
-    if rows is None:
-        return [f"{name}: missing {OBLIGATION_TABLE} markers"]
-    if not rows:
-        return [f"{name}: {OBLIGATION_TABLE} has no obligation"]
-    problems = obligation_row_problems(name, rows)
-    if problems:
-        return problems
-    return generated_section_problems(
-        root,
-        COMPLIANCE,
-        (SCOPES_START, SCOPES_END),
-        compliance_scopes(rows),
-        write=write,
-    )
 
 
 def has_cycle(edges: dict[str, set[str]]) -> bool:
@@ -915,7 +792,7 @@ def has_cycle(edges: dict[str, set[str]]) -> bool:
 
 def pending_identifiers(root: Path) -> tuple[set[str], set[str]]:
     """Reglas aprobadas sin implementar o propuestas y suplementarios pendientes."""
-    rules_document = (root / BUSINESS_RULES).read_text("utf-8")
+    rules_document = (root / document_path(BUSINESS_RULES)).read_text("utf-8")
     rules = set()
     for title in ("2. Reglas aprobadas sin implementar", PROPOSED_RULES):
         rules |= set(
@@ -927,7 +804,7 @@ def pending_identifiers(root: Path) -> tuple[set[str], set[str]]:
         match.group(1)
         for match in re.finditer(
             r"^\| (SUP-[A-Z]+\d{2}) \| ([^|]*)\|",
-            (root / SUPPLEMENTARY).read_text("utf-8"),
+            (root / document_path(SUPPLEMENTARY)).read_text("utf-8"),
             re.MULTILINE,
         )
         if PENDING_SUPPLEMENTARY.search(match.group(2))
@@ -945,25 +822,25 @@ def dependency_problems(
         if row[1] != "—":
             edges[row[0]].update(unit.strip() for unit in row[1].split(","))
     problems = [
-        f"{PLAN}: {unit} depends on unknown unit {target}"
+        f"{document_path(PLAN)}: {unit} depends on unknown unit {target}"
         for unit, targets in sorted(edges.items())
         for target in sorted(targets)
         if target not in edges
     ]
     if has_cycle(edges):
-        problems.append(f"{PLAN}: the unit dependencies have a cycle")
+        problems.append(f"{document_path(PLAN)}: the unit dependencies have a cycle")
     return edges, problems
 
 
 def planning_context(root: Path) -> tuple[set[str], set[str]]:
     """Horizontes de la hoja de ruta y decisiones pendientes del registro."""
-    roadmap = root / ROADMAP
+    roadmap = root / document_path(ROADMAP)
     horizons = (
         set(re.findall(r"^\| (H\d+)\.", roadmap.read_text("utf-8"), re.MULTILINE))
         if roadmap.exists()
         else set()
     )
-    governance = root / GOVERNANCE
+    governance = root / document_path(GOVERNANCE)
     rows = (
         marked_rows(governance.read_text("utf-8"), DECISION_TABLE)
         if governance.exists()
@@ -980,7 +857,7 @@ def planning_row_problems(
     identifier, _flows, unit, *rest = row
     state = rest[0] if rest else ""
     reason = rest[1] if len(rest) > 1 else ""
-    prefix = f"{PLAN}: {identifier}"
+    prefix = f"{document_path(PLAN)}: {identifier}"
     if state not in PLANNING_STATES:
         return [f"{prefix} has unknown planning state {state!r}"]
     if state == PLANNED:
@@ -1027,7 +904,7 @@ def flow_coverage_problems(
             problems += candidate_planning_problems(use_case, states)
     planned_units = {row[2] for row in coverage if len(row) > 3 and row[3] == PLANNED}
     problems += [
-        f"{PLAN}: {unit} has no {PLANNED} flow"
+        f"{document_path(PLAN)}: {unit} has no {PLANNED} flow"
         for unit in sorted(units - planned_units)
     ]
     return problems
@@ -1052,12 +929,13 @@ def candidate_planning_problems(
             continue
         if flow in pending_approval and state != CANDIDATE_PLANNING:
             problems.append(
-                f"{PLAN}: {identifier} {flow} awaits approval and must be"
+                f"{document_path(PLAN)}: {identifier} {flow} awaits approval and"
+                " must be"
                 f" {CANDIDATE_PLANNING}"
             )
         elif flow not in pending_approval and state == CANDIDATE_PLANNING:
             problems.append(
-                f"{PLAN}: {identifier} {flow} is approved and cannot be"
+                f"{document_path(PLAN)}: {identifier} {flow} is approved and cannot be"
                 f" {CANDIDATE_PLANNING}"
             )
     return problems
@@ -1073,16 +951,17 @@ def use_case_coverage_problems(
     identifier = use_case.identifier
     return [
         *(
-            f"{PLAN}: {identifier} {flow} has no unit"
+            f"{document_path(PLAN)}: {identifier} {flow} has no unit"
             for flow in sorted(expected - set(found))
         ),
         *(
-            f"{PLAN}: {identifier} {flow} is assigned twice"
+            f"{document_path(PLAN)}: {identifier} {flow} is assigned twice"
             for flow, count in sorted(found.items())
             if count > 1
         ),
         *(
-            f"{PLAN}: {identifier} {flow} is implemented or does not exist"
+            f"{document_path(PLAN)}: {identifier} {flow} is implemented or"
+            " does not exist"
             for flow in sorted(set(found) - expected)
         ),
     ]
@@ -1090,20 +969,23 @@ def use_case_coverage_problems(
 
 def plan_problems(root: Path) -> list[str]:
     """Cobertura de los flujos, grafo de unidades y requisitos del plan de E3."""
-    plan_path = root / PLAN
+    plan_path = root / document_path(PLAN)
     if not plan_path.exists():
-        return [f"{PLAN}: missing"]
+        return [f"{document_path(PLAN)}: missing"]
     text = plan_path.read_text("utf-8")
     dependencies = marked_rows(text, DEPENDENCY_TABLE)
     coverage = marked_rows(text, COVERAGE_TABLE)
     if dependencies is None or coverage is None:
-        return [f"{PLAN}: missing {DEPENDENCY_TABLE} or {COVERAGE_TABLE} markers"]
+        return [
+            f"{document_path(PLAN)}: missing {DEPENDENCY_TABLE} or"
+            f" {COVERAGE_TABLE} markers"
+        ]
     edges, problems = dependency_problems(dependencies)
     problems += flow_coverage_problems(root, coverage, set(edges))
     rules, supplementary = pending_identifiers(root)
     mentioned = set(re.findall(r"\b(?:BR|SUP)-[A-Z]*\d{2}\b", text))
     problems += [
-        f"{PLAN}: {identifier} has no strategy in the plan"
+        f"{document_path(PLAN)}: {identifier} has no strategy in the plan"
         for identifier in sorted((rules | supplementary) - mentioned)
     ]
     return problems + proposal_problems(root)
@@ -1111,7 +993,7 @@ def plan_problems(root: Path) -> list[str]:
 
 def proposal_problems(root: Path) -> list[str]:
     """Propuestas mezcladas con requisitos aprobados."""
-    rules_document = (root / BUSINESS_RULES).read_text("utf-8")
+    rules_document = (root / document_path(BUSINESS_RULES)).read_text("utf-8")
     approved = set(
         re.findall(
             r"^\| (BR-\d{2}) \|",
@@ -1126,12 +1008,12 @@ def proposal_problems(root: Path) -> list[str]:
         )
     )
     problems = [
-        f"{BUSINESS_RULES}: {rule} is both proposed and approved"
+        f"{document_path(BUSINESS_RULES)}: {rule} is both proposed and approved"
         for rule in sorted(approved & proposed)
     ]
     for match in re.finditer(
         r"^\| (SUP-[A-Z]+\d{2}) \| ([^|]*)\|",
-        (root / SUPPLEMENTARY).read_text("utf-8"),
+        (root / document_path(SUPPLEMENTARY)).read_text("utf-8"),
         re.MULTILINE,
     ):
         status = match.group(2)
@@ -1139,37 +1021,38 @@ def proposal_problems(root: Path) -> list[str]:
             r"\baceptado\b", status, re.IGNORECASE
         ):
             problems.append(
-                f"{SUPPLEMENTARY}: {match.group(1)} is both proposed and accepted"
+                f"{document_path(SUPPLEMENTARY)}: {match.group(1)} is both proposed"
+                " and accepted"
             )
     return problems
 
 
 def decision_problems(root: Path) -> list[str]:
     """Registro de decisiones completo, sin repeticiones y con estados conocidos."""
-    path = root / GOVERNANCE
+    path = root / document_path(GOVERNANCE)
     if not path.exists():
-        return [f"{GOVERNANCE}: missing"]
+        return [f"{document_path(GOVERNANCE)}: missing"]
     rows = marked_rows(path.read_text("utf-8"), DECISION_TABLE)
     if rows is None:
-        return [f"{GOVERNANCE}: missing {DECISION_TABLE} markers"]
+        return [f"{document_path(GOVERNANCE)}: missing {DECISION_TABLE} markers"]
     found = Counter(row[0] for row in rows)
     defined = {f"D-{value}" for value in defined_identifiers(root)["D"]}
     return [
         *(
-            f"{GOVERNANCE}: {name} is not registered"
+            f"{document_path(GOVERNANCE)}: {name} is not registered"
             for name in sorted(defined - set(found))
         ),
         *(
-            f"{GOVERNANCE}: {name} is not a defined decision"
+            f"{document_path(GOVERNANCE)}: {name} is not a defined decision"
             for name in sorted(set(found) - defined)
         ),
         *(
-            f"{GOVERNANCE}: {name} is registered twice"
+            f"{document_path(GOVERNANCE)}: {name} is registered twice"
             for name, count in sorted(found.items())
             if count > 1
         ),
         *(
-            f"{GOVERNANCE}: {row[0]} has unknown state {row[-1]!r}"
+            f"{document_path(GOVERNANCE)}: {row[0]} has unknown state {row[-1]!r}"
             for row in rows
             if row[-1] not in DECISION_STATES
         ),
@@ -1177,34 +1060,47 @@ def decision_problems(root: Path) -> list[str]:
 
 
 REFUSED = 2
-REQUIRED_INPUTS = (Path("README.md"), DOCUMENTATION, USE_CASE_DIRECTORY, USE_CASE_MODEL)
 
 
 def refusal_reasons(root: Path) -> list[str]:
     """Motivos por los que no se puede emitir un veredicto sobre `root`."""
     reasons = [
         f"{relative.as_posix()}: canonical input missing"
-        for relative in REQUIRED_INPUTS
+        for relative in (
+            Path("README.md"),
+            DOCUMENTATION,
+            document_path(USE_CASE_DIRECTORY),
+            document_path(USE_CASE_MODEL),
+        )
         if not (root / relative).exists()
     ]
-    use_cases = root / USE_CASE_DIRECTORY
+    use_cases = root / document_path(USE_CASE_DIRECTORY)
     if use_cases.is_dir() and not any(use_cases.glob("uc-*.md")):
         reasons.append(
-            f"{USE_CASE_DIRECTORY.as_posix()}: no use case specification "
+            f"{document_path(USE_CASE_DIRECTORY).as_posix()}: no use case "
+            "specification "
             "(empty population)"
         )
     return reasons
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     """Ejecuta las verificaciones: 0 coherente, 1 incoherente, 2 sin veredicto."""
+    global DOCUMENTATION
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument(
+        "--documentation-root",
+        type=Path,
+        default=DOCUMENTATION_ROOT,
+        help=f"relative to --root (default: {DOCUMENTATION_ROOT.as_posix()})",
+    )
+    parser.add_argument(
         "--write", action="store_true", help="regenerate the generated sections"
     )
-    arguments = parser.parse_args()
+    arguments = parser.parse_args(argv)
     root = arguments.root.resolve()
+    DOCUMENTATION = arguments.documentation_root
     reasons = refusal_reasons(root)
     if reasons:
         for reason in reasons:
@@ -1223,7 +1119,6 @@ def main() -> int:
         *design_problems(root),
         *plan_problems(root),
         *decision_problems(root),
-        *compliance_problems(root, write=arguments.write),
     ]
     for problem in problems:
         print(problem)

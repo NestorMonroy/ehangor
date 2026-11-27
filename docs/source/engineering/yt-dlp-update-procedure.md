@@ -35,7 +35,7 @@ Si uno de esos módulos cambió, leer el cambio y adaptar el código y las prueb
 
 ## 3. Verificar
 
-1. `uv run python scripts/run_checks.py` (stop-on-error): todas las pruebas, incluidas las de contrato contra la librería real y las descargas de extremo a extremo con el servidor local.
+1. `uv run python -m tools.verification.run_checks` (stop-on-error): todas las pruebas, incluidas las de contrato contra la librería real y las descargas de extremo a extremo con el servidor local.
 2. `uv run pytest -m network -o addopts=` si el entorno llega a internet; si no (por ejemplo, un proxy que lo bloquea), se clasifican como `BLOCKED_BY_ENVIRONMENT` y se ejecutan en la validación en Windows.
 3. Validación en Windows ([guion](../project-management/windows-validation-campaign.md)): al menos el paso 3 y los escenarios afectados por el cambio.
 

@@ -1105,7 +1105,7 @@ Convenciones:
 19. **Retirada:** con el comportamiento.
 20. **Plantilla:** ninguna: la estructura la dictan pytest y las convenciones del código.
 21. **Ejemplo:** `test_keep_waiting_runs_jobs_enqueued_after_the_queue_emptied` (`tests/job_queue/test_run_queue_job_requests.py`), con el comentario «UC-03 A5».
-22. **Contraejemplo:** `scripts/experiments/process_tree_termination.py` (T33): instrumento de un experimento que aporta evidencia en una fecha y un entorno; no protege el comportamiento en cada ejecución.
+22. **Contraejemplo:** `tools/experiments/process_tree_termination.py` (T33): instrumento de un experimento que aporta evidencia en una fecha y un entorno; no protege el comportamiento en cada ejecución.
 23. **Revisión:** revisión centrada en las pruebas (ADR-0024).
 24. **Verificación:** `run_checks.py` (pytest).
 
@@ -1115,7 +1115,7 @@ Convenciones:
 2. **Propósito:** obtener evidencia antes de decidir o de cerrar un riesgo.
 3. **Responsabilidad:** el agente lo diseña y lo ejecuta; en Windows lo ejecuta el Evaluador.
 4. **Nivel:** verificación (cualificación de decisiones).
-5. **Autoridad:** su documento en [`quality/experiments/`](../../quality/index.md) con su script en `scripts/experiments/`.
+5. **Autoridad:** su documento en [`quality/experiments/`](../../quality/index.md) con su script en `tools/experiments/`.
 6. **Entradas válidas:** una pregunta o hipótesis ligada a una decisión, un riesgo o un requisito.
 7. **Salidas:** evidencia (§16.5) y su interpretación.
 8. **Identidad:** nombre del documento y, si lo tiene, de la tarea (T33).
@@ -1358,7 +1358,7 @@ Instrucción ehangor 1.2.0, §69. Profundiza la tabla del §8 con la pregunta qu
 | Constraint | ¿Qué límite debe respetar la solución? | Frente a FR: no se implementa como función, se respeta; frente a un límite de autorización: lo es del producto, no del proyecto | ADR-0038 sobre UC-01 | «No autorizado implementar cuentas» (modelo de negocio, §2) |
 | Acceptance Criterion | ¿Cuándo está satisfecho este UC? | Frente al criterio de aceptación de un producto de trabajo (C5): condiciona un comportamiento, no una aprobación | UC-11, criterio 1 | Campo 15 de cualquier contrato |
 | Realization | ¿Qué parte de la solución lo hace posible? | Frente a Verification: decir qué componente realiza no prueba que funcione | Fila UC-01 de `uc-realization` | Resultados de T33 |
-| Test | ¿Qué mecanismo lo comprueba en cada ejecución? | Frente a Experiment: protege el comportamiento siempre; el experimento responde una pregunta una vez por entorno | `test_keep_waiting_runs_jobs_enqueued_after_the_queue_emptied` | `scripts/experiments/process_tree_termination.py` |
+| Test | ¿Qué mecanismo lo comprueba en cada ejecución? | Frente a Experiment: protege el comportamiento siempre; el experimento responde una pregunta una vez por entorno | `test_keep_waiting_runs_jobs_enqueued_after_the_queue_emptied` | `tools/experiments/process_tree_termination.py` |
 | Verification | ¿Se cumple? | Frente a Test: es la actividad (prueba, verificador o revisión); la prueba es uno de sus mecanismos. Frente a Validation: comprueba la especificación, no la necesidad | «requirements model: OK»: verifica consistencia estructural, **no** corrección semántica | La aprobación del Responsable (es validación y autoridad, no verificación) |
 | Evidence | ¿Qué demuestra un hecho en una fecha y un entorno? | Frente a Test: no protege nada después; frente a una salida cualquiera: está versionada y es reproducible | `t33-windows-results-f3e041a.json` | Una salida truncada para presentarla |
 
@@ -1549,7 +1549,7 @@ Instrucción ehangor 1.2.0, §73 a §75.
 | Plantilla documental | Estructura física que deben tener los productos de un tipo, derivada del contrato | [`standards/templates/`](../../standards/templates/index.md) | [Plantilla de caso de uso](../../standards/templates/use-case.md) |
 | Ejemplo | Producto real que sigue la plantilla | Los catálogos | UC-25 |
 | Criterio | Propiedad que el contenido debe cumplir | Campo 14 de cada contrato; §22 | Atomicidad |
-| Verificador | Mecanismo que comprueba lo que se puede comprobar automáticamente | `scripts/check_requirements_model.py`, Sphinx | Marca `[estado: …]` de cada flujo |
+| Verificador | Mecanismo que comprueba lo que se puede comprobar automáticamente | `tools/requirements/check_requirements_model.py`, Sphinx | Marca `[estado: …]` de cada flujo |
 | Evidencia | Resultado de aplicar el verificador o la revisión | Salidas registradas, mediciones de cada plantilla | 41 de 41 especificaciones con las siete secciones comunes |
 
 Las plantillas de presentación de Sphinx (`_templates/` de la raíz documental) no son plantillas metodológicas y no se mezclan con estas.

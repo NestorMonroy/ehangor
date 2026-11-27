@@ -8,7 +8,7 @@
 - **Prioridad:** media
 - **Significativo para la arquitectura:** sí: requiere el registro de los resultados de cada job (D-15)
 - **Estado:** aceptado (Responsable, 2026-11-26). Implementación: parcial (`output_path`, un archivo por job). Condiciones técnicas: D-11 y D-15.
-- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `scripts/check_requirements_model.py`.
+- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `tools/requirements/check_requirements_model.py`.
 - **Ampliaciones aceptadas (instrucción 2.6.0):** A7, A8, A9, A10 y E4, propuestas en la 2.5.0; [análisis de requisitos, §15](../requirements-analysis.md#15-descubrimiento-funcional-250).
 - **Origen:**
   - **YTDownload-2026:** rutas de los archivos de cada descarga y borrado con vista previa; también un antiejemplo: borra la carpeta entera.

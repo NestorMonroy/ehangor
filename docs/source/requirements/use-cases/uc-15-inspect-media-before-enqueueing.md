@@ -7,7 +7,7 @@
 - **Prioridad:** media
 - **Significativo para la arquitectura:** no (reutiliza la extracción de `media_extraction`; es el único comando de consulta que accede a la red)
 - **Estado:** aceptado (Responsable, 2026-11-26). Implementación: ausente.
-- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `scripts/check_requirements_model.py`.
+- **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `tools/requirements/check_requirements_model.py`.
 - **Origen:**
   - **Seal:** obtiene la información y elige el formato antes de descargar (`DownloaderV2.fetchInfo`, `ui/page/downloadv2/configure/FormatPage.kt`, `PlaylistSelectionPage.kt`).
   - **Kannagi:** el botón Analyze (`--dump-json` en `Wrappers/DLP.cs`; listas de formatos, subtítulos y capítulos en `ViewModels/Main.cs`).
