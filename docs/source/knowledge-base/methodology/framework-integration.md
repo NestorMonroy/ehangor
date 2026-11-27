@@ -1,7 +1,7 @@
 # Integración de marcos
 
 - **Responsabilidad:** decir qué aporta cada marco a ehangor, dónde se aplica, con qué fuente y con qué límites.
-- **Estado:** vigente desde la instrucción ehangor 1.0.0 (§18); ampliado en la 1.1.0 (§20 a §25) con la cualificación de las fuentes (§5), la clasificación de las prácticas (§6) y los aportes de cada marco a un producto existente (§7 a §11).
+- **Estado:** vigente desde la instrucción ehangor 1.0.0 (§18); ampliado en la 1.1.0 (§20 a §25) con la cualificación de las fuentes (§5), la clasificación de las prácticas (§6) y los aportes de cada marco a un producto existente (§7 a §11), y en la 1.1.1 (§25 a §29) con el ciclo de vida de requisitos de BABOK (§12), la gestión de configuración de PMBOK 8 (§13), la Parte II de *UML en 24 horas* con inspección visual (§14) y el contrato de cada práctica integrada (§15).
 - **Relación:** reparte la autoridad metodológica igual que el [gobierno, §1](../../project-management/governance.md#1-fuentes-y-división-de-responsabilidades-metodológicas); este documento añade la fuente concreta de cada marco y su aplicación.
 
 ## 1. Marcos y aplicación
@@ -167,3 +167,96 @@ Conceptos comprobados en el manual de medición en español del corpus: **proces
 ## 11. Clean Code y fundamentos arquitectónicos (§25)
 
 Se preservan las aportaciones de Clean Code ya aplicadas: nombres que describen la responsabilidad, responsabilidad única, cohesión, separación conceptual por componentes (import-linter), contratos públicos y verificabilidad (TDD, mypy estricto). Kruchten 4+1 y Rozanski y Woods quedan como **conocimiento para la cualificación arquitectónica posterior**: solo se usan para clasificar la arquitectura implementada, nunca para diseñar la objetivo.
+
+## 12. BABOK v3: ciclo de vida de los requisitos (1.1.1, §26)
+
+**Disponibilidad comprobada el 2026-11-27:** la copia entregada y su texto extraído siguen en el entorno. Se leyeron el propósito, la descripción y los elementos de las cinco tareas del capítulo 5; de los capítulos 3, 4, 6, 7 y 8, los encabezados de sus tareas (§7). **No se leyó la obra completa.**
+
+| Tarea (sección) | Lo que establece (paráfrasis) | Aplicación al mantenimiento en ehangor |
+|---|---|---|
+| 5.1 Trace Requirements | Alinear requisitos y diseños de distintos niveles y gestionar el efecto de un cambio en los relacionados. Relaciones: *Derive*, *Depends* (con *Necessity* y *Effort*), *Satisfy* (elemento de implementación → requisito) y *Validate* (requisito → caso de prueba). Advierte equilibrar el número de tipos de relación con su beneficio | Correspondencia con `DERIVES_FROM`, `DEPENDS_ON`, `REALIZES` y `VERIFIES` ([relaciones, §5](../traceability/semantic-relations.md#5-cualificación-de-las-relaciones-111)); un repositorio de trazabilidad: las tablas generadas |
+| 5.2 Maintain Requirements | Mantener requisitos y diseños exactos a lo largo de su ciclo; mantener sus atributos; reutilizarlos | Identificadores estables, atributos (estado, origen) en el artefacto canónico, sin copias |
+| 5.3 Prioritize Requirements | Priorizar según criterios | Plan de E3 (prioridad por unidad) |
+| 5.4 Assess Requirements Changes | Formalidad de la evaluación; análisis de impacto por beneficio, coste, impacto, plazo y urgencia; resolución del impacto | Toda solicitud de cambio `S-n` que toque requisitos lleva su análisis de impacto antes de aprobarse; una revisión de una instrucción operativa **no** es una revisión de cada requisito |
+| 5.5 Approve Requirements | Obtener acuerdo y aprobación para continuar: roles, gestión de conflictos, consenso, registrar y comunicar la aprobación | La aprobación es del Responsable y se registra en el catálogo del artefacto; un commit publicado no es una aprobación ([gestión de configuración](../../engineering/configuration-management.md)) |
+
+**Mantenimiento por tipo de elemento:**
+
+| Elemento | Práctica BABOK | En ehangor |
+|---|---|---|
+| Requisitos | 5.2, 5.4, 5.5 | Catálogos con identificador y estado; cambios por solicitud |
+| Modelos | 5.2 (diseños) | Documentos de `analysis/`, revisados al cambiar su origen |
+| Identificadores | 5.2 | Nunca se reutilizan ni se renumeran en masa |
+| Relaciones | 5.1 | Declaradas y verificadas donde hay mecanismo |
+| Estados | 5.5 | Vocabularios fijos; el cambio de estado lo decide su autoridad |
+| Autoridades | 5.2 | Una por producto; los derivados se generan |
+| Solicitudes de cambio | 5.4 | Registro `S-n` con impacto |
+| Evidencias | 5.5 (registro de la aprobación) | Evidencia versionada ([política de evidencia](../../quality/verification-model.md#9-política-de-evidencia)) |
+
+## 13. PMBOK 8: configuración, cambios, conocimiento y cierre (1.1.1, §27)
+
+**Disponibilidad comprobada el 2026-11-27.** Se buscaron los términos en las 20 814 líneas del texto extraído y se leyeron sus contextos. Conteos (sin distinguir mayúsculas): *configuration management* 14, *change control* 40, *change request* 55, *knowledge repositor* 12, *organizational process assets* 16, *baseline* 153, *artifact* 45, *risk register* 61, *issue log* 30, *lessons learned register* 43, *final report* 3, *Close Project or Phase* 14, *tailoring* 151.
+
+| Concepto | Lo que establece PMBOK 8 (paráfrasis del texto leído) | Convención que adopta ehangor |
+|---|---|---|
+| Línea base | Versión **aprobada** de un producto de trabajo que solo cambia mediante control de cambios formal y sirve de base de comparación (glosario) | Una línea base es un commit **más** una aprobación registrada; un commit solo no lo es |
+| Plan de gestión de configuración | Procedimientos para seguir los artefactos del proyecto y controlar sus cambios: qué elementos están bajo control de configuración y cómo se registran y comunican sus cambios | [Gestión de configuración](../../engineering/configuration-management.md) |
+| Actividades de configuración | Identificar los elementos de configuración, registrar e informar su estado, verificarlos y auditarlos | Identificación estable, estados, verificadores, auditoría por Git |
+| Gestión de configuración en el plan de requisitos | Cómo se inician los cambios, cómo se analiza su impacto, cómo se trazan y comunican, y qué niveles de autorización los aprueban | Solicitud `S-n`, impacto, aprobación del Responsable |
+| Repositorios de conocimiento organizacional | Activos de procesos de la organización que se actualizan durante el proyecto; incluyen repositorios de gestión de configuración con las versiones (Estándar, 2.2.4) | La base de conocimiento y el repositorio Git |
+| Gestión del conocimiento del proyecto | Proceso de gobierno (Guía, 2.1.6.6) | Base de conocimiento; lecciones convertidas en controles |
+| Registros | Registro de riesgos, registro de incidencias, registro de lecciones aprendidas, registro de cambios | Lista de riesgos; registro de hallazgos `H-n` (incidencias y lecciones); matriz de cumplimiento |
+| Cierre | Cerrar el proyecto o fase (2.1.6.9); el **informe final** resume el desempeño: objetivos de alcance con la evidencia de que se cumplieron los criterios, calidad, validación | El cierre de cada instrucción se registra como evidencia de ejecución, no como autoridad del estado vigente |
+| Adaptación | Consideraciones de adaptación (2.1.7) | Caso de desarrollo |
+
+**Lo que PMBOK 8 no establece:** reglas de nombres de archivos. En el texto, `naming convention` aparece una sola vez, para no confundir áreas de enfoque con fases, y `file name`, `versioning` y `numbering` aparecen cero veces. El estándar de nomenclatura de ehangor es una **convención propia**, no del marco.
+
+**Responsabilidades que no se confunden:**
+
+| Concepto | Qué es | En ehangor |
+|---|---|---|
+| Producto | El resultado que se mantiene en el tiempo | ehangor, con su hoja de ruta |
+| Proyecto | El esfuerzo temporal que produce o cambia el producto | El trabajo gobernado por las instrucciones |
+| Fase | Agrupación de actividades del ciclo de vida del proyecto | Etapa de análisis; E1 a E3 |
+| Iteración | Ciclo acotado de trabajo | E1, E2, E3 |
+| Release | Publicación de una versión del producto | Ninguna todavía (versión 0.1.0, sin etiquetas) |
+| Entregable | Resultado verificable que se entrega | Los de cada instrucción y unidad |
+| Producto de trabajo | Artefacto producido por una actividad | [Modelo de productos de trabajo](work-product-model.md) |
+| Elemento de configuración | Elemento bajo control de cambios | Documentos canónicos, código, pruebas, manifiestos |
+
+Una **instrucción operativa** no es ninguno de estos ocho: es una solicitud de cambio (`S-n`) que se ejecuta.
+
+## 14. *UML en 24 horas*, Parte II, y GRAPPLE (1.1.1, §28)
+
+**Fuente:** el PDF entregado (383 páginas). La Parte II empieza en la Hora 16 (página 203 del PDF) con el estudio de caso de un restaurante. **Inspección visual** de las páginas 189–190 (presentación de GRAPPLE), 203–204 (aplicación al caso), 216 (figura 16.6), 232 (figura 17.6), 248 (figura 18.1), 273–274 (casos de uso de la Hora 19) y 287–288 (figuras 20.2 y 20.3): 11 páginas. El resto de la Parte II se leyó por su texto OCR. Las figuras no se reproducen.
+
+**Lo que el libro establece:** GRAPPLE (Guías para la Ingeniería de Aplicaciones Rápidas) es un conjunto de directivas adaptables, no una metodología rígida. Se compone de cinco **segmentos**: recopilación de necesidades, análisis, diseño, desarrollo y distribución. El libro los llama segmentos y no fases precisamente para evitar la idea de que uno debe terminar antes de empezar otro. Cada segmento consta de **acciones**; cada acción produce un **producto de trabajo** y es responsabilidad de un **jugador**.
+
+| Actividad (hora) | Producto de trabajo | Figura inspeccionada | Uso en ehangor |
+|---|---|---|---|
+| Descubrir los procesos del negocio (16) | Diagramas de actividades con marcos de responsabilidad por rol | 16.6 «Preparación de alimentos» | [Modelo de procesos](../../analysis/processes.md) |
+| Análisis del dominio (17) | Diagrama de clases del dominio: clases, asociaciones, **multiplicidades**, clases de asociación, composiciones | 17.6 asociaciones de Cliente con multiplicidades | [Modelo conceptual](../../analysis/domain-model.md); las multiplicidades se declaran donde el dominio las fija |
+| Descubrir los requerimientos del sistema (18) | Diagrama de procesos anotado con las responsabilidades del sistema; paquetes de casos de uso por actor | 18.1 «Servir a un cliente» | Capacidades y UC |
+| Desarrollar los casos de uso (19) | Especificación: descripción, conjeturas, condiciones previas y resultantes, pasos, actor beneficiado | Casos de la Hora 19 | Especificaciones de UC (ADR-0014) |
+| Interacciones y estados (20) | Diagramas de secuencias por caso de uso; el análisis **refina** los pasos del caso | 20.2 y 20.3 | Modelos de comportamiento |
+| Diseño de interfaz y distribución (21) | Pantallas derivadas de los casos; diagrama de distribución | No inspeccionadas | Fuera de la etapa |
+
+**Transición entre análisis y diseño:** en las figuras 20.2 y 20.3 aparecen objetos de la solución (`:GUI`, `RICO`, `:BDOrdenes`), y los pasos de los casos de uso de la Hora 19 ya nombran el dispositivo («presiona un botón en la palmtop»). El libro mezcla necesidad y solución en sus casos; ehangor lo toma como **contraejemplo** para la derivación de FR ([FR, §5](../../requirements/functional-requirements.md#5-procedimiento-de-derivación-cualificado-111)).
+
+**Segmentos de GRAPPLE frente a instrucciones operativas:** un segmento agrupa acciones del desarrollo del producto; una instrucción operativa es una solicitud de cambio del Responsable. No hay correspondencia entre la 1.0.0, la 1.1.0 o la 1.1.1 y los segmentos.
+
+## 15. Contrato de las prácticas integradas (1.1.1, §29)
+
+Cada práctica conserva su fuente y su contrato en un solo lugar. No hay una metodología por marco.
+
+| Práctica | Fuente | Propósito y significado | Aplicabilidad y adaptación | Producto beneficiado | Dependencias | Criterio | Evidencia |
+|---|---|---|---|---|---|---|---|
+| Trazabilidad con tipos de relación limitados | BABOK 5.1; FND_04 | Seguir el efecto de un cambio | Obligatoria; solo las relaciones con mecanismo o uso real | Matrices, relaciones | Identificadores estables | Cada UC con BReq, proceso y capacidad | Verificador del modelo |
+| Evaluación de cambios con impacto | BABOK 5.4; PMBOK 8 (control de cambios) | Decidir con el impacto conocido | Obligatoria para requisitos aprobados | Solicitudes `S-n` | Trazabilidad | Impacto escrito antes de aprobar | Registro de hallazgos y solicitudes |
+| Aprobación registrada | BABOK 5.5; PMBOK 8 (línea base) | Saber qué está aprobado | Obligatoria | Catálogos | Autoridad del Responsable | Estado de aprobación en el artefacto | Catálogos y registro de decisiones |
+| Gestión de configuración | PMBOK 8 | Identidad y control de cambios de los artefactos | Obligatoria | Todos los documentos canónicos | Git | Criterios de la [gestión de configuración](../../engineering/configuration-management.md) | Historial de Git y verificadores |
+| Lecciones convertidas en controles | PMBOK 8 (registro de lecciones); «Formas probadas» de la referencia | Prevenir la reincidencia | Recomendada | Verificadores | Hallazgos | Control ejecutable o procedimiento | Modelo de verificación, §6 |
+| Segmentos y acciones de GRAPPLE | *UML en 24 horas*, Horas 15–20 | Ordenar el análisis sin cascada | Recomendada | Modelos de análisis | UML | Cada acción con su producto | [GRAPPLE](grapple.md) |
+| Modelo de dominio con multiplicidades | *UML en 24 horas*, Hora 17 | Fijar las reglas estructurales del dominio | Recomendada | Modelo conceptual | Vocabulario | Multiplicidad solo donde el dominio la fija | Figura 17.6 |
+| Identidad por evento desencadenante | COSMIC 5.0, guía de formato de requisitos, §2.2 | Identificar procesos funcionales sin depender de la posición de un paso | Adoptada como criterio para identificadores futuros | FR | Atomización | El identificador no cambia al reordenar pasos | [FR, §6](../../requirements/functional-requirements.md#6-identidad-de-los-requisitos-111) |
+| Clasificación vigente frente a histórico | Referencia, `clasificacion-documental-por-tipo.rst` | Saber qué documento es autoridad | Adoptada | Documentos | Gestión de configuración | «¿Sobrevive a la ejecución que lo produjo?» | Censo de denominaciones |
