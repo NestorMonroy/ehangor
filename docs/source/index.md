@@ -31,4 +31,5 @@ engineering/index
 project-management/index
 quality/index
 knowledge-base/index
+standards/index
 ```
