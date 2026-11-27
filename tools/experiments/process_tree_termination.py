@@ -12,7 +12,7 @@ de un PID no puede llevarlo a otro proceso. Al terminar, termina lo que quede.
 
 Uso (desde la raíz del repositorio):
 
-    uv run python scripts/experiments/process_tree_termination.py
+    uv run python tools/experiments/process_tree_termination.py
 
 No es código de producción: no lo importa el paquete ni lo ejecuta pytest.
 """

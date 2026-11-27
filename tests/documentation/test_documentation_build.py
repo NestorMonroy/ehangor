@@ -2,7 +2,7 @@
 
 Cada prueba construye una documentación mínima en una carpeta temporal con la
 configuración real (`docs/source/conf.py`) y el mismo comando que ejecuta
-`scripts/run_checks.py`, y comprueba su código de salida.
+`tools/verification/run_checks.py`, y comprueba su código de salida.
 """
 
 import os
@@ -12,9 +12,9 @@ from pathlib import Path
 
 import pytest
 
-from scripts import run_checks
+from tools.verification import run_checks
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 pytestmark = pytest.mark.skipif(
     shutil.which("sphinx-build") is None, reason="needs sphinx-build"

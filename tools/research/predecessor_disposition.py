@@ -2,7 +2,7 @@
 
 Uso, desde la raíz de ehangor:
 
-    uv run python -m scripts.experiments.predecessor_disposition \
+    uv run python -m tools.research.predecessor_disposition \
         --predecessor /ruta/al/clon/de/queued-media-downloader \
         --commit d40f2d1b621c53b7fa1f45beb4294aeff5154e93 \
         --output docs/source/project-management/succession/predecessor-inventory.md
@@ -342,7 +342,7 @@ def render(commit: str, rows: list[Disposition], predecessor: Path) -> str:
     lines = [
         "# Inventario del predecesor y matriz de disposición",
         "",
-        "- **Generado por:** `scripts/experiments/predecessor_disposition.py`; "
+        "- **Generado por:** `tools/research/predecessor_disposition.py`; "
         "no se edita a mano.",
         f"- **Predecesor:** `queued-media-downloader`, commit `{commit}`.",
         "- **Destino:** el árbol de trabajo de ehangor en el que se ejecutó.",

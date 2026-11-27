@@ -35,8 +35,8 @@ uv run ehangor --help              # todos los comandos
 ## Desarrollo
 
 ```shell
-uv run python -m scripts.git_hooks install   # una vez por clon
-uv run python scripts/run_checks.py          # siete verificaciones con stop-on-error
+uv run python -m tools.repository.git_hooks install   # una vez por clon
+uv run python -m tools.verification.run_checks       # siete verificaciones con stop-on-error
 ```
 
 Las verificaciones son: formato, lint, tipos, arquitectura (import-linter), modelo de requisitos, documentación (Sphinx con avisos como errores) y pruebas. El proceso está en el [caso de desarrollo](docs/source/engineering/development-case.md).

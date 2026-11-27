@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 SCRIPT = (
-    Path(__file__).parents[1] / "scripts" / "experiments" / "document_disposition.py"
+    Path(__file__).parents[3] / "tools" / "documentation" / "document_disposition.py"
 )
 HEADER = [
     "path",

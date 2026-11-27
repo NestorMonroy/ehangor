@@ -6,7 +6,9 @@ from types import ModuleType
 
 import pytest
 
-SCRIPT = Path(__file__).parents[1] / "scripts" / "check_requirements_model.py"
+SCRIPT = (
+    Path(__file__).parents[3] / "tools" / "requirements" / "check_requirements_model.py"
+)
 
 USE_CASE = """# UC-01: Encolar
 

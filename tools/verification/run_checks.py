@@ -6,9 +6,9 @@ corregir la causa antes de seguir (sin commits, merges ni publicaciones).
 
 Uso, desde la raíz del repositorio (Linux o Windows):
 
-    uv run python scripts/run_checks.py            # las siete
-    uv run python scripts/run_checks.py -- -m windows   # argumentos para pytest
-    uv run python scripts/run_checks.py --record evidencia.json   # con registro
+    uv run python -m tools.verification.run_checks                 # las siete
+    uv run python -m tools.verification.run_checks -- -m windows   # para pytest
+    uv run python -m tools.verification.run_checks --record evidencia.json
 
 Con --record, escribe además un registro JSON de la ejecución: commit
 examinado, si el árbol de trabajo estaba limpio, fecha UTC, plataforma, versión
@@ -43,7 +43,10 @@ CHECKS: tuple[tuple[str, list[str]], ...] = (
     ("lint", ["ruff", "check", "."]),
     ("types", ["mypy"]),
     ("architecture", ["lint-imports"]),
-    ("requirements", [sys.executable, "scripts/check_requirements_model.py"]),
+    (
+        "requirements",
+        [sys.executable, "-m", "tools.requirements.check_requirements_model"],
+    ),
     # Construcción completa (-E: sin el entorno guardado, para que un aviso de
     # un documento sin cambios no desaparezca) y todo aviso es un error (-W).
     ("docs", DOCS_COMMAND),

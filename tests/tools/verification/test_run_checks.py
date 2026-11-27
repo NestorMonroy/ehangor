@@ -1,4 +1,4 @@
-"""El registro de ejecución de run_checks.py conserva lo que pasó (1.1.1, §76)."""
+"""run_checks.py: stop-on-error y registro de la ejecución (1.1.1, §76)."""
 
 import json
 import subprocess
@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-SCRIPTS = Path(__file__).parents[1] / "scripts"
+SCRIPTS = Path(__file__).parents[3] / "tools" / "verification"
 
 
 def run_driver(
@@ -62,3 +62,29 @@ def test_the_record_names_its_environment_and_tools(tmp_path: Path) -> None:
     assert record["date_utc"].endswith("+00:00")
     assert record["commit"] is None
     assert record["uv_lock_sha256"] is None
+
+
+def test_run_checks_stops_at_the_first_failure_with_its_code(tmp_path: Path) -> None:
+    driver = tmp_path / "driver.py"
+    marker = tmp_path / "second_ran"
+    failing = "import sys; print('x' * 100000); sys.exit(4)"
+    second = f"open({str(marker)!r}, 'w')"
+    driver.write_text(
+        "import sys\n"
+        f"sys.path.insert(0, {str(SCRIPTS)!r})\n"
+        "import run_checks\n"
+        "run_checks.CHECKS = (\n"
+        f"    ('first', [sys.executable, '-c', {failing!r}]),\n"
+        f"    ('second', [sys.executable, '-c', {second!r}]),\n"
+        ")\n"
+        "sys.exit(run_checks.main())\n",
+        encoding="utf-8",
+    )
+
+    result = subprocess.run(
+        [sys.executable, str(driver)], capture_output=True, text=True, check=False
+    )
+
+    assert result.returncode == 4
+    assert "not run (stop-on-error): second" in result.stdout
+    assert not marker.exists()

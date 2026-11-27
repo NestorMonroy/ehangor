@@ -1,7 +1,7 @@
 """Configuración de Sphinx para la documentación de ehangor.
 
 Los documentos son Markdown (MyST). Las anclas de los encabezados se generan
-con la misma función que usa scripts/check_requirements_model.py, la de
+con la misma función que usa tools/requirements/check_requirements_model.py, la de
 GitHub, para que un enlace válido en el repositorio también lo sea en el sitio.
 Los enlaces rotos del material de terceros (knowledge-base/references/) se
 informan sin hacer fallar la construcción, con la misma regla que ese
@@ -37,7 +37,7 @@ exclude_patterns = ["**/*.json"]
 extensions = ["myst_parser", "sphinxcontrib.mermaid"]
 
 myst_heading_anchors = 6
-myst_heading_slug_func = "scripts.check_requirements_model.github_anchor"
+myst_heading_slug_func = "tools.requirements.check_requirements_model.github_anchor"
 myst_enable_extensions = ["colon_fence"]
 # Versión fija de mermaid.js que el navegador carga para dibujar los diagramas.
 mermaid_version = "11.4.1"

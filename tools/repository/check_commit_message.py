@@ -6,7 +6,7 @@ caracteres como máximo.
 
 Uso, desde la raíz del repositorio (Linux o Windows):
 
-    uv run python scripts/check_commit_message.py RUTA_DEL_MENSAJE
+    uv run python tools/repository/check_commit_message.py RUTA_DEL_MENSAJE
 
 Termina con 0 si el mensaje cumple las reglas y con 1 si no; escribe el
 asunto, su longitud y los incumplimientos.

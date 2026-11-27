@@ -30,7 +30,7 @@ Experimentos:
 
 Uso, desde la raíz del repositorio:
 
-    uv run python scripts/experiments/execution_alternatives.py --output RUTA
+    uv run python tools/experiments/execution_alternatives.py --output RUTA
 
 Solo para Linux: lee la memoria de /proc y usa grupos de procesos POSIX.
 """

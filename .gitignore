@@ -22,5 +22,5 @@ htmlcov/
 # manifiesto se versiona.
 /third_party/ffmpeg/*/
 
-# Construcción de la documentación (scripts/run_checks.py, verificación docs)
+# Construcción de la documentación (tools/verification/run_checks.py, verificación docs)
 /docs/build/

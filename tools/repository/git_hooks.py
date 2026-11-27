@@ -2,13 +2,13 @@
 
 Git no instala hooks al clonar, así que cada clon los instala una vez:
 
-    uv run python -m scripts.git_hooks install   # copia scripts/hooks/*
-    uv run python -m scripts.git_hooks check     # 0 si están instalados
+    uv run python -m tools.repository.git_hooks install   # copia .githooks/*
+    uv run python -m tools.repository.git_hooks check     # 0 si están instalados
 
 Se ejecuta como módulo desde la raíz del repositorio, para que la importación
-de `scripts.check_commit_message` sea la misma en ejecución y para mypy.
+de `tools.repository.check_commit_message` sea la misma en ejecución y para mypy.
 
-Los envoltorios de `scripts/hooks/` llaman a este módulo:
+Los envoltorios de `.githooks/` llaman a este módulo:
 
 - `commit-msg FILE`: aplica `check_commit_message.py` al mensaje tal como Git
   lo guardará (sin las líneas de comentario ni la diferencia tras la línea de
@@ -16,7 +16,8 @@ Los envoltorios de `scripts/hooks/` llaman a este módulo:
 - `pre-push REMOTE URL` (las referencias llegan por la entrada estándar):
   rechaza la publicación si un commit nuevo tiene un mensaje inválido, si lo
   publicado no es el HEAD que se verifica, si el árbol de trabajo tiene
-  cambios, o si `run_checks.py` falla. Devuelve el código real del fallo.
+  cambios, o si `tools/verification/run_checks.py` falla. Devuelve el código
+  real del fallo.
 
 El repositorio no usa Git LFS (ADR-0038): `pre-push` no encadena su hook. El
 instalador sí sustituye el stub que Git LFS deja en un clon cuando está
@@ -28,10 +29,12 @@ import subprocess
 import sys
 from pathlib import Path
 
-from scripts.check_commit_message import commit_message_problems
+from tools.repository.check_commit_message import commit_message_problems
 
 HOOK_NAMES = ("commit-msg", "pre-push")
-HOOK_SOURCES = Path(__file__).parent / "hooks"
+HOOK_SOURCES = Path(__file__).resolve().parents[2] / ".githooks"
+RUN_CHECKS = "tools.verification.run_checks"
+RUN_CHECKS_PATH = "tools/verification/run_checks.py"
 HOOK_MARKER = "ehangor git hook"
 LFS_STUB_MARKER = "This repository is configured for Git LFS"
 ZERO_SHA = "0" * 40
@@ -129,12 +132,12 @@ def pre_push(remote: str, lines: list[str]) -> int:
         print("\n".join(f"  - {problem}" for problem in problems))
         return 1
     checks = subprocess.run(
-        [sys.executable, "scripts/run_checks.py"],
+        [sys.executable, "-m", RUN_CHECKS],
         check=False,
         env=without_git_variables(),
     )
     if checks.returncode != 0:
-        print(f"push rejected: scripts/run_checks.py exited with {checks.returncode}")
+        print(f"push rejected: {RUN_CHECKS_PATH} exited with {checks.returncode}")
     return checks.returncode
 
 
@@ -193,7 +196,7 @@ def main() -> int:
         case ["check"]:
             return check_installed()
     print(
-        "usage: python -m scripts.git_hooks"
+        "usage: python -m tools.repository.git_hooks"
         " commit-msg FILE | pre-push REMOTE URL | install | check",
         file=sys.stderr,
     )

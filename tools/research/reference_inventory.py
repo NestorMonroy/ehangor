@@ -8,7 +8,7 @@ indicadas. Si corresponde, escribe el inventario en Markdown con el resumen por
 
 Uso, desde la raíz del repositorio:
 
-    uv run python scripts/experiments/reference_inventory.py
+    uv run python tools/research/reference_inventory.py
         --repository /ruta/al/clon --commit SHA --root source
         --scope base-cognitiva --scope normativa
         --data docs/source/knowledge-base/research/kaupamex-inventory.csv

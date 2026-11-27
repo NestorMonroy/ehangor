@@ -11,7 +11,7 @@ el resumen y la tabla.
 
 Uso, desde la raíz del repositorio:
 
-    uv run python scripts/experiments/document_disposition.py
+    uv run python tools/documentation/document_disposition.py
         --data docs/source/engineering/document-disposition.csv
         --output docs/source/engineering/document-disposition.md
 

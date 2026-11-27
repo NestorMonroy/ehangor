@@ -1,8 +1,8 @@
 """Pruebas negativas de stop-on-error en commits, comprobaciones y publicación.
 
 Cada prueba trabaja en un repositorio temporal con un remoto desnudo local y un
-`scripts/run_checks.py` sustituto cuyo código de salida decide la prueba; nunca
-toca el repositorio del proyecto ni su remoto.
+`tools/verification/run_checks.py` sustituto cuyo código de salida decide la
+prueba; nunca toca el repositorio del proyecto ni su remoto.
 """
 
 import os
@@ -13,8 +13,9 @@ from pathlib import Path
 
 import pytest
 
-ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ROOT / "scripts"
+ROOT = Path(__file__).resolve().parents[3]
+REPOSITORY_TOOLS = ROOT / "tools" / "repository"
+HOOKS = ROOT / ".githooks"
 VALID = "Add the first file\n\nExplain why the file exists.\n"
 INVALID = "add the first file.\n\nExplain why.\n"
 STUB_CHECKS = """import sys
@@ -81,14 +82,18 @@ def repository(tmp_path: Path) -> Path:
         check=True,
         env=clean_environment(),
     )
-    (work / "scripts" / "hooks").mkdir(parents=True)
+    (work / "tools" / "repository").mkdir(parents=True)
+    (work / "tools" / "verification").mkdir(parents=True)
+    (work / ".githooks").mkdir()
     for name in ("git_hooks.py", "check_commit_message.py"):
-        shutil.copy(SCRIPTS / name, work / "scripts" / name)
+        shutil.copy(REPOSITORY_TOOLS / name, work / "tools" / "repository" / name)
     for name in ("commit-msg", "pre-push"):
-        shutil.copy(SCRIPTS / "hooks" / name, work / "scripts" / "hooks" / name)
-    (work / "scripts" / "run_checks.py").write_text(STUB_CHECKS, encoding="utf-8")
+        shutil.copy(HOOKS / name, work / ".githooks" / name)
+    (work / "tools" / "verification" / "run_checks.py").write_text(
+        STUB_CHECKS, encoding="utf-8"
+    )
     (work / ".gitignore").write_text("checks_exit_code\nchecks_ran\n", encoding="utf-8")
-    installed = run(work, sys.executable, "-m", "scripts.git_hooks", "install")
+    installed = run(work, sys.executable, "-m", "tools.repository.git_hooks", "install")
     assert installed.returncode == 0, installed.stdout + installed.stderr
     assert run(work, "git", "remote", "add", "origin", str(remote)).returncode == 0
     assert run(work, "git", "add", ".").returncode == 0
@@ -245,22 +250,28 @@ def test_install_replaces_the_git_lfs_stub(repository: Path) -> None:
         encoding="utf-8",
     )
 
-    result = run(repository, sys.executable, "-m", "scripts.git_hooks", "install")
+    result = run(
+        repository, sys.executable, "-m", "tools.repository.git_hooks", "install"
+    )
 
     assert result.returncode == 0, result.stdout + result.stderr
-    assert stub.read_text(encoding="utf-8") == (
-        SCRIPTS / "hooks" / "pre-push"
-    ).read_text(encoding="utf-8")
+    assert stub.read_text(encoding="utf-8") == (HOOKS / "pre-push").read_text(
+        encoding="utf-8"
+    )
 
 
 def test_the_check_command_reports_missing_hooks(repository: Path) -> None:
     assert (
-        run(repository, sys.executable, "-m", "scripts.git_hooks", "check").returncode
+        run(
+            repository, sys.executable, "-m", "tools.repository.git_hooks", "check"
+        ).returncode
         == 0
     )
     (repository / ".git" / "hooks" / "commit-msg").unlink()
 
-    result = run(repository, sys.executable, "-m", "scripts.git_hooks", "check")
+    result = run(
+        repository, sys.executable, "-m", "tools.repository.git_hooks", "check"
+    )
 
     assert result.returncode == 1
     assert "commit-msg" in result.stdout
@@ -270,33 +281,9 @@ def test_install_keeps_a_foreign_hook(repository: Path) -> None:
     foreign = repository / ".git" / "hooks" / "commit-msg"
     foreign.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
 
-    result = run(repository, sys.executable, "-m", "scripts.git_hooks", "install")
+    result = run(
+        repository, sys.executable, "-m", "tools.repository.git_hooks", "install"
+    )
 
     assert result.returncode == 1
     assert foreign.read_text(encoding="utf-8") == "#!/bin/sh\nexit 0\n"
-
-
-def test_run_checks_stops_at_the_first_failure_with_its_code(tmp_path: Path) -> None:
-    driver = tmp_path / "driver.py"
-    marker = tmp_path / "second_ran"
-    failing = "import sys; print('x' * 100000); sys.exit(4)"
-    second = f"open({str(marker)!r}, 'w')"
-    driver.write_text(
-        "import sys\n"
-        f"sys.path.insert(0, {str(SCRIPTS)!r})\n"
-        "import run_checks\n"
-        "run_checks.CHECKS = (\n"
-        f"    ('first', [sys.executable, '-c', {failing!r}]),\n"
-        f"    ('second', [sys.executable, '-c', {second!r}]),\n"
-        ")\n"
-        "sys.exit(run_checks.main())\n",
-        encoding="utf-8",
-    )
-
-    result = subprocess.run(
-        [sys.executable, str(driver)], capture_output=True, text=True, check=False
-    )
-
-    assert result.returncode == 4
-    assert "not run (stop-on-error): second" in result.stdout
-    assert not marker.exists()

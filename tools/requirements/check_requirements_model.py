@@ -91,9 +91,9 @@ menciona pruebas automáticas; si no, «sin evidencia».
 
 Uso, desde la raíz del repositorio:
 
-    uv run python scripts/check_requirements_model.py            # verificar
-    uv run python scripts/check_requirements_model.py --write    # regenerar la matriz
-    uv run python scripts/check_requirements_model.py --root RUTA
+    uv run python -m tools.requirements.check_requirements_model            # verificar
+    uv run python -m tools.requirements.check_requirements_model --write    # regenerar
+    uv run python -m tools.requirements.check_requirements_model --root RUTA
 
 Termina con 0 si todo es coherente y con 1 si no. Rehúsa con 2, sin emitir
 veredicto, si no puede medir: falta una entrada canónica (README.md,
