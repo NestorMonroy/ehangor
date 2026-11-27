@@ -1,7 +1,7 @@
 # Modelo de verificación
 
 - **Responsabilidad:** inventariar los verificadores de ehangor y los candidatos, fijar los criterios con que se cualifican, analizar el contrato de veredictos, separar los niveles de verificación y convertir las lecciones aprendidas en controles.
-- **Estado:** instrucción ehangor 1.1.0 (§51 a §57), 2026-11-27. Los códigos de salida citados se **midieron** en este entorno con las versiones de `uv.lock`, salvo donde se indica.
+- **Estado:** instrucción ehangor 1.1.0 (§51 a §57), 2026-11-27; ampliado en la 1.1.1 (§76 a §80) con la política de evidencia (§9) y los controles de esta instrucción (§10). Los códigos de salida citados se **midieron** en este entorno con las versiones de `uv.lock`, salvo donde se indica.
 - **Relación:** el caso de desarrollo fija las verificaciones obligatorias ([caso de desarrollo](../engineering/development-case.md)); este documento explica qué garantiza cada una y qué no.
 
 ## 1. Inventario de verificadores
@@ -19,6 +19,9 @@
 | `scripts/check_commit_message.py` | Mensajes de commit (Tim Pope) | Propio | Vigente, hook `commit-msg` |
 | `scripts/git_hooks.py` | Hooks `commit-msg` y `pre-push` | Propio | Vigente |
 | `scripts/experiments/android_17_absence_searches.sh` | Búsquedas de ausencia reproducibles | Instrumento de investigación | Nuevo; no es un gate |
+| `scripts/experiments/reference_inventory.py` | Correspondencia uno a uno de un inventario de referencia con el árbol de su commit | Instrumento de investigación (1.1.1) | Salidas 0, 1, 2; no es un gate |
+| `scripts/experiments/document_disposition.py` | Una fila por documento en la matriz de disposición; referencias y dependencias medidas | Instrumento de preparación (1.1.1) | Salidas 0, 1, 2; no es un gate |
+| `run_checks.py --record` | Registro JSON de una ejecución de las siete verificaciones | Evidencia de cierre (1.1.1) | Opcional; no cambia el código de salida |
 | Clon limpio | Reproducibilidad desde GitHub | Procedimiento manual de publicación | Ejecutado en cada cierre de instrucción |
 | `check_rst_toctree.py`, `check_identifier_language.py`, `commit_identity.py`, `check_evidence_tracked.py` (Thyrox) | Ver el [análisis de Thyrox](../knowledge-base/research/thyrox-analysis.md) | Candidatos externos | `DEFER`; pendientes de la decisión sobre Thyrox |
 
@@ -64,6 +67,7 @@ Contrato analizado (instrucción 1.1.0, §51): `PASS` = 0 (sin incumplimientos),
 | Local | Un cambio de código | `ruff`, `mypy` y las pruebas del módulo | Durante el desarrollo |
 | Incremental | Un cambio acotado | La suite del componente tocado (por ejemplo, `pytest tests/test_check_requirements_model.py`) | Entre commits intermedios |
 | Documental | Un cambio de documentación | `check_requirements_model.py` y `sphinx-build -E -W` | Cambios solo de documentos |
+| Estructural | Forma de los artefactos: identificadores, secciones, tablas generadas, correspondencias | `check_requirements_model.py`; los instrumentos de inventario y disposición | Cambios en catálogos o inventarios |
 | Semántica | Significado de requisitos y afirmaciones | Revisión con los criterios de [FR](../requirements/functional-requirements.md#4-cualificación-preliminar-110) y el procedimiento de [ausencia](../knowledge-base/methodology/external-research.md#5-afirmaciones-de-ausencia) | No es automática |
 | Integral | El estado completo | `run_checks.py` (siete verificaciones) | Antes de cada publicación |
 | Publicación | Lo que se publica es lo verificado | Hook `pre-push` (mensajes, HEAD, árbol limpio, `run_checks.py`) y clon limpio | Cada push; clon limpio al cerrar |
@@ -118,3 +122,54 @@ Un mecanismo nuevo o modificado se considera cualificado cuando:
 4. No declara `PASS` sobre una población vacía.
 5. Conserva su código de salida en la cadena que lo invoca.
 6. Se ejecuta en el flujo (gate o hook): uno que nadie corre es documentación ejecutable, no un control.
+
+## 9. Política de evidencia
+
+Instrucción ehangor 1.1.1, §76. **No se versionan todas las salidas**, y **no se depende solo de archivos temporales fuera del repositorio**.
+
+| Clase | Qué es | Dónde vive | Ejemplo |
+|---|---|---|---|
+| Durable | Respalda un estado vigente o una decisión y no se puede regenerar igual | Versionada en `quality/experiments/` o junto a su documento | Resultados de T33 en Windows; resultados de T42 |
+| Reproducible | Se regenera con una orden versionada sobre un commit fijado | Se versiona la orden y el resumen; la salida completa solo si respalda una ausencia o es pequeña | Búsquedas de ausencia de Android 17; inventario de kaupamex-docs; matriz de disposición |
+| Temporal | Útil durante el trabajo, sin valor después | Fuera del repositorio; no se cita | Salidas intermedias de una sesión |
+| Histórica | Registro cerrado de una ejecución | Versionada, con su naturaleza declarada ([gestión de configuración, §5](../engineering/configuration-management.md#5-registros-históricos-55-y-56)) | Informes de sucesión |
+| Generada | Calculada desde fuentes versionadas | Versionada **solo** como sección generada comprobada por un verificador | Tablas entre marcas |
+| Descartable | Sin valor probatorio | No se conserva | Salida truncada para presentar |
+
+**Una cita a evidencia temporal no vale como evidencia**: lo que respalda un estado se versiona o se puede regenerar con una orden versionada.
+
+**Verificación de cierre.** Cada cierre de instrucción conserva un registro con los doce campos del §76:
+
+| Campo | Cómo se obtiene |
+|---|---|
+| Commit examinado | `run_checks.py --record` (`commit`) |
+| Mecanismo y orden | `checks[].name` y `checks[].command` |
+| Entorno y versiones | `platform`, `python`, `tools`, `uv_lock_sha256` |
+| Población y exclusiones | Las de cada verificador (§3); el registro **no** las repite |
+| Fecha | `date_utc` |
+| Código de salida y resultado | `checks[].exit_code`, `not_run`, `exit_code` |
+| Referencia a la evidencia | Ruta del registro versionado |
+| Integridad | `worktree_clean` (el árbol coincidía con el commit) y el historial de Git del registro |
+
+El registro de cierre se versiona en `quality/experiments/` con la instrucción en su nombre: es evidencia histórica de una ejecución, no una autoridad. La comprobación desde un **clon limpio**, después de publicar, se registra igual.
+
+**Mecanismos existentes que lo permiten:** en ehangor, las secciones generadas, los instrumentos de `scripts/experiments/` y el registro de `run_checks.py`; en Thyrox, `check_evidence_tracked.py` (evidencia citada que existe y está versionada), clasificado `DEFER` ([análisis de Thyrox, §5](../knowledge-base/research/thyrox-analysis.md#5-contratos-providerconsumer-y-aplicabilidad)).
+
+## 10. Controles de la instrucción 1.1.1
+
+**Stop-on-error (§77):** los instrumentos nuevos se ejecutan sin tuberías y su código se lee directamente; las búsquedas de esta instrucción que usaron `grep -c` o `tail` lo hicieron para presentar, y las cifras que se citan se recontaron con la orden completa. `grep` y `git grep` devuelven 1 cuando no hay coincidencias: es un resultado esperado, no un fallo; un código mayor que 1 es un fallo del instrumento.
+
+**Contrato de veredictos (§78):** los cuatro mecanismos nuevos o ampliados lo cumplen. La comprobación de cumplimiento del verificador falla con una tabla de obligaciones vacía; `reference_inventory.py` y `document_disposition.py` rehúsan con 2 ante una población vacía o ilegible.
+
+**Controles de anulación (§79):**
+
+| Corrección | Prueba discriminante | Anulación | Consecuencia observada |
+|---|---|---|---|
+| Estado del ámbito derivado de sus obligaciones | 5 pruebas de `test_check_requirements_model.py` | Devolver siempre `SATISFIED` | Fallaron exactamente esas 5; restaurado: 83 correctas |
+| Correspondencia del inventario de referencia | 6 pruebas de `test_reference_inventory.py` | Anular la comprobación de correspondencia | Fallaron 2; restaurado |
+| Destino obligatorio en la matriz de disposición | `test_a_move_without_target_fails` | Quitar la comprobación | Falló esa prueba; restaurado: 6 correctas |
+| Código de salida en el registro de ejecución | `test_the_record_keeps_each_exit_code_and_what_did_not_run` | Escribir siempre 0 | Falló esa prueba; restaurado |
+
+Ninguna expectativa de prueba se cambió para obtener un resultado satisfactorio.
+
+**Eficiencia (§80):** durante el trabajo se ejecutaron verificaciones acotadas (formato, lint, tipos, la suite del componente y el verificador del modelo); las siete verificaciones completas se ejecutan antes de publicar y en el clon limpio.

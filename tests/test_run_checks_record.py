@@ -1,0 +1,64 @@
+"""El registro de ejecución de run_checks.py conserva lo que pasó (1.1.1, §76)."""
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+SCRIPTS = Path(__file__).parents[1] / "scripts"
+
+
+def run_driver(
+    tmp_path: Path, checks: list[tuple[str, str]]
+) -> tuple[int, dict[str, Any]]:
+    driver = tmp_path / "driver.py"
+    record = tmp_path / "record.json"
+    lines = [
+        "import sys",
+        f"sys.path.insert(0, {str(SCRIPTS)!r})",
+        "import run_checks",
+        "run_checks.CHECKS = (",
+        *(
+            f"    ({name!r}, [sys.executable, '-c', {code!r}]),"
+            for name, code in checks
+        ),
+        ")",
+        "sys.exit(run_checks.main())",
+    ]
+    driver.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    result = subprocess.run(
+        [sys.executable, str(driver), "--record", str(record)],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return result.returncode, json.loads(record.read_text("utf-8"))
+
+
+def test_the_record_keeps_each_exit_code_and_what_did_not_run(tmp_path: Path) -> None:
+    checks = [("first", "pass"), ("second", "import sys; sys.exit(3)"), ("third", "")]
+
+    code, record = run_driver(tmp_path, checks)
+
+    assert code == 3
+    assert record["exit_code"] == 3
+    assert [(c["name"], c["exit_code"]) for c in record["checks"]] == [
+        ("first", 0),
+        ("second", 3),
+    ]
+    assert record["not_run"] == ["third"]
+    assert record["checks"][1]["command"][-1] == "import sys; sys.exit(3)"
+
+
+def test_the_record_names_its_environment_and_tools(tmp_path: Path) -> None:
+    code, record = run_driver(tmp_path, [("only", "pass")])
+
+    assert code == 0
+    assert record["exit_code"] == 0
+    assert record["python"] == ".".join(map(str, sys.version_info[:3]))
+    assert set(record["tools"]) >= {"ruff", "mypy", "sphinx", "pytest"}
+    assert record["date_utc"].endswith("+00:00")
+    assert record["commit"] is None
+    assert record["uv_lock_sha256"] is None
