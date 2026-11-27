@@ -2,6 +2,7 @@
 
 - **Estado:** Aceptada
 - **Fecha:** 2026-11-23
+- **Nota:** ehangor no usa Git LFS: ningún recurso lo necesita desde [ADR-0038](adr-0038-ffmpeg-outside-the-repository.md). Alojamiento y ramas siguen vigentes.
 
 ## Contexto
 

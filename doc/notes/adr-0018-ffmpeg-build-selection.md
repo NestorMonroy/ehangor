@@ -2,6 +2,7 @@
 
 - **Estado:** Aceptada
 - **Fecha:** 2026-11-23
+- **Nota:** en ehangor la misma build se obtiene de su URL fechada y se verifica contra `third_party/ffmpeg/SOURCE.md`; no se versiona ni usa Git LFS ([ADR-0038](adr-0038-ffmpeg-outside-the-repository.md)).
 - **Resuelve:** el pendiente de [ADR-0005](adr-0005-vendored-ffmpeg-lgpl-shared.md) (versión concreta y límite por archivo)
 
 ## Contexto

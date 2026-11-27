@@ -27,8 +27,10 @@ For more information, please refer to <https://unlicense.org>
 
 THIRD-PARTY COMPONENTS
 
-The dedication above does not apply to the following content, which
-keeps its own license:
-
-- vendor/ffmpeg/: FFmpeg binaries, licensed under the LGPL. Each build
-  includes its LICENSE.txt and a SOURCE.md that points to its source code.
+The repository does not contain third-party binaries. The FFmpeg build
+used on Windows is obtained with scripts/acquire_ffmpeg.py from the
+URL recorded in third_party/ffmpeg/SOURCE.md, which also records its
+checksums and where its source code is published. That build keeps
+its own license (GNU LGPL, version 3 or later), included as
+LICENSE.txt in the obtained build; the dedication above does not
+apply to it.

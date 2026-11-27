@@ -15,7 +15,7 @@ from ehangor.configuration import Settings, project_root
 from ehangor.diagnostics import DiagnoseEnvironment
 from ehangor.ffmpeg_discovery import FfmpegLocator
 from ehangor.ffmpeg_discovery.file_system_ffmpeg_locator import (
-    VENDORED_BUILD_NAME,
+    MANAGED_BUILD_NAME,
     FileSystemFfmpegLocator,
 )
 from ehangor.job_storage import (
@@ -61,16 +61,23 @@ YT_DLP_CACHE_DIRECTORY_NAME = "yt-dlp-cache"
 # Reclamaciones de los nombres finales (R-14): una carpeta por cola.
 OUTPUT_CLAIMS_DIRECTORY_NAME = "output-claims"
 FFMPEG_VERIFICATION_FILE_NAME = "ffmpeg-verification.json"
+MANIFEST_FILE_NAME = "SOURCE.md"
+
+
+def managed_ffmpeg_directory() -> Path:
+    """Carpeta del manifiesto de ffmpeg y de la build obtenida (ADR-0038).
+
+    Solo el manifiesto (SOURCE.md) se versiona; .gitignore excluye la build.
+    """
+    return project_root() / "third_party" / "ffmpeg"
 
 
 def create_ffmpeg_locator(settings: Settings) -> FfmpegLocator:
-    """Localizador de ffmpeg con la build de vendor/ y la caché en state/."""
+    """Localizador de ffmpeg con la build gestionada y la caché en state/."""
     return FileSystemFfmpegLocator(
         configured_path=settings.ffmpeg_path,
-        vendored_build_directory=project_root()
-        / "vendor"
-        / "ffmpeg"
-        / VENDORED_BUILD_NAME,
+        managed_build_directory=managed_ffmpeg_directory() / MANAGED_BUILD_NAME,
+        manifest_file=managed_ffmpeg_directory() / MANIFEST_FILE_NAME,
         verification_cache_file=settings.state_directory
         / FFMPEG_VERIFICATION_FILE_NAME,
     )

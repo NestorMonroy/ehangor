@@ -542,7 +542,7 @@ Los comandos usan los mismos verbos que los casos de uso, para que haya una sola
 | `job_storage` | Integración | `SqliteJobStore` y `SqliteJobRequestInbox` sobre un archivo temporal; migraciones de 0 a N; índice de duplicados | SQLite |
 | `media_extraction` | Contrato, sin red | `yt_dlp_parameters`, `output_template_builder` (escapado, saneado, longitud), `failure_classifier` con las excepciones reales de yt-dlp, `progress_event_translator` con diccionarios de hook grabados | Librería `yt_dlp` |
 | `workers` | Integración | Cancelación cooperativa y terminación, detección de caídas, reciclado, `WindowsProcessTreeTerminator` sobre un proceso hijo ficticio | Procesos reales |
-| `ffmpeg_discovery` | Unitarias | Orden de localización, binario ausente, puntero de Git LFS, caché de hash | Archivos ficticios |
+| `ffmpeg_discovery` | Unitarias | Orden de localización, binario ausente o que no es el real, caché de hash, manifiesto de la build gestionada (ADR-0038) | Archivos ficticios |
 | `command_line` | Integración | Comandos sobre un `state_directory` temporal, códigos de salida | SQLite |
 | Extremo a extremo | Opcional | Descarga real corta | Red, ffmpeg, deno |
 

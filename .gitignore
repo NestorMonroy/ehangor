@@ -17,3 +17,7 @@ config.toml
 .mypy_cache/
 .coverage
 htmlcov/
+
+# Build de ffmpeg obtenida con scripts/acquire_ffmpeg.py (ADR-0038): solo el
+# manifiesto se versiona.
+/third_party/ffmpeg/*/

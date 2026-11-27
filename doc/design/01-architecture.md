@@ -33,8 +33,8 @@ ehangor/               Proyecto (nombre de la distribución)
 ├── pyproject.toml                     module-root = "" y contratos de import-linter
 ├── uv.lock
 ├── README.md
-├── LICENSE                            The Unlicense + excepción de vendor/ffmpeg
-├── vendor/ffmpeg/<version>-win64-lgpl-shared/
+├── LICENSE                            The Unlicense; ffmpeg conserva su LGPL (ADR-0038)
+├── third_party/ffmpeg/SOURCE.md       Manifiesto de la build; la build obtenida se ignora (ADR-0038)
 ├── doc/
 ├── tests/                             Mismos paquetes que el código (tests/jobs/, tests/job_queue/…)
 │   └── doubles/                       Dobles de los contratos
@@ -106,8 +106,8 @@ ehangor/               Proyecto (nombre de la distribución)
     ├── ffmpeg_discovery/              Dónde está ffmpeg y si es válido
     │   ├── __init__.py                API pública: FfmpegLocator, FfmpegInstallation
     │   ├── ffmpeg_locator.py          Contrato
-    │   ├── file_system_ffmpeg_locator.py  Orden de ADR-0006: configurado, vendor/ y PATH
-    │   ├── vendored_build.py          Comprobación de la build contra SOURCE.md
+    │   ├── file_system_ffmpeg_locator.py  Orden de ADR-0006: configurado, build gestionada y PATH
+    │   ├── managed_build.py           Comprobación de la build gestionada contra su manifiesto
     │   └── checksum_cache.py          SHA-256 recalculado solo si cambian tamaño o fecha
     │
     ├── diagnostics/
@@ -174,7 +174,7 @@ graph TD
     Jobs["jobs"]
     Configuration["configuration"]
     YtDlpLibrary[("yt_dlp 2026.11.23")]
-    VendoredFfmpeg[("vendor/ffmpeg")]
+    ManagedFfmpeg[("third_party/ffmpeg (build gestionada)")]
 
     CommandLine --> JobQueue
     CommandLine --> Diagnostics
@@ -189,13 +189,13 @@ graph TD
     JobStorage --> Jobs
     MediaExtraction --> Jobs
     MediaExtraction --> YtDlpLibrary
-    FfmpegDiscovery --> VendoredFfmpeg
+    FfmpegDiscovery --> ManagedFfmpeg
 
     classDef default fill:#1e293b,stroke:#94a3b8,stroke-width:1px,color:#f1f5f9
     classDef focal fill:#1e3a8a,stroke:#60a5fa,color:#f1f5f9
     classDef external fill:#172032,stroke:#475569,color:#94a3b8
     class Jobs,JobQueue focal
-    class YtDlpLibrary,VendoredFfmpeg external
+    class YtDlpLibrary,ManagedFfmpeg external
 ```
 
 - `command_line/composition_root.py` importa además los módulos internos con las implementaciones de todos los componentes; no se dibuja para no saturar el diagrama.

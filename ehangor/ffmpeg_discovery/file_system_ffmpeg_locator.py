@@ -1,4 +1,4 @@
-"""Localiza ffmpeg en el orden de ADR-0006: configurado, vendor/ y PATH."""
+"""Localiza ffmpeg en el orden de ADR-0006: configurado, build gestionada y PATH."""
 
 import os
 import shutil
@@ -12,19 +12,20 @@ from ehangor.ffmpeg_discovery.ffmpeg_locator import (
     FfmpegSource,
     FfmpegUnavailableError,
 )
-from ehangor.ffmpeg_discovery.vendored_build import (
+from ehangor.ffmpeg_discovery.managed_build import (
     recorded_checksums,
-    verify_vendored_build,
+    verify_managed_build,
 )
 
-# Build incluida en el repositorio, fijada como la versión de yt-dlp (ADR-0018).
-VENDORED_BUILD_NAME = "n9.0.2-39-g7adfbe40dc-win64-lgpl-shared"
+# Build gestionada, fijada como la versión de yt-dlp (ADR-0018, ADR-0038): se
+# obtiene fuera del control de versiones y se verifica contra su manifiesto.
+MANAGED_BUILD_NAME = "n9.0.2-39-g7adfbe40dc-win64-lgpl-shared"
 VERSION_TIMEOUT_SECONDS = 30
 PLATFORM_EXECUTABLE_SUFFIX = ".exe" if os.name == "nt" else ""
 NOT_FOUND_MESSAGE = (
     "ffmpeg was not found. Set ffmpeg_path to your own ffmpeg, run "
-    "'git lfs pull' in the project folder to get the bundled build in "
-    "vendor/ffmpeg, or add ffmpeg and ffprobe to PATH."
+    "'uv run python -m scripts.acquire_ffmpeg' in the project folder to get "
+    "the managed build, or add ffmpeg and ffprobe to PATH."
 )
 
 ReadVersion = Callable[[Path], str]
@@ -59,7 +60,7 @@ def read_program_version(program_path: Path) -> str:
 class FileSystemFfmpegLocator:
     """Busca ffmpeg y ffprobe en disco y comprueba que responden.
 
-    Una ruta configurada o una build incluida que no sirven son un error: no se
+    Una ruta configurada o una build gestionada que no sirven son un error: no se
     pasa en silencio al siguiente paso, para que el usuario sepa qué ffmpeg usa.
     """
 
@@ -67,7 +68,8 @@ class FileSystemFfmpegLocator:
         self,
         *,
         configured_path: Path | None,
-        vendored_build_directory: Path,
+        managed_build_directory: Path,
+        manifest_file: Path,
         verification_cache_file: Path,
         read_version: ReadVersion = read_program_version,
         find_on_path: FindOnPath = shutil.which,
@@ -78,14 +80,16 @@ class FileSystemFfmpegLocator:
         Args:
             configured_path: Valor de ffmpeg_path: una carpeta con ffmpeg y
                 ffprobe, o el propio ffmpeg; None si no se configuró.
-            vendored_build_directory: Carpeta de la build incluida.
+            managed_build_directory: Carpeta de la build gestionada.
+            manifest_file: Manifiesto con el SHA-256 de cada archivo de bin/.
             verification_cache_file: Archivo de la caché de SHA-256.
             read_version: Devuelve la versión de un programa.
             find_on_path: Busca un programa en el PATH.
             executable_suffix: Extensión de los ejecutables (.exe en Windows).
         """
         self._configured_path = configured_path
-        self._vendored_build_directory = vendored_build_directory
+        self._managed_build_directory = managed_build_directory
+        self._manifest_file = manifest_file
         self._verification_cache_file = verification_cache_file
         self._read_version = read_version
         self._find_on_path = find_on_path
@@ -95,11 +99,11 @@ class FileSystemFfmpegLocator:
         """Devuelve el primer ffmpeg del orden de ADR-0006 y lo verifica."""
         if self._configured_path is not None:
             return self._configured_installation(self._configured_path)
-        checksums = recorded_checksums(self._vendored_build_directory)
-        # La build incluida es de Windows: en otro sistema no tiene un ffmpeg
+        checksums = recorded_checksums(self._manifest_file)
+        # La build gestionada es de Windows: en otro sistema no tiene un ffmpeg
         # ejecutable y se pasa al PATH.
         if self._program_name("ffmpeg") in checksums:
-            return self._vendored_installation(checksums)
+            return self._managed_installation(checksums)
         return self._system_path_installation()
 
     def _configured_installation(self, configured_path: Path) -> FfmpegInstallation:
@@ -116,18 +120,18 @@ class FileSystemFfmpegLocator:
                 raise FfmpegUnavailableError(message)
         return self._installation(FfmpegSource.CONFIGURED, directory)
 
-    def _vendored_installation(self, checksums: dict[str, str]) -> FfmpegInstallation:
-        """La build incluida, tras comprobar cada archivo contra SOURCE.md."""
+    def _managed_installation(self, checksums: dict[str, str]) -> FfmpegInstallation:
+        """La build gestionada, tras comprobar cada archivo contra el manifiesto."""
         checksum_cache = ChecksumCache(self._verification_cache_file)
         try:
-            verify_vendored_build(
-                self._vendored_build_directory, checksums, checksum_cache
+            verify_managed_build(
+                self._managed_build_directory, checksums, checksum_cache
             )
         finally:
             # Lo calculado se guarda también si un archivo falla.
             checksum_cache.save()
         return self._installation(
-            FfmpegSource.VENDORED, self._vendored_build_directory / "bin"
+            FfmpegSource.MANAGED, self._managed_build_directory / "bin"
         )
 
     def _system_path_installation(self) -> FfmpegInstallation:

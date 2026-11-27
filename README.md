@@ -25,7 +25,7 @@ Descargador de contenidos con cola persistente, construido sobre la librería yt
 ```text
 ehangor/
 ├── README.md
-├── LICENSE            The Unlicense + excepción de vendor/ffmpeg (LGPL)
+├── LICENSE            The Unlicense; ffmpeg se obtiene aparte y conserva su LGPL
 ├── .gitignore
 └── doc/
     ├── requirements/        Visión, casos de uso, especificación complementaria
@@ -36,8 +36,8 @@ ehangor/
     └── reference/           Material de referencia aportado
 ```
 
-El paquete `ehangor/`, `tests/` y `vendor/` se crearán en la etapa de implementación, según el [diseño](doc/design/01-architecture.md#2-estructura-de-paquetes).
+El paquete `ehangor/` y `tests/` siguen, según el [diseño](doc/design/01-architecture.md#2-estructura-de-paquetes).
 
 ## Licencia
 
-[The Unlicense](LICENSE), salvo el contenido de `vendor/ffmpeg/`, que conserva su licencia LGPL ([ADR-0007](doc/notes/adr-0007-project-license-unlicense.md)).
+[The Unlicense](LICENSE). La build de ffmpeg no está en el repositorio: se obtiene con `uv run python -m scripts.acquire_ffmpeg` y conserva su licencia LGPL ([ADR-0038](doc/notes/adr-0038-ffmpeg-outside-the-repository.md)).

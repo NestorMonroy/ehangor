@@ -58,7 +58,7 @@ Los conteos son del [inventario](../notes/experiments/architecture-inventory-lin
 | `workers` | 13 / 1.176 | 5 Protocol, 5 clases, 5 dataclass, 2 excepciones | 6 | Ejecución aislada, cancelación y terminación del árbol de procesos | Ciclo de vida del worker; terminación (ADR-0029) |
 | `job_queue` | 9 / 890 | 6 dataclass, 9 clases, 1 excepción | 15 | Casos de uso: encolar, cancelar, listar, mostrar, purgar, recuperar, reintentar, ejecutar | Coordinación; aplicación de job events (`job_event_applier`) |
 | `diagnostics` | 2 / 155 | 1 enum, 1 dataclass, 1 clase | 3 | Comprobación del entorno (UC-01) | — |
-| `ffmpeg_discovery` | 5 / 385 | 1 Protocol, 2 clases, 1 enum, 1 dataclass, 1 excepción | 4 | Localizar y verificar el ffmpeg incluido | Verificación de la build (ADR-0006) |
+| `ffmpeg_discovery` | 5 / 385 | 1 Protocol, 2 clases, 1 enum, 1 dataclass, 1 excepción | 4 | Localizar y verificar el ffmpeg gestionado | Verificación de la build (ADR-0006) |
 | `command_line` | 15 / 1.211 | 2 clases, 1 enum | 1 (`main`) | Programa CLI: argumentos, presentación, códigos de salida, señales, log, ensamblaje | Códigos de salida; ensamblaje (ADR-0017 A) |
 
 | Componente | Depende de (verificado) | Consumidores | Mecanismos variables (módulos) | Pruebas | Estado | Disposición |
@@ -491,7 +491,7 @@ Ninguna condición de plataforma crea un estado nuevo: todas se expresan con las
 | Sistema operativo | Windows 10/11 | Windows 10/11 | Android | iOS / iPadOS |
 | Procesador | x64 (ADR-0004) | x64 | arm64-v8a principalmente (Referencia: Ghost-Downloader-3 compila `arm64-v8a`) | arm64 |
 | Runtime | CPython 3.13 con uv | El mismo motor local (§7.4) | CPython solo en modo embebido (Documental) | CPython solo en modo embebido (Documental, PEP 730) |
-| Distribución | Repositorio con LFS (ADR-0020) | Instalador (por decidir) | APK o tienda | App Store |
+| Distribución | Repositorio; ffmpeg obtenido y verificado contra su manifiesto (ADR-0038) | Instalador (por decidir) | APK o tienda | App Store |
 | Ejecución en segundo plano | Proceso de usuario mientras dure `run` | Igual, mientras la aplicación esté abierta | Limitada (§8.4) | Muy limitada (§8.4) |
 | Procesos hijos | Sí | Sí | `subprocess` no se soporta oficialmente; las referencias ejecutan binarios del directorio de librerías nativas (Referencia) | No (Documental) |
 | Almacenamiento | Rutas | Rutas | Directorio privado, MediaStore o SAF (Documental) | Contenedor de la aplicación y selector de documentos (Documental) |
@@ -731,7 +731,7 @@ La ejecución local no hace confiable toda entrada, y las garantías no impiden 
 | Contrato de cada capacidad | Una suite por Protocol que toda implementación debe pasar: `JobStore` (SQLite y memoria), `WorkerPool`, `ProcessTreeTerminator` | Cada implementación en su plataforma | Parcial (el terminador tiene pruebas compartidas y marcadas) |
 | Específicas de Windows | Terminación, nombres y rutas, permisos, programación, avisos, consola | Windows (`-m windows`) | 14 pruebas deseleccionadas en Linux |
 | Específicas de Android e iOS (futuras) | Ciclo de vida, permisos, almacenamiento, segundo plano, credenciales | Dispositivo o emulador | No |
-| Dependencias e integración multimedia | yt-dlp con un servidor local; ffmpeg incluido | Linux y Windows | Sí (`tests/media_extraction`, `tests/vendor`) |
+| Dependencias e integración multimedia | yt-dlp con un servidor local; ffmpeg gestionado (Windows) o del PATH (Linux) | Linux y Windows | Sí (`tests/media_extraction`, `tests/ffmpeg_discovery/test_managed_ffmpeg_build.py`, que sucede a `tests/vendor` del predecesor) |
 | Servicios externos | Ninguna en la suite: se sustituyen por servidores locales | — | Por diseño (SUP-V01: servidor local) |
 
 - Los criterios de aceptación de los casos de uso son los mismos en todas las plataformas. Solo cambia la evidencia: cada resultado registra la plataforma, la versión y el commit.
@@ -1104,7 +1104,7 @@ No se reabre ninguna resolución funcional. Se revisan las soluciones técnicas 
 | D-5 Almacenamiento preventivo | Comprobación adaptativa | Estimación por output y espacio reservado; la consulta de espacio es una capacidad | `shutil.disk_usage` | Espacio del volumen privado | Igual | Código | Medición y cuotas |
 | D-6 Pausa | Pausa recuperable; intenciones distintas | Intención persistida; las condiciones del sistema no son intenciones (§6.7) | Bandeja | Igual | Igual | Bandeja (Código) | Pausa tras restaurar |
 | D-7 Proxy | Sistema, directo, explícito | Opciones de yt-dlp; secretos fuera de la identidad (§6.2) | Igual | Proxy del sistema por cualificar | Igual | `YoutubeDL.proxies` (Código) | SOCKS |
-| D-8 Dependencias | Administración controlada y reversible | Versiones cualificadas; candidata aislada; capacidades | uv y LFS | Actualizar en ejecución (Referencia) frente a la política de la tienda | Con la versión de la aplicación | ADR-0002 | Política de tiendas |
+| D-8 Dependencias | Administración controlada y reversible | Versiones cualificadas; candidata aislada; capacidades | uv y manifiesto de ffmpeg (ADR-0038) | Actualizar en ejecución (Referencia) frente a la política de la tienda | Con la versión de la aplicación | ADR-0002 | Política de tiendas |
 | D-9 Recuperación | Local primero | Evidencia por output con la referencia de almacenamiento (§8.10) | Rutas | URI con permiso | Bookmark | ADR-0030 | Expectativa antes de publicar |
 | D-10 Directos | Directos y programados en el alcance | Aplazar el programado; el activo tiene duración máxima; progreso `unknown` (§5.4) | Sesión | Límite de 6 horas del servicio | Sin ejecución prolongada | Código | Recursos |
 | D-11 Purga y archivos | Registros y archivos separados; borrar es explícito | Autorización por output y por referencia | Rutas | Consentimiento de MediaStore o SAF | Selector | ADR-0030 | Coste del hash |
@@ -1442,7 +1442,7 @@ Nunca se declara `CANCELLED` por la sola solicitud. Solo un job `PENDING` se can
 | Expansión | Igual que activo; los hijos no terminados se cancelan (BR-16) | Igual | — |
 | Playlist expandida con hijos activos | Cada hijo según su estado | Igual | — |
 | Operación bloqueada (extracción, red, retos) | Terminar el árbol tras el plazo | Se detiene al vencer el timeout: **garantía menor, documentada** | — |
-| Durante ffmpeg | Terminar el árbol, ffmpeg incluido | Terminar el hijo si el ejecutor lo controla (Android); no aplica en iOS | El parcial previo |
+| Durante ffmpeg | Terminar el árbol, ffmpeg incluido (la build gestionada o el del PATH) | Terminar el hijo si el ejecutor lo controla (Android); no aplica en iOS | El parcial previo |
 | Información complementaria | Como la descarga | Igual | Outputs publicados y reclamados |
 | Publicación de outputs | La reclamación ya existe; un archivo publicado es propio (BR-31) | Igual | Propiedad |
 | Persistencia | En el proceso de `run`: transacción atómica | Igual | Consistencia de SQLite |

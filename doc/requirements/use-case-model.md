@@ -173,7 +173,7 @@ UC-03 y UC-04 los inicia el User con `run`; se ejecutan dentro de la cola y se c
 
 | ID | Caso de uso | Comando | Arquitectura | Estado | Especificación |
 |---|---|---|---|---|---|
-| UC-01 | Instalar y verificar el entorno | `uv sync`, `diagnose` | **Sí:** uv, ffmpeg incluido, Git LFS, deno, Windows | Aceptado; implementado; A9 a A11 sin implementar | [Completa](use-cases/uc-01-install-and-verify-environment.md) |
+| UC-01 | Instalar y verificar el entorno | `uv sync`, `diagnose` | **Sí:** uv, ffmpeg gestionado (manifiesto y obtención, ADR-0038), deno, Windows | Aceptado; implementado; A9 a A11 sin implementar | [Completa](use-cases/uc-01-install-and-verify-environment.md) |
 | UC-02 | Encolar contenido | `enqueue` | **Sí:** entrada a la cola, SQLite, varios procesos | Aceptado; implementado; A5 a A14 sin implementar, A14 con condición técnica (R-29) | [Completa](use-cases/uc-02-enqueue-media.md) |
 | UC-03 | Descargar un contenido | `run` | **Sí:** recorre toda la arquitectura | Aceptado; implementado; A1 divergente (D-16), A2 defecto (R-28), A15 divergente (R-24), ampliaciones sin implementar | [Completa](use-cases/uc-03-download-single-media.md) |
 | UC-04 | Expandir una playlist | `run` | **Sí:** iteración perezosa, duplicados, jobs hijos | Aceptado; implementado; A6 parcial, A8 sin implementar | [Completa](use-cases/uc-04-expand-playlist.md) |

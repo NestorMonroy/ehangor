@@ -8,9 +8,9 @@ Cada decisión se registra en un archivo con: contexto, opciones consideradas, d
 | [0002](adr-0002-pinned-yt-dlp-version.md) | Versión de yt-dlp fijada (2026.10.26) | Aceptada |
 | [0003](adr-0003-packaging-with-uv-and-pyproject.md) | Empaquetado con uv y `pyproject.toml` | Aceptada |
 | [0004](adr-0004-windows-x64-target-platform.md) | Plataforma objetivo: Windows x64 | Aceptada (aclarada por 0032: primera plataforma, no restricción permanente) |
-| [0005](adr-0005-vendored-ffmpeg-lgpl-shared.md) | ffmpeg incluido en el repositorio (LGPL compartida) | Aceptada (build concreta en 0018) |
-| [0006](adr-0006-ffmpeg-resolution-and-verification.md) | Resolución y verificación de ffmpeg | Aceptada (término actualizado por 0014) |
-| [0007](adr-0007-project-license-unlicense.md) | Licencia del proyecto: The Unlicense | Aceptada (material de referencia en 0025) |
+| [0005](adr-0005-vendored-ffmpeg-lgpl-shared.md) | ffmpeg incluido en el repositorio (LGPL compartida) | Reemplazada por 0038 en ehangor (build concreta en 0018) |
+| [0006](adr-0006-ffmpeg-resolution-and-verification.md) | Resolución y verificación de ffmpeg | Aceptada (término actualizado por 0014; segundo paso ajustado por 0038) |
+| [0007](adr-0007-project-license-unlicense.md) | Licencia del proyecto: The Unlicense | Aceptada (material de referencia en 0025; excepción de ffmpeg ajustada por 0038) |
 | [0008](adr-0008-process-based-worker-pool.md) | Pool fijo de workers en procesos | Aceptada (a validar en el prototipo; completada por 0013; acotada por 0032; revisada por 0034: Preserve y Specialize como mecanismo de escritorio) |
 | [0009](adr-0009-playlist-expansion-into-jobs.md) | Expansión de playlists en trabajos individuales | Aceptada (ajustada por 0012) |
 | [0010](adr-0010-sqlite-persistent-queue.md) | Cola persistente en SQLite | Aceptada (términos actualizados por 0014) |
@@ -21,9 +21,9 @@ Cada decisión se registra en un archivo con: contexto, opciones consideradas, d
 | [0015](adr-0015-project-and-package-name.md) | Nombre del proyecto y del paquete: `queued_media_downloader` | Reemplazada por 0037 |
 | [0016](adr-0016-component-packages-and-flat-layout.md) | Paquetes por componente y paquete en la raíz del proyecto | Aceptada (completada por 0017) |
 | [0017](adr-0017-ffmpeg-inspired-public-api-and-dependency-graph.md) | API pública por componente, ensamblaje en el programa y grafo comprobado | Aceptada (A ampliada por 0032: un ensamblaje del producto) |
-| [0018](adr-0018-ffmpeg-build-selection.md) | Build de ffmpeg: BtbN, rama 9.0, LGPL compartida win64 | Aceptada |
+| [0018](adr-0018-ffmpeg-build-selection.md) | Build de ffmpeg: BtbN, rama 9.0, LGPL compartida win64 | Aceptada (ubicación ajustada por 0038) |
 | [0019](adr-0019-code-quality-tools.md) | Herramientas de calidad (Ruff, mypy) y comentarios en español | Aceptada |
-| [0020](adr-0020-repository-branching-and-lfs.md) | Repositorio en GitHub, ramas *trunk-based* y Git LFS | Aceptada |
+| [0020](adr-0020-repository-branching-and-lfs.md) | Repositorio en GitHub, ramas *trunk-based* y Git LFS | Aceptada (Git LFS retirado en ehangor por 0038) |
 | [0021](adr-0021-tdd-and-windows-validation-without-ci.md) | TDD y validación en Windows sin integración continua | Aceptada |
 | [0022](adr-0022-hybrid-approach-and-task-decomposition.md) | Enfoque híbrido (predictivo y ágil) y descomposición en slices | Aceptada (tamaño de tarea ajustado por 0023) |
 | [0023](adr-0023-roles-and-scope-boxed-iterations.md) | Roles e iteraciones delimitadas por alcance | Aceptada (corregida por 0024 y 0025) |
@@ -41,6 +41,7 @@ Cada decisión se registra en un archivo con: contexto, opciones consideradas, d
 | [0035](adr-0035-derived-results-and-stage-composition.md) | Resultados derivados con identidad propia y composición de operaciones | Orientación aceptada; realización pendiente de cualificación |
 | [0036](adr-0036-commercial-entitlement-boundary.md) | Separación de las responsabilidades comerciales respecto del núcleo multimedia | Orientación aceptada; integración e implementación pendientes |
 | [0037](adr-0037-product-identity-ehangor.md) | Identidad del producto: `ehangor` | Aceptada |
+| [0038](adr-0038-ffmpeg-outside-the-repository.md) | ffmpeg fuera del repositorio, obtenido y verificado contra un manifiesto | Aceptada |
 
 ## Convenciones de este registro
 

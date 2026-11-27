@@ -45,7 +45,7 @@ logger = logging.getLogger(__name__)
 # Cómo se presenta cada origen de ffmpeg al arrancar la cola.
 FFMPEG_SOURCE_DESCRIPTIONS = {
     FfmpegSource.CONFIGURED: "Using ffmpeg from ffmpeg_path",
-    FfmpegSource.VENDORED: "Using bundled ffmpeg",
+    FfmpegSource.MANAGED: "Using the managed ffmpeg build",
     FfmpegSource.SYSTEM_PATH: "Using ffmpeg from PATH (version not validated)",
 }
 

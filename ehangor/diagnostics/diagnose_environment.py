@@ -16,7 +16,7 @@ from ehangor.media_extraction import JavaScriptRuntime, YtDlpVersions
 # Cómo se nombra cada origen de ffmpeg en el detalle de la comprobación.
 FFMPEG_SOURCE_NAMES = {
     FfmpegSource.CONFIGURED: "from ffmpeg_path",
-    FfmpegSource.VENDORED: "bundled",
+    FfmpegSource.MANAGED: "managed build",
     FfmpegSource.SYSTEM_PATH: "from PATH, version not validated",
 }
 CHALLENGE_SOLVER_NOT_FOUND = (

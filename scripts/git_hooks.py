@@ -18,8 +18,9 @@ Los envoltorios de `scripts/hooks/` llaman a este módulo:
   publicado no es el HEAD que se verifica, si el árbol de trabajo tiene
   cambios, o si `run_checks.py` falla. Devuelve el código real del fallo.
 
-El envoltorio de `pre-push` encadena después el hook de Git LFS, que el
-repositorio necesita para los binarios de ffmpeg.
+El repositorio no usa Git LFS (ADR-0038): `pre-push` no encadena su hook. El
+instalador sí sustituye el stub que Git LFS deja en un clon cuando está
+instalado globalmente, porque ese stub fallaría sin aportar nada.
 """
 
 import os

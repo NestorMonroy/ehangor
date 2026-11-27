@@ -2,6 +2,7 @@
 
 - **Estado:** Aceptada
 - **Fecha:** 2026-11-22
+- **Nota:** en ehangor el repositorio no contiene binarios de terceros; la excepción LGPL se aplica a la build de ffmpeg obtenida, que conserva su `LICENSE.txt` ([ADR-0038](adr-0038-ffmpeg-outside-the-repository.md)).
 - **Nota:** la distribución del material de `doc/reference/` se confirma en [ADR-0025](adr-0025-reference-material-distribution.md).
 
 ## Contexto

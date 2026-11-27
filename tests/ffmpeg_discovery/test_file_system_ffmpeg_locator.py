@@ -19,6 +19,8 @@ from ehangor.ffmpeg_discovery.file_system_ffmpeg_locator import (
 FFMPEG_CONTENT = b"MZ fake ffmpeg"
 FFPROBE_CONTENT = b"MZ fake ffprobe"
 DLL_CONTENT = b"MZ fake library"
+# Un archivo que no es el binario real, como el puntero que dejaba Git LFS en
+# el predecesor cuando el clon no descargaba los objetos.
 GIT_LFS_POINTER = (
     b"version https://git-lfs.github.com/spec/v1\n"
     b"oid sha256:ac68fc6b9c30b7378b54afccc7e9eff84b318ba1e876d9ab85c8b8cc1dd7e4ea\n"
@@ -49,9 +51,9 @@ def write_build(
     files: Mapping[str, bytes],
     recorded_checksums: Mapping[str, bytes] | None = None,
 ) -> Path:
-    """Crea una build ficticia con su SOURCE.md; devuelve la carpeta bin/.
+    """Crea una build ficticia y su manifiesto al lado; devuelve la carpeta bin/.
 
-    recorded_checksums permite registrar en SOURCE.md un contenido distinto
+    recorded_checksums permite registrar en el manifiesto un contenido distinto
     del escrito, para simular un binario corrupto.
     """
     bin_directory = build_directory / "bin"
@@ -62,7 +64,7 @@ def write_build(
         f"| `{name}` | `{hashlib.sha256(content).hexdigest()}` |"
         for name, content in (recorded_checksums or files).items()
     )
-    (build_directory / "SOURCE.md").write_text(
+    (build_directory.parent / "SOURCE.md").write_text(
         f"# Origen\n\n| Archivo de `bin/` | SHA-256 |\n|---|---|\n{rows}\n",
         encoding="utf-8",
     )
@@ -83,11 +85,12 @@ def make_locator(
     version_reader: FakeVersionReader | None = None,
     programs_on_path: Mapping[str, str] | None = None,
 ) -> FileSystemFfmpegLocator:
-    """Localizador con la build en tmp_path/vendor y la caché en tmp_path/state."""
+    """Localizador con la build en tmp_path/third_party y la caché en tmp_path/state."""
     found_on_path: Callable[[str], str | None] = (programs_on_path or {}).get
     return FileSystemFfmpegLocator(
         configured_path=configured_path,
-        vendored_build_directory=tmp_path / "vendor" / "build",
+        managed_build_directory=tmp_path / "third_party" / "build",
+        manifest_file=tmp_path / "third_party" / "SOURCE.md",
         verification_cache_file=tmp_path / "state" / "ffmpeg-verification.json",
         read_version=version_reader or FakeVersionReader(),
         find_on_path=found_on_path,
@@ -96,7 +99,7 @@ def make_locator(
 
 
 def test_configured_directory_comes_first(tmp_path: Path) -> None:
-    write_build(tmp_path / "vendor" / "build", VALID_BUILD_FILES)
+    write_build(tmp_path / "third_party" / "build", VALID_BUILD_FILES)
     own_directory = tmp_path / "own"
     own_directory.mkdir()
     (own_directory / "ffmpeg.exe").write_bytes(b"own ffmpeg")
@@ -129,7 +132,7 @@ def test_configured_ffmpeg_executable_finds_ffprobe_beside_it(tmp_path: Path) ->
 def test_configured_path_without_ffprobe_fails_instead_of_falling_back(
     tmp_path: Path,
 ) -> None:
-    write_build(tmp_path / "vendor" / "build", VALID_BUILD_FILES)
+    write_build(tmp_path / "third_party" / "build", VALID_BUILD_FILES)
     own_directory = tmp_path / "own"
     own_directory.mkdir()
     (own_directory / "ffmpeg.exe").write_bytes(b"own ffmpeg")
@@ -141,13 +144,13 @@ def test_configured_path_without_ffprobe_fails_instead_of_falling_back(
     assert "ffprobe.exe" in str(raised.value)
 
 
-def test_vendored_build_is_used_when_nothing_is_configured(tmp_path: Path) -> None:
-    bin_directory = write_build(tmp_path / "vendor" / "build", VALID_BUILD_FILES)
+def test_managed_build_is_used_when_nothing_is_configured(tmp_path: Path) -> None:
+    bin_directory = write_build(tmp_path / "third_party" / "build", VALID_BUILD_FILES)
     version_reader = FakeVersionReader()
 
     installation = make_locator(tmp_path, version_reader=version_reader).locate()
 
-    assert installation.source is FfmpegSource.VENDORED
+    assert installation.source is FfmpegSource.MANAGED
     assert installation.ffmpeg_location == bin_directory
     assert version_reader.read_paths == [
         bin_directory / "ffmpeg.exe",
@@ -156,29 +159,29 @@ def test_vendored_build_is_used_when_nothing_is_configured(tmp_path: Path) -> No
 
 
 @pytest.mark.parametrize("pointer_file", ["ffmpeg.exe", "avcodec-63.dll"])
-def test_git_lfs_pointer_asks_for_git_lfs_pull(
+def test_file_that_is_not_the_real_binary_asks_to_acquire_the_build(
     tmp_path: Path, pointer_file: str
 ) -> None:
     files = {**VALID_BUILD_FILES, pointer_file: GIT_LFS_POINTER}
     write_build(
-        tmp_path / "vendor" / "build", files, recorded_checksums=VALID_BUILD_FILES
+        tmp_path / "third_party" / "build", files, recorded_checksums=VALID_BUILD_FILES
     )
 
     with pytest.raises(FfmpegUnavailableError) as raised:
         make_locator(tmp_path).locate()
 
     message = str(raised.value)
-    assert "git lfs pull" in message
+    assert "scripts.acquire_ffmpeg" in message
     assert "ffmpeg_path" in message
     assert pointer_file in message
 
 
-def test_binary_that_differs_from_source_md_is_reported_as_corrupt(
+def test_binary_that_differs_from_the_manifest_is_reported_as_corrupt(
     tmp_path: Path,
 ) -> None:
     files = {**VALID_BUILD_FILES, "avcodec-63.dll": b"MZ damaged library"}
     write_build(
-        tmp_path / "vendor" / "build", files, recorded_checksums=VALID_BUILD_FILES
+        tmp_path / "third_party" / "build", files, recorded_checksums=VALID_BUILD_FILES
     )
 
     with pytest.raises(FfmpegUnavailableError) as raised:
@@ -188,7 +191,7 @@ def test_binary_that_differs_from_source_md_is_reported_as_corrupt(
     assert "SHA-256" in str(raised.value)
 
 
-def test_vendored_file_listed_in_source_md_but_missing_is_reported(
+def test_managed_file_listed_in_the_manifest_but_missing_is_reported(
     tmp_path: Path,
 ) -> None:
     files = {
@@ -197,7 +200,7 @@ def test_vendored_file_listed_in_source_md_but_missing_is_reported(
         if name != "avcodec-63.dll"
     }
     write_build(
-        tmp_path / "vendor" / "build", files, recorded_checksums=VALID_BUILD_FILES
+        tmp_path / "third_party" / "build", files, recorded_checksums=VALID_BUILD_FILES
     )
 
     with pytest.raises(FfmpegUnavailableError) as raised:
@@ -207,7 +210,7 @@ def test_vendored_file_listed_in_source_md_but_missing_is_reported(
 
 
 def test_program_that_does_not_answer_version_is_reported(tmp_path: Path) -> None:
-    write_build(tmp_path / "vendor" / "build", VALID_BUILD_FILES)
+    write_build(tmp_path / "third_party" / "build", VALID_BUILD_FILES)
 
     with pytest.raises(FfmpegUnavailableError) as raised:
         make_locator(
@@ -240,14 +243,14 @@ def test_no_ffmpeg_anywhere_explains_every_option(tmp_path: Path) -> None:
 
     message = str(raised.value)
     assert "ffmpeg_path" in message
-    assert "git lfs pull" in message
+    assert "scripts.acquire_ffmpeg" in message
     assert "PATH" in message
 
 
 def test_checksums_are_reused_while_size_and_date_do_not_change(
     tmp_path: Path,
 ) -> None:
-    bin_directory = write_build(tmp_path / "vendor" / "build", VALID_BUILD_FILES)
+    bin_directory = write_build(tmp_path / "third_party" / "build", VALID_BUILD_FILES)
     make_locator(tmp_path).locate()
     library = bin_directory / "avcodec-63.dll"
     original_times = (library.stat().st_atime_ns, library.stat().st_mtime_ns)
@@ -264,14 +267,14 @@ def test_checksums_are_reused_while_size_and_date_do_not_change(
 
 
 def test_unreadable_cache_is_rebuilt(tmp_path: Path) -> None:
-    write_build(tmp_path / "vendor" / "build", VALID_BUILD_FILES)
+    write_build(tmp_path / "third_party" / "build", VALID_BUILD_FILES)
     cache_file = tmp_path / "state" / "ffmpeg-verification.json"
     cache_file.parent.mkdir()
     cache_file.write_text("{not json", encoding="utf-8")
 
     installation = make_locator(tmp_path).locate()
 
-    assert installation.source is FfmpegSource.VENDORED
+    assert installation.source is FfmpegSource.MANAGED
     assert cache_file.read_text(encoding="utf-8").startswith("{")
 
 

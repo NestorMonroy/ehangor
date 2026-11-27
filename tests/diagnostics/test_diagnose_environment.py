@@ -14,9 +14,9 @@ from ehangor.ffmpeg_discovery import (
 )
 from ehangor.media_extraction import JavaScriptRuntime, YtDlpVersions
 
-BUNDLED_FFMPEG = FfmpegInstallation(
-    source=FfmpegSource.VENDORED,
-    ffmpeg_location=Path("vendor/ffmpeg/build/bin"),
+MANAGED_FFMPEG = FfmpegInstallation(
+    source=FfmpegSource.MANAGED,
+    ffmpeg_location=Path("third_party/ffmpeg/build/bin"),
     ffmpeg_version="ffmpeg version n9.0.2-39-g7adfbe40dc",
     ffprobe_version="ffprobe version n9.0.2-39-g7adfbe40dc",
 )
@@ -34,7 +34,7 @@ class FakeFfmpegLocator:
 
     def __init__(
         self,
-        installation: FfmpegInstallation | None = BUNDLED_FFMPEG,
+        installation: FfmpegInstallation | None = MANAGED_FFMPEG,
         error: FfmpegUnavailableError | None = None,
     ) -> None:
         """Guarda lo que devolverá locate."""
@@ -86,8 +86,8 @@ def test_every_component_passes_in_a_ready_environment() -> None:
     assert {check.outcome for check in checks.values()} == {CheckOutcome.PASSED}
     # Las rutas se muestran con el separador del sistema (barra invertida en Windows).
     assert checks["ffmpeg"].detail == (
-        "ffmpeg version n9.0.2-39-g7adfbe40dc, bundled, in "
-        f"{BUNDLED_FFMPEG.ffmpeg_location}"
+        "ffmpeg version n9.0.2-39-g7adfbe40dc, managed build, in "
+        f"{MANAGED_FFMPEG.ffmpeg_location}"
     )
     assert checks["ffprobe"].detail == "ffprobe version n9.0.2-39-g7adfbe40dc"
     assert checks["deno"].detail == f"deno 2.9.8 in {SUPPORTED_DENO.path}"
@@ -111,12 +111,14 @@ def test_ffmpeg_from_path_is_a_warning_not_a_failure() -> None:
 
 
 def test_unusable_ffmpeg_fails_with_its_remedy_and_the_rest_is_still_checked() -> None:
-    error = FfmpegUnavailableError("ffmpeg.exe is a Git LFS pointer. Run git lfs pull")
+    error = FfmpegUnavailableError(
+        "ffmpeg.exe is missing. Run 'uv run python -m scripts.acquire_ffmpeg'"
+    )
 
     checks = diagnose(ffmpeg_locator=FakeFfmpegLocator(error=error))
 
     assert checks["ffmpeg"].outcome is CheckOutcome.FAILED
-    assert "git lfs pull" in checks["ffmpeg"].detail
+    assert "scripts.acquire_ffmpeg" in checks["ffmpeg"].detail
     assert "ffprobe" not in checks
     assert checks["deno"].outcome is CheckOutcome.PASSED
     assert checks["database"].outcome is CheckOutcome.PASSED

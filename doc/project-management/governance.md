@@ -84,7 +84,7 @@ La columna «Adaptación» dice cómo se aplica cada proceso en un proyecto de u
 |---|---|
 | Initiate Project or Phase | Cada instrucción numerada del Responsable inicia una fase de trabajo; cada iteración se inicia con su plan aprobado |
 | Integrate and Align Project Plans | El plan de iteración, este documento, la lista de riesgos y el espacio de producto se referencian entre sí; `check_requirements_model.py` verifica la coherencia documental |
-| Plan Sourcing Strategy | Adquisición de software de terceros: dependencias fijadas (`uv.lock`, `vendor/`); no se cambian sin autorización (D-8) |
+| Plan Sourcing Strategy | Adquisición de software de terceros: dependencias fijadas (`uv.lock`, manifiesto `third_party/ffmpeg/SOURCE.md`); no se cambian sin autorización (D-8) |
 | Manage Project Execution | Una rama por tarea, comprobaciones locales, integración `--ff-only` |
 | Manage Quality Assurance | Seis comprobaciones (formato, estilo, tipos, arquitectura, requisitos, pruebas); TDD ([ADR-0024](../notes/adr-0024-verification-by-tdd-and-review-focus.md)) |
 | Manage Project Knowledge | Documentos canónicos en `doc/`, ADR y registro de lecciones (§7.4) |

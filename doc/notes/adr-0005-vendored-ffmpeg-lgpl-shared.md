@@ -1,6 +1,6 @@
 # ADR-0005: ffmpeg incluido en el repositorio (LGPL compartida)
 
-- **Estado:** Aceptada
+- **Estado:** Reemplazada por [ADR-0038](adr-0038-ffmpeg-outside-the-repository.md) en ehangor (opción C); sigue vigente en el predecesor
 - **Fecha:** 2026-11-22
 - **Nota:** la build concreta (BtbN, rama 9.0, `win64-lgpl-shared`) y la medición del límite por archivo están en [ADR-0018](adr-0018-ffmpeg-build-selection.md).
 

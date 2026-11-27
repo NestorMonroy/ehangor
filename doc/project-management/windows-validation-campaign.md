@@ -22,7 +22,7 @@ El Evaluador sigue los pasos en orden y anota cada resultado en el [registro](#r
 
 - Equipo físico con Windows 10 u 11 x64, con conexión a internet.
 - Smart App Control desactivado ([ADR-0026](../notes/adr-0026-smart-app-control-precondition.md)).
-- Git con Git LFS y uv instalados.
+- Git y uv instalados (ehangor no usa Git LFS, [ADR-0038](../notes/adr-0038-ffmpeg-outside-the-repository.md)).
 - Una carpeta de trabajo nueva. Todas las órdenes se ejecutan en PowerShell, en la carpeta del clon, salvo que se indique otra cosa.
 - Ningún `config.toml` en la carpeta del clon (la suite se detiene si lo encuentra).
 
@@ -87,13 +87,13 @@ git merge --ff-only origin/main
 En los dos casos:
 
 ```powershell
-git lfs pull
 uv sync
+uv run python -m scripts.acquire_ffmpeg
 . .\scripts\windows\validation_campaign.ps1
 Start-ValidationRun
 ```
 
-**Se espera:** los comandos terminan sin errores; `Start-ValidationRun` muestra el commit evaluado y la carpeta de la ejecución; `vendor\` contiene los binarios reales, no punteros de LFS.
+**Se espera:** los comandos terminan sin errores; `Start-ValidationRun` muestra el commit evaluado y la carpeta de la ejecución; `scripts.acquire_ffmpeg` termina con `downloaded … and verified` o `already present and verified`, y `environment.txt` registra la línea `ffmpeg build`.
 
 ### Paso 2. Dependencias (UC-01, pasos 4 a 9; A1, A4, A5)
 
@@ -272,7 +272,7 @@ uv run ehangor show 1
 Para cada archivo descargado en los pasos 5 a 9:
 
 ```powershell
-& .\vendor\ffmpeg\n9.0.2-39-g7adfbe40dc-win64-lgpl-shared\bin\ffprobe.exe -v error -show_entries format=duration,size -of default=nw=1 "<archivo>"
+& .\third_party\ffmpeg\n9.0.2-39-g7adfbe40dc-win64-lgpl-shared\bin\ffprobe.exe -v error -show_entries format=duration,size -of default=nw=1 "<archivo>"
 ```
 
 **Se espera:** cada archivo se abre y tiene duración y tamaño coherentes con el original.

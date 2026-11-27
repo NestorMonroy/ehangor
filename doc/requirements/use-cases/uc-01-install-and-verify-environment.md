@@ -4,9 +4,9 @@
 - **Actor principal:** User
 - **Disparador:** el User quiere usar el programa por primera vez, o tras actualizar el clon.
 - **Significativo para la arquitectura:** sí
-- **Estado:** aceptado (Responsable, 2026-11-26). Implementación: los escenarios originales están implementados; los ampliados tienen la marca de su flujo (`[estado: …]`).
+- **Estado:** aceptado (Responsable, 2026-11-26); pasos 1 y 6 y flujos A1, A2, A4 y A5 revisados el 2026-11-27 por [ADR-0038](../../notes/adr-0038-ffmpeg-outside-the-repository.md) (ffmpeg fuera del repositorio), sin cambiar el objetivo ni los identificadores. Implementación: los escenarios originales están implementados; los ampliados tienen la marca de su flujo (`[estado: …]`).
 - **Verificación:** escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, [registro](../../project-management/t42-results.md)).
-- **Decisiones relacionadas:** [ADR-0003](../../notes/adr-0003-packaging-with-uv-and-pyproject.md), [ADR-0005](../../notes/adr-0005-vendored-ffmpeg-lgpl-shared.md), [ADR-0006](../../notes/adr-0006-ffmpeg-resolution-and-verification.md), [ADR-0018](../../notes/adr-0018-ffmpeg-build-selection.md), [ADR-0020](../../notes/adr-0020-repository-branching-and-lfs.md)
+- **Decisiones relacionadas:** [ADR-0003](../../notes/adr-0003-packaging-with-uv-and-pyproject.md), [ADR-0005](../../notes/adr-0005-vendored-ffmpeg-lgpl-shared.md) (reemplazada por [ADR-0038](../../notes/adr-0038-ffmpeg-outside-the-repository.md)), [ADR-0006](../../notes/adr-0006-ffmpeg-resolution-and-verification.md), [ADR-0018](../../notes/adr-0018-ffmpeg-build-selection.md), [ADR-0020](../../notes/adr-0020-repository-branching-and-lfs.md)
 
 ## Breve descripción
 
@@ -17,28 +17,28 @@ El User obtiene el proyecto, prepara el entorno con uv y comprueba que ffmpeg, f
 - Windows 10/11 x64.
 - Smart App Control desactivado o en modo de evaluación ([ADR-0026](../../notes/adr-0026-smart-app-control-precondition.md)).
 - uv instalado (por ejemplo, `winget install astral-sh.uv`).
-- Git con Git LFS instalado, si el proyecto se obtiene con `git clone`.
+- Git instalado, si el proyecto se obtiene con `git clone`.
 - Conexión a internet.
 
 ## Flujo básico
 
-1. El User clona el repositorio (`git clone`); Git LFS descarga los binarios de `vendor/ffmpeg/`.
+1. El User clona el repositorio (`git clone`).
 2. El User ejecuta `uv sync`.
-3. uv descarga un Python ≥3.11 si no hay uno compatible, crea `.venv` e instala las versiones exactas de `uv.lock` (yt-dlp, deno y el resto de dependencias).
+3. uv descarga un Python ≥3.11 si no hay uno compatible, crea `.venv` e instala las versiones exactas de `uv.lock` (yt-dlp, deno y el resto de dependencias). El User ejecuta `uv run python -m scripts.acquire_ffmpeg`, que descarga la build de ffmpeg de la URL fechada del manifiesto (`third_party/ffmpeg/SOURCE.md`), comprueba el SHA-256 del zip y de cada archivo y la deja en `third_party/ffmpeg/<build>/`.
 4. El User ejecuta `uv run ehangor diagnose`.
 5. El sistema carga y valida la configuración.
-6. El sistema localiza ffmpeg siguiendo el orden de ADR-0006 (ruta configurada, `vendor/ffmpeg/`, `PATH`).
+6. El sistema localiza ffmpeg siguiendo el orden de ADR-0006 (ruta configurada, build gestionada en `third_party/ffmpeg/<build>/`, `PATH`).
 7. El sistema verifica que `ffmpeg.exe` y `ffprobe.exe` existen y responden a `-version`, y calcula su SHA-256 si no lo tiene en caché o si el archivo cambió.
 8. El sistema verifica que deno está disponible y que la base de datos se abre y tiene las migraciones aplicadas (las aplica si faltan).
 9. El sistema muestra, en inglés, la versión y la ruta de cada componente y el resultado de cada comprobación, y termina con código de salida `0`.
 
 ## Flujos alternativos
 
-- **A1. Clonado sin Git LFS** `[estado: implementado]` (paso 7): los binarios son punteros de texto de ~130 bytes. El sistema lo detecta, indica ejecutar `git lfs pull` y termina con código `2`.
-- **A2. Cuota de Git LFS agotada** `[estado: implementado]` (paso 1): Git LFS no descarga los binarios y el repositorio queda con punteros. Continúa como A1; el mensaje menciona además la posibilidad de configurar `ffmpeg_path` con un ffmpeg propio.
+- **A1. Build gestionada no obtenida** `[estado: implementado]` (paso 7): falta un archivo de la build registrado en el manifiesto, o el archivo no es el binario real (por ejemplo, un puntero de Git LFS copiado de un clon del predecesor). El sistema lo detecta, indica ejecutar `uv run python -m scripts.acquire_ffmpeg` y termina con código `2`. Antes de ADR-0038: «Clonado sin Git LFS».
+- **A2. La URL de la build no responde** `[estado: implementado]` (paso 3): la obtención termina con código `2` y la causa, sin dejar una build a medias. El User puede obtener el mismo zip por otra vía y pasarlo con `--archive`, que se verifica igual, o configurar `ffmpeg_path` con un ffmpeg propio; mientras tanto continúa como A1. Antes de ADR-0038: «Cuota de Git LFS agotada».
 - **A3. Plataforma no soportada** `[estado: implementado]` (paso 3): uv se detiene con un error de plataforma por la restricción `[tool.uv] environments` (por ejemplo, en Windows ARM64).
-- **A4. ffmpeg desde `PATH`** `[estado: implementado]` (paso 6): no hay ruta configurada ni binarios en `vendor/ffmpeg/`, pero sí un ffmpeg en el `PATH`. El sistema lo usa y avisa de que su versión no está validada.
-- **A5. Binario corrupto** `[estado: implementado]` (paso 7): el SHA-256 no coincide con el registrado en `SOURCE.md` o el binario no responde a `-version`. El sistema lo indica y termina con código `2`.
+- **A4. ffmpeg desde `PATH`** `[estado: implementado]` (paso 6): no hay ruta configurada ni build gestionada para el sistema (en Linux la build gestionada, de Windows, no aplica), pero sí un ffmpeg en el `PATH`. El sistema lo usa y avisa de que su versión no está validada.
+- **A5. Binario corrupto** `[estado: implementado]` (paso 7): el SHA-256 no coincide con el registrado en el manifiesto o el binario no responde a `-version`. El sistema lo indica y termina con código `2`.
 - **A6. Configuración no válida** `[estado: implementado]` (paso 5): el sistema indica la clave y el valor no válidos y termina con código `2`.
 - **A7. Smart App Control activado** `[estado: implementado]` (paso 2 o posteriores): Windows bloquea `uv.exe`, o un binario sin firmar del proyecto, con el mensaje "Una directiva de Control de aplicaciones bloqueó este archivo". El sistema no llega a ejecutarse, así que no puede informar; el User comprueba la precondición ([ADR-0026](../../notes/adr-0026-smart-app-control-precondition.md)).
 - **A8. La base de datos no se puede abrir o una migración falla** `[estado: implementado]` (paso 8): la migración se deshace (la base de datos queda en su última versión completa) y se cierra la conexión. `diagnose` muestra la comprobación `database` como fallida, con la causa, y termina con código `2`; los demás comandos indican la ruta y la causa sin traza y terminan con código `1` (si otro proceso la tiene ocupada más allá de `busy_timeout`, `the queue is busy`).
@@ -73,10 +73,12 @@ El User obtiene el proyecto, prepara el entorno con uv y comprueba que ffmpeg, f
 
 | Escenario | Dónde se prueba |
 |---|---|
-| Orden de localización (configurada, `vendor/`, `PATH`) | Cualquier sistema |
-| Detección de puntero de Git LFS (A1, A2) | Cualquier sistema |
+| Orden de localización (configurada, build gestionada, `PATH`) | Cualquier sistema |
+| Archivo de la build ausente o que no es el binario real (A1) | Cualquier sistema |
+| Obtención de la build: zip o archivo distinto del manifiesto, archivo ausente, URL que no responde, build dañada que se repone (A2) | Cualquier sistema |
+| La URL fechada sigue entregando la build del manifiesto | Cualquier sistema, prueba `network` |
 | Caché del hash por tamaño y fecha | Cualquier sistema |
 | Configuración no válida (A6) | Cualquier sistema |
 | Migraciones: base nueva, actualización desde cada versión (1, 2), conservación de datos, integridad referencial e índices, migración fallida deshecha (A8) | Cualquier sistema |
-| `ffmpeg.exe` y `ffprobe.exe` incluidos arrancan con sus DLL | **Windows** |
+| `ffmpeg.exe` y `ffprobe.exe` de la build gestionada arrancan con sus DLL | **Windows** |
 | Flujo completo desde un clon nuevo | **Windows**, manual, al cerrar la iteración |

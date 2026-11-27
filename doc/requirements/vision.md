@@ -76,7 +76,7 @@ Formulación del alcance: **administrar de manera persistente, configurable, seg
 - **Plataforma:** Windows 10/11 x64 en esta versión ([ADR-0004](../notes/adr-0004-windows-x64-target-platform.md); primera plataforma, no restricción permanente según [ADR-0032](../notes/adr-0032-reusable-engine-and-platform-capabilities.md)).
 - **Dependencias fijadas:** yt-dlp 2026.11.23 ([ADR-0002](../notes/adr-0002-pinned-yt-dlp-version.md)) y ffmpeg 9.0 LGPL incluido ([ADR-0018](../notes/adr-0018-ffmpeg-build-selection.md)).
 - **Instalación:** `git clone` → `uv sync` → `uv run`; sin Python preinstalado ([ADR-0003](../notes/adr-0003-packaging-with-uv-and-pyproject.md)).
-- **Licencia:** The Unlicense, con la excepción LGPL de `vendor/ffmpeg/` ([ADR-0007](../notes/adr-0007-project-license-unlicense.md)).
+- **Licencia:** The Unlicense; la build de ffmpeg que se obtiene conserva su LGPL ([ADR-0007](../notes/adr-0007-project-license-unlicense.md), [ADR-0038](../notes/adr-0038-ffmpeg-outside-the-repository.md)).
 - **Recursos mínimos:** 1 worker por defecto ([ADR-0008](../notes/adr-0008-process-based-worker-pool.md)).
 
 ## 6. Fuera de alcance

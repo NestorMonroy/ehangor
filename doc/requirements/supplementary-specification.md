@@ -22,7 +22,7 @@ Requisitos que no pertenecen a un caso de uso concreto, organizados según FURPS
 
 | ID | Requisito |
 |---|---|
-| SUP-U01 | Todo mensaje de error indica la acción concreta para corregirlo (por ejemplo, `git lfs pull`, o la clave de configuración no válida) |
+| SUP-U01 | Todo mensaje de error indica la acción concreta para corregirlo (por ejemplo, `uv run python -m scripts.acquire_ffmpeg`, o la clave de configuración no válida) |
 | SUP-U02 | El progreso se muestra como máximo cada `progress_interval_seconds` |
 | SUP-U03 | La instalación completa se describe en el README en no más de cuatro comandos |
 | SUP-U04 | **Aceptado, sin implementar** (UC-11, UC-14): toda espera o pausa de `run` se anuncia con su motivo, su alcance y la hora local estimada de continuación, y el aviso se repite mientras dura ([BR-11](business-rules.md)). Criterio: en una prueba con un reloj falso, el aviso aparece al empezar la espera y una vez por intervalo |
@@ -145,7 +145,7 @@ Requisitos que no pertenecen a un caso de uso concreto, organizados según FURPS
 |---|---|---|
 | SUP-C01 | Windows 10/11 x64; Python ≥3.11 gestionado por uv | [ADR-0003](../notes/adr-0003-packaging-with-uv-and-pyproject.md), [ADR-0004](../notes/adr-0004-windows-x64-target-platform.md) |
 | SUP-C02 | yt-dlp 2026.11.23 como librería (antes 2026.10.26; ver el seguimiento de ADR-0002); solo los módulos `yt_dlp_*` lo importan | [ADR-0002](../notes/adr-0002-pinned-yt-dlp-version.md), [ADR-0017](../notes/adr-0017-ffmpeg-inspired-public-api-and-dependency-graph.md) |
-| SUP-C03 | ffmpeg 9.0 LGPL compartido incluido en `vendor/ffmpeg/` con Git LFS | [ADR-0018](../notes/adr-0018-ffmpeg-build-selection.md) |
+| SUP-C03 | ffmpeg 9.0 LGPL compartido, build fijada en `third_party/ffmpeg/SOURCE.md`, obtenida de su URL fechada y verificada por SHA-256 fuera del control de versiones (revisado por ADR-0038; antes, incluido en `vendor/ffmpeg/` con Git LFS) | [ADR-0018](../notes/adr-0018-ffmpeg-build-selection.md), [ADR-0038](../notes/adr-0038-ffmpeg-outside-the-repository.md) |
 | SUP-C04 | Persistencia en SQLite; solo el proceso de `run` cambia el estado de los jobs | [ADR-0010](../notes/adr-0010-sqlite-persistent-queue.md) |
 | SUP-C05 | Sin servidor de integración continua; las pruebas se ejecutan con `uv run pytest` | [ADR-0021](../notes/adr-0021-tdd-and-windows-validation-without-ci.md) |
 
@@ -154,5 +154,5 @@ Requisitos que no pertenecen a un caso de uso concreto, organizados según FURPS
 | ID | Requisito | Origen |
 |---|---|---|
 | SUP-L01 | Código del proyecto bajo The Unlicense | [ADR-0007](../notes/adr-0007-project-license-unlicense.md) |
-| SUP-L02 | `vendor/ffmpeg/` incluye el texto de la LGPL y la referencia al código fuente de la build exacta | [ADR-0018](../notes/adr-0018-ffmpeg-build-selection.md) |
+| SUP-L02 | El manifiesto de la build de ffmpeg registra su licencia (LGPL) y la referencia al código fuente de la build exacta, y la build obtenida incluye el texto de la LGPL, verificado por SHA-256 (revisado por ADR-0038; antes, en `vendor/ffmpeg/`) | [ADR-0018](../notes/adr-0018-ffmpeg-build-selection.md), [ADR-0038](../notes/adr-0038-ffmpeg-outside-the-repository.md) |
 | SUP-L03 | Todo material incluido en el repositorio tiene su distribución confirmada (cumplido para `doc/reference/`) | [ADR-0007](../notes/adr-0007-project-license-unlicense.md), [ADR-0025](../notes/adr-0025-reference-material-distribution.md) |

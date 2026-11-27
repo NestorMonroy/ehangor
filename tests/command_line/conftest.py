@@ -8,9 +8,9 @@ from pathlib import Path
 
 import pytest
 
-from ehangor.configuration import project_root
+from ehangor.command_line.composition_root import managed_ffmpeg_directory
 from ehangor.ffmpeg_discovery.file_system_ffmpeg_locator import (
-    VENDORED_BUILD_NAME,
+    MANAGED_BUILD_NAME,
 )
 from ehangor.job_storage.sqlite_connection import open_database
 from ehangor.job_storage.sqlite_job_store import SqliteJobStore
@@ -48,13 +48,11 @@ def read_stored_job(state_directory: Path) -> Iterator[Callable[[int], Job]]:
 def program_for_tests(program: str) -> Path:
     """ffmpeg o ffprobe de las pruebas; omite la prueba si no hay ninguno.
 
-    En Windows se usa la build incluida; en otro sistema, la del PATH
-    (UC-03, escenarios de prueba).
+    En Windows se usa la build gestionada, obtenida con scripts.acquire_ffmpeg;
+    en otro sistema, la del PATH (UC-03, escenarios de prueba).
     """
     if os.name == "nt":
-        bin_directory = (
-            project_root() / "vendor" / "ffmpeg" / VENDORED_BUILD_NAME / "bin"
-        )
+        bin_directory = managed_ffmpeg_directory() / MANAGED_BUILD_NAME / "bin"
         return bin_directory / f"{program}.exe"
     program_path = shutil.which(program)
     if program_path is None:

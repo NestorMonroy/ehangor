@@ -10,7 +10,7 @@ class FfmpegSource(StrEnum):
     """De dónde salió el ffmpeg que se usa, en el orden en que se busca."""
 
     CONFIGURED = "CONFIGURED"
-    VENDORED = "VENDORED"
+    MANAGED = "MANAGED"
     SYSTEM_PATH = "SYSTEM_PATH"
 
 
@@ -29,8 +29,8 @@ class FfmpegInstallation:
 
     @property
     def is_validated(self) -> bool:
-        """Solo la build incluida es una versión probada con el proyecto."""
-        return self.source is FfmpegSource.VENDORED
+        """Solo la build gestionada es una versión probada con el proyecto."""
+        return self.source is FfmpegSource.MANAGED
 
 
 class FfmpegUnavailableError(Exception):

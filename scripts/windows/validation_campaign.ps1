@@ -144,7 +144,7 @@ function Save-ValidationEnvironment {
         "uv: $(uv --version)",
         "python: $(uv run python --version)",
         "git: $(git --version)",
-        "git-lfs: $(git lfs version)"
+        "ffmpeg build: $(uv run python -m scripts.acquire_ffmpeg)"
     ) | Set-Content -Encoding utf8 $path
     Write-Host "Saved $path"
     Invoke-ValidationStep "dependencies" @("uv", "pip", "freeze") | Out-Null

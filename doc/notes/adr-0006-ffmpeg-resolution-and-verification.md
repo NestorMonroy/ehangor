@@ -2,6 +2,7 @@
 
 - **Estado:** Aceptada
 - **Fecha:** 2026-11-22
+- **Nota:** en ehangor, el segundo paso es la build gestionada de `third_party/ffmpeg/<build>/`, verificada contra su manifiesto, y el mensaje de un archivo que falta indica `scripts.acquire_ffmpeg` ([ADR-0038](adr-0038-ffmpeg-outside-the-repository.md)).
 - **Nota:** el comando `doctor` se llama `diagnose` desde [ADR-0014](adr-0014-use-case-structure-and-vocabulary.md).
 
 ## Contexto

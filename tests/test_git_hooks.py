@@ -28,8 +28,8 @@ sys.exit(code)
 """
 
 pytestmark = pytest.mark.skipif(
-    any(shutil.which(tool) is None for tool in ("git", "git-lfs", "uv", "sh")),
-    reason="needs git, git-lfs, uv and sh",
+    any(shutil.which(tool) is None for tool in ("git", "uv", "sh")),
+    reason="needs git, uv and sh",
 )
 
 
@@ -210,6 +210,47 @@ def test_passing_checks_allow_the_push(repository: Path) -> None:
     assert (repository / "checks_ran").exists()
     remote = run(repository, "git", "ls-remote", "origin", "main").stdout.split()
     assert remote[0] == head(repository)
+
+
+def test_push_does_not_depend_on_git_lfs(repository: Path) -> None:
+    # Un git-lfs que siempre falla delante en el PATH: si el hook lo invocara,
+    # la publicación fallaría (ADR-0038).
+    fake_tools = repository.parent / "fake-tools"
+    fake_tools.mkdir()
+    fake_lfs = fake_tools / "git-lfs"
+    fake_lfs.write_text("#!/bin/sh\necho git-lfs was called >&2\nexit 3\n")
+    fake_lfs.chmod(0o755)
+    environment = clean_environment()
+    environment["PATH"] = f"{fake_tools}{os.pathsep}{environment['PATH']}"
+
+    result = subprocess.run(
+        ["git", "push", "-q", "origin", "main"],
+        cwd=repository,
+        env=environment,
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=120,
+    )
+
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "git-lfs was called" not in result.stderr
+
+
+def test_install_replaces_the_git_lfs_stub(repository: Path) -> None:
+    stub = repository / ".git" / "hooks" / "pre-push"
+    stub.write_text(
+        "#!/bin/sh\n# This repository is configured for Git LFS but 'git-lfs'"
+        ' was not found on your path.\ngit lfs pre-push "$@"\n',
+        encoding="utf-8",
+    )
+
+    result = run(repository, sys.executable, "-m", "scripts.git_hooks", "install")
+
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert stub.read_text(encoding="utf-8") == (
+        SCRIPTS / "hooks" / "pre-push"
+    ).read_text(encoding="utf-8")
 
 
 def test_the_check_command_reports_missing_hooks(repository: Path) -> None:
