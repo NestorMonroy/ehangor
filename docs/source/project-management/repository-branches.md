@@ -26,9 +26,11 @@ Las ramas temporales activas se listan aquí mientras existen y pasan al §3 al 
 
 ## 3. Ramas temporales cerradas
 
-Ninguna tenía commits exclusivos: las tres son antecesoras de `main` (y por tanto de `develop`), sin trabajo local sin publicar, sin *worktree* propio ni solicitud de integración. Se cerraron las referencias local y remota sin `-D` ni `--force`.
+Ninguna tenía commits exclusivos: las tres son antecesoras de `main` (y por tanto de `develop`), sin trabajo local sin publicar, sin *worktree* propio ni solicitud de integración. Se cerraron las referencias **locales** con `git branch -d` (que rechaza borrar una rama no integrada), sin `-D` ni `--force`.
 
-| Rama | SHA final | Propósito cumplido | Integrada en | Ascendencia comprobada | Cierre |
+**Bloqueo registrado:** el borrado de las referencias **remotas** (`git push origin --delete <rama>`) fue rechazado por la política de red del entorno de ejecución (HTTP 403 en `send-pack`), y no se buscó otra vía. Las tres ramas remotas siguen publicadas en `origin` con los SHA de esta tabla; su contenido ya está en `main`, así que no hay trabajo en riesgo. **Acción pendiente:** que el Responsable las borre desde GitHub o desde un entorno con permiso.
+
+| Rama | SHA final | Propósito cumplido | Integrada en | Ascendencia comprobada | Cierre local (remoto pendiente) |
 |---|---|---|---|---|---|
 | `analyze-libvlcsharp-android` | `bb96157a57ec757edf835e857438bc9e47180edd` | Investigaciones de LibVLCSharp y vlc-android frente a Android 17 | `main` (vía `instruction-1-1-0`) | `git merge-base --is-ancestor bb96157 main` = 0 | 2026-11-27, instrucción 1.2.0 |
 | `instruction-1-1-0` | `5e1af48105de00aa3b2b585385cfc37ce2e02691` | Ejecución de la instrucción 1.1.0 | `main` | `git merge-base --is-ancestor 5e1af48 main` = 0 | Ídem |
