@@ -9,10 +9,9 @@
 | [Inventario y matriz de disposición](predecessor-inventory.md) | Censo de los 359 archivos del predecesor y la disposición de cada uno (generado) |
 | [Equivalencia de pruebas](test-equivalence.md) | Correspondencia entre cada prueba de procedencia y su resultado en ehangor |
 | [Informe final](final-report.md) | Informe cuantitativo y respuestas a las preguntas de la instrucción (§94 y §95) |
-| [Cumplimiento de la instrucción 1.0.0](compliance-1-0-0.md) | Matriz de cumplimiento de sus obligaciones y reconciliación cuantitativa (instrucción 1.1.0) |
-| [Informe de la instrucción 1.1.0](report-1-1-0.md) | Informe cuantitativo, de cumplimiento y de aplicabilidad, respuestas y estado de cierre |
+| [Informe de la instrucción 1.1.0](report-1-1-0.md) | **Registro histórico** de esa ejecución: informe cuantitativo, respuestas y estado de cierre en su fecha. No es autoridad del estado actual |
 
-El trabajo pendiente y la propuesta de la siguiente fase están en el [plan de continuidad](../continuity-plan.md).
+El trabajo pendiente y la propuesta de la siguiente fase están en el [plan de continuidad](../continuity-plan.md). El cumplimiento de las instrucciones, incluida la 1.0.0, está en la [matriz de cumplimiento](../compliance-matrix.md), autoridad persistente desde la 1.1.1. El [informe final](final-report.md) y el informe de la 1.1.0 son registros históricos de ejecución.
 
 ```{toctree}
 :maxdepth: 1
@@ -21,6 +20,5 @@ provenance-baseline
 predecessor-inventory
 test-equivalence
 final-report
-compliance-1-0-0
 report-1-1-0
 ```

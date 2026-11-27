@@ -9,6 +9,7 @@ governance
 risk-list
 iteration-plan-e3
 continuity-plan
+compliance-matrix
 succession/index
 windows-validation-campaign
 iteration-plan-e1

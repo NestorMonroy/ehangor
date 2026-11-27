@@ -2,6 +2,7 @@
 
 - **Responsabilidad:** informe cuantitativo (§94) y respuestas a las preguntas de la instrucción ehangor 1.0.0 (§95), con su evidencia.
 - **Estado:** escrito el 2026-11-27 con la línea base candidata; el §4 registra la publicación de esa línea base y su verificación desde un clon limpio.
+- **Naturaleza:** registro histórico de la ejecución de la instrucción 1.0.0. Sus cifras valen para su fecha; el cumplimiento vigente está en la [matriz de cumplimiento](../compliance-matrix.md) y el trabajo pendiente, en el [plan de continuidad](../continuity-plan.md).
 
 ## 1. Informe cuantitativo
 

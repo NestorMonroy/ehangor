@@ -3,6 +3,7 @@
 - **Responsabilidad:** informe cuantitativo, de cumplimiento y de aplicabilidad de la instrucción ehangor 1.1.0 (§76 a §78), respuestas a sus preguntas (§79) y estado de cierre (§80), con su evidencia.
 - **Estado:** escrito el 2026-11-27 en la rama `instruction-1-1-0`; el §6 registra la publicación en `195d6fe` y su verificación desde un clon limpio.
 - **Instrucción:** «Reconciliación y cualificación de fundamentos», sucesora de la 1.0.0. La arquitectura técnica futura queda fuera de su alcance.
+- **Naturaleza:** registro histórico de una ejecución. Sus cifras valen para su fecha; el estado vigente está en las autoridades que cita. En la 1.1.1 solo se actualizó el destino de los enlaces a la matriz de cumplimiento, que cambió de ruta.
 
 ## 1. Informe cuantitativo (§76)
 
@@ -10,7 +11,7 @@ Cifras calculadas sobre poblaciones reales. «Examinada» significa leída o eje
 
 | Elemento | Población total | Examinada | Cualificada | Pendiente | Fuente |
 |---|---|---|---|---|---|
-| Obligaciones de la 1.0.0 | 32 ámbitos (97 secciones) | 32 | 32 | 7 (6 `PARTIAL`, 1 `NONCOMPLIANT`) | [Cumplimiento](compliance-1-0-0.md) |
+| Obligaciones de la 1.0.0 | 32 ámbitos (97 secciones) | 32 | 32 | 7 (6 `PARTIAL`, 1 `NONCOMPLIANT`) | [Cumplimiento](../compliance-matrix.md) |
 | Documentos de la base cognitiva de Kaupamex | 224 | 14 (12 completos, 2 muestreados) | 224 clasificados por subdirectorio | 210 sin leer | [Análisis, §7](../../knowledge-base/research/kaupamex-analysis.md#7-referencia-y-cobertura-110) |
 | Fundamentos | 11 (FND_00 a FND_10) | 11 | 11 | 0 | Ídem, §10 |
 | Normas y estándares (`normativa/`) | 54 | 10 | 10 | 44 | Ídem, §7 y §8 |
