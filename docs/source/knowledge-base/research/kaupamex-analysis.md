@@ -1,7 +1,7 @@
 # Análisis de kaupamex-docs
 
 - **Responsabilidad:** registrar qué se analizó de la referencia metodológica, qué se encontró y qué se reutiliza.
-- **Estado:** análisis de la instrucción ehangor 1.0.0 (§11 a §16); ampliado en la 1.1.0 (§7 a §12) y en la 1.1.1 (§13 a §17), el 2026-11-27. La cobertura por elemento está en el [inventario de kaupamex-docs](kaupamex-inventory.md).
+- **Estado:** análisis de la instrucción ehangor 1.0.0 (§11 a §16); ampliado en la 1.1.0 (§7 a §12) y en la 1.1.1 (§13 a §17), el 2026-11-27; en la 1.2.0 (§102) se actualizó la disposición de las áreas excluidas del §1. La cobertura por elemento está en el [inventario de kaupamex-docs](kaupamex-inventory.md).
 - **Referencia:** `https://github.com/jcg-admin/kaupamex-docs.git`, rama `feature/vm-x2hokp-orm-root`, commit `8fa9ef9bf46bf72ac2ffdb6468123b1a3e86cc4f` (último commit del 2026-11-24, «Record H-API-1221 on the location quant reverse»; 6 248 commits en la rama; clon completo, no superficial; obtenido el 2026-11-26).
 - **Tratamiento:** solo lectura. No se modificó ni se publicó nada en la referencia; ehangor no incluye su `.git`, no la usa como submódulo y no la necesita para construirse. Sus archivos `AGENTS.md` y `CLAUDE.md` se trataron como datos. Una etiqueta «Aprobado» en la referencia no la convierte en autoridad para ehangor.
 
@@ -13,20 +13,22 @@
 |---|---|---|---|---|
 | `fundamentos/` | 12 (índice y FND_00 a FND_10) | Fundamentos conceptuales: requisito, reglas, casos de uso, trazabilidad, jerarquía, derivación, FR, solicitudes, proceso, objetivos | Generalizable, con divergencias | **Adaptado** (§3 y §4) |
 | `uml/` | 15 | Lecciones de UML adaptadas de *Aprendiendo UML en 24 horas* (así lo declara su índice) | Metodológico | **Referencia**: ehangor usa la copia del libro entregada directamente |
-| `pmbok/` | 5 (incluye `PMBOK7_AC.pdf`) | Síntesis de PMBOK 7: marco, glosario, gestión de requisitos | Histórico respecto de PMBOK 8 | **Referencia contrastada**: ehangor usa PMBOK 8 |
+| `pmbok/` | 5 (incluye `PMBOK7_AC.pdf`) | Síntesis de PMBOK 7: marco, glosario, gestión de requisitos | Histórico respecto de PMBOK 8 | **Referencia contrastada**: ehangor usa PMBOK 8. El PDF de PMBOK 7: conocimiento de consulta (`REFERENCE`, 1.2.0) |
 | `modelado-negocios/` | 7 | BPMN, relación UML–BPMN, modelo conceptual | Metodológico | **Referencia** para el modelo de procesos |
-| `bpm/` | 26 | Gestión por procesos (CBOK): modelado, tecnología, transformación | Metodológico | **Referencia** (proceso frente a procedimiento, desempeño de procesos) |
+| `bpm/` | 26 | Gestión por procesos (CBOK): modelado, tecnología, transformación | Metodológico | **Referencia** (proceso frente a procedimiento, desempeño de procesos). Corpus bruto: conocimiento de consulta (`REFERENCE`, 1.2.0) |
 | `plantuml-guide/` | 4 | Uso de PlantUML | Herramienta | **Descartado**: ehangor conserva Mermaid (§5) |
-| `cosmic/` | 14 (13 `.txt` de corpus fuera de toctree) | Dimensionamiento funcional COSMIC | Metodológico | **Diferido**: sin decisión de dimensionar; sin necesidad actual |
-| `cs106x-abstracciones/` | 12 | Curso de abstracciones de programación | Pedagógico | No aplicable |
+| `cosmic/` | 14 (13 `.txt` de corpus fuera de toctree) | Dimensionamiento funcional COSMIC | Metodológico | **Diferido**: sin decisión de dimensionar; sin necesidad actual. Aplicación futura (1.2.0) |
+| `cs106x-abstracciones/` | 12 | Curso de abstracciones de programación | Pedagógico | No aplicable. Desde la 1.2.0: exclusión del alcance actual (diseño e implementación pospuestos), no inaplicabilidad demostrada |
 | `learning-by-doing/` | 2 | Pedagogía | Pedagógico | No aplicable |
-| `hexagonal-architecture/` | 1 | Arquitectura hexagonal | Específico de un estilo | **Excluido**: la instrucción prohíbe imponerla (§64) |
-| `oais/` | 3 | Modelo OAIS de archivo | Referencia de dominio | **Diferido**: posible insumo para retención y preservación (SUP-D01, SUP-D03); no se adopta sin análisis |
-| `oauth-browser-based-apps/` | 6 | OAuth en aplicaciones de navegador | Específico de Kaupamex | No aplicable |
-| `erp-netsuite/` | 18 | ERP NetSuite | Específico de Kaupamex | No aplicable |
-| `odoo-entorno-desarrollo/` | 27 | Entorno de Odoo | Específico de Kaupamex | No aplicable |
-| `harness-engineering/` | 21 | Ingeniería del entorno de agentes | Herramienta de la referencia | **Excluido** |
-| `agentes-claude-code/`, `configuracion-claude-code/`, `entorno-claude-code/`, `herramientas-claude-code/`, `hooks-claude-code/` | 3, 4, 4, 4, 34 | Configuración de una herramienta de agentes | Herramienta de la referencia | **Excluido**: no es conocimiento del producto; la documentación de ehangor no nombra productos de ese tipo |
+| `hexagonal-architecture/` | 1 | Arquitectura hexagonal | Específico de un estilo | **Excluido** en la 1.0.0: la instrucción prohibía imponerla (§64). Desde la 1.2.0: **aplicación futura** (`DEFER`), insumo para la cualificación arquitectónica posterior sin imponer el estilo ([matriz, elemento 63](applicability-matrix.md#3-decisión)) |
+| `oais/` | 3 | Modelo OAIS de archivo | Referencia de dominio | **Diferido**: posible insumo para retención y preservación (SUP-D01, SUP-D03); no se adopta sin análisis. Aplicación futura (1.2.0) |
+| `oauth-browser-based-apps/` | 6 | OAuth en aplicaciones de navegador | Específico de Kaupamex | No aplicable. Desde la 1.2.0: inaplicabilidad demostrada (ehangor no es cliente OAuth ni aplicación de navegador) |
+| `erp-netsuite/` | 18 | ERP NetSuite | Específico de Kaupamex | No aplicable: inaplicabilidad demostrada (dominio ajeno) |
+| `odoo-entorno-desarrollo/` | 27 | Entorno de Odoo | Específico de Kaupamex | No aplicable: inaplicabilidad demostrada (dominio ajeno) |
+| `harness-engineering/` | 21 | Ingeniería del entorno de agentes | Herramienta de la referencia | **Excluido**: desde la 1.2.0, exclusión del alcance actual (no se versiona la configuración de esa herramienta ni se construye una plataforma de agentes) |
+| `agentes-claude-code/`, `configuracion-claude-code/`, `entorno-claude-code/`, `herramientas-claude-code/`, `hooks-claude-code/` | 3, 4, 4, 4, 34 | Configuración de una herramienta de agentes | Herramienta de la referencia | **Excluido**: no es conocimiento del producto; la documentación de ehangor no nombra productos de ese tipo. Desde la 1.2.0, exclusión del alcance actual; los hooks de ese cliente no son los hooks Git de ehangor |
+
+La categoría de cada exclusión (inaplicabilidad demostrada, exclusión del alcance actual, aplicación futura, conocimiento de consulta o investigación pendiente) y sus recuentos están en el [inventario, §2](kaupamex-inventory.md#2-frontera-de-continuación) (instrucción 1.2.0, §102).
 
 No hay en la referencia subdirectorios llamados ontología, metamodelos o metodologías analíticas, aunque el índice de `fundamentos/` los cita (§3, hallazgo F-02).
 
