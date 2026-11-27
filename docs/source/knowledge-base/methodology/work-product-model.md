@@ -1,7 +1,7 @@
 # Modelo de productos de trabajo
 
 - **Responsabilidad:** decir qué productos de trabajo necesita ehangor, cuál es la responsabilidad de cada uno, dónde está su autoridad y cómo se relacionan.
-- **Estado:** establecido en la instrucción ehangor 1.1.0 (§37 a §39) el 2026-11-27, reconciliando la población de la instrucción con los artefactos que ya existen. Completa también la distinción de productos metodológicos que pedía la instrucción 1.0.0, §20, y que no se había hecho (hallazgo H-18).
+- **Estado:** establecido en la instrucción ehangor 1.1.0 (§37 a §39) el 2026-11-27, reconciliando la población de la instrucción con los artefactos que ya existen. Completa también la distinción de productos metodológicos que pedía la instrucción 1.0.0, §20, y que no se había hecho (hallazgo H-18). Ampliado en la 1.1.1 (§64 a §66) en los §6 a §8, sobre el mismo modelo: no hay otro.
 - **Regla:** un producto de trabajo no es un archivo. Puede estar representado por un catálogo, una sección, una tabla generada, una prueba o un mecanismo. Ninguna fila de este modelo crea un documento; donde un producto no existe, se dice y se explica por qué no se crea.
 
 ## 1. Productos metodológicos
@@ -108,3 +108,66 @@ Las relaciones entre productos están en [relaciones semánticas](../traceabilit
 - Los contratos del §3 describen el estado actual; las relaciones obligatorias nuevas requieren un verificador con pruebas antes de declararse.
 - El producto «Requisito de stakeholder» no existe y no se crea en esta instrucción.
 - Los criterios de calidad de BR, BReq y SUP no tienen todavía un verificador semántico: se revisan al cambiar el artefacto.
+
+## 6. Contraste con las fuentes investigadas (1.1.1, §64)
+
+| Fuente | Lo que confirma del modelo | Lo que cambia o añade | Lo que no se adopta |
+|---|---|---|---|
+| Kaupamex ([análisis](../research/kaupamex-analysis.md)) | Jerarquía principio → estándar → procedimiento; cadena fundamento → … → evidencia; plantillas separadas de productos | El discriminador «¿sobrevive a la ejecución que lo produjo?» para separar canónicos de registros ([gestión de configuración, §5](../../engineering/configuration-management.md#5-registros-históricos-55-y-56)) | La «versión nueva al lado», que contradice la identidad persistente; el vocabulario de estados sin control |
+| BABOK v3 ([§12](framework-integration.md#12-babok-v3-ciclo-de-vida-de-los-requisitos-111-26)) | Requisitos con atributos, trazabilidad con tipos de relación limitados | Mantenimiento, evaluación de cambios con impacto y aprobación registrada como condiciones de cambio y retirada (§7) | — |
+| PMBOK 8 ([§13](framework-integration.md#13-pmbok-8-configuración-cambios-conocimiento-y-cierre-111-27)) | Producto de trabajo y entregable como conceptos distintos | Línea base = versión **aprobada**; elemento de configuración | Reglas de nombres: PMBOK no las da |
+| GRAPPLE y UML ([§14](framework-integration.md#14-uml-en-24-horas-parte-ii-y-grapple-111-28)) | Cada acción produce un producto de trabajo con un responsable | Multiplicidades en el modelo de dominio donde el dominio las fija | Mezclar dispositivo y pasos en los casos de uso (contraejemplo del libro) |
+| RUP | Caso de desarrollo e iteraciones (conocimiento documentado) | — | Nada nuevo: fuente no disponible |
+| Thyrox ([análisis, §9](../research/thyrox-analysis.md#9-mecanismos-priorizados-111-33)) | La evidencia citada debe existir y estar versionada | «Candidato, no veredicto» para estados declarados que pueden haber caducado | Sus mecanismos como dependencia (decisión pendiente) |
+| Sphinx ([análisis](../research/sphinx-analysis.md)) | Autoridad única incluida, no copiada (`CHANGES.rst`, `AUTHORS.rst`) | Registro vivo sin versión frente a registros cerrados con versión | Su tema y su lista de excepciones |
+
+## 7. Campos del contrato semántico (1.1.1, §65)
+
+El §3 ya fija definición, propósito, nivel, entradas y salidas, estados, relaciones, criterios y evidencia. La 1.1.1 exige además identidad, autoridad, criterios de aceptación separados de los de calidad, condiciones de cambio y de retirada. Dónde está cada campo:
+
+| Campo | Dónde se fija | Regla común |
+|---|---|---|
+| Definición, propósito, responsabilidad | §3, primera columna | Un producto, una responsabilidad |
+| Nivel de abstracción | §3 | Nivel de abstracción, no de descomposición (§8) |
+| Entradas y salidas | §3 | — |
+| Relaciones | §3 y [relaciones, §5](../traceability/semantic-relations.md#5-cualificación-de-las-relaciones-111) | Solo las obligatorias en negrita se verifican |
+| Identidad | §2, columna «Identidad» | Identificador asignado y no reutilizado; la posición no forma parte de la identidad ([FR, §6](../../requirements/functional-requirements.md#6-identidad-de-los-requisitos-111)) |
+| Estados | §3 | Vocabulario fijo de su catálogo |
+| Autoridad | §2, «Representación» | Una por producto; las vistas se generan |
+| Criterios de calidad | §3 | Propiedades del artefacto (atómico, medible) |
+| Criterios de aceptación | §3 | Condición para aprobarlo: **la decisión del Responsable** sobre un artefacto que cumple sus criterios de calidad |
+| Evidencia mínima | §3 | — |
+| Condiciones de cambio | Común: solicitud `S-n` con impacto para un artefacto aprobado (BABOK 5.4) | Ver [gestión de configuración, §6](../../engineering/configuration-management.md#6-criterios-de-gestión-de-configuración-57) |
+| Condiciones de retirada | Común (§3): el identificador se conserva con estado retirado o sustituido y su motivo | — |
+
+Un producto **no** se considera cualificado por tener una plantilla, ni por pasar un verificador estructural: lo está cuando cada campo de esta tabla tiene valor y su autoridad lo aprobó.
+
+## 8. Diferenciación de conceptos (1.1.1, §66)
+
+| Concepto | Qué es en ehangor | Qué no es | Categoría o nivel |
+|---|---|---|---|
+| Business Objective | Apuesta medible del negocio (`OBJ-NN`) | Un requisito: puede fallar sin que el producto incumpla nada | Fuera de la jerarquía |
+| Stakeholder Need | Necesidad de un interesado, en la visión | Un artefacto con identificador: no existe catálogo | Problema |
+| Business Requirement | Lo que el negocio necesita del producto (`BReq-NN`) | Una regla de negocio | Categoría y nivel 2 |
+| Business Rule | Directiva del negocio, independiente del sistema (`BR-NN`) | Un requisito del sistema: existe sin él | **Categoría**; nivel 1 solo en el eje de abstracción |
+| Stakeholder Requirement | **No existe** | Las necesidades de la visión | — |
+| Use Case | Objetivo de un actor con su interacción (`UC-NN`) | Un requisito funcional: es un modelo que contiene obligaciones | Modelo, nivel 3 |
+| Functional Requirement | Obligación funcional del sistema | Un paso copiado (hoy lo es: [FR, §5.1](../../requirements/functional-requirements.md#51-qué-hace-hoy-el-generador-y-qué-no-68)) | **Categoría**; derivado de UC |
+| Non-functional Requirement | Atributo de calidad | Un catálogo propio: es una clasificación de SUP | Categoría |
+| Supplementary Requirement | Requisito transversal (`SUP-…`): RNF, restricciones, funciones transversales | Un sinónimo de RNF | Contenedor de varias categorías |
+| Constraint | Limita alternativas (`SUP-C`, BR de restricción, ADR) | Una obligación funcional | Categoría, en tres catálogos |
+| Capability | Aptitud del producto (`C01` a `C18`) | Un componente | Análisis |
+| Acceptance Criterion | Condición verificable de satisfacción de un UC | El criterio de aceptación de un **producto de trabajo** (§7) | Dentro del UC |
+| Realization | Correspondencia del requisito con la solución | Evidencia de que funciona | Diseño |
+| Verification | Comprobación de que se cumple | Evidencia en una fecha y un entorno | Verificación |
+| Evidence | Resultado fechado y reproducible | Una prueba que protege el comportamiento | Verificación |
+
+**Contradicciones encontradas en las definiciones existentes:**
+
+| Contradicción | Dónde | Resolución propuesta |
+|---|---|---|
+| C1. La tabla de «Niveles» de la [jerarquía](../foundations/requirements-hierarchy.md#2-niveles) numera BR, BReq, UC y FR del 1 al 4, y el §3 de este modelo los llama «Requisito, nivel 1…4». BR y FR son **categorías**; UC es un modelo; solo el eje de abstracción les da un número. La propia jerarquía (§3) dice que nada se ubica por su nivel numérico | Jerarquía, §2; modelo, §3 | Leer «nivel» como nivel de abstracción y no como nivel de descomposición; la descomposición la expresan las relaciones (`DERIVES_FROM`, `refines`). Se corrige al migrar el documento |
+| C2. `DERIVES_FROM` figuraba como N : 1 | Relaciones, §1 | Corregida a N : N ([relaciones, §5](../traceability/semantic-relations.md#5-cualificación-de-las-relaciones-111)) |
+| C3. El §3 de FR se llama «Catálogo» y es una vista generada | FR, §3 | Registrada en [FR, §7](../../requirements/functional-requirements.md#7-autoridad-del-catálogo-111) |
+| C4. El identificador de FR y el de criterio de aceptación («`UC-NN` + número») dependen de la posición | §2 | [FR, §6](../../requirements/functional-requirements.md#6-identidad-de-los-requisitos-111) |
+| C5. «Criterio de aceptación» nombra dos cosas: el de un UC (condición del comportamiento) y el de un producto de trabajo (condición para aprobarlo) | §3 y §7 | Distinguidos en el §7 y en la tabla anterior |

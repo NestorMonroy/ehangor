@@ -1,7 +1,7 @@
 # Relaciones semánticas
 
 - **Responsabilidad:** definir las relaciones entre artefactos, su dirección, su cardinalidad y cómo se declaran y verifican en ehangor.
-- **Estado:** vigente desde la instrucción ehangor 1.0.0 (§54); reconciliado con las relaciones de la instrucción 1.1.0 (§40) en el §4.
+- **Estado:** vigente desde la instrucción ehangor 1.0.0 (§54); reconciliado con las relaciones de la instrucción 1.1.0 (§40) en el §4; cualificado relación por relación en la 1.1.1 (§67) en el §5, con su correspondencia con BABOK v3.
 - **Procedencia:** FND_04 de `kaupamex-docs` (enlaces *influye*, *genera*, *deriva*, *implementa*, *verifica*, *satisface*), ampliado con las relaciones de la instrucción.
 
 ## 1. Catálogo
@@ -12,7 +12,7 @@
 | `CONSTRAINS` | BR, SUP, ADR → UC, flujo, FR | La regla o la restricción limita un comportamiento | N : N | Especificación de cada UC, §«Reglas, requisitos y restricciones asociados»; columna «Usada en» del catálogo de BR |
 | `JUSTIFIES` | Objetivo → BReq; BReq → UC | El artefacto superior explica por qué existe el inferior | N : N | [Requisitos de negocio](../../requirements/business-requirements.md) |
 | `GENERATES` | BReq → UC; BR (desencadenador) → UC o flujo | El artefacto origina un comportamiento completo | 1 : N | [Clasificación de requisitos](../../requirements/requirements-classification.md) (BR desencadenadoras) y requisitos de negocio |
-| `DERIVES_FROM` | FR → paso de UC; FR → BR (cálculo) | El FR explicita una capacidad contenida en su origen | N : 1 | [Requisitos funcionales](../../requirements/functional-requirements.md), generado |
+| `DERIVES_FROM` | FR → paso de UC; FR → BR (cálculo) | El FR explicita una capacidad contenida en su origen | N : N (corregido en la 1.1.1, §5) | [Requisitos funcionales](../../requirements/functional-requirements.md), generado |
 | `SATISFIES` | UC → BReq; capacidad → objetivo | El comportamiento contribuye a cumplir el requisito superior | N : N | [Requisitos de negocio](../../requirements/business-requirements.md); [modelo de capacidades](../../analysis/capabilities.md) |
 | `REALIZES` | Componente, contrato, código → UC, FR | El diseño o el código hace posible el comportamiento | N : N | [Diseño, Parte 3, §12](../../architecture/03-target-architecture-and-evolution.md#12-realización-de-los-26-casos-de-uso) (tabla `uc-realization`); estado `[estado: …]` de cada flujo |
 | `VERIFIES` | Prueba → FR, flujo, criterio | La prueba comprueba el comportamiento | N : N | §«Escenarios de prueba» de cada UC; nombres de las pruebas |
@@ -64,3 +64,26 @@ La instrucción 1.1.0 (§40) enumera doce relaciones. Se reconcilian con el cat�
 1. Derivación, transformación, influencia y realización no se confunden: solo `DERIVES_FROM` hace explícito lo implícito de su origen; `INFLUENCES` condiciona sin originar; `REALIZES` va del diseño o el código al requisito.
 2. Ninguna relación es exclusivamente 1 : 1 salvo `SUPERSEDES`. Una obligación puede tener varios orígenes y un origen puede no producir ninguno.
 3. Una referencia textual («ver UC-03») no es una relación verificada: lo es cuando aparece en el lugar de declaración del §1 y el verificador la comprueba.
+
+## 5. Cualificación de las relaciones (1.1.1)
+
+Instrucción ehangor 1.1.1, §67. Cada una de las doce relaciones de la instrucción, con su equivalente del §1. Los ejemplos son relaciones reales del repositorio; los contraejemplos, usos que la relación **no** cubre. «Evidencia» dice cómo se comprueba hoy. Ninguna relación se fuerza a 1 : 1 y no se crean relaciones para completar una cobertura.
+
+**Correspondencia con BABOK v3, 5.1** ([integración de marcos, §12](../methodology/framework-integration.md#12-babok-v3-ciclo-de-vida-de-los-requisitos-111-26)): *Derive* → `DERIVES_FROM`; *Depends* (*Necessity* y *Effort*) → `DEPENDS_ON`; *Satisfy* (elemento de implementación → requisito) → `REALIZES`; *Validate* (requisito → caso de prueba) → `VERIFIES`, en sentido inverso. BABOK no tiene equivalente de `INFLUENCES`, `CONSTRAINS`, `JUSTIFIES`, `GENERATES`, `EVIDENCES` ni `SUPERSEDES`: son de FND_04 de la referencia o propias.
+
+| Relación (§67) | En ehangor | Origen permitido | Destino permitido | Significado y dirección | Cardinalidad | Condiciones | Ejemplo real | Contraejemplo | Evidencia |
+|---|---|---|---|---|---|---|---|---|---|
+| `influences` | `INFLUENCES` | BR | BReq, objetivo | La regla condiciona lo que el negocio puede pretender; de la regla al requisito | N : N | La BR existe sin el sistema | BR-04, BR-09, BR-19, BR-23 y BR-41 → BReq-01 (columna «Influido por») | BR-13 → UC-03 A1: ahí la regla **restringe** un comportamiento (`CONSTRAINS`) | Existencia de los extremos (verificador) |
+| `justifies` | `JUSTIFIES` | Objetivo, BReq | BReq, UC | El superior explica por qué existe el inferior | N : N | El origen está aprobado o es candidato declarado | OBJ-01 → BReq-01 y BReq-02 | Un ADR que «justifica» un FR: una decisión restringe o realiza, no justifica la necesidad | Matriz descendente (verificador) |
+| `constrains` | `CONSTRAINS` | BR, SUP, ADR | UC, flujo, FR | Limita un comportamiento sin originarlo | N : N | La restricción no se copia en el texto del destino | BR-13 → UC-03 A1; SUP-F01 → toda salida | SUP-F01 repetido como texto en FR-01.9 ([FR, §5.4, caso 3](../../requirements/functional-requirements.md#54-casos-de-cualificación-71)) | Columna «Usada en» y especificaciones; sin comprobación semántica |
+| `triggers` | `GENERATES` (BR desencadenadora) | BR desencadenadora, BReq | UC, flujo | La fuente origina un comportamiento completo | 1 : N | Solo BR de tipo desencadenador | BR-24 → UC-03 E1 (transmisión programada) | Un evento del dominio dentro de un flujo («el job falla»): se describe en el flujo, no es relación | Clasificación de BR; sin verificador |
+| `derives_from` | `DERIVES_FROM` | FR | Paso o flujo de UC, BR de cálculo | El FR explicita una obligación contenida en su fuente | N : N cuando haya atomización; hoy 1 : 1 por construcción del generador | La fuente contiene la obligación; no se transforma | FR-01.8 → UC-01 paso 8 | FR-01.6 contiene la ruta de diseño de ADR-0006: eso no se deriva del paso, se **realiza** | Catálogo generado (verificador) |
+| `refines` | **Sin uso** | Requisito | Requisito del mismo tipo y nivel | Detalla sin cambiar de tipo | 1 : N | Se habilita con la atomización | — (ningún caso) | FR → UC: cambia de nivel, es `DERIVES_FROM` | — |
+| `realizes` | `REALIZES` | Componente, contrato, código | UC, FR | El diseño hace posible el requisito; de la solución al requisito | N : N | El componente existe o está declarado como faltante | `RunQueue`, `WorkerPool`… → UC-03 (tabla `uc-realization`) | Una prueba que pasa: eso es `VERIFIES` | Tabla generada (verificador) |
+| `verifies` | `VERIFIES` | Prueba | FR, flujo, criterio | La prueba comprueba el comportamiento | N : N | La prueba falla sin el comportamiento | Escenarios de prueba de UC-05 → transiciones de A1, A3 y A7 | El experimento T33 sobre Windows: aporta evidencia, no protege el comportamiento (`EVIDENCES`) | **No se comprueba** (H-07) |
+| `supports` | `SATISFIES` y `EVIDENCES` | UC, capacidad; experimento, campaña | BReq, objetivo; decisión, flujo, riesgo | Contribuir a un requisito superior, o aportar evidencia | N : N | Separar los dos sentidos | UC-06 → BReq-01 (`SATISFIES`); T33 → ADR-0029 (`EVIDENCES`) | Usar una sola relación para los dos | Matriz descendente; enlaces |
+| `supersedes` | `SUPERSEDES` | ADR, BR, flujo, decisión | Su versión anterior | Sustituye a otro, que conserva su identificador | 1 : 1 | El sustituido declara su sucesor | ADR-0038 → ADR-0005; ADR-0037 → ADR-0015 | UC-17 frente a UC-13: el modelo de UC dice que UC-17 es una responsabilidad nueva, no la reactivación de UC-13 | Estados de ADR y reglas retiradas; sin verificador |
+| `depends_on` | `DEPENDS_ON` | UC, unidad, decisión | UC, unidad, decisión | Uno no se completa sin el otro | N : N | Sin ciclos entre unidades | UC-07 → UC-06 (reanudación); dependencias entre unidades de E3 | UC-07 «se ejecuta como en UC-03»: reutilizar un comportamiento no es depender de que el otro esté completo | Grafo de E3 sin ciclos (verificador) |
+| `conflicts_with` | **Hallazgo, no relación** | — | — | Contradicción que se resuelve y desaparece | — | Se registra como `H-n` | BR-13 frente a D-16 (identidad del duplicado), registrada como divergencia en UC-03 A1 | Guardarla como relación estable | Registro de hallazgos |
+
+**Hallazgo de esta cualificación:** `DERIVES_FROM` es hoy 1 : 1 solo porque el generador copia un paso por FR; la semántica es N : N ([FR, §5.3](../../requirements/functional-requirements.md#53-procedimiento-70)). La cardinalidad del §1 («N : 1») describe el generador, no la relación, y se corrige aquí: **N : N**.
