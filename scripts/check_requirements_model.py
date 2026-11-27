@@ -83,7 +83,11 @@ Uso, desde la raíz del repositorio:
     uv run python scripts/check_requirements_model.py --write    # regenerar la matriz
     uv run python scripts/check_requirements_model.py --root RUTA
 
-Termina con 0 si todo es coherente y con 1 si no.
+Termina con 0 si todo es coherente y con 1 si no. Rehúsa con 2, sin emitir
+veredicto, si no puede medir: falta una entrada canónica (README.md,
+docs/source/, el directorio de especificaciones o el modelo de casos de uso) o
+no hay ninguna especificación de caso de uso. Una población vacía no es un
+modelo coherente, y un fallo del instrumento no es un defecto del modelo.
 """
 
 import argparse
@@ -1019,8 +1023,28 @@ def decision_problems(root: Path) -> list[str]:
     ]
 
 
+REFUSED = 2
+REQUIRED_INPUTS = (Path("README.md"), DOCUMENTATION, USE_CASE_DIRECTORY, USE_CASE_MODEL)
+
+
+def refusal_reasons(root: Path) -> list[str]:
+    """Motivos por los que no se puede emitir un veredicto sobre `root`."""
+    reasons = [
+        f"{relative.as_posix()}: canonical input missing"
+        for relative in REQUIRED_INPUTS
+        if not (root / relative).exists()
+    ]
+    use_cases = root / USE_CASE_DIRECTORY
+    if use_cases.is_dir() and not any(use_cases.glob("uc-*.md")):
+        reasons.append(
+            f"{USE_CASE_DIRECTORY.as_posix()}: no use case specification "
+            "(empty population)"
+        )
+    return reasons
+
+
 def main() -> int:
-    """Ejecuta las verificaciones y devuelve 0 si el modelo es coherente."""
+    """Ejecuta las verificaciones: 0 coherente, 1 incoherente, 2 sin veredicto."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument(
@@ -1028,6 +1052,12 @@ def main() -> int:
     )
     arguments = parser.parse_args()
     root = arguments.root.resolve()
+    reasons = refusal_reasons(root)
+    if reasons:
+        for reason in reasons:
+            print(reason)
+        print("requirements model: REFUSED (no verdict emitted)")
+        return REFUSED
     own_links, third_party_links = link_problems(root)
     problems = [
         *(problem for row in use_case_rows(root) for problem in row.problems),

@@ -661,6 +661,50 @@ def test_a_missing_decision_register_fails(repository: Path) -> None:
     assert "governance.md: missing" in check(repository).stdout
 
 
+def test_an_empty_root_is_refused_without_a_verdict(tmp_path: Path) -> None:
+    result = check(tmp_path)
+
+    assert result.returncode == 2, result.stdout
+    assert "README.md: canonical input missing" in result.stdout
+    assert result.stdout.strip().endswith(
+        "requirements model: REFUSED (no verdict emitted)"
+    )
+    assert "Traceback" not in result.stderr
+
+
+def test_an_empty_use_case_population_is_refused(repository: Path) -> None:
+    for specification in (repository / "docs/source/requirements/use-cases").glob(
+        "uc-*.md"
+    ):
+        specification.unlink()
+
+    result = check(repository)
+
+    assert result.returncode == 2, result.stdout
+    assert "no use case specification (empty population)" in result.stdout
+
+
+def test_a_missing_use_case_model_is_refused(repository: Path) -> None:
+    (repository / "docs/source/requirements/use-case-model.md").unlink()
+
+    result = check(repository)
+
+    assert result.returncode == 2, result.stdout
+    assert "use-case-model.md: canonical input missing" in result.stdout
+
+
+def test_the_refusal_disappears_when_the_population_exists(repository: Path) -> None:
+    # Control de anulación: la misma raíz con su especificación vuelve a medir.
+    specifications = repository / "docs/source/requirements/use-cases"
+    text = (specifications / "uc-01-enqueue.md").read_text("utf-8")
+    (specifications / "uc-01-enqueue.md").unlink()
+    assert check(repository).returncode == 2
+
+    write(specifications / "uc-01-enqueue.md", text)
+
+    assert check(repository).returncode == 0
+
+
 def test_fr_are_derived_only_from_steps_of_the_system(repository: Path) -> None:
     catalog = (repository / FUNCTIONAL_PATH).read_text("utf-8")
 

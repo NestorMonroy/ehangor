@@ -130,7 +130,7 @@ No se usan: modelo de negocio, caso de negocio, modelo de análisis separado del
 uv run python scripts/run_checks.py
 ```
 
-Ejecuta, en orden, `ruff format --check .`, `ruff check .`, `mypy`, `lint-imports`, `scripts/check_requirements_model.py` (enlaces, identificadores, matriz de completitud y tablas de realización y aplicabilidad por plataforma) y `pytest`, conserva la salida y el código de salida de cada uno y se detiene en el primero que falla (stop-on-error), con su código. No se usan tuberías ni truncados que oculten el código de salida real. Si alguna falla, no se hace commit, merge ni publicación.
+Ejecuta, en orden, `ruff format --check .`, `ruff check .`, `mypy`, `lint-imports`, `scripts/check_requirements_model.py` (enlaces, identificadores, matriz de completitud y tablas de realización y aplicabilidad por plataforma), `sphinx-build -E -W --keep-going` (documentación) y `pytest`, conserva la salida y el código de salida de cada uno y se detiene en el primero que falla (stop-on-error), con su código. No se usan tuberías ni truncados que oculten el código de salida real. Si alguna falla, no se hace commit, merge ni publicación.
 
 ### Cierre de cada iteración (evaluación)
 
@@ -148,13 +148,16 @@ Todos funcionan desde un clon del repositorio, sin herramientas externas al proy
 | Script | Responsabilidad | Alcance |
 |---|---|---|
 | `scripts/run_checks.py` | Las siete comprobaciones (formato, lint, tipos, arquitectura, requisitos, documentación y pruebas) con stop-on-error y el código de salida real de cada una | Reutilizable, cualquier sistema |
-| `scripts/check_requirements_model.py` | Enlaces, identificadores y matriz de completitud del modelo de requisitos; cobertura y estados de la realización de los casos de uso y de su aplicabilidad por plataforma (Parte 3 del diseño); cobertura del plan de E3: cada flujo pendiente con una sola unidad, grafo de unidades sin ciclos, reglas y suplementarios pendientes con estrategia (consistencia documental, no evidencia de implementación); `--write` regenera la matriz | Reutilizable, cualquier sistema |
+| `scripts/check_requirements_model.py` | Enlaces, identificadores y matriz de completitud del modelo de requisitos; cobertura y estados de la realización de los casos de uso y de su aplicabilidad por plataforma (Parte 3 del diseño); cobertura del plan de E3: cada flujo pendiente con una sola unidad, grafo de unidades sin ciclos, reglas y suplementarios pendientes con estrategia (consistencia documental, no evidencia de implementación); `--write` regenera la matriz. Termina con 0 (coherente), 1 (incoherente) o 2 (rehúsa: falta una entrada canónica o no hay casos de uso) | Reutilizable, cualquier sistema |
 | `scripts/check_commit_message.py` | Convenciones de los mensajes de commit | Reutilizable, cualquier sistema |
+| `scripts/acquire_ffmpeg.py` | Obtiene la build gestionada de ffmpeg desde su URL fechada y verifica los hashes del manifiesto (ADR-0038) | Reutilizable, cualquier sistema; la build que obtiene es la de Windows |
 | `scripts/git_hooks.py` y `scripts/hooks/` | Hooks `commit-msg` (el validador decide si Git crea el commit) y `pre-push` (mensajes de los commits nuevos, HEAD publicado, árbol limpio y las comprobaciones de `run_checks.py`; sin Git LFS desde ADR-0038); `install` y `check` | Reutilizable, cualquier sistema con `sh` (Git for Windows lo incluye) |
 | `scripts/windows/validation_campaign.ps1` | Ejecuciones de la validación en Windows identificadas por commit, colas aisladas y evidencia | Reutilizable, Windows |
 | `scripts/experiments/process_tree_termination.py` | Experimento de terminación de árboles de procesos (T33, ADR-0029), que la validación repite en Windows | Experimento; sus resultados históricos están en `docs/source/quality/experiments/` |
 | `scripts/experiments/requirements_qualification.py` | Experimentos de cualificación de decisiones de requisitos (reintentos de yt-dlp, copia de SQLite, cadena de causas) | Experimento; resultados en `docs/source/quality/experiments/requirements-qualification.md` |
 | `scripts/experiments/architecture_inventory.py` | Inventario estructural (módulos, clases por tipo, API pública, mecanismos variables, pruebas) y grafo de componentes con grimp | Experimento; resultados en `docs/source/quality/experiments/architecture-inventory-linux.json` |
+| `scripts/experiments/predecessor_disposition.py` | Matriz de disposición de los archivos del predecesor (instrucción 1.0.0) | Experimento; resultados en `docs/source/project-management/succession/predecessor-inventory.md` |
+| `scripts/experiments/android_17_absence_searches.sh` | Búsquedas de ausencia reproducibles de las investigaciones sobre Android 17 | Experimento; resultados en `docs/source/quality/experiments/android-17-absence-searches.md` |
 | `scripts/experiments/execution_alternatives.py` | Comparación de alternativas de ejecución: arranque, concurrencia, cancelación bloqueada, descendientes, aislamiento ante fallos, event loop, coste de eventos, memoria, programa cliente | Experimento; resultados en `docs/source/quality/experiments/execution-alternatives.md` |
 
 ### Mensajes de commit
