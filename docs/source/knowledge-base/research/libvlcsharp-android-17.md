@@ -1,8 +1,9 @@
 # LibVLCSharp en Android y Android 17
 
-- **Responsabilidad:** identificar los casos de uso y flujos de LibVLCSharp en Android y contrastarlos con Android 17, con la evidencia de cada afirmación.
-- **Estado:** análisis estático del 2026-11-26. No se compiló ni se ejecutó LibVLCSharp, y no se probó en ningún dispositivo.
-- **Referencia:** `https://github.com/videolan/libvlcsharp`, clon completo (no superficial). Rama por defecto `3.x` en `dca4f533f705cc6de60874f3976b6a7939ac8d55` (2026-11-03, 1 299 commits); rama `master` en `52cb7c5b871752c6beeb3f32984a294a72cc52c8` (2026-11-03, 1 410 commits). Licencia LGPL 2.1 (archivo `LICENSE`). Solo se citan rutas y commits; no se copia código.
+- **Responsabilidad:** identificar los flujos de LibVLCSharp en Android y contrastarlos con Android 17, con la evidencia de cada afirmación.
+- **Estado:** análisis estático del 2026-11-26, cualificado el 2026-11-27 (instrucción ehangor 1.1.0, §8). No se compiló ni se ejecutó LibVLCSharp, y no se probó en ningún dispositivo: ninguna afirmación de este documento es un resultado de ejecución.
+- **Referencia:** `https://github.com/videolan/libvlcsharp`. Rama por defecto `3.x` en `dca4f533f705cc6de60874f3976b6a7939ac8d55` (2026-11-03) y rama `master` en `52cb7c5b871752c6beeb3f32984a294a72cc52c8` (2026-11-03). Licencia LGPL 2.1 (archivo `LICENSE`). Solo se citan rutas y commits; no se copia código.
+- **Alcance de la inspección:** el clon es completo (no superficial), pero eso no significa que se leyera entero. Los árboles tienen 698 (`3.x`) y 729 (`master`) archivos versionados, y las ramas, 1 299 y 1 410 commits alcanzables. Se leyeron solo los archivos y los commits que se citan; en el resto solo se buscaron patrones, con los resultados de las [búsquedas de ausencia](../../quality/experiments/android-17-absence-searches.md).
 - **Relación con ehangor:** posible insumo para el horizonte H8 (reproducción integrada, objetivo por cualificar) y para H3 (Android) de la [hoja de ruta](../../product/product-roadmap.md). No es una decisión ni una selección de tecnología.
 
 ## 1. «Android 17» frente a «API 17»
@@ -11,7 +12,7 @@ El término es ambiguo y el repositorio solo contiene uno de los dos sentidos:
 
 | Sentido | Qué es | Presencia en el repositorio |
 |---|---|---|
-| **Android 17** | Versión del sistema operativo, nivel de API 37 (documentación oficial de Android) | **Ninguna.** Ni en `3.x` ni en `master` aparecen «Android 17», «API 37», `android37` ni un `targetSdkVersion` 37, y ningún commit los menciona |
+| **Android 17** | Versión del sistema operativo, nivel de API 37 (documentación oficial de Android) | **Ninguna coincidencia.** En ninguno de los dos árboles aparecen «Android 17», «API 37», `android37` ni un `targetSdkVersion` 37, y ningún mensaje de commit los menciona ([búsquedas](../../quality/experiments/android-17-absence-searches.md#2-afirmaciones-y-resultados)) |
 | **API 17** | Android 4.2 (Jelly Bean MR1) | Sí: commits de 2019 y 2020 sobre la carga de libvlc en API 17 y anteriores; `minSdkVersion="17"` en `samples/LibVLCSharp.Android.Sample/Properties/AndroidManifest.xml` y en el AAR `org.videolan.libvlc.aar` incluido |
 
 Este documento cubre los dos. Lo que se dice sobre Android 17 contrasta el código con la documentación oficial de Android; no es algo que el repositorio declare.
@@ -27,7 +28,7 @@ Este documento cubre los dos. Lo que se dice sobre Android 17 contrasta el códi
 | Muestras MAUI y Uno | `net9.0-android`; `SupportedOSPlatformVersion` 21 en MAUI | Igual | `samples/…/*.csproj` |
 | Binarios nativos de libvlc | No están en el repositorio: vienen del paquete NuGet `VideoLAN.LibVLC.Android` (mensaje de error de `Core.Android.cs`) | Igual | — |
 
-**Nivel de API objetivo.** Ningún proyecto de `src/` fija `targetSdkVersion`. Según Microsoft, en .NET 9 `net9.0-android` apunta por defecto a API 35. Una fuente no oficial indica que `net10.0-android` llega a API 36. Ningún framework del repositorio corresponde a API 37, así que el nivel objetivo lo decide la aplicación que use la librería.
+**Nivel de API objetivo.** Ningún proyecto de `src/` fija `targetSdkVersion`, así que el nivel objetivo lo decide la aplicación que use la librería. Los valores por defecto de los frameworks (API 35 para `net9.0-android` según la documentación de Microsoft y API 36 para `net10.0-android` según una fuente no oficial) se consultaron en la web el 2026-11-26 y sus direcciones no se conservaron. Se tratan como declaraciones externas no verificadas.
 
 **Diferencias entre ramas.** El código Android es funcionalmente igual: `master` cambia el espacio de nombres (`LibVLCSharp` en lugar de `LibVLCSharp.Platforms.Android`) y el formato, y mueve `Core.Android.cs` de `Shared/Core/` a `Core/`.
 
@@ -65,7 +66,7 @@ Según la instrucción ehangor 1.0.0, §30, la investigación de aplicaciones ex
 **Historia relacionada con API 17**
 - `e7ab9ba` (2019-12-31), «Fix LibVLC loading on Android API 17 and older»: cargaba `libc++_shared` solo si `SdkInt <= JellyBeanMr1` (API 17).
 - `be285a5` (2020-01-27): la carga pasa a ser siempre, sin depender de la versión de Android.
-- Desde entonces no hay ninguna comprobación de la versión de Android en `src/` (búsqueda de `SdkInt`, `BuildVersionCodes` y `Build.VERSION` en las dos ramas).
+- Desde entonces no hay ninguna comprobación de la versión de Android en `src/`: 0 coincidencias de `SdkInt`, `BuildVersionCodes` y `Build.VERSION` en los 262 y 281 archivos de `src/` de las dos ramas ([búsquedas](../../quality/experiments/android-17-absence-searches.md#2-afirmaciones-y-resultados)).
 
 ### Crear la instancia de LibVLC
 
@@ -130,7 +131,7 @@ Según la instrucción ehangor 1.0.0, §30, la investigación de aplicaciones ex
 **Alternativo**
 - **A1.** `MediaDiscoverer` descubre medios con los servicios de libvlc que la aplicación elija.
 
-**Evidencia:** según el comentario de `src/LibVLCSharp.Tests/RendererDiscovererTests.cs`, su prueba necesita un Chromecast en la misma red local. Las muestras de Android solo piden `INTERNET` y `ACCESS_NETWORK_STATE`.
+**Evidencia:** según el comentario de `src/LibVLCSharp.Tests/RendererDiscovererTests.cs`, su prueba necesita un Chromecast en la misma red local. Las muestras MAUI piden `INTERNET` y `ACCESS_NETWORK_STATE`, y ningún archivo del repositorio pide `ACCESS_LOCAL_NETWORK`.
 
 ### Controlar la presentación (Xamarin.Forms)
 
@@ -146,7 +147,7 @@ Según la instrucción ehangor 1.0.0, §30, la investigación de aplicaciones ex
 
 ### Reproducir audio
 
-El repositorio no contiene código Android de audio: ni foco de audio, ni `MediaSession`, ni servicio en primer plano. La búsqueda de `AudioFocus`, `AudioManager`, `ForegroundService`, `StartForeground`, `MediaSession` y `WAKE_LOCK` en las dos ramas no devuelve nada. La salida de audio la hace la libvlc nativa, cuyo código no está en este repositorio. La reproducción en segundo plano es responsabilidad de la aplicación.
+El repositorio no contiene código Android de audio: ni foco de audio, ni `MediaSession`, ni servicio en primer plano. La búsqueda de `AudioFocus`, `AudioManager`, `ForegroundService`, `StartForeground`, `MediaSession`, `WAKE_LOCK` y `ACCESS_LOCAL_NETWORK` da una sola coincidencia por rama: el permiso `WAKE_LOCK` del manifiesto de la muestra Forms MediaElement. En `src/` no hay ninguna. La versión anterior de este documento decía que la búsqueda no devolvía nada; se corrigió con la [búsqueda reproducible](../../quality/experiments/android-17-absence-searches.md#2-afirmaciones-y-resultados). La salida de audio la hace la libvlc nativa, cuyo código no está en este repositorio. La reproducción en segundo plano es responsabilidad de la aplicación.
 
 ## 4. Contraste con Android 17 (API 37)
 
@@ -163,21 +164,42 @@ Fuente de los cambios: la documentación oficial de Android, en sus páginas «B
 | **Permiso de red local** `ACCESS_LOCAL_NETWORK` (grupo `NEARBY_DEVICES`) para descubrir dispositivos de la red local, incluidos receptores de *casting* | Obligatorio con API 37 | descubrimiento en la red local | Descubrimiento por mDNS (`microdns_renderer`); las muestras no piden el permiso | **No tratado.** Con API 37 la aplicación tendría que pedirlo o usar un selector del sistema; los tipos de tráfico afectados (mDNS, SSDP) no los detalla la documentación |
 | **Restricciones de orientación en pantallas grandes** (sw ≥ 600 dp): con API 37 desaparece la excepción voluntaria y se ignoran orientación, redimensionado y relación de aspecto | Apps con API 37 | presentación | `OrientationHandler` fija `RequestedOrientation` | **No tratado:** en esas pantallas el bloqueo de orientación no tendría efecto con API 37 |
 | **Límites de memoria** según la RAM del dispositivo | Todas las apps | vista de video, decodificación por hardware | Sin código de memoria en la librería; el consumo lo determina libvlc nativa | **Indeterminado** |
-| **`static final` inmutables**: no se pueden modificar por reflexión (`IllegalAccessException`) ni por JNI (cierre de la app) | Apps con API 37 | inicialización, vista de video | En el AAR, las únicas `static final` son las de `AndroidUtil` (comprobaciones de versión hasta API 28), que la propia clase inicializa; no hay reflexión. El JNI nativo de libvlc no está en el repositorio | **Sin impacto en el código analizado**; la libvlc nativa queda **indeterminada** |
-| **`MessageQueue` sin bloqueos**: puede romper código que accede por reflexión a sus campos privados | Apps con API 37 | vista de video | `AWindow` usa `Looper` (`getMainLooper`, `myLooper`) sin reflexión sobre `MessageQueue` | **Sin impacto en el código analizado** |
+| **`static final` inmutables**: no se pueden modificar por reflexión (`IllegalAccessException`) ni por JNI (cierre de la app) | Apps con API 37 | inicialización, vista de video | En el AAR, las únicas `static final` son las de `AndroidUtil` (comprobaciones de versión hasta API 28), que la propia clase inicializa. En el pool de constantes de sus 13 clases no aparecen `getDeclaredField`, `setAccessible` ni `java/lang/reflect` (comprobado de nuevo el 2026-11-27 sobre `classes.jar`). El JNI nativo de libvlc no está en el repositorio | **Sin impacto en el código analizado**; la libvlc nativa queda **indeterminada** |
+| **`MessageQueue` sin bloqueos**: puede romper código que accede por reflexión a sus campos privados | Apps con API 37 | vista de video | `AWindow` usa `Looper` (`getMainLooper`, `myLooper`); `MessageQueue` no aparece en el pool de constantes de ninguna de las 13 clases del AAR | **Sin impacto en el código analizado** |
 | **Tráfico en claro**: retirada planificada de `usesCleartextTraffic` | Todas (futuro) | instancia de LibVLC | La red de libvlc es nativa; no se comprobó si respeta la configuración de seguridad de red de Android | **Indeterminado** |
 | **ECH** (cifrado del Client Hello) en TLS | Apps con API 37 | — | Solo con HttpEngine, WebView u OkHttp, según la documentación; libvlc no usa ninguno en el código analizado | **Sin impacto en el código analizado** |
 | **Bucle local entre perfiles** bloqueado | Todas | — | Sin uso en el código analizado | **Sin impacto en el código analizado** |
 
 **Nivel de API objetivo.** Los cambios con la etiqueta «Apps con API 37» solo se aplican si la aplicación integradora declara API 37. Con los frameworks del repositorio (§2), el valor por defecto sería 35 o 36. Que exista un framework de .NET para Android con API 37 no se comprobó en este análisis.
 
-## 5. Conclusiones respaldadas por la evidencia
+## 5. Clasificación del conocimiento
 
-1. El repositorio no contiene código, documentación ni commits sobre Android 17. Lo que menciona es API 17 (Android 4.2), a propósito de la carga de libvlc (2019–2020). Hoy esa carga ya no depende de la versión.
+Los tipos son los de la instrucción ehangor 1.1.0, §32.
+
+| Tipo | Qué contiene en este documento |
+|---|---|
+| `SOURCE` | El repositorio en los dos commits indicados; el AAR incluido (`Jars/org.videolan.libvlc.aar`); las páginas oficiales de cambios de Android 17 (consultadas el 2026-11-26) |
+| `EVIDENCE` | Rutas y commits citados en §2 a §4; las [búsquedas de ausencia](../../quality/experiments/android-17-absence-searches.md) con su salida completa y sus códigos |
+| `OBSERVATION` de código fuente | Los flujos de §3, leídos en `Core.Android.cs`, `VideoView.cs`, `MediaPlayer.cs`, `LibVLC.cs`, `MediaConfiguration.cs`, `MarshalUtils.cs`, `RendererDiscoverer.cs` y los servicios de Forms |
+| `OBSERVATION` de configuración | Frameworks, `SupportedOSPlatformVersion`, manifiestos de las muestras y del AAR (§2) |
+| `OBSERVATION` histórica | Commits `e7ab9ba`, `be285a5`, `b9d0a1b` y `122be5f` (§3). Se leyeron esos commits, no toda la historia |
+| Documentación oficial | Los cambios de Android 17 de la primera columna de §4 |
+| Afirmación de ausencia | Toda frase «no hay», «ninguna» o «sin código» de §1 a §4. Cada una remite a una búsqueda con población, patrón y código de salida |
+| `INFERENCE` | Las conclusiones 2 y 3 de §6, y la columna «Estado» de §4 cuando dice «No tratado» o «Sin impacto en el código analizado» |
+| `HYPOTHESIS` | Que el bloqueo de orientación no tenga efecto en pantallas grandes con API 37 (§4); que la carga con `System.loadLibrary` no esté afectada |
+| `LIMITATION` | Análisis estático; código nativo de libvlc fuera del repositorio; valores por defecto de los frameworks no verificados (§2); búsquedas léxicas |
+| Compatibilidad no comprobada | Toda la de §4: ninguna fila declara compatibilidad ni incompatibilidad |
+| Correspondencia con requisitos existentes | Columna «Vínculo con ehangor» de §3: UC-27 y SUP-C13 como patrón; el resto, sin UC (H8) |
+| Aplicabilidad potencial (`DISCOVERY`) | Insumo para cualificar H8 y H3 si se decide hacerlo. No crea obligaciones del producto |
+| Decisión pendiente | Ninguna planteada por este documento. La selección de un motor de reproducción no se hace aquí (instrucción 1.1.0, §4) |
+
+## 6. Conclusiones respaldadas por la evidencia
+
+1. En el repositorio no hay código, documentación ni mensajes de commit sobre Android 17 (búsquedas con 0 coincidencias). Lo que menciona es API 17 (Android 4.2), a propósito de la carga de libvlc (2019–2020). Hoy esa carga ya no depende de la versión.
 2. Las responsabilidades que Android 17 endurece (audio en segundo plano, red local, orientación en pantallas grandes) están en la aplicación integradora, no en LibVLCSharp: la librería no tiene código para ellas.
 3. La compatibilidad de la libvlc nativa con Android 17 (memoria, JNI, red, carga de bibliotecas) no se puede determinar desde este repositorio: depende del paquete `VideoLAN.LibVLC.Android`.
 
-## 6. Pendiente
+## 7. Pendiente
 
 | Pendiente | Cómo cualificarlo |
 |---|---|

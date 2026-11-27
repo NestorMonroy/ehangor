@@ -1,0 +1,116 @@
+### LVS Android 17 / API 37
+repo=libvlcsharp ref=dca4f533f705cc6de60874f3976b6a7939ac8d55 scope=.
+files_in_population=698
+pattern=android ?17|api ?(level ?)?37|android37|targetSdkVersion="?37
+matching_lines=0 exit_code=1
+
+### LVS version checks in src
+repo=libvlcsharp ref=dca4f533f705cc6de60874f3976b6a7939ac8d55 scope=src
+files_in_population=262
+pattern=SdkInt|BuildVersionCodes|Build\.VERSION
+matching_lines=0 exit_code=1
+
+### LVS audio, foreground service, local network
+repo=libvlcsharp ref=dca4f533f705cc6de60874f3976b6a7939ac8d55 scope=.
+files_in_population=698
+pattern=AudioFocus|AudioManager|ForegroundService|StartForeground|MediaSession|WAKE_LOCK|ACCESS_LOCAL_NETWORK
+matching_lines=1 exit_code=0
+dca4f533f705cc6de60874f3976b6a7939ac8d55:samples/Forms/LibVLCSharp.Forms.MediaElement/LibVLCSharp.Forms.Sample.MediaElement.Android/Properties/AndroidManifest.xml:4:	<uses-permission android:name="android.permission.WAKE_LOCK" />
+
+### LVS commit messages
+repo=libvlcsharp ref=dca4f533f705cc6de60874f3976b6a7939ac8d55
+reachable_commits=1299 (messages searched, diffs not inspected)
+pattern=android ?17|api ?37
+matching_commits=0
+
+### LVS Android 17 / API 37
+repo=libvlcsharp ref=52cb7c5b871752c6beeb3f32984a294a72cc52c8 scope=.
+files_in_population=729
+pattern=android ?17|api ?(level ?)?37|android37|targetSdkVersion="?37
+matching_lines=0 exit_code=1
+
+### LVS version checks in src
+repo=libvlcsharp ref=52cb7c5b871752c6beeb3f32984a294a72cc52c8 scope=src
+files_in_population=281
+pattern=SdkInt|BuildVersionCodes|Build\.VERSION
+matching_lines=0 exit_code=1
+
+### LVS audio, foreground service, local network
+repo=libvlcsharp ref=52cb7c5b871752c6beeb3f32984a294a72cc52c8 scope=.
+files_in_population=729
+pattern=AudioFocus|AudioManager|ForegroundService|StartForeground|MediaSession|WAKE_LOCK|ACCESS_LOCAL_NETWORK
+matching_lines=1 exit_code=0
+52cb7c5b871752c6beeb3f32984a294a72cc52c8:samples/Forms/LibVLCSharp.Forms.MediaElement/LibVLCSharp.Forms.Sample.MediaElement.Android/Properties/AndroidManifest.xml:4:	<uses-permission android:name="android.permission.WAKE_LOCK" />
+
+### LVS commit messages
+repo=libvlcsharp ref=52cb7c5b871752c6beeb3f32984a294a72cc52c8
+reachable_commits=1410 (messages searched, diffs not inspected)
+pattern=android ?17|api ?37
+matching_commits=0
+
+### VLC Android 17 / API 37
+repo=vlc-android ref=17fbcc953672310797009931f5945fe4dfaf8c2c scope=.
+files_in_population=2602
+pattern=(target|compile)Sdk[^0-9]{0,20}37|android ?17|api ?(level ?)?37
+matching_lines=0 exit_code=1
+
+### VLC version checks above API 34
+repo=vlc-android ref=17fbcc953672310797009931f5945fe4dfaf8c2c scope=application medialibrary
+files_in_population=2487
+pattern=SDK_INT *[<>=!]+ *(3[5-9])|VERSION_CODES\.(VANILLA_ICE_CREAM|BAKLAVA|CINNAMON)
+matching_lines=0 exit_code=1
+
+### VLC System.load
+repo=vlc-android ref=17fbcc953672310797009931f5945fe4dfaf8c2c scope=application medialibrary
+files_in_population=2487
+pattern=System\.load\(
+matching_lines=0 exit_code=1
+
+### VLC reflection
+repo=vlc-android ref=17fbcc953672310797009931f5945fe4dfaf8c2c scope=application medialibrary
+files_in_population=2487
+pattern=getDeclaredField|setAccessible
+matching_lines=0 exit_code=1
+
+### VLC MessageQueue
+repo=vlc-android ref=17fbcc953672310797009931f5945fe4dfaf8c2c scope=application medialibrary
+files_in_population=2487
+pattern=MessageQueue
+matching_lines=5 exit_code=0
+17fbcc953672310797009931f5945fe4dfaf8c2c:application/remote-access-server/src/main/java/org/videolan/vlc/remoteaccessserver/routing/RemoteAccessRoutingCommon.kt:136:        if (RemoteAccessWebSockets.messageQueue.isNotEmpty()) {
+17fbcc953672310797009931f5945fe4dfaf8c2c:application/remote-access-server/src/main/java/org/videolan/vlc/remoteaccessserver/routing/RemoteAccessRoutingCommon.kt:138:                RemoteAccessWebSockets.messageQueue.drainTo(this)
+17fbcc953672310797009931f5945fe4dfaf8c2c:application/remote-access-server/src/main/java/org/videolan/vlc/remoteaccessserver/websockets/RemoteAccessWebSockets.kt:69:    val messageQueue: LinkedBlockingQueue<RemoteAccessServer.WSMessage> = LinkedBlockingQueue()
+17fbcc953672310797009931f5945fe4dfaf8c2c:application/remote-access-server/src/main/java/org/videolan/vlc/remoteaccessserver/websockets/RemoteAccessWebSockets.kt:345:            else -> messageQueue.removeIf { it.type == wsMessage.type }
+17fbcc953672310797009931f5945fe4dfaf8c2c:application/remote-access-server/src/main/java/org/videolan/vlc/remoteaccessserver/websockets/RemoteAccessWebSockets.kt:347:        messageQueue.add(wsMessage)
+
+### VLC background activity start
+repo=vlc-android ref=17fbcc953672310797009931f5945fe4dfaf8c2c scope=application medialibrary
+files_in_population=2487
+pattern=BACKGROUND_ACTIVITY_START|BackgroundActivityStartMode
+matching_lines=0 exit_code=1
+
+### VLC large-screen opt-out
+repo=vlc-android ref=17fbcc953672310797009931f5945fe4dfaf8c2c scope=application
+files_in_population=2355
+pattern=PROPERTY_COMPAT|ALLOW_RESTRICTED_RESIZABILITY
+matching_lines=0 exit_code=1
+
+### VLC local network permission
+repo=vlc-android ref=17fbcc953672310797009931f5945fe4dfaf8c2c scope=.
+files_in_population=2602
+pattern=ACCESS_LOCAL_NETWORK|NEARBY_WIFI_DEVICES|NEARBY_DEVICES
+matching_lines=0 exit_code=1
+
+### VLC network security config
+repo=vlc-android ref=17fbcc953672310797009931f5945fe4dfaf8c2c scope=application
+files_in_population=2355
+pattern=networkSecurityConfig|domainEncryption
+matching_lines=0 exit_code=1
+
+### VLC commit messages
+repo=vlc-android ref=17fbcc953672310797009931f5945fe4dfaf8c2c
+reachable_commits=18448 (messages searched, diffs not inspected)
+pattern=android ?17|api ?37
+matching_commits=1
+afc6b8df9 2018-01-26 No Renderer change in player before Android 17
+

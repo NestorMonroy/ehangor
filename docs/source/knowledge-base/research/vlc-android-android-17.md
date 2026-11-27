@@ -1,17 +1,18 @@
 # vlc-android y Android 17
 
 - **Responsabilidad:** identificar los flujos de vlc-android que afectan los cambios de Android 17 y vincularlos con los artefactos existentes de ehangor, con la evidencia de cada afirmación.
-- **Estado:** análisis estático del 2026-11-26. No se compiló ni se instaló vlc-android, y no se probó en ningún dispositivo.
-- **Referencia:** `https://github.com/videolan/vlc-android`, clon completo. Rama `master` en `17fbcc953672310797009931f5945fe4dfaf8c2c` (2026-11-26, 18 448 commits). Licencia GPL v2 (archivo `COPYING`). Solo se citan rutas y commits; no se copia código.
+- **Estado:** análisis estático del 2026-11-26, cualificado el 2026-11-27 (instrucción ehangor 1.1.0, §8). No se compiló ni se instaló vlc-android, y no se probó en ningún dispositivo: ninguna afirmación de este documento es un resultado de ejecución.
+- **Referencia:** `https://github.com/videolan/vlc-android`, rama `master` en `17fbcc953672310797009931f5945fe4dfaf8c2c` (2026-11-26). Licencia GPL v2 (archivo `COPYING`). Solo se citan rutas y commits; no se copia código.
+- **Alcance de la inspección:** el clon es completo, pero eso no significa que se leyera entero. El árbol tiene 2 602 archivos versionados (2 487 en `application/` y `medialibrary/`) y la rama, 18 448 commits alcanzables. Se leyeron solo los archivos y el commit que se citan; en el resto solo se buscaron patrones, con los resultados de las [búsquedas de ausencia](../../quality/experiments/android-17-absence-searches.md).
 - **Regla aplicada:** según la instrucción ehangor 1.0.0, §30, la investigación de aplicaciones externas es una fuente de descubrimiento y no la autoridad del alcance, y no se crean UC por componente técnico. Este documento **no crea identificadores de UC** ni modifica los existentes: cada flujo de vlc-android se vincula con un UC, un requisito suplementario o un horizonte ya existentes, o se declara sin correspondencia.
-- **Documento relacionado:** [LibVLCSharp en Android y Android 17](libvlcsharp-android-17.md). vlc-android usa la misma libvlc nativa.
+- **Documento relacionado:** [LibVLCSharp en Android y Android 17](libvlcsharp-android-17.md). vlc-android usa libvlc de VideoLAN como dependencia Maven (`org.videolan.android:libvlc-all`). No se comprobó que sea el mismo binario que el paquete NuGet que usa LibVLCSharp.
 
 ## 1. «Android 17» frente a «API 17»
 
 | Sentido | Presencia en vlc-android |
 |---|---|
 | **Android 17** (API 37) | **Ninguna.** No hay `targetSdk` ni `compileSdk` 37 ni comprobaciones de versión superiores a `UPSIDE_DOWN_CAKE` (API 34): no aparecen 35, 36 ni 37 en `SDK_INT` ni en `VERSION_CODES`. Ningún commit menciona Android 17 en el sentido de API 37 |
-| **API 17** (Jelly Bean MR1) | Sí. `minSdk` es 17 con libvlc 3 y 23 con libvlc 4 (`build-logic/src/main/kotlin/vlc.android.application.gradle.kts`); hay 32 referencias a `JELLY_BEAN_MR1`. El único commit que cita «Android 17», `afc6b8df9` (2018-01-26, «No Renderer change in player before Android 17»), se refiere a API 17: modifica `DisplayManager.kt` y `VideoPlayerActivity` |
+| **API 17** (Jelly Bean MR1) | Sí. `minSdk` es 17 con libvlc 3 y 23 con libvlc 4 (`build-logic/src/main/kotlin/vlc.android.application.gradle.kts`); hay 32 líneas con `JELLY_BEAN_MR1` en 30 archivos de `application/` y `medialibrary/` (`git grep`, código de salida 0, recontado el 2026-11-27). El único commit que cita «Android 17», `afc6b8df9` (2018-01-26, «No Renderer change in player before Android 17»), se refiere a API 17: modifica `DisplayManager.kt` y `VideoPlayerActivity` |
 
 ## 2. Plataforma declarada
 
@@ -56,14 +57,35 @@ Fuente: la documentación oficial de Android, en sus páginas «Behavior changes
 | **Orientación y redimensionado en pantallas grandes** (sw ≥ 600 dp): con API 37 desaparece la exclusión voluntaria que existía con API 36 | Apps con API 37 | Orientación del reproductor | Sin exclusión declarada (§3) | **Sin cambio previsible.** Con `targetSdk` 36 y sin exclusión, la restricción de Android 16 ya se aplicaría. Que vlc-android la trate de alguna forma no se comprobó |
 | **Carga dinámica segura de bibliotecas nativas:** todo archivo cargado con `System.load()` debe ser de solo lectura, o se lanza `UnsatisfiedLinkError` | Apps con API 37 | Carga de bibliotecas nativas | Solo `System.loadLibrary`; no hay `System.load(` | **Indeterminado:** la página no precisa `System.loadLibrary`, y libvlc se carga desde la dependencia |
 | **`static final` inmutables** (reflexión: `IllegalAccessException`; JNI: cierre de la app) | Apps con API 37 | Todos | No hay `getDeclaredField` ni `setAccessible` en `application/` ni en `medialibrary/`. El JNI de libvlc y de medialibrary no se revisó | **Sin impacto en el código Kotlin y Java analizado**; el código nativo queda **indeterminado** |
-| **`MessageQueue` sin bloqueos**: puede romper a quien accede por reflexión a sus campos privados | Apps con API 37 | Todos | Sin referencias a `MessageQueue` | **Sin impacto en el código analizado** |
+| **`MessageQueue` sin bloqueos**: puede romper a quien accede por reflexión a sus campos privados | Apps con API 37 | Todos | No hay referencias a `android.os.MessageQueue`. Las 5 coincidencias de `MessageQueue` sin distinguir mayúsculas son una propiedad propia `messageQueue` (una `LinkedBlockingQueue`) del servidor de acceso remoto. La versión anterior decía «sin referencias»; se corrigió con la [búsqueda reproducible](../../quality/experiments/android-17-absence-searches.md#2-afirmaciones-y-resultados) | **Sin impacto en el código analizado** |
 | **Límites de memoria** según la RAM del dispositivo (salida `REASON_OTHER` con «MemoryLimiter:AnonSwap») | Todas las apps | Reproducción y análisis de la biblioteca | Solo registra `onTrimMemory` (`VLCApplication.kt`); no consulta `ApplicationExitInfo` | **Indeterminado** |
 | **Tráfico en claro**: retirada planificada de `usesCleartextTraffic`, sustituido por un archivo de configuración de seguridad de red | Todas (futuro, aún no retirado) | Tráfico en claro | `usesCleartextTraffic="true"` sin `networkSecurityConfig` | **No tratado**; hoy no es obligatorio |
 | **Transparencia de certificados por defecto y ECH**: ECH solo si la librería de red y el servidor lo admiten. Se configura con `<domainEncryption>` | Apps con API 37 | Clientes HTTP de la app (OkHttp y Retrofit en `OpenSubtitleService.kt`, `AutoUpdate.kt`, `moviepedia`) | Sin configuración de seguridad de red | **Indeterminado** |
 | **Lanzamiento de actividades desde segundo plano con `IntentSender`**: migrar de `MODE_BACKGROUND_ACTIVITY_START_ALLOWED` a `…_ALLOW_IF_VISIBLE` | Apps con API 37 | Notificación y widgets (`PendingIntent`) | No hay `BACKGROUND_ACTIVITY_START` ni `setPendingIntent…BackgroundActivityStartMode` | **Sin impacto en el código analizado** |
 | **Bucle local entre perfiles**: bloqueado por defecto; dentro del mismo perfil no cambia | Todas | — | No se identificó tráfico de bucle local entre perfiles | **Sin impacto en el código analizado** |
 
-## 5. Hallazgos para ehangor
+## 5. Clasificación del conocimiento
+
+Los tipos son los de la instrucción ehangor 1.1.0, §32.
+
+| Tipo | Qué contiene en este documento |
+|---|---|
+| `SOURCE` | El repositorio en el commit indicado; las páginas oficiales de cambios de Android 17 (consultadas el 2026-11-26) |
+| `EVIDENCE` | Rutas citadas en §2 a §4; las [búsquedas de ausencia](../../quality/experiments/android-17-absence-searches.md) con su salida completa y sus códigos |
+| `OBSERVATION` de código fuente | `PlaybackService.kt`, `VLCAudioFocusHelper.kt`, `Extensions.kt`, `MedialibraryImpl.java`, `RendererDelegate.kt`, `NetworkProvider.kt`, `RemoteAccessServer.kt`, `VideoPlayerActivity.kt`, `MediaParsingService.kt`, `StartActivity.kt` |
+| `OBSERVATION` de configuración | `targetSdk`, `compileSdk` y `minSdk`; manifiestos, servicios y permisos (§2) |
+| `OBSERVATION` histórica | Commit `afc6b8df9` y el archivo `NEWS` |
+| Documentación oficial | Primera columna de §4 |
+| Afirmación de ausencia | Toda frase «no hay», «no declara» o «sin» de §1 a §4. Cada una remite a una búsqueda con población, patrón y código de salida |
+| `INFERENCE` | Que los cambios exclusivos de API 37 no se apliquen hoy porque `targetSdk` es 36 (§2); los estados «No tratado» y «Sin impacto» de §4 |
+| `HYPOTHESIS` | Que el orden «foco de audio antes del servicio en primer plano» haga fallar el foco al empezar en segundo plano con Android 17 (§4) |
+| `LIMITATION` | Análisis estático; libvlc y medialibrary nativas fuera del análisis; páginas oficiales específicas no consultadas (§7) |
+| Compatibilidad no comprobada | Toda la de §4: ninguna fila declara compatibilidad ni incompatibilidad |
+| Correspondencia con requisitos existentes | Columna «Vínculo con ehangor» de §3 y §6 |
+| Aplicabilidad potencial (`DISCOVERY`) | §6: aporta evidencia a SUP-C13, H3, H8, UC-03, UC-25, UC-27 y UC-28 sin modificarlos |
+| Decisión pendiente | La fecha en que Google Play exigirá API 37 es una condición externa por comprobar (§7). Ninguna decisión del producto se toma aquí |
+
+## 6. Hallazgos para ehangor
 
 Ninguno de estos hallazgos crea, acepta ni modifica un UC o un requisito. Cada uno indica a qué artefacto existente aporta evidencia:
 
@@ -73,7 +95,7 @@ Ninguno de estos hallazgos crea, acepta ni modifica un UC o un requisito. Cada u
 4. **[UC-25](../../requirements/use-cases/uc-25-manage-downloaded-media.md) A7.** VLC recibe `ACTION_VIEW`. No se identificó ningún cambio de Android 17 que afecte a abrir un archivo con otra aplicación desde una app visible. La documentación consultada no lo trata de forma explícita.
 5. **[UC-27](../../requirements/use-cases/uc-27-manage-media-dependencies.md) y diseño, §18.9.** Si ehangor carga en Android binarios nativos con `System.load()`, es decir, desde una ruta y no empaquetados como `loadLibrary`, los archivos deben ser de solo lectura con API 37.
 
-## 6. Pendiente
+## 7. Pendiente
 
 | Pendiente | Cómo cualificarlo |
 |---|---|
