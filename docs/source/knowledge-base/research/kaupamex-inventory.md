@@ -48,7 +48,7 @@ La extracción es reproducible: un script lee cada archivo del commit con `git s
 
 | Grupo | Elementos | Estado | Condición para continuar |
 |---|---|---|---|
-| `cosmic/cosmicnfr.txt` | 1 | `NOT_EXAMINED` | Al cualificar los RNF (1.5.0): puede aportar una clasificación de requisitos no funcionales medibles |
+| `cosmic/cosmicnfr.txt` | 1 | `PARTIALLY_EXAMINED` (antes `NOT_EXAMINED`; definiciones leídas en la 1.1.1) | Capítulos 3 a 7 (selección y clasificación de términos, medición): al cualificar los RNF (1.5.0) |
 | Elementos `EXAMINED` sin clasificación de aplicabilidad | 46 (ver la tabla) | `EXAMINED` | Solo se cualifican si una actividad los necesita; ninguno bloquea la 1.2.0 |
 | Corpus bibliográfico excluido (BPM, COSMIC, OAIS, PMBOK 7) | 27 | `EXCLUDED` | Reingresa cuando se decida dimensionar (COSMIC), retener (OAIS) o verificar una cita concreta |
 | Áreas ajenas al producto | 134 | `EXCLUDED` | No reingresan salvo un cambio de alcance |
@@ -61,7 +61,7 @@ La extracción es reproducible: un script lee cada archivo del commit con `git s
 <!-- reference-inventory:start -->
 Commit `8fa9ef9bf46bf72ac2ffdb6468123b1a3e86cc4f`. Elementos: **278**.
 
-| Área | Total | `NOT_EXAMINED` | `EXAMINED` | `QUALIFIED` | `EXCLUDED` |
+| Área | Total | `PARTIALLY_EXAMINED` | `EXAMINED` | `QUALIFIED` | `EXCLUDED` |
 |---|---|---|---|---|---|
 | agentes-claude-code | 3 | 0 | 0 | 0 | 3 |
 | bpm | 26 | 0 | 9 | 3 | 14 |
@@ -129,7 +129,7 @@ Commit `8fa9ef9bf46bf72ac2ffdb6468123b1a3e86cc4f`. Elementos: **278**.
 | `base-cognitiva/configuracion-claude-code/index.rst` | configuracion-claude-code | Ajeno a la etapa | Título y estructura | `EXCLUDED` | NOT_APPLICABLE | Ídem |
 | `base-cognitiva/cosmic/cosmices.txt` | cosmic | Bibliográfico (primario) | Encabezado | `EXCLUDED` | DEFER | Dimensionamiento diferido; reingresa con la decisión de medir |
 | `base-cognitiva/cosmic/cosmicllm.txt` | cosmic | Bibliográfico (primario) | Encabezado | `EXCLUDED` | DEFER | Dimensionamiento diferido; reingresa con la decisión de medir |
-| `base-cognitiva/cosmic/cosmicnfr.txt` | cosmic | Bibliográfico (primario) | Ninguna | `NOT_EXAMINED` | NOT_EVALUATED | Posible aporte a la clasificación de RNF; frontera de continuación |
+| `base-cognitiva/cosmic/cosmicnfr.txt` | cosmic | Bibliográfico (primario) | Capítulos 1 y 2 leídos (definiciones); 3 a 7 por títulos | `PARTIALLY_EXAMINED` | ADAPT | Distinción FUR y NFR (calidad; entorno; técnicos) y requisitos de proyecto: modelo de productos de trabajo §8 (C6) |
 | `base-cognitiva/cosmic/cosmicp1.txt` | cosmic | Bibliográfico (primario) | Encabezado | `EXCLUDED` | DEFER | Dimensionamiento diferido; reingresa con la decisión de medir |
 | `base-cognitiva/cosmic/cosmicp2.txt` | cosmic | Bibliográfico (primario) | Encabezado | `EXCLUDED` | DEFER | Dimensionamiento diferido; reingresa con la decisión de medir |
 | `base-cognitiva/cosmic/cosmicp3.txt` | cosmic | Bibliográfico (primario) | Encabezado | `EXCLUDED` | DEFER | Dimensionamiento diferido; reingresa con la decisión de medir |

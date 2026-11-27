@@ -162,7 +162,7 @@ Un producto **no** se considera cualificado por tener una plantilla, ni por pasa
 | Verification | Comprobación de que se cumple | Evidencia en una fecha y un entorno | Verificación |
 | Evidence | Resultado fechado y reproducible | Una prueba que protege el comportamiento | Verificación |
 
-**Contradicciones encontradas en las definiciones existentes:**
+**Contradicciones y diferencias encontradas en las definiciones existentes:**
 
 | Contradicción | Dónde | Resolución propuesta |
 |---|---|---|
@@ -171,3 +171,4 @@ Un producto **no** se considera cualificado por tener una plantilla, ni por pasa
 | C3. El §3 de FR se llama «Catálogo» y es una vista generada | FR, §3 | Registrada en [FR, §7](../../requirements/functional-requirements.md#7-autoridad-del-catálogo-111) |
 | C4. El identificador de FR y el de criterio de aceptación («`UC-NN` + número») dependen de la posición | §2 | [FR, §6](../../requirements/functional-requirements.md#6-identidad-de-los-requisitos-111) |
 | C5. «Criterio de aceptación» nombra dos cosas: el de un UC (condición del comportamiento) y el de un producto de trabajo (condición para aprobarlo) | §3 y §7 | Distinguidos en el §7 y en la tabla anterior |
+| C6. La guía de COSMIC sobre requisitos no funcionales (v1.0a, 2015, capítulo 2, en el corpus de la referencia) llama «no funcional» a **todo** requisito que no sea funcional del usuario, en tres clases: de calidad, del entorno y técnicos, y separa los requisitos y restricciones **del proyecto**. ehangor llama RNF solo a los atributos de calidad y «restricción» a lo técnico y lo del entorno | Jerarquía, §2; clasificación de SUP | Diferencia de vocabulario, no de contenido: los SUP ya separan las tres clases. Se conserva el vocabulario de ehangor y se registra la correspondencia. Según la misma guía, solo los requisitos de calidad pueden evolucionar total o parcialmente a requisitos funcionales; es el caso 9 del [procedimiento de FR](../../requirements/functional-requirements.md#54-casos-de-cualificación-71) |

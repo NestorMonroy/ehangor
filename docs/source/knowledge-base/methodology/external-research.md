@@ -147,7 +147,27 @@ La metodología se comprobó con [LibVLCSharp](../research/libvlcsharp-android-1
 
 **Lo que la aplicación reveló:** las primeras versiones de los dos documentos tenían dos afirmaciones de ausencia falsas, porque se apoyaban en búsquedas filtradas y sin código de salida. El procedimiento del §5 las detectó al repetirse. Ese es el defecto que el procedimiento existe para evitar, y la evidencia de que funciona en estos casos; no demuestra que sea suficiente en otros.
 
-## 8. Límites
+## 8. Distinciones de la instrucción 1.1.1 (§74 y §75)
+
+La 1.1.1 nombra nueve clases. Se reconcilian con los tipos del §2 sin crear otros:
+
+| Clase (§74) | Tipo del §2 | Diferencia que se conserva |
+|---|---|---|
+| Hecho | `EVIDENCE` más `OBSERVATION` | Un hecho es lo comprobado (un commit, un recuento con su orden); se escribe sin modalizar |
+| Observación | `OBSERVATION` | Un hecho **dentro de un alcance** declarado; no se generaliza fuera de él |
+| Hallazgo | `FINDING` | Resultado que exige una disposición (`H-n` si afecta a ehangor) |
+| Inferencia | `INFERENCE` | Conclusión razonada; se marca como tal |
+| Hipótesis | `HYPOTHESIS` | No demostrada; nombra el experimento que la cualificaría |
+| Limitación | `LIMITATION` | Del alcance o del instrumento |
+| Descubrimiento | `DISCOVERY` | Conocimiento nuevo de aplicabilidad por evaluar |
+| Requisito candidato | `REQUIREMENT_CANDIDATE` | No obliga hasta su aprobación |
+| Decisión candidata | `DECISION_CANDIDATE` | No decide hasta su aprobación |
+
+**Evidencia de aplicación:** las investigaciones de LibVLCSharp y vlc-android (§7) separan estas clases; no se abrieron investigaciones multimedia nuevas en la 1.1.1. Las investigaciones de la 1.1.1 aplican la misma separación: por ejemplo, en Thyrox la ausencia de resolución entre `docs/source/`, `docs/` y `doc/` es un **hecho** leído en el código, y su consecuencia para la raíz `doc/` se declara como incompatibilidad, sin proponer un cambio al proveedor ([análisis de Thyrox, §10](../research/thyrox-analysis.md#10-resolución-de-la-raíz-documental-111-34)).
+
+**Afirmaciones de ausencia (§75):** a los campos del §5 se añaden, de forma explícita, el **commit** (dentro de «población encontrada»), la **herramienta** con su versión, las **limitaciones** y el **veredicto**, que es uno de: ausencia del patrón en la población examinada; presencia; o sin veredicto (población vacía o fallo del instrumento). Una ausencia de coincidencias no es una ausencia semántica (regla 4 del §5).
+
+## 9. Límites
 
 - La metodología no se ha aplicado todavía a una investigación dinámica ni a un experimento en un dispositivo.
 - La clasificación de los tipos del §2 es manual; no hay un verificador que la compruebe.
