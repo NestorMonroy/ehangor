@@ -1,7 +1,7 @@
 # Informe de la instrucción 1.1.0
 
 - **Responsabilidad:** informe cuantitativo, de cumplimiento y de aplicabilidad de la instrucción ehangor 1.1.0 (§76 a §78), respuestas a sus preguntas (§79) y estado de cierre (§80), con su evidencia.
-- **Estado:** escrito el 2026-11-27 en la rama `instruction-1-1-0`. El §6 registra la publicación y el clon limpio.
+- **Estado:** escrito el 2026-11-27 en la rama `instruction-1-1-0`; el §6 registra la publicación en `195d6fe` y su verificación desde un clon limpio.
 - **Instrucción:** «Reconciliación y cualificación de fundamentos», sucesora de la 1.0.0. La arquitectura técnica futura queda fuera de su alcance.
 
 ## 1. Informe cuantitativo (§76)
@@ -151,4 +151,35 @@ Dos estados difieren del objetivo de la instrucción: `kaupamex_reference` es `P
 
 ## 6. Publicación y clon limpio
 
-Se completa tras publicar la rama e integrarla en `main`.
+**Publicación (2026-11-27).** Dos ramas, una por tarea, integradas en `main` con `--ff-only` y publicadas con `git push`, sin `--force` ni `--no-verify`. El hook `pre-push` ejecutó las siete verificaciones antes de cada publicación.
+
+| Rama | Commits | Integración en `main` |
+|---|---|---|
+| `analyze-libvlcsharp-android` | `18a2de0` (preservación), `bb96157` (cualificación) | `050afa5` → `bb96157` |
+| `instruction-1-1-0` | `80dd76f` (rechazo del verificador), `a33b961` (duplicados), `d0e4e4f` (metodología), `195d6fe` (reconciliación) | `bb96157` → `195d6fe` |
+
+Después de `git fetch`:
+
+| Referencia | SHA |
+|---|---|
+| HEAD local | `195d6feadf5c445ef22b40c2f9a64f130cd12886` |
+| `main` local | `195d6feadf5c445ef22b40c2f9a64f130cd12886` |
+| `origin/main` y `refs/heads/main` remoto (`git ls-remote`) | `195d6feadf5c445ef22b40c2f9a64f130cd12886` |
+| Árbol de trabajo | Limpio |
+
+Los seis commits tienen la autoría y el registro configurados para el proyecto y ningún remolque. Este §6 se publica en el commit siguiente, que solo lo añade.
+
+**Clon limpio** (directorio nuevo y entorno virtual nuevo, sin acceso al clon de trabajo):
+
+| Comprobación | Resultado |
+|---|---|
+| Obtención | `git clone` de GitHub en `195d6fe`; 410 archivos versionados; sin `.gitattributes` |
+| Dependencias | `uv sync`: código 0 |
+| Identidad | `ehangor --version` → `ehangor 0.1.0` |
+| Hooks | `install` y `check`: código 0 |
+| Verificaciones sin la build de ffmpeg | Las siete satisfactorias; 663 pruebas satisfactorias y 2 omitidas, porque necesitan la build gestionada, que un clon no trae |
+| ffmpeg | `scripts.acquire_ffmpeg` descargó la build de su URL fechada y la verificó; la segunda ejecución la encontró «already present and verified»; el árbol siguió limpio |
+| Verificaciones con la build | Las siete satisfactorias; **665 pruebas satisfactorias**, 15 deseleccionadas |
+| Dependencia accidental | Ninguna referencia en el árbol a los clones locales de las referencias; la única ruta local es la descripción del directorio de trabajo en la respuesta 1 |
+
+**Limitación:** las salidas completas de estas ejecuciones no se versionan; este informe recoge sus códigos de salida y sus resultados, y se reproducen repitiendo los comandos indicados. La evidencia que sí se versiona es la de las [búsquedas de ausencia](../../quality/experiments/android-17-absence-searches.md).
