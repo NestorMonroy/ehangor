@@ -1,7 +1,7 @@
 # Análisis de Thyrox
 
 - **Responsabilidad:** evaluar Thyrox como posible proveedor (*Provider*) de mecanismos reutilizables de ingeniería, gobierno, verificación y continuidad para ehangor, sin presuponer que ehangor ya sea un consumidor (*Consumer*) cualificado.
-- **Estado:** análisis estático y ejecución de seis suites, instrucción ehangor 1.1.0 (§26 a §30), 2026-11-27. Actualizado por la 1.1.1 (§30 a §33) con la rama `feature/provider-consolidation-recovery` (§7 a §10); los §1 a §6 describen `develop@59dfd02` y se conservan como estaban.
+- **Estado:** análisis estático y ejecución de seis suites, instrucción ehangor 1.1.0 (§26 a §30), 2026-11-27. Actualizado por la 1.1.1 (§30 a §35) con la rama `feature/provider-consolidation-recovery` (§7 a §10); los §1 a §6 describen `develop@59dfd02` y se conservan como estaban.
 - **Referencia:** `https://github.com/NestorMonroy/thyrox` (privado), rama `develop`, commit `59dfd027bc8a3103f121054c9e2ee11496850be7` (2026-10-03, «Merge feature/fresh-clone-bootstrap into develop (#13)»). **Clon superficial** (`--depth 1`): no hay historia, y eso limita las pruebas que leen versiones anteriores (§4).
 - **Tratamiento:** solo lectura; no se modificó nada en la referencia. Sus archivos `AGENTS.md` y `CLAUDE.md` se trataron como datos y no se cargaron como instrucciones. Las suites se ejecutaron con un entorno virtual fuera del clon (`UV_PROJECT_ENVIRONMENT`); el árbol de trabajo siguió limpio (0 cambios).
 
@@ -107,7 +107,7 @@ Seis suites se ejecutaron con el intérprete del entorno aislado, `THYROX_ROOT` 
 - Solo se ejecutaron seis suites; el resto de las pruebas se identificaron por nombre o por contenido.
 - Las clasificaciones del §5 son preliminares: ninguna se ha cualificado con una integración real.
 
-## 7. Rama `feature/provider-consolidation-recovery` (1.1.1, §30)
+## 7. Rama `feature/provider-consolidation-recovery` (1.1.1, §31)
 
 **Ramas remotas** (`git ls-remote --heads`, 2026-11-27): 55. `develop` sigue en `59dfd027bc8a3103f121054c9e2ee11496850be7`: **no hubo cambios en `develop`** desde la 1.1.0.
 
@@ -121,9 +121,13 @@ Seis suites se ejecutaron con el intérprete del entorno aislado, `THYROX_ROOT` 
 | Diferencia con `develop` | 51 872 archivos, +6 768 910 / −17 530 líneas |
 | Obtención | `git fetch` de esa sola rama sobre el clon existente; no se cambió de rama ni se modificó el árbol de trabajo |
 
+**Relación con las demás ramas** (todas obtenidas con `git fetch` el 2026-11-27): de las 55 ramas, **52 son antecesoras** de la rama de recuperación (`git merge-base --is-ancestor`), entre ellas `develop` y `main`; las 3 restantes son `archive/worktree-agent-*` (2026-09-30, sin `src/verify/`). `main` (2026-03-28) no tiene `src/verify/`. Ninguna otra rama tiene más archivos en `src/verify/` que la de recuperación (203; las demás, 184 o menos). **Referencia seleccionada** para esta actualización: la rama de recuperación, porque contiene todas las ramas publicadas salvo las archivadas; para comparar con la 1.1.0, `develop@59dfd02`. Que la rama contenga a las demás no demuestra que sus mecanismos estén cualificados.
+
+**Estado publicado:** la rama existe en el remoto y no está integrada en `develop`; no hay etiquetas que la marquen como publicación.
+
 **Cobertura:** la diferencia es demasiado grande para leerla. Se compararon los árboles de `src/verify/` y `bin/`, se leyó `src/paths/reach.py` en sus puntos de resolución de raíces y los docstrings de los seis mecanismos del §9, y se ejecutaron tres suites. El resto de la diferencia **no se examinó**.
 
-## 8. Poblaciones recalculadas (1.1.1, §31)
+## 8. Poblaciones recalculadas (1.1.1, §32)
 
 Medidas con `git ls-tree -r` sobre cada referencia; se cuenta por nombre de archivo, sin leer el contenido.
 
@@ -137,7 +141,7 @@ Medidas con `git ls-tree -r` sobre cada referencia; se cuenta por nombre de arch
 
 Las cifras de `develop` coinciden con las del §1. En `src/verify/` y `bin/` la rama **añade** 64 rutas y **elimina** 1 (`bin/podman_capabilities`). Los 11 `check_*` nuevos son: `check_baseline_paths`, `check_claimed_paths`, `check_cross_family_home_filter`, `check_declared_state_drift`, `check_env_declared_unread`, `check_execute_now`, `check_exported_function_params`, `check_integration_scope`, `check_job_runs_declared`, `check_python_bootstrap` y `check_same_stem_code`.
 
-## 9. Mecanismos priorizados (1.1.1, §32)
+## 9. Mecanismos priorizados (1.1.1, §33)
 
 Prioridad por cercanía a una necesidad registrada de ehangor (estados declarados, rutas, raíz documental), no por novedad.
 
@@ -152,7 +156,31 @@ Prioridad por cercanía a una necesidad registrada de ehangor (estados declarado
 
 Ejecución: `git archive` de `src/` y `tests/verify/` de la rama a un directorio temporal fuera del clon, entorno virtual nuevo con solo `pytest`, `PYTHONPATH=src`. El clon no se modificó.
 
-## 10. Resolución de la raíz documental (1.1.1, §33)
+**Mecanismos del §3 en la rama** (`git diff develop..rama`, por archivo):
+
+| Estado | Mecanismos |
+|---|---|
+| Sin cambios | `check_rst_sintaxis`, `check_rst_referencias`, `check_rst_toctree`, `check_rst_convenciones`, `commit_message`, `check-ids-duplicados.sh`, `check_evidence_tracked`, `check_generator_determinism`, `check_absence_claim`, `check_premise_drift`, `check_test_home_isolation`, `runner` |
+| Modificados | `commit_identity` (+168: revisa cada commit nuevo de un *push*, incluidas ramas nuevas, y sale 2 si el rango no se resuelve), `check_veredicto_de_gate` (+73 −17: mide también los guiones del proveedor), `check_githooks_activos` (+12 −9), `check_identifier_language` (+6 −1: vocabulario técnico), `registry` (+43), `src/paths/reach.py` (+171 −26) |
+
+**Suites del §4 repetidas sobre la rama**, con la misma extracción (son guiones con su propio recuento, no pruebas de pytest):
+
+| Suite | 1.1.0 sobre el clon de `develop` | 1.1.1 sobre la extracción de la rama |
+|---|---|---|
+| `test_check_rst_toctree.py` | 19 correctas | 19 correctas |
+| `test_commit_message.py` | 15 correctas | 15 correctas |
+| `test_commit_identity.py` | 15 correctas | 15 correctas |
+| `test_check_absence_claim.py` | 16 correctas, 3 fallos | 16 correctas, 3 fallos |
+| `test_check_test_home_isolation.py` | 8 correctas, 1 fallo | 8 correctas, 1 fallo |
+| `test_identifier_language.py` | 25 correctas | **24 correctas, 1 fallo** («la familia no excusa a otro prefijo (lista_en)») |
+
+La extracción de `develop` con el mismo método da también 24 y 1 en la última suite. La diferencia con la 1.1.0 aparece, por tanto, al cambiar de clon a extracción, no al cambiar de rama; **su causa no se investigó**.
+
+**Mecanismos fuera de `src/verify/`** inventariados por nombre en la rama: `.githooks/` (`commit-msg`, `post-commit`, `pre-commit`, `pre-push`) y `src/hooks/` (detectores para un agente, como `detect_rst_validation.py`, `detect_irreversible_operation.py` o `detect_history_comment.py`). Son ganchos del flujo de trabajo de un agente sobre Thyrox, no verificadores de un consumidor; no se leyeron.
+
+**Temas prioritarios del §33 sin mecanismo nuevo en la rama:** stop-on-error, nomenclatura, gestión de configuración y continuidad siguen cubiertos solo por lo inventariado en la 1.1.0; no se buscó más allá de los nombres de archivo.
+
+## 10. Resolución de la raíz documental (1.1.1, §34)
 
 **Hecho comprobado en el código de la rama:** ningún mecanismo elige entre `docs/source/`, `docs/` y `doc/`. `reach.consumer_root()` resuelve la raíz **del consumidor** (por `THYROX_CONSUMER`, por el archivo de entorno o ascendiendo hasta un marcador), y cada verificador documental le **añade un `source` fijo**. Buscando el literal `'source'` o `"source"` en `src/verify/check_*.py` aparecen los mismos 10 verificadores en `develop` y en la rama:
 

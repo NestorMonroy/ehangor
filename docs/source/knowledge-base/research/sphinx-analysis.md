@@ -1,12 +1,12 @@
 # Análisis de la documentación de Sphinx
 
 - **Responsabilidad:** estudiar cómo organiza, construye, verifica y gobierna su documentación un proyecto que usa una raíz `doc/` sin `source/`, en reStructuredText, para informar la [estrategia documental](../../engineering/documentation-strategy.md) de ehangor. No es una dependencia nueva: ehangor ya construye con Sphinx.
-- **Estado:** análisis estático, instrucción ehangor 1.1.1 (§34 a §40), 2026-11-27.
+- **Estado:** análisis estático, instrucción ehangor 1.1.1 (§36 a §42), 2026-11-27.
 - **Referencia:** `https://github.com/sphinx-doc/sphinx.git`, rama `master`, commit `035a07c32c3241fd3356f4d827800c1f88525272` (2026-10-29, «Add missing hyphen to CVE and CWE role formats (#14797)»). Versión declarada en `sphinx/__init__.py`: `9.3.0`, `version_info = (9, 3, 0, 'beta', 0)`. Licencia BSD de dos cláusulas (`LICENSE.rst`).
 - **Obtención y tratamiento:** clon superficial (`--depth 1`) en un directorio temporal; solo lectura. Git informó de dos archivos de pruebas que no pudo convertir de codificación al extraerlos (`tests/roots/test-root/wrongenc.inc` y `tests/roots/test-warnings/wrongenc.inc`); están fuera de `doc/` y no afectan a este análisis.
 - **Reproducción:** `git clone --depth 1 --branch master https://github.com/sphinx-doc/sphinx.git` y `git -C sphinx checkout 035a07c32c3241fd3356f4d827800c1f88525272` si `master` avanzó (requiere historia).
 
-## 1. Árbol `doc/`
+## 1. Árbol `doc/` (§37)
 
 El repositorio versiona 2 059 archivos; 209 están en `doc/`.
 
@@ -24,9 +24,25 @@ El repositorio versiona 2 059 archivos; 209 están en `doc/`.
 | `_templates/` | 1 | `contents.html` |
 | Raíz de `doc/` | 10 | `conf.py`, `index.rst`, `glossary.rst`, `Makefile`, `make.bat`, `faq.rst`, `support.rst`, `latex.rst`, `examples.rst`, `authors.rst` |
 
+**Responsabilidad, público y autoridad por elemento** (de los índices y encabezados leídos; el público es el que declara cada índice):
+
+| Elemento | Responsabilidad | Público | Autoridad y relaciones | Aplicabilidad a ehangor |
+|---|---|---|---|---|
+| `index.rst` | Portada y navegación en cuatro bloques | Todos | Raíz de los `toctree` | Patrón de navegación por público (§50) |
+| `usage/`, `tutorial/` | Usar Sphinx | Autores de documentación | Documentos de usuario | Equivale a la guía de usuario de ehangor (fuera de la etapa) |
+| `development/`, `extdev/` | Extender Sphinx; API | Autores de extensiones | `extdev` usa `autodoc` sobre el código | Sin equivalente: ehangor no ofrece API pública |
+| `internals/` | Gobernar el desarrollo del propio Sphinx: contribución, organización, publicación, políticas | Contribuidores y mantenedores | Normativa del proyecto, **no** arquitectura | Equivale a gobierno, caso de desarrollo e ingeniería de ehangor |
+| `man/` | Páginas de manual de las cuatro herramientas; `conf.py` las declara en `man_pages` | Usuarios de la línea de órdenes | Fuente de las páginas `man` generadas | ehangor no tiene CLI pública |
+| `changes/` | Historial de versiones del producto (§6) | Usuarios que actualizan | Incluye `CHANGES.rst` de la raíz | Ver §6 |
+| `glossary.rst` | Términos del dominio | Todos | Destino de `:term:` | Glosario de ehangor (§49) |
+| `authors.rst`, `examples.rst`, `internals/code-of-conduct.rst`, `changes/index.rst` | Presentan archivos de la raíz | Todos | **Incluyen** `AUTHORS.rst`, `EXAMPLES.rst`, `CODE_OF_CONDUCT.rst` y `CHANGES.rst`: la autoridad está en la raíz y `doc/` no la duplica | Patrón aplicable a `README.md` y `LICENSE` |
+| `faq.rst`, `support.rst`, `latex.rst` | Preguntas, soporte, personalización de LaTeX | Usuarios | Independientes | No aplica |
+| `_static/`, `_templates/`, `_themes/` | Recursos, plantilla HTML y tema propio | Construcción | Presentación | Recursos gráficos sí; tema propio no (Furo) |
+| `conf.py`, `Makefile`, `make.bat` | Configuración y construcción | Mantenedores | Única configuración | Ver §3 |
+
 Por tipo: 155 `.rst`, 33 `.png`, 7 `.py`, 3 `.svg`, 3 `.dot`, 2 `.html`, 1 `.puml` y otros siete. No hay ningún `.md` en `doc/`, aunque `index.rst` anuncia que Sphinx admite MyST.
 
-## 2. Lecturas obligatorias (§35)
+## 2. Lecturas obligatorias (§38)
 
 Se leyeron **completos** los doce archivos que exige la instrucción.
 
@@ -47,7 +63,20 @@ Se leyeron **completos** los doce archivos que exige la instrucción.
 
 **Lecturas adicionales:** `internals/organization.rst` (completo), las secciones «Contribute documentation» y «Build the documentation» de `internals/contributing.rst`, «Versioning», «Deprecating a feature» y «Deprecation policy» de `internals/release-process.rst`, `CONTRIBUTING.rst` de la raíz, el inicio de `CHANGES.rst`, `.github/workflows/builddoc.yml`, el entorno `docs` de `tox.ini` y `doc/_static/Makefile`.
 
-## 3. Construcción y raíces (§36)
+**Uso de las prácticas del §39** (conteos en los `.rst` de `doc/`):
+
+| Práctica | Uso observado |
+|---|---|
+| `toctree` | 35 directivas |
+| `:ref:` / `:doc:` / `:term:` | 303 / 101 / 55 |
+| Etiquetas explícitas | 155 en 88 archivos |
+| Inclusiones | 33 `include` o `literalinclude`; las de la raíz evitan duplicar autoridades |
+| Generación desde el código | 281 directivas `auto*` (`autodoc`) |
+| Referencias externas | `intersphinx` a Python, Requests y Read the Docs; `extlinks` para la documentación de docutils |
+| Internacionalización | `gettext_compact = False`; el flujo se describe en `usage/advanced/intl.rst` con la figura PlantUML (§8) |
+| Anotaciones de versión | 886 (§7) |
+
+## 3. Construcción y raíces (§40)
 
 | Dato | Valor |
 |---|---|
@@ -56,9 +85,16 @@ Se leyeron **completos** los doce archivos que exige la instrucción.
 | Directorio de salida de CI y de `tox` | `build/sphinx/` en la raíz del repositorio: `sphinx-build -M html ./doc ./build/sphinx --fail-on-warning` |
 | Avisos | `--fail-on-warning` en CI, `tox` y la guía de contribución; el `Makefile` no lo fija |
 
+| Linux y Windows | `Makefile` y `make.bat` fijan las mismas dos variables y el mismo modo `-M`; difieren en cómo se localiza `sphinx-build` (`make.bat` imprime ayuda y sale 1 si no lo encuentra) |
+| Resolución de rutas | Todo es relativo a `doc/`: `SOURCEDIR = .`; los recursos se citan con rutas absolutas desde la raíz fuente (`/_static/...`) |
+| Códigos de salida | Según `man/sphinx-build.rst`: con `--fail-on-warning`, sale 1 si hubo avisos, y desde 8.1 termina la construcción completa antes de salir |
+| Reproducibilidad | Dependencias del grupo `docs` en `pyproject.toml` y `uv.lock`; la CI instala con `uv pip install . --group docs` |
+
+**Implicaciones de usar `doc/` como raíz para ehangor:** la orden de construcción pasa de `docs/source` a `doc`; el directorio de salida, el `.gitignore` y `exclude_patterns` deben declarar `doc/_build/`; ninguna ruta de un documento puede depender de `source/`. ehangor conserva `uv` y `scripts/run_checks.py` como forma de construir: no adopta el `Makefile` para reproducir la orden interna de Sphinx.
+
 **Hecho relevante para ehangor:** el propio proyecto tiene **dos** directorios de salida según quién construye. El `Makefile` y la CI no coinciden. ehangor tiene una sola orden de construcción (`scripts/run_checks.py`); si adopta `doc/` y `doc/_build/`, la orden y el `.gitignore` deben declarar el mismo directorio.
 
-## 4. `nitpicky` y sus excepciones (§37)
+## 4. `nitpicky` y sus excepciones (§39)
 
 `nitpicky = True` convierte en aviso toda referencia cruzada sin destino. Con `--fail-on-warning`, ese aviso rompe la construcción. Las excepciones se declaran **una a una** en `nitpick_ignore` como pares (tipo, destino); hay 82. La mayoría llevan un comentario que nombra la API que produce la referencia (por ejemplo, `# sphinx.application.Sphinx.connect`).
 
@@ -66,7 +102,7 @@ Se leyeron **completos** los doce archivos que exige la instrucción.
 
 **Estado en ehangor:** la construcción ya usa `-W` (avisos como errores). `nitpicky` no está activo; ehangor no usa referencias de dominio de Python en sus documentos, así que su efecto se limitaría a `:ref:`, `:doc:` y `:term:`, que Sphinx ya avisa sin `nitpicky`. Su activación se evalúa con la migración, no antes.
 
-## 5. Identidad persistente y páginas movidas (§38)
+## 5. Identidad persistente y páginas movidas (§39)
 
 `conf.py` define `build_redirects`: al terminar una construcción HTML, escribe una página de redirección en cada ruta antigua que ya no existe (`changes.html` → `changes/index.html`, siete rutas de `development/`). Sphinx cambia la ubicación de sus documentos, pero **conserva la dirección publicada**.
 
@@ -74,7 +110,7 @@ Se leyeron **completos** los doce archivos que exige la instrucción.
 
 **Lección para la [gestión de configuración](../../engineering/configuration-management.md):** mover un documento cambia su nombre de documento; una etiqueta estable y una redirección conservan su identidad para quien enlaza. ehangor no publica su documentación en un sitio, así que la redirección no aplica hoy; la etiqueta estable sí.
 
-## 6. Registro de cambios: `CHANGES.rst` frente a `doc/changes/` (§39)
+## 6. Registro de cambios: `CHANGES.rst` frente a `doc/changes/` (§42)
 
 | Elemento | Naturaleza | Nombre |
 |---|---|---|
@@ -84,9 +120,20 @@ Se leyeron **completos** los doce archivos que exige la instrucción.
 
 La guía de contribución pide una línea en `CHANGES.rst` para todo cambio no trivial, y la de organización pide atribuir al autor en el commit y en esa línea.
 
+**Seis cosas distintas**, que Sphinx no mezcla:
+
+| Concepto | En Sphinx | En ehangor |
+|---|---|---|
+| Historial de versiones del producto | `CHANGES.rst` y `doc/changes/` | No existe: ehangor no ha publicado versiones (0.1.0 sin etiquetas). **No se crea** a partir de las versiones de las instrucciones operativas |
+| Historial de modificaciones documentales | El historial de Git | El historial de Git |
+| Registro de decisiones | No hay registro de decisiones en `doc/` | Registro de decisiones y ADR |
+| Informe de ejecución | No hay | Registros históricos de cada instrucción (`succession/`) |
+| Evidencia | No se versiona evidencia en `doc/` | `quality/experiments/` y la evidencia de cierre |
+| Línea base | La publicación de una versión (flujo `create-release.yml`); las etiquetas no se examinaron (clon superficial) | Commit aprobado y registrado ([gestión de configuración](../../engineering/configuration-management.md)) |
+
 **Lección:** un nombre con versión es correcto cuando el documento **es** el registro de esa versión y no cambiará; el documento vivo no lleva versión en su nombre. Es el mismo criterio que la [gestión de configuración](../../engineering/configuration-management.md) aplica a ehangor: la matriz de cumplimiento es canónica y sin versión; el informe de la 1.1.0 es un registro histórico.
 
-## 7. Gobierno y contribución (§40)
+## 7. Gobierno y contribución (§41)
 
 | Aspecto | Lo que establece |
 |---|---|
@@ -96,7 +143,9 @@ La guía de contribución pide una línea en `CHANGES.rst` para todo cambio no t
 | Anotaciones de versión | 886 directivas `versionadded`, `versionchanged`, `deprecated` o `versionremoved` en `doc/` |
 | Verificación | La CI construye con `--fail-on-warning`; `sphinx-lint` está en el grupo de lint |
 
-## 8. Gráficos, plantillas y presentación
+**Documentos de uso frente a documentos de gobierno:** `usage/`, `tutorial/`, `development/`, `extdev/` y `man/` explican cómo usar o extender el producto; `internals/` (contribución, política de IA, proceso de publicación, organización, código de conducta) gobierna el desarrollo del propio proyecto. Los dos conviven bajo la misma raíz y el mismo índice, en bloques de navegación distintos («User guide» frente a «Community»).
+
+## 8. Gráficos, plantillas y presentación (§39)
 
 | Aspecto | Hecho |
 |---|---|
