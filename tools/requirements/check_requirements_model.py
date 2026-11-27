@@ -1,27 +1,30 @@
 """Verifica la coherencia del modelo de requisitos y genera su matriz de completitud.
 
+Las rutas son relativas a la raíz documental (`--documentation-root`, por
+defecto DOCUMENTATION_ROOT de tools/documentation/layout.py: docs/source).
+
 Comprobaciones (todas con stop-on-error en el código de salida):
 
-1. Enlaces: cada enlace relativo de Markdown en docs/source/ y README.md apunta
-   a un archivo existente y, si lleva ancla, a un encabezado de ese archivo
-   (con las reglas de anclas de GitHub). El material de terceros de
-   docs/source/knowledge-base/references/ se informa aparte y no hace fallar
+1. Enlaces: cada enlace relativo de Markdown en la raíz documental y en
+   README.md apunta a un archivo existente y, si lleva ancla, a un encabezado
+   de ese archivo (con las reglas de anclas de GitHub). El material de
+   terceros de knowledge-base/references/ se informa aparte y no hace fallar
    la verificación: no se modifica.
-2. Identificadores: cada UC-NN, BR-NN, SUP-XNN, D-NN y R-NN citado en docs/source/
-   existe en su artefacto canónico (una especificación o el modelo para los
-   casos de uso retirados, el catálogo de reglas, la especificación
-   complementaria, el análisis (encabezado «### D-N.» o fila «| D-N» de su tabla de
-   resolución) y la lista de riesgos), y ninguno se define dos veces (casos de
-   uso, BR fuera de «Reglas retiradas», SUP y encabezados de decisión). Las
-   decisiones son D-N
-   sin cero inicial: D-0N identifica los hallazgos de la auditoría previa a la
-   aceptación, que no son decisiones.
+2. Identificadores: cada UC-NN, BR-NN, SUP-XNN, D-NN y R-NN citado en la
+   documentación existe en su artefacto canónico (una especificación o el
+   modelo para los casos de uso retirados, el catálogo de reglas, la
+   especificación complementaria, el análisis (encabezado «### D-N.» o fila
+   «| D-N» de su tabla de resolución) y la lista de riesgos), y ninguno se
+   define dos veces (casos de uso, BR fuera de «Reglas retiradas», SUP y
+   encabezados de decisión). Las decisiones son D-N sin cero inicial: D-0N
+   identifica los hallazgos de la auditoría previa a la aceptación, que no son
+   decisiones.
 3. Matriz de completitud: la tabla entre los marcadores
    <!-- completeness-matrix:start --> y <!-- completeness-matrix:end --> de
-   docs/source/requirements/use-case-model.md coincide con la que se calcula
+   requirements/use-case-model.md coincide con la que se calcula
    a partir de las especificaciones. Con --write, la reescribe.
 4. Diseño y plataformas: en
-   docs/source/architecture/03-target-architecture-and-evolution.md, las tablas
+   architecture/03-target-architecture-and-evolution.md, las tablas
    entre <!-- uc-realization:start --> y <!-- uc-realization:end -->
    y entre <!-- platform-applicability:start --> y
    <!-- platform-applicability:end --> tienen una fila por cada caso de uso
@@ -29,7 +32,7 @@ Comprobaciones (todas con stop-on-error en el código de salida):
    y PLATFORM_STATES). Un candidato tiene el estado de diseño «Candidato» y un
    aceptado no. «Disponible» en Windows CLI exige que el caso de uso tenga
    pruebas automáticas (campo Verificación).
-5. Plan de E3 (docs/source/project-management/iteration-plan-e3.md): la tabla
+5. Plan de E3 (project-management/iteration-plan-e3.md): la tabla
    entre
    <!-- e3-coverage:start --> y <!-- e3-coverage:end --> asigna una sola unidad
    a cada flujo no implementado de cada caso de uso aceptado o candidato, y
@@ -51,16 +54,16 @@ Comprobaciones (todas con stop-on-error en el código de salida):
    condicionado o propuesto) aparece en el plan. Una regla propuesta no está
    también entre las aprobadas y un requisito propuesto no se declara aceptado.
    Es consistencia documental, no evidencia de implementación.
-6. Registro de decisiones (docs/source/project-management/governance.md): la
+6. Registro de decisiones (project-management/governance.md): la
    tabla entre <!-- decision-register:start --> y <!-- decision-register:end -->
    tiene una fila por cada decisión D-n definida en el análisis de requisitos, y
    solo esas, sin repetir, con un estado de DECISION_STATES.
-7. Requisitos funcionales (docs/source/requirements/functional-requirements.md):
+7. Requisitos funcionales (requirements/functional-requirements.md):
    el catálogo entre <!-- functional-requirements:start --> y
    <!-- functional-requirements:end --> coincide con los FR derivados de los
    pasos del flujo básico cuyo sujeto es el sistema o un worker (FR-NN.S). Los
    FR citados en la documentación existen. Con --write, se reescribe.
-8. Trazabilidad descendente (docs/source/requirements/traceability.md): cada
+8. Trazabilidad descendente (requirements/traceability.md): cada
    caso de uso tiene al menos un requisito de negocio, un proceso y una
    capacidad que lo citan, y la matriz entre <!-- traceability-matrix:start -->
    y <!-- traceability-matrix:end --> coincide con la calculada.
@@ -85,13 +88,14 @@ menciona pruebas automáticas; si no, «sin evidencia».
 
 Uso, desde la raíz del repositorio:
 
-    uv run python -m tools.requirements.check_requirements_model            # verificar
-    uv run python -m tools.requirements.check_requirements_model --write    # regenerar
-    uv run python -m tools.requirements.check_requirements_model --root RUTA
+    uv run python -m tools.requirements.check_requirements_model          # verificar
+    uv run python -m tools.requirements.check_requirements_model --write  # regenerar
+    uv run python -m tools.requirements.check_requirements_model --root RUTA \
+        --documentation-root doc
 
 Termina con 0 si todo es coherente y con 1 si no. Rehúsa con 2, sin emitir
-veredicto, si no puede medir: falta una entrada canónica (README.md,
-docs/source/, el directorio de especificaciones o el modelo de casos de uso) o
+veredicto, si no puede medir: falta una entrada canónica (README.md, la raíz
+documental, el directorio de especificaciones o el modelo de casos de uso) o
 no hay ninguna especificación de caso de uso. Una población vacía no es un
 modelo coherente, y un fallo del instrumento no es un defecto del modelo.
 """
