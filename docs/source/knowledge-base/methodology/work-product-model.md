@@ -1337,6 +1337,257 @@ Inventario individual de obligaciones de las instrucciones del Responsable en la
 23. **Revisión:** del Responsable.
 24. **Verificación:** inventario de referencias y búsquedas de ausencia reproducibles.
 
+## 19. Diferencias semánticas
+
+Instrucción ehangor 1.2.0, §69. Profundiza la tabla del §8 con la pregunta que separa cada noción de la más próxima y con un ejemplo y un contraejemplo reales.
+
+### 19.1 Las dieciséis nociones
+
+| Noción | Pregunta que responde | Se distingue de la más próxima porque… | Ejemplo real | Contraejemplo real |
+|---|---|---|---|---|
+| Business Objective | ¿Qué apuesta el negocio y cómo sabrá si la ganó? | Frente a BReq: puede fallar sin que el producto incumpla nada, y sobrevive al vehículo | OBJ-01 | BReq-02 (lo que el producto debe lograr) |
+| Business Requirement | ¿Qué debe lograr este producto para el negocio? | Frente a BR: existe porque existe el producto; la BR existiría sin él | BReq-01 | BR-54, que **influye** en BReq-05 |
+| Business Rule | ¿Qué directiva rige, con sistema o sin él? | Frente a FR: no es una obligación del sistema hasta que un paso la aplica, y puede no originar ningún FR (§19.2) | BR-15 | BR-25 (procedimiento técnico dentro de una regla) |
+| Stakeholder Need | ¿Qué problema tiene quién? | Frente a Constraint: pide un resultado; la restricción limita cómo se obtiene | [Análisis, §1](../../requirements/requirements-analysis.md#1-necesidad-61) | «No depender de PO Tokens» (misma sección) |
+| Stakeholder Requirement | ¿Qué necesita un interesado concreto de la solución? | Frente a BReq: sería por interesado; el BReq es del negocio. **No existe** en ehangor | — | — |
+| Use Case | ¿Qué logra un actor y cómo interactúa para lograrlo? | Frente a FR: tiene actor, objetivo y flujos; contiene varias obligaciones o pasos sin obligación propia | UC-25 | FR-03.4 (obligación sin actor ni objetivo) |
+| Functional Requirement | ¿Qué obligación atómica debe cumplir el sistema? | Frente al paso del UC: un paso contiene cero, una o varias obligaciones | FR-25.2 | FR-15.5 (paso sin obligación propia) |
+| Non-functional Requirement | ¿Con qué calidad? | Frente a Constraint: se mide en el comportamiento; no limita alternativas de diseño | SUP-R03 | SUP-C13 (restricción de canal) |
+| Supplementary Requirement | ¿Qué se aplica a muchos comportamientos? | Frente a RNF: es el contenedor; incluye funciones transversales y restricciones | SUP-F01 (idioma de la salida: función transversal) | «En inglés» repetido en FR-01.9 |
+| Capability | ¿Qué debe ser capaz de hacer el producto? | Frente a UC: agrupa por objetivo funcional, sin interacción; frente a componente: no dice cómo | C02 | El paquete `media_extraction` |
+| Constraint | ¿Qué límite debe respetar la solución? | Frente a FR: no se implementa como función, se respeta; frente a un límite de autorización: lo es del producto, no del proyecto | ADR-0038 sobre UC-01 | «No autorizado implementar cuentas» (modelo de negocio, §2) |
+| Acceptance Criterion | ¿Cuándo está satisfecho este UC? | Frente al criterio de aceptación de un producto de trabajo (C5): condiciona un comportamiento, no una aprobación | UC-11, criterio 1 | Campo 15 de cualquier contrato |
+| Realization | ¿Qué parte de la solución lo hace posible? | Frente a Verification: decir qué componente realiza no prueba que funcione | Fila UC-01 de `uc-realization` | Resultados de T33 |
+| Test | ¿Qué mecanismo lo comprueba en cada ejecución? | Frente a Experiment: protege el comportamiento siempre; el experimento responde una pregunta una vez por entorno | `test_keep_waiting_runs_jobs_enqueued_after_the_queue_emptied` | `scripts/experiments/process_tree_termination.py` |
+| Verification | ¿Se cumple? | Frente a Test: es la actividad (prueba, verificador o revisión); la prueba es uno de sus mecanismos. Frente a Validation: comprueba la especificación, no la necesidad | «requirements model: OK»: verifica consistencia estructural, **no** corrección semántica | La aprobación del Responsable (es validación y autoridad, no verificación) |
+| Evidence | ¿Qué demuestra un hecho en una fecha y un entorno? | Frente a Test: no protege nada después; frente a una salida cualquiera: está versionada y es reproducible | `t33-windows-results-f3e041a.json` | Una salida truncada para presentarla |
+
+### 19.2 Clasificación no es jerarquía
+
+1. **«Nivel» es solo el eje de abstracción.** BR, BReq, UC y FR llevan un número (1 a 4) en el eje de abstracción de la [jerarquía, §2](../foundations/requirements-hierarchy.md#2-niveles); RNF, SUP, restricción y regla de restricción son **clases** de una clasificación (BABOK, FURPS+, tipos de BR) que no tienen posición en ese eje. La descomposición la expresan las relaciones, no los números.
+2. **No toda BR genera un FR.** Por su tipo ([clasificación](../../requirements/requirements-classification.md#2-reglas-de-negocio)), las 55 reglas vigentes se reparten así: 30 restricciones (condición `CONSTRAINS` de comportamientos, nunca un FR), 9 inferencias (condiciones o clasificación: BR-22 da el motivo de un fallo), 8 desencadenadores (originan flujos: `GENERATES`), 6 hechos (vocabulario y modelo de dominio) y 2 cálculos. Solo las de cálculo pueden originar un FR propio, y solo si ningún FR existente las aplica: hoy BR-25 y BR-43 se aplican en pasos ya derivados ([FR, §2](../../requirements/functional-requirements.md#2-alcance-de-esta-derivación-y-trabajo-pendiente)), así que ninguna de las 55 origina hoy un FR propio.
+3. **No todo UC es un FR, ni todo paso del sistema es un FR.** 41 especificaciones dan 213 pasos de flujo básico y 133 FR preliminares; los 80 pasos restantes son de actores, de otro sujeto o de control (medidos en [FR, §5.6](../../requirements/functional-requirements.md#56-pasos-que-no-derivan-fr)). Dentro de los 133 hay pasos sin obligación propia (FR-15.5) y textos truncados (FR-15.4 «El sistema muestra:»). Los 396 flujos alternativos y de excepción contienen obligaciones (caso 5 de FR) y hoy no originan ninguna.
+4. **Las relaciones entre clases son N : N.** Un UC contribuye a varios BReq (UC-23 a BReq-01 y a la portabilidad) y una capacidad agrupa varios UC; nada se ubica por su número de nivel.
+
+### 19.3 Contradicciones nuevas y correcciones al resumen anterior
+
+Al escribir los contratos se revisó cada celda de la tabla resumen que tenía el §3. Las celdas que no coincidían con los artefactos reales:
+
+| Id | Celda o definición anterior | Lo que muestra el artefacto | Corrección |
+|---|---|---|---|
+| C7 | Retirada: «el identificador no se reutiliza» | BR-07, BR-08 y BR-09 conservan su identificador con un significado nuevo y la versión anterior figura en «Reglas retiradas» con su número de versión | Registrado en el contrato de BR (campo 8). Propuesta, sin aplicar: un cambio de significado recibe identificador nuevo y declara `SUPERSEDES`; una corrección de redacción conserva el identificador. Decide el Responsable |
+| C8 | Propuesta de valor: representación «Visión» | Los [objetivos, §2](../../business/business-objectives.md) la sitúan en el modelo de negocio, §2; la visión, §2, contiene el posicionamiento | Autoridad: modelo de negocio, §2; el posicionamiento es otra cosa (§11.2) |
+| C9 | Jerarquía, §5, regla 1: «cada paso en el que el sistema actúa contiene al menos una capacidad» | FR-15.5 es un paso del sistema sin obligación propia (código de salida de SUP-F02 y garantía del UC) | Corregida en la jerarquía: cero, una o varias |
+| C10 | Proceso: «`SATISFIES` objetivo» y capacidad: «`SATISFIES` objetivo» | El catálogo de procesos no tiene columna de objetivo; el de capacidades declara el **BReq** («Requisito de negocio») | Corregido en las [relaciones, §6](../traceability/semantic-relations.md#6-revisión-con-los-contratos-individuales): capacidad → BReq; proceso → objetivo sin lugar de declaración |
+| C11 | BR: «`INFLUENCES` BReq; objetivo» | Ningún documento declara una BR que influya en un objetivo | Ídem: `INFLUENCES` solo se declara hacia BReq |
+| C12 | BReq: «`GENERATES` UC» | El catálogo dice que los BReq no generaron ningún UC | Relación sin instancias; se conserva como posible |
+| — | Decisión: «Aprobada, pendiente, sustituida» para decisiones y ADR | Los ADR usan otro vocabulario | Tipos separados (§15.1 y §15.2) |
+| — | Evidencia: «Experimento → decisión» | El experimento y su resultado son productos distintos | Tipos separados (§16.4 y §16.5) |
+| — | Riesgo «Abierto, cerrado»; hallazgo «Abierto, dispuesto»; SUP «Aceptado, propuesto, sin implementar, parcial…» | Vocabularios medidos en el §9, más amplios y no controlados | Campo 9 de cada contrato con lo medido |
+| C13 | Catálogo de FR: «el texto del paso» | El generador toma solo la primera línea de un paso con lista: FR-15.4 «El sistema muestra:» y FR-16.3 «El sistema recoge:» quedan sin su contenido | Registrado en [FR, §5.7](../../requirements/functional-requirements.md#57-casos-de-cualificación-añadidos); corregir el generador es trabajo de la atomización |
+
+## 20. Cualificación con ejemplos reales
+
+Instrucción ehangor 1.2.0, §71. Se aplicaron los contratos a una muestra de artefactos reales, elegida para cubrir los tipos y para que aparecieran todos los veredictos; **no** es una reconciliación de todos los artefactos y no se corrigió ninguno. Veredictos: **conforme**; **parcial** (cumple con alguna falta declarada); **incorrecto** (contradice su contrato); **ambiguo** (admite dos lecturas que el contrato no resuelve en el artefacto); **mezcla** (mezcla responsabilidades de dos tipos); **pendiente** (falta una decisión o un dato para juzgarlo). El veredicto es una evaluación del agente con el contrato; no cambia el estado del artefacto.
+
+| Artefacto | Tipo | Veredicto | Campos que deciden | Contraste con la referencia |
+|---|---|---|---|---|
+| OBJ-01 ([objetivos](../../business/business-objectives.md)) | Objetivo | Parcial | 14: medida tomada de criterios de éxito cualitativos | `objetivo-cobro-operativo-l0.rst`: resultados clave binarios ([kaupamex, §14](../research/kaupamex-analysis.md#14-ejemplos-reales-ampliados-111-22)) |
+| OBJ-03 | Objetivo | Pendiente | 14: medida pendiente; depende de D-27 | — |
+| Propuesta de valor (modelo de negocio, §2, y visión, §2) | Propuesta de valor | Ambiguo | 5 y 14: dos formulaciones; el §2 de este modelo y los objetivos daban autoridades distintas (C8) | — |
+| Fila «Canales» (modelo de negocio, §2) | Modelo de negocio | Conforme | 14: afirmación con su decisión pendiente (D-27) | — |
+| Condición 5 del modelo comercial | Modelo comercial | Conforme | 14: con su regla (BR-54) | — |
+| Caso de negocio, §8 | Caso de negocio | Pendiente | 15: sin recomendación hasta D-25 a D-28 | — |
+| «Usuario final» (visión, §3) | Interesado | Parcial | 14: el [gobierno, §4.5](../../project-management/governance.md#45-interesados) trata los canales como interesados y la visión no los lista | — |
+| [Análisis, §1](../../requirements/requirements-analysis.md#1-necesidad-61) | Necesidad | Parcial | 8 y 12: sin identificador ni relación con los BReq que la atienden; la restricción del Responsable está separada en negrita (correcto) | — |
+| «Programa cliente» ([actores](../../analysis/actors.md)) | Actor | Conforme | 13: rol, no persona ni componente | — |
+| Fila «yt-dlp» del contexto | Contexto | Conforme | 14: dependencia dentro de la frontera, con su ADR | — |
+| P5 ([procesos](../../analysis/processes.md)) | Proceso | Parcial | 14: sin actividades; la brecha está declarada | Kaupamex: solo plantilla de proceso, sin modelo propio ([§14](../research/kaupamex-analysis.md#14-ejemplos-reales-ampliados-111-22)) |
+| C02 ([capacidades](../../analysis/capabilities.md)) | Capacidad | Conforme | 12 y 14 | — |
+| A-04 «sitio» ([modelo conceptual](../../analysis/domain-model.md)) | Modelo de dominio | Ambiguo | 9: ambigüedad abierta y declarada | — |
+| «reintentable» ([vocabulario, §1.1](../../architecture/00-vocabulary.md#11-estados-terminados-reintentables-y-cancelables)) | Diccionario | Conforme | 14: un término, un significado, usado por BR-14 | — |
+| «Cola» ([comportamiento, §1](../../analysis/behavior-models.md#1-modelos-de-estados)) | Modelo de estado | Pendiente | 9: brecha G-01 | Kaupamex: sin modelo de estados independiente de los UC |
+| «Cancelación» ([comportamiento, §2](../../analysis/behavior-models.md#2-modelos-de-interacción)) | Modelo de interacción | Conforme | 14 | — |
+| BR-15 | BR | Conforme | 13 y 14: una directiva con sus exclusiones | — |
+| BR-24 | BR | Parcial | 14: compuesta (dos desencadenadores, ya registrada); nombra campos de yt-dlp (`live_status`, `release_timestamp`) | — |
+| BR-22 | BR | Incorrecto | 14: tipo C con forma definicional (H-03) | Kaupamex: la plantilla de BR no tiene tipo ([§9](../research/kaupamex-analysis.md#9-plantillas-frente-a-productos-reales-110)) |
+| BR-25 | BR | Mezcla | 13: procedimiento de implementación (`DownloadError.exc_info`, `__cause__`, `winerror`) dentro de una regla de cálculo | BR-013 de la referencia: decisión técnica dentro de una regla |
+| BR-07 y su versión 1.0 retirada | BR (identidad) | Ambiguo | 8: el mismo identificador con dos significados (C7) | Convención de desactivación de la referencia («versión nueva al lado», F-24) |
+| `retries` ([parámetros](../../requirements/business-rules.md#3-parámetros)) | Parámetro | Conforme | 14: evidencia con fuente; regla vigente BR-07 | — |
+| BReq-06 | BReq | Pendiente | 14: medida pendiente (D-28) | — |
+| BReq-04 | BReq | Mezcla | 13: su medida incluye reglas de import-linter, un mecanismo de diseño | BReq-002 de la referencia: criterios con un endpoint |
+| [UC-25](../../requirements/use-cases/uc-25-manage-downloaded-media.md) | UC | Conforme | 14: secciones del formato, cada flujo con marca; A6 declara su cualificación pendiente | UC-CART-04: estructura distinta de su plantilla (F-18) |
+| [UC-05](../../requirements/use-cases/uc-05-cancel-job.md) | UC | Mezcla | 13: sección «Contrato del comando» de la interfaz CLI dentro del caso de uso, en un modelo que se declara independiente de la interfaz (BReq-04, SUP-S05). Igual en UC-07 y UC-10 | UC-CART-04: contrato HTTP dentro del caso de uso |
+| FR-25.2 | FR | Conforme | Criterios de FR, §4.3 | — |
+| FR-01.8 | FR | Parcial | 14: tres obligaciones | FR-CART-04.01: seis validaciones en un FR |
+| FR-31.5 | FR | Mezcla | 6 y 13: «El User selecciona qué encolar; el sistema crea los jobs…»: interacción del actor y obligación del sistema en un FR | — |
+| FR-15.5 | FR | Incorrecto | 1 y 6: sin obligación propia (C9) | — |
+| SUP-U02 | SUP | Conforme | 14 | — |
+| SUP-V02 | SUP | Mezcla | 1: práctica del proceso de validación como requisito del producto | RNF-PROC-001: práctica de desarrollo como RNF |
+| SUP-C13 | SUP / restricción | Parcial | 13: valor externo sin fecha de comprobación (H-16) | — |
+| SUP-U06 | SUP | Incorrecto (estructura) | 14: tres celdas bajo una tabla de dos columnas (§23) | — |
+| SUP-R03 | RNF | Conforme | 14: atributo de calidad medible | — |
+| ADR-0038 sobre UC-01 | Restricción | Conforme | 12 | — |
+| «URL no soportada» ([condiciones de fallo](../../requirements/failure-conditions.md)) | Condición de fallo | Conforme | 14: alcance, temporalidad y si reintentar sirve | — |
+| D-16 | Decisión de análisis | Conforme | 14 | — |
+| D-22 | Decisión de análisis | Parcial | 9: la prosa dice «resuelta» y el registro «Aprobada»; estructura distinta de D-1 a D-21 | — |
+| ADR-0005 | Decisión de arquitectura | Conforme | 18: «Reemplazada por 0038» | Dos plantillas de ADR en la referencia (F-22) |
+| S-03 | Solicitud | Conforme | 9 y 16 | `sol-*` usadas para tareas técnicas |
+| R-14 | Riesgo | Conforme | 9 y 14 | — |
+| R-24 | Riesgo | Mezcla | 9: «Divergencia» en la columna de estado: es un defecto conocido | Registro que mezcla riesgos y deuda técnica |
+| H-21 | Hallazgo | Conforme | 14 y 16 | — |
+| H-05 | Hallazgo | Incorrecto | 1: estado de unos requisitos registrado como hallazgo | — |
+| H-11 | Hallazgo | Mezcla | 1: trabajo pendiente (planificación) en el registro de hallazgos | `sol-*` como tareas |
+| UC-11, criterio 1 | Criterio de aceptación | Conforme | 14: observable y discriminante | Criterios Given/When/Then sin pruebas (RSK-001 de la referencia) |
+| Fila UC-01 de `uc-realization` | Realización | Conforme | 14 | — |
+| `test_keep_waiting_runs_jobs_enqueued_after_the_queue_emptied` | Prueba | Parcial | 12: el flujo (UC-03 A5) solo en un comentario (H-07) | Pruebas `TST-FR-*` pendientes en la referencia |
+| [T33](../../quality/experiments/t33-process-tree-termination.md) | Experimento | Conforme | 14: pregunta (decisión a la que sirve), instrumento, escenarios y resultados por entorno | — |
+| `t33-windows-results-f3e041a.json` | Evidencia | Conforme | 8 y 14: commit en el nombre | — |
+| Plan de E3 | Plan de iteración | Conforme | 9 y 13 | — |
+| H5 ([hoja de ruta](../../product/product-roadmap.md)) | Hoja de ruta | Conforme | 14 | — |
+| «Alcance de publicación propuesto» ([gobierno, §6](../../project-management/governance.md#6-líneas-base)) | Línea base | Incorrecto | 1 y 13: una propuesta no aprobada figura como línea base | — |
+| [§6 del plan de continuidad](../../project-management/continuity-plan.md#6-secuencia-de-continuidad-110) | Plan de continuidad | Conforme | 13: propone sin iniciar | — |
+| `succession/report-1-1-0.md` | Registro histórico | Conforme | 8 | — |
+| `succession/final-report.md` | Registro histórico | Parcial | 14: el nombre no dice la ejecución (H-30) | — |
+| [Análisis de kaupamex-docs](../research/kaupamex-analysis.md) | Investigación | Conforme | 14: commit fijado; distingue lo comprobado de lo nombrado sin comprobar (§10 del análisis) | — |
+
+**Recuento de la muestra (57 artefactos; cada uno de los 40 tipos con contrato tiene al menos uno):** conforme 29, parcial 9, mezcla 7, incorrecto 5, pendiente 4, ambiguo 3 (la identidad de BR-07, C7, cuenta como ambigua). Los veredictos distintos de «conforme» se trasladan como hallazgos propuestos en el informe de esta ejecución; no se registran en el catálogo de hallazgos desde aquí, porque ese registro no pertenece a este modelo.
+
+**Lo que demuestra la muestra:** los contratos discriminan: un mismo tipo da veredictos distintos (BR: conforme, parcial, incorrecto, mezcla, ambiguo) y los defectos de la referencia reaparecen en ehangor en forma atenuada (solución dentro de una regla, contrato de interfaz dentro del caso de uso, práctica del proceso como requisito), lo que confirma que la estructura verificada no garantiza el significado.
+
+## 21. Métrica de completitud
+
+Instrucción ehangor 1.2.0, §72. Siete etapas independientes:
+
+| Etapa | Significado | Regla |
+|---|---|---|
+| Identificado | El tipo está en la población del §2 | — |
+| Examinado | Se leyó su representación real y, si tiene estados, se midieron (§9) | — |
+| Contrato elaborado | Tiene sus 24 campos en los §11 a §18 | — |
+| Contrato revisado | Cada campo se contrastó con la representación real y ningún campo es genérico (un valor que valdría igual para otro tipo) | Revisión documental del agente; **no** es la aprobación del Responsable, que no ha ocurrido para ningún contrato |
+| Cualificado con ejemplos | El contrato está completo (ningún campo «desconocido») y se aplicó al menos a un artefacto real en el §20 | Un contrato incompleto no se declara cualificado |
+| Plantilla elaborada | Tiene plantilla propia en [`standards/templates/`](../../standards/templates/index.md) | Solo las pertinentes (§23) |
+| Plantilla verificada | Existe un mecanismo o una revisión documentada que compara los productos reales con la plantilla, con su resultado | El resultado puede ser «no conforme»: verificar la plantilla no es aprobar los productos |
+
+| Familia | Tipo | Identificado | Examinado | Contrato elaborado | Contrato revisado | Cualificado con ejemplos | Plantilla elaborada | Plantilla verificada |
+|---|---|---|---|---|---|---|---|---|
+| Negocio | Objetivo de negocio | Sí | Sí | Sí | Sí | **No** (campos 10 y 18) | No | — |
+| Negocio | Propuesta de valor | Sí | Sí | Sí | Sí | Sí | No | — |
+| Negocio | Modelo de negocio | Sí | Sí | Sí | Sí | Sí | No | — |
+| Negocio | Modelo comercial | Sí | Sí | Sí | Sí | Sí | No | — |
+| Negocio | Caso de negocio | Sí | Sí | Sí | Sí | Sí | No | — |
+| Stakeholders | Interesado | Sí | Sí | Sí | Sí | **No** (campo 19) | No | — |
+| Stakeholders | Necesidad de interesado | Sí | Sí | Sí | Sí | Sí | No | — |
+| Stakeholders | Requisito de stakeholder | Sí | Sí | **No** (no existe) | — | — | No | — |
+| Stakeholders | Actor | Sí | Sí | Sí | Sí | **No** (campo 19) | No | — |
+| Análisis | Contexto del sistema | Sí | Sí | Sí | Sí | Sí | No | — |
+| Análisis | Proceso de negocio | Sí | Sí | Sí | Sí | Sí | No | — |
+| Análisis | Capacidad | Sí | Sí | Sí | Sí | Sí | No | — |
+| Análisis | Modelo de dominio | Sí | Sí | Sí | Sí | Sí | No | — |
+| Análisis | Diccionario | Sí | Sí | Sí | Sí | Sí | No | — |
+| Análisis | Modelo de estado | Sí | Sí | Sí | Sí | Sí | No | — |
+| Análisis | Modelo de interacción | Sí | Sí | Sí | Sí | Sí | No | — |
+| Requisitos | BR | Sí | Sí | Sí | Sí | Sí | Sí | Sí (no conforme en parte) |
+| Requisitos | Parámetro de regla | Sí | Sí | Sí | Sí | Sí | No (sección de la de BR) | — |
+| Requisitos | BReq | Sí | Sí | Sí | Sí | Sí | No | — |
+| Requisitos | UC | Sí | Sí | Sí | Sí | Sí | Sí | Sí (conforme) |
+| Requisitos | FR | Sí | Sí | Sí | Sí | Sí | Sí | **No** (sin productos que la sigan) |
+| Requisitos | SUP | Sí | Sí | Sí | Sí | Sí | Sí | Sí (no conforme en parte) |
+| Requisitos | RNF | Sí | Sí | Sí | Sí | Sí | No (campo de la de SUP) | — |
+| Requisitos | Restricción | Sí | Sí | Sí | Sí | Sí | No | — |
+| Requisitos | Condición de fallo | Sí | Sí | Sí | Sí | **No** (campos 18 y 19) | No | — |
+| Gobernanza | Decisión de análisis | Sí | Sí | Sí | Sí | Sí | Sí | Sí (no conforme en parte) |
+| Gobernanza | Decisión de arquitectura | Sí | Sí | Sí | Sí | Sí | No (formato en su registro) | — |
+| Gobernanza | Solicitud de cambio | Sí | Sí | Sí | Sí | Sí | No | — |
+| Gobernanza | Riesgo | Sí | Sí | Sí | Sí | Sí | No | — |
+| Gobernanza | Hallazgo | Sí | Sí | Sí | Sí | Sí | Sí | Sí (no conforme en parte) |
+| Calidad | Criterio de aceptación | Sí | Sí | Sí | Sí | Sí | No (sección de la de UC) | — |
+| Calidad | Realización | Sí | Sí | Sí | Sí | Sí | No | — |
+| Calidad | Prueba | Sí | Sí | Sí | Sí | Sí | No | — |
+| Calidad | Experimento | Sí | Sí | Sí | Sí | Sí | Sí | Sí (no conforme en parte) |
+| Calidad | Evidencia | Sí | Sí | Sí | Sí | Sí | No | — |
+| Gestión | Plan de iteración | Sí | Sí | Sí | Sí | Sí | No | — |
+| Gestión | Hoja de ruta | Sí | Sí | Sí | Sí | Sí | No | — |
+| Gestión | Línea base | Sí | Sí | Sí | Sí | Sí | No | — |
+| Gestión | Plan de continuidad | Sí | Sí | Sí | Sí | Sí | No | — |
+| Gestión | Registro histórico | Sí | Sí | Sí | Sí | Sí | No | — |
+| Gestión | Registros de gestión | Sí | Sí | **No** (§17.6) | — | — | No | — |
+| Gestión | Obligación | Sí | Sí | **No** (autoridad propia, §17.7) | — | — | No | — |
+| Conocimiento | Investigación externa | Sí | Sí | Sí | Sí | Sí | No | — |
+| **Total** | **43** | **43** | **43** | **40** | **40** | **35** | **7** | **6** |
+
+Ningún tipo está **aprobado**: esa etapa no forma parte de la métrica de la instrucción y requiere la decisión del Responsable sobre los contratos.
+
+## 22. Criterios de calidad de los requisitos
+
+Instrucción ehangor 1.2.0, §76. Se aplican a BR, BReq, UC, FR y SUP (y a sus clasificaciones). Amplían, sin duplicarlos, los doce criterios de cualificación de un FR de [FR, §4.3](../../requirements/functional-requirements.md#43-criterios-de-cualificación-de-un-fr-44), que son su aplicación a los FR: la columna «§4.3» da la correspondencia. **Ninguna plantilla garantiza por sí sola que un requisito los cumpla**: una plantilla asegura que existan los campos, no que su contenido sea correcto.
+
+| Criterio | Definición | Pregunta | Cómo se comprueba | Ejemplo real | §4.3 |
+|---|---|---|---|---|---|
+| Necesidad | El requisito protege un comportamiento o una condición que se perdería sin él, y tiene un origen | ¿Qué se pierde si se quita? | Revisión; la trazabilidad a un BReq es automática para los UC | Incumple: FR-15.5 (nada se pierde: SUP-F02 fija el código). Cumple: FR-25.2 | Necesidad |
+| Atomicidad | Expresa una sola obligación o directiva verificable | ¿Cuántos verbos verificables tiene? | Revisión | Incumple: FR-01.8 (tres) y las 15 BR compuestas (H-04). Cumple: BR-15 | Atomicidad |
+| Corrección | Dice lo que su fuente aprobada dice, con su clasificación correcta | ¿Coincide con la fuente y con su tipo? | Automático solo la coincidencia estructural de la vista de FR; el resto, revisión | Incumple: BR-22, marcada C con forma definicional (H-03) | Corrección |
+| Claridad | Una sola interpretación, sin términos vagos y con sus parámetros definidos | ¿Lo leerían igual dos lectores? | Revisión | Incumple: FR-19.2 («tamaño razonable»), FR-28.3 («si hace falta») | Claridad y ausencia de ambigüedad |
+| Consistencia | No contradice otro requisito, regla o decisión | ¿Choca con algo vigente? | Automático: identificadores existentes y definidos una vez; contradicciones: revisión cruzada | Divergencia registrada: BR-13 frente a D-16. Corregida: UC-29 A1 frente a BR-32 ([gobierno, §7.2](../../project-management/governance.md#72-incidencias)) | Consistencia |
+| Trazabilidad | Nombra su origen y sus relaciones en su lugar de declaración | ¿De dónde viene y qué lo verifica? | Automático: `DERIVES_FROM` de los FR, UC en proceso, capacidad y BReq, realización; `VERIFIES` no (H-07) | Incumple: las pruebas no declaran su flujo (H-07) | Trazabilidad |
+| Verificabilidad | Existe un criterio o una prueba que fallaría si no se cumpliera | ¿Qué prueba fallaría sin él? | Revisión del criterio; automático solo que la sección de criterios exista y se cuente | Cumple: SUP-U04 («en una prueba con un reloj falso…»). Incumple: BReq-06 (sin medida) | Verificabilidad |
+| Factibilidad | Puede realizarse con las plataformas, dependencias y decisiones conocidas; si depende de algo no cualificado, lo declara como condición | ¿Qué lo haría imposible y está declarado? | Automático: marca `condicionado` de los flujos y estado «Condicionado» de la realización; el resto, revisión con riesgos y decisiones | Declarado: UC-02 A14, condicionado por R-29. Referencia: BReq-002 de Kaupamex fija un plazo («desde Sprint 0») dentro del requisito | **Nuevo**; incluye «independencia de decisiones no aprobadas» del §4.3 |
+| Ausencia de duplicaciones | Ninguna otra autoridad dice lo mismo | ¿Lo dice ya otro requisito, regla o SUP? | Automático: definición única por identificador; semántica: revisión | Incumple: FR-03.9 repite la frecuencia de SUP-U02; FR-01.9 repite el idioma de SUP-F01 | Ausencia de duplicación |
+| Separación de necesidad y solución | Dice qué y no cómo; una solución aprobada va a la realización, no al requisito | ¿Nombra componentes, rutas, bibliotecas o algoritmos? | Revisión | Incumple: FR-01.6 (ruta de ADR-0006), BR-25 (cadena de excepciones) | Necesidad frente a solución |
+| Separación de funcionalidad y calidad | Una condición de calidad (frecuencia, idioma, rendimiento) va a un SUP o a la condición del FR | ¿Mezcla una capacidad con una medida de calidad? | Revisión | Incumple: FR-03.9. Cumple: FR-25.2 | Funcionalidad frente a calidad |
+| Identidad persistente | Identificador asignado, no reutilizado, independiente de la posición, la ubicación y el formato | ¿Cambia el identificador si se inserta un paso o se mueve el documento? | Automático: unicidad de definición y existencia de lo citado; posicionalidad: revisión | Cumple: UC-12 y UC-13 retirados conservan su identificador. Incumple: `FR-NN.S` y «`UC-NN`, criterio n» (C4); BR-07 con dos significados (C7) | **Nuevo** |
+
+## 23. Plantillas
+
+Instrucción ehangor 1.2.0, §73 a §75.
+
+### 23.1 Qué es cada cosa
+
+| Elemento | Qué es | Dónde está en ehangor | Ejemplo |
+|---|---|---|---|
+| Contrato semántico | Significado de un tipo: sus 24 campos | Este modelo, §11 a §18 | §14.4 Caso de uso |
+| Plantilla documental | Estructura física que deben tener los productos de un tipo, derivada del contrato | [`standards/templates/`](../../standards/templates/index.md) | [Plantilla de caso de uso](../../standards/templates/use-case.md) |
+| Ejemplo | Producto real que sigue la plantilla | Los catálogos | UC-25 |
+| Criterio | Propiedad que el contenido debe cumplir | Campo 14 de cada contrato; §22 | Atomicidad |
+| Verificador | Mecanismo que comprueba lo que se puede comprobar automáticamente | `scripts/check_requirements_model.py`, Sphinx | Marca `[estado: …]` de cada flujo |
+| Evidencia | Resultado de aplicar el verificador o la revisión | Salidas registradas, mediciones de cada plantilla | 41 de 41 especificaciones con las siete secciones comunes |
+
+Las plantillas de presentación de Sphinx (`_templates/` de la raíz documental) no son plantillas metodológicas y no se mezclan con estas.
+
+### 23.2 Evaluación de las dieciséis candidatas
+
+Criterio de pertinencia: una plantilla se crea si el tipo tiene productos que se siguen creando o que se crearán en un catálogo canónico próximo, si su estructura no está ya fijada por otra autoridad y si se puede decir cómo se comprobará ([estrategia documental, §10](../../engineering/documentation-strategy.md#10-plantillas-111-47)).
+
+| Candidata | Decisión | Motivo |
+|---|---|---|
+| Objetivo de negocio | No se crea | Cinco candidatos pendientes de aprobación; el Responsable decide al aprobar su enunciado, medida y horizonte, y una plantilla lo prejuzgaría |
+| Regla de negocio | **Creada** | Se siguen añadiendo reglas (BR-46 a BR-55 en dos instrucciones) y su contrato reparte el contenido entre tres lugares (regla, clasificación y parámetros); la plantilla de la referencia no tenía tipo ni modalidad |
+| Requisito de negocio | No se crea | Siete candidatos en una tabla cuya cabecera ya fija los campos del contrato; no se crean nuevos |
+| Actor | No se crea | Siete actores; la cabecera del modelo de actores basta |
+| Caso de uso | **Creada** | El producto más complejo; su formato vive en el modelo de casos de uso, §2, sin los campos de encabezado, que se miden (41 especificaciones) |
+| Requisito funcional | **Creada** | Materializa la identidad y la autoridad propuestas en FR, §6 y §7, para el catálogo canónico de la atomización; sin productos todavía |
+| Requisito no funcional | No se crea | Es una clasificación de SUP: va como campo de la plantilla de SUP, conservando su diferencia semántica |
+| Requisito suplementario | **Creada** | 76 productos con 13 grafías de estado (11 valores); la plantilla fija campos y un vocabulario |
+| Criterio de aceptación | No se crea por separado | Vive dentro del UC; es una sección de la plantilla de UC con sus reglas propias |
+| Decisión | **Creada** (decisión de análisis) | Dos estructuras reales distintas (D-1 a D-21 y D-22 a D-28) y un registro verificado; el ADR no recibe plantilla porque su formato ya lo fija su registro |
+| Riesgo | No se crea | La lista declara su vocabulario; el defecto medido (estado mezclado con clasificación) se corrige con un control del vocabulario, no con una plantilla |
+| Hallazgo | **Creada** | Se añaden en cada instrucción; 12 tipos distintos en 31 filas |
+| Solicitud | No se crea | Tres solicitudes, todas instrucciones del Responsable; la fila del registro basta. Comparte registro con los hallazgos y la plantilla de hallazgo conserva su diferencia |
+| Investigación | No se crea | La metodología fija secuencia y procedimiento; los análisis existentes tienen objetos distintos (repositorio, producto, plataforma) y una plantilla común forzaría secciones que no aplican, como la plantilla de UC de la referencia (F-18) |
+| Experimento | **Creada** | Cinco experimentos con encabezados que nombran lo mismo de tres formas |
+| Evidencia | No se crea | La producen los mecanismos y los scripts; sus campos los fija la política de evidencia |
+
+### 23.3 Plantillas creadas y su verificación
+
+| Plantilla | Contrato | Verificación | Resultado a 2026-11-27 |
+|---|---|---|---|
+| [Caso de uso](../../standards/templates/use-case.md) | §14.4 | Parcial automática (`check_requirements_model.py`: título, «Estado», marcas de flujo, secciones usadas en los conteos) y medición documentada de secciones y campos | Conforme en las secciones comunes; dos nombres para las garantías («Postcondiciones» 25, «Garantías» 16) |
+| [Requisito funcional](../../standards/templates/functional-requirement.md) | §14.5 | Ninguna todavía: no hay productos; el verificador de la atomización la comprobará (FR, §7) | **No verificada** |
+| [Regla de negocio](../../standards/templates/business-rule.md) | §14.1 y §14.2 | Automática: definición única y existencia de lo citado; medición documentada de columnas | Columnas distintas por sección; estado en la sección y, solo en el §2, en una columna |
+| [Requisito suplementario](../../standards/templates/supplementary-requirement.md) | §14.6 y §14.7 | Automática: definición única; medición documentada de celdas y marcas | 13 grafías de estado (11 valores); 5 filas sin origen; 1 fila con una celda de más |
+| [Decisión](../../standards/templates/decision.md) | §15.1 | Automática: registro con una fila por decisión y estado del vocabulario; medición documentada de las definiciones | Registro conforme; dos estructuras de definición |
+| [Hallazgo](../../standards/templates/finding.md) | §15.5 | Medición documentada de la columna «Tipo» | 12 tipos para 31 filas `H` |
+| [Experimento](../../standards/templates/experiment.md) | §16.4 | Medición documentada de los encabezados de los cinco experimentos | Campos con nombres distintos para lo mismo |
 
 ```{toctree}
 :hidden:
