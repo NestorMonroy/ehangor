@@ -52,40 +52,40 @@ Calculada a partir del §4 con `uv run python scripts/check_requirements_model.p
 <!-- compliance-scopes:start -->
 | Ámbito | Obligaciones | Aplicables | `SATISFIED` | `PARTIAL` | `NONCOMPLIANT` | Otras | Estado consolidado |
 |---|---|---|---|---|---|---|---|
-| Identidad | 5 | 5 | 5 | 0 | 0 | 0 | `SATISFIED` |
+| Identidad | 6 | 6 | 5 | 0 | 0 | 1 | `NOT_VERIFIED` |
 | Consolidación del predecesor | 8 | 8 | 7 | 0 | 0 | 1 | `NOT_VERIFIED` |
-| Propósito y restricciones | 17 | 11 | 9 | 0 | 0 | 2 | `NOT_VERIFIED` |
-| Publicación | 17 | 17 | 16 | 0 | 0 | 1 | `NOT_VERIFIED` |
-| Verificación y evidencia | 16 | 16 | 16 | 0 | 0 | 0 | `SATISFIED` |
+| Propósito y restricciones | 20 | 17 | 13 | 0 | 0 | 4 | `NOT_VERIFIED` |
+| Publicación | 19 | 19 | 17 | 0 | 0 | 2 | `NOT_VERIFIED` |
+| Verificación y evidencia | 15 | 15 | 14 | 1 | 0 | 0 | `PARTIAL` |
 | Inventario y disposición | 2 | 2 | 2 | 0 | 0 | 0 | `SATISFIED` |
-| Fundamentos de Kaupamex | 20 | 20 | 17 | 3 | 0 | 0 | `PARTIAL` |
+| Fundamentos de Kaupamex | 19 | 19 | 15 | 4 | 0 | 0 | `PARTIAL` |
 | Base cognitiva | 3 | 3 | 3 | 0 | 0 | 0 | `SATISFIED` |
-| Metodologías | 14 | 14 | 13 | 1 | 0 | 0 | `PARTIAL` |
+| Metodologías | 13 | 13 | 12 | 1 | 0 | 0 | `PARTIAL` |
 | Negocio y producto | 3 | 3 | 2 | 1 | 0 | 0 | `PARTIAL` |
-| Modelo comercial | 3 | 3 | 3 | 0 | 0 | 0 | `SATISFIED` |
+| Modelo comercial | 2 | 2 | 2 | 0 | 0 | 0 | `SATISFIED` |
 | Jerarquía de requisitos | 8 | 8 | 5 | 3 | 0 | 0 | `PARTIAL` |
 | Casos de uso y flujos | 4 | 4 | 2 | 2 | 0 | 0 | `PARTIAL` |
 | Derivación de FR | 10 | 10 | 9 | 0 | 1 | 0 | `NONCOMPLIANT` |
 | Trazabilidad | 6 | 6 | 5 | 1 | 0 | 0 | `PARTIAL` |
 | Modelos de análisis | 12 | 12 | 5 | 6 | 0 | 1 | `PENDING` |
-| Arquitectura documental | 22 | 22 | 22 | 0 | 0 | 0 | `SATISFIED` |
+| Arquitectura documental | 21 | 21 | 20 | 1 | 0 | 0 | `PARTIAL` |
 | Gobernanza | 3 | 3 | 3 | 0 | 0 | 0 | `SATISFIED` |
-| Planificación | 10 | 10 | 10 | 0 | 0 | 0 | `SATISFIED` |
+| Planificación | 11 | 11 | 11 | 0 | 0 | 0 | `SATISFIED` |
 | Procedencia | 1 | 1 | 1 | 0 | 0 | 0 | `SATISFIED` |
 | Arquitectura existente | 4 | 4 | 4 | 0 | 0 | 0 | `SATISFIED` |
 | Preservación funcional | 3 | 3 | 3 | 0 | 0 | 0 | `SATISFIED` |
-| FFmpeg | 11 | 11 | 10 | 0 | 0 | 1 | `DEFERRED` |
+| FFmpeg | 10 | 10 | 9 | 0 | 0 | 1 | `DEFERRED` |
 | Dependencias externas | 1 | 1 | 1 | 0 | 0 | 0 | `SATISFIED` |
 | Pruebas | 3 | 3 | 3 | 0 | 0 | 0 | `SATISFIED` |
 | Gates | 1 | 1 | 1 | 0 | 0 | 0 | `SATISFIED` |
 | Hooks | 1 | 1 | 1 | 0 | 0 | 0 | `SATISFIED` |
 | Clon limpio | 1 | 1 | 1 | 0 | 0 | 0 | `SATISFIED` |
-| Condiciones de cierre | 8 | 8 | 6 | 2 | 0 | 0 | `PARTIAL` |
+| Condiciones de cierre | 8 | 8 | 7 | 1 | 0 | 0 | `PARTIAL` |
+| Reconciliación de instrucciones | 11 | 11 | 9 | 2 | 0 | 0 | `PARTIAL` |
 | Investigación externa | 10 | 10 | 10 | 0 | 0 | 0 | `SATISFIED` |
-| Reconciliación de instrucciones | 10 | 10 | 9 | 1 | 0 | 0 | `PARTIAL` |
 | Normativa de referencia | 2 | 2 | 2 | 0 | 0 | 0 | `SATISFIED` |
 | Thyrox | 11 | 11 | 9 | 2 | 0 | 0 | `PARTIAL` |
-| Productos de trabajo | 7 | 7 | 6 | 1 | 0 | 0 | `PARTIAL` |
+| Productos de trabajo | 7 | 7 | 5 | 2 | 0 | 0 | `PARTIAL` |
 | Aplicabilidad | 6 | 6 | 6 | 0 | 0 | 0 | `SATISFIED` |
 | Investigación por lotes | 4 | 4 | 4 | 0 | 0 | 0 | `SATISFIED` |
 | Sphinx | 7 | 7 | 7 | 0 | 0 | 0 | `SATISFIED` |
@@ -178,10 +178,10 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
 | I100-65 | 1.0.0, §65 | Obligación | Sin pérdida ni apropiación de datos por el cambio de identidad, y sin usar datos reales en las pruebas | Preservación funcional | `SATISFIED` | [ADR-0037, datos existentes](../architecture/decisions/adr-0037-product-identity-ehangor.md#datos-existentes-del-predecesor-65); `tests/job_storage/test_predecessor_queue_database.py`; `tests/real_environment_guard.py` | — |
 | I100-66 | 1.0.0, §66; criterio en §89; reiterada en 1.1.0, §62, y en parte en 1.1.1, §84 | Obligación | FFmpeg fuera de `vendor/` y de Git LFS, con los mecanismos para resolverlo y cualificarlo | FFmpeg | `SATISFIED` | ADR-0038; 0 binarios versionados ([registro de dependencias, §4](../engineering/dependency-register.md#4-estado-de-ffmpeg-110)) | — |
 | I100-67 | 1.0.0, §67 | Entregable | Inventario de dependencias con sus doce atributos | Dependencias externas | `SATISFIED` | [Registro de dependencias, §1](../engineering/dependency-register.md#1-registro) | — |
-| I100-68 | 1.0.0, §68; criterio en §89 | Obligación | Reutilizar los mecanismos existentes de ffmpeg sin administrador general de dependencias | FFmpeg | `SATISFIED` | El localizador de ADR-0006 se conserva; la build gestionada es su segundo paso | — |
+| I100-68 | 1.0.0, §68; criterio en §89; reiterada en 1.1.0, §62 | Obligación | Reutilizar los mecanismos existentes de ffmpeg sin administrador general de dependencias | FFmpeg | `SATISFIED` | El localizador de ADR-0006 se conserva; la build gestionada es su segundo paso | — |
 | I100-69 | 1.0.0, §69; criterio en §89 | Obligación | Identificar la build exacta, sus hashes, licencias, código fuente y bibliotecas, sin presumir su adecuación comercial | FFmpeg | `SATISFIED` | `third_party/ffmpeg/SOURCE.md`; la adecuación comercial queda abierta (H-10, [registro, §3](../engineering/dependency-register.md#3-pendiente-de-cualificación)) | — |
-| I100-70 | 1.0.0, §70; criterio en §89 | Obligación | Alternativa mínima reproducible sin binarios en el repositorio ni `latest` como garantía | FFmpeg | `SATISFIED` | `scripts/acquire_ffmpeg.py` con release fechada y SHA-256 del manifiesto | — |
-| I100-71 | 1.0.0, §71 | Restricción | Implementar solo lo indispensable para ffmpeg y dejar como trabajo futuro el resto | FFmpeg | `SATISFIED` | Cambios limitados a la obtención y la verificación (I100-05a) | — |
+| I100-70 | 1.0.0, §70; criterio en §89; reiterada en 1.1.0, §62 | Obligación | Alternativa mínima reproducible sin binarios en el repositorio ni `latest` como garantía | FFmpeg | `SATISFIED` | `scripts/acquire_ffmpeg.py` con release fechada y SHA-256 del manifiesto | — |
+| I100-71 | 1.0.0, §71; reiterada en 1.1.0, §62 | Restricción | Implementar solo lo indispensable para ffmpeg y dejar como trabajo futuro el resto | FFmpeg | `SATISFIED` | Cambios limitados a la obtención y la verificación (I100-05a) | — |
 | I100-72a | 1.0.0, §72; criterio en §89 | Obligación | Comprobar las capacidades de ffmpeg del alcance implementado en el entorno disponible y declarar la ausencia de Windows | FFmpeg | `SATISFIED` | [Registro de dependencias, §2](../engineering/dependency-register.md#2-equivalencia-de-ffmpeg-72): unión, extracción de audio, integridad y cancelación en Linux (`tests/command_line/test_run_command.py`, `tests/workers`); remux fuera del alcance implementado; declaración de la ausencia de Windows | — |
 | I100-72b | 1.0.0, §72; criterio en §89 y en el estado objetivo del §96 | Obligación | Capacidades de la build gestionada y Job Objects en Windows real | FFmpeg | `DEFERRED` | El §72 y el §83 de la 1.0.0 prohíben la campaña general de Windows; se ejecuta una sola vez al terminar la implementación ([plan de E2, §7](iteration-plan-e2.md#7-campaña-final-de-validación-en-windows)) | Campaña final de Windows (T42), no autorizada |
 | I100-73 | 1.0.0, §73 | Obligación | Retirar Git LFS del sucesor si no es necesario y conservarlo en el predecesor | FFmpeg | `SATISFIED` | Sin `.gitattributes` ni `filter=lfs`; `pre-push` sin Git LFS (`test_push_does_not_depend_on_git_lfs`) | — |
@@ -206,87 +206,89 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
 | I100-96 | 1.0.0, §96 | Criterio | Informar el estado de cierre con estados reales, sin declarar `VERIFIED` sin evidencia | Condiciones de cierre | `SATISFIED` | [Informe final, §3](succession/final-report.md#3-estado-de-cierre-96): `functional_equivalence` verificado en Linux y Windows `NOT_VERIFIED`. Los componentes del estado objetivo se evalúan en sus obligaciones (Windows: I100-72b) | — |
 | I100-97a | 1.0.0, §97 | Entregable | Concluir con una propuesta fundamentada para la siguiente fase | Planificación | `SATISFIED` | [Plan de continuidad, §5](continuity-plan.md#5-propuesta-para-la-siguiente-fase-no-iniciada) | — |
 | I100-97b | 1.0.0, §97 | Restricción | No iniciar la siguiente fase | Planificación | `SATISFIED` | Ningún commit entre `050afa5` y el primero de la 1.1.0 (`18a2de0`); la propuesta se declara no iniciada | — |
-| I110-01 | 1.1.0, §1 | Apartado | Objetivo principal | Propósito y restricciones | `NOT_APPLICABLE` | Propósito | — |
-| I110-02 | 1.1.0, §2 | Apartado | Objetivos específicos | Propósito y restricciones | `NOT_APPLICABLE` | Objetivos desarrollados después | — |
-| I110-03 | 1.1.0, §3 | Obligación | Identidad del producto | Identidad | `SATISFIED` | Sin cambios de identidad | — |
-| I110-04 | 1.1.0, §4 | Restricción | Restricciones generales | Propósito y restricciones | `SATISFIED` | Sin subagentes, E3, móviles ni dependencias nuevas | — |
-| I110-05 | 1.1.0, §5 | Restricción | Continuidad de ejecución | Propósito y restricciones | `SATISFIED` | Ejecución continua | — |
-| I110-06 | 1.1.0, §6 | Actividad | Estado del repositorio | Consolidación del predecesor | `SATISFIED` | Informe 1.1.0, respuesta 1 | — |
-| I110-07 | 1.1.0, §7 | Actividad | Recuperación de investigaciones pendientes | Investigación externa | `SATISFIED` | Investigaciones localizadas en su rama | — |
-| I110-08 | 1.1.0, §8 | Obligación | Cualificación de las investigaciones existentes | Investigación externa | `SATISFIED` | Clasificación del conocimiento en cada investigación; H-13 | — |
-| I110-09 | 1.1.0, §9 | Obligación | Preservación y publicación | Publicación | `SATISFIED` | `bb96157` integrado | — |
-| I110-10 | 1.1.0, §10 | Actividad | Recuperación de las obligaciones originales | Reconciliación de instrucciones | `SATISFIED` | Obligaciones reconstruidas del texto de la 1.0.0 | — |
-| I110-11 | 1.1.0, §11 | Entregable | Matriz canónica de cumplimiento | Reconciliación de instrucciones | `SATISFIED` | Esta matriz; en la 1.1.0 solo por ámbitos, completada con obligaciones individuales | — |
-| I110-12 | 1.1.0, §12 | Entregable | Reconciliación cuantitativa | Reconciliación de instrucciones | `SATISFIED` | Reconciliación cuantitativa (§4) | — |
-| I110-13 | 1.1.0, §13 | Actividad | Obtención de la referencia | Fundamentos de Kaupamex | `SATISFIED` | Referencia comprobada | — |
-| I110-14 | 1.1.0, §14 | Obligación | Alcance obligatorio del análisis | Fundamentos de Kaupamex | `SATISFIED` | Árbol inventariado por elemento con estado ([inventario](../knowledge-base/research/kaupamex-inventory.md)); resuelto en la 1.1.1 (I111-19) | — |
-| I110-15 | 1.1.0, §15 | Entregable | Inventario de la base cognitiva | Fundamentos de Kaupamex | `SATISFIED` | Cobertura con denominadores (análisis, §7) | — |
-| I110-16 | 1.1.0, §16 | Obligación | Fundamentos FND_00–FND_10 | Fundamentos de Kaupamex | `SATISFIED` | Análisis, §10 | — |
-| I110-17 | 1.1.0, §17 | Obligación | Normativa y estándares | Normativa de referencia | `SATISFIED` | 54 / 54 elementos de normativa con estado; resuelto en la 1.1.1 (I111-21) | — |
-| I110-18 | 1.1.0, §18 | Obligación | Plantillas y productos reales | Fundamentos de Kaupamex | `SATISFIED` | Análisis, §9 | — |
-| I110-19 | 1.1.0, §19 | Obligación | Reconstrucción de la cadena metodológica | Fundamentos de Kaupamex | `SATISFIED` | Análisis, §11 | — |
-| I110-20 | 1.1.0, §20 | Obligación | Fuentes y marcos | Metodologías | `SATISFIED` | Integración de marcos, §5 | — |
-| I110-21 | 1.1.0, §21 | Obligación | BABOK | Metodologías | `SATISFIED` | Integración de marcos, §7 | — |
-| I110-22 | 1.1.0, §22 | Obligación | PMBOK 8 | Metodologías | `SATISFIED` | Integración de marcos, §8 | — |
-| I110-23 | 1.1.0, §23 | Obligación | UML, GRAPPLE y modelado de negocios | Metodologías | `SATISFIED` | Figuras inspeccionadas visualmente en la 1.1.1 (I111-28) | — |
-| I110-24 | 1.1.0, §24 | Obligación | COSMIC | Metodologías | `SATISFIED` | Integración de marcos, §10 | — |
-| I110-25 | 1.1.0, §25 | Obligación | Clean Code y fundamentos arquitectónicos | Metodologías | `SATISFIED` | Integración de marcos, §11 | — |
-| I110-26 | 1.1.0, §26 | Obligación | Naturaleza de la investigación | Thyrox | `SATISFIED` | Análisis de Thyrox, §2 | — |
-| I110-27 | 1.1.0, §27 | Obligación | Inspección de mecanismos | Thyrox | `PARTIAL` | Mecanismos priorizados con interfaz, dependencias y pruebas en la 1.1.1 (I111-33) | Ver I111-33 |
-| I110-28 | 1.1.0, §28 | Obligación | Verificadores documentales candidatos | Thyrox | `SATISFIED` | Análisis de Thyrox, §3 | — |
-| I110-29 | 1.1.0, §29 | Obligación | Mecanismos adicionales de investigación prioritaria | Thyrox | `SATISFIED` | Análisis de Thyrox, §3 | — |
-| I110-30 | 1.1.0, §30 | Obligación | Contratos Provider–Consumer | Thyrox | `SATISFIED` | Análisis de Thyrox, §5 | — |
-| I110-31 | 1.1.0, §31 | Entregable | Responsabilidad de la investigación | Investigación externa | `SATISFIED` | [Metodología](../knowledge-base/methodology/external-research.md) | — |
-| I110-32 | 1.1.0, §32 | Obligación | Tipos de conocimiento | Investigación externa | `SATISFIED` | Ídem, §2 | — |
-| I110-33 | 1.1.0, §33 | Obligación | Secuencia de investigación | Investigación externa | `SATISFIED` | Ídem, §3 | — |
-| I110-34 | 1.1.0, §34 | Obligación | Investigación de repositorios externos | Investigación externa | `SATISFIED` | Ídem, §4 | — |
-| I110-35 | 1.1.0, §35 | Obligación | Afirmaciones de ausencia | Investigación externa | `SATISFIED` | Ídem, §5 | — |
-| I110-36 | 1.1.0, §36 | Obligación | Aplicación a las investigaciones existentes | Investigación externa | `SATISFIED` | Ídem, §7 | — |
-| I110-37 | 1.1.0, §37 | Obligación | Objetivo | Productos de trabajo | `SATISFIED` | [Modelo de productos](../knowledge-base/methodology/work-product-model.md) | — |
-| I110-38 | 1.1.0, §38 | Obligación | Inventario candidato | Productos de trabajo | `SATISFIED` | Ídem, §2 | — |
-| I110-39 | 1.1.0, §39 | Obligación | Contrato de cada producto de trabajo | Productos de trabajo | `SATISFIED` | Ídem, §3 | — |
-| I110-40 | 1.1.0, §40 | Obligación | Relaciones semánticas | Trazabilidad | `SATISFIED` | Relaciones, §4 | — |
-| I110-41 | 1.1.0, §41 | Restricción | Preservación de autoridades existentes | Jerarquía de requisitos | `SATISFIED` | Ningún identificador ni estado cambiado | — |
-| I110-42 | 1.1.0, §42 | Obligación | Requisitos funcionales preliminares | Derivación de FR | `SATISFIED` | FR, §4.1 | — |
-| I110-43 | 1.1.0, §43 | Obligación | Cobertura semántica | Derivación de FR | `SATISFIED` | FR, §4.2 | — |
-| I110-44 | 1.1.0, §44 | Obligación | Cualificación de los FR | Derivación de FR | `SATISFIED` | FR, §4.3 y §4.4 | — |
-| I110-45 | 1.1.0, §45 | Obligación | Restricciones externas cambiantes | Jerarquía de requisitos | `SATISFIED` | Investigación externa, §6; H-16 | — |
-| I110-46 | 1.1.0, §46 | Obligación | Inventario documental actual | Arquitectura documental | `SATISFIED` | Estrategia documental, §1 | — |
-| I110-47 | 1.1.0, §47 | Obligación | Dirección documental hacia reStructuredText | Arquitectura documental | `SATISFIED` | Estrategia documental, §4 | — |
-| I110-48 | 1.1.0, §48 | Obligación | Preparación de verificadores | Arquitectura documental | `SATISFIED` | Estrategia documental, §3; rechazo de población vacía | — |
-| I110-49 | 1.1.0, §49 | Obligación | Sphinx y PlantUML | Arquitectura documental | `SATISFIED` | Estrategia documental, §6 | — |
-| I110-50 | 1.1.0, §50 | Obligación | Organización documental candidata | Arquitectura documental | `SATISFIED` | Estrategia documental, §7 | — |
-| I110-51 | 1.1.0, §51 | Obligación | Contrato de veredictos | Verificación y evidencia | `SATISFIED` | Modelo de verificación, §2 | — |
-| I110-52 | 1.1.0, §52 | Obligación | Cobertura de verificadores | Verificación y evidencia | `SATISFIED` | Ídem, §3 | — |
-| I110-53 | 1.1.0, §53 | Obligación | Stop-on-error | Verificación y evidencia | `SATISFIED` | Ídem, §4 | — |
-| I110-54 | 1.1.0, §54 | Obligación | Verificación incremental e integral | Verificación y evidencia | `SATISFIED` | Ídem, §5 | — |
-| I110-55 | 1.1.0, §55 | Obligación | Pruebas negativas | Verificación y evidencia | `SATISFIED` | Ídem, §7; 8 pruebas negativas nuevas | — |
-| I110-56 | 1.1.0, §56 | Obligación | Investigación de antecedentes | Verificación y evidencia | `SATISFIED` | Ídem, §6 | — |
-| I110-57 | 1.1.0, §57 | Obligación | Transformación de hallazgos en prevención | Verificación y evidencia | `SATISFIED` | Ídem, §6 | — |
-| I110-58 | 1.1.0, §58 | Obligación | Clasificaciones | Aplicabilidad | `SATISFIED` | [Matriz de aplicabilidad](../knowledge-base/research/applicability-matrix.md) | — |
-| I110-59 | 1.1.0, §59 | Obligación | Información mínima | Aplicabilidad | `SATISFIED` | Ídem, §2 y §3 | — |
-| I110-60 | 1.1.0, §60 | Obligación | Dimensiones independientes | Aplicabilidad | `SATISFIED` | Ídem, §1 | — |
-| I110-61 | 1.1.0, §61 | Obligación | Reconciliación de la obligación original | FFmpeg | `SATISFIED` | Registro de dependencias, §4 | — |
-| I110-62 | 1.1.0, §62 | Obligación | Dirección de tratamiento | FFmpeg | `SATISFIED` | Ídem | — |
-| I110-63 | 1.1.0, §63 | Obligación | Alcance estratégico del producto | Planificación | `SATISFIED` | Plan de continuidad, §7 | — |
-| I110-64 | 1.1.0, §64 | Obligación | Modelo comercial | Modelo comercial | `SATISFIED` | Plan de continuidad, §7 | — |
-| I110-65 | 1.1.0, §65 | Obligación | Horizontes y unidades existentes | Planificación | `SATISFIED` | Plan de continuidad, §7 | — |
-| I110-66 | 1.1.0, §66 | Obligación | Reconciliación de pendientes | Gobernanza | `SATISFIED` | Plan de continuidad, §8 | — |
-| I110-67 | 1.1.0, §67 | Obligación | Secuencia candidata | Planificación | `SATISFIED` | Plan de continuidad, §6 | — |
-| I110-68 | 1.1.0, §68 | Obligación | Criterios de secuenciación | Planificación | `SATISFIED` | Plan de continuidad, §6 | — |
-| I110-69 | 1.1.0, §69 | Entregable | Entregables obligatorios | Publicación | `SATISFIED` | Informe 1.1.0 | — |
-| I110-70 | 1.1.0, §70 | Obligación | Metadatos | Arquitectura documental | `SATISFIED` | Encabezados de responsabilidad y estado | — |
-| I110-71 | 1.1.0, §71 | Criterio | Reconciliación | Reconciliación de instrucciones | `SATISFIED` | Informe 1.1.0, §2 | — |
-| I110-72 | 1.1.0, §72 | Criterio | Investigación | Fundamentos de Kaupamex | `PARTIAL` | Cobertura medida por elemento; un elemento examinado en parte (I111-20) | Ver I111-20 |
-| I110-73 | 1.1.0, §73 | Criterio | Metodología | Metodologías | `SATISFIED` | Integración de marcos y modelo de productos | — |
-| I110-74 | 1.1.0, §74 | Criterio | Documentación | Arquitectura documental | `SATISFIED` | Construcción y verificadores | — |
-| I110-75 | 1.1.0, §75 | Criterio | Calidad y publicación | Publicación | `SATISFIED` | Informe 1.1.0, §6 | — |
-| I110-76 | 1.1.0, §76 | Entregable | Informe cuantitativo | Publicación | `SATISFIED` | Informe 1.1.0, §1 | — |
-| I110-77 | 1.1.0, §77 | Entregable | Informe de cumplimiento | Publicación | `SATISFIED` | Informe 1.1.0, §2 | — |
-| I110-78 | 1.1.0, §78 | Entregable | Informe de aplicabilidad | Publicación | `SATISFIED` | Informe 1.1.0, §3 | — |
-| I110-79 | 1.1.0, §79 | Entregable | Preguntas obligatorias | Publicación | `SATISFIED` | Informe 1.1.0, §4 | — |
-| I110-80 | 1.1.0, §80 | Criterio | Estado objetivo | Condiciones de cierre | `PARTIAL` | Referencia de Kaupamex cubierta por elemento; método de derivación cualificado, sin aplicar a los 133 FR | Ver I111-20 y la atomización (1.5.0) |
-| I110-81 | 1.1.0, §81 | Apartado | Directiva final | Propósito y restricciones | `NOT_APPLICABLE` | Directiva final | — |
+| I110-03a | 1.1.0, §3; reiterada en 1.1.1, §4 | Obligación | Identificadores técnicos en inglés | Identidad | `SATISFIED` | Extracción con `ast` de los identificadores de `ehangor/`, `scripts/` y `tests/` (2026-11-27): 2 643 identificadores en 174 archivos, 1 372 componentes revisados uno a uno, ninguno en español | — |
+| I110-03b | 1.1.0, §3; reiterada en 1.1.1, §4 | Obligación | Documentación explicativa en español técnico, sin traducciones artificiales, ambigüedades terminológicas ni spanglish innecesario | Identidad | `NOT_VERIFIED` | Los documentos propios están en español; no hay una revisión terminológica registrada que permita afirmar la ausencia de spanglish o de traducciones artificiales | Revisión terminológica con un criterio escrito (normativa propia de la 1.2.0) |
+| I110-04a | 1.1.0, §4 | Restricción | Durante la 1.1.0: sin E3, capacidades nuevas, móviles, frameworks, motor multimedia, LibVLC como dependencia, rediseño técnico, cambios de concurrencia, persistencia o ejecución, estados de aprobación ni UC canónicos nuevos | Propósito y restricciones | `SATISFIED` | `git diff 050afa5 5e1af48 -- ehangor pyproject.toml uv.lock`: vacío; UC 38 / 3 / 2 sin cambios | — |
+| I110-04b | 1.1.0, §4 | Restricción | Sin campaña general de Windows | Propósito y restricciones | `SATISFIED` | Ninguna ejecución de Windows registrada después del 2026-11-25 ([resultados de T42](t42-results.md)) | — |
+| I110-04c | 1.1.0, §4 | Restricción | Sin crear TASK automáticamente a partir de hallazgos | Propósito y restricciones | `SATISFIED` | Los hallazgos nuevos de la 1.1.0 (H-13 a H-22) se registran con disposición en el [registro](../requirements/traceability.md#6-solicitudes-de-cambio-y-hallazgos), sin TASK | — |
+| I110-04d | 1.1.0, §4 | Restricción | Sin modificar `kaupamex-docs`, Thyrox ni el predecesor | Propósito y restricciones | `SATISFIED` | `git ls-remote` (2026-11-27): `feature/vm-x2hokp-orm-root` en `8fa9ef9`, Thyrox `develop` en `59dfd02` y el predecesor en `d40f2d1`, los commits registrados; vale para esas ramas | — |
+| I110-04e | 1.1.0, §4 | Restricción | Publicación sin push forzado y sin reescribir commits publicados | Publicación | `SATISFIED` | `195d6fe` y `5e1af48`, publicados según el [informe de la 1.1.0, §6](succession/report-1-1-0.md#6-publicación-y-clon-limpio), son antecesores de `origin/main` | — |
+| I110-04f | 1.1.0, §4 | Restricción | Sin `--no-verify` | Publicación | `NOT_VERIFIED` | Omitir los hooks no deja rastro en Git. Indicio, no prueba: los mensajes pasan `check_commit_message.py` | No comprobable a posteriori |
+| I110-04g | 1.1.0, §4 | Restricción | Sin directorios vacíos, documentos de marcador ni mecanismos redundantes | Propósito y restricciones | `SATISFIED` | Los documentos nuevos de la 1.1.0 tienen contenido propio; los controles nuevos amplían el verificador existente (`80dd76f`, `a33b961`) | — |
+| I110-04h | 1.1.0, §4 | Restricción | Sin publicar credenciales, configuraciones privadas, cookies ni datos operativos | Propósito y restricciones | `SATISFIED` | `git diff --name-only 050afa5 5e1af48`: solo documentos, el verificador y sus pruebas | — |
+| I110-04i | 1.1.0, §4 | Restricción | Sin subagentes | Propósito y restricciones | `NOT_VERIFIED` | Conducta de la ejecución que no deja rastro en el repositorio ni en Git | No comprobable a posteriori |
+| I110-05a | 1.1.0, §5 | Obligación | Ejecución progresiva y autónoma, con las decisiones que requieren aprobación identificadas y sin sustituir entregables por propuestas | Reconciliación de instrucciones | `SATISFIED` | Seis commits en dos ramas ([informe, §6](succession/report-1-1-0.md#6-publicación-y-clon-limpio)); decisiones que requieren aprobación en el [plan de continuidad, §8](continuity-plan.md#8-pendientes-reconciliados-110-66); entregables del §69 presentes (I110-69) | — |
+| I110-05b | 1.1.0, §5 | Restricción | Sin solicitar autorizaciones intermedias | Propósito y restricciones | `NOT_VERIFIED` | Conducta de la ejecución que no deja rastro en el repositorio ni en Git | No comprobable a posteriori |
+| I110-06 | 1.1.0, §6; criterio en §71 | Actividad | Verificar el estado real del repositorio con la línea base `050afa5` como referencia | Consolidación del predecesor | `SATISFIED` | [Informe de la 1.1.0, respuesta 1](succession/report-1-1-0.md#4-respuestas-79): HEAD, `main` y `origin/main` en `050afa5…`, sin stashes ni cambios preparados | — |
+| I110-07 | 1.1.0, §7; criterio en §71 | Actividad | Recuperar las investigaciones de Android 17 y su ubicación real | Investigación externa | `SATISFIED` | [Informe, respuestas 2 y 3](succession/report-1-1-0.md#4-respuestas-79); rama remota `analyze-libvlcsharp-android` en `bb96157` | — |
+| I110-08 | 1.1.0, §8 | Obligación | Cualificar las investigaciones distinguiendo hechos, evidencias, inferencias, hipótesis, ausencias y limitaciones | Investigación externa | `SATISFIED` | Clasificación del conocimiento en [LibVLCSharp, §5](../knowledge-base/research/libvlcsharp-android-17.md#5-clasificación-del-conocimiento) y [vlc-android, §5](../knowledge-base/research/vlc-android-android-17.md#5-clasificación-del-conocimiento); «Android 17» frente a «API 17» en sus §1; H-13 | — |
+| I110-09 | 1.1.0, §9; criterio en §71 | Actividad | Preservar y publicar las investigaciones e integrarlas en `main` | Publicación | `SATISFIED` | `bb96157` es antecesor de `origin/main` | — |
+| I110-10 | 1.1.0, §10; criterio en §71 | Actividad | Reconstruir las obligaciones de la 1.0.0 desde su texto, sin afirmar las que no se puedan establecer | Reconciliación de instrucciones | `SATISFIED` | Reconstruidas del texto de la 1.0.0; en la 1.2.0, por obligación individual (filas `I100-…`) | — |
+| I110-11a | 1.1.0, §11; criterio en §71; reiterada en parte en 1.1.1, §13 | Entregable | Matriz canónica de cumplimiento con los siete estados, sin usar la existencia de un documento, una prueba ajena o la publicación como evidencia | Reconciliación de instrucciones | `SATISFIED` | Esta matriz: siete estados (§1) y criterios de evidencia admisible aplicados fila por fila en la revisión de la 1.2.0 | — |
+| I110-11b | 1.1.0, §11; reiterada en parte en 1.1.1, §12 | Entregable | Cada registro con sus doce campos: obligación, procedencia, alcance, producto esperado y encontrado, estado, evidencia, limitaciones, brecha, acción, dependencias y criterio de aceptación | Reconciliación de instrucciones | `PARTIAL` | Ocho columnas: obligación, procedencia, tipo, ámbito, estado, evidencia (con producto y limitaciones) y pendiente (con brecha, acción y criterio de resolución) | Dependencias y producto esperado por obligación; el verificador exige ocho columnas, así que irían en «Pendiente» o en un cambio del verificador (frente del 1.2.0, §82) |
+| I110-12 | 1.1.0, §12 | Actividad | Recalcular las poblaciones sin mezclar flujos, pasos, escenarios, obligaciones, requisitos, criterios, pruebas ni evidencias | Reconciliación de instrucciones | `SATISFIED` | Poblaciones del producto en el §5.2; apartados y obligaciones separados en el §5.1 desde la 1.2.0 (hasta entonces, «obligaciones» eran apartados) | — |
+| I110-13 | 1.1.0, §13 | Actividad | Localizar la referencia de Kaupamex y registrar repositorio, rama, commit, fecha, estado, alcance y limitaciones | Fundamentos de Kaupamex | `SATISFIED` | [Análisis, §7](../knowledge-base/research/kaupamex-analysis.md#7-referencia-y-cobertura-110) | — |
+| I110-14 | 1.1.0, §14; criterio en §72 | Obligación | Inspeccionar íntegramente la base cognitiva e investigar las áreas relacionadas, con atención a `normativa/`, `requisitos/metodologia/`, `negocio/`, `gestion/` y `arquitectura-tecnica/` | Fundamentos de Kaupamex | `PARTIAL` | Base cognitiva (224) y normativa (54) por elemento; `requisitos/`, `gestion/` y `arquitectura-tecnica/` muestreados; `requisitos/metodologia/` (12) y `negocio/` (5) solo inventariados ([análisis, §7](../knowledge-base/research/kaupamex-analysis.md#7-referencia-y-cobertura-110)) | Leer `requisitos/metodologia/` y `negocio/` o registrar por elemento por qué no hace falta |
+| I110-15 | 1.1.0, §15; criterio en §72 | Entregable | Inventario de la base cognitiva que distinga lo inspeccionado de lo inventariado, con métricas de cobertura de denominador explícito | Fundamentos de Kaupamex | `SATISFIED` | [Inventario](../knowledge-base/research/kaupamex-inventory.md) por elemento con estado y profundidad; denominadores en el [análisis, §7](../knowledge-base/research/kaupamex-analysis.md#7-referencia-y-cobertura-110) | — |
+| I110-16 | 1.1.0, §16 | Obligación | Revisar FND_00 a FND_10 con sus trece atributos | Fundamentos de Kaupamex | `SATISFIED` | [Análisis, §10](../knowledge-base/research/kaupamex-analysis.md#10-fundamentos-por-atributo-110-16) | — |
+| I110-17 | 1.1.0, §17 | Obligación | Reconstruir la estructura normativa de Kaupamex y su jerarquía de autoridades, sin adoptar sus políticas | Normativa de referencia | `SATISFIED` | [Análisis, §8](../knowledge-base/research/kaupamex-analysis.md#8-estructura-normativa-110) y [§13](../knowledge-base/research/kaupamex-analysis.md#13-normativa-cómo-se-establece-aplica-modifica-y-verifica-111); 54 de 54 elementos con estado | — |
+| I110-18 | 1.1.0, §18; criterio en §72 | Obligación | Ejemplos reales de los diecisiete productos del §18, contrastados con su fundamento, plantilla y verificador | Fundamentos de Kaupamex | `PARTIAL` | [Análisis, §9](../knowledge-base/research/kaupamex-analysis.md#9-plantillas-frente-a-productos-reales-110) y [§14](../knowledge-base/research/kaupamex-analysis.md#14-ejemplos-reales-ampliados-111-22): objetivos, BR, BReq, UC, FR, RNF, criterios, matrices, solicitudes, hallazgos, decisiones, riesgos y evidencia; modelos de dominio y de comportamiento buscados y no localizados | Requisitos de stakeholders y requisitos suplementarios: un ejemplo o la ausencia registrada con su búsqueda |
+| I110-19 | 1.1.0, §19 | Obligación | Reconstruir la cadena metodológica con las relaciones demostradas y las brechas | Fundamentos de Kaupamex | `SATISFIED` | [Análisis, §11](../knowledge-base/research/kaupamex-analysis.md#11-cadena-metodológica-110-19) | — |
+| I110-20 | 1.1.0, §20; criterio en §72; reiterada en parte en 1.1.1, §25 | Obligación | Clasificar las fuentes y marcos por su tipo de consulta, sin metodologías independientes ni citas inventadas | Metodologías | `SATISFIED` | [Integración de marcos, §5](../knowledge-base/methodology/framework-integration.md#5-cualificación-de-las-fuentes-110-20) | — |
+| I110-21 | 1.1.0, §21 | Obligación | Profundizar en BABOK para un producto existente que evoluciona | Metodologías | `SATISFIED` | [Integración, §7](../knowledge-base/methodology/framework-integration.md#7-babok-v3-para-un-producto-existente-21) | — |
+| I110-22 | 1.1.0, §22 | Obligación | Prácticas de PMBOK 8 y autoridades de negocio, producto, proyecto, versión, iteración y paquete | Metodologías | `SATISFIED` | [Integración, §8](../knowledge-base/methodology/framework-integration.md#8-pmbok-8-22) | — |
+| I110-23 | 1.1.0, §23 | Obligación | UML, GRAPPLE y modelado de negocios, incluidas las figuras, sin comprometer la arquitectura | Metodologías | `SATISFIED` | [Integración, §9](../knowledge-base/methodology/framework-integration.md#9-uml-grapple-y-modelado-de-negocios-23); figuras inspeccionadas visualmente en la 1.1.1 ([§14](../knowledge-base/methodology/framework-integration.md#14-uml-en-24-horas-parte-ii-y-grapple-111-28)) | — |
+| I110-24 | 1.1.0, §24 | Obligación | Utilidad de COSMIC, sin medición definitiva | Metodologías | `SATISFIED` | [Integración, §10](../knowledge-base/methodology/framework-integration.md#10-cosmic-24) | — |
+| I110-25 | 1.1.0, §25 | Obligación | Preservar Clean Code y clasificar Kruchten y Rozanski & Woods para después, sin diseño objetivo | Metodologías | `SATISFIED` | [Integración, §11](../knowledge-base/methodology/framework-integration.md#11-clean-code-y-fundamentos-arquitectónicos-25) | — |
+| I110-26 | 1.1.0, §26; reiterada en 1.1.1, §30, y en el criterio del §95 | Restricción | Thyrox como Provider potencial: ehangor no es Consumer cualificado ni Thyrox dependencia de ejecución; cinco clases de dependencia diferenciadas | Thyrox | `SATISFIED` | [Thyrox, §2](../knowledge-base/research/thyrox-analysis.md#2-naturaleza-y-dependencias); ninguna referencia a Thyrox en `pyproject.toml`, `uv.lock`, `scripts/` ni `ehangor/` | — |
+| I110-27 | 1.1.0, §27; criterio en §72 | Obligación | Localizar los mecanismos de Thyrox y sus pruebas en las trece áreas | Thyrox | `PARTIAL` | [Thyrox, §1, §3 y §8](../knowledge-base/research/thyrox-analysis.md#3-mecanismos-inspeccionados) | Mecanismos de `src/hooks/` y `.githooks/` (como I111-33) |
+| I110-28 | 1.1.0, §28 | Obligación | Inspeccionar los verificadores RST candidatos con sus trece aspectos | Thyrox | `SATISFIED` | [Thyrox, §3](../knowledge-base/research/thyrox-analysis.md#3-mecanismos-inspeccionados) | — |
+| I110-29 | 1.1.0, §29 | Obligación | Investigar los mecanismos adicionales prioritarios | Thyrox | `SATISFIED` | [Thyrox, §3](../knowledge-base/research/thyrox-analysis.md#3-mecanismos-inspeccionados) | — |
+| I110-30 | 1.1.0, §30 | Obligación | Contrato Provider–Consumer de cada mecanismo candidato, sin copiar scripts ni modificar Thyrox | Thyrox | `SATISFIED` | [Thyrox, §5](../knowledge-base/research/thyrox-analysis.md#5-contratos-providerconsumer-y-aplicabilidad) | — |
+| I110-31 | 1.1.0, §31 | Entregable | Metodología propia de investigación que no modifique el alcance | Investigación externa | `SATISFIED` | [Metodología de investigación externa](../knowledge-base/methodology/external-research.md) | — |
+| I110-32 | 1.1.0, §32 | Obligación | Diferenciar los diez tipos de conocimiento | Investigación externa | `SATISFIED` | [Investigación externa, §2](../knowledge-base/methodology/external-research.md#2-tipos-de-conocimiento) | — |
+| I110-33 | 1.1.0, §33 | Obligación | Secuencia reproducible de investigación sin derivación obligatoria a requisitos | Investigación externa | `SATISFIED` | [Investigación externa, §3](../knowledge-base/methodology/external-research.md#3-secuencia) | — |
+| I110-34 | 1.1.0, §34 | Obligación | Procedimiento de dieciséis pasos para repositorios externos | Investigación externa | `SATISFIED` | [Investigación externa, §4](../knowledge-base/methodology/external-research.md#4-procedimiento-para-repositorios-externos) | — |
+| I110-35 | 1.1.0, §35 | Obligación | Criterios para las afirmaciones de ausencia, sin búsquedas truncadas como evidencia | Investigación externa | `SATISFIED` | [Investigación externa, §5](../knowledge-base/methodology/external-research.md#5-afirmaciones-de-ausencia) | — |
+| I110-36 | 1.1.0, §36 | Obligación | Aplicar la metodología a LibVLCSharp y vlc-android sin repetirlas | Investigación externa | `SATISFIED` | [Investigación externa, §7](../knowledge-base/methodology/external-research.md#7-aplicación-a-las-investigaciones-existentes) | — |
+| I110-37 | 1.1.0, §37 | Obligación | Establecer qué productos de trabajo necesita ehangor, sin confundirlos con archivos | Productos de trabajo | `SATISFIED` | [Modelo de productos de trabajo](../knowledge-base/methodology/work-product-model.md) | — |
+| I110-38 | 1.1.0, §38 | Obligación | Reconciliar el inventario candidato sin documentos artificiales | Productos de trabajo | `SATISFIED` | [Modelo de productos, §2](../knowledge-base/methodology/work-product-model.md#2-población-reconciliada): 29 productos; el requisito de stakeholder no se crea, con justificación | — |
+| I110-39 | 1.1.0, §39; reiterada en 1.1.1, §65 | Obligación | Contrato de cada producto de trabajo con sus campos, sin relaciones obligatorias sin fundamento | Productos de trabajo | `PARTIAL` | [Modelo de productos, §3](../knowledge-base/methodology/work-product-model.md#3-contratos) y [§7](../knowledge-base/methodology/work-product-model.md#7-campos-del-contrato-semántico-111-65): campos por producto; actualización, cambio y retirada como reglas comunes | Comprobar por producto si las reglas comunes de cambio y retirada bastan o necesita valores propios |
+| I110-40 | 1.1.0, §40 | Obligación | Reconciliar las doce relaciones semánticas con las existentes, sin sinónimos ni relaciones uno a uno forzadas | Trazabilidad | `SATISFIED` | [Relaciones, §4](../knowledge-base/traceability/semantic-relations.md#4-reconciliación-con-las-relaciones-de-la-instrucción-110); `refines` diferida | — |
+| I110-41 | 1.1.0, §41; criterio en §71; reiterada en 1.1.1, §85 | Restricción | Preservar identificadores y estados de UC, BR, BReq, FR, SUP, RNF, criterios, decisiones, riesgos, horizontes y unidades, sin aprobar, retirar ni reclasificar | Jerarquía de requisitos | `SATISFIED` | Recuentos del verificador sin cambios desde `050afa5` (§5.2); ningún cambio en `ehangor/` en la 1.1.0 ni en la 1.1.1 | — |
+| I110-42 | 1.1.0, §42 | Obligación | Determinar cómo se obtuvieron los FR, separando generación de derivación | Derivación de FR | `SATISFIED` | [FR, §4.1](../requirements/functional-requirements.md#41-cómo-se-obtuvieron-42) | — |
+| I110-43 | 1.1.0, §43 | Obligación | Procedimiento de cobertura semántica sin relación artificial entre pasos y FR | Derivación de FR | `SATISFIED` | [FR, §4.2](../requirements/functional-requirements.md#42-procedimiento-de-cobertura-semántica-43) | — |
+| I110-44 | 1.1.0, §44 | Obligación | Criterios de cualificación de los FR aplicados a una muestra, sin reconciliación masiva | Derivación de FR | `SATISFIED` | [FR, §4.3 y §4.4](../requirements/functional-requirements.md#43-criterios-de-cualificación-de-un-fr-44) | — |
+| I110-45 | 1.1.0, §45 | Obligación | Tratamiento metodológico de las restricciones externas cambiantes, con SUP-C13 como caso | Jerarquía de requisitos | `SATISFIED` | [Investigación externa, §6](../knowledge-base/methodology/external-research.md#6-restricciones-externas-cambiantes); la corrección de SUP-C13 es un cambio de requisito pendiente (H-16) | — |
+| I110-46 | 1.1.0, §46 | Actividad | Inventariar el árbol documental completo | Arquitectura documental | `SATISFIED` | [Estrategia documental, §1 y §2](../engineering/documentation-strategy.md#1-inventario-documental) | — |
+| I110-47 | 1.1.0, §47; criterio en §74 | Obligación | Dirección hacia RST como propuesta y estrategia verificable, sin conversión masiva | Arquitectura documental | `SATISFIED` | [Estrategia, §4 y §5](../engineering/documentation-strategy.md#4-dirección-hacia-restructuredtext); 0 documentos convertidos | — |
+| I110-48 | 1.1.0, §48 | Obligación | Analizar la dependencia del verificador respecto de Markdown y rechazar las poblaciones vacías | Arquitectura documental | `SATISFIED` | [Estrategia, §3](../engineering/documentation-strategy.md#3-dependencia-de-markdown-del-verificador); `80dd76f` (`test_an_empty_root_is_refused_without_a_verdict`) | — |
+| I110-49 | 1.1.0, §49 | Obligación | Analizar Sphinx, MyST, PlantUML y Mermaid sin sustituir diagramas por estética | Arquitectura documental | `SATISFIED` | [Estrategia, §6](../engineering/documentation-strategy.md#6-sphinx-plantuml-y-mermaid) | — |
+| I110-50 | 1.1.0, §50 | Obligación | Organización candidata y matriz de disposición para la reorganización futura | Arquitectura documental | `SATISFIED` | [Estrategia, §7](../engineering/documentation-strategy.md#7-organización-documental-candidata-110); [matriz de disposición](../engineering/document-disposition.md) | — |
+| I110-51 | 1.1.0, §51; reiterada en 1.1.1, §78 | Obligación | Cualificar el contrato `PASS` / `FAIL` / `REFUSED` y distinguir el fallo del producto del fallo del instrumento | Verificación y evidencia | `SATISFIED` | [Modelo de verificación, §2](../quality/verification-model.md#2-contrato-de-veredictos); los instrumentos nuevos de la 1.1.1 rehúsan con 2 | — |
+| I110-52 | 1.1.0, §52; reiterada en 1.1.1, §78 | Obligación | Cobertura de cada verificador y ningún `PASS` por ausencia inesperada | Verificación y evidencia | `SATISFIED` | [Modelo de verificación, §3](../quality/verification-model.md#3-cobertura-de-cada-verificador) | — |
+| I110-54 | 1.1.0, §54; reiterada en 1.1.1, §80 | Obligación | Separar niveles de verificación sin debilitar los gates finales y ejecutar el conjunto integral al concluir | Verificación y evidencia | `SATISFIED` | [Modelo de verificación, §5](../quality/verification-model.md#5-verificación-incremental-e-integral), con el nivel estructural de la 1.1.1 | — |
+| I110-55 | 1.1.0, §55 | Obligación | Pruebas negativas para los doce defectos del §55, cuando correspondan | Verificación y evidencia | `PARTIAL` | [Modelo de verificación, §7](../quality/verification-model.md#7-pruebas-negativas): detectados duplicados, referencias rotas, poblaciones vacías e incompletas, estados inconsistentes, fallo de gate y código de salida; parciales: relaciones inválidas, autoridades duplicadas y deriva de estado | Detección de `VERIFIES` inválidas (H-07) y de autoridades duplicadas fuera de las tablas generadas |
+| I110-56 | 1.1.0, §56 | Obligación | Recuperar los antecedentes de Kaupamex y Thyrox y su aplicabilidad | Verificación y evidencia | `SATISFIED` | [Modelo de verificación, §6](../quality/verification-model.md#6-lecciones-aprendidas-y-controles) | — |
+| I110-57 | 1.1.0, §57 | Obligación | Cadena hallazgo → causa → lección → control → verificación → evidencia | Verificación y evidencia | `SATISFIED` | [Modelo de verificación, §6](../quality/verification-model.md#6-lecciones-aprendidas-y-controles): control ejecutable o revisión por lección | — |
+| I110-58 | 1.1.0, §58 | Obligación | Clasificaciones de aplicabilidad, sin confundir no evaluado con pospuesto | Aplicabilidad | `SATISFIED` | [Matriz de aplicabilidad, §1](../knowledge-base/research/applicability-matrix.md#1-clasificaciones-y-dimensiones) | — |
+| I110-59 | 1.1.0, §59 | Obligación | Información mínima de cada registro de aplicabilidad | Aplicabilidad | `SATISFIED` | [Matriz de aplicabilidad, §2 y §3](../knowledge-base/research/applicability-matrix.md#2-identificación-y-contrato) | — |
+| I110-60 | 1.1.0, §60; reiterada en parte en 1.1.1, §82 | Obligación | Dimensiones independientes de aplicabilidad, implementación, cualificación, aprobación, prioridad y evidencia | Aplicabilidad | `SATISFIED` | [Matriz de aplicabilidad, §3](../knowledge-base/research/applicability-matrix.md#3-decisión): una columna por dimensión | — |
+| I110-61 | 1.1.0, §61 | Actividad | Comprobar el cumplimiento de las obligaciones de ffmpeg y registrar los bloqueos que dependen de decisiones abiertas | FFmpeg | `SATISFIED` | [Registro de dependencias, §4](../engineering/dependency-register.md#4-estado-de-ffmpeg-110), con las condiciones sin resolver | — |
+| I110-65 | 1.1.0, §65 | Obligación | Preservar H3, H8 y las decisiones de validación multiplataforma sin convertir horizontes en UC aceptados ni planificación en implementación | Planificación | `SATISFIED` | [Plan de continuidad, §7](continuity-plan.md#7-alcance-modelo-comercial-y-horizontes-110-63-a-65) | — |
+| I110-66 | 1.1.0, §66 | Obligación | Consolidar los pendientes en los registros canónicos, con procedencia, estado y criterio de resolución | Gobernanza | `SATISFIED` | [Plan de continuidad, §8](continuity-plan.md#8-pendientes-reconciliados-110-66) | — |
+| I110-67 | 1.1.0, §67; reiterada en parte en 1.1.1, §88 | Obligación | Reconciliar la secuencia candidata con dependencias reales, sin cascada | Planificación | `SATISFIED` | [Plan de continuidad, §6](continuity-plan.md#6-secuencia-de-continuidad-110) | — |
+| I110-68 | 1.1.0, §68 | Obligación | Aplicar los criterios de secuenciación sin adelantar decisiones arquitectónicas | Planificación | `SATISFIED` | [Plan de continuidad, §6](continuity-plan.md#6-secuencia-de-continuidad-110), criterios aplicados | — |
+| I110-69 | 1.1.0, §69 | Entregable | Los veinticuatro entregables del §69 en las autoridades existentes | Publicación | `SATISFIED` | Comprobados uno a uno en sus autoridades (investigación, metodología, verificación, aplicabilidad, dependencias, plan de continuidad e informe de la 1.1.0) | — |
+| I110-70 | 1.1.0, §70 | Obligación | Cada producto de trabajo permite identificar sus metadatos según su naturaleza, sin valores ficticios | Arquitectura documental | `PARTIAL` | 49 de los 161 documentos propios tienen encabezado de responsabilidad y estado; ADR y UC tienen su propio estado y fecha; el conjunto por naturaleza está definido en la [gestión de configuración, §7](../engineering/configuration-management.md#7-metadatos-58), pendiente de aprobación | Aplicar el conjunto aprobado a los documentos que no lo tienen |
+| I110-75 | 1.1.0, §75 | Criterio | Comprobar la calidad y la publicación de la 1.1.0: regresiones, pruebas, gates, códigos, hooks, commits, publicación, HEAD frente al remoto y árbol limpio | Publicación | `SATISFIED` | [Informe de la 1.1.0, §6](succession/report-1-1-0.md#6-publicación-y-clon-limpio); `5e1af48` es antecesor de `origin/main` | — |
+| I110-76 | 1.1.0, §76 | Entregable | Informe cuantitativo con poblaciones reales y `NOT_AVAILABLE` justificado | Publicación | `SATISFIED` | [Informe de la 1.1.0, §1](succession/report-1-1-0.md#1-informe-cuantitativo-76). Su fila «Obligaciones de la 1.0.0» cuenta ámbitos y apartados, no obligaciones; se conserva como historia y la cifra vigente está en el §5.1 | — |
+| I110-77 | 1.1.0, §77 | Entregable | Informe de cumplimiento por estado, con la continuidad prioritaria | Publicación | `SATISFIED` | [Informe de la 1.1.0, §2](succession/report-1-1-0.md#2-informe-de-cumplimiento-77) | — |
+| I110-78 | 1.1.0, §78 | Entregable | Informe de aplicabilidad por clasificación | Publicación | `SATISFIED` | [Informe de la 1.1.0, §3](succession/report-1-1-0.md#3-informe-de-aplicabilidad-78) | — |
+| I110-79 | 1.1.0, §79 | Entregable | Responder las treinta y tres preguntas | Publicación | `SATISFIED` | [Informe de la 1.1.0, §4](succession/report-1-1-0.md#4-respuestas-79): 33 respuestas | — |
+| I110-80 | 1.1.0, §80 | Criterio | Informar el estado de cierre con estados reales | Condiciones de cierre | `SATISFIED` | [Informe de la 1.1.0, §5](succession/report-1-1-0.md#5-estado-de-cierre-80): `kaupamex_reference: PARTIALLY_QUALIFIED` y `semantic_derivation_method: PROPOSED`, con su causa. Los componentes del estado objetivo se evalúan en sus obligaciones | — |
+| I110-81a | 1.1.0, §81 | Entregable | Concluir con una propuesta fundamentada de continuidad | Planificación | `SATISFIED` | [Plan de continuidad, §8](continuity-plan.md#8-pendientes-reconciliados-110-66), propuesta para la siguiente fase | — |
+| I110-81b | 1.1.0, §81 | Restricción | No iniciar la siguiente fase | Planificación | `SATISFIED` | Ningún commit entre `5e1af48` y el primero de la 1.1.1 (`7923bc4`) | — |
 | I111-01 | 1.1.1, §1 | Apartado | Objetivo principal | Propósito y restricciones | `NOT_APPLICABLE` | Propósito; desarrollado en las secciones siguientes | — |
 | I111-02 | 1.1.1, §2 | Apartado | Objetivos específicos | Propósito y restricciones | `NOT_APPLICABLE` | Objetivos desarrollados después | — |
 | I111-03 | 1.1.1, §3 | Restricción | Principios obligatorios | Propósito y restricciones | `SATISFIED` | Hechos, declaraciones e hipótesis separados; inferencias marcadas como tales ([investigación externa, §8](../knowledge-base/methodology/external-research.md#8-distinciones-de-la-instrucción-111-74-y-75)) | — |
@@ -410,6 +412,20 @@ Cada apartado de las instrucciones tiene al menos una fila en el §4 (con su ide
 | I100-92 | 1.0.0, §92 | Publicación de la línea base | Reiterada en parte | Sin force ni bypass → I100-05c e I100-05d; lo nuevo es I100-92 |
 | I100-96 | 1.0.0, §96 | Estado esperado | Reiterada en parte | Cada componente del estado objetivo → su obligación (Windows: I100-72b); lo nuevo es I100-96 |
 | I100-97 | 1.0.0, §97 | Directiva final | Reiterada en parte | Publicación → I100-92; pendientes → I100-59; lo nuevo es I100-97a e I100-97b |
+| I110-01 | 1.1.0, §1 | Objetivo principal | Sin obligación propia: contexto | La arquitectura futura fuera del alcance se evalúa en I110-04a |
+| I110-02 | 1.1.0, §2 | Objetivos específicos | Sin obligación propia: contexto | Los dieciséis objetivos se desarrollan en los §3 a §81 |
+| I110-03 | 1.1.0, §3 | Identidad del producto | Reiterada en parte | Minúsculas → I100-03a; convenciones del lenguaje → I100-03b; lo nuevo es I110-03a e I110-03b |
+| I110-53 | 1.1.0, §53 | Stop-on-error | Reiterada | I100-06b (código de salida y procedimiento ante un fallo); pruebas negativas → I110-55 |
+| I110-62 | 1.1.0, §62 | Dirección de tratamiento | Reiterada | I100-66, I100-68, I100-70, I100-71; los bloqueos se registran en I110-61 |
+| I110-63 | 1.1.0, §63 | Alcance estratégico del producto | Reiterada | I100-24 (incluida la reproducción integrada, H8) |
+| I110-64 | 1.1.0, §64 | Modelo comercial | Reiterada | I100-25 |
+| I110-65 | 1.1.0, §65 | Horizontes y unidades existentes | Reiterada en parte | U1 a U16 y E3 → I100-59; no iniciar E3 → I110-04a; lo nuevo es I110-65 |
+| I110-71 | 1.1.0, §71 | Reconciliación (criterio) | Sin obligación propia: criterio que reitera obligaciones | I110-06, I110-07, I110-09, I110-10, I110-11a, I110-41, I110-66 |
+| I110-72 | 1.1.0, §72 | Investigación (criterio) | Sin obligación propia: criterio que reitera obligaciones | I110-14, I110-15, I110-18, I110-20, I110-27 a I110-29, I110-35, I110-58 |
+| I110-73 | 1.1.0, §73 | Metodología (criterio) | Sin obligación propia: criterio que reitera obligaciones | I110-17, I100-20, I110-31, I110-33, I110-42, I110-39, I110-40, I110-44, I110-54 |
+| I110-74 | 1.1.0, §74 | Documentación (criterio) | Sin obligación propia: criterio que reitera obligaciones | I100-52, I100-53, I110-41, I110-47 |
+| I110-80 | 1.1.0, §80 | Estado objetivo | Reiterada en parte | Cada componente del estado objetivo → su obligación; lo nuevo es I110-80 |
+| I110-81 | 1.1.0, §81 | Directiva final | Reiterada en parte | Publicación → I110-75; pendientes → I110-66; lo nuevo es I110-81a e I110-81b |
 
 ## 5. Reconciliación cuantitativa
 
@@ -417,15 +433,17 @@ Cada apartado de las instrucciones tiene al menos una fila en el §4 (con su ide
 
 Unidades que no se mezclan: **apartado** (sección numerada de una instrucción, contado en el texto de la instrucción) y **obligación individual** (fila del §4). Un apartado reiterado o sin obligación no es una obligación; una obligación reiterada cuenta una vez, en su primera procedencia. No se publica ningún porcentaje: los estados se cuentan en obligaciones.
 
-Reconciliación en curso por lotes en la 1.2.0: la 1.0.0 está reconciliada; las filas de la 1.1.0 y la 1.1.1 conservan todavía la unidad «apartado» de la 1.1.1.
+Reconciliación en curso por lotes en la 1.2.0: la 1.0.0 y la 1.1.0 están reconciliadas; las filas de la 1.1.1 conservan todavía la unidad «apartado».
 
 | Instrucción | Apartados | Con fila propia | Sin obligación propia | Reiterados | Reiterados en parte | Obligaciones |
 |---|---|---|---|---|---|---|
 | 1.0.0 | 97 | 90 (9 subdivididos) | 7 (2 de contexto, 5 criterios) | 0 | 6 | 106 |
+| 1.1.0 | 81 | 71 (5 subdivididos) | 6 (2 de contexto, 4 criterios) | 4 | 4 | 83 |
 
 | Instrucción | `SATISFIED` | `PARTIAL` | `PENDING` | `DEFERRED` | `NOT_VERIFIED` | `NONCOMPLIANT` | `NOT_APPLICABLE` | Total |
 |---|---|---|---|---|---|---|---|---|
 | 1.0.0 | 85 | 14 | 1 | 1 | 4 | 1 | 0 | 106 |
+| 1.1.0 | 72 | 7 | 0 | 0 | 4 | 0 | 0 | 83 |
 
 ### 5.2 Poblaciones del producto (1.1.1)
 
