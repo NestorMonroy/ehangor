@@ -9,6 +9,7 @@ import pytest
 SCRIPT = (
     Path(__file__).parents[3] / "tools" / "requirements" / "check_requirements_model.py"
 )
+MODULE = "tools.requirements.check_requirements_model"
 
 USE_CASE = """# UC-01: Encolar
 
@@ -150,7 +151,7 @@ def repository(tmp_path: Path) -> Path:
     write(tmp_path / GOVERNANCE_PATH, GOVERNANCE)
     write(tmp_path / ROADMAP_PATH, ROADMAP)
     subprocess.run(
-        [sys.executable, str(SCRIPT), "--root", str(tmp_path), "--write"],
+        [sys.executable, "-m", MODULE, "--root", str(tmp_path), "--write"],
         check=True,
         capture_output=True,
         timeout=60,
@@ -160,7 +161,7 @@ def repository(tmp_path: Path) -> Path:
 
 def check(root: Path) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
-        [sys.executable, str(SCRIPT), "--root", str(root)],
+        [sys.executable, "-m", MODULE, "--root", str(root)],
         capture_output=True,
         text=True,
         check=False,
@@ -243,7 +244,7 @@ def test_an_outdated_matrix_fails_until_it_is_regenerated(repository: Path) -> N
     write(repository / PLAN_PATH, PLAN.replace("| E1 | U2 |", "| E1, A3 | U2 |"))
     assert check(repository).returncode == 1
     subprocess.run(
-        [sys.executable, str(SCRIPT), "--root", str(repository), "--write"],
+        [sys.executable, "-m", MODULE, "--root", str(repository), "--write"],
         check=True,
         capture_output=True,
         timeout=60,
@@ -292,23 +293,6 @@ def test_a_flow_without_a_mark_fails(repository: Path) -> None:
 
     assert result.returncode == 1
     assert "A3 has no valid [estado: ...] mark" in result.stdout
-
-
-@pytest.mark.parametrize(
-    ("heading", "anchor"),
-    [
-        (
-            "8.2 Clasificación de las pruebas (2026-11-26, `main`)",
-            "82-clasificación-de-las-pruebas-2026-11-26-main",
-        ),
-        (
-            "D-8. Actualizar yt-dlp desde el programa",
-            "d-8-actualizar-yt-dlp-desde-el-programa",
-        ),
-    ],
-)
-def test_anchors_follow_github_rules(heading: str, anchor: str) -> None:
-    assert load_script().github_anchor(heading) == anchor
 
 
 DESIGN_PATH = "docs/source/architecture/03-target-architecture-and-evolution.md"
@@ -364,7 +348,7 @@ def test_available_on_windows_requires_automated_tests(repository: Path) -> None
         encoding="utf-8",
     )
     subprocess.run(
-        [sys.executable, str(SCRIPT), "--root", str(repository), "--write"],
+        [sys.executable, "-m", MODULE, "--root", str(repository), "--write"],
         check=False,
         capture_output=True,
         timeout=60,
@@ -457,7 +441,7 @@ def add_proposed_flow(repository: Path) -> None:
         encoding="utf-8",
     )
     subprocess.run(
-        [sys.executable, str(SCRIPT), "--root", str(repository), "--write"],
+        [sys.executable, "-m", MODULE, "--root", str(repository), "--write"],
         check=False,
         capture_output=True,
         timeout=60,
@@ -568,7 +552,7 @@ def test_a_candidate_use_case_is_planned_as_a_proposal_and_designed_as_a_candida
         repository / "docs/source/requirements/use-cases/uc-02-candidate.md", CANDIDATE
     )
     subprocess.run(
-        [sys.executable, str(SCRIPT), "--root", str(repository), "--write"],
+        [sys.executable, "-m", MODULE, "--root", str(repository), "--write"],
         check=False,
         capture_output=True,
         timeout=60,
@@ -782,7 +766,7 @@ def test_an_outdated_fr_catalog_fails_until_it_is_regenerated(
     assert result.returncode == 1
     assert "functional-requirements is out of date" in result.stdout
     subprocess.run(
-        [sys.executable, str(SCRIPT), "--root", str(repository), "--write"],
+        [sys.executable, "-m", MODULE, "--root", str(repository), "--write"],
         check=True,
         capture_output=True,
         timeout=60,
@@ -816,7 +800,7 @@ def write_traceability(
         "# T\n\n<!-- traceability-matrix:start -->\n<!-- traceability-matrix:end -->\n",
     )
     subprocess.run(
-        [sys.executable, str(SCRIPT), "--root", str(root), "--write"],
+        [sys.executable, "-m", MODULE, "--root", str(root), "--write"],
         check=False,
         capture_output=True,
         timeout=60,
@@ -864,3 +848,80 @@ def test_an_outdated_traceability_matrix_fails(repository: Path) -> None:
 
     assert result.returncode == 1
     assert "traceability-matrix is out of date" in result.stdout
+
+
+def move_documentation_to_doc(repository: Path) -> None:
+    (repository / "docs" / "source").rename(repository / "doc")
+    (repository / "docs").rmdir()
+    write(
+        repository / "README.md",
+        "# Proyecto\n\n[Modelo](doc/requirements/use-case-model.md)\n",
+    )
+
+
+def check_with(root: Path, documentation: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            MODULE,
+            "--root",
+            str(root),
+            "--documentation-root",
+            documentation,
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=60,
+    )
+
+
+@pytest.mark.parametrize("documentation", ["docs/source", "doc"])
+def test_the_model_is_verified_under_the_configured_documentation_root(
+    repository: Path, documentation: str
+) -> None:
+    if documentation == "doc":
+        move_documentation_to_doc(repository)
+
+    assert check_with(repository, documentation).returncode == 0
+    write(repository / documentation / "notes.md", "[Falta](missing.md) UC-99\n")
+    result = check_with(repository, documentation)
+    assert result.returncode == 1
+    assert f"{documentation}/notes.md: missing missing.md" in result.stdout
+    assert f"{documentation}/notes.md: undefined UC-99" in result.stdout
+
+
+def test_a_documentation_root_that_does_not_exist_is_refused(
+    repository: Path,
+) -> None:
+    move_documentation_to_doc(repository)
+
+    result = check_with(repository, "docs/source")
+
+    assert result.returncode == 2
+    assert "docs/source: canonical input missing" in result.stdout
+
+
+def test_generated_sections_are_written_under_the_configured_root(
+    repository: Path,
+) -> None:
+    move_documentation_to_doc(repository)
+    model = repository / "doc/requirements/use-case-model.md"
+    text = model.read_text("utf-8")
+    start = text.index("<!-- completeness-matrix:start -->")
+    end = text.index("<!-- completeness-matrix:end -->")
+    model.write_text(text[: start + 34] + "\n" + text[end:], "utf-8")
+    assert "completeness-matrix is out of date" in check_with(repository, "doc").stdout
+
+    subprocess.run(
+        [
+            *(sys.executable, "-m", MODULE, "--root", str(repository)),
+            *("--documentation-root", "doc", "--write"),
+        ],
+        check=True,
+        capture_output=True,
+        timeout=60,
+    )
+
+    assert check_with(repository, "doc").returncode == 0

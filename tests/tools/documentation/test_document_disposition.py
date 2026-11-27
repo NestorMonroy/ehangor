@@ -5,9 +5,7 @@ from pathlib import Path
 
 import pytest
 
-SCRIPT = (
-    Path(__file__).parents[3] / "tools" / "documentation" / "document_disposition.py"
-)
+MODULE = "tools.documentation.document_disposition"
 HEADER = [
     "path",
     "responsibility",
@@ -61,9 +59,10 @@ def row(path: str, disposition: str = "MOVE", target: str = "doc/x") -> dict[str
 
 
 def run(
-    repository: Path, data: Path, output: Path | None = None
+    repository: Path, data: Path, output: Path | None = None, *options: str
 ) -> subprocess.CompletedProcess[str]:
-    command = [sys.executable, str(SCRIPT), "--repository", str(repository)]
+    command = [sys.executable, "-m", MODULE, "--repository", str(repository)]
+    command += list(options)
     command += ["--data", str(data)]
     if output:
         command += ["--output", str(output)]
@@ -132,3 +131,22 @@ def test_an_empty_documentation_is_refused(tmp_path: Path) -> None:
 
     assert result.returncode == 2
     assert "REFUSED" in result.stdout
+
+
+def test_another_documentation_root_is_measured(tmp_path: Path) -> None:
+    root = tmp_path / "repository"
+    for name, text in DOCUMENTS.items():
+        name = name.replace("docs/source/", "doc/")
+        (root / name).parent.mkdir(parents=True, exist_ok=True)
+        (root / name).write_text(text.replace("docs/source/", "doc/"), "utf-8")
+    subprocess.run(["git", "init", "-q", str(root)], check=True)
+    subprocess.run(["git", "-C", str(root), "add", "."], check=True)
+    data = write_data(tmp_path / "d.csv", [row("index.md"), row("area/guide.md")])
+    output = tmp_path / "out.md"
+
+    assert run(root, data, output).returncode == 2
+    result = run(root, data, output, "--root", "doc")
+
+    assert result.returncode == 0, result.stdout
+    assert "population: 2" in result.stdout
+    assert "`README.md`, `scripts/tool.py`" in output.read_text("utf-8")

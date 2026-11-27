@@ -11,7 +11,7 @@ el resumen y la tabla.
 
 Uso, desde la raíz del repositorio:
 
-    uv run python tools/documentation/document_disposition.py
+    uv run python -m tools.documentation.document_disposition
         --data docs/source/engineering/document-disposition.csv
         --output docs/source/engineering/document-disposition.md
 
@@ -31,6 +31,8 @@ import sys
 from collections import Counter
 from pathlib import Path, PurePosixPath
 from typing import Any
+
+from tools.documentation.layout import DOCUMENTATION_ROOT
 
 DISPOSITIONS = (
     "PRESERVE",
@@ -204,7 +206,7 @@ def main() -> int:
     """Comprueba la correspondencia y escribe la matriz."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--repository", type=Path, default=Path())
-    parser.add_argument("--root", default="docs/source")
+    parser.add_argument("--root", default=DOCUMENTATION_ROOT.as_posix())
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--output", type=Path)
     arguments = parser.parse_args()

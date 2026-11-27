@@ -12,6 +12,7 @@ from pathlib import Path
 
 import pytest
 
+from tools.documentation.layout import DOCUMENTATION_ROOT
 from tools.verification import run_checks
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -22,19 +23,23 @@ pytestmark = pytest.mark.skipif(
 
 
 def build(
-    tmp_path: Path, documents: dict[str, str]
+    tmp_path: Path, documents: dict[str, str], documentation: Path = DOCUMENTATION_ROOT
 ) -> subprocess.CompletedProcess[str]:
     """Construye una documentación con los documentos dados y la configuración real."""
-    source = tmp_path / "docs" / "source"
+    source = tmp_path / documentation
     source.mkdir(parents=True)
-    shutil.copy(ROOT / "docs" / "source" / "conf.py", source / "conf.py")
+    shutil.copy(ROOT / DOCUMENTATION_ROOT / "conf.py", source / "conf.py")
+    command = [
+        documentation.as_posix() if part == DOCUMENTATION_ROOT.as_posix() else part
+        for part in run_checks.DOCS_COMMAND
+    ]
     for name, text in documents.items():
         path = source / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
     environment = os.environ | {"PYTHONPATH": str(ROOT)}
     return subprocess.run(
-        run_checks.DOCS_COMMAND,
+        command,
         cwd=tmp_path,
         env=environment,
         capture_output=True,
@@ -52,10 +57,16 @@ def test_a_coherent_documentation_builds() -> None:
     assert "docs" in dict(run_checks.CHECKS)
 
 
-def test_a_valid_link_and_anchor_build(tmp_path: Path) -> None:
-    result = build(tmp_path, {"index.md": INDEX, "other.md": OTHER})
+@pytest.mark.parametrize("documentation", [DOCUMENTATION_ROOT, Path("doc")])
+def test_a_valid_link_and_anchor_build(tmp_path: Path, documentation: Path) -> None:
+    result = build(tmp_path, {"index.md": INDEX, "other.md": OTHER}, documentation)
 
     assert result.returncode == 0, result.stdout + result.stderr
+    assert (tmp_path / "docs/build/html/other.html").is_file()
+
+
+def test_the_build_command_uses_the_single_documentation_root() -> None:
+    assert DOCUMENTATION_ROOT.as_posix() in run_checks.DOCS_COMMAND
 
 
 def test_a_missing_document_in_a_toctree_fails(tmp_path: Path) -> None:

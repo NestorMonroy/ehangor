@@ -29,6 +29,8 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 
+from tools.documentation.layout import DOCUMENTATION_ROOT
+
 DOCS_COMMAND = [
     "sphinx-build",
     "-E",
@@ -37,7 +39,7 @@ DOCS_COMMAND = [
     "-q",
     "-b",
     "html",
-    "docs/source",
+    DOCUMENTATION_ROOT.as_posix(),
     "docs/build/html",
 ]
 REQUIREMENTS_COMMAND = [
