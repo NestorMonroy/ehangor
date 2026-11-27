@@ -70,7 +70,7 @@ Calculada a partir del §4 con `uv run python -m tools.governance.check_complian
 | Modelos de análisis | 12 | 12 | 5 | 6 | 0 | 1 | `PENDING` |
 | Arquitectura documental | 23 | 23 | 22 | 1 | 0 | 0 | `PARTIAL` |
 | Gobernanza | 3 | 3 | 3 | 0 | 0 | 0 | `SATISFIED` |
-| Planificación | 16 | 16 | 14 | 0 | 1 | 1 | `NONCOMPLIANT` |
+| Planificación | 16 | 16 | 15 | 0 | 1 | 0 | `NONCOMPLIANT` |
 | Procedencia | 1 | 1 | 1 | 0 | 0 | 0 | `SATISFIED` |
 | Arquitectura existente | 4 | 4 | 4 | 0 | 0 | 0 | `SATISFIED` |
 | Preservación funcional | 2 | 2 | 2 | 0 | 0 | 0 | `SATISFIED` |
@@ -80,7 +80,7 @@ Calculada a partir del §4 con `uv run python -m tools.governance.check_complian
 | Gates | 2 | 2 | 2 | 0 | 0 | 0 | `SATISFIED` |
 | Hooks | 2 | 2 | 2 | 0 | 0 | 0 | `SATISFIED` |
 | Clon limpio | 1 | 1 | 1 | 0 | 0 | 0 | `SATISFIED` |
-| Condiciones de cierre | 21 | 21 | 3 | 0 | 0 | 18 | `PENDING` |
+| Condiciones de cierre | 21 | 21 | 16 | 1 | 0 | 4 | `NOT_VERIFIED` |
 | Reconciliación de instrucciones | 19 | 19 | 18 | 1 | 0 | 0 | `PARTIAL` |
 | Investigación externa | 12 | 12 | 12 | 0 | 0 | 0 | `SATISFIED` |
 | Normativa de referencia | 2 | 2 | 2 | 0 | 0 | 0 | `SATISFIED` |
@@ -89,7 +89,7 @@ Calculada a partir del §4 con `uv run python -m tools.governance.check_complian
 | Aplicabilidad | 7 | 7 | 7 | 0 | 0 | 0 | `SATISFIED` |
 | Investigación por lotes | 4 | 4 | 4 | 0 | 0 | 0 | `SATISFIED` |
 | Sphinx | 8 | 8 | 8 | 0 | 0 | 0 | `SATISFIED` |
-| Gestión de configuración | 19 | 19 | 17 | 1 | 0 | 1 | `PENDING` |
+| Gestión de configuración | 19 | 19 | 18 | 1 | 0 | 0 | `PARTIAL` |
 | Reorganización documental | 12 | 12 | 12 | 0 | 0 | 0 | `SATISFIED` |
 | Herramientas de ingeniería | 19 | 19 | 19 | 0 | 0 | 0 | `SATISFIED` |
 | Normativa propia | 5 | 5 | 5 | 0 | 0 | 0 | `SATISFIED` |
@@ -410,7 +410,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
 | I120-13 | 1.2.0, §13; criterio en §116 | Actividad | Reconciliar individualmente las ramas existentes con comprobaciones de ascendencia | Gestión de configuración | `SATISFIED` | [Registro de ramas, §1 y §3](repository-branches.md#3-ramas-temporales-cerradas): ascendencia, detrás/delante y 0 solicitudes de integración | — |
 | I120-14 | 1.2.0, §14; criterio en §116 | Actividad | Cerrar las referencias locales y remotas de las ramas concluidas preservando la evidencia | Gestión de configuración | `PARTIAL` | Referencias locales cerradas con `git branch -d`; el borrado remoto fue rechazado (HTTP 403, H-37) y las tres ramas siguen en `origin` ([registro de ramas, §3](repository-branches.md#3-ramas-temporales-cerradas)) | Borrado remoto por el Responsable (H-37) |
 | I120-15 | 1.2.0, §15 | Actividad | Rama de trabajo temporal derivada de `develop` con nombre de responsabilidad | Gestión de configuración | `SATISFIED` | `analysis/engineering-and-documentation-governance`, cuyo primer commit (`cf43cf5`) tiene por padre `2409ffe` = `develop`; publicada (`git ls-remote`) | — |
-| I120-16 | 1.2.0, §16; criterio en §116 | Obligación | Integrar en `develop` los cambios cualificados sin promover a `main` | Gestión de configuración | `PENDING` | La integración en `develop`, la verificación final y el clon limpio de la 1.2.0 no han ocurrido | Pendiente: cierre de la ejecución |
+| I120-16 | 1.2.0, §16; criterio en §116 | Obligación | Integrar en `develop` los cambios cualificados sin promover a `main` | Gestión de configuración | `SATISFIED` | `develop` avanzado por *fast-forward* de `2409ffe` a `dd9523d` y siguientes, publicado; `main` sin cambios ([registro de ramas](repository-branches.md)) | — |
 | I120-17 | 1.2.0, §17; criterio en §116 | Obligación | Normativa Git propia con lo investigado de Kaupamex, Thyrox y Sphinx, preservando la identidad vigente | Gestión de configuración | `SATISFIED` | [Normativa de ramas, commits y hooks](../standards/git-branches-commits-and-hooks.md), §2 a §15 | — |
 | I120-18 | 1.2.0, §18; criterio en §117 | Obligación | Corregir la interpretación de Thyrox como Provider en las autoridades vigentes, preservando la historia | Thyrox | `SATISFIED` | [Thyrox, §11](../knowledge-base/research/thyrox-analysis.md#11-naturaleza-de-la-referencia-120-18-y-22); secciones históricas conservadas | — |
 | I120-19 | 1.2.0, §19 | Obligación | Tratar cada referencia como fuente de conocimiento, no como dependencia | Investigación externa | `SATISFIED` | [Investigación externa, §9](../knowledge-base/methodology/external-research.md#9-naturaleza-común-de-las-referencias-120-19); [integración, §16](../knowledge-base/methodology/framework-integration.md#16-naturaleza-de-referencia-de-los-marcos-120-19-20-y-101) | — |
@@ -491,22 +491,22 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
 | I120-106 | 1.2.0, §106 | Obligación | Autoridad persistente de continuidad reconciliada con la 1.2.0 | Planificación | `SATISFIED` | [Plan de continuidad, §10](continuity-plan.md#10-continuidad-tras-la-120-106-110-a-113): hecho, pendiente, bloqueos, decisiones, investigación, frontera y condiciones para reanudar | — |
 | I120-107 | 1.2.0, §107 | Restricción | Preservar el mecanismo de ffmpeg durante la 1.2.0 | FFmpeg | `SATISFIED` | `git diff cf43cf5 2a8922c -- scripts/acquire_ffmpeg.py ehangor`: vacío. Sin binarios ni Git LFS: I100-66 e I100-73 | — |
 | I120-112 | 1.2.0, §112 | Actividad | Empezar por la recuperación del estado, la reconciliación Git y `develop` | Gestión de configuración | `SATISFIED` | El primer commit de la 1.2.0 (`cf43cf5`) registra el estado, las ramas y `develop` | — |
-| I120-114 | 1.2.0, §114 | Entregable | Los treinta y cuatro entregables en sus autoridades | Condiciones de cierre | `PENDING` | Faltan el plan de continuidad reconciliado (32) y el resultado de publicación (34); el resto tiene autoridad | Pendiente: cierre de la ejecución |
-| I120-123 | 1.2.0, §123 | Criterio | Calidad de la 1.2.0: regresiones, gates, códigos, pruebas discriminantes, anulación, evidencia, aislamiento y sin cambios funcionales | Condiciones de cierre | `PENDING` | La integración en `develop`, la verificación final y el clon limpio de la 1.2.0 no han ocurrido | Pendiente: cierre de la ejecución |
+| I120-114 | 1.2.0, §114 | Entregable | Los treinta y cuatro entregables en sus autoridades | Condiciones de cierre | `SATISFIED` | Los 34 entregables en sus autoridades; el plan de continuidad (32) en su §10 y el resultado de publicación (34) en el registro de ramas y el [informe de la 1.2.0](succession/report-1-2-0.md) | — |
+| I120-123 | 1.2.0, §123 | Criterio | Calidad de la 1.2.0: regresiones, gates, códigos, pruebas discriminantes, anulación, evidencia, aislamiento y sin cambios funcionales | Condiciones de cierre | `SATISFIED` | Siete verificaciones con código 0 ([`closure-1-2-0-checks.json`](../quality/experiments/closure-1-2-0-checks.json)); 561 pruebas del producto sin cambios; controles de anulación en el [modelo de verificación](../quality/verification-model.md) | — |
 | I120-125 | 1.2.0, §125 | Actividad | Commits diferenciados por responsabilidad | Publicación | `SATISFIED` | Commits separados por responsabilidad y traslados separados de cambios (`git log cf43cf5..2a8922c`) | — |
-| I120-126 | 1.2.0, §126 | Actividad | Verificación integral antes de integrar, con clon limpio sin las referencias | Condiciones de cierre | `PENDING` | La integración en `develop`, la verificación final y el clon limpio de la 1.2.0 no han ocurrido | Pendiente: cierre de la ejecución |
-| I120-127 | 1.2.0, §127 | Actividad | Integrar en `develop` con comprobaciones, sin promover a `main` | Condiciones de cierre | `PENDING` | La integración en `develop`, la verificación final y el clon limpio de la 1.2.0 no han ocurrido | Pendiente: cierre de la ejecución |
-| I120-128 | 1.2.0, §128 | Actividad | Cerrar la rama de trabajo tras integrar y verificar | Condiciones de cierre | `PENDING` | La integración en `develop`, la verificación final y el clon limpio de la 1.2.0 no han ocurrido | Pendiente: cierre de la ejecución |
-| I120-129 | 1.2.0, §129 | Entregable | Métricas obligatorias con unidades diferenciadas | Condiciones de cierre | `PENDING` | La integración en `develop`, la verificación final y el clon limpio de la 1.2.0 no han ocurrido | Pendiente: cierre de la ejecución |
-| I120-130 | 1.2.0, §130 | Entregable | Resultados de pruebas por población | Condiciones de cierre | `PENDING` | La integración en `develop`, la verificación final y el clon limpio de la 1.2.0 no han ocurrido | Pendiente: cierre de la ejecución |
-| I120-131 | 1.2.0, §131 | Entregable | Respuestas sobre repositorio y Git | Condiciones de cierre | `PENDING` | La integración en `develop`, la verificación final y el clon limpio de la 1.2.0 no han ocurrido | Pendiente: cierre de la ejecución |
-| I120-132 | 1.2.0, §132 | Entregable | Respuestas sobre las referencias | Condiciones de cierre | `PENDING` | La integración en `develop`, la verificación final y el clon limpio de la 1.2.0 no han ocurrido | Pendiente: cierre de la ejecución |
-| I120-133 | 1.2.0, §133 | Entregable | Respuestas sobre las herramientas | Condiciones de cierre | `PENDING` | La integración en `develop`, la verificación final y el clon limpio de la 1.2.0 no han ocurrido | Pendiente: cierre de la ejecución |
-| I120-134 | 1.2.0, §134 | Entregable | Respuestas sobre normativa y análisis | Condiciones de cierre | `PENDING` | La integración en `develop`, la verificación final y el clon limpio de la 1.2.0 no han ocurrido | Pendiente: cierre de la ejecución |
-| I120-135 | 1.2.0, §135 | Entregable | Respuestas sobre obligaciones y requisitos | Condiciones de cierre | `PENDING` | La integración en `develop`, la verificación final y el clon limpio de la 1.2.0 no han ocurrido | Pendiente: cierre de la ejecución |
-| I120-136 | 1.2.0, §136 | Entregable | Respuestas sobre documentación y calidad | Condiciones de cierre | `PENDING` | La integración en `develop`, la verificación final y el clon limpio de la 1.2.0 no han ocurrido | Pendiente: cierre de la ejecución |
-| I120-137 | 1.2.0, §137 | Criterio | Informar el estado objetivo con estados reales | Condiciones de cierre | `PENDING` | La integración en `develop`, la verificación final y el clon limpio de la 1.2.0 no han ocurrido | Pendiente: cierre de la ejecución |
-| I120-138a | 1.2.0, §138 | Entregable | Concluir determinando si hay condiciones para iniciar la 1.3.0 | Planificación | `PENDING` | La integración en `develop`, la verificación final y el clon limpio de la 1.2.0 no han ocurrido | Pendiente: cierre de la ejecución |
+| I120-126 | 1.2.0, §126 | Actividad | Verificación integral antes de integrar, con clon limpio sin las referencias | Condiciones de cierre | `SATISFIED` | Clon limpio de `develop` con los repositorios de referencia ocultos: siete verificaciones con código 0 ([`closure-1-2-0-clean-clone.json`](../quality/experiments/closure-1-2-0-clean-clone.json)) | — |
+| I120-127 | 1.2.0, §127 | Actividad | Integrar en `develop` con comprobaciones, sin promover a `main` | Condiciones de cierre | `SATISFIED` | Integración por *fast-forward* (ancestro común = HEAD de `develop`, sin commits exclusivos en `develop`); HEAD local y remoto iguales; árbol limpio ([registro de ramas](repository-branches.md)) | — |
+| I120-128 | 1.2.0, §128 | Actividad | Cerrar la rama de trabajo tras integrar y verificar | Condiciones de cierre | `PARTIAL` | Rama de trabajo cerrada en local tras integrar (sin commits exclusivos); las cinco auxiliares, locales, cerradas ([registro de ramas](repository-branches.md)) | Borrar la referencia remota: rechazado por la política de red (H-37); acción del Responsable |
+| I120-129 | 1.2.0, §129 | Entregable | Métricas obligatorias con unidades diferenciadas | Condiciones de cierre | `SATISFIED` | [informe de la 1.2.0](succession/report-1-2-0.md), §1 | — |
+| I120-130 | 1.2.0, §130 | Entregable | Resultados de pruebas por población | Condiciones de cierre | `SATISFIED` | [informe de la 1.2.0](succession/report-1-2-0.md), §2 | — |
+| I120-131 | 1.2.0, §131 | Entregable | Respuestas sobre repositorio y Git | Condiciones de cierre | `SATISFIED` | [informe de la 1.2.0](succession/report-1-2-0.md), §3 | — |
+| I120-132 | 1.2.0, §132 | Entregable | Respuestas sobre las referencias | Condiciones de cierre | `SATISFIED` | [informe de la 1.2.0](succession/report-1-2-0.md), §3 | — |
+| I120-133 | 1.2.0, §133 | Entregable | Respuestas sobre las herramientas | Condiciones de cierre | `SATISFIED` | [informe de la 1.2.0](succession/report-1-2-0.md), §3 | — |
+| I120-134 | 1.2.0, §134 | Entregable | Respuestas sobre normativa y análisis | Condiciones de cierre | `SATISFIED` | [informe de la 1.2.0](succession/report-1-2-0.md), §3 | — |
+| I120-135 | 1.2.0, §135 | Entregable | Respuestas sobre obligaciones y requisitos | Condiciones de cierre | `SATISFIED` | [informe de la 1.2.0](succession/report-1-2-0.md), §3 | — |
+| I120-136 | 1.2.0, §136 | Entregable | Respuestas sobre documentación y calidad | Condiciones de cierre | `SATISFIED` | [informe de la 1.2.0](succession/report-1-2-0.md), §3 | — |
+| I120-137 | 1.2.0, §137 | Criterio | Informar el estado objetivo con estados reales | Condiciones de cierre | `SATISFIED` | [informe de la 1.2.0](succession/report-1-2-0.md), §4 | — |
+| I120-138a | 1.2.0, §138 | Entregable | Concluir determinando si hay condiciones para iniciar la 1.3.0 | Planificación | `SATISFIED` | [Plan de continuidad, §10](continuity-plan.md#10-continuidad-tras-la-120-106-110-a-113): la 1.3.0 puede empezar por el lector RST y la reorganización física; no la conversión de `requirements/` | — |
 | I120-138b | 1.2.0, §138 | Restricción | No iniciar la 1.3.0 | Planificación | `SATISFIED` | Sin directorio `doc/`, sin archivos `.rst` ni commits de reorganización documental en `cf43cf5..2a8922c` | — |
 <!-- compliance-obligations:end -->
 
@@ -618,8 +618,10 @@ Lectura: 358 + 33 + 27 = 418 apartados; las 406 obligaciones salen de los 358 ap
 | 1.0.0 | 85 | 14 | 1 | 1 | 4 | 1 | 0 | 106 |
 | 1.1.0 | 72 | 7 | 0 | 0 | 4 | 0 | 0 | 83 |
 | 1.1.1 | 87 | 3 | 0 | 0 | 7 | 1 | 0 | 98 |
-| 1.2.0 | 95 | 4 | 17 | 0 | 2 | 1 | 0 | 119 |
-| Total | 339 | 28 | 18 | 1 | 17 | 3 | 0 | 406 |
+| 1.2.0 | 113 | 3 | 0 | 0 | 2 | 1 | 0 | 119 |
+| Total | 357 | 27 | 1 | 1 | 17 | 3 | 0 | 406 |
+
+Cifras de la 1.2.0 actualizadas al cerrar la ejecución (integración, clon limpio e informe), con la orden de abajo.
 
 `NOT_APPLICABLE` queda en 0 porque los apartados sin obligación ya no son filas. Recuento de estados por instrucción, reproducible desde la raíz del repositorio:
 

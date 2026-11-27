@@ -22,7 +22,9 @@
 | `main` | Línea base estable y cualificada | Permanente | Desde el primer commit |
 | `develop` | Integración del trabajo en evolución | Permanente | Creada el 2026-11-27 desde `main` = `2409ffe`; publicada con seguimiento `origin/develop`; HEAD local y remoto iguales al crearla |
 
-Las ramas temporales activas se listan aquí mientras existen y pasan al §3 al cerrarse.
+Las ramas temporales activas se listan aquí mientras existen y pasan al §3 al cerrarse. Al cerrar la 1.2.0 no queda ninguna activa.
+
+**Integración de la 1.2.0 en `develop`:** *fast-forward* de `2409ffe` a `dd9523de2b17a9928463b0450d578772ded92f2a` (ancestro común = HEAD previo de `develop`; sin commits exclusivos en `develop`), publicada; un segundo *fast-forward* añadió los registros de cierre. `main` sigue en `2409ffe`: la promoción no se hizo (§16 de la 1.2.0) y requiere los criterios del [estándar de ramas, §4](../standards/git-branches-commits-and-hooks.md#4-promoción-de-develop-a-main).
 
 ## 3. Ramas temporales cerradas
 
@@ -35,5 +37,7 @@ Ninguna tenía commits exclusivos: las tres son antecesoras de `main` (y por tan
 | `analyze-libvlcsharp-android` | `bb96157a57ec757edf835e857438bc9e47180edd` | Investigaciones de LibVLCSharp y vlc-android frente a Android 17 | `main` (vía `instruction-1-1-0`) | `git merge-base --is-ancestor bb96157 main` = 0 | 2026-11-27, instrucción 1.2.0 |
 | `instruction-1-1-0` | `5e1af48105de00aa3b2b585385cfc37ce2e02691` | Ejecución de la instrucción 1.1.0 | `main` | `git merge-base --is-ancestor 5e1af48 main` = 0 | Ídem |
 | `close-qualification-gaps` | `2409ffe8a0f4de7f1573e956af9805a41568b820` | Ejecución de la instrucción 1.1.1 | `main` y `develop` | Mismo commit que `main` | Ídem |
+| `ws/standards`, `ws/work-products`, `ws/engineering-tools`, `ws/obligations`, `ws/references` | Locales, nunca publicadas | Frentes paralelos de la 1.2.0, cada uno en su *worktree* | Rama de trabajo de la 1.2.0 (merges `01fd9c9`, `d3faf1f`, `2a8922c`, `7dcd249` y el de obligaciones de la 1.2.0) | `git merge-base --is-ancestor` = 0 frente a `develop` | 2026-11-27; *worktrees* retirados |
+| `analysis/engineering-and-documentation-governance` | El último commit de la 1.2.0 (ver `develop`) | Ejecución de la instrucción 1.2.0 | `develop` | Mismo commit que `develop` | 2026-11-27 en local; remoto pendiente (H-37) |
 
 Los SHA finales siguen alcanzables desde `main`; la historia no cambió. No se crearon etiquetas.
