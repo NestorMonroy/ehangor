@@ -1,7 +1,7 @@
 # Informe final de la transición
 
 - **Responsabilidad:** informe cuantitativo (§94) y respuestas a las preguntas de la instrucción ehangor 1.0.0 (§95), con su evidencia.
-- **Estado:** escrito el 2026-11-27 con la línea base candidata. Las respuestas que dependen de la publicación (HEAD publicado, coincidencia con el remoto, clon limpio) se completan en el §4 después de publicar.
+- **Estado:** escrito el 2026-11-27 con la línea base candidata; el §4 registra la publicación de esa línea base y su verificación desde un clon limpio.
 
 ## 1. Informe cuantitativo
 
@@ -46,8 +46,8 @@
 3. **Incorporado:** código, pruebas, scripts, documentación, configuración y licencia, exportados con `git archive`; 348 de los 359 archivos pasaron (preservados, movidos, renombrados, actualizados, archivados o sustituidos) según la [matriz](predecessor-inventory.md).
 4. **Excluido:** los 9 binarios de ffmpeg y su `LICENSE.txt` (fuera del repositorio por ADR-0038; se obtienen y verifican), `.gitattributes` (Git LFS), `tests/vendor/` (sustituida), el historial Git y su etiqueta (historia independiente), y los datos operativos y cachés que nunca se versionaron ([línea base, §3](provenance-baseline.md#3-qué-se-incorporó-y-qué-se-excluyó-61)).
 5. **Licencias y atribuciones:** sí. The Unlicense se conserva; la LGPL de ffmpeg se declara en `LICENSE` y el manifiesto registra el código fuente; el material de referencia se conserva sin cambios.
-6. **HEAD publicado:** ver el §4.
-7. **¿Coinciden HEAD, rama principal y remoto?** Ver el §4.
+6. **HEAD publicado:** la línea base candidata se publicó en `4c7677605efde8f91dd60f6e5fbd4c47d4ac27d4`; este informe se publica en el commit siguiente, que solo añade el §4 (ver el §4).
+7. **¿Coinciden HEAD, rama principal y remoto?** Sí, en la publicación de la línea base candidata (§4); se vuelve a comprobar tras publicar este informe.
 
 ### Kaupamex y metodología
 
@@ -109,7 +109,7 @@
 51. **Deseleccionadas:** 15: 10 `windows` (no hay Windows real en esta instrucción) y 5 `network` (dependen de sitios externos; una de ellas, la de la build, se ejecutó aparte).
 52. **Gates:** format, lint, types, architecture, requirements, docs y tests, con stop-on-error.
 53. **Pruebas negativas de stop-on-error:** las de `tests/test_git_hooks.py` (mensaje inválido sin commit, gate fallido que conserva su código, commit sin hook rechazado, árbol con cambios, publicación de otro commit, publicación sin `git-lfs`) y `test_run_checks_stops_at_the_first_failure_with_its_code`; las del verificador (enlaces, identificadores, matrices desactualizadas, FR, trazabilidad) y las de la documentación.
-54. **¿Clon limpio?** Ver el §4.
+54. **¿Clon limpio?** Sí: clon nuevo desde GitHub, `uv sync`, obtención de ffmpeg, `diagnose`, hooks y las siete verificaciones, todo satisfactorio (§4).
 55. **¿Regresiones?** Ninguna detectada: todas las pruebas del predecesor tienen correspondencia y pasan; las tres expectativas cambiadas responden a ADR-0038.
 56. **¿Funcionalidad fuera del alcance?** No. Lo implementado se limita a la identidad, la obtención y verificación de ffmpeg, la documentación y los verificadores.
 57. **Arquitectura pendiente:** [clasificación, §4](../../architecture/architecture-classification.md#4-decisiones-arquitectónicas-pendientes-76).
@@ -136,8 +136,32 @@
 | `reproducible_resolution` | `VERIFIED` |
 | `existing_architecture` / `future_architecture` | `PRESERVED` / `DEFERRED` |
 | `e3`, `windows_final_campaign`, `mobile_implementation` | `NOT_STARTED` |
-| `clean_clone`, `main`, `working_tree` | Ver el §4 |
+| `clean_clone`, `main`, `working_tree` | `VERIFIED`, `PUBLISHED`, `CLEAN` (§4) |
 
 ## 4. Publicación y clon limpio
 
-Se completa después de publicar.
+**Publicación de la línea base candidata (2026-11-27).** `git push -u origin main` a `https://github.com/NestorMonroy/ehangor.git`, sin `--force` ni `--no-verify`. El hook `pre-push` ejecutó las siete verificaciones (657 satisfactorias) antes de publicar. Después de `git fetch`:
+
+| Referencia | SHA |
+|---|---|
+| HEAD local | `4c7677605efde8f91dd60f6e5fbd4c47d4ac27d4` |
+| `main` local | `4c7677605efde8f91dd60f6e5fbd4c47d4ac27d4` |
+| `origin/main` y `refs/heads/main` remoto (`git ls-remote`) | `4c7677605efde8f91dd60f6e5fbd4c47d4ac27d4` |
+| Árbol de trabajo | Limpio |
+
+Historia publicada: 7 commits, el primero sin padres (`fd200934eac5257ef942a67afa75872c174be153`), con la autoría configurada para el proyecto y sin trailers.
+
+**Clon limpio** (directorio nuevo, entorno virtual nuevo, sin acceso al clon de trabajo):
+
+| Comprobación | Resultado |
+|---|---|
+| Obtención | `git clone` de GitHub en `4c76776`; 397 archivos; sin `.gitattributes` ni objetos de Git LFS |
+| Dependencias | `uv sync`: correcto, con los grupos `dev` y `docs` |
+| Identidad | Distribución `ehangor` 0.1.0; paquete `ehangor`; `ehangor --version` → `ehangor 0.1.0`; el paquete `queued_media_downloader` no existe en el entorno |
+| ffmpeg | `scripts.acquire_ffmpeg` descargó la build de la URL fechada y la verificó; la segunda ejecución la encontró «already present and verified»; el árbol siguió limpio. La prueba `network` de la build pasó |
+| `diagnose` (estado y descargas en carpetas temporales) | Código 0; en Linux usa el ffmpeg del `PATH` (6.1.1) con aviso de versión no validada, como corresponde |
+| Hooks | `install` y `check`: correctos |
+| Verificaciones | Las siete satisfactorias: format, lint, types, architecture, requirements (0 enlaces rotos), docs, tests (657 satisfactorias, 15 deseleccionadas) |
+| Dependencia accidental | Ninguna referencia en el código, los scripts, las pruebas ni la configuración a los clones del predecesor ni de `kaupamex-docs` |
+
+El predecesor siguió en `d40f2d1b621c53b7fa1f45beb4294aeff5154e93` con el árbol limpio al terminar.
