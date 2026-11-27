@@ -65,7 +65,7 @@ PLAN = """# Plan
 | UC-01 | E1 | U2 | Planificado | E3 |
 <!-- e3-coverage:end -->
 """
-ROADMAP_PATH = "doc/product-management/product-roadmap.md"
+ROADMAP_PATH = "docs/source/product/product-roadmap.md"
 ROADMAP = """# Hoja de ruta
 
 | Horizonte | Contenido |
@@ -75,8 +75,8 @@ ROADMAP = """# Hoja de ruta
 """
 
 
-PLAN_PATH = "doc/project-management/iteration-plan-e3.md"
-GOVERNANCE_PATH = "doc/project-management/governance.md"
+PLAN_PATH = "docs/source/project-management/iteration-plan-e3.md"
+GOVERNANCE_PATH = "docs/source/project-management/governance.md"
 GOVERNANCE = """# Gobierno
 
 <!-- decision-register:start -->
@@ -104,32 +104,35 @@ def write(path: Path, text: str) -> None:
 def repository(tmp_path: Path) -> Path:
     write(
         tmp_path / "README.md",
-        "# Proyecto\n\n[Modelo](doc/requirements/use-case-model.md)\n",
+        "# Proyecto\n\n[Modelo](docs/source/requirements/use-case-model.md)\n",
     )
-    write(tmp_path / "doc/requirements/use-cases/uc-01-enqueue.md", USE_CASE)
+    write(tmp_path / "docs/source/requirements/use-cases/uc-01-enqueue.md", USE_CASE)
     write(
-        tmp_path / "doc/requirements/use-case-model.md",
+        tmp_path / "docs/source/requirements/use-case-model.md",
         "# Modelo\n\n## Casos de uso\n\n| UC-01 | Encolar |\n\n"
         "<!-- completeness-matrix:start -->\n<!-- completeness-matrix:end -->\n",
     )
     write(
-        tmp_path / "doc/requirements/business-rules.md",
+        tmp_path / "docs/source/requirements/business-rules.md",
         "# Reglas\n\n| BR-01 | C | Regla |\n",
     )
     write(
-        tmp_path / "doc/requirements/supplementary-specification.md",
+        tmp_path / "docs/source/requirements/supplementary-specification.md",
         "# Suplementarios\n\n| SUP-F01 | Salida |\n",
     )
     write(
-        tmp_path / "doc/requirements/requirements-analysis.md",
+        tmp_path / "docs/source/requirements/requirements-analysis.md",
         "# Análisis\n\n### D-1. Algo\n",
     )
     write(
-        tmp_path / "doc/project-management/risk-list.md",
+        tmp_path / "docs/source/project-management/risk-list.md",
         "# Riesgos\n\n| R-01 | Riesgo |\n",
     )
-    write(tmp_path / "doc/design/03-target-architecture-and-evolution.md", DESIGN)
-    write(tmp_path / "doc/project-management/iteration-plan-e3.md", PLAN)
+    write(
+        tmp_path / "docs/source/architecture/03-target-architecture-and-evolution.md",
+        DESIGN,
+    )
+    write(tmp_path / "docs/source/project-management/iteration-plan-e3.md", PLAN)
     write(tmp_path / GOVERNANCE_PATH, GOVERNANCE)
     write(tmp_path / ROADMAP_PATH, ROADMAP)
     subprocess.run(
@@ -159,7 +162,9 @@ def test_a_coherent_model_passes(repository: Path) -> None:
 
 
 def test_the_generated_matrix_counts_flows_by_state(repository: Path) -> None:
-    model = (repository / "doc/requirements/use-case-model.md").read_text("utf-8")
+    model = (repository / "docs/source/requirements/use-case-model.md").read_text(
+        "utf-8"
+    )
 
     assert (
         "| UC-01 | aceptado | 2 | 1 | 1 | 0 | 1 | 0 | 1 | 0 | 1 | 0 | 1 | 0 | 1 "
@@ -168,19 +173,25 @@ def test_the_generated_matrix_counts_flows_by_state(repository: Path) -> None:
 
 
 def test_a_broken_link_fails(repository: Path) -> None:
-    write(repository / "doc/notes.md", "[Falta](missing.md) y [ancla](notes.md#nope)\n")
+    write(
+        repository / "docs/source/notes.md",
+        "[Falta](missing.md) y [ancla](notes.md#nope)\n",
+    )
 
     result = check(repository)
 
     assert result.returncode == 1
-    assert "doc/notes.md: missing missing.md" in result.stdout
-    assert "doc/notes.md: missing anchor notes.md#nope" in result.stdout
+    assert "docs/source/notes.md: missing missing.md" in result.stdout
+    assert "docs/source/notes.md: missing anchor notes.md#nope" in result.stdout
 
 
 def test_a_broken_link_in_third_party_material_is_reported_but_does_not_fail(
     repository: Path,
 ) -> None:
-    write(repository / "doc/reference/guide.md", "[Falta](/glossary/case.md)\n")
+    write(
+        repository / "docs/source/knowledge-base/references/guide.md",
+        "[Falta](/glossary/case.md)\n",
+    )
 
     result = check(repository)
 
@@ -190,7 +201,7 @@ def test_a_broken_link_in_third_party_material_is_reported_but_does_not_fail(
 
 @pytest.mark.parametrize("reference", ["BR-07", "SUP-X09", "D-9", "R-55", "UC-44"])
 def test_an_undefined_identifier_fails(repository: Path, reference: str) -> None:
-    write(repository / "doc/notes.md", f"Ver {reference}.\n")
+    write(repository / "docs/source/notes.md", f"Ver {reference}.\n")
 
     result = check(repository)
 
@@ -199,13 +210,13 @@ def test_an_undefined_identifier_fails(repository: Path, reference: str) -> None
 
 
 def test_audit_findings_are_not_taken_for_decisions(repository: Path) -> None:
-    write(repository / "doc/notes.md", "Hallazgo D-01 de la auditoría.\n")
+    write(repository / "docs/source/notes.md", "Hallazgo D-01 de la auditoría.\n")
 
     assert check(repository).returncode == 0
 
 
 def test_an_outdated_matrix_fails_until_it_is_regenerated(repository: Path) -> None:
-    use_case = repository / "doc/requirements/use-cases/uc-01-enqueue.md"
+    use_case = repository / "docs/source/requirements/use-cases/uc-01-enqueue.md"
     use_case.write_text(
         USE_CASE.replace(
             "## Excepciones", "- **A3. Nuevo** `[estado: ausente]`.\n\n## Excepciones"
@@ -253,7 +264,7 @@ def test_text_without_a_valid_mark_is_not_classified(text: str) -> None:
 
 
 def test_a_flow_without_a_mark_fails(repository: Path) -> None:
-    use_case = repository / "doc/requirements/use-cases/uc-01-enqueue.md"
+    use_case = repository / "docs/source/requirements/use-cases/uc-01-enqueue.md"
     use_case.write_text(
         USE_CASE.replace(
             "## Excepciones", "- **A3. Sin marca** (propuesto).\n\n## Excepciones"
@@ -284,7 +295,7 @@ def test_anchors_follow_github_rules(heading: str, anchor: str) -> None:
     assert load_script().github_anchor(heading) == anchor
 
 
-DESIGN_PATH = "doc/design/03-target-architecture-and-evolution.md"
+DESIGN_PATH = "docs/source/architecture/03-target-architecture-and-evolution.md"
 
 
 @pytest.mark.parametrize(
@@ -331,7 +342,7 @@ def test_the_design_tables_cover_each_accepted_use_case_with_known_states(
 
 
 def test_available_on_windows_requires_automated_tests(repository: Path) -> None:
-    use_case = repository / "doc/requirements/use-cases/uc-01-enqueue.md"
+    use_case = repository / "docs/source/requirements/use-cases/uc-01-enqueue.md"
     use_case.write_text(
         USE_CASE.replace("pruebas automáticas en desarrollo", "ninguna todavía"),
         encoding="utf-8",
@@ -394,11 +405,11 @@ def test_a_pending_rule_or_requirement_needs_a_strategy_in_the_plan(
     repository: Path,
 ) -> None:
     write(
-        repository / "doc/requirements/business-rules.md",
+        repository / "docs/source/requirements/business-rules.md",
         "# Reglas\n\n## 2. Reglas aprobadas sin implementar\n\n| BR-01 | C | Regla |\n",
     )
     write(
-        repository / "doc/requirements/supplementary-specification.md",
+        repository / "docs/source/requirements/supplementary-specification.md",
         "# Suplementarios\n\n| SUP-F01 | **Aceptado, sin implementar:** salida |\n",
     )
 
@@ -424,7 +435,7 @@ CANDIDATE = """# UC-02: Candidato
 
 
 def add_proposed_flow(repository: Path) -> None:
-    use_case = repository / "doc/requirements/use-cases/uc-01-enqueue.md"
+    use_case = repository / "docs/source/requirements/use-cases/uc-01-enqueue.md"
     use_case.write_text(
         USE_CASE.replace("## Excepciones", PROPOSED_FLOW + "## Excepciones"),
         encoding="utf-8",
@@ -516,7 +527,7 @@ def test_future_and_blocked_flows_are_valid_with_their_justification(
         ),
     )
     write(
-        repository / "doc/requirements/requirements-analysis.md",
+        repository / "docs/source/requirements/requirements-analysis.md",
         "# Análisis\n\n### D-1. Algo\n\n### D-2. Otra\n",
     )
     plan = PLAN.replace(
@@ -537,7 +548,9 @@ def test_future_and_blocked_flows_are_valid_with_their_justification(
 def test_a_candidate_use_case_is_planned_as_a_proposal_and_designed_as_a_candidate(
     repository: Path,
 ) -> None:
-    write(repository / "doc/requirements/use-cases/uc-02-candidate.md", CANDIDATE)
+    write(
+        repository / "docs/source/requirements/use-cases/uc-02-candidate.md", CANDIDATE
+    )
     subprocess.run(
         [sys.executable, str(SCRIPT), "--root", str(repository), "--write"],
         check=False,
@@ -581,12 +594,12 @@ def test_a_candidate_use_case_is_planned_as_a_proposal_and_designed_as_a_candida
 
 def test_a_proposal_is_not_mixed_with_approved_requirements(repository: Path) -> None:
     write(
-        repository / "doc/requirements/business-rules.md",
+        repository / "docs/source/requirements/business-rules.md",
         "# Reglas\n\n## 2. Reglas aprobadas sin implementar\n\n| BR-01 | C | Regla |\n"
         "\n## 5. Reglas propuestas\n\n| BR-01 | C | Regla |\n| BR-02 | C | Otra |\n",
     )
     write(
-        repository / "doc/requirements/supplementary-specification.md",
+        repository / "docs/source/requirements/supplementary-specification.md",
         "# Suplementarios\n\n| SUP-F01 | **Aceptado; propuesto:** salida |\n",
     )
 

@@ -2,11 +2,12 @@
 
 Comprobaciones (todas con stop-on-error en el código de salida):
 
-1. Enlaces: cada enlace relativo de Markdown en doc/ y README.md apunta a un
-   archivo existente y, si lleva ancla, a un encabezado de ese archivo (con
-   las reglas de anclas de GitHub). El material de terceros de doc/reference/
-   se informa aparte y no hace fallar la verificación: no se modifica.
-2. Identificadores: cada UC-NN, BR-NN, SUP-XNN, D-NN y R-NN citado en doc/
+1. Enlaces: cada enlace relativo de Markdown en docs/source/ y README.md apunta
+   a un archivo existente y, si lleva ancla, a un encabezado de ese archivo
+   (con las reglas de anclas de GitHub). El material de terceros de
+   docs/source/knowledge-base/references/ se informa aparte y no hace fallar
+   la verificación: no se modifica.
+2. Identificadores: cada UC-NN, BR-NN, SUP-XNN, D-NN y R-NN citado en docs/source/
    existe en su artefacto canónico (una especificación o el modelo para los
    casos de uso retirados, el catálogo de reglas, la especificación
    complementaria, el análisis (encabezado «### D-N.» o fila «| D-N» de su tabla de
@@ -15,17 +16,19 @@ Comprobaciones (todas con stop-on-error en el código de salida):
    aceptación, que no son decisiones.
 3. Matriz de completitud: la tabla entre los marcadores
    <!-- completeness-matrix:start --> y <!-- completeness-matrix:end --> de
-   doc/requirements/use-case-model.md coincide con la que se calcula a partir
-   de las especificaciones. Con --write, la reescribe.
-4. Diseño y plataformas: en doc/design/03-target-architecture-and-evolution.md,
-   las tablas entre <!-- uc-realization:start --> y <!-- uc-realization:end -->
+   docs/source/requirements/use-case-model.md coincide con la que se calcula
+   a partir de las especificaciones. Con --write, la reescribe.
+4. Diseño y plataformas: en
+   docs/source/architecture/03-target-architecture-and-evolution.md, las tablas
+   entre <!-- uc-realization:start --> y <!-- uc-realization:end -->
    y entre <!-- platform-applicability:start --> y
    <!-- platform-applicability:end --> tienen una fila por cada caso de uso
    aceptado o candidato, y solo esas, con estados de su vocabulario (DESIGN_STATES
    y PLATFORM_STATES). Un candidato tiene el estado de diseño «Candidato» y un
    aceptado no. «Disponible» en Windows CLI exige que el caso de uso tenga
    pruebas automáticas (campo Verificación).
-5. Plan de E3 (doc/project-management/iteration-plan-e3.md): la tabla entre
+5. Plan de E3 (docs/source/project-management/iteration-plan-e3.md): la tabla
+   entre
    <!-- e3-coverage:start --> y <!-- e3-coverage:end --> asigna una sola unidad
    a cada flujo no implementado de cada caso de uso aceptado o candidato, y
    «Básico» a los casos cuyo campo Estado dice «Implementación: ausente» o
@@ -46,10 +49,10 @@ Comprobaciones (todas con stop-on-error en el código de salida):
    condicionado o propuesto) aparece en el plan. Una regla propuesta no está
    también entre las aprobadas y un requisito propuesto no se declara aceptado.
    Es consistencia documental, no evidencia de implementación.
-6. Registro de decisiones (doc/project-management/governance.md): la tabla entre
-   <!-- decision-register:start --> y <!-- decision-register:end --> tiene una
-   fila por cada decisión D-n definida en el análisis de requisitos, y solo
-   esas, sin repetir, con un estado de DECISION_STATES.
+6. Registro de decisiones (docs/source/project-management/governance.md): la
+   tabla entre <!-- decision-register:start --> y <!-- decision-register:end -->
+   tiene una fila por cada decisión D-n definida en el análisis de requisitos, y
+   solo esas, sin repetir, con un estado de DECISION_STATES.
 
 Estado de un flujo (alternativo o de excepción): la marca explícita
 `[estado: IMPLEMENTACIÓN]`, con los sufijos opcionales `; condicionado` y
@@ -82,16 +85,17 @@ from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
-THIRD_PARTY_DIRECTORY = Path("doc/reference")
-USE_CASE_DIRECTORY = Path("doc/requirements/use-cases")
-USE_CASE_MODEL = Path("doc/requirements/use-case-model.md")
-BUSINESS_RULES = Path("doc/requirements/business-rules.md")
-SUPPLEMENTARY = Path("doc/requirements/supplementary-specification.md")
-ANALYSIS = Path("doc/requirements/requirements-analysis.md")
-RISK_LIST = Path("doc/project-management/risk-list.md")
+DOCUMENTATION = Path("docs/source")
+THIRD_PARTY_DIRECTORY = Path("docs/source/knowledge-base/references")
+USE_CASE_DIRECTORY = Path("docs/source/requirements/use-cases")
+USE_CASE_MODEL = Path("docs/source/requirements/use-case-model.md")
+BUSINESS_RULES = Path("docs/source/requirements/business-rules.md")
+SUPPLEMENTARY = Path("docs/source/requirements/supplementary-specification.md")
+ANALYSIS = Path("docs/source/requirements/requirements-analysis.md")
+RISK_LIST = Path("docs/source/project-management/risk-list.md")
 MATRIX_START = "<!-- completeness-matrix:start -->"
 MATRIX_END = "<!-- completeness-matrix:end -->"
-DESIGN = Path("doc/design/03-target-architecture-and-evolution.md")
+DESIGN = Path("docs/source/architecture/03-target-architecture-and-evolution.md")
 REALIZATION_TABLE = "uc-realization"
 APPLICABILITY_TABLE = "platform-applicability"
 DESIGN_STATES = ("Realizado", "Definido", "Condicionado", "Candidato")
@@ -102,10 +106,10 @@ BLOCKED = "Bloqueado"
 NOT_APPLICABLE = "No aplicable"
 PLANNING_STATES = (PLANNED, "Futuro", CANDIDATE_PLANNING, BLOCKED, NOT_APPLICABLE)
 NO_UNIT = "—"
-ROADMAP = Path("doc/product-management/product-roadmap.md")
+ROADMAP = Path("docs/source/product/product-roadmap.md")
 HORIZON = re.compile(r"\bH\d+\b")
 DECISION = re.compile(r"\bD-\d+\b")
-GOVERNANCE = Path("doc/project-management/governance.md")
+GOVERNANCE = Path("docs/source/project-management/governance.md")
 DECISION_TABLE = "decision-register"
 DECISION_STATES = ("Aprobada", "Pendiente", "Sustituida")
 PLATFORM_STATES = (
@@ -117,7 +121,7 @@ PLATFORM_STATES = (
     "No aplicable",
 )
 PLATFORMS = ("Windows CLI", "Windows GUI", "Android", "iOS")
-PLAN = Path("doc/project-management/iteration-plan-e3.md")
+PLAN = Path("docs/source/project-management/iteration-plan-e3.md")
 COVERAGE_TABLE = "e3-coverage"
 DEPENDENCY_TABLE = "e3-dependencies"
 BASIC_FLOW = "Básico"
@@ -195,7 +199,7 @@ def anchors_of(text: str) -> set[str]:
 
 def link_problems(root: Path) -> tuple[list[str], list[str]]:
     """Enlaces rotos propios y del material de terceros."""
-    documents = [*sorted((root / "doc").rglob("*.md")), root / "README.md"]
+    documents = [*sorted((root / DOCUMENTATION).rglob("*.md")), root / "README.md"]
     anchors = {
         path.resolve(): anchors_of(path.read_text("utf-8")) for path in documents
     }
@@ -261,7 +265,7 @@ def identifier_problems(root: Path) -> list[str]:
     """Referencias a identificadores que no están definidos."""
     defined = defined_identifiers(root)
     problems: list[str] = []
-    for path in sorted((root / "doc").rglob("*.md")):
+    for path in sorted((root / DOCUMENTATION).rglob("*.md")):
         relative = path.relative_to(root)
         if relative.is_relative_to(THIRD_PARTY_DIRECTORY):
             continue

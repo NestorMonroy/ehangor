@@ -1,5 +1,5 @@
 # Funciones de ayuda de la validación en Windows (guion:
-# doc/project-management/windows-validation-campaign.md).
+# docs/source/project-management/windows-validation-campaign.md).
 #
 # Uso, en PowerShell 7 o Windows PowerShell 5.1, desde la raíz del clon:
 #     . .\scripts\windows\validation_campaign.ps1
