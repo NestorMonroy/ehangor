@@ -1,7 +1,7 @@
 # Plan de continuidad
 
 - **Responsabilidad:** preservar la planificación y el trabajo pendiente tras la transición a ehangor, y proponer la siguiente fase sin iniciarla.
-- **Estado:** establecido en la instrucción ehangor 1.0.0 (§58, §59 y §97); reconciliado en la 1.1.0 (§63 a §68) en los §6 a §8, el 2026-11-27. **E3 no se ha iniciado; la campaña final de Windows y la implementación móvil tampoco.** La propuesta del §5 sigue vigente y el §6 la ordena dentro de la secuencia candidata.
+- **Estado:** establecido en la instrucción ehangor 1.0.0 (§58, §59 y §97); reconciliado en la 1.1.0 (§63 a §68) en los §6 a §8, y en la 1.1.1 (§84 a §89) en el §9, el 2026-11-27. **E3 no se ha iniciado; la campaña final de Windows y la implementación móvil tampoco.** La propuesta del §5 sigue vigente y el §6 la ordena dentro de la secuencia candidata.
 
 ## 1. Planificación preservada (§59)
 
@@ -129,3 +129,34 @@ Cada pendiente remite a su registro canónico; esta tabla no crea un segundo sis
 5. Las aprobaciones ya pendientes: PR-01 a PR-07 y D-25 a D-28.
 
 **Propuesta para la siguiente fase (no iniciada):** la 1.2.0, empezando por la decisión 1, porque varias mejoras de verificación dependen de ella y no requieren tocar el producto. En paralelo, sin esperar a la 1.2.0, el Responsable puede resolver PR-06 y PR-07, que desbloquean la 1.4.0.
+
+## 9. Continuidad tras la 1.1.1 (§84 a §89)
+
+**Preservado sin cambios** (§84 a §87): el mecanismo de adquisición y resolución de ffmpeg (sin binarios versionados ni Git LFS; [ADR-0038](../architecture/decisions/adr-0038-ffmpeg-outside-the-repository.md)); los identificadores de UC, BR, SUP, D, R y FR, sus estados y sus criterios; el modelo comercial con D-25 a D-28 pendientes; E3, U1 a U16, los horizontes y la campaña de Windows. Ninguna versión de instrucción se ha convertido en fase del producto.
+
+**Secuencia (§88):** se conserva la del §6. La 1.1.1 corresponde a «cierre de brechas y cualificación»; la 1.3.0 pasa a llamarse «reorganización documental y reconciliación de formatos», porque incluye mover la raíz a `doc/` ([estrategia documental, §16](../engineering/documentation-strategy.md#16-separación-de-cambios-111-62)). Ninguna versión posterior está autorizada.
+
+**Condiciones para recomendar la 1.2.0 (§89):**
+
+| Condición | Estado | Evidencia o brecha |
+|---|---|---|
+| Cobertura suficiente de fundamentos | Cumplida | Base cognitiva y normativa de la referencia inventariadas por elemento; ninguno sin examinar (un elemento examinado en parte) |
+| Normativa cualificada | **No cumplida** | La normativa de la referencia está examinada, pero ehangor no tiene normativa propia separada: `standards/` está diferida ([estrategia, §9](../engineering/documentation-strategy.md#9-estructura-candidata-con-raíz-doc-111-44-a-46)). Es el objeto de la 1.2.0, no su condición previa, salvo que el Responsable decida lo contrario |
+| Referencia actualizada de Thyrox | Cumplida | Rama de recuperación analizada ([Thyrox, §7 a §10](../knowledge-base/research/thyrox-analysis.md#7-rama-featureprovider-consolidation-recovery-111-31)) |
+| Contratos de mecanismos identificados | Parcial | Interfaz, dependencias y pruebas de los mecanismos priorizados; los demás `check_*` solo por nombre |
+| Modelo de productos de trabajo cualificado | Parcial | Contrato completo y conceptos diferenciados; cinco contradicciones registradas, dos corregidas |
+| Gestión de configuración documental definida | Cumplida como propuesta | [Gestión de configuración](../engineering/configuration-management.md), pendiente de aprobación |
+| Estrategia de adopción de `doc/` | Cumplida | Estrategia documental, §8 a §16 |
+| Dependencias de rutas inventariadas | Cumplida | Estrategia, §14; [matriz de disposición](../engineering/document-disposition.md) |
+| Estrategia de transición hacia RST | Cumplida | Estrategia, §5 y §15 |
+| Criterios de preservación de evidencia | Cumplida | [Política de evidencia](../quality/verification-model.md#9-política-de-evidencia) |
+| Matrices reconciliadas | Cumplida | Matriz de aplicabilidad (60 elementos, §5 de investigación y cobertura) y matriz de cumplimiento con 1.0.0, 1.1.0 y 1.1.1 |
+| Brechas pendientes clasificadas | Cumplida | H-23 a H-31 y §8 de este plan |
+
+**Recomendación:** la 1.2.0 puede recomendarse **si** el Responsable resuelve antes dos decisiones: (1) si Thyrox será dependencia de verificación, y (2) si aprueba la gestión de configuración propuesta. Las condiciones parciales (contratos de los mecanismos no priorizados y contradicciones C1, C3 y C4 del modelo) no bloquean la infraestructura normativa; se tratan dentro de la 1.2.0 y la 1.5.0. **No se inicia la 1.2.0**: la recomendación no se basa en los commits publicados sino en esta tabla.
+
+**Decisiones nuevas que requieren aprobación humana:**
+
+6. Aprobar la [gestión de configuración](../engineering/configuration-management.md) y su estándar de nombres.
+7. Aprobar el formato de los identificadores asignados de FR antes de la atomización ([FR, §6](../requirements/functional-requirements.md#6-identidad-de-los-requisitos-111)).
+8. Decidir cómo se renderiza PlantUML (en la construcción o con salida versionada) antes de sustituir los 10 modelos UML formales.
