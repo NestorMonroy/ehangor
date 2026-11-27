@@ -1,19 +1,19 @@
 # Relaciones semánticas
 
 - **Responsabilidad:** definir las relaciones entre artefactos, su dirección, su cardinalidad y cómo se declaran y verifican en ehangor.
-- **Estado:** vigente desde la instrucción ehangor 1.0.0 (§54); reconciliado con las relaciones de la instrucción 1.1.0 (§40) en el §4; cualificado relación por relación en la 1.1.1 (§67) en el §5, con su correspondencia con BABOK v3.
+- **Estado:** vigente desde la instrucción ehangor 1.0.0 (§54); reconciliado con las relaciones de la instrucción 1.1.0 (§40) en el §4; cualificado relación por relación en la 1.1.1 (§67) en el §5, con su correspondencia con BABOK v3; revisado en la 1.2.0 (§70) con los contratos individuales del [modelo de productos de trabajo](../methodology/work-product-model.md#10-contratos-individuales-cómo-leerlos) en el §6, que corrige tres extremos del §1 y del §5 sin añadir relaciones.
 - **Procedencia:** FND_04 de `kaupamex-docs` (enlaces *influye*, *genera*, *deriva*, *implementa*, *verifica*, *satisface*), ampliado con las relaciones de la instrucción.
 
 ## 1. Catálogo
 
 | Relación | Origen → destino | Significado | Cardinalidad | Dónde se declara en ehangor |
 |---|---|---|---|---|
-| `INFLUENCES` | BR → BReq; BR → objetivo | La regla condiciona lo que el negocio puede pretender, sin generarlo | N : N | [Requisitos de negocio](../../requirements/business-requirements.md), columna «Influido por» |
+| `INFLUENCES` | BR → BReq (BR → objetivo: sin lugar de declaración, §6) | La regla condiciona lo que el negocio puede pretender, sin generarlo | N : N | [Requisitos de negocio](../../requirements/business-requirements.md), columna «Influido por» |
 | `CONSTRAINS` | BR, SUP, ADR → UC, flujo, FR | La regla o la restricción limita un comportamiento | N : N | Especificación de cada UC, §«Reglas, requisitos y restricciones asociados»; columna «Usada en» del catálogo de BR |
 | `JUSTIFIES` | Objetivo → BReq; BReq → UC | El artefacto superior explica por qué existe el inferior | N : N | [Requisitos de negocio](../../requirements/business-requirements.md) |
 | `GENERATES` | BReq → UC; BR (desencadenador) → UC o flujo | El artefacto origina un comportamiento completo | 1 : N | [Clasificación de requisitos](../../requirements/requirements-classification.md) (BR desencadenadoras) y requisitos de negocio |
 | `DERIVES_FROM` | FR → paso de UC; FR → BR (cálculo) | El FR explicita una capacidad contenida en su origen | N : N (corregido en la 1.1.1, §5) | [Requisitos funcionales](../../requirements/functional-requirements.md), generado |
-| `SATISFIES` | UC → BReq; capacidad → objetivo | El comportamiento contribuye a cumplir el requisito superior | N : N | [Requisitos de negocio](../../requirements/business-requirements.md); [modelo de capacidades](../../analysis/capabilities.md) |
+| `SATISFIES` | UC → BReq; capacidad → BReq (corregido en la 1.2.0, §6) | El comportamiento contribuye a cumplir el requisito superior | N : N | [Requisitos de negocio](../../requirements/business-requirements.md); [modelo de capacidades](../../analysis/capabilities.md), columna «Requisito de negocio» |
 | `REALIZES` | Componente, contrato, código → UC, FR | El diseño o el código hace posible el comportamiento | N : N | [Diseño, Parte 3, §12](../../architecture/03-target-architecture-and-evolution.md#12-realización-de-los-26-casos-de-uso) (tabla `uc-realization`); estado `[estado: …]` de cada flujo |
 | `VERIFIES` | Prueba → FR, flujo, criterio | La prueba comprueba el comportamiento | N : N | §«Escenarios de prueba» de cada UC; nombres de las pruebas |
 | `EVIDENCES` | Experimento, resultado de campaña → decisión, flujo, riesgo | El registro aporta evidencia (con su fecha y su entorno) | N : N | [Experimentos](../../quality/index.md); [resultados de T42](../../project-management/t42-results.md) |
@@ -81,9 +81,32 @@ Instrucción ehangor 1.1.1, §67. Cada una de las doce relaciones de la instrucc
 | `refines` | **Sin uso** | Requisito | Requisito del mismo tipo y nivel | Detalla sin cambiar de tipo | 1 : N | Se habilita con la atomización | — (ningún caso) | FR → UC: cambia de nivel, es `DERIVES_FROM` | — |
 | `realizes` | `REALIZES` | Componente, contrato, código | UC, FR | El diseño hace posible el requisito; de la solución al requisito | N : N | El componente existe o está declarado como faltante | `RunQueue`, `WorkerPool`… → UC-03 (tabla `uc-realization`) | Una prueba que pasa: eso es `VERIFIES` | Tabla generada (verificador) |
 | `verifies` | `VERIFIES` | Prueba | FR, flujo, criterio | La prueba comprueba el comportamiento | N : N | La prueba falla sin el comportamiento | Escenarios de prueba de UC-05 → transiciones de A1, A3 y A7 | El experimento T33 sobre Windows: aporta evidencia, no protege el comportamiento (`EVIDENCES`) | **No se comprueba** (H-07) |
-| `supports` | `SATISFIES` y `EVIDENCES` | UC, capacidad; experimento, campaña | BReq, objetivo; decisión, flujo, riesgo | Contribuir a un requisito superior, o aportar evidencia | N : N | Separar los dos sentidos | UC-06 → BReq-01 (`SATISFIES`); T33 → ADR-0029 (`EVIDENCES`) | Usar una sola relación para los dos | Matriz descendente; enlaces |
+| `supports` | `SATISFIES` y `EVIDENCES` | UC, capacidad; evidencia de un experimento o de una campaña | BReq; decisión, flujo, riesgo | Contribuir a un requisito superior, o aportar evidencia | N : N | Separar los dos sentidos | UC-06 → BReq-01 (`SATISFIES`); T33 → ADR-0029 (`EVIDENCES`) | Usar una sola relación para los dos | Matriz descendente; enlaces |
 | `supersedes` | `SUPERSEDES` | ADR, BR, flujo, decisión | Su versión anterior | Sustituye a otro, que conserva su identificador | 1 : 1 | El sustituido declara su sucesor | ADR-0038 → ADR-0005; ADR-0037 → ADR-0015 | UC-17 frente a UC-13: el modelo de UC dice que UC-17 es una responsabilidad nueva, no la reactivación de UC-13 | Estados de ADR y reglas retiradas; sin verificador |
 | `depends_on` | `DEPENDS_ON` | UC, unidad, decisión | UC, unidad, decisión | Uno no se completa sin el otro | N : N | Sin ciclos entre unidades | UC-07 → UC-06 (reanudación); dependencias entre unidades de E3 | UC-07 «se ejecuta como en UC-03»: reutilizar un comportamiento no es depender de que el otro esté completo | Grafo de E3 sin ciclos (verificador) |
 | `conflicts_with` | **Hallazgo, no relación** | — | — | Contradicción que se resuelve y desaparece | — | Se registra como `H-n` | BR-13 frente a D-16 (identidad del duplicado), registrada como divergencia en UC-03 A1 | Guardarla como relación estable | Registro de hallazgos |
 
 **Hallazgo de esta cualificación:** `DERIVES_FROM` es hoy 1 : 1 solo porque el generador copia un paso por FR; la semántica es N : N ([FR, §5.3](../../requirements/functional-requirements.md#53-procedimiento-70)). La cardinalidad del §1 («N : 1») describe el generador, no la relación, y se corrige aquí: **N : N**.
+
+## 6. Revisión con los contratos individuales
+
+Instrucción ehangor 1.2.0, §70, 2026-11-27. Las doce relaciones de la instrucción ya estaban cualificadas en el §5 con significado, extremos, dirección, cardinalidad, condiciones, ejemplo, contraejemplo y evidencia; aquí solo se corrige lo que los contratos individuales del [modelo de productos de trabajo](../methodology/work-product-model.md#19-diferencias-semánticas) mostraron distinto en los artefactos. **No se añade ninguna relación** y no se crea ninguna para completar una cobertura.
+
+**Correcciones de extremos** (los §1 y §5 ya las recogen):
+
+| Relación | Antes | Lo que muestra el artefacto | Ahora |
+|---|---|---|---|
+| `SATISFIES` | Capacidad → objetivo | El [modelo de capacidades](../../analysis/capabilities.md) declara para cada capacidad un **requisito de negocio** (C02 → BReq-02) y ningún objetivo; la [trazabilidad](../../requirements/traceability.md#2-navegación-bidireccional) dice lo mismo | Capacidad → BReq. El objetivo se alcanza por `JUSTIFIES` objetivo → BReq |
+| `INFLUENCES` | BR → BReq; BR → objetivo | Solo la columna «Influido por» de los BReq declara la relación; los objetivos no tienen columna equivalente | Solo BR → BReq tiene lugar de declaración; BR → objetivo queda como relación posible sin instancias |
+| `supports` → `EVIDENCES` | Origen: experimento | El experimento es el procedimiento y la evidencia su resultado (tipos separados en el modelo, §16.4 y §16.5) | Origen: la evidencia que el experimento o la campaña producen; ejemplo: `t33-windows-results-f3e041a.json` → ADR-0029 |
+
+**Relaciones sin instancias reales** (se conservan porque su semántica es válida, sin contarlas como cobertura):
+
+| Relación | Extremos sin instancias | Evidencia |
+|---|---|---|
+| `GENERATES` | BReq → UC | El catálogo de BReq dice que no generaron ningún UC (§2 del catálogo); las 8 BR desencadenadoras sí generan flujos |
+| `JUSTIFIES` | BReq → UC como declaración propia | El catálogo de BReq solo tiene la columna «Satisfecho por» (`SATISFIES` UC → BReq); la justificación BReq → UC es la lectura inversa del mismo par, no otra declaración, y la matriz descendente la comprueba una sola vez |
+| `refines` | Todos | Ya registrado en el §5 |
+| Proceso → objetivo | Cualquier relación | El modelo de procesos no tiene columna de objetivo; su §4 lo registra como brecha (sin medidas de desempeño) |
+
+**Tipos nuevos de la población 1.2.0 y relaciones:** el parámetro de regla pertenece a su regla (contención en la tabla de parámetros, no relación entre artefactos); la condición de fallo se **enlaza** desde los flujos, y un enlace no es una relación verificada (§4, regla 3); la hoja de ruta declara `DEPENDS_ON` entre horizontes en su columna de dependencia; el plan de iteración, entre unidades (verificada). Ninguno necesita una relación nueva.

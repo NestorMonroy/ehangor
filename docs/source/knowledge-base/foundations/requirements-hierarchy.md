@@ -1,7 +1,7 @@
 # Jerarquía de requisitos
 
 - **Responsabilidad:** definir qué es un requisito en ehangor, sus niveles, cómo se relacionan y cómo se identifican.
-- **Estado:** vigente desde la instrucción ehangor 1.0.0 (2026-11-27).
+- **Estado:** vigente desde la instrucción ehangor 1.0.0 (2026-11-27). Corregido en la 1.2.0 (§69): el §2 distingue el eje de abstracción de la clasificación (contradicción C1 y hallazgo H-29 del [modelo de productos de trabajo](../methodology/work-product-model.md#8-diferenciación-de-conceptos-111-66)), y la regla 1 del §5 admite pasos sin obligación propia (C9).
 - **Procedencia:** adaptación de FND_01, FND_05, FND_06, FND_07, FND_08 y FND_10 de `kaupamex-docs` (commit `8fa9ef9`), con la inconsistencia de orden resuelta en el §3; BABOK v3 (técnicas citadas por número, como en el predecesor); IEEE 830 e INCOSE, según las cita la referencia.
 
 ## 1. Requisito
@@ -18,7 +18,7 @@ Un buen requisito es preciso, verificable, atómico y está en su nivel de abstr
 
 ## 2. Niveles
 
-| Nivel | Artefacto | Pregunta | Autoridad en ehangor | Identificador |
+| Nivel de abstracción | Artefacto | Pregunta | Autoridad en ehangor | Identificador |
 |---|---|---|---|---|
 | Fuera de la jerarquía | Objetivo de negocio | ¿Qué apuesta el negocio y cómo sabremos si se logró? | [Objetivos de negocio](../../business/business-objectives.md) | `OBJ-NN` |
 | 1 | Regla de negocio (BR) | ¿Qué restricción o definición rige, con independencia del sistema? | [Reglas de negocio](../../requirements/business-rules.md) | `BR-NN` |
@@ -26,6 +26,8 @@ Un buen requisito es preciso, verificable, atómico y está en su nivel de abstr
 | 3 | Caso de uso (UC) | ¿Qué logra un actor con el sistema? | [Modelo de casos de uso](../../requirements/use-case-model.md) y sus especificaciones | `UC-NN`, flujos `A<n>` y `E<n>` |
 | 4 | Requisito funcional (FR) | ¿Qué capacidad atómica debe tener el sistema para cada paso? | [Requisitos funcionales](../../requirements/functional-requirements.md) | `FR-NN.S` |
 | Transversal | Requisito suplementario (SUP) | ¿Con qué calidad y bajo qué restricciones? | [Especificación complementaria](../../requirements/supplementary-specification.md) | `SUP-<categoría>NN` |
+
+**Nivel no es clase ni descomposición.** La columna «Nivel de abstracción» ordena los artefactos de más estable y general a más concreto; no dice que uno se descomponga en el siguiente ni que cada uno produzca artefactos del siguiente. BR, FR, RNF y restricción son además **clases** de una clasificación (tipo de regla de BABOK, FURPS+), y una clase no tiene posición en este eje: una regla de restricción y un SUP de restricción son de la misma clase y de distinto origen. El UC no es una clase de requisito sino un **modelo** que contiene obligaciones. La descomposición la expresan las relaciones del §3 ([relaciones semánticas](../traceability/semantic-relations.md)); las diferencias entre las nociones están en el [modelo de productos de trabajo, §19](../methodology/work-product-model.md#19-diferencias-semánticas).
 
 Los **requisitos no funcionales (RNF)** son la parte de los SUP que expresa atributos de calidad (fiabilidad, rendimiento, usabilidad, seguridad, mantenibilidad…). El resto de los SUP son restricciones de diseño, de licencias o funciones transversales; su clasificación está en [clasificación de requisitos](../../requirements/requirements-classification.md#3-requisitos-suplementarios). Un SUP no deriva de un caso de uso: **restringe** casos de uso y requisitos funcionales.
 
@@ -50,7 +52,7 @@ Un FR no es «otra cosa» que el caso de uso: es la explicitación de una capaci
 
 Reglas de derivación en ehangor:
 
-1. Cada paso de un flujo en el que **el sistema** actúa contiene al menos una capacidad; el FR conserva la trazabilidad al caso de uso y al paso.
+1. Un paso de un flujo en el que **el sistema** actúa puede contener cero, una o varias obligaciones; cada FR conserva la trazabilidad al caso de uso y al paso. Un paso cuyo contenido ya fija otra autoridad no origina un FR: «El sistema termina con código `0`. La cola no cambia.» (UC-15, paso 5) repite el código de SUP-F02 y una garantía del caso de uso ([FR, §5.7](../../requirements/functional-requirements.md#57-casos-de-cualificación-añadidos)).
 2. El FR no inventa capacidades que ningún paso o regla contenga («FR-99: integrarse con…» sin origen es un error).
 3. Un FR con varias acciones se divide.
 4. El texto de un FR no repite a mano el paso: el catálogo se genera desde las especificaciones ([requisitos funcionales](../../requirements/functional-requirements.md)), para que no haya copias divergentes.
@@ -66,7 +68,7 @@ Reglas de derivación en ehangor:
 | Regla de negocio | `BR-NN` | Existente; no se renumera; una regla retirada conserva su identificador |
 | Caso de uso | `UC-NN` | Existente; los retirados (UC-12, UC-13) conservan su identificador |
 | Flujo | `UC-NN A<n>`, `UC-NN E<n>` | Existente, con estado `[estado: …]` |
-| Requisito funcional | `FR-NN.S` | `NN` es el caso de uso; `S`, el paso del flujo básico en el que el sistema actúa. Se genera |
+| Requisito funcional | `FR-NN.S` | `NN` es el caso de uso; `S`, el paso del flujo básico en el que el sistema actúa. Se genera y depende de la posición: queda como **identificador histórico** cuando la atomización asigne identificadores independientes de la posición ([FR, §6](../../requirements/functional-requirements.md#6-identidad-de-los-requisitos-111)) |
 | Suplementario | `SUP-<categoría>NN` | Existente; categorías FURPS+ |
 
 Ningún identificador existente se renumera en la transición a ehangor.
