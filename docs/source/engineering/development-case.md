@@ -2,6 +2,8 @@
 
 - **Versión:** 1.0
 - **Fecha:** 2026-11-23
+- **Responsabilidad:** adaptación de RUP a ehangor: fases, artefactos, prácticas, descomposición del trabajo y roles.
+- **Estado:** versión 1.0 sin estado de aprobación declarado en el documento. En la instrucción ehangor 1.2.0 su práctica de ramas se corrigió para remitir al [estándar de ramas, commits y hooks](../standards/git-branches-commits-and-hooks.md), que sustituye la estrategia *trunk-based*.
 
 Adaptación de RUP a este proyecto: qué fases, artefactos y prácticas se usan, y cómo. El proyecto lo desarrolla un equipo pequeño, así que la adaptación es ligera: cada artefacto existe porque alguien lo va a leer o usar.
 
@@ -117,7 +119,7 @@ No se usan: modelo de negocio, caso de negocio, modelo de análisis separado del
 
 - **TDD:** prueba primero, código mínimo, refactorización ([ADR-0021](../architecture/decisions/adr-0021-tdd-and-windows-validation-without-ci.md)).
 - **Convenciones:** vocabulario, identificadores en inglés, docstrings y comentarios en español, [guías de clean code](../knowledge-base/references/clean-code-guidelines/README.md) y [principios de nombres](../knowledge-base/references/naming-principles/clean-code-naming-principles.md) ([ADR-0011](../architecture/decisions/adr-0011-code-conventions.md), [ADR-0019](../architecture/decisions/adr-0019-code-quality-tools.md)).
-- **Ramas:** *trunk-based*, ramas cortas, integración por *pull request* ([ADR-0020](../architecture/decisions/adr-0020-repository-branching-and-lfs.md)).
+- **Ramas:** `main` como línea base estable, `develop` como integración y ramas temporales por responsabilidad derivadas de `develop`; la promoción a `main` sigue criterios explícitos ([estándar de ramas, commits y hooks](../standards/git-branches-commits-and-hooks.md)). La estrategia *trunk-based* de [ADR-0020](../architecture/decisions/adr-0020-repository-branching-and-lfs.md) queda sustituida para las ramas; su decisión de alojamiento sigue vigente.
 
 ### Propuestas frente a alcance aceptado
 
@@ -125,6 +127,8 @@ No se usan: modelo de negocio, caso de negocio, modelo de análisis separado del
 - El descubrimiento funcional con referencias registra su evidencia en el análisis de requisitos (§15), con nivel L0 a L5 y localizador; no crea modelos ni identificadores por referencia.
 
 ### Comprobaciones locales antes de integrar en `main`
+
+Se ejecutan antes de integrar una rama temporal en `develop` y antes de promover `develop` a `main` ([estándar de ramas, §3 y §4](../standards/git-branches-commits-and-hooks.md#3-ciclo-de-vida-de-una-rama-temporal)).
 
 ```text
 uv run python scripts/run_checks.py
@@ -173,7 +177,7 @@ uv run python scripts/check_commit_message.py RUTA_DEL_MENSAJE
 1. **Una vez por clon:** `uv run python -m scripts.git_hooks install`. Git no instala hooks al clonar; `uv run python -m scripts.git_hooks check` termina con 1 si faltan o están desactualizados. El instalador sustituye el stub que Git LFS pueda dejar por el `pre-push` del proyecto, que ya no lo encadena (ADR-0038), y no sobrescribe ningún otro hook ajeno.
 2. **Commit:** el hook `commit-msg` valida el mensaje tal como Git lo guardará; si no cumple, Git no crea el commit y HEAD no cambia.
 3. **Publicación:** `git push`. El hook `pre-push` rechaza la publicación si algún commit nuevo tiene un mensaje inválido (también los creados sin hook), si lo publicado no es el HEAD verificado, si el árbol de trabajo tiene cambios o si `scripts/run_checks.py` falla. Cada paso termina con su propio código.
-4. **Prohibido:** `--no-verify`, push forzado y reescritura de `main`.
+4. **Prohibido:** `--no-verify`, push forzado y reescritura de la historia publicada de cualquier rama ([estándar de ramas, §7](../standards/git-branches-commits-and-hooks.md#7-preservación-de-la-historia)).
 5. **Secuencias manuales:** el comando cuyo código decide si se continúa no puede ir seguido de una tubería, porque una tubería devuelve el código de su **último** comando (`validador | tail -1 && git commit` continúa aunque el validador falle). Se ejecuta directamente, o con `set -o pipefail`, o se guarda su salida en un archivo y se comprueba `$?` antes de resumirla:
 
 ```text
