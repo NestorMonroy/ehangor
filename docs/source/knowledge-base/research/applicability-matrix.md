@@ -1,29 +1,41 @@
 # Matriz canónica de aplicabilidad
 
-- **Responsabilidad:** registrar, para cada fundamento, estándar, plantilla, técnica, procedimiento, producto de trabajo, verificador o mecanismo de las referencias, si ehangor lo reutiliza, lo integra, lo adapta, conserva el suyo, lo sustituye, lo difiere o no lo aplica, con su justificación y sus condiciones.
-- **Estado:** establecida en la instrucción ehangor 1.1.0 (§58 a §60), 2026-11-27; actualizada en la 1.1.1 (§81 a §83) con los elementos 40 a 60, las dimensiones «Estado de investigación» y «Cobertura» (§5) y la reclasificación del 39. Es la única matriz de aplicabilidad: no hay una por instrucción. **Todas las clasificaciones son preliminares** salvo las marcadas como cualificadas en la dimensión «Cualificación».
+- **Responsabilidad:** registrar, para cada fundamento, estándar, plantilla, técnica, procedimiento, producto de trabajo, verificador o mecanismo de las referencias, si ehangor adopta la práctica, adapta el conocimiento, traslada la implementación, conserva su mecanismo propio, lo sustituye, conserva el conocimiento como consulta, lo pospone o no lo aplica, con su justificación y sus condiciones.
+- **Estado:** establecida en la instrucción ehangor 1.1.0 (§58 a §60), 2026-11-27; actualizada en la 1.1.1 (§81 a §83) con los elementos 40 a 60, las dimensiones «Estado de investigación» y «Cobertura» (§5) y la reclasificación del 39; reconciliada en la 1.2.0 (§21) con el vocabulario vigente, la reclasificación de cada elemento y los elementos 61 a 63. Es la única matriz de aplicabilidad: no hay una por instrucción. **Todas las clasificaciones son preliminares** salvo las marcadas como cualificadas en la dimensión «Cualificación».
 - **Fuentes:** [análisis de kaupamex-docs](kaupamex-analysis.md) (`8fa9ef9bf46bf72ac2ffdb6468123b1a3e86cc4f`), [análisis de Thyrox](thyrox-analysis.md) (`59dfd027bc8a3103f121054c9e2ee11496850be7` y, desde la 1.1.1, `5bc5c6b295c8b698eb036af748a14dfc45044807`), [análisis de Sphinx](sphinx-analysis.md) (`035a07c32c3241fd3356f4d827800c1f88525272`), [integración de marcos](../methodology/framework-integration.md).
 
 ## 1. Clasificaciones y dimensiones
 
-| Clasificación | Significado |
+| Clasificación | Significado (vigente desde la 1.2.0, §21) |
 |---|---|
-| `REUSE` | Reutilización directa fundamentada |
-| `INTEGRATE` | Consumo mediante una interfaz existente |
-| `ADAPT` | Adaptación necesaria y justificada |
-| `PRESERVE` | Se conserva el mecanismo propio de ehangor |
-| `SUPERSEDE` | Sustitución justificada |
-| `DEFER` | Aplicación pospuesta por una razón explícita |
-| `NOT_APPLICABLE` | Inaplicabilidad demostrada |
-| `NOT_EVALUATED` | Todavía no evaluado |
+| `ADOPT` | Adoptar una práctica, principio o convención |
+| `ADAPT` | Adaptar conocimiento o mecanismos al contexto propio |
+| `PORT` | Trasladar una implementación pertinente y sus pruebas (solo con licencia que lo autorice) |
+| `PRESERVE` | Conservar un mecanismo propio existente |
+| `SUPERSEDE` | Sustituir justificadamente un mecanismo propio |
+| `REFERENCE` | Conservar conocimiento de consulta |
+| `DEFER` | Posponer la aplicación, con su condición explícita |
+| `NOT_APPLICABLE` | Inaplicabilidad fundamentada |
+| `NOT_EVALUATED` | Evaluación pendiente |
 
-`DEFER` lleva siempre su condición; `NOT_EVALUATED` no la tiene porque no se ha analizado. `REUSE` y `ADAPT` no significan que el elemento ya esté integrado: eso lo dice la dimensión «Implementación».
+`DEFER` lleva siempre su condición; `NOT_EVALUATED` no la tiene porque no se ha analizado. `ADOPT`, `ADAPT` y `PORT` no significan que el elemento ya esté integrado: eso lo dice la dimensión «Implementación». La relación entre estas clasificaciones y las acciones del proceso de incorporación está en la [investigación externa, §10](../methodology/external-research.md#10-proceso-de-incorporación-de-conocimiento-120-20). Ninguna condición de adopción depende de Thyrox como dependencia: Thyrox es una referencia, no un Provider ([análisis de Thyrox, §11](thyrox-analysis.md#11-naturaleza-de-la-referencia-120-18-y-22)).
+
+**Reconciliación de `REUSE` e `INTEGRATE` (1.2.0, §21).** La 1.1.0 y la 1.1.1 usaban `REUSE` («reutilización directa fundamentada») e `INTEGRATE` («consumo mediante una interfaz existente»). No se sustituyeron mecánicamente; se analizó qué significaban en cada registro:
+
+| Clasificación histórica | Registros | Qué representaba | Clasificación vigente |
+|---|---|---|---|
+| `REUSE` | 18 (Sphinx y Furo fijados) | ehangor eligió en la 1.0.0 la misma herramienta y la práctica de fijar sus versiones; no reutiliza nada de la referencia | `ADOPT` |
+| `REUSE` | 24 (técnicas de BABOK) | Las técnicas se aplican como las define la guía | `ADOPT` |
+| `REUSE` | 25 (prácticas de PMBOK 8) | Las prácticas se aplican a través de la adaptación del caso de desarrollo (por ejemplo, el cronograma como iteraciones delimitadas por alcance) | `ADAPT` |
+| `INTEGRATE` | Ningún registro con ese valor | Se usaba como **destino condicionado**: las aprobaciones «Pendiente (decisión sobre Thyrox)» de 28, 31, 32, 39 y 41, la condición «Thyrox como dependencia de verificación» de 28 y «candidato más claro a `INTEGRATE`» de 32, es decir, consumir mecanismos de Thyrox como dependencia permanente | Eliminado: cada uno de esos registros se reclasificó por la necesidad de ehangor y con solución propia (§3) |
+
+`INTEGRATE` no se conserva: su único significado era la dependencia de un Provider, que la 1.2.0 prohíbe.
 
 **Dimensiones independientes** (no se mezclan en una sola clasificación):
 
 | Dimensión | Valores |
 |---|---|
-| Aplicabilidad | Las ocho clasificaciones anteriores |
+| Aplicabilidad | Las nueve clasificaciones anteriores |
 | Implementación | Implementado · Parcial · No implementado · No procede |
 | Cualificación | Cualificado (con pruebas o uso verificado) · Preliminar · No cualificado |
 | Aprobación | Aprobado · Pendiente · No requiere |
@@ -32,7 +44,7 @@
 | Estado de investigación (1.1.1) | `NOT_EXAMINED` · `PARTIALLY_EXAMINED` · `EXAMINED` · `RECONCILED` · `QUALIFIED` · `EXCLUDED` · `BLOCKED` (§5) |
 | Cobertura (1.1.1) | Examinado / población, con su denominador (§5) |
 
-**Reconciliación con la 1.0.0.** La matriz de reutilización de la 1.0.0 usaba ADAPTAR, DESCARTAR, REFERENCIA, DIFERIR y EXCLUIR. Correspondencia: ADAPTAR → `ADAPT`; DIFERIR → `DEFER`; DESCARTAR y EXCLUIR → `NOT_APPLICABLE` (con su motivo); REFERENCIA → `PRESERVE` cuando ehangor tiene su propio mecanismo para lo mismo, y `NOT_EVALUATED` cuando solo se consultó.
+**Reconciliación con la 1.0.0.** La matriz de reutilización de la 1.0.0 usaba ADAPTAR, DESCARTAR, REFERENCIA, DIFERIR y EXCLUIR. Correspondencia: ADAPTAR → `ADAPT`; DIFERIR → `DEFER`; DESCARTAR y EXCLUIR → `NOT_APPLICABLE` (con su motivo); REFERENCIA → `PRESERVE` cuando ehangor tiene su propio mecanismo para lo mismo, y `NOT_EVALUATED` cuando solo se consultó. *(Desde la 1.2.0, REFERENCIA corresponde a `REFERENCE` cuando el conocimiento se conserva como consulta.)*
 
 ## 2. Identificación y contrato
 
@@ -65,7 +77,7 @@
 | 25 | Prácticas de PMBOK 8 | Metodología | PMBOK 8 (copia entregada) | Gobierno y valor | — | Encabezados comprobados |
 | 26 | GRAPPLE | Metodología | *UML en 24 horas*, Hora 15 | Actividades de análisis | UML | Copia OCR |
 | 27 | Kruchten 4+1, Rozanski y Woods | Metodología | No disponibles | Vistas y perspectivas | — | Sin texto |
-| 28 | `check_rst_toctree.py` | Verificador | Thyrox `src/verify/` | Entradas rotas y huérfanos en RST | `paths`, `THYROX_ROOT` | 19 / 19 pruebas |
+| 28 | `check_rst_toctree.py` | Verificador | Thyrox `src/verify/` | Entradas rotas y huérfanos en RST | `paths`, `THYROX_ROOT` (en la referencia) | 19 / 19 pruebas; leído completo en la 1.2.0 |
 | 29 | `check_rst_referencias.py`, `check_rst_sintaxis.py` | Verificador | Ídem | `:ref:`, `:doc:` y sintaxis con Sphinx real | `paths`; Sphinx | Docstrings |
 | 30 | `check_rst_convenciones.py` | Verificador | Ídem | Autor canónico y tablas | `paths` | Docstring |
 | 31 | `commit_identity.py` | Verificador | Ídem | Identidad de commit declarada | `paths`, git | 15 / 15 pruebas |
@@ -98,6 +110,9 @@
 | 58 | Identidad por evento desencadenante | Criterio | COSMIC 5.0, guía de formato de requisitos, §2.2 | Identidad independiente de la posición | Atomización | Leído en la referencia |
 | 59 | «¿Sobrevive a la iniciativa que lo produjo?» | Criterio | kaupamex, `clasificacion-documental-por-tipo.rst` | Separar canónico de histórico | — | Leído |
 | 60 | RUP | Metodología | No disponible | Proceso iterativo | — | Sin texto |
+| 61 | `check_unbounded_pipe.py` | Verificador | Thyrox, rama de recuperación, `src/verify/` | Escritor sin fin con consumidor que corta bajo `pipefail` | Ninguna | 59 / 59 aserciones (1.2.0) |
+| 62 | `check_reference_root_resolution.py` | Verificador | Ídem | Rutas a *addons* de Odoo compuestas a mano | Raíces de Kaupamex (`KAUPAMEX_ROOT`) | Suite no ejecutable fuera del entorno de Thyrox |
+| 63 | Arquitectura hexagonal (puertos y adaptadores) | Estilo de arquitectura | kaupamex `base-cognitiva/hexagonal-architecture/index.rst` | Separar el dominio de sus mecanismos mediante puertos | — | Título y encabezados (1.2.0) |
 
 ## 3. Decisión
 
@@ -120,30 +135,30 @@
 | 15 | Procedimientos de `engineering/` | `NOT_EVALUATED` | — | — | — | 1.2.0 | Ausente | Solo se leyeron sus nombres |
 | 16 | [Modelo de verificación, §6](../../quality/verification-model.md#6-lecciones-aprendidas-y-controles) | `ADAPT` | Parcial (4 controles ejecutables, el resto con procedimiento) | Preliminar | No requiere | Ahora | Parcial | Solo las lecciones con evidencia de aplicabilidad; ninguna leída completa |
 | 17 | `check_requirements_model.py` | `PRESERVE` | Implementado | Cualificado | No requiere | — | Disponible | Más amplio que la referencia |
-| 18 | Sistema documental de ehangor | `REUSE` | Implementado | Cualificado (construcción con `-W` y pruebas) | No requiere | — | Disponible | Ya adoptado en la 1.0.0 |
+| 18 | Sistema documental de ehangor (Sphinx 8.2.3 y Furo fijados en el grupo `docs`) | `ADOPT` (antes `REUSE`) | Implementado | Cualificado (construcción con `-W` y pruebas) | No requiere | — | Disponible | Práctica adoptada en la 1.0.0: la misma herramienta con versiones fijadas. Sphinx es aquí una **herramienta usada**; su repositorio como referencia son los elementos 44 a 52 |
 | 19 | No existe | `DEFER` | No implementado | No cualificado | Pendiente | 1.3.0 | Parcial | Solo si se adopta PlantUML; condición: renderizado reproducible sin Java en la construcción o con versión fijada |
 | 20 | No existe | `DEFER` | No implementado | No cualificado | Pendiente | Posterior | Parcial | Requiere FR atómicos y una decisión de dimensionar |
 | 21 | Retención (SUP-D01, SUP-D03) | `DEFER` | No implementado | No cualificado | Pendiente | Posterior | Ausente | Posible insumo para la preservación |
 | 22 | Modelo de procesos (diagramas de actividades) | `NOT_EVALUATED` | — | — | — | Posterior | Ausente | Solo inventariado |
-| 23 | — | `NOT_APPLICABLE` | No procede | — | No requiere | — | Disponible | Ajeno al producto |
-| 24 | Integración de marcos, §7 | `REUSE` | Implementado | Preliminar | No requiere | — | Disponible | Técnicas con número comprobado |
-| 25 | Integración de marcos, §8 | `REUSE` | Implementado | Preliminar | No requiere | — | Disponible | — |
+| 23 | — | `NOT_APPLICABLE` | No procede | — | No requiere | — | Disponible | ERP, Odoo y OAuth: inaplicabilidad demostrada; herramientas de agentes y *harness engineering*: exclusión del alcance actual. Detalle por elemento y por categoría en el [inventario de kaupamex-docs, §2](kaupamex-inventory.md#2-frontera-de-continuación) |
+| 24 | Integración de marcos, §7 | `ADOPT` (antes `REUSE`) | Implementado | Preliminar | No requiere | — | Disponible | Técnicas aplicadas como las define la guía, con número comprobado |
+| 25 | Integración de marcos, §8 | `ADAPT` (antes `REUSE`) | Implementado | Preliminar | No requiere | — | Disponible | Las prácticas se aplican mediante la adaptación del caso de desarrollo (cronograma → iteraciones delimitadas por alcance, ADR-0023) |
 | 26 | [GRAPPLE](../methodology/grapple.md) | `ADAPT` | Implementado | Preliminar | No requiere | — | Parcial (OCR) | Iterativo, sin cascada |
 | 27 | Clasificación de la arquitectura | `DEFER` | Parcial (solo vocabulario) | No cualificado | No requiere | Posterior | Ausente | Para la cualificación arquitectónica posterior |
-| 28 | Construcción con `-W` | `DEFER` | No implementado | Preliminar (19 / 19) | Pendiente (decisión sobre Thyrox) | 1.3.0 | Disponible | Útil al haber RST; condición: Thyrox como dependencia de verificación y raíz configurable |
-| 29 | Verificador propio y Sphinx | `DEFER` | No implementado | No cualificado | Pendiente | 1.3.0 | Parcial | Ídem; suponen la raíz `source/` |
+| 28 | `tools/documentation/check_toctree.py`, propio (1.2.0) | `ADAPT` (antes `DEFER` condicionado a Thyrox) | Implementado; no conectado a `run_checks.py` | Preliminar (23 pruebas y tres controles de anulación; falta ejecutarse en el flujo) | No requiere | Ahora | Disponible | Necesidad: condición 2 del §5 de la estrategia documental. Diseño propio con raíz por argumento (`docs/source/` hoy, `doc/` después), MyST y RST; sin código de Thyrox, que no declara licencia que lo autorice ([Thyrox, §14](thyrox-analysis.md#14-resolución-propia-de-la-raíz-documental-y-de-la-navegación-120-27-y-28)). Condición pendiente: conectarlo a la orquestación de gates |
+| 29 | `check_requirements_model.py` (enlaces y anclas) y construcción con `-W` | `DEFER` (referencias); la sintaxis queda cubierta por `PRESERVE` de la construcción con el motor real | No implementado | No cualificado | Pendiente | 1.3.0 | Parcial | Condición: primer documento RST (piloto de la estrategia documental) y lector RST del verificador propio; diseño propio. Ya no depende de la raíz `source/` de Thyrox |
 | 30 | — | `NOT_APPLICABLE` | No procede | — | No requiere | — | Disponible | Convenciones de Kaupamex |
-| 31 | No existe: la identidad no se verifica | `DEFER` | No implementado | Preliminar (15 / 15) | Pendiente (decisión sobre Thyrox) | 1.2.0 | Disponible | Cubriría una brecha real; alternativa: comprobar la identidad en el `pre-push` propio |
-| 32 | Ruff y revisión | `DEFER` | No implementado | Preliminar (25 / 25) | Pendiente (decisión sobre Thyrox) | 1.2.0 | Disponible | Candidato más claro a `INTEGRATE` |
+| 31 | No existe: la identidad no se verifica | `DEFER` | No implementado | Preliminar (15 / 15 en la referencia) | Pendiente | 1.2.0 | Disponible | Brecha sin defecto observado (31 commits con la identidad declarada y 0 remolques). Condición: que la normativa propia fije la identidad como norma; implementación propia en los hooks de ehangor (`git var GIT_AUTHOR_IDENT` y `GIT_COMMITTER_IDENT`), no el script de Thyrox |
+| 32 | Ruff y revisión | `DEFER` | No implementado | Preliminar (25 / 25 en la referencia) | Pendiente | 1.3.0 | Disponible | Condición: una norma propia que exija comprobar el idioma de los identificadores automáticamente y un caso medido; costo alto (791 líneas y léxico). Ya no es candidato a `INTEGRATE` |
 | 33 | Clon limpio al publicar | `DEFER` | No implementado | No cualificado | Pendiente | 1.2.0 | Parcial | Adelantaría lo que hoy detecta el clon limpio |
 | 34 | `duplicate_definition_problems` | `ADAPT` | Implementado | Cualificado (pruebas y control de anulación) | No requiere | — | Disponible | Idea adaptada sin copiar el script |
-| 35 | Procedimiento de ausencia | `NOT_APPLICABLE` como gate; idea del veredicto «indecidible» adaptada | Parcial | Preliminar | No requiere | — | Disponible | Otro lenguaje y otro tipo de afirmación |
-| 36 | Regla «un rechazo no es un 0» | `NOT_APPLICABLE` como gate | No procede | — | No requiere | — | Disponible | ehangor lee `returncode` en Python |
+| 35 | Procedimiento de ausencia | `ADAPT` (antes `NOT_APPLICABLE` como gate) | Implementado | Preliminar | No requiere | — | Disponible | El concepto de veredicto indecidible se adaptó como «sin veredicto» en la [investigación externa, §8](../methodology/external-research.md#8-distinciones-de-la-instrucción-111-74-y-75); el gate no aplica (TypeScript) |
+| 36 | Regla «un rechazo no es un 0» | `ADOPT` (antes `NOT_APPLICABLE` como gate) | Implementado | Cualificado (pruebas de los verificadores propios) | No requiere | — | Disponible | La regla se adoptó en el [contrato de veredictos](../../quality/verification-model.md#2-contrato-de-veredictos); el gate no aplica: ehangor lee `returncode` en Python y no tiene guiones con `${VAR:-0}` |
 | 37 | `git_hooks.py check`, `check_commit_message.py`, `real_environment_guard.py`, comparación de tablas generadas | `PRESERVE` | Implementado | Cualificado | No requiere | — | Disponible | Mecanismos propios equivalentes |
-| 38 | No existe | `DEFER` | No implementado | No cualificado | Pendiente | Posterior | Parcial | Base posible para la deriva entre estado declarado y real |
-| 39 | Rutas fijas desde la raíz del repositorio | `DEFER` (antes `NOT_EVALUATED`) | No implementado | No cualificado | Pendiente (decisión sobre Thyrox) | Posterior | Disponible | Evaluado en la 1.1.1: `consumer_root()` resuelve la raíz del consumidor y los verificadores documentales le añaden `source` fijo; funciona con `docs/source/` y **no** con la raíz objetivo `doc/` sin cambiar el proveedor ([Thyrox, §10](thyrox-analysis.md#10-resolución-de-la-raíz-documental-111-34)) |
-| 40 | Matriz de cumplimiento con estado derivado | `NOT_APPLICABLE` como gate; la idea «candidato, no veredicto» se registra | No procede | — | No requiere | — | Disponible | Mide la estructura de iniciativas de la referencia |
-| 41 | Dependencias de rutas inventariadas a mano y matriz de disposición | `DEFER` | No implementado | Preliminar (4 / 4) | Pendiente (decisión sobre Thyrox) | Migración | Disponible | Útil al mover documentos con líneas base de rutas |
+| 38 | No existe | `REFERENCE` (antes `DEFER`) | No procede | — | No requiere | — | Parcial | ehangor no tiene fichas de tarea con premisas; se conserva la idea de comparar contra una línea base escrita a propósito |
+| 39 | Rutas fijas desde la raíz del repositorio; raíz documental por argumento en el detector propio | `ADAPT` (antes `DEFER`; antes `NOT_EVALUATED`) | Parcial | Preliminar | No requiere | — | Disponible | Se adapta la lección de la raíz vacía (una raíz vacía rehúsa con 2: [modelo de verificación, §6](../../quality/verification-model.md#6-lecciones-aprendidas-y-controles)) y la idea de declarar la raíz una sola vez, pasada por argumento. El modelo de instalación (`THYROX_ROOT`, `install.sh`, `consumer_root()` con `source` fijo) es inaplicable: contradice la independencia (§22 de la 1.2.0) ([Thyrox, §10 y §14](thyrox-analysis.md#10-resolución-de-la-raíz-documental-111-34)) |
+| 40 | Matriz de cumplimiento con estado derivado | `REFERENCE` (antes `NOT_APPLICABLE` como gate) | No procede | — | No requiere | — | Disponible | El gate mide la estructura de iniciativas de la referencia; la idea «candidato, no veredicto» se conserva como consulta en el [modelo de productos de trabajo, §6](../methodology/work-product-model.md#6-contraste-con-las-fuentes-investigadas-111-64) |
+| 41 | Dependencias de rutas inventariadas a mano y matriz de disposición | `DEFER` | No implementado | Preliminar (4 / 4 en la referencia) | Pendiente | Migración | Disponible | Condición: la migración a `doc/` con una línea base de rutas; diseño propio. Ya no depende de una decisión sobre Thyrox |
 | 42 | — | `NOT_APPLICABLE` | No procede | — | No requiere | — | Disponible | ehangor no mezcla extensiones de código en un directorio |
 | 43 | — | `NOT_APPLICABLE` | No procede | — | No requiere | — | Parcial | Un solo trabajador |
 | 44 | `docs/source/` | `ADAPT` | No implementado | Preliminar | Aprobado (dirección de la 1.1.1) | Migración | Disponible | Condiciones de la [estrategia documental](../../engineering/documentation-strategy.md#8-dirección-documental-aprobada-111-43) |
@@ -163,21 +178,30 @@
 | 58 | `FR-NN.S` posicional | `ADAPT` | No implementado | No cualificado | Pendiente | 1.5.0 | Parcial | [FR, §6](../../requirements/functional-requirements.md#6-identidad-de-los-requisitos-111) |
 | 59 | Matriz renombrada; informes marcados como históricos | `ADAPT` | Implementado | Preliminar | Pendiente | Ahora | Disponible | Sin la «versión nueva al lado» de la referencia |
 | 60 | Caso de desarrollo | `NOT_EVALUATED` | — | — | — | — | Ausente | Fuente no disponible |
+| 61 | Política de stop-on-error (instrumentos sin tuberías) | `REFERENCE` | No procede | — | No requiere | — | Disponible | ehangor no tiene población: 3 guiones, 0 con `pipefail`, 0 escritores sin fin. La regla se revisa si se incorporan guiones con `pipefail` ([Thyrox, §13](thyrox-analysis.md#13-evaluación-de-los-mecanismos-prioritarios-120-25-y-26)) |
+| 62 | — | `NOT_APPLICABLE` | No procede | — | No requiere | — | Disponible | Mide raíces de *addons* de Odoo de Kaupamex; ehangor no tiene esa estructura. Sin salida 2 ante una raíz inexistente |
+| 63 | Arquitectura objetivo con adaptadores de plataforma y de canal ([diseño, Parte 3](../../architecture/03-target-architecture-and-evolution.md)) | `DEFER` | No implementado | No cualificado | Pendiente | Posterior | Parcial | Aplicación futura: insumo para la cualificación arquitectónica posterior (elemento 27). No se impone un estilo: la arquitectura futura sigue pospuesta. La 1.0.0 lo había excluido |
 
 ## 4. Resumen
 
 | Clasificación | Elementos |
 |---|---|
-| `REUSE` | 3 (18, 24, 25) |
-| `INTEGRATE` | 0 |
-| `ADAPT` | 26 (1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 16, 26, 34, 44, 45, 47, 49, 50, 51, 53, 54, 55, 56, 57, 58, 59) |
+| `ADOPT` | 3 (18, 24, 36) |
+| `ADAPT` | 30 (1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 16, 25, 26, 28, 34, 35, 39, 44, 45, 47, 49, 50, 51, 53, 54, 55, 56, 57, 58, 59) |
+| `PORT` | 0 |
 | `PRESERVE` | 3 (11, 17, 37) |
 | `SUPERSEDE` | 0 |
-| `DEFER` | 14 (19, 20, 21, 27, 28, 29, 31, 32, 33, 38, 39, 41, 46, 52) |
-| `NOT_APPLICABLE` | 10 (10, 14, 23, 30, 35, 36, 40, 42, 43, 48) |
+| `REFERENCE` | 3 (38, 40, 61) |
+| `DEFER` | 12 (19, 20, 21, 27, 29, 31, 32, 33, 41, 46, 52, 63) |
+| `NOT_APPLICABLE` | 8 (10, 14, 23, 30, 42, 43, 48, 62) |
 | `NOT_EVALUATED` | 4 (13, 15, 22, 60) |
+| **Total** | **63** |
 
-Cualificadas (con pruebas o uso verificado): 11, 17, 18, 34 y 37. Las demás son preliminares.
+El elemento 29 se cuenta como `DEFER` (su clasificación principal); su parte de sintaxis queda cubierta por la construcción, ya contada en 18.
+
+**Reclasificaciones de la 1.2.0** (antes → después): 18 `REUSE` → `ADOPT`; 24 `REUSE` → `ADOPT`; 25 `REUSE` → `ADAPT`; 28 `DEFER` → `ADAPT`; 35 `NOT_APPLICABLE` → `ADAPT`; 36 `NOT_APPLICABLE` → `ADOPT`; 38 `DEFER` → `REFERENCE`; 39 `DEFER` → `ADAPT`; 40 `NOT_APPLICABLE` → `REFERENCE`. Sin cambio de clasificación, pero sin la condición de Thyrox como dependencia: 29, 31, 32 y 41. Nuevos: 61, 62 y 63. Los demás elementos se revisaron y conservan su clasificación, que ya pertenecía al vocabulario vigente.
+
+Cualificadas (con pruebas o uso verificado): 11, 17, 18, 34, 36 y 37. Las demás son preliminares.
 
 ## 5. Estado de investigación y cobertura por fuente (1.1.1, §82)
 
@@ -185,9 +209,9 @@ Dimensiones independientes de la aplicabilidad: una fuente puede estar examinada
 
 | Fuente | Estado de investigación | Cobertura | Frontera de continuación |
 |---|---|---|---|
-| kaupamex-docs | `EXAMINED` y `QUALIFIED` por elemento | 278 / 278 elementos inventariados: 69 `QUALIFIED`, 46 `EXAMINED`, 162 `EXCLUDED`, 1 `PARTIALLY_EXAMINED` ([inventario](kaupamex-inventory.md)) | `cosmic/cosmicnfr.txt` |
+| kaupamex-docs | `EXAMINED` y `QUALIFIED` por elemento | 278 / 278 elementos inventariados: 69 `QUALIFIED`, 46 `EXAMINED`, 162 `EXCLUDED`, 1 `PARTIALLY_EXAMINED` ([inventario](kaupamex-inventory.md)). En la 1.2.0 (§102), las 161 exclusiones de la base cognitiva se reclasificaron por categoría: 51 de inaplicabilidad demostrada, 82 excluidas del alcance actual, 13 de aplicación futura, 15 de conocimiento de consulta y 0 de investigación pendiente | `cosmic/cosmicnfr.txt` |
 | Thyrox `develop` | `PARTIALLY_EXAMINED` | 16 mecanismos de 184 archivos de `src/verify/`; 6 suites ejecutadas | Los `check_*` no leídos |
-| Thyrox, rama de recuperación | `PARTIALLY_EXAMINED` | 6 mecanismos nuevos de 19 rutas nuevas en `src/verify/`; 8 suites ejecutadas; el resto de la diferencia (51 872 archivos) no se examinó | `src/hooks/`, `.githooks/` |
+| Thyrox, rama de recuperación | `PARTIALLY_EXAMINED` | 6 mecanismos nuevos de 19 rutas nuevas en `src/verify/`; 8 suites ejecutadas; el resto de la diferencia (51 872 archivos) no se examinó. En la 1.2.0: los 17 mecanismos prioritarios evaluados con los 16 criterios, de 203 rutas de `src/verify/`; `check_rst_toctree.py` leído completo; 3 suites más (una no ejecutable) | `src/hooks/`, `.githooks/`; `check_unsized_writer_pipe.py` |
 | Sphinx | `EXAMINED` en lo obligatorio | 12 / 12 archivos obligatorios leídos completos; 209 archivos de `doc/` inventariados por ruta y tipo | El resto de `doc/` |
 | BABOK v3 | `PARTIALLY_EXAMINED` | Capítulo 5: propósito, descripción y elementos de 5 / 5 tareas; capítulos 3, 4, 6, 7 y 8: encabezados | Elementos de los capítulos 3, 4, 6, 7 y 8 |
 | PMBOK 8 | `PARTIALLY_EXAMINED` | Búsqueda en las 20 814 líneas del texto; definiciones y contextos de 13 términos leídos | Lectura completa de los dominios de desempeño |
