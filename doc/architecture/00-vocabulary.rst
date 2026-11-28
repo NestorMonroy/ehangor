@@ -6,14 +6,19 @@ Diseño — Parte 0: vocabulario del proyecto
 
 :Estado: Borrador para revisión
 :Fecha: 2026-11-22; términos de producto, interfaz, contrato público y capacidades añadidos el 2026-11-26 (instrucción 2.3.0); términos propuestos del descubrimiento funcional el 2026-11-26 (instrucción 2.5.0, §1.2)
+:Separación de responsabilidades: instrucción ehangor 1.4.0 (§88): el significado de los términos del dominio lo fija el :ref:`diccionario del dominio <analysis-domain-dictionary>`; este documento conserva sus 144 términos como vocabulario de diseño (identificadores, términos técnicos y del método)
 :Base: :doc:`principios de nombres </knowledge-base/references/naming-principles/clean-code-naming-principles>` y :doc:`guías de clean code </knowledge-base/references/clean-code-guidelines/practise/naming>`
 
 Este documento fija **una palabra por concepto** (principio #8). Todo identificador del código y todo término del diseño debe salir de aquí. Si hace falta un concepto nuevo, se añade aquí antes de usarlo.
+
+**Responsabilidades (1.4.0).** Este vocabulario es el de diseño: identificadores del código, palabras que no se usan, términos de la solución (§2, §3, §5 a §7) y términos del método (§4). Para los términos del dominio (casi todos los de §1 a §1.3, ``cancel`` y ``recover`` de §2, y ``request``, ``access context class``, ``context revision`` e ``installation`` de §3) conserva el identificador, pero su **significado** lo fija el :ref:`diccionario del dominio <analysis-domain-dictionary-3-terminos-del-dominio>`; la clasificación de cada término está en el :ref:`diccionario, §1 <analysis-domain-dictionary-1-autoridad-y-separacion-de-responsabilidades>`. Si las dos definiciones difieren, la diferencia se registra en el :ref:`diccionario, §6 <analysis-domain-dictionary-6-coherencia-y-divergencias>` y no se corrige en silencio. La relación entre los conceptos está en el :ref:`modelo conceptual <analysis-domain-model>`.
 
 ----
 
 1. Conceptos del dominio
 ------------------------
+
+Identificadores de los conceptos del dominio y de algunos términos técnicos y del método que se usan junto a ellos (``format selector``, ``output claim``, ``verification``, ``business rule``…): la clasificación está en el :ref:`diccionario, §1 <analysis-domain-dictionary-1-autoridad-y-separacion-de-responsabilidades>`.
 
 .. list-table::
    :header-rows: 1
@@ -167,7 +172,7 @@ Este documento fija **una palabra por concepto** (principio #8). Todo identifica
 1.0 Conceptos de continuidad
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Conceptos distintos que a menudo se confunden. Cada uno tiene un responsable: yt-dlp (dentro de un job) o la cola (entre jobs). Fuente: :ref:`análisis de requisitos, §7 <requirements-requirements-analysis-7-continuidad-reintentos-y-recuperacion>`.
+Conceptos distintos que a menudo se confunden. Cada uno tiene un responsable: yt-dlp (dentro de un job) o la cola (entre jobs). Los que corresponden a yt-dlp son técnicos; los de la cola, del dominio (:ref:`diccionario, §1 <analysis-domain-dictionary-1-autoridad-y-separacion-de-responsabilidades>`). Fuente: :ref:`análisis de requisitos, §7 <requirements-requirements-analysis-7-continuidad-reintentos-y-recuperacion>`.
 
 .. list-table::
    :header-rows: 1
@@ -321,7 +326,7 @@ Términos de las ampliaciones y de UC-29 a UC-32, **aprobados** en la instrucci�
      - Lo que ya se presentó de una fuente, encolado o descartado; lo que no está aquí es **new content** (contenido nuevo)
      - seen, processed
    * - **media collection** (colección de medios)
-     - Agrupación local de contenidos definida por el User, distinta de una playlist remota y de una selección. **Reservado:** sin requisito aprobado
+     - Agrupación local de contenidos definida por el User, distinta de una playlist remota y de una selección. **Reservado:** sin requisito aprobado. Estado superado: UC-40 se aceptó en la 2.7.0; ver la fila de §1.3 y el :ref:`diccionario <analysis-domain-dictionary-3-terminos-del-dominio>` (divergencia DV-02)
      - local playlist (como sinónimo)
    * - **private mode** (modo privado)
      - Modalidad definida por el contrato de :doc:`BR-49 </requirements/business-rules>`; no es el **ad-free mode**. Los jobs terminados no dejan historial ni logs de actividad, sin perder la recuperación (BR-49)
@@ -349,6 +354,8 @@ Términos de las ampliaciones y de UC-29 a UC-32, **aprobados** en la instrucci�
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Términos de UC-33 a UC-40 (aceptados en la 2.7.0) y de los candidatos UC-41 a UC-43. Una palabra por concepto.
+
+Son del dominio salvo los artefactos de ejecución, la cualificación del dispositivo, las métricas y el adaptador de canal, que son técnicos (:ref:`diccionario, §1 <analysis-domain-dictionary-1-autoridad-y-separacion-de-responsabilidades>`).
 
 .. list-table::
    :header-rows: 1
@@ -430,6 +437,8 @@ Términos de UC-33 a UC-40 (aceptados en la 2.7.0) y de los candidatos UC-41 a U
 2. Conceptos de ejecución
 -------------------------
 
+Glosario técnico de la solución. Solo ``cancel`` y ``recover`` son términos del dominio (:ref:`diccionario <analysis-domain-dictionary-3-terminos-del-dominio>`).
+
 .. list-table::
    :header-rows: 1
    :widths: auto
@@ -473,6 +482,8 @@ Términos de UC-33 a UC-40 (aceptados en la 2.7.0) y de los candidatos UC-41 a U
 
 3. Conceptos de estructura
 --------------------------
+
+Glosario técnico de la solución y del contexto del producto (``product``, ``application``, ``interface``, ``execution environment``: :ref:`contexto del sistema <analysis-system-context>`). Son del dominio ``request``, ``access context class``, ``context revision`` e ``installation`` (:ref:`diccionario <analysis-domain-dictionary-3-terminos-del-dominio>`).
 
 .. list-table::
    :header-rows: 1
@@ -565,6 +576,8 @@ Términos de UC-33 a UC-40 (aceptados en la 2.7.0) y de los candidatos UC-41 a U
 
 4. Conceptos del proceso
 ------------------------
+
+Glosario metodológico (proceso del proyecto), no del dominio del producto.
 
 .. list-table::
    :header-rows: 1

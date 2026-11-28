@@ -1,0 +1,48 @@
+@startuml
+' Modelo conceptual, §7.3 Condiciones del trabajo. Pregunta: ¿qué
+' condiciona que un job pueda avanzar, sin cambiar lo pedido? Las
+' condiciones afectan a la elegibilidad del envío (BR-46), nunca a la
+' petición; el acceso comercial nunca cambia el estado de un job (BR-54).
+skinparam shadowing false
+hide circle
+hide methods
+hide empty members
+
+class "Instalación\n(installation)" as Installation
+class "Cola\n(queue)" as Queue {
+  intención de pausa
+}
+class "Job\n(job)" as Job {
+  estado del job
+  elegibilidad, calculada
+}
+class "Sitio\n(site)" as Site
+class "Condición externa\n(external condition)" as ExternalCondition {
+  tipo
+  alcance
+  desde cuándo
+}
+class "Ventana de ejecución\n(execution window)" as ExecutionWindow
+class "Acceso comercial\n(access)" as CommercialAccess {
+  periodo inicial
+  modalidad
+}
+
+Installation "1" *-- "1" Queue : tiene (RC-13)
+Queue "1" o-- "*" Job : contiene (RC-12)
+Job "*" --> "1" Site : pertenece a (RC-26)
+ExternalCondition "*" --> "1" Site : afecta a (RC-27)\nsi su alcance es un sitio
+ExternalCondition --> Job : aplaza (RC-28)
+ExecutionWindow ..> Queue : gobierna el envío de (RC-29)
+CommercialAccess ..> Job : condiciona la elegibilidad de (RC-30)
+
+note bottom of ExternalCondition
+  Alcances: sitio, red del equipo o unidad
+  de destino (BR-03, BR-05, BR-09).
+  Nunca deja un job FAILED (IN-10).
+end note
+note right of CommercialAccess
+  Pertenencia (instalación, aplicación
+  o cuenta): pendiente (Q8; D-25 a D-27).
+end note
+@enduml

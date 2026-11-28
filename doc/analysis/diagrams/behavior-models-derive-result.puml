@@ -1,0 +1,32 @@
+@startuml
+' Modelos de comportamiento, §3.3 Producir un resultado derivado (UC-33,
+' flujo básico; BR-55). Pregunta: ¿cómo se relacionan la petición, la
+' reutilización, el job y la procedencia del resultado derivado? Objetivo
+' aceptado, sin implementar.
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+hide footbox
+
+actor "Usuario" as User
+participant "ehangor" as Product
+participant "Resultado\n(entrada)" as Input
+collections "Cola y job" as Work
+participant "Modelo de inferencia" as Model
+participant "Resultado derivado" as Derived
+
+User -> Product : elige la entrada, el idioma y el modelo
+Product -> Product : calcula la especificación de procesamiento
+alt existe un resultado reutilizable (BR-55 (4))
+  Product --> User : ofrece el resultado existente
+else no existe
+  Product -> Work : crea un job de transcripción
+  Product -> Input : prepara el audio de la entrada
+  Product -> Model : transcribe por segmentos
+  Product -> Derived : publica la transcripción
+  note right of Derived
+    Procedencia: entrada, operación
+    y job (IN-05, IN-06).
+  end note
+  Product --> User : transcripción disponible
+end
+@enduml

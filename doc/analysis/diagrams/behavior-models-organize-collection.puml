@@ -1,0 +1,29 @@
+@startuml
+' Modelos de comportamiento, §3.2 Organizar en una colección (UC-40, flujo
+' básico y A1 propuesto). Pregunta: ¿qué cambia al organizar y qué no?
+' Solo cambian referencias; ningún archivo se mueve, copia ni borra. Sin
+' implementar.
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+hide footbox
+
+actor "Usuario" as User
+participant "ehangor" as Product
+participant "Colección" as Collection
+participant "Contenido" as Content
+participant "Resultado" as Output
+
+User -> Product : crea una colección con un nombre
+Product -> Collection : registra la colección
+User -> Product : añade un contenido remoto sin obtenerlo (A1)
+Product -> Collection : guarda una referencia a la identidad del contenido
+User -> Product : añade un resultado ya obtenido
+Product -> Collection : guarda una referencia al resultado, en orden
+User -> Product : consulta la colección
+Product -> Collection : lee las referencias en orden
+Product -> Output : comprueba si cada resultado sigue disponible
+Product --> User : elementos con su estado\n(pendiente de obtener, disponible, no disponible)
+note over Content, Output
+  Ningún archivo se movió, copió ni borró (IN-07).
+end note
+@enduml

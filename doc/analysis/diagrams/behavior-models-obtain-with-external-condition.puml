@@ -1,0 +1,35 @@
+@startuml
+' Modelos de comportamiento, §3.1 Obtener un contenido ante una condición
+' externa (UC-02, UC-03, UC-11). Pregunta: ¿qué intercambian el Usuario,
+' ehangor y el sitio, y qué conceptos cambian, cuando el sitio restringe el
+' acceso a mitad del trabajo? Nivel de análisis: no son llamadas entre
+' clases. El aplazamiento (UC-11) está aceptado sin implementar.
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+hide footbox
+
+actor "Usuario" as User
+participant "ehangor" as Product
+collections "Cola y job" as Work
+participant "Resultado" as Output
+participant "Sitio" as Site
+
+User -> Product : pide un contenido (URL, preferencias)
+Product -> Work : registra la petición en un job pendiente
+Product --> User : identificador del job
+User -> Product : ejecuta la cola
+Product -> Work : admite el job elegible (en ejecución)
+Product -> Site : solicita el contenido\n(mediante el componente de obtención externo)
+alt restricción del sitio o corte de conectividad (UC-11)
+  Site --> Product : rechaza la sesión o no responde
+  Product -> Work : aplaza el job (pendiente, sin gastar un intento)
+  Product --> User : condición, alcance y jobs aplazados
+  ... la condición desaparece ...
+  Product -> Work : admite de nuevo el job
+  Product -> Site : continúa desde lo ya obtenido
+end
+Site --> Product : contenido
+Product -> Output : publica cada resultado pedido, propio y verificado
+Product -> Work : completa el job (todos los obligatorios publicados)
+Product --> User : resultado y su ubicación
+@enduml

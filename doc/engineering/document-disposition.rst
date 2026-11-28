@@ -80,7 +80,7 @@ Qué se hace con cada autoridad afectada por la 1.1.1, sin sustituciones destruc
 
 .. document-disposition:start
 
-Archivos: **312**.
+Archivos: **333**.
 
 .. list-table::
    :header-rows: 1
@@ -97,8 +97,8 @@ Archivos: **312**.
      - 0
      - 2
    * - analysis
-     - 13
-     - 6
+     - 34
+     - 27
      - 6
      - 1
    * - architecture
@@ -147,8 +147,8 @@ Archivos: **312**.
      - 14
      - 2
    * - **Total**
-     - **312**
-     - 54
+     - **333**
+     - 75
      - 242
      - 16
 
@@ -205,7 +205,7 @@ Archivos: **312**.
      - Inventario de la instrucción ehangor 1.0.0 (§44 y §45)
      - —
      - 4
-     - 0
+     - 1
      - ``MOVE``
      - ``doc/analysis/behavior-models.rst``
      - ``CONVERTED``
@@ -226,6 +226,286 @@ Archivos: **312**.
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - Ruta fija en el verificador
      - Mismas poblaciones y tablas generadas del verificador antes y después
+   * - ``analysis/diagrams/behavior-models-commercial-access.puml``
+     - Fuente PlantUML de un diagrama citado en analysis/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§75 a §98): modelo de comportamiento del análisis (brecha G-03)
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/behavior-models-commercial-access.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``analysis/diagrams/behavior-models-commercial-access.svg``
+     - SVG generado de diagrams/behavior-models-commercial-access.puml, citado con figure en analysis/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§75 a §98): modelo de comportamiento del análisis (brecha G-03)
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/behavior-models-commercial-access.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``analysis/diagrams/behavior-models-derive-result.puml``
+     - Fuente PlantUML de un diagrama citado en analysis/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§75 a §98): interacción de análisis
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/behavior-models-derive-result.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``analysis/diagrams/behavior-models-derive-result.svg``
+     - SVG generado de diagrams/behavior-models-derive-result.puml, citado con figure en analysis/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§75 a §98): interacción de análisis
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/behavior-models-derive-result.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``analysis/diagrams/behavior-models-job-lifecycle.puml``
+     - Fuente PlantUML de un diagrama citado en analysis/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§75 a §98): modelo de comportamiento del análisis
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/behavior-models-job-lifecycle.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``analysis/diagrams/behavior-models-job-lifecycle.svg``
+     - SVG generado de diagrams/behavior-models-job-lifecycle.puml, citado con figure en analysis/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§75 a §98): modelo de comportamiento del análisis
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/behavior-models-job-lifecycle.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``analysis/diagrams/behavior-models-obtain-with-external-condition.puml``
+     - Fuente PlantUML de un diagrama citado en analysis/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§75 a §98): interacción de análisis
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/behavior-models-obtain-with-external-condition.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``analysis/diagrams/behavior-models-obtain-with-external-condition.svg``
+     - SVG generado de diagrams/behavior-models-obtain-with-external-condition.puml, citado con figure en analysis/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§75 a §98): interacción de análisis
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/behavior-models-obtain-with-external-condition.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``analysis/diagrams/behavior-models-organize-collection.puml``
+     - Fuente PlantUML de un diagrama citado en analysis/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§75 a §98): interacción de análisis
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/behavior-models-organize-collection.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``analysis/diagrams/behavior-models-organize-collection.svg``
+     - SVG generado de diagrams/behavior-models-organize-collection.puml, citado con figure en analysis/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§75 a §98): interacción de análisis
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/behavior-models-organize-collection.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``analysis/diagrams/behavior-models-output-lifecycle.puml``
+     - Fuente PlantUML de un diagrama citado en analysis/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§75 a §98): modelo de comportamiento del análisis (brecha G-02)
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/behavior-models-output-lifecycle.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``analysis/diagrams/behavior-models-output-lifecycle.svg``
+     - SVG generado de diagrams/behavior-models-output-lifecycle.puml, citado con figure en analysis/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§75 a §98): modelo de comportamiento del análisis (brecha G-02)
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/behavior-models-output-lifecycle.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``analysis/diagrams/behavior-models-queue-pause.puml``
+     - Fuente PlantUML de un diagrama citado en analysis/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§75 a §98): modelo de comportamiento del análisis (brecha G-01)
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/behavior-models-queue-pause.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``analysis/diagrams/behavior-models-queue-pause.svg``
+     - SVG generado de diagrams/behavior-models-queue-pause.puml, citado con figure en analysis/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§75 a §98): modelo de comportamiento del análisis (brecha G-01)
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/behavior-models-queue-pause.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``analysis/diagrams/domain-model-request-and-work.puml``
+     - Fuente PlantUML de un diagrama citado en analysis/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§75 a §98): vista del modelo conceptual (sustituye el bloque Mermaid)
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/domain-model-request-and-work.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``analysis/diagrams/domain-model-request-and-work.svg``
+     - SVG generado de diagrams/domain-model-request-and-work.puml, citado con figure en analysis/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§75 a §98): vista del modelo conceptual (sustituye el bloque Mermaid)
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/domain-model-request-and-work.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``analysis/diagrams/domain-model-results-and-organization.puml``
+     - Fuente PlantUML de un diagrama citado en analysis/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§75 a §98): vista del modelo conceptual (sustituye el bloque Mermaid)
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/domain-model-results-and-organization.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``analysis/diagrams/domain-model-results-and-organization.svg``
+     - SVG generado de diagrams/domain-model-results-and-organization.puml, citado con figure en analysis/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§75 a §98): vista del modelo conceptual (sustituye el bloque Mermaid)
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/domain-model-results-and-organization.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``analysis/diagrams/domain-model-work-conditions.puml``
+     - Fuente PlantUML de un diagrama citado en analysis/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§75 a §98): vista del modelo conceptual (sustituye el bloque Mermaid)
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/domain-model-work-conditions.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``analysis/diagrams/domain-model-work-conditions.svg``
+     - SVG generado de diagrams/domain-model-work-conditions.puml, citado con figure en analysis/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§75 a §98): vista del modelo conceptual (sustituye el bloque Mermaid)
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/domain-model-work-conditions.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
    * - ``analysis/diagrams/processes-obtain-content.puml``
      - Fuente PlantUML de un diagrama citado en analysis/
      - Fuente de diagrama
@@ -310,6 +590,20 @@ Archivos: **312**.
      - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
      - SVG desactualizado frente a su fuente
      - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``analysis/domain-dictionary.rst``
+     - Significado de los términos del dominio, con su identificador en inglés, sinónimos, polisemias, ambigüedades y divergencias terminológicas
+     - Canónica
+     - reStructuredText
+     - Nuevo en la instrucción ehangor 1.4.0 (§88–§91): definiciones nuevas propuestas; el vocabulario de diseño conserva sus 144 términos
+     - —
+     - 1
+     - 4
+     - ``PRESERVE``
+     - ``doc/analysis/domain-dictionary.rst``
+     - ``NONE``
+     - Autoridad nueva: el vocabulario de diseño mezclaba diccionario del dominio, glosario técnico y metodológico e identificadores (1.4.0, §88); no es el glosario único de la regla R10
+     - —
+     - Construcción con ``-W``; enlaces del verificador
    * - ``analysis/domain-model.rst``
      - Los conceptos del dominio de ehangor y sus relaciones, sin atributos técnicos, tipos ni tablas.
      - Canónica
@@ -317,7 +611,7 @@ Archivos: **312**.
      - Nuevo en la instrucción ehangor 1.0.0 (§42)
      - —
      - 13
-     - 2
+     - 1
      - ``MOVE``
      - ``doc/analysis/domain-model.rst``
      - ``CONVERTED``
@@ -331,7 +625,7 @@ Archivos: **312**.
      - Inventario verificado el 2026-11-27 contra los documentos del predecesor (``d40f2d1``) y …
      - ``README.md``
      - 5
-     - 13
+     - 14
      - ``UPDATE``
      - ``doc/analysis/index.rst``
      - ``CONVERTED``
@@ -372,7 +666,7 @@ Archivos: **312**.
      - reStructuredText
      - Borrador para revisión
      - —
-     - 24
+     - 23
      - 16
      - ``MOVE``
      - ``doc/architecture/00-vocabulary.rst``
@@ -1730,7 +2024,7 @@ Archivos: **312**.
      - reStructuredText
      - Establecido en la instrucción ehangor 1.1.0 (§37 a §39) el 2026-11-27, reconciliando la …
      - —
-     - 10
+     - 12
      - 53
      - ``MOVE``
      - ``doc/knowledge-base/methodology/work-product-model.rst``
@@ -2696,7 +2990,7 @@ Archivos: **312**.
      - reStructuredText
      - Vigente desde la instrucción ehangor 1.0.0 (§54); reconciliado con las relaciones de la …
      - —
-     - 11
+     - 12
      - 7
      - ``MOVE``
      - ``doc/knowledge-base/traceability/semantic-relations.rst``
@@ -2752,7 +3046,7 @@ Archivos: **312**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 7
+     - 8
      - 10
      - ``MOVE``
      - ``doc/product/vision.rst``
@@ -3634,7 +3928,7 @@ Archivos: **312**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 13
+     - 14
      - 2
      - ``MOVE``
      - ``doc/requirements/failure-conditions.rst``
@@ -3690,7 +3984,7 @@ Archivos: **312**.
      - reStructuredText
      - Clasificación propuesta en la instrucción ehangor 1.0.0 (2026-11-27), pendiente de …
      - —
-     - 10
+     - 9
      - 3
      - ``MOVE``
      - ``doc/requirements/requirements-classification.rst``
@@ -4404,7 +4698,7 @@ Archivos: **312**.
      - reStructuredText
      - Estándar propuesto, establecido en la instrucción ehangor 1.2.0 (§93)
      - ``tools/documentation/rst_reader.py``
-     - 5
+     - 6
      - 5
      - ``MOVE``
      - ``doc/standards/rst-representation.rst``
