@@ -1,6 +1,6 @@
 # Objetivos de negocio
 
-- **Responsabilidad:** registrar qué apuesta ehangor como negocio y cómo se sabrá si lo logró. Los objetivos están por encima de la jerarquía de requisitos ([base de conocimiento](../knowledge-base/foundations/requirements-hierarchy.md#4-objetivos-de-negocio-por-encima-de-la-jerarquía)).
+- **Responsabilidad:** registrar qué apuesta ehangor como negocio y cómo se sabrá si lo logró. Los objetivos están por encima de la jerarquía de requisitos ([base de conocimiento](#knowledge-base-foundations-requirements-hierarchy-4-objetivos-de-negocio-por-encima-de-la-jerarquia)).
 - **Estado:** todos los objetivos son **candidatos**: se identificaron en esta instrucción a partir de documentos existentes y **requieren la aprobación del Responsable**. No se inventaron metas ni cifras: donde la fuente no da una medida, la medida figura como pendiente.
 - **Fecha:** 2026-11-27 (instrucción ehangor 1.0.0, §23).
 

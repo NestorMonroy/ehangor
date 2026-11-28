@@ -2,7 +2,7 @@
 
 - **Responsabilidad:** los procesos de negocio que ehangor soporta: qué transforman, quién responde por su resultado y qué casos de uso automatizan cada actividad.
 - **Estado:** nuevo en la instrucción ehangor 1.0.0 (§39). Elaborado agrupando los 43 casos de uso del [modelo](../requirements/use-case-model.md) por el resultado que persiguen, con los objetivos del User del [análisis, §4.1](../requirements/requirements-analysis.md#41-lista-de-actores-y-objetivos). No añade comportamiento: cada actividad remite a un caso de uso existente.
-- **Fundamento:** [proceso, procedimiento y valor](../knowledge-base/foundations/process-and-value.md).
+- **Fundamento:** [proceso, procedimiento y valor](../knowledge-base/foundations/process-and-value.rst).
 
 ## 1. Catálogo
 
@@ -69,7 +69,7 @@ Las actividades con borde discontinuo están aceptadas sin implementar. En la l�
 
 ## 3. Procedimientos que ejecutan los procesos
 
-Los procesos de negocio los ejecuta el producto; los **procedimientos** del proyecto (instalación del README, obtención de ffmpeg, actualización de yt-dlp, campaña de validación) sirven a P4 y al proceso de desarrollo. Están en [proceso, procedimiento y valor, §1](../knowledge-base/foundations/process-and-value.md#1-proceso-y-procedimiento).
+Los procesos de negocio los ejecuta el producto; los **procedimientos** del proyecto (instalación del README, obtención de ffmpeg, actualización de yt-dlp, campaña de validación) sirven a P4 y al proceso de desarrollo. Están en [proceso, procedimiento y valor, §1](#knowledge-base-foundations-process-and-value-1-proceso-y-procedimiento).
 
 ## 4. Brechas
 

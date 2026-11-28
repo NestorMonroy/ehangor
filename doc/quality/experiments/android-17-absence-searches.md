@@ -1,9 +1,9 @@
 # Búsquedas de ausencia de las investigaciones sobre Android 17
 
-- **Responsabilidad:** respaldar las afirmaciones de ausencia de [LibVLCSharp en Android y Android 17](../../knowledge-base/research/libvlcsharp-android-17.md) y de [vlc-android y Android 17](../../knowledge-base/research/vlc-android-android-17.md) con una búsqueda reproducible, sin truncar y con su código de salida.
+- **Responsabilidad:** respaldar las afirmaciones de ausencia de [LibVLCSharp en Android y Android 17](../../knowledge-base/research/libvlcsharp-android-17.rst) y de [vlc-android y Android 17](../../knowledge-base/research/vlc-android-android-17.rst) con una búsqueda reproducible, sin truncar y con su código de salida.
 - **Script:** `tools/research/android_17_absence_searches.sh` (instrumento de investigación, no código de producción).
 - **Resultados en bruto:** [android-17-absence-searches.txt](android-17-absence-searches.txt). Se ejecutó dos veces con salida idéntica el 2026-11-27.
-- **Procedimiento aplicado:** el de las [afirmaciones de ausencia](../../knowledge-base/methodology/external-research.md#5-afirmaciones-de-ausencia).
+- **Procedimiento aplicado:** el de las [afirmaciones de ausencia](#knowledge-base-methodology-external-research-5-afirmaciones-de-ausencia).
 
 ## 1. Instrumento
 
@@ -15,6 +15,8 @@
 | Exclusiones | Archivos binarios (`-I`). Fuera del alcance indicado en cada búsqueda |
 | Códigos de salida | 0: hay coincidencias. 1: ninguna coincidencia en la población. Mayor que 1: fallo del instrumento, sin veredicto |
 | Límite común | Una búsqueda léxica solo prueba la ausencia del patrón buscado, no la del comportamiento. No examina binarios, dependencias Maven o NuGet, ni código nativo que no esté en el repositorio |
+
+(quality-experiments-android-17-absence-searches-2-afirmaciones-y-resultados)=
 
 ## 2. Afirmaciones y resultados
 

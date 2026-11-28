@@ -158,6 +158,8 @@ Y además: las siete verificaciones pasan y el clon limpio también.
 
 **PlantUML queda pendiente de decisión:** el experimento aislado de la 1.2.1 (§99) y sus resultados están en el [estándar RST, §10](#standards-rst-representation-10-diagramas), y la comparación de alternativas con su recomendación (salida versionada con control de frescura), en la ficha [DN-08](#standards-index-dn-08-mecanismo-de-representacion-y-construccion-de-plantuml-121-99). Ningún diagrama Mermaid se sustituye por obligación estética.
 
+(engineering-documentation-strategy-7-organizacion-documental-candidata-110)=
+
 ## 7. Organización documental candidata (1.1.0)
 
 Matriz de la 1.1.0, conservada como antecedente; la evaluación vigente con la raíz `doc/` está en el §9. **No se crea ningún directorio** en esta instrucción.
@@ -181,6 +183,8 @@ Matriz de la 1.1.0, conservada como antecedente; la evaluación vigente con la r
 
 Ninguna estructura se declara definitiva sin reconciliar antes las autoridades actuales.
 
+(engineering-documentation-strategy-8-direccion-documental-aprobada-111-43)=
+
 ## 8. Dirección documental aprobada (1.1.1, §43)
 
 El Responsable fija en la 1.1.1 esta dirección. **Su aprobación no autoriza la migración general**: esta instrucción la cualifica. La 1.3.0 (§50) la confirma sin pedir de nuevo aprobación y **autoriza expresamente la reorganización física y la transición controlada a RST**; añade como decisiones la salida `doc/_build/`, las etiquetas y referencias estables, la separación de plantillas metodológicas y de presentación y no crear informes operativos versionados. Las condiciones de esta tabla siguen siendo las de adopción; su estado vigente está en el §14 (rutas), el §19 (anclas) y el §20 (matriz).
@@ -192,7 +196,7 @@ El Responsable fija en la 1.1.1 esta dirección. **Su aprobación no autoriza la
 | Sistema documental | Sphinx | Sphinx 8.2.3 | Ya cumplido |
 | Formato canónico propio | reStructuredText | Markdown con MyST | Condiciones del §5 |
 | Tema | Furo | Furo | Ya cumplido |
-| Directorio generado | `doc/_build/` | `docs/build/` | Un solo directorio de salida para la orden, `.gitignore` y `exclude_patterns`; el análisis de Sphinx muestra el problema de tener dos ([§3](../knowledge-base/research/sphinx-analysis.md#3-construcción-y-raíces-40)) |
+| Directorio generado | `doc/_build/` | `docs/build/` | Un solo directorio de salida para la orden, `.gitignore` y `exclude_patterns`; el análisis de Sphinx muestra el problema de tener dos ([§3](#knowledge-base-research-sphinx-analysis-3-construccion-y-raices-40)) |
 | Modelos UML formales | PlantUML preferente | Mermaid | Decidir renderizado y versión (§11) |
 | Referencias | Etiquetas estables y referencias semánticas | Anclas derivadas del título | Tabla de correspondencia de anclas (§5) |
 | Nombres | Estables, por responsabilidad | Ver [gestión de configuración](#standards-configuration-management-8-estandar-de-nombres-59) | Censo y disposición |
@@ -241,7 +245,7 @@ Cada área se juzga por contenido real, necesidad, autoridad y relaciones. **No 
 | Presentación | `doc/_templates/` | Plantillas Jinja o HTML de Sphinx | Ninguna |
 | Metodológicas | `doc/standards/templates/` | Estructura de requisitos, casos de uso, reglas, decisiones, hallazgos, riesgos, evidencias | Desde la 1.2.0, su ubicación de preparación es [`doc/standards/templates/`](../standards/templates/index.rst), derivada de los contratos del modelo de productos de trabajo; la estructura del UC la sigue fijando ADR-0014 |
 
-No se mezclan las dos (instrucción 1.2.0, §75; [normativa, §6](#standards-index-6-plantillas)). Cómo se representa una plantilla en RST está en el [estándar de representación, §11](#standards-rst-representation-11-plantillas). Una plantilla metodológica solo se crea con un verificador que la compruebe o un artefacto real que la use; la referencia muestra el riesgo de plantillas duplicadas (dos de ADR en dos áreas, [kaupamex](../knowledge-base/research/kaupamex-analysis.md)).
+No se mezclan las dos (instrucción 1.2.0, §75; [normativa, §6](#standards-index-6-plantillas)). Cómo se representa una plantilla en RST está en el [estándar de representación, §11](#standards-rst-representation-11-plantillas). Una plantilla metodológica solo se crea con un verificador que la compruebe o un artefacto real que la use; la referencia muestra el riesgo de plantillas duplicadas (dos de ADR en dos áreas, [kaupamex](../knowledge-base/research/kaupamex-analysis.rst)).
 
 (engineering-documentation-strategy-11-recursos-graficos-111-48)=
 
@@ -259,7 +263,7 @@ No se mezclan las dos (instrucción 1.2.0, §75; [normativa, §6](#standards-ind
 | Arquitectura existente | `01-…` y `03-…` | `graph` (2), `flowchart` (3) | Mermaid, preservados |
 | Artefactos generados | Ninguno versionado | — | Generados en la construcción |
 
-Ningún diagrama se mueve a `_static/` por ser un diagrama: un modelo conserva su fuente editable en su documento, su autoridad y sus relaciones. **Sustitución por PlantUML:** solo para los 10 modelos UML formales, uno a uno, cuando se decida entre generar en la construcción (exige Java y el JAR en cada entorno) o versionar la salida con una regla que la regenere desde la fuente, como hace Sphinx con su único `.puml` ([análisis de Sphinx, §8](../knowledge-base/research/sphinx-analysis.md#8-gráficos-plantillas-y-presentación-39)).
+Ningún diagrama se mueve a `_static/` por ser un diagrama: un modelo conserva su fuente editable en su documento, su autoridad y sus relaciones. **Sustitución por PlantUML:** solo para los 10 modelos UML formales, uno a uno, cuando se decida entre generar en la construcción (exige Java y el JAR en cada entorno) o versionar la salida con una regla que la regenere desde la fuente, como hace Sphinx con su único `.puml` ([análisis de Sphinx, §8](#knowledge-base-research-sphinx-analysis-8-graficos-plantillas-y-presentacion-39)).
 
 (engineering-documentation-strategy-12-glosario-111-49)=
 
@@ -269,7 +273,7 @@ Ningún diagrama se mueve a `_static/` por ser un diagrama: un modelo conserva s
 
 | Vocabulario | Dónde está hoy |
 |---|---|
-| Metodológico | [Modelo de productos de trabajo](../knowledge-base/methodology/work-product-model.md), [relaciones](../knowledge-base/traceability/semantic-relations.md), §4 del vocabulario («Conceptos del proceso») |
+| Metodológico | [Modelo de productos de trabajo](../knowledge-base/methodology/work-product-model.rst), [relaciones](../knowledge-base/traceability/semantic-relations.rst), §4 del vocabulario («Conceptos del proceso») |
 | Del negocio | [Objetivos y modelo de negocio](../business/index.md) |
 | Del dominio | §1 del vocabulario |
 | De la solución | §2 y §3 del vocabulario (ejecución y estructura) |

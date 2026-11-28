@@ -162,6 +162,8 @@ No son acoplamientos accidentales:
 
 ---
 
+(architecture-03-target-architecture-and-evolution-3-cualificacion-de-clean-code-y-naming-principles)=
+
 ## 3. Cualificación de Clean Code y Naming Principles
 
 **Referencias examinadas:**
@@ -954,6 +956,8 @@ Ningún componente se clasifica **Replace**: no hay ninguna incompatibilidad dem
 - La planificación de las unidades está en el [plan de E3](../project-management/iteration-plan-e3.md).
 
 ---
+
+(architecture-03-target-architecture-and-evolution-12-realizacion-de-los-26-casos-de-uso)=
 
 ## 12. Realización de los 26 casos de uso
 

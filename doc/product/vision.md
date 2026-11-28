@@ -6,6 +6,8 @@
 
 ---
 
+(product-vision-1-problema)=
+
 ## 1. Problema
 
 | | |
@@ -14,6 +16,8 @@
 | **afecta a** | usuarios de Windows, incluidos los que tienen equipos y conexiones modestos |
 | **cuyo impacto es** | descargas que se pierden al cerrar la aplicación o fallar la red, procesos que quedan colgados, configuración manual de ffmpeg y dependencias, y uso de una herramienta de línea de comandos con cientos de opciones |
 | **una solución exitosa** | administra de manera persistente, configurable, segura, recuperable y eficiente la obtención de contenidos multimedia y de su información complementaria, mediante una cola de trabajos que admite operaciones individuales, por lotes y desatendidas, y se instala con un solo flujo reproducible |
+
+(product-vision-2-posicionamiento)=
 
 ## 2. Posicionamiento
 
@@ -37,6 +41,8 @@
 | **que** | encola, ejecuta, cancela, reintenta y reanuda descargas, con una build de ffmpeg fijada y verificada ([ADR-0038](../architecture/decisions/adr-0038-ffmpeg-outside-the-repository.md)) |
 | **a diferencia de** | yt-dlp por línea de comandos (sin cola persistente ni cancelación por elemento) y de interfaces gráficas como yt-dlp-gui (que delegan en ejecutables externos que el usuario debe obtener y colocar) |
 | **nuestro producto** | usa yt-dlp como librería, con un motor cuyas reglas y contratos reutilizarán sin duplicarse las interfaces futuras (gráfica, Android, iOS) |
+
+(product-vision-3-interesados)=
 
 ## 3. Interesados
 

@@ -32,7 +32,9 @@
 | `run_checks.py --record` | Registro JSON de una ejecución de las siete verificaciones | Evidencia de cierre (1.1.1) | Opcional; no cambia el código de salida |
 | Clon limpio | Reproducibilidad desde GitHub | Procedimiento manual de publicación | Ejecutado en cada cierre de instrucción |
 | `tools/documentation/check_toctree.py` | Entradas de `toctree` rotas y documentos huérfanos en MyST y RST, con la raíz documental por argumento | Propio (1.2.0), adaptado como concepto de una referencia | Vigente como instrumento, **no es gate**: con la raíz actual la construcción con `-W` ya detecta los huérfanos y añadirlo duplicaría la condición (§100 de la 1.2.0); pasa a gate al adoptar `doc/` y RST. Anulación: 4, 7 y 2 pruebas caen al quitar la detección de huérfanos, de entradas rotas y el rechazo de población vacía |
-| `check_identifier_language.py`, `commit_identity.py`, `check_evidence_tracked.py` (Thyrox) | Referencias de conocimiento, no candidatos a dependencia (1.2.0, §18) | Referencias | Clasificaciones vigentes en [Thyrox, §13](../knowledge-base/research/thyrox-analysis.md#13-evaluación-de-los-mecanismos-prioritarios-120-25-y-26) |
+| `check_identifier_language.py`, `commit_identity.py`, `check_evidence_tracked.py` (Thyrox) | Referencias de conocimiento, no candidatos a dependencia (1.2.0, §18) | Referencias | Clasificaciones vigentes en [Thyrox, §13](#knowledge-base-research-thyrox-analysis-13-evaluacion-de-los-mecanismos-prioritarios-120-25-y-26) |
+
+(quality-verification-model-2-contrato-de-veredictos)=
 
 ## 2. Contrato de veredictos
 
@@ -67,7 +69,7 @@ Contrato analizado (instrucción 1.1.0, §51): `PASS` = 0 (sin incumplimientos),
 
 - `run_checks.py` ejecuta cada herramienta con `subprocess.run` y lee su `returncode`: no hay tuberías que oculten el código. Se detiene en la primera que falla y termina con ese código.
 - Las salidas de presentación (`tail`, `grep`) solo se usan después de conservar la salida completa y el código. Las búsquedas de esta instrucción guardan su código aparte ([búsquedas de ausencia](experiments/android-17-absence-searches.md)).
-- Ante un fallo: identificar la causa, clasificarla (producto, instrumento o entorno), corregir dentro del alcance, repetir la comprobación pertinente y conservar la evidencia. Ejemplo de esta instrucción: las suites de Thyrox que fallaron por el clon superficial se clasificaron como fallo del entorno ([análisis de Thyrox, §4](../knowledge-base/research/thyrox-analysis.md#4-ejecución-de-pruebas-y-limitaciones)).
+- Ante un fallo: identificar la causa, clasificarla (producto, instrumento o entorno), corregir dentro del alcance, repetir la comprobación pertinente y conservar la evidencia. Ejemplo de esta instrucción: las suites de Thyrox que fallaron por el clon superficial se clasificaron como fallo del entorno ([análisis de Thyrox, §4](#knowledge-base-research-thyrox-analysis-4-ejecucion-de-pruebas-y-limitaciones)).
 
 ## 5. Verificación incremental e integral
 
@@ -77,11 +79,13 @@ Contrato analizado (instrucción 1.1.0, §51): `PASS` = 0 (sin incumplimientos),
 | Incremental | Un cambio acotado | La suite del componente tocado (por ejemplo, `pytest tests/tools/requirements/test_check_requirements_model.py`) | Entre commits intermedios |
 | Documental | Un cambio de documentación | `check_requirements_model.py` y `sphinx-build -E -W` | Cambios solo de documentos |
 | Estructural | Forma de los artefactos: identificadores, secciones, tablas generadas, correspondencias | `check_requirements_model.py`; los instrumentos de inventario y disposición | Cambios en catálogos o inventarios |
-| Semántica | Significado de requisitos y afirmaciones | Revisión con los criterios de [FR](../requirements/functional-requirements.md#4-cualificación-preliminar-110) y el procedimiento de [ausencia](../knowledge-base/methodology/external-research.md#5-afirmaciones-de-ausencia) | No es automática |
+| Semántica | Significado de requisitos y afirmaciones | Revisión con los criterios de [FR](../requirements/functional-requirements.md#4-cualificación-preliminar-110) y el procedimiento de [ausencia](#knowledge-base-methodology-external-research-5-afirmaciones-de-ausencia) | No es automática |
 | Integral | El estado completo | `run_checks.py` (siete verificaciones) | Antes de cada publicación |
 | Publicación | Lo que se publica es lo verificado | Hook `pre-push` (mensajes, HEAD, árbol limpio, `run_checks.py`) y clon limpio | Cada push; clon limpio al cerrar |
 
 La separación ya existe en la práctica; lo que faltaba era escribirla. Los niveles acotados no sustituyen al integral: el `pre-push` sigue ejecutando las siete verificaciones y no se debilita para ahorrar tiempo.
+
+(quality-verification-model-6-lecciones-aprendidas-y-controles)=
 
 ## 6. Lecciones aprendidas y controles
 
@@ -90,15 +94,15 @@ Relación: `Finding → Root Cause → Lesson Learned → Preventive Control →
 | Antecedente | Hallazgo en ehangor | Causa raíz | Lección | Control preventivo | Verificación | Evidencia |
 |---|---|---|---|---|---|---|
 | L-026 (código de salida enmascarado por una tubería) | Las primeras búsquedas de ausencia de la investigación de Android 17 usaban `head` y no conservaban el código (H-13) | Presentación mezclada con medición | El código y la salida completa se conservan antes de presentar | Script reproducible que imprime población, patrón y código | Ejecución repetida con salida idéntica | [Búsquedas de ausencia](experiments/android-17-absence-searches.md) |
-| L-027 y L-006 (el cero de un instrumento no validado; un hueco afirmado sobre una búsqueda incompleta) | Dos afirmaciones de ausencia falsas corregidas (H-13) | Ausencia afirmada sin población ni instrumento validado | Toda ausencia declara población, patrón y alcance | [Procedimiento de ausencia](../knowledge-base/methodology/external-research.md#5-afirmaciones-de-ausencia) | Revisión semántica (no automatizable) | Las dos correcciones |
+| L-027 y L-006 (el cero de un instrumento no validado; un hueco afirmado sobre una búsqueda incompleta) | Dos afirmaciones de ausencia falsas corregidas (H-13) | Ausencia afirmada sin población ni instrumento validado | Toda ausencia declara población, patrón y alcance | [Procedimiento de ausencia](#knowledge-base-methodology-external-research-5-afirmaciones-de-ausencia) | Revisión semántica (no automatizable) | Las dos correcciones |
 | `paths/reach.py` de Thyrox (una raíz vacía publicó «0 incumplidores») | El verificador del modelo terminaba con una traza ante una raíz vacía (H-14) | Población vacía no distinguida | Una población vacía rehúsa | Rechazo con código 2 | 4 pruebas negativas; caen al anular la guarda | `tests/tools/requirements/test_check_requirements_model.py` |
 | `check-ids-duplicados.sh` de Thyrox (un identificador repetido resuelve al equivocado) | Un BR o un SUP repetido pasaba la verificación | Las definiciones se recogían en conjuntos | Los identificadores se comprueban únicos en su catálogo | `duplicate_definition_problems` | 3 pruebas caen al anular el control | Ídem |
-| L-030 (el instrumento ya existía) | Antes de escribir el instrumento de ausencia se inspeccionó `check_absence_claim.py` de Thyrox | — | Mirar el árbol antes de crear un mecanismo | Paso «¿existe ya?» del procedimiento de repositorios | Revisión | [Análisis de Thyrox, §3](../knowledge-base/research/thyrox-analysis.md#3-mecanismos-inspeccionados) |
+| L-030 (el instrumento ya existía) | Antes de escribir el instrumento de ausencia se inspeccionó `check_absence_claim.py` de Thyrox | — | Mirar el árbol antes de crear un mecanismo | Paso «¿existe ya?» del procedimiento de repositorios | Revisión | [Análisis de Thyrox, §3](#knowledge-base-research-thyrox-analysis-3-mecanismos-inspeccionados) |
 | L-028 y L-034 (gate existente que nadie corre) | — (control preventivo ya presente) | — | Un gate que no corre no es un control | `pre-push` ejecuta las siete verificaciones; `git_hooks.py check` | `test_a_commit_that_skipped_the_hook_cannot_be_published` | `tests/tools/repository/test_git_hooks.py` |
 | L-025 (trabajo sin commit borrado) | Al empezar esta instrucción, la investigación de Android 17 seguía sin commit en una rama local | Trabajo de una sesión anterior sin preservar | Preservar pronto en una rama publicada | Commit y push de la rama antes de cualquier otra tarea | Estado recuperado y publicado | Commit `18a2de0` |
 | `check_rst_sintaxis.py` de Thyrox (filtro de mensajes que ocultaba defectos) | — | — | Un filtro escrito a mano confirma su propio encuadre | La construcción falla con cualquier aviso propio; solo el material de terceros se cuenta aparte, por ruta | `test_a_broken_link_in_own_material_fails` | `tests/documentation/test_documentation_build.py` |
 | `check_rst_toctree.py` (referencias rotas tras reorganizar) | Riesgo para la transición a RST | — | Una reorganización necesita un detector de entradas rotas y huérfanos | Sphinx con `-W` hoy; un detector propio antes de reorganizar ([estrategia documental, §5](../engineering/documentation-strategy.md#5-condiciones-para-migrar-y-para-retirar-originales)) | `test_a_document_outside_every_toctree_fails` | Ídem |
-| L-021 (la métrica elegida decide la conclusión) | La cobertura de la referencia podía leerse como completa por tener un clon completo | Denominador implícito | Toda métrica declara su denominador | Tablas de cobertura con denominador explícito | Revisión | [Análisis de kaupamex-docs, §7](../knowledge-base/research/kaupamex-analysis.md#7-referencia-y-cobertura-110) |
+| L-021 (la métrica elegida decide la conclusión) | La cobertura de la referencia podía leerse como completa por tener un clon completo | Denominador implícito | Toda métrica declara su denominador | Tablas de cobertura con denominador explícito | Revisión | [Análisis de kaupamex-docs, §7](#knowledge-base-research-kaupamex-analysis-7-referencia-y-cobertura-110) |
 | F-17 de la referencia (decisión de diseño catalogada como regla) | FR de ehangor con decisiones técnicas (FR-01.6 cita ADR-0006) | Mezcla de análisis y diseño | Un requisito no incorpora decisiones no aprobadas | Criterio de FR «independencia de decisiones no aprobadas» | Revisión semántica | [Criterios de FR](../requirements/functional-requirements.md#4-cualificación-preliminar-110) |
 | H-DOCS-92 citado en `check_rst_referencias.py` (un PASS cierto sobre otro dominio) | — | — | Un verificador debe medir la población del producto, no otra | Cada verificador declara su población (§3) | Tabla del §3 | Este documento |
 
@@ -120,6 +124,8 @@ Una lección no se considera aplicada por estar escrita: las filas con control e
 | Pérdida del código de salida | Sí | Las dos anteriores |
 | Afirmación de ausencia no respaldada | No automatizable | Procedimiento de ausencia |
 | Deriva entre estado declarado y real | Parcial | Secciones generadas comparadas con las versionadas; `test_publishing_a_commit_other_than_head_is_refused` |
+
+(quality-verification-model-8-criterios-de-cualificacion-de-un-verificador)=
 
 ## 8. Criterios de cualificación de un verificador
 
@@ -166,7 +172,9 @@ El registro de cierre se versiona en `quality/experiments/` con la instrucción 
 
 **Registros de la 1.1.1:** [`closure-1-1-1-checks.json`](experiments/closure-1-1-1-checks.json), sobre `b8ee8f7` con el árbol limpio: siete verificaciones con código 0; `pytest` informó 691 pruebas satisfactorias y 15 deseleccionadas (10 `windows`, 5 `network`) en la misma ejecución. [`closure-1-1-1-clean-clone.json`](experiments/closure-1-1-1-clean-clone.json), desde un clon limpio de GitHub en `da8f949` (`main` publicado), con un entorno virtual nuevo: siete verificaciones con código 0; `pytest` informó 689 satisfactorias, 2 omitidas y 15 deseleccionadas. Las 2 omitidas son las de la build gestionada de ffmpeg, que un clon no trae porque no se versiona (ADR-0038); en el repositorio de trabajo la build está obtenida y pasan.
 
-**Mecanismos existentes que lo permiten:** en ehangor, las secciones generadas, los instrumentos de `tools/research/` y `tools/experiments/` y el registro de `run_checks.py`; en Thyrox, `check_evidence_tracked.py` (evidencia citada que existe y está versionada), como referencia de conocimiento, clasificado `DEFER` ([análisis de Thyrox, §13](../knowledge-base/research/thyrox-analysis.md#13-evaluación-de-los-mecanismos-prioritarios-120-25-y-26)).
+**Mecanismos existentes que lo permiten:** en ehangor, las secciones generadas, los instrumentos de `tools/research/` y `tools/experiments/` y el registro de `run_checks.py`; en Thyrox, `check_evidence_tracked.py` (evidencia citada que existe y está versionada), como referencia de conocimiento, clasificado `DEFER` ([análisis de Thyrox, §13](#knowledge-base-research-thyrox-analysis-13-evaluacion-de-los-mecanismos-prioritarios-120-25-y-26)).
+
+(quality-verification-model-10-controles-de-la-instruccion-111)=
 
 ## 10. Controles de la instrucción 1.1.1
 

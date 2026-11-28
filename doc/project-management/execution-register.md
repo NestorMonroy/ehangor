@@ -229,7 +229,7 @@ La instrucción 1.2.1 (§34, §38 y §39) retira de la estructura documental act
 |---|---|---|
 | 1.1.0, §1 (informe cuantitativo) y 1.2.0, §1 (métricas) | Histórica: cifras en su fecha | Cada fila nombra su autoridad: matriz (§5.1), modelo de productos (§21), normativa, inventario de mecanismos, matriz de disposición, registro de ramas, registro de hallazgos. La cifra en su fecha, en Git |
 | 1.1.0, §2 (cumplimiento por 32 ámbitos) | Histórica y sustituida | La matriz por obligación individual desde la 1.2.0 |
-| 1.1.0, §3 (aplicabilidad) | Histórica | [Matriz de aplicabilidad](../knowledge-base/research/applicability-matrix.md), reconciliada en la 1.2.0 |
+| 1.1.0, §3 (aplicabilidad) | Histórica | [Matriz de aplicabilidad](../knowledge-base/research/applicability-matrix.rst), reconciliada en la 1.2.0 |
 | 1.2.0, §2 (pruebas por población) | Duplicada | Campo `tests` de los registros JSON de la 1.2.0 |
 | Respuestas (1.1.0, §4; 1.2.0, §3) | Históricas | Git. El estado vigente de cada tema está en la autoridad que cita la propia respuesta |
 | Estado de cierre (1.1.0, §5; 1.2.0, §4) | Histórico | Git; el estado vigente, en las autoridades |

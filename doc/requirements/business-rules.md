@@ -108,6 +108,8 @@ Valores configurables que usan las reglas. Un valor sin evidencia queda **pendie
 | `verify_duration_tolerance_seconds` | BR-38 | Pendiente | Sin medición: depende del contenedor y de los cortes por fotogramas clave | **Pendiente**, sin evidencia |
 | `notification_group_seconds` | BR-39 | Pendiente | Sin evidencia | **Pendiente** |
 
+(requirements-business-rules-4-reglas-retiradas)=
+
 ## 4. Reglas retiradas
 
 | Id | Motivo |

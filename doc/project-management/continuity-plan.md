@@ -71,6 +71,8 @@ Después, E3 empezaría por U1 (defectos y divergencia sin contratos nuevos: R-2
 
 Esta propuesta no se ha iniciado y no autoriza ningún trabajo.
 
+(project-management-continuity-plan-6-secuencia-de-continuidad-110)=
+
 ## 6. Secuencia de continuidad (1.1.0)
 
 La instrucción 1.1.0 propone una secuencia candidata de versiones. Se reconcilia con la planificación real; **ninguna versión posterior está autorizada** y la secuencia no es una cascada.
@@ -105,15 +107,15 @@ Cada pendiente remite a su registro canónico; esta tabla no crea un segundo sis
 | Predecesor | Defectos y divergencia R-24, R-25, R-28 | H-12, lista de riesgos, U1 | Abierto | U1 implementada |
 | Instrucción 1.0.0 | Aprobaciones (OBJ, BReq, clasificación de BR, UC-41 a UC-43, SUP-P10, D-25 a D-28) | §4 de este plan | Abierto | Decisión del Responsable |
 | Instrucción 1.0.0 | Brechas de modelos G-01 a G-04 | H-11 | Abierto | Modelos elaborados (1.5.0) |
-| Instrucción 1.0.0 | Prácticas sin clasificar (§18) | H-17 | Resuelto en la 1.1.0 | [Integración de marcos, §6](../knowledge-base/methodology/framework-integration.md#6-clasificación-de-las-prácticas-100-18) |
-| Instrucción 1.0.0 | Productos metodológicos sin distinguir (§20) | H-18 | Resuelto en la 1.1.0 | [Modelo de productos, §1](../knowledge-base/methodology/work-product-model.md#1-productos-metodológicos) |
+| Instrucción 1.0.0 | Prácticas sin clasificar (§18) | H-17 | Resuelto en la 1.1.0 | [Integración de marcos, §6](#knowledge-base-methodology-framework-integration-6-clasificacion-de-las-practicas-100-18) |
+| Instrucción 1.0.0 | Productos metodológicos sin distinguir (§20) | H-18 | Resuelto en la 1.1.0 | [Modelo de productos, §1](#knowledge-base-methodology-work-product-model-1-productos-metodologicos) |
 | Transición | Adecuación comercial de la build de ffmpeg | H-10, registro de dependencias | Abierto | Cualificación de licencias |
 | Transición | Campaña de Windows | Campaña | No iniciada | Autorización |
 | Investigaciones | Comportamiento real en Android 17; libvlc nativa; páginas oficiales específicas | Pendientes de cada investigación | Abierto | Experimento en dispositivo, si se cualifica H3 o H8 |
 | Investigaciones | SUP-C13 sin fecha de comprobación ni condición de revisión | H-16 | Abierto | Cambio de requisito aprobado (1.5.0) |
-| Kaupamex | Principio rector y procedimientos sin leer completos | [Matriz de aplicabilidad](../knowledge-base/research/applicability-matrix.md), filas 13 y 15 | `NOT_EVALUATED` | Lectura completa (1.2.0) |
+| Kaupamex | Principio rector y procedimientos sin leer completos | [Matriz de aplicabilidad](../knowledge-base/research/applicability-matrix.rst), filas 13 y 15 | `NOT_EVALUATED` | Lectura completa (1.2.0) |
 | Thyrox | ¿Dependencia de verificación? | §8 de este plan, decisión 1 | Resuelta (1.2.0, §18: no) | — |
-| Fundamentos | Relación `refines` | [Relaciones, §4](../knowledge-base/traceability/semantic-relations.md#4-reconciliación-con-las-relaciones-de-la-instrucción-110) | Diferido | Atomización de FR |
+| Fundamentos | Relación `refines` | [Relaciones, §4](#knowledge-base-traceability-semantic-relations-4-reconciliacion-con-las-relaciones-de-la-instruccion-110) | Diferido | Atomización de FR |
 | Documentación | Transición a RST | [Estrategia documental](../engineering/documentation-strategy.md) | No iniciada | Condiciones del §5 de la estrategia |
 | Requisitos | Limitaciones de los FR preliminares | H-20, PR-05 | Abierto | Atomización (1.5.0) |
 | Pruebas | `VERIFIES` sin comprobación por prueba | H-07, PR-04 | Abierto | Convención de trazabilidad de pruebas |
@@ -122,7 +124,7 @@ Cada pendiente remite a su registro canónico; esta tabla no crea un segundo sis
 
 **Decisiones que requieren aprobación humana:**
 
-1. Si Thyrox será una dependencia de verificación de ehangor (condiciona `commit_identity.py`, `check_identifier_language.py` y los gates RST). *Resuelta por la 1.2.0, §18: Thyrox no será dependencia; los mecanismos se resuelven con soluciones propias ([Thyrox, §13](../knowledge-base/research/thyrox-analysis.md#13-evaluación-de-los-mecanismos-prioritarios-120-25-y-26)).*
+1. Si Thyrox será una dependencia de verificación de ehangor (condiciona `commit_identity.py`, `check_identifier_language.py` y los gates RST). *Resuelta por la 1.2.0, §18: Thyrox no será dependencia; los mecanismos se resuelven con soluciones propias ([Thyrox, §13](#knowledge-base-research-thyrox-analysis-13-evaluacion-de-los-mecanismos-prioritarios-120-25-y-26)).*
 2. Si se adopta la dirección hacia RST propuesta en la [estrategia documental](../engineering/documentation-strategy.md#4-dirección-hacia-restructuredtext) y la secuencia de su §5.
 3. Si se crea un área normativa separada del gobierno (1.2.0).
 4. Si se adopta PlantUML para los modelos UML formales, y cómo se renderiza.
@@ -142,7 +144,7 @@ Cada pendiente remite a su registro canónico; esta tabla no crea un segundo sis
 |---|---|---|
 | Cobertura suficiente de fundamentos | Cumplida | Base cognitiva y normativa de la referencia inventariadas por elemento; ninguno sin examinar (un elemento examinado en parte) |
 | Normativa cualificada | **No cumplida** | La normativa de la referencia está examinada, pero ehangor no tiene normativa propia separada: `standards/` está diferida ([estrategia, §9](../engineering/documentation-strategy.md#9-estructura-candidata-con-raíz-doc-111-44-a-46)). Es el objeto de la 1.2.0, no su condición previa, salvo que el Responsable decida lo contrario |
-| Referencia actualizada de Thyrox | Cumplida | Rama de recuperación analizada ([Thyrox, §7 a §10](../knowledge-base/research/thyrox-analysis.md#7-rama-featureprovider-consolidation-recovery-111-31)) |
+| Referencia actualizada de Thyrox | Cumplida | Rama de recuperación analizada ([Thyrox, §7 a §10](#knowledge-base-research-thyrox-analysis-7-rama-featureprovider-consolidation-recovery-111-31)) |
 | Contratos de mecanismos identificados | Parcial | Interfaz, dependencias y pruebas de los mecanismos priorizados; los demás `check_*` solo por nombre |
 | Modelo de productos de trabajo cualificado | Parcial | Contrato completo y conceptos diferenciados; cinco contradicciones registradas, dos corregidas |
 | Gestión de configuración documental definida | Cumplida como propuesta | [Gestión de configuración](../standards/configuration-management.rst), pendiente de aprobación |
@@ -167,11 +169,11 @@ Cada pendiente remite a su registro canónico; esta tabla no crea un segundo sis
 
 | Aspecto | Estado al cerrar la 1.2.0 | Autoridad |
 |---|---|---|
-| Hecho | Normativa propia (7 estándares, 91 condiciones), contratos individuales (43 tipos, 40 con contrato), 7 plantillas, matriz de cumplimiento por obligación individual, herramientas separadas en `tools/`, hooks en `.githooks/`, poblaciones de pruebas, Thyrox como referencia, matriz de aplicabilidad reconciliada (63 elementos), detector propio de `toctree` | [Normativa](../standards/index.rst); [modelo de productos](../knowledge-base/methodology/work-product-model.md); [inventario de mecanismos](../engineering/mechanism-inventory.md); [modelo de verificación](../quality/verification-model.md) |
+| Hecho | Normativa propia (7 estándares, 91 condiciones), contratos individuales (43 tipos, 40 con contrato), 7 plantillas, matriz de cumplimiento por obligación individual, herramientas separadas en `tools/`, hooks en `.githooks/`, poblaciones de pruebas, Thyrox como referencia, matriz de aplicabilidad reconciliada (63 elementos), detector propio de `toctree` | [Normativa](../standards/index.rst); [modelo de productos](../knowledge-base/methodology/work-product-model.rst); [inventario de mecanismos](../engineering/mechanism-inventory.md); [modelo de verificación](../quality/verification-model.md) |
 | Pendiente | Aprobación de los estándares (todos propuestos); lector RST del verificador de requisitos; separación de enlaces, plan de E3 y decisiones del verificador de requisitos; contratos de requisito de stakeholder, registros de gestión y obligación; 4 tipos con campos desconocidos; vocabularios de estado controlados (H-35); generador de FR (H-34); prueba en Windows de las rutas nuevas de la campaña | Inventario, §11; modelo de productos, §21; [registro de hallazgos](../requirements/traceability.md#6-solicitudes-de-cambio-y-hallazgos) |
 | Bloqueos | Borrado de ramas remotas temporales (H-37): depende del Responsable | Registro de ramas |
 | Decisiones pendientes | Aprobar los estándares; el formato de identificadores asignados de FR; el renderizado de PlantUML; si una BR que cambia de significado conserva su identificador (H-32); PR-01 a PR-07 y D-25 a D-28 | §8 de este plan |
-| Investigación | Profundidad por necesidad (§101): BABOK capítulos 3, 4, 6, 7 y 8 al cualificar requisitos de negocio (1.4.0); COSMIC al dimensionar; los 161 excluidos de Kaupamex reclasificados con su condición de reingreso | [Inventario de kaupamex-docs](../knowledge-base/research/kaupamex-inventory.md) |
+| Investigación | Profundidad por necesidad (§101): BABOK capítulos 3, 4, 6, 7 y 8 al cualificar requisitos de negocio (1.4.0); COSMIC al dimensionar; los 161 excluidos de Kaupamex reclasificados con su condición de reingreso | [Inventario de kaupamex-docs](../knowledge-base/research/kaupamex-inventory.rst) |
 | Condiciones para reanudar | Clonar, `uv sync`, `uv run python -m tools.repository.git_hooks install`, partir de `develop`; las siete verificaciones en verde | [Estándar de Git](../standards/git-branches-commits-and-hooks.rst) |
 
 **Preservado (§107 a §110):** el mecanismo de ffmpeg (sin cambiar `scripts/acquire_ffmpeg.py` porque su orden aparece en mensajes del producto y en SUP-U01), las capacidades y sus estados de aprobación, el modelo comercial con D-25 a D-28 pendientes, E3, U1 a U16, horizontes (H3, H8), la campaña de Windows, riesgos, criterios e identificadores.
@@ -198,7 +200,7 @@ Cada pendiente remite a su registro canónico; esta tabla no crea un segundo sis
 
 | Aspecto | Estado al cerrar la 1.2.1 | Autoridad |
 |---|---|---|
-| Hecho | Registro de ejecuciones y retirada de los informes por instrucción, con control de nombres en el gate `docs`; cambios autorizados en la matriz (AC-01 a AC-04) e I120-05a corregida; criterios de aceptación explícitos; 48 contratos de 24 campos (47 cualificados); normativa revisada individualmente (7 estándares en «revisado», 103 condiciones con identidad); lectores Markdown y RST con una representación común para los verificadores de requisitos y de cumplimiento, equivalencia, negativos y construcción RST en raíz `doc` temporal; auditoría de la 1.2.0 por frente y por conflicto; auditoría final independiente con reauditoría | Registro de ejecuciones, §7 y §8; matriz; [modelo de productos](../knowledge-base/methodology/work-product-model.md); [normativa](../standards/index.rst); [inventario de mecanismos](../engineering/mechanism-inventory.md) |
+| Hecho | Registro de ejecuciones y retirada de los informes por instrucción, con control de nombres en el gate `docs`; cambios autorizados en la matriz (AC-01 a AC-04) e I120-05a corregida; criterios de aceptación explícitos; 48 contratos de 24 campos (47 cualificados); normativa revisada individualmente (7 estándares en «revisado», 103 condiciones con identidad); lectores Markdown y RST con una representación común para los verificadores de requisitos y de cumplimiento, equivalencia, negativos y construcción RST en raíz `doc` temporal; auditoría de la 1.2.0 por frente y por conflicto; auditoría final independiente con reauditoría | Registro de ejecuciones, §7 y §8; matriz; [modelo de productos](../knowledge-base/methodology/work-product-model.rst); [normativa](../standards/index.rst); [inventario de mecanismos](../engineering/mechanism-inventory.md) |
 | Pendiente | Las parciales de análisis, requisitos e investigación de instrucciones anteriores (I121-94); I111-90 como agregado conocido; las condiciones R1, R2, R3, R6, R14 y R15 del estándar RST que el lector no impone; un generador sin salida RST (I2, registro histórico; la vista de ámbitos de V3 se escribe en el formato del documento desde `2a19894`); traslado del plan de E3 y del registro de decisiones a `tools/governance/`; control C2 (archivos en conflicto en los *merges*); criterio terminológico (I110-03b); plantilla de FR sin productos reales | Matriz; inventario de mecanismos, §12 y §13; normativa, §10 |
 | Bloqueos | Borrado de las ramas remotas integradas (H-37; HTTP 403) | [Registro de ramas](repository-branches.md) |
 | Decisiones del Responsable | DN-01 a DN-07 (aprobación de cada estándar por separado; reconciliadas por condición con la 1.3.0, [normativa, §11](../standards/index.rst)), DN-08 (PlantUML, repitiendo la prueba con fuente oficial), DN-09 (protección de `main` y `develop`); identificador canónico de FR; identidad de una BR que cambia de significado; catálogo de requisitos de stakeholder; las heredadas del §10 (PR-01 a PR-07, D-25 a D-28) | Normativa, §11; modelo de productos, §27; FR, §6.2 |

@@ -78,6 +78,8 @@ Conceptos distintos que a menudo se confunden. Cada uno tiene un responsable: yt
 | **recovery** (recuperación) | Al arrancar, devolver a la cola los jobs `RUNNING` de una ejecución anterior (UC-06, BR-19) | Cola | Vigente |
 | **resume** de una descarga | Continuar desde el `.part` o el `.ytdl` (`continuedl`) | yt-dlp | Vigente |
 
+(architecture-00-vocabulary-11-estados-terminados-reintentables-y-cancelables)=
+
 ### 1.1 Estados terminados, reintentables y cancelables
 
 Tres preguntas distintas sobre un job status, con respuestas distintas (`Job.is_finished`, `Job.can_be_retried`, `CancelJob`):
@@ -233,6 +235,8 @@ Siguiendo la guía de verbos por concepto (`create`, `get`, `update`):
 - **Booleanos en positivo**: `has_active_download`, no `is_not_downloaded`.
 - **Pronunciables** (#4): `EHANGOR_` como prefijo de variables de entorno, no `YTDLPGC_`.
 - **Longitud según el alcance** (#5): nombres cortos solo en ámbitos muy pequeños (un índice de bucle); nombres completos en todo lo público.
+
+(architecture-00-vocabulary-7-terminos-de-terceros)=
 
 ## 7. Términos de terceros
 

@@ -2,7 +2,7 @@
 
 - **Responsabilidad:** catálogo de los requisitos funcionales (FR) derivados de los casos de uso.
 - **Estado:** primera derivación, instrucción ehangor 1.0.0 (2026-11-27); cualificación preliminar del procedimiento en la 1.1.0 (§4); procedimiento de derivación, identidad y autoridad del catálogo cualificados en la 1.1.1 (§5 a §7); procedimiento ampliado con las dimensiones de la 1.2.0 (§84), pasos que no derivan FR medidos, casos evaluados contra los contratos individuales y evolución del catálogo hacia una autoridad propia (§5.5 a §5.7, §6.1 y §7.1); decisión pendiente sobre el formato del identificador canónico con alternativas en la 1.2.1 (§6.2). Los 133 FR del §3 se conservan sin cambios como conocimiento existente sujeto a reconciliación (§83 de la 1.2.0). **El catálogo del §3 sigue siendo preliminar**: que la verificación `requirements` pase prueba que coincide con las especificaciones, no que cada FR esté cualificado. Los FR heredan el estado de su caso de uso (aceptado o candidato); derivarlos no aprueba nada nuevo.
-- **Fundamento:** [jerarquía de requisitos, §5](../knowledge-base/foundations/requirements-hierarchy.md#5-derivar-no-transformar).
+- **Fundamento:** [jerarquía de requisitos, §5](#knowledge-base-foundations-requirements-hierarchy-5-derivar-no-transformar).
 
 ## 1. Cómo se derivan
 
@@ -10,6 +10,8 @@
 2. **Identificador:** `FR-NN.S`, donde `NN` es el caso de uso y `S` el número del paso. Un FR nombra así su origen sin una tabla de correspondencias.
 3. **Texto:** el del paso, sin enlaces. El catálogo **se genera** con `uv run python -m tools.requirements.check_requirements_model --write` y la verificación `requirements` falla si no coincide con las especificaciones: no hay copias divergentes.
 4. **Estado de implementación:** el del flujo básico del caso de uso (implementado o pendiente), según su campo «Estado».
+
+(requirements-functional-requirements-2-alcance-de-esta-derivacion-y-trabajo-pendiente)=
 
 ## 2. Alcance de esta derivación y trabajo pendiente
 
@@ -163,6 +165,8 @@ Pasos de flujos básicos: **213**. FR derivados (pasos con el sistema como sujet
 | FR-43.2 | UC-43 paso 2 | El sistema genera una muestra con la voz. | candidato | pendiente |
 <!-- functional-requirements:end -->
 
+(requirements-functional-requirements-4-cualificacion-preliminar-110)=
+
 ## 4. Cualificación preliminar (1.1.0)
 
 Instrucción ehangor 1.1.0, §42 a §44, 2026-11-27. Esta sección no cambia ningún FR ni su estado: cualifica el procedimiento y registra sus límites. No se inicia la reconciliación masiva.
@@ -219,7 +223,7 @@ No hay relación fija entre pasos y FR: una obligación puede aparecer en varias
 
 No se fija una cantidad objetivo de FR.
 
-Estos criterios son la aplicación a los FR de los criterios generales de calidad de los requisitos del [modelo de productos de trabajo, §22](../knowledge-base/methodology/work-product-model.md#22-criterios-de-calidad-de-los-requisitos) (1.2.0), que añade dos: **factibilidad** (incluye aquí la «independencia de decisiones no aprobadas») e **identidad persistente** (§6). «Claridad» y «ausencia de ambigüedad» son allí un solo criterio.
+Estos criterios son la aplicación a los FR de los criterios generales de calidad de los requisitos del [modelo de productos de trabajo, §22](#knowledge-base-methodology-work-product-model-22-criterios-de-calidad-de-los-requisitos) (1.2.0), que añade dos: **factibilidad** (incluye aquí la «independencia de decisiones no aprobadas») e **identidad persistente** (§6). «Claridad» y «ausencia de ambigüedad» son allí un solo criterio.
 
 ### 4.4 Aplicación a una muestra representativa
 
@@ -259,13 +263,15 @@ Estas limitaciones se registran en el hallazgo H-20 del [registro](traceability.
 
 Instrucción ehangor 1.1.1, §68 a §71, 2026-11-27. **Ningún FR cambia** y no se inicia la reconciliación masiva de los 133.
 
+(requirements-functional-requirements-51-que-hace-hoy-el-generador-y-que-no-68)=
+
 ### 5.1 Qué hace hoy el generador y qué no (§68)
 
 | Operación | Definición en ehangor | ¿La hace el generador del §3? |
 |---|---|---|
 | Extracción | Tomar un fragmento tal como está en la fuente | **Sí**: el texto del paso, sin enlaces |
 | Generación | Producir un documento o una vista a partir de fuentes con una regla mecánica | **Sí**: la tabla entre marcas, con la regla léxica del sujeto |
-| Transformación | Convertir algo en otra cosa de distinta naturaleza | No, y no debe ([jerarquía, §5](../knowledge-base/foundations/requirements-hierarchy.md#5-derivar-no-transformar)) |
+| Transformación | Convertir algo en otra cosa de distinta naturaleza | No, y no debe ([jerarquía, §5](#knowledge-base-foundations-requirements-hierarchy-5-derivar-no-transformar)) |
 | Derivación | Hacer explícitas, una a una, las obligaciones que una o varias fuentes contienen | **No**: un paso con tres capacidades da un solo FR |
 | Refinamiento | Detallar un requisito en otros del mismo tipo y nivel, más precisos (relación `refines`, aún sin uso) | No |
 | Realización | Hacer posible la obligación en el diseño o el código (`REALIZES`) | No; el estado de implementación se copia del UC |
@@ -290,6 +296,8 @@ Recuentos del 2026-11-27 sobre las especificaciones y catálogos (`check_require
 | Estados | 5 modelos de estado (2 modelados, 3 brechas G-01 a G-03); 7 estados del job | [Comportamiento, §1](../analysis/behavior-models.md#1-modelos-de-estados) |
 | Interacciones | 6 secuencias modeladas; brecha G-04 | [Comportamiento, §2](../analysis/behavior-models.md#2-modelos-de-interacción) |
 | Criterios de aceptación | 137 | Dentro de cada especificación |
+
+(requirements-functional-requirements-53-procedimiento-70)=
 
 ### 5.3 Procedimiento (§70)
 
@@ -326,7 +334,7 @@ Diez casos reales que deben dar resultados distintos si el procedimiento discrim
 | 4. BR que influye sobre varios UC | BR-41 (plazos de espera de un sitio), usada en UC-03, UC-11 A1 y UC-19 A6 | Una obligación con varias fuentes, o una condición `CONSTRAINS` sobre los FR de envío de jobs; nunca tres FR con el mismo texto | Un FR por UC que repite la regla |
 | 5. Flujo alternativo | UC-03 A1: contenido duplicado → `SKIPPED` (con BR-13) | Una obligación nueva que hoy no tiene FR (porque el generador no lee flujos alternativos), con dos fuentes: A1 y BR-13 | Ignorarla porque no está en el flujo básico |
 | 6. Flujo de excepción | UC-03 E1: transmisión en directo o programada, `[estado: ausente]`, con BR-24 (desencadenador) | Un FR propuesto con estado de implementación ausente; BR-24 como fuente | Darlo por implementado por heredar el estado del flujo básico |
-| 7. Restricción externa | SUP-C13: condiciones técnicas vigentes de Google Play si se usa ese canal | Ningún FR: es una restricción `CONSTRAINS` con fuente y fecha, cuyo valor cambia ([investigación externa, §6](../knowledge-base/methodology/external-research.md#6-restricciones-externas-cambiantes)) | Un FR con el nivel de API copiado de la documentación de una fecha |
+| 7. Restricción externa | SUP-C13: condiciones técnicas vigentes de Google Play si se usa ese canal | Ningún FR: es una restricción `CONSTRAINS` con fuente y fecha, cuyo valor cambia ([investigación externa, §6](#knowledge-base-methodology-external-research-6-restricciones-externas-cambiantes)) | Un FR con el nivel de API copiado de la documentación de una fecha |
 | 8. Necesidad mezclada con solución | FR-01.6 (orden de ADR-0006 y ruta `third_party/ffmpeg/<build>/`); FR-01.7 (caché del hash) | FR sin la ruta ni la caché; la ruta queda en la realización (ADR-0006, aprobada) | Conservar la ruta porque la decisión está aprobada: aprobada la decisión, sigue siendo solución |
 | 9. Condición de calidad | FR-03.9: progreso «como máximo cada `progress_interval_seconds`» | FR «publicar el progreso» y la frecuencia como condición de calidad (SUP o condición del FR) | Un FR cuyo criterio es la frecuencia |
 | 10. Obligación duplicada entre fuentes | «Termina con código 0» en FR-01.9 y FR-03.12; SUP-F02 fija los códigos de salida | Ningún FR para el código: lo fija SUP-F02; los FR conservan solo su capacidad | Tres autoridades del mismo código de salida |
@@ -340,7 +348,7 @@ Instrucción ehangor 1.2.0, §84, 2026-11-27. Las diecisiete dimensiones de la i
 | Dimensión (§84) | Paso | Situación |
 |---|---|---|
 | Comprensión de la fuente | 1 | Cubierta |
-| Identificación de necesidades | 10 (BReq que contribuye a satisfacer) | Cubierta; la necesidad sin catálogo se lee en la visión ([modelo de productos, §12.2](../knowledge-base/methodology/work-product-model.md#122-necesidad-de-interesado)) |
+| Identificación de necesidades | 10 (BReq que contribuye a satisfacer) | Cubierta; la necesidad sin catálogo se lee en la visión ([modelo de productos, §12.2](#knowledge-base-methodology-work-product-model-122-necesidad-de-interesado)) |
 | Identificación de obligaciones | 2 | Cubierta |
 | Separación de responsabilidades | 2, 3, 8, 9 y **18** | Ampliada: el paso 18 separa lo que es del FR de lo que es de otro tipo |
 | Reglas de negocio | 8 y **15** | Ampliada: el paso 8 solo trataba las reglas de restricción |
@@ -364,6 +372,8 @@ Instrucción ehangor 1.2.0, §84, 2026-11-27. Las diecisiete dimensiones de la i
 | 17. Interacciones y capacidades | La obligación aparece en la secuencia del flujo (si existe) y pertenece a la capacidad del UC | Correspondencia o hallazgo | Una obligación fuera de su capacidad o sin participante en la secuencia se registra, no se fuerza |
 | 18. Responsabilidad e identidad | Se decide a qué tipo pertenece lo que el paso contiene: FR, SUP, BR, parámetro, garantía del UC, interacción del actor o nada; a cada FR nuevo se le asigna un identificador independiente de la posición (§6.1) y se registra su correspondencia con el histórico | Disposición del paso y de cada histórico | Cada paso del sistema con disposición; ningún identificador nuevo repetido |
 
+(requirements-functional-requirements-56-pasos-que-no-derivan-fr)=
+
 ### 5.6 Pasos que no derivan FR
 
 Instrucción ehangor 1.2.0, §84. El §4.1 dejaba sin medir el reparto de los 80 pasos de flujo básico que no derivan FR. Se midió aplicando a cada paso las expresiones `STEP` y `SYSTEM_STEP` de `check_requirements_model.py` y clasificando a mano los que no empiezan por un actor; la lista permite repetir la clasificación:
@@ -377,16 +387,18 @@ Instrucción ehangor 1.2.0, §84. El §4.1 dejaba sin medir el reparto de los 80
 
 **Hechos que revela:** la regla léxica deja fuera pasos cuyo sujeto es el sistema tras dos puntos («El job está `RUNNING`: el sistema lo pasa a…», UC-05 paso 4) o tras «y» («La comprobación pasa y el sistema envía el job», UC-17 paso 3), y pasos de partes del sistema distintas del worker (`run`, «el proceso de `run`», «el adaptador del canal»). En sentido contrario, admite pasos mixtos de actor y sistema (FR-31.5). Ninguno de los 21 tiene FR hoy.
 
+(requirements-functional-requirements-57-casos-de-cualificacion-anadidos)=
+
 ### 5.7 Casos de cualificación añadidos
 
-Instrucción ehangor 1.2.0, §85. **Evaluación de los diez casos del §5.4** contra los contratos individuales del [modelo de productos de trabajo](../knowledge-base/methodology/work-product-model.md#14-familia-requisitos). No se regeneran: se conservan y se anota lo que el contrato precisa.
+Instrucción ehangor 1.2.0, §85. **Evaluación de los diez casos del §5.4** contra los contratos individuales del [modelo de productos de trabajo](#knowledge-base-methodology-work-product-model-14-familia-requisitos). No se regeneran: se conservan y se anota lo que el contrato precisa.
 
 | Caso | Consistencia con los contratos | Precisión |
 |---|---|---|
 | 1 | Consistente (contrato de FR, ejemplo del campo 21) | — |
 | 2 | Consistente | Los tres FR sustituyen a FR-01.8 con correspondencia 1 : N (campo 18 del contrato de FR) |
 | 3 | Consistente: SUP-F01 es una función transversal del contrato de SUP | — |
-| 4 | Consistente en el resultado; su título usa «influye» | BR-41 es de restricción (prohibición): la relación es `CONSTRAINS`; `INFLUENCES` va de una BR a un BReq ([relaciones, §5](../knowledge-base/traceability/semantic-relations.md#5-cualificación-de-las-relaciones-111)) |
+| 4 | Consistente en el resultado; su título usa «influye» | BR-41 es de restricción (prohibición): la relación es `CONSTRAINS`; `INFLUENCES` va de una BR a un BReq ([relaciones, §5](#knowledge-base-traceability-semantic-relations-5-cualificacion-de-las-relaciones-111)) |
 | 5 | Consistente | BR-13 es vigente y divergente de D-16, y BR-32 la sustituirá: la obligación tiene hoy a BR-13 como fuente y su disposición depende de la unidad U3 |
 | 6 | Consistente en la fuente | BR-24 es compuesta (dos desencadenadores, [clasificación](requirements-classification.md#2-reglas-de-negocio)): el resultado esperado son **dos** FR propuestos, uno para la transmisión programada (aplazar) y otro para la activa (duración máxima) |
 | 7 | Consistente con el contrato de restricción; H-16 sigue pendiente | — |
@@ -403,10 +415,12 @@ Instrucción ehangor 1.2.0, §85. **Evaluación de los diez casos del §5.4** co
 | 13 | Paso mixto de actor y sistema | FR-31.5: «El User selecciona qué encolar; el sistema crea los jobs como en UC-02…» | La selección es interacción del actor (ningún FR); crear los jobs con el perfil, el destino y la procedencia «suscripción» es un FR, con la duplicación frente a la creación de UC-02 resuelta en el paso 5 | Conservar la selección del User dentro del FR |
 | 14 | Paso del sistema excluido por la regla léxica | UC-05 paso 4: «El job está `RUNNING`: el sistema lo pasa a `CANCELLATION_REQUESTED` y pide la cancelación al worker» (§5.6) | Dos obligaciones (transición y petición al worker) aunque el generador no derive nada del paso | Ningún FR porque el generador lo excluyó |
 | 15 | Fuente no aprobada | FR-41.2 (UC-41 candidato) | FR propuesto, nunca aprobado por derivarse; implementación ausente (paso 14) | Tratarlo como aprobado porque figura en la vista |
-| 16 | Valor dentro del texto | FR-04.3: «Por cada lote (por ejemplo, de 50 entradas)…» | FR «publicar las entradas por lotes» sin el número: «por ejemplo» lo marca como ilustración y no hay parámetro de tamaño de lote en las reglas; si el tamaño debiera gobernar el comportamiento, sería un parámetro con evidencia ([modelo de productos, §14.2](../knowledge-base/methodology/work-product-model.md#142-parámetro-de-regla)) | Un FR cuyo criterio de aceptación es «50» |
+| 16 | Valor dentro del texto | FR-04.3: «Por cada lote (por ejemplo, de 50 entradas)…» | FR «publicar las entradas por lotes» sin el número: «por ejemplo» lo marca como ilustración y no hay parámetro de tamaño de lote en las reglas; si el tamaño debiera gobernar el comportamiento, sería un parámetro con evidencia ([modelo de productos, §14.2](#knowledge-base-methodology-work-product-model-142-parametro-de-regla)) | Un FR cuyo criterio de aceptación es «50» |
 | 17 | Texto truncado por el generador | FR-15.4 «El sistema muestra:» y FR-16.3 «El sistema recoge:»: el paso continúa en una lista que la vista no copia | El FR se formula con lo que el paso enumera (título, duración, sitio, formatos, formato elegido), una obligación por elemento verificable por separado o una sola si se muestran juntos | Aceptar «El sistema muestra:» como obligación |
 
 **Comprobación de discriminación:** los siete casos nuevos dan resultados que los diez no daban (FR desde una regla sin paso, división por transición, separación de actor y sistema, FR de un paso excluido, estado propuesto, ilustración frente a parámetro, texto completo frente a truncado).
+
+(requirements-functional-requirements-6-identidad-de-los-requisitos-111)=
 
 ## 6. Identidad de los requisitos (1.1.1)
 
@@ -423,7 +437,7 @@ Instrucción ehangor 1.1.1, §72. **No se renumera nada.**
 | Ubicación documental | No cambia (la ruta no forma parte) | — |
 | Formato documental | No cambia | En RST, una etiqueta por FR con el mismo identificador |
 
-**Propuesta normativa:** cada FR cualificado recibe, al crearse, un identificador **asignado** y no calculado, que nunca se reutiliza. La guía de formato de requisitos de COSMIC identifica un proceso funcional por su **evento desencadenante y su usuario funcional**, no por su posición ([integración de marcos, §15](../knowledge-base/methodology/framework-integration.md#15-contrato-de-las-prácticas-integradas-111-29)); ehangor toma de ahí el criterio de que la identidad sea independiente del orden de los pasos, no la sintaxis. El formato concreto se decide al empezar la atomización (fase 1.5.0 del [plan de continuidad](../project-management/continuity-plan.md#6-secuencia-de-continuidad-110)), con estas condiciones:
+**Propuesta normativa:** cada FR cualificado recibe, al crearse, un identificador **asignado** y no calculado, que nunca se reutiliza. La guía de formato de requisitos de COSMIC identifica un proceso funcional por su **evento desencadenante y su usuario funcional**, no por su posición ([integración de marcos, §15](#knowledge-base-methodology-framework-integration-15-contrato-de-las-practicas-integradas-111-29)); ehangor toma de ahí el criterio de que la identidad sea independiente del orden de los pasos, no la sintaxis. El formato concreto se decide al empezar la atomización (fase 1.5.0 del [plan de continuidad](../project-management/continuity-plan.md#6-secuencia-de-continuidad-110)), con estas condiciones:
 
 1. Cada `FR-NN.S` actual se conserva como **identificador histórico** en una columna de correspondencia; ninguno desaparece sin su sucesor o su motivo.
 2. Un FR atomizado desde `FR-NN.S` registra que lo sustituye (`SUPERSEDES` o correspondencia 1 : N).
@@ -437,12 +451,12 @@ Instrucción ehangor 1.2.0, §86. Criterios que debe cumplir el identificador de
 
 1. **Asignado, no calculado:** se fija al crear el FR en el catálogo canónico y no se deriva de ninguna propiedad del FR.
 2. **Sin componentes que cambien:** no contiene el caso de uso, el paso, el flujo, la ruta del documento ni el formato. La fuente es un atributo (`DERIVES_FROM` «UC-NN paso S», «UC-NN A\<n>», «BR-NN»), y un FR con varias fuentes no tiene una preferente en su identificador.
-3. **Único y no reutilizable:** único en todo el catálogo; un identificador retirado no se vuelve a usar (al contrario de la práctica de versiones de las reglas, C7 del [modelo de productos](../knowledge-base/methodology/work-product-model.md#193-contradicciones-nuevas-y-correcciones-al-resumen-anterior)).
+3. **Único y no reutilizable:** único en todo el catálogo; un identificador retirado no se vuelve a usar (al contrario de la práctica de versiones de las reglas, C7 del [modelo de productos](#knowledge-base-methodology-work-product-model-193-contradicciones-nuevas-y-correcciones-al-resumen-anterior)).
 4. **Estable:** no cambia al reescribir el texto, insertar o reordenar pasos, mover un paso a otro caso de uso, atomizar otro FR ni migrar el documento a RST (donde será la etiqueta).
 5. **Distinguible del histórico:** su forma no coincide con la de `FR-NN.S`, para que el verificador separe lo histórico de lo nuevo sin una tabla de excepciones.
 6. **Sin clasificación incrustada:** no codifica la capacidad, la prioridad ni la plataforma, que pueden cambiar.
 
-La guía de COSMIC identifica un proceso funcional por su evento desencadenante y su usuario funcional ([integración de marcos, §15](../knowledge-base/methodology/framework-integration.md#15-contrato-de-las-prácticas-integradas-111-29)); de ahí se toma el criterio 2 (independencia del orden de los pasos), no una sintaxis.
+La guía de COSMIC identifica un proceso funcional por su evento desencadenante y su usuario funcional ([integración de marcos, §15](#knowledge-base-methodology-framework-integration-15-contrato-de-las-practicas-integradas-111-29)); de ahí se toma el criterio 2 (independencia del orden de los pasos), no una sintaxis.
 
 **Correspondencia histórica.** Cada uno de los 133 `FR-NN.S` recibe una disposición, con el commit de la vista de la que sale: **conservado** (1 : 1), **dividido** (1 : N), **fusionado** (N : 1), **trasladado** (su contenido lo fija otra autoridad: SUP, BR, parámetro o garantía del UC, nombrada), **sin obligación** (caso FR-15.5) o **retirado** (con motivo). Mientras la atomización no llegue a un caso de uso, sus FR quedan «pendientes de reconciliación», que no es una disposición final.
 
@@ -454,7 +468,7 @@ La guía de COSMIC identifica un proceso funcional por su evento desencadenante 
 
 Instrucción ehangor 1.2.1, §97, 2026-11-28. Decisión reservada al Responsable; **no se toma aquí, no se asigna ningún identificador y no se renumera ningún FR**.
 
-- **Identidad:** formato del identificador canónico de los FR (contrato del FR, campos 5 y 8, [modelo de productos, §14.5](../knowledge-base/methodology/work-product-model.md#145-requisito-funcional); [§27.1 del modelo](../knowledge-base/methodology/work-product-model.md#271-formato-del-identificador-canónico-de-los-fr)).
+- **Identidad:** formato del identificador canónico de los FR (contrato del FR, campos 5 y 8, [modelo de productos, §14.5](#knowledge-base-methodology-work-product-model-145-requisito-funcional); [§27.1 del modelo](#knowledge-base-methodology-work-product-model-271-formato-del-identificador-canonico-de-los-fr)).
 - **Pregunta:** ¿qué forma tendrá el identificador asignado de un FR cualificado, que sustituya como identidad a `FR-NN.S` y conserve este como histórico?
 - **Contexto:** `FR-NN.S` es posicional (§6): cambia al insertar un paso y no admite varios FR de un paso. El §6.1 fija seis criterios. El verificador reconoce hoy los FR con la expresión `\bFR-(\d{2}\.\d+)\b` (clave `FR` del diccionario `REFERENCES` de `tools/requirements/check_requirements_model.py`): un identificador de otra forma no se comprobaría como cita.
 - **Alternativas** (contrastadas con los criterios del §6.1):
@@ -475,6 +489,8 @@ Instrucción ehangor 1.2.1, §97, 2026-11-28. Decisión reservada al Responsable
 - **Actividades bloqueadas:** asignar identificadores a FR cualificados; crear el catálogo canónico (fase 2 del §7.1); verificar la plantilla con productos reales.
 - **Actividades no bloqueadas:** cualificar lectores de la vista actual; preservar los identificadores históricos; preparar fixtures y pruebas de estabilidad con identificadores sintéticos de las dos formas; detectar duplicaciones entre FR; la reconciliación estructural (§97 de la instrucción).
 
+(requirements-functional-requirements-7-autoridad-del-catalogo-111)=
+
 ## 7. Autoridad del catálogo (1.1.1)
 
 Instrucción ehangor 1.1.1, §73.
@@ -484,7 +500,7 @@ Instrucción ehangor 1.1.1, §73.
 | Catálogo canónico | Lugar donde se crea y cambia un artefacto con identificador | Reglas de negocio; especificaciones de UC; especificación suplementaria | Sí |
 | Vista generada | Tabla calculada desde catálogos canónicos | **El §3 de este documento**; matriz de completitud; realización | No: si difiere, gana la fuente |
 | Índice | Lista navegable de documentos | `index.md` de cada área | No |
-| Matriz | Relaciones entre artefactos | Matriz de trazabilidad; [matriz de aplicabilidad](../knowledge-base/research/applicability-matrix.md) | Solo de las relaciones que declara |
+| Matriz | Relaciones entre artefactos | Matriz de trazabilidad; [matriz de aplicabilidad](../knowledge-base/research/applicability-matrix.rst) | Solo de las relaciones que declara |
 | Informe | Registro de una ejecución | `succession/final-report.md` (ejecución de la 1.0.0); desde la 1.2.1, las ejecuciones se identifican en el registro de ejecuciones (`project-management/execution-register.md`) y no con informes por instrucción | No (histórico) |
 | Resultado de un verificador | Salida de una comprobación | «requirements model: 0 problems» | Ninguna: prueba consistencia estructural |
 

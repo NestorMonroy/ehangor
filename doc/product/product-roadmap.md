@@ -61,6 +61,8 @@ Propuesta de Gestión del producto; **no aprobada**.
 
 Identidad portable y local (BR-32), varios outputs por job (D-15), identidad de resultados derivados (BR-55), contratos públicos (U4) y dimensiones de recursos (U8). El [plan de E3, §12.3](../project-management/iteration-plan-e3.md#123-contratos-necesarios-antes-de-implementar) dice cuáles deben estar definidos antes de cada unidad.
 
+(product-product-roadmap-6-lineas-base-del-producto)=
+
 ## 6. Líneas base del producto
 
 | Línea base | Dónde |

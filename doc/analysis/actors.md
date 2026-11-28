@@ -3,6 +3,8 @@
 - **Responsabilidad:** quién interactúa con ehangor, con qué objetivo y en qué casos de uso.
 - **Estado:** consolidado en la instrucción ehangor 1.0.0. La lista de actores sigue siendo autoridad del [modelo de casos de uso, §1](../requirements/use-case-model.md#1-actores); este documento añade su clasificación, sus objetivos y su relación con los procesos.
 
+(analysis-actors-1-actores-del-producto)=
+
 ## 1. Actores del producto
 
 | Actor | Clase | Inicia | Objetivos principales | Casos de uso | Proceso |
@@ -16,6 +18,8 @@
 | Temporizador | Tiempo, secundario | Sí (sucesos temporales) | Abrir y cerrar ventanas | UC-21 | P2 |
 
 Los procesos P1 a P4 están en el [modelo de procesos](processes.md).
+
+(analysis-actors-2-actores-del-proceso-de-desarrollo-y-validacion)=
 
 ## 2. Actores del proceso de desarrollo y validación
 

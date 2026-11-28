@@ -253,6 +253,8 @@ ignore_imports = ["ehangor.media_extraction.** -> yt_dlp"]
 
 ---
 
+(architecture-01-architecture-4-entidades-y-contratos)=
+
 ## 4. Entidades y contratos
 
 ```mermaid
@@ -431,6 +433,8 @@ Los workers publican job events; `job_event_applier` los aplica a los jobs. Son 
 `FormatSelected` se obtiene con un postprocessor propio de yt-dlp (`SelectedFormatRecorder`, registrado con `when='before_dl'`). El progreso no se persiste: escribir en SQLite varias veces por segundo desgastaría un disco modesto sin ayudar a reanudar, que depende de los `.part`.
 
 ---
+
+(architecture-01-architecture-6-ciclo-de-vida-de-un-job)=
 
 ## 6. Ciclo de vida de un job
 

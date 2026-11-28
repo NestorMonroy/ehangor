@@ -7,6 +7,8 @@
 
 Este documento reúne en un solo lugar los artefactos de dirección de proyectos de PMBOK 8 que el proyecto adapta: modelo de gobierno, autoridades, control de cambios, líneas base, registros (supuestos, incidencias, cambios, lecciones aprendidas), matriz de asignación de responsabilidades y registro de decisiones. La descomposición del trabajo (EDT) y los paquetes de trabajo están en el [plan de E3](iteration-plan-e3.md#12-edt-y-líneas-base), los riesgos en la [lista de riesgos](risk-list.md) y el producto en el [espacio de gestión del producto](../business/business-model-and-case.md). No hay procesos paralelos: cada asunto tiene un solo artefacto canónico.
 
+(project-management-governance-1-fuentes-y-division-de-responsabilidades-metodologicas)=
+
 ## 1. Fuentes y división de responsabilidades metodológicas
 
 | Marco | Gobierna | Artefactos canónicos |
@@ -122,6 +124,8 @@ La columna «Adaptación» dice cómo se aplica cada proceso en un proyecto de u
 | Develop Budget | No aplica: no hay presupuesto aprobado |
 | Monitor and Control Finances | No aplica hasta que exista presupuesto |
 
+(project-management-governance-45-interesados)=
+
 ### 4.5 Interesados
 
 | Proceso | Adaptación |
@@ -183,7 +187,11 @@ Las cinco áreas de enfoque (inicio, planificación, ejecución, seguimiento y c
 | Decisiones pendientes | Registro de decisiones (§8) | Estado «Pendiente» |
 | Dependencias | Plan de E3, §3 | Grafo de unidades sin ciclos |
 
+(project-management-governance-7-registros)=
+
 ## 7. Registros
+
+(project-management-governance-71-supuestos)=
 
 ### 7.1 Supuestos
 
@@ -194,6 +202,8 @@ Las cinco áreas de enfoque (inicio, planificación, ejecución, seguimiento y c
 | El periodo inicial de 15 días se puede aplicar en todas las plataformas con los mecanismos de cada canal | Modelo comercial aprobado | Condiciones comerciales pendientes y políticas de cada canal |
 | SQLite basta para las peticiones externas y el registro de jobs | ADR-0034 | E3 |
 
+(project-management-governance-72-incidencias)=
+
 ### 7.2 Incidencias
 
 | Incidencia | Estado |
@@ -203,6 +213,8 @@ Las cinco áreas de enfoque (inicio, planificación, ejecución, seguimiento y c
 | El commit `46b897e` se publicó con dos líneas de cuerpo de 73 caracteres (defecto demostrado) | Corregida la causa con hooks y pruebas negativas (`cc6660a`); el commit se conserva sin reescribir ([caso de desarrollo](../engineering/development-case.md#procedimiento-de-commit-y-publicación-stop-on-error)) |
 | UC-29 A1 contradecía BR-32 y el diseño, §6.2, sobre el destino en la identidad | Corregida: identidad portable y local (UC-29, matriz de modificaciones) |
 | Un clon nuevo no tiene los hooks hasta instalarlos (Git no los instala al clonar) | Abierta como limitación; `tools/repository/git_hooks.py check` la detecta |
+
+(project-management-governance-73-cambios)=
 
 ### 7.3 Cambios
 
@@ -220,6 +232,8 @@ Las cinco áreas de enfoque (inicio, planificación, ejecución, seguimiento y c
 | 2.7.0 | ADR-0035 y ADR-0036 con orientación aceptada y detalles pendientes | Aprobado (orientación) |
 | 2.7.0 | La hoja de ruta deja de ser una unidad; estados de planificación en el verificador | Aprobado |
 | 2.7.0 | Hooks `commit-msg` y `pre-push` con pruebas negativas | Aprobado |
+
+(project-management-governance-74-lecciones-aprendidas)=
 
 ### 7.4 Lecciones aprendidas
 

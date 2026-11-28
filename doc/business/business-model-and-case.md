@@ -17,6 +17,8 @@ D-24 conserva su identificador, pero su contenido se reparte entre cuatro respon
 | Publicación y distribución | Canales, paquetes, mecanismo de cada canal, condiciones de cada tienda | §6; SUP-C12 y SUP-C13; R-34 a R-36 |
 | Arquitectura y diseño técnico | Dónde vive el derecho de uso (*entitlement*) y cómo se aísla del motor | [Diseño, Parte 3, §18.7](../architecture/03-target-architecture-and-evolution.md#187-frontera-comercial); BR-54 |
 
+(business-business-model-and-case-2-modelo-de-negocio)=
+
 ## 2. Modelo de negocio
 
 | Elemento | Contenido aprobado o declarado | Pendiente |
@@ -27,6 +29,8 @@ D-24 conserva su identificador, pero su contenido se reparte entre cuatro respon
 | Ingresos | En Android e iOS: modo con anuncios o modo sin anuncios adquirido | Pago único o recurrente, precio, alcance de la compra (D-26) |
 | Costes | Firma de código, cuentas de desarrollador de cada tienda, comisión de cada canal, infraestructura de inferencia remota si se elige | Importes: no se inventan (§5) |
 | Relación | Sin cuentas propias seleccionadas; implementar cuentas obligatorias no está autorizado, lo que no es una restricción del producto | Si alguna vez hacen falta cuentas, identificadores de dispositivo o un servidor de licencias (D-25, D-26) |
+
+(business-business-model-and-case-3-modelo-comercial-aprobado)=
 
 ## 3. Modelo comercial aprobado
 
@@ -82,6 +86,8 @@ Solo variables, sin importes inventados. Cada una se mide o se fija cuando se de
 
 No hay presupuesto aprobado; por eso «Develop Budget» y «Monitor and Control Finances» no aplican todavía ([gobierno, §4.4](../project-management/governance.md#44-finanzas)).
 
+(business-business-model-and-case-6-mecanismos-de-cada-canal-documentacion-oficial)=
+
 ## 6. Mecanismos de cada canal (documentación oficial)
 
 Hechos documentales consultados el 2026-11-26; no se probaron. No sustituyen la revisión de cada política al publicar (SUP-C12).
@@ -114,6 +120,8 @@ Alternativas, no decisiones (D-28). Ninguna es universal: un mismo producto pued
 | Híbrida | Según la operación | Parcial | Parcial | Según la operación | VoiceStudio: motores locales y en línea en la misma lista |
 
 Las claves de proveedor del User son secretos: se guardan y se representan como cualquier credencial (SUP-SEC01, SUP-SEC07, BR-49).
+
+(business-business-model-and-case-8-caso-de-negocio)=
 
 ## 8. Caso de negocio
 

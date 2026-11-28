@@ -2,7 +2,7 @@
 
 - **Responsabilidad:** clasificar las reglas de negocio con los cinco tipos y su modalidad (§28 de la instrucción) y los requisitos suplementarios en RNF, restricciones y funciones transversales (§34). Los textos de cada requisito siguen en su catálogo: aquí solo se citan los identificadores.
 - **Estado:** **clasificación propuesta** en la instrucción ehangor 1.0.0 (2026-11-27), pendiente de revisión del Responsable. No cambia ninguna regla, ningún suplementario ni su estado de aprobación.
-- **Fundamento:** [reglas de negocio](../knowledge-base/foundations/business-rules.md) y [jerarquía de requisitos](../knowledge-base/foundations/requirements-hierarchy.md) de la base de conocimiento.
+- **Fundamento:** [reglas de negocio](../knowledge-base/foundations/business-rules.rst) y [jerarquía de requisitos](../knowledge-base/foundations/requirements-hierarchy.rst) de la base de conocimiento.
 
 ## 1. Método
 

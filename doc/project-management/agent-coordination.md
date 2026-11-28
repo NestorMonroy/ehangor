@@ -39,6 +39,8 @@ Contexto en tres niveles (§17, §18): **común obligatorio** (objetivo, identid
 
 Roles (§15): investigación, ejecución, verificación (no corrige en silencio lo que audita) e integración (siempre el coordinador). Un agente puede tener roles distintos en actividades distintas si se preserva la independencia de la verificación.
 
+(project-management-agent-coordination-5-propiedad-de-las-autoridades)=
+
 ## 5. Propiedad de las autoridades
 
 | Autoridad transversal | Un único responsable de integración por ejecución |

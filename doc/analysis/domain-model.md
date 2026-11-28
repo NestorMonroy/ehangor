@@ -86,6 +86,6 @@ Las relaciones continuas existen en la línea base implementada o en sus contrat
 |---|---|---|---|
 | A-01 | resultado / output | «Resultado» en requisitos y «output» en el código nombran lo mismo | Resuelta en el vocabulario (`output` solo en el código) |
 | A-02 | suscripción | Suscripción de contenido frente a suscripción comercial | Resuelta por BR-50 |
-| A-03 | petición / solicitud | En el dominio, «petición» de un job y «solicitud externa» (BR-48); en el proceso del proyecto, «solicitud de cambio» | Resuelta en la [jerarquía, §7](../knowledge-base/foundations/requirements-hierarchy.md#7-requisito-solicitud-y-requerimiento-de-subsanación) |
+| A-03 | petición / solicitud | En el dominio, «petición» de un job y «solicitud externa» (BR-48); en el proceso del proyecto, «solicitud de cambio» | Resuelta en la [jerarquía, §7](#knowledge-base-foundations-requirements-hierarchy-7-requisito-solicitud-y-requerimiento-de-subsanacion) |
 | A-04 | sitio | El vocabulario lo define por extractor o host, pero no hay regla sobre cómo se agrupan varios extractores de un mismo servicio | Abierta: depende del diseño de la admisión (U7) |
 | A-05 | identidad de la petición | Su forma completa (BR-32) difiere de la implementada (BR-13), con la divergencia de D-16 registrada | Abierta: se resuelve en U3 |

@@ -1,6 +1,6 @@
 # Requisitos
 
-La jerarquía de requisitos y sus relaciones están definidas en la [base de conocimiento](../knowledge-base/foundations/requirements-hierarchy.md). Cada artefacto de esta sección es la autoridad de sus identificadores.
+La jerarquía de requisitos y sus relaciones están definidas en la [base de conocimiento](../knowledge-base/foundations/requirements-hierarchy.rst). Cada artefacto de esta sección es la autoridad de sus identificadores.
 
 ```{toctree}
 :maxdepth: 1

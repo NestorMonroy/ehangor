@@ -19,6 +19,8 @@ Los modelos de análisis describen el problema, no la solución. Donde un modelo
 | Modelos de interacción | Sí: 5 diagramas de secuencia ([Parte 2, §1](../architecture/02-flows-persistence-and-operations.md)) | [Modelos de comportamiento](behavior-models.md) | Existente; brechas registradas |
 | Reglas y decisiones | Sí: [reglas](../requirements/business-rules.md), [condiciones de fallo](../requirements/failure-conditions.md), relación entre decisiones ([análisis, §13.10](../requirements/requirements-analysis.md#1310-relación-entre-decisiones)), espina de pescado ([§3.1](../requirements/requirements-analysis.md#31-espina-de-pescado)) | Esos documentos y la [clasificación de reglas](../requirements/requirements-classification.md) | Existente; clasificación nueva |
 
+(analysis-index-2-matriz-de-brechas)=
+
 ## 2. Matriz de brechas
 
 | Id | Modelo | Brecha | Evidencia | Consecuencia | Tratamiento |

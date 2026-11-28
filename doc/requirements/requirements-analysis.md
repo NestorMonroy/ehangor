@@ -7,6 +7,8 @@
 
 ---
 
+(requirements-requirements-analysis-1-necesidad-61)=
+
 ## 1. Necesidad (6.1)
 
 | | |
@@ -98,6 +100,8 @@ ishikawa-beta
 
 ## 4. Identificación sistemática de casos de uso
 
+(requirements-requirements-analysis-41-lista-de-actores-y-objetivos)=
+
 ### 4.1 Lista de actores y objetivos
 
 | Actor | Objetivo | Cubierto por | Clasificación |
@@ -122,6 +126,8 @@ ishikawa-beta
 | Programa cliente | Usar el producto sin interpretar texto | Todos | SUP-I01; canal según D-17 |
 | Mantenedor | Actualizar yt-dlp cuando un sitio cambia | Procedimiento SUP-S01 | Proceso de desarrollo |
 | Evaluador | Validar un commit en Windows | VUC-01 a VUC-08 | [Modelo de validación](../engineering/validation-use-case-model.md) |
+
+(requirements-requirements-analysis-42-lista-de-sucesos-externos-y-temporales)=
 
 ### 4.2 Lista de sucesos externos y temporales
 
@@ -164,6 +170,8 @@ UC-12 y UC-13 se retiran y sus identificadores no se reutilizan.
 El almacenamiento vuelve a tener su propio caso de uso, UC-17, con identificador nuevo. UC-11 conserva el sitio y la conectividad, y los dos comparten el aplazamiento (BR-04) y la política de continuidad (D-2). Los tres primeros compartían actor, disparador (un suceso externo durante `run`), flujo y garantías; su diferencia es la regla de reconocimiento y el alcance, que BABOK 10.47 modela como escenarios de un mismo caso de uso.
 
 ## 5. Referencias analizadas y técnicas
+
+(requirements-requirements-analysis-51-referencias)=
 
 ### 5.1 Referencias
 
@@ -1037,6 +1045,8 @@ La fila 26 se mantiene excluida para la CLI y queda **condicionada** para las in
 | T42-D1 a D12 | Defectos corregidos, pendientes de confirmar en Windows | Varios | [Registro de T42](../project-management/t42-results.md) |
 | UC-03 A1 con variantes | Limitación de un escenario vigente | UC-03 A1 | BR-13 aplicado a variantes; D-16 |
 
+(requirements-requirements-analysis-139-gobierno-de-los-identificadores)=
+
 ### 13.9 Gobierno de los identificadores
 
 - **UC-12:** retirado, fusionado en UC-11 A2.
@@ -1160,6 +1170,8 @@ Un archivo no es propio por estar en la carpeta de descargas, coincidir con la p
 Si el User u otro programa sustituye un resultado tras completarse, el registro deja de coincidir:
 - consultar y verificar lo informan;
 - reutilizar, mover y eliminar lo rechazan, salvo con `--force` sobre uno propio.
+
+(requirements-requirements-analysis-1313-ciclo-de-vida-estados-elegibilidad-y-condiciones)=
 
 ### 13.13 Ciclo de vida: estados, elegibilidad y condiciones
 
@@ -1413,6 +1425,8 @@ La cobertura de T52 a T67 se reconcilia en el [plan de E3](../project-management
 | Sin tarea | UC-18 a UC-28, D-15, D-16, D-18 | Se descompondrán después de Analysis and Design, por responsabilidades comunes (modelo de resultados, admisión, acceso, contrato programático) |
 
 **Defectos que requieren un tratamiento explícito:** R-25 y R-28, y la divergencia R-24. Sus criterios de regresión están en D-9, D-12 y D-3.
+
+(requirements-requirements-analysis-15-descubrimiento-funcional-250)=
 
 ## 15. Descubrimiento funcional 2.5.0
 

@@ -3,6 +3,8 @@
 - **Responsabilidad:** inventario de los modelos de estados e interacción de ehangor, con su autoridad y sus brechas.
 - **Estado:** inventario de la instrucción ehangor 1.0.0 (§44 y §45). Los diagramas existentes no se copian aquí: se enlazan.
 
+(analysis-behavior-models-1-modelos-de-estados)=
+
 ## 1. Modelos de estados
 
 | Modelo | Autoridad | Estados | Implementación | Brechas |
@@ -12,6 +14,8 @@
 | Cola | — | En ejecución, en pausa, esperando un sitio o la red, fuera de la ventana | Sin implementar | **G-01:** sin modelo; las reglas BR-10, BR-37, BR-41 y BR-42 lo describen en texto |
 | Resultado | — | Pendiente, publicado, verificado, movido, eliminado | Parcial | **G-02:** sin modelo; BR-29 a BR-31, BR-38 y BR-52 lo usan |
 | Acceso comercial | — | Periodo inicial, vencido, adquirido | Sin implementar | **G-03:** depende de D-25 a D-27 |
+
+(analysis-behavior-models-2-modelos-de-interaccion)=
 
 ## 2. Modelos de interacción
 
