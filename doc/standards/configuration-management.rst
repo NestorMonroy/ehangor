@@ -482,6 +482,8 @@ Reglas comprobables, para documentos propios de la raíz documental ``doc/`` (de
 
 **Una infracción** es un nombre que incumple N1, N3 o N4 sin pertenecer a una excepción. **Una diferencia semántica legítima** es un número o una fecha que forma parte de la identidad (N4, N5, N6, migraciones, registros históricos). Por eso un comprobador que solo buscara dígitos en los nombres sería incorrecto: marcaría las 38 ADR, las 41 especificaciones de UC y las 4 migraciones. Un comprobador futuro aplicaría N1, N3 y N4 con la lista de clases del §3; queda diferido hasta la reorganización. La clase de verificación de cada regla está en el §10.
 
+**Criterio terminológico de la documentación propia (CM14; instrucciones 1.1.0, §3, y 1.3.0, §4 y §108).** (1) El texto explicativo se escribe en español técnico. (2) Los identificadores técnicos (símbolos, rutas, archivos, órdenes, opciones y valores de vocabularios controlados como ``SATISFIED`` o ``MOVE``) van en inglés y como literal, sin traducirlos. (3) Un término metodológico o técnico de una fuente citada (BABOK, PMBOK, UML, RUP, Sphinx) se usa en su forma establecida en español si existe («línea base» para *baseline*) y, si no, en inglés y en cursiva; nunca con una traducción que cambie el significado (*stakeholder* no es «actor»). (4) Una palabra por concepto: los términos del diseño y del dominio salen del :doc:`vocabulario </architecture/00-vocabulary>`; un concepto nuevo se añade allí antes de usarse y no se introducen sinónimos por estilo. (5) No se usan como sinónimos en el mismo texto un término inglés y su traducción, salvo en la primera mención, que puede dar la equivalencia entre paréntesis. Se exceptúan las citas literales, los registros históricos y el material de terceros.
+
 .. _standards-configuration-management-9-contrato-del-estandar-120-58:
 
 9. Contrato del estándar (1.2.0, §58)
@@ -629,6 +631,13 @@ Las reglas de nombres N1 a N9 del §8 y las condiciones de identidad y configura
      - Obligatoria
      - Ninguna tras la retirada de los informes de la 1.1.0 y la 1.2.0; la evidencia estructurada no está sujeta
      - Revisada
+   * - CM14
+     - Texto explicativo en español técnico; identificadores en inglés como literal; términos metodológicos en su forma establecida, sin traducciones que alteren el significado; una palabra por concepto según el vocabulario
+     - Instrucción 1.1.0, §3; 1.3.0, §4 y §108; vocabulario de diseño (principio #8)
+     - Documentos propios
+     - Obligatoria
+     - Citas literales, registros históricos y material de terceros
+     - Propuesta
    * - N1
      - *kebab-case* en minúsculas ASCII
      - Convención propia (1.2.0, §64)
@@ -769,6 +778,11 @@ Las reglas de nombres N1 a N9 del §8 y las condiciones de identidad y configura
      - Automática integrada; revisión semántica para los límites
      - ``tools/documentation/check_report_identity.py`` en el gate ``docs``; revisión
      - 0 en ``982765d``; 1 en ``267451a`` (los 2 informes, retirados en ``378fb75``). Incumplimiento previo: ``report-1-2-0.md`` (1.2.0)
+   * - CM14
+     - Una muestra por área revisada con las cinco reglas no tiene identificadores traducidos, sinónimos fuera del vocabulario ni traducciones que cambien el significado; cada hallazgo con documento, término y corrección
+     - Revisión semántica
+     - Revisión documental registrada
+     - No medida
    * - N1
      - Expresión del §8
      - Automática (candidata)
@@ -815,4 +829,4 @@ Las reglas de nombres N1 a N9 del §8 y las condiciones de identidad y configura
      - ``tools/documentation/check_links.py`` en el gate ``docs`` (Markdown y RST); construcción con ``-W``
      - 0 enlaces rotos en ``982765d``
 
-**Recuento:** 22 condiciones (21 de la 1.2.0 más CM13), medido sobre el código integrado en ``982765d``. Por clase (una condición mixta cuenta en cada clase que la verifica): automática integrada 5 (CM2, CM4, CM13, N4, N9), automática bajo demanda 1 (CM2, por I1), automática candidata 7 (CM1, CM8, CM9, CM12, N1, N4, N7), revisión semántica 13 (CM3, CM4, CM6, CM7, CM8, CM10, CM12, CM13, N2, N3, N5, N6, N8), evidencia experimental 0, aprobación 2 (CM5, CM11), externa 0. Diferencias con la 1.2.0: CM13 nueva; CM7 deja la clase automática; N3 deja la candidata; CM2 añade bajo demanda.
+**Recuento:** 23 condiciones (21 de la 1.2.0, CM13 y CM14, esta de la 1.3.0), medido sobre el código integrado en ``982765d``. Por clase (una condición mixta cuenta en cada clase que la verifica): automática integrada 5 (CM2, CM4, CM13, N4, N9), automática bajo demanda 1 (CM2, por I1), automática candidata 7 (CM1, CM8, CM9, CM12, N1, N4, N7), revisión semántica 14 (CM3, CM4, CM6, CM7, CM8, CM10, CM12, CM13, CM14, N2, N3, N5, N6, N8), evidencia experimental 0, aprobación 2 (CM5, CM11), externa 0. Diferencias con la 1.2.0: CM13 nueva; CM14 nueva en la 1.3.0; CM7 deja la clase automática; N3 deja la candidata; CM2 añade bajo demanda.

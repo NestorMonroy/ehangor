@@ -224,7 +224,7 @@ Cada condición declara cómo se comprueba (§59). **No se automatiza con expres
 
 Los dieciocho ámbitos del §57 quedan cubiertos: identidad documental, gestión de configuración, nomenclatura y metadatos por la gestión de configuración; Git, ramas y hooks por su estándar; referencias e investigación externa por el suyo; modelado, requisitos, trazabilidad y cualificación de productos de trabajo por el de requisitos; calidad, evidencia y verificación por el de verificación; separación de responsabilidades y herramientas de ingeniería por el de mecanismos. La representación RST no es un ámbito del §57: la exige el §93.
 
-**Recuento de condiciones por clase de verificación** tras la revisión de la 1.2.1, reconciliado con el código integrado en ``982765d`` y con la reconciliación de la 1.3.0 (RF11, RQ12 y RQ13, §8) (población del §8; una condición mixta cuenta en cada clase que la verifica; detalle en el último apartado de cada estándar). AI = automática integrada, AD = automática bajo demanda, AC = automática candidata, RS = revisión semántica, EE = evidencia experimental, AP = aprobación, EX = externa:
+**Recuento de condiciones por clase de verificación** tras la revisión de la 1.2.1, reconciliado con el código integrado en ``982765d`` y con la reconciliación de la 1.3.0 (RF11, RQ12, RQ13 y CM14, §8) (población del §8; una condición mixta cuenta en cada clase que la verifica; detalle en el último apartado de cada estándar). AI = automática integrada, AD = automática bajo demanda, AC = automática candidata, RS = revisión semántica, EE = evidencia experimental, AP = aprobación, EX = externa:
 
 .. list-table::
    :header-rows: 1
@@ -240,11 +240,11 @@ Los dieciocho ámbitos del §57 quedan cubiertos: identidad documental, gestión
      - AP
      - EX
    * - Gestión de configuración documental
-     - 22
+     - 23
      - 5
      - 1
      - 7
-     - 13
+     - 14
      - 0
      - 2
      - 0
@@ -303,11 +303,11 @@ Los dieciocho ámbitos del §57 quedan cubiertos: identidad documental, gestión
      - 0
      - 0
    * - **Total**
-     - **106**
+     - **107**
      - **25**
      - **4**
      - **25**
-     - **60**
+     - **61**
      - **7**
      - **5**
      - **4**
@@ -471,10 +471,14 @@ Los estados de propuesto a cualificado son **técnicos y metodológicos** y no e
      - Requisitos
      - +2
      - Instrucción 1.3.0, §52 y §53: identidad de FR y de BR (regla 4); revisión semántica
+   * - Nueva CM14
+     - Gestión de configuración
+     - +1
+     - Instrucción 1.3.0, §108: criterio terminológico de la documentación propia (pendiente desde la 1.1.0, I110-03b); revisión semántica
    * - **Total vigente**
      -
-     - **+15**
-     - **106 condiciones**
+     - **+16**
+     - **107 condiciones**
 
 **Cambios de clase sin cambio de población:** CM7 deja la clase automática (su parte automática, la unicidad, la decide RQ1); N3 deja la clase candidata (su lista de sufijos la aplica CM1); G8 y P1 pasan de automática a candidata (las comprueba una orden escrita a mano, no un mecanismo versionado: §4); G14, P2 y RF10 pasan a automática bajo demanda; CM2 añade la clase bajo demanda (D1 e I1 generan vistas fuera de las siete verificaciones). Las condiciones que la 1.2.0 contaba como automáticas eran 23. Tras la revisión y la integración de los controles de ingeniería de la 1.2.1 (medido en ``982765d``) hay 25 integradas y 4 bajo demanda. Cambios de miembros: −CM7, −G6, −G8, −VE3 (revisión); +P2 y +G14 bajo demanda, +P6 integrada, +RF10 bajo demanda (revisión); CM2, CM13 y G11 integradas por C1 y C4 (``e6243d9``, ``c34f1f5``); R4, R9, R10 y R12 integradas al admitir ``conf.py`` el sufijo ``.rst`` y al leer RST ``check_links.py`` y los verificadores (``f9c385b``, ``2a19894``). CM2 conserva la clase bajo demanda por I1 (``reference_inventory.py``).
 
