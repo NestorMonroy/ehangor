@@ -167,7 +167,7 @@ El almacenamiento vuelve a tener su propio caso de uso, UC-17, con identificador
 
 ### 5.1 Referencias
 
-Las referencias solo aportan evidencia. No son dependencias del producto, no se modifican y no se copia su código (licencias incompatibles con The Unlicense: Seal es GPL-3.0 y VoiceStudio, AGPL-3.0).
+Las referencias solo aportan evidencia. No son dependencias del producto, no se modifican. Cada una conserva las condiciones de su licencia, registradas en la tabla siguiente: no se incorpora código de Seal (GPL-3.0) ni de VoiceStudio (AGPL-3.0), incompatibles con The Unlicense; la restricción no se extiende a referencias con otras condiciones (1.3.0, §38).
 
 | Proyecto | Versión o commit | Licencia | Alcance analizado | Limitaciones |
 |---|---|---|---|---|

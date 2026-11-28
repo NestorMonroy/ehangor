@@ -2025,9 +2025,13 @@ Instrucción ehangor 1.2.1, §15, §97, §98 y §101. Cada decisión delimita so
 
 ### 27.1 Formato del identificador canónico de los FR
 
+**1.3.0, §52:** dirección `FR-0001` confirmada; sin renumerar los FR preliminares.
+
 Pregunta, alternativas, recomendación e impacto en [FR, §6.2](../../requirements/functional-requirements.md#62-decisión-pendiente-formato-del-identificador-canónico), la autoridad de la identidad de los FR; aquí solo se registra que afecta a los campos 5 y 8 del contrato del FR (§14.5) y a la verificación de su plantilla.
 
 ### 27.2 Identidad de una regla de negocio cuando cambia su significado
+
+**1.3.0, §53:** fija los tratamientos de las ocho clases ([estándar de requisitos, §5.2](../../standards/requirements-and-modeling.md#52-criterios-de-identidad-de-una-br-53)); queda abierta la elección para cambios sustanciales.
 
 - **Identidad:** decisión sobre el hallazgo H-32 y la contradicción C7 (§19.3).
 - **Pregunta:** cuando el significado de una BR cambia, ¿conserva su identificador o recibe uno nuevo que declara a cuál sustituye?
@@ -2059,6 +2063,8 @@ Pregunta, alternativas, recomendación e impacto en [FR, §6.2](../../requiremen
 - **Actividades no bloqueadas:** cualificar el contrato de BR (hecho, §24), verificar la plantilla (hecho), clasificar los cambios con la tabla anterior, preparar el control propuesto y la lectura de las reglas en RST (la identidad de las 55 vigentes no depende de esta decisión).
 
 ### 27.3 Catálogo de requisitos de stakeholder
+
+**1.3.0, §54:** el contrato se conserva; la población real surgirá del análisis del negocio y de los interesados, y la ausencia del catálogo no bloquea la transición documental.
 
 - **Identidad:** campos 5 y 8 del contrato del requisito de stakeholder (§12.3).
 - **Pregunta:** ¿se crea un catálogo de requisitos de stakeholder entre los BReq y los requisitos de la solución, dónde y con qué formato de identificador?
