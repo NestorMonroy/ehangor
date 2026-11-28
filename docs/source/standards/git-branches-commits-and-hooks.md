@@ -1,7 +1,7 @@
 # Ramas, commits y hooks
 
 - **Responsabilidad:** estándar de gestión de configuración en Git de ehangor: tipos de rama y su ciclo de vida (creación, nomenclatura, publicación, integración, resolución de conflictos, cierre), promoción de `develop` a `main`, preservación de la historia, identidad de autor y *committer*, mensajes de commit, hooks, gates, líneas base, *releases*, etiquetas y recuperación.
-- **Estado:** estándar propuesto, establecido en la instrucción ehangor 1.2.0 (§11, §14, §16 y §17). Rige desde su aprobación por el Responsable. Sustituye, para las ramas, la estrategia *trunk-based* de [ADR-0020](../architecture/decisions/adr-0020-repository-branching-and-lfs.md) (que conserva su decisión de alojamiento) y concreta las prácticas de Git del [caso de desarrollo](../engineering/development-case.md#procedimiento-de-commit-y-publicación-stop-on-error).
+- **Estado:** estándar **revisado** (vocabulario de la [normativa, §7](index.md#7-estados-de-normativa-121-51)); no aprobado. Revisión individual de la instrucción 1.2.1 (§50 a §56), 2026-11-28: integración de ramas auxiliares (§2 y §3), activación de hooks por `core.hooksPath` (§10), criterios de promoción contados como condiciones (§14), condiciones G18 a G21 y fundamentos (§13). Establecido en la instrucción ehangor 1.2.0 (§11, §14, §16 y §17). Rige desde su aprobación por el Responsable. Sustituye, para las ramas, la estrategia *trunk-based* de [ADR-0020](../architecture/decisions/adr-0020-repository-branching-and-lfs.md) (que conserva su decisión de alojamiento) y concreta las prácticas de Git del [caso de desarrollo](../engineering/development-case.md#procedimiento-de-commit-y-publicación-stop-on-error).
 - **Fuentes:** dirección de ramas de la instrucción 1.2.0 (§11), adaptada y no adoptada de Gitflow; prácticas de `kaupamex-docs`, Thyrox y Sphinx examinadas en el §15, con su procedencia. **Las reglas de este estándar son decisiones de ehangor**; ninguna procede de BABOK, PMBOK 8, UML ni GRAPPLE.
 - **Registro vivo:** el inventario de ramas, su disposición y la evidencia de cierre están en el [registro de ramas del repositorio](../project-management/repository-branches.md); este estándar fija las reglas y no repite ese inventario.
 
@@ -25,7 +25,7 @@ Adaptación propia: se toman de Gitflow los nombres `develop`, `release/*` y `ho
 | `release/<versión>` | Preparación de una versión publicada del producto | Cuando corresponda: no hay ninguna publicación | `develop` | `main` y `develop` |
 | `hotfix/<versión>-<defecto>` | Corrección urgente de una versión publicada | Cuando corresponda: no hay ninguna versión publicada | `main` | `main` y `develop` |
 
-**Ramas auxiliares locales.** Un trabajo en paralelo sobre una rama temporal puede usar ramas locales derivadas de ella, que no se publican, se integran en esa rama temporal y se eliminan al integrarse. No pueden llamarse `<tipo>/<responsabilidad>/<parte>`: Git no admite una referencia `analysis/x/y` si existe `analysis/x` (comprobado con Git 2.43.0: `cannot lock ref 'refs/heads/analysis/x/y': 'refs/heads/analysis/x' exists`). En la instrucción 1.2.0 se llamaron `ws/<frente>`.
+**Ramas auxiliares locales.** Un trabajo en paralelo sobre una rama temporal puede usar ramas locales derivadas de ella, que no se publican, se integran en esa rama temporal y se eliminan al integrarse. No pueden llamarse `<tipo>/<responsabilidad>/<parte>`: Git no admite una referencia `analysis/x/y` si existe `analysis/x` (comprobado con Git 2.43.0: `cannot lock ref 'refs/heads/analysis/x/y': 'refs/heads/analysis/x' exists`). En la instrucción 1.2.0 se llamaron `ws/<frente>`, y la [coordinación de agentes](../project-management/agent-coordination.md#6-aislamiento) las fija como `ws/<responsabilidad>`, una por agente. **Se integran en su rama temporal con la misma regla que una rama temporal en `develop`** (§3): avance rápido si la rama temporal es antecesora de la auxiliar; si no, `--no-ff` con mensaje propio (G18). Se cierran con las condiciones del §6 (G8) y su cierre se registra en el registro de ramas. Práctica observada en la 1.2.0: los cinco frentes y la ronda de obligaciones se integraron con `--no-ff` porque ninguna integración admitía avance rápido (en las seis, el primer padre no es antecesor del segundo, `git merge-base --is-ancestor`), y la rama temporal llegó a `develop` por avance rápido (`develop` = `2a7e964`).
 
 ## 3. Ciclo de vida de una rama temporal
 
@@ -62,7 +62,7 @@ Adaptación propia: se toman de Gitflow los nombres `develop`, `release/*` y `ho
 1. Un conflicto se resuelve en el commit de integración, entendiendo las dos partes: no se descarta una con `-X ours` o `-X theirs` ni se elige un lado entero sin analizarlo.
 2. Las **secciones generadas** no se resuelven a mano: se regenera su fuente con la orden que las genera (`uv run python tools/requirements/check_requirements_model.py --write`) y se comprueba.
 3. Un conflicto entre dos autoridades sobre el mismo contenido se registra como hallazgo; no se resuelve copiando el texto en los dos sitios.
-4. El cuerpo del commit de integración nombra los archivos en conflicto y cómo se resolvieron.
+4. El cuerpo del commit de integración nombra los archivos en conflicto y cómo se resolvieron (G19). Los archivos en conflicto de un *merge* ya creado se pueden recalcular con `git merge-tree --write-tree --name-only <padre1> <padre2>`.
 5. Después de resolver, las siete verificaciones se ejecutan de nuevo antes de publicar.
 
 ## 6. Cierre de ramas temporales
@@ -95,7 +95,7 @@ Una rama temporal se cierra cuando se demuestran las seis condiciones de la inst
 | Autor | `Nestor Monroy <46802445+NestorMonroy@users.noreply.github.com>` |
 | *Committer* | `jcg-admin <169318663+jcg-admin@users.noreply.github.com>` |
 
-Los 30 commits de `main` tienen ese par (`git log --format='%an|%cn' main | sort | uniq -c`, 2026-11-27). Se fijan con `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME` y `GIT_COMMITTER_EMAIL`, o con la configuración del clon; las variables de entorno prevalecen sobre la configuración. **No se usa `--reset-author`** para sustituir la autoría. Los mensajes **no llevan remolques** (`Co-Authored-By`, identificadores de sesión ni otros), y ni los commits ni los documentos nombran a herramientas o asistentes como autores.
+Los 30 commits de `main` tienen ese par (`git log --format='%an|%cn' main | sort | uniq -c`, 2026-11-27); el 2026-11-28, también los 90 commits alcanzables desde todas las referencias (`git log --all`). Se fijan con `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME` y `GIT_COMMITTER_EMAIL`, o con la configuración del clon; las variables de entorno prevalecen sobre la configuración. **No se usa `--reset-author`** para sustituir la autoría. Los mensajes **no llevan remolques** (`Co-Authored-By`, identificadores de sesión ni otros), y ni los commits ni los documentos nombran a herramientas o asistentes como autores.
 
 ## 9. Mensajes de commit
 
@@ -110,7 +110,7 @@ Estilo de Tim Pope, en inglés: asunto en imperativo de 50 caracteres como máxi
 
 Las siete verificaciones (los *gates*), en orden y con stop-on-error: `ruff format --check`, `ruff check`, `mypy`, `lint-imports`, `tools/requirements/check_requirements_model.py`, construcción de la documentación con `-W` y `pytest`. Los dos hooks rehúsan con 2 si no encuentran `uv`.
 
-**Instalación:** una vez por clon, `uv run python -m tools.repository.git_hooks install`; `uv run python -m tools.repository.git_hooks check` termina con 1 si faltan o están desactualizados. Los *worktrees* de un clon comparten el directorio de hooks del repositorio principal (`git rev-parse --git-path hooks` en un *worktree* devuelve `<repositorio>/.git/hooks`). Los hooks están en el repositorio y no dependen de ningún otro.
+**Activación:** una vez por clon, `uv run python -m tools.repository.git_hooks install`, que configura `core.hooksPath = .githooks` en la configuración local del repositorio (desde `01e48fc`; antes se copiaban a `.git/hooks`); `uv run python -m tools.repository.git_hooks check` termina con 1 si `core.hooksPath` no apunta a `.githooks`. No sustituye otro `core.hooksPath` existente. Los *worktrees* de un clon comparten la configuración local, así que heredan la activación (comprobado en el *worktree* de esta revisión: `git config core.hooksPath` = `.githooks`; `check` = 0). Los hooks están en el repositorio y no dependen de ningún otro.
 
 ## 11. Líneas base, *releases* y etiquetas
 
@@ -141,37 +141,86 @@ Las siete verificaciones (los *gates*), en orden y con stop-on-error: `ruff form
 | Propósito | El del §1: ramas, integración, promoción y cierre con reglas fijas y comprobables, sin perder historia ni identidad |
 | Alcance | El repositorio `ehangor` y sus clones y *worktrees*. No gobierna los repositorios de referencia, que no se modifican |
 | Autoridad | Lo aprueba el Responsable. Lo aplica quien crea commits, ramas o integraciones; la promoción a `main` es del Responsable salvo delegación expresa |
+| Fundamentos | **Convención propia**: todas sus reglas son decisiones de ehangor (dirección de ramas de la instrucción 1.2.0, §11, adaptada de Gitflow sin adoptarlo). **Fuente primaria leída:** PMBOK 8, glosario, línea base aprobada (`pmbok8.txt`, línea 18646) → §11 y P7. **Ejemplos de referencia leídos** (§15, con ruta y commit): `kaupamex-docs` `source/normativa/procedimientos/proc-git-workflow.rst` y `.githooks/commit-msg`; Thyrox `src/verify/commit_identity.py`, cuyo contrato de salida «0 conforme · 1 violación · 2 sin declaración o sin git» está en su línea 28 (`5bc5c6b`); Sphinx `doc/internals/contributing.rst`, `organization.rst` y `release-process.rst` (`035a07c`). Ninguna regla se atribuye a BABOK, PMBOK 8, UML ni GRAPPLE. RUP: no disponible |
 | Elementos sujetos | Ramas, commits, mensajes, identidades, hooks, integraciones, promociones, etiquetas y referencias remotas |
 | Excepciones | Ramas auxiliares locales (§2); la condición externa del borrado remoto (§6). No hay excepciones a la prohibición de `--force`, `--no-verify` ni `--reset-author` |
 | Relaciones | [Gestión de configuración documental](configuration-management.md) (línea base, traslados); [registro de ramas](../project-management/repository-branches.md) (inventario y evidencia); [caso de desarrollo](../engineering/development-case.md) (procedimiento de commit y publicación); [modelo de verificación](../quality/verification-model.md) (las siete verificaciones y la evidencia); [gobierno](../project-management/governance.md) (decisiones reservadas) |
 | Procedimiento de aplicación | §3 (ciclo de vida), §4 (promoción), §6 (cierre) y el procedimiento de commit y publicación del caso de desarrollo |
 | Mecanismos de verificación | §14 |
 | Evidencia | Historial de Git, registro de ramas, registros de `run_checks.py --record`, registros de clon limpio |
-| Condiciones de revisión | La primera publicación del producto (*release* y etiquetas); un cambio de alojamiento o de política de red; la incorporación de CI; un incumplimiento que los hooks no detectaron |
+| Condiciones de revisión | La primera publicación del producto (*release* y etiquetas); un cambio de alojamiento o de política de red; la protección de ramas en GitHub (DN-09); la incorporación de CI; un incumplimiento que los hooks no detectaron (como G19 en la 1.2.0) |
 
 ## 14. Condiciones y verificación
 
-| Condición | Criterio de cumplimiento | Verificación | Mecanismo |
-|---|---|---|---|
-| G1. Toda rama publicada tiene un tipo del §2 y un nombre en *kebab-case* | `git ls-remote --heads origin` solo da `main`, `develop` o `<tipo>/<kebab-case>` | Automática (candidata) | La expresión sobre la salida; las tres ramas antiguas sin tipo están cerradas en local (§6) |
-| G2. El nombre describe la responsabilidad, en inglés | — | Revisión semántica | — |
-| G3. Una rama temporal sale de `develop` (o `main` para `hotfix/*`) | `git merge-base` con su base es el HEAD de la base al crearla | Revisión semántica | Registro de ramas |
-| G4. Lo publicado es el HEAD verificado y el árbol está limpio | — | Automática | Hook `pre-push` |
-| G5. La integración en `develop` no reescribe historia | `develop` anterior es antecesora de la nueva (`git merge-base --is-ancestor`) | Automática (candidata) | La orden; GitHub podría impedir los *push* forzados con una regla de protección de ramas, que no está documentada en el repositorio |
-| G6. La promoción a `main` cumple P1 a P8 | Los ocho criterios del §4 | Automática (P1, P2), evidencia experimental (P3), revisión semántica (P4, P5, P8), aprobación (P7); P6 mixta | §4 |
-| G7. Los conflictos de secciones generadas se regeneran | El verificador no informa de diferencias | Automática | `check_requirements_model.py` |
-| G8. Una rama se cierra solo con las seis condiciones y su evidencia registrada | — | Automática para la ascendencia; revisión semántica para el resto | `git merge-base --is-ancestor`; registro de ramas |
-| G9. Sin `--force`, `--no-verify` ni reescritura de historia publicada | Ningún SHA publicado desaparece de su rama | Externa (protección de ramas en GitHub, no documentada) y revisión semántica | — |
-| G10. Autor y *committer* son los vigentes en los commits nuevos | `git log --format='%an <%ae>|%cn <%ce>' origin/develop..HEAD` solo da el par del §8 | Automática (candidata) | La orden; Thyrox mide la identidad con `git var` (§15) |
-| G11. Sin remolques en los mensajes | `git interpret-trailers --parse` del mensaje vacío | Automática (candidata) | La orden; es la técnica de los hooks de `kaupamex-docs` y Thyrox (§15) |
-| G12. Formato del mensaje: asunto ≤ 50, mayúscula, sin punto, línea en blanco, cuerpo ≤ 72 | — | Automática | `tools/repository/check_commit_message.py` en `commit-msg` y `pre-push` |
-| G13. Asunto en imperativo y cuerpo que explica el porqué | — | Revisión semántica | — |
-| G14. Hooks instalados en el clon | `python -m tools.repository.git_hooks check` termina con 0 | Automática | `tools/repository/git_hooks.py check` |
-| G15. Las siete verificaciones pasan antes de publicar | — | Automática | `pre-push` → `run_checks.py` |
-| G16. Sin etiquetas salvo versiones publicadas del producto | `git tag` vacío mientras no haya publicaciones | Automática (candidata) | La orden |
-| G17. El borrado de referencias remotas depende del permiso del entorno | El borrado remoto termina con 0 | Externa | Política de red del entorno (HTTP 403 en la 1.2.0) |
+Atributos de la [normativa, §8](index.md#8-condiciones-normativas-121-53). Aplicabilidad por omisión: el alcance del §13. Fuente por omisión: **convención propia** de ehangor con la instrucción citada. **G6 es una regla de agregación**: la promoción a `main` cumple G6 si cumple P1 a P8, que cuentan como condiciones (regla 2 de la población).
 
-**Recuento:** 17 condiciones. Por clase (una condición mixta cuenta en cada clase que la verifica): automática 7 (G4, G6, G7, G8, G12, G14, G15), automática candidata 5 (G1, G5, G10, G11, G16), revisión semántica 6 (G2, G3, G6, G8, G9, G13), evidencia experimental 1 (G6), aprobación 1 (G6), externa 2 (G9, G17).
+**Definición:**
+
+| Id | Condición | Fuente | Aplica a | Obligatoriedad | Excepciones | Estado |
+|---|---|---|---|---|---|---|
+| G1 | Toda rama publicada tiene un tipo del §2 y un nombre en *kebab-case* | 1.2.0, §11 y §15 | Ramas publicadas | Obligatoria | Ramas anteriores al estándar cerradas en local cuyo borrado remoto está bloqueado (G17) | Revisada |
+| G2 | El nombre de una rama describe la responsabilidad, en inglés | 1.2.0, §15 | Ramas temporales y auxiliares | Obligatoria | Ninguna | Revisada |
+| G3 | Una rama temporal sale de `develop` (o de `main` para `hotfix/*`); una auxiliar, de su rama temporal | 1.2.0, §11; [coordinación de agentes, §6](../project-management/agent-coordination.md#6-aislamiento) | Ramas temporales y auxiliares | Obligatoria | Ninguna | Revisada |
+| G4 | Lo publicado es el HEAD verificado y el árbol está limpio | Caso de desarrollo | Publicaciones | Obligatoria | Ninguna | Revisada |
+| G5 | La integración en `develop` no reescribe historia | 1.2.0, §14 | `develop` y `main` | Obligatoria | Ninguna | Revisada |
+| P1 | `main` es antecesora de `develop`: la promoción es un avance rápido | 1.2.0, §16 | Promoción a `main` | Condicional: al promover | Ninguna | Revisada |
+| P2 | Las siete verificaciones pasan sobre el HEAD exacto de `develop`, con el árbol limpio | 1.2.0, §16 | Ídem | Condicional | Ninguna | Revisada |
+| P3 | Las siete verificaciones pasan desde un clon limpio de `origin/develop`, sin las referencias | 1.2.0, §16 | Ídem | Condicional | Ninguna | Revisada |
+| P4 | Ningún trabajo de `develop` queda sin rama de origen registrada | 1.2.0, §16 | Ídem | Condicional | Ninguna | Revisada |
+| P5 | Lo promovido está dentro del alcance autorizado | 1.2.0, §16 | Ídem | Condicional | Ninguna | Revisada |
+| P6 | Las obligaciones de las instrucciones integradas tienen su estado en la matriz, sin pendientes sin justificar | 1.2.0, §16 | Ídem | Condicional | Ninguna | Revisada |
+| P7 | El Responsable aprueba la promoción de ese HEAD | 1.2.0, §16; [gobierno, §2](../project-management/governance.md#2-roles-y-autoridades) | Ídem | Condicional | Delegación expresa en una instrucción | Revisada |
+| P8 | La promoción se registra | 1.2.0, §16 | Ídem | Condicional | Ninguna | Revisada |
+| G7 | Los conflictos de secciones generadas se regeneran, no se resuelven a mano | §5.2 | Integraciones con conflicto en secciones generadas | Condicional | Ninguna | Revisada |
+| G8 | Una rama temporal o auxiliar se cierra solo con las seis condiciones del §6 y su evidencia registrada | 1.2.0, §14; coordinación de agentes, §9 | Cierres de ramas | Obligatoria | Borrado remoto bloqueado (G17) | Revisada |
+| G9 | Sin `--force`, `--no-verify` ni reescritura de historia publicada | 1.2.0, §14 | Todo el repositorio | Obligatoria | Ninguna | Revisada |
+| G10 | Autor y *committer* de los commits nuevos son los vigentes (§8) | Decisión del Responsable registrada en las instrucciones | Commits nuevos | Obligatoria | Ninguna | Revisada |
+| G11 | Sin remolques en los mensajes | Ídem | Mensajes de commit | Obligatoria | Ninguna | Revisada |
+| G12 | Formato del mensaje: asunto ≤ 50, mayúscula, sin punto, línea en blanco, cuerpo ≤ 72 | Estilo de Tim Pope (convención adoptada) | Mensajes, incluidos los de *merge* | Obligatoria | Ninguna | Revisada |
+| G13 | Asunto en imperativo y cuerpo que explica el porqué | Ídem | Mensajes | Obligatoria | Ninguna | Revisada |
+| G14 | Hooks activados en el clon | Caso de desarrollo | Clones y *worktrees* | Obligatoria | Ninguna | Revisada |
+| G15 | Las siete verificaciones pasan antes de publicar | Caso de desarrollo | Publicaciones | Obligatoria | Ninguna | Revisada (absorbe VE3) |
+| G16 | Sin etiquetas salvo versiones publicadas del producto, anotadas, `v<versión>` según PEP 440 | 1.2.0, §14 | Etiquetas | Obligatoria | Ninguna | Revisada |
+| G17 | El borrado de referencias remotas depende del permiso del entorno y no se elude | 1.2.0; 1.2.1, §105 | Referencias remotas | Obligatoria | Ninguna | Revisada |
+| G18 | Integración por avance rápido cuando la base es antecesora; si no, `--no-ff` con mensaje propio; nunca *rebase* ni *squash* | §3 | Integraciones temporal → `develop` y auxiliar → temporal | Obligatoria | Ninguna | Revisada (nueva en la 1.2.1) |
+| G19 | Un conflicto se resuelve entendiendo las dos partes, sin `-X ours` / `-X theirs` ni elegir un lado entero sin análisis, y el cuerpo del commit de integración nombra los archivos en conflicto y cómo se resolvieron | §5.1, §5.3 y §5.4 | Integraciones con conflicto | Condicional: hay conflicto | Ninguna | Revisada (nueva en la 1.2.1) |
+| G20 | Cada commit tiene una sola responsabilidad | §7; [gestión de configuración, §6](configuration-management.md#6-criterios-de-gestión-de-configuración-57) | Commits | Obligatoria | Ninguna | Revisada (nueva en la 1.2.1) |
+| G21 | Una rama publicada no se renombra; si cambia su responsabilidad, se cierra y se abre otra | §3 | Ramas publicadas | Obligatoria | Ninguna | Revisada (nueva en la 1.2.1) |
+
+**Verificación** (mediciones del 2026-11-28 sobre `267451a`):
+
+| Id | Criterio de cumplimiento | Método | Instrumento | Evidencia |
+|---|---|---|---|---|
+| G1 | `git ls-remote --heads origin` solo da `main`, `develop` o `<tipo>/<kebab-case>` | Automática (candidata) | La expresión sobre la salida | 3 ramas sin tipo (`analyze-libvlcsharp-android`, `close-qualification-gaps`, `instruction-1-1-0`), cerradas en local y bloqueadas por G17 |
+| G2 | El nombre describe la responsabilidad | Revisión semántica | Revisión al crear la rama | `analysis/qualification-closure` y `ws/<responsabilidad>` conformes |
+| G3 | `git merge-base` de la rama con su base es el HEAD de la base al crearla | Revisión semántica | Registro de ramas; asignación de cada agente | Ramas `ws/*` de la 1.2.1 creadas desde `267451a` (asignaciones) |
+| G4 | El `pre-push` rehúsa si lo publicado no es el HEAD o el árbol tiene cambios | Automática integrada | `pre-push` → `git_hooks.py` | Pruebas de `tests/tools/repository/test_git_hooks.py` |
+| G5 | El `develop` anterior es antecesor del nuevo | Automática (candidata) | `git merge-base --is-ancestor`; protección de ramas en GitHub (DN-09) | Sin evidencia de reescritura; `main` y `develop` sin protección (API de GitHub, `protected: false`) |
+| P1 | `git merge-base --is-ancestor origin/main origin/develop` termina con 0 | Automática (candidata): orden del procedimiento | La orden | 0 |
+| P2 | `run_checks.py --record`: `exit_code` 0 y `worktree_clean` verdadero | Automática bajo demanda | `tools/verification/run_checks.py --record` | Registros de cierre `closure-1-2-0-checks.json` |
+| P3 | Registro de clon limpio versionado con código 0 | Evidencia experimental | [Política de evidencia](../quality/verification-model.md#9-política-de-evidencia) | `closure-1-2-0-clean-clone.json` |
+| P4 | Toda rama integrada aparece en el registro de ramas con su SHA final | Revisión semántica | Registro de ramas | Incompleto: falta la integración `2dc31b7` y los SHA finales de las `ws/*` de la 1.2.0 (corrección propuesta a su responsable) |
+| P5 | Revisión del diff `origin/main..origin/develop` contra instrucciones y decisiones | Revisión semántica | Revisión del Responsable | No hay promoción en curso |
+| P6 | Estructura de la matriz sin errores; pendientes justificados | Automática integrada; revisión semántica | `check_compliance.py` | 406 obligaciones, 0 problemas |
+| P7 | Decisión registrada con el SHA | Aprobación | [Registro de decisiones](../project-management/governance.md#8-registro-de-decisiones) | Sin promoción desde `2409ffe` |
+| P8 | SHA anterior y nuevo de `main` y la decisión en el registro de ramas | Revisión semántica | Registro de ramas | Sin promoción |
+| G7 | El verificador no informa de diferencias tras la integración | Automática integrada; revisión semántica de que no se editó a mano | `check_requirements_model.py`, `check_compliance.py` | 0 |
+| G8 | Las seis condiciones del §6 con su evidencia | Automática (candidata) para la ascendencia, el árbol y los *worktrees*; revisión semántica para el resto | `git merge-base --is-ancestor`, `git status --porcelain`, `git worktree list`; registro de ramas | `ws/*` de la 1.2.0 antecesoras de `develop` |
+| G9 | Ningún SHA publicado desaparece de su rama | Externa y revisión semántica | Protección en GitHub (no activada; DN-09) | Sin evidencia de incumplimiento |
+| G10 | `git log --format='%an <%ae>\|%cn <%ce>'` solo da el par del §8 | Automática (candidata) | La orden | 90 de 90 conformes |
+| G11 | `git interpret-trailers --parse` del mensaje vacío | Automática (candidata) | La orden | 0 de 90 con remolques; el validador acepta un mensaje con `Co-Authored-By` (código 0): propuesta C4 |
+| G12 | El validador termina con 0 | Automática integrada | `check_commit_message.py` en `commit-msg` y `pre-push` | Activo en esta revisión |
+| G13 | El asunto es imperativo y el cuerpo explica el porqué | Revisión semántica | Revisión | No medida |
+| G14 | `python -m tools.repository.git_hooks check` termina con 0 | Automática bajo demanda | `git_hooks.py check` | 0 («hooks activated») |
+| G15 | El `pre-push` ejecuta las siete y rehúsa si alguna falla | Automática integrada | `pre-push` → `run_checks.py` | Pruebas de `test_git_hooks.py` y `test_run_checks.py` |
+| G16 | `git tag` vacío mientras no haya publicaciones | Automática (candidata) | La orden | 0 etiquetas |
+| G17 | El borrado remoto termina con 0 | Externa | Política de red del entorno | HTTP 403 en la 1.2.0 |
+| G18 | En cada *merge*, el primer padre no es antecesor del segundo (si lo fuera, debió ser avance rápido) | Automática (candidata) | `git merge-base --is-ancestor <padre1> <padre2>` por *merge* | 6 de 6 conformes |
+| G19 | Cada ruta que `git merge-tree --write-tree --name-only <padre1> <padre2>` da en conflicto aparece en el cuerpo; la resolución se revisa | Automática (candidata) para los nombres; revisión semántica para la resolución | La orden; propuesta C2 | **0 de 3** integraciones con conflicto nombran sus archivos (`2a8922c`: 4; `d3faf1f`: 2; `7dcd249`: 1); `d3faf1f` declara elegir un lado entero |
+| G20 | El diff de cada commit corresponde a una responsabilidad | Revisión semántica | Revisión antes de integrar | No medida |
+| G21 | Ninguna rama publicada cambia de nombre | Revisión semántica | Registro de ramas | Sin renombrados registrados |
+
+**Recuento:** 28 condiciones (G1 a G5, G7 a G21 y P1 a P8; G6 es regla de agregación). Por clase (una condición mixta cuenta en cada clase que la verifica): automática integrada 5 (G4, P6, G7, G12, G15), automática bajo demanda 2 (P2, G14), automática candidata 9 (G1, G5, P1, G8, G10, G11, G16, G18, G19), revisión semántica 12 (G2, G3, P4, P5, P6, P8, G8, G9, G13, G19, G20, G21), evidencia experimental 1 (P3), aprobación 1 (P7), externa 2 (G9, G17). Diferencias con la 1.2.0: G6 sustituida por P1 a P8; G8 y P1 son órdenes manuales, no mecanismos; G14 bajo demanda; G18 a G21 nuevas.
 
 ## 15. Procedencia: qué se adopta y qué no
 
@@ -182,7 +231,7 @@ Referencias examinadas en solo lectura: `kaupamex-docs` en `8fa9ef9bf46bf72ac2ff
 | `main` solo recibe *merges* desde `develop`; `develop` como integración; `feature/*` y `fix/*` desde `develop`; `hotfix/*` desde `main` | `kaupamex-docs`: `source/normativa/procedimientos/proc-git-workflow.rst` | Adapta | `main` es línea base cualificada, no «producción»; la promoción tiene criterios (§4) y es avance rápido |
 | Mensajes `<tipo>(<alcance>): <descripción>` (Conventional Commits) | `kaupamex-docs`: `proc-git-workflow.rst` | No adopta | ehangor usa el estilo de Tim Pope. La propia referencia se contradice: su hook `.githooks/commit-msg` valida el estilo de Tim Pope (asunto ≤ 72, mayúscula, sin punto, imperativo heurístico), no el formato del procedimiento |
 | Lista de comprobación de *pull request* en la que cada punto marcado se demuestra con evidencia | `kaupamex-docs`: `proc-git-workflow.rst` | Adapta | Cada criterio de integración, promoción y cierre lleva su comprobación (§4, §6); no se exige *pull request* |
-| Rechazo de remolques analizando el bloque real de remolques con `git interpret-trailers --parse` | `kaupamex-docs`: `.githooks/commit-msg`; Thyrox: `src/verify/commit_identity.py` (subcomando `trailers`, invocado por `.githooks/commit-msg`) | Adapta como candidata (G11) | La regla ya rige; su automatización exige cambiar `scripts/`, fuera del alcance de este estándar |
+| Rechazo de remolques analizando el bloque real de remolques con `git interpret-trailers --parse` | `kaupamex-docs`: `.githooks/commit-msg`; Thyrox: `src/verify/commit_identity.py` (subcomando `trailers`, invocado por `.githooks/commit-msg`) | Adapta como candidata (G11) | La regla ya rige; su automatización corresponde a `tools/repository/check_commit_message.py` (propuesta C4 de la [normativa, §10](index.md#10-condiciones-automatizables-121-54)), que es de ingeniería |
 | `pre-push` que delega en un *script* de otro repositorio y rehúsa con 2 si no lo encuentra | `kaupamex-docs`: `.githooks/pre-push` | No adopta la delegación | Independencia: los hooks de ehangor son propios (`.githooks/`). Rehusar con 2 cuando no se puede medir ya lo hacen los hooks de ehangor si falta `uv` |
 | Aviso tras `merge` por colisiones de identificadores (`post-merge`, no bloquea) | `kaupamex-docs`: `.githooks/post-merge` | No adopta | Los duplicados de identificadores ya los rechaza `check_requirements_model.py` en el `pre-push` |
 | Ancho del mensaje medido en columnas; el hook avisa y no bloquea | Thyrox: `.githooks/commit-msg`, `src/verify/commit_message.py` | No adopta | En ehangor el formato bloquea: el incumplimiento de `46b897e` mostró qué pasa sin bloqueo. `check_commit_message.py` cuenta caracteres con `len()`; para mensajes en inglés coincide con las columnas |
