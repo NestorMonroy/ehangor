@@ -5,7 +5,8 @@ from pathlib import Path
 
 import pytest
 
-SCRIPT = Path(__file__).parents[3] / "tools" / "research" / "reference_inventory.py"
+ROOT = Path(__file__).parents[3]
+MODULE = "tools.research.reference_inventory"
 HEADER = ["path", "area", "category", "depth", "state", "applicability", "relation"]
 
 
@@ -45,7 +46,8 @@ def run(
 ) -> subprocess.CompletedProcess[str]:
     command = [
         sys.executable,
-        str(SCRIPT),
+        "-m",
+        MODULE,
         "--repository",
         str(repository),
         "--commit",
@@ -58,7 +60,7 @@ def run(
     if output:
         command += ["--output", str(output)]
     return subprocess.run(
-        command, capture_output=True, text=True, check=False, timeout=60
+        command, capture_output=True, text=True, check=False, timeout=60, cwd=ROOT
     )
 
 
@@ -148,7 +150,8 @@ def test_an_empty_population_is_refused(
     result = subprocess.run(
         [
             sys.executable,
-            str(SCRIPT),
+            "-m",
+            MODULE,
             "--repository",
             str(repository),
             "--commit",
@@ -162,7 +165,34 @@ def test_an_empty_population_is_refused(
         text=True,
         check=False,
         timeout=60,
+        cwd=ROOT,
     )
 
     assert result.returncode == 2
     assert "empty population" in result.stdout
+
+
+def test_the_table_is_written_in_rst_between_the_comment_markers(
+    reference: tuple[Path, str], tmp_path: Path
+) -> None:
+    repository, commit = reference
+    data = write_data(
+        tmp_path / "d.csv", [("area/a.rst", "EXAMINED"), ("area/b.rst", "EXCLUDED")]
+    )
+    output = tmp_path / "doc.rst"
+    output.write_text(
+        "===\nDoc\n===\n\n.. reference-inventory:start\n\nold\n\n"
+        ".. reference-inventory:end\n\nTail\n",
+        "utf-8",
+    )
+
+    assert run(repository, commit, data, output).returncode == 0
+    first = output.read_text("utf-8")
+    assert run(repository, commit, data, output).returncode == 0
+
+    assert output.read_text("utf-8") == first
+    assert first.startswith("===\nDoc") and first.endswith("Tail\n")
+    assert "old" not in first and "<!--" not in first
+    assert ".. reference-inventory:start\n\nCommit ``" in first
+    assert "   * - ``area/b.rst``\n     - area\n" in first
+    assert ".. list-table::\n   :header-rows: 1" in first

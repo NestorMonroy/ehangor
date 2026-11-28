@@ -18,9 +18,11 @@ Uso, desde la raíz del repositorio:
 Salidas: 0 si el CSV corresponde a la población y cada fila es válida; 1 si
 falta o sobra un archivo, una disposición es desconocida o falta un dato
 obligatorio; 2 (sin veredicto) si no se puede leer la población o está vacía.
-Si el documento de salida contiene las marcas <!-- document-disposition:start
---> y <!-- document-disposition:end -->, solo reescribe lo que hay entre
-ellas. No es código de producción.
+Si el documento de salida contiene las marcas de la sección generada
+`document-disposition` (`<!-- … -->` en Markdown, comentarios `.. …` en RST),
+solo reescribe lo que hay entre ellas, con `generated_sections.py`; la salida
+es Markdown o RST según el sufijo del documento (`.rst`). No es código de
+producción.
 """
 
 import argparse
@@ -32,6 +34,14 @@ from collections import Counter
 from pathlib import Path, PurePosixPath
 from typing import Any
 
+from tools.documentation.generated_sections import (
+    GeneratedTable,
+    View,
+    format_of,
+    markers,
+    render_view,
+    replace_between_markers,
+)
 from tools.documentation.layout import DOCUMENTATION_ROOT
 
 DISPOSITIONS = (
@@ -146,7 +156,7 @@ def row_problems(population: list[str], rows: list[dict[str, str]]) -> list[str]
     return problems
 
 
-def render(rows: list[dict[str, str]], facts: dict[str, dict[str, Any]]) -> str:
+def render(rows: list[dict[str, str]], facts: dict[str, dict[str, Any]]) -> View:
     """Resumen por área y disposición, y tabla completa."""
 
     def area(path: str) -> str:
@@ -155,51 +165,83 @@ def render(rows: list[dict[str, str]], facts: dict[str, dict[str, Any]]) -> str:
     areas = sorted({area(r["path"]) for r in rows})
     counts = Counter((area(r["path"]), r["disposition"]) for r in rows)
     used = [d for d in DISPOSITIONS if any(r["disposition"] == d for r in rows)]
-    lines = [
-        f"Archivos: **{len(rows)}**.",
-        "",
-        "| Área | Total | " + " | ".join(f"`{d}`" for d in used) + " |",
-        "|---|---|" + "---|" * len(used),
+    summary_rows = [
+        (
+            name,
+            str(sum(counts[(name, d)] for d in DISPOSITIONS)),
+            *(str(counts[(name, d)]) for d in used),
+        )
+        for name in areas
     ]
-    for name in areas:
-        total = sum(counts[(name, d)] for d in DISPOSITIONS)
-        cells = " | ".join(str(counts[(name, d)]) for d in used)
-        lines.append(f"| {name} | {total} | {cells} |")
-    totals = " | ".join(str(sum(counts[(a, d)] for a in areas)) for d in used)
-    lines += [f"| **Total** | **{len(rows)}** | {totals} |", ""]
-    lines += [
-        "| Ruta actual | Responsabilidad | Autoridad | Formato | Estado "
-        "| Dependencias | Entrantes | Salientes | Disposición | Destino candidato "
-        "| Justificación | Riesgos | Pruebas necesarias |",
-        "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
-    ]
+    summary_rows.append(
+        (
+            "**Total**",
+            f"**{len(rows)}**",
+            *(str(sum(counts[(a, d)] for a in areas)) for d in used),
+        )
+    )
+    summary = GeneratedTable(
+        ("Área", "Total", *(f"`{d}`" for d in used)), tuple(summary_rows)
+    )
+    header = (
+        "Ruta actual",
+        "Responsabilidad",
+        "Autoridad",
+        "Formato",
+        "Estado",
+        "Dependencias",
+        "Entrantes",
+        "Salientes",
+        "Disposición",
+        "Destino candidato",
+        "Justificación",
+        "Riesgos",
+        "Pruebas necesarias",
+    )
+    table_rows = []
     for row in sorted(rows, key=lambda r: r["path"]):
         fact = facts[row["path"]]
         dependencies = ", ".join(f"`{d}`" for d in fact["dependencies"]) or "—"
         target = f"`{row['target']}`" if row["target"] else "—"
-        lines.append(
-            f"| `{row['path']}` | {row['responsibility']} | {row['authority']} "
-            f"| {fact['format']} | {row['state']} | {dependencies} "
-            f"| {fact['incoming']} | {fact['outgoing']} | `{row['disposition']}` "
-            f"| {target} | {row['justification']} | {row['risks'] or '—'} "
-            f"| {row['tests']} |"
+        table_rows.append(
+            (
+                f"`{row['path']}`",
+                row["responsibility"],
+                row["authority"],
+                fact["format"],
+                row["state"],
+                dependencies,
+                str(fact["incoming"]),
+                str(fact["outgoing"]),
+                f"`{row['disposition']}`",
+                target,
+                row["justification"],
+                row["risks"] or "—",
+                row["tests"],
+            )
         )
-    return "\n".join(lines) + "\n"
+    return View(
+        (
+            f"Archivos: **{len(rows)}**.",
+            summary,
+            GeneratedTable(header, tuple(table_rows)),
+        )
+    )
 
 
-START = "<!-- document-disposition:start -->"
-END = "<!-- document-disposition:end -->"
+NAME = "document-disposition"
 
 
-def write_output(path: Path, table: str) -> None:
-    """Escribe la tabla entre las marcas del documento, o el archivo completo."""
+def write_output(path: Path, view: View) -> None:
+    """Escribe la vista entre las marcas del documento, o el archivo completo.
+
+    El formato (Markdown o RST) es el del documento de salida.
+    """
+    format = format_of(path)
+    content = render_view(view, format)
     text = path.read_text("utf-8") if path.exists() else ""
-    if START in text and END in text:
-        before, rest = text.split(START, 1)
-        after = rest.split(END, 1)[1]
-        path.write_text(f"{before}{START}\n{table}{END}{after}", "utf-8")
-    else:
-        path.write_text(table, "utf-8")
+    replaced = replace_between_markers(text, markers(NAME, format), content, format)
+    path.write_text(replaced if replaced is not None else content + "\n", "utf-8")
 
 
 def main() -> int:

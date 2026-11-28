@@ -8,7 +8,7 @@ indicadas. Si corresponde, escribe el inventario en Markdown con el resumen por
 
 Uso, desde la raíz del repositorio:
 
-    uv run python tools/research/reference_inventory.py
+    uv run python -m tools.research.reference_inventory
         --repository /ruta/al/clon --commit SHA --root source
         --scope base-cognitiva --scope normativa
         --data docs/source/knowledge-base/research/kaupamex-inventory.csv
@@ -17,8 +17,10 @@ Uso, desde la raíz del repositorio:
 Salidas: 0 si el CSV corresponde a la población; 1 si falta o sobra algún
 elemento, o si un estado es desconocido; 2 (sin veredicto) si no se puede leer
 la referencia o la población está vacía. Si el documento de salida contiene las
-marcas <!-- reference-inventory:start --> y <!-- reference-inventory:end -->,
-solo reescribe lo que hay entre ellas. No es código de producción.
+marcas de la sección generada `reference-inventory` (`<!-- … -->` en Markdown,
+comentarios `.. …` en RST), solo reescribe lo que hay entre ellas, con
+`generated_sections.py`; la salida es Markdown o RST según el sufijo del
+documento. No es código de producción.
 """
 
 import argparse
@@ -27,6 +29,15 @@ import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
+
+from tools.documentation.generated_sections import (
+    GeneratedTable,
+    View,
+    format_of,
+    markers,
+    render_view,
+    replace_between_markers,
+)
 
 STATES = (
     "NOT_EXAMINED",
@@ -76,49 +87,71 @@ def correspondence_problems(
     return problems
 
 
-def render(rows: list[dict[str, str]], commit: str) -> str:
+def render(rows: list[dict[str, str]], commit: str) -> View:
     """Resumen por área y estado y tabla completa."""
     areas = sorted({row["area"] for row in rows})
     counts = Counter((row["area"], row["state"]) for row in rows)
     used = [state for state in STATES if any(row["state"] == state for row in rows)]
-    lines = [
-        f"Commit `{commit}`. Elementos: **{len(rows)}**.",
-        "",
-        "| Área | Total | " + " | ".join(f"`{s}`" for s in used) + " |",
-        "|---|---|" + "---|" * len(used),
-    ]
-    for area in areas:
-        total = sum(counts[(area, s)] for s in STATES)
-        cells = " | ".join(str(counts[(area, s)]) for s in used)
-        lines.append(f"| {area} | {total} | {cells} |")
-    totals = " | ".join(str(sum(counts[(a, s)] for a in areas)) for s in used)
-    lines += [f"| **Total** | **{len(rows)}** | {totals} |", ""]
-    lines += [
-        "| Elemento | Área | Categoría | Profundidad | Estado | Aplicabilidad "
-        "| Relación con ehangor |",
-        "|---|---|---|---|---|---|---|",
-    ]
-    for row in sorted(rows, key=lambda r: r["path"]):
-        lines.append(
-            f"| `{row['path']}` | {row['area']} | {row['category']} | {row['depth']} "
-            f"| `{row['state']}` | {row['applicability']} | {row['relation']} |"
+    summary_rows = [
+        (
+            area,
+            str(sum(counts[(area, s)] for s in STATES)),
+            *(str(counts[(area, s)]) for s in used),
         )
-    return "\n".join(lines) + "\n"
+        for area in areas
+    ]
+    summary_rows.append(
+        (
+            "**Total**",
+            f"**{len(rows)}**",
+            *(str(sum(counts[(a, s)] for a in areas)) for s in used),
+        )
+    )
+    header = (
+        "Elemento",
+        "Área",
+        "Categoría",
+        "Profundidad",
+        "Estado",
+        "Aplicabilidad",
+        "Relación con ehangor",
+    )
+    table_rows = tuple(
+        (
+            f"`{row['path']}`",
+            row["area"],
+            row["category"],
+            row["depth"],
+            f"`{row['state']}`",
+            row["applicability"],
+            row["relation"],
+        )
+        for row in sorted(rows, key=lambda r: r["path"])
+    )
+    return View(
+        (
+            f"Commit `{commit}`. Elementos: **{len(rows)}**.",
+            GeneratedTable(
+                ("Área", "Total", *(f"`{s}`" for s in used)), tuple(summary_rows)
+            ),
+            GeneratedTable(header, table_rows),
+        )
+    )
 
 
-START = "<!-- reference-inventory:start -->"
-END = "<!-- reference-inventory:end -->"
+NAME = "reference-inventory"
 
 
-def write_output(path: Path, table: str) -> None:
-    """Escribe la tabla entre las marcas del documento, o el archivo completo."""
+def write_output(path: Path, view: View) -> None:
+    """Escribe la vista entre las marcas del documento, o el archivo completo.
+
+    El formato (Markdown o RST) es el del documento de salida.
+    """
+    format = format_of(path)
+    content = render_view(view, format)
     text = path.read_text("utf-8") if path.exists() else ""
-    if START in text and END in text:
-        before, rest = text.split(START, 1)
-        after = rest.split(END, 1)[1]
-        path.write_text(f"{before}{START}\n{table}{END}{after}", "utf-8")
-    else:
-        path.write_text(table, "utf-8")
+    replaced = replace_between_markers(text, markers(NAME, format), content, format)
+    path.write_text(replaced if replaced is not None else content + "\n", "utf-8")
 
 
 def main() -> int:

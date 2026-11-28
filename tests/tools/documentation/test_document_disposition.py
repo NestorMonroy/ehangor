@@ -150,3 +150,31 @@ def test_another_documentation_root_is_measured(tmp_path: Path) -> None:
     assert result.returncode == 0, result.stdout
     assert "population: 2" in result.stdout
     assert "`README.md`, `scripts/tool.py`" in output.read_text("utf-8")
+
+
+def test_the_matrix_is_written_in_rst_with_the_same_content(
+    repository: Path, tmp_path: Path
+) -> None:
+    from tools.documentation.document_structure import markdown_inline
+    from tools.documentation.rst_reader import read_rst
+
+    data = write_data(tmp_path / "d.csv", [row("index.md"), row("area/guide.md")])
+    markdown, rst = tmp_path / "out.md", tmp_path / "out.rst"
+    rst.write_text(
+        "======\nMatriz\n======\n\n.. document-disposition:start\n\n"
+        ".. document-disposition:end\n",
+        "utf-8",
+    )
+
+    assert run(repository, data, markdown).returncode == 0
+    assert run(repository, data, rst).returncode == 0
+
+    document = read_rst(rst.read_text("utf-8"), rst)
+    tables = document.regions["document-disposition"]
+    expected = [
+        line.strip("|").split("|")
+        for line in markdown.read_text("utf-8").splitlines()
+        if line.startswith("| `area/guide.md`")
+    ]
+    guide = next(r for r in tables[1].cells() if r[0] == "area/guide.md")
+    assert [markdown_inline(cell.strip()).plain for cell in expected[0]] == guide
