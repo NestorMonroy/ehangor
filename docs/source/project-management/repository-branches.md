@@ -28,7 +28,7 @@ Las ramas temporales activas se listan aquí mientras existen y pasan al §3 al 
 
 ## 3. Ramas temporales cerradas
 
-Ninguna tenía commits exclusivos: las tres son antecesoras de `main` (y por tanto de `develop`), sin trabajo local sin publicar, sin *worktree* propio ni solicitud de integración. Se cerraron las referencias **locales** con `git branch -d` (que rechaza borrar una rama no integrada), sin `-D` ni `--force`.
+Ninguna tenía commits exclusivos. Las tres primeras de la tabla (`analyze-libvlcsharp-android`, `instruction-1-1-0`, `close-qualification-gaps`) son antecesoras de `main` (y por tanto de `develop`); las ramas de frente de la 1.2.0 y la rama de trabajo de la 1.2.0 son antecesoras de `develop`, no de `main`. Ninguna tenía sin trabajo local sin publicar, sin *worktree* propio ni solicitud de integración. Se cerraron las referencias **locales** con `git branch -d` (que rechaza borrar una rama no integrada), sin `-D` ni `--force`.
 
 **Bloqueo registrado:** el borrado de las referencias **remotas** (`git push origin --delete <rama>`) fue rechazado por la política de red del entorno de ejecución (HTTP 403 en `send-pack`), y no se buscó otra vía. Las tres ramas remotas siguen publicadas en `origin` con los SHA de esta tabla; su contenido ya está en `main`, así que no hay trabajo en riesgo. **Acción pendiente:** que el Responsable las borre desde GitHub o desde un entorno con permiso.
 
@@ -45,7 +45,7 @@ Ninguna tenía commits exclusivos: las tres son antecesoras de `main` (y por tan
 | Ronda de obligaciones de la 1.2.0 (nombre de rama no verificable: no queda en el historial) | `bfb907bab270dc4de01babf670bd397f2da41e67` | Veredictos de las obligaciones de la 1.2.0 | Merge `df5ca96` | `git rev-parse df5ca96^2` = tip | Ídem |
 | `analysis/engineering-and-documentation-governance` | `2a7e9640e42ea61600bd49c5e019110d873e2217` | Ejecución de la instrucción 1.2.0 | `develop` | Mismo commit que `develop` | 2026-11-27 en local; remoto pendiente (H-37) |
 
-Los SHA finales siguen alcanzables desde `main`; la historia no cambió. No se crearon etiquetas.
+Los SHA finales siguen alcanzables: los tres primeros desde `main`; los de la 1.2.0 desde `develop` (`git merge-base --is-ancestor <sha> develop` = 0; frente a `main` = 1). La historia no cambió. No se crearon etiquetas.
 
 ## 4. Estado al empezar la 1.2.1 y referencias remotas pendientes
 
@@ -61,3 +61,19 @@ Comprobado el 2026-11-27 (`git fetch --prune`, `git ls-remote --heads origin`, A
 **Bloqueo (H-37), comprobado de nuevo en la 1.2.1:** un único intento de `git push origin --delete instruction-1-1-0` volvió a responder HTTP 403; las condiciones del entorno no han cambiado. No se repite ni se busca otra vía (§105 de la 1.2.1). Ninguna de las cuatro contiene trabajo exclusivo; su borrado corresponde al Responsable o a un entorno con permiso.
 
 **Rama de trabajo de la 1.2.1:** `analysis/qualification-closure`, desde `develop` = `2a7e964`. Ramas locales de agentes, desde `267451a`: `ws/audit`, `ws/analysis`, `ws/standards`, `ws/engineering`, `ws/obligations`, `ws/records`, cada una en su *worktree* ([coordinación de agentes](agent-coordination.md)).
+
+## 5. Ramas de agentes de la 1.2.1 (cerradas)
+
+Locales, nunca publicadas. Cada una se integró en `analysis/qualification-closure` antes de cerrarse con `git branch -d` (que rechaza una rama no integrada) y retirar su *worktree*; el SHA final es antecesor de la rama de trabajo (`git merge-base --is-ancestor <sha> analysis/qualification-closure` = 0, comprobado el 2026-11-28). El orden correcto, registrar el SHA y después cerrar ([coordinación de agentes](agent-coordination.md), §9), no se siguió: los SHA se tomaron de la salida de `git branch -d` y se registran aquí después del cierre.
+
+| Rama | SHA final | Integración |
+|---|---|---|
+| `ws/audit` | `267451ab7bcc60ceb3efe30c2757814a181d212e` | Sin commits (solo lectura); resultado asentado en el [registro de ejecuciones](execution-register.md), §7 |
+| `ws/records` | `378fb758f904c1d1b4a9616f55c23392ced6c625` | Merge `d01e18b` |
+| `ws/analysis` | `a35b429dcd52a298f43665acd8a0a48553674acf` | Merge `796b5e1` |
+| `ws/standards` | `b8933ef2efad9a7a394dc69f2509c5b940441985` | Merge `15dfb0d` |
+| `ws/obligations` | `0d62c5f1b39f66b3195d40d7a5dfadae1ae20825` | Merge `85ab99e` (conflicto en la matriz, nombrado) |
+| `ws/engineering` | `f9c385bae61147436ab6a3773bea56d73d9fdad0` | Avance rápido (la rama ya había integrado la de trabajo en `5770640`) |
+| `ws/obligations-2` | `2d0815c13e69a3133f66bcfda2d3629205bf9b75` | Avance rápido |
+
+Las ramas del ciclo de corrección tras el QA final (`ws/analysis-qa`, `ws/standards-qa`) se registran al integrarlas.
