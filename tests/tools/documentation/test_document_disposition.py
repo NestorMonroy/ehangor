@@ -178,3 +178,35 @@ def test_the_matrix_is_written_in_rst_with_the_same_content(
     ]
     guide = next(r for r in tables[1].cells() if r[0] == "area/guide.md")
     assert [markdown_inline(cell.strip()).plain for cell in expected[0]] == guide
+
+
+def test_rst_documents_are_measured_with_their_references(tmp_path: Path) -> None:
+    root = tmp_path / "repository"
+    documents = {
+        "doc/conf.py": "",
+        "doc/index.rst": "======\nInicio\n======\n\nVer :doc:`area/guide`.\n",
+        "doc/area/guide.rst": "====\nGuía\n====\n\nVolver a :doc:`/index`.\n",
+        "README.md": "# Proyecto\n\n[Guía](doc/area/guide.rst)\n",
+    }
+    for name, text in documents.items():
+        (root / name).parent.mkdir(parents=True, exist_ok=True)
+        (root / name).write_text(text, "utf-8")
+    subprocess.run(["git", "init", "-q", str(root)], check=True)
+    subprocess.run(["git", "-C", str(root), "add", "."], check=True)
+    rows = [row("conf.py"), row("index.rst"), row("area/guide.rst")]
+    data = write_data(tmp_path / "d.csv", rows)
+    output = tmp_path / "out.md"
+
+    result = run(root, data, output, "--root", "doc")
+
+    assert result.returncode == 0, result.stdout
+    lines = {
+        line.split(" | ")[0]: line.split(" | ")
+        for line in output.read_text("utf-8").splitlines()
+        if line.startswith("| `")
+    }
+    guide = lines["| `area/guide.rst`"]
+    index = lines["| `index.rst`"]
+    assert guide[3] == "reStructuredText"
+    assert (guide[6], guide[7]) == ("2", "1")  # entrantes: índice y README
+    assert (index[6], index[7]) == ("1", "1")

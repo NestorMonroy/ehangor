@@ -4,8 +4,9 @@ Lee un CSV con los campos que decide una persona (ruta, responsabilidad,
 autoridad, estado, disposición, destino, justificación, riesgos, pruebas) y
 comprueba que corresponda uno a uno con los archivos de la raíz documental
 (versionados o nuevos sin ignorar). Calcula los campos que se pueden medir:
-formato, referencias entrantes y salientes (enlaces relativos de Markdown entre
-documentos, más README.md y los Markdown de third_party/) y dependencias (otros
+formato, referencias entrantes y salientes (enlaces relativos de Markdown, y
+`:doc:` y enlaces relativos de RST, entre documentos, más README.md y los
+Markdown de third_party/) y dependencias (otros
 archivos versionados que citan la ruta completa). Si todo corresponde, escribe
 el resumen y la tabla.
 
@@ -27,6 +28,7 @@ producción.
 
 import argparse
 import csv
+import os
 import re
 import subprocess
 import sys
@@ -43,6 +45,7 @@ from tools.documentation.generated_sections import (
     replace_between_markers,
 )
 from tools.documentation.layout import DOCUMENTATION_ROOT
+from tools.documentation.source_documents import read_document
 
 DISPOSITIONS = (
     "PRESERVE",
@@ -59,6 +62,7 @@ NEEDS_TARGET = {"MOVE", "RENAME", "UPDATE", "SPLIT", "MERGE", "ARCHIVE"}
 REQUIRED = ("responsibility", "authority", "state", "justification", "tests")
 FORMATS = {
     ".md": "Markdown",
+    ".rst": "reStructuredText",
     ".json": "JSON",
     ".txt": "Texto",
     ".py": "Python",
@@ -84,11 +88,41 @@ def listed_files(repository: Path, *paths: str) -> list[str]:
     return sorted(set(result.stdout.split()))
 
 
+def rst_targets(repository: Path, document: str) -> list[str]:
+    """Destinos por ruta (`:doc:` y enlaces relativos) de un documento RST.
+
+    Un `:doc:` absoluto se resuelve desde la raíz documental, que es la carpeta
+    del documento raíz más cercano con `conf.py`; sin ella, desde el documento.
+    """
+    structure = read_document(repository / document)
+    targets = []
+    for reference in structure.references:
+        if reference.kind == "path":
+            targets.append(reference.target)
+        elif reference.kind == "doc":
+            stem = reference.target
+            folder = (repository / document).parent
+            if stem.startswith("/"):
+                base = next(
+                    (p for p in folder.parents if (p / "conf.py").is_file()), folder
+                )
+                stem = os.path.relpath(base / stem.lstrip("/"), folder)
+            suffix = next(
+                (s for s in (".rst", ".md") if (folder / f"{stem}{s}").is_file()),
+                ".rst",
+            )
+            targets.append(f"{stem}{suffix}")
+    return targets
+
+
 def link_targets(repository: Path, document: str) -> set[str]:
-    """Rutas del repositorio a las que enlaza un documento Markdown."""
-    text = (repository / document).read_text("utf-8")
+    """Rutas del repositorio a las que enlaza un documento Markdown o RST."""
+    if document.endswith(".rst"):
+        raw_targets = rst_targets(repository, document)
+    else:
+        raw_targets = LINK.findall((repository / document).read_text("utf-8"))
     targets = set()
-    for raw in LINK.findall(text):
+    for raw in raw_targets:
         if raw.startswith(("http:", "https:", "mailto:", "#")):
             continue
         relative = raw.split("#", 1)[0]
@@ -110,7 +144,7 @@ def measured(
     repository: Path, root: str, population: list[str]
 ) -> dict[str, dict[str, Any]]:
     """Formato, referencias y dependencias de cada archivo de la población."""
-    linking = [f"{root}/{p}" for p in population if p.endswith(".md")]
+    linking = [f"{root}/{p}" for p in population if p.endswith((".md", ".rst"))]
     linking += [
         p
         for p in listed_files(repository, "README.md", "third_party")
