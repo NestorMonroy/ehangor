@@ -80,7 +80,7 @@ Qué se hace con cada autoridad afectada por la 1.1.1, sin sustituciones destruc
 
 .. document-disposition:start
 
-Archivos: **260**.
+Archivos: **263**.
 
 .. list-table::
    :header-rows: 1
@@ -132,8 +132,8 @@ Archivos: **260**.
      - 18
      - 2
    * - quality
-     - 25
-     - 0
+     - 28
+     - 3
      - 24
      - 1
    * - requirements
@@ -147,8 +147,8 @@ Archivos: **260**.
      - 14
      - 2
    * - **Total**
-     - **260**
-     - 2
+     - **263**
+     - 5
      - 242
      - 16
 
@@ -2093,7 +2093,7 @@ Archivos: **260**.
      - Canónica
      - reStructuredText
      - Autoridad persistente, establecida en la instrucción ehangor 1.1.1 el 2026-11-27. Se …
-     - —
+     - ``tools/research/reference_inventory.py``
      - 10
      - 2
      - ``MOVE``
@@ -2676,6 +2676,20 @@ Archivos: **260**.
      - Evidencia estructurada de la preparación del traslado (1.3.0 §57 a §62): se traslada sin convertir (§80)
      - —
      - Enlaces desde la estrategia documental resueltos
+   * - ``quality/experiments/documentation-move-checks.json``
+     - Siete verificaciones de la configuración intermedia tras el traslado a ``doc/`` (1.3.0 §79)
+     - Evidencia
+     - JSON
+     - Medido sobre ``1d129ac`` (1.3.0)
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/quality/experiments/documentation-move-checks.json``
+     - ``NONE``
+     - Evidencia estructurada; no se edita
+     - Ninguno
+     - Registro de ``run_checks --record``
    * - ``quality/experiments/execution-alternatives-linux-run2.json``
      - Resultados en bruto de un experimento
      - Evidencia
@@ -2774,6 +2788,34 @@ Archivos: **260**.
      - Informe de evidencia propio: se traslada y se convierte sin cambiar su contenido (1.3.0 §80 solo exceptúa la evidencia estructurada); sus enlaces a los resultados pasan a ``:download:``
      - —
      - Construcción con ``-W``; enlaces del verificador
+   * - ``quality/experiments/rst-conversion-accepted-differences.json``
+     - Diferencias aceptadas, con su motivo, de la comparación estructural de la conversión a RST (1.3.0 §85 y §89)
+     - Evidencia
+     - JSON
+     - Revisadas una a una en el piloto y en el lote D (1.3.0)
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/quality/experiments/rst-conversion-accepted-differences.json``
+     - ``NONE``
+     - Evidencia estructurada; entrada de ``compare_conversion --accept``
+     - Una aceptación obsoleta hace fallar la comparación
+     - ``compare_conversion`` sin diferencias sin justificar
+   * - ``quality/experiments/rst-conversion-comparison.json``
+     - Comparación estructural completa Markdown → RST, con el modelo de requisitos (1.3.0 §67 y §85)
+     - Evidencia
+     - JSON
+     - Medido sobre ``1d129ac`` con el convertidor de ``0b96773`` (1.3.0)
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/quality/experiments/rst-conversion-comparison.json``
+     - ``NONE``
+     - Evidencia estructurada; no se edita
+     - Ninguno
+     - Registro de ``compare_conversion --json``
    * - ``quality/experiments/rst-label-map.csv``
      - Correspondencia de encabezados y anclas Markdown con las etiquetas RST propuestas para la conversión (1.3.0 §61)
      - Datos estructurados
