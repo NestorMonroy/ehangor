@@ -1,0 +1,648 @@
+{
+ "base_commit": "6d557fe",
+ "tree": "Árbol del commit que añade este archivo: documentos de 9f2b0e9 más engineering/documentation-strategy.md y la matriz de disposición actualizadas en ese commit",
+ "root": "docs/source",
+ "date": "2026-11-28T05:29:15Z",
+ "commands": [
+  "uv run python -I /tmp/ev130/inventory-tools/anchor_labels.py --root docs/source --json internal-links-full.json --csv docs/source/quality/experiments/rst-label-map.csv"
+ ],
+ "method": "Enlaces por ruta leídos con tools/documentation/source_documents.read_document (lector Markdown del repositorio) en los 237 documentos de la raíz, README.md y third_party/**/*.md; anclas con tools/documentation/anchors.github_anchor y el sufijo -N de anchors_of; etiquetas con el esquema de engineering/documentation-strategy.md §19; documentos convertidos según la columna conversion de engineering/document-disposition.csv. Los enlaces a documentos (con y sin ancla) no se listan: se recalculan con la misma orden; aquí solo los de las demás clases.",
+ "summary": {
+  "documents": 237,
+  "own_documents": 178,
+  "third_party_documents": 59,
+  "linking_documents": 239,
+  "headings_total": 1978,
+  "path_links_total": 2706,
+  "path_links_by_kind": {
+   "document": 1538,
+   "document-anchor": 1102,
+   "missing": 11,
+   "outside-root": 3,
+   "root-file": 43,
+   "same-document-anchor": 9
+  },
+  "path_links_by_source_class": {
+   "outside-root": 17,
+   "own": 2675,
+   "third-party": 14
+  },
+  "links_with_fragment": 1115,
+  "referenced_anchors": 429,
+  "referenced_anchors_in_third_party": 0,
+  "document_labels": 237,
+  "section_labels": 429,
+  "label_collisions": 0,
+  "converted_documents": 178,
+  "section_labels_in_unconverted_documents": 0,
+  "catalog_shaped_labels": [],
+  "own_broken_anchor_links": 0,
+  "missing_targets_own": 0
+ },
+ "collisions": {},
+ "other_links": [
+  {
+   "source": "docs/source/architecture/02-flows-persistence-and-operations.md",
+   "source_class": "own",
+   "line": 27,
+   "target": "#24-escritura-desde-varios-procesos",
+   "resolved": "docs/source/architecture/02-flows-persistence-and-operations.md",
+   "fragment": "24-escritura-desde-varios-procesos",
+   "kind": "same-document-anchor",
+   "anchor_exists": true
+  },
+  {
+   "source": "docs/source/architecture/02-flows-persistence-and-operations.md",
+   "source_class": "own",
+   "line": 122,
+   "target": "#3-contrato-del-worker",
+   "resolved": "docs/source/architecture/02-flows-persistence-and-operations.md",
+   "fragment": "3-contrato-del-worker",
+   "kind": "same-document-anchor",
+   "anchor_exists": true
+  },
+  {
+   "source": "docs/source/architecture/02-flows-persistence-and-operations.md",
+   "source_class": "own",
+   "line": 126,
+   "target": "#2-esquema-sqlite",
+   "resolved": "docs/source/architecture/02-flows-persistence-and-operations.md",
+   "fragment": "2-esquema-sqlite",
+   "kind": "same-document-anchor",
+   "anchor_exists": true
+  },
+  {
+   "source": "docs/source/architecture/03-target-architecture-and-evolution.md",
+   "source_class": "own",
+   "line": 17,
+   "target": "../quality/experiments/architecture-inventory-linux.json",
+   "resolved": "docs/source/quality/experiments/architecture-inventory-linux.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/architecture/03-target-architecture-and-evolution.md",
+   "source_class": "own",
+   "line": 50,
+   "target": "../quality/experiments/architecture-inventory-linux.json",
+   "resolved": "docs/source/quality/experiments/architecture-inventory-linux.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/architecture/03-target-architecture-and-evolution.md",
+   "source_class": "own",
+   "line": 1332,
+   "target": "../quality/experiments/execution-alternatives-linux.json",
+   "resolved": "docs/source/quality/experiments/execution-alternatives-linux.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/engineering/development-case.md",
+   "source_class": "own",
+   "line": 226,
+   "target": "#5-roles-y-duración-de-las-iteraciones",
+   "resolved": "docs/source/engineering/development-case.md",
+   "fragment": "5-roles-y-duración-de-las-iteraciones",
+   "kind": "same-document-anchor",
+   "anchor_exists": true
+  },
+  {
+   "source": "docs/source/engineering/document-disposition.md",
+   "source_class": "own",
+   "line": 5,
+   "target": "document-disposition.csv",
+   "resolved": "docs/source/engineering/document-disposition.csv",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/engineering/documentation-strategy.md",
+   "source_class": "own",
+   "line": 8,
+   "target": "../quality/experiments/documentation-baseline.json",
+   "resolved": "docs/source/quality/experiments/documentation-baseline.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/engineering/documentation-strategy.md",
+   "source_class": "own",
+   "line": 283,
+   "target": "../quality/experiments/path-dependencies.json",
+   "resolved": "docs/source/quality/experiments/path-dependencies.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/engineering/documentation-strategy.md",
+   "source_class": "own",
+   "line": 406,
+   "target": "../quality/experiments/internal-links.json",
+   "resolved": "docs/source/quality/experiments/internal-links.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/engineering/documentation-strategy.md",
+   "source_class": "own",
+   "line": 406,
+   "target": "../quality/experiments/rst-label-map.csv",
+   "resolved": "docs/source/quality/experiments/rst-label-map.csv",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/engineering/documentation-strategy.md",
+   "source_class": "own",
+   "line": 476,
+   "target": "../quality/experiments/documentation-baseline.json",
+   "resolved": "docs/source/quality/experiments/documentation-baseline.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/knowledge-base/methodology/work-product-model.md",
+   "source_class": "own",
+   "line": 1168,
+   "target": "../../quality/experiments/closure-1-1-1-checks.json",
+   "resolved": "docs/source/quality/experiments/closure-1-1-1-checks.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/knowledge-base/methodology/work-product-model.md",
+   "source_class": "own",
+   "line": 1194,
+   "target": "../../quality/experiments/t33-windows-results-f3e041a.json",
+   "resolved": "docs/source/quality/experiments/t33-windows-results-f3e041a.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/knowledge-base/references/clean-code-guidelines/method/extraction.md",
+   "source_class": "third-party",
+   "line": 9,
+   "target": "../../../../../../../../demo/page.md",
+   "resolved": "/demo/page.md",
+   "fragment": "",
+   "kind": "missing"
+  },
+  {
+   "source": "docs/source/knowledge-base/references/clean-code-guidelines/method/inversion.md",
+   "source_class": "third-party",
+   "line": 9,
+   "target": "../../../../../../../../demo/page.md",
+   "resolved": "/demo/page.md",
+   "fragment": "",
+   "kind": "missing"
+  },
+  {
+   "source": "docs/source/knowledge-base/references/clean-code-guidelines/practise/class.md",
+   "source_class": "third-party",
+   "line": 39,
+   "target": "../../../../../../../../glossary/cohesion.md",
+   "resolved": "/glossary/cohesion.md",
+   "fragment": "",
+   "kind": "missing"
+  },
+  {
+   "source": "docs/source/knowledge-base/references/clean-code-guidelines/practise/class.md",
+   "source_class": "third-party",
+   "line": 51,
+   "target": "../../../../../../../../glossary/coupling.md",
+   "resolved": "/glossary/coupling.md",
+   "fragment": "",
+   "kind": "missing"
+  },
+  {
+   "source": "docs/source/knowledge-base/references/clean-code-guidelines/practise/comment.md",
+   "source_class": "third-party",
+   "line": 47,
+   "target": "../../../../../../../../practise/magic.md",
+   "resolved": "/practise/magic.md",
+   "fragment": "",
+   "kind": "missing"
+  },
+  {
+   "source": "docs/source/knowledge-base/references/clean-code-guidelines/practise/naming.md",
+   "source_class": "third-party",
+   "line": 202,
+   "target": "../../../../../../../../glossary/case.md#pascal-case",
+   "resolved": "/glossary/case.md",
+   "fragment": "pascal-case",
+   "kind": "missing"
+  },
+  {
+   "source": "docs/source/knowledge-base/references/clean-code-guidelines/practise/naming.md",
+   "source_class": "third-party",
+   "line": 210,
+   "target": "../../../../../../../../glossary/case.md#camel-case",
+   "resolved": "/glossary/case.md",
+   "fragment": "camel-case",
+   "kind": "missing"
+  },
+  {
+   "source": "docs/source/knowledge-base/references/clean-code-guidelines/practise/naming.md",
+   "source_class": "third-party",
+   "line": 218,
+   "target": "../../../../../../../../glossary/case.md#camel-case",
+   "resolved": "/glossary/case.md",
+   "fragment": "camel-case",
+   "kind": "missing"
+  },
+  {
+   "source": "docs/source/knowledge-base/references/clean-code-guidelines/practise/naming.md",
+   "source_class": "third-party",
+   "line": 226,
+   "target": "../../../../../../../../glossary/case.md#screaming-snake-case",
+   "resolved": "/glossary/case.md",
+   "fragment": "screaming-snake-case",
+   "kind": "missing"
+  },
+  {
+   "source": "docs/source/knowledge-base/references/clean-code-guidelines/practise/nesting.md",
+   "source_class": "third-party",
+   "line": 41,
+   "target": "../../../../../../../../method/extraction.md",
+   "resolved": "/method/extraction.md",
+   "fragment": "",
+   "kind": "missing"
+  },
+  {
+   "source": "docs/source/knowledge-base/references/clean-code-guidelines/practise/nesting.md",
+   "source_class": "third-party",
+   "line": 43,
+   "target": "../../../../../../../../method/inversion.md",
+   "resolved": "/method/inversion.md",
+   "fragment": "",
+   "kind": "missing"
+  },
+  {
+   "source": "docs/source/knowledge-base/research/kaupamex-inventory.md",
+   "source_class": "own",
+   "line": 6,
+   "target": "kaupamex-inventory.csv",
+   "resolved": "docs/source/knowledge-base/research/kaupamex-inventory.csv",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/project-management/compliance-matrix.md",
+   "source_class": "own",
+   "line": 447,
+   "target": "../quality/experiments/closure-1-1-1-checks.json",
+   "resolved": "docs/source/quality/experiments/closure-1-1-1-checks.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/project-management/compliance-matrix.md",
+   "source_class": "own",
+   "line": 447,
+   "target": "../quality/experiments/closure-1-1-1-clean-clone.json",
+   "resolved": "docs/source/quality/experiments/closure-1-1-1-clean-clone.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/project-management/compliance-matrix.md",
+   "source_class": "own",
+   "line": 449,
+   "target": "../quality/experiments/closure-1-1-1-clean-clone.json",
+   "resolved": "docs/source/quality/experiments/closure-1-1-1-clean-clone.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/project-management/compliance-matrix.md",
+   "source_class": "own",
+   "line": 557,
+   "target": "../quality/experiments/closure-1-2-0-checks.json",
+   "resolved": "docs/source/quality/experiments/closure-1-2-0-checks.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/project-management/compliance-matrix.md",
+   "source_class": "own",
+   "line": 559,
+   "target": "../quality/experiments/closure-1-2-0-clean-clone.json",
+   "resolved": "docs/source/quality/experiments/closure-1-2-0-clean-clone.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/project-management/compliance-matrix.md",
+   "source_class": "own",
+   "line": 681,
+   "target": "../quality/experiments/closure-1-2-1-checks.json",
+   "resolved": "docs/source/quality/experiments/closure-1-2-1-checks.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/project-management/compliance-matrix.md",
+   "source_class": "own",
+   "line": 682,
+   "target": "../quality/experiments/closure-1-2-1-clean-clone.json",
+   "resolved": "docs/source/quality/experiments/closure-1-2-1-clean-clone.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/project-management/compliance-matrix.md",
+   "source_class": "own",
+   "line": 688,
+   "target": "../quality/experiments/closure-1-2-1-checks.json",
+   "resolved": "docs/source/quality/experiments/closure-1-2-1-checks.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/project-management/compliance-matrix.md",
+   "source_class": "own",
+   "line": 688,
+   "target": "../quality/experiments/closure-1-2-1-clean-clone.json",
+   "resolved": "docs/source/quality/experiments/closure-1-2-1-clean-clone.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/project-management/compliance-matrix.md",
+   "source_class": "own",
+   "line": 909,
+   "target": "../quality/experiments/closure-1-2-1-clean-clone.json",
+   "resolved": "docs/source/quality/experiments/closure-1-2-1-clean-clone.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/project-management/compliance-matrix.md",
+   "source_class": "own",
+   "line": 913,
+   "target": "../quality/experiments/closure-1-2-1-checks.json",
+   "resolved": "docs/source/quality/experiments/closure-1-2-1-checks.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/project-management/compliance-matrix.md",
+   "source_class": "own",
+   "line": 913,
+   "target": "../quality/experiments/closure-1-2-1-clean-clone.json",
+   "resolved": "docs/source/quality/experiments/closure-1-2-1-clean-clone.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/project-management/evaluation-guide-e1.md",
+   "source_class": "own",
+   "line": 7,
+   "target": "#registro-de-resultados",
+   "resolved": "docs/source/project-management/evaluation-guide-e1.md",
+   "fragment": "registro-de-resultados",
+   "kind": "same-document-anchor",
+   "anchor_exists": true
+  },
+  {
+   "source": "docs/source/project-management/execution-register.md",
+   "source_class": "own",
+   "line": 78,
+   "target": "../quality/experiments/closure-1-2-0-checks.json",
+   "resolved": "docs/source/quality/experiments/closure-1-2-0-checks.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/project-management/execution-register.md",
+   "source_class": "own",
+   "line": 152,
+   "target": "../quality/experiments/closure-1-1-1-checks.json",
+   "resolved": "docs/source/quality/experiments/closure-1-1-1-checks.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/project-management/execution-register.md",
+   "source_class": "own",
+   "line": 152,
+   "target": "../quality/experiments/closure-1-1-1-clean-clone.json",
+   "resolved": "docs/source/quality/experiments/closure-1-1-1-clean-clone.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/project-management/execution-register.md",
+   "source_class": "own",
+   "line": 171,
+   "target": "../quality/experiments/closure-1-2-0-checks.json",
+   "resolved": "docs/source/quality/experiments/closure-1-2-0-checks.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/project-management/execution-register.md",
+   "source_class": "own",
+   "line": 171,
+   "target": "../quality/experiments/closure-1-2-0-clean-clone.json",
+   "resolved": "docs/source/quality/experiments/closure-1-2-0-clean-clone.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/project-management/execution-register.md",
+   "source_class": "own",
+   "line": 197,
+   "target": "../quality/experiments/closure-1-2-1-checks.json",
+   "resolved": "docs/source/quality/experiments/closure-1-2-1-checks.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/project-management/execution-register.md",
+   "source_class": "own",
+   "line": 197,
+   "target": "../quality/experiments/closure-1-2-1-clean-clone.json",
+   "resolved": "docs/source/quality/experiments/closure-1-2-1-clean-clone.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/project-management/execution-register.md",
+   "source_class": "own",
+   "line": 317,
+   "target": "#run-121",
+   "resolved": "docs/source/project-management/execution-register.md",
+   "fragment": "run-121",
+   "kind": "same-document-anchor",
+   "anchor_exists": true
+  },
+  {
+   "source": "docs/source/project-management/iteration-plan-e2.md",
+   "source_class": "own",
+   "line": 69,
+   "target": "#51-criterio-obligatorio-de-integración-entre-los-slices-b-y-c",
+   "resolved": "docs/source/project-management/iteration-plan-e2.md",
+   "fragment": "51-criterio-obligatorio-de-integración-entre-los-slices-b-y-c",
+   "kind": "same-document-anchor",
+   "anchor_exists": true
+  },
+  {
+   "source": "docs/source/project-management/iteration-plan-e2.md",
+   "source_class": "own",
+   "line": 78,
+   "target": "#51-criterio-obligatorio-de-integración-entre-los-slices-b-y-c",
+   "resolved": "docs/source/project-management/iteration-plan-e2.md",
+   "fragment": "51-criterio-obligatorio-de-integración-entre-los-slices-b-y-c",
+   "kind": "same-document-anchor",
+   "anchor_exists": true
+  },
+  {
+   "source": "docs/source/project-management/t42-results.md",
+   "source_class": "own",
+   "line": 6,
+   "target": "../quality/experiments/t33-windows-results-candidate-1.json",
+   "resolved": "docs/source/quality/experiments/t33-windows-results-candidate-1.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/project-management/t42-results.md",
+   "source_class": "own",
+   "line": 73,
+   "target": "../quality/experiments/t33-windows-results-f3e041a.json",
+   "resolved": "docs/source/quality/experiments/t33-windows-results-f3e041a.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/project-management/windows-validation-campaign.md",
+   "source_class": "own",
+   "line": 10,
+   "target": "#registro-de-resultados",
+   "resolved": "docs/source/project-management/windows-validation-campaign.md",
+   "fragment": "registro-de-resultados",
+   "kind": "same-document-anchor",
+   "anchor_exists": true
+  },
+  {
+   "source": "docs/source/quality/experiments/android-17-absence-searches.md",
+   "source_class": "own",
+   "line": 5,
+   "target": "android-17-absence-searches.txt",
+   "resolved": "docs/source/quality/experiments/android-17-absence-searches.txt",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/quality/experiments/architecture-inventory.md",
+   "source_class": "own",
+   "line": 5,
+   "target": "architecture-inventory-linux.json",
+   "resolved": "docs/source/quality/experiments/architecture-inventory-linux.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/quality/experiments/execution-alternatives.md",
+   "source_class": "own",
+   "line": 5,
+   "target": "execution-alternatives-linux.json",
+   "resolved": "docs/source/quality/experiments/execution-alternatives-linux.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/quality/experiments/execution-alternatives.md",
+   "source_class": "own",
+   "line": 34,
+   "target": "execution-alternatives-linux-run2.json",
+   "resolved": "docs/source/quality/experiments/execution-alternatives-linux-run2.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/quality/experiments/requirements-qualification.md",
+   "source_class": "own",
+   "line": 5,
+   "target": "requirements-qualification-linux.json",
+   "resolved": "docs/source/quality/experiments/requirements-qualification-linux.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/quality/experiments/t33-process-tree-termination.md",
+   "source_class": "own",
+   "line": 3,
+   "target": "../../../../tools/experiments/process_tree_termination.py",
+   "resolved": "tools/experiments/process_tree_termination.py",
+   "fragment": "",
+   "kind": "outside-root"
+  },
+  {
+   "source": "docs/source/quality/experiments/t33-process-tree-termination.md",
+   "source_class": "own",
+   "line": 45,
+   "target": "t33-linux-results.json",
+   "resolved": "docs/source/quality/experiments/t33-linux-results.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/quality/experiments/t33-process-tree-termination.md",
+   "source_class": "own",
+   "line": 62,
+   "target": "t33-windows-results-candidate-1.json",
+   "resolved": "docs/source/quality/experiments/t33-windows-results-candidate-1.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/quality/experiments/t33-process-tree-termination.md",
+   "source_class": "own",
+   "line": 74,
+   "target": "t33-windows-results-f3e041a.json",
+   "resolved": "docs/source/quality/experiments/t33-windows-results-f3e041a.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/quality/verification-model.md",
+   "source_class": "own",
+   "line": 162,
+   "target": "experiments/closure-1-1-1-checks.json",
+   "resolved": "docs/source/quality/experiments/closure-1-1-1-checks.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "docs/source/quality/verification-model.md",
+   "source_class": "own",
+   "line": 162,
+   "target": "experiments/closure-1-1-1-clean-clone.json",
+   "resolved": "docs/source/quality/experiments/closure-1-1-1-clean-clone.json",
+   "fragment": "",
+   "kind": "root-file"
+  },
+  {
+   "source": "README.md",
+   "source_class": "outside-root",
+   "line": 24,
+   "target": "third_party/ffmpeg/SOURCE.md",
+   "resolved": "third_party/ffmpeg/SOURCE.md",
+   "fragment": "",
+   "kind": "outside-root"
+  },
+  {
+   "source": "README.md",
+   "source_class": "outside-root",
+   "line": 66,
+   "target": "LICENSE",
+   "resolved": "LICENSE",
+   "fragment": "",
+   "kind": "outside-root"
+  }
+ ]
+}
