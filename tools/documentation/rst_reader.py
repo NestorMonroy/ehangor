@@ -13,7 +13,8 @@ representación RST (`docs/source/standards/rst-representation.md`):
 - Secciones generadas: las tablas entre los comentarios `.. nombre:start` y
   `.. nombre:end` (§14). Una marca sin su pareja no abre ninguna región; una
   marca de inicio repetida o anidada es un error de interpretación.
-- Referencias: `:ref:`, `:doc:` y `:term:` (§6), y enlaces con URI.
+- Referencias: `:ref:`, `:doc:`, `:term:` y `:download:` (§6), y enlaces con
+  URI.
 - Etiquetas: los destinos explícitos `.. _etiqueta:` sin URI (§5).
 - Términos: los de la directiva `glossary` (§12).
 - Inclusiones: `.. include::` se resuelve con docutils (§9); el contenido
@@ -21,9 +22,9 @@ representación RST (`docs/source/standards/rst-representation.md`):
 
 **Límite declarado (§66 de la instrucción 1.2.1):** las extensiones de Sphinx
 (`toctree`, `glossary`, `code-block`, `literalinclude`, `mermaid`, `only`) y
-sus roles (`ref`, `doc`, `term`) se registran aquí como sustitutos mínimos que
-conservan la información que los consumidores necesitan (el rol y su destino,
-los términos), sin resolverla: que una etiqueta o un documento existan lo
+sus roles (`ref`, `doc`, `term`, `download`) se registran aquí como sustitutos
+mínimos que conservan la información que los consumidores necesitan (el rol
+y su destino, los términos), sin resolverla: que una etiqueta o un documento existan lo
 comprueba `check_links.py` sobre la población, y la construcción real de
 Sphinx con `-W`. Cualquier otra directiva o rol desconocido, y todo aviso o
 error de docutils, es un error de interpretación: el documento no se da por
@@ -74,7 +75,7 @@ from tools.documentation.document_structure import (
     Table,
 )
 
-CROSS_REFERENCE_ROLES = ("ref", "doc", "term")
+CROSS_REFERENCE_ROLES = ("ref", "doc", "term", "download")
 SETTINGS: dict[str, Any] = {
     "_disable_config": True,
     "doctitle_xform": False,
@@ -354,7 +355,11 @@ class _Collector:
             body = field_node.next_node(nodes.field_body)
             if name is None or body is None:
                 continue
-            self.document.fields[name.astext().strip()] = cell_inline(body)
+            # Como en el lector Markdown: el primer párrafo del campo, y un
+            # campo repetido conserva el primero.
+            self.document.fields.setdefault(
+                name.astext().strip(), first_paragraph(body)
+            )
 
     def item_list(self, node: nodes.Element) -> None:
         """Lista hija directa de una sección."""

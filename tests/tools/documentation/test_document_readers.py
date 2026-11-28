@@ -249,3 +249,37 @@ def test_resolution_refuses_two_formats_and_unknown_suffixes(tmp_path: Path) -> 
     with pytest.raises(UnresolvedSourceError, match="unrecognized format"):
         resolve(tmp_path, Path("b"))
     assert resolve(tmp_path, Path("c")) is None
+
+
+def test_the_markdown_reader_keeps_myst_labels() -> None:
+    document = read_markdown("# T\n\n(t-a)=\n\n## A\n", Path("t.md"))
+
+    assert document.labels == ["t-a"]
+    assert "t-a" in document.anchors
+
+
+def test_both_readers_take_the_first_paragraph_of_a_field() -> None:
+    markdown = read_markdown(
+        "# T\n\n- **Plan:** primero.\n\n  Segundo.\n- **Plan:** otro.\n", Path("t.md")
+    )
+    rst = read_rst(
+        "=\nT\n=\n\n:Plan: primero.\n\n   Segundo.\n:Plan: otro.\n", Path("t.rst")
+    )
+
+    assert markdown.fields["Plan"].plain == rst.fields["Plan"].plain == "primero."
+
+
+def test_markdown_inline_follows_commonmark_escapes_and_code_spans() -> None:
+    inline = markdown_inline("A\\<n> y ` x ` y `git diff a `b")
+
+    assert inline.plain == "A<n> y x y git diff a b"
+    assert [s.text for s in inline.segments if s.kind == "literal"] == [
+        "x",
+        "git diff a ",
+    ]
+
+
+def test_an_escaped_bar_in_a_markdown_cell_is_a_bar_also_in_code() -> None:
+    document = read_markdown("| A |\n|---|\n| `a \\| b` |\n", Path("t.md"))
+
+    assert document.tables[0].cells() == [["a | b"]]

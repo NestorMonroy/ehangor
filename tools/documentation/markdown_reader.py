@@ -22,6 +22,10 @@ modelo de requisitos, con su misma semántica (instrucción 1.2.1, §63 y §65):
   anidada es un error de interpretación.
 - Referencias: enlaces `[texto](destino)` fuera de bloques de código; anclas de
   los encabezados con las reglas de GitHub (`anchors.py`).
+- Etiquetas: las líneas `(etiqueta)=` de MyST (destinos explícitos). Durante una
+  conversión por lotes, el convertidor las pone ante los encabezados de un
+  documento Markdown que cita un documento ya convertido a RST
+  (`convert_markdown.py`); `check_links.py` las cuenta como las de RST.
 
 No interpreta Markdown completo (CommonMark o MyST): la construcción con
 Sphinx es la que interpreta lo que se publica.
@@ -49,6 +53,7 @@ BULLET = re.compile(r"^- (.*)$")
 ORDERED = re.compile(r"^(\d+)\. (.*)$")
 FIELD = re.compile(r"^\*\*([^*:]+):\*\*\s*(.*)$")
 MARKER = re.compile(r"^<!-- ([\w-]+):(start|end) -->\s*$")
+LABEL = re.compile(r"^\(([^()\s]+)\)=\s*$")
 SEPARATOR = re.compile(r"^\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$")
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 STRONG = re.compile(r"\*\*([^*\n]+?)\*\*")
@@ -60,7 +65,8 @@ def split_cells(line: str) -> list[str]:
     body = line.strip()
     body = body[1:] if body.startswith("|") else body
     body = body[:-1] if body.endswith("|") and not body.endswith("\\|") else body
-    return [cell.strip() for cell in CELL_SPLIT.split(body)]
+    # Como en GFM, `\|` es una barra de la celda, también dentro de código.
+    return [cell.strip().replace("\\|", "|") for cell in CELL_SPLIT.split(body)]
 
 
 class _Builder:
@@ -160,7 +166,8 @@ class _Builder:
 
     def line(self, number: int, line: str) -> None:
         """Interpreta una línea fuera de un bloque de código."""
-        self.interpret(number, line)
+        if not self.label(line):
+            self.interpret(number, line)
         self.blank_line = not line.strip()
 
     def interpret(self, number: int, line: str) -> None:
@@ -188,6 +195,15 @@ class _Builder:
             self.flush_table()
             if line.strip():
                 self.flush_list()
+
+    def label(self, line: str) -> bool:
+        """Etiqueta `(x)=` de MyST: se registra y cierra lo que estaba abierto."""
+        match = LABEL.match(line)
+        if match:
+            self.flush_list()
+            self.flush_table()
+            self.document.labels.append(match.group(1))
+        return match is not None
 
     def continue_item(self, line: str) -> None:
         """Una línea sangrada continúa el primer párrafo del último elemento."""
@@ -227,6 +243,7 @@ def read_markdown(text: str, path: Path) -> DocumentStructure:
             external = target.startswith(("http://", "https://", "mailto:"))
             kind = "external" if external else "path"
             document.references.append(Reference(kind, target, number))
-    document.anchors = anchors_of(text)
-    document.strong = set(STRONG.findall(text))
+    document.anchors = anchors_of(text) | set(document.labels)
+    # La negrita dentro de un bloque de código no es negrita.
+    document.strong = set(STRONG.findall(without_code))
     return document

@@ -170,3 +170,62 @@ def test_an_empty_documentation_root_is_refused(tmp_path: Path) -> None:
 
     assert result.returncode == 2
     assert "no document" in result.stdout
+
+
+def test_a_download_names_an_existing_file(rst_repository: Path) -> None:
+    write(rst_repository / "doc/data.json", "{}\n")
+    good = RST_OTHER + "\n:download:`datos <data.json>`\n"
+    write(rst_repository / "doc/other.rst", good)
+    assert check(rst_repository, "doc").returncode == 0
+
+    write(rst_repository / "doc/other.rst", good.replace("data.json", "nada.json"))
+    result = check(rst_repository, "doc")
+
+    assert result.returncode == 1
+    assert "doc/other.rst: missing file nada.json" in result.stdout
+
+
+def test_a_markdown_fragment_may_name_a_project_label(rst_repository: Path) -> None:
+    write(rst_repository / "doc/notes.md", "# Notas\n\n[Otra](#other) y [x](#nope)\n")
+
+    result = check(rst_repository, "doc")
+
+    assert result.returncode == 1
+    assert "missing anchor #other" not in result.stdout
+    assert "doc/notes.md: missing anchor #nope" in result.stdout
+
+
+def test_myst_labels_count_as_labels(rst_repository: Path) -> None:
+    write(rst_repository / "doc/notes.md", "# Notas\n\n(notes-a)=\n\n## A\n")
+    write(rst_repository / "doc/other.rst", RST_OTHER + "\n:ref:`a <notes-a>`\n")
+    assert check(rst_repository, "doc").returncode == 0
+
+    write(rst_repository / "doc/notes.md", "# Notas\n\n(other)=\n\n## A\n")
+    result = check(rst_repository, "doc")
+
+    assert result.returncode == 1
+    assert "label other defined in more than one document" in result.stdout
+
+
+def test_an_anchor_into_an_rst_document_is_checked(rst_repository: Path) -> None:
+    write(rst_repository / "doc/notes.md", "# Notas\n\n[a](other.rst#nope)\n")
+
+    result = check(rst_repository, "doc")
+
+    assert result.returncode == 1
+    assert "missing anchor other.rst#nope" in result.stdout
+
+
+def test_a_reference_of_an_unknown_kind_is_a_problem() -> None:
+    from tools.documentation.check_links import Population
+    from tools.documentation.document_structure import (
+        DocumentStructure,
+        Reference,
+    )
+
+    document = DocumentStructure(Path("a.rst"), "rst", "")
+    population = Population(Path(), [document])
+
+    problem = population.problem(document, Reference("numref", "fig", 1))
+
+    assert problem == "unchecked reference kind numref: fig"

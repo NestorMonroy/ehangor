@@ -11,7 +11,14 @@ Comprueba, sobre la estructura común de cada documento
   documento o, con `/`, a la raíz documental); cada `:ref:` una etiqueta
   definida en algún documento RST; cada `:term:` un término de un `glossary`;
   y ninguna etiqueta se define en dos documentos (Sphinx las trata como
-  globales). Los enlaces con URI relativa se comprueban como los de Markdown.
+  globales). Los enlaces con URI relativa se comprueban como los de Markdown;
+  `:download:` nombra un archivo existente. Además, la forma que fija el
+  estándar RST donde admite criterio automático (R1, R2, R3, R6 y R15;
+  `rst_standard.py`).
+- Raíz mixta durante una conversión por lotes: un ancla sola `[t](#x)` de un
+  documento Markdown puede nombrar una etiqueta del proyecto (como en MyST), y
+  las etiquetas `(x)=` de MyST cuentan como las de RST. Una referencia de una
+  clase que no se sabe comprobar es un problema, no se omite.
 
 El material de terceros (`knowledge-base/references/`) se informa aparte y no
 hace fallar la verificación: no se modifica.
@@ -43,27 +50,50 @@ from tools.documentation.document_structure import (
     Reference,
 )
 from tools.documentation.layout import DOCUMENTATION_ROOT, THIRD_PARTY_MATERIAL
+from tools.documentation.rst_standard import standard_problems
 from tools.documentation.source_documents import SUFFIXES, all_documents, read_document
 
 PASS, FAIL, REFUSED = 0, 1, 2
 
 
 def _path_problem(
-    document: DocumentStructure, target: str, anchors: dict[Path, set[str]]
+    document: DocumentStructure,
+    target: str,
+    anchors: dict[Path, set[str]],
+    labels: dict[str, list[DocumentStructure]],
 ) -> str | None:
-    """Problema de un enlace por ruta, o None."""
+    """Problema de un enlace por ruta, o None.
+
+    Un ancla sola (`#x`) nombra un encabezado del documento o, como en MyST,
+    una etiqueta del proyecto (forma de los documentos Markdown que citan uno
+    ya convertido a RST); un ancla tras una ruta, un encabezado o una etiqueta
+    de ese documento (anclas de GitHub en Markdown; identificadores y
+    etiquetas en RST).
+    """
     target_path, _, fragment = target.partition("#")
     source = document.path
     destination = (source.parent / target_path).resolve() if target_path else source
     if not destination.exists():
         return f"missing {target}"
-    if (
-        fragment
-        and destination.suffix == ".md"
-        and fragment not in anchors.get(destination, set())
-    ):
-        return f"missing anchor {target}"
-    return None
+    if not fragment or destination.suffix not in SUFFIXES:
+        return None
+    if fragment in anchors.get(destination.resolve(), set()):
+        return None
+    if not target_path and fragment.lower() in labels:
+        return None
+    return f"missing anchor {target}"
+
+
+def _download_problem(
+    document: DocumentStructure, target: str, base: Path
+) -> str | None:
+    """Problema de un `:download:` (archivo relativo al documento o a la raíz)."""
+    path = (
+        base / target.lstrip("/")
+        if target.startswith("/")
+        else document.path.parent / target
+    )
+    return None if path.is_file() else f"missing file {target}"
 
 
 def _doc_problem(document: DocumentStructure, target: str, base: Path) -> str | None:
@@ -91,22 +121,28 @@ class Population:
     def __post_init__(self) -> None:
         """Índices de anclas, etiquetas y términos."""
         for document in self.documents:
-            self.anchors[document.path] = document.anchors
+            self.anchors[document.path.resolve()] = document.anchors
             for label in document.labels:
-                self.labels.setdefault(label, []).append(document)
+                self.labels.setdefault(label.lower(), []).append(document)
             self.terms |= document.terms
 
     def problem(self, document: DocumentStructure, reference: Reference) -> str | None:
-        """Problema de una referencia, o None."""
-        if reference.kind == "path":
-            return _path_problem(document, reference.target, self.anchors)
-        if reference.kind == "doc":
-            return _doc_problem(document, reference.target, self.base)
-        if reference.kind == "ref" and reference.target.lower() not in self.labels:
-            return f"undefined label {reference.target}"
-        if reference.kind == "term" and reference.target not in self.terms:
-            return f"undefined term {reference.target}"
-        return None
+        """Problema de una referencia, o None; una clase desconocida es problema."""
+        kind, target = reference.kind, reference.target
+        if kind == "external":
+            return None
+        if kind == "path":
+            return _path_problem(document, target, self.anchors, self.labels)
+        if kind == "doc":
+            return _doc_problem(document, target, self.base)
+        if kind == "download":
+            return _download_problem(document, target, self.base)
+        if kind == "ref":
+            known = target.lower() in self.labels
+            return None if known else f"undefined label {target}"
+        if kind == "term":
+            return None if target in self.terms else f"undefined term {target}"
+        return f"unchecked reference kind {kind}: {target}"
 
 
 def link_problems(
@@ -127,8 +163,16 @@ def link_problems(
             for reference in document.references
             if (problem := population.problem(document, reference))
         ]
-        bucket = third_party if document.path.is_relative_to(third_party_root) else own
-        bucket += found
+        if document.path.is_relative_to(third_party_root):
+            third_party += found
+            continue
+        own += found
+        own += [
+            f"{relative}: {problem}"
+            if problem[0].isalpha()
+            else f"{relative}:{problem}"
+            for problem in standard_problems(document)
+        ]
     for label, owners in sorted(population.labels.items()):
         if len(owners) > 1:
             names = ", ".join(str(d.path.relative_to(root)) for d in owners)

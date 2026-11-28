@@ -173,7 +173,19 @@ MARKDOWN_SEGMENT = re.compile(
     r"|\*\*(?P<strong>.+?)\*\*"
     r"|(?<![\w*])\*(?P<emphasis>[^*\s][^*]*?)\*(?![\w*])"
 )
-MARKDOWN_ESCAPE = re.compile(r"\\([\\`*_{}\[\]()#+\-.!|])")
+# CommonMark: toda puntuación ASCII puede escaparse con una barra invertida.
+MARKDOWN_ESCAPE = re.compile(r"\\([!-/:-@\[-`{-~])")
+
+
+def _code_span(text: str) -> str:
+    """Contenido de un código en línea con la regla de CommonMark.
+
+    Se quita un espacio de cada extremo solo si hay espacio en los dos y el
+    contenido no es todo espacios; los demás espacios se conservan.
+    """
+    if len(text) > 1 and text[0] == text[-1] == " " and text.strip():
+        return text[1:-1]
+    return text
 
 
 def markdown_inline(text: str) -> Inline:
@@ -188,7 +200,7 @@ def markdown_inline(text: str) -> Inline:
                 )
             )
         if match.group("code") is not None:
-            segments.append(Segment(LITERAL, match.group("code_text").strip()))
+            segments.append(Segment(LITERAL, _code_span(match.group("code_text"))))
         elif match.group("link_text") is not None:
             segments.append(
                 Segment(
@@ -202,7 +214,9 @@ def markdown_inline(text: str) -> Inline:
                 Segment(STRONG, markdown_inline(match.group("strong")).plain)
             )
         else:
-            segments.append(Segment(EMPHASIS, match.group("emphasis")))
+            segments.append(
+                Segment(EMPHASIS, markdown_inline(match.group("emphasis")).plain)
+            )
         position = match.end()
     if position < len(text):
         segments.append(Segment(TEXT, MARKDOWN_ESCAPE.sub(r"\1", text[position:])))
