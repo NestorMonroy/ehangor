@@ -56,6 +56,7 @@ REQUIREMENTS_COMMAND = [
     "tools.requirements.check_requirements_model",
 ]
 COMPLIANCE_COMMAND = [sys.executable, "-m", "tools.governance.check_compliance"]
+LINKS_COMMAND = [sys.executable, "-m", "tools.documentation.check_links"]
 # Cada gate es una condición de control con uno o más verificadores, que se
 # ejecutan en orden con stop-on-error. El gate «requirements» agrupa la
 # consistencia documental del modelo de requisitos y la de la matriz de
@@ -68,9 +69,11 @@ CHECKS: tuple[tuple[str, tuple[list[str], ...]], ...] = (
     ("types", (["mypy"],)),
     ("architecture", (["lint-imports"],)),
     ("requirements", (REQUIREMENTS_COMMAND, COMPLIANCE_COMMAND)),
-    # Construcción completa (-E: sin el entorno guardado, para que un aviso de
-    # un documento sin cambios no desaparezca) y todo aviso es un error (-W).
-    ("docs", (DOCS_COMMAND,)),
+    # Enlaces, anclas y etiquetas de los documentos y de README.md (separado del
+    # verificador de requisitos en la 1.2.1); después, construcción completa
+    # (-E: sin el entorno guardado, para que un aviso de un documento sin
+    # cambios no desaparezca) y todo aviso es un error (-W).
+    ("docs", (LINKS_COMMAND, DOCS_COMMAND)),
     (TESTS_GATE, (["pytest"],)),
 )
 

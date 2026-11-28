@@ -6,6 +6,9 @@ from types import ModuleType
 
 import pytest
 
+from tools.documentation.document_structure import markdown_inline
+from tools.requirements.requirements_sources import flow_state
+
 SCRIPT = (
     Path(__file__).parents[3] / "tools" / "requirements" / "check_requirements_model.py"
 )
@@ -187,33 +190,6 @@ def test_the_generated_matrix_counts_flows_by_state(repository: Path) -> None:
     )
 
 
-def test_a_broken_link_fails(repository: Path) -> None:
-    write(
-        repository / "docs/source/notes.md",
-        "[Falta](missing.md) y [ancla](notes.md#nope)\n",
-    )
-
-    result = check(repository)
-
-    assert result.returncode == 1
-    assert "docs/source/notes.md: missing missing.md" in result.stdout
-    assert "docs/source/notes.md: missing anchor notes.md#nope" in result.stdout
-
-
-def test_a_broken_link_in_third_party_material_is_reported_but_does_not_fail(
-    repository: Path,
-) -> None:
-    write(
-        repository / "docs/source/knowledge-base/references/guide.md",
-        "[Falta](/glossary/case.md)\n",
-    )
-
-    result = check(repository)
-
-    assert result.returncode == 0
-    assert "third-party (not modified, not failing): 1" in result.stdout
-
-
 @pytest.mark.parametrize(
     "reference", ["BR-07", "SUP-X09", "D-9", "R-55", "UC-44", "FR-01.9"]
 )
@@ -269,7 +245,7 @@ def test_an_outdated_matrix_fails_until_it_is_regenerated(repository: Path) -> N
 def test_flow_state_comes_only_from_the_explicit_mark(
     text: str, state: tuple[str, bool, bool]
 ) -> None:
-    assert load_script().flow_state(text) == state
+    assert flow_state(markdown_inline(f"**A1. Título:**{text}")) == ("A1", *state)
 
 
 @pytest.mark.parametrize(
@@ -277,7 +253,12 @@ def test_flow_state_comes_only_from_the_explicit_mark(
     [" (propuesto) sin marca", " **Defecto (R-28):** sin marca", " `[estado: quizá]`"],
 )
 def test_text_without_a_valid_mark_is_not_classified(text: str) -> None:
-    assert load_script().flow_state(text) is None
+    assert flow_state(markdown_inline(f"**A1. Título:**{text}")) == (
+        "A1",
+        None,
+        False,
+        False,
+    )
 
 
 def test_a_flow_without_a_mark_fails(repository: Path) -> None:
@@ -427,6 +408,10 @@ CANDIDATE = """# UC-02: Candidato
 
 - **Estado:** candidato (pendiente de aprobación). Implementación: ausente.
 - **Verificación:** sin evidencia.
+
+## Flujo básico
+
+1. El User propone algo.
 
 ## Flujos alternativos
 
@@ -885,10 +870,9 @@ def test_the_model_is_verified_under_the_configured_documentation_root(
         move_documentation_to_doc(repository)
 
     assert check_with(repository, documentation).returncode == 0
-    write(repository / documentation / "notes.md", "[Falta](missing.md) UC-99\n")
+    write(repository / documentation / "notes.md", "Ver UC-99.\n")
     result = check_with(repository, documentation)
     assert result.returncode == 1
-    assert f"{documentation}/notes.md: missing missing.md" in result.stdout
     assert f"{documentation}/notes.md: undefined UC-99" in result.stdout
 
 
