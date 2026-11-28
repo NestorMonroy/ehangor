@@ -3,7 +3,7 @@
 Reglas de Tim Pope: asunto de 50 caracteres como máximo, en mayúscula y sin
 punto final; una línea en blanco tras el asunto; líneas del cuerpo de 72
 caracteres como máximo. Política del proyecto: sin remolques (trailers) de
-Git, como `Co-Authored-By:`, `Signed-off-by:` o `Claude-Session:`; se rechaza
+Git, como `Co-Authored-By:`, `Signed-off-by:` o un identificador de sesión (`<Nombre>-Session:`); se rechaza
 una línea con uno de esos nombres y un último párrafo formado solo por líneas
 con forma de remolque (`Nombre-Compuesto: valor`).
 
@@ -23,7 +23,7 @@ from pathlib import Path
 MAX_SUBJECT_LENGTH = 50
 MAX_BODY_LINE_LENGTH = 72
 KNOWN_TRAILER = re.compile(
-    r"^(?:co-authored-by|signed-off-by|claude-session|generated-by|assisted-by"
+    r"^(?:co-authored-by|signed-off-by|[a-z]+-session|generated-by|assisted-by"
     r"|reviewed-by|acked-by|helped-by|change-id)\s*:",
     re.IGNORECASE,
 )

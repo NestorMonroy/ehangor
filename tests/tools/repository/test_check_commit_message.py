@@ -50,7 +50,7 @@ def test_each_broken_rule_is_reported_with_exit_code_1(
     "trailer",
     [
         "Co-Authored-By: Someone <someone@example.com>",
-        "Claude-Session: https://example.com/session",
+        "Agent-Session: https://example.com/session",
         "Signed-off-by: Someone <someone@example.com>",
         "Some-Other-Trailer: value",
     ],
