@@ -361,8 +361,11 @@ Cada pieza nueva se anuló en el árbol de trabajo con un guion fuera del reposi
 | Clasificación de ffmpeg | Ninguna prueba depende | 2 de 20 | 20 |
 | Mensaje de commit ilegible da 2 | Excepción no capturada | 2 de 13 | 13 |
 | Remolques rechazados | Desactivado | 4 de 13 | 13 |
+| El registro de docutils se restaura también si el analizador falla (coordinación, 1.2.1) | Restauración solo en la salida normal | 1 de 15 | 15 |
 
 Fallo previo: el verificador de `267451a` rehúsa el fixture RST (2, población vacía), termina con traza y 1 ante un Estado ausente o un catálogo ausente, y no informa del motivo de un identificador modificado.
+
+Controles de anulación del verificador de cumplimiento (R1 a R22, incluida la lectura RST de la matriz, R19 a R22): registrados en la [matriz de cumplimiento, §5.4](../project-management/compliance-matrix.md); no se repiten aquí.
 
 ### 12.5 Poblaciones de pruebas (§108, §143)
 

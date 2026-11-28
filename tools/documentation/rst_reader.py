@@ -30,7 +30,18 @@ error de docutils, es un error de interpretación: el documento no se da por
 leído.
 
 El registro de sustitutos es temporal: se restaura al terminar cada lectura,
-como hace Sphinx con `docutils_namespace`.
+también si la lectura falla.
+
+Procedencia: implementación propia del patrón de Sphinx
+`sphinx.util.docutils.docutils_namespace` (Sphinx `035a07c`,
+`sphinx/util/docutils.py`, líneas 101 a 114; licencia BSD-2-Clause). No se
+copia código: se toma la idea de guardar y restaurar los registros locales de
+directivas y roles de docutils. Límites: restaura solo esos dos registros (no
+registra nodos, a diferencia de Sphinx); los registros son estado global del
+proceso y no son API pública de docutils, por lo que la lectura no es segura
+entre hilos y depende de que docutils conserve `_directives` y `_roles`.
+Pruebas: `tests/tools/documentation/test_document_readers.py` (restauración
+tras una lectura válida y tras un fallo del analizador).
 """
 
 import io

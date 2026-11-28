@@ -179,6 +179,25 @@ def test_reading_restores_the_docutils_registry() -> None:
     assert registry() == before
 
 
+def test_a_failed_parse_also_restores_the_docutils_registry(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from tools.documentation import rst_reader
+
+    before = dict(vars(directives)["_directives"]), dict(vars(roles)["_roles"])
+
+    def failing_parse(*_args: object, **_kwargs: object) -> None:
+        assert vars(directives)["_directives"] != before[0]  # sustitutos activos
+        raise RuntimeError("parser stopped")
+
+    monkeypatch.setattr(rst_reader, "publish_doctree", failing_parse)
+
+    with pytest.raises(InterpretationError):
+        read_rst("======\nTítulo\n======\n", Path("bad.rst"))
+
+    assert (dict(vars(directives)["_directives"]), dict(vars(roles)["_roles"])) == before
+
+
 def test_a_repeated_markdown_marker_is_an_interpretation_error() -> None:
     text = "# T\n\n<!-- a:start -->\n<!-- a:start -->\n<!-- a:end -->\n"
 
