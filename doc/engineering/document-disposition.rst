@@ -1633,7 +1633,7 @@ Archivos: **306**.
      - Establecido en la instrucción ehangor 1.1.0 (§37 a §39) el 2026-11-27, reconciliando la …
      - —
      - 11
-     - 53
+     - 54
      - ``MOVE``
      - ``doc/knowledge-base/methodology/work-product-model.rst``
      - ``CONVERTED``
@@ -3606,7 +3606,7 @@ Archivos: **306**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.0 (§106–§108): siete candidatos de SH-01; StReq-07 no se crea (no cumple el contrato)
      - —
-     - 0
+     - 1
      - 3
      - ``PRESERVE``
      - ``doc/requirements/stakeholder-requirements.rst``
