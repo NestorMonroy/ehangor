@@ -101,7 +101,7 @@ Atributos de la :ref:`normativa, §8 <standards-index-8-condiciones-normativas-1
    * - RF7
      - El material de terceros no se modifica
      - 1.2.0, §22
-     - ``reference-material/`` (fuera de ``doc/`` desde la 1.4.0, ADR-0039)
+     - ``reference-material/`` (fuera de ``doc/`` desde la 1.4.0, ADR-0040)
      - Su incorporación
      - Revisada
    * - RF8

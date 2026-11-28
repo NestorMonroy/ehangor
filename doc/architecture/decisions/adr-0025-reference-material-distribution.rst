@@ -7,7 +7,7 @@ ADR-0025: Distribución del material de referencia
 :Estado: Aceptada
 :Fecha: 2026-11-23
 :Resuelve: la tarea T05 del :doc:`plan de E1 </project-management/iteration-plan-e1>` y la parte de ``doc/reference/`` del riesgo R-12
-:Nota: desde la 1.4.0 el material está en ``reference-material/``, fuera de la documentación activa, y se presenta con una página RST propia (:doc:`ADR-0039 </architecture/decisions/adr-0039-reference-material-outside-the-documentation>`). La distribución decidida aquí no cambia.
+:Nota: desde la 1.4.0 el material está en ``reference-material/``, fuera de la documentación activa, y se presenta con una página RST propia (:doc:`ADR-0040 </architecture/decisions/adr-0040-reference-material-outside-the-documentation>`). La distribución decidida aquí no cambia.
 
 Contexto
 --------

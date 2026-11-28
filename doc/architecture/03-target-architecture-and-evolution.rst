@@ -385,7 +385,7 @@ No son acoplamientos accidentales:
 
 **Referencias examinadas:**
 
-- ``reference-material/clean-code-guidelines`` (en ``doc/knowledge-base/references/`` hasta la 1.4.0, ADR-0039):
+- ``reference-material/clean-code-guidelines`` (en ``doc/knowledge-base/references/`` hasta la 1.4.0, ADR-0040):
 
   - ``principle/``: srp, ocp, dip, isp, lod, sod, dry, kiss, yagni, pola, bsr;
   - ``design-pattern/composition``;

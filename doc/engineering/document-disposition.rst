@@ -884,8 +884,8 @@ Archivos: **209**.
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0039-reference-material-outside-the-documentation.rst``
-     - ADR-0039: Material de referencia fuera de la documentación activa
+   * - ``architecture/decisions/adr-0040-reference-material-outside-the-documentation.rst``
+     - ADR-0040: Material de referencia fuera de la documentación activa
      - Canónica
      - reStructuredText
      - Aceptada
@@ -893,7 +893,7 @@ Archivos: **209**.
      - 3
      - 4
      - ``PRESERVE``
-     - ``doc/architecture/decisions/adr-0039-reference-material-outside-the-documentation.rst``
+     - ``doc/architecture/decisions/adr-0040-reference-material-outside-the-documentation.rst``
      - ``NONE``
      - Creado en RST en la 1.4.0 (§128): decisión de disposición del material de terceros; ajusta ADR-0025
      - —
@@ -1238,14 +1238,14 @@ Archivos: **209**.
      - Material de referencia: identidad, procedencia e inventario del material de terceros de ``reference-material/``, con enlaces a sus archivos originales
      - Índice
      - reStructuredText
-     - Vigente (1.4.0 §128; ADR-0039)
+     - Vigente (1.4.0 §128; ADR-0040)
      - —
      - 5
      - 3
      - ``UPDATE``
      - ``doc/knowledge-base/references/index.rst``
      - ``CONVERTED``
-     - 1.4.0 §128 (ADR-0039): los 58 documentos de terceros salen de ``doc/`` a ``reference-material/`` sin modificarse y dejan de tener fila en esta matriz, que cubre la raíz documental; esta página propia los identifica y enlaza con ``:download:``
+     - 1.4.0 §128 (ADR-0040): los 58 documentos de terceros salen de ``doc/`` a ``reference-material/`` sin modificarse y dejan de tener fila en esta matriz, que cubre la raíz documental; esta página propia los identifica y enlaza con ``:download:``
      - Los enlaces internos absolutos del material no resuelven (como antes); un traslado de ``reference-material/`` rompe sus ``:download:``, que detectan la construcción con ``-W`` y ``check_links``
      - Construcción con ``-W``; ``check_links`` (rol ``:download:``)
    * - ``knowledge-base/research/applicability-matrix.rst``

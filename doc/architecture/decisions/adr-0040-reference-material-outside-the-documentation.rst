@@ -1,7 +1,7 @@
-.. _architecture-decisions-adr-0039-reference-material-outside-the-documentation:
+.. _architecture-decisions-adr-0040-reference-material-outside-the-documentation:
 
 ====================================================================
-ADR-0039: Material de referencia fuera de la documentación activa
+ADR-0040: Material de referencia fuera de la documentación activa
 ====================================================================
 
 :Estado: Aceptada

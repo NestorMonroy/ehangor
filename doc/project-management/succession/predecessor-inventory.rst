@@ -8,7 +8,7 @@ Inventario del predecesor y matriz de disposición
 :Predecesor: ``queued-media-downloader``, commit ``d40f2d1b621c53b7fa1f45beb4294aeff5154e93``.
 :Destino: el árbol de trabajo de ehangor en el que se ejecutó.
 :Nota (instrucción 1.2.1): registro histórico de la transición. El generador se trasladó a ``tools/research/predecessor_disposition.py`` en la 1.2.0 (``55ddd4a``); este contenido no se ha regenerado y la ruta de arriba es la de su ejecución.
-:Nota (instrucción 1.4.0): convertido de Markdown a RST sin regenerar (§127; ``convert_markdown``, comparación estructural sin diferencias). El generador se retiró en la 1.3.0 (recuperable con ``git show 951c7cf:tools/research/predecessor_disposition.py``). Las rutas de destino (``docs/source/…``) son las de su ejecución; el material de referencia está hoy en ``reference-material/`` (ADR-0039).
+:Nota (instrucción 1.4.0): convertido de Markdown a RST sin regenerar (§127; ``convert_markdown``, comparación estructural sin diferencias). El generador se retiró en la 1.3.0 (recuperable con ``git show 951c7cf:tools/research/predecessor_disposition.py``). Las rutas de destino (``docs/source/…``) son las de su ejecución; el material de referencia está hoy en ``reference-material/`` (ADR-0040).
 
 1. Censo
 --------

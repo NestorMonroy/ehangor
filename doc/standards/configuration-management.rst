@@ -432,7 +432,7 @@ No se introduce un sistema nuevo de identificadores globales: las rutas y los id
      - ``succession/final-report.md``, ``t42-results.md``, ``t33-windows-results-f3e041a.json``
      - La ejecución forma parte de su responsabilidad (§5, N6)
    * - Material bibliográfico
-     - ``reference-material/`` (incluido su ``README.md``; en ``knowledge-base/references/`` hasta la 1.4.0, ADR-0039)
+     - ``reference-material/`` (incluido su ``README.md``; en ``knowledge-base/references/`` hasta la 1.4.0, ADR-0040)
      - Material de terceros: conserva sus nombres
    * - Configuración
      - ``pyproject.toml``, ``uv.lock``, ``document-disposition.csv``

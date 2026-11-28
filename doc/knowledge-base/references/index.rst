@@ -5,7 +5,7 @@ Material de referencia
 ======================
 
 :Responsabilidad: identificar el material de terceros que :doc:`ADR-0011 </architecture/decisions/adr-0011-code-conventions>` hace obligatorio, registrar su procedencia y enlazar sus fuentes originales.
-:Estado: vigente desde la instrucción 1.4.0 (§128); disposición en :doc:`ADR-0039 </architecture/decisions/adr-0039-reference-material-outside-the-documentation>`.
+:Estado: vigente desde la instrucción 1.4.0 (§128); disposición en :doc:`ADR-0040 </architecture/decisions/adr-0040-reference-material-outside-the-documentation>`.
 
 Las guías de clean code y los principios de nombres son material de terceros aportado al proyecto y distribuido con él (:doc:`ADR-0025 </architecture/decisions/adr-0025-reference-material-distribution>`). Se conservan **tal como se entregaron**, en Markdown, en la carpeta ``reference-material/`` de la raíz del repositorio, fuera de la documentación activa (``doc/``), que es solo reStructuredText. No se convierten ni se editan.
 
