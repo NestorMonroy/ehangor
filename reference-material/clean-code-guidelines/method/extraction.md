@@ -6,7 +6,7 @@ category:
 
 ## Introduction
 
-The extraction method uses to reduce [nesting](../../../../../../../../demo/page.md) in code. This involves taking a nested code block and extracting it into its own function. This allows you to separate the logic and functionality of the code block, making it easier to understand and maintain.
+The extraction method uses to reduce [nesting](/demo/page.md) in code. This involves taking a nested code block and extracting it into its own function. This allows you to separate the logic and functionality of the code block, making it easier to understand and maintain.
 
 ::: tip
 

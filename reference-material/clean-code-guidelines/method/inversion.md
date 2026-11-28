@@ -6,7 +6,7 @@ category:
 
 ## Introduction
 
-The inversion method uses to reduce [nesting](../../../../../../../../demo/page.md) in code. This involves taking a nested code block and inverting the conditional statement that controls it.
+The inversion method uses to reduce [nesting](/demo/page.md) in code. This involves taking a nested code block and inverting the conditional statement that controls it.
 
 ::: tip
 

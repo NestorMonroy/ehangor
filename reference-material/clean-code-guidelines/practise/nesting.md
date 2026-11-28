@@ -38,6 +38,6 @@ Each level of nesting adds an abstraction layer, making it more challenging to i
 
 Here are a few methods for de-nesting your code:
 
-- [Extraction Method](../../../../../../../../method/extraction.md)
+- [Extraction Method](/method/extraction.md)
 
-- [Inversion Method](../../../../../../../../method/inversion.md)
+- [Inversion Method](/method/inversion.md)

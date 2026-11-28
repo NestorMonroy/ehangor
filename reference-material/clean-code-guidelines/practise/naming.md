@@ -199,7 +199,7 @@ Smaller names should only be used in variables inside short functions (for tempo
 
 ### Class
 
-A class name must be [pascal case](../../../../../../../../glossary/case.md#pascal-case). Classes should have nouns or noun phrases as names. A class name should not be a verb.
+A class name must be [pascal case](/glossary/case.md#pascal-case). Classes should have nouns or noun phrases as names. A class name should not be a verb.
 
 **Wrong names**: student, Inkjet_printer, Bookinghistory
 
@@ -207,7 +207,7 @@ A class name must be [pascal case](../../../../../../../../glossary/case.md#pasc
 
 ### Method
 
-A method or function name must be [camel case](../../../../../../../../glossary/case.md#camel-case). Function names should be verbs or verb phrases that explain what the function does. Getters (Accessors) and Setters (Mutators) should start with get/set.
+A method or function name must be [camel case](/glossary/case.md#camel-case). Function names should be verbs or verb phrases that explain what the function does. Getters (Accessors) and Setters (Mutators) should start with get/set.
 
 **Wrong names**: myAge, expensesHistory
 
@@ -215,7 +215,7 @@ A method or function name must be [camel case](../../../../../../../../glossary/
 
 ### Variable
 
-A variable name must be [camel case](../../../../../../../../glossary/case.md#camel-case).
+A variable name must be [camel case](/glossary/case.md#camel-case).
 
 **Wrong names**: Student, Inkjet_printer, Bookinghistory
 
@@ -223,7 +223,7 @@ A variable name must be [camel case](../../../../../../../../glossary/case.md#ca
 
 ### Constant
 
-A constant name must be [screaming snake case](../../../../../../../../glossary/case.md#screaming-snake-case).
+A constant name must be [screaming snake case](/glossary/case.md#screaming-snake-case).
 
 **Wrong names**: myAge, expensesHistory
 

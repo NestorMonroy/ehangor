@@ -44,7 +44,7 @@ There are a few strategies for writing self-explanatory code:
 
 - Break up code into smaller functions with descriptive names. This can make it easier to understand the purpose of each function and how they fit together.
 
-- Avoid using [magic numbers](../../../../../../../../practise/magic.md). Instead, use named constants to make it clear what each number represents.
+- Avoid using [magic numbers](/practise/magic.md). Instead, use named constants to make it clear what each number represents.
 
 ## Example
 

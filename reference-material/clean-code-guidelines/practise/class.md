@@ -36,7 +36,7 @@ If a class does more than one thing then it should be broken down into different
 
 ## Small Number of Instance Variables
 
-A class should have strong [cohesion](../../../../../../../../glossary/cohesion.md), i.e., the functions of a class should be strongly related to supporting a single central purpose.
+A class should have strong [cohesion](/glossary/cohesion.md), i.e., the functions of a class should be strongly related to supporting a single central purpose.
 
 A maximal cohesive class is one in which all functions work with all the instance variables. Achieving that is pretty difficult. We should try to make our classes as cohesive as possible. This can be done by having a smaller number of instance variables such that each function in the class work with as many of the instance variables as possible. This can be done by splitting the class into multiple classes based on the responsibility of each class.
 
@@ -48,7 +48,7 @@ Encapsulation with proper access management should also be done to expose only t
 
 ## Minimize Coupling
 
-For info [click here](../../../../../../../../glossary/coupling.md).
+For info [click here](/glossary/coupling.md).
 
 ## Base Class must know Nothing about Derivatives
 
