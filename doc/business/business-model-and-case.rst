@@ -229,6 +229,145 @@ Conjunto trazable en el :ref:`análisis, §17.9 <requirements-requirements-analy
 
 Ninguna se completa por deducción. No se deduce que la IA sea solo de pago, que la modalidad sin publicidad incluya inferencia remota ilimitada ni que todas las funciones de IA necesiten servicios externos. Ninguna bloquea E3 salvo el punto de extensión de la elegibilidad (plan de E3, §12.4).
 
+.. _business-business-model-and-case-41-que-requiere-autoridad-expresa:
+
+4.1 Qué requiere autoridad expresa
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Ninguna cuestión pendiente puede cerrarse por análisis, por semejanza con otro producto ni por el mecanismo de una tienda (1.4.0, §50). La tabla separa lo que exige una decisión expresa del Responsable de lo que el análisis puede preparar sin decidir.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Cuestión (1.4.0, §50)
+     - Decisión
+     - Requiere decisión expresa del Responsable
+     - Lo que el análisis puede preparar sin decidir
+   * - Inicio y persistencia del periodo inicial
+     - D-25
+     - Evento iniciador y regla de cómputo
+     - Mecanismos documentados por canal (§6); consecuencias de cada evento sobre la persistencia
+   * - Reinstalación, restauración, cambio de dispositivo, actualización
+     - D-25, D-26
+     - Si el periodo y la adquisición sobreviven a cada caso
+     - Qué ofrece cada canal sin cuentas, identificadores persistentes ni servidores de licencias
+   * - Funcionamiento sin conexión
+     - D-25
+     - Qué modalidad rige sin conexión
+     - La alternativa «conservar la última modalidad registrada» (análisis, §17.9), sin aprobarla
+   * - Transiciones comerciales
+     - D-25, D-27
+     - Qué ocurre con los jobs pendientes y activos al vencer el periodo
+     - La preservación ya aprobada (BR-54); la alternativa «el job iniciado termina» es una recomendación no aprobada
+   * - Adquisición
+     - D-26
+     - Precio, pago único o recurrente, por usuario o por dispositivo, alcance entre plataformas
+     - Variables financieras (§5); restricciones de cada canal (§6)
+   * - Restauración
+     - D-26
+     - Si la adquisición se restaura y entre qué plataformas
+     - Mecanismo de restauración de cada tienda (§6)
+   * - Condiciones posteriores al periodo en Windows
+     - D-27
+     - Continuidad comercial de la CLI y de la GUI (Estrategia de negocio)
+     - Compatibilidad con la distribución como código abierto (U-05, contradicción registrada en la visión, §13.3); no se presupone bloqueo, uso ilimitado ni forma de pago
+   * - Condiciones comerciales de la IA
+     - D-28
+     - Qué capacidades se ofrecen y cuáles incluye cada modalidad
+     - Alternativas de coste (§7); qué capacidades admiten ejecución local (cualificación técnica, sin seleccionar motores)
+
+.. _business-business-model-and-case-42-decision-regla-capacidad-y-mecanismo:
+
+4.2 Decisión comercial, regla, restricción, capacidad, requisito, mecanismo e implementación
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Siete clases que no se mezclan (1.4.0, §51). Comprender las obligaciones precede a diseñar mecanismos de suscripción, publicidad, licencias o autenticación.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Clase
+     - Qué es
+     - Ejemplo en el modelo comercial
+     - Autoridad
+   * - Decisión comercial
+     - Elección del Responsable sobre cómo se sostiene el producto
+     - 15 días iniciales sin publicidad; Windows sin publicidad; modalidad sin publicidad adquirible en Android e iOS (§3)
+     - Este documento, §3
+   * - Regla de negocio
+     - Política que el producto hace cumplir con independencia del mecanismo
+     - BR-54 (la transición comercial no borra ni altera datos); BR-49 (modo privado distinto de la modalidad sin publicidad)
+     - :doc:`Reglas de negocio </requirements/business-rules>`
+   * - Restricción
+     - Condición externa o vigente que limita las opciones
+     - Políticas de cada tienda (SUP-C12; R-40, R-41); ausencia de cuentas propias seleccionadas no es una restricción, sino un límite de autorización
+     - Requisitos suplementarios; lista de riesgos
+   * - Capacidad
+     - Lo que el producto necesita poder hacer para contribuir a un resultado
+     - C18 «Acceso comercial» (candidata)
+     - :doc:`Modelo de capacidades </analysis/capabilities>`
+   * - Requisito
+     - Lo que el producto debe lograr o hacer, analizado y con estado
+     - BReq-05 (candidato); UC-41 (candidato)
+     - Catálogos de requisitos
+   * - Mecanismo de cumplimiento
+     - Forma concreta de satisfacer la obligación en un canal
+     - Prueba ligada a suscripción (Google Play); compra integrada de precio cero (App Store); prueba de Partner Center (Microsoft Store); ninguno seleccionado
+     - §6; Arquitectura y diseño técnico (D-27)
+   * - Implementación
+     - Código que realiza el mecanismo
+     - Ninguna; no autorizada
+     - —
+
+.. _business-business-model-and-case-43-alternativas:
+
+4.3 Análisis de alternativas
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Las alternativas de cada cuestión están en el :ref:`análisis, §17.9 <requirements-requirements-analysis-179-decisiones-comerciales-y-de-ia-pendientes>` y en §7 de este documento; no se repiten. Esta tabla añade lo que la 1.4.0 (§52) pide y aquel análisis no recoge: la necesidad, el valor potencial y los riesgos. **No se elige ninguna alternativa**: la semejanza con otro producto no es un criterio.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Decisión
+     - Necesidad
+     - Consecuencias de las opciones
+     - Restricciones
+     - Valor potencial
+     - Riesgos
+     - Estado
+   * - D-25
+     - NEED-09 sin comprometer NEED-02 (preservación)
+     - Medir en la aplicación es la única forma documentada con pago único y en la distribución directa (§6), y exige conservar el inicio en el equipo; medir en el canal solo existe asociado a una suscripción (Google Play) o a una compra de precio cero (App Store)
+     - BR-54; sin cuentas ni identificadores persistentes seleccionados
+     - Periodo inicial coherente entre plataformas
+     - R-40; reinstalaciones que reinician o pierden el periodo
+     - Pendiente
+   * - D-26
+     - NEED-09
+     - Pago único: adquisición duradera, sin prueba de canal en Google Play; suscripción: prueba de canal disponible, relación recurrente con el Usuario
+     - Directriz 3.1.1 de la App Store; políticas de Google Play (§6)
+     - Ingresos en los segmentos móviles (OBJ-04)
+     - R-34, R-40; tasa de adquisición desconocida (§5)
+     - Pendiente
+   * - D-27
+     - NEED-08, NEED-09
+     - Cualquier continuidad de Windows debe ser compatible con la distribución actual como código abierto (U-05); el canal elegido fija el mecanismo disponible
+     - Windows nunca muestra publicidad (§3, decisión aprobada)
+     - Alcance en Windows sin anuncios
+     - R-13 (firma), R-34; condición comercial inaplicable en un canal (U-05)
+     - Pendiente
+   * - D-28
+     - NEED-05, NEED-07
+     - Local incluida: sin coste de inferencia para el producto, depende del equipo (U-04); remota: coste por uso (§5) y datos fuera del equipo; proveedor del Usuario: sin coste para el producto, requiere secretos del Usuario
+     - Privacidad (BR-49); licencias de modelos (R-37); clonación de voz fuera del dominio
+     - Información derivada como diferenciación (OPP-04)
+     - R-37 a R-39, R-42; demanda no validada (U-02)
+     - Pendiente
+
 .. _business-business-model-and-case-5-variables-financieras:
 
 5. Variables financieras
