@@ -128,16 +128,20 @@ def link_targets(repository: Path, document: str) -> set[str]:
         relative = raw.split("#", 1)[0]
         if not relative:
             continue
-        joined = PurePosixPath(document).parent / relative
-        parts: list[str] = []
-        for part in joined.parts:
-            if part == "..":
-                if parts:
-                    parts.pop()
-            elif part != ".":
-                parts.append(part)
-        targets.add("/".join(parts))
+        targets.add(normalized(PurePosixPath(document).parent / relative))
     return targets
+
+
+def normalized(path: PurePosixPath) -> str:
+    """Ruta sin `.` ni `..`, sin salir de la raíz del repositorio."""
+    parts: list[str] = []
+    for part in path.parts:
+        if part == "..":
+            if parts:
+                parts.pop()
+        elif part != ".":
+            parts.append(part)
+    return "/".join(parts)
 
 
 def measured(
