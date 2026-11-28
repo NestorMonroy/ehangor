@@ -1,7 +1,7 @@
 # Normativa
 
 - **Responsabilidad:** autoridad normativa propia de ehangor: distinguir las piezas normativas, fijar el contrato que cumple cada estándar y cómo se verifica cada una de sus condiciones, y catalogar los estándares vigentes o propuestos con la necesidad que satisface cada uno.
-- **Estado:** propuesta normativa establecida en la instrucción ehangor 1.2.0 (§55 a §59). Cada estándar rige desde su aprobación por el Responsable; hasta entonces orienta el trabajo. La aprobación no cambia por publicar un commit ([gestión de configuración, §6](configuration-management.md#6-criterios-de-gestión-de-configuración-57)).
+- **Estado:** propuesta normativa establecida en la instrucción ehangor 1.2.0 (§55 a §59) y revisada individualmente en la 1.2.1 (§50 a §56, §99 y §100): vocabulario de estados (§7), población de condiciones (§8), estado de cada estándar (§9), condiciones automatizables (§10) y decisiones pendientes (§11). **Ningún estándar está aprobado.** Cada estándar rige desde su aprobación por el Responsable; hasta entonces orienta el trabajo. La aprobación no cambia por publicar un commit ([gestión de configuración, §6](configuration-management.md#6-criterios-de-gestión-de-configuración-57)).
 - **Ubicación:** `docs/source/standards/` prepara la ubicación objetivo `doc/standards/` (§56). Forma parte de la raíz documental vigente `docs/source/`; no es una segunda raíz. Se traslada con el resto del árbol según la [estrategia documental](../engineering/documentation-strategy.md#16-separación-de-cambios-111-62).
 
 ## 1. Qué gobierna y qué no
@@ -43,24 +43,27 @@ Cada término nombra una cosa distinta. **No se usan como sinónimos** (§55): u
 
 ## 3. Contrato de un estándar
 
-Cada estándar de esta sección declara los doce elementos del §58, en este orden:
+Cada estándar de esta sección declara los doce elementos del §58 de la 1.2.0 y, desde la 1.2.1 (§52), sus **fundamentos**, en este orden:
 
 | Elemento | Qué responde |
 |---|---|
 | Propósito | Qué necesidad satisface (§57: no hay norma sin necesidad identificada) |
 | Alcance | Dónde se aplica y dónde no |
 | Autoridad | Quién lo aprueba y quién lo aplica |
+| Fundamentos | Qué fuente primaria leída respalda cada regla, con su localizador (ruta y línea, sección o capítulo), y qué reglas son **convención propia**. Una fuente no disponible se declara como tal y no se cita |
 | Elementos sujetos | Qué artefactos, actos o mecanismos gobierna |
 | Condiciones | Las normas, numeradas dentro del estándar |
 | Excepciones | Casos que no cumplen una condición sin incumplir el estándar, con su justificación |
 | Relaciones | Autoridades a las que remite y que no duplica |
 | Criterios de cumplimiento | Cómo se decide que cada condición se cumple |
 | Procedimiento de aplicación | Pasos o procedimiento existente que lo aplica |
-| Mecanismos de verificación | Control que comprueba cada condición y su clase (§4) |
+| Mecanismos de verificación (instrumentos) | Control u orden que comprueba cada condición y su clase (§4) |
 | Evidencia | Qué queda registrado y dónde |
 | Condiciones de revisión | Cuándo se revisa el estándar |
 
-Las condiciones de cada estándar se presentan en una tabla con su criterio de cumplimiento y su verificación; así los elementos «condiciones», «criterios de cumplimiento» y «mecanismos de verificación» se leen juntos. **Los identificadores de condición (`G1`, `N1`…) son locales a su estándar**: sirven para citarlas, no son un sistema de identificadores globales (§65).
+Correspondencia con la lista de la 1.2.1, §52: «criterios» son los criterios de cumplimiento e «instrumentos», los mecanismos de verificación. Los elementos sujetos se conservan porque delimitan el alcance.
+
+Las condiciones de cada estándar se presentan en tablas con los atributos del §8; así los elementos «condiciones», «criterios de cumplimiento» y «mecanismos de verificación» se leen juntos. **Los identificadores de condición (`G1`, `N1`…) son locales a su estándar**: sirven para citarlas, no son un sistema de identificadores globales (§65).
 
 ## 4. Clases de verificación
 
@@ -68,8 +71,9 @@ Cada condición declara cómo se comprueba (§59). **No se automatiza con expres
 
 | Clase | Significado | Ejemplo |
 |---|---|---|
-| Automática | Un mecanismo ejecutable versionado la decide con un código de salida. Se indica el mecanismo | Longitud del asunto del commit (`tools/repository/check_commit_message.py`) |
-| Automática (candidata) | Es decidible por una orden, pero ningún control integrado la ejecuta todavía. Se indica la orden; se cuenta aparte, nunca como verificación existente | Identidad de autor y *committer* de los commits nuevos |
+| Automática integrada | **Control implementado**: un mecanismo ejecutable versionado la decide con un código de salida y se ejecuta sin que nadie tenga que recordarlo, porque lo invoca un hook, una de las siete verificaciones o `pytest`. Se indica el mecanismo | Longitud del asunto del commit (`tools/repository/check_commit_message.py` en `commit-msg`) |
+| Automática bajo demanda | Un mecanismo ejecutable versionado la decide con un código de salida, pero solo se ejecuta cuando un procedimiento lo pide. Es un instrumento, no un control: un incumplimiento pasa inadvertido si el procedimiento no se sigue | `tools/repository/git_hooks.py check`; `tools/documentation/document_disposition.py` |
+| Automática (candidata) | **Automatizable**: es decidible por una orden, pero no hay mecanismo versionado ni control que la ejecute. Se indica la orden; se cuenta aparte, nunca como verificación existente | Identidad de autor y *committer* de los commits nuevos |
 | Revisión semántica | Exige juicio sobre el significado; la hace un rol con criterio explícito | Asunto en imperativo; que un nombre describa la responsabilidad |
 | Evidencia experimental | Se demuestra ejecutando algo y conservando el resultado | Verificación desde un clon limpio |
 | Aprobación | Depende de una decisión del Responsable registrada | Promoción de `develop` a `main` |
@@ -89,18 +93,20 @@ Cada condición declara cómo se comprueba (§59). **No se automatiza con expres
 
 Los dieciocho ámbitos del §57 quedan cubiertos: identidad documental, gestión de configuración, nomenclatura y metadatos por la gestión de configuración; Git, ramas y hooks por su estándar; referencias e investigación externa por el suyo; modelado, requisitos, trazabilidad y cualificación de productos de trabajo por el de requisitos; calidad, evidencia y verificación por el de verificación; separación de responsabilidades y herramientas de ingeniería por el de mecanismos. La representación RST no es un ámbito del §57: la exige el §93.
 
-**Recuento de condiciones por clase de verificación** (una condición mixta cuenta en cada clase que la verifica; detalle en el último apartado de cada estándar):
+**Recuento de condiciones por clase de verificación** tras la revisión de la 1.2.1 (población del §8; una condición mixta cuenta en cada clase que la verifica; detalle en el último apartado de cada estándar). AI = automática integrada, AD = automática bajo demanda, AC = automática candidata, RS = revisión semántica, EE = evidencia experimental, AP = aprobación, EX = externa:
 
-| Estándar | Condiciones | Automática | Automática (candidata) | Revisión semántica | Evidencia experimental | Aprobación | Externa |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Gestión de configuración documental | 21 | 5 | 8 | 12 | 0 | 2 | 0 |
-| Ramas, commits y hooks | 17 | 7 | 5 | 6 | 1 | 1 | 2 |
-| Representación en reStructuredText | 13 | 1 | 8 | 7 | 0 | 0 | 0 |
-| Requisitos, modelado, trazabilidad y productos de trabajo | 11 | 4 | 0 | 6 | 0 | 1 | 0 |
-| Referencias e investigación externa | 10 | 2 | 1 | 6 | 2 | 1 | 1 |
-| Verificación, calidad y evidencia | 10 | 4 | 0 | 5 | 3 | 0 | 1 |
-| Separación de responsabilidades y mecanismos de ingeniería | 9 | 0 | 2 | 6 | 2 | 0 | 0 |
-| **Total** | **91** | **23** | **24** | **48** | **8** | **5** | **4** |
+| Estándar | Condiciones | AI | AD | AC | RS | EE | AP | EX |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Gestión de configuración documental | 22 | 4 | 2 | 7 | 13 | 0 | 2 | 0 |
+| Ramas, commits y hooks | 28 | 5 | 2 | 9 | 12 | 1 | 1 | 2 |
+| Representación en reStructuredText | 15 | 1 | 0 | 10 | 7 | 0 | 0 | 0 |
+| Requisitos, modelado, trazabilidad y productos de trabajo | 11 | 4 | 0 | 0 | 6 | 0 | 1 | 0 |
+| Referencias e investigación externa | 10 | 2 | 1 | 0 | 6 | 2 | 1 | 1 |
+| Verificación, calidad y evidencia | 8 | 3 | 0 | 0 | 5 | 2 | 0 | 1 |
+| Separación de responsabilidades y mecanismos de ingeniería | 9 | 0 | 0 | 2 | 7 | 2 | 0 | 0 |
+| **Total** | **103** | **19** | **5** | **28** | **56** | **7** | **5** | **4** |
+
+Recuento histórico de la 1.2.0, conservado como antecedente: 91 condiciones; automática 23, automática candidata 24, revisión semántica 48, evidencia experimental 8, aprobación 5, externa 4. Cada diferencia está explicada en el §8.
 
 ## 6. Plantillas
 
@@ -118,3 +124,275 @@ verification-and-evidence
 engineering-mechanisms
 templates/index
 ```
+
+## 7. Estados de normativa (1.2.1, §51)
+
+El estado de un estándar dice **en qué punto de su ciclo de vida normativo está**; no dice si la práctica lo cumple. El cumplimiento medido de cada condición se registra aparte, en la columna de evidencia de sus tablas (instrucción 1.2.1, §10: un mismo estado no representa vigencia y cumplimiento). El vocabulario es una **convención propia de ehangor**. Se apoya en dos fundamentos leídos: BABOK v3 separa la aprobación como tarea propia que obtiene el acuerdo de quien decide (5.5 *Approve Requirements*, `babok.txt`, líneas 4700 a 4712) y pide definir quién revisa, quién aprueba y cómo se registra (3.3 *Plan Business Analysis Governance*, líneas 1962 a 1981); PMBOK 8 define la línea base como la versión **aprobada** que solo cambia por control de cambios formal (glosario, `pmbok8.txt`, línea 18646). La referencia `kaupamex-docs` muestra el riesgo de un vocabulario sin criterio de paso: 48 de sus 54 documentos `.rst` de `source/normativa/` declaran `:estado:` con valores como `Vigente` (33), `vigente` (1), `Aprobado` (7), `aprobado` (6), `Borrador` (3), `en-revision` (2) y `en-definicion` (3), sin regla que diga cuándo se pasa de uno a otro (`grep -rh "^ *:estado:" source/normativa`, en `8fa9ef9`, 2026-11-28).
+
+| Estado | Significado | Criterio de paso (cómo se demuestra) | Quién lo declara |
+|---|---|---|---|
+| Propuesto | Existe un documento con responsabilidad y necesidad identificadas, catalogado en el §5 | Fila en el catálogo y cabecera con `Responsabilidad` y `Estado` | Quien lo redacta |
+| Elaborado | Tiene el contrato completo del §3 y cada condición tiene criterio y clase de verificación | Las secciones de contrato y condiciones existen y no tienen elementos vacíos | Quien lo redacta |
+| Fundamentado | Cada fundamento citado se leyó en la fuente primaria con su localizador, o se declara convención propia; ninguna regla propia se atribuye a una fuente | Fila «Fundamentos» del contrato con ruta y línea, sección o capítulo; fuentes no disponibles declaradas | Quien lo redacta |
+| Revisado | Revisión individual registrada: los elementos del §3 comprobados, contradicciones con otros estándares y autoridades identificadas y resueltas o registradas, defectos demostrados corregidos, condiciones con los atributos del §8 | Nota de revisión en la cabecera del estándar con la instrucción y la fecha; fila en la tabla del §9 | El rol que revisa |
+| Cualificado | Revisado y verificado por un revisor independiente del autor ([coordinación de agentes, §8](../project-management/agent-coordination.md#8-verificación-independiente)); ninguna condición queda «pendiente» salvo las que dependen de una decisión con ficha propia (§11); cada instrumento automático declarado existe y se ejecutó | Resultado de la verificación independiente, con el commit examinado | El revisor independiente; lo registra el coordinador |
+| Aprobado | El Responsable decide que el estándar rige | Decisión registrada en el [registro de decisiones](../project-management/governance.md#8-registro-de-decisiones) con el commit aprobado | Exclusivamente el Responsable |
+| Aplicado | Aprobado y su procedimiento de aplicación se usa en el trabajo | Evidencia de uso posterior a la aprobación (commits, registros) | El rol que lo aplica |
+| Verificado | Aplicado y sus controles y revisiones demuestran el cumplimiento en una configuración identificada | Registro con el commit, las órdenes y los resultados de cada condición | Quien verifica, con evidencia versionada |
+| Sustituido | Otro estándar asume su responsabilidad | Sucesor nombrado en el sustituido con fecha y motivo ([gestión de configuración, §6](configuration-management.md#6-criterios-de-gestión-de-configuración-57)) | El Responsable |
+| Retirado | Deja de regir sin sucesor | Motivo y fecha en su estado; su ruta no se reutiliza | El Responsable |
+
+Los estados de propuesto a cualificado son **técnicos y metodológicos** y no exigen aprobación; la falta de aprobación no impide alcanzarlos (1.2.1, §51). Aprobado, sustituido y retirado son decisiones del Responsable. Una práctica que hoy sigue un estándar no aprobado se registra como **práctica observada conforme** en la evidencia de la condición, nunca como estado «aplicado».
+
+**Estados de una condición.** Una condición no tiene ciclo de aprobación propio: rige con su estándar. Su estado dice si está lista para evaluarse:
+
+| Estado de condición | Significado |
+|---|---|
+| Revisada | Tiene todos los atributos del §8; su criterio es explicable y su instrumento existe o su revisión tiene criterio explícito |
+| Pendiente | Le falta un atributo que depende de otra responsabilidad o de una decisión, que se nombra |
+| Sustituida | Su contenido lo evalúa íntegramente otra condición, que se nombra. Conserva su identificador, que no se reutiliza, y no cuenta en la población |
+| Retirada | Deja de regir; conserva su identificador |
+
+## 8. Condiciones normativas (1.2.1, §53)
+
+**Atributos.** Cada condición declara: identidad (identificador local estable; los de la 1.2.0 se conservan), significado (el enunciado), fuente (instrucción, decisión, ADR, fundamento o convención propia), aplicabilidad (a qué elementos se aplica; por omisión, el alcance del contrato), obligatoriedad (obligatoria, condicional —solo cuando se da su supuesto— o directriz), estado (§7), criterio de cumplimiento, método de revisión (clase del §4), instrumento (mecanismo, orden o rol), evidencia (medición con su orden y fecha) y excepciones. En cada estándar se presentan en dos tablas: **definición** (identidad, significado, fuente, aplicabilidad, obligatoriedad, excepciones, estado) y **verificación** (criterio, método, instrumento, evidencia).
+
+**Regla de población.** Las condiciones no se cuentan por viñetas ni por filas, sino por **obligación evaluable**:
+
+1. Una condición es una obligación con un criterio propio que permite un veredicto propio.
+2. Un conjunto de criterios con identidad propia y veredictos que deciden actores o métodos distintos cuenta por sus criterios; la regla que los agrupa se conserva como **regla de agregación** y no cuenta (G6 agrupa P1 a P8).
+3. Una condición cuyo contenido evalúa íntegramente otra pasa a **sustituida** y no cuenta.
+4. Una obligación escrita en el texto de un estándar sin fila en su tabla se añade con un identificador nuevo si obliga y su incumplimiento es observable; si solo orienta, es una directriz y no cuenta.
+5. Una condición con una parte automática necesaria pero no suficiente y una parte de revisión cuenta una vez, en las dos clases.
+
+**Diferencias con la población histórica de 91** (recuento de la 1.2.0, §5):
+
+| Diferencia | Condiciones | Efecto | Motivo |
+|---|---|---:|---|
+| G6 pasa a regla de agregación; P1 a P8 cuentan como condiciones | Ramas | +7 | Regla 2: P1 a P8 ya tenían identidad, criterio y clase propios; P3 lo decide un experimento, P7 el Responsable y P1 una orden: un solo veredicto para G6 ocultaba cuál falla |
+| Nuevas G18 a G21 | Ramas | +4 | Regla 4: el §3 (forma de integrar), el §5 (resolución de conflictos), el §7 (commits por responsabilidad) y el §3 (no renombrar ramas publicadas) obligaban sin condición. G19 se incumplió en las tres integraciones con conflictos de la 1.2.0 (estándar de Git, §14) |
+| Nueva CM13 | Configuración | +1 | Instrucción 1.2.1, §34 y §41: criterio verificable contra los informes operativos versionados |
+| Nuevas R14 y R15 | RST | +2 | Regla 4: las listas numeradas citadas y las marcas leídas por el verificador (§7) y la prohibición de tablas de rejilla (§8) obligaban sin condición; R14 es necesaria para la equivalencia estructural |
+| VE3 sustituida por G15 | Verificación | −1 | Regla 3: mismo enunciado y mismo control (`pre-push` → `run_checks.py`) |
+| VE7 sustituida por EM4 | Verificación | −1 | Regla 3: mismo enunciado y misma evidencia (clon limpio sin referencias). RF4 y P3 usan la misma evidencia con significados distintos y se conservan |
+| **Total** | | **+12** | **103 condiciones** |
+
+**Cambios de clase sin cambio de población:** CM7 deja la clase automática (su parte automática, la unicidad, la decide RQ1); N3 deja la clase candidata (su lista de sufijos la aplica CM1); G8 y P1 pasan de automática a candidata (las comprueba una orden escrita a mano, no un mecanismo versionado: §4); G14, P2 y RF10 pasan a automática bajo demanda; CM2 añade la clase bajo demanda (D1 e I1 generan vistas fuera de las siete verificaciones). Las condiciones que la 1.2.0 contaba como automáticas eran 23; tras la revisión hay 19 integradas y 5 bajo demanda. Cambian sus miembros: −CM7, −G6, −G8, −VE3; +P2, +P6, +RF10, CM2 añade bajo demanda; y CM13, nueva, tiene instrumento bajo demanda (`check_report_identity.py`).
+
+## 9. Estado de cada estándar (1.2.1, §50 y §52)
+
+Revisión individual del 2026-11-28 sobre `267451a` (rama `ws/standards`). Estado anterior: los siete declaraban «estándar propuesto», aunque tenían contrato y condiciones, es decir, eran **elaborados** en el vocabulario del §7 (commits `822e959` a `b1599f8`). Ninguno estaba fundamentado con localizadores de fuente primaria propios, ni revisado individualmente.
+
+| Estándar | Estado | Evidencia del estado | Condiciones | AI implementadas | Automatizables sin control | Defectos corregidos en la revisión | Para cualificado falta |
+|---|---|---|---:|---:|---:|---|---|
+| [Gestión de configuración documental](configuration-management.md) | Revisado | Nota de revisión y fundamentos en su cabecera y contrato; condiciones con atributos (§10 del estándar) | 22 | 4 | 7 | Censo de nombres incompleto (101 frente a 112); `report-1-2-0.md` ausente del §5; CM2 declaraba automática una vista (D1) fuera de las verificaciones; CM1 y N3 con el mismo criterio | Verificación independiente |
+| [Ramas, commits y hooks](git-branches-commits-and-hooks.md) | Revisado | Ídem (§14 del estándar) | 28 | 5 | 9 | Activación de hooks descrita con copias en `.git/hooks` (hoy `core.hooksPath`); G11 citaba `scripts/`; integración de ramas auxiliares sin regla; G6 y G8 con órdenes manuales como «automáticas»; conflicto sin condición | Verificación independiente |
+| [Representación en reStructuredText](rst-representation.md) | Revisado | Ídem (§16 del estándar) | 15 | 1 | 10 | R14 y R15 sin condición; `.. meta::` y `:hidden:` fuera de criterio | Lector RST cualificado (instrumento de R1 a R4, R6, R9, R10, R12, R14 y R15; responsabilidad de ingeniería) y decisión DN-08 (PlantUML); verificación independiente |
+| [Requisitos, modelado, trazabilidad y productos de trabajo](requirements-and-modeling.md) | Revisado | Ídem (§4 del estándar) | 11 | 4 | 0 | Fundamentos sin localizador | Verificación independiente |
+| [Referencias e investigación externa](references-and-external-research.md) | Revisado | Ídem (§3 del estándar) | 10 | 2 | 0 | RF10 clasificada como candidata con un mecanismo versionado | Verificación independiente |
+| [Verificación, calidad y evidencia](verification-and-evidence.md) | Revisado | Ídem (§3 del estándar) | 8 | 3 | 0 | VE3 y VE7 duplicadas | Verificación independiente |
+| [Separación de responsabilidades y mecanismos de ingeniería](engineering-mechanisms.md) | Revisado | Ídem (§5 del estándar) | 9 | 0 | 2 | EM1 con una población distinta de la del §2; EM6 contradice el inventario de mecanismos (experimentos sin pruebas «por diseño») | Verificación independiente; respuesta a la pregunta de EM6 en DN-07 |
+
+**Contradicciones entre estándares y con otras autoridades**, encontradas en la revisión:
+
+| Contradicción | Evidencia | Resolución |
+|---|---|---|
+| El estándar de Git no decía cómo se integran las ramas auxiliares; la práctica de la 1.2.0 integró los cinco frentes con `--no-ff`, mientras el §3 prescribe `--ff-only` hacia `develop` | Las seis integraciones de `develop` (`01fd9c9`, `2dc31b7`, `7dcd249`, `d3faf1f`, `2a8922c`, `df5ca96`) no admitían avance rápido: en las seis, el primer padre no es antecesor del segundo (`git merge-base --is-ancestor`); `develop` avanzó por avance rápido hasta la rama temporal (`2a7e964`) | No hay contradicción con la regla: el §3 ya admite `--no-ff` cuando el avance rápido no es posible. Se explicita que la regla vale también para auxiliar → temporal (G18) |
+| El §5 del estándar de Git exige nombrar los archivos en conflicto en el commit de integración; las tres integraciones con conflictos de la 1.2.0 no los nombran y una declara elegir un lado entero («Conflicts keep the workstream versions») | `git merge-tree --write-tree --name-only` sobre los padres: `2a8922c` 4 archivos, `d3faf1f` 2, `7dcd249` 1; ninguno citado por su ruta en el cuerpo | Incumplimiento de la práctica, no del estándar: condición G19 y control propuesto C2 (§10). La auditoría de esas resoluciones es de otra obligación (1.2.1, §23) |
+| EM6 exige pruebas a todo mecanismo reutilizable; el inventario de mecanismos declara que los experimentos no tienen pruebas «por diseño», y E3 lo invoca la campaña de Windows (S2) | [Inventario, §3 y §4](../engineering/mechanism-inventory.md#4-matriz-de-contratos-34); `grep` de `process_tree_termination` en `tests/` sin módulo propio | Se registra; la pregunta es parte de DN-07 |
+| VE3 y G15 eran la misma condición; VE7 y EM4 también | Enunciados y mecanismos idénticos | VE3 y VE7 sustituidas (§8) |
+| CM1 y N3 aplicaban el mismo criterio de sufijos | Tabla de condiciones de la 1.2.0 | N3 conserva solo su parte semántica |
+| El registro de ramas omite la integración `2dc31b7` (`ws/references`) en la fila de los frentes de la 1.2.0 | [Registro de ramas](../project-management/repository-branches.md), fila `ws/standards`… | Autoridad ajena: corrección propuesta a su responsable |
+| [Coordinación de agentes](../project-management/agent-coordination.md) frente al estándar de Git | Ramas `ws/<responsabilidad>` locales, cierre por ascendencia y `git branch -d` | Sin contradicción: aplica la excepción de ramas auxiliares del §2 del estándar de Git |
+
+## 10. Condiciones automatizables (1.2.1, §54)
+
+La 1.2.0 contó 23 condiciones como «automáticas»; la instrucción 1.2.1 las llama «potencialmente comprobables». Aquí se examinan **todas** las condiciones con algún componente automático tras la revisión: las 23 con instrumento, integrado o bajo demanda (¿existe y basta?), y las 28 candidatas (¿el problema existe y hace falta un control?); N4 está en los dos grupos por sus dos partes. Mediciones del 2026-11-28 sobre `267451a` salvo indicación. «Control nuevo» solo se propone para un problema medido.
+
+**Integradas y bajo demanda:**
+
+| Condición | Instrumento | ¿Basta? | Acción |
+|---|---|---|---|
+| CM2 | V2 y V3 (integradas); D1 e I1 (bajo demanda) | **No para D1**: `document_disposition` termina con 1 (`missing row: project-management/agent-coordination.md`) y las siete verificaciones no lo detectan | Adaptación: integrar D1 en las verificaciones (C1) |
+| CM4, N4, N9, G7, RQ1 a RQ4, RF1, RF7 | `check_requirements_model.py` en el gate `requirements` (código 0) | Sí para lo que declaran; G7 comprueba el resultado, no que no se resolviera a mano | Ninguna; G7 conserva revisión complementaria |
+| CM13 | `tools/documentation/check_report_identity.py` (bajo demanda; implementado por la responsabilidad de registros en la 1.2.1). Problema demostrado: la 1.2.0 creó `report-1-2-0.md` pese a la regla | **No como control**: fuera de las siete verificaciones, un informe nuevo por versión no bloquearía nada | Adaptación: integrarlo en las verificaciones (C1) |
+| G4, G12, G15 | `pre-push` y `commit-msg` → `git_hooks.py`, `check_commit_message.py`, `run_checks.py` | Sí | Ninguna |
+| P6 | `check_compliance.py` (estructura) | Sí para la estructura; la justificación se revisa | Revisión complementaria |
+| R11 | Construcción con `-W` y `test_a_document_outside_every_toctree_fails`; `check_toctree.py` bajo demanda (0 rotas, 0 huérfanos, 238 de 238 alcanzables) | Sí | Ninguna |
+| VE1 | Pruebas de cada verificador en `pytest` | **No del todo**: `check_commit_message.py` termina con 1 (traza de `FileNotFoundError`) ante un archivo ilegible, en vez de 2 | Adaptación del mecanismo existente (C3) |
+| VE2, VE6 | `run_checks.py` (stop-on-error; `--record` escribe `commit`, órdenes, códigos y `worktree_clean`) | Sí | Ninguna |
+| P2 | `run_checks.py --record` (bajo demanda, en la promoción) | Sí; el procedimiento del §4 del estándar de Git lo exige | Ninguna |
+| G14 | `git_hooks.py check` (bajo demanda): «hooks activated», 0 | Sí; sin hooks activos el `pre-push` no corre, así que integrarlo en él no tendría efecto | Ninguna |
+| RF10 | `reference_inventory.py` (bajo demanda; necesita la referencia, por eso no puede ser gate sin violar RF4): población 278, filas 278, 0 problemas, 0 | Sí | Ninguna |
+
+**Candidatas (automatizables sin control):**
+
+| Condición | ¿Existe el problema? (medición) | Mecanismo propio | Acción | ¿Alcance actual? |
+|---|---|---|---|---|
+| CM1 | No en documentos canónicos: de 112 rutas con números o sufijos (censo del estándar de configuración, §3), 0 canónicas con versión, fecha o sufijo; los aciertos son identificadores, evidencia o registros históricos | Ninguno | Ninguna; la parte demostrada la cubre CM13 | — |
+| CM8 | No medible sin clasificar familias: 113 de 179 `.md` propios sin `Responsabilidad`, casi todos legítimos por su familia (ADR, UC, índices) | Ninguno | Revisión; un control exigiría clasificar familias (heurístico) | No |
+| CM9 | Histórico: 3 commits mezclaron traslados y contenido (`89319a2`, `b653aa9`, `7923bc4`), todos anteriores a la regla; 0 de 5 desde que rige | Ninguno | Ninguna mientras no reaparezca (condición de revisión) | — |
+| CM12 | No: 0 de 179 documentos propios empiezan con `---` | Ninguno | Ninguna | — |
+| N1 | No: 0 de 179 incumplen la expresión | Ninguno | Ninguna | — |
+| N4 (nombre–título) | No: 0 de 38 ADR y 0 de 41 UC con número distinto en nombre y título | Unicidad en V2 | Ninguna | — |
+| N7 | No: ningún nombre base borrado reaparece para otro archivo (salvo `index.md`, `__init__.py`, `conftest.py`) | Ninguno | Ninguna | — |
+| G1 | Sí, conocido: 3 ramas remotas sin tipo (`analyze-libvlcsharp-android`, `close-qualification-gaps`, `instruction-1-1-0`; `git ls-remote --heads origin`) | Ninguno | Ninguna: su borrado depende de G17 (HTTP 403); un control no lo resolvería | — |
+| G5 | Sin evidencia de reescritura; `main` y `develop` sin protección en GitHub (API, `protected: false`) | `pre-push` no lo comprueba | Decisión DN-09 (externa), no control propio | Decisión |
+| P1 | No: `git merge-base --is-ancestor origin/main origin/develop` = 0 | Orden del procedimiento | Ninguna | — |
+| G8 | No: las ramas `ws/*` de la 1.2.0 son antecesoras de `develop` (registro de ramas) | Orden del procedimiento | Ninguna | — |
+| G10 | No: 90 de 90 commits de todas las referencias con el par vigente | Ninguno | Ninguna | — |
+| G11 | No hay incumplimientos (0 de 90 con remolques, `git interpret-trailers --parse`), pero el validador **acepta** un mensaje con `Co-Authored-By` (código 0) y el entorno de ejecución de agentes propone añadir remolques de atribución | `check_commit_message.py` no lo comprueba | Adaptación propuesta como riesgo, no como incumplimiento (C4) | Sí, si ingeniería la acepta |
+| G16 | No: 0 etiquetas | Ninguno | Ninguna | — |
+| G18 | No: 6 de 6 integraciones conformes | Ninguno | Ninguna | — |
+| G19 | **Sí**: 0 de 3 integraciones con conflictos nombran sus 7 archivos | Ninguno | Control nuevo (C2) más revisión de la resolución | Sí |
+| R1 a R4, R6, R9, R10, R12, R14, R15 | No todavía: 0 documentos `.rst` propios y `source_suffix` solo `.md` | El lector RST es responsabilidad de ingeniería (1.2.1, §62 a §76) | Sin control separado: el lector RST es su instrumento | Sí, como parte del lector |
+| EM1 | No: 0 importaciones de `tools`, `scripts` o `tests` en `ehangor/` | `import-linter` (14 contratos, ninguno sobre esos paquetes) | Ninguna | — |
+| EM6 | Sí, con contradicción: E3 sin módulo de pruebas y reutilizado por S2 | Ninguno | Pregunta en DN-07; una correspondencia por nombres sería heurística | Decisión |
+
+**Controles propuestos a ingeniería**, por prioridad (solo problemas medidos; ninguno duplica un mecanismo existente):
+
+| Prioridad | Control | Problema demostrado | Contrato propuesto |
+|---|---|---|---|
+| C1 | Integrar en las siete verificaciones dos verificadores documentales que hoy son bajo demanda: `tools/documentation/document_disposition.py` (CM2) y `tools/documentation/check_report_identity.py` (CM13). Adaptación de mecanismos existentes, sin verificador nuevo | D1 termina con 1 en `267451a` y ninguna verificación lo detectó; para CM13, la 1.2.0 creó un informe por versión sin que nada lo impidiera | Para cada uno: entradas, la raíz documental (y `document-disposition.csv` para D1); salida, los problemas; códigos 0, 1 y 2 (rehúsa sin población); dentro del gate `requirements` o `docs`, con stop-on-error; sin red ni referencias externas; prueba de que el gate falla con una fila ausente y con un `report-1-2-1.md` |
+| C2 | Nombres de archivos en conflicto en los commits de integración | 0 de 3 integraciones con conflicto los nombran (7 archivos) | En `pre-push` (R2), para cada commit de *merge* nuevo: `git merge-tree --write-tree --name-only` de sus padres (Git ≥ 2.38; el entorno tiene 2.43.0); cada ruta en conflicto debe aparecer en el cuerpo; 0 conforme, 1 incumplimiento, 2 si Git no puede recalcular; prueba con un repositorio temporal y conflicto real; la calidad de la resolución sigue siendo revisión |
+| C3 | Veredicto «sin veredicto» en `check_commit_message.py` | Archivo ilegible → traza y código 1, indistinguible de «incoherente» (VE1) | Código 2 con mensaje si el archivo no existe o no se puede leer; prueba negativa |
+| C4 | Rechazo de remolques en `check_commit_message.py` | Riesgo: el validador acepta remolques y el entorno de agentes los sugiere; 0 incumplimientos históricos | Analizar el bloque final de remolques (técnica `git interpret-trailers --parse`, ya adoptada como candidata en G11); 1 si hay remolques; pruebas con y sin remolque. Ingeniería decide si el riesgo justifica el control |
+
+## 11. Decisiones normativas pendientes (1.2.1, §55, §99 y §100)
+
+Una ficha por decisión. **No se pide una aprobación conjunta**: cada estándar tiene la suya, y las preguntas que no son la aprobación de un estándar tienen ficha propia. Ninguna decisión pendiente bloquea la elaboración, la revisión, la experimentación ni la cualificación (1.2.1, §15 y §100).
+
+### DN-01. Aprobación de la gestión de configuración documental
+
+| Elemento | Contenido |
+|---|---|
+| Pregunta | ¿Rige el estándar de gestión de configuración documental en su revisión de la 1.2.1, incluida CM13? |
+| Contexto | Estado revisado (§9). La práctica sigue N1 (0 incumplimientos), CM12 (0) y CM9 desde que existe; CM13 responde a un incumplimiento real de la 1.2.0 (`report-1-2-0.md`) |
+| Alternativas | (a) Aprobar entero tras su cualificación; (b) aprobar CM1 a CM13 y diferir las reglas de nombres N1 a N9 a la reorganización a `doc/`; (c) mantenerlo como orientación |
+| Recomendación | (a), después de la verificación independiente |
+| Justificación | Las reglas de nombres ya se cumplen y su aprobación no obliga a renombrar nada; diferirlas no reduce riesgo. CM13 solo es exigible si el estándar rige |
+| Impacto | CM13 pasa a obligar: el control de registros puede bloquear; los renombrados siguen exigiendo su propia decisión de reorganización |
+| Dependencias | Verificación independiente; control de CM13 (registros); disposición de `report-1-2-0.md` (1.2.1, §38) |
+| Evidencia | Estándar de configuración, §3, §5 y §10; §9 y §10 de este documento |
+| Actividades bloqueadas | Solo declarar el estándar aprobado, aplicado o verificado |
+| Actividades que continúan | Todas: aplicar sus reglas como orientación, implementar el control de CM13, reconciliar informes |
+
+### DN-02. Aprobación de ramas, commits y hooks, y sustitución parcial de ADR-0020
+
+| Elemento | Contenido |
+|---|---|
+| Pregunta | ¿Rige el estándar de Git y sustituye, para las ramas, la estrategia *trunk-based* de ADR-0020? |
+| Contexto | Estado revisado. `develop` existe y se usa desde la 1.2.0; ADR-0020 sigue «Aceptada» con *trunk-based*. Hasta la aprobación, dos autoridades describen ramas de forma distinta |
+| Alternativas | (a) Aprobar el estándar y registrar la sustitución parcial en ADR-0020 con un ADR o nota que lo ajuste; (b) aprobar sin tocar ADR-0020; (c) no aprobar |
+| Recomendación | (a) |
+| Justificación | Una sustitución se nombra en el sustituido ([gestión de configuración, §6](configuration-management.md#6-criterios-de-gestión-de-configuración-57)); (b) deja dos autoridades contradictorias |
+| Impacto | G18 a G21 y P1 a P8 obligan; la promoción a `main` sigue siendo decisión del Responsable (P7) |
+| Dependencias | Verificación independiente; DN-09 no es requisito |
+| Evidencia | Estándar de Git, §2 a §6 y §14; §9 y §10 de este documento |
+| Actividades bloqueadas | Declarar el estándar aprobado; cambiar ADR-0020 |
+| Actividades que continúan | Integración, cierre de ramas y registro con las reglas actuales como orientación; controles C2 a C4 |
+
+### DN-03. Aprobación de la representación en reStructuredText
+
+| Elemento | Contenido |
+|---|---|
+| Pregunta | ¿Rige el estándar RST para los documentos que se escriban o conviertan a RST? |
+| Contexto | Estado revisado; 10 de sus 15 condiciones dependen del lector RST, que ingeniería cualifica en la 1.2.1 (§62 a §76), y R8 de DN-08 |
+| Alternativas | (a) Aprobar ahora; (b) aprobar cuando el lector RST esté cualificado y DN-08 resuelta; (c) aprobar solo las convenciones (§3 a §9, §11 a §14) y diferir los diagramas |
+| Recomendación | (b) |
+| Justificación | Aprobar un estándar cuyas condiciones no tienen instrumento obliga a algo que no se puede comprobar; la conversión no ha empezado, así que esperar no bloquea nada |
+| Impacto | Ninguno inmediato: no hay documentos `.rst` propios |
+| Dependencias | Lector RST cualificado; DN-08 |
+| Evidencia | Estándar RST, §16; [estrategia documental, §5](../engineering/documentation-strategy.md#5-condiciones-para-migrar-y-para-retirar-originales) |
+| Actividades bloqueadas | Convertir documentos canónicos (lo bloquean ya las condiciones del §5 de la estrategia, no esta decisión) |
+| Actividades que continúan | Lector RST, fixtures, pruebas de equivalencia y generadores |
+
+### DN-04. Aprobación de requisitos, modelado, trazabilidad y productos de trabajo
+
+| Elemento | Contenido |
+|---|---|
+| Pregunta | ¿Rige el estándar de requisitos y modelado? |
+| Contexto | Estado revisado; remite a autoridades existentes y no define requisitos; RQ1 a RQ4 tienen control integrado (verificador en 0) |
+| Alternativas | (a) Aprobar; (b) mantener como orientación hasta la reconciliación semántica de los FR |
+| Recomendación | (a) tras la verificación independiente |
+| Justificación | No cambia el contenido funcional ni las autoridades; hace explícito qué comprueba un mecanismo y qué se revisa |
+| Impacto | RQ10 obliga a contratar un producto de trabajo antes de crear su documento |
+| Dependencias | Verificación independiente; ninguna decisión funcional |
+| Evidencia | Estándar de requisitos, §4; salida de `check_requirements_model.py` |
+| Actividades bloqueadas | Declararlo aprobado |
+| Actividades que continúan | Todas, incluidas las de contratos de productos de trabajo |
+
+### DN-05. Aprobación de referencias e investigación externa
+
+| Elemento | Contenido |
+|---|---|
+| Pregunta | ¿Rige el estándar de referencias e investigación externa? |
+| Contexto | Estado revisado; RF4 se demuestra con el clon limpio; RF10 con `reference_inventory.py` (0 problemas) |
+| Alternativas | (a) Aprobar; (b) orientación |
+| Recomendación | (a) tras la verificación independiente |
+| Justificación | Formaliza la corrección de la 1.2.0 (Thyrox es referencia, no proveedor) |
+| Impacto | RF6 obliga a pasar por control de cambios todo hallazgo que afecte al alcance |
+| Dependencias | Verificación independiente |
+| Evidencia | Estándar de referencias, §3 |
+| Actividades bloqueadas | Declararlo aprobado |
+| Actividades que continúan | Toda investigación y cualificación de referencias |
+
+### DN-06. Aprobación de verificación, calidad y evidencia
+
+| Elemento | Contenido |
+|---|---|
+| Pregunta | ¿Rige el estándar de verificación y evidencia? |
+| Contexto | Estado revisado; VE1 se incumple parcialmente en `check_commit_message.py` (C3) |
+| Alternativas | (a) Aprobar; (b) aprobar después de C3 |
+| Recomendación | (a): el incumplimiento es de un mecanismo, no del estándar, y aprobar hace exigible su corrección |
+| Justificación | Estado normativo y cumplimiento son dimensiones distintas (§7) |
+| Impacto | La corrección C3 pasa de recomendable a obligatoria |
+| Dependencias | Verificación independiente |
+| Evidencia | Estándar de verificación, §3; §10 de este documento |
+| Actividades bloqueadas | Declararlo aprobado |
+| Actividades que continúan | Todas |
+
+### DN-07. Aprobación de separación de responsabilidades y mecanismos de ingeniería, y pruebas de los experimentos reutilizados
+
+| Elemento | Contenido |
+|---|---|
+| Pregunta | ¿Rige el estándar de mecanismos? Y, como parte de él: ¿un instrumento de experimento que otro mecanismo invoca (E3, invocado por la campaña S2) debe tener pruebas propias (EM6) o queda exceptuado? |
+| Contexto | El inventario declara los experimentos sin pruebas «por diseño»; EM6 exige pruebas a todo mecanismo reutilizable |
+| Alternativas | (a) Exigir pruebas a E3 (los experimentos no reutilizados quedan exceptuados); (b) exceptuar todos los experimentos, con su evidencia versionada como verificación; (c) no aprobar |
+| Recomendación | (a) |
+| Justificación | E3 decide parte de la campaña de validación en Windows; un error en él invalida una evidencia que respalda estados del producto |
+| Impacto | Ingeniería añade pruebas a E3 o lo reclasifica; los demás experimentos no cambian |
+| Dependencias | Verificación independiente; inventario de mecanismos (ingeniería) |
+| Evidencia | Estándar de mecanismos, §5; [inventario, §4](../engineering/mechanism-inventory.md#4-matriz-de-contratos-34) |
+| Actividades bloqueadas | Declarar EM6 cumplida para E3 |
+| Actividades que continúan | Separación de herramientas y contratos de mecanismos |
+
+### DN-08. Mecanismo de representación y construcción de PlantUML (1.2.1, §99)
+
+| Elemento | Contenido |
+|---|---|
+| Pregunta | ¿Cómo se construyen los modelos UML formales en PlantUML: en la construcción de Sphinx o como salida versionada junto a su fuente? |
+| Contexto | PlantUML es la herramienta preferente para UML formal (confirmada en la 1.2.0, §87). Hoy hay 22 bloques Mermaid en 10 documentos y ninguna fuente PlantUML; `sphinxcontrib.plantuml` no está en el entorno fijado. No es una decisión de arquitectura del producto |
+| Alternativas | (A) `sphinxcontrib-plantuml` en la construcción: dependencia nueva de documentación, Java, el JAR de PlantUML y Graphviz en cada entorno (incluidos el clon limpio y el `pre-push`). (B) Salida versionada como Sphinx: fuente `.puml` y SVG generados versionados, regenerados por una orden (`doc/_static/Makefile` de Sphinx `035a07c`: `plantuml -tsvg`; la figura se cita con `/_static/translation.*`); la construcción no necesita Java. (C) SVG prerenderizados con extensión propia de caché y respaldo a la extensión, como `kaupamex-docs` (`source/plantuml_cached.py`, con el JAR en `tools/plantuml.jar`) |
+| Recomendación | (B), con un control propio que compare la fuente con la copia de la fuente que el SVG lleva incrustada, y la disposición `smetana` de PlantUML, que no necesita Graphviz, cuando el diagrama lo admita |
+| Justificación | Experimento aislado (abajo): (B) construye con `-W` sin Java ni dependencias nuevas, y su riesgo (SVG desactualizado) se controla sin Java porque el SVG incrusta la fuente. (A) añade Java, JAR y Graphviz a las siete verificaciones y da un **falso verde**: sin Graphviz, la construcción termina con 0 e incrusta una imagen de error. (C) añade una extensión propia y una función de *hash* que hay que mantener idénticas en dos sitios |
+| Impacto | (B): un generador o una orden documentada para regenerar, un control de frescura, la fijación de la versión de PlantUML en el procedimiento; ningún cambio en `pyproject.toml`. Los diagramas Mermaid no cambian: solo los 10 modelos UML formales candidatos, uno a uno |
+| Dependencias | DN-03 para R8; procedencia y licencia del JAR (la copia usada es GPL; PlantUML se distribuye también con otras licencias) |
+| Evidencia | Experimento aislado del 2026-11-28 en `/tmp`, fuera del repositorio (no versionado; reproducible con las órdenes del [estándar RST, §10](rst-representation.md#10-diagramas)) |
+| Actividades bloqueadas | Sustituir un diagrama Mermaid por PlantUML; condición R8 en estado pendiente |
+| Actividades que continúan | Modelos en Mermaid; preparación del control de frescura; lector RST |
+
+### DN-09. Protección de `main` y `develop` en GitHub
+
+| Elemento | Contenido |
+|---|---|
+| Pregunta | ¿Se activa en GitHub una protección que impida el *push* forzado y el borrado de `main` y `develop`? |
+| Contexto | G5 y G9 dependen hoy solo de la disciplina y del `pre-push`, que `--force` no evita si alguien lo usa; la API de GitHub devuelve `protected: false` para `main` y `develop` (`gh api repos/NestorMonroy/ehangor/branches/<rama>`, 2026-11-28). Es una condición externa al repositorio |
+| Alternativas | (a) Activar la protección contra *push* forzado y borrado, sin exigir CI ni revisiones; (b) mantener la situación y registrar G9 como externa no verificada |
+| Recomendación | (a) |
+| Justificación | Cierra G9 con un control externo sin introducir CI (ADR-0021) ni cambiar el flujo |
+| Impacto | Un *push* forzado a esas ramas se rechaza en el servidor; no afecta a las ramas temporales |
+| Dependencias | Permisos de administración del repositorio (Responsable) |
+| Evidencia | Respuesta de la API citada |
+| Actividades bloqueadas | Declarar G9 verificada |
+| Actividades que continúan | Todas |
