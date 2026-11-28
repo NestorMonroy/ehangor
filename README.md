@@ -21,7 +21,7 @@ Verificación del entorno (UC-01):
 uv run ehangor diagnose
 ```
 
-`scripts.acquire_ffmpeg` obtiene la build de ffmpeg fijada en [`third_party/ffmpeg/SOURCE.md`](third_party/ffmpeg/SOURCE.md) desde su URL fechada, comprueba el SHA-256 del zip y de cada archivo y la deja en `third_party/ffmpeg/<build>/`, fuera del control de versiones ([ADR-0038](doc/architecture/decisions/adr-0038-ffmpeg-outside-the-repository.md)). Esa build es de Windows; en otro sistema se usa el ffmpeg del `PATH`, y también se puede configurar `ffmpeg_path`.
+`scripts.acquire_ffmpeg` obtiene la build de ffmpeg fijada en [`third_party/ffmpeg/SOURCE.md`](third_party/ffmpeg/SOURCE.md) desde su URL fechada, comprueba el SHA-256 del zip y de cada archivo y la deja en `third_party/ffmpeg/<build>/`, fuera del control de versiones ([ADR-0038](doc/architecture/decisions/adr-0038-ffmpeg-outside-the-repository.rst)). Esa build es de Windows; en otro sistema se usa el ffmpeg del `PATH`, y también se puede configurar `ffmpeg_path`.
 
 ## Uso
 
@@ -51,11 +51,11 @@ uv run sphinx-build -W --keep-going -b html doc doc/_build/html
 
 | Sección | Contenido |
 |---|---|
-| [Negocio](doc/business/index.md) | Objetivos, modelo de negocio, propuesta de valor y modelo comercial |
-| [Producto](doc/product/index.md) | Visión y hoja de ruta |
-| [Análisis](doc/analysis/index.md) | Contexto, actores, procesos, capacidades, dominio y comportamiento |
+| [Negocio](doc/business/index.rst) | Objetivos, modelo de negocio, propuesta de valor y modelo comercial |
+| [Producto](doc/product/index.rst) | Visión y hoja de ruta |
+| [Análisis](doc/analysis/index.rst) | Contexto, actores, procesos, capacidades, dominio y comportamiento |
 | [Requisitos](doc/requirements/index.md) | Reglas, requisitos de negocio, casos de uso, requisitos funcionales y suplementarios, trazabilidad |
-| [Arquitectura](doc/architecture/index.md) | Diseño, arquitectura objetivo y decisiones (ADR) |
+| [Arquitectura](doc/architecture/index.rst) | Diseño, arquitectura objetivo y decisiones (ADR) |
 | [Ingeniería](doc/engineering/index.rst) | Caso de desarrollo, dependencias y procedimientos |
 | [Gestión del proyecto](doc/project-management/index.rst) | Gobierno, riesgos, planes, continuidad y sucesión |
 | [Calidad](doc/quality/index.rst) | Experimentos y evidencia |

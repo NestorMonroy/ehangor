@@ -32,6 +32,8 @@
 
 Entre las 22:23 y las 23:36, los logs de las colas registran 93 extracciones de YouTube (81 videos y 12 playlists), más las 4 pruebas `network`. Es menos que el límite de las sesiones de invitado que documenta yt-dlp (unos 300 videos por hora; página *Extractors* de su wiki). El bloqueo, por tanto, no depende solo del número de peticiones.
 
+(requirements-requirements-analysis-22-mapa-de-flujo-de-valor-de-la-sesion-de-validacion-1034)=
+
 ### 2.2 Mapa de flujo de valor de la sesión de validación (10.34)
 
 La sesión del Evaluador fue el 2026-11-25, de 22:18 a 23:51 (unos 92 min).
@@ -53,6 +55,8 @@ La sesión del Evaluador fue el 2026-11-25, de 22:18 a 23:51 (unos 92 min).
 - **Una dependencia innecesaria:** los pasos 6 a 12 prueban procesos, cierres y archivos, pero descargan de YouTube, así que heredan sus bloqueos y los de la red.
 
 ## 3. Causa raíz (10.40)
+
+(requirements-requirements-analysis-31-espina-de-pescado)=
 
 ### 3.1 Espina de pescado
 
@@ -211,7 +215,7 @@ Las referencias solo aportan evidencia. No son dependencias del producto, no se 
 | 10.33 Prioritization | §8.2 |
 | 10.41 Scope Modelling | Exclusiones (§6.3) y [modelo de casos de uso](use-case-model.md) |
 | 10.6 Business Capability Analysis | §6: capacidades agrupadas por área |
-| 10.21 Glossary | [Vocabulario](../architecture/00-vocabulary.md), §1.0 |
+| 10.21 Glossary | [Vocabulario](../architecture/00-vocabulary.rst), §1.0 |
 
 ## 6. Hallazgos de las referencias y su incorporación
 
@@ -293,6 +297,8 @@ Cada hallazgo se cualifica en una sola categoría y tiene un único destino en e
 ### 6.3 Exclusiones
 
 El inventario completo de exclusiones, con su cualificación, está en §12.
+
+(requirements-requirements-analysis-7-continuidad-reintentos-y-recuperacion)=
 
 ## 7. Continuidad, reintentos y recuperación
 
@@ -464,7 +470,7 @@ La relación entre decisiones está en el §13.10.
 | D-8 Dependencias | Administración controlada, verificable y reversible | Consultar y diagnosticar (UC-01); adoptar versiones cualificadas del repositorio (`uv.lock`); candidata en un entorno aislado; ningún cambio con jobs activos | ADR-0002, SUP-S01, procedimiento de actualización | Recomendada; candidata **condicionada** | 01, 27 | Procedencia de las candidatas |
 | D-10 Directos | Directos y programados dentro del alcance | Programado (`live_status == "is_upcoming"`, `release_timestamp`): la cola lo aplaza hasta su hora, sin `wait_for_video` en un worker. Activo: yt-dlp, con duración máxima configurable | `YoutubeDL.py` (`wait_for_video` espera dentro del proceso) | Recomendada con evidencia; recursos **pendientes de medición** | 03, 11, 14, 17, 21 | Reanudación de directos |
 | D-14 Avisos | Avisos configurables de los sucesos operativos | Registro de sucesos JSON (biblioteca estándar) y resumen; la notificación de Windows necesita una dependencia o PowerShell | La biblioteca estándar no tiene API de notificaciones | Registro **cualificado**; notificación de Windows **pendiente por evidencia insuficiente** | 20, 28 | Dependencia para las notificaciones |
-| D-17 Integración | Requisito transversal; CLI primero; lógica reutilizable sin `argparse` | Contrato JSON versionado y errores estructurados; API Python = los módulos de caso de uso de ADR-0017 cuando sean estables; modelo de confianza por interfaz (§13.7) | ADR-0001, ADR-0017; `job_queue/*` ya separados de `command_line` | Recomendada con evidencia; ampliada en Analysis and Design ([Parte 3, §5](../architecture/03-target-architecture-and-evolution.md#5-contratos-públicos-evolución-de-d-17), ADR-0032) | Todos | Esquemas del contrato |
+| D-17 Integración | Requisito transversal; CLI primero; lógica reutilizable sin `argparse` | Contrato JSON versionado y errores estructurados; API Python = los módulos de caso de uso de ADR-0017 cuando sean estables; modelo de confianza por interfaz (§13.7) | ADR-0001, ADR-0017; `job_queue/*` ya separados de `command_line` | Recomendada con evidencia; ampliada en Analysis and Design ([Parte 3, §5](#architecture-03-target-architecture-and-evolution-5-contratos-publicos-evolucion-de-d-17), ADR-0032) | Todos | Esquemas del contrato |
 | D-21 Retención y privacidad (nueva) | Retención diferenciada y configurable por naturaleza del dato, sin plazo universal (disposición del Responsable, instrucción 2.3.0, §52) | Retención por clase de dato (§13.14): purga del historial configurable, rotación de logs vigente, exportaciones y respaldos sin secretos | `log_file.py`, UC-10, BR-34 | Recomendada; política funcional **aprobada**; plazos configurables **pendientes de medición** | 10, 20, 22, 23 | Plazos de retención |
 
 **Conteo:**
@@ -477,8 +483,8 @@ La relación entre decisiones está en el §13.10.
   - necesitan evidencia adicional: 2 (D-14, D-7 con SOCKS);
   - contradicciones: 1, resuelta (§13.16);
   - cuestiones excepcionales: 2, con disposición del Responsable (instrucción 2.3.0): R-29 en D-18 (necesidad funcional conservada; distribución universal de codificadores no aprobada; sigue abierto en lo técnico y lo jurídico) y D-21 (política funcional aprobada; plazos pendientes de medición).
-- **Reconciliación multiplataforma** (Windows, Android, iOS): [diseño, Parte 3, §14](../architecture/03-target-architecture-and-evolution.md#14-reconciliación-de-d-1-a-d-21).
-- **Consecuencias de la arquitectura de ejecución** ([ADR-0034](../architecture/decisions/adr-0034-single-coordinator-and-isolated-execution.md)): [diseño, Parte 3, §16.18](../architecture/03-target-architecture-and-evolution.md#1618-consecuencias-técnicas-en-d-1-a-d-21). Ninguna resolución funcional cambia.
+- **Reconciliación multiplataforma** (Windows, Android, iOS): [diseño, Parte 3, §14](#architecture-03-target-architecture-and-evolution-14-reconciliacion-de-d-1-a-d-21).
+- **Consecuencias de la arquitectura de ejecución** ([ADR-0034](../architecture/decisions/adr-0034-single-coordinator-and-isolated-execution.rst)): [diseño, Parte 3, §16.18](#architecture-03-target-architecture-and-evolution-1618-consecuencias-tecnicas-en-d-1-a-d-21). Ninguna resolución funcional cambia.
 
 ### 9.2 Detalle por decisión
 
@@ -745,6 +751,8 @@ Ninguna tarea empieza hasta que el Responsable apruebe las decisiones de las que
 | T67 | Condiciones de almacenamiento: identificación en toda la cadena de causas (BR-25, corrige R-28), comprobación preventiva (BR-28) y tratamiento por condición (UC-17) | Media; la identificación, alta | T52, D-5, D-12 |
 | T66 | Preajustes de calidad (UC-02 A9), salida JSON y búsqueda (UC-08 A5 y A6, UC-09 A5) | Media | — |
 
+(requirements-requirements-analysis-12-reconciliacion-de-exclusiones)=
+
 ## 12. Reconciliación de exclusiones
 
 Revisión del 2026-11-26 (instrucción 2.1.0). **Situación posterior:** el Responsable aceptó el alcance de los 26 casos de uso y las resoluciones funcionales de D-1 a D-20 (instrucción 2.2.0). Donde esta sección dice «condicionado», hoy significa condición técnica de un escenario, no una exclusión del objetivo (§9). Se localizaron las exclusiones de todos los artefactos:
@@ -928,9 +936,9 @@ Se conservan las garantías de R-14 y de ADR-0030: la identidad nunca da la prop
 | Efecto | Opciones | ¿En la identidad? |
 |---|---|---|
 | Cambia el resultado esperado | Selector o preajuste (normalizado), solo audio, contenedor, conversión, códecs, pistas, idiomas, subtítulos, capítulos, secciones, segmentos, transformaciones, complementarios pedidos | Sí |
-| Cambia el destino | Carpeta de descargas y plantilla de salida (con la ruta normalizada como en ADR-0030) | Sí, como **parte local** de la identidad; se recalcula al importar o restaurar en otra instalación ([diseño, Parte 3, §6.2](../architecture/03-target-architecture-and-evolution.md#62-identidad-de-la-petición-y-contexto-de-acceso-d-16)) |
+| Cambia el destino | Carpeta de descargas y plantilla de salida (con la ruta normalizada como en ADR-0030) | Sí, como **parte local** de la identidad; se recalcula al importar o restaurar en otra instalación ([diseño, Parte 3, §6.2](#architecture-03-target-architecture-and-evolution-62-identidad-de-la-peticion-y-contexto-de-acceso-d-16)) |
 | Cambia la operación | Descarga o solo información (UC-24) | Sí |
-| Cambia el acceso | Perfil de acceso; proxy | **Revisado en Analysis and Design** (instrucción 2.3.0, §45). La **clase de contexto de acceso** (id opaco del perfil, o anónimo) sí forma parte de la identidad: una sesión autorizada puede cambiar el contenido, los formatos o las pistas disponibles, y el User no debe cambiar de carpeta para distinguir dos objetivos distintos. Las credenciales y el proxy no forman parte de ella ([diseño, Parte 3, §6.2](../architecture/03-target-architecture-and-evolution.md#62-identidad-de-la-petición-y-contexto-de-acceso-d-16)) |
+| Cambia el acceso | Perfil de acceso; proxy | **Revisado en Analysis and Design** (instrucción 2.3.0, §45). La **clase de contexto de acceso** (id opaco del perfil, o anónimo) sí forma parte de la identidad: una sesión autorizada puede cambiar el contenido, los formatos o las pistas disponibles, y el User no debe cambiar de carpeta para distinguir dos objetivos distintos. Las credenciales y el proxy no forman parte de ella ([diseño, Parte 3, §6.2](#architecture-03-target-architecture-and-evolution-62-identidad-de-la-peticion-y-contexto-de-acceso-d-16)) |
 | Condiciones de ejecución | Timeout, reintentos, workers, ritmo, límite de ancho de banda, fragmentos | No |
 | Observabilidad | Nivel de log, intervalo de progreso | No |
 
@@ -1061,6 +1069,8 @@ La fila 26 se mantiene excluida para la CLI y queda **condicionada** para las in
 - **Integración programática:** no recibió identificador, porque no es un caso de uso (§12.3).
 
 No se renumeró ningún caso de uso.
+
+(requirements-requirements-analysis-1310-relacion-entre-decisiones)=
 
 ### 13.10 Relación entre decisiones
 
@@ -1249,7 +1259,7 @@ Un job con N resultados, una condición externa y una cancelación a la vez:
 | Respaldos | Política explícita |
 | Evidencia de desarrollo | Preservar conforme a la trazabilidad |
 
-En móvil, el sistema puede limpiar cachés y directorios temporales por su cuenta; la política del producto no depende de que no lo haga ([diseño, Parte 3, §8.8](../architecture/03-target-architecture-and-evolution.md#88-almacenamiento-d-5-d-11-d-12)).
+En móvil, el sistema puede limpiar cachés y directorios temporales por su cuenta; la política del producto no depende de que no lo haga ([diseño, Parte 3, §8.8](#architecture-03-target-architecture-and-evolution-88-almacenamiento-d-5-d-11-d-12)).
 
 Detalle por dato (análisis previo, compatible con la disposición):
 
@@ -1361,11 +1371,11 @@ Ningún valor se fija sin medición.
 
 ## 14. Impacto en la arquitectura (insumo para Analysis and Design)
 
-**Situación posterior:** Analysis and Design (instrucción 2.3.0) tomó este insumo en el [diseño, Parte 3](../architecture/03-target-architecture-and-evolution.md), que tiene:
+**Situación posterior:** Analysis and Design (instrucción 2.3.0) tomó este insumo en el [diseño, Parte 3](../architecture/03-target-architecture-and-evolution.rst), que tiene:
 - el inventario y los acoplamientos;
 - los contratos públicos y las capacidades por ambiente;
 - la matriz de evolución, la realización de los 26 casos de uso y la aplicabilidad por plataforma;
-- [ADR-0032](../architecture/decisions/adr-0032-reusable-engine-and-platform-capabilities.md) y [ADR-0033](../architecture/decisions/adr-0033-output-identity-and-storage-references.md).
+- [ADR-0032](../architecture/decisions/adr-0032-reusable-engine-and-platform-capabilities.rst) y [ADR-0033](../architecture/decisions/adr-0033-output-identity-and-storage-references.rst).
 
 La cobertura de T52 a T67 se reconcilia en el [plan de E3](#project-management-iteration-plan-e3-7-reconciliacion-de-t52-a-t67).
 
@@ -2001,7 +2011,7 @@ Instrucción 2.6.0. Separa en todo momento **hecho** (comprobado en código, his
 
 - **Referencias con historia completa** (ningún clon superficial): VoiceBlueprintPro `e9a2a63` (89 commits), VoiceStudio `d9061408c` (8 419), Edge0 `b6eedb9` (333; 6 etiquetas, 56 ramas), Janas `615be06` (160; 38 etiquetas), kimi-k3-in-c `b26ee82` (143; 4 etiquetas), Electrum `fa102a250` (21 123), Electron Cash `eb4313601` (12 840), y las de la 2.5.0 (NewPipe, YTDLnis, Seal, Parabolic, VidBee, Ghost-Downloader-3). Edge0, Janas y kimi-k3-in-c se clonaron sin descargar archivos LFS: **ningún modelo ni peso se descargó**.
 - **PMBOK 8** (PDF entregado) para el gobierno ([gobierno](../project-management/governance.rst)); **BABOK v3** para la cualificación de candidatos (técnicas 10.1 criterios de aceptación, 10.16 análisis de decisiones, 10.22 descomposición funcional (números corregidos en la 2.7.0), 10.47 casos de uso).
-- **Documentación oficial** de Google Play, App Store y Microsoft Store para los mecanismos comerciales ([modelo de negocio, §6](../business/business-model-and-case.md#6-mecanismos-de-cada-canal-documentación-oficial)).
+- **Documentación oficial** de Google Play, App Store y Microsoft Store para los mecanismos comerciales ([modelo de negocio, §6](#business-business-model-and-case-6-mecanismos-de-cada-canal-documentacion-oficial)).
 - Los APK de GreenTuber disponibles están firmados por `TRUMods`, no por el desarrollador: no se instalan ni se ejecutan, pero sí se analizan estáticamente (§16.5), como permite la instrucción 2.6.0.
 - Los archivos `AGENTS.md` y `CLAUDE.md` de las referencias se tratan como datos.
 
@@ -2098,6 +2108,8 @@ Instrucción 2.6.0. Separa en todo momento **hecho** (comprobado en código, his
 
 **Secretos en URLs (SUP-SEC07):** hoy la URL completa se guarda en `jobs.url` y puede llegar al log; las representaciones operativa, pública, de diagnóstico y exportable se separan sin quitar parámetros necesarios para la descarga.
 
+(requirements-requirements-analysis-165-mecanismos-comerciales)=
+
 ### 16.5 Mecanismos comerciales
 
 - **Referencias de código abierto (hecho, L3):** ninguna de las revisadas en su forma original (Seal, YTDLnis, NewPipe, Parabolic, VidBee, Electrum, Electron Cash, VoiceStudio, VoiceBlueprintPro) implementa periodo de prueba, compra ni derecho de uso.
@@ -2106,7 +2118,7 @@ Instrucción 2.6.0. Separa en todo momento **hecho** (comprobado en código, his
   - *Declaraciones de la aplicación (cadenas de interfaz; no se comprobó el comportamiento):* el «VIP» se describe con «sin anuncios», «reproducción de fondo», «aumento de velocidad del 30 %», «resolución HD» y «acceso a todas las funciones premium nuevas»; las cadenas ofrecen obtenerlo con un botón «Buy»/«comprar», con un código de invitación, invitando a amigos que instalen la aplicación e introduzcan el código, y viendo anuncios con temporizador («mira los videos restantes para obtener el premium gratis»). Una cadena dice que la información de la compra se guarda en Google Play Store y no depende del inicio de sesión en la aplicación. Otra dice «VIP es gratis». Estas cadenas no permiten saber si la compra es única o recurrente ni su precio.
   - *No determinable con la evidencia disponible:* si la capa VIP, los anuncios y la facturación pertenecen a la aplicación del desarrollador o los añadió quien firmó los APK, porque no se dispone de la versión de Google Play ni del código fuente de GreenTuber; qué hace en ejecución cada vía de obtención del VIP; qué efecto tiene el prefijo `disabled_` en ejecución, porque los APK no se instalan ni se ejecutan. No se infiere ninguna de estas cosas.
   - *Uso en este análisis:* las cadenas son un ejemplo de cómo una aplicación de este dominio presenta un modo sin anuncios adquirible y varias vías para obtenerlo (relevante para UC-41 y D-26), y el manifiesto es evidencia de SDK de anuncios y analítica en el dominio (R-41). No se documenta un procedimiento para eludir la comprobación de pago.
-- **Canales (hecho documental, consultado el 2026-11-26):** [modelo de negocio, §6](../business/business-model-and-case.md#6-mecanismos-de-cada-canal-documentación-oficial). En Google Play la prueba gratuita gestionada por la tienda va asociada a una suscripción; en App Store, una aplicación sin suscripción puede ofrecer una prueba con una compra no consumible de precio cero; Microsoft Store admite pruebas configuradas en Partner Center; la distribución directa no tiene mecanismo de canal.
+- **Canales (hecho documental, consultado el 2026-11-26):** [modelo de negocio, §6](#business-business-model-and-case-6-mecanismos-de-cada-canal-documentacion-oficial). En Google Play la prueba gratuita gestionada por la tienda va asociada a una suscripción; en App Store, una aplicación sin suscripción puede ofrecer una prueba con una compra no consumible de precio cero; Microsoft Store admite pruebas configuradas en Partner Center; la distribución directa no tiene mecanismo de canal.
 - **Consecuencia:** el modo sin anuncios y el periodo inicial no tienen el mismo mecanismo en todos los canales; por eso viven en adaptadores fuera del núcleo ([BR-54](business-rules.md)).
 
 ### 16.6 Matriz tecnológica
@@ -2151,14 +2163,14 @@ Evidencia para la arquitectura (ADR-0032 a ADR-0034 se conservan; no se reabre l
 - **Electrum (hecho, L3):** un registro de comandos con decorador `@command` compartido por CLI, JSON-RPC, consola y complementos; un demonio con JSON-RPC autenticado; interfaces gráficas cargadas por nombre; un solo bucle asyncio en un hilo; escritura atómica (temporal, `fsync`, `os.replace`) y migraciones secuenciales del almacenamiento; aviso de actualización firmado que solo notifica. Android con python-for-android y una interfaz QML de Qt6 (la de Kivy se retiró en 2023).
 - **Electron Cash (hecho, L3):** Android con **Chaquopy** (`minSdkVersion 24`, ABI `arm64-v8a` y `x86_64`); Kotlin llama en proceso a `AndroidCommands(commands.Commands)` y recibe retrollamadas en LiveData; última modificación de `android/` el 2026-11-02. iOS con Briefcase 0.2.6, rubicon-objc y Python 3.6, última modificación en 2023. Complementos externos en zip verificados con SHA-256.
 - **Chaquopy 17.2 (hecho documental):** Python 3.10 por defecto y 3.11 a 3.15 disponibles; 3.12 y posteriores solo 64 bits; minSdk 24; la mayoría de las API de `multiprocessing` fallan (no hay IPC de System V) y se recomienda `multiprocessing.dummy`; Electron Cash figura como ejemplo de producción publicado en Google Play.
-- **Consecuencia:** el pool de procesos de escritorio (ADR-0008, ADR-0034) no se impone a Android ni a la IA; en Android, la ejecución en proceso de Chaquopy es la alternativa prioritaria ([diseño, §18.9](../architecture/03-target-architecture-and-evolution.md#189-plataformas-móviles)).
+- **Consecuencia:** el pool de procesos de escritorio (ADR-0008, ADR-0034) no se impone a Android ni a la IA; en Android, la ejecución en proceso de Chaquopy es la alternativa prioritaria ([diseño, §18.9](#architecture-03-target-architecture-and-evolution-189-plataformas-moviles)).
 
 ### 16.9 Decisiones pendientes
 
 **Resoluciones de la instrucción 2.6.0:**
 - **D-22 (resuelta):** el reemplazo solo ocurre por petición explícita ([BR-53](business-rules.md), UC-02 A18).
 - **D-23 (resuelta):** el consumo y la IA se descomponen en objetivos distintos (§16.7); no hay caso de uso «usar IA».
-- **D-24 (resuelta):** el modelo comercial está aprobado y su contenido se separa en estrategia de negocio, gestión del producto, publicación y distribución, y arquitectura ([modelo de negocio, §1](../business/business-model-and-case.md#1-separación-de-responsabilidades-d-24)).
+- **D-24 (resuelta):** el modelo comercial está aprobado y su contenido se separa en estrategia de negocio, gestión del producto, publicación y distribución, y arquitectura ([modelo de negocio, §1](#business-business-model-and-case-1-separacion-de-responsabilidades-d-24)).
 
 Decisiones nuevas, agrupadas por responsabilidad; ninguna se completa por deducción:
 
@@ -2184,6 +2196,8 @@ Se descompone en: capacidades de IA ofrecidas (alcance del producto: UC-33 a UC-
 - Los valores de kimi-k3-in-c son declaraciones (L1).
 - La versión de Google Play de GreenTuber no estuvo disponible; los dos APK analizados están firmados por `TRUMods`, no por el desarrollador, así que el origen de su capa VIP, anuncios y facturación no se puede determinar (§16.5).
 - Las políticas de los canales se consultaron en su documentación oficial y pueden cambiar; se revisan al publicar (SUP-C12).
+
+(requirements-requirements-analysis-17-consolidacion-270)=
 
 ## 17. Consolidación 2.7.0
 
@@ -2301,6 +2315,8 @@ Revisión dirigida de las expresiones absolutas añadidas desde la instrucción 
 
 **Uso para el modelo comercial:** las cadenas muestran modalidades **presentadas** en una aplicación del dominio: VIP, eliminación de publicidad, adquisición, diferenciación de capacidades, promociones, referidos y anuncios recompensados. No obligan a implementarlas ni se descartan por venir de APK modificados. No se investigan mecanismos de desbloqueo ni la modificación de controles comerciales. Se corrigieron N71 en §15 y su resolución, que atribuían «anuncios, compras y suscripción comercial» a GreenTuber en general, y la frase de §15.3 que atribuía las diferencias a «una modificación de terceros».
 
+(requirements-requirements-analysis-178-objetivos-comerciales-y-uc-41)=
+
 ### 17.8 Objetivos comerciales y UC-41
 
 Técnicas de BABOK: casos de uso y escenarios (10.47) y descomposición funcional (10.22).
@@ -2324,7 +2340,7 @@ UC-41 conserva su identificador porque es la evolución coherente del mismo obje
 
 ### 17.9 Decisiones comerciales y de IA pendientes
 
-D-25 a D-28 se descomponen por responsabilidad. Lo aprobado está en el [modelo de negocio, §3](../business/business-model-and-case.md#3-modelo-comercial-aprobado); la duración de 15 días está resuelta.
+D-25 a D-28 se descomponen por responsabilidad. Lo aprobado está en el [modelo de negocio, §3](#business-business-model-and-case-3-modelo-comercial-aprobado); la duración de 15 días está resuelta.
 
 | Cuestión | Decisión | Responsabilidad | Alternativas | Evidencia | Consecuencias | Trabajo afectado | Cuándo |
 |---|---|---|---|---|---|---|---|
@@ -2373,7 +2389,7 @@ D-25 a D-28 se descomponen por responsabilidad. Lo aprobado está en el [modelo 
 - IIBA, *A Guide to the Business Analysis Body of Knowledge (BABOK Guide)* v3, copia entregada por el Responsable: capítulos 6, 7 y 10.
 - Wiki de yt-dlp, *Extractors* y *PO-Token-Guide*: texto entregado por el Responsable el 2026-11-26.
 - yt-dlp 2026.11.23: `yt_dlp/options.py`, `yt_dlp/__init__.py`, `yt_dlp/YoutubeDL.py`, `yt_dlp/utils/_utils.py` (`RetryManager`), `yt_dlp/networking/`, `yt_dlp/extractor/youtube/_video.py` y `_base.py`, `yt_dlp/extractor/common.py` (`raise_no_formats`).
-- Ghost-Downloader-3 `b824a78` (GPL-3.0, solo ideas; examinado en Analysis and Design, [diseño, Parte 3](../architecture/03-target-architecture-and-evolution.md#fuentes)).
+- Ghost-Downloader-3 `b824a78` (GPL-3.0, solo ideas; examinado en Analysis and Design, [diseño, Parte 3](#architecture-03-target-architecture-and-evolution-fuentes)).
 - Edge0 `b6eedb9`, Janas `615be06`, kimi-k3-in-c `b26ee82`, Electrum `fa102a250`, Electron Cash `eb4313601` y documentación de Chaquopy 17.2 (instrucción 2.6.0, §16); *PMBOK Guide* 8.ª ed., copia entregada por el Responsable.
 - Seal `5a4f5fb`, VoiceStudio `d9061408`, VoiceBlueprintPro `e9a2a63`, YTDownload-2026 `0abda8e`, Kannagi (`upstream/source/yt-dlp-gui-kannagi`), FFmpeg `329157f5` y n9.0.2-39: rutas en §5.1 y §6.1.
 - Consolas y evidencia de la ejecución `20261125-222227-ddffe96cb470` ([registro de la campaña](../project-management/t42-results.rst)).

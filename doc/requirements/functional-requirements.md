@@ -299,8 +299,8 @@ Recuentos del 2026-11-27 sobre las especificaciones y catálogos (`check_require
 | Reglas de negocio | 55 vigentes (30 restricciones, 9 inferencias, 8 desencadenadores, 6 hechos, 2 cálculos; 15 compuestas) y 2 versiones retiradas | [Clasificación](requirements-classification.md) |
 | Restricciones | 13 SUP de restricción (`SUP-C`), 30 BR de restricción, 38 ADR | Una restricción limita alternativas; no es una obligación funcional |
 | Requisitos existentes | 5 objetivos, 7 BReq, 76 SUP, 133 FR preliminares | — |
-| Estados | 5 modelos de estado (2 modelados, 3 brechas G-01 a G-03); 7 estados del job | [Comportamiento, §1](../analysis/behavior-models.md#1-modelos-de-estados) |
-| Interacciones | 6 secuencias modeladas; brecha G-04 | [Comportamiento, §2](../analysis/behavior-models.md#2-modelos-de-interacción) |
+| Estados | 5 modelos de estado (2 modelados, 3 brechas G-01 a G-03); 7 estados del job | [Comportamiento, §1](#analysis-behavior-models-1-modelos-de-estados) |
+| Interacciones | 6 secuencias modeladas; brecha G-04 | [Comportamiento, §2](#analysis-behavior-models-2-modelos-de-interaccion) |
 | Criterios de aceptación | 137 | Dentro de cada especificación |
 
 (requirements-functional-requirements-53-procedimiento-70)=
@@ -376,7 +376,7 @@ Instrucción ehangor 1.2.0, §84, 2026-11-27. Las diecisiete dimensiones de la i
 | Paso | Qué se hace | Salida | Criterio de que se hizo bien |
 |---|---|---|---|
 | 15. Reglas por tipo | Cada BR que el UC cita se trata según su tipo ([clasificación](requirements-classification.md#2-reglas-de-negocio)): restricción → `CONSTRAINS`; inferencia → condición del FR o clasificación; desencadenador → flujo y sus FR; hecho → vocabulario; cálculo → FR propio si ningún FR la aplica, o condición del que la aplica | Disposición de cada regla citada | Ninguna regla citada sin disposición; ninguna restricción convertida en FR |
-| 16. Estados | Cada transición del [modelo de estados](../analysis/behavior-models.md#1-modelos-de-estados) que el paso provoca se identifica con su estado de origen y de destino; si el modelo es una brecha (G-01 a G-03), la obligación queda condicionada | Transiciones que el FR realiza | Una transición por obligación; ninguna transición inexistente en el modelo |
+| 16. Estados | Cada transición del [modelo de estados](#analysis-behavior-models-1-modelos-de-estados) que el paso provoca se identifica con su estado de origen y de destino; si el modelo es una brecha (G-01 a G-03), la obligación queda condicionada | Transiciones que el FR realiza | Una transición por obligación; ninguna transición inexistente en el modelo |
 | 17. Interacciones y capacidades | La obligación aparece en la secuencia del flujo (si existe) y pertenece a la capacidad del UC | Correspondencia o hallazgo | Una obligación fuera de su capacidad o sin participante en la secuencia se registra, no se fuerza |
 | 18. Responsabilidad e identidad | Se decide a qué tipo pertenece lo que el paso contiene: FR, SUP, BR, parámetro, garantía del UC, interacción del actor o nada; a cada FR nuevo se le asigna un identificador independiente de la posición (§6.1) y se registra su correspondencia con el histórico | Disposición del paso y de cada histórico | Cada paso del sistema con disposición; ningún identificador nuevo repetido |
 

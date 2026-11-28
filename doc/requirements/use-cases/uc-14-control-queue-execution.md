@@ -9,7 +9,7 @@
 - **Verificación:** sin evidencia de implementación; la especificación está verificada por inspección y por `tools/requirements/check_requirements_model.py`.
 - **Ampliaciones aceptadas (instrucción 2.6.0):** A7, A8, A9 y E2, propuestas en la 2.5.0; [análisis de requisitos, §15](../requirements-analysis.md#15-descubrimiento-funcional-250).
 - **Origen:**
-  - referencias: Seal (estados reanudables de sus tareas) y la interfaz gráfica futura que reutilizará el motor ([visión](../../product/vision.md));
+  - referencias: Seal (estados reanudables de sus tareas) y la interfaz gráfica futura que reutilizará el motor ([visión](../../product/vision.rst));
   - análisis de continuidad: [análisis de requisitos, §7](../requirements-analysis.md#7-continuidad-reintentos-y-recuperación).
 - **Historial:** antes "Pausar y continuar la cola". El nombre describía la solución; la necesidad es controlar temporalmente la ejecución.
 

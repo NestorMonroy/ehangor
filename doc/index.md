@@ -6,11 +6,11 @@ Cada sección tiene una responsabilidad principal. Las secciones se ordenan desd
 
 | Sección | Responsabilidad | Autoridad |
 |---|---|---|
-| [Negocio](business/index.md) | Objetivos de negocio, modelo de negocio, propuesta de valor y modelo comercial | Responsable |
-| [Producto](product/index.md) | Visión, alcance y hoja de ruta del producto | Responsable |
-| [Análisis](analysis/index.md) | Modelos de análisis: contexto, actores, procesos, capacidades, dominio, estados e interacciones | Analista, con aprobación del Responsable |
+| [Negocio](business/index.rst) | Objetivos de negocio, modelo de negocio, propuesta de valor y modelo comercial | Responsable |
+| [Producto](product/index.rst) | Visión, alcance y hoja de ruta del producto | Responsable |
+| [Análisis](analysis/index.rst) | Modelos de análisis: contexto, actores, procesos, capacidades, dominio, estados e interacciones | Analista, con aprobación del Responsable |
 | [Requisitos](requirements/index.md) | Reglas de negocio, requisitos de negocio, casos de uso, requisitos funcionales y suplementarios, trazabilidad | Analista, con aprobación del Responsable |
-| [Arquitectura](architecture/index.md) | Diseño implementado, arquitectura objetivo y registro de decisiones (ADR) | Arquitecto |
+| [Arquitectura](architecture/index.rst) | Diseño implementado, arquitectura objetivo y registro de decisiones (ADR) | Arquitecto |
 | [Ingeniería](engineering/index.rst) | Caso de desarrollo y procedimientos técnicos | Arquitecto |
 | [Gestión del proyecto](project-management/index.rst) | Gobernanza, riesgos, planes de iteración, sucesión desde el predecesor | Responsable |
 | [Calidad](quality/index.rst) | Experimentos y evidencia de cualificación | Evaluador y Arquitecto |

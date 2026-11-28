@@ -2,7 +2,7 @@
 
 - **Fase RUP:** Elaboración
 - **Versión:** 3.5 (2026-11-27; ehangor 1.0.0: requisitos de UC-01 con la build gestionada de ffmpeg, ADR-0038; comando `ehangor`). 3.4 (2026-11-26; instrucción 2.7.0: UC-33 a UC-40 aceptados, 38 casos de uso aceptados; UC-41 reconciliado como «Adquirir acceso a la aplicación»; candidatos UC-42 y UC-43, §4.3). 3.3 (2026-11-26; instrucción 2.6.0: UC-29 a UC-32 aceptados, 30 casos de uso aceptados; candidatos UC-33 a UC-41 con horizonte futuro, §4.3). 3.2 (2026-11-26; casos de uso candidatos UC-29 a UC-32 y ampliaciones propuestas, §4.3, instrucción 2.5.0). 3.1 (2026-11-26; trazabilidad con la realización arquitectónica y la aplicabilidad por plataforma). 3.0 (2026-11-26; **alcance de los 26 casos de uso aceptado por el Responsable**). 2.1: reconciliación de exclusiones, UC-18 a UC-28. 2.0 (2026-11-26; consolidación del modelo de requisitos). La 1.1 era la auditoría previa a la aceptación (T49).
-- **Términos:** [vocabulario](../architecture/00-vocabulary.md)
+- **Términos:** [vocabulario](../architecture/00-vocabulary.rst)
 - **Razonamiento y evidencia:** [análisis de requisitos](requirements-analysis.md)
 
 ---
@@ -173,6 +173,8 @@ UC-03 y UC-04 los inicia el User con `run`; se ejecutan dentro de la cola y se c
 
 ---
 
+(requirements-use-case-model-4-casos-de-uso)=
+
 ## 4. Casos de uso
 
 | ID | Caso de uso | Comando | Arquitectura | Estado | Especificación |
@@ -197,13 +199,13 @@ UC-03 y UC-04 los inicia el User con `run`; se ejecutan dentro de la cola y se c
 | UC-18 | Administrar perfiles de descarga | `profile` | No | Aceptado; sin implementar (D-19, cualificada) | [Completa](use-cases/uc-18-manage-download-profiles.md) |
 | UC-19 | Administrar perfiles de acceso autorizado | `access` | **Sí:** ciclo de vida de credenciales | Aceptado; sin implementar (D-1, D-7); A10 con condición técnica | [Completa](use-cases/uc-19-manage-authorized-access-profiles.md) |
 | UC-20 | Administrar la configuración | `config` | No | Aceptado; parcial | [Completa](use-cases/uc-20-manage-application-configuration.md) |
-| UC-21 | Programar la ejecución de la cola | `schedule` | **Sí:** programación persistida y lanzador por plataforma (D-13; [Parte 3, §8.5](../architecture/03-target-architecture-and-evolution.md#85-programación-d-13)) | Aceptado; sin implementar (D-13) | [Completa](use-cases/uc-21-schedule-queue-execution.md) |
+| UC-21 | Programar la ejecución de la cola | `schedule` | **Sí:** programación persistida y lanzador por plataforma (D-13; [Parte 3, §8.5](#architecture-03-target-architecture-and-evolution-85-programacion-d-13)) | Aceptado; sin implementar (D-13) | [Completa](use-cases/uc-21-schedule-queue-execution.md) |
 | UC-22 | Exportar e importar la cola y el historial | `export`, `import` | **Sí:** formato de intercambio | Aceptado; sin implementar (D-16, D-21) | [Completa](use-cases/uc-22-export-and-import-queue.md) |
 | UC-23 | Respaldar y restaurar la cola | `backup`, `restore` | **Sí:** copia coherente | Aceptado; parcial (UC-06 A8) | [Completa](use-cases/uc-23-back-up-and-restore-queue.md) |
 | UC-24 | Obtener la información complementaria de un contenido | `enqueue --info-only` | **Sí:** job sin resultado multimedia | Aceptado; sin implementar (D-15, D-16) | [Completa](use-cases/uc-24-retrieve-supplementary-media-information.md) |
 | UC-25 | Administrar los resultados descargados | `files` | **Sí:** registro de resultados | Aceptado; parcial (`output_path`) | [Completa](use-cases/uc-25-manage-downloaded-media.md) |
 | UC-26 | Verificar los resultados descargados | `verify` | No | Aceptado; sin implementar (D-9, D-15) | [Completa](use-cases/uc-26-verify-downloaded-media.md) |
-| UC-27 | Administrar las dependencias multimedia | `dependencies` | **Sí:** procedimiento cualificado y capacidades (D-8; [Parte 3, §8.7](../architecture/03-target-architecture-and-evolution.md#87-capacidades-del-ambiente)) | Aceptado; sin implementar (D-8); A2 con condición técnica | [Completa](use-cases/uc-27-manage-media-dependencies.md) |
+| UC-27 | Administrar las dependencias multimedia | `dependencies` | **Sí:** procedimiento cualificado y capacidades (D-8; [Parte 3, §8.7](#architecture-03-target-architecture-and-evolution-87-capacidades-del-ambiente)) | Aceptado; sin implementar (D-8); A2 con condición técnica | [Completa](use-cases/uc-27-manage-media-dependencies.md) |
 | UC-28 | Recibir avisos operativos | — (`run`) | No | Aceptado; sin implementar (D-14) | [Completa](use-cases/uc-28-receive-operational-notifications.md) |
 | UC-29 | Modificar jobs no terminados | `modify` | **Sí:** identidad de la petición, duplicados, compatibilidad de parciales | Aceptado (2.6.0); sin implementar | [Completa](use-cases/uc-29-modify-pending-jobs.md) |
 | UC-30 | Gestionar suscripciones a fuentes de contenido | `subscription` | **Sí:** fuente y contenido conocido en el modelo de información | Aceptado (2.6.0); sin implementar | [Completa](use-cases/uc-30-manage-content-subscriptions.md) |
@@ -222,7 +224,7 @@ UC-03 y UC-04 los inicia el User con `run`; se ejecutan dentro de la cola y se c
 
 ### 4.3 Casos de uso candidatos (instrucción 2.7.0)
 
-UC-33 a UC-40 están **aceptados** desde la 2.7.0 (tabla de §4): el objetivo y su flujo básico están en el alcance del producto; sus flujos alternativos y de excepción son propuestas pendientes de aprobación, y su asignación a entregas se decide en la [hoja de ruta](../product/product-roadmap.md). Quedan como candidatos, pendientes de aprobación del Responsable:
+UC-33 a UC-40 están **aceptados** desde la 2.7.0 (tabla de §4): el objetivo y su flujo básico están en el alcance del producto; sus flujos alternativos y de excepción son propuestas pendientes de aprobación, y su asignación a entregas se decide en la [hoja de ruta](../product/product-roadmap.rst). Quedan como candidatos, pendientes de aprobación del Responsable:
 
 | ID | Caso de uso | Comando previsto | Arquitectura | Estado | Especificación |
 |---|---|---|---|---|---|
@@ -245,7 +247,7 @@ Objetivos cualificados que **no** se convierten en casos de uso ([análisis, §1
 |---|---|---|
 | Clasificar un fallo e informar de él | [Catálogo de condiciones de fallo](failure-conditions.md), BR-22, SUP-U05 | UC-03, UC-04, UC-06, UC-09, UC-15 |
 | Condiciones externas y de almacenamiento | UC-11 (sitio y conectividad), UC-17 (almacenamiento); BR-01, BR-05, BR-08, BR-25 a BR-28 | UC-03, UC-04, UC-15 |
-| Propiedad de los archivos finales | BR-17, [ADR-0030](../architecture/decisions/adr-0030-final-file-ownership-claims.md) | UC-03, UC-06, UC-07, UC-10 |
+| Propiedad de los archivos finales | BR-17, [ADR-0030](../architecture/decisions/adr-0030-final-file-ownership-claims.rst) | UC-03, UC-06, UC-07, UC-10 |
 | Job requests desde otra terminal | SUP-C04 | UC-05, UC-07, UC-14 |
 | Cola ocupada por otro programa | UC-03 A10 | Todos los comandos |
 | Recogida de diagnóstico y limpieza de datos sensibles | SUP-O03, SUP-SEC01 | UC-01, UC-16, VUC-07 |
@@ -348,11 +350,11 @@ No hay una baseline validada en Windows posterior a la campaña T42.
 | UC-07 | `job_queue`, `job_storage` | `job_queue/retry_job.py`, `job_queue/run_queue.py` |
 | UC-08, UC-09 | `job_queue`, `job_storage` | `job_queue/list_jobs.py` (`ListJobs`, `ShowJob`) |
 | UC-10 | `job_queue`, `job_storage`, `media_extraction` (parciales y reclamaciones) | `job_queue/purge_finished_jobs.py` |
-| UC-11, UC-14, UC-17 (propuestos) | `job_queue`, `workers`, `media_extraction`, `job_storage` | `job_queue/run_queue.py` (planificación y aplazamientos); clasificación en `media_extraction` ([ADR-0031](../architecture/decisions/adr-0031-site-waits-and-network-waits.md)) |
+| UC-11, UC-14, UC-17 (propuestos) | `job_queue`, `workers`, `media_extraction`, `job_storage` | `job_queue/run_queue.py` (planificación y aplazamientos); clasificación en `media_extraction` ([ADR-0031](../architecture/decisions/adr-0031-site-waits-and-network-waits.rst)) |
 | UC-15 | `media_extraction`, `command_line` | Definido en el diseño, Parte 3 |
 | UC-16 | `diagnostics`, `job_storage`, `command_line` | Definido en el diseño, Parte 3 |
 | UC-18 a UC-28 | Componentes actuales y propuestos en la realización de la Parte 3, §12 | Sin implementar |
 
-**Analysis and Design** (instrucción 2.3.0): la realización arquitectónica de los 26 casos de uso, con sus contratos, su estado de diseño y su aplicabilidad en Windows CLI, Windows GUI, Android e iOS, está en el [diseño, Parte 3, §12 y §13](../architecture/03-target-architecture-and-evolution.md#12-realización-de-los-26-casos-de-uso). El script de comprobación del modelo verifica que esas dos tablas cubren los 26 casos de uso con estados válidos. La matriz de completitud de §5 sigue siendo la del requisito y la implementación; el diseño y la plataforma no se duplican aquí.
+**Analysis and Design** (instrucción 2.3.0): la realización arquitectónica de los 26 casos de uso, con sus contratos, su estado de diseño y su aplicabilidad en Windows CLI, Windows GUI, Android e iOS, está en el [diseño, Parte 3, §12 y §13](#architecture-03-target-architecture-and-evolution-12-realizacion-de-los-26-casos-de-uso). El script de comprobación del modelo verifica que esas dos tablas cubren los 26 casos de uso con estados válidos. La matriz de completitud de §5 sigue siendo la del requisito y la implementación; el diseño y la plataforma no se duplican aquí.
 
 La trazabilidad por requisito (requisito, criterio, componentes, tareas, código, pruebas, evidencia, divergencias y pendientes en Windows) está en el [plan de E2, §8](#project-management-iteration-plan-e2-8-matriz-de-casos-de-uso-implementacion-y-validacion).

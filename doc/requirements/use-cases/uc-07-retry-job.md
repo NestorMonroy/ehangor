@@ -6,8 +6,8 @@
 - **Significativo para la arquitectura:** no (reutiliza las job requests de UC-05 y la reanudación de UC-06)
 - **Estado:** aceptado (Responsable, 2026-11-26). Implementación: los escenarios originales están implementados; los ampliados tienen la marca de su flujo (`[estado: …]`).
 - **Verificación:** escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, [registro](../../project-management/t42-results.rst)).
-- **Decisiones relacionadas:** [ADR-0010](../../architecture/decisions/adr-0010-sqlite-persistent-queue.md), [ADR-0030](../../architecture/decisions/adr-0030-final-file-ownership-claims.md)
-- **Diseño:** [Parte 2, §2.4 y §4.1](../../architecture/02-flows-persistence-and-operations.md#41-comandos)
+- **Decisiones relacionadas:** [ADR-0010](../../architecture/decisions/adr-0010-sqlite-persistent-queue.rst), [ADR-0030](../../architecture/decisions/adr-0030-final-file-ownership-claims.rst)
+- **Diseño:** [Parte 2, §2.4 y §4.1](#architecture-02-flows-persistence-and-operations-41-comandos)
 
 ## Breve descripción
 
@@ -33,7 +33,7 @@ El User vuelve a poner en la cola jobs que fallaron o que canceló. Como `cancel
 - **A4. El job dejó de ser reintentable antes de procesarse** `[estado: implementado]` (paso 4): por ejemplo, ya se reintentó con otra job request. La job request se marca procesada sin cambios; no se suma otro intento (idempotencia).
 - **A5. `run` no está en ejecución** `[estado: implementado]` (paso 3): la job request se procesa al arrancar el siguiente `run`.
 - **A6. El formato guardado ya no está disponible** `[estado: implementado]` (paso 5): como UC-06 A1.
-- **A7. Otro job ya es dueño del nombre final** `[estado: implementado]` (paso 5): el job vuelve a fallar con `FILESYSTEM` sin tocar el archivo ajeno ([ADR-0030](../../architecture/decisions/adr-0030-final-file-ownership-claims.md)).
+- **A7. Otro job ya es dueño del nombre final** `[estado: implementado]` (paso 5): el job vuelve a fallar con `FILESYSTEM` sin tocar el archivo ajeno ([ADR-0030](../../architecture/decisions/adr-0030-final-file-ownership-claims.rst)).
 - **A8. Job con resultados parciales** `[estado: ausente]` (paso 5; D-15): al reintentar, solo se producen los resultados obligatorios que faltan o que no superan la verificación; los completos y propios se conservan.
 
 ## Excepciones
@@ -62,7 +62,7 @@ El User vuelve a poner en la cola jobs que fallaron o que canceló. Como `cancel
 
 ## Requisitos especiales
 
-- `retry` solo crea job requests; nunca cambia estados ([Parte 2, §2.4](../../architecture/02-flows-persistence-and-operations.md#24-escritura-desde-varios-procesos)).
+- `retry` solo crea job requests; nunca cambia estados ([Parte 2, §2.4](#architecture-02-flows-persistence-and-operations-24-escritura-desde-varios-procesos)).
 - Reintentar nunca descarga de nuevo un contenido `COMPLETED` ni crea descargas duplicadas.
 
 ## Reglas, requisitos y restricciones asociados

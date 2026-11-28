@@ -4,9 +4,9 @@
 - **Actor principal:** User
 - **Disparador:** el User quiere usar el programa por primera vez, o tras actualizar el clon.
 - **Significativo para la arquitectura:** sí
-- **Estado:** aceptado (Responsable, 2026-11-26); pasos 1 y 6 y flujos A1, A2, A4 y A5 revisados el 2026-11-27 por [ADR-0038](../../architecture/decisions/adr-0038-ffmpeg-outside-the-repository.md) (ffmpeg fuera del repositorio), sin cambiar el objetivo ni los identificadores. Implementación: los escenarios originales están implementados; los ampliados tienen la marca de su flujo (`[estado: …]`).
+- **Estado:** aceptado (Responsable, 2026-11-26); pasos 1 y 6 y flujos A1, A2, A4 y A5 revisados el 2026-11-27 por [ADR-0038](../../architecture/decisions/adr-0038-ffmpeg-outside-the-repository.rst) (ffmpeg fuera del repositorio), sin cambiar el objetivo ni los identificadores. Implementación: los escenarios originales están implementados; los ampliados tienen la marca de su flujo (`[estado: …]`).
 - **Verificación:** escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, [registro](../../project-management/t42-results.rst)).
-- **Decisiones relacionadas:** [ADR-0003](../../architecture/decisions/adr-0003-packaging-with-uv-and-pyproject.md), [ADR-0005](../../architecture/decisions/adr-0005-vendored-ffmpeg-lgpl-shared.md) (reemplazada por [ADR-0038](../../architecture/decisions/adr-0038-ffmpeg-outside-the-repository.md)), [ADR-0006](../../architecture/decisions/adr-0006-ffmpeg-resolution-and-verification.md), [ADR-0018](../../architecture/decisions/adr-0018-ffmpeg-build-selection.md), [ADR-0020](../../architecture/decisions/adr-0020-repository-branching-and-lfs.md)
+- **Decisiones relacionadas:** [ADR-0003](../../architecture/decisions/adr-0003-packaging-with-uv-and-pyproject.rst), [ADR-0005](../../architecture/decisions/adr-0005-vendored-ffmpeg-lgpl-shared.rst) (reemplazada por [ADR-0038](../../architecture/decisions/adr-0038-ffmpeg-outside-the-repository.rst)), [ADR-0006](../../architecture/decisions/adr-0006-ffmpeg-resolution-and-verification.rst), [ADR-0018](../../architecture/decisions/adr-0018-ffmpeg-build-selection.rst), [ADR-0020](../../architecture/decisions/adr-0020-repository-branching-and-lfs.rst)
 
 ## Breve descripción
 
@@ -15,7 +15,7 @@ El User obtiene el proyecto, prepara el entorno con uv y comprueba que ffmpeg, f
 ## Precondiciones
 
 - Windows 10/11 x64.
-- Smart App Control desactivado o en modo de evaluación ([ADR-0026](../../architecture/decisions/adr-0026-smart-app-control-precondition.md)).
+- Smart App Control desactivado o en modo de evaluación ([ADR-0026](../../architecture/decisions/adr-0026-smart-app-control-precondition.rst)).
 - uv instalado (por ejemplo, `winget install astral-sh.uv`).
 - Git instalado, si el proyecto se obtiene con `git clone`.
 - Conexión a internet.
@@ -40,7 +40,7 @@ El User obtiene el proyecto, prepara el entorno con uv y comprueba que ffmpeg, f
 - **A4. ffmpeg desde `PATH`** `[estado: implementado]` (paso 6): no hay ruta configurada ni build gestionada para el sistema (en Linux la build gestionada, de Windows, no aplica), pero sí un ffmpeg en el `PATH`. El sistema lo usa y avisa de que su versión no está validada.
 - **A5. Binario corrupto** `[estado: implementado]` (paso 7): el SHA-256 no coincide con el registrado en el manifiesto o el binario no responde a `-version`. El sistema lo indica y termina con código `2`.
 - **A6. Configuración no válida** `[estado: implementado]` (paso 5): el sistema indica la clave y el valor no válidos y termina con código `2`.
-- **A7. Smart App Control activado** `[estado: implementado]` (paso 2 o posteriores): Windows bloquea `uv.exe`, o un binario sin firmar del proyecto, con el mensaje "Una directiva de Control de aplicaciones bloqueó este archivo". El sistema no llega a ejecutarse, así que no puede informar; el User comprueba la precondición ([ADR-0026](../../architecture/decisions/adr-0026-smart-app-control-precondition.md)).
+- **A7. Smart App Control activado** `[estado: implementado]` (paso 2 o posteriores): Windows bloquea `uv.exe`, o un binario sin firmar del proyecto, con el mensaje "Una directiva de Control de aplicaciones bloqueó este archivo". El sistema no llega a ejecutarse, así que no puede informar; el User comprueba la precondición ([ADR-0026](../../architecture/decisions/adr-0026-smart-app-control-precondition.rst)).
 - **A8. La base de datos no se puede abrir o una migración falla** `[estado: implementado]` (paso 8): la migración se deshace (la base de datos queda en su última versión completa) y se cierra la conexión. `diagnose` muestra la comprobación `database` como fallida, con la causa, y termina con código `2`; los demás comandos indican la ruta y la causa sin traza y terminan con código `1` (si otro proceso la tiene ocupada más allá de `busy_timeout`, `the queue is busy`).
 - **A9. Sin conexión** `[estado: ausente]` ([UC-11](uc-11-preserve-jobs-under-external-conditions.md) A2): `diagnose` resuelve el nombre de los sitios configurados (por defecto, `www.youtube.com`) sin descargar nada; si falla, muestra la comprobación `network` como aviso, no como fallo, porque el entorno está instalado.
 - **A10. Destino o estado no utilizables** `[estado: ausente]`: `diagnose` comprueba que `download_directory` y `state_directory` existen, admiten escritura y tienen espacio libre por encima del margen configurado ([BR-28](../business-rules.md)), con la misma comprobación que hace `run` antes de enviar un job ([UC-17](uc-17-preserve-work-under-storage-failures.md) paso 2). Si una carpeta aún no existe, el espacio se mide en la unidad de su antecesor existente más cercano. Si no, muestra la carpeta y la causa. Una carpeta sin permiso es un fallo; poco espacio, un aviso. Origen: la comprobación previa del destino de VoiceStudio y la medición del espacio de VoiceBlueprintPro.

@@ -19,7 +19,7 @@
 
 ## 2. Relaciones
 
-- **JUSTIFIES:** cada BReq tiene un objetivo candidato que lo justifica ([objetivos de negocio](../business/business-objectives.md)).
+- **JUSTIFIES:** cada BReq tiene un objetivo candidato que lo justifica ([objetivos de negocio](../business/business-objectives.rst)).
 - **INFLUENCES:** las reglas de la columna «Influido por» condicionan lo que el BReq puede pretender; no se derivan de él ni él de ellas.
 - **SATISFIES:** cada caso de uso de la columna «Satisfecho por» contribuye al BReq; un caso de uso puede contribuir a varios (por ejemplo, UC-23 a BReq-01 y a la portabilidad).
 - **GENERATES:** los BReq no generaron casos de uso nuevos en esta instrucción: todos los comportamientos que satisfacen ya estaban aceptados o eran candidatos.

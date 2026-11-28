@@ -7,8 +7,8 @@
 - **Significativo para la arquitectura:** sí (recorre todos los componentes)
 - **Estado:** aceptado (Responsable, 2026-11-26). Implementación: los escenarios originales están implementados; los ampliados tienen la marca de su flujo (`[estado: …]`).
 - **Verificación:** escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, [registro](../../project-management/t42-results.rst)).
-- **Decisiones relacionadas:** [ADR-0008](../../architecture/decisions/adr-0008-process-based-worker-pool.md), [ADR-0010](../../architecture/decisions/adr-0010-sqlite-persistent-queue.md), [ADR-0013](../../architecture/decisions/adr-0013-process-tree-terminator-abstraction.md)
-- **Diseño:** [Parte 2, §1.2 y §1.3](../../architecture/02-flows-persistence-and-operations.md#13-descarga)
+- **Decisiones relacionadas:** [ADR-0008](../../architecture/decisions/adr-0008-process-based-worker-pool.rst), [ADR-0010](../../architecture/decisions/adr-0010-sqlite-persistent-queue.rst), [ADR-0013](../../architecture/decisions/adr-0013-process-tree-terminator-abstraction.rst)
+- **Diseño:** [Parte 2, §1.2 y §1.3](#architecture-02-flows-persistence-and-operations-13-descarga)
 
 ## Breve descripción
 
@@ -42,7 +42,7 @@ El User ejecuta la cola. El sistema toma un job pendiente, descubre que la URL e
 - **A4. El worker muere sin publicar un evento final** `[estado: implementado]` (pasos 5 a 11): el pool lo detecta, publica `JobFailed(WORKER_CRASHED)` y arranca otro worker.
 - **A5. `--keep-waiting`** `[estado: implementado]` (paso 12): el sistema no termina; espera jobs nuevos.
 - **A6. Reciclado** `[estado: implementado]` (paso 11): el worker alcanzó `max_jobs_per_worker`; termina limpiamente y el pool arranca un reemplazo.
-- **A7. El nombre final es de otro job, o ya existe un archivo que el job no escribió** `[estado: implementado]` (paso 7): plantilla sin `%(id)s`, título recortado, archivo del User o de un job purgado. El worker falla el job con `FILESYSTEM` antes de descargar, sin tocar ese archivo, y el mensaje indica moverlo o usar `%(id)s` ([ADR-0030](../../architecture/decisions/adr-0030-final-file-ownership-claims.md)).
+- **A7. El nombre final es de otro job, o ya existe un archivo que el job no escribió** `[estado: implementado]` (paso 7): plantilla sin `%(id)s`, título recortado, archivo del User o de un job purgado. El worker falla el job con `FILESYSTEM` antes de descargar, sin tocar ese archivo, y el mensaje indica moverlo o usar `%(id)s` ([ADR-0030](../../architecture/decisions/adr-0030-final-file-ownership-claims.rst)).
 - **A8. La descarga no deja un archivo final utilizable** `[estado: implementado]` (paso 11): sin ruta, dentro de la carpeta de parciales, inexistente o vacío. El job pasa a `FAILED` con `FILESYSTEM` y la carpeta de parciales se conserva. Un `JobCompleted` de una descarga sin ruta nunca deja el job `COMPLETED` (contrato de `JobCompleted`).
 - **A9. `Ctrl+C`** `[estado: implementado]` (pasos 4 a 11): interrupción, no cancelación; ver UC-05 A6.
 - **A11. El Media site restringe las peticiones** `[estado: ausente]` (pasos 4 a 10): extendido por [UC-11](uc-11-preserve-jobs-under-external-conditions.md) A1. Hoy el job falla con `UNAVAILABLE` o `NETWORK` (A2).

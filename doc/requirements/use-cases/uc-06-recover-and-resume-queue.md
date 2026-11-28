@@ -7,8 +7,8 @@
 - **Significativo para la arquitectura:** sí
 - **Estado:** aceptado (Responsable, 2026-11-26). Implementación: los escenarios originales están implementados; los ampliados tienen la marca de su flujo (`[estado: …]`).
 - **Verificación:** escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, [registro](../../project-management/t42-results.rst)).
-- **Decisiones relacionadas:** [ADR-0010](../../architecture/decisions/adr-0010-sqlite-persistent-queue.md)
-- **Diseño:** [Parte 2, §1.5](../../architecture/02-flows-persistence-and-operations.md#15-recuperación-y-reanudación)
+- **Decisiones relacionadas:** [ADR-0010](../../architecture/decisions/adr-0010-sqlite-persistent-queue.rst)
+- **Diseño:** [Parte 2, §1.5](#architecture-02-flows-persistence-and-operations-15-recuperacion-y-reanudacion)
 
 ## Breve descripción
 
@@ -33,11 +33,11 @@ Tras un cierre inesperado (corte de luz, cierre de la terminal, fallo), el User 
 - **A1. El formato guardado ya no está disponible** `[estado: implementado]` (paso 6): el worker reintenta una vez con el format selector original y publica `FormatSelected` con el nuevo formato. Al terminar con éxito, se eliminan los `.part` del formato anterior.
 - **A2. El job no tenía formato elegido** `[estado: implementado]` (paso 5): la interrupción ocurrió antes de `FormatSelected`; la descarga empieza de cero con el format selector original.
 - **A3. Archivos parciales borrados por el User** `[estado: implementado]` (paso 6): yt-dlp descarga desde el principio.
-- **A4. El cierre ocurrió después de mover el archivo final y antes de registrar `JobCompleted`** `[estado: defecto]` (paso 6): el job encuentra su propia reclamación y su archivo; yt-dlp lo da por descargado y el job termina `COMPLETED` sin descargar de nuevo ([ADR-0030](../../architecture/decisions/adr-0030-final-file-ownership-claims.md)). **Defecto (R-25):** antes, yt-dlp vuelve a extraer la información del sitio; si el sitio restringe o no hay conexión, el job falla aunque su archivo esté completo (T42, cola 5.7-r2; R-25). Ver A11.
+- **A4. El cierre ocurrió después de mover el archivo final y antes de registrar `JobCompleted`** `[estado: defecto]` (paso 6): el job encuentra su propia reclamación y su archivo; yt-dlp lo da por descargado y el job termina `COMPLETED` sin descargar de nuevo ([ADR-0030](../../architecture/decisions/adr-0030-final-file-ownership-claims.rst)). **Defecto (R-25):** antes, yt-dlp vuelve a extraer la información del sitio; si el sitio restringe o no hay conexión, el job falla aunque su archivo esté completo (T42, cola 5.7-r2; R-25). Ver A11.
 - **A5. La interrupción fue un `Ctrl+C`** `[estado: implementado]` (paso 2): igual que un cierre inesperado; los jobs siguen `RUNNING` con sus parciales (UC-05 A6).
 - **A6. La base de datos necesita una migración** `[estado: implementado]` (paso 1): se aplica al abrirla; si falla, se deshace y `run` termina con código `1` sin ejecutar ningún job (UC-01 A8).
 - **A7. Base de datos de una versión anterior con un archivo final reclamado por dos o más jobs** `[estado: implementado]` (paso 1): los datos no permiten saber quién escribió el archivo. La migración 0004 no da la propiedad a ninguno: todos pasan a `FAILED` (reintentables), sin `output_path`, con un mensaje que nombra el archivo, a todos los jobs implicados y su estado conocido. El archivo no se toca; al reintentar, el job falla hasta que el User lo mueva o lo renombre (UC-03 A7).
-- **A8. Base de datos restaurada de una copia anterior** `[estado: implementado]` (paso 1): los jobs nuevos reciben ids de jobs perdidos. Ninguno hereda lo de esos jobs: su owner token (id e instante de creación) no coincide. Un nombre final reclamado por un job perdido hace fallar al job nuevo sin tocar el archivo; una carpeta de parciales de un job perdido se aparta como `.partial/orphan-job-<id>-<instante>`, sin borrar nada, y la descarga empieza de cero. `purge` suelta las reclamaciones de los jobs perdidos; sus archivos siguen protegidos ([ADR-0030](../../architecture/decisions/adr-0030-final-file-ownership-claims.md)).
+- **A8. Base de datos restaurada de una copia anterior** `[estado: implementado]` (paso 1): los jobs nuevos reciben ids de jobs perdidos. Ninguno hereda lo de esos jobs: su owner token (id e instante de creación) no coincide. Un nombre final reclamado por un job perdido hace fallar al job nuevo sin tocar el archivo; una carpeta de parciales de un job perdido se aparta como `.partial/orphan-job-<id>-<instante>`, sin borrar nada, y la descarga empieza de cero. `purge` suelta las reclamaciones de los jobs perdidos; sus archivos siguen protegidos ([ADR-0030](../../architecture/decisions/adr-0030-final-file-ownership-claims.rst)).
 - **A9. Un job `COMPLETED` cuyo archivo final ya no existe** `[estado: implementado]` (lo movió o borró el User): la cola no cambia nada; `show` sigue mostrando la ruta guardada. Ningún archivo se crea, se toca ni se borra por ello.
 - **A10. Había una restricción del sitio con plazo guardado** `[estado: ausente]` ([UC-11](uc-11-preserve-jobs-under-external-conditions.md) A7; solo si D-2 elige esperar): sigue vigente tras el cierre y `run` avisa al arrancar. Los cortes de conectividad no se guardan: `run` comprueba la conexión antes del primer job (BR-06).
 - **A11. Completar con evidencia local** `[estado: ausente]` (paso 4; decisión D-9): un job interrumpido con su reclamación y un archivo final con el nombre reclamado se completa sin consultar al sitio si la evidencia local basta ([BR-23](../business-rules.md)): el owner token coincide y el archivo es legible y completo (por ejemplo, ffprobe lo abre y su duración coincide con la guardada). Si la evidencia no basta, sigue A4. Nunca se completa por la sola existencia de un archivo no vacío, ni con un archivo sin reclamación propia.
@@ -55,7 +55,7 @@ Tras un cierre inesperado (corte de luz, cierre de la terminal, fallo), el User 
 ## Restricciones
 
 - La reanudación por bytes depende de que el sitio acepte `Range` y de que yt-dlp conserve el `.part`; si no, la descarga empieza de cero (A3).
-- Una carpeta de descargas tiene una sola autoridad: una cola (un `state_directory`). Con dos colas sobre la misma carpeta, la propiedad de los archivos finales no se garantiza ([ADR-0030](../../architecture/decisions/adr-0030-final-file-ownership-claims.md), restricciones).
+- Una carpeta de descargas tiene una sola autoridad: una cola (un `state_directory`). Con dos colas sobre la misma carpeta, la propiedad de los archivos finales no se garantiza ([ADR-0030](../../architecture/decisions/adr-0030-final-file-ownership-claims.rst), restricciones).
 
 ## Requisitos especiales
 

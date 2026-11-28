@@ -14,13 +14,13 @@ Las once relaciones (INFLUENCES, CONSTRAINS, JUSTIFIES, GENERATES, DERIVES_FROM,
 
 | Elemento | Autoridad | Hacia arriba | Hacia abajo |
 |---|---|---|---|
-| Objetivo (`OBJ-NN`) | [Objetivos de negocio](../business/business-objectives.md) | — | JUSTIFIES → BReq |
+| Objetivo (`OBJ-NN`) | [Objetivos de negocio](../business/business-objectives.rst) | — | JUSTIFIES → BReq |
 | Requisito de negocio (`BReq-NN`) | [Requisitos de negocio](business-requirements.md) | ← JUSTIFIES objetivo; ← INFLUENCES BR | ← SATISFIES UC |
 | Regla (`BR-NN`) | [Reglas de negocio](business-rules.md), [clasificación](requirements-classification.md) | INFLUENCES → BReq | CONSTRAINS → UC, flujo; GENERATES → flujo (desencadenadores) |
-| Actor | [Actores](../analysis/actors.md) | Proceso | Inicia o participa en UC |
-| Proceso (`P<n>`) | [Procesos](../analysis/processes.md) | Objetivo | Actividades → UC |
-| Capacidad (`C<nn>`) | [Capacidades](../analysis/capabilities.md) | SATISFIES → BReq | Agrupa UC y SUP |
-| Concepto | [Vocabulario](../architecture/00-vocabulary.md), [modelo conceptual](../analysis/domain-model.md) | Reglas de tipo hecho | Términos de UC y FR |
+| Actor | [Actores](../analysis/actors.rst) | Proceso | Inicia o participa en UC |
+| Proceso (`P<n>`) | [Procesos](../analysis/processes.rst) | Objetivo | Actividades → UC |
+| Capacidad (`C<nn>`) | [Capacidades](../analysis/capabilities.rst) | SATISFIES → BReq | Agrupa UC y SUP |
+| Concepto | [Vocabulario](../architecture/00-vocabulary.rst), [modelo conceptual](../analysis/domain-model.rst) | Reglas de tipo hecho | Términos de UC y FR |
 | Caso de uso (`UC-NN`) | [Modelo](use-case-model.md) y especificaciones | SATISFIES → BReq | Flujos; DERIVES_FROM ← FR |
 | Flujo (`UC-NN A<n>`, `E<n>`) | Especificación del UC | UC | Estado de implementación; unidad de E3 |
 | Requisito funcional (`FR-NN.S`) | [Requisitos funcionales](functional-requirements.md) | DERIVES_FROM → paso de UC | REALIZES ← código |
@@ -28,8 +28,8 @@ Las once relaciones (INFLUENCES, CONSTRAINS, JUSTIFIES, GENERATES, DERIVES_FROM,
 | Criterio de aceptación | Especificación del UC | UC | VERIFIES ← prueba |
 | Decisión (`D-NN`) | [Análisis, §9](requirements-analysis.md#9-decisiones), [gobierno](../project-management/governance.rst) | — | CONSTRAINS → reglas y flujos |
 | Riesgo (`R-NN`) | [Lista de riesgos](../project-management/risk-list.rst) | — | Flujos, defectos |
-| ADR | [Decisiones de arquitectura](../architecture/decisions/index.md) | Drivers | REALIZES ← diseño; SUPERSEDES |
-| Realización | [Diseño, Parte 3, §12](../architecture/03-target-architecture-and-evolution.md#12-realización-de-los-26-casos-de-uso) | UC | Componentes |
+| ADR | [Decisiones de arquitectura](../architecture/decisions/index.rst) | Drivers | REALIZES ← diseño; SUPERSEDES |
+| Realización | [Diseño, Parte 3, §12](#architecture-03-target-architecture-and-evolution-12-realizacion-de-los-26-casos-de-uso) | UC | Componentes |
 | Prueba | `tests/` | VERIFIES → flujo, criterio | — |
 | Evidencia | [Experimentos](../quality/index.rst), [T42](../project-management/t42-results.rst), [equivalencia](../project-management/succession/test-equivalence.rst) | EVIDENCES → decisión, flujo, riesgo | — |
 

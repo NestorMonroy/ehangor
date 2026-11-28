@@ -7,8 +7,8 @@
 - **Significativo para la arquitectura:** sí
 - **Estado:** aceptado (Responsable, 2026-11-26). Implementación: los escenarios originales están implementados; los ampliados tienen la marca de su flujo (`[estado: …]`).
 - **Verificación:** escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, [registro](../../project-management/t42-results.rst)).
-- **Decisiones relacionadas:** [ADR-0009](../../architecture/decisions/adr-0009-playlist-expansion-into-jobs.md), [ADR-0012](../../architecture/decisions/adr-0012-no-download-archive-no-database-triggers.md)
-- **Diseño:** [Parte 2, §1.2](../../architecture/02-flows-persistence-and-operations.md#12-expansión)
+- **Decisiones relacionadas:** [ADR-0009](../../architecture/decisions/adr-0009-playlist-expansion-into-jobs.rst), [ADR-0012](../../architecture/decisions/adr-0012-no-download-archive-no-database-triggers.rst)
+- **Diseño:** [Parte 2, §1.2](#architecture-02-flows-persistence-and-operations-12-expansion)
 
 ## Breve descripción
 
@@ -26,7 +26,7 @@ Durante la ejecución de la cola, un job de expansión resulta ser una playlist 
 4. El sistema crea un job hijo `DOWNLOAD` `PENDING` por entrada, con su `PlaylistContext` (id, título, índice y número de entradas de la playlist).
 5. Se repiten los pasos 3 y 4 hasta agotar las entradas.
 6. El worker publica `JobCompleted`; la expansión pasa a `COMPLETED`.
-7. Los jobs hijos se descargan como en UC-03 (pasos 6 a 11), en la carpeta de su playlist ([ADR-0028](../../architecture/decisions/adr-0028-playlist-child-output-template.md)).
+7. Los jobs hijos se descargan como en UC-03 (pasos 6 a 11), en la carpeta de su playlist ([ADR-0028](../../architecture/decisions/adr-0028-playlist-child-output-template.rst)).
 
 ## Flujos alternativos
 

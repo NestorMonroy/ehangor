@@ -68,7 +68,7 @@ Cada condición tiene su alcance ([catálogo de condiciones de fallo](../failure
 - **Restricciones:**
   - sin PO Tokens; cookies y cuentas, según D-1 (BR-12);
   - ningún mecanismo para evadir los controles de un sitio.
-- **Dependencias:** UC-03, UC-04, UC-05 y UC-06; UC-17 comparte el aplazamiento y la política; diseño propuesto en [ADR-0031](../../architecture/decisions/adr-0031-site-waits-and-network-waits.md).
+- **Dependencias:** UC-03, UC-04, UC-05 y UC-06; UC-17 comparte el aplazamiento y la política; diseño propuesto en [ADR-0031](../../architecture/decisions/adr-0031-site-waits-and-network-waits.rst).
 
 ## Criterios de aceptación
 

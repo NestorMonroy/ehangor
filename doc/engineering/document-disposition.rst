@@ -197,773 +197,773 @@ Archivos: **260**.
      - Configuración (1.3.0 §73, §80): ``make html`` construye ``.`` en ``_build``; las verificaciones usan ``run_checks.py``
      - Ninguno conocido
      - ``uv run make -C doc html SPHINXOPTS=-W`` con código 0
-   * - ``analysis/actors.md``
+   * - ``analysis/actors.rst``
      - Quién interactúa con ehangor, con qué objetivo y en qué casos de uso.
      - Canónica
-     - Markdown
+     - reStructuredText
      - Consolidado en la instrucción ehangor 1.0.0. La lista de actores sigue siendo autoridad …
      - —
      - 7
-     - 4
+     - 2
      - ``MOVE``
      - ``doc/analysis/actors.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``analysis/behavior-models.md``
+   * - ``analysis/behavior-models.rst``
      - Inventario de los modelos de estados e interacción de ehangor, con su autoridad y sus brechas.
      - Canónica
-     - Markdown
+     - reStructuredText
      - Inventario de la instrucción ehangor 1.0.0 (§44 y §45)
      - —
-     - 5
      - 4
+     - 0
      - ``MOVE``
      - ``doc/analysis/behavior-models.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``analysis/capabilities.md``
+   * - ``analysis/capabilities.rst``
      - Organizar lo que ehangor debe ser capaz de hacer por objetivo funcional, independientemente de cómo se implemente.
      - Canónica
-     - Markdown
+     - reStructuredText
      - Consolidado en la instrucción ehangor 1.0.0 (§41)
      - —
      - 7
-     - 3
+     - 0
      - ``MOVE``
      - ``doc/analysis/capabilities.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - Ruta fija en el verificador
      - Mismas poblaciones y tablas generadas del verificador antes y después
-   * - ``analysis/domain-model.md``
+   * - ``analysis/domain-model.rst``
      - Los conceptos del dominio de ehangor y sus relaciones, sin atributos técnicos, tipos ni tablas.
      - Canónica
-     - Markdown
+     - reStructuredText
      - Nuevo en la instrucción ehangor 1.0.0 (§42)
      - —
      - 7
-     - 4
+     - 2
      - ``MOVE``
      - ``doc/analysis/domain-model.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``analysis/index.md``
+   * - ``analysis/index.rst``
      - Los modelos de análisis de ehangor: qué existe, dónde está su autoridad, qué se completó en la instrucción ehangor 1.0.0 y qué falta.
      - Índice
-     - Markdown
+     - reStructuredText
      - Inventario verificado el 2026-11-27 contra los documentos del predecesor (``d40f2d1``) y …
      - ``README.md``
      - 5
-     - 18
+     - 13
      - ``UPDATE``
      - ``doc/analysis/index.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Índice: se traslada, se convierte y su ``toctree`` se revisa (1.3.0 §75; estrategia §13)
      - Documentos huérfanos
      - Construcción con ``-W``: 0 huérfanos
-   * - ``analysis/processes.md``
+   * - ``analysis/processes.rst``
      - Los procesos de negocio que ehangor soporta: qué transforman, quién responde por su resultado y qué casos de uso automatizan cada actividad.
      - Canónica
-     - Markdown
+     - reStructuredText
      - Nuevo en la instrucción ehangor 1.0.0 (§39)
      - —
      - 9
-     - 3
+     - 2
      - ``MOVE``
      - ``doc/analysis/processes.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - Ruta fija en el verificador
      - Mismas poblaciones y tablas generadas del verificador antes y después
-   * - ``analysis/system-context.md``
+   * - ``analysis/system-context.rst``
      - Delimitar ehangor: qué está dentro, con quién y con qué se relaciona.
      - Canónica
-     - Markdown
+     - reStructuredText
      - Consolidado en la instrucción ehangor 1.0.0 a partir del modelo de casos de uso, la …
      - —
      - 4
      - 5
      - ``MOVE``
      - ``doc/analysis/system-context.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/00-vocabulary.md``
+   * - ``architecture/00-vocabulary.rst``
      - Diseño — Parte 0: vocabulario del proyecto
      - Canónica
-     - Markdown
+     - reStructuredText
      - Borrador para revisión
      - —
-     - 27
-     - 18
+     - 23
+     - 16
      - ``RENAME``
      - ``doc/glossary.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Diccionario canónico convertido en el glosario con la directiva ``glossary`` (1.3.0 §71 ``glossary.rst``; estrategia §12)
      - Muchas referencias entrantes; definiciones duplicadas si conviven
      - Todos los términos presentes; ``:term:`` sin avisos
-   * - ``architecture/01-architecture.md``
+   * - ``architecture/01-architecture.rst``
      - Diseño — Parte 1: arquitectura, dominio y ciclo de vida
      - Canónica
-     - Markdown
+     - reStructuredText
      - Borrador para revisión (versión 4: componentes con API pública y grafo comprobado)
      - —
-     - 11
+     - 6
      - 10
      - ``MOVE``
      - ``doc/architecture/01-architecture.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/02-flows-persistence-and-operations.md``
+   * - ``architecture/02-flows-persistence-and-operations.rst``
      - Diseño — Parte 2: flujos, persistencia y operación
      - Canónica
-     - Markdown
+     - reStructuredText
      - Borrador para revisión (versión 2: vocabulario corregido)
      - —
-     - 18
-     - 17
+     - 6
+     - 16
      - ``MOVE``
      - ``doc/architecture/02-flows-persistence-and-operations.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/03-target-architecture-and-evolution.md``
+   * - ``architecture/03-target-architecture-and-evolution.rst``
      - Diseño — Parte 3: arquitectura objetivo, contratos públicos y evolución multiplataforma
      - Canónica
-     - Markdown
+     - reStructuredText
      - Analysis and Design cerrado (instrucciones 2.3.0 y 2.4.0; la 2.4.0 añade la cualificación …
      - —
-     - 24
-     - 14
+     - 9
+     - 11
      - ``MOVE``
      - ``doc/architecture/03-target-architecture-and-evolution.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - Ruta fija en el verificador
      - Mismas poblaciones y tablas generadas del verificador antes y después
-   * - ``architecture/architecture-classification.md``
+   * - ``architecture/architecture-classification.rst``
      - Separar la arquitectura que existe de la que se propone, y registrar qué mecanismos deben preservarse y qué decisiones siguen pendientes.
      - Canónica
-     - Markdown
+     - reStructuredText
      - Clasificación de la instrucción ehangor 1.0.0 (§74 a §76)
      - —
      - 1
-     - 4
+     - 1
      - ``MOVE``
      - ``doc/architecture/architecture-classification.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0001-project-scope.md``
+   * - ``architecture/decisions/adr-0001-project-scope.rst``
      - ADR-0001: Alcance inicial — cola de descargas sin GUI
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptada
      - —
      - 4
-     - 6
+     - 5
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0001-project-scope.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0002-pinned-yt-dlp-version.md``
+   * - ``architecture/decisions/adr-0002-pinned-yt-dlp-version.rst``
      - ADR-0002: Versión de yt-dlp fijada
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptada
      - —
      - 6
      - 2
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0002-pinned-yt-dlp-version.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0003-packaging-with-uv-and-pyproject.md``
+   * - ``architecture/decisions/adr-0003-packaging-with-uv-and-pyproject.rst``
      - ADR-0003: Empaquetado con uv y ``pyproject.toml``
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptada
      - —
      - 6
      - 2
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0003-packaging-with-uv-and-pyproject.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0004-windows-x64-target-platform.md``
+   * - ``architecture/decisions/adr-0004-windows-x64-target-platform.rst``
      - ADR-0004: Plataforma objetivo — Windows x64
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptada
      - —
      - 8
      - 2
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0004-windows-x64-target-platform.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0005-vendored-ffmpeg-lgpl-shared.md``
+   * - ``architecture/decisions/adr-0005-vendored-ffmpeg-lgpl-shared.rst``
      - ADR-0005: ffmpeg incluido en el repositorio (LGPL compartida)
      - Canónica
-     - Markdown
+     - reStructuredText
      - Reemplazada por ADR-0038 en ehangor (opción C); sigue vigente en el predecesor
      - —
      - 11
      - 3
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0005-vendored-ffmpeg-lgpl-shared.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0006-ffmpeg-resolution-and-verification.md``
+   * - ``architecture/decisions/adr-0006-ffmpeg-resolution-and-verification.rst``
      - ADR-0006: Resolución y verificación de ffmpeg
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptada
      - —
      - 5
      - 3
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0006-ffmpeg-resolution-and-verification.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0007-project-license-unlicense.md``
+   * - ``architecture/decisions/adr-0007-project-license-unlicense.rst``
      - ADR-0007: Licencia del proyecto — The Unlicense
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptada
      - —
      - 6
      - 3
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0007-project-license-unlicense.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0008-process-based-worker-pool.md``
+   * - ``architecture/decisions/adr-0008-process-based-worker-pool.rst``
      - ADR-0008: Pool fijo de workers en procesos
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptada (a validar en el prototipo)
      - —
      - 13
      - 3
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0008-process-based-worker-pool.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0009-playlist-expansion-into-jobs.md``
+   * - ``architecture/decisions/adr-0009-playlist-expansion-into-jobs.rst``
      - ADR-0009: Expansión de playlists en trabajos individuales
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptada
      - —
      - 8
      - 2
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0009-playlist-expansion-into-jobs.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0010-sqlite-persistent-queue.md``
+   * - ``architecture/decisions/adr-0010-sqlite-persistent-queue.rst``
      - ADR-0010: Cola persistente en SQLite
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptada
      - —
-     - 12
+     - 11
      - 4
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0010-sqlite-persistent-queue.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0011-code-conventions.md``
+   * - ``architecture/decisions/adr-0011-code-conventions.rst``
      - ADR-0011: Convenciones de código
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptada
      - —
      - 10
      - 8
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0011-code-conventions.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0012-no-download-archive-no-database-triggers.md``
+   * - ``architecture/decisions/adr-0012-no-download-archive-no-database-triggers.rst``
      - ADR-0012: Sin ``download_archive`` ni triggers con reglas de negocio
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptada
      - —
      - 7
      - 3
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0012-no-download-archive-no-database-triggers.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0013-process-tree-terminator-abstraction.md``
+   * - ``architecture/decisions/adr-0013-process-tree-terminator-abstraction.rst``
      - ADR-0013: Abstracción ``ProcessTreeTerminator``
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptada
      - —
      - 11
      - 4
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0013-process-tree-terminator-abstraction.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0014-use-case-structure-and-vocabulary.md``
+   * - ``architecture/decisions/adr-0014-use-case-structure-and-vocabulary.rst``
      - ADR-0014: Estructura por casos de uso y vocabulario del proyecto
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptada
      - —
      - 8
-     - 8
+     - 7
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0014-use-case-structure-and-vocabulary.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0015-project-and-package-name.md``
+   * - ``architecture/decisions/adr-0015-project-and-package-name.rst``
      - ADR-0015: Nombre del proyecto y del paquete
      - Canónica
-     - Markdown
+     - reStructuredText
      - Reemplazada por ADR-0037 (identidad ``ehangor``)
      - —
      - 6
      - 5
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0015-project-and-package-name.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0016-component-packages-and-flat-layout.md``
+   * - ``architecture/decisions/adr-0016-component-packages-and-flat-layout.rst``
      - ADR-0016: Paquetes por componente y paquete en la raíz del proyecto
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptada
      - —
      - 8
      - 6
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0016-component-packages-and-flat-layout.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0017-ffmpeg-inspired-public-api-and-dependency-graph.md``
+   * - ``architecture/decisions/adr-0017-ffmpeg-inspired-public-api-and-dependency-graph.rst``
      - ADR-0017: API pública por componente, ensamblaje en el programa y grafo comprobado
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptada
      - —
      - 7
      - 3
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0017-ffmpeg-inspired-public-api-and-dependency-graph.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0018-ffmpeg-build-selection.md``
+   * - ``architecture/decisions/adr-0018-ffmpeg-build-selection.rst``
      - ADR-0018: Build de ffmpeg incluida en el repositorio
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptada
-     - ``third_party/ffmpeg/SOURCE.md``
-     - 9
+     - —
+     - 8
      - 4
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0018-ffmpeg-build-selection.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0019-code-quality-tools.md``
+   * - ``architecture/decisions/adr-0019-code-quality-tools.rst``
      - ADR-0019: Herramientas de calidad de código e idioma de los comentarios
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptada
      - —
      - 7
      - 4
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0019-code-quality-tools.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0020-repository-branching-and-lfs.md``
+   * - ``architecture/decisions/adr-0020-repository-branching-and-lfs.rst``
      - ADR-0020: Repositorio en GitHub, ramas y Git LFS
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptada
      - —
      - 7
      - 6
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0020-repository-branching-and-lfs.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0021-tdd-and-windows-validation-without-ci.md``
+   * - ``architecture/decisions/adr-0021-tdd-and-windows-validation-without-ci.rst``
      - ADR-0021: TDD y validación en Windows sin integración continua
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptada
      - —
      - 8
      - 1
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0021-tdd-and-windows-validation-without-ci.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0022-hybrid-approach-and-task-decomposition.md``
+   * - ``architecture/decisions/adr-0022-hybrid-approach-and-task-decomposition.rst``
      - ADR-0022: Enfoque híbrido y descomposición del trabajo en slices
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptada
      - —
      - 5
      - 6
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0022-hybrid-approach-and-task-decomposition.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0023-roles-and-scope-boxed-iterations.md``
+   * - ``architecture/decisions/adr-0023-roles-and-scope-boxed-iterations.rst``
      - ADR-0023: Roles e iteraciones delimitadas por alcance
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptada
      - —
      - 5
      - 4
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0023-roles-and-scope-boxed-iterations.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0024-verification-by-tdd-and-review-focus.md``
+   * - ``architecture/decisions/adr-0024-verification-by-tdd-and-review-focus.rst``
      - ADR-0024: Verificación por TDD y revisión centrada en las pruebas
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptada
      - —
      - 5
      - 3
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0024-verification-by-tdd-and-review-focus.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0025-reference-material-distribution.md``
+   * - ``architecture/decisions/adr-0025-reference-material-distribution.rst``
      - ADR-0025: Distribución del material de referencia
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptada
      - —
      - 8
      - 2
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0025-reference-material-distribution.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0026-smart-app-control-precondition.md``
+   * - ``architecture/decisions/adr-0026-smart-app-control-precondition.rst``
      - ADR-0026: Smart App Control desactivado como precondición de E1
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptada
      - —
      - 8
      - 3
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0026-smart-app-control-precondition.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0027-video-links-inside-lists.md``
+   * - ``architecture/decisions/adr-0027-video-links-inside-lists.rst``
      - ADR-0027: Un enlace a un video dentro de una lista descarga solo el video
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptada
      - —
      - 3
      - 0
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0027-video-links-inside-lists.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0028-playlist-child-output-template.md``
+   * - ``architecture/decisions/adr-0028-playlist-child-output-template.rst``
      - ADR-0028: Plantilla de salida de los hijos de una playlist
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptada
      - —
      - 4
      - 2
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0028-playlist-child-output-template.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0029-process-tree-termination-on-windows.md``
+   * - ``architecture/decisions/adr-0029-process-tree-termination-on-windows.rst``
      - ADR-0029: Implementación de ``ProcessTreeTerminator`` (D1)
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptada (D1 aprobada por el Responsable el 2026-11-25)
      - —
      - 9
      - 3
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0029-process-tree-termination-on-windows.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0030-final-file-ownership-claims.md``
+   * - ``architecture/decisions/adr-0030-final-file-ownership-claims.rst``
      - ADR-0030: Propiedad de los archivos finales mediante reclamaciones
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptada; validación en Windows pendiente (campaña T42, paso 11)
      - —
      - 16
      - 1
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0030-final-file-ownership-claims.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0031-site-waits-and-network-waits.md``
+   * - ``architecture/decisions/adr-0031-site-waits-and-network-waits.rst``
      - ADR-0031: Aplazar jobs ante condiciones externas, sin PO Tokens ni evasión
      - Canónica
-     - Markdown
+     - reStructuredText
      - Propuesta
      - —
      - 5
      - 6
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0031-site-waits-and-network-waits.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0032-reusable-engine-and-platform-capabilities.md``
+   * - ``architecture/decisions/adr-0032-reusable-engine-and-platform-capabilities.rst``
      - ADR-0032: Motor reutilizable con contratos independientes de la interfaz y capacidades de plataforma por responsabilidad
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptada
      - —
      - 8
      - 8
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0032-reusable-engine-and-platform-capabilities.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0033-output-identity-and-storage-references.md``
+   * - ``architecture/decisions/adr-0033-output-identity-and-storage-references.rst``
      - ADR-0033: Identidad de los outputs separada de su ubicación (referencias de almacenamiento)
      - Canónica
-     - Markdown
+     - reStructuredText
      - Propuesta cualificada (instrucciones 2.3.0 y 2.4.0)
      - —
      - 7
-     - 3
+     - 1
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0033-output-identity-and-storage-references.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0034-single-coordinator-and-isolated-execution.md``
+   * - ``architecture/decisions/adr-0034-single-coordinator-and-isolated-execution.rst``
      - ADR-0034: Coordinación única con ejecución intercambiable; el pool de procesos como mecanismo de escritorio
      - Canónica
-     - Markdown
+     - reStructuredText
      - Propuesta, recomendada con evidencia (cierre de Analysis and Design, instrucción 2.4.0)
      - —
      - 7
-     - 6
+     - 5
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0034-single-coordinator-and-isolated-execution.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0035-derived-results-and-stage-composition.md``
+   * - ``architecture/decisions/adr-0035-derived-results-and-stage-composition.rst``
      - ADR-0035: Resultados derivados con identidad propia y composición de operaciones
      - Canónica
-     - Markdown
+     - reStructuredText
      - Orientación aceptada (instrucción 2.7.0, §46 y §55); detalles de realización pendientes …
-     - —
-     - 2
-     - 4
-     - ``MOVE``
-     - ``doc/architecture/decisions/adr-0035-derived-results-and-stage-composition.rst``
-     - ``CONVERT``
-     - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
-     - —
-     - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0036-commercial-entitlement-boundary.md``
-     - ADR-0036: Separación de las responsabilidades comerciales respecto del núcleo multimedia
-     - Canónica
-     - Markdown
-     - Orientación aceptada (instrucción 2.7.0, §43 y §45); integración, tecnologías e …
      - —
      - 2
      - 3
      - ``MOVE``
-     - ``doc/architecture/decisions/adr-0036-commercial-entitlement-boundary.rst``
-     - ``CONVERT``
+     - ``doc/architecture/decisions/adr-0035-derived-results-and-stage-composition.rst``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0037-product-identity-ehangor.md``
+   * - ``architecture/decisions/adr-0036-commercial-entitlement-boundary.rst``
+     - ADR-0036: Separación de las responsabilidades comerciales respecto del núcleo multimedia
+     - Canónica
+     - reStructuredText
+     - Orientación aceptada (instrucción 2.7.0, §43 y §45); integración, tecnologías e …
+     - —
+     - 2
+     - 2
+     - ``MOVE``
+     - ``doc/architecture/decisions/adr-0036-commercial-entitlement-boundary.rst``
+     - ``CONVERTED``
+     - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
+     - —
+     - Construcción con ``-W``; enlaces del verificador
+   * - ``architecture/decisions/adr-0037-product-identity-ehangor.rst``
      - ADR-0037: Identidad del producto: ehangor
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptada
      - —
      - 4
      - 2
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0037-product-identity-ehangor.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/adr-0038-ffmpeg-outside-the-repository.md``
+   * - ``architecture/decisions/adr-0038-ffmpeg-outside-the-repository.rst``
      - ADR-0038: ffmpeg fuera del repositorio, obtenido y verificado contra un manifiesto
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptada
-     - ``README.md``, ``third_party/ffmpeg/SOURCE.md``
-     - 15
+     - ``README.md``
+     - 14
      - 5
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0038-ffmpeg-outside-the-repository.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/decisions/index.md``
+   * - ``architecture/decisions/index.rst``
      - Índice de architecture/decisions
      - Índice
-     - Markdown
+     - reStructuredText
      - No declarado en la cabecera
      - —
      - 6
      - 38
      - ``UPDATE``
      - ``doc/architecture/decisions/index.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Índice: se traslada, se convierte y su ``toctree`` se revisa (1.3.0 §75; estrategia §13)
      - Documentos huérfanos
      - Construcción con ``-W``: 0 huérfanos
-   * - ``architecture/index.md``
+   * - ``architecture/index.rst``
      - Índice de architecture
      - Índice
-     - Markdown
+     - reStructuredText
      - No declarado en la cabecera
      - ``README.md``
      - 4
      - 0
      - ``UPDATE``
      - ``doc/architecture/index.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Índice: se traslada, se convierte y su ``toctree`` se revisa (1.3.0 §75; estrategia §13)
      - Documentos huérfanos
      - Construcción con ``-W``: 0 huérfanos
-   * - ``business/business-model-and-case.md``
+   * - ``business/business-model-and-case.rst``
      - Gestión del producto (decide el Responsable del proyecto).
      - Canónica
-     - Markdown
+     - reStructuredText
      - El modelo comercial de §3 está aprobado; las condiciones de §4 están pendientes y no se …
      - —
-     - 14
-     - 4
+     - 10
+     - 2
      - ``MOVE``
      - ``doc/business/business-model-and-case.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``business/business-objectives.md``
+   * - ``business/business-objectives.rst``
      - Registrar qué apuesta ehangor como negocio y cómo se sabrá si lo logró. Los objetivos están por encima de la jerarquía de requisitos (base de conocimiento).
      - Canónica
-     - Markdown
+     - reStructuredText
      - Todos los objetivos son candidatos: se identificaron en esta instrucción a partir de …
      - —
      - 7
-     - 4
+     - 2
      - ``MOVE``
      - ``doc/business/business-objectives.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``business/index.md``
+   * - ``business/index.rst``
      - Índice de business
      - Índice
-     - Markdown
+     - reStructuredText
      - No declarado en la cabecera
      - ``README.md``
      - 3
      - 0
      - ``UPDATE``
      - ``doc/business/index.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Índice: se traslada, se convierte y su ``toctree`` se revisa (1.3.0 §75; estrategia §13)
      - Documentos huérfanos
      - Construcción con ``-W``: 0 huérfanos
@@ -2213,45 +2213,45 @@ Archivos: **260**.
      - Configuración (1.3.0 §73, §80): equivalente de ``Makefile`` en Windows
      - No ejecutado en Windows (campaña no iniciada)
      - Revisión
-   * - ``product/index.md``
+   * - ``product/index.rst``
      - Índice de product
      - Índice
-     - Markdown
+     - reStructuredText
      - No declarado en la cabecera
      - ``README.md``
      - 2
      - 0
      - ``UPDATE``
      - ``doc/product/index.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Índice: se traslada, se convierte y su ``toctree`` se revisa (1.3.0 §75; estrategia §13)
      - Documentos huérfanos
      - Construcción con ``-W``: 0 huérfanos
-   * - ``product/product-roadmap.md``
+   * - ``product/product-roadmap.rst``
      - Gestión del producto (decide el Responsable del proyecto).
      - Canónica
-     - Markdown
+     - reStructuredText
      - Orientación aprobada; sin fechas. Los horizontes ordenan por valor y dependencia; no son …
      - —
      - 11
-     - 3
+     - 2
      - ``MOVE``
      - ``doc/product/product-roadmap.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - Ruta fija en el verificador
      - Mismas poblaciones y tablas generadas del verificador antes y después
-   * - ``product/vision.md``
+   * - ``product/vision.rst``
      - Visión
      - Canónica
-     - Markdown
+     - reStructuredText
      - No declarado en la cabecera
      - —
-     - 7
-     - 14
+     - 4
+     - 11
      - ``MOVE``
      - ``doc/product/vision.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
@@ -2569,7 +2569,7 @@ Archivos: **260**.
      - JSON
      - No declarado en la cabecera
      - —
-     - 1
+     - 0
      - 0
      - ``MOVE``
      - ``doc/quality/experiments/architecture-inventory-linux.json``
@@ -2709,7 +2709,7 @@ Archivos: **260**.
      - JSON
      - No declarado en la cabecera
      - —
-     - 1
+     - 0
      - 0
      - ``MOVE``
      - ``doc/quality/experiments/execution-alternatives-linux.json``
@@ -2906,7 +2906,7 @@ Archivos: **260**.
      - No declarado en la cabecera
      - —
      - 47
-     - 8
+     - 5
      - ``MOVE``
      - ``doc/requirements/business-rules.rst``
      - ``CONVERT``
@@ -2920,7 +2920,7 @@ Archivos: **260**.
      - No declarado en la cabecera
      - —
      - 14
-     - 5
+     - 3
      - ``MOVE``
      - ``doc/requirements/failure-conditions.rst``
      - ``CONVERT``
@@ -2934,7 +2934,7 @@ Archivos: **260**.
      - Primera derivación, instrucción ehangor 1.0.0 (2026-11-27); cualificación preliminar del …
      - ``tests/tools/requirements/test_markdown_rst_equivalence.py``
      - 10
-     - 5
+     - 4
      - ``MOVE``
      - ``doc/requirements/functional-requirements.rst``
      - ``CONVERT``
@@ -2961,8 +2961,8 @@ Archivos: **260**.
      - Markdown
      - No declarado en la cabecera
      - —
-     - 45
-     - 15
+     - 35
+     - 14
      - ``MOVE``
      - ``doc/requirements/requirements-analysis.rst``
      - ``CONVERT``
@@ -2975,7 +2975,7 @@ Archivos: **260**.
      - Markdown
      - Clasificación propuesta en la instrucción ehangor 1.0.0 (2026-11-27), pendiente de …
      - —
-     - 12
+     - 10
      - 4
      - ``MOVE``
      - ``doc/requirements/requirements-classification.rst``
@@ -2990,7 +2990,7 @@ Archivos: **260**.
      - No declarado en la cabecera
      - —
      - 12
-     - 29
+     - 27
      - ``MOVE``
      - ``doc/requirements/supplementary-specification.rst``
      - ``CONVERT``
@@ -3004,7 +3004,7 @@ Archivos: **260**.
      - Establecida en la instrucción ehangor 1.0.0 (§35, §54 a §57)
      - —
      - 9
-     - 32
+     - 31
      - ``MOVE``
      - ``doc/requirements/traceability.rst``
      - ``CONVERT``
@@ -3017,8 +3017,8 @@ Archivos: **260**.
      - Markdown
      - No declarado en la cabecera
      - ``tests/tools/requirements/fixtures/markdown/README.md``, ``tests/tools/requirements/test_check_requirements_model.py``
-     - 15
-     - 50
+     - 11
+     - 49
      - ``MOVE``
      - ``doc/requirements/use-case-model.rst``
      - ``CONVERT``
@@ -3046,7 +3046,7 @@ Archivos: **260**.
      - Aceptado (Responsable, 2026-11-26)
      - —
      - 3
-     - 6
+     - 5
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-02-enqueue-media.rst``
      - ``CONVERT``
@@ -3060,7 +3060,7 @@ Archivos: **260**.
      - Aceptado (Responsable, 2026-11-26)
      - —
      - 4
-     - 12
+     - 11
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-03-download-single-media.rst``
      - ``CONVERT``
@@ -3074,7 +3074,7 @@ Archivos: **260**.
      - Aceptado (Responsable, 2026-11-26)
      - —
      - 2
-     - 6
+     - 5
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-04-expand-playlist.rst``
      - ``CONVERT``
@@ -3088,7 +3088,7 @@ Archivos: **260**.
      - Aceptado (Responsable, 2026-11-26)
      - —
      - 3
-     - 8
+     - 6
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-05-cancel-job.rst``
      - ``CONVERT``
@@ -3102,7 +3102,7 @@ Archivos: **260**.
      - Aceptado (Responsable, 2026-11-26)
      - —
      - 3
-     - 6
+     - 5
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-06-recover-and-resume-queue.rst``
      - ``CONVERT``
@@ -3116,7 +3116,7 @@ Archivos: **260**.
      - Aceptado (Responsable, 2026-11-26)
      - —
      - 2
-     - 4
+     - 3
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-07-retry-job.rst``
      - ``CONVERT``
@@ -3130,7 +3130,7 @@ Archivos: **260**.
      - Aceptado (Responsable, 2026-11-26)
      - —
      - 2
-     - 2
+     - 1
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-08-list-jobs.rst``
      - ``CONVERT``
@@ -3144,7 +3144,7 @@ Archivos: **260**.
      - Aceptado (Responsable, 2026-11-26)
      - —
      - 2
-     - 2
+     - 1
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-09-show-job.rst``
      - ``CONVERT``
@@ -3158,7 +3158,7 @@ Archivos: **260**.
      - Aceptado (Responsable, 2026-11-26)
      - —
      - 2
-     - 6
+     - 5
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-10-purge-finished-jobs.rst``
      - ``CONVERT``
@@ -3564,7 +3564,7 @@ Archivos: **260**.
      - Candidato (propuesta de la instrucción 2.7.0, pendiente de aprobación del Responsable)
      - —
      - 1
-     - 2
+     - 1
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-41-acquire-ad-free-mode.rst``
      - ``CONVERT``
