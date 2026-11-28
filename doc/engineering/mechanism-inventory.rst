@@ -248,7 +248,7 @@ Un mismo mecanismo puede ser script, ofrecer un comando, actuar como verificador
      - Dependencias
      - U (``uv sync``)
    * - C6
-     - ``doc/conf.py`` (solo RST desde la 1.4.0; conversión de bloques Mermaid en ``source-read``, sin entrada desde la retirada de MyST)
+     - ``doc/conf.py`` (solo RST y sin extensiones desde la 1.4.0: MyST y Mermaid retirados)
      - Configuración y ganchos de Sphinx
      - Documentación
      - M (gate ``docs``)
@@ -1483,7 +1483,7 @@ Diferencial sobre ``docs/source`` (2026-11-28, ``267451a`` frente al árbol de e
 ~~~~~~~~~~~~~~~~~~~~~~~
 
 - El lector Markdown interpreta el subconjunto que fija el contrato del verificador (encabezados ATX, lista de cabecera, listas en la columna 0, tablas con barras, marcas HTML), no CommonMark ni MyST; la construcción interpreta lo publicado. Una tabla Markdown es inválida solo si su separador no tiene tantas celdas como el encabezado (regla de GitHub): ``SUP-U06`` de ``requirements/supplementary-specification.md`` tiene una celda de más, que GitHub descarta y el verificador conserva.
-- El lector RST usa docutils con sustitutos de ``toctree``, ``glossary``, ``code-block``, ``literalinclude``, ``mermaid``, ``only`` y de los roles ``ref``, ``doc``, ``term``: conserva el destino, no lo resuelve. Cualquier otra directiva o rol, y todo aviso de docutils, rehúsa.
+- El lector RST usa docutils con sustitutos de ``toctree``, ``glossary``, ``code-block``, ``literalinclude``, ``only`` y de los roles ``ref``, ``doc``, ``term``: conserva el destino, no lo resuelve. Cualquier otra directiva o rol, y todo aviso de docutils, rehúsa.
 - La marca de estado de un flujo en RST es un literal (:literal:`\`\`[estado: …]\`\``); con comillas simples es una referencia de título y no cuenta (prueba negativa). Es una decisión de representación que el estándar RST (§7, R14) aún no fija con esa precisión: dependencia anotada para la revisión normativa.
 - Condiciones del estándar RST: el lector acepta cualquier forma válida de docutils; desde la 1.3.0, D3 (con ``rst_standard.py``) comprueba en cada documento propio en RST la parte automática de R1, R2, R3, R6 y R15 (§15.2). Lo que no admite criterio automático (campos por familia, estabilidad de la etiqueta al mover, tablas de catálogo fuera de marcas, números citados) queda en revisión o en la comparación de la conversión.
 - El lector RST conserva ``:download:`` (1.3.0) como referencia ``download``; D3 exige que el archivo exista.
@@ -1904,7 +1904,7 @@ Orden de un lote (sobre la raíz futura): ``uv run python -m tools.documentation
      - Ningún documento de la construcción en Markdown
    * - Gancho ``source-read`` de bloques :literal:`\`\`\`mermaid`
      - ``conf.py``
-     - Ídem (en RST el convertidor escribe ``.. mermaid::``)
+     - Retirado en la 1.4.0 con ``sphinxcontrib-mermaid`` (no queda ningún bloque Mermaid)
    * - 58 documentos de terceros (``knowledge-base/references/``) y ``succession/predecessor-inventory.md``
      - Raíz documental (``NONE`` en la matriz de disposición)
      - **Necesidad vigente**: se construyen en Markdown (R13). Retirar MyST exige sacarlos de la construcción o presentarlos de otro modo; es decisión de la coordinación

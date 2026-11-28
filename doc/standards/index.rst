@@ -1224,7 +1224,7 @@ DN-08. Mecanismo de representación y construcción de PlantUML (1.2.1, §99)
    * - Actividades que continúan
      - Modelos en Mermaid; preparación del control de frescura; lector RST
    * - Seguimiento (1.4.0, §132 a §140)
-     - PlantUML pasa a ser la única herramienta de diagramas (:ref:`representación RST, §10 <standards-rst-representation-10-diagramas>`): no se crean diagramas Mermaid. Los 19 bloques Mermaid fuera de ``doc/analysis/`` se sustituyeron por diagramas PlantUML con este mecanismo; los 3 de ``doc/analysis/`` los rehace el análisis del dominio, y después se retira ``sphinxcontrib-mermaid``
+     - PlantUML pasa a ser la única herramienta de diagramas (:ref:`representación RST, §10 <standards-rst-representation-10-diagramas>`): no se crean diagramas Mermaid. Los 19 bloques Mermaid fuera de ``doc/analysis/`` se sustituyeron por diagramas PlantUML con este mecanismo; los 3 de ``doc/analysis/`` los rehizo el análisis del dominio con diagramas PlantUML propios, y ``sphinxcontrib-mermaid`` se retiró (0 bloques Mermaid activos)
 
 .. _standards-index-dn-09-proteccion-de-main-y-develop-en-github:
 

@@ -23,7 +23,7 @@ verificación:
   de catálogo fuera de marcas se verifican por equivalencia al convertir.
 - **R15** (§8): ninguna tabla de rejilla (`+---+`) fuera de bloques literales.
 
-Las líneas de bloques literales (`code-block`, `mermaid`, `literalinclude`,
+Las líneas de bloques literales (`code-block`, `literalinclude`,
 `parsed-literal` y párrafos terminados en `::`) no se examinan: las plantillas
 muestran RST de ejemplo dentro de ellos (§11).
 """
@@ -34,7 +34,7 @@ from tools.documentation.document_structure import DocumentStructure
 
 ADORNMENTS = {1: "=", 2: "-", 3: "~", 4: "^"}
 LITERAL_DIRECTIVE = re.compile(
-    r"^(\s*)\.\. (code-block|sourcecode|code|mermaid|parsed-literal|literalinclude)::"
+    r"^(\s*)\.\. (code-block|sourcecode|code|parsed-literal|literalinclude)::"
 )
 LABEL = re.compile(r"^\.\. _[^:]+:\s*$")
 FIELD = re.compile(r"^:[^:\s][^:]*:")

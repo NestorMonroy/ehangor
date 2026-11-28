@@ -211,9 +211,9 @@ No se usan tablas de rejilla dibujadas a mano: son difíciles de mantener y de c
    * - Todos los diagramas: UML (clases, estados, secuencias, casos de uso, paquetes) y no UML (contexto, procesos, dependencias, planificación, causa y efecto)
      - PlantUML, **única herramienta de diagramas** (instrucción 1.4.0, §132 a §140; antes, herramienta preferente para UML formal: 1.2.0, §87; 1.3.0, §50): ``.. figure::`` del SVG generado, junto a su fuente ``.puml``. No se crea ningún diagrama Mermaid nuevo. Cada diagrama usa la notación de su tipo de conocimiento, no la traducción de las cajas y flechas de otra herramienta (RQ8)
      - **Decidido** (:ref:`DN-08 <standards-index-dn-08-mecanismo-de-representacion-y-construccion-de-plantuml-121-99>`): fuente ``.puml`` y SVG versionado junto a ella, generado con ``python -m tools.documentation.diagrams.render_diagrams`` (PlantUML 1.2026.10 fijado por SHA-256, Graphviz) y citado con ``figure``; la construcción no necesita Java; ``tools.documentation.diagrams.check_diagrams`` verifica existencia, formato, ausencia de imagen de error, fuente incrustada, sello y versión. Los diagramas Mermaid existentes no se transforman automáticamente (1.3.0, §92); en la 1.4.0 se sustituyen uno a uno, con su significado
-   * - Transición (1.4.0)
-     - ``.. mermaid::``, solo en los bloques que aún no se han sustituido
-     - Ningún bloque nuevo. Quedan los 3 de ``doc/analysis/`` (``domain-model.rst``, ``processes.rst``, ``system-context.rst``), que rehace en PlantUML el análisis del dominio; ``sphinxcontrib-mermaid`` 1.0.0 (``uv.lock``) y ``mermaid_version = "11.4.1"`` (``conf.py``) se retiran cuando no quede ninguno
+   * - Mermaid (retirado, 1.4.0)
+     - Ninguno: ``.. mermaid::`` no existe en la construcción
+     - Los 22 bloques se sustituyeron por PlantUML (19 por conversión semántica y 3 al rehacer el análisis del dominio); ``sphinxcontrib-mermaid``, ``mermaid_version`` y el gancho ``source-read`` se retiraron de ``conf.py``, ``pyproject.toml`` y ``uv.lock``. Una directiva ``mermaid`` hace fallar la construcción con ``-W`` (control comprobado: «Unknown directive type "mermaid"»)
 
 La fuente del diagrama es editable y está en el documento o junto a él; nunca solo una imagen generada.
 
@@ -380,7 +380,7 @@ Desde la 1.2.1, ``source_suffix`` de ``conf.py`` admite ``.md`` y ``.rst``, la c
    * - R8
      - Diagramas con fuente editable, todos en PlantUML (fuente ``.puml`` junto a su SVG)
      - 1.2.0, §87; 1.4.0, §132 a §140
-     - Ninguna para diagramas nuevos; en transición, los bloques Mermaid de ``doc/analysis/`` hasta que se sustituyan (§10)
+     - Ninguna (Mermaid retirado, §10)
      - Revisada (DN-08 resuelta en la 1.3.0)
    * - R9
      - Plantillas en bloques de código, sin etiquetas reales
@@ -478,7 +478,7 @@ Desde la 1.2.1, ``source_suffix`` de ``conf.py`` admite ``.md`` y ``.rst``, la c
      - El diagrama tiene su fuente junto a él
      - Revisión semántica (fuente junto al diagrama); automática integrada para las fuentes PlantUML (``check_diagrams`` en el gate ``docs``)
      - Revisión; ``tools.documentation.diagrams.check_diagrams`` (gate ``docs``) para PlantUML
-     - 1.3.0: 22 bloques Mermaid en 10 documentos con su fuente; 0 fuentes PlantUML. 1.4.0, tras ``710a983``: 19 fuentes PlantUML con su SVG (``check_diagrams``: 0 problemas) y 3 bloques Mermaid en ``doc/analysis/`` en transición
+     - 1.3.0: 22 bloques Mermaid en 10 documentos con su fuente; 0 fuentes PlantUML. 1.4.0, tras ``710a983``: 19 fuentes PlantUML con su SVG (``check_diagrams``: 0 problemas) ; al cerrar el análisis, 0 bloques Mermaid y las fuentes PlantUML de ``doc/analysis/`` añadidas por el análisis del dominio
    * - R9
      - Ninguna etiqueta de plantilla aparece como etiqueta real
      - Automática integrada por R4; revisión semántica

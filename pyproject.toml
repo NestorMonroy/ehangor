@@ -23,7 +23,6 @@ dev = [
 docs = [
     "furo==2025.9.25",
     "sphinx==8.2.3",
-    "sphinxcontrib-mermaid==1.0.0",
 ]
 
 [build-system]

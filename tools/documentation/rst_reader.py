@@ -21,7 +21,7 @@ representación RST (`doc/standards/rst-representation.rst`):
   incluido forma parte del documento.
 
 **Límite declarado (§66 de la instrucción 1.2.1):** las extensiones de Sphinx
-(`toctree`, `glossary`, `code-block`, `literalinclude`, `mermaid`, `only`) y
+(`toctree`, `glossary`, `code-block`, `literalinclude`, `only`) y
 sus roles (`ref`, `doc`, `term`, `download`) se registran aquí como sustitutos
 mínimos que conservan la información que los consumidores necesitan (el rol
 y su destino, los términos), sin resolverla: que una etiqueta o un documento existan lo
@@ -132,7 +132,7 @@ class _Toctree(_Stub):
 
 
 class _Literal(_Stub):
-    """`mermaid` y `literalinclude`: contenido literal sin estructura que leer."""
+    """`literalinclude`: contenido literal sin estructura que leer."""
 
     option_spec: ClassVar[dict[str, Any]] = {
         name: directives.unchanged
@@ -173,7 +173,6 @@ DIRECTIVES: dict[str, type[Directive]] = {
     "code-block": CodeBlock,
     "sourcecode": CodeBlock,
     "literalinclude": _Literal,
-    "mermaid": _Literal,
     "only": _Only,
 }
 

@@ -203,11 +203,6 @@ Otra
 .. note::
 
    Aviso.
-
-.. mermaid::
-
-   flowchart LR
-       A --> B
 """
 
 
@@ -228,6 +223,7 @@ def test_the_configuration_reads_only_rst() -> None:
 
     assert namespace["source_suffix"] == {".rst": "restructuredtext"}
     assert "myst_parser" not in namespace["extensions"]  # type: ignore[operator]
+    assert "sphinxcontrib.mermaid" not in namespace["extensions"]  # type: ignore[operator]
 
 
 def test_the_rst_requirements_fixture_builds_under_doc(tmp_path: Path) -> None:
