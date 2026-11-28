@@ -1,7 +1,7 @@
 # Referencias e investigación externa
 
 - **Responsabilidad:** estándar de cómo ehangor cita fuentes, enlaza documentos y usa referencias externas (repositorios, libros, plataformas), y de las obligaciones que rigen la investigación externa, remitiendo a su metodología.
-- **Estado:** estándar propuesto, establecido en la instrucción ehangor 1.2.0 (§57 y §58). Rige desde su aprobación por el Responsable. El procedimiento de investigación sigue en la [metodología de investigación externa](../knowledge-base/methodology/external-research.md); este estándar no lo repite.
+- **Estado:** estándar **revisado** (vocabulario de la [normativa, §7](index.md#7-estados-de-normativa-121-51)); no aprobado. Revisión individual de la instrucción 1.2.1 (§50 a §56), 2026-11-28: fundamentos (§2), RF10 reclasificada y atributos de las condiciones (§3). Establecido en la instrucción ehangor 1.2.0 (§57 y §58). Rige desde su aprobación por el Responsable. El procedimiento de investigación sigue en la [metodología de investigación externa](../knowledge-base/methodology/external-research.md); este estándar no lo repite.
 - **Fuentes:** instrucción 1.2.0, §18 a §23 (naturaleza de las referencias, independencia, licencias y procedencia); [matriz canónica de aplicabilidad](../knowledge-base/research/applicability-matrix.md).
 
 ## 1. Necesidad
@@ -15,6 +15,7 @@ ehangor investiga repositorios (`kaupamex-docs`, Thyrox, Sphinx), libros (BABOK 
 | Propósito | El del §1 |
 | Alcance | Citas a fuentes, enlaces internos y externos, uso de repositorios de referencia, incorporación de prácticas o mecanismos externos, material de terceros de `knowledge-base/references/` |
 | Autoridad | Lo aprueba el Responsable; lo aplica quien investiga, cita o incorpora. Incorporar una práctica al alcance del producto es una decisión del Responsable |
+| Fundamentos | **Origen:** instrucción 1.2.0, §18 a §23 (decisión del Responsable sobre la naturaleza de las referencias). **Fuente primaria leída:** PMBOK 8 sitúa los repositorios de conocimiento de gestión de configuración entre los activos de procesos de la organización (`pmbok8.txt`, línea 1501) → las referencias son conocimiento, no componentes. **Convenciones propias:** forma de las citas (RF2), búsquedas reproducibles para afirmaciones de ausencia (RF3), inventario uno a uno (RF10). Ninguna se atribuye a BABOK, PMBOK 8, UML ni GRAPPLE |
 | Elementos sujetos | Enlaces, citas, documentos de `knowledge-base/research/`, búsquedas de `quality/experiments/`, filas de la matriz de aplicabilidad, material de terceros |
 | Excepciones | Los enlaces rotos del material de terceros se informan y no hacen fallar la verificación, porque ese material no se modifica |
 | Relaciones | [Metodología de investigación externa](../knowledge-base/methodology/external-research.md) (procedimiento, afirmaciones de ausencia, restricciones cambiantes); [inventario de referencias](../knowledge-base/research/reference-inventory.md); [matriz de aplicabilidad](../knowledge-base/research/applicability-matrix.md); [gestión de configuración, N9](configuration-management.md#8-estándar-de-nombres-59) |
@@ -25,17 +26,36 @@ ehangor investiga repositorios (`kaupamex-docs`, Thyrox, Sphinx), libros (BABOK 
 
 ## 3. Condiciones y verificación
 
-| Condición | Criterio de cumplimiento | Verificación | Mecanismo |
-|---|---|---|---|
-| RF1. Los enlaces internos resuelven, con su ancla | El verificador no informa de enlaces rotos en documentos propios | Automática | `check_requirements_model.py` (enlaces) y construcción con `-W` |
-| RF2. Una cita a un libro lleva su localizador (capítulo, sección o página); una cita a un repositorio, la ruta y el commit | — | Revisión semántica | — |
-| RF3. No se atribuye a una fuente lo que no dice; una afirmación de ausencia se respalda con una búsqueda reproducible | La búsqueda y su salida están versionadas | Evidencia experimental y revisión semántica | Búsquedas de `quality/experiments/` |
-| RF4. Las referencias se usan en solo lectura y ninguna es dependencia de ejecución, construcción, gestión ni verificación | Las siete verificaciones pasan desde un clon limpio sin las referencias | Evidencia experimental | Registro de clon limpio ([estándar de Git, P3](git-branches-commits-and-hooks.md#4-promoción-de-develop-a-main)) |
-| RF5. Toda práctica externa que se adopta tiene su clasificación de aplicabilidad y su procedencia | Fila en la matriz de aplicabilidad o tabla de procedencia en su estándar | Revisión semántica | — |
-| RF6. La investigación no cambia por sí sola el alcance del producto | Un hallazgo que afecta al alcance pasa por el control de cambios | Aprobación | [Gobierno, §5](../project-management/governance.md#5-control-de-cambios) |
-| RF7. El material de terceros no se modifica | Sus enlaces rotos se informan aparte; ningún commit lo cambia salvo su incorporación | Automática para el informe; revisión semántica para el cambio | `check_requirements_model.py` (terceros) |
-| RF8. El material incorporado declara licencia y procedencia | — | Revisión semántica | Inventario de referencias |
-| RF9. Una restricción externa cambiante se cita con su fecha de consulta | — | Externa y revisión semántica | — |
-| RF10. Un inventario de una referencia corresponde uno a uno con los archivos del commit examinado | `reference_inventory.py` termina con 0 | Automática (candidata) | `tools/research/reference_inventory.py`, con pruebas propias pero fuera de las siete verificaciones |
+Atributos de la [normativa, §8](index.md#8-condiciones-normativas-121-53). Aplicabilidad por omisión: el alcance del §2; obligatoriedad: obligatoria.
 
-**Recuento:** 10 condiciones. Por clase (una condición mixta cuenta en cada clase que la verifica): automática 2 (RF1, RF7), automática candidata 1 (RF10), revisión semántica 6 (RF2, RF3, RF5, RF7, RF8, RF9), evidencia experimental 2 (RF3, RF4), aprobación 1 (RF6), externa 1 (RF9).
+**Definición:**
+
+| Id | Condición | Fuente | Aplica a | Excepciones | Estado |
+|---|---|---|---|---|---|
+| RF1 | Los enlaces internos resuelven, con su ancla | Convención propia | Documentos propios | Material de terceros: se informa, no falla | Revisada |
+| RF2 | Una cita a un libro lleva su localizador; una cita a un repositorio, la ruta y el commit | Convención propia | Citas | Ninguna | Revisada |
+| RF3 | No se atribuye a una fuente lo que no dice; una afirmación de ausencia se respalda con una búsqueda reproducible | 1.2.0, §20 a §23; [metodología de investigación externa](../knowledge-base/methodology/external-research.md) | Afirmaciones sobre fuentes | Ninguna | Revisada |
+| RF4 | Las referencias se usan en solo lectura y ninguna es dependencia de ejecución, construcción, gestión ni verificación | 1.2.0, §18 y §19 | Repositorios de referencia | Ninguna | Revisada (comparte evidencia con EM4 y P3) |
+| RF5 | Toda práctica externa adoptada tiene su clasificación de aplicabilidad y su procedencia | 1.2.0, §21 | Prácticas adoptadas | Ninguna | Revisada |
+| RF6 | La investigación no cambia por sí sola el alcance del producto | 1.2.0, §18; [gobierno, §5](../project-management/governance.md#5-control-de-cambios) | Hallazgos | Ninguna | Revisada |
+| RF7 | El material de terceros no se modifica | 1.2.0, §22 | `knowledge-base/references/` | Su incorporación | Revisada |
+| RF8 | El material incorporado declara licencia y procedencia | 1.2.0, §22 | Material de terceros | Ninguna | Revisada |
+| RF9 | Una restricción externa cambiante se cita con su fecha de consulta | Metodología de investigación externa | Restricciones externas | Ninguna | Revisada |
+| RF10 | Un inventario de una referencia corresponde uno a uno con los archivos del commit examinado | Convención propia | Inventarios de referencias | Ninguna | Revisada |
+
+**Verificación** (2026-11-28, `267451a`):
+
+| Id | Criterio de cumplimiento | Método | Instrumento | Evidencia |
+|---|---|---|---|---|
+| RF1 | El verificador no informa de enlaces rotos en documentos propios | Automática integrada | `check_requirements_model.py` (enlaces) y construcción con `-W` | 0 enlaces rotos; 11 de terceros informados |
+| RF2 | Cada cita tiene localizador o ruta y commit | Revisión semántica | Revisión | Los contratos revisados en la 1.2.1 citan ruta y línea |
+| RF3 | La búsqueda y su salida están versionadas | Evidencia experimental y revisión semántica | Búsquedas de `quality/experiments/` | `android-17-absence-searches.md` y `.txt` |
+| RF4 | Las siete verificaciones pasan desde un clon limpio sin las referencias | Evidencia experimental | Registro de clon limpio | `closure-1-2-0-clean-clone.json` |
+| RF5 | Fila en la matriz de aplicabilidad o tabla de procedencia en su estándar | Revisión semántica | Revisión | Tabla de procedencia del [estándar de Git, §15](git-branches-commits-and-hooks.md#15-procedencia-qué-se-adopta-y-qué-no) |
+| RF6 | El hallazgo que afecta al alcance pasa por el control de cambios | Aprobación | Gobierno, §5 | Sin cambios de alcance en esta revisión |
+| RF7 | Ningún commit cambia el material de terceros salvo su incorporación; sus enlaces rotos se informan aparte | Automática integrada para el informe; revisión semántica para el cambio | `check_requirements_model.py` (terceros) | 11 enlaces de terceros informados, no fallan |
+| RF8 | Licencia y procedencia en el inventario de referencias | Revisión semántica | [Inventario de referencias](../knowledge-base/research/reference-inventory.md) | No medida |
+| RF9 | La cita lleva la fecha de consulta | Externa y revisión semántica | Revisión | HTTP 403 de Maven Central el 2026-11-28 citado con fecha ([estándar RST, §10](rst-representation.md#10-diagramas)) |
+| RF10 | `reference_inventory.py` termina con 0 | Automática bajo demanda (necesita la referencia, así que no puede estar en las siete verificaciones sin violar RF4) | `tools/research/reference_inventory.py` | `kaupamex-docs` en `8fa9ef9`, alcances `base-cognitiva` y `normativa`: población 278, filas 278, 0 problemas, código 0 |
+
+**Recuento:** 10 condiciones. Por clase (una condición mixta cuenta en cada clase que la verifica): automática integrada 2 (RF1, RF7), automática bajo demanda 1 (RF10), automática candidata 0, revisión semántica 6 (RF2, RF3, RF5, RF7, RF8, RF9), evidencia experimental 2 (RF3, RF4), aprobación 1 (RF6), externa 1 (RF9).
