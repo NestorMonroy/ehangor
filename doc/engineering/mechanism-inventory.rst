@@ -1809,7 +1809,7 @@ Orden de un lote (sobre la raíz futura): ``uv run python -m tools.documentation
    * - Gancho ``source-read`` de bloques :literal:`\`\`\`mermaid`
      - ``conf.py``
      - Ídem (en RST el convertidor escribe ``.. mermaid::``)
-   * - 59 documentos de terceros (``knowledge-base/references/``) y ``succession/predecessor-inventory.md``
+   * - 58 documentos de terceros (``knowledge-base/references/``) y ``succession/predecessor-inventory.md``
      - Raíz documental (``NONE`` en la matriz de disposición)
      - **Necesidad vigente**: se construyen en Markdown (R13). Retirar MyST exige sacarlos de la construcción o presentarlos de otro modo; es decisión de la coordinación
    * - ``myst-parser==4.0.1`` (y ``markdown-it-py``, ``mdit-py-plugins``)

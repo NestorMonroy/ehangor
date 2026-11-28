@@ -15,7 +15,7 @@ Uso, desde la raíz del repositorio:
 
     uv run python -m tools.documentation.document_disposition
         --data doc/engineering/document-disposition.csv
-        --output doc/engineering/document-disposition.md
+        --output doc/engineering/document-disposition.rst
 
 Salidas: 0 si el CSV corresponde a la población y cada fila es válida; 1 si
 falta o sobra un archivo, una disposición o una conversión es desconocida, la
