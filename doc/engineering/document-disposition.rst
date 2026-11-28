@@ -218,8 +218,8 @@ Archivos: **311**.
      - reStructuredText
      - Consolidado en la instrucción ehangor 1.0.0 (§41)
      - —
-     - 13
-     - 0
+     - 14
+     - 2
      - ``MOVE``
      - ``doc/analysis/capabilities.rst``
      - ``CONVERTED``
@@ -316,7 +316,7 @@ Archivos: **311**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.0.0 (§42)
      - —
-     - 11
+     - 13
      - 2
      - ``MOVE``
      - ``doc/analysis/domain-model.rst``
@@ -2724,8 +2724,8 @@ Archivos: **311**.
      - reStructuredText
      - Orientación aprobada; sin fechas. Los horizontes ordenan por valor y dependencia; no son …
      - —
-     - 13
-     - 2
+     - 14
+     - 4
      - ``MOVE``
      - ``doc/product/product-roadmap.rst``
      - ``CONVERTED``
