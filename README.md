@@ -2,7 +2,7 @@
 
 Descargador de contenidos multimedia con cola persistente, construido sobre la librería yt-dlp. Encola, ejecuta, cancela, reintenta y reanuda descargas desde la línea de comandos; la primera plataforma es Windows x64.
 
-ehangor es el producto sucesor de `queued-media-downloader` (commit `d40f2d1b621c53b7fa1f45beb4294aeff5154e93`), con historia Git independiente. La procedencia está en la [sucesión](doc/project-management/succession/index.md).
+ehangor es el producto sucesor de `queued-media-downloader` (commit `d40f2d1b621c53b7fa1f45beb4294aeff5154e93`), con historia Git independiente. La procedencia está en la [sucesión](doc/project-management/succession/index.rst).
 
 ## Instalación
 
@@ -57,9 +57,9 @@ uv run sphinx-build -W --keep-going -b html doc doc/_build/html
 | [Requisitos](doc/requirements/index.md) | Reglas, requisitos de negocio, casos de uso, requisitos funcionales y suplementarios, trazabilidad |
 | [Arquitectura](doc/architecture/index.md) | Diseño, arquitectura objetivo y decisiones (ADR) |
 | [Ingeniería](doc/engineering/index.md) | Caso de desarrollo, dependencias y procedimientos |
-| [Gestión del proyecto](doc/project-management/index.md) | Gobierno, riesgos, planes, continuidad y sucesión |
+| [Gestión del proyecto](doc/project-management/index.rst) | Gobierno, riesgos, planes, continuidad y sucesión |
 | [Calidad](doc/quality/index.md) | Experimentos y evidencia |
-| [Base de conocimiento](doc/knowledge-base/index.md) | Fundamentos, metodología y material de referencia |
+| [Base de conocimiento](doc/knowledge-base/index.rst) | Fundamentos, metodología y material de referencia |
 
 ## Licencia
 
