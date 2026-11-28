@@ -190,7 +190,7 @@ Archivos: **279**.
      - reStructuredText
      - Consolidado en la instrucción ehangor 1.0.0. La lista de actores sigue siendo autoridad …
      - —
-     - 9
+     - 10
      - 5
      - ``MOVE``
      - ``doc/analysis/actors.rst``
@@ -204,7 +204,7 @@ Archivos: **279**.
      - reStructuredText
      - Inventario de la instrucción ehangor 1.0.0 (§44 y §45)
      - —
-     - 4
+     - 5
      - 1
      - ``MOVE``
      - ``doc/analysis/behavior-models.rst``
@@ -596,7 +596,7 @@ Archivos: **279**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.0 (§88–§91): definiciones nuevas propuestas; el vocabulario de diseño conserva sus 144 términos
      - —
-     - 3
+     - 4
      - 4
      - ``PRESERVE``
      - ``doc/analysis/domain-dictionary.rst``
@@ -610,7 +610,7 @@ Archivos: **279**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.0.0 (§42)
      - —
-     - 14
+     - 15
      - 1
      - ``MOVE``
      - ``doc/analysis/domain-model.rst``
@@ -1268,7 +1268,7 @@ Archivos: **279**.
      - reStructuredText
      - Aceptada
      - ``README.md``, ``third_party/ffmpeg/SOURCE.md``
-     - 9
+     - 10
      - 2
      - ``PRESERVE``
      - ``doc/architecture/decisions/adr-0039-ffmpeg-build-in-user-data-directory.rst``
@@ -1282,7 +1282,7 @@ Archivos: **279**.
      - reStructuredText
      - Aceptada
      - ``README.md``
-     - 6
+     - 7
      - 4
      - ``PRESERVE``
      - ``doc/architecture/decisions/adr-0040-reference-material-outside-the-documentation.rst``
@@ -1688,7 +1688,7 @@ Archivos: **279**.
      - reStructuredText
      - El modelo comercial de §3 está aprobado; las condiciones de §4 están pendientes y no se …
      - —
-     - 10
+     - 11
      - 5
      - ``MOVE``
      - ``doc/business/business-model-and-case.rst``
@@ -1702,7 +1702,7 @@ Archivos: **279**.
      - reStructuredText
      - Todos los objetivos son candidatos: se identificaron en esta instrucción a partir de …
      - —
-     - 9
+     - 10
      - 9
      - ``MOVE``
      - ``doc/business/business-objectives.rst``
@@ -1716,7 +1716,7 @@ Archivos: **279**.
      - reStructuredText
      - No declarado en la cabecera
      - ``README.md``
-     - 3
+     - 4
      - 0
      - ``UPDATE``
      - ``doc/business/index.rst``
@@ -1730,7 +1730,7 @@ Archivos: **279**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.0 (§39–§42 y §53–§57): elaborado con evidencia existente; ninguna necesidad validada por usuarios
      - —
-     - 6
+     - 7
      - 8
      - ``PRESERVE``
      - ``doc/business/stakeholders-and-needs.rst``
@@ -1744,7 +1744,7 @@ Archivos: **279**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.0 (§14–§16 y §34–§38)
      - —
-     - 2
+     - 3
      - 7
      - ``PRESERVE``
      - ``doc/business/strategy-analysis.rst``
@@ -1772,7 +1772,7 @@ Archivos: **279**.
      - reStructuredText
      - Registro de la instrucción ehangor 1.0.0 (§67 a §72), comprobado el 2026-11-27 contra …
      - —
-     - 6
+     - 7
      - 1
      - ``MOVE``
      - ``doc/engineering/dependency-register.rst``
@@ -1856,7 +1856,7 @@ Archivos: **279**.
      - reStructuredText
      - Propuesta normativa de la instrucción ehangor 1.1.0 (§46 a §50), 2026-11-27, completada …
      - —
-     - 6
+     - 7
      - 14
      - ``MOVE``
      - ``doc/engineering/documentation-strategy.rst``
@@ -2010,7 +2010,7 @@ Archivos: **279**.
      - reStructuredText
      - Vigente desde la instrucción ehangor 1.0.0 (§18); ampliado en la 1.1.0 (§20 a §25) con la …
      - —
-     - 9
+     - 10
      - 20
      - ``MOVE``
      - ``doc/knowledge-base/methodology/framework-integration.rst``
@@ -2136,7 +2136,7 @@ Archivos: **279**.
      - reStructuredText
      - Inventario de la instrucción ehangor 1.0.0; actualizado en la 1.2.0 (§18 y §19) con la …
      - —
-     - 5
+     - 6
      - 10
      - ``MOVE``
      - ``doc/knowledge-base/research/reference-inventory.rst``
@@ -2248,7 +2248,7 @@ Archivos: **279**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 10
+     - 12
      - 10
      - ``MOVE``
      - ``doc/product/vision.rst``
@@ -2277,7 +2277,7 @@ Archivos: **279**.
      - Autoridad persistente
      - —
      - 11
-     - 33
+     - 52
      - ``MOVE``
      - ``doc/project-management/compliance-matrix.rst``
      - ``CONVERTED``
@@ -2291,7 +2291,7 @@ Archivos: **279**.
      - Establecido en la instrucción ehangor 1.0.0 (§58, §59 y §97); reconciliado en la 1.1.0 …
      - —
      - 9
-     - 26
+     - 29
      - ``MOVE``
      - ``doc/project-management/continuity-plan.rst``
      - ``CONVERTED``
@@ -3018,7 +3018,7 @@ Archivos: **279**.
      - reStructuredText
      - Todos candidatos, identificados en la instrucción ehangor 1.0.0 (§29) a partir de la …
      - —
-     - 8
+     - 9
      - 2
      - ``MOVE``
      - ``doc/requirements/business-requirements.rst``
@@ -3032,7 +3032,7 @@ Archivos: **279**.
      - reStructuredText
      - No declarado en la cabecera
      - ``tests/tools/requirements/test_rst_negative_cases.py``
-     - 48
+     - 49
      - 10
      - ``MOVE``
      - ``doc/requirements/business-rules.rst``
@@ -3186,7 +3186,7 @@ Archivos: **279**.
      - reStructuredText
      - No declarado en la cabecera
      - ``README.md``
-     - 3
+     - 4
      - 1
      - ``UPDATE``
      - ``doc/requirements/index.rst``
@@ -3214,7 +3214,7 @@ Archivos: **279**.
      - reStructuredText
      - Clasificación propuesta en la instrucción ehangor 1.0.0 (2026-11-27), pendiente de …
      - —
-     - 9
+     - 10
      - 4
      - ``MOVE``
      - ``doc/requirements/requirements-classification.rst``
@@ -3228,7 +3228,7 @@ Archivos: **279**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.0 (§106–§108): siete candidatos de SH-01; StReq-07 no se crea (no cumple el contrato)
      - —
-     - 2
+     - 3
      - 3
      - ``PRESERVE``
      - ``doc/requirements/stakeholder-requirements.rst``
