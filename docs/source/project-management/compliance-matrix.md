@@ -84,8 +84,8 @@ Calculada a partir del §4 con `uv run python -m tools.governance.check_complian
 | Identidad | 6 | 6 | 5 | 0 | 0 | 1 | `PENDING` |
 | Consolidación del predecesor | 8 | 8 | 7 | 0 | 0 | 1 | `NOT_VERIFIED` |
 | Propósito y restricciones | 30 | 30 | 21 | 0 | 0 | 9 | `NOT_VERIFIED` |
-| Publicación | 29 | 29 | 21 | 0 | 0 | 8 | `PENDING` |
-| Verificación y evidencia | 26 | 26 | 24 | 2 | 0 | 0 | `PARTIAL` |
+| Publicación | 29 | 29 | 22 | 0 | 0 | 7 | `PENDING` |
+| Verificación y evidencia | 26 | 26 | 25 | 1 | 0 | 0 | `PARTIAL` |
 | Inventario y disposición | 2 | 2 | 2 | 0 | 0 | 0 | `SATISFIED` |
 | Fundamentos de Kaupamex | 20 | 20 | 16 | 4 | 0 | 0 | `PARTIAL` |
 | Base cognitiva | 3 | 3 | 3 | 0 | 0 | 0 | `SATISFIED` |
@@ -99,7 +99,7 @@ Calculada a partir del §4 con `uv run python -m tools.governance.check_complian
 | Modelos de análisis | 12 | 12 | 5 | 6 | 0 | 1 | `PENDING` |
 | Arquitectura documental | 27 | 27 | 26 | 1 | 0 | 0 | `PARTIAL` |
 | Gobernanza | 4 | 4 | 4 | 0 | 0 | 0 | `SATISFIED` |
-| Planificación | 19 | 19 | 16 | 0 | 1 | 2 | `NONCOMPLIANT` |
+| Planificación | 19 | 19 | 17 | 0 | 1 | 1 | `NONCOMPLIANT` |
 | Procedencia | 1 | 1 | 1 | 0 | 0 | 0 | `SATISFIED` |
 | Arquitectura existente | 4 | 4 | 4 | 0 | 0 | 0 | `SATISFIED` |
 | Preservación funcional | 2 | 2 | 2 | 0 | 0 | 0 | `SATISFIED` |
@@ -108,12 +108,12 @@ Calculada a partir del §4 con `uv run python -m tools.governance.check_complian
 | Pruebas | 8 | 8 | 8 | 0 | 0 | 0 | `SATISFIED` |
 | Gates | 2 | 2 | 2 | 0 | 0 | 0 | `SATISFIED` |
 | Hooks | 2 | 2 | 2 | 0 | 0 | 0 | `SATISFIED` |
-| Clon limpio | 2 | 2 | 1 | 0 | 0 | 1 | `PENDING` |
-| Condiciones de cierre | 42 | 42 | 20 | 2 | 0 | 20 | `PENDING` |
+| Clon limpio | 2 | 2 | 2 | 0 | 0 | 0 | `SATISFIED` |
+| Condiciones de cierre | 42 | 42 | 23 | 2 | 0 | 17 | `PENDING` |
 | Reconciliación de instrucciones | 39 | 39 | 36 | 3 | 0 | 0 | `PARTIAL` |
 | Investigación externa | 13 | 13 | 13 | 0 | 0 | 0 | `SATISFIED` |
 | Normativa de referencia | 2 | 2 | 2 | 0 | 0 | 0 | `SATISFIED` |
-| Thyrox | 21 | 21 | 18 | 3 | 0 | 0 | `PARTIAL` |
+| Thyrox | 21 | 21 | 19 | 2 | 0 | 0 | `PARTIAL` |
 | Productos de trabajo | 27 | 27 | 27 | 0 | 0 | 0 | `SATISFIED` |
 | Aplicabilidad | 8 | 8 | 8 | 0 | 0 | 0 | `SATISFIED` |
 | Investigación por lotes | 4 | 4 | 4 | 0 | 0 | 0 | `SATISFIED` |
@@ -137,12 +137,12 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
 | 1.1.0 | 83 | 73 | 6 | 1 | 0 | 3 | 0 | 0 |
 | 1.1.1 | 99 | 88 | 3 | 0 | 0 | 7 | 1 | 0 |
 | 1.2.0 | 119 | 115 | 2 | 0 | 0 | 2 | 0 | 0 |
-| 1.2.1 | 137 | 104 | 5 | 23 | 0 | 4 | 1 | 0 |
-| Total | 545 | 465 | 30 | 25 | 1 | 21 | 3 | 0 |
+| 1.2.1 | 137 | 112 | 3 | 17 | 0 | 4 | 1 | 0 |
+| Total | 545 | 473 | 28 | 19 | 1 | 21 | 3 | 0 |
 
 | Vigencia | Obligaciones | `SATISFIED` | `PARTIAL` | `PENDING` | `DEFERRED` | `NOT_VERIFIED` | `NONCOMPLIANT` | `NOT_APPLICABLE` |
 |---|---|---|---|---|---|---|---|---|
-| Vigente sin cambios | 538 | 462 | 30 | 25 | 1 | 18 | 2 | 0 |
+| Vigente sin cambios | 538 | 470 | 28 | 19 | 1 | 18 | 2 | 0 |
 | Exceptuada en su ejecución | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Modificada en su ejecución | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Sustituida en su ejecución | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -150,9 +150,9 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
 
 | Criterios de aceptación | Criterios | `SATISFIED` | `PARTIAL` | `PENDING` | `DEFERRED` | `NOT_VERIFIED` | `NONCOMPLIANT` | `NOT_APPLICABLE` |
 |---|---|---|---|---|---|---|---|---|
-| Explícitos (31 obligaciones) | 75 | 39 | 3 | 32 | 0 | 0 | 1 | 0 |
-| Implícitos, uno por obligación (514 obligaciones) | 514 | 461 | 4 | 25 | 1 | 21 | 2 | 0 |
-| Total | 589 | 500 | 7 | 57 | 1 | 21 | 3 | 0 |
+| Explícitos (31 obligaciones) | 75 | 41 | 3 | 30 | 0 | 0 | 1 | 0 |
+| Implícitos, uno por obligación (514 obligaciones) | 514 | 467 | 4 | 19 | 1 | 21 | 2 | 0 |
+| Total | 589 | 508 | 7 | 49 | 1 | 21 | 3 | 0 |
 <!-- compliance-metrics:end -->
 
 ## 4. Obligaciones individuales
@@ -647,7 +647,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
 | I121-80 | 1.2.1, §80 | Obligación | Disposición de cada responsabilidad pendiente, sin declarar pendiente lo resuelto ni separar lo cohesionado | Herramientas de ingeniería | `SATISFIED` | [inventario de mecanismos](../engineering/mechanism-inventory.md), §13: `PRESERVE`, `ADAPT`, `SPLIT`, `MERGE` y `DEFER` justificados | — |
 | I121-81 | 1.2.1, §81 | Obligación | Separaciones acotadas necesarias, sin dos implementaciones permanentes de una responsabilidad | Herramientas de ingeniería | `SATISFIED` | [inventario de mecanismos](../engineering/mechanism-inventory.md), §13: filas 3, 4, 10 y 12 ejecutadas; 5 y 9 diferidas con motivo; ninguna responsabilidad duplicada | — |
 | I121-82 | 1.2.1, §82 | Obligación | Organización `ehangor/`, `docs/`, `tools/`, `tests/`, `.githooks/`, con `scripts/` según su responsabilidad real | Herramientas de ingeniería | `SATISFIED` | [inventario de mecanismos](../engineering/mechanism-inventory.md), §14 | — |
-| I121-83 | 1.2.1, §83 | Obligación | Mecanismos propios utilizables sin los clones de Thyrox, Kaupamex y Sphinx | Thyrox | `PARTIAL` | Criterios I121-83.1 e I121-83.2 | Pendiente de la instrucción actual: clon limpio sin referencias (I121-115) |
+| I121-83 | 1.2.1, §83 | Obligación | Mecanismos propios utilizables sin los clones de Thyrox, Kaupamex y Sphinx | Thyrox | `SATISFIED` | Criterios I121-83.1 e I121-83.2 | — |
 | I121-84 | 1.2.1, §84 | Obligación | Procedencia de cada adaptación: repositorio, commit, archivo, símbolo, responsabilidad, conocimiento, adaptación, pruebas y limitaciones | Investigación externa | `SATISFIED` | Criterios I121-84.1 e I121-84.2 | — |
 | I121-85 | 1.2.1, §85 | Restricción | Tratar Thyrox como `UNLICENSED`: sin copiar código, con implementaciones propias cualificadas y la decisión delimitada si hiciera falta autorización | Thyrox | `SATISFIED` | `check_toctree.py` es implementación propia con la procedencia y la licencia declaradas en su cabecera; lectores y verificadores de la 1.2.1 propios; [estándar de referencias](../standards/references-and-external-research.md), RF8 | — |
 | I121-86 | 1.2.1, §86 | Obligación | Preservar y reconciliar las clasificaciones de aplicabilidad, sin relación Provider–Consumer | Aplicabilidad | `SATISFIED` | [matriz de aplicabilidad](../knowledge-base/research/applicability-matrix.md): `ADOPT`, `ADAPT`, `PORT`, `PRESERVE`, `SUPERSEDE`, `REFERENCE`, `DEFER`, `NOT_APPLICABLE` y `NOT_EVALUATED` en uso; Thyrox como referencia (I120-18) | — |
@@ -678,19 +678,19 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
 | I121-111 | 1.2.1, §111 | Obligación | Controles de anulación de los mecanismos nuevos o corregidos | Verificación y evidencia | `SATISFIED` | [modelo de verificación](../quality/verification-model.md), §12.4 (24 controles en su tabla); verificador de cumplimiento, §5.4 de esta matriz (R1 a R22) | — |
 | I121-112 | 1.2.1, §112 | Obligación | Política que distinga commit examinado, de evidencia y de publicación, y configuraciones funcional, documental y de herramientas | Verificación y evidencia | `SATISFIED` | [registro de ejecuciones](execution-register.md), §3.1 y §3.2 | — |
 | I121-113 | 1.2.1, §113 | Obligación | Procedimiento que evite cadenas de commits de evidencia y determine qué verificaciones repetir | Verificación y evidencia | `SATISFIED` | [registro de ejecuciones](execution-register.md), §3.3; caso aplicado en el §3.4 | — |
-| I121-114 | 1.2.1, §114 | Actividad | Verificaciones sobre la configuración candidata y las afectadas por cambios posteriores, con la configuración examinada registrada | Condiciones de cierre | `PENDING` | — | Pendiente de la instrucción actual: `run_checks.py --record` sobre la candidata y, si hay commit de evidencia, las verificaciones del §3.2 del registro de ejecuciones |
-| I121-115 | 1.2.1, §115 | Actividad | Verificar desde un clon limpio sin Thyrox, Kaupamex, Sphinx, predecesor ni archivos temporales | Clon limpio | `PENDING` | — | Pendiente de la instrucción actual: clon limpio de la configuración candidata con las referencias ocultas, con registro |
+| I121-114 | 1.2.1, §114 | Actividad | Verificaciones sobre la configuración candidata y las afectadas por cambios posteriores, con la configuración examinada registrada | Condiciones de cierre | `SATISFIED` | [`closure-1-2-1-checks.json`](../quality/experiments/closure-1-2-1-checks.json): `run_checks.py --record` sobre la candidata `8778813`, árbol limpio, siete verificaciones con código 0. El commit de evidencia posterior es solo documental: `requirements`, `docs` y `check_toctree` se ejecutan sobre él antes de publicar ([registro de ejecuciones](execution-register.md), §3.2 y RUN-1.2.1) | — |
+| I121-115 | 1.2.1, §115 | Actividad | Verificar desde un clon limpio sin Thyrox, Kaupamex, Sphinx, predecesor ni archivos temporales | Clon limpio | `SATISFIED` | [`closure-1-2-1-clean-clone.json`](../quality/experiments/closure-1-2-1-clean-clone.json): clon limpio de `8778813` con Thyrox, kaupamex-docs, Sphinx y el predecesor ocultos; 510 archivos, `uv sync`, `ehangor --version`, hooks y siete verificaciones con código 0 ([registro de ejecuciones](execution-register.md), RUN-1.2.1) | — |
 | I121-116 | 1.2.1, §116 | Obligación | Separar las pruebas dependientes de ffmpeg, explicar las omitidas y usar la adquisición existente, sin binarios ni campaña de Windows | FFmpeg | `SATISFIED` | [modelo de verificación](../quality/verification-model.md), §12.6: marcador `ffmpeg` (12 pruebas), causas de las 2 omitidas, adquisición con `scripts/acquire_ffmpeg.py` y borrado posterior | — |
-| I121-117 | 1.2.1, §117 | Obligación | Evidencia durable con órdenes, códigos, commit, rama, entorno, población, exclusiones, resultados, limitaciones, fecha e integridad | Verificación y evidencia | `PARTIAL` | Criterios I121-117.1 e I121-117.2 | Pendiente de la instrucción actual: I121-117.2 |
+| I121-117 | 1.2.1, §117 | Obligación | Evidencia durable con órdenes, códigos, commit, rama, entorno, población, exclusiones, resultados, limitaciones, fecha e integridad | Verificación y evidencia | `SATISFIED` | Criterios I121-117.1 e I121-117.2 | — |
 | I121-118 | 1.2.1, §118 | Actividad | Auditoría independiente después de integrar y antes del cierre, sobre la configuración integrada | Condiciones de cierre | `SATISFIED` | Auditoría independiente sobre la configuración integrada `982765d` y reauditoría sobre `fd96e7e`, por agentes que no participaron en el trabajo, en *worktrees* desprendidos de solo lectura ([registro de ejecuciones](execution-register.md), §8 y §8.2) | — |
 | I121-119 | 1.2.1, §119 | Actividad | La auditoría examina obligaciones de la 1.2.0 y la 1.2.1, brechas, contratos, estándares, plantillas, lectores, generadores, verificadores, evidencia, configuración, identidad documental, Git y alcance | Condiciones de cierre | `SATISFIED` | Las catorce poblaciones del §119: obligaciones de la 1.2.0 (QA-05) y de la 1.2.1 (QA-06, RQA2-01), brechas históricas pertinentes (QA-05, QA-14), contratos (QA-03), estándares (QA-02, RQA-04), plantillas (QA-08), lectores (RQA-02 y controles de anulación), generadores (RQA2-04), verificadores (QA-C2, R9), evidencia (QA-04, RQA-05), configuración (QA-01, RQA-01), identidad documental (QA-15, QA-19), Git (QA-10, G19) y alcance (sin cambios en `ehangor/`) ([registro de ejecuciones](execution-register.md), §8) | — |
 | I121-120 | 1.2.1, §120 | Obligación | QA contrasta artefactos, código, pruebas, historial, referencias, criterios y evidencias, no solo las afirmaciones de los agentes | Condiciones de cierre | `SATISFIED` | Cada hallazgo cita archivo, obligación afectada y evidencia reproducible (órdenes y salidas); cinco controles de anulación repetidos por QA y uno por la reauditoría ([registro de ejecuciones](execution-register.md), §8) | — |
-| I121-121 | 1.2.1, §121 | Actividad | Ciclo resultado → auditoría → hallazgo → corrección → verificación dirigida → reauditoría, con reducción de pendientes en cada vuelta | Condiciones de cierre | `PENDING` | Vueltas hechas: auditoría → corrección (`845341d` a `fd96e7e`) → reauditoría → corrección (`79d14b3` a `d6a844b`) → segunda reauditoría sobre `0b4fdbf` → corrección ([registro de ejecuciones](execution-register.md), §8 a §8.3) | Pendiente de la instrucción actual: verificación dirigida de las correcciones de la segunda reauditoría sobre la configuración candidata |
-| I121-122 | 1.2.1, §122 | Obligación | Veredicto final reconciliado por VM-a753 con evidencia (agentes, integración, QA, obligaciones, decisiones, restricciones, bloqueos) | Condiciones de cierre | `PENDING` | — | Pendiente de la instrucción actual: veredictos finales de esta matriz tras la auditoría |
+| I121-121 | 1.2.1, §121 | Actividad | Ciclo resultado → auditoría → hallazgo → corrección → verificación dirigida → reauditoría, con reducción de pendientes en cada vuelta | Condiciones de cierre | `SATISFIED` | Tres auditorías independientes (`982765d`, `fd96e7e`, `0b4fdbf`) con corrección tras cada una; pendientes de QA 30 → 15 → 15 sin bloqueantes → 0 sin corrección aplicada; verificación dirigida de la última vuelta: [`closure-1-2-1-checks.json`](../quality/experiments/closure-1-2-1-checks.json) y [`closure-1-2-1-clean-clone.json`](../quality/experiments/closure-1-2-1-clean-clone.json) sobre `8778813` ([registro de ejecuciones](execution-register.md), §8 a §8.3) | — |
+| I121-122 | 1.2.1, §122 | Obligación | Veredicto final reconciliado por VM-a753 con evidencia (agentes, integración, QA, obligaciones, decisiones, restricciones, bloqueos) | Condiciones de cierre | `SATISFIED` | Veredictos de esta matriz reconciliados por la coordinación tras las tres auditorías, con evidencia por obligación; agentes, integraciones y correcciones en [registro de ejecuciones](execution-register.md), RUN-1.2.1 y §7 a §8.3; decisiones y bloqueos en el [plan de continuidad](continuity-plan.md), §11 | — |
 | I121-125 | 1.2.1, §125 | Obligación | Frontera persistente de continuación con bloque, obligaciones, agentes, resultados, pendientes, bloqueos, configuración y próxima actividad | Planificación | `PENDING` | [plan de continuidad](continuity-plan.md), §11: hecho, pendiente, bloqueos, decisiones, condiciones para reanudar y para la 1.3.0 | Pendiente de la instrucción actual: configuración publicada y próxima actividad en la frontera, tras publicar |
-| I121-135 | 1.2.1, §135 | Entregable | Los veintinueve resultados del §135 en sus autoridades | Condiciones de cierre | `PARTIAL` | 1 a 21, 23, 24 (parcial: I121-117), 25 (I121-118), 26 y 27 (I121-125) en las autoridades citadas por I121-16 a I121-117 | Pendiente de la instrucción actual: 22 (veredictos finales, I121-122), 28 (I121-138) y 29 (I121-152a) |
+| I121-135 | 1.2.1, §135 | Entregable | Los veintinueve resultados del §135 en sus autoridades | Condiciones de cierre | `PARTIAL` | 1 a 27 y 29 en las autoridades citadas por I121-16 a I121-152a | Pendiente de la instrucción actual: 28 (resultado de publicación, I121-138), que se informa en la respuesta de cierre y se asienta en la ejecución siguiente |
 | I121-136 | 1.2.1, §136 | Entregable | Respuesta final con los resultados, sin convertirla en `report-1-2-1.md`; conocimiento vigente en sus autoridades | Condiciones de cierre | `PENDING` | — | Pendiente de la instrucción actual: respuesta de cierre al Responsable |
-| I121-137 | 1.2.1, §137 | Obligación | Commits diferenciados por responsabilidad | Publicación | `PENDING` | Hasta `3dcf0c4`: 46 commits y 5 *merges* desde `2a7e964`, todos con mensajes válidos | Pendiente de la instrucción actual: comprobar los commits de cierre |
+| I121-137 | 1.2.1, §137 | Obligación | Commits diferenciados por responsabilidad | Publicación | `SATISFIED` | Commits de `2a7e964` a `8778813` separados por responsabilidad (agentes por archivos propios; integraciones con su mensaje; correcciones de coordinación por autoridad), mensajes validados por el *hook* `commit-msg` y por las auditorías; una excepción menor sin reescritura: `79d14b3` corrigió dos hallazgos (RQA2-10) | — |
 | I121-138 | 1.2.1, §138 | Actividad | Integrar en `develop` comprobando ascendencia, commits, diferencias, gates, hooks, evidencia, remoto y árbol, sin promover a `main` | Publicación | `PENDING` | — | Pendiente de la instrucción actual: integración y publicación de la configuración cualificada |
 | I121-139 | 1.2.1, §139 | Actividad | Cerrar las ramas temporales cuando el entorno lo permita, sin declarar cerrada una referencia remota que existe | Publicación | `PENDING` | Bloqueo del borrado remoto vigente (H-37) | Pendiente de la instrucción actual: cierre de `analysis/qualification-closure` y registro de las referencias remotas bloqueadas |
 | I121-140 | 1.2.1, §140 | Entregable | Métricas de cumplimiento por población y estado, con diferidas, sustituidas y no aplicables aparte | Condiciones de cierre | `PENDING` | Calculadas en el §3.1 de esta matriz | Pendiente de la instrucción actual: presentarlas en la respuesta de cierre con los veredictos finales |
@@ -705,7 +705,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
 | I121-149 | 1.2.1, §149 | Entregable | Responder las preguntas sobre obligaciones con evidencia o limitación explícita | Condiciones de cierre | `PENDING` | — | Pendiente de la instrucción actual: respuesta de cierre |
 | I121-150 | 1.2.1, §150 | Entregable | Responder las preguntas sobre Git y calidad con evidencia o limitación explícita | Condiciones de cierre | `PENDING` | — | Pendiente de la instrucción actual: respuesta de cierre |
 | I121-151 | 1.2.1, §151 | Criterio | Informar el estado objetivo con estados reales | Condiciones de cierre | `PENDING` | — | Pendiente de la instrucción actual: respuesta de cierre |
-| I121-152a | 1.2.1, §152 | Actividad | Determinar mediante auditoría independiente si hay condiciones para iniciar la 1.3.0 | Planificación | `PENDING` | — | Pendiente de la instrucción actual: determinación tras la auditoría independiente (I121-118) |
+| I121-152a | 1.2.1, §152 | Actividad | Determinar mediante auditoría independiente si hay condiciones para iniciar la 1.3.0 | Planificación | `SATISFIED` | Determinación en el [plan de continuidad](continuity-plan.md), §11, contrastada por la segunda reauditoría independiente y corregida según ella ([registro de ejecuciones](execution-register.md), §8.3): condiciones para la reorganización física con recálculo de rutas y autorización del Responsable; ninguna conversión todavía; la 1.3.0 no se inicia | — |
 | I121-152b | 1.2.1, §152 | Restricción | No iniciar la 1.3.0 | Planificación | `SATISFIED` | Sobre `3dcf0c4`: ninguna solicitud posterior a S-05 en el [registro de hallazgos](../requirements/traceability.md) y ninguna rama ni commit de la 1.3.0. Se recomprueba en la configuración publicada | — |
 <!-- compliance-obligations:end -->
 
@@ -906,11 +906,11 @@ Criterios explícitos de las obligaciones cuyas condiciones tienen estados disti
 | I121-30.1 | Un responsable de integración por autoridad transversal | `SATISFIED` | Coordinación de agentes, §5; asignaciones con archivos exclusivos | — |
 | I121-30.2 | Ningún agente edita una autoridad transversal de otro | `NONCOMPLIANT` | El contrato de `ws/records` autorizó reapuntar enlaces en otros documentos; editó 20 enlaces de la matriz (`9f189e0`) mientras `ws/obligations` era su responsable; conflicto en `85ab99e` | Acción correctiva: ver I121-30 |
 | I121-83.1 | Ningún mecanismo propio necesita los clones de las referencias | `SATISFIED` | Inventario de mecanismos, §14: pruebas con fixtures; I1 solo lee un clon que se le pasa | — |
-| I121-83.2 | Demostración desde un clon limpio sin las referencias | `PENDING` | — | Pendiente de la instrucción actual: I121-115 |
+| I121-83.2 | Demostración desde un clon limpio sin las referencias | `SATISFIED` | [`closure-1-2-1-clean-clone.json`](../quality/experiments/closure-1-2-1-clean-clone.json): los mecanismos funcionan con las referencias ocultas | — |
 | I121-84.1 | Procedencia completa de las adaptaciones con repositorio, commit, archivo y responsabilidad | `SATISFIED` | Cabecera de `check_toctree.py` (Thyrox `5bc5c6b`); convenciones de Sphinx `035a07c` en el estándar RST | — |
 | I121-84.2 | Procedencia de la adaptación de `sphinx.util.docutils.docutils_namespace` en el lector RST | `SATISFIED` | Docstring de `tools/documentation/rst_reader.py`: Sphinx `035a07c`, `sphinx/util/docutils.py` líneas 101 a 114, símbolo, adaptación, límites y pruebas (restauración tras lectura válida y tras fallo del analizador; control de anulación en el [modelo de verificación](../quality/verification-model.md), §12.4) | — |
 | I121-117.1 | Evidencia de las verificaciones ya ejecutadas en la 1.2.1, con órdenes, códigos, commit, entorno y fecha | `SATISFIED` | Registro de ejecuciones, §3.4 (verificación documental de `2a7e964`); modelo de verificación, §12.5 y §12.6 | — |
-| I121-117.2 | Registros de la configuración candidata y del clon limpio | `PENDING` | — | Pendiente de la instrucción actual: I121-114 e I121-115 |
+| I121-117.2 | Registros de la configuración candidata y del clon limpio | `SATISFIED` | [`closure-1-2-1-checks.json`](../quality/experiments/closure-1-2-1-checks.json) y [`closure-1-2-1-clean-clone.json`](../quality/experiments/closure-1-2-1-clean-clone.json): órdenes, códigos, commit, rama, árbol limpio, entorno, herramientas, `uv.lock`, poblaciones, exclusiones y fecha | — |
 <!-- compliance-criteria:end -->
 
 ## 5. Reconciliación cuantitativa
