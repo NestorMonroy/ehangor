@@ -1,6 +1,9 @@
 """Configuración de Sphinx para la documentación de ehangor.
 
-Los documentos son Markdown (MyST). Las anclas de los encabezados se generan
+Los documentos son Markdown (MyST). La configuración también lee
+reStructuredText (`.rst`) para la transición documental (instrucción 1.2.1,
+§75): hoy la raíz no tiene ningún `.rst`, y los fixtures RST de las pruebas se
+construyen con esta misma configuración. Las anclas de los encabezados se generan
 con la convención de la documentación (tools/documentation/anchors.py), la de
 GitHub, la misma que usa el verificador de enlaces: un enlace válido en el
 repositorio también lo es en el sitio.
@@ -43,7 +46,7 @@ author = "Nestor Monroy"
 copyright = "2026, Nestor Monroy"
 language = "es"
 root_doc = "index"
-source_suffix = {".md": "markdown"}
+source_suffix = {".md": "markdown", ".rst": "restructuredtext"}
 exclude_patterns = ["**/*.json"]
 
 extensions = ["myst_parser", "sphinxcontrib.mermaid"]
