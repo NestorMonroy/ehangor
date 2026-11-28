@@ -80,7 +80,7 @@ Qué se hace con cada autoridad afectada por la 1.1.1, sin sustituciones destruc
 
 .. document-disposition:start
 
-Archivos: **208**.
+Archivos: **209**.
 
 .. list-table::
    :header-rows: 1
@@ -132,8 +132,8 @@ Archivos: **208**.
      - 18
      - 2
    * - quality
-     - 30
-     - 5
+     - 31
+     - 6
      - 24
      - 1
    * - requirements
@@ -147,8 +147,8 @@ Archivos: **208**.
      - 14
      - 2
    * - **Total**
-     - **208**
-     - 8
+     - **209**
+     - 9
      - 184
      - 16
 
@@ -1654,20 +1654,20 @@ Archivos: **208**.
      - Índice: se traslada, se convierte y su ``toctree`` se revisa (1.3.0 §75; estrategia §13)
      - Documentos huérfanos
      - Construcción con ``-W``: 0 huérfanos
-   * - ``project-management/succession/predecessor-inventory.md``
+   * - ``project-management/succession/predecessor-inventory.rst``
      - Inventario del predecesor y matriz de disposición
      - Registro histórico
-     - Markdown
-     - No declarado en la cabecera
+     - reStructuredText
+     - Registro histórico de la 1.0.0 (generador retirado en la 1.3.0)
      - —
      - 6
      - 0
      - ``MOVE``
-     - ``doc/project-management/succession/predecessor-inventory.md``
-     - ``NONE``
-     - Registro histórico generado por ``tools/research/predecessor_disposition.py``, que solo escribe Markdown y lee el árbol sucesor: se traslada sin convertir ni regenerar (estrategia §14)
+     - ``doc/project-management/succession/predecessor-inventory.rst``
+     - ``CONVERTED``
+     - Registro histórico generado por ``predecessor_disposition.py`` (retirado; recuperable en ``951c7cf``): convertido a RST sin regenerar en la 1.4.0 (§127) con ``convert_markdown``; comparación estructural equivalente (``quality/experiments/predecessor-inventory-conversion.json``)
      - —
-     - Construcción con ``-W``; enlaces del verificador
+     - Construcción con ``-W``; enlaces del verificador; ``compare_conversion`` (evidencia)
    * - ``project-management/succession/provenance-baseline.rst``
      - Identificar con evidencia el estado heredado del predecesor y lo que pasó, se transformó o se excluyó al establecer ehangor.
      - Registro histórico
@@ -1990,6 +1990,20 @@ Archivos: **208**.
      - Evidencia estructurada de la preparación del traslado (1.3.0 §57 a §62): se traslada sin convertir (§80)
      - —
      - Enlaces desde la estrategia documental resueltos
+   * - ``quality/experiments/predecessor-inventory-conversion.json``
+     - Comparación estructural de la conversión del inventario del predecesor a RST (1.4.0 §127)
+     - Evidencia
+     - JSON
+     - Medido sobre ``14c5642`` (1.4.0)
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/quality/experiments/predecessor-inventory-conversion.json``
+     - ``NONE``
+     - Evidencia estructurada; no se edita
+     - Ninguno
+     - Registro de ``compare_conversion --json``
    * - ``quality/experiments/requirements-qualification-linux.json``
      - Resultados en bruto de un experimento
      - Evidencia
