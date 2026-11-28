@@ -59,3 +59,5 @@ awk -F'|' '/^\| H-[0-9][0-9] /{gsub(/^ +| +$/,"",$3); print $3}' docs/source/req
 | Condición incompleta | «Bloqueo» sin la obligación afectada ni la autoridad necesaria | Rechazado por la regla del tipo «Bloqueo». Real: H-37 nombra la causa (HTTP 403) y la autoridad (Responsable) en la disposición, sin la obligación afectada (I120-14, según la matriz): **parcial** |
 
 **Control ejecutable propuesto para ingeniería (no implementado):** «Tipo» dentro del vocabulario (prefijo antes del paréntesis) e identificadores `H-NN` únicos; caso negativo: H-05.
+
+**Recuento al cerrar la integración de la 1.2.1** (`982765d`, misma orden): 42 filas `H` y 13 valores de «Tipo»; las cinco nuevas (H-38 a H-42) son «Hallazgo», así que «Hallazgo» pasa a 21 y las demás cifras de la tabla anterior no cambian. Conformes: 37 de 42; fuera del vocabulario, los mismos cinco.

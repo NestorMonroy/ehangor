@@ -21,7 +21,7 @@ Los marcadores entre ángulos (`UC-<nn>`, `BR-<nn>`, `<texto>`) se sustituyen al
 | [Regla de negocio](business-rule.md) | [§14.1](../../knowledge-base/methodology/work-product-model.md#141-regla-de-negocio) y [§14.2](../../knowledge-base/methodology/work-product-model.md#142-parámetro-de-regla) | Reglas y parámetros del catálogo | Automática en parte y medición documentada |
 | [Requisito suplementario](supplementary-requirement.md) | [§14.6](../../knowledge-base/methodology/work-product-model.md#146-requisito-suplementario) y [§14.7](../../knowledge-base/methodology/work-product-model.md#147-requisito-no-funcional) | 76 SUP | Automática en parte y medición documentada |
 | [Decisión](decision.md) | [§15.1](../../knowledge-base/methodology/work-product-model.md#151-decisión-de-análisis) | 28 decisiones de análisis | Automática en parte y medición documentada |
-| [Hallazgo](finding.md) | [§15.5](../../knowledge-base/methodology/work-product-model.md#155-hallazgo) | 37 hallazgos (1.2.1) | Medición documentada |
+| [Hallazgo](finding.md) | [§15.5](../../knowledge-base/methodology/work-product-model.md#155-hallazgo) | Las filas `H-NN` del registro (42 en `982765d`; recuento con la orden del §5 de la plantilla) | Medición documentada |
 | [Experimento](experiment.md) | [§16.4](../../knowledge-base/methodology/work-product-model.md#164-experimento) | 5 experimentos | Medición documentada |
 
 Los tipos sin plantilla y el motivo están en el [§23.2 del modelo](../../knowledge-base/methodology/work-product-model.md#232-evaluación-de-las-dieciséis-candidatas).
