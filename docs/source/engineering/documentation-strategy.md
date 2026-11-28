@@ -93,7 +93,7 @@ Población: archivos versionados bajo `docs/source/` el 2026-11-27 (`git ls-file
 
 **Antes de convertir cualquier documento:**
 
-1. El verificador tiene un lector RST con pruebas que demuestran poblaciones idénticas a las del lector Markdown sobre contenido equivalente. **No satisfecha en `267451a`**: la resuelve la responsabilidad de ingeniería en la 1.2.1 (§62 a §76); este documento no la declara cumplida hasta que su evidencia se integre. Es también el instrumento de diez condiciones del [estándar RST, §16](../standards/rst-representation.md#16-condiciones-y-verificación).
+1. El verificador tiene un lector RST con pruebas que demuestran poblaciones idénticas a las del lector Markdown sobre contenido equivalente. **Satisfecha en la 1.2.1 para el verificador de requisitos** (integración `f9c385b`): lectores Markdown y RST con una sola representación estructurada, 17 casos de equivalencia y 56 negativos ([inventario de mecanismos](mechanism-inventory.md)); **no** para el verificador de cumplimiento, que aún solo lee Markdown, ni para las condiciones R1, R2, R3, R6 y R15 del estándar RST, que el lector todavía no impone. Es también el instrumento de diez condiciones del [estándar RST, §16](../standards/rst-representation.md#16-condiciones-y-verificación).
 2. Existe un detector de entradas de `toctree` rotas y de documentos huérfanos que funcione con las dos sintaxis (desde la 1.2.0 lo cubre `tools/documentation/check_toctree.py`: MyST y RST, raíz por argumento).
 3. Hay una tabla de correspondencia de anclas antiguas a etiquetas nuevas, para que ningún enlace quede roto.
 

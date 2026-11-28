@@ -60,10 +60,10 @@ Una configuración publicada es **equivalente** a la examinada en una clase solo
 | Clase del cambio entre el commit examinado y el publicado | Verificaciones que se repiten sobre el publicado |
 |---|---|
 | Funcional o de herramientas | Las siete (`run_checks.py --record`), con su registro |
-| Documental con cambio de contenido, enlaces, `toctree` o matriz de cumplimiento | `requirements` (`check_requirements_model` y `check_compliance`), `docs` (construcción con `-W`), `check_toctree` y, por prudencia, `pytest tests/documentation` (construye con el `conf.py` real; unos segundos) |
+| Documental con cambio de contenido, enlaces, `toctree` o matriz de cumplimiento | `requirements` (`check_requirements_model` y `check_compliance`), `docs` (construcción con `-W`), `check_toctree` y, por prudencia, `pytest tests/documentation` (construye con el `conf.py` real; unos segundos); si cambian catálogos de `requirements/`, `pytest tests/tools/requirements/test_markdown_rst_equivalence.py` |
 | Solo registros de evidencia nuevos (`.json`) y entradas de este registro o del registro de ramas | Las de la fila anterior: las entradas son documentos y pueden romper enlaces |
 
-`format`, `lint`, `types` y `architecture` solo leen código Python y `pyproject.toml`; un cambio documental no los afecta. El resto de `tests` tampoco, mientras ninguna prueba lea el contenido de `docs/source/`: el 2026-11-28 las únicas lecturas de la raíz documental real son `conf.py`, `index.md` y la existencia de `knowledge-base/references/` (`grep -rn "ROOT /" tests`), y un cambio en esos tres archivos es de herramientas. Si una prueba nueva leyera documentos, la fila documental incluiría `tests`.
+`format`, `lint`, `types` y `architecture` solo leen código Python y `pyproject.toml`; un cambio documental no los afecta. El resto de `tests` tampoco, mientras ninguna prueba lea el contenido de `docs/source/`: el 2026-11-28 las únicas lecturas de la raíz documental real son `conf.py`, `index.md` y la existencia de `knowledge-base/references/` (`grep -rn "ROOT /" tests`), y un cambio en esos tres archivos es de herramientas. Si una prueba nueva leyera documentos, la fila documental incluiría `tests`. Desde `f9c385b` (1.2.1), `tests/tools/requirements/test_markdown_rst_equivalence.py` lee los catálogos de `requirements/`: un cambio documental en ellos exige también esa prueba.
 
 ### 3.3 Procedimiento de cierre
 
