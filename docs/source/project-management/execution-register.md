@@ -193,7 +193,7 @@ Los conflictos que resolvió cada merge constan en su mensaje (`git log -1 <merg
 | Alcance | Instrucción 1.2.1, §1 a §3 |
 | Configuración inicial | `develop` = `origin/develop` = `2a7e9640e42ea61600bd49c5e019110d873e2217`; `main` = `2409ffe` ([registro de ramas, §4](repository-branches.md)) |
 | Ramas | Trabajo: `analysis/qualification-closure`, desde `2a7e964` (`267451a`, procedimiento de agentes; `9a7cd2c`, estado de ramas). Agentes, desde `267451a`, cada uno en su *worktree* `/tmp/wt121-<agente>`: `ws/audit`, `ws/analysis`, `ws/standards`, `ws/engineering`, `ws/obligations`, `ws/records` (`git worktree list`) |
-| Coordinación | VM-a753 ([coordinación de agentes](agent-coordination.md)). Asignación de `ws/records`: §34 a §41, §112, §113 y §117. Las demás asignaciones las completa el coordinador al integrar |
+| Coordinación | VM-a753 ([coordinación de agentes](agent-coordination.md)). Asignaciones (§29), cada una con su contrato escrito, archivos autorizados exclusivos y reglas comunes: `ws/audit` (QA inicial, solo lectura: §20 a §25 y §40; resultado en el §7); `ws/analysis` (§42 a §49, §57 a §61, §97, §98: modelo de productos, relaciones, jerarquía, FR no generados, plantillas); `ws/standards` (§50 a §56, §99, §100 y la parte normativa del §41: `standards/*.md`, estrategia documental); `ws/engineering` (§62 a §83, §116: `tools/` salvo gobernanza, pruebas, `conf.py`, inventario de mecanismos, modelo de verificación); `ws/obligations` y `ws/obligations-2` (§9, §10, §87 a §96 y fase 2: matriz de cumplimiento y `tools/governance/`); `ws/records` (§34 a §41, §112, §113, §117: este registro, `succession/`, control de identidad de informes y, por autorización expresa de su contrato, solo las líneas de otros documentos que enlazaban a los informes retirados). Integraciones en la rama de trabajo: `d01e18b` (records), `796b5e1` (analysis), `15dfb0d` (standards), `85ab99e` (obligations; conflicto en la matriz nombrado en el mensaje), `f9c385b` (engineering, avance rápido), `2d0815c` (obligations fase 2, avance rápido) |
 | Examinada, publicada, resultado | Pendientes del cierre |
 | Obligaciones | `I121-…` cuando la matriz las incorpore |
 | Evidencia | Verificación documental de `2a7e964` (§3.4) |
@@ -242,3 +242,33 @@ Fuente de las filas añadidas tras la tabla de pruebas: auditoría inicial de la
 **Criterio verificable.** Ningún documento narrativo (`.md`, `.rst`, `.txt`, `.html`) de la raíz documental, fuera del material de terceros, lleva en su nombre un término de informe (`report`, `informe`, `compliance`, `closure`, `summary`, `status`, `execution`, `instruction` y sus equivalentes en español) junto a una versión operativa o una fecha. La ejecución se registra con una entrada en este registro; los veredictos, en la matriz; la frontera, en el plan de continuidad; la evidencia, como registro estructurado en `quality/experiments/`, que sí puede llevar la ejecución en su nombre (§37). No se prohíben números, fechas ni versiones en general: los identificadores (`adr-0038-…`, `uc-03-…`), las tareas (`t42-results.md`) y la evidencia JSON quedan fuera.
 
 **Control.** `uv run python -m tools.documentation.check_report_identity` aplica el criterio: 0 sin informes por versión, 1 si hay alguno (los nombra), 2 si la raíz no existe o no tiene documentos narrativos. Sus pruebas están en `tests/tools/documentation/test_check_report_identity.py`. Límite: un nombre con un identificador de sesión arbitrario, sin versión ni fecha, no se detecta.
+
+## 7. Auditoría de los resultados de la 1.2.0 (1.2.1, §20 a §25)
+
+Auditoría independiente de quienes produjeron el trabajo (agente `ws/audit`, solo lectura, sobre `267451a`). Método: para cada merge, `git show --remerge-diff --format= <merge> -- <archivo>`; para cada frente, `git diff cf43cf5 <tip>` y `git diff <tip> 2a7e964 -- <archivos del frente>` comprobando línea a línea si lo añadido sigue presente y explicando cada ausencia; matriz de cumplimiento comparada fila a fila. «Base común» de los frentes: `cf43cf5`.
+
+### 7.1 Resultado por frente
+
+| Frente (tip → merge) | Cambios | Conflictos | Diferencias con `2a7e964` | Clasificación (§25) | Corrección (1.2.1) |
+|---|---|---|---|---|---|
+| `ws/standards` (`42e7e73` → `01fd9c9`) | 25 archivos, +977/−160; 7 estándares e índice | Ninguno | 37 de 777 líneas no literales, todas explicadas (filas sustituidas por las del frente de obligaciones con los mismos enlaces, fusiones, esbozo sustituido) | Preservado | — |
+| `ws/references` (`9e8f82d` → `2dc31b7`) | 10 archivos, +1346/−392; `check_toctree.py` y 23 pruebas | Ninguno | 1 ruta trasladada; `check_toctree.py` ausente del inventario de mecanismos | Contenido preservado; mecanismo perdido en el inventario | Añadido al inventario (integración de ingeniería, `f9c385b`) |
+| `ws/obligations` (`47e9ac5` → `7dcd249`) | 1 archivo, +407/−308 | Tabla de la matriz: versión del frente + 11 enlaces reapuntados; nada del receptor perdido | I100-79 e I100-09 citaban rutas trasladadas | Parcialmente correcto | Rutas corregidas (`17221ba`) |
+| `ws/work-products` (`cd09422` → `d3faf1f`) | 12 archivos, +2183/−98 | `work-product-model.md` y `standards/templates/index.md`: versión del frente, 3 enlaces reapuntados, `toctree` oculto retirado; sin pérdidas | 11 líneas no literales (enlaces, rutas) | Integración preservada; resultado del frente inconsistente (§21: 36 «Sí» frente a total 35; §20: 58 artefactos frente a 57) | Recuentos corregidos (integración de análisis, `796b5e1`) |
+| `ws/engineering-tools` (`3deaf98` → `2a8922c`) | 100 archivos, +2514/−855 | 4 archivos resueltos por bloque combinando ruta nueva y contenido del receptor; además, cambio de comportamiento de `check_compliance.py` dentro del merge | Cifras obsoletas en el modelo de verificación (73/45, 777/760) | Parcialmente correcto | Control de anulación del merge registrado y cifras actualizadas en el modelo de verificación (`f9c385b`); regla G19 y C6 |
+| Ronda de obligaciones de la 1.2.0 (`bfb907b` → `df5ca96`) | Solo la matriz, +214/−57 | Ninguno | — | Preservado; nombre de rama no verificable | Registro de ramas (`dfbf685`) |
+
+### 7.2 Resoluciones de conflicto (§23)
+
+| Merge | Archivo | Resultado | Clasificación |
+|---|---|---|---|
+| `7dcd249` | `compliance-matrix.md` | Tabla del frente + 11 enlaces a `standards/` | Correcto |
+| `d3faf1f` | `work-product-model.md` | Versión del frente con 3 enlaces reapuntados, sin `toctree` oculto | Correcto |
+| `d3faf1f` | `standards/templates/index.md` | Índice del frente; navegación desde `standards/index.md` | Correcto |
+| `2a8922c` | `development-case.md` | Ruta del frente + prohibición del receptor | Correcto |
+| `2a8922c` | `document-disposition.md` | «Estado» del receptor + ruta del frente | Correcto |
+| `2a8922c` | `kaupamex-inventory.md` | Ruta nueva + frase del receptor | Correcto |
+| `2a8922c` | `compliance-matrix.md` | Ruta nueva + texto completo del receptor | Correcto |
+| `2a8922c` | `tools/governance/check_compliance.py` (sin conflicto) | Cambio de comportamiento hecho en el merge; control de anulación reproducido (anulando `correspondence()` fallan 2 de 2 pruebas y la matriz real da 60 problemas) | Correcto en comportamiento; trazabilidad deficiente |
+
+Ninguna de las tres integraciones con conflicto nombraba sus archivos en conflicto en el mensaje; la condición G19 del [estándar de Git](../standards/git-branches-commits-and-hooks.md) lo exige desde la 1.2.1, y las integraciones de la 1.2.1 la cumplen. Las diferencias entre el informe retirado y las autoridades (§40) están en el §5.2; el caso del commit publicado, en el §3.4.

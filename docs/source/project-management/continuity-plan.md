@@ -184,7 +184,7 @@ Cada pendiente remite a su registro canónico; esta tabla no crea un segundo sis
 |---|---|---|
 | Raíz documental configurable en los verificadores | Cumplida | `DOCUMENTATION_ROOT` y `--documentation-root`, con pruebas bajo `docs/source` y `doc` |
 | Detector de entradas rotas y huérfanos que lea MyST y RST | Cumplida | `tools/documentation/check_toctree.py` (23 pruebas, 3 controles de anulación) |
-| Dependencias de rutas e inventario de disposición actualizados | Cumplida | [Estrategia documental, §14](../engineering/documentation-strategy.md#14-dependencias-de-rutas-111-60); matriz de 249 elementos |
+| Dependencias de rutas e inventario de disposición actualizados | Cumplida | [Estrategia documental, §14](../engineering/documentation-strategy.md#14-dependencias-de-rutas-111-60); [matriz de disposición](../engineering/document-disposition.md) (249 elementos al cerrar la 1.2.0; 252 en el commit publicado `2a7e964`; la cifra vigente la da su verificador) |
 | Estándar de representación RST | Cumplida como propuesta | [Estándar RST](../standards/rst-representation.md), pendiente de aprobación |
 | Lector RST del verificador de requisitos con poblaciones iguales a las del lector Markdown | **No cumplida** | Condición 1 del §5 de la estrategia; sin ella, convertir `requirements/` dejaría al verificador sin población (rehusaría con 2) |
 | Separación de cambios por clase | Cumplida | Estrategia, §16 |
