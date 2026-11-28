@@ -1,8 +1,8 @@
 """Verificador de la matriz de cumplimiento (instrucciones 1.2.0, §82, y 1.2.1, §96).
 
 Cada prueba trabaja sobre una matriz mínima en una carpeta temporal, con la
-raíz documental vigente (`docs/source`) y con la raíz objetivo (`doc`), para
-demostrar que el verificador no depende de una ruta fija (§91).
+raíz documental anterior (`docs/source`) y con la vigente desde la 1.3.0
+(`doc`), para demostrar que el verificador no depende de una ruta fija (§91).
 """
 
 import re
@@ -14,7 +14,11 @@ from pathlib import Path
 import pytest
 
 from tools.documentation.source_documents import read_document
-from tools.governance import check_compliance, compliance_criteria
+from tools.governance import (
+    check_compliance,
+    compliance_criteria,
+    compliance_noncompliance,
+)
 
 ROOT = Path(__file__).resolve().parents[3]
 MODULE = "tools.governance.check_compliance"
@@ -695,6 +699,129 @@ def test_metrics_edited_by_hand_fail(repository: Repository) -> None:
     )
 
     assert "compliance-metrics is out of date" in problems(repository)
+
+
+# Instrucción 1.3.0, §106: cada incumplimiento tiene un registro que separa la
+# corrección, la acción preventiva, el estado de resolución y la aplicabilidad
+# actual; «Resuelto» no cambia el veredicto. Anulación registrada en la matriz,
+# §5.4 (R23 a R26).
+
+NONCOMPLIANCE = """
+<!-- compliance-noncompliance:start -->
+| Registro | Causa | Alcance | Evidencia | Consecuencia | Acción correctiva \
+| Acción preventiva | Dependencias | Verificación | Resolución \
+| Aplicabilidad actual | Estado resultante |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+{rows}
+<!-- compliance-noncompliance:end -->
+"""
+
+
+def noncompliance_row(
+    identifier: str = "I100-03",
+    *,
+    preventive: str = "Regla nueva",
+    verification: str = "Comprobada",
+    resolution: str = "Resuelto",
+    applicability: str = "Rige",
+    resulting: str = "`NONCOMPLIANT`: antecedente",
+) -> str:
+    return (
+        f"| {identifier} | Causa | Alcance | Evidencia | Consecuencia | Corregido "
+        f"| {preventive} | Ninguna | {verification} | {resolution} "
+        f"| {applicability} | {resulting} |"
+    )
+
+
+def make_noncompliant(repository: Repository, *rows: str) -> None:
+    set_obligation_state(repository, "I100-03", "`NONCOMPLIANT`")
+    set_cell(repository, "I100-03", 7, "Acción correctiva: corregir")
+    if rows:
+        append(repository, NONCOMPLIANCE.format(rows="\n".join(rows)))
+
+
+def test_a_resolved_noncompliance_keeps_its_verdict_and_passes(
+    repository: Repository,
+) -> None:
+    make_noncompliant(repository, noncompliance_row())
+
+    result = run(repository, "--write")
+
+    assert result.returncode == 0, result.stdout
+    assert "| Identidad | 2 | 2 | 1 | 0 | 1 | 0 | `NONCOMPLIANT` |" in (
+        repository.matrix.read_text("utf-8")
+    )
+
+
+def test_a_noncompliance_without_its_record_fails(repository: Repository) -> None:
+    make_noncompliant(
+        repository,
+        noncompliance_row("I100-02", resolution="Resuelto", resulting="`SATISFIED`"),
+    )
+
+    assert "I100-03 is NONCOMPLIANT without a noncompliance record" in problems(
+        repository
+    )
+
+
+@pytest.mark.parametrize(
+    ("row", "message"),
+    [
+        (noncompliance_row(resolution="Cerrado"), "unknown resolution 'Cerrado'"),
+        (
+            noncompliance_row(preventive="—"),
+            "is Resuelto without a preventive action and its verification",
+        ),
+        (
+            noncompliance_row(verification="Ninguna"),
+            "is Resuelto without a preventive action and its verification",
+        ),
+        (noncompliance_row(applicability="—"), "does not state its current"),
+        (
+            noncompliance_row(resulting="`SATISFIED`: corregido"),
+            "gives a resulting state that is not the obligation's (NONCOMPLIANT)",
+        ),
+        (noncompliance_row("I100-09"), "I100-09 refers to a missing obligation"),
+    ],
+)
+def test_an_inconsistent_noncompliance_record_fails(
+    repository: Repository, row: str, message: str
+) -> None:
+    make_noncompliant(repository, row)
+
+    assert message in problems(repository)
+
+
+def test_an_open_record_requires_a_noncompliant_obligation(
+    repository: Repository,
+) -> None:
+    append(
+        repository,
+        NONCOMPLIANCE.format(
+            rows=noncompliance_row(resolution="Abierto", resulting="`SATISFIED`")
+        ),
+    )
+
+    assert "I100-03 is Abierto but the obligation is SATISFIED" in problems(repository)
+
+
+def test_a_noncompliance_record_listed_twice_fails(repository: Repository) -> None:
+    make_noncompliant(repository, noncompliance_row(), noncompliance_row())
+
+    assert "noncompliance I100-03 is listed 2 times" in problems(repository)
+
+
+@pytest.mark.parametrize(
+    ("cell", "expected"),
+    [
+        ("``NONCOMPLIANT``: sin corrección", "NONCOMPLIANT"),
+        ("``SATISFIED``, con vigencia", "SATISFIED"),
+        ("`NONCOMPLIANT`", "NONCOMPLIANT"),
+        ("", ""),
+    ],
+)
+def test_the_resulting_state_is_the_first_word(cell: str, expected: str) -> None:
+    assert compliance_noncompliance.resulting_state(cell) == expected
 
 
 def test_the_published_matrix_is_coherent() -> None:
