@@ -313,3 +313,20 @@ Segundo agente de QA, independiente, en un *worktree* desprendido sobre `fd96e7e
 | RQA-08 | Trivial | Texto añadido sin separador en la tabla del §24 del modelo de productos | `70ab05d` |
 
 Parciales del §8.1 completados en `d6a844b`: QA-04 (I121-108, I121-109 con el commit de cada cifra), QA-05 (I111-90 nombrado como agregado conocido en I121-89), QA-10 (I121-107, I121-14a) y QA-17 (I121-14b). QA-08 se completó en parte en `79d14b3` (unidad de las pruebas de `check_report_identity` en el §12.4 del modelo de verificación) y en el resto tras la segunda reauditoría (§8.3). QA-20 (cabecera de la matriz) se cierra al identificar la configuración candidata (§8.3). Pendientes de QA: 30 tras la primera auditoría, 15 tras la reauditoría, ninguno sin corrección asignada tras esta vuelta; las siete verificaciones se repiten sobre la candidata ([RUN-1.2.1](#run-121)).
+
+### 8.3 Segunda reauditoría (§121, §152)
+
+Tercer agente de QA, independiente, sobre `0b4fdbf`: las siete verificaciones con árbol limpio terminan con código 0 (1033 recogidas, 1016 satisfactorias, 2 omitidas, 15 deseleccionadas); el control de anulación del caso nuevo de remolques falla al anular y vuelve a verde al restaurar. Sin bloqueantes; 10 hallazgos corregibles:
+
+| Hallazgo | Severidad | Problema | Corrección |
+|---|---|---|---|
+| RQA2-01 | Mayor | I121-121 e I121-125 satisfechas antes de las actividades de las que dependen | `e7115fd`: vuelven a `PENDING` |
+| RQA2-06 | Mayor | Determinación del §152 excesiva (piloto RST sin tabla de anclas y antes de la reorganización) y sin todo su fundamento (autorización para mover el árbol, rutas sin recalcular) | `08eb848`: redacción contrastada en el [plan de continuidad](continuity-plan.md), §11 |
+| RQA2-02, RQA2-03 | Menor | 23 controles en lugar de 24; subdivididos 27/22 en lugar de 26/21 | `e7115fd` |
+| RQA2-04 | Menor | El plan y el inventario daban la vista de V3 sin salida RST | `08eb848`, `98299e3` |
+| RQA2-05 | Menor | Dependencias de rutas dadas por cumplidas sin recalcular | `08eb848`: condición «a recalcular al iniciar el paso 1» |
+| RQA2-07, RQA2-08 | Menor | I121-33 presentaba como hecho el contenido declarado de las entregas; I121-119 no nombraba dos poblaciones | `e7115fd` |
+| RQA2-09 | Menor | Atribución de QA-08 y QA-20 en el §8.2 | `e7115fd` (§8.2) |
+| RQA2-10 | Trivial | Un commit corrigió dos hallazgos | Sin reescritura; los commits de cierre separan responsabilidades |
+
+Parciales de la vuelta anterior completados: RQA-03 (fila normativa del §5.5 de la matriz con las clases vigentes), RQA-05 (el registro de cierre se cita como futuro hasta el commit de evidencia), RQA-07 (campo «Ramas» de RUN-1.2.1) y QA-08 (unidades y rutas de las pruebas del gate `docs` y de D4), en `98299e3` y `e7115fd`. Pendientes de QA: 30 → 15 → 15 (sin bloqueantes) → 0 sin corrección aplicada. La verificación dirigida de esta vuelta es la ejecución de las siete verificaciones y el clon limpio sobre la configuración candidata (RUN-1.2.1).
