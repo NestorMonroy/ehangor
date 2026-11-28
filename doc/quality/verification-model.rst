@@ -1146,6 +1146,22 @@ Cada pieza nueva se anuló en el árbol de trabajo con un guion fuera del reposi
      - Restauración solo en la salida normal
      - 1 de 15
      - 15
+   * - Literal en negrita conserva su forma tipográfica en el sitio (coordinación, 1.3.0, F-01)
+     - Escape tipográfico retirado de ``escaped_plain``
+     - 1 de 19
+     - 19
+   * - Documento convertido registrado como ``CONVERTED`` (coordinación, 1.3.0)
+     - Valor ``CONVERTED`` retirado de ``CONVERSIONS``
+     - 2 de 19
+     - 19
+   * - Vista de la matriz de disposición fresca en el gate ``docs`` (coordinación, 1.3.0, QA130-02)
+     - Comparación con la regeneración omitida
+     - 1 de 20
+     - 20
+   * - Sección cruda de un caso de uso leída en RST por la prueba de la documentación real (coordinación, 1.3.0)
+     - ``raw_section`` devuelve vacío
+     - 1 de 15
+     - 15
    * - Fuente vacía entre marcas (1.3.0, agente de diagramas: A1)
      - Marcas vacías aceptadas
      - 5
