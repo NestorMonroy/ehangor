@@ -75,5 +75,5 @@ Locales, nunca publicadas. Cada una se integró en `analysis/qualification-closu
 | `ws/obligations` | `0d62c5f1b39f66b3195d40d7a5dfadae1ae20825` | Merge `85ab99e` (conflicto en la matriz, nombrado) |
 | `ws/engineering` | `f9c385bae61147436ab6a3773bea56d73d9fdad0` | Avance rápido (la rama ya había integrado la de trabajo en `5770640`) |
 | `ws/obligations-2` | `2d0815c13e69a3133f66bcfda2d3629205bf9b75` | Avance rápido |
-
-Las ramas del ciclo de corrección tras el QA final (`ws/analysis-qa`, `ws/standards-qa`) se registran al integrarlas.
+| `ws/analysis-qa` | `d598470ac28042f8e459c726798d43cd51eaf6b7` | Merge `4b0f50f` (ciclo de corrección tras el QA final; sin conflictos) |
+| `ws/standards-qa` | `b4293be9bdb89a16e284dd06f7abd571b2b2939e` | Merge `8f69bd1` (ídem) |

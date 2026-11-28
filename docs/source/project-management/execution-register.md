@@ -273,3 +273,26 @@ Auditoría independiente de quienes produjeron el trabajo (agente `ws/audit`, so
 | `2a8922c` | `tools/governance/check_compliance.py` (sin conflicto) | Cambio de comportamiento hecho en el merge; control de anulación reproducido (anulando `correspondence()` fallan 2 de 2 pruebas y la matriz real da 60 problemas) | Correcto en comportamiento; trazabilidad deficiente |
 
 Ninguna de las tres integraciones con conflicto nombraba sus archivos en conflicto en el mensaje; la condición G19 del [estándar de Git](../standards/git-branches-commits-and-hooks.md) lo exige desde la 1.2.1, y las integraciones de la 1.2.1 la cumplen. Las diferencias entre el informe retirado y las autoridades (§40) están en el §5.2; el caso del commit publicado, en el §3.4.
+
+## 8. Auditoría final independiente de la 1.2.1 (§118 a §121)
+
+Agente de QA sin participación en el trabajo auditado, en un *worktree* desprendido de solo lectura sobre la configuración integrada `982765d`; contrastó obligaciones, artefactos, código, pruebas, historial y referencias, y repitió cinco controles de anulación (control de informes; regla R9 del verificador de cumplimiento, también sobre la matriz real; rechazo de población vacía del lector; rechazo de remolques; control de informes en el gate `docs`): todos fallaron al anular y volvieron a verde al restaurar. Registro de su ejecución de las siete verificaciones: código 1 (`format`).
+
+### 8.1 Hallazgos y corrección
+
+| Hallazgo | Severidad | Problema | Corrección | Responsable |
+|---|---|---|---|---|
+| QA-01 | Bloqueante | `format` falla en `test_document_readers.py` | `845341d` | Coordinación |
+| QA-02 | Mayor | Normativa con controles integrados descritos como propuestos o bajo demanda | `fa84a6a` a `b4293be` (merge `8f69bd1`): clases medidas sobre el código | Normativa |
+| QA-03 | Mayor | 25 campos de contrato con solo «común (§3).» | `65b1030` (merge `4b0f50f`) | Análisis |
+| QA-04 | Mayor | Poblaciones de pruebas sin commit examinado | `5d290f8` | Coordinación (ingeniería) |
+| QA-05 | Mayor | Entregables pendientes ocultos en I120-114 | `cfc9af8`: criterios I120-114.1 a .6 | Coordinación (obligaciones) |
+| QA-06 | Mayor | Conductas sin rastro dentro de registros satisfechos (I121-06, I121-31) | `b6fa311`: divididas en `a`/`b` | Coordinación (obligaciones) |
+| QA-07 a QA-09, QA-14, QA-20 | Menor | Cifras y evidencias inexactas de la matriz; I110-03b mal clasificada | `b6fa311`; cabecera al cerrar | Coordinación (obligaciones) |
+| QA-10 | Menor | Registro de ramas: ascendencias incorrectas; SHA de las ramas de agentes sin registrar | `9b9541f` | Coordinación |
+| QA-11, QA-12, QA-15, QA-18, QA-19 | Menor | Fila del 249, ediciones del merge `2a8922c`, límites del control de informes, excepción frente a sustitución, etiquetas de enlaces a informes retirados | `1805ed0`; límites también en CM13 (`8f69bd1`) | Coordinación (registros) |
+| QA-13 | Menor | Notas de agente desactualizadas; marcador `ffmpeg` ausente de C4 | `65b1030`, `5d290f8` | Análisis; coordinación |
+| QA-16 | Menor | El validador nombraba el remolque de sesión de una herramienta | `757a5ff`: forma genérica | Coordinación (ingeniería) |
+| QA-17 | Menor | JAR de PlantUML obtenido por una vía alternativa tras HTTP 403 | Límite registrado en el estándar RST, §10; DN-08 debe repetir con fuente oficial (`3906a2f`) | Normativa |
+
+Granularidad (§89): de 39 filas satisfechas muestreadas, las agregadas eran I120-114, I111-90, I121-31 e I121-06; I120-114, I121-31 e I121-06 están corregidas e I111-90 queda como agregado conocido (I121-89).
