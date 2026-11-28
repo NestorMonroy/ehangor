@@ -236,3 +236,10 @@ Locales, nunca publicadas. Cada una se integró en ``analysis/qualification-clos
 -----------------------------
 
 Comprobado el 2026-11-28 (``git fetch --prune``; API REST: 0 solicitudes de integración): ``main`` = ``origin/main`` = ``2409ffe``; ``develop`` = ``origin/develop`` = ``b2574759a6b0edfab709fa54bb431c6526f3244a``. Las cuatro referencias remotas del §4 siguen con el mismo SHA, antecesoras de ``develop`` y con 0 commits exclusivos. Un intento de ``git push origin --delete instruction-1-1-0`` respondió de nuevo ``HTTP 403`` (H-37; 1.3.0, §112): no se repite ni se busca otra vía. Rama de trabajo de la 1.3.0: ``docs/documentation-reorganization``, desde ``b257475``; ramas locales de agentes en el :doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.3.0.
+
+.. _project-management-repository-branches-7-estado-al-empezar-la-1-4-0:
+
+7. Estado al empezar la 1.4.0
+-----------------------------
+
+Comprobado el 2026-11-28 (``git fetch``, ``git ls-remote --heads``): ``main`` = ``origin/main`` = ``2409ffe``; ``develop`` = ``origin/develop`` = ``7f88cfdcdd215ee52584a939ca06ea932e07f90c`` (publicación de la 1.3.0). Las cuatro referencias remotas del §4 siguen existiendo, antecesoras de ``origin/develop`` y con 0 commits exclusivos. Un único intento de ``git push origin --delete instruction-1-1-0`` (1.4.0, §183) terminó con la conexión cortada por el canal de salida («unexpected disconnect while reading sideband packet») y la referencia sigue existiendo; en la 1.2.1 y la 1.3.0 la misma operación respondió ``HTTP 403``. No se repite ni se busca otra vía: la disposición sigue siendo «integradas, pendientes de borrar por quien tenga permiso». Rama de trabajo de la 1.4.0: ``analysis/product-vision-and-domain``, desde ``7f88cfd``; ramas locales de agentes en el :doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.4.0.
