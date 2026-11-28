@@ -1,0 +1,590 @@
+{
+ "configuration": {
+  "commit": "9f2b0e9ef9de820b9fd0676c537953ce0f82091e",
+  "root": "docs/source",
+  "documentation_tree_clean": true,
+  "date": "2026-11-28T05:22:15Z"
+ },
+ "tree": {
+  "versioned_files": 254,
+  "untracked_not_ignored": [],
+  "ignored_under_docs": [],
+  "files_on_disk_under_docs": 254,
+  "docs_build_present": false,
+  "by_suffix": {
+   ".csv": 2,
+   ".json": 13,
+   ".md": 237,
+   ".py": 1,
+   ".txt": 1
+  },
+  "by_area_and_suffix": {
+   "(root)": {
+    ".md": 1,
+    ".py": 1
+   },
+   "analysis": {
+    ".md": 7
+   },
+   "architecture": {
+    ".md": 45
+   },
+   "business": {
+    ".md": 3
+   },
+   "engineering": {
+    ".csv": 1,
+    ".md": 8
+   },
+   "knowledge-base": {
+    ".csv": 1,
+    ".md": 76
+   },
+   "product": {
+    ".md": 3
+   },
+   "project-management": {
+    ".md": 20
+   },
+   "quality": {
+    ".json": 13,
+    ".md": 7,
+    ".txt": 1
+   },
+   "requirements": {
+    ".md": 51
+   },
+   "standards": {
+    ".md": 16
+   }
+  },
+  "by_directory": {
+   ".": 2,
+   "analysis": 7,
+   "architecture": 6,
+   "architecture/decisions": 39,
+   "business": 3,
+   "engineering": 9,
+   "knowledge-base": 1,
+   "knowledge-base/foundations": 3,
+   "knowledge-base/methodology": 4,
+   "knowledge-base/references": 1,
+   "knowledge-base/references/clean-code-guidelines": 1,
+   "knowledge-base/references/clean-code-guidelines/design-pattern": 1,
+   "knowledge-base/references/clean-code-guidelines/glossary": 22,
+   "knowledge-base/references/clean-code-guidelines/method": 2,
+   "knowledge-base/references/clean-code-guidelines/practise": 15,
+   "knowledge-base/references/clean-code-guidelines/principle": 16,
+   "knowledge-base/references/naming-principles": 1,
+   "knowledge-base/research": 9,
+   "knowledge-base/traceability": 1,
+   "product": 3,
+   "project-management": 15,
+   "project-management/succession": 5,
+   "quality": 2,
+   "quality/experiments": 19,
+   "requirements": 10,
+   "requirements/use-cases": 41,
+   "standards": 8,
+   "standards/templates": 8
+  },
+  "directories": 28,
+  "images_or_static": [],
+  "templates_dir_present": false,
+  "static_dir_present": false
+ },
+ "inventory": {
+  "classes": {
+   "canonical": {
+    "count": 148,
+    "files": [
+     "analysis/actors.md",
+     "analysis/behavior-models.md",
+     "analysis/capabilities.md",
+     "analysis/domain-model.md",
+     "analysis/processes.md",
+     "analysis/system-context.md",
+     "architecture/00-vocabulary.md",
+     "architecture/01-architecture.md",
+     "architecture/02-flows-persistence-and-operations.md",
+     "architecture/03-target-architecture-and-evolution.md",
+     "architecture/architecture-classification.md",
+     "architecture/decisions/adr-0001-project-scope.md",
+     "architecture/decisions/adr-0002-pinned-yt-dlp-version.md",
+     "architecture/decisions/adr-0003-packaging-with-uv-and-pyproject.md",
+     "architecture/decisions/adr-0004-windows-x64-target-platform.md",
+     "architecture/decisions/adr-0005-vendored-ffmpeg-lgpl-shared.md",
+     "architecture/decisions/adr-0006-ffmpeg-resolution-and-verification.md",
+     "architecture/decisions/adr-0007-project-license-unlicense.md",
+     "architecture/decisions/adr-0008-process-based-worker-pool.md",
+     "architecture/decisions/adr-0009-playlist-expansion-into-jobs.md",
+     "architecture/decisions/adr-0010-sqlite-persistent-queue.md",
+     "architecture/decisions/adr-0011-code-conventions.md",
+     "architecture/decisions/adr-0012-no-download-archive-no-database-triggers.md",
+     "architecture/decisions/adr-0013-process-tree-terminator-abstraction.md",
+     "architecture/decisions/adr-0014-use-case-structure-and-vocabulary.md",
+     "architecture/decisions/adr-0015-project-and-package-name.md",
+     "architecture/decisions/adr-0016-component-packages-and-flat-layout.md",
+     "architecture/decisions/adr-0017-ffmpeg-inspired-public-api-and-dependency-graph.md",
+     "architecture/decisions/adr-0018-ffmpeg-build-selection.md",
+     "architecture/decisions/adr-0019-code-quality-tools.md",
+     "architecture/decisions/adr-0020-repository-branching-and-lfs.md",
+     "architecture/decisions/adr-0021-tdd-and-windows-validation-without-ci.md",
+     "architecture/decisions/adr-0022-hybrid-approach-and-task-decomposition.md",
+     "architecture/decisions/adr-0023-roles-and-scope-boxed-iterations.md",
+     "architecture/decisions/adr-0024-verification-by-tdd-and-review-focus.md",
+     "architecture/decisions/adr-0025-reference-material-distribution.md",
+     "architecture/decisions/adr-0026-smart-app-control-precondition.md",
+     "architecture/decisions/adr-0027-video-links-inside-lists.md",
+     "architecture/decisions/adr-0028-playlist-child-output-template.md",
+     "architecture/decisions/adr-0029-process-tree-termination-on-windows.md",
+     "architecture/decisions/adr-0030-final-file-ownership-claims.md",
+     "architecture/decisions/adr-0031-site-waits-and-network-waits.md",
+     "architecture/decisions/adr-0032-reusable-engine-and-platform-capabilities.md",
+     "architecture/decisions/adr-0033-output-identity-and-storage-references.md",
+     "architecture/decisions/adr-0034-single-coordinator-and-isolated-execution.md",
+     "architecture/decisions/adr-0035-derived-results-and-stage-composition.md",
+     "architecture/decisions/adr-0036-commercial-entitlement-boundary.md",
+     "architecture/decisions/adr-0037-product-identity-ehangor.md",
+     "architecture/decisions/adr-0038-ffmpeg-outside-the-repository.md",
+     "business/business-model-and-case.md",
+     "business/business-objectives.md",
+     "engineering/dependency-register.md",
+     "engineering/development-case.md",
+     "engineering/document-disposition.md",
+     "engineering/documentation-strategy.md",
+     "engineering/mechanism-inventory.md",
+     "engineering/validation-use-case-model.md",
+     "engineering/yt-dlp-update-procedure.md",
+     "knowledge-base/foundations/business-rules.md",
+     "knowledge-base/foundations/process-and-value.md",
+     "knowledge-base/foundations/requirements-hierarchy.md",
+     "knowledge-base/methodology/external-research.md",
+     "knowledge-base/methodology/framework-integration.md",
+     "knowledge-base/methodology/grapple.md",
+     "knowledge-base/methodology/work-product-model.md",
+     "knowledge-base/research/applicability-matrix.md",
+     "knowledge-base/research/kaupamex-analysis.md",
+     "knowledge-base/research/kaupamex-inventory.md",
+     "knowledge-base/research/libvlcsharp-android-17.md",
+     "knowledge-base/research/reference-inventory.md",
+     "knowledge-base/research/sphinx-analysis.md",
+     "knowledge-base/research/thyrox-analysis.md",
+     "knowledge-base/research/vlc-android-android-17.md",
+     "knowledge-base/traceability/semantic-relations.md",
+     "product/product-roadmap.md",
+     "product/vision.md",
+     "project-management/agent-coordination.md",
+     "project-management/compliance-matrix.md",
+     "project-management/continuity-plan.md",
+     "project-management/evaluation-guide-e1.md",
+     "project-management/execution-register.md",
+     "project-management/governance.md",
+     "project-management/iteration-plan-e1.md",
+     "project-management/iteration-plan-e2.md",
+     "project-management/iteration-plan-e3.md",
+     "project-management/pre-acceptance-audit.md",
+     "project-management/repository-branches.md",
+     "project-management/risk-list.md",
+     "project-management/t42-results.md",
+     "project-management/windows-validation-campaign.md",
+     "quality/verification-model.md",
+     "requirements/business-requirements.md",
+     "requirements/business-rules.md",
+     "requirements/failure-conditions.md",
+     "requirements/functional-requirements.md",
+     "requirements/requirements-analysis.md",
+     "requirements/requirements-classification.md",
+     "requirements/supplementary-specification.md",
+     "requirements/traceability.md",
+     "requirements/use-case-model.md",
+     "requirements/use-cases/uc-01-install-and-verify-environment.md",
+     "requirements/use-cases/uc-02-enqueue-media.md",
+     "requirements/use-cases/uc-03-download-single-media.md",
+     "requirements/use-cases/uc-04-expand-playlist.md",
+     "requirements/use-cases/uc-05-cancel-job.md",
+     "requirements/use-cases/uc-06-recover-and-resume-queue.md",
+     "requirements/use-cases/uc-07-retry-job.md",
+     "requirements/use-cases/uc-08-list-jobs.md",
+     "requirements/use-cases/uc-09-show-job.md",
+     "requirements/use-cases/uc-10-purge-finished-jobs.md",
+     "requirements/use-cases/uc-11-preserve-jobs-under-external-conditions.md",
+     "requirements/use-cases/uc-14-control-queue-execution.md",
+     "requirements/use-cases/uc-15-inspect-media-before-enqueueing.md",
+     "requirements/use-cases/uc-16-prepare-a-diagnostic-report.md",
+     "requirements/use-cases/uc-17-preserve-work-under-storage-failures.md",
+     "requirements/use-cases/uc-18-manage-download-profiles.md",
+     "requirements/use-cases/uc-19-manage-authorized-access-profiles.md",
+     "requirements/use-cases/uc-20-manage-application-configuration.md",
+     "requirements/use-cases/uc-21-schedule-queue-execution.md",
+     "requirements/use-cases/uc-22-export-and-import-queue.md",
+     "requirements/use-cases/uc-23-back-up-and-restore-queue.md",
+     "requirements/use-cases/uc-24-retrieve-supplementary-media-information.md",
+     "requirements/use-cases/uc-25-manage-downloaded-media.md",
+     "requirements/use-cases/uc-26-verify-downloaded-media.md",
+     "requirements/use-cases/uc-27-manage-media-dependencies.md",
+     "requirements/use-cases/uc-28-receive-operational-notifications.md",
+     "requirements/use-cases/uc-29-modify-pending-jobs.md",
+     "requirements/use-cases/uc-30-manage-content-subscriptions.md",
+     "requirements/use-cases/uc-31-retrieve-new-content.md",
+     "requirements/use-cases/uc-32-update-the-application.md",
+     "requirements/use-cases/uc-33-transcribe-media.md",
+     "requirements/use-cases/uc-34-translate-transcript.md",
+     "requirements/use-cases/uc-35-summarize-media-content.md",
+     "requirements/use-cases/uc-36-generate-subtitles.md",
+     "requirements/use-cases/uc-37-generate-speech.md",
+     "requirements/use-cases/uc-38-dub-media.md",
+     "requirements/use-cases/uc-39-manage-inference-models.md",
+     "requirements/use-cases/uc-40-manage-media-collections.md",
+     "requirements/use-cases/uc-41-acquire-ad-free-mode.md",
+     "requirements/use-cases/uc-42-manage-processing-projects.md",
+     "requirements/use-cases/uc-43-manage-voices.md",
+     "standards/configuration-management.md",
+     "standards/engineering-mechanisms.md",
+     "standards/git-branches-commits-and-hooks.md",
+     "standards/references-and-external-research.md",
+     "standards/requirements-and-modeling.md",
+     "standards/rst-representation.md",
+     "standards/verification-and-evidence.md"
+    ]
+   },
+   "configuration": {
+    "count": 1,
+    "files": [
+     "conf.py"
+    ]
+   },
+   "contains-diagram-source": {
+    "count": 10,
+    "files": [
+     "analysis/domain-model.md",
+     "analysis/processes.md",
+     "analysis/system-context.md",
+     "architecture/01-architecture.md",
+     "architecture/02-flows-persistence-and-operations.md",
+     "architecture/03-target-architecture-and-evolution.md",
+     "engineering/validation-use-case-model.md",
+     "project-management/iteration-plan-e3.md",
+     "requirements/requirements-analysis.md",
+     "requirements/use-case-model.md"
+    ]
+   },
+   "contains-generated-view": {
+    "count": 9,
+    "files": [
+     "architecture/03-target-architecture-and-evolution.md",
+     "engineering/document-disposition.md",
+     "knowledge-base/research/kaupamex-inventory.md",
+     "project-management/compliance-matrix.md",
+     "project-management/governance.md",
+     "project-management/iteration-plan-e3.md",
+     "requirements/functional-requirements.md",
+     "requirements/traceability.md",
+     "requirements/use-case-model.md"
+    ]
+   },
+   "evidence": {
+    "count": 6,
+    "files": [
+     "quality/experiments/android-17-absence-searches.md",
+     "quality/experiments/android-17-absence-searches.txt",
+     "quality/experiments/architecture-inventory.md",
+     "quality/experiments/execution-alternatives.md",
+     "quality/experiments/requirements-qualification.md",
+     "quality/experiments/t33-process-tree-termination.md"
+    ]
+   },
+   "evidence-location": {
+    "count": 19,
+    "files": [
+     "quality/experiments/android-17-absence-searches.md",
+     "quality/experiments/android-17-absence-searches.txt",
+     "quality/experiments/architecture-inventory-linux.json",
+     "quality/experiments/architecture-inventory.md",
+     "quality/experiments/closure-1-1-1-checks.json",
+     "quality/experiments/closure-1-1-1-clean-clone.json",
+     "quality/experiments/closure-1-2-0-checks.json",
+     "quality/experiments/closure-1-2-0-clean-clone.json",
+     "quality/experiments/closure-1-2-1-checks.json",
+     "quality/experiments/closure-1-2-1-clean-clone.json",
+     "quality/experiments/execution-alternatives-linux-run2.json",
+     "quality/experiments/execution-alternatives-linux.json",
+     "quality/experiments/execution-alternatives.md",
+     "quality/experiments/requirements-qualification-linux.json",
+     "quality/experiments/requirements-qualification.md",
+     "quality/experiments/t33-linux-results.json",
+     "quality/experiments/t33-process-tree-termination.md",
+     "quality/experiments/t33-windows-results-candidate-1.json",
+     "quality/experiments/t33-windows-results-f3e041a.json"
+    ]
+   },
+   "historical": {
+    "count": 4,
+    "files": [
+     "project-management/succession/final-report.md",
+     "project-management/succession/predecessor-inventory.md",
+     "project-management/succession/provenance-baseline.md",
+     "project-management/succession/test-equivalence.md"
+    ]
+   },
+   "methodological-template": {
+    "count": 7,
+    "files": [
+     "standards/templates/business-rule.md",
+     "standards/templates/decision.md",
+     "standards/templates/experiment.md",
+     "standards/templates/finding.md",
+     "standards/templates/functional-requirement.md",
+     "standards/templates/supplementary-requirement.md",
+     "standards/templates/use-case.md"
+    ]
+   },
+   "navigation-index": {
+    "count": 14,
+    "files": [
+     "analysis/index.md",
+     "architecture/decisions/index.md",
+     "architecture/index.md",
+     "business/index.md",
+     "engineering/index.md",
+     "index.md",
+     "knowledge-base/index.md",
+     "product/index.md",
+     "project-management/index.md",
+     "project-management/succession/index.md",
+     "quality/index.md",
+     "requirements/index.md",
+     "standards/index.md",
+     "standards/templates/index.md"
+    ]
+   },
+   "structured-data": {
+    "count": 15,
+    "files": [
+     "engineering/document-disposition.csv",
+     "knowledge-base/research/kaupamex-inventory.csv",
+     "quality/experiments/architecture-inventory-linux.json",
+     "quality/experiments/closure-1-1-1-checks.json",
+     "quality/experiments/closure-1-1-1-clean-clone.json",
+     "quality/experiments/closure-1-2-0-checks.json",
+     "quality/experiments/closure-1-2-0-clean-clone.json",
+     "quality/experiments/closure-1-2-1-checks.json",
+     "quality/experiments/closure-1-2-1-clean-clone.json",
+     "quality/experiments/execution-alternatives-linux-run2.json",
+     "quality/experiments/execution-alternatives-linux.json",
+     "quality/experiments/requirements-qualification-linux.json",
+     "quality/experiments/t33-linux-results.json",
+     "quality/experiments/t33-windows-results-candidate-1.json",
+     "quality/experiments/t33-windows-results-f3e041a.json"
+    ]
+   },
+   "third-party-reference": {
+    "count": 59,
+    "files": [
+     "knowledge-base/references/clean-code-guidelines/README.md",
+     "knowledge-base/references/clean-code-guidelines/design-pattern/composition.md",
+     "knowledge-base/references/clean-code-guidelines/glossary/availability.md",
+     "knowledge-base/references/clean-code-guidelines/glossary/case.md",
+     "knowledge-base/references/clean-code-guidelines/glossary/cognitive.md",
+     "knowledge-base/references/clean-code-guidelines/glossary/cohesion.md",
+     "knowledge-base/references/clean-code-guidelines/glossary/coupling.md",
+     "knowledge-base/references/clean-code-guidelines/glossary/dependability.md",
+     "knowledge-base/references/clean-code-guidelines/glossary/efficiency.md",
+     "knowledge-base/references/clean-code-guidelines/glossary/extendability.md",
+     "knowledge-base/references/clean-code-guidelines/glossary/extensibility-extendability.md",
+     "knowledge-base/references/clean-code-guidelines/glossary/extensibility.md",
+     "knowledge-base/references/clean-code-guidelines/glossary/fragility.md",
+     "knowledge-base/references/clean-code-guidelines/glossary/immobility.md",
+     "knowledge-base/references/clean-code-guidelines/glossary/maintainability.md",
+     "knowledge-base/references/clean-code-guidelines/glossary/portability.md",
+     "knowledge-base/references/clean-code-guidelines/glossary/readability.md",
+     "knowledge-base/references/clean-code-guidelines/glossary/refactor.md",
+     "knowledge-base/references/clean-code-guidelines/glossary/reliability.md",
+     "knowledge-base/references/clean-code-guidelines/glossary/reusability.md",
+     "knowledge-base/references/clean-code-guidelines/glossary/rigidity.md",
+     "knowledge-base/references/clean-code-guidelines/glossary/robustness.md",
+     "knowledge-base/references/clean-code-guidelines/glossary/scalability.md",
+     "knowledge-base/references/clean-code-guidelines/glossary/usability.md",
+     "knowledge-base/references/clean-code-guidelines/method/extraction.md",
+     "knowledge-base/references/clean-code-guidelines/method/inversion.md",
+     "knowledge-base/references/clean-code-guidelines/practise/assert.md",
+     "knowledge-base/references/clean-code-guidelines/practise/boolean.md",
+     "knowledge-base/references/clean-code-guidelines/practise/class.md",
+     "knowledge-base/references/clean-code-guidelines/practise/clean.md",
+     "knowledge-base/references/clean-code-guidelines/practise/comment.md",
+     "knowledge-base/references/clean-code-guidelines/practise/documentation.md",
+     "knowledge-base/references/clean-code-guidelines/practise/exception.md",
+     "knowledge-base/references/clean-code-guidelines/practise/function.md",
+     "knowledge-base/references/clean-code-guidelines/practise/magic.md",
+     "knowledge-base/references/clean-code-guidelines/practise/naming.md",
+     "knowledge-base/references/clean-code-guidelines/practise/nesting.md",
+     "knowledge-base/references/clean-code-guidelines/practise/optimization.md",
+     "knowledge-base/references/clean-code-guidelines/practise/order.md",
+     "knowledge-base/references/clean-code-guidelines/practise/readability.md",
+     "knowledge-base/references/clean-code-guidelines/practise/security.md",
+     "knowledge-base/references/clean-code-guidelines/principle/aaa.md",
+     "knowledge-base/references/clean-code-guidelines/principle/bduf.md",
+     "knowledge-base/references/clean-code-guidelines/principle/bsr.md",
+     "knowledge-base/references/clean-code-guidelines/principle/dip.md",
+     "knowledge-base/references/clean-code-guidelines/principle/dry.md",
+     "knowledge-base/references/clean-code-guidelines/principle/dtsttcpw.md",
+     "knowledge-base/references/clean-code-guidelines/principle/first.md",
+     "knowledge-base/references/clean-code-guidelines/principle/isp.md",
+     "knowledge-base/references/clean-code-guidelines/principle/kiss.md",
+     "knowledge-base/references/clean-code-guidelines/principle/lod.md",
+     "knowledge-base/references/clean-code-guidelines/principle/ocp.md",
+     "knowledge-base/references/clean-code-guidelines/principle/pola.md",
+     "knowledge-base/references/clean-code-guidelines/principle/sod.md",
+     "knowledge-base/references/clean-code-guidelines/principle/srp.md",
+     "knowledge-base/references/clean-code-guidelines/principle/xp.md",
+     "knowledge-base/references/clean-code-guidelines/principle/yagni.md",
+     "knowledge-base/references/index.md",
+     "knowledge-base/references/naming-principles/clean-code-naming-principles.md"
+    ]
+   }
+  },
+  "authority_counts": {
+   "Canónica": 155,
+   "Configuración": 1,
+   "Datos de una tabla generada": 2,
+   "Evidencia": 19,
+   "Material de terceros": 59,
+   "Registro histórico": 4,
+   "Índice": 14
+  },
+  "generated_views": {
+   "architecture/03-target-architecture-and-evolution.md": [
+    "uc-realization",
+    "platform-applicability"
+   ],
+   "engineering/document-disposition.md": [
+    "document-disposition"
+   ],
+   "knowledge-base/research/kaupamex-inventory.md": [
+    "reference-inventory"
+   ],
+   "project-management/compliance-matrix.md": [
+    "compliance-scopes",
+    "compliance-metrics",
+    "compliance-obligations",
+    "compliance-changes",
+    "compliance-criteria",
+    "compliance-population"
+   ],
+   "project-management/governance.md": [
+    "decision-register"
+   ],
+   "project-management/iteration-plan-e3.md": [
+    "e3-dependencies",
+    "e3-coverage"
+   ],
+   "requirements/functional-requirements.md": [
+    "functional-requirements"
+   ],
+   "requirements/traceability.md": [
+    "traceability-matrix"
+   ],
+   "requirements/use-case-model.md": [
+    "completeness-matrix"
+   ]
+  },
+  "generated_view_count": 16,
+  "mermaid_blocks": 22,
+  "mermaid_documents": {
+   "analysis/domain-model.md": [
+    "classDiagram"
+   ],
+   "analysis/processes.md": [
+    "flowchart"
+   ],
+   "analysis/system-context.md": [
+    "flowchart"
+   ],
+   "architecture/01-architecture.md": [
+    "graph",
+    "classDiagram",
+    "stateDiagram-v2"
+   ],
+   "architecture/02-flows-persistence-and-operations.md": [
+    "sequenceDiagram",
+    "sequenceDiagram",
+    "sequenceDiagram",
+    "sequenceDiagram",
+    "sequenceDiagram",
+    "erDiagram"
+   ],
+   "architecture/03-target-architecture-and-evolution.md": [
+    "graph",
+    "flowchart",
+    "flowchart",
+    "flowchart"
+   ],
+   "engineering/validation-use-case-model.md": [
+    "flowchart"
+   ],
+   "project-management/iteration-plan-e3.md": [
+    "flowchart"
+   ],
+   "requirements/requirements-analysis.md": [
+    "ishikawa-beta",
+    "flowchart",
+    "stateDiagram-v2"
+   ],
+   "requirements/use-case-model.md": [
+    "flowchart"
+   ]
+  },
+  "external_links": 2
+ },
+ "checks": {
+  "requirements_model": {
+   "command": "python3 -m tools.requirements.check_requirements_model",
+   "exit_code": 0,
+   "output_tail": [
+    "population: 43 UC, 41 specifications, 41 basic flows, 396 alternative and exception flows, 213 basic steps, 133 FR, 137 criteria, 55 BR, 76 SUP, 28 D, 42 R",
+    "requirements model: OK"
+   ]
+  },
+  "compliance": {
+   "command": "python3 -m tools.governance.check_compliance",
+   "exit_code": 0,
+   "output_tail": [
+    "obligations: 545; applicable: 545",
+    "compliance matrix: OK"
+   ]
+  },
+  "links": {
+   "command": "python3 -m tools.documentation.check_links",
+   "exit_code": 0,
+   "output_tail": [
+    "links: 0 broken; third-party (not modified, not failing): 11"
+   ]
+  },
+  "toctree": {
+   "command": "python3 -m tools.documentation.check_toctree --root docs/source",
+   "exit_code": 0,
+   "output_tail": [
+    "toctree: 0 broken entries, 0 orphans, 0 declared orphans; 237 reachable of 237 documents"
+   ]
+  },
+  "disposition": {
+   "command": "python3 -m tools.documentation.document_disposition --data docs/source/engineering/document-disposition.csv",
+   "exit_code": 0,
+   "output_tail": [
+    "population: 254; rows: 254; problems: 0"
+   ]
+  },
+  "report_identity": {
+   "command": "python3 -m tools.documentation.check_report_identity",
+   "exit_code": 0,
+   "output_tail": [
+    "report identity: 179 narrative documents; 0 per-version reports; 0 admitted"
+   ]
+  },
+  "sphinx_build": {
+   "command": "sphinx-build -E -W --keep-going -q -b html docs/source /tmp/build130-inventory",
+   "exit_code": 0,
+   "output_tail": []
+  }
+ }
+}

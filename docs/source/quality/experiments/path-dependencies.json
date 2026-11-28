@@ -1,0 +1,1697 @@
+{
+ "commit": "9f2b0e9ef9de820b9fd0676c537953ce0f82091e",
+ "date": "2026-11-28T05:23:27Z",
+ "commands": [
+  "git grep -n -I -E 'docs/source|docs/build|\\\"docs\\\" */ *\\\"source\\\"' -- docs/source",
+  "git grep -n -I -E 'docs/|DOCUMENTATION_ROOT|THIRD_PARTY_MATERIAL|docs/build|_build|parents\\[' -- ':!docs/source'",
+  "git grep -n -I -E '\"(analysis|architecture|business|engineering|knowledge-base|product|project-management|quality|requirements|standards)(/|\")|rglob|glob\\(|conf\\.py' -- tools scripts .githooks"
+ ],
+ "method": "Consumidores de código y configuración revisados a mano (curated); líneas de documentos clasificadas por reglas (documents). Validado con un traslado simulado en un clon desechable (ver simulation).",
+ "summary": {
+  "curated_consumers": 52,
+  "curated_by_class": {
+   "build-automation": 4,
+   "configuration": 8,
+   "hook": 2,
+   "link-outside-root": 1,
+   "product": 1,
+   "readme": 1,
+   "repository-doc": 1,
+   "script": 1,
+   "test": 14,
+   "tool": 19
+  },
+  "curated_by_form": {
+   "constructed": 21,
+   "glob": 3,
+   "literal": 22,
+   "none": 2,
+   "relative-link": 4
+  },
+  "curated_by_status": {
+   "none": 27,
+   "recommended": 14,
+   "required": 11
+  },
+  "document_lines": 344,
+  "document_files": 40,
+  "document_lines_by_class": {
+   "current-statement": 58,
+   "documented-command": 13,
+   "generated": 2,
+   "historical-text": 271
+  },
+  "document_files_by_class": {
+   "current-statement": 16,
+   "documented-command": 7,
+   "generated": 1,
+   "historical-text": 24
+  }
+ },
+ "curated": [
+  {
+   "file": "tools/documentation/layout.py",
+   "lines": "15",
+   "form": "literal",
+   "class": "configuration",
+   "what": "`DOCUMENTATION_ROOT = Path(\"docs/source\")`: raíz única de verificadores, gates y pruebas",
+   "change": "`Path(\"doc\")`; actualizar el docstring (líneas 1 a 11)",
+   "status": "required"
+  },
+  {
+   "file": "tools/documentation/layout.py",
+   "lines": "17",
+   "form": "constructed",
+   "class": "configuration",
+   "what": "`THIRD_PARTY_MATERIAL` relativo a la raíz",
+   "change": "Ninguno",
+   "status": "none"
+  },
+  {
+   "file": "tools/verification/run_checks.py",
+   "lines": "50",
+   "form": "constructed",
+   "class": "build-automation",
+   "what": "`DOCS_COMMAND` usa `DOCUMENTATION_ROOT` como origen",
+   "change": "Ninguno (sigue la constante)",
+   "status": "none"
+  },
+  {
+   "file": "tools/verification/run_checks.py",
+   "lines": "51",
+   "form": "literal",
+   "class": "build-automation",
+   "what": "Salida de Sphinx `docs/build/html`",
+   "change": "`doc/_build/html` (1.3.0 §50 y §74)",
+   "status": "required"
+  },
+  {
+   "file": "tools/verification/run_checks.py",
+   "lines": "65",
+   "form": "constructed",
+   "class": "build-automation",
+   "what": "CSV de disposición `{DOCUMENTATION_ROOT}/engineering/document-disposition.csv`",
+   "change": "Ninguno en el traslado; cambia si cambia el nombre o la ubicación del CSV",
+   "status": "none"
+  },
+  {
+   "file": "tools/verification/run_checks.py",
+   "lines": "72",
+   "form": "constructed",
+   "class": "build-automation",
+   "what": "`check_report_identity --root DOCUMENTATION_ROOT`",
+   "change": "Ninguno aquí; ver la exclusión de `_build/**` en `check_report_identity.py`",
+   "status": "none"
+  },
+  {
+   "file": "tools/documentation/check_report_identity.py",
+   "lines": "74, 106",
+   "form": "glob",
+   "class": "tool",
+   "what": "`rglob(\"*\")` sobre la raíz con sufijos narrativos `.md .rst .txt .html`; `DEFAULT_EXCLUDE` solo excluye terceros",
+   "change": "Añadir `\"_build/**\"` a `DEFAULT_EXCLUDE`: con `doc/_build/` dentro de la raíz la población pasa de 179 a 420 documentos (HTML construido) sin fallar (comprobado)",
+   "status": "required"
+  },
+  {
+   "file": "tools/documentation/check_report_identity.py",
+   "lines": "30",
+   "form": "literal",
+   "class": "tool",
+   "what": "Ejemplo de uso en el docstring con `--root docs/source`",
+   "change": "Sustituir `docs/source/` por `doc/`",
+   "status": "recommended"
+  },
+  {
+   "file": "tools/documentation/check_toctree.py",
+   "lines": "4, 28",
+   "form": "literal",
+   "class": "tool",
+   "what": "Docstring con `docs/source`; `--root` obligatorio (sin valor por omisión)",
+   "change": "Docstring; las órdenes documentadas pasan `--root doc`",
+   "status": "recommended"
+  },
+  {
+   "file": "tools/documentation/check_toctree.py",
+   "lines": "286",
+   "form": "glob",
+   "class": "tool",
+   "what": "`rglob(\"*\")` con sufijos `.md` y `.rst`",
+   "change": "Ninguno: con `_build/` dentro, 237 documentos (comprobado)",
+   "status": "none"
+  },
+  {
+   "file": "tools/documentation/check_links.py",
+   "lines": "28, 113, 143",
+   "form": "constructed",
+   "class": "tool",
+   "what": "Raíz por `DOCUMENTATION_ROOT`; examina además `README.md` (no `third_party/**/*.md`)",
+   "change": "Ninguno; docstring",
+   "status": "recommended"
+  },
+  {
+   "file": "tools/documentation/document_disposition.py",
+   "lines": "16-17, 289",
+   "form": "constructed",
+   "class": "tool",
+   "what": "Raíz por la constante; población con `git ls-files --exclude-standard`; dependencias = archivos que citan la ruta completa `{root}/{ruta}`",
+   "change": "Ninguno en el código; depende de que `.gitignore` excluya `doc/_build/` (sin ello, 520 problemas: comprobado); docstring",
+   "status": "recommended"
+  },
+  {
+   "file": "tools/documentation/document_disposition.py",
+   "lines": "107",
+   "form": "constructed",
+   "class": "tool",
+   "what": "Resuelve `:doc:` absolutos buscando `conf.py` en los padres",
+   "change": "Ninguno",
+   "status": "none"
+  },
+  {
+   "file": "tools/documentation/source_documents.py",
+   "lines": "66, 76",
+   "form": "glob",
+   "class": "tool",
+   "what": "`glob`/`rglob` por sufijo `.md`/`.rst` desde la raíz",
+   "change": "Ninguno",
+   "status": "none"
+  },
+  {
+   "file": "tools/documentation/anchors.py",
+   "lines": "5",
+   "form": "literal",
+   "class": "tool",
+   "what": "Docstring cita `docs/source/conf.py`",
+   "change": "Sustituir `docs/source/` por `doc/`",
+   "status": "recommended"
+  },
+  {
+   "file": "tools/documentation/rst_reader.py",
+   "lines": "6",
+   "form": "literal",
+   "class": "tool",
+   "what": "Docstring cita `docs/source/standards/rst-representation.md`",
+   "change": "Sustituir `docs/source/` por `doc/` (y `.rst` tras convertir)",
+   "status": "recommended"
+  },
+  {
+   "file": "tools/requirements/requirements_sources.py",
+   "lines": "74-88",
+   "form": "constructed",
+   "class": "tool",
+   "what": "15 constantes relativas a la raíz (`requirements/use-cases`, `project-management/risk-list`, ...)",
+   "change": "Ninguno en el traslado",
+   "status": "none"
+  },
+  {
+   "file": "tools/requirements/requirements_sources.py",
+   "lines": "191",
+   "form": "constructed",
+   "class": "tool",
+   "what": "Nombre mostrado `{raíz}/{stem}.md`",
+   "change": "Ninguno en el traslado; sufijo en la conversión",
+   "status": "none"
+  },
+  {
+   "file": "tools/requirements/requirements_sources.py",
+   "lines": "40, 175, 215, 601, 746",
+   "form": "constructed",
+   "class": "tool",
+   "what": "Raíz por la constante; `README.md` y la raíz deben existir",
+   "change": "Ninguno; docstring de la línea 40",
+   "status": "recommended"
+  },
+  {
+   "file": "tools/requirements/check_requirements_model.py",
+   "lines": "4, 459",
+   "form": "constructed",
+   "class": "tool",
+   "what": "Valor por omisión de `--documentation-root`",
+   "change": "Ninguno; docstring",
+   "status": "recommended"
+  },
+  {
+   "file": "tools/governance/check_compliance.py",
+   "lines": "93, 408",
+   "form": "constructed",
+   "class": "tool",
+   "what": "`COMPLIANCE = Path(\"project-management/compliance-matrix\")` relativo; raíz por la constante",
+   "change": "Ninguno",
+   "status": "none"
+  },
+  {
+   "file": "tools/research/reference_inventory.py",
+   "lines": "14-15",
+   "form": "literal",
+   "class": "tool",
+   "what": "Ejemplo de uso con salida en `docs/source/knowledge-base/research/`",
+   "change": "Sustituir `docs/source/` por `doc/`",
+   "status": "recommended"
+  },
+  {
+   "file": "tools/research/reference_inventory.py",
+   "lines": "162",
+   "form": "literal",
+   "class": "tool",
+   "what": "`--root source` es la raíz del repositorio de referencia (kaupamex), no la de ehangor",
+   "change": "Ninguno",
+   "status": "none"
+  },
+  {
+   "file": "tools/research/predecessor_disposition.py",
+   "lines": "8, 39-55, 220",
+   "form": "literal",
+   "class": "tool",
+   "what": "Correspondencia histórica del predecesor (`doc/...` → `docs/source/...`) y lectura del árbol sucesor",
+   "change": "**No cambiar** (evidencia histórica). Para volver a ejecutarlo tras el traslado, `--successor` debe apuntar a un checkout de un commit anterior (p. ej. `9f2b0e9`)",
+   "status": "none"
+  },
+  {
+   "file": "tools/experiments/*.py",
+   "lines": "—",
+   "form": "constructed",
+   "class": "tool",
+   "what": "Escriben solo en `--output`/`--json` (argumento)",
+   "change": "Ninguno",
+   "status": "none"
+  },
+  {
+   "file": "tools/repository/git_hooks.py",
+   "lines": "43",
+   "form": "constructed",
+   "class": "hook",
+   "what": "`parents[2] / .githooks`: no es ruta documental",
+   "change": "Ninguno",
+   "status": "none"
+  },
+  {
+   "file": ".githooks/commit-msg, .githooks/pre-push",
+   "lines": "—",
+   "form": "none",
+   "class": "hook",
+   "what": "Sin rutas documentales",
+   "change": "Ninguno",
+   "status": "none"
+  },
+  {
+   "file": "docs/source/conf.py",
+   "lines": "24-33",
+   "form": "constructed",
+   "class": "configuration",
+   "what": "Raíz del repositorio = carpeta más cercana con `pyproject.toml` (sin profundidad fija)",
+   "change": "Ninguno (comprobado en el traslado simulado)",
+   "status": "none"
+  },
+  {
+   "file": "docs/source/conf.py",
+   "lines": "25",
+   "form": "literal",
+   "class": "configuration",
+   "what": "Comentario «docs/source hoy, doc en la reorganización prevista»",
+   "change": "Actualizar el comentario",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/conf.py",
+   "lines": "48",
+   "form": "literal",
+   "class": "configuration",
+   "what": "`exclude_patterns = [\"**/*.json\"]`",
+   "change": "Añadir `\"_build\"` (convención de Sphinx con la salida dentro de la raíz). No demostrado necesario: dos construcciones con la salida en `docs/source/_build/` terminaron con 0",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/conf.py",
+   "lines": "34, 37",
+   "form": "constructed",
+   "class": "configuration",
+   "what": "`THIRD_PARTY_MATERIAL` como subcadena de la ubicación del aviso; `myst_heading_slug_func` por módulo",
+   "change": "Ninguno",
+   "status": "none"
+  },
+  {
+   "file": "pyproject.toml",
+   "lines": "52-53",
+   "form": "literal",
+   "class": "configuration",
+   "what": "Ruff `extend-exclude = [\"docs/build\", \"docs/source/**/*.md\", \"third_party\"]` y su comentario",
+   "change": "`[\"doc/_build\", \"doc/**/*.md\", \"third_party\"]`; comentario. No comprobado necesario (Ruff respeta `.gitignore` por omisión)",
+   "status": "recommended"
+  },
+  {
+   "file": ".gitignore",
+   "lines": "25-26",
+   "form": "literal",
+   "class": "configuration",
+   "what": "`/docs/build/`",
+   "change": "`/doc/_build/` (sin ello `document_disposition` cuenta la salida: 520 problemas)",
+   "status": "required"
+  },
+  {
+   "file": "README.md",
+   "lines": "5, 24, 42, 46, 49, 54-62",
+   "form": "relative-link",
+   "class": "readme",
+   "what": "13 enlaces a `docs/source/...` (índice general, 9 índices de área, sucesión, ADR-0038, caso de desarrollo) y la orden de construcción",
+   "change": "Sustituir `docs/source/` por `doc/`; orden `uv run sphinx-build -W --keep-going -b html doc doc/_build/html`; tras convertir, `.md` → `.rst` (las anclas de GitHub dejan de valer)",
+   "status": "required"
+  },
+  {
+   "file": "third_party/ffmpeg/SOURCE.md",
+   "lines": "3",
+   "form": "relative-link",
+   "class": "repository-doc",
+   "what": "Enlaces `../../docs/source/architecture/decisions/adr-0018-…` y `adr-0038-…`",
+   "change": "`../../doc/architecture/decisions/…`. `check_links` no examina este archivo: el enlace roto no lo detecta ningún gate",
+   "status": "required"
+  },
+  {
+   "file": "scripts/windows/validation_campaign.ps1",
+   "lines": "2",
+   "form": "literal",
+   "class": "script",
+   "what": "Comentario con la ruta del documento de la campaña",
+   "change": "Sustituir `docs/source/` por `doc/`",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/quality/experiments/t33-process-tree-termination.md",
+   "lines": "3",
+   "form": "relative-link",
+   "class": "link-outside-root",
+   "what": "`../../../../tools/experiments/process_tree_termination.py` (sale de la raíz; se publica como descarga)",
+   "change": "Un nivel menos: `../../../tools/experiments/process_tree_termination.py` (comprobado: `check_links` lo da roto tras el traslado)",
+   "status": "required"
+  },
+  {
+   "file": "tests/tools/documentation/test_layout.py",
+   "lines": "11-17",
+   "form": "constructed",
+   "class": "test",
+   "what": "Exige `conf.py` e `index.md` bajo la constante",
+   "change": "Ninguno en el traslado; `index.rst` al convertir",
+   "status": "none"
+  },
+  {
+   "file": "tests/documentation/test_documentation_build.py",
+   "lines": "4, 31, 60",
+   "form": "constructed",
+   "class": "test",
+   "what": "Copia el `conf.py` real; parametriza `[DOCUMENTATION_ROOT, Path(\"doc\")]`",
+   "change": "Ninguno obligatorio; con la constante en `doc` los dos parámetros coinciden (sustituir uno por `Path(\"docs/source\")` conserva la prueba de dos raíces); docstring",
+   "status": "recommended"
+  },
+  {
+   "file": "tests/documentation/test_documentation_build.py",
+   "lines": "65, 205, 208, 212",
+   "form": "literal",
+   "class": "test",
+   "what": "Espera la salida en `docs/build/html`",
+   "change": "`doc/_build/html`, junto con `run_checks.py:51`",
+   "status": "required"
+  },
+  {
+   "file": "tests/tools/requirements/test_check_requirements_model.py",
+   "lines": "157, 167, 223, 332, 429, 540, 754, 788",
+   "form": "literal",
+   "class": "test",
+   "what": "Fixtures en `tmp/docs/source/...` (46 apariciones) con el verificador llamado sin `--documentation-root` (valor por omisión)",
+   "change": "Pasar `--documentation-root docs/source` en esas 8 llamadas (o construir los fixtures con `DOCUMENTATION_ROOT`). Sin cambio: 60 errores (comprobado)",
+   "status": "required"
+  },
+  {
+   "file": "tests/tools/requirements/test_markdown_rst_equivalence.py",
+   "lines": "297",
+   "form": "literal",
+   "class": "test",
+   "what": "Lee la documentación real en `ROOT / \"docs/source/requirements/use-cases\"`",
+   "change": "`ROOT / DOCUMENTATION_ROOT / \"requirements/use-cases\"` (y `uc-*.md` → ambos sufijos al convertir). Sin cambio: 1 fallo",
+   "status": "required"
+  },
+  {
+   "file": "tests/tools/requirements/test_markdown_rst_equivalence.py",
+   "lines": "3, 36, 169, 195, 267",
+   "form": "literal",
+   "class": "test",
+   "what": "Fixture `fixtures/markdown/` con raíz explícita `docs/source`",
+   "change": "Ninguno (raíz explícita)",
+   "status": "none"
+  },
+  {
+   "file": "tests/tools/documentation/test_document_disposition.py",
+   "lines": "21-24, 139-146",
+   "form": "literal",
+   "class": "test",
+   "what": "Fixtures en `docs/source/` con la raíz por omisión; la prueba de otra raíz usa `doc`",
+   "change": "Fixtures en `doc/`; la prueba «otra raíz» pasa a `docs/source` (`--root docs/source`). Sin cambio: 7 fallos",
+   "status": "required"
+  },
+  {
+   "file": "tests/tools/documentation/test_check_links.py",
+   "lines": "23, 39-40, 82-85, 103, 167",
+   "form": "literal",
+   "class": "test",
+   "what": "Fixtures con raíz explícita `docs/source` y parametrización con `doc`",
+   "change": "Ninguno (raíz explícita)",
+   "status": "none"
+  },
+  {
+   "file": "tests/tools/documentation/test_check_report_identity.py",
+   "lines": "82-154",
+   "form": "constructed",
+   "class": "test",
+   "what": "`tmp_path / \"docs\" / \"source\"` con `--root` explícito",
+   "change": "Ninguno",
+   "status": "none"
+  },
+  {
+   "file": "tests/tools/documentation/test_check_toctree.py",
+   "lines": "34",
+   "form": "constructed",
+   "class": "test",
+   "what": "`tmp_path / \"docs\" / \"source\"` con `--root` explícito",
+   "change": "Ninguno",
+   "status": "none"
+  },
+  {
+   "file": "tests/tools/governance/test_check_compliance.py",
+   "lines": "4, 80, 311, 702",
+   "form": "literal",
+   "class": "test",
+   "what": "Parametrizada con `docs/source` y `doc`; la línea 702 usa la raíz real por omisión",
+   "change": "Ninguno",
+   "status": "none"
+  },
+  {
+   "file": "tests/tools/requirements/test_rst_negative_cases.py",
+   "lines": "21",
+   "form": "literal",
+   "class": "test",
+   "what": "Fixture Markdown con raíz explícita",
+   "change": "Ninguno",
+   "status": "none"
+  },
+  {
+   "file": "tests/tools/requirements/fixtures/markdown/README.md",
+   "lines": "3",
+   "form": "relative-link",
+   "class": "test",
+   "what": "Fixture con enlace a `docs/source/...` (raíz del fixture)",
+   "change": "Ninguno",
+   "status": "none"
+  },
+  {
+   "file": "tests/tools/verification/test_run_checks.py",
+   "lines": "144-155",
+   "form": "constructed",
+   "class": "test",
+   "what": "Comprueba las órdenes del gate `docs` por identidad",
+   "change": "Ninguno",
+   "status": "none"
+  },
+  {
+   "file": "ehangor/**",
+   "lines": "—",
+   "form": "none",
+   "class": "product",
+   "what": "Sin dependencia de la ubicación documental (`settings_loader.py:27` usa `parents[2]` para la configuración, no para documentos)",
+   "change": "Ninguno",
+   "status": "none"
+  }
+ ],
+ "documents": [
+  {
+   "file": "docs/source/architecture/03-target-architecture-and-evolution.md",
+   "line": 168,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "- `docs/source/knowledge-base/references/clean-code-guidelines`:",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/architecture/03-target-architecture-and-evolution.md",
+   "line": 173,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "- `docs/source/knowledge-base/references/naming-principles/clean-code-naming-principles.md`: principios 1 a 13.",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/architecture/decisions/adr-0037-product-identity-ehangor.md",
+   "line": 38,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "- los resultados de experimentos (`docs/source/quality/experiments/*.json` y sus informes);",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/conf.py",
+   "line": 25,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "# (docs/source hoy, doc en la reorganización prevista).",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/engineering/development-case.md",
+   "line": 162,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| `tools/research/reference_inventory.py` | Correspondencia uno a uno de un inventario de referencia con el árbol de su commit (`python -m tools.research.reference_inventory`) | Instrumento de investigación; resultado en `docs/source/knowle",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/engineering/development-case.md",
+   "line": 163,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| `tools/research/predecessor_disposition.py` | Matriz de disposición de los archivos del predecesor (instrucción 1.0.0) | Instrumento de investigación; resultados en `docs/source/project-management/succession/predecessor-inventory.md` |",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/engineering/development-case.md",
+   "line": 164,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| `tools/research/android_17_absence_searches.sh` | Búsquedas de ausencia reproducibles de las investigaciones sobre Android 17 | Instrumento de investigación; resultados en `docs/source/quality/experiments/android-17-absence-searches.md` |",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/engineering/development-case.md",
+   "line": 165,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| `tools/experiments/process_tree_termination.py` | Experimento de terminación de árboles de procesos (T33, ADR-0029), que la validación repite en Windows | Experimento; sus resultados históricos están en `docs/source/quality/experiments/` ",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/engineering/development-case.md",
+   "line": 166,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| `tools/experiments/requirements_qualification.py` | Experimentos de cualificación de decisiones de requisitos (reintentos de yt-dlp, copia de SQLite, cadena de causas) | Experimento; resultados en `docs/source/quality/experiments/requirem",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/engineering/development-case.md",
+   "line": 167,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| `tools/experiments/architecture_inventory.py` | Inventario estructural (módulos, clases por tipo, API pública, mecanismos variables, pruebas) y grafo de componentes con grimp | Experimento; resultados en `docs/source/quality/experiments/a",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/engineering/development-case.md",
+   "line": 168,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| `tools/experiments/execution_alternatives.py` | Comparación de alternativas de ejecución: arranque, concurrencia, cancelación bloqueada, descendientes, aislamiento ante fallos, event loop, coste de eventos, memoria, programa cliente | Exp",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/engineering/document-disposition.md",
+   "line": 9,
+   "form": "literal",
+   "class": "generated",
+   "text": "uv run python -m tools.documentation.document_disposition --data docs/source/engineering/document-disposition.csv --output docs/source/engineering/document-disposition.md",
+   "change": "Se regenera con `document_disposition --output`",
+   "status": "none"
+  },
+  {
+   "file": "docs/source/engineering/document-disposition.md",
+   "line": 17,
+   "form": "literal",
+   "class": "generated",
+   "text": "| `MOVE` | Cambia de raíz (`docs/source/` → `doc/`) con la misma ruta relativa y la misma responsabilidad; la conversión de formato es un paso posterior |",
+   "change": "Se regenera con `document_disposition --output`",
+   "status": "none"
+  },
+  {
+   "file": "docs/source/engineering/documentation-strategy.md",
+   "line": 166,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| Raíz documental | `doc/` | `docs/source/` | Inventario de dependencias (§14) y cambios del §16 |",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/engineering/documentation-strategy.md",
+   "line": 171,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| Directorio generado | `doc/_build/` | `docs/build/` | Un solo directorio de salida para la orden, `.gitignore` y `exclude_patterns`; el análisis de Sphinx muestra el problema de tener dos ([§3](../knowledge-base/research/sphinx-analysis.m",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/engineering/documentation-strategy.md",
+   "line": 187,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| `standards/` | Normativa y convenciones | `docs/source/standards/` (9 archivos: el índice de la [normativa](../standards/index.md), siete estándares y el índice de plantillas metodológicas); la [gestión de configuración](../standards/conf",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/engineering/documentation-strategy.md",
+   "line": 214,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| Metodológicas | `doc/standards/templates/` | Estructura de requisitos, casos de uso, reglas, decisiones, hallazgos, riesgos, evidencias | Desde la 1.2.0, su ubicación de preparación es [`docs/source/standards/templates/`](../standards/tem",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/engineering/documentation-strategy.md",
+   "line": 269,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| `tools/verification/run_checks.py` | `DOCS_COMMAND` construye `DOCUMENTATION_ROOT` (`tools/documentation/layout.py`, hoy `docs/source`) en `docs/build/html` (1.2.0) | Cambiar la constante y la salida |",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/engineering/documentation-strategy.md",
+   "line": 270,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| `docs/source/conf.py` | La raíz del repositorio es la carpeta con `pyproject.toml` más cercana, sin suponer la profundidad (1.2.0); `source_suffix` solo `.md`; `exclude_patterns` | Añadir `.rst`; excluir `_build` |",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/engineering/documentation-strategy.md",
+   "line": 272,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| `tests/tools/requirements/test_check_requirements_model.py` | 49 apariciones de `docs/source` en los datos de prueba; las pruebas de raíz documental construyen el mismo modelo bajo `doc` | Cambiar junto con el verificador |",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/engineering/documentation-strategy.md",
+   "line": 274,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| `tools/research/reference_inventory.py` | Ejemplo de uso con `docs/source/…` en el docstring | Actualizar el ejemplo |",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/engineering/documentation-strategy.md",
+   "line": 275,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| `tools/research/predecessor_disposition.py` | Tabla de correspondencia del predecesor (`doc/…` → `docs/source/…`) y salida en `docs/source/…` | **No cambiar**: es la evidencia de una disposición histórica. El predecesor ya usaba `doc/` |",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/engineering/documentation-strategy.md",
+   "line": 277,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| `pyproject.toml` | `extend-exclude` de Ruff: `docs/build`, `docs/source/**/*.md` | Cambiar las dos |",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/engineering/documentation-strategy.md",
+   "line": 278,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| `.gitignore` | `/docs/build/` | `/doc/_build/` |",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/engineering/documentation-strategy.md",
+   "line": 279,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| `README.md` | 13 enlaces a `docs/source/…` (índice general, 9 índices de área y 3 documentos) y la orden de construcción | Cambiar |",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/engineering/documentation-strategy.md",
+   "line": 280,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| `third_party/ffmpeg/SOURCE.md` | Enlaces a ADR-0018 y ADR-0038 con `../../docs/source/…` | Cambiar |",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/engineering/documentation-strategy.md",
+   "line": 281,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| Documentos de `docs/source/` | 34 documentos citan la ruta `docs/source` en el texto en la 1.2.0 (16 en la 1.1.1); la mayoría son registros históricos y órdenes de ejemplo; 1 enlace relativo sale de la raíz documental; 2 enlaces absolutos",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/engineering/documentation-strategy.md",
+   "line": 297,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| `test_check_requirements_model.py` | Documentos Markdown de prueba en `docs/source/` | Repetir cada prueba con su documento RST equivalente; las mismas poblaciones con los dos lectores |",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/engineering/documentation-strategy.md",
+   "line": 298,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| `test_documentation_build.py` | `conf.py` en `docs/source/`; documentos `.md`; MyST | Ruta, profundidad de `conf.py` y casos RST |",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/engineering/documentation-strategy.md",
+   "line": 310,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| 2 | Reorganización física | `git mv docs/source doc` y las rutas del §14 | Mismas poblaciones del verificador antes y después; construcción con `-W`; diferencia solo de renombrados |",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/engineering/documentation-strategy.md",
+   "line": 342,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| La normativa se prepara en `docs/source/standards/` | La instrucción permite establecerla en la raíz vigente (§56); se traslada con el árbol en el paso 2 del §18 |",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/engineering/documentation-strategy.md",
+   "line": 351,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| 2. Reorganización física | `git mv docs/source doc` en un commit solo de renombrados | 2. Reorganización física | `git show -M --name-status` solo con renombrados; mismas poblaciones del verificador | Paso 1 |",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/engineering/mechanism-inventory.md",
+   "line": 65,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| C6 | `docs/source/conf.py` (MyST, conversión de bloques Mermaid en `source-read`, filtro de avisos de terceros, anclas) | Configuración y ganchos de Sphinx | Documentación | M (gate `docs`) |",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/engineering/mechanism-inventory.md",
+   "line": 109,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| V1 | Salida de cada verificador | Archivo de `--record`; `docs/build/html` (vía Sphinx) | Subprocesos | Código del primer verificador que falla; 0 si todos pasan | Resumen; registro JSON (formato 2) con rama y población de pytest | 7 en `",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/engineering/mechanism-inventory.md",
+   "line": 112,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| V3 | `project-management/compliance-matrix.md` | Solo con `--write`: la vista por ámbitos | — | 0, 1, 2 (sin matriz o sin obligaciones) | Población (obligaciones, aplicables) y problemas | 151 en `tests/tools/governance/` (1.2.1) (con `do",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/engineering/mechanism-inventory.md",
+   "line": 124,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| C6 | Raíz documental | `docs/build/html` | — | Los de Sphinx | Sitio | 10 en `tests/documentation/` | — | Ver V2 |",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/engineering/mechanism-inventory.md",
+   "line": 132,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| Documentación | Conocimiento, normativa, modelos, requisitos, procedimientos | `docs/source/` (raíz configurable: `tools/documentation/layout.py`) |",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/engineering/mechanism-inventory.md",
+   "line": 136,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| Evidencia | Registros de cierre, resultados de experimentos | `docs/source/quality/experiments/` |",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/engineering/mechanism-inventory.md",
+   "line": 137,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| Artefactos generados | Secciones entre marcadores, sitio, builds | Secciones comprobadas por V2 y V3; `docs/build/` y `third_party/ffmpeg/<build>/` excluidos |",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/engineering/mechanism-inventory.md",
+   "line": 147,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| Excluir de Git | `.venv/`, cachés, `state/`, `config.toml`, `third_party/ffmpeg/*/`, `docs/build/` (`.gitignore`) |",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/engineering/mechanism-inventory.md",
+   "line": 192,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| C6 | `docs/source/conf.py` | `ADAPT` | Igual | Anclas desde `tools/documentation/`; raíz del repositorio por `pyproject.toml` |",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/index.md",
+   "line": 19,
+   "form": "literal",
+   "class": "documented-command",
+   "text": "La documentación se construye con `uv run python -m tools.verification.run_checks` (verificación `docs`) o directamente con `uv run sphinx-build -W --keep-going -b html docs/source docs/build/html`.",
+   "change": "Sustituir `docs/source/` por `doc/` en la orden (y el sufijo/forma al convertir)",
+   "status": "required"
+  },
+  {
+   "file": "docs/source/knowledge-base/methodology/external-research.md",
+   "line": 99,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "**Mecanismo:** las búsquedas se escriben como un script reproducible en `tools/research/`, que imprime población, patrón, coincidencias y código de salida, y su salida completa se guarda en `docs/source/quality/experiments/`. Primer caso: [",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/knowledge-base/methodology/external-research.md",
+   "line": 253,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| 10 | Verificar el funcionamiento independiente | Ejecución en ehangor sin la referencia (§11) | Pruebas en `tmp_path`; ejecución sobre `docs/source/` |",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/knowledge-base/methodology/work-product-model.md",
+   "line": 617,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "19. **Retirada:** un término sin uso se marca «retirado» con su motivo y no se reutiliza para otro concepto (un término, un significado); antes se comprueba con una búsqueda del término en `docs/source/` y en `ehangor/` que no lo usa ningún",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/knowledge-base/research/applicability-matrix.md",
+   "line": 148,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| 28 | `tools/documentation/check_toctree.py`, propio (1.2.0) | `ADAPT` (antes `DEFER` condicionado a Thyrox) | Implementado; no conectado a `run_checks.py` | Preliminar (23 pruebas y tres controles de anulación; falta ejecutarse en el fluj",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/knowledge-base/research/applicability-matrix.md",
+   "line": 164,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| 44 | `docs/source/` | `ADAPT` | No implementado | Preliminar | Aprobado (dirección de la 1.1.1) | Migración | Disponible | Condiciones de la [estrategia documental](../../engineering/documentation-strategy.md#8-dirección-documental-aproba",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/knowledge-base/research/applicability-matrix.md",
+   "line": 165,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| 45 | `docs/build/` | `ADAPT` | No implementado | Preliminar | Aprobado | Migración | Disponible | Mejor que las dos salidas de la referencia |",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/project-management/continuity-plan.md",
+   "line": 185,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| Raíz documental configurable en los verificadores | Cumplida | `DOCUMENTATION_ROOT` y `--documentation-root`, con pruebas bajo `docs/source` y `doc` |",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/quality/verification-model.md",
+   "line": 57,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| `check_requirements_model.py` | Documentos Markdown de `docs/source/` y `README.md`; 41 especificaciones; catálogos | 41 UC, 55 BR, 76 SUP, 28 D, 42 R, 133 FR | Material de terceros (informado aparte, 11 enlaces) | Comprueba estructura y ",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/quality/verification-model.md",
+   "line": 58,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| `sphinx-build` | Todo `docs/source/` con sufijo `.md` | 207 documentos Markdown | `**/*.json` | Los avisos del material de terceros se cuentan sin fallar | Código 0 |",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/quality/verification-model.md",
+   "line": 209,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| `check_requirements_model.py` | Consistencia del modelo de requisitos | Documentos Markdown o RST de la raíz documental; especificaciones; catálogos (1.2.1) | 41 especificaciones; definidos 43 UC (41 especificaciones y 2 retirados del mod",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/quality/verification-model.md",
+   "line": 263,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "Una sola constante, `DOCUMENTATION_ROOT` en `tools/documentation/layout.py`, que los verificadores usan como valor por defecto de `--documentation-root` y el orquestador como fuente de Sphinx; `conf.py` encuentra la raíz del repositorio por",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/quality/verification-model.md",
+   "line": 302,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "Fixtures en `tests/tools/requirements/fixtures/`: `markdown/` (raíz `docs/source`, 17 documentos y `README.md`) y `rst/` (raíz `doc`, 17 documentos, un archivo incluido y `README.md`), con 3 UC (aceptado, candidato y retirado), 7 flujos alt",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/quality/verification-model.md",
+   "line": 402,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "La política de identidad de configuraciones (commit examinado, commit de evidencia, commit de publicación) está en el [registro de ejecuciones, §3](../project-management/execution-register.md#3-identidad-de-configuraciones-y-evidencia-poste",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/requirements/supplementary-specification.md",
+   "line": 158,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| SUP-L03 | Todo material incluido en el repositorio tiene su distribución confirmada (cumplido para el material de referencia, hoy en `docs/source/knowledge-base/references/`) | [ADR-0007](../architecture/decisions/adr-0007-project-license",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/standards/configuration-management.md",
+   "line": 158,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "Reglas comprobables, para documentos propios de `docs/source/` (en la estructura objetivo, `doc/`):",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/standards/configuration-management.md",
+   "line": 180,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| Alcance | Documentos propios de `docs/source/` (objetivo `doc/`), registros de evidencia de `quality/experiments/` y elementos de configuración del §6. No gobierna el material de terceros más allá de su excepción, ni los nombres de código",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/standards/engineering-mechanisms.md",
+   "line": 17,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "| Documentación | `docs/source/` | No contiene código ejecutable salvo `conf.py` |",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/standards/index.md",
+   "line": 5,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "- **Ubicación:** `docs/source/standards/` prepara la ubicación objetivo `doc/standards/` (§56). Forma parte de la raíz documental vigente `docs/source/`; no es una segunda raíz. Se traslada con el resto del árbol según la [estrategia docume",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/standards/rst-representation.md",
+   "line": 13,
+   "form": "literal",
+   "class": "current-statement",
+   "text": "Se aplica a los documentos propios de la raíz documental (hoy `docs/source/`, objetivo `doc/`) cuando estén en RST. **No se convierten** y conservan su formato (instrucción 1.2.0, §93):",
+   "change": "Sustituir `docs/source/` por `doc/` donde describe la ubicación vigente",
+   "status": "recommended"
+  },
+  {
+   "file": "docs/source/standards/templates/business-rule.md",
+   "line": 53,
+   "form": "literal",
+   "class": "documented-command",
+   "text": "grep -n '^| Id\\|^| Clave' docs/source/requirements/business-rules.md",
+   "change": "Sustituir `docs/source/` por `doc/` en la orden (y el sufijo/forma al convertir)",
+   "status": "required"
+  },
+  {
+   "file": "docs/source/standards/templates/business-rule.md",
+   "line": 54,
+   "form": "literal",
+   "class": "documented-command",
+   "text": "awk '/^## /{s=$0} /^\\| BR-[0-9][0-9] /{n=gsub(/\\|/,\"|\"); print s\" cols=\"n-1}' docs/source/requirements/business-rules.md | sort | uniq -c",
+   "change": "Sustituir `docs/source/` por `doc/` en la orden (y el sufijo/forma al convertir)",
+   "status": "required"
+  },
+  {
+   "file": "docs/source/standards/templates/decision.md",
+   "line": 62,
+   "form": "literal",
+   "class": "documented-command",
+   "text": "grep -c '^| D-[0-9]* ' docs/source/requirements/requirements-analysis.md",
+   "change": "Sustituir `docs/source/` por `doc/` en la orden (y el sufijo/forma al convertir)",
+   "status": "required"
+  },
+  {
+   "file": "docs/source/standards/templates/decision.md",
+   "line": 63,
+   "form": "literal",
+   "class": "documented-command",
+   "text": "grep -c '^\\*\\*D-[0-9]*\\. ' docs/source/requirements/requirements-analysis.md",
+   "change": "Sustituir `docs/source/` por `doc/` en la orden (y el sufijo/forma al convertir)",
+   "status": "required"
+  },
+  {
+   "file": "docs/source/standards/templates/decision.md",
+   "line": 64,
+   "form": "literal",
+   "class": "documented-command",
+   "text": "grep -c '^### D-' docs/source/requirements/requirements-analysis.md",
+   "change": "Sustituir `docs/source/` por `doc/` en la orden (y el sufijo/forma al convertir)",
+   "status": "required"
+  },
+  {
+   "file": "docs/source/standards/templates/experiment.md",
+   "line": 72,
+   "form": "literal",
+   "class": "documented-command",
+   "text": "grep -o '^- \\*\\*[^*]*:\\*\\*' docs/source/quality/experiments/*.md | sort | uniq -c",
+   "change": "Sustituir `docs/source/` por `doc/` en la orden (y el sufijo/forma al convertir)",
+   "status": "required"
+  },
+  {
+   "file": "docs/source/standards/templates/finding.md",
+   "line": 40,
+   "form": "literal",
+   "class": "documented-command",
+   "text": "awk -F'|' '/^\\| H-[0-9][0-9] /{gsub(/^ +| +$/,\"\",$3); print $3}' docs/source/requirements/traceability.md | sort | uniq -c",
+   "change": "Sustituir `docs/source/` por `doc/` en la orden (y el sufijo/forma al convertir)",
+   "status": "required"
+  },
+  {
+   "file": "docs/source/standards/templates/supplementary-requirement.md",
+   "line": 44,
+   "form": "literal",
+   "class": "documented-command",
+   "text": "grep -c '^| SUP-' docs/source/requirements/supplementary-specification.md",
+   "change": "Sustituir `docs/source/` por `doc/` en la orden (y el sufijo/forma al convertir)",
+   "status": "required"
+  },
+  {
+   "file": "docs/source/standards/templates/supplementary-requirement.md",
+   "line": 45,
+   "form": "literal",
+   "class": "documented-command",
+   "text": "awk '/^\\| SUP-/{n=gsub(/\\|/,\"|\"); print n-1}' docs/source/requirements/supplementary-specification.md | sort | uniq -c",
+   "change": "Sustituir `docs/source/` por `doc/` en la orden (y el sufijo/forma al convertir)",
+   "status": "required"
+  },
+  {
+   "file": "docs/source/standards/templates/supplementary-requirement.md",
+   "line": 46,
+   "form": "literal",
+   "class": "documented-command",
+   "text": "grep -o '^| SUP-[A-Z]*[0-9]* | \\*\\*[^*]*\\*\\*' docs/source/requirements/supplementary-specification.md | sed 's/^| SUP-[A-Z]*[0-9]* | //' | sort | uniq -c",
+   "change": "Sustituir `docs/source/` por `doc/` en la orden (y el sufijo/forma al convertir)",
+   "status": "required"
+  },
+  {
+   "file": "docs/source/standards/templates/use-case.md",
+   "line": 108,
+   "form": "literal",
+   "class": "documented-command",
+   "text": "grep -h '^## ' docs/source/requirements/use-cases/uc-*.md | sort | uniq -c",
+   "change": "Sustituir `docs/source/` por `doc/` en la orden (y el sufijo/forma al convertir)",
+   "status": "required"
+  },
+  {
+   "file": "docs/source/standards/templates/use-case.md",
+   "line": 109,
+   "form": "literal",
+   "class": "documented-command",
+   "text": "grep -ho '^- \\*\\*[^*]*:\\*\\*' docs/source/requirements/use-cases/uc-*.md | sort | uniq -c",
+   "change": "Sustituir `docs/source/` por `doc/` en la orden (y el sufijo/forma al convertir)",
+   "status": "required"
+  },
+  {
+   "file": "docs/source/engineering/documentation-strategy.md",
+   "lines": [
+    4,
+    8,
+    182,
+    265,
+    271,
+    287
+   ],
+   "form": "literal",
+   "class": "historical-text",
+   "change": "**No reescribir**: configuración, medición, registro o evidencia anterior",
+   "status": "none"
+  },
+  {
+   "file": "docs/source/engineering/mechanism-inventory.md",
+   "lines": [
+    10,
+    159,
+    161,
+    314,
+    315,
+    317,
+    321
+   ],
+   "form": "literal",
+   "class": "historical-text",
+   "change": "**No reescribir**: configuración, medición, registro o evidencia anterior",
+   "status": "none"
+  },
+  {
+   "file": "docs/source/knowledge-base/methodology/external-research.md",
+   "lines": [
+    166
+   ],
+   "form": "literal",
+   "class": "historical-text",
+   "change": "**No reescribir**: configuración, medición, registro o evidencia anterior",
+   "status": "none"
+  },
+  {
+   "file": "docs/source/knowledge-base/methodology/work-product-model.md",
+   "lines": [
+    176,
+    1331,
+    1511,
+    1515
+   ],
+   "form": "literal",
+   "class": "historical-text",
+   "change": "**No reescribir**: configuración, medición, registro o evidencia anterior",
+   "status": "none"
+  },
+  {
+   "file": "docs/source/knowledge-base/research/sphinx-analysis.md",
+   "lines": [
+    93
+   ],
+   "form": "literal",
+   "class": "historical-text",
+   "change": "**No reescribir**: configuración, medición, registro o evidencia anterior",
+   "status": "none"
+  },
+  {
+   "file": "docs/source/knowledge-base/research/thyrox-analysis.md",
+   "lines": [
+    81,
+    100,
+    189,
+    195,
+    199,
+    216,
+    256,
+    300,
+    333
+   ],
+   "form": "literal",
+   "class": "historical-text",
+   "change": "**No reescribir**: configuración, medición, registro o evidencia anterior",
+   "status": "none"
+  },
+  {
+   "file": "docs/source/project-management/compliance-matrix.md",
+   "lines": [
+    222,
+    223,
+    224,
+    273,
+    278,
+    283,
+    285,
+    286,
+    347,
+    348,
+    349,
+    350,
+    351,
+    352,
+    392,
+    461,
+    514,
+    562,
+    563,
+    564,
+    565,
+    566,
+    567,
+    568,
+    569,
+    570,
+    579,
+    635,
+    666,
+    824
+   ],
+   "form": "literal",
+   "class": "historical-text",
+   "change": "**No reescribir**: configuración, medición, registro o evidencia anterior",
+   "status": "none"
+  },
+  {
+   "file": "docs/source/project-management/continuity-plan.md",
+   "lines": [
+    80,
+    213
+   ],
+   "form": "literal",
+   "class": "historical-text",
+   "change": "**No reescribir**: configuración, medición, registro o evidencia anterior",
+   "status": "none"
+  },
+  {
+   "file": "docs/source/project-management/execution-register.md",
+   "lines": [
+    53,
+    54,
+    66,
+    80,
+    88,
+    89,
+    104,
+    210,
+    211,
+    240
+   ],
+   "form": "literal",
+   "class": "historical-text",
+   "change": "**No reescribir**: configuración, medición, registro o evidencia anterior",
+   "status": "none"
+  },
+  {
+   "file": "docs/source/project-management/governance.md",
+   "lines": [
+    90
+   ],
+   "form": "literal",
+   "class": "historical-text",
+   "change": "**No reescribir**: configuración, medición, registro o evidencia anterior",
+   "status": "none"
+  },
+  {
+   "file": "docs/source/project-management/succession/final-report.md",
+   "lines": [
+    96,
+    98
+   ],
+   "form": "literal",
+   "class": "historical-text",
+   "change": "**No reescribir**: configuración, medición, registro o evidencia anterior",
+   "status": "none"
+  },
+  {
+   "file": "docs/source/project-management/succession/predecessor-inventory.md",
+   "lines": [
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180,
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227
+   ],
+   "form": "literal",
+   "class": "historical-text",
+   "change": "**No reescribir**: configuración, medición, registro o evidencia anterior",
+   "status": "none"
+  },
+  {
+   "file": "docs/source/project-management/succession/provenance-baseline.md",
+   "lines": [
+    74
+   ],
+   "form": "literal",
+   "class": "historical-text",
+   "change": "**No reescribir**: configuración, medición, registro o evidencia anterior",
+   "status": "none"
+  },
+  {
+   "file": "docs/source/project-management/succession/test-equivalence.md",
+   "lines": [
+    100
+   ],
+   "form": "literal",
+   "class": "historical-text",
+   "change": "**No reescribir**: configuración, medición, registro o evidencia anterior",
+   "status": "none"
+  },
+  {
+   "file": "docs/source/quality/experiments/closure-1-1-1-checks.json",
+   "lines": [
+    74,
+    75
+   ],
+   "form": "literal",
+   "class": "historical-text",
+   "change": "**No reescribir**: configuración, medición, registro o evidencia anterior",
+   "status": "none"
+  },
+  {
+   "file": "docs/source/quality/experiments/closure-1-1-1-clean-clone.json",
+   "lines": [
+    74,
+    75
+   ],
+   "form": "literal",
+   "class": "historical-text",
+   "change": "**No reescribir**: configuración, medición, registro o evidencia anterior",
+   "status": "none"
+  },
+  {
+   "file": "docs/source/quality/experiments/closure-1-2-0-checks.json",
+   "lines": [
+    124,
+    125
+   ],
+   "form": "literal",
+   "class": "historical-text",
+   "change": "**No reescribir**: configuración, medición, registro o evidencia anterior",
+   "status": "none"
+  },
+  {
+   "file": "docs/source/quality/experiments/closure-1-2-0-clean-clone.json",
+   "lines": [
+    124,
+    125
+   ],
+   "form": "literal",
+   "class": "historical-text",
+   "change": "**No reescribir**: configuración, medición, registro o evidencia anterior",
+   "status": "none"
+  },
+  {
+   "file": "docs/source/quality/experiments/closure-1-2-1-checks.json",
+   "lines": [
+    130,
+    141,
+    155,
+    156
+   ],
+   "form": "literal",
+   "class": "historical-text",
+   "change": "**No reescribir**: configuración, medición, registro o evidencia anterior",
+   "status": "none"
+  },
+  {
+   "file": "docs/source/quality/experiments/closure-1-2-1-clean-clone.json",
+   "lines": [
+    130,
+    141,
+    155,
+    156
+   ],
+   "form": "literal",
+   "class": "historical-text",
+   "change": "**No reescribir**: configuración, medición, registro o evidencia anterior",
+   "status": "none"
+  },
+  {
+   "file": "docs/source/quality/verification-model.md",
+   "lines": [
+    314
+   ],
+   "form": "literal",
+   "class": "historical-text",
+   "change": "**No reescribir**: configuración, medición, registro o evidencia anterior",
+   "status": "none"
+  },
+  {
+   "file": "docs/source/requirements/traceability.md",
+   "lines": [
+    144,
+    159,
+    165
+   ],
+   "form": "literal",
+   "class": "historical-text",
+   "change": "**No reescribir**: configuración, medición, registro o evidencia anterior",
+   "status": "none"
+  },
+  {
+   "file": "docs/source/standards/configuration-management.md",
+   "lines": [
+    92,
+    120,
+    137,
+    156
+   ],
+   "form": "literal",
+   "class": "historical-text",
+   "change": "**No reescribir**: configuración, medición, registro o evidencia anterior",
+   "status": "none"
+  },
+  {
+   "file": "docs/source/standards/rst-representation.md",
+   "lines": [
+    170
+   ],
+   "form": "literal",
+   "class": "historical-text",
+   "change": "**No reescribir**: configuración, medición, registro o evidencia anterior",
+   "status": "none"
+  }
+ ],
+ "simulation": {
+  "setup": "git clone de 9f2b0e9 en una carpeta desechable; git mv docs/source doc; DOCUMENTATION_ROOT = Path(\"doc\"); sin commit",
+  "before_changes": {
+   "check_links": "1: 14 rotos (13 de README.md y el enlace de t33 que sale de la raíz)",
+   "check_requirements_model": "0",
+   "check_toctree --root doc": "0 (237 documentos)",
+   "document_disposition --data doc/engineering/document-disposition.csv": "0 (254 filas)",
+   "check_report_identity": "0 (179)",
+   "check_compliance": "0",
+   "pytest tests": "8 failed, 60 errors, 948 passed: test_check_requirements_model.py (60 errores), test_document_disposition.py (7), test_markdown_rst_equivalence.py (1)"
+  },
+  "changes_applied": [
+   ".gitignore",
+   "README.md",
+   "doc/conf.py (exclude_patterns _build)",
+   "doc/quality/experiments/t33-process-tree-termination.md",
+   "pyproject.toml",
+   "tests/documentation/test_documentation_build.py",
+   "tests/tools/documentation/test_document_disposition.py",
+   "tests/tools/requirements/test_check_requirements_model.py",
+   "tests/tools/requirements/test_markdown_rst_equivalence.py",
+   "third_party/ffmpeg/SOURCE.md",
+   "tools/documentation/check_report_identity.py",
+   "tools/documentation/layout.py",
+   "tools/verification/run_checks.py"
+  ],
+  "after_changes": "run_checks --record: 7 gates PASSED (tests: 1016 passed, 2 skipped, 15 deselected); doc/_build/html creado dentro de la raíz",
+  "discriminant": "Con doc/_build presente, check_report_identity da 179 documentos con _build/** excluido y 420 sin la exclusión (código 0 en ambos casos: regresión silenciosa)",
+  "build_inside_root": "sphinx-build -E -W con salida en docs/source/_build/html dos veces seguidas: código 0 ambas, sin exclude_patterns de _build"
+ }
+}
