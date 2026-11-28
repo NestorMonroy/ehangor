@@ -295,7 +295,7 @@ def test_the_real_documentation_is_read_without_losing_any_item() -> None:
     summary = population_summary(sources)
     rows = {row.identifier: row for row in requirements_sources.use_case_rows(sources)}
     specifications = sorted(
-        (ROOT / DOCUMENTATION_ROOT / "requirements/use-cases").glob("uc-*.md")
+        (ROOT / DOCUMENTATION_ROOT / "requirements/use-cases").glob("uc-*.rst")
     )
 
     assert summary["specifications"] == len(specifications) == len(rows) > 0

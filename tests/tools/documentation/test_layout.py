@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[3]
 
 def test_the_documentation_root_holds_the_sphinx_configuration() -> None:
     assert (ROOT / DOCUMENTATION_ROOT / "conf.py").is_file()
-    assert (ROOT / DOCUMENTATION_ROOT / "index.md").is_file()
+    assert (ROOT / DOCUMENTATION_ROOT / "index.rst").is_file()
 
 
 def test_third_party_material_is_inside_the_documentation_root() -> None:
