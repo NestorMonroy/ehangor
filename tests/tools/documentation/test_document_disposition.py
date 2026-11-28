@@ -278,3 +278,17 @@ def test_a_converted_document_is_listed_by_its_rst_path(tmp_path: Path) -> None:
     result = run(root, write_data(tmp_path / "d.csv", rows), None, "--root", "doc")
 
     assert result.returncode == 0, result.stdout
+
+
+def test_a_stale_view_fails_the_check(repository: Path, tmp_path: Path) -> None:
+    data = write_data(tmp_path / "d.csv", [row("index.md"), row("area/guide.md")])
+    view = tmp_path / "view.md"
+    assert run(repository, data, view).returncode == 0
+
+    fresh = run(repository, data, None, "--check-output", str(view))
+    view.write_text(view.read_text("utf-8").replace("guide", "guía", 1), "utf-8")
+    stale = run(repository, data, None, "--check-output", str(view))
+
+    assert fresh.returncode == 0, fresh.stdout
+    assert stale.returncode == 1
+    assert "view out of date" in stale.stdout

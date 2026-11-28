@@ -311,16 +311,21 @@ def render(rows: list[dict[str, str]], facts: dict[str, dict[str, Any]]) -> View
 NAME = "document-disposition"
 
 
+def updated_text(path: Path, view: View) -> str:
+    """Texto del documento de salida con la vista actual entre sus marcas."""
+    format = format_of(path)
+    content = render_view(view, format)
+    text = path.read_text("utf-8") if path.exists() else ""
+    replaced = replace_between_markers(text, markers(NAME, format), content, format)
+    return replaced if replaced is not None else content + "\n"
+
+
 def write_output(path: Path, view: View) -> None:
     """Escribe la vista entre las marcas del documento, o el archivo completo.
 
     El formato (Markdown o RST) es el del documento de salida.
     """
-    format = format_of(path)
-    content = render_view(view, format)
-    text = path.read_text("utf-8") if path.exists() else ""
-    replaced = replace_between_markers(text, markers(NAME, format), content, format)
-    path.write_text(replaced if replaced is not None else content + "\n", "utf-8")
+    path.write_text(updated_text(path, view), "utf-8")
 
 
 def main() -> int:
@@ -330,6 +335,11 @@ def main() -> int:
     parser.add_argument("--root", default=DOCUMENTATION_ROOT.as_posix())
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--output", type=Path)
+    parser.add_argument(
+        "--check-output",
+        type=Path,
+        help="falla si la vista de este documento no es la que escribiría --output",
+    )
     arguments = parser.parse_args()
     root = arguments.root.rstrip("/")
     try:
@@ -351,9 +361,16 @@ def main() -> int:
     )
     if problems:
         return 1
-    if arguments.output:
-        facts = measured(arguments.repository, root, population)
-        write_output(arguments.output, render(rows, facts))
+    if arguments.output or arguments.check_output:
+        view = render(rows, measured(arguments.repository, root, population))
+        if arguments.output:
+            write_output(arguments.output, view)
+        check = arguments.check_output
+        if check and (
+            not check.is_file() or check.read_text("utf-8") != updated_text(check, view)
+        ):
+            print(f"view out of date: {check} (regenerate with --output)")
+            return 1
     return 0
 
 

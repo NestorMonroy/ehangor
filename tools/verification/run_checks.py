@@ -63,6 +63,8 @@ DISPOSITION_COMMAND = [
     "tools.documentation.document_disposition",
     "--data",
     f"{DOCUMENTATION_ROOT.as_posix()}/engineering/document-disposition.csv",
+    "--check-output",
+    f"{DOCUMENTATION_ROOT.as_posix()}/engineering/document-disposition.rst",
 ]
 REPORT_IDENTITY_COMMAND = [
     sys.executable,

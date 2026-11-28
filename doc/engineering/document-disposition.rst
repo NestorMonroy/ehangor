@@ -288,7 +288,7 @@ Archivos: **263**.
      - reStructuredText
      - Borrador para revisión
      - —
-     - 23
+     - 24
      - 16
      - ``MOVE``
      - ``doc/architecture/00-vocabulary.rst``
@@ -1015,7 +1015,7 @@ Archivos: **263**.
      - Canónica
      - reStructuredText
      - Preparación de la instrucción ehangor 1.1.1 (§61), 2026-11-27. La reorganización no se ha …
-     - —
+     - ``tools/documentation/document_disposition.py``
      - 5
      - 15
      - ``MOVE``
@@ -2263,7 +2263,7 @@ Archivos: **263**.
      - Autoridad persistente
      - —
      - 11
-     - 32
+     - 33
      - ``MOVE``
      - ``doc/project-management/compliance-matrix.rst``
      - ``CONVERTED``
@@ -2513,7 +2513,7 @@ Archivos: **263**.
      - Canónica
      - reStructuredText
      - No declarado en la cabecera
-     - —
+     - ``scripts/windows/validation_campaign.ps1``
      - 9
      - 4
      - ``MOVE``
@@ -3634,8 +3634,8 @@ Archivos: **263**.
      - reStructuredText
      - Estándar propuesto
      - —
-     - 14
-     - 10
+     - 15
+     - 11
      - ``MOVE``
      - ``doc/standards/configuration-management.rst``
      - ``CONVERTED``
@@ -3717,7 +3717,7 @@ Archivos: **263**.
      - Canónica
      - reStructuredText
      - Estándar propuesto, establecido en la instrucción ehangor 1.2.0 (§93)
-     - —
+     - ``tools/documentation/rst_reader.py``
      - 5
      - 5
      - ``MOVE``
