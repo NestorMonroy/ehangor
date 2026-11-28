@@ -5,7 +5,7 @@ Matriz de cumplimiento
 ======================
 
 :Responsabilidad: reconciliar, obligación por obligación, el cumplimiento de las instrucciones operativas del Responsable y derivar de ellas el estado de cada ámbito.
-:Estado: autoridad persistente. Creada en la instrucción 1.1.0 como matriz de la 1.0.0 por ámbitos (``succession/compliance-1-0-0.md``) y convertida en la 1.1.1 en esta autoridad única: inventario de obligaciones de todas las instrucciones y vista por ámbitos generada. En la 1.2.0 (§77 a §81) su unidad pasó de apartado a obligación individual; en la 1.2.1 (§9, §10 y §87 a §96) se añadieron los cambios autorizados, la vigencia, los criterios de aceptación y la clasificación de lo que falta. En la fase 2 de la 1.2.1 se fijaron los veredictos de la 1.2.0 que dependían del trabajo de esa ejecución, se añadieron las obligaciones de la 1.2.1 y el verificador pasó a leer la matriz en Markdown o en RST. En la 1.3.0 (§104 a §109) se añadieron sus obligaciones con el mismo método, se reconciliaron de forma focalizada las obligaciones históricas afectadas por la reorganización y los incumplimientos pasaron a registrar acción preventiva, estado de resolución y aplicabilidad actual (§5.3). Se mantiene con cada instrucción; no se crea una matriz por instrucción. Última comprobación: 2026-11-28, sobre ``d1e0363`` de la rama de trabajo de la 1.3.0 (``docs/documentation-reorganization``).
+:Estado: autoridad persistente. Creada en la instrucción 1.1.0 como matriz de la 1.0.0 por ámbitos (``succession/compliance-1-0-0.md``) y convertida en la 1.1.1 en esta autoridad única: inventario de obligaciones de todas las instrucciones y vista por ámbitos generada. En la 1.2.0 (§77 a §81) su unidad pasó de apartado a obligación individual; en la 1.2.1 (§9, §10 y §87 a §96) se añadieron los cambios autorizados, la vigencia, los criterios de aceptación y la clasificación de lo que falta. En la fase 2 de la 1.2.1 se fijaron los veredictos de la 1.2.0 que dependían del trabajo de esa ejecución, se añadieron las obligaciones de la 1.2.1 y el verificador pasó a leer la matriz en Markdown o en RST. En la 1.3.0 (§104 a §109) se añadieron sus obligaciones con el mismo método, se reconciliaron de forma focalizada las obligaciones históricas afectadas por la reorganización y los incumplimientos pasaron a registrar acción preventiva, estado de resolución y aplicabilidad actual (§5.3). En la 1.4.0 (§176 a §178) se añadieron sus obligaciones con el mismo método, agrupando los apartados que solo reiteran o precisan otros (§2), y se reconciliaron de forma focalizada las obligaciones de visión, negocio, interesados, dominio, RST, Mermaid, FFmpeg, reutilización y agentes, con dos cambios autorizados nuevos (AC-07 y AC-08). Se mantiene con cada instrucción; no se crea una matriz por instrucción. Última comprobación: 2026-11-28, sobre ``261d966`` de la rama de trabajo de la 1.4.0 (``analysis/product-vision-and-domain``) más esta reconciliación.
 :Procedencia de las obligaciones: el texto de cada instrucción entregado por el Responsable. Cada obligación conserva la sección de la que procede; no se usa ningún registro de conversaciones y no se inventa contenido que no esté en el texto. Un cambio autorizado (§4.2) procede del texto de una instrucción o de una orden del Responsable que una instrucción posterior o un documento versionado registra; la matriz cita esa fuente.
 :Verificación: ``tools/governance/check_compliance.py``, que lee esta matriz en Markdown o en RST con los lectores comunes, comprueba identificadores, columnas, estados, evidencia, clasificación de lo que falta, población declarada, correspondencia, cambios autorizados, criterios y registros de incumplimiento (§5.3), y regenera la vista por ámbitos y las métricas (§2 y §3). Es una comprobación estructural: **no sustituye la auditoría semántica**; no comprueba que una fila sea una obligación individual ni que su estado corresponda a la evidencia.
 
@@ -161,29 +161,29 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 1
      - ``NOT_VERIFIED``
    * - Propósito y restricciones
-     - 34
-     - 34
-     - 24
+     - 37
+     - 37
+     - 26
      - 0
      - 0
-     - 10
+     - 11
      - ``NOT_VERIFIED``
    * - Publicación
-     - 33
-     - 33
-     - 27
+     - 37
+     - 37
+     - 29
      - 0
      - 1
-     - 5
+     - 7
      - ``NONCOMPLIANT``
    * - Verificación y evidencia
-     - 35
-     - 35
-     - 34
-     - 1
+     - 43
+     - 43
+     - 36
+     - 3
      - 0
-     - 0
-     - ``PARTIAL``
+     - 4
+     - ``PENDING``
    * - Inventario y disposición
      - 2
      - 2
@@ -209,92 +209,92 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 0
      - ``SATISFIED``
    * - Metodologías
-     - 14
-     - 14
-     - 13
+     - 19
+     - 19
+     - 18
      - 1
      - 0
      - 0
      - ``PARTIAL``
    * - Negocio y producto
-     - 3
-     - 3
-     - 2
-     - 1
+     - 22
+     - 22
+     - 22
      - 0
      - 0
-     - ``PARTIAL``
+     - 0
+     - ``SATISFIED``
    * - Modelo comercial
-     - 2
-     - 2
-     - 2
+     - 7
+     - 7
+     - 7
      - 0
      - 0
      - 0
      - ``SATISFIED``
    * - Jerarquía de requisitos
-     - 10
-     - 10
-     - 7
-     - 3
+     - 18
+     - 18
+     - 17
+     - 1
      - 0
      - 0
      - ``PARTIAL``
    * - Casos de uso y flujos
-     - 4
-     - 4
-     - 2
+     - 5
+     - 5
+     - 3
      - 2
      - 0
      - 0
      - ``PARTIAL``
    * - Derivación de FR
+     - 18
+     - 18
      - 17
-     - 17
-     - 16
      - 0
      - 1
      - 0
      - ``NONCOMPLIANT``
    * - Trazabilidad
-     - 7
-     - 7
-     - 6
-     - 1
+     - 10
+     - 10
+     - 8
+     - 2
      - 0
      - 0
      - ``PARTIAL``
    * - Modelos de análisis
-     - 12
-     - 12
-     - 5
+     - 40
+     - 40
+     - 34
      - 6
      - 0
-     - 1
-     - ``PENDING``
+     - 0
+     - ``PARTIAL``
    * - Arquitectura documental
-     - 51
-     - 51
-     - 50
-     - 1
+     - 59
+     - 59
+     - 57
+     - 2
      - 0
      - 0
      - ``PARTIAL``
    * - Gobernanza
-     - 5
-     - 5
-     - 5
+     - 6
+     - 6
+     - 6
      - 0
      - 0
      - 0
      - ``SATISFIED``
    * - Planificación
-     - 26
-     - 26
-     - 25
-     - 0
+     - 32
+     - 32
+     - 29
      - 1
-     - 0
+     - 1
+     - 1
      - ``NONCOMPLIANT``
    * - Procedencia
      - 1
@@ -321,13 +321,13 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 0
      - ``SATISFIED``
    * - FFmpeg
-     - 13
-     - 13
-     - 12
-     - 0
+     - 20
+     - 20
+     - 18
+     - 1
      - 0
      - 1
-     - ``DEFERRED``
+     - ``PARTIAL``
    * - Dependencias externas
      - 1
      - 1
@@ -337,9 +337,9 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 0
      - ``SATISFIED``
    * - Pruebas
-     - 10
-     - 10
-     - 10
+     - 12
+     - 12
+     - 12
      - 0
      - 0
      - 0
@@ -361,33 +361,33 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 0
      - ``SATISFIED``
    * - Clon limpio
-     - 3
-     - 3
+     - 4
+     - 4
      - 3
      - 0
      - 0
-     - 0
-     - ``SATISFIED``
+     - 1
+     - ``PENDING``
    * - Condiciones de cierre
-     - 58
-     - 58
-     - 31
+     - 65
+     - 65
+     - 32
      - 1
      - 0
-     - 26
-     - ``NOT_VERIFIED``
+     - 32
+     - ``PENDING``
    * - Reconciliación de instrucciones
-     - 45
-     - 45
-     - 42
+     - 49
+     - 49
+     - 46
      - 3
      - 0
      - 0
      - ``PARTIAL``
    * - Investigación externa
-     - 21
-     - 21
-     - 20
+     - 24
+     - 24
+     - 23
      - 0
      - 0
      - 1
@@ -401,21 +401,21 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 0
      - ``SATISFIED``
    * - Thyrox
-     - 22
-     - 22
-     - 20
+     - 23
+     - 23
+     - 21
      - 2
      - 0
      - 0
      - ``PARTIAL``
    * - Productos de trabajo
-     - 29
-     - 29
-     - 29
+     - 33
+     - 33
+     - 31
+     - 2
      - 0
      - 0
-     - 0
-     - ``SATISFIED``
+     - ``PARTIAL``
    * - Aplicabilidad
      - 9
      - 9
@@ -433,21 +433,21 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 0
      - ``SATISFIED``
    * - Sphinx
-     - 13
-     - 13
-     - 13
-     - 0
-     - 0
-     - 0
-     - ``SATISFIED``
-   * - Gestión de configuración
-     - 39
-     - 39
-     - 38
+     - 15
+     - 15
+     - 14
      - 1
      - 0
      - 0
      - ``PARTIAL``
+   * - Gestión de configuración
+     - 43
+     - 43
+     - 40
+     - 2
+     - 0
+     - 1
+     - ``NOT_VERIFIED``
    * - Reorganización documental
      - 23
      - 23
@@ -457,33 +457,41 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 0
      - ``SATISFIED``
    * - Herramientas de ingeniería
-     - 31
-     - 31
-     - 31
+     - 33
+     - 33
+     - 32
+     - 1
      - 0
      - 0
-     - 0
-     - ``SATISFIED``
+     - ``PARTIAL``
    * - Normativa propia
-     - 15
-     - 15
-     - 15
+     - 17
+     - 17
+     - 17
      - 0
      - 0
      - 0
      - ``SATISFIED``
    * - Agentes
-     - 25
-     - 25
-     - 20
+     - 35
+     - 35
+     - 27
      - 0
-     - 1
-     - 4
+     - 2
+     - 6
      - ``NONCOMPLIANT``
    * - Lectura RST
      - 21
      - 21
      - 21
+     - 0
+     - 0
+     - 0
+     - ``SATISFIED``
+   * - Visión del producto
+     - 8
+     - 8
+     - 8
      - 0
      - 0
      - 0
@@ -513,9 +521,9 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - ``NOT_APPLICABLE``
    * - 1.0.0
      - 107
-     - 85
-     - 14
-     - 1
+     - 89
+     - 11
+     - 0
      - 1
      - 5
      - 1
@@ -565,14 +573,23 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 13
      - 1
      - 0
-   * - Total
-     - 689
-     - 608
-     - 27
-     - 2
-     - 1
-     - 47
+   * - 1.4.0
+     - 157
+     - 127
+     - 11
+     - 14
+     - 0
      - 4
+     - 1
+     - 0
+   * - Total
+     - 846
+     - 739
+     - 35
+     - 15
+     - 1
+     - 51
+     - 5
      - 0
 
 .. list-table::
@@ -589,13 +606,13 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - ``NONCOMPLIANT``
      - ``NOT_APPLICABLE``
    * - Vigente sin cambios
-     - 680
-     - 603
-     - 27
-     - 2
+     - 834
+     - 731
+     - 35
+     - 15
      - 1
-     - 44
-     - 3
+     - 48
+     - 4
      - 0
    * - Exceptuada en su ejecución
      - 1
@@ -625,8 +642,8 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
      - 0
    * - Cambiada después de su ejecución
-     - 8
-     - 4
+     - 11
+     - 7
      - 0
      - 0
      - 0
@@ -649,30 +666,30 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - ``NOT_APPLICABLE``
    * - Explícitos (31 obligaciones)
      - 75
-     - 41
-     - 3
-     - 30
+     - 49
+     - 4
+     - 21
      - 0
      - 0
      - 1
      - 0
-   * - Implícitos, uno por obligación (658 obligaciones)
-     - 658
-     - 602
-     - 3
-     - 2
+   * - Implícitos, uno por obligación (815 obligaciones)
+     - 815
+     - 729
+     - 15
+     - 15
      - 1
-     - 47
-     - 3
+     - 51
+     - 4
      - 0
    * - Total
-     - 733
-     - 643
-     - 6
-     - 32
+     - 890
+     - 778
+     - 19
+     - 36
      - 1
-     - 47
-     - 4
+     - 51
+     - 5
      - 0
 
 .. compliance-metrics:end
@@ -697,15 +714,15 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Evidencia
      - Pendiente
    * - I100-03a
-     - 1.0.0, §3; reiterada en 1.1.0, §3, y 1.1.1, §4; reiterada en 1.2.0, §4, 1.2.1, §5, y 1.3.0, §4
+     - 1.0.0, §3; reiterada en 1.1.0, §3, y 1.1.1, §4; reiterada en 1.2.0, §4, 1.2.1, §5, 1.3.0, §4, y 1.4.0, §7
      - Obligación
      - Nombre ``ehangor`` en minúsculas en textos, títulos, metadatos y diagramas, y como distribución, paquete y comando
      - Identidad
      - ``SATISFIED``
-     - ``git grep`` de variantes con mayúsculas (2026-11-27): ninguna en texto; solo el identificador Mermaid ``Ehangor`` de ``analysis/system-context.md`` y las variables ``EHANGOR_*``, que son identificadores técnicos (I100-03b). ``pyproject.toml``: distribución y comando ``ehangor``; ADR-0037
+     - ``git grep`` de variantes con mayúsculas (2026-11-28, sobre ``261d966``): ninguna en texto; solo el alias PlantUML ``Ehangor`` de ``analysis/diagrams/system-context-overview.puml``, cuya etiqueta visible es «ehangor» (antes, el identificador Mermaid de ``analysis/system-context.md``), y las variables ``EHANGOR_*``, que son identificadores técnicos (I100-03b). ``pyproject.toml``: distribución y comando ``ehangor``; ADR-0037
      - —
    * - I100-03b
-     - 1.0.0, §3; reiterada en 1.1.0, §3, y 1.1.1, §4; reiterada en 1.2.0, §4, 1.2.1, §5, y 1.3.0, §4
+     - 1.0.0, §3; reiterada en 1.1.0, §3, y 1.1.1, §4; reiterada en 1.2.0, §4, 1.2.1, §5, 1.3.0, §4, y 1.4.0, §7
      - Obligación
      - Identificadores técnicos con las convenciones de su lenguaje, sin forzar la regla de minúsculas
      - Identidad
@@ -965,9 +982,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Entregable
      - Objetivos de negocio candidatos con los nueve campos, sin metas inventadas
      - Negocio y producto
-     - ``PARTIAL``
-     - :ref:`Objetivos <business-business-objectives-1-catalogo>`: OBJ-01 a OBJ-05 con enunciado, medida, fuente, estado y relación con los BReq; sin metas inventadas
-     - Pendiente de instrucciones anteriores: Beneficiario, justificación y relaciones con capacidades e iniciativas de cada objetivo
+     - ``SATISFIED``
+     - :ref:`Objetivos <business-business-objectives-1-catalogo>`: OBJ-01 a OBJ-05 con enunciado, medida, fuente, estado y relación con los BReq; sin metas inventadas. Beneficiarios, justificación (necesidad), capacidades y dependencias con horizontes en el contrato de cada objetivo y en la relación objetivo–valor (:doc:`objetivos </business/business-objectives>`, §3 y §4; 1.4.0, ``c410deb``)
+     - —
    * - I100-24
      - 1.0.0, §24; reiterada en 1.1.0, §63; reiterada en 1.2.0, §108
      - Entregable
@@ -998,24 +1015,24 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Evaluar los niveles BR, BReq, UC, FR y RNF, con los objetivos por encima y los SUP preservados
      - Jerarquía de requisitos
      - ``SATISFIED``
-     - :ref:`Jerarquía, §2 a §4 <knowledge-base-foundations-requirements-hierarchy-2-niveles>`; requisito de stakeholder evaluado y no creado, con justificación (:ref:`modelo de productos, §2 <knowledge-base-methodology-work-product-model-2-poblacion-reconciliada>`)
+     - :ref:`Jerarquía, §2 a §4 <knowledge-base-foundations-requirements-hierarchy-2-niveles>`; requisito de stakeholder evaluado y no creado, con justificación (:ref:`modelo de productos, §2 <knowledge-base-methodology-work-product-model-2-poblacion-reconciliada>`); en la 1.4.0 se crea con su población real (:doc:`requisitos de stakeholder </requirements/stakeholder-requirements>`, ``e03fb43``)
      - —
    * - I100-28
      - 1.0.0, §28; criterio en §87
      - Obligación
      - Analizar individualmente las BR con los doce campos y detectar las ambiguas, compuestas, redundantes, contradictorias, incompletas, dependientes, no trazadas o técnicas
      - Jerarquía de requisitos
-     - ``PARTIAL``
-     - :ref:`Clasificación, §2 <requirements-requirements-classification-2-reglas-de-negocio>`: tipo y modalidad de las 55; 15 compuestas; contradicciones BR-13 frente a D-16 y BR-22 (H-03)
-     - Pendiente de instrucciones anteriores: Alcance, justificación, condiciones y UC afectados por regla; revisión de las categorías ambigua, redundante, incompleta, dependiente, no trazada y técnica
+     - ``SATISFIED``
+     - :ref:`Clasificación, §2 <requirements-requirements-classification-2-reglas-de-negocio>`: tipo y modalidad de las 55; 15 compuestas; contradicciones BR-13 frente a D-16 y BR-22 (H-03). En la 1.4.0 (``96327f5``), ficha de las 55 con procedencia, alcance (UC), condiciones y excepciones, necesidad y estado (:doc:`reglas de negocio </requirements/business-rules>`, §6.2) y hallazgos por categoría: técnicas, de redacción, compuestas, redundantes, incompletas, dependientes, sin autoridad o sin contexto (BRF-01 a BRF-10, §6.3), con las ambigüedades «procedencia» y «perfil» (§6.4)
+     - —
    * - I100-29
      - 1.0.0, §29; criterio en §87
      - Entregable
      - Catálogo de BReq con los diez campos, separando los derivados de decisiones aprobadas de los que requieren aprobación
      - Jerarquía de requisitos
-     - ``PARTIAL``
-     - :ref:`Requisitos de negocio, §1 <requirements-business-requirements-1-catalogo>`: BReq-01 a BReq-07 con enunciado, medida, objetivo, reglas, UC y estado
-     - Pendiente de instrucciones anteriores: Necesidad de procedencia, beneficiario y alcance de cada BReq; distinguir los que derivan de decisiones aprobadas
+     - ``SATISFIED``
+     - :ref:`Requisitos de negocio, §1 <requirements-business-requirements-1-catalogo>`: BReq-01 a BReq-07 con enunciado, medida, objetivo, reglas, UC y estado. En la 1.4.0 (``d0883fb``), contrato aplicado a cada BReq con necesidad, justificación (la decisión de la que deriva), interesados, resultado esperado, restricciones, autoridad y estado (:doc:`requisitos de negocio </requirements/business-requirements>`, §4.1); los siete siguen candidatos y requieren la aprobación del Responsable (§4.2)
+     - —
    * - I100-30a
      - 1.0.0, §30; criterio en §87
      - Obligación
@@ -1094,8 +1111,8 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Modelo de actores por objetivos, diferenciado de stakeholders, roles y componentes, con los ocho campos
      - Modelos de análisis
      - ``PARTIAL``
-     - :ref:`Actores, §1 <analysis-actors-1-actores-del-producto>`: clase, objetivos, UC y proceso; actores del proyecto separados
-     - Pendiente de instrucciones anteriores: Condiciones particulares, generalizaciones y evidencia por actor; diferencia explícita con stakeholder, beneficiario y componente interno
+     - :ref:`Actores, §1 <analysis-actors-1-actores-del-producto>`: clase, objetivos, UC y proceso; actores del proyecto separados. En la 1.4.0 (``66018fc``), diferencia explícita entre interesado, actor, rol, sistema, servicio y entidad, y correspondencia actor–interesado (:doc:`actores </analysis/actors>`, §3 y §4)
+     - Pendiente de instrucciones anteriores: Condiciones particulares, generalizaciones y evidencia por actor
    * - I100-39
      - 1.0.0, §39; criterio en §86
      - Entregable
@@ -1126,40 +1143,40 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Modelo conceptual del dominio: examinar los conceptos candidatos y distinguir entidades, valores, roles, eventos, estados y recursos
      - Modelos de análisis
      - ``PARTIAL``
-     - :ref:`Modelo conceptual, §2 <analysis-domain-model-2-conceptos>`: 14 conceptos con regla e implementación
-     - Pendiente de instrucciones anteriores: Disposición de los veinte conceptos candidatos del §42 (Execution, Attempt, Artifact, Model, Device, Resource, Access…) y su clase conceptual
+     - :ref:`Modelo conceptual, §2 <analysis-domain-model-2-conceptos>`: 14 conceptos con regla e implementación. En la 1.4.0 (``7c51a1a``), 25 conceptos con contrato y estado de cualificación y disposición de los 17 candidatos del §77 de la 1.4.0 (:doc:`modelo conceptual </analysis/domain-model>`, §2.2 y §4)
+     - Pendiente de instrucciones anteriores: disposición de los candidatos del §42 de la 1.0.0 que la lista de la 1.4.0 no recoge (por ejemplo, Device) y clase conceptual (entidad, valor, rol, suceso, estado, recurso) de cada concepto
    * - I100-43
      - 1.0.0, §43; criterio en §86
      - Entregable
      - Diccionario canónico con los diez campos y las doce distinciones del §43
      - Modelos de análisis
      - ``PARTIAL``
-     - :doc:`Vocabulario </architecture/00-vocabulary>`: 144 términos con significado y términos que no se usan; distinciones resueltas en :ref:`ambigüedades <analysis-domain-model-3-ambiguedades>` A-01 a A-03 y en la jerarquía
-     - Pendiente de instrucciones anteriores: Ámbito, relaciones, reglas, ciclo de vida, procedencia y estado por concepto; distinciones Execution/Attempt, Model/Model Installation y Voice/Voice Profile
+     - :doc:`Vocabulario </architecture/00-vocabulary>`: 144 términos con significado y términos que no se usan; distinciones resueltas en :ref:`ambigüedades <analysis-domain-model-3-ambiguedades>` A-01 a A-03 y en la jerarquía. En la 1.4.0, :doc:`diccionario del dominio </analysis/domain-dictionary>` (``e14dba5``) y contratos de concepto con contexto, relaciones, restricciones, invariantes, evidencia y estado (modelo conceptual, §4); Execution/Attempt resuelta (intento como propiedad del job; ejecución candidata)
+     - Pendiente de instrucciones anteriores: distinciones Model/Model Installation y Voice/Voice Profile
    * - I100-44
      - 1.0.0, §44; criterio en §86
      - Entregable
      - Modelos de estados de los conceptos con ciclo de vida significativo
      - Modelos de análisis
-     - ``PARTIAL``
-     - 2 modelos (:ref:`comportamiento, §1 <analysis-behavior-models-1-modelos-de-estados>`); brechas G-01 a G-03
-     - Pendiente de instrucciones anteriores: Modelos de la cola, del resultado y del acceso comercial (PR-01, PR-02)
+     - ``SATISFIED``
+     - En la 1.4.0 (``e381ff7``): ciclo de vida del job, del resultado, pausa de la cola, acceso comercial (Android e iOS; Windows depende de D-25 a D-27) y suscripción (:doc:`comportamiento </analysis/behavior-models>`, §1.3 a §1.8); antes, 2 modelos y brechas G-01 a G-03
+     - —
    * - I100-45
      - 1.0.0, §45; criterio en §86
      - Entregable
      - Modelos de interacción de análisis de caja negra
      - Modelos de análisis
      - ``PARTIAL``
-     - 5 secuencias; brecha G-04
+     - 5 secuencias y, en la 1.4.0, 3 interacciones de análisis (:doc:`comportamiento </analysis/behavior-models>`, §2.2, ``e381ff7``); brecha G-04 (§2.3)
      - Pendiente de instrucciones anteriores: Secuencias de 6 flujos (PR-03)
    * - I100-46
      - 1.0.0, §46
      - Obligación
      - Evaluar tablas y árboles de decisión, invariantes, dependencias entre reglas y contratos de operación
      - Modelos de análisis
-     - ``PENDING``
-     - Búsqueda en ``docs/source/`` (2026-11-27) de esas representaciones: ninguna evaluación registrada; la clasificación de reglas no la sustituye
-     - Pendiente de instrucciones anteriores: Evaluación registrada de esas representaciones para las reglas compuestas
+     - ``PARTIAL``
+     - En la 1.4.0: invariantes IN-01 a IN-13 (:doc:`modelo conceptual </analysis/domain-model>`, §6, ``7c51a1a``) y dependencias entre reglas (:doc:`reglas de negocio </requirements/business-rules>`, §6.3: BRF-05 y BRF-07, ``96327f5``). Antes (2026-11-27) no había ninguna evaluación registrada
+     - Pendiente de instrucciones anteriores: evaluación registrada de tablas y árboles de decisión y de contratos de operación para las reglas compuestas
    * - I100-47
      - 1.0.0, §47; criterio en §88
      - Obligación
@@ -1182,7 +1199,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Sistema documental con Sphinx y Furo, MyST evaluado y Markdown preservado
      - Arquitectura documental
      - ``SATISFIED``
-     - Sphinx, Furo, MyST y sphinxcontrib-mermaid fijados en ``uv.lock``
+     - Sphinx y Furo fijados en ``uv.lock``; MyST evaluado (1.2.1 y 1.3.0) y retirado en la 1.4.0 al desaparecer el Markdown de la raíz documental (``0eed0f5``; AC-08); el Markdown original de terceros se preserva sin cambios en ``reference-material/`` (``e196d0b``)
      - —
    * - I100-50
      - 1.0.0, §50; criterio en §88
@@ -1190,7 +1207,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Preservar los diagramas válidos y comprobar su construcción
      - Arquitectura documental
      - ``SATISFIED``
-     - Diagramas Mermaid construidos con ``-W`` en la verificación ``docs``
+     - Hasta la 1.3.0, diagramas Mermaid construidos con ``-W``; desde la 1.4.0, los 22 sustituidos por PlantUML conservando su significado, con fuente y SVG verificados por ``check_diagrams`` en el gate ``docs`` (estrategia documental, §24; AC-07)
      - —
    * - I100-51
      - 1.0.0, §51
@@ -1318,7 +1335,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - FFmpeg fuera de ``vendor/`` y de Git LFS, con los mecanismos para resolverlo y cualificarlo
      - FFmpeg
      - ``SATISFIED``
-     - ADR-0038; 0 binarios versionados (:ref:`registro de dependencias, §4 <engineering-dependency-register-4-estado-de-ffmpeg-110>`)
+     - ADR-0038; 0 binarios versionados (:ref:`registro de dependencias, §4 <engineering-dependency-register-4-estado-de-ffmpeg-110>`); build gestionada instalada fuera del árbol fuente en la 1.4.0 (:doc:`ADR-0039 </architecture/decisions/adr-0039-ffmpeg-build-in-user-data-directory>`, ``c2354f2``)
      - —
    * - I100-67
      - 1.0.0, §67
@@ -1553,7 +1570,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Ningún commit entre ``050afa5`` y el primero de la 1.1.0 (``18a2de0``); la propuesta se declara no iniciada
      - —
    * - I110-03a
-     - 1.1.0, §3; reiterada en 1.1.1, §4; reiterada en 1.2.0, §4; reiterada en 1.2.1, §5, y 1.3.0, §4
+     - 1.1.0, §3; reiterada en 1.1.1, §4; reiterada en 1.2.0, §4; reiterada en 1.2.1, §5, 1.3.0, §4, y 1.4.0, §7
      - Obligación
      - Identificadores técnicos en inglés
      - Identidad
@@ -1561,7 +1578,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Extracción con ``ast`` de los identificadores de ``ehangor/``, ``scripts/`` y ``tests/`` (2026-11-27): 2 643 identificadores en 174 archivos, 1 372 componentes revisados uno a uno, ninguno en español
      - —
    * - I110-03b
-     - 1.1.0, §3; reiterada en 1.1.1, §4; reiterada en 1.2.0, §4; reiterada en 1.2.1, §5, y 1.3.0, §4 y §108
+     - 1.1.0, §3; reiterada en 1.1.1, §4; reiterada en 1.2.0, §4; reiterada en 1.2.1, §5, 1.3.0, §4 y §108, y 1.4.0, §7
      - Obligación
      - Documentación explicativa en español técnico, sin traducciones artificiales, ambigüedades terminológicas ni spanglish innecesario
      - Identidad
@@ -1926,7 +1943,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Reconciliar el inventario candidato sin documentos artificiales
      - Productos de trabajo
      - ``SATISFIED``
-     - :ref:`Modelo de productos, §2 <knowledge-base-methodology-work-product-model-2-poblacion-reconciliada>`: 29 productos; el requisito de stakeholder no se crea, con justificación
+     - :ref:`Modelo de productos, §2 <knowledge-base-methodology-work-product-model-2-poblacion-reconciliada>`: 29 productos; el requisito de stakeholder no se crea, con justificación; en la 1.4.0 se crea con su población real (``e03fb43``), sin documento artificial
      - —
    * - I110-39
      - 1.1.0, §39; reiterada en 1.1.1, §65
@@ -2217,7 +2234,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Ningún commit entre ``5e1af48`` y el primero de la 1.1.1 (``7923bc4``)
      - —
    * - I111-04
-     - 1.1.1, §4; reiterada en 1.2.0, §4 y §64; reiterada en 1.2.1, §5, y 1.3.0, §4
+     - 1.1.1, §4; reiterada en 1.2.0, §4 y §64; reiterada en 1.2.1, §5, 1.3.0, §4, y 1.4.0, §7
      - Obligación
      - Nombres de archivos y directorios documentales descriptivos, en inglés y en ``kebab-case``, salvo excepciones justificadas
      - Identidad
@@ -4270,7 +4287,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Contratos de requisito de stakeholder, registros de gestión y obligación operativa, con la descomposición de las categorías genéricas
      - Productos de trabajo
      - ``SATISFIED``
-     - :doc:`modelo de productos </knowledge-base/methodology/work-product-model>`: §12.3, §17.6.1 a §17.6.6 (seis registros de gestión con autoridades y ciclos propios) y §17.7; los campos 5 y 8 del §12.3 delimitados por la decisión del §27.3
+     - :doc:`modelo de productos </knowledge-base/methodology/work-product-model>`: §12.3, §17.6.1 a §17.6.6 (seis registros de gestión con autoridades y ciclos propios) y §17.7; los campos 5 y 8 del §12.3 delimitados por la decisión del §27.3, resuelta por la 1.4.0, §106, con el catálogo StReq-01 a StReq-06 y StReq-08 (``e03fb43``)
      - —
    * - I121-44
      - 1.2.1, §44
@@ -4670,7 +4687,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Determinar qué condición falta en cada parcial y resolver las que están dentro del alcance
      - Reconciliación de instrucciones
      - ``PARTIAL``
-     - Cada parcial declara su clase y su condición; resueltas I120-68 e I110-39 con la evidencia integrada
+     - Cada parcial declara su clase y su condición; resueltas I120-68 e I110-39 con la evidencia integrada. En la 1.4.0 (§176) pasan a ``SATISFIED`` I100-23, I100-28, I100-29 e I100-44 y se reducen I100-38, I100-42, I100-43, I100-45 e I100-46 con el análisis del negocio y del dominio
      - Fuera del alcance actual: las parciales de análisis, requisitos e investigación sin dependencia de decisiones (I100-12b a I100-45, I100-55, I110-14, I110-18, I110-27, I111-20, I111-26, I111-33) no se trabajaron en la 1.2.1, y la 1.3.0, §156, no inicia el análisis del negocio y del dominio, que es su contexto
    * - I121-95
      - 1.2.1, §95
@@ -5439,7 +5456,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Conservar el contrato de requisito de stakeholder para su aplicación posterior, sin inventar requisitos ni usar su ausencia como bloqueo
      - Productos de trabajo
      - ``SATISFIED``
-     - Estado del contrato en el modelo de productos de trabajo (``74fa45a``); ningún requisito de stakeholder añadido (verificador de requisitos sin población nueva)
+     - Estado del contrato en el modelo de productos de trabajo (``74fa45a``); ningún requisito de stakeholder añadido (verificador de requisitos sin población nueva). Aplicado en la 1.4.0 sin requisitos inventados: StReq-01 a StReq-06 y StReq-08, candidatos (``e03fb43``)
      - —
    * - I130-55
      - 1.3.0, §55
@@ -5647,7 +5664,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Documentos canónicos propios en RST, sin Markdown como segundo formato canónico, con excepciones según la naturaleza del artefacto
      - Arquitectura documental
      - ``SATISFIED``
-     - 178 documentos propios en ``.rst``; quedan 59 ``.md``: 58 de terceros en ``knowledge-base/references/`` y ``succession/predecessor-inventory.md`` (registro generado), con disposición ``NONE`` (matriz de disposición; estrategia documental, §20 y §22); JSON, CSV, configuración y ``README.md`` conservan su formato
+     - En ``d1e0363``, 178 documentos propios en ``.rst`` y 59 ``.md``: 58 de terceros en ``knowledge-base/references/`` y ``succession/predecessor-inventory.md`` (registro generado), con disposición ``NONE``. En la 1.4.0 (AC-08), 0 ``.md`` en ``doc/``: el inventario del predecesor se convierte a RST (``d4e61aa``) y el material de terceros sale a ``reference-material/`` (ADR-0040); JSON, CSV, configuración y ``README.md`` conservan su formato
      - —
    * - I130-81
      - 1.3.0, §81
@@ -5735,7 +5752,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Determinar las dependencias reales de MyST, sin retirarla prematuramente ni conservarla por precaución
      - Sphinx
      - ``SATISFIED``
-     - Inventario de mecanismos, §15.6: dependencias y condición de retirada; necesidad vigente por los 59 ``.md`` de la construcción (estrategia documental, §22)
+     - Inventario de mecanismos, §15.6: dependencias y condición de retirada; necesidad vigente por los 59 ``.md`` de la construcción (estrategia documental, §22). Retirada en la 1.4.0 al quedar sin dependencias (``0eed0f5``; I140-130)
      - —
    * - I130-92
      - 1.3.0, §92
@@ -5743,7 +5760,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - PlantUML preferente para UML formal sin transformar automáticamente los Mermaid; la herramienta responde a la naturaleza del modelo
      - Arquitectura documental
      - ``SATISFIED``
-     - DN-08 (normativa, §11): los Mermaid no cambian y los diez modelos UML formales candidatos se sustituyen uno a uno; ``check_diagrams``: 0 fuentes PlantUML en ``doc`` (2026-11-28)
+     - DN-08 (normativa, §11): los Mermaid no cambian y los diez modelos UML formales candidatos se sustituyen uno a uno; ``check_diagrams``: 0 fuentes PlantUML en ``doc`` (2026-11-28). Sustituida en la 1.4.0 por PlantUML como única herramienta (AC-07): 0 bloques Mermaid y 32 fuentes PlantUML en ``261d966``
      - —
    * - I130-93
      - 1.3.0, §93
@@ -5935,7 +5952,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Comprobar la ubicación real de la build de FFmpeg (no basta ``.gitignore``) y, si hay una instalación administrada en el árbol, registrar la divergencia y evaluar su resolución acotada, preservando la adquisición
      - FFmpeg
      - ``SATISFIED``
-     - Ubicación medida: ``third_party/ffmpeg/n9.0.2-39-g7adfbe40dc-win64-lgpl-shared/`` (149 MB) dentro del árbol, fuera de Git por ``.gitignore`` (``git ls-files``, ``git check-ignore -v``); divergencia registrada y resolución acotada evaluada y no aplicada por cambiar la ruta que resuelve el producto (§116) en el :ref:`plan de continuidad, §12.1 <project-management-continuity-plan-12-1-ubicacion-de-la-build-de-ffmpeg-117>`; adquisición, procedencia, integridad, idempotencia y pruebas sin cambios (``git diff b257475 -- ehangor``: vacío)
+     - Ubicación medida: ``third_party/ffmpeg/n9.0.2-39-g7adfbe40dc-win64-lgpl-shared/`` (149 MB) dentro del árbol, fuera de Git por ``.gitignore`` (``git ls-files``, ``git check-ignore -v``); divergencia registrada y resolución acotada evaluada y no aplicada por cambiar la ruta que resuelve el producto (§116) en el :ref:`plan de continuidad, §12.1 <project-management-continuity-plan-12-1-ubicacion-de-la-build-de-ffmpeg-117>`; adquisición, procedencia, integridad, idempotencia y pruebas sin cambios (``git diff b257475 -- ehangor``: vacío). Resuelta en la 1.4.0 (I140-141 a I140-147b): build trasladada fuera del árbol fuente (:doc:`ADR-0039 </architecture/decisions/adr-0039-ffmpeg-build-in-user-data-directory>`, ``c2354f2``); este registro conserva la medición de la 1.3.0
      - —
    * - I130-118
      - 1.3.0, §118
@@ -6208,6 +6225,1263 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Planificación
      - ``SATISFIED``
      - Sin ramas, commits ni autoridades de la 1.4.0 en ``b257475..d1e0363``. Evaluada sobre ``d1e0363``; se recomprueba en la configuración publicada (I130-126).
+     - —
+
+   * - I140-02
+     - 1.4.0, §2; reiterada con cambio de alcance en §20 y §175
+     - Restricción
+     - No convertir la gestión, la documentación, la verificación ni la coordinación de agentes en objetivos propios ni crecer en infraestructura administrativa para verificar otros mecanismos administrativos
+     - Propósito y restricciones
+     - ``SATISFIED``
+     - ``git diff --name-status 7f88cfd 261d966``: los documentos añadidos son productos de análisis (:doc:`análisis estratégico </business/strategy-analysis>`, :doc:`interesados y necesidades </business/stakeholders-and-needs>`, :doc:`diccionario del dominio </analysis/domain-dictionary>`, :doc:`requisitos de stakeholder </requirements/stakeholder-requirements>`), dos ADR y el inventario del predecesor convertido; ningún verificador ni matriz nueva; en ``tools/`` solo se añade el experimento E5 de literales técnicos (§131) y se retiran D8 y D9; las siete verificaciones siguen siendo siete. Las filas I140 agrupan los apartados reiterados o de contexto (§4.1). Evaluada sobre ``261d966``; se recomprueba en la configuración publicada (I140-195).
+     - —
+   * - I140-06
+     - 1.4.0, §6
+     - Restricción
+     - Durante la 1.4.0: sin E3, capacidades nuevas, móviles, interfaces gráficas, frameworks, motores multimedia o modelos de IA definitivos, arquitectura futura, rediseño de concurrencia o persistencia, esquemas de datos, administrador de modelos, motor de workflows, plataforma de agentes, otro Thyrox, Consumer de Thyrox, ``.ehangor/``, campaña de Windows, cambios comerciales, aprobaciones en nombre del Responsable, renumeraciones, reconciliación semántica de FR ni 1.5.0
+     - Propósito y restricciones
+     - ``SATISFIED``
+     - ``git diff --stat 7f88cfd 261d966 -- ehangor``: solo ``composition_root.py``, ``file_system_ffmpeg_locator.py`` y ``managed_build.py``, la resolución de FFmpeg autorizada (§6, último párrafo, y §142); sin ``.ehangor/``; verificador de requisitos sobre ``261d966``: 43 UC, 41 flujos básicos, 396 alternativos y de excepción, 213 pasos, 133 FR, 137 criterios, 55 BR, 76 SUP, 28 D y 42 R, como en ``7f88cfd``; registro de decisiones sin cambios; los objetivos, BReq y StReq nuevos o revisados siguen candidatos. Sin ramas ni commits de la 1.5.0. Evaluada sobre ``261d966``; se recomprueba en la configuración publicada (I140-195).
+     - —
+   * - I140-08a
+     - 1.4.0, §8
+     - Restricción
+     - No solicitar autorizaciones intermedias para actividades ordinarias comprendidas en la instrucción
+     - Propósito y restricciones
+     - ``NOT_VERIFIED``
+     - Indicio, no prueba: ninguna autoridad de ``261d966`` ni ningún archivo de hallazgos registra una solicitud de autorización de la 1.4.0
+     - Evidencia insuficiente: la conducta no deja rastro en el repositorio ni en Git
+   * - I140-08b
+     - 1.4.0, §8; reiterada con cambio de alcance en §31
+     - Obligación
+     - Diferenciar decisión técnica delegada, metodológica, propuesta funcional, decisión comercial, aprobación reservada, restricción del entorno y bloqueo, e individualizar las decisiones pendientes sin paralizar lo independiente
+     - Gobernanza
+     - ``SATISFIED``
+     - :doc:`modelo de negocio </business/business-model-and-case>`, §4.1 (qué requiere autoridad expresa, ``9441885``) y §4.2; :doc:`visión </product/vision>`, §14 (clase de cada afirmación); D-25 a D-28 siguen pendientes y los frentes de negocio, dominio y requisitos avanzaron en paralelo desde ``0f844b6``
+     - —
+   * - I140-08c
+     - 1.4.0, §8; reiterada en §191 y §233
+     - Restricción
+     - No finalizar mientras existan actividades autorizadas, necesarias y ejecutables
+     - Condiciones de cierre
+     - ``PENDING``
+     - Al ``261d966`` quedan actividades ejecutables (auditorías, verificación integral, clon limpio, publicación, cierre de ramas, registros y continuidad: I140-179b a I140-232a)
+     - Pendiente de la instrucción actual: se evalúa al cierre, cuando solo queden actividades diferidas o bloqueadas con su evidencia
+   * - I140-09
+     - 1.4.0, §9
+     - Actividad
+     - Comprobar los valores reales de la línea base histórica sin asumir que siguen siendo los HEAD vigentes
+     - Gestión de configuración
+     - ``SATISFIED``
+     - ``git rev-parse`` (2026-11-28): ``main`` = ``origin/main`` = ``2409ffe``; ``develop`` = ``origin/develop`` = ``7f88cfd``, iguales a la referencia; ``7f88cfd`` es antecesor de la rama de trabajo (``git merge-base --is-ancestor``)
+     - —
+   * - I140-10
+     - 1.4.0, §10
+     - Actividad
+     - Identificar el estado inicial (remoto, ramas, árbol, índice, stashes, worktrees, hooks, configuración, evidencia y continuidad) sin descartar trabajo y crear la rama descriptiva desde ``develop``
+     - Gestión de configuración
+     - ``PARTIAL``
+     - Rama ``analysis/product-vision-and-domain`` creada desde ``develop`` (``7f88cfd``; primer commit ``1d00df7``); sin stashes ni etiquetas; las cuatro ramas remotas históricas siguen en ``origin`` (``git branch -a``); hooks activos en cada worktree (``core.hooksPath``)
+     - Pendiente de la instrucción actual: asentar el estado inicial completo en el :doc:`registro de ejecuciones </project-management/execution-register>` (RUN-1.4.0, I140-179b)
+   * - I140-11
+     - 1.4.0, §11
+     - Actividad
+     - Comprobar las poblaciones históricas sin usarlas como objetivos y justificar las diferencias
+     - Reconciliación de instrucciones
+     - ``SATISFIED``
+     - Sobre ``261d966``: requisitos iguales a la referencia (I140-06); documentos: 185 ``.rst`` y 0 ``.md`` en ``doc/`` (178 y 59 en la referencia: 7 ``.rst`` nuevos y el material de terceros fuera de ``doc/``, :doc:`ADR-0040 </architecture/decisions/adr-0040-reference-material-outside-the-documentation>`); 0 bloques Mermaid y 32 fuentes PlantUML (22 y 0: I140-132, I140-136); pruebas: 1180 recogidas, 1164 satisfactorias y 16 deseleccionadas (1203, 1187 y 16 en la referencia: se retiraron las 36 de D8 y D9 en ``0eed0f5`` y se añadieron, entre otras, las 8 de ubicación de FFmpeg; producto 569 = 561 + 8); obligaciones: 689 más las de la 1.4.0 (§5.1)
+     - —
+   * - I140-12
+     - 1.4.0, §12
+     - Obligación
+     - Corregir las autoridades que confundan tipos de productos de trabajo, contratos, tipos documentales, representaciones físicas, artefactos interpretados e instancias reales
+     - Productos de trabajo
+     - ``PARTIAL``
+     - Búsqueda de las poblaciones 17 y 48 en ``doc/`` (2026-11-28): el :doc:`modelo de productos </knowledge-base/methodology/work-product-model>` (§2 y §21) cuenta tipos de productos y contratos, y el :doc:`inventario de mecanismos </engineering/mechanism-inventory>` (§12.6), los 17 tipos documentales que leen los verificadores; ninguna las confunde en esa búsqueda
+     - Pendiente de la instrucción actual: contraste semántico de las autoridades en la auditoría metodológica (I140-188)
+   * - I140-13
+     - 1.4.0, §13; reiterada con cambio de alcance en §18 a §22
+     - Obligación
+     - Recuperar el conocimiento investigado e investigar solo lo necesario (BABOK, PMBOK 8, UML, GRAPPLE, RUP, BPM CBOK, COSMIC, kaupamex-docs), diferenciando fundamento, técnica, metodología, procedimiento, estándar propio, producto, criterio y evidencia, sin atribuir a una referencia decisiones de ehangor ni dimensionar con COSMIC
+     - Metodologías
+     - ``SATISFIED``
+     - :doc:`análisis estratégico </business/strategy-analysis>`, §1 a §6 (``2a3a95b``), con las secciones de BABOK citadas; :doc:`inventario de referencias </knowledge-base/research/reference-inventory>` y correcciones de citas de BABOK en el análisis de requisitos (``e7c96e2``); RUP sin texto fuente en el entorno, declarado; COSMIC sigue ``DEFER`` (:doc:`integración de marcos </knowledge-base/methodology/framework-integration>`, §10) y ningún FR se dimensiona
+     - —
+   * - I140-14
+     - 1.4.0, §14
+     - Obligación
+     - PMBOK 8: relación necesidad, visión, objetivo, resultado esperado, beneficio y valor, con retroalimentación y sin tratar la cantidad de entregables como éxito
+     - Metodologías
+     - ``SATISFIED``
+     - :doc:`análisis estratégico </business/strategy-analysis>`, §2 (``2a3a95b``); «resultado esperado» para el *outcome* (ambigüedad A-06 del :doc:`modelo conceptual </analysis/domain-model>`)
+     - —
+   * - I140-15
+     - 1.4.0, §15
+     - Obligación
+     - Aplicar los seis conceptos del BACCM a ehangor, sin definiciones aisladas
+     - Metodologías
+     - ``SATISFIED``
+     - :doc:`análisis estratégico </business/strategy-analysis>`, §1: cambio, necesidad, solución, interesado, valor y contexto aplicados al producto
+     - —
+   * - I140-16
+     - 1.4.0, §16
+     - Obligación
+     - Análisis estratégico (BABOK 6.1 a 6.4) sin fases rígidas ni estrategia técnica definitiva
+     - Metodologías
+     - ``SATISFIED``
+     - :doc:`análisis estratégico </business/strategy-analysis>`, §3 (estado actual), §4 (estado futuro), §5 (riesgos para el valor) y §6 (estrategia de cambio)
+     - —
+   * - I140-17
+     - 1.4.0, §17; reiterada con cambio de alcance en §41
+     - Restricción
+     - Distinguir necesidades expresadas e inferidas y fuentes primarias e inferencias; la investigación de referencias no equivale a una entrevista; sin fabricar entrevistas, encuestas, preferencias, estadísticas ni testimonios
+     - Negocio y producto
+     - ``SATISFIED``
+     - :doc:`interesados y necesidades </business/stakeholders-and-needs>`, §1 (fuentes y límites: ninguna necesidad validada por usuarios) y §7 (validación pendiente); estado de validación por necesidad en el §4; búsqueda de entrevistas o encuestas en ``doc/``: ninguna
+     - —
+   * - I140-23
+     - 1.4.0, §23
+     - Obligación
+     - Integrar los fundamentos en las autoridades existentes sin crear una metodología por referencia ni sustituir el análisis por una clasificación bibliográfica
+     - Metodologías
+     - ``SATISFIED``
+     - Responsabilidad de cada marco en la :doc:`integración de marcos </knowledge-base/methodology/framework-integration>`, §1 y §2 (existente); su aplicación a ehangor en el :doc:`análisis estratégico </business/strategy-analysis>`; ningún documento de metodología nuevo en ``7f88cfd..261d966``
+     - —
+   * - I140-24
+     - 1.4.0, §24
+     - Obligación
+     - Recuperar y actualizar la visión vigente en su ubicación real, sin una segunda visión ni documentos ``vision-1-4-0``, ``new-vision`` o ``updated-vision``
+     - Visión del producto
+     - ``SATISFIED``
+     - :doc:`visión </product/vision>` 2.0 en ``doc/product/vision.rst`` (``0f844b6``, reconciliada en ``944ffd0``); ``git ls-files`` sin otro documento de visión
+     - —
+   * - I140-25
+     - 1.4.0, §25
+     - Actividad
+     - Evaluar si la visión permite comprender sus veinte elementos, sin confundir una lista de funcionalidades con una visión
+     - Visión del producto
+     - ``SATISFIED``
+     - :doc:`visión </product/vision>`, §13.1: defectos de la versión 1.7 (texto de la visión 1.0 del predecesor, contradicciones C-1 a C-5) y su corrección; la versión 2.0 trata los veinte elementos en los §1 a §15
+     - —
+   * - I140-26
+     - 1.4.0, §26
+     - Obligación
+     - Analizar la dirección conceptual autorizada contrastándola, sin convertir capacidades candidatas en requisitos aprobados
+     - Visión del producto
+     - ``SATISFIED``
+     - :doc:`visión </product/vision>`, §1, §8 y §14 (dirección «expresamente autorizada»; capacidades nuevas como propuesta o hipótesis)
+     - —
+   * - I140-27
+     - 1.4.0, §27
+     - Obligación
+     - Contrastar la propuesta de visión con los antecedentes, preservar las decisiones aprobadas e identificar lo que requiere validación
+     - Visión del producto
+     - ``SATISFIED``
+     - :doc:`visión </product/vision>`, §13.2 (disposición de cada elemento de la propuesta) y §14; decisiones aprobadas conservadas (38 UC, modelo comercial, ADR-0032)
+     - —
+   * - I140-28
+     - 1.4.0, §28; reiterada con cambio de alcance en §29
+     - Restricción
+     - No imponer en la visión un modelo de organización (proyectos, colecciones, bibliotecas, workspaces, etiquetas, flujos, listas, jerarquías) ni confundir necesidades con abstracciones
+     - Visión del producto
+     - ``SATISFIED``
+     - :doc:`visión </product/vision>`, §9 y principio de evolución 1; la organización se evalúa en el :doc:`modelo conceptual </analysis/domain-model>`, §2.3 (``7c51a1a``)
+     - —
+   * - I140-30
+     - 1.4.0, §30
+     - Restricción
+     - Mantener en la visión la dirección general, sin catálogos de requisitos, tecnologías, clases, almacenamiento, componentes, interfaces específicas, concurrencia ni persistencia
+     - Visión del producto
+     - ``SATISFIED``
+     - ``grep`` de yt-dlp, ffmpeg, SQLite, Python y deno en la visión: ninguno; catálogo de capacidades y restricciones técnicas retirados a sus autoridades (:doc:`visión </product/vision>`, §13.1)
+     - —
+   * - I140-31
+     - 1.4.0, §31
+     - Restricción
+     - Diferenciar visión aprobada, dirección autorizada, propuesta, afirmación fundamentada, supuesto, hipótesis, decisión pendiente, contradicción y restricción, sin inventar aprobaciones
+     - Visión del producto
+     - ``SATISFIED``
+     - :doc:`visión </product/vision>`, §14 (clase y fuente de cada afirmación); ninguna aprobación nueva en el registro de decisiones
+     - —
+   * - I140-32
+     - 1.4.0, §32; reiterada con cambio de alcance en §159
+     - Obligación
+     - Retroalimentar la visión con los hallazgos del análisis (hallazgo, evidencia, parte afectada, propuesta, dependientes) aplicando solo lo autorizado; los agentes no la modifican
+     - Visión del producto
+     - ``SATISFIED``
+     - :doc:`visión </product/vision>`, §13.3 (contradicciones y retroalimentación); los cambios en la visión están solo en commits de la coordinación (``0f844b6``, ``944ffd0``) y los agentes entregaron propuestas en sus hallazgos
+     - —
+   * - I140-34
+     - 1.4.0, §34
+     - Actividad
+     - Recuperar el conocimiento del producto predecesor con la evidencia existente, sin repetir la sucesión ni reconstruir su repositorio
+     - Negocio y producto
+     - ``SATISFIED``
+     - :doc:`análisis estratégico </business/strategy-analysis>`, §3.2: propósito original, capacidades, limitaciones y razones de la evolución, con la razón de negocio de la sucesión declarada como no documentada
+     - —
+   * - I140-35
+     - 1.4.0, §35
+     - Actividad
+     - Comprobar las capacidades actuales diferenciando documentada, aprobada, implementada, verificada, parcial, candidata y futura
+     - Negocio y producto
+     - ``SATISFIED``
+     - :doc:`análisis estratégico </business/strategy-analysis>`, §3.1; :doc:`capacidades </analysis/capabilities>`, §2 (estado de cada capacidad, ``a6f6eca``), con la verificación limitada a Linux
+     - —
+   * - I140-36
+     - 1.4.0, §36
+     - Actividad
+     - Identificar los problemas del estado actual diferenciando observados, inferidos y oportunidades no validadas
+     - Negocio y producto
+     - ``SATISFIED``
+     - :doc:`análisis estratégico </business/strategy-analysis>`, §3.3
+     - —
+   * - I140-37
+     - 1.4.0, §37; reiterada con cambio de alcance en §124
+     - Restricción
+     - Usar los productos de referencia para comprender necesidades, flujos, terminología y modelos, sin convertir sus funcionalidades en requisitos
+     - Investigación externa
+     - ``SATISFIED``
+     - :doc:`interesados y necesidades </business/stakeholders-and-needs>`, §8 (organización en productos de referencia, leída en código con su commit); :doc:`diccionario del dominio </analysis/domain-dictionary>`, §5; ningún requisito nuevo procede de una referencia
+     - —
+   * - I140-38
+     - 1.4.0, §38
+     - Obligación
+     - Definir el estado futuro diferenciando resultado esperado, capacidad, solución candidata, decisión técnica e implementación
+     - Negocio y producto
+     - ``SATISFIED``
+     - :doc:`análisis estratégico </business/strategy-analysis>`, §4; :doc:`visión </product/vision>`, §7
+     - —
+   * - I140-39
+     - 1.4.0, §39
+     - Entregable
+     - Necesidades con identidad, interesado, contexto, problema u oportunidad, situación, resultado deseado, impacto, valor, evidencia, restricciones, supuestos y estado de validación, con los contratos existentes
+     - Negocio y producto
+     - ``SATISFIED``
+     - :doc:`interesados y necesidades </business/stakeholders-and-needs>`, §4: NEED-01 a NEED-12 con el contrato del :doc:`modelo de productos </knowledge-base/methodology/work-product-model>`, §12.2
+     - —
+   * - I140-40
+     - 1.4.0, §40
+     - Obligación
+     - Diferenciar problema, necesidad no satisfecha y oportunidades de mejora, comerciales y tecnológicas, con el valor que las justificaría
+     - Negocio y producto
+     - ``SATISFIED``
+     - :doc:`interesados y necesidades </business/stakeholders-and-needs>`, §5: OPP-01 a OPP-05
+     - —
+   * - I140-42
+     - 1.4.0, §42
+     - Obligación
+     - Tratar la incertidumbre: hipótesis, procedencia, información que la validaría, impacto y estado, sin usarla como requisito
+     - Negocio y producto
+     - ``SATISFIED``
+     - :doc:`análisis estratégico </business/strategy-analysis>`, §7 (U-01 a U-05); :doc:`interesados y necesidades </business/stakeholders-and-needs>`, §7
+     - —
+   * - I140-43
+     - 1.4.0, §43
+     - Obligación
+     - Reconciliar los objetivos del negocio con la visión con necesidad, resultado, beneficiados, valor, criterios, dependencias, riesgos, restricciones, autoridad y estado
+     - Negocio y producto
+     - ``SATISFIED``
+     - :doc:`objetivos </business/business-objectives>`, §3 (``c410deb``): OBJ-01 a OBJ-05, todos candidatos (§7)
+     - —
+   * - I140-44
+     - 1.4.0, §44
+     - Restricción
+     - Diferenciar objetivos del negocio, del usuario, del producto, de calidad, de gestión, de ingeniería y de implementación, sin presentar RST, verificadores o PlantUML como objetivos del negocio
+     - Negocio y producto
+     - ``SATISFIED``
+     - :doc:`objetivos </business/business-objectives>`, §2
+     - —
+   * - I140-45
+     - 1.4.0, §45
+     - Obligación
+     - Relacionar objetivo, capacidad, resultado esperado, beneficio, interesado y valor, con las condiciones de materialización
+     - Negocio y producto
+     - ``SATISFIED``
+     - :doc:`objetivos </business/business-objectives>`, §4
+     - —
+   * - I140-46
+     - 1.4.0, §46
+     - Restricción
+     - Criterios de evaluación sin valores objetivo, porcentajes ni métricas comerciales inventadas; sin línea base, pendientes de cualificación
+     - Negocio y producto
+     - ``SATISFIED``
+     - :doc:`objetivos </business/business-objectives>`, §5
+     - —
+   * - I140-47
+     - 1.4.0, §47
+     - Obligación
+     - Actualizar la propuesta de valor distinguiendo necesidad, interesado, resultado, beneficio, alternativas, diferenciación, restricciones, evidencia e hipótesis
+     - Negocio y producto
+     - ``SATISFIED``
+     - :doc:`modelo de negocio </business/business-model-and-case>`, §2.1 (``c410deb``)
+     - —
+   * - I140-48
+     - 1.4.0, §48
+     - Obligación
+     - Reconciliar el modelo de negocio existente sin crear otro
+     - Modelo comercial
+     - ``SATISFIED``
+     - :doc:`modelo de negocio </business/business-model-and-case>` versión 2.1 (``c410deb``, ``9441885``): reconciliación declarada en su cabecera
+     - —
+   * - I140-49
+     - 1.4.0, §49
+     - Restricción
+     - Preservar las decisiones comerciales aprobadas (15 días, sin publicidad en el periodo, Android, iOS, modalidades, Windows sin publicidad, datos del usuario)
+     - Modelo comercial
+     - ``SATISFIED``
+     - :doc:`modelo de negocio </business/business-model-and-case>`, §3 conservado literalmente (cabecera); BR-54 sin cambios (verificador de requisitos)
+     - —
+   * - I140-50
+     - 1.4.0, §50
+     - Restricción
+     - Analizar D-25 a D-28 con sus identidades, sin inventar precio, suscripción, licenciamiento ni monetización, identificando lo que requiere autoridad
+     - Modelo comercial
+     - ``SATISFIED``
+     - :doc:`modelo de negocio </business/business-model-and-case>`, §4 y §4.1 (``9441885``); D-25 a D-28 siguen «Pendiente» en el registro de decisiones
+     - —
+   * - I140-51
+     - 1.4.0, §51
+     - Obligación
+     - Diferenciar decisión comercial, regla, restricción, capacidad, requisito, mecanismo e implementación sin diseñar mecanismos de suscripción, publicidad o licenciamiento
+     - Modelo comercial
+     - ``SATISFIED``
+     - :doc:`modelo de negocio </business/business-model-and-case>`, §4.2
+     - —
+   * - I140-52
+     - 1.4.0, §52
+     - Obligación
+     - Analizar las alternativas comerciales y de producto preservando la decisión pendiente, sin elegir por semejanza
+     - Modelo comercial
+     - ``SATISFIED``
+     - :doc:`modelo de negocio </business/business-model-and-case>`, §4.3
+     - —
+   * - I140-53
+     - 1.4.0, §53; reiterada con cambio de alcance en §54
+     - Entregable
+     - Interesados relevantes, sin limitarlos a quienes usan la aplicación ni crear interesados ficticios, con el contrato de interesado
+     - Negocio y producto
+     - ``SATISFIED``
+     - :doc:`interesados y necesidades </business/stakeholders-and-needs>`, §2: SH-01 a SH-08 con responsabilidad e interés, necesidades, influencia, restricciones y relaciones, evidencia y validación (SH-07 hipótesis, SH-08 candidato); expectativas, resultados y valor por sus necesidades (§4) y en la :doc:`visión </product/vision>`, §4
+     - —
+   * - I140-55
+     - 1.4.0, §55
+     - Restricción
+     - Diferenciar segmento, perfil, rol, interesado, actor, usuario concreto e hipótesis de uso, sin perfiles demográficos ficticios
+     - Negocio y producto
+     - ``SATISFIED``
+     - :doc:`interesados y necesidades </business/stakeholders-and-needs>`, §3: perfiles P-A a P-E como hipótesis o declaraciones
+     - —
+   * - I140-56
+     - 1.4.0, §56
+     - Obligación
+     - Identificar los actores diferenciando interesado, actor, rol, sistema, servicio y entidad, sin convertir componentes técnicos en actores
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`actores </analysis/actors>`, §3 y §4 (``66018fc``)
+     - —
+   * - I140-57
+     - 1.4.0, §57
+     - Obligación
+     - Relacionar interesado, necesidad, objetivo, resultado, beneficio, capacidad y requisito de stakeholder con justificación semántica
+     - Negocio y producto
+     - ``SATISFIED``
+     - :doc:`interesados y necesidades </business/stakeholders-and-needs>`, §6 (relaciones; ajustada en ``5dc917c`` y ``944ffd0``)
+     - —
+   * - I140-58
+     - 1.4.0, §58; reiterada con cambio de alcance en §62
+     - Entregable
+     - Modelo de contexto comprensible sin la estructura interna (entorno, entidades, participantes, interacciones, recursos, restricciones, dependencias y límites)
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`contexto del sistema </analysis/system-context>`, §1 a §3 y §7, con diagrama PlantUML ``system-context-overview`` (``66018fc``)
+     - —
+   * - I140-59
+     - 1.4.0, §59
+     - Obligación
+     - Establecer el alcance diferenciando actual, aprobado, candidato, futuro, fuera de alcance e investigación pendiente, sin incorporar todo lo de las referencias
+     - Negocio y producto
+     - ``SATISFIED``
+     - :doc:`contexto del sistema </analysis/system-context>`, §4; :doc:`visión </product/vision>`, §8 y §9
+     - —
+   * - I140-60
+     - 1.4.0, §60
+     - Obligación
+     - Determinar las responsabilidades de ehangor, del usuario, del sistema, de servicios, fuentes, herramientas y recursos externos
+     - Negocio y producto
+     - ``SATISFIED``
+     - :doc:`contexto del sistema </analysis/system-context>`, §5
+     - —
+   * - I140-61
+     - 1.4.0, §61
+     - Obligación
+     - Preservar la dirección multiplataforma e investigar las diferencias de contexto sin elegir frameworks ni suponer interfaces idénticas
+     - Negocio y producto
+     - ``SATISFIED``
+     - :doc:`contexto del sistema </analysis/system-context>`, §6; :doc:`interesados y necesidades </business/stakeholders-and-needs>`, §3
+     - —
+   * - I140-63
+     - 1.4.0, §63
+     - Obligación
+     - Identificar los procesos relevantes sin suponer que toda actividad es un proceso independiente
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`procesos </analysis/processes>`, §1: P1 a P6 y subprocesos P5.1 a P5.3 (``62dd5c0``)
+     - —
+   * - I140-64
+     - 1.4.0, §64; reiterada con cambio de alcance en §21
+     - Restricción
+     - Diferenciar proceso de negocio, proceso del usuario, comportamiento del producto y proceso técnico, sin diseñar procesos técnicos futuros
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`procesos </analysis/processes>`, §1.1 (niveles de análisis) y columna de nivel del catálogo
+     - —
+   * - I140-65
+     - 1.4.0, §65
+     - Entregable
+     - Contrato de cada proceso (propósito, inicio, participantes, entradas, actividades, decisiones, salidas, resultados, valor, terminación, excepciones, dependencias, evidencia, relaciones)
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`procesos </analysis/processes>`, §2 (``62dd5c0``)
+     - —
+   * - I140-67
+     - 1.4.0, §67
+     - Restricción
+     - Investigar escenarios representativos sin convertirlos en casos de uso ni requisitos
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`procesos </analysis/processes>`, §5: ES-01 a ES-08, declarados no UC
+     - —
+   * - I140-69
+     - 1.4.0, §69
+     - Obligación
+     - Recuperar las capacidades históricas sin suponer su aprobación y descubrir otras con evidencia
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`capacidades </analysis/capabilities>`, §1 (C01 a C19, C19 candidata nueva; ``a6f6eca``)
+     - —
+   * - I140-70
+     - 1.4.0, §70
+     - Obligación
+     - Clasificar cada capacidad (propósito, necesidad, interesado, objetivo, resultado, alcance, dependencias, restricciones, valor, estados, autoridad, evidencia) sin confundir candidata, aprobada, implementada y verificada
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`capacidades </analysis/capabilities>`, §2 y §3
+     - —
+   * - I140-71
+     - 1.4.0, §71
+     - Restricción
+     - Investigar la jerarquía de capacidades sin jerarquías artificiales
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`capacidades </analysis/capabilities>`, §4 (C09 y C10 transversales; C16.1 a C16.8)
+     - —
+   * - I140-72
+     - 1.4.0, §72; reiterada con cambio de alcance en §73
+     - Restricción
+     - Analizar la IA como capacidad habilitadora y el procesamiento local de forma conceptual, diferenciando resultado y mecanismo, sin elegir formatos, motores, serving, modelos, scheduling ni GPU
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`capacidades </analysis/capabilities>`, §5 (IA como capacidad habilitadora) y C16.7; :doc:`análisis estratégico </business/strategy-analysis>`, U-04; ninguna tecnología de inferencia elegida
+     - —
+   * - I140-74
+     - 1.4.0, §74
+     - Restricción
+     - Relacionar visión y capacidades con los horizontes vigentes e identificar contradicciones, sin replanificar E3 ni convertir horizontes en restricciones de la visión
+     - Planificación
+     - ``SATISFIED``
+     - :doc:`hoja de ruta </product/product-roadmap>`, §2 y §7.1 (``e48d452``); plan de E3 sin cambios de alcance
+     - —
+   * - I140-76
+     - 1.4.0, §76
+     - Restricción
+     - Descubrir conceptos desde las fuentes del análisis sin inferirlos de sustantivos ni copiar clases, tablas o directorios
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`modelo conceptual </analysis/domain-model>`, §1 (método y fuentes) y §8 (comparación con el código) (``7c51a1a``)
+     - —
+   * - I140-77
+     - 1.4.0, §77
+     - Actividad
+     - Evaluar los conceptos candidatos sin tratarlos como modelo obligatorio ni conservar un término por estar en el código
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`modelo conceptual </analysis/domain-model>`, §2.2 (los 17 candidatos) y §2.4
+     - —
+   * - I140-78
+     - 1.4.0, §78; reiterada con cambio de alcance en §79
+     - Restricción
+     - Tratar Project y Collection como candidatos y evaluar las alternativas de organización con ejemplos y contraejemplos, sin elegir por familiaridad
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`modelo conceptual </analysis/domain-model>`, §2.3 (escenarios E1 a E9 frente a los candidatos)
+     - —
+   * - I140-80
+     - 1.4.0, §80
+     - Entregable
+     - Contrato de cada concepto relevante, sin definirlo por su representación técnica
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`modelo conceptual </analysis/domain-model>`, §4: DC-01 a DC-25
+     - —
+   * - I140-81
+     - 1.4.0, §81
+     - Restricción
+     - Identificar sinónimos, polisemias, ambigüedades y términos heredados o técnicos, sin tratar como sinónimos Job, Task, Execution, Attempt, Process y Workflow ni Media, Content, Asset, Resource, Artifact y Result
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`modelo conceptual </analysis/domain-model>`, §3 (A-01 a A-15); :doc:`diccionario del dominio </analysis/domain-dictionary>`, §4
+     - —
+   * - I140-82
+     - 1.4.0, §82; reiterada con cambio de alcance en §83
+     - Restricción
+     - Relaciones conceptuales con significado y cardinalidades solo con conocimiento suficiente (conocida, inferida, candidata o pendiente)
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`modelo conceptual </analysis/domain-model>`, §5: 33 relaciones (18 conocidas, 9 inferidas, 6 candidatas; 8 con cardinalidad pendiente)
+     - —
+   * - I140-84
+     - 1.4.0, §84
+     - Obligación
+     - Identificar invariantes con necesidad conceptual, sin convertir la implementación en invariante
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`modelo conceptual </analysis/domain-model>`, §6: IN-01 a IN-13
+     - —
+   * - I140-85
+     - 1.4.0, §85
+     - Restricción
+     - Comparar el modelo conceptual con el código sin modificar el código y conservando las diferencias
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`modelo conceptual </analysis/domain-model>`, §8; ``git diff 7f88cfd 261d966 -- ehangor``: solo FFmpeg (I140-06)
+     - —
+   * - I140-87
+     - 1.4.0, §87
+     - Restricción
+     - Vistas coherentes que compartan identidades, sin un diagrama ilegible ni contextos delimitados como decisión técnica
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`modelo conceptual </analysis/domain-model>`, §7: tres vistas PlantUML
+     - —
+   * - I140-88
+     - 1.4.0, §88
+     - Obligación
+     - Establecer la responsabilidad del diccionario del dominio diferenciándolo de glosarios técnicos y metodológicos, definiciones normativas, clases e identificadores
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`diccionario del dominio </analysis/domain-dictionary>`, §1 (``e14dba5``); vocabulario de diseño con remisión al diccionario (``fa4b347``)
+     - —
+   * - I140-89
+     - 1.4.0, §89; reiterada con cambio de alcance en §90
+     - Restricción
+     - Definiciones distintivas, no circulares ni dependientes de ejemplos o tecnologías, con el identificador en inglés y su significado en español técnico
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`diccionario del dominio </analysis/domain-dictionary>`, §2 (reglas de redacción y de correspondencia) y §3
+     - —
+   * - I140-91
+     - 1.4.0, §91
+     - Restricción
+     - Comprobar la coherencia terminológica entre visión, objetivos, procesos, capacidades, modelo, diccionario, estados, UC, reglas y requisitos sin modificar requisitos en silencio
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`diccionario del dominio </analysis/domain-dictionary>`, §6 (DV-01 a DV-15, con propuestas para cada autoridad); requisitos sin cambios por divergencia terminológica
+     - —
+   * - I140-92
+     - 1.4.0, §92
+     - Restricción
+     - Identificar los conceptos cuyo comportamiento requiere ciclo de vida, sin imponer estados a todas las entidades
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`comportamiento </analysis/behavior-models>`, §1.1 (``e381ff7``)
+     - —
+   * - I140-93
+     - 1.4.0, §93
+     - Restricción
+     - Diferenciar estados del dominio, de actividad, de ejecución, de aprobación, de implementación, comerciales y técnicos
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`comportamiento </analysis/behavior-models>`, §1.2
+     - —
+   * - I140-94
+     - 1.4.0, §94
+     - Restricción
+     - Identificar sucesos significativos diferenciando sus clases, sin introducir una arquitectura dirigida por eventos
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`comportamiento </analysis/behavior-models>`, §2.1 (siete clases de sucesos)
+     - —
+   * - I140-95
+     - 1.4.0, §95
+     - Restricción
+     - Transiciones con origen, suceso, condición, resultado, destino, restricciones, excepciones y evidencia, sin inventar estados
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`comportamiento </analysis/behavior-models>`, §1.3 a §1.6 (T-01 a T-16, RT-01 a RT-09, QT-01 a QT-03, CT-01 a CT-03; las inferidas, marcadas)
+     - —
+   * - I140-97
+     - 1.4.0, §97
+     - Restricción
+     - Modelar las interacciones relevantes con abstracción de análisis, sin secuencias de clases de implementación
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`comportamiento </analysis/behavior-models>`, §2.2 (tres interacciones de análisis) y §2.3 (brecha G-04 registrada)
+     - —
+   * - I140-99
+     - 1.4.0, §99
+     - Actividad
+     - Recuperar las 55 BR y determinar por regla identidad, significado, autoridad, procedencia, necesidad, alcance, condiciones, excepciones, relaciones, estado y evidencia
+     - Jerarquía de requisitos
+     - ``SATISFIED``
+     - :doc:`reglas de negocio </requirements/business-rules>`, §6.1 y §6.2 (``96327f5``)
+     - —
+   * - I140-100
+     - 1.4.0, §100
+     - Restricción
+     - Reconciliar la clasificación de las reglas con sus fundamentos sin cambiar categorías mecánicamente
+     - Jerarquía de requisitos
+     - ``SATISFIED``
+     - :doc:`clasificación de requisitos </requirements/requirements-classification>`, §5 (``96327f5``); ninguna regla reclasificada
+     - —
+   * - I140-101
+     - 1.4.0, §101
+     - Restricción
+     - Preservar la identidad de las BR, evaluar los refinamientos con su autoridad y no renumerarlas
+     - Jerarquía de requisitos
+     - ``SATISFIED``
+     - :doc:`reglas de negocio </requirements/business-rules>`, §6.3 (tratamiento de identidad de cada hallazgo); 55 BR con los mismos identificadores (verificador de requisitos)
+     - —
+   * - I140-102
+     - 1.4.0, §102
+     - Obligación
+     - Relacionar las reglas con conceptos, relaciones, estados, invariantes, procesos, necesidades, objetivos y requisitos, sin exigir un FR por regla
+     - Jerarquía de requisitos
+     - ``SATISFIED``
+     - :doc:`reglas de negocio </requirements/business-rules>`, §6.4
+     - —
+   * - I140-103
+     - 1.4.0, §103
+     - Restricción
+     - Identificar reglas que mezclan responsabilidades, describen soluciones, carecen de autoridad o contradicen la visión u otras reglas, preservando identidad y procedencia y manteniendo como propuestas los cambios funcionales
+     - Jerarquía de requisitos
+     - ``SATISFIED``
+     - :doc:`reglas de negocio </requirements/business-rules>`, §6.3: BRF-01 a BRF-10 como propuestas
+     - —
+   * - I140-104
+     - 1.4.0, §104; reiterada con cambio de alcance en §105
+     - Obligación
+     - Reconciliar los BReq con visión, necesidades, objetivos, propuesta de valor, estado futuro, alcance y resultados con el contrato existente, sin confundirlos con objetivos, funcionalidades, reglas, tareas, soluciones o criterios
+     - Jerarquía de requisitos
+     - ``SATISFIED``
+     - :doc:`requisitos de negocio </requirements/business-requirements>`, §4 (``d0883fb``): contrato aplicado a BReq-01 a BReq-07, diagnóstico y necesidades sin BReq
+     - —
+   * - I140-106
+     - 1.4.0, §106
+     - Entregable
+     - Catálogo de requisitos de stakeholder desde interesados, necesidades, contextos, resultados, restricciones y evidencia, sin requisitos para completar el modelo ni solicitudes inventadas
+     - Jerarquía de requisitos
+     - ``SATISFIED``
+     - :doc:`requisitos de stakeholder </requirements/stakeholder-requirements>` (``e03fb43``): StReq-01 a StReq-06 y StReq-08, candidatos, de SH-01; StReq-07 no se crea, con motivo
+     - —
+   * - I140-107
+     - 1.4.0, §107
+     - Actividad
+     - Cualificar el contrato de requisito de stakeholder con la población real, diferenciando contrato, definición, ejemplo, aplicación, validación y aprobación, sin dependencias circulares
+     - Productos de trabajo
+     - ``SATISFIED``
+     - :doc:`modelo de productos </knowledge-base/methodology/work-product-model>`, §12.3 (tabla de cualificación y nota de no circularidad) y §27.3, resuelta por la 1.4.0, §106 (``e03fb43``)
+     - —
+   * - I140-108
+     - 1.4.0, §108
+     - Restricción
+     - Preservar los estados de aprobación y dar a lo nuevo su procedencia, estado y autoridad, sin aprobar un requisito por estar elaborado y verificado
+     - Jerarquía de requisitos
+     - ``SATISFIED``
+     - BReq y StReq candidatos (:doc:`requisitos de negocio </requirements/business-requirements>`, §4.2; :doc:`requisitos de stakeholder </requirements/stakeholder-requirements>`, §5); estados de UC, BR, FR, SUP y D sin cambios (verificador de requisitos)
+     - —
+   * - I140-109
+     - 1.4.0, §109
+     - Restricción
+     - Preservar los 133 FR y comprender sus dependencias y contradicciones, sin reconciliación semántica, renumeración ni declarar su cualificación
+     - Derivación de FR
+     - ``SATISFIED``
+     - :doc:`trazabilidad </requirements/traceability>`, §11.2 (``63463e1``): seis grupos de FR, catálogo «no cualificado»; 133 FR sin renumerar; FR-01.6 regenerado solo por la ubicación de FFmpeg (``b85271c``)
+     - —
+   * - I140-110
+     - 1.4.0, §110
+     - Restricción
+     - Preservar los UC, sus flujos, identidades y estados e identificar alineación, insuficiencias y dependencias, sin UC canónicos nuevos
+     - Casos de uso y flujos
+     - ``SATISFIED``
+     - :doc:`trazabilidad </requirements/traceability>`, §11.1 y §11.4; 43 UC y 437 flujos (verificador de requisitos)
+     - —
+   * - I140-112
+     - 1.4.0, §112; reiterada con cambio de alcance en §113
+     - Obligación
+     - Relaciones prioritarias con origen, destino, significado, dirección, justificación, evidencia y estado, reutilizando las relaciones semánticas y sin relaciones por coincidencia textual
+     - Trazabilidad
+     - ``PARTIAL``
+     - :doc:`trazabilidad </requirements/traceability>`, §8 (``713059e``): las trece relaciones por tipo con sus siete elementos
+     - Pendiente de la instrucción actual: las filas «Capacidades y procesos» y «Procesos y conceptos» del §8 dicen «No declarada», pero la integración posterior las declara (:doc:`procesos </analysis/processes>`, §2, columna «Capacidades»; contratos de concepto, campo «Contexto»); reconciliar la trazabilidad con esas autoridades
+   * - I140-114
+     - 1.4.0, §114
+     - Obligación
+     - Identificar la cobertura (objetivos, necesidades, capacidades, conceptos, reglas, requisitos y relaciones sin justificación) sin rellenarla con información ficticia
+     - Trazabilidad
+     - ``SATISFIED``
+     - :doc:`trazabilidad </requirements/traceability>`, §9
+     - —
+   * - I140-115
+     - 1.4.0, §115
+     - Restricción
+     - Preservar la información necesaria para la reconciliación semántica de la 1.5.0 sin iniciarla
+     - Trazabilidad
+     - ``SATISFIED``
+     - :doc:`trazabilidad </requirements/traceability>`, §10 y §11
+     - —
+   * - I140-116
+     - 1.4.0, §116; reiterada con cambio de alcance en §118 y §120
+     - Obligación
+     - Reutilizar conocimiento e implementaciones de todas las referencias antes de desarrollar, sin usar ``UNLICENSED``, la falta de ``LICENSE`` ni GPL, AGPL o LGPL como motivo automático de rechazo, individualizando cada restricción concreta (AC-05)
+     - Investigación externa
+     - ``SATISFIED``
+     - :doc:`inventario de referencias </knowledge-base/research/reference-inventory>`, disposición de reutilización extendida a todas las referencias (``e7c96e2``); mecanismos reutilizados: PlantUML (cuatro módulos), lectores comunes, obtención de FFmpeg y práctica de ubicación externa de PlantUML (:doc:`ADR-0039 </architecture/decisions/adr-0039-ffmpeg-build-in-user-data-directory>`)
+     - —
+   * - I140-117
+     - 1.4.0, §117; reiterada con cambio de alcance en §122 y §175
+     - Obligación
+     - Antes de un mecanismo nuevo, comprobar el equivalente propio, investigar implementaciones y pruebas de las referencias, evaluar traslado y adaptación, preservar la procedencia y justificar lo nuevo
+     - Herramientas de ingeniería
+     - ``PARTIAL``
+     - FFmpeg resuelto sobre la obtención existente y la práctica de PlantUML (:doc:`ADR-0039 </architecture/decisions/adr-0039-ffmpeg-build-in-user-data-directory>`); Mermaid sustituido con los mecanismos PlantUML existentes; E5 registrado en el :doc:`inventario de mecanismos </engineering/mechanism-inventory>` (1.4.0, §131)
+     - Pendiente de la instrucción actual: registrar para E5 la búsqueda de un equivalente propio o de referencia y su justificación, y para los mecanismos modificados la investigación de pruebas de referencia (§122)
+   * - I140-119
+     - 1.4.0, §119
+     - Restricción
+     - Mecanismos incorporados dentro de la infraestructura propia, sin Thyrox como Provider (AC-04) y sin exigir su instalación ni acceso a su repositorio
+     - Thyrox
+     - ``SATISFIED``
+     - ``pyproject.toml`` y ``uv.lock`` sin dependencias de referencias; ``git grep /tmp/ -- tools ehangor scripts``: ninguna ruta a referencias
+     - —
+   * - I140-121
+     - 1.4.0, §121; reiterada con cambio de alcance en §123
+     - Entregable
+     - Inventario persistente de referencias (disponibilidad, revisiones, investigaciones, aplicabilidad, mecanismos) y reconciliación de las restricciones generales incompatibles, conservando la historia
+     - Investigación externa
+     - ``SATISFIED``
+     - :doc:`inventario de referencias </knowledge-base/research/reference-inventory>` (``e7c96e2``): estado comprobado de cada referencia de producto y extensión de la disposición; restricciones generales reconciliadas en la 1.3.0 (estándar de referencias, RF11) y sin restos en ``grep -i unlicensed doc``
+     - —
+   * - I140-125
+     - 1.4.0, §125; reiterada con cambio de alcance en §129
+     - Obligación
+     - RST como único formato de la documentación canónica activa, sin documentos Markdown propios activos en ``doc/`` (AC-08)
+     - Arquitectura documental
+     - ``SATISFIED``
+     - ``find doc -name '*.md'``: 0 (59 en ``7f88cfd``); ``check_links`` rechaza cualquier ``.md`` en la raíz documental (R16 del :doc:`estándar RST </standards/rst-representation>`); :doc:`estrategia documental </engineering/documentation-strategy>`, §23
+     - —
+   * - I140-127
+     - 1.4.0, §127; reiterada con cambio de alcance en §126
+     - Actividad
+     - Convertir a RST el inventario histórico del predecesor preservando contenido, identidad, procedencia, población y disposición, sin recuperar su generador retirado
+     - Arquitectura documental
+     - ``SATISFIED``
+     - ``succession/predecessor-inventory.rst`` (``d4e61aa``): comparación EQUIVALENT, 3677 bloques, 0 diferencias (:download:`evidencia <../quality/experiments/predecessor-inventory-conversion.json>`); generador sin recuperar
+     - —
+   * - I140-128
+     - 1.4.0, §128; reiterada con cambio de alcance en §126
+     - Obligación
+     - Diferenciar el material original de referencia de la documentación activa y disponerlo sin eliminar información ni convertir lo que debe conservar su formato
+     - Arquitectura documental
+     - ``SATISFIED``
+     - 58 archivos de terceros en ``reference-material/`` (``ad28525``), idénticos a los entregados (``e196d0b``), con página propia y enlaces ``:download:`` (``14c5642``); :doc:`ADR-0040 </architecture/decisions/adr-0040-reference-material-outside-the-documentation>`
+     - —
+   * - I140-130
+     - 1.4.0, §130
+     - Obligación
+     - Retirar MyST de la construcción con sus dependencias, lectores, generadores, pruebas y herramientas, sin conservar un analizador Markdown permanente para documentos inexistentes ni eliminar evidencia sin disposición
+     - Sphinx
+     - ``PARTIAL``
+     - ``0eed0f5``: ``conf.py`` solo RST; ``myst-parser`` y ``mdit-py-plugins`` fuera de ``pyproject.toml`` y ``uv.lock``; D8 y D9 retirados con sus pruebas, recuperables en ``d4e61aa`` (:doc:`estrategia documental </engineering/documentation-strategy>`, §23)
+     - Pendiente de la instrucción actual: los lectores comunes (``source_documents``, ``markdown_reader``) y los verificadores de requisitos y de cumplimiento siguen leyendo Markdown en sus pruebas; retirarlo o justificar una responsabilidad vigente (propuesta de la estrategia documental, §23)
+   * - I140-131
+     - 1.4.0, §131
+     - Actividad
+     - Verificar los literales técnicos en la fuente RST y en el HTML, sin declarar preservado un literal alterado por la tipografía
+     - Arquitectura documental
+     - ``SATISFIED``
+     - E5 (``1e79134``): 21 440 literales, 0 alteraciones significativas (:download:`evidencia <../quality/experiments/technical-literals.json>`); límites declarados en la :doc:`estrategia documental </engineering/documentation-strategy>`, §23 (39 títulos de flujo, 1 negrita del registro de ejecuciones, 43 textos de enlace)
+     - —
+   * - I140-132
+     - 1.4.0, §132
+     - Obligación
+     - PlantUML como herramienta de diagramación, sin Mermaid nuevo y con los diagramas activos sustituidos (AC-07)
+     - Arquitectura documental
+     - ``SATISFIED``
+     - 0 bloques ``.. mermaid::`` en ``doc/`` y una directiva ``mermaid`` hace fallar la construcción (``261d966``); :doc:`estándar RST </standards/rst-representation>`, §10 (``37af96b``)
+     - —
+   * - I140-133
+     - 1.4.0, §133
+     - Actividad
+     - Inventariar los diagramas (ubicación, identidad, propósito, autoridad, tipo, nivel, elementos, relaciones, estado, consumidores, fuente, disposición) sin suponer que todos son UML
+     - Arquitectura documental
+     - ``PARTIAL``
+     - Población real 22 (19 sustituidos y 3 rehechos por el análisis: :doc:`estrategia documental </engineering/documentation-strategy>`, §24); el inventario por diagrama con sus campos y las divergencias no corregidas constan solo en los hallazgos del agente, fuera del repositorio
+     - Pendiente de la instrucción actual: asentar en la estrategia documental, §24, el inventario de los 22 diagramas y las divergencias registradas y no corregidas (dependencias de la Parte 1 frente al código, contratos de la Parte 1, ciclo de vida del análisis §13.13)
+   * - I140-134
+     - 1.4.0, §134
+     - Restricción
+     - Reconciliar el significado de cada diagrama antes de sustituirlo, documentar las correcciones semánticas y no introducir arquitectura futura
+     - Arquitectura documental
+     - ``SATISFIED``
+     - Correcciones documentadas en los commits ``426c4f1`` (UC significativos), ``5a6d850`` (U13 a U16), ``6e07dff`` (transición recuperada), ``4b04100`` (mensajes asíncronos, padre opcional) y ``7530409`` (dirección de flechas); sin elementos de arquitectura nuevos
+     - —
+   * - I140-135
+     - 1.4.0, §135
+     - Restricción
+     - Usar los mecanismos PlantUML existentes sin redesarrollar adquisición, prerenderizado ni verificación
+     - Herramientas de ingeniería
+     - ``SATISFIED``
+     - ``plantuml.py``, ``acquire_plantuml.py``, ``render_diagrams.py`` y ``check_diagrams.py`` sin cambios salvo la exclusión de ``doc/_build`` en ``check_diagrams`` (``7eae489``, con prueba)
+     - —
+   * - I140-136
+     - 1.4.0, §136; reiterada con cambio de alcance en §19, §62, §66, §86, §96 y §98
+     - Restricción
+     - Representar en PlantUML los modelos de análisis que lo requieran (contexto, actividades, casos de uso, clases conceptuales, estados, secuencias) con el nivel de análisis y sin diagramas para aumentar su número
+     - Modelos de análisis
+     - ``SATISFIED``
+     - 13 diagramas de análisis nuevos, cada uno con su pregunta: contexto (``66018fc``), dos de actividades (``62dd5c0``), tres vistas conceptuales sin métodos ni persistencia (``7c51a1a``), cuatro de estados y tres de secuencia (``e381ff7``)
+     - —
+   * - I140-137
+     - 1.4.0, §137; reiterada con cambio de alcance en §138
+     - Obligación
+     - Preservar fuentes ``.puml`` y SVG generados con su correspondencia y cualificar sintaxis, renderizado, ausencia de errores, referencias, legibilidad, significado y nivel, sin usar solo el código de Sphinx
+     - Arquitectura documental
+     - ``SATISFIED``
+     - ``check_diagrams``: 32 fuentes y 32 SVG con sello de la fuente, 0 problemas (gate ``docs``); revisión visual y comparación de etiquetas y aristas de los 19 sustituidos registradas por el agente; DN-08 (:doc:`normativa </standards/index>`, §11)
+     - —
+   * - I140-139
+     - 1.4.0, §139
+     - Obligación
+     - Retirar Mermaid (directivas, extensión, dependencias, configuración, referencias, herramientas, pruebas y documentación metodológica) sin mantenerlo como segundo mecanismo
+     - Sphinx
+     - ``SATISFIED``
+     - ``261d966``: ``sphinxcontrib-mermaid`` y PyYAML fuera de ``pyproject.toml`` y ``uv.lock``; ``conf.py`` sin ``mermaid_version`` ni gancho; lector y estándar RST sin la directiva; prueba de construcción; control discriminante en la :doc:`estrategia documental </engineering/documentation-strategy>`, §24
+     - —
+   * - I140-141
+     - 1.4.0, §141
+     - Obligación
+     - Los binarios administrados de FFmpeg no permanecen físicamente dentro del repositorio fuente (``.gitignore`` no basta)
+     - FFmpeg
+     - ``SATISFIED``
+     - ``third_party/ffmpeg/`` solo contiene ``SOURCE.md`` en ``261d966`` y en el clon de la coordinación (``ls``, ``git ls-files``); build trasladada (``c2354f2``; :doc:`registro de dependencias </engineering/dependency-register>`, §5)
+     - —
+   * - I140-143
+     - 1.4.0, §143
+     - Restricción
+     - Investigar los mecanismos de adquisición y resolución de FFmpeg y la ubicación externa de PlantUML, sin un administrador universal de dependencias
+     - FFmpeg
+     - ``SATISFIED``
+     - :doc:`ADR-0039 </architecture/decisions/adr-0039-ffmpeg-build-in-user-data-directory>`, contexto y alternativas; ningún mecanismo general de dependencias
+     - —
+   * - I140-144
+     - 1.4.0, §144
+     - Restricción
+     - Ubicación externa por plataforma, diferenciando instalación, caché, configuración, manifiesto, datos y temporales, sin ``vendor/`` ni otro directorio ignorado del repositorio y comprobando la ruta resuelta
+     - FFmpeg
+     - ``SATISFIED``
+     - :doc:`registro de dependencias </engineering/dependency-register>`, §5: ``<datos del usuario>/ehangor/ffmpeg/``; la obtención rechaza un destino que resuelto cae en el proyecto (pruebas ``test_folder_inside_the_repository_is_rejected_before_writing`` y ``test_link_that_resolves_into_the_repository_is_rejected``)
+     - —
+   * - I140-145
+     - 1.4.0, §145; reiterada con cambio de alcance en §142
+     - Restricción
+     - Preservar el contrato de resolución (configuración, precedencia, validación, ausencia, errores) sin cambiar opciones ni buscar dentro del repositorio
+     - FFmpeg
+     - ``SATISFIED``
+     - Orden ``ffmpeg_path``, build gestionada, ``PATH`` y errores sin cambios (``test_file_system_ffmpeg_locator.py`` sin cambios); la ubicación anterior no se busca (:doc:`registro de dependencias </engineering/dependency-register>`, §5)
+     - —
+   * - I140-146
+     - 1.4.0, §146
+     - Actividad
+     - Trasladar la build interna: identidad, procedencia, integridad, destino, traslado, resolución, pruebas, funcionamiento, independencia del árbol anterior y retirada segura, sin perder procedencia ni licencia
+     - FFmpeg
+     - ``SATISFIED``
+     - :doc:`registro de dependencias </engineering/dependency-register>`, §5 (verificación contra el manifiesto, copia idéntica, «already present and verified» dos veces, pruebas antes y después de retirar la carpeta interna); manifiesto y licencia conservados en ``third_party/ffmpeg/SOURCE.md``
+     - —
+   * - I140-147a
+     - 1.4.0, §147
+     - Obligación
+     - Demostrar adquisición reproducible, integridad, idempotencia, resolución externa, ausencia de binarios, comportamiento ante ausencia, opciones conservadas, pruebas e independencia de clones
+     - FFmpeg
+     - ``SATISFIED``
+     - ``tests/command_line/test_ffmpeg_locations.py`` (8 pruebas nuevas) y pruebas de la obtención (``c2354f2``); :doc:`registro de dependencias </engineering/dependency-register>`, §5; :doc:`modelo de verificación </quality/verification-model>`, §12.6
+     - —
+   * - I140-147b
+     - 1.4.0, §147
+     - Restricción
+     - No declarar verificada en Windows la ubicación nueva si el entorno no permite ejecutarla, sin iniciar la campaña general
+     - FFmpeg
+     - ``PARTIAL``
+     - La rama de Windows (``%LOCALAPPDATA%``) se prueba con entradas simuladas; las tres pruebas ``windows`` no se ejecutaron y no se declara la verificación nativa (:doc:`ADR-0039 </architecture/decisions/adr-0039-ffmpeg-build-in-user-data-directory>`)
+     - Bloqueo real: el entorno de ejecución es Linux; la verificación nativa (arranque de ffmpeg y ffprobe desde la ubicación nueva) corresponde a la campaña de Windows, que la instrucción no autoriza
+   * - I140-149a
+     - 1.4.0, §149
+     - Obligación
+     - Agentes y subagentes solo en VM-a753 con los mecanismos nativos, sin implementar un sistema de agentes (AC-02, confirmada por la 1.4.0)
+     - Agentes
+     - ``SATISFIED``
+     - Ramas ``ws/plantuml``, ``ws/ffmpeg``, ``ws/markdown``, ``ws/business``, ``ws/domain`` y ``ws/requirements`` integradas en ``f3db241``, ``9a40eff``, ``ebd01d4``, ``9ff4242``, ``c14baba`` y ``5dc917c``; ningún archivo de plataforma de agentes en el repositorio; :doc:`coordinación de agentes </project-management/agent-coordination>`, §1 (``f5394da``)
+     - —
+   * - I140-149b
+     - 1.4.0, §149
+     - Restricción
+     - La autorización no se extiende a otras VM, proyectos ni repositorios (AC-02)
+     - Agentes
+     - ``NOT_VERIFIED``
+     - Indicio, no prueba: los repositorios de referencia no tienen cambios atribuibles a esta ejecución
+     - Evidencia insuficiente: un uso en otra VM o proyecto no deja rastro en este repositorio
+   * - I140-150
+     - 1.4.0, §150
+     - Obligación
+     - El coordinador conserva la responsabilidad del resultado integrado sin delegarla con las actividades
+     - Agentes
+     - ``SATISFIED``
+     - Integraciones con conflictos nombrados en sus mensajes (``9a40eff``, ``9ff4242``, ``c14baba``, ``5dc917c``, ``ebd01d4``); visión y retirada de Mermaid en commits de la coordinación (``944ffd0``, ``261d966``); la publicación se evalúa en I140-181b
+     - —
+   * - I140-151
+     - 1.4.0, §151; reiterada con cambio de alcance en §152 y §167
+     - Obligación
+     - Planificación dinámica ``Plan → Execute → Observe → RePlan → Verify`` y descomposición objetivo, obligación, actividad, operación, criterio y evidencia, sin una tarea por apartado ni repetir lo que no funciona
+     - Planificación
+     - ``SATISFIED``
+     - :doc:`coordinación de agentes </project-management/agent-coordination>`, §3; replanificación comprobable: colisión de ADR resuelta renumerando (``4ebff10``), Mermaid retirado después de rehacer los diagramas del análisis (``261d966``), propuestas de los agentes aplicadas por la coordinación (``944ffd0``); esta matriz agrupa los 233 apartados por obligación (§5.1)
+     - —
+   * - I140-153
+     - 1.4.0, §153
+     - Obligación
+     - Respetar las dependencias metodológicas sin cadena rígida ni frentes sin sus entradas
+     - Planificación
+     - ``SATISFIED``
+     - Visión 2.0 y análisis estratégico (``0f844b6``, ``2a3a95b``) antes de las ramas de negocio, dominio y requisitos, creadas desde ``0f844b6``; correcciones técnicas desde ``7f88cfd`` en paralelo (§200)
+     - —
+   * - I140-155
+     - 1.4.0, §155; reiterada con cambio de alcance en §157
+     - Obligación
+     - Asignaciones acotadas con objetivo, obligaciones, responsabilidad, alcance, restricciones, entradas, contexto, referencias, mecanismos existentes, autoridades, dependencias, condiciones, resultados, criterios y evidencia
+     - Agentes
+     - ``SATISFIED``
+     - Comprobable: contrato de asignación en la :doc:`coordinación de agentes </project-management/agent-coordination>`, §4; archivos disjuntos por rama salvo los registros compartidos (I140-158). Declarado: el texto de cada encargo, fuera del repositorio por diseño
+     - —
+   * - I140-156
+     - 1.4.0, §156
+     - Obligación
+     - Contexto en tres niveles (común, específico y bajo demanda), sin entregar toda la instrucción a cada agente ni duplicar investigaciones
+     - Agentes
+     - ``SATISFIED``
+     - Comprobable: niveles en la :doc:`coordinación de agentes </project-management/agent-coordination>`, §4. Declarado: el contexto común y el específico del análisis (tabla de propietarios), fuera del repositorio por diseño
+     - —
+   * - I140-158
+     - 1.4.0, §158
+     - Restricción
+     - Propietarios de modificación para las autoridades compartidas (registro de decisiones incluido), sin modificaciones concurrentes no coordinadas
+     - Agentes
+     - ``NONCOMPLIANT``
+     - Hecho: ``ws/ffmpeg`` y ``ws/markdown``, desde ``7f88cfd``, registraron cada uno un ADR-0039 distinto en el registro de decisiones; la colisión se corrigió antes de integrar renumerando el de ``ws/markdown`` a ADR-0040 (``4ebff10``). La tabla de propietarios del análisis no incluía el registro de decisiones. Las demás autoridades compartidas cambiaron solo por su propietario; la matriz de disposición admitía filas de cualquiera por regla
+     - Acción correctiva: renumeración antes de integrar (``4ebff10``), sin reescribir historia y sin pérdida. Registro en la tabla de incumplimientos (§5.3)
+   * - I140-160
+     - 1.4.0, §160; reiterada con cambio de alcance en §161 y §165
+     - Obligación
+     - Cada agente guarda progresivamente sus resultados (fuentes, rutas, commits, hallazgos, contradicciones, hipótesis, decisiones, cambios, limitaciones y trabajo restante) y entrega propuestas cuando no tiene autoridad, con fronteras recuperables
+     - Agentes
+     - ``SATISFIED``
+     - Procedimiento en la :doc:`coordinación de agentes </project-management/agent-coordination>`, §5 (``f5394da``); nueve archivos de hallazgos con hitos sucesivos y propuestas para autoridades ajenas, aplicadas en parte por la coordinación (``944ffd0``, ``5dc917c``). La durabilidad de lo que solo consta en ellos se evalúa en I140-196
+     - —
+   * - I140-162
+     - 1.4.0, §162; reiterada con cambio de alcance en §164
+     - Obligación
+     - Ejecución no bloqueante con la concurrencia que permiten dependencias y recursos, sin número fijo de agentes ni paralelismo a costa de la consistencia
+     - Agentes
+     - ``SATISFIED``
+     - Tres frentes de corrección desde ``7f88cfd`` en paralelo con la visión; tres de análisis desde ``0f844b6``; integraciones a medida que terminaban (``f3db241`` a ``ebd01d4``)
+     - —
+   * - I140-163
+     - 1.4.0, §163
+     - Actividad
+     - Ante un agente que espera una autorización, detectar, identificar la operación, resolver dentro de la autoridad y reanudar o reasignar sin eludir controles
+     - Agentes
+     - ``NOT_VERIFIED``
+     - Procedimiento en la :doc:`coordinación de agentes </project-management/agent-coordination>`, §5 (``f5394da``)
+     - Evidencia no localizada: no consta si en esta ejecución un agente quedó esperando una autorización; si no ocurrió, la obligación no llegó a activarse
+   * - I140-166
+     - 1.4.0, §166
+     - Obligación
+     - Verificación por actividad ``Generate → Self-Review → Verify → Correct → Re-Verify → Integrate`` con verificador independiente cuando corresponda, sin corregir en silencio lo auditado
+     - Verificación y evidencia
+     - ``PARTIAL``
+     - Cada rama de agente pasó las siete verificaciones sobre su último commit antes de integrarse (``055bd67``, ``0015415``, ``514685a``, ``8047b13``, ``1df2327``, ``31723ca``, según sus hallazgos) y corrigió sus defectos en commits propios (``3e050d4``, ``82a62e2``, ``0015415``)
+     - Pendiente de la instrucción actual: verificación independiente de los resultados (I140-188 e I140-190)
+   * - I140-168
+     - 1.4.0, §168
+     - Restricción
+     - Sin ``--no-verify`` para el coordinador, los agentes, worktrees, clones auxiliares ni simulaciones, preservando las medidas del incidente histórico
+     - Gestión de configuración
+     - ``NOT_VERIFIED``
+     - Indicio, no prueba: los 57 commits de ``7f88cfd..261d966`` cumplen las reglas del validador (asunto, autoría, sin trailers) y ningún archivo de hallazgos registra su uso; medidas del incidente de la 1.3.0 en la :doc:`coordinación de agentes </project-management/agent-coordination>`, §5
+     - Evidencia insuficiente: omitir los hooks no deja rastro en Git
+   * - I140-170
+     - 1.4.0, §170; reiterada con cambio de alcance en §169
+     - Restricción
+     - Actualizar el procedimiento de agentes en su autoridad, sin documentos por técnica ni scheduler, base de datos, claims, mensajería, memoria, runtime u observabilidad propios
+     - Agentes
+     - ``SATISFIED``
+     - :doc:`coordinación de agentes </project-management/agent-coordination>` actualizada (``f5394da``), con la evaluación de agentes del §169; ningún mecanismo de esa lista en el repositorio
+     - —
+   * - I140-171
+     - 1.4.0, §171
+     - Restricción
+     - Usar los siete estándares vigentes en su ubicación real sin reelaborarlos
+     - Normativa propia
+     - ``SATISFIED``
+     - Siete estándares en ``doc/standards/``, actualizados en su lugar (``37af96b``, ``0eed0f5``, ``1e79134``, ``261d966``)
+     - —
+   * - I140-172
+     - 1.4.0, §172
+     - Obligación
+     - Reconciliar las decisiones vigentes (RST, PlantUML, retirada de Mermaid y MyST, reutilización, identidad, agentes, hallazgos, análisis frente a diseño, independencia de referencias) sin aprobar condiciones no revisadas
+     - Normativa propia
+     - ``SATISFIED``
+     - :doc:`estándar RST </standards/rst-representation>`, §1 (solo RST, R16) y §10 (PlantUML único); DN-08 (:doc:`normativa </standards/index>`); :doc:`inventario de referencias </knowledge-base/research/reference-inventory>`; :doc:`coordinación de agentes </project-management/agent-coordination>`; los estándares siguen «revisados», no aprobados
+     - —
+   * - I140-173
+     - 1.4.0, §173
+     - Obligación
+     - Corregir los defectos de los contratos que afecten la actividad actual sin otra auditoría general
+     - Productos de trabajo
+     - ``PARTIAL``
+     - :doc:`modelo de productos </knowledge-base/methodology/work-product-model>`, §11 y §12.1 a §12.3 corregidos con la población real (``e03fb43``)
+     - Pendiente de la instrucción actual: el mismo modelo sigue describiendo el requisito de stakeholder como inexistente o con ejemplo sintético (§2, §5, §21, §23, §24 y §26), contradicho por el catálogo de la 1.4.0
+   * - I140-174
+     - 1.4.0, §174
+     - Restricción
+     - Usar las plantillas existentes sin una plantilla por documento
+     - Productos de trabajo
+     - ``SATISFIED``
+     - Ninguna plantilla nueva; ``templates/finding.rst`` solo cambia la forma de un literal (``1e79134``)
+     - —
+   * - I140-176
+     - 1.4.0, §176
+     - Actividad
+     - Reconciliación focalizada de las obligaciones relacionadas con visión, negocio, interesados, dominio, terminología, RST, Mermaid, PlantUML, FFmpeg, reutilización, agentes, evidencia y publicación, sin auditar las 689
+     - Reconciliación de instrucciones
+     - ``SATISFIED``
+     - Esta matriz: filas anteriores revisadas y cambios autorizados AC-07 y AC-08 (§6, fila de la 1.4.0)
+     - —
+   * - I140-177
+     - 1.4.0, §177
+     - Actividad
+     - Reconocer los acontecimientos de cierre anteriores con evidencia, sin mantener pendiente lo demostrado ni fabricar evidencia
+     - Reconciliación de instrucciones
+     - ``SATISFIED``
+     - Publicación de la 1.3.0 registrada (``1d00df7``): ``develop`` = ``origin/develop`` = ``7f88cfd``; obligaciones de cierre de la 1.3.0 resueltas o ``NOT_VERIFIED`` con su causa
+     - —
+   * - I140-178
+     - 1.4.0, §178
+     - Actividad
+     - Preservar los incumplimientos históricos con causa, consecuencia, acciones, resolución, pendiente y aplicabilidad, sin borrarlos ni mantener abiertos los resueltos
+     - Reconciliación de instrucciones
+     - ``SATISFIED``
+     - §5.3: I100-33 (FR, abierto por AC-03), I111-89b, I120-05a, I121-30 e I130-07b resueltos, con su aplicabilidad actualizada a la 1.4.0
+     - —
+   * - I140-179a
+     - 1.4.0, §179
+     - Restricción
+     - Sin ``report-1-4-0``, informes por fecha o sesión, matrices por instrucción ni visiones versionadas por instrucción
+     - Condiciones de cierre
+     - ``SATISFIED``
+     - ``git ls-files``: ningún ``report-1-4-0`` ni documento de visión o matriz nuevo; ``check_report_identity`` en el gate ``docs``. Evaluada sobre ``261d966``; se recomprueba en la configuración publicada (I140-195).
+     - —
+   * - I140-179b
+     - 1.4.0, §179
+     - Actividad
+     - Registrar la ejecución en el registro de ejecuciones
+     - Condiciones de cierre
+     - ``PENDING``
+     - :doc:`registro de ejecuciones </project-management/execution-register>`: sin RUN-1.4.0 en ``261d966``
+     - Pendiente de la instrucción actual: RUN-1.4.0 con configuración, agentes, incidencias y evidencia de cierre
+   * - I140-180
+     - 1.4.0, §180
+     - Actividad
+     - Mantener una frontera persistente (objetivo, configuración, visión, decisiones, hallazgos, productos, agentes, dependencias, resultados, pendientes, bloqueos y próxima actividad)
+     - Planificación
+     - ``PENDING``
+     - :doc:`plan de continuidad </project-management/continuity-plan>`: sin sección de la 1.4.0 en ``261d966``
+     - Pendiente de la instrucción actual: frontera de continuación de la 1.4.0 en el plan de continuidad
+   * - I140-181a
+     - 1.4.0, §181
+     - Restricción
+     - Preservar ``main`` sin promoverlo
+     - Publicación
+     - ``SATISFIED``
+     - ``main`` = ``origin/main`` = ``2409ffe`` (2026-11-28). Evaluada sobre ``261d966``; se recomprueba en la configuración publicada (I140-195).
+     - —
+   * - I140-181b
+     - 1.4.0, §181; reiterada en §205 y §215
+     - Actividad
+     - Integrar los resultados cualificados en ``develop`` y publicarlos
+     - Publicación
+     - ``PENDING``
+     - ``develop`` = ``origin/develop`` = ``7f88cfd`` (sin la 1.4.0)
+     - Pendiente de la instrucción actual: integración y publicación tras la verificación integral y las auditorías
+   * - I140-182
+     - 1.4.0, §182; reiterada con cambio de alcance en §183
+     - Actividad
+     - Comprobar las ramas remotas pendientes (ascendencia, commits exclusivos, estado, disposición) y cerrar las concluidas sin repetir indefinidamente una eliminación rechazada
+     - Publicación
+     - ``PENDING``
+     - Siguen en ``origin`` las cuatro ramas históricas (``git branch -a``); disposición anterior en el :doc:`registro de ramas </project-management/repository-branches>`
+     - Pendiente de la instrucción actual: recomprobar ascendencia y disposición, reintentar una vez el borrado remoto si las condiciones cambiaron y cerrar las ramas ``ws/*`` y la rama de trabajo
+   * - I140-184
+     - 1.4.0, §184
+     - Restricción
+     - Preservar las decisiones de protección de ramas sin introducir políticas no autorizadas
+     - Publicación
+     - ``SATISFIED``
+     - DN-09 sigue pendiente (:doc:`normativa </standards/index>`, §11); ningún cambio de protección propuesto ni aplicado en esta ejecución
+     - —
+   * - I140-185
+     - 1.4.0, §185
+     - Restricción
+     - Commits diferenciados por responsabilidad, sin mezclar cambios semánticos y físicos, con la autoría vigente y sin push forzado ni ``--reset-author``
+     - Gestión de configuración
+     - ``SATISFIED``
+     - 57 commits de ``7f88cfd..261d966`` con autor Nestor Monroy y committer jcg-admin (``git log --format``); traslado y restauración del material de terceros separados (``ad28525``, ``e196d0b``); referencias remotas sin cambios. Evaluada sobre ``261d966``; se recomprueba en la configuración publicada (I140-195).
+     - —
+   * - I140-186a
+     - 1.4.0, §186
+     - Actividad
+     - Comprobaciones acotadas durante las actividades y verificaciones tras cada integración
+     - Verificación y evidencia
+     - ``SATISFIED``
+     - Comprobaciones acotadas y siete verificaciones registradas por cada agente; conflictos de integración resueltos con la vista regenerada (mensajes de ``9a40eff`` a ``ebd01d4``)
+     - —
+   * - I140-186b
+     - 1.4.0, §186; reiterada en §204
+     - Actividad
+     - Verificación integral al finalizar
+     - Verificación y evidencia
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: siete verificaciones y construcción documental sobre la configuración final, con registro durable
+   * - I140-187
+     - 1.4.0, §187
+     - Obligación
+     - Preservar el código de salida real y tratar cada error (identificar, clasificar, corregir, repetir, preservar evidencia) sin ocultarlo ni paralizar lo independiente
+     - Verificación y evidencia
+     - ``SATISFIED``
+     - Errores corregidos en commits propios: subrayado que rompía ``sphinx -W`` (``3e050d4``), copias de ``doc/_build`` en ``check_links`` (``82a62e2``) y en ``check_diagrams`` (``7eae489``), fila de disposición exigida por el gate (``0015415``)
+     - —
+   * - I140-188
+     - 1.4.0, §188; reiterada en §204
+     - Actividad
+     - Auditoría metodológica independiente de visión, necesidades, estados actual y futuro, objetivos, valor, interesados, alcance, procesos, capacidades, modelo, diccionario, estados, interacciones, reglas, BReq, StReq y trazabilidad, más allá de archivos y encabezados
+     - Verificación y evidencia
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: auditoría independiente sobre la configuración integrada, con las preguntas del §189
+   * - I140-190
+     - 1.4.0, §190
+     - Actividad
+     - Auditoría documental y técnica (RST, Markdown, MyST, Mermaid, PlantUML, referencias, navegación, Sphinx, FFmpeg, herramientas, pruebas, hooks y Git)
+     - Verificación y evidencia
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: auditoría técnica independiente sobre la configuración integrada
+   * - I140-191
+     - 1.4.0, §191
+     - Actividad
+     - Corregir los hallazgos de QA con criterio, asignación, evidencia, nueva verificación y plan actualizado, distinguiendo defectos de optimizaciones
+     - Verificación y evidencia
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: depende de los hallazgos de I140-188 e I140-190
+   * - I140-192
+     - 1.4.0, §192
+     - Obligación
+     - Controles discriminantes de los mecanismos nuevos o corregidos sin alterar expectativas
+     - Pruebas
+     - ``SATISFIED``
+     - ``check_diagrams`` (``7eae489``) y ``check_links`` (``82a62e2``) con prueba que falla sin la corrección; guarda de la obtención de FFmpeg con prueba de enlace simbólico (``c2354f2``); retirada de Mermaid con control discriminante (:doc:`estrategia documental </engineering/documentation-strategy>`, §24)
+     - —
+   * - I140-193
+     - 1.4.0, §193
+     - Restricción
+     - Preservar la población funcional y dar pruebas pertinentes a las modificaciones de FFmpeg, sin tratar las de infraestructura como capacidades
+     - Pruebas
+     - ``SATISFIED``
+     - Producto: 569 pruebas recogidas sobre ``261d966`` (561 de la referencia y 8 de ``test_ffmpeg_locations.py``; ``run_checks``, población ``product``); ninguna capacidad funcional nueva
+     - —
+   * - I140-194
+     - 1.4.0, §194; reiterada en §204
+     - Actividad
+     - Verificar la configuración final desde un clon limpio (instalación, dependencias, FFmpeg externo, construcción, PlantUML, hooks, herramientas, pruebas e independencia de referencias)
+     - Clon limpio
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: clon limpio de la configuración final con registro durable
+   * - I140-195
+     - 1.4.0, §195
+     - Actividad
+     - Identificar los commits examinado, integrado y publicado con sus resultados y limitaciones, sin cadenas indefinidas de commits de evidencia
+     - Condiciones de cierre
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: registrar las tres configuraciones al cerrar y recomprobar en la publicada las restricciones evaluadas sobre ``261d966``
+   * - I140-196
+     - 1.4.0, §196
+     - Obligación
+     - Evidencia durable (fuente, comando, código, commit, rama, entorno, población, exclusiones, resultado, fecha, limitaciones) sin información indispensable solo en ubicaciones temporales ni duplicada
+     - Verificación y evidencia
+     - ``PARTIAL``
+     - Registros durables de la 1.4.0: ``technical-literals.json`` y ``predecessor-inventory-conversion.json``; traslado de FFmpeg en el :doc:`registro de dependencias </engineering/dependency-register>`, §5
+     - Pendiente de la instrucción actual: evidencia de cierre, y asentar en sus autoridades o en la continuidad las propuestas y hallazgos que solo constan en los archivos de hallazgos de ``/tmp``
+   * - I140-218
+     - 1.4.0, §218; reiterada con cambio de alcance en §165, §169 y §219 a §222
+     - Entregable
+     - Métricas reales de análisis, documentación, agentes, reutilización y pruebas (inicial, final, cualificada, pendiente), sin cantidades como objetivo ni resultados inventados
+     - Condiciones de cierre
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: se entregan en la respuesta final con las poblaciones de la configuración publicada
+   * - I140-223
+     - 1.4.0, §223; reiterada con cambio de alcance en §224 a §229
+     - Entregable
+     - Respuesta final al Responsable con la visión y sus cambios, el análisis del negocio, el dominio (Project, Collection, Library, Job, Execution, Attempt, Workflow, Media, Artifact), requisitos y trazabilidad, correcciones técnicas, agentes y referencias, publicación y continuidad, sin informe versionado
+     - Condiciones de cierre
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: respuesta de cierre
+   * - I140-230
+     - 1.4.0, §230
+     - Criterio
+     - Veredicto de la ejecución con el vocabulario del §230, sin ocultar trabajo corregible tras un veredicto de completitud
+     - Condiciones de cierre
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: veredicto al cierre, con las obligaciones de esta matriz
+   * - I140-232a
+     - 1.4.0, §232
+     - Actividad
+     - Determinar las condiciones reales para iniciar la 1.5.0
+     - Planificación
+     - ``PARTIAL``
+     - :doc:`trazabilidad </requirements/traceability>`, §10: información y condiciones para la reconciliación semántica de la 1.5.0 (``713059e``)
+     - Pendiente de la instrucción actual: determinación contrastada con la auditoría independiente en el plan de continuidad (regla preventiva de I111-89b)
+   * - I140-232b
+     - 1.4.0, §232; reiterada en §233
+     - Restricción
+     - No iniciar la 1.5.0
+     - Planificación
+     - ``SATISFIED``
+     - Sin ramas, commits ni autoridades de la 1.5.0 en ``7f88cfd..261d966``. Evaluada sobre ``261d966``; se recomprueba en la configuración publicada (I140-195).
      - —
 
 .. compliance-obligations:end
@@ -6806,6 +8080,426 @@ Los tratamientos «Reiterada» se revisaron uno a uno en la 1.2.1 (§91) contra 
      - Preservación del alcance (criterio)
      - Sin obligación propia: criterio que reitera obligaciones
      - I130-06, I130-52, I130-118, I130-44
+   * - I140-01
+     - 1.4.0, §1
+     - Objetivo principal
+     - Sin obligación propia: contexto
+     - Visión como autoridad de dirección → I140-24 a I140-32; ehangor sigue en análisis → I140-06
+   * - I140-03
+     - 1.4.0, §3
+     - Objetivos específicos
+     - Sin obligación propia: contexto
+     - Los treinta y cuatro objetivos se desarrollan en los §9 a §232
+   * - I140-04
+     - 1.4.0, §4
+     - Principios rectores
+     - Sin obligación propia: contexto
+     - Se aplican en las obligaciones de cada parte; reutilización → I140-116; verificación antes de integrar → I140-166
+   * - I140-05
+     - 1.4.0, §5
+     - Actividades autorizadas
+     - Sin obligación propia: contexto
+     - Agentes → I140-149a; FFmpeg → I140-141 a I140-147b; publicación → I140-181b
+   * - I140-07
+     - 1.4.0, §7
+     - Identidad del producto
+     - Reiterada
+     - I100-03a, I100-03b, I110-03a, I110-03b, I111-04
+   * - I140-18
+     - 1.4.0, §18
+     - BABOK: análisis de requisitos y definición del diseño
+     - Reiterada con cambio de alcance
+     - I140-13 (fundamentos recuperados para el nivel de negocio) e I140-06 (sin selección de soluciones técnicas)
+   * - I140-19
+     - 1.4.0, §19
+     - UML en 24 horas y GRAPPLE
+     - Reiterada con cambio de alcance
+     - I140-13 (fundamentos) e I140-136 (diagramas de análisis antes que técnicos)
+   * - I140-20
+     - 1.4.0, §20
+     - RUP
+     - Reiterada con cambio de alcance
+     - I140-13 (sin adopción mecánica) e I140-02 (sin documentos por catálogo)
+   * - I140-21
+     - 1.4.0, §21
+     - BPM CBOK
+     - Reiterada con cambio de alcance
+     - I140-13 e I140-64 (niveles de proceso)
+   * - I140-22
+     - 1.4.0, §22
+     - COSMIC
+     - Reiterada con cambio de alcance
+     - I140-13 (conocimiento preservado; ningún dimensionamiento)
+   * - I140-29
+     - 1.4.0, §29
+     - Necesidad antes que solución
+     - Reiterada con cambio de alcance
+     - I140-28 (no confundir necesidades con abstracciones propuestas)
+   * - I140-33
+     - 1.4.0, §33
+     - Criterios de aceptación de la visión
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I140-25, I140-31 e I140-188 (la cualificación no se declara por modificar el archivo)
+   * - I140-41
+     - 1.4.0, §41
+     - Fuentes de necesidades
+     - Reiterada con cambio de alcance
+     - I140-17 (fuentes primarias frente a inferencias; nada fabricado)
+   * - I140-54
+     - 1.4.0, §54
+     - Contrato de stakeholder
+     - Reiterada con cambio de alcance
+     - I140-53
+   * - I140-62
+     - 1.4.0, §62
+     - Diagramas de contexto
+     - Reiterada con cambio de alcance
+     - I140-58 e I140-136
+   * - I140-66
+     - 1.4.0, §66
+     - Diagramas de actividades
+     - Reiterada con cambio de alcance
+     - I140-136
+   * - I140-68
+     - 1.4.0, §68
+     - Naturaleza de una capacidad
+     - Sin obligación propia: contexto
+     - Definición aplicada en I140-69 e I140-70
+   * - I140-73
+     - 1.4.0, §73
+     - Procesamiento local y modelos
+     - Reiterada con cambio de alcance
+     - I140-72
+   * - I140-75
+     - 1.4.0, §75
+     - Objetivo del modelo conceptual
+     - Sin obligación propia: contexto
+     - I140-76 a I140-87
+   * - I140-79
+     - 1.4.0, §79
+     - Ejemplos y contraejemplos de organización
+     - Reiterada con cambio de alcance
+     - I140-78
+   * - I140-83
+     - 1.4.0, §83
+     - Cardinalidad
+     - Reiterada con cambio de alcance
+     - I140-82
+   * - I140-86
+     - 1.4.0, §86
+     - Diagramas de clases conceptuales
+     - Reiterada con cambio de alcance
+     - I140-136
+   * - I140-90
+     - 1.4.0, §90
+     - Correspondencia terminológica
+     - Reiterada con cambio de alcance
+     - I140-89
+   * - I140-96
+     - 1.4.0, §96
+     - Diagramas de estados
+     - Reiterada con cambio de alcance
+     - I140-136
+   * - I140-98
+     - 1.4.0, §98
+     - Diagramas de secuencia
+     - Reiterada con cambio de alcance
+     - I140-136
+   * - I140-105
+     - 1.4.0, §105
+     - Contrato de BReq
+     - Reiterada con cambio de alcance
+     - I140-104
+   * - I140-111
+     - 1.4.0, §111
+     - Naturaleza de la trazabilidad
+     - Sin obligación propia: contexto
+     - I140-112 e I140-114
+   * - I140-113
+     - 1.4.0, §113
+     - Autoridad de las relaciones
+     - Reiterada con cambio de alcance
+     - I140-112
+   * - I140-118
+     - 1.4.0, §118
+     - Condiciones de reutilización
+     - Reiterada con cambio de alcance
+     - I140-116
+   * - I140-120
+     - 1.4.0, §120
+     - Aprovechamiento integral de referencias
+     - Reiterada con cambio de alcance
+     - I140-116
+   * - I140-122
+     - 1.4.0, §122
+     - Investigación de pruebas de referencia
+     - Reiterada con cambio de alcance
+     - I140-117
+   * - I140-123
+     - 1.4.0, §123
+     - Referencias disponibles
+     - Reiterada con cambio de alcance
+     - I140-121
+   * - I140-124
+     - 1.4.0, §124
+     - Referencias para análisis del producto
+     - Reiterada con cambio de alcance
+     - I140-37
+   * - I140-126
+     - 1.4.0, §126
+     - Inventario pendiente de Markdown
+     - Reiterada con cambio de alcance
+     - I140-127 e I140-128
+   * - I140-129
+     - 1.4.0, §129
+     - Corpus documental activo
+     - Reiterada con cambio de alcance
+     - I140-125 e I140-128
+   * - I140-138
+     - 1.4.0, §138
+     - Cualificación de diagramas
+     - Reiterada con cambio de alcance
+     - I140-137
+   * - I140-140
+     - 1.4.0, §140
+     - Estado objetivo documental (criterio)
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I140-125, I140-128, I140-130, I140-132, I140-137, I140-139, I140-186b
+   * - I140-142
+     - 1.4.0, §142
+     - Autorización técnica de FFmpeg
+     - Sin obligación propia: contexto
+     - Autoriza I140-141 a I140-147b; preservación del contrato → I140-145
+   * - I140-148
+     - 1.4.0, §148
+     - Criterio de aceptación de FFmpeg
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I140-141, I140-144, I140-145, I140-146, I140-147a, I140-147b
+   * - I140-152
+     - 1.4.0, §152
+     - Descomposición jerárquica
+     - Reiterada con cambio de alcance
+     - I140-151
+   * - I140-154
+     - 1.4.0, §154
+     - Roles
+     - Sin obligación propia: contexto
+     - Roles orientadores; asignación → I140-155; verificación → I140-166
+   * - I140-157
+     - 1.4.0, §157
+     - Descubrimiento de herramientas
+     - Reiterada con cambio de alcance
+     - I140-155 (mecanismos existentes en la asignación) e I140-117
+   * - I140-159
+     - 1.4.0, §159
+     - Autoridad sobre la visión
+     - Reiterada con cambio de alcance
+     - I140-32
+   * - I140-161
+     - 1.4.0, §161
+     - Puntos de recuperación
+     - Reiterada con cambio de alcance
+     - I140-160
+   * - I140-164
+     - 1.4.0, §164
+     - Concurrencia y recursos
+     - Reiterada con cambio de alcance
+     - I140-162
+   * - I140-165
+     - 1.4.0, §165
+     - Control de presupuesto
+     - Reiterada con cambio de alcance
+     - I140-160 (agotamiento sin pérdida de estado) e I140-218 (métricas disponibles)
+   * - I140-167
+     - 1.4.0, §167
+     - Replanificación
+     - Reiterada con cambio de alcance
+     - I140-151
+   * - I140-169
+     - 1.4.0, §169
+     - Evaluación de agentes
+     - Reiterada con cambio de alcance
+     - I140-170 (criterios en la coordinación de agentes) e I140-218
+   * - I140-175
+     - 1.4.0, §175
+     - Proporcionalidad de herramientas
+     - Reiterada con cambio de alcance
+     - I140-117 e I140-02
+   * - I140-183
+     - 1.4.0, §183
+     - Eliminación remota
+     - Reiterada con cambio de alcance
+     - I140-182
+   * - I140-189
+     - 1.4.0, §189
+     - Preguntas de auditoría
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I140-188
+   * - I140-197
+     - 1.4.0, §197
+     - Grupos de trabajo
+     - Sin obligación propia: contexto
+     - Cada grupo se evalúa en sus apartados
+   * - I140-198
+     - 1.4.0, §198
+     - Bloque inicial
+     - Sin obligación propia: contexto
+     - I140-09, I140-10 e I140-151
+   * - I140-199
+     - 1.4.0, §199
+     - Bloque estratégico
+     - Sin obligación propia: contexto
+     - I140-153 e I140-24 a I140-32
+   * - I140-200
+     - 1.4.0, §200
+     - Bloque concurrente de correcciones
+     - Sin obligación propia: contexto
+     - I140-162 e I140-158
+   * - I140-201
+     - 1.4.0, §201
+     - Bloque de análisis del negocio
+     - Sin obligación propia: contexto
+     - I140-43 a I140-74
+   * - I140-202
+     - 1.4.0, §202
+     - Bloque de dominio
+     - Sin obligación propia: contexto
+     - I140-76 a I140-97
+   * - I140-203
+     - 1.4.0, §203
+     - Bloque de requisitos
+     - Sin obligación propia: contexto
+     - I140-99 a I140-115
+   * - I140-204
+     - 1.4.0, §204
+     - Bloque de cualificación
+     - Sin obligación propia: contexto
+     - I140-186b, I140-188, I140-190, I140-191 e I140-194
+   * - I140-205
+     - 1.4.0, §205
+     - Bloque de publicación
+     - Sin obligación propia: contexto
+     - I140-181b, I140-182, I140-179b e I140-180
+   * - I140-206
+     - 1.4.0, §206
+     - Visión y análisis estratégico (criterio)
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I140-24 a I140-32, I140-34 a I140-42, I140-108 e I140-78
+   * - I140-207
+     - 1.4.0, §207
+     - Negocio (criterio)
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I140-39, I140-40, I140-43 a I140-57, I140-63 a I140-72
+   * - I140-208
+     - 1.4.0, §208
+     - Dominio (criterio)
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I140-76 a I140-97 e I140-136
+   * - I140-209
+     - 1.4.0, §209
+     - Requisitos (criterio)
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I140-99 a I140-115 e I140-232a
+   * - I140-210
+     - 1.4.0, §210
+     - Documentación (criterio)
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I140-125, I140-127, I140-128, I140-130, I140-131 e I140-186b
+   * - I140-211
+     - 1.4.0, §211
+     - Diagramas (criterio)
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I140-132 a I140-139
+   * - I140-212
+     - 1.4.0, §212
+     - FFmpeg (criterio)
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I140-141 a I140-147b
+   * - I140-213
+     - 1.4.0, §213
+     - Referencias (criterio)
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I140-116, I140-117, I140-119, I140-121 e I140-37
+   * - I140-214
+     - 1.4.0, §214
+     - Agentes (criterio)
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I140-149a, I140-149b, I140-151, I140-153, I140-155, I140-156, I140-158, I140-160, I140-162, I140-166 e I140-168
+   * - I140-215
+     - 1.4.0, §215
+     - Calidad y Git (criterio)
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I140-186b, I140-188, I140-190, I140-193, I140-194, I140-195, I140-196, I140-181a, I140-181b e I140-182
+   * - I140-216
+     - 1.4.0, §216
+     - Preservación del alcance (criterio)
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I140-06, I140-49, I140-109, I140-147b e I140-119
+   * - I140-217
+     - 1.4.0, §217
+     - Productos de trabajo esperados (criterio)
+     - Sin obligación propia: criterio que reitera obligaciones
+     - Cada producto se evalúa en su obligación (I140-24 a I140-196); no exige 36 archivos
+   * - I140-219
+     - 1.4.0, §219
+     - Métricas de documentación
+     - Reiterada con cambio de alcance
+     - I140-218
+   * - I140-220
+     - 1.4.0, §220
+     - Métricas de agentes
+     - Reiterada con cambio de alcance
+     - I140-218
+   * - I140-221
+     - 1.4.0, §221
+     - Métricas de reutilización
+     - Reiterada con cambio de alcance
+     - I140-218
+   * - I140-222
+     - 1.4.0, §222
+     - Resultados de pruebas
+     - Reiterada con cambio de alcance
+     - I140-218
+   * - I140-224
+     - 1.4.0, §224
+     - Análisis del negocio (respuesta)
+     - Reiterada con cambio de alcance
+     - I140-223
+   * - I140-225
+     - 1.4.0, §225
+     - Modelo del dominio (respuesta)
+     - Reiterada con cambio de alcance
+     - I140-223
+   * - I140-226
+     - 1.4.0, §226
+     - Requisitos y trazabilidad (respuesta)
+     - Reiterada con cambio de alcance
+     - I140-223
+   * - I140-227
+     - 1.4.0, §227
+     - Correcciones técnicas (respuesta)
+     - Reiterada con cambio de alcance
+     - I140-223
+   * - I140-228
+     - 1.4.0, §228
+     - Agentes y referencias (respuesta)
+     - Reiterada con cambio de alcance
+     - I140-223
+   * - I140-229
+     - 1.4.0, §229
+     - Publicación y continuidad (respuesta)
+     - Reiterada con cambio de alcance
+     - I140-223
+   * - I140-231
+     - 1.4.0, §231
+     - Estado objetivo (criterio)
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I140-223 e I140-230 (sin declarar resultados sin evidencia)
+   * - I140-233
+     - 1.4.0, §233
+     - Ejecución integral (criterio)
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I140-24, I140-28, I140-116, I140-125, I140-132, I140-141, I140-149a, I140-181b, I140-232a e I140-232b
 
 .. _project-management-compliance-matrix-42-cambios-autorizados:
 
@@ -6841,7 +8535,7 @@ Un registro por cambio autorizado de una instrucción (1.2.1, §9 y §10; defini
    * - AC-02
      - Sustitución
      - I100-05g, I110-04i, I111-05h, I120-05a
-     - 1.2.1, §6; confirmada por la 1.3.0, §5 y §9
+     - 1.2.1, §6; confirmada por la 1.3.0, §5 y §9, y por la 1.4.0, §5 y §149
      - El Responsable
      - Exclusivamente VM-a753 y el trabajo autorizado de ehangor (investigación, análisis, herramientas de ingeniería, pruebas y auditoría); no amplía el alcance, no autoriza E3 ni la arquitectura técnica futura y no se extiende a otras VM, otros proyectos ni a las restricciones de Kaupamex o Thyrox
      - 1.2.1
@@ -6850,7 +8544,7 @@ Un registro por cambio autorizado de una instrucción (1.2.1, §9 y §10; defini
    * - AC-03
      - Modificación
      - I100-33
-     - 1.1.0, §44; 1.1.1, §71; 1.2.0, §5; 1.2.1, §11
+     - 1.1.0, §44; 1.1.1, §71; 1.2.0, §5; 1.2.1, §11; 1.4.0, §6 y §109
      - El Responsable
      - Aplaza la corrección del catálogo de FR (reconciliación semántica masiva de los 133 FR preliminares); no cambia la obligación de derivar FR verificables ni su veredicto
      - 1.1.0
@@ -6859,7 +8553,7 @@ Un registro por cambio autorizado de una instrucción (1.2.1, §9 y §10; defini
    * - AC-04
      - Sustitución
      - I110-26, I110-30
-     - 1.2.0, §18; confirmada por la 1.2.1, §83
+     - 1.2.0, §18; confirmada por la 1.2.1, §83; reiterada por la 1.4.0, §119
      - El Responsable
      - Thyrox es referencia de conocimiento e implementación y no Provider de ehangor: deja sin efecto la relación Provider–Consumer que la 1.1.0 (§26 y §30) pedía investigar y contratar
      - 1.2.0
@@ -6868,7 +8562,7 @@ Un registro por cambio autorizado de una instrucción (1.2.1, §9 y §10; defini
    * - AC-05
      - Sustitución
      - I121-85
-     - 1.3.0, §38; también §36, §39 y §45
+     - 1.3.0, §38; también §36, §39 y §45; extendida por la 1.4.0, §116 a §121, a todas las referencias
      - El Responsable
      - Disposición de reutilización: se autoriza copiar, trasladar, adaptar e incorporar material propio o con derechos del Responsable (Thyrox incluido) sin usar ``UNLICENSED`` como impedimento; los componentes de terceros conservan sus condiciones. No convierte a Thyrox en Provider (AC-04 sigue)
      - 1.3.0
@@ -6883,10 +8577,28 @@ Un registro por cambio autorizado de una instrucción (1.2.1, §9 y §10; defini
      - 1.3.0
      - —
      - «La reorganización física y la transición controlada a RST quedan expresamente autorizadas» (1.3.0, §50). Las condiciones con «todavía» o «sin migración general» de I111-61, I120-92 e I120-93 regían su propia ejecución y no se registran como cambiadas. El veredicto de la 1.2.0 se conserva
+   * - AC-07
+     - Sustitución
+     - I130-92
+     - 1.4.0, §132 y §139
+     - El Responsable
+     - PlantUML como única herramienta de diagramas de la documentación activa: deja sin efecto la conservación de Mermaid como alternativa (DN-08; I130-92). Los diagramas existentes se reconcilian y sustituyen preservando su significado; no autoriza arquitectura futura (§134)
+     - 1.4.0
+     - —
+     - «Esta disposición sustituye la autorización anterior que permitía conservar Mermaid como alternativa dentro de la documentación activa» (1.4.0, §132); ejecutada en ``426c4f1`` a ``710a983`` y ``261d966`` (estrategia documental, §24). El veredicto de la 1.3.0 se conserva
+   * - AC-08
+     - Modificación
+     - I100-49, I130-80
+     - 1.4.0, §125, §128, §129 y §130
+     - El Responsable
+     - RST como único formato de la documentación canónica activa: ningún Markdown activo en ``doc/``, propio ni de terceros; el material original de referencia se conserva fuera del corpus activo y MyST sale de la construcción. Complementa la transición de la 1.3.0 (§125) y no exige convertir material original (§128)
+     - 1.4.0
+     - —
+     - «Se establece reStructuredText como único formato de la documentación canónica activa» y «No deberán permanecer documentos Markdown propios activos dentro de ``doc/``» (1.4.0, §125); «Elimina MyST de la construcción documental activa» (§130); ejecutada en ``ad28525``, ``d4e61aa`` y ``0eed0f5`` (ADR-0040). Los veredictos de la 1.0.0 y la 1.3.0 se conservan
 
 .. compliance-changes:end
 
-Las restricciones de subagentes de la 1.0.0, la 1.1.0 y la 1.1.1 no tienen excepción: la autorización llegó con la 1.2.0. Siguen ``NOT_VERIFIED`` (conducta sin rastro) con su indicio, y AC-02 las registra como sustituidas solo desde la 1.2.1. AC-05 y AC-06 empiezan en la 1.3.0: las obligaciones que afectan figuran como «cambiada después de su ejecución» y conservan su veredicto.
+Las restricciones de subagentes de la 1.0.0, la 1.1.0 y la 1.1.1 no tienen excepción: la autorización llegó con la 1.2.0. Siguen ``NOT_VERIFIED`` (conducta sin rastro) con su indicio, y AC-02 las registra como sustituidas solo desde la 1.2.1. AC-05 y AC-06 empiezan en la 1.3.0: las obligaciones que afectan figuran como «cambiada después de su ejecución» y conservan su veredicto. AC-07 y AC-08 empiezan en la 1.4.0, con el mismo efecto. Las autorizaciones de la 1.4.0 para modificar la obtención y la resolución de FFmpeg (§6 y §142) rigen su propia ejecución: las restricciones que preservaban ese mecanismo en la 1.1.1, la 1.2.0 y la 1.3.0 (I111-84, I120-107, I130-116) evaluaban la suya y no se registran como cambiadas.
 
 4.3 Criterios de aceptación
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -6921,9 +8633,9 @@ Criterios explícitos de las obligaciones cuyas condiciones tienen estados disti
      - —
    * - I100-23.2
      - Beneficiario, justificación y relaciones con capacidades e iniciativas de cada objetivo
-     - ``PENDING``
+     - ``SATISFIED``
+     - Objetivos, §3 (interesados beneficiados, necesidad, dependencias) y §4 (capacidades); ``c410deb``
      - —
-     - Pendiente de instrucciones anteriores: completar los tres campos por objetivo o registrar su ausencia
    * - I100-28.1
      - Tipo y modalidad de las 55 BR; compuestas y contradicciones detectadas
      - ``SATISFIED``
@@ -6931,14 +8643,14 @@ Criterios explícitos de las obligaciones cuyas condiciones tienen estados disti
      - —
    * - I100-28.2
      - Alcance, justificación, condiciones y UC afectados de cada regla
-     - ``PENDING``
+     - ``SATISFIED``
+     - Reglas de negocio, §6.2: procedencia, alcance, condiciones y excepciones, necesidad por regla; ``96327f5``
      - —
-     - Pendiente de instrucciones anteriores: campos por regla
    * - I100-28.3
      - Revisión de las categorías ambigua, redundante, incompleta, dependiente, no trazada y técnica
-     - ``PENDING``
+     - ``SATISFIED``
+     - Reglas de negocio, §6.3 (BRF-01 a BRF-10) y §6.4 (ambigüedades «procedencia» y «perfil»)
      - —
-     - Pendiente de instrucciones anteriores: revisión registrada por categoría
    * - I100-29.1
      - BReq-01 a BReq-07 con enunciado, medida, objetivo, reglas, UC y estado
      - ``SATISFIED``
@@ -6946,14 +8658,14 @@ Criterios explícitos de las obligaciones cuyas condiciones tienen estados disti
      - —
    * - I100-29.2
      - Necesidad de procedencia, beneficiario y alcance de cada BReq
-     - ``PENDING``
+     - ``SATISFIED``
+     - Requisitos de negocio, §4.1: necesidad, justificación, interesados, resultado y restricciones por BReq; ``d0883fb``
      - —
-     - Pendiente de instrucciones anteriores: campos por BReq
    * - I100-29.3
      - Separación de los BReq derivados de decisiones aprobadas de los que requieren aprobación
-     - ``PENDING``
+     - ``SATISFIED``
+     - Requisitos de negocio, §4.1 (decisión de la que deriva cada BReq) y §4.2 (los siete, candidatos)
      - —
-     - Pendiente de instrucciones anteriores: marca de origen por BReq
    * - I100-30b.1
      - Completitud revisada desde objetivos, procesos, capacidades, actores, sucesos externos y temporales y reglas desencadenadoras
      - ``SATISFIED``
@@ -7011,9 +8723,9 @@ Criterios explícitos de las obligaciones cuyas condiciones tienen estados disti
      - Pendiente de instrucciones anteriores: tres campos por actor
    * - I100-38.3
      - Diferencia explícita con stakeholder, beneficiario y componente interno
-     - ``PENDING``
+     - ``SATISFIED``
+     - Actores, §3 y §4; ``66018fc``
      - —
-     - Pendiente de instrucciones anteriores: distinción escrita en el modelo de actores
    * - I100-42.1
      - Catorce conceptos del dominio con su regla y su implementación
      - ``SATISFIED``
@@ -7023,7 +8735,7 @@ Criterios explícitos de las obligaciones cuyas condiciones tienen estados disti
      - Disposición y clase conceptual de los veinte conceptos candidatos del §42
      - ``PENDING``
      - —
-     - Pendiente de instrucciones anteriores: tabla de disposición de los candidatos
+     - Pendiente de instrucciones anteriores: la 1.4.0 dispuso los 17 candidatos de su §77 (modelo conceptual, §2.2); faltan los del §42 de la 1.0.0 que esa lista no recoge y la clase conceptual de cada concepto
    * - I100-43.1
      - 144 términos con significado y términos que no se usan; ambigüedades A-01 a A-03 resueltas
      - ``SATISFIED``
@@ -7031,14 +8743,14 @@ Criterios explícitos de las obligaciones cuyas condiciones tienen estados disti
      - —
    * - I100-43.2
      - Ámbito, relaciones, reglas, ciclo de vida, procedencia y estado por concepto
-     - ``PENDING``
+     - ``SATISFIED``
+     - Contratos de concepto del modelo conceptual, §4, y conceptos con ciclo de vida en el comportamiento, §1.1 (``7c51a1a``, ``e381ff7``)
      - —
-     - Pendiente de instrucciones anteriores: campos por concepto
    * - I100-43.3
      - Distinciones Execution/Attempt, Model/Model Installation y Voice/Voice Profile
-     - ``PENDING``
-     - —
-     - Pendiente de instrucciones anteriores: tres distinciones del §43
+     - ``PARTIAL``
+     - Execution/Attempt: diccionario del dominio, §3 (intento como propiedad del job; ejecución candidata)
+     - Pendiente de instrucciones anteriores: Model/Model Installation y Voice/Voice Profile
    * - I100-44.1
      - Modelos de estados de los conceptos con ciclo de vida ya modelados y brechas registradas
      - ``SATISFIED``
@@ -7046,13 +8758,13 @@ Criterios explícitos de las obligaciones cuyas condiciones tienen estados disti
      - —
    * - I100-44.2
      - Modelos de la cola, del resultado y del acceso comercial
-     - ``PENDING``
+     - ``SATISFIED``
+     - Comportamiento, §1.4 (resultado), §1.5 (pausa de la cola) y §1.6 (acceso comercial); ``e381ff7``
      - —
-     - Pendiente de instrucciones anteriores: PR-01 y PR-02
    * - I100-45.1
      - Secuencias de análisis de caja negra elaboradas y brecha registrada
      - ``SATISFIED``
-     - Cinco secuencias; brecha G-04
+     - Cinco secuencias y tres interacciones de análisis de la 1.4.0 (comportamiento, §2.2); brecha G-04
      - —
    * - I100-45.2
      - Secuencias de los seis flujos restantes
@@ -7319,10 +9031,13 @@ Población declarada, que el verificador contrasta con las filas del §4 y del �
    * - 1.3.0
      - 157
      - Encabezados ``## N.`` del texto entregado
+   * - 1.4.0
+     - 233
+     - Encabezados ``## N.`` del texto entregado
 
 .. compliance-population:end
 
-Medido el 2026-11-27 (recalculado el 2026-11-28, con la 1.2.1) sobre el texto de las cinco instrucciones (encabezados numerados) y sobre las tablas del §4 y del §4.1, con un recuento que comprueba además que cada apartado tiene fila o correspondencia, que ninguna fila cita un apartado inexistente y que ningún apartado subdividido conserva una fila sin sufijo.
+Medido el 2026-11-27 (recalculado el 2026-11-28, con la 1.2.1, la 1.3.0 y la 1.4.0) sobre el texto de las siete instrucciones (encabezados numerados) y sobre las tablas del §4 y del §4.1, con un recuento que comprueba además que cada apartado tiene fila o correspondencia, que ninguna fila cita un apartado inexistente y que ningún apartado subdividido conserva una fila sin sufijo.
 
 .. list-table::
    :header-rows: 1
@@ -7377,15 +9092,22 @@ Medido el 2026-11-27 (recalculado el 2026-11-28, con la 1.2.1) sobre el texto de
      - 9
      - 0
      - 144
+   * - 1.4.0
+     - 233
+     - 149 (7 subdivididos)
+     - 36 (18 de contexto, 18 criterios)
+     - 48
+     - 0
+     - 157
    * - Total
-     - 727
-     - 629
-     - 59
-     - 39
+     - 960
+     - 778
+     - 95
+     - 87
      - 18
-     - 689
+     - 846
 
-Lectura: 629 + 59 + 39 = 727 apartados; las 689 obligaciones salen de los 629 apartados con fila (31 subdivididos). Hasta la 1.2.1: 490 + 50 + 30 = 570 apartados y 545 obligaciones (26 subdivididos; en la 1.2.1, tras el QA final, I121-06 e I121-31 se dividieron en ``a``/``b``: lo comprobable y la conducta sin rastro). Hasta la 1.2.0: 358 + 33 + 27 = 418 apartados y 408 obligaciones (21 subdivididos). En la 1.2.1 se separaron dos registros que agrupaban condiciones con vigencia, evidencia o estado distintos: ``I100-05g`` (subagentes; ahora con AC-02) e ``I100-05h`` (deuda deliberada), e ``I111-91a`` (contenido del informe, evidencia perdida) e ``I111-91b`` (información vigente asentada, comprobable en ``2409ffe``); de ahí 106 → 107 y 98 → 99. El apartado con más obligaciones tiene 10 (``I120-05a`` a ``I120-05j``), dentro del límite de una letra. 169 obligaciones tienen más de una procedencia (reiteraciones y criterios que las repiten; eran 160 antes de la 1.3.0). En ``dd9523d`` la 1.2.0 tenía 16 obligaciones ``PENDING`` que dependían del cierre de su ejecución (no 17, como decía este texto hasta la 1.2.1); al cerrarla (``2a7e964``) quedaron 15 ``SATISFIED`` y 1 ``PARTIAL`` (I120-128). En la 1.3.0 (157 apartados) se subdividen §7, §8, §9, §26 y §157 en lo comprobable y lo que no deja rastro o depende del cierre; los §18, §20, §21, §29, §30, §32, §42 y §101 se reiteran con cambio de alcance en obligaciones de la misma instrucción (misma evidencia), el §4 reitera la identidad y los §139 a §145 son criterios que reiteran obligaciones. Las obligaciones de la 1.3.0 que dependen de actividades no realizadas en ``d1e0363`` (auditoría integral, clon limpio, verificación final, publicación, cierre de ramas, registro de ejecuciones, plan de continuidad y respuesta final) y las que evalúan esta misma reconciliación, que aún no está integrada (I130-104 a I130-107), quedan ``PENDING`` o ``PARTIAL`` con la condición exacta.
+Lectura: 778 + 95 + 87 = 960 apartados; las 846 obligaciones salen de los 778 apartados con fila (38 subdivididos). En la 1.4.0 (233 apartados) se subdividen §8, §147, §149, §179, §181, §186 y §232 en lo comprobable, lo que no deja rastro o lo que depende del cierre; 47 apartados se reiteran con cambio de alcance en obligaciones de la misma instrucción (los diagramas de cada modelo en I140-136, los contratos que precisan una obligación, las métricas en I140-218 y las partes de la respuesta final en I140-223), el §7 reitera la identidad, 18 apartados son de contexto (objetivos, principios, autorizaciones, roles y bloques de trabajo) y 18 son criterios que reiteran obligaciones (§33, §140, §148, §189, §206 a §217, §231 y §233). La 1.4.0 pide no crecer en obligaciones por sí mismas (§2): un apartado que solo precisa otro no tiene fila. Las obligaciones de la 1.4.0 que dependen de actividades no realizadas en ``261d966`` (auditorías, verificación integral, clon limpio, publicación, cierre de ramas, registro de ejecuciones, continuidad, métricas, respuesta final y veredicto) quedan ``PENDING`` con la clase «Pendiente de la instrucción actual». Hasta la 1.3.0: 629 + 59 + 39 = 727 apartados y 689 obligaciones (31 subdivididos). Hasta la 1.2.1: 490 + 50 + 30 = 570 apartados y 545 obligaciones (26 subdivididos; en la 1.2.1, tras el QA final, I121-06 e I121-31 se dividieron en ``a``/``b``: lo comprobable y la conducta sin rastro). Hasta la 1.2.0: 358 + 33 + 27 = 418 apartados y 408 obligaciones (21 subdivididos). En la 1.2.1 se separaron dos registros que agrupaban condiciones con vigencia, evidencia o estado distintos: ``I100-05g`` (subagentes; ahora con AC-02) e ``I100-05h`` (deuda deliberada), e ``I111-91a`` (contenido del informe, evidencia perdida) e ``I111-91b`` (información vigente asentada, comprobable en ``2409ffe``); de ahí 106 → 107 y 98 → 99. El apartado con más obligaciones tiene 10 (``I120-05a`` a ``I120-05j``), dentro del límite de una letra. 169 obligaciones tienen más de una procedencia (reiteraciones y criterios que las repiten; eran 160 antes de la 1.3.0). En ``dd9523d`` la 1.2.0 tenía 16 obligaciones ``PENDING`` que dependían del cierre de su ejecución (no 17, como decía este texto hasta la 1.2.1); al cerrarla (``2a7e964``) quedaron 15 ``SATISFIED`` y 1 ``PARTIAL`` (I120-128). En la 1.3.0 (157 apartados) se subdividen §7, §8, §9, §26 y §157 en lo comprobable y lo que no deja rastro o depende del cierre; los §18, §20, §21, §29, §30, §32, §42 y §101 se reiteran con cambio de alcance en obligaciones de la misma instrucción (misma evidencia), el §4 reitera la identidad y los §139 a §145 son criterios que reiteran obligaciones. Las obligaciones de la 1.3.0 que dependen de actividades no realizadas en ``d1e0363`` (auditoría integral, clon limpio, verificación final, publicación, cierre de ramas, registro de ejecuciones, plan de continuidad y respuesta final) y las que evalúan esta misma reconciliación, que aún no está integrada (I130-104 a I130-107), quedan ``PENDING`` o ``PARTIAL`` con la condición exacta.
 
 Las cifras por estado y por vigencia son las de las métricas generadas (§3.1), que el verificador recalcula; esta sección no las repite para que no puedan divergir. Antes de la 1.2.1 (``2a7e964``) eran 406 obligaciones: 357 ``SATISFIED``, 27 ``PARTIAL``, 17 ``NOT_VERIFIED``, 3 ``NONCOMPLIANT``, 1 ``PENDING`` y 1 ``DEFERRED`` (1.2.1, §88: recalculado el 2026-11-28 con el verificador sobre ``267451a``, igual a la referencia).
 
@@ -7503,10 +9225,10 @@ Un registro por incumplimiento (1.2.1, §93; 1.3.0, §106), entre las marcas ``c
      - El catálogo no es una autoridad cualificada de FR; ningún FR se aprueba desde él (I120-83)
      - Atomización semántica con el procedimiento cualificado, prevista para la 1.5.0
      - Procedimiento cualificado de derivación (I111-70) y plantilla FR utilizable (I130-55) para todo FR nuevo; dirección de identificadores persistentes (I130-52)
-     - Aplazada por AC-03 (las instrucciones prohíben la reconciliación masiva; también la 1.3.0, §6 y §52) y por la asignación de identificadores persistentes
+     - Aplazada por AC-03 (las instrucciones prohíben la reconciliación masiva; también la 1.3.0, §6 y §52, y la 1.4.0, §6 y §109) y por la asignación de identificadores persistentes
      - Recuento del verificador de requisitos y casos del procedimiento
      - Abierto
-     - Vigente: la obligación de derivar FR verificables rige y su corrección es la reconciliación semántica de FR, excluida en la 1.3.0
+     - Vigente: la obligación de derivar FR verificables rige y su corrección es la reconciliación semántica de FR, excluida en la 1.3.0 y en la 1.4.0
      - ``NONCOMPLIANT``: sin corrección no se reclasifica
    * - I111-89b
      - La 1.1.1 recomendó la 1.2.0 con «Normativa cualificada» no cumplida y dos condiciones parciales
@@ -7518,7 +9240,7 @@ Un registro por incumplimiento (1.2.1, §93; 1.3.0, §106), entre las marcas ``c
      - Ninguna
      - Aplicada y contrastada: la determinación de la 1.2.1 sobre la 1.3.0 se contrastó con sus condiciones y se corrigió según la segunda reauditoría independiente antes de publicar (I121-152a)
      - Resuelto
-     - La regla preventiva rige la determinación de la 1.4.0 (I130-157a)
+     - La regla preventiva rigió la determinación de la 1.4.0 (I130-157a) y rige la de la 1.5.0 (I140-232a)
      - ``NONCOMPLIANT``: hecho consumado de la 1.1.1, evaluado en su ejecución
    * - I120-05a
      - No era un incumplimiento: se clasificó así por usar agentes, que el Responsable había autorizado después de la restricción
@@ -7542,7 +9264,7 @@ Un registro por incumplimiento (1.2.1, §93; 1.3.0, §106), entre las marcas ``c
      - Ninguna
      - Aplicada en la 1.3.0: las cuatro ramas de agentes integradas (``50bab43``, ``226784b``, ``00a99e8``, ``951c7cf``) modifican conjuntos de archivos disjuntos y ninguna toca la matriz, el plan de continuidad, el registro de ejecuciones ni el registro de ramas, que en ``b257475..d1e0363`` solo cambian en commits de la coordinación (``git log`` de cada archivo frente a los commits de cada rama)
      - Resuelto
-     - La obligación rige en cada ejecución con agentes (1.3.0, §25: I130-25)
+     - La obligación rige en cada ejecución con agentes (1.3.0, §25: I130-25; 1.4.0, §158: I140-158)
      - ``NONCOMPLIANT``: conducta de la 1.2.1, evaluada en su ejecución; el antecedente se conserva
    * - I130-07b
      - Un agente hizo un commit con ``--no-verify`` para acelerar una simulación de traslado en un clon desechable
@@ -7554,8 +9276,20 @@ Un registro por incumplimiento (1.2.1, §93; 1.3.0, §106), entre las marcas ``c
      - Ninguna
      - Ninguna rama integrada en la 1.3.0 contiene commits de ese clon; los mensajes de ``b257475`` en adelante pasan el validador
      - Resuelto
-     - Rige: la prohibición de ``--no-verify`` sigue vigente
+     - Rige: la 1.4.0, §168, extiende expresamente la prohibición de ``--no-verify`` a worktrees, clones auxiliares y simulaciones (I140-168)
      - ``NONCOMPLIANT``: hecho consumado en esta ejecución
+   * - I140-158
+     - Los encargos de ``ws/ffmpeg`` y ``ws/markdown``, en paralelo desde ``7f88cfd``, permitían registrar una decisión nueva sin reservar su número ni asignar un propietario del registro de decisiones; cada uno registró su ADR-0039
+     - El registro de decisiones (índice de ADR y los dos ADR) en la 1.4.0
+     - ADR-0039 de FFmpeg (``b85271c``) y renumeración del ADR del material de referencia (``4ebff10``: «ADR-0039 is taken by the ffmpeg build location decision, recorded in parallel»); los dos agentes señalaron el riesgo en sus hallazgos
+     - Renumeración antes de integrar; la evidencia ``predecessor-inventory-conversion.json`` conserva el texto «ADR-0039» que midió; ninguna pérdida
+     - Renumeración a ADR-0040 en ``4ebff10``, antes de la integración ``ebd01d4``, sin reescribir historia
+     - Propuesta para la coordinación de agentes, §5: el coordinador reserva en la asignación los identificadores nuevos de los registros compartidos (ADR, decisiones, hallazgos) y el registro de decisiones figura en la tabla de propietarios de cada frente
+     - Aplicar la regla preventiva en la coordinación de agentes (autoridad del coordinador)
+     - Números de ADR únicos en ``261d966`` (0039, ubicación de FFmpeg; 0040, material de referencia) con el índice coherente
+     - Abierto
+     - Rige en cada ejecución con agentes que añadan entradas a registros compartidos
+     - ``NONCOMPLIANT``: conducta de esta ejecución; corregida, sin acción preventiva todavía
 
 .. compliance-noncompliance:end
 
@@ -7804,3 +9538,5 @@ Recalculadas el 2026-11-28 sobre ``3dcf0c4``; las referencias son las del §18 d
      - Sobre ``3dcf0c4``, con todos los frentes integrados. 1.2.0: I120-68 e I120-59 pasan a ``SATISFIED`` con el trabajo de la 1.2.1 (regla de veredicto del §1); I110-39 a ``SATISFIED``; I110-55 con criterios; I120-123 e I120-126 con la nota de ``dd9523d`` frente a ``2a7e964`` (H-39); I120-129 a I120-137 citan el informe retirado por Git y RUN-1.2.0; AC-01 cita la ruta histórica; AC-04 registra la sustitución de la relación Provider–Consumer (I110-26, I110-30). §91: los 25 tratamientos «Reiterada» revisados uno a uno, tres con cambio de alcance. 1.2.1: 152 apartados, 135 obligaciones y 20 apartados sin fila (§5.1); las que dependen de la verificación final, el clon limpio, la auditoría independiente, la integración, la publicación, el cierre de ramas y la respuesta final quedan ``PENDING`` para el cierre. El verificador lee la matriz en Markdown o RST (``2a19894``); controles en el §5.4; poblaciones recalculadas en el §5.5
    * - Instrucción 1.3.0 (reconciliación de obligaciones)
      - Sobre ``d1e0363`` (rama de trabajo, con los cuatro frentes de preparación, el traslado y los seis lotes integrados). §104 a §109: 157 apartados, 144 obligaciones (``I130-…``), 9 apartados sin fila y 9 reiterados (§5.1), con veredictos sobre los artefactos de ``d1e0363``; las que dependen del cierre (auditoría integral, clon limpio, verificación final, publicación, cierre de ramas, registro de ejecuciones, plan de continuidad y respuesta final) y las que evalúan esta reconciliación, aún no integrada, quedan ``PENDING`` o ``PARTIAL``. Reconciliación focalizada (§104), sin revisar de nuevo los 545 registros: I121-135 pasa a ``SATISFIED`` (publicación de la 1.2.1 asentada en ``6dfd8ae``, §105); AC-05 (reutilización, §38) y AC-06 (traslado y conversión, §50) registran como cambiadas después de su ejecución I121-85 e I120-05j; AC-02 cita la confirmación de la 1.3.0, §9; I120-14 e I120-128 citan el nuevo HTTP 403; I110-70 y su criterio, el recuento de metadatos en RST; I121-99, DN-08 resuelta; I110-03b sigue ``PENDING`` con la propuesta de criterio terminológico (§108); I121-89 e I121-94 reclasifican lo que falta (I111-90 no se divide porque no afecta al trabajo actual, §107; el análisis queda fuera del alcance, §156); las identidades I100-03a, I100-03b, I110-03a, I110-03b e I111-04 añaden las procedencias de la 1.2.1, §5, y la 1.3.0, §4. §106: el §5.3 pasa a ser tabla verificada con acción preventiva, estado de resolución y aplicabilidad actual, e incorpora I121-30, que faltaba; I111-89b, I120-05a e I121-30 quedan «Resuelto» sin cambiar su veredicto, e I100-33 «Abierto»
+   * - Instrucción 1.4.0 (reconciliación de obligaciones)
+     - Sobre ``261d966`` (rama ``analysis/product-vision-and-domain``, con los seis frentes de agentes integrados y Mermaid retirado). §176 a §178: 233 apartados, 157 obligaciones (``I140-…``), 36 apartados sin fila y 48 reiterados (§5.1); los cierres pendientes quedan ``PENDING`` con la condición exacta; la validación nativa en Windows de la ubicación de FFmpeg es ``PARTIAL`` por bloqueo real del entorno. Reconciliación focalizada: I100-23, I100-28, I100-29 e I100-44 pasan a ``SATISFIED`` con el análisis de la 1.4.0 y sus criterios; I100-46 pasa de ``PENDING`` a ``PARTIAL``; I100-38, I100-42, I100-43 e I100-45 reducen lo pendiente; evidencia actualizada en I100-03a, I100-27, I100-49, I100-50, I100-66, I110-38, I121-43, I121-94, I130-54, I130-80, I130-91, I130-92 e I130-117 (``.md`` de ``doc/``: 59 → 0; Mermaid: 22 → 0; build de FFmpeg fuera del árbol; decisión §27.3 resuelta). Cambios autorizados: AC-07 (sustitución de la conservación de Mermaid) y AC-08 (RST único y retirada de MyST); AC-02 a AC-05 citan su confirmación en la 1.4.0. Incumplimientos: los históricos se conservan con su aplicabilidad actualizada; nuevo I140-158 (colisión de ADR-0039 entre dos frentes), corregido y abierto hasta su acción preventiva. La identidad del §7 se añade a las procedencias de I100-03a, I100-03b, I110-03a, I110-03b e I111-04
