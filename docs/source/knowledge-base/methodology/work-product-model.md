@@ -234,15 +234,15 @@ Convenciones:
 7. **Salidas:** BReq justificados (columna «Justificado por» de los BReq).
 8. **Identidad:** `OBJ-NN` asignado, no reutilizable.
 9. **Estados:** candidato (los 5). El catálogo no declara otros; la aprobación está prevista («Aprobación pendiente», §3 del catálogo).
-10. **Transiciones:** candidato → aprobado por decisión del Responsable, que fija enunciado, medida y horizonte de revisión. Desconocido el estado de un objetivo abandonado o alcanzado: el catálogo no lo prevé.
-11. **Relaciones entrantes:** `INFLUENCES` desde BR (declarada en la relación, sin lugar de declaración: §19.3).
+10. **Transiciones:** candidato → aprobado por decisión del Responsable, que fija enunciado, medida y horizonte de revisión (§3 del catálogo). Aprobado → evaluado al vencer su horizonte, con el resultado de la medida («logrado» o «no logrado»), que se conserva: el fallo de un objetivo es información ([jerarquía, §4](../foundations/requirements-hierarchy.md#4-objetivos-de-negocio-por-encima-de-la-jerarquía)) y no se borra. Candidato o aprobado → retirado (común, §3) cuando el Responsable abandona la apuesta, con el motivo. «Evaluado» y «retirado» son propuesta de este contrato (1.2.1): el catálogo solo usa «Candidato».
+11. **Relaciones entrantes:** `INFLUENCES` desde BR: relación posible sin lugar de declaración ni instancias ([relaciones, §6](../traceability/semantic-relations.md#6-revisión-con-los-contratos-individuales)).
 12. **Relaciones salientes:** `JUSTIFIES` → BReq (verificada como relación documental en la matriz descendente).
 13. **Restricciones:** no contiene solución técnica; no inventa cifras: una medida que la fuente no da queda «pendiente».
 14. **Criterios de calidad:** medible o declarado sin medida; independiente de un proyecto (sobrevive a varias iteraciones); distinto de una iniciativa.
 15. **Criterios de aceptación:** decisión del Responsable con enunciado, medida y horizonte.
 16. **Evidencia mínima:** la fuente de cada objetivo (columna «Fuente»).
 17. **Modificación:** común (§3); mientras es candidato, se edita en el catálogo con la instrucción que lo cambia en el encabezado.
-18. **Sustitución:** desconocido; ningún objetivo se ha sustituido y el catálogo no fija cómo.
+18. **Sustitución:** común (§3), con esta precisión: cambiar la medida o el horizonte de un objetivo aprobado es una modificación (decisión del Responsable, campo 17); cambiar el **resultado que se apuesta** es una sustitución: un `OBJ-NN` nuevo declara a cuál sustituye, el anterior queda «sustituido» con su sucesor y los BReq que justificaba se reasignan con `JUSTIFIES`. Ningún objetivo se ha sustituido (5 candidatos).
 19. **Retirada:** común (§3).
 20. **Plantilla:** ninguna (§23).
 21. **Ejemplo:** OBJ-01 en [objetivos de negocio](../../business/business-objectives.md): resultado (trabajo encolado que no se pierde) y medida tomada de los criterios de éxito de la visión.
@@ -250,7 +250,7 @@ Convenciones:
 23. **Revisión:** del Responsable al aprobar; el agente revisa la fuente al cambiar la visión o el modelo de negocio.
 24. **Verificación:** enlaces verificados; ningún mecanismo comprueba la medida.
 
-**Contrato incompleto:** campos 10 y 18 desconocidos.
+**Completado en la 1.2.1 (§44):** los campos 10 y 18, desconocidos en la 1.2.0, se fijan con la regla común del §3 y la jerarquía, §4.
 
 ### 11.2 Propuesta de valor
 
@@ -343,8 +343,8 @@ Convenciones:
 6. **Entradas válidas:** modelo de negocio, variables financieras (§5 del mismo documento), riesgos R-34 a R-41, supuestos del gobierno.
 7. **Salidas:** recomendación al Responsable (hoy, ninguna).
 8. **Identidad:** sin identificador.
-9. **Estados:** no tiene vocabulario; su fila «Recomendación» dice «ninguna todavía: depende de D-25 a D-28».
-10. **Transiciones:** sin recomendación → con recomendación → decidido. Implícitas: el documento no las declara.
+9. **Estados:** el documento no tiene vocabulario; su fila «Recomendación» dice «ninguna todavía: depende de D-25 a D-28». Vocabulario propuesto por este contrato (1.2.1): sin recomendación, recomendación propuesta, decidido.
+10. **Transiciones:** sin recomendación → recomendación propuesta (cuando D-25 a D-28 permitan comparar las opciones) → decidido (aceptada o rechazada por el Responsable, campo 15). Propuestas por este contrato: el documento no las declara.
 11. **Relaciones entrantes:** riesgos, supuestos, modelo de negocio.
 12. **Relaciones salientes:** ninguna declarada.
 13. **Restricciones:** sin cifras inventadas: beneficios cualitativos donde no hay importe.
@@ -382,14 +382,14 @@ Convenciones:
 16. **Evidencia mínima:** fuente de cada interesado.
 17. **Modificación:** al cambiar el alcance, los canales o el modelo comercial.
 18. **Sustitución:** no aplica: se añaden o retiran filas.
-19. **Retirada:** desconocido: la visión no fija cómo se retira un interesado.
+19. **Retirada:** la fila se quita de la [visión, §3](../../product/vision.md#3-interesados) por decisión del Responsable (que confirma los interesados, campo 15), registrada en el [registro de cambios del gobierno, §7.3](../../project-management/governance.md#73-cambios); antes se revisan las necesidades que se le atribuyen y los actores que salen de él (campo 7). Sin identificador no hay nada que conservar en el catálogo: la historia queda en Git y en el registro de cambios. Ningún interesado se ha retirado.
 20. **Plantilla:** ninguna.
 21. **Ejemplo:** «Usuario final» de la visión, §3: interés (descargar sin perder trabajo) y responsabilidad (instalar y usar).
 22. **Contraejemplo:** «Media site» ([actores](../../analysis/actors.md)): es un actor secundario del sistema, no un interesado con interés propio en ehangor.
 23. **Revisión:** cualificación de interesados de la fase 1.4.0.
 24. **Verificación:** ninguna.
 
-**Contrato incompleto:** campo 19 desconocido.
+**Completado en la 1.2.1 (§44):** el campo 19, desconocido en la 1.2.0, se fija con el control de cambios del gobierno.
 
 ### 12.2 Necesidad de interesado
 
@@ -442,14 +442,14 @@ Convenciones:
 16. **Evidencia mínima:** UC en los que participa.
 17. **Modificación:** al aceptar un UC con un actor nuevo.
 18. **Sustitución:** común (§3).
-19. **Retirada:** desconocido: ningún actor se ha retirado y no se fija qué pasa con los UC que lo nombran.
+19. **Retirada:** por decisión del Responsable al revisar el modelo de casos de uso, y solo cuando ningún UC aceptado o candidato lo nombra como actor principal o secundario; si lo nombra, antes se modifica o se retira ese UC por [control de cambios](../../project-management/governance.md#5-control-de-cambios). La fila del [modelo, §1](../../requirements/use-case-model.md#1-actores) se conserva marcada «Retirado» con fecha y motivo, como las filas de UC-12 y UC-13 del mismo modelo, y el nombre no se reutiliza para otro rol (identidad persistente, §22). Ningún actor se ha retirado.
 20. **Plantilla:** ninguna (§23).
 21. **Ejemplo:** «Programa cliente» ([actores, §1](../../analysis/actors.md#1-actores-del-producto)): sistema, principal, usa las operaciones sin interpretar texto.
 22. **Contraejemplo:** «Responsable» ([actores, §2](../../analysis/actors.md#2-actores-del-proceso-de-desarrollo-y-validación)): actúa sobre el proyecto, no sobre el sistema.
 23. **Revisión:** al revisar el modelo de casos de uso.
 24. **Verificación:** el campo «Actor principal» existe en las 41 especificaciones (medido: 41 de 41); sin verificador.
 
-**Contrato incompleto:** campo 19 desconocido.
+**Completado en la 1.2.1 (§44):** el campo 19, desconocido en la 1.2.0, se fija con la práctica de retirada del propio modelo de casos de uso.
 
 ## 13. Familia Análisis
 
@@ -681,12 +681,12 @@ Convenciones:
 6. **Entradas válidas:** medición, valor por defecto de una dependencia con su fuente, decisión del Responsable.
 7. **Salidas:** clave de configuración del producto; condición de la regla.
 8. **Identidad:** la clave de configuración (`retries`, `site_block_wait_minutes`); varias claves pueden compartir fila.
-9. **Estados:** «Pendiente», «Pendiente de medición» (con la decisión que lo pide), «Propuesta»; con texto añadido y sin vocabulario declarado.
-10. **Transiciones:** pendiente → propuesta (con evidencia) → fijado al implementar la regla. El estado «fijado» no aparece todavía en el catálogo.
-11. **Relaciones entrantes:** la regla que lo usa (columna «Regla»).
+9. **Estados:** medidos en las 19 filas del §3 del catálogo (1.2.1): «Pendiente» (con calificación: «sin evidencia», la decisión de la que depende), «Pendiente de medición» (con la decisión que la pide), «Propuesta» y «Vigente» (dos filas como «Vigente (sin cambio)»: valor ya efectivo en el producto). Sin vocabulario declarado en el catálogo; este contrato propone esos cuatro valores, con la calificación después de la palabra.
+10. **Transiciones:** pendiente → pendiente de medición (cuando una decisión pide medirlo) → propuesta (con evidencia) → vigente (al implementar la regla con ese valor). Un valor ya efectivo por defecto de una dependencia entra como vigente con su fuente (`extractor_retries`, `socket_timeout`). *Corrección de la 1.2.1:* el contrato de la 1.2.0 decía que el estado final no aparecía en el catálogo; aparece como «Vigente» en tres filas.
+11. **Relaciones entrantes:** el artefacto cuyo comportamiento gobierna (columna «Regla»): una BR en la mayoría de las filas, pero también un SUP (`rate_limit`, `global_rate_limit` → SUP-P06; `concurrent_fragments` → SUP-P09) o una decisión (`when_blocked` → D-2), y ninguno en `file_access_retries` («—»). *Corrección de la 1.2.1:* el contrato de la 1.2.0 solo admitía una regla.
 12. **Relaciones salientes:** ninguna.
 13. **Restricciones:** un valor sin evidencia queda pendiente; una referencia externa no es un valor aprobado.
-14. **Criterios de calidad:** evidencia con fuente; regla existente y no retirada.
+14. **Criterios de calidad:** evidencia con fuente; artefacto gobernado existente y no retirado (regla, SUP o decisión); un parámetro sin artefacto que lo gobierne (`file_access_retries`) es un valor de configuración del diseño, no un parámetro de regla, y se registra como hallazgo.
 15. **Criterios de aceptación:** valor aprobado al implementar la regla.
 16. **Evidencia mínima:** la de la columna «Evidencia» (medición, fuente de la dependencia).
 17. **Modificación:** al obtener una medición; no cambia la regla.
@@ -789,8 +789,8 @@ Convenciones:
 6. **Entradas válidas:** decisiones de arquitectura, regulación y licencias, evidencia de campañas, decisiones funcionales.
 7. **Salidas:** condiciones sobre UC y FR; criterios de prueba.
 8. **Identidad:** `SUP-<categoría>NN` (13 categorías medidas: C, R, P, SEC, U, S, I, F, O, V, D, L, M).
-9. **Estados:** 30 sin marca (vigentes) y 46 con una marca libre: 13 grafías, 11 valores (§9). Sin vocabulario declarado más allá de «Aceptado, sin implementar» y «pendiente».
-10. **Transiciones:** propuesto → aceptado sin implementar → vigente; cualquiera → divergente o parcial según la evidencia. Implícitas: el catálogo no las declara.
+9. **Estados:** medidos: 30 sin marca (vigentes) y 46 con una marca libre: 13 grafías, 11 valores (§9). El catálogo no declara vocabulario; el que propone este contrato es el de la [plantilla](../../standards/templates/supplementary-requirement.md): vigente (sin marca), aceptado sin implementar, aceptado parcial, aceptado divergente (con su riesgo), pendiente de medición (con su decisión), propuesto pendiente de aprobación.
+10. **Transiciones:** propuesto → aceptado sin implementar (Responsable) → aceptado parcial → vigente (implementado y probado); aceptado → divergente cuando la evidencia contradice el requisito; aceptado → pendiente de medición cuando una decisión condiciona su valor. Propuestas por este contrato: el catálogo no las declara.
 11. **Relaciones entrantes:** ADR y decisiones (columna «Origen»).
 12. **Relaciones salientes:** `CONSTRAINS` → UC, FR (en la sección de cada UC; no se verifica que cada SUP esté citado).
 13. **Restricciones:** un valor externo cambiante lleva su fuente y su fecha de comprobación (H-16); la obligación se separa del valor.
@@ -869,7 +869,7 @@ Convenciones:
 5. **Autoridad:** [catálogo de condiciones de fallo](../../requirements/failure-conditions.md).
 6. **Entradas válidas:** excepciones de yt-dlp y del sistema, evidencia de campañas, reglas BR-22 y BR-25.
 7. **Salidas:** valores de `FailureReason`, mensajes al User (SUP-U05), flujos alternativos que la enlazan.
-8. **Identidad:** nombre de la condición y valor de `FailureReason` (`UNSUPPORTED_URL`); sin identificador del catálogo.
+8. **Identidad:** nombre de la condición, único en el catálogo; el valor de `FailureReason` (`UNSUPPORTED_URL`) es un atributo y no la identidad, porque varias condiciones comparten valor (`FILESYSTEM` en las de almacenamiento del §3 del catálogo). Sin identificador del catálogo.
 9. **Estados:** columna «Hoy» (tratamiento implementado) frente a «Garantía» (aceptada); algunas «Sin regla» (transmisión en directo, R-26); propuestas de la 2.5.0 «pendientes de aprobación».
 10. **Transiciones:** propuesta → garantía aceptada → implementada.
 11. **Relaciones entrantes:** BR-22 y BR-25 (clasificación de la causa).
@@ -879,15 +879,15 @@ Convenciones:
 15. **Criterios de aceptación:** garantía aprobada con su UC.
 16. **Evidencia mínima:** excepción o código que la detecta.
 17. **Modificación:** al cambiar yt-dlp o el clasificador.
-18. **Sustitución:** desconocido: no hay identidad que conservar.
-19. **Retirada:** desconocido.
+18. **Sustitución:** una condición que se divide o se agrupa conserva su nombre en la fila resultante y la versión del catálogo registra el cambio (precedente: la versión 1.2 «separa las condiciones de almacenamiento»). El valor de `FailureReason` no cambia de significado: se persiste en la base de datos de los jobs (`ehangor/job_storage/sqlite_job_store.py` guarda `failure_reason.value`), así que cambiarlo exige una migración y es diseño (ADR), no un cambio del catálogo.
+19. **Retirada:** solo cuando la causa ya no puede ocurrir (yt-dlp deja de producirla o el clasificador la absorbe en otra condición), por [control de cambios](../../project-management/governance.md#5-control-de-cambios), porque altera una garantía aprobada; la fila se conserva marcada «retirada» con el motivo y la versión del catálogo, y el valor de `FailureReason` no se reutiliza para otra condición mientras haya jobs guardados con él. Ninguna condición se ha retirado.
 20. **Plantilla:** ninguna.
 21. **Ejemplo:** «URL no soportada»: `UnsupportedError`, alcance job, definitiva, `FAILED` `UNSUPPORTED_URL`, reintentar no sirve.
 22. **Contraejemplo:** la transmisión programada como fallo: el propio catálogo remite a BR-24, que la trata como aplazamiento, no como fallo.
 23. **Revisión:** al actualizar yt-dlp.
 24. **Verificación:** SUP-U05 exige una prueba que recorra `FailureReason` (aceptado sin implementar); nada comprueba el catálogo.
 
-**Contrato incompleto:** campos 18 y 19 desconocidos (sin identificador propio).
+**Completado en la 1.2.1 (§44):** los campos 18 y 19, desconocidos en la 1.2.0, se fijan con el nombre como identidad (campo 8), la historia de versiones del catálogo y la persistencia de `FailureReason`. Asignar un identificador propio a las condiciones sería una mejora de la identidad, no una condición para completar el contrato.
 
 ## 15. Familia Gobernanza
 
@@ -955,7 +955,7 @@ Convenciones:
 6. **Entradas válidas:** instrucción operativa del Responsable. No lo es una tarea técnica ni una decisión de diseño (lección de la referencia, [kaupamex, §14](../research/kaupamex-analysis.md#14-ejemplos-reales-ampliados-111-22)).
 7. **Salidas:** cambios en productos, hallazgos, obligaciones de la matriz de cumplimiento.
 8. **Identidad:** `S-NN`.
-9. **Estados:** columna «Disposición» en texto: «Ejecutada…» (S-01 a S-03).
+9. **Estados:** columna «Disposición» en texto, que empieza por «Ejecutada» en las cuatro (S-01 a S-04, medido en la 1.2.1). Vocabulario propuesto, el del ciclo 6 de la gestión de configuración: recibida, en ejecución, ejecutada; la solicitud de la instrucción en curso (1.2.1) no tiene fila todavía, y su registro corresponde al cierre de la ejecución.
 10. **Transiciones:** recibida → en ejecución → ejecutada (ciclo 6 de la [gestión de configuración, §2](../../standards/configuration-management.md#2-ciclos-de-vida-52)).
 11. **Relaciones entrantes:** ninguna.
 12. **Relaciones salientes:** origina hallazgos y cambios (texto; no es una relación del catálogo).
@@ -991,7 +991,7 @@ Convenciones:
 15. **Criterios de aceptación:** respuesta decidida por el Responsable.
 16. **Evidencia mínima:** criterio de regresión o de cierre comprobable.
 17. **Modificación:** al cerrar cada iteración (campo «Revisión» de la lista).
-18. **Sustitución:** no prevista.
+18. **Sustitución:** un riesgo no se sustituye: si cambia su causa, es otro riesgo con otro `R-NN` y el anterior se cierra con referencia al nuevo; si solo cambia su exposición o su mitigación, se modifica (campo 17). Propuesta de este contrato (1.2.1); no hay ningún caso.
 19. **Retirada:** «Cerrado» con su evidencia; en ehangor, cerrados por la transición (R-08 y R-09, H-09).
 20. **Plantilla:** ninguna (§23).
 21. **Ejemplo:** R-14: «Mitigado (Linux)», escenario UC-03 A7, UC-06 A7 y A8, criterio de cierre en las pruebas `windows`.
@@ -1009,7 +1009,7 @@ Convenciones:
 6. **Entradas válidas:** ejecución de una instrucción, investigación, verificador, revisión.
 7. **Salidas:** corrección, riesgo, decisión pendiente, requisito propuesto o limitación registrada.
 8. **Identidad:** `H-NN` en el registro; `G-NN` y `A-NN` en sus modelos.
-9. **Estados:** no hay columna de estado: la «Disposición» dice «Corregido», «Pendiente…», «Registrado», «Resuelto». La columna «Tipo» tiene 12 valores en las 31 filas `H` (§9).
+9. **Estados:** no hay columna de estado: la «Disposición» dice «Corregido», «Pendiente…», «Registrado», «Resuelto». La columna «Tipo» tenía 12 valores en las 31 filas `H` de la 1.2.0 (§9); medida de nuevo en la 1.2.1: 13 valores en 37 filas, con «Bloqueo» (H-37) como valor nuevo fuera del vocabulario de la [plantilla](../../standards/templates/finding.md).
 10. **Transiciones:** abierto → dispuesto (corregido, trasladado a su mecanismo o pendiente del Responsable).
 11. **Relaciones entrantes:** la solicitud o la verificación que lo produce.
 12. **Relaciones salientes:** el mecanismo destino (riesgo, decisión, catálogo); `conflicts_with` se registra como hallazgo, no como relación ([relaciones, §4](../traceability/semantic-relations.md#4-reconciliación-con-las-relaciones-de-la-instrucción-110)).
@@ -1119,7 +1119,7 @@ Convenciones:
 6. **Entradas válidas:** una pregunta o hipótesis ligada a una decisión, un riesgo o un requisito.
 7. **Salidas:** evidencia (§16.5) y su interpretación.
 8. **Identidad:** nombre del documento y, si lo tiene, de la tarea (T33).
-9. **Estados:** no declarados; en la práctica, diseñado, ejecutado en Linux, ejecutado en Windows (secciones de resultados por plataforma de T33).
+9. **Estados:** los documentos no los declaran; en la práctica, diseñado, ejecutado por entorno (secciones de resultados por plataforma de T33) e interpretado (sección de interpretación o consumidor que lo cita). Vocabulario propuesto por este contrato (1.2.1): diseñado, ejecutado en `<entorno>`, interpretado; un entorno no ejecutado se declara (plantilla, campo «Resultados por entorno»).
 10. **Transiciones:** diseñado → ejecutado por entorno → interpretado por su consumidor.
 11. **Relaciones entrantes:** la decisión o el riesgo que lo pide.
 12. **Relaciones salientes:** `EVIDENCES` → decisión, flujo, riesgo.
@@ -1159,7 +1159,7 @@ Convenciones:
 19. **Retirada:** solo la descartable; la durable se conserva.
 20. **Plantilla:** ninguna: la producen los mecanismos (`run_checks.py --record`) y los scripts de experimentos (§23).
 21. **Ejemplo:** [`t33-windows-results-f3e041a.json`](../../quality/experiments/t33-windows-results-f3e041a.json): resultado de T33 en Windows sobre un commit identificado.
-22. **Contraejemplo:** una salida truncada para presentarla (clase «descartable» de la política): no prueba nada.
+22. **Contraejemplo:** [`t33-process-tree-termination.md`](../../quality/experiments/t33-process-tree-termination.md): el documento del experimento (pregunta, escenarios, orden e interpretación) no es evidencia; lo son los JSON que enlaza. *Sustituido en la 1.2.1:* el contraejemplo de la 1.2.0 («una salida truncada para presentarla») no era un artefacto real.
 23. **Revisión:** del consumidor que la cita.
 24. **Verificación:** la evidencia citada existe (enlaces del verificador); `run_checks.py --record` registra `worktree_clean`.
 
@@ -1229,8 +1229,8 @@ Convenciones:
 6. **Entradas válidas:** productos aprobados (alcance aceptado, reglas aprobadas).
 7. **Salidas:** referencia del control de cambios ([gobierno, §5](../../project-management/governance.md#5-control-de-cambios)).
 8. **Identidad:** nombre de la línea base («Alcance del producto»).
-9. **Estados:** no declarados; las filas mezclan contenido aprobado («38 casos aceptados»), propuesto («Propuesta, no aprobada») y planificado (§20).
-10. **Transiciones:** propuesta → aprobada → sustituida por otra versión aprobada. Implícitas.
+9. **Estados:** el gobierno, §6, no los declara y sus filas mezclan contenido aprobado («38 casos aceptados»), propuesto («Propuesta, no aprobada») y planificado (§20). Por definición (campo 1) una línea base solo puede estar **aprobada** o **sustituida**; lo propuesto o planificado no es una línea base sino un candidato a serlo (vocabulario de este contrato, 1.2.1).
+10. **Transiciones:** candidato (fuera de la tabla de líneas base) → aprobada (decisión del Responsable, [gestión de configuración, CM11](../../standards/configuration-management.md)) → sustituida por otra versión aprobada, que se conserva en Git.
 11. **Relaciones entrantes:** los productos que la componen.
 12. **Relaciones salientes:** ninguna.
 13. **Restricciones:** solo contiene lo aprobado; un commit publicado no es una aprobación.
@@ -1320,8 +1320,8 @@ Inventario individual de obligaciones de las instrucciones del Responsable en la
 6. **Entradas válidas:** una necesidad concreta de ehangor y una referencia identificada con su commit o versión.
 7. **Salidas:** hallazgos, entradas de la matriz de aplicabilidad, candidatos de adaptación.
 8. **Identidad:** ruta del análisis; la referencia, por su commit.
-9. **Estados:** el del documento; la metodología se declara «propuesta y aplicada a dos casos reales».
-10. **Transiciones:** no declaradas.
+9. **Estados:** el del documento; la metodología se declara «propuesta y aplicada a dos casos reales». Por cada referencia, el estado de investigación de la [matriz de aplicabilidad](../research/applicability-matrix.md#1-clasificaciones-y-dimensiones): `NOT_EXAMINED`, `PARTIALLY_EXAMINED`, `EXAMINED`, `RECONCILED`, `QUALIFIED`, `EXCLUDED`, `BLOCKED`.
+10. **Transiciones:** las de la secuencia de la [metodología, §3](external-research.md#3-secuencia): no examinada → examinada en parte → examinada (con su commit) → reconciliada con ehangor → cualificada; cualquiera → excluida (con motivo) o bloqueada (con su causa). Reexaminar en otro commit añade una sección al mismo análisis (campo 17), no un documento nuevo.
 11. **Relaciones entrantes:** la necesidad que la motiva.
 12. **Relaciones salientes:** alimenta hallazgos y la matriz de aplicabilidad (referencias, no relaciones del catálogo).
 13. **Restricciones:** la referencia no se modifica ni se convierte en dependencia; una afirmación de ausencia necesita población, patrón y alcance.
@@ -1360,7 +1360,7 @@ Instrucción ehangor 1.2.0, §69. Profundiza la tabla del §8 con la pregunta qu
 | Realization | ¿Qué parte de la solución lo hace posible? | Frente a Verification: decir qué componente realiza no prueba que funcione | Fila UC-01 de `uc-realization` | Resultados de T33 |
 | Test | ¿Qué mecanismo lo comprueba en cada ejecución? | Frente a Experiment: protege el comportamiento siempre; el experimento responde una pregunta una vez por entorno | `test_keep_waiting_runs_jobs_enqueued_after_the_queue_emptied` | `tools/experiments/process_tree_termination.py` |
 | Verification | ¿Se cumple? | Frente a Test: es la actividad (prueba, verificador o revisión); la prueba es uno de sus mecanismos. Frente a Validation: comprueba la especificación, no la necesidad | «requirements model: OK»: verifica consistencia estructural, **no** corrección semántica | La aprobación del Responsable (es validación y autoridad, no verificación) |
-| Evidence | ¿Qué demuestra un hecho en una fecha y un entorno? | Frente a Test: no protege nada después; frente a una salida cualquiera: está versionada y es reproducible | `t33-windows-results-f3e041a.json` | Una salida truncada para presentarla |
+| Evidence | ¿Qué demuestra un hecho en una fecha y un entorno? | Frente a Test: no protege nada después; frente a una salida cualquiera: está versionada y es reproducible | `t33-windows-results-f3e041a.json` | `t33-process-tree-termination.md`: el documento del experimento, que interpreta la evidencia sin serlo |
 
 ### 19.2 Clasificación no es jerarquía
 
