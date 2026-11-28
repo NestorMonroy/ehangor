@@ -15,7 +15,7 @@
 | Qué no permite | Ampliar el alcance, iniciar E3, cambiar la arquitectura técnica futura, extender la autorización a otras VM o proyectos, ni cambiar las restricciones sobre Kaupamex o Thyrox |
 | Vigencia | Desde la orden de la 1.2.0 para esa ejecución y desde la 1.2.1 en adelante, mientras una instrucción posterior no la retire |
 
-La representación en el cumplimiento está en la [matriz](compliance-matrix.md): la restricción original queda sustituida por una excepción autorizada, que no es un incumplimiento.
+La representación en el cumplimiento está en la [matriz](compliance-matrix.md): la restricción original queda exceptuada en la 1.2.0 (cambio autorizado AC-01) y sustituida desde la 1.2.1 (AC-02); ni la excepción ni la sustitución son un incumplimiento.
 
 ## 2. Responsabilidad del coordinador
 
