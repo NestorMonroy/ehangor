@@ -13,6 +13,7 @@ from pathlib import Path
 
 import pytest
 
+from tools.documentation.source_documents import read_document
 from tools.governance import check_compliance, compliance_criteria
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -707,3 +708,194 @@ def test_the_published_matrix_is_coherent() -> None:
     )
 
     assert result.returncode == 0, result.stdout
+
+
+# Instrucción 1.2.1, §62 a §76: la matriz se lee también en reStructuredText
+# con los lectores comunes; las vistas se escriben en el formato del documento.
+
+RST_MATRIX = """Cumplimiento
+============
+
+.. compliance-scopes:start
+
+.. compliance-scopes:end
+
+.. compliance-metrics:start
+
+.. compliance-metrics:end
+
+.. compliance-population:start
+
+.. list-table::
+   :header-rows: 1
+
+   * - Instrucción
+     - Apartados
+     - Fuente
+   * - 1.0.0
+     - 3
+     - Prueba
+
+.. compliance-population:end
+
+.. compliance-obligations:start
+
+.. list-table::
+   :header-rows: 1
+
+   * - Id
+     - Procedencia
+     - Tipo
+     - Obligación
+     - Ámbito
+     - Estado
+     - Evidencia
+     - Pendiente
+{rows}
+
+.. compliance-obligations:end
+"""
+RST_ROWS = (
+    ("I100-01", "1.0.0, §1", "Apartado", "Objetivo", "Propósito", "NOT_APPLICABLE"),
+    ("I100-02", "1.0.0, §2", "Obligación", "Identidad", "Identidad", "SATISFIED"),
+    ("I100-03", "1.0.0, §3", "Obligación", "Nombre", "Identidad", "SATISFIED"),
+)
+
+
+def rst_rows(rows: tuple[tuple[str, ...], ...] = RST_ROWS) -> str:
+    lines = []
+    for identifier, provenance, kind, text, scope, state in rows:
+        evidence = "—" if state == "NOT_APPLICABLE" else "ADR"
+        cells = [identifier, provenance, kind, text, scope, f"``{state}``"]
+        cells += [evidence, "—"]
+        lines.append(f"   * - {cells[0]}")
+        lines += [f"     - {cell}" for cell in cells[1:]]
+    return "\n".join(lines)
+
+
+@pytest.fixture
+def rst_repository(tmp_path: Path) -> Repository:
+    repository = Repository(tmp_path / "rst", "doc")
+    repository.matrix.parent.mkdir(parents=True)
+    rst_path(repository).write_text(RST_MATRIX.format(rows=rst_rows()), "utf-8")
+    written = run(repository, "--write")
+    assert written.returncode == 0, written.stdout
+    return repository
+
+
+def rst_path(repository: Repository) -> Path:
+    return repository.matrix.with_suffix(".rst")
+
+
+def test_an_rst_matrix_passes_with_views_written_as_list_tables(
+    rst_repository: Repository,
+) -> None:
+    result = run(rst_repository)
+
+    assert result.returncode == 0, result.stdout
+    assert "obligations: 3; applicable: 2" in result.stdout
+    text = rst_path(rst_repository).read_text("utf-8")
+    scopes = text.split(".. compliance-scopes:start")[1].split(".. compliance-")[0]
+    assert ".. list-table::" in scopes
+    assert "     - ``SATISFIED``" in scopes
+    assert "<!--" not in text
+
+
+def test_both_formats_give_the_same_rows(
+    repository: Repository, rst_repository: Repository
+) -> None:
+    markdown = read_document(repository.matrix)
+    rst = read_document(rst_path(rst_repository))
+
+    for name in ("compliance-obligations", "compliance-population"):
+        assert check_compliance.region(markdown, name) == check_compliance.region(
+            rst, name
+        )
+
+
+def test_an_rst_matrix_detects_the_same_defects(tmp_path: Path) -> None:
+    defective = (
+        ("I100-02", "1.0.0, §2", "Obligación", "Identidad", "Identidad", "DONE"),
+        ("I100-02", "1.0.0, §2", "Obligación", "Otra", "Identidad", "SATISFIED"),
+        ("I100-04", "1.0.0, §4", "Obligación", "Nombre", "Identidad", "SATISFIED"),
+    )
+    repository = Repository(tmp_path, "doc")
+    repository.matrix.parent.mkdir(parents=True)
+    rst_path(repository).write_text(
+        RST_MATRIX.format(rows=rst_rows(defective)), "utf-8"
+    )
+
+    result = run(repository)
+
+    assert result.returncode == 1
+    for message in (
+        "I100-02 has unknown state",
+        "I100-02 is listed 2 times",
+        "I100-01 is missing",
+        "covers 4 sections, 3 declared",
+    ):
+        assert message in result.stdout
+
+
+def test_a_matrix_in_both_formats_is_refused(rst_repository: Repository) -> None:
+    rst_repository.matrix.write_text(MATRIX, "utf-8")
+
+    result = run(rst_repository)
+
+    assert result.returncode == 2
+    assert "in more than one format" in result.stdout
+
+
+def test_a_matrix_in_an_unrecognized_format_is_refused(tmp_path: Path) -> None:
+    repository = Repository(tmp_path, "doc")
+    repository.matrix.parent.mkdir(parents=True)
+    repository.matrix.with_suffix(".txt").write_text(MATRIX, "utf-8")
+
+    result = run(repository)
+
+    assert result.returncode == 2
+    assert "unrecognized format" in result.stdout
+
+
+def test_a_non_uniform_obligation_table_is_refused(
+    rst_repository: Repository,
+) -> None:
+    path = rst_path(rst_repository)
+    text = path.read_text("utf-8")
+    path.write_text(text.replace("     - Nombre\n", "", 1), "utf-8")
+
+    result = run(rst_repository)
+
+    assert result.returncode == 2
+    assert "REFUSED" in result.stdout
+
+
+def test_an_unreadable_rst_matrix_is_refused(rst_repository: Repository) -> None:
+    path = rst_path(rst_repository)
+    path.write_text(path.read_text("utf-8") + "\n.. unknown-directive::\n", "utf-8")
+
+    result = run(rst_repository)
+
+    assert result.returncode == 2
+    assert "REFUSED" in result.stdout
+
+
+def test_a_markdown_table_with_an_incomplete_separator_is_refused(
+    repository: Repository,
+) -> None:
+    text = repository.matrix.read_text("utf-8")
+    header = (
+        "| Id | Procedencia | Tipo | Obligación | Ámbito | Estado | Evidencia "
+        "| Pendiente |"
+    )
+    repository.matrix.write_text(
+        text.replace(
+            f"{header}\n|---|---|---|---|---|---|---|---|", f"{header}\n|---|---|"
+        ),
+        "utf-8",
+    )
+
+    result = run(repository)
+
+    assert result.returncode == 2
+    assert "compliance-obligations rows do not have the same number" in result.stdout

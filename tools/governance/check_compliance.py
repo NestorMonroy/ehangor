@@ -1,7 +1,10 @@
 """Verifica la matriz de cumplimiento de las instrucciones operativas.
 
-Comprueba la consistencia estructural de
-`project-management/compliance-matrix.md` (relativa a la raíz documental):
+Comprueba la consistencia estructural de la matriz
+`project-management/compliance-matrix` (relativa a la raíz documental), en
+Markdown (`.md`) o en reStructuredText (`.rst`): el documento se resuelve y se
+lee con los lectores comunes (`source_documents`), que entregan la misma
+estructura en los dos formatos; las tablas se leen como texto sin marcas.
 
 1. Obligaciones (`compliance-obligations`): ocho columnas por fila; un
    identificador `I<instrucción>-<sección>[sufijo]` único y coherente con su
@@ -41,7 +44,9 @@ Uso, desde la raíz del repositorio:
     uv run python -m tools.governance.check_compliance --root RUTA
 
 Termina con 0 si la matriz es coherente y con 1 si no. Rehúsa con 2, sin
-emitir veredicto, si falta la matriz o su tabla de obligaciones está vacía.
+emitir veredicto, si falta la matriz, está en los dos formatos o en uno no
+reconocido, no se puede interpretar (incluida una tabla no uniforme) o su
+tabla de obligaciones está vacía.
 """
 
 import argparse
@@ -50,12 +55,21 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from tools.documentation.document_structure import (
+    DocumentStructure,
+    InterpretationError,
+)
 from tools.documentation.generated_sections import (
-    generated_section_problems,
-    marked_rows,
-    markers,
+    GeneratedTable,
+    View,
+    view_problems,
 )
 from tools.documentation.layout import DOCUMENTATION_ROOT
+from tools.documentation.source_documents import (
+    UnresolvedSourceError,
+    read_document,
+    resolve,
+)
 from tools.governance.compliance_changes import (
     CHANGES_TABLE,
     authorized_changes,
@@ -76,7 +90,7 @@ from tools.governance.compliance_vocabulary import (
     version,
 )
 
-COMPLIANCE = Path("project-management/compliance-matrix.md")
+COMPLIANCE = Path("project-management/compliance-matrix")
 OBLIGATION_TABLE = "compliance-obligations"
 SCOPES_TABLE = "compliance-scopes"
 POPULATION_TABLE = "compliance-population"
@@ -91,7 +105,7 @@ OBLIGATION_TYPES = (
     "Actividad",
 )
 SECTION_TYPE = "Apartado"
-CORRESPONDENCE_HEADER = "| Apartado | Procedencia | Título | Tratamiento |"
+CORRESPONDENCE_HEADER = ("Apartado", "Procedencia", "Título", "Tratamiento")
 CORRESPONDENCE_COLUMNS = 5
 CORRESPONDENCE_TREATMENTS = (
     "Sin obligación propia: contexto",
@@ -112,27 +126,42 @@ def consolidated_state(states: list[str]) -> str:
     return min(applicable, key=COMPLIANCE_STATES.index)
 
 
-def compliance_scopes(rows: list[list[str]]) -> str:
+SCOPES_HEADER = (
+    "Ámbito",
+    "Obligaciones",
+    "Aplicables",
+    "`SATISFIED`",
+    "`PARTIAL`",
+    "`NONCOMPLIANT`",
+    "Otras",
+    "Estado consolidado",
+)
+
+
+def compliance_scopes(rows: list[list[str]]) -> View:
     """Vista por ámbitos calculada a partir de las obligaciones individuales."""
     scopes: dict[str, list[str]] = {}
     for row in rows:
         scopes.setdefault(row[4], []).append(state_of(row[5]))
-    lines = [
-        "| Ámbito | Obligaciones | Aplicables | `SATISFIED` | `PARTIAL` "
-        "| `NONCOMPLIANT` | Otras | Estado consolidado |",
-        "|---|---|---|---|---|---|---|---|",
-    ]
+    lines: list[tuple[str, ...]] = []
     for scope, states in scopes.items():
         counts = Counter(states)
         applicable = len(states) - counts[NOT_APPLICABLE_STATE]
         others = applicable - counts["SATISFIED"] - counts["PARTIAL"]
         others -= counts["NONCOMPLIANT"]
         lines.append(
-            f"| {scope} | {len(states)} | {applicable} | {counts['SATISFIED']} "
-            f"| {counts['PARTIAL']} | {counts['NONCOMPLIANT']} | {others} "
-            f"| `{consolidated_state(states)}` |"
+            (
+                scope,
+                str(len(states)),
+                str(applicable),
+                str(counts["SATISFIED"]),
+                str(counts["PARTIAL"]),
+                str(counts["NONCOMPLIANT"]),
+                str(others),
+                f"`{consolidated_state(states)}`",
+            )
         )
-    return "\n".join(lines)
+    return View((GeneratedTable(SCOPES_HEADER, tuple(lines)),))
 
 
 def provenance_problem(name: str, row: list[str]) -> str | None:
@@ -262,28 +291,15 @@ def obligation_row_problems(
     return problems
 
 
-def correspondence_rows(path: Path) -> list[list[str]]:
+def correspondence_rows(document: DocumentStructure) -> list[list[str]]:
     """Filas de la tabla de correspondencia (apartados sin fila propia)."""
-    if not path.is_file():
-        return []
     rows: list[list[str]] = []
-    inside = False
-    for line in path.read_text("utf-8").splitlines():
-        if line.startswith(CORRESPONDENCE_HEADER):
-            inside = True
+    for table in document.tables:
+        header = tuple(cell.plain for cell in table.header[-1]) if table.header else ()
+        if header[:4] != CORRESPONDENCE_HEADER:
             continue
-        if inside and not line.startswith("|"):
-            break
-        if inside:
-            cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
-            if OBLIGATION_ID.match(cells[0]):
-                rows.append(cells)
+        rows += [cells for cells in table.cells() if OBLIGATION_ID.match(cells[0])]
     return rows
-
-
-def correspondence(path: Path) -> tuple[str, ...]:
-    """Apartados de la tabla de correspondencia, sin fila propia en el §4."""
-    return tuple(row[0] for row in correspondence_rows(path))
 
 
 def correspondence_problems(
@@ -310,25 +326,37 @@ def correspondence_problems(
     return problems
 
 
-def table(text: str, name: str) -> list[list[str]]:
-    """Filas de una tabla opcional entre marcadores (vacía si no existe)."""
-    return marked_rows(text, name) or []
+def region(document: DocumentStructure, name: str) -> list[list[str]] | None:
+    """Celdas de las tablas entre las marcas `name`, o None si no hay marcas.
 
-
-def compliance_rows(root: Path, documentation: Path) -> list[list[str]] | None:
-    """Filas de obligaciones, o None si falta la matriz."""
-    path = root / documentation / COMPLIANCE
-    if not path.is_file():
+    Una tabla consumida que no es uniforme es un error de interpretación.
+    """
+    tables = document.regions.get(name)
+    if tables is None:
         return None
-    return marked_rows(path.read_text("utf-8"), OBLIGATION_TABLE)
+    rows: list[list[str]] = []
+    for table in tables:
+        if table.malformed:
+            raise InterpretationError(
+                f"{document.path}:{table.line}: table {name} rows do not have the"
+                " same number of cells as its header"
+            )
+        rows += table.cells()
+    return rows
 
 
-def structural_problems(path: Path, name: str, rows: list[list[str]]) -> list[str]:
+def table(document: DocumentStructure, name: str) -> list[list[str]]:
+    """Filas de una tabla opcional entre marcas (vacía si no existe)."""
+    return region(document, name) or []
+
+
+def structural_problems(
+    document: DocumentStructure, name: str, rows: list[list[str]]
+) -> list[str]:
     """Todas las comprobaciones que no reescriben vistas generadas."""
-    text = path.read_text("utf-8")
-    entries = correspondence_rows(path)
+    entries = correspondence_rows(document)
     covered = tuple(entry[0] for entry in entries)
-    declared = marked_rows(text, POPULATION_TABLE)
+    declared = region(document, POPULATION_TABLE)
     problems = obligation_row_problems(name, rows, covered)
     if declared is None:
         problems.append(f"{name}: missing {POPULATION_TABLE} markers")
@@ -336,33 +364,38 @@ def structural_problems(path: Path, name: str, rows: list[list[str]]) -> list[st
         problems += population_problems(name, declared, rows, covered)
     problems += correspondence_problems(name, entries, rows)
     valid = [row for row in rows if len(row) == COLUMNS]
-    problems += changes_problems(name, table(text, CHANGES_TABLE), valid)
-    problems += criteria_problems(name, table(text, CRITERIA_TABLE), valid)
+    problems += changes_problems(name, table(document, CHANGES_TABLE), valid)
+    problems += criteria_problems(name, table(document, CRITERIA_TABLE), valid)
     return problems
 
 
 def compliance_problems(
-    root: Path, documentation: Path, rows: list[list[str]] | None, *, write: bool
+    root: Path, relative: Path, document: DocumentStructure, *, write: bool
 ) -> list[str]:
     """Matriz coherente y vistas generadas coincidentes con ella."""
-    relative = documentation / COMPLIANCE
     name = relative.as_posix()
+    rows = region(document, OBLIGATION_TABLE)
     if rows is None:
         return [f"{name}: missing {OBLIGATION_TABLE} markers"]
-    problems = structural_problems(root / relative, name, rows)
+    problems = structural_problems(document, name, rows)
     if problems:
         return problems
-    text = (root / relative).read_text("utf-8")
     metrics = compliance_metrics(
         rows,
-        authorized_changes(table(text, CHANGES_TABLE)),
-        table(text, CRITERIA_TABLE),
+        authorized_changes(table(document, CHANGES_TABLE)),
+        table(document, CRITERIA_TABLE),
     )
-    return generated_section_problems(
-        root, relative, markers(SCOPES_TABLE), compliance_scopes(rows), write=write
-    ) + generated_section_problems(
-        root, relative, markers(METRICS_TABLE), metrics, write=write
-    )
+    return view_problems(
+        root, relative, SCOPES_TABLE, compliance_scopes(rows), write=write
+    ) + view_problems(root, relative, METRICS_TABLE, metrics, write=write)
+
+
+def refuse(*messages: str) -> int:
+    """Informa por qué no hay veredicto y devuelve el código de rechazo."""
+    for message in messages:
+        print(message)
+    print("compliance matrix: REFUSED (no verdict emitted)")
+    return REFUSED
 
 
 def main(arguments: list[str] | None = None) -> int:
@@ -380,24 +413,28 @@ def main(arguments: list[str] | None = None) -> int:
     )
     options = parser.parse_args(arguments)
     root = options.root.resolve()
+    base = root / options.documentation_root
     name = (options.documentation_root / COMPLIANCE).as_posix()
-    if not (root / options.documentation_root / COMPLIANCE).is_file():
-        print(f"{name}: canonical input missing")
-        print("compliance matrix: REFUSED (no verdict emitted)")
-        return REFUSED
-    rows = compliance_rows(root, options.documentation_root)
-    if rows is not None and not rows:
-        print(f"{name}: {OBLIGATION_TABLE} has no obligation (empty population)")
-        print("compliance matrix: REFUSED (no verdict emitted)")
-        return REFUSED
-    problems = compliance_problems(
-        root, options.documentation_root, rows, write=options.write
-    )
+    try:
+        path = resolve(base, COMPLIANCE)
+        if path is None:
+            return refuse(f"{name}: canonical input missing")
+        document = read_document(path)
+        relative = path.relative_to(root)
+        rows = region(document, OBLIGATION_TABLE)
+        if rows is not None and not rows:
+            return refuse(
+                f"{relative.as_posix()}: {OBLIGATION_TABLE} has no obligation"
+                " (empty population)"
+            )
+        problems = compliance_problems(root, relative, document, write=options.write)
+    except (UnresolvedSourceError, InterpretationError) as error:
+        return refuse(str(error))
     for problem in problems:
         print(problem)
     population = len(rows or [])
     applicable = sum(
-        1 for row in rows or [] if row[5:6] != [f"`{NOT_APPLICABLE_STATE}`"]
+        1 for row in rows or [] if state_of(row[5]) != NOT_APPLICABLE_STATE
     )
     print(f"obligations: {population}; applicable: {applicable}")
     print(
