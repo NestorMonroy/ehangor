@@ -171,10 +171,10 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Publicación
      - 33
      - 33
-     - 26
+     - 27
      - 0
      - 1
-     - 6
+     - 5
      - ``NONCOMPLIANT``
    * - Verificación y evidencia
      - 35
@@ -371,11 +371,11 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Condiciones de cierre
      - 58
      - 58
-     - 29
-     - 2
+     - 31
+     - 1
      - 0
-     - 27
-     - ``PENDING``
+     - 26
+     - ``NOT_VERIFIED``
    * - Reconciliación de instrucciones
      - 45
      - 45
@@ -558,20 +558,20 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - 1.3.0
      - 144
-     - 127
-     - 1
-     - 11
+     - 130
      - 0
-     - 4
+     - 0
+     - 0
+     - 13
      - 1
      - 0
    * - Total
      - 689
-     - 605
-     - 28
-     - 13
+     - 608
+     - 27
+     - 2
      - 1
-     - 38
+     - 47
      - 4
      - 0
 
@@ -590,11 +590,11 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - ``NOT_APPLICABLE``
    * - Vigente sin cambios
      - 680
-     - 600
-     - 28
-     - 13
+     - 603
+     - 27
+     - 2
      - 1
-     - 35
+     - 44
      - 3
      - 0
    * - Exceptuada en su ejecución
@@ -658,20 +658,20 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - Implícitos, uno por obligación (658 obligaciones)
      - 658
-     - 599
-     - 4
-     - 13
+     - 602
+     - 3
+     - 2
      - 1
-     - 38
+     - 47
      - 3
      - 0
    * - Total
      - 733
-     - 640
-     - 7
-     - 43
+     - 643
+     - 6
+     - 32
      - 1
-     - 38
+     - 47
      - 4
      - 0
 
@@ -5110,9 +5110,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Restricción
      - No finalizar mientras existan actividades autorizadas, necesarias y ejecutables, ni declarar completado un trabajo interrumpido; distinguir la terminación de un comando, un agente, una actividad, una obligación y la instrucción
      - Condiciones de cierre
-     - ``PENDING``
-     - Distinción entre terminación de agente y satisfacción de una obligación en la coordinación de agentes, §2 y §7
-     - Pendiente de la instrucción actual: se evalúa en el cierre: veredicto de ejecución (I130-154) sobre la configuración publicada, sin actividades ejecutables pendientes salvo las diferidas o bloqueadas con su evidencia
+     - ``SATISFIED``
+     - En la configuración publicada (``7f88cfd``) las únicas obligaciones I130 no satisfechas eran la publicación (posterior al commit) y las que se cumplen con la respuesta de cierre; las demás actividades no ejecutadas son diferidas (instrucción 1.3.0, §6) o bloqueadas con su evidencia (H-37, DN-09). Distinción entre terminación de agente y satisfacción de una obligación en la coordinación de agentes, §2 y §7
+     - —
    * - I130-09a
      - 1.3.0, §9
      - Obligación
@@ -6102,89 +6102,89 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Actividad
      - Bloque de publicación: integración en ``develop``, publicación, verificación remota, cierre seguro de ramas, registro de ejecuciones y plan de continuidad
      - Publicación
-     - ``PENDING``
-     - Integración preparada: ``develop`` = ``origin/develop`` = ``b257475``, ascendiente de la candidata (``git merge-base --is-ancestor`` = 0); ramas de agentes cerradas en local; RUN-1.3.0 y frontera completados
-     - Pendiente de la instrucción actual: la publicación es posterior al commit que contiene esta fila: avance rápido de ``develop``, envío con el ``pre-push``, comprobación de ``origin/develop`` y cierre de la rama de trabajo; se asienta al reanudar, como I121-138
+     - ``SATISFIED``
+     - ``develop`` = ``origin/develop`` = ``7f88cfdcdd215ee52584a939ca06ea932e07f90c``: avance rápido desde ``b257475`` (70 commits), ``pre-push`` con las siete verificaciones en código 0 antes del envío; ``main`` = ``2409ffe`` sin cambios; comprobado al empezar la 1.4.0 con ``git fetch`` y ``git rev-parse``; ramas de agentes y rama de trabajo cerradas en local, nunca publicadas; las cuatro ramas remotas integradas siguen existiendo (HTTP 403, H-37)
+     - —
    * - I130-146
      - 1.3.0, §146
      - Entregable
      - Los veintidós productos de trabajo del §146 en sus autoridades
      - Condiciones de cierre
-     - ``PARTIAL``
+     - ``SATISFIED``
      - 1 a 16 en las autoridades citadas por I130-31, I130-36 a I130-49, I130-57 a I130-62, I130-70 a I130-98 y I130-122; 17 obligaciones reconciliadas (I130-104 a I130-107); 18 auditoría independiente (I130-129, I130-130); 19 evidencia de pruebas final (I130-125, I130-126); 20 publicación (I130-138); 21 :doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.3.0; 22 :doc:`plan de continuidad </project-management/continuity-plan>`, §12
-     - Pendiente de la instrucción actual: la publicación (producto 20) se comprueba al reanudar (I130-138)
+     - —
    * - I130-147
      - 1.3.0, §147
      - Entregable
      - Métricas documentales reales (inicial, final, verificada, pendiente) con las diferencias explicadas y sin porcentajes de poblaciones incompatibles
      - Condiciones de cierre
-     - ``PENDING``
-     - —
-     - Pendiente de la instrucción actual: respuesta final (I130-152) con los valores de la configuración publicada
+     - ``NOT_VERIFIED``
+     - La respuesta de cierre de la 1.3.0 se entregó en la conversación del Responsable el 2026-11-28 (declarado)
+     - Evidencia no localizada: no versionada por diseño; la respuesta de cierre no se convierte en documento (1.3.0, §152); su contenido no consta en una autoridad del repositorio. Los datos de cada tabla son recuperables de las autoridades y registros en ``7f88cfd`` (``closure-1-3-0-checks.json``, ``closure-1-3-0-clean-clone.json``)
    * - I130-148
      - 1.3.0, §148
      - Entregable
      - Métricas de preservación semántica antes y después
      - Condiciones de cierre
-     - ``PENDING``
-     - —
-     - Pendiente de la instrucción actual: respuesta final (I130-152) con los valores de la configuración publicada
+     - ``NOT_VERIFIED``
+     - La respuesta de cierre de la 1.3.0 se entregó en la conversación del Responsable el 2026-11-28 (declarado)
+     - Evidencia no localizada: no versionada por diseño; la respuesta de cierre no se convierte en documento (1.3.0, §152); su contenido no consta en una autoridad del repositorio. Los datos de cada tabla son recuperables de las autoridades y registros en ``7f88cfd`` (``closure-1-3-0-checks.json``, ``closure-1-3-0-clean-clone.json``)
    * - I130-149
      - 1.3.0, §149
      - Entregable
      - Métricas de agentes con la información realmente disponible
      - Condiciones de cierre
-     - ``PENDING``
-     - —
-     - Pendiente de la instrucción actual: respuesta final (I130-152)
+     - ``NOT_VERIFIED``
+     - La respuesta de cierre de la 1.3.0 se entregó en la conversación del Responsable el 2026-11-28 (declarado)
+     - Evidencia no localizada: no versionada por diseño; la respuesta de cierre no se convierte en documento (1.3.0, §152); su contenido no consta en una autoridad del repositorio. Los datos de cada tabla son recuperables de las autoridades y registros en ``7f88cfd`` (``closure-1-3-0-checks.json``, ``closure-1-3-0-clean-clone.json``)
    * - I130-150
      - 1.3.0, §150
      - Entregable
      - Métricas de reutilización recuperadas con los mecanismos existentes
      - Condiciones de cierre
-     - ``PENDING``
-     - —
-     - Pendiente de la instrucción actual: respuesta final (I130-152)
+     - ``NOT_VERIFIED``
+     - La respuesta de cierre de la 1.3.0 se entregó en la conversación del Responsable el 2026-11-28 (declarado)
+     - Evidencia no localizada: no versionada por diseño; la respuesta de cierre no se convierte en documento (1.3.0, §152); su contenido no consta en una autoridad del repositorio. Los datos de cada tabla son recuperables de las autoridades y registros en ``7f88cfd`` (``closure-1-3-0-checks.json``, ``closure-1-3-0-clean-clone.json``)
    * - I130-151
      - 1.3.0, §151
      - Entregable
      - Resultados de pruebas por población con el clon limpio, diferenciando infraestructura y funcionales
      - Condiciones de cierre
-     - ``PENDING``
-     - —
-     - Pendiente de la instrucción actual: respuesta final (I130-152) con las cifras de la configuración final y del clon limpio (I130-125)
+     - ``NOT_VERIFIED``
+     - La respuesta de cierre de la 1.3.0 se entregó en la conversación del Responsable el 2026-11-28 (declarado)
+     - Evidencia no localizada: no versionada por diseño; la respuesta de cierre no se convierte en documento (1.3.0, §152); su contenido no consta en una autoridad del repositorio. Los datos de cada tabla son recuperables de las autoridades y registros en ``7f88cfd`` (``closure-1-3-0-checks.json``, ``closure-1-3-0-clean-clone.json``)
    * - I130-152
      - 1.3.0, §152
      - Entregable
      - Respuesta final con los resultados de repositorio, agentes, referencias, documentación, diagramas, calidad y continuidad, sin un documento versionado adicional
      - Condiciones de cierre
-     - ``PENDING``
-     - —
-     - Pendiente de la instrucción actual: respuesta final al Responsable tras la publicación
+     - ``NOT_VERIFIED``
+     - La respuesta de cierre de la 1.3.0 se entregó en la conversación del Responsable el 2026-11-28 (declarado)
+     - Evidencia no localizada: no versionada por diseño; la respuesta de cierre no se convierte en documento (1.3.0, §152); su contenido no consta en una autoridad del repositorio. Los datos de cada tabla son recuperables de las autoridades y registros en ``7f88cfd`` (``closure-1-3-0-checks.json``, ``closure-1-3-0-clean-clone.json``)
    * - I130-153
      - 1.3.0, §153
      - Entregable
      - Responder las veinticinco preguntas con evidencia o limitación explícita
      - Condiciones de cierre
-     - ``PENDING``
-     - —
-     - Pendiente de la instrucción actual: respuesta final (I130-152)
+     - ``NOT_VERIFIED``
+     - La respuesta de cierre de la 1.3.0 se entregó en la conversación del Responsable el 2026-11-28 (declarado)
+     - Evidencia no localizada: no versionada por diseño; la respuesta de cierre no se convierte en documento (1.3.0, §152); su contenido no consta en una autoridad del repositorio. Los datos de cada tabla son recuperables de las autoridades y registros en ``7f88cfd`` (``closure-1-3-0-checks.json``, ``closure-1-3-0-clean-clone.json``)
    * - I130-154
      - 1.3.0, §154
      - Criterio
      - Veredicto de ejecución reconciliado con el modelo existente, sin vocabularios nuevos ni ``COMPLETED_WITH_GAPS`` para ocultar obligaciones corregibles
      - Condiciones de cierre
-     - ``PENDING``
-     - —
-     - Pendiente de la instrucción actual: veredicto de la ejecución tras la auditoría integral y la publicación
+     - ``NOT_VERIFIED``
+     - La respuesta de cierre de la 1.3.0 se entregó en la conversación del Responsable el 2026-11-28 (declarado)
+     - Evidencia no localizada: no versionada por diseño; la respuesta de cierre no se convierte en documento (1.3.0, §152); su contenido no consta en una autoridad del repositorio. Los datos de cada tabla son recuperables de las autoridades y registros en ``7f88cfd`` (``closure-1-3-0-checks.json``, ``closure-1-3-0-clean-clone.json``)
    * - I130-155
      - 1.3.0, §155
      - Criterio
      - Informar el estado objetivo con estados reales, sin declarar lo no demostrado
      - Condiciones de cierre
-     - ``PENDING``
-     - —
-     - Pendiente de la instrucción actual: respuesta final (I130-152)
+     - ``NOT_VERIFIED``
+     - La respuesta de cierre de la 1.3.0 se entregó en la conversación del Responsable el 2026-11-28 (declarado)
+     - Evidencia no localizada: no versionada por diseño; la respuesta de cierre no se convierte en documento (1.3.0, §152); su contenido no consta en una autoridad del repositorio. Los datos de cada tabla son recuperables de las autoridades y registros en ``7f88cfd`` (``closure-1-3-0-checks.json``, ``closure-1-3-0-clean-clone.json``)
    * - I130-156
      - 1.3.0, §156
      - Restricción
