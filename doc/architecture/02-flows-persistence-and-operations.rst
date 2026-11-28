@@ -696,7 +696,7 @@ Los comandos usan los mismos verbos que los casos de uso, para que haya una sola
 - **Verificaciones con stop-on-error:** ``uv run python -m tools.verification.run_checks`` ejecuta formato, linter, tipos, reglas de importación y pruebas en orden, conserva la salida y el código de cada una y se detiene en la primera que falla, con su código.
 - **Descargas sin internet:** servidor HTTP local con medios generados con ffmpeg; las descargas reales son verificaciones manuales.
 - **Dobles de prueba** en ``tests/doubles/``: ``InMemoryJobStore``, ``InMemoryJobRequestInbox``, ``ScriptedWorkerPool`` (publica una secuencia de job events predefinida), ``FakeMediaSource`` y ``FakeProcessTreeTerminator``.
-- **Estructura de cada prueba:** *Arrange, Act, Assert*, un solo concepto comprobado por prueba y principios FIRST (:doc:`guías </knowledge-base/references/clean-code-guidelines/principle/aaa>`).
+- **Estructura de cada prueba:** *Arrange, Act, Assert*, un solo concepto comprobado por prueba y principios FIRST (:download:`guías <../../reference-material/clean-code-guidelines/principle/aaa.md>`).
 - **Pruebas de contrato con yt-dlp:** son la red de seguridad al actualizar la versión fijada (:doc:`ADR-0002 </architecture/decisions/adr-0002-pinned-yt-dlp-version>`).
 - **Reglas de importación:** ``lint-imports`` comprueba el grafo de componentes y la API pública (:ref:`Parte 1, §3 <architecture-01-architecture-3-reglas-de-dependencia>`). Se ejecuta junto con las pruebas.
 - **Dependencias de desarrollo** en ``[dependency-groups] dev`` de ``pyproject.toml``: ``pytest``, ``import-linter``, ``ruff`` y ``mypy`` (:doc:`ADR-0019 </architecture/decisions/adr-0019-code-quality-tools>`).

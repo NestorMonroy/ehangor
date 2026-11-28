@@ -432,7 +432,7 @@ No se introduce un sistema nuevo de identificadores globales: las rutas y los id
      - ``succession/final-report.md``, ``t42-results.md``, ``t33-windows-results-f3e041a.json``
      - La ejecución forma parte de su responsabilidad (§5, N6)
    * - Material bibliográfico
-     - ``knowledge-base/references/`` (incluido su ``README.md``)
+     - ``reference-material/`` (incluido su ``README.md``; en ``knowledge-base/references/`` hasta la 1.4.0, ADR-0039)
      - Material de terceros: conserva sus nombres
    * - Configuración
      - ``pyproject.toml``, ``uv.lock``, ``document-disposition.csv``
@@ -622,7 +622,7 @@ Las reglas de nombres N1 a N9 del §8 y las condiciones de identidad y configura
      - Convención propia (1.2.0, §65)
      - Documentos propios
      - Obligatoria
-     - Material de terceros (``knowledge-base/references/`` usa YAML)
+     - Material de terceros (``reference-material/`` usa YAML)
      - Revisada
    * - CM13
      - Una ejecución no produce un documento narrativo propio: ningún documento narrativo combina en su nombre un término de informe con una versión, una fecha o una sesión (§5)

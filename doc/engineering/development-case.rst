@@ -239,7 +239,7 @@ Implementación
 ~~~~~~~~~~~~~~
 
 - **TDD:** prueba primero, código mínimo, refactorización (:doc:`ADR-0021 </architecture/decisions/adr-0021-tdd-and-windows-validation-without-ci>`).
-- **Convenciones:** vocabulario, identificadores en inglés, docstrings y comentarios en español, :doc:`guías de clean code </knowledge-base/references/clean-code-guidelines/README>` y :doc:`principios de nombres </knowledge-base/references/naming-principles/clean-code-naming-principles>` (:doc:`ADR-0011 </architecture/decisions/adr-0011-code-conventions>`, :doc:`ADR-0019 </architecture/decisions/adr-0019-code-quality-tools>`).
+- **Convenciones:** vocabulario, identificadores en inglés, docstrings y comentarios en español, :download:`guías de clean code <../../reference-material/clean-code-guidelines/README.md>` y :download:`principios de nombres <../../reference-material/naming-principles/clean-code-naming-principles.md>` (:doc:`ADR-0011 </architecture/decisions/adr-0011-code-conventions>`, :doc:`ADR-0019 </architecture/decisions/adr-0019-code-quality-tools>`).
 - **Ramas:** ``main`` como línea base estable, ``develop`` como integración y ramas temporales por responsabilidad derivadas de ``develop``; la promoción a ``main`` sigue criterios explícitos (:doc:`estándar de ramas, commits y hooks </standards/git-branches-commits-and-hooks>`). La estrategia *trunk-based* de :doc:`ADR-0020 </architecture/decisions/adr-0020-repository-branching-and-lfs>` queda sustituida para las ramas; su decisión de alojamiento sigue vigente.
 
 Propuestas frente a alcance aceptado
