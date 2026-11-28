@@ -1479,6 +1479,88 @@ Diferencial sobre ``docs/source`` (2026-11-28, ``267451a`` frente al árbol de e
 
 El soporte de los dos formatos es transitorio: un artefacto existe en un solo formato (la resolución rehúsa los duplicados), no hay catálogos paralelos, y ``.md`` dejará de ser un sufijo reconocido para documentos propios cuando la raíz esté en RST y se cumplan las condiciones de la :ref:`estrategia documental, §5 <engineering-documentation-strategy-5-condiciones-para-migrar-y-para-retirar-originales>`. La orden de comparación de V4 es el instrumento para demostrar, documento a documento, que una conversión conserva la representación.
 
+12.6 Población de tipos documentales (1.3.0, §66)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Los 17 tipos documentales cuya estructura lee algún verificador o generador, y la clase de documento de cada uno. Todos tenían soporte RST cualificado antes de convertirse (§12.3 y §15) y la comparación de su lote los dio equivalentes (estrategia documental, §22). Los demás documentos son **narrativos**, **plantillas**, **evidencia** o **configuración**: no tienen lector semántico especializado (1.3.0, §66 y §86) y se verifican con ``check_links``, ``check_toctree``, ``rst_standard`` (R1, R2, R3, R6, R15) y la construcción real de Sphinx.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Tipo documental
+     - Clase (§66)
+     - Mecanismo que lo interpreta
+     - Lote
+   * - Especificación de caso de uso (41)
+     - Catálogo estructurado
+     - V2 + V4 (UC)
+     - F
+   * - Modelo de casos de uso
+     - Catálogo estructurado con vista generada
+     - V4, V2 (vistas)
+     - F
+   * - Reglas de negocio
+     - Catálogo estructurado
+     - V4
+     - F
+   * - Especificación suplementaria
+     - Catálogo estructurado
+     - V4
+     - F
+   * - Análisis de requisitos (decisiones ``D-N``)
+     - Catálogo estructurado y registro
+     - V4
+     - F
+   * - Lista de riesgos
+     - Registro
+     - V4
+     - C
+   * - Requisitos de negocio
+     - Catálogo estructurado
+     - V4 (relaciones)
+     - F
+   * - Procesos
+     - Modelo
+     - V4 (relaciones)
+     - E
+   * - Capacidades
+     - Modelo
+     - V4 (relaciones)
+     - E
+   * - Arquitectura objetivo (tablas de diseño)
+     - Modelo con regiones marcadas
+     - V2 (diseño)
+     - E
+   * - Plan de iteración E3
+     - Registro con regiones marcadas
+     - ``iteration_plan.py``
+     - C
+   * - Gobierno (registro de decisiones)
+     - Registro con regiones marcadas
+     - ``decision_register.py``
+     - C
+   * - Hoja de ruta del producto
+     - Registro con regiones marcadas
+     - V2
+     - E
+   * - Catálogo de FR preliminares
+     - Vista generada
+     - V2 (vistas)
+     - F
+   * - Trazabilidad
+     - Vista generada y registro de hallazgos
+     - V2 (vistas), V4
+     - F
+   * - Matriz de cumplimiento
+     - Matriz con regiones y vista generada
+     - V3
+     - C
+   * - Matriz de disposición e inventario de kaupamex
+     - Vista generada desde datos (CSV)
+     - D1, I1
+     - D, B
+
 13. Responsabilidades mezcladas: reconciliación (1.2.1, §77 a §81)
 ------------------------------------------------------------------
 
@@ -1832,5 +1914,5 @@ No es necesaria por la conversión: los dos módulos leen la estructura común (
 15.8 Uso en la conversión y defecto corregido (1.3.0, §89)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-D8 y D9 convirtieron y compararon los seis lotes (estrategia documental, §22). La auditoría independiente del lote F (F-01) y la de los lotes A a C (AUD-ABC-01) encontraron que un literal dentro de una negrita, escrito como texto de la negrita porque RST no anida marcas, perdía su forma en el sitio: la transformación tipográfica de Sphinx cambiaba ``--`` por una raya. ``compare_conversion`` no lo detectaba porque compara la fuente, no la página. D8 escapa desde ``0b96773`` las rayas, los puntos suspensivos y las comillas rectas de esos literales (prueba ``test_inline_code_inside_bold_keeps_its_dashes_on_the_site``; sin el escape falla). Se acepta como límite declarado que 113 literales anidados en negrita, cursiva o el texto de un enlace (54 en los lotes A a C y 59 en el F, contados por las auditorías en el HTML) pierdan su **formato** de código sin perder texto. D8 y D9 son instrumentos de migración: la coordinación decide su retirada al cerrar la transición (registro de ejecuciones, RUN-1.3.0).
+D8 y D9 convirtieron y compararon los seis lotes (estrategia documental, §22). La auditoría independiente del lote F (F-01) y la de los lotes A a C (AUD-ABC-01) encontraron que un literal dentro de una negrita, escrito como texto de la negrita porque RST no anida marcas, perdía su forma en el sitio: la transformación tipográfica de Sphinx cambiaba ``--`` por una raya. ``compare_conversion`` no lo detectaba porque compara la fuente, no la página. D8 escapa desde ``0b96773`` las rayas, los puntos suspensivos y las comillas rectas de esos literales (prueba ``test_inline_code_inside_bold_keeps_its_dashes_on_the_site``; sin el escape falla). Se acepta como límite declarado que 113 literales anidados en negrita, cursiva o el texto de un enlace (54 en los lotes A a C y 59 en el F, contados por las auditorías en el HTML) pierdan su **formato** de código sin perder texto. **Disposición de D8 y D9 (coordinación, 1.3.0): ``PRESERVE``.** No queda documentación canónica propia en Markdown, pero se conservan porque (1) la verificación automática de R14 al convertir es ``compare_conversion`` (estándar RST, §16); (2) cualquier Markdown propio que llegue después (por ejemplo, si se decide convertir ``succession/predecessor-inventory.md``) necesita el mismo convertidor cualificado y su comparación, y reconstruirlos costaría más que mantenerlos; (3) tienen pruebas propias (37) y no dependen de referencias externas, por lo que su coste de mantenimiento es acotado. No es el caso de I2, cuya responsabilidad terminó (§15.3). Se retirarán si una instrucción posterior declara cerrada toda conversión.
 
