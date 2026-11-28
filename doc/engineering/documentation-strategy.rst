@@ -1241,3 +1241,18 @@ Configuración examinada: ``9f2b0e9`` (rama ``ws/inventory``), raíz ``docs/sour
      - Sin avisos
 
 **Problemas preexistentes:** los 11 enlaces rotos del material de terceros (no se modifica, se informan); ``third_party/ffmpeg/SOURCE.md`` fuera de ``check_links`` (su enlace roto no lo detectaría ningún gate); la matriz de disposición no distinguía la conversión ni daba destino a 3 filas (``DEFER``) y clasificaba como de terceros el índice propio de ``references/``; la justificación de ``conf.py`` citaba ``parents[2]``, que ya no usa. Ninguno se atribuye al traslado.
+
+.. _engineering-documentation-strategy-22-ejecucion-de-la-reorganizacion-1-3-0:
+
+22. Ejecución de la reorganización (1.3.0, §76 a §91)
+-----------------------------------------------------
+
+**Traslado (pasos 2 y 3).** ``docs/source/`` pasó a ``doc/`` en un commit de solo renombrado (``0d15699``: 258 archivos, sin cambios de contenido), separado de la actualización de consumidores (``9d56743``: los 11 cambios obligatorios del §14 y los recomendados en herramientas), de ``Makefile`` y ``make.bat`` (generados con la plantilla de ``sphinx-quickstart`` de Sphinx 8.2.3) y de la actualización de las menciones de ubicación vigente (las históricas y las referencias ``git show <sha>:docs/source/…`` se conservan). La configuración intermedia pasó las siete verificaciones (:download:`registro </quality/experiments/documentation-move-checks.json>`). ``doc/_build/`` está excluido de Git (``.gitignore``) y de la construcción (``exclude_patterns``).
+
+**Conversión (paso 4).** Antes de convertir se corrigieron diez defectos de representación en nueve documentos (``2133fe4``: el verificador y el sitio leían cosas distintas). Los 178 documentos propios se convirtieron en seis lotes (A normativa, B base de conocimiento, C gestión, D ingeniería y calidad, E negocio, producto, análisis y arquitectura, F requisitos e índice raíz), cada uno con comparación estructural, ``check_links``, modelo de requisitos, cumplimiento, navegación y construcción con ``-W`` antes de su commit, y auditados después por agentes de verificación independientes (registro de ejecuciones, RUN-1.3.0). La comparación completa, con el modelo de requisitos, da ``EQUIVALENT`` con 53 diferencias aceptadas y justificadas (:download:`comparación </quality/experiments/rst-conversion-comparison.json>`, :download:`aceptadas </quality/experiments/rst-conversion-accepted-differences.json>`). Las auditorías encontraron que un literal dentro de una negrita perdía su forma tipográfica en el sitio (``--`` pasaba a raya): corregido en el convertidor (``0b96773``) y en los documentos (``d4ab588``). Se acepta como límite que 113 literales anidados en negrita, cursiva o el texto de un enlace pierdan su **formato** de código (el texto se conserva), porque RST no anida marcas en línea.
+
+**Excepciones (§80).** Siguen en Markdown, con su disposición ``NONE``: los 59 documentos de terceros de ``knowledge-base/references/`` (fuentes originales que no se modifican) y ``project-management/succession/predecessor-inventory.md`` (registro histórico generado por I2, retirado). JSON, CSV, ``conf.py``, ``Makefile`` y ``make.bat`` conservan su formato. ``README.md`` sigue en Markdown por convención de la plataforma.
+
+**MyST (§91).** Sigue siendo necesario mientras los documentos anteriores formen parte de la construcción: Sphinx los lee con ``myst_parser`` (inventario de mecanismos, §15.6). No queda ningún documento canónico propio en Markdown.
+
+**Vocabulario y glosario.** El vocabulario de diseño se convirtió en su sitio y no se creó ``doc/glossary.rst`` (§12).

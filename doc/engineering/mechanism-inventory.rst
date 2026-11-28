@@ -1828,3 +1828,9 @@ No se retira en esta ejecución.
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 No es necesaria por la conversión: los dos módulos leen la estructura común (V4), no el formato, y en el piloto el verificador da OK sobre el plan de E3 y el registro de decisiones en RST, con las mismas filas (``tables`` del modelo de requisitos, 0 diferencias). Su traslado sigue diferido por responsable (§11); no se hizo.
+
+15.8 Uso en la conversión y defecto corregido (1.3.0, §89)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+D8 y D9 convirtieron y compararon los seis lotes (estrategia documental, §22). La auditoría independiente del lote F (F-01) y la de los lotes A a C (AUD-ABC-01) encontraron que un literal dentro de una negrita, escrito como texto de la negrita porque RST no anida marcas, perdía su forma en el sitio: la transformación tipográfica de Sphinx cambiaba ``--`` por una raya. ``compare_conversion`` no lo detectaba porque compara la fuente, no la página. D8 escapa desde ``0b96773`` las rayas, los puntos suspensivos y las comillas rectas de esos literales (prueba ``test_inline_code_inside_bold_keeps_its_dashes_on_the_site``; sin el escape falla). Se acepta como límite declarado que 113 literales anidados en negrita, cursiva o el texto de un enlace (54 en los lotes A a C y 59 en el F, contados por las auditorías en el HTML) pierdan su **formato** de código sin perder texto. D8 y D9 son instrumentos de migración: la coordinación decide su retirada al cerrar la transición (registro de ejecuciones, RUN-1.3.0).
+
