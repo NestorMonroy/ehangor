@@ -1284,3 +1284,69 @@ Configuración examinada: ``9f2b0e9`` (rama ``ws/inventory``), raíz ``docs/sour
 --------------------------------------------
 
 Los recuentos de Mermaid de los §2, §6 y §11 son mediciones de su fecha y se conservan. Al cerrar el análisis de la 1.4.0 no queda ningún bloque Mermaid: 19 se sustituyeron por PlantUML con su significado (fuentes ``doc/<área>/diagrams/*.puml`` y su SVG) y los 3 de ``doc/analysis/`` se rehicieron con los modelos de análisis. Se retiraron ``sphinxcontrib-mermaid`` 1.0.0 (y su dependencia transitiva PyYAML) de ``pyproject.toml`` y ``uv.lock``, ``mermaid_version`` y el gancho ``source-read`` de ``conf.py``, la directiva ``mermaid`` del lector RST y de las condiciones del estándar, y el bloque de prueba de la construcción. Control discriminante: un ``.. mermaid::`` añadido a una copia de la documentación hace fallar ``sphinx-build -W`` («Unknown directive type "mermaid"»); sin él, la construcción termina con código 0. PlantUML (DN-08) es el único mecanismo de diagramas.
+
+**Inventario de los 22 bloques sustituidos** (ubicación en ``7f88cfd``; las secuencias de la Parte 2 cuentan como cinco filas en una):
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Ubicación
+     - Representación real
+     - Disposición (fuente en ``doc/<área>/diagrams/``)
+   * - ``analysis/domain-model.rst, §1``
+     - Conceptual
+     - Rehecho por el análisis del dominio (tres vistas conceptuales)
+   * - ``analysis/processes.rst``
+     - Actividad
+     - Rehecho por el análisis (actividades de P1 y P3)
+   * - ``analysis/system-context.rst``
+     - Contexto (no UML)
+     - Rehecho por el análisis (diagrama de contexto)
+   * - ``architecture/01-architecture.rst, §3``
+     - Paquetes (dependencias permitidas)
+     - ``01-architecture-component-dependencies``
+   * - ``architecture/01-architecture.rst, §4``
+     - Clases de diseño
+     - ``01-architecture-entities-and-contracts``
+   * - ``architecture/01-architecture.rst, §6``
+     - Estados del job
+     - ``01-architecture-job-lifecycle`` (añadida la recuperación al arrancar de CANCELLATION_REQUESTED a CANCELLED)
+   * - ``architecture/02-flows…, §1.1 a §1.5``
+     - Secuencia (cinco)
+     - ``02-flows-enqueue``, ``-expansion``, ``-download``, ``-cancellation``, ``-recovery-and-resume`` (las publicaciones de eventos pasan a mensajes asíncronos)
+   * - ``architecture/02-flows…, §2.1``
+     - Entidad-relación
+     - ``02-flows-sqlite-model`` (padre «cero o uno», como admite ``parent_id``)
+   * - ``architecture/03-target…, §2.2``
+     - Dependencias medidas
+     - ``03-target-verified-dependency-graph``
+   * - ``architecture/03-target…, §10.1``
+     - Componentes (arquitectura objetivo ya documentada)
+     - ``03-target-logical-view``
+   * - ``architecture/03-target…, §16.2``
+     - Flujo informativo entre procesos
+     - ``03-target-current-execution-flow``
+   * - ``architecture/03-target…, §18.1``
+     - Componentes por capacidad
+     - ``03-target-capabilities``
+   * - ``engineering/validation-use-case-model.rst, §3``
+     - Casos de uso
+     - ``validation-use-case-model-overview``
+   * - ``project-management/iteration-plan-e3.rst, §3``
+     - Grafo de precedencia (no UML)
+     - ``iteration-plan-e3-unit-dependencies`` (añadidas U13 a U16 y sus 9 dependencias de la tabla)
+   * - ``requirements/requirements-analysis.rst, §3.1``
+     - Ishikawa (no UML)
+     - ``requirements-analysis-fishbone``
+   * - ``requirements/requirements-analysis.rst, §13.10``
+     - Grafo de dependencias (no UML)
+     - ``requirements-analysis-decision-relations``
+   * - ``requirements/requirements-analysis.rst, §13.13``
+     - Estados con elegibilidad
+     - ``requirements-analysis-job-lifecycle`` (divergencias con el código registradas en la trazabilidad, §11.5)
+   * - ``requirements/use-case-model.rst, §3``
+     - Casos de uso
+     - ``use-case-model-overview`` (resaltados los UC con «Arquitectura: Sí»)
+
+Divergencias registradas y no corregidas al convertir (corregirlas sería reconciliar contenido): las dependencias y clases de la Parte 1 difieren del código actual; el ciclo de vida del §13.13 del análisis de requisitos omite tres transiciones del código. Ninguna conversión introdujo arquitectura futura.

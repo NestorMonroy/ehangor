@@ -7186,7 +7186,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Agentes
      - ``NONCOMPLIANT``
      - Hecho: ``ws/ffmpeg`` y ``ws/markdown``, desde ``7f88cfd``, registraron cada uno un ADR-0039 distinto en el registro de decisiones; la colisión se corrigió antes de integrar renumerando el de ``ws/markdown`` a ADR-0040 (``4ebff10``). La tabla de propietarios del análisis no incluía el registro de decisiones. Las demás autoridades compartidas cambiaron solo por su propietario; la matriz de disposición admitía filas de cualquiera por regla
-     - Acción correctiva: renumeración antes de integrar (``4ebff10``), sin reescribir historia y sin pérdida. Registro en la tabla de incumplimientos (§5.3)
+     - Acción correctiva: renumeración antes de integrar (``4ebff10``), sin reescribir historia y sin pérdida; acción preventiva en la coordinación de agentes, §5. Registro en la tabla de incumplimientos (§5.3), resuelto
    * - I140-160
      - 1.4.0, §160; reiterada con cambio de alcance en §161 y §165
      - Obligación
@@ -9285,11 +9285,11 @@ Un registro por incumplimiento (1.2.1, §93; 1.3.0, §106), entre las marcas ``c
      - Renumeración antes de integrar; la evidencia ``predecessor-inventory-conversion.json`` conserva el texto «ADR-0039» que midió; ninguna pérdida
      - Renumeración a ADR-0040 en ``4ebff10``, antes de la integración ``ebd01d4``, sin reescribir historia
      - Propuesta para la coordinación de agentes, §5: el coordinador reserva en la asignación los identificadores nuevos de los registros compartidos (ADR, decisiones, hallazgos) y el registro de decisiones figura en la tabla de propietarios de cada frente
-     - Aplicar la regla preventiva en la coordinación de agentes (autoridad del coordinador)
-     - Números de ADR únicos en ``261d966`` (0039, ubicación de FFmpeg; 0040, material de referencia) con el índice coherente
-     - Abierto
+     - Regla preventiva aplicada en la :doc:`coordinación de agentes </project-management/agent-coordination>`, §5 («Identificadores de registros compartidos»)
+     - Números de ADR únicos en ``261d966`` (0039, ubicación de FFmpeg; 0040, material de referencia) con el índice coherente; regla preventiva vigente
+     - Resuelto
      - Rige en cada ejecución con agentes que añadan entradas a registros compartidos
-     - ``NONCOMPLIANT``: conducta de esta ejecución; corregida, sin acción preventiva todavía
+     - ``NONCOMPLIANT``: hecho consumado en esta ejecución; corregido y con acción preventiva
 
 .. compliance-noncompliance:end
 
