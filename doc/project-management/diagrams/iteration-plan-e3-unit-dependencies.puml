@@ -1,0 +1,53 @@
+@startuml
+' Plan de la iteración E3, §3 Dependencias: grafo de la tabla de
+' dependencias (U1 a U16). A --> B: B depende de A. Sin ciclos
+' (check_requirements_model.py lo comprueba sobre la tabla).
+skinparam shadowing false
+left to right direction
+
+rectangle "U1 Defectos" as U1
+rectangle "U2 Ensamblaje y observación" as U2
+rectangle "U3 Identidades y outputs" as U3
+rectangle "U4 Contratos públicos" as U4
+rectangle "U5 Evidencia y outputs" as U5
+rectangle "U6 Perfiles y acceso" as U6
+rectangle "U7 Admisión" as U7
+rectangle "U8 Recursos" as U8
+rectangle "U9 Complementaria y transformaciones" as U9
+rectangle "U10 Programación y avisos" as U10
+rectangle "U11 Intercambio y respaldo" as U11
+rectangle "U12 Consulta, informe, dependencias" as U12
+rectangle "U13 Orden, elegibilidad y modificación" as U13
+rectangle "U14 Suscripciones y contenido nuevo" as U14
+rectangle "U15 Solicitudes externas y acceso a resultados" as U15
+rectangle "U16 Datos, privacidad y actualización" as U16
+
+U2 --> U3
+U2 --> U4
+U3 --> U4
+U3 --> U5
+U3 --> U6
+U1 --> U7
+U2 --> U7
+U4 --> U7
+U1 --> U8
+U7 --> U8
+U3 --> U9
+U6 --> U9
+U4 --> U10
+U7 --> U10
+U3 --> U11
+U5 --> U11
+U6 --> U11
+U4 --> U12
+U9 --> U12
+U3 --> U13
+U7 --> U13
+U4 --> U14
+U10 --> U14
+U13 --> U14
+U4 --> U15
+U5 --> U15
+U11 --> U16
+U12 --> U16
+@enduml

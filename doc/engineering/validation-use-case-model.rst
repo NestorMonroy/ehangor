@@ -69,61 +69,10 @@ En la sesión de validación del 2026-11-25, el Evaluador pasó un 51 % del tiem
 3. Diagrama
 -----------
 
-.. mermaid::
+.. figure:: diagrams/validation-use-case-model-overview.svg
+   :alt: Casos de uso de la herramienta de validación y sus actores
 
-   ---
-   config:
-     theme: base
-     darkMode: true
-     themeVariables:
-       background:         "#0f172a"
-       primaryColor:       "#1e293b"
-       primaryTextColor:   "#f1f5f9"
-       primaryBorderColor: "#94a3b8"
-       lineColor:          "#cbd5e1"
-       secondaryColor:     "#334155"
-       tertiaryColor:      "#1e3a8a"
-       noteBkgColor:       "#1e3a8a"
-       noteTextColor:      "#f1f5f9"
-   ---
-   flowchart LR
-       Evaluator(["Evaluador"])
-       Analyst(["Analista"])
-       Program(["ehangor"])
-       LocalMediaSite(["Sitio de medios local"])
-       MediaSite(["Media site"])
-
-       subgraph Tooling["Herramienta de validación"]
-           OpenRun["VUC-01 Open a validation run"]
-           ResumeRun["VUC-02 Resume a run and its queue"]
-           RunSuites["VUC-03 Run the suites"]
-           RunBlock["VUC-04 Run a block with automatic checks"]
-           ServeLocalMedia["VUC-05 Serve local test media"]
-           CheckSiteAccess["VUC-06 Check access to the real site"]
-           PackageEvidence["VUC-07 Package the evidence"]
-           SummarizeResults["VUC-08 Summarize the results"]
-       end
-
-       Evaluator --> OpenRun
-       Evaluator --> ResumeRun
-       Evaluator --> RunSuites
-       Evaluator --> RunBlock
-       Evaluator --> ServeLocalMedia
-       Evaluator --> PackageEvidence
-       RunBlock -. includes .-> CheckSiteAccess
-       PackageEvidence -. includes .-> SummarizeResults
-       RunBlock --> Program
-       RunSuites --> Program
-       RunBlock --> LocalMediaSite
-       CheckSiteAccess --> MediaSite
-       PackageEvidence --> Analyst
-
-       classDef default fill:#1e293b,stroke:#94a3b8,stroke-width:1px,color:#f1f5f9
-       classDef cluster fill:#1e3a8a,stroke:#94a3b8,stroke-width:1px,color:#f1f5f9
-       classDef focal fill:#1e3a8a,stroke:#60a5fa,color:#f1f5f9
-       classDef external fill:#172032,stroke:#475569,color:#94a3b8
-       class RunBlock,ServeLocalMedia focal
-       class Program,LocalMediaSite,MediaSite,Analyst external
+   Casos de uso de la validación (fuente: ``diagrams/validation-use-case-model-overview.puml``).
 
 4. Casos de uso del sistema
 ---------------------------

@@ -170,56 +170,10 @@ Qué se toma de yt-dlp y de FFmpeg, y qué no
 5. **Solo los módulos yt_dlp\_\* importan yt_dlp.**
 6. **Sin ciclos:** cada componente solo depende de componentes de niveles inferiores.
 
-.. mermaid::
+.. figure:: diagrams/01-architecture-component-dependencies.svg
+   :alt: Componentes de ehangor y sus dependencias permitidas
 
-   ---
-   config:
-     theme: base
-     darkMode: true
-     themeVariables:
-       background:         "#0f172a"
-       primaryColor:       "#1e293b"
-       primaryTextColor:   "#f1f5f9"
-       primaryBorderColor: "#94a3b8"
-       lineColor:          "#cbd5e1"
-       secondaryColor:     "#334155"
-       tertiaryColor:      "#1e3a8a"
-       noteBkgColor:       "#1e3a8a"
-       noteTextColor:      "#f1f5f9"
-   ---
-   graph TD
-       CommandLine["command_line (programa)"]
-       JobQueue["job_queue"]
-       Diagnostics["diagnostics"]
-       Workers["workers"]
-       MediaExtraction["media_extraction"]
-       JobStorage["job_storage"]
-       FfmpegDiscovery["ffmpeg_discovery"]
-       Jobs["jobs"]
-       Configuration["configuration"]
-       YtDlpLibrary[("yt_dlp 2026.11.23")]
-       ManagedFfmpeg[("third_party/ffmpeg (build gestionada)")]
-
-       CommandLine --> JobQueue
-       CommandLine --> Diagnostics
-       CommandLine --> Configuration
-       JobQueue --> JobStorage
-       JobQueue --> Workers
-       JobQueue --> Jobs
-       Diagnostics --> FfmpegDiscovery
-       Diagnostics --> JobStorage
-       Workers --> MediaExtraction
-       Workers --> Jobs
-       JobStorage --> Jobs
-       MediaExtraction --> Jobs
-       MediaExtraction --> YtDlpLibrary
-       FfmpegDiscovery --> ManagedFfmpeg
-
-       classDef default fill:#1e293b,stroke:#94a3b8,stroke-width:1px,color:#f1f5f9
-       classDef focal fill:#1e3a8a,stroke:#60a5fa,color:#f1f5f9
-       classDef external fill:#172032,stroke:#475569,color:#94a3b8
-       class Jobs,JobQueue focal
-       class YtDlpLibrary,ManagedFfmpeg external
+   Componentes y dependencias permitidas (fuente: ``diagrams/01-architecture-component-dependencies.puml``).
 
 - ``command_line/composition_root.py`` importa además los módulos internos con las implementaciones de todos los componentes; no se dibuja para no saturar el diagrama.
 - ``workers/`` recibe una fábrica de ``MediaSource`` que inyecta ``composition_root``; la fábrica es una función de módulo, para que pueda enviarse a otro proceso.
@@ -282,147 +236,10 @@ Las reglas se declaran en ``pyproject.toml`` y las comprueba ``import-linter`` (
 4. Entidades y contratos
 ------------------------
 
-.. mermaid::
+.. figure:: diagrams/01-architecture-entities-and-contracts.svg
+   :alt: Entidad Job, objetos de valor, enumeraciones y contratos por componente
 
-   ---
-   config:
-     theme: base
-     darkMode: true
-     themeVariables:
-       background:         "#0f172a"
-       primaryColor:       "#1e293b"
-       primaryTextColor:   "#f1f5f9"
-       primaryBorderColor: "#f1f5f9"
-       lineColor:          "#cbd5e1"
-       secondaryColor:     "#334155"
-       tertiaryColor:      "#1e3a8a"
-       noteBkgColor:       "#1e3a8a"
-       noteTextColor:      "#f1f5f9"
-   ---
-   classDiagram
-       namespace jobs {
-           class Job {
-               +JobId id
-               +JobKind kind
-               +JobStatus status
-               +str url
-               +JobId parent_id
-               +MediaKey media_key
-               +str title
-               +str selected_format_id
-               +PlaylistContext playlist_context
-               +DownloadOptions download_options
-               +int attempt_count
-               +FailureReason failure_reason
-               +str failure_message
-               +str output_path
-           }
-           class JobKind {
-               <<enumeration>>
-               EXPANSION
-               DOWNLOAD
-           }
-           class JobStatus {
-               <<enumeration>>
-               PENDING
-               RUNNING
-               CANCELLATION_REQUESTED
-               COMPLETED
-               FAILED
-               CANCELLED
-               SKIPPED
-           }
-           class MediaKey {
-               <<value object>>
-               +str extractor_key
-               +str media_id
-           }
-           class PlaylistContext {
-               <<value object>>
-               +str playlist_id
-               +str playlist_title
-               +int playlist_index
-               +int playlist_entry_count
-           }
-           class DownloadOptions {
-               <<value object>>
-               +str format_selector
-               +str download_directory
-               +str output_template
-               +bool audio_only
-           }
-           class FailureReason {
-               <<enumeration>>
-               NETWORK
-               EXTRACTOR_OUTDATED
-               GEO_RESTRICTED
-               UNAVAILABLE
-               UNSUPPORTED_URL
-               POSTPROCESSING
-               FILESYSTEM
-               WORKER_CRASHED
-               UNKNOWN
-           }
-       }
-       namespace job_storage {
-           class JobStore {
-               <<interface>>
-               +create(job) JobId
-               +create_many(jobs) list~JobId~
-               +get(job_id) Job
-               +update(job) None
-               +get_next_pending(limit) list~Job~
-               +get_children(parent_id) list~Job~
-               +has_active_download(media_key) bool
-               +delete_by_status(statuses) int
-           }
-           class JobRequestInbox {
-               <<interface>>
-               +create(job_request) None
-               +get_unprocessed() list~JobRequest~
-               +mark_processed(request_id) None
-           }
-       }
-       namespace workers {
-           class WorkerPool {
-               <<interface>>
-               +submit(job) None
-               +request_cancellation(job_id) None
-               +terminate_worker_running(job_id) None
-               +collect_events(timeout_seconds) list~WorkerMessage~
-               +count_idle_workers() int
-               +shut_down() None
-           }
-       }
-       namespace media_extraction {
-           class MediaSource {
-               <<interface>>
-               +expand(job, publish) None
-               +download(job, publish) None
-           }
-       }
-       namespace ffmpeg_discovery {
-           class FfmpegLocator {
-               <<interface>>
-               +locate() FfmpegInstallation
-           }
-       }
-
-       Job --> JobKind
-       Job --> JobStatus
-       Job --> MediaKey
-       Job --> PlaylistContext
-       Job --> DownloadOptions
-       Job --> FailureReason
-       JobStore ..> Job : stores
-       WorkerPool ..> Job : runs
-       MediaSource ..> Job : processes
-
-       classDef default fill:#1e293b,stroke:#94a3b8,color:#f1f5f9
-       classDef interface fill:#0f2942,stroke:#38bdf8,color:#f1f5f9
-       classDef enumeration fill:#2d1b4e,stroke:#a78bfa,color:#f1f5f9
-       cssClass "JobStore,JobRequestInbox,WorkerPool,MediaSource,FfmpegLocator" interface
-       cssClass "JobKind,JobStatus,FailureReason" enumeration
+   Entidades y contratos (fuente: ``diagrams/01-architecture-entities-and-contracts.puml``).
 
 Decisiones de modelado
 ~~~~~~~~~~~~~~~~~~~~~~
@@ -493,51 +310,10 @@ Los workers publican job events; ``job_event_applier`` los aplica a los jobs. So
 
 La máquina de estados es la misma para expansión y descarga. Las reglas viven en ``jobs/job_lifecycle.py``: cualquier transición no listada se rechaza.
 
-.. mermaid::
+.. figure:: diagrams/01-architecture-job-lifecycle.svg
+   :alt: Máquina de estados de un job
 
-   ---
-   config:
-     theme: base
-     darkMode: true
-     themeVariables:
-       background:         "#0f172a"
-       primaryColor:       "#1e293b"
-       primaryTextColor:   "#f1f5f9"
-       primaryBorderColor: "#94a3b8"
-       lineColor:          "#cbd5e1"
-       specialStateColor:  "#f1f5f9"
-       secondaryColor:     "#334155"
-       tertiaryColor:      "#1e3a8a"
-       noteBkgColor:       "#1e3a8a"
-       noteTextColor:      "#f1f5f9"
-   ---
-   stateDiagram-v2
-       [*] --> PENDING : enqueued or found in playlist
-       [*] --> SKIPPED : duplicate or unavailable
-
-       PENDING --> RUNNING : submitted to worker
-       PENDING --> CANCELLED : cancel
-
-       RUNNING --> COMPLETED : JobCompleted
-       RUNNING --> FAILED : JobFailed
-       RUNNING --> CANCELLATION_REQUESTED : cancel
-       RUNNING --> PENDING : recovered at startup
-       RUNNING --> PENDING : SingleMediaFound
-       RUNNING --> SKIPPED : SingleMediaFound of a duplicate
-
-       CANCELLATION_REQUESTED --> CANCELLED : JobCancelled or worker terminated
-       CANCELLATION_REQUESTED --> COMPLETED : finished first
-
-       FAILED --> PENDING : retry
-       CANCELLED --> PENDING : retry
-
-       COMPLETED --> [*]
-       SKIPPED --> [*]
-
-       classDef terminal fill:#0f2942,stroke:#38bdf8,color:#f1f5f9
-       classDef failure fill:#1a0a0a,stroke:#f87171,color:#fca5a5
-       class COMPLETED,SKIPPED terminal
-       class FAILED failure
+   Ciclo de vida de un job (fuente: ``diagrams/01-architecture-job-lifecycle.puml``).
 
 Reglas
 ~~~~~~

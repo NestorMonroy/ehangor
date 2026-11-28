@@ -239,56 +239,10 @@ Los conteos son del :download:`inventario <../quality/experiments/architecture-i
 
 Grafo de imports directos entre componentes, obtenido con grimp (la librería de ``lint-imports``); no tiene ciclos. Los contratos de :ref:`Parte 1, §3 <architecture-01-architecture-3-reglas-de-dependencia>` lo comprueban en cada ``run_checks``.
 
-.. mermaid::
+.. figure:: diagrams/03-target-verified-dependency-graph.svg
+   :alt: Imports directos entre componentes, sin ciclos
 
-   ---
-   config:
-     theme: base
-     darkMode: true
-     themeVariables:
-       background:         "#0f172a"
-       primaryColor:       "#1e293b"
-       primaryTextColor:   "#f1f5f9"
-       primaryBorderColor: "#94a3b8"
-       lineColor:          "#cbd5e1"
-       secondaryColor:     "#334155"
-       tertiaryColor:      "#1e3a8a"
-       noteBkgColor:       "#1e3a8a"
-       noteTextColor:      "#f1f5f9"
-   ---
-   graph TD
-       CommandLine["command_line"]
-       JobQueue["job_queue"]
-       Diagnostics["diagnostics"]
-       Workers["workers"]
-       MediaExtraction["media_extraction"]
-       JobStorage["job_storage"]
-       FfmpegDiscovery["ffmpeg_discovery"]
-       Jobs["jobs"]
-       Configuration["configuration"]
-       YtDlp["yt_dlp (externo)"]
-       CommandLine --> JobQueue
-       CommandLine --> Diagnostics
-       CommandLine --> Workers
-       CommandLine --> MediaExtraction
-       CommandLine --> JobStorage
-       CommandLine --> FfmpegDiscovery
-       CommandLine --> Jobs
-       CommandLine --> Configuration
-       JobQueue --> JobStorage
-       JobQueue --> Jobs
-       JobQueue --> MediaExtraction
-       JobQueue --> Workers
-       Diagnostics --> FfmpegDiscovery
-       Diagnostics --> MediaExtraction
-       Workers --> Jobs
-       Workers --> MediaExtraction
-       MediaExtraction --> Jobs
-       MediaExtraction --> YtDlp
-       JobStorage --> Jobs
-       classDef default fill:#1e293b,stroke:#94a3b8,stroke-width:1px,color:#f1f5f9
-       classDef external fill:#172032,stroke:#475569,color:#94a3b8
-       class YtDlp external
+   Grafo de dependencias verificado (fuente: ``diagrams/03-target-verified-dependency-graph.puml``).
 
 .. list-table::
    :header-rows: 1
@@ -2046,71 +2000,10 @@ La ejecución local no hace confiable toda entrada, y las garantías no impiden 
 
 El diagrama distingue lo que existe (borde continuo) de lo propuesto (borde discontinuo). Las aplicaciones futuras no implican que se ejecuten en el mismo proceso ni que usen Python directamente (§7.4).
 
-.. mermaid::
+.. figure:: diagrams/03-target-logical-view.svg
+   :alt: Componentes existentes y propuestos de la arquitectura objetivo
 
-   ---
-   config:
-     theme: base
-     darkMode: true
-     themeVariables:
-       background:         "#0f172a"
-       primaryColor:       "#1e293b"
-       primaryTextColor:   "#f1f5f9"
-       primaryBorderColor: "#94a3b8"
-       lineColor:          "#cbd5e1"
-       secondaryColor:     "#334155"
-       tertiaryColor:      "#1e3a8a"
-       noteBkgColor:       "#1e3a8a"
-       noteTextColor:      "#f1f5f9"
-   ---
-   flowchart TD
-       subgraph Interfaces["Interfaces"]
-           CommandLine["command_line (existe)"]
-           WindowsGui["GUI de Windows (futura)"]
-           MobileApps["Android, iOS (futuras)"]
-           PythonApi["Programa cliente (D-17, propuesto)"]
-       end
-       QueueInstallation["queue_installation: ensamblaje y sesión (propuesto, §4.2)"]
-       subgraph Engine["Responsabilidades reutilizables"]
-           JobQueue["job_queue: operaciones y vistas"]
-           Jobs["jobs: identidades, estados, eventos, outputs"]
-           Configuration["configuration: configuración efectiva y perfiles"]
-           Diagnostics["diagnostics: entorno y capacidades"]
-       end
-       subgraph Capabilities["Capacidades que varían por ambiente"]
-           JobStorage["job_storage: JobStore"]
-           Workers["workers: WorkerPool, ProcessTreeTerminator"]
-           MediaExtraction["media_extraction: MediaSource, OutputClaims"]
-           FfmpegDiscovery["ffmpeg_discovery: FfmpegLocator"]
-           Scheduling["Lanzador de programación (propuesto)"]
-           Notifications["Entrega de avisos (propuesta)"]
-           Secrets["Almacén de secretos (propuesto)"]
-       end
-       CommandLine --> QueueInstallation
-       WindowsGui -.-> QueueInstallation
-       PythonApi -.-> QueueInstallation
-       MobileApps -.-> JobQueue
-       CommandLine --> JobQueue
-       QueueInstallation --> JobQueue
-       QueueInstallation --> Configuration
-       QueueInstallation --> Diagnostics
-       QueueInstallation --> JobStorage
-       QueueInstallation --> Workers
-       QueueInstallation --> MediaExtraction
-       QueueInstallation -.-> Scheduling
-       QueueInstallation -.-> Notifications
-       QueueInstallation -.-> Secrets
-       JobQueue --> Jobs
-       JobQueue --> JobStorage
-       JobQueue --> Workers
-       Diagnostics --> FfmpegDiscovery
-       Workers --> MediaExtraction
-       MediaExtraction --> Jobs
-       JobStorage --> Jobs
-       classDef default fill:#1e293b,stroke:#94a3b8,stroke-width:1px,color:#f1f5f9
-       classDef cluster fill:#1e3a8a,stroke:#94a3b8,stroke-width:1px,color:#f1f5f9
-       classDef optional fill:#1e293b,stroke:#475569,stroke-dasharray:4 3,color:#94a3b8
-       class QueueInstallation,WindowsGui,MobileApps,PythonApi,Scheduling,Notifications,Secrets optional
+   Vista lógica y de componentes (fuente: ``diagrams/03-target-logical-view.puml``).
 
 - **Relaciones verificadas:** las de trazo continuo entre componentes existentes coinciden con el grafo de §2.2. La relación ``command_line`` → ``queue_installation`` es propuesta.
 - **Relaciones conceptuales:** las de trazo discontinuo.
@@ -3599,53 +3492,10 @@ Instrucción 2.4.0. Resolución en :doc:`ADR-0034 </architecture/decisions/adr-0
 16.2 Flujo vigente reconstruido desde el código
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. mermaid::
+.. figure:: diagrams/03-target-current-execution-flow.svg
+   :alt: Procesos, almacén SQLite y mensajes entre la coordinación y los workers
 
-   ---
-   config:
-     theme: base
-     darkMode: true
-     themeVariables:
-       background:         "#0f172a"
-       primaryColor:       "#1e293b"
-       primaryTextColor:   "#f1f5f9"
-       primaryBorderColor: "#94a3b8"
-       lineColor:          "#cbd5e1"
-       secondaryColor:     "#334155"
-       tertiaryColor:      "#1e3a8a"
-       noteBkgColor:       "#1e3a8a"
-       noteTextColor:      "#f1f5f9"
-   ---
-   flowchart TD
-       subgraph AnyProcess["Cualquier proceso (comandos de la CLI)"]
-           Enqueue["EnqueueMedia: job PENDING"]
-           CancelRetry["CancelJob, RetryJob: job requests"]
-       end
-       Store[("SQLite: jobs y bandeja de job requests")]
-       subgraph RunProcess["Proceso de run: único dueño del estado de los jobs"]
-           Recover["RecoverInterruptedJobs"]
-           Coordinator["RunQueue: selección, despacho, cancelación, plazos"]
-           Applier["JobEventApplier: transiciones y persistencia"]
-       end
-       subgraph Workers["ProcessWorkerPool (spawn)"]
-           WorkerLoop["worker_loop: un MediaSource por worker"]
-           MediaSource["YtDlpMediaSource: extracción, descarga, postprocesamiento"]
-           External["ffmpeg y deno (procesos de yt-dlp)"]
-       end
-       Enqueue --> Store
-       CancelRetry --> Store
-       Recover --> Store
-       Store --> Coordinator
-       Coordinator -->|"RunJob, CancelJob"| WorkerLoop
-       WorkerLoop --> MediaSource
-       MediaSource --> External
-       WorkerLoop -->|"WorkerMessage"| Coordinator
-       Coordinator --> Applier
-       Applier --> Store
-       classDef default fill:#1e293b,stroke:#94a3b8,stroke-width:1px,color:#f1f5f9
-       classDef cluster fill:#1e3a8a,stroke:#94a3b8,stroke-width:1px,color:#f1f5f9
-       classDef store fill:#1a2535,stroke:#64748b,color:#94a3b8
-       class Store store
+   Flujo vigente reconstruido desde el código (fuente: ``diagrams/03-target-current-execution-flow.puml``).
 
 .. list-table::
    :header-rows: 1
@@ -4819,76 +4669,10 @@ Diseño de UC-33 a UC-40 (aceptados en la 2.7.0), de los candidatos UC-41 a UC-4
 
 El diagrama agrupa por **capacidad**, no por paquete. Las capacidades de procesamiento y el acceso comercial son futuros y se conectan por los mismos contratos públicos que las demás.
 
-.. mermaid::
+.. figure:: diagrams/03-target-capabilities.svg
+   :alt: Capacidades agrupadas: interfaces, contratos públicos, núcleo, mecanismos de ejecución y acceso comercial
 
-   ---
-   config:
-     theme: base
-     darkMode: true
-     themeVariables:
-       background:         "#0f172a"
-       primaryColor:       "#1e293b"
-       primaryTextColor:   "#f1f5f9"
-       primaryBorderColor: "#94a3b8"
-       lineColor:          "#cbd5e1"
-       secondaryColor:     "#334155"
-       tertiaryColor:      "#1e3a8a"
-       noteBkgColor:       "#1e3a8a"
-       noteTextColor:      "#f1f5f9"
-   ---
-   flowchart TD
-       subgraph Interfaces["Interfaces"]
-           CommandLine["Windows CLI"]
-           DesktopGui["Windows GUI"]
-           MobileHosts["Android and iOS hosts"]
-           ProgrammaticConsumer["Authorized programmatic consumer"]
-       end
-       subgraph PublicContracts["Public contracts"]
-           Commands["Commands"]
-           Queries["Queries, capabilities, results"]
-           Observation["Events, progress, errors"]
-       end
-       subgraph Core["Engine core"]
-           Admission["Admission: eligibility, priority, resources"]
-           JobRegistry["Jobs, request identity, processing specification"]
-           OutputRegistry["Outputs, claims, derived and intermediate results"]
-           Recovery["Recovery and integrity"]
-       end
-       subgraph Execution["Execution mechanisms"]
-           MediaAcquisition["Media acquisition: yt-dlp, FFmpeg"]
-           Processing["Processing operations"]
-           ModelStore["Inference models and runtimes"]
-       end
-       subgraph Access["Commercial access"]
-           AccessContract["Access contract"]
-           ChannelAdapters["Channel adapters"]
-       end
-       CommandLine --> Commands
-       DesktopGui --> Commands
-       MobileHosts --> Commands
-       ProgrammaticConsumer --> Commands
-       Commands --> Admission
-       Queries --> JobRegistry
-       Admission --> JobRegistry
-       Admission --> MediaAcquisition
-       Admission --> Processing
-       Processing --> ModelStore
-       MediaAcquisition --> OutputRegistry
-       Processing --> OutputRegistry
-       OutputRegistry --> Recovery
-       JobRegistry --> Observation
-       Admission -. "eligibility input" .-> AccessContract
-       Queries --> AccessContract
-       AccessContract --> ChannelAdapters
-
-       classDef default fill:#1e293b,stroke:#94a3b8,stroke-width:1px,color:#f1f5f9
-       classDef cluster fill:#1e3a8a,stroke:#94a3b8,stroke-width:1px,color:#f1f5f9
-       classDef focal fill:#1e3a8a,stroke:#60a5fa,color:#f1f5f9
-       classDef optional fill:#1e293b,stroke:#475569,stroke-dasharray:4 3,color:#94a3b8
-       classDef security fill:#1a0a0a,stroke:#f87171,stroke-dasharray:4 4,color:#fca5a5
-       class Admission,OutputRegistry focal
-       class Processing,ModelStore,DesktopGui,MobileHosts optional
-       class AccessContract,ChannelAdapters security
+   Capacidades (fuente: ``diagrams/03-target-capabilities.puml``).
 
 La admisión recibe la condición de acceso como una entrada de la elegibilidad a través de un contrato abstracto; ningún componente multimedia depende de un proveedor de pago, publicidad o tienda (§18.7).
 

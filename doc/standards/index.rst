@@ -814,8 +814,8 @@ Correspondencia entre las decisiones autorizadas y las condiciones que respaldan
      - CM1 y CM7
    * - Etiquetas y referencias estables (§50)
      - N9; R3 y R5 en su dirección (etiquetas estables, referencias por etiqueta), no en su forma concreta
-   * - PlantUML preferente para UML formal (§50)
-     - R8 en su dirección; el mecanismo sigue en DN-08
+   * - PlantUML preferente para UML formal (§50); única herramienta de diagramas desde la 1.4.0 (§132 a §140)
+     - R8; mecanismo resuelto en DN-08
    * - Plantillas metodológicas separadas de las de presentación (§50)
      - §6 de esta normativa; R9
    * - Sin nuevas instancias de informes operativos versionados (§50)
@@ -1223,6 +1223,8 @@ DN-08. Mecanismo de representación y construcción de PlantUML (1.2.1, §99)
      - Ninguna. Desbloqueadas: sustituir uno a uno los modelos UML formales candidatos; R8
    * - Actividades que continúan
      - Modelos en Mermaid; preparación del control de frescura; lector RST
+   * - Seguimiento (1.4.0, §132 a §140)
+     - PlantUML pasa a ser la única herramienta de diagramas (:ref:`representación RST, §10 <standards-rst-representation-10-diagramas>`): no se crean diagramas Mermaid. Los 19 bloques Mermaid fuera de ``doc/analysis/`` se sustituyeron por diagramas PlantUML con este mecanismo; los 3 de ``doc/analysis/`` los rehace el análisis del dominio, y después se retira ``sphinxcontrib-mermaid``
 
 .. _standards-index-dn-09-proteccion-de-main-y-develop-en-github:
 

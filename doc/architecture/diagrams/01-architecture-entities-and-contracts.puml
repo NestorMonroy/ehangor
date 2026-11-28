@@ -1,0 +1,119 @@
+@startuml
+' Parte 1, §4 Entidades y contratos: entidad Job, objetos de valor,
+' enumeraciones y contratos (Protocol) por componente.
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam packageStyle folder
+hide empty members
+
+package jobs {
+  class Job {
+    +id : JobId
+    +kind : JobKind
+    +status : JobStatus
+    +url : str
+    +parent_id : JobId
+    +media_key : MediaKey
+    +title : str
+    +selected_format_id : str
+    +playlist_context : PlaylistContext
+    +download_options : DownloadOptions
+    +attempt_count : int
+    +failure_reason : FailureReason
+    +failure_message : str
+    +output_path : str
+  }
+  enum JobKind {
+    EXPANSION
+    DOWNLOAD
+  }
+  enum JobStatus {
+    PENDING
+    RUNNING
+    CANCELLATION_REQUESTED
+    COMPLETED
+    FAILED
+    CANCELLED
+    SKIPPED
+  }
+  class MediaKey <<value object>> {
+    +extractor_key : str
+    +media_id : str
+  }
+  class PlaylistContext <<value object>> {
+    +playlist_id : str
+    +playlist_title : str
+    +playlist_index : int
+    +playlist_entry_count : int
+  }
+  class DownloadOptions <<value object>> {
+    +format_selector : str
+    +download_directory : str
+    +output_template : str
+    +audio_only : bool
+  }
+  enum FailureReason {
+    NETWORK
+    EXTRACTOR_OUTDATED
+    GEO_RESTRICTED
+    UNAVAILABLE
+    UNSUPPORTED_URL
+    POSTPROCESSING
+    FILESYSTEM
+    WORKER_CRASHED
+    UNKNOWN
+  }
+}
+
+package job_storage {
+  interface JobStore {
+    +create(job) : JobId
+    +create_many(jobs) : list<JobId>
+    +get(job_id) : Job
+    +update(job) : None
+    +get_next_pending(limit) : list<Job>
+    +get_children(parent_id) : list<Job>
+    +has_active_download(media_key) : bool
+    +delete_by_status(statuses) : int
+  }
+  interface JobRequestInbox {
+    +create(job_request) : None
+    +get_unprocessed() : list<JobRequest>
+    +mark_processed(request_id) : None
+  }
+}
+
+package workers {
+  interface WorkerPool {
+    +submit(job) : None
+    +request_cancellation(job_id) : None
+    +terminate_worker_running(job_id) : None
+    +collect_events(timeout_seconds) : list<WorkerMessage>
+    +count_idle_workers() : int
+    +shut_down() : None
+  }
+}
+
+package media_extraction {
+  interface MediaSource {
+    +expand(job, publish) : None
+    +download(job, publish) : None
+  }
+}
+
+package ffmpeg_discovery {
+  interface FfmpegLocator {
+    +locate() : FfmpegInstallation
+  }
+}
+
+Job --> JobKind
+Job --> JobStatus
+Job --> MediaKey
+Job --> PlaylistContext
+Job --> DownloadOptions
+Job --> FailureReason
+JobStore ..> Job : stores
+WorkerPool ..> Job : runs
+MediaSource ..> Job : processes
+@enduml

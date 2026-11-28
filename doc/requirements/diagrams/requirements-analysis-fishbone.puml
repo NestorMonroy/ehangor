@@ -1,0 +1,24 @@
+@startuml
+' Análisis de requisitos, §3.1 Espina de pescado (Ishikawa): el efecto a la
+' derecha y, a la izquierda, las categorías con sus causas. No es un
+' diagrama UML; PlantUML no tiene una notación de Ishikawa y se dibuja con
+' rectángulos: cada flecha va de una categoría de causas al efecto.
+skinparam shadowing false
+skinparam rectangle {
+  BackgroundColor<<effect>> #FDE2E2
+  BorderColor<<effect>> #B91C1C
+}
+hide stereotype
+left to right direction
+
+rectangle "**Procesos**\n- Cada error se trata como fallo del job\n- Run envía el siguiente job sin pausa\n- Validación paso a paso con traspasos" as Processes
+rectangle "**Herramientas**\n- yt-dlp no tiene excepción propia para el bloqueo\n- Resultados esperados del guion en prosa\n- La campaña descarga de YouTube para probar procesos" as Tools
+rectangle "**Requisitos**\n- Casos de uso sin sucesos externos\n- Sin reglas para aplazar o reintentar" as Requirements
+rectangle "**Entorno**\n- Sitio que bloquea sesiones de invitado\n- Red doméstica inestable\n- Disco que se llena con playlists grandes" as Environment
+rectangle "**Jobs sanos FAILED y validación con esperas**" as Effect <<effect>>
+
+Processes --> Effect
+Tools --> Effect
+Requirements --> Effect
+Environment --> Effect
+@enduml

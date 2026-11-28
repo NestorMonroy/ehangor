@@ -55,7 +55,7 @@ Las reglas sobre requisitos y modelos están repartidas entre la base de conocim
      - Estructuras derivadas de los contratos
    * - Diagramas
      - :ref:`Representación RST, §10 <standards-rst-representation-10-diagramas>`, :ref:`estrategia documental, §6 <engineering-documentation-strategy-6-sphinx-plantuml-y-mermaid>`
-     - Mermaid frente a PlantUML
+     - PlantUML como única herramienta de diagramas (1.4.0)
 
 3. Contrato del estándar
 ------------------------
@@ -234,10 +234,10 @@ Atributos de la :ref:`normativa, §8 <standards-index-8-condiciones-normativas-1
      - Revisión con el vocabulario
      - No medida
    * - RQ8
-     - El tipo de diagrama Mermaid corresponde a la notación UML que declara
+     - El tipo de diagrama PlantUML corresponde al conocimiento que representa y, si se presenta como UML, a su notación UML
      - Revisión semántica
-     - Revisión
-     - 10 modelos UML formales en Mermaid (:ref:`estrategia documental, §11 <engineering-documentation-strategy-11-recursos-graficos-111-48>`)
+     - Revisión, diagrama por diagrama, al sustituir un bloque Mermaid o al crear un diagrama
+     - 1.3.0: 10 modelos UML formales en Mermaid (:ref:`estrategia documental, §11 <engineering-documentation-strategy-11-recursos-graficos-111-48>`). 1.4.0: 19 diagramas sustituidos por PlantUML y revisados uno a uno fuera de ``doc/analysis/``; los 3 de ``doc/analysis/``, con el análisis del dominio
    * - RQ9
      - Las relaciones de la matriz las comprueba RQ3; el resto pertenece al catálogo
      - Revisión semántica

@@ -1,0 +1,42 @@
+@startuml
+' Parte 3, §2.2 Grafo de dependencias verificado: imports directos entre
+' componentes, obtenidos con grimp; sin ciclos (flecha discontinua: «importa»).
+skinparam shadowing false
+skinparam folder {
+  BackgroundColor<<external>> #F1F5F9
+  BorderColor<<external>> #64748B
+  FontColor<<external>> #475569
+}
+hide stereotype
+
+folder "command_line" as CommandLine
+folder "job_queue" as JobQueue
+folder "diagnostics" as Diagnostics
+folder "workers" as Workers
+folder "media_extraction" as MediaExtraction
+folder "job_storage" as JobStorage
+folder "ffmpeg_discovery" as FfmpegDiscovery
+folder "jobs" as Jobs
+folder "configuration" as Configuration
+folder "yt_dlp (externo)" as YtDlp <<external>>
+
+CommandLine ..> JobQueue
+CommandLine ..> Diagnostics
+CommandLine ..> Workers
+CommandLine ..> MediaExtraction
+CommandLine ..> JobStorage
+CommandLine ..> FfmpegDiscovery
+CommandLine ..> Jobs
+CommandLine ..> Configuration
+JobQueue ..> JobStorage
+JobQueue ..> Jobs
+JobQueue ..> MediaExtraction
+JobQueue ..> Workers
+Diagnostics ..> FfmpegDiscovery
+Diagnostics ..> MediaExtraction
+Workers ..> Jobs
+Workers ..> MediaExtraction
+MediaExtraction ..> Jobs
+MediaExtraction ..> YtDlp
+JobStorage ..> Jobs
+@enduml

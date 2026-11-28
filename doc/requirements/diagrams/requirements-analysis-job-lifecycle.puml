@@ -1,0 +1,29 @@
+@startuml
+' Análisis de requisitos, §13.13 Ciclo de vida: estados, elegibilidad y
+' condiciones. Sin estados nuevos de job: la elegibilidad, la condición
+' externa y la intención del User se representan con datos y políticas.
+skinparam shadowing false
+
+state PENDING
+state RUNNING
+state CANCELLATION_REQUESTED
+state COMPLETED
+state FAILED
+state CANCELLED
+state SKIPPED
+
+[*] --> PENDING : enqueue, import
+PENDING --> RUNNING : admitted by run
+PENDING --> PENDING : not eligible (condition, pause, window, upcoming live)
+PENDING --> CANCELLED : cancel
+RUNNING --> PENDING : deferred by an external condition, or interrupted and recovered
+RUNNING --> CANCELLATION_REQUESTED : cancel
+CANCELLATION_REQUESTED --> CANCELLED : worker stopped
+RUNNING --> COMPLETED : all required outputs published
+RUNNING --> FAILED : a required output failed
+RUNNING --> SKIPPED : duplicate or already downloaded
+FAILED --> PENDING : retry
+CANCELLED --> PENDING : retry
+COMPLETED --> [*] : purge
+CANCELLED --> [*] : purge
+@enduml

@@ -1,0 +1,57 @@
+@startuml
+' Análisis de requisitos, §13.10 Relación entre decisiones. A --> B: B
+' depende de A (por ejemplo, D-1 y D-7 --> D-19: los perfiles referencian el
+' acceso). Sin ciclos; D-15 y D-16, resaltadas, son los nodos de los que
+' dependen más decisiones.
+skinparam shadowing false
+skinparam rectangle {
+  BackgroundColor<<focal>> #DCE8FB
+  BorderColor<<focal>> #1E3A8A
+}
+hide stereotype
+
+rectangle "D-19 Perfiles" as ProfilesD19
+rectangle "D-16 Identidad" as IdentityD16 <<focal>>
+rectangle "D-18 Transformaciones" as TransformsD18
+rectangle "D-15 Resultados" as ResultsD15 <<focal>>
+rectangle "D-11 Propiedad y archivos" as FilesD11
+rectangle "D-9 Recuperación" as RecoveryD9
+rectangle "D-5 Almacenamiento" as StorageD5
+rectangle "D-12 Fallos de almacenamiento" as StorageFailuresD12
+rectangle "D-2 Continuidad" as ContinuityD2
+rectangle "D-1 y D-7 Acceso" as AccessD1D7
+rectangle "D-3 y D-4 Ritmo y restricciones" as PacingD3D4
+rectangle "D-6 Pausa" as PauseD6
+rectangle "D-13 Programación" as ScheduleD13
+rectangle "D-20 Ancho de banda" as BandwidthD20
+rectangle "D-8 Dependencias" as DependenciesD8
+rectangle "D-10 Directos" as LiveD10
+rectangle "D-17 Integración" as IntegrationD17
+rectangle "D-14 Avisos" as NotificationsD14
+rectangle "D-21 Retención" as RetentionD21
+
+ProfilesD19 --> IdentityD16
+TransformsD18 --> IdentityD16
+IdentityD16 --> ResultsD15
+TransformsD18 --> ResultsD15
+ResultsD15 --> FilesD11
+ResultsD15 --> RecoveryD9
+ResultsD15 --> StorageD5
+StorageD5 --> StorageFailuresD12
+StorageFailuresD12 --> ContinuityD2
+AccessD1D7 --> ContinuityD2
+AccessD1D7 --> ProfilesD19
+PacingD3D4 --> ContinuityD2
+ContinuityD2 --> PauseD6
+PauseD6 --> ScheduleD13
+BandwidthD20 --> ContinuityD2
+DependenciesD8 --> ResultsD15
+DependenciesD8 --> TransformsD18
+LiveD10 --> ScheduleD13
+LiveD10 --> StorageD5
+IntegrationD17 --> PauseD6
+ContinuityD2 --> NotificationsD14
+RecoveryD9 --> NotificationsD14
+RetentionD21 --> FilesD11
+RecoveryD9 --> FilesD11
+@enduml

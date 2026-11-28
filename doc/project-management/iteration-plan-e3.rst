@@ -106,56 +106,10 @@ La propuesta tenía 9 unidades. La cualificación de la arquitectura cambió tre
 3. Dependencias
 ---------------
 
-.. mermaid::
+.. figure:: diagrams/iteration-plan-e3-unit-dependencies.svg
+   :alt: Dependencias entre las unidades U1 a U16 de E3
 
-   ---
-   config:
-     theme: base
-     darkMode: true
-     themeVariables:
-       background:         "#0f172a"
-       primaryColor:       "#1e293b"
-       primaryTextColor:   "#f1f5f9"
-       primaryBorderColor: "#94a3b8"
-       lineColor:          "#cbd5e1"
-       secondaryColor:     "#334155"
-       tertiaryColor:      "#1e3a8a"
-       noteBkgColor:       "#1e3a8a"
-       noteTextColor:      "#f1f5f9"
-   ---
-   flowchart LR
-       U1["U1 Defectos"]
-       U2["U2 Ensamblaje y observación"]
-       U3["U3 Identidades y outputs"]
-       U4["U4 Contratos públicos"]
-       U5["U5 Evidencia y outputs"]
-       U6["U6 Perfiles y acceso"]
-       U7["U7 Admisión"]
-       U8["U8 Recursos"]
-       U9["U9 Complementaria y transformaciones"]
-       U10["U10 Programación y avisos"]
-       U11["U11 Intercambio y respaldo"]
-       U12["U12 Consulta, informe, dependencias"]
-       U2 --> U3
-       U2 --> U4
-       U3 --> U4
-       U3 --> U5
-       U3 --> U6
-       U1 --> U7
-       U2 --> U7
-       U4 --> U7
-       U1 --> U8
-       U7 --> U8
-       U3 --> U9
-       U6 --> U9
-       U4 --> U10
-       U7 --> U10
-       U3 --> U11
-       U5 --> U11
-       U6 --> U11
-       U4 --> U12
-       U9 --> U12
-       classDef default fill:#1e293b,stroke:#94a3b8,stroke-width:1px,color:#f1f5f9
+   Dependencias entre unidades (A → B: B depende de A) (fuente: ``diagrams/iteration-plan-e3-unit-dependencies.puml``).
 
 .. e3-dependencies:start
 
