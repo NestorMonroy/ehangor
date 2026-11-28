@@ -919,7 +919,7 @@ Registro único de la transición y de las instrucciones posteriores. No es un s
      - Pendiente: revisar si se omitieron cambios
    * - H-43
      - Hallazgo
-     - Examen de las 55 reglas (1.4.0, §99–§103): 34 con hallazgo en diez clases (``BRF-01`` a ``BRF-10``); 11 candidatas a requisito funcional o de diseño; 3 compuestas no registradas en H-04
+     - Examen de las 55 reglas (1.4.0, §99–§103): 35 con hallazgo en doce clases (``BRF-01`` a ``BRF-12``; BRF-11 y BRF-12 en la segunda asignación de la 1.4.0); 11 candidatas a requisito funcional o de diseño; 3 compuestas no registradas en H-04
      - Pendiente del Responsable (:ref:`reglas, §6.3 <requirements-business-rules-63-hallazgos>`); ninguna regla cambia
    * - H-44
      - Hallazgo
@@ -933,6 +933,18 @@ Registro único de la transición y de las instrucciones posteriores. No es un s
      - Hallazgo
      - Huecos y contradicciones de cobertura: 4 capacidades sin necesidad, relaciones contradictorias entre objetivos, BReq, capacidades e interesados, procesos sin relación con capacidades ni con conceptos
      - Propuestas a sus propietarios (§9)
+   * - H-47
+     - Contradicción
+     - El diagrama del ciclo de vida del :ref:`análisis, §13.13 <requirements-requirements-analysis-1313-ciclo-de-vida-estados-elegibilidad-y-condiciones>` omite tres transiciones implementadas y especificadas (entrada directa en ``SKIPPED``, ``CANCELLATION_REQUESTED → COMPLETED``, purga de ``SKIPPED`` con su playlist) y dibuja la elegibilidad como transición (DV-07; B-01, B-03)
+     - Pendiente: corrección del análisis por su autoridad (§11.5); propuesta de texto entregada al coordinador
+   * - H-48
+     - Contradicción
+     - UC-42 (candidato) dice «un job es una ejecución»; BR-55 (2) distingue las ejecuciones de una misma especificación y el modelo conceptual tiene la ejecución como concepto candidato distinto del job (DV-12)
+     - Pendiente: revisar al decidir UC-42 (Q4 del modelo conceptual); el UC no se edita (§11.5)
+   * - H-49
+     - Contradicción
+     - Estados del resultado de BR-29 frente a los del análisis §13.13 (DV-06)
+     - Pendiente (:ref:`reglas, §6.3, BRF-12 <requirements-business-rules-63-hallazgos>`)
 
 .. _requirements-traceability-7-limitaciones:
 
@@ -1101,7 +1113,7 @@ Cada ausencia se investigó en la autoridad correspondiente; ninguna se completa
      - Especificaciones; matriz del §3; catálogo de FR
      - Entrada para la 1.5.0 (§10)
    * - Relaciones contradictorias
-     - BReq-07 ← OBJ-01 frente a NEED-07 → OBJ-05; C09 → BReq-02 (capacidades) frente a NEED-07 → C09 → BReq-07 (necesidades); NEED-11 ↔ SH-07; BR-46 frente a BR-54 (elegibilidad, BRF-06); BReq-06 frente a la visión, §9 (colecciones)
+     - Ciclo de vida del job y estados del resultado del análisis §13.13 frente a las reglas, los UC y el código (H-47, H-49); UC-42 frente a BR-55 (H-48); BReq-07 ← OBJ-01 frente a NEED-07 → OBJ-05; C09 → BReq-02 (capacidades) frente a NEED-07 → C09 → BReq-07 (necesidades); NEED-11 ↔ SH-07; BR-46 frente a BR-54 (elegibilidad, BRF-06); BReq-06 frente a la visión, §9 (colecciones)
      - Comparación de las autoridades citadas
      - Propuestas a sus propietarios
    * - Pendientes de análisis
@@ -1178,7 +1190,7 @@ La 1.4.0 **no inicia** la reconciliación semántica general de los requisitos. 
 
 **Condiciones para la 1.5.0** (derivadas de la cobertura; ninguna es una decisión):
 
-1. Decisiones del Responsable sobre los hallazgos de las reglas (BRF-01 a BRF-10), en especial la identidad de una BR que cambia de significado (:ref:`modelo de productos, §27.2 <knowledge-base-methodology-work-product-model-272-identidad-de-una-regla-de-negocio-cuando-cambia-su-significado>`), que condiciona divisiones y consolidaciones.
+1. Decisiones del Responsable sobre los hallazgos de las reglas (BRF-01 a BRF-12), en especial la identidad de una BR que cambia de significado (:ref:`modelo de productos, §27.2 <knowledge-base-methodology-work-product-model-272-identidad-de-una-regla-de-negocio-cuando-cambia-su-significado>`), que condiciona divisiones y consolidaciones.
 2. Reformulación o división de BReq-02, BReq-04, BReq-05 y BReq-06 (:ref:`BReq, §4.2 <requirements-business-requirements-4-reconciliacion-1-4-0>`), o su confirmación tal como están.
 3. Validación o asunción explícita de NEED-04 a NEED-07 (de ellas dependen StReq-04 a StReq-06, BReq-06 y los 31 FR de UC-33 a UC-40).
 4. Resolución de D-25 a D-28 para las reglas, UC y FR que dependen de ellas (§11).
@@ -1588,6 +1600,9 @@ Los 133 FR derivan de los pasos del flujo básico (``FR-NN.S``) y heredan la jus
    * - resultado, información complementaria, información derivada
      - BR-29 llama «complementario» a subtítulos y metadatos obtenidos; la visión llama «información derivada» a lo producido al procesar; BR-55 la llama «resultado derivado»
      - UC-24, UC-33 a UC-38; BR-29, BR-55
+   * - job y ejecución
+     - UC-42 dice «un job es una ejecución»; BR-55 (2) y el modelo conceptual (ejecución, candidato) distinguen la realización del trabajo persistido (H-48)
+     - UC-42; UC-33 a UC-38; BR-55
    * - job y trabajo
      - La visión 2.0 dice «trabajo»; los UC y las reglas dicen «job»
      - Todos
@@ -1608,3 +1623,43 @@ Se registran como escenarios para la 1.5.0, **no como casos de uso nuevos** (§1
 - **NEED-07 (dónde se procesa):** UC-39 administra modelos; elegir procesamiento local o remoto depende de D-28.
 - **Visión, principio 4 (procedencia de los resultados):** ningún caso de uso tiene como objetivo consultar la procedencia de un resultado.
 - **Dirección de la visión, reproducción:** sin caso de uso; «por cualificar» (H8 de la hoja de ruta).
+
+.. _requirements-traceability-115-contradicciones-del-ciclo-de-vida-y-de-uc-42:
+
+11.5 Contradicciones del ciclo de vida y de UC-42
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Registradas en la segunda asignación de la 1.4.0 a partir del :ref:`diccionario, §6 <analysis-domain-dictionary-6-coherencia-y-divergencias>` (DV-06, DV-07, DV-12) y del :ref:`ciclo de vida del job <analysis-behavior-models-13-ciclo-de-vida-del-job>` (T-01 a T-16, B-01 a B-05). Ni el análisis de requisitos ni UC-42 se modifican aquí.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Contradicción
+     - Lo que dicen las fuentes
+     - Impacto
+     - Propuesta y autoridad
+   * - Entrada directa en ``SKIPPED`` (T-02)
+     - El diagrama del §13.13 solo llega a ``SKIPPED`` desde ``RUNNING``; UC-04 A2 y A3 y BR-20 crean la entrada de playlist ya omitida, y el código lo hace
+     - Un FR o una prueba derivados del §13.13 omitirían la entrada omitida al crearse; el estado ``SKIPPED`` mezcla duplicado y no disponible (B-02)
+     - Añadir la transición al diagrama del análisis (autoridad del análisis de requisitos)
+   * - ``CANCELLATION_REQUESTED → COMPLETED`` (T-11)
+     - El §13.13 solo dibuja ``CANCELLATION_REQUESTED → CANCELLED``; UC-05 A3 especifica que un job que termina antes de ver la cancelación queda ``COMPLETED``, y el código lo implementa
+     - El análisis contradice un flujo implementado y aprobado; una lectura literal del §13.13 haría de la cancelación un resultado garantizado
+     - Añadir la transición, con su condición (terminó antes de ver la cancelación)
+   * - Purga de ``SKIPPED`` (T-16)
+     - El §13.13 solo purga ``COMPLETED`` y ``CANCELLED``; UC-10 A1 purga los ``SKIPPED`` junto con su playlist, y un ``SKIPPED`` suelto no se purga
+     - La política de retención del historial (UC-10, D-21) se derivaría incompleta
+     - Añadir la salida de ``SKIPPED`` con su condición (solo con su playlist purgada)
+   * - Elegibilidad dibujada como transición (B-03)
+     - El §13.13 dibuja ``PENDING → PENDING`` «no elegible», y su propia tabla dice que la elegibilidad no se guarda como estado
+     - Riesgo de modelar la elegibilidad como estado (DV-08)
+     - Sustituir el bucle por una nota sobre la elegibilidad calculada
+   * - Estados del resultado (DV-06)
+     - Ver :ref:`reglas, §6.3, BRF-12 <requirements-business-rules-63-hallazgos>`
+     - El análisis y la regla no coinciden en qué es un estado
+     - Remitir el §13.13 a BR-29
+   * - «Un job es una ejecución» (DV-12)
+     - UC-42, campo «Independencia», frente a BR-55 (2) (dos ejecuciones de la misma especificación son ejecuciones distintas) y a la ejecución como concepto candidato distinto del job (DC-21; A-07)
+     - Si UC-42 se aprobara con esa frase, fijaría la identidad entre job y ejecución antes de que se decida si la ejecución es un concepto propio (Q4); BR-55 y la reutilización de resultados derivados dependen de esa distinción
+     - Revisar el campo al decidir UC-42 y Q4 (autoridad del modelo de casos de uso y del Responsable); redacción posible: «un job es una unidad de trabajo persistida; cada ejecución del procesamiento se registra como un job enlazado al proyecto», coherente con su paso 5
