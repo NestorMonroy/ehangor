@@ -1185,3 +1185,426 @@ La 1.4.0 **no inicia** la reconciliación semántica general de los requisitos. 
 5. Modelo conceptual reconciliado (agente ``domain`` de la 1.4.0), con las ambigüedades de «procedencia», «perfil», «medio» y «contenido».
 6. Identificadores canónicos de los FR (``FR-0001``, :ref:`modelo de productos, §27.1 <knowledge-base-methodology-work-product-model-271-formato-del-identificador-canonico-de-los-fr>`) y atomización (H-20, H-27, H-34).
 7. Reconocimiento de ``StReq-NN``, ``NEED-NN`` y ``SH-NN`` por el verificador de identificadores, si se quiere verificar la trazabilidad nueva.
+
+.. _requirements-traceability-11-fr-y-uc-entrada-para-la-1-5-0:
+
+11. FR y casos de uso: dependencias y contradicciones (entrada para la 1.5.0)
+-----------------------------------------------------------------------------
+
+Instrucción ehangor 1.4.0, §109 y §110. Se identifican dependencias y contradicciones de los 133 FR preliminares y de los 43 casos de uso respecto de la visión 2.0, los objetivos, las necesidades, los interesados, los procesos, las capacidades, el modelo conceptual y las reglas. **No se modifica ningún FR ni ningún caso de uso, no se crea ninguno y no se inicia su reconciliación semántica.** El catálogo funcional **no está cualificado**: actualizar la visión no lo cualifica (§109), y las limitaciones ya registradas (H-20, H-27, H-34) siguen abiertas.
+
+11.1 Casos de uso
+~~~~~~~~~~~~~~~~~
+
+«Necesidad» es la relación más directa que permiten las autoridades: la tabla de relaciones de las necesidades relaciona necesidades con capacidades y BReq, no con casos de uso, así que la necesidad de cada UC se **infiere** a través de su BReq, su capacidad y su objetivo, y se marca «inferida» cuando la necesidad no lo menciona. «Origen» resume el campo «Origen» de la especificación. Procesos, capacidades y BReq de cada UC están en la matriz del §3.
+
+Lectura (§110):
+
+- **Alineado:** coherente con la visión 2.0 y con una necesidad observada o declarada.
+- **Alineado; necesidad inferida:** coherente con la visión, pero ninguna necesidad lo menciona; su origen es una referencia o una revisión de exclusiones.
+- **Alineado con la dirección; necesidad hipotética:** dentro de la dirección autorizada, con una necesidad cuya demanda es hipótesis.
+- **Justificación poco clara:** ninguna necesidad, ni directa ni inferida con fundamento, lo justifica.
+- **Potencialmente insuficiente:** la necesidad que atiende pide más de lo que el caso de uso cubre.
+- **Requiere revisión:** contradice o tensiona la visión 2.0 o depende de una decisión que puede cambiar su objetivo.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - UC
+     - Estado
+     - Necesidad
+     - Origen
+     - Lectura (1.4.0)
+     - Dependencias pendientes
+     - FR
+   * - UC-01
+     - aceptado
+     - NEED-03 (declarada)
+     - Predecesor (sin campo «Origen», H-36)
+     - Alineado
+     - —
+     - 5 · implementados
+   * - UC-02
+     - aceptado
+     - NEED-01
+     - Predecesor (sin campo «Origen», H-36)
+     - Alineado
+     - D-16 (identidad en los flujos ampliados)
+     - 4 · implementados
+   * - UC-03
+     - aceptado
+     - NEED-01
+     - Predecesor (sin campo «Origen», H-36)
+     - Alineado
+     - D-16 (A1 divergente, BR-13); R-24, R-28
+     - 11 · implementados
+   * - UC-04
+     - aceptado
+     - NEED-01
+     - Predecesor (sin campo «Origen», H-36)
+     - Alineado
+     - —
+     - 5 · implementados
+   * - UC-05
+     - aceptado
+     - NEED-01
+     - Predecesor (sin campo «Origen», H-36)
+     - Alineado
+     - —
+     - 3 · implementados
+   * - UC-06
+     - aceptado
+     - NEED-02 (observada)
+     - Predecesor (sin campo «Origen», H-36)
+     - Alineado
+     - R-25 (A4 defecto)
+     - 4 · implementados
+   * - UC-07
+     - aceptado
+     - NEED-01, NEED-02
+     - Predecesor (sin campo «Origen», H-36)
+     - Alineado
+     - —
+     - 2 · implementados
+   * - UC-08
+     - aceptado
+     - NEED-01; NEED-04 (hipótesis) en parte
+     - Predecesor (sin campo «Origen», H-36)
+     - Alineado
+     - —
+     - 2 · implementados
+   * - UC-09
+     - aceptado
+     - NEED-01; NEED-04 (hipótesis) en parte
+     - Predecesor (sin campo «Origen», H-36)
+     - Alineado
+     - —
+     - 2 · implementados
+   * - UC-10
+     - aceptado
+     - Ninguna explícita; NEED-01 por inferencia
+     - Predecesor (sin campo «Origen», H-36)
+     - Alineado; necesidad inferida
+     - D-11
+     - 5 · implementados
+   * - UC-11
+     - aceptado
+     - NEED-02 (observada)
+     - Campaña T42 y referencias
+     - Alineado
+     - Valores de D-2 a D-4 pendientes de medición
+     - 4 · pendientes
+   * - UC-12
+     - retirado
+     - —
+     - Consolidado en UC-11
+     - Retirado
+     - —
+     - —
+   * - UC-13
+     - retirado
+     - —
+     - Consolidado en UC-11
+     - Retirado
+     - —
+     - —
+   * - UC-14
+     - aceptado
+     - NEED-01
+     - Referencias y revisión de exclusiones
+     - Alineado
+     - D-6
+     - 2 · pendientes
+   * - UC-15
+     - aceptado
+     - NEED-01 (inferida: decidir qué encolar)
+     - Seal, Kannagi, yt-dlp
+     - Alineado; necesidad inferida
+     - —
+     - 4 · pendientes
+   * - UC-16
+     - aceptado
+     - Ninguna explícita (sirve al Mantenedor, SH-03)
+     - VoiceStudio, Seal, campaña T42
+     - Justificación poco clara
+     - —
+     - 4 · pendientes
+   * - UC-17
+     - aceptado
+     - NEED-02
+     - Referencias; D-12
+     - Alineado
+     - Valores de D-5 pendientes de medición; códigos de Windows
+     - 1 · pendientes
+   * - UC-18
+     - aceptado
+     - NEED-01 (inferida)
+     - Seal, Kannagi, YTDownload-2026, yt-dlp
+     - Alineado; necesidad inferida
+     - D-19
+     - 2 · pendientes
+   * - UC-19
+     - aceptado
+     - NEED-11 (credenciales)
+     - Referencias; D-1, D-7
+     - Alineado
+     - ACL de Windows
+     - 4 · pendientes
+   * - UC-20
+     - aceptado
+     - NEED-03; NEED-07 (modo privado)
+     - Referencias y producto
+     - Alineado; necesidad inferida
+     - D-21
+     - 2 · pendientes
+   * - UC-21
+     - aceptado
+     - NEED-01; NEED-07 (recursos)
+     - Revisión de exclusiones
+     - Alineado; necesidad inferida
+     - D-13; política de inicio perdido
+     - 1 · pendientes
+   * - UC-22
+     - aceptado
+     - Ninguna (portabilidad)
+     - Seal; revisión de exclusiones
+     - Justificación poco clara
+     - D-16, D-21
+     - 5 · pendientes
+   * - UC-23
+     - aceptado
+     - NEED-02
+     - Revisión de UC-06 A8
+     - Alineado
+     - —
+     - 2 · pendientes
+   * - UC-24
+     - aceptado
+     - NEED-01 (inferida); capacidad C02 sin necesidad
+     - yt-dlp, YTDownload-2026, Seal, Kannagi
+     - Alineado; necesidad inferida
+     - D-15, D-16
+     - 3 · pendientes
+   * - UC-25
+     - aceptado
+     - NEED-04 (hipótesis)
+     - YTDownload-2026, Seal, VoiceStudio; D-11
+     - Potencialmente insuficiente
+     - D-11, D-15; «mover» sin flujo (BR-52)
+     - 2 · pendientes
+   * - UC-26
+     - aceptado
+     - NEED-02
+     - FFmpeg; campaña T42
+     - Alineado
+     - D-9; tolerancia pendiente de medición
+     - 2 · pendientes
+   * - UC-27
+     - aceptado
+     - NEED-10 (SH-03); NEED-01
+     - VoiceStudio, Seal, Kannagi
+     - Alineado; necesidad inferida
+     - D-8
+     - 1 · pendientes
+   * - UC-28
+     - aceptado
+     - NEED-01
+     - Seal; revisión de exclusiones
+     - Alineado
+     - D-14
+     - 2 · pendientes
+   * - UC-29
+     - aceptado
+     - NEED-01 (inferida); C14 sin necesidad
+     - YTDLnis y otras referencias
+     - Alineado; necesidad inferida
+     - Diseño anti-inanición (BR-46)
+     - 4 · pendientes
+   * - UC-30
+     - aceptado
+     - Ninguna explícita; C14 sin necesidad
+     - NewPipe, GreenTuber, YTDLnis, VidBee
+     - Justificación poco clara
+     - —
+     - 3 · pendientes
+   * - UC-31
+     - aceptado
+     - Ninguna explícita; C14 sin necesidad
+     - NewPipe, GreenTuber, YTDLnis, VidBee
+     - Justificación poco clara
+     - —
+     - 5 · pendientes
+   * - UC-32
+     - aceptado
+     - NEED-03, NEED-10
+     - NewPipe, Open Video Downloader, YTDLnis, VidBee
+     - Alineado; necesidad inferida
+     - D-27 (canales)
+     - 2 · pendientes
+   * - UC-33
+     - aceptado (objetivo y flujo básico)
+     - NEED-05 (hipótesis)
+     - VoiceStudio; objetivo 2.7.0
+     - Alineado con la dirección; necesidad hipotética
+     - D-28
+     - 5 · pendientes
+   * - UC-34
+     - aceptado (objetivo y flujo básico)
+     - NEED-05 (hipótesis)
+     - VoiceStudio; objetivo 2.7.0
+     - Alineado con la dirección; necesidad hipotética
+     - D-28
+     - 4 · pendientes
+   * - UC-35
+     - aceptado (objetivo y flujo básico)
+     - NEED-05 (hipótesis)
+     - Necesidad aceptada en la 2.7.0 sin referencia
+     - Alineado con la dirección; necesidad hipotética
+     - D-28
+     - 4 · pendientes
+   * - UC-36
+     - aceptado (objetivo y flujo básico)
+     - NEED-05 (hipótesis)
+     - VoiceStudio; objetivo 2.7.0
+     - Alineado con la dirección; necesidad hipotética
+     - D-28
+     - 4 · pendientes
+   * - UC-37
+     - aceptado (objetivo y flujo básico)
+     - NEED-05 (hipótesis)
+     - VoiceStudio; objetivo 2.7.0
+     - Requiere revisión
+     - D-28; clonación de voz fuera del dominio (visión, §9 y §13.3)
+     - 4 · pendientes
+   * - UC-38
+     - aceptado (objetivo y flujo básico)
+     - NEED-05 (hipótesis)
+     - VoiceStudio; objetivo 2.7.0
+     - Requiere revisión
+     - D-28; clonación de voz (visión, §13.3)
+     - 5 · pendientes
+   * - UC-39
+     - aceptado (objetivo y flujo básico)
+     - NEED-05, NEED-07 (hipótesis)
+     - VoiceStudio, Edge0
+     - Alineado con la dirección; necesidad hipotética
+     - D-28
+     - 4 · pendientes
+   * - UC-40
+     - aceptado (objetivo y flujo básico)
+     - NEED-04 (hipótesis)
+     - NewPipe; UC-25 A10
+     - Requiere revisión
+     - Modelo de organización (visión, §9; modelo conceptual)
+     - 1 · pendientes
+   * - UC-41
+     - candidato
+     - NEED-09
+     - Modelo comercial (2.6.0, 2.7.0)
+     - Requiere revisión
+     - D-25, D-26, D-27; estado contradictorio en la hoja de ruta (visión, §13.3)
+     - 2 · pendientes
+   * - UC-42
+     - candidato
+     - NEED-05 (hipótesis)
+     - VoiceStudio
+     - Requiere revisión
+     - Visión, §9 (no imponer proyectos); D-28
+     - 1 · pendientes
+   * - UC-43
+     - candidato
+     - NEED-05 (hipótesis)
+     - VoiceStudio
+     - Requiere revisión
+     - Clonación de voz (visión, §13.3); D-28
+     - 1 · pendientes
+
+**Recuento:** 16 alineados, 9 alineados con necesidad inferida, 5 alineados con la dirección y necesidad hipotética, 4 de justificación poco clara (UC-16, UC-22, UC-30, UC-31), 1 potencialmente insuficiente (UC-25), 6 que requieren revisión (UC-37, UC-38, UC-40, UC-41, UC-42, UC-43) y 2 retirados. Ninguno se propone retirar: la lectura es una entrada para la 1.5.0.
+
+11.2 Requisitos funcionales
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Los 133 FR derivan de los pasos del flujo básico (``FR-NN.S``) y heredan la justificación de su caso de uso; se agrupan por la dependencia que comparten.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Grupo
+     - FR
+     - Dependencias
+     - Contradicciones o tensiones
+   * - UC-01 a UC-10
+     - 43 implementados
+     - NEED-01 a NEED-03; P1 a P4; BR-13 a BR-22 (vigentes)
+     - La identidad de la petición implementada (BR-13) diverge de D-16 y de BR-32; 14 FR de este grupo y de UC-24 tienen «el worker» como sujeto, un concepto del diseño y no del dominio
+   * - UC-11, UC-14, UC-17
+     - 7 pendientes
+     - NEED-02 (observada); BR-01 a BR-11, BR-25 a BR-28, BR-41, BR-42; valores de D-2 a D-5 pendientes de medición
+     - Reglas con mecanismos técnicos y de Windows (BRF-01, BRF-03) que los FR heredarían al especificarse
+   * - UC-15 a UC-32 (salvo UC-17)
+     - 48 pendientes
+     - Necesidades inferidas en su mayoría; D-1, D-7, D-13, D-16, D-19, D-21, D-27; BR-29 a BR-40, BR-43 a BR-53
+     - UC-16, UC-22, UC-30 y UC-31 sin necesidad (§11.1); C02, C06, C12 y C14 sin necesidad (§9); UC-32 depende de los canales (D-27)
+   * - UC-33 a UC-39
+     - 30 pendientes
+     - NEED-05 (hipótesis); OBJ-05 sin medida; D-28; BR-55 aprobada solo en su orientación; C16; P5
+     - FR de UC-37 y UC-38 (9) frente a la exclusión de la clonación de voz; el lugar del procesamiento (NEED-07, principio 5 de la visión) no tiene BReq (BReq, §4.3)
+   * - UC-40
+     - 1 pendiente
+     - NEED-04 (hipótesis); C17; P5
+     - La colección como forma de organizar frente a la visión 2.0, §9 (no imponer un modelo de organización); BReq-06 la nombra
+   * - UC-41 a UC-43
+     - 4 pendientes (candidatos)
+     - D-25 a D-28; BR-54; NEED-05, NEED-09
+     - UC-42 (proyectos) frente a la visión, §9; UC-43 frente a la clonación de voz
+
+**Dependencias transversales de los FR:**
+
+- **Modelo conceptual:** 11 FR nombran componentes externos (yt-dlp, ffmpeg, ffprobe, deno) y 3 el comando ``run``; su redacción depende de tecnologías y de una interfaz, como las reglas de BRF-01 y BRF-02.
+- **Reglas:** 17 pasos de flujo básico citan una regla; las 11 reglas candidatas a requisito funcional o de diseño (:ref:`clasificación, §5.2 <requirements-requirements-classification-5-reconciliacion-1-4-0>`) pueden convertirse en condiciones de FR al reconciliarse.
+- **Interesados:** ningún FR ni caso de uso cita un interesado ni un requisito de stakeholder; la relación UC → StReq solo está propuesta (:ref:`StReq, §2 <requirements-stakeholder-requirements-2-catalogo>`).
+
+11.3 Conceptos ambiguos
+~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Término
+     - Usos que difieren
+     - Casos de uso y reglas afectados
+   * - procedencia
+     - Quién pidió el job (User, solicitud externa, suscripción) frente a de qué contenido y actividad procede un resultado
+     - UC-02, UC-29, UC-31; BR-46, BR-48; visión, principio 4; NEED-05
+   * - perfil
+     - Perfil de utilización del Usuario (P-A a P-E) frente a perfil de descarga o de acceso
+     - UC-18, UC-19, UC-20; BR-33 a BR-35; interesados, §3
+   * - medio y contenido
+     - Los títulos de UC-33, UC-35, UC-38 y UC-40 dicen «medio»; UC-02, UC-03 y la visión dicen «contenido»
+     - UC-33, UC-35, UC-38, UC-40
+   * - resultado, información complementaria, información derivada
+     - BR-29 llama «complementario» a subtítulos y metadatos obtenidos; la visión llama «información derivada» a lo producido al procesar; BR-55 la llama «resultado derivado»
+     - UC-24, UC-33 a UC-38; BR-29, BR-55
+   * - job y trabajo
+     - La visión 2.0 dice «trabajo»; los UC y las reglas dicen «job»
+     - Todos
+   * - colección, playlist, proyecto
+     - Tres agrupaciones distintas; la visión no impone ninguna
+     - UC-04, UC-40, UC-42
+   * - sitio
+     - Extractor o host; sin regla para agrupar extractores de un servicio (A-04)
+     - UC-11, UC-15; BR-01 a BR-03, BR-41
+
+11.4 Necesidades que los casos de uso cubren de forma insuficiente
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Se registran como escenarios para la 1.5.0, **no como casos de uso nuevos** (§110).
+
+- **NEED-04 (localizar y relacionar):** UC-08 y UC-09 listan jobs, UC-25 administra los resultados de un job y UC-40 ofrece una forma de organización; ninguno permite localizar un contenido o un resultado por lo que es, sin pasar por el job.
+- **NEED-06 (no repartir las actividades):** ningún caso de uso encadena obtención, organización y transformación; es una hipótesis (OPP-01).
+- **NEED-07 (dónde se procesa):** UC-39 administra modelos; elegir procesamiento local o remoto depende de D-28.
+- **Visión, principio 4 (procedencia de los resultados):** ningún caso de uso tiene como objetivo consultar la procedencia de un resultado.
+- **Dirección de la visión, reproducción:** sin caso de uso; «por cualificar» (H8 de la hoja de ruta).
