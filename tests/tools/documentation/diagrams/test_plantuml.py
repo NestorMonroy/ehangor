@@ -104,6 +104,11 @@ def test_error_marker_inside_a_comment_is_not_an_error_image() -> None:
     assert inspect_svg(svg).error_markers == ()
 
 
+def test_error_text_after_a_comment_is_detected() -> None:
+    svg = b'<svg xmlns="http://www.w3.org/2000/svg"><!--x-->Syntax Error?</svg>'
+    assert inspect_svg(svg).error_markers == ("Syntax Error?",)
+
+
 def test_changed_source_makes_the_svg_stale(tmp_path: Path) -> None:
     source = tmp_path / "job-queue.puml"
     source.write_text(SOURCE.read_text("utf-8").replace("Job :", "Job : holds"))

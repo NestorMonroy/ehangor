@@ -223,6 +223,18 @@ class SvgFacts:
     parse_error: str | None = None
 
 
+def _visible_texts(root: ElementTree.Element) -> list[str]:
+    """Textos del documento, sin los de comentarios ni instrucciones."""
+    texts: list[str] = []
+    for element in root.iter():
+        tag: object = element.tag
+        if isinstance(tag, str) and element.text:
+            texts.append(element.text)
+        if element.tail:
+            texts.append(element.tail)
+    return texts
+
+
 def inspect_svg(content: bytes) -> SvgFacts:
     """Examina un SVG sin Java: formato, instrucciones de PlantUML, sello y errores."""
     parser = ElementTree.XMLParser(
@@ -236,20 +248,17 @@ def inspect_svg(content: bytes) -> SvgFacts:
     versions: list[str] = []
     sources: list[str] = []
     stamps: list[dict[str, str]] = []
-    texts: list[str] = []
     for element in root.iter():
-        tag: object = element.tag
-        if tag is ElementTree.ProcessingInstruction:
-            target, _, data = (element.text or "").partition(" ")
-            if target == "plantuml":
-                versions.append(data.strip())
-            elif target == "plantuml-src":
-                sources.append(data.strip())
-            elif target == STAMP_TARGET:
-                stamps.append(dict(_STAMP_FIELD.findall(data)))
-        elif tag is not ElementTree.Comment:
-            texts.extend(text for text in (element.text, element.tail) if text)
-    joined = "\n".join(texts)
+        if element.tag is not ElementTree.ProcessingInstruction:  # type: ignore[comparison-overlap]
+            continue
+        target, _, data = (element.text or "").partition(" ")
+        if target == "plantuml":
+            versions.append(data.strip())
+        elif target == "plantuml-src":
+            sources.append(data.strip())
+        elif target == STAMP_TARGET:
+            stamps.append(dict(_STAMP_FIELD.findall(data)))
+    joined = "\n".join(_visible_texts(root))
     return SvgFacts(
         is_svg=root.tag == SVG_TAG,
         plantuml_versions=tuple(versions),
