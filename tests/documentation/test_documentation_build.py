@@ -8,6 +8,7 @@ configuración real (`docs/source/conf.py`) y el mismo comando que ejecuta
 import os
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -281,3 +282,33 @@ def test_an_rst_defect_fails_the_build(
 
     assert result.returncode != 0
     assert message in result.stderr
+
+
+def test_the_converted_markdown_fixture_builds_without_warnings(
+    tmp_path: Path,
+) -> None:
+    converted = tmp_path / "converted"
+    shutil.copytree(RST_FIXTURE.parents[1] / "markdown", converted)
+    conversion = subprocess.run(
+        [
+            *(sys.executable, "-m", "tools.documentation.convert_markdown"),
+            *("--root", str(converted)),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=120,
+        cwd=ROOT,
+    )
+    assert conversion.returncode == 0, conversion.stdout
+    source = converted / "docs/source"
+    documents = {
+        path.relative_to(source).as_posix(): path.read_text("utf-8")
+        for path in source.rglob("*.rst")
+    }
+
+    result = build(tmp_path / "site", documents, Path("doc"))
+
+    assert result.returncode == 0, result.stdout + result.stderr
+    page = tmp_path / "site/docs/build/html/requirements/use-case-model.html"
+    assert "completeness-matrix:start" not in page.read_text("utf-8")
