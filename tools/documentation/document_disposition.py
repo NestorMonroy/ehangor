@@ -1,7 +1,8 @@
 """Matriz de disposición documental: una fila por archivo de la documentación.
 
 Lee un CSV con los campos que decide una persona (ruta, responsabilidad,
-autoridad, estado, disposición, destino, justificación, riesgos, pruebas) y
+autoridad, estado, disposición, destino, conversión, justificación, riesgos,
+pruebas) y
 comprueba que corresponda uno a uno con los archivos de la raíz documental
 (versionados o nuevos sin ignorar). Calcula los campos que se pueden medir:
 formato, referencias entrantes y salientes (enlaces relativos de Markdown, y
@@ -17,8 +18,9 @@ Uso, desde la raíz del repositorio:
         --output docs/source/engineering/document-disposition.md
 
 Salidas: 0 si el CSV corresponde a la población y cada fila es válida; 1 si
-falta o sobra un archivo, una disposición es desconocida o falta un dato
-obligatorio; 2 (sin veredicto) si no se puede leer la población o está vacía.
+falta o sobra un archivo, una disposición o una conversión es desconocida, la
+conversión no concuerda con el sufijo del destino (`CONVERT` ⇒ de `.md` a
+`.rst`; `NONE` ⇒ mismo sufijo) o falta un dato obligatorio; 2 (sin veredicto) si no se puede leer la población o está vacía.
 Si el documento de salida contiene las marcas de la sección generada
 `document-disposition` (`<!-- … -->` en Markdown, comentarios `.. …` en RST),
 solo reescribe lo que hay entre ellas, con `generated_sections.py`; la salida
@@ -57,8 +59,22 @@ DISPOSITIONS = (
     "ARCHIVE",
     "EXCLUDE",
     "DEFER",
+    "CONVERT",
+    "REPLACE",
 )
-NEEDS_TARGET = {"MOVE", "RENAME", "UPDATE", "SPLIT", "MERGE", "ARCHIVE"}
+NEEDS_TARGET = {
+    "MOVE",
+    "RENAME",
+    "UPDATE",
+    "SPLIT",
+    "MERGE",
+    "ARCHIVE",
+    "CONVERT",
+    "REPLACE",
+}
+# Conversión de formato del documento (estrategia documental, §20): CONVERT
+# pasa un Markdown a RST (destino `.rst`); NONE conserva el sufijo.
+CONVERSIONS = ("CONVERT", "NONE")
 REQUIRED = ("responsibility", "authority", "state", "justification", "tests")
 FORMATS = {
     ".md": "Markdown",
@@ -191,7 +207,24 @@ def row_problems(population: list[str], rows: list[dict[str, str]]) -> list[str]
         problems += [
             f"empty {field}: {row['path']}" for field in REQUIRED if not row[field]
         ]
+        problems += conversion_problems(row)
     return problems
+
+
+def conversion_problems(row: dict[str, str | None]) -> list[str]:
+    """La conversión declarada y el sufijo del destino concuerdan."""
+    path = row["path"] or ""
+    conversion = row.get("conversion")
+    if conversion not in CONVERSIONS:
+        return [f"unknown conversion {conversion!r}: {path}"]
+    target = PurePosixPath(row["target"]) if row["target"] else None
+    source = PurePosixPath(path).suffix
+    if conversion == "CONVERT":
+        if source != ".md" or target is None or target.suffix != ".rst":
+            return [f"CONVERT needs a Markdown source and an .rst target: {path}"]
+    elif target is not None and target.suffix and target.suffix != source:
+        return [f"NONE keeps the suffix {source}: {path}"]
+    return []
 
 
 def render(rows: list[dict[str, str]], facts: dict[str, dict[str, Any]]) -> View:
@@ -232,6 +265,7 @@ def render(rows: list[dict[str, str]], facts: dict[str, dict[str, Any]]) -> View
         "Salientes",
         "Disposición",
         "Destino candidato",
+        "Conversión",
         "Justificación",
         "Riesgos",
         "Pruebas necesarias",
@@ -253,6 +287,7 @@ def render(rows: list[dict[str, str]], facts: dict[str, dict[str, Any]]) -> View
                 str(fact["outgoing"]),
                 f"`{row['disposition']}`",
                 target,
+                f"`{row['conversion']}`",
                 row["justification"],
                 row["risks"] or "—",
                 row["tests"],

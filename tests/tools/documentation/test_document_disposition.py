@@ -13,6 +13,7 @@ HEADER = [
     "state",
     "disposition",
     "target",
+    "conversion",
     "justification",
     "risks",
     "tests",
@@ -44,14 +45,20 @@ def write_data(path: Path, rows: list[dict[str, str]]) -> Path:
     return path
 
 
-def row(path: str, disposition: str = "MOVE", target: str = "doc/x") -> dict[str, str]:
+def row(
+    path: str,
+    disposition: str = "MOVE",
+    target: str | None = None,
+    conversion: str = "NONE",
+) -> dict[str, str]:
     return {
         "path": path,
         "responsibility": "r",
         "authority": "a",
         "state": "s",
         "disposition": disposition,
-        "target": target,
+        "target": f"doc/{path}" if target is None else target,
+        "conversion": conversion,
         "justification": "j",
         "risks": "",
         "tests": "t",
@@ -210,3 +217,46 @@ def test_rst_documents_are_measured_with_their_references(tmp_path: Path) -> Non
     assert guide[3] == "reStructuredText"
     assert (guide[6], guide[7]) == ("2", "1")  # entrantes: índice y README
     assert (index[6], index[7]) == ("1", "1")
+
+
+@pytest.mark.parametrize(
+    ("disposition", "target", "conversion", "message"),
+    [
+        ("CONVERT", "doc/index.rst", "CONVERT", None),
+        ("REPLACE", "doc/index.rst", "CONVERT", None),
+        ("MOVE", "doc/index.md", "NONE", None),
+        ("MOVE", "doc/index.rst", "NONE", "NONE keeps the suffix .md: index.md"),
+        ("CONVERT", "doc/index.md", "CONVERT", "CONVERT needs a Markdown source"),
+        ("CONVERT", "", "CONVERT", "CONVERT without target: index.md"),
+        ("MOVE", "doc/index.md", "MAYBE", "unknown conversion 'MAYBE': index.md"),
+    ],
+)
+def test_the_conversion_must_agree_with_the_target(
+    repository: Path,
+    tmp_path: Path,
+    disposition: str,
+    target: str,
+    conversion: str,
+    message: str | None,
+) -> None:
+    rows = [row("index.md", disposition, target, conversion), row("area/guide.md")]
+
+    result = run(repository, write_data(tmp_path / "d.csv", rows))
+
+    assert result.returncode == (0 if message is None else 1), result.stdout
+    if message:
+        assert message in result.stdout
+
+
+def test_the_view_shows_the_conversion(repository: Path, tmp_path: Path) -> None:
+    rows = [
+        row("index.md", "CONVERT", "doc/index.rst", "CONVERT"),
+        row("area/guide.md"),
+    ]
+    output = tmp_path / "out.md"
+
+    assert run(repository, write_data(tmp_path / "d.csv", rows), output).returncode == 0
+
+    text = output.read_text("utf-8")
+    assert "| Conversión |" in text
+    assert "| `doc/index.rst` | `CONVERT` |" in text
