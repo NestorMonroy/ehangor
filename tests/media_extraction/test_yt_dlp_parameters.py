@@ -26,7 +26,7 @@ DOWNLOAD_OPTIONS = DownloadOptions(
 MEDIA_SOURCE_SETTINGS = MediaSourceSettings(
     cache_directory=Path("state/yt-dlp-cache"),
     output_claims_directory=Path("state/output-claims"),
-    ffmpeg_location=Path("third_party/ffmpeg/build/bin"),
+    ffmpeg_location=Path("data/ehangor/ffmpeg/build/bin"),
     max_filename_length=150,
     progress_interval_seconds=0.5,
 )
@@ -39,7 +39,7 @@ def test_parameters_carry_the_job_options_and_the_fixed_values() -> None:
     assert parameters["paths"] == {"home": "downloads"}
     assert parameters["outtmpl"] == {"default": "%(title)s [%(id)s].%(ext)s"}
     assert parameters["cachedir"] == str(Path("state/yt-dlp-cache"))
-    assert parameters["ffmpeg_location"] == str(Path("third_party/ffmpeg/build/bin"))
+    assert parameters["ffmpeg_location"] == str(Path("data/ehangor/ffmpeg/build/bin"))
     assert parameters["trim_file_name"] == 150
     assert parameters["js_runtimes"] == {"deno": {}}
     assert parameters["continuedl"] is True

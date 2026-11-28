@@ -1,8 +1,9 @@
-"""Comprobación de la build de ffmpeg gestionada (ADR-0018, ADR-0038).
+"""Comprobación de la build de ffmpeg gestionada (ADR-0018, ADR-0038, ADR-0039).
 
 El repositorio guarda el manifiesto de la build (third_party/ffmpeg/SOURCE.md)
 con el SHA-256 de cada archivo; los binarios se obtienen con
-scripts/acquire_ffmpeg.py y nunca se versionan.
+scripts/acquire_ffmpeg.py, se instalan fuera del repositorio, en los datos del
+usuario, y nunca se versionan.
 """
 
 import re

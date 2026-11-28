@@ -2,7 +2,8 @@
 
 Sucede a tests/vendor/test_vendored_ffmpeg.py del predecesor: las mismas
 comprobaciones de contenido, licencia y procedencia se hacen ahora sobre el
-manifiesto, y las de los binarios sobre la build obtenida.
+manifiesto, y las de los binarios sobre la build obtenida, que está fuera del
+árbol del repositorio, en los datos del usuario (ADR-0039).
 """
 
 import subprocess
@@ -11,7 +12,7 @@ from pathlib import Path
 import pytest
 
 from ehangor.command_line.composition_root import (
-    MANIFEST_FILE_NAME,
+    ffmpeg_manifest_file,
     managed_ffmpeg_directory,
 )
 from ehangor.configuration import project_root
@@ -28,7 +29,7 @@ from ehangor.ffmpeg_discovery.managed_build import (
 from scripts.acquire_ffmpeg import acquire, read_manifest, verify_build
 
 BUILD_VERSION = "n9.0.2-39-g7adfbe40dc"
-MANIFEST = managed_ffmpeg_directory() / MANIFEST_FILE_NAME
+MANIFEST = ffmpeg_manifest_file()
 BUILD_DIRECTORY = managed_ffmpeg_directory() / MANAGED_BUILD_NAME
 EXPECTED_BINARIES = {
     "ffmpeg.exe",
@@ -66,18 +67,16 @@ def test_locator_pins_the_build_of_the_manifest() -> None:
     assert MANAGED_BUILD_NAME.startswith(BUILD_VERSION)
 
 
-def test_obtained_build_is_ignored_and_the_manifest_is_versioned() -> None:
-    def ignored(path: Path) -> bool:
-        completed_process = subprocess.run(
-            ["git", "check-ignore", "--quiet", str(path)],
-            cwd=project_root(),
-            check=False,
-        )
-        return completed_process.returncode == 0
+def test_build_is_outside_the_repository_and_the_manifest_is_versioned() -> None:
+    tracked = subprocess.run(
+        ["git", "ls-files", "--error-unmatch", str(MANIFEST)],
+        cwd=project_root(),
+        capture_output=True,
+        check=False,
+    )
 
-    assert ignored(BUILD_DIRECTORY / "bin" / "ffmpeg.exe")
-    assert ignored(BUILD_DIRECTORY / "LICENSE.txt")
-    assert not ignored(MANIFEST)
+    assert not BUILD_DIRECTORY.resolve().is_relative_to(project_root().resolve())
+    assert tracked.returncode == 0, tracked.stderr
 
 
 @pytest.mark.network

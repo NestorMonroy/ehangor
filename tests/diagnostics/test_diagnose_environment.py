@@ -16,7 +16,7 @@ from ehangor.media_extraction import JavaScriptRuntime, YtDlpVersions
 
 MANAGED_FFMPEG = FfmpegInstallation(
     source=FfmpegSource.MANAGED,
-    ffmpeg_location=Path("third_party/ffmpeg/build/bin"),
+    ffmpeg_location=Path("data/ehangor/ffmpeg/build/bin"),
     ffmpeg_version="ffmpeg version n9.0.2-39-g7adfbe40dc",
     ffprobe_version="ffprobe version n9.0.2-39-g7adfbe40dc",
 )

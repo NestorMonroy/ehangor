@@ -1,17 +1,25 @@
-"""Obtiene y verifica la build de ffmpeg del manifiesto (ADR-0038).
+"""Obtiene y verifica la build de ffmpeg del manifiesto (ADR-0038, ADR-0039).
 
 Uso, desde la carpeta del proyecto:
 
     uv run python -m scripts.acquire_ffmpeg [--archive ZIP]
 
-Lee third_party/ffmpeg/SOURCE.md, descarga el zip de su URL fechada (o usa el
-indicado con --archive), comprueba el SHA-256 del zip, extrae solo bin/ (sin
-los archivos que el manifiesto no registra, como ffplay.exe) y LICENSE.txt, y
-comprueba el SHA-256 de cada archivo antes de dejar la build en
-third_party/ffmpeg/<build>/. Si la build ya está y coincide, no descarga nada.
+Lee el manifiesto versionado third_party/ffmpeg/SOURCE.md, descarga el zip de
+su URL fechada (o usa el indicado con --archive), comprueba el SHA-256 del
+zip, extrae solo bin/ (sin los archivos que el manifiesto no registra, como
+ffplay.exe) y LICENSE.txt, y comprueba el SHA-256 de cada archivo antes de
+dejar la build en <datos del usuario>/ehangor/ffmpeg/<build>/, fuera del
+repositorio (Windows: %LOCALAPPDATA%; otros sistemas: $XDG_DATA_HOME o
+~/.local/share). Si la build ya está y coincide, no descarga nada. El zip
+descargado vive en una carpeta temporal del sistema y se borra al terminar;
+la extracción se prepara en una carpeta temporal junto a la build.
+
+Nunca instala dentro del repositorio: la carpeta de destino se compara ya
+resuelta (enlaces simbólicos incluidos) con la del proyecto.
 
 Códigos de salida: 0 la build está lista; 1 algo no coincide con el
-manifiesto; 2 el manifiesto o el zip no se pueden leer o descargar.
+manifiesto; 2 el manifiesto o el zip no se pueden leer o descargar, o la
+carpeta de destino está dentro del repositorio.
 """
 
 import argparse
@@ -27,9 +35,10 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from ehangor.command_line.composition_root import (
-    MANIFEST_FILE_NAME,
+    ffmpeg_manifest_file,
     managed_ffmpeg_directory,
 )
+from ehangor.configuration import project_root
 from ehangor.ffmpeg_discovery.file_system_ffmpeg_locator import MANAGED_BUILD_NAME
 from ehangor.ffmpeg_discovery.managed_build import recorded_checksums
 
@@ -46,6 +55,10 @@ class ManifestError(Exception):
 
 class VerificationError(Exception):
     """Un archivo no coincide con el manifiesto."""
+
+
+class LocationError(Exception):
+    """La carpeta de destino está dentro del repositorio."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -215,32 +228,85 @@ def acquire(
     return f"{build_directory} downloaded from {manifest.url} and verified"
 
 
+def ensure_outside_repository(directory: Path, repository: Path) -> None:
+    """Rechaza una carpeta de destino que, ya resuelta, cae en el repositorio.
+
+    Raises:
+        LocationError: Si directory, con sus enlaces simbólicos resueltos, es
+            el repositorio o está dentro de él.
+    """
+    resolved = directory.resolve()
+    if resolved.is_relative_to(repository.resolve()):
+        message = (
+            f"{directory} resolves to {resolved}, inside the repository "
+            f"{repository}: the managed ffmpeg build must stay outside it"
+        )
+        raise LocationError(message)
+
+
+def legacy_build_notice(manifest_file: Path, build_directory: Path) -> str | None:
+    """Aviso si queda una build en la ubicación anterior, junto al manifiesto.
+
+    Esa carpeta ya no se usa (ADR-0039); no se borra sin que el usuario lo
+    decida. Solo se mira al adquirir: el localizador nunca la busca.
+    """
+    legacy_build = manifest_file.parent / build_directory.name
+    if not legacy_build.exists() or legacy_build.resolve() == build_directory.resolve():
+        return None
+    return (
+        f"notice: {legacy_build} is a build in the previous location; ehangor "
+        "no longer uses it and it can be deleted"
+    )
+
+
+def _acquire_from_options(options: argparse.Namespace) -> str:
+    """Lee el manifiesto, comprueba el destino y deja la build lista.
+
+    Raises:
+        ManifestError: Si el manifiesto no describe la build que ehangor busca.
+        LocationError: Si el destino está dentro del repositorio.
+        VerificationError: Si el zip o un archivo no coinciden.
+        OSError: Si la lectura, la descarga o la escritura fallan.
+    """
+    manifest = read_manifest(options.manifest)
+    if manifest.build_name != MANAGED_BUILD_NAME:
+        message = (
+            f"the manifest describes {manifest.build_name}, but ehangor "
+            f"looks for {MANAGED_BUILD_NAME}"
+        )
+        raise ManifestError(message)
+    ensure_outside_repository(options.directory, project_root())
+    build_directory = options.directory / manifest.build_name
+    result = acquire(manifest, build_directory, options.archive)
+    notice = legacy_build_notice(options.manifest, build_directory)
+    if notice is not None:
+        print(notice, file=sys.stderr)
+    return result
+
+
 def main(arguments: Sequence[str] | None = None) -> int:
     """Punto de entrada; devuelve el código de salida."""
     parser = argparse.ArgumentParser(description=__doc__.partition("\n")[0])
     parser.add_argument("--archive", type=Path, help="use this zip, not the URL")
     parser.add_argument(
+        "--manifest",
+        type=Path,
+        default=ffmpeg_manifest_file(),
+        help="versioned manifest (SOURCE.md) of the build",
+    )
+    parser.add_argument(
         "--directory",
         type=Path,
         default=managed_ffmpeg_directory(),
-        help="folder with SOURCE.md and the obtained build",
+        help="folder outside the repository where the build is installed",
     )
     options = parser.parse_args(arguments)
     try:
-        manifest = read_manifest(options.directory / MANIFEST_FILE_NAME)
-        if manifest.build_name != MANAGED_BUILD_NAME:
-            message = (
-                f"the manifest describes {manifest.build_name}, but ehangor "
-                f"looks for {MANAGED_BUILD_NAME}"
-            )
-            raise ManifestError(message)
-        result = acquire(
-            manifest, options.directory / manifest.build_name, options.archive
-        )
+        result = _acquire_from_options(options)
     except VerificationError as verification_error:
         print(f"error: {verification_error}", file=sys.stderr)
         return EXIT_MISMATCH
-    except (ManifestError, OSError, zipfile.BadZipFile) as read_error:
+    except (ManifestError, LocationError, OSError, zipfile.BadZipFile) as read_error:
         print(f"error: {read_error}", file=sys.stderr)
         return EXIT_UNREADABLE
     print(result)

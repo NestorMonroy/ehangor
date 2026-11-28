@@ -5,11 +5,12 @@ Parte 1, §3, regla 3).
 """
 
 import functools
+import os
 import sqlite3
 import sys
-from collections.abc import Iterator
+from collections.abc import Iterator, Mapping
 from contextlib import contextmanager
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 
 from ehangor.configuration import Settings, project_root
 from ehangor.diagnostics import DiagnoseEnvironment
@@ -62,22 +63,66 @@ YT_DLP_CACHE_DIRECTORY_NAME = "yt-dlp-cache"
 OUTPUT_CLAIMS_DIRECTORY_NAME = "output-claims"
 FFMPEG_VERIFICATION_FILE_NAME = "ffmpeg-verification.json"
 MANIFEST_FILE_NAME = "SOURCE.md"
+# Carpeta de ehangor dentro de los datos del usuario y, en ella, la de ffmpeg.
+DATA_DIRECTORY_NAME = "ehangor"
+FFMPEG_DIRECTORY_NAME = "ffmpeg"
+
+
+def user_data_directory(
+    environment: Mapping[str, str] | None = None,
+    platform: str = sys.platform,
+    home: Path | None = None,
+) -> Path:
+    """Carpeta de datos del usuario según la convención de la plataforma.
+
+    Windows: ``%LOCALAPPDATA%`` (por omisión, ``~/AppData/Local``). Linux y los
+    demás sistemas: ``$XDG_DATA_HOME`` (por omisión, ``~/.local/share``). Un
+    valor relativo se ignora, como pide la especificación XDG Base Directory.
+
+    Args:
+        environment: Variables de entorno; None usa las del proceso.
+        platform: Valor de sys.platform; se sustituye en pruebas.
+        home: Carpeta del usuario; None usa Path.home().
+    """
+    variables = os.environ if environment is None else environment
+    user_home = Path.home() if home is None else home
+    if platform == "win32":
+        local_app_data = variables.get("LOCALAPPDATA", "")
+        if PureWindowsPath(local_app_data).is_absolute():
+            return Path(local_app_data)
+        return user_home / "AppData" / "Local"
+    xdg_data_home = variables.get("XDG_DATA_HOME", "")
+    if PurePosixPath(xdg_data_home).is_absolute():
+        return Path(xdg_data_home)
+    return user_home / ".local" / "share"
 
 
 def managed_ffmpeg_directory() -> Path:
-    """Carpeta del manifiesto de ffmpeg y de la build obtenida (ADR-0038).
+    """Carpeta donde se instala la build gestionada de ffmpeg (ADR-0039).
 
-    Solo el manifiesto (SOURCE.md) se versiona; .gitignore excluye la build.
+    Fuera del árbol del repositorio, en los datos del usuario:
+    ``<datos del usuario>/ehangor/ffmpeg``; la build queda en su subcarpeta
+    ``<build>``. El manifiesto sigue versionado en el repositorio
+    (ffmpeg_manifest_file).
     """
-    return project_root() / "third_party" / "ffmpeg"
+    return user_data_directory() / DATA_DIRECTORY_NAME / FFMPEG_DIRECTORY_NAME
+
+
+def ffmpeg_manifest_file() -> Path:
+    """Manifiesto versionado de la build de ffmpeg (ADR-0038, ADR-0039)."""
+    return project_root() / "third_party" / FFMPEG_DIRECTORY_NAME / MANIFEST_FILE_NAME
 
 
 def create_ffmpeg_locator(settings: Settings) -> FfmpegLocator:
-    """Localizador de ffmpeg con la build gestionada y la caché en state/."""
+    """Localizador de ffmpeg con la build gestionada y la caché en state/.
+
+    La build se busca solo en managed_ffmpeg_directory(), fuera del
+    repositorio; el manifiesto se lee del repositorio.
+    """
     return FileSystemFfmpegLocator(
         configured_path=settings.ffmpeg_path,
         managed_build_directory=managed_ffmpeg_directory() / MANAGED_BUILD_NAME,
-        manifest_file=managed_ffmpeg_directory() / MANIFEST_FILE_NAME,
+        manifest_file=ffmpeg_manifest_file(),
         verification_cache_file=settings.state_directory
         / FFMPEG_VERIFICATION_FILE_NAME,
     )

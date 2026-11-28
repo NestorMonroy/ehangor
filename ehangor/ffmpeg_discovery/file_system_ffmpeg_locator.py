@@ -18,7 +18,8 @@ from ehangor.ffmpeg_discovery.managed_build import (
 )
 
 # Build gestionada, fijada como la versión de yt-dlp (ADR-0018, ADR-0038): se
-# obtiene fuera del control de versiones y se verifica contra su manifiesto.
+# obtiene fuera del control de versiones, se instala fuera del repositorio
+# (ADR-0039) y se verifica contra su manifiesto.
 MANAGED_BUILD_NAME = "n9.0.2-39-g7adfbe40dc-win64-lgpl-shared"
 VERSION_TIMEOUT_SECONDS = 30
 PLATFORM_EXECUTABLE_SUFFIX = ".exe" if os.name == "nt" else ""
