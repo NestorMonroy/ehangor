@@ -93,7 +93,7 @@ Cada condición declara cómo se comprueba (§59). **No se automatiza con expres
 
 Los dieciocho ámbitos del §57 quedan cubiertos: identidad documental, gestión de configuración, nomenclatura y metadatos por la gestión de configuración; Git, ramas y hooks por su estándar; referencias e investigación externa por el suyo; modelado, requisitos, trazabilidad y cualificación de productos de trabajo por el de requisitos; calidad, evidencia y verificación por el de verificación; separación de responsabilidades y herramientas de ingeniería por el de mecanismos. La representación RST no es un ámbito del §57: la exige el §93.
 
-**Recuento de condiciones por clase de verificación** tras la revisión de la 1.2.1, reconciliado con el código integrado en `982765d` (población del §8; una condición mixta cuenta en cada clase que la verifica; detalle en el último apartado de cada estándar). AI = automática integrada, AD = automática bajo demanda, AC = automática candidata, RS = revisión semántica, EE = evidencia experimental, AP = aprobación, EX = externa:
+**Recuento de condiciones por clase de verificación** tras la revisión de la 1.2.1, reconciliado con el código integrado en `982765d` y con la reconciliación de la 1.3.0 (RF11, §8) (población del §8; una condición mixta cuenta en cada clase que la verifica; detalle en el último apartado de cada estándar). AI = automática integrada, AD = automática bajo demanda, AC = automática candidata, RS = revisión semántica, EE = evidencia experimental, AP = aprobación, EX = externa:
 
 | Estándar | Condiciones | AI | AD | AC | RS | EE | AP | EX |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -101,10 +101,10 @@ Los dieciocho ámbitos del §57 quedan cubiertos: identidad documental, gestión
 | Ramas, commits y hooks | 28 | 6 | 2 | 8 | 13 | 1 | 1 | 2 |
 | Representación en reStructuredText | 15 | 5 | 0 | 8 | 7 | 0 | 0 | 0 |
 | Requisitos, modelado, trazabilidad y productos de trabajo | 11 | 4 | 0 | 0 | 6 | 0 | 1 | 0 |
-| Referencias e investigación externa | 10 | 2 | 1 | 0 | 6 | 2 | 1 | 1 |
+| Referencias e investigación externa | 11 | 2 | 1 | 0 | 7 | 2 | 1 | 1 |
 | Verificación, calidad y evidencia | 8 | 3 | 0 | 0 | 5 | 2 | 0 | 1 |
 | Separación de responsabilidades y mecanismos de ingeniería | 9 | 0 | 0 | 2 | 7 | 2 | 0 | 0 |
-| **Total** | **103** | **25** | **4** | **25** | **57** | **7** | **5** | **4** |
+| **Total** | **104** | **25** | **4** | **25** | **58** | **7** | **5** | **4** |
 
 Recuento histórico de la 1.2.0, conservado como antecedente: 91 condiciones; automática 23, automática candidata 24, revisión semántica 48, evidencia experimental 8, aprobación 5, externa 4. Cada diferencia está explicada en el §8.
 
@@ -175,7 +175,9 @@ Los estados de propuesto a cualificado son **técnicos y metodológicos** y no e
 | Nuevas R14 y R15 | RST | +2 | Regla 4: las listas numeradas citadas y las marcas leídas por el verificador (§7) y la prohibición de tablas de rejilla (§8) obligaban sin condición; R14 es necesaria para la equivalencia estructural |
 | VE3 sustituida por G15 | Verificación | −1 | Regla 3: mismo enunciado y mismo control (`pre-push` → `run_checks.py`) |
 | VE7 sustituida por EM4 | Verificación | −1 | Regla 3: mismo enunciado y misma evidencia (clon limpio sin referencias). RF4 y P3 usan la misma evidencia con significados distintos y se conservan |
-| **Total** | | **+12** | **103 condiciones** |
+| **Total** | | **+12** | **103 condiciones** (1.2.1) |
+| Nueva RF11 | Referencias | +1 | Instrucción 1.3.0, §38, §39 y §46: la disposición vigente de reutilización obliga y su incumplimiento es observable (regla 4); revisión semántica |
+| **Total vigente** | | **+13** | **104 condiciones** |
 
 **Cambios de clase sin cambio de población:** CM7 deja la clase automática (su parte automática, la unicidad, la decide RQ1); N3 deja la clase candidata (su lista de sufijos la aplica CM1); G8 y P1 pasan de automática a candidata (las comprueba una orden escrita a mano, no un mecanismo versionado: §4); G14, P2 y RF10 pasan a automática bajo demanda; CM2 añade la clase bajo demanda (D1 e I1 generan vistas fuera de las siete verificaciones). Las condiciones que la 1.2.0 contaba como automáticas eran 23. Tras la revisión y la integración de los controles de ingeniería de la 1.2.1 (medido en `982765d`) hay 25 integradas y 4 bajo demanda. Cambios de miembros: −CM7, −G6, −G8, −VE3 (revisión); +P2 y +G14 bajo demanda, +P6 integrada, +RF10 bajo demanda (revisión); CM2, CM13 y G11 integradas por C1 y C4 (`e6243d9`, `c34f1f5`); R4, R9, R10 y R12 integradas al admitir `conf.py` el sufijo `.rst` y al leer RST `check_links.py` y los verificadores (`f9c385b`, `2a19894`). CM2 conserva la clase bajo demanda por I1 (`reference_inventory.py`).
 
@@ -189,7 +191,7 @@ Revisión individual del 2026-11-28 sobre `267451a` (rama `ws/standards`). Estad
 | [Ramas, commits y hooks](git-branches-commits-and-hooks.md) | Revisado | Ídem (§14 del estándar) | 28 | 6 | 8 | Activación de hooks descrita con copias en `.git/hooks` (hoy `core.hooksPath`); G11 citaba `scripts/`; integración de ramas auxiliares sin regla; G6 y G8 con órdenes manuales como «automáticas»; conflicto sin condición | Verificación independiente |
 | [Representación en reStructuredText](rst-representation.md) | Revisado | Ídem (§16 del estándar) | 15 | 5 | 8 | R14 y R15 sin condición; `.. meta::` y `:hidden:` fuera de criterio | Que el lector RST (integrado en `f9c385b`) imponga las formas de R1, R2, R3, R6 y R15, o que esas condiciones se verifiquen en la conversión piloto; decisión DN-08 (PlantUML); verificación independiente |
 | [Requisitos, modelado, trazabilidad y productos de trabajo](requirements-and-modeling.md) | Revisado | Ídem (§4 del estándar) | 11 | 4 | 0 | Fundamentos sin localizador | Verificación independiente |
-| [Referencias e investigación externa](references-and-external-research.md) | Revisado | Ídem (§3 del estándar) | 10 | 2 | 0 | RF10 clasificada como candidata con un mecanismo versionado | Verificación independiente |
+| [Referencias e investigación externa](references-and-external-research.md) | Revisado | Ídem (§3 del estándar) | 11 | 2 | 0 | RF10 clasificada como candidata con un mecanismo versionado; en la 1.3.0, RF4 ambigua sobre «solo lectura» y RF11 nueva | Verificación independiente |
 | [Verificación, calidad y evidencia](verification-and-evidence.md) | Revisado | Ídem (§3 del estándar) | 8 | 3 | 0 | VE3 y VE7 duplicadas | Verificación independiente |
 | [Separación de responsabilidades y mecanismos de ingeniería](engineering-mechanisms.md) | Revisado | Ídem (§5 del estándar) | 9 | 0 | 2 | EM1 con una población distinta de la del §2; EM6 contradice el inventario de mecanismos (experimentos sin pruebas «por diseño») | Verificación independiente; respuesta a la pregunta de EM6 en DN-07 |
 

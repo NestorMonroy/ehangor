@@ -1,7 +1,7 @@
 # Metodología de investigación externa
 
 - **Responsabilidad:** decir cómo se investigan productos, repositorios, bibliotecas, plataformas, estándares, metodologías, documentación y comportamientos externos a ehangor, y cómo su resultado se convierte en conocimiento cualificado sin cambiar por sí solo el alcance del producto.
-- **Estado:** establecida en la instrucción ehangor 1.1.0 (§31 a §36 y §45), el 2026-11-27; ampliada en la 1.2.0 (§19, §20, §22 y §23) con la naturaleza común de las referencias (§9), el proceso de incorporación de conocimiento (§10), los requisitos de independencia (§11) y los pasos de licencia y procedencia (§12). Es una metodología **propuesta y aplicada a casos reales** (§7 y, desde la 1.2.0, el detector de `toctree` del §10), no una metodología cualificada por uso repetido.
+- **Estado:** establecida en la instrucción ehangor 1.1.0 (§31 a §36 y §45), el 2026-11-27; ampliada en la 1.2.0 (§19, §20, §22 y §23) con la naturaleza común de las referencias (§9), el proceso de incorporación de conocimiento (§10), los requisitos de independencia (§11) y los pasos de licencia y procedencia (§12); corregida en la 1.3.0 (§38, §39 y §45) con la disposición vigente de reutilización (§10 y §12), conservando los antecedentes. Es una metodología **propuesta y aplicada a casos reales** (§7 y, desde la 1.2.0, el detector de `toctree` del §10), no una metodología cualificada por uso repetido.
 - **Autoridad:** gobierna los documentos de `knowledge-base/research/` y las búsquedas de `quality/experiments/`. No aprueba requisitos, decisiones ni riesgos: esos siguen sus propios catálogos.
 
 ## 1. Principio
@@ -193,7 +193,7 @@ La 1.1.1 nombra nueve clases. Se reconcilian con los tipos del §2 sin crear otr
 
 | Paso | Qué se hace | Producto en ehangor | Relación con la secuencia del §3 |
 |---|---|---|---|
-| Reference | Se identifica la fuente y su versión exacta, con su licencia (§13) | Encabezado «Referencia» e [inventario de referencias](../research/reference-inventory.md) | Fuente |
+| Reference | Se identifica la fuente y su versión exacta, con su titular y su licencia (§12) | Encabezado «Referencia» e [inventario de referencias](../research/reference-inventory.md) | Fuente |
 | Research | Se obtiene evidencia reproducible dentro de una población declarada | Búsquedas y ejecuciones con orden y código de salida | Evidencia y observación |
 | Understanding | Se describe el problema que resuelve, su responsabilidad, contrato, entradas, salidas, dependencias, pruebas y limitaciones | Ficha del mecanismo o del concepto en el análisis de la referencia | Clasificación |
 | Applicability | Se comprueba si el problema existe en ehangor, con evidencia, y qué equivalente propio hay | Columna «evidencia en ehangor» y [matriz de aplicabilidad](../research/applicability-matrix.md) | Aplicabilidad |
@@ -208,7 +208,7 @@ La 1.1.1 nombra nueve clases. Se reconcilian con los tipos del §2 sin crear otr
 |---|---|---|
 | Adoptar una práctica | Se aplica una práctica, principio o convención tal como se define | `ADOPT` |
 | Adaptar un concepto | Se toma la idea o el mecanismo y se rehace para el contexto propio | `ADAPT` |
-| Trasladar una implementación | Se copia código con sus pruebas, solo si la licencia lo autoriza (§13) | `PORT` |
+| Trasladar una implementación | Se copia o traslada código con sus pruebas. Autorizado para el material propio o con derechos del Responsable; un componente de terceros, según su licencia (§12). Antecedente: «solo si la licencia lo autoriza» (1.2.0) | `PORT` |
 | Reutilizar un mecanismo propio | ehangor ya tiene un mecanismo que cubre la responsabilidad y lo conserva | `PRESERVE` |
 | Sustituir un mecanismo | Un mecanismo propio se reemplaza por otro, con justificación | `SUPERSEDE` |
 | Conservar conocimiento de consulta | Se registra lo aprendido sin aplicarlo | `REFERENCE` |
@@ -218,7 +218,7 @@ Las otras dos clasificaciones de la matriz no son acciones: `NOT_APPLICABLE` (in
 
 **No se traslada código solo porque existe en otro repositorio.** La existencia de una implementación externa no justifica por sí sola su adopción: primero se demuestra el problema en ehangor.
 
-**Caso aplicado (1.2.0):** el detector de entradas de `toctree` rotas y de documentos huérfanos. Reference: `src/verify/check_rst_toctree.py` de Thyrox en `5bc5c6b`. Research y Understanding: [análisis de Thyrox, §13](../research/thyrox-analysis.md#13-evaluación-de-los-mecanismos-prioritarios-120-25-y-26). Applicability: la condición 2 del [§5 de la estrategia documental](../../engineering/documentation-strategy.md#5-condiciones-para-migrar-y-para-retirar-originales) lo exige antes de convertir un documento a RST. Selection: `ADAPT`, no `PORT`, porque Thyrox no declara una licencia que autorice copiar. Adaptation, Qualification y Own Work Product: `tools/documentation/check_toctree.py` con 23 pruebas y tres controles de anulación ([análisis de Thyrox, §14](../research/thyrox-analysis.md#14-resolución-propia-de-la-raíz-documental-y-de-la-navegación-120-27-y-28)).
+**Caso aplicado (1.2.0):** el detector de entradas de `toctree` rotas y de documentos huérfanos. Reference: `src/verify/check_rst_toctree.py` de Thyrox en `5bc5c6b`. Research y Understanding: [análisis de Thyrox, §13](../research/thyrox-analysis.md#13-evaluación-de-los-mecanismos-prioritarios-120-25-y-26). Applicability: la condición 2 del [§5 de la estrategia documental](../../engineering/documentation-strategy.md#5-condiciones-para-migrar-y-para-retirar-originales) lo exige antes de convertir un documento a RST. Selection: `ADAPT`, no `PORT`; en la 1.2.0 la razón fue que Thyrox no declara una licencia que autorice copiar (antecedente: desde la 1.3.0, §38, el traslado está autorizado, y el diseño propio se conserva porque es suficiente y está probado, §47). Adaptation, Qualification y Own Work Product: `tools/documentation/check_toctree.py` con 23 pruebas y tres controles de anulación ([análisis de Thyrox, §14](../research/thyrox-analysis.md#14-resolución-propia-de-la-raíz-documental-y-de-la-navegación-120-27-y-28)).
 
 ## 11. Independencia de ehangor (1.2.0, §22)
 
@@ -237,16 +237,16 @@ Un mecanismo incorporado funciona **solo** con el repositorio propio, sus depend
 
 ## 12. Licencias y procedencia (1.2.0, §23)
 
-Antes de trasladar una implementación se recorren diez pasos. Si el cuarto no autoriza copiar, se detiene el traslado: se conserva el conocimiento conceptual y se evalúa una solución propia.
+Antes de trasladar una implementación se recorren diez pasos. **Disposición vigente (1.3.0, §38 y §39):** el paso 4 determina el titular y la licencia. El material propio o con derechos del Responsable (Thyrox, `kaupamex-docs`, `queued-media-downloader`) se puede copiar, trasladar y adaptar aunque su repositorio declare `UNLICENSED` o no declare licencia; un componente de terceros conserva su licencia. Una restricción concreta se delimita al elemento que la tiene, con su evidencia, sin extrapolarla al repositorio, y las actividades independientes continúan. «Solo lectura» significa no modificar la fuente, no prohibir el aprovechamiento. *Antecedente (1.2.0, `ebd219a`): «Si el cuarto no autoriza copiar, se detiene el traslado: se conserva el conocimiento conceptual y se evalúa una solución propia.»*
 
 | # | Paso | Qué se registra | Caso de Thyrox (1.2.0) |
 |---|---|---|---|
 | 1 | Identificar el repositorio | URL y visibilidad | `https://github.com/NestorMonroy/thyrox`, privado |
 | 2 | Identificar el commit | SHA completo y rama | `5bc5c6b295c8b698eb036af748a14dfc45044807`, `feature/provider-consolidation-recovery` |
 | 3 | Identificar el archivo o símbolo | Ruta en el commit | `src/verify/check_rst_toctree.py` |
-| 4 | Comprobar la licencia | Archivo de licencia, metadatos del paquete y cabeceras, con la orden usada | Sin archivo de licencia fuera de `_references/` y del material de terceros de `src/packages/`; `package.json` declara `"license": "UNLICENSED"`; `pyproject.toml` sin campo de licencia; sin cabeceras de licencia en `src/verify/` ni `src/paths/`. **No autoriza copiar** |
+| 4 | Comprobar la licencia | Archivo de licencia, metadatos del paquete y cabeceras, con la orden usada | Sin archivo de licencia fuera de `_references/` y del material de terceros de `src/packages/`; `package.json` declara `"license": "UNLICENSED"`; `pyproject.toml` sin campo de licencia; sin cabeceras de licencia en `src/verify/` ni `src/paths/`. **No autoriza copiar** (lectura de la 1.2.0; sustituida en la 1.3.0, §38: Thyrox es del Responsable y `UNLICENSED` no lo impide) |
 | 5 | Conservar las atribuciones | Nota de procedencia en el mecanismo propio | Docstring de `tools/documentation/check_toctree.py` |
-| 6 | Determinar qué puede trasladarse | Código, pruebas, datos o solo ideas | Solo ideas: el problema y tres lecciones |
+| 6 | Determinar qué puede trasladarse | Código, pruebas, datos o solo ideas | Solo ideas: el problema y tres lecciones (consecuencia de la lectura del paso 4 en la 1.2.0) |
 | 7 | Registrar las adaptaciones | Diferencias con la referencia | [Análisis de Thyrox, §14](../research/thyrox-analysis.md#14-resolución-propia-de-la-raíz-documental-y-de-la-navegación-120-27-y-28) |
 | 8 | Identificar sus dependencias | Módulos, rutas, variables | `paths.reach` y `THYROX_ROOT` en la referencia; ninguna en el propio |
 | 9 | Incorporar o adaptar sus pruebas | Pruebas propias que expresan el comportamiento | 23 pruebas propias; las 19 de la referencia no se copiaron |
