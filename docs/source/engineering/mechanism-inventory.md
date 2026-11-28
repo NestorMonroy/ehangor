@@ -60,7 +60,7 @@ Un mismo mecanismo puede ser script, ofrecer un comando, actuar como verificador
 | C1 | `[tool.ruff]` de `pyproject.toml` | Configuración de verifier | Herramientas | M (gates `format`, `lint`) |
 | C2 | `[tool.mypy]` | Configuración de verifier | Herramientas | M (gate `types`) |
 | C3 | `[tool.importlinter]` (14 contratos) | Configuración de verifier | Herramientas | M (gate `architecture`) |
-| C4 | `[tool.pytest.ini_options]` (marcadores `windows`, `network`; `-m "not windows and not network"`) | Configuración de verifier | Pruebas | M (gate `tests`) |
+| C4 | `[tool.pytest.ini_options]` (marcadores `windows`, `network`, que el gate deselecciona con `-m "not windows and not network"`, y `ffmpeg`, que solo clasifica las pruebas dependientes de la build gestionada y no deselecciona) | Configuración de verifier | Pruebas | M (gate `tests`) |
 | C5 | Entorno: `[tool.uv]`, `[dependency-groups]`, `uv.lock` | Preparación del entorno | Dependencias | U (`uv sync`) |
 | C6 | `docs/source/conf.py` (MyST, conversión de bloques Mermaid en `source-read`, filtro de avisos de terceros, anclas) | Configuración y ganchos de Sphinx | Documentación | M (gate `docs`) |
 | C7 | `.gitignore` | Política de exclusión | Persistencia | M (Git) |

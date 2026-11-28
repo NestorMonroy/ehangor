@@ -194,7 +194,7 @@ Instrucción ehangor 1.2.0, §51 a §54, §82, §91 y §94 a §100. El contrato,
 | `lint` | Sin hallazgos de lint ni de nombres | `ruff check` | — | Ídem | Ídem |
 | `types` | Tipos estrictos en `ehangor`, `tests`, `scripts` y `tools` | `mypy` | — | Ídem | Ídem |
 | `architecture` | 14 contratos de dependencias | `lint-imports` | 5 en `tests/dependency_rules/` | Ídem | Ídem |
-| `requirements` | Consistencia documental del modelo de requisitos **y** de la matriz de cumplimiento | `check_requirements_model.py`, después `check_compliance.py` | 122 (`tests/tools/requirements/`) y 141 (`tests/tools/governance/`), medidas el 2026-11-28 en esta rama; en `2a7e964` eran 73 y 47 (corrección C5 de la auditoría: el texto decía «73 y 45») | Ídem | Ídem |
+| `requirements` | Consistencia documental del modelo de requisitos **y** de la matriz de cumplimiento | `check_requirements_model.py`, después `check_compliance.py` | 122 (`tests/tools/requirements/`) y 151 (`tests/tools/governance/`; 141 sobre `0d62c5f`), medidas el 2026-11-28 sobre `2d0815c`; en `2a7e964` eran 73 y 47 (corrección C5 de la auditoría: el texto decía «73 y 45») | Ídem | Ídem |
 | `docs` | Enlaces, disposición documental, ningún informe por versión y construcción sin avisos propios | `check_links.py`, `document_disposition.py` (sin `--output`), `check_report_identity.py`, después `sphinx-build -E -W --keep-going` (1.2.1) | 14, 9, 9 y 20 en `tests/documentation/` | Ídem | Ídem |
 | `tests` | Pruebas satisfactorias | `pytest` | 17 de poblaciones y 4 de la guarda de datos reales | Ídem y conteo por población | Ídem |
 
@@ -209,7 +209,7 @@ Instrucción ehangor 1.2.0, §51 a §54, §82, §91 y §94 a §100. El contrato,
 | `check_requirements_model.py` | Consistencia del modelo de requisitos | Documentos Markdown o RST de la raíz documental; especificaciones; catálogos (1.2.1) | 41 especificaciones; definidos 43 UC (41 especificaciones y 2 retirados del modelo), 55 BR, 76 SUP, 28 D, 42 R, 133 FR de 213 pasos básicos | 11 enlaces rotos del material de terceros, informados sin fallar | `--documentation-root` (por defecto `docs/source`) | Estructura, no significado; plan y decisiones en módulos propios; enlaces en `check_links.py` (1.2.1) | OK, código 0 |
 | `check_compliance.py` | Consistencia de la matriz de cumplimiento | Todas las obligaciones de las instrucciones entregadas | 406 obligaciones individuales de 4 instrucciones (1.0.0 a 1.2.0), todas aplicables, más 33 apartados sin obligación propia y 27 reiterados en la tabla de correspondencia | — | Ídem | No descubre obligaciones de una instrucción ni juzga si la evidencia citada basta; solo exige que exista | OK, código 0 |
 | `run_checks.py` | Orquestación | 7 gates, 8 verificadores | Los ejecutados hasta el primer fallo | Los no ejecutados se listan (`not_run`) | `CHECKS` | — | Código del primer fallo |
-| `pytest` | Pruebas | `tests/` con `-m "not windows and not network"` | 1021 recogidas: 1004 satisfactorias, 2 omitidas, 15 deseleccionadas (esta rama, 2026-11-28; en el cierre de la 1.2.0, 802 / 787 / 0 / 15; corrección C5: el texto decía 777 / 760) | 10 `windows`, 5 `network`, todas del producto | `pyproject.toml` | Sin Windows real ni red externa | Código 0 |
+| `pytest` | Pruebas | `tests/` con `-m "not windows and not network"` | 1021 recogidas: 1004 satisfactorias, 2 omitidas, 15 deseleccionadas (medido sobre `f9c385b`, 2026-11-28; la cifra de la configuración publicada de la 1.2.1 está en su registro de cierre, `quality/experiments/closure-1-2-1-checks.json`; en el cierre de la 1.2.0, 802 / 787 / 0 / 15; corrección C5: el texto decía 777 / 760) | 10 `windows`, 5 `network`, todas del producto | `pyproject.toml` | Sin Windows real ni red externa | Código 0 |
 
 ### 11.3 Contrato de veredictos (§94)
 
@@ -266,7 +266,7 @@ Una sola constante, `DOCUMENTATION_ROOT` en `tools/documentation/layout.py`, que
 
 Regla: la población primaria de una prueba es la naturaleza del mecanismo que verifica y se toma del directorio de su archivo (`tests/populations.py`); cada archivo está en un solo directorio, así que no hay doble conteo, y una prueba con varios informes cuenta una vez, con su resultado más grave. La plataforma (`windows`) y los recursos externos (`network`) son condiciones de ejecución, contadas aparte. Una prueba exige que todo archivo de pruebas tenga población.
 
-Orden reproducible: `uv run pytest --population-summary=RUTA` (o `run_checks.py --record`, que la incluye en el registro). Resultado sobre el árbol de la 1.2.0:
+Orden reproducible: `uv run pytest --population-summary=RUTA` (o `run_checks.py --record`, que la incluye en el registro). Resultado sobre `cf07423` (rama de trabajo de la 1.2.0 antes de su cierre; el cierre de la 1.2.0 dio 802 recogidas / 787 satisfactorias, `quality/experiments/closure-1-2-0-checks.json`):
 
 | Población | Directorios | Total | Passed | Failed | Skipped | Deselected |
 |---|---|---|---|---|---|---|
@@ -311,7 +311,7 @@ Fixtures en `tests/tools/requirements/fixtures/`: `markdown/` (raíz `docs/sourc
 | Documentación real: ningún flujo, paso ni criterio perdido frente a un conteo del texto; poblaciones esperadas no vacías | 1 |
 | Lectores: misma estructura del mismo documento en los dos formatos | 2 (y 12 más de los lectores) |
 
-Población real: diferencial de toda la extracción entre `267451a` y esta rama sobre `docs/source`: idéntica (inventario, §12.3).
+Población real: diferencial de toda la extracción entre `267451a` y `f9c385b` sobre `docs/source`: idéntica (inventario, §12.3).
 
 ### 12.3 Casos negativos (§70)
 
@@ -369,7 +369,7 @@ Controles de anulación del verificador de cumplimiento (R1 a R22, incluida la l
 
 ### 12.5 Poblaciones de pruebas (§108, §143)
 
-Orden: `uv run pytest -q -p no:cacheprovider --population-summary=RUTA` sobre esta rama (código 0, 171 s).
+Orden: `uv run pytest -q -p no:cacheprovider --population-summary=RUTA` sobre `f9c385b` (código 0, 171 s). Las cifras de la configuración publicada están en el registro de cierre de la 1.2.1.
 
 | Población | Collected | Passed | Failed | Skipped | Deselected | Errors |
 |---|---:|---:|---:|---:|---:|---:|
@@ -394,7 +394,7 @@ Una prueba depende de ffmpeg si usa un accesorio que ejecuta ffmpeg o ffprobe (`
 
 Las 2 omitidas sin build son `test_obtained_build_has_exactly_the_files_of_the_manifest` y `test_obtained_license_is_the_lgpl_of_the_build` (causa: la build no está en `third_party/ffmpeg/<build>/`). Las 4 deseleccionadas son 3 `windows` (ejecutar los binarios de Windows) y 1 `network`. Las 6 que pasan usan el ffmpeg del `PATH` de Linux.
 
-**Adquisición reproducible:** `uv run python -m scripts.acquire_ffmpeg` (2026-11-28, esta rama): descargó la build de la URL fechada del manifiesto, comprobó el SHA-256 del zip y de cada archivo, código 0; una segunda ejecución informó «already present and verified», código 0; `git status --ignored` la mostró ignorada. Después se borró (149 MB) para medir el árbol limpio. Es adquisición reproducible, no ejecución nativa en Windows: las 3 pruebas `windows` siguen sin ejecutarse.
+**Adquisición reproducible:** `uv run python -m scripts.acquire_ffmpeg` (2026-11-28, sobre `f9c385b`): descargó la build de la URL fechada del manifiesto, comprobó el SHA-256 del zip y de cada archivo, código 0; una segunda ejecución informó «already present and verified», código 0; `git status --ignored` la mostró ignorada. Después se borró (149 MB) para medir el árbol limpio. Es adquisición reproducible, no ejecución nativa en Windows: las 3 pruebas `windows` siguen sin ejecutarse.
 
 ### 12.7 Configuración examinada y publicación (§112, §113)
 
