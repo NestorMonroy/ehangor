@@ -38,8 +38,10 @@ raíz. No usa la red ni un clon de otro repositorio.
 Procedencia: diseño propio de ehangor. El problema y tres lecciones (expandir
 `:glob:`, saltar bloques literales, comprobar también los huérfanos) se
 conocieron al investigar `src/verify/check_rst_toctree.py` de Thyrox en el
-commit `5bc5c6b295c8b698eb036af748a14dfc45044807`; Thyrox no declara una
-licencia que autorice copiarlo, así que no se copió su código.
+commit `5bc5c6b295c8b698eb036af748a14dfc45044807`. En la 1.2.0 no se copió
+su código porque se leyó la falta de licencia declarada como falta de
+autorización; desde la 1.3.0 (§38) el traslado está autorizado y este diseño
+propio se conserva por suficiente y probado (§47).
 """
 
 import argparse
