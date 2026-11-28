@@ -109,6 +109,17 @@ def test_a_markdown_document_in_the_documentation_root_fails(
     )
 
 
+def test_the_build_output_is_not_part_of_the_documentation_root(
+    rst_repository: Path,
+) -> None:
+    write(rst_repository / "doc/_build/html/_downloads/x/guide.md", "# Guía\n")
+    write(rst_repository / "doc/_build/html/_sources/a.rst", ":doc:`missing`\n")
+
+    result = check(rst_repository, "doc")
+
+    assert result.returncode == 0, result.stdout
+
+
 def test_a_broken_link_in_the_readme_fails(rst_repository: Path) -> None:
     write(rst_repository / "README.md", "# Proyecto\n\n[Falta](doc/missing.rst)\n")
 

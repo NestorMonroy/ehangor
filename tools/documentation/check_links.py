@@ -137,14 +137,29 @@ class Population:
         return f"unchecked reference kind {kind}: {target}"
 
 
+# Salida de la construcción dentro de la raíz documental (`doc/_build`): tiene
+# copias de los archivos de `:download:` (los Markdown de terceros, entre
+# ellas), que no son documentos.
+BUILD_OUTPUT = "_build"
+
+
+def _files(base: Path, pattern: str) -> list[Path]:
+    """Archivos de la raíz con el patrón dado, sin la salida de la construcción."""
+    return sorted(
+        path
+        for path in base.rglob(pattern)
+        if path.is_file() and path.relative_to(base).parts[0] != BUILD_OUTPUT
+    )
+
+
 def rst_documents(base: Path) -> list[Path]:
     """Documentos RST de la raíz documental, ordenados."""
-    return sorted(path for path in base.rglob("*.rst") if path.is_file())
+    return _files(base, "*.rst")
 
 
 def markdown_documents(base: Path) -> list[Path]:
     """Archivos Markdown dentro de la raíz documental (no debería haber)."""
-    return sorted(path for path in base.rglob("*.md") if path.is_file())
+    return _files(base, "*.md")
 
 
 def link_problems(root: Path, documentation: Path = DOCUMENTATION_ROOT) -> list[str]:
