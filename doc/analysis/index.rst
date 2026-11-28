@@ -153,4 +153,5 @@ Los modelos de análisis describen el problema, no la solución. Donde un modelo
    processes
    capabilities
    domain-model
+   domain-dictionary
    behavior-models

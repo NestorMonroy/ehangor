@@ -80,7 +80,7 @@ Qué se hace con cada autoridad afectada por la 1.1.1, sin sustituciones destruc
 
 .. document-disposition:start
 
-Archivos: **311**.
+Archivos: **312**.
 
 .. list-table::
    :header-rows: 1
@@ -97,8 +97,8 @@ Archivos: **311**.
      - 0
      - 2
    * - analysis
-     - 13
-     - 6
+     - 14
+     - 7
      - 6
      - 1
    * - architecture
@@ -147,8 +147,8 @@ Archivos: **311**.
      - 14
      - 2
    * - **Total**
-     - **311**
-     - 53
+     - **312**
+     - 54
      - 242
      - 16
 
@@ -310,6 +310,20 @@ Archivos: **311**.
      - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
      - SVG desactualizado frente a su fuente
      - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``analysis/domain-dictionary.rst``
+     - Significado de los términos del dominio, con su identificador en inglés, sinónimos, polisemias, ambigüedades y divergencias terminológicas
+     - Canónica
+     - reStructuredText
+     - Nuevo en la instrucción ehangor 1.4.0 (§88–§91): definiciones nuevas propuestas; el vocabulario de diseño conserva sus 144 términos
+     - —
+     - 0
+     - 4
+     - ``PRESERVE``
+     - ``doc/analysis/domain-dictionary.rst``
+     - ``NONE``
+     - Autoridad nueva: el vocabulario de diseño mezclaba diccionario del dominio, glosario técnico y metodológico e identificadores (1.4.0, §88); no es el glosario único de la regla R10
+     - —
+     - Construcción con ``-W``; enlaces del verificador
    * - ``analysis/domain-model.rst``
      - Los conceptos del dominio de ehangor y sus relaciones, sin atributos técnicos, tipos ni tablas.
      - Canónica
@@ -1716,7 +1730,7 @@ Archivos: **311**.
      - reStructuredText
      - Establecido en la instrucción ehangor 1.1.0 (§37 a §39) el 2026-11-27, reconciliando la …
      - —
-     - 10
+     - 11
      - 53
      - ``MOVE``
      - ``doc/knowledge-base/methodology/work-product-model.rst``
@@ -2682,7 +2696,7 @@ Archivos: **311**.
      - reStructuredText
      - Vigente desde la instrucción ehangor 1.0.0 (§54); reconciliado con las relaciones de la …
      - —
-     - 11
+     - 12
      - 7
      - ``MOVE``
      - ``doc/knowledge-base/traceability/semantic-relations.rst``
@@ -3620,7 +3634,7 @@ Archivos: **311**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 13
+     - 14
      - 2
      - ``MOVE``
      - ``doc/requirements/failure-conditions.rst``
@@ -4390,7 +4404,7 @@ Archivos: **311**.
      - reStructuredText
      - Estándar propuesto, establecido en la instrucción ehangor 1.2.0 (§93)
      - ``tools/documentation/rst_reader.py``
-     - 5
+     - 6
      - 5
      - ``MOVE``
      - ``doc/standards/rst-representation.rst``
