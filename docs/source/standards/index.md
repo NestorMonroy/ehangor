@@ -93,18 +93,18 @@ Cada condición declara cómo se comprueba (§59). **No se automatiza con expres
 
 Los dieciocho ámbitos del §57 quedan cubiertos: identidad documental, gestión de configuración, nomenclatura y metadatos por la gestión de configuración; Git, ramas y hooks por su estándar; referencias e investigación externa por el suyo; modelado, requisitos, trazabilidad y cualificación de productos de trabajo por el de requisitos; calidad, evidencia y verificación por el de verificación; separación de responsabilidades y herramientas de ingeniería por el de mecanismos. La representación RST no es un ámbito del §57: la exige el §93.
 
-**Recuento de condiciones por clase de verificación** tras la revisión de la 1.2.1 (población del §8; una condición mixta cuenta en cada clase que la verifica; detalle en el último apartado de cada estándar). AI = automática integrada, AD = automática bajo demanda, AC = automática candidata, RS = revisión semántica, EE = evidencia experimental, AP = aprobación, EX = externa:
+**Recuento de condiciones por clase de verificación** tras la revisión de la 1.2.1, reconciliado con el código integrado en `982765d` (población del §8; una condición mixta cuenta en cada clase que la verifica; detalle en el último apartado de cada estándar). AI = automática integrada, AD = automática bajo demanda, AC = automática candidata, RS = revisión semántica, EE = evidencia experimental, AP = aprobación, EX = externa:
 
 | Estándar | Condiciones | AI | AD | AC | RS | EE | AP | EX |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Gestión de configuración documental | 22 | 4 | 2 | 7 | 13 | 0 | 2 | 0 |
-| Ramas, commits y hooks | 28 | 5 | 2 | 9 | 12 | 1 | 1 | 2 |
-| Representación en reStructuredText | 15 | 1 | 0 | 10 | 7 | 0 | 0 | 0 |
+| Gestión de configuración documental | 22 | 5 | 1 | 7 | 13 | 0 | 2 | 0 |
+| Ramas, commits y hooks | 28 | 6 | 2 | 8 | 12 | 1 | 1 | 2 |
+| Representación en reStructuredText | 15 | 5 | 0 | 8 | 7 | 0 | 0 | 0 |
 | Requisitos, modelado, trazabilidad y productos de trabajo | 11 | 4 | 0 | 0 | 6 | 0 | 1 | 0 |
 | Referencias e investigación externa | 10 | 2 | 1 | 0 | 6 | 2 | 1 | 1 |
 | Verificación, calidad y evidencia | 8 | 3 | 0 | 0 | 5 | 2 | 0 | 1 |
 | Separación de responsabilidades y mecanismos de ingeniería | 9 | 0 | 0 | 2 | 7 | 2 | 0 | 0 |
-| **Total** | **103** | **19** | **5** | **28** | **56** | **7** | **5** | **4** |
+| **Total** | **103** | **25** | **4** | **25** | **56** | **7** | **5** | **4** |
 
 Recuento histórico de la 1.2.0, conservado como antecedente: 91 condiciones; automática 23, automática candidata 24, revisión semántica 48, evidencia experimental 8, aprobación 5, externa 4. Cada diferencia está explicada en el §8.
 
@@ -177,7 +177,7 @@ Los estados de propuesto a cualificado son **técnicos y metodológicos** y no e
 | VE7 sustituida por EM4 | Verificación | −1 | Regla 3: mismo enunciado y misma evidencia (clon limpio sin referencias). RF4 y P3 usan la misma evidencia con significados distintos y se conservan |
 | **Total** | | **+12** | **103 condiciones** |
 
-**Cambios de clase sin cambio de población:** CM7 deja la clase automática (su parte automática, la unicidad, la decide RQ1); N3 deja la clase candidata (su lista de sufijos la aplica CM1); G8 y P1 pasan de automática a candidata (las comprueba una orden escrita a mano, no un mecanismo versionado: §4); G14, P2 y RF10 pasan a automática bajo demanda; CM2 añade la clase bajo demanda (D1 e I1 generan vistas fuera de las siete verificaciones). Las condiciones que la 1.2.0 contaba como automáticas eran 23; tras la revisión hay 19 integradas y 5 bajo demanda. Cambian sus miembros: −CM7, −G6, −G8, −VE3; +P2, +P6, +RF10, CM2 añade bajo demanda; y CM13, nueva, tiene instrumento bajo demanda (`check_report_identity.py`).
+**Cambios de clase sin cambio de población:** CM7 deja la clase automática (su parte automática, la unicidad, la decide RQ1); N3 deja la clase candidata (su lista de sufijos la aplica CM1); G8 y P1 pasan de automática a candidata (las comprueba una orden escrita a mano, no un mecanismo versionado: §4); G14, P2 y RF10 pasan a automática bajo demanda; CM2 añade la clase bajo demanda (D1 e I1 generan vistas fuera de las siete verificaciones). Las condiciones que la 1.2.0 contaba como automáticas eran 23. Tras la revisión y la integración de los controles de ingeniería de la 1.2.1 (medido en `982765d`) hay 25 integradas y 4 bajo demanda. Cambios de miembros: −CM7, −G6, −G8, −VE3 (revisión); +P2 y +G14 bajo demanda, +P6 integrada, +RF10 bajo demanda (revisión); CM2, CM13 y G11 integradas por C1 y C4 (`e6243d9`, `c34f1f5`); R4, R9, R10 y R12 integradas al admitir `conf.py` el sufijo `.rst` y al leer RST `check_links.py` y los verificadores (`f9c385b`, `2a19894`). CM2 conserva la clase bajo demanda por I1 (`reference_inventory.py`).
 
 ## 9. Estado de cada estándar (1.2.1, §50 y §52)
 
@@ -185,9 +185,9 @@ Revisión individual del 2026-11-28 sobre `267451a` (rama `ws/standards`). Estad
 
 | Estándar | Estado | Evidencia del estado | Condiciones | AI implementadas | Automatizables sin control | Defectos corregidos en la revisión | Para cualificado falta |
 |---|---|---|---:|---:|---:|---|---|
-| [Gestión de configuración documental](configuration-management.md) | Revisado | Nota de revisión y fundamentos en su cabecera y contrato; condiciones con atributos (§10 del estándar) | 22 | 4 | 7 | Censo de nombres incompleto (101 frente a 112); `report-1-2-0.md` ausente del §5; CM2 declaraba automática una vista (D1) fuera de las verificaciones; CM1 y N3 con el mismo criterio | Verificación independiente |
-| [Ramas, commits y hooks](git-branches-commits-and-hooks.md) | Revisado | Ídem (§14 del estándar) | 28 | 5 | 9 | Activación de hooks descrita con copias en `.git/hooks` (hoy `core.hooksPath`); G11 citaba `scripts/`; integración de ramas auxiliares sin regla; G6 y G8 con órdenes manuales como «automáticas»; conflicto sin condición | Verificación independiente |
-| [Representación en reStructuredText](rst-representation.md) | Revisado | Ídem (§16 del estándar) | 15 | 1 | 10 | R14 y R15 sin condición; `.. meta::` y `:hidden:` fuera de criterio | Lector RST cualificado (instrumento de R1 a R4, R6, R9, R10, R12, R14 y R15; responsabilidad de ingeniería) y decisión DN-08 (PlantUML); verificación independiente |
+| [Gestión de configuración documental](configuration-management.md) | Revisado | Nota de revisión y fundamentos en su cabecera y contrato; condiciones con atributos (§10 del estándar) | 22 | 5 | 7 | Censo de nombres incompleto (101 frente a 112); `report-1-2-0.md` ausente del §5; CM2 declaraba automática una vista (D1) fuera de las verificaciones; CM1 y N3 con el mismo criterio | Verificación independiente |
+| [Ramas, commits y hooks](git-branches-commits-and-hooks.md) | Revisado | Ídem (§14 del estándar) | 28 | 6 | 8 | Activación de hooks descrita con copias en `.git/hooks` (hoy `core.hooksPath`); G11 citaba `scripts/`; integración de ramas auxiliares sin regla; G6 y G8 con órdenes manuales como «automáticas»; conflicto sin condición | Verificación independiente |
+| [Representación en reStructuredText](rst-representation.md) | Revisado | Ídem (§16 del estándar) | 15 | 5 | 8 | R14 y R15 sin condición; `.. meta::` y `:hidden:` fuera de criterio | Que el lector RST (integrado en `f9c385b`) imponga las formas de R1, R2, R3, R6 y R15, o que esas condiciones se verifiquen en la conversión piloto; decisión DN-08 (PlantUML); verificación independiente |
 | [Requisitos, modelado, trazabilidad y productos de trabajo](requirements-and-modeling.md) | Revisado | Ídem (§4 del estándar) | 11 | 4 | 0 | Fundamentos sin localizador | Verificación independiente |
 | [Referencias e investigación externa](references-and-external-research.md) | Revisado | Ídem (§3 del estándar) | 10 | 2 | 0 | RF10 clasificada como candidata con un mecanismo versionado | Verificación independiente |
 | [Verificación, calidad y evidencia](verification-and-evidence.md) | Revisado | Ídem (§3 del estándar) | 8 | 3 | 0 | VE3 y VE7 duplicadas | Verificación independiente |
@@ -207,19 +207,20 @@ Revisión individual del 2026-11-28 sobre `267451a` (rama `ws/standards`). Estad
 
 ## 10. Condiciones automatizables (1.2.1, §54)
 
-La 1.2.0 contó 23 condiciones como «automáticas»; la instrucción 1.2.1 las llama «potencialmente comprobables». Aquí se examinan **todas** las condiciones con algún componente automático tras la revisión: las 23 con instrumento, integrado o bajo demanda (¿existe y basta?), y las 28 candidatas (¿el problema existe y hace falta un control?); N4 está en los dos grupos por sus dos partes. Mediciones del 2026-11-28 sobre `267451a` salvo indicación. «Control nuevo» solo se propone para un problema medido.
+La 1.2.0 contó 23 condiciones como «automáticas»; la instrucción 1.2.1 las llama «potencialmente comprobables». Aquí se examinan **todas** las condiciones con algún componente automático. **Reconciliado el 2026-11-28 con el código integrado en `982765d`:** las mediciones de abajo que citan `267451a` describen el estado anterior a los controles C1, C3 y C4 y se conservan como evidencia del problema que resolvieron. El análisis original (sobre `267451a`) examinó las 23 con instrumento, integrado o bajo demanda (¿existe y basta?), y las 28 candidatas (¿el problema existe y hace falta un control?); N4 está en los dos grupos por sus dos partes. Mediciones del 2026-11-28 sobre `267451a` salvo indicación. «Control nuevo» solo se propone para un problema medido.
 
 **Integradas y bajo demanda:**
 
 | Condición | Instrumento | ¿Basta? | Acción |
 |---|---|---|---|
-| CM2 | V2 y V3 (integradas); D1 e I1 (bajo demanda) | **No para D1**: `document_disposition` termina con 1 (`missing row: project-management/agent-coordination.md`) y las siete verificaciones no lo detectan | Adaptación: integrar D1 en las verificaciones (C1) |
-| CM4, N4, N9, G7, RQ1 a RQ4, RF1, RF7 | `check_requirements_model.py` en el gate `requirements` (código 0) | Sí para lo que declaran; G7 comprueba el resultado, no que no se resolviera a mano | Ninguna; G7 conserva revisión complementaria |
-| CM13 | `tools/documentation/check_report_identity.py` (bajo demanda; implementado por la responsabilidad de registros en la 1.2.1). Problema demostrado: la 1.2.0 creó `report-1-2-0.md` pese a la regla | **No como control**: fuera de las siete verificaciones, un informe nuevo por versión no bloquearía nada | Adaptación: integrarlo en las verificaciones (C1) |
-| G4, G12, G15 | `pre-push` y `commit-msg` → `git_hooks.py`, `check_commit_message.py`, `run_checks.py` | Sí | Ninguna |
+| CM2 | V2 y V3 (gate `requirements`); D1, `document_disposition.py` en modo verificación (gate `docs`, desde `e6243d9`); I1, `reference_inventory.py` (bajo demanda) | Sí: en `982765d`, D1 da población 252, filas 252, 0 problemas. En `267451a` terminaba con 1 (`missing row: project-management/agent-coordination.md`) sin que lo detectara ninguna verificación | Implementado: C1 |
+| CM4, N4, G7, RQ1 a RQ4 | `check_requirements_model.py` en el gate `requirements` (código 0) | Sí para lo que declaran; G7 comprueba el resultado, no que no se resolviera a mano | Ninguna; G7 conserva revisión complementaria |
+| N9, RF1, RF7, R4, R9, R10 | `tools/documentation/check_links.py` en el gate `docs` (separado del verificador de requisitos en la 1.2.1): enlaces y anclas de Markdown, y en RST `:doc:`, `:ref:`, `:term:` y etiquetas duplicadas; terceros informados sin fallar; además, la construcción con `-W`, que admite `.rst` | Sí: 0 enlaces rotos, 11 de terceros informados. R4, R9 y R10 no tienen todavía población (0 documentos `.rst`) | Ninguna |
+| CM13 | `tools/documentation/check_report_identity.py` en el gate `docs` (desde `e6243d9`) | Sí para la combinación de término de informe y versión o fecha: 179 documentos narrativos, 0 informes por versión. **Límites** declarados en el estándar de configuración, §5 (sin término reconocido, versión compacta, solo año, sesión arbitraria): los cubre la revisión semántica de CM13 | Implementado: C1 |
+| G4, G11, G12, G15 | `pre-push` y `commit-msg` → `git_hooks.py`, `check_commit_message.py`, `run_checks.py`. Desde `c34f1f5`, el validador rechaza remolques (`trailers are not allowed`, código 1) | Sí | G11 implementado: C4 |
 | P6 | `check_compliance.py` (estructura) | Sí para la estructura; la justificación se revisa | Revisión complementaria |
-| R11 | Construcción con `-W` y `test_a_document_outside_every_toctree_fails`; `check_toctree.py` bajo demanda (0 rotas, 0 huérfanos, 238 de 238 alcanzables) | Sí | Ninguna |
-| VE1 | Pruebas de cada verificador en `pytest` | **No del todo**: `check_commit_message.py` termina con 1 (traza de `FileNotFoundError`) ante un archivo ilegible, en vez de 2 | Adaptación del mecanismo existente (C3) |
+| R11, R12 | R11: construcción con `-W` y `test_a_document_outside_every_toctree_fails`; `check_toctree.py` bajo demanda (0 rotas, 0 huérfanos). R12: los verificadores de requisitos y de cumplimiento leen Markdown o RST y comparan sus secciones generadas (`f9c385b`, `2a19894`) | Sí; R12 solo para los documentos que leen esos verificadores | Ninguna |
+| VE1 | Pruebas de cada verificador en `pytest` | Sí desde `c34f1f5`: `check_commit_message.py` devuelve 2 ante un archivo ilegible (`cannot read …; no verdict`) con su prueba (`test_an_unreadable_message_gives_no_verdict`). En `267451a` terminaba con 1 por una traza | Implementado: C3 |
 | VE2, VE6 | `run_checks.py` (stop-on-error; `--record` escribe `commit`, órdenes, códigos y `worktree_clean`) | Sí | Ninguna |
 | P2 | `run_checks.py --record` (bajo demanda, en la promoción) | Sí; el procedimiento del §4 del estándar de Git lo exige | Ninguna |
 | G14 | `git_hooks.py check` (bajo demanda): «hooks activated», 0 | Sí; sin hooks activos el `pre-push` no corre, así que integrarlo en él no tendría efecto | Ninguna |
@@ -241,22 +242,21 @@ La 1.2.0 contó 23 condiciones como «automáticas»; la instrucción 1.2.1 las 
 | P1 | No: `git merge-base --is-ancestor origin/main origin/develop` = 0 | Orden del procedimiento | Ninguna | — |
 | G8 | No: las ramas `ws/*` de la 1.2.0 son antecesoras de `develop` (registro de ramas) | Orden del procedimiento | Ninguna | — |
 | G10 | No: 90 de 90 commits de todas las referencias con el par vigente | Ninguno | Ninguna | — |
-| G11 | No hay incumplimientos (0 de 90 con remolques, `git interpret-trailers --parse`), pero el validador **acepta** un mensaje con `Co-Authored-By` (código 0) y el entorno de ejecución de agentes propone añadir remolques de atribución | `check_commit_message.py` no lo comprueba | Adaptación propuesta como riesgo, no como incumplimiento (C4) | Sí, si ingeniería la acepta |
 | G16 | No: 0 etiquetas | Ninguno | Ninguna | — |
 | G18 | No: 6 de 6 integraciones conformes | Ninguno | Ninguna | — |
 | G19 | **Sí**: 0 de 3 integraciones con conflictos nombran sus 7 archivos | Ninguno | Control nuevo (C2) más revisión de la resolución | Sí |
-| R1 a R4, R6, R9, R10, R12, R14, R15 | No todavía: 0 documentos `.rst` propios y `source_suffix` solo `.md` | El lector RST es responsabilidad de ingeniería (1.2.1, §62 a §76) | Sin control separado: el lector RST es su instrumento | Sí, como parte del lector |
+| R1, R2, R3, R6, R10 (un solo glosario), R12 (fuera de los verificadores), R14, R15 | No todavía: 0 documentos `.rst` propios. El lector RST (`tools/documentation/rst_reader.py`, integrado en `f9c385b`) lee estas construcciones, pero no impone su forma: acepta cualquier tabla, cualquier subrayado coherente y metadatos en otra posición | El lector RST | Sin control separado mientras no haya documentos RST; la conversión piloto es su condición de revisión | Sí, como parte del lector |
 | EM1 | No: 0 importaciones de `tools`, `scripts` o `tests` en `ehangor/` | `import-linter` (14 contratos, ninguno sobre esos paquetes) | Ninguna | — |
 | EM6 | Sí, con contradicción: E3 sin módulo de pruebas y reutilizado por S2 | Ninguno | Pregunta en DN-07; una correspondencia por nombres sería heurística | Decisión |
 
-**Controles propuestos a ingeniería**, por prioridad (solo problemas medidos; ninguno duplica un mecanismo existente):
+**Controles propuestos a ingeniería**, por prioridad (solo problemas medidos; ninguno duplica un mecanismo existente). Estado en `982765d`: C1, C3 y C4 implementados; **C2 sigue propuesto**:
 
 | Prioridad | Control | Problema demostrado | Contrato propuesto |
 |---|---|---|---|
-| C1 | Integrar en las siete verificaciones dos verificadores documentales que hoy son bajo demanda: `tools/documentation/document_disposition.py` (CM2) y `tools/documentation/check_report_identity.py` (CM13). Adaptación de mecanismos existentes, sin verificador nuevo | D1 termina con 1 en `267451a` y ninguna verificación lo detectó; para CM13, la 1.2.0 creó un informe por versión sin que nada lo impidiera | Para cada uno: entradas, la raíz documental (y `document-disposition.csv` para D1); salida, los problemas; códigos 0, 1 y 2 (rehúsa sin población); dentro del gate `requirements` o `docs`, con stop-on-error; sin red ni referencias externas; prueba de que el gate falla con una fila ausente y con un `report-1-2-1.md` |
+| C1 | **Implementado** (`e6243d9`, integrado en `f9c385b`): `document_disposition.py` (CM2) y `check_report_identity.py` (CM13) en el gate `docs` | D1 terminaba con 1 en `267451a` sin que lo detectara ninguna verificación; la 1.2.0 creó un informe por versión sin que nada lo impidiera | Gate `docs` = `check_links`, `document_disposition` (sin `--output`), `check_report_identity`, construcción (`tools/verification/run_checks.py`) |
 | C2 | Nombres de archivos en conflicto en los commits de integración | 0 de 3 integraciones con conflicto los nombran (7 archivos) | En `pre-push` (R2), para cada commit de *merge* nuevo: `git merge-tree --write-tree --name-only` de sus padres (Git ≥ 2.38; el entorno tiene 2.43.0); cada ruta en conflicto debe aparecer en el cuerpo; 0 conforme, 1 incumplimiento, 2 si Git no puede recalcular; prueba con un repositorio temporal y conflicto real; la calidad de la resolución sigue siendo revisión |
-| C3 | Veredicto «sin veredicto» en `check_commit_message.py` | Archivo ilegible → traza y código 1, indistinguible de «incoherente» (VE1) | Código 2 con mensaje si el archivo no existe o no se puede leer; prueba negativa |
-| C4 | Rechazo de remolques en `check_commit_message.py` | Riesgo: el validador acepta remolques y el entorno de agentes los sugiere; 0 incumplimientos históricos | Analizar el bloque final de remolques (técnica `git interpret-trailers --parse`, ya adoptada como candidata en G11); 1 si hay remolques; pruebas con y sin remolque. Ingeniería decide si el riesgo justifica el control |
+| C3 | **Implementado** (`c34f1f5`): veredicto «sin veredicto» en `check_commit_message.py` | Archivo ilegible → traza y código 1 (VE1) | Código 2 con mensaje; prueba `test_an_unreadable_message_gives_no_verdict` |
+| C4 | **Implementado** (`c34f1f5`): rechazo de remolques en `check_commit_message.py` | Riesgo: el validador aceptaba remolques y el entorno de agentes los sugiere; 0 incumplimientos históricos | Código 1 con `trailers are not allowed`; pruebas `test_a_trailer_is_rejected` y `test_a_body_line_with_a_colon_is_not_a_trailer` |
 
 ## 11. Decisiones normativas pendientes (1.2.1, §55, §99 y §100)
 
@@ -290,7 +290,7 @@ Una ficha por decisión. **No se pide una aprobación conjunta**: cada estándar
 | Dependencias | Verificación independiente; DN-09 no es requisito |
 | Evidencia | Estándar de Git, §2 a §6 y §14; §9 y §10 de este documento |
 | Actividades bloqueadas | Declarar el estándar aprobado; cambiar ADR-0020 |
-| Actividades que continúan | Integración, cierre de ramas y registro con las reglas actuales como orientación; controles C2 a C4 |
+| Actividades que continúan | Integración, cierre de ramas y registro con las reglas actuales como orientación; control C2 |
 
 ### DN-03. Aprobación de la representación en reStructuredText
 
@@ -342,11 +342,11 @@ Una ficha por decisión. **No se pide una aprobación conjunta**: cada estándar
 | Elemento | Contenido |
 |---|---|
 | Pregunta | ¿Rige el estándar de verificación y evidencia? |
-| Contexto | Estado revisado; VE1 se incumple parcialmente en `check_commit_message.py` (C3) |
+| Contexto | Estado revisado; el incumplimiento parcial de VE1 en `check_commit_message.py` medido en `267451a` lo corrigió C3 (`c34f1f5`) |
 | Alternativas | (a) Aprobar; (b) aprobar después de C3 |
-| Recomendación | (a): el incumplimiento es de un mecanismo, no del estándar, y aprobar hace exigible su corrección |
-| Justificación | Estado normativo y cumplimiento son dimensiones distintas (§7) |
-| Impacto | La corrección C3 pasa de recomendable a obligatoria |
+| Recomendación | (a) tras la verificación independiente |
+| Justificación | Estado normativo y cumplimiento son dimensiones distintas (§7); sus condiciones automáticas tienen hoy control integrado |
+| Impacto | VE1 pasa a ser exigible a todo verificador nuevo |
 | Dependencias | Verificación independiente |
 | Evidencia | Estándar de verificación, §3; §10 de este documento |
 | Actividades bloqueadas | Declararlo aprobado |
