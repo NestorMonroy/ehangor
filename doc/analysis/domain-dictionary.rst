@@ -559,8 +559,8 @@ Las ambigüedades con identificador ``A-NN`` y su estado están en el :ref:`mode
      - *media collection* (§1.2 «reservado, sin requisito aprobado» y §1.3 «lista ordenada»); *request pacing* (§1 y §1.0); *recover* (§1.0 y §2); *pause*/*resume* (§1 y §1.0)
      - Se conservan; la nota de §1.2 remite a §1.3 (DV-02). Los demás repiten la misma definición
    * - Usados incorrectamente
-     - «colección de contenidos» para la playlist (vocabulario §1); «un job es una ejecución» (UC-42, independencia); «Resultado» como encabezado de *outcomes* (visión §12)
-     - Registrados como DV-01, DV-12 y DV-11; no se corrigen en autoridades ajenas
+     - «colección de contenidos» para la playlist (vocabulario §1); «un job es una ejecución» (UC-42, independencia); «Resultado» como encabezado de *outcomes* (visión 2.0, §12, antes de la integración)
+     - Registrados como DV-01, DV-12 y DV-11; no se corrigen en autoridades ajenas. DV-11 quedó cerrada por su autoridad (la visión usa «Resultado esperado»)
    * - Heredados del predecesor
      - *job*, *job kind* (``EXPANSION``, ``DOWNLOAD``), *playlist entry*, *media key*, ``SKIPPED`` con dos significados
      - Se conservan; *job kind* es la parte implementada de «operación»; ``SKIPPED`` se analiza en el modelo de comportamiento
@@ -677,12 +677,12 @@ Comprobación de la terminología del modelo conceptual y del diccionario con la
      - «Procedencia» designa quién creó el job (vocabulario, BR-46) y de qué procede un resultado (visión §10.4)
      - Vocabulario §1.2; visión §10.4
      - Dos conceptos con un término
-     - Calificar siempre (A-10, Q7): coordinador (visión) y agente ``requirements`` (BR-46)
+     - Calificar siempre (A-10, Q7). **Aplicada en la visión** (§10.4 califica «procedencia de los resultados» y remite a este diccionario); **abierta en BR-46**, que sigue usando «procedencia» sin calificar: agente ``requirements``
    * - DV-11
      - La visión 2.0, §12, encabeza con «Resultado» una columna de *outcomes* («Menos trabajo manual»…)
      - Visión §12
      - Contradice A-06 y el análisis estratégico, §2
-     - Cambiar el encabezado a «Resultado esperado»: coordinador
+     - **Cerrada** (1.4.0, integración): la visión, §12, encabeza la columna con «Resultado esperado»
    * - DV-12
      - UC-42 (independencia) dice «un job es una ejecución»
      - UC-42 (candidato)
@@ -692,12 +692,12 @@ Comprobación de la terminología del modelo conceptual y del diccionario con la
      - El modelo de productos de trabajo (§13.4 y §13.5) declara el vocabulario como autoridad del diccionario
      - :doc:`Modelo de productos de trabajo </knowledge-base/methodology/work-product-model>`
      - Dos autoridades para el significado de los términos del dominio
-     - §13.5: autoridad del significado de los términos del dominio, este diccionario; del identificador, el vocabulario. Propuesta para quien tenga la autoridad del documento
+     - **Cerrada** (1.4.0, integración): el modelo de productos de trabajo, §13.4 y §13.5, declara este diccionario autoridad del significado y el vocabulario, del identificador
    * - DV-14
      - La estrategia documental (§12) y el índice de la base de conocimiento dicen que el vocabulario de dominio es el §1 del vocabulario y que es la «ontología del dominio»
      - Estrategia documental §12; base de conocimiento, índice
      - Remiten a una autoridad que ya no es la del significado
-     - Actualizar las remisiones: coordinador
+     - **Cerrada** (1.4.0, integración): la estrategia documental (§12 y §24) añade la nota de la 1.4.0 y el índice de la base de conocimiento remite al modelo conceptual y a este diccionario
    * - DV-15
      - El vocabulario se presenta como «una palabra por concepto» y fuente de todo identificador; hay términos del dominio sin identificador (cola, procedencia del resultado, propiedad, modo de red, especificación de la obtención)
      - Vocabulario, introducción
@@ -706,4 +706,6 @@ Comprobación de la terminología del modelo conceptual y del diccionario con la
 
 **Coherencia comprobada sin divergencia:** la visión 2.0 no impone organización (§9) y el modelo no hace obligatoria ninguna agrupación (IN-07); los objetivos OBJ-01 y OBJ-05 usan «resultado» como *output* o como resultado esperado de forma distinguible; los procesos P1 a P6 y las capacidades C01 a C18 usan «resultado», «colección», «suscripción» y «acceso comercial» con el significado de este diccionario; las reglas de tipo hecho (BR-29, BR-32, BR-40, BR-46, BR-50, BR-52) coinciden con sus entradas.
 
-**Enlace desde el análisis estratégico.** La etiqueta de este documento es ``analysis-domain-dictionary`` y la de la ambigüedad del término «resultado», ``analysis-domain-dictionary-4-sinonimos-polisemia-y-ambiguedades`` (con el detalle de A-06 en ``analysis-domain-model-3-ambiguedades``). El texto literal ``analysis/domain-dictionary`` del :ref:`análisis estratégico, §2 <business-strategy-analysis-2-cadena-de-valor>` puede sustituirse por una referencia a ellas (autoridad del coordinador).
+**Enlace desde el análisis estratégico.** El :ref:`análisis estratégico, §2 <business-strategy-analysis-2-cadena-de-valor>` y la visión, §10.4, remiten ya a este diccionario (§4) por la ambigüedad del término «resultado» y de «procedencia»; el detalle de A-06 y A-10 está en el :ref:`modelo conceptual, §3 <analysis-domain-model-3-ambiguedades>`.
+
+**Estado de las divergencias tras la integración de la 1.4.0:** cerradas DV-11, DV-13 y DV-14 por sus autoridades; DV-10 aplicada en la visión y abierta en BR-46; las demás, abiertas con la propuesta indicada.

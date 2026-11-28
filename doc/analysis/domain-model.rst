@@ -498,7 +498,7 @@ A-01 a A-05 son las de la 1.0.0 y conservan su texto; A-06 a A-15 son de la 1.4.
    * - A-06
      - resultado / resultado esperado
      - «Resultado» es el *output* de un job (BR-29); el *outcome* de PMBOK (entregables → resultados → beneficios) también se traduce «resultado»
-     - Resuelta: para el *outcome* se usa **resultado esperado** (como el :ref:`análisis estratégico, §2 <business-strategy-analysis-2-cadena-de-valor>`). La visión 2.0, §12, usa «Resultado» como encabezado de *outcomes*: divergencia DV-11
+     - Resuelta: para el *outcome* se usa **resultado esperado**, como hacen el :ref:`análisis estratégico, §2 <business-strategy-analysis-2-cadena-de-valor>` y la visión 2.0, §12 (divergencia DV-11 cerrada en la integración de la 1.4.0)
    * - A-07
      - job / task / execution / attempt / process / workflow
      - Se usan como sinónimos en referencias (Seal y VidBee llaman *Task* al trabajo; NewPipe, *Mission*)
@@ -514,7 +514,7 @@ A-01 a A-05 son las de la 1.0.0 y conservan su texto; A-06 a A-15 son de la 1.4.
    * - A-10
      - procedencia
      - El vocabulario la define como quién creó el job (``job origin``); la visión 2.0 (§10.4) la usa para de qué contenido y actividad procede un resultado
-     - Abierta: dos conceptos con el mismo término español. Propuesta: «procedencia del job» y «procedencia del resultado», siempre calificados
+     - Resuelta en la visión y el diccionario: «procedencia del job» y «procedencia del resultado», siempre calificados (la visión, §10.4, dice «procedencia de los resultados»). Abierta en BR-46, que usa «procedencia» sin calificar para la del job (DV-10, Q7)
    * - A-11
      - acceso
      - Acceso comercial (ADR-0036), perfil de acceso a un sitio, clase de contexto de acceso y modo de acceso a la red (BR-40)
@@ -1013,9 +1013,9 @@ Cada relación tiene un significado (§82). Cardinalidad (§83): **conocida** (r
    * - RC-10
      - Suscripción *conoce* Contenido
      - Asociación
-     - Suscripción 1 — \* Contenido conocido
-     - Conocida
-     - BR-50
+     - Suscripción — \* Contenido conocido; suscripciones por contenido: pendiente
+     - Conocida (lado del contenido conocido); pendiente (lado de la suscripción)
+     - BR-50 (cada suscripción tiene su conjunto conocido; no dice si un contenido puede ser conocido por varias)
    * - RC-11
      - Suscripción *origina* Job (procedencia del job)
      - Procedencia
@@ -1157,7 +1157,7 @@ Cada relación tiene un significado (§82). Cardinalidad (§83): **conocida** (r
 
 RC-31 no se asigna: la relación del acceso comercial con la instalación, la aplicación o una cuenta depende de D-27 (Q8) y no se dibuja.
 
-**Población:** 33 relaciones: 18 conocidas (al menos en un extremo), 9 inferidas y 6 candidatas; 8 tienen una cardinalidad o un extremo pendiente (RC-09, RC-24, RC-25, RC-28, RC-29, RC-30, RC-33, RC-34).
+**Población:** 33 relaciones: 18 conocidas (al menos en un extremo), 9 inferidas y 6 candidatas; 9 tienen una cardinalidad o un extremo pendiente (RC-09, RC-10, RC-24, RC-25, RC-28, RC-29, RC-30, RC-33, RC-34). Los diagramas no dibujan multiplicidad en un extremo pendiente.
 
 .. _analysis-domain-model-6-invariantes:
 

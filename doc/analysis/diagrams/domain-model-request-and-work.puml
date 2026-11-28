@@ -4,10 +4,6 @@
 ' métodos, tipos técnicos ni persistencia. Cardinalidades solo conocidas o
 ' inferidas (§5); las pendientes no se dibujan.
 skinparam shadowing false
-skinparam class {
-  BorderStyle<<candidato>> dashed
-  BackgroundColor<<candidato>> #F5F5F5
-}
 hide circle
 hide methods
 hide empty members
@@ -45,7 +41,7 @@ ContentSource "1" *-- "*" PlaylistEntry : descubre (RC-05)
 PlaylistEntry "1" --> "0..1" Job : se convierte en (RC-06)
 Job "0..1" --> "*" Job : origina hijos (RC-07)
 Subscription --> "1" ContentSource : sigue (RC-09)
-Subscription "1" --> "*" Content : conoce (RC-10)
+Subscription --> "*" Content : conoce (RC-10)
 Subscription "0..1" --> "*" Job : origina (RC-11)
 Request "*" --> "0..1" Content : se refiere a (RC-01)
 Request "*" --> "0..1" ContentSource : se refiere a (RC-02)
