@@ -91,10 +91,10 @@ def noncompliance_problems(
 ) -> list[str]:
     """Registros coherentes con las obligaciones `NONCOMPLIANT` del §4.
 
-    Sin tabla no hay registros que comprobar (la tabla es opcional).
+    La tabla solo es opcional si no hay obligaciones `NONCOMPLIANT`: un
+    incumplimiento sin registro falla aunque falte la tabla entera (sin esa
+    regla, borrar la tabla ocultaba los registros, QA130-03).
     """
-    if not records:
-        return []
     states = {row[0]: state_of(row[5]) for row in rows}
     problems: list[str] = []
     for record in records:

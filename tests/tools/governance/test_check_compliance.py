@@ -166,6 +166,7 @@ def test_a_pending_obligation_makes_its_scope_pending(repository: Repository) ->
 
 def test_a_scope_edited_by_hand_as_satisfied_fails(repository: Repository) -> None:
     set_obligation_state(repository, "I100-03", "`NONCOMPLIANT`")
+    append(repository, NONCOMPLIANCE.format(rows=noncompliance_row()))
     set_cell(repository, "I100-03", 7, "Acción correctiva: corregir")
     run(repository, "--write")
     text = repository.matrix.read_text("utf-8")
@@ -451,6 +452,8 @@ def test_an_unsatisfied_obligation_classifies_what_is_missing(
     repository: Repository, state: str, pending: str, message: str
 ) -> None:
     set_obligation_state(repository, "I100-03", state)
+    if "NONCOMPLIANT" in state:
+        append(repository, NONCOMPLIANCE.format(rows=noncompliance_row()))
     set_cell(repository, "I100-03", 7, pending)
 
     assert f"I100-03 is {state.strip('`')} {message}" in problems(repository)
@@ -469,6 +472,8 @@ def test_a_classified_obligation_passes(
     repository: Repository, state: str, pending: str
 ) -> None:
     set_obligation_state(repository, "I100-03", state)
+    if "NONCOMPLIANT" in state:
+        append(repository, NONCOMPLIANCE.format(rows=noncompliance_row()))
     set_cell(repository, "I100-03", 7, pending)
 
     assert run(repository, "--write").returncode == 0
@@ -525,6 +530,8 @@ def test_a_verdict_that_contradicts_a_covering_change_fails(
 ) -> None:
     add_change(repository, kind, "1.0.0", "—")
     set_obligation_state(repository, "I100-03", state)
+    if "NONCOMPLIANT" in state:
+        append(repository, NONCOMPLIANCE.format(rows=noncompliance_row()))
     set_cell(repository, "I100-03", 7, "Bloqueo real: Acción correctiva: x")
 
     assert f"I100-03 is {state.strip('`')} but AC-01 ({kind}) covers" in problems(
@@ -537,6 +544,7 @@ def test_a_later_substitution_keeps_the_historical_verdict(
 ) -> None:
     add_change(repository, "Sustitución", "1.2.1", "—")
     set_obligation_state(repository, "I100-03", "`NONCOMPLIANT`")
+    append(repository, NONCOMPLIANCE.format(rows=noncompliance_row()))
     set_cell(repository, "I100-03", 7, "Acción correctiva: ninguna posible")
 
     assert run(repository, "--write").returncode == 0
@@ -1026,3 +1034,11 @@ def test_a_markdown_table_with_an_incomplete_separator_is_refused(
 
     assert result.returncode == 2
     assert "compliance-obligations rows do not have the same number" in result.stdout
+
+
+def test_removing_the_whole_noncompliance_table_fails(repository: Repository) -> None:
+    make_noncompliant(repository)
+
+    assert "I100-03 is NONCOMPLIANT without a noncompliance record" in problems(
+        repository
+    )

@@ -7680,6 +7680,10 @@ Cada regla nueva se anuló en el árbol de trabajo con un guion fuera del reposi
      - Desactivada
      - 2 de 175
      - 175
+   * - R31 Incumplimiento sin tabla de registros (auditoría integral de la 1.3.0, QA130-03)
+     - Tabla opcional aunque haya obligaciones ``NONCOMPLIANT``
+     - 2 de 177
+     - 177
 
 Controles sobre una copia de la matriz real: con I120-05a de nuevo en ``NONCOMPLIANT`` falla R9 («AC-01 (Excepción) covers its execution»); sin la tabla de cambios, R8 informa siete citas a cambios no registrados; restaurada, ``OK``. Lectura de la matriz real con los lectores comunes frente al análisis anterior por líneas: mismas filas en las cuatro tablas, y solo se pierden las marcas de formato de las celdas (código, enlaces). R23 a R30 (1.3.0, §106) se anularon igual, con un guion fuera del repositorio sobre ``tools/governance/compliance_noncompliance.py`` restaurado idéntico (``cmp``). Defecto previo: en ``d1e0363`` I121-30 era ``NONCOMPLIANT`` sin registro en este §5.3, que además no era una tabla verificada. Sobre una copia de la matriz: sin el registro de I121-30, R23 informa «I121-30 is NONCOMPLIANT without a noncompliance record»; con su estado resultante cambiado a ``SATISFIED``, R28 lo rechaza; restaurada, ``OK``. Límite: la tabla es opcional, como las de cambios y criterios; una matriz sin las marcas ``compliance-noncompliance`` no se comprueba (la matriz de ``d1e0363`` pasa por eso).
 
