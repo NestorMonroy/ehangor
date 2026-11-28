@@ -1,0 +1,244 @@
+# Registro de ejecuciones
+
+- **Responsabilidad:** identificar cada ejecución de una instrucción operativa de `ehangor`: instrucción de procedencia, fecha, alcance, configuraciones inicial, examinada y publicada, resultado, obligaciones relacionadas, decisiones, limitaciones, evidencia y frontera de continuación. Fija además qué identifica cada commit de una ejecución y qué verificaciones exige un cambio posterior a la verificación.
+- **Estado:** autoridad persistente desde la instrucción ehangor 1.2.1 (§34 a §41, §112, §113 y §117), 2026-11-28. Una entrada por ejecución: se abre al empezar y se completa al cerrar. Sustituye a los informes por instrucción, que no se vuelven a crear (§6).
+- **Fuentes de los datos:** `git log`, `git show`, `git diff`, `git merge-base --is-ancestor` y el *reflog* de `origin/main` y `origin/develop` del clon de trabajo, consultados el 2026-11-28; los registros JSON de `quality/experiments/`; el [registro de ramas](repository-branches.md). Lo que solo consta en un informe retirado se marca como **declarado**.
+
+## 1. Responsabilidad y autoridades relacionadas
+
+Este registro identifica ejecuciones y remite al resto; no repite su contenido.
+
+| Responsabilidad | Autoridad | Qué toma este registro |
+|---|---|---|
+| Veredicto de cada obligación | [Matriz de cumplimiento](compliance-matrix.md) | El prefijo de las obligaciones (`I100-…`, `I110-…`) y el recuento del §5.1, por referencia |
+| Frontera de continuación: hecho, pendiente, bloqueos, decisiones | [Plan de continuidad](continuity-plan.md) | La sección de cada ejecución |
+| Ramas, su SHA final y su cierre | [Registro de ramas](repository-branches.md) | Las ramas de cada ejecución |
+| Solicitudes de cambio y hallazgos | [Registro de hallazgos](../requirements/traceability.md#6-solicitudes-de-cambio-y-hallazgos) | La solicitud `S-n` de cada instrucción y los hallazgos citados |
+| Política de evidencia y registro de cierre | [Modelo de verificación, §9](../quality/verification-model.md#9-política-de-evidencia) | Las rutas de los registros de cada ejecución |
+| Procedimiento de agentes | [Coordinación de agentes](agent-coordination.md) | Los agentes y ramas de cada ejecución |
+| Transición desde `queued-media-downloader` | [Sucesión](succession/index.md) | Nada: la sucesión es la ejecución 1.0.0 y no recibe ejecuciones posteriores |
+
+**Por qué un documento nuevo y aquí.** Ninguna autoridad existente registra la identidad de una ejecución: la matriz da veredictos por obligación sin configuraciones; el plan de continuidad, la frontera sin SHA ni evidencia; el registro de ramas, ramas y no alcance ni resultado; el registro de hallazgos, una fila por solicitud sin configuración; el gobierno (§7.3) registra cambios de las instrucciones del predecesor. Las ejecuciones son registros de la gestión del proyecto, por eso el registro está en `project-management/`, junto a la matriz, el plan y el registro de ramas.
+
+## 2. Campos de una entrada
+
+| Campo | Contenido | Fuente comprobable |
+|---|---|---|
+| Identidad | `RUN-<versión de la instrucción>`; una segunda ejecución de la misma instrucción llevaría el sufijo `-b` | Este registro |
+| Instrucción de procedencia | Versión, título y solicitud de cambio `S-n` | Registro de hallazgos |
+| Fecha | Primer y último commit de la ejecución (UTC) | `git log --format=%aI` |
+| Alcance | Una línea; el detalle está en la instrucción y en la matriz | Instrucción |
+| Configuración inicial | Ramas permanentes y SHA al empezar | `git rev-parse`, registro de ramas |
+| Ramas | Rama de trabajo y ramas auxiliares | Registro de ramas |
+| Configuración examinada | Commit sobre el que se ejecutaron las siete verificaciones, con el registro que lo prueba | Campo `commit` del registro JSON |
+| Commits de evidencia | Commits posteriores a la examinada, con su clase de cambio (§3.2) | `git diff --stat` |
+| Configuración publicada | SHA final de la rama permanente y hora de publicación | *Reflog* de la referencia remota, `git ls-remote` |
+| Resultado | Códigos de salida y poblaciones, por referencia al registro | Registro JSON |
+| Obligaciones | Prefijo en la matriz | Matriz, §4 y §5.1 |
+| Decisiones | Decisiones tomadas o pendientes, por referencia | Plan de continuidad, gobierno |
+| Limitaciones | Lo no verificado y por qué | — |
+| Evidencia | Rutas de los registros versionados | `quality/experiments/` |
+| Frontera de continuación | Sección del plan de continuidad | Plan de continuidad |
+
+## 3. Identidad de configuraciones y evidencia posterior
+
+### 3.1 Distinciones
+
+| Término | Qué identifica | Cómo se prueba |
+|---|---|---|
+| Commit examinado | El árbol sobre el que se ejecutaron las verificaciones, con el árbol de trabajo limpio | `commit` y `worktree_clean` del registro de `run_checks.py --record` |
+| Commit que introduce evidencia | El que versiona el registro de un commit anterior; nunca puede ser el examinado | `git log --diff-filter=A -- <registro>` |
+| Commit de publicación | El SHA que queda en la rama permanente remota | *Reflog* de `origin/<rama>` o `git ls-remote` |
+| Configuración funcional | `ehangor/`, las pruebas de los componentes del producto (`tests/<componente>/`), `pyproject.toml`, `uv.lock`, `scripts/` y los manifiestos de dependencias | `git diff <examinado> <publicado> -- <rutas>` |
+| Configuración de herramientas | `tools/`, `.githooks/`, las demás pruebas de `tests/` y `docs/source/conf.py` | Ídem |
+| Configuración documental | El resto de `docs/source/`, incluidos los registros de evidencia | Ídem |
+
+Una configuración publicada es **equivalente** a la examinada en una clase solo si `git diff` entre ambas está vacío para las rutas de esa clase. La presencia de un registro de evidencia no la hace equivalente.
+
+### 3.2 Qué verificaciones exige un cambio posterior
+
+| Clase del cambio entre el commit examinado y el publicado | Verificaciones que se repiten sobre el publicado |
+|---|---|
+| Funcional o de herramientas | Las siete (`run_checks.py --record`), con su registro |
+| Documental con cambio de contenido, enlaces, `toctree` o matriz de cumplimiento | `requirements` (`check_requirements_model` y `check_compliance`), `docs` (construcción con `-W`), `check_toctree` y, por prudencia, `pytest tests/documentation` (construye con el `conf.py` real; unos segundos) |
+| Solo registros de evidencia nuevos (`.json`) y entradas de este registro o del registro de ramas | Las de la fila anterior: las entradas son documentos y pueden romper enlaces |
+
+`format`, `lint`, `types` y `architecture` solo leen código Python y `pyproject.toml`; un cambio documental no los afecta. El resto de `tests` tampoco, mientras ninguna prueba lea el contenido de `docs/source/`: el 2026-11-28 las únicas lecturas de la raíz documental real son `conf.py`, `index.md` y la existencia de `knowledge-base/references/` (`grep -rn "ROOT /" tests`), y un cambio en esos tres archivos es de herramientas. Si una prueba nueva leyera documentos, la fila documental incluiría `tests`.
+
+### 3.3 Procedimiento de cierre
+
+1. Congelar la candidata `C` con el árbol limpio y ejecutar `run_checks.py --record` fuera del repositorio.
+2. Crear un commit de evidencia `E` que solo añada el registro de `C`, las entradas de este registro y del de ramas y las líneas que los citan. Si hacen falta otros cambios (por ejemplo, veredictos que dependen de esa evidencia), van en `E` y la clasificación del §3.2 lo refleja.
+3. Clasificar `git diff --stat C E` con el §3.2 y ejecutar sobre el árbol de `E` las verificaciones que correspondan; el *hook* `pre-push` repite además las siete al publicar.
+4. Publicar `E`. La configuración publicada es `E`; la examinada sigue siendo `C`, y ninguna respuesta afirma que las siete verificaciones se ejecutaron sobre `E` si no consta un registro de `E`.
+5. **No se crea otro commit para documentar la verificación de `E`.** Sus códigos de salida van en la respuesta de cierre, y la ejecución siguiente los asienta en su propia entrada al recuperar el estado (instrucción 1.2.1, §17), donde vuelve a verificar la configuración publicada. Así la cadena termina en `E`.
+
+### 3.4 Caso: `dd9523d` frente a `2a7e964` (1.2.0)
+
+- **Examinado:** `dd9523de2b17a9928463b0450d578772ded92f2a` ([`closure-1-2-0-checks.json`](../quality/experiments/closure-1-2-0-checks.json): siete verificaciones, código 0, árbol limpio, 2026-11-27T23:46:35Z; el registro del clon limpio también es de `dd9523d`).
+- **Publicado:** `2a7e9640e42ea61600bd49c5e019110d873e2217` en `develop` (*reflog* de `origin/develop`: 2026-11-28 00:04:31 UTC).
+- **Diferencia:** `git diff --stat dd9523d 2a7e964` da 9 archivos, todos en `docs/source/`: los dos registros JSON, el informe de la 1.2.0, el índice de sucesión, 15 veredictos de la matriz de cumplimiento, el registro de ramas, el registro de hallazgos y la matriz de disposición (CSV y vista). `git diff dd9523d 2a7e964 -- ehangor tests tools scripts .githooks pyproject.toml uv.lock docs/source/conf.py` está vacío.
+- **Clasificación:** funcional y de herramientas equivalentes; documental distinta (contenido, matriz y `toctree`). Exigía la fila documental del §3.2. Ningún registro versionado de la 1.2.0 prueba que se ejecutara sobre `2a7e964`; el *hook* `pre-push` debió ejecutar las siete al publicar, pero su salida no se conservó.
+- **Verificación en la 1.2.1** (2026-11-28T01:06Z a 01:07Z, clon local nuevo en `2a7e964`, árbol limpio, Linux-6.18.44 x86_64, Python 3.13.18, Sphinx 8.2.3, `uv.lock` SHA-256 `6af0478f…7f77`, igual al de `dd9523d`), con `uv run --frozen`:
+
+| Orden | Código | Resultado |
+|---|---:|---|
+| `python -m tools.requirements.check_requirements_model` | 0 | 0 enlaces rotos; modelo correcto |
+| `python -m tools.governance.check_compliance` | 0 | 406 obligaciones, 406 aplicables |
+| `python -m tools.documentation.check_toctree --root docs/source` | 0 | 0 entradas rotas, 0 huérfanos, 237 documentos |
+| `sphinx-build -E -W --keep-going -q -b html docs/source <salida temporal>` | 0 | Sin avisos |
+| `pytest -q -p no:cacheprovider tests/documentation` | 0 | 10 satisfactorias |
+
+Las pruebas de `tests/documentation/` construyen documentaciones mínimas con el `conf.py` real; el diff no cambió `conf.py`, pero la auditoría de la 1.2.1 las cuenta como afectadas y se ejecutaron igualmente. Las filas I120-123 e I120-126 de la matriz, que pasaron a `SATISFIED` en `2a7e964`, citan evidencia de `dd9523d`, no del commit que las cambió.
+
+Conclusión: la configuración publicada de la 1.2.0 es `2a7e964`; la examinada por las siete verificaciones, `dd9523d`; las verificaciones documentales de `2a7e964` dan 0. Afirmar «siete verificaciones sobre `2a7e964`» seguiría siendo falso.
+
+## 4. Ejecuciones
+
+### RUN-1.0.0
+
+| Campo | Contenido |
+|---|---|
+| Instrucción | 1.0.0, transición desde `queued-media-downloader` ([S-01](../requirements/traceability.md#6-solicitudes-de-cambio-y-hallazgos)) |
+| Fecha | 2026-11-26T23:55Z (`fd20093`, primer commit, sin padres) a 2026-11-27T01:13Z (`050afa5`) |
+| Alcance | Establecer `ehangor` desde el predecesor `d40f2d1` con historia propia, documentación en `docs/source/`, ffmpeg fuera del repositorio y la línea base de análisis |
+| Configuración inicial | Repositorio nuevo; predecesor en `d40f2d1b621c53b7fa1f45beb4294aeff5154e93`, intacto ([sucesión](succession/index.md)) |
+| Ramas | `main` |
+| Examinada | `4c7677605efde8f91dd60f6e5fbd4c47d4ac27d4`: siete verificaciones por el *hook* `pre-push` y desde un clon limpio (declarado en el [informe final, §4](succession/final-report.md#4-publicación-y-clon-limpio); sin registro JSON, que no existía) |
+| Commits de evidencia | `050afa5`: solo el §4 del informe final (documental) |
+| Publicada | `main` = `050afa5abbe77335b3bfa9c150f306782fbbbba3` (*reflog*: `4c76776` a las 01:07:25 y `050afa5` a las 01:15:21 UTC del 2026-11-27) |
+| Resultado | Siete verificaciones con código 0, 657 pruebas satisfactorias (declarado, informe final, §1 y §4) |
+| Obligaciones | `I100-…` en la [matriz](compliance-matrix.md) |
+| Decisiones | ADR-0037 (identidad) y ADR-0038 (ffmpeg); pendientes en el plan de continuidad |
+| Limitaciones | Windows sin verificar; salidas de las verificaciones no versionadas |
+| Evidencia | [Informe final](succession/final-report.md) (registro de la sucesión), [equivalencia de pruebas](succession/test-equivalence.md), [inventario del predecesor](succession/predecessor-inventory.md) |
+| Frontera | [Plan de continuidad, §1 a §5](continuity-plan.md#4-trabajo-pendiente) |
+
+### RUN-1.1.0
+
+| Campo | Contenido |
+|---|---|
+| Instrucción | 1.1.0, reconciliación y cualificación de fundamentos ([S-02](../requirements/traceability.md#6-solicitudes-de-cambio-y-hallazgos)) |
+| Fecha | 2026-11-27T19:38Z (`18a2de0`) a 2026-11-27T20:38Z (`5e1af48`) |
+| Alcance | Reconciliar la 1.0.0, preservar las investigaciones de Android 17, analizar kaupamex-docs y Thyrox, y establecer el método de investigación, el modelo de productos de trabajo y la estrategia documental |
+| Configuración inicial | `main` = `origin/main` = `050afa5abbe77335b3bfa9c150f306782fbbbba3`; rama `analyze-libvlcsharp-android` en el mismo commit con trabajo sin publicar (declarado; matriz, I110-06) |
+| Ramas | `analyze-libvlcsharp-android` (`18a2de0`, `bb96157`) e `instruction-1-1-0` (`80dd76f`, `a33b961`, `d0e4e4f`, `195d6fe`, `5e1af48`), integradas en `main` por *fast-forward* ([registro de ramas, §3](repository-branches.md#3-ramas-temporales-cerradas)) |
+| Examinada | `195d6feadf5c445ef22b40c2f9a64f130cd12886`: siete verificaciones por el *hook* `pre-push` y desde un clon limpio de GitHub (declarado; sin registro JSON) |
+| Commits de evidencia | `5e1af48`: solo el §6 del informe de la 1.1.0 (documental) |
+| Publicada | `main` = `5e1af48105de00aa3b2b585385cfc37ce2e02691` (*reflog*: `bb96157` 19:57:04, `195d6fe` 20:30:48, `5e1af48` 20:43:44 UTC) |
+| Resultado | Declarado: 665 pruebas satisfactorias de 680 recogidas (15 deseleccionadas: 10 `windows`, 5 `network`), siete verificaciones con código 0. Clon limpio de `195d6fe`: 410 archivos, `uv sync` 0, `ehangor --version` → `ehangor 0.1.0`, hooks `install` y `check` 0; sin la build de ffmpeg, siete verificaciones en verde con 663 satisfactorias y 2 omitidas; con la build obtenida por `scripts.acquire_ffmpeg`, 665 satisfactorias |
+| Obligaciones | `I110-…` en la [matriz](compliance-matrix.md); las citas a «informe de la 1.1.0, §N» remiten al informe retirado (§5) |
+| Decisiones | Las cinco que requieren aprobación del [plan de continuidad, §8](continuity-plan.md#8-pendientes-reconciliados-110-66) |
+| Limitaciones | Salidas de las verificaciones no versionadas; `kaupamex_reference` `PARTIALLY_QUALIFIED` y método de derivación de FR `PROPOSED` en su cierre |
+| Evidencia | [Búsquedas de ausencia de Android 17](../quality/experiments/android-17-absence-searches.md); informe retirado (§5) |
+| Frontera | [Plan de continuidad, §6 a §8](continuity-plan.md#6-secuencia-de-continuidad-110) |
+
+### RUN-1.1.1
+
+| Campo | Contenido |
+|---|---|
+| Instrucción | 1.1.1, cierre de brechas y cualificación ([S-03](../requirements/traceability.md#6-solicitudes-de-cambio-y-hallazgos)) |
+| Fecha | 2026-11-27T21:14Z (`7923bc4`) a 2026-11-27T22:06Z (`2409ffe`) |
+| Alcance | Matriz de cumplimiento como autoridad persistente, inventarios de referencias, prácticas de BABOK, PMBOK 8 y UML, preparación de `doc/`, política de evidencia y registro de cierre |
+| Configuración inicial | `main` = `5e1af48105de00aa3b2b585385cfc37ce2e02691` ([matriz, §5.2](compliance-matrix.md#52-poblaciones-del-producto-111)) |
+| Ramas | `close-qualification-gaps`, 15 commits desde `5e1af48` (`git rev-list --count 5e1af48..2409ffe`) |
+| Examinada | `b8ee8f7ba4d2aaa8e9fd9af9dea447b18abf06e1` (`closure-1-1-1-checks.json`, árbol limpio, 2026-11-27T21:54:50Z) |
+| Commits de evidencia | `da8f949` (registro de `b8ee8f7`, matriz de disposición, modelo de verificación) y `2409ffe` (registro del clon limpio y las mismas dos tablas): solo documentales |
+| Publicada | `main` = `2409ffe8a0f4de7f1573e956af9805a41568b820` (*reflog*: `da8f949` 22:00:46, `2409ffe` 22:11:42 UTC). El clon limpio verificó `da8f949`; `2409ffe` no tiene registro propio |
+| Resultado | Siete verificaciones con código 0 en `b8ee8f7` y en el clon limpio de `da8f949` (registros JSON). Conteos de pytest declarados en el [modelo de verificación, §9](../quality/verification-model.md#9-política-de-evidencia), no en los registros (formato 1, sin totales): 691 satisfactorias y 15 deseleccionadas; en el clon, 689, 2 omitidas por la build de ffmpeg y 15 |
+| Obligaciones | `I111-…` en la [matriz](compliance-matrix.md) |
+| Decisiones | Plan de continuidad, §9 |
+| Limitaciones | La respuesta final no se versionó: I111-91 e I111-99 a I111-101 son `NOT_VERIFIED`. Registros en formato 1 (sin rama ni población de pytest) |
+| Evidencia | [`closure-1-1-1-checks.json`](../quality/experiments/closure-1-1-1-checks.json), [`closure-1-1-1-clean-clone.json`](../quality/experiments/closure-1-1-1-clean-clone.json) |
+| Frontera | [Plan de continuidad, §9](continuity-plan.md#9-continuidad-tras-la-111-84-a-89) |
+
+### RUN-1.2.0
+
+| Campo | Contenido |
+|---|---|
+| Instrucción | 1.2.0, normativa, productos de trabajo e infraestructura propia ([S-04](../requirements/traceability.md#6-solicitudes-de-cambio-y-hallazgos)) |
+| Fecha | 2026-11-27T22:37Z (`cf43cf5`) a 2026-11-27T23:58Z (`2a7e964`) |
+| Alcance | Normativa propia, contratos individuales de productos de trabajo, separación de herramientas en `tools/`, matriz por obligación individual, `develop` y política de ramas, Thyrox como referencia |
+| Configuración inicial | `main` = `origin/main` = `2409ffe8a0f4de7f1573e956af9805a41568b820`; `develop` no existía y se creó desde `main` ([registro de ramas, §1](repository-branches.md#1-estado-inicial-de-la-120)) |
+| Ramas | Trabajo: `analysis/engineering-and-documentation-governance`, desde `develop` = `2409ffe` (primer commit `cf43cf5`). Frentes en la tabla de abajo |
+| Examinada | `dd9523de2b17a9928463b0450d578772ded92f2a` (rama de trabajo, árbol limpio, 2026-11-27T23:46:35Z) y el clon limpio de `develop` en el mismo commit (23:56:21Z) |
+| Commits de evidencia | `2a7e964`: documental con veredictos (§3.4) |
+| Publicada | `develop` = `2a7e9640e42ea61600bd49c5e019110d873e2217` (*fast-forward* local 23:49:48 a `dd9523d` y 00:01:22 a `2a7e964`; *reflog* de `origin/develop`: `dd9523d` 23:52:56, `2a7e964` 00:04:31 UTC). `main` sin cambios |
+| Resultado | Siete verificaciones con código 0 en `dd9523d`: 787 satisfactorias, 0 omitidas, 15 deseleccionadas; en el clon limpio, 785 y 2 omitidas (build de ffmpeg). Poblaciones en el campo `tests` de los registros. Las pruebas de los componentes del producto (561 recogidas) son los mismos archivos que en la 1.1.1 (`git diff --name-status 2409ffe 2a7e964 -- tests` solo cambia `conftest.py` y las pruebas de herramientas) |
+| Obligaciones | `I120-…` en la [matriz](compliance-matrix.md) |
+| Decisiones | Uso de agentes por orden del Responsable (`I120-05a`; [coordinación de agentes, §1](agent-coordination.md#1-autorización)); pendientes en el plan de continuidad, §10 |
+| Limitaciones | Borrado remoto de ramas rechazado (H-37). `2a7e964` cambió entradas de los gates `requirements` y `docs` (y de las pruebas de documentación, según la auditoría) sin registro de que se repitieran; verificado en la 1.2.1 (§3.4). Método del clon limpio declarado y no registrado en el JSON: repositorios de referencia renombrados y hooks activados con `install` (`check` pasó de 1 a 0). Diferencias del informe en el §5.2 |
+| Evidencia | [`closure-1-2-0-checks.json`](../quality/experiments/closure-1-2-0-checks.json), [`closure-1-2-0-clean-clone.json`](../quality/experiments/closure-1-2-0-clean-clone.json); informe retirado (§5) |
+| Frontera | [Plan de continuidad, §10](continuity-plan.md#10-continuidad-tras-la-120-106-110-a-113) |
+
+Frentes paralelos (ramas locales `ws/*`, nunca publicadas, cerradas tras integrar; nombres según el [registro de ramas, §3](repository-branches.md#3-ramas-temporales-cerradas)). El SHA final de cada frente es el segundo padre de su merge; todos parten de `cf43cf5` salvo la segunda entrega de obligaciones, que parte de `2a8922c`:
+
+| Frente | Commits | SHA final | Merge en la rama de trabajo |
+|---|---:|---|---|
+| `ws/standards` | 9 | `42e7e73` | `01fd9c9` |
+| `ws/references` | 6 | `9e8f82d` | `2dc31b7` |
+| `ws/obligations` | 3 | `47e9ac5` | `7dcd249` |
+| `ws/work-products` | 6 | `cd09422` | `d3faf1f` |
+| `ws/engineering-tools` | 18 | `3deaf98` | `2a8922c` |
+| Obligaciones de la 1.2.0 (segunda entrega del frente de obligaciones, declarado) | 2 | `bfb907b` | `df5ca96` |
+
+Los conflictos que resolvió cada merge constan en su mensaje (`git log -1 <merge>`); su auditoría corresponde a la 1.2.1 (§23).
+
+### RUN-1.2.1
+
+| Campo | Contenido |
+|---|---|
+| Instrucción | 1.2.1, recuperación, auditoría y cierre de las obligaciones de la 1.2.0 (en curso) |
+| Fecha | Desde 2026-11-28T00:59Z (`267451a`) |
+| Alcance | Instrucción 1.2.1, §1 a §3 |
+| Configuración inicial | `develop` = `origin/develop` = `2a7e9640e42ea61600bd49c5e019110d873e2217`; `main` = `2409ffe` ([registro de ramas, §4](repository-branches.md)) |
+| Ramas | Trabajo: `analysis/qualification-closure`, desde `2a7e964` (`267451a`, procedimiento de agentes; `9a7cd2c`, estado de ramas). Agentes, desde `267451a`, cada uno en su *worktree* `/tmp/wt121-<agente>`: `ws/audit`, `ws/analysis`, `ws/standards`, `ws/engineering`, `ws/obligations`, `ws/records` (`git worktree list`) |
+| Coordinación | VM-a753 ([coordinación de agentes](agent-coordination.md)). Asignación de `ws/records`: §34 a §41, §112, §113 y §117. Las demás asignaciones las completa el coordinador al integrar |
+| Examinada, publicada, resultado | Pendientes del cierre |
+| Obligaciones | `I121-…` cuando la matriz las incorpore |
+| Evidencia | Verificación documental de `2a7e964` (§3.4) |
+| Frontera | Pendiente del cierre |
+
+## 5. Informes operativos retirados
+
+La instrucción 1.2.1 (§34, §38 y §39) retira de la estructura documental activa los informes por instrucción posteriores a la transición. La historia de Git los conserva sin cambios; se leen con la orden de la tabla. El [informe final](succession/final-report.md) de la 1.0.0 no se retira: es el cierre de la transición y pertenece a la sucesión.
+
+| Ruta | Ejecución | Existió | Lectura |
+|---|---|---|---|
+| `docs/source/project-management/succession/report-1-1-0.md` | RUN-1.1.0 | Desde `195d6fe` (contenido final en `5e1af48`; enlaces actualizados en `5451974`) hasta su retirada en la 1.2.1 | `git show 2a7e964:docs/source/project-management/succession/report-1-1-0.md` |
+| `docs/source/project-management/succession/report-1-2-0.md` | RUN-1.2.0 | Desde `2a7e964` hasta su retirada en la 1.2.1 | `git show 2a7e964:docs/source/project-management/succession/report-1-2-0.md` |
+
+### 5.1 Dónde queda cada parte
+
+| Parte del informe | Naturaleza | Autoridad vigente o lugar de preservación |
+|---|---|---|
+| 1.1.0, §1 (informe cuantitativo) y 1.2.0, §1 (métricas) | Histórica: cifras en su fecha | Cada fila nombra su autoridad: matriz (§5.1), modelo de productos (§21), normativa, inventario de mecanismos, matriz de disposición, registro de ramas, registro de hallazgos. La cifra en su fecha, en Git |
+| 1.1.0, §2 (cumplimiento por 32 ámbitos) | Histórica y sustituida | La matriz por obligación individual desde la 1.2.0 |
+| 1.1.0, §3 (aplicabilidad) | Histórica | [Matriz de aplicabilidad](../knowledge-base/research/applicability-matrix.md), reconciliada en la 1.2.0 |
+| 1.2.0, §2 (pruebas por población) | Duplicada | Campo `tests` de los registros JSON de la 1.2.0 |
+| Respuestas (1.1.0, §4; 1.2.0, §3) | Históricas | Git. El estado vigente de cada tema está en la autoridad que cita la propia respuesta |
+| Estado de cierre (1.1.0, §5; 1.2.0, §4) | Histórico | Git; el estado vigente, en las autoridades |
+| 1.1.0, §6 y cabecera de la 1.2.0 (configuraciones, publicación, clon limpio, frentes) | Identidad de la ejecución | RUN-1.1.0 y RUN-1.2.0 de este registro |
+
+### 5.2 Diferencias encontradas al reconciliar el informe de la 1.2.0
+
+Comprobadas sobre el contenido publicado (§40), no sobre la respuesta de la 1.2.0.
+
+| Cifra | Informe | Autoridad y configuración | Valor correcto | Corrección |
+|---|---|---|---|---|
+| Obligaciones por estado | 357 `SATISFIED`, 27 `PARTIAL`, 1 `PENDING`, 1 `DEFERRED`, 17 `NOT_VERIFIED`, 3 `NONCOMPLIANT` | Matriz, filas del §4 en `2a7e964` (orden del §5.1 de la matriz) | Las mismas | Ninguna. En `dd9523d`, en cambio, la tabla del §5.1 decía 95/4/17 para la 1.2.0 mientras las filas daban 98 `SATISFIED`, 2 `PARTIAL` y 16 `PENDING`; `2a7e964` las igualó |
+| Documentos con disposición | 249 | Matriz de disposición en `2a7e964`: 252 | 252 en la configuración publicada (249 en `dd9523d`, antes de los dos registros JSON y del propio informe) | Se deriva de la matriz de disposición; no se copia aquí. El plan de continuidad, §10, repite «249» (propuesta al responsable del plan) |
+| Pruebas | 787 (785), 2 omitidas, 15 deseleccionadas, por población | Registros JSON de `dd9523d` | Las mismas | Ninguna |
+| Contratos cualificados | 35 cualificados; 5 pendientes | Modelo de productos, §21, en `2a7e964`: la fila Total dice 35, pero las filas suman 36 «Sí»; 4 contratos con campos desconocidos | Sin decidir: la autoridad es incoherente | La recalcula el responsable del modelo; aquí no se copia |
+| Mecanismos propios | 28 | Inventario de mecanismos en `2a7e964`: 28 filas, sin `tools/documentation/check_toctree.py` (existe desde `2bbb041`) | 29 | En el inventario (responsable de ingeniería) |
+| Responsabilidades mezcladas separadas | 1 | Inventario, §7: 1 verificador y 2 módulos de apoyo | 1 verificador y 2 módulos | Ninguna aquí; el informe se retira |
+| Dependencias de rutas | 14 | Estrategia documental, §14: 15 filas (también en `2409ffe`) | 15 | En la estrategia, si se decide repetir la cifra |
+| Pruebas de la 1.1.1 | 691 satisfactorias, 706 recogidas | `closure-1-1-1-checks.json` (formato 1) no tiene totales | No verificable con evidencia estructurada | Se marca como declarada (RUN-1.1.1) |
+
+Fuente de las filas añadidas tras la tabla de pruebas: auditoría inicial de la 1.2.1 (agente de auditoría, `ws/audit`), comprobada aquí con `grep -c check_toctree docs/source/engineering/mechanism-inventory.md` = 0.
+
+## 6. Prevención de nuevos informes por instrucción
+
+**Criterio verificable.** Ningún documento narrativo (`.md`, `.rst`, `.txt`, `.html`) de la raíz documental, fuera del material de terceros, lleva en su nombre un término de informe (`report`, `informe`, `compliance`, `closure`, `summary`, `status`, `execution`, `instruction` y sus equivalentes en español) junto a una versión operativa o una fecha. La ejecución se registra con una entrada en este registro; los veredictos, en la matriz; la frontera, en el plan de continuidad; la evidencia, como registro estructurado en `quality/experiments/`, que sí puede llevar la ejecución en su nombre (§37). No se prohíben números, fechas ni versiones en general: los identificadores (`adr-0038-…`, `uc-03-…`), las tareas (`t42-results.md`) y la evidencia JSON quedan fuera.
+
+**Control.** `uv run python -m tools.documentation.check_report_identity` aplica el criterio: 0 sin informes por versión, 1 si hay alguno (los nombra), 2 si la raíz no existe o no tiene documentos narrativos. Sus pruebas están en `tests/tools/documentation/test_check_report_identity.py`. Límite: un nombre con un identificador de sesión arbitrario, sin versión ni fecha, no se detecta.

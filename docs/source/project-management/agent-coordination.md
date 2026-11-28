@@ -1,7 +1,7 @@
 # Coordinación de agentes
 
 - **Responsabilidad:** fijar cuándo y cómo puede el ejecutor VM-a753 repartir trabajo de `ehangor` entre agentes, quién responde de cada resultado y cómo se integra y se verifica.
-- **Estado:** procedimiento vigente desde la instrucción ehangor 1.2.1 (§6 a §8 y §26 a §33), 2026-11-27. Las asignaciones concretas de cada ejecución no viven aquí: se registran en el registro de ejecuciones de la gestión del proyecto.
+- **Estado:** procedimiento vigente desde la instrucción ehangor 1.2.1 (§6 a §8 y §26 a §33), 2026-11-27. Las asignaciones concretas de cada ejecución no viven aquí: se registran en el [registro de ejecuciones](execution-register.md).
 - **Autoridad:** el Responsable. La autorización es una excepción expresa: no es una política general de uso de agentes.
 
 ## 1. Autorización
