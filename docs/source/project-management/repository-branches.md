@@ -41,3 +41,18 @@ Ninguna tenía commits exclusivos: las tres son antecesoras de `main` (y por tan
 | `analysis/engineering-and-documentation-governance` | El último commit de la 1.2.0 (ver `develop`) | Ejecución de la instrucción 1.2.0 | `develop` | Mismo commit que `develop` | 2026-11-27 en local; remoto pendiente (H-37) |
 
 Los SHA finales siguen alcanzables desde `main`; la historia no cambió. No se crearon etiquetas.
+
+## 4. Estado al empezar la 1.2.1 y referencias remotas pendientes
+
+Comprobado el 2026-11-27 (`git fetch --prune`, `git ls-remote --heads origin`, API REST: 0 solicitudes de integración): `main` = `origin/main` = `2409ffe`; `develop` = `origin/develop` = `2a7e9640e42ea61600bd49c5e019110d873e2217`; árbol limpio, sin *stash*, un solo *worktree*, hooks activos (`core.hooksPath = .githooks`).
+
+| Referencia remota | SHA | Ascendencia | Commits exclusivos | Disposición |
+|---|---|---|---|---|
+| `analysis/engineering-and-documentation-governance` | `2a7e964` | Igual a `develop` | 0 | Integrada; borrado remoto bloqueado |
+| `close-qualification-gaps` | `2409ffe` | Igual a `main` | 0 | Ídem |
+| `instruction-1-1-0` | `5e1af48` | Antecesora de `main` | 0 | Ídem |
+| `analyze-libvlcsharp-android` | `bb96157` | Antecesora de `main` | 0 | Ídem |
+
+**Bloqueo (H-37), comprobado de nuevo en la 1.2.1:** un único intento de `git push origin --delete instruction-1-1-0` volvió a responder HTTP 403; las condiciones del entorno no han cambiado. No se repite ni se busca otra vía (§105 de la 1.2.1). Ninguna de las cuatro contiene trabajo exclusivo; su borrado corresponde al Responsable o a un entorno con permiso.
+
+**Rama de trabajo de la 1.2.1:** `analysis/qualification-closure`, desde `develop` = `2a7e964`. Ramas locales de agentes, desde `267451a`: `ws/audit`, `ws/analysis`, `ws/standards`, `ws/engineering`, `ws/obligations`, `ws/records`, cada una en su *worktree* ([coordinación de agentes](agent-coordination.md)).
