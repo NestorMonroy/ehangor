@@ -105,8 +105,8 @@ Vocabulario de `[estado: …]`: `implementado`, `parcial`, `defecto`, `divergent
 **Medición documentada** (2026-11-27), repetible desde la raíz del repositorio:
 
 ```text
-grep -h '^## ' docs/source/requirements/use-cases/uc-*.md | sort | uniq -c
-grep -ho '^- \*\*[^*]*:\*\*' docs/source/requirements/use-cases/uc-*.md | sort | uniq -c
+grep -h '^## ' doc/requirements/use-cases/uc-*.md | sort | uniq -c
+grep -ho '^- \*\*[^*]*:\*\*' doc/requirements/use-cases/uc-*.md | sort | uniq -c
 ```
 
 | Elemento | Especificaciones que lo tienen (de 41) | Conformidad |

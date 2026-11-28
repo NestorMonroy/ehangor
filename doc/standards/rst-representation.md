@@ -10,7 +10,7 @@ La conversión a RST exige que el verificador tenga un lector RST que produzca e
 
 ## 2. Alcance y excepciones
 
-Se aplica a los documentos propios de la raíz documental (hoy `docs/source/`, objetivo `doc/`) cuando estén en RST. **No se convierten** y conservan su formato (instrucción 1.2.0, §93):
+Se aplica a los documentos propios de la raíz documental (hoy `doc/`, objetivo `doc/`) cuando estén en RST. **No se convierten** y conservan su formato (instrucción 1.2.0, §93):
 
 | Excepción | Ejemplos | Motivo |
 |---|---|---|

@@ -50,8 +50,8 @@ Que la regla exista sin el sistema y no lleve solución: BR-25 sigue la plantill
 **Medición documentada** (2026-11-27), desde la raíz del repositorio:
 
 ```text
-grep -n '^| Id\|^| Clave' docs/source/requirements/business-rules.md
-awk '/^## /{s=$0} /^\| BR-[0-9][0-9] /{n=gsub(/\|/,"|"); print s" cols="n-1}' docs/source/requirements/business-rules.md | sort | uniq -c
+grep -n '^| Id\|^| Clave' doc/requirements/business-rules.md
+awk '/^## /{s=$0} /^\| BR-[0-9][0-9] /{n=gsub(/\|/,"|"); print s" cols="n-1}' doc/requirements/business-rules.md | sort | uniq -c
 ```
 
 | Elemento | Resultado | Conformidad |

@@ -41,9 +41,9 @@ Que el requisito sea una cualidad del producto y no una práctica del proyecto: 
 **Medición documentada** (2026-11-27), desde la raíz del repositorio:
 
 ```text
-grep -c '^| SUP-' docs/source/requirements/supplementary-specification.md
-awk '/^\| SUP-/{n=gsub(/\|/,"|"); print n-1}' docs/source/requirements/supplementary-specification.md | sort | uniq -c
-grep -o '^| SUP-[A-Z]*[0-9]* | \*\*[^*]*\*\*' docs/source/requirements/supplementary-specification.md | sed 's/^| SUP-[A-Z]*[0-9]* | //' | sort | uniq -c
+grep -c '^| SUP-' doc/requirements/supplementary-specification.md
+awk '/^\| SUP-/{n=gsub(/\|/,"|"); print n-1}' doc/requirements/supplementary-specification.md | sort | uniq -c
+grep -o '^| SUP-[A-Z]*[0-9]* | \*\*[^*]*\*\*' doc/requirements/supplementary-specification.md | sed 's/^| SUP-[A-Z]*[0-9]* | //' | sort | uniq -c
 ```
 
 | Elemento | Resultado | Conformidad |

@@ -69,7 +69,7 @@ Que el escenario discrimine (que una solución inválida falle): eso lo decide e
 **Medición documentada** (2026-11-27), desde la raíz del repositorio:
 
 ```text
-grep -o '^- \*\*[^*]*:\*\*' docs/source/quality/experiments/*.md | sort | uniq -c
+grep -o '^- \*\*[^*]*:\*\*' doc/quality/experiments/*.md | sort | uniq -c
 ```
 
 | Campo | Experimentos que lo tienen (de 5) | Conformidad |

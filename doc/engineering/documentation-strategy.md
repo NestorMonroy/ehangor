@@ -181,7 +181,7 @@ El Responsable fija en la 1.1.1 esta dirección. **Su aprobación no autoriza la
 
 | Elemento | Dirección | Estado en ehangor | Condición de adopción |
 |---|---|---|---|
-| Raíz documental | `doc/` | `docs/source/` | Inventario de dependencias (§14) y cambios del §16 |
+| Raíz documental | `doc/` | `doc/` | Inventario de dependencias (§14) y cambios del §16 |
 | Directorio `source/` | No se conserva | Existe | Ídem |
 | Sistema documental | Sphinx | Sphinx 8.2.3 | Ya cumplido |
 | Formato canónico propio | reStructuredText | Markdown con MyST | Condiciones del §5 |
@@ -202,7 +202,7 @@ Cada área se juzga por contenido real, necesidad, autoridad y relaciones. **No 
 | Área candidata | Responsabilidad (§45) | Contenido real hoy | Disposición | Condición |
 |---|---|---|---|---|
 | `knowledge-base/` | Conocimiento y fundamentos | `knowledge-base/` (77 archivos; 59 de terceros) | Crear al migrar | — |
-| `standards/` | Normativa y convenciones | `docs/source/standards/` (9 archivos: el índice de la [normativa](../standards/index.md), siete estándares y el índice de plantillas metodológicas); la [gestión de configuración](../standards/configuration-management.md) se trasladó aquí desde `engineering/` en la 1.2.0. Siguen fuera, por ser de otra naturaleza: convenciones de código (ADR-0011, ADR-0019), procedimientos del caso de desarrollo, modelo de verificación | Crear al migrar | La normativa remite a esas autoridades y no las copia |
+| `standards/` | Normativa y convenciones | `doc/standards/` (9 archivos: el índice de la [normativa](../standards/index.md), siete estándares y el índice de plantillas metodológicas); la [gestión de configuración](../standards/configuration-management.md) se trasladó aquí desde `engineering/` en la 1.2.0. Siguen fuera, por ser de otra naturaleza: convenciones de código (ADR-0011, ADR-0019), procedimientos del caso de desarrollo, modelo de verificación | Crear al migrar | La normativa remite a esas autoridades y no las copia |
 | `business/` | Negocio y valor | 3 archivos | Crear al migrar | — |
 | `product/` | Identidad, visión, alcance, evolución | 3 archivos | Crear al migrar | — |
 | `analysis/` | Problema y modelos | 7 archivos | Crear al migrar | — |
@@ -229,7 +229,7 @@ Cada área se juzga por contenido real, necesidad, autoridad y relaciones. **No 
 | Tipo | Ubicación objetivo | Contenido | Hoy |
 |---|---|---|---|
 | Presentación | `doc/_templates/` | Plantillas Jinja o HTML de Sphinx | Ninguna |
-| Metodológicas | `doc/standards/templates/` | Estructura de requisitos, casos de uso, reglas, decisiones, hallazgos, riesgos, evidencias | Desde la 1.2.0, su ubicación de preparación es [`docs/source/standards/templates/`](../standards/templates/index.md), derivada de los contratos del modelo de productos de trabajo; la estructura del UC la sigue fijando ADR-0014 |
+| Metodológicas | `doc/standards/templates/` | Estructura de requisitos, casos de uso, reglas, decisiones, hallazgos, riesgos, evidencias | Desde la 1.2.0, su ubicación de preparación es [`doc/standards/templates/`](../standards/templates/index.md), derivada de los contratos del modelo de productos de trabajo; la estructura del UC la sigue fijando ADR-0014 |
 
 No se mezclan las dos (instrucción 1.2.0, §75; [normativa, §6](../standards/index.md#6-plantillas)). Cómo se representa una plantilla en RST está en el [estándar de representación, §11](../standards/rst-representation.md#11-plantillas). Una plantilla metodológica solo se crea con un verificador que la compruebe o un artefacto real que la use; la referencia muestra el riesgo de plantillas duplicadas (dos de ADR en dos áreas, [kaupamex](../knowledge-base/research/kaupamex-analysis.md)).
 
@@ -307,7 +307,7 @@ Navegación candidata por necesidad del lector, no por carpeta: cinco `toctree` 
 | `tests/documentation/test_documentation_build.py:65, 205, 208, 212` | Literal | `doc/_build/html`, con `run_checks.py` |
 | `tests/tools/requirements/test_check_requirements_model.py` (8 llamadas) | Literal y valor por omisión | Fixtures en `docs/source` con el verificador sin `--documentation-root`: pasarlo explícito (60 errores sin cambio) |
 | `tests/tools/requirements/test_markdown_rst_equivalence.py:297` | Literal (lee la documentación real) | `ROOT / DOCUMENTATION_ROOT / "requirements/use-cases"` |
-| `tests/tools/documentation/test_document_disposition.py` | Literal y valor por omisión | Fixtures en `doc/`; la prueba «otra raíz» usa `docs/source` (7 fallos sin cambio) |
+| `tests/tools/documentation/test_document_disposition.py` | Literal y valor por omisión | Fixtures en `doc/`; la prueba «otra raíz» usa `doc` (7 fallos sin cambio) |
 
 **Recomendados** (14; no fallan): `docs/source/conf.py` (comentario de la línea 25; `"_build"` en `exclude_patterns`, convención de Sphinx no demostrada necesaria: dos construcciones con la salida dentro de la raíz terminaron con 0), `pyproject.toml` (`extend-exclude` de Ruff: `doc/_build`, `doc/**/*.md`; no comprobado necesario, Ruff respeta `.gitignore`), ejemplos de uso en los docstrings de `anchors.py`, `rst_reader.py`, `check_links.py`, `check_toctree.py`, `check_report_identity.py`, `document_disposition.py`, `requirements_sources.py`, `check_requirements_model.py`, `reference_inventory.py`, el comentario de `scripts/windows/validation_campaign.ps1` y la segunda raíz de `test_documentation_build.py` (con la constante en `doc`, sus dos parámetros coinciden).
 
@@ -336,8 +336,8 @@ La disposición de cada documento está en la [matriz de disposición documental
 |---|---|---|
 | `check_requirements_model.py` | Markdown (enlaces, encabezados `##`, tablas con barras, listas, marcas en comentarios HTML), rutas fijas (18 constantes), identificadores por expresión regular, anclas de GitHub (`github_anchor`) | Un lector por formato que produzca el mismo modelo, y rutas desde una sola raíz configurable (§3) |
 | `run_checks.py` | Las dos rutas de construcción | Solo las rutas |
-| `test_check_requirements_model.py` | Documentos Markdown de prueba en `docs/source/` | Repetir cada prueba con su documento RST equivalente; las mismas poblaciones con los dos lectores |
-| `test_documentation_build.py` | `conf.py` en `docs/source/`; documentos `.md`; MyST | Ruta, profundidad de `conf.py` y casos RST |
+| `test_check_requirements_model.py` | Documentos Markdown de prueba en `doc/` | Repetir cada prueba con su documento RST equivalente; las mismas poblaciones con los dos lectores |
+| `test_documentation_build.py` | `conf.py` en `doc/`; documentos `.md`; MyST | Ruta, profundidad de `conf.py` y casos RST |
 | `conf.py` | MyST y `myst_heading_slug_func` del verificador | Mantener MyST mientras haya Markdown (terceros, transición); etiquetas en RST |
 
 **No se retira ningún Markdown** hasta demostrar, con las salidas del verificador, que se conservan identificadores, estados, relaciones, criterios y enlaces (§5).
@@ -349,7 +349,7 @@ Seis clases de cambio, cada una en commits propios y verificables por separado, 
 | Orden | Clase | Contenido | Verificación independiente |
 |---|---|---|---|
 | 1 | Corrección de mecanismos | Raíz configurable en el verificador, `conf.py` sin profundidad fija, lector RST con pruebas | Las 7 verificaciones sin mover nada |
-| 2 | Reorganización física | `git mv docs/source doc` y las rutas del §14 | Mismas poblaciones del verificador antes y después; construcción con `-W`; diferencia solo de renombrados |
+| 2 | Reorganización física | `git mv doc doc` y las rutas del §14 | Mismas poblaciones del verificador antes y después; construcción con `-W`; diferencia solo de renombrados |
 | 3 | Cambios de formato | Conversión a RST por áreas (§5) | Poblaciones idénticas por área |
 | 4 | Reconciliación semántica | Mover contenido entre áreas (`standards/`), fusionar o dividir | Matriz de disposición y trazabilidad |
 | 5 | Navegación | Índices y `toctree` del §13 | Construcción con `-W`; 0 huérfanos |
@@ -381,7 +381,7 @@ La instrucción 1.2.0 confirma la dirección del §8 y **no se vuelve a pedir su
 | Marcas de secciones generadas como comentarios `.. nombre:start` | Comprobado: docutils las analiza como comentario y no aparecen en el HTML; conservan el nombre de las marcas Markdown actuales |
 | `list-table` como forma única de las tablas que leen herramientas | Una forma por construcción permite un lector RST que produzca el mismo modelo que el lector Markdown (§3) |
 | Etiqueta de documento derivada de su ruta al convertirlo y congelada | La etiqueta es global y única en Sphinx (un duplicado hace fallar la construcción con `-W`); congelarla conserva la identidad si el documento se mueve |
-| La normativa se prepara en `docs/source/standards/` | La instrucción permite establecerla en la raíz vigente (§56); se traslada con el árbol en el paso 2 del §18 |
+| La normativa se prepara en `doc/standards/` | La instrucción permite establecerla en la raíz vigente (§56); se traslada con el árbol en el paso 2 del §18 |
 
 ## 18. Transición en ocho pasos (1.2.0, §92)
 
@@ -390,7 +390,7 @@ La instrucción 1.2.0 diferencia ocho pasos. **No se ejecuta ninguno de los paso
 | Paso | Contenido | Clase del §16 | Verificación independiente | Condición para empezarlo |
 |---|---|---|---|---|
 | 1. Preparación de verificadores | Raíz configurable en el verificador, `conf.py` sin profundidad fija, lector RST con pruebas, inventario de dependencias de rutas recalculado | 1. Corrección de mecanismos | Las siete verificaciones sin mover nada; los dos lectores dan las mismas poblaciones sobre contenido equivalente | Ninguna |
-| 2. Reorganización física | `git mv docs/source doc` en un commit solo de renombrados | 2. Reorganización física | `git show -M --name-status` solo con renombrados; mismas poblaciones del verificador | Paso 1 |
+| 2. Reorganización física | `git mv doc doc` en un commit solo de renombrados | 2. Reorganización física | `git show -M --name-status` solo con renombrados; mismas poblaciones del verificador | Paso 1 |
 | 3. Actualización de rutas | Las rutas del §14 (`run_checks.py`, `conf.py`, verificador, pruebas, `pyproject.toml`, `.gitignore`, `README.md`, `third_party/`) | 2. Reorganización física, en un commit inmediatamente posterior al del paso 2 | Las siete verificaciones y el clon limpio. Los pasos 2 y 3 se publican juntos: el commit del paso 2 aislado no construye | Paso 2 |
 | 4. Conversión de formato | Markdown a RST por áreas, con el [estándar de representación](../standards/rst-representation.md) y el orden del §5 | 3. Cambios de formato | Mismas poblaciones por área con los dos lectores | Pasos 1 a 3 y condiciones del §5 |
 | 5. Reconciliación de referencias | Anclas antiguas a etiquetas (tabla de correspondencia del §5); índices y `toctree` del §13 | 3. Cambios de formato (referencias) y 5. Navegación | 0 referencias sin resolver con `-W`; 0 huérfanos | Paso 4 del área |

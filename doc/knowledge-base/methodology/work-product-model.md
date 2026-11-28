@@ -614,7 +614,7 @@ Contrato elaborado en la 1.2.1 (§43). **El tipo no tiene ningún artefacto en e
 16. **Evidencia mínima:** fuente o decisión de cada término nuevo.
 17. **Modificación:** antes de usar un término nuevo en cualquier artefacto.
 18. **Sustitución:** un término sustituido conserva una entrada que remite al nuevo (por ejemplo, el prefijo de variables de entorno cambiado por ADR-0037).
-19. **Retirada:** un término sin uso se marca «retirado» con su motivo y no se reutiliza para otro concepto (un término, un significado); antes se comprueba con una búsqueda del término en `docs/source/` y en `ehangor/` que no lo usa ningún artefacto.
+19. **Retirada:** un término sin uso se marca «retirado» con su motivo y no se reutiliza para otro concepto (un término, un significado); antes se comprueba con una búsqueda del término en `doc/` y en `ehangor/` que no lo usa ningún artefacto.
 20. **Plantilla:** ninguna.
 21. **Ejemplo:** «reintentable» y «cancelable» ([vocabulario, §1.1](../../architecture/00-vocabulary.md#11-estados-terminados-reintentables-y-cancelables)), que BR-14 usa.
 22. **Contraejemplo:** el [glosario de términos de terceros](../../architecture/00-vocabulary.md#7-términos-de-terceros) dentro del mismo documento: registra términos de yt-dlp y ffmpeg que no son conceptos del dominio.

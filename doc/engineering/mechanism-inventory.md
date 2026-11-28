@@ -67,7 +67,7 @@ Un mismo mecanismo puede ser script, ofrecer un comando, actuar como verificador
 | C3 | `[tool.importlinter]` (14 contratos) | Configuración de verifier | Herramientas | M (gate `architecture`) |
 | C4 | `[tool.pytest.ini_options]` (marcadores `windows`, `network`, que el gate deselecciona con `-m "not windows and not network"`, y `ffmpeg`, que solo clasifica las pruebas dependientes de la build gestionada y no deselecciona) | Configuración de verifier | Pruebas | M (gate `tests`) |
 | C5 | Entorno: `[tool.uv]`, `[dependency-groups]`, `uv.lock` | Preparación del entorno | Dependencias | U (`uv sync`) |
-| C6 | `docs/source/conf.py` (MyST, conversión de bloques Mermaid en `source-read`, filtro de avisos de terceros, anclas) | Configuración y ganchos de Sphinx | Documentación | M (gate `docs`) |
+| C6 | `doc/conf.py` (MyST, conversión de bloques Mermaid en `source-read`, filtro de avisos de terceros, anclas) | Configuración y ganchos de Sphinx | Documentación | M (gate `docs`) |
 | C7 | `.gitignore` | Política de exclusión | Persistencia | M (Git) |
 | T1 | `tests/conftest.py` (servidor local, aislamiento autouse, guarda de datos reales, conteo por población) | Ganchos de pytest | Pruebas | M (pytest) |
 | T2 | `tests/command_line/conftest.py` (programas externos, omisión si faltan) | Ganchos de pytest | Pruebas | M (pytest) |
@@ -144,11 +144,11 @@ Módulos de apoyo: `tests/real_environment_guard.py` y `tests/doubles/` (en `cf4
 | Naturaleza | Contenido en ehangor | Ubicación |
 |---|---|---|
 | Producto | Paquete y su punto de entrada | `ehangor/`, `[project.scripts]` |
-| Documentación | Conocimiento, normativa, modelos, requisitos, procedimientos | `docs/source/` (raíz configurable: `tools/documentation/layout.py`) |
+| Documentación | Conocimiento, normativa, modelos, requisitos, procedimientos | `doc/` (raíz configurable: `tools/documentation/layout.py`) |
 | Herramientas | Verificadores, orquestador, generadores, instrumentos y experimentos | `tools/<área>/`; órdenes operativas en `scripts/`; puntos de entrada de Git en `.githooks/` |
 | Pruebas | Del producto y de las herramientas, por población | `tests/<componente>/`, `tests/tools/<área>/`, `tests/scripts/`, `tests/documentation/` |
 | Estado operativo | Activación de hooks; estado de la aplicación del usuario | `.git/config` local; `state/` y `config.toml` excluidos |
-| Evidencia | Registros de cierre, resultados de experimentos | `docs/source/quality/experiments/` |
+| Evidencia | Registros de cierre, resultados de experimentos | `doc/quality/experiments/` |
 | Artefactos generados | Secciones entre marcadores, sitio, builds | Secciones comprobadas por V2 y V3; `docs/build/` y `third_party/ffmpeg/<build>/` excluidos |
 
 **Gestión operativa (§49).** Necesidades reales comprobadas: frontera de continuación y pendientes (cubiertas por el [plan de continuidad](../project-management/continuity-plan.md)), coordinación de trabajo paralelo (ramas de [repositorio](../project-management/repository-branches.md)), registro de ejecuciones (registro de V1 y evidencia versionada). No se encontró una necesidad de sesiones, identidad de ejecutores, asignación o recuperación que los mecanismos existentes no cubran; no se crea infraestructura ni `.ehangor/`.
@@ -204,7 +204,7 @@ Estado de cada hallazgo tras la instrucción 1.2.1, con sus criterios de cohesi�
 | I3 | `scripts/experiments/android_17_absence_searches.sh` | `MOVE` | `tools/research/` | Instrumento de investigación |
 | E1–E4 | `scripts/experiments/` | `MOVE` | `tools/experiments/` | Experimentos reproducibles |
 | C1–C5, C7 | `pyproject.toml`, `.gitignore` | `PRESERVE` (+ `ADAPT` de rutas: `mypy files`, comentarios) | Igual | Configuración vigente |
-| C6 | `docs/source/conf.py` | `ADAPT` | Igual | Anclas desde `tools/documentation/`; raíz del repositorio por `pyproject.toml` |
+| C6 | `doc/conf.py` | `ADAPT` | Igual | Anclas desde `tools/documentation/`; raíz del repositorio por `pyproject.toml` |
 | T1 | `tests/conftest.py` | `ADAPT` | Igual | Conteo por población (§53) |
 | T2 | `tests/command_line/conftest.py` | `PRESERVE` | Igual | — |
 

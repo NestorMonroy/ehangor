@@ -57,8 +57,8 @@ Contrato analizado (instrucción 1.1.0, §51): `PASS` = 0 (sin incumplimientos),
 
 | Verificador | Población esperada | Población encontrada (2026-11-27) | Exclusiones | Limitaciones | Evidencia |
 |---|---|---|---|---|---|
-| `check_requirements_model.py` | Documentos Markdown de `docs/source/` y `README.md`; 41 especificaciones; catálogos | 41 UC, 55 BR, 76 SUP, 28 D, 42 R, 133 FR | Material de terceros (informado aparte, 11 enlaces) | Comprueba estructura y consistencia, no significado; no comprueba duplicados en la lista de riesgos ni en el modelo de UC (repiten identificadores por diseño) | Salida «requirements model: OK», 0 enlaces rotos |
-| `sphinx-build` | Todo `docs/source/` con sufijo `.md` | 207 documentos Markdown | `**/*.json` | Los avisos del material de terceros se cuentan sin fallar | Código 0 |
+| `check_requirements_model.py` | Documentos Markdown de `doc/` y `README.md`; 41 especificaciones; catálogos | 41 UC, 55 BR, 76 SUP, 28 D, 42 R, 133 FR | Material de terceros (informado aparte, 11 enlaces) | Comprueba estructura y consistencia, no significado; no comprueba duplicados en la lista de riesgos ni en el modelo de UC (repiten identificadores por diseño) | Salida «requirements model: OK», 0 enlaces rotos |
+| `sphinx-build` | Todo `doc/` con sufijo `.md` | 207 documentos Markdown | `**/*.json` | Los avisos del material de terceros se cuentan sin fallar | Código 0 |
 | `pytest` | `tests/` | 680 pruebas recogidas | 15 deseleccionadas: 10 `windows`, 5 `network` | No hay Windows real ni red externa | 665 satisfactorias (código 0) |
 | `lint-imports` | Contratos de `pyproject.toml` | Los declarados | — | Configuración ausente da 1 (§2) | Código 0 |
 | Hook `pre-push` | Commits nuevos de la publicación | Los de cada push | — | Depende de que el hook esté instalado (`git_hooks.py check`) | Salida de cada push |
@@ -301,7 +301,7 @@ Instrucción ehangor 1.2.1, §62 a §76 y §108 a §116. La separación de respo
 
 ### 12.2 Equivalencia Markdown-RST (§69, §73)
 
-Fixtures en `tests/tools/requirements/fixtures/`: `markdown/` (raíz `docs/source`, 17 documentos y `README.md`) y `rst/` (raíz `doc`, 17 documentos, un archivo incluido y `README.md`), con 3 UC (aceptado, candidato y retirado), 7 flujos alternativos y de excepción con los seis estados y los sufijos, 6 pasos, 3 criterios, BR en cuatro secciones, SUP con estado, 2 decisiones, un riesgo, relaciones con un rango de UC, tablas de diseño, plan de E3 con los cinco estados de planificación, registro de decisiones, hoja de ruta y las tres vistas generadas. Comparación de representaciones (`requirements_sources.snapshot`), no de texto ni de HTML:
+Fixtures en `tests/tools/requirements/fixtures/`: `markdown/` (raíz `doc`, 17 documentos y `README.md`) y `rst/` (raíz `doc`, 17 documentos, un archivo incluido y `README.md`), con 3 UC (aceptado, candidato y retirado), 7 flujos alternativos y de excepción con los seis estados y los sufijos, 6 pasos, 3 criterios, BR en cuatro secciones, SUP con estado, 2 decisiones, un riesgo, relaciones con un rango de UC, tablas de diseño, plan de E3 con los cinco estados de planificación, registro de decisiones, hoja de ruta y las tres vistas generadas. Comparación de representaciones (`requirements_sources.snapshot`), no de texto ni de HTML:
 
 | Caso | Pruebas |
 |---|---|

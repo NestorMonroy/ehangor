@@ -165,12 +165,12 @@ No son acoplamientos accidentales:
 ## 3. Cualificación de Clean Code y Naming Principles
 
 **Referencias examinadas:**
-- `docs/source/knowledge-base/references/clean-code-guidelines`:
+- `doc/knowledge-base/references/clean-code-guidelines`:
   - `principle/`: srp, ocp, dip, isp, lod, sod, dry, kiss, yagni, pola, bsr;
   - `design-pattern/composition`;
   - `practise/`: class, exception, naming, magic;
   - `glossary/`: portability, reusability, immobility, rigidity, fragility, coupling, cohesion.
-- `docs/source/knowledge-base/references/naming-principles/clean-code-naming-principles.md`: principios 1 a 13.
+- `doc/knowledge-base/references/naming-principles/clean-code-naming-principles.md`: principios 1 a 13.
 
 ### 3.1 Reglas concretas y su aplicación
 

@@ -37,7 +37,7 @@ Que el hecho esté comprobado: la plantilla pide la evidencia, pero no la compru
 **Medición documentada** (2026-11-27), desde la raíz del repositorio:
 
 ```text
-awk -F'|' '/^\| H-[0-9][0-9] /{gsub(/^ +| +$/,"",$3); print $3}' docs/source/requirements/traceability.md | sort | uniq -c
+awk -F'|' '/^\| H-[0-9][0-9] /{gsub(/^ +| +$/,"",$3); print $3}' doc/requirements/traceability.md | sort | uniq -c
 ```
 
 | Elemento | Resultado | Conformidad |

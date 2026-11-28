@@ -59,9 +59,9 @@ Que la decisión no exceda la autoridad que la originó: lo controla el [gobiern
 **Medición documentada** (2026-11-27), desde la raíz del repositorio:
 
 ```text
-grep -c '^| D-[0-9]* ' docs/source/requirements/requirements-analysis.md
-grep -c '^\*\*D-[0-9]*\. ' docs/source/requirements/requirements-analysis.md
-grep -c '^### D-' docs/source/requirements/requirements-analysis.md
+grep -c '^| D-[0-9]* ' doc/requirements/requirements-analysis.md
+grep -c '^\*\*D-[0-9]*\. ' doc/requirements/requirements-analysis.md
+grep -c '^### D-' doc/requirements/requirements-analysis.md
 ```
 
 | Elemento | Resultado | Conformidad |

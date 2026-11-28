@@ -14,7 +14,7 @@ Hasta la 1.2.0, `scripts/` reunía hooks, verificadores, generadores, la orquest
 |---|---|---|
 | Código del producto | `ehangor/` | No importa mecanismos de ingeniería ni pruebas (hoy: 0 archivos de `ehangor/` importan `scripts` ni `tools`, `grep` del 2026-11-27) |
 | Mecanismos de ingeniería | `tools/<responsabilidad>/` (documentation, requirements, governance, verification, research, experiments, repository); puntos de entrada de hooks en `.githooks/`; `scripts/` solo para las órdenes de quien instala o valida el producto (`acquire_ffmpeg.py`, campaña de Windows) | Cada uno con una responsabilidad y el contrato del §3 |
-| Documentación | `docs/source/` | No contiene código ejecutable salvo `conf.py` |
+| Documentación | `doc/` | No contiene código ejecutable salvo `conf.py` |
 | Pruebas | `tests/` | Las pruebas del producto y las de los mecanismos se distinguen al medir |
 | Evidencia y estado operativo | Evidencia versionada en `quality/experiments/`; el estado operativo del usuario no se versiona | No se introduce `.ehangor/` (instrucción 1.2.0, §5); la evidencia no es autoridad del estado vigente |
 

@@ -35,7 +35,7 @@ La instrucción fija que el nombre se escribe solo en minúsculas y que esa regl
 
 Se conservan sin cambios, por expresar procedencia:
 
-- los resultados de experimentos (`docs/source/quality/experiments/*.json` y sus informes);
+- los resultados de experimentos (`doc/quality/experiments/*.json` y sus informes);
 - los planes, guías y resultados de iteraciones ya cerradas (E1, E2, T42) y la auditoría previa a la aceptación;
 - los ADR 0001 a 0036 en su texto (este registro añade notas, no reescribe decisiones);
 - el inventario de fuentes del análisis de requisitos.

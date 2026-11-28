@@ -96,7 +96,7 @@ Aplica a «no existe», «no se implementa», «no se utiliza», «no se encontr
 4. Una búsqueda léxica prueba la ausencia del patrón, no la del comportamiento. Si la afirmación es semántica («no hace X»), se declara como inferencia a partir de la ausencia del patrón.
 5. Una coincidencia inesperada corrige la afirmación, y la corrección se registra en el documento.
 
-**Mecanismo:** las búsquedas se escriben como un script reproducible en `tools/research/`, que imprime población, patrón, coincidencias y código de salida, y su salida completa se guarda en `docs/source/quality/experiments/`. Primer caso: [búsquedas de ausencia de Android 17](../../quality/experiments/android-17-absence-searches.md).
+**Mecanismo:** las búsquedas se escriben como un script reproducible en `tools/research/`, que imprime población, patrón, coincidencias y código de salida, y su salida completa se guarda en `doc/quality/experiments/`. Primer caso: [búsquedas de ausencia de Android 17](../../quality/experiments/android-17-absence-searches.md).
 
 **Relación con Thyrox:** `src/verify/check_absence_claim.py` de Thyrox mide otra cosa: comentarios de código TypeScript que afirman que un símbolo no existe, contrastados con los `export` del árbol, con el veredicto `UNDECIDABLE` cuando la afirmación no nombra un símbolo. No sustituye a este procedimiento; se toma de él la idea de un tercer veredicto «indecidible» ([análisis de Thyrox](../research/thyrox-analysis.md)).
 
@@ -250,7 +250,7 @@ Antes de trasladar una implementación se recorren diez pasos. **Disposición vi
 | 7 | Registrar las adaptaciones | Diferencias con la referencia | [Análisis de Thyrox, §14](../research/thyrox-analysis.md#14-resolución-propia-de-la-raíz-documental-y-de-la-navegación-120-27-y-28) |
 | 8 | Identificar sus dependencias | Módulos, rutas, variables | `paths.reach` y `THYROX_ROOT` en la referencia; ninguna en el propio |
 | 9 | Incorporar o adaptar sus pruebas | Pruebas propias que expresan el comportamiento | 23 pruebas propias; las 19 de la referencia no se copiaron |
-| 10 | Verificar el funcionamiento independiente | Ejecución en ehangor sin la referencia (§11) | Pruebas en `tmp_path`; ejecución sobre `docs/source/` |
+| 10 | Verificar el funcionamiento independiente | Ejecución en ehangor sin la referencia (§11) | Pruebas en `tmp_path`; ejecución sobre `doc/` |
 
 No se trasladan indiscriminadamente materiales bibliográficos protegidos: los textos de BABOK, PMBOK 8 y *UML en 24 horas* se parafrasean y se citan por sección ([integración de marcos, §4](framework-integration.md#4-límites-de-las-fuentes)).
 
