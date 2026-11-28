@@ -35,7 +35,9 @@ Cada agente recibe por escrito: objetivo; obligaciones asignadas; alcance y excl
 
 | Autoridad transversal | Un único responsable de integración por ejecución |
 |---|---|
-| Matriz de cumplimiento, modelo de productos de trabajo, matriz de aplicabilidad, plan de continuidad, índices compartidos, inventario de mecanismos, registro de ejecuciones, registro de ramas, registro de hallazgos | El responsable figura en la asignación de la ejecución; los demás agentes entregan **propuestas** (archivo, texto actual, texto nuevo, motivo) y no editan el archivo |
+| Matriz de cumplimiento, modelo de productos de trabajo, matriz de aplicabilidad, plan de continuidad, índices compartidos, inventario de mecanismos, registro de ejecuciones, registro de ramas, registro de hallazgos | El responsable figura en la asignación de la ejecución; los demás agentes entregan **propuestas** (archivo, texto actual, texto nuevo, motivo) y no editan el archivo. **Tampoco** se autoriza en un contrato que otro agente edite líneas de una autoridad transversal, ni siquiera para reapuntar enlaces a un archivo que retira: esos cambios se entregan como propuesta y los aplica quien integra |
+
+**Incidencia de la 1.2.1 y su corrección.** El contrato de `ws/records` autorizó editar «solo las líneas que enlacen a archivos que retires» en otros documentos; con ello editó 20 enlaces de la matriz de cumplimiento (`9f189e0`) mientras `ws/obligations` era su único responsable, y la integración `85ab99e` tuvo conflicto (resuelto sin pérdida: se conservaron las filas del frente y se reapuntaron los 20 enlaces). Fue un defecto de la asignación del coordinador, no de los agentes; la regla anterior lo impide en adelante (obligación `I121-30` de la [matriz de cumplimiento](compliance-matrix.md)).
 
 ## 6. Aislamiento
 
