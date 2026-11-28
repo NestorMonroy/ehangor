@@ -161,7 +161,7 @@ Siete cumplen el contrato y se crean; ``StReq-07`` no lo cumple y no se crea (§
 -------------
 
 - **Necesidad → requisito de stakeholder:** cada ``StReq`` cita su ``NEED`` (columna «Necesidad»). La relación ya estaba declarada en sentido inverso en la tabla de relaciones de las necesidades.
-- **BReq → requisito de stakeholder (``JUSTIFIES``):** cada ``StReq`` cita el BReq al que contribuye (columna «BReq»); es el extremo nuevo de ``JUSTIFIES`` que prevé el contrato del tipo (campo 11). El :doc:`catálogo de relaciones </knowledge-base/traceability/semantic-relations>` no lo incluye todavía: la propuesta de añadirlo está en la :doc:`trazabilidad, §8 </requirements/traceability>`.
+- **BReq → requisito de stakeholder (``JUSTIFIES``):** cada ``StReq`` cita el BReq al que contribuye (columna «BReq»); es el extremo nuevo de ``JUSTIFIES`` que prevé el contrato del tipo (campo 11). El :doc:`catálogo de relaciones </knowledge-base/traceability/semantic-relations>` no lo incluye todavía: la propuesta de añadirlo está en la :ref:`trazabilidad, §8 <requirements-traceability-8-relaciones-prioritarias-1-4-0>`.
 - **UC y SUP → requisito de stakeholder (``SATISFIES``):** propuesta (columna «Lo atenderían»); ninguna especificación la declara todavía, y el verificador no la comprueba.
 - **Interesado:** los siete requisitos son de SH-01. Los demás interesados aportan necesidades del negocio (SH-02, SH-03), del proyecto (SH-04) o condiciones (SH-05 a SH-08), que no son requisitos de stakeholder.
 
