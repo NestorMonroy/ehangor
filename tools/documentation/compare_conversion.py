@@ -540,9 +540,9 @@ class RstBlocks:
         elif isinstance(node, nodes.target):
             return
         else:
-            name = type(node).__name__
+            kind = type(node).__name__
             raise ComparisonError(
-                f"{self.docname}:{node.line}: docutils node {name} not compared"
+                f"{self.docname}:{node.line}: docutils node {kind} not compared"
             )
 
     def comment(self, node: nodes.comment) -> Iterator[Block]:

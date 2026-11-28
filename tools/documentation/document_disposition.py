@@ -36,6 +36,7 @@ import re
 import subprocess
 import sys
 from collections import Counter
+from collections.abc import Mapping
 from pathlib import Path, PurePosixPath
 from typing import Any
 
@@ -212,7 +213,7 @@ def row_problems(population: list[str], rows: list[dict[str, str]]) -> list[str]
     return problems
 
 
-def conversion_problems(row: dict[str, str | None]) -> list[str]:
+def conversion_problems(row: Mapping[str, str | None]) -> list[str]:
     """La conversión declarada y el sufijo del destino concuerdan."""
     path = row["path"] or ""
     conversion = row.get("conversion")
