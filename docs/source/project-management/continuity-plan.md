@@ -191,3 +191,26 @@ Cada pendiente remite a su registro canónico; esta tabla no crea un segundo sis
 | Aprobación de la normativa | **Pendiente** | Decisión del Responsable |
 
 **Recomendación:** la 1.3.0 puede empezar por el paso 1 de su secuencia (preparación de verificadores: el lector RST) y por la reorganización física, que no depende del formato; la conversión de `requirements/` no puede empezar hasta que el lector RST exista. **No se inicia la 1.3.0.**
+
+## 11. Continuidad tras la 1.2.1 (§125, §152)
+
+**Frontera de continuación.** Autoridad persistente de la frontera; la identidad de la ejecución (configuraciones, agentes, auditorías, evidencia) está en el [registro de ejecuciones](execution-register.md), RUN-1.2.1, y el cumplimiento por obligación en la [matriz de cumplimiento](compliance-matrix.md) (`I121-…`). `main` conserva la línea base de la 1.1.1; la 1.2.1 se integra en `develop`.
+
+| Aspecto | Estado al cerrar la 1.2.1 | Autoridad |
+|---|---|---|
+| Hecho | Registro de ejecuciones y retirada de los informes por instrucción, con control de nombres en el gate `docs`; cambios autorizados en la matriz (AC-01 a AC-04) e I120-05a corregida; criterios de aceptación explícitos; 48 contratos de 24 campos (47 cualificados); normativa revisada individualmente (7 estándares en «revisado», 103 condiciones con identidad); lectores Markdown y RST con una representación común para los verificadores de requisitos y de cumplimiento, equivalencia, negativos y construcción RST en raíz `doc` temporal; auditoría de la 1.2.0 por frente y por conflicto; auditoría final independiente con reauditoría | Registro de ejecuciones, §7 y §8; matriz; [modelo de productos](../knowledge-base/methodology/work-product-model.md); [normativa](../standards/index.md); [inventario de mecanismos](../engineering/mechanism-inventory.md) |
+| Pendiente | Las parciales de análisis, requisitos e investigación de instrucciones anteriores (I121-94); I111-90 como agregado conocido; las condiciones R1, R2, R3, R6, R14 y R15 del estándar RST que el lector no impone; dos generadores sin salida RST (vista de ámbitos de V3, I2); traslado del plan de E3 y del registro de decisiones a `tools/governance/`; control C2 (archivos en conflicto en los *merges*); criterio terminológico (I110-03b); plantilla de FR sin productos reales | Matriz; inventario de mecanismos, §12 y §13; normativa, §10 |
+| Bloqueos | Borrado de las ramas remotas integradas (H-37; HTTP 403) | [Registro de ramas](repository-branches.md) |
+| Decisiones del Responsable | DN-01 a DN-07 (aprobación de cada estándar por separado), DN-08 (PlantUML, repitiendo la prueba con fuente oficial), DN-09 (protección de `main` y `develop`); identificador canónico de FR; identidad de una BR que cambia de significado; catálogo de requisitos de stakeholder; las heredadas del §10 (PR-01 a PR-07, D-25 a D-28) | Normativa, §11; modelo de productos, §27; FR, §6.2 |
+| Condiciones para reanudar | Clonar, `uv sync`, `uv run python -m tools.repository.git_hooks install`, partir de `develop`; las siete verificaciones en verde | [Estándar de Git](../standards/git-branches-commits-and-hooks.md) |
+
+**Condiciones para la 1.3.0** (reorganización documental y reconciliación de formatos), reevaluadas sobre la tabla del §10:
+
+| Condición | Estado | Evidencia o brecha |
+|---|---|---|
+| Lector RST de los verificadores con poblaciones iguales a las del lector Markdown | Cumplida para requisitos y cumplimiento, con límites | Inventario de mecanismos, §12; el lector no impone seis condiciones de forma del estándar RST (R1, R2, R3, R6, R14, R15) |
+| Raíz configurable, detector de `toctree`, dependencias de rutas, separación por clase | Cumplidas (sin cambio desde la 1.2.0) | §10 |
+| Estándar de representación RST | Revisado, no aprobado | DN-03 |
+| Aprobación de la normativa | **Pendiente** | DN-01 a DN-07, decisión del Responsable |
+
+**Determinación (§152):** hay condiciones técnicas para empezar la 1.3.0 por la reorganización física, que no depende del formato, y por un piloto RST de bajo acoplamiento; la conversión de catálogos que leen los verificadores exige antes que el lector imponga las condiciones de forma pendientes y que el Responsable apruebe el estándar RST (DN-03) y la normativa que la gobierna. La determinación la contrasta la auditoría independiente sobre la configuración candidata ([registro de ejecuciones](execution-register.md), §8). **No se inicia la 1.3.0.**
