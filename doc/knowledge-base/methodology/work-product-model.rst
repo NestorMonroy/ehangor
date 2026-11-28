@@ -167,7 +167,7 @@ Estados de la columna «Situación»: **existe** (con autoridad e identificador)
    * - Análisis
      - Diccionario del modelo
      - Existe
-     - :doc:`Vocabulario </architecture/00-vocabulary>`
+     - :ref:`Diccionario del dominio <analysis-domain-dictionary>` (significado, desde la 1.4.0); el :doc:`vocabulario </architecture/00-vocabulary>` conserva los identificadores y los términos de diseño
      - Término
      - §13.5
    * - Análisis
@@ -1139,56 +1139,60 @@ Las afirmaciones de los §2, §5, §21, §23, §24 y §26 de este modelo según 
 
 1. **Definición:** conceptos del dominio de ehangor y sus relaciones, sin atributos técnicos, tipos ni tablas.
 2. **Propósito:** dar un significado común a los términos que usan las reglas, los UC y el diseño.
-3. **Responsabilidad:** el agente lo elabora con el vocabulario; el Responsable lo revisa.
+3. **Responsabilidad:** el agente lo elabora con el diccionario del dominio; el Responsable lo revisa.
 4. **Nivel:** análisis (conceptual).
-5. **Autoridad:** :doc:`modelo conceptual </analysis/domain-model>`; el significado de cada término lo fija el diccionario (§13.5).
-6. **Entradas válidas:** vocabulario, reglas de tipo hecho (BR-29, BR-32, BR-40, BR-46, BR-50, BR-52).
-7. **Salidas:** conceptos para el diseño; ambigüedades ``A-NN``.
-8. **Identidad:** conceptos por nombre; ambigüedades ``A-01`` a ``A-05``.
-9. **Estados:** por concepto, columna «Implementación» (Implementado, Parcial, Sin implementar); por ambigüedad, «Resuelta» o «Abierta» (3 resueltas, 2 abiertas: A-04, A-05).
-10. **Transiciones:** una ambigüedad abierta se resuelve en el vocabulario o por una regla; queda con su resolución.
+5. **Autoridad:** :doc:`modelo conceptual </analysis/domain-model>`; el significado de cada término lo fija el :ref:`diccionario del dominio <analysis-domain-dictionary>` (§13.5).
+6. **Entradas válidas:** diccionario del dominio, reglas de tipo hecho (BR-29, BR-32, BR-40, BR-46, BR-50, BR-52), casos de uso aceptados y productos de referencia como técnica de descubrimiento.
+7. **Salidas:** conceptos para el diseño; ambigüedades ``A-NN``; relaciones e invariantes del dominio.
+8. **Identidad:** conceptos ``DC-NN`` (1.4.0) con su nombre; ambigüedades ``A-01`` a ``A-15``; relaciones ``RC-NN``; invariantes ``IN-NN``.
+9. **Estados:** por concepto, de cualificación (cualificado, candidato, descartado, pendiente; 1.4.0); por ambigüedad, «Resuelta» o «Abierta».
+10. **Transiciones:** un concepto candidato o pendiente pasa a cualificado con evidencia aprobada o implementada suficiente; una ambigüedad abierta se resuelve en el diccionario o por una regla y queda con su resolución.
 11. **Relaciones entrantes:** reglas de tipo hecho que definen conceptos.
 12. **Relaciones salientes:** ninguna del catálogo; el diseño lo usa.
-13. **Restricciones:** sin clases de diseño ni atributos técnicos.
+13. **Restricciones:** sin clases de diseño ni atributos técnicos; no impone un modelo de organización (visión 2.0, §9).
 14. **Criterios de calidad:** cada concepto con su regla o artefacto que lo define; multiplicidades solo donde el dominio las fija.
 15. **Criterios de aceptación:** revisión del Responsable.
 16. **Evidencia mínima:** regla o artefacto de cada concepto.
-17. **Modificación:** al aprobar una regla de tipo hecho o añadir un término.
+17. **Modificación:** al aprobar una regla de tipo hecho o añadir un término al diccionario.
 18. **Sustitución:** un concepto renombrado o reemplazado conserva una entrada que remite al nuevo en el diccionario (§13.5, campo 18), porque el modelo toma el significado de allí; una ambigüedad ``A-NN`` no se sustituye: se resuelve y conserva su resolución (campo 10).
-19. **Retirada:** un concepto sin uso se retira con su motivo; las ambigüedades resueltas se conservan con su resolución (práctica observada en el §3 del modelo, no regla declarada).
+19. **Retirada:** un concepto sin uso se retira con su motivo; las ambigüedades resueltas se conservan con su resolución.
 20. **Plantilla:** ninguna.
-21. **Ejemplo:** concepto «Reclamación» (BR-17, BR-31; ADR-0030).
+21. **Ejemplo:** DC-06 «Petición» (:ref:`modelo conceptual, §2 <analysis-domain-model-2-conceptos>`): definida por BR-32, BR-47 y BR-55 (1). *Corrección de la 1.4.0:* el ejemplo anterior, «Reclamación», es para el diccionario un término técnico (mecanismo de la propiedad de un resultado).
 22. **Contraejemplo:** la entidad de diseño ``Job`` con sus campos (``attempt_count``, ``selected_format_id``): es diseño, no dominio.
-23. **Revisión:** al cambiar el vocabulario.
-24. **Verificación:** la construcción de Sphinx procesa el diagrama; nada comprueba que cada concepto exista en el vocabulario.
+23. **Revisión:** al cambiar el diccionario del dominio o una regla de tipo hecho.
+24. **Verificación:** la construcción de Sphinx procesa los diagramas; nada comprueba que cada concepto exista en el diccionario.
+
+**Revisión de la 1.4.0 (DV-13):** campos 3, 5 a 10, 13, 17, 21, 23 y 24, con el diccionario del dominio como autoridad del significado y la identidad nueva de los conceptos.
 
 13.5 Diccionario
 ~~~~~~~~~~~~~~~~
 
-1. **Definición:** significado canónico de cada término del proyecto, con una palabra por concepto.
+1. **Definición:** significado canónico de cada término del **dominio** de ehangor, con una palabra por concepto, cómo se distingue de los vecinos y su identificador técnico en inglés.
 2. **Propósito:** que requisitos, diseño y código usen el mismo término para lo mismo.
 3. **Responsabilidad:** el agente lo mantiene; el Responsable lo revisa.
 4. **Nivel:** análisis, transversal a todos los documentos.
-5. **Autoridad:** :doc:`vocabulario </architecture/00-vocabulary>`.
-6. **Entradas válidas:** principios de nombres, términos nuevos de cualquier artefacto (se añaden aquí antes de usarse).
-7. **Salidas:** términos usados por todos los productos; identificadores del código.
-8. **Identidad:** el término.
-9. **Estados:** el del documento («Borrador para revisión»); términos propuestos marcados por instrucción.
-10. **Transiciones:** borrador → aprobado por el Responsable; no ha ocurrido.
+5. **Autoridad:** :ref:`diccionario del dominio <analysis-domain-dictionary>` para el **significado** de los términos del dominio (desde la 1.4.0). El :doc:`vocabulario </architecture/00-vocabulary>` sigue siendo la autoridad de los **identificadores** y de los términos de diseño, del método y de terceros, y conserva todos sus términos (:ref:`diccionario, §1 <analysis-domain-dictionary-1-autoridad-y-separacion-de-responsabilidades>`). *Corrección de la 1.4.0 (DV-13):* hasta la 1.3.0 el vocabulario era la autoridad única.
+6. **Entradas válidas:** conceptos del modelo conceptual, reglas definicionales y de tipo hecho (que el diccionario cita y no redefine), principios de nombres, términos nuevos de cualquier artefacto (se añaden antes de usarse).
+7. **Salidas:** términos usados por todos los productos; identificadores del código a través del vocabulario.
+8. **Identidad:** el término; los sinónimos, polisemias y divergencias se registran en el diccionario, §4 y §6 (``DV-NN``).
+9. **Estados:** el del documento (definiciones nuevas propuestas, 1.4.0); por divergencia, su propuesta y autoridad.
+10. **Transiciones:** propuesto → aprobado por el Responsable; no ha ocurrido.
 11. **Relaciones entrantes:** ninguna.
 12. **Relaciones salientes:** usado por todos (no es una relación del catálogo).
-13. **Restricciones:** un término, un significado; el código usa la forma inglesa.
+13. **Restricciones:** un término, un significado; sin tecnología en las definiciones; el código usa la forma inglesa del vocabulario.
 14. **Criterios de calidad:** sin sinónimos para un mismo concepto; sin homónimos sin desambiguar.
 15. **Criterios de aceptación:** aprobación del Responsable.
 16. **Evidencia mínima:** fuente o decisión de cada término nuevo.
-17. **Modificación:** antes de usar un término nuevo en cualquier artefacto.
+17. **Modificación:** antes de usar un término nuevo del dominio en cualquier artefacto.
 18. **Sustitución:** un término sustituido conserva una entrada que remite al nuevo (por ejemplo, el prefijo de variables de entorno cambiado por ADR-0037).
 19. **Retirada:** un término sin uso se marca «retirado» con su motivo y no se reutiliza para otro concepto (un término, un significado); antes se comprueba con una búsqueda del término en ``doc/`` y en ``ehangor/`` que no lo usa ningún artefacto.
 20. **Plantilla:** ninguna.
-21. **Ejemplo:** «reintentable» y «cancelable» (:ref:`vocabulario, §1.1 <architecture-00-vocabulary-11-estados-terminados-reintentables-y-cancelables>`), que BR-14 usa.
-22. **Contraejemplo:** el :ref:`glosario de términos de terceros <architecture-00-vocabulary-7-terminos-de-terceros>` dentro del mismo documento: registra términos de yt-dlp y ffmpeg que no son conceptos del dominio.
-23. **Revisión:** al aprobar el documento.
+21. **Ejemplo:** «Propiedad de un resultado» (:ref:`diccionario, §3 <analysis-domain-dictionary-3-terminos-del-dominio>`): significado del dominio sin identificador propio, con la reclamación y la evidencia de propiedad como mecanismo, que el vocabulario conserva.
+22. **Contraejemplo:** el :ref:`glosario de términos de terceros <architecture-00-vocabulary-7-terminos-de-terceros>` del vocabulario: registra términos de yt-dlp y ffmpeg que no son conceptos del dominio.
+23. **Revisión:** al aprobar el documento o al cambiar el modelo conceptual.
 24. **Verificación:** ninguna automática.
+
+**Revisión de la 1.4.0 (DV-13, DV-14):** campos 1, 5 a 10, 13, 17, 21 y 23; el ejemplo anterior («reintentable» y «cancelable», vocabulario §1.1) se conserva como término del vocabulario de diseño. Las remisiones que fuera de este modelo presentan el vocabulario como ontología o diccionario del dominio (estrategia documental, §12; índice de la base de conocimiento) son autoridad del coordinador (DV-14).
 
 13.6 Modelo de estado
 ~~~~~~~~~~~~~~~~~~~~~
@@ -4080,12 +4084,12 @@ Instrucción ehangor 1.2.1, §47. Cada contrato tiene un ejemplo (campo 21) y un
      - el paquete ``media_extraction`` del código
      - Real / real
    * - §13.4 Modelo de dominio
-     - concepto «Reclamación» (BR-17, BR-31; ADR-0030)
+     - DC-06 «Petición» (modelo conceptual); hasta la 1.4.0, concepto «Reclamación»
      - la entidad de diseño ``Job`` con sus campos (``attempt_count``, ``selected_format_id``)
      - Real / real
    * - §13.5 Diccionario
-     - «reintentable» y «cancelable» (vocabulario, §1.1), que BR-14 usa
-     - el glosario de términos de terceros dentro del mismo documento
+     - «Propiedad de un resultado» (diccionario del dominio, §3); hasta la 1.4.0, «reintentable» y «cancelable» (vocabulario, §1.1)
+     - el glosario de términos de terceros del vocabulario
      - Real / real
    * - §13.6 Modelo de estado
      - ciclo de vida del job
