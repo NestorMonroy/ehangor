@@ -4,7 +4,7 @@
 Hoja de ruta del producto
 =========================
 
-:Versión: 2.0 (instrucción 2.7.0, 2026-11-26). 1.0 (instrucción 2.6.0).
+:Versión: 2.1 (instrucción ehangor 1.4.0, 2026-11-28: corregido el estado de UC-41 en §2 (contradicción C-6); H8 relacionado con la capacidad candidata C19; §7 relaciona la dirección de la visión 2.0 y las capacidades con los horizontes y registra las contradicciones. E3 no se replanifica). 2.0 (instrucción 2.7.0, 2026-11-26). 1.0 (instrucción 2.6.0).
 :Responsabilidad: Gestión del producto (decide el Responsable del proyecto).
 :Estado: orientación aprobada; **sin fechas**. Los horizontes ordenan por valor y dependencia; no son compromisos de calendario. El alcance de la primera entrega de §4 es una **propuesta**.
 
@@ -50,8 +50,8 @@ La hoja de ruta **no** es una unidad de trabajo: un flujo «Futuro» del plan ap
      - Las de la 2.5.0 aceptadas en la 2.6.0 (UC-02, UC-05, UC-10, UC-14, UC-18 a UC-21, UC-25)
    * - Decisiones comerciales aprobadas
      - :ref:`Modelo de negocio, §3 <business-business-model-and-case-3-modelo-comercial-aprobado>`
-   * - Pendiente de reconciliación
-     - UC-41 (candidato)
+   * - Candidato reconciliado
+     - UC-41 (reconciliado en la 2.7.0 como «Adquirir acceso a la aplicación»; sigue candidato)
    * - Candidatos nuevos
      - UC-42, UC-43
    * - Propuestas pendientes de aprobación
@@ -101,7 +101,7 @@ La hoja de ruta **no** es una unidad de trabajo: un flujo «Futuro» del plan ap
      - Futuro
      - H1
    * - H8. Reproducción integrada
-     - Objetivo por cualificar: vista previa, reproducción en el producto, segundo plano, imagen en imagen, historial de reproducción. Abrir con otra aplicación ya está aceptado (UC-25 A7). Sin reproductor ni framework elegido
+     - Objetivo por cualificar: vista previa, reproducción en el producto, segundo plano, imagen en imagen, historial de reproducción. Abrir con otra aplicación ya está aceptado (UC-25 A7). Sin reproductor ni framework elegido. Capacidad candidata C19
      - Por cualificar
      - H2, H3 o H4
    * - H9. Acceso comercial
@@ -173,3 +173,81 @@ Identidad portable y local (BR-32), varios outputs por job (D-15), identidad de 
      - §3
    * - Decisiones pendientes
      - :ref:`Registro de decisiones <project-management-governance-8-registro-de-decisiones>`
+
+.. _product-product-roadmap-7-vision-capacidades-y-horizontes:
+
+7. Visión, capacidades y horizontes
+-----------------------------------
+
+Relación de la dirección de la :ref:`visión 2.0, §8 <product-vision-4-capacidades-del-producto>` con las capacidades del :doc:`modelo de capacidades </analysis/capabilities>` y con los horizontes de §3 (1.4.0, §74). Los horizontes ordenan el trabajo futuro; no son restricciones de la visión ni la determinan.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Dirección de la visión
+     - Capacidades
+     - Horizonte
+     - Estado
+   * - Obtener
+     - C01, C02, C07, C14
+     - H1
+     - Aprobada; obtención básica implementada
+   * - Conservar
+     - C05, C12
+     - H1
+     - Aprobada; recuperación tras un cierre implementada
+   * - Organizar
+     - C04, C17
+     - H1 (resultados), H7 (organización)
+     - Objetivos aceptados; modelo de organización sin decidir
+   * - Procesar y transformar (transcripción, subtitulado, traducción, resumen, voz, doblaje)
+     - C16 y sus subcapacidades
+     - H5, H6
+     - Objetivos aceptados; condiciones comerciales pendientes (D-28)
+   * - Reproducir
+     - C19 (candidata)
+     - H8
+     - Por cualificar
+   * - Aprovechar en varios contextos
+     - C10 y las capacidades esenciales por contexto
+     - H2 a H4
+     - Orientación aprobada; viabilidad móvil por cualificar
+   * - Otras transformaciones
+     - Ninguna
+     - Ninguno
+     - Sin necesidad registrada: no se planifican
+
+.. _product-product-roadmap-71-contradicciones:
+
+7.1 Contradicciones y necesidades de actualización
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Se registran para decisión del Responsable; ninguna replanifica E3.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Hallazgo
+     - Evidencia
+     - Disposición
+   * - UC-41 figuraba «pendiente de reconciliación» en §2 y «reconciliado en la 2.7.0» en el modelo de casos de uso (C-6)
+     - Modelo de casos de uso, §4; modelo de negocio, versión 2.0
+     - Corregido en §2 (inconsistencia documental; el estado candidato no cambia)
+   * - H8 no tenía capacidad en el modelo de capacidades
+     - Modelo de capacidades hasta la 1.0.0
+     - Relacionado con C19 (candidata)
+   * - El procesamiento local de H5 necesita administrar recursos de procesamiento, pero C09 (recursos) se definió para H1 y SUP-P10 está propuesto
+     - Modelo de capacidades, §6 y §7
+     - Propuesta: decidir si SUP-P10 entra con H5; no afecta a E3
+   * - §4 propone el periodo inicial de Windows en la primera entrega, mientras el acceso comercial (C18, UC-41) está en H9
+     - §3 y §4 de este documento
+     - Propuesta: al aprobar §4, decidir si la parte de Windows de C18 se adelanta o si la primera entrega se publica sin periodo inicial; depende de D-25 y D-27
+   * - H2 a H4 dicen «mismos contratos públicos» pero no qué capacidades son esenciales en cada contexto
+     - §3; OBJ-03 sin medida
+     - Pendiente de cualificación con la viabilidad móvil
+   * - H7 ordena la organización, cuyo modelo depende del análisis del dominio (visión, §9)
+     - :doc:`Modelo conceptual </analysis/domain-model>`
+     - Sin cambio de horizonte; su contenido se decide con el modelo conceptual
+

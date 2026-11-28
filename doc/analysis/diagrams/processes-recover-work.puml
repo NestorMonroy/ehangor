@@ -1,0 +1,34 @@
+@startuml
+' Modelo de procesos, §4. Pregunta de análisis: ¿cómo se conserva y se
+' retoma el trabajo cuando una interrupción lo detiene, y qué parte de esa
+' respuesta existe hoy? Nivel: comportamiento del producto. La interrupción
+' es un suceso externo (cierre, corte de energía, fallo del equipo).
+skinparam shadowing false
+
+|ehangor|
+start
+:Ejecuta trabajos de la cola;
+:Interrupción: cierre, corte\nde energía o fallo del equipo;
+|Usuario|
+:Vuelve a ejecutar la cola;
+|ehangor|
+:Detectar los trabajos interrumpidos (UC-06);
+if (¿El resultado final ya existe?) then (sí)
+  :Publicarlo sin volver a pedirlo al sitio\n(UC-06 A4; defecto abierto R-25);
+else (no)
+  if (¿Hay una parte ya obtenida y compatible?) then (sí)
+    :Reanudar desde lo obtenido;
+  else (no)
+    :Volver a obtener desde el principio;
+  endif
+endif
+:El trabajo continúa sin repetir lo hecho;
+if (¿El Usuario quiere proteger o trasladar la cola?) then (sí)
+  |Usuario|
+  :Pide un respaldo o una exportación\n(UC-23 parcial, UC-22 sin implementar);
+  |ehangor|
+  :Producir una copia coherente\no un formato de intercambio;
+else (no)
+endif
+stop
+@enduml

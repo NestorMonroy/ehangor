@@ -80,7 +80,7 @@ Qué se hace con cada autoridad afectada por la 1.1.1, sin sustituciones destruc
 
 .. document-disposition:start
 
-Archivos: **306**.
+Archivos: **312**.
 
 .. list-table::
    :header-rows: 1
@@ -97,8 +97,8 @@ Archivos: **306**.
      - 0
      - 2
    * - analysis
-     - 7
-     - 0
+     - 13
+     - 6
      - 6
      - 1
    * - architecture
@@ -147,8 +147,8 @@ Archivos: **306**.
      - 14
      - 2
    * - **Total**
-     - **306**
-     - 48
+     - **312**
+     - 54
      - 242
      - 16
 
@@ -191,7 +191,7 @@ Archivos: **306**.
      - Consolidado en la instrucción ehangor 1.0.0. La lista de actores sigue siendo autoridad …
      - —
      - 9
-     - 2
+     - 5
      - ``MOVE``
      - ``doc/analysis/actors.rst``
      - ``CONVERTED``
@@ -218,21 +218,105 @@ Archivos: **306**.
      - reStructuredText
      - Consolidado en la instrucción ehangor 1.0.0 (§41)
      - —
-     - 10
-     - 0
+     - 14
+     - 2
      - ``MOVE``
      - ``doc/analysis/capabilities.rst``
      - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - Ruta fija en el verificador
      - Mismas poblaciones y tablas generadas del verificador antes y después
+   * - ``analysis/diagrams/processes-obtain-content.puml``
+     - Fuente PlantUML de un diagrama citado en analysis/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§62, §66): diagrama de análisis en PlantUML
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/processes-obtain-content.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``analysis/diagrams/processes-obtain-content.svg``
+     - SVG generado de diagrams/processes-obtain-content.puml, citado con figure en analysis/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§62, §66): diagrama de análisis en PlantUML
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/processes-obtain-content.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``analysis/diagrams/processes-recover-work.puml``
+     - Fuente PlantUML de un diagrama citado en analysis/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§62, §66): diagrama de análisis en PlantUML
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/processes-recover-work.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``analysis/diagrams/processes-recover-work.svg``
+     - SVG generado de diagrams/processes-recover-work.puml, citado con figure en analysis/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§62, §66): diagrama de análisis en PlantUML
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/processes-recover-work.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``analysis/diagrams/system-context-overview.puml``
+     - Fuente PlantUML de un diagrama citado en analysis/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§62, §66): diagrama de análisis en PlantUML
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/system-context-overview.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``analysis/diagrams/system-context-overview.svg``
+     - SVG generado de diagrams/system-context-overview.puml, citado con figure en analysis/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§62, §66): diagrama de análisis en PlantUML
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/system-context-overview.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
    * - ``analysis/domain-model.rst``
      - Los conceptos del dominio de ehangor y sus relaciones, sin atributos técnicos, tipos ni tablas.
      - Canónica
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.0.0 (§42)
      - —
-     - 9
+     - 13
      - 2
      - ``MOVE``
      - ``doc/analysis/domain-model.rst``
@@ -261,7 +345,7 @@ Archivos: **306**.
      - Nuevo en la instrucción ehangor 1.0.0 (§39)
      - —
      - 9
-     - 2
+     - 3
      - ``MOVE``
      - ``doc/analysis/processes.rst``
      - ``CONVERTED``
@@ -274,8 +358,8 @@ Archivos: **306**.
      - reStructuredText
      - Consolidado en la instrucción ehangor 1.0.0 a partir del modelo de casos de uso, la …
      - —
-     - 7
-     - 5
+     - 8
+     - 10
      - ``MOVE``
      - ``doc/analysis/system-context.rst``
      - ``CONVERTED``
@@ -316,7 +400,7 @@ Archivos: **306**.
      - reStructuredText
      - Borrador para revisión (versión 2: vocabulario corregido)
      - —
-     - 6
+     - 7
      - 16
      - ``MOVE``
      - ``doc/architecture/02-flows-persistence-and-operations.rst``
@@ -904,7 +988,7 @@ Archivos: **306**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 7
+     - 9
      - 39
      - ``UPDATE``
      - ``doc/architecture/decisions/index.rst``
@@ -1296,8 +1380,8 @@ Archivos: **306**.
      - reStructuredText
      - El modelo comercial de §3 está aprobado; las condiciones de §4 están pendientes y no se …
      - —
-     - 9
-     - 2
+     - 10
+     - 5
      - ``MOVE``
      - ``doc/business/business-model-and-case.rst``
      - ``CONVERTED``
@@ -1311,7 +1395,7 @@ Archivos: **306**.
      - Todos los objetivos son candidatos: se identificaron en esta instrucción a partir de …
      - —
      - 9
-     - 2
+     - 9
      - ``MOVE``
      - ``doc/business/business-objectives.rst``
      - ``CONVERTED``
@@ -1338,7 +1422,7 @@ Archivos: **306**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.0 (§39–§42 y §53–§57): elaborado con evidencia existente; ninguna necesidad validada por usuarios
      - —
-     - 2
+     - 4
      - 7
      - ``PRESERVE``
      - ``doc/business/stakeholders-and-needs.rst``
@@ -1380,7 +1464,7 @@ Archivos: **306**.
      - reStructuredText
      - Registro de la instrucción ehangor 1.0.0 (§67 a §72), comprobado el 2026-11-27 contra …
      - —
-     - 5
+     - 6
      - 1
      - ``MOVE``
      - ``doc/engineering/dependency-register.rst``
@@ -2654,8 +2738,8 @@ Archivos: **306**.
      - reStructuredText
      - Orientación aprobada; sin fechas. Los horizontes ordenan por valor y dependencia; no son …
      - —
-     - 12
-     - 2
+     - 14
+     - 4
      - ``MOVE``
      - ``doc/product/product-roadmap.rst``
      - ``CONVERTED``
@@ -2668,7 +2752,7 @@ Archivos: **306**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 6
+     - 7
      - 10
      - ``MOVE``
      - ``doc/product/vision.rst``
@@ -2780,7 +2864,7 @@ Archivos: **306**.
      - reStructuredText
      - Vigente
      - —
-     - 12
+     - 13
      - 5
      - ``MOVE``
      - ``doc/project-management/governance.rst``
@@ -3410,7 +3494,7 @@ Archivos: **306**.
      - reStructuredText
      - Todos candidatos, identificados en la instrucción ehangor 1.0.0 (§29) a partir de la …
      - —
-     - 6
+     - 7
      - 1
      - ``MOVE``
      - ``doc/requirements/business-requirements.rst``
@@ -3424,7 +3508,7 @@ Archivos: **306**.
      - reStructuredText
      - No declarado en la cabecera
      - ``tests/tools/requirements/test_rst_negative_cases.py``
-     - 47
+     - 48
      - 4
      - ``MOVE``
      - ``doc/requirements/business-rules.rst``
@@ -3620,7 +3704,7 @@ Archivos: **306**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 12
+     - 13
      - 28
      - ``MOVE``
      - ``doc/requirements/supplementary-specification.rst``

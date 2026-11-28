@@ -1,0 +1,49 @@
+@startuml
+' Modelo de procesos, §3. Pregunta de análisis: ¿qué actividades llevan de
+' la intención del Usuario a un resultado propio y verificado, quién responde
+' de cada una, qué decisiones las bifurcan y qué ocurre ante una condición
+' externa? Nivel: proceso del usuario y comportamiento del producto; no es una
+' secuencia técnica. Las actividades marcadas «sin implementar» están
+' aceptadas pero no existen en la línea base.
+skinparam shadowing false
+
+|Usuario|
+start
+:Tiene una URL y unas preferencias;
+if (¿Quiere consultar antes de pedir?) then (sí)
+  |ehangor|
+  :Mostrar lo que contiene\n(UC-15; sin implementar);
+  |Usuario|
+else (no)
+endif
+:Pide obtener el contenido (UC-02);
+|ehangor|
+:Registrar la petición en la cola;
+if (¿La URL contiene varios contenidos?) then (sí)
+  :Expandir en un trabajo por contenido (UC-04);
+else (no)
+endif
+fork
+  repeat
+    :Obtener un contenido (UC-03);
+    |Sitio de medios|
+    :Entregar el contenido\no restringir el acceso;
+    |ehangor|
+    if (¿Condición externa\no de almacenamiento?) then (sí)
+      :Conservar el trabajo sin gastar intentos\n(UC-11, UC-17; sin implementar);
+      :Esperar a que la condición desaparezca;
+    elseif (¿Fallo propio del contenido?) then (sí)
+      :Registrar el fallo con una causa comprensible;
+    else (no)
+      :Verificar y publicar el resultado\n(UC-26; verificación estructural sin implementar);
+    endif
+  repeat while (¿Quedan contenidos pendientes?) is (sí)
+  -> no;
+fork again
+  |Usuario|
+  :Mientras tanto, consulta, cancela\no reintenta (proceso P2);
+end fork
+|Usuario|
+:Dispone de resultados propios y verificados\no de causas comprensibles;
+stop
+@enduml
