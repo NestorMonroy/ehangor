@@ -280,7 +280,7 @@ Ninguna cuestión pendiente puede cerrarse por análisis, por semejanza con otro
 .. _business-business-model-and-case-42-decision-regla-capacidad-y-mecanismo:
 
 4.2 Decisión comercial, regla, restricción, capacidad, requisito, mecanismo e implementación
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Siete clases que no se mezclan (1.4.0, §51). Comprender las obligaciones precede a diseñar mecanismos de suscripción, publicidad, licencias o autenticación.
 
