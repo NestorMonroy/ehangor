@@ -291,7 +291,7 @@ Posibles criterios (1.4.0, §46). **Ninguno tiene línea base ni valor objetivo*
    * - Control de recursos
      - Posibilidad de elegir dónde se procesa y cuánto recurso se usa
      - OBJ-05; OBJ-01 para la obtención (C09)
-     - Pendiente (D-28; SUP-P04 a SUP-P09 pendientes)
+     - Pendiente (D-28; SUP-P04, SUP-P07 y SUP-P08 pendientes de medición; SUP-P10 propuesto)
      - Cualificación en los equipos de destino (R-39)
    * - Interoperabilidad
      - Uso de las operaciones desde otros programas sin interpretar texto

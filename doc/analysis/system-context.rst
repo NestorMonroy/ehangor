@@ -187,7 +187,7 @@ Una responsabilidad externa no se implementa dentro de ehangor por el hecho de q
      - Elegir versiones cualificadas, localizarlas, verificarlas y diagnosticar su estado (C13)
    * - Recursos de procesamiento
      - Capacidad de cómputo, memoria y almacenamiento del equipo
-     - Respetar los límites que el Usuario fije y admitir trabajo según los recursos (C09; SUP-P04 a SUP-P10 pendientes o propuestos)
+     - Respetar los límites que el Usuario fije y admitir trabajo según los recursos (C09; SUP-P04, SUP-P07 y SUP-P08 pendientes de medición; SUP-P10 propuesto)
    * - Canales de distribución
      - Sus políticas de contenido, compras y privacidad
      - Cumplirlas al publicar (SUP-C12, SUP-C13)
