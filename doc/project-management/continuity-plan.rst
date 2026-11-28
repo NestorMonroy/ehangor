@@ -478,7 +478,7 @@ Cada pendiente remite a su registro canónico; esta tabla no crea un segundo sis
      - Evidencia o brecha
    * - Raíz documental configurable en los verificadores
      - Cumplida
-     - ``DOCUMENTATION_ROOT`` y ``--documentation-root``, con pruebas bajo ``doc`` y ``doc``
+     - ``DOCUMENTATION_ROOT`` y ``--documentation-root``, con pruebas bajo ``docs/source`` y ``doc``
    * - Detector de entradas rotas y huérfanos que lea MyST y RST
      - Cumplida
      - ``tools/documentation/check_toctree.py`` (23 pruebas, 3 controles de anulación)

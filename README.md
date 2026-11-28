@@ -43,7 +43,7 @@ Las verificaciones son: formato, lint, tipos, arquitectura (import-linter), mode
 
 ## Documentación
 
-La documentación está en [`doc/`](doc/index.rst) (Markdown con MyST) y se construye con Sphinx y Furo:
+La documentación está en [`doc/`](doc/index.rst) (reStructuredText; el material de terceros de `knowledge-base/references/` conserva su Markdown original, que Sphinx lee con MyST) y se construye con Sphinx y Furo:
 
 ```shell
 uv run sphinx-build -W --keep-going -b html doc doc/_build/html

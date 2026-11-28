@@ -6,7 +6,7 @@ Normativa
 
 :Responsabilidad: autoridad normativa propia de ehangor: distinguir las piezas normativas, fijar el contrato que cumple cada estándar y cómo se verifica cada una de sus condiciones, y catalogar los estándares vigentes o propuestos con la necesidad que satisface cada uno.
 :Estado: propuesta normativa establecida en la instrucción ehangor 1.2.0 (§55 a §59) y revisada individualmente en la 1.2.1 (§50 a §56, §99 y §100): vocabulario de estados (§7), población de condiciones (§8), estado de cada estándar (§9), condiciones automatizables (§10) y decisiones pendientes (§11); reconciliada con la 1.3.0 (§45 a §56 y §113), 2026-11-28: disposiciones autorizadas separadas de las propuestas en cada decisión (§11), RF11, RQ12 y RQ13 (§8) y protección efectiva de ramas (DN-09). **Ningún estándar está aprobado como conjunto.** Un estándar rige entero desde su aprobación por el Responsable; hasta entonces orienta el trabajo. Las condiciones cuya fuente es una disposición autorizada por el Responsable en una instrucción (1.3.0, §49 y §50) obligan por esa disposición, no por la aprobación del estándar, y se identifican en el §11. La aprobación no cambia por publicar un commit (:ref:`gestión de configuración, §6 <standards-configuration-management-6-criterios-de-gestion-de-configuracion-57>`).
-:Ubicación: ``doc/standards/``, dentro de la raíz documental ``doc/`` (trasladada desde ``docs/source/standards/`` en la instrucción 1.3.0, §76); no es una segunda raíz. Se trasladó con el resto del árbol según la :ref:`estrategia documental <engineering-documentation-strategy-16-separacion-de-cambios-111-62>`.
+:Ubicación: ``doc/standards/``, dentro de la raíz documental ``doc/`` (el directorio de normativa se trasladó desde ``docs/source/standards/`` con el resto del árbol en la instrucción 1.3.0, §76); no es una segunda raíz. Se trasladó con el resto del árbol según la :ref:`estrategia documental <engineering-documentation-strategy-16-separacion-de-cambios-111-62>`.
 
 .. _standards-index-1-que-gobierna-y-que-no:
 
@@ -799,7 +799,7 @@ Correspondencia entre las decisiones autorizadas y las condiciones que respaldan
    * - Decisión autorizada
      - Condiciones o apartados que respalda
    * - Raíz ``doc/`` y eliminación de ``source/`` (1.3.0, §50; traslado ``docs/source/ → doc/``, §76)
-     - Alcance «objetivo ``doc/``» de la :ref:`gestión de configuración, §9 <standards-configuration-management-9-contrato-del-estandar-120-58>`, de la :ref:`representación RST, §2 <standards-rst-representation-2-alcance-y-excepciones>` y de esta normativa; el traslado del árbol, que la gestión de configuración declaraba no autorizado (corregido, DN-01)
+     - Alcance sobre la raíz ``doc/`` de la :ref:`gestión de configuración, §9 <standards-configuration-management-9-contrato-del-estandar-120-58>`, de la :ref:`representación RST, §2 <standards-rst-representation-2-alcance-y-excepciones>` y de esta normativa; el traslado del árbol, que la gestión de configuración declaraba no autorizado (corregido, DN-01)
    * - RST como formato canónico propio (§50 y §80)
      - Premisa del estándar RST; R13, cuyas excepciones coinciden con las de la 1.3.0, §80; la conversión, que el estándar RST declaraba no autorizada (corregido, DN-03)
    * - Sphinx (§50)

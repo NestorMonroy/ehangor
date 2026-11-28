@@ -12,7 +12,7 @@ Uso, desde la raíz del repositorio:
         --repository /ruta/al/clon --commit SHA --root source
         --scope base-cognitiva --scope normativa
         --data doc/knowledge-base/research/kaupamex-inventory.csv
-        --output doc/knowledge-base/research/kaupamex-inventory.md
+        --output doc/knowledge-base/research/kaupamex-inventory.rst
 
 Salidas: 0 si el CSV corresponde a la población; 1 si falta o sobra algún
 elemento, o si un estado es desconocido; 2 (sin veredicto) si no se puede leer

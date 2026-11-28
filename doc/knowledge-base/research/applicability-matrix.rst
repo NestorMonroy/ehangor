@@ -823,7 +823,7 @@ Matriz canónica de aplicabilidad
      - No requiere
      - Ahora
      - Disponible
-     - Necesidad: condición 2 del §5 de la estrategia documental. Diseño propio con raíz por argumento (``doc/`` hoy, ``doc/`` después), MyST y RST (:ref:`Thyrox, §14 <knowledge-base-research-thyrox-analysis-14-resolucion-propia-de-la-raiz-documental-y-de-la-navegacion-120-27-y-28>`). Se conserva porque es suficiente y está probado (1.3.0, §47; :ref:`Thyrox, §16 <knowledge-base-research-thyrox-analysis-16-disposicion-vigente-de-reutilizacion-130-38-39-y-45-a-47>`); en la 1.2.0 la razón de no trasladar fue la licencia, que ya no rige. Condición pendiente: conectarlo a la orquestación de gates
+     - Necesidad: condición 2 del §5 de la estrategia documental. Diseño propio con raíz por argumento (``docs/source/`` hasta la 1.3.0, ``doc/`` desde entonces), MyST y RST (:ref:`Thyrox, §14 <knowledge-base-research-thyrox-analysis-14-resolucion-propia-de-la-raiz-documental-y-de-la-navegacion-120-27-y-28>`). Se conserva porque es suficiente y está probado (1.3.0, §47; :ref:`Thyrox, §16 <knowledge-base-research-thyrox-analysis-16-disposicion-vigente-de-reutilizacion-130-38-39-y-45-a-47>`); en la 1.2.0 la razón de no trasladar fue la licencia, que ya no rige. Condición pendiente: conectarlo a la orquestación de gates
    * - 29
      - ``check_requirements_model.py`` (enlaces y anclas) y construcción con ``-W``
      - ``DEFER`` (referencias); la sintaxis queda cubierta por ``PRESERVE`` de la construcción con el motor real

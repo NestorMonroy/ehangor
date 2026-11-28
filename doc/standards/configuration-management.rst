@@ -443,7 +443,7 @@ No se introduce un sistema nuevo de identificadores globales: las rutas y los id
 
 **Situación medida:** de los 163 ``.md`` propios de ``docs/source/`` fuera de ``references/``, 0 incumplen la expresión de N1 (``git ls-files`` y la expresión de N1 sobre el nombre base, 2026-11-27, antes de crear esta sección). Repetida el 2026-11-28 sobre ``267451a``: 0 de 179.
 
-Reglas comprobables, para documentos propios de ``doc/`` (en la estructura objetivo, ``doc/``):
+Reglas comprobables, para documentos propios de la raíz documental ``doc/`` (desde la 1.3.0):
 
 .. list-table::
    :header-rows: 1
