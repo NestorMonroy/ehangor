@@ -11,6 +11,7 @@ iteration-plan-e3
 continuity-plan
 compliance-matrix
 repository-branches
+agent-coordination
 succession/index
 windows-validation-campaign
 iteration-plan-e1
