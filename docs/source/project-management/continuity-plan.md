@@ -77,7 +77,7 @@ La instrucción 1.1.0 propone una secuencia candidata de versiones. Se reconcili
 
 | Versión candidata | Propósito | Entrada (dependencias reales) | Contenido fundamentado por esta instrucción |
 |---|---|---|---|
-| 1.1.0 | Reconciliación y cualificación de fundamentos | Instrucción 1.0.0 cerrada | Esta instrucción ([informe](succession/report-1-1-0.md)) |
+| 1.1.0 | Reconciliación y cualificación de fundamentos | Instrucción 1.0.0 cerrada | Esta instrucción ([informe](execution-register.md#run-110)) |
 | 1.2.0 | Infraestructura normativa, documental y de verificación | Ninguna sobre Thyrox: la 1.2.0, §18, la resolvió (no es dependencia; la 1.1.1 la planteó) | Área normativa si se justifica; verificación de identidad de commit; evidencia versionada; lectura completa del principio rector y de los procedimientos de la referencia |
 | 1.3.0 | Reconciliación documental y transición a RST | 1.2.0 (verificadores) | Lector RST del verificador, detector de huérfanos, piloto en `knowledge-base/methodology/` ([estrategia documental, §5](../engineering/documentation-strategy.md#5-condiciones-para-migrar-y-para-retirar-originales)) |
 | 1.4.0 | Negocio, interesados y dominio | Aprobaciones PR-06 y PR-07 | Interesados con necesidades; objetivos y BReq aprobados; clasificación de BR |

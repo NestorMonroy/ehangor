@@ -1,6 +1,6 @@
 # Gestión del proyecto
 
-Gobernanza, riesgos, planes de iteración y registros de su ejecución. Los planes de E1 y E2, la guía de evaluación de E1, la auditoría previa a la aceptación y los resultados de T42 son registros históricos del predecesor: se conservan con el nombre de entonces.
+Gobernanza, riesgos, planes de iteración y registros de su ejecución. Cada ejecución de una instrucción operativa tiene su entrada en el [registro de ejecuciones](execution-register.md). Los planes de E1 y E2, la guía de evaluación de E1, la auditoría previa a la aceptación y los resultados de T42 son registros históricos del predecesor: se conservan con el nombre de entonces.
 
 ```{toctree}
 :maxdepth: 1
@@ -10,6 +10,7 @@ risk-list
 iteration-plan-e3
 continuity-plan
 compliance-matrix
+execution-register
 repository-branches
 agent-coordination
 succession/index
