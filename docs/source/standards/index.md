@@ -472,15 +472,16 @@ Correspondencia entre las decisiones autorizadas y las condiciones que respaldan
 
 | Elemento | Contenido |
 |---|---|
+| Estado | **Resuelta técnicamente en la 1.3.0 (§98)**, que autoriza resolver el mecanismo de renderizado documental. No es una decisión de arquitectura del producto |
 | Pregunta | ¿Cómo se construyen los modelos UML formales en PlantUML: en la construcción de Sphinx o como salida versionada junto a su fuente? |
 | Contexto | PlantUML es la herramienta preferente para UML formal (confirmada en la 1.2.0, §87). Hoy hay 22 bloques Mermaid en 10 documentos y ninguna fuente PlantUML; `sphinxcontrib.plantuml` no está en el entorno fijado. No es una decisión de arquitectura del producto |
 | Alternativas | (A) `sphinxcontrib-plantuml` en la construcción: dependencia nueva de documentación, Java, el JAR de PlantUML y Graphviz en cada entorno (incluidos el clon limpio y el `pre-push`). (B) Salida versionada como Sphinx: fuente `.puml` y SVG generados versionados, regenerados por una orden (`doc/_static/Makefile` de Sphinx `035a07c`: `plantuml -tsvg`; la figura se cita con `/_static/translation.*`); la construcción no necesita Java. (C) SVG prerenderizados con extensión propia de caché y respaldo a la extensión, como `kaupamex-docs` (`source/plantuml_cached.py`, con el JAR en `tools/plantuml.jar`) |
-| Recomendación | (B), con un control propio que compare la fuente con la copia de la fuente que el SVG lleva incrustada, y la disposición `smetana` de PlantUML, que no necesita Graphviz, cuando el diagrama lo admita |
+| Recomendación | (B), adoptada: salida versionada con control de frescura propio |
 | Justificación | Experimento aislado (abajo): (B) construye con `-W` sin Java ni dependencias nuevas, y su riesgo (SVG desactualizado) se controla sin Java porque el SVG incrusta la fuente. (A) añade Java, JAR y Graphviz a las siete verificaciones y da un **falso verde**: sin Graphviz, la construcción termina con 0 e incrusta una imagen de error. (C) añade una extensión propia y una función de *hash* que hay que mantener idénticas en dos sitios |
 | Impacto | (B): un generador o una orden documentada para regenerar, un control de frescura, la fijación de la versión de PlantUML en el procedimiento; ningún cambio en `pyproject.toml`. Los diagramas Mermaid no cambian: solo los 10 modelos UML formales candidatos, uno a uno |
-| Dependencias | DN-03 para R8; procedencia y licencia del JAR (la copia usada es GPL; PlantUML se distribuye también con otras licencias) |
-| Evidencia | Experimento aislado del 2026-11-28 en `/tmp`, fuera del repositorio (no versionado; reproducible con las órdenes del [estándar RST, §10](rst-representation.md#10-diagramas)) |
-| Actividades bloqueadas | Sustituir un diagrama Mermaid por PlantUML; condición R8 en estado pendiente |
+| Dependencias | Java y Graphviz solo para regenerar; JAR `plantuml` 1.2026.10 (GPL, no versionado; adquisición idempotente fuera del repositorio con `tools.documentation.diagrams.acquire_plantuml`, verificada por SHA-256 contra Maven Central); DN-03 para R8 |
+| Evidencia | Experimento aislado de la 1.2.1 (JAR no cualificado) y mecanismo de la 1.3.0 (`3283e54`, `9a2e5e7`): una sola invocación de Java por lote, sello de fuente, JAR y Graphviz, rechazo de imágenes de error (incluida la salida con código 0 sin Graphviz) y de SVG sin correspondencia; adaptado de kaupamex-docs `8fa9ef9` (`scripts/prerender_plantuml.py` y `source/plantuml_cached.py`), cuya heurística dejó versionadas 3 imágenes de error que el control nuevo detecta. Alternativas descartadas: (A) por exigir Java, JAR y Graphviz en las siete verificaciones y por el falso verde demostrado; (C) caché con *hash* duplicado |
+| Actividades bloqueadas | Ninguna. Desbloqueadas: sustituir uno a uno los modelos UML formales candidatos; R8 |
 | Actividades que continúan | Modelos en Mermaid; preparación del control de frescura; lector RST |
 
 ### DN-09. Protección de `main` y `develop` en GitHub

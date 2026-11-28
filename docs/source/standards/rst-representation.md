@@ -99,7 +99,7 @@ No se usan tablas de rejilla dibujadas a mano: son difíciles de mantener y de c
 | Clase | Directiva | Situación |
 |---|---|---|
 | Procesos, flujos, contexto, planificación | `.. mermaid::` | `sphinxcontrib-mermaid` 1.0.0 está en `uv.lock`; `mermaid_version = "11.4.1"` en `conf.py` |
-| Modelos UML formales (clases, estados, secuencias) | PlantUML, herramienta preferente (instrucción 1.2.0, §87) | **Pendiente de decisión** ([DN-08](index.md#dn-08-mecanismo-de-representación-y-construcción-de-plantuml-121-99)): `sphinxcontrib.plantuml` no está instalado en el entorno fijado (`ModuleNotFoundError`). Hasta entonces los modelos siguen en Mermaid |
+| Modelos UML formales (clases, estados, secuencias) | PlantUML, herramienta preferente (instrucción 1.2.0, §87; 1.3.0, §50) | **Decidido** ([DN-08](index.md#dn-08-mecanismo-de-representación-y-construcción-de-plantuml-121-99)): fuente `.puml` y SVG versionado junto a ella, generado con `python -m tools.documentation.diagrams.render_diagrams` (PlantUML 1.2026.10 fijado por SHA-256, Graphviz) y citado con `figure`; la construcción no necesita Java; `tools.documentation.diagrams.check_diagrams` verifica existencia, formato, ausencia de imagen de error, fuente incrustada, sello y versión. Los diagramas Mermaid existentes no se transforman automáticamente (1.3.0, §92) |
 
 La fuente del diagrama es editable y está en el documento o junto a él; nunca solo una imagen generada.
 
@@ -119,6 +119,8 @@ La fuente del diagrama es editable y está en el documento o junto a él; nunca 
 
 Referencias: Sphinx versiona `doc/_static/translation.puml` con `translation.svg` y `translation.png` generados por `doc/_static/Makefile` (`plantuml -tsvg $<`) y los cita con `.. figure:: /_static/translation.*` en `doc/usage/advanced/intl.rst` (`035a07c`); no tiene control de frescura. `kaupamex-docs` usa `sphinxcontrib.plantuml` y una extensión propia de caché (`source/plantuml_cached.py`, `8fa9ef9`) que sirve SVG prerenderizados y exige mantener idéntica una función de *hash* en dos archivos. La comparación y la recomendación están en la ficha DN-08.
 
+
+**1.3.0 (DN-08 resuelta).** La prueba se repitió con fuente oficial el 2026-11-28: Maven Central, `plantuml` 1.2026.10, SHA-256 igual al `.sha256` publicado y firma `.asc` válida (clave «PlantUML JAR Signing Key», huella `C08C18EE1706DB378BD993C8019586D44BD80213`, no certificada por terceros: el ancla es la suma publicada). El límite (1) del experimento de la 1.2.1 queda resuelto para el JAR fijado; el JAR de GitHub Releases, con otro SHA-256 y sin suma publicada accesible, se rechaza. Límites vigentes: igualdad de bytes no garantizada entre entornos (fuentes de Java, Graphviz del sistema, anotado en el sello); una sola sección `@startuml` sin `!include` por fuente; las marcas de error son textos y se revalidan al cambiar la versión fijada. Evidencia: commits `3283e54` y `9a2e5e7`; pruebas en `tests/tools/documentation/diagrams/`.
 ## 11. Plantillas
 
 Las plantillas metodológicas ([`templates/`](templates/index.md)) muestran la estructura de un producto de trabajo **dentro de un bloque** `.. code-block:: rst`, de modo que sus etiquetas y sus campos de ejemplo no se convierten en etiquetas reales del proyecto (las etiquetas son globales, §5). Las plantillas de presentación de Sphinx (HTML con Jinja) irían en `_templates/` de la raíz documental; no se mezclan (§75).
