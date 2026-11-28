@@ -1,0 +1,47 @@
+@startuml
+' Modelo de casos de uso de la validación, §3 Diagrama: la herramienta de
+' validación, sus actores y los sistemas con los que se comunica (ehangor
+' es aquí un actor secundario: el sistema que se valida).
+skinparam shadowing false
+skinparam usecase {
+  BackgroundColor<<focal>> #DCE8FB
+  BorderColor<<focal>> #1E3A8A
+}
+skinparam actor {
+  BorderColor<<external>> #64748B
+  FontColor<<external>> #475569
+}
+hide stereotype
+left to right direction
+
+actor "Evaluador" as Evaluator
+actor "Analista" as Analyst <<external>>
+actor "ehangor" as Program <<external>>
+actor "Sitio de medios local" as LocalMediaSite <<external>>
+actor "Media site" as MediaSite <<external>>
+
+rectangle "Herramienta de validación" {
+  usecase "VUC-01 Open a validation run" as OpenRun
+  usecase "VUC-02 Resume a run and its queue" as ResumeRun
+  usecase "VUC-03 Run the suites" as RunSuites
+  usecase "VUC-04 Run a block with automatic checks" as RunBlock <<focal>>
+  usecase "VUC-05 Serve local test media" as ServeLocalMedia <<focal>>
+  usecase "VUC-06 Check access to the real site" as CheckSiteAccess
+  usecase "VUC-07 Package the evidence" as PackageEvidence
+  usecase "VUC-08 Summarize the results" as SummarizeResults
+}
+
+Evaluator --> OpenRun
+Evaluator --> ResumeRun
+Evaluator --> RunSuites
+Evaluator --> RunBlock
+Evaluator --> ServeLocalMedia
+Evaluator --> PackageEvidence
+RunBlock .> CheckSiteAccess : <<include>>
+PackageEvidence .> SummarizeResults : <<include>>
+RunBlock --> Program
+RunSuites --> Program
+RunBlock --> LocalMediaSite
+CheckSiteAccess --> MediaSite
+PackageEvidence --> Analyst
+@enduml
