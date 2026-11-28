@@ -243,7 +243,7 @@ La 1.2.0 contó 23 condiciones como «automáticas»; la instrucción 1.2.1 las 
 | N4 (nombre–título) | No: 0 de 38 ADR y 0 de 41 UC con número distinto en nombre y título | Unicidad en V2 | Ninguna | — |
 | N7 | No: ningún nombre base borrado reaparece para otro archivo (salvo `index.md`, `__init__.py`, `conftest.py`) | Ninguno | Ninguna | — |
 | G1 | Sí, conocido: 3 ramas remotas sin tipo (`analyze-libvlcsharp-android`, `close-qualification-gaps`, `instruction-1-1-0`; `git ls-remote --heads origin`) | Ninguno | Ninguna: su borrado depende de G17 (HTTP 403); un control no lo resolvería | — |
-| G5 | Sin evidencia de reescritura; `main` y `develop` sin protección en GitHub (API, `protected: false`) | `pre-push` no lo comprueba | Decisión DN-09 (externa), no control propio | Decisión |
+| G5 | Sin evidencia de reescritura; `main` y `develop` sin protección en GitHub (API, `protected: false`) ni *rulesets* (2026-11-28, DN-09) | `pre-push` no lo comprueba | Decisión DN-09 (externa), no control propio | Decisión |
 | P1 | No: `git merge-base --is-ancestor origin/main origin/develop` = 0 | Orden del procedimiento | Ninguna | — |
 | G8 | No: las ramas `ws/*` de la 1.2.0 son antecesoras de `develop` (registro de ramas) | Orden del procedimiento | Ninguna | — |
 | G10 | No: 90 de 90 commits de todas las referencias con el par vigente | Ninguno | Ninguna | — |
@@ -487,13 +487,14 @@ Correspondencia entre las decisiones autorizadas y las condiciones que respaldan
 
 | Elemento | Contenido |
 |---|---|
-| Pregunta | ¿Se activa en GitHub una protección que impida el *push* forzado y el borrado de `main` y `develop`? |
-| Contexto | G5 y G9 dependen hoy solo de la disciplina y del `pre-push`, que `--force` no evita si alguien lo usa; la API de GitHub devuelve `protected: false` para `main` y `develop` (`gh api repos/NestorMonroy/ehangor/branches/<rama>`, 2026-11-28). Es una condición externa al repositorio |
-| Alternativas | (a) Activar la protección contra *push* forzado y borrado, sin exigir CI ni revisiones; (b) mantener la situación y registrar G9 como externa no verificada |
+| Pregunta | ¿Se activa en GitHub una protección que impida el *push* forzado, la reescritura de historia y el borrado de `main` y `develop`? |
+| Contexto | G5 y G9 dependen solo de la disciplina y del `pre-push`, que `--force` no evita si alguien lo usa. Es una condición externa al repositorio. La 1.3.0 (§113) fija la dirección: impedir *push* forzado, reescritura de historia, eliminación accidental e integraciones que omitan verificaciones necesarias, sin aprobaciones obligatorias que impidan la ejecución autónoma autorizada, y sin modificar la configuración remota si el entorno no tiene permisos |
+| Configuración efectiva (2026-11-28, 05:08 UTC, consultas de solo lectura) | `gh api repos/NestorMonroy/ehangor/branches/main` y `…/branches/develop`: `"protected": false`, `"protection": {"enabled": false, …}` (código 0). `gh api repos/NestorMonroy/ehangor/branches/<rama>/protection`: HTTP 403 «Resource not accessible by integration» (código 1) en las dos ramas: la credencial del entorno no puede leer ni cambiar la protección clásica, aunque `gh api repos/NestorMonroy/ehangor` informa `permissions.admin: true`. `gh api repos/NestorMonroy/ehangor/rulesets` (también con `includes_parents=true`), `…/rules/branches/main` y `…/rules/branches/develop`: `[]` (código 0): ningún *ruleset* aplica. Repositorio público, rama por omisión `main`. **No hay protección efectiva**; no se modificó nada |
+| Alternativas | (a) Un *ruleset* del repositorio sobre `main` y `develop` con las reglas `deletion` (impide borrarlas) y `non_fast_forward` (impide el *push* forzado y, con él, la reescritura de historia publicada), sin reglas de *pull request*, aprobaciones ni comprobaciones de estado; (b) la protección clásica con `allow_force_pushes: false` y `allow_deletions: false`, sin revisiones obligatorias; (c) mantener la situación y registrar G9 como externa no verificada |
 | Recomendación | (a) |
-| Justificación | Cierra G9 con un control externo sin introducir CI (ADR-0021) ni cambiar el flujo |
-| Impacto | Un *push* forzado a esas ramas se rechaza en el servidor; no afecta a las ramas temporales |
-| Dependencias | Permisos de administración del repositorio (Responsable) |
-| Evidencia | Respuesta de la API citada |
-| Actividades bloqueadas | Declarar G9 verificada |
-| Actividades que continúan | Todas |
+| Justificación | Cubre la dirección del §113 en lo que el servidor puede decidir sin CI (ADR-0021): *push* forzado, reescritura y borrado. No exige aprobaciones, así que un *push* de avance rápido de una integración autorizada sigue funcionando. Frente a (b), su estado se puede comprobar desde este entorno (`…/rules/branches/<rama>` respondió; `…/protection` no), lo que permite verificar G9 sin permisos de administración. La parte «integraciones que omitan verificaciones necesarias» la cubre el `pre-push` con las siete verificaciones (G15): sin CI, el servidor no puede ejecutarlas |
+| Impacto | Un *push* forzado o un borrado de esas ramas se rechaza en el servidor; no afecta a las ramas temporales ni al flujo de integración por avance rápido o `--no-ff` (G18) |
+| Dependencias | Permisos de administración del repositorio con una credencial que los tenga (el Responsable): la del entorno recibe HTTP 403 |
+| Evidencia | Respuestas de la API citadas en «Configuración efectiva» |
+| Actividades bloqueadas | Declarar G5 y G9 verificadas por un control externo |
+| Actividades que continúan | Todas: DN-09 no bloquea la 1.3.0 (§113) |
