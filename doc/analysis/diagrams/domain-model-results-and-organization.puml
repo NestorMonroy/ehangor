@@ -1,0 +1,64 @@
+@startuml
+' Modelo conceptual, §7.2 Resultados, procedencia y organización.
+' Pregunta: ¿qué se produce, de qué procede, quién lo posee y cómo se
+' organiza sin duplicarlo? Los conceptos con borde discontinuo son
+' candidatos; sus relaciones son candidatas y no llevan cardinalidad.
+skinparam shadowing false
+skinparam class {
+  BorderStyle<<candidato>> dashed
+  BackgroundColor<<candidato>> #F5F5F5
+}
+hide circle
+hide methods
+hide empty members
+hide stereotype
+left to right direction
+
+class "Petición\n(request)" as Request
+class "Job\n(job)" as Job
+class "Contenido\n(media)" as Content
+class "Resultado\n(job output)" as Output {
+  tipo
+  obligatoriedad
+  identidad del resultado
+}
+class "Resultado derivado\n(derived result)" as DerivedResult
+class "Resultado intermedio\n(intermediate result)\ncandidato" as IntermediateResult <<candidato>>
+class "Modelo de inferencia\n(inference model)" as InferenceModel
+class "Colección\n(media collection)" as Collection {
+  nombre
+  orden de las referencias
+}
+class "Ejecución\n(execution)\ncandidato" as Execution <<candidato>>
+class "Proyecto de procesamiento\n(processing project)\ncandidato" as ProcessingProject <<candidato>>
+class "Borrador\n(draft)\ncandidato" as Draft <<candidato>>
+class "Voz\n(voice)\ncandidato" as Voice <<candidato>>
+
+Job "1" --> "1" Request : realiza (RC-04)
+Job "1" --> "0..*" Output : produce (RC-16)
+Job "0..1" -- "*" Output : posee (RC-17)
+Output "*" --> "0..1" Content : representa (RC-18)
+DerivedResult -up-|> Output : RC-20
+DerivedResult "*" --> Output : deriva de (RC-19)
+DerivedResult "*" --> Content : deriva de (RC-19)
+IntermediateResult -up-|> DerivedResult : RC-21
+Request "*" --> "0..1" InferenceModel : especifica (RC-23)
+Collection "1" o-- "*" Content : referencia (RC-24)
+Collection "1" o-- "*" Output : referencia (RC-24)
+Job ..> Execution : se realiza en (RC-22)
+Execution ..> InferenceModel : usa (RC-22, RC-23)
+ProcessingProject ..> Output : referencia (RC-25)
+ProcessingProject ..> Draft : contiene (RC-25)
+ProcessingProject ..> Job : enlaza (RC-25)
+Draft ..> DerivedResult : se publica como (RC-34)
+Voice ..> Request : se usa en (RC-33)
+
+note bottom of Collection
+  Referencias, no copias (IN-07).
+  Colecciones por elemento: pendiente (Q1).
+end note
+note right of DerivedResult
+  RC-19: 1..* entradas en total, que pueden
+  ser resultados o contenidos (BR-55 (1)).
+end note
+@enduml

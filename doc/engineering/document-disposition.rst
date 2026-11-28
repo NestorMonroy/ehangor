@@ -80,7 +80,7 @@ Qué se hace con cada autoridad afectada por la 1.1.1, sin sustituciones destruc
 
 .. document-disposition:start
 
-Archivos: **305**.
+Archivos: **311**.
 
 .. list-table::
    :header-rows: 1
@@ -97,8 +97,8 @@ Archivos: **305**.
      - 0
      - 2
    * - analysis
-     - 7
-     - 0
+     - 13
+     - 6
      - 6
      - 1
    * - architecture
@@ -147,8 +147,8 @@ Archivos: **305**.
      - 14
      - 2
    * - **Total**
-     - **305**
-     - 47
+     - **311**
+     - 53
      - 242
      - 16
 
@@ -226,6 +226,90 @@ Archivos: **305**.
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - Ruta fija en el verificador
      - Mismas poblaciones y tablas generadas del verificador antes y después
+   * - ``analysis/diagrams/domain-model-request-and-work.puml``
+     - Fuente PlantUML de un diagrama citado en analysis/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§75 a §98): vista del modelo conceptual (sustituye el bloque Mermaid)
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/domain-model-request-and-work.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``analysis/diagrams/domain-model-request-and-work.svg``
+     - SVG generado de diagrams/domain-model-request-and-work.puml, citado con figure en analysis/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§75 a §98): vista del modelo conceptual (sustituye el bloque Mermaid)
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/domain-model-request-and-work.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``analysis/diagrams/domain-model-results-and-organization.puml``
+     - Fuente PlantUML de un diagrama citado en analysis/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§75 a §98): vista del modelo conceptual (sustituye el bloque Mermaid)
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/domain-model-results-and-organization.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``analysis/diagrams/domain-model-results-and-organization.svg``
+     - SVG generado de diagrams/domain-model-results-and-organization.puml, citado con figure en analysis/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§75 a §98): vista del modelo conceptual (sustituye el bloque Mermaid)
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/domain-model-results-and-organization.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``analysis/diagrams/domain-model-work-conditions.puml``
+     - Fuente PlantUML de un diagrama citado en analysis/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§75 a §98): vista del modelo conceptual (sustituye el bloque Mermaid)
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/domain-model-work-conditions.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``analysis/diagrams/domain-model-work-conditions.svg``
+     - SVG generado de diagrams/domain-model-work-conditions.puml, citado con figure en analysis/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§75 a §98): vista del modelo conceptual (sustituye el bloque Mermaid)
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/domain-model-work-conditions.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
    * - ``analysis/domain-model.rst``
      - Los conceptos del dominio de ehangor y sus relaciones, sin atributos técnicos, tipos ni tablas.
      - Canónica
@@ -233,7 +317,7 @@ Archivos: **305**.
      - Nuevo en la instrucción ehangor 1.0.0 (§42)
      - —
      - 9
-     - 2
+     - 1
      - ``MOVE``
      - ``doc/analysis/domain-model.rst``
      - ``CONVERTED``
@@ -288,7 +372,7 @@ Archivos: **305**.
      - reStructuredText
      - Borrador para revisión
      - —
-     - 24
+     - 23
      - 16
      - ``MOVE``
      - ``doc/architecture/00-vocabulary.rst``
@@ -2654,7 +2738,7 @@ Archivos: **305**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 6
+     - 7
      - 10
      - ``MOVE``
      - ``doc/product/vision.rst``
@@ -3592,7 +3676,7 @@ Archivos: **305**.
      - reStructuredText
      - Clasificación propuesta en la instrucción ehangor 1.0.0 (2026-11-27), pendiente de …
      - —
-     - 10
+     - 9
      - 3
      - ``MOVE``
      - ``doc/requirements/requirements-classification.rst``

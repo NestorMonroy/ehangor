@@ -1,0 +1,60 @@
+@startuml
+' Modelo conceptual, §7.1 Petición y trabajo. Pregunta: ¿qué se pide, de
+' dónde procede y qué trabajo lo realiza? Conceptos del dominio sin
+' métodos, tipos técnicos ni persistencia. Cardinalidades solo conocidas o
+' inferidas (§5); las pendientes no se dibujan.
+skinparam shadowing false
+skinparam class {
+  BorderStyle<<candidato>> dashed
+  BackgroundColor<<candidato>> #F5F5F5
+}
+hide circle
+hide methods
+hide empty members
+hide stereotype
+
+class "Contenido\n(media)" as Content {
+  identidad del contenido
+}
+class "Sitio\n(site)" as Site
+class "Fuente de contenido\n(content source)" as ContentSource
+class "Playlist\n(playlist)" as Playlist
+class "Entrada de playlist\n(playlist entry)" as PlaylistEntry
+class "Suscripción de contenido\n(content subscription)" as Subscription {
+  contenido conocido
+}
+class "Petición\n(request)" as Request {
+  especificación del resultado
+  identidad de la petición
+}
+class "Operación\n(operation)" as Operation
+class "Perfil de descarga\n(download profile)" as DownloadProfile
+class "Perfil de acceso\n(access profile)" as AccessProfile
+class "Job\n(job)" as Job {
+  identidad del job
+  procedencia del job
+  intentos
+}
+class "Cola\n(queue)" as Queue {
+  intención de pausa
+}
+class "Instalación\n(installation)" as Installation
+
+Playlist -up-|> ContentSource : RC-08
+ContentSource "1" *-- "*" PlaylistEntry : descubre (RC-05)
+PlaylistEntry "1" --> "0..1" Job : se convierte en (RC-06)
+Job "0..1" --> "*" Job : origina hijos (RC-07)
+Subscription --> "1" ContentSource : sigue (RC-09)
+Subscription "1" --> "*" Content : conoce (RC-10)
+Subscription "0..1" --> "*" Job : origina (RC-11)
+Request "*" --> "0..1" Content : se refiere a (RC-01)
+Request "*" --> "0..1" ContentSource : se refiere a (RC-02)
+Request "*" --> "1" Operation : se clasifica por (RC-03)
+Request "*" --> "0..1" AccessProfile : usa el contexto de (RC-15)
+DownloadProfile ..> Request : se copia en (RC-14)
+Job "1" --> "1" Request : realiza (RC-04)
+Queue "1" o-- "*" Job : contiene (RC-12)
+Installation "1" *-- "1" Queue : tiene (RC-13)
+Job "*" --> "1" Site : pertenece a (RC-26)
+Request .. Request : duplicado, variante\no ampliación (RC-32)
+@enduml
