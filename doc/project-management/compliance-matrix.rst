@@ -147,8 +147,8 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Identidad
      - 7
      - 7
-     - 5
-     - 1
+     - 6
+     - 0
      - 0
      - 1
      - ``PENDING``
@@ -323,11 +323,11 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - FFmpeg
      - 13
      - 13
-     - 11
+     - 12
      - 0
      - 0
-     - 2
-     - ``PENDING``
+     - 1
+     - ``DEFERRED``
    * - Dependencias externas
      - 1
      - 1
@@ -558,18 +558,18 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - 1.3.0
      - 144
-     - 104
-     - 15
-     - 20
+     - 106
+     - 14
+     - 19
      - 0
      - 5
      - 0
      - 0
    * - Total
      - 689
-     - 582
-     - 42
-     - 22
+     - 584
+     - 41
+     - 21
      - 1
      - 39
      - 3
@@ -590,9 +590,9 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - ``NOT_APPLICABLE``
    * - Vigente sin cambios
      - 680
-     - 577
-     - 42
-     - 22
+     - 579
+     - 41
+     - 21
      - 1
      - 36
      - 2
@@ -658,18 +658,18 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - Implícitos, uno por obligación (658 obligaciones)
      - 658
-     - 576
-     - 18
-     - 22
+     - 578
+     - 17
+     - 21
      - 1
      - 39
      - 2
      - 0
    * - Total
      - 733
-     - 617
-     - 21
-     - 52
+     - 619
+     - 20
+     - 51
      - 1
      - 39
      - 3
@@ -1566,8 +1566,8 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Documentación explicativa en español técnico, sin traducciones artificiales, ambigüedades terminológicas ni spanglish innecesario
      - Identidad
      - ``PENDING``
-     - Los documentos propios están en español; no hay una revisión terminológica registrada que permita afirmar la ausencia de spanglish o de traducciones artificiales
-     - Pendiente de instrucciones anteriores: adoptar un criterio terminológico (no existe en ``doc/standards/``: búsqueda de «terminolog» y «spanglish» en ``d1e0363``, 2026-11-28) y ejecutar la revisión con él; la propuesta del criterio para el estándar de gestión de configuración se entregó a su propietario en la 1.3.0 (I130-108). La ausencia de criterio es una actividad no realizada, no una verificación no ejecutable
+     - Los documentos propios están en español. Criterio terminológico escrito en la 1.3.0 como condición CM14 (propuesta) de la :doc:`gestión de configuración </standards/configuration-management>`, §8 y §10; no hay todavía una revisión registrada con ese criterio que permita afirmar la ausencia de spanglish o de traducciones artificiales
+     - Pendiente de instrucciones anteriores: ejecutar la revisión documental registrada de CM14 (una muestra por área); el criterio ya existe
    * - I110-04a
      - 1.1.0, §4
      - Restricción
@@ -5862,9 +5862,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Obligación
      - Resolver las ambigüedades terminológicas que afectan a representación, lectura, identidades, referencias, contratos, estados y conversión, sin bloquear el traslado por cuestiones del análisis posterior
      - Identidad
-     - ``PARTIAL``
-     - Resueltas en ``d1e0363``: vocabulario de disposición y conversión (estrategia documental, §20), esquema de etiquetas e identidad documental (§19), significado de R1 a R15 (estándar RST, §16) y separación entre estados operativos, vigencia y veredicto (coordinación de agentes, §3)
-     - Pendiente de la instrucción actual: criterio terminológico documental: propuesta para el estándar de gestión de configuración entregada a su propietario en la 1.3.0; su adopción permite la revisión de I110-03b
+     - ``SATISFIED``
+     - Resueltas: vocabulario de disposición y conversión (estrategia documental, §20), esquema de etiquetas e identidad documental (§19), significado de R1 a R15 (estándar RST, §16), separación entre estados operativos, vigencia y veredicto (coordinación de agentes, §3) y criterio terminológico de la documentación propia (CM14, :doc:`gestión de configuración </standards/configuration-management>`, §8); las cuestiones terminológicas de negocio y dominio quedan para su análisis (§156)
+     - —
    * - I130-109
      - 1.3.0, §109
      - Restricción
@@ -5934,9 +5934,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Actividad
      - Comprobar la ubicación real de la build de FFmpeg (no basta ``.gitignore``) y, si hay una instalación administrada en el árbol, registrar la divergencia y evaluar su resolución acotada, preservando la adquisición
      - FFmpeg
-     - ``PENDING``
-     - La adquisición (``scripts/acquire_ffmpeg.py``, ADR-0038) no cambia en ``git diff b257475 d1e0363``; ``.gitignore`` excluye ``/third_party/ffmpeg/*/``
-     - Pendiente de la instrucción actual: comprobación registrada de la ubicación física de la build gestionada en el clon de trabajo y su disposición; no consta en ``d1e0363``
+     - ``SATISFIED``
+     - Ubicación medida: ``third_party/ffmpeg/n9.0.2-39-g7adfbe40dc-win64-lgpl-shared/`` (149 MB) dentro del árbol, fuera de Git por ``.gitignore`` (``git ls-files``, ``git check-ignore -v``); divergencia registrada y resolución acotada evaluada y no aplicada por cambiar la ruta que resuelve el producto (§116) en el :ref:`plan de continuidad, §12.1 <project-management-continuity-plan-12-1-ubicacion-de-la-build-de-ffmpeg-117>`; adquisición, procedencia, integridad, idempotencia y pruebas sin cambios (``git diff b257475 -- ehangor``: vacío)
+     - —
    * - I130-118
      - 1.3.0, §118
      - Restricción

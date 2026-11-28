@@ -557,3 +557,17 @@ Cada pendiente remite a su registro canónico; esta tabla no crea un segundo sis
      - DN-01 a DN-07, decisión del Responsable
 
 **Determinación (§152), contrastada por la auditoría independiente** (:doc:`registro de ejecuciones </project-management/execution-register>`, §8.3): se cumplen las condiciones técnicas del paso 1 de la :doc:`estrategia documental, §18 </engineering/documentation-strategy>`, salvo recalcular el inventario de dependencias de rutas (§14). Con ese recálculo, y con autorización expresa del Responsable para mover el árbol (la gestión de configuración no autoriza movimientos mientras no se apruebe, DN-01), la 1.3.0 podría empezar por la reorganización física (pasos 2 y 3). *(1.3.0, §50: la reorganización física y la transición a RST quedan autorizadas por la instrucción; la cabecera de la gestión de configuración ya no lo impide,* :ref:`DN-01 <standards-index-dn-01-aprobacion-de-la-gestion-de-configuracion-documental>`\ *.)* Ninguna conversión, ni siquiera un piloto, cumple todavía la estrategia, §5: falta la tabla de correspondencia de anclas (condición 3) y la conversión va después de los pasos 2 y 3. La conversión de catálogos exige además que el lector imponga R1, R2, R3, R6, R14 y R15, y que se apruebe DN-03. **No se inicia la 1.3.0.**
+
+.. _project-management-continuity-plan-12-continuidad-tras-la-1-3-0:
+
+12. Continuidad tras la 1.3.0
+-----------------------------
+
+.. _project-management-continuity-plan-12-1-ubicacion-de-la-build-de-ffmpeg-117:
+
+12.1 Ubicación de la build de FFmpeg (1.3.0, §117)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Medición (2026-11-28, clon de trabajo de la coordinación):** la build gestionada ocupa ``third_party/ffmpeg/n9.0.2-39-g7adfbe40dc-win64-lgpl-shared/`` (149 MB) **dentro del árbol del repositorio**; Git solo versiona ``third_party/ffmpeg/SOURCE.md`` (``git ls-files third_party``) y excluye la build por ``.gitignore`` (``git check-ignore -v``: regla ``/third_party/ffmpeg/*/``, línea 23). La exclusión no la saca del árbol: es una **divergencia** respecto de la dirección del §117 (los binarios fuera del árbol fuente).
+
+**Evaluación de una resolución acotada.** El producto resuelve la build en ``project_root()/third_party/ffmpeg/<build>`` (``ehangor/command_line/composition_root.py``, función ``managed_ffmpeg_directory``) y ``scripts/acquire_ffmpeg.py`` la instala ahí (ADR-0038). Moverla fuera del árbol (por ejemplo, a la carpeta de caché del usuario, como ``tools.documentation.diagrams.acquire_plantuml`` hace con el JAR de PlantUML) cambia la ruta que resuelve el producto y la de la adquisición, y obliga a revisar ADR-0038 y las pruebas de resolución: es un cambio de comportamiento del producto, aunque pequeño, que la 1.3.0 no autoriza (§116: no modificar el comportamiento funcional). **No se cambia en esta ejecución.** Alternativa recomendada para una instrucción que lo autorice: resolver la build en una carpeta de datos del usuario fuera del repositorio, conservando el manifiesto versionado, la verificación por SHA-256, la idempotencia y la opción ``ffmpeg_path``; con una regla de transición que use la ubicación antigua si existe. Procedencia, integridad, idempotencia, licencias y pruebas no cambian en la 1.3.0 (``git diff b257475 -- ehangor scripts third_party``: solo la línea de enlace de ``SOURCE.md`` y un comentario de ``scripts/windows/validation_campaign.ps1``, que el traslado documental exigía; ``ehangor/`` sin cambios).
