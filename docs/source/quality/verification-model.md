@@ -249,7 +249,6 @@ Cada corrección se anuló temporalmente en el árbol de trabajo, se ejecutó la
 | Una prueba cuenta una vez | Se cuentan todos los informes | 1 de 17 falló | 17 |
 | Población de pytest en el registro | No se pasa `--population-summary` | 1 de 7 falló | 7 |
 | Rama en el registro | `branch` siempre nulo | 1 de 7 falló | 7 |
-
 | Tabla de correspondencia aceptada por `check_compliance.py` (cambio de comportamiento hecho dentro del merge `2a8922c`) | `correspondence()` anulada | 2 de 2 parametrizaciones de la prueba nueva fallaron y la matriz real dio 60 problemas (33 + 27 apartados de la tabla) | Medido por la auditoría de la 1.2.1 fuera del árbol (corrección C6); no se había registrado |
 | `check_report_identity.py` (1.2.1, agente de registros) | Ignorar la versión; ignorar el término; sin filtro de extensión; sin rechazo con código 2; sin exclusión de terceros | 3, 1, 3, 2 y 1 de las 9 funciones de prueba fallaron (23 casos recogidos con la parametrización) | 9 funciones correctas, 23 casos (medido por su responsable; registrado aquí a petición de la coordinación) |
 | Reglas R1 a R18 del verificador de cumplimiento (1.2.1, §96; agente de obligaciones) | Cada regla anulada por separado | Fallo previo: 50 problemas con la matriz anterior; cada regla anulada hace fallar entre 2 y 8 pruebas; sobre la matriz real, I120-05a `NONCOMPLIANT` falla por AC-01 y sin la tabla de cambios hay 7 referencias ausentes | 141/141 (medido por su responsable) |
