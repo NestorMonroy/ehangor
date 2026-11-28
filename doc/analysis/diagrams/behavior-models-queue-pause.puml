@@ -1,0 +1,18 @@
+@startuml
+' Modelos de comportamiento, §1.5 Pausa de la cola (brecha G-01,
+' redefinida). Pregunta: ¿qué estado propio tiene la cola? Solo la intención
+' de pausa del Usuario (BR-10, BR-42, UC-14), sin implementar. La ventana,
+' las condiciones externas y los recursos deciden la elegibilidad de cada
+' job; no son estados de la cola (análisis §13.13).
+skinparam shadowing false
+hide empty description
+
+state "Sin pausa" as Active
+state "En pausa" as Paused
+Paused : no se envían jobs;\nlos que están en curso terminan\no se interrumpen (pausa inmediata)
+
+[*] --> Active
+Active --> Paused : QT-01 pausar (UC-14)
+Paused --> Active : QT-02 continuar (UC-14)
+Paused --> Paused : QT-03 cierre, reinicio, interrupción\no apagado: se conserva (BR-42)
+@enduml

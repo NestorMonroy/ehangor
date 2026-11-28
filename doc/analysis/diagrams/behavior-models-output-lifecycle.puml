@@ -1,0 +1,26 @@
+@startuml
+' Modelos de comportamiento, §1.4 Ciclo de vida de un resultado (brecha
+' G-02). Pregunta: ¿qué condiciones atraviesa un resultado pedido, desde que
+' su job empieza a producirlo hasta que deja de existir? Estados de BR-29;
+' ninguno está implementado (hoy solo existe output_path). Línea discontinua:
+' transición inferida, sin regla que la enuncie.
+skinparam shadowing false
+hide empty description
+
+state "En proceso" as InProgress
+state "Publicado" as Published
+state "Fallido" as Failed
+state "Ausente\n(opcional no disponible)" as Absent
+state "Desaparecido después" as Disappeared
+state "No verificable" as Unverifiable
+
+[*] --> InProgress : RT-01 el job admitido\nempieza a producirlo
+InProgress --> Published : RT-02 publicación atómica en su ruta,\npropio y verificado (BR-30, BR-38)
+InProgress --> Failed : RT-03 falla su producción
+InProgress --> Absent : RT-04 [opcional] el sitio no lo ofrece
+Failed --> InProgress : RT-05 reintento o recuperación:\nsolo se produce lo que falta
+Published --> Published : RT-06 mover (BR-52)
+Published --> Disappeared : RT-07 no está al consultar (UC-25 A3)
+Published -[dashed]-> Unverifiable : RT-08 la comprobación\nde su tipo no es posible
+Published --> [*] : RT-09 eliminar, solo si es propio (UC-25 A1)
+@enduml

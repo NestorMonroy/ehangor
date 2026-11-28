@@ -251,7 +251,7 @@ Ningún término se borra ni se mueve: el vocabulario de diseño los conserva co
      - ``job status``
      - Condición del ciclo de vida de un job: pendiente, en ejecución, cancelación solicitada, completado, fallido, cancelado, omitido
      - Elegibilidad; estado de un resultado; estado de la cola
-     - :ref:`Comportamiento, §2 <analysis-behavior-models-1-modelos-de-estados>`; BR-14
+     - :ref:`comportamiento, §1.3 <analysis-behavior-models-13-ciclo-de-vida-del-job>`; BR-14
      - Aprobado
    * - Intentos
      - ``attempt_count`` (propiedad)

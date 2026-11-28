@@ -1,0 +1,20 @@
+@startuml
+' Modelos de comportamiento, §1.6 Acceso comercial en Android e iOS (brecha
+' G-03). Pregunta: ¿qué estados comerciales fija el modelo aprobado? Solo lo
+' aprobado; en Windows, lo que ocurre al terminar el periodo inicial está
+' pendiente (D-27) y no se dibuja. Ninguna transición cambia el estado de un
+' job ni los datos del Usuario (BR-54). Línea discontinua: depende de UC-41,
+' candidato.
+skinparam shadowing false
+hide empty description
+
+state "Periodo inicial" as Trial
+Trial : 15 días, sin publicidad
+state "Con publicidad" as WithAds
+state "Modalidad sin publicidad" as AdFree
+
+[*] --> Trial : CT-01 inicio del periodo\n(momento pendiente: D-25, D-27)
+Trial --> WithAds : CT-02 vencen los 15 días
+Trial -[dashed]-> AdFree : CT-03 adquisición confirmada
+WithAds -[dashed]-> AdFree : CT-03 adquisición confirmada
+@enduml

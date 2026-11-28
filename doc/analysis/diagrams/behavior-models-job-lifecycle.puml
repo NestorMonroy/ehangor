@@ -1,0 +1,36 @@
+@startuml
+' Modelos de comportamiento, §1.3 Ciclo de vida del job (dimensión: estado
+' del dominio). Pregunta: ¿qué condiciones significativas atraviesa un job y
+' qué sucesos lo hacen cambiar? Reúne el código (job_lifecycle.py, job.py,
+' purge_finished_jobs.py) y las reglas aprobadas. Línea discontinua:
+' transición aceptada sin implementar. La elegibilidad, la pausa y la
+' condición externa no son estados (análisis §13.13).
+skinparam shadowing false
+hide empty description
+
+state "Pendiente\n(PENDING)" as PENDING
+state "En ejecución\n(RUNNING)" as RUNNING
+state "Cancelación solicitada\n(CANCELLATION_REQUESTED)" as CANCELLATION_REQUESTED
+state "Completado\n(COMPLETED)" as COMPLETED
+state "Fallido\n(FAILED)" as FAILED
+state "Cancelado\n(CANCELLED)" as CANCELLED
+state "Omitido\n(SKIPPED)" as SKIPPED
+
+[*] --> PENDING : T-01 encolar; entrada disponible
+[*] --> SKIPPED : T-02 entrada duplicada\no no disponible
+PENDING --> RUNNING : T-03 admitido\n[elegible y con recursos]
+PENDING --> CANCELLED : T-04 cancelar
+RUNNING --> COMPLETED : T-05 [obligatorios publicados]
+RUNNING --> FAILED : T-06 falla un obligatorio
+RUNNING --> CANCELLATION_REQUESTED : T-07 cancelar
+RUNNING --> PENDING : T-08a recuperado al arrancar;\nT-08b la URL es un solo contenido
+RUNNING -[dashed]-> PENDING : T-08c aplazado por\nuna condición externa
+RUNNING --> SKIPPED : T-09 el contenido\nresulta duplicado
+CANCELLATION_REQUESTED --> CANCELLED : T-10 worker detenido\no recuperado al arrancar
+CANCELLATION_REQUESTED --> COMPLETED : T-11 terminó antes\nde ver la cancelación
+FAILED --> PENDING : T-12 reintentar (+1 intento)
+CANCELLED --> PENDING : T-13 reintentar (+1 intento)
+COMPLETED --> [*] : T-14 purgar
+CANCELLED --> [*] : T-15 purgar
+SKIPPED --> [*] : T-16 purgar con su playlist
+@enduml
