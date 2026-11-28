@@ -4,9 +4,9 @@
 Modelo de negocio, caso de negocio y finanzas
 =============================================
 
-:Versión: 2.0 (instrucción 2.7.0, 2026-11-26: modelo ratificado con su matriz por plataforma; UC-41 reconciliado; D-25 a D-28 descompuestas; retiradas las afirmaciones que convertían límites de autorización en restricciones). 1.0 (instrucción 2.6.0).
+:Versión: 2.1 (instrucción ehangor 1.4.0, 2026-11-28: propuesta de valor reconciliada con la visión 2.0 (§2.1); qué requiere autoridad expresa (§4.1); diferenciación entre decisión comercial, regla, restricción, capacidad, requisito, mecanismo e implementación (§4.2); análisis de alternativas sin elegir (§4.3). Las decisiones aprobadas de §3 y las identidades D-24 a D-28 no cambian). 2.0 (instrucción 2.7.0, 2026-11-26: modelo ratificado con su matriz por plataforma; UC-41 reconciliado; D-25 a D-28 descompuestas; retiradas las afirmaciones que convertían límites de autorización en restricciones). 1.0 (instrucción 2.6.0).
 :Responsabilidad: Gestión del producto (decide el Responsable del proyecto).
-:Estado: el modelo comercial de §3 está **aprobado**; las condiciones de §4 están **pendientes** y no se completan por deducción. Nada de este documento autoriza implementar anuncios, pagos, licencias, cuentas ni servicios remotos.
+:Estado: el modelo comercial de §3 está **aprobado** y se conserva literalmente; las condiciones de §4 están **pendientes** y no se completan por deducción. La 1.4.0 no creó un modelo de negocio nuevo: reconcilió el existente con la visión 2.0 (1.4.0, §48). Nada de este documento autoriza implementar anuncios, pagos, licencias, cuentas ni servicios remotos.
 
 Este espacio pertenece a la gestión del producto (PMBOK 8, §2.3): sobrevive a los proyectos y no es el plan de ninguna iteración. Su hoja de ruta está en :doc:`product-roadmap.md </product/product-roadmap>`; el gobierno del proyecto, en :doc:`governance.md </project-management/governance>`.
 
@@ -67,6 +67,74 @@ D-24 conserva su identificador, pero su contenido se reparte entre cuatro respon
    * - Relación
      - Sin cuentas propias seleccionadas; implementar cuentas obligatorias no está autorizado, lo que no es una restricción del producto
      - Si alguna vez hacen falta cuentas, identificadores de dispositivo o un servidor de licencias (D-25, D-26)
+
+**Entrega de valor y recursos** (1.4.0, §48): el valor se entrega en los equipos del Usuario, con sus recursos de procesamiento, almacenamiento y conexión; los recursos del producto son el motor único (ADR-0032), las dependencias externas fijadas (:doc:`registro de dependencias </engineering/dependency-register>`) y los canales de distribución. **Plataforma y distribución vigentes:** la línea de comandos, instalada desde el repositorio con la guía de instalación (ADR-0003); es la única parte del producto que existe. **Beneficios:** cualitativos (§8).
+
+.. _business-business-model-and-case-21-propuesta-de-valor:
+
+2.1 Propuesta de valor reconciliada con la visión 2.0
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La fila «Propuesta de valor» de §2 se conserva tal como estaba. Es coherente con la identidad de la :ref:`visión 2.0, §1 <product-vision-1-identidad-y-proposito>` («obtener, conservar, organizar y aprovechar contenido multimedia y la información que se deriva de él»): «persistente y recuperable» corresponde a conservar y «procesar audio, video y texto» a la información derivada. La visión añade la **procedencia** y la **elección de dónde se procesa**; aquí se registran como elementos de la propuesta, no como cambios de la fila.
+
+Una propuesta de valor no es una lista de funciones (1.4.0, §47): cada elemento declara qué necesidad atiende, para quién, qué resultado y beneficio persigue, frente a qué alternativas, con qué evidencia y qué parte es hipótesis.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Elemento
+     - Obtener y conservar sin vigilancia
+     - Organizar y localizar
+     - Información derivada con procedencia
+     - Varios contextos
+   * - Necesidad atendida
+     - NEED-01, NEED-02, NEED-03
+     - NEED-04 (y NEED-06)
+     - NEED-05, NEED-07 (y NEED-06)
+     - NEED-08
+   * - Interesado
+     - SH-01 (P-A, P-B)
+     - SH-01 (P-C)
+     - SH-01 (P-D)
+     - SH-01; SH-02
+   * - Resultado esperado
+     - Lo pedido termina obtenido o conservado con una causa comprensible
+     - Lo obtenido y lo producido se encuentra y se reutiliza sin depender de las carpetas
+     - Texto, traducción, resumen, subtítulos o voz a partir del contenido, con su procedencia y donde el Usuario elija
+     - Las capacidades esenciales en el contexto que el Usuario tenga
+   * - Beneficio
+     - Menos seguimiento y reintentos manuales
+     - Menos duplicados y pérdida de contexto (hipótesis)
+     - Menos herramientas y pasos entre ellas (hipótesis)
+     - Uso sin línea de comandos
+   * - Alternativas existentes
+     - Herramientas de obtención por línea de comandos sin cola persistente ni cancelación por elemento; interfaces que delegan en ejecutables que el Usuario coloca (visión, §5)
+     - Carpetas del sistema; listas locales de productos de referencia (NewPipe, vlc-android: :ref:`interesados y necesidades, §8 <business-stakeholders-and-needs-8-organizacion-en-productos-de-referencia>`)
+     - Herramientas separadas por transformación; productos de referencia con transcripción o doblaje (VoiceStudio, VidBee: :ref:`análisis, §16 <requirements-requirements-analysis-16-descubrimiento-260-ia-privacidad-y-modelo-comercial>`)
+     - Aplicaciones de obtención de Android examinadas como referencia (Seal, YTDLnis, NewPipe)
+   * - Diferenciación posible
+     - Conservar y retomar el trabajo con un motor y reglas que todas las interfaces reutilizan
+     - Organización con procedencia sin imponer un modelo (visión, §9)
+     - Reunir obtención y transformación con la procedencia de cada resultado (OPP-01, OPP-04)
+     - Mismas reglas en todos los contextos (ADR-0032)
+   * - Restricciones
+     - No evadir controles de los sitios; credenciales del Usuario (NEED-11)
+     - Ningún modelo de organización impuesto por la visión
+     - Licencias de modelos (R-37); recursos del equipo (R-39); clonación de voz fuera del dominio; D-28
+     - iOS sin procesos; Android con segundo plano limitado; políticas de canal (SH-05)
+   * - Evidencia
+     - Observada (campaña T42; R-20, R-21, R-25) y declarada (visión 1.0)
+     - Objetivos aceptados por el Responsable; referencias (no son evidencia de usuarios)
+     - Objetivos de procesamiento aceptados; ejecución local en referencias
+     - ADR-0032; viabilidad móvil solo documental (R-31, R-33)
+   * - Hipótesis
+     - Ninguna sobre la necesidad; su satisfacción en Windows no está verificada
+     - U-01
+     - U-02, U-03, U-04
+     - Que los usuarios móviles valoren el mismo producto (sin evidencia)
+
+**Diferenciación en estudio:** que la combinación de los cuatro elementos justifique elegir ehangor frente a herramientas separadas es la hipótesis U-03 del :ref:`análisis estratégico <business-strategy-analysis-7-supuestos-e-incertidumbres>`. El precio y las modalidades no forman parte de la propuesta de valor: son del modelo comercial (§3).
 
 .. _business-business-model-and-case-3-modelo-comercial-aprobado:
 
