@@ -512,7 +512,7 @@ Archivos: **326**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.0 (§88–§91): definiciones nuevas propuestas; el vocabulario de diseño conserva sus 144 términos
      - —
-     - 0
+     - 1
      - 4
      - ``PRESERVE``
      - ``doc/analysis/domain-dictionary.rst``
@@ -541,7 +541,7 @@ Archivos: **326**.
      - Inventario verificado el 2026-11-27 contra los documentos del predecesor (``d40f2d1``) y …
      - ``README.md``
      - 5
-     - 13
+     - 14
      - ``UPDATE``
      - ``doc/analysis/index.rst``
      - ``CONVERTED``
