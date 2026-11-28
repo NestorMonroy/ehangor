@@ -38,14 +38,14 @@ Flujos alternativos
 -------------------
 
 - **A1. Restaurar:** ``[estado: ausente]`` ``restore COPIA`` comprueba la integridad y la versión de esquema, renombra el estado actual como copia, coloca la restaurada y aplica las migraciones pendientes.
-- **A2. Primer** ``run`` **tras restaurar:** ``[estado: ausente]`` UC-06, con A8 (base de datos restaurada) y A11 (evidencia local). Un job ``COMPLETED`` cuyo archivo no está sigue UC-06 A9. Ningún archivo se toma como propio sin su reclamación con el owner token correspondiente.
+- **A2. Primer run tras restaurar:** ``[estado: ausente]`` UC-06, con A8 (base de datos restaurada) y A11 (evidencia local). Un job ``COMPLETED`` cuyo archivo no está sigue UC-06 A9. Ningún archivo se toma como propio sin su reclamación con el owner token correspondiente.
 - **A3. Respaldo periódico** ``[estado: ausente]`` (si D-13 lo programa): retención de las últimas ``N`` copias, sin un valor fijado.
 
 Excepciones
 -----------
 
 - **E1. Copia dañada o de un esquema más nuevo que el programa:** ``[estado: ausente]`` no se restaura nada; código ``2``.
-- **E2.** ``run`` **en ejecución durante** ``restore``: ``[estado: ausente]`` se rechaza; código ``1``.
+- **E2. run en ejecución durante restore:** ``[estado: ausente]`` se rechaza; código ``1``.
 - **E3. Sin espacio para la copia:** ``[estado: ausente]`` UC-17; no queda ninguna copia a medias.
 
 Garantías

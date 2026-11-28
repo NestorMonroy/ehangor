@@ -40,7 +40,7 @@ Flujos alternativos
 - **A1. Playlist terminada con todas sus entradas purgables** ``[estado: implementado]`` (paso 3): se borra con ellas; las entradas ``SKIPPED`` (duplicadas) se van con su playlist.
 - **A2. Playlist con alguna entrada que aún requiere trabajo** ``[estado: implementado]`` (paso 3): ``PENDING``, ``RUNNING``, ``CANCELLATION_REQUESTED``, ``FAILED``, o un estado no elegido (por ejemplo, una entrada ``CANCELLED`` con ``--completed``). La playlist se conserva, con esas entradas, y se informa (``Kept job N: its playlist has unfinished entries``). Sus entradas en los estados elegidos sí se borran.
 - **A3. Nada que purgar** ``[estado: implementado]`` (paso 6): ``Purged 0 jobs``; código ``0``.
-- **A4.** ``run`` **en ejecución en otra terminal** ``[estado: implementado]`` (paso 4): el borrado espera hasta ``busy_timeout`` (SQLite en modo WAL); los jobs en curso no son purgables.
+- **A4. run en ejecución en otra terminal** ``[estado: implementado]`` (paso 4): el borrado espera hasta ``busy_timeout`` (SQLite en modo WAL); los jobs en curso no son purgables.
 - **A5. Purgar y borrar los archivos propios** ``[estado: ausente]`` (decisión D-11; el borrado de resultados es UC-25 A1, y este flujo lo aplica a los jobs purgados): ``purge --delete-files`` borra además el archivo final de cada job purgado, solo si el job lo escribió y conserva su reclamación con su owner token (:doc:`BR-17 </requirements/business-rules>`). Primero muestra una vista previa (jobs, archivos y tamaño total) sin borrar nada, y solo borra con una confirmación explícita. Un archivo movido, ajeno o sin reclamación no se toca. Origen: Seal (borrar el registro con su archivo) y YTDownload-2026 (vista previa y confirmación en dos fases). A diferencia de YTDownload-2026, que borra la carpeta de salida completa, aunque sea la de una playlist entera, nunca se borra una carpeta ni un archivo que el job no escribió.
 - **A6. Purga automática** ``[estado: ausente]`` (prioridad baja): con ``purge_completed_after_days``, ``run`` purga al arrancar los jobs ``COMPLETED`` más antiguos que ese plazo. No borra archivos. Satisface la necesidad del «modo privado» de Seal (no conservar el registro de lo descargado) sin perder la protección de los archivos (ADR-0030).
 - **A7. Purgar una selección** ``[estado: ausente]`` (paso 1): el User purga solo los jobs terminados que selecciona; los que no son purgables se informan sin interrumpir el resto. Evidencia: YTDLnis (borrado por estado y por selección); :ref:`análisis, §15 <requirements-requirements-analysis-15-descubrimiento-funcional-250>`.
@@ -48,7 +48,7 @@ Flujos alternativos
 Excepciones
 -----------
 
-- **E1. Base de datos ocupada más allá de** ``busy_timeout`` ``[estado: implementado]`` (paso 4): ``the queue is busy``; no se borra nada, ni jobs ni parciales ni reclamaciones; código ``1``.
+- **E1. Base de datos ocupada más allá de busy_timeout** ``[estado: implementado]`` (paso 4): ``the queue is busy``; no se borra nada, ni jobs ni parciales ni reclamaciones; código ``1``.
 - **E2. Una carpeta de parciales no se puede borrar** ``[estado: implementado]`` (paso 5): se registra en el log y el purge continúa. La carpeta queda huérfana sin riesgo: los ids no se reutilizan.
 
 Postcondiciones

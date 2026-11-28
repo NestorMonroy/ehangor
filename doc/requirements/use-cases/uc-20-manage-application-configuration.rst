@@ -52,7 +52,7 @@ Flujos alternativos
 - **A3. Validar:** ``[estado: ausente]`` ``config check`` informa de cada clave inválida y de las combinaciones incompatibles (por ejemplo, un perfil predeterminado inexistente).
 - **A4. Salida para otros programas:** ``[estado: ausente]`` ``--json``, como UC-08 A5.
 - **A5. Exportar e importar:** ``[estado: ausente]`` ``config export ARCHIVO`` incluye los perfiles (UC-18) y las referencias de acceso sin secretos. ``config import`` valida antes de escribir, muestra las diferencias y pide confirmación.
-- **A6. Cambio durante** ``run``: ``[estado: ausente]`` ``run`` lee la configuración al arrancar. Un cambio se aplica en el siguiente ``run``, y el sistema lo avisa.
+- **A6. Cambio durante run:** ``[estado: ausente]`` ``run`` lee la configuración al arrancar. Un cambio se aplica en el siguiente ``run``, y el sistema lo avisa.
 - **A7. Preferencias de red** ``[estado: ausente]`` (prioridad baja): ``force_ipv4`` para redes con IPv6 roto (``source_address`` de yt-dlp). Cambiar el agente de usuario queda excluido: no resuelve una necesidad del User y puede servir para evadir controles (BR-12).
 - **A8. Modo privado** ``[estado: ausente]`` (paso 1): el User activa el modo privado para toda la aplicación o para un job al encolarlo; desde ese momento se aplica el contrato del modo privado de esta especificación (:doc:`BR-49 </requirements/business-rules>`, D-21). Evidencia: YTDLnis (``incognito``), Seal (``privateMode``) y Parabolic («Exclude from History»); :ref:`análisis, §15 <requirements-requirements-analysis-15-descubrimiento-funcional-250>` y :ref:`§17.6 <requirements-requirements-analysis-176-privacidad-br-49-y-sup-d03>`.
 - **A9. Borrar datos de la aplicación por categoría** ``[estado: ausente]`` (paso 1): el User elige qué borrar: caché de metadatos, temporales huérfanos, historial terminado, historial de búsqueda o credenciales. Cada categoría se borra por separado, nunca los resultados ni los jobs no terminados, y el sistema informa del espacio liberado. Evidencia: NewPipe y GreenTuber (borrado de caché e historiales) y YTDLnis (``cleanup_leftover_downloads``, ``temporary_files``).
@@ -62,7 +62,7 @@ Excepciones
 -----------
 
 - **E1. Valor o clave inválidos:** ``[estado: ausente]`` el sistema nombra la clave y el valor, no escribe nada y termina con código ``2``.
-- **E2.** ``config.toml`` **ilegible:** ``[estado: ausente]`` ``config show`` lo informa con la causa y muestra el resto.
+- **E2. config.toml ilegible:** ``[estado: ausente]`` ``config show`` lo informa con la causa y muestra el resto.
 
 .. _requirements-use-cases-uc-20-manage-application-configuration-contrato-del-modo-privado-a8:
 

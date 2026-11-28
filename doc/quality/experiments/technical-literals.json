@@ -1,5 +1,5 @@
 {
- "description": "Literales técnicos de la documentación (instrucción 1.4.0, §131; estándar RST §6.1 y R17). 'population' recuenta los literales anidados del Markdown anterior a cada lote de conversión de la 1.3.0 (git show <lote>^, markdown-it con la configuración de MyST, antes de retirarlo). 'recovered' lista las negritas y cursivas reescritas con la marca partida alrededor del literal; 'not_recovered' y 'link_texts' lo que queda y por qué. 'before' y 'after' son el experimento E5 (tools/experiments/technical_literals.py) sobre el sitio construido antes (fuente de 0eed0f5, igual en doc/ a 82a62e2) y después de la corrección. Los tokens alterados que quedan son comillas de cita («») y puntos suspensivos tipográficos en el texto; ninguno es significativo.",
+ "description": "Literales técnicos de la documentación (instrucción 1.4.0, §131; estándar RST §6.1 y R17). 'population' recuenta los literales anidados del Markdown anterior a cada lote de conversión de la 1.3.0 (git show <lote>^, markdown-it con la configuración de MyST, antes de retirarlo). 'recovered' lista las negritas y cursivas reescritas con la marca partida alrededor del literal; 'not_recovered' y 'link_texts' lo que queda y por qué. 'before' y 'after' son el experimento E5 (tools/experiments/technical_literals.py) sobre el sitio construido antes (fuente de 0eed0f5, igual en doc/ a 82a62e2) y después de la corrección. Los tokens alterados que quedan son comillas de cita («») y puntos suspensivos tipográficos en el texto; ninguno es significativo. Corrección posterior: los 39 títulos de flujo de casos de uso vuelven a su forma anterior (ver not_recovered); sus 8 negritas con caracteres escapados son el 'nested_residue' de 'after' y conservan sus caracteres en el sitio.",
  "lots": [
   "627fee2",
   "0a68203",
@@ -883,243 +883,9 @@
    "occurrences": 1
   },
   {
-   "path": "doc/requirements/use-cases/uc-01-install-and-verify-environment.rst",
-   "before": "**A4. ffmpeg desde PATH**",
-   "after": "**A4. ffmpeg desde** ``PATH``",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-02-enqueue-media.rst",
-   "before": "**A2. run en ejecución en otra terminal**",
-   "after": "**A2.** ``run`` **en ejecución en otra terminal**",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-02-enqueue-media.rst",
-   "before": "**A3. Base de datos bloqueada más allá de busy_timeout**",
-   "after": "**A3. Base de datos bloqueada más allá de** ``busy_timeout``",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-03-download-single-media.rst",
-   "before": "**A5. -\\-keep-waiting**",
-   "after": "**A5.** ``--keep-waiting``",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-03-download-single-media.rst",
-   "before": "**A9. Ctrl+C**",
-   "after": "**A9.** ``Ctrl+C``",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-03-download-single-media.rst",
-   "before": "**A10. Otro programa retiene la base de datos más allá de busy_timeout**",
-   "after": "**A10. Otro programa retiene la base de datos más allá de** ``busy_timeout``",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-04-expand-playlist.rst",
-   "before": "**A4. Contenido multi_video**",
-   "after": "**A4. Contenido** ``multi_video``",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-05-cancel-job.rst",
-   "before": "**A1. Job PENDING**",
-   "after": "**A1. Job** ``PENDING``",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-05-cancel-job.rst",
-   "before": "**A2. Sin confirmación en cancellation_grace_seconds**",
-   "after": "**A2. Sin confirmación en** ``cancellation_grace_seconds``",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-05-cancel-job.rst",
-   "before": "**A5. run no está en ejecución**",
-   "after": "**A5.** ``run`` **no está en ejecución**",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-05-cancel-job.rst",
-   "before": "**A6. Ctrl+C durante run (interrupción, no cancelación):**",
-   "after": "**A6.** ``Ctrl+C`` **durante** ``run`` **(interrupción, no cancelación):**",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-05-cancel-job.rst",
-   "before": "**A8. Job CANCELLATION_REQUESTED**",
-   "after": "**A8. Job** ``CANCELLATION_REQUESTED``",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-05-cancel-job.rst",
-   "before": "**E2. Base de datos bloqueada más allá de busy_timeout**",
-   "after": "**E2. Base de datos bloqueada más allá de** ``busy_timeout``",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-06-recover-and-resume-queue.rst",
-   "before": "**A4. El cierre ocurrió después de mover el archivo final y antes de registrar JobCompleted**",
-   "after": "**A4. El cierre ocurrió después de mover el archivo final y antes de registrar** ``JobCompleted``",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-06-recover-and-resume-queue.rst",
-   "before": "**A5. La interrupción fue un Ctrl+C**",
-   "after": "**A5. La interrupción fue un** ``Ctrl+C``",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-06-recover-and-resume-queue.rst",
-   "before": "**A9. Un job COMPLETED cuyo archivo final ya no existe**",
-   "after": "**A9. Un job** ``COMPLETED`` **cuyo archivo final ya no existe**",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-07-retry-job.rst",
-   "before": "**A1. -\\-all-failed**",
-   "after": "**A1.** ``--all-failed``",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-07-retry-job.rst",
-   "before": "**A5. run no está en ejecución**",
-   "after": "**A5.** ``run`` **no está en ejecución**",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-07-retry-job.rst",
-   "before": "**E1. Sin ids ni -\\-all-failed:**",
-   "after": "**E1. Sin ids ni** ``--all-failed``:",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-07-retry-job.rst",
-   "before": "**E3. Base de datos ocupada más allá de busy_timeout**",
-   "after": "**E3. Base de datos ocupada más allá de** ``busy_timeout``",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-08-list-jobs.rst",
-   "before": "**A2. -\\-parent**",
-   "after": "**A2.** ``--parent``",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-08-list-jobs.rst",
-   "before": "**A3. run escribe a la vez en otra terminal**",
-   "after": "**A3.** ``run`` **escribe a la vez en otra terminal**",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-08-list-jobs.rst",
-   "before": "**E2. -\\-parent de un job inexistente:**",
-   "after": "**E2.** ``--parent`` **de un job inexistente:**",
-   "occurrences": 1
-  },
-  {
    "path": "doc/requirements/use-cases/uc-10-purge-finished-jobs.rst",
    "before": "**sin opciones, COMPLETED y CANCELLED**",
    "after": "**sin opciones,** ``COMPLETED`` **y** ``CANCELLED``",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-10-purge-finished-jobs.rst",
-   "before": "**A4. run en ejecución en otra terminal**",
-   "after": "**A4.** ``run`` **en ejecución en otra terminal**",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-10-purge-finished-jobs.rst",
-   "before": "**E1. Base de datos ocupada más allá de busy_timeout**",
-   "after": "**E1. Base de datos ocupada más allá de** ``busy_timeout``",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-11-preserve-jobs-under-external-conditions.rst",
-   "before": "**A7. run termina o se cierra con jobs aplazados:**",
-   "after": "**A7.** ``run`` **termina o se cierra con jobs aplazados:**",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-14-control-queue-execution.rst",
-   "before": "**A1. pause -\\-now**",
-   "after": "**A1.** ``pause --now``",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-14-control-queue-execution.rst",
-   "before": "**A2. stop**",
-   "after": "**A2.** ``stop``",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-14-control-queue-execution.rst",
-   "before": "**A3. run no está en ejecución**",
-   "after": "**A3.** ``run`` **no está en ejecución**",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-14-control-queue-execution.rst",
-   "before": "**A4. run con la cola en pausa y sin -\\-keep-waiting:**",
-   "after": "**A4.** ``run`` **con la cola en pausa y sin** ``--keep-waiting``:",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-14-control-queue-execution.rst",
-   "before": "**A5. pause con la cola ya en pausa, o resume sin pausa:**",
-   "after": "**A5.** ``pause`` **con la cola ya en pausa, o** ``resume`` **sin pausa:**",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-14-control-queue-execution.rst",
-   "before": "**A6. list y show durante la pausa**",
-   "after": "**A6.** ``list`` **y** ``show`` **durante la pausa**",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-14-control-queue-execution.rst",
-   "before": "**E1. Base de datos ocupada más allá de busy_timeout:**",
-   "after": "**E1. Base de datos ocupada más allá de** ``busy_timeout``:",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-15-inspect-media-before-enqueueing.rst",
-   "before": "**A3. -\\-format SELECTOR**",
-   "after": "**A3.** ``--format SELECTOR``",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-20-manage-application-configuration.rst",
-   "before": "**A6. Cambio durante run:**",
-   "after": "**A6. Cambio durante** ``run``:",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-20-manage-application-configuration.rst",
-   "before": "**E2. config.toml ilegible:**",
-   "after": "**E2.** ``config.toml`` **ilegible:**",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-22-export-and-import-queue.rst",
-   "before": "**A6. run en ejecución:**",
-   "after": "**A6.** ``run`` **en ejecución:**",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-23-back-up-and-restore-queue.rst",
-   "before": "**A2. Primer run tras restaurar:**",
-   "after": "**A2. Primer** ``run`` **tras restaurar:**",
-   "occurrences": 1
-  },
-  {
-   "path": "doc/requirements/use-cases/uc-23-back-up-and-restore-queue.rst",
-   "before": "**E2. run en ejecución durante restore:**",
-   "after": "**E2.** ``run`` **en ejecución durante** ``restore``:",
    "occurrences": 1
   },
   {
@@ -1135,6 +901,279 @@
    "before": "**No se crea otro commit para documentar la verificación de E.**",
    "after": "**No se crea otro commit para documentar la verificación de** ``E``.",
    "reason": "documento fuera de esta autoridad"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-01-install-and-verify-environment.rst",
+   "before": "**A4. ffmpeg desde PATH**",
+   "after": "**A4. ffmpeg desde** ``PATH``",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-02-enqueue-media.rst",
+   "before": "**A2. run en ejecución en otra terminal**",
+   "after": "**A2.** ``run`` **en ejecución en otra terminal**",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-02-enqueue-media.rst",
+   "before": "**A3. Base de datos bloqueada más allá de busy_timeout**",
+   "after": "**A3. Base de datos bloqueada más allá de** ``busy_timeout``",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-03-download-single-media.rst",
+   "before": "**A5. -\\-keep-waiting**",
+   "after": "**A5.** ``--keep-waiting``",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-03-download-single-media.rst",
+   "before": "**A9. Ctrl+C**",
+   "after": "**A9.** ``Ctrl+C``",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-03-download-single-media.rst",
+   "before": "**A10. Otro programa retiene la base de datos más allá de busy_timeout**",
+   "after": "**A10. Otro programa retiene la base de datos más allá de** ``busy_timeout``",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-04-expand-playlist.rst",
+   "before": "**A4. Contenido multi_video**",
+   "after": "**A4. Contenido** ``multi_video``",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-05-cancel-job.rst",
+   "before": "**A1. Job PENDING**",
+   "after": "**A1. Job** ``PENDING``",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-05-cancel-job.rst",
+   "before": "**A2. Sin confirmación en cancellation_grace_seconds**",
+   "after": "**A2. Sin confirmación en** ``cancellation_grace_seconds``",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-05-cancel-job.rst",
+   "before": "**A5. run no está en ejecución**",
+   "after": "**A5.** ``run`` **no está en ejecución**",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-05-cancel-job.rst",
+   "before": "**A6. Ctrl+C durante run (interrupción, no cancelación):**",
+   "after": "**A6.** ``Ctrl+C`` **durante** ``run`` **(interrupción, no cancelación):**",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-05-cancel-job.rst",
+   "before": "**A8. Job CANCELLATION_REQUESTED**",
+   "after": "**A8. Job** ``CANCELLATION_REQUESTED``",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-05-cancel-job.rst",
+   "before": "**E2. Base de datos bloqueada más allá de busy_timeout**",
+   "after": "**E2. Base de datos bloqueada más allá de** ``busy_timeout``",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-06-recover-and-resume-queue.rst",
+   "before": "**A4. El cierre ocurrió después de mover el archivo final y antes de registrar JobCompleted**",
+   "after": "**A4. El cierre ocurrió después de mover el archivo final y antes de registrar** ``JobCompleted``",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-06-recover-and-resume-queue.rst",
+   "before": "**A5. La interrupción fue un Ctrl+C**",
+   "after": "**A5. La interrupción fue un** ``Ctrl+C``",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-06-recover-and-resume-queue.rst",
+   "before": "**A9. Un job COMPLETED cuyo archivo final ya no existe**",
+   "after": "**A9. Un job** ``COMPLETED`` **cuyo archivo final ya no existe**",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-07-retry-job.rst",
+   "before": "**A1. -\\-all-failed**",
+   "after": "**A1.** ``--all-failed``",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-07-retry-job.rst",
+   "before": "**A5. run no está en ejecución**",
+   "after": "**A5.** ``run`` **no está en ejecución**",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-07-retry-job.rst",
+   "before": "**E1. Sin ids ni -\\-all-failed:**",
+   "after": "**E1. Sin ids ni** ``--all-failed``:",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-07-retry-job.rst",
+   "before": "**E3. Base de datos ocupada más allá de busy_timeout**",
+   "after": "**E3. Base de datos ocupada más allá de** ``busy_timeout``",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-08-list-jobs.rst",
+   "before": "**A2. -\\-parent**",
+   "after": "**A2.** ``--parent``",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-08-list-jobs.rst",
+   "before": "**A3. run escribe a la vez en otra terminal**",
+   "after": "**A3.** ``run`` **escribe a la vez en otra terminal**",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-08-list-jobs.rst",
+   "before": "**E2. -\\-parent de un job inexistente:**",
+   "after": "**E2.** ``--parent`` **de un job inexistente:**",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-10-purge-finished-jobs.rst",
+   "before": "**A4. run en ejecución en otra terminal**",
+   "after": "**A4.** ``run`` **en ejecución en otra terminal**",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-10-purge-finished-jobs.rst",
+   "before": "**E1. Base de datos ocupada más allá de busy_timeout**",
+   "after": "**E1. Base de datos ocupada más allá de** ``busy_timeout``",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-11-preserve-jobs-under-external-conditions.rst",
+   "before": "**A7. run termina o se cierra con jobs aplazados:**",
+   "after": "**A7.** ``run`` **termina o se cierra con jobs aplazados:**",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-14-control-queue-execution.rst",
+   "before": "**A1. pause -\\-now**",
+   "after": "**A1.** ``pause --now``",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-14-control-queue-execution.rst",
+   "before": "**A2. stop**",
+   "after": "**A2.** ``stop``",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-14-control-queue-execution.rst",
+   "before": "**A3. run no está en ejecución**",
+   "after": "**A3.** ``run`` **no está en ejecución**",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-14-control-queue-execution.rst",
+   "before": "**A4. run con la cola en pausa y sin -\\-keep-waiting:**",
+   "after": "**A4.** ``run`` **con la cola en pausa y sin** ``--keep-waiting``:",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-14-control-queue-execution.rst",
+   "before": "**A5. pause con la cola ya en pausa, o resume sin pausa:**",
+   "after": "**A5.** ``pause`` **con la cola ya en pausa, o** ``resume`` **sin pausa:**",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-14-control-queue-execution.rst",
+   "before": "**A6. list y show durante la pausa**",
+   "after": "**A6.** ``list`` **y** ``show`` **durante la pausa**",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-14-control-queue-execution.rst",
+   "before": "**E1. Base de datos ocupada más allá de busy_timeout:**",
+   "after": "**E1. Base de datos ocupada más allá de** ``busy_timeout``:",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-15-inspect-media-before-enqueueing.rst",
+   "before": "**A3. -\\-format SELECTOR**",
+   "after": "**A3.** ``--format SELECTOR``",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-20-manage-application-configuration.rst",
+   "before": "**A6. Cambio durante run:**",
+   "after": "**A6. Cambio durante** ``run``:",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-20-manage-application-configuration.rst",
+   "before": "**E2. config.toml ilegible:**",
+   "after": "**E2.** ``config.toml`` **ilegible:**",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-22-export-and-import-queue.rst",
+   "before": "**A6. run en ejecución:**",
+   "after": "**A6.** ``run`` **en ejecución:**",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-23-back-up-and-restore-queue.rst",
+   "before": "**A2. Primer run tras restaurar:**",
+   "after": "**A2. Primer** ``run`` **tras restaurar:**",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-23-back-up-and-restore-queue.rst",
+   "before": "**E2. run en ejecución durante restore:**",
+   "after": "**E2.** ``run`` **en ejecución durante** ``restore``:",
+   "occurrences": 1,
+   "reason": "título de flujo de un caso de uso: el modelo de requisitos lee la negrita AN./EN. seguida directamente del literal [estado: …] (requirements_sources.flow_state; estándar RST, R14)"
   }
  ],
  "link_texts": [
@@ -1324,7 +1363,7 @@
  },
  "after": {
   "documents": 180,
-  "literals": 21479,
+  "literals": 21440,
   "missing_literals": {},
   "altered_tokens": {
    "\"...\"\")": 1,
@@ -1389,6 +1428,25 @@
    "😎😎\"": 1
   },
   "significant_alterations": [],
-  "nested_residue": {}
+  "nested_residue": {
+   "requirements/use-cases/uc-03-download-single-media.rst": [
+    "**A5. -\\-keep-waiting**"
+   ],
+   "requirements/use-cases/uc-07-retry-job.rst": [
+    "**A1. -\\-all-failed**",
+    "**E1. Sin ids ni -\\-all-failed:**"
+   ],
+   "requirements/use-cases/uc-08-list-jobs.rst": [
+    "**A2. -\\-parent**",
+    "**E2. -\\-parent de un job inexistente:**"
+   ],
+   "requirements/use-cases/uc-14-control-queue-execution.rst": [
+    "**A1. pause -\\-now**",
+    "**A4. run con la cola en pausa y sin -\\-keep-waiting:**"
+   ],
+   "requirements/use-cases/uc-15-inspect-media-before-enqueueing.rst": [
+    "**A3. -\\-format SELECTOR**"
+   ]
+  }
  }
 }

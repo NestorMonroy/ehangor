@@ -157,6 +157,7 @@ Un comando, una opción de la línea de órdenes (``--keep-waiting``), una ruta,
   .. code-block:: rst
 
      **Ejemplos de referencia leídos (Thyrox,** ``5bc5c6b``\ **, sin copiar código):**
+- Excepción: el título de un flujo de caso de uso (``**A1. …**``) es una sola negrita seguida directamente de la marca ``[estado: …]``, como la lee el modelo de requisitos (§7, R14); un literal de su título queda como texto de la negrita, con sus caracteres escapados.
 - El texto visible de un rol (``:doc:``, ``:ref:``, ``:download:``) no puede ser literal. Si el texto es un literal, se acepta como texto del enlace siempre que no contenga caracteres que la transformación tipográfica cambie; si los contiene, el literal va fuera del enlace.
 - Una cita de un mensaje o un título ajeno entre comillas rectas en el texto se publica con «»: es tipografía de la cita, no del dato. Si las comillas forman parte del dato, el dato va como literal.
 
@@ -424,7 +425,7 @@ Desde la 1.2.1, ``source_suffix`` de ``conf.py`` admite ``.md`` y ``.rst``, la c
    * - R17
      - Los literales técnicos se escriben como literal, sin anidar, y conservan sus caracteres en el sitio (§6.1)
      - Instrucción 1.4.0, §131
-     - Enlaces cuyo texto entero era un literal sin caracteres tipográficos (se publican como texto del enlace)
+     - Enlaces cuyo texto entero era un literal sin caracteres tipográficos (se publican como texto del enlace); títulos de flujo de casos de uso (§6.1)
      - Revisada
 
 **Verificación:**
