@@ -12,7 +12,7 @@
 | Id | Sí | `H-<nn>`, siguiente libre; no se reutiliza | 8 |
 | Tipo | Sí | Uno de este vocabulario: **Defecto** (producto, documentación o verificador, entre paréntesis), **Incumplimiento** (de qué instrucción), **Brecha**, **Ambigüedad**, **Divergencia**, **Bloqueo** (desde la 1.2.1: impedimento real para continuar una obligación, con la obligación afectada, la causa y la autoridad necesaria, instrucción 1.2.1, §101), **Hallazgo** (resultado sin defecto, por ejemplo una incompatibilidad registrada) | 1 y 14 |
 | Descripción | Sí | El hecho comprobado, con la orden o el archivo que lo demuestra; separado de la hipótesis | 16 |
-| Disposición | Sí | Destino y estado: «Corregido: <qué>», «Pendiente del Responsable: <decisión>», «Trasladado a <mecanismo>», «Registrado como limitación» | 7 y 10 |
+| Disposición | Sí | Destino y estado: «Corregido: <qué>», «Pendiente del Responsable: <decisión>», «Trasladado a \<mecanismo>», «Registrado como limitación» | 7 y 10 |
 
 **No son hallazgos** y no se registran con esta plantilla: el estado de un requisito candidato (va en su catálogo), el trabajo pendiente (va al plan), un riesgo (va a la lista de riesgos) y una solicitud del Responsable (`S-NN`).
 

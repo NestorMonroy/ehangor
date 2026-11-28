@@ -426,7 +426,7 @@ Instrucción ehangor 1.1.1, §72. **No se renumera nada.**
 Instrucción ehangor 1.2.0, §86. Criterios que debe cumplir el identificador de un FR cualificado. **No se elige el formato** (lo hace la atomización con la aprobación del Responsable) y no se asigna ninguno ahora.
 
 1. **Asignado, no calculado:** se fija al crear el FR en el catálogo canónico y no se deriva de ninguna propiedad del FR.
-2. **Sin componentes que cambien:** no contiene el caso de uso, el paso, el flujo, la ruta del documento ni el formato. La fuente es un atributo (`DERIVES_FROM` «UC-NN paso S», «UC-NN A<n>», «BR-NN»), y un FR con varias fuentes no tiene una preferente en su identificador.
+2. **Sin componentes que cambien:** no contiene el caso de uso, el paso, el flujo, la ruta del documento ni el formato. La fuente es un atributo (`DERIVES_FROM` «UC-NN paso S», «UC-NN A\<n>», «BR-NN»), y un FR con varias fuentes no tiene una preferente en su identificador.
 3. **Único y no reutilizable:** único en todo el catálogo; un identificador retirado no se vuelve a usar (al contrario de la práctica de versiones de las reglas, C7 del [modelo de productos](../knowledge-base/methodology/work-product-model.md#193-contradicciones-nuevas-y-correcciones-al-resumen-anterior)).
 4. **Estable:** no cambia al reescribir el texto, insertar o reordenar pasos, mover un paso a otro caso de uso, atomizar otro FR ni migrar el documento a RST (donde será la etiqueta).
 5. **Distinguible del histórico:** su forma no coincide con la de `FR-NN.S`, para que el verificador separe lo histórico de lo nuevo sin una tabla de excepciones.

@@ -205,7 +205,6 @@ Términos de UC-33 a UC-40 (aceptados en la 2.7.0) y de los candidatos UC-41 a U
 | **iteration** (iteración) | Periodo que termina en software ejecutable y una evaluación (E1, E2…) | sprint, cycle |
 | **slice** | Incremento vertical ejecutable de extremo a extremo que implementa un escenario de un caso de uso a través de los componentes | rebanada, feature, increment |
 | **task** (tarea) | Unidad de trabajo del proyecto dentro de un slice (`T01`…), con una prueba como criterio de terminado | ticket, story; nunca como sinónimo de *job* |
-
 | **project lead** (Responsable del proyecto) | Rol que decide alcance, acepta ADR e integra en `main` | nombres de personas |
 | **implementation agent** (Agente de implementación) | Rol que redacta artefactos y escribe pruebas y código | nombres de productos o modelos de IA |
 | **Windows evaluator** (Evaluador en Windows) | Rol que ejecuta las pruebas `windows` y las verificaciones manuales | tester (a secas) |

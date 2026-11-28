@@ -1635,7 +1635,7 @@ Cada fila es una evidencia, antes de normalizar. N-ID enlaza con la capacidad no
 | N22 | L2 | `DownloadStatus`: Queued, Running, Paused, Stopped, Error, Success |
 | N69 | L2 | Eventos `DownloadAdded`, `DownloadProgressChanged`, `DownloadCompleted` |
 | N06 | L2 | `AddDownloadDialogController`, `DiscoveryService` |
-| N01 | L1 | `docs/yelp/C/newDownload.page` (7cbeb47b^): archivo por lotes `URL | carpeta | nombre` tratado como una playlist |
+| N01 | L1 | `docs/yelp/C/newDownload.page` (7cbeb47b^): archivo por lotes `URL \| carpeta \| nombre` tratado como una playlist |
 | N04 | L1 | `newDownload.page` (7cbeb47b^): pega la URL del portapapeles al abrir el diálogo |
 | N86 | L1 | `newDownload.page` y `keyring.page` (7cbeb47b^): usuario y contraseña por descarga, credenciales con nombre en un llavero (SQLCipher y el gestor de credenciales del sistema); YouTube no lo admite |
 | N36 | L1 | `newDownload.page` (7cbeb47b^): «Exclude from History» por descarga |
@@ -1701,7 +1701,7 @@ Cada fila es una evidencia, antes de normalizar. N-ID enlaza con la capacidad no
 | N61 | L1 | `:upgrade` (d483045): consulta el registro, caché de 30 días, no instala |
 | N21 | L1 | `:download pause <id> --reason`, `resume`, `retry`, `cancel`, `logs` (d483045) |
 | N35 | L1 | `:history list`, `:history remove` (d483045) |
-| N24 | L1 | `--vidbee-priority user|subscription|background` (d483045) |
+| N24 | L1 | `--vidbee-priority user\|subscription\|background` (d483045) |
 | N17 | L1 | `--vidbee-group-key` (concurrencia por grupo) (d483045) |
 | N84 | L1 | `--vidbee-wait` y `--vidbee-detach` (d483045) |
 | N85 | L1 | `apps/docs/content/formats.mdx` (d483045): Auto MP4/MKV, MP4, MKV, WebM, original; recodificar no se ofrece |

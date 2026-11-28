@@ -9,12 +9,12 @@
 | Campo | Obligatorio | Regla | Campo del contrato o paso del procedimiento |
 |---|---|---|---|
 | Identificador | Sí | Asignado, no posicional, único, nunca reutilizado; forma distinta de `FR-NN.S` (FR, §6.1). Dirección confirmada: forma `FR-0001` (1.3.0, §52; [RQ12](../requirements-and-modeling.md#51-identificadores-de-fr-52)); se asigna al crear el FR cualificado | 8; paso 18 |
-| Obligación | Sí | «El sistema <verbo> <objeto>», una sola obligación verificable, con el vocabulario canónico, sin componentes, rutas ni bibliotecas | 1, 13, 14; pasos 3, 4 y 11 |
+| Obligación | Sí | «El sistema \<verbo> \<objeto>», una sola obligación verificable, con el vocabulario canónico, sin componentes, rutas ni bibliotecas | 1, 13, 14; pasos 3, 4 y 11 |
 | Condición | Si la tiene | Estado previo o disparador comprobable; si depende de un valor, el parámetro por su clave, nunca el número | Paso 6 |
-| Fuentes (`DERIVES_FROM`) | Sí, al menos una | «UC-<nn> paso <s>», «UC-<nn> A<n>», «UC-<nn> E<n>» o «BR-<nn>» (cálculo); todas las fuentes, sin una preferente | 12; pasos 5 y 10 |
+| Fuentes (`DERIVES_FROM`) | Sí, al menos una | «UC-\<nn> paso \<s>», «UC-\<nn> A\<n>», «UC-\<nn> E\<n>» o «BR-\<nn>» (cálculo); todas las fuentes, sin una preferente | 12; pasos 5 y 10 |
 | Restricciones (`CONSTRAINS` recibidas) | Si las hay | BR de restricción, SUP y ADR por identificador; nunca copiadas en el texto | 11; pasos 8 y 9 |
 | Transición de estado | Si la provoca | Estado de origen y de destino del modelo de estados | Paso 16 |
-| Criterio de verificación | Sí | Criterio de aceptación del UC que mide la obligación («UC-<nn>, criterio <n>»). Es una referencia, **no** la relación `VERIFIES`, cuyo origen es una prueba ([relaciones, §1](../../knowledge-base/traceability/semantic-relations.md#1-catálogo)) | 16; paso 12 |
+| Criterio de verificación | Sí | Criterio de aceptación del UC que mide la obligación («UC-\<nn>, criterio \<n>»). Es una referencia, **no** la relación `VERIFIES`, cuyo origen es una prueba ([relaciones, §1](../../knowledge-base/traceability/semantic-relations.md#1-catálogo)) | 16; paso 12 |
 | Pruebas (`VERIFIES` recibidas) | Si existen | Prueba automática que falla sin la obligación, por su ruta y nombre; vacía mientras no exista. Una prueba no es evidencia en otra plataforma | 11; paso 12 |
 | Estado de requisito | Sí | `propuesto`, `aprobado`, `sustituido` o `retirado`; aprobado solo si todas sus fuentes lo están (la derivación no aprueba) | 9, 10 y 15; paso 14 |
 | Estado de implementación | Sí | El vocabulario de los flujos: `implementado`, `parcial`, `defecto`, `divergente`, `ausente`, `sin cualificar`; con `; condicionado` si depende de una condición técnica pendiente | 9; paso 14 |

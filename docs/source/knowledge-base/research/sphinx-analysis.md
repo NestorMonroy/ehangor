@@ -84,7 +84,6 @@ Se leyeron **completos** los doce archivos que exige la instrucción.
 | Directorio de salida del `Makefile` | `doc/_build/`, ignorado en `.gitignore` y excluido en `exclude_patterns` |
 | Directorio de salida de CI y de `tox` | `build/sphinx/` en la raíz del repositorio: `sphinx-build -M html ./doc ./build/sphinx --fail-on-warning` |
 | Avisos | `--fail-on-warning` en CI, `tox` y la guía de contribución; el `Makefile` no lo fija |
-
 | Linux y Windows | `Makefile` y `make.bat` fijan las mismas dos variables y el mismo modo `-M`; difieren en cómo se localiza `sphinx-build` (`make.bat` imprime ayuda y sale 1 si no lo encuentra) |
 | Resolución de rutas | Todo es relativo a `doc/`: `SOURCEDIR = .`; los recursos se citan con rutas absolutas desde la raíz fuente (`/_static/...`) |
 | Códigos de salida | Según `man/sphinx-build.rst`: con `--fail-on-warning`, sale 1 si hubo avisos, y desde 8.1 termina la construcción completa antes de salir |

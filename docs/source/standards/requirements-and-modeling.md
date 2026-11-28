@@ -92,7 +92,7 @@ Disposiciones de la instrucción 1.3.0. Este apartado asienta lo que obliga; los
 
 | No representa | Dónde se conserva esa información |
 |---|---|
-| Caso de uso de origen | Relación `DERIVES_FROM` («UC-NN paso S», «UC-NN A<n>») en la trazabilidad |
+| Caso de uso de origen | Relación `DERIVES_FROM` («UC-NN paso S», «UC-NN A\<n>») en la trazabilidad |
 | Prioridad | Atributo del FR o de su caso de uso |
 | Nivel | Jerarquía de requisitos |
 | Posición del paso | Atributo de la fuente |

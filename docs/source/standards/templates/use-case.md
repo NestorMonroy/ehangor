@@ -22,8 +22,8 @@
 | Breve descripción | Sí | Un párrafo | 1 |
 | Precondiciones | Sí | Estado previo comprobable | 6 |
 | Flujo básico | Sí | Pasos numerados `N. <sujeto> <verbo>…`; el sujeto es un actor o «El sistema» / «el worker» | 7 |
-| Flujos alternativos | Sí (puede estar vacía) | `- **A<n>. <nombre>:** `[estado: <estado>]` <texto>`; estado del vocabulario de implementación | 9 y 10 |
-| Excepciones | Sí, salvo que los flujos sin objetivo estén entre los alternativos (modelo, §2) | `- **E<n>. <nombre>:** `[estado: <estado>]` <texto>` | 9 y 10 |
+| Flujos alternativos | Sí (puede estar vacía) | `- **A<n>. <nombre>:** `[estado: \<estado>]` <texto>`; estado del vocabulario de implementación | 9 y 10 |
+| Excepciones | Sí, salvo que los flujos sin objetivo estén entre los alternativos (modelo, §2) | `- **E<n>. <nombre>:** `[estado: \<estado>]` <texto>` | 9 y 10 |
 | Postcondiciones (garantías de éxito y mínima) | Sí | Un solo nombre de sección: hoy conviven «Postcondiciones» y «Garantías» (§5) | 14 |
 | Reglas, requisitos y restricciones asociados | Sí | **Reglas**, **Requisitos suplementarios**, **Restricciones**, **Dependencias** | 11 y 12 |
 | Criterios de aceptación | Sí | Lista numerada; cada criterio observable y discriminante | 15 (del criterio) |

@@ -320,7 +320,7 @@ La aceptación final de todos los escenarios queda **pendiente** de la campaña 
 
 | Caso de uso | Tareas | Implementación | Pruebas | Pendiente en Windows |
 |---|---|---|---|---|
-Especificaciones completas desde T49 ([UC-07](../requirements/use-cases/uc-07-retry-job.md), [UC-08](../requirements/use-cases/uc-08-list-jobs.md), [UC-09](../requirements/use-cases/uc-09-show-job.md), [UC-10](../requirements/use-cases/uc-10-purge-finished-jobs.md)).
+| Especificaciones completas desde T49 ([UC-07](../requirements/use-cases/uc-07-retry-job.md), [UC-08](../requirements/use-cases/uc-08-list-jobs.md), [UC-09](../requirements/use-cases/uc-09-show-job.md), [UC-10](../requirements/use-cases/uc-10-purge-finished-jobs.md)). |  |  |  |  |
 
 | Caso de uso y escenario | Tareas | Implementación | Pruebas | Pendiente en Windows |
 |---|---|---|---|---|
