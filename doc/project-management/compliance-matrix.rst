@@ -173,14 +173,14 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 33
      - 26
      - 0
-     - 0
-     - 7
-     - ``PENDING``
+     - 1
+     - 6
+     - ``NONCOMPLIANT``
    * - Verificación y evidencia
      - 35
      - 35
-     - 30
-     - 5
+     - 33
+     - 2
      - 0
      - 0
      - ``PARTIAL``
@@ -275,8 +275,8 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Arquitectura documental
      - 51
      - 51
-     - 47
-     - 4
+     - 49
+     - 2
      - 0
      - 0
      - ``PARTIAL``
@@ -371,16 +371,16 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Condiciones de cierre
      - 58
      - 58
-     - 25
+     - 27
      - 2
      - 0
-     - 31
+     - 29
      - ``PENDING``
    * - Reconciliación de instrucciones
      - 45
      - 45
-     - 40
-     - 5
+     - 42
+     - 3
      - 0
      - 0
      - ``PARTIAL``
@@ -558,21 +558,21 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - 1.3.0
      - 144
-     - 111
-     - 11
-     - 17
+     - 120
+     - 4
+     - 15
      - 0
-     - 5
-     - 0
+     - 4
+     - 1
      - 0
    * - Total
      - 689
-     - 589
-     - 38
-     - 19
+     - 598
+     - 31
+     - 17
      - 1
-     - 39
-     - 3
+     - 38
+     - 4
      - 0
 
 .. list-table::
@@ -590,12 +590,12 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - ``NOT_APPLICABLE``
    * - Vigente sin cambios
      - 680
-     - 584
-     - 38
-     - 19
+     - 593
+     - 31
+     - 17
      - 1
-     - 36
-     - 2
+     - 35
+     - 3
      - 0
    * - Exceptuada en su ejecución
      - 1
@@ -658,21 +658,21 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - Implícitos, uno por obligación (658 obligaciones)
      - 658
-     - 583
-     - 14
-     - 19
+     - 592
+     - 7
+     - 17
      - 1
-     - 39
-     - 2
+     - 38
+     - 3
      - 0
    * - Total
      - 733
-     - 624
-     - 17
-     - 49
+     - 633
+     - 10
+     - 47
      - 1
-     - 39
-     - 3
+     - 38
+     - 4
      - 0
 
 .. compliance-metrics:end
@@ -5094,9 +5094,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Restricción
      - Sin ``--no-verify`` y sin eludir las restricciones del entorno
      - Publicación
-     - ``NOT_VERIFIED``
-     - Indicio, no prueba: el borrado remoto rechazado (HTTP 403) se intentó una vez y no se buscó otra vía (registro de ramas, §6); el JAR de PlantUML procede de Maven Central con SHA-256 verificado, no de una vía alternativa (DN-08)
-     - Evidencia insuficiente: omitir los hooks no deja rastro en Git
+     - ``NONCOMPLIANT``
+     - Hecho registrado: el agente ``inventory`` hizo un commit con ``--no-verify`` en un clon desechable del repositorio, fuera de las ramas de trabajo; lo descartó y repitió la simulación sin commit (:doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.3.0, incidencia 1). Restricciones del entorno: el borrado remoto rechazado (HTTP 403) se intentó una vez y no se buscó otra vía (registro de ramas, §6); el JAR de PlantUML procede de Maven Central con SHA-256 verificado (DN-08). Omitir los hooks en otros commits no deja rastro en Git
+     - Acción correctiva: commit descartado sin integrar ni publicar; simulación repetida sin commit. Registro en la tabla de incumplimientos (§5.3)
    * - I130-08a
      - 1.3.0, §8
      - Obligación
@@ -5254,17 +5254,17 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Obligación
      - Ciclo ``Generate → Self-Review → Verify → Correct → Re-Verify → Integrate``: los defectos se identifican con criterio, artefacto, ubicación, evidencia, naturaleza, impacto y resultado esperado, se corrigen y no se integra lo conocido como incorrecto
      - Verificación y evidencia
-     - ``PARTIAL``
-     - Cada lote pasó comparación estructural, enlaces, modelo de requisitos, cumplimiento, navegación y construcción antes de su commit (estrategia documental, §22); las auditorías independientes de los lotes A a C y F encontraron la alteración de las opciones ``--`` en negritas y la pérdida de marcas de literal, corregidas (``0b96773``, ``d4ab588``) o aceptadas como límite declarado (inventario de mecanismos, §15.8); frases circulares y órdenes históricas reescritas corregidas en ``e51339d`` y ``bf1f448``
-     - Pendiente de la instrucción actual: reverificación registrada de esas correcciones y auditoría de los lotes D y E, de las que no consta resultado en ``d1e0363`` (I130-128); los lotes se incorporaron a la rama de trabajo antes de su auditoría
+     - ``SATISFIED``
+     - Cada lote pasó comparación estructural, enlaces, modelo de requisitos, cumplimiento, navegación y construcción antes de su commit (estrategia documental, §22); verificación independiente de los lotes A a C y F y, para D y E, en la auditoría integral; correcciones aplicadas y reverificadas (:doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.3.0 y §9). Defecto del procedimiento registrado: la verificación de un lote se hizo sobre el árbol de trabajo y no sobre su commit (incidencia 2; lección en la coordinación de agentes, §8)
+     - —
    * - I130-28
      - 1.3.0, §28
      - Obligación
      - Clasificar los hallazgos por clase y gravedad sin convertir una mejora opcional en obligación de cierre
      - Verificación y evidencia
-     - ``PARTIAL``
-     - La clasificación del §28 se usó en las auditorías por lotes; en ``d1e0363`` solo consta su resultado para F-01 y AUD-ABC-01 (inventario de mecanismos, §15.8)
-     - Pendiente de la instrucción actual: asentar en el registro de ejecuciones los hallazgos de las auditorías con su clase (I130-127)
+     - ``SATISFIED``
+     - Hallazgos de las auditorías por lotes, de la auditoría integral y de la reverificación clasificados con las clases del §28 y asentados con su corrección en el :doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.3.0 y §9
+     - —
    * - I130-31
      - 1.3.0, §31; reiterada con cambio de alcance en §21
      - Obligación
@@ -5702,9 +5702,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Obligación
      - Etiquetas estables y referencias de Sphinx con destinos comprobados, actualizando las relaciones afectadas por cambios de nombre y ubicación
      - Arquitectura documental
-     - ``PARTIAL``
-     - Etiquetas fijadas y enlaces reescritos a ``:ref:``/``:doc:`` (estrategia documental, §19); ``check_links``: 0 rotos y construcción con ``-W`` en ``d1e0363`` (2026-11-28)
-     - Pendiente de la instrucción actual: menciones de rutas de documentos convertidos que conservan ``.md``: ``scripts/windows/validation_campaign.ps1``, línea 2; ``tools/documentation/document_disposition.py``, línea 18; ``tools/documentation/rst_reader.py``, línea 6 (``git grep`` en ``d1e0363``)
+     - ``SATISFIED``
+     - Etiquetas fijadas y enlaces reescritos a ``:ref:``/``:doc:`` (estrategia documental, §19); ``check_links``: 0 rotos y construcción con ``-W``; menciones de rutas de documentos convertidos en herramientas y guiones actualizadas a ``.rst`` (``44ae128``); las referencias históricas ``git show <sha>:docs/source/…`` se conservan
+     - —
    * - I130-88
      - 1.3.0, §88
      - Obligación
@@ -5718,9 +5718,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Actividad
      - Cada lote sigue ``Inventory → Convert → Compare → Verify → Correct → Re-Verify → Integrate`` y no se cierra con pérdidas demostradas
      - Arquitectura documental
-     - ``PARTIAL``
-     - Comparación y verificaciones por lote antes de su commit (estrategia documental, §22); pérdidas demostradas por las auditorías de A a C y F, corregidas (``0b96773``, ``d4ab588``) o aceptadas como límite (inventario de mecanismos, §15.8)
-     - Pendiente de la instrucción actual: auditoría de los lotes D (``006b9ac``) y E (``5c38f45``) y reverificación de las correcciones; no constan en ``d1e0363``
+     - ``SATISFIED``
+     - Comparación y verificaciones por lote antes de su commit; pérdidas demostradas por las auditorías de A a C y F, corregidas (``0b96773``, ``d4ab588``) o aceptadas como límite (inventario de mecanismos, §15.8); lotes D y E sin pérdidas según la auditoría integral; correcciones reverificadas (:doc:`registro de ejecuciones </project-management/execution-register>`, §9)
+     - —
    * - I130-90
      - 1.3.0, §90
      - Obligación
@@ -5830,17 +5830,17 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Actividad
      - Reconciliación focalizada de la matriz: identificar las obligaciones afectadas por la reorganización, RST, referencias, herramientas o configuración, satisfacibles ahora, con veredicto incorrecto o con acontecimientos posteriores, y resolver las pertinentes sin revisar de nuevo los 545 registros
      - Reconciliación de instrucciones
-     - ``PARTIAL``
-     - En ``d1e0363``: cierre de la 1.2.1 asentado (``190981a``) y sustitución de la restricción de copia de Thyrox anotada en I121-85 (``74fa45a``)
-     - Pendiente de la instrucción actual: integración de la reconciliación de obligaciones (rama ``ws/obligations``, desde ``d1e0363``) en la configuración común y su contraste en la auditoría integral (I130-129)
+     - ``SATISFIED``
+     - Reconciliación focalizada integrada (``22761a6``): cierre de la 1.2.1 asentado (``190981a``), AC-05 y AC-06, I120-14, I120-128, I110-70, I121-99, I121-85, I120-05j; contrastada por la auditoría integral y su reverificación (:doc:`registro de ejecuciones </project-management/execution-register>`, §9)
+     - —
    * - I130-105
      - 1.3.0, §105
      - Actividad
      - Comprobar los acontecimientos reales del cierre de la 1.2.1 sin conservar ``PENDING`` demostrables ni fabricar evidencia
      - Reconciliación de instrucciones
-     - ``PARTIAL``
-     - ``190981a``: publicación, cierre de ramas y frontera de la 1.2.1 comprobados sobre la configuración publicada; tablas de la respuesta de cierre clasificadas como ``NOT_VERIFIED`` (no versionadas por diseño); publicación asentada en el registro de ejecuciones, RUN-1.2.1 (``6dfd8ae``)
-     - Pendiente de la instrucción actual: integración de la reconciliación de obligaciones (rama ``ws/obligations``, desde ``d1e0363``) en la configuración común y su contraste en la auditoría integral (I130-129)
+     - ``SATISFIED``
+     - ``190981a``: publicación, cierre de ramas y frontera de la 1.2.1 comprobados sobre la configuración publicada; tablas de la respuesta de cierre clasificadas como ``NOT_VERIFIED`` (no versionadas por diseño); I121-135 asentada; integrado en ``22761a6`` y contrastado por la auditoría integral
+     - —
    * - I130-106
      - 1.3.0, §106
      - Actividad
@@ -6014,9 +6014,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Obligación
      - Evidencia durable con orden, código, commit, rama, entorno, población, exclusiones, resultado, limitaciones, fecha e integridad, no solo en ``/tmp/`` y con los mecanismos estructurados existentes
      - Verificación y evidencia
-     - ``PARTIAL``
-     - Registros versionados de la 1.3.0: ``documentation-baseline.json``, ``path-dependencies.json``, ``documentation-move-checks.json``, ``rst-conversion-comparison.json`` y sus diferencias aceptadas (``291e356``)
-     - Pendiente de la instrucción actual: los resultados de las auditorías por lotes y las verificaciones de cada lote solo están fuera del repositorio; asentar en el registro de ejecuciones lo que es evidencia indispensable
+     - ``SATISFIED``
+     - Registros versionados: ``documentation-baseline.json``, ``path-dependencies.json``, ``documentation-move-checks.json``, ``rst-conversion-comparison.json`` y sus diferencias aceptadas; resultados de las auditorías por lotes, integral y de su reverificación asentados en el :doc:`registro de ejecuciones </project-management/execution-register>` (RUN-1.3.0 y §9), sin informes por agente
+     - —
    * - I130-128
      - 1.3.0, §128
      - Actividad
@@ -6038,17 +6038,17 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Actividad
      - Ante un defecto corregible de QA: obligación, frente, asignación, pruebas, nueva verificación y plan, demostrando progreso en cada ciclo
      - Condiciones de cierre
-     - ``PENDING``
-     - Hallazgos QA130-01 a QA130-05 corregidos en ``da0e9e2``, ``22f9bc2``, ``817d0cf`` y ``ea16e43`` (:doc:`registro de ejecuciones </project-management/execution-register>`, §9)
-     - Pendiente de la instrucción actual: nueva verificación de las correcciones por un agente independiente
+     - ``SATISFIED``
+     - Hallazgos QA130-01 a QA130-05 corregidos (``da0e9e2``, ``22f9bc2``, ``817d0cf``, ``ea16e43``) y reverificados por un agente independiente sobre ``ac02892``; hallazgos de la reverificación (RQA130-01 a RQA130-08) corregidos (:doc:`registro de ejecuciones </project-management/execution-register>`, §9)
+     - —
    * - I130-131
      - 1.3.0, §131
      - Restricción
      - QA proporcionada: sin obligaciones administrativas indefinidas, distinguiendo defectos, regresiones, pérdidas, incumplimientos, mejoras, investigación futura y optimizaciones
      - Condiciones de cierre
-     - ``PENDING``
+     - ``SATISFIED``
+     - La auditoría distinguió defectos que impiden el objetivo (ninguno), regresiones (ninguna), pérdidas (ninguna) y mejoras opcionales (QA130-06, no aplicada); la reverificación se limitó a las correcciones (:doc:`registro de ejecuciones </project-management/execution-register>`, §9)
      - —
-     - Pendiente de la instrucción actual: se evalúa sobre la auditoría integral y su ciclo de corrección (I130-129 e I130-130)
    * - I130-132
      - 1.3.0, §132
      - Actividad
@@ -7544,6 +7544,18 @@ Un registro por incumplimiento (1.2.1, §93; 1.3.0, §106), entre las marcas ``c
      - Resuelto
      - La obligación rige en cada ejecución con agentes (1.3.0, §25: I130-25)
      - ``NONCOMPLIANT``: conducta de la 1.2.1, evaluada en su ejecución; el antecedente se conserva
+   * - I130-07b
+     - Un agente hizo un commit con ``--no-verify`` para acelerar una simulación de traslado en un clon desechable
+     - Un commit en un clon temporal fuera de las ramas de trabajo; nunca integrado ni publicado
+     - Declaración del propio agente en su entrega, asentada en el registro de ejecuciones (RUN-1.3.0, incidencia 1)
+     - Ninguna sobre el repositorio: el commit se descartó
+     - Commit descartado; simulación repetida sin commit
+     - La prohibición figura en el contexto común de todos los agentes; las entregas de agentes se revisan antes de integrar (coordinación de agentes, §7)
+     - Ninguna
+     - Ninguna rama integrada en la 1.3.0 contiene commits de ese clon; los mensajes de ``b257475`` en adelante pasan el validador
+     - Resuelto
+     - Rige: la prohibición de ``--no-verify`` sigue vigente
+     - ``NONCOMPLIANT``: hecho consumado en esta ejecución
 
 .. compliance-noncompliance:end
 
@@ -7685,7 +7697,7 @@ Cada regla nueva se anuló en el árbol de trabajo con un guion fuera del reposi
      - 2 de 177
      - 177
 
-Controles sobre una copia de la matriz real: con I120-05a de nuevo en ``NONCOMPLIANT`` falla R9 («AC-01 (Excepción) covers its execution»); sin la tabla de cambios, R8 informa siete citas a cambios no registrados; restaurada, ``OK``. Lectura de la matriz real con los lectores comunes frente al análisis anterior por líneas: mismas filas en las cuatro tablas, y solo se pierden las marcas de formato de las celdas (código, enlaces). R23 a R30 (1.3.0, §106) se anularon igual, con un guion fuera del repositorio sobre ``tools/governance/compliance_noncompliance.py`` restaurado idéntico (``cmp``). Defecto previo: en ``d1e0363`` I121-30 era ``NONCOMPLIANT`` sin registro en este §5.3, que además no era una tabla verificada. Sobre una copia de la matriz: sin el registro de I121-30, R23 informa «I121-30 is NONCOMPLIANT without a noncompliance record»; con su estado resultante cambiado a ``SATISFIED``, R28 lo rechaza; restaurada, ``OK``. Límite: la tabla es opcional, como las de cambios y criterios; una matriz sin las marcas ``compliance-noncompliance`` no se comprueba (la matriz de ``d1e0363`` pasa por eso).
+Controles sobre una copia de la matriz real: con I120-05a de nuevo en ``NONCOMPLIANT`` falla R9 («AC-01 (Excepción) covers its execution»); sin la tabla de cambios, R8 informa siete citas a cambios no registrados; restaurada, ``OK``. Lectura de la matriz real con los lectores comunes frente al análisis anterior por líneas: mismas filas en las cuatro tablas, y solo se pierden las marcas de formato de las celdas (código, enlaces). R23 a R30 (1.3.0, §106) se anularon igual, con un guion fuera del repositorio sobre ``tools/governance/compliance_noncompliance.py`` restaurado idéntico (``cmp``). Defecto previo: en ``d1e0363`` I121-30 era ``NONCOMPLIANT`` sin registro en este §5.3, que además no era una tabla verificada. Sobre una copia de la matriz: sin el registro de I121-30, R23 informa «I121-30 is NONCOMPLIANT without a noncompliance record»; con su estado resultante cambiado a ``SATISFIED``, R28 lo rechaza; restaurada, ``OK``. Límite inicial, corregido en la 1.3.0 por R31 (``817d0cf``, auditoría integral QA130-03): la tabla era opcional y una matriz sin las marcas ``compliance-noncompliance`` no se comprobaba; desde R31 solo puede faltar si no hay obligaciones ``NONCOMPLIANT``.
 
 5.5 Poblaciones históricas recalculadas (1.2.1, §18)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -626,7 +626,7 @@ La 1.4.0 corresponde al análisis del negocio y del dominio (objetivos, propuest
      - Cumplida
      - Siete verificaciones en verde; ``--write`` sin cambios
    * - Plantillas y contratos para los productos del análisis (requisito de negocio, de stakeholder, caso de uso, regla, decisión, hallazgo)
-     - Cumplida para su uso; el contrato del requisito de stakeholder tiene dos campos delimitados por una decisión
+     - Parcial, sin bloquear: hay plantillas de caso de uso, regla, decisión, hallazgo, requisito suplementario, FR y experimento; el requisito de negocio y el de stakeholder no tienen plantilla (decisión del §23.2 del modelo) y el contrato del requisito de stakeholder no está cualificado (dos campos dependen de crear su catálogo)
      - Modelo de productos, §21 y §27.3; plantillas
    * - Dirección de identificadores y de identidad para requisitos nuevos
      - Cumplida (``FR-0001``; criterios de BR)
@@ -635,4 +635,4 @@ La 1.4.0 corresponde al análisis del negocio y del dominio (objetivos, propuest
      - No bloquean el análisis: afectan a la aprobación de normas, a la creación de un catálogo (que puede decidirse al empezar) y a ámbitos excluidos
      - §12.2
 
-**Determinación:** existen condiciones suficientes para comenzar la 1.4.0: la infraestructura documental ya no condiciona el análisis, y lo pendiente no lo bloquea. Al empezar conviene decidir si se crea el catálogo de requisitos de stakeholder (§27.3) y, si se usarán, aprobar las normas que gobiernan los nuevos productos. **No se inicia la 1.4.0.** La determinación la contrasta la verificación independiente de esta ejecución (registro de ejecuciones, §9).
+**Determinación:** una vez publicada esta ejecución en ``develop`` y verificado su clon limpio (registro de ejecuciones, RUN-1.3.0), existen condiciones suficientes para comenzar la 1.4.0: la infraestructura documental ya no condiciona el análisis, y lo pendiente no lo bloquea. Al empezar conviene decidir si se crea el catálogo de requisitos de stakeholder (§27.3) y, si se usarán, aprobar las normas que gobiernan los nuevos productos. **No se inicia la 1.4.0.** La determinación la contrasta la verificación independiente de esta ejecución (registro de ejecuciones, §9).

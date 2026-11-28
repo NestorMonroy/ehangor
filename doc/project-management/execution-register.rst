@@ -880,11 +880,11 @@ Agente de verificación independiente, de solo lectura, sobre la configuración 
      - El estándar RST, §16, seguía con R1, R2, R3, R6 y R15 pendientes, R8 pendiente de DN-08 y «Sin documentos RST» como evidencia
      - ``da0e9e2``: clases y evidencias medidas sobre el árbol convertido; recuento de la normativa
    * - QA130-02
-     - Defecto estructural; baja
+     - Inconsistencia de referencia (vista generada desfasada); baja
      - La vista de la matriz de disposición difería de su regeneración en siete celdas y ningún gate lo comparaba
      - ``22f9bc2``: vista regenerada y ``--check-output`` en el gate ``docs`` (prueba y anulación)
    * - QA130-03
-     - Brecha de verificación; media-baja
+     - Defecto estructural (control evitable); media-baja
      - Borrar la tabla de incumplimientos entera dejaba pasar la matriz con tres obligaciones ``NONCOMPLIANT``
      - ``817d0cf``: la tabla solo es opcional sin incumplimientos (R31)
    * - QA130-04, QA130-05
@@ -892,10 +892,50 @@ Agente de verificación independiente, de solo lectura, sobre la configuración 
      - ``conf.py`` decía que no había ``.rst``; la comparación no declaraba la exclusión de ``predecessor-inventory.md``
      - ``ea16e43``
    * - QA130-06
-     - Mejora opcional
+     - Inconsistencia de referencia (texto de enlace); baja, tratada como mejora opcional
      - 23 textos visibles de enlace nombran el archivo ``.md`` anterior (el destino es correcto)
      - No se cambia: es texto citado de los documentos; no impide el objetivo (§131)
+   * - QA130-08
+     - Evidencia insuficiente (estado de obligaciones); baja
+     - Evidencias de I130-66, I130-106, I130-107 e I130-128 redactadas sobre ``d1e0363``
+     - ``ac02892``: estados y evidencias actualizados
    * - QA130-07
      - Informativo
      - No hay fuentes PlantUML en ``doc/``
      - Ninguna: la conversión de modelos UML no es obligatoria (§92)
+
+.. _project-management-execution-register-9-1-reverificacion-130:
+
+9.1 Reverificación (§130)
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Agente de verificación independiente sobre ``ac02892``: QA130-02 a QA130-05 y QA130-08 resueltos; QA130-01 parcial; QA130-06 y QA130-07 sin corregir con justificación; siete verificaciones con código 0 (1203 recogidas, 1185 satisfactorias, 2 omitidas sin la build de FFmpeg, 16 deseleccionadas); anulaciones de ``--check-output`` y R31 discriminantes. Evaluó la determinación sobre la 1.4.0 como justificada en el fondo y algo insuficiente en su formulación. Hallazgos nuevos, todos de severidad baja o informativa, corregidos en el commit que sigue a ``b7f4dd6``:
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Hallazgo
+     - Problema
+     - Corrección
+   * - RQA130-01, RQA130-02
+     - Clase de R6 (revisión) y de R8 (``check_diagrams``) incoherente con su columna y con el recuento
+     - Columnas y recuentos alineados en el estándar RST y en la normativa (automática integrada 31, candidata 20, revisión 64)
+   * - RQA130-03
+     - Ninguna prueba protegía que el gate ``docs`` ejecutara ``--check-output``
+     - Aserción en ``test_run_checks.py``
+   * - RQA130-04
+     - Un párrafo de la matriz seguía diciendo que la tabla de incumplimientos era opcional
+     - Reescrito como límite inicial corregido por R31
+   * - RQA130-05
+     - Obligaciones I130 con pendientes ya cumplidos
+     - I130-27, 28, 87, 89, 104, 105, 127, 130 y 131 actualizadas con su evidencia
+   * - RQA130-06
+     - I130-07b no citaba el commit con ``--no-verify`` del clon desechable
+     - I130-07b pasa a ``NONCOMPLIANT`` con su registro de incumplimiento (resuelto, hecho consumado)
+   * - RQA130-07
+     - Clases de QA130-02, QA130-03 y QA130-06 distintas del informe; QA130-08 omitido
+     - Alineadas; QA130-08 añadido
+   * - RQA130-08
+     - La determinación sobre la 1.4.0 exageraba las plantillas disponibles y no decía que depende del clon limpio y de la publicación
+     - Plan de continuidad, §12.3, corregido
