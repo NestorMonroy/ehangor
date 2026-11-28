@@ -159,3 +159,17 @@ def test_a_root_without_narrative_documents_is_refused_not_passed(
 
     assert result.returncode == 2
     assert "REFUSED" in result.stdout
+
+
+def test_the_build_output_inside_the_root_is_excluded_by_default(
+    tmp_path: Path,
+) -> None:
+    root = write(
+        tmp_path / "doc",
+        ["index.rst", "_build/html/_sources/report-1-2-1.rst.txt", "_build/x.md"],
+    )
+
+    result = run(root)
+
+    assert result.returncode == 0, result.stdout
+    assert "1 narrative documents" in result.stdout

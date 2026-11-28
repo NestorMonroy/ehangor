@@ -71,7 +71,10 @@ TOKEN = re.compile(r"[a-z]+|\d+")
 VERSION = re.compile(
     r"(?<![a-z0-9])(?:\d+[-._]\d+[-._]\d+|v\d+(?:[-._]\d+)*)(?![a-z0-9])"
 )
-DEFAULT_EXCLUDE = (f"{THIRD_PARTY_MATERIAL.as_posix()}/**",)
+# Material de terceros (no se modifica) y la salida de la construcción, que
+# Sphinx deja dentro de la raíz documental (`doc/_build`) con copias de las
+# fuentes: contarla inflaría la población y examinaría copias, no documentos.
+DEFAULT_EXCLUDE = (f"{THIRD_PARTY_MATERIAL.as_posix()}/**", "_build/**")
 
 
 @dataclass(frozen=True)
