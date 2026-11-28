@@ -80,7 +80,7 @@ Qué se hace con cada autoridad afectada por la 1.1.1, sin sustituciones destruc
 
 .. document-disposition:start
 
-Archivos: **307**.
+Archivos: **311**.
 
 .. list-table::
    :header-rows: 1
@@ -97,8 +97,8 @@ Archivos: **307**.
      - 0
      - 2
    * - analysis
-     - 9
-     - 2
+     - 13
+     - 6
      - 6
      - 1
    * - architecture
@@ -147,8 +147,8 @@ Archivos: **307**.
      - 14
      - 2
    * - **Total**
-     - **307**
-     - 49
+     - **311**
+     - 53
      - 242
      - 16
 
@@ -226,6 +226,62 @@ Archivos: **307**.
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - Ruta fija en el verificador
      - Mismas poblaciones y tablas generadas del verificador antes y después
+   * - ``analysis/diagrams/processes-obtain-content.puml``
+     - Fuente PlantUML de un diagrama citado en analysis/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§62, §66): diagrama de análisis en PlantUML
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/processes-obtain-content.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``analysis/diagrams/processes-obtain-content.svg``
+     - SVG generado de diagrams/processes-obtain-content.puml, citado con figure en analysis/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§62, §66): diagrama de análisis en PlantUML
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/processes-obtain-content.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``analysis/diagrams/processes-recover-work.puml``
+     - Fuente PlantUML de un diagrama citado en analysis/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§62, §66): diagrama de análisis en PlantUML
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/processes-recover-work.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``analysis/diagrams/processes-recover-work.svg``
+     - SVG generado de diagrams/processes-recover-work.puml, citado con figure en analysis/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§62, §66): diagrama de análisis en PlantUML
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/processes-recover-work.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
    * - ``analysis/diagrams/system-context-overview.puml``
      - Fuente PlantUML de un diagrama citado en analysis/
      - Fuente de diagrama
@@ -289,7 +345,7 @@ Archivos: **307**.
      - Nuevo en la instrucción ehangor 1.0.0 (§39)
      - —
      - 9
-     - 2
+     - 3
      - ``MOVE``
      - ``doc/analysis/processes.rst``
      - ``CONVERTED``
@@ -344,7 +400,7 @@ Archivos: **307**.
      - reStructuredText
      - Borrador para revisión (versión 2: vocabulario corregido)
      - —
-     - 6
+     - 7
      - 16
      - ``MOVE``
      - ``doc/architecture/02-flows-persistence-and-operations.rst``
