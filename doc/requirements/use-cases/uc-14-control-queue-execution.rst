@@ -41,10 +41,10 @@ Flujo básico
 Flujos alternativos
 -------------------
 
-- **A1. pause --now** ``[estado: ausente]`` (paso 1): los jobs en curso se detienen como con un ``Ctrl+C`` y se reanudan al continuar (BR-10).
+- **A1. pause -\-now** ``[estado: ausente]`` (paso 1): los jobs en curso se detienen como con un ``Ctrl+C`` y se reanudan al continuar (BR-10).
 - **A2. stop** ``[estado: ausente]`` (paso 1): ``run`` deja de enviar jobs, espera a que terminen los que están en curso y termina con código ``0``, o ``1`` si algún job falló. Los jobs pendientes quedan para el siguiente ``run``.
 - **A3. run no está en ejecución** ``[estado: ausente]`` (paso 3): la pausa queda guardada; un ``run`` posterior arranca en pausa y lo avisa. Un ``stop`` sin ``run`` activo no tiene efecto, y el sistema lo informa.
-- **A4. run con la cola en pausa y sin --keep-waiting:** ``[estado: ausente]`` ``run`` espera la continuación con el aviso periódico. Si el User pulsa ``Ctrl+C``, ``run`` termina con código ``130``.
+- **A4. run con la cola en pausa y sin -\-keep-waiting:** ``[estado: ausente]`` ``run`` espera la continuación con el aviso periódico. Si el User pulsa ``Ctrl+C``, ``run`` termina con código ``130``.
 - **A5. pause con la cola ya en pausa, o resume sin pausa:** ``[estado: ausente]`` el sistema informa de que no hay cambios y termina con código ``0``.
 - **A6. list y show durante la pausa** ``[estado: ausente]`` (UC-08, UC-09): indican que la cola está en pausa.
 - **A7. Pausar o reanudar un job concreto** ``[estado: ausente]`` (paso 1): el User pausa un job pendiente o activo sin pausar la cola. Uno activo se interrumpe como en A1 y conserva sus parciales; el job pausado deja de ser elegible hasta que el User lo reanuda. Evidencia: NewPipe (``pauseMission`` y ``resumeMission`` en ``DownloadManager``) y VidBee (estado ``paused``; ``:download pause <id> --reason`` en su CLI de ``d483045``); :ref:`análisis, §15 <requirements-requirements-analysis-15-descubrimiento-funcional-250>`.

@@ -33,7 +33,7 @@ Flujos alternativos
 -------------------
 
 - **A1. Ningún job coincide** ``[estado: implementado]`` (paso 3): escribe ``No jobs``; código ``0``.
-- **A2. --parent** ``[estado: implementado]`` (paso 2): solo los hijos directos de esa expansión.
+- **A2. -\-parent** ``[estado: implementado]`` (paso 2): solo los hijos directos de esa expansión.
 - **A3. run escribe a la vez en otra terminal** ``[estado: implementado]`` (paso 2): la lectura funciona (SQLite en modo WAL) y refleja el último estado confirmado.
 - **A4. Jobs aplazados o cola en pausa** ``[estado: ausente]`` (UC-11 y UC-14): la línea de un job aplazado añade la condición externa y, si la hay, la hora de continuación, por ejemplo ``(deferred: site restriction until 00:47)``. Si la cola está en pausa o una condición afecta a toda la cola, la lista empieza con una línea que lo dice.
 - **A5. Salida para otros programas** ``[estado: ausente]`` (paso 3; prioridad media): ``list --json`` escribe un documento JSON con los mismos campos, en lugar de la tabla, para scripts y automatizaciones. Origen: ``history list --format json`` de YTDownload-2026.
@@ -43,7 +43,7 @@ Excepciones
 -----------
 
 - **E1. Estado no válido:** ``[estado: implementado]`` argparse lo rechaza; código ``2``.
-- **E2. --parent de un job inexistente:** ``[estado: implementado]`` código ``2``.
+- **E2. -\-parent de un job inexistente:** ``[estado: implementado]`` código ``2``.
 - **E3. Base de datos ocupada al abrirla o migrarla:** ``[estado: implementado]`` ``the queue is busy``, código ``1``.
 
 Postcondiciones

@@ -35,7 +35,7 @@ Flujo básico
 Flujos alternativos
 -------------------
 
-- **A1. --all-failed** ``[estado: implementado]`` (paso 1): se registran los reintentos de todos los jobs ``FAILED``; los ``CANCELLED`` no se incluyen. Sin jobs ``FAILED``, el sistema informa ``No failed jobs to retry`` y termina con código ``0``.
+- **A1. -\-all-failed** ``[estado: implementado]`` (paso 1): se registran los reintentos de todos los jobs ``FAILED``; los ``CANCELLED`` no se incluyen. Sin jobs ``FAILED``, el sistema informa ``No failed jobs to retry`` y termina con código ``0``.
 - **A2. Job no reintentable** ``[estado: implementado]`` (paso 2): ``PENDING``, ``RUNNING``, ``CANCELLATION_REQUESTED``, ``COMPLETED`` o ``SKIPPED``. El sistema lo informa (``Job N is STATUS; only FAILED or CANCELLED``) y registra los demás.
 - **A3. Reintentar una playlist** ``[estado: implementado]`` (paso 4): vuelven a ``PENDING`` la expansión y sus descendientes ``FAILED`` o ``CANCELLED``, cada uno con un intento más. Los ``COMPLETED`` no cambian y no se vuelven a descargar. La nueva expansión encuentra las entradas ya existentes como duplicadas y las crea como hijos ``SKIPPED`` (UC-04 A2), así que ningún contenido se descarga dos veces.
 - **A4. El job dejó de ser reintentable antes de procesarse** ``[estado: implementado]`` (paso 4): por ejemplo, ya se reintentó con otra job request. La job request se marca procesada sin cambios; no se suma otro intento (idempotencia).
@@ -47,7 +47,7 @@ Flujos alternativos
 Excepciones
 -----------
 
-- **E1. Sin ids ni --all-failed:** ``[estado: implementado]`` error de uso, código ``2``.
+- **E1. Sin ids ni -\-all-failed:** ``[estado: implementado]`` error de uso, código ``2``.
 - **E2. Job inexistente** ``[estado: implementado]`` (paso 2): no se registra ninguna job request de esa invocación; código ``2``.
 - **E3. Base de datos ocupada más allá de busy_timeout** ``[estado: implementado]`` (paso 2): ``the queue is busy``, nada se registra, código ``1``.
 

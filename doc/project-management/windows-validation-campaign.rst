@@ -196,7 +196,7 @@ Elegir una playlist pública pequeña (5 a 15 videos) y otra que repita uno de s
 
 **Se espera:** una carpeta por playlist, con los archivos numerados; el video repetido descargado una sola vez y su otra copia ``SKIPPED``; ``show 1`` resume las entradas por estado.
 
-**5.3 Video dentro de una lista (--playlist, ADR-0027)**
+**5.3 Video dentro de una lista (-\-playlist, ADR-0027)**
 
 .. code-block:: powershell
 
@@ -206,7 +206,7 @@ Elegir una playlist pública pequeña (5 a 15 videos) y otra que repita uno de s
 
 **Se espera:** el primer job descarga solo el video; el segundo, la lista entera (el video aparece como duplicado).
 
-**5.4 --keep-waiting y dos terminales (UC-03 A5; UC-02 A2)**
+**5.4 -\-keep-waiting y dos terminales (UC-03 A5; UC-02 A2)**
 
 En una terminal: ``uv run ehangor run --keep-waiting``. En otra: ``uv run ehangor enqueue "<URL>"``.
 

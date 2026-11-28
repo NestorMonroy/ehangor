@@ -205,7 +205,7 @@ Una rama temporal se cierra cuando se demuestran las seis condiciones de la inst
    * - *Committer*
      - ``jcg-admin <169318663+jcg-admin@users.noreply.github.com>``
 
-Los 30 commits de ``main`` tienen ese par (``git log --format='%an|%cn' main | sort | uniq -c``, 2026-11-27); el 2026-11-28, también los 90 commits alcanzables desde todas las referencias (``git log --all``). Se fijan con ``GIT_AUTHOR_NAME``, ``GIT_AUTHOR_EMAIL``, ``GIT_COMMITTER_NAME`` y ``GIT_COMMITTER_EMAIL``, o con la configuración del clon; las variables de entorno prevalecen sobre la configuración. **No se usa --reset-author** para sustituir la autoría. Los mensajes **no llevan remolques** (``Co-Authored-By``, identificadores de sesión ni otros), y ni los commits ni los documentos nombran a herramientas o asistentes como autores.
+Los 30 commits de ``main`` tienen ese par (``git log --format='%an|%cn' main | sort | uniq -c``, 2026-11-27); el 2026-11-28, también los 90 commits alcanzables desde todas las referencias (``git log --all``). Se fijan con ``GIT_AUTHOR_NAME``, ``GIT_AUTHOR_EMAIL``, ``GIT_COMMITTER_NAME`` y ``GIT_COMMITTER_EMAIL``, o con la configuración del clon; las variables de entorno prevalecen sobre la configuración. **No se usa -\-reset-author** para sustituir la autoría. Los mensajes **no llevan remolques** (``Co-Authored-By``, identificadores de sesión ni otros), y ni los commits ni los documentos nombran a herramientas o asistentes como autores.
 
 9. Mensajes de commit
 ---------------------

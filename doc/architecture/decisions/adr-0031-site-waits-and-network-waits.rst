@@ -35,7 +35,7 @@ Alternativas descartadas
 ------------------------
 
 - **Proveedor de PO Token:** dependencia externa no afiliada a yt-dlp, tokens por video, contraria a la decisión del Responsable e innecesaria con los clientes por defecto.
-- **Repetir con --cookies-from-browser al ver el error,** como la referencia ``yt-dlp-gui-kannagi``: expone la cuenta del User a un bloqueo y depende de leer las cookies del navegador en Windows, que :doc:`ADR-0004 </architecture/decisions/adr-0004-windows-x64-target-platform>` dejó sin verificar.
+- **Repetir con -\-cookies-from-browser al ver el error,** como la referencia ``yt-dlp-gui-kannagi``: expone la cuenta del User a un bloqueo y depende de leer las cookies del navegador en Windows, que :doc:`ADR-0004 </architecture/decisions/adr-0004-windows-x64-target-platform>` dejó sin verificar.
 - **Un motivo de fallo nuevo** (``SITE_BLOCKED``) sin espera: mejora el diagnóstico (O-1), pero los jobs siguen gastándose y el User sigue reintentando a mano.
 - **Ritmo con sleep_interval de yt-dlp en el worker:** ver el punto 5.
 - **Reintento propio de la cola ante un fallo aislado** (BR-07 de la versión 1.0): duplicaba los reintentos de yt-dlp, que hoy están desactivados por omisión (R-24).
