@@ -296,3 +296,20 @@ Agente de QA sin participación en el trabajo auditado, en un *worktree* despren
 | QA-17 | Menor | JAR de PlantUML obtenido por una vía alternativa tras HTTP 403 | Límite registrado en el estándar RST, §10; DN-08 debe repetir con fuente oficial (`3906a2f`) | Normativa |
 
 Granularidad (§89): de 39 filas satisfechas muestreadas, las agregadas eran I120-114, I111-90, I121-31 e I121-06; I120-114, I121-31 e I121-06 están corregidas e I111-90 queda como agregado conocido (I121-89).
+
+### 8.2 Reauditoría (§121)
+
+Segundo agente de QA, independiente, en un *worktree* desprendido sobre `fd96e7e` (configuración con las correcciones del §8.1). Resultado: de los 20 hallazgos, 13 resueltos, 5 parciales y 1 no resuelto (cabecera de la matriz, diferida al cierre); 9 de 10 cambios de estado aplicados. Hallazgos nuevos:
+
+| Hallazgo | Severidad | Problema | Corrección |
+|---|---|---|---|
+| RQA-01 | Bloqueante | `lint` falla en una línea de 108 caracteres que introdujo la corrección de QA-16 | `79d14b3` |
+| RQA-02 | Mayor | El patrón genérico de remolques de sesión no tenía prueba discriminante (anularlo dejaba todo en verde) | `79d14b3`: prueba de un remolque fuera del último párrafo; control de anulación (1 de 14 falla) en el [modelo de verificación](../quality/verification-model.md), §12.4 |
+| RQA-03 | Menor | Tablas manuales de población de la matriz (§5.1, §5.5) sin actualizar tras dividir I121-06 e I121-31 | `d6a844b` |
+| RQA-04 | Menor | G7 no contaba como revisión semántica (13 en el estándar de Git, 57 en total) | `70ab05d` |
+| RQA-05 | Menor | El modelo de verificación remitía en presente al registro de cierre aún inexistente | `d6a844b` (remite al commit de evidencia del cierre) |
+| RQA-06 | Menor | R11 decía 238 documentos alcanzables; son 237 | `70ab05d` |
+| RQA-07 | Menor | RUN-1.2.1 no listaba las ramas del ciclo de corrección | `d6a844b` |
+| RQA-08 | Trivial | Texto añadido sin separador en la tabla del §24 del modelo de productos | `70ab05d` |
+
+Parciales del §8.1 completados en `d6a844b`: QA-04 (I121-108, I121-109 con el commit de cada cifra), QA-05 (I111-90 nombrado como agregado conocido en I121-89), QA-08 (unidad de las pruebas de `check_report_identity`: 9 funciones, 23 casos), QA-10 (I121-107, I121-14a) y QA-17 (I121-14b). QA-20 (cabecera de la matriz) se cierra en la configuración candidata. Pendientes de QA: 30 tras la primera auditoría, 15 tras la reauditoría, ninguno sin corrección asignada tras esta vuelta; las siete verificaciones se repiten sobre la candidata ([RUN-1.2.1](#run-121)).
