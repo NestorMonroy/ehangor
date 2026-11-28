@@ -1268,7 +1268,7 @@ Archivos: **279**.
      - reStructuredText
      - Aceptada
      - ``README.md``, ``third_party/ffmpeg/SOURCE.md``
-     - 8
+     - 9
      - 2
      - ``PRESERVE``
      - ``doc/architecture/decisions/adr-0039-ffmpeg-build-in-user-data-directory.rst``
@@ -2291,7 +2291,7 @@ Archivos: **279**.
      - Establecido en la instrucción ehangor 1.0.0 (§58, §59 y §97); reconciliado en la 1.1.0 …
      - —
      - 9
-     - 25
+     - 26
      - ``MOVE``
      - ``doc/project-management/continuity-plan.rst``
      - ``CONVERTED``
