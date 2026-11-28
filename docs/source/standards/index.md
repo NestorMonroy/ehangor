@@ -98,13 +98,13 @@ Los dieciocho ámbitos del §57 quedan cubiertos: identidad documental, gestión
 | Estándar | Condiciones | AI | AD | AC | RS | EE | AP | EX |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Gestión de configuración documental | 22 | 5 | 1 | 7 | 13 | 0 | 2 | 0 |
-| Ramas, commits y hooks | 28 | 6 | 2 | 8 | 12 | 1 | 1 | 2 |
+| Ramas, commits y hooks | 28 | 6 | 2 | 8 | 13 | 1 | 1 | 2 |
 | Representación en reStructuredText | 15 | 5 | 0 | 8 | 7 | 0 | 0 | 0 |
 | Requisitos, modelado, trazabilidad y productos de trabajo | 11 | 4 | 0 | 0 | 6 | 0 | 1 | 0 |
 | Referencias e investigación externa | 10 | 2 | 1 | 0 | 6 | 2 | 1 | 1 |
 | Verificación, calidad y evidencia | 8 | 3 | 0 | 0 | 5 | 2 | 0 | 1 |
 | Separación de responsabilidades y mecanismos de ingeniería | 9 | 0 | 0 | 2 | 7 | 2 | 0 | 0 |
-| **Total** | **103** | **25** | **4** | **25** | **56** | **7** | **5** | **4** |
+| **Total** | **103** | **25** | **4** | **25** | **57** | **7** | **5** | **4** |
 
 Recuento histórico de la 1.2.0, conservado como antecedente: 91 condiciones; automática 23, automática candidata 24, revisión semántica 48, evidencia experimental 8, aprobación 5, externa 4. Cada diferencia está explicada en el §8.
 

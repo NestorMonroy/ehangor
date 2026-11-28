@@ -220,7 +220,7 @@ Atributos de la [normativa, §8](index.md#8-condiciones-normativas-121-53). Apli
 | G20 | El diff de cada commit corresponde a una responsabilidad | Revisión semántica | Revisión antes de integrar | No medida |
 | G21 | Ninguna rama publicada cambia de nombre | Revisión semántica | Registro de ramas | Sin renombrados registrados |
 
-**Recuento:** 28 condiciones (G1 a G5, G7 a G21 y P1 a P8; G6 es regla de agregación), medido sobre el código integrado en `982765d`. Por clase (una condición mixta cuenta en cada clase que la verifica): automática integrada 6 (G4, P6, G7, G11, G12, G15), automática bajo demanda 2 (P2, G14), automática candidata 8 (G1, G5, P1, G8, G10, G16, G18, G19), revisión semántica 12 (G2, G3, P4, P5, P6, P8, G8, G9, G13, G19, G20, G21), evidencia experimental 1 (P3), aprobación 1 (P7), externa 2 (G9, G17). Diferencias con la 1.2.0: G6 sustituida por P1 a P8; G8 y P1 son órdenes manuales, no mecanismos; G14 bajo demanda; G11 integrada por el control C4; G18 a G21 nuevas.
+**Recuento:** 28 condiciones (G1 a G5, G7 a G21 y P1 a P8; G6 es regla de agregación), medido sobre el código integrado en `982765d`. Por clase (una condición mixta cuenta en cada clase que la verifica): automática integrada 6 (G4, P6, G7, G11, G12, G15), automática bajo demanda 2 (P2, G14), automática candidata 8 (G1, G5, P1, G8, G10, G16, G18, G19), revisión semántica 13 (G2, G3, P4, P5, P6, P8, G7, G8, G9, G13, G19, G20, G21), evidencia experimental 1 (P3), aprobación 1 (P7), externa 2 (G9, G17). Diferencias con la 1.2.0: G6 sustituida por P1 a P8; G8 y P1 son órdenes manuales, no mecanismos; G14 bajo demanda; G11 integrada por el control C4; G18 a G21 nuevas.
 
 ## 15. Procedencia: qué se adopta y qué no
 
