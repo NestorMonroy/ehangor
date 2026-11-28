@@ -57,42 +57,10 @@ Participantes:
 
 ``enqueue`` solo crea el job: no extrae ni descarga. Puede ejecutarse mientras otro proceso ejecuta ``run`` (:ref:`§2.4 <architecture-02-flows-persistence-and-operations-24-escritura-desde-varios-procesos>`).
 
-.. mermaid::
+.. figure:: diagrams/02-flows-enqueue.svg
+   :alt: Secuencia de enqueue: CommandLine, EnqueueMedia y JobStore
 
-   ---
-   config:
-     theme: base
-     darkMode: true
-     themeVariables:
-       background:         "#0f172a"
-       primaryColor:       "#1e293b"
-       primaryTextColor:   "#f1f5f9"
-       primaryBorderColor: "#94a3b8"
-       lineColor:          "#cbd5e1"
-       secondaryColor:     "#334155"
-       tertiaryColor:      "#1e3a8a"
-       noteBkgColor:       "#1e3a8a"
-       noteTextColor:      "#f1f5f9"
-       signalColor:        "#cbd5e1"
-       signalTextColor:    "#f1f5f9"
-       activationBkgColor: "#334155"
-   ---
-   sequenceDiagram
-       autonumber
-       actor User
-       participant CommandLine
-       participant EnqueueMedia
-       participant JobStore
-
-       User->>CommandLine: enqueue URL --format SELECTOR
-       CommandLine->>EnqueueMedia: execute(url, download_options)
-       activate EnqueueMedia
-       EnqueueMedia->>EnqueueMedia: validate url and download options
-       EnqueueMedia->>JobStore: create(Job kind=EXPANSION status=PENDING)
-       JobStore-->>EnqueueMedia: job_id
-       EnqueueMedia-->>CommandLine: job_id
-       deactivate EnqueueMedia
-       CommandLine-->>User: Queued job 42
+   Secuencia: encolar (fuente: ``diagrams/02-flows-enqueue.puml``).
 
 Las download options se fijan al encolar y viajan con el job: si después cambia la configuración, los jobs ya encolados no cambian de comportamiento.
 
@@ -101,57 +69,10 @@ Las download options se fijan al encolar y viajan con el job: si después cambia
 1.2 Expansión
 ~~~~~~~~~~~~~
 
-.. mermaid::
+.. figure:: diagrams/02-flows-expansion.svg
+   :alt: Secuencia de la expansión de un job
 
-   ---
-   config:
-     theme: base
-     darkMode: true
-     themeVariables:
-       background:         "#0f172a"
-       primaryColor:       "#1e293b"
-       primaryTextColor:   "#f1f5f9"
-       primaryBorderColor: "#94a3b8"
-       lineColor:          "#cbd5e1"
-       secondaryColor:     "#334155"
-       tertiaryColor:      "#1e3a8a"
-       noteBkgColor:       "#1e3a8a"
-       noteTextColor:      "#f1f5f9"
-       signalColor:        "#cbd5e1"
-       signalTextColor:    "#f1f5f9"
-       activationBkgColor: "#334155"
-   ---
-   sequenceDiagram
-       autonumber
-       participant RunQueue
-       participant JobStore
-       participant WorkerPool
-       participant WorkerLoop
-       participant MediaSource
-       participant YtDlp
-       participant JobEventApplier
-
-       RunQueue->>JobStore: get_next_pending(idle_worker_count)
-       JobStore-->>RunQueue: [expansion job]
-       RunQueue->>WorkerPool: submit(job)
-       WorkerPool->>WorkerLoop: RunJob(job)
-       WorkerLoop->>MediaSource: expand(job, publish)
-       activate MediaSource
-       MediaSource->>YtDlp: extract_info(url, download=False, process=False)
-       YtDlp-->>MediaSource: unresolved result
-
-       alt result is a single media
-           MediaSource-->>JobEventApplier: publish SingleMediaFound(media_key, title)
-           JobEventApplier->>JobStore: update(kind=DOWNLOAD, status=PENDING)
-       else result is a playlist
-           loop each batch of playlist entries
-               MediaSource-->>JobEventApplier: publish PlaylistEntriesFound(playlist_entries)
-               JobEventApplier->>JobStore: create_many(children)
-           end
-           MediaSource-->>JobEventApplier: publish JobCompleted
-           JobEventApplier->>JobStore: update(status=COMPLETED)
-       end
-       deactivate MediaSource
+   Secuencia: expansión (fuente: ``diagrams/02-flows-expansion.puml``).
 
 - Los job events viajan del worker a ``RunQueue`` por el ``WorkerPool`` (:ref:`§3 <architecture-02-flows-persistence-and-operations-3-contrato-del-worker>`); el diagrama los simplifica como una flecha directa a ``JobEventApplier``.
 - **process=False** devuelve las playlist entries como un iterable perezoso. Se recorren por lotes (por ejemplo, de 50) sin cargar la playlist completa en memoria; ``playlist_index`` se calcula al enumerar. **A validar en el prototipo** con canales grandes.
@@ -164,62 +85,10 @@ Las download options se fijan al encolar y viajan con el job: si después cambia
 1.3 Descarga
 ~~~~~~~~~~~~
 
-.. mermaid::
+.. figure:: diagrams/02-flows-download.svg
+   :alt: Secuencia de la descarga de un job
 
-   ---
-   config:
-     theme: base
-     darkMode: true
-     themeVariables:
-       background:         "#0f172a"
-       primaryColor:       "#1e293b"
-       primaryTextColor:   "#f1f5f9"
-       primaryBorderColor: "#94a3b8"
-       lineColor:          "#cbd5e1"
-       secondaryColor:     "#334155"
-       tertiaryColor:      "#1e3a8a"
-       noteBkgColor:       "#1e3a8a"
-       noteTextColor:      "#f1f5f9"
-       signalColor:        "#cbd5e1"
-       signalTextColor:    "#f1f5f9"
-       activationBkgColor: "#334155"
-   ---
-   sequenceDiagram
-       autonumber
-       participant WorkerLoop
-       participant MediaSource
-       participant YtDlp
-       participant JobEventApplier
-       participant JobStore
-
-       WorkerLoop->>MediaSource: download(job, publish)
-       activate MediaSource
-       MediaSource->>MediaSource: build parameters and output template
-       MediaSource->>YtDlp: YoutubeDL(parameters) and register recording postprocessors
-       MediaSource->>YtDlp: download([url])
-       activate YtDlp
-       YtDlp-->>MediaSource: SelectedFormatRecorder (before_dl)
-       MediaSource-->>JobEventApplier: publish FormatSelected(selected_format_id)
-       JobEventApplier->>JobStore: update(selected_format_id)
-
-       loop progress hook, at most every progress_interval_seconds
-           YtDlp-->>MediaSource: hook(status=downloading)
-           MediaSource-->>JobEventApplier: publish DownloadProgressed
-       end
-       YtDlp-->>MediaSource: postprocessor hooks
-       MediaSource-->>JobEventApplier: publish PostprocessingProgressed
-       YtDlp-->>MediaSource: FinalPathRecorder (after_move)
-       deactivate YtDlp
-
-       alt success
-           MediaSource-->>JobEventApplier: publish JobCompleted(output_path)
-           JobEventApplier->>JobStore: update(status=COMPLETED, output_path)
-       else yt-dlp exception
-           MediaSource->>MediaSource: failure_classifier.classify(exception)
-           MediaSource-->>JobEventApplier: publish JobFailed(failure_reason, failure_message)
-           JobEventApplier->>JobStore: update(status=FAILED)
-       end
-       deactivate MediaSource
+   Secuencia: descarga (fuente: ``diagrams/02-flows-download.puml``).
 
 - **Dos postprocessors de registro:** ``SelectedFormatRecorder`` (``when='before_dl'``) y ``FinalPathRecorder`` (``when='after_move'``). La ruta final puede diferir de la plantilla tras unir o convertir.
 - **Reclamación del nombre final antes de descargar:** ``OutputOwnershipGuard`` (``when='before_dl'``, el primero) reclama la ruta final sin extensión en ``state/output-claims/``, a nombre del owner token del job (id e instante de creación). Si es de otro job, o si ya hay un archivo con ese nombre que el job no escribió, el job falla con ``FILESYSTEM`` sin tocar nada: yt-dlp ejecuta ``fixup`` y los postprocessors incluso sobre un archivo "ya descargado" (:doc:`ADR-0030 </architecture/decisions/adr-0030-final-file-ownership-claims>`).
@@ -232,58 +101,10 @@ Las download options se fijan al encolar y viajan con el job: si después cambia
 1.4 Cancelación
 ~~~~~~~~~~~~~~~
 
-.. mermaid::
+.. figure:: diagrams/02-flows-cancellation.svg
+   :alt: Secuencia de la cancelación cooperativa y forzada
 
-   ---
-   config:
-     theme: base
-     darkMode: true
-     themeVariables:
-       background:         "#0f172a"
-       primaryColor:       "#1e293b"
-       primaryTextColor:   "#f1f5f9"
-       primaryBorderColor: "#94a3b8"
-       lineColor:          "#cbd5e1"
-       secondaryColor:     "#334155"
-       tertiaryColor:      "#1e3a8a"
-       noteBkgColor:       "#1e3a8a"
-       noteTextColor:      "#f1f5f9"
-       signalColor:        "#cbd5e1"
-       signalTextColor:    "#f1f5f9"
-       activationBkgColor: "#334155"
-   ---
-   sequenceDiagram
-       autonumber
-       actor User
-       participant CancelJob
-       participant JobRequestInbox
-       participant RunQueue
-       participant JobStore
-       participant WorkerPool
-       participant WorkerLoop
-
-       User->>CancelJob: cancel 42
-       CancelJob->>JobRequestInbox: create(JobRequest job 42 CANCEL)
-       RunQueue->>JobRequestInbox: get_unprocessed()
-       JobRequestInbox-->>RunQueue: CANCEL job 42
-
-       alt job is PENDING
-           RunQueue->>JobStore: update(status=CANCELLED)
-       else job is RUNNING
-           RunQueue->>JobStore: update(status=CANCELLATION_REQUESTED)
-           RunQueue->>WorkerPool: request_cancellation(42)
-           WorkerPool->>WorkerLoop: CancelJob(42)
-           WorkerLoop->>WorkerLoop: set cancellation flag
-           alt next progress hook sees the flag
-               WorkerLoop->>WorkerLoop: hook raises JobCancelledError
-               WorkerLoop-->>RunQueue: publish JobCancelled
-           else no confirmation within cancellation_grace_seconds
-               RunQueue->>WorkerPool: terminate_worker_running(42)
-               WorkerPool->>WorkerPool: terminate process tree and start replacement worker
-           end
-           RunQueue->>JobStore: update(status=CANCELLED)
-       end
-       RunQueue->>JobRequestInbox: mark_processed(request_id)
+   Secuencia: cancelación (fuente: ``diagrams/02-flows-cancellation.puml``).
 
 - **JobCancelledError hereda de DownloadCancelled de yt-dlp,** para que yt-dlp la propague hasta ``download()`` sin convertirla en error.
 - **La bandera la activa un hilo de cancelación del worker,** que escucha ``cancellation_queue`` mientras el hilo principal ejecuta yt-dlp.
@@ -295,51 +116,10 @@ Las download options se fijan al encolar y viajan con el job: si después cambia
 1.5 Recuperación y reanudación
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. mermaid::
+.. figure:: diagrams/02-flows-recovery-and-resume.svg
+   :alt: Secuencia de la recuperación y la reanudación
 
-   ---
-   config:
-     theme: base
-     darkMode: true
-     themeVariables:
-       background:         "#0f172a"
-       primaryColor:       "#1e293b"
-       primaryTextColor:   "#f1f5f9"
-       primaryBorderColor: "#94a3b8"
-       lineColor:          "#cbd5e1"
-       secondaryColor:     "#334155"
-       tertiaryColor:      "#1e3a8a"
-       noteBkgColor:       "#1e3a8a"
-       noteTextColor:      "#f1f5f9"
-       signalColor:        "#cbd5e1"
-       signalTextColor:    "#f1f5f9"
-       activationBkgColor: "#334155"
-   ---
-   sequenceDiagram
-       autonumber
-       actor User
-       participant CommandLine
-       participant RecoverInterruptedJobs
-       participant JobStore
-       participant RunQueue
-       participant MediaSource
-       participant YtDlp
-
-       User->>CommandLine: run
-       CommandLine->>RecoverInterruptedJobs: execute()
-       RecoverInterruptedJobs->>JobStore: RUNNING to PENDING, CANCELLATION_REQUESTED to CANCELLED
-       CommandLine->>RunQueue: execute()
-       RunQueue->>MediaSource: download(job with selected_format_id)
-       MediaSource->>YtDlp: download with format=selected_format_id, continuedl=True
-       YtDlp->>YtDlp: extract urls again, resume from .part
-
-       alt selected format no longer available
-           YtDlp-->>MediaSource: requested format not available
-           MediaSource->>YtDlp: retry once with the original format_selector
-           MediaSource-->>RunQueue: publish FormatSelected(new selected_format_id)
-           Note over MediaSource: the job's partial directory is deleted on success
-       end
-       MediaSource-->>RunQueue: publish JobCompleted
+   Secuencia: recuperación y reanudación (fuente: ``diagrams/02-flows-recovery-and-resume.puml``).
 
 - **Recuperar** (corregir estados tras un cierre inesperado) y **reanudar** (continuar una descarga parcial) son conceptos distintos (:doc:`vocabulario </architecture/00-vocabulary>`).
 - La reanudación de bytes la hace yt-dlp (``.part``, ``.ytdl``). El proyecto solo garantiza que **plantilla y formato sean los mismos** que en el primer intento.
@@ -358,62 +138,10 @@ Las download options se fijan al encolar y viajan con el job: si después cambia
 2.1 Modelo
 ~~~~~~~~~~
 
-.. mermaid::
+.. figure:: diagrams/02-flows-sqlite-model.svg
+   :alt: Tablas jobs y job_requests y sus relaciones
 
-   ---
-   config:
-     theme: base
-     darkMode: true
-     themeVariables:
-       background:         "#0f172a"
-       primaryColor:       "#1e293b"
-       primaryTextColor:   "#f1f5f9"
-       primaryBorderColor: "#94a3b8"
-       lineColor:          "#cbd5e1"
-       secondaryColor:     "#334155"
-       tertiaryColor:      "#1e3a8a"
-       noteBkgColor:       "#1e3a8a"
-       noteTextColor:      "#f1f5f9"
-       rowOdd:             "#273449"
-       rowEven:            "#1e293b"
-   ---
-   erDiagram
-       JOBS {
-           int id PK
-           string kind "EXPANSION or DOWNLOAD"
-           string status
-           string url
-           int parent_id FK "nullable"
-           string extractor_key "nullable"
-           string media_id "nullable"
-           string title "nullable"
-           string selected_format_id "nullable"
-           string playlist_id "nullable"
-           string playlist_title "nullable"
-           int playlist_index "nullable"
-           int playlist_entry_count "nullable"
-           string download_options
-           string output_path "nullable"
-           int attempt_count
-           string failure_reason "nullable"
-           string failure_message "nullable"
-           string created_at
-           string updated_at
-           string started_at "nullable"
-           string finished_at "nullable"
-       }
-       JOB_REQUESTS {
-           int id PK
-           int job_id FK
-           string request_type "CANCEL or RETRY"
-           string requested_at
-           string processed_at "nullable"
-       }
-
-       JOBS ||--o{ JOBS : "parent of"
-       JOBS ||--o{ JOB_REQUESTS : "receives"
-
-       classDef default fill:#1e293b,stroke:#94a3b8,color:#f1f5f9
+   Modelo del esquema SQLite (fuente: ``diagrams/02-flows-sqlite-model.puml``).
 
 2.2 DDL inicial
 ~~~~~~~~~~~~~~~

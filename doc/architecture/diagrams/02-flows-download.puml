@@ -1,0 +1,43 @@
+@startuml
+' Parte 2, §1.3 Descarga. Los recorders y hooks son llamadas de yt-dlp al
+' código del worker (->); los job events son mensajes asíncronos (->>).
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+hide footbox
+autonumber
+
+participant WorkerLoop
+participant MediaSource
+participant YtDlp
+participant JobEventApplier
+participant JobStore
+
+WorkerLoop -> MediaSource : download(job, publish)
+activate MediaSource
+MediaSource -> MediaSource : build parameters and output template
+MediaSource -> YtDlp : YoutubeDL(parameters) and register recording postprocessors
+MediaSource -> YtDlp : download([url])
+activate YtDlp
+YtDlp -> MediaSource : SelectedFormatRecorder (before_dl)
+MediaSource ->> JobEventApplier : publish FormatSelected(selected_format_id)
+JobEventApplier -> JobStore : update(selected_format_id)
+
+loop progress hook, at most every progress_interval_seconds
+    YtDlp -> MediaSource : hook(status=downloading)
+    MediaSource ->> JobEventApplier : publish DownloadProgressed
+end
+YtDlp -> MediaSource : postprocessor hooks
+MediaSource ->> JobEventApplier : publish PostprocessingProgressed
+YtDlp -> MediaSource : FinalPathRecorder (after_move)
+deactivate YtDlp
+
+alt success
+    MediaSource ->> JobEventApplier : publish JobCompleted(output_path)
+    JobEventApplier -> JobStore : update(status=COMPLETED, output_path)
+else yt-dlp exception
+    MediaSource -> MediaSource : failure_classifier.classify(exception)
+    MediaSource ->> JobEventApplier : publish JobFailed(failure_reason, failure_message)
+    JobEventApplier -> JobStore : update(status=FAILED)
+end
+deactivate MediaSource
+@enduml

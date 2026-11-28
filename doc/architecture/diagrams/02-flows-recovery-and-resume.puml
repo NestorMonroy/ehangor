@@ -1,0 +1,31 @@
+@startuml
+' Parte 2, §1.5 Recuperación y reanudación.
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+hide footbox
+autonumber
+
+actor User
+participant CommandLine
+participant RecoverInterruptedJobs
+participant JobStore
+participant RunQueue
+participant MediaSource
+participant YtDlp
+
+User -> CommandLine : run
+CommandLine -> RecoverInterruptedJobs : execute()
+RecoverInterruptedJobs -> JobStore : RUNNING to PENDING, CANCELLATION_REQUESTED to CANCELLED
+CommandLine -> RunQueue : execute()
+RunQueue -> MediaSource : download(job with selected_format_id)
+MediaSource -> YtDlp : download with format=selected_format_id, continuedl=True
+YtDlp -> YtDlp : extract urls again, resume from .part
+
+alt selected format no longer available
+    YtDlp --> MediaSource : requested format not available
+    MediaSource -> YtDlp : retry once with the original format_selector
+    MediaSource ->> RunQueue : publish FormatSelected(new selected_format_id)
+    note over MediaSource : the job's partial directory is deleted on success
+end
+MediaSource ->> RunQueue : publish JobCompleted
+@enduml

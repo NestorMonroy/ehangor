@@ -1,0 +1,47 @@
+@startuml
+' Parte 2, §2.1 Modelo del esquema SQLite (notación de pata de gallo).
+' parent_id admite NULL: un job tiene cero o un padre (|o), no exactamente
+' uno; job_id de job_requests es NOT NULL: una petición tiene un job (||).
+skinparam shadowing false
+skinparam linetype ortho
+hide circle
+hide methods
+
+entity JOBS {
+  * id : int <<PK>>
+  --
+  * kind : string (EXPANSION or DOWNLOAD)
+  * status : string
+  * url : string
+  parent_id : int <<FK>> (nullable)
+  extractor_key : string (nullable)
+  media_id : string (nullable)
+  title : string (nullable)
+  selected_format_id : string (nullable)
+  playlist_id : string (nullable)
+  playlist_title : string (nullable)
+  playlist_index : int (nullable)
+  playlist_entry_count : int (nullable)
+  * download_options : string
+  output_path : string (nullable)
+  * attempt_count : int
+  failure_reason : string (nullable)
+  failure_message : string (nullable)
+  * created_at : string
+  * updated_at : string
+  started_at : string (nullable)
+  finished_at : string (nullable)
+}
+
+entity JOB_REQUESTS {
+  * id : int <<PK>>
+  --
+  * job_id : int <<FK>>
+  * request_type : string (CANCEL or RETRY)
+  * requested_at : string
+  processed_at : string (nullable)
+}
+
+JOBS |o--o{ JOBS : parent of
+JOBS ||--o{ JOB_REQUESTS : receives
+@enduml

@@ -1,0 +1,39 @@
+@startuml
+' Parte 2, §1.2 Expansión. Los job events son mensajes asíncronos (->>);
+' viajan por el WorkerPool y el diagrama los simplifica como un mensaje
+' directo a JobEventApplier (nota del documento).
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+hide footbox
+autonumber
+
+participant RunQueue
+participant JobStore
+participant WorkerPool
+participant WorkerLoop
+participant MediaSource
+participant YtDlp
+participant JobEventApplier
+
+RunQueue -> JobStore : get_next_pending(idle_worker_count)
+JobStore --> RunQueue : [expansion job]
+RunQueue -> WorkerPool : submit(job)
+WorkerPool ->> WorkerLoop : RunJob(job)
+WorkerLoop -> MediaSource : expand(job, publish)
+activate MediaSource
+MediaSource -> YtDlp : extract_info(url, download=False, process=False)
+YtDlp --> MediaSource : unresolved result
+
+alt result is a single media
+    MediaSource ->> JobEventApplier : publish SingleMediaFound(media_key, title)
+    JobEventApplier -> JobStore : update(kind=DOWNLOAD, status=PENDING)
+else result is a playlist
+    loop each batch of playlist entries
+        MediaSource ->> JobEventApplier : publish PlaylistEntriesFound(playlist_entries)
+        JobEventApplier -> JobStore : create_many(children)
+    end
+    MediaSource ->> JobEventApplier : publish JobCompleted
+    JobEventApplier -> JobStore : update(status=COMPLETED)
+end
+deactivate MediaSource
+@enduml

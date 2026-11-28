@@ -1,0 +1,22 @@
+@startuml
+' Parte 2, §1.1 Encolar: secuencia de enqueue (solo crea el job).
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+hide footbox
+autonumber
+
+actor User
+participant CommandLine
+participant EnqueueMedia
+participant JobStore
+
+User -> CommandLine : enqueue URL --format SELECTOR
+CommandLine -> EnqueueMedia : execute(url, download_options)
+activate EnqueueMedia
+EnqueueMedia -> EnqueueMedia : validate url and download options
+EnqueueMedia -> JobStore : create(Job kind=EXPANSION status=PENDING)
+JobStore --> EnqueueMedia : job_id
+EnqueueMedia --> CommandLine : job_id
+deactivate EnqueueMedia
+CommandLine --> User : Queued job 42
+@enduml

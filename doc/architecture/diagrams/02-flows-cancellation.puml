@@ -1,0 +1,38 @@
+@startuml
+' Parte 2, §1.4 Cancelación cooperativa y forzada.
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+hide footbox
+autonumber
+
+actor User
+participant CancelJob
+participant JobRequestInbox
+participant RunQueue
+participant JobStore
+participant WorkerPool
+participant WorkerLoop
+
+User -> CancelJob : cancel 42
+CancelJob -> JobRequestInbox : create(JobRequest job 42 CANCEL)
+RunQueue -> JobRequestInbox : get_unprocessed()
+JobRequestInbox --> RunQueue : CANCEL job 42
+
+alt job is PENDING
+    RunQueue -> JobStore : update(status=CANCELLED)
+else job is RUNNING
+    RunQueue -> JobStore : update(status=CANCELLATION_REQUESTED)
+    RunQueue -> WorkerPool : request_cancellation(42)
+    WorkerPool ->> WorkerLoop : CancelJob(42)
+    WorkerLoop -> WorkerLoop : set cancellation flag
+    alt next progress hook sees the flag
+        WorkerLoop -> WorkerLoop : hook raises JobCancelledError
+        WorkerLoop ->> RunQueue : publish JobCancelled
+    else no confirmation within cancellation_grace_seconds
+        RunQueue -> WorkerPool : terminate_worker_running(42)
+        WorkerPool -> WorkerPool : terminate process tree and start replacement worker
+    end
+    RunQueue -> JobStore : update(status=CANCELLED)
+end
+RunQueue -> JobRequestInbox : mark_processed(request_id)
+@enduml
