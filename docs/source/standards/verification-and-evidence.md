@@ -47,7 +47,7 @@ Atributos de la [normativa, §8](index.md#8-condiciones-normativas-121-53). Apli
 
 | Id | Criterio de cumplimiento | Método | Instrumento | Evidencia |
 |---|---|---|---|---|
-| VE1 | Pruebas negativas de cada verificador que demuestran 1 y 2 | Automática integrada | Pruebas de `tests/tools/` ejecutadas por `pytest` | **Incumplimiento parcial:** `check_commit_message.py` termina con 1 (traza de `FileNotFoundError`) ante un archivo inexistente, y sus pruebas no cubren el 2; los demás verificadores tienen pruebas de rechazo (`grep` en sus módulos de prueba). Adaptación propuesta C3 ([normativa, §10](index.md#10-condiciones-automatizables-121-54)) |
+| VE1 | Pruebas negativas de cada verificador que demuestran 1 y 2 | Automática integrada | Pruebas de `tests/tools/` ejecutadas por `pytest` | Conforme en `982765d`: `check_commit_message.py` devuelve 2 ante un archivo ilegible (`cannot read …; no verdict`), con `test_an_unreadable_message_gives_no_verdict` (control C3, `c34f1f5`). En `267451a` terminaba con 1 por una traza de `FileNotFoundError` |
 | VE2 | Ninguna secuencia que decide continuar enmascara un código | Automática integrada en `run_checks.py` y los hooks; revisión semántica en secuencias manuales | `tools/verification/run_checks.py` (stop-on-error); procedimiento del caso de desarrollo | Pruebas de `test_run_checks.py` |
 | VE4 | Los resultados distinguen ejecutadas, omitidas y no ejecutadas | Revisión semántica y externa (requiere el entorno Windows) | Revisión | Campaña de Windows pendiente por decisión |
 | VE5 | La evidencia citada es versionada o regenerable | Revisión semántica | Revisión | El experimento de PlantUML de esta revisión no está versionado y se cita como reproducible con sus órdenes, no como respaldo de un estado vigente |

@@ -47,13 +47,13 @@ Atributos de la [normativa, §8](index.md#8-condiciones-normativas-121-53). Apli
 
 | Id | Criterio de cumplimiento | Método | Instrumento | Evidencia |
 |---|---|---|---|---|
-| RF1 | El verificador no informa de enlaces rotos en documentos propios | Automática integrada | `check_requirements_model.py` (enlaces) y construcción con `-W` | 0 enlaces rotos; 11 de terceros informados |
+| RF1 | `check_links.py` no informa de enlaces rotos en documentos propios | Automática integrada | `tools/documentation/check_links.py` en el gate `docs` (separado del verificador de requisitos en la 1.2.1) y construcción con `-W` | 0 enlaces rotos; 11 de terceros informados (`982765d`) |
 | RF2 | Cada cita tiene localizador o ruta y commit | Revisión semántica | Revisión | Los contratos revisados en la 1.2.1 citan ruta y línea |
 | RF3 | La búsqueda y su salida están versionadas | Evidencia experimental y revisión semántica | Búsquedas de `quality/experiments/` | `android-17-absence-searches.md` y `.txt` |
 | RF4 | Las siete verificaciones pasan desde un clon limpio sin las referencias | Evidencia experimental | Registro de clon limpio | `closure-1-2-0-clean-clone.json` |
 | RF5 | Fila en la matriz de aplicabilidad o tabla de procedencia en su estándar | Revisión semántica | Revisión | Tabla de procedencia del [estándar de Git, §15](git-branches-commits-and-hooks.md#15-procedencia-qué-se-adopta-y-qué-no) |
 | RF6 | El hallazgo que afecta al alcance pasa por el control de cambios | Aprobación | Gobierno, §5 | Sin cambios de alcance en esta revisión |
-| RF7 | Ningún commit cambia el material de terceros salvo su incorporación; sus enlaces rotos se informan aparte | Automática integrada para el informe; revisión semántica para el cambio | `check_requirements_model.py` (terceros) | 11 enlaces de terceros informados, no fallan |
+| RF7 | Ningún commit cambia el material de terceros salvo su incorporación; sus enlaces rotos se informan aparte | Automática integrada para el informe; revisión semántica para el cambio | `check_links.py` (terceros) | 11 enlaces de terceros informados, no fallan |
 | RF8 | Licencia y procedencia en el inventario de referencias | Revisión semántica | [Inventario de referencias](../knowledge-base/research/reference-inventory.md) | No medida |
 | RF9 | La cita lleva la fecha de consulta | Externa y revisión semántica | Revisión | HTTP 403 de Maven Central el 2026-11-28 citado con fecha ([estándar RST, §10](rst-representation.md#10-diagramas)) |
 | RF10 | `reference_inventory.py` termina con 0 | Automática bajo demanda (necesita la referencia, así que no puede estar en las siete verificaciones sin violar RF4) | `tools/research/reference_inventory.py` | `kaupamex-docs` en `8fa9ef9`, alcances `base-cognitiva` y `normativa`: población 278, filas 278, 0 problemas, código 0 |
