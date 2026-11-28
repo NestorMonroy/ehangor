@@ -13,7 +13,7 @@
 Aprobar D1 autoriza la implementación. No es evidencia de que funcione en Windows: los resultados de Linux de este ADR describen Linux, no Windows.
 - **Tarea:** T33 del [plan de E2](#project-management-iteration-plan-e2-44-slice-c-terminar-el-arbol-de-procesos-adr-0013)
 - **Concreta:** [ADR-0013](adr-0013-process-tree-terminator-abstraction.md) (contrato) y [ADR-0008](adr-0008-process-based-worker-pool.md) (pool de procesos)
-- **Experimento:** [T33: terminar el árbol de procesos](../../quality/experiments/t33-process-tree-termination.md)
+- **Experimento:** [T33: terminar el árbol de procesos](../../quality/experiments/t33-process-tree-termination.rst)
 
 ## Contexto
 
@@ -28,6 +28,8 @@ Se distinguen tres situaciones que no deben confundirse:
 | **Terminación controlada** | Fin de `run`, worker que no responde al apagado, worker caído | Sin cambios si el worker estaba libre; `FAILED` (`WORKER_CRASHED`) si cayó con un job | Se conservan |
 
 En las tres, terminar el árbol de procesos debe hacer lo mismo: que no quede ningún proceso del worker. Lo que cambia es el estado que escribe el proceso principal, no el mecanismo.
+
+(architecture-decisions-adr-0029-process-tree-termination-on-windows-1-inventario-de-la-arquitectura-de-procesos)=
 
 ## 1. Inventario de la arquitectura de procesos
 
@@ -115,7 +117,7 @@ Pedir al worker que se detenga (bandera leída en el hook de progreso de yt-dlp,
 
 ## 6. Evidencia experimental
 
-El [experimento](../../quality/experiments/t33-process-tree-termination.md) reproduce la jerarquía real (worker `spawn` → hijo con `Popen` sin flags → nieto que escribe un parcial e ignora `SIGTERM`) y prueba cada estrategia en cinco escenarios.
+El [experimento](../../quality/experiments/t33-process-tree-termination.rst) reproduce la jerarquía real (worker `spawn` → hijo con `Popen` sin flags → nieto que escribe un parcial e ignora `SIGTERM`) y prueba cada estrategia en cinco escenarios.
 
 **Linux (ejecutado el 2026-11-25):**
 - `worker_kill_only`, lo que hace hoy el pool, deja vivos al hijo y al nieto en todos los escenarios, y el nieto sigue escribiendo.

@@ -2,7 +2,7 @@
 
 - **Fase RUP:** Elaboración (consolidación del modelo de requisitos tras la campaña T42)
 - **Versión:** 4.3 (2026-11-26; consolidación 2.7.0, §17: modelo de evidencia en dos dimensiones, revisión de disposiciones absolutas, comparación exacta de VoiceStudio y VoiceBlueprintPro, GreenTuber, UC-41, D-25 a D-28 descompuestas). 4.2 (2026-11-26; descubrimiento de IA, privacidad y modelo comercial, §16, instrucción 2.6.0; D-22 a D-24 resueltas; D-25 a D-28 nuevas). 4.1 (2026-11-26; descubrimiento funcional, §15, instrucción 2.5.0). 4.0 (2026-11-26; alcance de 26 casos de uso aceptado por el Responsable; resolución de D-1 a D-21, §9; contratos, §13.11 a §13.19; impacto en la arquitectura, §14). 3.3: reconciliación de exclusiones y contratos transversales. 3.2 (2026-11-26; condiciones de almacenamiento separadas en UC-17 y análisis del acceso con proxy y cookies). 3.1 (añade YTDownload-2026 y VoiceBlueprintPro). 3.0 (2026-11-26). La versión 2.0 se titulaba «funcionamiento sin vigilancia y validación sin esperas»; esta integra el análisis de los proyectos de referencia en el modelo canónico y deja abiertas las decisiones.
-- **Responsabilidad:** razonamiento y evidencia del modelo de requisitos. Los requisitos están en sus artefactos: [modelo de casos de uso](use-case-model.md), [reglas de negocio](business-rules.md), [especificación complementaria](supplementary-specification.md), [catálogo de condiciones de fallo](failure-conditions.md) y [modelo de validación](../engineering/validation-use-case-model.md).
+- **Responsabilidad:** razonamiento y evidencia del modelo de requisitos. Los requisitos están en sus artefactos: [modelo de casos de uso](use-case-model.md), [reglas de negocio](business-rules.md), [especificación complementaria](supplementary-specification.md), [catálogo de condiciones de fallo](failure-conditions.md) y [modelo de validación](../engineering/validation-use-case-model.rst).
 - **Técnicas (BABOK v3):** ver §5.2.
 
 ---
@@ -127,7 +127,7 @@ ishikawa-beta
 | User | Administrar y verificar lo descargado | — | **UC-25**, **UC-26** |
 | Programa cliente | Usar el producto sin interpretar texto | Todos | SUP-I01; canal según D-17 |
 | Mantenedor | Actualizar yt-dlp cuando un sitio cambia | Procedimiento SUP-S01 | Proceso de desarrollo |
-| Evaluador | Validar un commit en Windows | VUC-01 a VUC-08 | [Modelo de validación](../engineering/validation-use-case-model.md) |
+| Evaluador | Validar un commit en Windows | VUC-01 a VUC-08 | [Modelo de validación](../engineering/validation-use-case-model.rst) |
 
 (requirements-requirements-analysis-42-lista-de-sucesos-externos-y-temporales)=
 
@@ -433,7 +433,7 @@ Cada decisión separa la resolución funcional (qué debe hacer el producto, ya 
 - **Pendiente de decisión excepcional del Responsable.**
 
 **Fuentes de la evidencia:**
-- los experimentos de cualificación ([resultados](../quality/experiments/requirements-qualification.md));
+- los experimentos de cualificación ([resultados](../quality/experiments/requirements-qualification.rst));
 - la inspección del código de yt-dlp 2026.11.23 y del producto en `7dc9842`;
 - las referencias del §5.1.
 

@@ -61,11 +61,13 @@ Requisitos que no pertenecen a un caso de uso concreto, organizados según FURPS
 | SUP-P04 | **Pendiente de medición.** Presupuesto de memoria (proceso principal + 1 worker, sin contar ffmpeg ni deno): **pendiente**: se fija con la medición en Windows de la campaña T42 (paso 13; trasladada desde E1). Referencia de la medición en Linux: ~38 MB por proceso con yt-dlp cargado | Medición del análisis (`scripts/measure_footprint.py`, espacio de trabajo `yt-dlp-gui-clone`) |
 | SUP-P10 | **Propuesto (2.7.0), pendiente de aprobación:** cualificación del dispositivo para las operaciones de procesamiento, con pasos distintos: detectar el hardware y los backends disponibles; identificar la compatibilidad de un modelo con ellos; ejecutar una comprobación de corrección cuando la operación lo requiera; medir el rendimiento solo cuando el User lo pide o al usar por primera vez una combinación de modelo y dispositivo; conservar la configuración cualificada por equipo y modelo; e invalidarla cuando cambian condiciones relevantes (driver, runtime, modelo o hardware). Detectar una GPU no prueba que todos los modelos puedan usarla, y no hay pruebas de rendimiento extensas obligatorias en cada inicio. Evidencia: Janas (configuración medida y recordada por máquina y modelo; autocomprobación de la GPU guardada por driver); VoiceStudio (inventario y selección de rendimiento); [análisis, §17.5](requirements-analysis.md#175-recursos-cualificación-del-dispositivo-y-cancelación) | UC-01, UC-16, UC-39 |
 
+(requirements-supplementary-specification-mantenibilidad)=
+
 ## Mantenibilidad
 
 | ID | Requisito | Origen |
 |---|---|---|
-| SUP-S01 | Actualizar yt-dlp es un procedimiento documentado: cambiar la versión fijada, ejecutar las pruebas de contrato, publicar | [ADR-0002](../architecture/decisions/adr-0002-pinned-yt-dlp-version.md), [procedimiento](../engineering/yt-dlp-update-procedure.md) |
+| SUP-S01 | Actualizar yt-dlp es un procedimiento documentado: cambiar la versión fijada, ejecutar las pruebas de contrato, publicar | [ADR-0002](../architecture/decisions/adr-0002-pinned-yt-dlp-version.md), [procedimiento](../engineering/yt-dlp-update-procedure.rst) |
 | SUP-S02 | Todo el código cumple las reglas de importación (`lint-imports`), el formato y el linter (Ruff) y la verificación de tipos estricta (mypy) | [ADR-0017](../architecture/decisions/adr-0017-ffmpeg-inspired-public-api-and-dependency-graph.md), [ADR-0019](../architecture/decisions/adr-0019-code-quality-tools.md) |
 | SUP-S03 | Identificadores en inglés según el vocabulario; docstrings y comentarios en español | [ADR-0011](../architecture/decisions/adr-0011-code-conventions.md), [ADR-0019](../architecture/decisions/adr-0019-code-quality-tools.md) |
 | SUP-S04 | Las reglas de la cola (`jobs/`, `job_queue/`) se prueban sin yt-dlp, sin SQLite y sin procesos | [Parte 1, §1](../architecture/01-architecture.md#1-principios-de-diseño) |
@@ -96,7 +98,7 @@ Requisitos que no pertenecen a un caso de uso concreto, organizados según FURPS
 
 | ID | Requisito | Origen |
 |---|---|---|
-| SUP-V01 | **Parcial** (hoy, las de los jobs y la cola; faltan las condiciones externas): toda condición de [failure-conditions.md](failure-conditions.md) que no dependa de un sitio real se prueba con pytest, fixtures y el servidor local, en cualquier sistema | [Modelo de validación](../engineering/validation-use-case-model.md) |
+| SUP-V01 | **Parcial** (hoy, las de los jobs y la cola; faltan las condiciones externas): toda condición de [failure-conditions.md](failure-conditions.md) que no dependa de un sitio real se prueba con pytest, fixtures y el servidor local, en cualquier sistema | [Modelo de validación](../engineering/validation-use-case-model.rst) |
 | SUP-V02 | **Aceptado, sin implementar:** quien ejecuta una prueba no emite su veredicto ([VBR-04](business-rules.md)) | VoiceStudio (arnés de sondeo) |
 | SUP-V03 | **Aceptado, sin implementar:** cada mensaje real de un sitio que el producto reconoce tiene una prueba de regresión con el texto literal, incluidas sus variantes tipográficas | VoiceStudio; BR-01 |
 

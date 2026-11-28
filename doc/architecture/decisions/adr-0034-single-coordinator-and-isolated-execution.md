@@ -21,7 +21,7 @@ Desde entonces:
 
 El Responsable pidió reevaluar el pool sin conservarlo por inercia ni sustituirlo por moda.
 
-**Evidencia** (Linux; [experimentos](../../quality/experiments/execution-alternatives.md)):
+**Evidencia** (Linux; [experimentos](../../quality/experiments/execution-alternatives.rst)):
 - **Bloqueo:** con el servidor sin responder, la cancelación cooperativa en un hilo esperó al `socket_timeout` (0 llamadas al hook); terminar el proceso tardó 2 ms.
 - **Descendientes:** un hijo externo lanzado desde un hilo sobrevive a su cancelación; desde un líder de grupo terminado, no.
 - **Fallos nativos:** un `os.abort` en un hilo terminó el proceso y el otro job; en procesos separados, el otro terminó bien.

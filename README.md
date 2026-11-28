@@ -39,7 +39,7 @@ uv run python -m tools.repository.git_hooks install   # una vez por clon
 uv run python -m tools.verification.run_checks       # siete verificaciones con stop-on-error
 ```
 
-Las verificaciones son: formato, lint, tipos, arquitectura (import-linter), modelo de requisitos, documentación (Sphinx con avisos como errores) y pruebas. El proceso está en el [caso de desarrollo](doc/engineering/development-case.md).
+Las verificaciones son: formato, lint, tipos, arquitectura (import-linter), modelo de requisitos, documentación (Sphinx con avisos como errores) y pruebas. El proceso está en el [caso de desarrollo](doc/engineering/development-case.rst).
 
 ## Documentación
 
@@ -56,9 +56,9 @@ uv run sphinx-build -W --keep-going -b html doc doc/_build/html
 | [Análisis](doc/analysis/index.md) | Contexto, actores, procesos, capacidades, dominio y comportamiento |
 | [Requisitos](doc/requirements/index.md) | Reglas, requisitos de negocio, casos de uso, requisitos funcionales y suplementarios, trazabilidad |
 | [Arquitectura](doc/architecture/index.md) | Diseño, arquitectura objetivo y decisiones (ADR) |
-| [Ingeniería](doc/engineering/index.md) | Caso de desarrollo, dependencias y procedimientos |
+| [Ingeniería](doc/engineering/index.rst) | Caso de desarrollo, dependencias y procedimientos |
 | [Gestión del proyecto](doc/project-management/index.rst) | Gobierno, riesgos, planes, continuidad y sucesión |
-| [Calidad](doc/quality/index.md) | Experimentos y evidencia |
+| [Calidad](doc/quality/index.rst) | Experimentos y evidencia |
 | [Base de conocimiento](doc/knowledge-base/index.rst) | Fundamentos, metodología y material de referencia |
 
 ## Licencia

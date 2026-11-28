@@ -43,6 +43,8 @@
 
 ---
 
+(architecture-03-target-architecture-and-evolution-2-arquitectura-vigente)=
+
 ## 2. Arquitectura vigente
 
 ### 2.1 Inventario por componente
@@ -1159,9 +1161,11 @@ Ninguna capacidad móvil se declara demostrada por inferencia.
 
 ---
 
+(architecture-03-target-architecture-and-evolution-16-arquitectura-de-ejecucion-cualificacion-de-adr-0008)=
+
 ## 16. Arquitectura de ejecución: cualificación de ADR-0008
 
-Instrucción 2.4.0. Resolución en [ADR-0034](decisions/adr-0034-single-coordinator-and-isolated-execution.md). Experimentos: [execution-alternatives](../quality/experiments/execution-alternatives.md).
+Instrucción 2.4.0. Resolución en [ADR-0034](decisions/adr-0034-single-coordinator-and-isolated-execution.md). Experimentos: [execution-alternatives](../quality/experiments/execution-alternatives.rst).
 
 ### 16.1 Necesidades frente a mecanismos
 

@@ -7,7 +7,7 @@
 
 ## Contexto
 
-El proyecto usa RUP ([caso de desarrollo](../../engineering/development-case.md)). En la práctica combina dos maneras de trabajar:
+El proyecto usa RUP ([caso de desarrollo](../../engineering/development-case.rst)). En la práctica combina dos maneras de trabajar:
 - **Predictiva:** fases con hitos, Visión, modelo de casos de uso, arquitectura y ADR definidos antes de construir, lista de riesgos y planes de iteración con criterios de evaluación.
 - **Ágil:** iteraciones cortas con software ejecutable, TDD, ramas cortas con *pull requests* y evaluación al cerrar cada iteración que ajusta el plan.
 

@@ -1,7 +1,7 @@
 # Contexto del sistema
 
 - **Responsabilidad:** delimitar ehangor: qué está dentro, con quién y con qué se relaciona.
-- **Estado:** consolidado en la instrucción ehangor 1.0.0 a partir del [modelo de casos de uso](../requirements/use-case-model.md), la [visión](../product/vision.md), el [diseño](../architecture/01-architecture.md) y el [registro de dependencias](../engineering/dependency-register.md). Describe la línea base **implementada** (CLI de Windows); las plataformas futuras se indican aparte.
+- **Estado:** consolidado en la instrucción ehangor 1.0.0 a partir del [modelo de casos de uso](../requirements/use-case-model.md), la [visión](../product/vision.md), el [diseño](../architecture/01-architecture.md) y el [registro de dependencias](../engineering/dependency-register.rst). Describe la línea base **implementada** (CLI de Windows); las plataformas futuras se indican aparte.
 
 ## 1. Frontera
 
@@ -76,7 +76,7 @@ Las líneas discontinuas son relaciones aceptadas pero sin implementar (programa
 | Temporizador | Actor secundario | Abre las ventanas de ejecución | Aceptado, sin implementar (UC-21) | Idem |
 | Media site | Actor secundario | Responde a la extracción y la descarga; puede restringirlas | Implementado (restricciones: UC-11, sin implementar) | Idem |
 | Servicio de SponsorBlock | Actor secundario | Proporciona segmentos | Aceptado, sin implementar | Idem |
-| yt-dlp | Dependencia (librería) | Extracción, selección de formatos, descarga | Implementado (versión fijada, ADR-0002) | [Dependencias](../engineering/dependency-register.md) |
+| yt-dlp | Dependencia (librería) | Extracción, selección de formatos, descarga | Implementado (versión fijada, ADR-0002) | [Dependencias](../engineering/dependency-register.rst) |
 | ffmpeg y ffprobe | Dependencia (programas) | Unión de audio y video, extracción de audio; comprobación de resultados | Implementado (build gestionada en Windows, ADR-0038) | Idem |
 | deno | Dependencia (programa) | Ejecuta el JavaScript de los sitios que lo exigen (yt-dlp-ejs) | Implementado | Idem |
 | Sistema de archivos | Actor secundario | Destino de descargas, parciales, reclamaciones y estado | Implementado | [Actores](actors.md) |

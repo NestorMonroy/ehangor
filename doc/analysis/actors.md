@@ -28,7 +28,7 @@ No son actores del producto: actúan sobre el proyecto.
 | Actor | Responsabilidad | Dónde |
 |---|---|---|
 | Responsable | Decide alcance, aprobaciones y modelo comercial | [Gobierno, §2](#project-management-governance-2-roles-y-autoridades) |
-| Evaluador | Valida un commit en Windows (VUC-01 a VUC-08) | [Modelo de casos de uso de la validación](../engineering/validation-use-case-model.md) |
+| Evaluador | Valida un commit en Windows (VUC-01 a VUC-08) | [Modelo de casos de uso de la validación](../engineering/validation-use-case-model.rst) |
 | Agente de implementación | Analiza, diseña, implementa y verifica según las instrucciones | [Gobierno, §2](#project-management-governance-2-roles-y-autoridades) |
 
 ## 3. Hallazgos
