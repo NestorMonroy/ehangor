@@ -364,7 +364,7 @@ Las referencias solo aportan evidencia. No son dependencias del producto, no se 
      - Derivado de VoiceStudio (separado el 2026-11-09, según su historial y ``NOTICE``). Se comparó, archivo por archivo, con VoiceStudio ``d9061408`` en el dominio compartido: importación desde URL, fallos, entorno, herramientas de medios, cola por lotes, autodiagnóstico, asistente de instalación (``api/routers/setup/``)
      - Su canal de importación es una versión anterior a la de VoiceStudio; el resto (voz, IA, móvil) queda fuera del dominio
    * - Kannagi (yt-dlp-gui)
-     - Sin Git ni versión declarada, en ``upstream/source/yt-dlp-gui-kannagi``
+     - Sin versión declarada, en ``upstream/source/yt-dlp-gui-kannagi``. Corrección (1.4.0): el directorio es un clon superficial con el commit ``ae44560`` (2026-11-02); su README declara que ya no se mantiene (:doc:`inventario de referencias </knowledge-base/research/reference-inventory>`)
      - MIT
      - ``Wrappers/DLP.cs``, ``Wrappers/FFMPEG.cs``, ``ViewModels/Main.cs``, ``Models/Config.cs``, ``Models/Cookies.cs``, ``Views/Release.xaml.cs``
      - Sin versión: los hallazgos no se pueden fechar
@@ -398,7 +398,7 @@ Las referencias solo aportan evidencia. No son dependencias del producto, no se 
      - §7.1: parámetros de la librería de yt-dlp frente a su línea de comandos
    * - 10.9 Business Rules Analysis
      - Separación de reglas, parámetros y decisiones en el :doc:`catálogo </requirements/business-rules>`
-   * - 10.16 Decision Modelling
+   * - 10.17 Decision Modelling (corrección de cita, 1.4.0: decía 10.16, que es *Decision Analysis*)
      - §9
    * - 10.40 Root Cause Analysis
      - §3
@@ -420,7 +420,7 @@ Las referencias solo aportan evidencia. No son dependencias del producto, no se 
      - Exclusiones (§6.3) y :doc:`modelo de casos de uso </requirements/use-case-model>`
    * - 10.6 Business Capability Analysis
      - §6: capacidades agrupadas por área
-   * - 10.21 Glossary
+   * - 10.23 Glossary (corrección de cita, 1.4.0: decía 10.21, que es *Focus Groups*)
      - :doc:`Vocabulario </architecture/00-vocabulary>`, §1.0
 
 .. _requirements-requirements-analysis-6-hallazgos-de-las-referencias-y-su-incorporacion:
@@ -1670,7 +1670,7 @@ Para cada decisión: necesidad · resolución · flujos · reglas · requisitos 
 10. Limitaciones del análisis
 -----------------------------
 
-- Kannagi no tiene versión ni historial: sus hallazgos no se pueden fechar.
+- Kannagi no tiene versión declarada: sus hallazgos no se pueden fechar por versión. Corrección (1.4.0): sí tiene un clon superficial con el commit ``ae44560`` (2026-11-02).
 - YTDownload-2026 no declara licencia: solo aporta ideas, y su guía está en ruso (se tradujo para el análisis).
 - La configuración de la build de ffmpeg se leyó del binario (``avcodec-63.dll``), sin ejecutar ``ffmpeg.exe`` en Windows: la lista efectiva de codificadores se confirma en la campaña.
 - No se ejecutaron SponsorBlock, la división por capítulos ni las secciones contra un sitio real; las capacidades se leyeron en el código de yt-dlp 2026.11.23.
@@ -3451,7 +3451,7 @@ La cobertura de T52 a T67 se reconcilia en el :ref:`plan de E3 <project-manageme
      - —
      - Las de §5.1
      - Búsqueda diferencial de modo privado, suscripciones, prioridad, selección, plantillas y actualización
-     - Kannagi y el sdist de yt-dlp no tienen historial Git
+     - El sdist de yt-dlp no tiene historial Git; Kannagi tiene un clon superficial (``ae44560``; corrección de la 1.4.0)
    * - FFmpeg
      - Binarios
      - ``vendor/ffmpeg``

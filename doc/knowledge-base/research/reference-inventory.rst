@@ -5,7 +5,7 @@ Inventario de referencias
 =========================
 
 :Responsabilidad: identificar el conocimiento externo del que dependen los artefactos de ehangor, con su procedencia y sus condiciones de uso.
-:Estado: inventario de la instrucción ehangor 1.0.0; actualizado en la 1.2.0 (§18 y §19) con la naturaleza de Thyrox y la distinción entre Sphinx como herramienta y como referencia, y en la 1.3.0 (§38, §39 y §45) con la disposición vigente de reutilización (abajo). Toda referencia es fuente de conocimiento; su naturaleza de referencia no implica una dependencia instalada (:ref:`investigación externa, §9 <knowledge-base-methodology-external-research-9-naturaleza-comun-de-las-referencias-120-19>`).
+:Estado: inventario de la instrucción ehangor 1.0.0; actualizado en la 1.2.0 (§18 y §19) con la naturaleza de Thyrox y la distinción entre Sphinx como herramienta y como referencia, en la 1.3.0 (§38, §39 y §45) con la disposición vigente de reutilización, y en la 1.4.0 (§116 a §124) con el estado comprobado de cada referencia de producto, su uso en el análisis del negocio y del dominio y la extensión de la disposición a todas las referencias (abajo). Toda referencia es fuente de conocimiento; su naturaleza de referencia no implica una dependencia instalada (:ref:`investigación externa, §9 <knowledge-base-methodology-external-research-9-naturaleza-comun-de-las-referencias-120-19>`).
 
 .. list-table::
    :header-rows: 1
@@ -58,7 +58,7 @@ Inventario de referencias
      - `Manifiesto <https://github.com/NestorMonroy/ehangor/blob/main/third_party/ffmpeg/SOURCE.md>`__; ADR-0038
    * - Referencias de producto analizadas por el predecesor
      - Seal, VoiceStudio, VoiceBlueprintPro, YTDownload-2026, Kannagi, Ghost-Downloader-3, NewPipe, YTDLnis, Parabolic, VidBee, Edge0, Janas, kimi-k3-in-c, Electrum, Electron Cash, Chaquopy, GreenTuber (análisis estático)
-     - Descubrimiento funcional; evidencia de capacidades
+     - Descubrimiento funcional; evidencia de capacidades; en la 1.4.0, estructuras de organización de contenido y trabajos leídas en código (:ref:`interesados y necesidades, §8 <business-stakeholders-and-needs-8-organizacion-en-productos-de-referencia>`)
      - Cada producto conserva las condiciones de su licencia, registradas en el análisis con su commit; una restricción se delimita al producto que la tiene y no se extiende a los demás (1.3.0, §38). Antecedente: «Solo ideas; sin copiar código» para todos (``84e4fb0``)
      - :ref:`Análisis de requisitos, §5.1, §15 y §16 <requirements-requirements-analysis-51-referencias>`
    * - LibVLCSharp
@@ -99,6 +99,116 @@ Inventario de referencias
 
 ehangor no necesita ninguna de estas referencias para construirse ni para funcionar, salvo yt-dlp (dependencia de ``uv.lock``) y la build de FFmpeg en Windows, que se obtiene con su manifiesto.
 
+Estado comprobado de las referencias de producto (1.4.0)
+--------------------------------------------------------
+
+Comprobado el 2026-11-28 en el entorno de trabajo (clones de solo lectura). Desagrega la fila «Referencias de producto analizadas por el predecesor» para que la procedencia no dependa del análisis de requisitos. Licencia según el archivo del propio repositorio; la condición se aplica al producto que la tiene y no impide aprovechar su conocimiento, comportamiento ni contratos (1.4.0, §118 y §120).
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Referencia
+     - Identificación
+     - Licencia
+     - Uso en la 1.4.0
+     - Condición concreta
+   * - Seal
+     - ``5a4f5fb9``, historial completo
+     - GPL-3.0
+     - Identidad de tarea (URL, tipo, preferencias); subcarpetas en lugar de agrupaciones
+     - Código no incorporable bajo la licencia del proyecto; conocimiento aprovechable
+   * - VidBee
+     - ``587f0d0``, historial completo (``/tmp/ref-new/VidBee`` es un duplicado superficial)
+     - MIT
+     - Tareas derivadas hijas (transcripción, conversión); procedencia (``origin``); biblioteca como proyección
+     - Copiable con su aviso
+   * - Ghost-Downloader-3
+     - ``b824a78f``, historial completo
+     - GPL-3.0
+     - Pasos y archivos de una tarea; categoría exclusiva con destino
+     - Como Seal
+   * - YTDownload-2026
+     - ``0abda8e``, historial completo
+     - Sin licencia
+     - Historial con resultados tipados
+     - Solo ideas
+   * - VoiceStudio y VoiceBlueprintPro
+     - ``d9061408c`` y ``e9a2a63``
+     - AGPL-3.0
+     - Proyecto distinto de job (``jobs.project_id`` anulable); historiales de resultados derivados
+     - Como Seal
+   * - NewPipe y NewPipeExtractor
+     - ``62c87aa6b`` y ``ebc0b8c8``
+     - GPL-3.0
+     - Listas locales con tabla de unión (un elemento en varias listas); grupos de suscripciones
+     - Como Seal
+   * - YTDLnis
+     - ``0c2fd4eb``
+     - GPL-3.0
+     - Estados ``Saved`` y ``Duplicate``; fuentes observadas; problema de historial que borraba carpetas (``CHANGELOG.md``)
+     - Como Seal
+   * - Parabolic
+     - ``1118e6a3``
+     - MIT
+     - Resultado de descubrimiento antes del trabajo; exportación de listas
+     - Copiable con su aviso
+   * - Open Video Downloader
+     - ``c402ee3``
+     - AGPL-3.0-or-later
+     - Grupo de una playlist como unidad de trabajo
+     - Como Seal
+   * - YoutubeDL (iOS)
+     - ``6b5e506``
+     - MIT
+     - Sin uso nuevo
+     - —
+   * - vlc-android y LibVLCSharp
+     - ``17fbcc953`` y ``dca4f53``
+     - GPL-2.0 y LGPL-2.1
+     - Biblioteca multimedia: playlists con varios elementos, agrupaciones derivadas, favoritos
+     - Como Seal
+   * - Electrum y Electron Cash
+     - ``fa102a250`` y ``eb4313601``
+     - MIT
+     - Etiquetas del usuario indexadas por una identidad estable, exportables aparte
+     - Copiable con su aviso
+   * - yt-dlp (fuente)
+     - Distribución ``2026.11.23`` (SHA-256 ``1db83772a8de7855…``)
+     - The Unlicense
+     - Tipos de resultado (``playlist``, ``multi_video``); posprocesadores que derivan resultados
+     - Ninguna
+   * - Kannagi yt-dlp-gui
+     - ``ae44560`` (clon superficial; el análisis de requisitos, §5.1, lo registró sin historial)
+     - MIT
+     - Sin uso nuevo; su README declara que ya no se mantiene
+     - —
+   * - Espacio de análisis ``yt-dlp-gui-clone``
+     - Sin Git propio; contiene yt-dlp ``f264a6cb`` (2026.10.26) y Kannagi
+     - Propio
+     - Antecedente histórico congelado (ADR-0001), no fuente vigente
+     - No se edita
+   * - GreenTuber
+     - Tres APK sin historial (SHA-256 en el análisis, §15.2)
+     - Desconocida
+     - Sin uso nuevo (derivado de NewPipe)
+     - Solo análisis estático
+   * - BABOK v3, PMBOK 8, *UML en 24 horas*
+     - Copias del Responsable (texto extraído para citar por línea)
+     - IIBA, PMI
+     - BACCM (2.1), análisis estratégico (6.1 a 6.4), modelado de conceptos (10.11); cadena entregables, resultados, beneficios (PMBOK 8, estándar, §2.1); análisis del dominio de GRAPPLE
+     - Parafrasear; no reproducir figuras
+   * - ``kaupamex-docs``
+     - ``8fa9ef9bf``
+     - Propio
+     - Modelado de negocios, unidad 4 (modelo conceptual); BPM CBOK como fuente secundaria
+     - Copiar con procedencia
+   * - RUP
+     - No disponible en el entorno
+     - —
+     - Solo la adaptación ya documentada
+     - No se citan secciones
+
 Disposición vigente de reutilización
 ------------------------------------
 
@@ -120,3 +230,9 @@ Desde la instrucción 1.3.0 (§36 a §39) rige esta disposición, que sustituye 
      - Lo incorporado funciona sin acceso permanente a la referencia (§44)
    * - Preferencia
      - ``PRESERVE → PORT → ADAPT → EXTEND → IMPLEMENT``, no como secuencia rígida; un mecanismo propio suficiente y probado se conserva (§40 y §47)
+   * - Alcance (1.4.0, §116 a §121)
+     - La disposición se aplica a todas las referencias, no solo a Thyrox: las de ``/tmp``, las recuperadas por el predecesor y las que se incorporen. Se aprovechan código, contratos, pruebas, *fixtures*, configuraciones, procedimientos, plantillas, normativa, modelos, diagramas, decisiones, experimentos, historiales y lecciones, incluidas ramas y commits históricos
+   * - Denominaciones de licencia (1.4.0, §116, §118 y §120)
+     - ``UNLICENSED``, la falta de ``LICENSE``, GPL, AGPL o LGPL no son motivo automático para detener una investigación ni descartar un repositorio: una restricción concreta se individualiza (componente, operación afectada, alcance, alternativa permitida) y la responsabilidad se satisface por una vía permitida, incluida una implementación propia fundamentada
+   * - Procedimiento previo a implementar (1.4.0, §117, §121 y §122)
+     - Comprobar el mecanismo equivalente en ehangor; investigar implementaciones **y pruebas** de las referencias (contrato, *fixtures*, casos límite, defectos y correcciones); evaluar traslado y adaptación; preservar la procedencia; cualificar el resultado sin depender de la referencia

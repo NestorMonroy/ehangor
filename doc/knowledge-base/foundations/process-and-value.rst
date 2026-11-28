@@ -67,7 +67,7 @@ Los **procesos de negocio que el producto soporta** (obtener contenidos, adminis
 2. Objetivos y entrega de valor
 -------------------------------
 
-La cadena de entrega de valor que la referencia toma de PMBOK es: estrategia → caso de negocio → proyecto o programa → entregables → resultados → beneficios → valor. El **caso de negocio** justifica el trabajo; los **beneficios** se miden después para saber si el caso se cumplió.
+La cadena de entrega de valor que la referencia toma de PMBOK es: estrategia → caso de negocio → proyecto o programa → entregables → resultados → beneficios → valor. El **caso de negocio** justifica el trabajo; los **beneficios** se miden después para saber si el caso se cumplió. Verificación primaria (1.4.0): PMBOK 8, estándar, §2.1, afirma que los entregables se usan para producir resultados y que los resultados generan beneficios; el valor de negocio es un beneficio neto cuantificable. En ehangor, «resultado» designa también el archivo que produce un job (BR-29); para el *outcome* se usa «resultado esperado» (:doc:`análisis estratégico </business/strategy-analysis>`, §2).
 
 En ehangor:
 
