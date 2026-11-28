@@ -80,7 +80,7 @@ Qué se hace con cada autoridad afectada por la 1.1.1, sin sustituciones destruc
 
 .. document-disposition:start
 
-Archivos: **265**.
+Archivos: **303**.
 
 .. list-table::
    :header-rows: 1
@@ -102,8 +102,8 @@ Archivos: **265**.
      - 6
      - 1
    * - architecture
-     - 45
-     - 0
+     - 71
+     - 26
      - 43
      - 2
    * - business
@@ -112,8 +112,8 @@ Archivos: **265**.
      - 2
      - 1
    * - engineering
-     - 9
-     - 0
+     - 11
+     - 2
      - 8
      - 1
    * - knowledge-base
@@ -127,8 +127,8 @@ Archivos: **265**.
      - 2
      - 1
    * - project-management
-     - 20
-     - 0
+     - 22
+     - 2
      - 18
      - 2
    * - quality
@@ -137,8 +137,8 @@ Archivos: **265**.
      - 24
      - 1
    * - requirements
-     - 51
-     - 0
+     - 59
+     - 8
      - 50
      - 1
    * - standards
@@ -147,8 +147,8 @@ Archivos: **265**.
      - 14
      - 2
    * - **Total**
-     - **265**
-     - 7
+     - **303**
+     - 45
      - 242
      - 16
 
@@ -898,6 +898,370 @@ Archivos: **265**.
      - Índice: se traslada, se convierte y su ``toctree`` se revisa (1.3.0 §75; estrategia §13)
      - Documentos huérfanos
      - Construcción con ``-W``: 0 huérfanos
+   * - ``architecture/diagrams/01-architecture-component-dependencies.puml``
+     - Fuente PlantUML de un diagrama citado en architecture/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/architecture/diagrams/01-architecture-component-dependencies.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``architecture/diagrams/01-architecture-component-dependencies.svg``
+     - SVG generado de diagrams/01-architecture-component-dependencies.puml, citado con figure en architecture/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/architecture/diagrams/01-architecture-component-dependencies.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``architecture/diagrams/01-architecture-entities-and-contracts.puml``
+     - Fuente PlantUML de un diagrama citado en architecture/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/architecture/diagrams/01-architecture-entities-and-contracts.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``architecture/diagrams/01-architecture-entities-and-contracts.svg``
+     - SVG generado de diagrams/01-architecture-entities-and-contracts.puml, citado con figure en architecture/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/architecture/diagrams/01-architecture-entities-and-contracts.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``architecture/diagrams/01-architecture-job-lifecycle.puml``
+     - Fuente PlantUML de un diagrama citado en architecture/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/architecture/diagrams/01-architecture-job-lifecycle.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``architecture/diagrams/01-architecture-job-lifecycle.svg``
+     - SVG generado de diagrams/01-architecture-job-lifecycle.puml, citado con figure en architecture/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/architecture/diagrams/01-architecture-job-lifecycle.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``architecture/diagrams/02-flows-cancellation.puml``
+     - Fuente PlantUML de un diagrama citado en architecture/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/architecture/diagrams/02-flows-cancellation.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``architecture/diagrams/02-flows-cancellation.svg``
+     - SVG generado de diagrams/02-flows-cancellation.puml, citado con figure en architecture/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/architecture/diagrams/02-flows-cancellation.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``architecture/diagrams/02-flows-download.puml``
+     - Fuente PlantUML de un diagrama citado en architecture/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/architecture/diagrams/02-flows-download.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``architecture/diagrams/02-flows-download.svg``
+     - SVG generado de diagrams/02-flows-download.puml, citado con figure en architecture/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/architecture/diagrams/02-flows-download.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``architecture/diagrams/02-flows-enqueue.puml``
+     - Fuente PlantUML de un diagrama citado en architecture/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/architecture/diagrams/02-flows-enqueue.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``architecture/diagrams/02-flows-enqueue.svg``
+     - SVG generado de diagrams/02-flows-enqueue.puml, citado con figure en architecture/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/architecture/diagrams/02-flows-enqueue.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``architecture/diagrams/02-flows-expansion.puml``
+     - Fuente PlantUML de un diagrama citado en architecture/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/architecture/diagrams/02-flows-expansion.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``architecture/diagrams/02-flows-expansion.svg``
+     - SVG generado de diagrams/02-flows-expansion.puml, citado con figure en architecture/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/architecture/diagrams/02-flows-expansion.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``architecture/diagrams/02-flows-recovery-and-resume.puml``
+     - Fuente PlantUML de un diagrama citado en architecture/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/architecture/diagrams/02-flows-recovery-and-resume.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``architecture/diagrams/02-flows-recovery-and-resume.svg``
+     - SVG generado de diagrams/02-flows-recovery-and-resume.puml, citado con figure en architecture/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/architecture/diagrams/02-flows-recovery-and-resume.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``architecture/diagrams/02-flows-sqlite-model.puml``
+     - Fuente PlantUML de un diagrama citado en architecture/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/architecture/diagrams/02-flows-sqlite-model.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``architecture/diagrams/02-flows-sqlite-model.svg``
+     - SVG generado de diagrams/02-flows-sqlite-model.puml, citado con figure en architecture/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/architecture/diagrams/02-flows-sqlite-model.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``architecture/diagrams/03-target-capabilities.puml``
+     - Fuente PlantUML de un diagrama citado en architecture/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/architecture/diagrams/03-target-capabilities.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``architecture/diagrams/03-target-capabilities.svg``
+     - SVG generado de diagrams/03-target-capabilities.puml, citado con figure en architecture/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/architecture/diagrams/03-target-capabilities.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``architecture/diagrams/03-target-current-execution-flow.puml``
+     - Fuente PlantUML de un diagrama citado en architecture/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/architecture/diagrams/03-target-current-execution-flow.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``architecture/diagrams/03-target-current-execution-flow.svg``
+     - SVG generado de diagrams/03-target-current-execution-flow.puml, citado con figure en architecture/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/architecture/diagrams/03-target-current-execution-flow.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``architecture/diagrams/03-target-logical-view.puml``
+     - Fuente PlantUML de un diagrama citado en architecture/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/architecture/diagrams/03-target-logical-view.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``architecture/diagrams/03-target-logical-view.svg``
+     - SVG generado de diagrams/03-target-logical-view.puml, citado con figure en architecture/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/architecture/diagrams/03-target-logical-view.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``architecture/diagrams/03-target-verified-dependency-graph.puml``
+     - Fuente PlantUML de un diagrama citado en architecture/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/architecture/diagrams/03-target-verified-dependency-graph.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``architecture/diagrams/03-target-verified-dependency-graph.svg``
+     - SVG generado de diagrams/03-target-verified-dependency-graph.puml, citado con figure en architecture/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/architecture/diagrams/03-target-verified-dependency-graph.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
    * - ``architecture/index.rst``
      - Índice de architecture
      - Índice
@@ -996,6 +1360,34 @@ Archivos: **265**.
      - Métodos de ingeniería (1.3.0 §72 ``engineering/``): se traslada y se convierte; la extracción de normativa a ``standards/`` se decide en la reconciliación semántica (estrategia §9)
      - Doble autoridad si se copia
      - Construcción con ``-W``; enlaces del verificador
+   * - ``engineering/diagrams/validation-use-case-model-overview.puml``
+     - Fuente PlantUML de un diagrama citado en engineering/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/engineering/diagrams/validation-use-case-model-overview.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``engineering/diagrams/validation-use-case-model-overview.svg``
+     - SVG generado de diagrams/validation-use-case-model-overview.puml, citado con figure en engineering/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/engineering/diagrams/validation-use-case-model-overview.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
    * - ``engineering/document-disposition.csv``
      - Datos de la tabla generada de su documento
      - Datos de una tabla generada
@@ -2284,6 +2676,34 @@ Archivos: **265**.
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
+   * - ``project-management/diagrams/iteration-plan-e3-unit-dependencies.puml``
+     - Fuente PlantUML de un diagrama citado en project-management/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/project-management/diagrams/iteration-plan-e3-unit-dependencies.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``project-management/diagrams/iteration-plan-e3-unit-dependencies.svg``
+     - SVG generado de diagrams/iteration-plan-e3-unit-dependencies.puml, citado con figure en project-management/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/project-management/diagrams/iteration-plan-e3-unit-dependencies.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
    * - ``project-management/evaluation-guide-e1.rst``
      - Guion de evaluación de E1 en Windows (T19)
      - Canónica
@@ -2970,6 +3390,118 @@ Archivos: **265**.
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - Ruta fija en el verificador
      - Mismas poblaciones y tablas generadas del verificador antes y después
+   * - ``requirements/diagrams/requirements-analysis-decision-relations.puml``
+     - Fuente PlantUML de un diagrama citado en requirements/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/requirements/diagrams/requirements-analysis-decision-relations.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``requirements/diagrams/requirements-analysis-decision-relations.svg``
+     - SVG generado de diagrams/requirements-analysis-decision-relations.puml, citado con figure en requirements/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/requirements/diagrams/requirements-analysis-decision-relations.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``requirements/diagrams/requirements-analysis-fishbone.puml``
+     - Fuente PlantUML de un diagrama citado en requirements/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/requirements/diagrams/requirements-analysis-fishbone.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``requirements/diagrams/requirements-analysis-fishbone.svg``
+     - SVG generado de diagrams/requirements-analysis-fishbone.puml, citado con figure en requirements/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/requirements/diagrams/requirements-analysis-fishbone.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``requirements/diagrams/requirements-analysis-job-lifecycle.puml``
+     - Fuente PlantUML de un diagrama citado en requirements/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/requirements/diagrams/requirements-analysis-job-lifecycle.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``requirements/diagrams/requirements-analysis-job-lifecycle.svg``
+     - SVG generado de diagrams/requirements-analysis-job-lifecycle.puml, citado con figure en requirements/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/requirements/diagrams/requirements-analysis-job-lifecycle.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``requirements/diagrams/use-case-model-overview.puml``
+     - Fuente PlantUML de un diagrama citado en requirements/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/requirements/diagrams/use-case-model-overview.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``requirements/diagrams/use-case-model-overview.svg``
+     - SVG generado de diagrams/use-case-model-overview.puml, citado con figure en requirements/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/requirements/diagrams/use-case-model-overview.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
    * - ``requirements/failure-conditions.rst``
      - Autoridad única sobre qué condiciones impiden o interrumpen una descarga, a qué alcanzan y qué garantiza el producto ante cada una. Los casos de uso enlazan …
      - Canónica
