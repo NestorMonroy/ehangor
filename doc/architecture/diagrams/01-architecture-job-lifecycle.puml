@@ -1,0 +1,42 @@
+@startuml
+' Parte 1, §6 Ciclo de vida de un job (jobs/job_lifecycle.py). Igual para
+' expansión y descarga; cualquier transición no listada se rechaza.
+skinparam shadowing false
+skinparam state {
+  BackgroundColor<<terminal>> #DCEEFB
+  BorderColor<<terminal>> #0369A1
+  BackgroundColor<<failure>> #FDE2E2
+  BorderColor<<failure>> #B91C1C
+}
+hide stereotype
+
+state PENDING
+state RUNNING
+state CANCELLATION_REQUESTED
+state COMPLETED <<terminal>>
+state FAILED <<failure>>
+state CANCELLED
+state SKIPPED <<terminal>>
+
+[*] --> PENDING : enqueued or found in playlist
+[*] --> SKIPPED : duplicate or unavailable
+
+PENDING --> RUNNING : submitted to worker
+PENDING --> CANCELLED : cancel
+
+RUNNING --> COMPLETED : JobCompleted
+RUNNING --> FAILED : JobFailed
+RUNNING --> CANCELLATION_REQUESTED : cancel
+RUNNING --> PENDING : recovered at startup
+RUNNING --> PENDING : SingleMediaFound
+RUNNING --> SKIPPED : SingleMediaFound of a duplicate
+
+CANCELLATION_REQUESTED --> CANCELLED : JobCancelled or worker terminated,\nor recovered at startup
+CANCELLATION_REQUESTED --> COMPLETED : finished first
+
+FAILED --> PENDING : retry
+CANCELLED --> PENDING : retry
+
+COMPLETED --> [*]
+SKIPPED --> [*]
+@enduml

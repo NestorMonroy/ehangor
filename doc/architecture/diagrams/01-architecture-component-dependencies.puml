@@ -1,0 +1,49 @@
+@startuml
+' Parte 1, §3 Reglas de dependencia: componentes del paquete ehangor y sus
+' dependencias permitidas (flecha discontinua: «depende de»). Las
+' dependencias de command_line/composition_root.py con los módulos internos
+' de todos los componentes no se dibujan (nota del documento). yt_dlp es
+' una librería externa y la build de ffmpeg, un artefacto externo.
+skinparam shadowing false
+
+skinparam folder {
+  BackgroundColor<<focal>> #DCE8FB
+  BorderColor<<focal>> #1E3A8A
+  BackgroundColor<<external>> #F1F5F9
+  BorderColor<<external>> #64748B
+  FontColor<<external>> #475569
+}
+skinparam artifact {
+  BackgroundColor<<external>> #F1F5F9
+  BorderColor<<external>> #64748B
+  FontColor<<external>> #475569
+}
+hide stereotype
+
+folder "command_line (programa)" as CommandLine
+folder "job_queue" as JobQueue <<focal>>
+folder "diagnostics" as Diagnostics
+folder "workers" as Workers
+folder "media_extraction" as MediaExtraction
+folder "job_storage" as JobStorage
+folder "ffmpeg_discovery" as FfmpegDiscovery
+folder "jobs" as Jobs <<focal>>
+folder "configuration" as Configuration
+folder "yt_dlp 2026.11.23" as YtDlpLibrary <<external>>
+artifact "third_party/ffmpeg (build gestionada)" as ManagedFfmpeg <<external>>
+
+CommandLine ..> JobQueue
+CommandLine ..> Diagnostics
+CommandLine ..> Configuration
+JobQueue ..> JobStorage
+JobQueue ..> Workers
+JobQueue ..> Jobs
+Diagnostics ..> FfmpegDiscovery
+Diagnostics ..> JobStorage
+Workers ..> MediaExtraction
+Workers ..> Jobs
+JobStorage ..> Jobs
+MediaExtraction ..> Jobs
+MediaExtraction ..> YtDlpLibrary
+FfmpegDiscovery ..> ManagedFfmpeg
+@enduml
