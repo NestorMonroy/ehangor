@@ -77,7 +77,7 @@ Estados de la columna «Situación»: **existe** (con autoridad e identificador)
 | Gestión | Registro de cambios | Existe (1.2.1, ídem) | [Gobierno, §7.3](../../project-management/governance.md#73-cambios) | Por fila e instrucción, sin identificador | §17.6.3 |
 | Gestión | Lección aprendida | Existe (1.2.1, ídem) | [Gobierno, §7.4](../../project-management/governance.md#74-lecciones-aprendidas) | Por fila, sin identificador | §17.6.4 |
 | Gestión | Registro de ramas | Existe (1.2.1, nuevo) | [Registro de ramas](../../project-management/repository-branches.md) | Nombre de la rama y SHA final | §17.6.5 |
-| Gestión | Registro de ejecuciones | Existe (1.2.1, nuevo) | `project-management/execution-register.md`, establecido en la 1.2.1 por otra responsabilidad (en la rama de trabajo desde `611bb27`) | `RUN-<versión>` | §17.6.6 |
+| Gestión | Registro de ejecuciones | Existe (1.2.1, nuevo) | [`project-management/execution-register.md`](../../project-management/execution-register.md), establecido en la 1.2.1 por otra responsabilidad (en la rama de trabajo desde `611bb27`) | `RUN-<versión>` | §17.6.6 |
 | Gestión | Obligación de una instrucción | Existe (nuevo) | [Matriz de cumplimiento](../../project-management/compliance-matrix.md) | `I<instrucción>-<sección>[letra]` | §17.7 |
 | Conocimiento | Investigación externa | Existe (nuevo) | `knowledge-base/research/`, gobernada por la [metodología de investigación externa](external-research.md) | Ruta del análisis | §18.1 |
 
@@ -1344,7 +1344,7 @@ Contrato elaborado en la 1.2.1 (§43). **El tipo no tiene ningún artefacto en e
 | Cambios | Gobierno, §7.3 | Propuesto → aprobado o pendiente | La decisión del Responsable | La instrucción que lo decide | Tipo propio (§17.6.3) |
 | Lecciones aprendidas | Gobierno, §7.4 | Registrada → práctica adoptada | La práctica que la aplica | La corrección que la originó | Tipo propio (§17.6.4) |
 | Ramas del repositorio | [Registro de ramas](../../project-management/repository-branches.md) | Vigente → cerrada (local) → remota borrada o bloqueada | Ascendencia comprobada | `git merge-base --is-ancestor`, `git ls-remote` | Tipo propio (§17.6.5) |
-| Ejecuciones | Registro de ejecuciones (`project-management/execution-register.md`, establecido en la 1.2.1, §36 de la instrucción) | Recibida → en ejecución → publicada → cerrada | Configuración publicada y frontera de continuación | SHA, evidencia estructurada, matriz | Tipo propio (§17.6.6) |
+| Ejecuciones | Registro de ejecuciones ([`project-management/execution-register.md`](../../project-management/execution-register.md), establecido en la 1.2.1, §36 de la instrucción) | Recibida → en ejecución → publicada → cerrada | Configuración publicada y frontera de continuación | SHA, evidencia estructurada, matriz | Tipo propio (§17.6.6) |
 | Hallazgos | [Registro de solicitudes y hallazgos](../../requirements/traceability.md#6-solicitudes-de-cambio-y-hallazgos) | — | — | — | **No es un tipo nuevo:** es la representación del tipo Hallazgo (§15.5) y de la Solicitud de cambio (§15.3) |
 | Decisiones | [Registro de decisiones](../../project-management/governance.md#8-registro-de-decisiones) | — | — | — | **No es un tipo nuevo:** es el lugar del estado de la Decisión de análisis (§15.1) |
 
@@ -1491,7 +1491,7 @@ Los seis tipos propios difieren en al menos dos criterios cada uno, y los cuatro
 2. **Propósito:** identificar qué se hizo en cada ejecución sin crear un informe versionado por instrucción (§34) y sin duplicar la matriz de cumplimiento ni el plan de continuidad.
 3. **Responsabilidad:** el ejecutor lo actualiza al empezar y al cerrar cada ejecución; un único responsable por ejecución.
 4. **Nivel:** gestión de la configuración (ciclo 6, ejecución operativa, de la [gestión de configuración, §2](../../standards/configuration-management.md#2-ciclos-de-vida-52)).
-5. **Autoridad:** el registro de ejecuciones, `project-management/execution-register.md`, establecido en la 1.2.1 por la responsabilidad de registros (integrado en la rama de trabajo de la ejecución en `611bb27`; no está en la rama de partida de este contrato, `267451a`, y por eso se cita sin enlace). La forma concreta de sus campos la fija él (§2 del registro).
+5. **Autoridad:** el registro de ejecuciones, [`project-management/execution-register.md`](../../project-management/execution-register.md), establecido en la 1.2.1 por la responsabilidad de registros (integrado en la rama de trabajo de la ejecución en `611bb27`; no está en la rama de partida de este contrato, `267451a`, y por eso se cita sin enlace). La forma concreta de sus campos la fija él (§2 del registro).
 6. **Entradas válidas:** la instrucción recibida; los SHA de partida y de publicación; la evidencia estructurada de la ejecución (registros JSON de gates, §37).
 7. **Salidas:** referencias estables a la matriz de cumplimiento, al plan de continuidad y a la evidencia.
 8. **Identidad:** `RUN-<versión de la instrucción>` (encabezado de la entrada, `RUN-1.2.0`), con el sufijo `-b` para una segunda ejecución de la misma instrucción (§2 del registro). La versión da el nombre de la entrada, no el de un archivo: no infringe la prohibición de informes por versión (§34; [gestión de configuración, §5](../../standards/configuration-management.md#5-registros-históricos-55-y-56)).
