@@ -179,8 +179,8 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Verificación y evidencia
      - 35
      - 35
-     - 29
-     - 6
+     - 30
+     - 5
      - 0
      - 0
      - ``PARTIAL``
@@ -371,19 +371,19 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Condiciones de cierre
      - 58
      - 58
-     - 24
+     - 25
      - 2
      - 0
-     - 32
+     - 31
      - ``PENDING``
    * - Reconciliación de instrucciones
      - 45
      - 45
-     - 38
-     - 6
+     - 40
+     - 5
      - 0
-     - 1
-     - ``PENDING``
+     - 0
+     - ``PARTIAL``
    * - Investigación externa
      - 21
      - 21
@@ -483,11 +483,11 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Lectura RST
      - 21
      - 21
-     - 20
-     - 1
+     - 21
      - 0
      - 0
-     - ``PARTIAL``
+     - 0
+     - ``SATISFIED``
 
 .. compliance-scopes:end
 
@@ -558,18 +558,18 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - 1.3.0
      - 144
-     - 106
-     - 14
-     - 19
+     - 111
+     - 11
+     - 17
      - 0
      - 5
      - 0
      - 0
    * - Total
      - 689
-     - 584
-     - 41
-     - 21
+     - 589
+     - 38
+     - 19
      - 1
      - 39
      - 3
@@ -590,9 +590,9 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - ``NOT_APPLICABLE``
    * - Vigente sin cambios
      - 680
-     - 579
-     - 41
-     - 21
+     - 584
+     - 38
+     - 19
      - 1
      - 36
      - 2
@@ -658,18 +658,18 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - Implícitos, uno por obligación (658 obligaciones)
      - 658
-     - 578
-     - 17
-     - 21
+     - 583
+     - 14
+     - 19
      - 1
      - 39
      - 2
      - 0
    * - Total
      - 733
-     - 619
-     - 20
-     - 51
+     - 624
+     - 17
+     - 49
      - 1
      - 39
      - 3
@@ -5534,9 +5534,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Actividad
      - Recuperar los 17 tipos documentales interpretados y qué mecanismos necesita cada uno, con soporte suficiente antes de convertir los documentos cuya estructura usan los verificadores
      - Lectura RST
-     - ``PARTIAL``
-     - D9 compara lo que leen los lectores de los verificadores y la secuencia de bloques de todos los documentos, narrativos incluidos (inventario de mecanismos, §15.4), y el piloto convirtió las 178 filas antes de los lotes (§15.5)
-     - Pendiente de la instrucción actual: en ``d1e0363`` no se localiza la población de los 17 tipos documentales con los mecanismos que necesita cada uno
+     - ``SATISFIED``
+     - Población de los 17 tipos documentales con su clase, el mecanismo que los interpreta y su lote en el :doc:`inventario de mecanismos </engineering/mechanism-inventory>`, §12.6; los narrativos, plantillas, evidencia y configuración se verifican sin lector especializado; soporte RST de cada tipo cualificado antes de convertir (§12.3, §15)
+     - —
    * - I130-67
      - 1.3.0, §67
      - Obligación
@@ -5846,17 +5846,17 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Actividad
      - Diferenciar en I100-33, I111-89b e I121-30 incumplimiento, consecuencia, corrección, acción preventiva, estado de resolución y aplicabilidad actual, sin borrar el antecedente ni mantenerlo abierto si se resolvió, y sin resolver la reconciliación de FR con un cambio de estado
      - Reconciliación de instrucciones
-     - ``PARTIAL``
-     - En ``d1e0363``, el §5.3 registra causa, alcance, evidencia, consecuencia y acción correctiva de I100-33 e I111-89b; I121-30 no figura y ningún registro tiene acción preventiva separada, estado de resolución ni aplicabilidad actual
-     - Pendiente de la instrucción actual: integración de la reconciliación de obligaciones (rama ``ws/obligations``, desde ``d1e0363``) en la configuración común y su contraste en la auditoría integral (I130-129)
+     - ``SATISFIED``
+     - Tabla de incumplimientos (§5.3) con causa, consecuencia, acción correctiva, acción preventiva, estado de resolución y aplicabilidad actual de I100-33 (abierto), I111-89b, I120-05a e I121-30 (resueltos), sin cambiar sus veredictos; verificada por ``compliance_noncompliance.py`` (R23 a R31; R31 desde ``817d0cf``: la tabla no puede faltar mientras haya incumplimientos)
+     - —
    * - I130-107
      - 1.3.0, §107
      - Actividad
      - Corregir la granularidad de los agregados que afecten al trabajo actual, sin auditoría exhaustiva ni más registros como medida de calidad
      - Reconciliación de instrucciones
-     - ``PENDING``
+     - ``SATISFIED``
+     - Granularidad de los agregados que afectan al trabajo actual decidida en esta matriz: I121-06 e I121-31 divididos en la 1.2.1; I111-90 se mantiene porque ninguna obligación de la 1.3.0 depende de él (reconciliación integrada en ``22761a6`` y contrastada por la auditoría integral, :doc:`registro de ejecuciones </project-management/execution-register>`, §9)
      - —
-     - Pendiente de la instrucción actual: integración de la reconciliación de obligaciones (rama ``ws/obligations``, desde ``d1e0363``) en la configuración común y su contraste en la auditoría integral (I130-129)
    * - I130-108
      - 1.3.0, §108
      - Obligación
@@ -6022,25 +6022,25 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Actividad
      - Auditoría por lotes por agentes de verificación antes de la integración definitiva (alcance, criterios, población, cambios, referencias, pruebas, evidencia y limitaciones)
      - Verificación y evidencia
-     - ``PARTIAL``
-     - Auditorías de los lotes A a C y F citadas con sus hallazgos F-01 y AUD-ABC-01 en el inventario de mecanismos, §15.8, y corregidas en ``0b96773`` y ``d4ab588``
-     - Pendiente de la instrucción actual: auditoría de los lotes D y E y asiento durable de los resultados de todas (I130-127)
+     - ``SATISFIED``
+     - Verificación por lotes antes de la auditoría integral: lotes A a C y F por agentes independientes (hallazgos AUD-ABC y F, corregidos), lotes D y E por la auditoría integral; resultados asentados en el :doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.3.0 y §9
+     - —
    * - I130-129
      - 1.3.0, §129
      - Actividad
      - Auditoría independiente de la configuración común integrada (raíz, organización, autoridades, formato, identidades, estados, relaciones, recursos, referencias, construcción, mecanismos, Git, evidencia, producto y restricciones)
      - Condiciones de cierre
-     - ``PENDING``
+     - ``SATISFIED``
+     - Auditoría integral independiente sobre ``0e2f2e1`` (:doc:`registro de ejecuciones </project-management/execution-register>`, §9): raíz, organización, formato, identidades, estados, relaciones, recursos, referencias, construcción, lectores, generadores, verificadores, herramientas, Git, evidencia, producto y restricciones; sin defectos que impidan el objetivo
      - —
-     - Pendiente de la instrucción actual: auditoría integral por agentes que no participaron, sobre la configuración integrada final, con su resultado asentado
    * - I130-130
      - 1.3.0, §130
      - Actividad
      - Ante un defecto corregible de QA: obligación, frente, asignación, pruebas, nueva verificación y plan, demostrando progreso en cada ciclo
      - Condiciones de cierre
      - ``PENDING``
-     - —
-     - Pendiente de la instrucción actual: ciclo de corrección y reverificación de los hallazgos de la auditoría integral (I130-129)
+     - Hallazgos QA130-01 a QA130-05 corregidos en ``da0e9e2``, ``22f9bc2``, ``817d0cf`` y ``ea16e43`` (:doc:`registro de ejecuciones </project-management/execution-register>`, §9)
+     - Pendiente de la instrucción actual: nueva verificación de las correcciones por un agente independiente
    * - I130-131
      - 1.3.0, §131
      - Restricción

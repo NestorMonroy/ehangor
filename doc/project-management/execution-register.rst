@@ -455,7 +455,7 @@ RUN-1.3.0
    * - Incidencias
      - (1) El agente ``inventory`` hizo un commit con ``--no-verify`` en un clon desechable fuera del repositorio; lo descartó y repitió la simulación sin commit (no afecta a ninguna rama). (2) Los commits de los lotes B y C solo añadieron ``doc/`` y dejaron fuera las adaptaciones del ``README.md`` que hizo el convertidor: 1 y 3 enlaces rotos en esos commits aislados, corregidos en ``dec0081``; la verificación de cada lote se hizo sobre el árbol de trabajo, no sobre el commit (AUD-ABC-07). (3) El lote E se convirtió antes de que el commit del lote D terminara (una tubería ocultó el código de salida); se descartaron los cambios sin commit y se repitieron D y E. (4) Dos pruebas que leen la documentación real seguían esperando ``.md`` tras el lote F; las verificaciones por lote no incluían la suite y el fallo apareció en las siete verificaciones (``b499e80``, ``f0f54fe``)
    * - Verificación por lotes
-     - Lote F: sin pérdida de contenido; defecto F-01 (literales en negrita con raya en el sitio) corregido en ``0b96773`` y ``d4ab588``. Lotes A a C: matriz de cumplimiento preservada celda a celda; AUD-ABC-01 (mismo defecto) corregido por ``d4ab588``; frases de ubicación y mediciones históricas corregidas en ``bf1f448`` y ``e51339d``. Lotes D y E: pendiente (el agente quedó a la espera de una autorización del entorno)
+     - Lote F: sin pérdida de contenido; defecto F-01 (literales en negrita con raya en el sitio) corregido en ``0b96773`` y ``d4ab588``. Lotes A a C: matriz de cumplimiento preservada celda a celda; AUD-ABC-01 (mismo defecto) corregido por ``d4ab588``; frases de ubicación y mediciones históricas corregidas en ``bf1f448`` y ``e51339d``. Lotes D y E: su agente quedó a la espera de una autorización del entorno que nadie respondió; los cubrió la auditoría integral (§9): sin pérdidas
    * - Examinada, publicada, resultado
      - Pendientes del cierre
    * - Frontera
@@ -859,3 +859,43 @@ Tercer agente de QA, independiente, sobre ``0b4fdbf``: las siete verificaciones 
      - Sin reescritura; los commits de cierre separan responsabilidades
 
 Parciales de la vuelta anterior completados: RQA-03 (fila normativa del §5.5 de la matriz con las clases vigentes), RQA-05 (el registro de cierre se cita como futuro hasta el commit de evidencia), RQA-07 (campo «Ramas» de RUN-1.2.1) y QA-08 (unidades y rutas de las pruebas del gate ``docs`` y de D4), en ``98299e3`` y ``e7115fd``. Pendientes de QA: 30 → 15 → 15 (sin bloqueantes) → 0 sin corrección aplicada. La verificación dirigida de esta vuelta es la ejecución de las siete verificaciones y el clon limpio sobre la configuración candidata (RUN-1.2.1).
+
+.. _project-management-execution-register-9-auditoria-integral-de-la-1-3-0-129-a-131:
+
+9. Auditoría integral de la 1.3.0 (§129 a §131)
+-----------------------------------------------
+
+Agente de verificación independiente, de solo lectura, sobre la configuración integrada ``0e2f2e1``. Comprobó raíz y organización, formato y excepciones, preservación global (poblaciones iguales en ``1d129ac`` y ``0e2f2e1``; comparación del modelo de requisitos ``EQUIVALENT``; reconversión desde cero idéntica salvo las ediciones deliberadas posteriores), lectores, generadores y verificadores (``--write`` sin cambios), diagramas, reutilización e independencia, 40 obligaciones I130 satisfechas, las siete verificaciones (código 0; 561 pruebas del producto; ``ehangor/`` sin cambios desde ``b257475``), Git (60 mensajes válidos, merges sin conflicto) y cuatro controles de anulación de mecanismos nuevos (todos fallaron al anular y volvieron a verde). **Lotes D y E: sin pérdidas** (texto visible idéntico en las 58 páginas del lote E; en el D, solo la vista de disposición y ediciones deliberadas). Ningún defecto impide el objetivo, ninguna regresión, ninguna pérdida.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Hallazgo
+     - Clase y severidad
+     - Problema
+     - Corrección
+   * - QA130-01
+     - Inconsistencia de referencia; media
+     - El estándar RST, §16, seguía con R1, R2, R3, R6 y R15 pendientes, R8 pendiente de DN-08 y «Sin documentos RST» como evidencia
+     - ``da0e9e2``: clases y evidencias medidas sobre el árbol convertido; recuento de la normativa
+   * - QA130-02
+     - Defecto estructural; baja
+     - La vista de la matriz de disposición difería de su regeneración en siete celdas y ningún gate lo comparaba
+     - ``22f9bc2``: vista regenerada y ``--check-output`` en el gate ``docs`` (prueba y anulación)
+   * - QA130-03
+     - Brecha de verificación; media-baja
+     - Borrar la tabla de incumplimientos entera dejaba pasar la matriz con tres obligaciones ``NONCOMPLIANT``
+     - ``817d0cf``: la tabla solo es opcional sin incumplimientos (R31)
+   * - QA130-04, QA130-05
+     - Inconsistencia de referencia; menor
+     - ``conf.py`` decía que no había ``.rst``; la comparación no declaraba la exclusión de ``predecessor-inventory.md``
+     - ``ea16e43``
+   * - QA130-06
+     - Mejora opcional
+     - 23 textos visibles de enlace nombran el archivo ``.md`` anterior (el destino es correcto)
+     - No se cambia: es texto citado de los documentos; no impide el objetivo (§131)
+   * - QA130-07
+     - Informativo
+     - No hay fuentes PlantUML en ``doc/``
+     - Ninguna: la conversión de modelos UML no es obligatoria (§92)
