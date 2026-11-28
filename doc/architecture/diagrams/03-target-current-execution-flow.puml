@@ -1,0 +1,37 @@
+@startuml
+' Parte 3, §16.2 Flujo vigente reconstruido desde el código: procesos,
+' almacén compartido y mensajes entre la coordinación y los workers.
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam database {
+  BackgroundColor #E2E8F0
+  BorderColor #64748B
+}
+
+frame "Cualquier proceso (comandos de la CLI)" as AnyProcess {
+  component "EnqueueMedia: job PENDING" as Enqueue
+  component "CancelJob, RetryJob: job requests" as CancelRetry
+}
+database "SQLite: jobs y bandeja de job requests" as Store
+frame "Proceso de run: único dueño del estado de los jobs" as RunProcess {
+  component "RecoverInterruptedJobs" as Recover
+  component "RunQueue: selección, despacho, cancelación, plazos" as Coordinator
+  component "JobEventApplier: transiciones y persistencia" as Applier
+}
+frame "ProcessWorkerPool (spawn)" as Workers {
+  component "worker_loop: un MediaSource por worker" as WorkerLoop
+  component "YtDlpMediaSource: extracción, descarga, postprocesamiento" as MediaSource
+  component "ffmpeg y deno (procesos de yt-dlp)" as External
+}
+
+Enqueue --> Store
+CancelRetry --> Store
+Recover --> Store
+Store --> Coordinator
+Coordinator --> WorkerLoop : RunJob, CancelJob
+WorkerLoop --> MediaSource
+MediaSource --> External
+WorkerLoop --> Coordinator : WorkerMessage
+Coordinator --> Applier
+Applier --> Store
+@enduml

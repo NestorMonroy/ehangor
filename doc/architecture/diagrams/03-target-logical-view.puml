@@ -1,0 +1,65 @@
+@startuml
+' Parte 3, §10.1 Vista lógica y de componentes de la arquitectura objetivo.
+' Borde continuo: existe; borde discontinuo: propuesto o futuro. Trazo
+' continuo entre componentes existentes: relación verificada (coincide con
+' el grafo de §2.2); trazo discontinuo: relación conceptual.
+skinparam shadowing false
+left to right direction
+skinparam componentStyle rectangle
+skinparam rectangle {
+  BorderStyle<<proposed>> dashed
+  BorderColor<<proposed>> #475569
+  FontColor<<proposed>> #475569
+}
+skinparam component {
+  BorderStyle<<proposed>> dashed
+  BorderColor<<proposed>> #475569
+  FontColor<<proposed>> #475569
+}
+hide stereotype
+
+package "Interfaces" {
+  component "command_line (existe)" as CommandLine
+  component "GUI de Windows (futura)" as WindowsGui <<proposed>>
+  component "Android, iOS (futuras)" as MobileApps <<proposed>>
+  component "Programa cliente (D-17, propuesto)" as PythonApi <<proposed>>
+}
+component "queue_installation: ensamblaje y sesión (propuesto, §4.2)" as QueueInstallation <<proposed>>
+package "Responsabilidades reutilizables" {
+  component "job_queue: operaciones y vistas" as JobQueue
+  component "jobs: identidades, estados, eventos, outputs" as Jobs
+  component "configuration: configuración efectiva y perfiles" as Configuration
+  component "diagnostics: entorno y capacidades" as Diagnostics
+}
+package "Capacidades que varían por ambiente" {
+  component "job_storage: JobStore" as JobStorage
+  component "workers: WorkerPool, ProcessTreeTerminator" as Workers
+  component "media_extraction: MediaSource, OutputClaims" as MediaExtraction
+  component "ffmpeg_discovery: FfmpegLocator" as FfmpegDiscovery
+  component "Lanzador de programación (propuesto)" as Scheduling <<proposed>>
+  component "Entrega de avisos (propuesta)" as Notifications <<proposed>>
+  component "Almacén de secretos (propuesto)" as Secrets <<proposed>>
+}
+
+CommandLine --> QueueInstallation
+WindowsGui ..> QueueInstallation
+PythonApi ..> QueueInstallation
+MobileApps ..> JobQueue
+CommandLine --> JobQueue
+QueueInstallation --> JobQueue
+QueueInstallation --> Configuration
+QueueInstallation --> Diagnostics
+QueueInstallation --> JobStorage
+QueueInstallation --> Workers
+QueueInstallation --> MediaExtraction
+QueueInstallation ..> Scheduling
+QueueInstallation ..> Notifications
+QueueInstallation ..> Secrets
+JobQueue --> Jobs
+JobQueue --> JobStorage
+JobQueue --> Workers
+Diagnostics --> FfmpegDiscovery
+Workers --> MediaExtraction
+MediaExtraction --> Jobs
+JobStorage --> Jobs
+@enduml
