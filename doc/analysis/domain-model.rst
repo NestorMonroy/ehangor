@@ -1013,9 +1013,9 @@ Cada relación tiene un significado (§82). Cardinalidad (§83): **conocida** (r
    * - RC-10
      - Suscripción *conoce* Contenido
      - Asociación
-     - Suscripción 1 — \* Contenido conocido
-     - Conocida
-     - BR-50
+     - Suscripción — \* Contenido conocido; suscripciones por contenido: pendiente
+     - Conocida (lado del contenido conocido); pendiente (lado de la suscripción)
+     - BR-50 (cada suscripción tiene su conjunto conocido; no dice si un contenido puede ser conocido por varias)
    * - RC-11
      - Suscripción *origina* Job (procedencia del job)
      - Procedencia
@@ -1157,7 +1157,7 @@ Cada relación tiene un significado (§82). Cardinalidad (§83): **conocida** (r
 
 RC-31 no se asigna: la relación del acceso comercial con la instalación, la aplicación o una cuenta depende de D-27 (Q8) y no se dibuja.
 
-**Población:** 33 relaciones: 18 conocidas (al menos en un extremo), 9 inferidas y 6 candidatas; 8 tienen una cardinalidad o un extremo pendiente (RC-09, RC-24, RC-25, RC-28, RC-29, RC-30, RC-33, RC-34).
+**Población:** 33 relaciones: 18 conocidas (al menos en un extremo), 9 inferidas y 6 candidatas; 9 tienen una cardinalidad o un extremo pendiente (RC-09, RC-10, RC-24, RC-25, RC-28, RC-29, RC-30, RC-33, RC-34). Los diagramas no dibujan multiplicidad en un extremo pendiente.
 
 .. _analysis-domain-model-6-invariantes:
 

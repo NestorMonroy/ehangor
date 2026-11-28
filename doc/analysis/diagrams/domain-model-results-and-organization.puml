@@ -1,13 +1,11 @@
 @startuml
 ' Modelo conceptual, §7.2 Resultados, procedencia y organización.
 ' Pregunta: ¿qué se produce, de qué procede, quién lo posee y cómo se
-' organiza sin duplicarlo? Los conceptos con borde discontinuo son
-' candidatos; sus relaciones son candidatas y no llevan cardinalidad.
+' organiza sin duplicarlo? Los conceptos candidatos llevan la marca
+' «candidato» y borde discontinuo; sus relaciones son candidatas (línea
+' discontinua) y no llevan cardinalidad. Las colecciones por elemento están
+' pendientes (Q1): el extremo de la colección no lleva multiplicidad.
 skinparam shadowing false
-skinparam class {
-  BorderStyle<<candidato>> dashed
-  BackgroundColor<<candidato>> #F5F5F5
-}
 hide circle
 hide methods
 hide empty members
@@ -23,16 +21,16 @@ class "Resultado\n(job output)" as Output {
   identidad del resultado
 }
 class "Resultado derivado\n(derived result)" as DerivedResult
-class "Resultado intermedio\n(intermediate result)\ncandidato" as IntermediateResult <<candidato>>
+class "Resultado intermedio\n(intermediate result)\ncandidato" as IntermediateResult <<candidato>> #F5F5F5;line.dashed
 class "Modelo de inferencia\n(inference model)" as InferenceModel
 class "Colección\n(media collection)" as Collection {
   nombre
   orden de las referencias
 }
-class "Ejecución\n(execution)\ncandidato" as Execution <<candidato>>
-class "Proyecto de procesamiento\n(processing project)\ncandidato" as ProcessingProject <<candidato>>
-class "Borrador\n(draft)\ncandidato" as Draft <<candidato>>
-class "Voz\n(voice)\ncandidato" as Voice <<candidato>>
+class "Ejecución\n(execution)\ncandidato" as Execution <<candidato>> #F5F5F5;line.dashed
+class "Proyecto de procesamiento\n(processing project)\ncandidato" as ProcessingProject <<candidato>> #F5F5F5;line.dashed
+class "Borrador\n(draft)\ncandidato" as Draft <<candidato>> #F5F5F5;line.dashed
+class "Voz\n(voice)\ncandidato" as Voice <<candidato>> #F5F5F5;line.dashed
 
 Job "1" --> "1" Request : realiza (RC-04)
 Job "1" --> "0..*" Output : produce (RC-16)
@@ -43,8 +41,8 @@ DerivedResult "*" --> Output : deriva de (RC-19)
 DerivedResult "*" --> Content : deriva de (RC-19)
 IntermediateResult -up-|> DerivedResult : RC-21
 Request "*" --> "0..1" InferenceModel : especifica (RC-23)
-Collection "1" o-- "*" Content : referencia (RC-24)
-Collection "1" o-- "*" Output : referencia (RC-24)
+Collection o-- "*" Content : referencia (RC-24)
+Collection o-- "*" Output : referencia (RC-24)
 Job ..> Execution : se realiza en (RC-22)
 Execution ..> InferenceModel : usa (RC-22, RC-23)
 ProcessingProject ..> Output : referencia (RC-25)
