@@ -4,142 +4,262 @@
 Contexto del sistema
 ====================
 
-:Responsabilidad: delimitar ehangor: qué está dentro, con quién y con qué se relaciona.
-:Estado: consolidado en la instrucción ehangor 1.0.0 a partir del :doc:`modelo de casos de uso </requirements/use-case-model>`, la :doc:`visión </product/vision>`, el :doc:`diseño </architecture/01-architecture>` y el :doc:`registro de dependencias </engineering/dependency-register>`. Describe la línea base **implementada** (CLI de Windows); las plataformas futuras se indican aparte.
+:Responsabilidad: delimitar ehangor sin necesidad de conocer su implementación: en qué entorno se usa, con qué participantes y entidades externas se relaciona, qué intercambia con ellos, qué alcance tiene y qué responsabilidades asume o deja fuera.
+:Estado: consolidado en la instrucción ehangor 1.0.0 a partir del :doc:`modelo de casos de uso </requirements/use-case-model>`, la :doc:`visión </product/vision>`, el :doc:`diseño </architecture/01-architecture>` y el :doc:`registro de dependencias </engineering/dependency-register>`. Reconciliado en la instrucción ehangor 1.4.0 (§58–§62) con la visión 2.0: el contexto se describe por responsabilidades y no por componentes internos; se añaden el alcance por estado (§4), los límites de responsabilidad (§5) y el contexto multiplataforma (§6); el diagrama Mermaid se sustituye por un diagrama de contexto en PlantUML.
+
+.. _analysis-system-context-1-frontera:
 
 1. Frontera
 -----------
 
-**Dentro del sistema:** el motor (cola persistente, coordinación de la ejecución, workers, extracción con yt-dlp como librería, localización y verificación de ffmpeg, diagnóstico) y su primera interfaz, la línea de comandos.
+**Dentro del sistema (responsabilidades de ehangor):** recibir lo que el Usuario pide; obtenerlo sin vigilancia; conservar el trabajo pedido y el realizado y retomarlo; administrar los resultados y su procedencia; informar del estado y de las causas; y, en la dirección aceptada, organizar y transformar el contenido. Hoy existe solo la obtención con una cola persistente y su primera interfaz, la línea de comandos.
 
-**Fuera del sistema:** las personas y los programas que lo usan, los sitios de medios, las herramientas externas que el sistema invoca y el sistema operativo con su sistema de archivos.
+**Fuera del sistema:** las personas y los programas que lo usan; los sitios de los que procede el contenido; los servicios externos que aportan información o procesamiento; los componentes externos de extracción y conversión multimedia que ehangor usa sin reimplementar; el equipo del Usuario con su sistema operativo, su almacenamiento, su red y sus recursos de procesamiento; y los canales que distribuyen el producto.
 
-.. mermaid::
+.. _analysis-system-context-2-diagrama-de-contexto:
 
-   ---
-   config:
-     theme: base
-     darkMode: true
-     themeVariables:
-       background:         "#0f172a"
-       primaryColor:       "#1e293b"
-       primaryTextColor:   "#f1f5f9"
-       primaryBorderColor: "#94a3b8"
-       lineColor:          "#cbd5e1"
-       secondaryColor:     "#334155"
-       tertiaryColor:      "#1e3a8a"
-       noteBkgColor:       "#1e3a8a"
-       noteTextColor:      "#f1f5f9"
-   ---
-   flowchart LR
-       User(["User"])
-       ProgramClient(["Programa cliente"])
-       Maintainer(["Mantenedor"])
-       Timer(["Temporizador"])
-       subgraph Ehangor["ehangor"]
-           CommandLine["Línea de comandos"]
-           Engine["Motor: cola, coordinación, workers"]
-           QueueDatabase[("Base de la cola (SQLite)")]
-       end
-       MediaSite(["Media site"])
-       SponsorBlock(["Servicio de SponsorBlock"])
-       YtDlp["yt-dlp (librería)"]
-       Ffmpeg["ffmpeg y ffprobe"]
-       Deno["deno"]
-       FileSystem[("Sistema de archivos")]
-       OperatingSystem["Sistema operativo: procesos, Job Objects"]
+2. Diagrama de contexto
+-----------------------
 
-       User --> CommandLine
-       ProgramClient -. "contrato estructurado (SUP-I01)" .-> CommandLine
-       Timer -. "programación (UC-21)" .-> Engine
-       CommandLine --> Engine
-       Engine --> QueueDatabase
-       Engine --> YtDlp
-       YtDlp --> MediaSite
-       YtDlp --> Ffmpeg
-       YtDlp --> Deno
-       Engine -. "segmentos (UC-03 A18)" .-> SponsorBlock
-       Engine --> FileSystem
-       Engine --> OperatingSystem
-       Engine -. "informe de diagnóstico (UC-16)" .-> Maintainer
+**Pregunta de análisis:** ¿con qué participantes y entidades externas se relaciona ehangor, qué intercambia con cada uno y dónde termina su responsabilidad? ehangor aparece como una sola caja: el diagrama no representa componentes internos ni arquitectura futura (1.4.0, §62).
 
-       classDef default fill:#1e293b,stroke:#94a3b8,stroke-width:1px,color:#f1f5f9
-       classDef external fill:#172032,stroke:#475569,color:#94a3b8
-       classDef optional fill:#1e293b,stroke:#475569,stroke-dasharray:4 3,color:#94a3b8
-       class MediaSite,SponsorBlock,YtDlp,Ffmpeg,Deno,FileSystem,OperatingSystem external
-       class ProgramClient,Timer,SponsorBlock optional
+.. figure:: diagrams/system-context-overview.svg
+   :alt: ehangor como una caja con sus participantes, servicios externos, componentes externos, equipo del Usuario y canales
 
-Las líneas discontinuas son relaciones aceptadas pero sin implementar (programa cliente, temporizador, SponsorBlock, informe de diagnóstico).
+   Contexto del sistema (fuente: ``diagrams/system-context-overview.puml``). Línea continua: relación de la línea base implementada; discontinua: aceptada sin implementar, candidata o futura.
 
-2. Elementos externos
----------------------
+.. _analysis-system-context-3-entorno-y-entidades-externas:
+
+3. Entorno y entidades externas
+-------------------------------
+
+**Entorno de utilización:** los equipos del Usuario, con recursos de procesamiento, almacenamiento y conexión variables (incluidos equipos y conexiones modestos, perfil P-B), frente a sitios que pueden restringir el acceso y con dependencias externas que cambian (:ref:`visión, §6 <product-vision-6-contexto-de-uso>`). Hoy, la línea de comandos en Windows 10/11 x64 (plataforma inicial, ADR-0004) y en Linux para el desarrollo.
+
+La columna «Clase» distingue participante (actor), servicio externo, fuente, componente externo, recurso y canal; un interesado (``SH-NN``) no es un actor (:doc:`modelo de actores </analysis/actors>`).
 
 .. list-table::
    :header-rows: 1
    :widths: auto
 
-   * - Elemento
-     - Tipo
-     - Relación
+   * - Entidad
+     - Clase
+     - Interacción con ehangor
+     - Información o recurso que aporta
      - Estado
      - Fuente
-   * - User
-     - Actor principal
-     - Usa la línea de comandos
-     - Implementado
+   * - Usuario
+     - Participante (actor User); desempeñado por SH-01
+     - Pide, configura, consulta y administra
+     - Peticiones, preferencias, credenciales que aporta; recibe resultados, estado y avisos
+     - Implementado (línea de comandos)
      - :doc:`Actores </analysis/actors>`
    * - Programa cliente
-     - Actor principal (canal)
+     - Participante (canal del Usuario); sistema externo
      - Usa las operaciones con un contrato estructurado
+     - Las mismas peticiones que el Usuario, sin interpretar texto
      - Aceptado, sin implementar (SUP-I01, D-17)
      - Idem
    * - Mantenedor
-     - Actor secundario
+     - Participante secundario; rol de SH-03
      - Recibe el informe de diagnóstico; cualifica dependencias
+     - Versiones cualificadas de las dependencias
      - Aceptado, sin implementar (UC-16, UC-27)
      - Idem
    * - Temporizador
-     - Actor secundario
-     - Abre las ventanas de ejecución
+     - Participante de tiempo
+     - Abre y cierra las ventanas de ejecución
+     - Sucesos temporales
      - Aceptado, sin implementar (UC-21)
      - Idem
-   * - Media site
-     - Actor secundario
-     - Responde a la extracción y la descarga; puede restringirlas
-     - Implementado (restricciones: UC-11, sin implementar)
+   * - Sitios de medios
+     - Fuente multimedia (actor Media site); sus titulares son SH-07
+     - Responden a la extracción y la descarga; pueden restringirlas
+     - Contenido, metadatos, información complementaria, restricciones
+     - Implementado; reacción a restricciones sin implementar (UC-11)
      - Idem
-   * - Servicio de SponsorBlock
-     - Actor secundario
-     - Proporciona segmentos
-     - Aceptado, sin implementar
+   * - Servicio de segmentos (SponsorBlock)
+     - Servicio externo
+     - Proporciona los segmentos de un video
+     - Segmentos marcados por su comunidad
+     - Aceptado, sin implementar (UC-03 A18)
      - Idem
-   * - yt-dlp
-     - Dependencia (librería)
-     - Extracción, selección de formatos, descarga
-     - Implementado (versión fijada, ADR-0002)
+   * - Fuentes de modelos de procesamiento
+     - Fuente externa
+     - Proporcionan modelos con su licencia
+     - Modelos, versiones, licencias
+     - Aceptado con horizonte futuro (UC-39, H5)
+     - :doc:`Modelo de casos de uso </requirements/use-case-model>`
+   * - Proveedor de procesamiento elegido por el Usuario
+     - Servicio externo (lo elige y paga el Usuario)
+     - Procesa texto o audio que sale del equipo, solo si el Usuario lo elige
+     - Traducciones, resúmenes, voz
+     - Propuesto en flujos alternativos (UC-34 A5); alternativa de D-28
+     - :doc:`Modelo de negocio, §7 </business/business-model-and-case>`
+   * - Componentes de extracción y conversión multimedia
+     - Componente externo (dependencia legítima): librería de extracción, programas de conversión y de ejecución de JavaScript
+     - ehangor los usa sin reimplementarlos
+     - Extracción, selección de formatos, unión y conversión, comprobación de resultados
+     - Implementado (versiones fijadas: ADR-0002, ADR-0018, ADR-0038)
      - :doc:`Dependencias </engineering/dependency-register>`
-   * - ffmpeg y ffprobe
-     - Dependencia (programas)
-     - Unión de audio y video, extracción de audio; comprobación de resultados
-     - Implementado (build gestionada en Windows, ADR-0038)
-     - Idem
-   * - deno
-     - Dependencia (programa)
-     - Ejecuta el JavaScript de los sitios que lo exigen (yt-dlp-ejs)
-     - Implementado
-     - Idem
-   * - Sistema de archivos
-     - Actor secundario
-     - Destino de descargas, parciales, reclamaciones y estado
-     - Implementado
-     - :doc:`Actores </analysis/actors>`
-   * - Sistema operativo
-     - Plataforma
-     - Procesos de los workers; terminación del árbol (Job Objects en Windows, grupos de procesos en POSIX)
+   * - Equipo del Usuario
+     - Recurso: sistema operativo, sistema de archivos (actor secundario en UC-17 y UC-25), procesos, red y recursos de procesamiento
+     - Aloja el producto, sus datos y sus resultados; ejecuta los procesos; limita los recursos
+     - Almacenamiento, procesos, conectividad, capacidad de cómputo
      - Implementado; validación en Windows pendiente
      - ADR-0013, ADR-0029
+   * - Canales de distribución
+     - Canal (SH-05)
+     - Distribuyen el producto e imponen sus políticas
+     - Paquetes, actualizaciones, mecanismos de prueba y compra
+     - Distribución directa vigente; tiendas sin decidir (D-27)
+     - :ref:`Modelo de negocio, §6 <business-business-model-and-case-6-mecanismos-de-cada-canal-documentacion-oficial>`
+   * - Red de publicidad
+     - Servicio externo (SH-08, candidata)
+     - Muestra anuncios en Android e iOS tras el periodo inicial
+     - Anuncios; tratamiento de datos propio (R-41)
+     - Candidata: no elegida (D-26); nunca en Windows
+     - :ref:`Modelo de negocio, §3 <business-business-model-and-case-3-modelo-comercial-aprobado>`
 
-3. Plataformas futuras
-----------------------
+.. _analysis-system-context-4-alcance:
 
-La aplicación gráfica de Windows y las aplicaciones de Android e iOS usarían el mismo motor (ADR-0032), con las restricciones de cada plataforma (en iOS no hay procesos; en Android la ejecución en segundo plano está limitada). Su contexto no se modela aquí: no están autorizadas y sus tecnologías no están seleccionadas.
+4. Alcance
+----------
+
+Alcance por estado (1.4.0, §59). Lo encontrado en referencias no entra automáticamente en el alcance.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Alcance
+     - Contenido
+     - Autoridad
+   * - Actual (existe)
+     - Obtención con cola persistente por línea de comandos: encolar, expandir playlists, descargar, cancelar, reintentar, listar, ver, purgar, recuperar tras un cierre y diagnosticar el entorno (flujos básicos de UC-01 a UC-10)
+     - :ref:`Análisis estratégico, §3.1 <business-strategy-analysis-31-producto>`
+   * - Aprobado (aceptado, sin autorización para implementar)
+     - 38 casos de uso aceptados; modelo comercial aprobado
+     - :ref:`Visión, §8 <product-vision-4-capacidades-del-producto>`
+   * - Candidato
+     - UC-41, UC-42, UC-43; capacidades candidatas del :doc:`modelo de capacidades </analysis/capabilities>` (reproducción integrada, entre otras); objetivos de negocio y requisitos de negocio
+     - Modelo de casos de uso, §4; capacidades
+   * - Futuro
+     - Escritorio gráfico, Android e iOS (H2 a H4); procesamiento y organización (H5 a H7); acceso comercial (H9)
+     - :doc:`Hoja de ruta </product/product-roadmap>`
+   * - Fuera de alcance
+     - Clonación de voz; edición multimedia general; administración general de cuentas; recortes de voz para otros productos; mecanismos para evadir controles de los sitios; ejecución de comandos o scripts arbitrarios
+     - :ref:`Visión, §9 <product-vision-9-limites>`
+   * - Investigación pendiente
+     - Modelo de organización del contenido (NEED-04); viabilidad móvil (R-31, R-33); procesamiento local en los equipos del Usuario (U-04); importación de contenido ya obtenido fuera de ehangor (sin necesidad registrada); otras plataformas de escritorio (SUP-C06)
+     - :doc:`Modelo conceptual </analysis/domain-model>`; lista de riesgos; análisis estratégico, §7
+
+.. _analysis-system-context-5-limites-de-responsabilidad:
+
+5. Límites de responsabilidad
+-----------------------------
+
+Una responsabilidad externa no se implementa dentro de ehangor por el hecho de que ehangor dependa de ella (1.4.0, §60).
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Participante
+     - Responde de
+     - ehangor responde de
+   * - ehangor
+     - Pedir, obtener, conservar y retomar el trabajo; resultados y procedencia; estado y causas comprensibles; preservación de los datos ante fallos, versiones y transiciones comerciales (BR-54)
+     - —
+   * - Usuario
+     - Lo que pide y obtiene; las credenciales y claves que aporta; la elección de recursos, proveedores y destino; el uso de lo obtenido
+     - Proteger sus credenciales y su privacidad (BR-49, NEED-11); no presuponer decisiones que le corresponden
+   * - Sistema operativo
+     - Procesos, sistema de archivos, permisos, ejecución en segundo plano, programación de tareas
+     - Usar esos servicios y terminar lo que inicia (árbol de procesos)
+   * - Servicios externos
+     - Su disponibilidad, sus datos y sus condiciones
+     - Tratar su indisponibilidad como una condición y conservar el trabajo
+   * - Fuentes multimedia
+     - El contenido, sus controles y restricciones
+     - Respetar los controles (restricción del Responsable, 2026-11-26) y reaccionar a las restricciones sin gastar intentos (UC-11)
+   * - Herramientas externas
+     - Extracción y conversión multimedia
+     - Elegir versiones cualificadas, localizarlas, verificarlas y diagnosticar su estado (C13)
+   * - Recursos de procesamiento
+     - Capacidad de cómputo, memoria y almacenamiento del equipo
+     - Respetar los límites que el Usuario fije y admitir trabajo según los recursos (C09; SUP-P04 a SUP-P10 pendientes o propuestos)
+   * - Canales de distribución
+     - Sus políticas de contenido, compras y privacidad
+     - Cumplirlas al publicar (SUP-C12, SUP-C13)
+   * - Mantenedor
+     - Cualificar dependencias y publicar
+     - Darle información de diagnóstico sin datos sensibles (SUP-O03)
+
+.. _analysis-system-context-6-contexto-multiplataforma:
+
+6. Contexto multiplataforma
+---------------------------
+
+La dirección multiplataforma se conserva (ADR-0032). Los contextos no requieren interfaces idénticas; no se seleccionan frameworks ni mecanismos (1.4.0, §61). Las diferencias proceden de documentación externa ya registrada; ninguna se ha comprobado con un experimento propio en móviles.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Dimensión
+     - Línea de comandos
+     - Escritorio gráfico
+     - Android
+     - iOS
+   * - Estado
+     - Existe (Windows, Linux)
+     - Futuro (H2)
+     - Futuro; viabilidad por cualificar (H3)
+     - Futuro; viabilidad por cualificar (H4)
+   * - Interacción
+     - Órdenes y salida de texto; contrato estructurado para programas (sin implementar)
+     - Interacción directa con la cola y los resultados
+     - Táctil; compartir desde otras aplicaciones (por cualificar)
+     - Táctil; por cualificar
+   * - Recursos disponibles
+     - Los del equipo, con procesos auxiliares
+     - Los del equipo
+     - Limitados y variables; energía
+     - Limitados; sin procesos auxiliares (R-31)
+   * - Restricciones de plataforma
+     - Ejecutables no firmados bloqueables (R-13)
+     - Las de la línea de comandos
+     - Segundo plano limitado (R-33); políticas de Google Play (SUP-C13, R-34 a R-36)
+     - Sin procesos; segundo plano no garantizado (R-31, R-33); compra integrada obligatoria para desbloquear funciones (§6 del modelo de negocio)
+   * - Operación local
+     - Toda la operación actual es local
+     - Igual
+     - Por cualificar
+     - Por cualificar
+   * - Conectividad
+     - Variable; la obtención la necesita; el estado y los resultados no
+     - Igual
+     - Variable, de uso medido posible (admisión por conexión, aceptada sin implementar)
+     - Variable
+   * - Publicidad
+     - Nunca
+     - Nunca
+     - Según modalidad tras el periodo inicial
+     - Según modalidad tras el periodo inicial
+
+.. _analysis-system-context-7-restricciones-y-dependencias:
+
+7. Restricciones y dependencias legítimas
+-----------------------------------------
+
+- **Restricciones del Responsable:** no evadir controles, bloqueos ni restricciones geográficas de los sitios; no ejecutar comandos o scripts arbitrarios; clonación de voz fuera del dominio (:ref:`visión, §9 <product-vision-9-limites>`).
+- **Restricciones técnicas vigentes:** las de las decisiones de arquitectura (plataforma inicial, dependencias fijadas, instalación, licencia, ubicación de la build multimedia), en su :doc:`registro </architecture/decisions/index>`.
+- **Dependencias legítimas:** componentes de extracción y conversión multimedia con licencias compatibles y versiones fijadas; servicios externos solo cuando una capacidad aceptada los necesita (segmentos) o el Usuario los elige (proveedor de procesamiento). Una dependencia innecesaria contradice el principio 5 de la visión.
+
+8. Hallazgos
+------------
+
+- El contexto anterior mostraba componentes internos (cola, coordinación, workers, base de datos) y nombraba mecanismos del sistema operativo; la 1.4.0 (§58) pide un contexto comprensible sin la implementación. Esos detalles siguen en el :doc:`diseño </architecture/01-architecture>`.
+- El modelo de casos de uso trata el **sistema de archivos** como actor secundario; en el contexto es un recurso del equipo. Ambas lecturas se conservan: la de actor sirve a los casos de uso que reaccionan a fallos de almacenamiento (UC-17, UC-25).
+- **Fuentes de modelos** y **proveedor de procesamiento** no son actores del modelo de casos de uso; aparecen como precondiciones de UC-33 a UC-39. Se registran aquí como entidades externas; si se modelan como actores lo decide el modelo de casos de uso.
+- **Importación** de contenido obtenido fuera de ehangor: ninguna necesidad registrada la justifica; queda como investigación pendiente, no como alcance.

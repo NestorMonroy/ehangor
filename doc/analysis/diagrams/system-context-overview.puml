@@ -1,0 +1,43 @@
+@startuml
+' Contexto del sistema, §2. Pregunta de análisis: ¿con qué participantes y
+' entidades externas se relaciona ehangor, qué intercambia con cada uno y
+' dónde termina su responsabilidad? ehangor es una sola caja: el diagrama no
+' muestra componentes internos ni arquitectura futura.
+' Línea continua: relación con la línea base implementada.
+' Línea discontinua: relación aceptada sin implementar, candidata o futura.
+skinparam shadowing false
+left to right direction
+
+actor "Usuario\n(SH-01; actor User)" as User
+actor "Programa cliente\n(canal del Usuario)" as ProgramClient
+actor "Mantenedor\n(SH-03)" as Maintainer
+actor "Temporizador" as Timer
+
+rectangle "ehangor\n\nobtener, conservar,\norganizar y aprovechar\ncontenido multimedia\ne información derivada" as Ehangor
+
+cloud "Sitios de medios\n(fuentes multimedia)" as MediaSite
+cloud "Servicio de segmentos\n(SponsorBlock)" as SegmentService
+cloud "Fuentes de modelos\nde procesamiento" as ModelSource
+cloud "Proveedor de procesamiento\nelegido por el Usuario" as ProcessingProvider
+rectangle "Componentes de extracción\ny conversión multimedia\n(dependencias externas)" as MediaComponents
+rectangle "Equipo del Usuario:\nsistema operativo, archivos,\nprocesos, red y recursos\nde procesamiento" as Device
+rectangle "Canales de distribución\n(SH-05)" as Channels
+rectangle "Red de publicidad\n(SH-08, candidata;\nsolo Android e iOS)" as AdNetwork
+
+User --> Ehangor : peticiones, preferencias,\ncredenciales que aporta
+Ehangor --> User : resultados, estado, avisos
+ProgramClient ..> Ehangor : operaciones con\ncontrato estructurado
+Timer ..> Ehangor : ventanas de ejecución
+Ehangor ..> Maintainer : informe de diagnóstico
+
+Ehangor --> MediaSite : extracción y descarga\n(dentro de sus controles)
+MediaSite --> Ehangor : contenido, metadatos,\nrestricciones
+Ehangor ..> SegmentService : segmentos de un video
+Ehangor ..> ModelSource : obtención de modelos\ncon licencia
+Ehangor ..> ProcessingProvider : texto o audio que sale\ndel equipo, si el Usuario lo elige
+
+Ehangor --> MediaComponents : usa sin reimplementar
+Ehangor --> Device : archivos, estado, procesos,\nuso de recursos
+Channels ..> Ehangor : distribución y políticas
+Ehangor ..> AdNetwork : anuncios tras el\nperiodo inicial
+@enduml
