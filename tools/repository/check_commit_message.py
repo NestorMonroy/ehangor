@@ -3,7 +3,8 @@
 Reglas de Tim Pope: asunto de 50 caracteres como máximo, en mayúscula y sin
 punto final; una línea en blanco tras el asunto; líneas del cuerpo de 72
 caracteres como máximo. Política del proyecto: sin remolques (trailers) de
-Git, como `Co-Authored-By:`, `Signed-off-by:` o un identificador de sesión (`<Nombre>-Session:`); se rechaza
+Git, como `Co-Authored-By:`, `Signed-off-by:` o un identificador de sesión
+(`<Nombre>-Session:`); se rechaza
 una línea con uno de esos nombres y un último párrafo formado solo por líneas
 con forma de remolque (`Nombre-Compuesto: valor`).
 

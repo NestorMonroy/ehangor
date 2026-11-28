@@ -62,6 +62,19 @@ def test_a_trailer_is_rejected(tmp_path: Path, trailer: str) -> None:
     assert "trailers are not allowed" in result.stdout
 
 
+def test_a_session_trailer_outside_the_last_paragraph_is_rejected(
+    tmp_path: Path,
+) -> None:
+    message = (
+        VALID_MESSAGE + "\nAgent-Session: https://example.com/session\n\nMore body.\n"
+    )
+
+    result = check(message, tmp_path)
+
+    assert result.returncode == 1
+    assert "trailers are not allowed" in result.stdout
+
+
 def test_a_body_line_with_a_colon_is_not_a_trailer(tmp_path: Path) -> None:
     message = "Subject here\n\nThe reason: the queue lost a job.\nNo-trailer-here\n"
 

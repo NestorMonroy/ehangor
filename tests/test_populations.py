@@ -107,11 +107,11 @@ def test_a_run_reports_each_population_and_the_deselected_conditions(
     assert "test populations" in result.stdout
     summary = json.loads(output.read_text("utf-8"))
     assert summary["markexpr"] == "not windows and not network"
-    assert summary["populations"]["governance"]["passed"] == 13
+    assert summary["populations"]["governance"]["passed"] == 14
     assert summary["populations"]["product"]["passed"] == 4
     assert summary["populations"]["product"]["deselected"] == 1
     assert summary["deselected_by_condition"]["network"] == {"product": 1}
-    assert summary["totals"]["total"] == 18
+    assert summary["totals"]["total"] == 19
 
 
 def test_ffmpeg_dependence_comes_from_fixtures_or_the_managed_build() -> None:
