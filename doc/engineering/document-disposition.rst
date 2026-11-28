@@ -80,7 +80,7 @@ Qué se hace con cada autoridad afectada por la 1.1.1, sin sustituciones destruc
 
 .. document-disposition:start
 
-Archivos: **305**.
+Archivos: **306**.
 
 .. list-table::
    :header-rows: 1
@@ -137,8 +137,8 @@ Archivos: **305**.
      - 24
      - 1
    * - requirements
-     - 59
-     - 8
+     - 60
+     - 9
      - 50
      - 1
    * - standards
@@ -147,8 +147,8 @@ Archivos: **305**.
      - 14
      - 2
    * - **Total**
-     - **305**
-     - 47
+     - **306**
+     - 48
      - 242
      - 16
 
@@ -232,7 +232,7 @@ Archivos: **305**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.0.0 (§42)
      - —
-     - 9
+     - 10
      - 2
      - ``MOVE``
      - ``doc/analysis/domain-model.rst``
@@ -260,7 +260,7 @@ Archivos: **305**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.0.0 (§39)
      - —
-     - 9
+     - 10
      - 2
      - ``MOVE``
      - ``doc/analysis/processes.rst``
@@ -1324,7 +1324,7 @@ Archivos: **305**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.0 (§39–§42 y §53–§57): elaborado con evidencia existente; ninguna necesidad validada por usuarios
      - —
-     - 2
+     - 4
      - 7
      - ``PRESERVE``
      - ``doc/business/stakeholders-and-needs.rst``
@@ -1632,7 +1632,7 @@ Archivos: **305**.
      - reStructuredText
      - Establecido en la instrucción ehangor 1.1.0 (§37 a §39) el 2026-11-27, reconciliando la …
      - —
-     - 10
+     - 11
      - 53
      - ``MOVE``
      - ``doc/knowledge-base/methodology/work-product-model.rst``
@@ -2598,7 +2598,7 @@ Archivos: **305**.
      - reStructuredText
      - Vigente desde la instrucción ehangor 1.0.0 (§54); reconciliado con las relaciones de la …
      - —
-     - 11
+     - 12
      - 7
      - ``MOVE``
      - ``doc/knowledge-base/traceability/semantic-relations.rst``
@@ -2654,7 +2654,7 @@ Archivos: **305**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 6
+     - 8
      - 10
      - ``MOVE``
      - ``doc/product/vision.rst``
@@ -3396,8 +3396,8 @@ Archivos: **305**.
      - reStructuredText
      - Todos candidatos, identificados en la instrucción ehangor 1.0.0 (§29) a partir de la …
      - —
-     - 6
-     - 1
+     - 7
+     - 2
      - ``MOVE``
      - ``doc/requirements/business-requirements.rst``
      - ``CONVERTED``
@@ -3411,7 +3411,7 @@ Archivos: **305**.
      - No declarado en la cabecera
      - ``tests/tools/requirements/test_rst_negative_cases.py``
      - 47
-     - 4
+     - 10
      - ``MOVE``
      - ``doc/requirements/business-rules.rst``
      - ``CONVERTED``
@@ -3536,7 +3536,7 @@ Archivos: **305**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 13
+     - 15
      - 2
      - ``MOVE``
      - ``doc/requirements/failure-conditions.rst``
@@ -3593,11 +3593,25 @@ Archivos: **305**.
      - Clasificación propuesta en la instrucción ehangor 1.0.0 (2026-11-27), pendiente de …
      - —
      - 10
-     - 3
+     - 4
      - ``MOVE``
      - ``doc/requirements/requirements-classification.rst``
      - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
+     - —
+     - Construcción con ``-W``; enlaces del verificador
+   * - ``requirements/stakeholder-requirements.rst``
+     - Catálogo canónico de los requisitos de stakeholder (StReq): lo que un interesado identificado necesita poder hacer o tener para lograr un requisito de negocio
+     - Canónica
+     - reStructuredText
+     - Nuevo en la instrucción ehangor 1.4.0 (§106–§108): siete candidatos de SH-01; StReq-07 no se crea (no cumple el contrato)
+     - —
+     - 0
+     - 3
+     - ``PRESERVE``
+     - ``doc/requirements/stakeholder-requirements.rst``
+     - ``NONE``
+     - Autoridad nueva: resuelve la decisión del modelo de productos, §27.3, con la alternativa (b) por la instrucción 1.4.0, §106
      - —
      - Construcción con ``-W``; enlaces del verificador
    * - ``requirements/supplementary-specification.rst``

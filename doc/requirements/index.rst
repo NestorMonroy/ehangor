@@ -11,6 +11,7 @@ La jerarquía de requisitos y sus relaciones están definidas en la :doc:`base d
 
    business-rules
    business-requirements
+   stakeholder-requirements
    use-case-model
    functional-requirements
    supplementary-specification
