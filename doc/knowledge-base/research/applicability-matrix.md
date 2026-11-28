@@ -114,6 +114,8 @@
 | 62 | `check_reference_root_resolution.py` | Verificador | Ídem | Rutas a *addons* de Odoo compuestas a mano | Raíces de Kaupamex (`KAUPAMEX_ROOT`) | Suite no ejecutable fuera del entorno de Thyrox |
 | 63 | Arquitectura hexagonal (puertos y adaptadores) | Estilo de arquitectura | kaupamex `base-cognitiva/hexagonal-architecture/index.rst` | Separar el dominio de sus mecanismos mediante puertos | — | Título y encabezados (1.2.0) |
 
+(knowledge-base-research-applicability-matrix-3-decision)=
+
 ## 3. Decisión
 
 | # | Equivalente en ehangor y brecha | Aplicabilidad | Implementación | Cualificación | Aprobación | Prioridad | Evidencia | Justificación, condiciones de adopción, pruebas e impacto |
@@ -164,16 +166,16 @@
 | 44 | `doc/` | `ADAPT` | No implementado | Preliminar | Aprobado (dirección de la 1.1.1; raíz `doc/` sin `source/` confirmada en la 1.3.0, §50) | Migración | Disponible | Condiciones de la [estrategia documental](../../engineering/documentation-strategy.md#8-dirección-documental-aprobada-111-43) |
 | 45 | `docs/build/` | `ADAPT` | No implementado | Preliminar | Aprobado (salida `doc/_build/`, 1.3.0, §50) | Migración | Disponible | Mejor que las dos salidas de la referencia |
 | 46 | Construcción con `-W` | `DEFER` | No implementado | No cualificado | No requiere | Migración | Disponible | Se evalúa al adoptar RST |
-| 47 | Anclas comprobadas por el verificador | `ADAPT` | Parcial | Preliminar | Aprobado | Migración | Disponible | Regla N9 del [estándar de nombres](../../standards/configuration-management.md#8-estándar-de-nombres-59) |
+| 47 | Anclas comprobadas por el verificador | `ADAPT` | Parcial | Preliminar | Aprobado | Migración | Disponible | Regla N9 del [estándar de nombres](#standards-configuration-management-8-estandar-de-nombres-59) |
 | 48 | — | `NOT_APPLICABLE` | No procede | — | No requiere | — | Disponible | ehangor no publica un sitio |
-| 49 | Matriz de cumplimiento canónica e informes históricos | `ADAPT` | Implementado | Preliminar | Pendiente (gestión de configuración) | Ahora | Disponible | [Gestión de configuración, §5](../../standards/configuration-management.md#5-registros-históricos-55-y-56) |
+| 49 | Matriz de cumplimiento canónica e informes históricos | `ADAPT` | Implementado | Preliminar | Pendiente (gestión de configuración) | Ahora | Disponible | [Gestión de configuración, §5](#standards-configuration-management-5-registros-historicos-55-y-56) |
 | 50 | `README.md` y `LICENSE` fuera de la documentación | `ADAPT` | No implementado | No cualificado | No requiere | Migración | Disponible | Evita copias al migrar |
 | 51 | Vocabulario en Markdown | `ADAPT` | No implementado | No cualificado | Pendiente | Migración | Disponible | [Estrategia documental, §12](../../engineering/documentation-strategy.md#12-glosario-111-49) |
-| 52 | Mermaid; ningún PlantUML | `DEFER` | No implementado | No cualificado | Dirección aprobada (PlantUML preferente para UML formal, 1.3.0, §50); mecanismo pendiente ([DN-08](../../standards/index.md#dn-08-mecanismo-de-representación-y-construcción-de-plantuml-121-99)) | Migración | Parcial | Decidir generación en la construcción o salida versionada con control |
-| 53 | Solicitudes `S-n` | `ADAPT` | Parcial | Preliminar | Pendiente | Ahora | Disponible | [Gestión de configuración, §6](../../standards/configuration-management.md#6-criterios-de-gestión-de-configuración-57) |
+| 52 | Mermaid; ningún PlantUML | `DEFER` | No implementado | No cualificado | Dirección aprobada (PlantUML preferente para UML formal, 1.3.0, §50); mecanismo pendiente ([DN-08](#standards-index-dn-08-mecanismo-de-representacion-y-construccion-de-plantuml-121-99)) | Migración | Parcial | Decidir generación en la construcción o salida versionada con control |
+| 53 | Solicitudes `S-n` | `ADAPT` | Parcial | Preliminar | Pendiente | Ahora | Disponible | [Gestión de configuración, §6](#standards-configuration-management-6-criterios-de-gestion-de-configuracion-57) |
 | 54 | Registro de decisiones | `ADAPT` | Parcial | Preliminar | Pendiente | Ahora | Disponible | Ídem |
 | 55 | Commits publicados | `ADAPT` | No implementado (un commit no es una línea base) | Preliminar | Pendiente | Ahora | Disponible | Ídem |
-| 56 | [Gestión de configuración](../../standards/configuration-management.md) | `ADAPT` | Parcial (propuesta escrita) | Preliminar | Pendiente | Ahora | Disponible | Las reglas de nombres son de ehangor, no de PMBOK |
+| 56 | [Gestión de configuración](../../standards/configuration-management.rst) | `ADAPT` | Parcial (propuesta escrita) | Preliminar | Pendiente | Ahora | Disponible | Las reglas de nombres son de ehangor, no de PMBOK |
 | 57 | Modelo conceptual sin multiplicidades | `ADAPT` | No implementado | No cualificado | No requiere | 1.3.0 | Disponible | Solo donde el dominio las fija |
 | 58 | `FR-NN.S` posicional | `ADAPT` | No implementado | No cualificado | Pendiente | 1.5.0 | Parcial | [FR, §6](../../requirements/functional-requirements.md#6-identidad-de-los-requisitos-111) |
 | 59 | Matriz renombrada; informes marcados como históricos | `ADAPT` | Implementado | Preliminar | Pendiente | Ahora | Disponible | Sin la «versión nueva al lado» de la referencia |
@@ -181,6 +183,8 @@
 | 61 | Política de stop-on-error (instrumentos sin tuberías) | `REFERENCE` | No procede | — | No requiere | — | Disponible | ehangor no tiene población: 3 guiones, 0 con `pipefail`, 0 escritores sin fin. La regla se revisa si se incorporan guiones con `pipefail` ([Thyrox, §13](thyrox-analysis.md#13-evaluación-de-los-mecanismos-prioritarios-120-25-y-26)) |
 | 62 | — | `NOT_APPLICABLE` | No procede | — | No requiere | — | Disponible | Mide raíces de *addons* de Odoo de Kaupamex; ehangor no tiene esa estructura. Sin salida 2 ante una raíz inexistente |
 | 63 | Arquitectura objetivo con adaptadores de plataforma y de canal ([diseño, Parte 3](../../architecture/03-target-architecture-and-evolution.md)) | `DEFER` | No implementado | No cualificado | Pendiente | Posterior | Parcial | Aplicación futura: insumo para la cualificación arquitectónica posterior (elemento 27). No se impone un estilo: la arquitectura futura sigue pospuesta. La 1.0.0 lo había excluido |
+
+(knowledge-base-research-applicability-matrix-4-resumen)=
 
 ## 4. Resumen
 

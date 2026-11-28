@@ -47,6 +47,8 @@ Roles (§15): investigación, ejecución, verificación (no corrige en silencio 
 
 **Incidencia de la 1.2.1 y su corrección.** El contrato de `ws/records` autorizó editar «solo las líneas que enlacen a archivos que retires» en otros documentos; con ello editó 20 enlaces de la matriz de cumplimiento (`9f189e0`) mientras `ws/obligations` era su único responsable, y la integración `85ab99e` tuvo conflicto (resuelto sin pérdida: se conservaron las filas del frente y se reapuntaron los 20 enlaces). Fue un defecto de la asignación del coordinador, no de los agentes; la regla anterior lo impide en adelante (obligación `I121-30` de la [matriz de cumplimiento](compliance-matrix.md)).
 
+(project-management-agent-coordination-6-aislamiento)=
+
 ## 6. Aislamiento
 
 Cada agente trabaja en su propio *worktree* y su rama local `ws/<responsabilidad>`, creada desde la rama de trabajo de la ejecución. Se registran la rama y el SHA iniciales, el entorno virtual propio y los archivos autorizados. Ningún agente modifica *worktrees* ajenos, integra en ramas permanentes, publica, borra trabajo de otros ni modifica los repositorios de referencia.
@@ -58,6 +60,8 @@ Operaciones del entorno de ejecución, sin desarrollar otras (§21, §31): crear
 Ejecución no bloqueante (§22, §23): mientras un agente trabaja, el coordinador avanza actividades independientes; espera solo cuando el resultado es indispensable o hay que sincronizar una integración. La concurrencia la deciden las actividades realmente independientes y la contención de archivos, no un número fijo de agentes; un mecanismo determinista existente se prefiere a un agente.
 
 Antes de entregar, el ejecutor revisa su trabajo (`Generate → Self-Review → Verify → Correct → Re-Verify → Integrate`, §27); no se integra un resultado conocido como incorrecto. Un agente concluye cuando entrega resultado, evidencia, pruebas, limitaciones, pendientes, archivos modificados, referencia Git y estado de sus obligaciones. Una respuesta narrativa no basta. Si agota su presupuesto, se preserva su estado y se reanuda o se reasigna (§24); el agotamiento no es un veredicto. Lo pendiente y corregible se reasigna. Terminación de una orden, de un agente, de una actividad, de una obligación y de la instrucción son cosas distintas (§30).
+
+(project-management-agent-coordination-8-verificacion-independiente)=
 
 ## 8. Verificación independiente
 

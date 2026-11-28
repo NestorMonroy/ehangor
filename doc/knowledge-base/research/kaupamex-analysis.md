@@ -157,6 +157,8 @@ Todas las rutas son relativas a `source/` en el commit `8fa9ef9bf46bf72ac2ffdb64
 
 Todo lo que se diga en los §8 a §12 sobre un área vale para lo leído o muestreado, no para el área completa.
 
+(knowledge-base-research-kaupamex-analysis-8-estructura-normativa-110)=
+
 ## 8. Estructura normativa (1.1.0)
 
 `source/normativa/index.rst` organiza la normativa en cuatro áreas, en este orden: **principios**, **estándares** (metodología, catálogos y plantillas), **procedimientos** y **restricciones**. El principio rector (`principio-rector-rup-arquitectura.rst`) se declara «anterior y superior a estándares, procedimientos y restricciones»: si un estándar lo contradice, prevalece el principio. Ese es el único mecanismo de resolución de contradicciones que se encontró declarado en lo leído.
@@ -260,7 +262,7 @@ Sobre los 54 archivos de `normativa/` (todos con estado en el [inventario](kaupa
 | Relación con el gobierno | Las decisiones de documentación son `DEC-DOC-NNN` en `gestion/decisiones/index.rst`; las normas citan las decisiones que las originan | Índice de decisiones |
 | Estado de cada norma | Campo `:estado:` con vocabulario no controlado: `Vigente` (96 apariciones en base cognitiva y normativa), `Aprobado` (73), `aprobado` (59), `en-analisis`, `Borrador`, `en-revision`, `vigente`, `Historico`, `Definitivo`… | Extracción de metadatos |
 
-**Lo que ehangor toma:** la jerarquía principio → estándar → procedimiento, el origen declarado de cada norma, la distinción de la cláusula 5 y los cuatro elementos de la retirada. **Lo que no toma:** el vocabulario de estados sin control (ehangor fija vocabularios y los verifica) y la «versión nueva al lado», que contradice la identidad persistente de la instrucción 1.1.1 (§54): en ehangor un documento con la misma responsabilidad evoluciona en su sitio, con su historial en Git y la declaración de los cuatro elementos cuando algo se retira ([gestión de configuración](../../standards/configuration-management.md)).
+**Lo que ehangor toma:** la jerarquía principio → estándar → procedimiento, el origen declarado de cada norma, la distinción de la cláusula 5 y los cuatro elementos de la retirada. **Lo que no toma:** el vocabulario de estados sin control (ehangor fija vocabularios y los verifica) y la «versión nueva al lado», que contradice la identidad persistente de la instrucción 1.1.1 (§54): en ehangor un documento con la misma responsabilidad evoluciona en su sitio, con su historial en Git y la declaración de los cuatro elementos cuando algo se retira ([gestión de configuración](../../standards/configuration-management.rst)).
 
 ## 14. Ejemplos reales ampliados (1.1.1, §22)
 

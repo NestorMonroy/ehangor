@@ -4,6 +4,8 @@
 - **Estado:** vigente desde la instrucción ehangor 1.0.0 (§54); reconciliado con las relaciones de la instrucción 1.1.0 (§40) en el §4; cualificado relación por relación en la 1.1.1 (§67) en el §5, con su correspondencia con BABOK v3; revisado en la 1.2.0 (§70) con los contratos individuales del [modelo de productos de trabajo](../methodology/work-product-model.md#10-contratos-individuales-cómo-leerlos) en el §6, que corrige tres extremos del §1 y del §5 sin añadir relaciones; revisado en la 1.2.1 (apoyo a la 1.2.0, §70) con los contratos nuevos del modelo en el §7, que corrige los orígenes de `SUPERSEDES` y registra los extremos de los tipos nuevos, sin añadir relaciones.
 - **Procedencia:** FND_04 de `kaupamex-docs` (enlaces *influye*, *genera*, *deriva*, *implementa*, *verifica*, *satisface*), ampliado con las relaciones de la instrucción.
 
+(knowledge-base-traceability-semantic-relations-1-catalogo)=
+
 ## 1. Catálogo
 
 | Relación | Origen → destino | Significado | Cardinalidad | Dónde se declara en ehangor |
@@ -39,6 +41,8 @@
 | Enlaces y anclas | Navegación entre extremos | Idem y la construcción de Sphinx con `-W` |
 
 Lo que no se comprueba automáticamente se revisa al cambiar el artefacto, y se registra como limitación en la [trazabilidad](../../requirements/traceability.md#7-limitaciones).
+
+(knowledge-base-traceability-semantic-relations-4-reconciliacion-con-las-relaciones-de-la-instruccion-110)=
 
 ## 4. Reconciliación con las relaciones de la instrucción 1.1.0
 
@@ -120,7 +124,7 @@ Instrucción ehangor 1.2.1, §42 a §49 (apoyo a la 1.2.0, §70), 2026-11-28. **
 | Relación | Antes | Lo que muestra el modelo | Ahora |
 |---|---|---|---|
 | `SUPERSEDES` | Origen: ADR, regla, flujo, decisión | La regla común de retirada del [modelo de productos, §3](../methodology/work-product-model.md#3-contratos) aplica la sustitución con `SUPERSEDES` a todo artefacto con identificador, y los contratos la usan para objetivos (§11.1, campo 18), requisitos de stakeholder, SUP y FR (atomización). El catálogo la limitaba a cuatro tipos: contradicción entre dos autoridades del mismo análisis | Origen y destino: artefactos del mismo tipo con identificador persistente. Instancias reales: solo ADR («Reemplaza»); BR conserva hoy su identificador al cambiar de significado y no declara la relación (decisión del [modelo, §27.2](../methodology/work-product-model.md#272-identidad-de-una-regla-de-negocio-cuando-cambia-su-significado)); UC-17 frente a UC-13 sigue siendo el contraejemplo del §5 |
-| `VERIFIES` | — (el catálogo era correcto) | La plantilla de FR de la 1.2.0 declaraba como `VERIFIES` un criterio de aceptación del UC; el criterio es **destino** de `VERIFIES`, no origen | Corregida la plantilla ([plantilla de FR, §1](../../standards/templates/functional-requirement.md#1-campos-obligatorios)); el catálogo no cambia |
+| `VERIFIES` | — (el catálogo era correcto) | La plantilla de FR de la 1.2.0 declaraba como `VERIFIES` un criterio de aceptación del UC; el criterio es **destino** de `VERIFIES`, no origen | Corregida la plantilla ([plantilla de FR, §1](#standards-templates-functional-requirement-1-campos-obligatorios)); el catálogo no cambia |
 
 **Tipos nuevos de la 1.2.1 y relaciones:**
 

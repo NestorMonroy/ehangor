@@ -403,6 +403,8 @@ Ninguna decisión está tomada (D-1, D-7). Esta sección separa las necesidades 
 | Comprobables | Cada caso de uso tiene criterios de aceptación y escenarios de prueba; cada requisito suplementario, un criterio |
 | Priorizados | §8.2 |
 
+(requirements-requirements-analysis-9-decisiones)=
+
 ## 9. Decisiones
 
 **Disposición del Responsable (2026-11-26, instrucción 2.2.0):**
@@ -426,6 +428,8 @@ Cada decisión separa la resolución funcional (qué debe hacer el producto, ya 
 - las referencias del §5.1.
 
 La relación entre decisiones está en el §13.10.
+
+(requirements-requirements-analysis-91-resolucion)=
 
 ### 9.1 Resolución
 

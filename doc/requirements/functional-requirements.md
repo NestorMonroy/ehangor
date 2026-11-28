@@ -19,6 +19,8 @@
 - **Estabilidad.** Si una especificación inserta un paso, los identificadores siguientes cambian. Mientras los FR no tengan referencias externas, la regeneración lo refleja; cuando se citen desde pruebas o diseño, la atomización deberá fijar identificadores estables.
 - **Reglas de cálculo.** BR-25 y BR-43 (cálculos) se aplican en pasos ya derivados; no generan FR propios. *Corrección de la 1.2.0:* ninguna especificación cita BR-25 ni BR-43 en un paso, solo en su sección de reglas (UC-03, UC-11 y UC-17); la afirmación no se puede comprobar en las fuentes y el caso 11 del §5.7 la trata.
 
+(requirements-functional-requirements-3-catalogo)=
+
 ## 3. Catálogo
 
 <!-- functional-requirements:start -->
@@ -196,6 +198,8 @@ Para cada caso de uso, en este orden:
 
 No hay relación fija entre pasos y FR: una obligación puede aparecer en varias fuentes, una fuente puede contener varias obligaciones y otra puede no originar ninguna.
 
+(requirements-functional-requirements-43-criterios-de-cualificacion-de-un-fr-44)=
+
 ### 4.3 Criterios de cualificación de un FR (§44)
 
 | Criterio | Pregunta | Cómo se comprueba |
@@ -248,6 +252,8 @@ Muestra de 12 FR de 6 casos de uso, con FR implementados y pendientes. **No se m
 6. No cubren los flujos alternativos ni los de excepción, que son la mayor parte del comportamiento (396 de 437 flujos).
 
 Estas limitaciones se registran en el hallazgo H-20 del [registro](traceability.md#6-solicitudes-de-cambio-y-hallazgos) y se tratan en la fase 1.5.0 del [plan de continuidad](../project-management/continuity-plan.md#6-secuencia-de-continuidad-110).
+
+(requirements-functional-requirements-5-procedimiento-de-derivacion-cualificado-111)=
 
 ## 5. Procedimiento de derivación cualificado (1.1.1)
 
@@ -305,6 +311,8 @@ Amplía el procedimiento del §4.2 a catorce pasos con su salida. Se aplica por 
 | 12. Criterio de verificación | Criterio de aceptación del UC o prueba que falle sin el FR | `VERIFIES` | Discriminante |
 | 13. Procedencia | Fuentes, instrucción y fecha; identificador histórico (`FR-NN.S`) si lo había | Trazabilidad ascendente | Correspondencia con los identificadores anteriores |
 | 14. Estado | Estado de requisito (hereda la aprobación del UC; un FR nuevo **sin** fuente aprobada queda propuesto) y estado de implementación | Estados declarados | La derivación no aprueba nada |
+
+(requirements-functional-requirements-54-casos-de-cualificacion-71)=
 
 ### 5.4 Casos de cualificación (§71)
 
@@ -421,6 +429,8 @@ Instrucción ehangor 1.1.1, §72. **No se renumera nada.**
 2. Un FR atomizado desde `FR-NN.S` registra que lo sustituye (`SUPERSEDES` o correspondencia 1 : N).
 3. El verificador comprueba que cada identificador histórico tenga una disposición y que ningún identificador nuevo se repita.
 
+(requirements-functional-requirements-61-criterios-para-el-identificador)=
+
 ### 6.1 Criterios para el identificador
 
 Instrucción ehangor 1.2.0, §86. Criterios que debe cumplir el identificador de un FR cualificado. **No se elige el formato** (lo hace la atomización con la aprobación del Responsable) y no se asigna ninguno ahora.
@@ -436,9 +446,11 @@ La guía de COSMIC identifica un proceso funcional por su evento desencadenante 
 
 **Correspondencia histórica.** Cada uno de los 133 `FR-NN.S` recibe una disposición, con el commit de la vista de la que sale: **conservado** (1 : 1), **dividido** (1 : N), **fusionado** (N : 1), **trasladado** (su contenido lo fija otra autoridad: SUP, BR, parámetro o garantía del UC, nombrada), **sin obligación** (caso FR-15.5) o **retirado** (con motivo). Mientras la atomización no llegue a un caso de uso, sus FR quedan «pendientes de reconciliación», que no es una disposición final.
 
+(requirements-functional-requirements-62-decision-pendiente-formato-del-identificador-canonico)=
+
 ### 6.2 Decisión pendiente: formato del identificador canónico
 
-**1.3.0, §52:** la dirección queda confirmada: identificadores persistentes independientes de la posición, como `FR-0001`, sin semántica de UC, prioridad, nivel, posición, iteración ni orden ([estándar de requisitos, RQ12](../standards/requirements-and-modeling.md#51-identificadores-de-fr-52)). No se renumeran los 133 FR; asignar el primero corresponde a la reconciliación semántica.
+**1.3.0, §52:** la dirección queda confirmada: identificadores persistentes independientes de la posición, como `FR-0001`, sin semántica de UC, prioridad, nivel, posición, iteración ni orden ([estándar de requisitos, RQ12](#standards-requirements-and-modeling-51-identificadores-de-fr-52)). No se renumeran los 133 FR; asignar el primero corresponde a la reconciliación semántica.
 
 Instrucción ehangor 1.2.1, §97, 2026-11-28. Decisión reservada al Responsable; **no se toma aquí, no se asigna ningún identificador y no se renumera ningún FR**.
 
@@ -459,7 +471,7 @@ Instrucción ehangor 1.2.1, §97, 2026-11-28. Decisión reservada al Responsable
 - **Justificación:** es la única alternativa que cumple los seis criterios sin introducir un segundo prefijo ni perder legibilidad; la forma (cuatro cifras sin punto) es disjunta de `FR-NN.S` por construcción, así que el verificador separa histórico y nuevo con dos expresiones y sin tabla de excepciones.
 - **Impacto:** el verificador necesita una segunda expresión para los identificadores nuevos y la comprobación de disposición del histórico (fase 3 del §7.1); la plantilla de FR fija la forma en su campo «Identificador»; los 133 `FR-NN.S` no cambian (se conservan como históricos con disposición, §6.1); las especificaciones de UC no cambian.
 - **Dependencias:** la autorización de la atomización (fase 1.5.0 del plan de continuidad) para crear el catálogo; la decisión de formato puede tomarse antes y no depende de otra.
-- **Evidencia:** §6 y §6.1; expresión del verificador citada; [plantilla de FR, §5](../standards/templates/functional-requirement.md#5-verificación) (verificación con identificadores incorrectos).
+- **Evidencia:** §6 y §6.1; expresión del verificador citada; [plantilla de FR, §5](#standards-templates-functional-requirement-5-verificacion) (verificación con identificadores incorrectos).
 - **Actividades bloqueadas:** asignar identificadores a FR cualificados; crear el catálogo canónico (fase 2 del §7.1); verificar la plantilla con productos reales.
 - **Actividades no bloqueadas:** cualificar lectores de la vista actual; preservar los identificadores históricos; preparar fixtures y pruebas de estabilidad con identificadores sintéticos de las dos formas; detectar duplicaciones entre FR; la reconciliación estructural (§97 de la instrucción).
 
@@ -478,6 +490,8 @@ Instrucción ehangor 1.1.1, §73.
 
 **Hecho que esto revela:** hoy los FR no tienen catálogo canónico propio. Su autoridad es el paso del UC, y el §3 es una vista generada que se llama catálogo. **Cuando la atomización empiece**, el catálogo de FR pasará a ser canónico (escrito y aprobado como cualquier otro) y el generador dejará de producirlo: pasará a comprobar que cada FR tenga su fuente y que cada paso del sistema tenga una disposición. Un verificador comprueba consistencia; **no aprueba el significado** de una obligación, que aprueba el Responsable.
 
+(requirements-functional-requirements-71-evolucion-hacia-una-autoridad-propia)=
+
 ### 7.1 Evolución hacia una autoridad propia
 
 Instrucción ehangor 1.2.0, §86. Secuencia propuesta; **ninguna fase está autorizada** y ningún ejercicio metodológico aprueba requisitos: un FR con fuente aprobada hereda su aprobación y uno sin ella queda propuesto.
@@ -486,7 +500,7 @@ Instrucción ehangor 1.2.0, §86. Secuencia propuesta; **ninguna fase está auto
 |---|---|---|---|---|
 | 0. Hoy | Nada | El paso del UC; el §3 es una vista generada | Que la vista coincide con las especificaciones | Autorización de la atomización (fase 1.5.0 del [plan de continuidad](../project-management/continuity-plan.md#6-secuencia-de-continuidad-110)) |
 | 1. Congelar el histórico | La vista del §3 se conserva como registro histórico con su commit; la correspondencia del §6.1 parte de ahí | Igual que la fase 0 | Igual, más la existencia del registro | Formato de identificador aprobado (§6.1) |
-| 2. Catálogo canónico por casos de uso | Se crea el catálogo canónico (con la [plantilla de requisito funcional](../standards/templates/functional-requirement.md)) y se reconcilia caso de uso a caso de uso, con el procedimiento del §5 | Canónica para los UC reconciliados; la vista, para los demás | Identificadores nuevos únicos; cada histórico con disposición o «pendiente de reconciliación»; fuentes existentes | Todos los UC reconciliados |
+| 2. Catálogo canónico por casos de uso | Se crea el catálogo canónico (con la [plantilla de requisito funcional](../standards/templates/functional-requirement.rst)) y se reconcilia caso de uso a caso de uso, con el procedimiento del §5 | Canónica para los UC reconciliados; la vista, para los demás | Identificadores nuevos únicos; cada histórico con disposición o «pendiente de reconciliación»; fuentes existentes | Todos los UC reconciliados |
 | 3. Verificador de disposición | El generador deja de producir FR y pasa a comprobar que cada paso del sistema y cada flujo tienen disposición (FR, SUP, BR, parámetro, garantía, interacción o nada) y que cada FR tiene fuente | El catálogo canónico | Disposición completa, con pruebas negativas para cada regla | Revisión del Responsable |
 | 4. Retirada de la vista | El §3 se sustituye por una nota con el commit del registro histórico | El catálogo canónico | Ninguna vista generada de FR | — |
 

@@ -36,6 +36,8 @@ Este documento reúne en un solo lugar los artefactos de dirección de proyectos
 
 PMBOK 8 se usó desde el PDF entregado (386 páginas); se verificaron los siete dominios de desempeño (Gobierno, Alcance, Cronograma, Finanzas, Interesados, Recursos, Riesgo), los procesos de cada dominio, la adaptación (§3), las áreas de enfoque (§4.5) y las consideraciones de gestión del producto (§2.3).
 
+(project-management-governance-2-roles-y-autoridades)=
+
 ## 2. Roles y autoridades
 
 Los roles son responsabilidades, no personas ni herramientas ([ADR-0023](../architecture/decisions/adr-0023-roles-and-scope-boxed-iterations.md)). Una persona puede asumir varios.
@@ -157,6 +159,8 @@ La columna «Adaptación» dice cómo se aplica cada proceso en un proyecto de u
 
 Las cinco áreas de enfoque (inicio, planificación, ejecución, seguimiento y control, cierre) se aplican por iteración, no por proyecto completo. La gestión del producto (PMBOK 8, §2.3) es continua y sobrevive a los proyectos: por eso tiene un espacio propio ([gestión del producto](../business/business-model-and-case.md)) y su hoja de ruta no es el cronograma del proyecto.
 
+(project-management-governance-5-control-de-cambios)=
+
 ## 5. Control de cambios
 
 1. **Qué es un cambio:** modificar una línea base (§6), aceptar o retirar un caso de uso, una regla o un requisito, cambiar una dependencia fijada, aceptar un ADR o autorizar trabajo fuera de la iteración en curso.
@@ -164,6 +168,8 @@ Las cinco áreas de enfoque (inicio, planificación, ejecución, seguimiento y c
 3. **Quién decide:** el Responsable. Una propuesta queda marcada (`propuesto`, «Candidato», «Pendiente») hasta su decisión, y la verificación impide mezclarla con lo aprobado.
 4. **Registro:** el registro de cambios (§7.3) y el de decisiones (§8).
 5. **Aceptar no es autorizar:** un caso de uso aceptado entra en el alcance del producto; implementarlo exige que su unidad esté en una iteración autorizada.
+
+(project-management-governance-6-lineas-base)=
 
 ## 6. Líneas base
 
@@ -229,6 +235,8 @@ Las cinco áreas de enfoque (inicio, planificación, ejecución, seguimiento y c
 | Los niveles L0 a L5 mezclaban la naturaleza del recurso con lo que demuestra | Instrucción 2.7.0 | Dos dimensiones: naturaleza y grado de demostración |
 | Se convirtieron límites de autorización en restricciones del producto | Instrucción 2.7.0 | Revisión de disposiciones absolutas por origen y autoridad |
 
+(project-management-governance-8-registro-de-decisiones)=
+
 ## 8. Registro de decisiones
 
 Las decisiones se definen y argumentan en el [análisis de requisitos](../requirements/requirements-analysis.md); aquí se registra su estado y la responsabilidad que decide. La verificación exige una fila por cada decisión definida.
@@ -265,6 +273,8 @@ Las decisiones se definen y argumentan en el [análisis de requisitos](../requir
 | D-27 | Windows tras el periodo y distribución, en cinco cuestiones separadas | Estrategia de negocio, Gestión del producto, Requisitos, Arquitectura, Publicación | Pendiente |
 | D-28 | IA y modelo comercial, en seis cuestiones separadas | Alcance, Modelo de negocio, Finanzas, Arquitectura, Cualificación, Diseño técnico | Pendiente |
 <!-- decision-register:end -->
+
+(project-management-governance-9-control-semantico-de-las-decisiones-significativas)=
 
 ## 9. Control semántico de las decisiones significativas
 

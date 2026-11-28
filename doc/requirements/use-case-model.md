@@ -7,6 +7,8 @@
 
 ---
 
+(requirements-use-case-model-1-actores)=
+
 ## 1. Actores
 
 | Actor | Tipo | Descripción |
@@ -20,6 +22,8 @@
 | **Temporizador** | Secundario | Reloj del sistema o Programador de tareas de Windows (UC-21, según D-13) |
 
 ---
+
+(requirements-use-case-model-2-formato-de-los-casos-de-uso)=
 
 ## 2. Formato de los casos de uso
 

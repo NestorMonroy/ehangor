@@ -31,6 +31,8 @@
 - **Las vistas de Kruchten no se reorganizan en carpetas.** `kaupamex-docs` organiza su arquitectura en siete «vistas» bajo el título 4+1, mezclando niveles C4 (contexto, sistema) con las vistas de Kruchten. ehangor no copia esa organización: clasifica el conocimiento arquitectónico por estado (implementado, propuesto…) y declara a qué vista corresponde cada parte.
 - **PMBOK 7 frente a PMBOK 8.** La síntesis de `kaupamex-docs` es de PMBOK 7; ehangor usa PMBOK 8, que es la copia entregada. Donde la referencia dice que PMBOK no define la distinción entre proceso y procedimiento, la afirmación es sobre PMBOK 7 y no se trasladó a PMBOK 8 sin comprobarla.
 
+(knowledge-base-methodology-framework-integration-4-limites-de-las-fuentes)=
+
 ## 4. Límites de las fuentes
 
 | Fuente | Límite | Consecuencia |
@@ -39,6 +41,8 @@
 | Kruchten 4+1, Rozanski y Woods | Sin texto en el entorno | Solo se usan como vocabulario de organización |
 | *UML en 24 horas* | Copia OCR con autor ilegible | Se cita por título y por la copia entregada; las figuras no se reproducen |
 | BABOK v3 y PMBOK 8 | Copias entregadas, en inglés | Se parafrasean; los conteos de términos se hacen sobre texto extraído, nunca sobre el binario del PDF |
+
+(knowledge-base-methodology-framework-integration-5-cualificacion-de-las-fuentes-110-20)=
 
 ## 5. Cualificación de las fuentes (1.1.0, §20)
 
@@ -168,6 +172,8 @@ Conceptos comprobados en el manual de medición en español del corpus: **proces
 
 Se preservan las aportaciones de Clean Code ya aplicadas: nombres que describen la responsabilidad, responsabilidad única, cohesión, separación conceptual por componentes (import-linter), contratos públicos y verificabilidad (TDD, mypy estricto). Kruchten 4+1 y Rozanski y Woods quedan como **conocimiento para la cualificación arquitectónica posterior**: solo se usan para clasificar la arquitectura implementada, nunca para diseñar la objetivo.
 
+(knowledge-base-methodology-framework-integration-12-babok-v3-ciclo-de-vida-de-los-requisitos-111-26)=
+
 ## 12. BABOK v3: ciclo de vida de los requisitos (1.1.1, §26)
 
 **Disponibilidad comprobada el 2026-11-27:** la copia entregada y su texto extraído siguen en el entorno. Se leyeron el propósito, la descripción y los elementos de las cinco tareas del capítulo 5; de los capítulos 3, 4, 6, 7 y 8, los encabezados de sus tareas (§7). **No se leyó la obra completa.**
@@ -178,7 +184,7 @@ Se preservan las aportaciones de Clean Code ya aplicadas: nombres que describen 
 | 5.2 Maintain Requirements | Mantener requisitos y diseños exactos a lo largo de su ciclo; mantener sus atributos; reutilizarlos | Identificadores estables, atributos (estado, origen) en el artefacto canónico, sin copias |
 | 5.3 Prioritize Requirements | Priorizar según criterios | Plan de E3 (prioridad por unidad) |
 | 5.4 Assess Requirements Changes | Formalidad de la evaluación; análisis de impacto por beneficio, coste, impacto, plazo y urgencia; resolución del impacto | Toda solicitud de cambio `S-n` que toque requisitos lleva su análisis de impacto antes de aprobarse; una revisión de una instrucción operativa **no** es una revisión de cada requisito |
-| 5.5 Approve Requirements | Obtener acuerdo y aprobación para continuar: roles, gestión de conflictos, consenso, registrar y comunicar la aprobación | La aprobación es del Responsable y se registra en el catálogo del artefacto; un commit publicado no es una aprobación ([gestión de configuración](../../standards/configuration-management.md)) |
+| 5.5 Approve Requirements | Obtener acuerdo y aprobación para continuar: roles, gestión de conflictos, consenso, registrar y comunicar la aprobación | La aprobación es del Responsable y se registra en el catálogo del artefacto; un commit publicado no es una aprobación ([gestión de configuración](../../standards/configuration-management.rst)) |
 
 **Mantenimiento por tipo de elemento:**
 
@@ -193,6 +199,8 @@ Se preservan las aportaciones de Clean Code ya aplicadas: nombres que describen 
 | Solicitudes de cambio | 5.4 | Registro `S-n` con impacto |
 | Evidencias | 5.5 (registro de la aprobación) | Evidencia versionada ([política de evidencia](../../quality/verification-model.md#9-política-de-evidencia)) |
 
+(knowledge-base-methodology-framework-integration-13-pmbok-8-configuracion-cambios-conocimiento-y-cierre-111-27)=
+
 ## 13. PMBOK 8: configuración, cambios, conocimiento y cierre (1.1.1, §27)
 
 **Disponibilidad comprobada el 2026-11-27.** Se buscaron los términos en las 20 814 líneas del texto extraído y se leyeron sus contextos. Conteos (sin distinguir mayúsculas): *configuration management* 14, *change control* 40, *change request* 55, *knowledge repositor* 12, *organizational process assets* 16, *baseline* 153, *artifact* 45, *risk register* 61, *issue log* 30, *lessons learned register* 43, *final report* 3, *Close Project or Phase* 14, *tailoring* 151.
@@ -200,7 +208,7 @@ Se preservan las aportaciones de Clean Code ya aplicadas: nombres que describen 
 | Concepto | Lo que establece PMBOK 8 (paráfrasis del texto leído) | Convención que adopta ehangor |
 |---|---|---|
 | Línea base | Versión **aprobada** de un producto de trabajo que solo cambia mediante control de cambios formal y sirve de base de comparación (glosario) | Una línea base es un commit **más** una aprobación registrada; un commit solo no lo es |
-| Plan de gestión de configuración | Procedimientos para seguir los artefactos del proyecto y controlar sus cambios: qué elementos están bajo control de configuración y cómo se registran y comunican sus cambios | [Gestión de configuración](../../standards/configuration-management.md) |
+| Plan de gestión de configuración | Procedimientos para seguir los artefactos del proyecto y controlar sus cambios: qué elementos están bajo control de configuración y cómo se registran y comunican sus cambios | [Gestión de configuración](../../standards/configuration-management.rst) |
 | Actividades de configuración | Identificar los elementos de configuración, registrar e informar su estado, verificarlos y auditarlos | Identificación estable, estados, verificadores, auditoría por Git |
 | Gestión de configuración en el plan de requisitos | Cómo se inician los cambios, cómo se analiza su impacto, cómo se trazan y comunican, y qué niveles de autorización los aprueban | Solicitud `S-n`, impacto, aprobación del Responsable |
 | Repositorios de conocimiento organizacional | Activos de procesos de la organización que se actualizan durante el proyecto; incluyen repositorios de gestión de configuración con las versiones (Estándar, 2.2.4) | La base de conocimiento y el repositorio Git |
@@ -254,7 +262,7 @@ Cada práctica conserva su fuente y su contrato en un solo lugar. No hay una met
 | Trazabilidad con tipos de relación limitados | BABOK 5.1; FND_04 | Seguir el efecto de un cambio | Obligatoria; solo las relaciones con mecanismo o uso real | Matrices, relaciones | Identificadores estables | Cada UC con BReq, proceso y capacidad | Verificador del modelo |
 | Evaluación de cambios con impacto | BABOK 5.4; PMBOK 8 (control de cambios) | Decidir con el impacto conocido | Obligatoria para requisitos aprobados | Solicitudes `S-n` | Trazabilidad | Impacto escrito antes de aprobar | Registro de hallazgos y solicitudes |
 | Aprobación registrada | BABOK 5.5; PMBOK 8 (línea base) | Saber qué está aprobado | Obligatoria | Catálogos | Autoridad del Responsable | Estado de aprobación en el artefacto | Catálogos y registro de decisiones |
-| Gestión de configuración | PMBOK 8 | Identidad y control de cambios de los artefactos | Obligatoria | Todos los documentos canónicos | Git | Criterios de la [gestión de configuración](../../standards/configuration-management.md) | Historial de Git y verificadores |
+| Gestión de configuración | PMBOK 8 | Identidad y control de cambios de los artefactos | Obligatoria | Todos los documentos canónicos | Git | Criterios de la [gestión de configuración](../../standards/configuration-management.rst) | Historial de Git y verificadores |
 | Lecciones convertidas en controles | PMBOK 8 (registro de lecciones); «Formas probadas» de la referencia | Prevenir la reincidencia | Recomendada | Verificadores | Hallazgos | Control ejecutable o procedimiento | Modelo de verificación, §6 |
 | Segmentos y acciones de GRAPPLE | *UML en 24 horas*, Horas 15–20 | Ordenar el análisis sin cascada | Recomendada | Modelos de análisis | UML | Cada acción con su producto | [GRAPPLE](grapple.md) |
 | Modelo de dominio con multiplicidades | *UML en 24 horas*, Hora 17 | Fijar las reglas estructurales del dominio | Recomendada | Modelo conceptual | Vocabulario | Multiplicidad solo donde el dominio la fija | Figura 17.6 |

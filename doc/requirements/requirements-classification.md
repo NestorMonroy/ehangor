@@ -8,6 +8,8 @@
 
 Cada regla se clasificó por su forma, con la prueba de la base de conocimiento: si define o clasifica algo sin poder violarse (hecho, inferencia, cálculo, modalidad alética) o si obliga, prohíbe o permite (restricción o desencadenador, modalidad deóntica); y, entre desencadenador e inferencia, si el resultado es observable por un actor. La columna «BABOK» es la del catálogo (D definicional, C de conducta), que no se cambia. Una regla con apartados de efectos distintos se marca **compuesta**: BABOK pide reglas atómicas (10.9), pero dividirla cambiaría identificadores aprobados, así que se registra como hallazgo para el Responsable.
 
+(requirements-requirements-classification-2-reglas-de-negocio)=
+
 ## 2. Reglas de negocio
 
 | BR | BABOK | Tipo | Modalidad | Efecto en los demás artefactos | Observación |
@@ -73,6 +75,8 @@ Cada regla se clasificó por su forma, con la prueba de la base de conocimiento:
 **Coherencia con la clasificación BABOK:** todas las reglas D son hechos, inferencias o cálculos (aléticas). De las C, BR-22 tiene forma definicional (deriva un motivo, no obliga a nada), y BR-46, BR-50 y BR-52 son principalmente definiciones de conceptos; se registran como hallazgos H-03 y H-04 de la [trazabilidad](traceability.md#6-solicitudes-de-cambio-y-hallazgos).
 
 **Desencadenadores y lo que generan:** BR-11 (avisos de UC-11 y UC-14), BR-13 (duplicado en UC-03 A1 y UC-04 A2), BR-16 (UC-05 A4), BR-19 (flujo básico de UC-06), BR-20 (UC-04 A3), BR-21 (UC-06 A1), BR-24 (UC-03, directos y programados) y BR-45 (UC-21). Cada uno se corresponde con un flujo existente: ninguna regla desencadenadora carece de comportamiento especificado.
+
+(requirements-requirements-classification-3-requisitos-suplementarios)=
 
 ## 3. Requisitos suplementarios
 

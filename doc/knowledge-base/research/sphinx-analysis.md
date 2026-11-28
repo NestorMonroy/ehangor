@@ -6,6 +6,8 @@
 - **Obtención y tratamiento:** clon superficial (`--depth 1`) en un directorio temporal; solo lectura. Git informó de dos archivos de pruebas que no pudo convertir de codificación al extraerlos (`tests/roots/test-root/wrongenc.inc` y `tests/roots/test-warnings/wrongenc.inc`); están fuera de `doc/` y no afectan a este análisis.
 - **Reproducción:** `git clone --depth 1 --branch master https://github.com/sphinx-doc/sphinx.git` y `git -C sphinx checkout 035a07c32c3241fd3356f4d827800c1f88525272` si `master` avanzó (requiere historia).
 
+(knowledge-base-research-sphinx-analysis-1-arbol-doc-37)=
+
 ## 1. Árbol `doc/` (§37)
 
 El repositorio versiona 2 059 archivos; 209 están en `doc/`.
@@ -93,6 +95,8 @@ Se leyeron **completos** los doce archivos que exige la instrucción.
 
 **Hecho relevante para ehangor:** el propio proyecto tiene **dos** directorios de salida según quién construye. El `Makefile` y la CI no coinciden. ehangor tiene una sola orden de construcción (`tools/verification/run_checks.py`); si adopta `doc/` y `doc/_build/`, la orden y el `.gitignore` deben declarar el mismo directorio.
 
+(knowledge-base-research-sphinx-analysis-4-nitpicky-y-sus-excepciones-39)=
+
 ## 4. `nitpicky` y sus excepciones (§39)
 
 `nitpicky = True` convierte en aviso toda referencia cruzada sin destino. Con `--fail-on-warning`, ese aviso rompe la construcción. Las excepciones se declaran **una a una** en `nitpick_ignore` como pares (tipo, destino); hay 82. La mayoría llevan un comentario que nombra la API que produce la referencia (por ejemplo, `# sphinx.application.Sphinx.connect`).
@@ -101,13 +105,17 @@ Se leyeron **completos** los doce archivos que exige la instrucción.
 
 **Estado en ehangor:** la construcción ya usa `-W` (avisos como errores). `nitpicky` no está activo; ehangor no usa referencias de dominio de Python en sus documentos, así que su efecto se limitaría a `:ref:`, `:doc:` y `:term:`, que Sphinx ya avisa sin `nitpicky`. Su activación se evalúa con la migración, no antes.
 
+(knowledge-base-research-sphinx-analysis-5-identidad-persistente-y-paginas-movidas-39)=
+
 ## 5. Identidad persistente y páginas movidas (§39)
 
 `conf.py` define `build_redirects`: al terminar una construcción HTML, escribe una página de redirección en cada ruta antigua que ya no existe (`changes.html` → `changes/index.html`, siete rutas de `development/`). Sphinx cambia la ubicación de sus documentos, pero **conserva la dirección publicada**.
 
 `index.rst` y los índices de sección usan **etiquetas explícitas** (`.. _get-started:`, `.. _user-guides:`, `.. _extending-sphinx:`) y las referencias apuntan a la etiqueta, no a la ruta. En `doc/` hay 155 etiquetas explícitas en 88 archivos y 51 usos de `:term:`.
 
-**Lección para la [gestión de configuración](../../standards/configuration-management.md):** mover un documento cambia su nombre de documento; una etiqueta estable y una redirección conservan su identidad para quien enlaza. ehangor no publica su documentación en un sitio, así que la redirección no aplica hoy; la etiqueta estable sí.
+**Lección para la [gestión de configuración](../../standards/configuration-management.rst):** mover un documento cambia su nombre de documento; una etiqueta estable y una redirección conservan su identidad para quien enlaza. ehangor no publica su documentación en un sitio, así que la redirección no aplica hoy; la etiqueta estable sí.
+
+(knowledge-base-research-sphinx-analysis-6-registro-de-cambios-changesrst-frente-a-docchanges-42)=
 
 ## 6. Registro de cambios: `CHANGES.rst` frente a `doc/changes/` (§42)
 
@@ -128,9 +136,9 @@ La guía de contribución pide una línea en `CHANGES.rst` para todo cambio no t
 | Registro de decisiones | No hay registro de decisiones en `doc/` | Registro de decisiones y ADR |
 | Informe de ejecución | No hay | Registros históricos de cada instrucción (`succession/`) |
 | Evidencia | No se versiona evidencia en `doc/` | `quality/experiments/` y la evidencia de cierre |
-| Línea base | La publicación de una versión (flujo `create-release.yml`); las etiquetas no se examinaron (clon superficial) | Commit aprobado y registrado ([gestión de configuración](../../standards/configuration-management.md)) |
+| Línea base | La publicación de una versión (flujo `create-release.yml`); las etiquetas no se examinaron (clon superficial) | Commit aprobado y registrado ([gestión de configuración](../../standards/configuration-management.rst)) |
 
-**Lección:** un nombre con versión es correcto cuando el documento **es** el registro de esa versión y no cambiará; el documento vivo no lleva versión en su nombre. Es el mismo criterio que la [gestión de configuración](../../standards/configuration-management.md) aplica a ehangor: la matriz de cumplimiento es canónica y sin versión; el informe de la 1.1.0 es un registro histórico.
+**Lección:** un nombre con versión es correcto cuando el documento **es** el registro de esa versión y no cambiará; el documento vivo no lleva versión en su nombre. Es el mismo criterio que la [gestión de configuración](../../standards/configuration-management.rst) aplica a ehangor: la matriz de cumplimiento es canónica y sin versión; el informe de la 1.1.0 es un registro histórico.
 
 ## 7. Gobierno y contribución (§41)
 

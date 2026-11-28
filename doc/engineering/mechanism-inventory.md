@@ -74,6 +74,8 @@ Un mismo mecanismo puede ser script, ofrecer un comando, actuar como verificador
 
 Módulos de apoyo: `tests/real_environment_guard.py` y `tests/doubles/` (en `cf43cf5`); `tools/documentation/layout.py`, `tools/documentation/anchors.py`, `tools/documentation/generated_sections.py` y `tests/populations.py` (nuevos en la 1.2.0); `tools/documentation/document_structure.py`, `markdown_reader.py`, `rst_reader.py`, `source_documents.py`, `tools/requirements/decision_register.py`, `iteration_plan.py` (1.2.1, ingeniería) y `tools/governance/compliance_vocabulary.py`, `compliance_changes.py`, `compliance_criteria.py`, `compliance_metrics.py` (1.2.1, obligaciones; los importa V3); `tools/documentation/diagrams/plantuml.py` (1.3.0, diagramas; lo importan D5 y D6) y `tools/documentation/rst_standard.py` (1.3.0; lo importa D3).
 
+(engineering-mechanism-inventory-4-matriz-de-contratos-34)=
+
 ## 4. Matriz de contratos (§34)
 
 ### 4.1 Interfaz y contexto
@@ -241,6 +243,8 @@ Población: 113 símbolos de nivel superior en `cf43cf5` (`ast` del archivo: fun
 
 Preservación demostrada: la salida del verificador sobre el repositorio es idéntica antes y después (salvo la línea de enlaces durante el traslado), las 83 pruebas de `cf43cf5` siguen existiendo (69 en V2, 12 trasladadas a V3 y 2 de anclas trasladadas a `tests/tools/documentation/`) y el gate `requirements` sigue fallando ante los mismos defectos porque ejecuta V2 y V3.
 
+(engineering-mechanism-inventory-9-organizacion-de-herramientas-41-a-45)=
+
 ## 9. Organización de herramientas (§41 a §45)
 
 **`tools/`.** Se crearon solo los subdirectorios con un mecanismo cuya responsabilidad principal les corresponde: `documentation`, `requirements`, `governance`, `verification`, `research`, `experiments` y `repository`. **No se creó `tools/dependencies/`**: su único candidato (S1) permanece en `scripts/`. Ningún directorio está vacío. `tools/` no tiene `__init__.py`: son paquetes de espacio de nombres que se ejecutan con `python -m` desde la raíz.
@@ -394,7 +398,7 @@ Forma producida y reglas: docstring de `convert_markdown.py`. Etiquetas con el e
 
 ### 15.2 Condiciones R1, R2, R3, R6, R14 y R15 (§64)
 
-Significado: [estándar de representación RST, §16](../standards/rst-representation.md#16-condiciones-y-verificación). Ninguna era observable antes: 0 documentos propios en RST.
+Significado: [estándar de representación RST, §16](#standards-rst-representation-16-condiciones-y-verificacion). Ninguna era observable antes: 0 documentos propios en RST.
 
 | Id | Responsabilidad | Necesidad | Aplicabilidad | Mecanismo | Limitación | Verificación | Artefactos | Dependencia de la conversión |
 |---|---|---|---|---|---|---|---|---|

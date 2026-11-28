@@ -174,6 +174,8 @@ T32 demostró la reanudación con un `.part` creado por la prueba. Aprobar T32 n
 
 ---
 
+(project-management-iteration-plan-e2-7-campana-final-de-validacion-en-windows)=
+
 ## 7. Campaña final de validación en Windows
 
 Se ejecuta una sola vez, cuando la matriz de la §8 muestre todos los escenarios implementados. Es la tarea T42. La aceptación definitiva del proyecto depende de sus resultados reales.

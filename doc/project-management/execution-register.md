@@ -287,7 +287,7 @@ Auditoría independiente de quienes produjeron el trabajo (agente `ws/audit`, so
 | `2a8922c` | Siete estándares, modelo de productos y plantilla de experimento (sin conflicto) | Ediciones hechas dentro del merge: rutas `scripts/` → `tools/` y cambios de redacción normativa (p. ej., 16 líneas en `engineering-mechanisms.md`); `git show --remerge-diff --format= --stat 2a8922c`: 15 archivos, +92/−60 | Correcto en contenido; trazabilidad deficiente (cambios no anunciados en el mensaje) |
 | `2a8922c` | `tools/governance/check_compliance.py` (sin conflicto) | Cambio de comportamiento hecho en el merge; control de anulación reproducido (anulando `correspondence()` fallan 2 de 2 pruebas y la matriz real da 60 problemas) | Correcto en comportamiento; trazabilidad deficiente |
 
-Ninguna de las tres integraciones con conflicto nombraba sus archivos en conflicto en el mensaje; la condición G19 del [estándar de Git](../standards/git-branches-commits-and-hooks.md) lo exige desde la 1.2.1, y las integraciones de la 1.2.1 la cumplen. Las diferencias entre el informe retirado y las autoridades (§40) están en el §5.2; el caso del commit publicado, en el §3.4.
+Ninguna de las tres integraciones con conflicto nombraba sus archivos en conflicto en el mensaje; la condición G19 del [estándar de Git](../standards/git-branches-commits-and-hooks.rst) lo exige desde la 1.2.1, y las integraciones de la 1.2.1 la cumplen. Las diferencias entre el informe retirado y las autoridades (§40) están en el §5.2; el caso del commit publicado, en el §3.4.
 
 ## 8. Auditoría final independiente de la 1.2.1 (§118 a §121)
 

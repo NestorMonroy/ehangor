@@ -1,7 +1,7 @@
 # Estrategia documental
 
 - **Responsabilidad:** inventariar el sistema documental de ehangor, fijar la dirección hacia reStructuredText y las condiciones verificables de la transición, y evaluar una organización documental candidata, sin iniciar la conversión.
-- **Estado:** propuesta normativa de la instrucción ehangor 1.1.0 (§46 a §50), 2026-11-27, completada en la 1.1.1 (§43 a §50 y §60 a §63) con la raíz objetivo `doc/` (§8 a §13) y la preparación de la reorganización (§14 a §16), y en la 1.2.0 (§87 a §93) con la evaluación actualizada del §9, las plantillas del §10, las decisiones confirmadas (§17) y la transición en ocho pasos (§18), y en la 1.3.0 (§57 a §62) con el inventario y la línea base recalculados sobre `9f2b0e9` (§1 y §21), las dependencias de rutas (§14), las etiquetas RST (§19) y la matriz con destinos reales (§20); los criterios de representación en RST están en su [estándar](../standards/rst-representation.md). **Ni la migración física ni la conversión masiva se han iniciado** (la 1.3.0, §50, las autoriza): los documentos Markdown de `docs/source/` son la autoridad hasta que se cumplan las condiciones del §5 y del §16.
+- **Estado:** propuesta normativa de la instrucción ehangor 1.1.0 (§46 a §50), 2026-11-27, completada en la 1.1.1 (§43 a §50 y §60 a §63) con la raíz objetivo `doc/` (§8 a §13) y la preparación de la reorganización (§14 a §16), y en la 1.2.0 (§87 a §93) con la evaluación actualizada del §9, las plantillas del §10, las decisiones confirmadas (§17) y la transición en ocho pasos (§18), y en la 1.3.0 (§57 a §62) con el inventario y la línea base recalculados sobre `9f2b0e9` (§1 y §21), las dependencias de rutas (§14), las etiquetas RST (§19) y la matriz con destinos reales (§20); los criterios de representación en RST están en su [estándar](../standards/rst-representation.rst). **Ni la migración física ni la conversión masiva se han iniciado** (la 1.3.0, §50, las autoriza): los documentos Markdown de `docs/source/` son la autoridad hasta que se cumplan las condiciones del §5 y del §16.
 
 ## 1. Inventario documental
 
@@ -71,6 +71,8 @@ Total: 254 archivos versionados en 28 directorios; ninguno sin versionar ni igno
 | Mermaid | Preservar donde el diagrama no es un modelo UML formal (§6) | — |
 | Material de terceros en `references/` | Preservar en Markdown | No es documentación propia |
 
+(engineering-documentation-strategy-3-dependencia-de-markdown-del-verificador)=
+
 ## 3. Dependencia de Markdown del verificador
 
 `check_requirements_model.py` (42 funciones) lee Markdown en estos puntos, todos expresiones regulares sobre texto:
@@ -107,11 +109,13 @@ Total: 254 archivos versionados en 28 directorios; ninguno sin versionar ni igno
 
 **No se convierten:** `README.md` y `LICENSE` (los usa GitHub), el material de terceros de `references/`, los formatos estructurados de evidencia (JSON, texto) y los recursos bibliográficos.
 
+(engineering-documentation-strategy-5-condiciones-para-migrar-y-para-retirar-originales)=
+
 ## 5. Condiciones para migrar y para retirar originales
 
 **Antes de convertir cualquier documento:**
 
-1. El verificador tiene un lector RST con pruebas que demuestran poblaciones idénticas a las del lector Markdown sobre contenido equivalente. **Satisfecha en la 1.2.1 para el verificador de requisitos** (integración `f9c385b`): lectores Markdown y RST con una sola representación estructurada, 17 casos de equivalencia y 56 negativos ([inventario de mecanismos](mechanism-inventory.md)); también para el verificador de cumplimiento, que lee la matriz en Markdown o en RST desde `2a19894`. **No** para las condiciones R1, R2, R3, R6, R14 y R15 del [estándar RST, §16](../standards/rst-representation.md#16-condiciones-y-verificación), cuya forma el lector lee pero no impone; esas condiciones se comprueban en la conversión piloto.
+1. El verificador tiene un lector RST con pruebas que demuestran poblaciones idénticas a las del lector Markdown sobre contenido equivalente. **Satisfecha en la 1.2.1 para el verificador de requisitos** (integración `f9c385b`): lectores Markdown y RST con una sola representación estructurada, 17 casos de equivalencia y 56 negativos ([inventario de mecanismos](mechanism-inventory.md)); también para el verificador de cumplimiento, que lee la matriz en Markdown o en RST desde `2a19894`. **No** para las condiciones R1, R2, R3, R6, R14 y R15 del [estándar RST, §16](#standards-rst-representation-16-condiciones-y-verificacion), cuya forma el lector lee pero no impone; esas condiciones se comprueban en la conversión piloto.
 2. Existe un detector de entradas de `toctree` rotas y de documentos huérfanos que funcione con las dos sintaxis (desde la 1.2.0 lo cubre `tools/documentation/check_toctree.py`: MyST y RST, raíz por argumento).
 3. Hay una tabla de correspondencia de anclas antiguas a etiquetas nuevas, para que ningún enlace quede roto.
 
@@ -132,6 +136,8 @@ Y además: las siete verificaciones pasan y el clon limpio también.
 
 **Secuencia propuesta** (no iniciada): (1) lector RST y pruebas; (2) piloto en un área de bajo acoplamiento, `knowledge-base/methodology/`, sin catálogos que el verificador lea; (3) áreas sin secciones generadas; (4) `requirements/`, con las marcas convertidas. Cada paso se publica por separado y se puede revertir.
 
+(engineering-documentation-strategy-6-sphinx-plantuml-y-mermaid)=
+
 ## 6. Sphinx, PlantUML y Mermaid
 
 | Mecanismo | ehangor | `kaupamex-docs` | Thyrox |
@@ -150,7 +156,7 @@ Y además: las siete verificaciones pasan y el clon limpio también.
 | UML formal (clases, estados, secuencias, casos de uso) | PlantUML, como candidato preferente (instrucción 1.1.0, §49) |
 | Flujos y procesos informales, contexto, gráficos de planificación | Mermaid |
 
-**PlantUML queda pendiente de decisión:** el experimento aislado de la 1.2.1 (§99) y sus resultados están en el [estándar RST, §10](../standards/rst-representation.md#10-diagramas), y la comparación de alternativas con su recomendación (salida versionada con control de frescura), en la ficha [DN-08](../standards/index.md#dn-08-mecanismo-de-representación-y-construcción-de-plantuml-121-99). Ningún diagrama Mermaid se sustituye por obligación estética.
+**PlantUML queda pendiente de decisión:** el experimento aislado de la 1.2.1 (§99) y sus resultados están en el [estándar RST, §10](#standards-rst-representation-10-diagramas), y la comparación de alternativas con su recomendación (salida versionada con control de frescura), en la ficha [DN-08](#standards-index-dn-08-mecanismo-de-representacion-y-construccion-de-plantuml-121-99). Ningún diagrama Mermaid se sustituye por obligación estética.
 
 ## 7. Organización documental candidata (1.1.0)
 
@@ -189,9 +195,11 @@ El Responsable fija en la 1.1.1 esta dirección. **Su aprobación no autoriza la
 | Directorio generado | `doc/_build/` | `docs/build/` | Un solo directorio de salida para la orden, `.gitignore` y `exclude_patterns`; el análisis de Sphinx muestra el problema de tener dos ([§3](../knowledge-base/research/sphinx-analysis.md#3-construcción-y-raíces-40)) |
 | Modelos UML formales | PlantUML preferente | Mermaid | Decidir renderizado y versión (§11) |
 | Referencias | Etiquetas estables y referencias semánticas | Anclas derivadas del título | Tabla de correspondencia de anclas (§5) |
-| Nombres | Estables, por responsabilidad | Ver [gestión de configuración](../standards/configuration-management.md#8-estándar-de-nombres-59) | Censo y disposición |
-| Versiones documentales | Gestión de configuración | [Gestión de configuración](../standards/configuration-management.md) | Aprobación de esa propuesta |
+| Nombres | Estables, por responsabilidad | Ver [gestión de configuración](#standards-configuration-management-8-estandar-de-nombres-59) | Censo y disposición |
+| Versiones documentales | Gestión de configuración | [Gestión de configuración](../standards/configuration-management.rst) | Aprobación de esa propuesta |
 | Plantillas | Metodológicas separadas de las de presentación | Índice de plantillas metodológicas en `standards/templates/` desde la 1.2.0; ninguna de presentación | §10 |
+
+(engineering-documentation-strategy-9-estructura-candidata-con-raiz-doc-111-44-a-46)=
 
 ## 9. Estructura candidata con raíz `doc/` (1.1.1, §44 a §46)
 
@@ -202,7 +210,7 @@ Cada área se juzga por contenido real, necesidad, autoridad y relaciones. **No 
 | Área candidata | Responsabilidad (§45) | Contenido real hoy | Disposición | Condición |
 |---|---|---|---|---|
 | `knowledge-base/` | Conocimiento y fundamentos | `knowledge-base/` (77 archivos; 59 de terceros) | Crear al migrar | — |
-| `standards/` | Normativa y convenciones | `doc/standards/` (9 archivos: el índice de la [normativa](../standards/index.md), siete estándares y el índice de plantillas metodológicas); la [gestión de configuración](../standards/configuration-management.md) se trasladó aquí desde `engineering/` en la 1.2.0. Siguen fuera, por ser de otra naturaleza: convenciones de código (ADR-0011, ADR-0019), procedimientos del caso de desarrollo, modelo de verificación | Crear al migrar | La normativa remite a esas autoridades y no las copia |
+| `standards/` | Normativa y convenciones | `doc/standards/` (9 archivos: el índice de la [normativa](../standards/index.rst), siete estándares y el índice de plantillas metodológicas); la [gestión de configuración](../standards/configuration-management.rst) se trasladó aquí desde `engineering/` en la 1.2.0. Siguen fuera, por ser de otra naturaleza: convenciones de código (ADR-0011, ADR-0019), procedimientos del caso de desarrollo, modelo de verificación | Crear al migrar | La normativa remite a esas autoridades y no las copia |
 | `business/` | Negocio y valor | 3 archivos | Crear al migrar | — |
 | `product/` | Identidad, visión, alcance, evolución | 3 archivos | Crear al migrar | — |
 | `analysis/` | Problema y modelos | 7 archivos | Crear al migrar | — |
@@ -224,14 +232,18 @@ Cada área se juzga por contenido real, necesidad, autoridad y relaciones. **No 
 
 **Prioridad de la etapa (§46):** cualificar base cognitiva, normativa, negocio, producto, análisis, requisitos, gestión y calidad. Ingeniería, arquitectura, operaciones y distribución se **preservan** como están.
 
+(engineering-documentation-strategy-10-plantillas-111-47)=
+
 ## 10. Plantillas (1.1.1, §47)
 
 | Tipo | Ubicación objetivo | Contenido | Hoy |
 |---|---|---|---|
 | Presentación | `doc/_templates/` | Plantillas Jinja o HTML de Sphinx | Ninguna |
-| Metodológicas | `doc/standards/templates/` | Estructura de requisitos, casos de uso, reglas, decisiones, hallazgos, riesgos, evidencias | Desde la 1.2.0, su ubicación de preparación es [`doc/standards/templates/`](../standards/templates/index.md), derivada de los contratos del modelo de productos de trabajo; la estructura del UC la sigue fijando ADR-0014 |
+| Metodológicas | `doc/standards/templates/` | Estructura de requisitos, casos de uso, reglas, decisiones, hallazgos, riesgos, evidencias | Desde la 1.2.0, su ubicación de preparación es [`doc/standards/templates/`](../standards/templates/index.rst), derivada de los contratos del modelo de productos de trabajo; la estructura del UC la sigue fijando ADR-0014 |
 
-No se mezclan las dos (instrucción 1.2.0, §75; [normativa, §6](../standards/index.md#6-plantillas)). Cómo se representa una plantilla en RST está en el [estándar de representación, §11](../standards/rst-representation.md#11-plantillas). Una plantilla metodológica solo se crea con un verificador que la compruebe o un artefacto real que la use; la referencia muestra el riesgo de plantillas duplicadas (dos de ADR en dos áreas, [kaupamex](../knowledge-base/research/kaupamex-analysis.md)).
+No se mezclan las dos (instrucción 1.2.0, §75; [normativa, §6](#standards-index-6-plantillas)). Cómo se representa una plantilla en RST está en el [estándar de representación, §11](#standards-rst-representation-11-plantillas). Una plantilla metodológica solo se crea con un verificador que la compruebe o un artefacto real que la use; la referencia muestra el riesgo de plantillas duplicadas (dos de ADR en dos áreas, [kaupamex](../knowledge-base/research/kaupamex-analysis.md)).
+
+(engineering-documentation-strategy-11-recursos-graficos-111-48)=
 
 ## 11. Recursos gráficos (1.1.1, §48)
 
@@ -249,6 +261,8 @@ No se mezclan las dos (instrucción 1.2.0, §75; [normativa, §6](../standards/i
 
 Ningún diagrama se mueve a `_static/` por ser un diagrama: un modelo conserva su fuente editable en su documento, su autoridad y sus relaciones. **Sustitución por PlantUML:** solo para los 10 modelos UML formales, uno a uno, cuando se decida entre generar en la construcción (exige Java y el JAR en cada entorno) o versionar la salida con una regla que la regenere desde la fuente, como hace Sphinx con su único `.puml` ([análisis de Sphinx, §8](../knowledge-base/research/sphinx-analysis.md#8-gráficos-plantillas-y-presentación-39)).
 
+(engineering-documentation-strategy-12-glosario-111-49)=
+
 ## 12. Glosario (1.1.1, §49)
 
 **Autoridad actual:** `architecture/00-vocabulary.md`, declarado diccionario canónico (una palabra por concepto). El [modelo conceptual](../analysis/domain-model.md) remite a él y no define de nuevo. Las 22 entradas de `references/clean-code-guidelines/glossary/` son material de terceros y no forman parte del vocabulario propio.
@@ -263,13 +277,15 @@ Ningún diagrama se mueve a `_static/` por ser un diagrama: un modelo conserva s
 
 **Propuesta:** al migrar, `doc/glossary.rst` **sustituye** al vocabulario con la directiva `glossary` (una entrada por término, en secciones por tipo de vocabulario) y los documentos lo citan con `:term:`. No conviven dos glosarios: el vocabulario se convierte, no se copia. El glosario nombra y define; el modelo conceptual sigue siendo quien relaciona los conceptos.
 
+(engineering-documentation-strategy-13-navegacion-111-50)=
+
 ## 13. Navegación (1.1.1, §50)
 
 Navegación candidata por necesidad del lector, no por carpeta: cinco `toctree` con título en `doc/index.rst`.
 
 | Bloque | Documentos de entrada |
 |---|---|
-| Fundamentos y normativa | Base de conocimiento; [normativa](../standards/index.md) |
+| Fundamentos y normativa | Base de conocimiento; [normativa](../standards/index.rst) |
 | Negocio y producto | Negocio; visión y hoja de ruta |
 | Análisis y requisitos | Análisis; requisitos; trazabilidad |
 | Gestión del proyecto | Gobierno, planes, cumplimiento, continuidad, sucesión |
@@ -342,6 +358,8 @@ La disposición de cada documento está en la [matriz de disposición documental
 
 **No se retira ningún Markdown** hasta demostrar, con las salidas del verificador, que se conservan identificadores, estados, relaciones, criterios y enlaces (§5).
 
+(engineering-documentation-strategy-16-separacion-de-cambios-111-62)=
+
 ## 16. Separación de cambios (1.1.1, §62)
 
 Seis clases de cambio, cada una en commits propios y verificables por separado, en este orden:
@@ -365,23 +383,25 @@ La instrucción 1.2.0 confirma la dirección del §8 y **no se vuelve a pedir su
 |---|---|---|
 | Raíz `doc/`, sin `source/` | Confirmada | Transición del §18; el inventario de dependencias de rutas se recalcula antes de migrar (§14) |
 | Sphinx | Confirmada; ya cumplida | — |
-| RST como formato canónico propio | Confirmada; ya hay criterios de representación | [Estándar de representación RST](../standards/rst-representation.md) |
+| RST como formato canónico propio | Confirmada; ya hay criterios de representación | [Estándar de representación RST](../standards/rst-representation.rst) |
 | Furo | Confirmada; ya cumplida | — |
 | `doc/_build/` | Confirmada | §8; un solo directorio de salida |
-| PlantUML para UML formal | Confirmada como herramienta preferente | Mecanismo de construcción pendiente de decisión ([DN-08](../standards/index.md#dn-08-mecanismo-de-representación-y-construcción-de-plantuml-121-99)), con experimento aislado en el [estándar RST, §10](../standards/rst-representation.md#10-diagramas) |
-| Etiquetas estables | Confirmada | [Estándar RST, §5](../standards/rst-representation.md#5-identificadores-y-etiquetas); regla N9 de la [gestión de configuración](../standards/configuration-management.md#8-estándar-de-nombres-59) |
-| Nombres como identidades persistentes | Confirmada | [Gestión de configuración, §1 y §8](../standards/configuration-management.md#1-identidad-persistente-51) |
-| Glosario como autoridad canónica reconciliada | Confirmada | §12; [estándar RST, §12](../standards/rst-representation.md#12-glosario) |
+| PlantUML para UML formal | Confirmada como herramienta preferente | Mecanismo de construcción pendiente de decisión ([DN-08](#standards-index-dn-08-mecanismo-de-representacion-y-construccion-de-plantuml-121-99)), con experimento aislado en el [estándar RST, §10](#standards-rst-representation-10-diagramas) |
+| Etiquetas estables | Confirmada | [Estándar RST, §5](#standards-rst-representation-5-identificadores-y-etiquetas); regla N9 de la [gestión de configuración](#standards-configuration-management-8-estandar-de-nombres-59) |
+| Nombres como identidades persistentes | Confirmada | [Gestión de configuración, §1 y §8](#standards-configuration-management-1-identidad-persistente-51) |
+| Glosario como autoridad canónica reconciliada | Confirmada | §12; [estándar RST, §12](#standards-rst-representation-12-glosario) |
 
 **Decisiones particulares de implementación** tomadas en la 1.2.0, con su fundamento:
 
 | Decisión | Fundamento |
 |---|---|
-| Metadatos como lista de campos tras el título, no `.. meta::` ni campos antes del título | Comprobado con el entorno fijado: tras el título, docutils los convierte en `docinfo` y Sphinx los muestra; antes del título, Sphinx los oculta; `meta` solo produce etiquetas HTML ([estándar RST, §4](../standards/rst-representation.md#4-metadatos)) |
+| Metadatos como lista de campos tras el título, no `.. meta::` ni campos antes del título | Comprobado con el entorno fijado: tras el título, docutils los convierte en `docinfo` y Sphinx los muestra; antes del título, Sphinx los oculta; `meta` solo produce etiquetas HTML ([estándar RST, §4](#standards-rst-representation-4-metadatos)) |
 | Marcas de secciones generadas como comentarios `.. nombre:start` | Comprobado: docutils las analiza como comentario y no aparecen en el HTML; conservan el nombre de las marcas Markdown actuales |
 | `list-table` como forma única de las tablas que leen herramientas | Una forma por construcción permite un lector RST que produzca el mismo modelo que el lector Markdown (§3) |
 | Etiqueta de documento derivada de su ruta al convertirlo y congelada | La etiqueta es global y única en Sphinx (un duplicado hace fallar la construcción con `-W`); congelarla conserva la identidad si el documento se mueve |
 | La normativa se prepara en `doc/standards/` | La instrucción permite establecerla en la raíz vigente (§56); se traslada con el árbol en el paso 2 del §18 |
+
+(engineering-documentation-strategy-18-transicion-en-ocho-pasos-120-92)=
 
 ## 18. Transición en ocho pasos (1.2.0, §92)
 
@@ -392,7 +412,7 @@ La instrucción 1.2.0 diferencia ocho pasos. **No se ejecuta ninguno de los paso
 | 1. Preparación de verificadores | Raíz configurable en el verificador, `conf.py` sin profundidad fija, lector RST con pruebas, inventario de dependencias de rutas recalculado | 1. Corrección de mecanismos | Las siete verificaciones sin mover nada; los dos lectores dan las mismas poblaciones sobre contenido equivalente | Ninguna |
 | 2. Reorganización física | `git mv doc doc` en un commit solo de renombrados | 2. Reorganización física | `git show -M --name-status` solo con renombrados; mismas poblaciones del verificador | Paso 1 |
 | 3. Actualización de rutas | Las rutas del §14 (`run_checks.py`, `conf.py`, verificador, pruebas, `pyproject.toml`, `.gitignore`, `README.md`, `third_party/`) | 2. Reorganización física, en un commit inmediatamente posterior al del paso 2 | Las siete verificaciones y el clon limpio. Los pasos 2 y 3 se publican juntos: el commit del paso 2 aislado no construye | Paso 2 |
-| 4. Conversión de formato | Markdown a RST por áreas, con el [estándar de representación](../standards/rst-representation.md) y el orden del §5 | 3. Cambios de formato | Mismas poblaciones por área con los dos lectores | Pasos 1 a 3 y condiciones del §5 |
+| 4. Conversión de formato | Markdown a RST por áreas, con el [estándar de representación](../standards/rst-representation.rst) y el orden del §5 | 3. Cambios de formato | Mismas poblaciones por área con los dos lectores | Pasos 1 a 3 y condiciones del §5 |
 | 5. Reconciliación de referencias | Anclas antiguas a etiquetas (tabla de correspondencia del §5); índices y `toctree` del §13 | 3. Cambios de formato (referencias) y 5. Navegación | 0 referencias sin resolver con `-W`; 0 huérfanos | Paso 4 del área |
 | 6. Cualificación semántica | Mover contenido entre áreas, fusionar o dividir según la matriz de disposición | 4. Reconciliación semántica | Matriz de disposición y trazabilidad | Pasos 4 y 5 del área |
 | 7. Verificación integral | Las siete verificaciones, el clon limpio y la comparación de identificadores, estados, relaciones, criterios y enlaces antes y después (§5) | — (verificación, no cambio) | Registro de cierre | Pasos 1 a 6 |
@@ -423,7 +443,7 @@ Condición 3 del §5: correspondencia de las anclas Markdown con etiquetas RST e
 | Etiquetas propuestas | 178 de documento (convertidos) + 429 de sección |
 | **Colisiones de etiqueta** | **0** (comprobado en todo el árbol, incluidas las 59 etiquetas de documento de terceros, que no se aplican) |
 
-**Esquema de etiquetas** (determinista, para que el convertidor lo aplique sin criterio humano; concreta el [estándar RST, §5](../standards/rst-representation.md#5-identificadores-y-etiquetas)):
+**Esquema de etiquetas** (determinista, para que el convertidor lo aplique sin criterio humano; concreta el [estándar RST, §5](#standards-rst-representation-5-identificadores-y-etiquetas)):
 
 1. `slug(t)`: descomposición NFKD, sin marcas diacríticas, minúsculas, cada carácter fuera de `[a-z0-9]` → `-`, guiones repetidos colapsados y sin guiones en los extremos.
 2. **Documento:** `slug(ruta relativa a la raíz sin extensión, con "/" → "-")`, como en el estándar. Ejemplo: `knowledge-base/methodology/work-product-model.md` → `knowledge-base-methodology-work-product-model`.

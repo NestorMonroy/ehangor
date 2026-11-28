@@ -122,6 +122,8 @@ Cuatro dimensiones, cada una con su medida; no se resumen en un único porcentaj
 | ¿Qué elementos están pendientes? | 3 UC candidatos, SUP-P10, 72 flujos propuestos, 5 OBJ, 7 BReq, D-25 a D-28 | 4 brechas de modelos (G-01 a G-04) | 28 UC con flujo básico pendiente | Campaña de Windows |
 | ¿Qué evidencia permite verificarlos? | — | — | — | 665 pruebas satisfactorias en Linux (2026-11-27; 640 al escribirse esta tabla); evidencia parcial de Windows (T42); no hay evidencia de Android ni iOS |
 
+(requirements-traceability-6-solicitudes-de-cambio-y-hallazgos)=
+
 ## 6. Solicitudes de cambio y hallazgos
 
 Registro único de la transición y de las instrucciones posteriores. No es un segundo backlog: cada entrada termina en un mecanismo existente (catálogos, lista de riesgos, registro de decisiones, plan de E3) o queda como pendiente del Responsable. Una observación de la ejecución no se convierte por sí sola en tarea, regla ni requisito aprobado.
@@ -152,7 +154,7 @@ Registro único de la transición y de las instrucciones posteriores. No es un s
 | H-20 | Hallazgo | Limitaciones de los FR preliminares: en una muestra de 12, solo 2 cumplen todos los criterios | Pendiente: atomización (PR-05); [FR, §4](functional-requirements.md#4-cualificación-preliminar-110) |
 | H-21 | Defecto (verificador) | Un identificador definido dos veces en su catálogo (BR, SUP, UC, D) no se detectaba | Corregido: `duplicate_definition_problems`, con 4 pruebas |
 | H-22 | Hallazgo | `lint-imports` devuelve 1 cuando falta su configuración, como si hubiera un incumplimiento | Registrado; herramienta de terceros sin modificar ([modelo de verificación, §2](../quality/verification-model.md#2-contrato-de-veredictos)) |
-| S-03 | Solicitud de cambio | Instrucción operativa ehangor 1.1.1 del Responsable (cierre de brechas y cualificación) | Ejecutada; su cumplimiento está en la [matriz de cumplimiento](../project-management/compliance-matrix.md) (obligaciones `I111-…`). No tiene informe versionado propio ([gestión de configuración, §5](../standards/configuration-management.md#5-registros-históricos-55-y-56)) |
+| S-03 | Solicitud de cambio | Instrucción operativa ehangor 1.1.1 del Responsable (cierre de brechas y cualificación) | Ejecutada; su cumplimiento está en la [matriz de cumplimiento](../project-management/compliance-matrix.md) (obligaciones `I111-…`). No tiene informe versionado propio ([gestión de configuración, §5](#standards-configuration-management-5-registros-historicos-55-y-56)) |
 | H-23 | Incumplimiento de las instrucciones 1.0.0 y 1.1.0 | La matriz de cumplimiento era de una sola instrucción, con nombre versionado, y daba estados por ámbito sin obligaciones individuales | Corregido: matriz persistente con obligaciones `I<instrucción>-<sección>` y estado de ámbito derivado y verificado; control de anulación (5 pruebas) |
 | H-24 | Incumplimiento de la instrucción 1.1.0 | La cobertura de `kaupamex-docs` no estaba medida por elemento | Corregido: [inventario](../knowledge-base/research/kaupamex-inventory.md) de 278 elementos comprobado uno a uno contra el commit; ninguno sin examinar (uno examinado en parte, con su frontera) |
 | H-25 | Defecto (documentación) | La estrategia documental contaba 26 diagramas Mermaid; un recuento por bloque da 22 | Corregido en la [estrategia documental](../engineering/documentation-strategy.md#11-recursos-gráficos-111-48) |
