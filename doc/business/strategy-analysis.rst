@@ -223,7 +223,7 @@ El estado futuro se describe por resultados esperados y capacidades necesarias, 
      - Modelo aprobado; condiciones pendientes
      - H9
 
-La propuesta de visión de la 1.4.0 (§27) se reconcilia con este estado futuro en la :doc:`visión </product/vision>`, §12.
+La propuesta de visión de la 1.4.0 (§27) se reconcilia con este estado futuro en la :ref:`visión, §13.2 <product-vision-132-propuesta-de-la-1-4-0>`.
 
 .. _business-strategy-analysis-5-riesgos-para-el-valor:
 

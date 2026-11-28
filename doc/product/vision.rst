@@ -21,7 +21,7 @@ Visión
 
 Existe porque obtener contenido multimedia de forma fiable, conservar lo obtenido y convertirlo en información útil exige hoy vigilar cada obtención, repetir a mano lo que falla y repartir el trabajo entre herramientas y procedimientos distintos. ehangor pretende que el Usuario pida lo que necesita, lo obtenga sin vigilarlo, no pierda lo hecho y pueda aprovecharlo conforme a sus objetivos y recursos.
 
-ehangor **no se limita conceptualmente a una herramienta de descarga** (dirección autorizada, 1.4.0, §26). Su punto de partida, y la única parte implementada, es la obtención desatendida con una cola persistente; el resto de la dirección se incorpora solo cuando lo justifiquen necesidades identificadas, objetivos y requisitos analizados (§10).
+ehangor **no se limita conceptualmente a una herramienta de descarga** (dirección autorizada, 1.4.0, §26). Su punto de partida, y la única parte implementada, es la obtención con una cola persistente (los flujos básicos de UC-01 a UC-10; la reacción a condiciones externas, que haría la obtención plenamente desatendida, está aceptada y sin implementar); el resto de la dirección se incorpora solo cuando lo justifiquen necesidades identificadas, objetivos y requisitos analizados (§10).
 
 .. _product-vision-1-problema:
 
@@ -105,7 +105,7 @@ Autoridad, contrato completo de cada interesado y perfiles de utilización: :doc
    * - **que**
      - necesitan obtener mucho contenido sin vigilarlo, no perder el trabajo y, como hipótesis, organizarlo y transformarlo sin cambiar de herramienta
    * - **ehangor es**
-     - un producto de obtención y aprovechamiento de contenido multimedia con un motor único y una cola persistente
+     - un producto de obtención y aprovechamiento de contenido multimedia que conserva el trabajo pedido y lo retoma sin vigilancia
    * - **que**
      - obtiene, cancela, reintenta y retoma trabajos sin vigilancia, y evoluciona hacia organizar y transformar el contenido con su procedencia
    * - **a diferencia de**
@@ -192,7 +192,7 @@ Cada exclusión está cualificada en el :ref:`análisis, §12 <requirements-requ
 12. Criterios de éxito
 ----------------------
 
-**Criterios vigentes** (visión 1.0, conservados; ninguno está verificado para ehangor en Windows):
+**Criterios vigentes** (visión 1.0, conservados en su contenido y redactados sin nombres de herramientas: «Python» pasa a «entorno de ejecución», «README» a «guía de instalación», «ffmpeg o deno» a «procesos auxiliares»; ninguno está verificado para ehangor en Windows):
 
 - Un usuario sin el entorno de ejecución instalado deja el producto listo y verificado siguiendo solo la guía de instalación.
 - Cerrar la aplicación a mitad de una obtención y volver a ejecutarla continúa desde lo obtenido.
@@ -263,6 +263,9 @@ Cada exclusión está cualificada en el :ref:`análisis, §12 <requirements-requ
    * - Catálogo de capacidades y restricciones técnicas retirados de la visión
      - Ya tenían autoridad (modelo de capacidades, ADR); repetirlos ataba la visión a tecnologías concretas
      - 1.4.0, §30
+   * - Criterios de éxito de la versión 1.0 redactados sin nombres de herramientas
+     - La visión no depende de las tecnologías actuales (1.4.0, §30); el contenido de cada criterio se conserva
+     - §12
    * - Corregidas contradicciones internas
      - UC-33 a UC-40 figuraban a la vez como aceptados y como candidatos (C-3); la build multimedia figuraba como «incluida» (C-4); el alcance de E3 se citaba como 26 casos de uso (C-5, la autoridad es el plan de E3)
      - Visión 1.7, §2, §4 y §5

@@ -377,7 +377,7 @@ Una oportunidad no es una necesidad: describe una posibilidad cuyo valor debe de
      - —
      - C16, C17 (hipótesis)
    * - NEED-07
-     - OBJ-01, OBJ-05
+     - OBJ-05 (relacionarla también con OBJ-01 o aprobar un objetivo propio es una decisión del Responsable: :doc:`objetivos de negocio </business/business-objectives>`, §8)
      - BReq-07
      - StReq-06
      - C09, C12, C16
