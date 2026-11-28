@@ -363,6 +363,22 @@ def plain(node: SyntaxTreeNode) -> str:
     return "".join(plain(child) for child in node.children)
 
 
+# Caracteres que la transformación tipográfica de Sphinx (smartquotes) cambia
+# en el texto: ``--`` y ``---`` (rayas), ``...`` (puntos suspensivos) y
+# comillas rectas. Dentro de un literal no se cambian; un literal que pasa a
+# texto de una negrita o cursiva (RST no anida) los escapa para conservarlos.
+TYPOGRAPHIC = re.compile(r"(?<=-)-|(?<=\.)\.|['\"]")
+
+
+def escaped_plain(node: SyntaxTreeNode) -> str:
+    """Texto visible escapado; el de un literal conserva su forma tipográfica."""
+    if node.type == "code_inline":
+        return TYPOGRAPHIC.sub(r"\\\g<0>", escape_text(str(node.content)))
+    if node.type in ("text", "softbreak"):
+        return escape_text(plain(node))
+    return "".join(escaped_plain(child) for child in node.children)
+
+
 @dataclass
 class _Atom:
     """Fragmento de texto en línea: texto escapado o construcción con marcas."""
@@ -883,7 +899,9 @@ class Writer:
             if child is not None and not any(n.type == "link" for n in child.walk()):
                 run.append(child)
                 continue
-            atoms += self._marked("".join(plain(n) for n in run), mark)
+            atoms += self._marked(
+                "".join(escaped_plain(n) for n in run), mark, escaped=True
+            )
             run = []
             if child is not None:
                 links_inside = [n for n in child.walk() if n.type == "link"]
@@ -893,16 +911,20 @@ class Writer:
         return atoms
 
     @staticmethod
-    def _marked(text: str, mark: str) -> list[_Atom]:
-        """Tramo marcado con los espacios de sus extremos fuera de la marca."""
+    def _marked(text: str, mark: str, *, escaped: bool = False) -> list[_Atom]:
+        """Tramo marcado con los espacios de sus extremos fuera de la marca.
+
+        Con ``escaped`` el texto ya viene escapado (``escaped_plain``).
+        """
+        escape = (lambda value: value) if escaped else escape_text
         stripped = text.strip()
         if not stripped:
-            return [_Atom(escape_text(text), markup=False)]
+            return [_Atom(escape(text), markup=False)]
         leading = text[: len(text) - len(text.lstrip())]
         trailing = text[len(text.rstrip()) :]
         return [
             _Atom(leading, markup=False),
-            _Atom(f"{mark}{escape_text(stripped)}{mark}", markup=True),
+            _Atom(f"{mark}{escape(stripped)}{mark}", markup=True),
             _Atom(trailing, markup=False),
         ]
 

@@ -318,3 +318,19 @@ def test_the_markdown_requirements_fixture_converts_to_an_equivalent_model(
         timeout=120,
     )
     assert verifier.returncode == 0, verifier.stdout
+
+
+def test_inline_code_inside_bold_keeps_its_dashes_on_the_site(tmp_path: Path) -> None:
+    write(tmp_path / "README.md", "# R\n")
+    write(
+        tmp_path / "doc/index.md",
+        "# Inicio\n\n- **A5. `--keep-waiting`** ``[estado: implementado]``: texto.\n",
+    )
+
+    result = convert(tmp_path)
+
+    assert result.returncode == 0, result.stdout
+    text = (tmp_path / "doc/index.rst").read_text("utf-8")
+    assert "**A5. -\\-keep-waiting**" in text
+    document = read_rst(text, Path("index.rst"))
+    assert "A5. --keep-waiting" in document.strong
