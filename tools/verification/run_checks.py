@@ -71,6 +71,13 @@ REPORT_IDENTITY_COMMAND = [
     "--root",
     DOCUMENTATION_ROOT.as_posix(),
 ]
+DIAGRAMS_COMMAND = [
+    sys.executable,
+    "-m",
+    "tools.documentation.diagrams.check_diagrams",
+    "--root",
+    DOCUMENTATION_ROOT.as_posix(),
+]
 # Cada gate es una condición de control con uno o más verificadores, que se
 # ejecutan en orden con stop-on-error. El gate «requirements» agrupa la
 # consistencia documental del modelo de requisitos y la de la matriz de
@@ -86,12 +93,19 @@ CHECKS: tuple[tuple[str, tuple[list[str], ...]], ...] = (
     # Enlaces, anclas y etiquetas de los documentos y de README.md (separado del
     # verificador de requisitos en la 1.2.1); una fila de disposición por
     # documento (sin --output: solo verifica); ningún informe identificado por
-    # versión o fecha; después, construcción completa (-E: sin el entorno
+    # versión o fecha; cada fuente PlantUML con su salida prerenderizada
+    # verificable (check_diagrams); después, construcción completa (-E: sin el entorno
     # guardado, para que un aviso de un documento sin cambios no desaparezca) y
     # todo aviso es un error (-W).
     (
         "docs",
-        (LINKS_COMMAND, DISPOSITION_COMMAND, REPORT_IDENTITY_COMMAND, DOCS_COMMAND),
+        (
+            LINKS_COMMAND,
+            DISPOSITION_COMMAND,
+            REPORT_IDENTITY_COMMAND,
+            DIAGRAMS_COMMAND,
+            DOCS_COMMAND,
+        ),
     ),
     (TESTS_GATE, (["pytest"],)),
 )

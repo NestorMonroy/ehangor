@@ -148,6 +148,7 @@ def test_the_docs_gate_checks_links_disposition_and_reports_before_building() ->
         run_checks.LINKS_COMMAND,
         run_checks.DISPOSITION_COMMAND,
         run_checks.REPORT_IDENTITY_COMMAND,
+        run_checks.DIAGRAMS_COMMAND,
         run_checks.DOCS_COMMAND,
     )
     modules = [c[2] for commands in gates.values() for c in commands if len(c) > 2]
