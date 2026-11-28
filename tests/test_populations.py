@@ -8,7 +8,13 @@ from types import SimpleNamespace
 
 import pytest
 
-from tests.populations import UNCLASSIFIED, from_terminal_stats, population_of
+from tests.populations import (
+    FFMPEG_TESTS,
+    UNCLASSIFIED,
+    depends_on_ffmpeg,
+    from_terminal_stats,
+    population_of,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -106,3 +112,43 @@ def test_a_run_reports_each_population_and_the_deselected_conditions(
     assert summary["populations"]["product"]["deselected"] == 1
     assert summary["deselected_by_condition"]["network"] == {"product": 1}
     assert summary["totals"]["total"] == 11
+
+
+def test_ffmpeg_dependence_comes_from_fixtures_or_the_managed_build() -> None:
+    build_test = (
+        "tests/ffmpeg_discovery/test_managed_ffmpeg_build.py::"
+        "test_managed_program_starts_and_reports_its_version[ffmpeg.exe]"
+    )
+
+    assert depends_on_ffmpeg("tests/command_line/test_x.py::t", ["stream_types"])
+    assert depends_on_ffmpeg(build_test, [])
+    assert not depends_on_ffmpeg("tests/command_line/test_x.py::t", ["tmp_path"])
+
+
+def test_each_managed_build_test_of_the_rule_exists() -> None:
+    module = ROOT / "tests/ffmpeg_discovery/test_managed_ffmpeg_build.py"
+    names = {
+        line.split("(")[0].removeprefix("def ")
+        for line in module.read_text("utf-8").splitlines()
+        if line.startswith("def test_")
+    }
+
+    assert {name.split("::")[1] for name in FFMPEG_TESTS} <= names
+
+
+def test_ffmpeg_dependent_tests_are_counted_with_every_outcome() -> None:
+    passed = SimpleNamespace(nodeid="tests/jobs/test_a.py::t", keywords={"ffmpeg": 1})
+    skipped = SimpleNamespace(nodeid="tests/jobs/test_b.py::t", keywords={"ffmpeg": 1})
+    other = SimpleNamespace(nodeid="tests/jobs/test_c.py::t", keywords={})
+    deselected = SimpleNamespace(
+        nodeid="tests/jobs/test_d.py::t",
+        iter_markers=lambda: [SimpleNamespace(name="ffmpeg")],
+    )
+
+    summary = from_terminal_stats(
+        {"passed": [passed, other], "skipped": [skipped], "deselected": [deselected]}
+    )
+
+    dependent = summary["dependencies"]["ffmpeg"]
+    assert (dependent["total"], dependent["passed"], dependent["skipped"]) == (3, 1, 1)
+    assert dependent["deselected"] == 1

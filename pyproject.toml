@@ -105,6 +105,7 @@ addopts = [
 markers = [
     "windows: requires a real Windows environment (ADR-0021)",
     "network: requires internet access",
+    "ffmpeg: depends on an ffmpeg program or on the managed build; classifies, does not deselect (tests/populations.py)",
 ]
 
 [tool.importlinter]

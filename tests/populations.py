@@ -22,8 +22,12 @@ directorio, así que cada prueba cuenta una sola vez:
 
 La plataforma (`windows`) y los recursos externos (`network`) son condiciones
 de ejecución, no poblaciones: se cuentan aparte, por marcador, sin cambiar la
-población primaria. Una ruta que no encaja en la regla es `unclassified`, y una
-prueba de la suite exige que no haya ninguna.
+población primaria. La dependencia de ffmpeg (instrucción 1.2.1, §116) también
+se cuenta aparte, con todos sus resultados: una prueba depende de ffmpeg si
+usa un accesorio que ejecuta ffmpeg o ffprobe (`FFMPEG_FIXTURES`) o si
+comprueba la build gestionada (`FFMPEG_TESTS`); `tests/conftest.py` le pone el
+marcador `ffmpeg`, que clasifica y no deselecciona. Una ruta que no encaja en
+la regla es `unclassified`, y una prueba de la suite exige que no haya ninguna.
 """
 
 import json
@@ -71,6 +75,32 @@ POPULATIONS = (
 UNCLASSIFIED = "unclassified"
 OUTCOMES = ("passed", "failed", "error", "skipped", "xfailed", "xpassed", "deselected")
 CONDITIONS = ("windows", "network")
+DEPENDENCY = "ffmpeg"
+# Accesorios de tests/command_line/conftest.py que ejecutan ffmpeg o ffprobe.
+FFMPEG_FIXTURES = frozenset(
+    {"dash_manifest_url", "webm_dash_manifest_url", "stream_types"}
+)
+# Pruebas que necesitan la build gestionada (descargarla, ejecutarla o leerla).
+MANAGED_BUILD_TESTS = "tests/ffmpeg_discovery/test_managed_ffmpeg_build.py::"
+FFMPEG_TESTS = frozenset(
+    MANAGED_BUILD_TESTS + name
+    for name in (
+        "test_dated_url_still_gives_the_build_of_the_manifest",
+        "test_managed_program_starts_and_reports_its_version",
+        "test_locator_uses_the_managed_build_when_nothing_is_configured",
+        "test_obtained_build_has_exactly_the_files_of_the_manifest",
+        "test_obtained_license_is_the_lgpl_of_the_build",
+    )
+)
+
+
+def depends_on_ffmpeg(nodeid: str, fixturenames: Iterable[str]) -> bool:
+    """Indica si una prueba necesita un ffmpeg ejecutable o la build gestionada."""
+    return nodeid.split("[", 1)[0] in FFMPEG_TESTS or bool(
+        FFMPEG_FIXTURES & set(fixturenames)
+    )
+
+
 # Del resultado más grave al menos grave.
 PRECEDENCE = ("failed", "error", "xpassed", "xfailed", "skipped", "passed")
 
@@ -103,19 +133,25 @@ def empty_counts() -> dict[str, int]:
 
 
 def summarize(
-    outcomes: Iterable[tuple[str, str]], deselected: Iterable[tuple[str, set[str]]]
+    outcomes: Iterable[tuple[str, str]],
+    deselected: Iterable[tuple[str, set[str]]],
+    executed_marks: Mapping[str, set[str]] | None = None,
 ) -> dict[str, Any]:
     """Conteos por población, por área y totales, sin doble conteo.
 
     `outcomes` son pares (resultado, nodeid) de las pruebas ejecutadas o
-    recogidas; `deselected`, pares (nodeid, marcadores) de las deseleccionadas.
+    recogidas; `deselected`, pares (nodeid, marcadores) de las deseleccionadas;
+    `executed_marks`, los marcadores de las ejecutadas, para contar la dependencia de
+    ffmpeg con todos sus resultados.
     """
     populations = {name: empty_counts() for name in POPULATIONS}
     areas: dict[str, dict[str, int]] = {}
     conditions: dict[str, Counter[str]] = {name: Counter() for name in CONDITIONS}
     entries: list[tuple[str, str, set[str]]] = [
-        (outcome, nodeid, set()) for outcome, nodeid in outcomes
+        (outcome, nodeid, set((executed_marks or {}).get(nodeid, set())))
+        for outcome, nodeid in outcomes
     ]
+    dependent = empty_counts()
     entries += [("deselected", nodeid, marks) for nodeid, marks in deselected]
     for outcome, nodeid, marks in entries:
         population, area = population_of(node_path(nodeid))
@@ -126,8 +162,11 @@ def summarize(
             counts[outcome] += 1
             counts["total"] += 1
         for condition in CONDITIONS:
-            if condition in marks:
+            if outcome == "deselected" and condition in marks:
                 conditions[condition][population] += 1
+        if DEPENDENCY in marks:
+            dependent[outcome] += 1
+            dependent["total"] += 1
     totals = empty_counts()
     for counts in populations.values():
         for key, value in counts.items():
@@ -140,6 +179,7 @@ def summarize(
         "deselected_by_condition": {
             name: dict(counter) for name, counter in conditions.items()
         },
+        "dependencies": {DEPENDENCY: dependent},
     }
 
 
@@ -150,15 +190,19 @@ def from_terminal_stats(stats: Mapping[str, list[Any]]) -> dict[str, Any]:
     su limpieza) cuenta una vez, con su resultado más grave.
     """
     final: dict[str, str] = {}
+    marks: dict[str, set[str]] = {}
     for outcome in PRECEDENCE:
         for report in stats.get(outcome, []):
             final.setdefault(report.nodeid, outcome)
+            keywords = getattr(report, "keywords", {}) or {}
+            if DEPENDENCY in keywords:
+                marks.setdefault(report.nodeid, set()).add(DEPENDENCY)
     deselected = [
         (item.nodeid, {mark.name for mark in item.iter_markers()})
         for item in stats.get("deselected", [])
     ]
     return summarize(
-        [(outcome, nodeid) for nodeid, outcome in final.items()], deselected
+        [(outcome, nodeid) for nodeid, outcome in final.items()], deselected, marks
     )
 
 
@@ -172,6 +216,12 @@ def table(summary: Mapping[str, Any]) -> list[str]:
             continue
         lines.append(
             name.ljust(20) + "".join(str(counts[c]).rjust(11) for c in columns)
+        )
+    dependent = summary.get("dependencies", {}).get(DEPENDENCY)
+    if dependent:
+        lines.append(
+            f"({DEPENDENCY})".ljust(20)
+            + "".join(str(dependent[c]).rjust(11) for c in columns)
         )
     return lines
 

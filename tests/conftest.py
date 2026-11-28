@@ -12,7 +12,13 @@ from typing import Any
 
 import pytest
 
-from tests.populations import from_terminal_stats, table, write_summary
+from tests.populations import (
+    DEPENDENCY,
+    depends_on_ffmpeg,
+    from_terminal_stats,
+    table,
+    write_summary,
+)
 from tests.real_environment_guard import (
     RealDataSnapshot,
     isolate_environment,
@@ -115,6 +121,19 @@ def pytest_addoption(parser: pytest.Parser) -> None:
         metavar="PATH",
         help="write the counts by population as JSON (--population-summary=PATH)",
     )
+
+
+@pytest.hookimpl(tryfirst=True)
+def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
+    """Marca las pruebas que dependen de ffmpeg (tests/populations.py).
+
+    Antes de la selección por marcadores, para que `-m ffmpeg` y
+    `-m "not ffmpeg"` funcionen; el marcador no deselecciona nada por sí solo.
+    """
+    for item in items:
+        fixturenames = getattr(item, "fixturenames", ())
+        if depends_on_ffmpeg(item.nodeid, fixturenames):
+            item.add_marker(getattr(pytest.mark, DEPENDENCY))
 
 
 def pytest_terminal_summary(
