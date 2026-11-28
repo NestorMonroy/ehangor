@@ -93,7 +93,7 @@ Población: archivos versionados bajo `docs/source/` el 2026-11-27 (`git ls-file
 
 **Antes de convertir cualquier documento:**
 
-1. El verificador tiene un lector RST con pruebas que demuestran poblaciones idénticas a las del lector Markdown sobre contenido equivalente.
+1. El verificador tiene un lector RST con pruebas que demuestran poblaciones idénticas a las del lector Markdown sobre contenido equivalente. **No satisfecha en `267451a`**: la resuelve la responsabilidad de ingeniería en la 1.2.1 (§62 a §76); este documento no la declara cumplida hasta que su evidencia se integre. Es también el instrumento de diez condiciones del [estándar RST, §16](../standards/rst-representation.md#16-condiciones-y-verificación).
 2. Existe un detector de entradas de `toctree` rotas y de documentos huérfanos que funcione con las dos sintaxis (desde la 1.2.0 lo cubre `tools/documentation/check_toctree.py`: MyST y RST, raíz por argumento).
 3. Hay una tabla de correspondencia de anclas antiguas a etiquetas nuevas, para que ningún enlace quede roto.
 
@@ -132,7 +132,7 @@ Y además: las siete verificaciones pasan y el clon limpio también.
 | UML formal (clases, estados, secuencias, casos de uso) | PlantUML, como candidato preferente (instrucción 1.1.0, §49) |
 | Flujos y procesos informales, contexto, gráficos de planificación | Mermaid |
 
-**PlantUML queda pendiente de cualificación:** requiere decidir cómo se renderiza (Java y JAR en la construcción, o SVG prerenderizados como en la referencia) y cómo se fija su versión. Ningún diagrama Mermaid se sustituye por obligación estética.
+**PlantUML queda pendiente de decisión:** el experimento aislado de la 1.2.1 (§99) y sus resultados están en el [estándar RST, §10](../standards/rst-representation.md#10-diagramas), y la comparación de alternativas con su recomendación (salida versionada con control de frescura), en la ficha [DN-08](../standards/index.md#dn-08-mecanismo-de-representación-y-construcción-de-plantuml-121-99). Ningún diagrama Mermaid se sustituye por obligación estética.
 
 ## 7. Organización documental candidata (1.1.0)
 
@@ -326,7 +326,7 @@ La instrucción 1.2.0 confirma la dirección del §8 y **no se vuelve a pedir su
 | RST como formato canónico propio | Confirmada; ya hay criterios de representación | [Estándar de representación RST](../standards/rst-representation.md) |
 | Furo | Confirmada; ya cumplida | — |
 | `doc/_build/` | Confirmada | §8; un solo directorio de salida |
-| PlantUML para UML formal | Confirmada como herramienta preferente | Pendiente de cualificar su renderizado (§11; [estándar RST, §10](../standards/rst-representation.md#10-diagramas)) |
+| PlantUML para UML formal | Confirmada como herramienta preferente | Mecanismo de construcción pendiente de decisión ([DN-08](../standards/index.md#dn-08-mecanismo-de-representación-y-construcción-de-plantuml-121-99)), con experimento aislado en el [estándar RST, §10](../standards/rst-representation.md#10-diagramas) |
 | Etiquetas estables | Confirmada | [Estándar RST, §5](../standards/rst-representation.md#5-identificadores-y-etiquetas); regla N9 de la [gestión de configuración](../standards/configuration-management.md#8-estándar-de-nombres-59) |
 | Nombres como identidades persistentes | Confirmada | [Gestión de configuración, §1 y §8](../standards/configuration-management.md#1-identidad-persistente-51) |
 | Glosario como autoridad canónica reconciliada | Confirmada | §12; [estándar RST, §12](../standards/rst-representation.md#12-glosario) |
