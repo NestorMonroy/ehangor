@@ -118,40 +118,10 @@ La sesión del Evaluador fue el 2026-11-25, de 22:18 a 23:51 (unos 92 min).
 3.1 Espina de pescado
 ~~~~~~~~~~~~~~~~~~~~~
 
-.. mermaid::
+.. figure:: diagrams/requirements-analysis-fishbone.svg
+   :alt: Espina de pescado: categorías de causas y su efecto
 
-   ---
-   config:
-     theme: base
-     darkMode: true
-     themeVariables:
-       background:         "#0f172a"
-       primaryColor:       "#1e293b"
-       primaryTextColor:   "#f1f5f9"
-       primaryBorderColor: "#94a3b8"
-       lineColor:          "#cbd5e1"
-       secondaryColor:     "#334155"
-       tertiaryColor:      "#1e3a8a"
-       noteBkgColor:       "#1e3a8a"
-       noteTextColor:      "#f1f5f9"
-   ---
-   ishikawa-beta
-       Jobs sanos FAILED y validación con esperas
-       Procesos
-           Cada error se trata como fallo del job
-           Run envía el siguiente job sin pausa
-           Validación paso a paso con traspasos
-       Herramientas
-           yt-dlp no tiene excepción propia para el bloqueo
-           Resultados esperados del guion en prosa
-           La campaña descarga de YouTube para probar procesos
-       Requisitos
-           Casos de uso sin sucesos externos
-           Sin reglas para aplazar o reintentar
-       Entorno
-           Sitio que bloquea sesiones de invitado
-           Red doméstica inestable
-           Disco que se llena con playlists grandes
+   Espina de pescado (fuente: ``diagrams/requirements-analysis-fishbone.puml``).
 
 3.2 Cinco porqués
 ~~~~~~~~~~~~~~~~~
@@ -2676,53 +2646,10 @@ No se renumeró ningún caso de uso.
 13.10 Relación entre decisiones
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. mermaid::
+.. figure:: diagrams/requirements-analysis-decision-relations.svg
+   :alt: Relaciones de dependencia entre las decisiones D-1 a D-21
 
-   ---
-   config:
-     theme: base
-     darkMode: true
-     themeVariables:
-       background:         "#0f172a"
-       primaryColor:       "#1e293b"
-       primaryTextColor:   "#f1f5f9"
-       primaryBorderColor: "#94a3b8"
-       lineColor:          "#cbd5e1"
-       secondaryColor:     "#334155"
-       tertiaryColor:      "#1e3a8a"
-       noteBkgColor:       "#1e3a8a"
-       noteTextColor:      "#f1f5f9"
-   ---
-   flowchart TD
-       ProfilesD19["D-19 Perfiles"] --> IdentityD16["D-16 Identidad"]
-       TransformsD18["D-18 Transformaciones"] --> IdentityD16
-       IdentityD16 --> ResultsD15["D-15 Resultados"]
-       TransformsD18 --> ResultsD15
-       ResultsD15 --> FilesD11["D-11 Propiedad y archivos"]
-       ResultsD15 --> RecoveryD9["D-9 Recuperación"]
-       ResultsD15 --> StorageD5["D-5 Almacenamiento"]
-       StorageD5 --> StorageFailuresD12["D-12 Fallos de almacenamiento"]
-       StorageFailuresD12 --> ContinuityD2["D-2 Continuidad"]
-       AccessD1D7["D-1 y D-7 Acceso"] --> ContinuityD2
-       AccessD1D7 --> ProfilesD19
-       PacingD3D4["D-3 y D-4 Ritmo y restricciones"] --> ContinuityD2
-       ContinuityD2 --> PauseD6["D-6 Pausa"]
-       PauseD6 --> ScheduleD13["D-13 Programación"]
-       BandwidthD20["D-20 Ancho de banda"] --> ContinuityD2
-       DependenciesD8["D-8 Dependencias"] --> ResultsD15
-       DependenciesD8 --> TransformsD18
-       LiveD10["D-10 Directos"] --> ScheduleD13
-       LiveD10 --> StorageD5
-       IntegrationD17["D-17 Integración"] --> PauseD6
-       ContinuityD2 --> NotificationsD14["D-14 Avisos"]
-       RecoveryD9 --> NotificationsD14
-       RetentionD21["D-21 Retención"] --> FilesD11
-       RecoveryD9 --> FilesD11
-
-       classDef default fill:#1e293b,stroke:#94a3b8,stroke-width:1px,color:#f1f5f9
-       classDef cluster fill:#1e3a8a,stroke:#94a3b8,stroke-width:1px,color:#f1f5f9
-       classDef focal fill:#1e3a8a,stroke:#60a5fa,color:#f1f5f9
-       class ResultsD15,IdentityD16 focal
+   Relación entre decisiones (A → B: B depende de A) (fuente: ``diagrams/requirements-analysis-decision-relations.puml``).
 
 Conciliado con los contratos reales; sobre el diagrama preliminar de la instrucción:
 
@@ -2876,41 +2803,10 @@ Sin estados nuevos de job. Las demás dimensiones se representan con datos y pol
    * - Resultado de verificación
      - Informe de UC-26; no cambia el estado del job
 
-.. mermaid::
+.. figure:: diagrams/requirements-analysis-job-lifecycle.svg
+   :alt: Estados de un job y sus transiciones, con elegibilidad y condiciones
 
-   ---
-   config:
-     theme: base
-     darkMode: true
-     themeVariables:
-       background:               "#0f172a"
-       primaryColor:             "#1e293b"
-       primaryTextColor:         "#f1f5f9"
-       primaryBorderColor:       "#94a3b8"
-       lineColor:                "#cbd5e1"
-       secondaryColor:           "#334155"
-       tertiaryColor:            "#1e3a8a"
-       noteBkgColor:             "#1e3a8a"
-       noteTextColor:            "#f1f5f9"
-       specialStateColor:        "#f1f5f9"
-       compositeBackground:      "#162032"
-       compositeTitleBackground: "#1e293b"
-   ---
-   stateDiagram-v2
-       [*] --> PENDING : enqueue, import
-       PENDING --> RUNNING : admitted by run
-       PENDING --> PENDING : not eligible (condition, pause, window, upcoming live)
-       PENDING --> CANCELLED : cancel
-       RUNNING --> PENDING : deferred by an external condition, or interrupted and recovered
-       RUNNING --> CANCELLATION_REQUESTED : cancel
-       CANCELLATION_REQUESTED --> CANCELLED : worker stopped
-       RUNNING --> COMPLETED : all required outputs published
-       RUNNING --> FAILED : a required output failed
-       RUNNING --> SKIPPED : duplicate or already downloaded
-       FAILED --> PENDING : retry
-       CANCELLED --> PENDING : retry
-       COMPLETED --> [*] : purge
-       CANCELLED --> [*] : purge
+   Ciclo de vida del job (fuente: ``diagrams/requirements-analysis-job-lifecycle.puml``).
 
 Un job con N resultados, una condición externa y una cancelación a la vez:
 
