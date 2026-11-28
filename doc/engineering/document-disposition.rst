@@ -1702,7 +1702,7 @@ Archivos: **279**.
      - reStructuredText
      - Todos los objetivos son candidatos: se identificaron en esta instrucción a partir de …
      - —
-     - 10
+     - 11
      - 9
      - ``MOVE``
      - ``doc/business/business-objectives.rst``
@@ -1731,7 +1731,7 @@ Archivos: **279**.
      - Nuevo en la instrucción ehangor 1.4.0 (§39–§42 y §53–§57): elaborado con evidencia existente; ninguna necesidad validada por usuarios
      - —
      - 7
-     - 8
+     - 9
      - ``PRESERVE``
      - ``doc/business/stakeholders-and-needs.rst``
      - ``NONE``
