@@ -5,7 +5,9 @@ hermano existe, es un SVG válido, no es una imagen de error de PlantUML,
 corresponde a la fuente (fuente incrustada y SHA-256 del sello) y se generó con
 la versión de PlantUML, el JAR y la disposición fijados
 (`tools/documentation/diagrams/plantuml.py`). Informa también de los SVG de
-PlantUML que ya no tienen fuente. No ejecuta Java ni Graphviz: la
+PlantUML que ya no tienen fuente. La salida de la construcción (`_build/`,
+excluida de Git y de Sphinx) no se examina: sus SVG son copias sin fuente
+hermana. No ejecuta Java ni Graphviz: la
 construcción de Sphinx y este control solo leen archivos.
 
 Uso, desde la raíz del repositorio:
@@ -33,17 +35,27 @@ from tools.documentation.diagrams.plantuml import (
 from tools.documentation.layout import DOCUMENTATION_ROOT
 
 PASS, FAIL, REFUSED = 0, 1, 2
+BUILD_DIRECTORY = "_build"
+
+
+def documentation_files(root: Path, suffix: str) -> list[Path]:
+    """Archivos con ese sufijo bajo root, fuera de la salida de la construcción."""
+    return sorted(
+        path
+        for path in root.rglob(f"*{suffix}")
+        if BUILD_DIRECTORY not in path.relative_to(root).parts[:1]
+    )
 
 
 def find_problems(root: Path) -> tuple[int, dict[Path, list[str]]]:
     """Número de fuentes y problemas por archivo (relativo a root)."""
-    sources = sorted(root.rglob(f"*{SOURCE_SUFFIX}"))
+    sources = documentation_files(root, SOURCE_SUFFIX)
     problems: dict[Path, list[str]] = {}
     for source in sources:
         found = diagram_problems(source)
         if found:
             problems[source.relative_to(root)] = found
-    for orphan in plantuml_svgs_without_source(sorted(root.rglob(f"*{SVG_SUFFIX}"))):
+    for orphan in plantuml_svgs_without_source(documentation_files(root, SVG_SUFFIX)):
         problems[orphan.relative_to(root)] = [
             f"PlantUML SVG without its {SOURCE_SUFFIX} source"
         ]

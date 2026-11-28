@@ -101,6 +101,14 @@ def test_orphan_plantuml_svg_fails(tmp_path: Path) -> None:
     assert "models/old.svg: PlantUML SVG without its .puml source" in result.stdout
 
 
+def test_build_output_copies_are_not_examined(tmp_path: Path) -> None:
+    root = documentation(tmp_path)
+    images = root / "_build" / "html" / "_images"
+    images.mkdir(parents=True)
+    shutil.copyfile(root / "models" / "job-queue.svg", images / "job-queue.svg")
+    assert run(root).returncode == 0
+
+
 def test_svg_that_is_not_plantuml_is_ignored(tmp_path: Path) -> None:
     root = documentation(tmp_path)
     (root / "logo.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg"/>')
