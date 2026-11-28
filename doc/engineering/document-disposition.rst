@@ -80,7 +80,7 @@ Qué se hace con cada autoridad afectada por la 1.1.1, sin sustituciones destruc
 
 .. document-disposition:start
 
-Archivos: **265**.
+Archivos: **266**.
 
 .. list-table::
    :header-rows: 1
@@ -102,8 +102,8 @@ Archivos: **265**.
      - 6
      - 1
    * - architecture
-     - 45
-     - 0
+     - 46
+     - 1
      - 43
      - 2
    * - business
@@ -147,8 +147,8 @@ Archivos: **265**.
      - 14
      - 2
    * - **Total**
-     - **265**
-     - 7
+     - **266**
+     - 8
      - 242
      - 16
 
@@ -428,8 +428,8 @@ Archivos: **265**.
      - reStructuredText
      - Aceptada
      - —
-     - 5
-     - 3
+     - 6
+     - 4
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0006-ffmpeg-resolution-and-verification.rst``
      - ``CONVERTED``
@@ -876,12 +876,26 @@ Archivos: **265**.
      - reStructuredText
      - Aceptada
      - ``README.md``
-     - 14
-     - 5
+     - 15
+     - 6
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0038-ffmpeg-outside-the-repository.rst``
      - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
+     - —
+     - Construcción con ``-W``; enlaces del verificador
+   * - ``architecture/decisions/adr-0039-ffmpeg-build-in-user-data-directory.rst``
+     - ADR-0039: Build gestionada de ffmpeg en los datos del usuario
+     - Canónica
+     - reStructuredText
+     - Aceptada
+     - ``README.md``, ``third_party/ffmpeg/SOURCE.md``
+     - 8
+     - 2
+     - ``PRESERVE``
+     - ``doc/architecture/decisions/adr-0039-ffmpeg-build-in-user-data-directory.rst``
+     - ``NONE``
+     - Creado en la 1.4.0 (grupo V, §141 a §148) directamente en RST en su destino; ajusta la ubicación de ADR-0038
      - —
      - Construcción con ``-W``; enlaces del verificador
    * - ``architecture/decisions/index.rst``
@@ -891,7 +905,7 @@ Archivos: **265**.
      - No declarado en la cabecera
      - —
      - 6
-     - 38
+     - 39
      - ``UPDATE``
      - ``doc/architecture/decisions/index.rst``
      - ``CONVERTED``
@@ -975,7 +989,7 @@ Archivos: **265**.
      - Registro de la instrucción ehangor 1.0.0 (§67 a §72), comprobado el 2026-11-27 contra …
      - —
      - 4
-     - 0
+     - 1
      - ``MOVE``
      - ``doc/engineering/dependency-register.rst``
      - ``CONVERTED``
@@ -2417,7 +2431,7 @@ Archivos: **265**.
      - No declarado en la cabecera
      - —
      - 9
-     - 9
+     - 10
      - ``MOVE``
      - ``doc/project-management/risk-list.rst``
      - ``CONVERTED``
@@ -2935,7 +2949,7 @@ Archivos: **265**.
      - Instrucción ehangor 1.1.0 (§51 a §57), 2026-11-27; ampliado en la 1.1.1 (§76 a §80) con …
      - —
      - 10
-     - 5
+     - 6
      - ``MOVE``
      - ``doc/quality/verification-model.rst``
      - ``CONVERTED``
@@ -3047,7 +3061,7 @@ Archivos: **265**.
      - No declarado en la cabecera
      - —
      - 12
-     - 27
+     - 28
      - ``MOVE``
      - ``doc/requirements/supplementary-specification.rst``
      - ``CONVERTED``
