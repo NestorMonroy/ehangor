@@ -1,7 +1,7 @@
 # Inventario de mecanismos
 
 - **Responsabilidad:** autoridad persistente sobre los mecanismos ejecutables y las automatizaciones propias del repositorio: qué existe, qué contrato cumple cada uno, quién lo invoca, qué responsabilidades mezclaba, qué disposición recibió y dónde está. Incluye la matriz de responsabilidades internas del verificador del modelo de requisitos y la organización de `tools/`, `scripts/` y `.githooks/`.
-- **Estado:** establecido en la instrucción ehangor 1.2.0 (§29 a §50, §82, §107), 2026-11-27, sobre la base `cf43cf5`; ampliado en la 1.2.1 (§62 a §83, §116), 2026-11-28, con la infraestructura de lectura RST (§12), la reconciliación de las responsabilidades mezcladas (§13) y la organización (§14). Se mantiene cuando un mecanismo se crea, se traslada, se divide o se retira; no se crea un inventario por instrucción.
+- **Estado:** establecido en la instrucción ehangor 1.2.0 (§29 a §50, §82, §107), 2026-11-27, sobre la base `cf43cf5`; ampliado en la 1.2.1 (§62 a §83, §116), 2026-11-28, con la infraestructura de lectura RST (§12), la reconciliación de las responsabilidades mezcladas (§13) y la organización (§14); ampliado en la 1.3.0 (§63 a §69, §83 a §87, §91, §100), 2026-11-28, con los mecanismos de diagramas (D5 a D7, agente de diagramas) y los de conversión a RST (D8, D9 y §15). Se mantiene cuando un mecanismo se crea, se traslada, se divide o se retira; no se crea un inventario por instrucción.
 - **Fuentes:** el árbol versionado (`git ls-files`), el código de cada mecanismo y sus pruebas. Las tablas están escritas a mano: ningún generador las mantiene. Las cifras citan la orden que las produjo.
 - **Relación:** el [modelo de verificación](../quality/verification-model.md) explica qué garantiza cada verificador, sus gates, su cobertura y sus controles de anulación; el [caso de desarrollo](development-case.md) dice cómo se usan las herramientas.
 
@@ -9,7 +9,7 @@
 
 Población: todos los archivos versionados que se ejecutan o que configuran una ejecución, no solo `scripts/`. Se examinaron `git ls-files` completo (fuera de `docs/source/`), los puntos de entrada de `pyproject.toml` (`[project.scripts]`), las secciones de configuración de herramientas (`[tool.ruff]`, `[tool.mypy]`, `[tool.pytest.ini_options]`, `[tool.importlinter]`, `[tool.uv]`), los `conftest.py`, los hooks (`scripts/hooks/` en `cf43cf5`, la instalación en `.git/hooks`), los archivos `.ps1` y `.sh`, y `docs/source/conf.py`. No hay `Makefile`, CI (`.github/`) ni otros puntos de entrada.
 
-**Regla de conteo.** Un **mecanismo** tiene un punto de entrada propio o lo ejecuta automáticamente otra herramienta (Git, pytest, Sphinx, `run_checks.py`). Un **módulo de apoyo** solo lo importan mecanismos. Con esa regla, en `cf43cf5` había **27 mecanismos** y 2 módulos de apoyo; tras la 1.2.0 había **29 mecanismos** (se añaden `check_compliance.py`, separado del verificador del modelo, y `check_toctree.py`) y **6 módulos de apoyo**. **Corrección (auditoría de la 1.2.1, C3):** la tabla del §3 omitía `tools/documentation/check_toctree.py`, por lo que el recuento publicado era 28; se añade como D2. Tras la 1.2.1 hay **32 mecanismos** (D3 `check_links.py`, V4 `requirements_sources.py` y D4 `check_report_identity.py`) y **16 módulos de apoyo** (se añaden `document_structure.py`, `markdown_reader.py`, `rst_reader.py`, `source_documents.py`, `decision_register.py`, `iteration_plan.py` y los cuatro módulos de la matriz de cumplimiento: `compliance_vocabulary.py`, `compliance_changes.py`, `compliance_criteria.py`, `compliance_metrics.py`).
+**Regla de conteo.** Un **mecanismo** tiene un punto de entrada propio o lo ejecuta automáticamente otra herramienta (Git, pytest, Sphinx, `run_checks.py`). Un **módulo de apoyo** solo lo importan mecanismos. Con esa regla, en `cf43cf5` había **27 mecanismos** y 2 módulos de apoyo; tras la 1.2.0 había **29 mecanismos** (se añaden `check_compliance.py`, separado del verificador del modelo, y `check_toctree.py`) y **6 módulos de apoyo**. **Corrección (auditoría de la 1.2.1, C3):** la tabla del §3 omitía `tools/documentation/check_toctree.py`, por lo que el recuento publicado era 28; se añade como D2. Tras la 1.2.1 hay **32 mecanismos** (D3 `check_links.py`, V4 `requirements_sources.py` y D4 `check_report_identity.py`) y **16 módulos de apoyo** (se añaden `document_structure.py`, `markdown_reader.py`, `rst_reader.py`, `source_documents.py`, `decision_register.py`, `iteration_plan.py` y los cuatro módulos de la matriz de cumplimiento: `compliance_vocabulary.py`, `compliance_changes.py`, `compliance_criteria.py`, `compliance_metrics.py`). Tras la 1.3.0 hay **37 mecanismos** (D5 `check_diagrams.py`, D6 `render_diagrams.py` y D7 `acquire_plantuml.py`, del agente de diagramas; D8 `convert_markdown.py` y D9 `compare_conversion.py`) y **18 módulos de apoyo** (se añaden `tools/documentation/diagrams/plantuml.py` y `tools/documentation/rst_standard.py`).
 
 ## 2. Distinciones conceptuales (§31)
 
@@ -45,6 +45,11 @@ Un mismo mecanismo puede ser script, ofrecer un comando, actuar como verificador
 | D2 | `tools/documentation/check_toctree.py` | Verifier | Herramientas (documentación) | U |
 | D3 | `tools/documentation/check_links.py` | Verifier | Herramientas (documentación) | U; M (gate `docs`) |
 | D4 | `tools/documentation/check_report_identity.py` | Verifier | Herramientas (documentación) | U; M (gate `docs`) |
+| D5 | `tools/documentation/diagrams/check_diagrams.py` | Verifier | Herramientas (documentación) | U; M (gate `docs`) |
+| D6 | `tools/documentation/diagrams/render_diagrams.py` | Generator | Herramientas (documentación) | U |
+| D7 | `tools/documentation/diagrams/acquire_plantuml.py` | Command operativo | Dependencias externas | U |
+| D8 | `tools/documentation/convert_markdown.py` | Instrumento de migración (generator) | Herramientas (documentación) | U |
+| D9 | `tools/documentation/compare_conversion.py` | Verifier (comparador) | Herramientas (documentación) | U |
 | R1 | `tools/repository/check_commit_message.py` | Verifier | Herramientas (repositorio) | U; M (R2) |
 | R2 | `tools/repository/git_hooks.py` | Dispatcher, activación y política de hooks | Herramientas (repositorio) | U (`install`, `check`); M (R3, R4) |
 | R3 | `.githooks/commit-msg` | Punto de entrada de Git | Herramientas (repositorio) | M (Git) |
@@ -67,7 +72,7 @@ Un mismo mecanismo puede ser script, ofrecer un comando, actuar como verificador
 | T1 | `tests/conftest.py` (servidor local, aislamiento autouse, guarda de datos reales, conteo por población) | Ganchos de pytest | Pruebas | M (pytest) |
 | T2 | `tests/command_line/conftest.py` (programas externos, omisión si faltan) | Ganchos de pytest | Pruebas | M (pytest) |
 
-Módulos de apoyo: `tests/real_environment_guard.py` y `tests/doubles/` (en `cf43cf5`); `tools/documentation/layout.py`, `tools/documentation/anchors.py`, `tools/documentation/generated_sections.py` y `tests/populations.py` (nuevos en la 1.2.0); `tools/documentation/document_structure.py`, `markdown_reader.py`, `rst_reader.py`, `source_documents.py`, `tools/requirements/decision_register.py`, `iteration_plan.py` (1.2.1, ingeniería) y `tools/governance/compliance_vocabulary.py`, `compliance_changes.py`, `compliance_criteria.py`, `compliance_metrics.py` (1.2.1, obligaciones; los importa V3).
+Módulos de apoyo: `tests/real_environment_guard.py` y `tests/doubles/` (en `cf43cf5`); `tools/documentation/layout.py`, `tools/documentation/anchors.py`, `tools/documentation/generated_sections.py` y `tests/populations.py` (nuevos en la 1.2.0); `tools/documentation/document_structure.py`, `markdown_reader.py`, `rst_reader.py`, `source_documents.py`, `tools/requirements/decision_register.py`, `iteration_plan.py` (1.2.1, ingeniería) y `tools/governance/compliance_vocabulary.py`, `compliance_changes.py`, `compliance_criteria.py`, `compliance_metrics.py` (1.2.1, obligaciones; los importa V3); `tools/documentation/diagrams/plantuml.py` (1.3.0, diagramas; lo importan D5 y D6) y `tools/documentation/rst_standard.py` (1.3.0; lo importa D3).
 
 ## 4. Matriz de contratos (§34)
 
@@ -86,6 +91,11 @@ Módulos de apoyo: `tests/real_environment_guard.py` y `tests/doubles/` (en `cf4
 | D2 | Entradas de `toctree` rotas y documentos huérfanos en MyST y RST | `python -m tools.documentation.check_toctree --root RAÍZ [--root-document] [--suffix] [--exclude]` | Usuario | — | — | Cualquiera | Bajo demanda; gate al adoptar `doc/` | Vigente (1.2.0); no es gate porque `-W` ya detecta los huérfanos |
 | D3 | Enlaces, anclas, etiquetas y términos de los documentos y de `README.md` | `python -m tools.documentation.check_links [--root] [--documentation-root]` | V1 (gate `docs`), usuario | `source_documents`, `layout` | — | Cualquiera | Cada ejecución de V1 | Nuevo (1.2.1), separado de V2 |
 | D4 | Ningún documento narrativo identificado por versión operativa o fecha | `python -m tools.documentation.check_report_identity --root RAÍZ [--allow RUTA]` | V1 (gate `docs`), usuario | `layout` | `--allow` | Cualquiera | Cada ejecución de V1 | Nuevo (1.2.1, agente de registros); en el gate desde la 1.2.1 |
+| D5 | Frescura de los diagramas PlantUML: cada `.puml` con su SVG válido, sellado y al día, sin Java | `python -m tools.documentation.diagrams.check_diagrams [--root RAÍZ]` | V1 (gate `docs`), usuario | `plantuml.py` | Versión, JAR y disposición fijados en `plantuml.py` | Cualquiera (sin Java) | Cada ejecución del gate | Vigente (1.3.0) |
+| D6 | Generar los SVG de las fuentes PlantUML y sellarlos | `python -m tools.documentation.diagrams.render_diagrams [--force] [FUENTE ...]` | Usuario | `plantuml.py`; Java, JAR fijado, Graphviz | Ídem | Con Java 21 y Graphviz | Al cambiar una fuente | Vigente (1.3.0) |
+| D7 | Obtener y verificar el JAR fijado de PlantUML fuera del repositorio | `python -m tools.documentation.diagrams.acquire_plantuml [--from-file JAR]` | Usuario | `plantuml.py`; red | `PLANTUML_JAR` o caché del usuario | Cualquiera | Una vez por entorno | Vigente (1.3.0) |
+| D8 | Convertir documentos Markdown (MyST) de la raíz documental a la forma del estándar RST, por lotes, y adaptar los Markdown que quedan | `python -m tools.documentation.convert_markdown [--root] [--documentation-root] [--paths …] [--referrer …] [--label-scheme módulo:función] [--dry-run]` | Usuario (coordinación de la conversión) | `myst_parser` (analizador de MyST), `markdown_it`, `docutils`, `anchors`, `generated_sections`, `markdown_reader` | Esquema de etiquetas (por omisión `slug_label`, estrategia documental §19) | Cualquiera | Una vez por lote | Instrumento de migración (1.3.0); su retirada la decide la coordinación al terminar la conversión |
+| D9 | Comparar la representación estructurada de una raíz antes y después de convertir: lectores de los verificadores, bloques de cada documento y modelo de requisitos | `python -m tools.documentation.compare_conversion --root ANTES [--documentation-root] --compare-root DESPUÉS [--compare-documentation-root] [--paths …] [--json] [--accept]` | Usuario (cada lote) | D8 (resolución de enlaces), lectores comunes, `rst_reader`, V4 | Diferencias aceptadas con su motivo (`--accept`) | Cualquiera | Una vez por lote | Vigente (1.3.0) mientras dure la transición |
 | R1 | Convenciones de mensajes de commit, sin remolques (1.2.1) | `python tools/repository/check_commit_message.py ARCHIVO`; función `commit_message_problems` | R2, usuario | — | Longitudes 50 y 72 | Cualquiera | Cada commit | Vigente |
 | R2 | Despachar los hooks; activarlos y comprobar su activación; política de publicación | `python -m tools.repository.git_hooks commit-msg\|pre-push\|install\|check` | R3, R4, usuario | R1; `git`; V1 | `core.hooksPath` | Cualquiera con `sh` | Cada commit y push | Vigente; activación rediseñada en la 1.2.0 |
 | R3, R4 | Puntos de entrada que Git ejecuta | `.githooks/commit-msg`, `.githooks/pre-push` | Git | `uv`, R2 | — | `sh` (Git for Windows lo incluye) | Cada commit / push | Vigentes |
@@ -114,6 +124,11 @@ Módulos de apoyo: `tests/real_environment_guard.py` y `tests/doubles/` (en `cf4
 | D2 | Documentos de la raíz | — | — | 0, 1, 2 | Entradas rotas, huérfanos, alcanzables | `tests/tools/documentation/test_check_toctree.py` | Detección por texto de `toctree`, no por Sphinx | La construcción con `-W` detecta los huérfanos (por eso no es gate) |
 | D3 | Documentos de la raíz y `README.md` | — | — | 0, 1, 2 | Problemas propios y de terceros | 14 en `test_check_links.py` | `:ref:` y `:doc:` se comprueban contra la población, no se resuelven como Sphinx | Sphinx comprueba lo publicado; D3 además `README.md` con reglas de GitHub |
 | D4 | Nombres de los documentos | — | — | 0, 1, 2 | Rutas que combinan término de informe y versión | 9 funciones de prueba (23 casos parametrizados) en `test_check_report_identity.py` | Un identificador de sesión sin versión ni fecha no se detecta | — |
+| D5 | Fuentes `.puml` y SVG de la raíz | — | — | 0 (también con cero fuentes, deliberado), 1, 2 | Fuentes y archivos con problemas | 72 en `tests/tools/documentation/diagrams/` (con D6, D7 y `plantuml.py`) | No garantiza los mismos bytes entre entornos | — |
+| D6 | Fuentes `.puml` | SVG junto a cada fuente | Java y Graphviz en una carpeta temporal | 0, 1, 2 | SVG sellados | Ídem | Requiere Java y el JAR fijado | — |
+| D7 | JAR descargado o `--from-file` | Caché del usuario | Red (Maven Central) | 0 listo; 1 no coincide; 2 sin descarga | JAR verificado por SHA-256 | Ídem | — | Patrón de S1 |
+| D8 | Documentos Markdown de la raíz; `README.md` y referentes | Escribe el `.rst` y borra el `.md` de cada documento del lote; adapta enlaces y etiquetas `(x)=` de los Markdown que quedan y `.md`→`.rst` en los referentes; nada si rehúsa o con `--dry-run` | — | 0 convertido o nada que hacer; 2 rehúsa sin escribir | Lista de documentos convertidos y adaptados | 18 en `test_convert_markdown.py`; 1 de construcción en `tests/documentation/` | RST no anida marcas en línea (§15.1) | — |
+| D9 | Dos raíces documentales; JSON de aceptaciones | `--json`, si se pide | — | 0 equivalentes; 1 diferencias o aceptación obsoleta; 2 sin veredicto | Diferencias, aceptadas con su motivo, poblaciones y bloques | 18 en `test_compare_conversion.py` | Compara lo que leen los lectores y los bloques, no la presentación (realce dentro de enlaces) | Amplía V4 (requisitos) a todos los documentos; V4 se reutiliza dentro |
 | R1 | Archivo del mensaje | — | — | 0, 1, 2 (uso o archivo ilegible, 1.2.1) | Asunto, longitud, incumplimientos, remolques | 13 en `tests/tools/repository/` | — | — |
 | R2 | Mensaje, referencias publicadas, `git status` | `core.hooksPath`; borra copias propias y el stub de Git LFS de `.git/hooks` | Ejecuta V1 en `pre-push` | 0; 1 rechazo; 2 uso | Mensajes de rechazo | 15 en `tests/tools/repository/` (incluido un clon limpio) | Un hook ajeno impide activar (decisión deliberada) | — |
 | R3, R4 | Argumentos y entrada estándar de Git | — | — | Los de R2; 2 si falta `uv` | — | Las de R2 | `pre-push` usa una tubería cuyo último comando es el que decide (documentado en el propio hook) | — |
@@ -266,11 +281,12 @@ Las pruebas del producto no cambiaron: la población `product` tiene 561 pruebas
 
 ## 11. Pendientes
 
-- Trasladar `iteration_plan.py` y `decision_register.py` a `tools/governance/` (responsable: agente de obligaciones; §13, fila 5). No se movieron porque `tools/governance/` tiene otro responsable en la 1.2.1.
+- Trasladar `iteration_plan.py` y `decision_register.py` a `tools/governance/` (responsable: agente de obligaciones; §13, fila 5). No se movieron porque `tools/governance/` tiene otro responsable en la 1.2.1. **1.3.0:** la conversión no lo necesita (§15.7); sigue diferido.
 - Adaptar a RST el verificador de cumplimiento V3: hecho en la 1.2.1 (`2a19894`; lee la matriz con los lectores comunes y escribe sus vistas en el formato del documento, §12.2 y §12.3); la matriz no se convierte en esta instrucción.
 - Trasladar S1 a `tools/dependencies/` solo si se decide cambiar los mensajes del producto que citan su orden.
 - Probar en Windows las dos rutas cambiadas en S2 durante la próxima campaña autorizada.
-- Condiciones del estándar RST que el lector todavía no impone (§12.4).
+- Condiciones del estándar RST que solo admiten revisión (§15.2).
+- Disposición de I2 propuesta a su responsable (§15.3).
 
 ## 12. Infraestructura de lectura RST (1.2.1, §62 a §76)
 
@@ -325,7 +341,8 @@ Diferencial sobre `docs/source` (2026-11-28, `267451a` frente al árbol de esta 
 - El lector Markdown interpreta el subconjunto que fija el contrato del verificador (encabezados ATX, lista de cabecera, listas en la columna 0, tablas con barras, marcas HTML), no CommonMark ni MyST; la construcción interpreta lo publicado. Una tabla Markdown es inválida solo si su separador no tiene tantas celdas como el encabezado (regla de GitHub): `SUP-U06` de `requirements/supplementary-specification.md` tiene una celda de más, que GitHub descarta y el verificador conserva.
 - El lector RST usa docutils con sustitutos de `toctree`, `glossary`, `code-block`, `literalinclude`, `mermaid`, `only` y de los roles `ref`, `doc`, `term`: conserva el destino, no lo resuelve. Cualquier otra directiva o rol, y todo aviso de docutils, rehúsa.
 - La marca de estado de un flujo en RST es un literal (``` ``[estado: …]`` ```); con comillas simples es una referencia de título y no cuenta (prueba negativa). Es una decisión de representación que el estándar RST (§7, R14) aún no fija con esa precisión: dependencia anotada para la revisión normativa.
-- Condiciones del estándar RST que el lector no impone todavía: R1 (forma de los subrayados), R2 (campos obligatorios por familia), R3 (etiqueta de documento), R6 (exigir `list-table` en vez de otra tabla), R15 (tablas de rejilla). El lector las acepta sin error.
+- Condiciones del estándar RST: el lector acepta cualquier forma válida de docutils; desde la 1.3.0, D3 (con `rst_standard.py`) comprueba en cada documento propio en RST la parte automática de R1, R2, R3, R6 y R15 (§15.2). Lo que no admite criterio automático (campos por familia, estabilidad de la etiqueta al mover, tablas de catálogo fuera de marcas, números citados) queda en revisión o en la comparación de la conversión.
+- El lector RST conserva `:download:` (1.3.0) como referencia `download`; D3 exige que el archivo exista.
 
 ### 12.5 Compatibilidad durante la transición (§74)
 
@@ -357,3 +374,86 @@ Población: las 11 filas del §6 más una encontrada en esta instrucción (fila 
 - `scripts/` conserva S1 y S2: son órdenes que opera quien instala o valida el producto, citadas por el producto (S1) o por el evaluador (S2). No se trasladó nada más a `tools/`.
 - Ningún mecanismo propio necesita los clones de Thyrox, Kaupamex o Sphinx: las pruebas usan fixtures en `tests/` y carpetas temporales; I1 solo lee un clon cuando se le pasa con `--repository`. El lector RST usa docutils y la construcción Sphinx, dependencias declaradas en `uv.lock`; `types-docutils` (0.21) se añadió al grupo `dev` para el gate `types`.
 - FFmpeg: las 12 pruebas que dependen de ffmpeg llevan el marcador `ffmpeg` (regla en `tests/populations.py`) y se cuentan aparte; la adquisición reproducible con S1 está en el [modelo de verificación, §12.6](../quality/verification-model.md#126-ffmpeg-116).
+
+## 15. Conversión a RST: mecanismos y condiciones (1.3.0, §63 a §69, §83 a §87, §91, §100)
+
+Hechos medidos el 2026-11-28 en la rama `ws/rsttools` (raíz `docs/source` de la rama de trabajo integrada en `951c7cf`), con las órdenes citadas. Ningún documento canónico se convirtió en el repositorio: la conversión real la hace la coordinación por lotes.
+
+### 15.1 Convertidor (D8): elección y límites (§40, §83, §87)
+
+| Alternativa | Comprobado | Resultado |
+|---|---|---|
+| pandoc 3.1.3 (`-f gfm -t rst --wrap=none`) más un filtro | Sobre `requirements/use-cases/uc-01-…`: 11 líneas de tabla de rejilla (`+---`, R15), título sin línea encima (R1), lista de cabecera como viñetas (R2), 7 enlaces con destino `.md` | El filtro tendría que reescribir encabezados, tablas, campos, enlaces, marcas y bloques `{toctree}`: sería el convertidor. pandoc no está en `uv.lock` (no reproducible en el entorno fijado) y su lectura de Markdown no es la de MyST |
+| Árbol de `markdown-it` con la configuración de MyST (`myst_parser.parsers.mdit.create_md_parser`, `colon_fence`) | Las 178 conversiones del piloto (§15.5) | **Elegida** (`IMPLEMENT` sobre `PRESERVE` del analizador): interpreta lo que hoy se publica, está fijado en `uv.lock` y produce directamente la forma del estándar |
+
+Forma producida y reglas: docstring de `convert_markdown.py`. Etiquetas con el esquema de la [estrategia documental, §19](documentation-strategy.md) (`slug_label`, parametrizable con `--label-scheme`): en el piloto, las 607 etiquetas de `quality/experiments/rst-label-map.csv` marcadas para convertir aparecen todas, más 15 de anclas citadas por documentos cambiados después de generar esa tabla (conviene regenerarla sobre el árbol que se convierta). Instrumento **de migración**: tiene pruebas suficientes para su contrato (18), no es gate y su retirada la decide la coordinación al terminar.
+
+**Límites declarados.** RST no anida marcas en línea: el código o la cursiva dentro de una negrita o de un enlace pasan a texto de esa negrita o de ese enlace, y una negrita que contiene un enlace se parte alrededor de él (se pierde el realce del texto del enlace, no la referencia: 23 diferencias aceptadas del piloto, categoría S1). `***x***` conserva la marca exterior (1, S4). Un literal en línea no puede empezar ni terminar con espacio: el espacio queda fuera del literal. Una tabla con encabezado y sin filas no es representable con `list-table`.
+
+**Defectos de origen que rehúsa** (código 2, sin escribir): filas con más celdas que el encabezado (la publicación las recorta; el verificador las conserva), líneas de tabla sin fila separadora (la publicación las muestra como párrafo), texto pegado a una tabla (la publicación lo convierte en fila) y marcadores `<x>` que markdown-it toma por HTML (la publicación no los muestra; `<s>` tacha el texto). Sobre el árbol integrado: 12 avisos en 11 documentos (`convert_markdown --dry-run`, código 2). Los dos de documentos de esta autoridad se corrigieron en `2d48408`; las correcciones de los demás se entregan como propuesta a la coordinación.
+
+### 15.2 Condiciones R1, R2, R3, R6, R14 y R15 (§64)
+
+Significado: [estándar de representación RST, §16](../standards/rst-representation.md#16-condiciones-y-verificación). Ninguna era observable antes: 0 documentos propios en RST.
+
+| Id | Responsabilidad | Necesidad | Aplicabilidad | Mecanismo | Limitación | Verificación | Artefactos | Dependencia de la conversión |
+|---|---|---|---|---|---|---|---|---|
+| R1 | Quien convierte o escribe RST; D3 | Una forma de encabezado para que los niveles y la comparación sean fiables | Documentos propios en RST | D8 la produce; D3 (`rst_standard._r1`) la comprueba sobre el subrayado de cada encabezado del árbol | No examina encabezados de archivos incluidos | Automática integrada (gate `docs`) | Todos los `.rst` propios | Rige desde el primer `.rst`; el piloto: 0 problemas |
+| R2 | Ídem | Metadatos visibles y leídos por los verificadores | Ídem | D8 convierte la lista de cabecera en campos; D3 comprueba que la lista de campos sigue al título y que no hay `.. meta::` | Qué campos exige cada familia: la familia no consta en el documento | Automática (posición, `meta`); revisión (campos por familia) | Ídem | Ídem |
+| R3 | Ídem | Identidad que sobrevive a los movimientos | Ídem | D8 pone la etiqueta del documento; D3 comprueba que existe antes del título | Su estabilidad al mover no es observable en un solo árbol | Automática (existencia); revisión o comparación de etiquetas antes y después del traslado (estabilidad) | Ídem | La etiqueta se fija al convertir; el traslado posterior no la cambia |
+| R6 | Ídem | Una forma de tabla para el lector y los generadores | Tablas leídas por verificadores o generadores | D8 escribe toda tabla como `list-table`; D3 exige `list-table` en las secciones generadas | Las tablas de catálogo fuera de marcas no se distinguen por sí mismas | Automática en secciones generadas; comparación estructural (D9) para los catálogos convertidos | Catálogos de requisitos, matriz de cumplimiento, vistas | Ídem |
+| R14 | Quien convierte; D9 | Los pasos citados por número y las marcas `[estado: …]` deben conservarse | Listas numeradas citadas; marcas leídas por el verificador | D8 escribe números explícitos y las marcas como literal; D9 compara números y textos de cada lista y el modelo de requisitos | «Cuando otro texto cita el número» es semántico | Automática por equivalencia al convertir; revisión para listas nuevas con `#.` | Casos de uso (pasos, criterios, flujos) | Solo al convertir o editar |
+| R15 | Quien convierte o escribe RST; D3 | Tablas comparables en un diff | Documentos propios en RST | D8 no las produce; D3 rechaza bordes `+---+` fuera de bloques literales | — | Automática integrada | Todos los `.rst` propios | Rige desde el primer `.rst` |
+
+Controles de anulación de R1, R2, R3, R6 y R15: [modelo de verificación, §13](../quality/verification-model.md#13-conversión-a-rst-130).
+
+### 15.3 Generador I2 (§65)
+
+| Atributo | Hecho |
+|---|---|
+| Responsabilidad | Inventario del predecesor y matriz de disposición hacia ehangor (instrucción 1.0.0) |
+| Autoridad de entrada | Árbol del commit `d40f2d1` de `queued-media-downloader` y el árbol de trabajo de ehangor |
+| Consumidores | Ninguno automático (`git grep`: ni V1 ni pruebas); su salida es `project-management/succession/predecessor-inventory.md`, registro histórico |
+| Formato actual | Markdown escrito directamente (no usa `generated_sections`) |
+| Reproducibilidad | Ejecutado el 2026-11-28 contra `/tmp/queued-media-downloader` (solo lectura) con `--output` en `/tmp`: termina con 0, pero 13 archivos quedan sin destino y la salida difiere en 107 líneas del registro publicado (`diff`); no reproduce el registro porque el árbol de ehangor cambió después |
+| Necesidad de salida RST | Ninguna: la matriz de disposición documental declara `NONE` para el registro (se conserva en Markdown, `document-disposition.csv`) |
+| Disposición | Su responsabilidad terminó con la 1.0.0 y no puede regenerar su propio registro: no se mantiene por su existencia. Propuesta a su responsable (`tools/research/` no es de esta autoridad): retirar el generador (`REMOVE`, recuperable en `git show 951c7cf:tools/research/predecessor_disposition.py`) y conservar su salida como registro |
+
+### 15.4 Comparación estructural (D9; §67, §68, §85, §86)
+
+Reutiliza `test_markdown_rst_equivalence.py` (V4 `snapshot` y `differences`) para el modelo de requisitos y la amplía a todos los documentos con dos niveles más: lo que leen los lectores de los verificadores y la secuencia de bloques de cada documento (narrativos incluidos). Dimensiones del §67: identidad (título, etiquetas por destino), estado y campos, texto (sin marcas), relaciones y referencias (por destino neutral), flujos, criterios y restricciones (modelo de requisitos y listas numeradas), procedencia (sin sufijo), orden y cardinalidad (secuencias, no conjuntos), recursos (`:download:`, código, diagramas). Rehúsa ante cualquier nodo que no sabe comparar; una aceptación sin diferencia correspondiente hace fallar.
+
+### 15.5 Piloto sin tocar el repositorio (§89)
+
+Copia de `docs/`, `tools/`, `README.md`, `LICENSE` y `third_party/ffmpeg/SOURCE.md` en `/tmp/pilot130/repo`; correcciones de origen propuestas aplicadas a la copia; conversión de las 178 filas `CONVERT` de la matriz de disposición; `conf.py` copiado sin cambios (ya lee `.md` y `.rst`). Evidencia estructurada y guiones: `/tmp/ev130/rsttools-pilot-evidence.json` y `/tmp/ev130/rsttools/` (fuera del repositorio).
+
+| Comprobación sobre la copia | Código | Resultado |
+|---|---|---|
+| `convert_markdown --paths <178>` | 0 | 178 convertidos, 1 adaptado (`README.md`) |
+| `check_links` | 0 | 0 rotos; 11 de terceros (como antes) |
+| `check_requirements_model` | 0 | 43 UC, 41 especificaciones, 41 flujos básicos, 396 alternativos y de excepción, 213 pasos, 133 FR, 137 criterios, 55 BR, 76 SUP, 28 D, 42 R |
+| `check_compliance` | 0 | 545 obligaciones, 545 aplicables |
+| `check_toctree` | 0 | 0 rotas, 0 huérfanos, 237 de 237 alcanzables |
+| `compare_conversion` frente a la copia corregida | 0 | 237 documentos (178 `.md`→`.rst`, 59 de terceros sin cambio), 69 984 bloques, 0 diferencias no aceptadas, 52 aceptadas (23 S1, 1 S4: límites del §15.1; 28 artefactos del lector Markdown: negrita con marcas interiores o dentro de código, enlace dentro de código, tabla o lista dentro de un elemento) |
+| `requirements_sources` frente al Markdown original | 1 | 1 diferencia: SUP-U06 muestra el texto que la corrección de su barra hace visible |
+| `sphinx-build -E -W --keep-going` | 0 | 0 avisos |
+| Lote mixto (`requirements/`, `requirements/use-cases/`, `analysis/`: 58 convertidos, 57 Markdown adaptados; árbol de `9f2b0e9`) | 0 | Enlaces, requisitos, cumplimiento, comparación y construcción con `-W`: sin problemas ni avisos |
+
+Orden de un lote (sobre la raíz futura): `uv run python -m tools.documentation.convert_markdown --documentation-root doc --paths <rutas relativas a doc>`; comparación: `uv run python -m tools.documentation.compare_conversion --root <copia previa> --documentation-root doc --compare-root . --compare-documentation-root doc --accept <aceptaciones> --json <evidencia>`.
+
+### 15.6 MyST (§91)
+
+| Dependencia | Dónde | Qué haría falta para retirarla |
+|---|---|---|
+| Extensión `myst_parser`, `myst_heading_anchors`, `myst_heading_slug_func`, `myst_enable_extensions = ["colon_fence"]` | `conf.py` | Ningún documento de la construcción en Markdown |
+| Gancho `source-read` de bloques ```` ```mermaid ```` | `conf.py` | Ídem (en RST el convertidor escribe `.. mermaid::`) |
+| 59 documentos de terceros (`knowledge-base/references/`) y `succession/predecessor-inventory.md` | Raíz documental (`NONE` en la matriz de disposición) | **Necesidad vigente**: se construyen en Markdown (R13). Retirar MyST exige sacarlos de la construcción o presentarlos de otro modo; es decisión de la coordinación |
+| `myst-parser==4.0.1` (y `markdown-it-py`, `mdit-py-plugins`) | `pyproject.toml` (grupo `docs`), `uv.lock`; `run_checks.TOOLS` | Lo anterior, y retirar D8 y D9, que usan su analizador |
+| Lector Markdown, sufijo `.md` y `(x)=` | `markdown_reader.py`, `source_documents.SUFFIXES`, `check_links`, `check_toctree` (bloques `{toctree}`) | Raíz sin Markdown propio (estrategia documental, §5) |
+| Pruebas con MyST | `test_check_toctree.py`, `test_documentation_build.py`, `test_sphinx_build.py` (diagramas), fixtures `markdown/` | Se adaptan o retiran con lo anterior |
+
+No se retira en esta ejecución.
+
+### 15.7 Separación de `iteration_plan.py` y `decision_register.py` (§100)
+
+No es necesaria por la conversión: los dos módulos leen la estructura común (V4), no el formato, y en el piloto el verificador da OK sobre el plan de E3 y el registro de decisiones en RST, con las mismas filas (`tables` del modelo de requisitos, 0 diferencias). Su traslado sigue diferido por responsable (§11); no se hizo.

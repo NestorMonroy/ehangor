@@ -1,7 +1,7 @@
 # Modelo de verificación
 
 - **Responsabilidad:** inventariar los verificadores de ehangor y los candidatos, fijar los criterios con que se cualifican, analizar el contrato de veredictos, separar los niveles de verificación y convertir las lecciones aprendidas en controles.
-- **Estado:** instrucción ehangor 1.1.0 (§51 a §57), 2026-11-27; ampliado en la 1.1.1 (§76 a §80) con la política de evidencia (§9) y los controles de esta instrucción (§10). Los códigos de salida citados se **midieron** en este entorno con las versiones de `uv.lock`, salvo donde se indica. Ampliado en la 1.2.0 (§51 a §54, §82, §91, §94 a §100, §104, §105) con la infraestructura de verificación (§11), y en la 1.2.1 (§62 a §76, §108 a §116) con la lectura RST, la equivalencia Markdown-RST, los controles nuevos y la clasificación de las pruebas que dependen de ffmpeg (§12).
+- **Estado:** instrucción ehangor 1.1.0 (§51 a §57), 2026-11-27; ampliado en la 1.1.1 (§76 a §80) con la política de evidencia (§9) y los controles de esta instrucción (§10). Los códigos de salida citados se **midieron** en este entorno con las versiones de `uv.lock`, salvo donde se indica. Ampliado en la 1.2.0 (§51 a §54, §82, §91, §94 a §100, §104, §105) con la infraestructura de verificación (§11), y en la 1.2.1 (§62 a §76, §108 a §116) con la lectura RST, la equivalencia Markdown-RST, los controles nuevos y la clasificación de las pruebas que dependen de ffmpeg (§12). Ampliado en la 1.3.0 (§63 a §69, §83 a §87, §102, §123), 2026-11-28, con la conversión a RST (§13) y los controles de los diagramas (§12.4).
 - **Relación:** el caso de desarrollo fija las verificaciones obligatorias ([caso de desarrollo](../engineering/development-case.md)); este documento explica qué garantiza cada una y qué no.
 
 ## 1. Inventario de verificadores
@@ -15,7 +15,10 @@
 | `tools/requirements/check_requirements_model.py` | Coherencia del modelo de requisitos (especificaciones, identificadores, matrices generadas, diseño, plan, decisiones y trazabilidad), en Markdown o RST | Propio | Vigente, gate `requirements`; el cumplimiento salió en la 1.2.0 y los enlaces en la 1.2.1 |
 | `tools/requirements/requirements_sources.py` | Extracción de los artefactos del modelo desde la estructura común; comparación de dos raíces documentales | Propio (1.2.1) | Biblioteca de V2; orden de comparación bajo demanda (0, 1, 2) |
 | `tools/documentation/check_links.py` | Enlaces, anclas, etiquetas y términos en Markdown y RST, y `README.md` | Propio (1.2.1, separado de V2) | Vigente, gate `docs` |
-| `tools/documentation/check_report_identity.py` | Ningún informe narrativo identificado por versión o fecha | Propio (1.2.1, agente de registros) | Vigente, gate `docs` desde la 1.2.1 |
+| `tools/documentation/check_report_identity.py` | Ningún informe narrativo identificado por versión o fecha | Propio (1.2.1, agente de registros) | Vigente, gate `docs` desde la 1.2.1; excluye `_build/` desde la 1.3.0 |
+| `tools/documentation/diagrams/check_diagrams.py` | Cada fuente PlantUML con su SVG válido, sellado y al día, sin Java | Propio (1.3.0, agente de diagramas) | Vigente, gate `docs` |
+| `tools/documentation/rst_standard.py` (desde `check_links.py`) | Parte automática de R1, R2, R3, R6 y R15 del estándar RST | Propio (1.3.0) | Vigente, gate `docs`; hoy sin documentos RST propios |
+| `tools/documentation/compare_conversion.py` | Equivalencia estructural de una raíz antes y después de convertir (lectores, bloques, modelo de requisitos) | Propio (1.3.0) | Bajo demanda en cada lote (0, 1, 2); no es gate |
 | `tools/governance/check_compliance.py` | Matriz de cumplimiento de las instrucciones operativas | Propio (1.2.0, separado del anterior) | Vigente, gate `requirements` |
 | `sphinx-build -E -W --keep-going` | Construcción de la documentación, sin avisos propios | Propio (configuración) | Vigente, gate `docs` |
 | `pytest` | Pruebas del producto y de los verificadores | Propio | Vigente, gate `tests` |
@@ -362,6 +365,14 @@ Cada pieza nueva se anuló en el árbol de trabajo con un guion fuera del reposi
 | Remolques rechazados | Desactivado | 4 de 13 | 13 |
 | Remolque de sesión fuera del último párrafo rechazado por su nombre genérico (coordinación, reauditoría de la 1.2.1) | Patrón `[a-z]+-session` retirado | 1 de 14 | 14 |
 | El registro de docutils se restaura también si el analizador falla (coordinación, 1.2.1) | Restauración solo en la salida normal | 1 de 15 | 15 |
+| Fuente vacía entre marcas (1.3.0, agente de diagramas: A1) | Marcas vacías aceptadas | 5 | — |
+| Imagen sin textos visibles (A1bis) | Comprobación retirada | 13 | — |
+| SVG que no corresponde a su fuente (A2) | Correspondencia retirada | 3 | — |
+| Código de salida de Java (A3) | Código ignorado | 1 | — |
+| Graphviz presente (A4) | Sin comprobarlo | 3 | — |
+| Sello del renderizador (A5) | Sin comprobarlo | 9 | — |
+
+Las seis anulaciones de los diagramas las midió el agente de diagramas (fallos de su suite de 72 pruebas, restaurada después); se registran aquí por indicación de la coordinación, sin repetirlas.
 
 Fallo previo: el verificador de `267451a` rehúsa el fixture RST (2, población vacía), termina con traza y 1 ante un Estado ausente o un catálogo ausente, y no informa del motivo de un identificador modificado.
 
@@ -399,3 +410,45 @@ Las 2 omitidas sin build son `test_obtained_build_has_exactly_the_files_of_the_m
 ### 12.7 Configuración examinada y publicación (§112, §113)
 
 La política de identidad de configuraciones (commit examinado, commit de evidencia, commit de publicación) está en el [registro de ejecuciones, §3](../project-management/execution-register.md#3-identidad-de-configuraciones-y-evidencia-posterior); aquí no se repite. Cuando el commit publicado difiere del examinado, la verificación de la diferencia sigue la tabla de su §3.2: se identifica el diff, se clasifica (código, documentación, evidencia) y se repiten las verificaciones que ese tipo de cambio afecta; un cambio documental o solo de evidencia exige los verificadores documentales (gates `requirements` y `docs`), y cualquier cambio de código o de herramientas, las siete. **Desde la 1.2.1 una prueba lee el contenido real de `docs/source/requirements/`** (`test_the_real_documentation_is_read_without_losing_any_item`), así que un cambio documental en esa carpeta repite también `pytest tests/tools/requirements/test_markdown_rst_equivalence.py`; la corrección de la fila documental del registro se propone a su responsable. El hook `pre-push` sigue ejecutando las siete sobre el HEAD que se publica.
+
+## 13. Conversión a RST (1.3.0)
+
+Mecanismos: convertidor D8 (`convert_markdown.py`), comparador D9 (`compare_conversion.py`) y la parte automática del estándar RST en D3 (`rst_standard.py`); contratos y límites en el [inventario de mecanismos, §15](../engineering/mechanism-inventory.md#15-conversión-a-rst-mecanismos-y-condiciones-130-63-a-69-83-a-87-91-100).
+
+### 13.1 Veredictos
+
+| Mecanismo | 0 | 1 | 2 |
+|---|---|---|---|
+| D8 | Convertido o nada que convertir (idempotente) | — | Defecto de origen, enlace o ancla inexistente, etiqueta repetida, construcción no admitida, material de terceros o raíz ausente; no escribe nada |
+| D9 | Equivalentes (con las diferencias aceptadas, cada una con su motivo) | Diferencia no aceptada o aceptación obsoleta | Documento ilegible, nodo o bloque que no sabe comparar, referencia sin destino, artefacto en dos formatos |
+| D3 con `rst_standard.py` | Sin problemas | Enlace roto o incumplimiento de R1, R2, R3, R6 o R15 | Raíz ausente, sin documentos o documento ilegible |
+
+### 13.2 Casos negativos
+
+D8: filas con celdas de más, líneas de tabla sin separador, texto pegado a una tabla, HTML en línea, imagen, bloque HTML, ancla inexistente, destino inexistente, etiquetas repetidas por el esquema, material de terceros (18 pruebas en total, con determinismo, idempotencia, `--dry-run`, lote mixto y el fixture del modelo convertido a un modelo equivalente; más 1 de construcción con `-W` del fixture convertido). D9: cada dimensión alterada (paso, número, campo, celda, código, entrada de `toctree`, referencia, encabezado), documento ausente, nodo desconocido, aviso de docutils, etiqueta sin destino, lista de definiciones accidental, aceptación aplicada y obsoleta, estado de un flujo cambiado (18). `rst_standard.py`: un caso por condición más bloques literales y Markdown (12). D3: `:download:` sin archivo, ancla sola que nombra una etiqueta, etiquetas `(x)=`, ancla en un RST, clase de referencia desconocida (5 nuevas).
+
+### 13.3 Controles de anulación (§123)
+
+Defecto previo: antes de esta ejecución, una referencia de clase desconocida pasaba en D3 sin comprobarse, `:download:` no se leía (el lector rehusaba el documento), una tabla de rejilla o un título sin línea encima no se rechazaban, D4 contaba 420 copias de `doc/_build` como documentos y la matriz de disposición no validaba su columna `conversion`. Cada control se anuló con un guion fuera del repositorio (`/tmp/ev130/rsttools/nullify.py` y `nullify2.py`), se ejecutó la suite del mecanismo, se restauró con `git checkout` y se volvió a ejecutar; ninguna expectativa se cambió.
+
+| Control | Anulación | Fallaron | Restaurado |
+|---|---|---|---|
+| N1 D8 rehúsa filas con celdas de más | Comprobación retirada | 2 de 18 | 18 |
+| N2 D8 etiqueta los encabezados citados | Nunca etiqueta | 4 de 18 | 18 |
+| N3 D8 reescribe los enlaces de los Markdown que quedan | Sin reescritura | 2 de 18 | 18 |
+| N4 D8 protege los comienzos de bloque | Sin protección | 2 de 18 | 18 |
+| N5 D9 compara bloques | Bloques ignorados | 3 de 18 | 18 |
+| N6 D9 compara lo que leen los lectores | Lectores ignorados | 7 de 18 | 18 |
+| N7 D9 rehúsa nodos desconocidos | Se omiten | 2 de 18 | 18 |
+| N8 D9 falla con una aceptación obsoleta | Nunca obsoleta | 1 de 18 | 18 |
+| N9 D3 exige el archivo de `:download:` | Siempre existe | 1 de 17 | 17 |
+| N10 D3 informa una clase de referencia desconocida | Pasa | 1 de 17 | 17 |
+| N11 Lector Markdown: etiquetas `(x)=` | No se leen | 2 de 36 | 36 |
+| N12 a N16 R1, R2, R3, R6, R15 | Cada condición retirada | 3, 2, 2, 1 y 1 de 12 | 12 |
+| N17 Lector RST: primer párrafo del campo | Todos los párrafos | 1 de 19 | 19 |
+| N18 D1: conversión frente al destino | Sin validar | 3 de 17 | 17 |
+| N19 D4: exclusión de `_build/` | Sin excluir | 1 de 24 | 24 |
+
+### 13.4 Evidencia del piloto
+
+Resultados en el [inventario de mecanismos, §15.5](../engineering/mechanism-inventory.md#155-piloto-sin-tocar-el-repositorio-89); registro estructurado `/tmp/ev130/rsttools-pilot-evidence.json` (fuera del repositorio; versionarlo en `quality/experiments/` lo decide la coordinación). La preservación de los lectores se midió también sobre el repositorio: la representación del modelo de requisitos de `docs/source` es idéntica antes y después de los cambios de los lectores (`requirements_sources --json`, comparación de los dos JSON).
