@@ -498,7 +498,7 @@ Reglas comprobables, para documentos propios de ``doc/`` (en la estructura objet
    * - Necesidad (§57)
      - Las instrucciones 1.0.0 a 1.1.1 generaron nombres con la versión de la instrucción (``succession/compliance-1-0-0.md``, corregido) y registros con nombres ambiguos (``succession/final-report.md``, §3); sin criterio escrito, cada instrucción decidiría de nuevo qué es una autoridad y qué es un registro
    * - Alcance
-     - Documentos propios de ``doc/`` (objetivo ``doc/``), registros de evidencia de ``quality/experiments/`` y elementos de configuración del §6. No gobierna el material de terceros más allá de su excepción, ni los nombres de código (los gobiernan ADR-0011 y PEP 8)
+     - Documentos propios de ``doc/`` (raíz desde la instrucción 1.3.0), registros de evidencia de ``quality/experiments/`` y elementos de configuración del §6. No gobierna el material de terceros más allá de su excepción, ni los nombres de código (los gobiernan ADR-0011 y PEP 8)
    * - Autoridad
      - Lo aprueba el Responsable. Lo aplica quien crea, cambia, mueve o retira un producto de trabajo
    * - Fundamentos
