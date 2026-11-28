@@ -20,7 +20,8 @@ Uso, desde la raíz del repositorio:
 Salidas: 0 si el CSV corresponde a la población y cada fila es válida; 1 si
 falta o sobra un archivo, una disposición o una conversión es desconocida, la
 conversión no concuerda con el sufijo del destino (`CONVERT` ⇒ de `.md` a
-`.rst`; `NONE` ⇒ mismo sufijo) o falta un dato obligatorio; 2 (sin veredicto) si no se puede leer la población o está vacía.
+`.rst`; `NONE` ⇒ mismo sufijo) o falta un dato obligatorio; 2 (sin veredicto)
+si no se puede leer la población o está vacía.
 Si el documento de salida contiene las marcas de la sección generada
 `document-disposition` (`<!-- … -->` en Markdown, comentarios `.. …` en RST),
 solo reescribe lo que hay entre ellas, con `generated_sections.py`; la salida
