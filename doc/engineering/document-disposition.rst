@@ -90,79 +90,66 @@ Archivos: **260**.
      - Total
      - ``PRESERVE``
      - ``MOVE``
-     - ``RENAME``
      - ``UPDATE``
    * - (raíz)
      - 4
      - 2
-     - 0
      - 0
      - 2
    * - analysis
      - 7
      - 0
      - 6
-     - 0
      - 1
    * - architecture
      - 45
      - 0
-     - 42
-     - 1
+     - 43
      - 2
    * - business
      - 3
      - 0
      - 2
-     - 0
      - 1
    * - engineering
      - 9
      - 0
      - 8
-     - 0
      - 1
    * - knowledge-base
      - 77
      - 0
      - 75
-     - 0
      - 2
    * - product
      - 3
      - 0
      - 2
-     - 0
      - 1
    * - project-management
      - 20
      - 0
      - 18
-     - 0
      - 2
    * - quality
      - 25
      - 0
      - 24
-     - 0
      - 1
    * - requirements
      - 51
      - 0
      - 50
-     - 0
      - 1
    * - standards
      - 16
      - 0
      - 14
-     - 0
      - 2
    * - **Total**
      - **260**
      - 2
-     - 241
-     - 1
+     - 242
      - 16
 
 .. list-table::
@@ -303,12 +290,12 @@ Archivos: **260**.
      - —
      - 23
      - 16
-     - ``RENAME``
-     - ``doc/glossary.rst``
+     - ``MOVE``
+     - ``doc/architecture/00-vocabulary.rst``
      - ``CONVERTED``
-     - Diccionario canónico convertido en el glosario con la directiva ``glossary`` (1.3.0 §71 ``glossary.rst``; estrategia §12)
-     - Muchas referencias entrantes; definiciones duplicadas si conviven
-     - Todos los términos presentes; ``:term:`` sin avisos
+     - Vocabulario de diseño que fija una palabra por concepto para identificadores y términos del diseño (Parte 0 de la serie de diseño): su responsabilidad no es un glosario terminológico general ni el modelo del dominio (1.3.0, §72, §88). Se conserva en ``architecture/`` y se convierte a RST; no se crea ``glossary.rst`` (1.3.0, §71: no adoptar directorios ni documentos automáticamente). La propuesta anterior (RENAME a ``doc/glossary.rst`` con la directiva ``glossary``) se descartó en la conversión del lote E por ese motivo
+     - Ninguno nuevo: las 44 referencias entrantes conservan su destino
+     - ``check_links`` y construcción con ``-W``
    * - ``architecture/01-architecture.rst``
      - Diseño — Parte 1: arquitectura, dominio y ciclo de vida
      - Canónica

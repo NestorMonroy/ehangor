@@ -604,8 +604,8 @@ Cada área se juzga por contenido real, necesidad, autoridad y relaciones. **No 
      - Primera publicación. Las versiones de instrucciones **no** son versiones del producto
    * - ``glossary.rst``
      - Navegación del vocabulario
-     - ``architecture/00-vocabulary.md``
-     - Ver §12
+     - ``architecture/00-vocabulary.rst``
+     - Ver §12: no se crea en la 1.3.0
      - —
    * - ``authors.rst``, ``faq.rst``, ``support.rst``
      - —
@@ -720,6 +720,8 @@ Ningún diagrama se mueve a ``_static/`` por ser un diagrama: un modelo conserva
      - §5 a §7 del vocabulario (verbos de datos, forma, terceros)
 
 **Propuesta:** al migrar, ``doc/glossary.rst`` **sustituye** al vocabulario con la directiva ``glossary`` (una entrada por término, en secciones por tipo de vocabulario) y los documentos lo citan con ``:term:``. No conviven dos glosarios: el vocabulario se convierte, no se copia. El glosario nombra y define; el modelo conceptual sigue siendo quien relaciona los conceptos.
+
+**Decisión de la 1.3.0 (§71, §84, §88).** La propuesta no se aplicó: el vocabulario se convirtió a RST **en su sitio** (``architecture/00-vocabulary.rst``) y no se creó ``doc/glossary.rst``. Motivos: su responsabilidad es fijar una palabra por concepto para los identificadores y términos del diseño (Parte 0 de la serie de diseño), no un glosario terminológico general; su columna «No usar» y sus secciones por tipo de vocabulario no caben en la directiva ``glossary`` sin reestructurar el contenido, lo que la 1.3.0 prohíbe durante la conversión (§83, §84); y el §71 no obliga a adoptar todos los documentos de la estructura candidata. Un glosario ``glossary`` con ``:term:`` puede crearse cuando el análisis del negocio y del dominio (1.3.0, §156) aporte términos con definición propia; entonces se decidirá su relación con este vocabulario sin duplicar definiciones.
 
 .. _engineering-documentation-strategy-13-navegacion-111-50:
 
@@ -1145,7 +1147,7 @@ La :doc:`matriz </engineering/document-disposition>` se actualizó al árbol rea
    * - ``RENAME``
      - ``CONVERT``
      - 1
-     - ``architecture/00-vocabulary.md`` → ``doc/glossary.rst`` (§12)
+     - ``architecture/00-vocabulary.md`` → ``doc/architecture/00-vocabulary.rst`` (§12: propuesta de glosario no aplicada)
    * - ``MOVE``
      - ``NONE``
      - 79
@@ -1192,7 +1194,7 @@ Los Markdown que siguen siéndolo son los 58 de terceros y el inventario del pre
      - Métodos y mecanismos de ingeniería. ``yt-dlp-update-procedure.md`` sigue aquí: ``operations/`` exige operaciones reales del producto y hay un solo procedimiento; ``dependency-register.md`` sigue aquí hasta decidir ``distribution/`` (D-27)
    * - ``architecture/`` (con ``decisions/``)
      - ``doc/architecture/``
-     - Arquitectura existente y decisiones; el vocabulario sale a ``doc/glossary.rst``
+     - Arquitectura existente y decisiones; el vocabulario se queda en ``architecture/`` (§12)
    * - ``quality/`` (con ``experiments/``)
      - ``doc/quality/``
      - Verificación, experimentación y evidencia
