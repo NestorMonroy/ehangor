@@ -43,7 +43,7 @@ Las verificaciones son: formato, lint, tipos, arquitectura (import-linter), mode
 
 ## Documentación
 
-La documentación está en [`doc/`](doc/index.md) (Markdown con MyST) y se construye con Sphinx y Furo:
+La documentación está en [`doc/`](doc/index.rst) (Markdown con MyST) y se construye con Sphinx y Furo:
 
 ```shell
 uv run sphinx-build -W --keep-going -b html doc doc/_build/html
@@ -54,7 +54,7 @@ uv run sphinx-build -W --keep-going -b html doc doc/_build/html
 | [Negocio](doc/business/index.rst) | Objetivos, modelo de negocio, propuesta de valor y modelo comercial |
 | [Producto](doc/product/index.rst) | Visión y hoja de ruta |
 | [Análisis](doc/analysis/index.rst) | Contexto, actores, procesos, capacidades, dominio y comportamiento |
-| [Requisitos](doc/requirements/index.md) | Reglas, requisitos de negocio, casos de uso, requisitos funcionales y suplementarios, trazabilidad |
+| [Requisitos](doc/requirements/index.rst) | Reglas, requisitos de negocio, casos de uso, requisitos funcionales y suplementarios, trazabilidad |
 | [Arquitectura](doc/architecture/index.rst) | Diseño, arquitectura objetivo y decisiones (ADR) |
 | [Ingeniería](doc/engineering/index.rst) | Caso de desarrollo, dependencias y procedimientos |
 | [Gestión del proyecto](doc/project-management/index.rst) | Gobierno, riesgos, planes, continuidad y sucesión |

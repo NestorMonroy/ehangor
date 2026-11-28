@@ -1107,17 +1107,17 @@ Archivos: **260**.
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``index.md``
+   * - ``index.rst``
      - Índice de la documentación
      - Índice
-     - Markdown
+     - reStructuredText
      - No declarado en la cabecera
-     - ``README.md``, ``tests/tools/documentation/test_check_links.py``, ``tests/tools/documentation/test_compare_conversion.py``, ``tests/tools/documentation/test_convert_markdown.py``, ``tests/tools/documentation/test_document_disposition.py``
+     - ``README.md``, ``tests/tools/documentation/test_check_links.py``, ``tests/tools/documentation/test_compare_conversion.py``, ``tests/tools/documentation/test_convert_markdown.py``, ``tests/tools/documentation/test_document_disposition.py``, ``tests/tools/documentation/test_rst_standard.py``
      - 2
      - 9
      - ``UPDATE``
      - ``doc/index.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Índice: se traslada, se convierte y su ``toctree`` se revisa (1.3.0 §75; estrategia §13)
      - Documentos huérfanos
      - Construcción con ``-W``: 0 huérfanos
@@ -2885,717 +2885,717 @@ Archivos: **260**.
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``requirements/business-requirements.md``
+   * - ``requirements/business-requirements.rst``
      - Catálogo canónico de los requisitos de negocio (BReq): por qué existe ehangor y qué debe lograr, de forma medible, en el nivel 2 de la jerarquía.
      - Canónica
-     - Markdown
+     - reStructuredText
      - Todos candidatos, identificados en la instrucción ehangor 1.0.0 (§29) a partir de la …
      - —
      - 6
-     - 2
+     - 1
      - ``MOVE``
      - ``doc/requirements/business-requirements.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - Ruta fija en el verificador
      - Mismas poblaciones y tablas generadas del verificador antes y después
-   * - ``requirements/business-rules.md``
+   * - ``requirements/business-rules.rst``
      - Reglas de negocio
      - Canónica
-     - Markdown
+     - reStructuredText
      - No declarado en la cabecera
-     - —
+     - ``tests/tools/requirements/test_rst_negative_cases.py``
      - 47
-     - 5
+     - 4
      - ``MOVE``
      - ``doc/requirements/business-rules.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - Ruta fija en el verificador
      - Mismas poblaciones y tablas generadas del verificador antes y después
-   * - ``requirements/failure-conditions.md``
+   * - ``requirements/failure-conditions.rst``
      - Autoridad única sobre qué condiciones impiden o interrumpen una descarga, a qué alcanzan y qué garantiza el producto ante cada una. Los casos de uso enlazan …
      - Canónica
-     - Markdown
+     - reStructuredText
      - No declarado en la cabecera
      - —
-     - 14
-     - 3
+     - 13
+     - 2
      - ``MOVE``
      - ``doc/requirements/failure-conditions.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``requirements/functional-requirements.md``
+   * - ``requirements/functional-requirements.rst``
      - Catálogo de los requisitos funcionales (FR) derivados de los casos de uso.
      - Canónica
-     - Markdown
+     - reStructuredText
      - Primera derivación, instrucción ehangor 1.0.0 (2026-11-27); cualificación preliminar del …
-     - ``tests/tools/requirements/test_markdown_rst_equivalence.py``
+     - —
      - 10
-     - 4
+     - 3
      - ``MOVE``
      - ``doc/requirements/functional-requirements.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - Ruta fija en el verificador
      - Mismas poblaciones y tablas generadas del verificador antes y después
-   * - ``requirements/index.md``
+   * - ``requirements/index.rst``
      - Índice de requirements
      - Índice
-     - Markdown
+     - reStructuredText
      - No declarado en la cabecera
      - ``README.md``
      - 3
      - 1
      - ``UPDATE``
      - ``doc/requirements/index.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Índice: se traslada, se convierte y su ``toctree`` se revisa (1.3.0 §75; estrategia §13)
      - Documentos huérfanos
      - Construcción con ``-W``: 0 huérfanos
-   * - ``requirements/requirements-analysis.md``
+   * - ``requirements/requirements-analysis.rst``
      - Razonamiento y evidencia del modelo de requisitos. Los requisitos están en sus artefactos: modelo de casos de uso, reglas de negocio, especificación …
      - Canónica
-     - Markdown
+     - reStructuredText
      - No declarado en la cabecera
      - —
-     - 35
      - 14
+     - 13
      - ``MOVE``
      - ``doc/requirements/requirements-analysis.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - Ruta fija en el verificador
      - Mismas poblaciones y tablas generadas del verificador antes y después
-   * - ``requirements/requirements-classification.md``
+   * - ``requirements/requirements-classification.rst``
      - Clasificar las reglas de negocio con los cinco tipos y su modalidad (§28 de la instrucción) y los requisitos suplementarios en RNF, restricciones y funciones …
      - Canónica
-     - Markdown
+     - reStructuredText
      - Clasificación propuesta en la instrucción ehangor 1.0.0 (2026-11-27), pendiente de …
      - —
      - 10
-     - 4
+     - 3
      - ``MOVE``
      - ``doc/requirements/requirements-classification.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``requirements/supplementary-specification.md``
+   * - ``requirements/supplementary-specification.rst``
      - Especificación complementaria
      - Canónica
-     - Markdown
+     - reStructuredText
      - No declarado en la cabecera
      - —
      - 12
      - 27
      - ``MOVE``
      - ``doc/requirements/supplementary-specification.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - Ruta fija en el verificador
      - Mismas poblaciones y tablas generadas del verificador antes y después
-   * - ``requirements/traceability.md``
+   * - ``requirements/traceability.rst``
      - Navegar de las necesidades a la evidencia y de la evidencia a las necesidades; registrar la completitud del análisis y las solicitudes y hallazgos de la …
      - Canónica
-     - Markdown
+     - reStructuredText
      - Establecida en la instrucción ehangor 1.0.0 (§35, §54 a §57)
-     - —
-     - 9
-     - 31
+     - ``tests/tools/requirements/test_markdown_rst_equivalence.py``
+     - 6
+     - 30
      - ``MOVE``
      - ``doc/requirements/traceability.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - Ruta fija en el verificador
      - Mismas poblaciones y tablas generadas del verificador antes y después
-   * - ``requirements/use-case-model.md``
+   * - ``requirements/use-case-model.rst``
      - Modelo de casos de uso
      - Canónica
-     - Markdown
+     - reStructuredText
      - No declarado en la cabecera
-     - ``tests/tools/requirements/fixtures/markdown/README.md``, ``tests/tools/requirements/test_check_requirements_model.py``
+     - ``tests/tools/requirements/fixtures/rst/README.md``
      - 11
      - 49
      - ``MOVE``
      - ``doc/requirements/use-case-model.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - Ruta fija en el verificador
      - Mismas poblaciones y tablas generadas del verificador antes y después
-   * - ``requirements/use-cases/uc-01-install-and-verify-environment.md``
+   * - ``requirements/use-cases/uc-01-install-and-verify-environment.rst``
      - UC-01: Instalar y verificar el entorno
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptado (Responsable, 2026-11-26); pasos 1 y 6 y flujos A1, A2, A4 y A5 revisados el …
      - —
      - 2
      - 11
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-01-install-and-verify-environment.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-02-enqueue-media.md``
+   * - ``requirements/use-cases/uc-02-enqueue-media.rst``
      - UC-02: Encolar contenido
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptado (Responsable, 2026-11-26)
      - —
      - 3
      - 5
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-02-enqueue-media.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-03-download-single-media.md``
+   * - ``requirements/use-cases/uc-03-download-single-media.rst``
      - UC-03: Descargar un contenido
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptado (Responsable, 2026-11-26)
      - —
      - 4
-     - 11
+     - 10
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-03-download-single-media.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-04-expand-playlist.md``
+   * - ``requirements/use-cases/uc-04-expand-playlist.rst``
      - UC-04: Expandir una playlist
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptado (Responsable, 2026-11-26)
      - —
      - 2
      - 5
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-04-expand-playlist.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-05-cancel-job.md``
+   * - ``requirements/use-cases/uc-05-cancel-job.rst``
      - UC-05: Cancelar un job
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptado (Responsable, 2026-11-26)
      - —
      - 3
-     - 6
+     - 5
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-05-cancel-job.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-06-recover-and-resume-queue.md``
+   * - ``requirements/use-cases/uc-06-recover-and-resume-queue.rst``
      - UC-06: Recuperar la cola y reanudar descargas
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptado (Responsable, 2026-11-26)
      - —
      - 3
      - 5
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-06-recover-and-resume-queue.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-07-retry-job.md``
+   * - ``requirements/use-cases/uc-07-retry-job.rst``
      - UC-07: Reintentar un job
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptado (Responsable, 2026-11-26)
      - —
      - 2
      - 3
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-07-retry-job.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-08-list-jobs.md``
+   * - ``requirements/use-cases/uc-08-list-jobs.rst``
      - UC-08: Listar jobs
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptado (Responsable, 2026-11-26)
      - —
      - 2
      - 1
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-08-list-jobs.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-09-show-job.md``
+   * - ``requirements/use-cases/uc-09-show-job.rst``
      - UC-09: Ver un job
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptado (Responsable, 2026-11-26)
      - —
      - 2
      - 1
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-09-show-job.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-10-purge-finished-jobs.md``
+   * - ``requirements/use-cases/uc-10-purge-finished-jobs.rst``
      - UC-10: Purgar jobs terminados
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptado (Responsable, 2026-11-26)
      - —
      - 2
-     - 5
+     - 4
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-10-purge-finished-jobs.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-11-preserve-jobs-under-external-conditions.md``
+   * - ``requirements/use-cases/uc-11-preserve-jobs-under-external-conditions.rst``
      - UC-11: Preservar los jobs ante condiciones externas
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptado (Responsable, 2026-11-26)
      - —
      - 8
-     - 5
+     - 4
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-11-preserve-jobs-under-external-conditions.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-14-control-queue-execution.md``
+   * - ``requirements/use-cases/uc-14-control-queue-execution.rst``
      - UC-14: Controlar temporalmente la ejecución de la cola
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptado (Responsable, 2026-11-26)
      - —
      - 4
-     - 3
+     - 2
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-14-control-queue-execution.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-15-inspect-media-before-enqueueing.md``
+   * - ``requirements/use-cases/uc-15-inspect-media-before-enqueueing.rst``
      - UC-15: Consultar un contenido antes de encolarlo
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptado (Responsable, 2026-11-26)
      - —
      - 1
      - 1
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-15-inspect-media-before-enqueueing.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-16-prepare-a-diagnostic-report.md``
+   * - ``requirements/use-cases/uc-16-prepare-a-diagnostic-report.rst``
      - UC-16: Preparar un informe de diagnóstico
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptado (Responsable, 2026-11-26)
      - —
      - 1
      - 0
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-16-prepare-a-diagnostic-report.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-17-preserve-work-under-storage-failures.md``
+   * - ``requirements/use-cases/uc-17-preserve-work-under-storage-failures.rst``
      - UC-17: Preservar el trabajo ante fallos de almacenamiento
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptado (Responsable, 2026-11-26)
      - —
      - 7
-     - 2
+     - 1
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-17-preserve-work-under-storage-failures.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-18-manage-download-profiles.md``
+   * - ``requirements/use-cases/uc-18-manage-download-profiles.rst``
      - UC-18: Administrar perfiles de descarga
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptado (Responsable, 2026-11-26)
      - —
      - 2
-     - 3
+     - 2
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-18-manage-download-profiles.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-19-manage-authorized-access-profiles.md``
+   * - ``requirements/use-cases/uc-19-manage-authorized-access-profiles.rst``
      - UC-19: Administrar perfiles de acceso autorizado
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptado (Responsable, 2026-11-26)
      - —
      - 2
-     - 2
+     - 1
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-19-manage-authorized-access-profiles.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-20-manage-application-configuration.md``
+   * - ``requirements/use-cases/uc-20-manage-application-configuration.rst``
      - UC-20: Administrar la configuración
      - Canónica
-     - Markdown
-     - Aceptado (Responsable, 2026-11-26)
-     - —
-     - 3
-     - 2
-     - ``MOVE``
-     - ``doc/requirements/use-cases/uc-20-manage-application-configuration.rst``
-     - ``CONVERT``
-     - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
-     - El verificador lee el directorio y su patrón de nombre
-     - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-21-schedule-queue-execution.md``
-     - UC-21: Programar la ejecución de la cola
-     - Canónica
-     - Markdown
-     - Aceptado (Responsable, 2026-11-26)
-     - —
-     - 2
-     - 2
-     - ``MOVE``
-     - ``doc/requirements/use-cases/uc-21-schedule-queue-execution.rst``
-     - ``CONVERT``
-     - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
-     - El verificador lee el directorio y su patrón de nombre
-     - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-22-export-and-import-queue.md``
-     - UC-22: Exportar e importar la cola y el historial
-     - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptado (Responsable, 2026-11-26)
      - —
      - 1
-     - 2
+     - 1
      - ``MOVE``
-     - ``doc/requirements/use-cases/uc-22-export-and-import-queue.rst``
-     - ``CONVERT``
+     - ``doc/requirements/use-cases/uc-20-manage-application-configuration.rst``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-23-back-up-and-restore-queue.md``
+   * - ``requirements/use-cases/uc-21-schedule-queue-execution.rst``
+     - UC-21: Programar la ejecución de la cola
+     - Canónica
+     - reStructuredText
+     - Aceptado (Responsable, 2026-11-26)
+     - —
+     - 2
+     - 1
+     - ``MOVE``
+     - ``doc/requirements/use-cases/uc-21-schedule-queue-execution.rst``
+     - ``CONVERTED``
+     - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
+     - El verificador lee el directorio y su patrón de nombre
+     - Mismas poblaciones del verificador antes y después
+   * - ``requirements/use-cases/uc-22-export-and-import-queue.rst``
+     - UC-22: Exportar e importar la cola y el historial
+     - Canónica
+     - reStructuredText
+     - Aceptado (Responsable, 2026-11-26)
+     - —
+     - 1
+     - 1
+     - ``MOVE``
+     - ``doc/requirements/use-cases/uc-22-export-and-import-queue.rst``
+     - ``CONVERTED``
+     - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
+     - El verificador lee el directorio y su patrón de nombre
+     - Mismas poblaciones del verificador antes y después
+   * - ``requirements/use-cases/uc-23-back-up-and-restore-queue.rst``
      - UC-23: Respaldar y restaurar la cola
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptado (Responsable, 2026-11-26)
      - —
      - 1
      - 0
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-23-back-up-and-restore-queue.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-24-retrieve-supplementary-media-information.md``
+   * - ``requirements/use-cases/uc-24-retrieve-supplementary-media-information.rst``
      - UC-24: Obtener la información complementaria de un contenido
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptado (Responsable, 2026-11-26)
      - —
      - 2
      - 1
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-24-retrieve-supplementary-media-information.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-25-manage-downloaded-media.md``
+   * - ``requirements/use-cases/uc-25-manage-downloaded-media.rst``
      - UC-25: Administrar los resultados descargados
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptado (Responsable, 2026-11-26)
      - —
      - 4
-     - 2
+     - 1
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-25-manage-downloaded-media.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-26-verify-downloaded-media.md``
+   * - ``requirements/use-cases/uc-26-verify-downloaded-media.rst``
      - UC-26: Verificar los resultados descargados
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptado (Responsable, 2026-11-26)
      - —
      - 1
      - 1
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-26-verify-downloaded-media.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-27-manage-media-dependencies.md``
+   * - ``requirements/use-cases/uc-27-manage-media-dependencies.rst``
      - UC-27: Administrar las dependencias multimedia
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptado (Responsable, 2026-11-26)
      - —
      - 3
      - 0
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-27-manage-media-dependencies.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-28-receive-operational-notifications.md``
+   * - ``requirements/use-cases/uc-28-receive-operational-notifications.rst``
      - UC-28: Recibir avisos operativos
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptado (Responsable, 2026-11-26)
      - —
      - 2
-     - 2
+     - 1
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-28-receive-operational-notifications.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-29-modify-pending-jobs.md``
+   * - ``requirements/use-cases/uc-29-modify-pending-jobs.rst``
      - UC-29: Modificar jobs no terminados
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptado (Responsable, instrucción 2.6.0; propuesto en la 2.5.0)
      - —
      - 1
-     - 2
+     - 1
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-29-modify-pending-jobs.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-30-manage-content-subscriptions.md``
+   * - ``requirements/use-cases/uc-30-manage-content-subscriptions.rst``
      - UC-30: Gestionar suscripciones a fuentes de contenido
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptado (Responsable, instrucción 2.6.0; propuesto en la 2.5.0)
      - —
      - 1
-     - 2
+     - 1
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-30-manage-content-subscriptions.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-31-retrieve-new-content.md``
+   * - ``requirements/use-cases/uc-31-retrieve-new-content.rst``
      - UC-31: Obtener contenido nuevo de las fuentes
      - Canónica
-     - Markdown
+     - reStructuredText
+     - Aceptado (Responsable, instrucción 2.6.0; propuesto en la 2.5.0)
+     - —
+     - 1
+     - 1
+     - ``MOVE``
+     - ``doc/requirements/use-cases/uc-31-retrieve-new-content.rst``
+     - ``CONVERTED``
+     - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
+     - El verificador lee el directorio y su patrón de nombre
+     - Mismas poblaciones del verificador antes y después
+   * - ``requirements/use-cases/uc-32-update-the-application.rst``
+     - UC-32: Actualizar la aplicación
+     - Canónica
+     - reStructuredText
      - Aceptado (Responsable, instrucción 2.6.0; propuesto en la 2.5.0)
      - —
      - 1
      - 2
      - ``MOVE``
-     - ``doc/requirements/use-cases/uc-31-retrieve-new-content.rst``
-     - ``CONVERT``
-     - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
-     - El verificador lee el directorio y su patrón de nombre
-     - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-32-update-the-application.md``
-     - UC-32: Actualizar la aplicación
-     - Canónica
-     - Markdown
-     - Aceptado (Responsable, instrucción 2.6.0; propuesto en la 2.5.0)
-     - —
-     - 1
-     - 3
-     - ``MOVE``
      - ``doc/requirements/use-cases/uc-32-update-the-application.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-33-transcribe-media.md``
+   * - ``requirements/use-cases/uc-33-transcribe-media.rst``
      - UC-33: Transcribir un medio
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptado (Responsable, instrucción 2.7.0): el objetivo y su flujo básico están en el …
      - —
      - 1
-     - 2
+     - 1
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-33-transcribe-media.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-34-translate-transcript.md``
+   * - ``requirements/use-cases/uc-34-translate-transcript.rst``
      - UC-34: Traducir una transcripción
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptado (Responsable, instrucción 2.7.0): el objetivo y su flujo básico están en el …
      - —
      - 1
      - 1
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-34-translate-transcript.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-35-summarize-media-content.md``
+   * - ``requirements/use-cases/uc-35-summarize-media-content.rst``
      - UC-35: Resumir el contenido de un medio
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptado (Responsable, instrucción 2.7.0): el objetivo y su flujo básico están en el …
      - —
      - 1
      - 1
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-35-summarize-media-content.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-36-generate-subtitles.md``
+   * - ``requirements/use-cases/uc-36-generate-subtitles.rst``
      - UC-36: Generar subtítulos
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptado (Responsable, instrucción 2.7.0): el objetivo y su flujo básico están en el …
      - —
      - 1
      - 1
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-36-generate-subtitles.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-37-generate-speech.md``
+   * - ``requirements/use-cases/uc-37-generate-speech.rst``
      - UC-37: Generar voz
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptado (Responsable, instrucción 2.7.0): el objetivo y su flujo básico están en el …
      - —
      - 1
      - 1
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-37-generate-speech.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-38-dub-media.md``
+   * - ``requirements/use-cases/uc-38-dub-media.rst``
      - UC-38: Doblar un medio
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptado (Responsable, instrucción 2.7.0): el objetivo y su flujo básico están en el …
      - —
      - 1
      - 1
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-38-dub-media.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-39-manage-inference-models.md``
+   * - ``requirements/use-cases/uc-39-manage-inference-models.rst``
      - UC-39: Administrar modelos de inferencia
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptado (Responsable, instrucción 2.7.0): el objetivo y su flujo básico están en el …
      - —
      - 1
      - 0
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-39-manage-inference-models.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-40-manage-media-collections.md``
+   * - ``requirements/use-cases/uc-40-manage-media-collections.rst``
      - UC-40: Administrar colecciones de medios
      - Canónica
-     - Markdown
+     - reStructuredText
      - Aceptado (Responsable, instrucción 2.7.0): el objetivo y su flujo básico están en el …
      - —
      - 1
      - 1
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-40-manage-media-collections.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-41-acquire-ad-free-mode.md``
+   * - ``requirements/use-cases/uc-41-acquire-ad-free-mode.rst``
      - UC-41: Adquirir acceso a la aplicación
      - Canónica
-     - Markdown
+     - reStructuredText
      - Candidato (propuesta de la instrucción 2.7.0, pendiente de aprobación del Responsable)
      - —
      - 1
      - 1
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-41-acquire-ad-free-mode.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-42-manage-processing-projects.md``
+   * - ``requirements/use-cases/uc-42-manage-processing-projects.rst``
      - UC-42: Administrar proyectos de procesamiento
      - Canónica
-     - Markdown
+     - reStructuredText
      - Candidato (propuesta de la instrucción 2.7.0, pendiente de aprobación del Responsable)
      - —
      - 1
-     - 1
+     - 0
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-42-manage-processing-projects.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
-   * - ``requirements/use-cases/uc-43-manage-voices.md``
+   * - ``requirements/use-cases/uc-43-manage-voices.rst``
      - UC-43: Administrar voces
      - Canónica
-     - Markdown
+     - reStructuredText
      - Candidato (propuesta de la instrucción 2.7.0, pendiente de aprobación del Responsable)
      - —
      - 1
-     - 1
+     - 0
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-43-manage-voices.rst``
-     - ``CONVERT``
+     - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - El verificador lee el directorio y su patrón de nombre
      - Mismas poblaciones del verificador antes y después
