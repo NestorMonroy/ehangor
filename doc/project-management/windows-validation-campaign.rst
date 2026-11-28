@@ -336,7 +336,7 @@ Para cada archivo descargado en los pasos 5 a 9:
 
 .. code-block:: powershell
 
-   & .\third_party\ffmpeg\n9.0.2-39-g7adfbe40dc-win64-lgpl-shared\bin\ffprobe.exe -v error -show_entries format=duration,size -of default=nw=1 "<archivo>"
+   & "$env:LOCALAPPDATA\ehangor\ffmpeg\n9.0.2-39-g7adfbe40dc-win64-lgpl-shared\bin\ffprobe.exe" -v error -show_entries format=duration,size -of default=nw=1 "<archivo>"
 
 **Se espera:** cada archivo se abre y tiene duración y tamaño coherentes con el original.
 

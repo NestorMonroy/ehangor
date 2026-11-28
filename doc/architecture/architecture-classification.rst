@@ -203,7 +203,7 @@ Los escenarios (la vista «+1») son los casos de uso; su realización está en 
      - Preservado; la etiqueta de la fuente de ffmpeg cambia a «managed build»
    * - Verificación de ffmpeg
      - ``ehangor/ffmpeg_discovery/``
-     - Adaptado: la build se lee de ``third_party/ffmpeg/`` y su manifiesto (ADR-0038)
+     - Adaptado: la build se lee de ``third_party/ffmpeg/`` y su manifiesto (ADR-0038); desde ADR-0039 solo el manifiesto sigue en el repositorio y la build se instala en los datos del usuario
    * - Contratos de import-linter
      - ``pyproject.toml``
      - Preservados con el paquete ``ehangor``

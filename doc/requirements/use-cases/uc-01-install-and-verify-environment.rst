@@ -31,10 +31,10 @@ Flujo básico
 
 1. El User clona el repositorio (``git clone``).
 2. El User ejecuta ``uv sync``.
-3. uv descarga un Python ≥3.11 si no hay uno compatible, crea ``.venv`` e instala las versiones exactas de ``uv.lock`` (yt-dlp, deno y el resto de dependencias). El User ejecuta ``uv run python -m scripts.acquire_ffmpeg``, que descarga la build de ffmpeg de la URL fechada del manifiesto (``third_party/ffmpeg/SOURCE.md``), comprueba el SHA-256 del zip y de cada archivo y la deja en ``third_party/ffmpeg/<build>/``.
+3. uv descarga un Python ≥3.11 si no hay uno compatible, crea ``.venv`` e instala las versiones exactas de ``uv.lock`` (yt-dlp, deno y el resto de dependencias). El User ejecuta ``uv run python -m scripts.acquire_ffmpeg``, que descarga la build de ffmpeg de la URL fechada del manifiesto (``third_party/ffmpeg/SOURCE.md``), comprueba el SHA-256 del zip y de cada archivo y la instala fuera del repositorio, en ``<datos del usuario>/ehangor/ffmpeg/<build>/`` (ADR-0039).
 4. El User ejecuta ``uv run ehangor diagnose``.
 5. El sistema carga y valida la configuración.
-6. El sistema localiza ffmpeg siguiendo el orden de ADR-0006 (ruta configurada, build gestionada en ``third_party/ffmpeg/<build>/``, ``PATH``).
+6. El sistema localiza ffmpeg siguiendo el orden de ADR-0006 (ruta configurada, build gestionada en ``<datos del usuario>/ehangor/ffmpeg/<build>/``, ``PATH``).
 7. El sistema verifica que ``ffmpeg.exe`` y ``ffprobe.exe`` existen y responden a ``-version``, y calcula su SHA-256 si no lo tiene en caché o si el archivo cambió.
 8. El sistema verifica que deno está disponible y que la base de datos se abre y tiene las migraciones aplicadas (las aplica si faltan).
 9. El sistema muestra, en inglés, la versión y la ruta de cada componente y el resultado de cada comprobación, y termina con código de salida ``0``.

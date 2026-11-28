@@ -154,7 +154,7 @@ R-31 y R-33 son posteriores a E3. Ningún riesgo se mitiga con un cambio documen
      - E2
      - Abierto (medición trasladada desde E1)
    * - R-03
-     - Los binarios de la build de ffmpeg no arrancan o no se resuelven bien desde su carpeta (DLL, rutas); en ehangor, la build gestionada de ``third_party/ffmpeg/<build>/`` (:doc:`ADR-0038 </architecture/decisions/adr-0038-ffmpeg-outside-the-repository>`)
+     - Los binarios de la build de ffmpeg no arrancan o no se resuelven bien desde su carpeta (DLL, rutas); en ehangor, la build gestionada de ``<datos del usuario>/ehangor/ffmpeg/<build>/`` (:doc:`ADR-0038 </architecture/decisions/adr-0038-ffmpeg-outside-the-repository>`, :doc:`ADR-0039 </architecture/decisions/adr-0039-ffmpeg-build-in-user-data-directory>`)
      - 2
      - 3
      - **6**

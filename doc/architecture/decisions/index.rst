@@ -30,7 +30,7 @@ Cada decisión se registra en un archivo con: contexto, opciones consideradas, d
      - Reemplazada por 0038 en ehangor (build concreta en 0018)
    * - :doc:`0006 </architecture/decisions/adr-0006-ffmpeg-resolution-and-verification>`
      - Resolución y verificación de ffmpeg
-     - Aceptada (término actualizado por 0014; segundo paso ajustado por 0038)
+     - Aceptada (término actualizado por 0014; segundo paso ajustado por 0038; ubicación de la build ajustada por 0039)
    * - :doc:`0007 </architecture/decisions/adr-0007-project-license-unlicense>`
      - Licencia del proyecto: The Unlicense
      - Aceptada (material de referencia en 0025; excepción de ffmpeg ajustada por 0038)
@@ -126,6 +126,9 @@ Cada decisión se registra en un archivo con: contexto, opciones consideradas, d
      - Aceptada
    * - :doc:`0038 </architecture/decisions/adr-0038-ffmpeg-outside-the-repository>`
      - ffmpeg fuera del repositorio, obtenido y verificado contra un manifiesto
+     - Aceptada (ubicación de la build ajustada por 0039)
+   * - :doc:`0039 </architecture/decisions/adr-0039-ffmpeg-build-in-user-data-directory>`
+     - Build gestionada de ffmpeg en los datos del usuario, fuera del árbol del repositorio
      - Aceptada
 
 Convenciones de este registro
