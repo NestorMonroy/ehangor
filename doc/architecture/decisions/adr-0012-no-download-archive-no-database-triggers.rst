@@ -23,10 +23,10 @@ El proyecto ya evita duplicados con un índice único parcial en SQLite (``uniqu
 Opciones consideradas
 ---------------------
 
-1. **Usar el archivo de download_archive además de la base de datos.** Dos registros de lo mismo que habría que sincronizar.
-2. **Adaptador que implemente la interfaz de download_archive sobre la base de datos.** Un solo registro; viable porque yt-dlp acepta cualquier objeto con ``__contains__``, ``add`` y ``__bool__``.
+1. **Usar el archivo de** ``download_archive`` **además de la base de datos.** Dos registros de lo mismo que habría que sincronizar.
+2. **Adaptador que implemente la interfaz de** ``download_archive`` **sobre la base de datos.** Un solo registro; viable porque yt-dlp acepta cualquier objeto con ``__contains__``, ``add`` y ``__bool__``.
 3. **Triggers de SQLite** para sincronizar estados. SQLite no tiene procedimientos almacenados, pero sí triggers.
-4. **No usar download_archive.** La base de datos es la única fuente de verdad.
+4. **No usar** ``download_archive``. La base de datos es la única fuente de verdad.
 
 Decisión
 --------

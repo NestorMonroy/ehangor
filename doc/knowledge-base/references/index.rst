@@ -191,7 +191,7 @@ Población: **58** archivos (``git ls-files reference-material``). Título y cat
      - Dependency Inversion
      - Principle
    * - :download:`clean-code-guidelines/principle/dry.md <../../../reference-material/clean-code-guidelines/principle/dry.md>`
-     - Don't Repeat Yourself
+     - Don\'t Repeat Yourself
      - Principle
    * - :download:`clean-code-guidelines/principle/dtsttcpw.md <../../../reference-material/clean-code-guidelines/principle/dtsttcpw.md>`
      - Simplest Thing Possibly Work
@@ -224,7 +224,7 @@ Población: **58** archivos (``git ls-files reference-material``). Título y cat
      - Extreme Programming
      - Principle
    * - :download:`clean-code-guidelines/principle/yagni.md <../../../reference-material/clean-code-guidelines/principle/yagni.md>`
-     - You Aren't Gonna Need It
+     - You Aren\'t Gonna Need It
      - Principle
    * - :download:`naming-principles/clean-code-naming-principles.md <../../../reference-material/naming-principles/clean-code-naming-principles.md>`
      - CLEAN CODE NAMING PRINCIPLES

@@ -84,7 +84,7 @@ Que el hecho esté comprobado: la plantilla pide la evidencia, pero no la compru
      - «Requisito candidato» (H-05), «Trabajo pendiente» (H-11), «Riesgo» (H-09), «Cambio» (H-08), «Investigación» (H-10)
      - **No conforme** en 5: estados, planificación, riesgos, cambios aplicados e investigaciones registrados como hallazgos
 
-**Verificación de la 1.2.1** (2026-11-28). Medición repetida con la misma orden: **37 filas H, 13 valores de «Tipo»**: «Hallazgo» 16, «Defecto (documentación)» 7, «Defecto (verificador)» 3, «Defecto» 1, «Incumplimiento…» 4 (en 3 grafías), «Bloqueo» 1, y fuera del vocabulario los mismos cinco de la 1.2.0 (H-05, H-08, H-09, H-10, H-11). Conformes: 32 de 37 con el vocabulario ampliado.
+**Verificación de la 1.2.1** (2026-11-28). Medición repetida con la misma orden: **37 filas** ``H``\ **, 13 valores de «Tipo»**: «Hallazgo» 16, «Defecto (documentación)» 7, «Defecto (verificador)» 3, «Defecto» 1, «Incumplimiento…» 4 (en 3 grafías), «Bloqueo» 1, y fuera del vocabulario los mismos cinco de la 1.2.0 (H-05, H-08, H-09, H-10, H-11). Conformes: 32 de 37 con el vocabulario ampliado.
 
 .. list-table::
    :header-rows: 1

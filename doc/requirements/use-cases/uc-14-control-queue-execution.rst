@@ -41,12 +41,12 @@ Flujo básico
 Flujos alternativos
 -------------------
 
-- **A1. pause -\-now** ``[estado: ausente]`` (paso 1): los jobs en curso se detienen como con un ``Ctrl+C`` y se reanudan al continuar (BR-10).
-- **A2. stop** ``[estado: ausente]`` (paso 1): ``run`` deja de enviar jobs, espera a que terminen los que están en curso y termina con código ``0``, o ``1`` si algún job falló. Los jobs pendientes quedan para el siguiente ``run``.
-- **A3. run no está en ejecución** ``[estado: ausente]`` (paso 3): la pausa queda guardada; un ``run`` posterior arranca en pausa y lo avisa. Un ``stop`` sin ``run`` activo no tiene efecto, y el sistema lo informa.
-- **A4. run con la cola en pausa y sin -\-keep-waiting:** ``[estado: ausente]`` ``run`` espera la continuación con el aviso periódico. Si el User pulsa ``Ctrl+C``, ``run`` termina con código ``130``.
-- **A5. pause con la cola ya en pausa, o resume sin pausa:** ``[estado: ausente]`` el sistema informa de que no hay cambios y termina con código ``0``.
-- **A6. list y show durante la pausa** ``[estado: ausente]`` (UC-08, UC-09): indican que la cola está en pausa.
+- **A1.** ``pause --now`` ``[estado: ausente]`` (paso 1): los jobs en curso se detienen como con un ``Ctrl+C`` y se reanudan al continuar (BR-10).
+- **A2.** ``stop`` ``[estado: ausente]`` (paso 1): ``run`` deja de enviar jobs, espera a que terminen los que están en curso y termina con código ``0``, o ``1`` si algún job falló. Los jobs pendientes quedan para el siguiente ``run``.
+- **A3.** ``run`` **no está en ejecución** ``[estado: ausente]`` (paso 3): la pausa queda guardada; un ``run`` posterior arranca en pausa y lo avisa. Un ``stop`` sin ``run`` activo no tiene efecto, y el sistema lo informa.
+- **A4.** ``run`` **con la cola en pausa y sin** ``--keep-waiting``: ``[estado: ausente]`` ``run`` espera la continuación con el aviso periódico. Si el User pulsa ``Ctrl+C``, ``run`` termina con código ``130``.
+- **A5.** ``pause`` **con la cola ya en pausa, o** ``resume`` **sin pausa:** ``[estado: ausente]`` el sistema informa de que no hay cambios y termina con código ``0``.
+- **A6.** ``list`` **y** ``show`` **durante la pausa** ``[estado: ausente]`` (UC-08, UC-09): indican que la cola está en pausa.
 - **A7. Pausar o reanudar un job concreto** ``[estado: ausente]`` (paso 1): el User pausa un job pendiente o activo sin pausar la cola. Uno activo se interrumpe como en A1 y conserva sus parciales; el job pausado deja de ser elegible hasta que el User lo reanuda. Evidencia: NewPipe (``pauseMission`` y ``resumeMission`` en ``DownloadManager``) y VidBee (estado ``paused``; ``:download pause <id> --reason`` en su CLI de ``d483045``); :ref:`análisis, §15 <requirements-requirements-analysis-15-descubrimiento-funcional-250>`.
 - **A8. Cambiar el orden de ejecución** ``[estado: ausente]`` (paso 1): el User mueve un job pendiente al principio, al final o a una posición de la cola. El orden se conserva tras un reinicio y solo decide entre jobs elegibles (:doc:`BR-46 </requirements/business-rules>`). Evidencia: YTDLnis (``queueOrder``, ``putAtTopOfQueue``, ``putQueueDownloadAtPosition``) y VidBee (prioridad por procedencia con orden de llegada como desempate).
 - **A9. Acción del equipo al terminar la cola** ``[estado: ausente]`` (paso 6): el User elige qué hacer cuando ``run`` termina sin jobs pendientes: nada, cerrar la interfaz, bloquear, suspender o apagar el equipo. La acción solo se ejecuta si ningún job quedó aplazado o en pausa, avisa antes con un plazo para cancelarla y no aplica en móvil (variación de plataforma). Evidencia: Open Video Downloader, versión Electron (``modules/DoneAction.js``, borrado en ``1f81e84``); :ref:`análisis, §15 <requirements-requirements-analysis-15-descubrimiento-funcional-250>`.
@@ -54,7 +54,7 @@ Flujos alternativos
 Excepciones
 -----------
 
-- **E1. Base de datos ocupada más allá de busy_timeout:** ``[estado: ausente]`` como UC-05 E2; no se registra nada y el código es ``1``.
+- **E1. Base de datos ocupada más allá de** ``busy_timeout``: ``[estado: ausente]`` como UC-05 E2; no se registra nada y el código es ``1``.
 - **E2. Orden pedido para un job que no está pendiente** ``[estado: ausente]`` (A8): el job está activo o terminado. El sistema lo informa y no cambia nada.
 
 Garantías

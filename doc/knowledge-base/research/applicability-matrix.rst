@@ -40,7 +40,7 @@ Matriz canónica de aplicabilidad
 
 ``DEFER`` lleva siempre su condición; ``NOT_EVALUATED`` no la tiene porque no se ha analizado. ``ADOPT``, ``ADAPT`` y ``PORT`` no significan que el elemento ya esté integrado: eso lo dice la dimensión «Implementación». La relación entre estas clasificaciones y las acciones del proceso de incorporación está en la :ref:`investigación externa, §10 <knowledge-base-methodology-external-research-10-proceso-de-incorporacion-de-conocimiento-120-20>`. Ninguna condición de adopción depende de Thyrox como dependencia: Thyrox es una referencia, no un Provider (:ref:`análisis de Thyrox, §11 <knowledge-base-research-thyrox-analysis-11-naturaleza-de-la-referencia-120-18-y-22>`).
 
-**Reconciliación de REUSE e INTEGRATE (1.2.0, §21).** La 1.1.0 y la 1.1.1 usaban ``REUSE`` («reutilización directa fundamentada») e ``INTEGRATE`` («consumo mediante una interfaz existente»). No se sustituyeron mecánicamente; se analizó qué significaban en cada registro:
+**Reconciliación de** ``REUSE`` **e** ``INTEGRATE`` **(1.2.0, §21).** La 1.1.0 y la 1.1.1 usaban ``REUSE`` («reutilización directa fundamentada») e ``INTEGRATE`` («consumo mediante una interfaz existente»). No se sustituyeron mecánicamente; se analizó qué significaban en cada registro:
 
 .. list-table::
    :header-rows: 1
@@ -94,7 +94,7 @@ Matriz canónica de aplicabilidad
    * - Cobertura (1.1.1)
      - Examinado / población, con su denominador (§5)
 
-**Reconciliación con la 1.0.0.** La matriz de reutilización de la 1.0.0 usaba ADAPTAR, DESCARTAR, REFERENCIA, DIFERIR y EXCLUIR. Correspondencia: ADAPTAR → ``ADAPT``; DIFERIR → ``DEFER``; DESCARTAR y EXCLUIR → ``NOT_APPLICABLE`` (con su motivo); REFERENCIA → ``PRESERVE`` cuando ehangor tiene su propio mecanismo para lo mismo, y ``NOT_EVALUATED`` cuando solo se consultó. *(Desde la 1.2.0, REFERENCIA corresponde a REFERENCE cuando el conocimiento se conserva como consulta.)*
+**Reconciliación con la 1.0.0.** La matriz de reutilización de la 1.0.0 usaba ADAPTAR, DESCARTAR, REFERENCIA, DIFERIR y EXCLUIR. Correspondencia: ADAPTAR → ``ADAPT``; DIFERIR → ``DEFER``; DESCARTAR y EXCLUIR → ``NOT_APPLICABLE`` (con su motivo); REFERENCIA → ``PRESERVE`` cuando ehangor tiene su propio mecanismo para lo mismo, y ``NOT_EVALUATED`` cuando solo se consultó. *(Desde la 1.2.0, REFERENCIA corresponde a* ``REFERENCE`` *cuando el conocimiento se conserva como consulta.)*
 
 .. _knowledge-base-research-applicability-matrix-2-identificacion-y-contrato:
 

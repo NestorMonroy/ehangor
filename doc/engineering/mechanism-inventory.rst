@@ -217,6 +217,11 @@ Un mismo mecanismo puede ser script, ofrecer un comando, actuar como verificador
      - Experiment
      - Investigación
      - U
+   * - E5
+     - ``tools/experiments/technical_literals.py`` (1.4.0, §131)
+     - Experiment
+     - Herramientas (documentación)
+     - U
    * - C1
      - ``[tool.ruff]`` de ``pyproject.toml``
      - Configuración de verifier
@@ -502,6 +507,15 @@ Módulos de apoyo: ``tests/real_environment_guard.py`` y ``tests/doubles/`` (en 
      - E4 solo Linux; E3 Linux y Windows
      - Por experimento
      - Vigentes
+   * - E5
+     - Literales técnicos de la fuente RST frente al sitio construido: literales que faltan, caracteres alterados por la tipografía de Sphinx, literales anidados (estándar RST, R17)
+     - ``python tools/experiments/technical_literals.py --html SITIO [--documentation-root doc] [--output RUTA]``
+     - Usuario (tras construir)
+     - ``html.parser``, ``rst_standard.literal_lines``
+     - Sitio construido con la configuración real
+     - Cualquiera
+     - Cuando cambia la representación de literales o la configuración de Sphinx
+     - Vigente (1.4.0)
    * - C1–C4
      - Configuración de los verificadores de terceros de los gates
      - ``pyproject.toml``
@@ -1210,11 +1224,11 @@ Preservación demostrada: la salida del verificador sobre el repositorio es idé
 9. Organización de herramientas (§41 a §45)
 -------------------------------------------
 
-**tools/.** Se crearon solo los subdirectorios con un mecanismo cuya responsabilidad principal les corresponde: ``documentation``, ``requirements``, ``governance``, ``verification``, ``research``, ``experiments`` y ``repository``. **No se creó tools/dependencies/**: su único candidato (S1) permanece en ``scripts/``. Ningún directorio está vacío. ``tools/`` no tiene ``__init__.py``: son paquetes de espacio de nombres que se ejecutan con ``python -m`` desde la raíz.
+``tools/``. Se crearon solo los subdirectorios con un mecanismo cuya responsabilidad principal les corresponde: ``documentation``, ``requirements``, ``governance``, ``verification``, ``research``, ``experiments`` y ``repository``. **No se creó** ``tools/dependencies/``: su único candidato (S1) permanece en ``scripts/``. Ningún directorio está vacío. ``tools/`` no tiene ``__init__.py``: son paquetes de espacio de nombres que se ejecutan con ``python -m`` desde la raíz.
 
-**scripts/ (§44).** Se conserva con una responsabilidad diferenciada: **órdenes operativas que ejecuta quien instala o valida el producto** (S1 y S2), no herramientas de ingeniería. No hay puntos de entrada duplicados.
+``scripts/`` **(§44).** Se conserva con una responsabilidad diferenciada: **órdenes operativas que ejecuta quien instala o valida el producto** (S1 y S2), no herramientas de ingeniería. No hay puntos de entrada duplicados.
 
-**.githooks/ (§45).**
+``.githooks/`` **(§45).**
 
 .. list-table::
    :header-rows: 1
@@ -1233,7 +1247,7 @@ Preservación demostrada: la salida del verificador sobre el repositorio es idé
    * - Evidencia de ejecución
      - Mensajes de rechazo y salida de V1; códigos reales
 
-Activación demostrada tras un clon limpio (2026-11-27, clon local de la rama en ``20a0732``, entorno nuevo): antes de ``install``, ``check`` terminó con 1 y un commit con el mensaje inválido «bad subject.» se creó (código 0); ``install`` terminó con 0; después, ``check`` terminó con 0, el mismo mensaje fue rechazado (código 1) y un mensaje válido se aceptó (código 0). La prueba ``test_a_clean_clone_validates_nothing_until_it_activates_the_hooks`` repite esa demostración en cada ejecución de la suite. **Un clon con hooks copiados antes de la 1.2.0 debe ejecutar install una vez**: hasta entonces sus copias llaman a ``scripts.git_hooks``, que ya no existe.
+Activación demostrada tras un clon limpio (2026-11-27, clon local de la rama en ``20a0732``, entorno nuevo): antes de ``install``, ``check`` terminó con 1 y un commit con el mensaje inválido «bad subject.» se creó (código 0); ``install`` terminó con 0; después, ``check`` terminó con 0, el mismo mensaje fue rechazado (código 1) y un mensaje válido se aceptó (código 0). La prueba ``test_a_clean_clone_validates_nothing_until_it_activates_the_hooks`` repite esa demostración en cada ejecución de la suite. **Un clon con hooks copiados antes de la 1.2.0 debe ejecutar** ``install`` **una vez**: hasta entonces sus copias llaman a ``scripts.git_hooks``, que ya no existe.
 
 .. _engineering-mechanism-inventory-10-traslados-ejecutados-47:
 
@@ -1916,5 +1930,5 @@ No es necesaria por la conversión: los dos módulos leen la estructura común (
 15.8 Uso en la conversión y defecto corregido (1.3.0, §89)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-D8 y D9 convirtieron y compararon los seis lotes (estrategia documental, §22). La auditoría independiente del lote F (F-01) y la de los lotes A a C (AUD-ABC-01) encontraron que un literal dentro de una negrita, escrito como texto de la negrita porque RST no anida marcas, perdía su forma en el sitio: la transformación tipográfica de Sphinx cambiaba ``--`` por una raya. ``compare_conversion`` no lo detectaba porque compara la fuente, no la página. D8 escapa desde ``0b96773`` las rayas, los puntos suspensivos y las comillas rectas de esos literales (prueba ``test_inline_code_inside_bold_keeps_its_dashes_on_the_site``; sin el escape falla). Se acepta como límite declarado que 113 literales anidados en negrita, cursiva o el texto de un enlace (54 en los lotes A a C y 59 en el F, contados por las auditorías en el HTML) pierdan su **formato** de código sin perder texto. **Disposición de D8 y D9 (coordinación, 1.3.0): ``PRESERVE``.** No queda documentación canónica propia en Markdown, pero se conservan porque (1) la verificación automática de R14 al convertir es ``compare_conversion`` (estándar RST, §16); (2) cualquier Markdown propio que llegue después (por ejemplo, si se decide convertir ``succession/predecessor-inventory.md``) necesita el mismo convertidor cualificado y su comparación, y reconstruirlos costaría más que mantenerlos; (3) tienen pruebas propias (37) y no dependen de referencias externas, por lo que su coste de mantenimiento es acotado. No es el caso de I2, cuya responsabilidad terminó (§15.3). Se retirarán si una instrucción posterior declara cerrada toda conversión. **Disposición 1.4.0: ``REMOVE``.** La 1.4.0 convirtió el último Markdown propio (``predecessor-inventory``, con D8 y D9 antes de retirarlos) y fija RST como único formato de la raíz documental, comprobado por ``check_links`` (R16 del estándar RST). Las razones de la 1.3.0 dejan de valer: (1) sin Markdown que convertir, R14 no tiene conversión que verificar; (2) no puede llegar Markdown propio a la raíz; (3) al retirar ``myst-parser``, D8 y D9 dejan de poder ejecutarse. Recuperables con ``git show d4e61aa:tools/documentation/convert_markdown.py``, ``git show d4e61aa:tools/documentation/compare_conversion.py`` y sus pruebas en ``tests/tools/documentation/``.
+D8 y D9 convirtieron y compararon los seis lotes (estrategia documental, §22). La auditoría independiente del lote F (F-01) y la de los lotes A a C (AUD-ABC-01) encontraron que un literal dentro de una negrita, escrito como texto de la negrita porque RST no anida marcas, perdía su forma en el sitio: la transformación tipográfica de Sphinx cambiaba ``--`` por una raya. ``compare_conversion`` no lo detectaba porque compara la fuente, no la página. D8 escapa desde ``0b96773`` las rayas, los puntos suspensivos y las comillas rectas de esos literales (prueba ``test_inline_code_inside_bold_keeps_its_dashes_on_the_site``; sin el escape falla). Se acepta como límite declarado que 113 literales anidados en negrita, cursiva o el texto de un enlace (54 en los lotes A a C y 59 en el F, contados por las auditorías en el HTML) pierdan su **formato** de código sin perder texto. **Recuperado en la 1.4.0 (§131):** recontados sobre el Markdown anterior a cada lote (``git show <lote>^``, analizador de MyST antes de retirarlo), había 231 contenedores con literal anidado: 188 negritas o cursivas y 43 textos de enlace. 187 negritas o cursivas recuperan el formato de código partiendo la marca alrededor del literal (estándar RST, §6.1); queda 1 en ``execution-register.rst``, fuera de la autoridad de la 1.4.0 (propuesta). Los 43 enlaces cuyo texto entero era un literal (nombres de archivos de evidencia, sin caracteres tipográficos) siguen como texto del enlace: un rol no admite texto literal. Medición en el sitio con E5 (``tools/experiments/technical_literals.py``): 0 literales que falten, 0 alteraciones significativas y 0 restos de literales anidados (antes 16 y 2: los apóstrofos de dos títulos de terceros); :download:`evidencia </quality/experiments/technical-literals.json>`. **Disposición de D8 y D9 (coordinación, 1.3.0): ``PRESERVE``.** No queda documentación canónica propia en Markdown, pero se conservan porque (1) la verificación automática de R14 al convertir es ``compare_conversion`` (estándar RST, §16); (2) cualquier Markdown propio que llegue después (por ejemplo, si se decide convertir ``succession/predecessor-inventory.md``) necesita el mismo convertidor cualificado y su comparación, y reconstruirlos costaría más que mantenerlos; (3) tienen pruebas propias (37) y no dependen de referencias externas, por lo que su coste de mantenimiento es acotado. No es el caso de I2, cuya responsabilidad terminó (§15.3). Se retirarán si una instrucción posterior declara cerrada toda conversión. **Disposición 1.4.0: ``REMOVE``.** La 1.4.0 convirtió el último Markdown propio (``predecessor-inventory``, con D8 y D9 antes de retirarlos) y fija RST como único formato de la raíz documental, comprobado por ``check_links`` (R16 del estándar RST). Las razones de la 1.3.0 dejan de valer: (1) sin Markdown que convertir, R14 no tiene conversión que verificar; (2) no puede llegar Markdown propio a la raíz; (3) al retirar ``myst-parser``, D8 y D9 dejan de poder ejecutarse. Recuperables con ``git show d4e61aa:tools/documentation/convert_markdown.py``, ``git show d4e61aa:tools/documentation/compare_conversion.py`` y sus pruebas en ``tests/tools/documentation/``.
 

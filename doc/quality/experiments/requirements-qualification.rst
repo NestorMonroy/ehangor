@@ -85,11 +85,11 @@ Experimentos de cualificación de las decisiones de requisitos
      - ``errno`` 28
      - No
    * - Acceso a archivo tras agotar los reintentos
-     - **UNKNOWN**
+     - ``UNKNOWN``
      - Ninguno
      - **Sí**
    * - ``OSError`` al procesar (``UnavailableVideoError``)
-     - **UNKNOWN**
+     - ``UNKNOWN``
      - ``errno`` 28 (en ``__context__``)
      - No
    * - ffmpeg al escribir

@@ -129,12 +129,12 @@ Fuente: la documentación oficial de Android, en sus páginas «Behavior changes
      - Carga de bibliotecas nativas
      - Solo ``System.loadLibrary``; no hay ``System.load(``
      - **Indeterminado:** la página no precisa ``System.loadLibrary``, y libvlc se carga desde la dependencia
-   * - **static final inmutables** (reflexión: ``IllegalAccessException``; JNI: cierre de la app)
+   * - ``static final`` **inmutables** (reflexión: ``IllegalAccessException``; JNI: cierre de la app)
      - Apps con API 37
      - Todos
      - No hay ``getDeclaredField`` ni ``setAccessible`` en ``application/`` ni en ``medialibrary/``. El JNI de libvlc y de medialibrary no se revisó
      - **Sin impacto en el código Kotlin y Java analizado**; el código nativo queda **indeterminado**
-   * - **MessageQueue sin bloqueos**: puede romper a quien accede por reflexión a sus campos privados
+   * - ``MessageQueue`` **sin bloqueos**: puede romper a quien accede por reflexión a sus campos privados
      - Apps con API 37
      - Todos
      - No hay referencias a ``android.os.MessageQueue``. Las 5 coincidencias de ``MessageQueue`` sin distinguir mayúsculas son una propiedad propia ``messageQueue`` (una ``LinkedBlockingQueue``) del servidor de acceso remoto. La versión anterior decía «sin referencias»; se corrigió con la :ref:`búsqueda reproducible <quality-experiments-android-17-absence-searches-2-afirmaciones-y-resultados>`
@@ -154,7 +154,7 @@ Fuente: la documentación oficial de Android, en sus páginas «Behavior changes
      - Clientes HTTP de la app (OkHttp y Retrofit en ``OpenSubtitleService.kt``, ``AutoUpdate.kt``, ``moviepedia``)
      - Sin configuración de seguridad de red
      - **Indeterminado**
-   * - **Lanzamiento de actividades desde segundo plano con IntentSender**: migrar de ``MODE_BACKGROUND_ACTIVITY_START_ALLOWED`` a ``…_ALLOW_IF_VISIBLE``
+   * - **Lanzamiento de actividades desde segundo plano con** ``IntentSender``: migrar de ``MODE_BACKGROUND_ACTIVITY_START_ALLOWED`` a ``…_ALLOW_IF_VISIBLE``
      - Apps con API 37
      - Notificación y widgets (``PendingIntent``)
      - No hay ``BACKGROUND_ACTIVITY_START`` ni ``setPendingIntent…BackgroundActivityStartMode``

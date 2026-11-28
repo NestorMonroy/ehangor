@@ -51,7 +51,7 @@ Flujos alternativos
 - **A4. Varios jobs encuentran la condición a la vez** ``[estado: ausente]`` (paso 1): cada job se aplaza; el aviso es uno por condición.
 - **A5. La condición llega durante la expansión de una playlist:** ``[estado: ausente]`` la expansión se aplaza. Las entradas ya creadas se conservan y, al continuar, se encuentran como duplicadas (UC-04 A2).
 - **A6. La condición llega a mitad de una descarga o de una unión:** ``[estado: ausente]`` como el paso 2. La descarga continúa desde sus parciales y la unión se repite.
-- **A7. run termina o se cierra con jobs aplazados:** ``[estado: ausente]`` siguen ``PENDING``. Si la restricción de un sitio tiene un plazo guardado, el siguiente ``run`` lo respeta (UC-06 A10).
+- **A7.** ``run`` **termina o se cierra con jobs aplazados:** ``[estado: ausente]`` siguen ``PENDING``. Si la restricción de un sitio tiene un plazo guardado, el siguiente ``run`` lo respeta (UC-06 A10).
 - **A8. El User cancela un job aplazado:** ``[estado: ausente]`` como UC-05 A1.
 - **A9. El User quiere continuar antes de tiempo** ``[estado: ausente]`` (solo si D-2 elige esperar): ``run --ignore-site-waits`` descarta los plazos guardados.
 

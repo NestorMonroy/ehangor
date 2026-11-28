@@ -34,7 +34,7 @@ Modelo de **dos tipos de trabajo** que comparten cola, pool y tabla de estados:
       └─ genera N → Trabajos de descarga (un video cada uno)
 
 - La expansión usa ``extract_info(url, download=False)`` con ``extract_flat='in_playlist'`` y guarda el contexto de la playlist de cada entrada en SQLite.
-- El contexto se recupera **construyendo el outtmpl de cada trabajo** con esos valores insertados como texto (escapando ``%`` y saneando el nombre). No se usa ``extra_info``.
+- El contexto se recupera **construyendo el** ``outtmpl`` **de cada trabajo** con esos valores insertados como texto (escapando ``%`` y saneando el nombre). No se usa ``extra_info``.
 
 Consecuencias
 -------------
@@ -42,7 +42,7 @@ Consecuencias
 Casos límite que la expansión debe resolver:
 
 - **Playlists anidadas** (canal → pestañas → playlists): una expansión puede generar otras expansiones.
-- **multi_video:** no se expande; es un único trabajo.
+- ``multi_video``: no se expande; es un único trabajo.
 - **Entradas no disponibles:** se registran como trabajos omitidos, no como errores.
 - **Duplicados:** restricción única por ``(extractor_key, id)`` en SQLite, además de ``download_archive``.
 - **Canales grandes:** la expansión es un trabajo con progreso y cancelación propios, e inserta en SQLite por lotes.

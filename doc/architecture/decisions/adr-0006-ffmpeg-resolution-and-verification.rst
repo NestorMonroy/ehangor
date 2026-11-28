@@ -29,7 +29,7 @@ Decisión
 - El SHA-256 completo se calcula solo la primera vez o cuando cambian el tamaño o la fecha del archivo (guardados en un archivo de estado).
 - Si un binario es un puntero de Git LFS (archivo de texto de ~130 bytes), el mensaje indica ejecutar ``git lfs pull``.
 
-**Comando doctor:** muestra qué ffmpeg, ffprobe y deno se usan, sus versiones y el resultado de la verificación.
+**Comando** ``doctor``: muestra qué ffmpeg, ffprobe y deno se usan, sus versiones y el resultado de la verificación.
 
 La ruta resultante se pasa a yt-dlp en el parámetro ``ffmpeg_location``.
 

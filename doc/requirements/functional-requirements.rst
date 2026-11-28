@@ -237,7 +237,7 @@ Pasos de flujos básicos: **213**. FR derivados (pasos con el sistema como sujet
      - implementado
    * - FR-10.2
      - UC-10 paso 2
-     - El sistema elige los estados: los indicados o, **sin opciones, COMPLETED y CANCELLED** (decisión del Responsable).
+     - El sistema elige los estados: los indicados o, **sin opciones,** ``COMPLETED`` **y** ``CANCELLED`` (decisión del Responsable).
      - aceptado
      - implementado
    * - FR-10.3

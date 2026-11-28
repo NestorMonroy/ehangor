@@ -358,7 +358,7 @@ Seis suites se ejecutaron con el intérprete del entorno aislado, ``THYROX_ROOT`
 7. Rama ``feature/provider-consolidation-recovery`` (1.1.1, §31)
 ----------------------------------------------------------------
 
-**Ramas remotas** (``git ls-remote --heads``, 2026-11-27): 55. ``develop`` sigue en ``59dfd027bc8a3103f121054c9e2ee11496850be7``: **no hubo cambios en develop** desde la 1.1.0.
+**Ramas remotas** (``git ls-remote --heads``, 2026-11-27): 55. ``develop`` sigue en ``59dfd027bc8a3103f121054c9e2ee11496850be7``: **no hubo cambios en** ``develop`` desde la 1.1.0.
 
 .. list-table::
    :header-rows: 1
@@ -524,7 +524,7 @@ Ejecución: ``git archive`` de ``src/`` y ``tests/verify/`` de la rama a un dire
 
 La extracción de ``develop`` con el mismo método da también 24 y 1 en la última suite. La diferencia con la 1.1.0 aparece, por tanto, al cambiar de clon a extracción, no al cambiar de rama; **su causa no se investigó**.
 
-**Mecanismos fuera de src/verify/** inventariados por nombre en la rama: ``.githooks/`` (``commit-msg``, ``post-commit``, ``pre-commit``, ``pre-push``) y ``src/hooks/`` (detectores para un agente, como ``detect_rst_validation.py``, ``detect_irreversible_operation.py`` o ``detect_history_comment.py``). Son ganchos del flujo de trabajo de un agente sobre Thyrox, no verificadores de un consumidor; no se leyeron.
+**Mecanismos fuera de** ``src/verify/`` inventariados por nombre en la rama: ``.githooks/`` (``commit-msg``, ``post-commit``, ``pre-commit``, ``pre-push``) y ``src/hooks/`` (detectores para un agente, como ``detect_rst_validation.py``, ``detect_irreversible_operation.py`` o ``detect_history_comment.py``). Son ganchos del flujo de trabajo de un agente sobre Thyrox, no verificadores de un consumidor; no se leyeron.
 
 **Temas prioritarios del §33 sin mecanismo nuevo en la rama:** stop-on-error, nomenclatura, gestión de configuración y continuidad siguen cubiertos solo por lo inventariado en la 1.1.0; no se buscó más allá de los nombres de archivo.
 
@@ -533,7 +533,7 @@ La extracción de ``develop`` con el mismo método da también 24 y 1 en la últ
 10. Resolución de la raíz documental (1.1.1, §34)
 -------------------------------------------------
 
-**Hecho comprobado en el código de la rama:** ningún mecanismo elige entre ``docs/source/``, ``docs/`` y ``doc/``. ``reach.consumer_root()`` resuelve la raíz **del consumidor** (por ``THYROX_CONSUMER``, por el archivo de entorno o ascendiendo hasta un marcador), y cada verificador documental le **añade un source fijo**. Buscando el literal ``'source'`` o ``"source"`` en ``src/verify/check_*.py`` aparecen los mismos 10 verificadores en ``develop`` y en la rama:
+**Hecho comprobado en el código de la rama:** ningún mecanismo elige entre ``docs/source/``, ``docs/`` y ``doc/``. ``reach.consumer_root()`` resuelve la raíz **del consumidor** (por ``THYROX_CONSUMER``, por el archivo de entorno o ascendiendo hasta un marcador), y cada verificador documental le **añade un** ``source`` **fijo**. Buscando el literal ``'source'`` o ``"source"`` en ``src/verify/check_*.py`` aparecen los mismos 10 verificadores en ``develop`` y en la rama:
 
 ``check_cifra_de_artefacto_vivo``, ``check_doc_citations``, ``check_error_catalog``, ``check_evidence_tracked``, ``check_meta_timestamps``, ``check_rst_convenciones``, ``check_rst_referencias``, ``check_rst_sintaxis``, ``check_rst_toctree`` y ``check_vocabulario_prosa``.
 
@@ -997,7 +997,7 @@ Población: los 17 mecanismos del §25 de la instrucción, en ``5bc5c6b``. Fuent
 
 **Cómo lo resuelve Thyrox** (hecho, §10): ``reach.consumer_root()`` resuelve la raíz del consumidor y cada verificador documental le añade un ``source`` fijo. **Cómo lo resuelve ehangor:** el mecanismo recibe la raíz documental como argumento (``--root``), sin componerla ni leer variables de entorno. Hoy se invoca con ``--root docs/source``; con la raíz objetivo, con ``--root doc``. No se crea un adaptador para consumir Thyrox ni se incorpora ninguna ruta de Kaupamex.
 
-**Mecanismo propio:** ``tools/documentation/check_toctree.py`` (commit ``2bbb041``), con pruebas en ``tests/tools/documentation/test_check_toctree.py``. Es el único mecanismo incorporado en la 1.2.0: la necesidad está demostrada por la condición 2 del §5 de la estrategia documental. **No está conectado a run_checks.py**: la orquestación de gates la reorganiza otro frente, y su integración queda pendiente.
+**Mecanismo propio:** ``tools/documentation/check_toctree.py`` (commit ``2bbb041``), con pruebas en ``tests/tools/documentation/test_check_toctree.py``. Es el único mecanismo incorporado en la 1.2.0: la necesidad está demostrada por la condición 2 del §5 de la estrategia documental. **No está conectado a** ``run_checks.py``: la orquestación de gates la reorganiza otro frente, y su integración queda pendiente.
 
 .. list-table::
    :header-rows: 1
@@ -1081,7 +1081,7 @@ La segunda ejecución contrasta la semántica con un árbol RST real con raíz `
 15. Búsqueda de los mecanismos y límites de la 1.2.0
 ----------------------------------------------------
 
-**Búsqueda de check_unbounded_pipe.py y check_reference_root_resolution.py** (no evaluados antes), en el commit ``5bc5c6b295c8b698eb036af748a14dfc45044807``, con git 2.43.0:
+**Búsqueda de** ``check_unbounded_pipe.py`` **y** ``check_reference_root_resolution.py`` (no evaluados antes), en el commit ``5bc5c6b295c8b698eb036af748a14dfc45044807``, con git 2.43.0:
 
 .. list-table::
    :header-rows: 1
@@ -1122,7 +1122,7 @@ Ninguno estaba ausente ni con otro nombre. Los 17 mecanismos del §25 existen en
 
 **Límites:**
 
-- La licencia se comprobó por archivos, metadatos del paquete y cabeceras; no se consultó al titular. *(Resuelto en la 1.3.0, §38: el titular, el Responsable, autoriza copiar y trasladar; PORT se reconsidera con necesidad demostrada, §16.)*
+- La licencia se comprobó por archivos, metadatos del paquete y cabeceras; no se consultó al titular. *(Resuelto en la 1.3.0, §38: el titular, el Responsable, autoriza copiar y trasladar;* ``PORT`` *se reconsidera con necesidad demostrada, §16.)*
 - De los 17 mecanismos, solo ``check_rst_toctree.py`` se leyó completo en la 1.2.0; para los demás se usaron los docstrings, ``main``, las opciones y los ``import``.
 - Tres suites se ejecutaron en la 1.2.0 (``test_unbounded_pipe.py``, ``test_check_rst_toctree.py`` y ``test_reference_root_resolution.py``, esta sin poder recogerse), con ``PYTHONPATH=src`` sobre una extracción con ``git archive``, en un entorno virtual temporal con solo ``pytest``; el clon no se modificó.
 - El costo de adaptación es una estimación cualitativa, no una medida.

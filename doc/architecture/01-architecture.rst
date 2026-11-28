@@ -17,12 +17,12 @@ Diseño — Parte 1: arquitectura, dominio y ciclo de vida
 
 1. **La arquitectura revela intención** (principio de nombres #9). Al abrir el paquete se ven los **componentes del dominio** (``jobs``, ``job_queue``, ``workers``, ``media_extraction``…), no categorías técnicas como ``domain/``, ``application/`` o ``use_cases/`` (:doc:`ADR-0016 </architecture/decisions/adr-0016-component-packages-and-flat-layout>`).
 2. **Un paquete por componente, con su contrato y sus implementaciones**, como en yt-dlp (``downloader/`` contiene ``FileDownloader`` y sus descargadores) y en FFmpeg (``libavcodec/`` contiene ``FFCodec`` y sus códecs).
-3. **Cada componente expone una API pública en su \_\_init\_\_.py**, como las cabeceras públicas de FFmpeg; el resto del paquete es interno (:doc:`ADR-0017 </architecture/decisions/adr-0017-ffmpeg-inspired-public-api-and-dependency-graph>`).
+3. **Cada componente expone una API pública en su** ``__init__.py``, como las cabeceras públicas de FFmpeg; el resto del paquete es interno (:doc:`ADR-0017 </architecture/decisions/adr-0017-ffmpeg-inspired-public-api-and-dependency-graph>`).
 4. **Motor y programa separados**, como las librerías y ``fftools/`` en FFmpeg. Los componentes son el motor; ``command_line/`` es el programa que los ensambla, y el único que conoce las implementaciones.
 5. **Los casos de uso son módulos con nombre de acción** (``enqueue_media.py``, ``cancel_job.py``) dentro del componente al que pertenecen (#12).
 6. **Grafo de dependencias declarado y comprobado**, como los ``*_deps`` de FFmpeg: ``import-linter`` falla si alguien lo rompe.
 7. **Reglas comprobables sin herramientas** (#13). ``job_queue/`` se prueba con dobles de los contratos, sin yt-dlp, sin SQLite y sin procesos.
-8. **Solo los módulos yt_dlp\_\* de media_extraction/ importan yt_dlp.** Si una actualización rompe el contrato (:doc:`ADR-0002 </architecture/decisions/adr-0002-pinned-yt-dlp-version>`), el impacto queda ahí.
+8. **Solo los módulos** ``yt_dlp_*`` **de** ``media_extraction/`` **importan** ``yt_dlp``. Si una actualización rompe el contrato (:doc:`ADR-0002 </architecture/decisions/adr-0002-pinned-yt-dlp-version>`), el impacto queda ahí.
 
 Qué se toma de yt-dlp y de FFmpeg, y qué no
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -153,7 +153,7 @@ Qué se toma de yt-dlp y de FFmpeg, y qué no
            └── job_presenter.py
 
 - **Carpeta del proyecto con guiones y paquete con guiones bajos:** la forma del nombre indica qué es cada nivel (:doc:`ADR-0015 </architecture/decisions/adr-0015-project-and-package-name>`). El nombre del paquete se repite porque en Python el nombre del ``import`` es el nombre de la carpeta; es la misma regla que FFmpeg aplica con ``#include "libavformat/avformat.h"``.
-- **Sin src/:** ``uv sync`` instala el proyecto en modo editable, de modo que el import apunta a la misma carpeta con o sin ``src/`` (comprobado con ``uv_build`` y ``module-root = ""``). El proyecto no se publica en PyPI (:doc:`ADR-0005 </architecture/decisions/adr-0005-vendored-ffmpeg-lgpl-shared>`).
+- **Sin** ``src/``: ``uv sync`` instala el proyecto en modo editable, de modo que el import apunta a la misma carpeta con o sin ``src/`` (comprobado con ``uv_build`` y ``module-root = ""``). El proyecto no se publica en PyPI (:doc:`ADR-0005 </architecture/decisions/adr-0005-vendored-ffmpeg-lgpl-shared>`).
 - **El ensamblaje pertenece al programa:** una GUI futura sería otro paquete hermano de ``command_line/``, con su propio ``composition_root.py`` (por ejemplo, con otra presentación o con ``ThreadWorkerPool``).
 
 ----
@@ -163,11 +163,11 @@ Qué se toma de yt-dlp y de FFmpeg, y qué no
 3. Reglas de dependencia
 ------------------------
 
-1. **Cada componente se usa solo a través de su \_\_init\_\_.py.** ``job_queue/`` escribe ``from ehangor.job_storage import JobStore``; nunca importa ``job_storage.sqlite_job_store``.
-2. **El \_\_init\_\_.py exporta contratos y tipos, nunca implementaciones.** ``job_storage/__init__.py`` exporta ``JobStore``, no ``SqliteJobStore``.
-3. **Solo command_line/composition_root.py importa módulos internos de otros componentes**, para crear las implementaciones. Cumple la función de los registros de yt-dlp (``get_suitable_downloader``) y de FFmpeg (``allcodecs.c``), pero explícito y en un solo lugar.
+1. **Cada componente se usa solo a través de su** ``__init__.py``. ``job_queue/`` escribe ``from ehangor.job_storage import JobStore``; nunca importa ``job_storage.sqlite_job_store``.
+2. **El** ``__init__.py`` **exporta contratos y tipos, nunca implementaciones.** ``job_storage/__init__.py`` exporta ``JobStore``, no ``SqliteJobStore``.
+3. **Solo** ``command_line/composition_root.py`` **importa módulos internos de otros componentes**, para crear las implementaciones. Cumple la función de los registros de yt-dlp (``get_suitable_downloader``) y de FFmpeg (``allcodecs.c``), pero explícito y en un solo lugar.
 4. **Dentro de un componente, los módulos se importan entre sí libremente.**
-5. **Solo los módulos yt_dlp\_\* importan yt_dlp.**
+5. **Solo los módulos** ``yt_dlp_*`` **importan** ``yt_dlp``.
 6. **Sin ciclos:** cada componente solo depende de componentes de niveles inferiores.
 
 .. mermaid::
@@ -271,7 +271,7 @@ Las reglas se declaran en ``pyproject.toml`` y las comprueba ``import-linter`` (
    forbidden_modules = ["yt_dlp"]
    ignore_imports = ["ehangor.media_extraction.** -> yt_dlp"]
 
-- **Un contrato protected por componente, no uno compartido:** en la prueba, proteger varios componentes en un solo contrato autoriza a cada paquete a usar el interior de los demás.
+- **Un contrato** ``protected`` **por componente, no uno compartido:** en la prueba, proteger varios componentes en un solo contrato autoriza a cada paquete a usar el interior de los demás.
 - **Regla 5** también se validó, con el wheel de yt-dlp 2026.10.26 instalado: un ``import yt_dlp`` desde ``workers/`` rompe el contrato. El patrón ``media_extraction.**`` autoriza a todo el componente; que ``media_source.py`` no importe ``yt_dlp`` se revisa en código (los patrones de ``import-linter`` trabajan por segmentos completos del nombre).
 - **Reglas 7 y 8** (instrucción 2.3.0; :ref:`Parte 3, §9.1 <architecture-03-target-architecture-and-evolution-91-reglas-de-dependencia>`, AR-02 y AR-04): solo ``command_line`` importa ``argparse``, y ``jobs`` no importa mecanismos variables (``sqlite3``, ``subprocess``, ``multiprocessing``, ``ctypes``, ``signal``, ``argparse``, ``yt_dlp``). Se cumplen desde su activación y se comprobó que un ``import argparse`` en ``jobs`` rompe las dos.
 
@@ -428,15 +428,15 @@ Decisiones de modelado
 ~~~~~~~~~~~~~~~~~~~~~~
 
 - **Una entidad para los dos tipos de job.** Expansión y descarga comparten estado, cola y pool; solo cambia qué método de ``MediaSource`` se invoca.
-- **MediaKey como objeto de valor.** Agrupa ``extractor_key`` y ``media_id``, que siempre viajan juntos, y da nombre a la identidad de un contenido.
-- **JobStore y JobRequestInbox separados** (segregación de interfaces). ``cancel_job`` y ``retry_job`` solo registran peticiones.
-- **WorkerPool sin argumentos booleanos.** ``request_cancellation`` (cooperativa) y ``terminate_worker_running`` (forzada) son dos operaciones con dos nombres.
-- **selected_format_id vacío hasta que el worker lo elige.** Se fija en el primer intento y se reutiliza al reanudar (:doc:`ADR-0010 </architecture/decisions/adr-0010-sqlite-persistent-queue>`).
-- **FailureReason es una clasificación de dominio,** no la excepción de yt-dlp. ``failure_classifier.py`` traduce.
+- ``MediaKey`` **como objeto de valor.** Agrupa ``extractor_key`` y ``media_id``, que siempre viajan juntos, y da nombre a la identidad de un contenido.
+- ``JobStore`` **y** ``JobRequestInbox`` **separados** (segregación de interfaces). ``cancel_job`` y ``retry_job`` solo registran peticiones.
+- ``WorkerPool`` **sin argumentos booleanos.** ``request_cancellation`` (cooperativa) y ``terminate_worker_running`` (forzada) son dos operaciones con dos nombres.
+- ``selected_format_id`` **vacío hasta que el worker lo elige.** Se fija en el primer intento y se reutiliza al reanudar (:doc:`ADR-0010 </architecture/decisions/adr-0010-sqlite-persistent-queue>`).
+- ``FailureReason`` **es una clasificación de dominio,** no la excepción de yt-dlp. ``failure_classifier.py`` traduce.
 - **El estado de una playlist no se almacena:** se deriva de sus hijos.
-- **Los job events viven en jobs/, no en workers/.** Describen lo que le pasó a un job. En ``workers/`` crearían un ciclo: ``media_extraction/`` los publica y ``workers/`` depende del contrato de ``media_extraction/``.
-- **PlaylistContext admite título y número de entradas desconocidos (None).** La expansión recorre las entradas de forma perezosa (UC-04, paso 2): al crear los primeros hijos aún no sabe cuántas hay. El índice sí se conoce siempre, porque se calcula al enumerar.
-- **collect_events devuelve WorkerMessage, no JobEvent.** El job event no lleva el identificador del job; el mensaje sí, junto con el worker y el número de secuencia, y ``job_event_applier`` lo necesita para saber a qué job aplicarlo.
+- **Los job events viven en** ``jobs/``\ **, no en** ``workers/``. Describen lo que le pasó a un job. En ``workers/`` crearían un ciclo: ``media_extraction/`` los publica y ``workers/`` depende del contrato de ``media_extraction/``.
+- ``PlaylistContext`` **admite título y número de entradas desconocidos (**\ ``None``). La expansión recorre las entradas de forma perezosa (UC-04, paso 2): al crear los primeros hijos aún no sabe cuántas hay. El índice sí se conoce siempre, porque se calcula al enumerar.
+- ``collect_events`` **devuelve** ``WorkerMessage``\ **, no** ``JobEvent``. El job event no lleva el identificador del job; el mensaje sí, junto con el worker y el número de secuencia, y ``job_event_applier`` lo necesita para saber a qué job aplicarlo.
 
 ----
 
@@ -543,12 +543,12 @@ Reglas
 ~~~~~~
 
 - **Toda URL entra como expansión.** Sin extraer no se sabe si es un contenido o una playlist. Si resulta ser un solo contenido (``SingleMediaFound``), el job pasa a descarga y vuelve a ``PENDING``.
-- **CANCELLATION_REQUESTED es un estado explícito.** La cancelación cooperativa no es inmediata: el job puede terminar antes de recibirla.
+- ``CANCELLATION_REQUESTED`` **es un estado explícito.** La cancelación cooperativa no es inmediata: el job puede terminar antes de recibirla.
 - **Cancelación forzada:** si el worker no confirma en ``cancellation_grace_seconds``, el pool termina su process tree y el job pasa a ``CANCELLED``.
 - **Recuperación al arrancar** (``recover_interrupted_jobs``): ``RUNNING`` → ``PENDING`` y ``CANCELLATION_REQUESTED`` → ``CANCELLED``.
 - **Reintento:** ``FAILED`` y ``CANCELLED`` vuelven a ``PENDING`` e incrementan ``attempt_count``. ``SKIPPED`` no se reintenta.
 - **Cancelar una playlist** cancela su expansión y todos sus hijos no terminados.
-- **Una expansión termina en COMPLETED** cuando encontró todas sus playlist entries, no cuando sus hijos terminan de descargar.
+- **Una expansión termina en** ``COMPLETED`` cuando encontró todas sus playlist entries, no cuando sus hijos terminan de descargar.
 
 ----
 

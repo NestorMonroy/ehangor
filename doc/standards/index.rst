@@ -152,7 +152,7 @@ Cada estándar de esta sección declara los doce elementos del §58 de la 1.2.0 
 
 Correspondencia con la lista de la 1.2.1, §52: «criterios» son los criterios de cumplimiento e «instrumentos», los mecanismos de verificación. Los elementos sujetos se conservan porque delimitan el alcance.
 
-Las condiciones de cada estándar se presentan en tablas con los atributos del §8; así los elementos «condiciones», «criterios de cumplimiento» y «mecanismos de verificación» se leen juntos. **Los identificadores de condición (G1, N1…) son locales a su estándar**: sirven para citarlas, no son un sistema de identificadores globales (§65).
+Las condiciones de cada estándar se presentan en tablas con los atributos del §8; así los elementos «condiciones», «criterios de cumplimiento» y «mecanismos de verificación» se leen juntos. **Los identificadores de condición (**\ ``G1``, ``N1``\ **…) son locales a su estándar**: sirven para citarlas, no son un sistema de identificadores globales (§65).
 
 4. Clases de verificación
 -------------------------
@@ -592,7 +592,7 @@ Revisión individual del 2026-11-28 sobre ``267451a`` (rama ``ws/standards``). E
 10. Condiciones automatizables (1.2.1, §54)
 -------------------------------------------
 
-La 1.2.0 contó 23 condiciones como «automáticas»; la instrucción 1.2.1 las llama «potencialmente comprobables». Aquí se examinan **todas** las condiciones con algún componente automático. **Reconciliado el 2026-11-28 con el código integrado en 982765d:** las mediciones de abajo que citan ``267451a`` describen el estado anterior a los controles C1, C3 y C4 y se conservan como evidencia del problema que resolvieron. El análisis original (sobre ``267451a``) examinó las 23 con instrumento, integrado o bajo demanda (¿existe y basta?), y las 28 candidatas (¿el problema existe y hace falta un control?); N4 está en los dos grupos por sus dos partes. Mediciones del 2026-11-28 sobre ``267451a`` salvo indicación. «Control nuevo» solo se propone para un problema medido.
+La 1.2.0 contó 23 condiciones como «automáticas»; la instrucción 1.2.1 las llama «potencialmente comprobables». Aquí se examinan **todas** las condiciones con algún componente automático. **Reconciliado el 2026-11-28 con el código integrado en** ``982765d``: las mediciones de abajo que citan ``267451a`` describen el estado anterior a los controles C1, C3 y C4 y se conservan como evidencia del problema que resolvieron. El análisis original (sobre ``267451a``) examinó las 23 con instrumento, integrado o bajo demanda (¿existe y basta?), y las 28 candidatas (¿el problema existe y hace falta un control?); N4 está en los dos grupos por sus dos partes. Mediciones del 2026-11-28 sobre ``267451a`` salvo indicación. «Control nuevo» solo se propone para un problema medido.
 
 **Integradas y bajo demanda:**
 

@@ -1,0 +1,1394 @@
+{
+ "description": "Literales técnicos de la documentación (instrucción 1.4.0, §131; estándar RST §6.1 y R17). 'population' recuenta los literales anidados del Markdown anterior a cada lote de conversión de la 1.3.0 (git show <lote>^, markdown-it con la configuración de MyST, antes de retirarlo). 'recovered' lista las negritas y cursivas reescritas con la marca partida alrededor del literal; 'not_recovered' y 'link_texts' lo que queda y por qué. 'before' y 'after' son el experimento E5 (tools/experiments/technical_literals.py) sobre el sitio construido antes (fuente de 0eed0f5, igual en doc/ a 82a62e2) y después de la corrección. Los tokens alterados que quedan son comillas de cita («») y puntos suspensivos tipográficos en el texto; ninguno es significativo.",
+ "lots": [
+  "627fee2",
+  "0a68203",
+  "708ccc5",
+  "006b9ac",
+  "5c38f45",
+  "5ec0b9e"
+ ],
+ "commands": [
+  "uv run sphinx-build -E -W -q -b html doc /tmp/site",
+  "uv run python tools/experiments/technical_literals.py --html /tmp/site --output result.json"
+ ],
+ "population": {
+  "containers": 231,
+  "strong_or_emphasis": 188,
+  "link_texts": 43
+ },
+ "recovered": [
+  {
+   "path": "doc/standards/configuration-management.rst",
+   "before": "**ejecutado en el gate docs de las siete verificaciones**",
+   "after": "**ejecutado en el gate** ``docs`` **de las siete verificaciones**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/standards/engineering-mechanisms.rst",
+   "before": "**Ejemplos de referencia leídos (Thyrox, 5bc5c6b, sin copiar código):**",
+   "after": "**Ejemplos de referencia leídos (Thyrox,** ``5bc5c6b``\\ **, sin copiar código):**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/standards/git-branches-commits-and-hooks.rst",
+   "before": "**Se integran en su rama temporal con la misma regla que una rama temporal en develop**",
+   "after": "**Se integran en su rama temporal con la misma regla que una rama temporal en** ``develop``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/standards/git-branches-commits-and-hooks.rst",
+   "before": "**Los commits de merge pasan por el hook commit-msg.**",
+   "after": "**Los commits de merge pasan por el hook** ``commit-msg``.",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/standards/git-branches-commits-and-hooks.rst",
+   "before": "**No se usa -\\-reset-author**",
+   "after": "**No se usa** ``--reset-author``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/standards/index.rst",
+   "before": "**Los identificadores de condición (G1, N1…) son locales a su estándar**",
+   "after": "**Los identificadores de condición (**\\ ``G1``, ``N1``\\ **…) son locales a su estándar**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/standards/index.rst",
+   "before": "**Reconciliado el 2026-11-28 con el código integrado en 982765d:**",
+   "after": "**Reconciliado el 2026-11-28 con el código integrado en** ``982765d``:",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/standards/requirements-and-modeling.rst",
+   "before": "**Fuente primaria leída (BABOK v3, babok.txt):**",
+   "after": "**Fuente primaria leída (BABOK v3,** ``babok.txt``):",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/standards/rst-representation.rst",
+   "before": "**0 documentos .rst propios**",
+   "after": "**0 documentos** ``.rst`` **propios**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/standards/templates/finding.rst",
+   "before": "**37 filas H, 13 valores de «Tipo»**",
+   "after": "**37 filas** ``H``\\ **, 13 valores de «Tipo»**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/standards/verification-and-evidence.rst",
+   "before": "**Ejemplos de referencia leídos (Thyrox, 5bc5c6b, sin copiar código):**",
+   "after": "**Ejemplos de referencia leídos (Thyrox,** ``5bc5c6b``\\ **, sin copiar código):**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/knowledge-base/methodology/external-research.rst",
+   "before": "**Aplicación al detector de toctree**",
+   "after": "**Aplicación al detector de** ``toctree``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/knowledge-base/methodology/external-research.rst",
+   "before": "*Antecedente (1.2.0, ebd219a): «Si el cuarto no autoriza copiar, se detiene el traslado: se conserva el conocimiento conceptual y se evalúa una solución propia.»*",
+   "after": "*Antecedente (1.2.0,* ``ebd219a``\\ *): «Si el cuarto no autoriza copiar, se detiene el traslado: se conserva el conocimiento conceptual y se evalúa una solución propia.»*",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/knowledge-base/research/applicability-matrix.rst",
+   "before": "**Reconciliación de REUSE e INTEGRATE (1.2.0, §21).**",
+   "after": "**Reconciliación de** ``REUSE`` **e** ``INTEGRATE`` **(1.2.0, §21).**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/knowledge-base/research/applicability-matrix.rst",
+   "before": "*(Desde la 1.2.0, REFERENCIA corresponde a REFERENCE cuando el conocimiento se conserva como consulta.)*",
+   "after": "*(Desde la 1.2.0, REFERENCIA corresponde a* ``REFERENCE`` *cuando el conocimiento se conserva como consulta.)*",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/knowledge-base/research/libvlcsharp-android-17.rst",
+   "before": "**static final inmutables**",
+   "after": "``static final`` **inmutables**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/knowledge-base/research/libvlcsharp-android-17.rst",
+   "before": "**MessageQueue sin bloqueos**",
+   "after": "``MessageQueue`` **sin bloqueos**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/knowledge-base/research/sphinx-analysis.rst",
+   "before": "**Implicaciones de usar doc/ como raíz para ehangor:**",
+   "after": "**Implicaciones de usar** ``doc/`` **como raíz para ehangor:**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/knowledge-base/research/thyrox-analysis.rst",
+   "before": "**no hubo cambios en develop**",
+   "after": "**no hubo cambios en** ``develop``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/knowledge-base/research/thyrox-analysis.rst",
+   "before": "**Mecanismos fuera de src/verify/**",
+   "after": "**Mecanismos fuera de** ``src/verify/``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/knowledge-base/research/thyrox-analysis.rst",
+   "before": "**añade un source fijo**",
+   "after": "**añade un** ``source`` **fijo**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/knowledge-base/research/thyrox-analysis.rst",
+   "before": "**No está conectado a run_checks.py**",
+   "after": "**No está conectado a** ``run_checks.py``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/knowledge-base/research/thyrox-analysis.rst",
+   "before": "**Búsqueda de check_unbounded_pipe.py y check_reference_root_resolution.py**",
+   "after": "**Búsqueda de** ``check_unbounded_pipe.py`` **y** ``check_reference_root_resolution.py``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/knowledge-base/research/thyrox-analysis.rst",
+   "before": "*(Resuelto en la 1.3.0, §38: el titular, el Responsable, autoriza copiar y trasladar; PORT se reconsidera con necesidad demostrada, §16.)*",
+   "after": "*(Resuelto en la 1.3.0, §38: el titular, el Responsable, autoriza copiar y trasladar;* ``PORT`` *se reconsidera con necesidad demostrada, §16.)*",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/knowledge-base/research/vlc-android-android-17.rst",
+   "before": "**static final inmutables**",
+   "after": "``static final`` **inmutables**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/knowledge-base/research/vlc-android-android-17.rst",
+   "before": "**MessageQueue sin bloqueos**",
+   "after": "``MessageQueue`` **sin bloqueos**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/knowledge-base/research/vlc-android-android-17.rst",
+   "before": "**Lanzamiento de actividades desde segundo plano con IntentSender**",
+   "after": "**Lanzamiento de actividades desde segundo plano con** ``IntentSender``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/project-management/iteration-plan-e3.rst",
+   "before": "**output_path:**",
+   "after": "``output_path``:",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/project-management/pre-acceptance-audit.rst",
+   "before": "**READY_FOR_WINDOWS_VALIDATION**",
+   "after": "``READY_FOR_WINDOWS_VALIDATION``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/project-management/repository-branches.rst",
+   "before": "**Integración de la 1.2.0 en develop:**",
+   "after": "**Integración de la 1.2.0 en** ``develop``:",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/project-management/succession/final-report.rst",
+   "before": "**ffmpeg sin vendor/:**",
+   "after": "**ffmpeg sin** ``vendor/``:",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/project-management/t42-results.rst",
+   "before": "**Cómo lo resuelve la GUI de referencia (upstream/source/yt-dlp-gui-kannagi):**",
+   "after": "**Cómo lo resuelve la GUI de referencia (**\\ ``upstream/source/yt-dlp-gui-kannagi``):",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/project-management/t42-results.rst",
+   "before": "**Qué permite yt-dlp 2026.10.26 sin actualizarse (upstream/source/yt-dlp-2026.10.26):**",
+   "after": "**Qué permite yt-dlp 2026.10.26 sin actualizarse (**\\ ``upstream/source/yt-dlp-2026.10.26``):",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/project-management/t42-results.rst",
+   "before": "*Use tv as default player_js_variant*",
+   "after": "*Use* ``tv`` *as default* ``player_js_variant``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/project-management/windows-validation-campaign.rst",
+   "before": "**5.3 Video dentro de una lista (-\\-playlist, ADR-0027)**",
+   "after": "**5.3 Video dentro de una lista (**\\ ``--playlist``\\ **, ADR-0027)**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/project-management/windows-validation-campaign.rst",
+   "before": "**5.4 -\\-keep-waiting y dos terminales (UC-03 A5; UC-02 A2)**",
+   "after": "**5.4** ``--keep-waiting`` **y dos terminales (UC-03 A5; UC-02 A2)**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/engineering/documentation-strategy.rst",
+   "before": "**Propuesta para tools/documentation/document_disposition.py**",
+   "after": "**Propuesta para** ``tools/documentation/document_disposition.py``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/engineering/mechanism-inventory.rst",
+   "before": "**tools/.**",
+   "after": "``tools/``.",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/engineering/mechanism-inventory.rst",
+   "before": "**No se creó tools/dependencies/**",
+   "after": "**No se creó** ``tools/dependencies/``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/engineering/mechanism-inventory.rst",
+   "before": "**scripts/ (§44).**",
+   "after": "``scripts/`` **(§44).**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/engineering/mechanism-inventory.rst",
+   "before": "**.githooks/ (§45).**",
+   "after": "``.githooks/`` **(§45).**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/engineering/mechanism-inventory.rst",
+   "before": "**Un clon con hooks copiados antes de la 1.2.0 debe ejecutar install una vez**",
+   "after": "**Un clon con hooks copiados antes de la 1.2.0 debe ejecutar** ``install`` **una vez**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/quality/experiments/requirements-qualification.rst",
+   "before": "**UNKNOWN**",
+   "after": "``UNKNOWN``",
+   "occurrences": 2
+  },
+  {
+   "path": "doc/quality/experiments/t33-process-tree-termination.rst",
+   "before": "*sin huérfanos aunque el proceso de run muera*",
+   "after": "*sin huérfanos aunque el proceso de* ``run`` *muera*",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/quality/experiments/t33-process-tree-termination.rst",
+   "before": "**Primera ejecución: campaña T42, t42-candidate-1, 2026-11-25**",
+   "after": "**Primera ejecución: campaña T42,** ``t42-candidate-1``\\ **, 2026-11-25**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/quality/experiments/t33-process-tree-termination.rst",
+   "before": "**Segunda ejecución: commit f3e041a, 2026-11-25**",
+   "after": "**Segunda ejecución: commit** ``f3e041a``\\ **, 2026-11-25**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/quality/verification-model.rst",
+   "before": "**Desde la 1.2.1 una prueba lee el contenido real de docs/source/requirements/**",
+   "after": "**Desde la 1.2.1 una prueba lee el contenido real de** ``docs/source/requirements/``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/01-architecture.rst",
+   "before": "**Cada componente expone una API pública en su \\_\\_init\\_\\_.py**",
+   "after": "**Cada componente expone una API pública en su** ``__init__.py``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/01-architecture.rst",
+   "before": "**Solo los módulos yt_dlp\\_\\* de media_extraction/ importan yt_dlp.**",
+   "after": "**Solo los módulos** ``yt_dlp_*`` **de** ``media_extraction/`` **importan** ``yt_dlp``.",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/01-architecture.rst",
+   "before": "**Sin src/:**",
+   "after": "**Sin** ``src/``:",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/01-architecture.rst",
+   "before": "**Cada componente se usa solo a través de su \\_\\_init\\_\\_.py.**",
+   "after": "**Cada componente se usa solo a través de su** ``__init__.py``.",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/01-architecture.rst",
+   "before": "**El \\_\\_init\\_\\_.py exporta contratos y tipos, nunca implementaciones.**",
+   "after": "**El** ``__init__.py`` **exporta contratos y tipos, nunca implementaciones.**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/01-architecture.rst",
+   "before": "**Solo command_line/composition_root.py importa módulos internos de otros componentes**",
+   "after": "**Solo** ``command_line/composition_root.py`` **importa módulos internos de otros componentes**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/01-architecture.rst",
+   "before": "**Solo los módulos yt_dlp\\_\\* importan yt_dlp.**",
+   "after": "**Solo los módulos** ``yt_dlp_*`` **importan** ``yt_dlp``.",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/01-architecture.rst",
+   "before": "**Un contrato protected por componente, no uno compartido:**",
+   "after": "**Un contrato** ``protected`` **por componente, no uno compartido:**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/01-architecture.rst",
+   "before": "**MediaKey como objeto de valor.**",
+   "after": "``MediaKey`` **como objeto de valor.**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/01-architecture.rst",
+   "before": "**JobStore y JobRequestInbox separados**",
+   "after": "``JobStore`` **y** ``JobRequestInbox`` **separados**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/01-architecture.rst",
+   "before": "**WorkerPool sin argumentos booleanos.**",
+   "after": "``WorkerPool`` **sin argumentos booleanos.**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/01-architecture.rst",
+   "before": "**selected_format_id vacío hasta que el worker lo elige.**",
+   "after": "``selected_format_id`` **vacío hasta que el worker lo elige.**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/01-architecture.rst",
+   "before": "**FailureReason es una clasificación de dominio,**",
+   "after": "``FailureReason`` **es una clasificación de dominio,**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/01-architecture.rst",
+   "before": "**Los job events viven en jobs/, no en workers/.**",
+   "after": "**Los job events viven en** ``jobs/``\\ **, no en** ``workers/``.",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/01-architecture.rst",
+   "before": "**PlaylistContext admite título y número de entradas desconocidos (None).**",
+   "after": "``PlaylistContext`` **admite título y número de entradas desconocidos (**\\ ``None``).",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/01-architecture.rst",
+   "before": "**collect_events devuelve WorkerMessage, no JobEvent.**",
+   "after": "``collect_events`` **devuelve** ``WorkerMessage``\\ **, no** ``JobEvent``.",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/01-architecture.rst",
+   "before": "**CANCELLATION_REQUESTED es un estado explícito.**",
+   "after": "``CANCELLATION_REQUESTED`` **es un estado explícito.**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/01-architecture.rst",
+   "before": "**Una expansión termina en COMPLETED**",
+   "after": "**Una expansión termina en** ``COMPLETED``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/02-flows-persistence-and-operations.rst",
+   "before": "**process=False**",
+   "after": "``process=False``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/02-flows-persistence-and-operations.rst",
+   "before": "**multi_video**",
+   "after": "``multi_video``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/02-flows-persistence-and-operations.rst",
+   "before": "**Contrato de JobCompleted:**",
+   "after": "**Contrato de** ``JobCompleted``:",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/02-flows-persistence-and-operations.rst",
+   "before": "**Parámetros fijos en cada YoutubeDL:**",
+   "after": "**Parámetros fijos en cada** ``YoutubeDL``:",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/02-flows-persistence-and-operations.rst",
+   "before": "**JobCancelledError hereda de DownloadCancelled de yt-dlp,**",
+   "after": "``JobCancelledError`` **hereda de** ``DownloadCancelled`` **de yt-dlp,**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/02-flows-persistence-and-operations.rst",
+   "before": "**download_options como JSON:**",
+   "after": "``download_options`` **como JSON:**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/02-flows-persistence-and-operations.rst",
+   "before": "**cancellation_queue separada:**",
+   "after": "``cancellation_queue`` **separada:**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/02-flows-persistence-and-operations.rst",
+   "before": "**sequence_number**",
+   "after": "``sequence_number``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/02-flows-persistence-and-operations.rst",
+   "before": "**Por cada RunJob:**",
+   "after": "**Por cada** ``RunJob``:",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/02-flows-persistence-and-operations.rst",
+   "before": "**-\\-playlist:**",
+   "after": "``--playlist``:",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/02-flows-persistence-and-operations.rst",
+   "before": "**-\\-audio-only:**",
+   "after": "``--audio-only``:",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/02-flows-persistence-and-operations.rst",
+   "before": "**run verifica ffmpeg antes de ejecutar ningún job**",
+   "after": "``run`` **verifica ffmpeg antes de ejecutar ningún job**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/02-flows-persistence-and-operations.rst",
+   "before": "**-\\-keep-waiting**",
+   "after": "``--keep-waiting``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/02-flows-persistence-and-operations.rst",
+   "before": "**Ctrl+C durante run (interrupción, no cancelación; UC-05 A6):**",
+   "after": "``Ctrl+C`` **durante** ``run`` **(interrupción, no cancelación; UC-05 A6):**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/02-flows-persistence-and-operations.rst",
+   "before": "**purge:**",
+   "after": "``purge``:",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/02-flows-persistence-and-operations.rst",
+   "before": "**state/ dentro del proyecto**",
+   "after": "``state/`` **dentro del proyecto**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/03-target-architecture-and-evolution.rst",
+   "before": "**No hay un PlatformAdapter**",
+   "after": "**No hay un** ``PlatformAdapter``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/03-target-architecture-and-evolution.rst",
+   "before": "**output_path:**",
+   "after": "``output_path``:",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/03-target-architecture-and-evolution.rst",
+   "before": "**Sin asyncio.**",
+   "after": "**Sin** ``asyncio``.",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/03-target-architecture-and-evolution.rst",
+   "before": "**Nombre workers.**",
+   "after": "**Nombre** ``workers``.",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0003-packaging-with-uv-and-pyproject.rst",
+   "before": "**requirements.txt + pip:**",
+   "after": "``requirements.txt`` **+ pip:**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0003-packaging-with-uv-and-pyproject.rst",
+   "before": "**pyproject.toml + uv + uv.lock:**",
+   "after": "``pyproject.toml`` **+ uv +** ``uv.lock``:",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0003-packaging-with-uv-and-pyproject.rst",
+   "before": "**pyproject.toml es la única fuente de verdad**",
+   "after": "``pyproject.toml`` **es la única fuente de verdad**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0005-vendored-ffmpeg-lgpl-shared.rst",
+   "before": "**Sin ffplay.exe:**",
+   "after": "**Sin** ``ffplay.exe``:",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0006-ffmpeg-resolution-and-verification.rst",
+   "before": "**Comando doctor:**",
+   "after": "**Comando** ``doctor``:",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0008-process-based-worker-pool.rst",
+   "before": "**Una instancia de YoutubeDL por trabajo**",
+   "after": "**Una instancia de** ``YoutubeDL`` **por trabajo**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0009-playlist-expansion-into-jobs.rst",
+   "before": "**construyendo el outtmpl de cada trabajo**",
+   "after": "**construyendo el** ``outtmpl`` **de cada trabajo**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0009-playlist-expansion-into-jobs.rst",
+   "before": "**multi_video:**",
+   "after": "``multi_video``:",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0010-sqlite-persistent-queue.rst",
+   "before": "**format_id elegido**",
+   "after": "``format_id`` **elegido**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0012-no-download-archive-no-database-triggers.rst",
+   "before": "**Usar el archivo de download_archive además de la base de datos.**",
+   "after": "**Usar el archivo de** ``download_archive`` **además de la base de datos.**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0012-no-download-archive-no-database-triggers.rst",
+   "before": "**Adaptador que implemente la interfaz de download_archive sobre la base de datos.**",
+   "after": "**Adaptador que implemente la interfaz de** ``download_archive`` **sobre la base de datos.**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0012-no-download-archive-no-database-triggers.rst",
+   "before": "**No usar download_archive.**",
+   "after": "**No usar** ``download_archive``.",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0015-project-and-package-name.rst",
+   "before": "**Prefijo yt_dlp\\_:**",
+   "after": "**Prefijo** ``yt_dlp_``:",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0015-project-and-package-name.rst",
+   "before": "**queued_media_downloader:**",
+   "after": "``queued_media_downloader``:",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0015-project-and-package-name.rst",
+   "before": "**media_download_queue:**",
+   "after": "``media_download_queue``:",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0015-project-and-package-name.rst",
+   "before": "**media_fetcher:**",
+   "after": "``media_fetcher``:",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0016-component-packages-and-flat-layout.rst",
+   "before": "**Los job events viven en jobs/**",
+   "after": "**Los job events viven en** ``jobs/``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0016-component-packages-and-flat-layout.rst",
+   "before": "**Paquete en la raíz del proyecto, sin src/:**",
+   "after": "**Paquete en la raíz del proyecto, sin** ``src/``:",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0018-ffmpeg-build-selection.rst",
+   "before": "**Contenido de vendor/ffmpeg/<version>-win64-lgpl-shared/:**",
+   "after": "**Contenido de** ``vendor/ffmpeg/<version>-win64-lgpl-shared/``:",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0018-ffmpeg-build-selection.rst",
+   "before": "**Git LFS solo para bin/:**",
+   "after": "**Git LFS solo para** ``bin/``:",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0029-process-tree-termination-on-windows.rst",
+   "before": "**Si run muere, los workers también quedan vivos.**",
+   "after": "**Si** ``run`` **muere, los workers también quedan vivos.**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0029-process-tree-termination-on-windows.rst",
+   "before": "**Ctrl+C llega a todo el grupo de consola.**",
+   "after": "``Ctrl+C`` **llega a todo el grupo de consola.**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0029-process-tree-termination-on-windows.rst",
+   "before": "**Un Job Object por worker con KILL_ON_JOB_CLOSE como WindowsProcessTreeTerminator, y grupos de procesos como implementación POSIX para ejecutar las pruebas del contrato en cualquier sistema.**",
+   "after": "**Un Job Object por worker con** ``KILL_ON_JOB_CLOSE`` **como** ``WindowsProcessTreeTerminator``\\ **, y grupos de procesos como implementación POSIX para ejecutar las pruebas del contrato en cualquier sistema.**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0029-process-tree-termination-on-windows.rst",
+   "before": "*la terminación forzada no deja procesos huérfanos aunque el proceso de run muera*",
+   "after": "*la terminación forzada no deja procesos huérfanos aunque el proceso de* ``run`` *muera*",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0029-process-tree-termination-on-windows.rst",
+   "before": "**WindowsProcessTreeTerminator**",
+   "after": "``WindowsProcessTreeTerminator``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0029-process-tree-termination-on-windows.rst",
+   "before": "**PosixProcessTreeTerminator**",
+   "after": "``PosixProcessTreeTerminator``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0029-process-tree-termination-on-windows.rst",
+   "before": "**terminate_worker_running(job_id)**",
+   "after": "``terminate_worker_running(job_id)``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0029-process-tree-termination-on-windows.rst",
+   "before": "**Resultado parcial (T42, t42-candidate-1, 2026-11-25):**",
+   "after": "**Resultado parcial (T42,** ``t42-candidate-1``\\ **, 2026-11-25):**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0029-process-tree-termination-on-windows.rst",
+   "before": "**Repetido con el experimento corregido (commit f3e041a, 2026-11-25): las 13 filas coinciden con lo esperado; criterio cumplido.**",
+   "after": "**Repetido con el experimento corregido (commit** ``f3e041a``\\ **, 2026-11-25): las 13 filas coinciden con lo esperado; criterio cumplido.**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0029-process-tree-termination-on-windows.rst",
+   "before": "**WindowsProcessTreeTerminator con un Job Object por worker (ctypes, KILL_ON_JOB_CLOSE, TerminateJobObject), sin dependencias nuevas, y PosixProcessTreeTerminator con grupos de procesos para las pruebas en cualquier sistema.**",
+   "after": "``WindowsProcessTreeTerminator`` **con un Job Object por worker (**\\ ``ctypes``, ``KILL_ON_JOB_CLOSE``, ``TerminateJobObject``\\ **), sin dependencias nuevas, y** ``PosixProcessTreeTerminator`` **con grupos de procesos para las pruebas en cualquier sistema.**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0030-final-file-ownership-claims.rst",
+   "before": "**Reclamación junto al archivo final (<final>.claim):**",
+   "after": "**Reclamación junto al archivo final (**\\ ``<final>.claim``):",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0030-final-file-ownership-claims.rst",
+   "before": "**Reclamación en download_directory/.partial:**",
+   "after": "**Reclamación en** ``download_directory/.partial``:",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0030-final-file-ownership-claims.rst",
+   "before": "**nopostoverwrites=True y -\\-no-overwrites:**",
+   "after": "``nopostoverwrites=True`` **y** ``--no-overwrites``:",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0031-site-waits-and-network-waits.rst",
+   "before": "**JobDeferred(defer_reason, site_key, host, message)**",
+   "after": "``JobDeferred(defer_reason, site_key, host, message)``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0031-site-waits-and-network-waits.rst",
+   "before": "**JobDeferred devuelve el job a PENDING**",
+   "after": "``JobDeferred`` **devuelve el job a** ``PENDING``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0031-site-waits-and-network-waits.rst",
+   "before": "**Sitio de un job (site_key):**",
+   "after": "**Sitio de un job (**\\ ``site_key``):",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0031-site-waits-and-network-waits.rst",
+   "before": "**La planificación es del proceso de run.**",
+   "after": "**La planificación es del proceso de** ``run``.",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0031-site-waits-and-network-waits.rst",
+   "before": "**Repetir con -\\-cookies-from-browser al ver el error,**",
+   "after": "**Repetir con** ``--cookies-from-browser`` **al ver el error,**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0031-site-waits-and-network-waits.rst",
+   "before": "**Ritmo con sleep_interval de yt-dlp en el worker:**",
+   "after": "**Ritmo con** ``sleep_interval`` **de yt-dlp en el worker:**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0034-single-coordinator-and-isolated-execution.rst",
+   "before": "**Sin asyncio.**",
+   "after": "**Sin** ``asyncio``.",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/architecture/decisions/adr-0034-single-coordinator-and-isolated-execution.rst",
+   "before": "**El nombre workers se conserva.**",
+   "after": "**El nombre** ``workers`` **se conserva.**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/failure-conditions.rst",
+   "before": "**UNKNOWN**",
+   "after": "``UNKNOWN``",
+   "occurrences": 2
+  },
+  {
+   "path": "doc/requirements/functional-requirements.rst",
+   "before": "**sin opciones, COMPLETED y CANCELLED**",
+   "after": "**sin opciones,** ``COMPLETED`` **y** ``CANCELLED``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/requirements-analysis.rst",
+   "before": "**Conflicto de nombre al descargar (NewPipe, DownloadDialog):**",
+   "after": "**Conflicto de nombre al descargar (NewPipe,** ``DownloadDialog``):",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/requirements-analysis.rst",
+   "before": "**Recuperación de una URL caducada (NewPipe, DownloadMissionRecover):**",
+   "after": "**Recuperación de una URL caducada (NewPipe,** ``DownloadMissionRecover``):",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/requirements-analysis.rst",
+   "before": "**Observación de una fuente (YTDLnis, ObserveSourceWorker):**",
+   "after": "**Observación de una fuente (YTDLnis,** ``ObserveSourceWorker``):",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/requirements-analysis.rst",
+   "before": "**Duplicados al encolar (YTDLnis, DownloadQueueUtil):**",
+   "after": "**Duplicados al encolar (YTDLnis,** ``DownloadQueueUtil``):",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/requirements-analysis.rst",
+   "before": "**Comprobación de actualizaciones (NewPipe, NewVersionWorker):**",
+   "after": "**Comprobación de actualizaciones (NewPipe,** ``NewVersionWorker``):",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/requirements-analysis.rst",
+   "before": "**Modo privado (YTDLnis DownloadWorker; Seal DownloadUtil):**",
+   "after": "**Modo privado (YTDLnis** ``DownloadWorker``\\ **; Seal** ``DownloadUtil``):",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/requirements-analysis.rst",
+   "before": "**Acción al terminar la cola (Open Video Downloader, modules/DoneAction.js de la versión Electron):**",
+   "after": "**Acción al terminar la cola (Open Video Downloader,** ``modules/DoneAction.js`` **de la versión Electron):**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/requirements-analysis.rst",
+   "before": "**Perfil de distribución (VoiceStudio, config/distributions.mjs):**",
+   "after": "**Perfil de distribución (VoiceStudio,** ``config/distributions.mjs``):",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/requirements-analysis.rst",
+   "before": "**Envío por prioridad (VidBee, scheduler.ts):**",
+   "after": "**Envío por prioridad (VidBee,** ``scheduler.ts``):",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/requirements-analysis.rst",
+   "before": "*Contrato de la API nativa (hecho, L2, native-api.md):*",
+   "after": "*Contrato de la API nativa (hecho, L2,* ``native-api.md``):",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/requirements-analysis.rst",
+   "before": "*Arquitectura (hecho, L2, architecture.md):*",
+   "after": "*Arquitectura (hecho, L2,* ``architecture.md``):",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/requirements-analysis.rst",
+   "before": "*Hardware (hecho, L2, hardware.md):*",
+   "after": "*Hardware (hecho, L2,* ``hardware.md``):",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/requirements-analysis.rst",
+   "before": "*Biblioteca (hecho, L2, library.md):*",
+   "after": "*Biblioteca (hecho, L2,* ``library.md``):",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/requirements-analysis.rst",
+   "before": "*Funcionamiento (declaración, how-it-works.md):*",
+   "after": "*Funcionamiento (declaración,* ``how-it-works.md``):",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/requirements-analysis.rst",
+   "before": "*Estrategia de pruebas (hecho, L2, TESTING.md y tests/):*",
+   "after": "*Estrategia de pruebas (hecho, L2,* ``TESTING.md`` *y* ``tests/``):",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/requirements-analysis.rst",
+   "before": "**Qué guarda hoy el producto (hecho, L4, código de main):**",
+   "after": "**Qué guarda hoy el producto (hecho, L4, código de** ``main``):",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-01-install-and-verify-environment.rst",
+   "before": "**A4. ffmpeg desde PATH**",
+   "after": "**A4. ffmpeg desde** ``PATH``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-02-enqueue-media.rst",
+   "before": "**A2. run en ejecución en otra terminal**",
+   "after": "**A2.** ``run`` **en ejecución en otra terminal**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-02-enqueue-media.rst",
+   "before": "**A3. Base de datos bloqueada más allá de busy_timeout**",
+   "after": "**A3. Base de datos bloqueada más allá de** ``busy_timeout``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-03-download-single-media.rst",
+   "before": "**A5. -\\-keep-waiting**",
+   "after": "**A5.** ``--keep-waiting``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-03-download-single-media.rst",
+   "before": "**A9. Ctrl+C**",
+   "after": "**A9.** ``Ctrl+C``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-03-download-single-media.rst",
+   "before": "**A10. Otro programa retiene la base de datos más allá de busy_timeout**",
+   "after": "**A10. Otro programa retiene la base de datos más allá de** ``busy_timeout``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-04-expand-playlist.rst",
+   "before": "**A4. Contenido multi_video**",
+   "after": "**A4. Contenido** ``multi_video``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-05-cancel-job.rst",
+   "before": "**A1. Job PENDING**",
+   "after": "**A1. Job** ``PENDING``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-05-cancel-job.rst",
+   "before": "**A2. Sin confirmación en cancellation_grace_seconds**",
+   "after": "**A2. Sin confirmación en** ``cancellation_grace_seconds``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-05-cancel-job.rst",
+   "before": "**A5. run no está en ejecución**",
+   "after": "**A5.** ``run`` **no está en ejecución**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-05-cancel-job.rst",
+   "before": "**A6. Ctrl+C durante run (interrupción, no cancelación):**",
+   "after": "**A6.** ``Ctrl+C`` **durante** ``run`` **(interrupción, no cancelación):**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-05-cancel-job.rst",
+   "before": "**A8. Job CANCELLATION_REQUESTED**",
+   "after": "**A8. Job** ``CANCELLATION_REQUESTED``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-05-cancel-job.rst",
+   "before": "**E2. Base de datos bloqueada más allá de busy_timeout**",
+   "after": "**E2. Base de datos bloqueada más allá de** ``busy_timeout``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-06-recover-and-resume-queue.rst",
+   "before": "**A4. El cierre ocurrió después de mover el archivo final y antes de registrar JobCompleted**",
+   "after": "**A4. El cierre ocurrió después de mover el archivo final y antes de registrar** ``JobCompleted``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-06-recover-and-resume-queue.rst",
+   "before": "**A5. La interrupción fue un Ctrl+C**",
+   "after": "**A5. La interrupción fue un** ``Ctrl+C``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-06-recover-and-resume-queue.rst",
+   "before": "**A9. Un job COMPLETED cuyo archivo final ya no existe**",
+   "after": "**A9. Un job** ``COMPLETED`` **cuyo archivo final ya no existe**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-07-retry-job.rst",
+   "before": "**A1. -\\-all-failed**",
+   "after": "**A1.** ``--all-failed``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-07-retry-job.rst",
+   "before": "**A5. run no está en ejecución**",
+   "after": "**A5.** ``run`` **no está en ejecución**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-07-retry-job.rst",
+   "before": "**E1. Sin ids ni -\\-all-failed:**",
+   "after": "**E1. Sin ids ni** ``--all-failed``:",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-07-retry-job.rst",
+   "before": "**E3. Base de datos ocupada más allá de busy_timeout**",
+   "after": "**E3. Base de datos ocupada más allá de** ``busy_timeout``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-08-list-jobs.rst",
+   "before": "**A2. -\\-parent**",
+   "after": "**A2.** ``--parent``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-08-list-jobs.rst",
+   "before": "**A3. run escribe a la vez en otra terminal**",
+   "after": "**A3.** ``run`` **escribe a la vez en otra terminal**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-08-list-jobs.rst",
+   "before": "**E2. -\\-parent de un job inexistente:**",
+   "after": "**E2.** ``--parent`` **de un job inexistente:**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-10-purge-finished-jobs.rst",
+   "before": "**sin opciones, COMPLETED y CANCELLED**",
+   "after": "**sin opciones,** ``COMPLETED`` **y** ``CANCELLED``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-10-purge-finished-jobs.rst",
+   "before": "**A4. run en ejecución en otra terminal**",
+   "after": "**A4.** ``run`` **en ejecución en otra terminal**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-10-purge-finished-jobs.rst",
+   "before": "**E1. Base de datos ocupada más allá de busy_timeout**",
+   "after": "**E1. Base de datos ocupada más allá de** ``busy_timeout``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-11-preserve-jobs-under-external-conditions.rst",
+   "before": "**A7. run termina o se cierra con jobs aplazados:**",
+   "after": "**A7.** ``run`` **termina o se cierra con jobs aplazados:**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-14-control-queue-execution.rst",
+   "before": "**A1. pause -\\-now**",
+   "after": "**A1.** ``pause --now``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-14-control-queue-execution.rst",
+   "before": "**A2. stop**",
+   "after": "**A2.** ``stop``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-14-control-queue-execution.rst",
+   "before": "**A3. run no está en ejecución**",
+   "after": "**A3.** ``run`` **no está en ejecución**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-14-control-queue-execution.rst",
+   "before": "**A4. run con la cola en pausa y sin -\\-keep-waiting:**",
+   "after": "**A4.** ``run`` **con la cola en pausa y sin** ``--keep-waiting``:",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-14-control-queue-execution.rst",
+   "before": "**A5. pause con la cola ya en pausa, o resume sin pausa:**",
+   "after": "**A5.** ``pause`` **con la cola ya en pausa, o** ``resume`` **sin pausa:**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-14-control-queue-execution.rst",
+   "before": "**A6. list y show durante la pausa**",
+   "after": "**A6.** ``list`` **y** ``show`` **durante la pausa**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-14-control-queue-execution.rst",
+   "before": "**E1. Base de datos ocupada más allá de busy_timeout:**",
+   "after": "**E1. Base de datos ocupada más allá de** ``busy_timeout``:",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-15-inspect-media-before-enqueueing.rst",
+   "before": "**A3. -\\-format SELECTOR**",
+   "after": "**A3.** ``--format SELECTOR``",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-20-manage-application-configuration.rst",
+   "before": "**A6. Cambio durante run:**",
+   "after": "**A6. Cambio durante** ``run``:",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-20-manage-application-configuration.rst",
+   "before": "**E2. config.toml ilegible:**",
+   "after": "**E2.** ``config.toml`` **ilegible:**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-22-export-and-import-queue.rst",
+   "before": "**A6. run en ejecución:**",
+   "after": "**A6.** ``run`` **en ejecución:**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-23-back-up-and-restore-queue.rst",
+   "before": "**A2. Primer run tras restaurar:**",
+   "after": "**A2. Primer** ``run`` **tras restaurar:**",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/requirements/use-cases/uc-23-back-up-and-restore-queue.rst",
+   "before": "**E2. run en ejecución durante restore:**",
+   "after": "**E2.** ``run`` **en ejecución durante** ``restore``:",
+   "occurrences": 1
+  },
+  {
+   "path": "doc/standards/engineering-mechanisms.rst",
+   "before": "**Fuente leída (Clean Code, material entregado, hoy en reference-material/clean-code-guidelines/, secundaria):**",
+   "after": "**Fuente leída (Clean Code, material entregado, hoy en** ``reference-material/clean-code-guidelines/``\\ **, secundaria):**",
+   "occurrences": 1
+  }
+ ],
+ "not_recovered": [
+  {
+   "path": "doc/project-management/execution-register.rst",
+   "before": "**No se crea otro commit para documentar la verificación de E.**",
+   "after": "**No se crea otro commit para documentar la verificación de** ``E``.",
+   "reason": "documento fuera de esta autoridad"
+  }
+ ],
+ "link_texts": [
+  {
+   "path": "doc/standards/index.rst",
+   "text": "templates/"
+  },
+  {
+   "path": "doc/standards/rst-representation.rst",
+   "text": "templates/"
+  },
+  {
+   "path": "doc/knowledge-base/methodology/work-product-model.rst",
+   "text": "knowledge-base/foundations/"
+  },
+  {
+   "path": "doc/knowledge-base/methodology/work-product-model.rst",
+   "text": "quality/experiments/"
+  },
+  {
+   "path": "doc/knowledge-base/methodology/work-product-model.rst",
+   "text": "project-management/execution-register.md"
+  },
+  {
+   "path": "doc/knowledge-base/methodology/work-product-model.rst",
+   "text": "quality/experiments/"
+  },
+  {
+   "path": "doc/knowledge-base/methodology/work-product-model.rst",
+   "text": "closure-1-1-1-checks.json"
+  },
+  {
+   "path": "doc/knowledge-base/methodology/work-product-model.rst",
+   "text": "t33-windows-results-f3e041a.json"
+  },
+  {
+   "path": "doc/knowledge-base/methodology/work-product-model.rst",
+   "text": "t33-process-tree-termination.md"
+  },
+  {
+   "path": "doc/knowledge-base/methodology/work-product-model.rst",
+   "text": "succession/final-report.md"
+  },
+  {
+   "path": "doc/knowledge-base/methodology/work-product-model.rst",
+   "text": "project-management/execution-register.md"
+  },
+  {
+   "path": "doc/knowledge-base/methodology/work-product-model.rst",
+   "text": "project-management/execution-register.md"
+  },
+  {
+   "path": "doc/knowledge-base/methodology/work-product-model.rst",
+   "text": "standards/templates/"
+  },
+  {
+   "path": "doc/knowledge-base/methodology/work-product-model.rst",
+   "text": "standards/templates/"
+  },
+  {
+   "path": "doc/project-management/compliance-matrix.rst",
+   "text": "closure-1-2-0-checks.json"
+  },
+  {
+   "path": "doc/project-management/compliance-matrix.rst",
+   "text": "closure-1-2-0-clean-clone.json"
+  },
+  {
+   "path": "doc/project-management/compliance-matrix.rst",
+   "text": "closure-1-2-1-checks.json"
+  },
+  {
+   "path": "doc/project-management/compliance-matrix.rst",
+   "text": "closure-1-2-1-clean-clone.json"
+  },
+  {
+   "path": "doc/project-management/compliance-matrix.rst",
+   "text": "closure-1-2-1-checks.json"
+  },
+  {
+   "path": "doc/project-management/compliance-matrix.rst",
+   "text": "closure-1-2-1-clean-clone.json"
+  },
+  {
+   "path": "doc/project-management/compliance-matrix.rst",
+   "text": "closure-1-2-1-clean-clone.json"
+  },
+  {
+   "path": "doc/project-management/compliance-matrix.rst",
+   "text": "closure-1-2-1-checks.json"
+  },
+  {
+   "path": "doc/project-management/compliance-matrix.rst",
+   "text": "closure-1-2-1-clean-clone.json"
+  },
+  {
+   "path": "doc/project-management/execution-register.rst",
+   "text": "closure-1-2-0-checks.json"
+  },
+  {
+   "path": "doc/project-management/execution-register.rst",
+   "text": "closure-1-1-1-checks.json"
+  },
+  {
+   "path": "doc/project-management/execution-register.rst",
+   "text": "closure-1-1-1-clean-clone.json"
+  },
+  {
+   "path": "doc/project-management/execution-register.rst",
+   "text": "closure-1-2-0-checks.json"
+  },
+  {
+   "path": "doc/project-management/execution-register.rst",
+   "text": "closure-1-2-0-clean-clone.json"
+  },
+  {
+   "path": "doc/project-management/execution-register.rst",
+   "text": "closure-1-2-1-checks.json"
+  },
+  {
+   "path": "doc/project-management/execution-register.rst",
+   "text": "closure-1-2-1-clean-clone.json"
+  },
+  {
+   "path": "doc/engineering/document-disposition.rst",
+   "text": "document-disposition.csv"
+  },
+  {
+   "path": "doc/engineering/documentation-strategy.rst",
+   "text": "documentation-baseline.json"
+  },
+  {
+   "path": "doc/engineering/documentation-strategy.rst",
+   "text": "doc/standards/templates/"
+  },
+  {
+   "path": "doc/engineering/documentation-strategy.rst",
+   "text": "path-dependencies.json"
+  },
+  {
+   "path": "doc/engineering/documentation-strategy.rst",
+   "text": "internal-links.json"
+  },
+  {
+   "path": "doc/engineering/documentation-strategy.rst",
+   "text": "rst-label-map.csv"
+  },
+  {
+   "path": "doc/engineering/documentation-strategy.rst",
+   "text": "documentation-baseline.json"
+  },
+  {
+   "path": "doc/quality/experiments/t33-process-tree-termination.rst",
+   "text": "tools/experiments/process_tree_termination.py"
+  },
+  {
+   "path": "doc/quality/experiments/t33-process-tree-termination.rst",
+   "text": "t33-linux-results.json"
+  },
+  {
+   "path": "doc/quality/experiments/t33-process-tree-termination.rst",
+   "text": "t33-windows-results-candidate-1.json"
+  },
+  {
+   "path": "doc/quality/experiments/t33-process-tree-termination.rst",
+   "text": "t33-windows-results-f3e041a.json"
+  },
+  {
+   "path": "doc/quality/verification-model.rst",
+   "text": "closure-1-1-1-checks.json"
+  },
+  {
+   "path": "doc/quality/verification-model.rst",
+   "text": "closure-1-1-1-clean-clone.json"
+  }
+ ],
+ "before": {
+  "documents": 180,
+  "literals": 21234,
+  "missing_literals": 0,
+  "altered_tokens": 75,
+  "significant_alterations": [
+   "Aren't",
+   "Don't"
+  ],
+  "nested_residue": 16
+ },
+ "after": {
+  "documents": 180,
+  "literals": 21479,
+  "missing_literals": {},
+  "altered_tokens": {
+   "\"...\"\")": 1,
+   "\"...100%": 1,
+   "\"A": 1,
+   "\"Auditoría": 1,
+   "\"For": 1,
+   "\"Functions": 1,
+   "\"Me": 2,
+   "\"Pausar": 1,
+   "\"Requested": 1,
+   "\"Save": 1,
+   "\"Sin": 1,
+   "\"Terminada": 1,
+   "\"Una": 2,
+   "\"[download]": 1,
+   "\"cancela\";": 1,
+   "\"cinco": 1,
+   "\"copy": 1,
+   "\"fuera": 1,
+   "\"hasta": 1,
+   "\"menos": 1,
+   "\"pueden": 1,
+   "\"sustituir": 1,
+   "\"un": 1,
+   "\"ya": 4,
+   "(\"This": 1,
+   "(\"el": 1,
+   "(\"found": 1,
+   "(\"menos": 1,
+   "(\"nothing": 1,
+   "(review)\",": 1,
+   "---": 4,
+   "...).": 1,
+   "ONNX...)": 1,
+   "archivo\".": 2,
+   "available\"": 1,
+   "bundle\"": 1,
+   "changed\"),": 1,
+   "cola\".": 1,
+   "completitud...\",": 1,
+   "contratos\"": 1,
+   "cualificar\"": 1,
+   "cuando\"": 1,
+   "descargado\"": 3,
+   "descargado\".": 1,
+   "día\")": 1,
+   "día\".": 2,
+   "ejecutable\"": 1,
+   "error\"": 1,
+   "escenarios\"": 1,
+   "fallos...)": 1,
+   "file\"": 1,
+   "formatos\".": 1,
+   "hora\",": 1,
+   "humana\")": 1,
+   "only\"": 1,
+   "report\"": 1,
+   "sherpa-onnx...)": 1,
+   "users\",": 1,
+   "zoo\"": 2,
+   "😎😎\"": 1
+  },
+  "significant_alterations": [],
+  "nested_residue": {}
+ }
+}

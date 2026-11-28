@@ -37,8 +37,8 @@ Flujos alternativos
 -------------------
 
 - **A1. URL no válida** ``[estado: implementado]`` (paso 3): el sistema indica cuál es, no crea ningún job de esa invocación y termina con código ``2``.
-- **A2. run en ejecución en otra terminal** ``[estado: implementado]`` (paso 4): la creación funciona igual (SQLite en modo WAL); el proceso de ``run`` toma el job en su siguiente ciclo.
-- **A3. Base de datos bloqueada más allá de busy_timeout** ``[estado: implementado]`` (paso 4): el sistema informa del bloqueo y termina con código ``1`` sin crear jobs (los jobs de una invocación se crean en una sola transacción).
+- **A2.** ``run`` **en ejecución en otra terminal** ``[estado: implementado]`` (paso 4): la creación funciona igual (SQLite en modo WAL); el proceso de ``run`` toma el job en su siguiente ciclo.
+- **A3. Base de datos bloqueada más allá de** ``busy_timeout`` ``[estado: implementado]`` (paso 4): el sistema informa del bloqueo y termina con código ``1`` sin crear jobs (los jobs de una invocación se crean en una sola transacción).
 - **A4. La base de datos no se puede abrir o una migración falla** ``[estado: implementado]`` (paso 4): como UC-01 A8; ningún job se crea.
 - **A5. URLs de un archivo** ``[estado: ausente]`` (paso 1; prioridad baja, :doc:`análisis </requirements/requirements-analysis>` §4.1): ``enqueue --from-file FILE`` lee una URL por línea, sin líneas vacías ni comentarios ``#``. Si alguna línea no es una URL válida, es A1: el sistema indica la línea y no encola ninguna.
 - **A6. Seleccionar entradas de una playlist** ``[estado: ausente]`` (paso 1; prioridad media): ``--playlist-items 1-5,8`` guarda la selección en las download options; la expansión solo crea esas entradas (UC-04 A8). Origen: la selección de entradas de Seal y la opción ``--playlist-items`` de yt-dlp. La consulta previa (UC-15) muestra las entradas.

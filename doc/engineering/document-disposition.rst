@@ -80,7 +80,7 @@ Qué se hace con cada autoridad afectada por la 1.1.1, sin sustituciones destruc
 
 .. document-disposition:start
 
-Archivos: **209**.
+Archivos: **210**.
 
 .. list-table::
    :header-rows: 1
@@ -132,8 +132,8 @@ Archivos: **209**.
      - 18
      - 2
    * - quality
-     - 31
-     - 6
+     - 32
+     - 7
      - 24
      - 1
    * - requirements
@@ -147,8 +147,8 @@ Archivos: **209**.
      - 14
      - 2
    * - **Total**
-     - **209**
-     - 9
+     - **210**
+     - 10
      - 184
      - 16
 
@@ -2130,6 +2130,20 @@ Archivos: **209**.
      - Evidencia estructurada: se traslada con su documento sin convertir ni editar (1.3.0 §80)
      - —
      - Enlaces desde su documento resueltos
+   * - ``quality/experiments/technical-literals.json``
+     - Literales técnicos de la fuente RST frente al sitio construido y recuperación de literales anidados (1.4.0 §131)
+     - Evidencia
+     - JSON
+     - Medido en la 1.4.0 con ``tools/experiments/technical_literals.py``
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/quality/experiments/technical-literals.json``
+     - ``NONE``
+     - Evidencia estructurada; no se edita
+     - Ninguno
+     - Registro de ``technical_literals.py --output``
    * - ``quality/index.rst``
      - Índice de quality
      - Índice

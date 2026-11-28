@@ -139,9 +139,9 @@ Consecuencias del inventario:
 ---------------------------
 
 1. **Huérfanos que siguen escribiendo (defecto actual).** Cuando un worker cae o se mata, ``multiprocessing`` solo termina el worker. El experimento lo mide: tras terminar el worker, su descendiente siguió escribiendo y el parcial pasó de 8 KiB a 408 KiB. Un ffmpeg huérfano puede seguir escribiendo el ``.temp`` de una unión mientras un reintento del mismo job escribe el mismo archivo.
-2. **Si run muere, los workers también quedan vivos.** ``daemon=True`` solo actúa en una salida ordenada del proceso principal.
+2. **Si** ``run`` **muere, los workers también quedan vivos.** ``daemon=True`` solo actúa en una salida ordenada del proceso principal.
 3. **Orden de registro.** Un Job Object solo contiene los procesos creados **después** de asignar el worker. El worker solo lanza procesos al recibir un ``RunJob``, y el pool envía el primero después de arrancarlo: basta con registrar el worker antes del primer ``submit``. El escenario de asignación tardía del experimento lo comprueba en Windows.
-4. **Ctrl+C llega a todo el grupo de consola.** Worker, ffmpeg y deno comparten la consola y su grupo de procesos, así que ``Ctrl+C`` les llega a todos, no solo al proceso principal. El worker recibe ``KeyboardInterrupt``, que no captura ``_run_job`` (``except Exception``), y ffmpeg se detiene por su cuenta. Esto no depende de D1, pero afecta a UC-05 A6: lo resuelve el slice D, por ejemplo haciendo que el worker ignore ``Ctrl+C`` con ``SetConsoleCtrlHandler(NULL, TRUE)``, que Windows hereda en los hijos. Debe verificarse en T39 o T40.
+4. ``Ctrl+C`` **llega a todo el grupo de consola.** Worker, ffmpeg y deno comparten la consola y su grupo de procesos, así que ``Ctrl+C`` les llega a todos, no solo al proceso principal. El worker recibe ``KeyboardInterrupt``, que no captura ``_run_job`` (``except Exception``), y ffmpeg se detiene por su cuenta. Esto no depende de D1, pero afecta a UC-05 A6: lo resuelve el slice D, por ejemplo haciendo que el worker ignore ``Ctrl+C`` con ``SetConsoleCtrlHandler(NULL, TRUE)``, que Windows hereda en los hijos. Debe verificarse en T39 o T40.
 5. **ADR-0013 está desactualizado en dos puntos.** Sitúa el contrato en ``job_execution/`` (el componente es ``workers/``), y su contrato no tiene forma de liberar el mecanismo cuando un worker se sustituye.
 6. **Cancelación cooperativa.** El worker solo lee instrucciones entre jobs, así que hoy no podría recibir una cancelación a mitad de una descarga. La terminación forzada no sustituye a la cooperativa: es su respaldo (UC-05 A2). Corresponde al slice D.
 
@@ -295,11 +295,11 @@ El :doc:`experimento </quality/experiments/t33-process-tree-termination>` reprod
 8. Alternativa recomendada
 --------------------------
 
-**Un Job Object por worker con KILL_ON_JOB_CLOSE como WindowsProcessTreeTerminator, y grupos de procesos como implementación POSIX para ejecutar las pruebas del contrato en cualquier sistema.** Se combinan con la cancelación cooperativa del slice D (4.5): la terminación del árbol es el respaldo tras ``cancellation_grace_seconds``.
+**Un Job Object por worker con** ``KILL_ON_JOB_CLOSE`` **como** ``WindowsProcessTreeTerminator``\ **, y grupos de procesos como implementación POSIX para ejecutar las pruebas del contrato en cualquier sistema.** Se combinan con la cancelación cooperativa del slice D (4.5): la terminación del árbol es el respaldo tras ``cancellation_grace_seconds``.
 
 Justificación:
 
-- Es la única alternativa que cumple el requisito especial de UC-05: *la terminación forzada no deja procesos huérfanos aunque el proceso de run muera*. ``taskkill`` y ``psutil`` dependen de que alguien llame a algo; si ``run`` muere, nadie lo hace.
+- Es la única alternativa que cumple el requisito especial de UC-05: *la terminación forzada no deja procesos huérfanos aunque el proceso de* ``run`` *muera*. ``taskkill`` y ``psutil`` dependen de que alguien llame a algo; si ``run`` muere, nadie lo hace.
 - Opera sobre handles: no hay reutilización de PID ni carreras al terminar.
 - Termina también los descendientes de un worker ya caído, que ``taskkill`` y ``psutil`` no encuentran.
 - No añade dependencias ni binarios sin firmar (R-13).
@@ -319,9 +319,9 @@ Justificación:
 
    ``release()`` es nuevo: libera el mecanismo cuando el worker se sustituye o se apaga. Con un Job Object, liberarlo termina lo que quede vivo en él. ``terminate_tree()`` es idempotente.
 
-2. **WindowsProcessTreeTerminator** (``workers/windows_process_tree_terminator.py``): crea el Job Object en ``__init__`` y asigna el worker en ``register_root_process`` (``OpenProcess`` con ``PROCESS_SET_QUOTA | PROCESS_TERMINATE``; el handle de ``multiprocessing`` impide que el PID se reutilice entretanto). ``terminate_tree`` llama a ``TerminateJobObject`` y espera a que ``ActiveProcesses`` llegue a 0; ``release`` llama a ``CloseHandle``.
+2. ``WindowsProcessTreeTerminator`` (``workers/windows_process_tree_terminator.py``): crea el Job Object en ``__init__`` y asigna el worker en ``register_root_process`` (``OpenProcess`` con ``PROCESS_SET_QUOTA | PROCESS_TERMINATE``; el handle de ``multiprocessing`` impide que el PID se reutilice entretanto). ``terminate_tree`` llama a ``TerminateJobObject`` y espera a que ``ActiveProcesses`` llegue a 0; ``release`` llama a ``CloseHandle``.
 
-3. **PosixProcessTreeTerminator**: ``terminate_tree`` llama a ``os.killpg(pgid, SIGKILL)`` mientras el grupo tenga miembros. El worker crea su grupo al arrancar (``worker_loop``, antes de leer la primera instrucción), porque un proceso padre no puede cambiar el grupo de un hijo que ya ejecutó ``exec``.
+3. ``PosixProcessTreeTerminator``: ``terminate_tree`` llama a ``os.killpg(pgid, SIGKILL)`` mientras el grupo tenga miembros. El worker crea su grupo al arrancar (``worker_loop``, antes de leer la primera instrucción), porque un proceso padre no puede cambiar el grupo de un hijo que ya ejecutó ``exec``.
 
 4. **Inyección:** ``ProcessWorkerPool`` recibe una fábrica ``Callable[[], ProcessTreeTerminator]``; ``composition_root.py`` elige la implementación según ``sys.platform``.
 
@@ -330,7 +330,7 @@ Justificación:
    - **Al arrancar un worker:** crear su terminador y registrarlo antes de devolver el worker.
    - **Worker caído:** terminar su árbol antes de sustituirlo, para que ningún huérfano siga escribiendo.
    - **Apagado:** terminar el árbol de los workers que no salgan a tiempo, en lugar de ``process.kill()``. Liberar todos los terminadores al final.
-   - **terminate_worker_running(job_id)** (T35): terminar el árbol, liberar el terminador y arrancar un worker de reemplazo.
+   - ``terminate_worker_running(job_id)`` (T35): terminar el árbol, liberar el terminador y arrancar un worker de reemplazo.
 
 6. **Estado:** el pool no cambia estados; publica lo que ocurrió y el proceso principal escribe ``CANCELLED``, ``FAILED`` o nada, según la situación (tabla del contexto).
 
@@ -368,7 +368,7 @@ Las pruebas siguen los procesos por handle o ``pidfd``, nunca por PID, y solo te
 11. Criterios de aceptación de D1 y del slice C
 -----------------------------------------------
 
-1. El experimento ejecutado en Windows confirma *ninguno vivo* para ``job_object`` en sus cuatro escenarios, y el control de asignación tardía deja vivos al hijo y al nieto. **Resultado parcial (T42, t42-candidate-1, 2026-11-25):** los cuatro escenarios de ``job_object`` dieron *ninguno vivo*; el control y dos escenarios de las otras estrategias no se pudieron observar por un defecto del experimento (T42-D2). **Repetido con el experimento corregido (commit f3e041a, 2026-11-25): las 13 filas coinciden con lo esperado; criterio cumplido.**
+1. El experimento ejecutado en Windows confirma *ninguno vivo* para ``job_object`` en sus cuatro escenarios, y el control de asignación tardía deja vivos al hijo y al nieto. **Resultado parcial (T42,** ``t42-candidate-1``\ **, 2026-11-25):** los cuatro escenarios de ``job_object`` dieron *ninguno vivo*; el control y dos escenarios de las otras estrategias no se pudieron observar por un defecto del experimento (T42-D2). **Repetido con el experimento corregido (commit** ``f3e041a``\ **, 2026-11-25): las 13 filas coinciden con lo esperado; criterio cumplido.**
 2. Tras ``terminate_tree``, no queda vivo ningún proceso creado por el worker, a cualquier profundidad.
 3. Terminar el árbol de un worker no afecta a otro worker ni a sus descendientes.
 4. Los descendientes de un worker caído se terminan antes de sustituirlo.
@@ -389,7 +389,7 @@ Decisión (D1)
 
 Aprobada por el Responsable el 2026-11-25:
 
-   **WindowsProcessTreeTerminator con un Job Object por worker (ctypes, KILL_ON_JOB_CLOSE, TerminateJobObject), sin dependencias nuevas, y PosixProcessTreeTerminator con grupos de procesos para las pruebas en cualquier sistema.** El contrato de ADR-0013 se amplía con ``release()`` y se sitúa en ``workers/``. El pool termina el árbol al cancelar a la fuerza, al detectar un worker caído y en el apagado forzado. La validación en Windows (criterio 1 y pruebas ``windows``) se hace en la campaña final.
+   ``WindowsProcessTreeTerminator`` **con un Job Object por worker (**\ ``ctypes``, ``KILL_ON_JOB_CLOSE``, ``TerminateJobObject``\ **), sin dependencias nuevas, y** ``PosixProcessTreeTerminator`` **con grupos de procesos para las pruebas en cualquier sistema.** El contrato de ADR-0013 se amplía con ``release()`` y se sitúa en ``workers/``. El pool termina el árbol al cancelar a la fuerza, al detectar un worker caído y en el apagado forzado. La validación en Windows (criterio 1 y pruebas ``windows``) se hace en la campaña final.
 
 Alternativas descartadas: ``psutil`` (dependencia nueva; no cubre la muerte de ``run``) o ``taskkill /T`` (sin dependencias; no cubre la muerte de ``run`` ni los workers caídos, y es sensible a la reutilización de PID).
 

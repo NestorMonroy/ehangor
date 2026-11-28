@@ -42,7 +42,7 @@ Decisión
 - **Fuente:** BtbN/FFmpeg-Builds.
 - **Versión:** rama de release **9.0** (más estable que ``master`` para un binario versionado).
 - **Variante:** ``win64-lgpl-shared``.
-- **Contenido de vendor/ffmpeg/<version>-win64-lgpl-shared/:** ``bin/`` sin ``ffplay.exe``, ``LICENSE.txt`` y ``SOURCE.md``. No se incluyen ``doc/``, ``include/`` ni ``lib/``.
+- **Contenido de** ``vendor/ffmpeg/<version>-win64-lgpl-shared/``: ``bin/`` sin ``ffplay.exe``, ``LICENSE.txt`` y ``SOURCE.md``. No se incluyen ``doc/``, ``include/`` ni ``lib/``.
 - **Fijación:** se usa una build con fecha (no ``latest``), preferiblemente la última de un mes. ``SOURCE.md`` registra la URL exacta, la fecha, el SHA-256 del zip y el enlace al código fuente de esa versión (obligación de la LGPL, :doc:`ADR-0007 </architecture/decisions/adr-0007-project-license-unlicense>`).
 
 Consecuencias
@@ -59,4 +59,4 @@ Seguimiento (T04, 2026-11-23)
 - **Tamaño real:** ``bin/`` sin ``ffplay.exe`` ocupa 148,4 MiB; ``avcodec-63.dll``, 87,6 MiB.
 - **Conservación verificada:** BtbN conserva dos años la última build de cada mes y las 14 últimas builds diarias.
 - **El repositorio de BtbN se movió** a la organización FFmpeg-Builds; GitHub redirige las URL antiguas.
-- **Git LFS solo para bin/:** ``.gitattributes`` se limita a ``vendor/ffmpeg/*/bin/**``, para que ``LICENSE.txt`` y ``SOURCE.md`` se lean también en un clon sin Git LFS.
+- **Git LFS solo para** ``bin/``: ``.gitattributes`` se limita a ``vendor/ffmpeg/*/bin/**``, para que ``LICENSE.txt`` y ``SOURCE.md`` se lean también en un clon sin Git LFS.

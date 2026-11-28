@@ -40,7 +40,7 @@ Decisión
            └── SOURCE.md     Origen de la build y ubicación de su código fuente
 
 - **Variante LGPL compartida:** obligaciones de licencia más ligeras que GPL y aproximadamente la mitad de tamaño que la estática. Funcionalmente basta: unir, cambiar de contenedor y extraer audio no recodifican video.
-- **Sin ffplay.exe:** yt-dlp no lo usa.
+- **Sin** ``ffplay.exe``: yt-dlp no lo usa.
 - **Git LFS desde el primer commit:** evita reescribir el historial más adelante y el límite de 100 MB por archivo de GitHub.
 - El nombre ``vendor/`` (y no ``tools/``) indica código de terceros versionado dentro del repositorio.
 

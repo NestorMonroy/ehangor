@@ -8,7 +8,7 @@ Auditoría integral previa a la aceptación (T49)
 :Rol que la ejecuta: Agente de implementación (entorno Linux)
 :Base auditada: ``main`` = ``origin/main`` = ``7d54511`` al empezar
 :Instrucción: "Auditoría integral de completitud…", versión 1.0.0, del Responsable del proyecto
-:Resultado: ``IMPLEMENTATION_COMPLETE``, ``DEVELOPMENT_VERIFICATION_PASSED``, ``WINDOWS_VALIDATION_PENDING``, ``FINAL_ACCEPTANCE_PENDING`` → **READY_FOR_WINDOWS_VALIDATION**
+:Resultado: ``IMPLEMENTATION_COMPLETE``, ``DEVELOPMENT_VERIFICATION_PASSED``, ``WINDOWS_VALIDATION_PENDING``, ``FINAL_ACCEPTANCE_PENDING`` → ``READY_FOR_WINDOWS_VALIDATION``
 
 Este documento recoge los hallazgos y lo que se hizo con cada uno. No repite la trazabilidad: la matriz por escenario y por requisito está en el :ref:`plan de E2, §8 <project-management-iteration-plan-e2-8-matriz-de-casos-de-uso-implementacion-y-validacion>`, y los riesgos en la :doc:`lista de riesgos </project-management/risk-list>`.
 

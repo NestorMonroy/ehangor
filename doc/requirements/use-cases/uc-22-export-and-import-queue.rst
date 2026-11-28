@@ -47,7 +47,7 @@ Flujos alternativos
 - **A3. Duplicados:** ``[estado: ausente]`` una entrada con la misma identidad que un job activo (BR-32) se omite y se informa.
 - **A4. Rutas distintas en el destino:** ``[estado: ausente]`` las carpetas de descarga se toman de la configuración de destino, salvo ``--keep-paths``; una ruta inexistente se informa sin crear nada.
 - **A5. Documento de una versión anterior del formato:** ``[estado: ausente]`` se convierte si la versión está soportada; si no, E2.
-- **A6. run en ejecución:** ``[estado: ausente]`` la importación funciona igual que ``enqueue`` (SQLite en modo WAL).
+- **A6.** ``run`` **en ejecución:** ``[estado: ausente]`` la importación funciona igual que ``enqueue`` (SQLite en modo WAL).
 
 Excepciones
 -----------

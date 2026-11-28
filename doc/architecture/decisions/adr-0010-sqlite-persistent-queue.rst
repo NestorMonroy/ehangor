@@ -19,7 +19,7 @@ Decisión
 --------
 
 - La cola se persiste en **SQLite**: trabajos, tipo (expansión o descarga), estado, opciones, relación padre-hijo y contexto de playlist.
-- Se guarda el **format_id elegido** en la primera extracción y se solicita explícitamente al reanudar.
+- Se guarda el ``format_id`` **elegido** en la primera extracción y se solicita explícitamente al reanudar.
 - **Un solo escritor:** solo el proceso principal escribe en SQLite; los workers emiten eventos (:doc:`ADR-0008 </architecture/decisions/adr-0008-process-based-worker-pool>`).
 - Restricción única por ``(extractor_key, id)`` para evitar duplicados (:doc:`ADR-0009 </architecture/decisions/adr-0009-playlist-expansion-into-jobs>`).
 

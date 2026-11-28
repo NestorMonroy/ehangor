@@ -145,6 +145,20 @@ Las etiquetas están en minúsculas, en inglés y en *kebab-case*. **Solo se eti
 
 Comprobado con el entorno fijado: una referencia ``:ref:`` a una etiqueta inexistente produce el aviso ``undefined label``, que con ``-W`` hace fallar la construcción. ``nitpicky`` se evalúa con la migración (:ref:`análisis de Sphinx, §4 <knowledge-base-research-sphinx-analysis-4-nitpicky-y-sus-excepciones-39>`).
 
+.. _standards-rst-representation-6-1-literales-tecnicos:
+
+6.1 Literales técnicos (1.4.0, §131)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Un comando, una opción de la línea de órdenes (``--keep-waiting``), una ruta, un identificador, un valor o un carácter significativo (``--``, ``...``, comillas que forman parte del dato) se escriben como literal en línea (:literal:`\`\`texto\`\``). Dentro de un literal Sphinx no aplica la transformación tipográfica (``smartquotes``), que en el texto cambia ``--`` por una raya, ``...`` por puntos suspensivos y las comillas rectas por «» (``language = "es"``).
+
+- RST no anida marcas: un literal no va dentro de una negrita, una cursiva ni el texto de un enlace. La negrita se parte alrededor del literal, con un espacio escapado (``\␣``) donde no hay espacio (R17):
+
+  .. code-block:: rst
+
+     **Ejemplos de referencia leídos (Thyrox,** ``5bc5c6b``\ **, sin copiar código):**
+- El texto visible de un rol (``:doc:``, ``:ref:``, ``:download:``) no puede ser literal. Si el texto es un literal, se acepta como texto del enlace siempre que no contenga caracteres que la transformación tipográfica cambie; si los contiene, el literal va fuera del enlace.
+- Una cita de un mensaje o un título ajeno entre comillas rectas en el texto se publica con «»: es tipografía de la cita, no del dato. Si las comillas forman parte del dato, el dato va como literal.
 
 7. Listas
 ---------
@@ -314,7 +328,7 @@ Comprobado con docutils del entorno fijado: ``.. functional-requirements:start``
 16. Condiciones y verificación
 ------------------------------
 
-Desde la 1.2.1, ``source_suffix`` de ``conf.py`` admite ``.md`` y ``.rst``, la construcción con ``-W`` lee los ``.rst`` y ``tools/documentation/check_links.py`` (gate ``docs``) comprueba en RST ``:doc:``, ``:ref:``, ``:term:`` y las etiquetas duplicadas; los verificadores de requisitos y de cumplimiento leen Markdown o RST con el lector ``tools/documentation/rst_reader.py`` (integraciones ``f9c385b`` y ``2a19894``). **Desde la 1.4.0** ``source_suffix`` solo admite ``.rst`` y MyST no está en la construcción (R16). **El lector lee las construcciones de este estándar, pero no impone su forma** (acepta cualquier tabla de docutils, cualquier subrayado coherente y no exige la posición de los metadatos): R1, R2, R3, R6, R14 y R15 siguen candidatas. Atributos de la :ref:`normativa, §8 <standards-index-8-condiciones-normativas-121-53>`; fuente por omisión: convención propia (§93 de la 1.2.0); aplicabilidad por omisión: documentos propios en RST (§2); obligatoriedad: condicional, rige cuando un documento propio esté en RST. Hoy hay **0 documentos .rst propios** en la raíz documental (``git ls-files 'docs/source/*.rst'``, ``982765d``): ninguna condición es todavía observable sobre contenido real, aunque las integradas fallarían ante el primero que las incumpla.
+Desde la 1.2.1, ``source_suffix`` de ``conf.py`` admite ``.md`` y ``.rst``, la construcción con ``-W`` lee los ``.rst`` y ``tools/documentation/check_links.py`` (gate ``docs``) comprueba en RST ``:doc:``, ``:ref:``, ``:term:`` y las etiquetas duplicadas; los verificadores de requisitos y de cumplimiento leen Markdown o RST con el lector ``tools/documentation/rst_reader.py`` (integraciones ``f9c385b`` y ``2a19894``). **Desde la 1.4.0** ``source_suffix`` solo admite ``.rst`` y MyST no está en la construcción (R16). **El lector lee las construcciones de este estándar, pero no impone su forma** (acepta cualquier tabla de docutils, cualquier subrayado coherente y no exige la posición de los metadatos): R1, R2, R3, R6, R14 y R15 siguen candidatas. Atributos de la :ref:`normativa, §8 <standards-index-8-condiciones-normativas-121-53>`; fuente por omisión: convención propia (§93 de la 1.2.0); aplicabilidad por omisión: documentos propios en RST (§2); obligatoriedad: condicional, rige cuando un documento propio esté en RST. Hoy hay **0 documentos** ``.rst`` **propios** en la raíz documental (``git ls-files 'docs/source/*.rst'``, ``982765d``): ninguna condición es todavía observable sobre contenido real, aunque las integradas fallarían ante el primero que las incumpla.
 
 **Definición:**
 
@@ -406,6 +420,11 @@ Desde la 1.2.1, ``source_suffix`` de ``conf.py`` admite ``.md`` y ``.rst``, la c
      - La raíz documental no contiene documentos Markdown (§2)
      - Instrucción 1.4.0, §125 a §128; ADR-0040
      - ``README.md`` y ``third_party/``, fuera de la raíz
+     - Revisada
+   * - R17
+     - Los literales técnicos se escriben como literal, sin anidar, y conservan sus caracteres en el sitio (§6.1)
+     - Instrucción 1.4.0, §131
+     - Enlaces cuyo texto entero era un literal sin caracteres tipográficos (se publican como texto del enlace)
      - Revisada
 
 **Verificación:**
@@ -499,7 +518,12 @@ Desde la 1.2.1, ``source_suffix`` de ``conf.py`` admite ``.md`` y ``.rst``, la c
      - Automática integrada
      - ``check_links.py`` (gate ``docs``: un ``.md`` en la raíz es un problema); ``test_the_configuration_reads_only_rst``
      - 1.4.0: 0 ``.md`` en ``doc/`` (antes 59); ``check_links`` 0 rotos
+   * - R17
+     - Ningún literal técnico anidado; ningún carácter significativo alterado en el HTML
+     - Automática bajo demanda + revisión semántica
+     - ``tools/experiments/technical_literals.py`` sobre la fuente y el sitio construido
+     - ``quality/experiments/technical-literals.json``
 
-**Recuento 1.4.0:** 16 condiciones; R16 es automática integrada; R6 y R14 pierden la comparación al convertir (D9 retirado). El recuento anterior se conserva:
+**Recuento 1.4.0:** 17 condiciones; R16 es automática integrada y R17 automática bajo demanda y revisión semántica; R6 y R14 pierden la comparación al convertir (D9 retirado). El recuento anterior se conserva:
 
 **Recuento:** 15 condiciones (13 de la 1.2.0 más R14 y R15), medido sobre el código integrado en ``0e2f2e1`` (1.3.0). Por clase (una condición mixta cuenta en cada clase que la verifica): automática integrada 11 (R1, R2, R3, R4, R6, R8, R9, R10, R11, R12, R15), automática bajo demanda 0, automática candidata 3 (incluye la comprobación al convertir) (R10 para la unicidad del glosario, R12 para documentos no leídos por un verificador, R14 al convertir), revisión semántica 10 (R2, R3, R5, R6, R7, R8, R9, R11, R13, R14), evidencia experimental 0, aprobación 0, externa 0. Diferencias con la 1.2.1: R1, R2, R3, R6 y R15 pasan a automática integrada con ``rst_standard.py``; R14 pasa a automática al convertir; R2, R6 y R14 añaden revisión semántica; R8 deja de estar pendiente de DN-08 y su parte PlantUML es automática integrada.
