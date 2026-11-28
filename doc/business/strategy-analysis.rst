@@ -46,7 +46,7 @@ BABOK v3 (2.1) relaciona seis conceptos; cada uno se responde para ehangor y rem
 2. De la necesidad al valor
 ---------------------------
 
-La relación se usa como estructura conceptual con retroalimentación, no como secuencia rígida (PMBOK 8, estándar, §2.1: los entregables se usan para producir resultados, y los resultados generan beneficios). En ehangor, «resultado» designa el archivo o información que produce un job (BR-29); para el *outcome* de PMBOK se usa **resultado esperado** (ambigüedad registrada en el diccionario del dominio (``analysis/domain-dictionary``, 1.4.0)).
+La relación se usa como estructura conceptual con retroalimentación, no como secuencia rígida (PMBOK 8, estándar, §2.1: los entregables se usan para producir resultados, y los resultados generan beneficios). En ehangor, «resultado» designa el archivo o información que produce un job (BR-29); para el *outcome* de PMBOK se usa **resultado esperado** (ambigüedad registrada en el :ref:`diccionario del dominio <analysis-domain-dictionary-4-sinonimos-polisemia-y-ambiguedades>`).
 
 .. list-table::
    :header-rows: 1

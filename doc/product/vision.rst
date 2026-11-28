@@ -173,7 +173,7 @@ Cada exclusión está cualificada en el :ref:`análisis, §12 <requirements-requ
 1. **Necesidad antes que solución:** una capacidad entra cuando una necesidad identificada, un objetivo y un requisito analizado la justifican; la selección anticipada de tecnologías no determina el alcance.
 2. **Un motor, varias interfaces:** las reglas y contratos se definen una vez y todas las interfaces los reutilizan (ADR-0032).
 3. **Preservar el trabajo y los datos del Usuario:** ningún fallo, cambio de versión o transición comercial borra ni altera lo obtenido, lo producido o su configuración (BR-54).
-4. **Procedencia:** todo resultado conserva de qué contenido y de qué actividad procede.
+4. **Procedencia de los resultados:** todo resultado conserva de qué contenido y de qué actividad procede (sentido de derivación; el origen de un job, como una suscripción, es otro sentido: :ref:`diccionario del dominio <analysis-domain-dictionary-4-sinonimos-polisemia-y-ambiguedades>`).
 5. **Procesamiento local cuando resulte adecuado**, control de los recursos, interoperabilidad y reducción de dependencias innecesarias (dirección 1.4.0, §27; propuesta).
 6. **Respeto de los controles de los sitios** y de las credenciales del Usuario.
 7. **Evidencia antes que afirmación:** las hipótesis de esta visión (§14) se validan antes de comprometer capacidades que dependan solo de ellas.
@@ -205,7 +205,7 @@ Cada exclusión está cualificada en el :ref:`análisis, §12 <requirements-requ
    :header-rows: 1
    :widths: auto
 
-   * - Resultado
+   * - Resultado esperado
      - Criterio de evaluación
      - Objetivo
      - Estado de la medida
@@ -317,7 +317,15 @@ Cada exclusión está cualificada en el :ref:`análisis, §12 <requirements-requ
    * - UC-41: «pendiente de reconciliación» en la hoja de ruta frente a «reconciliado» en el modelo de casos de uso
      - Hoja de ruta, §2
      - Hoja de ruta
-     - Corregir en la hoja de ruta (inconsistencia documental)
+     - Resuelta en la 1.4.0: la hoja de ruta lo registra como candidato reconciliado
+   * - La reproducción integrada figura en la dirección (§8) y como capacidad candidata C19, sin una necesidad propia identificada
+     - §8
+     - Modelo de capacidades (C19), hoja de ruta (H8)
+     - Decisión del Responsable: mantenerla en la dirección con una necesidad que la justifique o retirarla de ella
+   * - El periodo inicial de Windows se propone para la primera entrega mientras el acceso comercial (C18) está en H9; el procesamiento local (H5) depende de administrar recursos (C09, H1); H2 a H4 no fijan qué capacidades son esenciales por contexto
+     - §7, §8
+     - Hoja de ruta, §7.1
+     - Decisiones del Responsable registradas en la hoja de ruta; no se replanifica E3
    * - Ninguna razón de negocio documentada para la sucesión a ehangor
      - §1
      - ADR-0037

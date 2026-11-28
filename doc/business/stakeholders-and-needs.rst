@@ -350,12 +350,12 @@ Una oportunidad no es una necesidad: describe una posibilidad cuyo valor debe de
      - OBJ-01
      - BReq-02
      - StReq-01
-     - C01, C03, C07
+     - C01, C02, C03, C07, C14
    * - NEED-02
      - OBJ-01
      - BReq-01
      - StReq-02
-     - C05, C07
+     - C05, C07, C12
    * - NEED-03
      - OBJ-02
      - BReq-03
@@ -377,10 +377,10 @@ Una oportunidad no es una necesidad: describe una posibilidad cuyo valor debe de
      - —
      - C16, C17 (hipótesis)
    * - NEED-07
-     - OBJ-05
+     - OBJ-01, OBJ-05
      - BReq-07
      - StReq-06
-     - C09, C16
+     - C09, C12, C16
    * - NEED-08
      - OBJ-03
      - BReq-04

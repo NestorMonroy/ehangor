@@ -723,6 +723,8 @@ Ningún diagrama se mueve a ``_static/`` por ser un diagrama: un modelo conserva
 
 **Decisión de la 1.3.0 (§71, §84, §88).** La propuesta no se aplicó: el vocabulario se convirtió a RST **en su sitio** (``architecture/00-vocabulary.rst``) y no se creó ``doc/glossary.rst``. Motivos: su responsabilidad es fijar una palabra por concepto para los identificadores y términos del diseño (Parte 0 de la serie de diseño), no un glosario terminológico general; su columna «No usar» y sus secciones por tipo de vocabulario no caben en la directiva ``glossary`` sin reestructurar el contenido, lo que la 1.3.0 prohíbe durante la conversión (§83, §84); y el §71 no obliga a adoptar todos los documentos de la estructura candidata. Un glosario ``glossary`` con ``:term:`` puede crearse cuando el análisis del negocio y del dominio (1.3.0, §156) aporte términos con definición propia; entonces se decidirá su relación con este vocabulario sin duplicar definiciones.
 
+**1.4.0 (§88).** El análisis del dominio creó el :doc:`diccionario del dominio </analysis/domain-dictionary>`, autoridad del significado de los términos del dominio; el vocabulario conserva su responsabilidad de diseño (una palabra por concepto en identificadores y términos técnicos) y remite al diccionario para el significado del dominio. La separación de los 144 términos está en el diccionario, §1. No se usa la directiva ``glossary``.
+
 .. _engineering-documentation-strategy-13-navegacion-111-50:
 
 13. Navegación (1.1.1, §50)
