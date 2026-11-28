@@ -461,6 +461,34 @@ RUN-1.3.0
    * - Frontera
      - :doc:`Plan de continuidad </project-management/continuity-plan>`, §12.2 y §12.3
 
+RUN-1.4.0
+~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Campo
+     - Contenido
+   * - Instrucción
+     - 1.4.0, visión del producto, análisis estratégico, del negocio y del dominio, transición definitiva a RST, PlantUML como única herramienta de diagramas y ubicación externa de FFmpeg (en curso)
+   * - Fecha
+     - Desde 2026-11-28 (``1d00df7``)
+   * - Alcance
+     - Instrucción 1.4.0, §1 a §3
+   * - Configuración inicial
+     - ``develop`` = ``origin/develop`` = ``7f88cfdcdd215ee52584a939ca06ea932e07f90c`` (publicación de la 1.3.0, con el ``pre-push`` de las siete verificaciones en código 0); ``main`` = ``origin/main`` = ``2409ffe``; árbol limpio, sin *stash*, un *worktree*, hooks activos; 4 ramas remotas integradas sin commits exclusivos (borrado: la conexión se cortó; antes, HTTP 403)
+   * - Ramas
+     - Trabajo: ``analysis/product-vision-and-domain``, desde ``7f88cfd``
+   * - Coordinación
+     - VM-a753 (:doc:`coordinación de agentes </project-management/agent-coordination>`, reconciliada con la 1.4.0 en ``f5394da``). Contexto común y contexto específico del análisis en archivos fuera del repositorio; hallazgos persistidos por agente. Investigación (solo lectura): ``current-state`` (estado actual, predecesor, problemas, contradicciones) y ``references`` (organización en productos de referencia, fundamentos, inventario). Ejecución concurrente con el análisis: ``ws/plantuml`` (19 diagramas, merge ``f3db241``), ``ws/ffmpeg`` (ubicación externa, ``9a40eff``), ``ws/markdown`` (material de referencia, inventario del predecesor, MyST, literales, ``ebd01d4``). Bloque estratégico por la coordinación (visión 2.0, análisis estratégico, interesados y necesidades: ``2a3a95b``, ``0f844b6``). Análisis: ``ws/business`` (objetivos, valor, modelo de negocio, contexto, actores, procesos, capacidades, hoja de ruta), ``ws/domain`` (modelo conceptual, diccionario, comportamiento), ``ws/requirements`` y ``ws/requirements2`` (reglas, BReq, StReq, trazabilidad, FR y UC). Propiedad temporal de autoridades declarada en el contexto del análisis; la visión, solo la coordinación. Retirada de Mermaid por la coordinación (``261d966``). Obligaciones: ``ws/obligations``. Auditoría independiente: ``audit``
+   * - Incidencias
+     - (1) Dos agentes asignaron ADR-0039 a decisiones distintas; la coordinación lo detectó antes de integrar y el de material de referencia renumeró a ADR-0040 con un commit nuevo. (2) Cada agente añadió filas a la matriz de disposición y su vista generada entró en conflicto en cada integración; se resolvió regenerándola desde el CSV fusionado. (3) ``check_diagrams`` informaba como huérfanos los SVG copiados en ``doc/_build`` tras una construcción local; corregido con una prueba discriminante (``7eae489``). (4) Un único intento de borrar una rama remota terminó con la conexión cortada; no se repitió
+   * - Examinada, publicada, resultado
+     - Pendientes del cierre
+   * - Frontera
+     - Pendiente del cierre
+
 5. Informes operativos retirados
 --------------------------------
 

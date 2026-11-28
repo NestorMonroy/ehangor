@@ -638,3 +638,77 @@ La 1.4.0 corresponde al análisis del negocio y del dominio (objetivos, propuest
      - §12.2
 
 **Determinación:** una vez publicada esta ejecución en ``develop`` y verificado su clon limpio (registro de ejecuciones, RUN-1.3.0), existen condiciones suficientes para comenzar la 1.4.0: la infraestructura documental ya no condiciona el análisis, y lo pendiente no lo bloquea. Al empezar conviene decidir si se crea el catálogo de requisitos de stakeholder (§27.3) y, si se usarán, aprobar las normas que gobiernan los nuevos productos. **No se inicia la 1.4.0.** La determinación la contrasta la verificación independiente de esta ejecución (registro de ejecuciones, §9).
+
+.. _project-management-continuity-plan-13-continuidad-tras-la-1-4-0:
+
+13. Continuidad tras la 1.4.0
+-----------------------------
+
+.. _project-management-continuity-plan-13-1-frontera-de-continuacion:
+
+13.1 Frontera de continuación
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La identidad de la ejecución está en el :doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.4.0; el cumplimiento, en la :doc:`matriz </project-management/compliance-matrix>` (``I140-…``); los hallazgos de cada producto, en sus autoridades.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Aspecto
+     - Estado al cerrar la 1.4.0
+     - Autoridad
+   * - Hecho
+     - Visión 2.0 como autoridad de dirección, con sus afirmaciones clasificadas; análisis estratégico (BACCM, estado actual y futuro, riesgos para el valor, estrategia de cambio, incertidumbres); interesados, perfiles, necesidades y oportunidades con su evidencia; objetivos, propuesta de valor y modelo de negocio reconciliados; contexto, alcance, límites, actores, procesos y capacidades; modelo conceptual con contratos de concepto, invariantes y vistas, diccionario del dominio, estados, eventos e interacciones; revisión de las 55 BR, diagnóstico de los BReq, catálogo de requisitos de stakeholder y trazabilidad con la entrada para la 1.5.0; documentación solo en RST (material de referencia fuera de ``doc/``, MyST retirado); PlantUML como único mecanismo de diagramas (Mermaid retirado); build de FFmpeg fuera del árbol fuente; inventario de referencias y política de reutilización extendidos
+     - :doc:`Visión </product/vision>`; :doc:`negocio </business/index>`; :doc:`análisis </analysis/index>`; :doc:`requisitos </requirements/index>`; estrategia documental, §23 y §24; ADR-0039 y ADR-0040
+   * - Pendiente
+     - Validación de las necesidades e hipótesis (NEED-04 a NEED-07, U-01 a U-05); verificación nativa en Windows de la ubicación de FFmpeg; las contradicciones registradas de la visión (§13.3), de las reglas (BRF-01 a BRF-12), de los BReq, del ciclo de vida (§13.13 del análisis de requisitos) y de UC-42; atributos de identidad y procedencia del modelo conceptual que dependen de decisiones; la lectura de Markdown que aún aceptan dos verificadores en sus pruebas
+     - Visión, §13; reglas, §6; trazabilidad, §9 a §11; modelo conceptual, §9
+   * - Bloqueos
+     - Borrado de las cuatro ramas remotas integradas (sin permiso efectivo; H-37); protección de ramas (DN-09)
+     - :doc:`Registro de ramas </project-management/repository-branches>`, §7
+   * - Decisiones del Responsable
+     - Aprobar la visión 2.0 y sus propuestas; confirmar los interesados (SH-07 hipótesis, SH-08 candidato); validar o asumir NEED-04 a NEED-07; aprobar objetivos, BReq (o su reformulación) y StReq; decisiones del modelo conceptual (Q1 a Q8: pertenencia múltiple a colecciones, variantes y complementarios, anotación, UC-42, identidad del medio local, ejecución en descargas, «procedencia», lugar del acceso comercial); C19 (reproducción) y la tensión entre clonación de voz y generación de voz; razón de negocio de la sucesión; D-25 a D-28; las heredadas (DN-01 a DN-07, DN-09, PR-01 a PR-07)
+     - Visión, §13.3 y §14; modelo conceptual, §9; :ref:`gobierno <project-management-governance-8-registro-de-decisiones>`
+   * - Expresamente diferido
+     - E3, implementación móvil, interfaces gráficas, motor multimedia, campaña general de Windows, arquitectura técnica futura, reconciliación semántica general de los FR
+     - Instrucción 1.4.0, §6
+   * - Condiciones para reanudar
+     - Clonar, ``uv sync``, ``uv run python -m tools.repository.git_hooks install``, partir de ``develop``; las siete verificaciones en verde; la build de FFmpeg se obtiene con ``uv run python -m scripts.acquire_ffmpeg`` en la carpeta de datos del usuario (ADR-0039)
+     - Estándar de Git; guía de instalación
+
+.. _project-management-continuity-plan-13-2-preparacion-para-la-1-5-0:
+
+13.2 Preparación para la 1.5.0 (1.4.0, §232)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La 1.5.0 corresponde a la reconciliación semántica de los requisitos. Condiciones, con la evidencia de la :ref:`trazabilidad, §10 <requirements-traceability-10-informacion-para-la-1-5-0>`:
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Condición
+     - Estado
+     - Evidencia o brecha
+   * - Insumos del análisis disponibles y localizables por requisito (origen, necesidad, contexto, objetivo, interesado, restricciones, conceptos, decisiones, evidencia, estado)
+     - Cumplida
+     - Trazabilidad, §10 (tabla por clase de requisito) y §11 (por UC)
+   * - Modelo conceptual y diccionario como base terminológica
+     - Cumplida como base de trabajo; con decisiones pendientes (Q1 a Q8) que afectan a identidad y procedencia
+     - Modelo conceptual, §9; diccionario, §6
+   * - Necesidades validadas o asumidas
+     - No cumplida para NEED-04 a NEED-07 (hipótesis)
+     - De ellas dependen StReq-04 a StReq-06, BReq-06 y los FR de UC-33 a UC-40
+   * - Decisiones sobre reglas y BReq
+     - Pendientes (BRF-01 a BRF-12; reformulación de BReq-02, BReq-04 a BReq-06)
+     - Reglas, §6; BReq, §4
+   * - Decisiones comerciales y de IA
+     - Pendientes (D-25 a D-28)
+     - Modelo de negocio, §4
+   * - Identificador canónico de los FR
+     - Dirección fijada (``FR-0001``); atomización pendiente
+     - Modelo de productos, §27.1; H-20, H-27, H-34
+
+**Determinación:** existen condiciones suficientes para **comenzar** la 1.5.0 sobre la parte del catálogo que no depende de hipótesis ni de decisiones pendientes (los requisitos de la obtención desatendida, UC-01 a UC-32, con sus reglas): sus insumos son localizables y la terminología tiene base. No existen todavía para reconciliar como definitivos los requisitos que dependen de NEED-04 a NEED-07, de D-25 a D-28 o de las decisiones Q1 a Q8: la 1.5.0 puede tratarlos, pero su resultado quedará condicionado. Conviene que el Responsable decida antes la validación o asunción de esas necesidades y la identidad de una regla que cambia de significado. **No se inicia la 1.5.0.** La determinación la contrasta la auditoría independiente de esta ejecución (registro de ejecuciones, RUN-1.4.0).
+
