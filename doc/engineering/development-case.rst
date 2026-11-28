@@ -310,9 +310,9 @@ Todas funcionan desde un clon del repositorio, sin herramientas externas al proy
    * - ``tools/research/reference_inventory.py``
      - Correspondencia uno a uno de un inventario de referencia con el árbol de su commit (``python -m tools.research.reference_inventory``)
      - Instrumento de investigación; resultado en ``doc/knowledge-base/research/kaupamex-inventory.md``
-   * - ``tools/research/predecessor_disposition.py``
+   * - ``tools/research/predecessor_disposition.py`` (retirado en la 1.3.0)
      - Matriz de disposición de los archivos del predecesor (instrucción 1.0.0)
-     - Instrumento de investigación; resultados en ``doc/project-management/succession/predecessor-inventory.md``
+     - Su responsabilidad terminó; resultado conservado en ``doc/project-management/succession/predecessor-inventory.md`` (recuperable con ``git show 951c7cf:tools/research/predecessor_disposition.py``)
    * - ``tools/research/android_17_absence_searches.sh``
      - Búsquedas de ausencia reproducibles de las investigaciones sobre Android 17
      - Instrumento de investigación; resultados en ``doc/quality/experiments/android-17-absence-searches.md``

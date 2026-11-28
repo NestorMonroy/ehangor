@@ -188,10 +188,10 @@ Un mismo mecanismo puede ser script, ofrecer un comando, actuar como verificador
      - Investigación
      - U
    * - I2
-     - ``tools/research/predecessor_disposition.py``
+     - ``tools/research/predecessor_disposition.py`` (**retirado** en la 1.3.0; §15.3)
      - Generator de investigación
      - Investigación
-     - U
+     - —
    * - I3
      - ``tools/research/android_17_absence_searches.sh``
      - Experiment de investigación
@@ -1742,7 +1742,7 @@ Controles de anulación de R1, R2, R3, R6 y R15: :ref:`modelo de verificación, 
    * - Necesidad de salida RST
      - Ninguna: la matriz de disposición documental declara ``NONE`` para el registro (se conserva en Markdown, ``document-disposition.csv``)
    * - Disposición
-     - Su responsabilidad terminó con la 1.0.0 y no puede regenerar su propio registro: no se mantiene por su existencia. Propuesta a su responsable (``tools/research/`` no es de esta autoridad): retirar el generador (``REMOVE``, recuperable en ``git show 951c7cf:tools/research/predecessor_disposition.py``) y conservar su salida como registro
+     - Su responsabilidad terminó con la 1.0.0 y no puede regenerar su propio registro: no se mantiene por su existencia. **Retirado en la 1.3.0** por la coordinación (``REMOVE``; recuperable con ``git show 951c7cf:tools/research/predecessor_disposition.py``); su salida se conserva como registro histórico en ``project-management/succession/predecessor-inventory.md``
 
 15.4 Comparación estructural (D9; §67, §68, §85, §86)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
