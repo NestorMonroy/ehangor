@@ -1,7 +1,7 @@
 # Representación en reStructuredText
 
 - **Responsabilidad:** estándar de representación de la documentación propia de ehangor en reStructuredText: encabezados, identificadores, etiquetas, metadatos, listas, tablas, referencias, inclusiones, diagramas, plantillas, glosario, navegación y contenido generado, con sus excepciones.
-- **Estado:** estándar propuesto, establecido en la instrucción ehangor 1.2.0 (§93). Rige desde su aprobación por el Responsable para los documentos que se escriban o conviertan a RST. **No autoriza ninguna conversión**: la conversión empieza cuando se cumplan las condiciones de la [estrategia documental, §5](../engineering/documentation-strategy.md#5-condiciones-para-migrar-y-para-retirar-originales).
+- **Estado:** estándar **revisado** (vocabulario de la [normativa, §7](index.md#7-estados-de-normativa-121-51)); no aprobado. Revisión individual de la instrucción 1.2.1 (§50 a §56 y §99), 2026-11-28: experimento aislado de PlantUML (§10), condiciones R14 y R15 y atributos de las condiciones (§16). Establecido en la instrucción ehangor 1.2.0 (§93). Rige desde su aprobación por el Responsable para los documentos que se escriban o conviertan a RST. **No autoriza ninguna conversión**: la conversión empieza cuando se cumplan las condiciones de la [estrategia documental, §5](../engineering/documentation-strategy.md#5-condiciones-para-migrar-y-para-retirar-originales).
 - **Fuentes:** la decisión confirmada de que RST es el formato canónico propio (instrucción 1.2.0, §87); el [análisis de Sphinx](../knowledge-base/research/sphinx-analysis.md) (usos medidos de `toctree`, `:ref:`, etiquetas e inclusiones en su `doc/`), del que solo se recupera lo necesario (§88); comprobaciones con docutils y Sphinx 8.2.3 del entorno fijado en `uv.lock`, citadas donde se usan. **Las convenciones de este estándar son decisiones de ehangor**, no reglas de RST ni de Sphinx, salvo donde se dice que la herramienta las impone.
 
 ## 1. Necesidad
@@ -99,9 +99,23 @@ No se usan tablas de rejilla dibujadas a mano: son difíciles de mantener y de c
 | Clase | Directiva | Situación |
 |---|---|---|
 | Procesos, flujos, contexto, planificación | `.. mermaid::` | `sphinxcontrib-mermaid` 1.0.0 está en `uv.lock`; `mermaid_version = "11.4.1"` en `conf.py` |
-| Modelos UML formales (clases, estados, secuencias) | PlantUML, herramienta preferente (instrucción 1.2.0, §87) | **Pendiente de cualificación**: `sphinxcontrib.plantuml` no está instalado en el entorno fijado (`ModuleNotFoundError`), y falta decidir entre generar en la construcción o versionar la salida con un control ([estrategia documental, §11](../engineering/documentation-strategy.md#11-recursos-gráficos-111-48)). Hasta entonces los modelos siguen en Mermaid |
+| Modelos UML formales (clases, estados, secuencias) | PlantUML, herramienta preferente (instrucción 1.2.0, §87) | **Pendiente de decisión** ([DN-08](index.md#dn-08-mecanismo-de-representación-y-construcción-de-plantuml-121-99)): `sphinxcontrib.plantuml` no está instalado en el entorno fijado (`ModuleNotFoundError`). Hasta entonces los modelos siguen en Mermaid |
 
 La fuente del diagrama es editable y está en el documento o junto a él; nunca solo una imagen generada.
+
+**Experimento aislado de PlantUML (1.2.1, §99)**, el 2026-11-28, fuera del repositorio (en `/tmp`, con un entorno virtual propio; no cambia `pyproject.toml`, `uv.lock` ni la construcción vigente):
+
+| Condición | Resultado | Orden |
+|---|---|---|
+| Java | OpenJDK 21.0.13 disponible en el entorno | `java -version` |
+| Graphviz | 2.43.0 disponible | `dot -V` |
+| JAR de PlantUML | No hay paquete del sistema; Maven Central rechazado por la política de red (HTTP 403). Se obtuvo de un paquete npm que lo incluye (`node-plantuml-latest` 2.4.0, `vendor/plantuml.jar`, SHA-256 `9014a0fb…f2f`): PlantUML 1.2022.12, distribución GPL | `java -jar plantuml.jar -version` |
+| `sphinxcontrib-plantuml` | 0.31 (BSD) desde PyPI, con Sphinx 8.2.3 y MyST 4.0.1 en el entorno aislado | `pip install` en el entorno aislado |
+| Alternativa A: generar en la construcción | Directiva `{uml}` en MyST con `plantuml = "java -jar …"` y salida SVG: construcción con `-W` en 0, unos 9 s. Sin el JAR: aviso «error while running plantuml» y código 1. Con un diagrama inválido: código 1. **Sin Graphviz** (`GRAPHVIZ_DOT` inexistente): **código 0** y un SVG que dice «Cannot find Graphviz»: falso verde | `sphinx-build -E -W --keep-going -q -b html` |
+| Alternativa B: salida versionada, como Sphinx | `.puml` y SVG generado junto a él, citado con `{figure}`: construcción con `-W` en 0 **sin Java ni extensión**. La generación tarda unos 2 s y es determinista en el mismo entorno (dos generaciones idénticas byte a byte). El SVG **incrusta la fuente** (con `--` escrito como `- -`) y la versión de PlantUML, Java y el sistema: un control de frescura puede comparar la fuente sin Java, pero no la igualdad de bytes entre entornos | `java -jar plantuml.jar -tsvg modelo.puml`; `cmp` |
+| PlantUML sin Graphviz | Un diagrama de clases sin Graphviz termina con 0 y produce la imagen de error; con `!pragma layout smetana` se dibuja sin Graphviz | `GRAPHVIZ_DOT=/inexistente java -jar plantuml.jar -tsvg …` |
+
+Referencias: Sphinx versiona `doc/_static/translation.puml` con `translation.svg` y `translation.png` generados por `doc/_static/Makefile` (`plantuml -tsvg $<`) y los cita con `.. figure:: /_static/translation.*` en `doc/usage/advanced/intl.rst` (`035a07c`); no tiene control de frescura. `kaupamex-docs` usa `sphinxcontrib.plantuml` y una extensión propia de caché (`source/plantuml_cached.py`, `8fa9ef9`) que sirve SVG prerenderizados y exige mantener idéntica una función de *hash* en dos archivos. La comparación y la recomendación están en la ficha DN-08.
 
 ## 11. Plantillas
 
@@ -140,32 +154,57 @@ Comprobado con docutils del entorno fijado: `.. functional-requirements:start` s
 | Propósito | El del §1: una forma por construcción, para que la conversión preserve contenido y relaciones y un lector RST pueda comprobarlo |
 | Alcance | §2 |
 | Autoridad | Lo aprueba el Responsable; lo aplica quien escribe o convierte un documento a RST y quien escribe el lector RST del verificador |
+| Fundamentos | **Convención propia** en todas sus formas, salvo lo que la herramienta impone (unicidad de etiquetas, niveles coherentes de encabezado, huérfanos con `-W`), comprobado con docutils y Sphinx 8.2.3 del entorno fijado. **Ejemplos de referencia leídos:** Sphinx, `doc/internals/organization.rst`, líneas 1 a 3 (título con `=` encima y debajo), 8 (sección con `-`) y 15 (subsección con `~`) en `035a07c` → §3; patrón de inclusión de archivos de la raíz ([análisis de Sphinx, §1](../knowledge-base/research/sphinx-analysis.md#1-árbol-doc-37)) → §9; salida PlantUML versionada (`doc/_static/Makefile`) → §10. `kaupamex-docs`: metadatos en `.. meta::` (`source/normativa/procedimientos/proc-git-workflow.rst`), no adoptado → §4. Ninguna regla se atribuye a UML ni a GRAPPLE |
 | Elementos sujetos | Documentos propios en RST, sus etiquetas, sus metadatos y las secciones generadas |
 | Excepciones | §2 |
 | Relaciones | [Estrategia documental](../engineering/documentation-strategy.md) (dirección, condiciones y transición); [gestión de configuración](configuration-management.md) (metadatos por familia, nombres, N9); [plantillas metodológicas](templates/index.md); [modelo de verificación](../quality/verification-model.md) |
 | Procedimiento de aplicación | La transición de ocho pasos de la [estrategia documental, §18](../engineering/documentation-strategy.md#18-transición-en-ocho-pasos-120-92); un documento se convierte entero, en un commit de formato separado de cualquier movimiento |
 | Mecanismos de verificación | §16 |
 | Evidencia | Construcción con `-W` y salidas del verificador con los dos lectores sobre el mismo contenido |
-| Condiciones de revisión | Al cualificar PlantUML; al escribir el lector RST; al convertir el primer área piloto |
+| Condiciones de revisión | Al resolver DN-08 (PlantUML); al cualificar el lector RST (instrumento de diez condiciones); al convertir el primer área piloto |
 
 ## 16. Condiciones y verificación
 
-Mientras `source_suffix` de `conf.py` solo admita `.md`, la construcción no lee ningún `.rst`: las comprobaciones que dependen de ella son candidatas hasta que la configuración admita RST.
+Mientras `source_suffix` de `conf.py` solo admita `.md`, la construcción no lee ningún `.rst`: las comprobaciones que dependen de ella son candidatas hasta que la configuración admita RST. **El instrumento de las condiciones candidatas es el lector RST del verificador**, que ingeniería cualifica en la 1.2.1 (§62 a §76); no se propone un control separado. Atributos de la [normativa, §8](index.md#8-condiciones-normativas-121-53); fuente por omisión: convención propia (§93 de la 1.2.0); aplicabilidad por omisión: documentos propios en RST (§2); obligatoriedad: condicional, rige cuando un documento propio esté en RST. Hoy hay **0 documentos `.rst` propios** en la raíz documental (`git ls-files 'docs/source/*.rst'`, 2026-11-28): ninguna condición es todavía observable sobre contenido real.
 
-| Condición | Criterio de cumplimiento | Verificación | Mecanismo |
-|---|---|---|---|
-| R1. Encabezados con la forma del §3 | Un solo título con `=` encima y debajo; secciones `-`; subsecciones `~` | Automática (candidata) | Lector RST del verificador; docutils ya rechaza los niveles incoherentes en la construcción |
-| R2. Metadatos como lista de campos tras el título | El árbol de docutils tiene `docinfo` con `Responsabilidad` y `Estado` según la familia | Automática (candidata) | Lector RST sobre el árbol de docutils |
-| R3. Etiqueta de documento antes del título, estable | Existe; no cambia al mover el documento | Automática (candidata) para la existencia; revisión semántica para la estabilidad | Lector RST; comparación de etiquetas antes y después de un movimiento |
-| R4. Etiquetas únicas y referencias resueltas | Sin avisos `duplicate label` ni `undefined label` | Automática (candidata) | Construcción con `-W` cuando admita `.rst` |
-| R5. Referencias internas con `:ref:`; `:doc:` solo en navegación | — | Revisión semántica | — |
-| R6. Catálogos y tablas leídas por herramientas en `list-table` | El lector encuentra las tablas en esa forma | Automática (candidata) | Lector RST |
-| R7. Inclusiones solo para presentar o citar código | — | Revisión semántica | — |
-| R8. Diagramas con fuente editable; UML formal en PlantUML cuando esté cualificado | — | Revisión semántica; la cualificación de PlantUML es una decisión pendiente | — |
-| R9. Plantillas en bloques de código, sin etiquetas reales | — | Automática (candidata) por R4; revisión semántica | Construcción con `-W` |
-| R10. Un solo glosario; términos citados con `:term:` | Un único `glossary`; sin términos sin destino | Automática (candidata) | Construcción con `-W` |
-| R11. Ningún documento fuera de un `toctree`; sin `:glob:` en índices nuevos | — | Automática para los huérfanos (la construcción con `-W` ya falla); revisión semántica para `:glob:` | Construcción con `-W` (`test_a_document_outside_every_toctree_fails`) |
-| R12. Contenido generado entre comentarios de marca, igual a su cálculo | El verificador no informa de diferencias | Automática (candidata) | Verificador con lector RST |
-| R13. Las excepciones del §2 conservan su formato | — | Revisión semántica | — |
+**Definición:**
 
-**Recuento:** 13 condiciones. Por clase (una condición mixta cuenta en cada clase que la verifica): automática 1 (R11), automática candidata 8 (R1, R2, R3, R4, R6, R9, R10, R12), revisión semántica 7 (R3, R5, R7, R8, R9, R11, R13), evidencia experimental 0, aprobación 0, externa 0.
+| Id | Condición | Fuente | Excepciones | Estado |
+|---|---|---|---|---|
+| R1 | Encabezados con la forma del §3 | Convención de Sphinx (`organization.rst`) adoptada | Ninguna | Pendiente: lector RST |
+| R2 | Metadatos como lista de campos tras el título, no `.. meta::` | Convención propia; comprobación con docutils | Campos propios de Sphinx antes del título (`:orphan:`, `:tocdepth:`) | Pendiente: lector RST |
+| R3 | Etiqueta de documento antes del título, estable al mover | Convención propia; lección de Sphinx sobre páginas movidas | Ninguna | Pendiente: lector RST |
+| R4 | Etiquetas únicas y referencias resueltas | Impuesta por Sphinx | Ninguna | Pendiente: `source_suffix` |
+| R5 | Referencias internas con `:ref:`; `:doc:` solo en navegación; las demás formas del §6 | Convención propia | Índices | Revisada |
+| R6 | Catálogos y tablas leídas por herramientas en `list-table` | Convención propia, necesaria para el lector | Ninguna | Pendiente: lector RST |
+| R7 | Inclusiones solo para presentar o citar código | Convención propia; patrón de Sphinx | Ninguna | Revisada |
+| R8 | Diagramas con fuente editable; UML formal en PlantUML cuando esté decidido su mecanismo | 1.2.0, §87 | Diagramas informales en Mermaid | Pendiente: DN-08 |
+| R9 | Plantillas en bloques de código, sin etiquetas reales | Convención propia | Ninguna | Pendiente: lector RST |
+| R10 | Un solo glosario; términos citados con `:term:` | Convención propia | Ninguna | Pendiente: `source_suffix` |
+| R11 | Ningún documento fuera de un `toctree`; sin `:glob:` en índices nuevos; `:hidden:` solo si la página presenta los documentos | Impuesta por Sphinx (huérfanos); convención propia (resto) | Ninguna | Revisada |
+| R12 | Contenido generado entre comentarios de marca, igual a su cálculo | Convención propia | Ninguna | Pendiente: lector RST |
+| R13 | Las excepciones del §2 conservan su formato | 1.2.0, §93 | Ninguna | Revisada |
+| R14 | Listas numeradas con números explícitos cuando se citan; las marcas que el verificador lee dentro de una lista se conservan con el mismo texto (§7) | Convención propia, necesaria para la equivalencia estructural | Ninguna | Pendiente: lector RST (nueva en la 1.2.1) |
+| R15 | Sin tablas de rejilla dibujadas a mano (§8) | Convención propia | Ninguna | Pendiente: lector RST (nueva en la 1.2.1) |
+
+**Verificación:**
+
+| Id | Criterio de cumplimiento | Método | Instrumento | Evidencia |
+|---|---|---|---|---|
+| R1 | Un solo título con `=` encima y debajo; secciones `-`; subsecciones `~` | Automática (candidata) | Lector RST; docutils ya rechaza niveles incoherentes | Sin documentos RST |
+| R2 | El árbol de docutils tiene `docinfo` con `Responsabilidad` y `Estado` según la familia; ningún nodo `meta` | Automática (candidata) | Lector RST sobre el árbol de docutils | Comprobación del §4 con el entorno fijado |
+| R3 | La etiqueta existe; no cambia al mover el documento | Automática (candidata) para la existencia; revisión semántica para la estabilidad | Lector RST; comparación de etiquetas antes y después de un movimiento | Sin documentos RST |
+| R4 | Sin avisos `duplicate label` ni `undefined label` | Automática (candidata) | Construcción con `-W` cuando admita `.rst` | Comprobación del §5 y §6 con el entorno fijado |
+| R5 | Las referencias internas usan la forma del §6 | Revisión semántica | Revisión al convertir | Sin documentos RST |
+| R6 | El lector encuentra las tablas leídas en `list-table` | Automática (candidata) | Lector RST | Sin documentos RST |
+| R7 | Cada `include` presenta una autoridad ajena o código | Revisión semántica | Revisión | Sin documentos RST |
+| R8 | El diagrama tiene su fuente junto a él | Revisión semántica | Revisión; control de frescura si DN-08 elige salida versionada | 22 bloques Mermaid en 10 documentos, todos con fuente en el documento |
+| R9 | Ninguna etiqueta de plantilla aparece como etiqueta real | Automática (candidata) por R4; revisión semántica | Construcción con `-W` | Sin documentos RST |
+| R10 | Un único `glossary`; ningún `:term:` sin destino | Automática (candidata) | Construcción con `-W` | Sin documentos RST |
+| R11 | La construcción con `-W` no informa de huérfanos; los índices nuevos no usan `:glob:` | Automática integrada para los huérfanos; revisión semántica para `:glob:` y `:hidden:` | Construcción con `-W` (`test_a_document_outside_every_toctree_fails`); `check_toctree.py` bajo demanda | `check_toctree`: 0 rotas, 0 huérfanos, 238 de 238 alcanzables |
+| R12 | El verificador no informa de diferencias | Automática (candidata) | Verificador con lector RST | Sin documentos RST |
+| R13 | Ninguna ruta del §2 cambia de formato en una conversión | Revisión semántica | Revisión del diff de conversión | Sin conversión |
+| R14 | El lector RST produce los mismos pasos numerados y las mismas marcas que el lector Markdown | Automática (candidata) | Lector RST y pruebas de equivalencia | Sin documentos RST |
+| R15 | Ninguna línea de tabla empieza con `+-` | Automática (candidata) | Lector RST o búsqueda en los `.rst` | Sin documentos RST |
+
+**Recuento:** 15 condiciones (13 de la 1.2.0 más R14 y R15). Por clase (una condición mixta cuenta en cada clase que la verifica): automática integrada 1 (R11), automática bajo demanda 0, automática candidata 10 (R1, R2, R3, R4, R6, R9, R10, R12, R14, R15), revisión semántica 7 (R3, R5, R7, R8, R9, R11, R13), evidencia experimental 0, aprobación 0, externa 0.

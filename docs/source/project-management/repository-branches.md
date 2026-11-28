@@ -37,7 +37,27 @@ Ninguna tenía commits exclusivos: las tres son antecesoras de `main` (y por tan
 | `analyze-libvlcsharp-android` | `bb96157a57ec757edf835e857438bc9e47180edd` | Investigaciones de LibVLCSharp y vlc-android frente a Android 17 | `main` (vía `instruction-1-1-0`) | `git merge-base --is-ancestor bb96157 main` = 0 | 2026-11-27, instrucción 1.2.0 |
 | `instruction-1-1-0` | `5e1af48105de00aa3b2b585385cfc37ce2e02691` | Ejecución de la instrucción 1.1.0 | `main` | `git merge-base --is-ancestor 5e1af48 main` = 0 | Ídem |
 | `close-qualification-gaps` | `2409ffe8a0f4de7f1573e956af9805a41568b820` | Ejecución de la instrucción 1.1.1 | `main` y `develop` | Mismo commit que `main` | Ídem |
-| `ws/standards`, `ws/work-products`, `ws/engineering-tools`, `ws/obligations`, `ws/references` | Locales, nunca publicadas | Frentes paralelos de la 1.2.0, cada uno en su *worktree* | Rama de trabajo de la 1.2.0 (merges `01fd9c9`, `d3faf1f`, `2a8922c`, `7dcd249` y el de obligaciones de la 1.2.0) | `git merge-base --is-ancestor` = 0 frente a `develop` | 2026-11-27; *worktrees* retirados |
-| `analysis/engineering-and-documentation-governance` | El último commit de la 1.2.0 (ver `develop`) | Ejecución de la instrucción 1.2.0 | `develop` | Mismo commit que `develop` | 2026-11-27 en local; remoto pendiente (H-37) |
+| `ws/standards` | `42e7e73f05e05e7f018f69316ad86c22f888f4ee` (local, nunca publicada) | Frente de normativa de la 1.2.0 | Rama de trabajo de la 1.2.0, merge `01fd9c9` | `git rev-parse 01fd9c9^2` = tip | 2026-11-27; *worktree* retirado |
+| `ws/references` | `9e8f82d3e061961c063f6296326e9b0076c1c9b3` (ídem) | Frente de referencias de la 1.2.0 | Merge `2dc31b7` | `git rev-parse 2dc31b7^2` = tip | Ídem |
+| `ws/obligations` | `47e9ac59305de53103adcfbed0e79fb28f362da9` (ídem) | Frente de obligaciones históricas de la 1.2.0 | Merge `7dcd249` | `git rev-parse 7dcd249^2` = tip | Ídem |
+| `ws/work-products` | `cd09422ca3fe07f6e4f4a208319a8b8c034909a5` (ídem) | Frente de productos de trabajo de la 1.2.0 | Merge `d3faf1f` | `git rev-parse d3faf1f^2` = tip | Ídem |
+| `ws/engineering-tools` | `3deaf9855ef4fa20387c9bb537dd8f05e223a4fa` (ídem) | Frente de herramientas de la 1.2.0 | Merge `2a8922c` | `git rev-parse 2a8922c^2` = tip | Ídem |
+| Ronda de obligaciones de la 1.2.0 (nombre de rama no verificable: no queda en el historial) | `bfb907bab270dc4de01babf670bd397f2da41e67` | Veredictos de las obligaciones de la 1.2.0 | Merge `df5ca96` | `git rev-parse df5ca96^2` = tip | Ídem |
+| `analysis/engineering-and-documentation-governance` | `2a7e9640e42ea61600bd49c5e019110d873e2217` | Ejecución de la instrucción 1.2.0 | `develop` | Mismo commit que `develop` | 2026-11-27 en local; remoto pendiente (H-37) |
 
 Los SHA finales siguen alcanzables desde `main`; la historia no cambió. No se crearon etiquetas.
+
+## 4. Estado al empezar la 1.2.1 y referencias remotas pendientes
+
+Comprobado el 2026-11-27 (`git fetch --prune`, `git ls-remote --heads origin`, API REST: 0 solicitudes de integración): `main` = `origin/main` = `2409ffe`; `develop` = `origin/develop` = `2a7e9640e42ea61600bd49c5e019110d873e2217`; árbol limpio, sin *stash*, un solo *worktree*, hooks activos (`core.hooksPath = .githooks`).
+
+| Referencia remota | SHA | Ascendencia | Commits exclusivos | Disposición |
+|---|---|---|---|---|
+| `analysis/engineering-and-documentation-governance` | `2a7e964` | Igual a `develop` | 0 | Integrada; borrado remoto bloqueado |
+| `close-qualification-gaps` | `2409ffe` | Igual a `main` | 0 | Ídem |
+| `instruction-1-1-0` | `5e1af48` | Antecesora de `main` | 0 | Ídem |
+| `analyze-libvlcsharp-android` | `bb96157` | Antecesora de `main` | 0 | Ídem |
+
+**Bloqueo (H-37), comprobado de nuevo en la 1.2.1:** un único intento de `git push origin --delete instruction-1-1-0` volvió a responder HTTP 403; las condiciones del entorno no han cambiado. No se repite ni se busca otra vía (§105 de la 1.2.1). Ninguna de las cuatro contiene trabajo exclusivo; su borrado corresponde al Responsable o a un entorno con permiso.
+
+**Rama de trabajo de la 1.2.1:** `analysis/qualification-closure`, desde `develop` = `2a7e964`. Ramas locales de agentes, desde `267451a`: `ws/audit`, `ws/analysis`, `ws/standards`, `ws/engineering`, `ws/obligations`, `ws/records`, cada una en su *worktree* ([coordinación de agentes](agent-coordination.md)).

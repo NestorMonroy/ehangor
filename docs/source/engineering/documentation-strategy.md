@@ -93,7 +93,7 @@ Población: archivos versionados bajo `docs/source/` el 2026-11-27 (`git ls-file
 
 **Antes de convertir cualquier documento:**
 
-1. El verificador tiene un lector RST con pruebas que demuestran poblaciones idénticas a las del lector Markdown sobre contenido equivalente.
+1. El verificador tiene un lector RST con pruebas que demuestran poblaciones idénticas a las del lector Markdown sobre contenido equivalente. **No satisfecha en `267451a`**: la resuelve la responsabilidad de ingeniería en la 1.2.1 (§62 a §76); este documento no la declara cumplida hasta que su evidencia se integre. Es también el instrumento de diez condiciones del [estándar RST, §16](../standards/rst-representation.md#16-condiciones-y-verificación).
 2. Existe un detector de entradas de `toctree` rotas y de documentos huérfanos que funcione con las dos sintaxis (desde la 1.2.0 lo cubre `tools/documentation/check_toctree.py`: MyST y RST, raíz por argumento).
 3. Hay una tabla de correspondencia de anclas antiguas a etiquetas nuevas, para que ningún enlace quede roto.
 
@@ -132,7 +132,7 @@ Y además: las siete verificaciones pasan y el clon limpio también.
 | UML formal (clases, estados, secuencias, casos de uso) | PlantUML, como candidato preferente (instrucción 1.1.0, §49) |
 | Flujos y procesos informales, contexto, gráficos de planificación | Mermaid |
 
-**PlantUML queda pendiente de cualificación:** requiere decidir cómo se renderiza (Java y JAR en la construcción, o SVG prerenderizados como en la referencia) y cómo se fija su versión. Ningún diagrama Mermaid se sustituye por obligación estética.
+**PlantUML queda pendiente de decisión:** el experimento aislado de la 1.2.1 (§99) y sus resultados están en el [estándar RST, §10](../standards/rst-representation.md#10-diagramas), y la comparación de alternativas con su recomendación (salida versionada con control de frescura), en la ficha [DN-08](../standards/index.md#dn-08-mecanismo-de-representación-y-construcción-de-plantuml-121-99). Ningún diagrama Mermaid se sustituye por obligación estética.
 
 ## 7. Organización documental candidata (1.1.0)
 
@@ -282,7 +282,9 @@ Búsqueda de `docs/`, `docs/source`, `docs/build` y referencias a `.md` en todos
 | Enlaces internos | 1 811 líneas con enlaces a `.md` y 2 171 enlaces en la 1.2.0 (en `2409ffe`, 1 305 líneas y 1 543 enlaces, con la misma orden; la 1.1.1 registró 1 168 líneas en `b590979`) | Siguen válidos si se mueve el árbol entero sin cambiar rutas relativas; cambian al convertir a RST |
 | Evidencia | Resultados JSON en `quality/experiments/`, excluidos de la construcción | Se mueven con su documento |
 
-**Recálculo de la 1.2.0** (`git ls-files` y `grep` sobre el árbol integrado, 2026-11-27): la matriz de disposición pasa de 232 a 249 elementos (normativa, plantillas, inventario de mecanismos, registro de ramas); las 18 rutas fijas del verificador son ahora 17 constantes relativas en `tools/requirements/check_requirements_model.py` y 1 en `tools/governance/check_compliance.py`, todas resueltas desde una sola constante `DOCUMENTATION_ROOT` (`tools/documentation/layout.py`); las herramientas trasladadas no añaden dependencias nuevas de `docs/source` fuera de esa constante, de sus pruebas, del ejemplo de `reference_inventory.py` y de la evidencia histórica de `predecessor_disposition.py`.
+La tabla tiene **15 orígenes** de dependencia (recuento de sus filas, 2026-11-28; una cifra de 14 en otro documento no corresponde a esta tabla).
+
+**Recálculo de la 1.2.0** (`git ls-files` y `grep` sobre el árbol integrado, 2026-11-27): la matriz de disposición registró entonces 249 elementos (normativa, plantillas, inventario de mecanismos, registro de ramas), cifra que quedó desactualizada antes del cierre: en `2a7e964` la población es de 252 archivos (`git ls-tree -r --name-only 2a7e964 docs/source | wc -l`) con 252 filas en `document-disposition.csv`. En la 1.2.1, `267451a` añade `project-management/agent-coordination.md` sin su fila: población 253, filas 252, y `uv run python -m tools.documentation.document_disposition --data docs/source/engineering/document-disposition.csv` termina con 1 (`missing row`) sin que lo detecte ninguna de las siete verificaciones (2026-11-28). La fila se añadió en `dfbf685`; tras retirar los dos informes por instrucción y añadir el registro de ejecuciones, la orden termina con 0 (252 elementos, 252 filas) en la rama de trabajo. La cifra vigente es la que da esa orden; este documento no la mantiene. Las 18 rutas fijas del verificador son ahora 17 constantes relativas en `tools/requirements/check_requirements_model.py` y 1 en `tools/governance/check_compliance.py`, todas resueltas desde una sola constante `DOCUMENTATION_ROOT` (`tools/documentation/layout.py`); las herramientas trasladadas no añaden dependencias nuevas de `docs/source` fuera de esa constante, de sus pruebas, del ejemplo de `reference_inventory.py` y de la evidencia histórica de `predecessor_disposition.py`.
 
 La disposición de cada documento está en la [matriz de disposición documental](document-disposition.md).
 
@@ -324,7 +326,7 @@ La instrucción 1.2.0 confirma la dirección del §8 y **no se vuelve a pedir su
 | RST como formato canónico propio | Confirmada; ya hay criterios de representación | [Estándar de representación RST](../standards/rst-representation.md) |
 | Furo | Confirmada; ya cumplida | — |
 | `doc/_build/` | Confirmada | §8; un solo directorio de salida |
-| PlantUML para UML formal | Confirmada como herramienta preferente | Pendiente de cualificar su renderizado (§11; [estándar RST, §10](../standards/rst-representation.md#10-diagramas)) |
+| PlantUML para UML formal | Confirmada como herramienta preferente | Mecanismo de construcción pendiente de decisión ([DN-08](../standards/index.md#dn-08-mecanismo-de-representación-y-construcción-de-plantuml-121-99)), con experimento aislado en el [estándar RST, §10](../standards/rst-representation.md#10-diagramas) |
 | Etiquetas estables | Confirmada | [Estándar RST, §5](../standards/rst-representation.md#5-identificadores-y-etiquetas); regla N9 de la [gestión de configuración](../standards/configuration-management.md#8-estándar-de-nombres-59) |
 | Nombres como identidades persistentes | Confirmada | [Gestión de configuración, §1 y §8](../standards/configuration-management.md#1-identidad-persistente-51) |
 | Glosario como autoridad canónica reconciliada | Confirmada | §12; [estándar RST, §12](../standards/rst-representation.md#12-glosario) |

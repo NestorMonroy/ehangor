@@ -60,3 +60,17 @@ awk '/^## /{s=$0} /^\| BR-[0-9][0-9] /{n=gsub(/\|/,"|"); print s" cols="n-1}' do
 | Reglas aprobadas sin implementar | 45 filas de 5 columnas (con Estado); valores de Estado: «Aprobada» 43, «Aprobada en su orientación» 1, un texto libre 1 | Conforme en estructura; **vocabulario no cerrado** en 1 fila |
 | Reglas retiradas | 2 filas de 2 columnas (Id, Motivo) que agrupan 3 versiones con identificadores reutilizados | Conforme con la práctica; ambiguo frente a la identidad persistente (C7) |
 | Clasificación | Una fila por regla vigente (55) | Conforme |
+
+**Verificación de la 1.2.1** (2026-11-28). Medición repetida: 10, 45 y 2 filas con 4, 5 y 2 columnas, como en la tabla anterior. Casos por clase:
+
+| Clase de caso | Caso | Resultado | Cómo se decide |
+|---|---|---|---|
+| Conforme | BR-15 | Conforme | Revisión y verificador |
+| Contraejemplo | BR-25: procedimiento de implementación dentro de una regla | Conforme en estructura, incorrecto en contenido (§4) | Revisión |
+| Campo ausente | Fila de «Reglas aprobadas sin implementar» sin «Estado» | Rechazada (obligatorio en esa sección); ninguna fila real | Medición de columnas |
+| Estado incorrecto | BR-55 «Aprobada en su orientación» y la fila «PO Tokens: decisión del Responsable» del §2 | La primera es una calificación de «Aprobada»; la segunda **no conforme**: no empieza por un estado | Revisión (**control propuesto** en el [modelo, §25](../../knowledge-base/methodology/work-product-model.md#25-vocabularios-de-estado-121)) |
+| Relación inválida | Parámetro cuya «Regla» no existe | Rechazado: existencia del citado. Corrección de la 1.2.1: la columna admite también un SUP o una decisión ([contrato, §14.2](../../knowledge-base/methodology/work-product-model.md#142-parámetro-de-regla)) | Automático (existencia) |
+| Identificador incorrecto | Un `BR-NN` definido dos veces fuera de «Reglas retiradas» | Rechazado | Automático: `test_a_business_rule_defined_twice_fails`; la versión retirada no cuenta (`test_a_retired_version_of_a_rule_is_not_a_duplicate`) |
+| Condición incompleta | «1 GiB» dentro de la antigua BR-08 versión 2.0 | Rechazada: valor dentro de la regla (va a un parámetro) | Revisión |
+
+El tratamiento del cambio de significado (§3) depende de la decisión del [modelo, §27.2](../../knowledge-base/methodology/work-product-model.md#272-identidad-de-una-regla-de-negocio-cuando-cambia-su-significado).

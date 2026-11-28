@@ -1,7 +1,7 @@
 # Plantillas metodológicas
 
 - **Responsabilidad:** estructura documental de los productos de trabajo de ehangor que la necesitan, derivada de sus contratos semánticos. Cada plantilla nombra su contrato, sus campos obligatorios, un ejemplo real y cómo se comprueba que los productos la siguen.
-- **Estado:** elaboradas en la instrucción ehangor 1.2.0 (§73 a §75) el 2026-11-27; **no aprobadas**. Se derivan de los contratos del [modelo de productos de trabajo](../../knowledge-base/methodology/work-product-model.md#10-contratos-individuales-cómo-leerlos), no al revés: si una plantilla y su contrato difieren, gana el contrato.
+- **Estado:** elaboradas en la instrucción ehangor 1.2.0 (§73 a §75) el 2026-11-27; **no aprobadas**. Revisadas en la 1.2.1 (§57 a §61): verificación repetida de las siete con siete clases de caso (§5 de cada plantilla), verificación parcial de la de requisito funcional, vocabulario de hallazgos ampliado con «Bloqueo» y ninguna plantilla adicional ([modelo, §23.2](../../knowledge-base/methodology/work-product-model.md#232-evaluación-de-las-dieciséis-candidatas)). Se derivan de los contratos del [modelo de productos de trabajo](../../knowledge-base/methodology/work-product-model.md#10-contratos-individuales-cómo-leerlos), no al revés: si una plantilla y su contrato difieren, gana el contrato.
 - **Fuentes:** [modelo de productos de trabajo, §23](../../knowledge-base/methodology/work-product-model.md#23-plantillas) (evaluación de las dieciséis candidatas); [estrategia documental, §10](../../engineering/documentation-strategy.md#10-plantillas-111-47) (separación de plantillas de presentación y metodológicas).
 
 ## 1. Qué es y qué no es una plantilla
@@ -17,11 +17,11 @@ Los marcadores entre ángulos (`UC-<nn>`, `BR-<nn>`, `<texto>`) se sustituyen al
 | Plantilla | Contrato | Productos que la siguen | Verificación |
 |---|---|---|---|
 | [Caso de uso](use-case.md) | [§14.4](../../knowledge-base/methodology/work-product-model.md#144-caso-de-uso) | 41 especificaciones | Automática en parte y medición documentada |
-| [Requisito funcional](functional-requirement.md) | [§14.5](../../knowledge-base/methodology/work-product-model.md#145-requisito-funcional) | Ninguno todavía (catálogo canónico futuro) | No verificada |
+| [Requisito funcional](functional-requirement.md) | [§14.5](../../knowledge-base/methodology/work-product-model.md#145-requisito-funcional) | Ninguno todavía (catálogo canónico futuro) | Parcial: estructura verificada con casos sintéticos aislados y FR existentes como contraejemplos (1.2.1); sin productos reales |
 | [Regla de negocio](business-rule.md) | [§14.1](../../knowledge-base/methodology/work-product-model.md#141-regla-de-negocio) y [§14.2](../../knowledge-base/methodology/work-product-model.md#142-parámetro-de-regla) | Reglas y parámetros del catálogo | Automática en parte y medición documentada |
 | [Requisito suplementario](supplementary-requirement.md) | [§14.6](../../knowledge-base/methodology/work-product-model.md#146-requisito-suplementario) y [§14.7](../../knowledge-base/methodology/work-product-model.md#147-requisito-no-funcional) | 76 SUP | Automática en parte y medición documentada |
 | [Decisión](decision.md) | [§15.1](../../knowledge-base/methodology/work-product-model.md#151-decisión-de-análisis) | 28 decisiones de análisis | Automática en parte y medición documentada |
-| [Hallazgo](finding.md) | [§15.5](../../knowledge-base/methodology/work-product-model.md#155-hallazgo) | 31 hallazgos | Medición documentada |
+| [Hallazgo](finding.md) | [§15.5](../../knowledge-base/methodology/work-product-model.md#155-hallazgo) | 37 hallazgos (1.2.1) | Medición documentada |
 | [Experimento](experiment.md) | [§16.4](../../knowledge-base/methodology/work-product-model.md#164-experimento) | 5 experimentos | Medición documentada |
 
 Los tipos sin plantilla y el motivo están en el [§23.2 del modelo](../../knowledge-base/methodology/work-product-model.md#232-evaluación-de-las-dieciséis-candidatas).

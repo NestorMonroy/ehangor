@@ -3,6 +3,7 @@
 - **Generado por:** `scripts/experiments/predecessor_disposition.py`; no se edita a mano.
 - **Predecesor:** `queued-media-downloader`, commit `d40f2d1b621c53b7fa1f45beb4294aeff5154e93`.
 - **Destino:** el árbol de trabajo de ehangor en el que se ejecutó.
+- **Nota (instrucción 1.2.1):** registro histórico de la transición. El generador se trasladó a `tools/research/predecessor_disposition.py` en la 1.2.0 (`55ddd4a`); este contenido no se ha regenerado y la ruta de arriba es la de su ejecución.
 
 ## 1. Censo
 

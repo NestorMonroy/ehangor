@@ -1,7 +1,7 @@
 # Separación de responsabilidades y mecanismos de ingeniería
 
 - **Responsabilidad:** estándar que fija cómo se separan el código del producto, los mecanismos de ingeniería, la documentación, las pruebas y la evidencia u operación, y qué debe cumplir cada mecanismo de ingeniería propio (hooks, verificadores, generadores, instrumentos de experimentos).
-- **Estado:** estándar propuesto, establecido en la instrucción ehangor 1.2.0 (§29 a §35, §41 a §47 y §57). Rige desde su aprobación por el Responsable. **Define la norma; no inventaría ni organiza herramientas**: el inventario de mecanismos y su organización concreta pertenecen a la sección de [ingeniería](../engineering/index.md) ([inventario de mecanismos](../engineering/mechanism-inventory.md)).
+- **Estado:** estándar **revisado** (vocabulario de la [normativa, §7](index.md#7-estados-de-normativa-121-51)); no aprobado. Revisión individual de la instrucción 1.2.1 (§50 a §56), 2026-11-28: población de EM1 alineada con el §2, contradicción de EM6 con el inventario de mecanismos registrada (DN-07), fundamentos (§4) y atributos de las condiciones (§5). Establecido en la instrucción ehangor 1.2.0 (§29 a §35, §41 a §47 y §57). Rige desde su aprobación por el Responsable. **Define la norma; no inventaría ni organiza herramientas**: el inventario de mecanismos y su organización concreta pertenecen a la sección de [ingeniería](../engineering/index.md) ([inventario de mecanismos](../engineering/mechanism-inventory.md)).
 - **Fuentes:** instrucción 1.2.0, §29 a §35 (separación de responsabilidades y contrato de los mecanismos) y §138 (no acumular mecanismos); [análisis de Thyrox](../knowledge-base/research/thyrox-analysis.md) como referencia, sin que Thyrox sea dependencia.
 
 ## 1. Necesidad
@@ -29,6 +29,7 @@ Cada mecanismo de ingeniería declara (instrucción 1.2.0, §34): responsabilida
 | Propósito | El del §1 |
 | Alcance | Todo mecanismo de ingeniería propio y la separación de las cinco naturalezas del §2 |
 | Autoridad | Lo aprueba el Responsable; lo aplica quien crea, cambia, separa o traslada un mecanismo |
+| Fundamentos | **Origen:** instrucción 1.2.0, §29 a §35 y §138. **Fuente leída (Clean Code, material entregado en `knowledge-base/references/clean-code-guidelines/`, secundaria):** cohesión como grado en que los elementos de un módulo sirven a un propósito único (`glossary/cohesion.md`, líneas 9 a 11) y responsabilidad única: un módulo con una sola razón para cambiar (`principle/srp.md`, línea 9) → EM2, EM5 y EM9. **Ejemplos de referencia leídos (Thyrox, `5bc5c6b`, sin copiar código):** mecanismos de verificación con contrato de salida explícito (`src/verify/commit_identity.py`, línea 28) y su organización en `src/verify/` ([análisis de Thyrox](../knowledge-base/research/thyrox-analysis.md)) → §3; Thyrox no es dependencia (EM4, EM8). **Convenciones propias:** la ubicación `tools/<responsabilidad>/` y las cinco naturalezas del §2. RUP: no disponible |
 | Elementos sujetos | Archivos de `tools/` y `scripts/`, hooks, verificadores, generadores, instrumentos de experimentos y sus pruebas |
 | Excepciones | `conf.py` es código dentro de la documentación porque Sphinx lo exige |
 | Relaciones | [Verificación y evidencia](verification-and-evidence.md); [estándar de Git](git-branches-commits-and-hooks.md) (hooks); [gestión de configuración](configuration-management.md) (nombres, traslados en commits propios); [caso de desarrollo](../engineering/development-case.md) (tabla de *scripts*); [referencias e investigación externa](references-and-external-research.md) (adaptación sin dependencia) |
@@ -39,16 +40,34 @@ Cada mecanismo de ingeniería declara (instrucción 1.2.0, §34): responsabilida
 
 ## 5. Condiciones y verificación
 
-| Condición | Criterio de cumplimiento | Verificación | Mecanismo |
-|---|---|---|---|
-| EM1. El código del producto no importa mecanismos de ingeniería ni pruebas | Ningún módulo de `ehangor/` importa `scripts` o `tests` | Automática (candidata) | Un contrato `forbidden` de `import-linter` (hoy no existe); la búsqueda del §2 |
-| EM2. Cada mecanismo tiene una sola responsabilidad y su contrato registrado | El inventario de mecanismos lo registra | Revisión semántica | Inventario de mecanismos |
-| EM3. Una responsabilidad mezclada se separa solo después de cualificarla | Existe la cualificación previa | Revisión semántica | — |
-| EM4. Los mecanismos funcionan desde un clon, sin herramientas ni repositorios ajenos al proyecto | Siete verificaciones con 0 en un clon limpio | Evidencia experimental | Registro de clon limpio |
-| EM5. El nombre de un mecanismo describe su responsabilidad, no la tarea que lo creó | — | Revisión semántica | — |
-| EM6. Cada mecanismo reutilizable tiene pruebas | Existe al menos un módulo de `tests/` que lo ejerce | Automática (candidata) | Correspondencia entre `tools/`, `scripts/` y `tests/` (poblaciones de pruebas) |
-| EM7. Un experimento vive en `tools/experiments/` y su resultado en `quality/experiments/`; su resultado no es autoridad | — | Revisión semántica | — |
-| EM8. Un mecanismo adaptado de una referencia declara su procedencia y no la necesita para ejecutarse | Procedencia escrita; clon limpio sin la referencia | Revisión semántica y evidencia experimental | Clon limpio |
-| EM9. Ni `scripts/` ni `tools/` acumulan mecanismos sin responsabilidad cualificada | — | Revisión semántica | — |
+Atributos de la [normativa, §8](index.md#8-condiciones-normativas-121-53). Aplicabilidad por omisión: el alcance del §4; obligatoriedad: obligatoria.
 
-**Recuento:** 9 condiciones. Por clase (una condición mixta cuenta en cada clase que la verifica): automática 0, automática candidata 2 (EM1, EM6), revisión semántica 6 (EM2, EM3, EM5, EM7, EM8, EM9), evidencia experimental 2 (EM4, EM8), aprobación 0, externa 0.
+**Definición:**
+
+| Id | Condición | Fuente | Aplica a | Excepciones | Estado |
+|---|---|---|---|---|---|
+| EM1 | El código del producto no importa mecanismos de ingeniería ni pruebas (`tools`, `scripts`, `tests`) | 1.2.0, §29 y §30 | `ehangor/` | Ninguna | Revisada (población alineada con el §2: la 1.2.0 decía «`scripts` o `tests`») |
+| EM2 | Cada mecanismo tiene una sola responsabilidad y su contrato registrado | 1.2.0, §34; Clean Code (SRP) | `tools/`, `scripts/`, hooks | Ninguna | Revisada |
+| EM3 | Una responsabilidad mezclada se separa solo después de cualificarla | 1.2.0, §35 y §47 | Separaciones | Ninguna | Revisada |
+| EM4 | Los mecanismos funcionan desde un clon, sin herramientas ni repositorios ajenos al proyecto | 1.2.0, §19 | Mecanismos propios | Herramientas declaradas del entorno (`uv`, Git) | Revisada (absorbe VE7) |
+| EM5 | El nombre de un mecanismo describe su responsabilidad, no la tarea que lo creó | Convención propia; Clean Code (nombres) | Nombres de mecanismos | Ninguna | Revisada |
+| EM6 | Cada mecanismo reutilizable tiene pruebas | 1.2.0, §34 | Mecanismos que otro mecanismo invoca o que forman parte de las siete verificaciones | Instrumentos de experimento de un solo uso (pendiente de DN-07 para E3) | Pendiente: DN-07 |
+| EM7 | Un experimento vive en `tools/experiments/` y su resultado en `quality/experiments/`; su resultado no es autoridad | 1.2.0, §41 a §45 | Experimentos | Ninguna | Revisada |
+| EM8 | Un mecanismo adaptado de una referencia declara su procedencia y no la necesita para ejecutarse | 1.2.0, §19 y §22 | Mecanismos adaptados | Ninguna | Revisada |
+| EM9 | Ni `scripts/` ni `tools/` acumulan mecanismos sin responsabilidad cualificada | 1.2.0, §138; 1.2.1, §13 | `scripts/`, `tools/` | Ninguna | Revisada |
+
+**Verificación** (2026-11-28, `267451a`):
+
+| Id | Criterio de cumplimiento | Método | Instrumento | Evidencia |
+|---|---|---|---|---|
+| EM1 | Ningún módulo de `ehangor/` importa `tools`, `scripts` o `tests` | Automática (candidata) | `grep -rEn "^\s*(from\|import)\s+(tools\|scripts\|tests)\b" ehangor`; un contrato `forbidden` de `import-linter` sería el control si el problema apareciera | 0 importaciones |
+| EM2 | El inventario de mecanismos registra la responsabilidad y el contrato | Revisión semántica | [Inventario de mecanismos](../engineering/mechanism-inventory.md) | La auditoría de la 1.2.1 registró `check_toctree.py` fuera del inventario (responsabilidad de ingeniería) |
+| EM3 | Existe la cualificación previa a la separación | Revisión semántica | Inventario, §8 | Separaciones de la 1.2.0 cualificadas en el inventario |
+| EM4 | Siete verificaciones con 0 en un clon limpio | Evidencia experimental | Registro de clon limpio | `closure-1-2-0-clean-clone.json` |
+| EM5 | El nombre describe la responsabilidad | Revisión semántica | Revisión | No medida |
+| EM6 | Existe al menos un módulo de `tests/` que ejerce el mecanismo | Automática (candidata) para la presencia; revisión semántica para decidir si es reutilizable | Correspondencia entre el inventario («Pruebas») y `tests/` | Sin módulo de pruebas: E1 a E4, I2, I3 y S2. E3 lo invoca S2: contradicción con el inventario («ninguna, por diseño») registrada en DN-07 |
+| EM7 | Ubicación de experimento y resultado | Revisión semántica | Revisión | Cuatro experimentos en `tools/experiments/` |
+| EM8 | Procedencia escrita; clon limpio sin la referencia | Revisión semántica y evidencia experimental | Clon limpio | Ídem EM4 |
+| EM9 | Cada archivo de `scripts/` y `tools/` tiene responsabilidad en el inventario | Revisión semántica | Inventario | Ídem EM2 |
+
+**Recuento:** 9 condiciones. Por clase (una condición mixta cuenta en cada clase que la verifica): automática integrada 0, automática bajo demanda 0, automática candidata 2 (EM1, EM6), revisión semántica 7 (EM2, EM3, EM5, EM6, EM7, EM8, EM9), evidencia experimental 2 (EM4, EM8), aprobación 0, externa 0.
