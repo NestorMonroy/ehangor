@@ -4,7 +4,7 @@
 Interesados y necesidades
 ==========================
 
-:Responsabilidad: autoridad de los interesados (``SH-NN``), de sus perfiles de utilización, de las necesidades que justifican ehangor (``NEED-NN``) y de las oportunidades (``OPP-NN``). La :doc:`visión </product/vision>` las resume y orienta; los requisitos de stakeholder (catálogo ``requirements/stakeholder-requirements``, 1.4.0) y los requisitos de negocio las aterrizan.
+:Responsabilidad: autoridad de los interesados (``SH-NN``), de sus perfiles de utilización, de las necesidades que justifican ehangor (``NEED-NN``) y de las oportunidades (``OPP-NN``). La :doc:`visión </product/vision>` las resume y orienta; los requisitos de stakeholder (:doc:`catálogo </requirements/stakeholder-requirements>`) y los requisitos de negocio las aterrizan.
 :Estado: elaborado en la instrucción ehangor 1.4.0 (§39–§42, §53–§57) a partir de evidencia existente. **Ninguna necesidad está validada por usuarios**: no existen entrevistas, encuestas ni datos de uso de personas distintas del Responsable. Cada elemento declara su fuente y su estado de validación.
 :Fecha: 2026-11-28.
 
@@ -108,7 +108,7 @@ Un interesado tiene interés en ehangor o es afectado por él; no necesariamente
    * - SH-07
      - Titulares de contenido y operadores de sitios
      - Afectados por la obtención; interés: que se respeten sus controles y condiciones
-     - — (su interés se expresa como restricción)
+     - NEED-11, en su parte de respeto de los controles (su interés se expresa como restricción)
      - Alta: pueden restringir el acceso (R-20, R-21)
      - Restricción del Responsable (2026-11-26): no evadir controles, bloqueos ni restricciones geográficas. El actor Media site es el rol técnico del sitio, no este interesado
      - Visión, §6; :ref:`análisis, §1 <requirements-requirements-analysis-1-necesidad-61>`
@@ -384,7 +384,7 @@ Una oportunidad no es una necesidad: describe una posibilidad cuyo valor debe de
    * - NEED-08
      - OBJ-03
      - BReq-04
-     - StReq-07
+     - — (no se creó StReq-07: duplicaría BReq-04 y no es verificable como requisito de un interesado)
      - C10 y todas las capacidades por contexto
    * - NEED-09
      - OBJ-04
@@ -407,7 +407,7 @@ Una oportunidad no es una necesidad: describe una posibilidad cuyo valor debe de
      - —
      - — (necesidad del proyecto: la atiende la planificación de las campañas)
 
-La columna de requisitos de stakeholder y la de capacidades las mantienen sus autoridades (requisitos de stakeholder (``requirements/stakeholder-requirements``), :doc:`modelo de capacidades </analysis/capabilities>`); esta tabla es su entrada, no su sustituto. NEED-06, NEED-09 y NEED-10 no tienen requisito de stakeholder: la primera es una hipótesis sin interesado que la haya expresado y las otras dos son necesidades del negocio, que expresan los BReq.
+La columna de requisitos de stakeholder y la de capacidades las mantienen sus autoridades (:doc:`requisitos de stakeholder </requirements/stakeholder-requirements>`, :doc:`modelo de capacidades </analysis/capabilities>`); esta tabla es su entrada, no su sustituto. NEED-06, NEED-08, NEED-09 y NEED-10 no tienen requisito de stakeholder: la primera es una hipótesis sin interesado que la haya expresado y las otras tres son orientaciones o necesidades del negocio, que expresan los BReq. El identificador StReq-07 quedó sin asignar.
 
 .. _business-stakeholders-and-needs-7-validacion-pendiente:
 

@@ -80,7 +80,7 @@ Qué se hace con cada autoridad afectada por la 1.1.1, sin sustituciones destruc
 
 .. document-disposition:start
 
-Archivos: **333**.
+Archivos: **334**.
 
 .. list-table::
    :header-rows: 1
@@ -137,8 +137,8 @@ Archivos: **333**.
      - 24
      - 1
    * - requirements
-     - 59
-     - 8
+     - 60
+     - 9
      - 50
      - 1
    * - standards
@@ -147,8 +147,8 @@ Archivos: **333**.
      - 14
      - 2
    * - **Total**
-     - **333**
-     - 75
+     - **334**
+     - 76
      - 242
      - 16
 
@@ -596,7 +596,7 @@ Archivos: **333**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.0 (§88–§91): definiciones nuevas propuestas; el vocabulario de diseño conserva sus 144 términos
      - —
-     - 1
+     - 3
      - 4
      - ``PRESERVE``
      - ``doc/analysis/domain-dictionary.rst``
@@ -610,7 +610,7 @@ Archivos: **333**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.0.0 (§42)
      - —
-     - 13
+     - 14
      - 1
      - ``MOVE``
      - ``doc/analysis/domain-model.rst``
@@ -638,7 +638,7 @@ Archivos: **333**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.0.0 (§39)
      - —
-     - 9
+     - 10
      - 3
      - ``MOVE``
      - ``doc/analysis/processes.rst``
@@ -1716,8 +1716,8 @@ Archivos: **333**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.0 (§39–§42 y §53–§57): elaborado con evidencia existente; ninguna necesidad validada por usuarios
      - —
-     - 4
-     - 7
+     - 6
+     - 8
      - ``PRESERVE``
      - ``doc/business/stakeholders-and-needs.rst``
      - ``NONE``
@@ -1843,7 +1843,7 @@ Archivos: **333**.
      - Propuesta normativa de la instrucción ehangor 1.1.0 (§46 a §50), 2026-11-27, completada …
      - —
      - 6
-     - 11
+     - 12
      - ``MOVE``
      - ``doc/engineering/documentation-strategy.rst``
      - ``CONVERTED``
@@ -1969,7 +1969,7 @@ Archivos: **333**.
      - No declarado en la cabecera
      - ``README.md``
      - 4
-     - 20
+     - 21
      - ``UPDATE``
      - ``doc/knowledge-base/index.rst``
      - ``CONVERTED``
@@ -2024,8 +2024,8 @@ Archivos: **333**.
      - reStructuredText
      - Establecido en la instrucción ehangor 1.1.0 (§37 a §39) el 2026-11-27, reconciliando la …
      - —
-     - 12
-     - 53
+     - 13
+     - 54
      - ``MOVE``
      - ``doc/knowledge-base/methodology/work-product-model.rst``
      - ``CONVERTED``
@@ -2990,7 +2990,7 @@ Archivos: **333**.
      - reStructuredText
      - Vigente desde la instrucción ehangor 1.0.0 (§54); reconciliado con las relaciones de la …
      - —
-     - 12
+     - 13
      - 7
      - ``MOVE``
      - ``doc/knowledge-base/traceability/semantic-relations.rst``
@@ -3046,7 +3046,7 @@ Archivos: **333**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 8
+     - 10
      - 10
      - ``MOVE``
      - ``doc/product/vision.rst``
@@ -3788,8 +3788,8 @@ Archivos: **333**.
      - reStructuredText
      - Todos candidatos, identificados en la instrucción ehangor 1.0.0 (§29) a partir de la …
      - —
-     - 7
-     - 1
+     - 8
+     - 2
      - ``MOVE``
      - ``doc/requirements/business-requirements.rst``
      - ``CONVERTED``
@@ -3803,7 +3803,7 @@ Archivos: **333**.
      - No declarado en la cabecera
      - ``tests/tools/requirements/test_rst_negative_cases.py``
      - 48
-     - 4
+     - 10
      - ``MOVE``
      - ``doc/requirements/business-rules.rst``
      - ``CONVERTED``
@@ -3928,7 +3928,7 @@ Archivos: **333**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 14
+     - 16
      - 2
      - ``MOVE``
      - ``doc/requirements/failure-conditions.rst``
@@ -3985,11 +3985,25 @@ Archivos: **333**.
      - Clasificación propuesta en la instrucción ehangor 1.0.0 (2026-11-27), pendiente de …
      - —
      - 9
-     - 3
+     - 4
      - ``MOVE``
      - ``doc/requirements/requirements-classification.rst``
      - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
+     - —
+     - Construcción con ``-W``; enlaces del verificador
+   * - ``requirements/stakeholder-requirements.rst``
+     - Catálogo canónico de los requisitos de stakeholder (StReq): lo que un interesado identificado necesita poder hacer o tener para lograr un requisito de negocio
+     - Canónica
+     - reStructuredText
+     - Nuevo en la instrucción ehangor 1.4.0 (§106–§108): siete candidatos de SH-01; StReq-07 no se crea (no cumple el contrato)
+     - —
+     - 2
+     - 3
+     - ``PRESERVE``
+     - ``doc/requirements/stakeholder-requirements.rst``
+     - ``NONE``
+     - Autoridad nueva: resuelve la decisión del modelo de productos, §27.3, con la alternativa (b) por la instrucción 1.4.0, §106
      - —
      - Construcción con ``-W``; enlaces del verificador
    * - ``requirements/supplementary-specification.rst``

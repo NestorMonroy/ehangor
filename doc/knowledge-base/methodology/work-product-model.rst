@@ -774,6 +774,8 @@ Convenciones:
 
 **Completado en la 1.2.1 (§44):** los campos 10 y 18, desconocidos en la 1.2.0, se fijan con la regla común del §3 y la jerarquía, §4.
 
+**Revisión de la 1.4.0 (campo 11):** las necesidades declaran el objetivo al que contribuyen en la :ref:`tabla de relaciones <business-stakeholders-and-needs-6-relaciones>` de interesados y necesidades; es una relación entrante sin nombre en el catálogo de relaciones, propuesta como extremo de ``JUSTIFIES`` en la :ref:`trazabilidad, §8 <requirements-traceability-8-relaciones-prioritarias-1-4-0>`. Inconsistencia registrada en los :ref:`BReq, §4.1 <requirements-business-requirements-4-reconciliacion-1-4-0>`: BReq-07 se justifica con OBJ-01 mientras su necesidad NEED-07 contribuye a OBJ-05. Los demás campos no cambian.
+
 11.2 Propuesta de valor
 ~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -896,28 +898,28 @@ Convenciones:
 2. **Propósito:** saber de quién vienen las necesidades y quién valida los requisitos.
 3. **Responsabilidad:** el agente los identifica; el Responsable los confirma.
 4. **Nivel:** negocio.
-5. **Autoridad:** :ref:`visión, §3 <product-vision-3-interesados>`.
-6. **Entradas válidas:** visión, modelo de negocio, gobierno (§4.5).
-7. **Salidas:** actores (los interesados que interactúan con el sistema), necesidades.
-8. **Identidad:** por nombre; sin identificador.
-9. **Estados:** ninguno declarado.
-10. **Transiciones:** no aplica.
+5. **Autoridad:** :ref:`interesados y necesidades, §2 <business-stakeholders-and-needs-2-interesados>` (desde la 1.4.0). La :ref:`visión, §4 <product-vision-3-interesados>` los resume y no es su autoridad. *Corrección de la 1.4.0:* hasta la 1.3.0 la autoridad era la visión.
+6. **Entradas válidas:** visión, modelo de negocio, gobierno (§4.5), restricciones del Responsable y observación de campañas. No lo es un producto de referencia ni un actor técnico.
+7. **Salidas:** actores (los interesados que interactúan con el sistema), necesidades (``NEED-NN``) y, a través de ellas, requisitos de stakeholder (``StReq-NN``).
+8. **Identidad:** ``SH-NN`` asignado, no posicional y no reutilizable (desde la 1.4.0; antes, por nombre).
+9. **Estados:** de validación, medidos en la columna «Validación» del §2 de su autoridad (1.4.0): confirmado (SH-02), declarado (SH-03), observado (SH-04), identificado (SH-01, SH-05, SH-06), hipótesis (SH-07) y candidato (SH-08).
+10. **Transiciones:** propuestas por este contrato (1.4.0): candidato, hipótesis, identificado, declarado u observado → confirmado por el Responsable; cualquiera → retirado (campo 19). La autoridad no declara transiciones.
 11. **Relaciones entrantes:** ninguna.
-12. **Relaciones salientes:** ``INFLUENCES`` → BReq (sin lugar de declaración ni verificador).
+12. **Relaciones salientes:** necesidades (columna «Necesidades» del §2 y columna «Interesado» de las necesidades); requisitos de stakeholder atribuidos (columna «Interesado y perfil» del :doc:`catálogo de StReq </requirements/stakeholder-requirements>`). ``INFLUENCES`` → BReq sigue sin lugar de declaración ni verificador.
 13. **Restricciones:** un interesado no es un actor: puede no interactuar con el sistema.
-14. **Criterios de calidad:** interés y responsabilidad explícitos; todos los interesados que el gobierno trata como tales aparecen.
-15. **Criterios de aceptación:** confirmación del Responsable (prevista en la fase 1.4.0).
-16. **Evidencia mínima:** fuente de cada interesado.
+14. **Criterios de calidad:** interés y responsabilidad explícitos; todos los interesados que el gobierno trata como tales aparecen; fuente y estado de validación de cada uno.
+15. **Criterios de aceptación:** confirmación del Responsable. Medido en la 1.4.0: solo SH-02 está confirmado.
+16. **Evidencia mínima:** fuente de cada interesado (columna «Evidencia»).
 17. **Modificación:** al cambiar el alcance, los canales o el modelo comercial.
-18. **Sustitución:** no aplica: se añaden o retiran filas.
-19. **Retirada:** la fila se quita de la :ref:`visión, §3 <product-vision-3-interesados>` por decisión del Responsable (que confirma los interesados, campo 15), registrada en el :ref:`registro de cambios del gobierno, §7.3 <project-management-governance-73-cambios>`; antes se revisan las necesidades que se le atribuyen y los actores que salen de él (campo 7). Sin identificador no hay nada que conservar en el catálogo: la historia queda en Git y en el registro de cambios. Ningún interesado se ha retirado.
+18. **Sustitución:** no aplica: se añaden o retiran filas; un interesado que cambia de naturaleza recibe un ``SH-NN`` nuevo.
+19. **Retirada:** por decisión del Responsable (que confirma los interesados, campo 15), registrada en el :ref:`registro de cambios del gobierno, §7.3 <project-management-governance-73-cambios>`; la fila se conserva en el §2 de su autoridad marcada «retirado» con su motivo y el ``SH-NN`` no se reutiliza. Antes se revisan las necesidades que se le atribuyen, los requisitos de stakeholder y los actores que salen de él (campo 7). Ningún interesado se ha retirado.
 20. **Plantilla:** ninguna.
-21. **Ejemplo:** «Usuario final» de la visión, §3: interés (descargar sin perder trabajo) y responsabilidad (instalar y usar).
-22. **Contraejemplo:** «Media site» (:doc:`actores </analysis/actors>`): es un actor secundario del sistema, no un interesado con interés propio en ehangor.
-23. **Revisión:** cualificación de interesados de la fase 1.4.0.
-24. **Verificación:** ninguna.
+21. **Ejemplo:** SH-01 «Usuario» (:ref:`interesados y necesidades, §2 <business-stakeholders-and-needs-2-interesados>`): interés, influencia, restricciones, evidencia y validación («identificado por el Responsable»).
+22. **Contraejemplo:** «Media site» (:doc:`actores </analysis/actors>`): es un actor secundario del sistema, no un interesado con interés propio en ehangor; el interesado relacionado es SH-07.
+23. **Revisión:** al cambiar el alcance o el modelo comercial, y al obtener evidencia de usuarios.
+24. **Verificación:** enlaces verificados (``check_links``); ningún verificador reconoce ``SH-NN``.
 
-**Completado en la 1.2.1 (§44):** el campo 19, desconocido en la 1.2.0, se fija con el control de cambios del gobierno.
+**Completado en la 1.2.1 (§44):** el campo 19, desconocido en la 1.2.0, se fija con el control de cambios del gobierno. **Revisión de la 1.4.0:** campos 5, 7, 8, 9, 10, 12, 15, 19, 21 y 24, con la autoridad nueva de los interesados.
 
 .. _knowledge-base-methodology-work-product-model-122-necesidad-de-interesado:
 
@@ -925,63 +927,95 @@ Convenciones:
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 1. **Definición:** problema u oportunidad de un interesado que el producto debe atender, expresado sin solución.
-2. **Propósito:** ser el origen identificable de los requisitos de negocio y de los casos de uso.
+2. **Propósito:** ser el origen identificable de los requisitos de negocio, de los requisitos de stakeholder y de los casos de uso.
 3. **Responsabilidad:** el agente la elicita y la redacta; el interesado (aquí, el Responsable) la confirma.
 4. **Nivel:** problema (BABOK: *needs*), antes de cualquier requisito.
-5. **Autoridad:** hoy no tiene catálogo: :ref:`visión, §1 <product-vision-1-problema>` (problema del producto) y :ref:`análisis, §1 <requirements-requirements-analysis-1-necesidad-61>` (necesidad de la continuidad).
-6. **Entradas válidas:** declaraciones del interesado, observación del uso, evidencia de campañas (T42).
-7. **Salidas:** BReq y UC que la atienden.
-8. **Identidad:** sin identificador; se cita por documento y sección.
-9. **Estados:** no aplica mientras no haya catálogo.
-10. **Transiciones:** no aplica.
-11. **Relaciones entrantes:** interesado que la tiene (implícita en la fila «afecta a»).
-12. **Relaciones salientes:** ninguna declarada: ningún BReq cita una necesidad.
+5. **Autoridad:** :ref:`interesados y necesidades, §4 <business-stakeholders-and-needs-4-necesidades>` (desde la 1.4.0). *Corrección de la 1.4.0:* hasta la 1.3.0 no tenía catálogo y se citaba por la visión y el análisis, §1.
+6. **Entradas válidas:** declaraciones del interesado, observación del uso, evidencia de campañas (T42); productos de referencia solo como fuente de necesidades inferidas, nunca como evidencia de usuarios.
+7. **Salidas:** objetivos, BReq, requisitos de stakeholder y capacidades que la atienden (tabla de relaciones, §6 de su autoridad).
+8. **Identidad:** ``NEED-NN`` asignado, no posicional y no reutilizable (desde la 1.4.0).
+9. **Estados:** de validación, medidos en la columna «Validación» (1.4.0): observada, declarada, inferida e hipótesis, a veces combinadas («declarada y observada»; «declarada como objetivo; necesidad de usuario: hipótesis»). Ninguna está validada por usuarios.
+10. **Transiciones:** propuestas por este contrato (1.4.0): hipótesis o inferida → declarada (decisión del Responsable) u observada (evidencia del producto) → validada (confirmación del interesado con evidencia de usuarios); cualquiera → retirada (campo 19).
+11. **Relaciones entrantes:** el interesado que la tiene (columna «Interesado»).
+12. **Relaciones salientes:** objetivo, BReq, requisito de stakeholder y capacidades, declarados en la tabla de relaciones (§6 de su autoridad), sin verificador. El catálogo de relaciones no tiene nombre para necesidad → objetivo ni necesidad → BReq: propuesta como extremo de ``JUSTIFIES`` en la :ref:`trazabilidad, §8 <requirements-traceability-8-relaciones-prioritarias-1-4-0>`.
 13. **Restricciones:** sin solución técnica; separa hecho, declaración e hipótesis.
-14. **Criterios de calidad:** atribuida a un interesado; con impacto observable.
+14. **Criterios de calidad:** atribuida a un interesado; con impacto observable; con fuente y estado de validación.
 15. **Criterios de aceptación:** confirmación del interesado.
-16. **Evidencia mínima:** la fuente (declaración del Responsable, campaña).
-17. **Modificación:** al recibir nueva evidencia del interesado.
-18. **Sustitución:** no aplica.
-19. **Retirada:** no aplica mientras no tenga identidad propia.
+16. **Evidencia mínima:** la fuente (declaración del Responsable, campaña, referencia).
+17. **Modificación:** al recibir nueva evidencia del interesado; el cambio del estado de validación se registra con su fuente.
+18. **Sustitución:** propuesta (1.4.0): una necesidad reformulada que cambia el problema recibe un ``NEED-NN`` nuevo que declara a cuál sustituye; la anterior queda «sustituida» y se revisan sus relaciones del §6.
+19. **Retirada:** propuesta (1.4.0): la fila se conserva marcada «retirada» con su motivo, el ``NEED-NN`` no se reutiliza y se revisan los BReq y StReq que la citan.
 20. **Plantilla:** ninguna.
-21. **Ejemplo:** :ref:`análisis, §1 <requirements-requirements-analysis-1-necesidad-61>`: «una cola que no reacciona a lo que pasa fuera de ella», que afecta al User y al Evaluador.
-22. **Contraejemplo:** «no depender de PO Tokens» (misma sección): es una **restricción** del Responsable, no una necesidad.
-23. **Revisión:** fase 1.4.0 del plan de continuidad.
-24. **Verificación:** ninguna.
+21. **Ejemplo:** NEED-02 (:ref:`interesados y necesidades, §4 <business-stakeholders-and-needs-4-necesidades>`): no perder el trabajo ante cierres, fallos o condiciones externas; observada en T42.
+22. **Contraejemplo:** «no depender de PO Tokens» (:ref:`análisis, §1 <requirements-requirements-analysis-1-necesidad-61>`): es una **restricción** del Responsable, no una necesidad. NEED-11 mezcla una necesidad (credenciales) con una restricción de ese tipo (controles de los sitios): hallazgo de la 1.4.0 (:ref:`StReq, §3 <requirements-stakeholder-requirements-3-necesidades-sin-requisito-de-stakeholder>`).
+23. **Revisión:** al obtener evidencia de usuarios (:ref:`validación pendiente <business-stakeholders-and-needs-7-validacion-pendiente>`).
+24. **Verificación:** enlaces verificados; ningún verificador reconoce ``NEED-NN``.
+
+**Revisión de la 1.4.0:** campos 2, 5 a 12, 14, 16 a 19, 21 a 24, con la autoridad nueva; los campos 18 y 19 dejan de ser «no aplica» porque la necesidad ya tiene identidad propia.
 
 .. _knowledge-base-methodology-work-product-model-123-requisito-de-stakeholder:
 
 12.3 Requisito de stakeholder
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Contrato elaborado en la 1.2.1 (§43). **El tipo no tiene ningún artefacto en ehangor** y este contrato no crea su catálogo: fija qué sería y cómo se reconocería, para que la cualificación de interesados (fase 1.4.0 del :ref:`plan de continuidad <project-management-continuity-plan-6-secuencia-de-continuidad-110>`) no tenga que redefinirlo. Dos campos dependen de una decisión del Responsable y se delimitan como tales (5 y 8); los demás son independientes de ella.
+Contrato elaborado en la 1.2.1 (§43) sin ningún artefacto; la instrucción ehangor 1.4.0 (§106) decide crear el catálogo (alternativa (b) del §27.3) y su población real completa la cualificación (§107). Los campos 5 y 8, que dependían de esa decisión, quedan fijados.
 
 1. **Definición:** necesidad de un interesado concreto que la solución debe atender para lograr un requisito de negocio, expresada como lo que ese interesado necesita poder hacer o tener, sin solución (BABOK v3, 2.3: *stakeholder requirements* «describe the needs of stakeholders that must be met in order to achieve the business requirements»; hacen de puente entre los requisitos de negocio y los de la solución).
 2. **Propósito:** hacer explícito, por interesado, qué necesita de la solución, para que los UC y los SUP se puedan justificar por quien los necesita y no solo por el negocio, y para detectar interesados sin necesidades atendidas o requisitos sin interesado.
 3. **Responsabilidad:** el agente lo elicita y lo redacta a partir de las necesidades del interesado (§12.2); el interesado lo confirma y el Responsable lo aprueba.
-4. **Nivel:** requisito, entre el BReq (del negocio) y los requisitos de la solución (UC, FR, SUP). En el eje de abstracción de la :ref:`jerarquía, §2 <knowledge-base-foundations-requirements-hierarchy-2-niveles>` quedaría entre el nivel 2 y el 3; no se le asigna número mientras no exista.
-5. **Autoridad:** **depende de una decisión del Responsable**: crear o no un catálogo de requisitos de stakeholder, y dónde. Mientras no se decida, no hay autoridad y ningún documento puede presentarse como tal. Lo independiente de esa decisión: tendría una sola autoridad (§3 del modelo) y no viviría en la visión, que contiene los interesados y no sus requisitos.
-6. **Entradas válidas:** necesidades atribuidas a un interesado identificado (§12.2); BReq que la necesidad ayuda a lograr; declaraciones del interesado y evidencia de uso (campañas). No lo es una necesidad sin interesado, una restricción del Responsable («no depender de PO Tokens») ni una función del sistema.
+4. **Nivel:** requisito, entre el BReq (del negocio) y los requisitos de la solución (UC, FR, SUP). En el eje de abstracción de la :ref:`jerarquía, §2 <knowledge-base-foundations-requirements-hierarchy-2-niveles>` queda entre el nivel 2 y el 3; la jerarquía no le asigna número (autoridad ajena a este contrato).
+5. **Autoridad:** :doc:`requisitos de stakeholder </requirements/stakeholder-requirements>` (``doc/requirements/stakeholder-requirements.rst``), creado por la instrucción 1.4.0, §106. Una sola autoridad (§3 del modelo); la visión y las necesidades no lo son.
+6. **Entradas válidas:** necesidades atribuidas a un interesado identificado (§12.2); BReq que la necesidad ayuda a lograr; declaraciones del interesado y evidencia de uso (campañas). No lo es una necesidad sin interesado, una restricción del Responsable («no depender de PO Tokens», controles de los sitios) ni una función del sistema.
 7. **Salidas:** UC y SUP que lo satisfacen; criterios de aceptación que miden su satisfacción.
-8. **Identidad:** **depende de la misma decisión** (formato del identificador del catálogo). Lo independiente: identificador asignado, no posicional y nunca reutilizado (criterio de identidad persistente, §22), que no contiene el nombre del interesado, porque el mismo requisito puede ser de varios interesados.
-9. **Estados:** propuestos por este contrato, con el vocabulario de los requisitos candidatos de ehangor: candidato, aprobado, sustituido, retirado.
+8. **Identidad:** ``StReq-NN``: asignado, no posicional y nunca reutilizado (criterio de identidad persistente, §22), sin el nombre del interesado, porque el mismo requisito puede ser de varios interesados. Un número previsto y no creado no se asigna a otro requisito (``StReq-07``, catálogo §3).
+9. **Estados:** candidato, aprobado, sustituido, retirado (vocabulario propuesto en la 1.2.1). Medido en la 1.4.0: 7 candidatos.
 10. **Transiciones:** candidato → aprobado (confirmación del interesado y aprobación del Responsable); aprobado → sustituido (otro requisito lo reemplaza y lo declara) o retirado (el interesado deja de serlo o la necesidad desaparece, con motivo).
-11. **Relaciones entrantes:** de la necesidad del interesado (§12.2), por referencia; ``JUSTIFIES`` desde el BReq que ayuda a lograr (relación del :ref:`catálogo <knowledge-base-traceability-semantic-relations-1-catalogo>` con un extremo nuevo, que solo se declararía con el catálogo y su verificador, §5).
-12. **Relaciones salientes:** ``SATISFIES`` inversa: los UC y SUP que lo atienden lo citarían; ninguna relación nueva.
-13. **Restricciones:** atribuido a un interesado identificado en la visión; sin solución técnica; no duplica un BReq (si lo dice el negocio y no un interesado, es BReq) ni un UC (si tiene actor, objetivo e interacción, es UC).
-14. **Criterios de calidad:** atribución a un interesado; verificable mediante un criterio de aceptación; trazable a una necesidad y a un BReq; distinto de un BReq y de un UC por la pregunta del §19.1.
+11. **Relaciones entrantes:** de la necesidad (columna «Necesidad» del catálogo); ``JUSTIFIES`` desde el BReq al que contribuye (columna «BReq»): extremo nuevo de la relación, declarado en el catálogo y propuesto al :ref:`catálogo de relaciones <knowledge-base-traceability-semantic-relations-1-catalogo>` en la :ref:`trazabilidad, §8 <requirements-traceability-8-relaciones-prioritarias-1-4-0>`; sin verificador.
+12. **Relaciones salientes:** ``SATISFIES`` inversa: los UC y SUP que lo atienden lo citarían. Medido en la 1.4.0: ninguna especificación lo cita; el catálogo lo propone en su columna «Lo atenderían».
+13. **Restricciones:** atribuido a un interesado identificado en :ref:`interesados y necesidades, §2 <business-stakeholders-and-needs-2-interesados>`; sin solución técnica; no duplica un BReq (si lo dice el negocio y no un interesado, es BReq) ni un UC (si tiene actor, objetivo e interacción, es UC).
+14. **Criterios de calidad:** atribución a un interesado; verificable mediante un criterio de aceptación; trazable a una necesidad y a un BReq; distinto de un BReq y de un UC por la pregunta del §19.1; hereda el estado de validación de su necesidad.
 15. **Criterios de aceptación:** confirmación del interesado y aprobación del Responsable.
 16. **Evidencia mínima:** la fuente de la necesidad (declaración del interesado o campaña) y el BReq al que contribuye.
 17. **Modificación:** común (§3), con la confirmación del interesado.
-18. **Sustitución:** un requisito nuevo que reemplaza a otro del mismo interesado declara a cuál sustituye (``SUPERSEDES``, :ref:`relaciones, §7 <knowledge-base-traceability-semantic-relations-7-revision-con-los-contratos-de-la-121>`); el anterior queda «sustituido» y se revisan los UC y SUP que lo satisfacían. La forma de la declaración depende de la identidad decidida (campo 8).
-19. **Retirada:** común (§3); además, al retirarse su interesado (§12.1, campo 19), se revisa cada requisito atribuido solo a él.
-20. **Plantilla:** ninguna (§23.2): sin productos ni catálogo decidido, una plantilla prejuzgaría la decisión de los campos 5 y 8.
-21. **Ejemplo:** **sintético, aislado y no incorporado a ningún catálogo** (no es un requisito de ehangor): «El usuario final necesita poder apagar el equipo con descargas en curso y retomarlas después sin repetir lo ya descargado», atribuido al «Usuario final» de la visión, §3, que contribuiría a BReq-01 y que satisfarían UC-06 y UC-11. Hoy ese papel lo cumplen BReq-01 y esos UC directamente, sin un artefacto intermedio.
-22. **Contraejemplo:** BReq-01 (:doc:`requisitos de negocio </requirements/business-requirements>`): «ehangor preserva el trabajo encolado…» es lo que el negocio necesita del producto, no lo que necesita un interesado concreto; y la necesidad del :ref:`análisis, §1 <requirements-requirements-analysis-1-necesidad-61>`, que es un problema (§12.2), no un requisito.
-23. **Revisión:** cualificación de interesados de la fase 1.4.0.
-24. **Verificación:** no aplica mientras no exista el catálogo; con él, la existencia de interesados y BReq citados (verificador de identificadores).
+18. **Sustitución:** un requisito nuevo que reemplaza a otro del mismo interesado declara a cuál sustituye (``SUPERSEDES``, :ref:`relaciones, §7 <knowledge-base-traceability-semantic-relations-7-revision-con-los-contratos-de-la-121>`) en su fila; el anterior queda «sustituido» con su sucesor y se revisan los UC y SUP que lo satisfacían.
+19. **Retirada:** común (§3); la fila se conserva «retirado» con su motivo; además, al retirarse su interesado (§12.1, campo 19), se revisa cada requisito atribuido solo a él.
+20. **Plantilla:** ninguna (§23.2): una sola tabla cuyas columnas ya fijan los campos; se evaluará si la población crece o aparecen otros interesados.
+21. **Ejemplo:** StReq-02 (:ref:`catálogo, §2 <requirements-stakeholder-requirements-2-catalogo>`): atribuido a SH-01 (P-A, P-B), trazable a NEED-02 y BReq-01, con criterio de aceptación comprobable y su distinción frente a BReq-01. El ejemplo sintético de la 1.2.1 («El usuario final necesita poder apagar el equipo…») se conserva en la historia como ejemplo controlado.
+22. **Contraejemplo:** BReq-01 (:doc:`requisitos de negocio </requirements/business-requirements>`): lo que el negocio necesita del producto, no lo que necesita un interesado concreto. Y NEED-08, prevista como ``StReq-07``: una orientación de negocio declarada por el Responsable, que como requisito de stakeholder duplicaría un BReq (catálogo, §3).
+23. **Revisión:** al obtener evidencia de usuarios o al cambiar las necesidades o los BReq.
+24. **Verificación:** enlaces verificados (``check_links``). El verificador de identificadores no reconoce ``StReq-NN`` ni comprueba que la necesidad y el BReq citados existan: control propuesto, no implementado.
 
-**Contrato elaborado y no cualificable con un artefacto real:** sus campos 5 y 8 dependen de la decisión de crear el catálogo, y su ejemplo es sintético porque no hay ninguna instancia. La decisión está en el §27.
+**Cualificación del contrato (1.4.0, §107).** Seis cosas distintas, sin dependencia circular:
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Elemento
+     - Estado
+     - Fuente
+   * - Contrato estructural (24 campos)
+     - Elaborado en la 1.2.1; campos 5 y 8 fijados en la 1.4.0
+     - Este apartado
+   * - Definición metodológica
+     - Estable desde la 1.2.1
+     - BABOK v3, 2.3 (campo 1)
+   * - Ejemplo controlado
+     - Sintético, aislado (1.2.1); conservado en la historia
+     - Campo 21 de la versión 1.2.1
+   * - Aplicación real
+     - 7 requisitos candidatos y 1 previsto no creado
+     - :doc:`Catálogo de StReq </requirements/stakeholder-requirements>`
+   * - Validación
+     - Pendiente: ningún interesado ha confirmado los requisitos; 3 heredan una necesidad hipotética
+     - Catálogo, §5
+   * - Aprobación
+     - Ninguna
+     - Responsable
+
+**Sin dependencia circular:** el contrato se definió en la 1.2.1 sin el catálogo, y el catálogo se elaboró aplicando ese contrato a las necesidades; el catálogo sirve de evidencia de que el contrato es aplicable (etapa «Cualificado con ejemplos» del §21), no de que sus requisitos sean válidos, y la validez de los requisitos no depende de que el contrato esté cualificado sino de la confirmación del interesado. Con los campos 5 y 8 fijados y un ejemplo real, el contrato está completo y cualificado con ejemplos; ni el contrato ni los requisitos están aprobados.
+
+Las afirmaciones de los §2, §5, §21, §23, §24 y §26 de este modelo según las cuales el tipo no tiene artefacto describen el estado de la 1.2.1; su actualización está fuera de la responsabilidad de esta revisión y se propone al coordinador.
 
 12.4 Actor
 ~~~~~~~~~~
@@ -4329,6 +4363,8 @@ Pregunta, alternativas, recomendación e impacto en :ref:`FR, §6.2 <requirement
 
 27.3 Catálogo de requisitos de stakeholder
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Resuelta por la instrucción 1.4.0, §106 (alternativa (b)):** el catálogo se crea en :doc:`requisitos de stakeholder </requirements/stakeholder-requirements>` con la identidad ``StReq-NN``, a partir de las necesidades atribuidas a interesados; siete candidatos cumplen el contrato y ``StReq-07``, previsto para NEED-08, no se crea. Los campos 5 y 8 del contrato (§12.3) quedan fijados y la actividad bloqueada «cualificarlo con un artefacto real» queda hecha. Lo que sigue conserva el razonamiento de la 1.2.1 y la 1.3.0.
 
 **1.3.0, §54:** el contrato se conserva; la población real surgirá del análisis del negocio y de los interesados, y la ausencia del catálogo no bloquea la transición documental.
 
