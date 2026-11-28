@@ -112,13 +112,13 @@ Que la decisión no exceda la autoridad que la originó: lo controla el :ref:`go
 
 **Automática** (``check_requirements_model.py``): cada ``D-n`` definida (encabezado ``### D-n`` o fila de tabla) tiene una fila en el registro con un estado del vocabulario, y cada ``D-n`` citada existe.
 
-**Medición documentada** (2026-11-27), desde la raíz del repositorio:
+**Medición documentada** (2026-11-27), desde la raíz del repositorio, sobre ``docs/source`` en Markdown (antes del traslado y la conversión de la 1.3.0):
 
 .. code-block:: text
 
-   grep -c '^| D-[0-9]* ' doc/requirements/requirements-analysis.md
-   grep -c '^\*\*D-[0-9]*\. ' doc/requirements/requirements-analysis.md
-   grep -c '^### D-' doc/requirements/requirements-analysis.md
+   grep -c '^| D-[0-9]* ' docs/source/requirements/requirements-analysis.md
+   grep -c '^\*\*D-[0-9]*\. ' docs/source/requirements/requirements-analysis.md
+   grep -c '^### D-' docs/source/requirements/requirements-analysis.md
 
 .. list-table::
    :header-rows: 1

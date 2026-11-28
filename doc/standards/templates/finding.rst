@@ -61,11 +61,11 @@ Que el hecho esté comprobado: la plantilla pide la evidencia, pero no la compru
 
 **Automática:** ninguna.
 
-**Medición documentada** (2026-11-27), desde la raíz del repositorio:
+**Medición documentada** (2026-11-27), desde la raíz del repositorio, sobre ``docs/source`` en Markdown (antes del traslado y la conversión de la 1.3.0):
 
 .. code-block:: text
 
-   awk -F'|' '/^\| H-[0-9][0-9] /{gsub(/^ +| +$/,"",$3); print $3}' doc/requirements/traceability.md | sort | uniq -c
+   awk -F'|' '/^\| H-[0-9][0-9] /{gsub(/^ +| +$/,"",$3); print $3}' docs/source/requirements/traceability.md | sort | uniq -c
 
 .. list-table::
    :header-rows: 1

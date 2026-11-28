@@ -74,13 +74,13 @@ Que el requisito sea una cualidad del producto y no una práctica del proyecto: 
 
 **Automática** (``check_requirements_model.py``): cada ``SUP-…`` definido una sola vez y cada citado existente. No comprueba la marca de estado ni el criterio.
 
-**Medición documentada** (2026-11-27), desde la raíz del repositorio:
+**Medición documentada** (2026-11-27), desde la raíz del repositorio, sobre ``docs/source`` en Markdown (antes del traslado y la conversión de la 1.3.0):
 
 .. code-block:: text
 
-   grep -c '^| SUP-' doc/requirements/supplementary-specification.md
-   awk '/^\| SUP-/{n=gsub(/\|/,"|"); print n-1}' doc/requirements/supplementary-specification.md | sort | uniq -c
-   grep -o '^| SUP-[A-Z]*[0-9]* | \*\*[^*]*\*\*' doc/requirements/supplementary-specification.md | sed 's/^| SUP-[A-Z]*[0-9]* | //' | sort | uniq -c
+   grep -c '^| SUP-' docs/source/requirements/supplementary-specification.md
+   awk '/^\| SUP-/{n=gsub(/\|/,"|"); print n-1}' docs/source/requirements/supplementary-specification.md | sort | uniq -c
+   grep -o '^| SUP-[A-Z]*[0-9]* | \*\*[^*]*\*\*' docs/source/requirements/supplementary-specification.md | sed 's/^| SUP-[A-Z]*[0-9]* | //' | sort | uniq -c
 
 .. list-table::
    :header-rows: 1

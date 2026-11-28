@@ -181,8 +181,8 @@ Vocabulario de ``[estado: …]``: ``implementado``, ``parcial``, ``defecto``, ``
 
 .. code-block:: text
 
-   grep -h '^## ' doc/requirements/use-cases/uc-*.md | sort | uniq -c
-   grep -ho '^- \*\*[^*]*:\*\*' doc/requirements/use-cases/uc-*.md | sort | uniq -c
+   grep -h '^## ' docs/source/requirements/use-cases/uc-*.md | sort | uniq -c
+   grep -ho '^- \*\*[^*]*:\*\*' docs/source/requirements/use-cases/uc-*.md | sort | uniq -c
 
 .. list-table::
    :header-rows: 1

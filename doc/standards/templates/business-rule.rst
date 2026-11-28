@@ -91,12 +91,12 @@ Que la regla exista sin el sistema y no lleve solución: BR-25 sigue la plantill
 
 **Automática** (``check_requirements_model.py``): cada ``BR-NN`` definido una sola vez fuera de «Reglas retiradas» y cada ``BR-NN`` citado existente. No comprueba el tipo, la clasificación ni la ausencia de valores.
 
-**Medición documentada** (2026-11-27), desde la raíz del repositorio:
+**Medición documentada** (2026-11-27), desde la raíz del repositorio, sobre ``docs/source`` en Markdown (antes del traslado y la conversión de la 1.3.0):
 
 .. code-block:: text
 
-   grep -n '^| Id\|^| Clave' doc/requirements/business-rules.md
-   awk '/^## /{s=$0} /^\| BR-[0-9][0-9] /{n=gsub(/\|/,"|"); print s" cols="n-1}' doc/requirements/business-rules.md | sort | uniq -c
+   grep -n '^| Id\|^| Clave' docs/source/requirements/business-rules.md
+   awk '/^## /{s=$0} /^\| BR-[0-9][0-9] /{n=gsub(/\|/,"|"); print s" cols="n-1}' docs/source/requirements/business-rules.md | sort | uniq -c
 
 .. list-table::
    :header-rows: 1

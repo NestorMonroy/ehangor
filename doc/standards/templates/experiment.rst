@@ -120,11 +120,11 @@ Que el escenario discrimine (que una solución inválida falle): eso lo decide e
 
 **Automática:** ninguna.
 
-**Medición documentada** (2026-11-27), desde la raíz del repositorio:
+**Medición documentada** (2026-11-27), desde la raíz del repositorio, sobre ``docs/source`` en Markdown (antes del traslado y la conversión de la 1.3.0):
 
 .. code-block:: text
 
-   grep -o '^- \*\*[^*]*:\*\*' doc/quality/experiments/*.md | sort | uniq -c
+   grep -o '^- \*\*[^*]*:\*\*' docs/source/quality/experiments/*.md | sort | uniq -c
 
 .. list-table::
    :header-rows: 1
