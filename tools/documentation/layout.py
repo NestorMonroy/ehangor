@@ -13,5 +13,6 @@ fue cambiar este valor, no las rutas de cada verificador.
 from pathlib import Path
 
 DOCUMENTATION_ROOT = Path("doc")
-# Material de terceros dentro de la raíz documental: se informa, no se modifica.
-THIRD_PARTY_MATERIAL = Path("knowledge-base/references")
+# Material de terceros, fuera de la raíz documental desde la 1.4.0 (ADR-0040):
+# se conserva tal como se entregó y la documentación lo enlaza con :download:.
+REFERENCE_MATERIAL = Path("reference-material")

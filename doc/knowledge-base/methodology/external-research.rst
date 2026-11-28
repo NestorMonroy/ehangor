@@ -546,14 +546,14 @@ Un mecanismo incorporado funciona **solo** con el repositorio propio, sus depend
    * - Acceso permanente a sus repositorios
      - La referencia se necesita para investigar o actualizar el conocimiento, no para usar el mecanismo
 
-**Aplicación al detector de toctree** (sobre ``2bbb041``): la búsqueda anterior sobre ``tools`` y ``tests/tools`` devolvió código 0 con dos coincidencias, ambas en la nota de procedencia del docstring; las 23 pruebas usan solo ``tmp_path``; ninguna lee una variable de entorno. La comprobación desde un clon limpio corresponde al cierre de la instrucción.
+**Aplicación al detector de** ``toctree`` (sobre ``2bbb041``): la búsqueda anterior sobre ``tools`` y ``tests/tools`` devolvió código 0 con dos coincidencias, ambas en la nota de procedencia del docstring; las 23 pruebas usan solo ``tmp_path``; ninguna lee una variable de entorno. La comprobación desde un clon limpio corresponde al cierre de la instrucción.
 
 .. _knowledge-base-methodology-external-research-12-licencias-y-procedencia-120-23:
 
 12. Licencias y procedencia (1.2.0, §23)
 ----------------------------------------
 
-Antes de trasladar una implementación se recorren diez pasos. **Disposición vigente (1.3.0, §38 y §39):** el paso 4 determina el titular y la licencia. El material propio o con derechos del Responsable (Thyrox, ``kaupamex-docs``, ``queued-media-downloader``) se puede copiar, trasladar y adaptar aunque su repositorio declare ``UNLICENSED`` o no declare licencia; un componente de terceros conserva su licencia. Una restricción concreta se delimita al elemento que la tiene, con su evidencia, sin extrapolarla al repositorio, y las actividades independientes continúan. «Solo lectura» significa no modificar la fuente, no prohibir el aprovechamiento. *Antecedente (1.2.0, ebd219a): «Si el cuarto no autoriza copiar, se detiene el traslado: se conserva el conocimiento conceptual y se evalúa una solución propia.»*
+Antes de trasladar una implementación se recorren diez pasos. **Disposición vigente (1.3.0, §38 y §39):** el paso 4 determina el titular y la licencia. El material propio o con derechos del Responsable (Thyrox, ``kaupamex-docs``, ``queued-media-downloader``) se puede copiar, trasladar y adaptar aunque su repositorio declare ``UNLICENSED`` o no declare licencia; un componente de terceros conserva su licencia. Una restricción concreta se delimita al elemento que la tiene, con su evidencia, sin extrapolarla al repositorio, y las actividades independientes continúan. «Solo lectura» significa no modificar la fuente, no prohibir el aprovechamiento. *Antecedente (1.2.0,* ``ebd219a``\ *): «Si el cuarto no autoriza copiar, se detiene el traslado: se conserva el conocimiento conceptual y se evalúa una solución propia.»*
 
 .. list-table::
    :header-rows: 1

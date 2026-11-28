@@ -121,15 +121,16 @@ def test_structured_evidence_with_the_execution_in_its_name_passes(
     assert result.returncode == 0, result.stdout
 
 
-def test_third_party_material_is_excluded_by_default(tmp_path: Path) -> None:
+def test_the_former_third_party_folder_is_not_excluded(tmp_path: Path) -> None:
     root = write(
         tmp_path / "docs" / "source",
-        ["index.md", "knowledge-base/references/vendor-report-1-0-0.md"],
+        ["index.rst", "knowledge-base/references/vendor-report-1-0-0.rst"],
     )
 
     result = run(root)
 
-    assert result.returncode == 0, result.stdout
+    assert result.returncode == 1
+    assert "vendor-report-1-0-0.rst" in result.stdout
 
 
 def test_an_allowed_path_is_reported_apart_and_passes(tmp_path: Path) -> None:

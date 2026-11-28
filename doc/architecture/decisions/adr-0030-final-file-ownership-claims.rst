@@ -53,9 +53,9 @@ Alternativas descartadas
 
 - **Detectar después, con el índice único (T44):** llega tarde (§ Contexto).
 - **Bloqueo de archivos de Windows:** descartado por el Responsable como garantía de aislamiento; además no existe en el momento de la decisión.
-- **Reclamación junto al archivo final (<final>.claim):** deja archivos visibles en la carpeta de descargas de cada playlist.
-- **Reclamación en download_directory/.partial:** dos jobs con distinta carpeta de descargas y la misma ruta final, o con una plantilla absoluta, no se verían.
-- **nopostoverwrites=True y -\-no-overwrites:** solo cubren a un postprocessor y no evitan que el job tome como suyo un archivo ajeno.
+- **Reclamación junto al archivo final (**\ ``<final>.claim``): deja archivos visibles en la carpeta de descargas de cada playlist.
+- **Reclamación en** ``download_directory/.partial``: dos jobs con distinta carpeta de descargas y la misma ruta final, o con una plantilla absoluta, no se verían.
+- ``nopostoverwrites=True`` **y** ``--no-overwrites``: solo cubren a un postprocessor y no evitan que el job tome como suyo un archivo ajeno.
 
 Consecuencias
 -------------

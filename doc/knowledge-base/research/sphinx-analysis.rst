@@ -233,7 +233,7 @@ Se leyeron **completos** los doce archivos que exige la instrucción.
    * - Reproducibilidad
      - Dependencias del grupo ``docs`` en ``pyproject.toml`` y ``uv.lock``; la CI instala con ``uv pip install . --group docs``
 
-**Implicaciones de usar doc/ como raíz para ehangor:** la orden de construcción pasa de ``docs/source`` a ``doc``; el directorio de salida, el ``.gitignore`` y ``exclude_patterns`` deben declarar ``doc/_build/``; ninguna ruta de un documento puede depender de ``source/``. ehangor conserva ``uv`` y ``tools/verification/run_checks.py`` como forma de construir: no adopta el ``Makefile`` para reproducir la orden interna de Sphinx.
+**Implicaciones de usar** ``doc/`` **como raíz para ehangor:** la orden de construcción pasa de ``docs/source`` a ``doc``; el directorio de salida, el ``.gitignore`` y ``exclude_patterns`` deben declarar ``doc/_build/``; ninguna ruta de un documento puede depender de ``source/``. ehangor conserva ``uv`` y ``tools/verification/run_checks.py`` como forma de construir: no adopta el ``Makefile`` para reproducir la orden interna de Sphinx.
 
 **Hecho relevante para ehangor:** el propio proyecto tiene **dos** directorios de salida según quién construye. El ``Makefile`` y la CI no coinciden. ehangor tiene una sola orden de construcción (``tools/verification/run_checks.py``); si adopta ``doc/`` y ``doc/_build/``, la orden y el ``.gitignore`` deben declarar el mismo directorio.
 

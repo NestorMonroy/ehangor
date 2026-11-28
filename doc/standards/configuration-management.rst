@@ -232,7 +232,7 @@ La instrucción 1.2.1 prohíbe que siga creciendo la familia ``report-1-1-0.md``
 
 **Regla CM13** (condición del §10): ningún documento narrativo (``.md``, ``.rst``, ``.txt``, ``.html``) de la raíz documental combina en su nombre un **término de informe** (``report``, ``informe``, ``compliance``, ``cumplimiento``, ``closure``, ``cierre``, ``summary``, ``resumen``, ``status``, ``execution``, ``instruction`` y equivalentes) con una **versión o fecha** (``1-2-1``, ``1.2.1``, ``1_2_1``, ``2026-11-28``, ``v3``). La combinación es el criterio: un número sin término de informe (``adr-0020-``, ``t42-results.md``, ``android-17``) y un término sin versión (``final-report.md``, ``execution-register.md``) no la cumplen. Tras la retirada de los dos informes no queda ninguna excepción. Un nombre equivalente sin esa combinación (un identificador de sesión arbitrario, ``report-121.md``) se juzga por revisión semántica con la pregunta de responsabilidad de la tabla.
 
-**Instrumento de CM13:** ``tools/documentation/check_report_identity.py``, implementado en la 1.2.1 por la responsabilidad de registros (``b1d7817``) y **ejecutado en el gate docs de las siete verificaciones** desde ``e6243d9`` (integrado en ``f9c385b``); orden manual: ``uv run python -m tools.documentation.check_report_identity --root docs/source``. Contrato: población, los documentos narrativos (``.md``, ``.rst``, ``.txt``, ``.html``) bajo la raíz documental, excluido ``knowledge-base/references/``; la evidencia estructurada (``.json``, ``.csv``, ``.sqlite3``…) queda fuera por construcción; códigos 0 sin informes por versión, 1 con cada ruta, término y versión, 2 sin raíz o sin documentos narrativos; una excepción justificada se admite con ``--allow RUTA`` y se informa aparte. Medición en ``982765d``: 179 documentos narrativos, 0 informes por versión, código 0. En ``267451a``, antes de retirar los dos informes (``378fb75``), daba 2 informes y código 1. Sobre toda la historia, además, ``succession/compliance-1-0-0.md``, ya corregido.
+**Instrumento de CM13:** ``tools/documentation/check_report_identity.py``, implementado en la 1.2.1 por la responsabilidad de registros (``b1d7817``) y **ejecutado en el gate** ``docs`` **de las siete verificaciones** desde ``e6243d9`` (integrado en ``f9c385b``); orden manual: ``uv run python -m tools.documentation.check_report_identity --root doc``. Contrato: población, los documentos narrativos (``.md``, ``.rst``, ``.txt``, ``.html``) bajo la raíz documental (hasta la 1.4.0 se excluía ``knowledge-base/references/``; desde ADR-0040 el material de terceros está fuera de la raíz); la evidencia estructurada (``.json``, ``.csv``, ``.sqlite3``…) queda fuera por construcción; códigos 0 sin informes por versión, 1 con cada ruta, término y versión, 2 sin raíz o sin documentos narrativos; una excepción justificada se admite con ``--allow RUTA`` y se informa aparte. Medición en ``982765d``: 179 documentos narrativos, 0 informes por versión, código 0. En ``267451a``, antes de retirar los dos informes (``378fb75``), daba 2 informes y código 1. Sobre toda la historia, además, ``succession/compliance-1-0-0.md``, ya corregido.
 
 **Límites del instrumento** (comprobados con su función ``classify`` en ``982765d``), que cubre la revisión semántica de CM13: (1) un término que no está en su lista no se reconoce: ``resultados-1-2-1.md`` no se detecta (tampoco ``results``, para no afectar a ``t42-results.md``); (2) una versión compacta sin separadores no se reconoce: ``closure-121.md``; (3) un año solo no es una fecha: ``status-2026.md``; (4) un identificador de sesión arbitrario no se reconoce: ``summary-session-01abc.md``. Sí detecta ``report-1-2-1.rst``, ``informe-v1.2.1.md``, ``qualification-closure-1-2-1.md`` y ``report-2026-11-28.md``. Ampliar la lista de términos o de formas es decisión de quien mantiene el mecanismo, con pruebas que no rompan los nombres legítimos del §3.
 
@@ -432,7 +432,7 @@ No se introduce un sistema nuevo de identificadores globales: las rutas y los id
      - ``succession/final-report.md``, ``t42-results.md``, ``t33-windows-results-f3e041a.json``
      - La ejecución forma parte de su responsabilidad (§5, N6)
    * - Material bibliográfico
-     - ``knowledge-base/references/`` (incluido su ``README.md``)
+     - ``reference-material/`` (incluido su ``README.md``; en ``knowledge-base/references/`` hasta la 1.4.0, ADR-0040)
      - Material de terceros: conserva sus nombres
    * - Configuración
      - ``pyproject.toml``, ``uv.lock``, ``document-disposition.csv``
@@ -622,7 +622,7 @@ Las reglas de nombres N1 a N9 del §8 y las condiciones de identidad y configura
      - Convención propia (1.2.0, §65)
      - Documentos propios
      - Obligatoria
-     - Material de terceros (``knowledge-base/references/`` usa YAML)
+     - Material de terceros (``reference-material/`` usa YAML)
      - Revisada
    * - CM13
      - Una ejecución no produce un documento narrativo propio: ningún documento narrativo combina en su nombre un término de informe con una versión, una fecha o una sesión (§5)
@@ -826,7 +826,7 @@ Las reglas de nombres N1 a N9 del §8 y las condiciones de identidad y configura
    * - N9
      - Enlaces, anclas y etiquetas resuelven
      - Automática integrada
-     - ``tools/documentation/check_links.py`` en el gate ``docs`` (Markdown y RST); construcción con ``-W``
+     - ``tools/documentation/check_links.py`` en el gate ``docs`` (RST y ``README.md``; desde la 1.4.0 rechaza Markdown en la raíz); construcción con ``-W``
      - 0 enlaces rotos en ``982765d``
 
 **Recuento:** 23 condiciones (21 de la 1.2.0, CM13 y CM14, esta de la 1.3.0), medido sobre el código integrado en ``982765d``. Por clase (una condición mixta cuenta en cada clase que la verifica): automática integrada 5 (CM2, CM4, CM13, N4, N9), automática bajo demanda 1 (CM2, por I1), automática candidata 7 (CM1, CM8, CM9, CM12, N1, N4, N7), revisión semántica 14 (CM3, CM4, CM6, CM7, CM8, CM10, CM12, CM13, CM14, N2, N3, N5, N6, N8), evidencia experimental 0, aprobación 2 (CM5, CM11), externa 0. Diferencias con la 1.2.0: CM13 nueva; CM14 nueva en la 1.3.0; CM7 deja la clase automática; N3 deja la candidata; CM2 añade bajo demanda.

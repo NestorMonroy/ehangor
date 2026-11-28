@@ -62,7 +62,7 @@ Modelo de verificación
    * - ``tools/documentation/compare_conversion.py``
      - Equivalencia estructural de una raíz antes y después de convertir (lectores, bloques, modelo de requisitos)
      - Propio (1.3.0)
-     - Bajo demanda en cada lote (0, 1, 2); no es gate
+     - Retirado en la 1.4.0 con MyST (inventario de mecanismos, §15.8); recuperable con Git
    * - ``tools/governance/check_compliance.py``
      - Matriz de cumplimiento de las instrucciones operativas
      - Propio (1.2.0, separado del anterior)
@@ -112,7 +112,7 @@ Modelo de verificación
      - Procedimiento manual de publicación
      - Ejecutado en cada cierre de instrucción
    * - ``tools/documentation/check_toctree.py``
-     - Entradas de ``toctree`` rotas y documentos huérfanos en MyST y RST, con la raíz documental por argumento
+     - Entradas de ``toctree`` rotas y documentos huérfanos en RST (MyST retirado en la 1.4.0), con la raíz documental por argumento
      - Propio (1.2.0), adaptado como concepto de una referencia
      - Vigente como instrumento, **no es gate**: con la raíz actual la construcción con ``-W`` ya detecta los huérfanos y añadirlo duplicaría la condición (§100 de la 1.2.0); pasa a gate al adoptar ``doc/`` y RST. Anulación: 4, 7 y 2 pruebas caen al quitar la detección de huérfanos, de entradas rotas y el rechazo de población vacía
    * - ``check_identifier_language.py``, ``commit_identity.py``, ``check_evidence_tracked.py`` (Thyrox)
@@ -1297,14 +1297,14 @@ Las 2 omitidas sin build son ``test_obtained_build_has_exactly_the_files_of_the_
 12.7 Configuración examinada y publicación (§112, §113)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-La política de identidad de configuraciones (commit examinado, commit de evidencia, commit de publicación) está en el :ref:`registro de ejecuciones, §3 <project-management-execution-register-3-identidad-de-configuraciones-y-evidencia-posterior>`; aquí no se repite. Cuando el commit publicado difiere del examinado, la verificación de la diferencia sigue la tabla de su §3.2: se identifica el diff, se clasifica (código, documentación, evidencia) y se repiten las verificaciones que ese tipo de cambio afecta; un cambio documental o solo de evidencia exige los verificadores documentales (gates ``requirements`` y ``docs``), y cualquier cambio de código o de herramientas, las siete. **Desde la 1.2.1 una prueba lee el contenido real de docs/source/requirements/** (``test_the_real_documentation_is_read_without_losing_any_item``), así que un cambio documental en esa carpeta repite también ``pytest tests/tools/requirements/test_markdown_rst_equivalence.py``; la corrección de la fila documental del registro se propone a su responsable. El hook ``pre-push`` sigue ejecutando las siete sobre el HEAD que se publica.
+La política de identidad de configuraciones (commit examinado, commit de evidencia, commit de publicación) está en el :ref:`registro de ejecuciones, §3 <project-management-execution-register-3-identidad-de-configuraciones-y-evidencia-posterior>`; aquí no se repite. Cuando el commit publicado difiere del examinado, la verificación de la diferencia sigue la tabla de su §3.2: se identifica el diff, se clasifica (código, documentación, evidencia) y se repiten las verificaciones que ese tipo de cambio afecta; un cambio documental o solo de evidencia exige los verificadores documentales (gates ``requirements`` y ``docs``), y cualquier cambio de código o de herramientas, las siete. **Desde la 1.2.1 una prueba lee el contenido real de** ``docs/source/requirements/`` (``test_the_real_documentation_is_read_without_losing_any_item``), así que un cambio documental en esa carpeta repite también ``pytest tests/tools/requirements/test_markdown_rst_equivalence.py``; la corrección de la fila documental del registro se propone a su responsable. El hook ``pre-push`` sigue ejecutando las siete sobre el HEAD que se publica.
 
 .. _quality-verification-model-13-conversion-a-rst-130:
 
 13. Conversión a RST (1.3.0)
 ----------------------------
 
-Mecanismos: convertidor D8 (``convert_markdown.py``), comparador D9 (``compare_conversion.py``) y la parte automática del estándar RST en D3 (``rst_standard.py``); contratos y límites en el :ref:`inventario de mecanismos, §15 <engineering-mechanism-inventory-15-conversion-a-rst-mecanismos-y-condiciones-130-63-a-69-83-a-87-91-100>`.
+Mecanismos: convertidor D8 (``convert_markdown.py``), comparador D9 (``compare_conversion.py``), los dos retirados en la 1.4.0, y la parte automática del estándar RST en D3 (``rst_standard.py``); contratos y límites en el :ref:`inventario de mecanismos, §15 <engineering-mechanism-inventory-15-conversion-a-rst-mecanismos-y-condiciones-130-63-a-69-83-a-87-91-100>`.
 
 13.1 Veredictos
 ~~~~~~~~~~~~~~~

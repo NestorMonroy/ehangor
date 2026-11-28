@@ -281,12 +281,12 @@ Fuente de los cambios: la documentación oficial de Android, en sus páginas «B
      - vista de video, decodificación por hardware
      - Sin código de memoria en la librería; el consumo lo determina libvlc nativa
      - **Indeterminado**
-   * - **static final inmutables**: no se pueden modificar por reflexión (``IllegalAccessException``) ni por JNI (cierre de la app)
+   * - ``static final`` **inmutables**: no se pueden modificar por reflexión (``IllegalAccessException``) ni por JNI (cierre de la app)
      - Apps con API 37
      - inicialización, vista de video
      - En el AAR, las únicas ``static final`` son las de ``AndroidUtil`` (comprobaciones de versión hasta API 28), que la propia clase inicializa. En el pool de constantes de sus 13 clases no aparecen ``getDeclaredField``, ``setAccessible`` ni ``java/lang/reflect`` (comprobado de nuevo el 2026-11-27 sobre ``classes.jar``). El JNI nativo de libvlc no está en el repositorio
      - **Sin impacto en el código analizado**; la libvlc nativa queda **indeterminada**
-   * - **MessageQueue sin bloqueos**: puede romper código que accede por reflexión a sus campos privados
+   * - ``MessageQueue`` **sin bloqueos**: puede romper código que accede por reflexión a sus campos privados
      - Apps con API 37
      - vista de video
      - ``AWindow`` usa ``Looper`` (``getMainLooper``, ``myLooper``); ``MessageQueue`` no aparece en el pool de constantes de ninguna de las 13 clases del AAR

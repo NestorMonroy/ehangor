@@ -1,0 +1,71 @@
+{
+ "description": "Conversión de project-management/succession/predecessor-inventory.md a RST (instrucción 1.4.0, §127), con tools/documentation/convert_markdown.py y tools/documentation/compare_conversion.py antes de retirarlos. 'pure' compara el Markdown de 14c5642 con la conversión sin tocar; 'with_note' compara después de añadir la nota de disposición histórica, con sus dos diferencias aceptadas.",
+ "base_commit": "14c5642",
+ "commands": [
+  "git archive 14c5642 | tar -x -C /tmp/md140/pre",
+  "uv run python -m tools.documentation.convert_markdown --paths project-management/succession/predecessor-inventory.md",
+  "uv run python -m tools.documentation.compare_conversion --root /tmp/md140/pre --compare-root . --paths project-management/succession/predecessor-inventory.md --json pure.json",
+  "uv run python -m tools.documentation.compare_conversion --root /tmp/md140/pre --compare-root . --paths project-management/succession/predecessor-inventory.md --accept accept.json --json with-note.json"
+ ],
+ "pure": {
+  "documents": 1,
+  "formats": {
+   ".md->.rst": 1
+  },
+  "blocks": 3677,
+  "block_kinds": {
+   "cell": 3666,
+   "field": 4,
+   "heading": 4,
+   "table": 3
+  },
+  "converted": [
+   "project-management/succession/predecessor-inventory"
+  ],
+  "requirements_population": null,
+  "differences": [],
+  "accepted": [],
+  "stale_acceptances": []
+ },
+ "accepted": [
+  {
+   "difference": "project-management/succession/predecessor-inventory: readers/fields: Nota (instrucción 1.4.0): None != 'convertido de Markdown a RST sin regenerar (§127; convert_markdown, comparación estructural sin diferencias). El generador se retiró en la 1.3.0 (recuperable con git show 951c7cf:tools/research/predecessor_disposition.py). Las rutas de destino (docs/source/…) son las de su ejecución; el material de referencia está hoy en reference-material/ (ADR-0039).'",
+   "category": "NOTE",
+   "reason": "Campo :Nota (instrucción 1.4.0): añadido a propósito tras la conversión para registrar su disposición histórica; no altera contenido, identidad, población ni resultados."
+  },
+  {
+   "difference": "project-management/succession/predecessor-inventory: blocks insert 5:5 -> 5:6: [] -> [('field', 'Nota (instrucción 1.4.0)', 'convertido de Markdown a RST sin regenerar (§127; convert_markdown, comparación estructural sin diferencias). El generador se retiró en la 1.3.0 (recuperable con git show 951c7cf:tools/research/predecessor_disposition.py). Las rutas de destino (docs/source/…) son las de su ejecución; el material de referencia está hoy en reference-material/ (ADR-0039).', ())]",
+   "category": "NOTE",
+   "reason": "Campo :Nota (instrucción 1.4.0): añadido a propósito tras la conversión para registrar su disposición histórica; no altera contenido, identidad, población ni resultados."
+  }
+ ],
+ "with_note": {
+  "documents": 1,
+  "formats": {
+   ".md->.rst": 1
+  },
+  "blocks": 3677,
+  "block_kinds": {
+   "cell": 3666,
+   "field": 4,
+   "heading": 4,
+   "table": 3
+  },
+  "converted": [
+   "project-management/succession/predecessor-inventory"
+  ],
+  "requirements_population": null,
+  "differences": [],
+  "accepted": [
+   {
+    "difference": "project-management/succession/predecessor-inventory: readers/fields: Nota (instrucción 1.4.0): None != 'convertido de Markdown a RST sin regenerar (§127; convert_markdown, comparación estructural sin diferencias). El generador se retiró en la 1.3.0 (recuperable con git show 951c7cf:tools/research/predecessor_disposition.py). Las rutas de destino (docs/source/…) son las de su ejecución; el material de referencia está hoy en reference-material/ (ADR-0039).'",
+    "reason": "Campo :Nota (instrucción 1.4.0): añadido a propósito tras la conversión para registrar su disposición histórica; no altera contenido, identidad, población ni resultados."
+   },
+   {
+    "difference": "project-management/succession/predecessor-inventory: blocks insert 5:5 -> 5:6: [] -> [('field', 'Nota (instrucción 1.4.0)', 'convertido de Markdown a RST sin regenerar (§127; convert_markdown, comparación estructural sin diferencias). El generador se retiró en la 1.3.0 (recuperable con git show 951c7cf:tools/research/predecessor_disposition.py). Las rutas de destino (docs/source/…) son las de su ejecución; el material de referencia está hoy en reference-material/ (ADR-0039).', ())]",
+    "reason": "Campo :Nota (instrucción 1.4.0): añadido a propósito tras la conversión para registrar su disposición histórica; no altera contenido, identidad, población ni resultados."
+   }
+  ],
+  "stale_acceptances": []
+ }
+}

@@ -5,9 +5,9 @@ autoridad, estado, disposición, destino, conversión, justificación, riesgos,
 pruebas) y
 comprueba que corresponda uno a uno con los archivos de la raíz documental
 (versionados o nuevos sin ignorar). Calcula los campos que se pueden medir:
-formato, referencias entrantes y salientes (enlaces relativos de Markdown, y
-`:doc:` y enlaces relativos de RST, entre documentos, más README.md y los
-Markdown de third_party/) y dependencias (otros
+formato, referencias entrantes y salientes (`:doc:` y enlaces relativos de los
+documentos RST, más los enlaces relativos de README.md y de los Markdown de
+third_party/, que no son documentación) y dependencias (otros
 archivos versionados que citan la ruta completa). Si todo corresponde, escribe
 el resumen y la tabla.
 
@@ -19,8 +19,8 @@ Uso, desde la raíz del repositorio:
 
 Salidas: 0 si el CSV corresponde a la población y cada fila es válida; 1 si
 falta o sobra un archivo, una disposición o una conversión es desconocida, la
-conversión no concuerda con el sufijo del destino (`CONVERT` ⇒ de `.md` a
-`.rst`; `NONE` ⇒ mismo sufijo) o falta un dato obligatorio; 2 (sin veredicto)
+conversión no concuerda con el sufijo del destino (`CONVERTED` ⇒ origen y
+destino `.rst`; `NONE` ⇒ mismo sufijo) o falta un dato obligatorio; 2 (sin veredicto)
 si no se puede leer la población o está vacía.
 Si el documento de salida contiene las marcas de la sección generada
 `document-disposition` (`<!-- … -->` en Markdown, comentarios `.. …` en RST),
@@ -74,10 +74,11 @@ NEEDS_TARGET = {
     "CONVERT",
     "REPLACE",
 }
-# Conversión de formato del documento (estrategia documental, §20): CONVERT
-# pasa un Markdown a RST (destino `.rst`); CONVERTED registra que la conversión
-# ya se hizo (origen y destino `.rst`); NONE conserva el sufijo.
-CONVERSIONS = ("CONVERT", "CONVERTED", "NONE")
+# Conversión de formato del documento (estrategia documental, §20): CONVERTED
+# registra que la conversión a RST ya se hizo (origen y destino `.rst`); NONE
+# conserva el sufijo. CONVERT (de Markdown a RST) se retiró en la 1.4.0: la
+# raíz documental no tiene Markdown (ADR-0040).
+CONVERSIONS = ("CONVERTED", "NONE")
 REQUIRED = ("responsibility", "authority", "state", "justification", "tests")
 FORMATS = {
     ".md": "Markdown",
@@ -126,16 +127,16 @@ def rst_targets(repository: Path, document: str) -> list[str]:
                     (p for p in folder.parents if (p / "conf.py").is_file()), folder
                 )
                 stem = os.path.relpath(base / stem.lstrip("/"), folder)
-            suffix = next(
-                (s for s in (".rst", ".md") if (folder / f"{stem}{s}").is_file()),
-                ".rst",
-            )
-            targets.append(f"{stem}{suffix}")
+            targets.append(f"{stem}.rst")
     return targets
 
 
 def link_targets(repository: Path, document: str) -> set[str]:
-    """Rutas del repositorio a las que enlaza un documento Markdown o RST."""
+    """Rutas del repositorio a las que enlaza un documento.
+
+    Los RST de la raíz documental; los Markdown, solo de fuera de ella
+    (README.md, third_party/).
+    """
     if document.endswith(".rst"):
         raw_targets = rst_targets(repository, document)
     else:
@@ -222,10 +223,7 @@ def conversion_problems(row: Mapping[str, str | None]) -> list[str]:
         return [f"unknown conversion {conversion!r}: {path}"]
     target = PurePosixPath(row["target"]) if row["target"] else None
     source = PurePosixPath(path).suffix
-    if conversion == "CONVERT":
-        if source != ".md" or target is None or target.suffix != ".rst":
-            return [f"CONVERT needs a Markdown source and an .rst target: {path}"]
-    elif conversion == "CONVERTED":
+    if conversion == "CONVERTED":
         if source != ".rst" or target is None or target.suffix != ".rst":
             return [f"CONVERTED needs an .rst document and target: {path}"]
     elif target is not None and target.suffix and target.suffix != source:

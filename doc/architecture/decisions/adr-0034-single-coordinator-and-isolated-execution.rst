@@ -116,13 +116,13 @@ Decisión propuesta
 
    - Ninguna implementación futura está obligada a ofrecer ``worker_id``, un handle de proceso ni el reciclado.
 
-3. **Sin asyncio.** La coordinación sigue siendo un bucle síncrono con espera acotada; los plazos nuevos se calculan como vencimientos.
+3. **Sin** ``asyncio``. La coordinación sigue siendo un bucle síncrono con espera acotada; los plazos nuevos se calculan como vencimientos.
 
 4. **Cancelación en tres pasos.** Solicitud persistida, interrupción efectiva y reconciliación del coordinador. ``COMPLETED`` lo decide siempre el coordinador a partir de los outputs obligatorios persistidos.
 
 5. **Ejecutor móvil diferido.** Un ejecutor en hilos con cancelación cooperativa, con su garantía menor documentada (R-33). En Android, ffmpeg y el runtime de JavaScript pueden seguir siendo procesos; en iOS, no (R-31).
 
-6. **El nombre workers se conserva.**
+6. **El nombre** ``workers`` **se conserva.**
 
 Consecuencias
 -------------

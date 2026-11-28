@@ -23,17 +23,17 @@ El proyecto ya evita duplicados con un índice único parcial en SQLite (``uniqu
 Opciones consideradas
 ---------------------
 
-1. **Usar el archivo de download_archive además de la base de datos.** Dos registros de lo mismo que habría que sincronizar.
-2. **Adaptador que implemente la interfaz de download_archive sobre la base de datos.** Un solo registro; viable porque yt-dlp acepta cualquier objeto con ``__contains__``, ``add`` y ``__bool__``.
+1. **Usar el archivo de** ``download_archive`` **además de la base de datos.** Dos registros de lo mismo que habría que sincronizar.
+2. **Adaptador que implemente la interfaz de** ``download_archive`` **sobre la base de datos.** Un solo registro; viable porque yt-dlp acepta cualquier objeto con ``__contains__``, ``add`` y ``__bool__``.
 3. **Triggers de SQLite** para sincronizar estados. SQLite no tiene procedimientos almacenados, pero sí triggers.
-4. **No usar download_archive.** La base de datos es la única fuente de verdad.
+4. **No usar** ``download_archive``. La base de datos es la única fuente de verdad.
 
 Decisión
 --------
 
 **Opción 4.** No se usa ``download_archive`` ni triggers que contengan reglas de negocio.
 
-Evaluación con las :doc:`guías de clean code </knowledge-base/references/clean-code-guidelines/README>`:
+Evaluación con las :download:`guías de clean code <../../../reference-material/clean-code-guidelines/README.md>`:
 
 - **DRY:** la opción 1 duplica conocimiento. Las opciones 2 y 4 lo cumplen igual.
 - **YAGNI / KISS:** los duplicados ya se descartan al expandir. Cuando yt-dlp consultara el archivo, la decisión ya estaría tomada: el adaptador de la opción 2 nunca cambiaría el resultado.

@@ -44,7 +44,7 @@ Escenarios
      - Ningún proceso vivo: los descendientes de un worker caído también se terminan
    * - ``main_process_killed``
      - El proceso principal muere a la fuerza con un árbol en marcha
-     - Ningún proceso vivo sin que nadie llame a nada (UC-05: *sin huérfanos aunque el proceso de run muera*)
+     - Ningún proceso vivo sin que nadie llame a nada (UC-05: *sin huérfanos aunque el proceso de* ``run`` *muera*)
    * - ``terminate_tree`` con ``job_object_assigned_late`` (solo Windows)
      - Asigna el Job Object cuando el worker ya lanzó su hijo
      - El hijo y el nieto quedan fuera: demuestra que el registro debe ocurrir antes de enviar el primer job
@@ -115,7 +115,7 @@ Tras la ejecución no quedó ningún proceso del experimento.
 Resultados en Windows
 ---------------------
 
-**Primera ejecución: campaña T42, t42-candidate-1, 2026-11-25** (Windows 11 Home 10.0.26200, Python 3.12.13; JSON en :download:`t33-windows-results-candidate-1.json <t33-windows-results-candidate-1.json>`).
+**Primera ejecución: campaña T42,** ``t42-candidate-1``\ **, 2026-11-25** (Windows 11 Home 10.0.26200, Python 3.12.13; JSON en :download:`t33-windows-results-candidate-1.json <t33-windows-results-candidate-1.json>`).
 
 .. list-table::
    :header-rows: 1
@@ -148,7 +148,7 @@ Resultados en Windows
 
 Los ``ERROR`` son ``PermissionError`` al borrar la carpeta temporal: en Windows, ``TerminateProcess`` es asíncrono y la limpieza no esperaba a que los procesos que el escenario deja vivos a propósito soltaran el parcial. Es un defecto del experimento, no del producto (T42-D2); corregido en ``269472e``, y el paso 4 se repite en la siguiente ejecución de la validación. Los cuatro escenarios de ``job_object``, los que confirman D1, sí se observaron y dieron *ninguno vivo*.
 
-**Segunda ejecución: commit f3e041a, 2026-11-25** (mismo equipo; JSON en :download:`t33-windows-results-f3e041a.json <t33-windows-results-f3e041a.json>`), con la limpieza corregida (T42-D2). Las 13 filas coinciden con el resultado esperado y ninguna es ``ERROR``:
+**Segunda ejecución: commit** ``f3e041a``\ **, 2026-11-25** (mismo equipo; JSON en :download:`t33-windows-results-f3e041a.json <t33-windows-results-f3e041a.json>`), con la limpieza corregida (T42-D2). Las 13 filas coinciden con el resultado esperado y ninguna es ``ERROR``:
 
 .. list-table::
    :header-rows: 1

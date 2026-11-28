@@ -75,9 +75,9 @@ Las download options se fijan al encolar y viajan con el job: si después cambia
    Secuencia: expansión (fuente: ``diagrams/02-flows-expansion.puml``).
 
 - Los job events viajan del worker a ``RunQueue`` por el ``WorkerPool`` (:ref:`§3 <architecture-02-flows-persistence-and-operations-3-contrato-del-worker>`); el diagrama los simplifica como una flecha directa a ``JobEventApplier``.
-- **process=False** devuelve las playlist entries como un iterable perezoso. Se recorren por lotes (por ejemplo, de 50) sin cargar la playlist completa en memoria; ``playlist_index`` se calcula al enumerar. **A validar en el prototipo** con canales grandes.
+- ``process=False`` devuelve las playlist entries como un iterable perezoso. Se recorren por lotes (por ejemplo, de 50) sin cargar la playlist completa en memoria; ``playlist_index`` se calcula al enumerar. **A validar en el prototipo** con canales grandes.
 - **Una playlist entry que es otra playlist** (canal → pestañas) produce un hijo ``EXPANSION``.
-- **multi_video** se trata como un solo contenido.
+- ``multi_video`` se trata como un solo contenido.
 - **Duplicados y no disponibles** se crean como ``SKIPPED`` (:ref:`§2 <architecture-02-flows-persistence-and-operations-2-esquema-sqlite>`).
 
 .. _architecture-02-flows-persistence-and-operations-13-descarga:
@@ -92,9 +92,9 @@ Las download options se fijan al encolar y viajan con el job: si después cambia
 
 - **Dos postprocessors de registro:** ``SelectedFormatRecorder`` (``when='before_dl'``) y ``FinalPathRecorder`` (``when='after_move'``). La ruta final puede diferir de la plantilla tras unir o convertir.
 - **Reclamación del nombre final antes de descargar:** ``OutputOwnershipGuard`` (``when='before_dl'``, el primero) reclama la ruta final sin extensión en ``state/output-claims/``, a nombre del owner token del job (id e instante de creación). Si es de otro job, o si ya hay un archivo con ese nombre que el job no escribió, el job falla con ``FILESYSTEM`` sin tocar nada: yt-dlp ejecuta ``fixup`` y los postprocessors incluso sobre un archivo "ya descargado" (:doc:`ADR-0030 </architecture/decisions/adr-0030-final-file-ownership-claims>`).
-- **Contrato de JobCompleted:** un job ``DOWNLOAD`` lo publica solo con la ruta de su archivo final, movido fuera de su carpeta de parciales y con contenido; un job ``EXPANSION``, sin ruta. ``Job.complete`` lo comprueba y el ``JobEventApplier`` convierte un evento que lo incumpla en ``FAILED``.
+- **Contrato de** ``JobCompleted``: un job ``DOWNLOAD`` lo publica solo con la ruta de su archivo final, movido fuera de su carpeta de parciales y con contenido; un job ``EXPANSION``, sin ruta. ``Job.complete`` lo comprueba y el ``JobEventApplier`` convierte un evento que lo incumpla en ``FAILED``.
 - **Progreso limitado en el worker:** como máximo un ``DownloadProgressed`` cada ``progress_interval_seconds`` por job; el último (``finished``) siempre se publica. yt-dlp llama al hook en cada bloque recibido.
-- **Parámetros fijos en cada YoutubeDL:** ``ffmpeg_location``, ``js_runtimes``, ``cachedir``, ``paths``, ``outtmpl``, ``trim_file_name``, ``continuedl=True``, ``noprogress=True``, ``color="never"``, ``logger`` propio, ``file_access_retries``.
+- **Parámetros fijos en cada** ``YoutubeDL``: ``ffmpeg_location``, ``js_runtimes``, ``cachedir``, ``paths``, ``outtmpl``, ``trim_file_name``, ``continuedl=True``, ``noprogress=True``, ``color="never"``, ``logger`` propio, ``file_access_retries``.
 
 .. _architecture-02-flows-persistence-and-operations-14-cancelacion:
 
@@ -106,7 +106,7 @@ Las download options se fijan al encolar y viajan con el job: si después cambia
 
    Secuencia: cancelación (fuente: ``diagrams/02-flows-cancellation.puml``).
 
-- **JobCancelledError hereda de DownloadCancelled de yt-dlp,** para que yt-dlp la propague hasta ``download()`` sin convertirla en error.
+- ``JobCancelledError`` **hereda de** ``DownloadCancelled`` **de yt-dlp,** para que yt-dlp la propague hasta ``download()`` sin convertirla en error.
 - **La bandera la activa un hilo de cancelación del worker,** que escucha ``cancellation_queue`` mientras el hilo principal ejecuta yt-dlp.
 - Si el job termina antes de ver la bandera, llega ``JobCompleted`` y gana: ``CANCELLATION_REQUESTED → COMPLETED``.
 - **Cancelar una playlist** crea una job request ``CANCEL`` para la expansión y para cada hijo no terminado.
@@ -199,7 +199,7 @@ Las download options se fijan al encolar y viajan con el job: si después cambia
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - **Nombres sin codificación** (:doc:`vocabulario </architecture/00-vocabulary>`): los índices se nombran por lo que permiten (``jobs_by_status``, ``unique_active_download_per_media``), sin prefijos ``ix_``/``ux_``; ``download_options`` no lleva el sufijo ``_json``, aunque se almacene como JSON.
-- **download_options como JSON:** cambian con más frecuencia que el resto del modelo y nunca se filtra por ellas; así no hace falta una migración por cada opción nueva.
+- ``download_options`` **como JSON:** cambian con más frecuencia que el resto del modelo y nunca se filtra por ellas; así no hace falta una migración por cada opción nueva.
 - **Contexto de playlist en columnas:** sí se consulta (orden, agrupación en ``list``) y alimenta la plantilla de salida.
 - **Fechas en texto ISO 8601 UTC:** SQLite no tiene tipo fecha; el texto ISO es legible y se ordena bien.
 - **La base de datos es la única fuente de verdad sobre lo descargado.** No se usa ``download_archive`` de yt-dlp ni triggers con reglas de negocio (:doc:`ADR-0012 </architecture/decisions/adr-0012-no-download-archive-no-database-triggers>`).
@@ -258,8 +258,8 @@ Todas las colas son de cada worker, también las de salida:
 
 - **Colas de salida por worker (T20):** el bloqueo de escritura de una cola de ``multiprocessing`` se comparte entre los procesos que escriben en ella. Un worker que muere mientras escribe (caída o terminación forzada, UC-05) dejaría bloqueados a los demás. En el proceso principal, un hilo por cola pasa los mensajes a una cola interna que lee ``collect_events``, y los registros al ``logging`` del proceso. Esos hilos nunca escriben en las colas: detenerlos no se bloquea aunque el worker muriera a mitad de una escritura.
 - **Un solo escritor del log:** los workers arrancados con *spawn* no heredan la configuración de ``logging``. Envían sus registros por ``log_queue``, y ``run`` los escribe en ``state/logs/ehangor.log`` (con rotación: 5 MiB y tres archivos anteriores). La consola queda para la presentación.
-- **cancellation_queue separada:** el hilo principal del worker está ocupado en yt-dlp y no puede leer; el hilo de cancelación sí.
-- **sequence_number** cuenta los mensajes de cada worker, para detectar en los logs mensajes perdidos o desordenados.
+- ``cancellation_queue`` **separada:** el hilo principal del worker está ocupado en yt-dlp y no puede leer; el hilo de cancelación sí.
+- ``sequence_number`` cuenta los mensajes de cada worker, para detectar en los logs mensajes perdidos o desordenados.
 - **Worker instructions y job events** son dataclasses inmutables con tipos simples. ``multiprocessing`` las serializa con ``pickle``; como ambos lados ejecutan el mismo código, no hace falta versionar el protocolo.
 
 .. _architecture-02-flows-persistence-and-operations-32-ciclo-de-vida-del-worker:
@@ -268,7 +268,7 @@ Todas las colas son de cada worker, también las de salida:
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 1. **Arranque:** el pool crea el proceso y llama a ``ProcessTreeTerminator.register_root_process(pid)`` (:doc:`ADR-0013 </architecture/decisions/adr-0013-process-tree-terminator-abstraction>`). Todo proceso que el worker lance después (ffmpeg, deno) queda dentro de su process tree. El worker importa ``yt_dlp`` una sola vez.
-2. **Por cada RunJob:** crea un ``YoutubeDL`` nuevo, ejecuta, publica el job event final y lo descarta.
+2. **Por cada** ``RunJob``: crea un ``YoutubeDL`` nuevo, ejecuta, publica el job event final y lo descarta.
 3. **Reciclado:** tras ``max_jobs_per_worker`` jobs, termina limpiamente al acabar el job en curso y el pool arranca un reemplazo.
 4. **Terminación forzada** (``terminate_worker_running``): el pool llama a ``ProcessTreeTerminator.terminate_tree()``, que termina el worker y todos sus descendientes.
 5. **Caída inesperada:** el pool detecta un ``exitcode`` distinto de cero con un job asignado, publica ``JobFailed(WORKER_CRASHED)`` en nombre del worker y arranca un reemplazo.
@@ -313,12 +313,12 @@ Los comandos usan los mismos verbos que los casos de uso, para que haya una sola
    * - ``diagnose``
      - ``diagnose_environment``
 
-- **-\-playlist:** con un enlace a un video dentro de una lista (``watch?v=…&list=…``), descarga la lista entera; sin la opción, solo el video (:doc:`ADR-0027 </architecture/decisions/adr-0027-video-links-inside-lists>`). Las URL de lista pura se expanden enteras siempre.
-- **-\-audio-only:** descarga en la subcarpeta ``audio`` de la carpeta de descargas (T23). Sin ``--format``, pide el mejor audio (``ba/b``) en lugar del selector por defecto. En la descarga, yt-dlp extrae el audio con ``FFmpegExtractAudio`` sin recodificarlo cuando el formato lo permite (``preferredcodec: best``); así también sirve con un formato que traiga video.
-- **run verifica ffmpeg antes de ejecutar ningún job** (:doc:`ADR-0006 </architecture/decisions/adr-0006-ffmpeg-resolution-and-verification>`). Si no hay uno utilizable, termina con código ``2``; si lo hay, muestra cuál usa y su versión.
-- **-\-keep-waiting** (antes ``--watch``): ``run`` no termina al vaciarse la cola y espera jobs nuevos. El nombre dice lo que hace.
-- **Ctrl+C durante run (interrupción, no cancelación; UC-05 A6):** deja de enviar jobs y pide a los workers que detengan los jobs en curso con el mecanismo de la cancelación, pero **sin cancelarlos**: siguen ``RUNNING``, con sus archivos parciales, y tras ``cancellation_grace_seconds`` se termina el árbol de los workers que no se detuvieron. Un segundo ``Ctrl+C`` termina el árbol de cada worker de inmediato. Los siguientes se ignoran hasta que ``run`` sale, para que ninguno corte el apagado a medias. ``run`` termina con código ``130`` y el siguiente ``run`` recupera los jobs y reanuda sus descargas (UC-06).
-- **purge:** sin opciones, borra los jobs ``COMPLETED`` y ``CANCELLED``; con ``--completed`` o ``--cancelled``, solo ese estado. Nunca borra archivos finales; sí las carpetas de parciales y las reclamaciones de los jobs borrados. Conserva una playlist si borrarla arrastraría entradas que aún requieren trabajo (UC-10).
+- ``--playlist``: con un enlace a un video dentro de una lista (``watch?v=…&list=…``), descarga la lista entera; sin la opción, solo el video (:doc:`ADR-0027 </architecture/decisions/adr-0027-video-links-inside-lists>`). Las URL de lista pura se expanden enteras siempre.
+- ``--audio-only``: descarga en la subcarpeta ``audio`` de la carpeta de descargas (T23). Sin ``--format``, pide el mejor audio (``ba/b``) en lugar del selector por defecto. En la descarga, yt-dlp extrae el audio con ``FFmpegExtractAudio`` sin recodificarlo cuando el formato lo permite (``preferredcodec: best``); así también sirve con un formato que traiga video.
+- ``run`` **verifica ffmpeg antes de ejecutar ningún job** (:doc:`ADR-0006 </architecture/decisions/adr-0006-ffmpeg-resolution-and-verification>`). Si no hay uno utilizable, termina con código ``2``; si lo hay, muestra cuál usa y su versión.
+- ``--keep-waiting`` (antes ``--watch``): ``run`` no termina al vaciarse la cola y espera jobs nuevos. El nombre dice lo que hace.
+- ``Ctrl+C`` **durante** ``run`` **(interrupción, no cancelación; UC-05 A6):** deja de enviar jobs y pide a los workers que detengan los jobs en curso con el mecanismo de la cancelación, pero **sin cancelarlos**: siguen ``RUNNING``, con sus archivos parciales, y tras ``cancellation_grace_seconds`` se termina el árbol de los workers que no se detuvieron. Un segundo ``Ctrl+C`` termina el árbol de cada worker de inmediato. Los siguientes se ignoran hasta que ``run`` sale, para que ninguno corte el apagado a medias. ``run`` termina con código ``130`` y el siguiente ``run`` recupera los jobs y reanuda sus descargas (UC-06).
+- ``purge``: sin opciones, borra los jobs ``COMPLETED`` y ``CANCELLED``; con ``--completed`` o ``--cancelled``, solo ese estado. Nunca borra archivos finales; sí las carpetas de parciales y las reclamaciones de los jobs borrados. Conserva una playlist si borrarla arrastraría entradas que aún requieren trabajo (UC-10).
 - **Librería:** ``argparse`` (biblioteca estándar).
 - **Código de salida:** ``0`` si todo terminó bien, ``1`` si algún job falló, ``2`` por error de uso o de configuración, ``130`` si ``run`` se interrumpió con ``Ctrl+C``.
 
@@ -367,7 +367,7 @@ Los comandos usan los mismos verbos que los casos de uso, para que haya una sola
      - *(vacío)*
      - Ruta propia de ffmpeg (primer paso de :doc:`ADR-0006 </architecture/decisions/adr-0006-ffmpeg-resolution-and-verification>`)
 
-- **state/ dentro del proyecto** y en ``.gitignore``. Se llama *state* y no *data*: contiene el estado de la aplicación, y *data* es una palabra de ruido.
+- ``state/`` **dentro del proyecto** y en ``.gitignore``. Se llama *state* y no *data*: contiene el estado de la aplicación, y *data* es una palabra de ruido.
 - **Los hijos de una playlist no tienen un ajuste propio:** su plantilla es ``<playlist>/<playlist_index> -``  seguida de ``single_media_output_template``, construida con el contexto guardado en SQLite (saneando y escapando ``%``) (:doc:`ADR-0028 </architecture/decisions/adr-0028-playlist-child-output-template>`).
 - ``configuration/settings_loader.py`` valida la configuración al arrancar y falla con un mensaje claro si algún valor no es válido.
 
@@ -424,7 +424,7 @@ Los comandos usan los mismos verbos que los casos de uso, para que haya una sola
 - **Verificaciones con stop-on-error:** ``uv run python -m tools.verification.run_checks`` ejecuta formato, linter, tipos, reglas de importación y pruebas en orden, conserva la salida y el código de cada una y se detiene en la primera que falla, con su código.
 - **Descargas sin internet:** servidor HTTP local con medios generados con ffmpeg; las descargas reales son verificaciones manuales.
 - **Dobles de prueba** en ``tests/doubles/``: ``InMemoryJobStore``, ``InMemoryJobRequestInbox``, ``ScriptedWorkerPool`` (publica una secuencia de job events predefinida), ``FakeMediaSource`` y ``FakeProcessTreeTerminator``.
-- **Estructura de cada prueba:** *Arrange, Act, Assert*, un solo concepto comprobado por prueba y principios FIRST (:doc:`guías </knowledge-base/references/clean-code-guidelines/principle/aaa>`).
+- **Estructura de cada prueba:** *Arrange, Act, Assert*, un solo concepto comprobado por prueba y principios FIRST (:download:`guías <../../reference-material/clean-code-guidelines/principle/aaa.md>`).
 - **Pruebas de contrato con yt-dlp:** son la red de seguridad al actualizar la versión fijada (:doc:`ADR-0002 </architecture/decisions/adr-0002-pinned-yt-dlp-version>`).
 - **Reglas de importación:** ``lint-imports`` comprueba el grafo de componentes y la API pública (:ref:`Parte 1, §3 <architecture-01-architecture-3-reglas-de-dependencia>`). Se ejecuta junto con las pruebas.
 - **Dependencias de desarrollo** en ``[dependency-groups] dev`` de ``pyproject.toml``: ``pytest``, ``import-linter``, ``ruff`` y ``mypy`` (:doc:`ADR-0019 </architecture/decisions/adr-0019-code-quality-tools>`).

@@ -24,8 +24,8 @@ Decisión
 
 **Referencias obligatorias** *(añadido el 2026-11-22)*:
 
-- :doc:`Guías de clean code </knowledge-base/references/clean-code-guidelines/README>`: principios, prácticas y patrones.
-- :doc:`Principios de nombres </knowledge-base/references/naming-principles/clean-code-naming-principles>`.
+- :download:`Guías de clean code <../../../reference-material/clean-code-guidelines/README.md>`: principios, prácticas y patrones.
+- :download:`Principios de nombres <../../../reference-material/naming-principles/clean-code-naming-principles.md>`.
 - :doc:`Vocabulario del proyecto </architecture/00-vocabulary>`: una palabra por concepto (:doc:`ADR-0014 </architecture/decisions/adr-0014-use-case-structure-and-vocabulary>`).
 
 Los nombres se revisan contra estas referencias **antes** de proponerlos, no después.

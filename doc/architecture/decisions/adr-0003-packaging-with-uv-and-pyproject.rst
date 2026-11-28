@@ -22,13 +22,13 @@ Hallazgos en PyPI (yt-dlp 2026.10.26):
 Opciones consideradas
 ---------------------
 
-1. **requirements.txt + pip:** universal, pero requiere Python preinstalado y no fija dependencias transitivas salvo a mano.
-2. **pyproject.toml + uv + uv.lock:** uv puede instalar el Python necesario y el lock fija todo el árbol con hashes.
+1. ``requirements.txt`` **+ pip:** universal, pero requiere Python preinstalado y no fija dependencias transitivas salvo a mano.
+2. ``pyproject.toml`` **+ uv +** ``uv.lock``: uv puede instalar el Python necesario y el lock fija todo el árbol con hashes.
 
 Decisión
 --------
 
-- **pyproject.toml es la única fuente de verdad** y **uv** la herramienta principal, con ``uv.lock`` versionado.
+- ``pyproject.toml`` **es la única fuente de verdad** y **uv** la herramienta principal, con ``uv.lock`` versionado.
 - Dependencia: ``yt-dlp[default,deno]==2026.10.26``. Los extras ``pin`` no son necesarios: el lock ya fija el árbol completo.
 - El punto de entrada se declara en ``[project.scripts]``.
 - ``[tool.uv] environments`` restringe la resolución a las plataformas soportadas (:doc:`ADR-0004 </architecture/decisions/adr-0004-windows-x64-target-platform>`).

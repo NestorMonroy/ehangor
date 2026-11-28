@@ -69,7 +69,7 @@ Registro de ramas del repositorio
 
 Las ramas temporales activas se listan aquí mientras existen y pasan al §3 al cerrarse. Al cerrar la 1.2.0 no queda ninguna activa.
 
-**Integración de la 1.2.0 en develop:** *fast-forward* de ``2409ffe`` a ``dd9523de2b17a9928463b0450d578772ded92f2a`` (ancestro común = HEAD previo de ``develop``; sin commits exclusivos en ``develop``), publicada; un segundo *fast-forward* añadió los registros de cierre. ``main`` sigue en ``2409ffe``: la promoción no se hizo (§16 de la 1.2.0) y requiere los criterios del :ref:`estándar de ramas, §4 <standards-git-branches-commits-and-hooks-4-promocion-de-develop-a-main>`.
+**Integración de la 1.2.0 en** ``develop``: *fast-forward* de ``2409ffe`` a ``dd9523de2b17a9928463b0450d578772ded92f2a`` (ancestro común = HEAD previo de ``develop``; sin commits exclusivos en ``develop``), publicada; un segundo *fast-forward* añadió los registros de cierre. ``main`` sigue en ``2409ffe``: la promoción no se hizo (§16 de la 1.2.0) y requiere los criterios del :ref:`estándar de ramas, §4 <standards-git-branches-commits-and-hooks-4-promocion-de-develop-a-main>`.
 
 .. _project-management-repository-branches-3-ramas-temporales-cerradas:
 

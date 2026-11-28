@@ -316,11 +316,11 @@ yt-dlp envuelve los errores y, en algunos caminos, pierde el original. Se compro
    * - Abrir o renombrar un archivo tras agotar ``file_access_retries``
      - ``downloader/common.py``, ``wrap_file_access``
      - **En ningún sitio**: el error se informa fuera del bloque ``except``, y solo queda el texto
-     - **UNKNOWN**
+     - ``UNKNOWN``
    * - Otro ``OSError`` al procesar el contenido
      - ``YoutubeDL.process_info``, ``raise UnavailableVideoError(err)``
      - En ``__context__`` del ``UnavailableVideoError`` que guarda ``exc_info``
-     - **UNKNOWN**
+     - ``UNKNOWN``
    * - ffmpeg al unir o extraer audio
      - ``postprocessor/ffmpeg.py``, ``FFmpegPostProcessorError``
      - No hay ``OSError``: solo la última línea del error de ffmpeg

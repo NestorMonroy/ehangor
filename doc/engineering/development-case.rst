@@ -239,7 +239,7 @@ Implementación
 ~~~~~~~~~~~~~~
 
 - **TDD:** prueba primero, código mínimo, refactorización (:doc:`ADR-0021 </architecture/decisions/adr-0021-tdd-and-windows-validation-without-ci>`).
-- **Convenciones:** vocabulario, identificadores en inglés, docstrings y comentarios en español, :doc:`guías de clean code </knowledge-base/references/clean-code-guidelines/README>` y :doc:`principios de nombres </knowledge-base/references/naming-principles/clean-code-naming-principles>` (:doc:`ADR-0011 </architecture/decisions/adr-0011-code-conventions>`, :doc:`ADR-0019 </architecture/decisions/adr-0019-code-quality-tools>`).
+- **Convenciones:** vocabulario, identificadores en inglés, docstrings y comentarios en español, :download:`guías de clean code <../../reference-material/clean-code-guidelines/README.md>` y :download:`principios de nombres <../../reference-material/naming-principles/clean-code-naming-principles.md>` (:doc:`ADR-0011 </architecture/decisions/adr-0011-code-conventions>`, :doc:`ADR-0019 </architecture/decisions/adr-0019-code-quality-tools>`).
 - **Ramas:** ``main`` como línea base estable, ``develop`` como integración y ramas temporales por responsabilidad derivadas de ``develop``; la promoción a ``main`` sigue criterios explícitos (:doc:`estándar de ramas, commits y hooks </standards/git-branches-commits-and-hooks>`). La estrategia *trunk-based* de :doc:`ADR-0020 </architecture/decisions/adr-0020-repository-branching-and-lfs>` queda sustituida para las ramas; su decisión de alojamiento sigue vigente.
 
 Propuestas frente a alcance aceptado
@@ -293,7 +293,7 @@ Todas funcionan desde un clon del repositorio, sin herramientas externas al proy
      - Matriz de cumplimiento: identificadores, procedencia, tipos, estados, evidencia, secciones consecutivas y vista por ámbitos (``--write``). 0, 1 o 2 (falta la matriz o no tiene obligaciones)
      - Reutilizable, cualquier sistema
    * - ``tools/documentation/``
-     - ``layout.py`` (la raíz documental, una sola constante), ``anchors.py`` (anclas con las reglas de GitHub, también para Sphinx), ``source_documents.py``, ``markdown_reader.py``, ``rst_reader.py`` y ``document_structure.py`` (lectura de documentos y su estructura común en los dos formatos), ``generated_sections.py`` (vistas entre marcas, en Markdown o RST según el documento), ``check_links.py`` (enlaces, anclas, etiquetas y términos; 0, 1 o 2), ``check_toctree.py`` (navegación) y ``document_disposition.py`` (matriz de disposición documental)
+     - ``layout.py`` (la raíz documental, una sola constante), ``anchors.py`` (anclas con las reglas de GitHub para ``README.md``; Sphinx no lee Markdown desde la 1.4.0), ``source_documents.py``, ``markdown_reader.py``, ``rst_reader.py`` y ``document_structure.py`` (lectura de documentos y su estructura común en los dos formatos), ``generated_sections.py`` (vistas entre marcas, en Markdown o RST según el documento), ``check_links.py`` (enlaces, anclas, etiquetas y términos; ningún ``.md`` en la raíz documental; 0, 1 o 2), ``check_toctree.py`` (navegación) y ``document_disposition.py`` (matriz de disposición documental)
      - Reutilizable, cualquier sistema
    * - ``tools/repository/check_commit_message.py``
      - Convenciones de los mensajes de commit
@@ -312,7 +312,7 @@ Todas funcionan desde un clon del repositorio, sin herramientas externas al proy
      - Instrumento de investigación; resultado en ``doc/knowledge-base/research/kaupamex-inventory.md``
    * - ``tools/research/predecessor_disposition.py`` (retirado en la 1.3.0)
      - Matriz de disposición de los archivos del predecesor (instrucción 1.0.0)
-     - Su responsabilidad terminó; resultado conservado en ``doc/project-management/succession/predecessor-inventory.md`` (recuperable con ``git show 951c7cf:tools/research/predecessor_disposition.py``)
+     - Su responsabilidad terminó; resultado conservado en ``doc/project-management/succession/predecessor-inventory.rst`` (convertido a RST en la 1.4.0) (recuperable con ``git show 951c7cf:tools/research/predecessor_disposition.py``)
    * - ``tools/research/android_17_absence_searches.sh``
      - Búsquedas de ausencia reproducibles de las investigaciones sobre Android 17
      - Instrumento de investigación; resultados en ``doc/quality/experiments/android-17-absence-searches.md``

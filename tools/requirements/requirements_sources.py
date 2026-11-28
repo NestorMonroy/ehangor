@@ -62,7 +62,7 @@ from tools.documentation.document_structure import (
     InterpretationError,
     render_markdown,
 )
-from tools.documentation.layout import DOCUMENTATION_ROOT, THIRD_PARTY_MATERIAL
+from tools.documentation.layout import DOCUMENTATION_ROOT
 from tools.documentation.source_documents import (
     UnresolvedSourceError,
     all_documents,
@@ -211,13 +211,8 @@ class Sources:
         return population(self.base / USE_CASE_DIRECTORY, "uc-*")
 
     def documents(self) -> list[Path]:
-        """Documentos propios de la raíz documental, sin material de terceros."""
-        third_party = self.base / THIRD_PARTY_MATERIAL
-        return [
-            path
-            for path in all_documents(self.base)
-            if not path.is_relative_to(third_party)
-        ]
+        """Documentos de la raíz documental (no contiene material de terceros)."""
+        return all_documents(self.base)
 
     def use_cases(self) -> tuple[list[UseCaseCounts], list[str]]:
         """Casos de uso interpretados y problemas de las especificaciones."""

@@ -339,14 +339,14 @@ No son acoplamientos accidentales:
 
 **Referencias examinadas:**
 
-- ``doc/knowledge-base/references/clean-code-guidelines``:
+- ``reference-material/clean-code-guidelines`` (en ``doc/knowledge-base/references/`` hasta la 1.4.0, ADR-0040):
 
   - ``principle/``: srp, ocp, dip, isp, lod, sod, dry, kiss, yagni, pola, bsr;
   - ``design-pattern/composition``;
   - ``practise/``: class, exception, naming, magic;
   - ``glossary/``: portability, reusability, immobility, rigidity, fragility, coupling, cohesion.
 
-- ``doc/knowledge-base/references/naming-principles/clean-code-naming-principles.md``: principios 1 a 13.
+- ``reference-material/naming-principles/clean-code-naming-principles.md``: principios 1 a 13.
 
 3.1 Reglas concretas y su aplicación
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1500,7 +1500,7 @@ No se autoriza un servidor ni un protocolo. La investigación de B no lo autoriz
 8.1 Principio
 ~~~~~~~~~~~~~
 
-Cada responsabilidad cuya implementación cambia legítimamente entre ambientes tiene su propio contrato, pequeño y con un consumidor real. Se elige en el ensamblaje del producto (§4.2), como hoy ``create_process_tree_terminator``. **No hay un PlatformAdapter**: unir almacenamiento, ejecución, red, credenciales, programación, notificaciones y multimedia en una interfaz obligaría a cada plataforma a implementar lo que no necesita (ISP).
+Cada responsabilidad cuya implementación cambia legítimamente entre ambientes tiene su propio contrato, pequeño y con un consumidor real. Se elige en el ensamblaje del producto (§4.2), como hoy ``create_process_tree_terminator``. **No hay un** ``PlatformAdapter``: unir almacenamiento, ejecución, red, credenciales, programación, notificaciones y multimedia en una interfaz obligaría a cada plataforma a implementar lo que no necesita (ISP).
 
 .. list-table::
    :header-rows: 1
@@ -2412,7 +2412,7 @@ Ningún componente se clasifica **Replace**: no hay ninguna incompatibilidad dem
 
 - **Datos:** migraciones progresivas (0005 en adelante; la última publicada es 0004). Los jobs, el historial, los parciales y las reclamaciones existentes se conservan.
 
-- **output_path:**
+- ``output_path``:
 
   - se convierte en el output principal de cada job completado, con la clave ``video`` o ``audio`` según ``audio_only``;
   - sigue disponible mientras exista un consumidor que lo lea;
@@ -4055,7 +4055,7 @@ C, D y D′ los incumplen. Entre A y B:
 
 4. **Unidad de ejecución independiente de procesos (Preserve).** ``MediaSource`` más ``publish`` con ``JobCancelledError`` ya son el contrato que cualquier ejecutor reutiliza, con la conversión de errores inesperados de ``worker_loop``.
 
-5. **Sin asyncio.**
+5. **Sin** ``asyncio``.
 
    - La coordinación es un bucle síncrono con una espera acotada (``collect_events``, 0,5 s).
    - Los plazos nuevos (aplazamientos, ``Retry-After``, ventanas) se calculan como el siguiente vencimiento.
@@ -4067,7 +4067,7 @@ C, D y D′ los incumplen. Entre A y B:
    - Su garantía menor se documenta: una operación bloqueada se detiene por timeout.
    - En Android, ffmpeg y el runtime de JavaScript pueden seguir siendo procesos (Seal, Ghost-Downloader-3); en iOS no hay procesos (R-31).
 
-7. **Nombre workers.** Se conserva: representa una capacidad del dominio (ejecutar jobs en workers, vocabulario vigente). Lo específico de procesos se distingue por el nombre de sus módulos (``process_worker_pool``, ``*_process_tree_terminator``).
+7. **Nombre** ``workers``. Se conserva: representa una capacidad del dominio (ejecutar jobs en workers, vocabulario vigente). Lo específico de procesos se distingue por el nombre de sus módulos (``process_worker_pool``, ``*_process_tree_terminator``).
 
 **Mecanismos:**
 

@@ -1218,7 +1218,7 @@ El script del modelo lo comprueba. El criterio de aceptación es el del caso de 
 - **Migraciones publicadas:** 0001 a 0004. No se modifican.
 - **Migraciones nuevas:** se numeran desde 0005 en el orden de integración: U3 (0005), U5 (0006, si hace falta), U6 (0007), U7 (0008) y U10 (0009). Los números finales se asignan al integrar.
 - **Datos que se conservan:** jobs, historial, parciales, archivos definitivos, reclamaciones con su owner token y configuración.
-- **output_path:** pasa a ser el output principal.
+- ``output_path``: pasa a ser el output principal.
 - **Pruebas:** cada migración se prueba desde la base de datos de la versión publicada anterior (AAC-08).
 - **Ninguna transición** exige borrar la cola del User. La CLI conserva su comportamiento entre unidades.
 

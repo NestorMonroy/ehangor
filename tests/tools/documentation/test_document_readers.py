@@ -251,11 +251,11 @@ def test_resolution_refuses_two_formats_and_unknown_suffixes(tmp_path: Path) -> 
     assert resolve(tmp_path, Path("c")) is None
 
 
-def test_the_markdown_reader_keeps_myst_labels() -> None:
+def test_the_markdown_reader_does_not_read_myst_labels() -> None:
     document = read_markdown("# T\n\n(t-a)=\n\n## A\n", Path("t.md"))
 
-    assert document.labels == ["t-a"]
-    assert "t-a" in document.anchors
+    assert document.labels == []
+    assert document.anchors == {"t", "a"}
 
 
 def test_both_readers_take_the_first_paragraph_of_a_field() -> None:

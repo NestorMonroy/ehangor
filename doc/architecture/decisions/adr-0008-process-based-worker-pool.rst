@@ -31,7 +31,7 @@ Decisión
 
 **Pool fijo de procesos, 1 worker por defecto (configurable).**
 
-- **Una instancia de YoutubeDL por trabajo**, nunca compartida.
+- **Una instancia de** ``YoutubeDL`` **por trabajo**, nunca compartida.
 - **Gestor propio** con ``multiprocessing.Process``: ``ProcessPoolExecutor`` no permite cancelar una tarea en curso, y terminar uno de sus procesos rompe el pool entero (``BrokenProcessPool``).
 - **Cancelación en dos niveles:** cooperativa (excepción desde el hook) y forzada (terminar el árbol de procesos del worker).
 - **Árbol de procesos:** en Windows, ffmpeg y deno no mueren con el worker. Se usará un *Job Object* (ctypes) o ``psutil``; pendiente de elegir.

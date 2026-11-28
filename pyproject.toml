@@ -22,7 +22,6 @@ dev = [
 ]
 docs = [
     "furo==2025.9.25",
-    "myst-parser==4.0.1",
     "sphinx==8.2.3",
     "sphinxcontrib-mermaid==1.0.0",
 ]
@@ -48,9 +47,9 @@ environments = [
 [tool.ruff]
 target-version = "py311"
 line-length = 88
-# La documentación Markdown y la build de ffmpeg obtenida no son código; la
-# configuración de Sphinx (doc/conf.py) sí se formatea y revisa.
-extend-exclude = ["doc/_build", "doc/**/*.md", "third_party"]
+# El material de terceros (Markdown original) y la build de ffmpeg obtenida no
+# son código; la configuración de Sphinx (doc/conf.py) sí se formatea y revisa.
+extend-exclude = ["doc/_build", "reference-material", "third_party"]
 
 [tool.ruff.lint]
 select = [

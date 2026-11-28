@@ -25,7 +25,7 @@ ehangor investiga repositorios (``kaupamex-docs``, Thyrox, Sphinx), libros (BABO
    * - Propósito
      - El del §1
    * - Alcance
-     - Citas a fuentes, enlaces internos y externos, uso de repositorios de referencia, incorporación de prácticas o mecanismos externos, material de terceros de ``knowledge-base/references/``
+     - Citas a fuentes, enlaces internos y externos, uso de repositorios de referencia, incorporación de prácticas o mecanismos externos, material de terceros de ``reference-material/`` (identificado en ``knowledge-base/references/``)
    * - Autoridad
      - Lo aprueba el Responsable; lo aplica quien investiga, cita o incorpora. Incorporar una práctica al alcance del producto es una decisión del Responsable
    * - Fundamentos
@@ -101,7 +101,7 @@ Atributos de la :ref:`normativa, §8 <standards-index-8-condiciones-normativas-1
    * - RF7
      - El material de terceros no se modifica
      - 1.2.0, §22
-     - ``knowledge-base/references/``
+     - ``reference-material/`` (fuera de ``doc/`` desde la 1.4.0, ADR-0040)
      - Su incorporación
      - Revisada
    * - RF8

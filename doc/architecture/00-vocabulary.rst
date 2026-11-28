@@ -7,7 +7,7 @@ Diseño — Parte 0: vocabulario del proyecto
 :Estado: Borrador para revisión
 :Fecha: 2026-11-22; términos de producto, interfaz, contrato público y capacidades añadidos el 2026-11-26 (instrucción 2.3.0); términos propuestos del descubrimiento funcional el 2026-11-26 (instrucción 2.5.0, §1.2)
 :Separación de responsabilidades: instrucción ehangor 1.4.0 (§88): el significado de los términos del dominio lo fija el :ref:`diccionario del dominio <analysis-domain-dictionary>`; este documento conserva sus 144 términos como vocabulario de diseño (identificadores, términos técnicos y del método)
-:Base: :doc:`principios de nombres </knowledge-base/references/naming-principles/clean-code-naming-principles>` y :doc:`guías de clean code </knowledge-base/references/clean-code-guidelines/practise/naming>`
+:Base: :download:`principios de nombres <../../reference-material/naming-principles/clean-code-naming-principles.md>` y :download:`guías de clean code <../../reference-material/clean-code-guidelines/practise/naming.md>`
 
 Este documento fija **una palabra por concepto** (principio #8). Todo identificador del código y todo término del diseño debe salir de aquí. Si hace falta un concepto nuevo, se añade aquí antes de usarlo.
 

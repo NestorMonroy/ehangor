@@ -1,9 +1,9 @@
 """Anclas de los encabezados de Markdown con las reglas de GitHub.
 
-Es la convención de anclas de la documentación: la usan el verificador de
-enlaces (`tools/requirements/check_requirements_model.py`) y la construcción
-con Sphinx (`doc/conf.py`, como `myst_heading_slug_func`), para que un
-enlace válido en el repositorio también lo sea en el sitio.
+Las usa el lector de Markdown (`markdown_reader.py`) para que el verificador
+de enlaces (`check_links.py`) compruebe las anclas de `README.md` y de los
+Markdown de fuera de la raíz documental como las resuelve GitHub. Desde la
+1.4.0 la construcción con Sphinx no lee Markdown (MyST retirado).
 """
 
 import re

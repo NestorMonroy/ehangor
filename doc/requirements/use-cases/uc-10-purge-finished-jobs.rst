@@ -28,7 +28,7 @@ Flujo básico
 ------------
 
 1. El User ejecuta ``uv run ehangor purge [--completed] [--cancelled]``.
-2. El sistema elige los estados: los indicados o, **sin opciones, COMPLETED y CANCELLED** (decisión del Responsable).
+2. El sistema elige los estados: los indicados o, **sin opciones,** ``COMPLETED`` **y** ``CANCELLED`` (decisión del Responsable).
 3. Por cada job en esos estados, el sistema reúne sus descendientes (si es una playlist).
 4. El sistema borra los jobs en una sola transacción (con sus job requests, por ``ON DELETE CASCADE``).
 5. El sistema borra la carpeta de parciales de cada job borrado y las reclamaciones de nombres finales cuyo job ya no está en la cola.

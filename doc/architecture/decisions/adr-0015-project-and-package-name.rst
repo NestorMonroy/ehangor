@@ -12,18 +12,18 @@ ADR-0015: Nombre del proyecto y del paquete
 Contexto
 --------
 
-El paquete se iba a llamar ``yt_dlp_gui_clone``, heredado del nombre de trabajo del proyecto. Evaluado con los :doc:`principios de nombres </knowledge-base/references/naming-principles/clean-code-naming-principles>`:
+El paquete se iba a llamar ``yt_dlp_gui_clone``, heredado del nombre de trabajo del proyecto. Evaluado con los :download:`principios de nombres <../../../reference-material/naming-principles/clean-code-naming-principles.md>`:
 
 - **#2 Desinformación:** dice *gui*, y el alcance es explícitamente sin GUI (:doc:`ADR-0001 </architecture/decisions/adr-0001-project-scope>`).
 - **#9 La arquitectura revela intención:** *clone* indica de dónde vino la idea, no qué hace el sistema.
-- **Prefijo yt_dlp\_:** sugiere que forma parte de yt-dlp, que usa ese espacio de nombres para lo suyo (por ejemplo, ``yt_dlp_plugins``).
+- **Prefijo** ``yt_dlp_``: sugiere que forma parte de yt-dlp, que usa ese espacio de nombres para lo suyo (por ejemplo, ``yt_dlp_plugins``).
 
 Opciones consideradas
 ---------------------
 
-1. **queued_media_downloader:** describe el sistema completo: descarga contenidos mediante una cola.
-2. **media_download_queue:** casi repite el paquete interior ``download_queue/`` (#3, distinciones sin sentido).
-3. **media_fetcher:** usa *fetch*, verbo prohibido por el :doc:`vocabulario </architecture/00-vocabulary>`, y no menciona la cola.
+1. ``queued_media_downloader``: describe el sistema completo: descarga contenidos mediante una cola.
+2. ``media_download_queue``: casi repite el paquete interior ``download_queue/`` (#3, distinciones sin sentido).
+3. ``media_fetcher``: usa *fetch*, verbo prohibido por el :doc:`vocabulario </architecture/00-vocabulary>`, y no menciona la cola.
 
 Decisión
 --------

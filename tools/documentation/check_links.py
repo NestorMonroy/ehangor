@@ -1,27 +1,27 @@
 """Enlaces, anclas, etiquetas y términos de la documentación propia.
 
 Comprueba, sobre la estructura común de cada documento
-(`document_structure.py`), con independencia de su formato:
+(`document_structure.py`):
 
-- Markdown: cada enlace relativo `[texto](destino)` de la raíz documental y de
-  `README.md` apunta a un archivo existente y, si lleva ancla y el destino es
-  Markdown, a un encabezado de ese archivo (reglas de anclas de GitHub,
-  `anchors.py`).
+- Raíz documental solo en reStructuredText (instrucción 1.4.0, §125 a §131;
+  ADR-0040): un archivo `.md` dentro de ella es un problema propio.
+- `README.md` (Markdown por convención de la plataforma, fuera de la raíz):
+  cada enlace relativo `[texto](destino)` apunta a un archivo existente y, si
+  lleva ancla y el destino es Markdown, a un encabezado de ese archivo (reglas
+  de anclas de GitHub, `anchors.py`).
 - reStructuredText: cada `:doc:` nombra un documento existente (relativo al
   documento o, con `/`, a la raíz documental); cada `:ref:` una etiqueta
   definida en algún documento RST; cada `:term:` un término de un `glossary`;
   y ninguna etiqueta se define en dos documentos (Sphinx las trata como
   globales). Los enlaces con URI relativa se comprueban como los de Markdown;
-  `:download:` nombra un archivo existente. Además, la forma que fija el
+  `:download:` nombra un archivo existente, también fuera de la raíz (el
+  material de terceros de `reference-material/`). Además, la forma que fija el
   estándar RST donde admite criterio automático (R1, R2, R3, R6 y R15;
-  `rst_standard.py`).
-- Raíz mixta durante una conversión por lotes: un ancla sola `[t](#x)` de un
-  documento Markdown puede nombrar una etiqueta del proyecto (como en MyST), y
-  las etiquetas `(x)=` de MyST cuentan como las de RST. Una referencia de una
-  clase que no se sabe comprobar es un problema, no se omite.
+  `rst_standard.py`). Una referencia de una clase que no se sabe comprobar es
+  un problema, no se omite.
 
-El material de terceros (`knowledge-base/references/`) se informa aparte y no
-hace fallar la verificación: no se modifica.
+No hay material de terceros dentro de la raíz documental (ADR-0040): todo
+problema es propio y hace fallar la verificación.
 
 Es la misma condición que comprobaba el verificador del modelo de requisitos
 (separada de él en la instrucción 1.2.1, §77 a §81: es calidad documental, no
@@ -34,9 +34,9 @@ Uso, desde la raíz del repositorio:
     uv run python -m tools.documentation.check_links [--root RUTA]
         [--documentation-root doc]
 
-Termina con 0 sin problemas propios, con 1 si hay alguno y con 2 (sin
-veredicto) si falta `README.md` o la raíz documental, si no hay ningún
-documento o si un documento no se puede interpretar.
+Termina con 0 sin problemas, con 1 si hay alguno y con 2 (sin veredicto) si
+falta `README.md` o la raíz documental, si no hay ningún documento RST o si un
+documento no se puede interpretar.
 """
 
 import argparse
@@ -49,26 +49,20 @@ from tools.documentation.document_structure import (
     InterpretationError,
     Reference,
 )
-from tools.documentation.layout import DOCUMENTATION_ROOT, THIRD_PARTY_MATERIAL
+from tools.documentation.layout import DOCUMENTATION_ROOT
 from tools.documentation.rst_standard import standard_problems
-from tools.documentation.source_documents import SUFFIXES, all_documents, read_document
+from tools.documentation.source_documents import SUFFIXES, read_document
 
 PASS, FAIL, REFUSED = 0, 1, 2
 
 
 def _path_problem(
-    document: DocumentStructure,
-    target: str,
-    anchors: dict[Path, set[str]],
-    labels: dict[str, list[DocumentStructure]],
+    document: DocumentStructure, target: str, anchors: dict[Path, set[str]]
 ) -> str | None:
     """Problema de un enlace por ruta, o None.
 
-    Un ancla sola (`#x`) nombra un encabezado del documento o, como en MyST,
-    una etiqueta del proyecto (forma de los documentos Markdown que citan uno
-    ya convertido a RST); un ancla tras una ruta, un encabezado o una etiqueta
-    de ese documento (anclas de GitHub en Markdown; identificadores y
-    etiquetas en RST).
+    Un ancla nombra un encabezado o una etiqueta del documento de destino
+    (anclas de GitHub en Markdown; identificadores y etiquetas en RST).
     """
     target_path, _, fragment = target.partition("#")
     source = document.path
@@ -78,8 +72,6 @@ def _path_problem(
     if not fragment or destination.suffix not in SUFFIXES:
         return None
     if fragment in anchors.get(destination.resolve(), set()):
-        return None
-    if not target_path and fragment.lower() in labels:
         return None
     return f"missing anchor {target}"
 
@@ -103,7 +95,7 @@ def _doc_problem(document: DocumentStructure, target: str, base: Path) -> str | 
         if target.startswith("/")
         else (document.path.parent / target)
     )
-    if any(stem.with_name(stem.name + suffix).is_file() for suffix in SUFFIXES):
+    if stem.with_name(stem.name + ".rst").is_file():
         return None
     return f"missing document {target}"
 
@@ -132,7 +124,7 @@ class Population:
         if kind == "external":
             return None
         if kind == "path":
-            return _path_problem(document, target, self.anchors, self.labels)
+            return _path_problem(document, target, self.anchors)
         if kind == "doc":
             return _doc_problem(document, target, self.base)
         if kind == "download":
@@ -145,28 +137,49 @@ class Population:
         return f"unchecked reference kind {kind}: {target}"
 
 
-def link_problems(
-    root: Path, documentation: Path = DOCUMENTATION_ROOT
-) -> tuple[list[str], list[str]]:
-    """Problemas propios y del material de terceros."""
+# Salida de la construcción dentro de la raíz documental (`doc/_build`): tiene
+# copias de los archivos de `:download:` (los Markdown de terceros, entre
+# ellas), que no son documentos.
+BUILD_OUTPUT = "_build"
+
+
+def _files(base: Path, pattern: str) -> list[Path]:
+    """Archivos de la raíz con el patrón dado, sin la salida de la construcción."""
+    return sorted(
+        path
+        for path in base.rglob(pattern)
+        if path.is_file() and path.relative_to(base).parts[0] != BUILD_OUTPUT
+    )
+
+
+def rst_documents(base: Path) -> list[Path]:
+    """Documentos RST de la raíz documental, ordenados."""
+    return _files(base, "*.rst")
+
+
+def markdown_documents(base: Path) -> list[Path]:
+    """Archivos Markdown dentro de la raíz documental (no debería haber)."""
+    return _files(base, "*.md")
+
+
+def link_problems(root: Path, documentation: Path = DOCUMENTATION_ROOT) -> list[str]:
+    """Problemas de la raíz documental y de README.md."""
     root = root.resolve()
     base = root / documentation
-    paths = [*all_documents(base), root / "README.md"]
+    paths = [*rst_documents(base), root / "README.md"]
     population = Population(base, [read_document(path) for path in paths])
-    third_party_root = (base / THIRD_PARTY_MATERIAL).resolve()
-    own: list[str] = []
-    third_party: list[str] = []
+    own = [
+        f"{path.relative_to(root)}: Markdown document in the documentation root"
+        " (reStructuredText only)"
+        for path in markdown_documents(base)
+    ]
     for document in population.documents:
         relative = document.path.relative_to(root)
-        found = [
+        own += [
             f"{relative}: {problem}"
             for reference in document.references
             if (problem := population.problem(document, reference))
         ]
-        if document.path.is_relative_to(third_party_root):
-            third_party += found
-            continue
-        own += found
         own += [
             f"{relative}: {problem}"
             if problem[0].isalpha()
@@ -177,7 +190,7 @@ def link_problems(
         if len(owners) > 1:
             names = ", ".join(str(d.path.relative_to(root)) for d in owners)
             own.append(f"label {label} defined in more than one document: {names}")
-    return own, third_party
+    return own
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -189,7 +202,7 @@ def main(argv: list[str] | None = None) -> int:
     root = arguments.root.resolve()
     base = root / arguments.documentation_root
     missing = [p for p in (root / "README.md", base) if not p.exists()]
-    if missing or not all_documents(base):
+    if missing or not rst_documents(base):
         for path in missing:
             print(f"{path.relative_to(root).as_posix()}: canonical input missing")
         if not missing:
@@ -197,17 +210,14 @@ def main(argv: list[str] | None = None) -> int:
         print("links: REFUSED (no verdict emitted)")
         return REFUSED
     try:
-        own, third_party = link_problems(root, arguments.documentation_root)
+        own = link_problems(root, arguments.documentation_root)
     except InterpretationError as error:
         print(error)
         print("links: REFUSED (no verdict emitted)")
         return REFUSED
     for problem in own:
         print(problem)
-    print(
-        f"links: {len(own)} broken; "
-        f"third-party (not modified, not failing): {len(third_party)}"
-    )
+    print(f"links: {len(own)} broken")
     return PASS if not own else FAIL
 
 

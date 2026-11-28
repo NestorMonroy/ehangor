@@ -80,7 +80,7 @@ Qué se hace con cada autoridad afectada por la 1.1.1, sin sustituciones destruc
 
 .. document-disposition:start
 
-Archivos: **334**.
+Archivos: **279**.
 
 .. list-table::
    :header-rows: 1
@@ -102,8 +102,8 @@ Archivos: **334**.
      - 6
      - 1
    * - architecture
-     - 72
-     - 27
+     - 73
+     - 28
      - 43
      - 2
    * - business
@@ -117,9 +117,9 @@ Archivos: **334**.
      - 8
      - 1
    * - knowledge-base
-     - 77
+     - 19
      - 0
-     - 75
+     - 17
      - 2
    * - product
      - 3
@@ -132,8 +132,8 @@ Archivos: **334**.
      - 18
      - 2
    * - quality
-     - 30
-     - 5
+     - 32
+     - 7
      - 24
      - 1
    * - requirements
@@ -147,9 +147,9 @@ Archivos: **334**.
      - 14
      - 2
    * - **Total**
-     - **334**
-     - 76
-     - 242
+     - **279**
+     - 79
+     - 184
      - 16
 
 .. list-table::
@@ -667,7 +667,7 @@ Archivos: **334**.
      - Borrador para revisión
      - —
      - 23
-     - 16
+     - 14
      - ``MOVE``
      - ``doc/architecture/00-vocabulary.rst``
      - ``CONVERTED``
@@ -695,7 +695,7 @@ Archivos: **334**.
      - Borrador para revisión (versión 2: vocabulario corregido)
      - —
      - 7
-     - 16
+     - 15
      - ``MOVE``
      - ``doc/architecture/02-flows-persistence-and-operations.rst``
      - ``CONVERTED``
@@ -876,8 +876,8 @@ Archivos: **334**.
      - reStructuredText
      - Aceptada
      - —
-     - 10
-     - 8
+     - 11
+     - 6
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0011-code-conventions.rst``
      - ``CONVERTED``
@@ -891,7 +891,7 @@ Archivos: **334**.
      - Aceptada
      - —
      - 7
-     - 3
+     - 2
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0012-no-download-archive-no-database-triggers.rst``
      - ``CONVERTED``
@@ -919,7 +919,7 @@ Archivos: **334**.
      - Aceptada
      - —
      - 8
-     - 7
+     - 6
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0014-use-case-structure-and-vocabulary.rst``
      - ``CONVERTED``
@@ -933,7 +933,7 @@ Archivos: **334**.
      - Reemplazada por ADR-0037 (identidad ``ehangor``)
      - —
      - 6
-     - 5
+     - 4
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0015-project-and-package-name.rst``
      - ``CONVERTED``
@@ -989,7 +989,7 @@ Archivos: **334**.
      - Aceptada
      - —
      - 7
-     - 4
+     - 3
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0019-code-quality-tools.rst``
      - ``CONVERTED``
@@ -1072,8 +1072,8 @@ Archivos: **334**.
      - reStructuredText
      - Aceptada
      - —
-     - 8
-     - 2
+     - 9
+     - 3
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0025-reference-material-distribution.rst``
      - ``CONVERTED``
@@ -1276,6 +1276,20 @@ Archivos: **334**.
      - Creado en la 1.4.0 (grupo V, §141 a §148) directamente en RST en su destino; ajusta la ubicación de ADR-0038
      - —
      - Construcción con ``-W``; enlaces del verificador
+   * - ``architecture/decisions/adr-0040-reference-material-outside-the-documentation.rst``
+     - ADR-0040: Material de referencia fuera de la documentación activa
+     - Canónica
+     - reStructuredText
+     - Aceptada
+     - ``README.md``
+     - 6
+     - 4
+     - ``PRESERVE``
+     - ``doc/architecture/decisions/adr-0040-reference-material-outside-the-documentation.rst``
+     - ``NONE``
+     - Creado en RST en la 1.4.0 (§128): decisión de disposición del material de terceros; ajusta ADR-0025
+     - —
+     - Construcción con ``-W``; enlaces del verificador
    * - ``architecture/decisions/index.rst``
      - Índice de architecture/decisions
      - Índice
@@ -1283,7 +1297,7 @@ Archivos: **334**.
      - No declarado en la cabecera
      - —
      - 9
-     - 39
+     - 40
      - ``UPDATE``
      - ``doc/architecture/decisions/index.rst``
      - ``CONVERTED``
@@ -1743,7 +1757,7 @@ Archivos: **334**.
      - Configuración
      - Python
      - No declarado en la cabecera
-     - ``pyproject.toml``, ``tests/documentation/test_documentation_build.py``, ``tests/tools/documentation/test_document_disposition.py``, ``tools/documentation/anchors.py``
+     - ``pyproject.toml``, ``tests/documentation/test_documentation_build.py``, ``tests/tools/documentation/test_document_disposition.py``
      - 0
      - 0
      - ``UPDATE``
@@ -1773,7 +1787,7 @@ Archivos: **334**.
      - Versión 1.0 sin estado de aprobación declarado en el documento
      - ``README.md``
      - 14
-     - 27
+     - 25
      - ``MOVE``
      - ``doc/engineering/development-case.rst``
      - ``CONVERTED``
@@ -1843,7 +1857,7 @@ Archivos: **334**.
      - Propuesta normativa de la instrucción ehangor 1.1.0 (§46 a §50), 2026-11-27, completada …
      - —
      - 6
-     - 12
+     - 14
      - ``MOVE``
      - ``doc/engineering/documentation-strategy.rst``
      - ``CONVERTED``
@@ -1911,7 +1925,7 @@ Archivos: **334**.
      - Índice
      - reStructuredText
      - No declarado en la cabecera
-     - ``README.md``, ``tests/tools/documentation/test_check_links.py``, ``tests/tools/documentation/test_compare_conversion.py``, ``tests/tools/documentation/test_convert_markdown.py``, ``tests/tools/documentation/test_document_disposition.py``, ``tests/tools/documentation/test_rst_standard.py``
+     - ``README.md``, ``tests/tools/documentation/test_check_links.py``, ``tests/tools/documentation/test_document_disposition.py``, ``tests/tools/documentation/test_rst_standard.py``
      - 2
      - 9
      - ``UPDATE``
@@ -2032,832 +2046,20 @@ Archivos: **334**.
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``knowledge-base/references/clean-code-guidelines/README.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/README.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 3
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/README.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/design-pattern/composition.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/design-pattern/composition.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/design-pattern/composition.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/glossary/availability.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/glossary/availability.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/glossary/availability.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/glossary/case.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/glossary/case.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/glossary/case.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/glossary/cognitive.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/glossary/cognitive.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/glossary/cognitive.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/glossary/cohesion.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/glossary/cohesion.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 1
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/glossary/cohesion.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/glossary/coupling.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/glossary/coupling.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 1
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/glossary/coupling.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/glossary/dependability.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/glossary/dependability.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/glossary/dependability.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/glossary/efficiency.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/glossary/efficiency.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/glossary/efficiency.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/glossary/extendability.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/glossary/extendability.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/glossary/extendability.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/glossary/extensibility-extendability.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/glossary/extensibility-extendability.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/glossary/extensibility-extendability.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/glossary/extensibility.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/glossary/extensibility.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/glossary/extensibility.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/glossary/fragility.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/glossary/fragility.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/glossary/fragility.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/glossary/immobility.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/glossary/immobility.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/glossary/immobility.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/glossary/maintainability.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/glossary/maintainability.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/glossary/maintainability.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/glossary/portability.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/glossary/portability.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/glossary/portability.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/glossary/readability.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/glossary/readability.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/glossary/readability.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/glossary/refactor.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/glossary/refactor.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/glossary/refactor.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/glossary/reliability.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/glossary/reliability.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/glossary/reliability.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/glossary/reusability.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/glossary/reusability.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/glossary/reusability.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/glossary/rigidity.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/glossary/rigidity.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/glossary/rigidity.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/glossary/robustness.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/glossary/robustness.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/glossary/robustness.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/glossary/scalability.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/glossary/scalability.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/glossary/scalability.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/glossary/usability.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/glossary/usability.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/glossary/usability.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/method/extraction.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/method/extraction.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 1
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/method/extraction.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/method/inversion.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/method/inversion.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 1
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/method/inversion.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/practise/assert.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/practise/assert.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/practise/assert.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/practise/boolean.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/practise/boolean.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/practise/boolean.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/practise/class.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/practise/class.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 2
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/practise/class.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/practise/clean.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/practise/clean.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/practise/clean.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/practise/comment.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/practise/comment.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 1
-     - 1
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/practise/comment.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/practise/documentation.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/practise/documentation.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/practise/documentation.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/practise/exception.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/practise/exception.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/practise/exception.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/practise/function.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/practise/function.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/practise/function.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/practise/magic.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/practise/magic.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/practise/magic.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/practise/naming.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/practise/naming.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 1
-     - 1
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/practise/naming.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/practise/nesting.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/practise/nesting.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 2
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/practise/nesting.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/practise/optimization.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/practise/optimization.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/practise/optimization.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/practise/order.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/practise/order.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/practise/order.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/practise/readability.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/practise/readability.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/practise/readability.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/practise/security.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/practise/security.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/practise/security.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/principle/aaa.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/principle/aaa.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 1
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/principle/aaa.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/principle/bduf.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/principle/bduf.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/principle/bduf.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/principle/bsr.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/principle/bsr.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/principle/bsr.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/principle/dip.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/principle/dip.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/principle/dip.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/principle/dry.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/principle/dry.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/principle/dry.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/principle/dtsttcpw.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/principle/dtsttcpw.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/principle/dtsttcpw.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/principle/first.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/principle/first.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/principle/first.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/principle/isp.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/principle/isp.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/principle/isp.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/principle/kiss.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/principle/kiss.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/principle/kiss.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/principle/lod.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/principle/lod.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/principle/lod.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/principle/ocp.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/principle/ocp.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/principle/ocp.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/principle/pola.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/principle/pola.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/principle/pola.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/principle/sod.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/principle/sod.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/principle/sod.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/principle/srp.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/principle/srp.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/principle/srp.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/principle/xp.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/principle/xp.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/principle/xp.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
-   * - ``knowledge-base/references/clean-code-guidelines/principle/yagni.md``
-     - Material de terceros: knowledge-base/references/clean-code-guidelines/principle/yagni.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 0
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/clean-code-guidelines/principle/yagni.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
    * - ``knowledge-base/references/index.rst``
-     - Material de terceros: Material de referencia
+     - Material de referencia: identidad, procedencia e inventario del material de terceros de ``reference-material/``, con enlaces a sus archivos originales
      - Índice
      - reStructuredText
-     - Material de terceros
+     - Vigente (1.4.0 §128; ADR-0040)
      - —
-     - 4
-     - 2
+     - 7
+     - 3
      - ``UPDATE``
      - ``doc/knowledge-base/references/index.rst``
      - ``CONVERTED``
-     - Índice propio del material de terceros: se traslada, se convierte y su ``toctree`` se revisa (1.3.0 §75; estrategia §13); el material que indexa no se convierte
-     - Está dentro de ``THIRD_PARTY_MATERIAL``: sus avisos se apartan como de terceros y no hacen fallar la construcción
-     - Construcción con ``-W``: 0 huérfanos
-   * - ``knowledge-base/references/naming-principles/clean-code-naming-principles.md``
-     - Material de terceros: knowledge-base/references/naming-principles/clean-code-naming-principles.md
-     - Material de terceros
-     - Markdown
-     - Material de terceros
-     - —
-     - 5
-     - 0
-     - ``MOVE``
-     - ``doc/knowledge-base/references/naming-principles/clean-code-naming-principles.md``
-     - ``NONE``
-     - Material de terceros: se traslada sin convertir (1.3.0 §80; estrategia §2)
-     - —
-     - Construcción con ``-W``
+     - 1.4.0 §128 (ADR-0040): los 58 documentos de terceros salen de ``doc/`` a ``reference-material/`` sin modificarse y dejan de tener fila en esta matriz, que cubre la raíz documental; esta página propia los identifica y enlaza con ``:download:``
+     - Los enlaces internos absolutos del material no resuelven (como antes); un traslado de ``reference-material/`` rompe sus ``:download:``, que detectan la construcción con ``-W`` y ``check_links``
+     - Construcción con ``-W``; ``check_links`` (rol ``:download:``)
    * - ``knowledge-base/research/applicability-matrix.rst``
      - Registrar, para cada fundamento, estándar, plantilla, técnica, procedimiento, producto de trabajo, verificador o mecanismo de las referencias, si ehangor …
      - Canónica
@@ -3292,20 +2494,20 @@ Archivos: **334**.
      - Índice: se traslada, se convierte y su ``toctree`` se revisa (1.3.0 §75; estrategia §13)
      - Documentos huérfanos
      - Construcción con ``-W``: 0 huérfanos
-   * - ``project-management/succession/predecessor-inventory.md``
+   * - ``project-management/succession/predecessor-inventory.rst``
      - Inventario del predecesor y matriz de disposición
      - Registro histórico
-     - Markdown
-     - No declarado en la cabecera
+     - reStructuredText
+     - Registro histórico de la 1.0.0 (generador retirado en la 1.3.0)
      - —
      - 6
      - 0
      - ``MOVE``
-     - ``doc/project-management/succession/predecessor-inventory.md``
-     - ``NONE``
-     - Registro histórico generado por ``tools/research/predecessor_disposition.py``, que solo escribe Markdown y lee el árbol sucesor: se traslada sin convertir ni regenerar (estrategia §14)
+     - ``doc/project-management/succession/predecessor-inventory.rst``
+     - ``CONVERTED``
+     - Registro histórico generado por ``predecessor_disposition.py`` (retirado; recuperable en ``951c7cf``): convertido a RST sin regenerar en la 1.4.0 (§127) con ``convert_markdown``; comparación estructural equivalente (``quality/experiments/predecessor-inventory-conversion.json``)
      - —
-     - Construcción con ``-W``; enlaces del verificador
+     - Construcción con ``-W``; enlaces del verificador; ``compare_conversion`` (evidencia)
    * - ``project-management/succession/provenance-baseline.rst``
      - Identificar con evidencia el estado heredado del predecesor y lo que pasó, se transformó o se excluyó al establecer ehangor.
      - Registro histórico
@@ -3628,6 +2830,20 @@ Archivos: **334**.
      - Evidencia estructurada de la preparación del traslado (1.3.0 §57 a §62): se traslada sin convertir (§80)
      - —
      - Enlaces desde la estrategia documental resueltos
+   * - ``quality/experiments/predecessor-inventory-conversion.json``
+     - Comparación estructural de la conversión del inventario del predecesor a RST (1.4.0 §127)
+     - Evidencia
+     - JSON
+     - Medido sobre ``14c5642`` (1.4.0)
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/quality/experiments/predecessor-inventory-conversion.json``
+     - ``NONE``
+     - Evidencia estructurada; no se edita
+     - Ninguno
+     - Registro de ``compare_conversion --json``
    * - ``quality/experiments/requirements-qualification-linux.json``
      - Resultados en bruto de un experimento
      - Evidencia
@@ -3754,6 +2970,20 @@ Archivos: **334**.
      - Evidencia estructurada: se traslada con su documento sin convertir ni editar (1.3.0 §80)
      - —
      - Enlaces desde su documento resueltos
+   * - ``quality/experiments/technical-literals.json``
+     - Literales técnicos de la fuente RST frente al sitio construido y recuperación de literales anidados (1.4.0 §131)
+     - Evidencia
+     - JSON
+     - Medido en la 1.4.0 con ``tools/experiments/technical_literals.py``
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/quality/experiments/technical-literals.json``
+     - ``NONE``
+     - Evidencia estructurada; no se edita
+     - Ninguno
+     - Registro de ``technical_literals.py --output``
    * - ``quality/index.rst``
      - Índice de quality
      - Índice
@@ -4684,7 +3914,7 @@ Archivos: **334**.
      - reStructuredText
      - Estándar propuesto, establecido en la instrucción ehangor 1.2.0 (§57 y §58)
      - —
-     - 3
+     - 4
      - 3
      - ``MOVE``
      - ``doc/standards/references-and-external-research.rst``
@@ -4713,7 +3943,7 @@ Archivos: **334**.
      - Estándar propuesto, establecido en la instrucción ehangor 1.2.0 (§93)
      - ``tools/documentation/rst_reader.py``
      - 6
-     - 5
+     - 7
      - ``MOVE``
      - ``doc/standards/rst-representation.rst``
      - ``CONVERTED``

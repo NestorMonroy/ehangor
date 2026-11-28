@@ -113,7 +113,7 @@ CHECKS: tuple[tuple[str, tuple[list[str], ...]], ...] = (
 )
 
 
-TOOLS = ("ruff", "mypy", "import-linter", "sphinx", "furo", "myst-parser", "pytest")
+TOOLS = ("ruff", "mypy", "import-linter", "sphinx", "furo", "pytest")
 
 
 def git_output(*arguments: str) -> str | None:

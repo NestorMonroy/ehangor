@@ -388,5 +388,5 @@ Licencias
      - El manifiesto de la build de ffmpeg registra su licencia (LGPL) y la referencia al código fuente de la build exacta, y la build obtenida incluye el texto de la LGPL, verificado por SHA-256 (revisado por ADR-0038; antes, en ``vendor/ffmpeg/``)
      - :doc:`ADR-0018 </architecture/decisions/adr-0018-ffmpeg-build-selection>`, :doc:`ADR-0038 </architecture/decisions/adr-0038-ffmpeg-outside-the-repository>`
    * - SUP-L03
-     - Todo material incluido en el repositorio tiene su distribución confirmada (cumplido para el material de referencia, hoy en ``doc/knowledge-base/references/``)
+     - Todo material incluido en el repositorio tiene su distribución confirmada (cumplido para el material de referencia, hoy en ``reference-material/``, ADR-0040)
      - :doc:`ADR-0007 </architecture/decisions/adr-0007-project-license-unlicense>`, :doc:`ADR-0025 </architecture/decisions/adr-0025-reference-material-distribution>`
