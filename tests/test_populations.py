@@ -107,7 +107,7 @@ def test_a_run_reports_each_population_and_the_deselected_conditions(
     assert "test populations" in result.stdout
     summary = json.loads(output.read_text("utf-8"))
     assert summary["markexpr"] == "not windows and not network"
-    assert summary["populations"]["governance"]["passed"] == 6
+    assert summary["populations"]["governance"]["passed"] == 13
     assert summary["populations"]["product"]["passed"] == 4
     assert summary["populations"]["product"]["deselected"] == 1
     assert summary["deselected_by_condition"]["network"] == {"product": 1}

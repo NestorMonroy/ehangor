@@ -44,3 +44,46 @@ def test_each_broken_rule_is_reported_with_exit_code_1(
 
     assert result.returncode == 1
     assert problem in result.stdout
+
+
+@pytest.mark.parametrize(
+    "trailer",
+    [
+        "Co-Authored-By: Someone <someone@example.com>",
+        "Claude-Session: https://example.com/session",
+        "Signed-off-by: Someone <someone@example.com>",
+        "Some-Other-Trailer: value",
+    ],
+)
+def test_a_trailer_is_rejected(tmp_path: Path, trailer: str) -> None:
+    result = check(VALID_MESSAGE + "\n" + trailer + "\n", tmp_path)
+
+    assert result.returncode == 1
+    assert "trailers are not allowed" in result.stdout
+
+
+def test_a_body_line_with_a_colon_is_not_a_trailer(tmp_path: Path) -> None:
+    message = "Subject here\n\nThe reason: the queue lost a job.\nNo-trailer-here\n"
+
+    assert check(message, tmp_path).returncode == 0
+
+
+@pytest.mark.parametrize("content", [None, b"\xff\xfe\xfa"], ids=["missing", "binary"])
+def test_an_unreadable_message_gives_no_verdict(
+    tmp_path: Path, content: bytes | None
+) -> None:
+    message_file = tmp_path / "message.txt"
+    if content is not None:
+        message_file.write_bytes(content)
+
+    result = subprocess.run(
+        [sys.executable, str(SCRIPT), str(message_file)],
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=30,
+    )
+
+    assert result.returncode == 2
+    assert "no verdict" in result.stderr
+    assert "Traceback" not in result.stderr
