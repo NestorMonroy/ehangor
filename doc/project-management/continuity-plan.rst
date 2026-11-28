@@ -571,3 +571,68 @@ Cada pendiente remite a su registro canónico; esta tabla no crea un segundo sis
 **Medición (2026-11-28, clon de trabajo de la coordinación):** la build gestionada ocupa ``third_party/ffmpeg/n9.0.2-39-g7adfbe40dc-win64-lgpl-shared/`` (149 MB) **dentro del árbol del repositorio**; Git solo versiona ``third_party/ffmpeg/SOURCE.md`` (``git ls-files third_party``) y excluye la build por ``.gitignore`` (``git check-ignore -v``: regla ``/third_party/ffmpeg/*/``, línea 23). La exclusión no la saca del árbol: es una **divergencia** respecto de la dirección del §117 (los binarios fuera del árbol fuente).
 
 **Evaluación de una resolución acotada.** El producto resuelve la build en ``project_root()/third_party/ffmpeg/<build>`` (``ehangor/command_line/composition_root.py``, función ``managed_ffmpeg_directory``) y ``scripts/acquire_ffmpeg.py`` la instala ahí (ADR-0038). Moverla fuera del árbol (por ejemplo, a la carpeta de caché del usuario, como ``tools.documentation.diagrams.acquire_plantuml`` hace con el JAR de PlantUML) cambia la ruta que resuelve el producto y la de la adquisición, y obliga a revisar ADR-0038 y las pruebas de resolución: es un cambio de comportamiento del producto, aunque pequeño, que la 1.3.0 no autoriza (§116: no modificar el comportamiento funcional). **No se cambia en esta ejecución.** Alternativa recomendada para una instrucción que lo autorice: resolver la build en una carpeta de datos del usuario fuera del repositorio, conservando el manifiesto versionado, la verificación por SHA-256, la idempotencia y la opción ``ffmpeg_path``; con una regla de transición que use la ubicación antigua si existe. Procedencia, integridad, idempotencia, licencias y pruebas no cambian en la 1.3.0 (``git diff b257475 -- ehangor scripts third_party``: solo la línea de enlace de ``SOURCE.md`` y un comentario de ``scripts/windows/validation_campaign.ps1``, que el traslado documental exigía; ``ehangor/`` sin cambios).
+
+.. _project-management-continuity-plan-12-2-frontera-de-continuacion:
+
+12.2 Frontera de continuación
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La identidad de la ejecución (configuraciones, agentes, auditorías, incidencias, evidencia) está en el :doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.3.0 y §9; el cumplimiento por obligación, en la :doc:`matriz de cumplimiento </project-management/compliance-matrix>` (``I130-…``).
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Aspecto
+     - Estado al cerrar la 1.3.0
+     - Autoridad
+   * - Hecho
+     - Raíz documental única ``doc/`` sin ``source/``, con ``Makefile`` y ``make.bat``; 178 documentos propios en RST con preservación verificada (comparación estructural ``EQUIVALENT``, auditorías por lotes y auditoría integral); lectores, generadores y verificadores sobre la población real en RST; condiciones R1, R2, R3, R6 y R15 integradas en el gate ``docs`` y R14 al convertir; prerenderizado de PlantUML con JAR verificado y detección de imágenes de error (DN-08 resuelta); política de reutilización de referencias reconciliada; DN-01 a DN-07 reconciliadas por condición; dirección ``FR-0001`` y criterios de identidad de BR; criterio terminológico CM14; obligaciones de la 1.3.0 en la matriz y reconciliación focalizada de las históricas
+     - :doc:`Estrategia documental </engineering/documentation-strategy>`, §19 a §22; :doc:`inventario de mecanismos </engineering/mechanism-inventory>`, §12 y §15; :doc:`normativa </standards/index>`, §5 y §11
+   * - Pendiente
+     - Revisión documental registrada con CM14 (I110-03b); parciales de análisis, requisitos e investigación de instrucciones anteriores; I111-90 como agregado conocido; textos de enlace que nombran el archivo ``.md`` anterior (mejora opcional); un glosario con ``:term:`` cuando el análisis aporte términos definidos (estrategia documental, §12); sustituir modelos UML formales por PlantUML cuando se trabajen (§92: no obligatorio)
+     - Matriz; estrategia documental
+   * - Bloqueos
+     - Borrado de las cuatro ramas remotas integradas (H-37; HTTP 403, comprobado de nuevo en la 1.3.0); la protección de ramas (DN-09) requiere una credencial con permisos de administración que el entorno no tiene
+     - :doc:`Registro de ramas </project-management/repository-branches>`, §6; normativa, DN-09
+   * - Decisiones del Responsable
+     - Aprobación de cada estándar (DN-01 a DN-07, reconciliadas por condición, sin aprobación conjunta); DN-09 (crear el *ruleset* recomendado); catálogo de requisitos de stakeholder (modelo de productos, §27.3: se recomienda crearlo con el análisis de la 1.4.0); identidad de una BR ante un cambio sustancial (§27.2); ubicación de la build de FFmpeg fuera del árbol (§12.1); las heredadas (PR-01 a PR-07, D-25 a D-28)
+     - Normativa, §11; modelo de productos, §27
+   * - Expresamente diferido
+     - E3, implementación móvil, interfaces gráficas, motor multimedia, campaña general de Windows, arquitectura técnica futura, reconciliación semántica de los FR preliminares (I100-33 sigue abierto por ello)
+     - Instrucción 1.3.0, §6
+   * - Condiciones para reanudar
+     - Clonar, ``uv sync``, ``uv run python -m tools.repository.git_hooks install``, partir de ``develop``; las siete verificaciones en verde; documentación en ``doc/`` (``uv run make -C doc html``)
+     - Estándar de Git
+
+.. _project-management-continuity-plan-12-3-preparacion-para-la-1-4-0:
+
+12.3 Preparación para la 1.4.0 (1.3.0, §2, §156)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La 1.4.0 corresponde al análisis del negocio y del dominio (objetivos, propuesta de valor, modelo comercial, stakeholders, necesidades, actores, procesos, contexto, capacidades, modelo conceptual, diccionario, estados, interacciones, requisitos de negocio y de stakeholders).
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Condición
+     - Estado
+     - Evidencia o brecha
+   * - Documentación reorganizada en su raíz y formato canónicos, sin autoridades duplicadas
+     - Cumplida
+     - Estrategia documental, §22; auditoría integral (registro de ejecuciones, §9)
+   * - Mecanismos de verificación de requisitos, cumplimiento, enlaces y navegación operativos sobre RST
+     - Cumplida
+     - Siete verificaciones en verde; ``--write`` sin cambios
+   * - Plantillas y contratos para los productos del análisis (requisito de negocio, de stakeholder, caso de uso, regla, decisión, hallazgo)
+     - Cumplida para su uso; el contrato del requisito de stakeholder tiene dos campos delimitados por una decisión
+     - Modelo de productos, §21 y §27.3; plantillas
+   * - Dirección de identificadores y de identidad para requisitos nuevos
+     - Cumplida (``FR-0001``; criterios de BR)
+     - Estándar de requisitos, RQ12 y RQ13
+   * - Decisiones del Responsable pendientes
+     - No bloquean el análisis: afectan a la aprobación de normas, a la creación de un catálogo (que puede decidirse al empezar) y a ámbitos excluidos
+     - §12.2
+
+**Determinación:** existen condiciones suficientes para comenzar la 1.4.0: la infraestructura documental ya no condiciona el análisis, y lo pendiente no lo bloquea. Al empezar conviene decidir si se crea el catálogo de requisitos de stakeholder (§27.3) y, si se usarán, aprobar las normas que gobiernan los nuevos productos. **No se inicia la 1.4.0.** La determinación la contrasta la verificación independiente de esta ejecución (registro de ejecuciones, §9).
