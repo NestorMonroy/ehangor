@@ -931,7 +931,7 @@ Registro único de la transición y de las instrucciones posteriores. No es un s
      - Propuesta de ajuste de la tabla de relaciones de las necesidades al coordinador (:ref:`StReq, §3 <requirements-stakeholder-requirements-3-necesidades-sin-requisito-de-stakeholder>`)
    * - H-46
      - Hallazgo
-     - Huecos y contradicciones de cobertura: 4 capacidades sin necesidad, relaciones contradictorias entre objetivos, BReq, capacidades e interesados, procesos sin relación con capacidades ni con conceptos
+     - Huecos y contradicciones de cobertura (reconciliados con la configuración integrada de la 1.4.0): 1 capacidad aprobada sin necesidad (C06) y la candidata C19; relaciones contradictorias entre objetivos, BReq, capacidades e interesados
      - Propuestas a sus propietarios (§9)
    * - H-47
      - Contradicción
@@ -961,7 +961,7 @@ Registro único de la transición y de las instrucciones posteriores. No es un s
 8. Relaciones prioritarias (instrucción ehangor 1.4.0)
 ------------------------------------------------------
 
-Las trece relaciones del §112 de la instrucción 1.4.0, con los siete elementos del §113. Se declaran por **tipo de relación**: las instancias están en la autoridad que las declara (columna «Evidencia») y aquí no se repiten. Se reutiliza el :ref:`catálogo de relaciones <knowledge-base-traceability-semantic-relations-1-catalogo>`; donde no tiene nombre para la relación, se dice y se propone el extremo, sin crear una relación nueva. «Sin verificador» significa que ningún mecanismo comprueba la relación; «documental» que solo la protegen los enlaces. Ninguna relación se ha creado por coincidencia textual (§113): donde dos artefactos solo comparten casos de uso, la relación figura como **no declarada**.
+Las trece relaciones del §112 de la instrucción 1.4.0, con los siete elementos del §113. Se declaran por **tipo de relación**: las instancias están en la autoridad que las declara (columna «Evidencia») y aquí no se repiten. Se reutiliza el :ref:`catálogo de relaciones <knowledge-base-traceability-semantic-relations-1-catalogo>`; donde no tiene nombre para la relación, se dice y se propone el extremo, sin crear una relación nueva. «Sin verificador» significa que ningún mecanismo comprueba la relación; «documental» que solo la protegen los enlaces. Ninguna relación se ha creado por coincidencia textual (§113): donde dos artefactos solo comparten casos de uso, la relación figura como **no declarada**. *Reconciliación tras la integración de la 1.4.0:* los §8 a §11 se contrastaron de nuevo con las autoridades integradas (objetivos, interesados y necesidades, procesos, capacidades y modelo conceptual); las afirmaciones que ya no eran ciertas se corrigieron en su fila.
 
 .. list-table::
    :header-rows: 1
@@ -980,7 +980,7 @@ Las trece relaciones del §112 de la instrucción 1.4.0, con los siete elementos
      - Desde el objetivo (columna «Fuente»)
      - Los objetivos citan los criterios de éxito y la propuesta de valor
      - :ref:`Objetivos, §1 <business-business-objectives-1-catalogo>`; :ref:`visión, §12 <product-vision-7-criterios-de-exito>`
-     - Declarada; sin verificador. OBJ-05 («procesar») no recoge la organización, que la visión 2.0 incluye en la identidad y que NEED-04 atribuye a OBJ-05
+     - Declarada; sin verificador. OBJ-05 recoge ya la organización y el procesamiento (objetivos, §1)
    * - Necesidades y objetivos
      - ``NEED-NN`` → ``OBJ-NN``
      - La necesidad explica por qué existe el objetivo; propuesta: extremo nuevo de ``JUSTIFIES``
@@ -994,7 +994,7 @@ Las trece relaciones del §112 de la instrucción 1.4.0, con los siete elementos
      - En los dos sentidos (columna «Necesidades» del interesado y «Interesado» de la necesidad)
      - Una necesidad sin interesado no es entrada válida de ningún requisito
      - :ref:`Interesados <business-stakeholders-and-needs-2-interesados>`; :ref:`necesidades <business-stakeholders-and-needs-4-necesidades>`
-     - Declarada; **contradicción:** NEED-11 cita a SH-07 y la fila de SH-07 dice que no tiene necesidades
+     - Declarada en los dos sentidos y coherente: SH-07 cita NEED-11 en su parte de respeto de los controles, que es una restricción (§9)
    * - Objetivos y capacidades
      - ``OBJ-NN`` → ``C<nn>``
      - Sin relación directa: la capacidad ``SATISFIES`` un BReq que el objetivo ``JUSTIFIES`` (corrección de la 1.2.0 en el catálogo)
@@ -1004,25 +1004,25 @@ Las trece relaciones del §112 de la instrucción 1.4.0, con los siete elementos
      - Declarada de forma indirecta; columna verificada como documental en la matriz
    * - Capacidades y procesos
      - ``C<nn>`` ↔ ``P<n>``
-     - Sin nombre en el catálogo
-     - —
-     - —
-     - Ninguna: los dos modelos citan casos de uso, pero ninguno cita al otro
-     - **No declarada**; derivarla de los UC comunes sería una relación por coincidencia
+     - El proceso se apoya en la capacidad; sin nombre en el catálogo
+     - Desde el proceso (fila «Capacidades» de su contrato)
+     - Cada proceso nombra las capacidades que usa
+     - :ref:`Procesos, §2 <analysis-processes-2-contratos>`
+     - Declarada (1.4.0); sin verificador. *Corrección tras la integración:* la versión anterior de esta fila decía «no declarada»
    * - Procesos y conceptos
      - ``P<n>`` → concepto
-     - Sin nombre en el catálogo
-     - —
-     - —
-     - Ninguna en los procesos ni en el modelo conceptual
-     - **No declarada**; el examen de las reglas relaciona procesos con reglas (:ref:`reglas, §6.4 <requirements-business-rules-64-reglas-y-modelo-conceptual>`), no con conceptos
+     - El concepto interviene en el proceso; sin nombre en el catálogo
+     - Desde el concepto (campo «Contexto» de su contrato)
+     - Cada concepto declara los procesos en los que interviene
+     - :ref:`Modelo conceptual, §4 <analysis-domain-model-4-contratos-de-concepto>`
+     - Declarada (1.4.0); sin verificador. *Corrección tras la integración:* la versión anterior de esta fila decía «no declarada»
    * - Conceptos y reglas de negocio
      - Concepto ← ``BR-NN``
      - La regla define el concepto o lo restringe; la navegación del §2 la llama «reglas de tipo hecho»
      - Desde el concepto (modelo conceptual) y desde la regla (examen de la 1.4.0)
      - BABOK 10.9.3: las reglas requieren un glosario de los conceptos
      - :ref:`Modelo conceptual, §2 <analysis-domain-model-2-conceptos>`; :ref:`reglas, §6.4 <requirements-business-rules-64-reglas-y-modelo-conceptual>`
-     - Declarada; 6 grupos de conceptos usados por las reglas no están en el modelo conceptual (propuestos al análisis del dominio)
+     - Declarada; tras reconciliar los nombres con el modelo conceptual y el diccionario, tres grupos de conceptos que usan las reglas siguen sin entrada (unidad de almacenamiento, credencial como entrada propia, dependencias multimedia)
    * - Necesidades y BReq
      - ``NEED-NN`` → ``BReq-NN``
      - Propuesta: extremo nuevo de ``JUSTIFIES``
@@ -1089,19 +1089,19 @@ Cada ausencia se investigó en la autoridad correspondiente; ninguna se completa
      - Cómo se obtuvo
      - Disposición
    * - Objetivos sin justificación
-     - Ninguno: los 5 tienen fuente y al menos una necesidad. OBJ-03, OBJ-04 y OBJ-05 sin medida; el enunciado de OBJ-05 no recoge la organización (NEED-04)
+     - Ninguno: los 5 tienen fuente y al menos una necesidad. OBJ-03, OBJ-04 y OBJ-05 sin medida
      - Objetivos, §1; tabla de relaciones de las necesidades
      - Propuesta al agente ``business``
    * - Necesidades sin interesado
-     - Ninguna. NEED-06 se atribuye a SH-01, pero la tabla de relaciones dice que ningún interesado la ha expresado; NEED-11 cita a SH-07, cuya fila no tiene necesidades
+     - Ninguna. NEED-06 se atribuye a SH-01, pero la tabla de relaciones dice que ningún interesado la ha expresado. SH-07 y NEED-11 se citan mutuamente
      - Necesidades, §4 y §6; interesados, §2
      - Propuesta al coordinador
    * - Capacidades sin necesidad
-     - 4 de 18: C02 (información complementaria), C06 (configuración), C12 (portabilidad), C14 (modificación y suscripciones)
-     - Columna «Capacidades» de la tabla de relaciones frente al modelo de capacidades
+     - 1 de las 18 aprobadas: C06 (configuración). La candidata C19 (reproducción y consulta) tampoco tiene necesidad ni requisito de negocio (visión, §13.3). C02, C12 y C14 tienen necesidad en la tabla de relaciones desde la integración de la 1.4.0
+     - Columna «Capacidades» de la tabla de relaciones frente al modelo de capacidades (configuración integrada)
      - Propuesta al agente ``business`` y al coordinador; no se asigna una necesidad por deducción
    * - Conceptos sin responsabilidad
-     - «Contenido (media key)» y «Sitio» solo tienen la definición del vocabulario, sin regla ni caso de uso que les dé responsabilidad (A-04 abierta para «Sitio»); 6 grupos de conceptos que usan las reglas no están en el modelo
+     - Ninguno en el modelo conceptual: cada concepto tiene su campo «Responsabilidad» (DC-01 Contenido, por BR-32; DC-02 Sitio, por BR-01, BR-03, BR-41 y UC-11). A-04 sigue abierta para «Sitio». Tres grupos de conceptos que usan las reglas no tienen entrada en el diccionario (reglas, §6.4)
      - Modelo conceptual, §2; reglas, §6.4
      - Propuesta al agente ``domain``
    * - Reglas sin contexto
@@ -1113,7 +1113,7 @@ Cada ausencia se investigó en la autoridad correspondiente; ninguna se completa
      - Especificaciones; matriz del §3; catálogo de FR
      - Entrada para la 1.5.0 (§10)
    * - Relaciones contradictorias
-     - Ciclo de vida del job y estados del resultado del análisis §13.13 frente a las reglas, los UC y el código (H-47, H-49); UC-42 frente a BR-55 (H-48); BReq-07 ← OBJ-01 frente a NEED-07 → OBJ-05; C09 → BReq-02 (capacidades) frente a NEED-07 → C09 → BReq-07 (necesidades); NEED-11 ↔ SH-07; BR-46 frente a BR-54 (elegibilidad, BRF-06); BReq-06 frente a la visión, §9 (colecciones)
+     - Ciclo de vida del job y estados del resultado del análisis §13.13 frente a las reglas, los UC y el código (H-47, H-49); UC-42 frente a BR-55 (H-48); BReq-07 ← OBJ-01 frente a NEED-07 → OBJ-05 (la relación de NEED-07 con OBJ-01 es una alternativa propuesta al Responsable en los :doc:`objetivos </business/business-objectives>`, §8, no una decisión); C09 → BReq-02 (capacidades) frente a NEED-07 → C09 → BReq-07 (necesidades); BR-46 frente a BR-54 (elegibilidad, BRF-06); BReq-06 frente a la visión, §9 (colecciones)
      - Comparación de las autoridades citadas
      - Propuestas a sus propietarios
    * - Pendientes de análisis
@@ -1194,7 +1194,7 @@ La 1.4.0 **no inicia** la reconciliación semántica general de los requisitos. 
 2. Reformulación o división de BReq-02, BReq-04, BReq-05 y BReq-06 (:ref:`BReq, §4.2 <requirements-business-requirements-4-reconciliacion-1-4-0>`), o su confirmación tal como están.
 3. Validación o asunción explícita de NEED-04 a NEED-07 (de ellas dependen StReq-04 a StReq-06, BReq-06 y los 31 FR de UC-33 a UC-40).
 4. Resolución de D-25 a D-28 para las reglas, UC y FR que dependen de ellas (§11).
-5. Modelo conceptual reconciliado (agente ``domain`` de la 1.4.0), con las ambigüedades de «procedencia», «perfil», «medio» y «contenido».
+5. Decisiones pendientes del modelo conceptual de la 1.4.0 (Q1 a Q8 del :ref:`modelo conceptual, §9 <analysis-domain-model-9-decisiones-pendientes>`) y de las ambigüedades abiertas (A-04, A-05, A-10, A-13); el modelo y el diccionario del dominio ya existen y la 1.5.0 debe usar sus nombres.
 6. Identificadores canónicos de los FR (``FR-0001``, :ref:`modelo de productos, §27.1 <knowledge-base-methodology-work-product-model-271-formato-del-identificador-canonico-de-los-fr>`) y atomización (H-20, H-27, H-34).
 7. Reconocimiento de ``StReq-NN``, ``NEED-NN`` y ``SH-NN`` por el verificador de identificadores, si se quiere verificar la trazabilidad nueva.
 
@@ -1337,7 +1337,7 @@ Lectura (§110):
      - 4 · pendientes
    * - UC-16
      - aceptado
-     - Ninguna explícita (sirve al Mantenedor, SH-03)
+     - Ninguna explícita: C11 se relaciona con NEED-03, que justifica UC-01 y no un informe para el Mantenedor (SH-03)
      - VoiceStudio, Seal, campaña T42
      - Justificación poco clara
      - —
@@ -1379,9 +1379,9 @@ Lectura (§110):
      - 1 · pendientes
    * - UC-22
      - aceptado
-     - Ninguna (portabilidad)
+     - NEED-02, NEED-07 (a través de C12, tabla de relaciones); relación con BReq-01 débil (BReq, §4.1)
      - Seal; revisión de exclusiones
-     - Justificación poco clara
+     - Alineado; necesidad inferida
      - D-16, D-21
      - 5 · pendientes
    * - UC-23
@@ -1393,7 +1393,7 @@ Lectura (§110):
      - 2 · pendientes
    * - UC-24
      - aceptado
-     - NEED-01 (inferida); capacidad C02 sin necesidad
+     - NEED-01 (a través de C02, tabla de relaciones)
      - yt-dlp, YTDownload-2026, Seal, Kannagi
      - Alineado; necesidad inferida
      - D-15, D-16
@@ -1428,23 +1428,23 @@ Lectura (§110):
      - 2 · pendientes
    * - UC-29
      - aceptado
-     - NEED-01 (inferida); C14 sin necesidad
+     - NEED-01 (a través de C14, tabla de relaciones)
      - YTDLnis y otras referencias
      - Alineado; necesidad inferida
      - Diseño anti-inanición (BR-46)
      - 4 · pendientes
    * - UC-30
      - aceptado
-     - Ninguna explícita; C14 sin necesidad
+     - NEED-01 (a través de C14, tabla de relaciones)
      - NewPipe, GreenTuber, YTDLnis, VidBee
-     - Justificación poco clara
+     - Alineado; necesidad inferida
      - —
      - 3 · pendientes
    * - UC-31
      - aceptado
-     - Ninguna explícita; C14 sin necesidad
+     - NEED-01 (a través de C14, tabla de relaciones)
      - NewPipe, GreenTuber, YTDLnis, VidBee
-     - Justificación poco clara
+     - Alineado; necesidad inferida
      - —
      - 5 · pendientes
    * - UC-32
@@ -1532,7 +1532,7 @@ Lectura (§110):
      - Clonación de voz (visión, §13.3); D-28
      - 1 · pendientes
 
-**Recuento:** 16 alineados, 9 alineados con necesidad inferida, 5 alineados con la dirección y necesidad hipotética, 4 de justificación poco clara (UC-16, UC-22, UC-30, UC-31), 1 potencialmente insuficiente (UC-25), 6 que requieren revisión (UC-37, UC-38, UC-40, UC-41, UC-42, UC-43) y 2 retirados. Ninguno se propone retirar: la lectura es una entrada para la 1.5.0.
+**Recuento** (reconciliado con la tabla de relaciones integrada): 16 alineados, 12 alineados con necesidad inferida, 5 alineados con la dirección y necesidad hipotética, 1 de justificación poco clara (UC-16), 1 potencialmente insuficiente (UC-25), 6 que requieren revisión (UC-37, UC-38, UC-40, UC-41, UC-42, UC-43) y 2 retirados. Ninguno se propone retirar: la lectura es una entrada para la 1.5.0.
 
 11.2 Requisitos funcionales
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1557,8 +1557,8 @@ Los 133 FR derivan de los pasos del flujo básico (``FR-NN.S``) y heredan la jus
      - Reglas con mecanismos técnicos y de Windows (BRF-01, BRF-03) que los FR heredarían al especificarse
    * - UC-15 a UC-32 (salvo UC-17)
      - 48 pendientes
-     - Necesidades inferidas en su mayoría; D-1, D-7, D-13, D-16, D-19, D-21, D-27; BR-29 a BR-40, BR-43 a BR-53
-     - UC-16, UC-22, UC-30 y UC-31 sin necesidad (§11.1); C02, C06, C12 y C14 sin necesidad (§9); UC-32 depende de los canales (D-27)
+     - Necesidades inferidas en su mayoría, a través de las capacidades; D-1, D-7, D-13, D-16, D-19, D-21, D-27; BR-29 a BR-40, BR-43 a BR-53
+     - UC-16 de justificación poco clara (§11.1); C06 sin necesidad (§9); UC-32 depende de los canales (D-27)
    * - UC-33 a UC-39
      - 30 pendientes
      - NEED-05 (hipótesis); OBJ-05 sin medida; D-28; BR-55 aprobada solo en su orientación; C16; P5
