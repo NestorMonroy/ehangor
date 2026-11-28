@@ -18,7 +18,7 @@ La conversión a RST exige que el verificador tenga un lector RST que produzca e
 2. Alcance y excepciones
 ------------------------
 
-Se aplica a los documentos propios de la raíz documental (``doc/`` desde la instrucción 1.3.0) cuando estén en RST. **No se convierten** y conservan su formato (instrucción 1.2.0, §93):
+Se aplica a los documentos de la raíz documental (``doc/`` desde la instrucción 1.3.0). **Desde la 1.4.0 (§125 a §131) la raíz documental es solo RST**: 0 documentos Markdown, propios o de terceros, y MyST fuera de la construcción (R16; :doc:`ADR-0040 </architecture/decisions/adr-0040-reference-material-outside-the-documentation>`). **No se convierten** y conservan su formato (instrucción 1.2.0, §93), fuera de la raíz documental o con un formato que no es narrativo:
 
 .. list-table::
    :header-rows: 1
@@ -28,7 +28,7 @@ Se aplica a los documentos propios de la raíz documental (``doc/`` desde la ins
      - Ejemplos
      - Motivo
    * - Material de terceros
-     - ``knowledge-base/references/``
+     - ``reference-material/`` (fuera de ``doc/`` desde la 1.4.0; lo presenta :doc:`material de referencia </knowledge-base/references/index>`)
      - No es documentación propia; no se modifica
    * - Archivos que lee la plataforma
      - ``README.md``, ``LICENSE``
@@ -139,8 +139,12 @@ Las etiquetas están en minúsculas, en inglés y en *kebab-case*. **Solo se eti
    * - A un archivo del repositorio fuera de la raíz documental
      - Ruta literal entre comillas invertidas dobles
      - No se enlaza con una ruta relativa que dependa de la profundidad
+   * - A un archivo del material de terceros (``reference-material/``)
+     - :literal:`:download:\`texto <../../reference-material/…>\``, ruta relativa al documento
+     - Excepción a la fila anterior (1.4.0, ADR-0040): el sitio publica una copia exacta del original, la construcción con ``-W`` falla si falta y ``check_links`` comprueba la misma ruta
 
 Comprobado con el entorno fijado: una referencia ``:ref:`` a una etiqueta inexistente produce el aviso ``undefined label``, que con ``-W`` hace fallar la construcción. ``nitpicky`` se evalúa con la migración (:ref:`análisis de Sphinx, §4 <knowledge-base-research-sphinx-analysis-4-nitpicky-y-sus-excepciones-39>`).
+
 
 7. Listas
 ---------
@@ -310,7 +314,7 @@ Comprobado con docutils del entorno fijado: ``.. functional-requirements:start``
 16. Condiciones y verificación
 ------------------------------
 
-Desde la 1.2.1, ``source_suffix`` de ``conf.py`` admite ``.md`` y ``.rst``, la construcción con ``-W`` lee los ``.rst`` y ``tools/documentation/check_links.py`` (gate ``docs``) comprueba en RST ``:doc:``, ``:ref:``, ``:term:`` y las etiquetas duplicadas; los verificadores de requisitos y de cumplimiento leen Markdown o RST con el lector ``tools/documentation/rst_reader.py`` (integraciones ``f9c385b`` y ``2a19894``). **El lector lee las construcciones de este estándar, pero no impone su forma** (acepta cualquier tabla de docutils, cualquier subrayado coherente y no exige la posición de los metadatos): R1, R2, R3, R6, R14 y R15 siguen candidatas. Atributos de la :ref:`normativa, §8 <standards-index-8-condiciones-normativas-121-53>`; fuente por omisión: convención propia (§93 de la 1.2.0); aplicabilidad por omisión: documentos propios en RST (§2); obligatoriedad: condicional, rige cuando un documento propio esté en RST. Hoy hay **0 documentos .rst propios** en la raíz documental (``git ls-files 'docs/source/*.rst'``, ``982765d``): ninguna condición es todavía observable sobre contenido real, aunque las integradas fallarían ante el primero que las incumpla.
+Desde la 1.2.1, ``source_suffix`` de ``conf.py`` admite ``.md`` y ``.rst``, la construcción con ``-W`` lee los ``.rst`` y ``tools/documentation/check_links.py`` (gate ``docs``) comprueba en RST ``:doc:``, ``:ref:``, ``:term:`` y las etiquetas duplicadas; los verificadores de requisitos y de cumplimiento leen Markdown o RST con el lector ``tools/documentation/rst_reader.py`` (integraciones ``f9c385b`` y ``2a19894``). **Desde la 1.4.0** ``source_suffix`` solo admite ``.rst`` y MyST no está en la construcción (R16). **El lector lee las construcciones de este estándar, pero no impone su forma** (acepta cualquier tabla de docutils, cualquier subrayado coherente y no exige la posición de los metadatos): R1, R2, R3, R6, R14 y R15 siguen candidatas. Atributos de la :ref:`normativa, §8 <standards-index-8-condiciones-normativas-121-53>`; fuente por omisión: convención propia (§93 de la 1.2.0); aplicabilidad por omisión: documentos propios en RST (§2); obligatoriedad: condicional, rige cuando un documento propio esté en RST. Hoy hay **0 documentos .rst propios** en la raíz documental (``git ls-files 'docs/source/*.rst'``, ``982765d``): ninguna condición es todavía observable sobre contenido real, aunque las integradas fallarían ante el primero que las incumpla.
 
 **Definición:**
 
@@ -398,6 +402,11 @@ Desde la 1.2.1, ``source_suffix`` de ``conf.py`` admite ``.md`` y ``.rst``, la c
      - Convención propia
      - Ninguna
      - Revisada
+   * - R16
+     - La raíz documental no contiene documentos Markdown (§2)
+     - Instrucción 1.4.0, §125 a §128; ADR-0040
+     - ``README.md`` y ``third_party/``, fuera de la raíz
+     - Revisada
 
 **Verificación:**
 
@@ -438,7 +447,7 @@ Desde la 1.2.1, ``source_suffix`` de ``conf.py`` admite ``.md`` y ``.rst``, la c
    * - R6
      - El lector encuentra las tablas leídas en ``list-table``
      - Automática integrada (parcial: tablas de secciones generadas) + equivalencia al convertir para los catálogos + revisión semántica (tablas de catálogo fuera de marcas)
-     - ``check_links.py`` (``rst_standard.py``); ``compare_conversion.py``
+     - ``check_links.py`` (``rst_standard.py``); ``compare_conversion.py`` hasta la 1.4.0 (retirado con MyST, recuperable con Git)
      - 178 documentos propios en RST en ``0e2f2e1``: 0 problemas; comparación de la conversión ``EQUIVALENT``
    * - R7
      - Cada ``include`` presenta una autoridad ajena o código
@@ -474,16 +483,23 @@ Desde la 1.2.1, ``source_suffix`` de ``conf.py`` admite ``.md`` y ``.rst``, la c
      - Ninguna ruta del §2 cambia de formato en una conversión
      - Revisión semántica
      - Revisión del diff de conversión
-     - Conversión de la 1.3.0: las rutas del §2 conservan su formato (58 de terceros, ``predecessor-inventory.md``, JSON, CSV, configuración; matriz de disposición, ``NONE``)
+     - Conversión de la 1.3.0: las rutas del §2 conservan su formato (58 de terceros, ``predecessor-inventory.md``, JSON, CSV, configuración; matriz de disposición, ``NONE``). 1.4.0: los 58 de terceros, idénticos byte a byte a los entregados, salen a ``reference-material/``; ``predecessor-inventory`` se convierte a RST (deja de ser excepción; ``quality/experiments/predecessor-inventory-conversion.json``)
    * - R14
      - El lector RST produce los mismos pasos numerados y las mismas marcas que el lector Markdown
      - Automática al convertir + revisión semántica
-     - ``compare_conversion.py`` (pasos numerados y marcas ``[estado: …]``)
+     - ``compare_conversion.py`` (pasos numerados y marcas ``[estado: …]``) hasta la 1.4.0; sin Markdown que convertir, rige la revisión de las listas nuevas
      - Comparación completa de la conversión: ``EQUIVALENT``, modelo de requisitos con los mismos 213 pasos y 396 flujos (``quality/experiments/rst-conversion-comparison.json``)
    * - R15
      - Ninguna línea de tabla empieza con ``+-``
      - Automática integrada
      - ``check_links.py`` (``rst_standard.py``)
      - 178 documentos propios en RST en ``0e2f2e1``: 0 tablas de rejilla
+   * - R16
+     - Ningún ``.md`` bajo ``doc/``; ``source_suffix`` solo ``.rst``
+     - Automática integrada
+     - ``check_links.py`` (gate ``docs``: un ``.md`` en la raíz es un problema); ``test_the_configuration_reads_only_rst``
+     - 1.4.0: 0 ``.md`` en ``doc/`` (antes 59); ``check_links`` 0 rotos
+
+**Recuento 1.4.0:** 16 condiciones; R16 es automática integrada; R6 y R14 pierden la comparación al convertir (D9 retirado). El recuento anterior se conserva:
 
 **Recuento:** 15 condiciones (13 de la 1.2.0 más R14 y R15), medido sobre el código integrado en ``0e2f2e1`` (1.3.0). Por clase (una condición mixta cuenta en cada clase que la verifica): automática integrada 11 (R1, R2, R3, R4, R6, R8, R9, R10, R11, R12, R15), automática bajo demanda 0, automática candidata 3 (incluye la comprobación al convertir) (R10 para la unicidad del glosario, R12 para documentos no leídos por un verificador, R14 al convertir), revisión semántica 10 (R2, R3, R5, R6, R7, R8, R9, R11, R13, R14), evidencia experimental 0, aprobación 0, externa 0. Diferencias con la 1.2.1: R1, R2, R3, R6 y R15 pasan a automática integrada con ``rst_standard.py``; R14 pasa a automática al convertir; R2, R6 y R14 añaden revisión semántica; R8 deja de estar pendiente de DN-08 y su parte PlantUML es automática integrada.

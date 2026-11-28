@@ -1,8 +1,8 @@
 """El SVG versionado se construye con Sphinx sin Java ni extensión (DN-08).
 
-Construye un proyecto mínimo, con la misma forma de cita que usaría la
-documentación (`{figure}` de MyST junto a la fuente `.puml`), con una ruta de
-búsqueda que no contiene `java` ni `dot`, y `-W`.
+Construye un proyecto mínimo, con la misma forma de cita que usa la
+documentación (directiva `figure` de RST junto a la fuente `.puml`), con una
+ruta de búsqueda que no contiene `java` ni `dot`, y `-W`.
 """
 
 import os
@@ -12,21 +12,22 @@ import sys
 from pathlib import Path
 
 FIXTURES = Path(__file__).parent / "fixtures"
-INDEX = """# Modelo
+INDEX = """======
+Modelo
+======
 
-```{figure} models/job-queue.svg
-:alt: Cola y trabajos
+.. figure:: models/job-queue.svg
+   :alt: Cola y trabajos
 
-Cola y trabajos (fuente: `models/job-queue.puml`).
-```
+   Cola y trabajos (fuente: ``models/job-queue.puml``).
 """
 
 
 def test_versioned_svg_builds_without_java(tmp_path: Path) -> None:
     source = tmp_path / "doc"
     shutil.copytree(FIXTURES / "valid", source / "models")
-    (source / "conf.py").write_text('extensions = ["myst_parser"]\n', "utf-8")
-    (source / "index.md").write_text(INDEX, "utf-8")
+    (source / "conf.py").write_text("extensions = []\n", "utf-8")
+    (source / "index.rst").write_text(INDEX, "utf-8")
     output = tmp_path / "html"
     result = subprocess.run(
         [

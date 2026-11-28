@@ -19,11 +19,19 @@ HEADER = [
     "tests",
 ]
 DOCUMENTS = {
-    "doc/index.md": "# Inicio\n\n[Guía](area/guide.md#uno)\n",
-    "doc/area/guide.md": "# Guía\n\n[Inicio](../index.md)\n",
-    "README.md": "# Proyecto\n\n[Guía](doc/area/guide.md)\n",
-    "scripts/tool.py": 'GUIDE = "doc/area/guide.md"\n',
+    "doc/conf.py": "",
+    "doc/index.rst": "======\nInicio\n======\n\nVer :doc:`area/guide`.\n",
+    "doc/area/guide.rst": "====\nGuía\n====\n\nVolver a :doc:`/index`.\n",
+    "README.md": "# Proyecto\n\n[Guía](doc/area/guide.rst)\n",
+    "scripts/tool.py": 'GUIDE = "doc/area/guide.rst"\n',
 }
+DOCUMENT_ROWS = ("conf.py", "index.rst", "area/guide.rst")
+
+
+def rows_of(*changed: dict[str, str]) -> list[dict[str, str]]:
+    """Una fila por documento; las dadas sustituyen a la de su ruta."""
+    replaced = {r["path"]: r for r in changed}
+    return [replaced.get(path) or row(path) for path in DOCUMENT_ROWS]
 
 
 @pytest.fixture
@@ -79,7 +87,7 @@ def run(
 def test_a_complete_matrix_passes_and_measures_references(
     repository: Path, tmp_path: Path
 ) -> None:
-    data = write_data(tmp_path / "d.csv", [row("index.md"), row("area/guide.md")])
+    data = write_data(tmp_path / "d.csv", rows_of())
     output = tmp_path / "out.md"
 
     result = run(repository, data, output)
@@ -88,7 +96,7 @@ def test_a_complete_matrix_passes_and_measures_references(
     guide = next(
         line
         for line in output.read_text("utf-8").splitlines()
-        if "area/guide.md" in line
+        if "area/guide.rst" in line
     )
     cells = [cell.strip() for cell in guide.split("|")]
     assert cells[6] == "`README.md`, `scripts/tool.py`"
@@ -97,16 +105,16 @@ def test_a_complete_matrix_passes_and_measures_references(
 
 
 def test_a_missing_document_fails(repository: Path, tmp_path: Path) -> None:
-    data = write_data(tmp_path / "d.csv", [row("index.md")])
+    data = write_data(tmp_path / "d.csv", [row("conf.py"), row("index.rst")])
 
     result = run(repository, data)
 
     assert result.returncode == 1
-    assert "missing row: area/guide.md" in result.stdout
+    assert "missing row: area/guide.rst" in result.stdout
 
 
 def test_an_unknown_disposition_fails(repository: Path, tmp_path: Path) -> None:
-    rows = [row("index.md"), row("area/guide.md", disposition="KEEP")]
+    rows = rows_of(row("area/guide.rst", disposition="KEEP"))
 
     result = run(repository, write_data(tmp_path / "d.csv", rows))
 
@@ -115,16 +123,16 @@ def test_an_unknown_disposition_fails(repository: Path, tmp_path: Path) -> None:
 
 
 def test_a_move_without_target_fails(repository: Path, tmp_path: Path) -> None:
-    rows = [row("index.md"), row("area/guide.md", target="")]
+    rows = rows_of(row("area/guide.rst", target=""))
 
     result = run(repository, write_data(tmp_path / "d.csv", rows))
 
     assert result.returncode == 1
-    assert "MOVE without target: area/guide.md" in result.stdout
+    assert "MOVE without target: area/guide.rst" in result.stdout
 
 
 def test_a_deferred_document_needs_no_target(repository: Path, tmp_path: Path) -> None:
-    rows = [row("index.md"), row("area/guide.md", disposition="DEFER", target="")]
+    rows = rows_of(row("area/guide.rst", disposition="DEFER", target=""))
 
     assert run(repository, write_data(tmp_path / "d.csv", rows)).returncode == 0
 
@@ -148,14 +156,14 @@ def test_another_documentation_root_is_measured(tmp_path: Path) -> None:
         (root / name).write_text(text.replace("doc/", "docs/source/"), "utf-8")
     subprocess.run(["git", "init", "-q", str(root)], check=True)
     subprocess.run(["git", "-C", str(root), "add", "."], check=True)
-    data = write_data(tmp_path / "d.csv", [row("index.md"), row("area/guide.md")])
+    data = write_data(tmp_path / "d.csv", rows_of())
     output = tmp_path / "out.md"
 
     assert run(root, data, output).returncode == 2
     result = run(root, data, output, "--root", "docs/source")
 
     assert result.returncode == 0, result.stdout
-    assert "population: 2" in result.stdout
+    assert "population: 3" in result.stdout
     assert "`README.md`, `scripts/tool.py`" in output.read_text("utf-8")
 
 
@@ -165,7 +173,7 @@ def test_the_matrix_is_written_in_rst_with_the_same_content(
     from tools.documentation.document_structure import markdown_inline
     from tools.documentation.rst_reader import read_rst
 
-    data = write_data(tmp_path / "d.csv", [row("index.md"), row("area/guide.md")])
+    data = write_data(tmp_path / "d.csv", rows_of())
     markdown, rst = tmp_path / "out.md", tmp_path / "out.rst"
     rst.write_text(
         "======\nMatriz\n======\n\n.. document-disposition:start\n\n"
@@ -181,9 +189,9 @@ def test_the_matrix_is_written_in_rst_with_the_same_content(
     expected = [
         line.strip("|").split("|")
         for line in markdown.read_text("utf-8").splitlines()
-        if line.startswith("| `area/guide.md`")
+        if line.startswith("| `area/guide.rst`")
     ]
-    guide = next(r for r in tables[1].cells() if r[0] == "area/guide.md")
+    guide = next(r for r in tables[1].cells() if r[0] == "area/guide.rst")
     assert [markdown_inline(cell.strip()).plain for cell in expected[0]] == guide
 
 
@@ -222,14 +230,13 @@ def test_rst_documents_are_measured_with_their_references(tmp_path: Path) -> Non
 @pytest.mark.parametrize(
     ("disposition", "target", "conversion", "message"),
     [
-        ("CONVERT", "doc/index.rst", "CONVERT", None),
-        ("REPLACE", "doc/index.rst", "CONVERT", None),
-        ("MOVE", "doc/index.md", "NONE", None),
-        ("MOVE", "doc/index.rst", "NONE", "NONE keeps the suffix .md: index.md"),
-        ("CONVERT", "doc/index.md", "CONVERT", "CONVERT needs a Markdown source"),
-        ("CONVERT", "", "CONVERT", "CONVERT without target: index.md"),
-        ("MOVE", "doc/index.md", "MAYBE", "unknown conversion 'MAYBE': index.md"),
-        ("CONVERT", "doc/index.rst", "CONVERTED", "CONVERTED needs an .rst document"),
+        ("MOVE", "doc/index.rst", "NONE", None),
+        ("MOVE", "doc/index.rst", "CONVERTED", None),
+        ("REPLACE", "doc/index.rst", "CONVERTED", None),
+        ("MOVE", "doc/index.md", "NONE", "NONE keeps the suffix .rst: index.rst"),
+        ("MOVE", "doc/index.md", "CONVERTED", "CONVERTED needs an .rst document"),
+        ("MOVE", "doc/index.rst", "CONVERT", "unknown conversion 'CONVERT': index.rst"),
+        ("MOVE", "doc/index.rst", "MAYBE", "unknown conversion 'MAYBE': index.rst"),
     ],
 )
 def test_the_conversion_must_agree_with_the_target(
@@ -240,7 +247,7 @@ def test_the_conversion_must_agree_with_the_target(
     conversion: str,
     message: str | None,
 ) -> None:
-    rows = [row("index.md", disposition, target, conversion), row("area/guide.md")]
+    rows = rows_of(row("index.rst", disposition, target, conversion))
 
     result = run(repository, write_data(tmp_path / "d.csv", rows))
 
@@ -250,17 +257,14 @@ def test_the_conversion_must_agree_with_the_target(
 
 
 def test_the_view_shows_the_conversion(repository: Path, tmp_path: Path) -> None:
-    rows = [
-        row("index.md", "CONVERT", "doc/index.rst", "CONVERT"),
-        row("area/guide.md"),
-    ]
+    rows = rows_of(row("index.rst", "MOVE", "doc/index.rst", "CONVERTED"))
     output = tmp_path / "out.md"
 
     assert run(repository, write_data(tmp_path / "d.csv", rows), output).returncode == 0
 
     text = output.read_text("utf-8")
     assert "| Conversión |" in text
-    assert "| `doc/index.rst` | `CONVERT` |" in text
+    assert "| `doc/index.rst` | `CONVERTED` |" in text
 
 
 def test_a_converted_document_is_listed_by_its_rst_path(tmp_path: Path) -> None:
@@ -273,7 +277,7 @@ def test_a_converted_document_is_listed_by_its_rst_path(tmp_path: Path) -> None:
         (root / name).write_text(text, "utf-8")
     subprocess.run(["git", "init", "-q", str(root)], check=True)
     subprocess.run(["git", "-C", str(root), "add", "."], check=True)
-    rows = [row("index.rst", "CONVERT", "doc/index.rst", "CONVERTED")]
+    rows = [row("index.rst", "MOVE", "doc/index.rst", "CONVERTED")]
 
     result = run(root, write_data(tmp_path / "d.csv", rows), None, "--root", "doc")
 
@@ -281,7 +285,7 @@ def test_a_converted_document_is_listed_by_its_rst_path(tmp_path: Path) -> None:
 
 
 def test_a_stale_view_fails_the_check(repository: Path, tmp_path: Path) -> None:
-    data = write_data(tmp_path / "d.csv", [row("index.md"), row("area/guide.md")])
+    data = write_data(tmp_path / "d.csv", rows_of())
     view = tmp_path / "view.md"
     assert run(repository, data, view).returncode == 0
 

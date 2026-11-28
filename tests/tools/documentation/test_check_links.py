@@ -1,8 +1,7 @@
-"""Enlaces, anclas, etiquetas y términos en Markdown y en RST (check_links.py).
+"""Enlaces, anclas, etiquetas y términos de la raíz RST y de README.md.
 
-Las tres primeras pruebas estaban en el verificador del modelo de requisitos
-hasta la separación de la instrucción 1.2.1 (§77 a §81); el resto cubre las
-referencias de RST.
+La raíz documental es solo reStructuredText desde la 1.4.0 (ADR-0040): un
+Markdown dentro de ella es un problema; README.md sigue en Markdown.
 """
 
 import subprocess
@@ -34,13 +33,6 @@ def check(
     )
 
 
-@pytest.fixture
-def repository(tmp_path: Path) -> Path:
-    write(tmp_path / "README.md", "# Proyecto\n\n[Inicio](docs/source/index.md)\n")
-    write(tmp_path / "docs/source/index.md", "# Inicio\n\n## Sección uno\n\nTexto.\n")
-    return tmp_path
-
-
 RST_INDEX = """.. _index:
 
 ======
@@ -65,6 +57,15 @@ Volver a :doc:`/index`.
 
 
 @pytest.fixture
+def repository(tmp_path: Path) -> Path:
+    """Raíz anterior a la 1.3.0, para probar la raíz configurable."""
+    write(tmp_path / "README.md", "# Proyecto\n\n[Inicio](docs/source/index.rst)\n")
+    write(tmp_path / "docs/source/index.rst", RST_INDEX)
+    write(tmp_path / "docs/source/other.rst", RST_OTHER)
+    return tmp_path
+
+
+@pytest.fixture
 def rst_repository(tmp_path: Path) -> Path:
     write(tmp_path / "README.md", "# Proyecto\n\n[Inicio](doc/index.rst)\n")
     write(tmp_path / "doc/index.rst", RST_INDEX)
@@ -84,30 +85,52 @@ def test_a_broken_link_fails(repository: Path, documentation: str) -> None:
     if documentation == "doc":
         (repository / "docs/source").rename(repository / "doc")
         write(repository / "README.md", "# Proyecto\n")
-    write(
-        repository / documentation / "notes.md",
-        "[Falta](missing.md) y [ancla](notes.md#nope)\n",
-    )
+    notes = RST_OTHER + "\n`Falta <missing.txt>`__ y `ancla <other.rst#nope>`__\n"
+    write(repository / documentation / "other.rst", notes)
 
     result = check(repository, documentation)
 
     assert result.returncode == 1
-    assert f"{documentation}/notes.md: missing missing.md" in result.stdout
-    assert f"{documentation}/notes.md: missing anchor notes.md#nope" in result.stdout
+    assert f"{documentation}/other.rst: missing missing.txt" in result.stdout
+    assert f"{documentation}/other.rst: missing anchor other.rst#nope" in result.stdout
 
 
-def test_a_broken_link_in_third_party_material_is_reported_but_does_not_fail(
-    repository: Path,
+def test_a_markdown_document_in_the_documentation_root_fails(
+    rst_repository: Path,
 ) -> None:
-    write(
-        repository / "docs/source/knowledge-base/references/guide.md",
-        "[Falta](/glossary/case.md)\n",
+    write(rst_repository / "doc/knowledge-base/references/guide.md", "# Guía\n")
+
+    result = check(rst_repository, "doc")
+
+    assert result.returncode == 1
+    assert (
+        "doc/knowledge-base/references/guide.md: Markdown document in the"
+        " documentation root" in result.stdout
     )
 
-    result = check(repository)
 
-    assert result.returncode == 0
-    assert "third-party (not modified, not failing): 1" in result.stdout
+def test_a_broken_link_in_the_readme_fails(rst_repository: Path) -> None:
+    write(rst_repository / "README.md", "# Proyecto\n\n[Falta](doc/missing.rst)\n")
+
+    result = check(rst_repository, "doc")
+
+    assert result.returncode == 1
+    assert "README.md: missing doc/missing.rst" in result.stdout
+
+
+def test_a_download_outside_the_documentation_root_is_checked(
+    rst_repository: Path,
+) -> None:
+    write(rst_repository / "reference-material/guide.md", "# Guía\n")
+    good = RST_OTHER + "\n:download:`guía <../reference-material/guide.md>`\n"
+    write(rst_repository / "doc/other.rst", good)
+    assert check(rst_repository, "doc").returncode == 0, check(rst_repository, "doc")
+
+    write(rst_repository / "doc/other.rst", good.replace("guide.md", "gone.md"))
+    result = check(rst_repository, "doc")
+
+    assert result.returncode == 1
+    assert "missing file ../reference-material/gone.md" in result.stdout
 
 
 def test_rst_references_labels_and_terms_pass(rst_repository: Path) -> None:
@@ -162,9 +185,14 @@ def test_a_markdown_link_to_a_converted_document_breaks(rst_repository: Path) ->
     assert "README.md: missing doc/index.md" in result.stdout
 
 
-def test_an_empty_documentation_root_is_refused(tmp_path: Path) -> None:
+@pytest.mark.parametrize("files", [{}, {"index.md": "# Inicio\n"}])
+def test_a_documentation_root_without_rst_is_refused(
+    tmp_path: Path, files: dict[str, str]
+) -> None:
     write(tmp_path / "README.md", "# Proyecto\n")
     (tmp_path / "docs/source").mkdir(parents=True)
+    for name, text in files.items():
+        write(tmp_path / "docs/source" / name, text)
 
     result = check(tmp_path)
 
@@ -185,35 +213,15 @@ def test_a_download_names_an_existing_file(rst_repository: Path) -> None:
     assert "doc/other.rst: missing file nada.json" in result.stdout
 
 
-def test_a_markdown_fragment_may_name_a_project_label(rst_repository: Path) -> None:
-    write(rst_repository / "doc/notes.md", "# Notas\n\n[Otra](#other) y [x](#nope)\n")
+def test_an_anchor_from_the_readme_into_an_rst_document_is_checked(
+    rst_repository: Path,
+) -> None:
+    write(rst_repository / "README.md", "# Proyecto\n\n[a](doc/other.rst#nope)\n")
 
     result = check(rst_repository, "doc")
 
     assert result.returncode == 1
-    assert "missing anchor #other" not in result.stdout
-    assert "doc/notes.md: missing anchor #nope" in result.stdout
-
-
-def test_myst_labels_count_as_labels(rst_repository: Path) -> None:
-    write(rst_repository / "doc/notes.md", "# Notas\n\n(notes-a)=\n\n## A\n")
-    write(rst_repository / "doc/other.rst", RST_OTHER + "\n:ref:`a <notes-a>`\n")
-    assert check(rst_repository, "doc").returncode == 0
-
-    write(rst_repository / "doc/notes.md", "# Notas\n\n(other)=\n\n## A\n")
-    result = check(rst_repository, "doc")
-
-    assert result.returncode == 1
-    assert "label other defined in more than one document" in result.stdout
-
-
-def test_an_anchor_into_an_rst_document_is_checked(rst_repository: Path) -> None:
-    write(rst_repository / "doc/notes.md", "# Notas\n\n[a](other.rst#nope)\n")
-
-    result = check(rst_repository, "doc")
-
-    assert result.returncode == 1
-    assert "missing anchor other.rst#nope" in result.stdout
+    assert "missing anchor doc/other.rst#nope" in result.stdout
 
 
 def test_a_reference_of_an_unknown_kind_is_a_problem() -> None:

@@ -8,7 +8,6 @@ configuración real (`doc/conf.py`) y el mismo comando que ejecuta
 import os
 import shutil
 import subprocess
-import sys
 from pathlib import Path
 
 import pytest
@@ -50,8 +49,31 @@ def build(
     )
 
 
-INDEX = "# Inicio\n\n[Otra](other.md#sección-uno)\n\n```{toctree}\nother\n```\n"
-OTHER = "# Otra\n\n## Sección uno\n\nTexto.\n"
+INDEX = """.. _index:
+
+======
+Inicio
+======
+
+Ver :ref:`la sección <other-seccion-uno>`.
+
+.. toctree::
+
+   other
+"""
+OTHER = """.. _other:
+
+====
+Otra
+====
+
+.. _other-seccion-uno:
+
+Sección uno
+-----------
+
+Texto.
+"""
 
 
 def test_a_coherent_documentation_builds() -> None:
@@ -60,7 +82,7 @@ def test_a_coherent_documentation_builds() -> None:
 
 @pytest.mark.parametrize("documentation", [DOCUMENTATION_ROOT, Path("docs/source")])
 def test_a_valid_link_and_anchor_build(tmp_path: Path, documentation: Path) -> None:
-    result = build(tmp_path, {"index.md": INDEX, "other.md": OTHER}, documentation)
+    result = build(tmp_path, {"index.rst": INDEX, "other.rst": OTHER}, documentation)
 
     assert result.returncode == 0, result.stdout + result.stderr
     assert (tmp_path / "doc/_build/html/other.html").is_file()
@@ -71,69 +93,80 @@ def test_the_build_command_uses_the_single_documentation_root() -> None:
 
 
 def test_a_missing_document_in_a_toctree_fails(tmp_path: Path) -> None:
-    index = INDEX.replace("other\n```", "other\nmissing\n```")
+    index = INDEX.replace("   other\n", "   other\n   missing\n")
 
-    result = build(tmp_path, {"index.md": index, "other.md": OTHER})
+    result = build(tmp_path, {"index.rst": index, "other.rst": OTHER})
 
     assert result.returncode != 0
     assert "nonexisting document" in result.stderr
 
 
 def test_a_broken_anchor_fails(tmp_path: Path) -> None:
-    index = INDEX.replace("#sección-uno", "#sección-dos")
+    index = INDEX.replace("other-seccion-uno>", "other-seccion-dos>")
 
-    result = build(tmp_path, {"index.md": index, "other.md": OTHER})
+    result = build(tmp_path, {"index.rst": index, "other.rst": OTHER})
 
     assert result.returncode != 0
-    assert "sección-dos" in result.stderr
+    assert "other-seccion-dos" in result.stderr
 
 
 def test_a_document_outside_every_toctree_fails(tmp_path: Path) -> None:
-    result = build(
-        tmp_path, {"index.md": INDEX, "other.md": OTHER, "orphan.md": "# Huérfano\n"}
-    )
+    orphan = "========\nHuérfano\n========\n"
+    documents = {"index.rst": INDEX, "other.rst": OTHER, "orphan.rst": orphan}
+
+    result = build(tmp_path, documents)
 
     assert result.returncode != 0
     assert "isn't included in any toctree" in result.stderr
 
 
-def test_a_broken_link_in_third_party_material_does_not_fail(tmp_path: Path) -> None:
-    index = INDEX.replace("other\n```", "other\nknowledge-base/references/guide\n```")
-    guide = "# Guía\n\n[Falta](missing.md)\n"
+def test_a_broken_link_in_the_former_third_party_folder_fails(tmp_path: Path) -> None:
+    index = INDEX.replace(
+        "   other\n", "   other\n   knowledge-base/references/index\n"
+    )
+    guide = "====\nGuía\n====\n\nVer :doc:`missing`.\n"
 
     result = build(
         tmp_path,
         {
-            "index.md": index,
-            "other.md": OTHER,
-            "knowledge-base/references/guide.md": guide,
+            "index.rst": index,
+            "other.rst": OTHER,
+            "knowledge-base/references/index.rst": guide,
         },
     )
 
-    assert result.returncode == 0, result.stdout + result.stderr
+    assert result.returncode != 0
+    assert "missing" in result.stderr
 
 
 def test_a_broken_link_in_own_material_fails(tmp_path: Path) -> None:
-    index = INDEX.replace("[Otra](other.md#sección-uno)", "[Falta](missing.md)")
+    index = INDEX.replace(":ref:`la sección <other-seccion-uno>`", ":doc:`missing`")
 
-    result = build(tmp_path, {"index.md": index, "other.md": OTHER})
+    result = build(tmp_path, {"index.rst": index, "other.rst": OTHER})
 
     assert result.returncode != 0
-    assert "missing.md" in result.stderr
+    assert "missing" in result.stderr
 
 
-def test_a_mermaid_fence_with_its_configuration_header_builds(tmp_path: Path) -> None:
-    diagram = (
-        "# Diagrama\n\n```mermaid\n---\nconfig:\n  theme: base\n---\n"
-        "flowchart LR\n    A --> B\n```\n"
-    )
-    index = INDEX.replace("other\n```", "other\ndiagram\n```")
+def test_a_download_outside_the_documentation_root_builds(tmp_path: Path) -> None:
+    (tmp_path / "reference-material").mkdir()
+    (tmp_path / "reference-material/guide.md").write_text("# Guía\n", "utf-8")
+    other = OTHER + "\n:download:`guía <../reference-material/guide.md>`\n"
 
-    result = build(
-        tmp_path, {"index.md": index, "other.md": OTHER, "diagram.md": diagram}
-    )
+    result = build(tmp_path, {"index.rst": INDEX, "other.rst": other})
 
     assert result.returncode == 0, result.stdout + result.stderr
+    copies = list((tmp_path / "doc/_build/html/_downloads").rglob("guide.md"))
+    assert [c.read_text("utf-8") for c in copies] == ["# Guía\n"]
+
+
+def test_a_missing_download_fails(tmp_path: Path) -> None:
+    other = OTHER + "\n:download:`guía <../reference-material/gone.md>`\n"
+
+    result = build(tmp_path, {"index.rst": INDEX, "other.rst": other})
+
+    assert result.returncode != 0
+    assert "gone.md" in result.stderr
 
 
 # Construcción RST (instrucción 1.2.1, §75): la configuración real lee `.rst`, y
@@ -186,17 +219,15 @@ def fixture_documents() -> dict[str, str]:
     }
 
 
-def test_the_configuration_reads_markdown_and_rst() -> None:
+def test_the_configuration_reads_only_rst() -> None:
     namespace: dict[str, object] = {
         "__file__": str(ROOT / DOCUMENTATION_ROOT / "conf.py")
     }
     source = (ROOT / DOCUMENTATION_ROOT / "conf.py").read_text("utf-8")
     exec(compile(source, "conf.py", "exec"), namespace)
 
-    assert namespace["source_suffix"] == {
-        ".md": "markdown",
-        ".rst": "restructuredtext",
-    }
+    assert namespace["source_suffix"] == {".rst": "restructuredtext"}
+    assert "myst_parser" not in namespace["extensions"]  # type: ignore[operator]
 
 
 def test_the_rst_requirements_fixture_builds_under_doc(tmp_path: Path) -> None:
@@ -214,13 +245,13 @@ def test_the_rst_requirements_fixture_builds_under_doc(tmp_path: Path) -> None:
     ).read_text("utf-8")
 
 
-def test_rst_and_markdown_documents_build_together(tmp_path: Path) -> None:
-    index = RST_INDEX.replace("   other\n", "   other\n   markdown\n")
-    documents = {"index.rst": index, "other.rst": RST_OTHER, "markdown.md": OTHER}
+def test_a_markdown_file_is_not_a_source(tmp_path: Path) -> None:
+    documents = {"index.rst": RST_INDEX, "other.rst": RST_OTHER, "notes.md": "# N\n"}
 
     result = build(tmp_path, documents, Path("doc"))
 
     assert result.returncode == 0, result.stdout + result.stderr
+    assert not (tmp_path / "doc/_build/html/notes.html").exists()
 
 
 @pytest.mark.parametrize(
@@ -282,33 +313,3 @@ def test_an_rst_defect_fails_the_build(
 
     assert result.returncode != 0
     assert message in result.stderr
-
-
-def test_the_converted_markdown_fixture_builds_without_warnings(
-    tmp_path: Path,
-) -> None:
-    converted = tmp_path / "converted"
-    shutil.copytree(RST_FIXTURE.parents[1] / "markdown", converted)
-    conversion = subprocess.run(
-        [
-            *(sys.executable, "-m", "tools.documentation.convert_markdown"),
-            *("--root", str(converted)),
-        ],
-        capture_output=True,
-        text=True,
-        check=False,
-        timeout=120,
-        cwd=ROOT,
-    )
-    assert conversion.returncode == 0, conversion.stdout
-    source = converted / "doc"
-    documents = {
-        path.relative_to(source).as_posix(): path.read_text("utf-8")
-        for path in source.rglob("*.rst")
-    }
-
-    result = build(tmp_path / "site", documents, Path("doc"))
-
-    assert result.returncode == 0, result.stdout + result.stderr
-    page = tmp_path / "site/doc/_build/html/requirements/use-case-model.html"
-    assert "completeness-matrix:start" not in page.read_text("utf-8")

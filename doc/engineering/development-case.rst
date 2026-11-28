@@ -293,7 +293,7 @@ Todas funcionan desde un clon del repositorio, sin herramientas externas al proy
      - Matriz de cumplimiento: identificadores, procedencia, tipos, estados, evidencia, secciones consecutivas y vista por ámbitos (``--write``). 0, 1 o 2 (falta la matriz o no tiene obligaciones)
      - Reutilizable, cualquier sistema
    * - ``tools/documentation/``
-     - ``layout.py`` (la raíz documental, una sola constante), ``anchors.py`` (anclas con las reglas de GitHub, también para Sphinx), ``source_documents.py``, ``markdown_reader.py``, ``rst_reader.py`` y ``document_structure.py`` (lectura de documentos y su estructura común en los dos formatos), ``generated_sections.py`` (vistas entre marcas, en Markdown o RST según el documento), ``check_links.py`` (enlaces, anclas, etiquetas y términos; 0, 1 o 2), ``check_toctree.py`` (navegación) y ``document_disposition.py`` (matriz de disposición documental)
+     - ``layout.py`` (la raíz documental, una sola constante), ``anchors.py`` (anclas con las reglas de GitHub para ``README.md``; Sphinx no lee Markdown desde la 1.4.0), ``source_documents.py``, ``markdown_reader.py``, ``rst_reader.py`` y ``document_structure.py`` (lectura de documentos y su estructura común en los dos formatos), ``generated_sections.py`` (vistas entre marcas, en Markdown o RST según el documento), ``check_links.py`` (enlaces, anclas, etiquetas y términos; ningún ``.md`` en la raíz documental; 0, 1 o 2), ``check_toctree.py`` (navegación) y ``document_disposition.py`` (matriz de disposición documental)
      - Reutilizable, cualquier sistema
    * - ``tools/repository/check_commit_message.py``
      - Convenciones de los mensajes de commit

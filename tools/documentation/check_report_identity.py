@@ -9,7 +9,7 @@ Es la familia que la instrucción ehangor 1.2.1 (§34 y §41) prohíbe ampliar:
 `report-1-1-0.md`, `report-1-2-0.md`, `report-1-2-1.md`, `compliance-1-2-1.md`,
 sus variantes en RST y las equivalentes con fecha. La ejecución de una
 instrucción se registra en el registro de ejecuciones
-(`project-management/execution-register.md`), no en un documento nuevo.
+(`project-management/execution-register.rst`), no en un documento nuevo.
 
 **No prohíbe números, fechas ni versiones en general:** solo la combinación de
 un término de informe con una versión o una fecha en un documento narrativo.
@@ -19,7 +19,10 @@ Quedan fuera, sin excepción que declarar:
   ejecución en su nombre (§37): `closure-1-2-0-checks.json`.
 - Los identificadores de producto de trabajo y los registros de una tarea:
   `adr-0038-…`, `uc-03-…`, `t42-results.md`, `t33-process-tree-termination.md`.
-- El material de terceros (por omisión, `knowledge-base/references/`).
+
+El material de terceros no está en la raíz documental desde la 1.4.0
+(`reference-material/`, ADR-0040): no hay exclusión por omisión salvo la salida
+de la construcción.
 
 Un documento que deba llevar ese nombre por una razón justificada se admite con
 `--allow RUTA` (relativa a la raíz), que se informa aparte; añadirlo a una
@@ -43,7 +46,7 @@ from dataclasses import dataclass
 from fnmatch import fnmatchcase
 from pathlib import Path, PurePosixPath
 
-from tools.documentation.layout import DOCUMENTATION_ROOT, THIRD_PARTY_MATERIAL
+from tools.documentation.layout import DOCUMENTATION_ROOT
 
 PASS, FAIL, REFUSED = 0, 1, 2
 NARRATIVE_SUFFIXES = (".md", ".rst", ".txt", ".html")
@@ -71,10 +74,10 @@ TOKEN = re.compile(r"[a-z]+|\d+")
 VERSION = re.compile(
     r"(?<![a-z0-9])(?:\d+[-._]\d+[-._]\d+|v\d+(?:[-._]\d+)*)(?![a-z0-9])"
 )
-# Material de terceros (no se modifica) y la salida de la construcción, que
-# Sphinx deja dentro de la raíz documental (`doc/_build`) con copias de las
-# fuentes: contarla inflaría la población y examinaría copias, no documentos.
-DEFAULT_EXCLUDE = (f"{THIRD_PARTY_MATERIAL.as_posix()}/**", "_build/**")
+# La salida de la construcción, que Sphinx deja dentro de la raíz documental
+# (`doc/_build`) con copias de las fuentes: contarla inflaría la población y
+# examinaría copias, no documentos.
+DEFAULT_EXCLUDE = ("_build/**",)
 
 
 @dataclass(frozen=True)

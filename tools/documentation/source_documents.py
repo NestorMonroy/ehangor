@@ -14,10 +14,12 @@ Markdown con expresiones regulares (instrucción 1.2.1, §64):
   modificación, de modo que un documento reescrito con `--write` se vuelve a
   leer.
 
-La compatibilidad con los dos formatos responde solo a la transición: cuando la
-raíz documental esté entera en RST, `.md` deja de ser un sufijo reconocido
-para los documentos propios (MyST se retira con las condiciones de la
-estrategia documental, §5).
+La raíz documental está entera en RST desde la 1.4.0 y MyST está retirado
+(ADR-0040): `check_links` (gate `docs`) rechaza cualquier `.md` dentro de ella,
+así que la lectura de Markdown no se ejerce sobre la documentación real. Se
+conserva aquí porque los verificadores del modelo de requisitos y de
+cumplimiento la admiten en sus pruebas (fixtures `markdown/`, prueba de
+equivalencia); su retirada es una propuesta para su responsable.
 """
 
 from functools import lru_cache

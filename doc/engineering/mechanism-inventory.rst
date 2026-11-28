@@ -148,15 +148,15 @@ Un mismo mecanismo puede ser script, ofrecer un comando, actuar como verificador
      - Dependencias externas
      - U
    * - D8
-     - ``tools/documentation/convert_markdown.py``
+     - ``tools/documentation/convert_markdown.py`` (**retirado** en la 1.4.0; §15.8)
      - Instrumento de migración (generator)
      - Herramientas (documentación)
-     - U
+     - —
    * - D9
-     - ``tools/documentation/compare_conversion.py``
+     - ``tools/documentation/compare_conversion.py`` (**retirado** en la 1.4.0; §15.8)
      - Verifier (comparador)
      - Herramientas (documentación)
-     - U
+     - —
    * - R1
      - ``tools/repository/check_commit_message.py``
      - Verifier
@@ -243,7 +243,7 @@ Un mismo mecanismo puede ser script, ofrecer un comando, actuar como verificador
      - Dependencias
      - U (``uv sync``)
    * - C6
-     - ``doc/conf.py`` (MyST, conversión de bloques Mermaid en ``source-read``, filtro de avisos de terceros, anclas)
+     - ``doc/conf.py`` (solo RST desde la 1.4.0; conversión de bloques Mermaid en ``source-read``, sin entrada desde la retirada de MyST)
      - Configuración y ganchos de Sphinx
      - Documentación
      - M (gate ``docs``)
@@ -359,7 +359,7 @@ Módulos de apoyo: ``tests/real_environment_guard.py`` y ``tests/doubles/`` (en 
      - Cada ejecución de V1
      - Vigente; en el gate desde la 1.2.1
    * - D2
-     - Entradas de ``toctree`` rotas y documentos huérfanos en MyST y RST
+     - Entradas de ``toctree`` rotas y documentos huérfanos en RST (la lectura de MyST se retiró en la 1.4.0)
      - ``python -m tools.documentation.check_toctree --root RAÍZ [--root-document] [--suffix] [--exclude]``
      - Usuario
      - —
@@ -420,7 +420,7 @@ Módulos de apoyo: ``tests/real_environment_guard.py`` y ``tests/doubles/`` (en 
      - Esquema de etiquetas (por omisión ``slug_label``, estrategia documental §19)
      - Cualquiera
      - Una vez por lote
-     - Instrumento de migración (1.3.0); su retirada la decide la coordinación al terminar la conversión
+     - Retirado en la 1.4.0 (§15.8)
    * - D9
      - Comparar la representación estructurada de una raíz antes y después de convertir: lectores de los verificadores, bloques de cada documento y modelo de requisitos
      - ``python -m tools.documentation.compare_conversion --root ANTES [--documentation-root] --compare-root DESPUÉS [--compare-documentation-root] [--paths …] [--json] [--accept]``
@@ -429,7 +429,7 @@ Módulos de apoyo: ``tests/real_environment_guard.py`` y ``tests/doubles/`` (en 
      - Diferencias aceptadas con su motivo (``--accept``)
      - Cualquiera
      - Una vez por lote
-     - Vigente (1.3.0) mientras dure la transición
+     - Retirado en la 1.4.0 (§15.8)
    * - R1
      - Convenciones de mensajes de commit, sin remolques (1.2.1)
      - ``python tools/repository/check_commit_message.py ARCHIVO``; función ``commit_message_problems``
@@ -687,7 +687,7 @@ Módulos de apoyo: ``tests/real_environment_guard.py`` y ``tests/doubles/`` (en 
      - —
      - 0 convertido o nada que hacer; 2 rehúsa sin escribir
      - Lista de documentos convertidos y adaptados
-     - 18 en ``test_convert_markdown.py``; 1 de construcción en ``tests/documentation/``
+     - Retiradas con D8 en la 1.4.0 (eran 18 en ``test_convert_markdown.py`` y 1 de construcción)
      - RST no anida marcas en línea (§15.1)
      - —
    * - D9
@@ -696,7 +696,7 @@ Módulos de apoyo: ``tests/real_environment_guard.py`` y ``tests/doubles/`` (en 
      - —
      - 0 equivalentes; 1 diferencias o aceptación obsoleta; 2 sin veredicto
      - Diferencias, aceptadas con su motivo, poblaciones y bloques
-     - 18 en ``test_compare_conversion.py``
+     - Retiradas con D9 en la 1.4.0 (eran 18 en ``test_compare_conversion.py``)
      - Compara lo que leen los lectores y los bloques, no la presentación (realce dentro de enlaces)
      - Amplía V4 (requisitos) a todos los documentos; V4 se reutiliza dentro
    * - R1
@@ -1904,7 +1904,9 @@ Orden de un lote (sobre la raíz futura): ``uv run python -m tools.documentation
      - ``test_check_toctree.py``, ``test_documentation_build.py``, ``test_sphinx_build.py`` (diagramas), fixtures ``markdown/``
      - Se adaptan o retiran con lo anterior
 
-No se retira en esta ejecución.
+No se retiró en la 1.3.0.
+
+**Retirada (1.4.0, §125 a §131).** Las 58 fuentes de terceros salen de la raíz documental a ``reference-material/`` (ADR-0040) y ``succession/predecessor-inventory`` se convierte a RST: ningún documento de la construcción está en Markdown. Se retiran la extensión y su configuración de ``conf.py`` (con el filtro de avisos de terceros), ``myst-parser`` y ``mdit-py-plugins`` de ``pyproject.toml`` y ``uv.lock``, ``myst-parser`` de ``run_checks.TOOLS``, D8 y D9 con sus pruebas, la lectura de ``{toctree}`` de MyST en ``check_toctree``, las etiquetas ``(x)=`` y la raíz mixta en el lector Markdown y en ``check_links``, la clasificación de terceros (``layout.THIRD_PARTY_MATERIAL``, sustituida por ``REFERENCE_MATERIAL`` fuera de la raíz) y la conversión ``CONVERT`` de ``document_disposition``. Las pruebas de construcción y de diagramas se escriben en RST. ``check_links`` rechaza un ``.md`` dentro de la raíz documental. Se conservan, con responsabilidad vigente: el lector Markdown y ``anchors.py`` (``README.md`` y ``third_party/``), ``markdown-it-py`` (dependencia de ``rich``, no de MyST) y el gancho ``source-read`` de Mermaid (sin entrada; su retirada es de la responsabilidad de Mermaid). La lectura de Markdown de los verificadores de requisitos y de cumplimiento sigue ejercida solo por sus pruebas (propuesta en la :ref:`estrategia documental, §23 <engineering-documentation-strategy-23-formato-unico-rst-y-retirada-de-myst-1-4-0>`).
 
 15.7 Separación de ``iteration_plan.py`` y ``decision_register.py`` (§100)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1914,5 +1916,5 @@ No es necesaria por la conversión: los dos módulos leen la estructura común (
 15.8 Uso en la conversión y defecto corregido (1.3.0, §89)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-D8 y D9 convirtieron y compararon los seis lotes (estrategia documental, §22). La auditoría independiente del lote F (F-01) y la de los lotes A a C (AUD-ABC-01) encontraron que un literal dentro de una negrita, escrito como texto de la negrita porque RST no anida marcas, perdía su forma en el sitio: la transformación tipográfica de Sphinx cambiaba ``--`` por una raya. ``compare_conversion`` no lo detectaba porque compara la fuente, no la página. D8 escapa desde ``0b96773`` las rayas, los puntos suspensivos y las comillas rectas de esos literales (prueba ``test_inline_code_inside_bold_keeps_its_dashes_on_the_site``; sin el escape falla). Se acepta como límite declarado que 113 literales anidados en negrita, cursiva o el texto de un enlace (54 en los lotes A a C y 59 en el F, contados por las auditorías en el HTML) pierdan su **formato** de código sin perder texto. **Disposición de D8 y D9 (coordinación, 1.3.0): ``PRESERVE``.** No queda documentación canónica propia en Markdown, pero se conservan porque (1) la verificación automática de R14 al convertir es ``compare_conversion`` (estándar RST, §16); (2) cualquier Markdown propio que llegue después (por ejemplo, si se decide convertir ``succession/predecessor-inventory.md``) necesita el mismo convertidor cualificado y su comparación, y reconstruirlos costaría más que mantenerlos; (3) tienen pruebas propias (37) y no dependen de referencias externas, por lo que su coste de mantenimiento es acotado. No es el caso de I2, cuya responsabilidad terminó (§15.3). Se retirarán si una instrucción posterior declara cerrada toda conversión.
+D8 y D9 convirtieron y compararon los seis lotes (estrategia documental, §22). La auditoría independiente del lote F (F-01) y la de los lotes A a C (AUD-ABC-01) encontraron que un literal dentro de una negrita, escrito como texto de la negrita porque RST no anida marcas, perdía su forma en el sitio: la transformación tipográfica de Sphinx cambiaba ``--`` por una raya. ``compare_conversion`` no lo detectaba porque compara la fuente, no la página. D8 escapa desde ``0b96773`` las rayas, los puntos suspensivos y las comillas rectas de esos literales (prueba ``test_inline_code_inside_bold_keeps_its_dashes_on_the_site``; sin el escape falla). Se acepta como límite declarado que 113 literales anidados en negrita, cursiva o el texto de un enlace (54 en los lotes A a C y 59 en el F, contados por las auditorías en el HTML) pierdan su **formato** de código sin perder texto. **Disposición de D8 y D9 (coordinación, 1.3.0): ``PRESERVE``.** No queda documentación canónica propia en Markdown, pero se conservan porque (1) la verificación automática de R14 al convertir es ``compare_conversion`` (estándar RST, §16); (2) cualquier Markdown propio que llegue después (por ejemplo, si se decide convertir ``succession/predecessor-inventory.md``) necesita el mismo convertidor cualificado y su comparación, y reconstruirlos costaría más que mantenerlos; (3) tienen pruebas propias (37) y no dependen de referencias externas, por lo que su coste de mantenimiento es acotado. No es el caso de I2, cuya responsabilidad terminó (§15.3). Se retirarán si una instrucción posterior declara cerrada toda conversión. **Disposición 1.4.0: ``REMOVE``.** La 1.4.0 convirtió el último Markdown propio (``predecessor-inventory``, con D8 y D9 antes de retirarlos) y fija RST como único formato de la raíz documental, comprobado por ``check_links`` (R16 del estándar RST). Las razones de la 1.3.0 dejan de valer: (1) sin Markdown que convertir, R14 no tiene conversión que verificar; (2) no puede llegar Markdown propio a la raíz; (3) al retirar ``myst-parser``, D8 y D9 dejan de poder ejecutarse. Recuperables con ``git show d4e61aa:tools/documentation/convert_markdown.py``, ``git show d4e61aa:tools/documentation/compare_conversion.py`` y sus pruebas en ``tests/tools/documentation/``.
 

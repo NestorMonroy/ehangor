@@ -40,7 +40,7 @@ def run(root: Path, *, path: str | None = None) -> subprocess.CompletedProcess[s
 def documentation(tmp_path: Path) -> Path:
     root = tmp_path / "doc"
     shutil.copytree(FIXTURES / "valid", root / "models")
-    (root / "index.md").write_text("# Índice\n", "utf-8")
+    (root / "index.rst").write_text("Índice\n======\n", "utf-8")
     return root
 
 
@@ -53,7 +53,7 @@ def test_fresh_diagram_passes_without_java_on_the_path(tmp_path: Path) -> None:
 def test_root_without_plantuml_sources_passes_and_says_so(tmp_path: Path) -> None:
     root = tmp_path / "doc"
     root.mkdir()
-    (root / "index.md").write_text("# Índice\n", "utf-8")
+    (root / "index.rst").write_text("Índice\n======\n", "utf-8")
     result = run(root)
     assert result.returncode == 0
     assert "0 PlantUML source(s)" in result.stdout

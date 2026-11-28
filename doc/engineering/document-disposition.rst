@@ -889,8 +889,8 @@ Archivos: **209**.
      - Canónica
      - reStructuredText
      - Aceptada
-     - —
-     - 3
+     - ``README.md``
+     - 6
      - 4
      - ``PRESERVE``
      - ``doc/architecture/decisions/adr-0040-reference-material-outside-the-documentation.rst``
@@ -973,7 +973,7 @@ Archivos: **209**.
      - Configuración
      - Python
      - No declarado en la cabecera
-     - ``pyproject.toml``, ``tests/documentation/test_documentation_build.py``, ``tests/tools/documentation/test_document_disposition.py``, ``tools/documentation/anchors.py``
+     - ``pyproject.toml``, ``tests/documentation/test_documentation_build.py``, ``tests/tools/documentation/test_document_disposition.py``
      - 0
      - 0
      - ``UPDATE``
@@ -1045,7 +1045,7 @@ Archivos: **209**.
      - Propuesta normativa de la instrucción ehangor 1.1.0 (§46 a §50), 2026-11-27, completada …
      - —
      - 6
-     - 11
+     - 13
      - ``MOVE``
      - ``doc/engineering/documentation-strategy.rst``
      - ``CONVERTED``
@@ -1113,7 +1113,7 @@ Archivos: **209**.
      - Índice
      - reStructuredText
      - No declarado en la cabecera
-     - ``README.md``, ``tests/tools/documentation/test_check_links.py``, ``tests/tools/documentation/test_compare_conversion.py``, ``tests/tools/documentation/test_convert_markdown.py``, ``tests/tools/documentation/test_document_disposition.py``, ``tests/tools/documentation/test_rst_standard.py``
+     - ``README.md``, ``tests/tools/documentation/test_check_links.py``, ``tests/tools/documentation/test_document_disposition.py``, ``tests/tools/documentation/test_rst_standard.py``
      - 2
      - 9
      - ``UPDATE``
@@ -1240,7 +1240,7 @@ Archivos: **209**.
      - reStructuredText
      - Vigente (1.4.0 §128; ADR-0040)
      - —
-     - 5
+     - 7
      - 3
      - ``UPDATE``
      - ``doc/knowledge-base/references/index.rst``
@@ -2963,7 +2963,7 @@ Archivos: **209**.
      - Estándar propuesto, establecido en la instrucción ehangor 1.2.0 (§93)
      - ``tools/documentation/rst_reader.py``
      - 5
-     - 5
+     - 7
      - ``MOVE``
      - ``doc/standards/rst-representation.rst``
      - ``CONVERTED``

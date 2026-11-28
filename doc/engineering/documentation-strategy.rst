@@ -285,7 +285,7 @@ Total: 254 archivos versionados en 28 directorios; ninguno sin versionar ni igno
 **Antes de convertir cualquier documento:**
 
 1. El verificador tiene un lector RST con pruebas que demuestran poblaciones idénticas a las del lector Markdown sobre contenido equivalente. **Satisfecha en la 1.2.1 para el verificador de requisitos** (integración ``f9c385b``): lectores Markdown y RST con una sola representación estructurada, 17 casos de equivalencia y 56 negativos (:doc:`inventario de mecanismos </engineering/mechanism-inventory>`); también para el verificador de cumplimiento, que lee la matriz en Markdown o en RST desde ``2a19894``. **No** para las condiciones R1, R2, R3, R6, R14 y R15 del :ref:`estándar RST, §16 <standards-rst-representation-16-condiciones-y-verificacion>`, cuya forma el lector lee pero no impone; esas condiciones se comprueban en la conversión piloto.
-2. Existe un detector de entradas de ``toctree`` rotas y de documentos huérfanos que funcione con las dos sintaxis (desde la 1.2.0 lo cubre ``tools/documentation/check_toctree.py``: MyST y RST, raíz por argumento).
+2. Existe un detector de entradas de ``toctree`` rotas y de documentos huérfanos que funcione con las dos sintaxis (desde la 1.2.0 lo cubre ``tools/documentation/check_toctree.py``: MyST y RST, raíz por argumento; desde la 1.4.0 solo RST, §23).
 3. Hay una tabla de correspondencia de anclas antiguas a etiquetas nuevas, para que ningún enlace quede roto.
 
 **Antes de retirar un documento Markdown convertido:**
@@ -1157,7 +1157,7 @@ La :doc:`matriz </engineering/document-disposition>` se actualizó al árbol rea
      - 1
      - ``conf.py``
 
-Los Markdown que siguen siéndolo son los 58 de terceros y el inventario del predecesor (excepciones de la 1.3.0, §80): MyST sigue haciendo falta. ``EXCLUDE``: ``doc/_build/``, que no es un archivo versionado y por eso no tiene fila; se excluye con ``.gitignore`` (§14). ``DEFER``: ninguna fila; las tres de la matriz anterior pasan a ``MOVE`` con destino (el caso de desarrollo y esta estrategia por ser métodos de ingeniería, §72; el renombrado de ``final-report.md`` se difiere al paso 6 del §16, no su traslado).
+Los Markdown que siguen siéndolo son los 58 de terceros y el inventario del predecesor (excepciones de la 1.3.0, §80): MyST sigue haciendo falta (superado en la 1.4.0: §23). ``EXCLUDE``: ``doc/_build/``, que no es un archivo versionado y por eso no tiene fila; se excluye con ``.gitignore`` (§14). ``DEFER``: ninguna fila; las tres de la matriz anterior pasan a ``MOVE`` con destino (el caso de desarrollo y esta estrategia por ser métodos de ingeniería, §72; el renombrado de ``final-report.md`` se difiere al paso 6 del §16, no su traslado).
 
 **Ubicación de cada directorio actual** frente a la estructura candidata (1.3.0, §71) y las responsabilidades (§72), por contenido y no por nombre:
 
@@ -1251,8 +1251,25 @@ Configuración examinada: ``9f2b0e9`` (rama ``ws/inventory``), raíz ``docs/sour
 
 **Conversión (paso 4).** Antes de convertir se corrigieron diez defectos de representación en nueve documentos (``2133fe4``: el verificador y el sitio leían cosas distintas). Los 178 documentos propios se convirtieron en seis lotes (A normativa, B base de conocimiento, C gestión, D ingeniería y calidad, E negocio, producto, análisis y arquitectura, F requisitos e índice raíz), cada uno con comparación estructural, ``check_links``, modelo de requisitos, cumplimiento, navegación y construcción con ``-W`` antes de su commit, y auditados después por agentes de verificación independientes (registro de ejecuciones, RUN-1.3.0). La comparación completa, con el modelo de requisitos, da ``EQUIVALENT`` con 53 diferencias aceptadas y justificadas (:download:`comparación </quality/experiments/rst-conversion-comparison.json>`, :download:`aceptadas </quality/experiments/rst-conversion-accepted-differences.json>`). Las auditorías encontraron que un literal dentro de una negrita perdía su forma tipográfica en el sitio (``--`` pasaba a raya): corregido en el convertidor (``0b96773``) y en los documentos (``d4ab588``). Se acepta como límite que 113 literales anidados en negrita, cursiva o el texto de un enlace pierdan su **formato** de código (el texto se conserva), porque RST no anida marcas en línea.
 
-**Excepciones (§80).** Siguen en Markdown, con su disposición ``NONE``: los 58 documentos de terceros de ``knowledge-base/references/`` (fuentes originales que no se modifican) y ``project-management/succession/predecessor-inventory.md`` (registro histórico generado por I2, retirado). JSON, CSV, ``conf.py``, ``Makefile`` y ``make.bat`` conservan su formato. ``README.md`` sigue en Markdown por convención de la plataforma.
+**Excepciones (§80; superadas en la 1.4.0, §23).** Seguían en Markdown, con su disposición ``NONE``: los 58 documentos de terceros de ``knowledge-base/references/`` (fuentes originales que no se modifican) y ``project-management/succession/predecessor-inventory.md`` (registro histórico generado por I2, retirado). JSON, CSV, ``conf.py``, ``Makefile`` y ``make.bat`` conservan su formato. ``README.md`` sigue en Markdown por convención de la plataforma.
 
-**MyST (§91).** Sigue siendo necesario mientras los documentos anteriores formen parte de la construcción: Sphinx los lee con ``myst_parser`` (inventario de mecanismos, §15.6). No queda ningún documento canónico propio en Markdown.
+**MyST (§91).** Seguía siendo necesario mientras los documentos anteriores formaran parte de la construcción: Sphinx los leía con ``myst_parser`` (inventario de mecanismos, §15.6). Retirado en la 1.4.0 (§23).
 
 **Vocabulario y glosario.** El vocabulario de diseño se convirtió en su sitio y no se creó ``doc/glossary.rst`` (§12).
+
+.. _engineering-documentation-strategy-23-formato-unico-rst-y-retirada-de-myst-1-4-0:
+
+23. Formato único RST y retirada de MyST (1.4.0, §125 a §131)
+-------------------------------------------------------------
+
+**Población.** Antes: 59 ``.md`` en ``doc/`` (58 de terceros y ``succession/predecessor-inventory.md``). Después: **0**. ``README.md`` sigue en Markdown por convención de la plataforma, fuera de la raíz documental; ``third_party/ffmpeg/SOURCE.md`` es un manifiesto, no documentación.
+
+**Material de terceros (§128).** Se conserva tal como se entregó en ``reference-material/``, fuera de ``doc/``; los 58 archivos son idénticos byte a byte a los entregados (siete habían sido modificados en ``b653aa9`` y recuperan su contenido). La página propia :doc:`material de referencia </knowledge-base/references/index>` registra identidad, procedencia e inventario y enlaza cada archivo con ``:download:``; los 11 enlaces propios a una guía concreta pasan a ``:download:`` (decisión: :doc:`ADR-0040 </architecture/decisions/adr-0040-reference-material-outside-the-documentation>`). La matriz de disposición deja de listar esos 58 archivos, porque cubre la raíz documental.
+
+**Inventario del predecesor (§127).** Convertido a RST sin regenerar, con ``convert_markdown`` y comparado con ``compare_conversion`` antes de retirarlos: 3677 bloques, 0 diferencias; la nota de disposición añadida después da 2 diferencias aceptadas (:download:`evidencia </quality/experiments/predecessor-inventory-conversion.json>`).
+
+**MyST retirado.** ``conf.py`` lee solo ``.rst`` (sin ``myst_parser``, ``myst_heading_anchors``, ``myst_heading_slug_func``, ``colon_fence`` ni el filtro de avisos de terceros); ``myst-parser`` y ``mdit-py-plugins`` salen de ``pyproject.toml`` y ``uv.lock`` (``markdown-it-py`` sigue como dependencia de ``rich``, que usa import-linter). El gancho ``source-read`` de Mermaid se conserva sin cambios: ya no recibe Markdown y su retirada corresponde a la responsabilidad de Mermaid.
+
+**Mecanismos.** ``check_links`` rechaza cualquier ``.md`` en la raíz documental (R16 del estándar RST) y ya no clasifica material de terceros; ``check_toctree`` lee solo RST; ``check_report_identity`` y el modelo de requisitos ya no excluyen ``knowledge-base/references/``; ``document_disposition`` deja de admitir la conversión ``CONVERT``; el lector Markdown deja de leer etiquetas ``(x)=``. D8 (``convert_markdown.py``) y D9 (``compare_conversion.py``) se retiran con sus pruebas: dependían del analizador de MyST y no queda Markdown que convertir (inventario de mecanismos, §15.8). Las pruebas de construcción y de diagramas se escriben en RST.
+
+**Pendiente (propuesta).** Los verificadores del modelo de requisitos y de cumplimiento conservan la lectura de Markdown que ejercen sus pruebas (fixtures ``markdown/``, prueba de equivalencia, documentos de prueba en Markdown); sobre la documentación real ya no se ejerce porque R16 lo impide. Su retirada, con la reescritura de esas pruebas en RST, es una decisión de su responsable.

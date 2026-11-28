@@ -43,7 +43,7 @@ Las verificaciones son: formato, lint, tipos, arquitectura (import-linter), mode
 
 ## Documentación
 
-La documentación está en [`doc/`](doc/index.rst) (reStructuredText; el material de terceros de `knowledge-base/references/` conserva su Markdown original, que Sphinx lee con MyST) y se construye con Sphinx y Furo:
+La documentación está en [`doc/`](doc/index.rst) (solo reStructuredText) y se construye con Sphinx y Furo. El material de terceros que [ADR-0040](doc/architecture/decisions/adr-0040-reference-material-outside-the-documentation.rst) distribuye con el proyecto se conserva tal como se entregó en [`reference-material/`](reference-material/), fuera de la documentación:
 
 ```shell
 uv run sphinx-build -W --keep-going -b html doc doc/_build/html

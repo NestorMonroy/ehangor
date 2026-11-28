@@ -149,7 +149,7 @@ Registro de dependencias
      - ``tests/workers``; pruebas ``windows``
      - Smart App Control desactivado (ADR-0026)
 
-Las herramientas de desarrollo (Ruff, mypy, import-linter, pytest, Sphinx, Furo, MyST, sphinxcontrib-mermaid) están fijadas en ``uv.lock`` por los grupos ``dev`` y ``docs``; no las usa el producto.
+Las herramientas de desarrollo (Ruff, mypy, import-linter, pytest, Sphinx, Furo, sphinxcontrib-mermaid; MyST se retiró en la 1.4.0) están fijadas en ``uv.lock`` por los grupos ``dev`` y ``docs``; no las usa el producto.
 
 .. _engineering-dependency-register-2-equivalencia-de-ffmpeg-72:
 

@@ -9,17 +9,16 @@ cosas:
 2. **Documento huérfano:** un documento de la población al que no se llega
    desde el documento raíz siguiendo `toctree`.
 
-Lee las dos sintaxis que la transición documental necesita: MyST (bloques
-`{toctree}` con comillas invertidas, virgulillas o dos puntos) y
-reStructuredText (directiva `.. toctree::`). Las entradas siguen la semántica de
+Lee la directiva `.. toctree::` de reStructuredText, el único formato de la
+documentación desde la 1.4.0 (la lectura de los bloques `{toctree}` de MyST se
+retiró con MyST; recuperable con Git). Las entradas siguen la semántica de
 Sphinx: una entrada es un nombre de documento relativo al documento que la
 contiene, o a la raíz si empieza por `/`; no se completa con `/index`. Admite
 `Título <destino>`, `self` y direcciones externas, y salta los `toctree` que
 aparecen dentro de un bloque literal (un ejemplo no es navegación). Las entradas
 de un documento huérfano también se comprueban.
 
-**Excepción declarada:** un documento con `orphan: true` en su bloque de
-metadatos (MyST) o con el campo `:orphan:` al principio (reStructuredText) no se
+**Excepción declarada:** un documento con el campo `:orphan:` al principio no se
 cuenta como huérfano; se informa aparte con su número. Es la misma marca que
 Sphinx respeta.
 
@@ -28,7 +27,7 @@ Uso, desde la raíz del repositorio:
     uv run python tools/documentation/check_toctree.py --root doc
 
 Opciones: `--root-document` (por omisión `index`, como `root_doc` de Sphinx),
-`--suffix` (por omisión `.md` y `.rst`) y `--exclude`, patrones relativos a la
+`--suffix` (por omisión `.rst`) y `--exclude`, patrones relativos a la
 raíz que quedan fuera de la población.
 
 Salidas: 0 si no hay entradas rotas ni huérfanos; 1 si hay alguno; 2 (sin
@@ -52,8 +51,7 @@ from fnmatch import fnmatchcase
 from pathlib import Path, PurePosixPath
 
 PASS, FAIL, REFUSED = 0, 1, 2
-DEFAULT_SUFFIXES = (".md", ".rst")
-FENCE_OPEN = re.compile(r"^(?P<indent>\s*)(?P<fence>`{3,}|~{3,}|:{3,})\s*(?P<info>.*)$")
+DEFAULT_SUFFIXES = (".rst",)
 RST_TOCTREE = re.compile(r"^(?P<indent>\s*)\.\.\s+toctree::\s*$")
 RST_LITERAL_DIRECTIVE = re.compile(
     r"^(?P<indent>\s*)\.\.\s+(?:code-block|code|sourcecode|literalinclude|raw)::"
@@ -62,7 +60,6 @@ OPTION = re.compile(r"^:(?P<name>[\w-]+):(?P<value>.*)$")
 EXPLICIT_TITLE = re.compile(r"^(?P<title>.*?)\s*<(?P<target>[^<>]+)>$")
 GLOB_CHARACTERS = re.compile(r"[*?\[]")
 EXTERNAL = re.compile(r"^(?:[a-z][a-z0-9+.-]*://|mailto:)", re.IGNORECASE)
-MYST_ORPHAN = re.compile(r"^orphan:\s*true\s*$", re.IGNORECASE | re.MULTILINE)
 RST_ORPHAN = re.compile(r"^:orphan:\s*$")
 
 
@@ -85,48 +82,6 @@ class Report:
     declared_orphans: list[str] = field(default_factory=list)
 
 
-def is_toctree_info(info: str) -> bool:
-    """True si la cadena de información de un bloque abre un `toctree` de MyST."""
-    return info.split(maxsplit=1)[0] == "{toctree}" if info else False
-
-
-def fence_closes(line: str, fence: str) -> bool:
-    """True si la línea cierra un bloque abierto con `fence`."""
-    stripped = line.strip()
-    return (
-        len(stripped) >= len(fence)
-        and set(stripped) == {fence[0]}
-        and stripped.startswith(fence)
-    )
-
-
-def block_entries(lines: list[str], start: int) -> tuple[Toctree, int]:
-    """Opciones y entradas de un `toctree` de MyST hasta su cierre.
-
-    Devuelve el `toctree` y el índice de la línea de cierre.
-    """
-    fence = FENCE_OPEN.match(lines[start - 1])
-    closing = fence.group("fence") if fence else "```"
-    toctree = Toctree()
-    index = start
-    if index < len(lines) and lines[index].strip() == "---":
-        index = skip_options_block(lines, index + 1, toctree)
-    while index < len(lines) and not fence_closes(lines[index], closing):
-        add_line(toctree, lines[index].strip(), index + 1)
-        index += 1
-    return toctree, index
-
-
-def skip_options_block(lines: list[str], start: int, toctree: Toctree) -> int:
-    """Lee las opciones en forma YAML (`---` … `---`) y devuelve dónde acaban."""
-    index = start
-    while index < len(lines) and lines[index].strip() != "---":
-        name = lines[index].split(":", 1)[0].strip()
-        toctree.glob = toctree.glob or name == "glob"
-        index += 1
-    return index + 1
-
-
 def add_line(toctree: Toctree, text: str, number: int) -> None:
     """Añade una opción o una entrada al `toctree`."""
     if not text:
@@ -136,33 +91,6 @@ def add_line(toctree: Toctree, text: str, number: int) -> None:
         toctree.glob = toctree.glob or option.group("name") == "glob"
         return
     toctree.entries.append((number, text))
-
-
-def markdown_toctrees(text: str) -> list[Toctree]:
-    """Los `toctree` de un documento MyST, sin los de los bloques literales."""
-    lines = text.splitlines()
-    toctrees: list[Toctree] = []
-    index = 0
-    while index < len(lines):
-        opened = FENCE_OPEN.match(lines[index])
-        if not opened:
-            index += 1
-            continue
-        if is_toctree_info(opened.group("info")):
-            toctree, index = block_entries(lines, index + 1)
-            toctrees.append(toctree)
-        else:
-            index = skip_fence(lines, index + 1, opened.group("fence"))
-        index += 1
-    return toctrees
-
-
-def skip_fence(lines: list[str], start: int, fence: str) -> int:
-    """Índice de la línea que cierra un bloque literal, o el final."""
-    index = start
-    while index < len(lines) and not fence_closes(lines[index], fence):
-        index += 1
-    return index
 
 
 def indentation(line: str) -> int:
@@ -249,11 +177,8 @@ class Documentation:
     files: dict[str, Path]
 
     def toctrees(self, name: str) -> list[Toctree]:
-        """Los `toctree` del documento según su sintaxis."""
-        text = self.texts[name]
-        if self.files[name].suffix == ".rst":
-            return rst_toctrees(text)
-        return markdown_toctrees(text)
+        """Los `toctree` del documento."""
+        return rst_toctrees(self.texts[name])
 
     def resolve(self, current: str, toctree: Toctree, entry: str) -> list[str] | None:
         """Documentos que nombra una entrada; vacío si está rota; None si no aplica."""
@@ -272,13 +197,8 @@ class Documentation:
     def is_declared_orphan(self, name: str) -> bool:
         """True si el documento declara que es huérfano a propósito."""
         text = self.texts[name]
-        if self.files[name].suffix == ".rst":
-            first = next((line for line in text.splitlines() if line.strip()), "")
-            return bool(RST_ORPHAN.match(first.strip()))
-        if not text.startswith("---"):
-            return False
-        front_matter = text[3:].split("\n---", 1)[0]
-        return bool(MYST_ORPHAN.search(front_matter))
+        first = next((line for line in text.splitlines() if line.strip()), "")
+        return bool(RST_ORPHAN.match(first.strip()))
 
 
 def load(root: Path, suffixes: tuple[str, ...], excludes: list[str]) -> Documentation:
