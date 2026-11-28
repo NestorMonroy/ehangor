@@ -195,7 +195,10 @@ def test_a_failed_parse_also_restores_the_docutils_registry(
     with pytest.raises(InterpretationError):
         read_rst("======\nTítulo\n======\n", Path("bad.rst"))
 
-    assert (dict(vars(directives)["_directives"]), dict(vars(roles)["_roles"])) == before
+    assert (
+        dict(vars(directives)["_directives"]),
+        dict(vars(roles)["_roles"]),
+    ) == before
 
 
 def test_a_repeated_markdown_marker_is_an_interpretation_error() -> None:
