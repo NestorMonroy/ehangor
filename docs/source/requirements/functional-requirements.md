@@ -471,7 +471,7 @@ Instrucción ehangor 1.1.1, §73.
 | Vista generada | Tabla calculada desde catálogos canónicos | **El §3 de este documento**; matriz de completitud; realización | No: si difiere, gana la fuente |
 | Índice | Lista navegable de documentos | `index.md` de cada área | No |
 | Matriz | Relaciones entre artefactos | Matriz de trazabilidad; [matriz de aplicabilidad](../knowledge-base/research/applicability-matrix.md) | Solo de las relaciones que declara |
-| Informe | Registro de una ejecución | `succession/report-1-1-0.md` | No (histórico) |
+| Informe | Registro de una ejecución | `succession/final-report.md` (ejecución de la 1.0.0); desde la 1.2.1, las ejecuciones se identifican en el registro de ejecuciones (`project-management/execution-register.md`) y no con informes por instrucción | No (histórico) |
 | Resultado de un verificador | Salida de una comprobación | «requirements model: 0 problems» | Ninguna: prueba consistencia estructural |
 
 **Hecho que esto revela:** hoy los FR no tienen catálogo canónico propio. Su autoridad es el paso del UC, y el §3 es una vista generada que se llama catálogo. **Cuando la atomización empiece**, el catálogo de FR pasará a ser canónico (escrito y aprobado como cualquier otro) y el generador dejará de producirlo: pasará a comprobar que cada FR tenga su fuente y que cada paso del sistema tenga una disposición. Un verificador comprueba consistencia; **no aprueba el significado** de una obligación, que aprueba el Responsable.

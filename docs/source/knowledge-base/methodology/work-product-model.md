@@ -77,7 +77,7 @@ Estados de la columna «Situación»: **existe** (con autoridad e identificador)
 | Gestión | Registro de cambios | Existe (1.2.1, ídem) | [Gobierno, §7.3](../../project-management/governance.md#73-cambios) | Por fila e instrucción, sin identificador | §17.6.3 |
 | Gestión | Lección aprendida | Existe (1.2.1, ídem) | [Gobierno, §7.4](../../project-management/governance.md#74-lecciones-aprendidas) | Por fila, sin identificador | §17.6.4 |
 | Gestión | Registro de ramas | Existe (1.2.1, nuevo) | [Registro de ramas](../../project-management/repository-branches.md) | Nombre de la rama y SHA final | §17.6.5 |
-| Gestión | Registro de ejecuciones | Parcial (1.2.1, nuevo) | `project-management/execution-register.md`, que establece otra responsabilidad de la 1.2.1; no existe en la rama de partida | La que fije el registro | §17.6.6 |
+| Gestión | Registro de ejecuciones | Existe (1.2.1, nuevo) | `project-management/execution-register.md`, establecido en la 1.2.1 por otra responsabilidad (en la rama de trabajo desde `611bb27`) | `RUN-<versión>` | §17.6.6 |
 | Gestión | Obligación de una instrucción | Existe (nuevo) | [Matriz de cumplimiento](../../project-management/compliance-matrix.md) | `I<instrucción>-<sección>[letra]` | §17.7 |
 | Conocimiento | Investigación externa | Existe (nuevo) | `knowledge-base/research/`, gobernada por la [metodología de investigación externa](external-research.md) | Ruta del análisis | §18.1 |
 
@@ -1315,7 +1315,7 @@ Contrato elaborado en la 1.2.1 (§43). **El tipo no tiene ningún artefacto en e
 5. **Autoridad:** ninguna vigente; su naturaleza la fija la [gestión de configuración, §5](../../standards/configuration-management.md#5-registros-históricos-55-y-56).
 6. **Entradas válidas:** el cierre de una ejecución.
 7. **Salidas:** referencias de continuidad.
-8. **Identidad:** ruta con la ejecución en el nombre (`succession/report-1-1-0.md`, `closure-1-1-1-checks.json`).
+8. **Identidad:** ruta con la ejecución en el nombre (`closure-1-1-1-checks.json`, `closure-1-2-0-checks.json`); `succession/final-report.md` no la lleva (H-30).
 9. **Estados:** cerrado (inmutable salvo enlaces rotos por movimientos).
 10. **Transiciones:** no aplica tras el cierre.
 11. **Relaciones entrantes:** ninguna.
@@ -1328,7 +1328,7 @@ Contrato elaborado en la 1.2.1 (§43). **El tipo no tiene ningún artefacto en e
 18. **Sustitución:** no aplica.
 19. **Retirada:** no: se conserva.
 20. **Plantilla:** ninguna.
-21. **Ejemplo:** `succession/report-1-1-0.md` (ejecución de la 1.1.0).
+21. **Ejemplo:** [`succession/final-report.md`](../../project-management/succession/final-report.md): registro histórico de la ejecución de la 1.0.0, que declara su naturaleza y remite a la matriz y al plan de continuidad; su nombre no dice la ejecución (H-30, veredicto parcial del §20). *Sustituido en la 1.2.1:* el ejemplo de la 1.2.0, `succession/report-1-1-0.md`, se retiró en esta ejecución (sus partes vigentes están en la entrada RUN-1.1.0 del registro de ejecuciones, §17.6.6, y su texto en `git show 2a7e964:docs/source/project-management/succession/report-1-1-0.md`).
 22. **Contraejemplo:** la [matriz de cumplimiento](../../project-management/compliance-matrix.md): sobrevive a cada ejecución y no lleva la ejecución en el nombre: es canónica.
 23. **Revisión:** no aplica tras el cierre.
 24. **Verificación:** el registro de cierre conserva `worktree_clean` y el commit.
@@ -1344,7 +1344,7 @@ Contrato elaborado en la 1.2.1 (§43). **El tipo no tiene ningún artefacto en e
 | Cambios | Gobierno, §7.3 | Propuesto → aprobado o pendiente | La decisión del Responsable | La instrucción que lo decide | Tipo propio (§17.6.3) |
 | Lecciones aprendidas | Gobierno, §7.4 | Registrada → práctica adoptada | La práctica que la aplica | La corrección que la originó | Tipo propio (§17.6.4) |
 | Ramas del repositorio | [Registro de ramas](../../project-management/repository-branches.md) | Vigente → cerrada (local) → remota borrada o bloqueada | Ascendencia comprobada | `git merge-base --is-ancestor`, `git ls-remote` | Tipo propio (§17.6.5) |
-| Ejecuciones | Registro de ejecuciones (`project-management/execution-register.md`, que crea en la 1.2.1 la responsabilidad de gestión de ejecuciones, §36 de la instrucción) | Recibida → en ejecución → publicada → cerrada | Configuración publicada y frontera de continuación | SHA, evidencia estructurada, matriz | Tipo propio (§17.6.6) |
+| Ejecuciones | Registro de ejecuciones (`project-management/execution-register.md`, establecido en la 1.2.1, §36 de la instrucción) | Recibida → en ejecución → publicada → cerrada | Configuración publicada y frontera de continuación | SHA, evidencia estructurada, matriz | Tipo propio (§17.6.6) |
 | Hallazgos | [Registro de solicitudes y hallazgos](../../requirements/traceability.md#6-solicitudes-de-cambio-y-hallazgos) | — | — | — | **No es un tipo nuevo:** es la representación del tipo Hallazgo (§15.5) y de la Solicitud de cambio (§15.3) |
 | Decisiones | [Registro de decisiones](../../project-management/governance.md#8-registro-de-decisiones) | — | — | — | **No es un tipo nuevo:** es el lugar del estado de la Decisión de análisis (§15.1) |
 
@@ -1491,10 +1491,10 @@ Los seis tipos propios difieren en al menos dos criterios cada uno, y los cuatro
 2. **Propósito:** identificar qué se hizo en cada ejecución sin crear un informe versionado por instrucción (§34) y sin duplicar la matriz de cumplimiento ni el plan de continuidad.
 3. **Responsabilidad:** el ejecutor lo actualiza al empezar y al cerrar cada ejecución; un único responsable por ejecución.
 4. **Nivel:** gestión de la configuración (ciclo 6, ejecución operativa, de la [gestión de configuración, §2](../../standards/configuration-management.md#2-ciclos-de-vida-52)).
-5. **Autoridad:** el registro de ejecuciones, que la 1.2.1 establece en `project-management/execution-register.md` con otra responsabilidad de esta misma ejecución; a la fecha de este contrato (rama de partida `267451a`) el archivo no existe todavía, y la forma concreta de sus campos la fija él.
+5. **Autoridad:** el registro de ejecuciones, `project-management/execution-register.md`, establecido en la 1.2.1 por la responsabilidad de registros (integrado en la rama de trabajo de la ejecución en `611bb27`; no está en la rama de partida de este contrato, `267451a`, y por eso se cita sin enlace). La forma concreta de sus campos la fija él (§2 del registro).
 6. **Entradas válidas:** la instrucción recibida; los SHA de partida y de publicación; la evidencia estructurada de la ejecución (registros JSON de gates, §37).
 7. **Salidas:** referencias estables a la matriz de cumplimiento, al plan de continuidad y a la evidencia.
-8. **Identidad:** la identidad de ejecución que fije el registro. Lo que se exige: la versión de la instrucción es su **procedencia**, no su identidad, y el nombre del archivo no contiene versiones (§34; [gestión de configuración, §5](../../standards/configuration-management.md#5-registros-históricos-55-y-56)).
+8. **Identidad:** `RUN-<versión de la instrucción>` (encabezado de la entrada, `RUN-1.2.0`), con el sufijo `-b` para una segunda ejecución de la misma instrucción (§2 del registro). La versión da el nombre de la entrada, no el de un archivo: no infringe la prohibición de informes por versión (§34; [gestión de configuración, §5](../../standards/configuration-management.md#5-registros-históricos-55-y-56)).
 9. **Estados:** los del ciclo 6: recibida, en ejecución, publicada, cerrada.
 10. **Transiciones:** recibida → en ejecución → publicada (configuración publicada en `develop`) → cerrada (frontera de continuación registrada). Publicar no aprueba ningún producto (ciclo 6 frente a ciclo 4).
 11. **Relaciones entrantes:** la solicitud de cambio que la ordena (§15.3).
@@ -1507,12 +1507,12 @@ Los seis tipos propios difieren en al menos dos criterios cada uno, y los cuatro
 18. **Sustitución:** no aplica.
 19. **Retirada:** no aplica: las ejecuciones cerradas se conservan.
 20. **Plantilla:** ninguna en este modelo: la estructura la fija el propio registro.
-21. **Ejemplo:** la ejecución de la 1.2.0, cuyo resultado está repartido hoy entre S-04, la matriz (obligaciones `I120-…`), `closure-1-2-0-checks.json` y `succession/report-1-2-0.md`; es el caso que el registro debe poder representar con referencias.
-22. **Contraejemplo:** [`succession/report-1-2-0.md`](../../project-management/succession/report-1-2-0.md): informe narrativo versionado por instrucción, que la 1.2.1, §34, prohíbe continuar y cuyas cifras divergieron de la matriz (§40 de la instrucción).
+21. **Ejemplo:** la entrada `RUN-1.2.0` del registro: instrucción con S-04, fechas por commit, configuraciones inicial (`2409ffe`), examinada (`dd9523d`) y publicada (`develop` = `2a7e964`), resultado por referencia a `closure-1-2-0-checks.json`, obligaciones por prefijo en la matriz, limitaciones (H-37) y frontera en el plan de continuidad, §10.
+22. **Contraejemplo:** `succession/report-1-2-0.md` (retirado en la 1.2.1; texto en `git show 2a7e964:docs/source/project-management/succession/report-1-2-0.md`): informe narrativo versionado por instrucción, que la 1.2.1, §34, prohíbe continuar y cuyas cifras divergían de la matriz (§5.2 del registro de ejecuciones).
 23. **Revisión:** auditoría independiente de cierre de cada ejecución.
 24. **Verificación:** propuesta para ingeniería (§25): comprobar que cada SHA citado existe en la historia y que cada referencia resuelve; no implementada.
 
-**Contratos elaborados en la 1.2.1** para los seis tipos. El 17.6.6 se cualifica con un caso real (la 1.2.0) que todavía no está en su autoridad, porque la autoridad no existe en la rama de partida: queda pendiente de revisión contra el registro cuando se integre.
+**Contratos elaborados en la 1.2.1** para los seis tipos. El 17.6.6 se cualificó contra el registro integrado (`git show 611bb27:docs/source/project-management/execution-register.md`, leído el 2026-11-28): la entrada `RUN-1.2.0` cumple los campos 8, 12, 13 y 16.
 
 ### 17.7 Obligación de una instrucción
 
@@ -1685,7 +1685,7 @@ Instrucción ehangor 1.2.0, §71. Se aplicaron los contratos a una muestra de ar
 | H5 ([hoja de ruta](../../product/product-roadmap.md)) | Hoja de ruta | Conforme | 14 | — |
 | «Alcance de publicación propuesto» ([gobierno, §6](../../project-management/governance.md#6-líneas-base)) | Línea base | Incorrecto | 1 y 13: una propuesta no aprobada figura como línea base | — |
 | [§6 del plan de continuidad](../../project-management/continuity-plan.md#6-secuencia-de-continuidad-110) | Plan de continuidad | Conforme | 13: propone sin iniciar | — |
-| `succession/report-1-1-0.md` | Registro histórico | Conforme | 8 | — |
+| `succession/report-1-1-0.md` (retirado en la 1.2.1; veredicto de su fecha) | Registro histórico | Conforme | 8 | — |
 | `succession/final-report.md` | Registro histórico | Parcial | 14: el nombre no dice la ejecución (H-30) | — |
 | [Análisis de kaupamex-docs](../research/kaupamex-analysis.md) | Investigación | Conforme | 14: commit fijado; distingue lo comprobado de lo nombrado sin comprobar (§10 del análisis) | — |
 
@@ -1761,10 +1761,10 @@ Métrica a la fecha de la 1.2.1 (48 tipos, §2):
 | Gestión | Registro de cambios | §17.6.3 | Sí | Sí | Sí | Sí | Sí | Real | No (§23.2) | — | — |
 | Gestión | Lección aprendida | §17.6.4 | Sí | Sí | Sí | Sí | Sí | Real | No (§23.2) | — | — |
 | Gestión | Registro de ramas | §17.6.5 | Sí | Sí | Sí | Sí | Sí | Real | No (§23.2) | — | — |
-| Gestión | Registro de ejecuciones | §17.6.6 | Sí | Sí | Sí | Sí | **No** | Real | No (§23.2) | — | Su autoridad no existe en la rama de partida (`267451a`): la crea otra responsabilidad de la 1.2.1; se cualifica contra ella al integrarse |
+| Gestión | Registro de ejecuciones | §17.6.6 | Sí | Sí | Sí | Sí | Sí | Real | No (§23.2) | — | Cualificado contra el registro integrado en la rama de trabajo (`611bb27`), que no está en la rama de partida de este agente |
 | Gestión | Obligación | §17.7 | Sí | Sí | Sí | Sí | Sí | Real | No (§23.2) | — | La dimensión de vigencia (campo 9) no está representada en la rama de partida; la modela otra responsabilidad de la 1.2.1 en la matriz |
 | Conocimiento | Investigación externa | §18.1 | Sí | Sí | Sí | Sí | Sí | Real | No (§23.2) | — | — |
-| **Total** | **48** | | **48** | **48** | **48** | **48** | **46** | **48** reales | **7** | **6** y 1 parcial | |
+| **Total** | **48** | | **48** | **48** | **48** | **48** | **47** | **48** reales | **7** | **6** y 1 parcial | |
 
 Ningún tipo está **aprobado**: esa etapa no forma parte de la métrica y requiere la decisión del Responsable sobre los contratos. La tabla de la 1.2.0, con 43 filas, se conserva en la historia de Git del documento.
 
@@ -1901,17 +1901,17 @@ Instrucción ehangor 1.2.1, §42, §44 y §46, 2026-11-28. Cada contrato se ley�
 | §17.2 Hoja de ruta | Completo | — |
 | §17.3 Línea base | Incompleto (1.2.0) → completo | Estados y transiciones implícitas; ahora fijados por la definición del campo 1 |
 | §17.4 Plan de continuidad | Completo | — |
-| §17.5 Registro histórico | Completo | Su ejemplo (`succession/report-1-1-0.md`) puede cambiar de ubicación por la reconciliación de informes de la 1.2.1 (§38 y §39 de la instrucción): se revisa al integrar |
+| §17.5 Registro histórico | Completo (ejemplo sustituido) | Su ejemplo de la 1.2.0 (`succession/report-1-1-0.md`) se retiró en la 1.2.1 (§38 y §39 de la instrucción); ahora `succession/final-report.md` |
 | §17.6.1 Supuesto | Completo | Nuevo (1.2.1) |
 | §17.6.2 Incidencia | Completo | Nuevo (1.2.1) |
 | §17.6.3 Registro de cambios | Completo | Nuevo (1.2.1); observación sobre filas posteriores a la 2.7.0 pendiente de revisión |
 | §17.6.4 Lección aprendida | Completo | Nuevo (1.2.1) |
 | §17.6.5 Registro de ramas | Completo | Nuevo (1.2.1) |
-| §17.6.6 Registro de ejecuciones | Sin evidencia | Nuevo (1.2.1); su autoridad no existe en la rama de partida |
+| §17.6.6 Registro de ejecuciones | Completo | Nuevo (1.2.1); cualificado contra el registro integrado en `611bb27` |
 | §17.7 Obligación | Completo; vigencia pendiente de representación | Nuevo (1.2.1); la distinción vigencia y cumplimiento está fijada, su representación en la matriz la modela otra responsabilidad |
 | §18.1 Investigación externa | Incompleto (1.2.0) → completo | Campo 10 «no declaradas»; ahora con la secuencia de la metodología y el estado de investigación de la matriz de aplicabilidad |
 
-**Resultado.** De los 40 contratos de la 1.2.0: 24 completos sin cambios, 10 incompletos (4 con «desconocido» y 6 con estados, transiciones o sustitución sin establecer), 1 incorrecto y excesivamente restrictivo (parámetro), 1 sin evidencia (evidencia), 2 con cifras desactualizadas (solicitud, hallazgo) y 2 dependientes de decisión (BR, que además es **contradictorio** con la regla común de retirada, y FR); los 14 defectuosos se corrigieron en su campo. De los 8 nuevos de la 1.2.1: 6 completos, 1 dependiente de decisión (requisito de stakeholder) y 1 sin evidencia (registro de ejecuciones). La obligación es completa en su contrato y su dimensión de vigencia espera la representación de la matriz. **Ningún contrato se declara completo con un campo obligatorio desconocido.**
+**Resultado.** De los 40 contratos de la 1.2.0: 24 completos sin cambios, 10 incompletos (4 con «desconocido» y 6 con estados, transiciones o sustitución sin establecer), 1 incorrecto y excesivamente restrictivo (parámetro), 1 sin evidencia (evidencia), 2 con cifras desactualizadas (solicitud, hallazgo) y 2 dependientes de decisión (BR, que además es **contradictorio** con la regla común de retirada, y FR); los 14 defectuosos se corrigieron en su campo. De los 8 nuevos de la 1.2.1: 7 completos y 1 dependiente de decisión (requisito de stakeholder). La obligación es completa en su contrato y su dimensión de vigencia espera la representación de la matriz. **Ningún contrato se declara completo con un campo obligatorio desconocido.**
 
 ## 25. Vocabularios de estado (1.2.1)
 
@@ -1933,7 +1933,7 @@ Instrucción ehangor 1.2.1, §48. **No se impone un vocabulario común**: cada d
 | Obligaciones: cumplimiento | `I…` | [Matriz, §1](../../project-management/compliance-matrix.md#1-unidades-y-criterios) | siete estados | Sí (`check_compliance`) | Ejecutable (existe); la suficiencia de la evidencia, revisión |
 | Obligaciones: vigencia | `I…` | Matriz (la modela otra responsabilidad de la 1.2.1) | vigente, modificada, sustituida, no aplicable (§17.7, campo 9) | No (rama de partida) | **Ejecutable propuesto:** una obligación sustituida no puede ser `NONCOMPLIANT` por la condición sustituida y cita el texto que la sustituye; que el texto sustituya realmente es revisión |
 | Registros | Ramas | [Registro de ramas](../../project-management/repository-branches.md) | permanente, temporal activa, cerrada, remota pendiente o bloqueada | No | **Ejecutable propuesto:** cada rama cerrada cita un SHA y es antecesora de su destino (`git merge-base --is-ancestor`) |
-| Registros | Ejecuciones | Registro de ejecuciones (1.2.1) | recibida, en ejecución, publicada, cerrada | — | **Ejecutable propuesto:** cada SHA citado existe y cada referencia resuelve; el resultado, revisión |
+| Registros | Ejecuciones | Registro de ejecuciones (1.2.1) | recibida, en ejecución, publicada, cerrada | No | **Ejecutable propuesto:** cada SHA citado existe y cada referencia resuelve; el resultado, revisión |
 | Registros | Supuestos, incidencias, cambios, lecciones | [Gobierno, §7](../../project-management/governance.md#7-registros) | §17.6.1 a §17.6.4 | No | Revisión: cuatro tablas pequeñas sin identificador; un control no compensa su coste |
 | Registros | Registro histórico | [Gestión de configuración, §5](../../standards/configuration-management.md#5-registros-históricos-55-y-56) | cerrado | En parte (CM1 candidata) | Ejecutable candidato ya registrado (CM1, N3); no se duplica |
 | Evidencia | Archivos de evidencia | [Política de evidencia](../../quality/verification-model.md#9-política-de-evidencia) | durable, reproducible, temporal, histórica, generada, descartable | No | **Ejecutable propuesto:** toda evidencia citada existe y no está en un directorio temporal; la clase, revisión |
@@ -1944,7 +1944,7 @@ Instrucción ehangor 1.2.1, §48. **No se impone un vocabulario común**: cada d
 | Implementación | Realización; contexto; capacidad | Tabla `uc-realization`; contexto, §2 | Definido, Condicionado, Realizado, Candidato; Implementado, Aceptado sin implementar | Realización sí; contexto no | Realización: existe; contexto: revisión |
 | Aprobación | Todos los productos aprobables | Artefacto o registro de decisiones ([gestión de configuración, CM5](../../standards/configuration-management.md)) | depende del catálogo: aceptado (UC), Aprobada (BR, `D-n`), Aceptada (ADR), candidato | En parte | Revisión siempre: un mecanismo puede comprobar que la aprobación cita quién y cuándo, nunca que se haya decidido |
 
-**Lo que se deduce de la tabla y lo que no.** Hecho: de las 24 filas, 6 tienen vocabulario cerrado y verificado, 4 lo tienen verificado en parte, 13 lo tienen declarado o propuesto sin verificación y 1 (ejecuciones) no tiene autoridad en la rama de partida. Propuesta: los controles marcados como ejecutables comparan un valor con un conjunto o dos lugares entre sí y tienen un caso negativo obvio (un valor fuera del conjunto). Lo que ningún control decide: si el valor es verdadero.
+**Lo que se deduce de la tabla y lo que no.** Hecho: de las 24 filas, 6 tienen vocabulario cerrado y verificado, 4 lo tienen verificado en parte, 14 lo tienen declarado o propuesto sin verificación. Propuesta: los controles marcados como ejecutables comparan un valor con un conjunto o dos lugares entre sí y tienen un caso negativo obvio (un valor fuera del conjunto). Lo que ningún control decide: si el valor es verdadero.
 
 ## 26. Ejemplos y contraejemplos (1.2.1)
 
@@ -1991,7 +1991,7 @@ Instrucción ehangor 1.2.1, §47. Cada contrato tiene un ejemplo (campo 21) y un
 | §17.2 Hoja de ruta | H5 «Procesamiento, primer grupo» | la unidad U9 de E3 | Real / real |
 | §17.3 Línea base | «Alcance del producto» (gobierno, §6) | «Alcance de publicación propuesto» (misma tabla) | Real / real |
 | §17.4 Plan de continuidad | §6 secuencia de continuidad | el plan de E3 | Real / real |
-| §17.5 Registro histórico | `succession/report-1-1-0.md` (ejecución de la 1.1.0) | la matriz de cumplimiento | Real / real |
+| §17.5 Registro histórico | `succession/final-report.md` (ejecución de la 1.0.0) | la matriz de cumplimiento | Real / real |
 | §17.6.1 Supuesto | «SQLite basta para las peticiones externas y el registro de jobs» (gobierno, §7.1) | la restricción del Responsable «no depender de PO Tokens» (análisis, §1) | Real / real |
 | §17.6.2 Incidencia | «El commit `46b897e` se publicó con dos líneas de cuerpo de 73 caracteres» | H-21 (registro de hallazgos) | Real / real |
 | §17.6.3 Registro de cambios | «2.6.0 / UC-29 a UC-32 pasan de candidato a aceptado / Aprobado por el Responsable» | S-04 (registro de solicitudes) | Real / real |
@@ -2013,7 +2013,7 @@ Instrucción ehangor 1.2.1, §47. Cada contrato tiene un ejemplo (campo 21) y un
 | Fila `ws/standards, ws/work-products…` (registro de ramas, §3) | Registro de ramas | Parcial | 8: cinco ramas sin SHA final propio |
 | `I120-68` (matriz) | Obligación | Conforme | 9 y 16: estado con evidencia y pendiente nombrado |
 | `I120-05a` (matriz) | Obligación | Incorrecto | 9: mezcla vigencia y cumplimiento (1.2.1, §9) |
-| Ejecución de la 1.2.0 | Registro de ejecuciones | Pendiente | 5: la autoridad no existe en la rama de partida |
+| `RUN-1.2.0` (registro de ejecuciones, `611bb27`) | Registro de ejecuciones | Conforme | 8, 12 y 16: identidad, referencias a la matriz, el plan y la evidencia, y SHA comprobables |
 
 ## 27. Decisiones reservadas al Responsable (1.2.1)
 
