@@ -14,7 +14,7 @@ ADR-0014: Estructura por casos de uso y vocabulario del proyecto
 Contexto
 --------
 
-La primera versión del diseño organizaba el código por capas técnicas (``domain/``, ``application/``, ``infrastructure/``, ``cli/``) y tenía nombres que violaban los :doc:`principios de nombres </knowledge-base/references/naming-principles/clean-code-naming-principles>`:
+La primera versión del diseño organizaba el código por capas técnicas (``domain/``, ``application/``, ``infrastructure/``, ``cli/``) y tenía nombres que violaban los :download:`principios de nombres <../../../reference-material/naming-principles/clean-code-naming-principles.md>`:
 
 - La estructura decía **cómo está hecho** el sistema, no **qué hace** (#9, #12).
 - ``JobObjectProcessTreeTerminator`` usaba *job* con dos significados (#2, #8).

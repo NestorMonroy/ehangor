@@ -33,7 +33,7 @@ Decisión
 
 **Opción 4.** No se usa ``download_archive`` ni triggers que contengan reglas de negocio.
 
-Evaluación con las :doc:`guías de clean code </knowledge-base/references/clean-code-guidelines/README>`:
+Evaluación con las :download:`guías de clean code <../../../reference-material/clean-code-guidelines/README.md>`:
 
 - **DRY:** la opción 1 duplica conocimiento. Las opciones 2 y 4 lo cumplen igual.
 - **YAGNI / KISS:** los duplicados ya se descartan al expandir. Cuando yt-dlp consultara el archivo, la decisión ya estaría tomada: el adaptador de la opción 2 nunca cambiaría el resultado.

@@ -87,7 +87,7 @@ Cada decisión se registra en un archivo con: contexto, opciones consideradas, d
      - Aceptada
    * - :doc:`0025 </architecture/decisions/adr-0025-reference-material-distribution>`
      - Distribución del material de referencia
-     - Aceptada
+     - Aceptada (ubicación y presentación ajustadas por 0039)
    * - :doc:`0026 </architecture/decisions/adr-0026-smart-app-control-precondition>`
      - Smart App Control desactivado como precondición de E1
      - Aceptada
@@ -126,6 +126,9 @@ Cada decisión se registra en un archivo con: contexto, opciones consideradas, d
      - Aceptada
    * - :doc:`0038 </architecture/decisions/adr-0038-ffmpeg-outside-the-repository>`
      - ffmpeg fuera del repositorio, obtenido y verificado contra un manifiesto
+     - Aceptada
+   * - :doc:`0039 </architecture/decisions/adr-0039-reference-material-outside-the-documentation>`
+     - Material de referencia fuera de la documentación activa
      - Aceptada
 
 Convenciones de este registro

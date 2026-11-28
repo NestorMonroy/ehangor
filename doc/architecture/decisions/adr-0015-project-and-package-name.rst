@@ -12,7 +12,7 @@ ADR-0015: Nombre del proyecto y del paquete
 Contexto
 --------
 
-El paquete se iba a llamar ``yt_dlp_gui_clone``, heredado del nombre de trabajo del proyecto. Evaluado con los :doc:`principios de nombres </knowledge-base/references/naming-principles/clean-code-naming-principles>`:
+El paquete se iba a llamar ``yt_dlp_gui_clone``, heredado del nombre de trabajo del proyecto. Evaluado con los :download:`principios de nombres <../../../reference-material/naming-principles/clean-code-naming-principles.md>`:
 
 - **#2 Desinformación:** dice *gui*, y el alcance es explícitamente sin GUI (:doc:`ADR-0001 </architecture/decisions/adr-0001-project-scope>`).
 - **#9 La arquitectura revela intención:** *clone* indica de dónde vino la idea, no qué hace el sistema.

@@ -47,7 +47,7 @@ Decisión
 - Todas son dependencias del grupo ``dev`` de ``pyproject.toml`` y se configuran en ese archivo.
 - **Anotaciones de tipo obligatorias** en todo el código del paquete; mypy se ejecuta en modo estricto.
 - **ty se reevaluará** cuando publique una versión estable.
-- **Comentarios en línea en español,** como los docstrings: explican el código a personas. La regla de idioma queda así: lo que lee el programa o el usuario final (identificadores, mensajes, logs) en inglés; lo que explica el código (docstrings y comentarios) en español. Siguiendo las :doc:`guías </knowledge-base/references/clean-code-guidelines/practise/comment>`, los comentarios se usan poco: explican el porqué, no repiten el qué.
+- **Comentarios en línea en español,** como los docstrings: explican el código a personas. La regla de idioma queda así: lo que lee el programa o el usuario final (identificadores, mensajes, logs) en inglés; lo que explica el código (docstrings y comentarios) en español. Siguiendo las :download:`guías <../../../reference-material/clean-code-guidelines/practise/comment.md>`, los comentarios se usan poco: explican el porqué, no repiten el qué.
 
 Consecuencias
 -------------
