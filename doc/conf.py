@@ -1,12 +1,13 @@
 """Configuración de Sphinx para la documentación de ehangor.
 
-Los documentos son Markdown (MyST). La configuración también lee
-reStructuredText (`.rst`) para la transición documental (instrucción 1.2.1,
-§75): hoy la raíz no tiene ningún `.rst`, y los fixtures RST de las pruebas se
-construyen con esta misma configuración. Las anclas de los encabezados se generan
-con la convención de la documentación (tools/documentation/anchors.py), la de
-GitHub, la misma que usa el verificador de enlaces: un enlace válido en el
-repositorio también lo es en el sitio.
+Los documentos propios son reStructuredText desde la instrucción 1.3.0
+(§80). La configuración sigue leyendo Markdown (MyST) para el material de
+terceros de knowledge-base/references/ y el inventario histórico del
+predecesor, que conservan su formato original; los fixtures de las pruebas se
+construyen con esta misma configuración. Las anclas de los encabezados Markdown
+se generan con la convención de la documentación
+(tools/documentation/anchors.py), la de GitHub, la misma que usa el verificador
+de enlaces: un enlace válido en el repositorio también lo es en el sitio.
 Los enlaces rotos del material de terceros (knowledge-base/references/) se
 informan sin hacer fallar la construcción, con la misma regla que ese
 verificador: ese material no se modifica.

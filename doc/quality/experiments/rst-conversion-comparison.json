@@ -1,5 +1,5 @@
 {
- "description": "Comparación estructural completa de la conversión Markdown → RST de la 1.3.0: raíz `doc` en Markdown de 1d129ac (después del traslado, antes de convertir) frente a su conversión con el convertidor corregido de 0b96773; incluye el modelo de requisitos. Orden: python -m tools.documentation.compare_conversion --root ANTES --documentation-root doc --compare-root DESPUES --compare-documentation-root doc --accept doc/quality/experiments/rst-conversion-accepted-differences.json --json SALIDA",
+ "description": "Comparación estructural completa de la conversión Markdown → RST de la 1.3.0: raíz `doc` en Markdown de 1d129ac (convirtiendo las 178 filas `CONVERT` de la matriz de disposición; `succession/predecessor-inventory.md`, con disposición `NONE`, se excluye de la conversión con `--paths`) (después del traslado, antes de convertir) frente a su conversión con el convertidor corregido de 0b96773; incluye el modelo de requisitos. Orden: python -m tools.documentation.compare_conversion --root ANTES --documentation-root doc --compare-root DESPUES --compare-documentation-root doc --accept doc/quality/experiments/rst-conversion-accepted-differences.json --json SALIDA",
  "source_commit": "1d129ac",
  "converter_commit": "0b96773",
  "exit_code": 0,
