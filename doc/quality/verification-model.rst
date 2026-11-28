@@ -688,8 +688,8 @@ Instrucción ehangor 1.2.0, §51 a §54, §82, §91 y §94 a §100. El contrato,
    * - ``pytest``
      - Pruebas
      - ``tests/`` con ``-m "not windows and not network"``
-     - 1021 recogidas: 1004 satisfactorias, 2 omitidas, 15 deseleccionadas (medido sobre ``f9c385b``, 2026-11-28; la cifra de la configuración examinada para publicar la 1.2.1 queda en su registro de cierre (I121-117.2), ``quality/experiments/closure-1-2-1-checks.json``, introducido por el commit de evidencia del cierre (:doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.2.1); en el cierre de la 1.2.0, 802 / 787 / 0 / 15; corrección C5: el texto decía 777 / 760)
-     - 10 ``windows``, 5 ``network``, todas del producto
+     - 1203 recogidas: 1187 satisfactorias, 0 omitidas, 16 deseleccionadas en el clon de trabajo con la build de FFmpeg; 1185 / 2 omitidas en un clon limpio sin ella (candidata de la 1.3.0, ``33e94ff``, 2026-11-28: ``quality/experiments/closure-1-3-0-checks.json`` y ``closure-1-3-0-clean-clone.json``, :doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.3.0; cierre de la 1.2.1: 1033 / 1018 / 0 / 15; de la 1.2.0: 802 / 787 / 0 / 15; corrección C5: el texto decía 777 / 760)
+     - ``windows`` y ``network`` (16 en la 1.3.0), todas del producto
      - ``pyproject.toml``
      - Sin Windows real ni red externa
      - Código 0

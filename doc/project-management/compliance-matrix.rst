@@ -179,8 +179,8 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Verificación y evidencia
      - 35
      - 35
-     - 33
-     - 2
+     - 34
+     - 1
      - 0
      - 0
      - ``PARTIAL``
@@ -275,8 +275,8 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Arquitectura documental
      - 51
      - 51
-     - 49
-     - 2
+     - 50
+     - 1
      - 0
      - 0
      - ``PARTIAL``
@@ -291,10 +291,10 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Planificación
      - 26
      - 26
-     - 24
+     - 25
      - 0
      - 1
-     - 1
+     - 0
      - ``NONCOMPLIANT``
    * - Procedencia
      - 1
@@ -363,18 +363,18 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Clon limpio
      - 3
      - 3
-     - 2
+     - 3
      - 0
      - 0
-     - 1
-     - ``PENDING``
+     - 0
+     - ``SATISFIED``
    * - Condiciones de cierre
      - 58
      - 58
-     - 27
+     - 29
      - 2
      - 0
-     - 29
+     - 27
      - ``PENDING``
    * - Reconciliación de instrucciones
      - 45
@@ -403,8 +403,8 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Thyrox
      - 22
      - 22
-     - 19
-     - 3
+     - 20
+     - 2
      - 0
      - 0
      - ``PARTIAL``
@@ -558,18 +558,18 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - 1.3.0
      - 144
-     - 120
-     - 4
-     - 15
+     - 127
+     - 1
+     - 11
      - 0
      - 4
      - 1
      - 0
    * - Total
      - 689
-     - 598
-     - 31
-     - 17
+     - 605
+     - 28
+     - 13
      - 1
      - 38
      - 4
@@ -590,9 +590,9 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - ``NOT_APPLICABLE``
    * - Vigente sin cambios
      - 680
-     - 593
-     - 31
-     - 17
+     - 600
+     - 28
+     - 13
      - 1
      - 35
      - 3
@@ -658,18 +658,18 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - Implícitos, uno por obligación (658 obligaciones)
      - 658
-     - 592
-     - 7
-     - 17
+     - 599
+     - 4
+     - 13
      - 1
      - 38
      - 3
      - 0
    * - Total
      - 733
-     - 633
-     - 10
-     - 47
+     - 640
+     - 7
+     - 43
      - 1
      - 38
      - 4
@@ -5358,9 +5358,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Obligación
      - Mecanismos incorporados utilizables sin acceso permanente a Thyrox, kaupamex-docs, el código de Sphinx, el predecesor ni otros clones; sin adaptadores de consumo
      - Thyrox
-     - ``PARTIAL``
-     - El JAR de PlantUML se adquiere de Maven Central con SHA-256, fuera del repositorio (DN-08); ningún mecanismo de ``tools/`` cita las rutas de los clones de ``/tmp`` como entrada (``git grep``); I2, que leía el predecesor, se retiró (``1b17135``)
-     - Pendiente de la instrucción actual: clon limpio de la configuración final con las referencias ocultas (I130-125)
+     - ``SATISFIED``
+     - :download:`closure-1-3-0-clean-clone.json <../quality/experiments/closure-1-3-0-clean-clone.json>`: clon limpio de ``33e94ff`` con Thyrox, kaupamex-docs, Sphinx y el predecesor ocultos; instalación, hooks, construcción con ``-W``, diagramas y siete verificaciones con código 0 (:doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.3.0)
+     - —
    * - I130-45
      - 1.3.0, §45
      - Actividad
@@ -5950,9 +5950,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Obligación
      - Verificación incremental durante cada actividad, de integración tras los lotes y verificación integral al finalizar
      - Verificación y evidencia
-     - ``PARTIAL``
-     - Verificaciones por lote (estrategia documental, §22), tras el traslado (``documentation-move-checks.json``) y comparación completa (``rst-conversion-comparison.json``). Defecto: ``0a68203`` y ``708ccc5`` no superan ``check_links`` aislados porque ``README.md`` se adaptó en ``dec0081`` (``git show 0a68203:README.md`` enlaza ``doc/knowledge-base/index.md``, que no existe en ese commit)
-     - Pendiente de la instrucción actual: verificación integral de la configuración final (I130-126)
+     - ``SATISFIED``
+     - Verificaciones por lote antes de cada commit e integración tras cada lote (estrategia documental, §22); verificación integral de la candidata: :download:`closure-1-3-0-checks.json <../quality/experiments/closure-1-3-0-checks.json>` y :download:`closure-1-3-0-clean-clone.json <../quality/experiments/closure-1-3-0-clean-clone.json>` (:doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.3.0)
+     - —
    * - I130-120
      - 1.3.0, §120
      - Obligación
@@ -5998,17 +5998,17 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Actividad
      - Verificar la configuración final desde un clon limpio: instalación, dependencias, construcción, hooks, verificadores, herramientas, independencia de referencias y producto, con las omisiones diferenciadas
      - Clon limpio
-     - ``PENDING``
+     - ``SATISFIED``
+     - :download:`closure-1-3-0-clean-clone.json <../quality/experiments/closure-1-3-0-clean-clone.json>`: clon limpio de ``33e94ff``, 540 archivos, ``uv sync`` 0, ``ehangor --version`` → ``ehangor 0.1.0``, hooks ``install`` y ``check`` 0, siete verificaciones con código 0 (1203 recogidas, 1185 satisfactorias, 2 omitidas sin la build de FFmpeg, 16 deseleccionadas), referencias restauradas con sus HEAD sin cambios (:doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.3.0)
      - —
-     - Pendiente de la instrucción actual: clon limpio de la configuración final con Thyrox, kaupamex-docs, Sphinx y el predecesor ocultos, y su registro durable
    * - I130-126
      - 1.3.0, §126
      - Actividad
      - Identificar commit examinado, integrado y publicado, su evidencia y los cambios posteriores, sin cadenas de commits de evidencia
      - Condiciones de cierre
-     - ``PENDING``
+     - ``SATISFIED``
+     - Examinada: ``33e94ff`` (:download:`closure-1-3-0-checks.json <../quality/experiments/closure-1-3-0-checks.json>`, árbol limpio, siete verificaciones con código 0); el commit de evidencia que la sigue es solo documental y sobre él se ejecutan requisitos, documentación y cumplimiento antes de publicar; integrada y publicada: ese commit, por avance rápido, sin cadena de commits de evidencia (:doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.3.0)
      - —
-     - Pendiente de la instrucción actual: verificación final sobre la configuración candidata y asiento de las configuraciones examinada, integrada y publicada en el registro de ejecuciones, RUN-1.3.0
    * - I130-127
      - 1.3.0, §127
      - Obligación
@@ -6086,33 +6086,33 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Actividad
      - Bloque de consolidación: referencias, navegación, diagramas, duplicaciones, dependencias obsoletas, herramientas y autoridades
      - Arquitectura documental
-     - ``PARTIAL``
-     - Navegación (237 de 237), diagramas (DN-08), sin duplicados Markdown/RST, I2 retirado, MyST evaluado y autoridades actualizadas (``d1e0363``: estrategia, inventario y modelo de verificación)
-     - Pendiente de la instrucción actual: menciones de nombres ``.md`` convertidos (I130-87) y actualización final del registro de ejecuciones y del plan de continuidad (I130-138)
+     - ``SATISFIED``
+     - Navegación (237 de 237), diagramas (DN-08), sin duplicados Markdown/RST, I2 retirado, MyST evaluado y autoridades actualizadas (``d1e0363``: estrategia, inventario y modelo de verificación); menciones ``.md`` convertidas (I130-87, ``44ae128``); registro de ejecuciones y plan de continuidad completados en el commit de evidencia
+     - —
    * - I130-137
      - 1.3.0, §137
      - Actividad
      - Bloque de cualificación: gates, pruebas, construcción, clon limpio, auditoría independiente, correcciones y reauditoría
      - Condiciones de cierre
-     - ``PENDING``
+     - ``SATISFIED``
+     - Gates, pruebas y construcción (:download:`closure-1-3-0-checks.json <../quality/experiments/closure-1-3-0-checks.json>`), clon limpio (I130-125), auditoría integral y su reverificación con correcciones (I130-129, I130-130; registro de ejecuciones, §9 y §9.1)
      - —
-     - Pendiente de la instrucción actual: I130-125, I130-126, I130-129 e I130-130
    * - I130-138
      - 1.3.0, §138
      - Actividad
      - Bloque de publicación: integración en ``develop``, publicación, verificación remota, cierre seguro de ramas, registro de ejecuciones y plan de continuidad
      - Publicación
      - ``PENDING``
-     - —
-     - Pendiente de la instrucción actual: integrar en ``develop`` por avance rápido o ``--no-ff`` sin promover a ``main``, publicar con el ``pre-push``, comprobar ``origin/develop``, cerrar las ramas de agentes y la de trabajo, y completar RUN-1.3.0 y la frontera del plan de continuidad
+     - Integración preparada: ``develop`` = ``origin/develop`` = ``b257475``, ascendiente de la candidata (``git merge-base --is-ancestor`` = 0); ramas de agentes cerradas en local; RUN-1.3.0 y frontera completados
+     - Pendiente de la instrucción actual: la publicación es posterior al commit que contiene esta fila: avance rápido de ``develop``, envío con el ``pre-push``, comprobación de ``origin/develop`` y cierre de la rama de trabajo; se asienta al reanudar, como I121-138
    * - I130-146
      - 1.3.0, §146
      - Entregable
      - Los veintidós productos de trabajo del §146 en sus autoridades
      - Condiciones de cierre
      - ``PARTIAL``
-     - 1 a 16 en las autoridades citadas por I130-31, I130-36 a I130-49, I130-57 a I130-62, I130-70 a I130-98 y I130-122
-     - Pendiente de la instrucción actual: 17 (obligaciones reconciliadas, I130-104 a I130-107), 18 (auditoría independiente, I130-129), 19 (evidencia de pruebas final, I130-125), 20 (publicación, I130-138), 21 (registro de ejecución) y 22 (plan de continuidad)
+     - 1 a 16 en las autoridades citadas por I130-31, I130-36 a I130-49, I130-57 a I130-62, I130-70 a I130-98 y I130-122; 17 obligaciones reconciliadas (I130-104 a I130-107); 18 auditoría independiente (I130-129, I130-130); 19 evidencia de pruebas final (I130-125, I130-126); 20 publicación (I130-138); 21 :doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.3.0; 22 :doc:`plan de continuidad </project-management/continuity-plan>`, §12
+     - Pendiente de la instrucción actual: la publicación (producto 20) se comprueba al reanudar (I130-138)
    * - I130-147
      - 1.3.0, §147
      - Entregable
@@ -6198,9 +6198,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Obligación
      - Determinar si existen condiciones suficientes para iniciar la 1.4.0
      - Planificación
-     - ``PENDING``
+     - ``SATISFIED``
+     - :doc:`Plan de continuidad </project-management/continuity-plan>`, §12.3: condiciones suficientes una vez publicada la ejecución, con las plantillas de requisito de negocio y de stakeholder como parcial no bloqueante; contrastada por la reverificación independiente (registro de ejecuciones, §9.1, RQA130-08). No se inicia la 1.4.0
      - —
-     - Pendiente de la instrucción actual: determinación en el plan de continuidad, contrastada por la auditoría integral
    * - I130-157b
      - 1.3.0, §157
      - Restricción

@@ -80,7 +80,7 @@ Qué se hace con cada autoridad afectada por la 1.1.1, sin sustituciones destruc
 
 .. document-disposition:start
 
-Archivos: **263**.
+Archivos: **265**.
 
 .. list-table::
    :header-rows: 1
@@ -132,8 +132,8 @@ Archivos: **263**.
      - 18
      - 2
    * - quality
-     - 28
-     - 3
+     - 30
+     - 5
      - 24
      - 1
    * - requirements
@@ -147,8 +147,8 @@ Archivos: **263**.
      - 14
      - 2
    * - **Total**
-     - **263**
-     - 5
+     - **265**
+     - 7
      - 242
      - 16
 
@@ -2662,6 +2662,34 @@ Archivos: **263**.
      - Evidencia estructurada: se traslada con su documento sin convertir ni editar (1.3.0 §80)
      - —
      - Enlaces desde su documento resueltos
+   * - ``quality/experiments/closure-1-3-0-checks.json``
+     - Siete verificaciones de la configuración candidata de la 1.3.0 (1.3.0 §125 y §126)
+     - Evidencia
+     - JSON
+     - Medido sobre ``33e94ff`` (1.3.0)
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/quality/experiments/closure-1-3-0-checks.json``
+     - ``NONE``
+     - Evidencia estructurada; no se edita
+     - Ninguno
+     - Registro de ``run_checks --record``
+   * - ``quality/experiments/closure-1-3-0-clean-clone.json``
+     - Siete verificaciones desde un clon limpio de la candidata con las referencias ocultas (1.3.0 §125)
+     - Evidencia
+     - JSON
+     - Medido sobre ``33e94ff`` (1.3.0)
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/quality/experiments/closure-1-3-0-clean-clone.json``
+     - ``NONE``
+     - Evidencia estructurada; no se edita
+     - Ninguno
+     - Registro de ``run_checks --record``
    * - ``quality/experiments/documentation-baseline.json``
      - Línea base documental previa al traslado: árbol, poblaciones, códigos de los verificadores y de la construcción, inventario por clase (1.3.0 §57 y §62)
      - Evidencia
