@@ -5,9 +5,9 @@ Matriz de cumplimiento
 ======================
 
 :Responsabilidad: reconciliar, obligación por obligación, el cumplimiento de las instrucciones operativas del Responsable y derivar de ellas el estado de cada ámbito.
-:Estado: autoridad persistente. Creada en la instrucción 1.1.0 como matriz de la 1.0.0 por ámbitos (``succession/compliance-1-0-0.md``) y convertida en la 1.1.1 en esta autoridad única: inventario de obligaciones de todas las instrucciones y vista por ámbitos generada. En la 1.2.0 (§77 a §81) su unidad pasó de apartado a obligación individual; en la 1.2.1 (§9, §10 y §87 a §96) se añadieron los cambios autorizados, la vigencia, los criterios de aceptación y la clasificación de lo que falta. En la fase 2 de la 1.2.1 se fijaron los veredictos de la 1.2.0 que dependían del trabajo de esa ejecución, se añadieron las obligaciones de la 1.2.1 y el verificador pasó a leer la matriz en Markdown o en RST. Se mantiene con cada instrucción; no se crea una matriz por instrucción. Última comprobación: 2026-11-28, sobre la configuración candidata de la 1.2.1 (identificada en el registro de ejecuciones, RUN-1.2.1).
+:Estado: autoridad persistente. Creada en la instrucción 1.1.0 como matriz de la 1.0.0 por ámbitos (``succession/compliance-1-0-0.md``) y convertida en la 1.1.1 en esta autoridad única: inventario de obligaciones de todas las instrucciones y vista por ámbitos generada. En la 1.2.0 (§77 a §81) su unidad pasó de apartado a obligación individual; en la 1.2.1 (§9, §10 y §87 a §96) se añadieron los cambios autorizados, la vigencia, los criterios de aceptación y la clasificación de lo que falta. En la fase 2 de la 1.2.1 se fijaron los veredictos de la 1.2.0 que dependían del trabajo de esa ejecución, se añadieron las obligaciones de la 1.2.1 y el verificador pasó a leer la matriz en Markdown o en RST. En la 1.3.0 (§104 a §109) se añadieron sus obligaciones con el mismo método, se reconciliaron de forma focalizada las obligaciones históricas afectadas por la reorganización y los incumplimientos pasaron a registrar acción preventiva, estado de resolución y aplicabilidad actual (§5.3). Se mantiene con cada instrucción; no se crea una matriz por instrucción. Última comprobación: 2026-11-28, sobre ``d1e0363`` de la rama de trabajo de la 1.3.0 (``docs/documentation-reorganization``).
 :Procedencia de las obligaciones: el texto de cada instrucción entregado por el Responsable. Cada obligación conserva la sección de la que procede; no se usa ningún registro de conversaciones y no se inventa contenido que no esté en el texto. Un cambio autorizado (§4.2) procede del texto de una instrucción o de una orden del Responsable que una instrucción posterior o un documento versionado registra; la matriz cita esa fuente.
-:Verificación: ``tools/governance/check_compliance.py``, que lee esta matriz en Markdown o en RST con los lectores comunes, comprueba identificadores, columnas, estados, evidencia, clasificación de lo que falta, población declarada, correspondencia, cambios autorizados y criterios, y regenera la vista por ámbitos y las métricas (§2 y §3). Es una comprobación estructural: **no sustituye la auditoría semántica**; no comprueba que una fila sea una obligación individual ni que su estado corresponda a la evidencia.
+:Verificación: ``tools/governance/check_compliance.py``, que lee esta matriz en Markdown o en RST con los lectores comunes, comprueba identificadores, columnas, estados, evidencia, clasificación de lo que falta, población declarada, correspondencia, cambios autorizados, criterios y registros de incumplimiento (§5.3), y regenera la vista por ámbitos y las métricas (§2 y §3). Es una comprobación estructural: **no sustituye la auditoría semántica**; no comprueba que una fila sea una obligación individual ni que su estado corresponda a la evidencia.
 
 .. _project-management-compliance-matrix-1-unidades-y-criterios:
 
@@ -145,10 +145,10 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - Otras
      - Estado consolidado
    * - Identidad
-     - 6
-     - 6
+     - 7
+     - 7
      - 5
-     - 0
+     - 1
      - 0
      - 1
      - ``PENDING``
@@ -161,26 +161,26 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 1
      - ``NOT_VERIFIED``
    * - Propósito y restricciones
-     - 30
-     - 30
-     - 21
-     - 0
-     - 0
-     - 9
-     - ``NOT_VERIFIED``
-   * - Publicación
-     - 29
-     - 29
+     - 34
+     - 34
      - 24
      - 0
      - 0
-     - 5
+     - 10
      - ``NOT_VERIFIED``
+   * - Publicación
+     - 33
+     - 33
+     - 26
+     - 0
+     - 0
+     - 7
+     - ``PENDING``
    * - Verificación y evidencia
-     - 26
-     - 26
-     - 25
-     - 1
+     - 35
+     - 35
+     - 29
+     - 6
      - 0
      - 0
      - ``PARTIAL``
@@ -225,17 +225,17 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 0
      - ``PARTIAL``
    * - Modelo comercial
-     - 1
-     - 1
-     - 1
+     - 2
+     - 2
+     - 2
      - 0
      - 0
      - 0
      - ``SATISFIED``
    * - Jerarquía de requisitos
-     - 9
-     - 9
-     - 6
+     - 10
+     - 10
+     - 7
      - 3
      - 0
      - 0
@@ -249,9 +249,9 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 0
      - ``PARTIAL``
    * - Derivación de FR
+     - 17
+     - 17
      - 16
-     - 16
-     - 15
      - 0
      - 1
      - 0
@@ -273,28 +273,28 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 1
      - ``PENDING``
    * - Arquitectura documental
-     - 27
-     - 27
-     - 26
-     - 1
+     - 51
+     - 51
+     - 47
+     - 4
      - 0
      - 0
      - ``PARTIAL``
    * - Gobernanza
-     - 4
-     - 4
-     - 4
+     - 5
+     - 5
+     - 5
      - 0
      - 0
      - 0
      - ``SATISFIED``
    * - Planificación
-     - 19
-     - 19
-     - 18
+     - 26
+     - 26
+     - 24
      - 0
      - 1
-     - 0
+     - 1
      - ``NONCOMPLIANT``
    * - Procedencia
      - 1
@@ -313,21 +313,21 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 0
      - ``SATISFIED``
    * - Preservación funcional
-     - 2
-     - 2
-     - 2
+     - 3
+     - 3
+     - 3
      - 0
      - 0
      - 0
      - ``SATISFIED``
    * - FFmpeg
-     - 12
-     - 12
+     - 13
+     - 13
      - 11
      - 0
      - 0
-     - 1
-     - ``DEFERRED``
+     - 2
+     - ``PENDING``
    * - Dependencias externas
      - 1
      - 1
@@ -337,9 +337,9 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 0
      - ``SATISFIED``
    * - Pruebas
-     - 8
-     - 8
-     - 8
+     - 10
+     - 10
+     - 10
      - 0
      - 0
      - 0
@@ -361,37 +361,37 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 0
      - ``SATISFIED``
    * - Clon limpio
-     - 2
-     - 2
-     - 2
-     - 0
-     - 0
-     - 0
-     - ``SATISFIED``
-   * - Condiciones de cierre
-     - 42
-     - 42
-     - 23
-     - 2
-     - 0
-     - 17
-     - ``NOT_VERIFIED``
-   * - Reconciliación de instrucciones
-     - 39
-     - 39
-     - 36
      - 3
+     - 3
+     - 2
      - 0
      - 0
-     - ``PARTIAL``
+     - 1
+     - ``PENDING``
+   * - Condiciones de cierre
+     - 58
+     - 58
+     - 24
+     - 2
+     - 0
+     - 32
+     - ``PENDING``
+   * - Reconciliación de instrucciones
+     - 45
+     - 45
+     - 38
+     - 6
+     - 0
+     - 1
+     - ``PENDING``
    * - Investigación externa
-     - 13
-     - 13
-     - 13
+     - 21
+     - 21
+     - 20
      - 0
      - 0
-     - 0
-     - ``SATISFIED``
+     - 1
+     - ``NOT_VERIFIED``
    * - Normativa de referencia
      - 2
      - 2
@@ -401,25 +401,25 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 0
      - ``SATISFIED``
    * - Thyrox
-     - 21
-     - 21
+     - 22
+     - 22
      - 19
-     - 2
+     - 3
      - 0
      - 0
      - ``PARTIAL``
    * - Productos de trabajo
-     - 27
-     - 27
-     - 27
+     - 29
+     - 29
+     - 29
      - 0
      - 0
      - 0
      - ``SATISFIED``
    * - Aplicabilidad
-     - 8
-     - 8
-     - 8
+     - 9
+     - 9
+     - 9
      - 0
      - 0
      - 0
@@ -433,61 +433,61 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 0
      - ``SATISFIED``
    * - Sphinx
-     - 8
-     - 8
-     - 8
+     - 13
+     - 13
+     - 13
      - 0
      - 0
      - 0
      - ``SATISFIED``
    * - Gestión de configuración
-     - 32
-     - 32
-     - 31
+     - 39
+     - 39
+     - 38
      - 1
      - 0
      - 0
      - ``PARTIAL``
    * - Reorganización documental
-     - 12
-     - 12
-     - 12
+     - 23
+     - 23
+     - 23
      - 0
      - 0
      - 0
      - ``SATISFIED``
    * - Herramientas de ingeniería
-     - 26
-     - 26
-     - 26
+     - 31
+     - 31
+     - 31
      - 0
      - 0
      - 0
      - ``SATISFIED``
    * - Normativa propia
-     - 13
-     - 13
-     - 13
+     - 15
+     - 15
+     - 15
      - 0
      - 0
      - 0
      - ``SATISFIED``
    * - Agentes
-     - 10
-     - 10
-     - 7
+     - 25
+     - 25
+     - 20
      - 0
      - 1
-     - 2
+     - 4
      - ``NONCOMPLIANT``
    * - Lectura RST
-     - 14
-     - 14
-     - 14
+     - 21
+     - 21
+     - 20
+     - 1
      - 0
      - 0
-     - 0
-     - ``SATISFIED``
+     - ``PARTIAL``
 
 .. compliance-scopes:end
 
@@ -549,20 +549,29 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - 1.2.1
      - 137
-     - 116
-     - 3
+     - 117
+     - 2
      - 0
      - 0
      - 17
      - 1
      - 0
+   * - 1.3.0
+     - 144
+     - 104
+     - 15
+     - 20
+     - 0
+     - 5
+     - 0
+     - 0
    * - Total
-     - 545
-     - 477
-     - 28
-     - 2
+     - 689
+     - 582
+     - 42
+     - 22
      - 1
-     - 34
+     - 39
      - 3
      - 0
 
@@ -580,12 +589,12 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - ``NONCOMPLIANT``
      - ``NOT_APPLICABLE``
    * - Vigente sin cambios
-     - 538
-     - 474
-     - 28
-     - 2
+     - 680
+     - 577
+     - 42
+     - 22
      - 1
-     - 31
+     - 36
      - 2
      - 0
    * - Exceptuada en su ejecución
@@ -616,8 +625,8 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
      - 0
    * - Cambiada después de su ejecución
-     - 6
-     - 2
+     - 8
+     - 4
      - 0
      - 0
      - 0
@@ -647,22 +656,22 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
      - 1
      - 0
-   * - Implícitos, uno por obligación (514 obligaciones)
-     - 514
-     - 471
-     - 4
-     - 2
+   * - Implícitos, uno por obligación (658 obligaciones)
+     - 658
+     - 576
+     - 18
+     - 22
      - 1
-     - 34
+     - 39
      - 2
      - 0
    * - Total
-     - 589
-     - 512
-     - 7
-     - 32
+     - 733
+     - 617
+     - 21
+     - 52
      - 1
-     - 34
+     - 39
      - 3
      - 0
 
@@ -688,7 +697,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Evidencia
      - Pendiente
    * - I100-03a
-     - 1.0.0, §3; reiterada en 1.1.0, §3, y 1.1.1, §4; reiterada en 1.2.0, §4
+     - 1.0.0, §3; reiterada en 1.1.0, §3, y 1.1.1, §4; reiterada en 1.2.0, §4, 1.2.1, §5, y 1.3.0, §4
      - Obligación
      - Nombre ``ehangor`` en minúsculas en textos, títulos, metadatos y diagramas, y como distribución, paquete y comando
      - Identidad
@@ -696,7 +705,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - ``git grep`` de variantes con mayúsculas (2026-11-27): ninguna en texto; solo el identificador Mermaid ``Ehangor`` de ``analysis/system-context.md`` y las variables ``EHANGOR_*``, que son identificadores técnicos (I100-03b). ``pyproject.toml``: distribución y comando ``ehangor``; ADR-0037
      - —
    * - I100-03b
-     - 1.0.0, §3; reiterada en 1.1.0, §3, y 1.1.1, §4; reiterada en 1.2.0, §4
+     - 1.0.0, §3; reiterada en 1.1.0, §3, y 1.1.1, §4; reiterada en 1.2.0, §4, 1.2.1, §5, y 1.3.0, §4
      - Obligación
      - Identificadores técnicos con las convenciones de su lenguaje, sin forzar la regla de minúsculas
      - Identidad
@@ -1544,7 +1553,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Ningún commit entre ``050afa5`` y el primero de la 1.1.0 (``18a2de0``); la propuesta se declara no iniciada
      - —
    * - I110-03a
-     - 1.1.0, §3; reiterada en 1.1.1, §4; reiterada en 1.2.0, §4
+     - 1.1.0, §3; reiterada en 1.1.1, §4; reiterada en 1.2.0, §4; reiterada en 1.2.1, §5, y 1.3.0, §4
      - Obligación
      - Identificadores técnicos en inglés
      - Identidad
@@ -1552,13 +1561,13 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Extracción con ``ast`` de los identificadores de ``ehangor/``, ``scripts/`` y ``tests/`` (2026-11-27): 2 643 identificadores en 174 archivos, 1 372 componentes revisados uno a uno, ninguno en español
      - —
    * - I110-03b
-     - 1.1.0, §3; reiterada en 1.1.1, §4; reiterada en 1.2.0, §4
+     - 1.1.0, §3; reiterada en 1.1.1, §4; reiterada en 1.2.0, §4; reiterada en 1.2.1, §5, y 1.3.0, §4 y §108
      - Obligación
      - Documentación explicativa en español técnico, sin traducciones artificiales, ambigüedades terminológicas ni spanglish innecesario
      - Identidad
      - ``PENDING``
      - Los documentos propios están en español; no hay una revisión terminológica registrada que permita afirmar la ausencia de spanglish o de traducciones artificiales
-     - Pendiente de instrucciones anteriores: escribir un criterio terminológico (no existe en ``docs/source/standards/``: búsqueda de «terminolog» y «spanglish», 2026-11-28) y ejecutar la revisión con él; la ausencia de criterio es una actividad no realizada, no una verificación no ejecutable
+     - Pendiente de instrucciones anteriores: adoptar un criterio terminológico (no existe en ``doc/standards/``: búsqueda de «terminolog» y «spanglish» en ``d1e0363``, 2026-11-28) y ejecutar la revisión con él; la propuesta del criterio para el estándar de gestión de configuración se entregó a su propietario en la 1.3.0 (I130-108). La ausencia de criterio es una actividad no realizada, no una verificación no ejecutable
    * - I110-04a
      - 1.1.0, §4
      - Restricción
@@ -2141,7 +2150,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Cada producto de trabajo permite identificar sus metadatos según su naturaleza, sin valores ficticios
      - Arquitectura documental
      - ``PARTIAL``
-     - 49 de los 161 documentos propios tienen encabezado de responsabilidad y estado; ADR y UC tienen su propio estado y fecha; el conjunto por naturaleza está definido en la :ref:`gestión de configuración, §7 <standards-configuration-management-7-metadatos-58>`, pendiente de aprobación
+     - En ``d1e0363``, 62 de los 178 documentos propios en RST tienen ``:Responsabilidad:`` y ``:Estado:`` en su lista de campos de cabecera (recuento del 2026-11-28; eran 49 de 161 en Markdown antes de la 1.3.0); ADR y UC tienen su propio estado y fecha; el conjunto por naturaleza está definido en la gestión de configuración, §7, pendiente de aprobación
      - Decisión del Responsable: aplicar el conjunto de metadatos aprobado a los documentos que no lo tienen; su aprobación es la decisión DN-01 (:doc:`normativa, §11 </standards/index>`)
    * - I110-75
      - 1.1.0, §75
@@ -2208,7 +2217,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Ningún commit entre ``5e1af48`` y el primero de la 1.1.1 (``7923bc4``)
      - —
    * - I111-04
-     - 1.1.1, §4; reiterada en 1.2.0, §4 y §64
+     - 1.1.1, §4; reiterada en 1.2.0, §4 y §64; reiterada en 1.2.1, §5, y 1.3.0, §4
      - Obligación
      - Nombres de archivos y directorios documentales descriptivos, en inglés y en ``kebab-case``, salvo excepciones justificadas
      - Identidad
@@ -3077,7 +3086,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Sin reconciliación masiva de FR, sin migración general a ``doc/`` y sin conversión masiva a RST
      - Reorganización documental
      - ``SATISFIED``
-     - 0 archivos ``.rst``, sin directorio ``doc/``; el catálogo de FR sigue generado y preliminar
+     - 0 archivos ``.rst``, sin directorio ``doc/``; el catálogo de FR sigue generado y preliminar. Sustituida desde la 1.3.0 por la autorización del traslado y la conversión (AC-06); el veredicto evalúa la 1.2.0
      - —
    * - I120-06a
      - 1.2.0, §6
@@ -3157,8 +3166,8 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Cerrar las referencias locales y remotas de las ramas concluidas preservando la evidencia
      - Gestión de configuración
      - ``PARTIAL``
-     - Referencias locales cerradas con ``git branch -d``; el borrado remoto fue rechazado (HTTP 403, H-37) y las tres ramas siguen en ``origin`` (:ref:`registro de ramas, §3 <project-management-repository-branches-3-ramas-temporales-cerradas>`); bloqueo comprobado de nuevo en la 1.2.1 con un único intento (HTTP 403; :doc:`registro de ramas, §4 </project-management/repository-branches>`)
-     - Bloqueo real: borrado remoto rechazado (HTTP 403, H-37); requiere una vía autorizada o la acción del Responsable (1.2.1, §105) (criterio I120-14.2)
+     - Referencias locales cerradas con ``git branch -d``; el borrado remoto fue rechazado (HTTP 403, H-37) y las tres ramas siguen en ``origin`` (:ref:`registro de ramas, §3 <project-management-repository-branches-3-ramas-temporales-cerradas>`); bloqueo comprobado de nuevo en la 1.2.1 con un único intento (HTTP 403; :doc:`registro de ramas, §4 </project-management/repository-branches>`); y en la 1.3.0, con otro intento único (HTTP 403; registro de ramas, §6)
+     - Bloqueo real: borrado remoto rechazado (HTTP 403, H-37); requiere una vía autorizada o la acción del Responsable (1.2.1, §105; 1.3.0, §112) (criterio I120-14.2)
    * - I120-15
      - 1.2.0, §15
      - Actividad
@@ -3861,8 +3870,8 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Cerrar la rama de trabajo tras integrar y verificar
      - Condiciones de cierre
      - ``PARTIAL``
-     - Rama de trabajo cerrada en local tras integrar (sin commits exclusivos); las cinco auxiliares, locales, cerradas (:doc:`registro de ramas </project-management/repository-branches>`); bloqueo comprobado de nuevo en la 1.2.1 con un único intento (HTTP 403; :doc:`registro de ramas, §4 </project-management/repository-branches>`)
-     - Bloqueo real: borrado de la referencia remoto rechazado (HTTP 403, H-37); requiere una vía autorizada o la acción del Responsable (1.2.1, §105) (criterio I120-128.2)
+     - Rama de trabajo cerrada en local tras integrar (sin commits exclusivos); las cinco auxiliares, locales, cerradas (:doc:`registro de ramas </project-management/repository-branches>`); bloqueo comprobado de nuevo en la 1.2.1 con un único intento (HTTP 403; :doc:`registro de ramas, §4 </project-management/repository-branches>`); y en la 1.3.0, con otro intento único (HTTP 403; registro de ramas, §6)
+     - Bloqueo real: borrado de la referencia remoto rechazado (HTTP 403, H-37); requiere una vía autorizada o la acción del Responsable (1.2.1, §105; 1.3.0, §112) (criterio I120-128.2)
    * - I120-129
      - 1.2.0, §129
      - Entregable
@@ -4158,7 +4167,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Agentes
      - ``NONCOMPLIANT``
      - Criterios I121-30.1 e I121-30.2
-     - Acción correctiva: regla añadida a la :doc:`coordinación de agentes </project-management/agent-coordination>`, §5 (ningún contrato autoriza editar líneas de una autoridad transversal ajena; se entregan propuestas); el conflicto de ``85ab99e`` se resolvió sin pérdida (20 enlaces reapuntados, ninguna fila perdida). Hecho consumado en esta ejecución
+     - Acción correctiva: regla añadida a la :doc:`coordinación de agentes </project-management/agent-coordination>`, §5 (ningún contrato autoriza editar líneas de una autoridad transversal ajena; se entregan propuestas); el conflicto de ``85ab99e`` se resolvió sin pérdida (20 enlaces reapuntados, ninguna fila perdida). Hecho consumado en esta ejecución. Resolución: «Resuelto» en el §5.3 (regla verificada en la 1.3.0); el antecedente se conserva
    * - I121-31a
      - 1.2.1, §31
      - Restricción
@@ -4589,7 +4598,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Tratar Thyrox como ``UNLICENSED``: sin copiar código, con implementaciones propias cualificadas y la decisión delimitada si hiciera falta autorización
      - Thyrox
      - ``SATISFIED``
-     - ``check_toctree.py`` es implementación propia con la procedencia y la licencia declaradas en su cabecera; lectores y verificadores de la 1.2.1 propios; :doc:`estándar de referencias </standards/references-and-external-research>`, RF8. Sustituida como disposición vigente por la 1.3.0, §38 (:doc:`referencias </standards/references-and-external-research>`, RF11); el veredicto histórico se conserva
+     - ``check_toctree.py`` es implementación propia con la procedencia y la licencia declaradas en su cabecera; lectores y verificadores de la 1.2.1 propios; :doc:`estándar de referencias </standards/references-and-external-research>`, RF8. Sustituida como disposición vigente por la 1.3.0, §38 (AC-05) (:doc:`referencias </standards/references-and-external-research>`, RF11); el veredicto histórico se conserva
      - —
    * - I121-86
      - 1.2.1, §86
@@ -4622,7 +4631,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Reconciliación de instrucciones
      - ``PARTIAL``
      - Separaciones demostradas (I100-05g/h, I111-91a/b, I121-06a/b, I121-31a/b) y criterios explícitos donde las condiciones tienen estados distintos (§4.3, incluidos I120-114.1 a .6); muestreo de 39 filas satisfechas por el QA final (:doc:`registro de ejecuciones </project-management/execution-register>`, §8)
-     - Pendiente de la instrucción actual: I111-90 agrupa las veinticuatro responsabilidades del 1.1.1, §90, con una sola evidencia; queda como agregado conocido sin dividir en esta ejecución
+     - Pendiente de instrucciones anteriores: I111-90 agrupa las veinticuatro responsabilidades del 1.1.1, §90, con una sola evidencia; queda como agregado conocido sin dividir. La 1.3.0, §107, solo pide dividir los agregados que afectan al trabajo actual, y ninguna obligación de la 1.3.0 depende de I111-90 (I130-107)
    * - I121-90
      - 1.2.1, §90
      - Obligación
@@ -4662,7 +4671,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Reconciliación de instrucciones
      - ``PARTIAL``
      - Cada parcial declara su clase y su condición; resueltas I120-68 e I110-39 con la evidencia integrada
-     - Pendiente de la instrucción actual: las parciales de análisis, requisitos e investigación sin dependencia de decisiones (I100-12b a I100-45, I100-55, I110-14, I110-18, I110-27, I111-20, I111-26, I111-33) no se trabajaron en la 1.2.1
+     - Fuera del alcance actual: las parciales de análisis, requisitos e investigación sin dependencia de decisiones (I100-12b a I100-45, I100-55, I110-14, I110-18, I110-27, I111-20, I111-26, I111-33) no se trabajaron en la 1.2.1, y la 1.3.0, §156, no inicia el análisis del negocio y del dominio, que es su contexto
    * - I121-95
      - 1.2.1, §95
      - Actividad
@@ -4701,7 +4710,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Condiciones de representación y construcción de PlantUML con fixtures aislados, sin cambiar diagramas existentes
      - Arquitectura documental
      - ``SATISFIED``
-     - Experimento aislado en el :doc:`estándar RST </standards/rst-representation>` y decisión DN-08 (:doc:`normativa </standards/index>`, §11); sin cambios en ``docs/source/analysis/``
+     - Experimento aislado en el :doc:`estándar RST </standards/rst-representation>` y decisión DN-08 (:doc:`normativa </standards/index>`, §11); sin cambios en ``docs/source/analysis/``. DN-08 quedó resuelta técnicamente en la 1.3.0 (I130-98)
      - —
    * - I121-100
      - 1.2.1, §100
@@ -4900,9 +4909,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Entregable
      - Los veintinueve resultados del §135 en sus autoridades
      - Condiciones de cierre
-     - ``PARTIAL``
-     - 1 a 27 y 29 en las autoridades citadas por I121-16 a I121-152a
-     - Pendiente de la instrucción actual: 28 (resultado de publicación, I121-138), que se informa en la respuesta de cierre y se asienta en la ejecución siguiente
+     - ``SATISFIED``
+     - 1 a 27 y 29 en las autoridades citadas por I121-16 a I121-152a; 28 (resultado de la publicación) asentado en la 1.3.0 en el registro de ejecuciones, RUN-1.2.1, fila «Publicada, resultado» (``6dfd8ae``), y comprobado con ``git fetch`` y ``git rev-parse`` (I121-138). Defecto original: en el cierre de la 1.2.1 el 28 quedaba pendiente de asentar
+     - —
    * - I121-136
      - 1.2.1, §136
      - Entregable
@@ -5046,6 +5055,1159 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Planificación
      - ``SATISFIED``
      - Sobre ``3dcf0c4``: ninguna solicitud posterior a S-05 en el :doc:`registro de hallazgos </requirements/traceability>` y ninguna rama ni commit de la 1.3.0. Se recomprueba en la configuración publicada; recomprobado: la 1.3.0 se inició solo por instrucción posterior del Responsable
+     - —
+
+   * - I130-03
+     - 1.3.0, §3; reiterada con cambio de alcance en §20 y §101
+     - Obligación
+     - Antes de crear una herramienta, documento, procedimiento, matriz, verificador o estructura, identificar necesidad, problema demostrado, autoridad existente, mecanismos disponibles, costo de mantenimiento, reutilización y resultado; no crecer en mecanismos administrativos para comprobar otros
+     - Herramientas de ingeniería
+     - ``SATISFIED``
+     - Mecanismos nuevos de la 1.3.0 (``git diff b257475 d1e0363``, archivos añadidos en ``tools/``): convertidor D8 y comparador D9, con alternativas, elección (``IMPLEMENT`` sobre ``PRESERVE`` del analizador de MyST), reutilización de V4 y carácter de instrumento de migración (inventario de mecanismos, §15.1 y §15.4); diagramas (cuatro módulos en ``tools/documentation/diagrams/``) con alternativas, impacto y mantenimiento en DN-08 (normativa, §11); ``rst_standard.py`` amplía D3 (§15.2). Documentos añadidos: ninguno nuevo fuera de las conversiones (los ``A`` del diff son ``.rst`` de documentos existentes) y cinco registros de evidencia en ``quality/experiments/``. Las siete verificaciones siguen siendo siete
+     - —
+   * - I130-05
+     - 1.3.0, §5; reiterada en §8
+     - Restricción
+     - No solicitar de nuevo autorización para las actividades autorizadas ni autorizaciones intermedias para decisiones técnicas ordinarias
+     - Propósito y restricciones
+     - ``NOT_VERIFIED``
+     - Indicio, no prueba: ninguna autoridad de ``d1e0363`` registra una solicitud de autorización de la 1.3.0; las decisiones reservadas están individualizadas en la normativa, §11
+     - Evidencia insuficiente: la conducta no deja rastro en el repositorio ni en Git
+   * - I130-06
+     - 1.3.0, §6
+     - Restricción
+     - Durante la 1.3.0: sin E3, capacidades nuevas, móviles, interfaces gráficas, frameworks, motor multimedia, LibVLC, rediseño de concurrencia o persistencia, arquitectura futura, campaña de Windows, cambios comerciales, FR aprobados o UC canónicos nuevos, renumeraciones, reconciliación semántica de FR, 1.4.0, Consumer de Thyrox, plataforma de agentes, ``.ehangor/`` ni otro Thyrox; la conversión no cambia decisiones funcionales
+     - Propósito y restricciones
+     - ``SATISFIED``
+     - ``git diff b257475 d1e0363`` ``-- ehangor``: vacío; en ``scripts/`` solo cambia una línea de comentario de ``scripts/windows/validation_campaign.ps1``; ``pyproject.toml`` solo cambia las exclusiones de Ruff; sin ``.ehangor/`` (``git ls-tree d1e0363``). Verificador de requisitos en ``d1e0363``: 43 UC, 41 flujos básicos, 396 alternativos y de excepción, 213 pasos, 133 FR, 137 criterios, 55 BR, 76 SUP, 28 D, 42 R, igual que en la línea base ``9f2b0e9`` (``documentation-baseline.json``); comparación completa de la conversión con el modelo de requisitos: ``EQUIVALENT`` (``rst-conversion-comparison.json``). Sin ramas ni commits de la 1.4.0. Evaluada sobre ``d1e0363``; se recomprueba en la configuración publicada (I130-126).
+     - —
+   * - I130-07a
+     - 1.3.0, §7
+     - Restricción
+     - Sin push forzado, sin reescribir commits publicados, sin eliminar trabajo exclusivo, sin promover ``develop`` a ``main``, sin releases ni tags por instrucción, con la autoría y el committer de las reglas vigentes y sin ``--reset-author``
+     - Publicación
+     - ``SATISFIED``
+     - ``main`` = ``origin/main`` = ``2409ffe`` y ``develop`` = ``origin/develop`` = ``b257475`` (``git branch -a``, 2026-11-28), los mismos que al empezar (registro de ramas, §6); ``git tag``: ninguna; los 51 commits de ``b257475..d1e0363`` tienen autor Nestor Monroy y committer jcg-admin con las direcciones de las reglas (``git log --format``); ninguna referencia remota borrada (las cuatro del registro de ramas, §6, siguen). Evaluada sobre ``d1e0363``; se recomprueba en la configuración publicada (I130-126).
+     - —
+   * - I130-07b
+     - 1.3.0, §7
+     - Restricción
+     - Sin ``--no-verify`` y sin eludir las restricciones del entorno
+     - Publicación
+     - ``NOT_VERIFIED``
+     - Indicio, no prueba: el borrado remoto rechazado (HTTP 403) se intentó una vez y no se buscó otra vía (registro de ramas, §6); el JAR de PlantUML procede de Maven Central con SHA-256 verificado, no de una vía alternativa (DN-08)
+     - Evidencia insuficiente: omitir los hooks no deja rastro en Git
+   * - I130-08a
+     - 1.3.0, §8
+     - Obligación
+     - Individualizar cada decisión reservada sin usar una decisión pendiente como bloqueo general y, ante una condición externa, identificar la obligación, preservar evidencia, determinar dependencias, continuar lo independiente y mantener una frontera
+     - Gobernanza
+     - ``SATISFIED``
+     - Fichas DN-01 a DN-09 con decisión reservada, actividades bloqueadas y actividades que continúan (normativa, §11); DN-09 no bloquea la 1.3.0; condición externa del borrado remoto (HTTP 403, H-37): evidencia y disposición en el registro de ramas, §6, y la reorganización continuó (``0d15699`` y siguientes)
+     - —
+   * - I130-08b
+     - 1.3.0, §8; reiterada con cambio de alcance en §30
+     - Restricción
+     - No finalizar mientras existan actividades autorizadas, necesarias y ejecutables, ni declarar completado un trabajo interrumpido; distinguir la terminación de un comando, un agente, una actividad, una obligación y la instrucción
+     - Condiciones de cierre
+     - ``PENDING``
+     - Distinción entre terminación de agente y satisfacción de una obligación en la coordinación de agentes, §2 y §7
+     - Pendiente de la instrucción actual: se evalúa en el cierre: veredicto de ejecución (I130-154) sobre la configuración publicada, sin actividades ejecutables pendientes salvo las diferidas o bloqueadas con su evidencia
+   * - I130-09a
+     - 1.3.0, §9
+     - Obligación
+     - Agentes y subagentes de VM-a753 en el alcance autorizado (investigación, análisis, documentación, ingeniería, pruebas y auditoría) (AC-02, confirmada por la 1.3.0)
+     - Agentes
+     - ``SATISFIED``
+     - Cuatro agentes de preparación en ramas ``ws/norms``, ``ws/inventory``, ``ws/rsttools`` y ``ws/diagrams`` desde ``9f2b0e9`` (registro de ejecuciones, RUN-1.3.0) e integrados en ``50bab43``, ``226784b``, ``00a99e8`` y ``951c7cf``; sus archivos son normativa, inventario y disposición, herramientas RST y diagramas (``git diff --name-only`` de cada rama contra su base); ninguno toca ``ehangor/``; procedimiento y límites en la coordinación de agentes, §1
+     - —
+   * - I130-09b
+     - 1.3.0, §9
+     - Restricción
+     - La autorización no se extiende a otras VM ni a otros proyectos, no sustituye restricciones de otros repositorios y no se propaga (AC-02)
+     - Agentes
+     - ``NOT_VERIFIED``
+     - Indicio, no prueba: los repositorios de referencia siguen en sus commits sin cambios locales (``/tmp/thyrox`` ``59dfd02``, ``/tmp/kaupamex-docs`` ``8fa9ef9``, ``/tmp/sphinx`` ``035a07c``; ``git status --porcelain`` vacío, 2026-11-28)
+     - Evidencia insuficiente: un uso en otra VM o proyecto no deja rastro en este repositorio
+   * - I130-10
+     - 1.3.0, §10
+     - Obligación
+     - El coordinador conserva la responsabilidad del resultado integrado (planificación, asignación, propiedad, verificación, conflictos, integración, cumplimiento, evidencia y publicación) sin delegar decisiones reservadas
+     - Agentes
+     - ``SATISFIED``
+     - Coordinación de agentes, §2 y §5; las ramas de agentes se integran solo en la rama de trabajo, con mensajes que nombran lo integrado y los conflictos (ninguno: ``50bab43``, ``226784b``, ``00a99e8``, ``951c7cf``); ninguna rama ``ws/*`` en ``origin``. La integración en ``develop`` y la publicación se evalúan en I130-138
+     - —
+   * - I130-11
+     - 1.3.0, §11; reiterada con cambio de alcance en §29
+     - Obligación
+     - Planificación dinámica (``Plan → Execute → Observe → RePlan → Verify``) que incorpora el trabajo descubierto y replanifica ante fallos sin repetir una estrategia que no funciona
+     - Planificación
+     - ``SATISFIED``
+     - Procedimiento en la coordinación de agentes, §3. Aplicado: los hallazgos de las auditorías por lotes se corrigieron en la misma ejecución, cambiando el convertidor en lugar de repetirlo (``0b96773``, ``d4ab588``; inventario de mecanismos, §15.8); el generador I2 se retiró al demostrarse no aplicable (``1b17135``); el borrado remoto rechazado no se repitió (registro de ramas, §6)
+     - —
+   * - I130-12
+     - 1.3.0, §12
+     - Obligación
+     - Descomposición objetivo → obligación → actividad → operación → criterio → evidencia, sin una obligación por orden ni una tarea por apartado
+     - Planificación
+     - ``SATISFIED``
+     - Coordinación de agentes, §3; esta matriz agrupa los apartados de la 1.3.0 por obligación (§5.1) y no registra órdenes ni estados operativos
+     - —
+   * - I130-13
+     - 1.3.0, §13
+     - Obligación
+     - Cada actividad con entradas, resultados, precedentes, independientes, autoridades y condiciones de inicio y terminación; sin actividades incompatibles simultáneas ni barreras generales
+     - Planificación
+     - ``SATISFIED``
+     - Coordinación de agentes, §3. Orden comprobable en Git: inventario de rutas (``path-dependencies.json``, ``9f2b0e9``) antes del traslado (``0d15699``); convertidor y comparador (``b935cb3``) antes del primer lote (``627fee2``); PlantUML en paralelo con el inventario (ramas desde ``9f2b0e9``)
+     - —
+   * - I130-14
+     - 1.3.0, §14
+     - Restricción
+     - Usar los estados existentes y no introducir los estados operativos en la matriz de cumplimiento; ejecución, vigencia y veredicto son dimensiones distintas
+     - Reconciliación de instrucciones
+     - ``SATISFIED``
+     - Estados operativos en la coordinación de agentes, §3, fuera de la matriz; ``ALL_STATES`` de ``tools/governance/compliance_vocabulary.py`` sigue con los siete veredictos y la vigencia se deriva de los cambios (§1 de esta matriz)
+     - —
+   * - I130-15
+     - 1.3.0, §15
+     - Obligación
+     - Agentes organizados por responsabilidad (investigación, ejecución, verificación, integración); la verificación no corrige en silencio lo que audita
+     - Agentes
+     - ``SATISFIED``
+     - Roles en la coordinación de agentes, §4; responsabilidades por agente en el registro de ejecuciones, RUN-1.3.0; las correcciones de los hallazgos de las auditorías por lotes las hizo la coordinación en commits propios (``0b96773``, ``d4ab588``, ``e51339d``, ``bf1f448``) y ninguna rama de auditoría se integró
+     - —
+   * - I130-16
+     - 1.3.0, §16; reiterada con cambio de alcance en §20
+     - Obligación
+     - Asignaciones delimitadas con objetivo, obligaciones, contexto, alcance, mecanismos existentes con su contrato, dependencias, criterios, ejecución y entrega; sin encargos ambiguos
+     - Agentes
+     - ``SATISFIED``
+     - Comprobable: contrato de asignación en la coordinación de agentes, §4 (incluye nombre, ubicación, interfaz, contrato, pruebas y limitaciones de los mecanismos); apartados y responsabilidad de cada agente en el registro de ejecuciones, RUN-1.3.0; archivos disjuntos entre las cuatro ramas integradas. Declarado: el texto de cada encargo, que se conserva fuera del repositorio por diseño (coordinación, §4)
+     - —
+   * - I130-17
+     - 1.3.0, §17; reiterada con cambio de alcance en §18
+     - Obligación
+     - Contexto en tres niveles (común obligatorio, específico y bajo demanda) con carga progresiva, sin resúmenes en lugar de fuentes cuando se debe comprobar su contenido
+     - Agentes
+     - ``SATISFIED``
+     - Comprobable: los tres niveles y la carga progresiva en la coordinación de agentes, §4. Declarado: el archivo de reglas comunes de la ejecución y los encargos, fuera del repositorio por diseño
+     - —
+   * - I130-19
+     - 1.3.0, §19
+     - Restricción
+     - El estado se recupera de las autoridades existentes y de Git, no del historial conversacional, sin una plataforma de memoria nueva
+     - Agentes
+     - ``SATISFIED``
+     - Ningún documento ni herramienta de memoria o estado de agentes añadido (``git diff b257475 d1e0363`` ``--name-status``: los añadidos son conversiones, evidencia y herramientas documentales); las autoridades del §19 existen (matriz, plan de continuidad, registro de ejecuciones, inventario de referencias, inventario de mecanismos, coordinación)
+     - —
+   * - I130-22
+     - 1.3.0, §22
+     - Obligación
+     - Ejecución no bloqueante: esperar solo cuando un resultado es indispensable y avanzar lo independiente
+     - Agentes
+     - ``SATISFIED``
+     - Procedimiento en la coordinación de agentes, §7. En Git: mientras los cuatro agentes de preparación trabajaban desde ``9f2b0e9``, la coordinación avanzó en la rama de trabajo (``190981a``, ``6dfd8ae``, ``74fa45a``) e integró cada rama al terminar
+     - —
+   * - I130-23
+     - 1.3.0, §23
+     - Obligación
+     - Concurrencia según actividades independientes, contención y recursos, sin un número fijo de agentes ni agentes para trabajo que resuelve un mecanismo determinista
+     - Agentes
+     - ``SATISFIED``
+     - Coordinación de agentes, §7; preparación en cuatro frentes con archivos disjuntos; la conversión de los 178 documentos la hizo el convertidor D8 por lotes, no agentes (estrategia documental, §22)
+     - —
+   * - I130-24
+     - 1.3.0, §24
+     - Obligación
+     - Presupuesto y progreso con las métricas que dé el entorno, sin inventarlas; el agotamiento preserva estado y lleva a reanudar o reasignar, no a un veredicto
+     - Agentes
+     - ``SATISFIED``
+     - Comprobable: regla del agotamiento en la coordinación de agentes, §7. Las métricas disponibles se informan en la respuesta final (I130-149)
+     - —
+   * - I130-25
+     - 1.3.0, §25
+     - Obligación
+     - Un responsable de modificación por autoridad compartida; los demás entregan propuestas; se preserva la lección de la propiedad concurrente
+     - Agentes
+     - ``SATISFIED``
+     - Regla y lección de la 1.2.1 en la coordinación de agentes, §5. En la 1.3.0, los conjuntos de archivos de las cuatro ramas de agentes integradas son disjuntos (normativa e investigación; disposición, estrategia y evidencia; herramientas RST y sus pruebas; diagramas) y ninguna modificó la matriz, el plan de continuidad, el registro de ejecuciones ni el registro de ramas, que solo cambian en commits de la coordinación (``git log b257475..d1e0363 --`` de cada uno)
+     - —
+   * - I130-26a
+     - 1.3.0, §26
+     - Restricción
+     - Aislamiento comprobable de cada agente: rama y SHA iniciales, entorno propio; sin integraciones unilaterales en ramas permanentes, publicaciones no coordinadas ni cambios destructivos sobre referencias
+     - Agentes
+     - ``SATISFIED``
+     - Las cuatro ramas parten de ``9f2b0e9`` (``git merge-base``); ``develop`` y ``main`` sin cambios (I130-07a); ninguna rama ``ws/*`` en ``origin``; las referencias remotas del registro de ramas, §6, intactas
+     - —
+   * - I130-26b
+     - 1.3.0, §26
+     - Restricción
+     - Ningún agente modifica worktrees ajenos ni elimina trabajo de otros
+     - Agentes
+     - ``NOT_VERIFIED``
+     - Indicio, no prueba: ningún commit de una rama de agente toca archivos de otra
+     - Evidencia insuficiente: escribir en un worktree ajeno sin hacer commit no deja rastro en Git
+   * - I130-27
+     - 1.3.0, §27
+     - Obligación
+     - Ciclo ``Generate → Self-Review → Verify → Correct → Re-Verify → Integrate``: los defectos se identifican con criterio, artefacto, ubicación, evidencia, naturaleza, impacto y resultado esperado, se corrigen y no se integra lo conocido como incorrecto
+     - Verificación y evidencia
+     - ``PARTIAL``
+     - Cada lote pasó comparación estructural, enlaces, modelo de requisitos, cumplimiento, navegación y construcción antes de su commit (estrategia documental, §22); las auditorías independientes de los lotes A a C y F encontraron la alteración de las opciones ``--`` en negritas y la pérdida de marcas de literal, corregidas (``0b96773``, ``d4ab588``) o aceptadas como límite declarado (inventario de mecanismos, §15.8); frases circulares y órdenes históricas reescritas corregidas en ``e51339d`` y ``bf1f448``
+     - Pendiente de la instrucción actual: reverificación registrada de esas correcciones y auditoría de los lotes D y E, de las que no consta resultado en ``d1e0363`` (I130-128); los lotes se incorporaron a la rama de trabajo antes de su auditoría
+   * - I130-28
+     - 1.3.0, §28
+     - Obligación
+     - Clasificar los hallazgos por clase y gravedad sin convertir una mejora opcional en obligación de cierre
+     - Verificación y evidencia
+     - ``PARTIAL``
+     - La clasificación del §28 se usó en las auditorías por lotes; en ``d1e0363`` solo consta su resultado para F-01 y AUD-ABC-01 (inventario de mecanismos, §15.8)
+     - Pendiente de la instrucción actual: asentar en el registro de ejecuciones los hallazgos de las auditorías con su clase (I130-127)
+   * - I130-31
+     - 1.3.0, §31; reiterada con cambio de alcance en §21
+     - Obligación
+     - Actualizar la autoridad de coordinación de agentes con las prácticas de la parte III, sin documentos por técnica, y usar las operaciones del entorno sin construir planificador, base de datos de agentes, reclamaciones, mensajería, runtime ni observabilidad
+     - Agentes
+     - ``SATISFIED``
+     - ``9f2b0e9`` reconcilia la coordinación de agentes con la 1.3.0 (§9 a §31; operaciones del entorno en su §7); ningún documento ni módulo de agentes añadido (``git diff b257475 d1e0363`` ``--name-status``)
+     - —
+   * - I130-33
+     - 1.3.0, §33; reiterada con cambio de alcance en §32
+     - Actividad
+     - Comprobar el estado real (remoto, ramas, HEAD, ``main``, ``develop``, árbol, índice, stash, worktrees, hooks, configuración, commits y evidencia) sin asumir los SHA históricos y crear la rama temporal desde ``develop``
+     - Gestión de configuración
+     - ``SATISFIED``
+     - Registro de ramas, §6 (``git fetch --prune``, API: 0 solicitudes; ``main`` y ``develop`` con los SHA del §32) y registro de ejecuciones, RUN-1.3.0 (árbol limpio, sin stash, un worktree, hooks activos); rama ``docs/documentation-reorganization`` desde ``b257475`` (``git merge-base --is-ancestor b257475 d1e0363`` = 0)
+     - —
+   * - I130-34
+     - 1.3.0, §34
+     - Actividad
+     - Recalcular las poblaciones pertinentes frente a las históricas sin ajustar resultados
+     - Reconciliación de instrucciones
+     - ``SATISFIED``
+     - Requisitos recalculados antes del traslado (``documentation-baseline.json``, ``9f2b0e9``), después del traslado (``documentation-move-checks.json``, ``1d129ac``) y después de convertir (``rst-conversion-comparison.json``): las mismas cifras que el §34 (437 flujos = 41 + 396); 545 obligaciones (verificador de cumplimiento); pruebas del producto 561 y siete verificaciones (``documentation-move-checks.json``). Las demás poblaciones del §34 están en documentos convertidos y su preservación la cubre la comparación estructural completa (``EQUIVALENT``), sin recuento separado
+     - —
+   * - I130-35
+     - 1.3.0, §35
+     - Obligación
+     - Preservar lectores, representación, generadores, verificadores, resolución de raíces, navegación, registro de ejecuciones, matrices, contratos, estándares, plantillas, evidencia, pruebas, separación de herramientas, política Git y coordinación, sin redesarrollarlos
+     - Herramientas de ingeniería
+     - ``SATISFIED``
+     - Los mecanismos siguen en ``tools/`` con sus pruebas y las siete verificaciones dan código 0 tras el traslado (``documentation-move-checks.json``); D9 reutiliza V4 en lugar de otro comparador (inventario de mecanismos, §15.4); I2 se retiró por no aplicable, con su disposición (I130-65)
+     - —
+   * - I130-36
+     - 1.3.0, §36
+     - Obligación
+     - Principio obligatorio de aprovechar conocimiento e implementaciones existentes de todas las referencias, no solo de Thyrox
+     - Investigación externa
+     - ``SATISFIED``
+     - RF4 y RF11 del estándar de referencias (``a1dc9f7``; origen 1.3.0, §38, §39 y §46); disposición vigente en el inventario de referencias, la investigación externa y la matriz de aplicabilidad (``a1dc9f7``)
+     - —
+   * - I130-37
+     - 1.3.0, §37
+     - Obligación
+     - Aprovechar código, pruebas, configuraciones y demás material pertinente de las referencias disponibles, sin limitarse a su descripción conceptual
+     - Investigación externa
+     - ``SATISFIED``
+     - Diagramas adaptados de kaupamex-docs ``8fa9ef9`` (``scripts/prerender_plantuml.py`` y ``source/plantuml_cached.py``), con procedencia en el mensaje de ``3283e54`` y en DN-08; ``doc/Makefile`` y ``doc/make.bat`` de la plantilla de ``sphinx-quickstart`` de Sphinx 8.2.3 (estrategia documental, §22); D8 usa el analizador de MyST fijado en ``uv.lock`` (inventario de mecanismos, §15.1)
+     - —
+   * - I130-38
+     - 1.3.0, §38
+     - Obligación
+     - Copiar, trasladar y adaptar material propio o con derechos del Responsable sin usar ``UNLICENSED`` como impedimento, conservando las condiciones de terceros y sin extrapolar restricciones particulares
+     - Investigación externa
+     - ``SATISFIED``
+     - RF11 del estándar de referencias; restricción general de copia de Thyrox sustituida con su antecedente (``a1dc9f7``, ``74fa45a``; AC-05 en esta matriz)
+     - —
+   * - I130-39
+     - 1.3.0, §39
+     - Restricción
+     - Preservar las fuentes de solo lectura sin modificaciones, distinguiendo modificar, consultar, trasladar, adaptar, incorporar pruebas y crear dependencias
+     - Investigación externa
+     - ``SATISFIED``
+     - RF4 del estándar de referencias (significado de solo lectura); ``/tmp/thyrox`` ``59dfd02``, ``/tmp/kaupamex-docs`` ``8fa9ef9`` y ``/tmp/sphinx`` ``035a07c`` sin cambios locales (``git status --porcelain`` vacío, 2026-11-28)
+     - —
+   * - I130-40
+     - 1.3.0, §40
+     - Obligación
+     - Orden de aprovechamiento ``PRESERVE → PORT → ADAPT → EXTEND → IMPLEMENT`` como preferencia, justificando lo implementado desde cero
+     - Investigación externa
+     - ``SATISFIED``
+     - D8: ``IMPLEMENT`` justificado frente a pandoc y al analizador de MyST (inventario de mecanismos, §15.1); D9: ``EXTEND`` de V4 (§15.4); diagramas: ``ADAPT`` de kaupamex-docs (DN-08); ``check_toctree`` y lectores: ``PRESERVE``
+     - —
+   * - I130-41
+     - 1.3.0, §41; reiterada con cambio de alcance en §42
+     - Actividad
+     - Inspeccionar las referencias disponibles y recuperar el inventario con identidad, origen, ruta, commit, rama, investigación, mecanismos, condiciones y aplicabilidad, sin clonar de nuevo lo disponible
+     - Investigación externa
+     - ``SATISFIED``
+     - Inventario de referencias actualizado con la disposición de la 1.3.0 (``a1dc9f7``); sin clones nuevos de Thyrox, kaupamex-docs ni Sphinx (mismos commits que en la 1.2.1)
+     - —
+   * - I130-43
+     - 1.3.0, §43
+     - Actividad
+     - Si una implementación pertinente ya no está en el HEAD de una referencia, investigar su historia antes de descartarla
+     - Investigación externa
+     - ``NOT_VERIFIED``
+     - Ninguna autoridad de ``d1e0363`` registra una implementación pertinente retirada del HEAD de una referencia
+     - Evidencia no localizada: no consta si el caso se presentó; si no se presentó, la obligación no llegó a activarse
+   * - I130-44
+     - 1.3.0, §44
+     - Obligación
+     - Mecanismos incorporados utilizables sin acceso permanente a Thyrox, kaupamex-docs, el código de Sphinx, el predecesor ni otros clones; sin adaptadores de consumo
+     - Thyrox
+     - ``PARTIAL``
+     - El JAR de PlantUML se adquiere de Maven Central con SHA-256, fuera del repositorio (DN-08); ningún mecanismo de ``tools/`` cita las rutas de los clones de ``/tmp`` como entrada (``git grep``); I2, que leía el predecesor, se retiró (``1b17135``)
+     - Pendiente de la instrucción actual: clon limpio de la configuración final con las referencias ocultas (I130-125)
+   * - I130-45
+     - 1.3.0, §45
+     - Actividad
+     - Corregir en las autoridades de referencias las expresiones generales que impiden copiar, trasladar, aprovechar pruebas, adaptar, consultar versiones históricas o reutilizar plantillas, conservando los antecedentes y fijando la disposición vigente
+     - Investigación externa
+     - ``SATISFIED``
+     - ``a1dc9f7`` (investigación externa, matriz de aplicabilidad, inventario de referencias, análisis de Thyrox y estándar de referencias) y ``74fa45a`` (fecha de la restricción de Thyrox sustituida)
+     - —
+   * - I130-46
+     - 1.3.0, §46
+     - Obligación
+     - Preservar las nueve clasificaciones de aplicabilidad, sin categorías nuevas ni ``NOT_APPLICABLE`` fundado solo en una condición general de licencia
+     - Aplicabilidad
+     - ``SATISFIED``
+     - Matriz de aplicabilidad reconciliada en ``a1dc9f7``; RF11 del estándar de referencias (aplicabilidad no fundada en la licencia)
+     - —
+   * - I130-47
+     - 1.3.0, §47
+     - Restricción
+     - No sustituir mecanismos propios suficientes y probados; aprovechar de una referencia solo la mejora necesaria
+     - Herramientas de ingeniería
+     - ``SATISFIED``
+     - Sin sustituciones de mecanismos propios en ``git diff b257475 d1e0363`` ``-- tools``: se añaden D8, D9, D3 (``rst_standard.py``) y diagramas, y se retira I2; los lectores, ``check_toctree`` y ``check_links`` se amplían (inventario de mecanismos, §15)
+     - —
+   * - I130-48
+     - 1.3.0, §48
+     - Actividad
+     - Revisar individualmente los siete estándares en sus ubicaciones reales, sin versiones nuevas, y comprobar su consistencia con las disposiciones vigentes
+     - Normativa propia
+     - ``SATISFIED``
+     - ``a1dc9f7``, ``f93a722`` y ``5dd6a7a`` editan los siete en su sitio; normativa, §11 («Reconciliación con la 1.3.0»)
+     - —
+   * - I130-49
+     - 1.3.0, §49
+     - Obligación
+     - Reconciliar DN-01 a DN-07 separando disposiciones autorizadas, condiciones cualificadas, condiciones corregidas, propuestas no aprobadas y decisiones reservadas, sin aprobación automática ni bloqueo
+     - Normativa propia
+     - ``SATISFIED``
+     - Tabla «Reconciliación (1.3.0)» con las cinco clases en cada ficha DN-01 a DN-07 y correspondencia de las decisiones autorizadas (normativa, §11; ``f93a722``)
+     - —
+   * - I130-50
+     - 1.3.0, §50
+     - Obligación
+     - Aplicar las decisiones documentales confirmadas sin pedir de nuevo su aprobación: ``doc/`` sin ``source/``, RST, Sphinx, Furo, ``doc/_build/``, identidad persistente, etiquetas estables, PlantUML preferente, plantillas separadas, sin informes versionados, registro de ejecuciones y Git
+     - Arquitectura documental
+     - ``SATISFIED``
+     - ``git ls-tree d1e0363``: raíz ``doc/`` y ningún ``docs/``; 178 ``.rst`` propios; ``doc/conf.py``: ``html_theme = "furo"``, ``exclude_patterns`` con ``_build``; ``.gitignore``: ``/doc/_build/``; etiquetas fijadas al convertir (estrategia documental, §19); DN-08 resuelta con PlantUML prerenderizado; ``check_report_identity``: 0 informes por versión (2026-11-28); registro de ejecuciones, RUN-1.3.0
+     - —
+   * - I130-51
+     - 1.3.0, §51
+     - Obligación
+     - Separar identidad, revisión, vigencia, aprobación, línea base, estado, procedencia, evidencia, sustitución y retirada; un commit no es una aprobación; las versiones de instrucciones no identifican documentos canónicos
+     - Gestión de configuración
+     - ``SATISFIED``
+     - Gestión de configuración, §6, y CM1, CM7, CM11 y CM13 como disposiciones autorizadas (normativa, §11, DN-01); etiquetas de documento derivadas de la ruta, no de la instrucción (estrategia documental, §19); ``check_report_identity``: 0
+     - —
+   * - I130-52
+     - 1.3.0, §52
+     - Restricción
+     - Dirección de identificadores persistentes de FR (``FR-0001``) sin renumerar ni reconciliar los 133 FR preliminares, que conservan identidad y condición
+     - Derivación de FR
+     - ``SATISFIED``
+     - Dirección registrada en el catálogo de FR (``74fa45a``) y RQ12 del estándar de requisitos; 133 FR con los mismos identificadores (comparación completa con el modelo de requisitos: ``EQUIVALENT``)
+     - —
+   * - I130-53
+     - 1.3.0, §53
+     - Obligación
+     - Criterios de identidad de BR por clase de cambio, sin cambiar las 55 BR por la reorganización
+     - Jerarquía de requisitos
+     - ``SATISFIED``
+     - RQ13 del estándar de requisitos y análisis de requisitos (``74fa45a``); 55 BR iguales antes y después (``rst-conversion-comparison.json``)
+     - —
+   * - I130-54
+     - 1.3.0, §54
+     - Obligación
+     - Conservar el contrato de requisito de stakeholder para su aplicación posterior, sin inventar requisitos ni usar su ausencia como bloqueo
+     - Productos de trabajo
+     - ``SATISFIED``
+     - Estado del contrato en el modelo de productos de trabajo (``74fa45a``); ningún requisito de stakeholder añadido (verificador de requisitos sin población nueva)
+     - —
+   * - I130-55
+     - 1.3.0, §55
+     - Obligación
+     - Plantilla FR cualificada por ejemplos, contraejemplos y casos controlados, utilizable sin dependencia circular de los FR reales
+     - Productos de trabajo
+     - ``SATISFIED``
+     - Plantilla de requisito funcional marcada como utilizable, con la validación por FR reales remitida a la reconciliación semántica (``74fa45a``)
+     - —
+   * - I130-56
+     - 1.3.0, §56
+     - Restricción
+     - Automatización proporcionada: priorizar controles de pérdidas, identidades, poblaciones vacías, referencias, navegación y duplicaciones; sin expresiones regulares para lo semántico ni gates nuevos sin necesidad
+     - Verificación y evidencia
+     - ``SATISFIED``
+     - Siete verificaciones antes y después del traslado (``documentation-move-checks.json``); los controles nuevos entran en el gate ``docs`` (diagramas, ``4addf7f``; R1, R2, R3, R6 y R15 en D3) y la comparación D9 rehúsa lo que no sabe comparar (modelo de verificación, §13)
+     - —
+   * - I130-57
+     - 1.3.0, §57
+     - Actividad
+     - Recalcular el inventario documental antes del traslado (archivos, directorios, canónicos, históricos, generados, diagramas, recursos, configuraciones, plantillas, datos, referencias externas)
+     - Reorganización documental
+     - ``SATISFIED``
+     - ``documentation-baseline.json`` sobre ``9f2b0e9``: 254 archivos versionados, 28 directorios, clases, 16 vistas generadas, 22 bloques Mermaid en 10 documentos, 2 enlaces externos, sin ``_static``, ``_templates`` ni imágenes (estrategia documental, §21)
+     - —
+   * - I130-58
+     - 1.3.0, §58
+     - Entregable
+     - Matriz de disposición actualizada al árbol real con disposiciones fundamentadas, sin eliminar documentos que no encajen
+     - Reorganización documental
+     - ``SATISFIED``
+     - Matriz de disposición: 258 filas con destino bajo ``doc/`` y columna de conversión (estrategia documental, §20; ``355e60d``, ``8b607bd``, ``17e7cc3``); ninguna fila eliminada sin destino
+     - —
+   * - I130-59
+     - 1.3.0, §59
+     - Actividad
+     - Inventario exhaustivo de consumidores de rutas, incluidas las construidas por ``Path``, variables, padres, resolución de raíz, globs y expresiones regulares
+     - Reorganización documental
+     - ``SATISFIED``
+     - ``path-dependencies.json`` (``9f2b0e9``): 52 consumidores de código y configuración revisados, 344 líneas en 40 documentos, y simulación del traslado en un clon desechable con siete verificaciones
+     - —
+   * - I130-60
+     - 1.3.0, §60
+     - Entregable
+     - Contrato de disposición por documento o conjunto homogéneo: origen, identidad, responsabilidad, formato, autoridad, consumidores, referencias, recursos, destino, disposición y verificación
+     - Reorganización documental
+     - ``SATISFIED``
+     - Matriz de disposición (ruta, responsabilidad, autoridad, estado, disposición, destino, conversión, justificación, riesgos y pruebas) más consumidores (``path-dependencies.json``), enlaces entrantes y salientes (``internal-links.json``) y etiquetas (``rst-label-map.csv``)
+     - —
+   * - I130-61
+     - 1.3.0, §61
+     - Entregable
+     - Correspondencia entre anclas Markdown, encabezados, etiquetas, enlaces, identificadores y referencias Sphinx, con etiquetas explícitas y sin reescribir referencias históricas
+     - Reorganización documental
+     - ``SATISFIED``
+     - ``rst-label-map.csv`` y esquema determinista de etiquetas, 429 anclas citadas y 0 colisiones (estrategia documental, §19); referencias ``git show <sha>:docs/source/…`` conservadas (§19); la comparación completa compara referencias por destino (``EQUIVALENT``)
+     - —
+   * - I130-62
+     - 1.3.0, §62
+     - Actividad
+     - Línea base previa al traslado con árbol, poblaciones, construcción, mecanismos, problemas preexistentes y configuración examinada
+     - Reorganización documental
+     - ``SATISFIED``
+     - Estrategia documental, §21, y ``documentation-baseline.json`` (``9f2b0e9``, siete órdenes con código 0 y problemas preexistentes)
+     - —
+   * - I130-63
+     - 1.3.0, §63
+     - Actividad
+     - Recuperar los mecanismos documentales vigentes en sus ubicaciones e interfaces reales sin reconstruirlos
+     - Lectura RST
+     - ``SATISFIED``
+     - Inventario de mecanismos, §15 (con las órdenes y los hechos medidos en ``ws/rsttools``)
+     - —
+   * - I130-64
+     - 1.3.0, §64
+     - Actividad
+     - Condiciones R1, R2, R3, R6, R14 y R15 con significado, responsabilidad, necesidad, aplicabilidad, mecanismo, limitación, verificación, artefactos y dependencia, y controles para lo que se convierte
+     - Lectura RST
+     - ``SATISFIED``
+     - Inventario de mecanismos, §15.2 (los ocho atributos por condición, significado en el estándar RST, §16); controles en D3 dentro del gate ``docs`` y anulaciones N12 a N16 (modelo de verificación, §13.3)
+     - —
+   * - I130-65
+     - 1.3.0, §65
+     - Actividad
+     - Localizar el generador I2, determinar su responsabilidad y necesidad de salida RST y completar su soporte o demostrar que dejó de aplicar
+     - Lectura RST
+     - ``SATISFIED``
+     - Inventario de mecanismos, §15.3: responsabilidad terminada en la 1.0.0, sin consumidores automáticos y sin poder reproducir su registro; retirado (``1b17135``), recuperable con ``git show 951c7cf:tools/research/predecessor_disposition.py``; su salida se conserva como registro histórico en Markdown (disposición ``NONE``)
+     - —
+   * - I130-66
+     - 1.3.0, §66
+     - Actividad
+     - Recuperar los 17 tipos documentales interpretados y qué mecanismos necesita cada uno, con soporte suficiente antes de convertir los documentos cuya estructura usan los verificadores
+     - Lectura RST
+     - ``PARTIAL``
+     - D9 compara lo que leen los lectores de los verificadores y la secuencia de bloques de todos los documentos, narrativos incluidos (inventario de mecanismos, §15.4), y el piloto convirtió las 178 filas antes de los lotes (§15.5)
+     - Pendiente de la instrucción actual: en ``d1e0363`` no se localiza la población de los 17 tipos documentales con los mecanismos que necesita cada uno
+   * - I130-67
+     - 1.3.0, §67
+     - Obligación
+     - Comparación Markdown–RST por representación estructurada en las dimensiones pertinentes, sin confundir equivalencia con identidad textual ni omitir campos desconocidos
+     - Lectura RST
+     - ``SATISFIED``
+     - D9 (``compare_conversion.py``): dimensiones del §67 y rechazo de nodos que no sabe comparar (inventario de mecanismos, §15.4; anulaciones N5 a N8 en el modelo de verificación, §13.3)
+     - —
+   * - I130-68
+     - 1.3.0, §68
+     - Obligación
+     - Preservar y ampliar los casos negativos cuando haya condiciones no cubiertas, sin dar por satisfactorio lo no interpretado y con ``PASS``, ``FAIL`` y ``REFUSED``
+     - Lectura RST
+     - ``SATISFIED``
+     - Modelo de verificación, §13.1 (veredictos 0, 1 y 2 de D8, D9 y D3) y §13.2 (casos negativos); pruebas ``test_convert_markdown.py``, ``test_compare_conversion.py`` y ``test_rst_standard.py``
+     - —
+   * - I130-69
+     - 1.3.0, §69
+     - Obligación
+     - Investigar los mecanismos de las referencias antes de ampliar lectores o verificadores, sin otro verificador para una condición ya comprobada
+     - Lectura RST
+     - ``SATISFIED``
+     - Alternativas examinadas para D8 (pandoc, analizador de MyST; inventario de mecanismos, §15.1); construcción real de Sphinx con ``-W`` como validación de referencias, etiquetas y ``toctree``; ``check_toctree`` y ``check_links`` se amplían en lugar de duplicarse (``82d1dca``)
+     - —
+   * - I130-70
+     - 1.3.0, §70
+     - Obligación
+     - Raíz documental única ``doc/``, sin ``doc/source/`` ni dos raíces canónicas
+     - Arquitectura documental
+     - ``SATISFIED``
+     - ``git ls-tree d1e0363``: ``doc/`` sin ``source/`` y sin ``docs/``; ``DOCUMENTATION_ROOT`` = ``doc`` (``tools/documentation/layout.py``); ``check_toctree --root doc``: 237 de 237 alcanzables (2026-11-28)
+     - —
+   * - I130-71
+     - 1.3.0, §71
+     - Restricción
+     - Evaluar la estructura candidata sin adoptarla automáticamente, sin directorios vacíos, documentación ficticia ni de capacidades inexistentes
+     - Arquitectura documental
+     - ``SATISFIED``
+     - Estrategia documental, §20: ubicación de cada directorio por responsabilidad y directorios candidatos no creados; ``git ls-tree d1e0363 doc/``: solo áreas con contenido
+     - —
+   * - I130-72
+     - 1.3.0, §72
+     - Obligación
+     - Ubicar cada documento por su responsabilidad, no por la similitud de nombres
+     - Arquitectura documental
+     - ``SATISFIED``
+     - Estrategia documental, §20 (columna «Fundamento»); ningún documento cambia de área en el traslado (``0d15699``: misma ruta relativa)
+     - —
+   * - I130-73
+     - 1.3.0, §73
+     - Obligación
+     - Configuración Sphinx con raíz directa, ``Makefile``, ``make.bat``, ``conf.py``, ``index.rst``, ``toctree``, referencias, glosario, recursos, plantillas y exclusiones, sin copiar el tema de Sphinx ni extensiones innecesarias
+     - Sphinx
+     - ``SATISFIED``
+     - ``doc/conf.py`` (extensiones ``myst_parser`` y ``sphinxcontrib.mermaid``; Furo); ``doc/Makefile`` y ``doc/make.bat`` (``382148e``); ``doc/index.rst``; sin tema propio ni ``_static``/``_templates`` (no hacen falta); glosario: el vocabulario se conserva en ``architecture/`` (estrategia documental, §12 y §22)
+     - —
+   * - I130-74
+     - 1.3.0, §74
+     - Obligación
+     - Directorios auxiliares según su responsabilidad, ``doc/_build/`` excluido de Git y sin evidencia canónica solo en ``_build/``
+     - Sphinx
+     - ``SATISFIED``
+     - ``.gitignore``: ``/doc/_build/``; ``exclude_patterns`` con ``_build``; ``check_report_identity`` excluye ``_build/**`` (``6d7e749``); evidencia versionada en ``doc/quality/experiments/``
+     - —
+   * - I130-75
+     - 1.3.0, §75
+     - Obligación
+     - Navegación que identifique fundamentos, normativa, negocio, producto, análisis, requisitos, gestión, ingeniería y calidad, sin índices redundantes
+     - Sphinx
+     - ``SATISFIED``
+     - ``doc/index.rst`` y los índices de área convertidos; ``check_toctree --root doc``: 0 rotas, 0 huérfanos, 237 de 237 alcanzables (2026-11-28)
+     - —
+   * - I130-76
+     - 1.3.0, §76
+     - Obligación
+     - Traslado y conversión como actividades distinguibles, sin mezclar movimiento, renombrado, conversión, corrección semántica, cambio de autoridad ni sustitución
+     - Reorganización documental
+     - ``SATISFIED``
+     - ``0d15699``: 258 renombrados ``R100`` sin cambios de contenido; consumidores en ``9d56743``; menciones en ``1d129ac``; conversión en seis commits de lote (``627fee2`` a ``5ec0b9e``); correcciones en commits propios (``2133fe4``, ``a40412b``, ``e51339d``, ``bf1f448``)
+     - —
+   * - I130-77
+     - 1.3.0, §77
+     - Actividad
+     - Trasladar según la matriz de disposición preservando contenido, identidad, procedencia, historial, relaciones, recursos, configuración y evidencia, con movimientos reconocibles por Git
+     - Reorganización documental
+     - ``SATISFIED``
+     - ``git show -M --name-status 0d15699``: 258 ``R100``, los mismos archivos que la matriz de disposición
+     - —
+   * - I130-78
+     - 1.3.0, §78
+     - Obligación
+     - Actualizar todos los consumidores del cambio de raíz sin dejar mecanismos dependientes de una ruta retirada ni aliases permanentes
+     - Reorganización documental
+     - ``SATISFIED``
+     - ``9d56743`` (los once cambios obligatorios del inventario y los recomendados en herramientas); siete verificaciones con código 0 sobre ``1d129ac`` (``documentation-move-checks.json``); ``DOCUMENTATION_ROOT`` = ``doc`` sin alias (la opción ``--documentation-root`` solo se prueba con otra raíz). Las menciones de nombres ``.md`` que deja la conversión se evalúan en I130-87
+     - —
+   * - I130-79
+     - 1.3.0, §79
+     - Actividad
+     - Verificar el traslado antes de la conversión general (población, disposición, referencias, rutas, navegación, construcción, mecanismos, pruebas y ausencia de pérdida) y preservar la evidencia intermedia
+     - Reorganización documental
+     - ``SATISFIED``
+     - ``documentation-move-checks.json``: ``1d129ac``, árbol limpio, siete verificaciones con código 0, 1 173 pruebas (1 157 satisfactorias, 16 deseleccionadas; producto 561), antes del primer lote (``627fee2``)
+     - —
+   * - I130-80
+     - 1.3.0, §80
+     - Obligación
+     - Documentos canónicos propios en RST, sin Markdown como segundo formato canónico, con excepciones según la naturaleza del artefacto
+     - Arquitectura documental
+     - ``SATISFIED``
+     - 178 documentos propios en ``.rst``; quedan 59 ``.md``: 58 de terceros en ``knowledge-base/references/`` y ``succession/predecessor-inventory.md`` (registro generado), con disposición ``NONE`` (matriz de disposición; estrategia documental, §20 y §22); JSON, CSV, configuración y ``README.md`` conservan su formato
+     - —
+   * - I130-81
+     - 1.3.0, §81
+     - Actividad
+     - Conversión por poblaciones y dependencias (lotes A a G)
+     - Arquitectura documental
+     - ``SATISFIED``
+     - Seis lotes (``627fee2``, ``0a68203``, ``708ccc5``, ``006b9ac``, ``5c38f45``, ``5ec0b9e``); los índices y el índice raíz se convierten con su lote (estrategia documental, §22); Mermaid se conserva (I130-92)
+     - —
+   * - I130-82
+     - 1.3.0, §82
+     - Actividad
+     - Antes de convertir un lote: población, autoridades, contratos, estructuras, lectores, referencias, criterios y línea base; sin convertir lo que no se puede comprobar
+     - Arquitectura documental
+     - ``SATISFIED``
+     - Población y destino de cada documento en la matriz de disposición; comparador D9 (``b935cb3``) y piloto de las 178 conversiones (inventario de mecanismos, §15.5) antes de ``627fee2``; línea base ``documentation-baseline.json``
+     - —
+   * - I130-83
+     - 1.3.0, §83
+     - Obligación
+     - Representación RST adecuada, sin sustituciones textuales indiscriminadas ni estructuras que alteren el significado
+     - Arquitectura documental
+     - ``SATISFIED``
+     - D8 convierte desde el árbol de ``markdown-it``, no por sustitución de texto (inventario de mecanismos, §15.1); defecto original: un literal dentro de una negrita perdía ``--`` en el sitio (auditorías por lotes F-01 y AUD-ABC-01), corregido en el convertidor (``0b96773``, prueba ``test_inline_code_inside_bold_keeps_its_dashes_on_the_site``) y en los documentos (``d4ab588``); en la construcción de ``d1e0363`` ningún ``<strong>`` contiene «–» seguido de letra (2026-11-28)
+     - —
+   * - I130-84
+     - 1.3.0, §84
+     - Obligación
+     - Conservar identificadores, estados, autoridades, definiciones, condiciones, flujos, relaciones, criterios, decisiones, riesgos, hallazgos, limitaciones y procedencia, sin resolver contradicciones en silencio
+     - Arquitectura documental
+     - ``SATISFIED``
+     - ``rst-conversion-comparison.json``: 237 documentos, 70 694 bloques, ``EQUIVALENT`` con 53 diferencias aceptadas y justificadas, modelo de requisitos igual; verificador de requisitos igual en ``d1e0363``. La pérdida de marcas de literal en negritas es límite declarado (inventario de mecanismos, §15.8)
+     - —
+   * - I130-85
+     - 1.3.0, §85
+     - Actividad
+     - Comparación estructural antes y después de los catálogos que leen lectores y verificadores (población, identidad, campos, estados, relaciones, referencias, orden, ausentes, adicionales, duplicados)
+     - Arquitectura documental
+     - ``SATISFIED``
+     - ``rst-conversion-comparison.json`` incluye el modelo de requisitos (UC, flujos, pasos, FR, criterios, BR, SUP, D, R), también para el lote F, cuya comparación de lote no lo incluía
+     - —
+   * - I130-86
+     - 1.3.0, §86
+     - Obligación
+     - Criterios para los documentos narrativos sin un analizador por documento
+     - Arquitectura documental
+     - ``SATISFIED``
+     - D9 compara la secuencia de bloques de los narrativos (secciones, texto, tablas, citas, código, recursos y referencias) con un único comparador (inventario de mecanismos, §15.4)
+     - —
+   * - I130-87
+     - 1.3.0, §87
+     - Obligación
+     - Etiquetas estables y referencias de Sphinx con destinos comprobados, actualizando las relaciones afectadas por cambios de nombre y ubicación
+     - Arquitectura documental
+     - ``PARTIAL``
+     - Etiquetas fijadas y enlaces reescritos a ``:ref:``/``:doc:`` (estrategia documental, §19); ``check_links``: 0 rotos y construcción con ``-W`` en ``d1e0363`` (2026-11-28)
+     - Pendiente de la instrucción actual: menciones de rutas de documentos convertidos que conservan ``.md``: ``scripts/windows/validation_campaign.ps1``, línea 2; ``tools/documentation/document_disposition.py``, línea 18; ``tools/documentation/rst_reader.py``, línea 6 (``git grep`` en ``d1e0363``)
+   * - I130-88
+     - 1.3.0, §88
+     - Obligación
+     - Preservar y reconciliar el glosario distinguiendo glosario, diccionario del dominio, modelo conceptual, definiciones normativas e identificadores, sin investigación terminológica general
+     - Arquitectura documental
+     - ``SATISFIED``
+     - Vocabulario convertido en su sitio, ``architecture/00-vocabulary.rst`` (``2430545``), sin ``glossary.rst``; autoridades de cada vocabulario en la estrategia documental, §12
+     - —
+   * - I130-89
+     - 1.3.0, §89
+     - Actividad
+     - Cada lote sigue ``Inventory → Convert → Compare → Verify → Correct → Re-Verify → Integrate`` y no se cierra con pérdidas demostradas
+     - Arquitectura documental
+     - ``PARTIAL``
+     - Comparación y verificaciones por lote antes de su commit (estrategia documental, §22); pérdidas demostradas por las auditorías de A a C y F, corregidas (``0b96773``, ``d4ab588``) o aceptadas como límite (inventario de mecanismos, §15.8)
+     - Pendiente de la instrucción actual: auditoría de los lotes D (``006b9ac``) y E (``5c38f45``) y reverificación de las correcciones; no constan en ``d1e0363``
+   * - I130-90
+     - 1.3.0, §90
+     - Obligación
+     - Retirar las representaciones Markdown sustituidas una vez demostrada la preservación, sin copias Markdown y RST equivalentes ni retirar fuentes originales
+     - Arquitectura documental
+     - ``SATISFIED``
+     - Ningún ``.rst`` de ``d1e0363`` tiene un ``.md`` con la misma ruta (``git ls-files doc``); el material de terceros se conserva (``knowledge-base/references/`` sin cambios de contenido, auditoría del lote B)
+     - —
+   * - I130-91
+     - 1.3.0, §91
+     - Obligación
+     - Determinar las dependencias reales de MyST, sin retirarla prematuramente ni conservarla por precaución
+     - Sphinx
+     - ``SATISFIED``
+     - Inventario de mecanismos, §15.6: dependencias y condición de retirada; necesidad vigente por los 59 ``.md`` de la construcción (estrategia documental, §22)
+     - —
+   * - I130-92
+     - 1.3.0, §92
+     - Obligación
+     - PlantUML preferente para UML formal sin transformar automáticamente los Mermaid; la herramienta responde a la naturaleza del modelo
+     - Arquitectura documental
+     - ``SATISFIED``
+     - DN-08 (normativa, §11): los Mermaid no cambian y los diez modelos UML formales candidatos se sustituyen uno a uno; ``check_diagrams``: 0 fuentes PlantUML en ``doc`` (2026-11-28)
+     - —
+   * - I130-93
+     - 1.3.0, §93
+     - Actividad
+     - Recuperar e investigar ``plantuml_cached.py`` y ``prerender_plantuml.py`` (código, contratos, dependencias, pruebas, historial, limitaciones) y aprovecharlos
+     - Arquitectura documental
+     - ``SATISFIED``
+     - Adaptados de kaupamex-docs ``8fa9ef9`` (``3283e54``; DN-08, «Evidencia»), con la limitación encontrada (su comprobación de errores dejó versionadas tres imágenes de error)
+     - —
+   * - I130-94
+     - 1.3.0, §94
+     - Obligación
+     - Mecanismos que rendericen, preserven SVG, detecten cambios, dependencias, recursos ausentes, correspondencia, configuraciones, resultados desactualizados y errores, sin Java en cada construcción
+     - Arquitectura documental
+     - ``SATISFIED``
+     - ``tools/documentation/diagrams/`` (``render_diagrams``, ``check_diagrams``, ``plantuml``, ``acquire_plantuml``): sello de fuente, JAR y Graphviz; comprobación de frescura sin Java en el gate ``docs`` (``4addf7f``)
+     - —
+   * - I130-95
+     - 1.3.0, §95
+     - Obligación
+     - Prerenderizado reproducible justificado por pruebas, con versiones, configuración, identificación de cambios, integridad y correspondencia, sin una plataforma de caché
+     - Arquitectura documental
+     - ``SATISFIED``
+     - DN-08: JAR 1.2026.10 verificado por SHA-256, una invocación de Java por lote, sello en el SVG; pruebas en ``tests/tools/documentation/diagrams/`` y seis anulaciones registradas (modelo de verificación, §13)
+     - —
+   * - I130-96
+     - 1.3.0, §96
+     - Obligación
+     - Detectar resultados inválidos aunque la construcción termine con 0, sin usar la existencia del SVG como evidencia
+     - Arquitectura documental
+     - ``SATISFIED``
+     - Rechazo de imágenes de error, también la salida con código 0 sin Graphviz, y de SVG sin correspondencia (DN-08; fixtures ``error-images/`` y ``test_check_diagrams.py``; ``9a2e5e7``)
+     - —
+   * - I130-97
+     - 1.3.0, §97
+     - Actividad
+     - Investigar Java, ``plantuml.jar``, Graphviz, fuentes, extensiones y renderizado aislado con versiones y fuentes verificables
+     - Arquitectura documental
+     - ``SATISFIED``
+     - DN-08, «Dependencias»: Java y Graphviz solo para regenerar; JAR de Maven Central verificado por SHA-256 con adquisición idempotente fuera del repositorio; ``sphinxcontrib-plantuml`` descartado por el falso verde sin Graphviz
+     - —
+   * - I130-98
+     - 1.3.0, §98
+     - Obligación
+     - Resolver técnicamente DN-08 con una solución proporcionada y documentarla, sin convertirla en decisión de arquitectura del producto
+     - Arquitectura documental
+     - ``SATISFIED``
+     - DN-08 «Resuelta técnicamente en la 1.3.0 (§98)» (``1dc7cde``; normativa, §11), sin cambios en ``ehangor/``
+     - —
+   * - I130-99
+     - 1.3.0, §99
+     - Obligación
+     - Preservar ``ehangor/``, ``doc/``, ``tools/``, ``tests/`` y ``.githooks/`` por responsabilidad, sin hacer de ``tools/`` un cajón ni trasladar ``scripts/`` indiscriminadamente
+     - Herramientas de ingeniería
+     - ``SATISFIED``
+     - ``git ls-tree d1e0363``; ``scripts/`` sin traslados en ``git diff b257475 d1e0363``; herramientas nuevas en ``tools/documentation/`` y ``tools/documentation/diagrams/``
+     - —
+   * - I130-100
+     - 1.3.0, §100
+     - Actividad
+     - Determinar si la separación del registro de decisiones y de la planificación de E3 corresponde a esta ejecución, sin iniciar E3
+     - Herramientas de ingeniería
+     - ``SATISFIED``
+     - Inventario de mecanismos, §15.7: no la exige la conversión (leen la estructura común y el piloto da las mismas filas en RST); traslado diferido
+     - —
+   * - I130-102
+     - 1.3.0, §102
+     - Obligación
+     - Pruebas de los mecanismos nuevos o modificados (contrato, entradas válidas e inválidas, ausencias, poblaciones vacías, errores, códigos, determinismo, aislamiento y anulación)
+     - Pruebas
+     - ``SATISFIED``
+     - Pruebas añadidas para D8, D9, D3 y diagramas (``git diff b257475 d1e0363`` ``-- tests``); veredictos, casos negativos y anulaciones en el modelo de verificación, §13
+     - —
+   * - I130-103
+     - 1.3.0, §103
+     - Restricción
+     - Sin directorio de estado operativo nuevo ni datos reales de usuarios en el repositorio
+     - Propósito y restricciones
+     - ``SATISFIED``
+     - ``git ls-tree d1e0363``: sin directorios nuevos en la raíz ni ``.ehangor/``; ``.gitignore`` excluye el estado de la aplicación
+     - —
+   * - I130-104
+     - 1.3.0, §104
+     - Actividad
+     - Reconciliación focalizada de la matriz: identificar las obligaciones afectadas por la reorganización, RST, referencias, herramientas o configuración, satisfacibles ahora, con veredicto incorrecto o con acontecimientos posteriores, y resolver las pertinentes sin revisar de nuevo los 545 registros
+     - Reconciliación de instrucciones
+     - ``PARTIAL``
+     - En ``d1e0363``: cierre de la 1.2.1 asentado (``190981a``) y sustitución de la restricción de copia de Thyrox anotada en I121-85 (``74fa45a``)
+     - Pendiente de la instrucción actual: integración de la reconciliación de obligaciones (rama ``ws/obligations``, desde ``d1e0363``) en la configuración común y su contraste en la auditoría integral (I130-129)
+   * - I130-105
+     - 1.3.0, §105
+     - Actividad
+     - Comprobar los acontecimientos reales del cierre de la 1.2.1 sin conservar ``PENDING`` demostrables ni fabricar evidencia
+     - Reconciliación de instrucciones
+     - ``PARTIAL``
+     - ``190981a``: publicación, cierre de ramas y frontera de la 1.2.1 comprobados sobre la configuración publicada; tablas de la respuesta de cierre clasificadas como ``NOT_VERIFIED`` (no versionadas por diseño); publicación asentada en el registro de ejecuciones, RUN-1.2.1 (``6dfd8ae``)
+     - Pendiente de la instrucción actual: integración de la reconciliación de obligaciones (rama ``ws/obligations``, desde ``d1e0363``) en la configuración común y su contraste en la auditoría integral (I130-129)
+   * - I130-106
+     - 1.3.0, §106
+     - Actividad
+     - Diferenciar en I100-33, I111-89b e I121-30 incumplimiento, consecuencia, corrección, acción preventiva, estado de resolución y aplicabilidad actual, sin borrar el antecedente ni mantenerlo abierto si se resolvió, y sin resolver la reconciliación de FR con un cambio de estado
+     - Reconciliación de instrucciones
+     - ``PARTIAL``
+     - En ``d1e0363``, el §5.3 registra causa, alcance, evidencia, consecuencia y acción correctiva de I100-33 e I111-89b; I121-30 no figura y ningún registro tiene acción preventiva separada, estado de resolución ni aplicabilidad actual
+     - Pendiente de la instrucción actual: integración de la reconciliación de obligaciones (rama ``ws/obligations``, desde ``d1e0363``) en la configuración común y su contraste en la auditoría integral (I130-129)
+   * - I130-107
+     - 1.3.0, §107
+     - Actividad
+     - Corregir la granularidad de los agregados que afecten al trabajo actual, sin auditoría exhaustiva ni más registros como medida de calidad
+     - Reconciliación de instrucciones
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: integración de la reconciliación de obligaciones (rama ``ws/obligations``, desde ``d1e0363``) en la configuración común y su contraste en la auditoría integral (I130-129)
+   * - I130-108
+     - 1.3.0, §108
+     - Obligación
+     - Resolver las ambigüedades terminológicas que afectan a representación, lectura, identidades, referencias, contratos, estados y conversión, sin bloquear el traslado por cuestiones del análisis posterior
+     - Identidad
+     - ``PARTIAL``
+     - Resueltas en ``d1e0363``: vocabulario de disposición y conversión (estrategia documental, §20), esquema de etiquetas e identidad documental (§19), significado de R1 a R15 (estándar RST, §16) y separación entre estados operativos, vigencia y veredicto (coordinación de agentes, §3)
+     - Pendiente de la instrucción actual: criterio terminológico documental: propuesta para el estándar de gestión de configuración entregada a su propietario en la 1.3.0; su adopción permite la revisión de I110-03b
+   * - I130-109
+     - 1.3.0, §109
+     - Restricción
+     - Preservar el registro de ejecuciones como autoridad, sin ``report-1-3-0`` ni informes por fecha o sesión ni matrices por instrucción, sin duplicar cifras
+     - Gestión de configuración
+     - ``SATISFIED``
+     - Registro de ejecuciones, RUN-1.3.0; ``check_report_identity`` en ``d1e0363``: 179 narrativos, 0 informes por versión (2026-11-28); esta matriz sigue siendo la única de cumplimiento y la 1.3.0 se añade a ella; sus cifras se generan (§3.1). Evaluada sobre ``d1e0363``; se recomprueba en la configuración publicada (I130-126).
+     - —
+   * - I130-110
+     - 1.3.0, §110
+     - Restricción
+     - Preservar ``main`` y ``develop``, trabajar en ramas temporales desde ``develop`` y no promover a ``main``
+     - Gestión de configuración
+     - ``SATISFIED``
+     - ``main`` = ``origin/main`` = ``2409ffe``; ``develop`` = ``origin/develop`` = ``b257475``; rama de trabajo y ramas de agentes descendientes de ``b257475``. Evaluada sobre ``d1e0363``; se recomprueba en la configuración publicada (I130-126).
+     - —
+   * - I130-111
+     - 1.3.0, §111
+     - Actividad
+     - Comprobar las ramas remotas pendientes y las demás (SHA, ascendencia, commits exclusivos, integración, trabajo activo, solicitudes, disposición)
+     - Gestión de configuración
+     - ``SATISFIED``
+     - Registro de ramas, §6: las cuatro referencias con el mismo SHA, antecesoras de ``develop``, 0 commits exclusivos, 0 solicitudes (API)
+     - —
+   * - I130-112
+     - 1.3.0, §112
+     - Actividad
+     - Comprobar si cambió el bloqueo del borrado remoto, registrar evidencia, conservar la disposición y continuar sin eludir controles
+     - Gestión de configuración
+     - ``SATISFIED``
+     - Registro de ramas, §6: un intento de ``git push origin --delete instruction-1-1-0`` respondió de nuevo HTTP 403 (H-37); no se repitió ni se buscó otra vía
+     - —
+   * - I130-113
+     - 1.3.0, §113
+     - Actividad
+     - Evaluar la protección de ``main`` y ``develop`` (DN-09), registrar la configuración efectiva y las recomendaciones sin aprobaciones obligatorias, sin cambiar configuración remota sin permisos y sin bloquear
+     - Gestión de configuración
+     - ``SATISFIED``
+     - DN-09 (normativa, §11; ``5dd6a7a``): configuración efectiva medida por la API (sin protección ni *rulesets*; HTTP 403 en ``…/protection``), recomendación (a) y «DN-09 no bloquea la 1.3.0»
+     - —
+   * - I130-114
+     - 1.3.0, §114
+     - Obligación
+     - Commits separados por responsabilidad (normativa, herramientas, traslado, rutas, lotes, diagramas, referencias, pruebas, evidencia, retirada de dependencias)
+     - Publicación
+     - ``SATISFIED``
+     - ``git log --oneline b257475..d1e0363``: normativa (``a1dc9f7``, ``f93a722``, ``5dd6a7a``), herramientas (``82d1dca``, ``67f5c6c``, ``b935cb3``), traslado (``0d15699``), rutas (``9d56743``, ``1d129ac``), lotes (``627fee2`` a ``5ec0b9e``), diagramas (``3283e54``, ``9a2e5e7``), evidencia (``291e356``), retirada (``1b17135``); mensajes validados por el hook ``commit-msg``
+     - —
+   * - I130-115
+     - 1.3.0, §115
+     - Actividad
+     - Antes de integrar un agente examinar diff, alcance, criterios, dependencias y conflictos sin ``--ours``/``--theirs``, y verificar después la configuración común
+     - Agentes
+     - ``SATISFIED``
+     - Integraciones ``50bab43``, ``226784b``, ``00a99e8`` y ``951c7cf`` sin conflictos, con el alcance en su mensaje; siete verificaciones con código 0 sobre la configuración posterior a las integraciones y al traslado (``documentation-move-checks.json``, ``1d129ac``)
+     - —
+   * - I130-116
+     - 1.3.0, §116
+     - Restricción
+     - No modificar el comportamiento funcional de ``ehangor``; los cambios por rutas se limitan a consumidores de infraestructura
+     - Preservación funcional
+     - ``SATISFIED``
+     - ``git diff b257475 d1e0363`` ``-- ehangor``: vacío; pruebas del producto: 561 (``documentation-move-checks.json``). Evaluada sobre ``d1e0363``; se recomprueba en la configuración publicada (I130-126).
+     - —
+   * - I130-117
+     - 1.3.0, §117
+     - Actividad
+     - Comprobar la ubicación real de la build de FFmpeg (no basta ``.gitignore``) y, si hay una instalación administrada en el árbol, registrar la divergencia y evaluar su resolución acotada, preservando la adquisición
+     - FFmpeg
+     - ``PENDING``
+     - La adquisición (``scripts/acquire_ffmpeg.py``, ADR-0038) no cambia en ``git diff b257475 d1e0363``; ``.gitignore`` excluye ``/third_party/ffmpeg/*/``
+     - Pendiente de la instrucción actual: comprobación registrada de la ubicación física de la build gestionada en el clon de trabajo y su disposición; no consta en ``d1e0363``
+   * - I130-118
+     - 1.3.0, §118
+     - Restricción
+     - Preservar las decisiones comerciales y de alcance, sin resolver D-25 a D-28 ni cambiar estados de capacidades por la conversión
+     - Modelo comercial
+     - ``SATISFIED``
+     - 28 decisiones y 42 riesgos iguales; comparación completa ``EQUIVALENT`` (estados incluidos); ningún cambio de contenido fuera de la representación salvo las correcciones de ``2133fe4``, ``a40412b``, ``e51339d`` y ``bf1f448``. Evaluada sobre ``d1e0363``; se recomprueba en la configuración publicada (I130-126).
+     - —
+   * - I130-119
+     - 1.3.0, §119
+     - Obligación
+     - Verificación incremental durante cada actividad, de integración tras los lotes y verificación integral al finalizar
+     - Verificación y evidencia
+     - ``PARTIAL``
+     - Verificaciones por lote (estrategia documental, §22), tras el traslado (``documentation-move-checks.json``) y comparación completa (``rst-conversion-comparison.json``). Defecto: ``0a68203`` y ``708ccc5`` no superan ``check_links`` aislados porque ``README.md`` se adaptó en ``dec0081`` (``git show 0a68203:README.md`` enlaza ``doc/knowledge-base/index.md``, que no existe en ese commit)
+     - Pendiente de la instrucción actual: verificación integral de la configuración final (I130-126)
+   * - I130-120
+     - 1.3.0, §120
+     - Obligación
+     - Preservar los códigos de salida reales, sin tuberías que oculten fallos, y tratar cada fallo hasta su corrección y evidencia
+     - Verificación y evidencia
+     - ``SATISFIED``
+     - ``run_checks.py`` se detiene en el primer fallo y registra el código de cada verificación (``documentation-move-checks.json``: ``exit_code`` por verificación); D8 y D9 terminan con 2 cuando rehúsan (modelo de verificación, §13.1)
+     - —
+   * - I130-121
+     - 1.3.0, §121
+     - Obligación
+     - Comprobar la construcción con el motor real de Sphinx (sintaxis, configuración, extensiones, etiquetas, referencias, navegación, directivas, recursos, diagramas, avisos y códigos)
+     - Sphinx
+     - ``SATISFIED``
+     - Gate ``docs`` (``sphinx-build -E -W``) con código 0 tras el traslado (``documentation-move-checks.json``) y en cada lote (estrategia documental, §22); ``sphinx-build -E -W --keep-going`` sobre ``d1e0363``: código 0 (2026-11-28)
+     - —
+   * - I130-122
+     - 1.3.0, §122
+     - Obligación
+     - Comparar las poblaciones antes y después y explicar toda diferencia, preservando autoridades, identidades, relaciones, estados, contenido, evidencia y procedencia
+     - Verificación y evidencia
+     - ``SATISFIED``
+     - ``rst-conversion-comparison.json`` (``EQUIVALENT``; 53 diferencias aceptadas, cada una con su motivo, y 0 aceptaciones obsoletas); 258 archivos trasladados ``R100``
+     - —
+   * - I130-123
+     - 1.3.0, §123
+     - Obligación
+     - Controles discriminantes de los mecanismos incorporados o corregidos (defecto previo, prueba, corrección, anulación, fallo, restauración), sin cambiar expectativas
+     - Verificación y evidencia
+     - ``SATISFIED``
+     - Modelo de verificación, §13.3 (N1 a N19, con defecto previo) y seis anulaciones de los diagramas; corrección del convertidor con prueba que falla sin el escape (inventario de mecanismos, §15.8)
+     - —
+   * - I130-124
+     - 1.3.0, §124
+     - Obligación
+     - Diferenciar las poblaciones de pruebas y comprobar la preservación de las 561 del producto
+     - Pruebas
+     - ``SATISFIED``
+     - ``documentation-move-checks.json``: producto 561 (546 satisfactorias, 15 deseleccionadas), verificadores 135, gobernanza 180, documentación 254, herramientas 19, infraestructura 24; en ``d1e0363`` el producto sigue con 561 (``run_checks``, 2026-11-28)
+     - —
+   * - I130-125
+     - 1.3.0, §125
+     - Actividad
+     - Verificar la configuración final desde un clon limpio: instalación, dependencias, construcción, hooks, verificadores, herramientas, independencia de referencias y producto, con las omisiones diferenciadas
+     - Clon limpio
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: clon limpio de la configuración final con Thyrox, kaupamex-docs, Sphinx y el predecesor ocultos, y su registro durable
+   * - I130-126
+     - 1.3.0, §126
+     - Actividad
+     - Identificar commit examinado, integrado y publicado, su evidencia y los cambios posteriores, sin cadenas de commits de evidencia
+     - Condiciones de cierre
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: verificación final sobre la configuración candidata y asiento de las configuraciones examinada, integrada y publicada en el registro de ejecuciones, RUN-1.3.0
+   * - I130-127
+     - 1.3.0, §127
+     - Obligación
+     - Evidencia durable con orden, código, commit, rama, entorno, población, exclusiones, resultado, limitaciones, fecha e integridad, no solo en ``/tmp/`` y con los mecanismos estructurados existentes
+     - Verificación y evidencia
+     - ``PARTIAL``
+     - Registros versionados de la 1.3.0: ``documentation-baseline.json``, ``path-dependencies.json``, ``documentation-move-checks.json``, ``rst-conversion-comparison.json`` y sus diferencias aceptadas (``291e356``)
+     - Pendiente de la instrucción actual: los resultados de las auditorías por lotes y las verificaciones de cada lote solo están fuera del repositorio; asentar en el registro de ejecuciones lo que es evidencia indispensable
+   * - I130-128
+     - 1.3.0, §128
+     - Actividad
+     - Auditoría por lotes por agentes de verificación antes de la integración definitiva (alcance, criterios, población, cambios, referencias, pruebas, evidencia y limitaciones)
+     - Verificación y evidencia
+     - ``PARTIAL``
+     - Auditorías de los lotes A a C y F citadas con sus hallazgos F-01 y AUD-ABC-01 en el inventario de mecanismos, §15.8, y corregidas en ``0b96773`` y ``d4ab588``
+     - Pendiente de la instrucción actual: auditoría de los lotes D y E y asiento durable de los resultados de todas (I130-127)
+   * - I130-129
+     - 1.3.0, §129
+     - Actividad
+     - Auditoría independiente de la configuración común integrada (raíz, organización, autoridades, formato, identidades, estados, relaciones, recursos, referencias, construcción, mecanismos, Git, evidencia, producto y restricciones)
+     - Condiciones de cierre
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: auditoría integral por agentes que no participaron, sobre la configuración integrada final, con su resultado asentado
+   * - I130-130
+     - 1.3.0, §130
+     - Actividad
+     - Ante un defecto corregible de QA: obligación, frente, asignación, pruebas, nueva verificación y plan, demostrando progreso en cada ciclo
+     - Condiciones de cierre
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: ciclo de corrección y reverificación de los hallazgos de la auditoría integral (I130-129)
+   * - I130-131
+     - 1.3.0, §131
+     - Restricción
+     - QA proporcionada: sin obligaciones administrativas indefinidas, distinguiendo defectos, regresiones, pérdidas, incumplimientos, mejoras, investigación futura y optimizaciones
+     - Condiciones de cierre
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: se evalúa sobre la auditoría integral y su ciclo de corrección (I130-129 e I130-130)
+   * - I130-132
+     - 1.3.0, §132
+     - Actividad
+     - Bloque inicial: recuperación Git y de autoridades, reconciliación pertinente, procedimiento de agentes, actividades, asignación, referencias y dependencias
+     - Planificación
+     - ``SATISFIED``
+     - Registro de ramas, §6; coordinación reconciliada (``9f2b0e9``); cierre de la 1.2.1 asentado (``190981a``, ``6dfd8ae``); asignaciones de preparación en el registro de ejecuciones, RUN-1.3.0
+     - —
+   * - I130-133
+     - 1.3.0, §133
+     - Actividad
+     - Bloque de preparación con las actividades independientes en paralelo, sin esperar a todos los frentes
+     - Planificación
+     - ``SATISFIED``
+     - Cuatro frentes desde ``9f2b0e9`` (normativa y reutilización; inventario, rutas y anclas; mecanismos RST; PlantUML), integrados por separado al terminar cada uno
+     - —
+   * - I130-134
+     - 1.3.0, §134
+     - Actividad
+     - Bloque de reorganización: traslado, consumidores, construcción, preservación y configuración
+     - Reorganización documental
+     - ``SATISFIED``
+     - ``0d15699``, ``9d56743``, ``382148e``, ``1d129ac`` y ``documentation-move-checks.json``
+     - —
+   * - I130-135
+     - 1.3.0, §135
+     - Actividad
+     - Bloque de conversión (lotes, comparación, verificación, corrección e integración), sin dejarla como propuesta futura
+     - Arquitectura documental
+     - ``SATISFIED``
+     - Seis lotes convertidos e incorporados a la rama de trabajo con su comparación y sus correcciones (estrategia documental, §22; ``0b96773``, ``d4ab588``). Lo pendiente de la auditoría por lotes está en I130-128
+     - —
+   * - I130-136
+     - 1.3.0, §136
+     - Actividad
+     - Bloque de consolidación: referencias, navegación, diagramas, duplicaciones, dependencias obsoletas, herramientas y autoridades
+     - Arquitectura documental
+     - ``PARTIAL``
+     - Navegación (237 de 237), diagramas (DN-08), sin duplicados Markdown/RST, I2 retirado, MyST evaluado y autoridades actualizadas (``d1e0363``: estrategia, inventario y modelo de verificación)
+     - Pendiente de la instrucción actual: menciones de nombres ``.md`` convertidos (I130-87) y actualización final del registro de ejecuciones y del plan de continuidad (I130-138)
+   * - I130-137
+     - 1.3.0, §137
+     - Actividad
+     - Bloque de cualificación: gates, pruebas, construcción, clon limpio, auditoría independiente, correcciones y reauditoría
+     - Condiciones de cierre
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: I130-125, I130-126, I130-129 e I130-130
+   * - I130-138
+     - 1.3.0, §138
+     - Actividad
+     - Bloque de publicación: integración en ``develop``, publicación, verificación remota, cierre seguro de ramas, registro de ejecuciones y plan de continuidad
+     - Publicación
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: integrar en ``develop`` por avance rápido o ``--no-ff`` sin promover a ``main``, publicar con el ``pre-push``, comprobar ``origin/develop``, cerrar las ramas de agentes y la de trabajo, y completar RUN-1.3.0 y la frontera del plan de continuidad
+   * - I130-146
+     - 1.3.0, §146
+     - Entregable
+     - Los veintidós productos de trabajo del §146 en sus autoridades
+     - Condiciones de cierre
+     - ``PARTIAL``
+     - 1 a 16 en las autoridades citadas por I130-31, I130-36 a I130-49, I130-57 a I130-62, I130-70 a I130-98 y I130-122
+     - Pendiente de la instrucción actual: 17 (obligaciones reconciliadas, I130-104 a I130-107), 18 (auditoría independiente, I130-129), 19 (evidencia de pruebas final, I130-125), 20 (publicación, I130-138), 21 (registro de ejecución) y 22 (plan de continuidad)
+   * - I130-147
+     - 1.3.0, §147
+     - Entregable
+     - Métricas documentales reales (inicial, final, verificada, pendiente) con las diferencias explicadas y sin porcentajes de poblaciones incompatibles
+     - Condiciones de cierre
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: respuesta final (I130-152) con los valores de la configuración publicada
+   * - I130-148
+     - 1.3.0, §148
+     - Entregable
+     - Métricas de preservación semántica antes y después
+     - Condiciones de cierre
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: respuesta final (I130-152) con los valores de la configuración publicada
+   * - I130-149
+     - 1.3.0, §149
+     - Entregable
+     - Métricas de agentes con la información realmente disponible
+     - Condiciones de cierre
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: respuesta final (I130-152)
+   * - I130-150
+     - 1.3.0, §150
+     - Entregable
+     - Métricas de reutilización recuperadas con los mecanismos existentes
+     - Condiciones de cierre
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: respuesta final (I130-152)
+   * - I130-151
+     - 1.3.0, §151
+     - Entregable
+     - Resultados de pruebas por población con el clon limpio, diferenciando infraestructura y funcionales
+     - Condiciones de cierre
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: respuesta final (I130-152) con las cifras de la configuración final y del clon limpio (I130-125)
+   * - I130-152
+     - 1.3.0, §152
+     - Entregable
+     - Respuesta final con los resultados de repositorio, agentes, referencias, documentación, diagramas, calidad y continuidad, sin un documento versionado adicional
+     - Condiciones de cierre
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: respuesta final al Responsable tras la publicación
+   * - I130-153
+     - 1.3.0, §153
+     - Entregable
+     - Responder las veinticinco preguntas con evidencia o limitación explícita
+     - Condiciones de cierre
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: respuesta final (I130-152)
+   * - I130-154
+     - 1.3.0, §154
+     - Criterio
+     - Veredicto de ejecución reconciliado con el modelo existente, sin vocabularios nuevos ni ``COMPLETED_WITH_GAPS`` para ocultar obligaciones corregibles
+     - Condiciones de cierre
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: veredicto de la ejecución tras la auditoría integral y la publicación
+   * - I130-155
+     - 1.3.0, §155
+     - Criterio
+     - Informar el estado objetivo con estados reales, sin declarar lo no demostrado
+     - Condiciones de cierre
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: respuesta final (I130-152)
+   * - I130-156
+     - 1.3.0, §156
+     - Restricción
+     - No iniciar el análisis del negocio y del dominio durante la 1.3.0; la reorganización debe facilitarlo
+     - Propósito y restricciones
+     - ``SATISFIED``
+     - Ningún producto de análisis nuevo en ``git diff b257475 d1e0363`` (los ``.rst`` añadidos son conversiones con contenido ``EQUIVALENT``); poblaciones de requisitos iguales. Evaluada sobre ``d1e0363``; se recomprueba en la configuración publicada (I130-126).
+     - —
+   * - I130-157a
+     - 1.3.0, §157
+     - Obligación
+     - Determinar si existen condiciones suficientes para iniciar la 1.4.0
+     - Planificación
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: determinación en el plan de continuidad, contrastada por la auditoría integral
+   * - I130-157b
+     - 1.3.0, §157
+     - Restricción
+     - No iniciar la 1.4.0
+     - Planificación
+     - ``SATISFIED``
+     - Sin ramas, commits ni autoridades de la 1.4.0 en ``b257475..d1e0363``. Evaluada sobre ``d1e0363``; se recomprueba en la configuración publicada (I130-126).
      - —
 
 .. compliance-obligations:end
@@ -5554,6 +6716,96 @@ Los tratamientos «Reiterada» se revisaron uno a uno en la 1.2.1 (§91) contra 
      - Alcance (criterio)
      - Sin obligación propia: criterio que reitera obligaciones
      - I121-11, I121-12, I121-31a, I121-31b
+   * - I130-01
+     - 1.3.0, §1
+     - Objetivo principal
+     - Sin obligación propia: contexto
+     - La infraestructura al servicio del análisis → I130-03; no iniciar el análisis del negocio → I130-156
+   * - I130-02
+     - 1.3.0, §2
+     - Objetivos específicos
+     - Sin obligación propia: contexto
+     - Los diecinueve objetivos se desarrollan en los §5 a §157; el 19 → I130-157a
+   * - I130-04
+     - 1.3.0, §4
+     - Identidad y convenciones generales
+     - Reiterada
+     - I100-03a, I100-03b, I110-03a, I110-03b, I111-04
+   * - I130-18
+     - 1.3.0, §18
+     - Carga progresiva
+     - Reiterada con cambio de alcance
+     - I130-17 (carga progresiva del contexto bajo demanda; misma evidencia)
+   * - I130-20
+     - 1.3.0, §20
+     - Descubrimiento efectivo de herramientas
+     - Reiterada con cambio de alcance
+     - I130-16 (mecanismos existentes en la asignación) e I130-03 (comprobar un equivalente antes de implementar)
+   * - I130-21
+     - 1.3.0, §21
+     - Ciclo de vida de agentes
+     - Reiterada con cambio de alcance
+     - I130-31 (operaciones del entorno sin desarrollarlas)
+   * - I130-29
+     - 1.3.0, §29
+     - Replanificación ante fallos
+     - Reiterada con cambio de alcance
+     - I130-11 (replanificar sin repetir una estrategia que no funciona)
+   * - I130-30
+     - 1.3.0, §30
+     - Condiciones de terminación
+     - Reiterada con cambio de alcance
+     - I130-08b (no finalizar con actividades ejecutables; distinguir terminaciones)
+   * - I130-32
+     - 1.3.0, §32
+     - Configuración histórica
+     - Reiterada con cambio de alcance
+     - I130-33 (comprobar el estado real sin asumir los SHA históricos)
+   * - I130-42
+     - 1.3.0, §42
+     - Recuperación eficiente
+     - Reiterada con cambio de alcance
+     - I130-41 (campos de cada referencia; sin clonar de nuevo)
+   * - I130-101
+     - 1.3.0, §101
+     - Proporcionalidad
+     - Reiterada con cambio de alcance
+     - I130-03 (añade la revisión manual y la frecuencia y el riesgo como alternativas)
+   * - I130-139
+     - 1.3.0, §139
+     - Organización documental (criterio)
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I130-70, I130-58, I130-73, I130-75, I130-90, I130-87, I130-74
+   * - I130-140
+     - 1.3.0, §140
+     - RST (criterio)
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I130-80, I130-84, I130-35, I130-121, I130-90
+   * - I130-141
+     - 1.3.0, §141
+     - Reutilización (criterio)
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I130-36 a I130-41, I130-44 a I130-47
+   * - I130-142
+     - 1.3.0, §142
+     - Agentes (criterio)
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I130-09a, I130-09b, I130-16, I130-11, I130-13, I130-17, I130-25, I130-22, I130-128, I130-130, I130-115, I130-08b
+   * - I130-143
+     - 1.3.0, §143
+     - Calidad (criterio)
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I130-116, I130-124, I130-56, I130-121, I130-120, I130-127, I130-125, I130-126
+   * - I130-144
+     - 1.3.0, §144
+     - Gestión (criterio)
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I130-109, I130-104, I130-49, I130-08a, I130-157a, I130-07a, I130-110
+   * - I130-145
+     - 1.3.0, §145
+     - Preservación del alcance (criterio)
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I130-06, I130-52, I130-118, I130-44
 
 .. _project-management-compliance-matrix-42-cambios-autorizados:
 
@@ -5589,7 +6841,7 @@ Un registro por cambio autorizado de una instrucción (1.2.1, §9 y §10; defini
    * - AC-02
      - Sustitución
      - I100-05g, I110-04i, I111-05h, I120-05a
-     - 1.2.1, §6
+     - 1.2.1, §6; confirmada por la 1.3.0, §5 y §9
      - El Responsable
      - Exclusivamente VM-a753 y el trabajo autorizado de ehangor (investigación, análisis, herramientas de ingeniería, pruebas y auditoría); no amplía el alcance, no autoriza E3 ni la arquitectura técnica futura y no se extiende a otras VM, otros proyectos ni a las restricciones de Kaupamex o Thyrox
      - 1.2.1
@@ -5613,10 +6865,28 @@ Un registro por cambio autorizado de una instrucción (1.2.1, §9 y §10; defini
      - 1.2.0
      - —
      - «Esta decisión sustituye cualquier interpretación anterior que planteara una relación Provider–Consumer» (1.2.0, §18); «Thyrox no es Provider de ehangor» (1.2.1, §83); autoridades corregidas preservando la historia (I120-18). Los veredictos de la 1.1.0 se conservan
+   * - AC-05
+     - Sustitución
+     - I121-85
+     - 1.3.0, §38; también §36, §39 y §45
+     - El Responsable
+     - Disposición de reutilización: se autoriza copiar, trasladar, adaptar e incorporar material propio o con derechos del Responsable (Thyrox incluido) sin usar ``UNLICENSED`` como impedimento; los componentes de terceros conservan sus condiciones. No convierte a Thyrox en Provider (AC-04 sigue)
+     - 1.3.0
+     - —
+     - «La identificación de un repositorio propio como ``UNLICENSED`` no deberá utilizarse como impedimento automático para aprovechar sus implementaciones autorizadas» (1.3.0, §38); disposición vigente en el estándar de referencias, RF11 (``a1dc9f7``) y fecha de la restricción sustituida (``74fa45a``). La restricción regía la 1.2.1: su veredicto se conserva
+   * - AC-06
+     - Sustitución
+     - I120-05j
+     - 1.3.0, §5 y §50
+     - El Responsable
+     - Reorganización física a ``doc/`` y transición controlada a RST, por lotes verificables y con traslado y conversión separados (§76); no autoriza la reconciliación masiva de FR, que sigue excluida (§6 y §52)
+     - 1.3.0
+     - —
+     - «La reorganización física y la transición controlada a RST quedan expresamente autorizadas» (1.3.0, §50). Las condiciones con «todavía» o «sin migración general» de I111-61, I120-92 e I120-93 regían su propia ejecución y no se registran como cambiadas. El veredicto de la 1.2.0 se conserva
 
 .. compliance-changes:end
 
-Las restricciones de subagentes de la 1.0.0, la 1.1.0 y la 1.1.1 no tienen excepción: la autorización llegó con la 1.2.0. Siguen ``NOT_VERIFIED`` (conducta sin rastro) con su indicio, y AC-02 las registra como sustituidas solo desde la 1.2.1.
+Las restricciones de subagentes de la 1.0.0, la 1.1.0 y la 1.1.1 no tienen excepción: la autorización llegó con la 1.2.0. Siguen ``NOT_VERIFIED`` (conducta sin rastro) con su indicio, y AC-02 las registra como sustituidas solo desde la 1.2.1. AC-05 y AC-06 empiezan en la 1.3.0: las obligaciones que afectan figuran como «cambiada después de su ejecución» y conservan su veredicto.
 
 4.3 Criterios de aceptación
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -5843,7 +7113,7 @@ Criterios explícitos de las obligaciones cuyas condiciones tienen estados disti
      - Metadatos aplicados a los documentos que no los tienen
      - ``PENDING``
      - —
-     - Decisión del Responsable: el conjunto está pendiente de aprobación (DN-01); hoy 49 de 161 documentos propios tienen responsabilidad y estado
+     - Decisión del Responsable: el conjunto está pendiente de aprobación (DN-01); en ``d1e0363``, 62 de 178 documentos propios tienen responsabilidad y estado
    * - I111-20.1
      - Elementos de la base cognitiva analizados con profundidad justificada por elemento
      - ``SATISFIED``
@@ -6046,6 +7316,9 @@ Población declarada, que el verificador contrasta con las filas del §4 y del �
    * - 1.2.1
      - 152
      - Encabezados ``## N.`` del texto entregado
+   * - 1.3.0
+     - 157
+     - Encabezados ``## N.`` del texto entregado
 
 .. compliance-population:end
 
@@ -6097,15 +7370,22 @@ Medido el 2026-11-27 (recalculado el 2026-11-28, con la 1.2.1) sobre el texto de
      - 3
      - 0
      - 137
+   * - 1.3.0
+     - 157
+     - 139 (5 subdivididos)
+     - 9 (2 de contexto, 7 criterios)
+     - 9
+     - 0
+     - 144
    * - Total
-     - 570
-     - 490
-     - 50
-     - 30
+     - 727
+     - 629
+     - 59
+     - 39
      - 18
-     - 545
+     - 689
 
-Lectura: 490 + 50 + 30 = 570 apartados; las 545 obligaciones salen de los 490 apartados con fila (26 subdivididos; en la 1.2.1, tras el QA final, I121-06 e I121-31 se dividieron en ``a``/``b``: lo comprobable y la conducta sin rastro). Hasta la 1.2.0: 358 + 33 + 27 = 418 apartados y 408 obligaciones (21 subdivididos). En la 1.2.1 se separaron dos registros que agrupaban condiciones con vigencia, evidencia o estado distintos: ``I100-05g`` (subagentes; ahora con AC-02) e ``I100-05h`` (deuda deliberada), e ``I111-91a`` (contenido del informe, evidencia perdida) e ``I111-91b`` (información vigente asentada, comprobable en ``2409ffe``); de ahí 106 → 107 y 98 → 99. El apartado con más obligaciones tiene 10 (``I120-05a`` a ``I120-05j``), dentro del límite de una letra. 160 obligaciones tienen más de una procedencia (reiteraciones y criterios que las repiten). En ``dd9523d`` la 1.2.0 tenía 16 obligaciones ``PENDING`` que dependían del cierre de su ejecución (no 17, como decía este texto hasta la 1.2.1); al cerrarla (``2a7e964``) quedaron 15 ``SATISFIED`` y 1 ``PARTIAL`` (I120-128).
+Lectura: 629 + 59 + 39 = 727 apartados; las 689 obligaciones salen de los 629 apartados con fila (31 subdivididos). Hasta la 1.2.1: 490 + 50 + 30 = 570 apartados y 545 obligaciones (26 subdivididos; en la 1.2.1, tras el QA final, I121-06 e I121-31 se dividieron en ``a``/``b``: lo comprobable y la conducta sin rastro). Hasta la 1.2.0: 358 + 33 + 27 = 418 apartados y 408 obligaciones (21 subdivididos). En la 1.2.1 se separaron dos registros que agrupaban condiciones con vigencia, evidencia o estado distintos: ``I100-05g`` (subagentes; ahora con AC-02) e ``I100-05h`` (deuda deliberada), e ``I111-91a`` (contenido del informe, evidencia perdida) e ``I111-91b`` (información vigente asentada, comprobable en ``2409ffe``); de ahí 106 → 107 y 98 → 99. El apartado con más obligaciones tiene 10 (``I120-05a`` a ``I120-05j``), dentro del límite de una letra. 169 obligaciones tienen más de una procedencia (reiteraciones y criterios que las repiten; eran 160 antes de la 1.3.0). En ``dd9523d`` la 1.2.0 tenía 16 obligaciones ``PENDING`` que dependían del cierre de su ejecución (no 17, como decía este texto hasta la 1.2.1); al cerrarla (``2a7e964``) quedaron 15 ``SATISFIED`` y 1 ``PARTIAL`` (I120-128). En la 1.3.0 (157 apartados) se subdividen §7, §8, §9, §26 y §157 en lo comprobable y lo que no deja rastro o depende del cierre; los §18, §20, §21, §29, §30, §32, §42 y §101 se reiteran con cambio de alcance en obligaciones de la misma instrucción (misma evidencia), el §4 reitera la identidad y los §139 a §145 son criterios que reiteran obligaciones. Las obligaciones de la 1.3.0 que dependen de actividades no realizadas en ``d1e0363`` (auditoría integral, clon limpio, verificación final, publicación, cierre de ramas, registro de ejecuciones, plan de continuidad y respuesta final) y las que evalúan esta misma reconciliación, que aún no está integrada (I130-104 a I130-107), quedan ``PENDING`` o ``PARTIAL`` con la condición exacta.
 
 Las cifras por estado y por vigencia son las de las métricas generadas (§3.1), que el verificador recalcula; esta sección no las repite para que no puedan divergir. Antes de la 1.2.1 (``2a7e964``) eran 406 obligaciones: 357 ``SATISFIED``, 27 ``PARTIAL``, 17 ``NOT_VERIFIED``, 3 ``NONCOMPLIANT``, 1 ``PENDING`` y 1 ``DEFERRED`` (1.2.1, §88: recalculado el 2026-11-28 con el verificador sobre ``267451a``, igual a la referencia).
 
@@ -6193,8 +7473,12 @@ Recalculada el 2026-11-27 con las funciones de ``scripts/check_requirements_mode
 
 **Unidades que no se mezclan:** flujos no son pasos; pasos no son FR; obligaciones de las instrucciones no son requisitos del producto; criterios de aceptación no son pruebas.
 
-5.3 Incumplimientos (1.2.1, §93)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+5.3 Incumplimientos (1.2.1, §93; 1.3.0, §106)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Un registro por incumplimiento (1.2.1, §93; 1.3.0, §106), entre las marcas ``compliance-noncompliance``. El **estado de resolución** no es un veredicto: una restricción o una conducta se evalúa en su ejecución (§1), de modo que un incumplimiento corregido y prevenido queda «Resuelto» y su obligación sigue ``NONCOMPLIANT``; «Abierto» es lo que aún exige trabajo. Así el antecedente no se borra ni figura como trabajo operativo abierto, y ningún incumplimiento se resuelve con un simple cambio de estado. El verificador comprueba que cada obligación ``NONCOMPLIANT`` tenga su registro, que la resolución sea del vocabulario («Abierto» solo con ``NONCOMPLIANT``; «Resuelto» con acción preventiva y verificación), que la aplicabilidad actual conste y que el estado resultante sea el de la obligación (``tools/governance/compliance_noncompliance.py``).
+
+.. compliance-noncompliance:start
 
 .. list-table::
    :header-rows: 1
@@ -6206,8 +7490,11 @@ Recalculada el 2026-11-27 con las funciones de ``scripts/check_requirements_mode
      - Evidencia
      - Consecuencia
      - Acción correctiva
+     - Acción preventiva
      - Dependencias
      - Verificación
+     - Resolución
+     - Aplicabilidad actual
      - Estado resultante
    * - I100-33
      - El catálogo de FR heredado del predecesor se generó convirtiendo cada paso de los flujos básicos en un FR; la 1.0.0 lo conservó en lugar de derivar obligaciones verificables
@@ -6215,27 +7502,50 @@ Recalculada el 2026-11-27 con las funciones de ``scripts/check_requirements_mode
      - Catálogo generado; procedimiento cualificado de catorce pasos y diez casos (I111-70)
      - El catálogo no es una autoridad cualificada de FR; ningún FR se aprueba desde él (I120-83)
      - Atomización semántica con el procedimiento cualificado, prevista para la 1.5.0
-     - Aplazada por AC-03 (las instrucciones prohíben la reconciliación masiva) y por la decisión sobre los identificadores de FR (1.2.1, §97)
+     - Procedimiento cualificado de derivación (I111-70) y plantilla FR utilizable (I130-55) para todo FR nuevo; dirección de identificadores persistentes (I130-52)
+     - Aplazada por AC-03 (las instrucciones prohíben la reconciliación masiva; también la 1.3.0, §6 y §52) y por la asignación de identificadores persistentes
      - Recuento del verificador de requisitos y casos del procedimiento
+     - Abierto
+     - Vigente: la obligación de derivar FR verificables rige y su corrección es la reconciliación semántica de FR, excluida en la 1.3.0
      - ``NONCOMPLIANT``: sin corrección no se reclasifica
    * - I111-89b
      - La 1.1.1 recomendó la 1.2.0 con «Normativa cualificada» no cumplida y dos condiciones parciales
-     - Una recomendación (:ref:`plan de continuidad, §9 <project-management-continuity-plan-9-continuidad-tras-la-111-84-a-89>`)
+     - Una recomendación (plan de continuidad, §9)
      - Tabla de condiciones del §9 del plan en ``2409ffe``
      - Ninguna sobre el producto; el Responsable emitió la 1.2.0, cuyo objeto incluye la normativa propia
-     - Ninguna posible sobre la recomendación emitida; preventiva: contrastar cada recomendación con sus condiciones (I120-138a; 1.2.1, §25 y §122)
+     - Ninguna posible sobre la recomendación emitida
+     - Contrastar cada determinación de continuidad con sus condiciones antes de recomendar (I120-138a; 1.2.1, §25 y §122)
      - Ninguna
-     - Revisión de la determinación de la 1.3.0 en la auditoría de la 1.2.1
-     - ``NONCOMPLIANT``: hecho consumado, no corregible
+     - Aplicada y contrastada: la determinación de la 1.2.1 sobre la 1.3.0 se contrastó con sus condiciones y se corrigió según la segunda reauditoría independiente antes de publicar (I121-152a)
+     - Resuelto
+     - La regla preventiva rige la determinación de la 1.4.0 (I130-157a)
+     - ``NONCOMPLIANT``: hecho consumado de la 1.1.1, evaluado en su ejecución
    * - I120-05a
      - No era un incumplimiento: se clasificó así por usar agentes, que el Responsable había autorizado después de la restricción
      - La forma de ejecución de la 1.2.0
      - AC-01 (1.2.1, §9) y cinco frentes ``ws/*`` integrados (registro de ramas, §3)
      - Veredicto incorrecto en la matriz y en el informe de la 1.2.0
      - Excepción autorizada representada (AC-01; sustitución posterior AC-02) y veredicto corregido; la restricción original se conserva
+     - Las autorizaciones posteriores se registran como cambios autorizados (§4.2) y el verificador rechaza un ``NONCOMPLIANT`` cubierto por una excepción
      - Ninguna
-     - El verificador rechaza un ``NONCOMPLIANT`` en una obligación cubierta por una excepción (§1)
+     - Regla R9 (§5.4) y control sobre la matriz real con I120-05a de nuevo en ``NONCOMPLIANT``
+     - Resuelto
+     - La restricción original queda como antecedente; AC-02 la sustituye desde la 1.2.1, confirmada por la 1.3.0, §9
      - ``SATISFIED``, con vigencia «exceptuada en su ejecución»
+   * - I121-30
+     - El contrato de ``ws/records`` autorizó editar «solo las líneas que enlacen a archivos que retires» en otros documentos; con ello editó 20 enlaces de la matriz mientras ``ws/obligations`` era su único responsable (``9f189e0``)
+     - La matriz de cumplimiento en la 1.2.1
+     - Conflicto nombrado en el mensaje de la integración ``85ab99e``; coordinación de agentes, §5
+     - Conflicto de integración; ninguna fila perdida
+     - Conflicto resuelto en ``85ab99e``: filas del frente conservadas y los 20 enlaces reapuntados
+     - Regla de la coordinación de agentes, §5: ningún contrato autoriza editar líneas de una autoridad transversal ajena; se entregan propuestas
+     - Ninguna
+     - Aplicada en la 1.3.0: las cuatro ramas de agentes integradas (``50bab43``, ``226784b``, ``00a99e8``, ``951c7cf``) modifican conjuntos de archivos disjuntos y ninguna toca la matriz, el plan de continuidad, el registro de ejecuciones ni el registro de ramas, que en ``b257475..d1e0363`` solo cambian en commits de la coordinación (``git log`` de cada archivo frente a los commits de cada rama)
+     - Resuelto
+     - La obligación rige en cada ejecución con agentes (1.3.0, §25: I130-25)
+     - ``NONCOMPLIANT``: conducta de la 1.2.1, evaluada en su ejecución; el antecedente se conserva
+
+.. compliance-noncompliance:end
 
 5.4 Controles del verificador de cumplimiento (1.2.1, §96 y §111)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -6338,8 +7648,40 @@ Cada regla nueva se anuló en el árbol de trabajo con un guion fuera del reposi
      - Siempre Markdown
      - 14 de 149 (8 fallos y 6 errores)
      - 149
+   * - R23 Registro de cada ``NONCOMPLIANT`` (1.3.0, §106)
+     - Desactivada
+     - 2 de 175
+     - 175
+   * - R24 Vocabulario de la resolución
+     - Desactivada
+     - 2 de 175
+     - 175
+   * - R25 «Abierto» solo con ``NONCOMPLIANT``
+     - Desactivada
+     - 2 de 175
+     - 175
+   * - R26 «Resuelto» con acción preventiva y verificación
+     - Desactivada
+     - 4 de 175
+     - 175
+   * - R27 Aplicabilidad actual declarada
+     - Desactivada
+     - 2 de 175
+     - 175
+   * - R28 Estado resultante igual al de la obligación
+     - Desactivada
+     - 2 de 175
+     - 175
+   * - R29 Registro de una obligación inexistente
+     - Desactivada
+     - 2 de 175
+     - 175
+   * - R30 Registro duplicado
+     - Desactivada
+     - 2 de 175
+     - 175
 
-Controles sobre una copia de la matriz real: con I120-05a de nuevo en ``NONCOMPLIANT`` falla R9 («AC-01 (Excepción) covers its execution»); sin la tabla de cambios, R8 informa siete citas a cambios no registrados; restaurada, ``OK``. Lectura de la matriz real con los lectores comunes frente al análisis anterior por líneas: mismas filas en las cuatro tablas, y solo se pierden las marcas de formato de las celdas (código, enlaces).
+Controles sobre una copia de la matriz real: con I120-05a de nuevo en ``NONCOMPLIANT`` falla R9 («AC-01 (Excepción) covers its execution»); sin la tabla de cambios, R8 informa siete citas a cambios no registrados; restaurada, ``OK``. Lectura de la matriz real con los lectores comunes frente al análisis anterior por líneas: mismas filas en las cuatro tablas, y solo se pierden las marcas de formato de las celdas (código, enlaces). R23 a R30 (1.3.0, §106) se anularon igual, con un guion fuera del repositorio sobre ``tools/governance/compliance_noncompliance.py`` restaurado idéntico (``cmp``). Defecto previo: en ``d1e0363`` I121-30 era ``NONCOMPLIANT`` sin registro en este §5.3, que además no era una tabla verificada. Sobre una copia de la matriz: sin el registro de I121-30, R23 informa «I121-30 is NONCOMPLIANT without a noncompliance record»; con su estado resultante cambiado a ``SATISFIED``, R28 lo rechaza; restaurada, ``OK``. Límite: la tabla es opcional, como las de cambios y criterios; una matriz sin las marcas ``compliance-noncompliance`` no se comprueba (la matriz de ``d1e0363`` pasa por eso).
 
 5.5 Poblaciones históricas recalculadas (1.2.1, §18)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -6444,3 +7786,5 @@ Recalculadas el 2026-11-28 sobre ``3dcf0c4``; las referencias son las del §18 d
      - §9 y §10: dimensiones independientes (§1), tabla de cambios autorizados (§4.2: AC-01 excepción de agentes en la 1.2.0, AC-02 sustitución de las restricciones de subagentes desde la 1.2.1, AC-03 aplazamiento de la corrección de los FR) y vigencia derivada (§3.1). ``I120-05a`` pasa de ``NONCOMPLIANT`` a ``SATISFIED``: la restricción original se conserva y la utilización de agentes queda cubierta por AC-01; las restricciones de subagentes de la 1.0.0, la 1.1.0 y la 1.1.1 siguen ``NOT_VERIFIED`` porque la autorización no las cubre. §87 y §88: población y estados recalculados (418 apartados; 406 obligaciones, 357/27/17/3/1/1, iguales a la referencia). §89 y §90: se separan ``I100-05g``/``I100-05h`` (vigencia distinta) e ``I111-91a``/``I111-91b`` (evidencia y estado distintos), y se añaden criterios explícitos con consolidación comprobada (§4.3). §91: tratamiento «Reiterada con cambio de alcance» (I120-63, I120-65). §92 a §95: cada obligación no satisfecha declara su clase en «Pendiente»; análisis de los incumplimientos en el §5.3; ``I111-91b`` pasa a ``SATISFIED`` con evidencia de ``2409ffe``; ninguna ``NOT_VERIFIED`` histórica tiene evidencia recuperable. §96: el verificador comprueba además población declarada, clasificación, correspondencia, cambios autorizados, criterios y métricas, con una prueba y un control de anulación por regla. Corregidas las rutas trasladadas de I100-09 e I100-79 y la cifra de ``PENDING`` del §5.1. Los veredictos de la 1.2.0 que dependen del trabajo en curso de la 1.2.1 y las obligaciones propias de la 1.2.1 se añaden en la fase 2
    * - Instrucción 1.2.1 (fase 2: veredictos con el trabajo integrado y obligaciones propias)
      - Sobre ``3dcf0c4``, con todos los frentes integrados. 1.2.0: I120-68 e I120-59 pasan a ``SATISFIED`` con el trabajo de la 1.2.1 (regla de veredicto del §1); I110-39 a ``SATISFIED``; I110-55 con criterios; I120-123 e I120-126 con la nota de ``dd9523d`` frente a ``2a7e964`` (H-39); I120-129 a I120-137 citan el informe retirado por Git y RUN-1.2.0; AC-01 cita la ruta histórica; AC-04 registra la sustitución de la relación Provider–Consumer (I110-26, I110-30). §91: los 25 tratamientos «Reiterada» revisados uno a uno, tres con cambio de alcance. 1.2.1: 152 apartados, 135 obligaciones y 20 apartados sin fila (§5.1); las que dependen de la verificación final, el clon limpio, la auditoría independiente, la integración, la publicación, el cierre de ramas y la respuesta final quedan ``PENDING`` para el cierre. El verificador lee la matriz en Markdown o RST (``2a19894``); controles en el §5.4; poblaciones recalculadas en el §5.5
+   * - Instrucción 1.3.0 (reconciliación de obligaciones)
+     - Sobre ``d1e0363`` (rama de trabajo, con los cuatro frentes de preparación, el traslado y los seis lotes integrados). §104 a §109: 157 apartados, 144 obligaciones (``I130-…``), 9 apartados sin fila y 9 reiterados (§5.1), con veredictos sobre los artefactos de ``d1e0363``; las que dependen del cierre (auditoría integral, clon limpio, verificación final, publicación, cierre de ramas, registro de ejecuciones, plan de continuidad y respuesta final) y las que evalúan esta reconciliación, aún no integrada, quedan ``PENDING`` o ``PARTIAL``. Reconciliación focalizada (§104), sin revisar de nuevo los 545 registros: I121-135 pasa a ``SATISFIED`` (publicación de la 1.2.1 asentada en ``6dfd8ae``, §105); AC-05 (reutilización, §38) y AC-06 (traslado y conversión, §50) registran como cambiadas después de su ejecución I121-85 e I120-05j; AC-02 cita la confirmación de la 1.3.0, §9; I120-14 e I120-128 citan el nuevo HTTP 403; I110-70 y su criterio, el recuento de metadatos en RST; I121-99, DN-08 resuelta; I110-03b sigue ``PENDING`` con la propuesta de criterio terminológico (§108); I121-89 e I121-94 reclasifican lo que falta (I111-90 no se divide porque no afecta al trabajo actual, §107; el análisis queda fuera del alcance, §156); las identidades I100-03a, I100-03b, I110-03a, I110-03b e I111-04 añaden las procedencias de la 1.2.1, §5, y la 1.3.0, §4. §106: el §5.3 pasa a ser tabla verificada con acción preventiva, estado de resolución y aplicabilidad actual, e incorpora I121-30, que faltaba; I111-89b, I120-05a e I121-30 quedan «Resuelto» sin cambiar su veredicto, e I100-33 «Abierto»

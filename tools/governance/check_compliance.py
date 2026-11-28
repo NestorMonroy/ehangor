@@ -26,7 +26,11 @@ estructura en los dos formatos; las tablas se leen como texto sin marcas.
    referencias existentes en los dos sentidos, vigencia bien formada,
    veredictos que no confunden vigencia con cumplimiento y obligaciones con
    el estado consolidado de sus criterios.
-6. Vistas generadas: la vista por ámbitos (`compliance-scopes`; el estado de
+6. Incumplimientos (`compliance-noncompliance`, `compliance_noncompliance`,
+   instrucción 1.3.0, §106): cada obligación `NONCOMPLIANT` tiene su registro,
+   con un estado de resolución («Abierto» o «Resuelto») que no es un veredicto
+   y un estado resultante igual al de la obligación.
+7. Vistas generadas: la vista por ámbitos (`compliance-scopes`; el estado de
    un ámbito es el más grave de sus obligaciones aplicables, en el orden
    NONCOMPLIANT, PENDING, NOT_VERIFIED, PARTIAL, DEFERRED, SATISFIED, o
    NOT_APPLICABLE si no tiene ninguna) y las métricas (`compliance-metrics`)
@@ -77,6 +81,10 @@ from tools.governance.compliance_changes import (
 )
 from tools.governance.compliance_criteria import CRITERIA_TABLE, criteria_problems
 from tools.governance.compliance_metrics import METRICS_TABLE, compliance_metrics
+from tools.governance.compliance_noncompliance import (
+    NONCOMPLIANCE_TABLE,
+    noncompliance_problems,
+)
 from tools.governance.compliance_vocabulary import (
     ALL_STATES,
     COMPLIANCE_STATES,
@@ -366,6 +374,9 @@ def structural_problems(
     valid = [row for row in rows if len(row) == COLUMNS]
     problems += changes_problems(name, table(document, CHANGES_TABLE), valid)
     problems += criteria_problems(name, table(document, CRITERIA_TABLE), valid)
+    problems += noncompliance_problems(
+        name, table(document, NONCOMPLIANCE_TABLE), valid
+    )
     return problems
 
 
