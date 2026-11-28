@@ -57,6 +57,20 @@ REQUIREMENTS_COMMAND = [
 ]
 COMPLIANCE_COMMAND = [sys.executable, "-m", "tools.governance.check_compliance"]
 LINKS_COMMAND = [sys.executable, "-m", "tools.documentation.check_links"]
+DISPOSITION_COMMAND = [
+    sys.executable,
+    "-m",
+    "tools.documentation.document_disposition",
+    "--data",
+    f"{DOCUMENTATION_ROOT.as_posix()}/engineering/document-disposition.csv",
+]
+REPORT_IDENTITY_COMMAND = [
+    sys.executable,
+    "-m",
+    "tools.documentation.check_report_identity",
+    "--root",
+    DOCUMENTATION_ROOT.as_posix(),
+]
 # Cada gate es una condición de control con uno o más verificadores, que se
 # ejecutan en orden con stop-on-error. El gate «requirements» agrupa la
 # consistencia documental del modelo de requisitos y la de la matriz de
@@ -70,10 +84,15 @@ CHECKS: tuple[tuple[str, tuple[list[str], ...]], ...] = (
     ("architecture", (["lint-imports"],)),
     ("requirements", (REQUIREMENTS_COMMAND, COMPLIANCE_COMMAND)),
     # Enlaces, anclas y etiquetas de los documentos y de README.md (separado del
-    # verificador de requisitos en la 1.2.1); después, construcción completa
-    # (-E: sin el entorno guardado, para que un aviso de un documento sin
-    # cambios no desaparezca) y todo aviso es un error (-W).
-    ("docs", (LINKS_COMMAND, DOCS_COMMAND)),
+    # verificador de requisitos en la 1.2.1); una fila de disposición por
+    # documento (sin --output: solo verifica); ningún informe identificado por
+    # versión o fecha; después, construcción completa (-E: sin el entorno
+    # guardado, para que un aviso de un documento sin cambios no desaparezca) y
+    # todo aviso es un error (-W).
+    (
+        "docs",
+        (LINKS_COMMAND, DISPOSITION_COMMAND, REPORT_IDENTITY_COMMAND, DOCS_COMMAND),
+    ),
     (TESTS_GATE, (["pytest"],)),
 )
 

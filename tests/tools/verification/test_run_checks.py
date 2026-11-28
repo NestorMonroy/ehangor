@@ -141,12 +141,23 @@ def test_the_requirements_gate_runs_the_requirements_and_compliance_verifiers() 
     assert names.count("tools.governance.check_compliance") == 1
 
 
-def test_the_docs_gate_checks_links_before_building() -> None:
+def test_the_docs_gate_checks_links_disposition_and_reports_before_building() -> None:
     gates = dict(run_checks.CHECKS)
 
-    assert gates["docs"] == (run_checks.LINKS_COMMAND, run_checks.DOCS_COMMAND)
-    names = [command[-1] for commands in gates.values() for command in commands]
-    assert names.count("tools.documentation.check_links") == 1
+    assert gates["docs"] == (
+        run_checks.LINKS_COMMAND,
+        run_checks.DISPOSITION_COMMAND,
+        run_checks.REPORT_IDENTITY_COMMAND,
+        run_checks.DOCS_COMMAND,
+    )
+    modules = [c[2] for commands in gates.values() for c in commands if len(c) > 2]
+    for module in (
+        "tools.documentation.check_links",
+        "tools.documentation.document_disposition",
+        "tools.documentation.check_report_identity",
+    ):
+        assert modules.count(module) == 1
+    assert "--output" not in run_checks.DISPOSITION_COMMAND
 
 
 def test_the_record_names_the_branch_mechanism_and_command(tmp_path: Path) -> None:
