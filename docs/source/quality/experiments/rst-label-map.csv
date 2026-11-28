@@ -1,0 +1,667 @@
+document,heading,level,markdown_anchor,rst_label,label_kind,incoming,converted
+analysis/actors.md,,0,,analysis-actors,document,14,yes
+analysis/actors.md,1. Actores del producto,2,1-actores-del-producto,analysis-actors-1-actores-del-producto,section,2,yes
+analysis/actors.md,2. Actores del proceso de desarrollo y validación,2,2-actores-del-proceso-de-desarrollo-y-validación,analysis-actors-2-actores-del-proceso-de-desarrollo-y-validacion,section,1,yes
+analysis/behavior-models.md,,0,,analysis-behavior-models,document,19,yes
+analysis/behavior-models.md,1. Modelos de estados,2,1-modelos-de-estados,analysis-behavior-models-1-modelos-de-estados,section,7,yes
+analysis/behavior-models.md,2. Modelos de interacción,2,2-modelos-de-interacción,analysis-behavior-models-2-modelos-de-interaccion,section,5,yes
+analysis/behavior-models.md,3. Estados e interacciones que necesitan análisis adicional,2,3-estados-e-interacciones-que-necesitan-análisis-adicional,analysis-behavior-models-3-estados-e-interacciones-que-necesitan-analisis-adicional,section,2,yes
+analysis/capabilities.md,,0,,analysis-capabilities,document,11,yes
+analysis/domain-model.md,,0,,analysis-domain-model,document,14,yes
+analysis/domain-model.md,2. Conceptos,2,2-conceptos,analysis-domain-model-2-conceptos,section,1,yes
+analysis/domain-model.md,3. Ambigüedades,2,3-ambigüedades,analysis-domain-model-3-ambiguedades,section,2,yes
+analysis/index.md,,0,,analysis-index,document,8,yes
+analysis/index.md,1. Inventario de modelos,2,1-inventario-de-modelos,analysis-index-1-inventario-de-modelos,section,1,yes
+analysis/index.md,2. Matriz de brechas,2,2-matriz-de-brechas,analysis-index-2-matriz-de-brechas,section,2,yes
+analysis/processes.md,,0,,analysis-processes,document,13,yes
+analysis/system-context.md,,0,,analysis-system-context,document,5,yes
+architecture/00-vocabulary.md,,0,,architecture-00-vocabulary,document,33,yes
+architecture/00-vocabulary.md,"1.1 Estados terminados, reintentables y cancelables",3,11-estados-terminados-reintentables-y-cancelables,architecture-00-vocabulary-11-estados-terminados-reintentables-y-cancelables,section,5,yes
+architecture/00-vocabulary.md,1.2 Conceptos del descubrimiento funcional (instrucciones 2.5.0 y 2.6.0),3,12-conceptos-del-descubrimiento-funcional-instrucciones-250-y-260,architecture-00-vocabulary-12-conceptos-del-descubrimiento-funcional-instrucciones-250-y-260,section,1,yes
+architecture/00-vocabulary.md,7. Términos de terceros,2,7-términos-de-terceros,architecture-00-vocabulary-7-terminos-de-terceros,section,1,yes
+architecture/01-architecture.md,,0,,architecture-01-architecture,document,17,yes
+architecture/01-architecture.md,1. Principios de diseño,2,1-principios-de-diseño,architecture-01-architecture-1-principios-de-diseno,section,1,yes
+architecture/01-architecture.md,2. Estructura de paquetes,2,2-estructura-de-paquetes,architecture-01-architecture-2-estructura-de-paquetes,section,1,yes
+architecture/01-architecture.md,3. Reglas de dependencia,2,3-reglas-de-dependencia,architecture-01-architecture-3-reglas-de-dependencia,section,2,yes
+architecture/01-architecture.md,4. Entidades y contratos,2,4-entidades-y-contratos,architecture-01-architecture-4-entidades-y-contratos,section,3,yes
+architecture/01-architecture.md,5. Job events,2,5-job-events,architecture-01-architecture-5-job-events,section,1,yes
+architecture/01-architecture.md,6. Ciclo de vida de un job,2,6-ciclo-de-vida-de-un-job,architecture-01-architecture-6-ciclo-de-vida-de-un-job,section,3,yes
+architecture/02-flows-persistence-and-operations.md,,0,,architecture-02-flows-persistence-and-operations,document,29,yes
+architecture/02-flows-persistence-and-operations.md,1.1 Encolar,3,11-encolar,architecture-02-flows-persistence-and-operations-11-encolar,section,2,yes
+architecture/02-flows-persistence-and-operations.md,1.2 Expansión,3,12-expansión,architecture-02-flows-persistence-and-operations-12-expansion,section,2,yes
+architecture/02-flows-persistence-and-operations.md,1.3 Descarga,3,13-descarga,architecture-02-flows-persistence-and-operations-13-descarga,section,2,yes
+architecture/02-flows-persistence-and-operations.md,1.4 Cancelación,3,14-cancelación,architecture-02-flows-persistence-and-operations-14-cancelacion,section,3,yes
+architecture/02-flows-persistence-and-operations.md,1.5 Recuperación y reanudación,3,15-recuperación-y-reanudación,architecture-02-flows-persistence-and-operations-15-recuperacion-y-reanudacion,section,2,yes
+architecture/02-flows-persistence-and-operations.md,2. Esquema SQLite,2,2-esquema-sqlite,architecture-02-flows-persistence-and-operations-2-esquema-sqlite,section,1,yes
+architecture/02-flows-persistence-and-operations.md,2.1 Modelo,3,21-modelo,architecture-02-flows-persistence-and-operations-21-modelo,section,2,yes
+architecture/02-flows-persistence-and-operations.md,2.4 Escritura desde varios procesos,3,24-escritura-desde-varios-procesos,architecture-02-flows-persistence-and-operations-24-escritura-desde-varios-procesos,section,3,yes
+architecture/02-flows-persistence-and-operations.md,3. Contrato del worker,2,3-contrato-del-worker,architecture-02-flows-persistence-and-operations-3-contrato-del-worker,section,1,yes
+architecture/02-flows-persistence-and-operations.md,3.2 Ciclo de vida del worker,3,32-ciclo-de-vida-del-worker,architecture-02-flows-persistence-and-operations-32-ciclo-de-vida-del-worker,section,1,yes
+architecture/02-flows-persistence-and-operations.md,4.1 Comandos,3,41-comandos,architecture-02-flows-persistence-and-operations-41-comandos,section,5,yes
+architecture/02-flows-persistence-and-operations.md,4.2 Configuración,3,42-configuración,architecture-02-flows-persistence-and-operations-42-configuracion,section,1,yes
+architecture/03-target-architecture-and-evolution.md,,0,,architecture-03-target-architecture-and-evolution,document,56,yes
+architecture/03-target-architecture-and-evolution.md,2. Arquitectura vigente,2,2-arquitectura-vigente,architecture-03-target-architecture-and-evolution-2-arquitectura-vigente,section,1,yes
+architecture/03-target-architecture-and-evolution.md,3. Cualificación de Clean Code y Naming Principles,2,3-cualificación-de-clean-code-y-naming-principles,architecture-03-target-architecture-and-evolution-3-cualificacion-de-clean-code-y-naming-principles,section,1,yes
+architecture/03-target-architecture-and-evolution.md,5. Contratos públicos (evolución de D-17),2,5-contratos-públicos-evolución-de-d-17,architecture-03-target-architecture-and-evolution-5-contratos-publicos-evolucion-de-d-17,section,1,yes
+architecture/03-target-architecture-and-evolution.md,6. Contratos fundamentales reconciliados,2,6-contratos-fundamentales-reconciliados,architecture-03-target-architecture-and-evolution-6-contratos-fundamentales-reconciliados,section,1,yes
+architecture/03-target-architecture-and-evolution.md,6.2 Identidad de la petición y contexto de acceso (D-16),3,62-identidad-de-la-petición-y-contexto-de-acceso-d-16,architecture-03-target-architecture-and-evolution-62-identidad-de-la-peticion-y-contexto-de-acceso-d-16,section,3,yes
+architecture/03-target-architecture-and-evolution.md,7. Cualificación multiplataforma,2,7-cualificación-multiplataforma,architecture-03-target-architecture-and-evolution-7-cualificacion-multiplataforma,section,1,yes
+architecture/03-target-architecture-and-evolution.md,8.5 Programación (D-13),3,85-programación-d-13,architecture-03-target-architecture-and-evolution-85-programacion-d-13,section,1,yes
+architecture/03-target-architecture-and-evolution.md,8.7 Capacidades del ambiente,3,87-capacidades-del-ambiente,architecture-03-target-architecture-and-evolution-87-capacidades-del-ambiente,section,1,yes
+architecture/03-target-architecture-and-evolution.md,"8.8 Almacenamiento (D-5, D-11, D-12)",3,88-almacenamiento-d-5-d-11-d-12,architecture-03-target-architecture-and-evolution-88-almacenamiento-d-5-d-11-d-12,section,2,yes
+architecture/03-target-architecture-and-evolution.md,9.1 Reglas de dependencia,3,91-reglas-de-dependencia,architecture-03-target-architecture-and-evolution-91-reglas-de-dependencia,section,1,yes
+architecture/03-target-architecture-and-evolution.md,10. Arquitectura objetivo,2,10-arquitectura-objetivo,architecture-03-target-architecture-and-evolution-10-arquitectura-objetivo,section,1,yes
+architecture/03-target-architecture-and-evolution.md,12. Realización de los 26 casos de uso,2,12-realización-de-los-26-casos-de-uso,architecture-03-target-architecture-and-evolution-12-realizacion-de-los-26-casos-de-uso,section,7,yes
+architecture/03-target-architecture-and-evolution.md,13. Aplicabilidad por plataforma,2,13-aplicabilidad-por-plataforma,architecture-03-target-architecture-and-evolution-13-aplicabilidad-por-plataforma,section,1,yes
+architecture/03-target-architecture-and-evolution.md,14. Reconciliación de D-1 a D-21,2,14-reconciliación-de-d-1-a-d-21,architecture-03-target-architecture-and-evolution-14-reconciliacion-de-d-1-a-d-21,section,1,yes
+architecture/03-target-architecture-and-evolution.md,15. Limitaciones y cualificaciones pendientes,2,15-limitaciones-y-cualificaciones-pendientes,architecture-03-target-architecture-and-evolution-15-limitaciones-y-cualificaciones-pendientes,section,1,yes
+architecture/03-target-architecture-and-evolution.md,16. Arquitectura de ejecución: cualificación de ADR-0008,2,16-arquitectura-de-ejecución-cualificación-de-adr-0008,architecture-03-target-architecture-and-evolution-16-arquitectura-de-ejecucion-cualificacion-de-adr-0008,section,3,yes
+architecture/03-target-architecture-and-evolution.md,16.2 Flujo vigente reconstruido desde el código,3,162-flujo-vigente-reconstruido-desde-el-código,architecture-03-target-architecture-and-evolution-162-flujo-vigente-reconstruido-desde-el-codigo,section,1,yes
+architecture/03-target-architecture-and-evolution.md,16.16 Contrato de ADR-0033 cualificado: claves de output,3,1616-contrato-de-adr-0033-cualificado-claves-de-output,architecture-03-target-architecture-and-evolution-1616-contrato-de-adr-0033-cualificado-claves-de-output,section,1,yes
+architecture/03-target-architecture-and-evolution.md,16.17 Contexto de acceso autorizado (revisión de §6.2),3,1617-contexto-de-acceso-autorizado-revisión-de-62,architecture-03-target-architecture-and-evolution-1617-contexto-de-acceso-autorizado-revision-de-62,section,1,yes
+architecture/03-target-architecture-and-evolution.md,16.18 Consecuencias técnicas en D-1 a D-21,3,1618-consecuencias-técnicas-en-d-1-a-d-21,architecture-03-target-architecture-and-evolution-1618-consecuencias-tecnicas-en-d-1-a-d-21,section,1,yes
+architecture/03-target-architecture-and-evolution.md,17.2 Invariantes de identidad antes de las migraciones,3,172-invariantes-de-identidad-antes-de-las-migraciones,architecture-03-target-architecture-and-evolution-172-invariantes-de-identidad-antes-de-las-migraciones,section,1,yes
+architecture/03-target-architecture-and-evolution.md,18.1 Capacidades,3,181-capacidades,architecture-03-target-architecture-and-evolution-181-capacidades,section,1,yes
+architecture/03-target-architecture-and-evolution.md,18.2 Identidades y resultados derivados,3,182-identidades-y-resultados-derivados,architecture-03-target-architecture-and-evolution-182-identidades-y-resultados-derivados,section,2,yes
+architecture/03-target-architecture-and-evolution.md,18.3 Composición de operaciones y resultados intermedios,3,183-composición-de-operaciones-y-resultados-intermedios,architecture-03-target-architecture-and-evolution-183-composicion-de-operaciones-y-resultados-intermedios,section,1,yes
+architecture/03-target-architecture-and-evolution.md,18.7 Frontera comercial,3,187-frontera-comercial,architecture-03-target-architecture-and-evolution-187-frontera-comercial,section,2,yes
+architecture/03-target-architecture-and-evolution.md,18.9 Plataformas móviles,3,189-plataformas-móviles,architecture-03-target-architecture-and-evolution-189-plataformas-moviles,section,1,yes
+architecture/03-target-architecture-and-evolution.md,Fuentes,2,fuentes,architecture-03-target-architecture-and-evolution-fuentes,section,1,yes
+architecture/architecture-classification.md,,0,,architecture-architecture-classification,document,6,yes
+architecture/architecture-classification.md,2. Conocimiento arquitectónico clasificado,2,2-conocimiento-arquitectónico-clasificado,architecture-architecture-classification-2-conocimiento-arquitectonico-clasificado,section,1,yes
+architecture/architecture-classification.md,3. Mecanismos preservados (§75),2,3-mecanismos-preservados-75,architecture-architecture-classification-3-mecanismos-preservados-75,section,1,yes
+architecture/architecture-classification.md,4. Decisiones arquitectónicas pendientes (§76),2,4-decisiones-arquitectónicas-pendientes-76,architecture-architecture-classification-4-decisiones-arquitectonicas-pendientes-76,section,3,yes
+architecture/decisions/adr-0001-project-scope.md,,0,,architecture-decisions-adr-0001-project-scope,document,4,yes
+architecture/decisions/adr-0002-pinned-yt-dlp-version.md,,0,,architecture-decisions-adr-0002-pinned-yt-dlp-version,document,7,yes
+architecture/decisions/adr-0003-packaging-with-uv-and-pyproject.md,,0,,architecture-decisions-adr-0003-packaging-with-uv-and-pyproject,document,6,yes
+architecture/decisions/adr-0004-windows-x64-target-platform.md,,0,,architecture-decisions-adr-0004-windows-x64-target-platform,document,8,yes
+architecture/decisions/adr-0005-vendored-ffmpeg-lgpl-shared.md,,0,,architecture-decisions-adr-0005-vendored-ffmpeg-lgpl-shared,document,11,yes
+architecture/decisions/adr-0006-ffmpeg-resolution-and-verification.md,,0,,architecture-decisions-adr-0006-ffmpeg-resolution-and-verification,document,6,yes
+architecture/decisions/adr-0007-project-license-unlicense.md,,0,,architecture-decisions-adr-0007-project-license-unlicense,document,7,yes
+architecture/decisions/adr-0008-process-based-worker-pool.md,,0,,architecture-decisions-adr-0008-process-based-worker-pool,document,14,yes
+architecture/decisions/adr-0009-playlist-expansion-into-jobs.md,,0,,architecture-decisions-adr-0009-playlist-expansion-into-jobs,document,8,yes
+architecture/decisions/adr-0010-sqlite-persistent-queue.md,,0,,architecture-decisions-adr-0010-sqlite-persistent-queue,document,16,yes
+architecture/decisions/adr-0010-sqlite-persistent-queue.md,Seguimiento de T32: reanudación verificada (2026-11-25),2,seguimiento-de-t32-reanudación-verificada-2026-11-25,architecture-decisions-adr-0010-sqlite-persistent-queue-seguimiento-de-t32-reanudacion-verificada-2026-11-25,section,1,yes
+architecture/decisions/adr-0010-sqlite-persistent-queue.md,Seguimiento de T44: propiedad de los archivos de cada job (2026-11-25),2,seguimiento-de-t44-propiedad-de-los-archivos-de-cada-job-2026-11-25,architecture-decisions-adr-0010-sqlite-persistent-queue-seguimiento-de-t44-propiedad-de-los-archivos-de-cada-job-2026-11-25,section,3,yes
+architecture/decisions/adr-0011-code-conventions.md,,0,,architecture-decisions-adr-0011-code-conventions,document,12,yes
+architecture/decisions/adr-0012-no-download-archive-no-database-triggers.md,,0,,architecture-decisions-adr-0012-no-download-archive-no-database-triggers,document,7,yes
+architecture/decisions/adr-0013-process-tree-terminator-abstraction.md,,0,,architecture-decisions-adr-0013-process-tree-terminator-abstraction,document,11,yes
+architecture/decisions/adr-0014-use-case-structure-and-vocabulary.md,,0,,architecture-decisions-adr-0014-use-case-structure-and-vocabulary,document,8,yes
+architecture/decisions/adr-0015-project-and-package-name.md,,0,,architecture-decisions-adr-0015-project-and-package-name,document,6,yes
+architecture/decisions/adr-0016-component-packages-and-flat-layout.md,,0,,architecture-decisions-adr-0016-component-packages-and-flat-layout,document,8,yes
+architecture/decisions/adr-0017-ffmpeg-inspired-public-api-and-dependency-graph.md,,0,,architecture-decisions-adr-0017-ffmpeg-inspired-public-api-and-dependency-graph,document,8,yes
+architecture/decisions/adr-0018-ffmpeg-build-selection.md,,0,,architecture-decisions-adr-0018-ffmpeg-build-selection,document,10,yes
+architecture/decisions/adr-0019-code-quality-tools.md,,0,,architecture-decisions-adr-0019-code-quality-tools,document,9,yes
+architecture/decisions/adr-0020-repository-branching-and-lfs.md,,0,,architecture-decisions-adr-0020-repository-branching-and-lfs,document,8,yes
+architecture/decisions/adr-0021-tdd-and-windows-validation-without-ci.md,,0,,architecture-decisions-adr-0021-tdd-and-windows-validation-without-ci,document,8,yes
+architecture/decisions/adr-0022-hybrid-approach-and-task-decomposition.md,,0,,architecture-decisions-adr-0022-hybrid-approach-and-task-decomposition,document,6,yes
+architecture/decisions/adr-0023-roles-and-scope-boxed-iterations.md,,0,,architecture-decisions-adr-0023-roles-and-scope-boxed-iterations,document,6,yes
+architecture/decisions/adr-0024-verification-by-tdd-and-review-focus.md,,0,,architecture-decisions-adr-0024-verification-by-tdd-and-review-focus,document,5,yes
+architecture/decisions/adr-0025-reference-material-distribution.md,,0,,architecture-decisions-adr-0025-reference-material-distribution,document,8,yes
+architecture/decisions/adr-0026-smart-app-control-precondition.md,,0,,architecture-decisions-adr-0026-smart-app-control-precondition,document,9,yes
+architecture/decisions/adr-0027-video-links-inside-lists.md,,0,,architecture-decisions-adr-0027-video-links-inside-lists,document,4,yes
+architecture/decisions/adr-0028-playlist-child-output-template.md,,0,,architecture-decisions-adr-0028-playlist-child-output-template,document,4,yes
+architecture/decisions/adr-0029-process-tree-termination-on-windows.md,,0,,architecture-decisions-adr-0029-process-tree-termination-on-windows,document,12,yes
+architecture/decisions/adr-0029-process-tree-termination-on-windows.md,1. Inventario de la arquitectura de procesos,2,1-inventario-de-la-arquitectura-de-procesos,architecture-decisions-adr-0029-process-tree-termination-on-windows-1-inventario-de-la-arquitectura-de-procesos,section,1,yes
+architecture/decisions/adr-0029-process-tree-termination-on-windows.md,Seguimiento de T34 (2026-11-25),2,seguimiento-de-t34-2026-11-25,architecture-decisions-adr-0029-process-tree-termination-on-windows-seguimiento-de-t34-2026-11-25,section,1,yes
+architecture/decisions/adr-0030-final-file-ownership-claims.md,,0,,architecture-decisions-adr-0030-final-file-ownership-claims,document,20,yes
+architecture/decisions/adr-0031-site-waits-and-network-waits.md,,0,,architecture-decisions-adr-0031-site-waits-and-network-waits,document,6,yes
+architecture/decisions/adr-0032-reusable-engine-and-platform-capabilities.md,,0,,architecture-decisions-adr-0032-reusable-engine-and-platform-capabilities,document,10,yes
+architecture/decisions/adr-0033-output-identity-and-storage-references.md,,0,,architecture-decisions-adr-0033-output-identity-and-storage-references,document,8,yes
+architecture/decisions/adr-0034-single-coordinator-and-isolated-execution.md,,0,,architecture-decisions-adr-0034-single-coordinator-and-isolated-execution,document,7,yes
+architecture/decisions/adr-0035-derived-results-and-stage-composition.md,,0,,architecture-decisions-adr-0035-derived-results-and-stage-composition,document,2,yes
+architecture/decisions/adr-0036-commercial-entitlement-boundary.md,,0,,architecture-decisions-adr-0036-commercial-entitlement-boundary,document,2,yes
+architecture/decisions/adr-0037-product-identity-ehangor.md,,0,,architecture-decisions-adr-0037-product-identity-ehangor,document,6,yes
+architecture/decisions/adr-0037-product-identity-ehangor.md,Datos existentes del predecesor (§65),2,datos-existentes-del-predecesor-65,architecture-decisions-adr-0037-product-identity-ehangor-datos-existentes-del-predecesor-65,section,2,yes
+architecture/decisions/adr-0038-ffmpeg-outside-the-repository.md,,0,,architecture-decisions-adr-0038-ffmpeg-outside-the-repository,document,21,yes
+architecture/decisions/index.md,,0,,architecture-decisions-index,document,10,yes
+architecture/index.md,,0,,architecture-index,document,4,yes
+business/business-model-and-case.md,,0,,business-business-model-and-case,document,36,yes
+business/business-model-and-case.md,1. Separación de responsabilidades (D-24),2,1-separación-de-responsabilidades-d-24,business-business-model-and-case-1-separacion-de-responsabilidades-d-24,section,2,yes
+business/business-model-and-case.md,2. Modelo de negocio,2,2-modelo-de-negocio,business-business-model-and-case-2-modelo-de-negocio,section,7,yes
+business/business-model-and-case.md,3. Modelo comercial aprobado,2,3-modelo-comercial-aprobado,business-business-model-and-case-3-modelo-comercial-aprobado,section,6,yes
+business/business-model-and-case.md,5. Variables financieras,2,5-variables-financieras,business-business-model-and-case-5-variables-financieras,section,2,yes
+business/business-model-and-case.md,6. Mecanismos de cada canal (documentación oficial),2,6-mecanismos-de-cada-canal-documentación-oficial,business-business-model-and-case-6-mecanismos-de-cada-canal-documentacion-oficial,section,3,yes
+business/business-model-and-case.md,8. Caso de negocio,2,8-caso-de-negocio,business-business-model-and-case-8-caso-de-negocio,section,5,yes
+business/business-objectives.md,,0,,business-business-objectives,document,13,yes
+business/business-objectives.md,1. Catálogo,2,1-catálogo,business-business-objectives-1-catalogo,section,1,yes
+business/index.md,,0,,business-index,document,3,yes
+engineering/dependency-register.md,,0,,engineering-dependency-register,document,14,yes
+engineering/dependency-register.md,1. Registro,2,1-registro,engineering-dependency-register-1-registro,section,1,yes
+engineering/dependency-register.md,2. Equivalencia de ffmpeg (§72),2,2-equivalencia-de-ffmpeg-72,engineering-dependency-register-2-equivalencia-de-ffmpeg-72,section,3,yes
+engineering/dependency-register.md,3. Pendiente de cualificación,2,3-pendiente-de-cualificación,engineering-dependency-register-3-pendiente-de-cualificacion,section,3,yes
+engineering/dependency-register.md,4. Estado de ffmpeg (1.1.0),2,4-estado-de-ffmpeg-110,engineering-dependency-register-4-estado-de-ffmpeg-110,section,2,yes
+engineering/development-case.md,,0,,engineering-development-case,document,28,yes
+engineering/development-case.md,Comprobaciones locales antes de integrar en `main`,3,comprobaciones-locales-antes-de-integrar-en-main,engineering-development-case-comprobaciones-locales-antes-de-integrar-en-main,section,2,yes
+engineering/development-case.md,Procedimiento de commit y publicación (stop-on-error),3,procedimiento-de-commit-y-publicación-stop-on-error,engineering-development-case-procedimiento-de-commit-y-publicacion-stop-on-error,section,5,yes
+engineering/development-case.md,Estados del producto: cinco conceptos distintos,3,estados-del-producto-cinco-conceptos-distintos,engineering-development-case-estados-del-producto-cinco-conceptos-distintos,section,1,yes
+engineering/development-case.md,Definición de terminado (por cambio),3,definición-de-terminado-por-cambio,engineering-development-case-definicion-de-terminado-por-cambio,section,1,yes
+engineering/development-case.md,4. Descomposición del trabajo,2,4-descomposición-del-trabajo,engineering-development-case-4-descomposicion-del-trabajo,section,1,yes
+engineering/development-case.md,5. Roles y duración de las iteraciones,2,5-roles-y-duración-de-las-iteraciones,engineering-development-case-5-roles-y-duracion-de-las-iteraciones,section,4,yes
+engineering/development-case.md,Roles,3,roles,engineering-development-case-roles,section,1,yes
+engineering/document-disposition.md,,0,,engineering-document-disposition,document,13,yes
+engineering/document-disposition.md,"2. Autoridades existentes (1.1.1, §83)",2,2-autoridades-existentes-111-83,engineering-document-disposition-2-autoridades-existentes-111-83,section,3,yes
+engineering/documentation-strategy.md,,0,,engineering-documentation-strategy,document,59,yes
+engineering/documentation-strategy.md,1. Inventario documental,2,1-inventario-documental,engineering-documentation-strategy-1-inventario-documental,section,2,yes
+engineering/documentation-strategy.md,3. Dependencia de Markdown del verificador,2,3-dependencia-de-markdown-del-verificador,engineering-documentation-strategy-3-dependencia-de-markdown-del-verificador,section,2,yes
+engineering/documentation-strategy.md,4. Dirección hacia reStructuredText,2,4-dirección-hacia-restructuredtext,engineering-documentation-strategy-4-direccion-hacia-restructuredtext,section,2,yes
+engineering/documentation-strategy.md,5. Condiciones para migrar y para retirar originales,2,5-condiciones-para-migrar-y-para-retirar-originales,engineering-documentation-strategy-5-condiciones-para-migrar-y-para-retirar-originales,section,7,yes
+engineering/documentation-strategy.md,"6. Sphinx, PlantUML y Mermaid",2,6-sphinx-plantuml-y-mermaid,engineering-documentation-strategy-6-sphinx-plantuml-y-mermaid,section,3,yes
+engineering/documentation-strategy.md,7. Organización documental candidata (1.1.0),2,7-organización-documental-candidata-110,engineering-documentation-strategy-7-organizacion-documental-candidata-110,section,2,yes
+engineering/documentation-strategy.md,"8. Dirección documental aprobada (1.1.1, §43)",2,8-dirección-documental-aprobada-111-43,engineering-documentation-strategy-8-direccion-documental-aprobada-111-43,section,2,yes
+engineering/documentation-strategy.md,"9. Estructura candidata con raíz `doc/` (1.1.1, §44 a §46)",2,9-estructura-candidata-con-raíz-doc-111-44-a-46,engineering-documentation-strategy-9-estructura-candidata-con-raiz-doc-111-44-a-46,section,3,yes
+engineering/documentation-strategy.md,"10. Plantillas (1.1.1, §47)",2,10-plantillas-111-47,engineering-documentation-strategy-10-plantillas-111-47,section,4,yes
+engineering/documentation-strategy.md,"11. Recursos gráficos (1.1.1, §48)",2,11-recursos-gráficos-111-48,engineering-documentation-strategy-11-recursos-graficos-111-48,section,3,yes
+engineering/documentation-strategy.md,"12. Glosario (1.1.1, §49)",2,12-glosario-111-49,engineering-documentation-strategy-12-glosario-111-49,section,4,yes
+engineering/documentation-strategy.md,"13. Navegación (1.1.1, §50)",2,13-navegación-111-50,engineering-documentation-strategy-13-navegacion-111-50,section,2,yes
+engineering/documentation-strategy.md,"14. Dependencias de rutas (1.1.1, §60)",2,14-dependencias-de-rutas-111-60,engineering-documentation-strategy-14-dependencias-de-rutas-111-60,section,4,yes
+engineering/documentation-strategy.md,"15. Compatibilidad de los verificadores (1.1.1, §63)",2,15-compatibilidad-de-los-verificadores-111-63,engineering-documentation-strategy-15-compatibilidad-de-los-verificadores-111-63,section,1,yes
+engineering/documentation-strategy.md,"16. Separación de cambios (1.1.1, §62)",2,16-separación-de-cambios-111-62,engineering-documentation-strategy-16-separacion-de-cambios-111-62,section,5,yes
+engineering/documentation-strategy.md,"17. Decisiones confirmadas (1.2.0, §87)",2,17-decisiones-confirmadas-120-87,engineering-documentation-strategy-17-decisiones-confirmadas-120-87,section,2,yes
+engineering/documentation-strategy.md,"18. Transición en ocho pasos (1.2.0, §92)",2,18-transición-en-ocho-pasos-120-92,engineering-documentation-strategy-18-transicion-en-ocho-pasos-120-92,section,2,yes
+engineering/documentation-strategy.md,"20. Matriz de disposición y estructura objetivo (1.3.0, §58, §60, §71 y §72)",2,20-matriz-de-disposición-y-estructura-objetivo-130-58-60-71-y-72,engineering-documentation-strategy-20-matriz-de-disposicion-y-estructura-objetivo-130-58-60-71-y-72,section,1,yes
+engineering/index.md,,0,,engineering-index,document,4,yes
+engineering/mechanism-inventory.md,,0,,engineering-mechanism-inventory,document,51,yes
+engineering/mechanism-inventory.md,2. Distinciones conceptuales (§31),2,2-distinciones-conceptuales-31,engineering-mechanism-inventory-2-distinciones-conceptuales-31,section,1,yes
+engineering/mechanism-inventory.md,3. Inventario,2,3-inventario,engineering-mechanism-inventory-3-inventario,section,2,yes
+engineering/mechanism-inventory.md,4. Matriz de contratos (§34),2,4-matriz-de-contratos-34,engineering-mechanism-inventory-4-matriz-de-contratos-34,section,3,yes
+engineering/mechanism-inventory.md,"5. Separación de naturalezas, gestión operativa y persistencia (§48 a §50)",2,5-separación-de-naturalezas-gestión-operativa-y-persistencia-48-a-50,engineering-mechanism-inventory-5-separacion-de-naturalezas-gestion-operativa-y-persistencia-48-a-50,section,4,yes
+engineering/mechanism-inventory.md,6. Responsabilidades mezcladas (§35),2,6-responsabilidades-mezcladas-35,engineering-mechanism-inventory-6-responsabilidades-mezcladas-35,section,1,yes
+engineering/mechanism-inventory.md,7. Matriz de disposición (§46),2,7-matriz-de-disposición-46,engineering-mechanism-inventory-7-matriz-de-disposicion-46,section,2,yes
+engineering/mechanism-inventory.md,8. Responsabilidades internas de `check_requirements_model.py` (§36 a §40),2,8-responsabilidades-internas-de-checkrequirementsmodelpy-36-a-40,engineering-mechanism-inventory-8-responsabilidades-internas-de-checkrequirementsmodelpy-36-a-40,section,2,yes
+engineering/mechanism-inventory.md,9. Organización de herramientas (§41 a §45),2,9-organización-de-herramientas-41-a-45,engineering-mechanism-inventory-9-organizacion-de-herramientas-41-a-45,section,5,yes
+engineering/mechanism-inventory.md,10. Traslados ejecutados (§47),2,10-traslados-ejecutados-47,engineering-mechanism-inventory-10-traslados-ejecutados-47,section,1,yes
+engineering/mechanism-inventory.md,11. Pendientes,2,11-pendientes,engineering-mechanism-inventory-11-pendientes,section,1,yes
+engineering/mechanism-inventory.md,"12. Infraestructura de lectura RST (1.2.1, §62 a §76)",2,12-infraestructura-de-lectura-rst-121-62-a-76,engineering-mechanism-inventory-12-infraestructura-de-lectura-rst-121-62-a-76,section,1,yes
+engineering/validation-use-case-model.md,,0,,engineering-validation-use-case-model,document,7,yes
+engineering/yt-dlp-update-procedure.md,,0,,engineering-yt-dlp-update-procedure,document,8,yes
+index.md,,0,,index,document,2,yes
+knowledge-base/foundations/business-rules.md,,0,,knowledge-base-foundations-business-rules,document,6,yes
+knowledge-base/foundations/process-and-value.md,,0,,knowledge-base-foundations-process-and-value,document,7,yes
+knowledge-base/foundations/process-and-value.md,1. Proceso y procedimiento,2,1-proceso-y-procedimiento,knowledge-base-foundations-process-and-value-1-proceso-y-procedimiento,section,1,yes
+knowledge-base/foundations/process-and-value.md,2. Objetivos y entrega de valor,2,2-objetivos-y-entrega-de-valor,knowledge-base-foundations-process-and-value-2-objetivos-y-entrega-de-valor,section,2,yes
+knowledge-base/foundations/requirements-hierarchy.md,,0,,knowledge-base-foundations-requirements-hierarchy,document,27,yes
+knowledge-base/foundations/requirements-hierarchy.md,2. Niveles,2,2-niveles,knowledge-base-foundations-requirements-hierarchy-2-niveles,section,6,yes
+knowledge-base/foundations/requirements-hierarchy.md,"3. Orden de los niveles: influencia, no derivación",2,3-orden-de-los-niveles-influencia-no-derivación,knowledge-base-foundations-requirements-hierarchy-3-orden-de-los-niveles-influencia-no-derivacion,section,2,yes
+knowledge-base/foundations/requirements-hierarchy.md,4. Objetivos de negocio: por encima de la jerarquía,2,4-objetivos-de-negocio-por-encima-de-la-jerarquía,knowledge-base-foundations-requirements-hierarchy-4-objetivos-de-negocio-por-encima-de-la-jerarquia,section,3,yes
+knowledge-base/foundations/requirements-hierarchy.md,"5. Derivar, no transformar",2,5-derivar-no-transformar,knowledge-base-foundations-requirements-hierarchy-5-derivar-no-transformar,section,3,yes
+knowledge-base/foundations/requirements-hierarchy.md,"7. Requisito, solicitud y requerimiento de subsanación",2,7-requisito-solicitud-y-requerimiento-de-subsanación,knowledge-base-foundations-requirements-hierarchy-7-requisito-solicitud-y-requerimiento-de-subsanacion,section,2,yes
+knowledge-base/index.md,,0,,knowledge-base-index,document,4,yes
+knowledge-base/methodology/external-research.md,,0,,knowledge-base-methodology-external-research,document,40,yes
+knowledge-base/methodology/external-research.md,2. Tipos de conocimiento,2,2-tipos-de-conocimiento,knowledge-base-methodology-external-research-2-tipos-de-conocimiento,section,3,yes
+knowledge-base/methodology/external-research.md,3. Secuencia,2,3-secuencia,knowledge-base-methodology-external-research-3-secuencia,section,2,yes
+knowledge-base/methodology/external-research.md,4. Procedimiento para repositorios externos,2,4-procedimiento-para-repositorios-externos,knowledge-base-methodology-external-research-4-procedimiento-para-repositorios-externos,section,1,yes
+knowledge-base/methodology/external-research.md,5. Afirmaciones de ausencia,2,5-afirmaciones-de-ausencia,knowledge-base-methodology-external-research-5-afirmaciones-de-ausencia,section,7,yes
+knowledge-base/methodology/external-research.md,6. Restricciones externas cambiantes,2,6-restricciones-externas-cambiantes,knowledge-base-methodology-external-research-6-restricciones-externas-cambiantes,section,4,yes
+knowledge-base/methodology/external-research.md,7. Aplicación a las investigaciones existentes,2,7-aplicación-a-las-investigaciones-existentes,knowledge-base-methodology-external-research-7-aplicacion-a-las-investigaciones-existentes,section,1,yes
+knowledge-base/methodology/external-research.md,8. Distinciones de la instrucción 1.1.1 (§74 y §75),2,8-distinciones-de-la-instrucción-111-74-y-75,knowledge-base-methodology-external-research-8-distinciones-de-la-instruccion-111-74-y-75,section,3,yes
+knowledge-base/methodology/external-research.md,"9. Naturaleza común de las referencias (1.2.0, §19)",2,9-naturaleza-común-de-las-referencias-120-19,knowledge-base-methodology-external-research-9-naturaleza-comun-de-las-referencias-120-19,section,4,yes
+knowledge-base/methodology/external-research.md,"10. Proceso de incorporación de conocimiento (1.2.0, §20)",2,10-proceso-de-incorporación-de-conocimiento-120-20,knowledge-base-methodology-external-research-10-proceso-de-incorporacion-de-conocimiento-120-20,section,3,yes
+knowledge-base/methodology/external-research.md,"11. Independencia de ehangor (1.2.0, §22)",2,11-independencia-de-ehangor-120-22,knowledge-base-methodology-external-research-11-independencia-de-ehangor-120-22,section,1,yes
+knowledge-base/methodology/external-research.md,"12. Licencias y procedencia (1.2.0, §23)",2,12-licencias-y-procedencia-120-23,knowledge-base-methodology-external-research-12-licencias-y-procedencia-120-23,section,1,yes
+knowledge-base/methodology/framework-integration.md,,0,,knowledge-base-methodology-framework-integration,document,48,yes
+knowledge-base/methodology/framework-integration.md,3. Decisiones de adaptación,2,3-decisiones-de-adaptación,knowledge-base-methodology-framework-integration-3-decisiones-de-adaptacion,section,1,yes
+knowledge-base/methodology/framework-integration.md,4. Límites de las fuentes,2,4-límites-de-las-fuentes,knowledge-base-methodology-framework-integration-4-limites-de-las-fuentes,section,2,yes
+knowledge-base/methodology/framework-integration.md,"5. Cualificación de las fuentes (1.1.0, §20)",2,5-cualificación-de-las-fuentes-110-20,knowledge-base-methodology-framework-integration-5-cualificacion-de-las-fuentes-110-20,section,4,yes
+knowledge-base/methodology/framework-integration.md,"6. Clasificación de las prácticas (1.0.0, §18)",2,6-clasificación-de-las-prácticas-100-18,knowledge-base-methodology-framework-integration-6-clasificacion-de-las-practicas-100-18,section,5,yes
+knowledge-base/methodology/framework-integration.md,7. BABOK v3 para un producto existente (§21),2,7-babok-v3-para-un-producto-existente-21,knowledge-base-methodology-framework-integration-7-babok-v3-para-un-producto-existente-21,section,2,yes
+knowledge-base/methodology/framework-integration.md,8. PMBOK 8 (§22),2,8-pmbok-8-22,knowledge-base-methodology-framework-integration-8-pmbok-8-22,section,2,yes
+knowledge-base/methodology/framework-integration.md,"9. UML, GRAPPLE y modelado de negocios (§23)",2,9-uml-grapple-y-modelado-de-negocios-23,knowledge-base-methodology-framework-integration-9-uml-grapple-y-modelado-de-negocios-23,section,1,yes
+knowledge-base/methodology/framework-integration.md,10. COSMIC (§24),2,10-cosmic-24,knowledge-base-methodology-framework-integration-10-cosmic-24,section,4,yes
+knowledge-base/methodology/framework-integration.md,11. Clean Code y fundamentos arquitectónicos (§25),2,11-clean-code-y-fundamentos-arquitectónicos-25,knowledge-base-methodology-framework-integration-11-clean-code-y-fundamentos-arquitectonicos-25,section,1,yes
+knowledge-base/methodology/framework-integration.md,"12. BABOK v3: ciclo de vida de los requisitos (1.1.1, §26)",2,12-babok-v3-ciclo-de-vida-de-los-requisitos-111-26,knowledge-base-methodology-framework-integration-12-babok-v3-ciclo-de-vida-de-los-requisitos-111-26,section,4,yes
+knowledge-base/methodology/framework-integration.md,"13. PMBOK 8: configuración, cambios, conocimiento y cierre (1.1.1, §27)",2,13-pmbok-8-configuración-cambios-conocimiento-y-cierre-111-27,knowledge-base-methodology-framework-integration-13-pmbok-8-configuracion-cambios-conocimiento-y-cierre-111-27,section,4,yes
+knowledge-base/methodology/framework-integration.md,"14. *UML en 24 horas*, Parte II, y GRAPPLE (1.1.1, §28)",2,14-uml-en-24-horas-parte-ii-y-grapple-111-28,knowledge-base-methodology-framework-integration-14-uml-en-24-horas-parte-ii-y-grapple-111-28,section,4,yes
+knowledge-base/methodology/framework-integration.md,"15. Contrato de las prácticas integradas (1.1.1, §29)",2,15-contrato-de-las-prácticas-integradas-111-29,knowledge-base-methodology-framework-integration-15-contrato-de-las-practicas-integradas-111-29,section,3,yes
+knowledge-base/methodology/framework-integration.md,"16. Naturaleza de referencia de los marcos (1.2.0, §19, §20 y §101)",2,16-naturaleza-de-referencia-de-los-marcos-120-19-20-y-101,knowledge-base-methodology-framework-integration-16-naturaleza-de-referencia-de-los-marcos-120-19-20-y-101,section,2,yes
+knowledge-base/methodology/grapple.md,,0,,knowledge-base-methodology-grapple,document,11,yes
+knowledge-base/methodology/grapple.md,3. Las quince actividades de la instrucción frente a ehangor,2,3-las-quince-actividades-de-la-instrucción-frente-a-ehangor,knowledge-base-methodology-grapple-3-las-quince-actividades-de-la-instruccion-frente-a-ehangor,section,1,yes
+knowledge-base/methodology/work-product-model.md,,0,,knowledge-base-methodology-work-product-model,document,102,yes
+knowledge-base/methodology/work-product-model.md,1. Productos metodológicos,2,1-productos-metodológicos,knowledge-base-methodology-work-product-model-1-productos-metodologicos,section,5,yes
+knowledge-base/methodology/work-product-model.md,2. Población reconciliada,2,2-población-reconciliada,knowledge-base-methodology-work-product-model-2-poblacion-reconciliada,section,2,yes
+knowledge-base/methodology/work-product-model.md,3. Contratos,2,3-contratos,knowledge-base-methodology-work-product-model-3-contratos,section,1,yes
+knowledge-base/methodology/work-product-model.md,5. Límites,2,5-límites,knowledge-base-methodology-work-product-model-5-limites,section,1,yes
+knowledge-base/methodology/work-product-model.md,"6. Contraste con las fuentes investigadas (1.1.1, §64)",2,6-contraste-con-las-fuentes-investigadas-111-64,knowledge-base-methodology-work-product-model-6-contraste-con-las-fuentes-investigadas-111-64,section,3,yes
+knowledge-base/methodology/work-product-model.md,"8. Diferenciación de conceptos (1.1.1, §66)",2,8-diferenciación-de-conceptos-111-66,knowledge-base-methodology-work-product-model-8-diferenciacion-de-conceptos-111-66,section,2,yes
+knowledge-base/methodology/work-product-model.md,9. Verificación de la población,2,9-verificación-de-la-población,knowledge-base-methodology-work-product-model-9-verificacion-de-la-poblacion,section,1,yes
+knowledge-base/methodology/work-product-model.md,10. Contratos individuales: cómo leerlos,2,10-contratos-individuales-cómo-leerlos,knowledge-base-methodology-work-product-model-10-contratos-individuales-como-leerlos,section,3,yes
+knowledge-base/methodology/work-product-model.md,12.2 Necesidad de interesado,3,122-necesidad-de-interesado,knowledge-base-methodology-work-product-model-122-necesidad-de-interesado,section,1,yes
+knowledge-base/methodology/work-product-model.md,12.3 Requisito de stakeholder,3,123-requisito-de-stakeholder,knowledge-base-methodology-work-product-model-123-requisito-de-stakeholder,section,1,yes
+knowledge-base/methodology/work-product-model.md,14. Familia Requisitos,2,14-familia-requisitos,knowledge-base-methodology-work-product-model-14-familia-requisitos,section,1,yes
+knowledge-base/methodology/work-product-model.md,14.1 Regla de negocio,3,141-regla-de-negocio,knowledge-base-methodology-work-product-model-141-regla-de-negocio,section,2,yes
+knowledge-base/methodology/work-product-model.md,14.2 Parámetro de regla,3,142-parámetro-de-regla,knowledge-base-methodology-work-product-model-142-parametro-de-regla,section,4,yes
+knowledge-base/methodology/work-product-model.md,14.4 Caso de uso,3,144-caso-de-uso,knowledge-base-methodology-work-product-model-144-caso-de-uso,section,2,yes
+knowledge-base/methodology/work-product-model.md,14.5 Requisito funcional,3,145-requisito-funcional,knowledge-base-methodology-work-product-model-145-requisito-funcional,section,3,yes
+knowledge-base/methodology/work-product-model.md,14.6 Requisito suplementario,3,146-requisito-suplementario,knowledge-base-methodology-work-product-model-146-requisito-suplementario,section,2,yes
+knowledge-base/methodology/work-product-model.md,14.7 Requisito no funcional,3,147-requisito-no-funcional,knowledge-base-methodology-work-product-model-147-requisito-no-funcional,section,2,yes
+knowledge-base/methodology/work-product-model.md,15.1 Decisión de análisis,3,151-decisión-de-análisis,knowledge-base-methodology-work-product-model-151-decision-de-analisis,section,2,yes
+knowledge-base/methodology/work-product-model.md,15.2 Decisión de arquitectura,3,152-decisión-de-arquitectura,knowledge-base-methodology-work-product-model-152-decision-de-arquitectura,section,1,yes
+knowledge-base/methodology/work-product-model.md,15.3 Solicitud de cambio,3,153-solicitud-de-cambio,knowledge-base-methodology-work-product-model-153-solicitud-de-cambio,section,1,yes
+knowledge-base/methodology/work-product-model.md,15.5 Hallazgo,3,155-hallazgo,knowledge-base-methodology-work-product-model-155-hallazgo,section,2,yes
+knowledge-base/methodology/work-product-model.md,16.1 Criterio de aceptación,3,161-criterio-de-aceptación,knowledge-base-methodology-work-product-model-161-criterio-de-aceptacion,section,1,yes
+knowledge-base/methodology/work-product-model.md,16.4 Experimento,3,164-experimento,knowledge-base-methodology-work-product-model-164-experimento,section,2,yes
+knowledge-base/methodology/work-product-model.md,16.5 Evidencia,3,165-evidencia,knowledge-base-methodology-work-product-model-165-evidencia,section,1,yes
+knowledge-base/methodology/work-product-model.md,17.7 Obligación de una instrucción,3,177-obligación-de-una-instrucción,knowledge-base-methodology-work-product-model-177-obligacion-de-una-instruccion,section,1,yes
+knowledge-base/methodology/work-product-model.md,19. Diferencias semánticas,2,19-diferencias-semánticas,knowledge-base-methodology-work-product-model-19-diferencias-semanticas,section,3,yes
+knowledge-base/methodology/work-product-model.md,19.2 Clasificación no es jerarquía,3,192-clasificación-no-es-jerarquía,knowledge-base-methodology-work-product-model-192-clasificacion-no-es-jerarquia,section,1,yes
+knowledge-base/methodology/work-product-model.md,19.3 Contradicciones nuevas y correcciones al resumen anterior,3,193-contradicciones-nuevas-y-correcciones-al-resumen-anterior,knowledge-base-methodology-work-product-model-193-contradicciones-nuevas-y-correcciones-al-resumen-anterior,section,2,yes
+knowledge-base/methodology/work-product-model.md,20. Cualificación con ejemplos reales,2,20-cualificación-con-ejemplos-reales,knowledge-base-methodology-work-product-model-20-cualificacion-con-ejemplos-reales,section,5,yes
+knowledge-base/methodology/work-product-model.md,21. Métrica de completitud,2,21-métrica-de-completitud,knowledge-base-methodology-work-product-model-21-metrica-de-completitud,section,1,yes
+knowledge-base/methodology/work-product-model.md,22. Criterios de calidad de los requisitos,2,22-criterios-de-calidad-de-los-requisitos,knowledge-base-methodology-work-product-model-22-criterios-de-calidad-de-los-requisitos,section,3,yes
+knowledge-base/methodology/work-product-model.md,23. Plantillas,2,23-plantillas,knowledge-base-methodology-work-product-model-23-plantillas,section,3,yes
+knowledge-base/methodology/work-product-model.md,23.2 Evaluación de las dieciséis candidatas,3,232-evaluación-de-las-dieciséis-candidatas,knowledge-base-methodology-work-product-model-232-evaluacion-de-las-dieciseis-candidatas,section,2,yes
+knowledge-base/methodology/work-product-model.md,25. Vocabularios de estado (1.2.1),2,25-vocabularios-de-estado-121,knowledge-base-methodology-work-product-model-25-vocabularios-de-estado-121,section,2,yes
+knowledge-base/methodology/work-product-model.md,27.1 Formato del identificador canónico de los FR,3,271-formato-del-identificador-canónico-de-los-fr,knowledge-base-methodology-work-product-model-271-formato-del-identificador-canonico-de-los-fr,section,1,yes
+knowledge-base/methodology/work-product-model.md,27.2 Identidad de una regla de negocio cuando cambia su significado,3,272-identidad-de-una-regla-de-negocio-cuando-cambia-su-significado,knowledge-base-methodology-work-product-model-272-identidad-de-una-regla-de-negocio-cuando-cambia-su-significado,section,3,yes
+knowledge-base/methodology/work-product-model.md,27.3 Catálogo de requisitos de stakeholder,3,273-catálogo-de-requisitos-de-stakeholder,knowledge-base-methodology-work-product-model-273-catalogo-de-requisitos-de-stakeholder,section,1,yes
+knowledge-base/references/clean-code-guidelines/README.md,,0,,knowledge-base-references-clean-code-guidelines-readme,document,3,no
+knowledge-base/references/clean-code-guidelines/design-pattern/composition.md,,0,,knowledge-base-references-clean-code-guidelines-design-pattern-composition,document,0,no
+knowledge-base/references/clean-code-guidelines/glossary/availability.md,,0,,knowledge-base-references-clean-code-guidelines-glossary-availability,document,0,no
+knowledge-base/references/clean-code-guidelines/glossary/case.md,,0,,knowledge-base-references-clean-code-guidelines-glossary-case,document,0,no
+knowledge-base/references/clean-code-guidelines/glossary/cognitive.md,,0,,knowledge-base-references-clean-code-guidelines-glossary-cognitive,document,0,no
+knowledge-base/references/clean-code-guidelines/glossary/cohesion.md,,0,,knowledge-base-references-clean-code-guidelines-glossary-cohesion,document,1,no
+knowledge-base/references/clean-code-guidelines/glossary/coupling.md,,0,,knowledge-base-references-clean-code-guidelines-glossary-coupling,document,0,no
+knowledge-base/references/clean-code-guidelines/glossary/dependability.md,,0,,knowledge-base-references-clean-code-guidelines-glossary-dependability,document,0,no
+knowledge-base/references/clean-code-guidelines/glossary/efficiency.md,,0,,knowledge-base-references-clean-code-guidelines-glossary-efficiency,document,0,no
+knowledge-base/references/clean-code-guidelines/glossary/extendability.md,,0,,knowledge-base-references-clean-code-guidelines-glossary-extendability,document,0,no
+knowledge-base/references/clean-code-guidelines/glossary/extensibility-extendability.md,,0,,knowledge-base-references-clean-code-guidelines-glossary-extensibility-extendability,document,0,no
+knowledge-base/references/clean-code-guidelines/glossary/extensibility.md,,0,,knowledge-base-references-clean-code-guidelines-glossary-extensibility,document,0,no
+knowledge-base/references/clean-code-guidelines/glossary/fragility.md,,0,,knowledge-base-references-clean-code-guidelines-glossary-fragility,document,0,no
+knowledge-base/references/clean-code-guidelines/glossary/immobility.md,,0,,knowledge-base-references-clean-code-guidelines-glossary-immobility,document,0,no
+knowledge-base/references/clean-code-guidelines/glossary/maintainability.md,,0,,knowledge-base-references-clean-code-guidelines-glossary-maintainability,document,0,no
+knowledge-base/references/clean-code-guidelines/glossary/portability.md,,0,,knowledge-base-references-clean-code-guidelines-glossary-portability,document,0,no
+knowledge-base/references/clean-code-guidelines/glossary/readability.md,,0,,knowledge-base-references-clean-code-guidelines-glossary-readability,document,0,no
+knowledge-base/references/clean-code-guidelines/glossary/refactor.md,,0,,knowledge-base-references-clean-code-guidelines-glossary-refactor,document,0,no
+knowledge-base/references/clean-code-guidelines/glossary/reliability.md,,0,,knowledge-base-references-clean-code-guidelines-glossary-reliability,document,0,no
+knowledge-base/references/clean-code-guidelines/glossary/reusability.md,,0,,knowledge-base-references-clean-code-guidelines-glossary-reusability,document,0,no
+knowledge-base/references/clean-code-guidelines/glossary/rigidity.md,,0,,knowledge-base-references-clean-code-guidelines-glossary-rigidity,document,0,no
+knowledge-base/references/clean-code-guidelines/glossary/robustness.md,,0,,knowledge-base-references-clean-code-guidelines-glossary-robustness,document,0,no
+knowledge-base/references/clean-code-guidelines/glossary/scalability.md,,0,,knowledge-base-references-clean-code-guidelines-glossary-scalability,document,0,no
+knowledge-base/references/clean-code-guidelines/glossary/usability.md,,0,,knowledge-base-references-clean-code-guidelines-glossary-usability,document,0,no
+knowledge-base/references/clean-code-guidelines/method/extraction.md,,0,,knowledge-base-references-clean-code-guidelines-method-extraction,document,0,no
+knowledge-base/references/clean-code-guidelines/method/inversion.md,,0,,knowledge-base-references-clean-code-guidelines-method-inversion,document,0,no
+knowledge-base/references/clean-code-guidelines/practise/assert.md,,0,,knowledge-base-references-clean-code-guidelines-practise-assert,document,0,no
+knowledge-base/references/clean-code-guidelines/practise/boolean.md,,0,,knowledge-base-references-clean-code-guidelines-practise-boolean,document,0,no
+knowledge-base/references/clean-code-guidelines/practise/class.md,,0,,knowledge-base-references-clean-code-guidelines-practise-class,document,0,no
+knowledge-base/references/clean-code-guidelines/practise/clean.md,,0,,knowledge-base-references-clean-code-guidelines-practise-clean,document,0,no
+knowledge-base/references/clean-code-guidelines/practise/comment.md,,0,,knowledge-base-references-clean-code-guidelines-practise-comment,document,1,no
+knowledge-base/references/clean-code-guidelines/practise/documentation.md,,0,,knowledge-base-references-clean-code-guidelines-practise-documentation,document,0,no
+knowledge-base/references/clean-code-guidelines/practise/exception.md,,0,,knowledge-base-references-clean-code-guidelines-practise-exception,document,0,no
+knowledge-base/references/clean-code-guidelines/practise/function.md,,0,,knowledge-base-references-clean-code-guidelines-practise-function,document,0,no
+knowledge-base/references/clean-code-guidelines/practise/magic.md,,0,,knowledge-base-references-clean-code-guidelines-practise-magic,document,0,no
+knowledge-base/references/clean-code-guidelines/practise/naming.md,,0,,knowledge-base-references-clean-code-guidelines-practise-naming,document,1,no
+knowledge-base/references/clean-code-guidelines/practise/nesting.md,,0,,knowledge-base-references-clean-code-guidelines-practise-nesting,document,0,no
+knowledge-base/references/clean-code-guidelines/practise/optimization.md,,0,,knowledge-base-references-clean-code-guidelines-practise-optimization,document,0,no
+knowledge-base/references/clean-code-guidelines/practise/order.md,,0,,knowledge-base-references-clean-code-guidelines-practise-order,document,0,no
+knowledge-base/references/clean-code-guidelines/practise/readability.md,,0,,knowledge-base-references-clean-code-guidelines-practise-readability,document,0,no
+knowledge-base/references/clean-code-guidelines/practise/security.md,,0,,knowledge-base-references-clean-code-guidelines-practise-security,document,0,no
+knowledge-base/references/clean-code-guidelines/principle/aaa.md,,0,,knowledge-base-references-clean-code-guidelines-principle-aaa,document,1,no
+knowledge-base/references/clean-code-guidelines/principle/bduf.md,,0,,knowledge-base-references-clean-code-guidelines-principle-bduf,document,0,no
+knowledge-base/references/clean-code-guidelines/principle/bsr.md,,0,,knowledge-base-references-clean-code-guidelines-principle-bsr,document,0,no
+knowledge-base/references/clean-code-guidelines/principle/dip.md,,0,,knowledge-base-references-clean-code-guidelines-principle-dip,document,0,no
+knowledge-base/references/clean-code-guidelines/principle/dry.md,,0,,knowledge-base-references-clean-code-guidelines-principle-dry,document,0,no
+knowledge-base/references/clean-code-guidelines/principle/dtsttcpw.md,,0,,knowledge-base-references-clean-code-guidelines-principle-dtsttcpw,document,0,no
+knowledge-base/references/clean-code-guidelines/principle/first.md,,0,,knowledge-base-references-clean-code-guidelines-principle-first,document,0,no
+knowledge-base/references/clean-code-guidelines/principle/isp.md,,0,,knowledge-base-references-clean-code-guidelines-principle-isp,document,0,no
+knowledge-base/references/clean-code-guidelines/principle/kiss.md,,0,,knowledge-base-references-clean-code-guidelines-principle-kiss,document,0,no
+knowledge-base/references/clean-code-guidelines/principle/lod.md,,0,,knowledge-base-references-clean-code-guidelines-principle-lod,document,0,no
+knowledge-base/references/clean-code-guidelines/principle/ocp.md,,0,,knowledge-base-references-clean-code-guidelines-principle-ocp,document,0,no
+knowledge-base/references/clean-code-guidelines/principle/pola.md,,0,,knowledge-base-references-clean-code-guidelines-principle-pola,document,0,no
+knowledge-base/references/clean-code-guidelines/principle/sod.md,,0,,knowledge-base-references-clean-code-guidelines-principle-sod,document,0,no
+knowledge-base/references/clean-code-guidelines/principle/srp.md,,0,,knowledge-base-references-clean-code-guidelines-principle-srp,document,0,no
+knowledge-base/references/clean-code-guidelines/principle/xp.md,,0,,knowledge-base-references-clean-code-guidelines-principle-xp,document,0,no
+knowledge-base/references/clean-code-guidelines/principle/yagni.md,,0,,knowledge-base-references-clean-code-guidelines-principle-yagni,document,0,no
+knowledge-base/references/index.md,,0,,knowledge-base-references-index,document,5,yes
+knowledge-base/references/naming-principles/clean-code-naming-principles.md,,0,,knowledge-base-references-naming-principles-clean-code-naming-principles,document,5,no
+knowledge-base/research/applicability-matrix.md,,0,,knowledge-base-research-applicability-matrix,document,26,yes
+knowledge-base/research/applicability-matrix.md,1. Clasificaciones y dimensiones,2,1-clasificaciones-y-dimensiones,knowledge-base-research-applicability-matrix-1-clasificaciones-y-dimensiones,section,5,yes
+knowledge-base/research/applicability-matrix.md,2. Identificación y contrato,2,2-identificación-y-contrato,knowledge-base-research-applicability-matrix-2-identificacion-y-contrato,section,1,yes
+knowledge-base/research/applicability-matrix.md,3. Decisión,2,3-decisión,knowledge-base-research-applicability-matrix-3-decision,section,2,yes
+knowledge-base/research/applicability-matrix.md,"5. Estado de investigación y cobertura por fuente (1.1.1, §82)",2,5-estado-de-investigación-y-cobertura-por-fuente-111-82,knowledge-base-research-applicability-matrix-5-estado-de-investigacion-y-cobertura-por-fuente-111-82,section,4,yes
+knowledge-base/research/kaupamex-analysis.md,,0,,knowledge-base-research-kaupamex-analysis,document,40,yes
+knowledge-base/research/kaupamex-analysis.md,1. Inventario de la base cognitiva,2,1-inventario-de-la-base-cognitiva,knowledge-base-research-kaupamex-analysis-1-inventario-de-la-base-cognitiva,section,1,yes
+knowledge-base/research/kaupamex-analysis.md,2. Fundamentos revisados,2,2-fundamentos-revisados,knowledge-base-research-kaupamex-analysis-2-fundamentos-revisados,section,1,yes
+knowledge-base/research/kaupamex-analysis.md,3. Inconsistencias encontradas,2,3-inconsistencias-encontradas,knowledge-base-research-kaupamex-analysis-3-inconsistencias-encontradas,section,1,yes
+knowledge-base/research/kaupamex-analysis.md,4. Arquitectura documental de la referencia,2,4-arquitectura-documental-de-la-referencia,knowledge-base-research-kaupamex-analysis-4-arquitectura-documental-de-la-referencia,section,1,yes
+knowledge-base/research/kaupamex-analysis.md,5. Matriz de reutilización,2,5-matriz-de-reutilización,knowledge-base-research-kaupamex-analysis-5-matriz-de-reutilizacion,section,2,yes
+knowledge-base/research/kaupamex-analysis.md,7. Referencia y cobertura (1.1.0),2,7-referencia-y-cobertura-110,knowledge-base-research-kaupamex-analysis-7-referencia-y-cobertura-110,section,5,yes
+knowledge-base/research/kaupamex-analysis.md,8. Estructura normativa (1.1.0),2,8-estructura-normativa-110,knowledge-base-research-kaupamex-analysis-8-estructura-normativa-110,section,2,yes
+knowledge-base/research/kaupamex-analysis.md,9. Plantillas frente a productos reales (1.1.0),2,9-plantillas-frente-a-productos-reales-110,knowledge-base-research-kaupamex-analysis-9-plantillas-frente-a-productos-reales-110,section,4,yes
+knowledge-base/research/kaupamex-analysis.md,"10. Fundamentos por atributo (1.1.0, §16)",2,10-fundamentos-por-atributo-110-16,knowledge-base-research-kaupamex-analysis-10-fundamentos-por-atributo-110-16,section,2,yes
+knowledge-base/research/kaupamex-analysis.md,"11. Cadena metodológica (1.1.0, §19)",2,11-cadena-metodológica-110-19,knowledge-base-research-kaupamex-analysis-11-cadena-metodologica-110-19,section,1,yes
+knowledge-base/research/kaupamex-analysis.md,"13. Normativa: cómo se establece, aplica, modifica y verifica (1.1.1)",2,13-normativa-cómo-se-establece-aplica-modifica-y-verifica-111,knowledge-base-research-kaupamex-analysis-13-normativa-como-se-establece-aplica-modifica-y-verifica-111,section,2,yes
+knowledge-base/research/kaupamex-analysis.md,"14. Ejemplos reales ampliados (1.1.1, §22)",2,14-ejemplos-reales-ampliados-111-22,knowledge-base-research-kaupamex-analysis-14-ejemplos-reales-ampliados-111-22,section,5,yes
+knowledge-base/research/kaupamex-analysis.md,"15. Cadena metodológica con procedimiento (1.1.1, §23)",2,15-cadena-metodológica-con-procedimiento-111-23,knowledge-base-research-kaupamex-analysis-15-cadena-metodologica-con-procedimiento-111-23,section,1,yes
+knowledge-base/research/kaupamex-analysis.md,"16. Lecciones aprendidas clasificadas (1.1.1, §24)",2,16-lecciones-aprendidas-clasificadas-111-24,knowledge-base-research-kaupamex-analysis-16-lecciones-aprendidas-clasificadas-111-24,section,1,yes
+knowledge-base/research/kaupamex-inventory.md,,0,,knowledge-base-research-kaupamex-inventory,document,20,yes
+knowledge-base/research/kaupamex-inventory.md,2. Frontera de continuación,2,2-frontera-de-continuación,knowledge-base-research-kaupamex-inventory-2-frontera-de-continuacion,section,3,yes
+knowledge-base/research/kaupamex-inventory.md,"Reconciliación de exclusiones (1.2.0, §102)",3,reconciliación-de-exclusiones-120-102,knowledge-base-research-kaupamex-inventory-reconciliacion-de-exclusiones-120-102,section,1,yes
+knowledge-base/research/libvlcsharp-android-17.md,,0,,knowledge-base-research-libvlcsharp-android-17,document,6,yes
+knowledge-base/research/libvlcsharp-android-17.md,5. Clasificación del conocimiento,2,5-clasificación-del-conocimiento,knowledge-base-research-libvlcsharp-android-17-5-clasificacion-del-conocimiento,section,1,yes
+knowledge-base/research/reference-inventory.md,,0,,knowledge-base-research-reference-inventory,document,5,yes
+knowledge-base/research/sphinx-analysis.md,,0,,knowledge-base-research-sphinx-analysis,document,24,yes
+knowledge-base/research/sphinx-analysis.md,1. Árbol `doc/` (§37),2,1-árbol-doc-37,knowledge-base-research-sphinx-analysis-1-arbol-doc-37,section,3,yes
+knowledge-base/research/sphinx-analysis.md,2. Lecturas obligatorias (§38),2,2-lecturas-obligatorias-38,knowledge-base-research-sphinx-analysis-2-lecturas-obligatorias-38,section,1,yes
+knowledge-base/research/sphinx-analysis.md,3. Construcción y raíces (§40),2,3-construcción-y-raíces-40,knowledge-base-research-sphinx-analysis-3-construccion-y-raices-40,section,2,yes
+knowledge-base/research/sphinx-analysis.md,4. `nitpicky` y sus excepciones (§39),2,4-nitpicky-y-sus-excepciones-39,knowledge-base-research-sphinx-analysis-4-nitpicky-y-sus-excepciones-39,section,2,yes
+knowledge-base/research/sphinx-analysis.md,5. Identidad persistente y páginas movidas (§39),2,5-identidad-persistente-y-páginas-movidas-39,knowledge-base-research-sphinx-analysis-5-identidad-persistente-y-paginas-movidas-39,section,1,yes
+knowledge-base/research/sphinx-analysis.md,6. Registro de cambios: `CHANGES.rst` frente a `doc/changes/` (§42),2,6-registro-de-cambios-changesrst-frente-a-docchanges-42,knowledge-base-research-sphinx-analysis-6-registro-de-cambios-changesrst-frente-a-docchanges-42,section,3,yes
+knowledge-base/research/sphinx-analysis.md,7. Gobierno y contribución (§41),2,7-gobierno-y-contribución-41,knowledge-base-research-sphinx-analysis-7-gobierno-y-contribucion-41,section,1,yes
+knowledge-base/research/sphinx-analysis.md,"8. Gráficos, plantillas y presentación (§39)",2,8-gráficos-plantillas-y-presentación-39,knowledge-base-research-sphinx-analysis-8-graficos-plantillas-y-presentacion-39,section,1,yes
+knowledge-base/research/thyrox-analysis.md,,0,,knowledge-base-research-thyrox-analysis,document,42,yes
+knowledge-base/research/thyrox-analysis.md,2. Naturaleza y dependencias,2,2-naturaleza-y-dependencias,knowledge-base-research-thyrox-analysis-2-naturaleza-y-dependencias,section,1,yes
+knowledge-base/research/thyrox-analysis.md,3. Mecanismos inspeccionados,2,3-mecanismos-inspeccionados,knowledge-base-research-thyrox-analysis-3-mecanismos-inspeccionados,section,4,yes
+knowledge-base/research/thyrox-analysis.md,4. Ejecución de pruebas y limitaciones,2,4-ejecución-de-pruebas-y-limitaciones,knowledge-base-research-thyrox-analysis-4-ejecucion-de-pruebas-y-limitaciones,section,1,yes
+knowledge-base/research/thyrox-analysis.md,5. Contratos Provider–Consumer y aplicabilidad,2,5-contratos-providerconsumer-y-aplicabilidad,knowledge-base-research-thyrox-analysis-5-contratos-providerconsumer-y-aplicabilidad,section,1,yes
+knowledge-base/research/thyrox-analysis.md,"7. Rama `feature/provider-consolidation-recovery` (1.1.1, §31)",2,7-rama-featureprovider-consolidation-recovery-111-31,knowledge-base-research-thyrox-analysis-7-rama-featureprovider-consolidation-recovery-111-31,section,2,yes
+knowledge-base/research/thyrox-analysis.md,"8. Poblaciones recalculadas (1.1.1, §32)",2,8-poblaciones-recalculadas-111-32,knowledge-base-research-thyrox-analysis-8-poblaciones-recalculadas-111-32,section,1,yes
+knowledge-base/research/thyrox-analysis.md,"9. Mecanismos priorizados (1.1.1, §33)",2,9-mecanismos-priorizados-111-33,knowledge-base-research-thyrox-analysis-9-mecanismos-priorizados-111-33,section,3,yes
+knowledge-base/research/thyrox-analysis.md,"10. Resolución de la raíz documental (1.1.1, §34)",2,10-resolución-de-la-raíz-documental-111-34,knowledge-base-research-thyrox-analysis-10-resolucion-de-la-raiz-documental-111-34,section,4,yes
+knowledge-base/research/thyrox-analysis.md,"11. Naturaleza de la referencia (1.2.0, §18 y §22)",2,11-naturaleza-de-la-referencia-120-18-y-22,knowledge-base-research-thyrox-analysis-11-naturaleza-de-la-referencia-120-18-y-22,section,4,yes
+knowledge-base/research/thyrox-analysis.md,"12. Disponibilidad, licencia y procedencia (1.2.0, §23 y §24)",2,12-disponibilidad-licencia-y-procedencia-120-23-y-24,knowledge-base-research-thyrox-analysis-12-disponibilidad-licencia-y-procedencia-120-23-y-24,section,2,yes
+knowledge-base/research/thyrox-analysis.md,"13. Evaluación de los mecanismos prioritarios (1.2.0, §25 y §26)",2,13-evaluación-de-los-mecanismos-prioritarios-120-25-y-26,knowledge-base-research-thyrox-analysis-13-evaluacion-de-los-mecanismos-prioritarios-120-25-y-26,section,7,yes
+knowledge-base/research/thyrox-analysis.md,"14. Resolución propia de la raíz documental y de la navegación (1.2.0, §27 y §28)",2,14-resolución-propia-de-la-raíz-documental-y-de-la-navegación-120-27-y-28,knowledge-base-research-thyrox-analysis-14-resolucion-propia-de-la-raiz-documental-y-de-la-navegacion-120-27-y-28,section,5,yes
+knowledge-base/research/vlc-android-android-17.md,,0,,knowledge-base-research-vlc-android-android-17,document,5,yes
+knowledge-base/research/vlc-android-android-17.md,5. Clasificación del conocimiento,2,5-clasificación-del-conocimiento,knowledge-base-research-vlc-android-android-17-5-clasificacion-del-conocimiento,section,1,yes
+knowledge-base/traceability/semantic-relations.md,,0,,knowledge-base-traceability-semantic-relations,document,33,yes
+knowledge-base/traceability/semantic-relations.md,1. Catálogo,2,1-catálogo,knowledge-base-traceability-semantic-relations-1-catalogo,section,3,yes
+knowledge-base/traceability/semantic-relations.md,4. Reconciliación con las relaciones de la instrucción 1.1.0,2,4-reconciliación-con-las-relaciones-de-la-instrucción-110,knowledge-base-traceability-semantic-relations-4-reconciliacion-con-las-relaciones-de-la-instruccion-110,section,4,yes
+knowledge-base/traceability/semantic-relations.md,5. Cualificación de las relaciones (1.1.1),2,5-cualificación-de-las-relaciones-111,knowledge-base-traceability-semantic-relations-5-cualificacion-de-las-relaciones-111,section,6,yes
+knowledge-base/traceability/semantic-relations.md,6. Revisión con los contratos individuales,2,6-revisión-con-los-contratos-individuales,knowledge-base-traceability-semantic-relations-6-revision-con-los-contratos-individuales,section,3,yes
+knowledge-base/traceability/semantic-relations.md,7. Revisión con los contratos de la 1.2.1,2,7-revisión-con-los-contratos-de-la-121,knowledge-base-traceability-semantic-relations-7-revision-con-los-contratos-de-la-121,section,1,yes
+product/index.md,,0,,product-index,document,2,yes
+product/product-roadmap.md,,0,,product-product-roadmap,document,26,yes
+product/product-roadmap.md,2. Alcance del producto,2,2-alcance-del-producto,product-product-roadmap-2-alcance-del-producto,section,1,yes
+product/product-roadmap.md,3. Horizontes,2,3-horizontes,product-product-roadmap-3-horizontes,section,2,yes
+product/product-roadmap.md,4. Alcance propuesto de la primera entrega de Windows,2,4-alcance-propuesto-de-la-primera-entrega-de-windows,product-product-roadmap-4-alcance-propuesto-de-la-primera-entrega-de-windows,section,2,yes
+product/product-roadmap.md,6. Líneas base del producto,2,6-líneas-base-del-producto,product-product-roadmap-6-lineas-base-del-producto,section,2,yes
+product/vision.md,,0,,product-vision,document,19,yes
+product/vision.md,1. Problema,2,1-problema,product-vision-1-problema,section,2,yes
+product/vision.md,2. Posicionamiento,2,2-posicionamiento,product-vision-2-posicionamiento,section,3,yes
+product/vision.md,3. Interesados,2,3-interesados,product-vision-3-interesados,section,4,yes
+product/vision.md,4. Capacidades del producto,2,4-capacidades-del-producto,product-vision-4-capacidades-del-producto,section,4,yes
+product/vision.md,7. Criterios de éxito,2,7-criterios-de-éxito,product-vision-7-criterios-de-exito,section,2,yes
+project-management/agent-coordination.md,,0,,project-management-agent-coordination,document,17,yes
+project-management/agent-coordination.md,1. Autorización,2,1-autorización,project-management-agent-coordination-1-autorizacion,section,2,yes
+project-management/agent-coordination.md,5. Propiedad de las autoridades,2,5-propiedad-de-las-autoridades,project-management-agent-coordination-5-propiedad-de-las-autoridades,section,1,yes
+project-management/agent-coordination.md,6. Aislamiento,2,6-aislamiento,project-management-agent-coordination-6-aislamiento,section,2,yes
+project-management/agent-coordination.md,8. Verificación independiente,2,8-verificación-independiente,project-management-agent-coordination-8-verificacion-independiente,section,2,yes
+project-management/compliance-matrix.md,,0,,project-management-compliance-matrix,document,25,yes
+project-management/compliance-matrix.md,1. Unidades y criterios,2,1-unidades-y-criterios,project-management-compliance-matrix-1-unidades-y-criterios,section,3,yes
+project-management/compliance-matrix.md,4.2 Cambios autorizados,3,42-cambios-autorizados,project-management-compliance-matrix-42-cambios-autorizados,section,2,yes
+project-management/compliance-matrix.md,5.2 Poblaciones del producto (1.1.1),3,52-poblaciones-del-producto-111,project-management-compliance-matrix-52-poblaciones-del-producto-111,section,1,yes
+project-management/continuity-plan.md,,0,,project-management-continuity-plan,document,50,yes
+project-management/continuity-plan.md,1. Planificación preservada (§59),2,1-planificación-preservada-59,project-management-continuity-plan-1-planificacion-preservada-59,section,1,yes
+project-management/continuity-plan.md,3. Gestión del proyecto con PMBOK 8 (§58),2,3-gestión-del-proyecto-con-pmbok-8-58,project-management-continuity-plan-3-gestion-del-proyecto-con-pmbok-8-58,section,1,yes
+project-management/continuity-plan.md,4. Trabajo pendiente,2,4-trabajo-pendiente,project-management-continuity-plan-4-trabajo-pendiente,section,1,yes
+project-management/continuity-plan.md,5. Propuesta para la siguiente fase (no iniciada),2,5-propuesta-para-la-siguiente-fase-no-iniciada,project-management-continuity-plan-5-propuesta-para-la-siguiente-fase-no-iniciada,section,1,yes
+project-management/continuity-plan.md,6. Secuencia de continuidad (1.1.0),2,6-secuencia-de-continuidad-110,project-management-continuity-plan-6-secuencia-de-continuidad-110,section,11,yes
+project-management/continuity-plan.md,"7. Alcance, modelo comercial y horizontes (1.1.0, §63 a §65)",2,7-alcance-modelo-comercial-y-horizontes-110-63-a-65,project-management-continuity-plan-7-alcance-modelo-comercial-y-horizontes-110-63-a-65,section,1,yes
+project-management/continuity-plan.md,"8. Pendientes reconciliados (1.1.0, §66)",2,8-pendientes-reconciliados-110-66,project-management-continuity-plan-8-pendientes-reconciliados-110-66,section,5,yes
+project-management/continuity-plan.md,9. Continuidad tras la 1.1.1 (§84 a §89),2,9-continuidad-tras-la-111-84-a-89,project-management-continuity-plan-9-continuidad-tras-la-111-84-a-89,section,8,yes
+project-management/continuity-plan.md,"10. Continuidad tras la 1.2.0 (§106, §110 a §113)",2,10-continuidad-tras-la-120-106-110-a-113,project-management-continuity-plan-10-continuidad-tras-la-120-106-110-a-113,section,3,yes
+project-management/evaluation-guide-e1.md,,0,,project-management-evaluation-guide-e1,document,2,yes
+project-management/evaluation-guide-e1.md,Paso 6. Medición de memoria: preparar (criterio 6),3,paso-6-medición-de-memoria-preparar-criterio-6,project-management-evaluation-guide-e1-paso-6-medicion-de-memoria-preparar-criterio-6,section,1,yes
+project-management/evaluation-guide-e1.md,Registro de resultados,2,registro-de-resultados,project-management-evaluation-guide-e1-registro-de-resultados,section,1,yes
+project-management/execution-register.md,,0,,project-management-execution-register,document,73,yes
+project-management/execution-register.md,3. Identidad de configuraciones y evidencia posterior,2,3-identidad-de-configuraciones-y-evidencia-posterior,project-management-execution-register-3-identidad-de-configuraciones-y-evidencia-posterior,section,1,yes
+project-management/execution-register.md,RUN-1.1.0,3,run-110,project-management-execution-register-run-110,section,12,yes
+project-management/execution-register.md,RUN-1.2.0,3,run-120,project-management-execution-register-run-120,section,1,yes
+project-management/execution-register.md,RUN-1.2.1,3,run-121,project-management-execution-register-run-121,section,1,yes
+project-management/governance.md,,0,,project-management-governance,document,64,yes
+project-management/governance.md,1. Fuentes y división de responsabilidades metodológicas,2,1-fuentes-y-división-de-responsabilidades-metodológicas,project-management-governance-1-fuentes-y-division-de-responsabilidades-metodologicas,section,1,yes
+project-management/governance.md,2. Roles y autoridades,2,2-roles-y-autoridades,project-management-governance-2-roles-y-autoridades,section,6,yes
+project-management/governance.md,4.4 Finanzas,3,44-finanzas,project-management-governance-44-finanzas,section,1,yes
+project-management/governance.md,4.5 Interesados,3,45-interesados,project-management-governance-45-interesados,section,1,yes
+project-management/governance.md,5. Control de cambios,2,5-control-de-cambios,project-management-governance-5-control-de-cambios,section,9,yes
+project-management/governance.md,6. Líneas base,2,6-líneas-base,project-management-governance-6-lineas-base,section,4,yes
+project-management/governance.md,7. Registros,2,7-registros,project-management-governance-7-registros,section,2,yes
+project-management/governance.md,7.1 Supuestos,3,71-supuestos,project-management-governance-71-supuestos,section,3,yes
+project-management/governance.md,7.2 Incidencias,3,72-incidencias,project-management-governance-72-incidencias,section,3,yes
+project-management/governance.md,7.3 Cambios,3,73-cambios,project-management-governance-73-cambios,section,3,yes
+project-management/governance.md,7.4 Lecciones aprendidas,3,74-lecciones-aprendidas,project-management-governance-74-lecciones-aprendidas,section,2,yes
+project-management/governance.md,8. Registro de decisiones,2,8-registro-de-decisiones,project-management-governance-8-registro-de-decisiones,section,11,yes
+project-management/governance.md,9. Control semántico de las decisiones significativas,2,9-control-semántico-de-las-decisiones-significativas,project-management-governance-9-control-semantico-de-las-decisiones-significativas,section,3,yes
+project-management/index.md,,0,,project-management-index,document,3,yes
+project-management/iteration-plan-e1.md,,0,,project-management-iteration-plan-e1,document,4,yes
+project-management/iteration-plan-e1.md,5. Criterios de evaluación,2,5-criterios-de-evaluación,project-management-iteration-plan-e1-5-criterios-de-evaluacion,section,1,yes
+project-management/iteration-plan-e2.md,,0,,project-management-iteration-plan-e2,document,20,yes
+project-management/iteration-plan-e2.md,4.4 Slice C: terminar el árbol de procesos (ADR-0013),3,44-slice-c-terminar-el-árbol-de-procesos-adr-0013,project-management-iteration-plan-e2-44-slice-c-terminar-el-arbol-de-procesos-adr-0013,section,1,yes
+project-management/iteration-plan-e2.md,4.9 Decisiones pendientes del Responsable,3,49-decisiones-pendientes-del-responsable,project-management-iteration-plan-e2-49-decisiones-pendientes-del-responsable,section,2,yes
+project-management/iteration-plan-e2.md,5. Criterios de evaluación,2,5-criterios-de-evaluación,project-management-iteration-plan-e2-5-criterios-de-evaluacion,section,1,yes
+project-management/iteration-plan-e2.md,5.1 Criterio obligatorio de integración entre los slices B y C,3,51-criterio-obligatorio-de-integración-entre-los-slices-b-y-c,project-management-iteration-plan-e2-51-criterio-obligatorio-de-integracion-entre-los-slices-b-y-c,section,5,yes
+project-management/iteration-plan-e2.md,7. Campaña final de validación en Windows,2,7-campaña-final-de-validación-en-windows,project-management-iteration-plan-e2-7-campana-final-de-validacion-en-windows,section,5,yes
+project-management/iteration-plan-e2.md,8. Matriz de casos de uso: implementación y validación,2,8-matriz-de-casos-de-uso-implementación-y-validación,project-management-iteration-plan-e2-8-matriz-de-casos-de-uso-implementacion-y-validacion,section,4,yes
+project-management/iteration-plan-e2.md,8.1 Trazabilidad por requisito no funcional,3,81-trazabilidad-por-requisito-no-funcional,project-management-iteration-plan-e2-81-trazabilidad-por-requisito-no-funcional,section,1,yes
+project-management/iteration-plan-e2.md,"8.2 Clasificación de las pruebas (2026-11-26, `main` tras la actualización de yt-dlp)",3,82-clasificación-de-las-pruebas-2026-11-26-main-tras-la-actualización-de-yt-dlp,project-management-iteration-plan-e2-82-clasificacion-de-las-pruebas-2026-11-26-main-tras-la-actualizacion-de-yt-dlp,section,2,yes
+project-management/iteration-plan-e3.md,,0,,project-management-iteration-plan-e3,document,19,yes
+project-management/iteration-plan-e3.md,6. Cobertura de los flujos pendientes,2,6-cobertura-de-los-flujos-pendientes,project-management-iteration-plan-e3-6-cobertura-de-los-flujos-pendientes,section,1,yes
+project-management/iteration-plan-e3.md,7. Reconciliación de T52 a T67,2,7-reconciliación-de-t52-a-t67,project-management-iteration-plan-e3-7-reconciliacion-de-t52-a-t67,section,1,yes
+project-management/iteration-plan-e3.md,12. EDT y líneas base,2,12-edt-y-líneas-base,project-management-iteration-plan-e3-12-edt-y-lineas-base,section,4,yes
+project-management/iteration-plan-e3.md,12.3 Contratos necesarios antes de implementar,3,123-contratos-necesarios-antes-de-implementar,project-management-iteration-plan-e3-123-contratos-necesarios-antes-de-implementar,section,1,yes
+project-management/pre-acceptance-audit.md,,0,,project-management-pre-acceptance-audit,document,1,yes
+project-management/repository-branches.md,,0,,project-management-repository-branches,document,46,yes
+project-management/repository-branches.md,1. Estado inicial de la 1.2.0,2,1-estado-inicial-de-la-120,project-management-repository-branches-1-estado-inicial-de-la-120,section,2,yes
+project-management/repository-branches.md,2. Ramas vigentes,2,2-ramas-vigentes,project-management-repository-branches-2-ramas-vigentes,section,1,yes
+project-management/repository-branches.md,3. Ramas temporales cerradas,2,3-ramas-temporales-cerradas,project-management-repository-branches-3-ramas-temporales-cerradas,section,5,yes
+project-management/risk-list.md,,0,,project-management-risk-list,document,13,yes
+project-management/succession/final-report.md,,0,,project-management-succession-final-report,document,14,yes
+project-management/succession/final-report.md,1. Informe cuantitativo,2,1-informe-cuantitativo,project-management-succession-final-report-1-informe-cuantitativo,section,1,yes
+project-management/succession/final-report.md,2. Respuestas (§95),2,2-respuestas-95,project-management-succession-final-report-2-respuestas-95,section,1,yes
+project-management/succession/final-report.md,Documentación y dependencias,3,documentación-y-dependencias,project-management-succession-final-report-documentacion-y-dependencias,section,2,yes
+project-management/succession/final-report.md,3. Estado de cierre (§96),2,3-estado-de-cierre-96,project-management-succession-final-report-3-estado-de-cierre-96,section,2,yes
+project-management/succession/final-report.md,4. Publicación y clon limpio,2,4-publicación-y-clon-limpio,project-management-succession-final-report-4-publicacion-y-clon-limpio,section,4,yes
+project-management/succession/index.md,,0,,project-management-succession-index,document,4,yes
+project-management/succession/predecessor-inventory.md,,0,,project-management-succession-predecessor-inventory,document,7,no
+project-management/succession/provenance-baseline.md,,0,,project-management-succession-provenance-baseline,document,11,yes
+project-management/succession/provenance-baseline.md,1. Estado real del predecesor (§7),2,1-estado-real-del-predecesor-7,project-management-succession-provenance-baseline-1-estado-real-del-predecesor-7,section,2,yes
+project-management/succession/provenance-baseline.md,2. Referencia cuantitativa (§8),2,2-referencia-cuantitativa-8,project-management-succession-provenance-baseline-2-referencia-cuantitativa-8,section,2,yes
+project-management/succession/provenance-baseline.md,3. Qué se incorporó y qué se excluyó (§61),2,3-qué-se-incorporó-y-qué-se-excluyó-61,project-management-succession-provenance-baseline-3-que-se-incorporo-y-que-se-excluyo-61,section,4,yes
+project-management/succession/provenance-baseline.md,4. Licencias y atribuciones (§62),2,4-licencias-y-atribuciones-62,project-management-succession-provenance-baseline-4-licencias-y-atribuciones-62,section,1,yes
+project-management/succession/test-equivalence.md,,0,,project-management-succession-test-equivalence,document,11,yes
+project-management/t42-results.md,,0,,project-management-t42-results,document,22,yes
+project-management/windows-validation-campaign.md,,0,,project-management-windows-validation-campaign,document,10,yes
+project-management/windows-validation-campaign.md,Paso 5. Casos de uso,3,paso-5-casos-de-uso,project-management-windows-validation-campaign-paso-5-casos-de-uso,section,1,yes
+project-management/windows-validation-campaign.md,Registro de resultados,2,registro-de-resultados,project-management-windows-validation-campaign-registro-de-resultados,section,1,yes
+quality/experiments/android-17-absence-searches.md,,0,,quality-experiments-android-17-absence-searches,document,13,yes
+quality/experiments/android-17-absence-searches.md,2. Afirmaciones y resultados,2,2-afirmaciones-y-resultados,quality-experiments-android-17-absence-searches-2-afirmaciones-y-resultados,section,4,yes
+quality/experiments/architecture-inventory.md,,0,,quality-experiments-architecture-inventory,document,0,yes
+quality/experiments/execution-alternatives.md,,0,,quality-experiments-execution-alternatives,document,3,yes
+quality/experiments/requirements-qualification.md,,0,,quality-experiments-requirements-qualification,document,3,yes
+quality/experiments/t33-process-tree-termination.md,,0,,quality-experiments-t33-process-tree-termination,document,8,yes
+quality/experiments/t33-process-tree-termination.md,Resultados en Windows,2,resultados-en-windows,quality-experiments-t33-process-tree-termination-resultados-en-windows,section,1,yes
+quality/index.md,,0,,quality-index,document,7,yes
+quality/verification-model.md,,0,,quality-verification-model,document,80,yes
+quality/verification-model.md,2. Contrato de veredictos,2,2-contrato-de-veredictos,quality-verification-model-2-contrato-de-veredictos,section,5,yes
+quality/verification-model.md,3. Cobertura de cada verificador,2,3-cobertura-de-cada-verificador,quality-verification-model-3-cobertura-de-cada-verificador,section,1,yes
+quality/verification-model.md,5. Verificación incremental e integral,2,5-verificación-incremental-e-integral,quality-verification-model-5-verificacion-incremental-e-integral,section,1,yes
+quality/verification-model.md,6. Lecciones aprendidas y controles,2,6-lecciones-aprendidas-y-controles,quality-verification-model-6-lecciones-aprendidas-y-controles,section,7,yes
+quality/verification-model.md,8. Criterios de cualificación de un verificador,2,8-criterios-de-cualificación-de-un-verificador,quality-verification-model-8-criterios-de-cualificacion-de-un-verificador,section,1,yes
+quality/verification-model.md,9. Política de evidencia,2,9-política-de-evidencia,quality-verification-model-9-politica-de-evidencia,section,21,yes
+quality/verification-model.md,10. Controles de la instrucción 1.1.1,2,10-controles-de-la-instrucción-111,quality-verification-model-10-controles-de-la-instruccion-111,section,3,yes
+quality/verification-model.md,11. Infraestructura de verificación (1.2.0),2,11-infraestructura-de-verificación-120,quality-verification-model-11-infraestructura-de-verificacion-120,section,2,yes
+quality/verification-model.md,11.1 Gates (§100),3,111-gates-100,quality-verification-model-111-gates-100,section,1,yes
+quality/verification-model.md,11.2 Cobertura (§95),3,112-cobertura-95,quality-verification-model-112-cobertura-95,section,1,yes
+quality/verification-model.md,11.3 Contrato de veredictos (§94),3,113-contrato-de-veredictos-94,quality-verification-model-113-contrato-de-veredictos-94,section,1,yes
+quality/verification-model.md,11.4 Generadores (§97),3,114-generadores-97,quality-verification-model-114-generadores-97,section,2,yes
+quality/verification-model.md,11.6 Controles de anulación (§99),3,116-controles-de-anulación-99,quality-verification-model-116-controles-de-anulacion-99,section,2,yes
+quality/verification-model.md,11.7 Raíz documental configurable (§91),3,117-raíz-documental-configurable-91,quality-verification-model-117-raiz-documental-configurable-91,section,1,yes
+quality/verification-model.md,11.8 Poblaciones y métricas de pruebas (§51 a §53),3,118-poblaciones-y-métricas-de-pruebas-51-a-53,quality-verification-model-118-poblaciones-y-metricas-de-pruebas-51-a-53,section,3,yes
+quality/verification-model.md,12.6 FFmpeg (§116),3,126-ffmpeg-116,quality-verification-model-126-ffmpeg-116,section,1,yes
+requirements/business-requirements.md,,0,,requirements-business-requirements,document,12,yes
+requirements/business-requirements.md,1. Catálogo,2,1-catálogo,requirements-business-requirements-1-catalogo,section,1,yes
+requirements/business-rules.md,,0,,requirements-business-rules,document,141,yes
+requirements/business-rules.md,3. Parámetros,2,3-parámetros,requirements-business-rules-3-parametros,section,5,yes
+requirements/business-rules.md,4. Reglas retiradas,2,4-reglas-retiradas,requirements-business-rules-4-reglas-retiradas,section,1,yes
+requirements/failure-conditions.md,,0,,requirements-failure-conditions,document,25,yes
+requirements/failure-conditions.md,3. Almacenamiento y archivos,2,3-almacenamiento-y-archivos,requirements-failure-conditions-3-almacenamiento-y-archivos,section,1,yes
+requirements/failure-conditions.md,3.1 Condiciones,3,31-condiciones,requirements-failure-conditions-31-condiciones,section,2,yes
+requirements/failure-conditions.md,3.2 Cómo llega la información: la cadena de causas,3,32-cómo-llega-la-información-la-cadena-de-causas,requirements-failure-conditions-32-como-llega-la-informacion-la-cadena-de-causas,section,2,yes
+requirements/functional-requirements.md,,0,,requirements-functional-requirements,document,72,yes
+requirements/functional-requirements.md,2. Alcance de esta derivación y trabajo pendiente,2,2-alcance-de-esta-derivación-y-trabajo-pendiente,requirements-functional-requirements-2-alcance-de-esta-derivacion-y-trabajo-pendiente,section,2,yes
+requirements/functional-requirements.md,3. Catálogo,2,3-catálogo,requirements-functional-requirements-3-catalogo,section,1,yes
+requirements/functional-requirements.md,4. Cualificación preliminar (1.1.0),2,4-cualificación-preliminar-110,requirements-functional-requirements-4-cualificacion-preliminar-110,section,7,yes
+requirements/functional-requirements.md,4.1 Cómo se obtuvieron (§42),3,41-cómo-se-obtuvieron-42,requirements-functional-requirements-41-como-se-obtuvieron-42,section,1,yes
+requirements/functional-requirements.md,4.2 Procedimiento de cobertura semántica (§43),3,42-procedimiento-de-cobertura-semántica-43,requirements-functional-requirements-42-procedimiento-de-cobertura-semantica-43,section,1,yes
+requirements/functional-requirements.md,4.3 Criterios de cualificación de un FR (§44),3,43-criterios-de-cualificación-de-un-fr-44,requirements-functional-requirements-43-criterios-de-cualificacion-de-un-fr-44,section,5,yes
+requirements/functional-requirements.md,5. Procedimiento de derivación cualificado (1.1.1),2,5-procedimiento-de-derivación-cualificado-111,requirements-functional-requirements-5-procedimiento-de-derivacion-cualificado-111,section,4,yes
+requirements/functional-requirements.md,5.1 Qué hace hoy el generador y qué no (§68),3,51-qué-hace-hoy-el-generador-y-qué-no-68,requirements-functional-requirements-51-que-hace-hoy-el-generador-y-que-no-68,section,2,yes
+requirements/functional-requirements.md,5.2 Poblaciones de análisis (§69),3,52-poblaciones-de-análisis-69,requirements-functional-requirements-52-poblaciones-de-analisis-69,section,1,yes
+requirements/functional-requirements.md,5.3 Procedimiento (§70),3,53-procedimiento-70,requirements-functional-requirements-53-procedimiento-70,section,2,yes
+requirements/functional-requirements.md,5.4 Casos de cualificación (§71),3,54-casos-de-cualificación-71,requirements-functional-requirements-54-casos-de-cualificacion-71,section,4,yes
+requirements/functional-requirements.md,5.5 Dimensiones del procedimiento,3,55-dimensiones-del-procedimiento,requirements-functional-requirements-55-dimensiones-del-procedimiento,section,1,yes
+requirements/functional-requirements.md,5.6 Pasos que no derivan FR,3,56-pasos-que-no-derivan-fr,requirements-functional-requirements-56-pasos-que-no-derivan-fr,section,1,yes
+requirements/functional-requirements.md,5.7 Casos de cualificación añadidos,3,57-casos-de-cualificación-añadidos,requirements-functional-requirements-57-casos-de-cualificacion-anadidos,section,4,yes
+requirements/functional-requirements.md,6. Identidad de los requisitos (1.1.1),2,6-identidad-de-los-requisitos-111,requirements-functional-requirements-6-identidad-de-los-requisitos-111,section,9,yes
+requirements/functional-requirements.md,6.1 Criterios para el identificador,3,61-criterios-para-el-identificador,requirements-functional-requirements-61-criterios-para-el-identificador,section,3,yes
+requirements/functional-requirements.md,6.2 Decisión pendiente: formato del identificador canónico,3,62-decisión-pendiente-formato-del-identificador-canónico,requirements-functional-requirements-62-decision-pendiente-formato-del-identificador-canonico,section,5,yes
+requirements/functional-requirements.md,7. Autoridad del catálogo (1.1.1),2,7-autoridad-del-catálogo-111,requirements-functional-requirements-7-autoridad-del-catalogo-111,section,5,yes
+requirements/functional-requirements.md,7.1 Evolución hacia una autoridad propia,3,71-evolución-hacia-una-autoridad-propia,requirements-functional-requirements-71-evolucion-hacia-una-autoridad-propia,section,2,yes
+requirements/index.md,,0,,requirements-index,document,3,yes
+requirements/requirements-analysis.md,,0,,requirements-requirements-analysis,document,127,yes
+requirements/requirements-analysis.md,1. Necesidad (6.1),2,1-necesidad-61,requirements-requirements-analysis-1-necesidad-61,section,8,yes
+requirements/requirements-analysis.md,2.2 Mapa de flujo de valor de la sesión de validación (10.34),3,22-mapa-de-flujo-de-valor-de-la-sesión-de-validación-1034,requirements-requirements-analysis-22-mapa-de-flujo-de-valor-de-la-sesion-de-validacion-1034,section,1,yes
+requirements/requirements-analysis.md,3.1 Espina de pescado,3,31-espina-de-pescado,requirements-requirements-analysis-31-espina-de-pescado,section,1,yes
+requirements/requirements-analysis.md,4. Identificación sistemática de casos de uso,2,4-identificación-sistemática-de-casos-de-uso,requirements-requirements-analysis-4-identificacion-sistematica-de-casos-de-uso,section,1,yes
+requirements/requirements-analysis.md,4.1 Lista de actores y objetivos,3,41-lista-de-actores-y-objetivos,requirements-requirements-analysis-41-lista-de-actores-y-objetivos,section,3,yes
+requirements/requirements-analysis.md,4.2 Lista de sucesos externos y temporales,3,42-lista-de-sucesos-externos-y-temporales,requirements-requirements-analysis-42-lista-de-sucesos-externos-y-temporales,section,2,yes
+requirements/requirements-analysis.md,5.1 Referencias,3,51-referencias,requirements-requirements-analysis-51-referencias,section,2,yes
+requirements/requirements-analysis.md,6. Hallazgos de las referencias y su incorporación,2,6-hallazgos-de-las-referencias-y-su-incorporación,requirements-requirements-analysis-6-hallazgos-de-las-referencias-y-su-incorporacion,section,1,yes
+requirements/requirements-analysis.md,"7. Continuidad, reintentos y recuperación",2,7-continuidad-reintentos-y-recuperación,requirements-requirements-analysis-7-continuidad-reintentos-y-recuperacion,section,2,yes
+requirements/requirements-analysis.md,7.4 Acceso: proxy y cookies en una cola persistente,3,74-acceso-proxy-y-cookies-en-una-cola-persistente,requirements-requirements-analysis-74-acceso-proxy-y-cookies-en-una-cola-persistente,section,1,yes
+requirements/requirements-analysis.md,9. Decisiones,2,9-decisiones,requirements-requirements-analysis-9-decisiones,section,13,yes
+requirements/requirements-analysis.md,9.1 Resolución,3,91-resolución,requirements-requirements-analysis-91-resolucion,section,1,yes
+requirements/requirements-analysis.md,11. Trabajo propuesto,2,11-trabajo-propuesto,requirements-requirements-analysis-11-trabajo-propuesto,section,1,yes
+requirements/requirements-analysis.md,12. Reconciliación de exclusiones,2,12-reconciliación-de-exclusiones,requirements-requirements-analysis-12-reconciliacion-de-exclusiones,section,9,yes
+requirements/requirements-analysis.md,13.1 Resultados de un job y su cardinalidad,3,131-resultados-de-un-job-y-su-cardinalidad,requirements-requirements-analysis-131-resultados-de-un-job-y-su-cardinalidad,section,1,yes
+requirements/requirements-analysis.md,"13.2 Identidad, variantes y duplicados",3,132-identidad-variantes-y-duplicados,requirements-requirements-analysis-132-identidad-variantes-y-duplicados,section,1,yes
+requirements/requirements-analysis.md,13.4 Recodificación y compatibilidad,3,134-recodificación-y-compatibilidad,requirements-requirements-analysis-134-recodificacion-y-compatibilidad,section,2,yes
+requirements/requirements-analysis.md,13.9 Gobierno de los identificadores,3,139-gobierno-de-los-identificadores,requirements-requirements-analysis-139-gobierno-de-los-identificadores,section,2,yes
+requirements/requirements-analysis.md,13.10 Relación entre decisiones,3,1310-relación-entre-decisiones,requirements-requirements-analysis-1310-relacion-entre-decisiones,section,1,yes
+requirements/requirements-analysis.md,"13.13 Ciclo de vida: estados, elegibilidad y condiciones",3,1313-ciclo-de-vida-estados-elegibilidad-y-condiciones,requirements-requirements-analysis-1313-ciclo-de-vida-estados-elegibilidad-y-condiciones,section,3,yes
+requirements/requirements-analysis.md,14.2 Cobertura de las tareas candidatas,3,142-cobertura-de-las-tareas-candidatas,requirements-requirements-analysis-142-cobertura-de-las-tareas-candidatas,section,1,yes
+requirements/requirements-analysis.md,15. Descubrimiento funcional 2.5.0,2,15-descubrimiento-funcional-250,requirements-requirements-analysis-15-descubrimiento-funcional-250,section,35,yes
+requirements/requirements-analysis.md,"16. Descubrimiento 2.6.0: IA, privacidad y modelo comercial",2,16-descubrimiento-260-ia-privacidad-y-modelo-comercial,requirements-requirements-analysis-16-descubrimiento-260-ia-privacidad-y-modelo-comercial,section,1,yes
+requirements/requirements-analysis.md,16.4 Privacidad,3,164-privacidad,requirements-requirements-analysis-164-privacidad,section,1,yes
+requirements/requirements-analysis.md,16.5 Mecanismos comerciales,3,165-mecanismos-comerciales,requirements-requirements-analysis-165-mecanismos-comerciales,section,1,yes
+requirements/requirements-analysis.md,17. Consolidación 2.7.0,2,17-consolidación-270,requirements-requirements-analysis-17-consolidacion-270,section,2,yes
+requirements/requirements-analysis.md,17.2 Revisión de disposiciones absolutas,3,172-revisión-de-disposiciones-absolutas,requirements-requirements-analysis-172-revision-de-disposiciones-absolutas,section,1,yes
+requirements/requirements-analysis.md,"17.4 Proyectos, voces, regeneración y perfiles",3,174-proyectos-voces-regeneración-y-perfiles,requirements-requirements-analysis-174-proyectos-voces-regeneracion-y-perfiles,section,3,yes
+requirements/requirements-analysis.md,"17.5 Recursos, cualificación del dispositivo y cancelación",3,175-recursos-cualificación-del-dispositivo-y-cancelación,requirements-requirements-analysis-175-recursos-cualificacion-del-dispositivo-y-cancelacion,section,1,yes
+requirements/requirements-analysis.md,17.6 Privacidad: BR-49 y SUP-D03,3,176-privacidad-br-49-y-sup-d03,requirements-requirements-analysis-176-privacidad-br-49-y-sup-d03,section,1,yes
+requirements/requirements-analysis.md,17.7 GreenTuber: clasificación de la evidencia,3,177-greentuber-clasificación-de-la-evidencia,requirements-requirements-analysis-177-greentuber-clasificacion-de-la-evidencia,section,1,yes
+requirements/requirements-analysis.md,17.8 Objetivos comerciales y UC-41,3,178-objetivos-comerciales-y-uc-41,requirements-requirements-analysis-178-objetivos-comerciales-y-uc-41,section,1,yes
+requirements/requirements-analysis.md,17.9 Decisiones comerciales y de IA pendientes,3,179-decisiones-comerciales-y-de-ia-pendientes,requirements-requirements-analysis-179-decisiones-comerciales-y-de-ia-pendientes,section,2,yes
+requirements/requirements-analysis.md,17.10 Necesidades parciales: disposiciones,3,1710-necesidades-parciales-disposiciones,requirements-requirements-analysis-1710-necesidades-parciales-disposiciones,section,1,yes
+requirements/requirements-classification.md,,0,,requirements-requirements-classification,document,27,yes
+requirements/requirements-classification.md,2. Reglas de negocio,2,2-reglas-de-negocio,requirements-requirements-classification-2-reglas-de-negocio,section,7,yes
+requirements/requirements-classification.md,3. Requisitos suplementarios,2,3-requisitos-suplementarios,requirements-requirements-classification-3-requisitos-suplementarios,section,10,yes
+requirements/supplementary-specification.md,,0,,requirements-supplementary-specification,document,15,yes
+requirements/supplementary-specification.md,Mantenibilidad,2,mantenibilidad,requirements-supplementary-specification-mantenibilidad,section,1,yes
+requirements/traceability.md,,0,,requirements-traceability,document,42,yes
+requirements/traceability.md,2. Navegación bidireccional,2,2-navegación-bidireccional,requirements-traceability-2-navegacion-bidireccional,section,1,yes
+requirements/traceability.md,3. Matriz descendente,2,3-matriz-descendente,requirements-traceability-3-matriz-descendente,section,4,yes
+requirements/traceability.md,4. Análisis ascendente,2,4-análisis-ascendente,requirements-traceability-4-analisis-ascendente,section,1,yes
+requirements/traceability.md,5. Matriz de completitud del análisis,2,5-matriz-de-completitud-del-análisis,requirements-traceability-5-matriz-de-completitud-del-analisis,section,1,yes
+requirements/traceability.md,6. Solicitudes de cambio y hallazgos,2,6-solicitudes-de-cambio-y-hallazgos,requirements-traceability-6-solicitudes-de-cambio-y-hallazgos,section,27,yes
+requirements/traceability.md,7. Limitaciones,2,7-limitaciones,requirements-traceability-7-limitaciones,section,1,yes
+requirements/use-case-model.md,,0,,requirements-use-case-model,document,30,yes
+requirements/use-case-model.md,1. Actores,2,1-actores,requirements-use-case-model-1-actores,section,6,yes
+requirements/use-case-model.md,2. Formato de los casos de uso,2,2-formato-de-los-casos-de-uso,requirements-use-case-model-2-formato-de-los-casos-de-uso,section,3,yes
+requirements/use-case-model.md,4. Casos de uso,2,4-casos-de-uso,requirements-use-case-model-4-casos-de-uso,section,1,yes
+requirements/use-case-model.md,4.3 Casos de uso candidatos (instrucción 2.7.0),3,43-casos-de-uso-candidatos-instrucción-270,requirements-use-case-model-43-casos-de-uso-candidatos-instruccion-270,section,1,yes
+requirements/use-case-model.md,5. Matriz de completitud,2,5-matriz-de-completitud,requirements-use-case-model-5-matriz-de-completitud,section,3,yes
+requirements/use-case-model.md,6. Trazabilidad con el diseño,2,6-trazabilidad-con-el-diseño,requirements-use-case-model-6-trazabilidad-con-el-diseno,section,1,yes
+requirements/use-cases/uc-01-install-and-verify-environment.md,,0,,requirements-use-cases-uc-01-install-and-verify-environment,document,2,yes
+requirements/use-cases/uc-02-enqueue-media.md,,0,,requirements-use-cases-uc-02-enqueue-media,document,3,yes
+requirements/use-cases/uc-03-download-single-media.md,,0,,requirements-use-cases-uc-03-download-single-media,document,5,yes
+requirements/use-cases/uc-04-expand-playlist.md,,0,,requirements-use-cases-uc-04-expand-playlist,document,2,yes
+requirements/use-cases/uc-05-cancel-job.md,,0,,requirements-use-cases-uc-05-cancel-job,document,3,yes
+requirements/use-cases/uc-06-recover-and-resume-queue.md,,0,,requirements-use-cases-uc-06-recover-and-resume-queue,document,3,yes
+requirements/use-cases/uc-07-retry-job.md,,0,,requirements-use-cases-uc-07-retry-job,document,2,yes
+requirements/use-cases/uc-08-list-jobs.md,,0,,requirements-use-cases-uc-08-list-jobs,document,2,yes
+requirements/use-cases/uc-09-show-job.md,,0,,requirements-use-cases-uc-09-show-job,document,2,yes
+requirements/use-cases/uc-10-purge-finished-jobs.md,,0,,requirements-use-cases-uc-10-purge-finished-jobs,document,2,yes
+requirements/use-cases/uc-11-preserve-jobs-under-external-conditions.md,,0,,requirements-use-cases-uc-11-preserve-jobs-under-external-conditions,document,13,yes
+requirements/use-cases/uc-14-control-queue-execution.md,,0,,requirements-use-cases-uc-14-control-queue-execution,document,5,yes
+requirements/use-cases/uc-15-inspect-media-before-enqueueing.md,,0,,requirements-use-cases-uc-15-inspect-media-before-enqueueing,document,1,yes
+requirements/use-cases/uc-16-prepare-a-diagnostic-report.md,,0,,requirements-use-cases-uc-16-prepare-a-diagnostic-report,document,1,yes
+requirements/use-cases/uc-17-preserve-work-under-storage-failures.md,,0,,requirements-use-cases-uc-17-preserve-work-under-storage-failures,document,8,yes
+requirements/use-cases/uc-18-manage-download-profiles.md,,0,,requirements-use-cases-uc-18-manage-download-profiles,document,2,yes
+requirements/use-cases/uc-19-manage-authorized-access-profiles.md,,0,,requirements-use-cases-uc-19-manage-authorized-access-profiles,document,2,yes
+requirements/use-cases/uc-20-manage-application-configuration.md,,0,,requirements-use-cases-uc-20-manage-application-configuration,document,3,yes
+requirements/use-cases/uc-20-manage-application-configuration.md,Contrato del modo privado (A8),2,contrato-del-modo-privado-a8,requirements-use-cases-uc-20-manage-application-configuration-contrato-del-modo-privado-a8,section,2,yes
+requirements/use-cases/uc-21-schedule-queue-execution.md,,0,,requirements-use-cases-uc-21-schedule-queue-execution,document,2,yes
+requirements/use-cases/uc-22-export-and-import-queue.md,,0,,requirements-use-cases-uc-22-export-and-import-queue,document,1,yes
+requirements/use-cases/uc-23-back-up-and-restore-queue.md,,0,,requirements-use-cases-uc-23-back-up-and-restore-queue,document,1,yes
+requirements/use-cases/uc-24-retrieve-supplementary-media-information.md,,0,,requirements-use-cases-uc-24-retrieve-supplementary-media-information,document,2,yes
+requirements/use-cases/uc-25-manage-downloaded-media.md,,0,,requirements-use-cases-uc-25-manage-downloaded-media,document,6,yes
+requirements/use-cases/uc-26-verify-downloaded-media.md,,0,,requirements-use-cases-uc-26-verify-downloaded-media,document,1,yes
+requirements/use-cases/uc-27-manage-media-dependencies.md,,0,,requirements-use-cases-uc-27-manage-media-dependencies,document,4,yes
+requirements/use-cases/uc-28-receive-operational-notifications.md,,0,,requirements-use-cases-uc-28-receive-operational-notifications,document,2,yes
+requirements/use-cases/uc-29-modify-pending-jobs.md,,0,,requirements-use-cases-uc-29-modify-pending-jobs,document,1,yes
+requirements/use-cases/uc-30-manage-content-subscriptions.md,,0,,requirements-use-cases-uc-30-manage-content-subscriptions,document,1,yes
+requirements/use-cases/uc-31-retrieve-new-content.md,,0,,requirements-use-cases-uc-31-retrieve-new-content,document,1,yes
+requirements/use-cases/uc-32-update-the-application.md,,0,,requirements-use-cases-uc-32-update-the-application,document,1,yes
+requirements/use-cases/uc-33-transcribe-media.md,,0,,requirements-use-cases-uc-33-transcribe-media,document,1,yes
+requirements/use-cases/uc-34-translate-transcript.md,,0,,requirements-use-cases-uc-34-translate-transcript,document,1,yes
+requirements/use-cases/uc-35-summarize-media-content.md,,0,,requirements-use-cases-uc-35-summarize-media-content,document,1,yes
+requirements/use-cases/uc-36-generate-subtitles.md,,0,,requirements-use-cases-uc-36-generate-subtitles,document,1,yes
+requirements/use-cases/uc-37-generate-speech.md,,0,,requirements-use-cases-uc-37-generate-speech,document,1,yes
+requirements/use-cases/uc-38-dub-media.md,,0,,requirements-use-cases-uc-38-dub-media,document,1,yes
+requirements/use-cases/uc-39-manage-inference-models.md,,0,,requirements-use-cases-uc-39-manage-inference-models,document,1,yes
+requirements/use-cases/uc-40-manage-media-collections.md,,0,,requirements-use-cases-uc-40-manage-media-collections,document,1,yes
+requirements/use-cases/uc-41-acquire-ad-free-mode.md,,0,,requirements-use-cases-uc-41-acquire-ad-free-mode,document,1,yes
+requirements/use-cases/uc-42-manage-processing-projects.md,,0,,requirements-use-cases-uc-42-manage-processing-projects,document,1,yes
+requirements/use-cases/uc-43-manage-voices.md,,0,,requirements-use-cases-uc-43-manage-voices,document,1,yes
+standards/configuration-management.md,,0,,standards-configuration-management,document,62,yes
+standards/configuration-management.md,1. Identidad persistente (§51),2,1-identidad-persistente-51,standards-configuration-management-1-identidad-persistente-51,section,3,yes
+standards/configuration-management.md,2. Ciclos de vida (§52),2,2-ciclos-de-vida-52,standards-configuration-management-2-ciclos-de-vida-52,section,5,yes
+standards/configuration-management.md,3. Censo de denominaciones (§53),2,3-censo-de-denominaciones-53,standards-configuration-management-3-censo-de-denominaciones-53,section,1,yes
+standards/configuration-management.md,4. Documentos canónicos (§54),2,4-documentos-canónicos-54,standards-configuration-management-4-documentos-canonicos-54,section,1,yes
+standards/configuration-management.md,5. Registros históricos (§55 y §56),2,5-registros-históricos-55-y-56,standards-configuration-management-5-registros-historicos-55-y-56,section,9,yes
+standards/configuration-management.md,6. Criterios de gestión de configuración (§57),2,6-criterios-de-gestión-de-configuración-57,standards-configuration-management-6-criterios-de-gestion-de-configuracion-57,section,8,yes
+standards/configuration-management.md,7. Metadatos (§58),2,7-metadatos-58,standards-configuration-management-7-metadatos-58,section,4,yes
+standards/configuration-management.md,8. Estándar de nombres (§59),2,8-estándar-de-nombres-59,standards-configuration-management-8-estandar-de-nombres-59,section,6,yes
+standards/configuration-management.md,"10. Condiciones y verificación (1.2.0, §59)",2,10-condiciones-y-verificación-120-59,standards-configuration-management-10-condiciones-y-verificacion-120-59,section,1,yes
+standards/engineering-mechanisms.md,,0,,standards-engineering-mechanisms,document,4,yes
+standards/engineering-mechanisms.md,2. Naturalezas que se separan,2,2-naturalezas-que-se-separan,standards-engineering-mechanisms-2-naturalezas-que-se-separan,section,1,yes
+standards/engineering-mechanisms.md,5. Condiciones y verificación,2,5-condiciones-y-verificación,standards-engineering-mechanisms-5-condiciones-y-verificacion,section,1,yes
+standards/git-branches-commits-and-hooks.md,,0,,standards-git-branches-commits-and-hooks,document,22,yes
+standards/git-branches-commits-and-hooks.md,2. Tipos de rama,2,2-tipos-de-rama,standards-git-branches-commits-and-hooks-2-tipos-de-rama,section,1,yes
+standards/git-branches-commits-and-hooks.md,3. Ciclo de vida de una rama temporal,2,3-ciclo-de-vida-de-una-rama-temporal,standards-git-branches-commits-and-hooks-3-ciclo-de-vida-de-una-rama-temporal,section,1,yes
+standards/git-branches-commits-and-hooks.md,4. Promoción de `develop` a `main`,2,4-promoción-de-develop-a-main,standards-git-branches-commits-and-hooks-4-promocion-de-develop-a-main,section,3,yes
+standards/git-branches-commits-and-hooks.md,7. Preservación de la historia,2,7-preservación-de-la-historia,standards-git-branches-commits-and-hooks-7-preservacion-de-la-historia,section,1,yes
+standards/git-branches-commits-and-hooks.md,14. Condiciones y verificación,2,14-condiciones-y-verificación,standards-git-branches-commits-and-hooks-14-condiciones-y-verificacion,section,1,yes
+standards/git-branches-commits-and-hooks.md,15. Procedencia: qué se adopta y qué no,2,15-procedencia-qué-se-adopta-y-qué-no,standards-git-branches-commits-and-hooks-15-procedencia-que-se-adopta-y-que-no,section,1,yes
+standards/index.md,,0,,standards-index,document,47,yes
+standards/index.md,1. Qué gobierna y qué no,2,1-qué-gobierna-y-qué-no,standards-index-1-que-gobierna-y-que-no,section,1,yes
+standards/index.md,3. Contrato de un estándar,2,3-contrato-de-un-estándar,standards-index-3-contrato-de-un-estandar,section,1,yes
+standards/index.md,5. Catálogo de estándares,2,5-catálogo-de-estándares,standards-index-5-catalogo-de-estandares,section,2,yes
+standards/index.md,6. Plantillas,2,6-plantillas,standards-index-6-plantillas,section,1,yes
+standards/index.md,"7. Estados de normativa (1.2.1, §51)",2,7-estados-de-normativa-121-51,standards-index-7-estados-de-normativa-121-51,section,9,yes
+standards/index.md,"8. Condiciones normativas (1.2.1, §53)",2,8-condiciones-normativas-121-53,standards-index-8-condiciones-normativas-121-53,section,7,yes
+standards/index.md,"10. Condiciones automatizables (1.2.1, §54)",2,10-condiciones-automatizables-121-54,standards-index-10-condiciones-automatizables-121-54,section,2,yes
+standards/index.md,"DN-08. Mecanismo de representación y construcción de PlantUML (1.2.1, §99)",3,dn-08-mecanismo-de-representación-y-construcción-de-plantuml-121-99,standards-index-dn-08-mecanismo-de-representacion-y-construccion-de-plantuml-121-99,section,3,yes
+standards/references-and-external-research.md,,0,,standards-references-and-external-research,document,4,yes
+standards/requirements-and-modeling.md,,0,,standards-requirements-and-modeling,document,2,yes
+standards/rst-representation.md,,0,,standards-rst-representation,document,22,yes
+standards/rst-representation.md,4. Metadatos,2,4-metadatos,standards-rst-representation-4-metadatos,section,2,yes
+standards/rst-representation.md,5. Identificadores y etiquetas,2,5-identificadores-y-etiquetas,standards-rst-representation-5-identificadores-y-etiquetas,section,2,yes
+standards/rst-representation.md,10. Diagramas,2,10-diagramas,standards-rst-representation-10-diagramas,section,5,yes
+standards/rst-representation.md,11. Plantillas,2,11-plantillas,standards-rst-representation-11-plantillas,section,1,yes
+standards/rst-representation.md,12. Glosario,2,12-glosario,standards-rst-representation-12-glosario,section,1,yes
+standards/rst-representation.md,16. Condiciones y verificación,2,16-condiciones-y-verificación,standards-rst-representation-16-condiciones-y-verificacion,section,1,yes
+standards/templates/business-rule.md,,0,,standards-templates-business-rule,document,4,yes
+standards/templates/decision.md,,0,,standards-templates-decision,document,3,yes
+standards/templates/experiment.md,,0,,standards-templates-experiment,document,3,yes
+standards/templates/finding.md,,0,,standards-templates-finding,document,5,yes
+standards/templates/functional-requirement.md,,0,,standards-templates-functional-requirement,document,6,yes
+standards/templates/functional-requirement.md,1. Campos obligatorios,2,1-campos-obligatorios,standards-templates-functional-requirement-1-campos-obligatorios,section,1,yes
+standards/templates/functional-requirement.md,5. Verificación,2,5-verificación,standards-templates-functional-requirement-5-verificacion,section,1,yes
+standards/templates/index.md,,0,,standards-templates-index,document,15,yes
+standards/templates/index.md,1. Qué es y qué no es una plantilla,2,1-qué-es-y-qué-no-es-una-plantilla,standards-templates-index-1-que-es-y-que-no-es-una-plantilla,section,1,yes
+standards/templates/supplementary-requirement.md,,0,,standards-templates-supplementary-requirement,document,5,yes
+standards/templates/use-case.md,,0,,standards-templates-use-case,document,7,yes
+standards/verification-and-evidence.md,,0,,standards-verification-and-evidence,document,5,yes
+standards/verification-and-evidence.md,3. Condiciones y verificación,2,3-condiciones-y-verificación,standards-verification-and-evidence-3-condiciones-y-verificacion,section,1,yes

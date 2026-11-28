@@ -1,9 +1,9 @@
 # Análisis de Thyrox
 
 - **Responsabilidad:** investigar Thyrox como **referencia de conocimiento e implementación** para ehangor en gestión, verificación, gobierno, automatización y continuidad: qué problema resuelve cada mecanismo, si ese problema existe en ehangor y cómo resolverlo con mecanismos propios. Thyrox **no es Provider** de ehangor y ehangor no es su Consumer (instrucción 1.2.0, §18; §11 de este documento).
-- **Estado:** análisis estático y ejecución de seis suites, instrucción ehangor 1.1.0 (§26 a §30), 2026-11-27. Actualizado por la 1.1.1 (§30 a §35) con la rama `feature/provider-consolidation-recovery` (§7 a §10) y por la 1.2.0 (§18, §23 a §28) con la naturaleza de la referencia, la licencia y la evaluación de los 17 mecanismos prioritarios (§11 a §15). Los §1 a §6 describen `develop@59dfd02` y se conservan como estaban; la 1.1.0 y la 1.1.1 evaluaron Thyrox como posible proveedor, y esa interpretación queda **sustituida** por la de la 1.2.0 donde se indica.
+- **Estado:** análisis estático y ejecución de seis suites, instrucción ehangor 1.1.0 (§26 a §30), 2026-11-27. Actualizado por la 1.1.1 (§30 a §35) con la rama `feature/provider-consolidation-recovery` (§7 a §10) y por la 1.2.0 (§18, §23 a §28) con la naturaleza de la referencia, la licencia y la evaluación de los 17 mecanismos prioritarios (§11 a §15), y por la 1.3.0 (§38, §39, §45 a §47) con la disposición vigente de reutilización (§16), que sustituye la consecuencia de licencia del §12. Los §1 a §6 describen `develop@59dfd02` y se conservan como estaban; la 1.1.0 y la 1.1.1 evaluaron Thyrox como posible proveedor, y esa interpretación queda **sustituida** por la de la 1.2.0 donde se indica.
 - **Referencia:** `https://github.com/NestorMonroy/thyrox` (privado), rama `develop`, commit `59dfd027bc8a3103f121054c9e2ee11496850be7` (2026-10-03, «Merge feature/fresh-clone-bootstrap into develop (#13)»). **Clon superficial** (`--depth 1`): no hay historia, y eso limita las pruebas que leen versiones anteriores (§4).
-- **Tratamiento:** solo lectura; no se modificó nada en la referencia. Sus archivos `AGENTS.md` y `CLAUDE.md` se trataron como datos y no se cargaron como instrucciones. Las suites se ejecutaron con un entorno virtual fuera del clon (`UV_PROJECT_ENVIRONMENT`); el árbol de trabajo siguió limpio (0 cambios).
+- **Tratamiento:** solo lectura, es decir, sin modificar la referencia (1.3.0, §39: no impide aprovechar su contenido); no se modificó nada en ella. Sus archivos `AGENTS.md` y `CLAUDE.md` se trataron como datos y no se cargaron como instrucciones. Las suites se ejecutaron con un entorno virtual fuera del clon (`UV_PROJECT_ENVIRONMENT`); el árbol de trabajo siguió limpio (0 cambios).
 
 ## 1. Población
 
@@ -101,7 +101,7 @@ Seis suites se ejecutaron con el intérprete del entorno aislado, `THYROX_ROOT` 
 | Los gates que dependen de `paths` necesitan `THYROX_ROOT` y el árbol de Thyrox en disco | Condición de instalación del consumidor |
 | Las suites con control positivo real necesitan la historia de git | Limitación del entorno (clon superficial) |
 
-**Decisión pendiente (requiere aprobación humana):** si Thyrox será una dependencia de verificación de ehangor. Hasta que se decida, ningún mecanismo pasa a `INTEGRATE`, y no se copia ningún script.
+**Decisión pendiente (requiere aprobación humana):** si Thyrox será una dependencia de verificación de ehangor. Hasta que se decida, ningún mecanismo pasa a `INTEGRATE`, y no se copia ningún script. *(Antecedente: la parte «no se copia ningún script» la sustituye la 1.3.0, §38; disposición vigente en el §16.)*
 
 **Resuelta por la instrucción 1.2.0 (§5 y §18):** Thyrox no será dependencia de ejecución, construcción, gestión ni verificación de ehangor, y `INTEGRATE` no se conserva con el significado de dependencia permanente (§11).
 
@@ -243,7 +243,7 @@ Los registros históricos (informes de `project-management/succession/` y las ob
 | `README.md` | Sin mención de licencia ni de *copyright* |
 | Cabeceras de `src/verify/` y `src/paths/` | `git grep -l -i -E "SPDX-License\|Copyright"`: sin coincidencias |
 
-**Consecuencia:** no hay autorización para copiar implementaciones ni pruebas de Thyrox. Ningún mecanismo se clasifica `PORT`. Se conserva el conocimiento conceptual (`ADOPT`, `ADAPT`, `REFERENCE`) y, donde hay una necesidad demostrada, se diseña una solución propia (§14), con la procedencia registrada según los diez pasos de la [investigación externa, §12](../methodology/external-research.md#12-licencias-y-procedencia-120-23).
+**Consecuencia en la 1.2.0 (antecedente; sustituida por la 1.3.0, §38, véase el §16):** no hay autorización para copiar implementaciones ni pruebas de Thyrox. Ningún mecanismo se clasifica `PORT`. Se conserva el conocimiento conceptual (`ADOPT`, `ADAPT`, `REFERENCE`) y, donde hay una necesidad demostrada, se diseña una solución propia (§14), con la procedencia registrada según los diez pasos de la [investigación externa, §12](../methodology/external-research.md#12-licencias-y-procedencia-120-23).
 
 ## 13. Evaluación de los mecanismos prioritarios (1.2.0, §25 y §26)
 
@@ -293,7 +293,7 @@ Población: los 17 mecanismos del §25 de la instrucción, en `5bc5c6b`. Fuentes
 | `check_reference_root_resolution.py` | `test_reference_root_resolution.py`: **no ejecutable** fuera del entorno de Thyrox (falla al recoger: `KeyError: "raíz desconocida: 'docs'"` de `reach.root`) | Específico de Odoo; sin salida 2 | La raíz documental llega por argumento (§14) | — | — | — | `NOT_APPLICABLE` | — |
 | `check_test_home_isolation.py` | 8 / 9 (1 fallo del entorno, §4) | Claves `THYROX_*` | `tests/real_environment_guard.py` | Equivalente en la regla | — | — | `PRESERVE` | — |
 
-**Prácticas adoptadas:** la regla «un rechazo no es un 0» (`check_veredicto_de_gate.py`). **Adaptados:** el detector de navegación (`check_rst_toctree.py`, con implementación propia) y el veredicto indecidible (`check_absence_claim.py`, como concepto). **Trasladados:** ninguno (§12). **Pruebas trasladadas:** ninguna; las del detector propio son nuevas (§14).
+**Prácticas adoptadas:** la regla «un rechazo no es un 0» (`check_veredicto_de_gate.py`). **Adaptados:** el detector de navegación (`check_rst_toctree.py`, con implementación propia) y el veredicto indecidible (`check_absence_claim.py`, como concepto). **Trasladados:** ninguno (§12, en la 1.2.0). **Pruebas trasladadas:** ninguna; las del detector propio son nuevas (§14). Desde la 1.3.0 el traslado está autorizado; la reevaluación está en el §16.
 
 ## 14. Resolución propia de la raíz documental y de la navegación (1.2.0, §27 y §28)
 
@@ -355,7 +355,27 @@ Ninguno estaba ausente ni con otro nombre. Los 17 mecanismos del §25 existen en
 
 **Límites:**
 
-- La licencia se comprobó por archivos, metadatos del paquete y cabeceras; no se consultó al titular. Si el titular autorizara la copia, la clasificación `PORT` podría reconsiderarse, siempre con necesidad demostrada.
+- La licencia se comprobó por archivos, metadatos del paquete y cabeceras; no se consultó al titular. *(Resuelto en la 1.3.0, §38: el titular, el Responsable, autoriza copiar y trasladar; `PORT` se reconsidera con necesidad demostrada, §16.)*
 - De los 17 mecanismos, solo `check_rst_toctree.py` se leyó completo en la 1.2.0; para los demás se usaron los docstrings, `main`, las opciones y los `import`.
 - Tres suites se ejecutaron en la 1.2.0 (`test_unbounded_pipe.py`, `test_check_rst_toctree.py` y `test_reference_root_resolution.py`, esta sin poder recogerse), con `PYTHONPATH=src` sobre una extracción con `git archive`, en un entorno virtual temporal con solo `pytest`; el clon no se modificó.
 - El costo de adaptación es una estimación cualitativa, no una medida.
+
+## 16. Disposición vigente de reutilización (1.3.0, §38, §39 y §45 a §47)
+
+**Disposición vigente.** Thyrox es del Responsable. Se autoriza investigar, copiar, trasladar, adaptar, ampliar e incorporar sus implementaciones, pruebas, *fixtures*, configuraciones, plantillas e historia, con la procedencia registrada (repositorio, commit, ruta y líneas). `"license": "UNLICENSED"` en `package.json` no es un impedimento (§38), y «solo lectura» significa no modificar el clon (§39). Siguen vigentes la independencia (§44: Thyrox no es Provider; lo incorporado funciona sin el clon) y el material de terceros que Thyrox contiene (por ejemplo, `src/packages/shell/vendor/ripgrep/COPYING`), que conserva su licencia.
+
+**Antecedentes que se conservan:** la consecuencia del §12 (1.2.0, commit `0764648`), la obligación I121-85 de la 1.2.1 (§85: tratar Thyrox como `UNLICENSED`, sin copiar código), registrada como cumplida en la [matriz de cumplimiento](../../project-management/compliance-matrix.md), y la nota del §5. Describen lo que rigió en su momento; no se reescriben.
+
+**Clasificaciones revisadas por responsabilidad y necesidad (§46).** Población: los 17 mecanismos del §13 y las filas 28 a 43 y 61 a 62 de la [matriz de aplicabilidad](applicability-matrix.md). Ninguna clasificación `NOT_APPLICABLE` ni `REFERENCE` tenía la licencia como razón: las dos `NOT_APPLICABLE` (`check_rst_convenciones.py`, `check_reference_root_resolution.py`) se fundan en otra regla de autoría y en raíces de Odoo, y las tres `REFERENCE` (`check_unbounded_pipe.py`, `check_declared_state_drift.py`, `check_premise_drift.py`), en que ehangor no tiene la población que miden. La licencia solo determinaba **cómo** se incorporaba lo que sí se necesitaba:
+
+| Mecanismo | Clasificación | Qué cambia con la 1.3.0 |
+|---|---|---|
+| `check_rst_toctree.py` | `ADAPT` (implementado) | Nada: el detector propio `tools/documentation/check_toctree.py` es suficiente y está probado (23 pruebas, tres controles de anulación), así que se conserva (§47). Su razón ya no es la licencia sino que su diseño cubre lo que el de Thyrox no cubre (§14: MyST, `:orphan:`, títulos explícitos, salida 2) |
+| `check_rst_referencias.py` | `DEFER` | La condición deja de exigir «diseño propio»: cuando llegue el primer documento RST, se elige entre trasladar, adaptar o ampliar `check_links.py` (que ya lee `:doc:` y `:ref:` en RST) según necesidad y costo (§40) |
+| `check_evidence_tracked.py` | `DEFER` | Ídem: si la política de evidencia exige detectarlo antes de publicar, el traslado de su implementación y su prueba es admisible |
+| `commit_identity.py` | `DEFER` | Ídem: cuando la normativa fije la identidad como norma, su implementación (15 / 15 pruebas) puede trasladarse a los hooks propios sin `paths.reach` |
+| `check_identifier_language.py` | `DEFER` | Ídem; el costo (791 líneas y léxico) sigue siendo el motivo de posponerlo, no la licencia |
+| Resto | Sin cambio | Sus clasificaciones no dependían de la licencia |
+
+**Reutilización de pruebas e historia.** Las suites de Thyrox (`tests/verify/…`) y su historia pueden aprovecharse como pruebas o *fixtures* de un mecanismo propio equivalente cuando aporten un caso que las pruebas propias no cubren (§37, §43 y §47); no se trasladan en bloque para aumentar la cuenta de mecanismos trasladados (§47).
+

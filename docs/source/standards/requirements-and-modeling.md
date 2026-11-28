@@ -1,7 +1,7 @@
 # Requisitos, modelado, trazabilidad y productos de trabajo
 
 - **Responsabilidad:** estándar que reúne las obligaciones de ehangor sobre requisitos, modelos de análisis, trazabilidad y cualificación de productos de trabajo, remitiendo a las autoridades que ya las definen y diciendo cómo se verifica cada una.
-- **Estado:** estándar **revisado** (vocabulario de la [normativa, §7](index.md#7-estados-de-normativa-121-51)); no aprobado. Revisión individual de la instrucción 1.2.1 (§50 a §56), 2026-11-28: fundamentos con localizador (§3) y atributos de las condiciones (§4). Establecido en la instrucción ehangor 1.2.0 (§57 y §58). Rige desde su aprobación por el Responsable. **No define de nuevo ningún requisito, relación, modelo ni contrato**: cada uno sigue en su autoridad.
+- **Estado:** estándar **revisado** (vocabulario de la [normativa, §7](index.md#7-estados-de-normativa-121-51)); no aprobado. Revisión individual de la instrucción 1.2.1 (§50 a §56), 2026-11-28: fundamentos con localizador (§3) y atributos de las condiciones (§4). Reconciliado con la 1.3.0 (§52 a §56), 2026-11-28: dirección de los identificadores de FR, criterios de identidad de BR, requisito de stakeholder y cualificación de la plantilla de FR (§5), con las condiciones RQ12 y RQ13, cuya fuente es una disposición autorizada ([DN-04](index.md#dn-04-aprobación-de-requisitos-modelado-trazabilidad-y-productos-de-trabajo)). Establecido en la instrucción ehangor 1.2.0 (§57 y §58). El estándar entero rige desde su aprobación por el Responsable. **No define de nuevo ningún requisito, relación, modelo ni contrato**: cada uno sigue en su autoridad.
 - **Fuentes:** BABOK v3 y PMBOK 8 tal como se integran en la [integración de marcos](../knowledge-base/methodology/framework-integration.md); *UML en 24 horas* y GRAPPLE ([GRAPPLE en ehangor](../knowledge-base/methodology/grapple.md)). Los formatos, prefijos de identificador, marcas de estado y vocabularios citados aquí son **decisiones de ehangor**, no prescripciones de esas fuentes.
 
 ## 1. Necesidad
@@ -38,7 +38,7 @@ Las reglas sobre requisitos y modelos están repartidas entre la base de conocim
 | Procedimiento de aplicación | Los de cada autoridad del §2; para un producto de trabajo nuevo, primero su contrato en el modelo de productos de trabajo y después su documento o plantilla |
 | Mecanismos de verificación | §4 |
 | Evidencia | Salida de `tools/requirements/check_requirements_model.py`; secciones generadas; registro de decisiones |
-| Condiciones de revisión | Al iniciar la reconciliación semántica del catálogo de FR (pospuesta en la 1.2.0); al añadir un tipo de producto de trabajo; al convertir `requirements/` a RST |
+| Condiciones de revisión | Al iniciar la reconciliación semántica del catálogo de FR (pospuesta en la 1.2.0); al asignar el primer identificador persistente de FR (RQ12); al primer cambio sustancial, sustitución, división o consolidación de una BR (RQ13); al añadir un tipo de producto de trabajo; al convertir `requirements/` a RST |
 
 ## 4. Condiciones y verificación
 
@@ -59,6 +59,8 @@ Atributos de la [normativa, §8](index.md#8-condiciones-normativas-121-53). Apli
 | RQ9 | Cada relación declarada pertenece al catálogo de relaciones y respeta su dirección | BABOK 5.1; [relaciones semánticas](../knowledge-base/traceability/semantic-relations.md) | Relaciones | Ninguna | Revisada |
 | RQ10 | Un producto de trabajo nuevo tiene contrato en el modelo de productos de trabajo antes de su documento o plantilla | Convención propia; BABOK 3.4 como fundamento de la organización de la información | Productos de trabajo nuevos | Ninguna | Revisada |
 | RQ11 | No se atribuyen a BABOK, PMBOK 8, UML ni GRAPPLE convenciones propias | 1.2.0, §58 | Todo documento | Ninguna | Revisada |
+| RQ12 | Un FR cualificado recibe un identificador persistente asignado (dirección: la forma `FR-0001`) que no representa caso de uso de origen, prioridad, nivel, posición, iteración ni orden de implementación; la relación con sus fuentes se conserva en la trazabilidad. Los 133 `FR-NN.S` preliminares conservan su identidad histórica y su condición preliminar y no se renumeran (§5.1) | 1.3.0, §52; [FR, §6.1](../requirements/functional-requirements.md#61-criterios-para-el-identificador) | Catálogo de FR | Ninguna | Revisada (nueva en la 1.3.0) |
+| RQ13 | Un cambio en una BR se clasifica con los criterios de identidad del §5.2 antes de decidir si conserva su identificador; la reorganización documental no cambia ninguna de las 55 BR | 1.3.0, §53 | Catálogo de reglas de negocio | Ninguna | Revisada (nueva en la 1.3.0) |
 
 **Verificación** (2026-11-28, `267451a`):
 
@@ -75,5 +77,61 @@ Atributos de la [normativa, §8](index.md#8-condiciones-normativas-121-53). Apli
 | RQ9 | Las relaciones de la matriz las comprueba RQ3; el resto pertenece al catálogo | Revisión semántica | Revisión | No medida |
 | RQ10 | El contrato existe en el modelo de productos de trabajo antes que el documento | Revisión semántica | Revisión al crear | No medida |
 | RQ11 | Cada convención propia se declara como tal | Revisión semántica | Fila «Fundamentos» del contrato de cada estándar | Los siete contratos declaran sus convenciones propias tras la revisión de la 1.2.1 |
+| RQ12 | Ningún FR cualificado tiene un identificador con significado; ningún `FR-NN.S` cambia ni desaparece sin disposición | Revisión semántica mientras no haya FR cualificados; control candidato al asignar el primero (segunda expresión del verificador, [FR, §6.2](../requirements/functional-requirements.md#62-decisión-pendiente-formato-del-identificador-canónico)), sin gate nuevo hasta entonces (1.3.0, §56) | Revisión; población de FR del verificador | 2026-11-28: 133 FR preliminares (`check_requirements_model`: «133 FR»), 0 identificadores persistentes asignados |
+| RQ13 | El cambio tiene su clase del §5.2 y el tratamiento correspondiente; un identificador retirado no se reutiliza (RQ1 detecta la doble definición) | Revisión semántica (las clases «evaluar» exigen juicio sobre la obligación; no se convierten en expresión regular, 1.3.0, §56) | Revisión al cambiar una BR; RQ1 | 2026-11-28: 55 BR (`check_requirements_model`: «55 BR»), sin cambios por esta reconciliación |
 
-**Recuento:** 11 condiciones. Por clase: automática integrada 4 (RQ1, RQ2, RQ3, RQ4), automática bajo demanda 0, automática candidata 0, revisión semántica 6 (RQ5, RQ7, RQ8, RQ9, RQ10, RQ11), evidencia experimental 0, aprobación 1 (RQ6), externa 0.
+**Recuento:** 13 condiciones (11 de la 1.2.1 más RQ12 y RQ13). Por clase: automática integrada 4 (RQ1, RQ2, RQ3, RQ4), automática bajo demanda 0, automática candidata 0, revisión semántica 8 (RQ5, RQ7, RQ8, RQ9, RQ10, RQ11, RQ12, RQ13), evidencia experimental 0, aprobación 1 (RQ6), externa 0.
+
+## 5. Identidad de FR y BR, requisito de stakeholder y plantilla de FR (1.3.0, §52 a §55)
+
+Disposiciones de la instrucción 1.3.0. Este apartado asienta lo que obliga; los catálogos, el modelo de productos de trabajo y la plantilla siguen siendo las autoridades de su contenido (§2).
+
+### 5.1 Identificadores de FR (§52)
+
+**Dirección confirmada:** los FR cualificados tendrán identificadores persistentes asignados, independientes de la posición física de un paso, con la forma del ejemplo `FR-0001`. La numeración **no** representa:
+
+| No representa | Dónde se conserva esa información |
+|---|---|
+| Caso de uso de origen | Relación `DERIVES_FROM` («UC-NN paso S», «UC-NN A<n>») en la trazabilidad |
+| Prioridad | Atributo del FR o de su caso de uso |
+| Nivel | Jerarquía de requisitos |
+| Posición del paso | Atributo de la fuente |
+| Iteración | Plan de iteración |
+| Orden de implementación | Plan de iteración |
+
+Concuerda con los seis criterios de [FR, §6.1](../requirements/functional-requirements.md#61-criterios-para-el-identificador) y con la alternativa (a) de [FR, §6.2](../requirements/functional-requirements.md#62-decisión-pendiente-formato-del-identificador-canónico), que es la autoridad de la identidad de los FR. **Lo que no cambia en la 1.3.0:** los 133 `FR-NN.S` preliminares conservan su identidad histórica y su condición preliminar; no se renumeran ni se reconcilian masivamente. Asignar el primer `FR-0001` corresponde a la reconciliación semántica del catálogo, fuera de esta instrucción.
+
+### 5.2 Criterios de identidad de una BR (§53)
+
+Criterio: ¿cambia el conjunto de situaciones que la regla define, obliga o prohíbe? Las clases coinciden con las del [modelo de productos, §27.2](../knowledge-base/methodology/work-product-model.md#272-identidad-de-una-regla-de-negocio-cuando-cambia-su-significado):
+
+| Cambio | Tratamiento |
+|---|---|
+| Corrección editorial | Conservar la identidad |
+| Aclaración | Conservar la identidad |
+| Refinamiento de la misma regla | Evaluar la continuidad de la identidad: se conserva si los casos admitidos son los mismos |
+| Cambio sustancial de obligación | Evaluar la necesidad de una identidad nueva |
+| Sustitución efectiva | Identidad nueva y relación de sustitución (`SUPERSEDES`) con la anterior |
+| División | Preservar la correspondencia entre la identidad original y las nuevas |
+| Consolidación | Preservar la trazabilidad desde las identidades consolidadas |
+| Retirada | Preservar la historia y la autoridad; el identificador no se reutiliza (CM7) |
+
+Las 55 BR existentes no cambian como consecuencia de la reorganización documental: trasladarlas o convertirlas a RST es un cambio de ubicación o de formato, no de identidad. Los tres casos históricos que conservaron el identificador con otro significado (BR-07, BR-08 y BR-09, con su versión anterior en «Reglas retiradas») se conservan como están; la elección para los cambios sustanciales futuros entre las alternativas del modelo de productos, §27.2, sigue abierta ([DN-04](index.md#dn-04-aprobación-de-requisitos-modelado-trazabilidad-y-productos-de-trabajo)).
+
+### 5.3 Requisito de stakeholder (§54)
+
+El contrato metodológico del requisito de stakeholder ([modelo de productos, §12.3](../knowledge-base/methodology/work-product-model.md#123-requisito-de-stakeholder)) se conserva y queda preparado para su aplicación. Su población real surgirá del análisis del negocio y de los interesados; no se inventan instancias para completar una métrica (lo impide ya el campo 6 del contrato y RQ5). La ausencia del catálogo **no bloquea** la transición documental.
+
+### 5.4 Cualificación de la plantilla de FR (§55)
+
+Cuatro cualificaciones distintas, que no se confunden:
+
+| Cualificación | Qué demuestra | Cómo | Estado (2026-11-28) |
+|---|---|---|---|
+| Metodológica | Cada campo de la plantilla corresponde a un campo del contrato del FR y sus vocabularios coinciden con los de sus autoridades | Correspondencia campo a campo con el [modelo de productos, §14.5](../knowledge-base/methodology/work-product-model.md#145-requisito-funcional) | Hecha en la 1.2.1 ([plantilla, §1](templates/functional-requirement.md#1-campos-obligatorios)) |
+| Estructural | Las reglas de la plantilla deciden cada caso como el contrato | Ejemplos, contraejemplos y casos controlados | Hecha en la 1.2.1: 14 de 14 casos ([plantilla, §5](templates/functional-requirement.md#5-verificación)) |
+| Validación con aplicación real | Productos reales conformes a la plantilla | Comparación con FR canónicos cuando existan | Pendiente: se hará en la reconciliación semántica |
+| Aprobación de instancias | Que cada FR concreto rige | Decisión del Responsable por FR (RQ6) | No aplica todavía: no hay instancias |
+
+Con las dos primeras, la plantilla está **suficientemente cualificada para usarse**. La tercera llega después y no es requisito para usarla: exigirla antes crearía una dependencia circular (la plantilla esperaría a los requisitos que sirve para elaborar). El cambio de redacción correspondiente en la plantilla y en el modelo de productos se propone a sus responsables.
+

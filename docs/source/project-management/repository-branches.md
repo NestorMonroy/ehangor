@@ -77,3 +77,7 @@ Locales, nunca publicadas. Cada una se integró en `analysis/qualification-closu
 | `ws/obligations-2` | `2d0815c13e69a3133f66bcfda2d3629205bf9b75` | Avance rápido |
 | `ws/analysis-qa` | `d598470ac28042f8e459c726798d43cd51eaf6b7` | Merge `4b0f50f` (ciclo de corrección tras el QA final; sin conflictos) |
 | `ws/standards-qa` | `b4293be9bdb89a16e284dd06f7abd571b2b2939e` | Merge `8f69bd1` (ídem) |
+
+## 6. Estado al empezar la 1.3.0
+
+Comprobado el 2026-11-28 (`git fetch --prune`; API REST: 0 solicitudes de integración): `main` = `origin/main` = `2409ffe`; `develop` = `origin/develop` = `b2574759a6b0edfab709fa54bb431c6526f3244a`. Las cuatro referencias remotas del §4 siguen con el mismo SHA, antecesoras de `develop` y con 0 commits exclusivos. Un intento de `git push origin --delete instruction-1-1-0` respondió de nuevo `HTTP 403` (H-37; 1.3.0, §112): no se repite ni se busca otra vía. Rama de trabajo de la 1.3.0: `docs/documentation-reorganization`, desde `b257475`; ramas locales de agentes en el [registro de ejecuciones](execution-register.md), RUN-1.3.0.

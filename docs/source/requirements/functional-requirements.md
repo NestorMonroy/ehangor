@@ -438,6 +438,8 @@ La guía de COSMIC identifica un proceso funcional por su evento desencadenante 
 
 ### 6.2 Decisión pendiente: formato del identificador canónico
 
+**1.3.0, §52:** la dirección queda confirmada: identificadores persistentes independientes de la posición, como `FR-0001`, sin semántica de UC, prioridad, nivel, posición, iteración ni orden ([estándar de requisitos, RQ12](../standards/requirements-and-modeling.md#51-identificadores-de-fr-52)). No se renumeran los 133 FR; asignar el primero corresponde a la reconciliación semántica.
+
 Instrucción ehangor 1.2.1, §97, 2026-11-28. Decisión reservada al Responsable; **no se toma aquí, no se asigna ningún identificador y no se renumera ningún FR**.
 
 - **Identidad:** formato del identificador canónico de los FR (contrato del FR, campos 5 y 8, [modelo de productos, §14.5](../knowledge-base/methodology/work-product-model.md#145-requisito-funcional); [§27.1 del modelo](../knowledge-base/methodology/work-product-model.md#271-formato-del-identificador-canónico-de-los-fr)).
