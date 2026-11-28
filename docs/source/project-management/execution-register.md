@@ -196,10 +196,23 @@ Los conflictos que resolvió cada merge constan en su mensaje (`git log -1 <merg
 | Coordinación | VM-a753 ([coordinación de agentes](agent-coordination.md)). Asignaciones (§29), cada una con su contrato escrito, archivos autorizados exclusivos y reglas comunes: `ws/audit` (QA inicial, solo lectura: §20 a §25 y §40; resultado en el §7); `ws/analysis` (§42 a §49, §57 a §61, §97, §98: modelo de productos, relaciones, jerarquía, FR no generados, plantillas); `ws/standards` (§50 a §56, §99, §100 y la parte normativa del §41: `standards/*.md`, estrategia documental); `ws/engineering` (§62 a §83, §116: `tools/` salvo gobernanza, pruebas, `conf.py`, inventario de mecanismos, modelo de verificación); `ws/obligations` y `ws/obligations-2` (§9, §10, §87 a §96 y fase 2: matriz de cumplimiento y `tools/governance/`); `ws/records` (§34 a §41, §112, §113, §117: este registro, `succession/`, control de identidad de informes y, por autorización expresa de su contrato, solo las líneas de otros documentos que enlazaban a los informes retirados). Integraciones en la rama de trabajo: `d01e18b` (records), `796b5e1` (analysis), `15dfb0d` (standards), `85ab99e` (obligations; conflicto en la matriz nombrado en el mensaje), `f9c385b` (engineering, avance rápido), `2d0815c` (obligations fase 2, avance rápido). Ciclo de corrección tras el QA final (§8): `ws/analysis-qa` (merge `4b0f50f`) y `ws/standards-qa` (merge `8f69bd1`), sin conflictos |
 | Examinada | `87788135235398343da597b26d265c60976beb19` (candidata): [`closure-1-2-1-checks.json`](../quality/experiments/closure-1-2-1-checks.json), siete verificaciones con código 0, árbol limpio, 1033 recogidas / 1018 satisfactorias / 15 deseleccionadas (con la build de ffmpeg del clon de trabajo); [`closure-1-2-1-clean-clone.json`](../quality/experiments/closure-1-2-1-clean-clone.json), clon limpio de la misma candidata con Thyrox, kaupamex-docs, Sphinx y el predecesor ocultos (movidos fuera de su ruta durante la ejecución y restaurados; sus HEAD y árboles sin cambios): 510 archivos, `uv sync` 0, `ehangor --version` → `ehangor 0.1.0`, hooks `install` y `check` 0, siete verificaciones con código 0, 1033 / 1016 / 2 omitidas (build gestionada de ffmpeg ausente) / 15 |
 | Evidencia de cierre | El commit que introduce los dos registros, sus filas de disposición, esta entrada y los veredictos de cierre de la matriz: solo documental y de evidencia; según el §3.2 exige `requirements`, `docs` y `check_toctree`, que se ejecutan sobre él antes de publicar y se informan en la respuesta de cierre; su asiento en este registro corresponde a la ejecución siguiente (§3.3) |
-| Publicada, resultado | Integración en `develop` por avance rápido y publicación: se informan en la respuesta de cierre y se asientan en la ejecución siguiente (§3.3) |
+| Publicada, resultado | `develop` = `origin/develop` = `b2574759a6b0edfab709fa54bb431c6526f3244a` (evidencia de cierre; avance rápido desde `2a7e964`; el *hook* `pre-push` ejecutó las siete verificaciones antes del envío). Verificación de `b257475` antes de publicar: siete verificaciones con código 0 y `check_toctree` sin problemas (declarado; su registro quedó en un archivo temporal no versionado). Rama de trabajo cerrada en local, nunca publicada. Asentado en la 1.3.0 (§3.3) |
 | Obligaciones | `I121-…` de la [matriz de cumplimiento](compliance-matrix.md) (137) |
 | Evidencia | Verificación documental de `2a7e964` (§3.4); auditoría de la 1.2.0 (§7); auditoría final y reauditorías (§8); registros de cierre de la fila «Examinada» |
 | Frontera | [Plan de continuidad](continuity-plan.md), §11 |
+
+### RUN-1.3.0
+
+| Campo | Contenido |
+|---|---|
+| Instrucción | 1.3.0, reconciliación normativa, reorganización documental (`doc/`), transición controlada a RST y cualificación de la infraestructura documental (en curso) |
+| Fecha | Desde 2026-11-28 (`9f2b0e9`) |
+| Alcance | Instrucción 1.3.0, §1 a §3 |
+| Configuración inicial | `develop` = `origin/develop` = `b2574759a6b0edfab709fa54bb431c6526f3244a`; `main` = `origin/main` = `2409ffe`; árbol limpio, sin *stash*, un *worktree*, hooks activos; 4 ramas remotas integradas sin commits exclusivos (borrado: HTTP 403 de nuevo) |
+| Ramas | Trabajo: `docs/documentation-reorganization`, desde `b257475` |
+| Coordinación | VM-a753 ([coordinación de agentes](agent-coordination.md), reconciliada con la 1.3.0 en `9f2b0e9`). Preparación concurrente, desde `9f2b0e9`: `ws/norms` (normativa y reutilización, §36–§56, §113), `ws/inventory` (línea base, inventario, disposición, rutas y anclas, §57–§62), `ws/rsttools` (condiciones RST, I2, convertidor y comparación, §63–§69), `ws/diagrams` (PlantUML, §92–§98) |
+| Examinada, publicada, resultado | Pendientes del cierre |
+| Frontera | Pendiente del cierre |
 
 ## 5. Informes operativos retirados
 
