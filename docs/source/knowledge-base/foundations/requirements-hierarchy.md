@@ -1,7 +1,7 @@
 # Jerarquía de requisitos
 
 - **Responsabilidad:** definir qué es un requisito en ehangor, sus niveles, cómo se relacionan y cómo se identifican.
-- **Estado:** vigente desde la instrucción ehangor 1.0.0 (2026-11-27). Corregido en la 1.2.0 (§69): el §2 distingue el eje de abstracción de la clasificación (contradicción C1 y hallazgo H-29 del [modelo de productos de trabajo](../methodology/work-product-model.md#8-diferenciación-de-conceptos-111-66)), y la regla 1 del §5 admite pasos sin obligación propia (C9).
+- **Estado:** vigente desde la instrucción ehangor 1.0.0 (2026-11-27). Corregido en la 1.2.0 (§69): el §2 distingue el eje de abstracción de la clasificación (contradicción C1 y hallazgo H-29 del [modelo de productos de trabajo](../methodology/work-product-model.md#8-diferenciación-de-conceptos-111-66)), y la regla 1 del §5 admite pasos sin obligación propia (C9). En la 1.2.1 se añaden el requisito de stakeholder (§2) y las decisiones pendientes sobre la identidad de FR y BR (§6).
 - **Procedencia:** adaptación de FND_01, FND_05, FND_06, FND_07, FND_08 y FND_10 de `kaupamex-docs` (commit `8fa9ef9`), con la inconsistencia de orden resuelta en el §3; BABOK v3 (técnicas citadas por número, como en el predecesor); IEEE 830 e INCOSE, según las cita la referencia.
 
 ## 1. Requisito
@@ -30,6 +30,8 @@ Un buen requisito es preciso, verificable, atómico y está en su nivel de abstr
 **Nivel no es clase ni descomposición.** La columna «Nivel de abstracción» ordena los artefactos de más estable y general a más concreto; no dice que uno se descomponga en el siguiente ni que cada uno produzca artefactos del siguiente. BR, FR, RNF y restricción son además **clases** de una clasificación (tipo de regla de BABOK, FURPS+), y una clase no tiene posición en este eje: una regla de restricción y un SUP de restricción son de la misma clase y de distinto origen. El UC no es una clase de requisito sino un **modelo** que contiene obligaciones. La descomposición la expresan las relaciones del §3 ([relaciones semánticas](../traceability/semantic-relations.md)); las diferencias entre las nociones están en el [modelo de productos de trabajo, §19](../methodology/work-product-model.md#19-diferencias-semánticas).
 
 Los **requisitos no funcionales (RNF)** son la parte de los SUP que expresa atributos de calidad (fiabilidad, rendimiento, usabilidad, seguridad, mantenibilidad…). El resto de los SUP son restricciones de diseño, de licencias o funciones transversales; su clasificación está en [clasificación de requisitos](../../requirements/requirements-classification.md#3-requisitos-suplementarios). Un SUP no deriva de un caso de uso: **restringe** casos de uso y requisitos funcionales.
+
+**Requisito de stakeholder (BABOK v3, 2.3).** Entre el BReq y los requisitos de la solución cabe el requisito de un interesado concreto. ehangor no tiene ninguno: su contrato está en el [modelo de productos de trabajo, §12.3](../methodology/work-product-model.md#123-requisito-de-stakeholder) y crear su catálogo es una decisión del Responsable ([§27.3](../methodology/work-product-model.md#273-catálogo-de-requisitos-de-stakeholder)); mientras no exista, no se le asigna posición en el eje de abstracción.
 
 Otros artefactos con identificador que no son niveles de la jerarquía: decisiones `D-NN` (análisis), riesgos `R-NN`, condiciones de fallo (catálogo), criterios de aceptación (dentro de cada caso de uso), decisiones de arquitectura `ADR-NNNN` y unidades de planificación `U<n>` y horizontes `H<n>`.
 
@@ -65,10 +67,10 @@ Reglas de derivación en ehangor:
 |---|---|---|
 | Objetivo de negocio | `OBJ-NN` | Candidato hasta que el Responsable lo apruebe |
 | Requisito de negocio | `BReq-NN` | Idem |
-| Regla de negocio | `BR-NN` | Existente; no se renumera; una regla retirada conserva su identificador |
+| Regla de negocio | `BR-NN` | Existente; no se renumera; una regla retirada conserva su identificador. Hoy una regla que cambia de significado también lo conserva (BR-07, BR-08, BR-09); el tratamiento futuro es una decisión pendiente ([modelo de productos, §27.2](../methodology/work-product-model.md#272-identidad-de-una-regla-de-negocio-cuando-cambia-su-significado)) |
 | Caso de uso | `UC-NN` | Existente; los retirados (UC-12, UC-13) conservan su identificador |
 | Flujo | `UC-NN A<n>`, `UC-NN E<n>` | Existente, con estado `[estado: …]` |
-| Requisito funcional | `FR-NN.S` | `NN` es el caso de uso; `S`, el paso del flujo básico en el que el sistema actúa. Se genera y depende de la posición: queda como **identificador histórico** cuando la atomización asigne identificadores independientes de la posición ([FR, §6](../../requirements/functional-requirements.md#6-identidad-de-los-requisitos-111)) |
+| Requisito funcional | `FR-NN.S` | `NN` es el caso de uso; `S`, el paso del flujo básico en el que el sistema actúa. Se genera y depende de la posición: queda como **identificador histórico** cuando la atomización asigne identificadores independientes de la posición ([FR, §6](../../requirements/functional-requirements.md#6-identidad-de-los-requisitos-111)); el formato del nuevo es una decisión pendiente con alternativas ([FR, §6.2](../../requirements/functional-requirements.md#62-decisión-pendiente-formato-del-identificador-canónico)) |
 | Suplementario | `SUP-<categoría>NN` | Existente; categorías FURPS+ |
 
 Ningún identificador existente se renumera en la transición a ehangor.

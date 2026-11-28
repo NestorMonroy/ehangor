@@ -53,3 +53,15 @@ grep -o '^| SUP-[A-Z]*[0-9]* | \*\*[^*]*\*\*' docs/source/requirements/supplemen
 | Fila con más celdas que su tabla | SUP-U06 tiene tres celdas bajo una cabecera de dos | **No conforme** en 1 |
 | Marca de estado | 30 sin marca; 46 con 13 grafías que corresponden a 11 valores, varios fuera del vocabulario (por ejemplo, «Aceptado (2.6.0), sin implementar», «Aceptado; recodificar a H.264 o HEVC condicionado…») | **No conforme**: el vocabulario no está cerrado |
 | Criterio explícito | No medido por fila: muchos SUP vigentes no tienen la palabra «Criterio» y su criterio es el propio texto | Pendiente de revisión |
+
+**Verificación de la 1.2.1** (2026-11-28). Mediciones repetidas: 76 filas; 71 con tres celdas y 5 con dos; SUP-U06 con una de más; 30 sin marca y 46 con marca. Casos por clase:
+
+| Clase de caso | Caso | Resultado | Cómo se decide |
+|---|---|---|---|
+| Conforme | SUP-R06 | Conforme | Revisión |
+| Contraejemplo | SUP-V02: práctica del proceso de validación | Conforme en estructura, incorrecto en contenido (§4) | Revisión |
+| Campo ausente | SUP-U01 a SUP-U05 sin origen | **No conforme** en 5 | Medición de celdas |
+| Estado incorrecto | «Aceptado (2.6.0), sin implementar» | **No conforme**: la instrucción va en la versión del catálogo, no en la marca | Medición de marcas (**control propuesto**, [modelo, §25](../../knowledge-base/methodology/work-product-model.md#25-vocabularios-de-estado-121)) |
+| Relación inválida | Un SUP cuyo origen cita un ADR inexistente | Rechazado | Automático (existencia) |
+| Identificador incorrecto | Un `SUP-…` definido dos veces | Rechazado | Automático: `test_a_supplementary_requirement_defined_twice_fails` |
+| Condición incompleta | SUP-C13: valor externo cambiante sin fecha de comprobación | **No conforme** (campo «Fuente y fecha»; H-16) | Revisión |

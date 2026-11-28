@@ -117,3 +117,17 @@ grep -ho '^- \*\*[^*]*:\*\*' docs/source/requirements/use-cases/uc-*.md | sort |
 | Objetivo, Actor principal, Disparador, Estado, Verificación | 41 | Conforme |
 | Origen | 31 | **No conforme** en 10 especificaciones: UC-01 a UC-10 |
 | Prioridad, Significativo para la arquitectura (no obligatorios) | 31 y 41 | — |
+
+**Verificación de la 1.2.1** (2026-11-28). Mediciones repetidas con las mismas órdenes: los resultados coinciden con la tabla anterior (41 especificaciones; «Postcondiciones» 25 y «Garantías» 16; «Origen» en 31, ausente en UC-01 a UC-10). Casos por clase:
+
+| Clase de caso | Caso | Resultado | Cómo se decide |
+|---|---|---|---|
+| Conforme | UC-25 | Conforme | Medición y verificador |
+| Contraejemplo | UC-05, sección «Contrato del comando» (también UC-07 y UC-10) | Conforme en estructura, incorrecto en contenido: contrato de interfaz dentro del caso de uso (§4) | Revisión; H-36 |
+| Campo ausente | UC-01 a UC-10 sin «Origen» | **No conforme** en 10 | Medición (orden del §5) |
+| Estado incorrecto | Flujo sin marca o con una marca fuera del vocabulario | Rechazado | Automático: `test_a_flow_without_a_mark_fails` y `test_text_without_a_valid_mark_is_not_classified` (`tests/tools/requirements/test_check_requirements_model.py`) |
+| Relación inválida | Una BR citada en «Reglas» que no existe | Rechazada | Automático: existencia de identificadores citados |
+| Identificador incorrecto | Un `UC-NN` retirado (UC-12, UC-13) reutilizado para una especificación nueva | Rechazado por la regla del campo «Título» | Revisión: el verificador comprueba la forma del título, no la reutilización de un retirado (**control propuesto**: un `UC-NN` retirado en el modelo no puede tener especificación) |
+| Condición incompleta | Precondición no comprobable | Rechazada por la regla del campo | Revisión |
+
+**Control ejecutable propuesto para ingeniería (no implementado):** nombre único de la sección de garantías (la elección entre «Postcondiciones» y «Garantías» es corrección documental previa); campo «Origen» presente; identificador retirado sin especificación.

@@ -80,3 +80,17 @@ grep -o '^- \*\*[^*]*:\*\*' docs/source/quality/experiments/*.md | sort | uniq -
 | Entorno | 3, con dos nombres («Ambiente» 2, «Entorno» 1) | **No conforme**: nombre distinto o ausente |
 | Consumidor | 4, con tres nombres («Consumidor», «Consumidores», «Decisión a la que sirve») | **No conforme** en el nombre |
 | Pregunta e hipótesis | 1 | **No conforme** en 4 |
+
+**Verificación de la 1.2.1** (2026-11-28). Medición repetida con la misma orden: los cinco documentos de `quality/experiments/` dan los mismos resultados de la tabla anterior. Casos por clase:
+
+| Clase de caso | Caso | Resultado | Cómo se decide |
+|---|---|---|---|
+| Conforme | [Cualificación de requisitos](../../quality/experiments/requirements-qualification.md) | Conforme en los campos de cabecera | Medición |
+| Contraejemplo | `closure-1-1-1-checks.json`: evidencia sin pregunta | Rechazado: es otro tipo (evidencia) | Revisión |
+| Campo ausente | T33 sin «Pregunta» ni «Hipótesis» | **No conforme** | Medición |
+| Estado incorrecto | Un entorno no ejecutado presentado como ejecutado | Rechazado: cada entorno se declara (campo «Resultados por entorno») | Revisión |
+| Relación inválida | «Consumidor» que cita un `ADR-NNNN` inexistente | Rechazado | Automático (existencia de los citados) |
+| Identificador incorrecto | Nombre de documento que no dice qué se comprueba | Rechazado por la regla del título | Revisión |
+| Condición incompleta | «Aislamiento» sin decir qué no toca | Rechazado | Revisión |
+
+**Control ejecutable propuesto para ingeniería (no implementado):** los ocho campos de cabecera presentes con sus nombres canónicos (hoy fallarían 4 de 5 documentos; la normalización de nombres es corrección documental previa).

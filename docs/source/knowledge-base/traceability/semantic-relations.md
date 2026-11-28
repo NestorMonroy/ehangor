@@ -1,7 +1,7 @@
 # Relaciones semánticas
 
 - **Responsabilidad:** definir las relaciones entre artefactos, su dirección, su cardinalidad y cómo se declaran y verifican en ehangor.
-- **Estado:** vigente desde la instrucción ehangor 1.0.0 (§54); reconciliado con las relaciones de la instrucción 1.1.0 (§40) en el §4; cualificado relación por relación en la 1.1.1 (§67) en el §5, con su correspondencia con BABOK v3; revisado en la 1.2.0 (§70) con los contratos individuales del [modelo de productos de trabajo](../methodology/work-product-model.md#10-contratos-individuales-cómo-leerlos) en el §6, que corrige tres extremos del §1 y del §5 sin añadir relaciones.
+- **Estado:** vigente desde la instrucción ehangor 1.0.0 (§54); reconciliado con las relaciones de la instrucción 1.1.0 (§40) en el §4; cualificado relación por relación en la 1.1.1 (§67) en el §5, con su correspondencia con BABOK v3; revisado en la 1.2.0 (§70) con los contratos individuales del [modelo de productos de trabajo](../methodology/work-product-model.md#10-contratos-individuales-cómo-leerlos) en el §6, que corrige tres extremos del §1 y del §5 sin añadir relaciones; revisado en la 1.2.1 (apoyo a la 1.2.0, §70) con los contratos nuevos del modelo en el §7, que corrige los orígenes de `SUPERSEDES` y registra los extremos de los tipos nuevos, sin añadir relaciones.
 - **Procedencia:** FND_04 de `kaupamex-docs` (enlaces *influye*, *genera*, *deriva*, *implementa*, *verifica*, *satisface*), ampliado con las relaciones de la instrucción.
 
 ## 1. Catálogo
@@ -18,7 +18,7 @@
 | `VERIFIES` | Prueba → FR, flujo, criterio | La prueba comprueba el comportamiento | N : N | §«Escenarios de prueba» de cada UC; nombres de las pruebas |
 | `EVIDENCES` | Experimento, resultado de campaña → decisión, flujo, riesgo | El registro aporta evidencia (con su fecha y su entorno) | N : N | [Experimentos](../../quality/index.md); [resultados de T42](../../project-management/t42-results.md) |
 | `DEPENDS_ON` | UC → UC; unidad → unidad; decisión → decisión | Uno no puede completarse sin el otro | N : N | §«Dependencias» de cada UC; tabla `e3-dependencies` del [plan de E3](../../project-management/iteration-plan-e3.md) |
-| `SUPERSEDES` | ADR, regla, flujo, decisión → su versión anterior | Sustituye a otro artefacto, que conserva su identificador | 1 : 1 | «Reemplaza» en los ADR; §4 del catálogo de BR (reglas retiradas); estado «Sustituida» de las decisiones |
+| `SUPERSEDES` | Artefacto con identificador persistente → otro del mismo tipo al que sustituye (corregido en la 1.2.1, §7); instancias en ADR | Sustituye a otro artefacto, que conserva su identificador | 1 : 1 | «Reemplaza» en los ADR; §4 del catálogo de BR (reglas retiradas); estado «Sustituida» de las decisiones |
 
 ## 2. Reglas de uso
 
@@ -110,3 +110,25 @@ Instrucción ehangor 1.2.0, §70, 2026-11-27. Las doce relaciones de la instrucc
 | Proceso → objetivo | Cualquier relación | El modelo de procesos no tiene columna de objetivo; su §4 lo registra como brecha (sin medidas de desempeño) |
 
 **Tipos nuevos de la población 1.2.0 y relaciones:** el parámetro de regla pertenece a su regla (contención en la tabla de parámetros, no relación entre artefactos); la condición de fallo se **enlaza** desde los flujos, y un enlace no es una relación verificada (§4, regla 3); la hoja de ruta declara `DEPENDS_ON` entre horizontes en su columna de dependencia; el plan de iteración, entre unidades (verificada). Ninguno necesita una relación nueva.
+
+## 7. Revisión con los contratos de la 1.2.1
+
+Instrucción ehangor 1.2.1, §42 a §49 (apoyo a la 1.2.0, §70), 2026-11-28. **No se añade ninguna relación.**
+
+**Corrección de extremos:**
+
+| Relación | Antes | Lo que muestra el modelo | Ahora |
+|---|---|---|---|
+| `SUPERSEDES` | Origen: ADR, regla, flujo, decisión | La regla común de retirada del [modelo de productos, §3](../methodology/work-product-model.md#3-contratos) aplica la sustitución con `SUPERSEDES` a todo artefacto con identificador, y los contratos la usan para objetivos (§11.1, campo 18), requisitos de stakeholder, SUP y FR (atomización). El catálogo la limitaba a cuatro tipos: contradicción entre dos autoridades del mismo análisis | Origen y destino: artefactos del mismo tipo con identificador persistente. Instancias reales: solo ADR («Reemplaza»); BR conserva hoy su identificador al cambiar de significado y no declara la relación (decisión del [modelo, §27.2](../methodology/work-product-model.md#272-identidad-de-una-regla-de-negocio-cuando-cambia-su-significado)); UC-17 frente a UC-13 sigue siendo el contraejemplo del §5 |
+| `VERIFIES` | — (el catálogo era correcto) | La plantilla de FR de la 1.2.0 declaraba como `VERIFIES` un criterio de aceptación del UC; el criterio es **destino** de `VERIFIES`, no origen | Corregida la plantilla ([plantilla de FR, §1](../../standards/templates/functional-requirement.md#1-campos-obligatorios)); el catálogo no cambia |
+
+**Tipos nuevos de la 1.2.1 y relaciones:**
+
+| Tipo | Relaciones | Observación |
+|---|---|---|
+| Requisito de stakeholder | `JUSTIFIES` desde BReq (extremo nuevo de una relación existente); los UC y SUP que lo atienden lo citarían | Sin instancias: no se declara hasta que exista su catálogo con un verificador (regla 1 del §2 y [modelo, §5](../methodology/work-product-model.md#5-límites)) |
+| Supuesto, incidencia, registro de cambios, lección aprendida | Ninguna del catálogo: sus filas citan su origen y su destino por texto | Una referencia textual no es una relación verificada (§4, regla 3) |
+| Registro de ramas, registro de ejecuciones | Ninguna del catálogo: citan SHA, obligaciones y evidencia por referencia | Ídem |
+| Obligación | Ninguna del catálogo: su evidencia se cita en la columna «Evidencia» de la matriz | `EVIDENCES` tiene como destino decisiones, flujos y riesgos; extenderla a obligaciones duplicaría la columna que la matriz ya verifica (evidencia no vacía) |
+
+**La sustitución de una restricción por una excepción autorizada no es una relación entre artefactos.** Que la restricción «no utilizar subagentes» (1.2.0, §5) quede sustituida por la autorización del Responsable es un cambio de la **vigencia** de una obligación, que se registra en la propia fila de la matriz ([modelo, §17.7](../methodology/work-product-model.md#177-obligación-de-una-instrucción), campo 9), no un `SUPERSEDES` entre dos filas: la autorización no es una obligación del mismo tipo con su propio identificador, sino un texto del Responsable.
