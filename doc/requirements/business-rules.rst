@@ -7,7 +7,7 @@ Reglas de negocio
 :Fase RUP: Elaboración
 :Responsabilidad: autoridad única del texto, el tipo, el estado y la identidad de las reglas de negocio (``BR-NN``) y de sus parámetros.
 :Estado: instrucción ehangor 1.4.0 (§99–§103): las 55 reglas se examinan una a una en el :ref:`§6 <requirements-business-rules-6-reconciliacion-analitica-1-4-0>` (significado, autoridad, procedencia, necesidad, alcance, condiciones, relaciones, estado semántico y evidencia). **No cambia el texto, el tipo, la sección, el estado de aprobación ni el identificador de ninguna regla**; los cambios que el examen aconseja son propuestas para el Responsable.
-:Versión: 3.4 (2026-11-28; instrucción ehangor 1.4.0: reconciliación analítica en el §6). 3.3 (2026-11-26; instrucción 2.7.0: BR-49 delimitada al modo privado; BR-54 separa preservación y elegibilidad comercial; BR-55 aprobada en su orientación con identidad, ejecución, integridad y reutilización diferenciadas). 3.2 (2026-11-26; instrucción 2.6.0: BR-46 a BR-52 aprobadas con redacción revisada y BR-53, BR-54 nuevas en §2; BR-55 propuesta en §5). 3.1 (2026-11-26; reglas propuestas BR-46 a BR-52, §5, pendientes de aprobación). 3.0 (2026-11-26; alcance aceptado por el Responsable: estado de cada regla según su resolución; BR-29, BR-30 y BR-38 corregidos; BR-40 a BR-45). 2.2 (2026-11-26; resultados de un job, identidad de las variantes, perfiles, credenciales, intercambio, programación, verificación y avisos). 2.1: las condiciones de almacenamiento se separan. 2.0 (2026-11-26). Las reglas vigentes describen el código de ``main``; las propuestas indican la decisión de la que dependen.
+:Versión: 3.4 (2026-11-28; instrucción ehangor 1.4.0: reconciliación analítica en el §6; segunda asignación: hallazgos BRF-11 y BRF-12 y nombres de conceptos reconciliados con el modelo conceptual y el diccionario del dominio). 3.3 (2026-11-26; instrucción 2.7.0: BR-49 delimitada al modo privado; BR-54 separa preservación y elegibilidad comercial; BR-55 aprobada en su orientación con identidad, ejecución, integridad y reutilización diferenciadas). 3.2 (2026-11-26; instrucción 2.6.0: BR-46 a BR-52 aprobadas con redacción revisada y BR-53, BR-54 nuevas en §2; BR-55 propuesta en §5). 3.1 (2026-11-26; reglas propuestas BR-46 a BR-52, §5, pendientes de aprobación). 3.0 (2026-11-26; alcance aceptado por el Responsable: estado de cada regla según su resolución; BR-29, BR-30 y BR-38 corregidos; BR-40 a BR-45). 2.2 (2026-11-26; resultados de un job, identidad de las variantes, perfiles, credenciales, intercambio, programación, verificación y avisos). 2.1: las condiciones de almacenamiento se separan. 2.0 (2026-11-26). Las reglas vigentes describen el código de ``main``; las propuestas indican la decisión de la que dependen.
 :Técnica (BABOK v3): 10.9 Business Rules Analysis
 :Origen: :doc:`análisis de requisitos </requirements/requirements-analysis>` y casos de uso vigentes
 
@@ -518,7 +518,7 @@ Una regla puede tener varios estados semánticos a la vez.
 6.2 Ficha por regla
 ~~~~~~~~~~~~~~~~~~~
 
-Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-model-2-conceptos>` al que pertenecen (los nombres se revisarán con el diccionario del dominio de la 1.4.0). «Necesidad» usa ``NEED-NN`` con su estado de validación; «BReq» solo figura cuando el catálogo de BReq declara la influencia (columna «Influido por»); «—» significa que **no hay relación declarada**, no que no deba existir. Evidencia: «main» = pruebas automáticas de ``main`` en Linux; «sin ejecución» = regla sin implementar, cuya única evidencia es la decisión de origen.
+Agrupadas por el concepto al que pertenecen, con los nombres del :ref:`modelo conceptual <analysis-domain-model-2-conceptos>` y del :ref:`diccionario del dominio <analysis-domain-dictionary-3-terminos-del-dominio>` de la 1.4.0 (reconciliados en la segunda asignación de la 1.4.0); «sin entrada» señala lo que el diccionario no define todavía. «Necesidad» usa ``NEED-NN`` con su estado de validación; «BReq» solo figura cuando el catálogo de BReq declara la influencia (columna «Influido por»); «—» significa que **no hay relación declarada**, no que no deba existir. Evidencia: «main» = pruebas automáticas de ``main`` en Linux; «sin ejecución» = regla sin implementar, cuya única evidencia es la decisión de origen.
 
 .. list-table::
    :header-rows: 1
@@ -533,7 +533,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - Necesidad, BReq y proceso
      - Estado semántico
      - Evidencia
-   * - Sitio · condición externa
+   * - Sitio · Condición externa
      - BR-01
      - Distingue una restricción de la sesión o de la IP de un contenido que exige cuenta
      - Resolución funcional 2026-11-26 (D-4); catálogo §2
@@ -542,7 +542,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-02 (observada), NEED-11; BReq: —; P3
      - Con hallazgo (BRF-01)
      - Sin ejecución; T42 (restricción observada)
-   * - Sitio · condición externa
+   * - Sitio · Condición externa
      - BR-02
      - El ritmo de peticiones a un sitio se regula por sitio y sin valor universal
      - D-3; valores pendientes de medición
@@ -551,7 +551,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-11, NEED-02; BReq: —; P2
      - Con hallazgo (BRF-01, BRF-02); dependiente de medición
      - Sin ejecución; T42 (93 extracciones en 73 min)
-   * - Sitio · condición externa
+   * - Sitio · Condición externa
      - BR-03
      - No se envía trabajo a un sitio mientras lo restringe; la espera crece hasta un límite
      - D-4
@@ -560,7 +560,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-02, NEED-11; BReq: —; P3
      - Con hallazgo (BRF-05); dependiente de medición
      - Sin ejecución
-   * - Job · condición externa
+   * - Job · Aplazar
      - BR-04
      - Aplazar no es fallar: el job vuelve a pendiente sin gastar intento y conserva lo hecho
      - Resolución funcional 2026-11-26
@@ -569,7 +569,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-02 (observada); BReq-01; P3
      - Coherente
      - Sin ejecución
-   * - Sitio · condición externa
+   * - Sitio · Condición externa
      - BR-05
      - Define el corte de conectividad por la causa del fallo
      - Resolución funcional 2026-11-26
@@ -578,7 +578,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-02 (observada: 8 jobs ``FAILED`` por red en T42); BReq: —; P3
      - Coherente
      - Sin ejecución; T42
-   * - Sitio · condición externa
+   * - Sitio · Condición externa
      - BR-06
      - Comprobar la conexión no consume peticiones al sitio
      - Resolución funcional 2026-11-26
@@ -587,7 +587,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-11, NEED-02; BReq: —; P3
      - Con hallazgo (BRF-01)
      - Sin ejecución
-   * - Sitio · condición externa
+   * - Sitio · Condición externa
      - BR-07
      - Los reintentos transitorios los hace el componente de extracción, no la cola
      - D-3; experimento ``retries``; corrige R-24
@@ -596,7 +596,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-02; BReq: —; P1
      - Con hallazgo (BRF-01, BRF-05; historia H-32)
      - Experimento ``retries``; sin ejecución en el producto
-   * - Sitio · condición externa
+   * - Sitio · Condición externa
      - BR-41
      - Un plazo informado por el sitio se respeta; un rechazo de autenticación no es restricción temporal
      - D-4
@@ -605,7 +605,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-11, NEED-02; BReq-01; P3
      - Con hallazgo (BRF-05)
      - Sin ejecución
-   * - Destino · condición externa
+   * - Condición externa (almacenamiento insuficiente; unidad sin entrada)
      - BR-08
      - El almacenamiento insuficiente es una condición de la unidad, no del job
      - D-12; historia H-32 (versión 2.0 retirada)
@@ -614,7 +614,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-02; BReq: —; P3
      - Con hallazgo (BRF-01, BRF-03)
      - Sin ejecución
-   * - Destino · condición externa
+   * - Condición externa (almacenamiento insuficiente; unidad sin entrada)
      - BR-09
      - Una unidad sin espacio o no disponible detiene solo sus jobs; nunca se borra ni se mueve nada para liberar espacio
      - D-12; D-2 (cuando nada es elegible)
@@ -623,7 +623,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-02; BReq-01; P3; principio 3 de la visión
      - Coherente
      - Sin ejecución
-   * - Destino · condición externa
+   * - Condición externa (almacenamiento insuficiente; unidad sin entrada)
      - BR-26
      - El conflicto de uso compartido es transitorio y lo absorbe el componente de extracción
      - Resolución funcional 2026-11-26
@@ -632,7 +632,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-02; BReq: —; P3
      - Con hallazgo (BRF-01, BRF-03, BRF-05)
      - Sin ejecución
-   * - Destino · condición externa
+   * - Condición externa (almacenamiento insuficiente; unidad sin entrada)
      - BR-27
      - Distingue destino no disponible (condición de la unidad) de destino inválido (requiere acción del User)
      - D-12; códigos pendientes de Windows
@@ -641,7 +641,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-02; BReq: —; P3
      - Con hallazgo (BRF-01, BRF-03)
      - Sin ejecución
-   * - Destino · condición externa
+   * - Condición externa (almacenamiento insuficiente; unidad sin entrada)
      - BR-28
      - Antes de enviar se comprueba el destino; pasar la comprobación no garantiza el resultado
      - D-5; estimación y margen pendientes de medición
@@ -650,7 +650,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-02; BReq: —; P3
      - Dependiente de medición (SUP-P07)
      - Sin ejecución
-   * - Condición de fallo
+   * - Motivo de fallo
      - BR-22
      - El motivo de un fallo se deriva de su causa más interna
      - Comportamiento vigente; :doc:`catálogo de condiciones de fallo </requirements/failure-conditions>`
@@ -659,7 +659,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-01 (causa comprensible); BReq: —; P1
      - Con hallazgo (BRF-01; H-03)
      - main
-   * - Condición de fallo
+   * - Motivo de fallo
      - BR-25
      - Procedimiento para identificar la condición recorriendo la cadena de excepciones
      - D-12; experimento ``cause_chain``; corrige R-28
@@ -668,7 +668,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-02; BReq: —; P3
      - Con hallazgo (BRF-01)
      - Experimento ``cause_chain``
-   * - Cola · ejecución
+   * - Cola · envío
      - BR-10
      - En pausa no se envía trabajo; la pausa inmediata se trata como interrupción recuperable
      - D-6
@@ -677,7 +677,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-01; BReq: —; P2
      - Coherente
      - Sin ejecución
-   * - Cola · ejecución
+   * - Cola · envío
      - BR-11
      - Toda espera o pausa se anuncia con motivo, alcance y hora estimada
      - Resolución funcional 2026-11-26
@@ -686,7 +686,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-01 (sin vigilancia); BReq: —; P2
      - Con hallazgo (BRF-02)
      - Sin ejecución
-   * - Cola · ejecución
+   * - Cola · envío
      - BR-37
      - Fuera de la ventana programada no se envía trabajo; cerrar la ventana no cancela
      - D-13
@@ -695,7 +695,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-01; BReq: —; P2
      - Con hallazgo (BRF-02)
      - Sin ejecución
-   * - Cola · ejecución
+   * - Cola · envío
      - BR-39
      - Los avisos se agrupan por suceso y alcance
      - D-14
@@ -704,7 +704,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-01; BReq: —; P2
      - Coherente
      - Sin ejecución
-   * - Cola · ejecución
+   * - Cola · envío
      - BR-42
      - La intención de pausa del User persiste y el sistema no la cambia por su cuenta
      - D-6
@@ -713,7 +713,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-01, NEED-02; BReq: —; P2
      - Con hallazgo (BRF-02)
      - Sin ejecución
-   * - Cola · ejecución
+   * - Cola · envío
      - BR-43
      - El límite global de ancho de banda se reparte entre jobs y fragmentos
      - D-20; reparto real pendiente de medición
@@ -722,7 +722,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-07 (control de recursos; declarada como dirección); BReq: —; P2
      - Dependiente de medición
      - Sin ejecución
-   * - Cola · ejecución
+   * - Cola · envío
      - BR-45
      - Una programación se aplica una vez por apertura; un inicio perdido se informa
      - D-13; política por defecto pendiente
@@ -731,16 +731,16 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-01; BReq: —; P2
      - Con hallazgo (BRF-02); dependiente (política por defecto)
      - Sin ejecución
-   * - Cola · ejecución
+   * - Cola · envío
      - BR-46
      - Solo se envía trabajo elegible con recursos; prioridad, orden y desempate deciden entre ellos
      - Aprobada (2.6.0)
      - UC-14, UC-02, UC-21, UC-29, UC-31
      - Un job no elegible no bloquea a los elegibles; política anti-inanición pendiente
      - NEED-01; BReq-02; P2
-     - Con hallazgo (BRF-04, BRF-06, BRF-07); dependiente (diseño §18.4)
+     - Con hallazgo (BRF-04, BRF-06, BRF-07, BRF-11); dependiente (diseño §18.4)
      - Sin ejecución
-   * - Job · estados
+   * - Job · Estado del job
      - BR-14
      - Reintentable y cancelable se derivan del estado del job
      - Comportamiento vigente; vocabulario §1.1
@@ -749,7 +749,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-01; BReq-02; P1
      - Coherente
      - main
-   * - Job · estados
+   * - Job · Estado del job
      - BR-15
      - Solo el reintento pedido por el User gasta un intento
      - Comportamiento vigente; D-2
@@ -758,7 +758,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-02; BReq-02; P3
      - Coherente
      - main
-   * - Playlist y entrada
+   * - Playlist · Entrada de playlist
      - BR-16
      - Cancelar una playlist expandida cancela sus entradas no terminadas
      - Comportamiento vigente; T42-D10
@@ -767,7 +767,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-01; BReq-02; P1
      - Coherente
      - main
-   * - Job · recuperación
+   * - Job · Recuperación
      - BR-19
      - Al arrancar, los jobs interrumpidos vuelven a la cola sin gastar intentos y continúan
      - Comportamiento vigente; sin decisión de origen citada
@@ -776,7 +776,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-02 (observada); BReq-01; P3
      - Con hallazgo (BRF-02, BRF-09)
      - main
-   * - Playlist y entrada
+   * - Playlist · Entrada de playlist
      - BR-20
      - Una entrada que el sitio marca no disponible se crea omitida
      - Comportamiento vigente; sin decisión de origen citada
@@ -785,7 +785,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-01; BReq: —; P1
      - Con hallazgo (BRF-09)
      - main
-   * - Job · recuperación
+   * - Job · Recuperación
      - BR-21
      - Si el formato guardado desapareció al reanudar, se reintenta una vez con el selector original
      - Comportamiento vigente; sin decisión de origen citada
@@ -794,7 +794,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-02; BReq: —; P3
      - Con hallazgo (BRF-09)
      - main
-   * - Job · recuperación
+   * - Job · Recuperación
      - BR-23
      - Completar sin consultar al sitio exige evidencia local suficiente
      - D-9
@@ -803,7 +803,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-02; BReq-01; P3
      - Coherente
      - Sin ejecución
-   * - Job · ejecución
+   * - Job · Aplazar (directos)
      - BR-24
      - Las transmisiones programadas esperan sin ocupar ejecución; las activas tienen duración máxima
      - D-10; duración máxima pendiente de medición
@@ -812,14 +812,14 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-01; BReq: —; P1
      - Con hallazgo (BRF-01); dependiente de medición
      - Sin ejecución
-   * - Job · identidad
+   * - Job · Identidad del job
      - BR-47
      - Modificar conserva la identidad del job y recalcula la de la petición; lo incompatible solo se descarta con confirmación
      - Aprobada (2.6.0); ADR-0033
      - UC-29
      - Admisión según el estado; terminado no se modifica
      - NEED-02; BReq: —; P2
-     - Coherente
+     - Con hallazgo (BRF-11)
      - Sin ejecución
    * - Identidad de la petición
      - BR-13
@@ -839,7 +839,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-01, NEED-04 (impacto «duplicados»); BReq: —; P1
      - Coherente
      - Sin ejecución
-   * - Download options · perfil
+   * - Opciones de obtención · Perfil de descarga
      - BR-33
      - Las opciones se fijan al encolar; cambiar un perfil no altera lo encolado
      - D-19
@@ -848,7 +848,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-01; BReq-02; P1
      - Coherente
      - Sin ejecución
-   * - Resultado · reclamación
+   * - Resultado · Propiedad de un resultado
      - BR-17
      - Un job nunca toca un archivo que no escribió
      - Comportamiento vigente; ADR-0030
@@ -857,7 +857,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-02; BReq-02; P1; principio 3 de la visión
      - Con hallazgo (BRF-01, BRF-05)
      - main
-   * - Resultado · reclamación
+   * - Resultado · Propiedad de un resultado
      - BR-18
      - Purgar registros nunca borra archivos
      - Comportamiento vigente; D-11 lo confirma
@@ -873,7 +873,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - UC-03, UC-24, UC-25, UC-26
      - Lo no pedido no es resultado; un pedido es obligatorio salvo marca de opcional
      - NEED-01, NEED-04; BReq: —; P1
-     - Con hallazgo (BRF-04)
+     - Con hallazgo (BRF-04, BRF-12)
      - Sin ejecución
    * - Resultado
      - BR-30
@@ -884,7 +884,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-01, NEED-02; BReq: —; P1
      - Coherente
      - Sin ejecución
-   * - Resultado · reclamación
+   * - Resultado · Propiedad de un resultado
      - BR-31
      - Un archivo es del producto solo si un job lo registró y conserva su reclamación
      - D-15, D-11
@@ -893,7 +893,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-02, NEED-04; BReq: —; P1
      - Con hallazgo (BRF-01, BRF-05)
      - Sin ejecución
-   * - Resultado · reclamación
+   * - Resultado · Propiedad de un resultado
      - BR-36
      - Importar o restaurar nunca concede propiedad de archivos
      - Resolución funcional 2026-11-26
@@ -920,7 +920,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-04 (hipótesis); BReq: —; P5
      - Con hallazgo (BRF-04, BRF-10)
      - Sin ejecución
-   * - Resultado · reclamación
+   * - Resultado · Propiedad de un resultado
      - BR-53
      - Un archivo existente solo se reemplaza por petición explícita y de forma atómica
      - D-22
@@ -929,7 +929,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-02; BReq: —; P1; principio 3 de la visión
      - Coherente
      - Sin ejecución
-   * - Perfil de acceso · credenciales
+   * - Perfil de acceso
      - BR-12
      - No se evaden los controles de los sitios; cookies y proxy solo como acceso legítimo del User
      - Decisión del Responsable 2026-11-26 (PO Tokens); D-1, D-7
@@ -938,7 +938,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-11, SH-07; BReq-07; P1; principio 6 de la visión
      - Con hallazgo (BRF-04, BRF-09)
      - Sin ejecución
-   * - Perfil de acceso · credenciales
+   * - Perfil de acceso
      - BR-34
      - Las credenciales nunca se guardan; solo su referencia
      - D-1, D-7
@@ -947,7 +947,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-11; BReq-07; P1
      - Con hallazgo (BRF-03)
      - Sin ejecución
-   * - Perfil de acceso · credenciales
+   * - Perfil de acceso
      - BR-35
      - Las credenciales se usan solo durante el job y se limpian siempre; el original del User no se escribe
      - D-1; ACL de Windows pendiente
@@ -956,7 +956,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-11; BReq-07; P1
      - Con hallazgo (BRF-01, BRF-02, BRF-03)
      - Sin ejecución
-   * - Perfil de acceso · red
+   * - Modo de acceso a la red
      - BR-40
      - Tres modos de acceso a la red con una precedencia fija
      - D-7
@@ -965,7 +965,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-11, NEED-07; BReq: —; P1
      - Con hallazgo (BRF-01, BRF-03)
      - Sin ejecución
-   * - Privacidad
+   * - Modo privado
      - BR-49
      - El modo privado no deja historial ni metadatos al terminar y conserva lo necesario para recuperar
      - Aprobada (2.6.0), delimitada en la 2.7.0; D-21
@@ -974,14 +974,14 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-07; BReq-07; P2
      - Coherente
      - Sin ejecución
-   * - Procedencia de la petición
+   * - Solicitud externa · Procedencia del job
      - BR-48
      - Una solicitud de otra aplicación es una petición de encolado más, sin reglas propias
      - Aprobada (2.6.0); ADR-0032
      - UC-02
      - Sin URL válida o con cancelación no se crea nada
      - Sin necesidad declarada (perfil P-E, hipótesis); BReq: —; P1
-     - Con hallazgo (BRF-04, BRF-10)
+     - Con hallazgo (BRF-04, BRF-10, BRF-11)
      - Sin ejecución
    * - Suscripción de contenido
      - BR-50
@@ -992,7 +992,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-01 (inferida); BReq: —; P1
      - Coherente
      - Sin ejecución
-   * - Dependencia multimedia
+   * - Dependencias multimedia (sin entrada en el diccionario)
      - BR-44
      - Las dependencias no cambian con trabajo en curso ni solas; solo versiones cualificadas
      - D-8
@@ -1001,7 +1001,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - NEED-10, NEED-03; BReq-03; P4
      - Con hallazgo (BRF-01)
      - Sin ejecución
-   * - Canal de distribución
+   * - Actualización de la aplicación
      - BR-51
      - Cada canal tiene su perfil; actualizar no pierde trabajo ni datos
      - Aprobada (2.6.0); R-35; ADR-0034
@@ -1029,7 +1029,7 @@ Agrupadas por el concepto del :ref:`modelo conceptual vigente <analysis-domain-m
      - Con hallazgo (BRF-04); dependiente (D-28)
      - Sin ejecución
 
-**Recuento del examen:** 55 reglas examinadas: 18 coherentes, 34 con algún hallazgo, 1 divergente (BR-13) y 2 solo dependientes de una medición (BR-28, BR-43); 11 tienen alguna dependencia (decisión pendiente, diseño o medición). Ninguna regla cambia de sección, tipo, estado ni identificador.
+**Recuento del examen:** 55 reglas examinadas: 17 coherentes, 35 con algún hallazgo, 1 divergente (BR-13) y 2 solo dependientes de una medición (BR-28, BR-43); 11 tienen alguna dependencia (decisión pendiente, diseño o medición). Ninguna regla cambia de sección, tipo, estado ni identificador. *Segunda asignación de la 1.4.0:* BR-47 pasa de coherente a «con hallazgo» por BRF-11; BRF-11 y BRF-12 salen del diccionario y del modelo de comportamiento del dominio.
 
 .. _requirements-business-rules-63-hallazgos:
 
@@ -1108,6 +1108,18 @@ Cada hallazgo se mantiene como propuesta. «Tratamiento de identidad» aplica lo
      - BR-48 no tiene ninguna necesidad declarada (el perfil P-E de automatización es una hipótesis y no tiene ``NEED``); la operación «mover» de BR-52 no tiene flujo en ningún caso de uso
      - Proponer al coordinador una necesidad de automatización o declarar BR-48 justificada solo por ADR-0032; proponer el flujo de «mover» en UC-25 en la reconciliación de la 1.5.0
      - Sin cambio de identidad
+   * - BRF-11
+     - Término sin calificar (diccionario, DV-10; modelo conceptual, A-10)
+     - BR-46, BR-47, BR-48
+     - «Procedencia» designa aquí quién pidió el job (User, solicitud externa, suscripción); la visión 2.0 (principio 4) y NEED-05 usan la misma palabra para de qué contenido y de qué actividad procede un resultado. El diccionario separa «procedencia del job» (``job origin``) y «procedencia del resultado»
+     - Calificar como «procedencia del job» en BR-46 («**procedencia del job** (quién pidió el job…)», «la procedencia del job asigna una prioridad predeterminada…»), en BR-47 («identificador, procedencia del job, historial de sucesos») y en BR-48 («con la procedencia del job "solicitud externa"»)
+     - Corrección editorial: mismo identificador; no cambia ningún caso admitido
+   * - BRF-12
+     - Contradice otra autoridad (diccionario, DV-06)
+     - BR-29
+     - Los estados del resultado de BR-29 (en proceso, publicado, fallido, ausente, desaparecido después, no verificable) difieren de los del :ref:`análisis, §13.13 <requirements-requirements-analysis-1313-ciclo-de-vida-estados-elegibilidad-y-condiciones>` (no pedido, pedido obligatorio, pedido opcional, en proceso, publicado, fallido, ausente al consultar, no verificable). El §13.13 mezcla la obligatoriedad (atributo del resultado pedido) con el estado; su «no pedido» contradice la propia BR-29 («lo que no se pidió no es un resultado del job»); su «ausente al consultar» es el «desaparecido después» de BR-29, mientras que el «ausente» de BR-29 es un opcional no disponible. El :ref:`modelo de comportamiento, §1.4 <analysis-behavior-models-1-modelos-de-estados>` sigue a BR-29 (RT-01 a RT-09) y registra que ninguna regla dice cuándo un resultado es «no verificable» (RT-08, inferida)
+     - BR-29 es la autoridad de los estados: corregir el §13.13 del análisis para que remita a BR-29 y trate la obligatoriedad como atributo (propuesta de texto entregada al coordinador, autoridad ajena). Al dividir BR-29 (BRF-04), los estados pasan al modelo de comportamiento y la regla conserva la definición y la obligatoriedad. Pendiente de regla: cuándo un resultado es «no verificable»
+     - Sin cambio del texto de BR-29: mismo identificador. Enunciar la condición de «no verificable» sería un refinamiento si no admite casos nuevos
 
 **Lo que el examen no encontró:** ninguna directiva contradice la visión 2.0 en su contenido (las contradicciones son de redacción, BRF-02 y BRF-03); ninguna regla impone un modelo de organización del contenido (visión, §9); ninguna regla carece por completo de autoridad.
 
@@ -1116,7 +1128,7 @@ Cada hallazgo se mantiene como propuesta. «Tratamiento de identidad» aplica lo
 6.4 Reglas y modelo conceptual (1.4.0, §102)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Relación de cada concepto con las reglas que lo definen, lo restringen o expresan una invariante suya. Los conceptos marcados «sin concepto» no figuran en el :ref:`modelo conceptual vigente <analysis-domain-model-2-conceptos>`: se proponen al análisis del dominio, que decide si son conceptos, atributos o reglas. No toda regla produce un FR: las reglas definicionales (BR-01, BR-05, BR-08, BR-14, BR-29, BR-32) y las invariantes se aplican como condiciones de varios pasos, no como funciones.
+Relación de cada concepto con las reglas que lo definen, lo restringen o expresan una invariante suya. Los nombres siguen el :ref:`modelo conceptual <analysis-domain-model-2-conceptos>` y el :ref:`diccionario <analysis-domain-dictionary-3-terminos-del-dominio>` de la 1.4.0; de los seis grupos que la primera asignación marcó «sin concepto», tres tienen ya entrada (procedencia del job y conceptos del envío, modo privado, acceso comercial) y tres siguen sin ella (unidad de almacenamiento, credencial como entrada propia, dependencias multimedia): se mantienen como propuesta al análisis del dominio. No toda regla produce un FR: las reglas definicionales (BR-01, BR-05, BR-08, BR-14, BR-29, BR-32) y las invariantes se aplican como condiciones de varios pasos, no como funciones.
 
 .. list-table::
    :header-rows: 1
@@ -1134,7 +1146,7 @@ Relación de cada concepto con las reglas que lo definen, lo restringen o expres
      - BR-14
      - BR-04, BR-15, BR-19, BR-23, BR-30, BR-47
      - Estados ``PENDING``, ``RUNNING``, ``COMPLETED``, ``FAILED``, ``CANCELLED``, ``SKIPPED``; «aplazar no gasta intento ni falla» (BR-04, BR-15); «completado solo con todos los obligatorios» (BR-30)
-   * - Playlist y entrada
+   * - Playlist · Entrada de playlist (DC-04, DC-05)
      - —
      - BR-16, BR-20
      - Cancelar el padre cancela los hijos no terminados
@@ -1142,7 +1154,7 @@ Relación de cada concepto con las reglas que lo definen, lo restringen o expres
      - BR-32
      - BR-13, BR-47
      - Duplicado, variante y ampliación (BR-32); la identidad del job no cambia al modificar la petición (BR-47)
-   * - Download options
+   * - Opciones de obtención (de la Petición, DC-06)
      - —
      - BR-33
      - Fijadas al encolar
@@ -1150,7 +1162,7 @@ Relación de cada concepto con las reglas que lo definen, lo restringen o expres
      - BR-29, BR-38
      - BR-30, BR-52, BR-53
      - Estados del resultado (BR-29): en proceso, publicado, fallido, ausente, desaparecido, no verificable
-   * - Reclamación
+   * - Propiedad de un resultado (la reclamación es su mecanismo técnico)
      - BR-31
      - BR-17, BR-36, BR-53
      - «Ningún job toca un archivo que no escribió» (BR-17, BR-31); «importar o restaurar no concede propiedad» (BR-36); «purgar no borra archivos» (BR-18)
@@ -1162,7 +1174,7 @@ Relación de cada concepto con las reglas que lo definen, lo restringen o expres
      - BR-01, BR-05, BR-06, BR-08, BR-26, BR-27
      - BR-04, BR-09, BR-25, BR-28
      - Condición de la unidad frente a condición del job (BR-08, BR-27)
-   * - Perfil de descarga y de acceso
+   * - Perfil de descarga (DC-14) · Perfil de acceso (DC-15) · Modo de acceso a la red
      - BR-40
      - BR-12, BR-33, BR-34, BR-35
      - «Las credenciales nunca se persisten» (BR-34)
@@ -1178,31 +1190,31 @@ Relación de cada concepto con las reglas que lo definen, lo restringen o expres
      - BR-55
      - BR-55
      - Igualdad de petición no implica igualdad del resultado
-   * - Unidad de almacenamiento (sin concepto)
+   * - Unidad de almacenamiento (sin entrada; el diccionario la nombra dentro de «almacenamiento insuficiente»)
      - BR-08, BR-27
      - BR-09, BR-28
      - Condición de la unidad que detiene solo sus jobs
-   * - Credencial (sin concepto)
+   * - Credencial (sin entrada propia; el perfil de acceso la referencia)
      - —
      - BR-34, BR-35
      - Nunca persistida; copia limitada al job
-   * - Envío: procedencia, prioridad, orden, elegibilidad, disponibilidad (sin concepto)
+   * - Procedencia del job; prioridad, orden de la cola, elegibilidad (entradas del diccionario)
      - BR-46
      - BR-46, BR-48, BR-54
      - Un job no elegible no bloquea a los elegibles
-   * - Modo privado (sin concepto)
+   * - Modo privado (entrada del diccionario)
      - —
      - BR-49
      - No deja historial terminado
-   * - Dependencia multimedia (sin concepto)
+   * - Dependencias multimedia (sin entrada en el diccionario)
      - —
      - BR-44
      - No cambia con trabajo en curso
-   * - Acceso comercial (sin concepto)
+   * - Acceso comercial (DC-19)
      - —
      - BR-54
      - «El estado comercial no altera el trabajo del User»
 
-**Ambigüedad terminológica propuesta al análisis del dominio:** «procedencia» significa en BR-46 y BR-48 quién pidió el job (User, solicitud externa, suscripción), y en la visión 2.0 (principio 4) y en NEED-05 de qué contenido y de qué actividad procede un resultado. Son dos conceptos distintos con un mismo término.
+**Ambigüedad terminológica:** «procedencia» significa en BR-46, BR-47 y BR-48 quién pidió el job, y en la visión 2.0 (principio 4) y en NEED-05 de qué contenido y de qué actividad procede un resultado. El análisis del dominio la registra como ambigüedad abierta (A-10) y el diccionario separa los dos términos; la calificación de las reglas está propuesta en BRF-11.
 
 **Procesos (1.4.0, §102):** P1 (obtener) recibe las reglas de identidad, resultados y reclamación; P2 (operar la cola), las de ejecución; P3 (conservar y recuperar), las de condiciones externas y recuperación; P4 (entorno), BR-44 y BR-51; P5 (procesar y organizar), BR-52 y BR-55; P6 (acceso comercial), BR-54. **Objetivos:** ninguna regla se relaciona directamente con un objetivo; lo hace a través del BReq al que influye (20 reglas) o del caso de uso que restringe (las 55).
