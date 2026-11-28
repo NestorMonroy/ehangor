@@ -1,7 +1,7 @@
 # Modelo de verificación
 
 - **Responsabilidad:** inventariar los verificadores de ehangor y los candidatos, fijar los criterios con que se cualifican, analizar el contrato de veredictos, separar los niveles de verificación y convertir las lecciones aprendidas en controles.
-- **Estado:** instrucción ehangor 1.1.0 (§51 a §57), 2026-11-27; ampliado en la 1.1.1 (§76 a §80) con la política de evidencia (§9) y los controles de esta instrucción (§10). Los códigos de salida citados se **midieron** en este entorno con las versiones de `uv.lock`, salvo donde se indica. Ampliado en la 1.2.0 (§51 a §54, §82, §91, §94 a §100, §104, §105) con la infraestructura de verificación (§11).
+- **Estado:** instrucción ehangor 1.1.0 (§51 a §57), 2026-11-27; ampliado en la 1.1.1 (§76 a §80) con la política de evidencia (§9) y los controles de esta instrucción (§10). Los códigos de salida citados se **midieron** en este entorno con las versiones de `uv.lock`, salvo donde se indica. Ampliado en la 1.2.0 (§51 a §54, §82, §91, §94 a §100, §104, §105) con la infraestructura de verificación (§11), y en la 1.2.1 (§62 a §76, §108 a §116) con la lectura RST, la equivalencia Markdown-RST, los controles nuevos y la clasificación de las pruebas que dependen de ffmpeg (§12).
 - **Relación:** el caso de desarrollo fija las verificaciones obligatorias ([caso de desarrollo](../engineering/development-case.md)); este documento explica qué garantiza cada una y qué no.
 
 ## 1. Inventario de verificadores
@@ -12,13 +12,16 @@
 | `ruff check` | Lint, incluidas reglas de nombres | Propio (configuración) | Vigente, gate `lint` |
 | `mypy` (estricto) | Tipos | Propio (configuración) | Vigente, gate `types` |
 | `lint-imports` | Dependencias entre componentes | Propio (contratos de import-linter) | Vigente, gate `architecture` |
-| `tools/requirements/check_requirements_model.py` | Coherencia del modelo de requisitos, enlaces, identificadores, matrices generadas, diseño, plan, decisiones y trazabilidad | Propio | Vigente, gate `requirements`; la verificación de cumplimiento salió de él en la 1.2.0 |
+| `tools/requirements/check_requirements_model.py` | Coherencia del modelo de requisitos (especificaciones, identificadores, matrices generadas, diseño, plan, decisiones y trazabilidad), en Markdown o RST | Propio | Vigente, gate `requirements`; el cumplimiento salió en la 1.2.0 y los enlaces en la 1.2.1 |
+| `tools/requirements/requirements_sources.py` | Extracción de los artefactos del modelo desde la estructura común; comparación de dos raíces documentales | Propio (1.2.1) | Biblioteca de V2; orden de comparación bajo demanda (0, 1, 2) |
+| `tools/documentation/check_links.py` | Enlaces, anclas, etiquetas y términos en Markdown y RST, y `README.md` | Propio (1.2.1, separado de V2) | Vigente, gate `docs` |
+| `tools/documentation/check_report_identity.py` | Ningún informe narrativo identificado por versión o fecha | Propio (1.2.1, agente de registros) | Vigente, gate `docs` desde la 1.2.1 |
 | `tools/governance/check_compliance.py` | Matriz de cumplimiento de las instrucciones operativas | Propio (1.2.0, separado del anterior) | Vigente, gate `requirements` |
 | `sphinx-build -E -W --keep-going` | Construcción de la documentación, sin avisos propios | Propio (configuración) | Vigente, gate `docs` |
 | `pytest` | Pruebas del producto y de los verificadores | Propio | Vigente, gate `tests` |
 | `tools/verification/run_checks.py` | Las siete verificaciones en orden, con stop-on-error; un gate puede tener varios verificadores | Propio | Vigente |
 | `tests/populations.py` (con `tests/conftest.py`) | Conteo de pruebas por población, sin doble conteo | Propio (1.2.0) | Vigente; informa en cada ejecución de pytest |
-| `tools/repository/check_commit_message.py` | Mensajes de commit (Tim Pope) | Propio | Vigente, hook `commit-msg` |
+| `tools/repository/check_commit_message.py` | Mensajes de commit (Tim Pope; sin remolques desde la 1.2.1) | Propio | Vigente, hook `commit-msg`; 2 ante un archivo ilegible (1.2.1) |
 | `tools/repository/git_hooks.py` y `.githooks/` | Hooks `commit-msg` y `pre-push`; activación con `core.hooksPath` (1.2.0) | Propio | Vigente |
 | `tools/research/android_17_absence_searches.sh` | Búsquedas de ausencia reproducibles | Instrumento de investigación | Nuevo; no es un gate |
 | `tools/research/reference_inventory.py` | Correspondencia uno a uno de un inventario de referencia con el árbol de su commit | Instrumento de investigación (1.1.1) | Salidas 0, 1, 2; no es un gate |
@@ -191,8 +194,8 @@ Instrucción ehangor 1.2.0, §51 a §54, §82, §91 y §94 a §100. El contrato,
 | `lint` | Sin hallazgos de lint ni de nombres | `ruff check` | — | Ídem | Ídem |
 | `types` | Tipos estrictos en `ehangor`, `tests`, `scripts` y `tools` | `mypy` | — | Ídem | Ídem |
 | `architecture` | 14 contratos de dependencias | `lint-imports` | 5 en `tests/dependency_rules/` | Ídem | Ídem |
-| `requirements` | Consistencia documental del modelo de requisitos **y** de la matriz de cumplimiento | `check_requirements_model.py`, después `check_compliance.py` | 73 y 45 | Ídem | Ídem |
-| `docs` | Construcción sin avisos propios | `sphinx-build -E -W --keep-going` | 10 en `tests/documentation/` | Ídem | Ídem |
+| `requirements` | Consistencia documental del modelo de requisitos **y** de la matriz de cumplimiento | `check_requirements_model.py`, después `check_compliance.py` | 122 (`tests/tools/requirements/`) y 141 (`tests/tools/governance/`), medidas el 2026-11-28 en esta rama; en `2a7e964` eran 73 y 47 (corrección C5 de la auditoría: el texto decía «73 y 45») | Ídem | Ídem |
+| `docs` | Enlaces, disposición documental, ningún informe por versión y construcción sin avisos propios | `check_links.py`, `document_disposition.py` (sin `--output`), `check_report_identity.py`, después `sphinx-build -E -W --keep-going` (1.2.1) | 14, 9, 9 y 20 en `tests/documentation/` | Ídem | Ídem |
 | `tests` | Pruebas satisfactorias | `pytest` | 17 de poblaciones y 4 de la guarda de datos reales | Ídem y conteo por población | Ídem |
 
 **Orquestador:** `tools/verification/run_checks.py`; un gate ejecuta sus verificadores en orden y se detiene en el primero que falla. **Política:** las siete antes de publicar (hook `pre-push`) y en el clon limpio de cierre; durante el trabajo, verificaciones acotadas (§5). Siguen siendo siete: la separación del verificador de cumplimiento no añadió un gate, y una prueba comprueba que `check_compliance` aparece una sola vez entre todos los gates.
@@ -203,10 +206,10 @@ Instrucción ehangor 1.2.0, §51 a §54, §82, §91 y §94 a §100. El contrato,
 
 | Verificador | Responsabilidad | Población esperada | Encontrada y examinada | Exclusiones | Configuración | Limitaciones | Resultado |
 |---|---|---|---|---|---|---|---|
-| `check_requirements_model.py` | Consistencia del modelo de requisitos | Markdown de la raíz documental y `README.md`; especificaciones; catálogos | 220 documentos Markdown + `README.md`; 41 especificaciones; definidos 43 UC (41 especificaciones y 2 retirados del modelo), 55 BR, 76 SUP, 28 D, 42 R, 133 FR de 213 pasos básicos | 11 enlaces rotos del material de terceros, informados sin fallar | `--documentation-root` (por defecto `docs/source`) | Estructura, no significado; enlaces, plan y decisiones aún dentro (inventario, §6) | OK, código 0 |
+| `check_requirements_model.py` | Consistencia del modelo de requisitos | Documentos Markdown o RST de la raíz documental; especificaciones; catálogos (1.2.1) | 41 especificaciones; definidos 43 UC (41 especificaciones y 2 retirados del modelo), 55 BR, 76 SUP, 28 D, 42 R, 133 FR de 213 pasos básicos | 11 enlaces rotos del material de terceros, informados sin fallar | `--documentation-root` (por defecto `docs/source`) | Estructura, no significado; plan y decisiones en módulos propios; enlaces en `check_links.py` (1.2.1) | OK, código 0 |
 | `check_compliance.py` | Consistencia de la matriz de cumplimiento | Todas las obligaciones de las instrucciones entregadas | 406 obligaciones individuales de 4 instrucciones (1.0.0 a 1.2.0), todas aplicables, más 33 apartados sin obligación propia y 27 reiterados en la tabla de correspondencia | — | Ídem | No descubre obligaciones de una instrucción ni juzga si la evidencia citada basta; solo exige que exista | OK, código 0 |
 | `run_checks.py` | Orquestación | 7 gates, 8 verificadores | Los ejecutados hasta el primer fallo | Los no ejecutados se listan (`not_run`) | `CHECKS` | — | Código del primer fallo |
-| `pytest` | Pruebas | `tests/` con `-m "not windows and not network"` | 777 recogidas: 760 satisfactorias, 2 omitidas, 15 deseleccionadas | 10 `windows`, 5 `network`, todas del producto | `pyproject.toml` | Sin Windows real ni red externa | Código 0 |
+| `pytest` | Pruebas | `tests/` con `-m "not windows and not network"` | 1021 recogidas: 1004 satisfactorias, 2 omitidas, 15 deseleccionadas (esta rama, 2026-11-28; en el cierre de la 1.2.0, 802 / 787 / 0 / 15; corrección C5: el texto decía 777 / 760) | 10 `windows`, 5 `network`, todas del producto | `pyproject.toml` | Sin Windows real ni red externa | Código 0 |
 
 ### 11.3 Contrato de veredictos (§94)
 
@@ -247,6 +250,12 @@ Cada corrección se anuló temporalmente en el árbol de trabajo, se ejecutó la
 | Población de pytest en el registro | No se pasa `--population-summary` | 1 de 7 falló | 7 |
 | Rama en el registro | `branch` siempre nulo | 1 de 7 falló | 7 |
 
+| Tabla de correspondencia aceptada por `check_compliance.py` (cambio de comportamiento hecho dentro del merge `2a8922c`) | `correspondence()` anulada | 2 de 2 parametrizaciones de la prueba nueva fallaron y la matriz real dio 60 problemas (33 + 27 apartados de la tabla) | Medido por la auditoría de la 1.2.1 fuera del árbol (corrección C6); no se había registrado |
+| `check_report_identity.py` (1.2.1, agente de registros) | Ignorar la versión; ignorar el término; sin filtro de extensión; sin rechazo con código 2; sin exclusión de terceros | 3, 1, 3, 2 y 1 de 9 pruebas fallaron | 9 correctas (medido por su responsable; registrado aquí a petición de la coordinación) |
+| Reglas R1 a R18 del verificador de cumplimiento (1.2.1, §96; agente de obligaciones) | Cada regla anulada por separado | Fallo previo: 50 problemas con la matriz anterior; cada regla anulada hace fallar entre 2 y 8 pruebas; sobre la matriz real, I120-05a `NONCOMPLIANT` falla por AC-01 y sin la tabla de cambios hay 7 referencias ausentes | 141/141 (medido por su responsable) |
+
+**Regla (desde la 1.2.1):** un commit de integración (merge) no cambia comportamiento. Si al resolver un merge hace falta cambiar código, el cambio va en un commit propio, antes o después del merge, con su prueba y su control de anulación registrado aquí; el cuerpo del merge nombra los archivos en conflicto. El caso de `2a8922c` es el antecedente.
+
 La anulación de la reescritura mostró una ceguera: las pruebas del verificador del modelo no detectaban que `--write` destruyera el texto fuera de las marcas. Las pruebas directas de `generated_sections.py` la cubren ahora.
 
 ### 11.7 Raíz documental configurable (§91)
@@ -272,3 +281,118 @@ Orden reproducible: `uv run pytest --population-summary=RUTA` (o `run_checks.py 
 Condiciones: las 15 deseleccionadas son del producto (10 `windows`, 5 `network`); las 2 omitidas son las de la build gestionada de ffmpeg, que este árbol no ha obtenido. En `cf43cf5` se recogían 706 (689 satisfactorias, 2 omitidas, 15 deseleccionadas); las 561 del producto son las mismas. **Las 760 satisfactorias no son evidencia del comportamiento del producto: lo son 544.**
 
 No se mide todavía: el nivel (unitaria, integración, aceptación), porque ninguna prueba lo declara y asignarlo exigiría clasificar cada una, no deducirlo; los experimentos, que por diseño no tienen pruebas (población 0); y la plataforma Windows, que se mide en la campaña. El número de pruebas no es cobertura ni porcentaje de requisitos satisfechos.
+
+## 12. Lectura RST, equivalencia y controles (1.2.1)
+
+Instrucción ehangor 1.2.1, §62 a §76 y §108 a §116. La separación de responsabilidades, qué lee cada mecanismo, la cualificación por mecanismo y los límites están en el [inventario de mecanismos, §12](../engineering/mechanism-inventory.md#12-infraestructura-de-lectura-rst-121-62-a-76). Cifras medidas el 2026-11-28 en Linux, rama `ws/engineering`, con las versiones de `uv.lock`.
+
+### 12.1 Veredictos de la lectura (§70, §71)
+
+| Situación | Veredicto | Por qué |
+|---|---|---|
+| Falta README, la raíz, el directorio de especificaciones, el modelo o un catálogo (BR, SUP, análisis, riesgos) | `REFUSED` (2) | No hay población que medir. Antes, la falta de un catálogo terminaba con una traza y código 1 (medido sobre `267451a`) |
+| Un artefacto en dos formatos, o solo con un sufijo no reconocido | 2 | No se sabe cuál es el canónico (§74) |
+| Aviso o error de docutils, directiva o rol desconocido, `include` ausente, marca de inicio repetida, tabla consumida no uniforme | 2 | El documento no se entendió: no se da por leído |
+| Población esperada vacía: especificaciones, pasos básicos, BR, SUP, D o R | 2 | Un lector que no reconoce las estructuras no puede devolver «0 problemas» |
+| Especificación sin título o Estado, con título distinto del archivo, flujo básico sin pasos, marca de estado inválida | `FAIL` (1) | Defecto demostrado del documento. Antes: traza y 1, defecto en cascada sin el motivo, o ningún aviso |
+| Fixture RST con el verificador de `267451a` | 2 («no use case specification») | El verificador anterior no leía RST: la brecha del §62 |
+
+### 12.2 Equivalencia Markdown-RST (§69, §73)
+
+Fixtures en `tests/tools/requirements/fixtures/`: `markdown/` (raíz `docs/source`, 17 documentos y `README.md`) y `rst/` (raíz `doc`, 17 documentos, un archivo incluido y `README.md`), con 3 UC (aceptado, candidato y retirado), 7 flujos alternativos y de excepción con los seis estados y los sufijos, 6 pasos, 3 criterios, BR en cuatro secciones, SUP con estado, 2 decisiones, un riesgo, relaciones con un rango de UC, tablas de diseño, plan de E3 con los cinco estados de planificación, registro de decisiones, hoja de ruta y las tres vistas generadas. Comparación de representaciones (`requirements_sources.snapshot`), no de texto ni de HTML:
+
+| Caso | Pruebas |
+|---|---|
+| Cada fixture es un modelo coherente; mismas poblaciones | 3 |
+| Representación Markdown igual a la esperada (identificadores, procedencia, estados, pasos, flujos, criterios, FR, reglas por sección, relaciones, registro, horizontes) | 1 |
+| Representación RST equivalente a la Markdown (0 diferencias) | 1 |
+| La orden de comparación da 0 con fixtures equivalentes y 1 ante cada diferencia (estado, texto de un paso, relación) | 4 |
+| Vistas: escribir dos veces da lo mismo y reproduce el fixture, en cada formato; RST con `list-table` entre comentarios; mismas celdas en los dos formatos; vista RST generada desde fuentes Markdown | 5 |
+| Documentación real: ningún flujo, paso ni criterio perdido frente a un conteo del texto; poblaciones esperadas no vacías | 1 |
+| Lectores: misma estructura del mismo documento en los dos formatos | 2 (y 12 más de los lectores) |
+
+Población real: diferencial de toda la extracción entre `267451a` y esta rama sobre `docs/source`: idéntica (inventario, §12.3).
+
+### 12.3 Casos negativos (§70)
+
+| Defecto | Markdown | RST | Veredicto |
+|---|---|---|---|
+| Documento ausente | Sí | Sí | 2 |
+| Población vacía (especificaciones; catálogo de riesgos) | Sí | Sí | 2 |
+| Identificador duplicado | Sí | Sí | 1 |
+| Identificador modificado (título distinto del archivo) | Sí | Sí | 1 |
+| Estado desconocido (flujo; decisión) | Sí | Sí | 1 |
+| Referencia rota (identificador; `:ref:`, `:doc:`, `:term:`; enlace Markdown a un documento convertido) | Sí | Sí | 1 |
+| Campo obligatorio ausente (Estado) | Sí | Sí | 1 |
+| Flujo incompleto (flujo básico sin pasos; flujo básico en viñetas en RST; marca con comillas simples en RST) | Sí | Sí | 1 |
+| Relación incorrecta (UC sin capacidad; flujo planificado inexistente) | Sí | Sí | 1 |
+| Tabla inválida (separador incompleto; `list-table` no uniforme) | Sí | Sí | 2 |
+| Etiqueta duplicada (en un documento; en dos documentos) | — | Sí | 2; 1 |
+| Formato no reconocido; artefacto en dos formatos; UC en dos formatos | Sí | Sí | 2; 2; 1 |
+| Error de interpretación (marca repetida; directiva desconocida; `include` ausente) | Sí | Sí | 2 |
+
+Pruebas: 36 en `test_rst_negative_cases.py`, 9 negativas en `test_check_links.py`, 4 en `test_document_readers.py` y 7 de construcción RST (referencia, etiqueta, navegación, huérfano, inclusión, término, recurso) en `test_documentation_build.py`.
+
+### 12.4 Controles de anulación (§111)
+
+Cada pieza nueva se anuló en el árbol de trabajo con un guion fuera del repositorio, se ejecutó la suite afectada y se restauró; ninguna expectativa se cambió.
+
+| Pieza | Anulación | Falló | Restaurado |
+|---|---|---|---|
+| El lector RST rehúsa ante avisos de docutils | Avisos ignorados | 9 de 62 | 62 |
+| `include` resuelto | `file_insertion_enabled` desactivado | 9 de 29 | 29 |
+| Regiones entre comentarios RST | Comentarios ignorados | 8 de 36 | 36 |
+| La marca de estado RST es un literal | Cualquier segmento vale | 1 de 107 | 107 |
+| Población esperada vacía rehúsa | Comprobación desactivada | 2 de 36 | 36 |
+| Título igual al archivo | Desactivada | 2 de 36 | 36 |
+| Flujo básico con pasos | Desactivada | 3 de 36 | 36 |
+| Tablas consumidas uniformes | Desactivada | 1 de 36 | 36 |
+| Un formato por artefacto | Desactivada | 2 de 50 | 50 |
+| Formato no reconocido | Desactivada | 3 de 50 | 50 |
+| Comparación estructural | Toda hoja se da por igual | 2 de 15 | 15 |
+| Marcas RST de las vistas | Marcas Markdown en RST | 6 de 37 | 37 |
+| Formato de la vista por el sufijo | Siempre Markdown | 6 de 37 | 37 |
+| Etiqueta única entre documentos | Desactivada | 1 de 12 | 12 |
+| `:ref:` comprobado | Desactivado | 1 de 12 | 12 |
+| El gate `docs` ejecuta `check_links` | Gate solo con Sphinx | 1 de 8 | 8 |
+| El gate `docs` ejecuta disposición e informes | Gate sin ellos | 1 de 8 | 8 |
+| `conf.py` lee `.rst` | Solo `.md` | 10 de 20 | 20 |
+| D1 mide referencias RST | Desactivado | 1 de 9 | 9 |
+| Clasificación de ffmpeg | Ninguna prueba depende | 2 de 20 | 20 |
+| Mensaje de commit ilegible da 2 | Excepción no capturada | 2 de 13 | 13 |
+| Remolques rechazados | Desactivado | 4 de 13 | 13 |
+
+Fallo previo: el verificador de `267451a` rehúsa el fixture RST (2, población vacía), termina con traza y 1 ante un Estado ausente o un catálogo ausente, y no informa del motivo de un identificador modificado.
+
+### 12.5 Poblaciones de pruebas (§108, §143)
+
+Orden: `uv run pytest -q -p no:cacheprovider --population-summary=RUTA` sobre esta rama (código 0, 171 s).
+
+| Población | Collected | Passed | Failed | Skipped | Deselected | Errors |
+|---|---:|---:|---:|---:|---:|---:|
+| Producto | 561 | 544 | 0 | 2 | 15 | 0 |
+| Verificadores | 135 | 135 | 0 | 0 | 0 | 0 |
+| Gobernanza | 169 | 169 | 0 | 0 | 0 | 0 |
+| Documentación | 113 | 113 | 0 | 0 | 0 | 0 |
+| Herramientas | 19 | 19 | 0 | 0 | 0 | 0 |
+| Infraestructura de pruebas | 24 | 24 | 0 | 0 | 0 | 0 |
+| **Total sin duplicación** | **1021** | **1004** | **0** | **2** | **15** | **0** |
+
+Las 561 del producto son las mismas que en `cf43cf5` y en el cierre de la 1.2.0 (544, 2 y 15). El crecimiento es de infraestructura (lectores, equivalencia, negativos, gobernanza), no cobertura del producto.
+
+### 12.6 FFmpeg (§116)
+
+Una prueba depende de ffmpeg si usa un accesorio que ejecuta ffmpeg o ffprobe (`dash_manifest_url`, `webm_dash_manifest_url`, `stream_types`) o comprueba la build gestionada (cinco pruebas de `test_managed_ffmpeg_build.py`). `tests/conftest.py` les pone el marcador `ffmpeg` (registrado en `pyproject.toml`), que clasifica y permite `-m ffmpeg`, sin deseleccionar; el resumen de poblaciones las cuenta aparte con todos sus resultados.
+
+| Situación | Dependientes | Passed | Skipped | Deselected |
+|---|---:|---:|---:|---:|
+| Sin la build gestionada (árbol limpio) | 12 | 6 | 2 | 4 |
+| Con la build obtenida por `scripts/acquire_ffmpeg.py` | 12 | 8 | 0 | 4 |
+
+Las 2 omitidas sin build son `test_obtained_build_has_exactly_the_files_of_the_manifest` y `test_obtained_license_is_the_lgpl_of_the_build` (causa: la build no está en `third_party/ffmpeg/<build>/`). Las 4 deseleccionadas son 3 `windows` (ejecutar los binarios de Windows) y 1 `network`. Las 6 que pasan usan el ffmpeg del `PATH` de Linux.
+
+**Adquisición reproducible:** `uv run python -m scripts.acquire_ffmpeg` (2026-11-28, esta rama): descargó la build de la URL fechada del manifiesto, comprobó el SHA-256 del zip y de cada archivo, código 0; una segunda ejecución informó «already present and verified», código 0; `git status --ignored` la mostró ignorada. Después se borró (149 MB) para medir el árbol limpio. Es adquisición reproducible, no ejecución nativa en Windows: las 3 pruebas `windows` siguen sin ejecutarse.
+
+### 12.7 Configuración examinada y publicación (§112, §113)
+
+La política de identidad de configuraciones (commit examinado, commit de evidencia, commit de publicación) está en el [registro de ejecuciones, §3](../project-management/execution-register.md#3-identidad-de-configuraciones-y-evidencia-posterior); aquí no se repite. Cuando el commit publicado difiere del examinado, la verificación de la diferencia sigue la tabla de su §3.2: se identifica el diff, se clasifica (código, documentación, evidencia) y se repiten las verificaciones que ese tipo de cambio afecta; un cambio documental o solo de evidencia exige los verificadores documentales (gates `requirements` y `docs`), y cualquier cambio de código o de herramientas, las siete. **Desde la 1.2.1 una prueba lee el contenido real de `docs/source/requirements/`** (`test_the_real_documentation_is_read_without_losing_any_item`), así que un cambio documental en esa carpeta repite también `pytest tests/tools/requirements/test_markdown_rst_equivalence.py`; la corrección de la fila documental del registro se propone a su responsable. El hook `pre-push` sigue ejecutando las siete sobre el HEAD que se publica.
