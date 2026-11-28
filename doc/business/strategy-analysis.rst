@@ -180,7 +180,7 @@ ADR-0037 registra el paso a ehangor como decisión del Responsable; **ningún do
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - **Restricciones del Responsable:** no evadir controles, bloqueos ni restricciones geográficas de los sitios (2026-11-26); no ejecutar comandos o scripts arbitrarios del sistema; clonación de voz fuera del dominio (``7dc9842``).
-- **Restricciones técnicas vigentes:** las de las decisiones de arquitectura (plataforma inicial ADR-0004 y ADR-0032; dependencias fijadas ADR-0002 y ADR-0018; instalación ADR-0003; licencia ADR-0007; ubicación de la build multimedia ADR-0038 y su sucesora). No forman parte de la visión del producto.
+- **Restricciones técnicas vigentes:** las de las decisiones de arquitectura (plataforma inicial ADR-0004 y ADR-0032; dependencias fijadas ADR-0002 y ADR-0018; instalación ADR-0003; licencia ADR-0007; ubicación de la build multimedia ADR-0038 y ADR-0039). No forman parte de la visión del producto.
 - **Supuestos:** los del :ref:`gobierno, §7.1 <project-management-governance-71-supuestos>` y los de §7 de este documento.
 
 .. _business-strategy-analysis-4-estado-futuro:

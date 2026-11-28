@@ -30,7 +30,7 @@ folder "ffmpeg_discovery" as FfmpegDiscovery
 folder "jobs" as Jobs <<focal>>
 folder "configuration" as Configuration
 folder "yt_dlp 2026.11.23" as YtDlpLibrary <<external>>
-artifact "third_party/ffmpeg (build gestionada)" as ManagedFfmpeg <<external>>
+artifact "datos del usuario: ehangor/ffmpeg (build gestionada)" as ManagedFfmpeg <<external>>
 
 CommandLine ..> JobQueue
 CommandLine ..> Diagnostics

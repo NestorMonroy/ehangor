@@ -55,7 +55,7 @@ Qué se toma de yt-dlp y de FFmpeg, y qué no
    ├── uv.lock
    ├── README.md
    ├── LICENSE                            The Unlicense; ffmpeg conserva su LGPL (ADR-0038)
-   ├── third_party/ffmpeg/SOURCE.md       Manifiesto de la build; la build obtenida se ignora (ADR-0038)
+   ├── third_party/ffmpeg/SOURCE.md       Manifiesto de la build; la build se instala en los datos del usuario (ADR-0038, ADR-0039)
    ├── doc/
    ├── tests/                             Mismos paquetes que el código (tests/jobs/, tests/job_queue/…)
    │   └── doubles/                       Dobles de los contratos

@@ -185,7 +185,7 @@ Cada exclusión está cualificada en el :ref:`análisis, §12 <requirements-requ
 
 - **Supuestos:** U-01 a U-05 del :ref:`análisis estratégico, §7 <business-strategy-analysis-7-supuestos-e-incertidumbres>` y los del :ref:`gobierno, §7.1 <project-management-governance-71-supuestos>`.
 - **Restricciones del producto:** las del §9.
-- **Restricciones técnicas vigentes:** plataforma inicial, dependencias fijadas, instalación, licencia, recursos mínimos y ubicación de la build multimedia, cada una en su decisión de arquitectura (ADR-0002, ADR-0003, ADR-0004, ADR-0007, ADR-0008, ADR-0018, ADR-0032, ADR-0038 y sus sucesoras; :doc:`registro de decisiones </architecture/decisions/index>`). La visión no las repite para no depender de las tecnologías actuales.
+- **Restricciones técnicas vigentes:** plataforma inicial, dependencias fijadas, instalación, licencia, recursos mínimos y ubicación de la build multimedia, cada una en su decisión de arquitectura (ADR-0002, ADR-0003, ADR-0004, ADR-0007, ADR-0008, ADR-0018, ADR-0032, ADR-0038 y ADR-0039; :doc:`registro de decisiones </architecture/decisions/index>`). La visión no las repite para no depender de las tecnologías actuales.
 
 .. _product-vision-7-criterios-de-exito:
 

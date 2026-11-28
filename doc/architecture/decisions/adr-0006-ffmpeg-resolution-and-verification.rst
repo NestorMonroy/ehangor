@@ -7,6 +7,7 @@ ADR-0006: Resolución y verificación de ffmpeg
 :Estado: Aceptada
 :Fecha: 2026-11-22
 :Nota: en ehangor, el segundo paso es la build gestionada de ``third_party/ffmpeg/<build>/``, verificada contra su manifiesto, y el mensaje de un archivo que falta indica ``scripts.acquire_ffmpeg`` (:doc:`ADR-0038 </architecture/decisions/adr-0038-ffmpeg-outside-the-repository>`).
+:Nota: la build gestionada se instala en los datos del usuario (``<datos>/ehangor/ffmpeg/<build>/``), fuera del árbol del repositorio (:doc:`ADR-0039 </architecture/decisions/adr-0039-ffmpeg-build-in-user-data-directory>`); el orden de la búsqueda no cambia.
 :Nota: el comando ``doctor`` se llama ``diagnose`` desde :doc:`ADR-0014 </architecture/decisions/adr-0014-use-case-structure-and-vocabulary>`.
 
 Contexto

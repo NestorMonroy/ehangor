@@ -18,8 +18,9 @@ config.toml
 .coverage
 htmlcov/
 
-# Build de ffmpeg obtenida con scripts/acquire_ffmpeg.py (ADR-0038): solo el
-# manifiesto se versiona.
+# La build de ffmpeg se instala fuera del repositorio (ADR-0039); solo el
+# manifiesto se versiona. La regla queda como protección: impide versionar
+# por error una build que siga en la ubicación anterior (ADR-0038).
 /third_party/ffmpeg/*/
 
 # Construcción de la documentación (tools/verification/run_checks.py, verificación docs)

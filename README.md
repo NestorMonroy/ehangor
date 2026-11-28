@@ -21,7 +21,7 @@ Verificación del entorno (UC-01):
 uv run ehangor diagnose
 ```
 
-`scripts.acquire_ffmpeg` obtiene la build de ffmpeg fijada en [`third_party/ffmpeg/SOURCE.md`](third_party/ffmpeg/SOURCE.md) desde su URL fechada, comprueba el SHA-256 del zip y de cada archivo y la deja en `third_party/ffmpeg/<build>/`, fuera del control de versiones ([ADR-0038](doc/architecture/decisions/adr-0038-ffmpeg-outside-the-repository.rst)). Esa build es de Windows; en otro sistema se usa el ffmpeg del `PATH`, y también se puede configurar `ffmpeg_path`.
+`scripts.acquire_ffmpeg` obtiene la build de ffmpeg fijada en [`third_party/ffmpeg/SOURCE.md`](third_party/ffmpeg/SOURCE.md) desde su URL fechada, comprueba el SHA-256 del zip y de cada archivo y la instala fuera del repositorio, en los datos del usuario: `%LOCALAPPDATA%\ehangor\ffmpeg\<build>\` en Windows y `$XDG_DATA_HOME/ehangor/ffmpeg/<build>/` (por omisión `~/.local/share/...`) en otros sistemas ([ADR-0038](doc/architecture/decisions/adr-0038-ffmpeg-outside-the-repository.rst), [ADR-0039](doc/architecture/decisions/adr-0039-ffmpeg-build-in-user-data-directory.rst)). Solo el manifiesto se versiona. Esa build es de Windows; en otro sistema se usa el ffmpeg del `PATH`, y también se puede configurar `ffmpeg_path`, que tiene prioridad sobre la build. Una build que quede en la ubicación anterior, `third_party/ffmpeg/<build>/`, ya no se usa: la obtención lo avisa y se puede borrar.
 
 ## Uso
 

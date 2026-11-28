@@ -8,6 +8,7 @@ ADR-0038: ffmpeg fuera del repositorio, obtenido y verificado contra un manifies
 :Fecha: 2026-11-27
 :Autoridad: instrucción operativa ehangor 1.0.0, §66 a §73, emitida por el Responsable.
 :Reemplaza: :doc:`ADR-0005 </architecture/decisions/adr-0005-vendored-ffmpeg-lgpl-shared>` (elige su opción C, antes descartada).
+:Nota: la ubicación de la build obtenida (``third_party/ffmpeg/<build>/``, apartado «Ubicación» de la decisión) la ajusta :doc:`ADR-0039 </architecture/decisions/adr-0039-ffmpeg-build-in-user-data-directory>`: la build se instala en los datos del usuario, fuera del árbol del repositorio. El resto de esta decisión sigue vigente.
 :Ajusta: :doc:`ADR-0006 </architecture/decisions/adr-0006-ffmpeg-resolution-and-verification>` (el segundo paso de la búsqueda), :doc:`ADR-0007 </architecture/decisions/adr-0007-project-license-unlicense>` (la excepción de licencia ya no cubre contenido del repositorio), :doc:`ADR-0018 </architecture/decisions/adr-0018-ffmpeg-build-selection>` (la build elegida no cambia; cambia dónde vive) y :doc:`ADR-0020 </architecture/decisions/adr-0020-repository-branching-and-lfs>` (Git LFS deja de usarse).
 
 Contexto

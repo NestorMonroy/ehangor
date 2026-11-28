@@ -362,8 +362,8 @@ Restricciones de diseño e implementación (+)
      - yt-dlp 2026.11.23 como librería (antes 2026.10.26; ver el seguimiento de ADR-0002); solo los módulos ``yt_dlp_*`` lo importan
      - :doc:`ADR-0002 </architecture/decisions/adr-0002-pinned-yt-dlp-version>`, :doc:`ADR-0017 </architecture/decisions/adr-0017-ffmpeg-inspired-public-api-and-dependency-graph>`
    * - SUP-C03
-     - ffmpeg 9.0 LGPL compartido, build fijada en ``third_party/ffmpeg/SOURCE.md``, obtenida de su URL fechada y verificada por SHA-256 fuera del control de versiones (revisado por ADR-0038; antes, incluido en ``vendor/ffmpeg/`` con Git LFS)
-     - :doc:`ADR-0018 </architecture/decisions/adr-0018-ffmpeg-build-selection>`, :doc:`ADR-0038 </architecture/decisions/adr-0038-ffmpeg-outside-the-repository>`
+     - ffmpeg 9.0 LGPL compartido, build fijada en ``third_party/ffmpeg/SOURCE.md``, obtenida de su URL fechada y verificada por SHA-256 fuera del control de versiones (revisado por ADR-0038; antes, incluido en ``vendor/ffmpeg/`` con Git LFS) e instalada fuera del árbol del repositorio, en los datos del usuario (ADR-0039)
+     - :doc:`ADR-0018 </architecture/decisions/adr-0018-ffmpeg-build-selection>`, :doc:`ADR-0038 </architecture/decisions/adr-0038-ffmpeg-outside-the-repository>`, :doc:`ADR-0039 </architecture/decisions/adr-0039-ffmpeg-build-in-user-data-directory>`
    * - SUP-C04
      - Persistencia en SQLite; solo el proceso de ``run`` cambia el estado de los jobs
      - :doc:`ADR-0010 </architecture/decisions/adr-0010-sqlite-persistent-queue>`

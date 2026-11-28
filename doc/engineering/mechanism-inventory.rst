@@ -296,13 +296,13 @@ Módulos de apoyo: ``tests/real_environment_guard.py`` y ``tests/doubles/`` (en 
      - Uso del producto
      - Vigente; fuera del alcance de este inventario salvo su identificación
    * - S1
-     - Obtener y verificar la build gestionada de ffmpeg (ADR-0038)
-     - ``python -m scripts.acquire_ffmpeg [--archive ZIP]``
+     - Obtener y verificar la build gestionada de ffmpeg (ADR-0038) e instalarla fuera del repositorio (ADR-0039)
+     - ``python -m scripts.acquire_ffmpeg [--archive ZIP] [--manifest SOURCE.md] [--directory CARPETA]``
      - Usuario (README, UC-01), mensajes del producto (``ffmpeg_discovery``), S2, ``tests/ffmpeg_discovery/test_managed_ffmpeg_build.py``
      - ``ehangor.command_line.composition_root``, ``ehangor.ffmpeg_discovery.file_system_ffmpeg_locator``, ``ehangor.ffmpeg_discovery.managed_build``; ``urllib``, ``zipfile``, ``hashlib``
      - ``third_party/ffmpeg/SOURCE.md``
      - Cualquiera; la build es de Windows
-     - Una vez por clon
+     - Una vez por usuario y máquina (ADR-0039)
      - Vigente
    * - S2
      - Ejecutar la campaña de validación en Windows identificada por commit
@@ -566,11 +566,11 @@ Módulos de apoyo: ``tests/real_environment_guard.py`` y ``tests/doubles/`` (en 
      - Duplicaciones
    * - S1
      - Manifiesto; zip descargado o ``--archive``
-     - ``third_party/ffmpeg/<build>/`` (excluido de Git)
+     - ``<datos del usuario>/ehangor/ffmpeg/<build>/``, fuera del repositorio (ADR-0039); rechaza un destino que, resuelto, cae dentro del proyecto
      - Red (URL fechada)
-     - 0 lista; 1 no coincide; 2 ilegible o sin descarga
+     - 0 lista; 1 no coincide; 2 ilegible, sin descarga o destino dentro del repositorio
      - Build verificada por SHA-256
-     - 12 en ``tests/scripts/``; 10 en ``tests/ffmpeg_discovery/test_managed_ffmpeg_build.py`` (4 deseleccionadas, 2 omitidas sin build)
+     - 17 en ``tests/scripts/`` (12 hasta la 1.3.0; 5 añadidas por ADR-0039); 8 de ubicación en ``tests/command_line/test_ffmpeg_locations.py``; 10 en ``tests/ffmpeg_discovery/test_managed_ffmpeg_build.py`` (4 deseleccionadas, 2 omitidas sin build)
      - Importa módulos internos del producto, no su API pública (import-linter no examina ``scripts/``)
      - El manifiesto también lo lee el producto (``recorded_checksums``): se reutiliza, no se duplica
    * - S2
@@ -813,7 +813,7 @@ Módulos de apoyo: ``tests/real_environment_guard.py`` y ``tests/doubles/`` (en 
      - ``doc/quality/experiments/``
    * - Artefactos generados
      - Secciones entre marcadores, sitio, builds
-     - Secciones comprobadas por V2 y V3; ``docs/build/`` y ``third_party/ffmpeg/<build>/`` excluidos
+     - Secciones comprobadas por V2 y V3; ``docs/build/`` excluido; la build de ffmpeg, fuera del repositorio (ADR-0039)
 
 **Gestión operativa (§49).** Necesidades reales comprobadas: frontera de continuación y pendientes (cubiertas por el :doc:`plan de continuidad </project-management/continuity-plan>`), coordinación de trabajo paralelo (ramas de :doc:`repositorio </project-management/repository-branches>`), registro de ejecuciones (registro de V1 y evidencia versionada). No se encontró una necesidad de sesiones, identidad de ejecutores, asignación o recuperación que los mecanismos existentes no cubran; no se crea infraestructura ni ``.ehangor/``.
 
@@ -832,7 +832,7 @@ Módulos de apoyo: ``tests/real_environment_guard.py`` y ``tests/doubles/`` (en 
    * - Mantener temporalmente
      - Carpetas de fixtures, salidas intermedias de una sesión (fuera del repositorio; no se citan como evidencia)
    * - Excluir de Git
-     - ``.venv/``, cachés, ``state/``, ``config.toml``, ``third_party/ffmpeg/*/``, ``docs/build/`` (``.gitignore``)
+     - ``.venv/``, cachés, ``state/``, ``config.toml``, ``third_party/ffmpeg/*/`` (protección ante una build en la ubicación anterior; ADR-0039), ``docs/build/`` (``.gitignore``)
    * - Eliminar tras cualificar
      - Copias de hooks en ``.git/hooks`` sustituidas por ``core.hooksPath`` (las retira ``install``)
 

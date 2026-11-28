@@ -5,7 +5,7 @@ Registro de dependencias
 ========================
 
 :Responsabilidad: las dependencias externas que ehangor usa realmente: qué son, de dónde salen, cómo se verifican y qué capacidad aportan.
-:Estado: registro de la instrucción ehangor 1.0.0 (§67 a §72), comprobado el 2026-11-27 contra ``uv.lock``, el manifiesto de ffmpeg y el entorno de desarrollo (Linux x86_64).
+:Estado: registro de la instrucción ehangor 1.0.0 (§67 a §72), comprobado el 2026-11-27 contra ``uv.lock``, el manifiesto de ffmpeg y el entorno de desarrollo (Linux x86_64); §5 (ubicación de la build) añadido en la 1.4.0 el 2026-11-28.
 
 .. _engineering-dependency-register-1-registro:
 
@@ -102,8 +102,8 @@ Registro de dependencias
      - SHA-256 del zip y de cada archivo en `el manifiesto <https://github.com/NestorMonroy/ehangor/blob/main/third_party/ffmpeg/SOURCE.md>`__; caché por tamaño y fecha
      - Orden de ADR-0006: ``ffmpeg_path``, build gestionada, ``PATH``
      - Unir audio y video (Merger), extraer audio (FFmpegExtractAudio), comprobar resultados (ffprobe)
-     - ``tests/ffmpeg_discovery``, ``tests/scripts/test_acquire_ffmpeg.py``; pruebas ``windows`` de arranque
-     - Obtenida con ``scripts.acquire_ffmpeg``; nunca versionada (ADR-0038)
+     - ``tests/ffmpeg_discovery``, ``tests/scripts/test_acquire_ffmpeg.py``, ``tests/command_line/test_ffmpeg_locations.py``; pruebas ``windows`` de arranque
+     - Obtenida con ``scripts.acquire_ffmpeg``; nunca versionada (ADR-0038); instalada fuera del repositorio, en ``<datos del usuario>/ehangor/ffmpeg/<build>/`` (ADR-0039, §5)
    * - DLL de la build
      - Bibliotecas compartidas
      - ``avcodec-63``, ``avdevice-63``, ``avfilter-12``, ``avformat-63``, ``avutil-61``, ``swresample-7``, ``swscale-10``
@@ -264,3 +264,39 @@ Comprobado el 2026-11-27 sobre el árbol versionado (``git ls-files``), en la in
      - Script y ``.gitignore``
 
 **Conclusión:** la transición de la 1.0.0 se mantiene. Los binarios no son código fuente de ehangor, ``vendor/`` no se usa y la resolución es reproducible. **Condiciones sin resolver**, que dependen de decisiones abiertas y no se corrigen aquí: la adecuación comercial de la build (H-10), su arranque en Windows (campaña no iniciada) y la firma de binarios (ADR-0026). Siguen en el §3.
+
+.. _engineering-dependency-register-5-ubicacion-de-la-build-de-ffmpeg-140:
+
+5. Ubicación de la build de ffmpeg (1.4.0)
+------------------------------------------
+
+Comprobado el 2026-11-28 en Linux x86_64, en la instrucción ehangor 1.4.0 (grupo V, §141 a §148), tras :doc:`ADR-0039 </architecture/decisions/adr-0039-ffmpeg-build-in-user-data-directory>`. El §4 conserva el estado de la 1.1.0; esta sección no lo reescribe.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Pregunta
+     - Resultado
+     - Evidencia
+   * - ¿Dónde se instala la build?
+     - ``<datos del usuario>/ehangor/ffmpeg/<build>/``. Windows: ``%LOCALAPPDATA%`` (por omisión ``~/AppData/Local``); Linux y otros: ``$XDG_DATA_HOME`` absoluto (por omisión ``~/.local/share``)
+     - ``composition_root.user_data_directory`` y ``managed_ffmpeg_directory``; ``tests/command_line/test_ffmpeg_locations.py``
+   * - ¿Puede quedar dentro del repositorio?
+     - No por omisión; la obtención rechaza un destino que, resuelto (enlaces simbólicos incluidos), cae dentro del proyecto
+     - ``scripts/acquire_ffmpeg.py`` (``ensure_outside_repository``); pruebas ``test_folder_inside_the_repository_is_rejected_before_writing`` y ``test_link_that_resolves_into_the_repository_is_rejected``
+   * - ¿Dónde están el manifiesto, la descarga, los temporales, la configuración y la caché?
+     - Manifiesto versionado en ``third_party/ffmpeg/SOURCE.md``; zip en una carpeta temporal del sistema, borrada al terminar (sin caché persistente de descargas); extracción en una carpeta temporal junto a la build; ``ffmpeg_path`` en la configuración; caché de verificación en ``state_directory``
+     - ADR-0039, tabla de la decisión
+   * - ¿Cambió el orden de resolución?
+     - No: ``ffmpeg_path``, build gestionada, ``PATH``; mismos errores. La ubicación anterior no se busca
+     - ``tests/ffmpeg_discovery/test_file_system_ffmpeg_locator.py`` sin cambios
+   * - ¿Qué pasa con una build en la ubicación anterior?
+     - La obtención la avisa y no la borra; el producto la ignora; ``.gitignore`` sigue impidiendo versionarla
+     - ``test_build_in_the_previous_location_is_reported_and_kept``
+   * - ¿Se trasladó la build de este entorno?
+     - Sí: verificada contra el manifiesto (``verify_build``, nombre de la build, SHA-256 de ``LICENSE.txt``), copiada a ``/root/.local/share/ehangor/ffmpeg/``, idéntica (``diff -r``), «already present and verified» (código 0, dos veces); después se retiró la carpeta interna del clon de trabajo
+     - Pruebas ``ffmpeg``: 12 dependientes, 8 satisfactorias, 4 deseleccionadas, antes y después de retirar la carpeta interna
+   * - ¿Está verificada en Windows?
+     - No: la rama de ``%LOCALAPPDATA%`` se prueba con entradas simuladas; las pruebas ``windows`` quedan para la campaña de Windows
+     - ADR-0039, consecuencias

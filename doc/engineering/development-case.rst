@@ -302,7 +302,7 @@ Todas funcionan desde un clon del repositorio, sin herramientas externas al proy
      - Hooks ``commit-msg`` (el validador decide si Git crea el commit) y ``pre-push`` (mensajes de los commits nuevos, HEAD publicado, árbol limpio y las comprobaciones de ``run_checks.py``; sin Git LFS desde ADR-0038); ``install`` (activa ``.githooks/`` con ``core.hooksPath``) y ``check``
      - Reutilizable, cualquier sistema con ``sh`` (Git for Windows lo incluye)
    * - ``scripts/acquire_ffmpeg.py``
-     - Obtiene la build gestionada de ffmpeg desde su URL fechada y verifica los hashes del manifiesto (ADR-0038)
+     - Obtiene la build gestionada de ffmpeg desde su URL fechada, verifica los hashes del manifiesto y la instala fuera del repositorio, en los datos del usuario (ADR-0038, ADR-0039)
      - Reutilizable, cualquier sistema; la build que obtiene es la de Windows
    * - ``scripts/windows/validation_campaign.ps1``
      - Ejecuciones de la validación en Windows identificadas por commit, colas aisladas y evidencia

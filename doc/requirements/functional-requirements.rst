@@ -52,7 +52,7 @@ Pasos de flujos básicos: **213**. FR derivados (pasos con el sistema como sujet
      - implementado
    * - FR-01.6
      - UC-01 paso 6
-     - El sistema localiza ffmpeg siguiendo el orden de ADR-0006 (ruta configurada, build gestionada en ``third_party/ffmpeg/<build>/``, ``PATH``).
+     - El sistema localiza ffmpeg siguiendo el orden de ADR-0006 (ruta configurada, build gestionada en ``<datos del usuario>/ehangor/ffmpeg/<build>/``, ``PATH``).
      - aceptado
      - implementado
    * - FR-01.7
