@@ -118,21 +118,21 @@ Estados de la columna «Situación»: **existe** (con autoridad e identificador)
      - §11.5
    * - Stakeholders
      - Interesado
-     - Parcial
-     - :ref:`Visión, §3 <product-vision-3-interesados>`: interés y responsabilidad, sin necesidades enunciadas por interesado
-     - Por nombre
+     - Existe (1.4.0; antes, parcial)
+     - :ref:`Interesados y necesidades, §2 <business-stakeholders-and-needs-2-interesados>`; la visión, §4, los resume
+     - ``SH-NN``
      - §12.1
    * - Stakeholders
      - Necesidad de interesado
-     - Parcial (nuevo)
-     - :ref:`Visión, §1 <product-vision-1-problema>` y :ref:`análisis, §1 <requirements-requirements-analysis-1-necesidad-61>`, en prosa
-     - Sin identificador
+     - Existe (1.4.0; antes, parcial)
+     - :ref:`Interesados y necesidades, §4 <business-stakeholders-and-needs-4-necesidades>`
+     - ``NEED-NN``
      - §12.2
    * - Stakeholders
      - Requisito de stakeholder
-     - **No existe**
-     - Crear un catálogo intermedio sin necesidades elicitadas por interesado sería artificial; la cualificación de interesados está prevista para la fase 1.4.0 del :ref:`plan de continuidad <project-management-continuity-plan-6-secuencia-de-continuidad-110>`. Contrato elaborado en la 1.2.1 sin crear el catálogo; su autoridad y su identidad dependen de una decisión (§27)
-     - —
+     - Existe (1.4.0; no existía hasta la 1.3.0)
+     - :doc:`Requisitos de stakeholder </requirements/stakeholder-requirements>`: 7 candidatos, creados por la instrucción 1.4.0, §106 (§27.3), sin elicitación con interesados
+     - ``StReq-NN``
      - §12.3
    * - Stakeholders
      - Actor
@@ -400,7 +400,7 @@ Las relaciones entre productos están en :doc:`relaciones semánticas </knowledg
 ----------
 
 - Las relaciones obligatorias nuevas requieren un verificador con pruebas antes de declararse.
-- El producto «Requisito de stakeholder» no existe y no se crea: desde la 1.2.1 tiene contrato (§12.3), y crear su catálogo es una decisión del Responsable (§27).
+- El producto «Requisito de stakeholder» tiene catálogo desde la 1.4.0 (:doc:`requisitos de stakeholder </requirements/stakeholder-requirements>`), creado por la instrucción 1.4.0, §106, que resolvió la decisión del §27.3; se creó sin elicitación con interesados, lo que condiciona su validación. En la 1.2.1 tenía contrato (§12.3) y no catálogo.
 - Los criterios de calidad de BR, BReq y SUP no tienen todavía un verificador semántico: se revisan al cambiar el artefacto (§22).
 - Los contratos de los §10 a §18 están **elaborados y no aprobados**. Un contrato no cambia ningún artefacto: donde un artefacto real no lo cumple, se registra en el §20 y no se corrige el artefacto en esta instrucción.
 
@@ -527,7 +527,7 @@ Un producto **no** se considera cualificado por tener una plantilla, ni por pasa
      - Un requisito del sistema: existe sin él
      - **Categoría**; nivel 1 solo en el eje de abstracción
    * - Stakeholder Requirement
-     - **No existe** como artefacto; contrato en el §12.3 (1.2.1)
+     - ``StReq-NN`` (:doc:`catálogo </requirements/stakeholder-requirements>`, 1.4.0); contrato en el §12.3. Hasta la 1.3.0 no existía como artefacto
      - Las necesidades de la visión ni un BReq
      - Requisito, entre BReq y solución
    * - Use Case
@@ -2331,8 +2331,8 @@ Instrucción ehangor 1.2.0, §69. Profundiza la tabla del §8 con la pregunta qu
      - «No depender de PO Tokens» (misma sección)
    * - Stakeholder Requirement
      - ¿Qué necesita un interesado concreto de la solución?
-     - Frente a BReq: sería por interesado; el BReq es del negocio. **No existe** en ehangor (contrato en el §12.3)
-     - Sintético, aislado: «El usuario final necesita poder apagar el equipo con descargas en curso y retomarlas…» (§12.3, campo 21)
+     - Frente a BReq: es por interesado; el BReq es del negocio. Catálogo desde la 1.4.0 (contrato en el §12.3)
+     - StReq-02 (§12.3, campo 21); en la 1.2.1, sintético: «El usuario final necesita poder apagar el equipo con descargas en curso y retomarlas…»
      - BReq-01 (del negocio, no de un interesado)
    * - Use Case
      - ¿Qué logra un actor y cómo interactúa para lograrlo?
@@ -2921,11 +2921,11 @@ Métrica a la fecha de la 1.2.1 (48 tipos, §2), tras el ciclo de QA:
      - Sí
      - Sí
      - Sí
-     - **No**
+     - Sí (1.4.0)
      - Real
      - No (§23.2)
      - —
-     - No hay artefactos: ejemplo sintético; campos 5 y 8 dependen de la decisión de crear el catálogo (§27.3)
+     - 1.2.1: «No» (ejemplo sintético; campos 5 y 8 dependientes de la decisión del §27.3). 1.4.0: catálogo creado, campos 5 y 8 fijados y ejemplo real (StReq-02)
    * - Stakeholders
      - Actor
      - §12.4
@@ -3413,13 +3413,13 @@ Métrica a la fecha de la 1.2.1 (48 tipos, §2), tras el ciclo de QA:
      - **48**
      - **48**
      - **48**
-     - **47**
+     - **48** (47 en la 1.2.1)
      - **48** reales
      - **7**
      - **6** y 1 parcial
      -
 
-Ningún tipo está **aprobado**: esa etapa no forma parte de la métrica y requiere la decisión del Responsable sobre los contratos. La tabla de la 1.2.0, con 43 filas, se conserva en la historia de Git del documento.
+**Actualización de la 1.4.0:** el requisito de stakeholder pasa a «Cualificado con ejemplos» (§12.3); las demás filas conservan los valores de la 1.2.1. Ningún tipo está **aprobado**: esa etapa no forma parte de la métrica y requiere la decisión del Responsable sobre los contratos. La tabla de la 1.2.0, con 43 filas, se conserva en la historia de Git del documento.
 
 .. _knowledge-base-methodology-work-product-model-22-criterios-de-calidad-de-los-requisitos:
 
@@ -3630,7 +3630,7 @@ Criterio de pertinencia: una plantilla se crea si el tipo tiene productos que se
      - Motivo
    * - Requisito de stakeholder
      - No se crea
-     - Sin instancias; su autoridad y su identidad dependen de una decisión (§27.3): una plantilla la prejuzgaría
+     - 1.2.1: sin instancias, y su autoridad y su identidad dependían de una decisión (§27.3). 1.4.0: decisión tomada y 7 instancias; sigue sin plantilla porque una sola tabla fija ya sus columnas (§12.3, campo 20)
    * - Supuesto, incidencia, registro de cambios, lección aprendida
      - No se crean
      - Cuatro tablas del gobierno con cabeceras que ya fijan las columnas; comparten representación física y sus diferencias semánticas las conservan sus contratos (§17.6), no una plantilla
@@ -3732,7 +3732,7 @@ Instrucción ehangor 1.2.1, §42, §44 y §46, 2026-11-28. Cada contrato se ley�
      - Campos 9, 10 y 19 «no aplica» con motivo (sin catálogo)
    * - §12.3 Requisito de stakeholder
      - Dependiente de decisión; campo genérico → corregido
-     - Nuevo (1.2.1); campos 5 y 8 delimitados (§27.3); ejemplo sintético. Ciclo de QA (QA-03): campo 18 con el valor genérico «común (§3).», sin lo que precisa el tipo; especificados
+     - Nuevo (1.2.1); campos 5 y 8 delimitados (§27.3); ejemplo sintético. Ciclo de QA (QA-03): campo 18 con el valor genérico «común (§3).», sin lo que precisa el tipo; especificados. 1.4.0: campos 5 y 8 fijados con el catálogo y ejemplo real (StReq-02); deja de ser dependiente de decisión
    * - §12.4 Actor
      - Incompleto (1.2.0) → completo; además campos genéricos → corregidos
      - Campo 19 «desconocido». Ciclo de QA (QA-03): campo 18 con el valor genérico «común (§3).», sin lo que precisa el tipo; especificados
@@ -3854,7 +3854,7 @@ Instrucción ehangor 1.2.1, §42, §44 y §46, 2026-11-28. Cada contrato se ley�
      - Incompleto (1.2.0) → completo; además campos genéricos → corregidos
      - Campo 10 «no declaradas»; ahora con la secuencia de la metodología y el estado de investigación de la matriz de aplicabilidad. Ciclo de QA (QA-03): campos 18 y 19 con el valor genérico «común (§3).», sin lo que precisa el tipo; especificados
 
-**Resultado.** De los 40 contratos de la 1.2.0: 13 completos sin cambios; 24 con defectos, ya corregidos en su campo: 10 incompletos por estados, transiciones o campos «desconocido», 11 por campos 17 a 19 con el valor genérico «común (§3).» sin lo que precisa el tipo (cinco de los incompletos tenían además alguno genérico; QA-03), 1 incorrecto y excesivamente restrictivo (parámetro), 1 sin evidencia (evidencia) y 2 con cifras desactualizadas (solicitud, hallazgo); y 2 dependientes de decisión (BR, además **contradictorio** con la regla común de retirada, y FR). De los 8 nuevos de la 1.2.1: 7 completos y 1 dependiente de decisión (requisito de stakeholder), que tenía además un campo genérico (18), corregido. **Ningún contrato queda con un campo obligatorio desconocido ni con un campo cuyo único valor sea la remisión a la regla común.**
+**Resultado.** De los 40 contratos de la 1.2.0: 13 completos sin cambios; 24 con defectos, ya corregidos en su campo: 10 incompletos por estados, transiciones o campos «desconocido», 11 por campos 17 a 19 con el valor genérico «común (§3).» sin lo que precisa el tipo (cinco de los incompletos tenían además alguno genérico; QA-03), 1 incorrecto y excesivamente restrictivo (parámetro), 1 sin evidencia (evidencia) y 2 con cifras desactualizadas (solicitud, hallazgo); y 2 dependientes de decisión (BR, además **contradictorio** con la regla común de retirada, y FR). De los 8 nuevos de la 1.2.1: 7 completos y 1 dependiente de decisión (requisito de stakeholder), que tenía además un campo genérico (18), corregido. **Ningún contrato queda con un campo obligatorio desconocido ni con un campo cuyo único valor sea la remisión a la regla común.** *Actualización de la 1.4.0:* el contrato del requisito de stakeholder deja de depender de una decisión (campos 5 y 8 fijados con el catálogo, §12.3).
 
 *Corrección del ciclo de QA de la 1.2.1 (QA-03):* la primera revisión de esta ejecución clasificó como completos contratos con 25 campos cuyo valor completo era «común (§3).», contra la regla «ningún campo es genérico» de la etapa «Contrato revisado» (§21). Se especificaron los 25 con lo que la regla común aplica al tipo y lo que el tipo precisa (identificador, representación, artefactos que lo citan y verificación que lo detecta). Orden que lo comprueba: ``grep -nE '^(17|18|19)\. \*\*[A-Za-zó]+:\*\* común \(§3\)\.?$'`` sobre este documento, que da 0 líneas (25 antes de la corrección).
 
@@ -4025,7 +4025,7 @@ Instrucción ehangor 1.2.1, §48. **No se impone un vocabulario común**: cada d
 26. Ejemplos y contraejemplos (1.2.1)
 -------------------------------------
 
-Instrucción ehangor 1.2.1, §47. Cada contrato tiene un ejemplo (campo 21) y un contraejemplo (campo 22). Desde la 1.2.1 todos son artefactos reales de ehangor con su lugar, salvo el ejemplo del requisito de stakeholder, **sintético, marcado como tal y aislado** en su contrato: no se incorpora a ningún catálogo, no cambia ningún estado y no es evidencia de nada. Las rutas están en cada contrato.
+Instrucción ehangor 1.2.1, §47. Cada contrato tiene un ejemplo (campo 21) y un contraejemplo (campo 22). Desde la 1.2.1 todos son artefactos reales de ehangor con su lugar, salvo el ejemplo del requisito de stakeholder, que en la 1.2.1 era **sintético, marcado como tal y aislado** en su contrato; desde la 1.4.0 es real (StReq-02) y el sintético se conserva en la historia como ejemplo controlado. Las rutas están en cada contrato.
 
 .. list-table::
    :header-rows: 1
@@ -4064,9 +4064,9 @@ Instrucción ehangor 1.2.1, §47. Cada contrato tiene un ejemplo (campo 21) y un
      - «no depender de PO Tokens» (misma sección)
      - Real / real
    * - §12.3 Requisito de stakeholder
-     - Sintético: «El usuario final necesita poder apagar el equipo…»
-     - BReq-01 (requisitos de negocio)
-     - Sintético (marcado y aislado) / real
+     - StReq-02 (requisitos de stakeholder); en la 1.2.1, sintético: «El usuario final necesita poder apagar el equipo…»
+     - BReq-01 (requisitos de negocio); NEED-08, prevista como StReq-07 y no creada
+     - Real / real (sintético en la 1.2.1)
    * - §12.4 Actor
      - «Programa cliente» (actores, §1)
      - «Responsable» (actores, §2)
@@ -4368,7 +4368,7 @@ Pregunta, alternativas, recomendación e impacto en :ref:`FR, §6.2 <requirement
 27.3 Catálogo de requisitos de stakeholder
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-**Resuelta por la instrucción 1.4.0, §106 (alternativa (b)):** el catálogo se crea en :doc:`requisitos de stakeholder </requirements/stakeholder-requirements>` con la identidad ``StReq-NN``, a partir de las necesidades atribuidas a interesados; siete candidatos cumplen el contrato y ``StReq-07``, previsto para NEED-08, no se crea. Los campos 5 y 8 del contrato (§12.3) quedan fijados y la actividad bloqueada «cualificarlo con un artefacto real» queda hecha. Lo que sigue conserva el razonamiento de la 1.2.1 y la 1.3.0.
+**Resuelta por la instrucción 1.4.0, §106 (alternativa (b)):** el catálogo se crea en :doc:`requisitos de stakeholder </requirements/stakeholder-requirements>` con la identidad ``StReq-NN``, a partir de las necesidades atribuidas a interesados; siete candidatos cumplen el contrato y ``StReq-07``, previsto para NEED-08, no se crea. Los campos 5 y 8 del contrato (§12.3) quedan fijados y la actividad bloqueada «cualificarlo con un artefacto real» queda hecha. **Premisa no cumplida:** la alternativa (b) suponía necesidades elicitadas por interesado y no hubo elicitación; la población procede de necesidades declaradas por el Responsable o hipotéticas, lo que condiciona su validación (:ref:`StReq, §1 <requirements-stakeholder-requirements-1-fuentes-y-limites>`; QA140-11). Lo que sigue conserva el razonamiento de la 1.2.1 y la 1.3.0.
 
 **1.3.0, §54:** el contrato se conserva; la población real surgirá del análisis del negocio y de los interesados, y la ausencia del catálogo no bloquea la transición documental.
 
