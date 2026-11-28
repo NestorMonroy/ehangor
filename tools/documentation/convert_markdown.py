@@ -70,7 +70,7 @@ línea forzado, una imagen o HTML que no sea un comentario se rehúsan.
 Uso, desde la raíz del repositorio:
 
     uv run python -m tools.documentation.convert_markdown
-        [--root RUTA] [--documentation-root docs/source]
+        [--root RUTA] [--documentation-root doc]
         [--paths RUTA ...] [--referrer README.md ...]
         [--label-scheme modulo:funcion] [--dry-run]
 

@@ -3,7 +3,7 @@
 Produce la misma estructura común que el lector de Markdown
 (`document_structure.py`) a partir del árbol de docutils, no de expresiones
 regulares sobre el texto. Las construcciones son las del estándar de
-representación RST (`docs/source/standards/rst-representation.md`):
+representación RST (`doc/standards/rst-representation.md`):
 
 - Título: la sección de primer nivel; secciones y subsecciones, anidadas.
 - Metadatos: la lista de campos inmediatamente después del título (§4).

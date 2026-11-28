@@ -40,8 +40,8 @@ resolver hacen que la comparación rehúse (código 2, sin veredicto).
 Uso, desde la raíz del repositorio:
 
     uv run python -m tools.documentation.compare_conversion
-        --root ANTES [--documentation-root docs/source]
-        --compare-root DESPUES [--compare-documentation-root docs/source]
+        --root ANTES [--documentation-root doc]
+        --compare-root DESPUES [--compare-documentation-root doc]
         [--paths RUTA ...] [--json EVIDENCIA]
 
 Termina con 0 si son equivalentes, con 1 si hay diferencias y con 2 si no

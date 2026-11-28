@@ -2,7 +2,7 @@
 
 Es la convención de anclas de la documentación: la usan el verificador de
 enlaces (`tools/requirements/check_requirements_model.py`) y la construcción
-con Sphinx (`docs/source/conf.py`, como `myst_heading_slug_func`), para que un
+con Sphinx (`doc/conf.py`, como `myst_heading_slug_func`), para que un
 enlace válido en el repositorio también lo sea en el sitio.
 """
 

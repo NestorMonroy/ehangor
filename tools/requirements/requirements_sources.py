@@ -37,7 +37,7 @@ Uso como instrumento de preservación (comparar la representación de dos
 raíces documentales, por ejemplo antes y después de convertir un documento):
 
     uv run python -m tools.requirements.requirements_sources \
-        --root A --documentation-root docs/source \
+        --root A --documentation-root doc \
         --compare-root B --compare-documentation-root doc
 
 Termina con 0 si las dos representaciones son equivalentes, con 1 si difieren

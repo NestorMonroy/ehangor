@@ -65,8 +65,8 @@ def compare(before: Path, after: Path, *extra: str) -> subprocess.CompletedProce
 def roots(tmp_path: Path) -> tuple[Path, Path]:
     before = tmp_path / "before"
     write(before / "README.md", "# R\n")
-    write(before / "docs/source/index.md", SOURCE)
-    write(before / "docs/source/guide.md", GUIDE)
+    write(before / "doc/index.md", SOURCE)
+    write(before / "doc/guide.md", GUIDE)
     after = tmp_path / "after"
     shutil.copytree(before, after)
     result = run("tools.documentation.convert_markdown", "--root", str(after))
@@ -108,7 +108,7 @@ def test_the_same_root_is_equivalent_to_itself(roots: tuple[Path, Path]) -> None
 def test_each_difference_is_reported(
     roots: tuple[Path, Path], old: str, new: str, difference: str
 ) -> None:
-    edit(roots[1] / "docs/source/index.rst", old, new)
+    edit(roots[1] / "doc/index.rst", old, new)
 
     result = compare(*roots)
 
@@ -117,9 +117,9 @@ def test_each_difference_is_reported(
 
 
 def test_a_missing_document_is_a_difference(roots: tuple[Path, Path]) -> None:
-    (roots[1] / "docs/source/guide.rst").unlink()
-    edit(roots[1] / "docs/source/index.rst", ":ref:`la sección <guide-detalles>`", "x")
-    edit(roots[1] / "docs/source/index.rst", ":doc:`la guía </guide>`", "y")
+    (roots[1] / "doc/guide.rst").unlink()
+    edit(roots[1] / "doc/index.rst", ":ref:`la sección <guide-detalles>`", "x")
+    edit(roots[1] / "doc/index.rst", ":doc:`la guía </guide>`", "y")
 
     result = compare(*roots)
 
@@ -143,7 +143,7 @@ def test_a_missing_document_is_a_difference(roots: tuple[Path, Path]) -> None:
 def test_what_cannot_be_interpreted_is_refused(
     roots: tuple[Path, Path], old: str, new: str, message: str
 ) -> None:
-    edit(roots[1] / "docs/source/index.rst", old, new)
+    edit(roots[1] / "doc/index.rst", old, new)
 
     result = compare(*roots)
 
@@ -155,7 +155,7 @@ def test_what_cannot_be_interpreted_is_refused(
 def test_an_accepted_difference_is_reported_apart_and_a_stale_one_fails(
     roots: tuple[Path, Path], tmp_path: Path
 ) -> None:
-    edit(roots[1] / "docs/source/index.rst", ":Estado: revisado.", ":Estado: otro.")
+    edit(roots[1] / "doc/index.rst", ":Estado: revisado.", ":Estado: otro.")
     first = compare(*roots)
     found = [line for line in first.stdout.splitlines() if line.startswith("index:")]
     assert len(found) == 2  # el campo, en los lectores y en los bloques
@@ -169,7 +169,7 @@ def test_an_accepted_difference_is_reported_apart_and_a_stale_one_fails(
     evidence = tmp_path / "evidence.json"
 
     accepted = compare(*roots, "--accept", str(accept), "--json", str(evidence))
-    edit(roots[1] / "docs/source/index.rst", ":Estado: otro.", ":Estado: revisado.")
+    edit(roots[1] / "doc/index.rst", ":Estado: otro.", ":Estado: revisado.")
     stale = compare(*roots, "--accept", str(accept))
 
     assert accepted.returncode == 0, accepted.stdout
@@ -206,7 +206,7 @@ def test_a_step_changed_in_the_converted_fixture_is_a_requirements_difference(
         run("tools.documentation.convert_markdown", "--root", str(after)).returncode
         == 0
     )
-    spec = next((after / "docs/source/requirements/use-cases").glob("uc-01-*.rst"))
+    spec = next((after / "doc/requirements/use-cases").glob("uc-01-*.rst"))
     edit(spec, "``[estado: defecto]``", "``[estado: parcial]``")
 
     result = compare(FIXTURES / "markdown", after)

@@ -32,7 +32,7 @@ de GitHub, donde se leen los documentos en el repositorio.
 Uso, desde la raíz del repositorio:
 
     uv run python -m tools.documentation.check_links [--root RUTA]
-        [--documentation-root docs/source]
+        [--documentation-root doc]
 
 Termina con 0 sin problemas propios, con 1 si hay alguno y con 2 (sin
 veredicto) si falta `README.md` o la raíz documental, si no hay ningún

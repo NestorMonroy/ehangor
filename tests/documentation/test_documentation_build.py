@@ -1,7 +1,7 @@
 """La verificación `docs` detecta los errores de la documentación (§52 y §53).
 
 Cada prueba construye una documentación mínima en una carpeta temporal con la
-configuración real (`docs/source/conf.py`) y el mismo comando que ejecuta
+configuración real (`doc/conf.py`) y el mismo comando que ejecuta
 `tools/verification/run_checks.py`, y comprueba su código de salida.
 """
 
@@ -58,12 +58,12 @@ def test_a_coherent_documentation_builds() -> None:
     assert "docs" in dict(run_checks.CHECKS)
 
 
-@pytest.mark.parametrize("documentation", [DOCUMENTATION_ROOT, Path("doc")])
+@pytest.mark.parametrize("documentation", [DOCUMENTATION_ROOT, Path("docs/source")])
 def test_a_valid_link_and_anchor_build(tmp_path: Path, documentation: Path) -> None:
     result = build(tmp_path, {"index.md": INDEX, "other.md": OTHER}, documentation)
 
     assert result.returncode == 0, result.stdout + result.stderr
-    assert (tmp_path / "docs/build/html/other.html").is_file()
+    assert (tmp_path / "doc/_build/html/other.html").is_file()
 
 
 def test_the_build_command_uses_the_single_documentation_root() -> None:
@@ -203,14 +203,14 @@ def test_the_rst_requirements_fixture_builds_under_doc(tmp_path: Path) -> None:
     result = build(tmp_path, fixture_documents(), Path("doc"))
 
     assert result.returncode == 0, result.stdout + result.stderr
-    html = tmp_path / "docs/build/html/requirements/use-cases/uc-01-enqueue.html"
+    html = tmp_path / "doc/_build/html/requirements/use-cases/uc-01-enqueue.html"
     page = html.read_text("utf-8")
     assert "Encolar con el disco lleno" in page  # contenido incluido
-    assert "Responsabilidad" in (tmp_path / "docs/build/html/index.html").read_text(
+    assert "Responsabilidad" in (tmp_path / "doc/_build/html/index.html").read_text(
         "utf-8"
     )
     assert "completeness-matrix:start" not in (
-        tmp_path / "docs/build/html/requirements/use-case-model.html"
+        tmp_path / "doc/_build/html/requirements/use-case-model.html"
     ).read_text("utf-8")
 
 
@@ -301,7 +301,7 @@ def test_the_converted_markdown_fixture_builds_without_warnings(
         cwd=ROOT,
     )
     assert conversion.returncode == 0, conversion.stdout
-    source = converted / "docs/source"
+    source = converted / "doc"
     documents = {
         path.relative_to(source).as_posix(): path.read_text("utf-8")
         for path in source.rglob("*.rst")
@@ -310,5 +310,5 @@ def test_the_converted_markdown_fixture_builds_without_warnings(
     result = build(tmp_path / "site", documents, Path("doc"))
 
     assert result.returncode == 0, result.stdout + result.stderr
-    page = tmp_path / "site/docs/build/html/requirements/use-case-model.html"
+    page = tmp_path / "site/doc/_build/html/requirements/use-case-model.html"
     assert "completeness-matrix:start" not in page.read_text("utf-8")

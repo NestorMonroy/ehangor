@@ -27,7 +27,7 @@ orden versionada exige la decisión que lo justifique.
 
 Uso, desde la raíz del repositorio:
 
-    uv run python -m tools.documentation.check_report_identity --root docs/source
+    uv run python -m tools.documentation.check_report_identity --root doc
 
 Salidas: 0 si no hay ningún informe por versión; 1 si hay alguno (se lista cada
 ruta con el término y la versión encontrados); 2 (sin veredicto) si la raíz no

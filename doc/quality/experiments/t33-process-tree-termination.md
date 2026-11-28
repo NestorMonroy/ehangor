@@ -1,6 +1,6 @@
 # Experimento de T33: terminar el árbol de procesos de un worker
 
-- **Script:** [`tools/experiments/process_tree_termination.py`](../../../../tools/experiments/process_tree_termination.py)
+- **Script:** [`tools/experiments/process_tree_termination.py`](../../../tools/experiments/process_tree_termination.py)
 - **Decisión a la que sirve:** D1 ([ADR-0029](../../architecture/decisions/adr-0029-process-tree-termination-on-windows.md))
 
 ## Qué reproduce

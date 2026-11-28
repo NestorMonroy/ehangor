@@ -1,7 +1,7 @@
 """Navegación documental: entradas de `toctree` rotas y documentos huérfanos.
 
 Recorre los `toctree` desde el documento raíz de una raíz documental
-configurable (hoy `docs/source/`; la raíz objetivo es `doc/`) y comprueba dos
+configurable (`doc/` desde la 1.3.0) y comprueba dos
 cosas:
 
 1. **Entrada rota:** una entrada de `toctree` que no nombra ningún documento de
@@ -25,7 +25,7 @@ Sphinx respeta.
 
 Uso, desde la raíz del repositorio:
 
-    uv run python tools/documentation/check_toctree.py --root docs/source
+    uv run python tools/documentation/check_toctree.py --root doc
 
 Opciones: `--root-document` (por omisión `index`, como `root_doc` de Sphinx),
 `--suffix` (por omisión `.md` y `.rst`) y `--exclude`, patrones relativos a la

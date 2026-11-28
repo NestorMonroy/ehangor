@@ -11,8 +11,8 @@ Uso, desde la raíz del repositorio:
     uv run python -m tools.research.reference_inventory
         --repository /ruta/al/clon --commit SHA --root source
         --scope base-cognitiva --scope normativa
-        --data docs/source/knowledge-base/research/kaupamex-inventory.csv
-        --output docs/source/knowledge-base/research/kaupamex-inventory.md
+        --data doc/knowledge-base/research/kaupamex-inventory.csv
+        --output doc/knowledge-base/research/kaupamex-inventory.md
 
 Salidas: 0 si el CSV corresponde a la población; 1 si falta o sobra algún
 elemento, o si un estado es desconocido; 2 (sin veredicto) si no se puede leer

@@ -102,10 +102,10 @@ Detalle.
 
 @pytest.fixture
 def root(tmp_path: Path) -> Path:
-    write(tmp_path / "README.md", "# R\n\n[Inicio](docs/source/index.md)\n")
-    write(tmp_path / "docs/source/index.md", INDEX)
-    write(tmp_path / "docs/source/guide.md", GUIDE)
-    write(tmp_path / "docs/source/data.json", "{}\n")
+    write(tmp_path / "README.md", "# R\n\n[Inicio](doc/index.md)\n")
+    write(tmp_path / "doc/index.md", INDEX)
+    write(tmp_path / "doc/guide.md", GUIDE)
+    write(tmp_path / "doc/data.json", "{}\n")
     return tmp_path
 
 
@@ -114,8 +114,8 @@ def test_a_root_is_converted_to_the_rst_standard(root: Path) -> None:
 
     assert result.returncode == 0, result.stdout
     assert "conversion: 2 converted, 1 adapted" in result.stdout
-    index = (root / "docs/source/index.rst").read_text("utf-8")
-    assert not (root / "docs/source/index.md").exists()
+    index = (root / "doc/index.rst").read_text("utf-8")
+    assert not (root / "doc/index.md").exists()
     assert index.startswith(".. _index:\n\n======\nInicio\n======\n\n")
     assert ":Responsabilidad: índice de prueba.\n:Estado: revisado." in index
     assert ":ref:`la sección <guide-2-detalles-del-paso>`" in index
@@ -134,15 +134,15 @@ def test_a_root_is_converted_to_the_rst_standard(root: Path) -> None:
     assert '.. code-block:: python\n\n   print("hola")' in index
     assert "   Una cita." in index
     assert ".. note::\n\n   Nota con *cursiva*." in index
-    guide = (root / "docs/source/guide.rst").read_text("utf-8")
+    guide = (root / "doc/guide.rst").read_text("utf-8")
     assert ".. _guide-2-detalles-del-paso:\n\n2. Detalles del paso\n" in guide
     assert ":literal:`doble \\`\\`\\` comillas`" in guide
-    assert "(docs/source/index.rst)" in (root / "README.md").read_text("utf-8")
+    assert "(doc/index.rst)" in (root / "README.md").read_text("utf-8")
 
 
 def test_the_converted_documents_are_read_by_the_rst_reader(root: Path) -> None:
     assert convert(root).returncode == 0
-    path = root / "docs/source/index.rst"
+    path = root / "doc/index.rst"
     document = read_rst(path.read_text("utf-8"), path)
 
     assert document.title is not None and document.title.plain == "Inicio"
@@ -167,19 +167,19 @@ def test_the_conversion_is_deterministic_and_idempotent(
     root: Path, tmp_path: Path
 ) -> None:
     other = tmp_path / "other"
-    shutil.copytree(root / "docs", other / "docs")
+    shutil.copytree(root / "doc", other / "doc")
     shutil.copy(root / "README.md", other / "README.md")
     assert convert(root).returncode == 0
     assert convert(other).returncode == 0
-    first = {p.name: p.read_bytes() for p in (root / "docs/source").glob("*.*")}
-    second = {p.name: p.read_bytes() for p in (other / "docs/source").glob("*.*")}
+    first = {p.name: p.read_bytes() for p in (root / "doc").glob("*.*")}
+    second = {p.name: p.read_bytes() for p in (other / "doc").glob("*.*")}
     assert first == second
 
     again = convert(root)
 
     assert again.returncode == 0
     assert "conversion: 0 converted, 0 adapted" in again.stdout
-    assert {p.name: p.read_bytes() for p in (root / "docs/source").glob("*.*")} == first
+    assert {p.name: p.read_bytes() for p in (root / "doc").glob("*.*")} == first
 
 
 def test_a_dry_run_writes_nothing(root: Path) -> None:
@@ -187,8 +187,8 @@ def test_a_dry_run_writes_nothing(root: Path) -> None:
 
     assert result.returncode == 0
     assert "(dry run)" in result.stdout
-    assert (root / "docs/source/index.md").exists()
-    assert not (root / "docs/source/index.rst").exists()
+    assert (root / "doc/index.md").exists()
+    assert not (root / "doc/index.rst").exists()
 
 
 @pytest.mark.parametrize(
@@ -207,7 +207,7 @@ def test_a_dry_run_writes_nothing(root: Path) -> None:
 def test_a_document_that_cannot_be_converted_is_refused_without_writing(
     root: Path, change: tuple[str, str], message: str
 ) -> None:
-    index = root / "docs/source/index.md"
+    index = root / "doc/index.md"
     index.write_text(index.read_text("utf-8").replace(*change), "utf-8")
 
     result = convert(root)
@@ -215,7 +215,7 @@ def test_a_document_that_cannot_be_converted_is_refused_without_writing(
     assert result.returncode == 2, result.stdout
     assert message in result.stdout
     assert "conversion: REFUSED (nothing written)" in result.stdout
-    assert not list((root / "docs/source").glob("*.rst"))
+    assert not list((root / "doc").glob("*.rst"))
     assert index.exists()
 
 
@@ -239,8 +239,8 @@ def test_a_label_scheme_that_repeats_labels_is_refused(root: Path) -> None:
 
 
 def test_third_party_material_is_not_converted(root: Path) -> None:
-    write(root / "docs/source/knowledge-base/references/book.md", "# Libro\n")
-    write(root / "docs/source/knowledge-base/references/index.md", "# Referencias\n")
+    write(root / "doc/knowledge-base/references/book.md", "# Libro\n")
+    write(root / "doc/knowledge-base/references/index.md", "# Referencias\n")
 
     refused = convert(root, "--paths", "knowledge-base/references/book.md")
     converted = convert(root)
@@ -248,7 +248,7 @@ def test_third_party_material_is_not_converted(root: Path) -> None:
     assert refused.returncode == 2
     assert "third-party material is not converted" in refused.stdout
     assert converted.returncode == 0
-    references = root / "docs/source/knowledge-base/references"
+    references = root / "doc/knowledge-base/references"
     assert (references / "book.md").exists()
     assert (references / "index.rst").exists()
 
@@ -257,7 +257,7 @@ def test_a_batch_leaves_a_mixed_root_with_resolvable_links(root: Path) -> None:
     result = convert(root, "--paths", "guide.md")
 
     assert result.returncode == 0, result.stdout
-    index = (root / "docs/source/index.md").read_text("utf-8")
+    index = (root / "doc/index.md").read_text("utf-8")
     assert "[la sección](#guide-2-detalles-del-paso)" in index
     assert "[la guía](guide.rst)" in index
     links = subprocess.run(
@@ -273,19 +273,19 @@ def test_a_batch_leaves_a_mixed_root_with_resolvable_links(root: Path) -> None:
 def test_a_markdown_heading_cited_from_a_converted_document_gets_a_label(
     root: Path,
 ) -> None:
-    guide = root / "docs/source/guide.md"
+    guide = root / "doc/guide.md"
     guide.write_text(
         guide.read_text("utf-8") + "\n[Volver](index.md#otra-parte)\n", "utf-8"
     )
 
     assert convert(root, "--paths", "guide.md").returncode == 0
 
-    index = (root / "docs/source/index.md").read_text("utf-8")
+    index = (root / "doc/index.md").read_text("utf-8")
     assert "(index-otra-parte)=\n\n## Otra parte" in index
-    guide_rst = (root / "docs/source/guide.rst").read_text("utf-8")
+    guide_rst = (root / "doc/guide.rst").read_text("utf-8")
     assert ":ref:`Volver <index-otra-parte>`" in guide_rst
     assert convert(root).returncode == 0
-    final = (root / "docs/source/index.rst").read_text("utf-8")
+    final = (root / "doc/index.rst").read_text("utf-8")
     assert final.count(".. _index-otra-parte:") == 1
 
 
@@ -305,7 +305,7 @@ def test_the_markdown_requirements_fixture_converts_to_an_equivalent_model(
     result = convert(root)
 
     assert result.returncode == 0, result.stdout
-    assert not list((root / "docs/source").rglob("*.md"))
+    assert not list((root / "doc").rglob("*.md"))
     assert differences(before, snapshot(Sources(root))) == []
     verifier = subprocess.run(
         [

@@ -23,4 +23,4 @@ htmlcov/
 /third_party/ffmpeg/*/
 
 # Construcción de la documentación (tools/verification/run_checks.py, verificación docs)
-/docs/build/
+/doc/_build/

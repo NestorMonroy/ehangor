@@ -13,6 +13,9 @@ SCRIPT = (
     Path(__file__).parents[3] / "tools" / "requirements" / "check_requirements_model.py"
 )
 MODULE = "tools.requirements.check_requirements_model"
+# Los fixtures de este módulo conservan la raíz anterior a la 1.3.0 para
+# probar también la raíz configurable; la raíz por omisión es `doc`.
+LEGACY_ROOT = ("--documentation-root", "docs/source")
 
 USE_CASE = """# UC-01: Encolar
 
@@ -154,7 +157,15 @@ def repository(tmp_path: Path) -> Path:
     write(tmp_path / GOVERNANCE_PATH, GOVERNANCE)
     write(tmp_path / ROADMAP_PATH, ROADMAP)
     subprocess.run(
-        [sys.executable, "-m", MODULE, "--root", str(tmp_path), "--write"],
+        [
+            sys.executable,
+            "-m",
+            MODULE,
+            "--root",
+            str(tmp_path),
+            *LEGACY_ROOT,
+            "--write",
+        ],
         check=True,
         capture_output=True,
         timeout=60,
@@ -164,7 +175,7 @@ def repository(tmp_path: Path) -> Path:
 
 def check(root: Path) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
-        [sys.executable, "-m", MODULE, "--root", str(root)],
+        [sys.executable, "-m", MODULE, "--root", str(root), *LEGACY_ROOT],
         capture_output=True,
         text=True,
         check=False,
@@ -220,7 +231,15 @@ def test_an_outdated_matrix_fails_until_it_is_regenerated(repository: Path) -> N
     write(repository / PLAN_PATH, PLAN.replace("| E1 | U2 |", "| E1, A3 | U2 |"))
     assert check(repository).returncode == 1
     subprocess.run(
-        [sys.executable, "-m", MODULE, "--root", str(repository), "--write"],
+        [
+            sys.executable,
+            "-m",
+            MODULE,
+            "--root",
+            str(repository),
+            *LEGACY_ROOT,
+            "--write",
+        ],
         check=True,
         capture_output=True,
         timeout=60,
@@ -329,7 +348,15 @@ def test_available_on_windows_requires_automated_tests(repository: Path) -> None
         encoding="utf-8",
     )
     subprocess.run(
-        [sys.executable, "-m", MODULE, "--root", str(repository), "--write"],
+        [
+            sys.executable,
+            "-m",
+            MODULE,
+            "--root",
+            str(repository),
+            *LEGACY_ROOT,
+            "--write",
+        ],
         check=False,
         capture_output=True,
         timeout=60,
@@ -426,7 +453,15 @@ def add_proposed_flow(repository: Path) -> None:
         encoding="utf-8",
     )
     subprocess.run(
-        [sys.executable, "-m", MODULE, "--root", str(repository), "--write"],
+        [
+            sys.executable,
+            "-m",
+            MODULE,
+            "--root",
+            str(repository),
+            *LEGACY_ROOT,
+            "--write",
+        ],
         check=False,
         capture_output=True,
         timeout=60,
@@ -537,7 +572,15 @@ def test_a_candidate_use_case_is_planned_as_a_proposal_and_designed_as_a_candida
         repository / "docs/source/requirements/use-cases/uc-02-candidate.md", CANDIDATE
     )
     subprocess.run(
-        [sys.executable, "-m", MODULE, "--root", str(repository), "--write"],
+        [
+            sys.executable,
+            "-m",
+            MODULE,
+            "--root",
+            str(repository),
+            *LEGACY_ROOT,
+            "--write",
+        ],
         check=False,
         capture_output=True,
         timeout=60,
@@ -751,7 +794,15 @@ def test_an_outdated_fr_catalog_fails_until_it_is_regenerated(
     assert result.returncode == 1
     assert "functional-requirements is out of date" in result.stdout
     subprocess.run(
-        [sys.executable, "-m", MODULE, "--root", str(repository), "--write"],
+        [
+            sys.executable,
+            "-m",
+            MODULE,
+            "--root",
+            str(repository),
+            *LEGACY_ROOT,
+            "--write",
+        ],
         check=True,
         capture_output=True,
         timeout=60,
@@ -785,7 +836,7 @@ def write_traceability(
         "# T\n\n<!-- traceability-matrix:start -->\n<!-- traceability-matrix:end -->\n",
     )
     subprocess.run(
-        [sys.executable, "-m", MODULE, "--root", str(root), "--write"],
+        [sys.executable, "-m", MODULE, "--root", str(root), *LEGACY_ROOT, "--write"],
         check=False,
         capture_output=True,
         timeout=60,

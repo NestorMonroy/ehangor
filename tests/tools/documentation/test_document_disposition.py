@@ -19,10 +19,10 @@ HEADER = [
     "tests",
 ]
 DOCUMENTS = {
-    "docs/source/index.md": "# Inicio\n\n[Guía](area/guide.md#uno)\n",
-    "docs/source/area/guide.md": "# Guía\n\n[Inicio](../index.md)\n",
-    "README.md": "# Proyecto\n\n[Guía](docs/source/area/guide.md)\n",
-    "scripts/tool.py": 'GUIDE = "docs/source/area/guide.md"\n',
+    "doc/index.md": "# Inicio\n\n[Guía](area/guide.md#uno)\n",
+    "doc/area/guide.md": "# Guía\n\n[Inicio](../index.md)\n",
+    "README.md": "# Proyecto\n\n[Guía](doc/area/guide.md)\n",
+    "scripts/tool.py": 'GUIDE = "doc/area/guide.md"\n',
 }
 
 
@@ -143,16 +143,16 @@ def test_an_empty_documentation_is_refused(tmp_path: Path) -> None:
 def test_another_documentation_root_is_measured(tmp_path: Path) -> None:
     root = tmp_path / "repository"
     for name, text in DOCUMENTS.items():
-        name = name.replace("docs/source/", "doc/")
+        name = name.replace("doc/", "docs/source/")
         (root / name).parent.mkdir(parents=True, exist_ok=True)
-        (root / name).write_text(text.replace("docs/source/", "doc/"), "utf-8")
+        (root / name).write_text(text.replace("doc/", "docs/source/"), "utf-8")
     subprocess.run(["git", "init", "-q", str(root)], check=True)
     subprocess.run(["git", "-C", str(root), "add", "."], check=True)
     data = write_data(tmp_path / "d.csv", [row("index.md"), row("area/guide.md")])
     output = tmp_path / "out.md"
 
     assert run(root, data, output).returncode == 2
-    result = run(root, data, output, "--root", "doc")
+    result = run(root, data, output, "--root", "docs/source")
 
     assert result.returncode == 0, result.stdout
     assert "population: 2" in result.stdout

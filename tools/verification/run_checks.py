@@ -48,7 +48,7 @@ DOCS_COMMAND = [
     "-b",
     "html",
     DOCUMENTATION_ROOT.as_posix(),
-    "docs/build/html",
+    "doc/_build/html",
 ]
 REQUIREMENTS_COMMAND = [
     sys.executable,

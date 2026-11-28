@@ -1,6 +1,6 @@
 """Equivalencia estructural Markdown-RST del modelo de requisitos (1.2.1, §68 a §73).
 
-Los fixtures `fixtures/markdown/` (raíz `docs/source`) y `fixtures/rst/` (raíz
+Los fixtures `fixtures/markdown/` (raíz `doc`) y `fixtures/rst/` (raíz
 `doc`, la futura) representan el mismo modelo con las estructuras que los
 verificadores interpretan: casos de uso con flujos, estados y criterios, un
 candidato, un caso retirado, BR por sección, SUP con estado, decisiones,
@@ -22,6 +22,7 @@ from pathlib import Path
 
 import pytest
 
+from tools.documentation.layout import DOCUMENTATION_ROOT
 from tools.documentation.source_documents import read_document
 from tools.requirements import requirements_sources
 from tools.requirements.requirements_sources import (
@@ -33,7 +34,7 @@ from tools.requirements.requirements_sources import (
 
 ROOT = Path(__file__).resolve().parents[3]
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
-MARKDOWN = (FIXTURES / "markdown", Path("docs/source"))
+MARKDOWN = (FIXTURES / "markdown", Path("doc"))
 RST = (FIXTURES / "rst", Path("doc"))
 VERIFIER = "tools.requirements.check_requirements_model"
 VIEWS = (
@@ -166,7 +167,7 @@ def test_the_rst_fixture_gives_an_equivalent_representation() -> None:
 def test_the_comparison_reports_equivalence_with_exit_zero() -> None:
     result = run(
         "tools.requirements.requirements_sources",
-        *("--root", str(MARKDOWN[0]), "--documentation-root", "docs/source"),
+        *("--root", str(MARKDOWN[0]), "--documentation-root", "doc"),
         *("--compare-root", str(RST[0]), "--compare-documentation-root", "doc"),
     )
 
@@ -192,7 +193,7 @@ def test_the_comparison_reports_each_structural_difference(
 
     result = run(
         "tools.requirements.requirements_sources",
-        *("--root", str(MARKDOWN[0]), "--documentation-root", "docs/source"),
+        *("--root", str(MARKDOWN[0]), "--documentation-root", "doc"),
         *("--compare-root", str(rst), "--compare-documentation-root", "doc"),
     )
 
@@ -264,7 +265,7 @@ def test_the_generated_views_have_the_same_cells_in_both_formats() -> None:
 
 def test_a_view_in_rst_is_generated_from_markdown_sources(tmp_path: Path) -> None:
     root = copy(MARKDOWN, tmp_path)
-    catalog = root / "docs/source/requirements/functional-requirements.md"
+    catalog = root / "doc/requirements/functional-requirements.md"
     catalog.unlink()
     catalog.with_suffix(".rst").write_text(
         "=======================\nRequisitos funcionales\n=======================\n\n"
@@ -294,7 +295,7 @@ def test_the_real_documentation_is_read_without_losing_any_item() -> None:
     summary = population_summary(sources)
     rows = {row.identifier: row for row in requirements_sources.use_case_rows(sources)}
     specifications = sorted(
-        (ROOT / "docs/source/requirements/use-cases").glob("uc-*.md")
+        (ROOT / DOCUMENTATION_ROOT / "requirements/use-cases").glob("uc-*.md")
     )
 
     assert summary["specifications"] == len(specifications) == len(rows) > 0

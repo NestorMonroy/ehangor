@@ -2,7 +2,7 @@
 
 Descargador de contenidos multimedia con cola persistente, construido sobre la librería yt-dlp. Encola, ejecuta, cancela, reintenta y reanuda descargas desde la línea de comandos; la primera plataforma es Windows x64.
 
-ehangor es el producto sucesor de `queued-media-downloader` (commit `d40f2d1b621c53b7fa1f45beb4294aeff5154e93`), con historia Git independiente. La procedencia está en la [sucesión](docs/source/project-management/succession/index.md).
+ehangor es el producto sucesor de `queued-media-downloader` (commit `d40f2d1b621c53b7fa1f45beb4294aeff5154e93`), con historia Git independiente. La procedencia está en la [sucesión](doc/project-management/succession/index.md).
 
 ## Instalación
 
@@ -21,7 +21,7 @@ Verificación del entorno (UC-01):
 uv run ehangor diagnose
 ```
 
-`scripts.acquire_ffmpeg` obtiene la build de ffmpeg fijada en [`third_party/ffmpeg/SOURCE.md`](third_party/ffmpeg/SOURCE.md) desde su URL fechada, comprueba el SHA-256 del zip y de cada archivo y la deja en `third_party/ffmpeg/<build>/`, fuera del control de versiones ([ADR-0038](docs/source/architecture/decisions/adr-0038-ffmpeg-outside-the-repository.md)). Esa build es de Windows; en otro sistema se usa el ffmpeg del `PATH`, y también se puede configurar `ffmpeg_path`.
+`scripts.acquire_ffmpeg` obtiene la build de ffmpeg fijada en [`third_party/ffmpeg/SOURCE.md`](third_party/ffmpeg/SOURCE.md) desde su URL fechada, comprueba el SHA-256 del zip y de cada archivo y la deja en `third_party/ffmpeg/<build>/`, fuera del control de versiones ([ADR-0038](doc/architecture/decisions/adr-0038-ffmpeg-outside-the-repository.md)). Esa build es de Windows; en otro sistema se usa el ffmpeg del `PATH`, y también se puede configurar `ffmpeg_path`.
 
 ## Uso
 
@@ -39,27 +39,27 @@ uv run python -m tools.repository.git_hooks install   # una vez por clon
 uv run python -m tools.verification.run_checks       # siete verificaciones con stop-on-error
 ```
 
-Las verificaciones son: formato, lint, tipos, arquitectura (import-linter), modelo de requisitos, documentación (Sphinx con avisos como errores) y pruebas. El proceso está en el [caso de desarrollo](docs/source/engineering/development-case.md).
+Las verificaciones son: formato, lint, tipos, arquitectura (import-linter), modelo de requisitos, documentación (Sphinx con avisos como errores) y pruebas. El proceso está en el [caso de desarrollo](doc/engineering/development-case.md).
 
 ## Documentación
 
-La documentación está en [`docs/source/`](docs/source/index.md) (Markdown con MyST) y se construye con Sphinx y Furo:
+La documentación está en [`doc/`](doc/index.md) (Markdown con MyST) y se construye con Sphinx y Furo:
 
 ```shell
-uv run sphinx-build -W --keep-going -b html docs/source docs/build/html
+uv run sphinx-build -W --keep-going -b html doc doc/_build/html
 ```
 
 | Sección | Contenido |
 |---|---|
-| [Negocio](docs/source/business/index.md) | Objetivos, modelo de negocio, propuesta de valor y modelo comercial |
-| [Producto](docs/source/product/index.md) | Visión y hoja de ruta |
-| [Análisis](docs/source/analysis/index.md) | Contexto, actores, procesos, capacidades, dominio y comportamiento |
-| [Requisitos](docs/source/requirements/index.md) | Reglas, requisitos de negocio, casos de uso, requisitos funcionales y suplementarios, trazabilidad |
-| [Arquitectura](docs/source/architecture/index.md) | Diseño, arquitectura objetivo y decisiones (ADR) |
-| [Ingeniería](docs/source/engineering/index.md) | Caso de desarrollo, dependencias y procedimientos |
-| [Gestión del proyecto](docs/source/project-management/index.md) | Gobierno, riesgos, planes, continuidad y sucesión |
-| [Calidad](docs/source/quality/index.md) | Experimentos y evidencia |
-| [Base de conocimiento](docs/source/knowledge-base/index.md) | Fundamentos, metodología y material de referencia |
+| [Negocio](doc/business/index.md) | Objetivos, modelo de negocio, propuesta de valor y modelo comercial |
+| [Producto](doc/product/index.md) | Visión y hoja de ruta |
+| [Análisis](doc/analysis/index.md) | Contexto, actores, procesos, capacidades, dominio y comportamiento |
+| [Requisitos](doc/requirements/index.md) | Reglas, requisitos de negocio, casos de uso, requisitos funcionales y suplementarios, trazabilidad |
+| [Arquitectura](doc/architecture/index.md) | Diseño, arquitectura objetivo y decisiones (ADR) |
+| [Ingeniería](doc/engineering/index.md) | Caso de desarrollo, dependencias y procedimientos |
+| [Gestión del proyecto](doc/project-management/index.md) | Gobierno, riesgos, planes, continuidad y sucesión |
+| [Calidad](doc/quality/index.md) | Experimentos y evidencia |
+| [Base de conocimiento](doc/knowledge-base/index.md) | Fundamentos, metodología y material de referencia |
 
 ## Licencia
 

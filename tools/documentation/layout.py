@@ -6,12 +6,12 @@ Es la única constante que fija dónde está la documentación: los verificadore
 `tools/documentation/document_disposition.py`) la usan como valor por defecto
 de su opción `--documentation-root`, y `tools/verification/run_checks.py` la
 usa para construir con Sphinx. Las rutas de los artefactos canónicos se
-expresan relativas a ella, de modo que adoptar `doc/` (instrucción 1.2.0,
-§87 y §91) es cambiar este valor, no las rutas de cada verificador.
+expresan relativas a ella: adoptar `doc/` (instrucción 1.3.0, §50 y §70)
+fue cambiar este valor, no las rutas de cada verificador.
 """
 
 from pathlib import Path
 
-DOCUMENTATION_ROOT = Path("docs/source")
+DOCUMENTATION_ROOT = Path("doc")
 # Material de terceros dentro de la raíz documental: se informa, no se modifica.
 THIRD_PARTY_MATERIAL = Path("knowledge-base/references")

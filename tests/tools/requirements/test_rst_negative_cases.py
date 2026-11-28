@@ -18,7 +18,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[3]
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
 FORMATS = {
-    "markdown": (FIXTURES / "markdown", "docs/source", ".md"),
+    "markdown": (FIXTURES / "markdown", "doc", ".md"),
     "rst": (FIXTURES / "rst", "doc", ".rst"),
 }
 UC_01 = "requirements/use-cases/uc-01-enqueue"

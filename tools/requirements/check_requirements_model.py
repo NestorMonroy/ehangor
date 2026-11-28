@@ -1,7 +1,7 @@
 r"""Verifica la coherencia del modelo de requisitos y genera sus vistas derivadas.
 
 Las rutas son relativas a la raíz documental (`--documentation-root`, por
-defecto DOCUMENTATION_ROOT de tools/documentation/layout.py: docs/source) y se
+defecto DOCUMENTATION_ROOT de tools/documentation/layout.py: doc) y se
 nombran sin sufijo: cada artefacto puede estar en Markdown (`.md`) o en
 reStructuredText (`.rst`) durante la transición documental, nunca en los dos
 (instrucción 1.2.1, §62 a §76). La lectura y la interpretación de formato

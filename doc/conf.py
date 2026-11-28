@@ -22,7 +22,7 @@ from sphinx.util import logging as sphinx_logging
 
 # La raíz del repositorio es la carpeta con pyproject.toml más cercana, para que
 # esta configuración no dependa de la profundidad de la raíz documental
-# (docs/source hoy, doc en la reorganización prevista).
+# (doc/ desde la instrucción 1.3.0).
 REPOSITORY_ROOT = next(
     (
         folder
@@ -47,7 +47,7 @@ copyright = "2026, Nestor Monroy"
 language = "es"
 root_doc = "index"
 source_suffix = {".md": "markdown", ".rst": "restructuredtext"}
-exclude_patterns = ["**/*.json"]
+exclude_patterns = ["_build", "**/*.json"]
 
 extensions = ["myst_parser", "sphinxcontrib.mermaid"]
 
