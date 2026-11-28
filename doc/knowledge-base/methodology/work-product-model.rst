@@ -4368,7 +4368,7 @@ Pregunta, alternativas, recomendación e impacto en :ref:`FR, §6.2 <requirement
 27.3 Catálogo de requisitos de stakeholder
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-**Resuelta por la instrucción 1.4.0, §106 (alternativa (b)):** el catálogo se crea en :doc:`requisitos de stakeholder </requirements/stakeholder-requirements>` con la identidad ``StReq-NN``, a partir de las necesidades atribuidas a interesados; siete candidatos cumplen el contrato y ``StReq-07``, previsto para NEED-08, no se crea. Los campos 5 y 8 del contrato (§12.3) quedan fijados y la actividad bloqueada «cualificarlo con un artefacto real» queda hecha. Lo que sigue conserva el razonamiento de la 1.2.1 y la 1.3.0.
+**Resuelta por la instrucción 1.4.0, §106 (alternativa (b)):** el catálogo se crea en :doc:`requisitos de stakeholder </requirements/stakeholder-requirements>` con la identidad ``StReq-NN``, a partir de las necesidades atribuidas a interesados; siete candidatos cumplen el contrato y ``StReq-07``, previsto para NEED-08, no se crea. Los campos 5 y 8 del contrato (§12.3) quedan fijados y la actividad bloqueada «cualificarlo con un artefacto real» queda hecha. **Premisa no cumplida:** la alternativa (b) suponía necesidades elicitadas por interesado y no hubo elicitación; la población procede de necesidades declaradas por el Responsable o hipotéticas, lo que condiciona su validación (:ref:`StReq, §1 <requirements-stakeholder-requirements-1-fuentes-y-limites>`; QA140-11). Lo que sigue conserva el razonamiento de la 1.2.1 y la 1.3.0.
 
 **1.3.0, §54:** el contrato se conserva; la población real surgirá del análisis del negocio y de los interesados, y la ausencia del catálogo no bloquea la transición documental.
 

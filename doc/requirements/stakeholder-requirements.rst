@@ -5,7 +5,7 @@ Requisitos de stakeholder
 ==========================
 
 :Responsabilidad: catálogo canónico de los requisitos de stakeholder (``StReq-NN``): lo que un interesado identificado necesita poder hacer o tener para que se logre un requisito de negocio, expresado sin solución (BABOK v3, 2.3). Es la autoridad del tipo definido en el :ref:`modelo de productos de trabajo, §12.3 <knowledge-base-methodology-work-product-model-123-requisito-de-stakeholder>`.
-:Estado: creado en la instrucción ehangor 1.4.0 (§106–§108), que resuelve la decisión pendiente del :ref:`modelo de productos, §27.3 <knowledge-base-methodology-work-product-model-273-catalogo-de-requisitos-de-stakeholder>` con su alternativa (b). Los siete requisitos son **candidatos**: ninguno está confirmado por un interesado ni aprobado por el Responsable. No cambian el alcance aceptado ni ningún caso de uso.
+:Estado: creado en la instrucción ehangor 1.4.0 (§106–§108), que resuelve la decisión pendiente del :ref:`modelo de productos, §27.3 <knowledge-base-methodology-work-product-model-273-catalogo-de-requisitos-de-stakeholder>` con su alternativa (b). Los siete requisitos son **candidatos**: ninguno está confirmado por un interesado ni aprobado por el Responsable. No cambian el alcance aceptado ni ningún caso de uso. La alternativa (b) se aplicó **sin elicitación con interesados**, que era su premisa: la población procede de necesidades declaradas o hipotéticas (§1).
 :Fecha: 2026-11-28.
 
 .. _requirements-stakeholder-requirements-1-fuentes-y-limites:
@@ -22,6 +22,8 @@ La población surge de los interesados, las necesidades, los contextos, los resu
 5. sin solución técnica.
 
 Siete cumplen el contrato y se crean; ``StReq-07`` no lo cumple y no se crea (§3).
+
+**Premisa no cumplida de la alternativa (b).** El :ref:`modelo de productos, §27.3 <knowledge-base-methodology-work-product-model-273-catalogo-de-requisitos-de-stakeholder>` recomendaba crear el catálogo «con las necesidades elicitadas por interesado». La instrucción 1.4.0 (§106) decidió crearlo, pero **no se ha realizado elicitación con interesados**: la alternativa (b) se aplicó sin su premisa. En consecuencia, la población procede de necesidades **declaradas** por el Responsable (NEED-01 a NEED-03, NEED-07 en su parte de privacidad, NEED-11) o **hipotéticas** (NEED-04, NEED-05), no de declaraciones de los interesados; ningún requisito se puede validar con el interesado al que se atribuye mientras no haya elicitación, y los de necesidad hipotética no se pueden validar en absoluto sin evidencia de usuarios o sin una decisión del Responsable de asumirlos (§5). Hallazgo de la auditoría independiente de la 1.4.0 (QA140-11).
 
 **Límite declarado.** No hay elicitación con usuarios (:ref:`interesados y necesidades, §1 <business-stakeholders-and-needs-1-fuentes-y-limites>`). Cada requisito hereda el estado de validación de su necesidad: *observada*, *declarada* (por el Responsable) o *hipótesis*. Ningún requisito se presenta como una petición de un usuario: donde la necesidad es una hipótesis, el requisito también lo es, y su criterio de aceptación es lo que permitiría validarla.
 
