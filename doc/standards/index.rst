@@ -224,7 +224,7 @@ Cada condición declara cómo se comprueba (§59). **No se automatiza con expres
 
 Los dieciocho ámbitos del §57 quedan cubiertos: identidad documental, gestión de configuración, nomenclatura y metadatos por la gestión de configuración; Git, ramas y hooks por su estándar; referencias e investigación externa por el suyo; modelado, requisitos, trazabilidad y cualificación de productos de trabajo por el de requisitos; calidad, evidencia y verificación por el de verificación; separación de responsabilidades y herramientas de ingeniería por el de mecanismos. La representación RST no es un ámbito del §57: la exige el §93.
 
-**Recuento de condiciones por clase de verificación** tras la revisión de la 1.2.1, reconciliado con el código integrado en ``982765d`` y con la reconciliación de la 1.3.0 (RF11, RQ12, RQ13 y CM14, §8) (población del §8; una condición mixta cuenta en cada clase que la verifica; detalle en el último apartado de cada estándar). AI = automática integrada, AD = automática bajo demanda, AC = automática candidata, RS = revisión semántica, EE = evidencia experimental, AP = aprobación, EX = externa:
+**Recuento de condiciones por clase de verificación** tras la revisión de la 1.2.1, reconciliado con el código integrado en ``982765d`` y con la reconciliación de la 1.3.0 (RF11, RQ12, RQ13 y CM14, §8); las clases del estándar RST, medidas sobre ``0e2f2e1`` tras la conversión (R1, R2, R3, R6 y R15 con ``rst_standard.py``; R14 al convertir) (población del §8; una condición mixta cuenta en cada clase que la verifica; detalle en el último apartado de cada estándar). AI = automática integrada, AD = automática bajo demanda, AC = automática candidata, RS = revisión semántica, EE = evidencia experimental, AP = aprobación, EX = externa:
 
 .. list-table::
    :header-rows: 1
@@ -259,10 +259,10 @@ Los dieciocho ámbitos del §57 quedan cubiertos: identidad documental, gestión
      - 2
    * - Representación en reStructuredText
      - 15
-     - 5
+     - 10
      - 0
-     - 8
-     - 7
+     - 3
+     - 10
      - 0
      - 0
      - 0
@@ -304,10 +304,10 @@ Los dieciocho ámbitos del §57 quedan cubiertos: identidad documental, gestión
      - 0
    * - **Total**
      - **107**
-     - **25**
+     - **30**
      - **4**
-     - **25**
-     - **61**
+     - **20**
+     - **64**
      - **7**
      - **5**
      - **4**

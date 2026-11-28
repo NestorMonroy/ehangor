@@ -327,17 +327,17 @@ Desde la 1.2.1, ``source_suffix`` de ``conf.py`` admite ``.md`` y ``.rst``, la c
      - Encabezados con la forma del §3
      - Convención de Sphinx (``organization.rst``) adoptada
      - Ninguna
-     - Pendiente: el lector RST no impone su forma
+     - Revisada
    * - R2
      - Metadatos como lista de campos tras el título, no ``.. meta::``
      - Convención propia; comprobación con docutils
      - Campos propios de Sphinx antes del título (``:orphan:``, ``:tocdepth:``)
-     - Pendiente: el lector RST no impone su forma
+     - Revisada
    * - R3
      - Etiqueta de documento antes del título, estable al mover
      - Convención propia; lección de Sphinx sobre páginas movidas
      - Ninguna
-     - Pendiente: el lector RST no impone su forma
+     - Revisada
    * - R4
      - Etiquetas únicas y referencias resueltas
      - Impuesta por Sphinx
@@ -352,7 +352,7 @@ Desde la 1.2.1, ``source_suffix`` de ``conf.py`` admite ``.md`` y ``.rst``, la c
      - Catálogos y tablas leídas por herramientas en ``list-table``
      - Convención propia, necesaria para el lector
      - Ninguna
-     - Pendiente: el lector RST no impone su forma
+     - Revisada
    * - R7
      - Inclusiones solo para presentar o citar código
      - Convención propia; patrón de Sphinx
@@ -362,7 +362,7 @@ Desde la 1.2.1, ``source_suffix`` de ``conf.py`` admite ``.md`` y ``.rst``, la c
      - Diagramas con fuente editable; UML formal en PlantUML cuando esté decidido su mecanismo
      - 1.2.0, §87
      - Diagramas informales en Mermaid
-     - Pendiente: DN-08
+     - Revisada (DN-08 resuelta en la 1.3.0)
    * - R9
      - Plantillas en bloques de código, sin etiquetas reales
      - Convención propia
@@ -392,12 +392,12 @@ Desde la 1.2.1, ``source_suffix`` de ``conf.py`` admite ``.md`` y ``.rst``, la c
      - Listas numeradas con números explícitos cuando se citan; las marcas que el verificador lee dentro de una lista se conservan con el mismo texto (§7)
      - Convención propia, necesaria para la equivalencia estructural
      - Ninguna
-     - Pendiente: el lector RST no impone su forma (nueva en la 1.2.1)
+     - Revisada
    * - R15
      - Sin tablas de rejilla dibujadas a mano (§8)
      - Convención propia
      - Ninguna
-     - Pendiente: el lector RST no impone su forma (nueva en la 1.2.1)
+     - Revisada
 
 **Verificación:**
 
@@ -412,54 +412,54 @@ Desde la 1.2.1, ``source_suffix`` de ``conf.py`` admite ``.md`` y ``.rst``, la c
      - Evidencia
    * - R1
      - Un solo título con ``=`` encima y debajo; secciones ``-``; subsecciones ``~``
-     - Automática (candidata)
-     - Lector RST; docutils ya rechaza niveles incoherentes
-     - Sin documentos RST
+     - Automática integrada
+     - ``check_links.py`` (``rst_standard.py``) en el gate ``docs``
+     - 178 documentos propios en RST en ``0e2f2e1``: 0 problemas
    * - R2
      - El árbol de docutils tiene ``docinfo`` con ``Responsabilidad`` y ``Estado`` según la familia; ningún nodo ``meta``
-     - Automática (candidata)
-     - Lector RST sobre el árbol de docutils
-     - Comprobación del §4 con el entorno fijado
+     - Automática integrada (parcial: posición de la lista de campos y ausencia de ``meta``) + revisión semántica (campos de cada familia)
+     - ``check_links.py`` (``rst_standard.py``); revisión
+     - 178 documentos propios en RST en ``0e2f2e1``: 0 problemas
    * - R3
      - La etiqueta existe; no cambia al mover el documento
-     - Automática (candidata) para la existencia; revisión semántica para la estabilidad
-     - Lector RST; comparación de etiquetas antes y después de un movimiento
-     - Sin documentos RST
+     - Automática integrada para la existencia; revisión semántica para la estabilidad
+     - ``check_links.py`` (``rst_standard.py``); comparación de etiquetas antes y después de un movimiento
+     - 178 documentos propios en RST en ``0e2f2e1``: 0 problemas; etiquetas fijadas al convertir (esquema de la estrategia documental, §19)
    * - R4
      - Sin etiquetas duplicadas ni ``:ref:``/``:doc:`` sin destino
      - Automática integrada
      - ``check_links.py`` en el gate ``docs``; construcción con ``-W``
-     - Sin documentos RST; casos negativos en las pruebas de ``check_links.py``
+     - 178 documentos propios en RST en ``0e2f2e1``: ``check_links`` 0 rotos; construcción con ``-W`` sin avisos; casos negativos en las pruebas de ``check_links.py``
    * - R5
      - Las referencias internas usan la forma del §6
      - Revisión semántica
-     - Revisión al convertir
-     - Sin documentos RST
+     - Revisión; el convertidor escribe la forma del §6
+     - 178 documentos propios en RST en ``0e2f2e1``: referencias escritas por el convertidor (``:ref:`` con etiqueta explícita, ``:doc:``); revisión por muestreo de las auditorías por lotes
    * - R6
      - El lector encuentra las tablas leídas en ``list-table``
-     - Automática (candidata)
-     - Lector RST
-     - Sin documentos RST
+     - Automática integrada (parcial: tablas de secciones generadas) + equivalencia al convertir para los catálogos
+     - ``check_links.py`` (``rst_standard.py``); ``compare_conversion.py``
+     - 178 documentos propios en RST en ``0e2f2e1``: 0 problemas; comparación de la conversión ``EQUIVALENT``
    * - R7
      - Cada ``include`` presenta una autoridad ajena o código
      - Revisión semántica
      - Revisión
-     - Sin documentos RST
+     - 178 documentos propios en RST en ``0e2f2e1``: ningún ``include`` de documentos propios fuera de lo permitido (revisión de las auditorías por lotes)
    * - R8
      - El diagrama tiene su fuente junto a él
      - Revisión semántica
-     - Revisión; control de frescura si DN-08 elige salida versionada
-     - 22 bloques Mermaid en 10 documentos, todos con fuente en el documento
+     - Revisión; ``tools.documentation.diagrams.check_diagrams`` (gate ``docs``) para PlantUML
+     - 22 bloques Mermaid en 10 documentos con su fuente; 0 fuentes PlantUML (``check_diagrams``: 0 problemas)
    * - R9
      - Ninguna etiqueta de plantilla aparece como etiqueta real
      - Automática integrada por R4; revisión semántica
      - ``check_links.py`` y construcción con ``-W``
-     - Sin documentos RST
+     - 178 documentos propios en RST en ``0e2f2e1``: ``check_links`` 0 rotos
    * - R10
      - Ningún ``:term:`` sin destino; un único ``glossary``
      - Automática integrada para los destinos; automática (candidata) para la unicidad del glosario
      - ``check_links.py`` (términos) y construcción con ``-W``; la unicidad no la comprueba ningún mecanismo
-     - Sin documentos RST
+     - 178 documentos propios en RST en ``0e2f2e1``: 0 ``:term:`` sin destino; no hay ``glossary`` (el vocabulario de diseño no es un glosario: estrategia documental, §12)
    * - R11
      - La construcción con ``-W`` no informa de huérfanos; los índices nuevos no usan ``:glob:``
      - Automática integrada para los huérfanos; revisión semántica para ``:glob:`` y ``:hidden:``
@@ -469,21 +469,21 @@ Desde la 1.2.1, ``source_suffix`` de ``conf.py`` admite ``.md`` y ``.rst``, la c
      - El verificador no informa de diferencias
      - Automática integrada para los documentos que leen los verificadores de requisitos y de cumplimiento; automática (candidata) para el resto
      - ``check_requirements_model.py`` y ``check_compliance.py`` con el lector RST
-     - Sin documentos RST
+     - 178 documentos propios en RST en ``0e2f2e1``: ``check_requirements_model`` y ``check_compliance`` OK; ``--write`` sin cambios
    * - R13
      - Ninguna ruta del §2 cambia de formato en una conversión
      - Revisión semántica
      - Revisión del diff de conversión
-     - Sin conversión
+     - Conversión de la 1.3.0: las rutas del §2 conservan su formato (58 de terceros, ``predecessor-inventory.md``, JSON, CSV, configuración; matriz de disposición, ``NONE``)
    * - R14
      - El lector RST produce los mismos pasos numerados y las mismas marcas que el lector Markdown
-     - Automática (candidata)
-     - Lector RST y pruebas de equivalencia
-     - Sin documentos RST
+     - Automática al convertir + revisión semántica
+     - ``compare_conversion.py`` (pasos numerados y marcas ``[estado: …]``)
+     - Comparación completa de la conversión: ``EQUIVALENT``, modelo de requisitos con los mismos 213 pasos y 396 flujos (``quality/experiments/rst-conversion-comparison.json``)
    * - R15
      - Ninguna línea de tabla empieza con ``+-``
-     - Automática (candidata)
-     - Lector RST o búsqueda en los ``.rst``
-     - Sin documentos RST
+     - Automática integrada
+     - ``check_links.py`` (``rst_standard.py``)
+     - 178 documentos propios en RST en ``0e2f2e1``: 0 tablas de rejilla
 
-**Recuento:** 15 condiciones (13 de la 1.2.0 más R14 y R15), medido sobre el código integrado en ``982765d``. Por clase (una condición mixta cuenta en cada clase que la verifica): automática integrada 5 (R4, R9, R10, R11, R12), automática bajo demanda 0, automática candidata 8 (R1, R2, R3, R6, R10, R12, R14, R15), revisión semántica 7 (R3, R5, R7, R8, R9, R11, R13), evidencia experimental 0, aprobación 0, externa 0.
+**Recuento:** 15 condiciones (13 de la 1.2.0 más R14 y R15), medido sobre el código integrado en ``0e2f2e1`` (1.3.0). Por clase (una condición mixta cuenta en cada clase que la verifica): automática integrada 10 (R1, R2, R3, R4, R6, R9, R10, R11, R12, R15), automática bajo demanda 0, automática al convertir o candidata 3 (R10 para la unicidad del glosario, R12 para documentos no leídos por un verificador, R14 al convertir), revisión semántica 10 (R2, R3, R5, R6, R7, R8, R9, R11, R13, R14), evidencia experimental 0, aprobación 0, externa 0. Diferencias con la 1.2.1: R1, R2, R3, R6 y R15 pasan a automática integrada con ``rst_standard.py``; R14 pasa a automática al convertir; R2, R6 y R14 añaden revisión semántica; R8 deja de estar pendiente de DN-08.
