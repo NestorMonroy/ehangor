@@ -9,5 +9,7 @@ Por qué existe ehangor como negocio y cómo pretende sostenerse. Los objetivos 
 .. toctree::
    :maxdepth: 1
 
+   strategy-analysis
+   stakeholders-and-needs
    business-objectives
    business-model-and-case

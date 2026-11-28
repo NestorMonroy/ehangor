@@ -80,7 +80,7 @@ Qué se hace con cada autoridad afectada por la 1.1.1, sin sustituciones destruc
 
 .. document-disposition:start
 
-Archivos: **303**.
+Archivos: **305**.
 
 .. list-table::
    :header-rows: 1
@@ -107,8 +107,8 @@ Archivos: **303**.
      - 43
      - 2
    * - business
-     - 3
-     - 0
+     - 5
+     - 2
      - 2
      - 1
    * - engineering
@@ -147,8 +147,8 @@ Archivos: **303**.
      - 14
      - 2
    * - **Total**
-     - **303**
-     - 45
+     - **305**
+     - 47
      - 242
      - 16
 
@@ -190,7 +190,7 @@ Archivos: **303**.
      - reStructuredText
      - Consolidado en la instrucción ehangor 1.0.0. La lista de actores sigue siendo autoridad …
      - —
-     - 7
+     - 9
      - 2
      - ``MOVE``
      - ``doc/analysis/actors.rst``
@@ -218,7 +218,7 @@ Archivos: **303**.
      - reStructuredText
      - Consolidado en la instrucción ehangor 1.0.0 (§41)
      - —
-     - 7
+     - 10
      - 0
      - ``MOVE``
      - ``doc/analysis/capabilities.rst``
@@ -232,7 +232,7 @@ Archivos: **303**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.0.0 (§42)
      - —
-     - 7
+     - 9
      - 2
      - ``MOVE``
      - ``doc/analysis/domain-model.rst``
@@ -274,7 +274,7 @@ Archivos: **303**.
      - reStructuredText
      - Consolidado en la instrucción ehangor 1.0.0 a partir del modelo de casos de uso, la …
      - —
-     - 4
+     - 7
      - 5
      - ``MOVE``
      - ``doc/analysis/system-context.rst``
@@ -358,7 +358,7 @@ Archivos: **303**.
      - reStructuredText
      - Aceptada
      - —
-     - 4
+     - 3
      - 5
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0001-project-scope.rst``
@@ -372,7 +372,7 @@ Archivos: **303**.
      - reStructuredText
      - Aceptada
      - —
-     - 6
+     - 5
      - 2
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0002-pinned-yt-dlp-version.rst``
@@ -386,7 +386,7 @@ Archivos: **303**.
      - reStructuredText
      - Aceptada
      - —
-     - 6
+     - 5
      - 2
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0003-packaging-with-uv-and-pyproject.rst``
@@ -400,7 +400,7 @@ Archivos: **303**.
      - reStructuredText
      - Aceptada
      - —
-     - 8
+     - 7
      - 2
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0004-windows-x64-target-platform.rst``
@@ -442,7 +442,7 @@ Archivos: **303**.
      - reStructuredText
      - Aceptada
      - —
-     - 6
+     - 5
      - 3
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0007-project-license-unlicense.rst``
@@ -456,7 +456,7 @@ Archivos: **303**.
      - reStructuredText
      - Aceptada (a validar en el prototipo)
      - —
-     - 13
+     - 12
      - 3
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0008-process-based-worker-pool.rst``
@@ -596,7 +596,7 @@ Archivos: **303**.
      - reStructuredText
      - Aceptada
      - —
-     - 8
+     - 7
      - 4
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0018-ffmpeg-build-selection.rst``
@@ -792,7 +792,7 @@ Archivos: **303**.
      - reStructuredText
      - Aceptada
      - —
-     - 8
+     - 7
      - 8
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0032-reusable-engine-and-platform-capabilities.rst``
@@ -876,7 +876,7 @@ Archivos: **303**.
      - reStructuredText
      - Aceptada
      - ``README.md``
-     - 14
+     - 13
      - 5
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0038-ffmpeg-outside-the-repository.rst``
@@ -890,7 +890,7 @@ Archivos: **303**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 6
+     - 7
      - 38
      - ``UPDATE``
      - ``doc/architecture/decisions/index.rst``
@@ -1282,7 +1282,7 @@ Archivos: **303**.
      - reStructuredText
      - El modelo comercial de §3 está aprobado; las condiciones de §4 están pendientes y no se …
      - —
-     - 10
+     - 9
      - 2
      - ``MOVE``
      - ``doc/business/business-model-and-case.rst``
@@ -1296,7 +1296,7 @@ Archivos: **303**.
      - reStructuredText
      - Todos los objetivos son candidatos: se identificaron en esta instrucción a partir de …
      - —
-     - 7
+     - 9
      - 2
      - ``MOVE``
      - ``doc/business/business-objectives.rst``
@@ -1318,6 +1318,34 @@ Archivos: **303**.
      - Índice: se traslada, se convierte y su ``toctree`` se revisa (1.3.0 §75; estrategia §13)
      - Documentos huérfanos
      - Construcción con ``-W``: 0 huérfanos
+   * - ``business/stakeholders-and-needs.rst``
+     - Autoridad de los interesados (SH), perfiles, necesidades (NEED) y oportunidades (OPP)
+     - Canónica
+     - reStructuredText
+     - Nuevo en la instrucción ehangor 1.4.0 (§39–§42 y §53–§57): elaborado con evidencia existente; ninguna necesidad validada por usuarios
+     - —
+     - 2
+     - 7
+     - ``PRESERVE``
+     - ``doc/business/stakeholders-and-needs.rst``
+     - ``NONE``
+     - Autoridad nueva: los contratos de interesado y necesidad (modelo de productos, §12.1 y §12.2) no tenían catálogo
+     - —
+     - Construcción con ``-W``; enlaces del verificador
+   * - ``business/strategy-analysis.rst``
+     - Estado actual, estado futuro, riesgos para el valor y estrategia de cambio (BABOK v3, cap. 6) y BACCM aplicado
+     - Canónica
+     - reStructuredText
+     - Nuevo en la instrucción ehangor 1.4.0 (§14–§16 y §34–§38)
+     - —
+     - 1
+     - 7
+     - ``PRESERVE``
+     - ``doc/business/strategy-analysis.rst``
+     - ``NONE``
+     - Autoridad nueva: el análisis estratégico solo existía para la continuidad de la cola (análisis de requisitos §1–§3)
+     - —
+     - Construcción con ``-W``; enlaces del verificador
    * - ``conf.py``
      - Configuración de Sphinx
      - Configuración
@@ -1338,7 +1366,7 @@ Archivos: **303**.
      - reStructuredText
      - Registro de la instrucción ehangor 1.0.0 (§67 a §72), comprobado el 2026-11-27 contra …
      - —
-     - 4
+     - 5
      - 0
      - ``MOVE``
      - ``doc/engineering/dependency-register.rst``
@@ -2612,7 +2640,7 @@ Archivos: **303**.
      - reStructuredText
      - Orientación aprobada; sin fechas. Los horizontes ordenan por valor y dependencia; no son …
      - —
-     - 11
+     - 12
      - 2
      - ``MOVE``
      - ``doc/product/product-roadmap.rst``
@@ -2626,8 +2654,8 @@ Archivos: **303**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 4
-     - 11
+     - 6
+     - 10
      - ``MOVE``
      - ``doc/product/vision.rst``
      - ``CONVERTED``
@@ -2738,7 +2766,7 @@ Archivos: **303**.
      - reStructuredText
      - Vigente
      - —
-     - 11
+     - 12
      - 5
      - ``MOVE``
      - ``doc/project-management/governance.rst``
@@ -2836,7 +2864,7 @@ Archivos: **303**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 9
+     - 10
      - 9
      - ``MOVE``
      - ``doc/project-management/risk-list.rst``
@@ -3592,7 +3620,7 @@ Archivos: **303**.
      - reStructuredText
      - Establecida en la instrucción ehangor 1.0.0 (§35, §54 a §57)
      - ``tests/tools/requirements/test_markdown_rst_equivalence.py``
-     - 6
+     - 7
      - 30
      - ``MOVE``
      - ``doc/requirements/traceability.rst``
