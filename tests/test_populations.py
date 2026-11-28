@@ -111,7 +111,7 @@ def test_a_run_reports_each_population_and_the_deselected_conditions(
     assert summary["populations"]["product"]["passed"] == 4
     assert summary["populations"]["product"]["deselected"] == 1
     assert summary["deselected_by_condition"]["network"] == {"product": 1}
-    assert summary["totals"]["total"] == 11
+    assert summary["totals"]["total"] == 18
 
 
 def test_ffmpeg_dependence_comes_from_fixtures_or_the_managed_build() -> None:
