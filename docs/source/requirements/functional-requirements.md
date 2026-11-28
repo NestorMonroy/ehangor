@@ -1,7 +1,7 @@
 # Requisitos funcionales
 
 - **Responsabilidad:** catálogo de los requisitos funcionales (FR) derivados de los casos de uso.
-- **Estado:** primera derivación, instrucción ehangor 1.0.0 (2026-11-27); cualificación preliminar del procedimiento en la 1.1.0 (§4); procedimiento de derivación, identidad y autoridad del catálogo cualificados en la 1.1.1 (§5 a §7); procedimiento ampliado con las dimensiones de la 1.2.0 (§84), pasos que no derivan FR medidos, casos evaluados contra los contratos individuales y evolución del catálogo hacia una autoridad propia (§5.5 a §5.7, §6.1 y §7.1). Los 133 FR del §3 se conservan sin cambios como conocimiento existente sujeto a reconciliación (§83 de la 1.2.0). **El catálogo del §3 sigue siendo preliminar**: que la verificación `requirements` pase prueba que coincide con las especificaciones, no que cada FR esté cualificado. Los FR heredan el estado de su caso de uso (aceptado o candidato); derivarlos no aprueba nada nuevo.
+- **Estado:** primera derivación, instrucción ehangor 1.0.0 (2026-11-27); cualificación preliminar del procedimiento en la 1.1.0 (§4); procedimiento de derivación, identidad y autoridad del catálogo cualificados en la 1.1.1 (§5 a §7); procedimiento ampliado con las dimensiones de la 1.2.0 (§84), pasos que no derivan FR medidos, casos evaluados contra los contratos individuales y evolución del catálogo hacia una autoridad propia (§5.5 a §5.7, §6.1 y §7.1); decisión pendiente sobre el formato del identificador canónico con alternativas en la 1.2.1 (§6.2). Los 133 FR del §3 se conservan sin cambios como conocimiento existente sujeto a reconciliación (§83 de la 1.2.0). **El catálogo del §3 sigue siendo preliminar**: que la verificación `requirements` pase prueba que coincide con las especificaciones, no que cada FR esté cualificado. Los FR heredan el estado de su caso de uso (aceptado o candidato); derivarlos no aprueba nada nuevo.
 - **Fundamento:** [jerarquía de requisitos, §5](../knowledge-base/foundations/requirements-hierarchy.md#5-derivar-no-transformar).
 
 ## 1. Cómo se derivan
@@ -435,6 +435,31 @@ Instrucción ehangor 1.2.0, §86. Criterios que debe cumplir el identificador de
 La guía de COSMIC identifica un proceso funcional por su evento desencadenante y su usuario funcional ([integración de marcos, §15](../knowledge-base/methodology/framework-integration.md#15-contrato-de-las-prácticas-integradas-111-29)); de ahí se toma el criterio 2 (independencia del orden de los pasos), no una sintaxis.
 
 **Correspondencia histórica.** Cada uno de los 133 `FR-NN.S` recibe una disposición, con el commit de la vista de la que sale: **conservado** (1 : 1), **dividido** (1 : N), **fusionado** (N : 1), **trasladado** (su contenido lo fija otra autoridad: SUP, BR, parámetro o garantía del UC, nombrada), **sin obligación** (caso FR-15.5) o **retirado** (con motivo). Mientras la atomización no llegue a un caso de uso, sus FR quedan «pendientes de reconciliación», que no es una disposición final.
+
+### 6.2 Decisión pendiente: formato del identificador canónico
+
+Instrucción ehangor 1.2.1, §97, 2026-11-28. Decisión reservada al Responsable; **no se toma aquí, no se asigna ningún identificador y no se renumera ningún FR**.
+
+- **Identidad:** formato del identificador canónico de los FR (contrato del FR, campos 5 y 8, [modelo de productos, §14.5](../knowledge-base/methodology/work-product-model.md#145-requisito-funcional); [§27.1 del modelo](../knowledge-base/methodology/work-product-model.md#271-formato-del-identificador-canónico-de-los-fr)).
+- **Pregunta:** ¿qué forma tendrá el identificador asignado de un FR cualificado, que sustituya como identidad a `FR-NN.S` y conserve este como histórico?
+- **Contexto:** `FR-NN.S` es posicional (§6): cambia al insertar un paso y no admite varios FR de un paso. El §6.1 fija seis criterios. El verificador reconoce hoy los FR con la expresión `\bFR-(\d{2}\.\d+)\b` (clave `FR` del diccionario `REFERENCES` de `tools/requirements/check_requirements_model.py`): un identificador de otra forma no se comprobaría como cita.
+- **Alternativas** (contrastadas con los criterios del §6.1):
+
+| Alternativa | Ejemplo | Criterios que cumple | Criterios que incumple | Observación |
+|---|---|---|---|---|
+| (a) Secuencial global con el mismo prefijo y cuatro cifras | `FR-0001` | 1, 2, 3, 4, 5 (sin punto ni dos cifras: la expresión vigente no lo confunde), 6 | — | Legible y citable; cuatro cifras bastan para un orden de magnitud por encima de los 213 pasos y 396 flujos actuales (§5.2) |
+| (b) Secuencial con otro prefijo | `FN-001`, `REQ-F-001` | 1 a 6 | — | Separa el histórico por prefijo, pero introduce un segundo nombre para el mismo tipo en el vocabulario |
+| (c) Identificador opaco | UUID, *hash* | 1 a 6 | — | Inútil para la cita humana en especificaciones y pruebas |
+| (d) Sufijo sobre el histórico | `FR-01.8a` | 3 | 1, 2, 4, 5 | Sigue siendo posicional: es el problema que se quiere resolver |
+| (e) Por proceso funcional (COSMIC: evento y usuario) | `FR-ENQUEUE-USER-1` | 1, 3 | 2 (contiene clasificación), 4, 6 | COSMIC da el criterio de independencia del orden, no una sintaxis (§6.1) |
+
+- **Recomendación:** (a), `FR-` más cuatro cifras asignadas por orden de creación en el catálogo canónico, sin significado y nunca reutilizadas.
+- **Justificación:** es la única alternativa que cumple los seis criterios sin introducir un segundo prefijo ni perder legibilidad; la forma (cuatro cifras sin punto) es disjunta de `FR-NN.S` por construcción, así que el verificador separa histórico y nuevo con dos expresiones y sin tabla de excepciones.
+- **Impacto:** el verificador necesita una segunda expresión para los identificadores nuevos y la comprobación de disposición del histórico (fase 3 del §7.1); la plantilla de FR fija la forma en su campo «Identificador»; los 133 `FR-NN.S` no cambian (se conservan como históricos con disposición, §6.1); las especificaciones de UC no cambian.
+- **Dependencias:** la autorización de la atomización (fase 1.5.0 del plan de continuidad) para crear el catálogo; la decisión de formato puede tomarse antes y no depende de otra.
+- **Evidencia:** §6 y §6.1; expresión del verificador citada; [plantilla de FR, §5](../standards/templates/functional-requirement.md#5-verificación) (verificación con identificadores incorrectos).
+- **Actividades bloqueadas:** asignar identificadores a FR cualificados; crear el catálogo canónico (fase 2 del §7.1); verificar la plantilla con productos reales.
+- **Actividades no bloqueadas:** cualificar lectores de la vista actual; preservar los identificadores históricos; preparar fixtures y pruebas de estabilidad con identificadores sintéticos de las dos formas; detectar duplicaciones entre FR; la reconciliación estructural (§97 de la instrucción).
 
 ## 7. Autoridad del catálogo (1.1.1)
 
