@@ -113,7 +113,7 @@ Módulos de apoyo: `tests/real_environment_guard.py` y `tests/doubles/` (en `cf4
 | D1 | `git ls-files` de la raíz documental, CSV | `--output` (entre marcas si existen, Markdown o RST) | — | 0, 1, 2 | Tabla de disposición | 9 en `tests/tools/documentation/` | — | Ninguna: la reescritura entre marcas es la de `generated_sections.py` (1.2.1) |
 | D2 | Documentos de la raíz | — | — | 0, 1, 2 | Entradas rotas, huérfanos, alcanzables | `tests/tools/documentation/test_check_toctree.py` | Detección por texto de `toctree`, no por Sphinx | La construcción con `-W` detecta los huérfanos (por eso no es gate) |
 | D3 | Documentos de la raíz y `README.md` | — | — | 0, 1, 2 | Problemas propios y de terceros | 14 en `test_check_links.py` | `:ref:` y `:doc:` se comprueban contra la población, no se resuelven como Sphinx | Sphinx comprueba lo publicado; D3 además `README.md` con reglas de GitHub |
-| D4 | Nombres de los documentos | — | — | 0, 1, 2 | Rutas que combinan término de informe y versión | 9 en `test_check_report_identity.py` | Un identificador de sesión sin versión ni fecha no se detecta | — |
+| D4 | Nombres de los documentos | — | — | 0, 1, 2 | Rutas que combinan término de informe y versión | 9 funciones de prueba (23 casos parametrizados) en `test_check_report_identity.py` | Un identificador de sesión sin versión ni fecha no se detecta | — |
 | R1 | Archivo del mensaje | — | — | 0, 1, 2 (uso o archivo ilegible, 1.2.1) | Asunto, longitud, incumplimientos, remolques | 13 en `tests/tools/repository/` | — | — |
 | R2 | Mensaje, referencias publicadas, `git status` | `core.hooksPath`; borra copias propias y el stub de Git LFS de `.git/hooks` | Ejecuta V1 en `pre-push` | 0; 1 rechazo; 2 uso | Mensajes de rechazo | 15 en `tests/tools/repository/` (incluido un clon limpio) | Un hook ajeno impide activar (decisión deliberada) | — |
 | R3, R4 | Argumentos y entrada estándar de Git | — | — | Los de R2; 2 si falta `uv` | — | Las de R2 | `pre-push` usa una tubería cuyo último comando es el que decide (documentado en el propio hook) | — |
@@ -267,7 +267,7 @@ Las pruebas del producto no cambiaron: la población `product` tiene 561 pruebas
 ## 11. Pendientes
 
 - Trasladar `iteration_plan.py` y `decision_register.py` a `tools/governance/` (responsable: agente de obligaciones; §13, fila 5). No se movieron porque `tools/governance/` tiene otro responsable en la 1.2.1.
-- Adaptar a RST el verificador de cumplimiento V3, que lee `compliance-matrix.md` con `marked_rows` sobre texto Markdown (§12.2); la matriz no se convierte en esta instrucción.
+- Adaptar a RST el verificador de cumplimiento V3: hecho en la 1.2.1 (`2a19894`; lee la matriz con los lectores comunes y escribe sus vistas en el formato del documento, §12.2 y §12.3); la matriz no se convierte en esta instrucción.
 - Trasladar S1 a `tools/dependencies/` solo si se decide cambiar los mensajes del producto que citan su orden.
 - Probar en Windows las dos rutas cambiadas en S2 durante la próxima campaña autorizada.
 - Condiciones del estándar RST que el lector todavía no impone (§12.4).
