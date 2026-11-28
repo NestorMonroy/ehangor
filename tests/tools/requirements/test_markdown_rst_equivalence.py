@@ -286,7 +286,13 @@ NUMBERED = re.compile(r"^\d+\. ", re.MULTILINE)
 
 
 def raw_section(text: str, title: str) -> str:
-    match = re.search(rf"\n## {re.escape(title)}\n(.*?)(?=\n## |\Z)", text, re.DOTALL)
+    """Texto crudo de una sección de primer nivel de un documento RST.
+
+    Lectura independiente del lector: título subrayado con ``-`` (estándar RST,
+    R1) hasta el siguiente título de ese nivel.
+    """
+    heading = rf"\n{re.escape(title)}\n-+\n"
+    match = re.search(rf"{heading}(.*?)(?=\n[^\n]+\n-+\n|\Z)", text, re.DOTALL)
     return match.group(1) if match else ""
 
 
