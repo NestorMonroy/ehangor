@@ -10,10 +10,12 @@
 |---|---|---|
 | Hoja de ruta del producto | Capacidades previstas, sus condiciones y sus horizontes | Este documento |
 | Entrega (*release*) | Conjunto de capacidades que se publica | §4 |
-| Iteración | Trabajo autorizado y delimitado por alcance | [Plan de E3](../project-management/iteration-plan-e3.md) |
-| EDT, paquete de trabajo, actividad, entregable | Descomposición del trabajo ejecutable | [Plan de E3, §12](../project-management/iteration-plan-e3.md#12-edt-y-líneas-base) |
+| Iteración | Trabajo autorizado y delimitado por alcance | [Plan de E3](../project-management/iteration-plan-e3.rst) |
+| EDT, paquete de trabajo, actividad, entregable | Descomposición del trabajo ejecutable | [Plan de E3, §12](#project-management-iteration-plan-e3-12-edt-y-lineas-base) |
 
 La hoja de ruta **no** es una unidad de trabajo: un flujo «Futuro» del plan apunta a un horizonte de aquí y no cuenta como planificado.
+
+(product-product-roadmap-2-alcance-del-producto)=
 
 ## 2. Alcance del producto
 
@@ -26,6 +28,8 @@ La hoja de ruta **no** es una unidad de trabajo: un flujo «Futuro» del plan ap
 | Candidatos nuevos | UC-42, UC-43 |
 | Propuestas pendientes de aprobación | Flujos alternativos y de excepción de UC-33 a UC-40; UC-18 A10; SUP-P10 |
 | Capacidades condicionadas | UC-19 (perfiles de acceso, condicionado); plataformas móviles (viabilidad por cualificar) |
+
+(product-product-roadmap-3-horizontes)=
 
 ## 3. Horizontes
 
@@ -40,6 +44,8 @@ La hoja de ruta **no** es una unidad de trabajo: un flujo «Futuro» del plan ap
 | H7. Organización | UC-40 (colecciones) | Futuro | H1 |
 | H8. Reproducción integrada | Objetivo por cualificar: vista previa, reproducción en el producto, segundo plano, imagen en imagen, historial de reproducción. Abrir con otra aplicación ya está aceptado (UC-25 A7). Sin reproductor ni framework elegido | Por cualificar | H2, H3 o H4 |
 | H9. Acceso comercial | UC-41 (candidato); periodo inicial en todas las plataformas | Futuro | D-25 a D-27 |
+
+(product-product-roadmap-4-alcance-propuesto-de-la-primera-entrega-de-windows)=
 
 ## 4. Alcance propuesto de la primera entrega de Windows
 
@@ -59,7 +65,7 @@ Propuesta de Gestión del producto; **no aprobada**.
 
 ## 5. Contratos que el procesamiento necesita de E3
 
-Identidad portable y local (BR-32), varios outputs por job (D-15), identidad de resultados derivados (BR-55), contratos públicos (U4) y dimensiones de recursos (U8). El [plan de E3, §12.3](../project-management/iteration-plan-e3.md#123-contratos-necesarios-antes-de-implementar) dice cuáles deben estar definidos antes de cada unidad.
+Identidad portable y local (BR-32), varios outputs por job (D-15), identidad de resultados derivados (BR-55), contratos públicos (U4) y dimensiones de recursos (U8). El [plan de E3, §12.3](#project-management-iteration-plan-e3-123-contratos-necesarios-antes-de-implementar) dice cuáles deben estar definidos antes de cada unidad.
 
 (product-product-roadmap-6-lineas-base-del-producto)=
 
@@ -71,4 +77,4 @@ Identidad portable y local (BR-32), varios outputs por job (D-15), identidad de 
 | Candidatos | Modelo de casos de uso, §4.3 |
 | Alcance de entrega propuesto | §4 |
 | Hoja de ruta posterior | §3 |
-| Decisiones pendientes | [Registro de decisiones](../project-management/governance.md#8-registro-de-decisiones) |
+| Decisiones pendientes | [Registro de decisiones](#project-management-governance-8-registro-de-decisiones) |

@@ -171,6 +171,8 @@ Pasos de flujos básicos: **213**. FR derivados (pasos con el sistema como sujet
 
 Instrucción ehangor 1.1.0, §42 a §44, 2026-11-27. Esta sección no cambia ningún FR ni su estado: cualifica el procedimiento y registra sus límites. No se inicia la reconciliación masiva.
 
+(requirements-functional-requirements-41-como-se-obtuvieron-42)=
+
 ### 4.1 Cómo se obtuvieron (§42)
 
 | Elemento | Situación |
@@ -186,6 +188,8 @@ Instrucción ehangor 1.1.0, §42 a §44, 2026-11-27. Esta sección no cambia nin
 | Pruebas | `test_fr_are_derived_only_from_steps_of_the_system`, `test_a_cited_fr_must_exist`, `test_an_outdated_fr_catalog_fails_until_it_is_regenerated`, `test_a_fr_catalog_without_markers_fails` |
 
 **Generación documental frente a derivación semántica.** El catálogo es una **generación documental**: copia el texto de los pasos que cumplen una regla léxica. Una **derivación semántica** (FND_06) haría explícitas las capacidades que el paso contiene, una por FR. Que un FR se haya generado desde un paso no lo cualifica: lo hace cumplir los criterios del §4.3.
+
+(requirements-functional-requirements-42-procedimiento-de-cobertura-semantica-43)=
 
 ### 4.2 Procedimiento de cobertura semántica (§43)
 
@@ -255,7 +259,7 @@ Muestra de 12 FR de 6 casos de uso, con FR implementados y pendientes. **No se m
 5. La regla léxica del sujeto deja fuera pasos del sistema con otro sujeto, en una cantidad no medida.
 6. No cubren los flujos alternativos ni los de excepción, que son la mayor parte del comportamiento (396 de 437 flujos).
 
-Estas limitaciones se registran en el hallazgo H-20 del [registro](traceability.md#6-solicitudes-de-cambio-y-hallazgos) y se tratan en la fase 1.5.0 del [plan de continuidad](../project-management/continuity-plan.md#6-secuencia-de-continuidad-110).
+Estas limitaciones se registran en el hallazgo H-20 del [registro](traceability.md#6-solicitudes-de-cambio-y-hallazgos) y se tratan en la fase 1.5.0 del [plan de continuidad](#project-management-continuity-plan-6-secuencia-de-continuidad-110).
 
 (requirements-functional-requirements-5-procedimiento-de-derivacion-cualificado-111)=
 
@@ -278,6 +282,8 @@ Instrucción ehangor 1.1.1, §68 a §71, 2026-11-27. **Ningún FR cambia** y no 
 | Verificación | Comprobar que la obligación se cumple (`VERIFIES`) | No; el generador verifica la **coincidencia** del catálogo con las especificaciones, que es consistencia estructural |
 
 Conclusión: el §3 es una **extracción generada** a nivel de paso. Sus FR son conocimiento existente pendiente de reconciliación, con estado de requisito heredado del UC.
+
+(requirements-functional-requirements-52-poblaciones-de-analisis-69)=
 
 ### 5.2 Poblaciones de análisis (§69)
 
@@ -340,6 +346,8 @@ Diez casos reales que deben dar resultados distintos si el procedimiento discrim
 | 10. Obligación duplicada entre fuentes | «Termina con código 0» en FR-01.9 y FR-03.12; SUP-F02 fija los códigos de salida | Ningún FR para el código: lo fija SUP-F02; los FR conservan solo su capacidad | Tres autoridades del mismo código de salida |
 
 **Comprobación de discriminación:** los diez casos dan cinco resultados distintos (FR igual, división, ningún FR por transversal o restricción, FR nuevo con varias fuentes, condición de calidad). Un procedimiento que diera el mismo resultado para el 3, el 7 y el 10 que para el 1 no discriminaría.
+
+(requirements-functional-requirements-55-dimensiones-del-procedimiento)=
 
 ### 5.5 Dimensiones del procedimiento
 
@@ -437,7 +445,7 @@ Instrucción ehangor 1.1.1, §72. **No se renumera nada.**
 | Ubicación documental | No cambia (la ruta no forma parte) | — |
 | Formato documental | No cambia | En RST, una etiqueta por FR con el mismo identificador |
 
-**Propuesta normativa:** cada FR cualificado recibe, al crearse, un identificador **asignado** y no calculado, que nunca se reutiliza. La guía de formato de requisitos de COSMIC identifica un proceso funcional por su **evento desencadenante y su usuario funcional**, no por su posición ([integración de marcos, §15](#knowledge-base-methodology-framework-integration-15-contrato-de-las-practicas-integradas-111-29)); ehangor toma de ahí el criterio de que la identidad sea independiente del orden de los pasos, no la sintaxis. El formato concreto se decide al empezar la atomización (fase 1.5.0 del [plan de continuidad](../project-management/continuity-plan.md#6-secuencia-de-continuidad-110)), con estas condiciones:
+**Propuesta normativa:** cada FR cualificado recibe, al crearse, un identificador **asignado** y no calculado, que nunca se reutiliza. La guía de formato de requisitos de COSMIC identifica un proceso funcional por su **evento desencadenante y su usuario funcional**, no por su posición ([integración de marcos, §15](#knowledge-base-methodology-framework-integration-15-contrato-de-las-practicas-integradas-111-29)); ehangor toma de ahí el criterio de que la identidad sea independiente del orden de los pasos, no la sintaxis. El formato concreto se decide al empezar la atomización (fase 1.5.0 del [plan de continuidad](#project-management-continuity-plan-6-secuencia-de-continuidad-110)), con estas condiciones:
 
 1. Cada `FR-NN.S` actual se conserva como **identificador histórico** en una columna de correspondencia; ninguno desaparece sin su sucesor o su motivo.
 2. Un FR atomizado desde `FR-NN.S` registra que lo sustituye (`SUPERSEDES` o correspondencia 1 : N).
@@ -514,7 +522,7 @@ Instrucción ehangor 1.2.0, §86. Secuencia propuesta; **ninguna fase está auto
 
 | Fase | Qué cambia | Autoridad de los FR | Lo que comprueba el verificador | Condición para pasar a la siguiente |
 |---|---|---|---|---|
-| 0. Hoy | Nada | El paso del UC; el §3 es una vista generada | Que la vista coincide con las especificaciones | Autorización de la atomización (fase 1.5.0 del [plan de continuidad](../project-management/continuity-plan.md#6-secuencia-de-continuidad-110)) |
+| 0. Hoy | Nada | El paso del UC; el §3 es una vista generada | Que la vista coincide con las especificaciones | Autorización de la atomización (fase 1.5.0 del [plan de continuidad](#project-management-continuity-plan-6-secuencia-de-continuidad-110)) |
 | 1. Congelar el histórico | La vista del §3 se conserva como registro histórico con su commit; la correspondencia del §6.1 parte de ahí | Igual que la fase 0 | Igual, más la existencia del registro | Formato de identificador aprobado (§6.1) |
 | 2. Catálogo canónico por casos de uso | Se crea el catálogo canónico (con la [plantilla de requisito funcional](../standards/templates/functional-requirement.rst)) y se reconcilia caso de uso a caso de uso, con el procedimiento del §5 | Canónica para los UC reconciliados; la vista, para los demás | Identificadores nuevos únicos; cada histórico con disposición o «pendiente de reconciliación»; fuentes existentes | Todos los UC reconciliados |
 | 3. Verificador de disposición | El generador deja de producir FR y pasa a comprobar que cada paso del sistema y cada flujo tienen disposición (FR, SUP, BR, parámetro, garantía, interacción o nada) y que cada FR tiene fuente | El catálogo canónico | Disposición completa, con pruebas negativas para cada regla | Revisión del Responsable |

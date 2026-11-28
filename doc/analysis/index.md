@@ -5,6 +5,8 @@
 
 Los modelos de análisis describen el problema, no la solución. Donde un modelo ya existía en otro documento (por ejemplo, el ciclo de vida del job en el diseño), no se copia: este índice declara su autoridad y sus brechas. Los modelos nuevos se elaboraron solo con información de los documentos existentes; donde no la hay, la brecha queda registrada.
 
+(analysis-index-1-inventario-de-modelos)=
+
 ## 1. Inventario de modelos
 
 | Modelo | Existía antes de la transición | Autoridad | Estado en esta línea base |

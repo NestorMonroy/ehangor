@@ -1,7 +1,7 @@
 # Procedimiento de actualización de yt-dlp (SUP-S01)
 
 - **Requisito:** [SUP-S01](../requirements/supplementary-specification.md#mantenibilidad); decisión: [ADR-0002](../architecture/decisions/adr-0002-pinned-yt-dlp-version.md)
-- **Última aplicación:** 2026.10.26 → 2026.11.23 (2026-11-26, por T42-D3; registro en [t42-results.md](../project-management/t42-results.md))
+- **Última aplicación:** 2026.10.26 → 2026.11.23 (2026-11-26, por T42-D3; registro en [t42-results.md](../project-management/t42-results.rst))
 
 yt-dlp se usa como librería fijada a una versión. Se actualiza a propósito, cuando un sitio deja de funcionar con la versión fijada o hace falta una corrección, nunca de forma automática.
 
@@ -37,7 +37,7 @@ Si uno de esos módulos cambió, leer el cambio y adaptar el código y las prueb
 
 1. `uv run python -m tools.verification.run_checks` (stop-on-error): todas las pruebas, incluidas las de contrato contra la librería real y las descargas de extremo a extremo con el servidor local.
 2. `uv run pytest -m network -o addopts=` si el entorno llega a internet; si no (por ejemplo, un proxy que lo bloquea), se clasifican como `BLOCKED_BY_ENVIRONMENT` y se ejecutan en la validación en Windows.
-3. Validación en Windows ([guion](../project-management/windows-validation-campaign.md)): al menos el paso 3 y los escenarios afectados por el cambio.
+3. Validación en Windows ([guion](../project-management/windows-validation-campaign.rst)): al menos el paso 3 y los escenarios afectados por el cambio.
 
 ## 4. Documentar
 

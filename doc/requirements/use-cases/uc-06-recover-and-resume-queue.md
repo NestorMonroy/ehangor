@@ -6,7 +6,7 @@
 - **Disparador:** el User ejecuta `run` después de un cierre inesperado o de un `Ctrl+C`.
 - **Significativo para la arquitectura:** sí
 - **Estado:** aceptado (Responsable, 2026-11-26). Implementación: los escenarios originales están implementados; los ampliados tienen la marca de su flujo (`[estado: …]`).
-- **Verificación:** escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, [registro](../../project-management/t42-results.md)).
+- **Verificación:** escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, [registro](../../project-management/t42-results.rst)).
 - **Decisiones relacionadas:** [ADR-0010](../../architecture/decisions/adr-0010-sqlite-persistent-queue.md)
 - **Diseño:** [Parte 2, §1.5](../../architecture/02-flows-persistence-and-operations.md#15-recuperación-y-reanudación)
 

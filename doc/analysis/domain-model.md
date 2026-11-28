@@ -61,6 +61,8 @@ classDiagram
 
 Las relaciones continuas existen en la línea base implementada o en sus contratos aceptados; las discontinuas (`..>`, `<..`) pertenecen a casos de uso aceptados sin implementar (perfiles, suscripciones).
 
+(analysis-domain-model-2-conceptos)=
+
 ## 2. Conceptos
 
 | Concepto | Definición (resumen; la autoridad es el vocabulario) | Regla o artefacto que lo define | Implementación |
@@ -79,6 +81,8 @@ Las relaciones continuas existen en la línea base implementada o en sus contrat
 | Ventana de ejecución | Intervalo en el que `run` puede enviar jobs | BR-37, BR-45 | Sin implementar |
 | Suscripción de contenido | Seguimiento de una fuente que origina jobs | BR-50 (hecho) | Sin implementar |
 | Resultado derivado | Resultado de procesar otros resultados (transcribir, traducir…) | BR-55; ADR-0035 | Sin implementar (horizonte H5) |
+
+(analysis-domain-model-3-ambiguedades)=
 
 ## 3. Ambigüedades
 

@@ -6,7 +6,7 @@
 - **Disparador:** el User ejecuta `run`.
 - **Significativo para la arquitectura:** sí (recorre todos los componentes)
 - **Estado:** aceptado (Responsable, 2026-11-26). Implementación: los escenarios originales están implementados; los ampliados tienen la marca de su flujo (`[estado: …]`).
-- **Verificación:** escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, [registro](../../project-management/t42-results.md)).
+- **Verificación:** escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, [registro](../../project-management/t42-results.rst)).
 - **Decisiones relacionadas:** [ADR-0008](../../architecture/decisions/adr-0008-process-based-worker-pool.md), [ADR-0010](../../architecture/decisions/adr-0010-sqlite-persistent-queue.md), [ADR-0013](../../architecture/decisions/adr-0013-process-tree-terminator-abstraction.md)
 - **Diseño:** [Parte 2, §1.2 y §1.3](../../architecture/02-flows-persistence-and-operations.md#13-descarga)
 

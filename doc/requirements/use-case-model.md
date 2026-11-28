@@ -218,6 +218,8 @@ UC-03 y UC-04 los inicia el User con `run`; se ejecutan dentro de la cola y se c
 | UC-39 | Administrar modelos de inferencia | `models` | **Sí:** descarga, integridad y compatibilidad | Aceptado (2.7.0), ídem | [Completa](use-cases/uc-39-manage-inference-models.md) |
 | UC-40 | Administrar colecciones de medios | `collection` | **Sí, moderado:** referencias heterogéneas | Aceptado (2.7.0), ídem | [Completa](use-cases/uc-40-manage-media-collections.md) |
 
+(requirements-use-case-model-43-casos-de-uso-candidatos-instruccion-270)=
+
 ### 4.3 Casos de uso candidatos (instrucción 2.7.0)
 
 UC-33 a UC-40 están **aceptados** desde la 2.7.0 (tabla de §4): el objetivo y su flujo básico están en el alcance del producto; sus flujos alternativos y de excepción son propuestas pendientes de aprobación, y su asignación a entregas se decide en la [hoja de ruta](../product/product-roadmap.md). Quedan como candidatos, pendientes de aprobación del Responsable:
@@ -258,6 +260,8 @@ Objetivos cualificados que **no** se convierten en casos de uso ([análisis, §1
 El inventario de exclusiones y su cualificación están en el [análisis, §12](requirements-analysis.md#12-reconciliación-de-exclusiones): 34 exclusiones de alcance revisadas, 9 se mantienen y 18 se reincorporaron como necesidades.
 
 ---
+
+(requirements-use-case-model-5-matriz-de-completitud)=
 
 ## 5. Matriz de completitud
 
@@ -324,10 +328,12 @@ Las columnas Reglas y Suplementarios cuentan los identificadores distintos que e
 **Verificación:**
 - **Herramienta documental:** `tools/requirements/check_requirements_model.py` comprueba la coherencia y los conteos, no la conformidad funcional.
 - **Implementados:** pasan las pruebas automáticas de `main` (verificados en desarrollo).
-- **Correcciones T42-D7 a D12:** esperan su confirmación en Windows ([plan de E2, §8](../project-management/iteration-plan-e2.md#8-matriz-de-casos-de-uso-implementación-y-validación)).
+- **Correcciones T42-D7 a D12:** esperan su confirmación en Windows ([plan de E2, §8](#project-management-iteration-plan-e2-8-matriz-de-casos-de-uso-implementacion-y-validacion)).
 - **Propuestos y condicionados:** no están implementados ni validados.
 
 No hay una baseline validada en Windows posterior a la campaña T42.
+
+(requirements-use-case-model-6-trazabilidad-con-el-diseno)=
 
 ## 6. Trazabilidad con el diseño
 
@@ -349,4 +355,4 @@ No hay una baseline validada en Windows posterior a la campaña T42.
 
 **Analysis and Design** (instrucción 2.3.0): la realización arquitectónica de los 26 casos de uso, con sus contratos, su estado de diseño y su aplicabilidad en Windows CLI, Windows GUI, Android e iOS, está en el [diseño, Parte 3, §12 y §13](../architecture/03-target-architecture-and-evolution.md#12-realización-de-los-26-casos-de-uso). El script de comprobación del modelo verifica que esas dos tablas cubren los 26 casos de uso con estados válidos. La matriz de completitud de §5 sigue siendo la del requisito y la implementación; el diseño y la plataforma no se duplican aquí.
 
-La trazabilidad por requisito (requisito, criterio, componentes, tareas, código, pruebas, evidencia, divergencias y pendientes en Windows) está en el [plan de E2, §8](../project-management/iteration-plan-e2.md#8-matriz-de-casos-de-uso-implementación-y-validación).
+La trazabilidad por requisito (requisito, criterio, componentes, tareas, código, pruebas, evidencia, divergencias y pendientes en Windows) está en el [plan de E2, §8](#project-management-iteration-plan-e2-8-matriz-de-casos-de-uso-implementacion-y-validacion).

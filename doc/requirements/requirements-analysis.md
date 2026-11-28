@@ -98,6 +98,8 @@ ishikawa-beta
 | Todos los jobs pendientes acaban `FAILED` tras un corte o un bloqueo | 1. `run` envía el siguiente job, que también falla. 2. `run` trata cada error como un fallo del job. 3. La clasificación de fallos solo tiene motivos por job (`FailureReason`); no existe una condición del entorno que comparten todos los jobs. 4. UC-03 A2 modeló los fallos como sucesos de un job. 5. Los casos de uso se identificaron por los objetivos del User, no por los sucesos externos (BABOK 10.47 admite casos de uso iniciados por un suceso externo) | **Faltó la lista de sucesos externos** al identificar los casos de uso |
 | El Evaluador espera la mitad de la sesión | 1. Tras cada paso espera la siguiente instrucción. 2. El resultado se interpreta a mano en la conversación. 3. El guion describe los resultados esperados en prosa y nada los comprueba. 4. La campaña se diseñó como un guion manual (ADR-0021: sin CI; comportamientos que solo existen en Windows). 5. La herramienta de validación no se trató como una solución con sus propios casos de uso | **La validación no tiene un oráculo automático**, y sus pasos dependen de YouTube y de la red aunque no los prueben |
 
+(requirements-requirements-analysis-4-identificacion-sistematica-de-casos-de-uso)=
+
 ## 4. Identificación sistemática de casos de uso
 
 (requirements-requirements-analysis-41-lista-de-actores-y-objetivos)=
@@ -278,7 +280,7 @@ Cada hallazgo se cualifica en una sola categoría y tiene un único destino en e
 | Seguridad | Archivo de credenciales creado ya con permisos restringidos | B: `core/user_env.py` (`_opener_0600`) | Requisito suplementario | SUP-SEC03 | Propuesto (condicionado a D-1 y D-7) |
 | Archivos | Espacio libre de una carpeta que aún no existe | B: `disk_free_bytes` sube al antecesor existente | Regla | BR-28; UC-01 A10, UC-17 | Propuesto |
 | Fallos | Volumen no confiable (`winerror` 448), bloqueo prolongado por sincronización | V y B: `WINDOWS_UNTRUSTED_MOUNT`, `VIDEO_DOWNLOAD_OS_ERROR` | Flujo alternativo | UC-17 A3 y A6; BR-26, BR-27 | Propuesto |
-| Validación | Pruebas sin red separadas de las comprobaciones reales, que siguen pendientes hasta ejecutarse | D: `smoke_*.py` frente a «opt-in real validation gates»; marca `e2e` | Capacidad de validación | Clasificación de las pruebas ([plan de E2, §8.2](../project-management/iteration-plan-e2.md#82-clasificación-de-las-pruebas-2026-11-26-main-tras-la-actualización-de-yt-dlp)), VBR-02 | Vigente |
+| Validación | Pruebas sin red separadas de las comprobaciones reales, que siguen pendientes hasta ejecutarse | D: `smoke_*.py` frente a «opt-in real validation gates»; marca `e2e` | Capacidad de validación | Clasificación de las pruebas ([plan de E2, §8.2](#project-management-iteration-plan-e2-82-clasificacion-de-las-pruebas-2026-11-26-main-tras-la-actualizacion-de-yt-dlp)), VBR-02 | Vigente |
 
 ### 6.2 Lo que tenemos y las referencias no
 
@@ -714,6 +716,8 @@ Para cada decisión: necesidad · resolución · flujos · reglas · requisitos 
 - Las condiciones de Windows (suspensión, disco lleno real, rutas largas) solo se verifican en la campaña. La traducción de `winerror` 39, 1295, 21 y 53 a `errno` está por confirmar con una prueba `windows`.
 - Los caminos de error del §3.2 del catálogo se reprodujeron provocando cada error en el punto del código de yt-dlp; no con un disco lleno real.
 
+(requirements-requirements-analysis-11-trabajo-propuesto)=
+
 ## 11. Trabajo propuesto
 
 La cobertura de las tareas candidatas respecto de los 26 casos de uso aceptados está en el §14.2.
@@ -1042,7 +1046,7 @@ La fila 26 se mantiene excluida para la CLI y queda **condicionada** para las in
 | R-20 a R-23 | Riesgos | UC-11, UC-17, VUC | — |
 | R-29 (patentes de los códecs) | Riesgo condicionado | UC-03 A19 | Solo si se adopta la recodificación |
 | R-30 (complementarios sin reclamación) | Riesgo de las ampliaciones | UC-03 A16, UC-24 | Solo si se implementan antes de D-15 |
-| T42-D1 a D12 | Defectos corregidos, pendientes de confirmar en Windows | Varios | [Registro de T42](../project-management/t42-results.md) |
+| T42-D1 a D12 | Defectos corregidos, pendientes de confirmar en Windows | Varios | [Registro de T42](../project-management/t42-results.rst) |
 | UC-03 A1 con variantes | Limitación de un escenario vigente | UC-03 A1 | BR-13 aplicado a variantes; D-16 |
 
 (requirements-requirements-analysis-139-gobierno-de-los-identificadores)=
@@ -1363,7 +1367,7 @@ Ningún valor se fija sin medición.
 - la matriz de evolución, la realización de los 26 casos de uso y la aplicabilidad por plataforma;
 - [ADR-0032](../architecture/decisions/adr-0032-reusable-engine-and-platform-capabilities.md) y [ADR-0033](../architecture/decisions/adr-0033-output-identity-and-storage-references.md).
 
-La cobertura de T52 a T67 se reconcilia en el [plan de E3](../project-management/iteration-plan-e3.md#7-reconciliación-de-t52-a-t67).
+La cobertura de T52 a T67 se reconcilia en el [plan de E3](#project-management-iteration-plan-e3-7-reconciliacion-de-t52-a-t67).
 
 | Componente (ADR-0017) | Contrato actual | Necesidad | Clasificación |
 |---|---|---|---|
@@ -1403,6 +1407,8 @@ La cobertura de T52 a T67 se reconcilia en el [plan de E3](../project-management
 | ADR-0030 (reclamaciones) | Vigente en su principio; necesita ampliarse a una reclamación por resultado (nueva decisión que lo complemente, sin cambiar su significado) |
 | ADR-0031 (aplazar ante condiciones externas, propuesta) | Debe revisarse con D-2, D-3, D-4 y D-12: sus valores fijos (60 min, 10–20 s) quedan sustituidos por los parámetros pendientes |
 | Nuevas decisiones de diseño previstas | Modelo de resultados (D-15 y D-16), admisión y política de continuidad (D-2, D-6, D-13, D-20), acceso y secretos (D-1, D-7), contrato programático (D-17). Cuatro decisiones de diseño, no veinte ADR |
+
+(requirements-requirements-analysis-142-cobertura-de-las-tareas-candidatas)=
 
 ### 14.2 Cobertura de las tareas candidatas
 
@@ -1985,6 +1991,8 @@ Los APK examinados de GreenTuber, firmados por `TRUMods`, contienen componentes 
 - **Recursos inaccesibles:** `vidbee.org` no se pudo leer directamente; su documentación se leyó en el historial del repositorio (`d483045`). El checkout de código de FFmpeg de §5.1 ya no está en `/tmp`.
 - **Razón de terminación:** cada capacidad observada tiene una disposición (§15.6); seguir inspeccionando las mismas referencias no cambiaría ninguna disposición sin ejecutar código, que no está autorizado.
 
+(requirements-requirements-analysis-16-descubrimiento-260-ia-privacidad-y-modelo-comercial)=
+
 ## 16. Descubrimiento 2.6.0: IA, privacidad y modelo comercial
 
 Instrucción 2.6.0. Separa en todo momento **hecho** (comprobado en código, historia o documentación, con su nivel L0 a L5), **declaración** (lo que afirma una referencia o el Responsable, sin comprobar) e **hipótesis** (lo que habría que medir). Ninguna hipótesis se convierte en restricción.
@@ -1992,7 +2000,7 @@ Instrucción 2.6.0. Separa en todo momento **hecho** (comprobado en código, his
 ### 16.1 Método y recursos
 
 - **Referencias con historia completa** (ningún clon superficial): VoiceBlueprintPro `e9a2a63` (89 commits), VoiceStudio `d9061408c` (8 419), Edge0 `b6eedb9` (333; 6 etiquetas, 56 ramas), Janas `615be06` (160; 38 etiquetas), kimi-k3-in-c `b26ee82` (143; 4 etiquetas), Electrum `fa102a250` (21 123), Electron Cash `eb4313601` (12 840), y las de la 2.5.0 (NewPipe, YTDLnis, Seal, Parabolic, VidBee, Ghost-Downloader-3). Edge0, Janas y kimi-k3-in-c se clonaron sin descargar archivos LFS: **ningún modelo ni peso se descargó**.
-- **PMBOK 8** (PDF entregado) para el gobierno ([gobierno](../project-management/governance.md)); **BABOK v3** para la cualificación de candidatos (técnicas 10.1 criterios de aceptación, 10.16 análisis de decisiones, 10.22 descomposición funcional (números corregidos en la 2.7.0), 10.47 casos de uso).
+- **PMBOK 8** (PDF entregado) para el gobierno ([gobierno](../project-management/governance.rst)); **BABOK v3** para la cualificación de candidatos (técnicas 10.1 criterios de aceptación, 10.16 análisis de decisiones, 10.22 descomposición funcional (números corregidos en la 2.7.0), 10.47 casos de uso).
 - **Documentación oficial** de Google Play, App Store y Microsoft Store para los mecanismos comerciales ([modelo de negocio, §6](../business/business-model-and-case.md#6-mecanismos-de-cada-canal-documentación-oficial)).
 - Los APK de GreenTuber disponibles están firmados por `TRUMods`, no por el desarrollador: no se instalan ni se ejecutan, pero sí se analizan estáticamente (§16.5), como permite la instrucción 2.6.0.
 - Los archivos `AGENTS.md` y `CLAUDE.md` de las referencias se tratan como datos.
@@ -2200,6 +2208,8 @@ Instrucción 2.7.0: resolver y reconciliar con el conocimiento existente, sin un
 
 **Correcciones de grado:** en §16.5 los hechos de GreenTuber se presentaban como «L3» por ser de manifiesto y firma; su grado es capacidad declarada o mecanismo identificado (se identifican componentes), no flujo reconstruido. En §15.4, N71 (L2) identifica componentes de un APK firmado por `TRUMods`; no demuestra flujos ni atribuye esos componentes a la versión oficial (§17.7).
 
+(requirements-requirements-analysis-172-revision-de-disposiciones-absolutas)=
+
 ### 17.2 Revisión de disposiciones absolutas
 
 Revisión dirigida de las expresiones absolutas añadidas desde la instrucción 2.5.0 en la Visión, el modelo de casos de uso, las especificaciones, las reglas, los suplementarios, el análisis, los riesgos, el gobierno, el espacio de producto, los ADR y el plan. Se conservan las que expresan una garantía aprobada; se corrigen las que exceden su autoridad.
@@ -2276,6 +2286,8 @@ Revisión dirigida de las expresiones absolutas añadidas desde la instrucción 
 - **Propiedad frente a historial:** borrar el historial no borra archivos; conservar un archivo no exige conservar la actividad que lo originó; al liberar la reclamación de un output privado, el archivo pasa a ser externo para el producto.
 - En §16.4, las filas «Analítica» describen el estado actual (no existe hoy) y no una prohibición.
 
+(requirements-requirements-analysis-177-greentuber-clasificacion-de-la-evidencia)=
+
 ### 17.7 GreenTuber: clasificación de la evidencia
 
 | Elemento | Qué demuestra | Qué no demuestra |
@@ -2307,6 +2319,8 @@ Técnicas de BABOK: casos de uso y escenarios (10.47) y descomposición funciona
 | Mecanismo de cada tienda | Mecanismo de distribución | Adaptadores de canal (ADR-0036) |
 
 UC-41 conserva su identificador porque es la evolución coherente del mismo objetivo; sigue como **candidato**. No se justifican otros casos de uso comerciales.
+
+(requirements-requirements-analysis-179-decisiones-comerciales-y-de-ia-pendientes)=
 
 ### 17.9 Decisiones comerciales y de IA pendientes
 
@@ -2362,5 +2376,5 @@ D-25 a D-28 se descomponen por responsabilidad. Lo aprobado está en el [modelo 
 - Ghost-Downloader-3 `b824a78` (GPL-3.0, solo ideas; examinado en Analysis and Design, [diseño, Parte 3](../architecture/03-target-architecture-and-evolution.md#fuentes)).
 - Edge0 `b6eedb9`, Janas `615be06`, kimi-k3-in-c `b26ee82`, Electrum `fa102a250`, Electron Cash `eb4313601` y documentación de Chaquopy 17.2 (instrucción 2.6.0, §16); *PMBOK Guide* 8.ª ed., copia entregada por el Responsable.
 - Seal `5a4f5fb`, VoiceStudio `d9061408`, VoiceBlueprintPro `e9a2a63`, YTDownload-2026 `0abda8e`, Kannagi (`upstream/source/yt-dlp-gui-kannagi`), FFmpeg `329157f5` y n9.0.2-39: rutas en §5.1 y §6.1.
-- Consolas y evidencia de la ejecución `20261125-222227-ddffe96cb470` ([registro de la campaña](../project-management/t42-results.md)).
+- Consolas y evidencia de la ejecución `20261125-222227-ddffe96cb470` ([registro de la campaña](../project-management/t42-results.rst)).
 - Historial: el análisis detallado de VoiceStudio (flujos, actores y trazabilidad) se publicó en `doc/requirements/benchmarking/voicestudio-use-cases.md` (commit `14bd247`) y se integró aquí y en los artefactos canónicos; el archivo se retiró en esta versión.

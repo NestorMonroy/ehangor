@@ -2,7 +2,7 @@
 
 - **Estado:** Aceptada
 - **Fecha:** 2026-11-23
-- **Resuelve:** la tarea T05 del [plan de E1](../../project-management/iteration-plan-e1.md) y la parte de `doc/reference/` del riesgo R-12
+- **Resuelve:** la tarea T05 del [plan de E1](../../project-management/iteration-plan-e1.rst) y la parte de `doc/reference/` del riesgo R-12
 
 ## Contexto
 

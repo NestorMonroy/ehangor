@@ -24,6 +24,8 @@ Al reanudar, las URLs de descarga (que caducan en horas) se vuelven a extraer. E
 - SQLite viene con Python: no añade dependencias.
 - Pendiente de diseño: esquema de tablas, estados y transiciones.
 
+(architecture-decisions-adr-0010-sqlite-persistent-queue-seguimiento-de-t32-reanudacion-verificada-2026-11-25)=
+
 ## Seguimiento de T32: reanudación verificada (2026-11-25)
 
 La reanudación usa lo que yt-dlp ya hace: `continuedl` continúa el `.part` con una petición `Range`. El proyecto solo añade lo que yt-dlp no sabe: qué formato pidió el primer intento y qué hacer si ya no existe (UC-06 A1).
@@ -75,8 +77,10 @@ En ningún caso se publica un resultado satisfactorio sin el archivo final, ni s
 
 ### Simulación y recuperación real
 
-Las pruebas crean el `.part` que deja una interrupción en lugar de interrumpir un proceso. Demuestran la reanudación en condiciones controladas, no la recuperación ante un cierre real del sistema. Esa demostración depende de terminar el worker y sus descendientes (slice C) y queda como criterio obligatorio de E2: [plan de E2, §5.1](../../project-management/iteration-plan-e2.md#51-criterio-obligatorio-de-integración-entre-los-slices-b-y-c).
+Las pruebas crean el `.part` que deja una interrupción en lugar de interrumpir un proceso. Demuestran la reanudación en condiciones controladas, no la recuperación ante un cierre real del sistema. Esa demostración depende de terminar el worker y sus descendientes (slice C) y queda como criterio obligatorio de E2: [plan de E2, §5.1](#project-management-iteration-plan-e2-51-criterio-obligatorio-de-integracion-entre-los-slices-b-y-c).
 
+
+(architecture-decisions-adr-0010-sqlite-persistent-queue-seguimiento-de-t44-propiedad-de-los-archivos-de-cada-job-2026-11-25)=
 
 ## Seguimiento de T44: propiedad de los archivos de cada job (2026-11-25)
 

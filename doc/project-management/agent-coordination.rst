@@ -1,0 +1,104 @@
+.. _project-management-agent-coordination:
+
+=======================
+Coordinación de agentes
+=======================
+
+:Responsabilidad: fijar cuándo y cómo puede el ejecutor VM-a753 repartir trabajo de ``ehangor`` entre agentes, quién responde de cada resultado y cómo se integra y se verifica.
+:Estado: procedimiento vigente desde la instrucción ehangor 1.2.1 (§6 a §8 y §26 a §33), 2026-11-27; reconciliado con la 1.3.0 (§9 a §31), 2026-11-28. Las asignaciones concretas de cada ejecución no viven aquí: se registran en el :doc:`registro de ejecuciones </project-management/execution-register>`.
+:Autoridad: el Responsable. La autorización es una excepción expresa: no es una política general de uso de agentes.
+
+.. _project-management-agent-coordination-1-autorizacion:
+
+1. Autorización
+---------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Elemento
+     - Contenido
+   * - Restricción original
+     - «No utilizar subagentes» (instrucciones 1.0.0, §5; 1.1.0; 1.1.1; 1.2.0, §5). Se conserva como antecedente; las instrucciones originales no se modifican
+   * - Autorización posterior
+     - 1.2.0: orden expresa del Responsable en su mensaje de encargo, que eligió usar agentes cuando se le planteó el conflicto con el §5. 1.2.1, §6, y 1.3.0, §5 y §9: autorización expresa por instrucción
+   * - A quién
+     - Exclusivamente al ejecutor VM-a753
+   * - Para qué
+     - El trabajo autorizado de ``ehangor``: investigación, análisis, herramientas de ingeniería, pruebas y auditoría
+   * - Qué no permite
+     - Ampliar el alcance, iniciar E3, cambiar la arquitectura técnica futura, extender la autorización a otras VM o proyectos, ni cambiar las restricciones sobre Kaupamex o Thyrox
+   * - Vigencia
+     - Desde la orden de la 1.2.0 para esa ejecución y desde la 1.2.1 en adelante, mientras una instrucción posterior no la retire
+
+La representación en el cumplimiento está en la :doc:`matriz </project-management/compliance-matrix>`: la restricción original queda exceptuada en la 1.2.0 (cambio autorizado AC-01) y sustituida desde la 1.2.1 (AC-02); ni la excepción ni la sustitución son un incumplimiento.
+
+2. Responsabilidad del coordinador
+----------------------------------
+
+VM-a753 responde de interpretar la instrucción, planificar, descomponer, asignar, ordenar las dependencias, controlar las modificaciones, resolver conflictos, verificar, integrar, preservar la evidencia, publicar y concluir el cumplimiento. **Que un agente termine no satisface una obligación, y que una rama se integre no es evidencia de cumplimiento**: el coordinador comprueba el significado y la calidad de cada resultado.
+
+3. Planificación y secuencia
+----------------------------
+
+``Plan → Execute → Observe → RePlan → Verify`` (1.3.0, §11). El plan inicial no es inmutable: un hallazgo que revela trabajo indispensable entra en el plan restante y no se traslada por defecto a una instrucción futura. Descomposición: objetivo → obligación → actividad → operación → criterio → evidencia; no se convierte cada orden ni cada apartado en una tarea (§12).
+
+Cada actividad declara entradas, resultados, precedentes, actividades independientes, autoridades afectadas y condiciones de inicio y de terminación; está disponible cuando sus dependencias indispensables están satisfechas (§13). Estados operativos de una actividad, distintos de la vigencia y del veredicto de la matriz y **no** registrados en ella: ``READY``, ``RUNNING``, ``WAITING_DEPENDENCY``, ``UNDER_REVIEW``, ``REWORK_REQUIRED``, ``VERIFIED``, ``BLOCKED``, ``DEFERRED`` (§14); su seguimiento usa la lista de tareas del entorno.
+
+Secuencia general: ``Recuperación → Dependencias → Asignación → Ejecución → Verificación antes de integrar → Integración → Verificación independiente → Reconciliación → Publicación``.
+
+No se ejecutan en paralelo actividades que modifican la misma autoridad o cuyos resultados dependen unos de otros. Lección de la 1.2.0: cinco frentes paralelos tocaron la matriz de cumplimiento, el modelo de productos de trabajo y otras autoridades compartidas, y su integración exigió resolver conflictos que la 1.2.1 audita.
+
+4. Contrato de asignación y contexto
+------------------------------------
+
+Cada agente recibe por escrito: objetivo; obligaciones asignadas; rol; alcance y exclusiones; referencia Git inicial y *worktree*; archivos que puede modificar; autoridades que debe consultar sin modificar; mecanismos existentes que debe usar (nombre, ubicación, interfaz, contrato, pruebas, limitaciones); dependencias; resultados esperados; criterios de aceptación con sus órdenes de verificación; evidencia requerida; condición de entrega (resultado verificado, trabajo restante, limitaciones, bloqueos, archivos cambiados, evidencia). Una descripción general del tema no es una asignación (§16, §20). No se exige un archivo por asignación: el contrato va en el encargo.
+
+Contexto en tres niveles (§17, §18): **común obligatorio** (objetivo, identidad, alcance, restricciones, decisiones vigentes, reglas Git, política de reutilización, criterios de calidad, autoridad del coordinador), en un único archivo de reglas comunes por ejecución fuera del repositorio; **específico** (responsabilidad, obligaciones, entradas, archivos, herramientas, criterios), en el encargo; **bajo demanda** (investigaciones, referencias, historiales, resultados de otros agentes), indicado por identidad, ubicación y motivo de consulta, sin copiarlo. Un resumen no sustituye a la fuente cuando hay que comprobar su contenido exacto. El estado del proyecto se recupera de sus autoridades (Git, matriz, registro de ejecuciones, plan de continuidad, inventarios), no del historial conversacional (§19).
+
+Roles (§15): investigación, ejecución, verificación (no corrige en silencio lo que audita) e integración (siempre el coordinador). Un agente puede tener roles distintos en actividades distintas si se preserva la independencia de la verificación.
+
+.. _project-management-agent-coordination-5-propiedad-de-las-autoridades:
+
+5. Propiedad de las autoridades
+-------------------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Autoridad transversal
+     - Un único responsable de integración por ejecución
+   * - Matriz de cumplimiento, modelo de productos de trabajo, matriz de aplicabilidad, plan de continuidad, índices compartidos, inventario de mecanismos, registro de ejecuciones, registro de ramas, registro de hallazgos
+     - El responsable figura en la asignación de la ejecución; los demás agentes entregan **propuestas** (archivo, texto actual, texto nuevo, motivo) y no editan el archivo. **Tampoco** se autoriza en un contrato que otro agente edite líneas de una autoridad transversal, ni siquiera para reapuntar enlaces a un archivo que retira: esos cambios se entregan como propuesta y los aplica quien integra
+
+**Incidencia de la 1.2.1 y su corrección.** El contrato de ``ws/records`` autorizó editar «solo las líneas que enlacen a archivos que retires» en otros documentos; con ello editó 20 enlaces de la matriz de cumplimiento (``9f189e0``) mientras ``ws/obligations`` era su único responsable, y la integración ``85ab99e`` tuvo conflicto (resuelto sin pérdida: se conservaron las filas del frente y se reapuntaron los 20 enlaces). Fue un defecto de la asignación del coordinador, no de los agentes; la regla anterior lo impide en adelante (obligación ``I121-30`` de la :doc:`matriz de cumplimiento </project-management/compliance-matrix>`).
+
+.. _project-management-agent-coordination-6-aislamiento:
+
+6. Aislamiento
+--------------
+
+Cada agente trabaja en su propio *worktree* y su rama local ``ws/<responsabilidad>``, creada desde la rama de trabajo de la ejecución. Se registran la rama y el SHA iniciales, el entorno virtual propio y los archivos autorizados. Ningún agente modifica *worktrees* ajenos, integra en ramas permanentes, publica, borra trabajo de otros ni modifica los repositorios de referencia.
+
+7. Ejecución, entrega y cierre de un agente
+-------------------------------------------
+
+Operaciones del entorno de ejecución, sin desarrollar otras (§21, §31): crear un agente con su encargo; enviarle contexto complementario o reanudarlo por mensaje con su identidad; recibir la notificación de su terminación; reasignar abriendo un nuevo encargo. No se construye un planificador, una base de datos de agentes, un sistema de reclamaciones ni de mensajería.
+
+Ejecución no bloqueante (§22, §23): mientras un agente trabaja, el coordinador avanza actividades independientes; espera solo cuando el resultado es indispensable o hay que sincronizar una integración. La concurrencia la deciden las actividades realmente independientes y la contención de archivos, no un número fijo de agentes; un mecanismo determinista existente se prefiere a un agente.
+
+Antes de entregar, el ejecutor revisa su trabajo (``Generate → Self-Review → Verify → Correct → Re-Verify → Integrate``, §27); no se integra un resultado conocido como incorrecto. Un agente concluye cuando entrega resultado, evidencia, pruebas, limitaciones, pendientes, archivos modificados, referencia Git y estado de sus obligaciones. Una respuesta narrativa no basta. Si agota su presupuesto, se preserva su estado y se reanuda o se reasigna (§24); el agotamiento no es un veredicto. Lo pendiente y corregible se reasigna. Terminación de una orden, de un agente, de una actividad, de una obligación y de la instrucción son cosas distintas (§30).
+
+.. _project-management-agent-coordination-8-verificacion-independiente:
+
+8. Verificación independiente
+-----------------------------
+
+Después de integrar, un agente de QA distinto de los que produjeron el trabajo audita la configuración integrada contrastando artefactos, código, pruebas, historial y evidencia, no los informes de los agentes. Ciclo: ``resultado integrado → auditoría → hallazgo → corrección → verificación dirigida → nueva auditoría → resultado cualificado``; cada vuelta debe reducir pendientes o demostrar un bloqueo real. El coordinador reconcilia el resultado de QA y decide el veredicto con evidencia. Clases de hallazgo (§28): error crítico, pérdida de información, incumplimiento, brecha de justificación, defecto estructural, defecto semántico, inconsistencia de referencia, evidencia insuficiente, mejora opcional, decisión pendiente, bloqueo externo; una mejora opcional no se convierte en obligación de cierre. Ante un fallo se determina la causa (defecto localizado, falta de contexto, herramienta desconocida, dependencia, estrategia, recursos, bloqueo) y no se repite indefinidamente la misma estrategia (§29). Desde la 1.3.0 la verificación también se hace **por lotes antes de integrar** (§128), además de la auditoría integral de la configuración común (§129).
+
+9. Cierre de ramas de agentes
+-----------------------------
+
+Tras integrar y verificar: se comprueba que cada rama de agente es antecesora de la rama de trabajo (``git merge-base --is-ancestor``), se retiran los *worktrees* y se cierran las ramas locales con ``git branch -d``. Se registran en el :doc:`registro de ramas </project-management/repository-branches>`.

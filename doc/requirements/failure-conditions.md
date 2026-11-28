@@ -82,6 +82,8 @@ En Windows, Python traduce varios códigos `winerror` al mismo `errno`: los erro
 | Descarga sin un archivo final utilizable | Resultado inválido | Sin ruta, vacío o dentro de la carpeta de parciales | Job · definitiva | No | `FAILED` `FILESYSTEM`, parciales conservados (UC-03 A8) | Igual |
 | Ruta demasiado larga | Límite de Windows (260 caracteres sin rutas largas activadas) | `winerror` 206 o 3 | Job · persistente | Sí: recorte del nombre | Recorte con `trim_file_name` (`max_filename_length` = 150) | Igual; pruebas `windows` (campaña, paso 11) |
 
+(requirements-failure-conditions-32-como-llega-la-informacion-la-cadena-de-causas)=
+
 ### 3.2 Cómo llega la información: la cadena de causas
 
 yt-dlp envuelve los errores y, en algunos caminos, pierde el original. Se comprobó con yt-dlp 2026.11.23 (2026-11-26), provocando cada error en el mismo punto del código de yt-dlp y pasándolo por el clasificador actual:

@@ -2,7 +2,7 @@
 
 - **Estado:** Aceptada
 - **Fecha:** 2026-11-23
-- **Decisión pendiente que resuelve:** D2 del [plan de E2](../../project-management/iteration-plan-e2.md#49-decisiones-pendientes-del-responsable)
+- **Decisión pendiente que resuelve:** D2 del [plan de E2](#project-management-iteration-plan-e2-49-decisiones-pendientes-del-responsable)
 
 ## Contexto
 

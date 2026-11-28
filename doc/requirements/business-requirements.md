@@ -3,6 +3,8 @@
 - **Responsabilidad:** catálogo canónico de los requisitos de negocio (BReq): por qué existe ehangor y qué debe lograr, de forma medible, en el nivel 2 de la [jerarquía](#knowledge-base-foundations-requirements-hierarchy-2-niveles).
 - **Estado:** todos **candidatos**, identificados en la instrucción ehangor 1.0.0 (§29) a partir de la visión, la necesidad del análisis, el caso de negocio y las decisiones de arquitectura aceptadas. **Requieren la aprobación del Responsable.** No cambian el alcance aceptado: cada uno remite a casos de uso que ya existen.
 
+(requirements-business-requirements-1-catalogo)=
+
 ## 1. Catálogo
 
 | Id | Requisito de negocio | Medida | Justificado por | Influido por | Satisfecho por (UC) | Estado |

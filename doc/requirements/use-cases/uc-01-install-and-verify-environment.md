@@ -5,7 +5,7 @@
 - **Disparador:** el User quiere usar el programa por primera vez, o tras actualizar el clon.
 - **Significativo para la arquitectura:** sí
 - **Estado:** aceptado (Responsable, 2026-11-26); pasos 1 y 6 y flujos A1, A2, A4 y A5 revisados el 2026-11-27 por [ADR-0038](../../architecture/decisions/adr-0038-ffmpeg-outside-the-repository.md) (ffmpeg fuera del repositorio), sin cambiar el objetivo ni los identificadores. Implementación: los escenarios originales están implementados; los ampliados tienen la marca de su flujo (`[estado: …]`).
-- **Verificación:** escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, [registro](../../project-management/t42-results.md)).
+- **Verificación:** escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, [registro](../../project-management/t42-results.rst)).
 - **Decisiones relacionadas:** [ADR-0003](../../architecture/decisions/adr-0003-packaging-with-uv-and-pyproject.md), [ADR-0005](../../architecture/decisions/adr-0005-vendored-ffmpeg-lgpl-shared.md) (reemplazada por [ADR-0038](../../architecture/decisions/adr-0038-ffmpeg-outside-the-repository.md)), [ADR-0006](../../architecture/decisions/adr-0006-ffmpeg-resolution-and-verification.md), [ADR-0018](../../architecture/decisions/adr-0018-ffmpeg-build-selection.md), [ADR-0020](../../architecture/decisions/adr-0020-repository-branching-and-lfs.md)
 
 ## Breve descripción

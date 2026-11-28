@@ -3,7 +3,7 @@
 - **Versión:** 1.2 (propuesta; revisada en la reconciliación de exclusiones: medios para los resultados múltiples y la verificación). 1.1: consolidación del modelo de requisitos
 - **Fecha:** 2026-11-26
 - **Origen:** [análisis de requisitos](../requirements/requirements-analysis.md), §2.2 y §3.2
-- **Herramienta actual:** `scripts/windows/validation_campaign.ps1`; [guion de la campaña](../project-management/windows-validation-campaign.md)
+- **Herramienta actual:** `scripts/windows/validation_campaign.ps1`; [guion de la campaña](../project-management/windows-validation-campaign.rst)
 - **Reglas:** VBR-01 a VBR-04 del [catálogo de reglas](../requirements/business-rules.md)
 - **Principios** (SUP-V01 a SUP-V03):
   - lo que no depende de Windows ni de un sitio real se prueba antes con pytest, fixtures y el servidor local; la campaña solo confirma lo que exige Windows;

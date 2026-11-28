@@ -26,12 +26,14 @@ Las once relaciones (INFLUENCES, CONSTRAINS, JUSTIFIES, GENERATES, DERIVES_FROM,
 | Requisito funcional (`FR-NN.S`) | [Requisitos funcionales](functional-requirements.md) | DERIVES_FROM → paso de UC | REALIZES ← código |
 | Suplementario y RNF (`SUP-XNN`) | [Especificación complementaria](supplementary-specification.md) | — | CONSTRAINS → UC, FR |
 | Criterio de aceptación | Especificación del UC | UC | VERIFIES ← prueba |
-| Decisión (`D-NN`) | [Análisis, §9](requirements-analysis.md#9-decisiones), [gobierno](../project-management/governance.md) | — | CONSTRAINS → reglas y flujos |
-| Riesgo (`R-NN`) | [Lista de riesgos](../project-management/risk-list.md) | — | Flujos, defectos |
+| Decisión (`D-NN`) | [Análisis, §9](requirements-analysis.md#9-decisiones), [gobierno](../project-management/governance.rst) | — | CONSTRAINS → reglas y flujos |
+| Riesgo (`R-NN`) | [Lista de riesgos](../project-management/risk-list.rst) | — | Flujos, defectos |
 | ADR | [Decisiones de arquitectura](../architecture/decisions/index.md) | Drivers | REALIZES ← diseño; SUPERSEDES |
 | Realización | [Diseño, Parte 3, §12](../architecture/03-target-architecture-and-evolution.md#12-realización-de-los-26-casos-de-uso) | UC | Componentes |
 | Prueba | `tests/` | VERIFIES → flujo, criterio | — |
-| Evidencia | [Experimentos](../quality/index.md), [T42](../project-management/t42-results.md), [equivalencia](../project-management/succession/test-equivalence.md) | EVIDENCES → decisión, flujo, riesgo | — |
+| Evidencia | [Experimentos](../quality/index.md), [T42](../project-management/t42-results.rst), [equivalencia](../project-management/succession/test-equivalence.rst) | EVIDENCES → decisión, flujo, riesgo | — |
+
+(requirements-traceability-3-matriz-descendente)=
 
 ## 3. Matriz descendente
 
@@ -83,6 +85,8 @@ Objetivo → BReq → proceso y capacidad → caso de uso → flujos → FR → 
 | UC-43 | candidato | BReq-06 | P5 | C16 | 2 | 1 | 1 | 1 | pendiente | sin evidencia |
 <!-- traceability-matrix:end -->
 
+(requirements-traceability-4-analisis-ascendente)=
+
 ## 4. Análisis ascendente
 
 Del código existente a las necesidades (§35): qué tenemos realmente.
@@ -91,7 +95,7 @@ Del código existente a las necesidades (§35): qué tenemos realmente.
 |---|---|---|
 | Código existente | 10 paquetes y 85 módulos en el paquete `ehangor`; 8 comandos (`enqueue`, `run`, `cancel`, `retry`, `list`, `show`, `purge`, `diagnose`) | [Inventario del predecesor](../project-management/succession/predecessor-inventory.md); `uv run ehangor --help` |
 | Comportamiento observable | Cada comando corresponde a un UC implementado: UC-01 (`diagnose`), UC-02, UC-03 y UC-04 (`run`), UC-05, UC-06 (`run`), UC-07, UC-08, UC-09, UC-10 | Especificaciones de esos UC |
-| Pruebas y evidencia | 665 pruebas satisfactorias en Linux el 2026-11-27 (15 deseleccionadas: 10 `windows` y 5 `network`); evidencia de Windows parcial (T42) | [Equivalencia de pruebas](../project-management/succession/test-equivalence.md) |
+| Pruebas y evidencia | 665 pruebas satisfactorias en Linux el 2026-11-27 (15 deseleccionadas: 10 `windows` y 5 `network`); evidencia de Windows parcial (T42) | [Equivalencia de pruebas](../project-management/succession/test-equivalence.rst) |
 | Requisitos satisfechos | Flujos básicos de UC-01 a UC-10 implementados; 43 FR implementados de 133; 72 flujos alternativos o de excepción implementados de 396 | §3 y [matriz de completitud](use-case-model.md#5-matriz-de-completitud) |
 | Implementaciones parciales | 2 flujos parciales (UC-04, UC-09) | Matriz de completitud |
 | Defectos | 2 flujos con defecto: UC-03 A2 (R-28) y UC-06 A4 (R-25) | Idem; lista de riesgos |
@@ -102,6 +106,8 @@ Del código existente a las necesidades (§35): qué tenemos realmente.
 | Propuestas sin aprobación | 72 flujos propuestos; 3 UC candidatos; SUP-P10; todos los OBJ y BReq | Idem; catálogos |
 
 **Reconciliación:** el análisis descendente (§3) y el ascendente coinciden en el alcance implementado: no hay código sin caso de uso (salvo `--version`) ni caso de uso implementado sin código. El alcance futuro se deriva de los requisitos aceptados, no del código.
+
+(requirements-traceability-5-matriz-de-completitud-del-analisis)=
 
 ## 5. Matriz de completitud del análisis
 
@@ -145,7 +151,7 @@ Registro único de la transición y de las instrucciones posteriores. No es un s
 | H-10 | Investigación | Adecuación comercial de la build de ffmpeg (licencias de bibliotecas, derechos sobre códecs) | Pendiente; registrada en el [registro de dependencias](../engineering/dependency-register.md) |
 | H-11 | Trabajo pendiente | Brechas de modelos G-01 a G-04 | Asociadas a las unidades U3, U5, U7 y U10 de E3 |
 | H-12 | Defecto | Los defectos y la divergencia existentes (R-24, R-25, R-28) | Sin cambios; siguen en la lista de riesgos y en U1 |
-| S-02 | Solicitud de cambio | Instrucción operativa ehangor 1.1.0 del Responsable (reconciliación y cualificación de fundamentos) | Ejecutada; informe retirado de la 1.1.0 (`git show 2a7e964:docs/source/project-management/succession/report-1-1-0.md`; [RUN-1.1.0](../project-management/execution-register.md#run-110)) |
+| S-02 | Solicitud de cambio | Instrucción operativa ehangor 1.1.0 del Responsable (reconciliación y cualificación de fundamentos) | Ejecutada; informe retirado de la 1.1.0 (`git show 2a7e964:docs/source/project-management/succession/report-1-1-0.md`; [RUN-1.1.0](#project-management-execution-register-run-110)) |
 | H-13 | Defecto (documentación) | Dos afirmaciones de ausencia falsas en las investigaciones de Android 17: una muestra de LibVLCSharp declara `WAKE_LOCK`, y vlc-android tiene una propiedad propia `messageQueue` | Corregido con [búsquedas reproducibles](../quality/experiments/android-17-absence-searches.md) |
 | H-14 | Defecto (verificador) | `check_requirements_model.py` terminaba con una traza (código 1) si faltaba una entrada canónica: un fallo del instrumento parecía un defecto del modelo | Corregido: rehúsa con código 2; 4 pruebas negativas |
 | H-15 | Defecto (documentación) | El caso de desarrollo omitía la verificación `docs` en la descripción de `run_checks.py` y tres scripts en su tabla | Corregido en el [caso de desarrollo](../engineering/development-case.md) |
@@ -156,7 +162,7 @@ Registro único de la transición y de las instrucciones posteriores. No es un s
 | H-20 | Hallazgo | Limitaciones de los FR preliminares: en una muestra de 12, solo 2 cumplen todos los criterios | Pendiente: atomización (PR-05); [FR, §4](functional-requirements.md#4-cualificación-preliminar-110) |
 | H-21 | Defecto (verificador) | Un identificador definido dos veces en su catálogo (BR, SUP, UC, D) no se detectaba | Corregido: `duplicate_definition_problems`, con 4 pruebas |
 | H-22 | Hallazgo | `lint-imports` devuelve 1 cuando falta su configuración, como si hubiera un incumplimiento | Registrado; herramienta de terceros sin modificar ([modelo de verificación, §2](../quality/verification-model.md#2-contrato-de-veredictos)) |
-| S-03 | Solicitud de cambio | Instrucción operativa ehangor 1.1.1 del Responsable (cierre de brechas y cualificación) | Ejecutada; su cumplimiento está en la [matriz de cumplimiento](../project-management/compliance-matrix.md) (obligaciones `I111-…`). No tiene informe versionado propio ([gestión de configuración, §5](#standards-configuration-management-5-registros-historicos-55-y-56)) |
+| S-03 | Solicitud de cambio | Instrucción operativa ehangor 1.1.1 del Responsable (cierre de brechas y cualificación) | Ejecutada; su cumplimiento está en la [matriz de cumplimiento](../project-management/compliance-matrix.rst) (obligaciones `I111-…`). No tiene informe versionado propio ([gestión de configuración, §5](#standards-configuration-management-5-registros-historicos-55-y-56)) |
 | H-23 | Incumplimiento de las instrucciones 1.0.0 y 1.1.0 | La matriz de cumplimiento era de una sola instrucción, con nombre versionado, y daba estados por ámbito sin obligaciones individuales | Corregido: matriz persistente con obligaciones `I<instrucción>-<sección>` y estado de ámbito derivado y verificado; control de anulación (5 pruebas) |
 | H-24 | Incumplimiento de la instrucción 1.1.0 | La cobertura de `kaupamex-docs` no estaba medida por elemento | Corregido: [inventario](../knowledge-base/research/kaupamex-inventory.rst) de 278 elementos comprobado uno a uno contra el commit; ninguno sin examinar (uno examinado en parte, con su frontera) |
 | H-25 | Defecto (documentación) | La estrategia documental contaba 26 diagramas Mermaid; un recuento por bloque da 22 | Corregido en la [estrategia documental](../engineering/documentation-strategy.md#11-recursos-gráficos-111-48) |
@@ -166,16 +172,16 @@ Registro único de la transición y de las instrucciones posteriores. No es un s
 | H-29 | Hallazgo | La jerarquía llama «nivel» tanto al eje de abstracción como, implícitamente, a categorías (BR, FR) | Resuelto en la 1.2.0: la [jerarquía](../knowledge-base/foundations/requirements-hierarchy.rst) separa niveles de abstracción y clases ([modelo de productos, §19.2](#knowledge-base-methodology-work-product-model-192-clasificacion-no-es-jerarquia)) |
 | H-30 | Hallazgo | `succession/final-report.md` no dice en su nombre de qué ejecución es | Diferido a la retirada de nombres de la reorganización ([matriz de disposición](../engineering/document-disposition.md)); en la 1.2.1 se conserva en `succession/` como cierre de la transición (H-38) |
 | H-31 | Hallazgo | No había un mecanismo que registrara commit, entorno, versiones y códigos de salida de las verificaciones de cierre | Corregido: `run_checks.py --record`, con 2 pruebas y control de anulación ([política de evidencia](../quality/verification-model.md#9-política-de-evidencia)) |
-| S-04 | Solicitud de cambio | Instrucción operativa ehangor 1.2.0 del Responsable (normativa, productos de trabajo e infraestructura propia) | Ejecutada en la rama `analysis/engineering-and-documentation-governance` e integrada en `develop` (`dd9523d` y siguientes; informe retirado de la 1.2.0 (`git show 2a7e964:docs/source/project-management/succession/report-1-2-0.md`; [RUN-1.2.0](../project-management/execution-register.md#run-120))); cumplimiento en la [matriz](../project-management/compliance-matrix.md) (`I120-…`) |
+| S-04 | Solicitud de cambio | Instrucción operativa ehangor 1.2.0 del Responsable (normativa, productos de trabajo e infraestructura propia) | Ejecutada en la rama `analysis/engineering-and-documentation-governance` e integrada en `develop` (`dd9523d` y siguientes; informe retirado de la 1.2.0 (`git show 2a7e964:docs/source/project-management/succession/report-1-2-0.md`; [RUN-1.2.0](#project-management-execution-register-run-120))); cumplimiento en la [matriz](../project-management/compliance-matrix.rst) (`I120-…`) |
 | H-32 | Defecto (documentación) | Una regla de negocio cambia de significado y conserva su identificador (BR-07, BR-08, BR-09); contradice la regla de retirada | Pendiente de decisión del Responsable ([modelo de productos, §19.3](#knowledge-base-methodology-work-product-model-193-contradicciones-nuevas-y-correcciones-al-resumen-anterior), C7) |
 | H-33 | Defecto (documentación) | Autoridad de la propuesta de valor mal atribuida a la visión; relaciones `SATISFIES` de procesos y capacidades hacia objetivos y `INFLUENCES` hacia objetivos sin instancias | Corregido en el modelo y en las [relaciones, §6](../knowledge-base/traceability/semantic-relations.rst) (C8, C10, C11); `GENERATES` desde BReq sin instancias (C12) se conserva como posible |
 | H-34 | Defecto (verificador) | El generador de FR toma solo la primera línea de un paso con lista (FR-15.4, FR-16.3) | Pendiente: corrección del generador sin cambiar identificadores ([FR, §5.7](functional-requirements.md#57-casos-de-cualificación-añadidos)); C13 |
 | H-35 | Hallazgo | Vocabularios de estado no controlados: SUP (13 grafías para 11 valores), riesgos (clasificación en la columna de estado), hallazgos (12 tipos), ADR | Pendiente: vocabulario por contrato ([modelo de productos, §9](../knowledge-base/methodology/work-product-model.rst)) antes de un control ejecutable |
 | H-36 | Hallazgo | Defectos de forma en especificaciones: «Contrato del comando» dentro de UC-05, UC-07 y UC-10; SUP-U06 con una celda de más; UC-01 a UC-10 sin campo «Origen» | Pendiente: corrección documental sin cambio semántico |
-| H-37 | Bloqueo | El borrado de ramas remotas (obligaciones `I120-14`, `I120-128`) fue rechazado por la política de red del entorno (HTTP 403) | Pendiente del Responsable ([registro de ramas](../project-management/repository-branches.md)) |
-| S-05 | Solicitud de cambio | Instrucción operativa ehangor 1.2.1 del Responsable (recuperación, auditoría y cierre de la cualificación de la 1.2.0) | En ejecución en la rama `analysis/qualification-closure` ([registro de ejecuciones](../project-management/execution-register.md)) |
-| H-38 | Hallazgo | Informes narrativos por instrucción en `succession/` (`report-1-1-0.md`, `report-1-2-0.md`) que duplicaban autoridades y no pertenecían a la sucesión | Resuelto en la 1.2.1: retirados con `git rm` tras su reconciliación; identidad de cada ejecución en el [registro de ejecuciones](../project-management/execution-register.md); control `tools/documentation/check_report_identity.py` |
-| H-39 | Hallazgo | El commit publicado de la 1.2.0 (`2a7e964`) cambió entradas de las verificaciones `requirements` y `docs` respecto del examinado (`dd9523d`) sin registro de repetirlas | Verificado a posteriori en la 1.2.1 (§3.4 del [registro de ejecuciones](../project-management/execution-register.md)); política de verificación posterior en su §3 |
+| H-37 | Bloqueo | El borrado de ramas remotas (obligaciones `I120-14`, `I120-128`) fue rechazado por la política de red del entorno (HTTP 403) | Pendiente del Responsable ([registro de ramas](../project-management/repository-branches.rst)) |
+| S-05 | Solicitud de cambio | Instrucción operativa ehangor 1.2.1 del Responsable (recuperación, auditoría y cierre de la cualificación de la 1.2.0) | En ejecución en la rama `analysis/qualification-closure` ([registro de ejecuciones](../project-management/execution-register.rst)) |
+| H-38 | Hallazgo | Informes narrativos por instrucción en `succession/` (`report-1-1-0.md`, `report-1-2-0.md`) que duplicaban autoridades y no pertenecían a la sucesión | Resuelto en la 1.2.1: retirados con `git rm` tras su reconciliación; identidad de cada ejecución en el [registro de ejecuciones](../project-management/execution-register.rst); control `tools/documentation/check_report_identity.py` |
+| H-39 | Hallazgo | El commit publicado de la 1.2.0 (`2a7e964`) cambió entradas de las verificaciones `requirements` y `docs` respecto del examinado (`dd9523d`) sin registro de repetirlas | Verificado a posteriori en la 1.2.1 (§3.4 del [registro de ejecuciones](../project-management/execution-register.rst)); política de verificación posterior en su §3 |
 | H-40 | Hallazgo | Pérdidas y cifras incoherentes de la 1.2.0 detectadas en la auditoría inicial: `check_toctree.py` ausente del inventario de mecanismos, recuentos del modelo de productos (36 frente a 35), cifras desactualizadas en la matriz y el modelo de verificación, filas sin SHA en el registro de ramas, fila de disposición ausente | Corrección asignada por responsabilidad en la 1.2.1; registro de ramas y disposición corregidos |
 | H-41 | Hallazgo | El parámetro `file_access_retries` no tiene artefacto que lo gobierne (columna «Regla» en «—» de la tabla de parámetros) | Pendiente: asignar regla, SUP o decisión que lo gobierne ([modelo de productos, §24](../knowledge-base/methodology/work-product-model.rst)) |
 | H-42 | Hallazgo | El registro de cambios no tiene entradas posteriores a la 2.7.0 | Pendiente: revisar si se omitieron cambios |

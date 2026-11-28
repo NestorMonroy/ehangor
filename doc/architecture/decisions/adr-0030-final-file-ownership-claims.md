@@ -2,7 +2,7 @@
 
 - **Estado:** Aceptada; validación en Windows pendiente (campaña T42, paso 11)
 - **Fecha:** 2026-11-26 (revisada en T50 el mismo día: identidad del dueño, base de datos restaurada, migración 0004)
-- **Origen:** auditoría previa a la aceptación (T49), §7; riesgo R-14 de la [lista de riesgos](../../project-management/risk-list.md)
+- **Origen:** auditoría previa a la aceptación (T49), §7; riesgo R-14 de la [lista de riesgos](../../project-management/risk-list.rst)
 - **Complementa:** T44 (carpeta de parciales por job e índice `unique_output_path`, migración 0003)
 
 ## Contexto

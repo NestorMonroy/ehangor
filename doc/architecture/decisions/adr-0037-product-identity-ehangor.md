@@ -40,6 +40,8 @@ Se conservan sin cambios, por expresar procedencia:
 - los ADR 0001 a 0036 en su texto (este registro añade notas, no reescribe decisiones);
 - el inventario de fuentes del análisis de requisitos.
 
+(architecture-decisions-adr-0037-product-identity-ehangor-datos-existentes-del-predecesor-65)=
+
 ## Datos existentes del predecesor (§65)
 
 El cambio de nombre no migra ni abre datos del predecesor por sí mismo:

@@ -5,7 +5,7 @@
 - **Disparador:** el User decide que ya no quiere un contenido, o que una descarga debe parar.
 - **Significativo para la arquitectura:** sí
 - **Estado:** aceptado (Responsable, 2026-11-26). Implementación: los escenarios originales están implementados; los ampliados tienen la marca de su flujo (`[estado: …]`).
-- **Verificación:** escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, [registro](../../project-management/t42-results.md)).
+- **Verificación:** escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, [registro](../../project-management/t42-results.rst)).
 - **Ampliaciones aceptadas (instrucción 2.6.0):** A10, propuestas en la 2.5.0; [análisis de requisitos, §15](../requirements-analysis.md#15-descubrimiento-funcional-250).
 - **Decisiones relacionadas:** [ADR-0008](../../architecture/decisions/adr-0008-process-based-worker-pool.md), [ADR-0013](../../architecture/decisions/adr-0013-process-tree-terminator-abstraction.md)
 - **Diseño:** [Parte 2, §1.4](../../architecture/02-flows-persistence-and-operations.md#14-cancelación)

@@ -6,7 +6,7 @@
 - **Disparador:** `run` toma un job cuya URL resulta ser una playlist.
 - **Significativo para la arquitectura:** sí
 - **Estado:** aceptado (Responsable, 2026-11-26). Implementación: los escenarios originales están implementados; los ampliados tienen la marca de su flujo (`[estado: …]`).
-- **Verificación:** escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, [registro](../../project-management/t42-results.md)).
+- **Verificación:** escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, [registro](../../project-management/t42-results.rst)).
 - **Decisiones relacionadas:** [ADR-0009](../../architecture/decisions/adr-0009-playlist-expansion-into-jobs.md), [ADR-0012](../../architecture/decisions/adr-0012-no-download-archive-no-database-triggers.md)
 - **Diseño:** [Parte 2, §1.2](../../architecture/02-flows-persistence-and-operations.md#12-expansión)
 

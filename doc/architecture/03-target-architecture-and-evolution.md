@@ -714,7 +714,7 @@ La ejecución local no hace confiable toda entrada, y las garantías no impiden 
 |---|---|---|---|---|
 | AR-01 | Componentes por niveles, sin ciclos | **Vigente** | — | `layers` |
 | AR-02 | Ningún componente salvo `command_line` importa `argparse` (las reglas no dependen de la CLI) | **Vigente desde esta etapa**; se cumple hoy (inventario) | Ahora | `forbidden` en `pyproject.toml` |
-| AR-03 | `command_line` no importa `sqlite3` ni las implementaciones de `workers` y `job_storage` | Objetivo; hoy no se cumple (A-1) | Al terminar U2 del [plan de E3](../project-management/iteration-plan-e3.md) | `forbidden` |
+| AR-03 | `command_line` no importa `sqlite3` ni las implementaciones de `workers` y `job_storage` | Objetivo; hoy no se cumple (A-1) | Al terminar U2 del [plan de E3](../project-management/iteration-plan-e3.rst) | `forbidden` |
 | AR-04 | `jobs` no importa mecanismos variables (`sqlite3`, `subprocess`, `multiprocessing`, `ctypes`, `signal`, `argparse`) | **Vigente desde esta etapa**; se cumple hoy | Ahora | `forbidden` |
 | AR-05 | La presentación no importa `workers` (no consume `WorkerMessage`) | Objetivo; hoy no se cumple por `composition_root` (A-2) | Al terminar U2 | `forbidden` |
 | AR-08 | La coordinación (`job_queue`) no importa mecanismos de ejecución (`multiprocessing`, `subprocess`, `ctypes`, `signal`); de `workers` solo usa su API pública | **Vigente desde la instrucción 2.4.0**; se cumple hoy (inventario); el uso de la API pública ya lo exige el contrato `protected` | Ahora | `forbidden` |
@@ -953,7 +953,7 @@ Ningún componente se clasifica **Replace**: no hay ninguna incompatibilidad dem
 - **Prohibiciones:**
   - no se modifica ninguna migración publicada;
   - no se pide al User borrar su base de datos (AAC-08).
-- La planificación de las unidades está en el [plan de E3](../project-management/iteration-plan-e3.md).
+- La planificación de las unidades está en el [plan de E3](../project-management/iteration-plan-e3.rst).
 
 ---
 
@@ -969,7 +969,7 @@ Columnas:
 - **Varía por plataforma:** mecanismos de §8.1.
 - **Diseño:** *Realizado* (el diseño vigente ya lo cubre); *Definido* (este documento fija sus contratos); *Condicionado* (depende de una cualificación pendiente).
 
-Los datos, eventos, errores y pruebas de cada caso están en su especificación y en §5. La columna **Unidades de E3** se deriva de la cobertura del [plan de E3](../project-management/iteration-plan-e3.md#6-cobertura-de-los-flujos-pendientes); la ejecución de todos ellos sigue la arquitectura de §16.
+Los datos, eventos, errores y pruebas de cada caso están en su especificación y en §5. La columna **Unidades de E3** se deriva de la cobertura del [plan de E3](#project-management-iteration-plan-e3-6-cobertura-de-los-flujos-pendientes); la ejecución de todos ellos sigue la arquitectura de §16.
 
 <!-- uc-realization:start -->
 | UC | Responsabilidades | Componentes actuales | Contratos que faltan | Varía por plataforma | Persistencia | Pruebas que demostrarán la conformidad | Unidades de E3 | Diseño |
@@ -1136,6 +1136,8 @@ No se reabre ninguna resolución funcional. Se revisan las soluciones técnicas 
 - **Contratos públicos:** §5.
 
 ---
+
+(architecture-03-target-architecture-and-evolution-15-limitaciones-y-cualificaciones-pendientes)=
 
 ## 15. Limitaciones y cualificaciones pendientes
 

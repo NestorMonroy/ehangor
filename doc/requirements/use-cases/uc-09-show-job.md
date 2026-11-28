@@ -5,7 +5,7 @@
 - **Disparador:** el User quiere saber dónde quedó un contenido o por qué falló.
 - **Significativo para la arquitectura:** no
 - **Estado:** aceptado (Responsable, 2026-11-26). Implementación: los escenarios originales están implementados; los ampliados tienen la marca de su flujo (`[estado: …]`).
-- **Verificación:** escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, [registro](../../project-management/t42-results.md)).
+- **Verificación:** escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, [registro](../../project-management/t42-results.rst)).
 - **Diseño:** [Parte 2, §4.1](../../architecture/02-flows-persistence-and-operations.md#41-comandos)
 
 ## Breve descripción

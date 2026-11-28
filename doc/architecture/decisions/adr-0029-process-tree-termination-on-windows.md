@@ -7,11 +7,11 @@
 |---|---|
 | Decisión de arquitectura | **APROBADA**: Job Object por worker en Windows; grupos de procesos en POSIX |
 | Implementación en Windows | **Hecha** (T34: terminadores; T35: integración en el pool) |
-| Validación en ejecución sobre Windows | **PENDIENTE**: experimento de T33 y pruebas `windows`, en la campaña final ([plan de E2, §7](../../project-management/iteration-plan-e2.md#7-campaña-final-de-validación-en-windows)) |
+| Validación en ejecución sobre Windows | **PENDIENTE**: experimento de T33 y pruebas `windows`, en la campaña final ([plan de E2, §7](#project-management-iteration-plan-e2-7-campana-final-de-validacion-en-windows)) |
 | Aceptación final | **PENDIENTE**: depende de los resultados reales de la campaña final |
 
 Aprobar D1 autoriza la implementación. No es evidencia de que funcione en Windows: los resultados de Linux de este ADR describen Linux, no Windows.
-- **Tarea:** T33 del [plan de E2](../../project-management/iteration-plan-e2.md#44-slice-c-terminar-el-árbol-de-procesos-adr-0013)
+- **Tarea:** T33 del [plan de E2](#project-management-iteration-plan-e2-44-slice-c-terminar-el-arbol-de-procesos-adr-0013)
 - **Concreta:** [ADR-0013](adr-0013-process-tree-terminator-abstraction.md) (contrato) y [ADR-0008](adr-0008-process-based-worker-pool.md) (pool de procesos)
 - **Experimento:** [T33: terminar el árbol de procesos](../../quality/experiments/t33-process-tree-termination.md)
 
@@ -176,7 +176,7 @@ Justificación:
 | Integración | `PosixProcessTreeTerminator` termina worker, hijo y nieto; aísla dos árboles; termina los descendientes de un worker caído; terminar dos veces no falla | POSIX |
 | Integración | `WindowsProcessTreeTerminator`: los mismos casos, más el proceso principal muerto (`KILL_ON_JOB_CLOSE`) y `ActiveProcesses` = 0 | `windows` |
 | Integración | `ProcessWorkerPool` real: un worker que lanza un subproceso y cae no deja huérfanos | Cualquier sistema y `windows` |
-| Extremo a extremo | El escenario obligatorio de la [§5.1 del plan](../../project-management/iteration-plan-e2.md#51-criterio-obligatorio-de-integración-entre-los-slices-b-y-c): interrupción real, terminación del árbol, recuperación con `Range` | Cualquier sistema (T35) y Windows (T42) |
+| Extremo a extremo | El escenario obligatorio de la [§5.1 del plan](#project-management-iteration-plan-e2-51-criterio-obligatorio-de-integracion-entre-los-slices-b-y-c): interrupción real, terminación del árbol, recuperación con `Range` | Cualquier sistema (T35) y Windows (T42) |
 | Extremo a extremo | Cancelar mientras ffmpeg une archivos no deja procesos (UC-05) | `windows`, en T42 |
 
 Las pruebas siguen los procesos por handle o `pidfd`, nunca por PID, y solo terminan los procesos que crean.
@@ -205,6 +205,8 @@ Aprobada por el Responsable el 2026-11-25:
 > **`WindowsProcessTreeTerminator` con un Job Object por worker (`ctypes`, `KILL_ON_JOB_CLOSE`, `TerminateJobObject`), sin dependencias nuevas, y `PosixProcessTreeTerminator` con grupos de procesos para las pruebas en cualquier sistema.** El contrato de ADR-0013 se amplía con `release()` y se sitúa en `workers/`. El pool termina el árbol al cancelar a la fuerza, al detectar un worker caído y en el apagado forzado. La validación en Windows (criterio 1 y pruebas `windows`) se hace en la campaña final.
 
 Alternativas descartadas: `psutil` (dependencia nueva; no cubre la muerte de `run`) o `taskkill /T` (sin dependencias; no cubre la muerte de `run` ni los workers caídos, y es sensible a la reutilización de PID).
+
+(architecture-decisions-adr-0029-process-tree-termination-on-windows-seguimiento-de-t34-2026-11-25)=
 
 ## Seguimiento de T34 (2026-11-25)
 

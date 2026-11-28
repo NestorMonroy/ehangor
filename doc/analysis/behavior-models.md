@@ -30,6 +30,8 @@
 
 **Brecha G-04:** no hay secuencias de reintentar (UC-07), consultar (UC-08, UC-09), purgar (UC-10), inspeccionar (UC-15), diagnosticar (UC-01, UC-16) ni pausar (UC-14). Los implementados se describen en su especificación y en sus pruebas; los demás se modelarán al diseñar su unidad de E3. No se dibujan ahora para no presentar como modelo algo que no se ha analizado.
 
+(analysis-behavior-models-3-estados-e-interacciones-que-necesitan-analisis-adicional)=
+
 ## 3. Estados e interacciones que necesitan análisis adicional
 
 1. La cola como máquina de estados (G-01), antes de implementar la admisión (U7) y la programación (U10).

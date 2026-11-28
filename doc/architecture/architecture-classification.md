@@ -15,6 +15,8 @@
 | `DEFERRED` | Diseño pendiente, sin propuesta concreta o sin autorización |
 | `SUPERSEDED` | Sustituido por otra decisión |
 
+(architecture-architecture-classification-2-conocimiento-arquitectonico-clasificado)=
+
 ## 2. Conocimiento arquitectónico clasificado
 
 | Elemento | Vista (Kruchten) | Estado | Autoridad | Evidencia |
@@ -43,6 +45,8 @@
 
 Los escenarios (la vista «+1») son los casos de uso; su realización está en la [Parte 3, §12](03-target-architecture-and-evolution.md#12-realización-de-los-26-casos-de-uso). Las perspectivas transversales se expresan como SUP ([clasificación](../requirements/requirements-classification.md#3-requisitos-suplementarios)).
 
+(architecture-architecture-classification-3-mecanismos-preservados-75)=
+
 ## 3. Mecanismos preservados (§75)
 
 | Mecanismo | Dónde está | Estado tras la transición |
@@ -63,6 +67,8 @@ Los escenarios (la vista «+1») son los casos de uso; su realización está en 
 | Contratos de import-linter | `pyproject.toml` | Preservados con el paquete `ehangor` |
 
 Ningún mecanismo se sustituyó por otra tecnología. Problemas estructurales detectados: ninguno nuevo; los conocidos siguen en la Parte 3 (§15) y en la lista de riesgos.
+
+(architecture-architecture-classification-4-decisiones-arquitectonicas-pendientes-76)=
 
 ## 4. Decisiones arquitectónicas pendientes (§76)
 

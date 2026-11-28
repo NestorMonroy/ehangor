@@ -55,6 +55,8 @@ Contrato analizado (instrucción 1.1.0, §51): `PASS` = 0 (sin incumplimientos),
 
 **Fallo del producto frente a fallo del instrumento:** un verificador que no puede leer su entrada, que encuentra una población vacía o que recibe una configuración inválida no ha medido el producto. Ese caso se distingue con el código 2 cuando el verificador es propio, y con la lectura de su salida cuando es de terceros (`lint-imports`).
 
+(quality-verification-model-3-cobertura-de-cada-verificador)=
+
 ## 3. Cobertura de cada verificador
 
 | Verificador | Población esperada | Población encontrada (2026-11-27) | Exclusiones | Limitaciones | Evidencia |
@@ -70,6 +72,8 @@ Contrato analizado (instrucción 1.1.0, §51): `PASS` = 0 (sin incumplimientos),
 - `run_checks.py` ejecuta cada herramienta con `subprocess.run` y lee su `returncode`: no hay tuberías que oculten el código. Se detiene en la primera que falla y termina con ese código.
 - Las salidas de presentación (`tail`, `grep`) solo se usan después de conservar la salida completa y el código. Las búsquedas de esta instrucción guardan su código aparte ([búsquedas de ausencia](experiments/android-17-absence-searches.md)).
 - Ante un fallo: identificar la causa, clasificarla (producto, instrumento o entorno), corregir dentro del alcance, repetir la comprobación pertinente y conservar la evidencia. Ejemplo de esta instrucción: las suites de Thyrox que fallaron por el clon superficial se clasificaron como fallo del entorno ([análisis de Thyrox, §4](#knowledge-base-research-thyrox-analysis-4-ejecucion-de-pruebas-y-limitaciones)).
+
+(quality-verification-model-5-verificacion-incremental-e-integral)=
 
 ## 5. Verificación incremental e integral
 
@@ -199,6 +203,8 @@ Ninguna expectativa de prueba se cambió para obtener un resultado satisfactorio
 
 Instrucción ehangor 1.2.0, §51 a §54, §82, §91 y §94 a §100. El contrato, los consumidores y la disposición de cada mecanismo están en el [inventario de mecanismos](../engineering/mechanism-inventory.md); aquí, qué garantiza cada uno. Cifras medidas el 2026-11-27 en Linux con las versiones de `uv.lock`.
 
+(quality-verification-model-111-gates-100)=
+
 ### 11.1 Gates (§100)
 
 | Gate | Condición | Verificadores | Pruebas de los verificadores | Evidencia | Cuándo |
@@ -215,6 +221,8 @@ Instrucción ehangor 1.2.0, §51 a §54, §82, §91 y §94 a §100. El contrato,
 
 **Redundancia justificada:** los enlaces y las anclas los comprueban `check_requirements_model.py` y Sphinx (`myst.xref_missing`). No es la misma condición: el primero examina también `README.md`, aplica las reglas de GitHub (donde se leen los documentos en el repositorio) e informa aparte el material de terceros; Sphinx examina lo que publica el sitio. Ninguna otra condición se verifica dos veces.
 
+(quality-verification-model-112-cobertura-95)=
+
 ### 11.2 Cobertura (§95)
 
 | Verificador | Responsabilidad | Población esperada | Encontrada y examinada | Exclusiones | Configuración | Limitaciones | Resultado |
@@ -222,11 +230,15 @@ Instrucción ehangor 1.2.0, §51 a §54, §82, §91 y §94 a §100. El contrato,
 | `check_requirements_model.py` | Consistencia del modelo de requisitos | Documentos Markdown o RST de la raíz documental; especificaciones; catálogos (1.2.1) | 41 especificaciones; definidos 43 UC (41 especificaciones y 2 retirados del modelo), 55 BR, 76 SUP, 28 D, 42 R, 133 FR de 213 pasos básicos | 11 enlaces rotos del material de terceros, informados sin fallar | `--documentation-root` (por defecto `docs/source`) | Estructura, no significado; plan y decisiones en módulos propios; enlaces en `check_links.py` (1.2.1) | OK, código 0 |
 | `check_compliance.py` | Consistencia de la matriz de cumplimiento | Todas las obligaciones de las instrucciones entregadas | 406 obligaciones individuales de 4 instrucciones (1.0.0 a 1.2.0), todas aplicables, más 33 apartados sin obligación propia y 27 reiterados en la tabla de correspondencia | — | Ídem | No descubre obligaciones de una instrucción ni juzga si la evidencia citada basta; solo exige que exista | OK, código 0 |
 | `run_checks.py` | Orquestación | 7 gates, 8 verificadores | Los ejecutados hasta el primer fallo | Los no ejecutados se listan (`not_run`) | `CHECKS` | — | Código del primer fallo |
-| `pytest` | Pruebas | `tests/` con `-m "not windows and not network"` | 1021 recogidas: 1004 satisfactorias, 2 omitidas, 15 deseleccionadas (medido sobre `f9c385b`, 2026-11-28; la cifra de la configuración examinada para publicar la 1.2.1 queda en su registro de cierre (I121-117.2), `quality/experiments/closure-1-2-1-checks.json`, introducido por el commit de evidencia del cierre ([registro de ejecuciones](../project-management/execution-register.md), RUN-1.2.1); en el cierre de la 1.2.0, 802 / 787 / 0 / 15; corrección C5: el texto decía 777 / 760) | 10 `windows`, 5 `network`, todas del producto | `pyproject.toml` | Sin Windows real ni red externa | Código 0 |
+| `pytest` | Pruebas | `tests/` con `-m "not windows and not network"` | 1021 recogidas: 1004 satisfactorias, 2 omitidas, 15 deseleccionadas (medido sobre `f9c385b`, 2026-11-28; la cifra de la configuración examinada para publicar la 1.2.1 queda en su registro de cierre (I121-117.2), `quality/experiments/closure-1-2-1-checks.json`, introducido por el commit de evidencia del cierre ([registro de ejecuciones](../project-management/execution-register.rst), RUN-1.2.1); en el cierre de la 1.2.0, 802 / 787 / 0 / 15; corrección C5: el texto decía 777 / 760) | 10 `windows`, 5 `network`, todas del producto | `pyproject.toml` | Sin Windows real ni red externa | Código 0 |
+
+(quality-verification-model-113-contrato-de-veredictos-94)=
 
 ### 11.3 Contrato de veredictos (§94)
 
 `check_compliance.py` adopta 0, 1 y 2. **Cambio deliberado:** una matriz ausente o una tabla de obligaciones vacía era un fallo (1) dentro del verificador del modelo; ahora es un rechazo (2), porque no se midió nada. El gate falla en ambos casos. `git_hooks.py` conserva 0, 1 (rechazo o activación rehusada) y 2 (uso). El orquestador sigue propagando el código real de cada verificador.
+
+(quality-verification-model-114-generadores-97)=
 
 ### 11.4 Generadores (§97)
 
@@ -240,6 +252,8 @@ Instrucción ehangor 1.2.0, §51 a §54, §82, §91 y §94 a §100. El contrato,
 ### 11.5 Stop-on-error (§98)
 
 Un gate con varios verificadores se detiene en el primero que falla y no ejecuta los siguientes (`test_a_gate_stops_at_its_first_failing_verifier`). Fallo encontrado durante esta instrucción: con `--population-summary RUTA` y una `RUTA` existente, pytest la tomó por una ruta de pruebas al elegir su directorio raíz y terminó con «unrecognized arguments». Clasificación: fallo del instrumento, no del producto. Corrección: la opción se pasa como `--population-summary=RUTA` (commit `6a20209`); se repitió la ejecución completa.
+
+(quality-verification-model-116-controles-de-anulacion-99)=
 
 ### 11.6 Controles de anulación (§99)
 
@@ -270,9 +284,13 @@ Cada corrección se anuló temporalmente en el árbol de trabajo, se ejecutó la
 
 La anulación de la reescritura mostró una ceguera: las pruebas del verificador del modelo no detectaban que `--write` destruyera el texto fuera de las marcas. Las pruebas directas de `generated_sections.py` la cubren ahora.
 
+(quality-verification-model-117-raiz-documental-configurable-91)=
+
 ### 11.7 Raíz documental configurable (§91)
 
 Una sola constante, `DOCUMENTATION_ROOT` en `tools/documentation/layout.py`, que los verificadores usan como valor por defecto de `--documentation-root` y el orquestador como fuente de Sphinx; `conf.py` encuentra la raíz del repositorio por su `pyproject.toml`. Pruebas en carpetas temporales con `docs/source` y con `doc`: las 19 situaciones del verificador de cumplimiento en las dos raíces; el verificador del modelo verifica, falla con enlaces e identificadores rotos y regenera secciones bajo `doc`, y rehúsa una raíz inexistente; la construcción de Sphinx y la matriz de disposición funcionan bajo `doc`. No se creó `doc/` en el repositorio ni hay dos autoridades documentales.
+
+(quality-verification-model-118-poblaciones-y-metricas-de-pruebas-51-a-53)=
 
 ### 11.8 Poblaciones y métricas de pruebas (§51 a §53)
 
@@ -386,7 +404,7 @@ Las seis anulaciones de los diagramas las midió el agente de diagramas (fallos 
 
 Fallo previo: el verificador de `267451a` rehúsa el fixture RST (2, población vacía), termina con traza y 1 ante un Estado ausente o un catálogo ausente, y no informa del motivo de un identificador modificado.
 
-Controles de anulación del verificador de cumplimiento (R1 a R22, incluida la lectura RST de la matriz, R19 a R22): registrados en la [matriz de cumplimiento, §5.4](../project-management/compliance-matrix.md); no se repiten aquí.
+Controles de anulación del verificador de cumplimiento (R1 a R22, incluida la lectura RST de la matriz, R19 a R22): registrados en la [matriz de cumplimiento, §5.4](../project-management/compliance-matrix.rst); no se repiten aquí.
 
 ### 12.5 Poblaciones de pruebas (§108, §143)
 
@@ -419,7 +437,7 @@ Las 2 omitidas sin build son `test_obtained_build_has_exactly_the_files_of_the_m
 
 ### 12.7 Configuración examinada y publicación (§112, §113)
 
-La política de identidad de configuraciones (commit examinado, commit de evidencia, commit de publicación) está en el [registro de ejecuciones, §3](../project-management/execution-register.md#3-identidad-de-configuraciones-y-evidencia-posterior); aquí no se repite. Cuando el commit publicado difiere del examinado, la verificación de la diferencia sigue la tabla de su §3.2: se identifica el diff, se clasifica (código, documentación, evidencia) y se repiten las verificaciones que ese tipo de cambio afecta; un cambio documental o solo de evidencia exige los verificadores documentales (gates `requirements` y `docs`), y cualquier cambio de código o de herramientas, las siete. **Desde la 1.2.1 una prueba lee el contenido real de `docs/source/requirements/`** (`test_the_real_documentation_is_read_without_losing_any_item`), así que un cambio documental en esa carpeta repite también `pytest tests/tools/requirements/test_markdown_rst_equivalence.py`; la corrección de la fila documental del registro se propone a su responsable. El hook `pre-push` sigue ejecutando las siete sobre el HEAD que se publica.
+La política de identidad de configuraciones (commit examinado, commit de evidencia, commit de publicación) está en el [registro de ejecuciones, §3](#project-management-execution-register-3-identidad-de-configuraciones-y-evidencia-posterior); aquí no se repite. Cuando el commit publicado difiere del examinado, la verificación de la diferencia sigue la tabla de su §3.2: se identifica el diff, se clasifica (código, documentación, evidencia) y se repiten las verificaciones que ese tipo de cambio afecta; un cambio documental o solo de evidencia exige los verificadores documentales (gates `requirements` y `docs`), y cualquier cambio de código o de herramientas, las siete. **Desde la 1.2.1 una prueba lee el contenido real de `docs/source/requirements/`** (`test_the_real_documentation_is_read_without_losing_any_item`), así que un cambio documental en esa carpeta repite también `pytest tests/tools/requirements/test_markdown_rst_equivalence.py`; la corrección de la fila documental del registro se propone a su responsable. El hook `pre-push` sigue ejecutando las siete sobre el HEAD que se publica.
 
 ## 13. Conversión a RST (1.3.0)
 

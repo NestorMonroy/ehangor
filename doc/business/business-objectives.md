@@ -4,6 +4,8 @@
 - **Estado:** todos los objetivos son **candidatos**: se identificaron en esta instrucción a partir de documentos existentes y **requieren la aprobación del Responsable**. No se inventaron metas ni cifras: donde la fuente no da una medida, la medida figura como pendiente.
 - **Fecha:** 2026-11-27 (instrucción ehangor 1.0.0, §23).
 
+(business-business-objectives-1-catalogo)=
+
 ## 1. Catálogo
 
 | Id | Objetivo candidato | Medida | Fuente | Estado |

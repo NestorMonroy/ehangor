@@ -25,6 +25,6 @@ Para planificar la iteración E1 se analizó la técnica de *Task Decomposition*
 
 ## Consecuencias
 
-- El [plan de E1](../../project-management/iteration-plan-e1.md) queda descompuesto en cinco slices (entorno, encolar, descargar sin unir, descargar uniendo, diagnosticar) y 19 tareas con dependencias y camino crítico.
+- El [plan de E1](../../project-management/iteration-plan-e1.rst) queda descompuesto en cinco slices (entorno, encolar, descargar sin unir, descargar uniendo, diagnosticar) y 19 tareas con dependencias y camino crítico.
 - A mitad de E1 (tarea T15) ya hay una descarga de extremo a extremo; los riesgos de integración aparecen pronto.
 - Cada plan de iteración incluye sus slices, sus tareas y su camino crítico.

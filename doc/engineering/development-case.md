@@ -45,7 +45,7 @@ El Responsable del proyecto decidió implementar en E2 los casos de uso restante
 
 - **Construcción** ya no tiene que implementar UC-07 a UC-10; conserva el procedimiento de actualización de yt-dlp, el README verificado en Windows y lo que deje abierto la evaluación de E2.
 - **El hito de Elaboración** (arquitectura del ciclo de vida) y la **capacidad operativa** de UC-07 a UC-10 se deciden con la misma campaña: un defecto en Windows de un caso de uso no significativo no bloquea el hito de arquitectura, pero sí su aceptación (§3, estados del producto).
-- **La evaluación de cierre** (§3) se hace una sola vez, sobre un commit identificado, con la campaña de [windows-validation-campaign.md](../project-management/windows-validation-campaign.md); las correcciones que provoque siguen el procedimiento de regresión de esa guía.
+- **La evaluación de cierre** (§3) se hace una sola vez, sobre un commit identificado, con la campaña de [windows-validation-campaign.md](../project-management/windows-validation-campaign.rst); las correcciones que provoque siguen el procedimiento de regresión de esa guía.
 - La evidencia de Windows de E1 (2026-11-23) se conserva como evidencia de E1; **no** valida la build actual, que cambió desde entonces, y la campaña la repite.
 
 ## 2. Artefactos
@@ -62,20 +62,20 @@ El Responsable del proyecto decidió implementar en E2 los casos de uso restante
 | Requisitos | Modelo de casos de uso de la validación | [process/validation-use-case-model.md](validation-use-case-model.md) | Si cambia la campaña de Windows |
 | Análisis y diseño | Documento de arquitectura: vigente (Partes 1 y 2) y objetivo (Parte 3: contratos públicos, capacidades por ambiente, realización de los casos de uso, aplicabilidad por plataforma, matriz de evolución) | [design/](../architecture/01-architecture.md), [Parte 3](../architecture/03-target-architecture-and-evolution.md) | Al cambiar la estructura o un flujo; la Parte 3, al cambiar un contrato o la evaluación de una plataforma |
 | Análisis y diseño | Decisiones de arquitectura (ADR) | [notes/](../architecture/decisions/index.md) | En cada decisión; las aceptadas no se editan |
-| Gestión del proyecto | Lista de riesgos | [project-management/risk-list.md](../project-management/risk-list.md) | Al cerrar cada iteración |
+| Gestión del proyecto | Lista de riesgos | [project-management/risk-list.md](../project-management/risk-list.rst) | Al cerrar cada iteración |
 | Gestión del proyecto | Plan de iteración (slices, tareas y camino crítico) | `project-management/iteration-plan-<id>.md` | Al empezar cada iteración; se completa con su evaluación al cerrarla. El plan de la iteración siguiente puede publicarse antes de autorizarla, con su estado («planificada, ejecución no autorizada») |
 | Entorno | Caso de desarrollo | Este documento | Si cambia el proceso |
 | Implementación y pruebas | Código, pruebas y configuración | `ehangor/`, `tests/`, `pyproject.toml` | Continuo |
 
 ### Dirección del proyecto y del producto: PMBOK 8
 
-PMBOK 8 gobierna el proyecto (gobierno, alcance, cronograma, finanzas, interesados y recursos, riesgo) con la adaptación descrita en el [documento de gobierno](../project-management/governance.md); BABOK v3 gobierna los requisitos y RUP la ingeniería. No hay procesos paralelos: cada asunto tiene un artefacto canónico.
+PMBOK 8 gobierna el proyecto (gobierno, alcance, cronograma, finanzas, interesados y recursos, riesgo) con la adaptación descrita en el [documento de gobierno](../project-management/governance.rst); BABOK v3 gobierna los requisitos y RUP la ingeniería. No hay procesos paralelos: cada asunto tiene un artefacto canónico.
 
 | Asunto | Marco | Artefacto |
 |---|---|---|
-| Autoridades, RAM, control de cambios, líneas base, registros y decisiones | PMBOK 8 | [Gobierno](../project-management/governance.md) |
-| EDT y paquetes de trabajo | PMBOK 8 | [Plan de E3, §12](../project-management/iteration-plan-e3.md#12-edt-y-líneas-base) |
-| Riesgos | PMBOK 8 | [Lista de riesgos](../project-management/risk-list.md) |
+| Autoridades, RAM, control de cambios, líneas base, registros y decisiones | PMBOK 8 | [Gobierno](../project-management/governance.rst) |
+| EDT y paquetes de trabajo | PMBOK 8 | [Plan de E3, §12](#project-management-iteration-plan-e3-12-edt-y-lineas-base) |
+| Riesgos | PMBOK 8 | [Lista de riesgos](../project-management/risk-list.rst) |
 | Modelo y caso de negocio, finanzas, hoja de ruta | PMBOK 8, §2.3 (gestión del producto) | [Espacio de producto](../business/business-model-and-case.md) |
 | Requisitos y su aprobación | BABOK v3 | Modelo de requisitos |
 | Análisis, diseño, implementación y pruebas | RUP; Clean Code y principios de nombres | Diseño, ADR, código y pruebas |
@@ -193,6 +193,8 @@ uv run python -m tools.verification.run_checks > checks.log 2>&1; code=$?; tail 
 
 **Incumplimiento histórico corregido:** el commit `46b897e` se publicó con dos líneas de cuerpo de 73 caracteres. La causa comprobada fue doble: no existía ningún hook `commit-msg` (solo los stubs de Git LFS en `.git/hooks`), y el validador se ejecutó como `check_commit_message.py ... | tail -1 && git commit`, de modo que `&&` evaluó el código de `tail`. El commit se conserva sin reescribir; las pruebas negativas de `tests/tools/repository/test_git_hooks.py` demuestran la corrección.
 
+(engineering-development-case-estados-del-producto-cinco-conceptos-distintos)=
+
 ### Estados del producto: cinco conceptos distintos
 
 | Estado | Qué significa | Quién lo establece y con qué evidencia |
@@ -205,6 +207,8 @@ uv run python -m tools.verification.run_checks > checks.log 2>&1; code=$?; tail 
 
 Una prueba no ejecutada nunca cuenta como satisfactoria; se informa como pendiente o no ejecutable, con su motivo.
 
+(engineering-development-case-definicion-de-terminado-por-cambio)=
+
 ### Definición de terminado (por cambio)
 
 - El cambio tiene pruebas escritas antes del código.
@@ -213,6 +217,8 @@ Una prueba no ejecutada nunca cuenta como satisfactoria; se informa como pendien
 - Si el cambio toma una decisión de arquitectura, hay un ADR.
 
 ---
+
+(engineering-development-case-4-descomposicion-del-trabajo)=
 
 ## 4. Descomposición del trabajo
 
@@ -234,7 +240,11 @@ Reglas:
 
 ---
 
+(engineering-development-case-5-roles-y-duracion-de-las-iteraciones)=
+
 ## 5. Roles y duración de las iteraciones
+
+(engineering-development-case-roles)=
 
 ### Roles
 

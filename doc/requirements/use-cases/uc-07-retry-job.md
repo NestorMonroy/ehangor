@@ -5,7 +5,7 @@
 - **Disparador:** el User ve jobs `FAILED` o `CANCELLED` que quiere volver a intentar.
 - **Significativo para la arquitectura:** no (reutiliza las job requests de UC-05 y la reanudación de UC-06)
 - **Estado:** aceptado (Responsable, 2026-11-26). Implementación: los escenarios originales están implementados; los ampliados tienen la marca de su flujo (`[estado: …]`).
-- **Verificación:** escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, [registro](../../project-management/t42-results.md)).
+- **Verificación:** escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, [registro](../../project-management/t42-results.rst)).
 - **Decisiones relacionadas:** [ADR-0010](../../architecture/decisions/adr-0010-sqlite-persistent-queue.md), [ADR-0030](../../architecture/decisions/adr-0030-final-file-ownership-claims.md)
 - **Diseño:** [Parte 2, §2.4 y §4.1](../../architecture/02-flows-persistence-and-operations.md#41-comandos)
 

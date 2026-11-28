@@ -4,7 +4,9 @@
 - **Responsabilidad:** Gestión del producto (decide el Responsable del proyecto).
 - **Estado:** el modelo comercial de §3 está **aprobado**; las condiciones de §4 están **pendientes** y no se completan por deducción. Nada de este documento autoriza implementar anuncios, pagos, licencias, cuentas ni servicios remotos.
 
-Este espacio pertenece a la gestión del producto (PMBOK 8, §2.3): sobrevive a los proyectos y no es el plan de ninguna iteración. Su hoja de ruta está en [product-roadmap.md](../product/product-roadmap.md); el gobierno del proyecto, en [governance.md](../project-management/governance.md).
+Este espacio pertenece a la gestión del producto (PMBOK 8, §2.3): sobrevive a los proyectos y no es el plan de ninguna iteración. Su hoja de ruta está en [product-roadmap.md](../product/product-roadmap.md); el gobierno del proyecto, en [governance.md](../project-management/governance.rst).
+
+(business-business-model-and-case-1-separacion-de-responsabilidades-d-24)=
 
 ## 1. Separación de responsabilidades (D-24)
 
@@ -69,6 +71,8 @@ Conjunto trazable en el [análisis, §17.9](../requirements/requirements-analysi
 
 Ninguna se completa por deducción. No se deduce que la IA sea solo de pago, que la modalidad sin publicidad incluya inferencia remota ilimitada ni que todas las funciones de IA necesiten servicios externos. Ninguna bloquea E3 salvo el punto de extensión de la elegibilidad (plan de E3, §12.4).
 
+(business-business-model-and-case-5-variables-financieras)=
+
 ## 5. Variables financieras
 
 Solo variables, sin importes inventados. Cada una se mide o se fija cuando se decida.
@@ -84,7 +88,7 @@ Solo variables, sin importes inventados. Cada una se mide o se fija cuando se de
 | Coste de distribución de modelos locales (almacenamiento y transferencia) | Alojamiento elegido | D-28 |
 | Coste de soporte por plataforma | Medición posterior | D-27 |
 
-No hay presupuesto aprobado; por eso «Develop Budget» y «Monitor and Control Finances» no aplican todavía ([gobierno, §4.4](../project-management/governance.md#44-finanzas)).
+No hay presupuesto aprobado; por eso «Develop Budget» y «Monitor and Control Finances» no aplican todavía ([gobierno, §4.4](#project-management-governance-44-finanzas)).
 
 (business-business-model-and-case-6-mecanismos-de-cada-canal-documentacion-oficial)=
 
@@ -132,5 +136,5 @@ Las claves de proveedor del User son secretos: se guardan y se representan como 
 | Beneficios esperados | Cualitativos: alcance en móviles, sostenibilidad por ingresos en móviles; no hay cifras |
 | Costes | Variables de §5; ningún importe |
 | Riesgos | R-34 a R-41 (canales, código en tiempo de ejecución, objetivo de API, licencias de modelos, calidad, hardware, mecanismo comercial por canal, privacidad de SDK de anuncios) |
-| Supuestos | [Gobierno, §7.1](../project-management/governance.md#71-supuestos) |
+| Supuestos | [Gobierno, §7.1](#project-management-governance-71-supuestos) |
 | Recomendación | Ninguna todavía: depende de D-25 a D-28. El modelo de §3 ya está aprobado como orientación |

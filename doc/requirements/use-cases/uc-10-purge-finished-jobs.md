@@ -5,7 +5,7 @@
 - **Disparador:** la lista de jobs crece con jobs terminados.
 - **Significativo para la arquitectura:** no
 - **Estado:** aceptado (Responsable, 2026-11-26). Implementación: los escenarios originales están implementados; los ampliados tienen la marca de su flujo (`[estado: …]`).
-- **Verificación:** escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, [registro](../../project-management/t42-results.md)).
+- **Verificación:** escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, [registro](../../project-management/t42-results.rst)).
 - **Ampliaciones aceptadas (instrucción 2.6.0):** A7, propuestas en la 2.5.0; [análisis de requisitos, §15](../requirements-analysis.md#15-descubrimiento-funcional-250).
 - **Decisiones relacionadas:** [ADR-0010](../../architecture/decisions/adr-0010-sqlite-persistent-queue.md) (ids que no se reutilizan), [ADR-0030](../../architecture/decisions/adr-0030-final-file-ownership-claims.md)
 - **Diseño:** [Parte 2, §4.1](../../architecture/02-flows-persistence-and-operations.md#41-comandos)

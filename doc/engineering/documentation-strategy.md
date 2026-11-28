@@ -3,6 +3,8 @@
 - **Responsabilidad:** inventariar el sistema documental de ehangor, fijar la dirección hacia reStructuredText y las condiciones verificables de la transición, y evaluar una organización documental candidata, sin iniciar la conversión.
 - **Estado:** propuesta normativa de la instrucción ehangor 1.1.0 (§46 a §50), 2026-11-27, completada en la 1.1.1 (§43 a §50 y §60 a §63) con la raíz objetivo `doc/` (§8 a §13) y la preparación de la reorganización (§14 a §16), y en la 1.2.0 (§87 a §93) con la evaluación actualizada del §9, las plantillas del §10, las decisiones confirmadas (§17) y la transición en ocho pasos (§18), y en la 1.3.0 (§57 a §62) con el inventario y la línea base recalculados sobre `9f2b0e9` (§1 y §21), las dependencias de rutas (§14), las etiquetas RST (§19) y la matriz con destinos reales (§20); los criterios de representación en RST están en su [estándar](../standards/rst-representation.rst). **Ni la migración física ni la conversión masiva se han iniciado** (la 1.3.0, §50, las autoriza): los documentos Markdown de `docs/source/` son la autoridad hasta que se cumplan las condiciones del §5 y del §16.
 
+(engineering-documentation-strategy-1-inventario-documental)=
+
 ## 1. Inventario documental
 
 **Recalculado en la 1.3.0 (§57)** sobre `9f2b0e9` con `git ls-files docs/source` y los lectores del repositorio; datos completos (clases con la lista de archivos, árbol por directorio, vistas generadas, diagramas) en [`documentation-baseline.json`](../quality/experiments/documentation-baseline.json). Las clasificaciones de autoridad se reutilizan de la [matriz de disposición](document-disposition.md). El inventario de la 1.1.0 (207 Markdown, 7 JSON) queda superado por este.
@@ -89,6 +91,8 @@ Total: 254 archivos versionados en 28 directorios; ninguno sin versionar ni igno
 | Bloques de código | Cercas de tres comillas invertidas | `.. code-block::` |
 
 **Cambio necesario:** separar la lectura (un lector por formato que produzca el mismo modelo: documentos, secciones, tablas, listas, enlaces y etiquetas) de las comprobaciones, que no deben cambiar. Las pruebas actuales (71) se repetirían con documentos RST equivalentes, y la condición de aceptación sería que los dos lectores den las mismas poblaciones sobre el mismo contenido. **No se permite que una población vacía dé un resultado satisfactorio:** desde esta instrucción, el verificador rehúsa con código 2 si no encuentra especificaciones, lo que protege la transición frente a un lector que no reconozca ningún documento RST.
+
+(engineering-documentation-strategy-4-direccion-hacia-restructuredtext)=
 
 ## 4. Dirección hacia reStructuredText
 
@@ -298,6 +302,8 @@ Navegación candidata por necesidad del lector, no por carpeta: cinco `toctree` 
 
 **Criterios de documento no navegable:** (1) fuera de todo `toctree` (la construcción con `-W` ya falla); (2) solo alcanzable con `:hidden:` o `:glob:` sin estar enlazado desde ningún documento; (3) material de terceros sin entrada en el índice de referencias. El (1) ya es ejecutable con la construcción y con `tools/documentation/check_toctree.py`, que también detecta los huérfanos; el (2) y el (3) siguen sin control.
 
+(engineering-documentation-strategy-14-dependencias-de-rutas-111-60)=
+
 ## 14. Dependencias de rutas (1.1.1, §60)
 
 **Recalculado en la 1.3.0 (§59)** sobre `9f2b0e9`, sin limitarse a los literales `docs/source`: también rutas construidas con `Path`, la constante `DOCUMENTATION_ROOT`, `parents[...]`, búsqueda de `pyproject.toml` o `conf.py` en los padres, globs, enlaces relativos que salen de la raíz y órdenes documentadas. Inventario completo, con archivo, líneas, forma, efecto y cambio de cada consumidor, en [`path-dependencies.json`](../quality/experiments/path-dependencies.json) (órdenes de búsqueda incluidas). No hay `Makefile`, `make.bat` ni `.github/`; los ganchos (`.githooks/`, `tools/repository/git_hooks.py`) y el producto (`ehangor/`) no dependen de la ubicación documental.
@@ -350,6 +356,8 @@ Las líneas de este documento cuentan según su texto en `9f2b0e9`.
 
 La disposición de cada documento está en la [matriz de disposición documental](document-disposition.md).
 
+(engineering-documentation-strategy-15-compatibilidad-de-los-verificadores-111-63)=
+
 ## 15. Compatibilidad de los verificadores (1.1.1, §63)
 
 | Mecanismo | Depende de | Debe cambiar antes de adoptar RST en exclusiva |
@@ -378,6 +386,8 @@ Seis clases de cambio, cada una en commits propios y verificables por separado, 
 | 6 | Retirada de autoridades anteriores | Borrar el Markdown convertido; renombrar registros (`final-report.md`) | Condiciones del §5 |
 
 Mezclar 2 y 3 en un commit impediría comprobar que el movimiento no perdió contenido: `git` deja de reconocer el renombrado cuando el contenido cambia a la vez.
+
+(engineering-documentation-strategy-17-decisiones-confirmadas-120-87)=
 
 ## 17. Decisiones confirmadas (1.2.0, §87)
 

@@ -11,6 +11,8 @@ Población: todos los archivos versionados que se ejecutan o que configuran una 
 
 **Regla de conteo.** Un **mecanismo** tiene un punto de entrada propio o lo ejecuta automáticamente otra herramienta (Git, pytest, Sphinx, `run_checks.py`). Un **módulo de apoyo** solo lo importan mecanismos. Con esa regla, en `cf43cf5` había **27 mecanismos** y 2 módulos de apoyo; tras la 1.2.0 había **29 mecanismos** (se añaden `check_compliance.py`, separado del verificador del modelo, y `check_toctree.py`) y **6 módulos de apoyo**. **Corrección (auditoría de la 1.2.1, C3):** la tabla del §3 omitía `tools/documentation/check_toctree.py`, por lo que el recuento publicado era 28; se añade como D2. Tras la 1.2.1 hay **32 mecanismos** (D3 `check_links.py`, V4 `requirements_sources.py` y D4 `check_report_identity.py`) y **16 módulos de apoyo** (se añaden `document_structure.py`, `markdown_reader.py`, `rst_reader.py`, `source_documents.py`, `decision_register.py`, `iteration_plan.py` y los cuatro módulos de la matriz de cumplimiento: `compliance_vocabulary.py`, `compliance_changes.py`, `compliance_criteria.py`, `compliance_metrics.py`). Tras la 1.3.0 hay **37 mecanismos** (D5 `check_diagrams.py`, D6 `render_diagrams.py` y D7 `acquire_plantuml.py`, del agente de diagramas; D8 `convert_markdown.py` y D9 `compare_conversion.py`) y **18 módulos de apoyo** (se añaden `tools/documentation/diagrams/plantuml.py` y `tools/documentation/rst_standard.py`).
 
+(engineering-mechanism-inventory-2-distinciones-conceptuales-31)=
+
 ## 2. Distinciones conceptuales (§31)
 
 | Concepto | Responsabilidad | Ejemplo en ehangor |
@@ -27,6 +29,8 @@ Población: todos los archivos versionados que se ejecutan o que configuran una 
 | State | Situación de una entidad o ejecución | `core.hooksPath` local; `state/` del producto (excluido de Git) |
 
 Un mismo mecanismo puede ser script, ofrecer un comando, actuar como verificador y participar en un gate: `check_compliance.py` es las cuatro cosas. Su ubicación responde a su responsabilidad principal (aquí, gobierno).
+
+(engineering-mechanism-inventory-3-inventario)=
 
 ## 3. Inventario
 
@@ -141,6 +145,8 @@ Módulos de apoyo: `tests/real_environment_guard.py` y `tests/doubles/` (en `cf4
 | C6 | Raíz documental | `docs/build/html` | — | Los de Sphinx | Sitio | 10 en `tests/documentation/` | — | Ver V2 |
 | T1, T2 | Ubicaciones reales del usuario (solo huella) | Temporales | Servidor HTTP local | Sesión fallida si cambian datos reales | Tabla y JSON por población | 4 (`test_real_environment_guard.py`) y 17 (`test_populations.py`) | — | — |
 
+(engineering-mechanism-inventory-5-separacion-de-naturalezas-gestion-operativa-y-persistencia-48-a-50)=
+
 ## 5. Separación de naturalezas, gestión operativa y persistencia (§48 a §50)
 
 | Naturaleza | Contenido en ehangor | Ubicación |
@@ -153,7 +159,7 @@ Módulos de apoyo: `tests/real_environment_guard.py` y `tests/doubles/` (en `cf4
 | Evidencia | Registros de cierre, resultados de experimentos | `doc/quality/experiments/` |
 | Artefactos generados | Secciones entre marcadores, sitio, builds | Secciones comprobadas por V2 y V3; `docs/build/` y `third_party/ffmpeg/<build>/` excluidos |
 
-**Gestión operativa (§49).** Necesidades reales comprobadas: frontera de continuación y pendientes (cubiertas por el [plan de continuidad](../project-management/continuity-plan.md)), coordinación de trabajo paralelo (ramas de [repositorio](../project-management/repository-branches.md)), registro de ejecuciones (registro de V1 y evidencia versionada). No se encontró una necesidad de sesiones, identidad de ejecutores, asignación o recuperación que los mecanismos existentes no cubran; no se crea infraestructura ni `.ehangor/`.
+**Gestión operativa (§49).** Necesidades reales comprobadas: frontera de continuación y pendientes (cubiertas por el [plan de continuidad](../project-management/continuity-plan.rst)), coordinación de trabajo paralelo (ramas de [repositorio](../project-management/repository-branches.rst)), registro de ejecuciones (registro de V1 y evidencia versionada). No se encontró una necesidad de sesiones, identidad de ejecutores, asignación o recuperación que los mecanismos existentes no cubran; no se crea infraestructura ni `.ehangor/`.
 
 | Política (§50) | Qué |
 |---|---|
@@ -165,6 +171,8 @@ Módulos de apoyo: `tests/real_environment_guard.py` y `tests/doubles/` (en `cf4
 | Eliminar tras cualificar | Copias de hooks en `.git/hooks` sustituidas por `core.hooksPath` (las retira `install`) |
 
 Los datos reales del usuario nunca se guardan en el repositorio; la guarda de T1 hace fallar la sesión si una prueba los cambia.
+
+(engineering-mechanism-inventory-6-responsabilidades-mezcladas-35)=
 
 ## 6. Responsabilidades mezcladas (§35)
 
@@ -185,6 +193,8 @@ Criterio: cohesión (una razón de cambio), acoplamiento (qué depende de qué),
 | V1 orquesta y además registra evidencia | El registro describe esa misma ejecución | Cohesionado: se conserva |
 
 Estado de cada hallazgo tras la instrucción 1.2.1, con sus criterios de cohesión: §13.
+
+(engineering-mechanism-inventory-7-matriz-de-disposicion-46)=
 
 ## 7. Matriz de disposición (§46)
 
@@ -211,6 +221,8 @@ Estado de cada hallazgo tras la instrucción 1.2.1, con sus criterios de cohesi�
 | T2 | `tests/command_line/conftest.py` | `PRESERVE` | Igual | — |
 
 Ningún mecanismo se eliminó (`REMOVE`/`ARCHIVE`: ninguno). Mecanismos trasladados: **14** (V1, V2, D1, R1, R2, R3, R4, I1, I2, I3, E1–E4); además, 8 módulos de pruebas de herramientas. Separados: **1 verificador** (V3) y **2 módulos de apoyo** (anclas, secciones generadas).
+
+(engineering-mechanism-inventory-8-responsabilidades-internas-de-checkrequirementsmodelpy-36-a-40)=
 
 ## 8. Responsabilidades internas de `check_requirements_model.py` (§36 a §40)
 
@@ -263,6 +275,8 @@ Preservación demostrada: la salida del verificador sobre el repositorio es idé
 
 Activación demostrada tras un clon limpio (2026-11-27, clon local de la rama en `20a0732`, entorno nuevo): antes de `install`, `check` terminó con 1 y un commit con el mensaje inválido «bad subject.» se creó (código 0); `install` terminó con 0; después, `check` terminó con 0, el mismo mensaje fue rechazado (código 1) y un mensaje válido se aceptó (código 0). La prueba `test_a_clean_clone_validates_nothing_until_it_activates_the_hooks` repite esa demostración en cada ejecución de la suite. **Un clon con hooks copiados antes de la 1.2.0 debe ejecutar `install` una vez**: hasta entonces sus copias llaman a `scripts.git_hooks`, que ya no existe.
 
+(engineering-mechanism-inventory-10-traslados-ejecutados-47)=
+
 ## 10. Traslados ejecutados (§47)
 
 | Paso | Cómo se cumplió |
@@ -282,6 +296,8 @@ Activación demostrada tras un clon limpio (2026-11-27, clon local de la rama en
 | 13. Evidencia | Este documento y los controles de anulación del [modelo de verificación](../quality/verification-model.md#11-infraestructura-de-verificación-120) |
 
 Las pruebas del producto no cambiaron: la población `product` tiene 561 pruebas recogidas, las mismas que en `cf43cf5` (706 − 145 de herramientas y reglas de dependencias).
+
+(engineering-mechanism-inventory-11-pendientes)=
 
 ## 11. Pendientes
 
@@ -336,7 +352,7 @@ Necesitan soporte RST para migrar sin pérdida: todos los de la tabla salvo I1 (
 | Generación de vistas (V2, D1, I1) | Tabla con barras y `list-table`; marcas de los dos formatos; conversión de código, negrita y cursiva | 7 de `test_generated_sections.py`, 3 de equivalencia de vistas, 1 de D1, 1 de I1 | Las referencias se reducen a texto en las celdas | D1 e I1 byte a byte iguales sobre sus datos reales; las tres vistas del modelo, iguales a las publicadas | Determinismo comprobado (dos escrituras iguales) | §11.4 del modelo de verificación | Cualificado |
 | D1 (medición) | Formato y referencias de RST | 1 | `:ref:` no cuenta como referencia entre documentos | Salida idéntica sobre `docs/source` | — | 0/1/2 | Cualificado |
 | Construcción | `.rst` en `conf.py`; raíz `doc` temporal con referencias, navegación, directivas, inclusión, etiquetas, términos, recursos | 10 de construcción RST | No se construye una raíz real en RST | Fixture del modelo | La construcción vigente no cambia (gate `docs`) | Gate `docs` | Cualificado |
-| V3 | Matriz en Markdown o RST por los lectores comunes; vistas en el formato del documento (`2a19894`) | Equivalencia, negativos y controles R19 a R22 en `tests/tools/governance/` ([matriz, §5.4](../project-management/compliance-matrix.md)) | Rehúsa una matriz en dos formatos, en formato no reconocido o con tabla no uniforme; no existe matriz real en RST | Matriz real en Markdown: 543 obligaciones, OK | Misma población y mismos problemas sobre la matriz Markdown | 0/1/2 | Cualificado |
+| V3 | Matriz en Markdown o RST por los lectores comunes; vistas en el formato del documento (`2a19894`) | Equivalencia, negativos y controles R19 a R22 en `tests/tools/governance/` ([matriz, §5.4](../project-management/compliance-matrix.rst)) | Rehúsa una matriz en dos formatos, en formato no reconocido o con tabla no uniforme; no existe matriz real en RST | Matriz real en Markdown: 543 obligaciones, OK | Misma población y mismos problemas sobre la matriz Markdown | 0/1/2 | Cualificado |
 
 Diferencial sobre `docs/source` (2026-11-28, `267451a` frente al árbol de esta rama, script fuera del repositorio): casos de uso con todos sus conteos, flujos pendientes y propuestos, 133 FR con su capacidad, identificadores definidos, duplicados, referencias no definidas, enlaces, trazabilidad, identificadores pendientes, horizontes, filas del plan y del registro, y el texto de las tres vistas: **idénticos**. Única diferencia: las celdas de las tablas de diseño se comparan sin las comillas invertidas del código (texto neutral), sin efecto en ninguna regla. Poblaciones: 43 UC (41 especificaciones), 437 flujos (41 básicos y 396 alternativos o de excepción), 213 pasos, 133 FR, 137 criterios, 55 BR, 76 SUP, 28 D, 42 R.
 

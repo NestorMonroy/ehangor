@@ -3,6 +3,8 @@
 - **Responsabilidad:** las dependencias externas que ehangor usa realmente: qué son, de dónde salen, cómo se verifican y qué capacidad aportan.
 - **Estado:** registro de la instrucción ehangor 1.0.0 (§67 a §72), comprobado el 2026-11-27 contra `uv.lock`, el manifiesto de ffmpeg y el entorno de desarrollo (Linux x86_64).
 
+(engineering-dependency-register-1-registro)=
+
 ## 1. Registro
 
 | Dependencia | Naturaleza | Versión | Procedencia | Plataforma y arquitectura | Licencia | Integridad | Descubrimiento | Capacidad requerida | Pruebas | Restricciones |
@@ -21,6 +23,8 @@
 
 Las herramientas de desarrollo (Ruff, mypy, import-linter, pytest, Sphinx, Furo, MyST, sphinxcontrib-mermaid) están fijadas en `uv.lock` por los grupos `dev` y `docs`; no las usa el producto.
 
+(engineering-dependency-register-2-equivalencia-de-ffmpeg-72)=
+
 ## 2. Equivalencia de ffmpeg (§72)
 
 | Comprobación | Linux (este entorno) | Windows |
@@ -36,6 +40,8 @@ Las herramientas de desarrollo (Ruff, mypy, import-linter, pytest, Sphinx, Furo,
 
 **Declaración:** no hubo un entorno Windows real en esta instrucción. Las pruebas de Linux usan otro ffmpeg (6.1.1, del sistema) y no son evidencia del comportamiento de la build de Windows.
 
+(engineering-dependency-register-3-pendiente-de-cualificacion)=
+
 ## 3. Pendiente de cualificación
 
 | Elemento | Pendiente | Asociado a |
@@ -45,6 +51,8 @@ Las herramientas de desarrollo (Ruff, mypy, import-linter, pytest, Sphinx, Furo,
 | yt-dlp, yt-dlp-ejs, deno | Actualización controlada y reversible | UC-27, BR-44, D-8 |
 | Firma de los binarios | Los binarios que el proyecto ejecuta no están firmados | ADR-0026 |
 | Plataformas móviles | Disponibilidad de ffmpeg y de un intérprete | H3, H4; diseño, Parte 3, §18.9 |
+
+(engineering-dependency-register-4-estado-de-ffmpeg-110)=
 
 ## 4. Estado de ffmpeg (1.1.0)
 

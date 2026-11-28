@@ -51,6 +51,8 @@
 | Usuario final | Descargar sin perder trabajo ni configurar herramientas | Instalar con uv y usar la línea de comandos |
 | Autor y mantenedor | Diseño limpio, modular y documentado; actualizar yt-dlp y ffmpeg de forma controlada | Desarrollar, decidir (ADR) y publicar |
 
+(product-vision-4-capacidades-del-producto)=
+
 ## 4. Capacidades del producto
 
 Formulación del alcance: **administrar de manera persistente, configurable, segura, recuperable y eficiente la obtención de contenidos multimedia y de su información complementaria, mediante una cola de trabajos que admite operaciones individuales, por lotes y desatendidas.** El Responsable aceptó el alcance de los 26 casos de uso de la tabla (2026-11-26). La aceptación no implica que estén implementados: el estado de cada uno está en el [modelo](../requirements/use-case-model.md#4-casos-de-uso), y las soluciones técnicas, en el [análisis, §9](../requirements/requirements-analysis.md#9-decisiones).

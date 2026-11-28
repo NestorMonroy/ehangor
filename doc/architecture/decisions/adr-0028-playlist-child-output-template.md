@@ -2,7 +2,7 @@
 
 - **Estado:** Aceptada
 - **Fecha:** 2026-11-23
-- **Decisión pendiente que resuelve:** D3 del [plan de E2](../../project-management/iteration-plan-e2.md#49-decisiones-pendientes-del-responsable)
+- **Decisión pendiente que resuelve:** D3 del [plan de E2](#project-management-iteration-plan-e2-49-decisiones-pendientes-del-responsable)
 - **Sustituye en parte:** el valor de `playlist_output_template` del [diseño, Parte 2](../02-flows-persistence-and-operations.md), que pasa a ser una regla y no un ajuste
 
 ## Contexto

@@ -57,6 +57,8 @@ Linux 6.18, Python 3.13.18. Datos completos en [`t33-linux-results.json`](t33-li
 
 Tras la ejecución no quedó ningún proceso del experimento.
 
+(quality-experiments-t33-process-tree-termination-resultados-en-windows)=
+
 ## Resultados en Windows
 
 **Primera ejecución: campaña T42, `t42-candidate-1`, 2026-11-25** (Windows 11 Home 10.0.26200, Python 3.12.13; JSON en [`t33-windows-results-candidate-1.json`](t33-windows-results-candidate-1.json)).
@@ -81,7 +83,7 @@ Los `ERROR` son `PermissionError` al borrar la carpeta temporal: en Windows, `Te
 | `main_process_killed` | todos vivos ✔ | todos vivos ✔ | **ninguno** ✔ |
 | `terminate_tree`, asignación tardía | — | — | hijo y nieto vivos ✔ (el control) |
 
-**Antes de la campaña: se ejecuta en la campaña final de validación en Windows** ([plan de E2, §7](../../project-management/iteration-plan-e2.md#7-campaña-final-de-validación-en-windows)). Los resultados de Linux no son evidencia para Windows. Pegar aquí la tabla que escribe el script y guardar el JSON junto a este documento. Lo que D1 necesita confirmar:
+**Antes de la campaña: se ejecuta en la campaña final de validación en Windows** ([plan de E2, §7](#project-management-iteration-plan-e2-7-campana-final-de-validacion-en-windows)). Los resultados de Linux no son evidencia para Windows. Pegar aquí la tabla que escribe el script y guardar el JSON junto a este documento. Lo que D1 necesita confirmar:
 
 | Escenario | `worker_kill_only` | `taskkill_tree` | `job_object` |
 |---|---|---|---|
