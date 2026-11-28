@@ -158,6 +158,7 @@ def test_the_docs_gate_checks_links_disposition_and_reports_before_building() ->
         "tools.documentation.check_report_identity",
     ):
         assert modules.count(module) == 1
+    assert "--check-output" in run_checks.DISPOSITION_COMMAND
     assert "--output" not in run_checks.DISPOSITION_COMMAND
 
 

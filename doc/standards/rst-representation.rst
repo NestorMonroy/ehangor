@@ -437,7 +437,7 @@ Desde la 1.2.1, ``source_suffix`` de ``conf.py`` admite ``.md`` y ``.rst``, la c
      - 178 documentos propios en RST en ``0e2f2e1``: referencias escritas por el convertidor (``:ref:`` con etiqueta explícita, ``:doc:``); revisión por muestreo de las auditorías por lotes
    * - R6
      - El lector encuentra las tablas leídas en ``list-table``
-     - Automática integrada (parcial: tablas de secciones generadas) + equivalencia al convertir para los catálogos
+     - Automática integrada (parcial: tablas de secciones generadas) + equivalencia al convertir para los catálogos + revisión semántica (tablas de catálogo fuera de marcas)
      - ``check_links.py`` (``rst_standard.py``); ``compare_conversion.py``
      - 178 documentos propios en RST en ``0e2f2e1``: 0 problemas; comparación de la conversión ``EQUIVALENT``
    * - R7
@@ -447,7 +447,7 @@ Desde la 1.2.1, ``source_suffix`` de ``conf.py`` admite ``.md`` y ``.rst``, la c
      - 178 documentos propios en RST en ``0e2f2e1``: ningún ``include`` de documentos propios fuera de lo permitido (revisión de las auditorías por lotes)
    * - R8
      - El diagrama tiene su fuente junto a él
-     - Revisión semántica
+     - Revisión semántica (fuente junto al diagrama); automática integrada para las fuentes PlantUML (``check_diagrams`` en el gate ``docs``)
      - Revisión; ``tools.documentation.diagrams.check_diagrams`` (gate ``docs``) para PlantUML
      - 22 bloques Mermaid en 10 documentos con su fuente; 0 fuentes PlantUML (``check_diagrams``: 0 problemas)
    * - R9
@@ -486,4 +486,4 @@ Desde la 1.2.1, ``source_suffix`` de ``conf.py`` admite ``.md`` y ``.rst``, la c
      - ``check_links.py`` (``rst_standard.py``)
      - 178 documentos propios en RST en ``0e2f2e1``: 0 tablas de rejilla
 
-**Recuento:** 15 condiciones (13 de la 1.2.0 más R14 y R15), medido sobre el código integrado en ``0e2f2e1`` (1.3.0). Por clase (una condición mixta cuenta en cada clase que la verifica): automática integrada 10 (R1, R2, R3, R4, R6, R9, R10, R11, R12, R15), automática bajo demanda 0, automática al convertir o candidata 3 (R10 para la unicidad del glosario, R12 para documentos no leídos por un verificador, R14 al convertir), revisión semántica 10 (R2, R3, R5, R6, R7, R8, R9, R11, R13, R14), evidencia experimental 0, aprobación 0, externa 0. Diferencias con la 1.2.1: R1, R2, R3, R6 y R15 pasan a automática integrada con ``rst_standard.py``; R14 pasa a automática al convertir; R2, R6 y R14 añaden revisión semántica; R8 deja de estar pendiente de DN-08.
+**Recuento:** 15 condiciones (13 de la 1.2.0 más R14 y R15), medido sobre el código integrado en ``0e2f2e1`` (1.3.0). Por clase (una condición mixta cuenta en cada clase que la verifica): automática integrada 11 (R1, R2, R3, R4, R6, R8, R9, R10, R11, R12, R15), automática bajo demanda 0, automática candidata 3 (incluye la comprobación al convertir) (R10 para la unicidad del glosario, R12 para documentos no leídos por un verificador, R14 al convertir), revisión semántica 10 (R2, R3, R5, R6, R7, R8, R9, R11, R13, R14), evidencia experimental 0, aprobación 0, externa 0. Diferencias con la 1.2.1: R1, R2, R3, R6 y R15 pasan a automática integrada con ``rst_standard.py``; R14 pasa a automática al convertir; R2, R6 y R14 añaden revisión semántica; R8 deja de estar pendiente de DN-08 y su parte PlantUML es automática integrada.
