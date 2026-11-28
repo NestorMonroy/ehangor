@@ -69,3 +69,15 @@ grep -c '^### D-' docs/source/requirements/requirements-analysis.md
 | Registro | 28 filas: Aprobada 24, Pendiente 4 | Conforme (verificado) |
 | D-1 a D-21 | Fila en la tabla del §9.1 (21) y detalle en negrita en el §9.2 (21), sin encabezado `### D-n` | Estructura distinta de la plantilla: la información existe repartida entre tabla y detalle |
 | D-22 a D-28 | Encabezado `### D-n` (7) con un párrafo y el estado en la prosa; D-22 a D-24 dicen «resuelta» y el registro «Aprobada» | **No conforme** en el vocabulario del estado; sin alternativas en lista |
+
+**Verificación de la 1.2.1** (2026-11-28). Mediciones repetidas: registro con 28 filas (Aprobada 24, Pendiente 4); 7 encabezados `### D-n`. Casos por clase:
+
+| Clase de caso | Caso | Resultado | Cómo se decide |
+|---|---|---|---|
+| Conforme | D-16 | Conforme (repartida entre tabla y detalle) | Revisión y verificador |
+| Contraejemplo | ADR-0030: decisión técnica | Fuera de alcance de la plantilla (formato de su registro) | Revisión |
+| Campo ausente | D-22 a D-28 sin alternativas en lista | **No conforme** | Revisión |
+| Estado incorrecto | D-22 a D-24 «resuelta» en la prosa frente a «Aprobada» en el registro | **No conforme** en la definición; el registro es conforme | Automático para el registro (`test_the_decision_register_lists_each_decision_once_with_a_known_state`); la prosa, revisión |
+| Relación inválida | Una `D-n` citada que no existe | Rechazada | Automático (existencia) |
+| Identificador incorrecto | `D-07` con cero a la izquierda, o una `D-n` ya usada | Rechazado por la regla del campo (sin ceros, no reutilizada) | Revisión: el verificador comprueba que cada `D-n` definida tenga fila y cada citada exista, no la forma del número (**control propuesto**) |
+| Condición incompleta | Resolución que elige tecnología | Rechazada (campo «Resolución funcional») | Revisión; [gobierno, §9](../../project-management/governance.md#9-control-semántico-de-las-decisiones-significativas) |
