@@ -75,8 +75,9 @@ NEEDS_TARGET = {
     "REPLACE",
 }
 # Conversión de formato del documento (estrategia documental, §20): CONVERT
-# pasa un Markdown a RST (destino `.rst`); NONE conserva el sufijo.
-CONVERSIONS = ("CONVERT", "NONE")
+# pasa un Markdown a RST (destino `.rst`); CONVERTED registra que la conversión
+# ya se hizo (origen y destino `.rst`); NONE conserva el sufijo.
+CONVERSIONS = ("CONVERT", "CONVERTED", "NONE")
 REQUIRED = ("responsibility", "authority", "state", "justification", "tests")
 FORMATS = {
     ".md": "Markdown",
@@ -224,6 +225,9 @@ def conversion_problems(row: Mapping[str, str | None]) -> list[str]:
     if conversion == "CONVERT":
         if source != ".md" or target is None or target.suffix != ".rst":
             return [f"CONVERT needs a Markdown source and an .rst target: {path}"]
+    elif conversion == "CONVERTED":
+        if source != ".rst" or target is None or target.suffix != ".rst":
+            return [f"CONVERTED needs an .rst document and target: {path}"]
     elif target is not None and target.suffix and target.suffix != source:
         return [f"NONE keeps the suffix {source}: {path}"]
     return []

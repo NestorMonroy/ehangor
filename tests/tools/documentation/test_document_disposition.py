@@ -229,6 +229,7 @@ def test_rst_documents_are_measured_with_their_references(tmp_path: Path) -> Non
         ("CONVERT", "doc/index.md", "CONVERT", "CONVERT needs a Markdown source"),
         ("CONVERT", "", "CONVERT", "CONVERT without target: index.md"),
         ("MOVE", "doc/index.md", "MAYBE", "unknown conversion 'MAYBE': index.md"),
+        ("CONVERT", "doc/index.rst", "CONVERTED", "CONVERTED needs an .rst document"),
     ],
 )
 def test_the_conversion_must_agree_with_the_target(
@@ -260,3 +261,20 @@ def test_the_view_shows_the_conversion(repository: Path, tmp_path: Path) -> None
     text = output.read_text("utf-8")
     assert "| Conversión |" in text
     assert "| `doc/index.rst` | `CONVERT` |" in text
+
+
+def test_a_converted_document_is_listed_by_its_rst_path(tmp_path: Path) -> None:
+    root = tmp_path / "repository"
+    for name, text in {
+        "doc/index.rst": "======\nInicio\n======\n",
+        "README.md": "# Proyecto\n\n[Inicio](doc/index.rst)\n",
+    }.items():
+        (root / name).parent.mkdir(parents=True, exist_ok=True)
+        (root / name).write_text(text, "utf-8")
+    subprocess.run(["git", "init", "-q", str(root)], check=True)
+    subprocess.run(["git", "-C", str(root), "add", "."], check=True)
+    rows = [row("index.rst", "CONVERT", "doc/index.rst", "CONVERTED")]
+
+    result = run(root, write_data(tmp_path / "d.csv", rows), None, "--root", "doc")
+
+    assert result.returncode == 0, result.stdout
