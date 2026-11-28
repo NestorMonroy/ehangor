@@ -1,0 +1,121 @@
+@startuml
+' Modelo de casos de uso, §3 Diagrama: los 38 casos de uso aceptados; los
+' candidatos (§4.3) no aparecen. Fondo resaltado: significativo para la
+' arquitectura (columna «Arquitectura» de §4); borde discontinuo: sin
+' implementar o implementado en parte (columna «Estado» de §4). El Programa
+' cliente usa los mismos casos de uso que el User y no se dibuja.
+skinparam shadowing false
+skinparam usecase {
+  BackgroundColor<<significant>> #DCE8FB
+  BorderColor<<significant>> #1E3A8A
+  BorderStyle<<pending>> dashed
+  BorderColor<<pending>> #475569
+  FontColor<<pending>> #334155
+  BackgroundColor<<significantPending>> #DCE8FB
+  BorderColor<<significantPending>> #1E3A8A
+  BorderStyle<<significantPending>> dashed
+}
+skinparam actor {
+  BorderColor<<external>> #64748B
+  FontColor<<external>> #475569
+}
+hide stereotype
+left to right direction
+
+actor "User" as User
+actor "Media site" as MediaSite <<external>>
+actor "Mantenedor" as Maintainer <<external>>
+
+legend right
+  Fondo resaltado: significativo para la arquitectura
+  Borde discontinuo: sin implementar o implementado en parte
+endlegend
+
+rectangle "ehangor" {
+  usecase "UC-01 Install and verify environment" as InstallAndVerify <<significant>>
+  usecase "UC-15 Inspect media before enqueueing" as InspectMedia <<pending>>
+  usecase "UC-02 Enqueue media" as EnqueueMedia <<significant>>
+  usecase "UC-03 Download single media" as DownloadSingleMedia <<significant>>
+  usecase "UC-04 Expand playlist" as ExpandPlaylist <<significant>>
+  usecase "UC-05 Cancel job" as CancelJob <<significant>>
+  usecase "UC-06 Recover and resume queue" as RecoverAndResume <<significant>>
+  usecase "UC-07 Retry job" as RetryJob
+  usecase "UC-08 List jobs" as ListJobs
+  usecase "UC-09 Show job" as ShowJob
+  usecase "UC-10 Purge finished jobs" as PurgeFinishedJobs
+  usecase "UC-11 Preserve jobs under external conditions" as PreserveJobs <<significantPending>>
+  usecase "UC-17 Preserve work under storage failures" as PreserveStorage <<significantPending>>
+  usecase "UC-14 Control queue execution" as ControlQueue <<pending>>
+  usecase "UC-16 Prepare a diagnostic report" as DiagnosticReport <<pending>>
+  usecase "UC-18 Manage download profiles" as DownloadProfiles <<pending>>
+  usecase "UC-19 Manage authorized access profiles" as AccessProfiles <<significantPending>>
+  usecase "UC-20 Manage application configuration" as Configuration <<pending>>
+  usecase "UC-21 Schedule queue execution" as Schedule <<significantPending>>
+  usecase "UC-22 Export and import queue" as ExportImport <<significantPending>>
+  usecase "UC-23 Back up and restore queue" as BackupRestore <<significantPending>>
+  usecase "UC-24 Retrieve supplementary information" as SupplementaryInfo <<significantPending>>
+  usecase "UC-25 Manage downloaded media" as ManageMedia <<significantPending>>
+  usecase "UC-26 Verify downloaded media" as VerifyMedia <<pending>>
+  usecase "UC-27 Manage media dependencies" as Dependencies <<significantPending>>
+  usecase "UC-28 Receive operational notifications" as Notifications <<pending>>
+  usecase "UC-29 Modify unfinished jobs" as ModifyJobs <<significantPending>>
+  usecase "UC-30 Manage content subscriptions" as Subscriptions <<significantPending>>
+  usecase "UC-31 Retrieve new content" as NewContent <<significantPending>>
+  usecase "UC-32 Update the application" as UpdateApplication <<significantPending>>
+  usecase "UC-33 Transcribe media" as Transcribe <<significantPending>>
+  usecase "UC-34 Translate a transcript" as Translate <<significantPending>>
+  usecase "UC-35 Summarize media content" as Summarize <<significantPending>>
+  usecase "UC-36 Generate subtitles" as Subtitles <<pending>>
+  usecase "UC-37 Generate speech" as Speech <<significantPending>>
+  usecase "UC-38 Dub media" as Dub <<significantPending>>
+  usecase "UC-39 Manage inference models" as Models <<significantPending>>
+  usecase "UC-40 Manage media collections" as Collections <<significantPending>>
+}
+
+User --> InstallAndVerify
+User --> InspectMedia
+User --> EnqueueMedia
+User --> DownloadSingleMedia
+User --> ExpandPlaylist
+User --> CancelJob
+User --> RecoverAndResume
+User --> RetryJob
+User --> ListJobs
+User --> ShowJob
+User --> PurgeFinishedJobs
+User --> ControlQueue
+User --> DiagnosticReport
+User --> DownloadProfiles
+User --> AccessProfiles
+User --> Configuration
+User --> Schedule
+User --> ExportImport
+User --> BackupRestore
+User --> SupplementaryInfo
+User --> ManageMedia
+User --> VerifyMedia
+User --> Dependencies
+User --> Notifications
+User --> ModifyJobs
+User --> Subscriptions
+User --> NewContent
+User --> UpdateApplication
+NewContent --> MediaSite
+User --> Transcribe
+User --> Translate
+User --> Summarize
+User --> Subtitles
+User --> Speech
+User --> Dub
+User --> Models
+User --> Collections
+SupplementaryInfo --> MediaSite
+InspectMedia --> MediaSite
+DownloadSingleMedia --> MediaSite
+ExpandPlaylist --> MediaSite
+PreserveJobs .> DownloadSingleMedia : <<extend>>
+PreserveJobs .> ExpandPlaylist : <<extend>>
+PreserveStorage .> DownloadSingleMedia : <<extend>>
+PreserveStorage .> ExpandPlaylist : <<extend>>
+DiagnosticReport --> Maintainer
+@enduml
