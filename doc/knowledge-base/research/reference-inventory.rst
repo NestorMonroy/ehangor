@@ -5,7 +5,7 @@ Inventario de referencias
 =========================
 
 :Responsabilidad: identificar el conocimiento externo del que dependen los artefactos de ehangor, con su procedencia y sus condiciones de uso.
-:Estado: inventario de la instrucción ehangor 1.0.0; actualizado en la 1.2.0 (§18 y §19) con la naturaleza de Thyrox y la distinción entre Sphinx como herramienta y como referencia, en la 1.3.0 (§38, §39 y §45) con la disposición vigente de reutilización, y en la 1.4.0 (§116 a §124) con el estado comprobado de cada referencia de producto, su uso en el análisis del negocio y del dominio y la extensión de la disposición a todas las referencias (abajo); y en la 1.4.1 (§13, §14, §17 y §146) con la recuperación exhaustiva de ``/tmp``, una ficha de veinte campos por referencia organizada en siete clases, las referencias inaccesibles, la deriva comprobada y las métricas de referencias. Toda referencia es fuente de conocimiento; su naturaleza de referencia no implica una dependencia instalada (:ref:`investigación externa, §9 <knowledge-base-methodology-external-research-9-naturaleza-comun-de-las-referencias-120-19>`).
+:Estado: inventario de la instrucción ehangor 1.0.0; actualizado en la 1.2.0 (§18 y §19) con la naturaleza de Thyrox y la distinción entre Sphinx como herramienta y como referencia, en la 1.3.0 (§38, §39 y §45) con la disposición vigente de reutilización, y en la 1.4.0 (§116 a §124) con el estado comprobado de cada referencia de producto, su uso en el análisis del negocio y del dominio y la extensión de la disposición a todas las referencias (abajo); y en la 1.4.1 (§13, §14, §17 y §146) con la recuperación exhaustiva de ``/tmp``, una ficha de veinte campos por referencia organizada en siete clases, las referencias inaccesibles, la deriva comprobada y las métricas de referencias; y en la 1.4.2 (§12 a §14, §144, §145 y §174) con las referencias de la investigación diferencial de Off Grid AI, SmolChat-Android, recuperación, voz y cualificación verificadas contra su clon (commit y, cuando es pertinente, árbol), los corpus de evaluación, las licencias verificadas por componente, las modalidades de reutilización por licencia y las métricas de la 1.4.2. Toda referencia es fuente de conocimiento; su naturaleza de referencia no implica una dependencia instalada (:ref:`investigación externa, §9 <knowledge-base-methodology-external-research-9-naturaleza-comun-de-las-referencias-120-19>`).
 
 .. list-table::
    :header-rows: 1
@@ -236,6 +236,8 @@ Desde la instrucción 1.3.0 (§36 a §39) rige esta disposición, que sustituye 
      - ``UNLICENSED``, la falta de ``LICENSE``, GPL, AGPL o LGPL no son motivo automático para detener una investigación ni descartar un repositorio: una restricción concreta se individualiza (componente, operación afectada, alcance, alternativa permitida) y la responsabilidad se satisface por una vía permitida, incluida una implementación propia fundamentada
    * - Procedimiento previo a implementar (1.4.0, §117, §121 y §122)
      - Comprobar el mecanismo equivalente en ehangor; investigar implementaciones **y pruebas** de las referencias (contrato, *fixtures*, casos límite, defectos y correcciones); evaluar traslado y adaptación; preservar la procedencia; cualificar el resultado sin depender de la referencia
+   * - Instrucción 1.4.2 (§144 y §145)
+     - Durante la 1.4.2 no se copia código de productos externos. Las licencias se verifican por componente y no se extienden de la referencia a sus dependencias, binarios ni modelos; las modalidades permitidas por clase de licencia y sus alternativas están en «Modalidades de reutilización por licencia», abajo. Una restricción no abandona la necesidad: se busca la modalidad o la alternativa permitida
 
 Recuperación del entorno local (1.4.1, §13)
 -------------------------------------------
@@ -288,6 +290,58 @@ Inspección del 2026-11-29 de todo ``/tmp``, no de una lista: se buscaron direct
 
 Las 13 referencias del §13 existen en la ubicación prevista; tres no son repositorios Git: GreenTuber (APK), ``ytdlp-new`` (distribución fuente) y ``yt-dlp-gui-clone`` (espacio sin Git propio que contiene tres clones). ``ref141`` contiene 45 repositorios (44 referencias distintas y un clon completo duplicado de whisper.cpp) adquiridos en esta ejecución por los agentes de investigación; los 3,5 GB que ocupa se deben sobre todo a ``edge-llm-bench`` (945 MB de registros en bruto).
 
+Recuperación y adquisiciones de la 1.4.2 (§12 y §13)
+----------------------------------------------------
+
+Comprobado el 2026-11-29. Las copias de la 1.4.1 (``/tmp/ref141``, ``/tmp/VoiceBlueprintPro``, ``/tmp/Electron-Cash``, ``/tmp/libvlcsharp``, ``/tmp/vlc-android`` y las demás de la tabla anterior) siguen en su ubicación, limpias y en el commit inventariado. **OGAM y SmolChat-Android no se volvieron a clonar** (§13): ``/tmp/ref141/OGAM`` y ``/tmp/ref141/SmolChat-Android`` son clones superficiales completos (sin *sparse*) y bastaron, salvo en lo que exigía otra revisión u otro repositorio, que se adquirió en ``/tmp/ref142`` con la justificación de esta tabla. Ninguna copia anterior se modificó ni se actualizó.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Copia en ``/tmp/ref142``
+     - Commit (árbol)
+     - Forma y tamaño
+     - Justificación de la adquisición
+     - Referencia del inventario
+   * - ``ogam-desktop``
+     - ``fe1b086f7cb9855928287dd056614c59d5c9537d`` (``6f885c17fd8ebac1ce21403f2d3527b7d6df91f9``)
+     - Superficial; 1,3 GB (capturas en ``docs/`` y ``e2e/``; supera el presupuesto orientativo y no se borra)
+     - Aplicación de escritorio de Off Grid AI (§20): no estaba en ``/tmp``
+     - Off Grid AI Desktop (referencia nueva)
+   * - ``ogam-history``
+     - ``25ed01f844eb7dbf1ff8cb2a267862e40e2b7b90`` (``4a7b299efe5490a8c035403dfba3bc413be1c423``)
+     - *Bare* con ``--filter=tree:0``: solo commits (7488); 3,9 MB
+     - Fechar la evolución de las descargas (§47): el clon superficial no tiene historial
+     - Off Grid AI (segunda copia, misma revisión)
+   * - ``llama.cpp-0ec4027``
+     - ``0ec4027a2a0183de87c007069adddc06e665f7de`` (``98da7d38716c646aa2a0f7bc97ddd00bd9bd137d``)
+     - ``fetch --depth 1`` del commit del submódulo; 223 MB
+     - Es la revisión que fija SmolChat-Android; ``/tmp/ref141/llama.cpp`` está en ``918fe46`` y sin blobs (``blob:none``)
+     - llama.cpp (segunda revisión)
+   * - ``cpu_features-4539c9b``
+     - ``4539c9bfc334f65acdf9db346a7411b789bd542a`` (``f2beff59b7b1233dc1f81a2c53a43fa94681d7e2``)
+     - Superficial; 1,4 MB
+     - Submódulo de SmolChat-Android no inicializado (§65)
+     - cpu_features (referencia nueva)
+   * - ``moonshine``
+     - ``d8d8fa29d05ca67441a7719e70099f9f48917a93`` (``5263a2456cfdf9ffad930a552c5c018c10b9b48f``)
+     - Superficial; 275 MB
+     - Moonshine ASR (§81, §102): no estaba en ``/tmp``
+     - Moonshine (referencia nueva)
+   * - ``Android-Document-QA``
+     - ``e9d340357fae749134fd9443a5921e1a1add305a`` (``fbe2ecb12434093b3c10b8e75879aa15e8259a39``)
+     - Superficial; 193 MB (incluye un ONNX de 90 MB)
+     - Referencia adicional de SmolChat (§91): RAG en Android
+     - Android-Document-QA (referencia nueva)
+   * - ``Sentence-Embeddings-Android``
+     - ``3945171c033e9369f340bed1b82aa118ac4f0dda`` (``d6cee867e799bbb62bddbbf951f5387e2c6e94f8``)
+     - Superficial; 89 MB
+     - Referencia adicional de SmolChat (§91): codificadores de embeddings
+     - Sentence-Embeddings-Android (referencia nueva)
+
+Otras adquisiciones sin clon: CLIP-Android, Segment-Anything-Android y Depth-Anything-Android se identificaron con ``git ls-remote`` y su ``README.md`` y ``LICENSE`` leídos en el commit fijado (§91, solo aplicabilidad); los corpus de evaluación, con la API y las fichas de Hugging Face y las páginas oficiales, sin descargar los corpus (las copias de las fichas están en ``/tmp/exp142/qualification``); los pesos de modelos, solo los autorizados al frente de voz, con su SHA-256 en su autoridad. Los repositorios privados que piden credenciales a ``git ls-remote`` (``off-grid-ai/shared`` y ``off-grid-ai/mobile-pro``, comprobados; ``desktop-pro``, ``operator-ui`` y ``executorch-speech``, citados por el escritorio) son una limitación concreta de Off Grid AI, no referencias aparte (tabla de inaccesibles).
+
 Clases de referencias y lectura de las fichas (1.4.1, §14)
 ----------------------------------------------------------
 
@@ -303,7 +357,14 @@ Reglas de lectura:
 - La identidad de una referencia es su URL de origen más su commit completo (o su versión y SHA-256 si no hay Git): la copia local puede desaparecer sin perderla (§14 y §17). Para recuperar una revisión basta ``git clone <URL>`` y ``git checkout <commit>``; los clones superficiales se recuperan con ``git fetch --depth 1 origin <commit>``.
 - La disponibilidad de pruebas cuenta rutas de prueba por su nombre; no afirma que se hayan ejecutado. Las únicas ejecuciones son las de los experimentos citados en cada autoridad.
 - La licencia se lee del archivo del propio repositorio o de la autoridad que la verificó; si un componente (pesos, binarios, datos, módulo) tiene otra, se indica. Una licencia recíproca, la falta de licencia o una licencia comercial no detienen la investigación (1.4.0, §116 a §120): delimitan qué se puede incorporar.
-- «Profundidad en la 1.4.1»: *profunda* (prioridad de nivel 1 o ficha profunda en su autoridad), *especializada* (nivel 2), *comparativa* (nivel 3), *registro* (conocimiento anterior sin investigación nueva) o *inaccesible o no verificada*.
+- «Profundidad (1.4.1; 1.4.2)»: *profunda* (prioridad de nivel 1 o ficha profunda en su autoridad), *especializada* (nivel 2), *comparativa* (nivel 3), *registro* (conocimiento anterior sin investigación nueva) o *inaccesible o no verificada*. Un valor sin versión es el de la 1.4.1; lo añadido en la 1.4.2 lleva «(1.4.2)». La 1.4.2 añade *solo aplicabilidad*: identidad y README leídos para decidir si la referencia responde a alguna necesidad, sin investigar su código.
+
+Reglas añadidas en la 1.4.2 (§14):
+
+- **Commit y árbol.** El commit es el objeto que identifica una revisión; el árbol (``git rev-parse <commit>^{tree}``) es el contenido de esa revisión. Cuando una ficha de la 1.4.2 registra ambos, la columna «Rama y commit» los escribe como «(commit; árbol ``…``)». La instrucción 1.4.2 llamó «árbol» a ``25ed01f…`` (OGAM) y a ``af1ad0a…`` (SmolChat-Android): son commits; sus árboles son ``4a7b299e…`` y ``b7d2e3c1…``.
+- **Submódulos y dependencias.** La columna «Árbol y profundidad» registra los submódulos (``gitlink``) con su commit fijado y si están accesibles; «Código, documentación y pruebas» registra las dependencias pertinentes con su versión declarada.
+- **Varias copias de una referencia.** Una segunda copia o una segunda revisión del mismo proyecto no es otra referencia: se añade a su ficha (como ya ocurría con omnivoice.cpp o Thyrox) y cuenta como repositorio o revisión adicional en las métricas.
+- **Verificación.** Toda fila añadida o modificada en la 1.4.2 se comprobó el 2026-11-29 contra la copia local (``git remote get-url origin``, ``git rev-parse HEAD``, ``HEAD^{tree}``, ``git status --porcelain`` vacío) o, sin copia, con ``git ls-remote`` y el archivo leído en el commit fijado; la licencia se leyó del ``LICENSE``, ``NOTICE``, manifiesto o ficha correspondiente (§144), no de la propuesta del frente que la investigó.
 
 Metodología, ingeniería y documentación (1.4.1)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -408,11 +469,11 @@ Metodología, ingeniería y documentación (1.4.1)
      - —
      - Páginas web
      - Términos del sitio
-   * - **Documentación oficial de plataformas y tiendas**. Google Play, App Store, Microsoft Store; en la 1.4.1 también Android (servicios en primer plano, 16 KB), Apple (``BGContinuedProcessingTask``, guías 2.5.2) y Windows (MSIX)
+   * - **Documentación oficial de plataformas y tiendas**. Google Play, App Store, Microsoft Store; en la 1.4.1 también Android (servicios en primer plano, 16 KB), Apple (``BGContinuedProcessingTask``, guías 2.5.2) y Windows (MSIX); en la 1.4.2 también Android (``ActivityManager.MemoryInfo``, gestión de memoria, límites de servicios en primer plano y sus tipos, ``WakeLock``, *wake locks* excesivos de Android vitals), Apple (``os_proc_available_memory``), páginas de manual de Linux (``proc_pid_smaps(5)``, ``mlock(2)``) y la documentación de CORS de Ktor
      - Sitios oficiales citados en cada tabla de la autoridad
      - Sin copia local
      - —
-     - Consultada en su fecha (1.4.0; 2026-11-29 en la 1.4.1)
+     - Consultada en su fecha (1.4.0; 2026-11-29 en la 1.4.1 y en la 1.4.2)
      - —
      - Páginas web
      - Términos de cada sitio
@@ -436,7 +497,7 @@ Metodología, ingeniería y documentación (1.4.1)
      - Restricciones
      - Reutilización y disposición
      - Investigación pendiente
-     - Profundidad en la 1.4.1
+     - Profundidad (1.4.1; 1.4.2)
    * - queued-media-downloader
      - :doc:`sucesión </project-management/succession/index>`; :ref:`análisis de requisitos, §5.1, §15 y §16 <requirements-requirements-analysis-51-referencias>`
      - Origen de todo el código, las pruebas y la documentación; requisitos del §5.1 (``14bd247``)
@@ -527,12 +588,12 @@ Metodología, ingeniería y documentación (1.4.1)
      - Registro (sin investigación nueva)
    * - Documentación oficial de plataformas y tiendas
      - :ref:`modelo de negocio, §6 <business-business-model-and-case-6-mecanismos-de-cada-canal-documentacion-oficial>`; :doc:`organización multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §9
-     - MP-06 a MP-11, MP-16
-     - Distribución y ejecución por plataforma
+     - MP-06 a MP-11, MP-16; 1.4.2: memoria disponible y presión por plataforma en :doc:`residencia y memoria </knowledge-base/research/model-residency-and-memory-analysis>`; LD-06, LD-10 a LD-12 (servicios en primer plano, *wake locks*, CORS) en :doc:`ejecución entre dispositivos </knowledge-base/research/linked-device-execution-analysis>`
+     - Distribución y ejecución por plataforma; memoria y continuidad en segundo plano
      - Parafrasear; vigencia cambiante
      - Documento: se parafrasea y se cita
      - MP-10 (descarga de pesos y guía 2.5.2) sin cualificar
-     - Comparativa
+     - Comparativa; comparativa (1.4.2)
    * - Espacio de análisis ``yt-dlp-gui-clone``
      - :ref:`análisis de requisitos, §5.1, §15 y §16 <requirements-requirements-analysis-51-referencias>`
      - Antecedente, no fuente vigente
@@ -560,7 +621,7 @@ Multimedia y aplicaciones de obtención y producción (1.4.1)
    * - **VoiceBlueprintPro**. DevTunaSoft, «local-first AI voice production suite»; referencia funcional principal (§23)
      - ``https://github.com/DevTunaSoft/VoiceBlueprintPro``
      - ``/tmp/VoiceBlueprintPro``
-     - ``main`` en ``e9a2a637d8710dfa7106c988c50be9525ce6d768``
+     - ``main`` en ``e9a2a637d8710dfa7106c988c50be9525ce6d768`` (commit; árbol ``f003788257e834423ddc3c95f0c9077d50997d66``)
      - 2026-11-22
      - limpio; completo (89 commits)
      - Copia de trabajo completa; documentación: 507 rutas; pruebas: 1953 rutas (por nombre, no ejecutadas)
@@ -592,18 +653,18 @@ Multimedia y aplicaciones de obtención y producción (1.4.1)
    * - **VLC**. VideoLAN, reproductor y libVLC
      - ``https://github.com/videolan/vlc`` (réplica de ``code.videolan.org``)
      - ``/tmp/ref141/vlc``
-     - ``master`` en ``a75e766d82c461f3f5e8be7e91a8a2aaabc200c1``
-     - 2026-11-27
+     - ``master`` en ``a75e766d82c461f3f5e8be7e91a8a2aaabc200c1`` (commit; árbol ``7f3e826d504a8edb20bbc035060f443278d6ad66``)
+     - 2026-11-27; libVLC 4 en desarrollo (``LIBVLC_VERSION_MAJOR`` 4, ``include/vlc/libvlc_version.h``; 1.4.2)
      - limpio; superficial (1 commit); filtro ``blob:none``; *sparse*
      - Copia de trabajo parcial (546 de 5775 archivos materializados); documentación: 74 rutas; pruebas: 385 rutas (por nombre, no ejecutadas)
      - Aplicación GPL-2.0+; libVLC LGPL-2.1+ (``COPYING``, ``COPYING.LIB``); «de facto GPLv3» en algunas plataformas por dependencias
    * - **vlc-android**. VideoLAN, VLC para Android
      - ``https://github.com/videolan/vlc-android`` (réplica de ``code.videolan.org``)
      - ``/tmp/vlc-android``
-     - ``master`` en ``17fbcc953672310797009931f5945fe4dfaf8c2c``
+     - ``master`` en ``17fbcc953672310797009931f5945fe4dfaf8c2c`` (commit; árbol ``715f9aba6788af270cfc643234820d6e1909ecfd``)
      - 2026-11-26
      - limpio; completo (18 448 commits)
-     - Copia de trabajo completa; documentación: 8 rutas; pruebas: 80 rutas (por nombre, no ejecutadas)
+     - Copia de trabajo completa; documentación: 8 rutas; pruebas: 80 rutas (por nombre, no ejecutadas); dependencias (1.4.2): libVLC 3.7.8 por omisión y 4.0.0-eap29 solo con ``forceVlc4`` (``build.gradle.kts``, líneas 13 y 24 a 26)
      - GPL-2.0 (``COPYING``); libVLC LGPL por Maven
    * - **vlc-ios**. VideoLAN, VLC para iOS
      - ``https://github.com/videolan/vlc-ios`` («official mirror»)
@@ -616,7 +677,7 @@ Multimedia y aplicaciones de obtención y producción (1.4.1)
    * - **LibVLCSharp**. VideoLAN, enlace .NET de libVLC
      - ``https://github.com/videolan/libvlcsharp``
      - ``/tmp/libvlcsharp``. AAR extraído en ``/tmp/lvs-aar/{legacy,modern}.aar`` (idénticos, SHA-256 ``fb48473d…c367c9``)
-     - ``3.x`` en ``dca4f533f705cc6de60874f3976b6a7939ac8d55``; además ``master`` ``52cb7c5b871752c6beeb3f32984a294a72cc52c8`` (rama remota ya presente)
+     - ``3.x`` en ``dca4f533f705cc6de60874f3976b6a7939ac8d55`` (commit; árbol ``768f215449236c85a0bef61089f25366b1281b64``; contrato de libVLC 3 por eventos, 1.4.2); además ``master`` ``52cb7c5b871752c6beeb3f32984a294a72cc52c8`` (rama remota ya presente)
      - 2026-11-03
      - limpio; completo (1299 commits)
      - Copia de trabajo completa; documentación: 38 rutas; pruebas: 15 rutas (por nombre, no ejecutadas)
@@ -624,7 +685,7 @@ Multimedia y aplicaciones de obtención y producción (1.4.1)
    * - **mpv**. Reproductor mpv
      - ``https://github.com/mpv-player/mpv.git``
      - ``/tmp/ref141/mpv``
-     - ``master`` en ``33b4c0511245924df90071f9302c4eb74b0282f8``
+     - ``master`` en ``33b4c0511245924df90071f9302c4eb74b0282f8`` (commit; árbol ``3e50584ec9e195c6ebf396b141f0f5c424a03ed9``)
      - 2026-11-28
      - limpio; superficial (1 commit); filtro ``blob:none``
      - Copia de trabajo completa; documentación: 39 rutas; pruebas: 59 rutas (por nombre, no ejecutadas)
@@ -645,10 +706,10 @@ Multimedia y aplicaciones de obtención y producción (1.4.1)
      - limpio; superficial (1 commit); filtro ``blob:none``
      - Copia de trabajo completa; documentación: 9 rutas; pruebas: 487 rutas (por nombre, no ejecutadas)
      - GPL-2.0 (``LICENSE``)
-   * - **Opal (candidata no verificada)**. Candidato ``opal-mediaplayer`` de la colección Opal para SailfishOS; **identidad no verificada** como la «Opal» de la instrucción
+   * - **Opal (candidata no verificada)**. Candidato ``opal-mediaplayer`` de la colección Opal para SailfishOS; **identidad no verificada** como la «Opal» de la instrucción. 1.4.2: identidad del candidato verificada como ``Opal.MediaPlayer`` (``SPDX-PackageName`` de ``REUSE.toml``), módulo QML de reproducción con subtítulos para Sailfish OS, versión 1.0.11 (``CHANGELOG``, 2026-01-10)
      - ``https://codeberg.org/opal-sfos/opal-mediaplayer`` (``https://github.com/Pretty-SFOS/opal-mediaplayer``, mismo ``HEAD``)
      - ``/tmp/ref141/opal-mediaplayer``
-     - ``main`` en ``eaf4ef12966c1153872ecb2dc559035a7907c366``
+     - ``main`` en ``eaf4ef12966c1153872ecb2dc559035a7907c366`` (commit; árbol ``af8c3dc46ac3660c2d07129256c747919d85bd35``; mismo ``HEAD`` en Codeberg y GitHub el 2026-11-29)
      - 2026-07-21
      - limpio; superficial (1 commit)
      - Copia de trabajo completa; documentación: 8 rutas; pruebas: 0 rutas (por nombre, no ejecutadas)
@@ -761,15 +822,15 @@ Multimedia y aplicaciones de obtención y producción (1.4.1)
      - Restricciones
      - Reutilización y disposición
      - Investigación pendiente
-     - Profundidad en la 1.4.1
+     - Profundidad (1.4.1; 1.4.2)
    * - VoiceBlueprintPro
      - :doc:`análisis de VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>` (autoridad); :ref:`análisis de requisitos, §5.1, §15 y §16 <requirements-requirements-analysis-51-referencias>`; :ref:`interesados y necesidades, §8 <business-stakeholders-and-needs-8-organizacion-en-productos-de-referencia>`
-     - VBP-01 a VBP-25 (transcripción independiente, traducción por propósito, pedido inmutable y checkpoint en Android, revisiones por contador); INF-04, INF-08, INF-22; MP-07, MP-13
+     - VBP-01 a VBP-25 (transcripción independiente, traducción por propósito, pedido inmutable y checkpoint en Android, revisiones por contador); INF-04, INF-08, INF-22; MP-07, MP-13; 1.4.2: SC-JNI-01, contraste de nombres JNI (``NativeBridge`` y ``NativeMp3Bridge`` sin ``RegisterNatives`` ni alias) en :doc:`SmolChat-Android </knowledge-base/research/smolchat-android-analysis>`, §17; licencia reverificada (``LICENSE`` AGPL-3.0, ``NOTICE``: ``omnivoice/`` Apache-2.0)
      - Referencia funcional principal de los cinco dominios
      - AGPL en la aplicación; pesos no comerciales; inferencia móvil no corroborada (VBP-20)
      - Recíproca: conocimiento, comportamiento, contratos y pruebas como evidencia; incorporar código exige cumplir la licencia del componente; hallazgos ``EXTENDS_EXISTING`` y ``NEW_CANDIDATE``
      - Ejecutar pruebas puras aisladas; integración iOS; evaluación de naturalidad del doblaje
-     - Profunda
+     - Profunda; registro (1.4.2)
    * - VoiceStudio
      - :ref:`análisis de requisitos, §5.1, §15 y §16 <requirements-requirements-analysis-51-referencias>`; :ref:`interesados y necesidades, §8 <business-stakeholders-and-needs-8-organizacion-en-productos-de-referencia>`; atribución histórica en :doc:`análisis de VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>`, §1.1
      - Importación desde URL, cola por lotes, fallos; VBP-23 (cola GPU serial)
@@ -796,20 +857,20 @@ Multimedia y aplicaciones de obtención y producción (1.4.1)
      - Especializada
    * - VLC
      - :doc:`reproducción multilingüe </knowledge-base/research/multimedia-playback-analysis>`, §2; :doc:`organización multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`
-     - PB-03, PB-04, PB-05, PB-07, PB-13 (pistas externas, dos subtítulos, estado por contenido)
+     - PB-03, PB-04, PB-05, PB-07, PB-13 (pistas externas, dos subtítulos, estado por contenido); 1.4.2: PB-26 a PB-28 (retrollamadas de libVLC 4, ``watch_time``, posicionamiento rápido o preciso)
      - Contrato de reproducción multilingüe
-     - GPL/LGPL
+     - GPL/LGPL; libVLC 4 no estable en Android ni en iOS (PB-28)
      - Recíproca: conocimiento, comportamiento, contratos y pruebas como evidencia; incorporar código exige cumplir la licencia del componente; ``EXTENDS_EXISTING``
-     - API de reproducción por plataforma
-     - Especializada
+     - API de reproducción por plataforma; evaluar contra la versión estable de cada plataforma
+     - Especializada; especializada (1.4.2)
    * - vlc-android
      - :doc:`vlc-android y Android 17 </knowledge-base/research/vlc-android-android-17>`; :doc:`reproducción multilingüe </knowledge-base/research/multimedia-playback-analysis>`; :doc:`organización multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`
-     - PB-05, PB-07, PB-08 (pistas externas persistidas por medio, con prueba)
+     - PB-05, PB-07, PB-08 (pistas externas persistidas por medio, con prueba); 1.4.2: PB-28 (libVLC 3.7.8 por omisión)
      - Persistencia de pistas y preferencia de idioma
      - GPL-2.0
      - Recíproca: conocimiento, comportamiento, contratos y pruebas como evidencia; incorporar código exige cumplir la licencia del componente
      - Ninguna nueva
-     - Especializada
+     - Especializada; especializada (1.4.2)
    * - vlc-ios
      - :doc:`reproducción multilingüe </knowledge-base/research/multimedia-playback-analysis>`; :doc:`organización multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`
      - PB-03, PB-07
@@ -820,20 +881,20 @@ Multimedia y aplicaciones de obtención y producción (1.4.1)
      - Especializada
    * - LibVLCSharp
      - :doc:`LibVLCSharp y Android 17 </knowledge-base/research/libvlcsharp-android-17>`; :doc:`reproducción multilingüe </knowledge-base/research/multimedia-playback-analysis>`; :doc:`organización multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`
-     - PB-03
+     - PB-03; 1.4.2: PB-27 y PB-28 (eventos de .NET sobre libVLC 3)
      - Contrato .NET de libVLC
      - LGPL-2.1
      - Recíproca: conocimiento, comportamiento, contratos y pruebas como evidencia; incorporar código exige cumplir la licencia del componente
      - Ninguna nueva
-     - Especializada
+     - Especializada; especializada (1.4.2)
    * - mpv
      - :doc:`reproducción multilingüe </knowledge-base/research/multimedia-playback-analysis>`
-     - PB-03, PB-04, PB-05, PB-07, PB-09, PB-13 (subtítulo secundario, salto entre eventos)
+     - PB-03, PB-04, PB-05, PB-07, PB-09, PB-13 (subtítulo secundario, salto entre eventos); 1.4.2: PB-26, PB-27 y PB-29 (``libmpv``: ``client.h``, ``render.h``, ``libmpv.rst``, ``ipc.rst``)
      - Contrato documentado más explícito
-     - GPL/LGPL según construcción
+     - GPL/LGPL según construcción; IPC JSON declarado inseguro (PB-29): solo control local
      - Recíproca: conocimiento, comportamiento, contratos y pruebas como evidencia; incorporar código exige cumplir la licencia del componente
-     - ``libmpv``
-     - Especializada
+     - Ninguna (``libmpv`` leído en la 1.4.2)
+     - Especializada; especializada (1.4.2)
    * - Kodi
      - :doc:`reproducción multilingüe </knowledge-base/research/multimedia-playback-analysis>`
      - PB-03, PB-05, PB-06, PB-24
@@ -852,12 +913,12 @@ Multimedia y aplicaciones de obtención y producción (1.4.1)
      - Comparativa
    * - Opal (candidata no verificada)
      - :doc:`reproducción multilingüe </knowledge-base/research/multimedia-playback-analysis>`
-     - PB-23
-     - Mínima
-     - Cláusula NO-AI (prohíbe entrenamiento y minería de textos y datos); identidad dudosa
-     - No se inspecciona código; ``UNVERIFIED``
-     - Decisión del Responsable sobre identidad y licencia
-     - Especializada
+     - PB-23; 1.4.2: PB-37 (identidad del candidato verificada; correspondencia con la instrucción no verificable)
+     - Mínima: Sailfish OS no es plataforma objetivo
+     - Cláusula NO-AI (prohíbe entrenamiento y minería de textos y datos) sobre todo el repositorio; código QML GPL-3.0-or-later (dos archivos GPL-3.0-or-later OR AGPL-3.0-or-later, solo metadatos SPDX); identidad dudosa
+     - No se inspecciona código; ``UNVERIFIED`` (correspondencia con la «Opal» de la instrucción); ``NOT_APPLICABLE`` como referencia funcional (1.4.2)
+     - Decisión del Responsable sobre la identidad (D141-09)
+     - Especializada; especializada (1.4.2)
    * - Seal
      - :ref:`análisis de requisitos, §5.1, §15 y §16 <requirements-requirements-analysis-51-referencias>`; :ref:`interesados y necesidades, §8 <business-stakeholders-and-needs-8-organizacion-en-productos-de-referencia>`; :doc:`reproducción multilingüe </knowledge-base/research/multimedia-playback-analysis>`
      - Identidad de tarea, subcarpetas; opciones de pistas y subtítulos (1.4.1)
@@ -973,23 +1034,23 @@ Inteligencia artificial local: aplicaciones (1.4.1)
    * - **PocketPal AI**. a-ghorbani, app React Native (Android, iOS), versión 1.24.0
      - ``https://github.com/a-ghorbani/pocketpal-ai``
      - ``/tmp/ref141/pocketpal-ai``
-     - ``main`` en ``25b1c1c495c8a280e5579b4ddd670c2587ddbea2``
+     - ``main`` en ``25b1c1c495c8a280e5579b4ddd670c2587ddbea2`` (commit; árbol ``7664e6306a9df25b0a09dd1324d4173f9a61d99e``)
      - 2026-11-25
      - limpio; superficial (1 commit); filtro ``blob:limit=5242880``
-     - Copia de trabajo completa; documentación: 18 rutas; pruebas: 513 rutas (por nombre, no ejecutadas)
+     - Copia de trabajo completa; documentación: 18 rutas; pruebas: 513 rutas (por nombre, no ejecutadas); dependencias parcheadas con ``patch-package`` (1.4.2, ``patches/``): ``llama.rn`` 0.13.0-rc.11, ``whisper.rn`` 0.7.4, ``onnxruntime-react-native`` 1.24.3
      - MIT
    * - **``llama.rn``**. mybigday, enlace React Native de llama.cpp (dependencia examinada de PocketPal AI)
      - ``https://github.com/mybigday/llama.rn``
      - ``/tmp/ref141/llama.rn``
-     - ``main`` en ``a8b691b5be592ab540265f0d528d8f0c9ed7ce68``
-     - 2026-11-17
+     - ``main`` en ``a8b691b5be592ab540265f0d528d8f0c9ed7ce68`` (commit; árbol ``60e853e8a5cd3339be27d68f33ff3e576df7f471``)
+     - 2026-11-17; ``package.json`` 0.13.0-rc.12
      - limpio; superficial (1 commit); filtro ``blob:none``; *sparse*
-     - Copia de trabajo parcial (36 de 2179 archivos materializados); documentación: 25 rutas; pruebas: 43 rutas (por nombre, no ejecutadas)
-     - MIT (``LICENSE`` en el árbol)
+     - Copia de trabajo parcial (36 de 2179 archivos materializados); documentación: 25 rutas; pruebas: 43 rutas (por nombre, no ejecutadas); dependencias (1.4.2): copia parcheada de llama.cpp en ``vendor/llama.cpp`` (``scripts/bootstrap.sh``, ``scripts/sync-vendor.sh``), con OpenCL y ``codec.cpp`` vendorizados. OGAM usa la publicación ``@ogai/llama.rn`` 0.13.0-b12722 (MIT en su *lockfile*)
+     - MIT (``LICENSE`` en el árbol, «Copyright (c) 2023 Jhen-Jie Hong»; reverificada en la 1.4.2); ``vendor/`` con sus propias licencias
    * - **Google AI Edge Gallery**. Google, galería de IA en el dispositivo (código público solo Android)
      - ``https://github.com/google-ai-edge/gallery``
      - ``/tmp/ref141/google-ai-edge-gallery``
-     - ``main`` en ``e4624ebf590d9b20da531f4f60b0a03f03609321``
+     - ``main`` en ``e4624ebf590d9b20da531f4f60b0a03f03609321`` (commit; árbol ``67f945b6c9d72efc1e702a0847dc8ea8655930f3``)
      - 2026-11-27
      - limpio; superficial (1 commit); filtro ``blob:limit=5242880``
      - Copia de trabajo completa; documentación: 38 rutas; pruebas: 0 rutas (por nombre, no ejecutadas)
@@ -1004,12 +1065,20 @@ Inteligencia artificial local: aplicaciones (1.4.1)
      - Comercial
    * - **Off Grid AI**. off-grid-ai, OGAM (Android, iOS), versión 0.0.128
      - ``https://github.com/off-grid-ai/OGAM``
-     - ``/tmp/ref141/OGAM``
-     - ``main`` en ``25ed01f844eb7dbf1ff8cb2a267862e40e2b7b90``
+     - ``/tmp/ref141/OGAM``; historial de commits sin árboles ni contenidos en ``/tmp/ref142/ogam-history`` (*bare*, ``--filter=tree:0``, 7488 commits; 1.4.2)
+     - ``main`` en ``25ed01f844eb7dbf1ff8cb2a267862e40e2b7b90`` (commit; árbol ``4a7b299efe5490a8c035403dfba3bc413be1c423``; la instrucción 1.4.2 lo llamó «árbol»)
      - 2026-11-28
-     - limpio; superficial (1 commit); filtro ``blob:limit=5242880``
-     - Copia de trabajo completa; documentación: 967 rutas; pruebas: 1220 rutas (por nombre, no ejecutadas)
-     - MIT; paquetes ``@offgrid/rag``, ``@offgrid/speech`` y extensiones Pro fuera del repositorio
+     - limpio; superficial (1 commit); filtro ``blob:limit=5242880`` configurado, aunque la copia contiene blobs mayores (``all-MiniLM-L6-v2-Q8_0.gguf`` de 25 MB, bibliotecas QNN de 12 MB): se obtuvieron al materializar la copia (inferencia sobre el mecanismo del clon parcial). 1.4.2: 4038 entradas = 3561 blobs + 476 árboles + submódulo ``pro`` → ``off-grid-ai/mobile-pro`` en ``1674d818014776596a83e3427c20fea2d423a277`` (privado: ``git ls-remote`` pide credenciales)
+     - Copia de trabajo completa; documentación: 967 rutas; pruebas: 1220 rutas (por nombre, no ejecutadas). Dependencias (1.4.2, ``package.json`` y ``package-lock.json``): doce paquetes ``@offgrid/*`` (``design``, ``failures``, ``features``, ``i18n``, ``models``, ``notes``, ``notes-editor``, ``rag``, ``speech``, ``sync``, ``ui``, ``writing``) como ``file:../shared/packages/*`` del repositorio privado ``off-grid-ai/shared``, más ``@offgrid/automation`` como dependencia de ``sync``; ``@ogai/llama.rn`` 0.13.0-b12722, ``whisper.rn`` 0.7.4, ``react-native-executorch`` 0.11.1, ``litertlm-android`` 0.20.0
+     - MIT (código del repositorio; ``LICENSE``, «Copyright (c) 2026 Mohammed Ali Chherawalla»). 1.4.2, por componente: los doce ``@offgrid/*`` AGPL-3.0-only (declarado en ``package-lock.json``; ``automation`` sin licencia declarada allí); ``llama.rn``, ``whisper.rn`` y ``react-native-executorch`` MIT (*lockfile*); ``qnnlibs/`` (22 bibliotecas QNN y HTP) y ``ggml-hexagon/`` (cinco ``libggml-htp``) **sin licencia ni procedencia** en el árbol; ``native/video/RUNTIME-LICENSE`` MIT (stable-diffusion.cpp); modelo LFM3-VL-2B con LFM Open License v1.0; ``all-MiniLM-L6-v2-Q8_0.gguf`` y ``nsfw_384_xnnpack_fp32.pte`` derivados de modelos Apache-2.0, sin procedencia registrada en el árbol para el primero (tabla de licencias)
+   * - **Off Grid AI Desktop**. off-grid-ai, aplicación de escritorio (macOS, Windows, Linux; Electron), versión 0.0.61 (1.4.2)
+     - ``https://github.com/off-grid-ai/desktop``; ``https://github.com/off-grid-ai/OGAD`` (enlazado desde el README para las publicaciones) devuelve el mismo ``HEAD`` con ``git ls-remote`` el 2026-11-29
+     - ``/tmp/ref142/ogam-desktop``
+     - ``main`` en ``fe1b086f7cb9855928287dd056614c59d5c9537d`` (commit; árbol ``6f885c17fd8ebac1ce21403f2d3527b7d6df91f9``)
+     - 2026-11-27
+     - limpio; superficial (1 commit); sin filtro; 3530 entradas = 3250 blobs + 279 árboles + submódulo ``pro`` → ``off-grid-ai/desktop-pro`` en ``3abd368077b13064f60942b8794386bec5e337c1`` (privado)
+     - Copia de trabajo completa (1,3 GB por capturas). Dependencias: catorce ``@offgrid/*`` de ``shared`` (los doce de la móvil más ``automation`` y ``use``), ``@offgrid/clipboard`` propio, ``@offgrid/executorch-speech`` (``file:../executorch-speech``) y ``@offgrid/operator-ui`` (repositorio Git privado en ``41d375bf066769e685f9e09a0b4022094b5b6861``); ``onnxruntime-node`` 1.30.0, ``kokoro-js`` 1.2.1, ``@huggingface/transformers`` 4.3.2; motores fijados con SHA-256 en ``resources/engine-pins.json`` (llama.cpp ``b12810``, bifurcación Prism ``prism-b12232-f702476``, stable-diffusion.cpp ``master-1127-79dc7ca``, whisper.cpp v1.9.5, sherpa-onnx v2.0.3, FFmpeg n9.0.2, MLX 0.32.4)
+     - AGPL-3.0 (``LICENSE``; ``package.json``: ``AGPL-3.0-only``); motores fijados con sus licencias upstream
    * - **Open Edge AI**. open-edge-ai-app, core-app
      - ``https://github.com/open-edge-ai-app/core-app``
      - ``/tmp/ref141/open-edge-ai-core-app``
@@ -1021,11 +1090,43 @@ Inteligencia artificial local: aplicaciones (1.4.1)
    * - **SmolChat**. shubham0204, SmolChat-Android
      - ``https://github.com/shubham0204/SmolChat-Android``
      - ``/tmp/ref141/SmolChat-Android``
-     - ``main`` en ``af1ad0a686a4fea8bd4d0f7bc05995a11c219fd3``
+     - ``main`` en ``af1ad0a686a4fea8bd4d0f7bc05995a11c219fd3`` (commit; árbol ``b7d2e3c1db51c22fdcdbe0675530d83228cc2494``; la instrucción 1.4.2 lo llamó «árbol»)
      - 2026-11-15
-     - limpio; superficial (1 commit); filtro ``blob:limit=5242880``
-     - Copia de trabajo completa; documentación: 7 rutas; pruebas: 4 rutas (por nombre, no ejecutadas)
-     - Apache-2.0
+     - limpio; superficial (1 commit); filtro ``blob:limit=5242880``. 1.4.2: 333 entradas = 234 blobs + 97 árboles + 2 submódulos no inicializados: ``external/llama.cpp`` → ``0ec4027a2a0183de87c007069adddc06e665f7de`` y ``external/cpu_features`` → ``4539c9bfc334f65acdf9db346a7411b789bd542a`` (adquiridos en ``/tmp/ref142``)
+     - Copia de trabajo completa; documentación: 7 rutas; pruebas: 4 rutas (por nombre, no ejecutadas). Dependencias (1.4.2): llama.cpp y GGML por submódulo, cpu_features, ``moonshine-voice`` 0.0.56, Ktor 3.0.2 (servidor), Ketch 2.0.5 (descargas)
+     - Apache-2.0 (reverificada en la 1.4.2); submódulos MIT (llama.cpp) y Apache-2.0 (cpu_features); los modelos Moonshine que descarga, con licencia propia (abajo)
+   * - **Android-Document-QA**. shubham0204, app Android de preguntas sobre documentos con RAG (1.4.2)
+     - ``https://github.com/shubham0204/Android-Document-QA.git``
+     - ``/tmp/ref142/Android-Document-QA``
+     - ``main`` en ``e9d340357fae749134fd9443a5921e1a1add305a`` (commit; árbol ``fbe2ecb12434093b3c10b8e75879aa15e8259a39``)
+     - 2026-01-03
+     - limpio; superficial (1 commit); sin filtro; sin submódulos
+     - Copia de trabajo completa (193 MB; incluye ``all-MiniLM-L6-V2.onnx`` de 90 MB y ``sentence_embeddings.aar``); pruebas: 0 rutas. Dependencias: ``onnxruntime-android`` 1.17.0, ObjectBox 4.2.0, MediaPipe ``tasks-genai`` 0.10.29
+     - Apache-2.0 (``LICENSE``)
+   * - **CLIP-Android**. shubham0204 (1.4.2)
+     - ``https://github.com/shubham0204/CLIP-Android``
+     - Sin copia (``git ls-remote``; ``README.md`` y ``LICENSE`` leídos en el commit)
+     - ``HEAD`` en ``34f81394847d1fd2fcb9ed5367d48005f5bdddfd``
+     - 2026-11-29 (consulta)
+     - —
+     - Solo README
+     - Apache-2.0 (``LICENSE`` en el commit)
+   * - **Segment-Anything-Android**. shubham0204 (1.4.2)
+     - ``https://github.com/shubham0204/Segment-Anything-Android``
+     - Sin copia (``git ls-remote``; ``README.md`` y ``LICENSE`` leídos en el commit)
+     - ``HEAD`` en ``5efe3b59b5478c5f3bcd62cda062e95554c53936``
+     - 2026-11-29 (consulta)
+     - —
+     - Solo README
+     - Apache-2.0 (``LICENSE`` en el commit)
+   * - **Depth-Anything-Android**. shubham0204 (1.4.2)
+     - ``https://github.com/shubham0204/Depth-Anything-Android``
+     - Sin copia (``git ls-remote``; ``README.md`` y ``LICENSE`` leídos en el commit)
+     - ``HEAD`` en ``f4adf9918b13db754fcf83fd7d8553f8f6d55b58``
+     - 2026-11-29 (consulta)
+     - —
+     - Solo README
+     - Apache-2.0 (``LICENSE`` en el commit)
    * - **ChatterUI**. Vali-98, versión 0.8.8 (Android)
      - ``https://github.com/Vali-98/ChatterUI``
      - ``/tmp/ref141/ChatterUI``
@@ -1150,31 +1251,31 @@ Inteligencia artificial local: aplicaciones (1.4.1)
      - Restricciones
      - Reutilización y disposición
      - Investigación pendiente
-     - Profundidad en la 1.4.1
+     - Profundidad (1.4.1; 1.4.2)
    * - PocketPal AI
      - :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`, §5.1; :doc:`organización multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`
-     - H-01 a H-05, H-07, H-13, H-15, H-16; MP-11, MP-12
+     - H-01 a H-05, H-07, H-13, H-15, H-16; MP-11, MP-12; 1.4.2: MP-23 (copia parcheada del motor); R-53 corroborado como patrón compartido con OGAM (:doc:`adquisición de modelos </knowledge-base/research/model-artifact-acquisition-analysis>`, §7, MA-04)
      - Estimación de memoria, descarga verificada, liberación
-     - Verificación de descarga por tamaño y firma (riesgo propuesto)
+     - Verificación de descarga por tamaño y firma (R-53)
      - Permisiva: copiable o adaptable con aviso y atribución; ``EXTENDS_EXISTING``
      - Integración con ``llama.rn`` rc.11 parcheado
-     - Profunda
+     - Profunda; comparativa (1.4.2)
    * - ``llama.rn``
      - :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`, §5.1
-     - MP-12; fuentes JSI de §5.1 de aplicaciones
+     - MP-12; fuentes JSI de §5.1 de aplicaciones; 1.4.2: MP-23 (copia del motor parcheada en el *binding*), :doc:`organización multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §16.4 y §16.5
      - Integración nativa
-     - Leído en ``a8b691b`` (rc.12); PocketPal usa rc.11 con parche
+     - Leído en ``a8b691b`` (rc.12); PocketPal usa rc.11 con parche; OGAM, una publicación propia (``@ogai/llama.rn``)
      - Permisiva: copiable o adaptable con aviso y atribución
-     - Contrastar rc.11 con su parche
-     - Comparativa
+     - Contrastar rc.11 con su parche; inspeccionar ``@ogai/llama.rn`` y ``llama.rn-evergreen`` (origen de ``libggml-htp``)
+     - Comparativa; comparativa (1.4.2)
    * - Google AI Edge Gallery
      - :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`, §5.2; :doc:`organización multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`
-     - H-07, H-11, H-13, H-16
+     - H-07, H-11, H-13, H-16; 1.4.2: MP-24
      - Búsqueda semántica multimodal (H-11), transcripción local
-     - iOS y macOS solo declarados
+     - iOS y macOS solo declarados; 1.4.2: aplicaciones de iOS (17 o posterior) y macOS distribuidas sin su código en el repositorio (``README.md``, MP-24)
      - Permisiva: copiable o adaptable con aviso y atribución; ``EXTENDS_EXISTING`` y ``NEW_CANDIDATE``
      - Código iOS no público
-     - Profunda
+     - Profunda; comparativa (1.4.2)
    * - Layla
      - :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`
      - QF-17 (sus benchmarks)
@@ -1184,13 +1285,21 @@ Inteligencia artificial local: aplicaciones (1.4.1)
      - Ninguna posible sin acceso
      - Inaccesible o no verificada
    * - Off Grid AI
-     - :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`
-     - H-06, H-12, H-13, H-15
-     - Residencia de varios modelos; índice semántico
-     - Código parcial; aceleración Hexagon
-     - Permisiva: copiable o adaptable con aviso y atribución; ``EXTENDS_EXISTING``
-     - Paquetes externos no públicos
-     - Comparativa
+     - :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`; 1.4.2: :doc:`plataforma, aceleración e ingeniería </knowledge-base/research/off-grid-ai-analysis>` (autoridad de la ficha profunda), :doc:`residencia y memoria </knowledge-base/research/model-residency-and-memory-analysis>`, :doc:`adquisición de modelos </knowledge-base/research/model-artifact-acquisition-analysis>`, :doc:`ejecución entre dispositivos </knowledge-base/research/linked-device-execution-analysis>`, :doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, :doc:`organización multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §16
+     - H-06, H-12, H-13, H-15; 1.4.2: OGP-01 a OGP-22, RES-01 a RES-10, MA-01 a MA-09, LD-01 a LD-07, SR-01 a SR-07, MP-20 y MP-22
+     - Residencia de varios modelos; índice semántico; 1.4.2: Engine Packs, capas de compatibilidad, colocación verificada por modalidad, evolución de descargas y grupos de artefactos, Personal Mesh (sincronización y delegación, no inferencia distribuida)
+     - Código parcial; aceleración Hexagon. 1.4.2: sin construcción pública independiente (``shared`` y ``pro`` privados; política de residencia de ``@offgrid/models`` solo verificable por pruebas); binarios de proveedor sin procedencia ni licencia; salida incorrecta sin error declarada en HTP; 203 MB de binarios y modelos versionados en Git; pruebas del Personal Mesh que se omiten sin repositorios privados
+     - Repositorio: permisiva, copiable o adaptable con aviso y atribución; ``EXTENDS_EXISTING``. **Cambio de disposición (1.4.2, §162, OGP-21):** *anterior*, «Permisiva; ``EXTENDS_EXISTING``» para toda la referencia; *evidencia nueva*, paquetes ``@offgrid/*`` AGPL-3.0-only y escritorio AGPL-3.0; *fundamento*, la MIT solo cubre el código del repositorio; *impacto*, ninguno en la 1.4.2 (no se copia código); *nueva*, paquetes ``@offgrid/*`` en copyleft fuerte: solo conocimiento conceptual. Cifras de memoria ``NOT_APPLICABLE``; estructura ``EXTENDS_EXISTING``
+     - ``@ogai/llama.rn`` publicado y ``llama.rn-evergreen``; licencias de QNN y ``libggml-htp``; correspondencia del ``.pte`` con su modelo de origen; proveedores TTS y vídeo en ``pro``; reanudación de descargas sin validador
+     - Comparativa; profunda (1.4.2)
+   * - Off Grid AI Desktop
+     - :doc:`plataforma, aceleración e ingeniería </knowledge-base/research/off-grid-ai-analysis>`, §4 (1.4.2)
+     - OGP-06, OGP-07, OGP-21
+     - Motores como procesos con *pins* SHA-256 por plataforma; escalera de *backends*; límite de reinicios
+     - Dependencias privadas (``shared``, ``desktop-pro``, ``operator-ui``, ``executorch-speech``); nada construido ni ejecutado
+     - Copyleft fuerte (AGPL-3.0): solo conocimiento conceptual; no se copia la expresión; ``EXTENDS_EXISTING``
+     - Relación ``desktop``/``OGAD`` (mismo ``HEAD``; renombrado o redirección es inferencia); integración de MLX
+     - Especializada (1.4.2)
    * - Open Edge AI
      - :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`
      - Sin hallazgo propio (§6)
@@ -1200,13 +1309,45 @@ Inteligencia artificial local: aplicaciones (1.4.1)
      - Ninguna inmediata
      - Comparativa
    * - SmolChat
-     - :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`
-     - Sin hallazgo propio (§6)
-     - Comparación
+     - :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`; 1.4.2: :doc:`SmolChat-Android </knowledge-base/research/smolchat-android-analysis>` (autoridad de la ficha profunda), :doc:`ejecución entre dispositivos </knowledge-base/research/linked-device-execution-analysis>`, :doc:`adquisición de modelos </knowledge-base/research/model-artifact-acquisition-analysis>`, :doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, :doc:`residencia y memoria </knowledge-base/research/model-residency-and-memory-analysis>`
+     - Sin hallazgo propio en la 1.4.1 (§6). 1.4.2: SC-VAR-01, SC-SEL-01, SC-VUL-01, SC-API-01, SC-API-02, SC-PAR-01, SC-GGUF-01, SC-MEM-01, SC-LIFE-01, SC-JNI-01, SC-BEN-01, SC-ARM-01, SC-TST-01, SC-DOC-01 (variantes que solo recompilan el JNI, Vulkan enlazado sin *backend*, carreras al cambiar de modelo, GGUF que aborta); LD-08 a LD-11 y LD-15 (servidor Ktor sin autenticación, CORS abierto, ``0.0.0.0``; *wake lock* de 4 h); MA-06 y MA-10 (adquisición sin hash, revisión ni transacción); SR-08 (SmolVectorDB no integrado)
+     - Referencia de integración nativa Kotlin–JNI–C++–llama.cpp en Android; contraejemplo de adquisición y de servicio local expuesto
+     - Sin construcción Android en el entorno: nada construido ni ejecutado en Android (experimentos solo en el anfitrión); modelos Moonshine descargados de ``main`` sin revisión ni SHA-256, uno con licencia divergente (abajo)
+     - Permisiva: copiable o adaptable con aviso y atribución; ``EXTENDS_EXISTING`` (R-39, con corrección: variantes de CPU ≠ aceleración de los *kernels*). La 1.4.1 lo clasificó como «biblioteca en proceso»; la 1.4.2 añade el servidor HTTP opcional (LD-08, §162). SmolVectorDB ``NOT_APPLICABLE``
+     - Estrés de cierre y cambio de modelo con HWASan en dispositivo; ``objdump`` de ``libggml-cpu.so``; Ketch 2.0.5 (reanudación declarada)
+     - Comparativa; profunda (1.4.2)
+   * - Android-Document-QA
+     - :doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, §7.1 (1.4.2)
+     - SR-09
+     - Contraejemplo de índice sin identidad, atomicidad ni posición
+     - Consulta siempre con un LLM (Gemini en la nube o local); sin pruebas
+     - Permisiva: copiable o adaptable con aviso y atribución; ``EXTENDS_EXISTING`` (contraejemplo); ``NOT_APPLICABLE`` como mecanismo
      - Ninguna
-     - Permisiva: copiable o adaptable con aviso y atribución; ``EXTENDS_EXISTING``
+     - Profunda (1.4.2)
+   * - CLIP-Android
+     - :doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, §8 (1.4.2)
+     - SR-16
+     - Solo si NEED-04 se amplía a lo visual (CAP-AI-11)
+     - Sin copia
+     - Permisiva; ``DEFERRED``
+     - Ninguna sin necesidad
+     - Solo aplicabilidad (1.4.2)
+   * - Segment-Anything-Android
+     - :doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, §8 (1.4.2)
+     - SR-17
      - Ninguna
-     - Comparativa
+     - Sin copia
+     - Permisiva; ``NOT_APPLICABLE``
+     - Ninguna
+     - Solo aplicabilidad (1.4.2)
+   * - Depth-Anything-Android
+     - :doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, §8 (1.4.2)
+     - SR-17
+     - Ninguna
+     - Sin copia
+     - Permisiva; ``NOT_APPLICABLE``
+     - Ninguna
+     - Solo aplicabilidad (1.4.2)
    * - ChatterUI
      - :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`
      - H-10 (recuperación tras cierre no limpio)
@@ -1335,14 +1476,14 @@ Inteligencia artificial local: runtimes y motores (1.4.1)
      - Árbol y profundidad
      - Código, documentación y pruebas
      - Licencia
-   * - **llama.cpp**. ggml-org, inferencia de LLM
-     - ``https://github.com/ggml-org/llama.cpp``
-     - ``/tmp/ref141/llama.cpp``
-     - ``master`` en ``918fe468dbaae80bcdaf975c1b368023f2578ead``
-     - 2026-11-28
-     - limpio; superficial (1 commit); filtro ``blob:none``; *sparse*
-     - Copia de trabajo parcial (425 de 4816 archivos materializados); documentación: 165 rutas; pruebas: 576 rutas (por nombre, no ejecutadas)
-     - MIT
+   * - **llama.cpp**. ggml-org, inferencia de LLM (incluye GGML)
+     - ``https://github.com/ggml-org/llama.cpp`` (``.gitmodules`` de SmolChat-Android: ``github.com/ggerganov/llama.cpp``, que redirige)
+     - ``/tmp/ref141/llama.cpp``; 1.4.2: ``/tmp/ref142/llama.cpp-0ec4027``
+     - ``master`` en ``918fe468dbaae80bcdaf975c1b368023f2578ead`` (commit; árbol ``bdbdb2597716650d5f3742a4316d54ec8473abf7``). 1.4.2: además ``0ec4027a2a0183de87c007069adddc06e665f7de`` (commit; árbol ``98da7d38716c646aa2a0f7bc97ddd00bd9bd137d``), la revisión que fija SmolChat-Android por submódulo
+     - 2026-11-28; ``0ec4027``: 2026-10-30, GGML 0.28.0 y libllama 0.8.0 (``ggml/CMakeLists.txt`` y ``CMakeLists.txt``)
+     - limpio; superficial (1 commit); filtro ``blob:none``; *sparse*. ``0ec4027``: limpio; superficial; sin filtro (223 MB)
+     - Copia de trabajo parcial (425 de 4816 archivos materializados); documentación: 165 rutas; pruebas: 576 rutas (por nombre, no ejecutadas). ``0ec4027``: copia completa; *backends* en ``ggml/src`` (Vulkan, OpenCL, Hexagon, entre otros)
+     - MIT («The ggml authors»; reverificada en las dos revisiones en la 1.4.2); ``vendor/`` con licencias propias (``cpp-httplib``, ``nlohmann/json``: MIT)
    * - **whisper.cpp**. ggml-org, ASR
      - ``https://github.com/ggml-org/whisper.cpp``
      - ``/tmp/ref141/whisper.cpp``. Clon completo del mismo commit en ``/tmp/ref141/qual-exp/whisper-src`` (el disperso no compila: falta ``src/`` y ``ggml/``)
@@ -1381,8 +1522,8 @@ Inteligencia artificial local: runtimes y motores (1.4.1)
      - —
      - —
      - —
-     - Solo documentación web
-     - No verificada en esta ejecución
+     - Solo documentación web. 1.4.2: copia vendorizada de cabeceras y bibliotecas en ``moonshine/core/third-party/onnxruntime`` (``d8d8fa2``); ``onnxruntime-android`` 1.17.0 en Android-Document-QA; ``onnxruntime-node`` 1.30.0 en Off Grid AI Desktop
+     - No verificada en la 1.4.1. 1.4.2: MIT («Copyright (c) Microsoft Corporation») leída en ``LICENSE.txt`` de la copia vendorizada por Moonshine (corroboración parcial: el repositorio fuente sigue sin clonar)
    * - **MLC LLM**. mlc-ai, MLC Chat y compilación de modelos
      - ``https://github.com/mlc-ai/mlc-llm``
      - ``/tmp/ref141/mlc-llm``
@@ -1455,6 +1596,30 @@ Inteligencia artificial local: runtimes y motores (1.4.1)
      - limpio; completo (143 commits)
      - Copia de trabajo completa; documentación: 188 rutas; pruebas: 92 rutas (por nombre, no ejecutadas)
      - Apache-2.0
+   * - **cpu_features**. Google, detección de características de CPU, versión 0.11.0 (``CMakeLists.txt``); submódulo de SmolChat-Android (1.4.2)
+     - ``https://github.com/google/cpu_features``
+     - ``/tmp/ref142/cpu_features-4539c9b``
+     - ``4539c9bfc334f65acdf9db346a7411b789bd542a`` (commit; árbol ``f2beff59b7b1233dc1f81a2c53a43fa94681d7e2``), revisión fijada por SmolChat; ``HEAD`` remoto ``4814778e45acc394b37ca0837441ad32a2305bb1`` (no usado)
+     - 2026-09-30
+     - limpio; superficial (1 commit); sin filtro
+     - Copia de trabajo completa (1,4 MB)
+     - Apache-2.0 (``LICENSE``)
+   * - **Sentence-Embeddings-Android**. shubham0204, bibliotecas Android de embeddings (ONNX y Model2Vec) (1.4.2)
+     - ``https://github.com/shubham0204/Sentence-Embeddings-Android.git``
+     - ``/tmp/ref142/Sentence-Embeddings-Android``
+     - ``main`` en ``3945171c033e9369f340bed1b82aa118ac4f0dda`` (commit; árbol ``d6cee867e799bbb62bddbbf951f5387e2c6e94f8``)
+     - 2025-09-28
+     - limpio; superficial (1 commit); sin filtro; sin submódulos
+     - Copia de trabajo completa (89 MB); pruebas: 1 ruta (``Model2VecTest.kt``, no ejecutada). Dependencias: ONNX Runtime, tokenizador de Hugging Face en Rust por JNI
+     - Apache-2.0 (``LICENSE``); modelos de la demostración con su licencia (``all-MiniLM-L6-v2`` Apache-2.0; ``potion-base-8M`` MIT, según sus fichas)
+   * - **Moonshine**. Moonshine AI (Useful Sensors), ASR en el dispositivo (1.4.2)
+     - ``https://github.com/moonshine-ai/moonshine``
+     - ``/tmp/ref142/moonshine``
+     - ``main`` en ``d8d8fa29d05ca67441a7719e70099f9f48917a93`` (commit; árbol ``5263a2456cfdf9ffad930a552c5c018c10b9b48f``)
+     - 2026-11-05
+     - limpio; superficial (1 commit); sin filtro (275 MB)
+     - Copia de trabajo completa; ``core/third-party`` con Eigen (subconjunto MPL-2.0), ONNX Runtime, kissfft, kaldi-native-fbank, utf8proc y otros; enlace de Python (``language-bindings/python``); SmolChat usa ``moonshine-voice`` 0.0.56
+     - Código MIT salvo ``core/third-party`` (licencias propias). **Modelos:** MIT por omisión, **excepto** los modelos no *streaming* que no son de inglés (árabe, japonés, coreano, mandarín, ucraniano y vietnamita, Base y Tiny; español, Base), bajo la Moonshine AI Community License (``LICENSE``, sección 2; ``docs/license.md``); modelos de TTS y G2P con licencias propias
 
 .. list-table:: Conocimiento y disposición (campos 14 a 20)
    :header-rows: 1
@@ -1467,15 +1632,15 @@ Inteligencia artificial local: runtimes y motores (1.4.1)
      - Restricciones
      - Reutilización y disposición
      - Investigación pendiente
-     - Profundidad en la 1.4.1
+     - Profundidad (1.4.1; 1.4.2)
    * - llama.cpp
      - :doc:`inferencia local </knowledge-base/research/on-device-inference-analysis>`
-     - INF-05, INF-09 a INF-11, INF-13 (matrices, cancelación, JNI)
+     - INF-05, INF-09 a INF-11, INF-13 (matrices, cancelación, JNI); 1.4.2: :doc:`SmolChat-Android </knowledge-base/research/smolchat-android-analysis>`, §9, §10, §14 y §15 (``GGML_NATIVE`` desactivado en compilación cruzada; variantes de CPU solo con ``GGML_CPU_ALL_VARIANTS`` y ``GGML_BACKEND_DL``); Qwen3-ASR declarado en ``docs/multimodal.md`` de ``918fe46``
      - Runtime candidato de LLM
-     - Ninguna
+     - Ninguna; remoto en ``f6d944f6d5d3fd08e21414811d592a68d1f2c558`` el 2026-11-29 (deriva; no se actualiza: los hallazgos se fijan a sus revisiones)
      - Permisiva: copiable o adaptable con aviso y atribución; ``EXTENDS_EXISTING``
      - Cualificación en dispositivo
-     - Especializada
+     - Especializada; especializada (1.4.2)
    * - whisper.cpp
      - :doc:`inferencia local </knowledge-base/research/on-device-inference-analysis>`; :doc:`cualificación de inferencia </knowledge-base/research/inference-qualification-analysis>`, §11
      - INF-05, INF-11, INF-24; QF-15, QF-16 (ejecuta en CPU; no reanuda)
@@ -1512,10 +1677,10 @@ Inteligencia artificial local: runtimes y motores (1.4.1)
      - :doc:`inferencia local </knowledge-base/research/on-device-inference-analysis>`
      - INF-28
      - Dependencia de sherpa-onnx
-     - **Clon fallido** («could not read Username»); solo documentación web
+     - **Clon fallido** («could not read Username»); solo documentación web. 1.4.2: licencia leída en una copia vendorizada de tercero
      - ``UNVERIFIED`` (código); ``EXTENDS_EXISTING`` como dependencia
-     - Clonar y verificar licencia
-     - Inaccesible o no verificada
+     - Clonar el repositorio fuente
+     - Inaccesible o no verificada; registro (1.4.2)
    * - MLC LLM
      - :doc:`inferencia local </knowledge-base/research/on-device-inference-analysis>`; :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`, §6
      - INF-11, INF-14
@@ -1588,9 +1753,35 @@ Inteligencia artificial local: runtimes y motores (1.4.1)
      - Permisiva: copiable o adaptable con aviso y atribución
      - Ninguna nueva
      - Registro (sin investigación nueva)
+   * - cpu_features
+     - :doc:`SmolChat-Android </knowledge-base/research/smolchat-android-analysis>`, §8 (1.4.2)
+     - SC-SEL-01 (detección y selección de variante sin *fallback*; lectura de ``/proc/cpuinfo`` o ``getauxval`` comprobada solo en un anfitrión x86_64)
+     - Detección de extensiones de CPU para elegir variante (R-39)
+     - No ejecutado en ARM
+     - Permisiva: copiable o adaptable con aviso y atribución; ``EXTENDS_EXISTING``
+     - Ejecución en dispositivo ARM
+     - Especializada (1.4.2)
+   * - Sentence-Embeddings-Android
+     - :doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, §7.2 (1.4.2)
+     - SR-10, SR-11, SR-12
+     - Configuración del codificador como parte de la identidad del espacio de vectores; embeddings estáticos
+     - ``download_models.sh`` desactiva la verificación TLS (no ejecutado); orden de lotes de Model2Vec sin verificar
+     - Permisiva: copiable o adaptable con aviso y atribución; ``EXTENDS_EXISTING``; ``DEFERRED`` (modelos)
+     - Ejecutar Model2Vec con lotes (SR-12); cualificar codificadores multilingües si entra la búsqueda semántica
+     - Profunda (1.4.2)
+   * - Moonshine
+     - :doc:`SmolChat-Android </knowledge-base/research/smolchat-android-analysis>` (uso en SmolChat); investigación de voz de la 1.4.2 (pendiente de integrar al cerrar este inventario)
+     - Catálogo con tamaño y CRC32C; VAD Silero integrada; tiempos por línea y por palabra solo en inglés (hallazgos del frente de voz, Inspeccionado)
+     - ASR alternativo; dictado frente a transcripción de contenido extenso (§82)
+     - Licencia de pesos por idioma y arquitectura: el modelo español Base no es de uso comercial libre
+     - Código permisivo; modelos MIT ``EXTENDS_EXISTING``; modelos con Community License: investigación y experimentación, sin distribución comercial sin registro y por debajo del umbral
+     - Resultados de la campaña ASR; licencia efectiva de cada modelo usado
+     - Especializada (1.4.2)
 
 Inteligencia artificial local: benchmarks y cualificación (1.4.1)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Desde la 1.4.2 la clase incluye los **corpus de evaluación** del inventario de corpus de la cualificación (veintitrés en su §18.2 y tres citados en su §18.1 y §18.3). Su revisión es el commit de la ficha en Hugging Face (``main`` en el commit leído con la API el 2026-11-29), no un árbol ni una copia del corpus, que no se descargó; la licencia es la de la página oficial cuando se pudo leer y, si no, la declarada por la ficha o el espejo, con su estado. Un corpus cualificado para investigar no queda cualificado para el producto: la tabla de modalidades por licencia, abajo, separa ambas cosas.
 
 .. list-table:: Identidad, revisión y disponibilidad (campos 1 a 13)
    :header-rows: 1
@@ -1660,6 +1851,214 @@ Inteligencia artificial local: benchmarks y cualificación (1.4.1)
      - Instantánea HTML
      - Datos publicados; sin código
      - Términos del sitio
+   * - **LibriSpeech**. OpenSLR 12, lectura en inglés (LibriVox), ~1000 h (1.4.2)
+     - ``https://www.openslr.org/12/``; Hugging Face ``openslr/librispeech_asr``
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente); diez enunciados del experimento de la 1.4.1 en ``/tmp/ref141/qual-exp``
+     - ``openslr/librispeech_asr``: ``main`` en ``71cacbfb7e2354c4226d01e70d77d5fca3d04ba1``
+     - Consulta 2026-11-29; ficha modificada 2025-07-25
+     - Sin copia del corpus completo
+     - Ficha y metadatos; sin código
+     - CC BY 4.0 (página oficial y ficha)
+   * - **MLS**. Multilingual LibriSpeech, OpenSLR 94, audiolibros leídos (inglés y español) (1.4.2)
+     - ``https://www.openslr.org/94/``; Hugging Face ``facebook/multilingual_librispeech`` y ``parler-tts/mls_eng``
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente); seis enunciados de ``spanish/test`` usados por el frente de voz (borrados tras registrar su SHA-256)
+     - ``facebook/multilingual_librispeech``: ``main`` en ``2e83e61823b4c47dcbcb1980bb88601274127609``; ``parler-tts/mls_eng``: ``main`` en ``faf6604dcf0bb9ec0d9c280a140ad74da9c931b0``
+     - Consulta 2026-11-29; ficha modificada 2024-08-12, 2024-04-09
+     - Sin copia del corpus completo
+     - Ficha y metadatos; sin código
+     - CC BY 4.0 (página oficial y fichas)
+   * - **VoxPopuli**. Discursos del Parlamento Europeo; inglés con acentos L2 (solo prueba) (1.4.2)
+     - Hugging Face ``facebook/voxpopuli``
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - ``facebook/voxpopuli``: ``main`` en ``42f01879c780b4a2e90ec0b4f616c2ece526e4f1``
+     - Consulta 2026-11-29; ficha modificada 2026-01-30
+     - Sin copia del corpus completo
+     - Ficha y metadatos; sin código
+     - CC0 (ficha: ``cc0-1.0`` y ``other``) con aviso legal del Parlamento Europeo para el audio
+   * - **FLEURS**. 2009 frases paralelas de FLoRes en 102 idiomas (``en_us``, ``es_419``) (1.4.2)
+     - Hugging Face ``google/fleurs``
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - ``google/fleurs``: ``main`` en ``70bb2e84b976b7e960aa89f1c648e09c59f894dd``
+     - Consulta 2026-11-29; ficha modificada 2026-05-15
+     - Sin copia del corpus completo
+     - Ficha y metadatos; sin código
+     - CC BY 4.0 en los metadatos; la prosa de la ficha dice CC-BY sin versión
+   * - **AMI Meeting Corpus**. Reuniones de varios hablantes con micrófonos cercanos y de sala, diapositivas (1.4.2)
+     - Hugging Face ``edinburghcstr/ami``; ``https://groups.inf.ed.ac.uk/ami/`` (sin respuesta el 2026-11-29; leída en la 1.4.1)
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - ``edinburghcstr/ami``: ``main`` en ``46f28f2503e2ec48f8867a84eef356c70476beab``
+     - Consulta 2026-11-29; ficha modificada 2026-01-13
+     - Sin copia del corpus completo
+     - Ficha y metadatos; sin código
+     - CC BY 4.0 (ficha; página oficial leída en la 1.4.1)
+   * - **Earnings-21**. 39 h de llamadas de resultados financieros, densas en entidades (1.4.2)
+     - Hugging Face ``Revai/earnings21``; ``https://github.com/revdotcom/speech-datasets``
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - ``Revai/earnings21``: ``main`` en ``33b26fbc8bb1e1ab1815d89867c65f13ffdb7422``
+     - Consulta 2026-11-29; ficha modificada 2025-05-27
+     - Sin copia del corpus completo
+     - Ficha y metadatos; sin código
+     - CC BY-SA 4.0 (ficha)
+   * - **Earnings-22**. Llamadas de resultados con acentos; solo espejo de tercero (1.4.2)
+     - Hugging Face ``anton-l/earnings22`` (espejo)
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - ``anton-l/earnings22``: ``main`` en ``366fae9390a1eb6c77e4aa619c709b73d0d78d5c``
+     - Consulta 2026-11-29; ficha modificada 2022-06-08
+     - Sin copia del corpus completo
+     - Ficha y metadatos; sin código
+     - CC BY-SA 4.0 declarada por el espejo; fuente original no leída
+   * - **People's Speech**. MLCommons, más de 30 000 h en inglés diverso (1.4.2)
+     - Hugging Face ``MLCommons/peoples_speech``
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - ``MLCommons/peoples_speech``: ``main`` en ``f10597c5d3d3a63f8b6827701297c3afdf178272``
+     - Consulta 2026-11-29; ficha modificada 2024-11-20
+     - Sin copia del corpus completo
+     - Ficha y metadatos; sin código
+     - Mezcla por elemento: CC BY 2.0, 2.5, 3.0 y 4.0 y CC BY-SA 3.0 y 4.0 (ficha)
+   * - **ACL 60/60**. Diez charlas técnicas de ACL 2022 con terminología etiquetada; sin español entre los destinos (1.4.2)
+     - ``https://aclanthology.org/2023.iwslt-1.2/``; espejo Hugging Face ``ymoslem/acl-6060``
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente) (artículo en PDF)
+     - ``ymoslem/acl-6060``: ``main`` en ``1a18f068a97e7d656fee8e57c02c65b885281c9d``
+     - Consulta 2026-11-29; ficha modificada 2025-03-14
+     - Sin copia del corpus completo
+     - Ficha y metadatos; sin código
+     - Sin licencia explícita del original; el espejo declara CC BY 4.0
+   * - **TED-LIUM**. Charlas TED transcritas (1.4.2)
+     - OpenSLR 51 («Resource not found» el 2026-11-29); espejo Hugging Face ``distil-whisper/tedlium``
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - ``distil-whisper/tedlium``: ``main`` en ``31aa998c1cbc36063c5bd5c0ca87b082d443da02``
+     - Consulta 2026-11-29; ficha modificada 2023-09-25
+     - Sin copia del corpus completo
+     - Ficha y metadatos; sin código
+     - CC BY-NC-ND 3.0 declarada por el espejo; fuente oficial no encontrada
+   * - **Common Voice**. Mozilla, frases leídas con muchos acentos (1.4.2)
+     - Ficha Hugging Face ``mozilla-foundation/common_voice_17_0`` (desde 2025 solo por Mozilla Data Collective)
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - ``mozilla-foundation/common_voice_17_0``: ``main`` en ``11dc88355e899d1bf2df74f01b904a8544a17b33``
+     - Consulta 2026-11-29; ficha modificada 2025-10-24
+     - Sin copia del corpus completo
+     - Ficha y metadatos; sin código
+     - CC0 según Mozilla (1.4.1); términos actuales de Mozilla Data Collective no legibles sin registro
+   * - **FLORES+**. Frases paralelas multilingües (``eng_Latn``, ``spa_Latn``) (1.4.2)
+     - Hugging Face ``openlanguagedata/flores_plus``
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - ``openlanguagedata/flores_plus``: ``main`` en ``286d1e920e5ad8cf3a5bbbb5baac111d13d082de``
+     - Consulta 2026-11-29; ficha modificada 2026-11-22
+     - Sin copia del corpus completo
+     - Ficha y metadatos; sin código
+     - CC BY-SA 4.0 con acceso condicionado (``gated: auto``): no realojar donde lo indexen rastreadores; mantenerlo fuera de datos de entrenamiento
+   * - **WMT24++**. Google, inglés–español (México) por dominios, referencia posteditada (1.4.2)
+     - Hugging Face ``google/wmt24pp``
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - ``google/wmt24pp``: ``main`` en ``fd7405c06494bc66a57b25f55d217a72f96e60dc``
+     - Consulta 2026-11-29; ficha modificada 2026-07-30
+     - Sin copia del corpus completo
+     - Ficha y metadatos; sin código
+     - Apache-2.0 (ficha)
+   * - **TED (WIT3)**. Charlas TED traducidas por voluntarios, 2014 a 2016 (1.4.2)
+     - Hugging Face ``IWSLT/ted_talks_iwslt``
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - ``IWSLT/ted_talks_iwslt``: ``main`` en ``39479634113d3d716305d294dfa5581fa29df496``
+     - Consulta 2026-11-29; ficha modificada 2024-01-18
+     - Sin copia del corpus completo
+     - Ficha y metadatos; sin código
+     - CC BY-NC-ND 4.0 (ficha)
+   * - **MuST-C (inglés–español)**. Traducción de voz de charlas TED (1.4.2)
+     - ``https://ict.fbk.eu/must-c/`` (no legible el 2026-11-29); espejo de solo texto ``kudo-research/mustc-en-es-text-only``
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - ``kudo-research/mustc-en-es-text-only``: ``main`` en ``c03311f799a8599b310cf2a5f43ee8a1f86cfd1f``
+     - Consulta 2026-11-29; ficha modificada 2022-10-22
+     - Sin copia del corpus completo
+     - Ficha y metadatos; sin código
+     - CC BY-NC-ND 4.0 declarada por el espejo; página oficial no legible
+   * - **Europarl-ST v1.1**. Traducción de voz del Parlamento Europeo con segmentos (``segments.lst``) (1.4.2)
+     - ``https://www.mllp.upv.es/europarl-st/`` (``README.md``)
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - — (versión v1.1, sin Git)
+     - v1.1 (2020-09-03); consulta 2026-11-29
+     - Sin copia del corpus completo
+     - Ficha y metadatos; sin código
+     - Construcción CC BY-NC 4.0; «All rights of the data belong to the European Union and respective copyright holders» (``README.md``, releído el 2026-11-29)
+   * - **CoVoST 2**. Traducción de voz de Common Voice (1.4.2)
+     - Hugging Face ``facebook/covost2``
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - ``facebook/covost2``: ``main`` en ``369b47c4c20aff1193b8edeeedc37d14ae28226b``
+     - Consulta 2026-11-29; ficha modificada 2024-01-18
+     - Sin copia del corpus completo
+     - Ficha y metadatos; sin código
+     - CC BY-NC 4.0 (ficha)
+   * - **CML-TTS**. Voz multilingüe para TTS; español a 24 kHz (1.4.2)
+     - Hugging Face ``ylacombe/cml-tts``
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - ``ylacombe/cml-tts``: ``main`` en ``48aedd7a8ea08efc75cae3e81fbefa9720df0812``
+     - Consulta 2026-11-29; ficha modificada 2023-11-24
+     - Sin copia del corpus completo
+     - Ficha y metadatos; sin código
+     - CC BY 4.0 (ficha)
+   * - **LJSpeech**. Voz en inglés de una hablante para TTS (1.4.2)
+     - Hugging Face ``keithito/lj_speech``
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - ``keithito/lj_speech``: ``main`` en ``1532a199abd253d1d9511ea04d6d7f45a12a39f9``
+     - Consulta 2026-11-29; ficha modificada 2024-08-14
+     - Sin copia del corpus completo
+     - Ficha y metadatos; sin código
+     - ``unlicense`` en los metadatos de la ficha
+   * - **MIRACL**. Recuperación multilingüe con juicios de relevancia (español e inglés) (1.4.2)
+     - Hugging Face ``miracl/miracl``
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - ``miracl/miracl``: ``main`` en ``5be20db9509754dadad47689368639fcec739c00``
+     - Consulta 2026-11-29; ficha modificada 2024-12-29
+     - Sin copia del corpus completo
+     - Ficha y metadatos; sin código
+     - Apache-2.0 (ficha)
+   * - **SciFact (BEIR)**. Recuperación de afirmaciones científicas (1.4.2)
+     - Hugging Face ``BeIR/scifact``
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - ``BeIR/scifact``: ``main`` en ``b3b5335604bf5ee3c4447671af975ea25143d4f5``
+     - Consulta 2026-11-29; ficha modificada 2026-04-09
+     - Sin copia del corpus completo
+     - Ficha y metadatos; sin código
+     - CC BY-SA 4.0 (ficha)
+   * - **MS MARCO**. Microsoft, recuperación de pasajes (1.4.2)
+     - Hugging Face ``microsoft/ms_marco``
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - ``microsoft/ms_marco``: ``main`` en ``a47ee7aae8d7d466ba15f9f0bfac3b3681087b3a``
+     - Consulta 2026-11-29; ficha modificada 2024-01-04
+     - Sin copia del corpus completo
+     - Ficha y metadatos; sin código
+     - No declarada en la ficha («More Information Needed»)
+   * - **MMMU**. Comprensión multimodal de nivel universitario (1.4.2)
+     - Hugging Face ``MMMU/MMMU``
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - ``MMMU/MMMU``: ``main`` en ``876ce5cb130f7f7e290ce4d9984357737d4db5cf``
+     - Consulta 2026-11-29; ficha modificada 2026-10-05
+     - Sin copia del corpus completo
+     - Ficha y metadatos; sin código
+     - Apache-2.0 (ficha), con descargo sobre los derechos de las fuentes
+   * - **IWSLT 2017**. Traducción de charlas TED, IWSLT 2017 (1.4.2)
+     - Hugging Face ``IWSLT/iwslt2017``
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - ``IWSLT/iwslt2017``: ``main`` en ``c18a4f81a47ae6fa079fe9d32db288ddde38451d``
+     - Consulta 2026-11-29; ficha modificada 2023-04-05
+     - Sin copia del corpus completo
+     - Ficha y metadatos; sin código
+     - CC BY-NC-ND 4.0 (ficha; la autoridad registra CC BY-NC-ND sin versión)
+   * - **SlideVQA**. Preguntas sobre diapositivas (1.4.2)
+     - Hugging Face ``NTT-hil-insight/SlideVQA``
+     - Sin copia
+     - ``NTT-hil-insight/SlideVQA``: ``main`` en ``e780ea258d734958befbfaed19fa059584642ca8``
+     - Consulta 2026-11-29; ficha modificada 2025-03-27
+     - Sin copia del corpus completo
+     - Ficha y metadatos; sin código
+     - Sin campo de licencia; acceso con aceptación (``gated: auto``)
+   * - **ChartQA**. Preguntas sobre gráficos (1.4.2)
+     - Hugging Face ``HuggingFaceM4/ChartQA``
+     - Sin copia
+     - ``HuggingFaceM4/ChartQA``: ``main`` en ``b605b6e08b57faf4359aeb2fe6a3ca595f99b6c5``
+     - Consulta 2026-11-29; ficha modificada 2024-03-05
+     - Sin copia del corpus completo
+     - Ficha y metadatos; sin código
+     - GPL-3.0 (ficha)
 
 .. list-table:: Conocimiento y disposición (campos 14 a 20)
    :header-rows: 1
@@ -1672,7 +2071,7 @@ Inteligencia artificial local: benchmarks y cualificación (1.4.1)
      - Restricciones
      - Reutilización y disposición
      - Investigación pendiente
-     - Profundidad en la 1.4.1
+     - Profundidad (1.4.1; 1.4.2)
    * - PocketPal Device Rules
      - :doc:`cualificación de inferencia </knowledge-base/research/inference-qualification-analysis>`, §3
      - QF-01 a QF-05 (identidad de SoC, banda de RAM; exclusión de Qwen3.5-9B no prueba incompatibilidad)
@@ -1729,6 +2128,214 @@ Inteligencia artificial local: benchmarks y cualificación (1.4.1)
      - Documento: se parafrasea y se cita; ``NOT_APPLICABLE`` como resultado
      - Ninguna
      - Comparativa
+   * - LibriSpeech
+     - :ref:`cualificación de inferencia, §18.2 <knowledge-base-research-inference-qualification-analysis-182-inventario-de-corpus-candidatos>`; §8 (1.4.1)
+     - QF-24
+     - ASR en inglés, lectura limpia
+     - Atribución; no es conferencia ni contenido técnico
+     - Corpus de evaluación: ``EXTENDS_EXISTING``
+     - Ninguna
+     - Comparativa (1.4.2)
+   * - MLS
+     - :ref:`cualificación de inferencia, §18.2 <knowledge-base-research-inference-qualification-analysis-182-inventario-de-corpus-candidatos>`
+     - QF-24
+     - ASR en inglés y español; TTS
+     - Atribución
+     - Corpus de evaluación: ``NEW_CANDIDATE``
+     - Ninguna
+     - Comparativa (1.4.2)
+   * - VoxPopuli
+     - :ref:`cualificación de inferencia, §18.2 <knowledge-base-research-inference-qualification-analysis-182-inventario-de-corpus-candidatos>`
+     - QF-24
+     - ASR en inglés y español, acentos L2
+     - Aviso del Parlamento Europeo: reproducir el elemento completo y citar la fuente
+     - Corpus de evaluación: ``NEW_CANDIDATE``
+     - Ninguna
+     - Comparativa (1.4.2)
+   * - FLEURS
+     - :ref:`cualificación de inferencia, §18.2 <knowledge-base-research-inference-qualification-analysis-182-inventario-de-corpus-candidatos>`; §8 (1.4.1)
+     - QF-24
+     - ASR y traducción con la misma frase en inglés y español
+     - Atribución; habla leída de frases cortas
+     - Corpus de evaluación: ``EXTENDS_EXISTING``
+     - Ninguna
+     - Comparativa (1.4.2)
+   * - AMI Meeting Corpus
+     - :ref:`cualificación de inferencia, §18.2 <knowledge-base-research-inference-qualification-analysis-182-inventario-de-corpus-candidatos>`; §8 (1.4.1)
+     - QF-24
+     - ASR de reuniones con tiempos por segmento
+     - Atribución; inglés
+     - Corpus de evaluación: ``EXTENDS_EXISTING``
+     - Ninguna
+     - Comparativa (1.4.2)
+   * - Earnings-21
+     - :ref:`cualificación de inferencia, §18.2 <knowledge-base-research-inference-qualification-analysis-182-inventario-de-corpus-candidatos>`; §8 (1.4.1)
+     - QF-24, QF-26
+     - ASR de entidades y números con tiempos por token
+     - Compartir igual en derivados distribuidos
+     - Corpus de evaluación: ``EXTENDS_EXISTING``
+     - Ninguna
+     - Comparativa (1.4.2)
+   * - Earnings-22
+     - :ref:`cualificación de inferencia, §18.2 <knowledge-base-research-inference-qualification-analysis-182-inventario-de-corpus-candidatos>`
+     - QF-24
+     - ASR con acentos y entidades
+     - Licencia del original sin verificar
+     - Corpus de evaluación: ``UNVERIFIED``
+     - Leer la fuente original
+     - Comparativa (1.4.2)
+   * - People's Speech
+     - :ref:`cualificación de inferencia, §18.2 <knowledge-base-research-inference-qualification-analysis-182-inventario-de-corpus-candidatos>`
+     - QF-24, QF-26
+     - ASR en inglés diverso
+     - Licencia por elemento; partes con compartir igual
+     - Corpus de evaluación: ``NEW_CANDIDATE``
+     - Filtrar por licencia antes de usar
+     - Comparativa (1.4.2)
+   * - ACL 60/60
+     - :ref:`cualificación de inferencia, §18.2 <knowledge-base-research-inference-qualification-analysis-182-inventario-de-corpus-candidatos>`; §8 (1.4.1)
+     - QF-24, QF-25, QF-27
+     - ASR y traducción de contenido técnico
+     - Licencia del original sin verificar; crear referencias en español solo si la licencia lo permite
+     - Corpus de evaluación: ``UNVERIFIED``
+     - Licencia del conjunto original
+     - Comparativa (1.4.2)
+   * - TED-LIUM
+     - :ref:`cualificación de inferencia, §18.2 <knowledge-base-research-inference-qualification-analysis-182-inventario-de-corpus-candidatos>`
+     - QF-24, QF-26
+     - ASR de charlas
+     - No comercial y sin derivados; fuente oficial inaccesible
+     - Corpus de evaluación: ``UNVERIFIED``
+     - Localizar la fuente oficial
+     - Comparativa (1.4.2)
+   * - Common Voice
+     - :ref:`cualificación de inferencia, §18.2 <knowledge-base-research-inference-qualification-analysis-182-inventario-de-corpus-candidatos>`; §8 (1.4.1)
+     - QF-24
+     - ASR con acentos en inglés y español
+     - Términos de distribución no leídos
+     - Corpus de evaluación: ``UNVERIFIED``
+     - Leer los términos de Mozilla Data Collective
+     - Comparativa (1.4.2)
+   * - FLORES+
+     - :ref:`cualificación de inferencia, §18.2 <knowledge-base-research-inference-qualification-analysis-182-inventario-de-corpus-candidatos>`
+     - QF-24, QF-26
+     - Traducción inglés–español
+     - Compartir igual y condiciones de acceso
+     - Corpus de evaluación: ``NEW_CANDIDATE``
+     - Ninguna
+     - Comparativa (1.4.2)
+   * - WMT24++
+     - :ref:`cualificación de inferencia, §18.2 <knowledge-base-research-inference-qualification-analysis-182-inventario-de-corpus-candidatos>`
+     - QF-24
+     - Traducción inglés–español
+     - Excluir ``is_bad_source``
+     - Corpus de evaluación: ``NEW_CANDIDATE``
+     - Ninguna
+     - Comparativa (1.4.2)
+   * - TED (WIT3)
+     - :ref:`cualificación de inferencia, §18.2 <knowledge-base-research-inference-qualification-analysis-182-inventario-de-corpus-candidatos>`
+     - QF-24, QF-26
+     - Traducción inglés–español de charlas
+     - No comercial y sin derivados
+     - Corpus de evaluación: ``NEW_CANDIDATE`` (solo investigación)
+     - Ninguna
+     - Comparativa (1.4.2)
+   * - MuST-C (inglés–español)
+     - :ref:`cualificación de inferencia, §18.2 <knowledge-base-research-inference-qualification-analysis-182-inventario-de-corpus-candidatos>`
+     - QF-24, QF-26
+     - Traducción de voz inglés–español
+     - No comercial y sin derivados; fuente oficial inaccesible
+     - Corpus de evaluación: ``UNVERIFIED``
+     - Leer la fuente oficial
+     - Comparativa (1.4.2)
+   * - Europarl-ST v1.1
+     - :ref:`cualificación de inferencia, §18.2 <knowledge-base-research-inference-qualification-analysis-182-inventario-de-corpus-candidatos>`
+     - QF-24, QF-26
+     - Traducción de voz inglés–español con tiempos
+     - No comercial; derechos de la Unión Europea sobre los datos
+     - Corpus de evaluación: ``NEW_CANDIDATE`` (solo investigación)
+     - Ninguna
+     - Comparativa (1.4.2)
+   * - CoVoST 2
+     - :ref:`cualificación de inferencia, §18.2 <knowledge-base-research-inference-qualification-analysis-182-inventario-de-corpus-candidatos>`
+     - QF-24
+     - Solo español→inglés (no inglés→español)
+     - No comercial
+     - Corpus de evaluación: ``NOT_APPLICABLE`` para inglés→español
+     - Ninguna
+     - Comparativa (1.4.2)
+   * - CML-TTS
+     - :ref:`cualificación de inferencia, §18.2 <knowledge-base-research-inference-qualification-analysis-182-inventario-de-corpus-candidatos>`
+     - QF-24
+     - TTS en español
+     - Atribución
+     - Corpus de evaluación: ``NEW_CANDIDATE``
+     - Ninguna
+     - Comparativa (1.4.2)
+   * - LJSpeech
+     - :ref:`cualificación de inferencia, §18.2 <knowledge-base-research-inference-qualification-analysis-182-inventario-de-corpus-candidatos>`
+     - QF-24
+     - TTS en inglés
+     - Ninguna declarada
+     - Corpus de evaluación: ``NEW_CANDIDATE``
+     - Ninguna
+     - Comparativa (1.4.2)
+   * - MIRACL
+     - :ref:`cualificación de inferencia, §18.2 <knowledge-base-research-inference-qualification-analysis-182-inventario-de-corpus-candidatos>`
+     - QF-24
+     - Búsqueda semántica en español e inglés
+     - Ninguna declarada
+     - Corpus de evaluación: ``NEW_CANDIDATE``
+     - Ninguna
+     - Comparativa (1.4.2)
+   * - SciFact (BEIR)
+     - :ref:`cualificación de inferencia, §18.2 <knowledge-base-research-inference-qualification-analysis-182-inventario-de-corpus-candidatos>`
+     - QF-24
+     - Búsqueda técnica en inglés
+     - Compartir igual
+     - Corpus de evaluación: ``NEW_CANDIDATE``
+     - Ninguna
+     - Comparativa (1.4.2)
+   * - MS MARCO
+     - :ref:`cualificación de inferencia, §18.2 <knowledge-base-research-inference-qualification-analysis-182-inventario-de-corpus-candidatos>`
+     - QF-24
+     - Búsqueda
+     - Licencia sin declarar
+     - Corpus de evaluación: ``UNVERIFIED``
+     - Leer las condiciones de Microsoft
+     - Comparativa (1.4.2)
+   * - MMMU
+     - :ref:`cualificación de inferencia, §18.2 <knowledge-base-research-inference-qualification-analysis-182-inventario-de-corpus-candidatos>`
+     - QF-24
+     - Comprensión visual
+     - Derechos de las fuentes de las imágenes
+     - Corpus de evaluación: ``NEW_CANDIDATE``
+     - Ninguna
+     - Comparativa (1.4.2)
+   * - IWSLT 2017
+     - :ref:`cualificación de inferencia, §18.3 <knowledge-base-research-inference-qualification-analysis-183-condiciones-de-uso-y-conservacion>`
+     - QF-24
+     - Sin par inglés–español
+     - No comercial y sin derivados
+     - Corpus de evaluación: ``NOT_APPLICABLE``
+     - Ninguna
+     - Comparativa (1.4.2)
+   * - SlideVQA
+     - :ref:`cualificación de inferencia, §18.1 <knowledge-base-research-inference-qualification-analysis-181-referencia-necesaria-por-actividad>`
+     - QF-24
+     - Comprensión de diapositivas
+     - Licencia sin declarar
+     - Corpus de evaluación: ``UNVERIFIED``
+     - Leer las condiciones de acceso
+     - Comparativa (1.4.2)
+   * - ChartQA
+     - :ref:`cualificación de inferencia, §18.1 <knowledge-base-research-inference-qualification-analysis-181-referencia-necesaria-por-actividad>`
+     - QF-24
+     - Comprensión de gráficos
+     - Copyleft sobre derivados distribuidos
+     - Corpus de evaluación: ``NEW_CANDIDATE`` (condicionado)
+     - Ninguna
+     - Comparativa (1.4.2)
 
 Organización multiplataforma (1.4.1)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1797,7 +2404,7 @@ Organización multiplataforma (1.4.1)
      - Restricciones
      - Reutilización y disposición
      - Investigación pendiente
-     - Profundidad en la 1.4.1
+     - Profundidad (1.4.1; 1.4.2)
    * - Electron Cash
      - :doc:`organización multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §3 (autoridad); :ref:`análisis de requisitos, §5.1, §15 y §16 <requirements-requirements-analysis-51-referencias>`, §16.8; :ref:`interesados y necesidades, §8 <business-stakeholders-and-needs-8-organizacion-en-productos-de-referencia>`
      - MP-01 a MP-04, MP-06, MP-16, MP-17 (Chaquopy 17.0.0 y Python 3.13; iOS histórico; sin runtime común)
@@ -1882,7 +2489,7 @@ Catálogos de descubrimiento (1.4.1)
      - Restricciones
      - Reutilización y disposición
      - Investigación pendiente
-     - Profundidad en la 1.4.1
+     - Profundidad (1.4.1; 1.4.2)
    * - awesome-mobile-llm
      - :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`, §3
      - Lista Off Grid con la URL anterior ``alichherawalla/off-grid-mobile``
@@ -1912,9 +2519,9 @@ Referencias inaccesibles o no verificadas (1.4.1)
      - Evidencia disponible
      - Cómo continuar
    * - ONNX Runtime
-     - Código y licencia: ``git clone`` falló («could not read Username»)
-     - Documentación web; uso como dependencia de sherpa-onnx (INF-28)
-     - Clonar desde un entorno con acceso y leer ``LICENSE``
+     - Código y licencia: ``git clone`` falló («could not read Username»). 1.4.2: falta solo el código fuente
+     - Documentación web; uso como dependencia de sherpa-onnx (INF-28). 1.4.2: ``LICENSE.txt`` MIT de la copia vendorizada en Moonshine ``d8d8fa2``
+     - Clonar desde un entorno con acceso
    * - Layla
      - Código; sitio no accesible desde la sesión
      - Ficha de App Store
@@ -1940,9 +2547,29 @@ Referencias inaccesibles o no verificadas (1.4.1)
      - Adaptación ya documentada
      - Obtener el texto si se necesita citarlo
    * - Opal
-     - Identidad: no hay evidencia de que ``opal-mediaplayer`` sea la «Opal» de la instrucción (§46)
-     - README y ``REUSE.toml`` del candidato (PB-23)
-     - Decisión del Responsable sobre la identidad
+     - Identidad: no hay evidencia de que ``opal-mediaplayer`` sea la «Opal» de la instrucción (§46). 1.4.2: el candidato está identificado (``Opal.MediaPlayer``, ``eaf4ef1``); sigue sin evidencia la correspondencia, y una búsqueda web no encontró otro «Opal» multimedia
+     - README y ``REUSE.toml`` del candidato (PB-23, PB-37)
+     - Decisión del Responsable sobre la identidad (D141-09)
+   * - Repositorios privados de Off Grid AI (1.4.2)
+     - ``off-grid-ai/shared`` (doce paquetes ``@offgrid/*`` y ``automation``), ``off-grid-ai/mobile-pro`` (submódulo ``pro`` de OGAM): ``git ls-remote`` pide credenciales el 2026-11-29. ``desktop-pro``, ``operator-ui`` y ``executorch-speech``, citados por el escritorio, no se intentaron
+     - Nombres, rutas, licencia declarada en el *lockfile*, pruebas públicas que los usan (no ejecutables sin ellos)
+     - No es una referencia aparte: limita la ficha de Off Grid AI; no se intenta acceso con credenciales
+   * - Origen de ``libggml-htp`` y QNN en Off Grid AI (1.4.2)
+     - Existencia pública de ``llama.rn-evergreen`` y licencia y versión de las bibliotecas QNN y HTP
+     - Rutas y nombres en el árbol de OGAM; sin avisos (OGP-13)
+     - Investigación pendiente de la ficha de Off Grid AI
+   * - Common Voice (1.4.2)
+     - Términos de distribución de Mozilla Data Collective (no legibles sin registro)
+     - Ficha de Hugging Face; CC0 declarada por Mozilla en la 1.4.1
+     - Leer los términos con registro, si el Responsable lo autoriza
+   * - TED-LIUM (1.4.2)
+     - Fuente oficial: OpenSLR 51 responde «Resource not found»
+     - Espejo ``distil-whisper/tedlium`` (CC BY-NC-ND 3.0 declarada)
+     - Localizar la fuente oficial
+   * - MuST-C (1.4.2)
+     - Fuente oficial: ``ict.fbk.eu`` redirige a una página genérica y ``mt.fbk.eu`` devuelve 404
+     - Espejo de solo texto (CC BY-NC-ND 4.0 declarada)
+     - Localizar la fuente oficial
 
 Revisiones con deriva comprobada (1.4.1)
 ----------------------------------------
@@ -1978,6 +2605,272 @@ Revisiones con deriva comprobada (1.4.1)
    * - Electrum
      - ``fa102a2501a9db6442330348d75c88586a94fb21``
      - ``5cda0bf3b3331ff7122d5fd01e394ece9422ada2``
+
+**1.4.2** (``git ls-remote`` del 2026-11-29, 22:07 UTC). Coinciden con su remoto: OGAM ``25ed01f``, SmolChat-Android ``af1ad0a``, Off Grid AI Desktop ``fe1b086`` (también ``off-grid-ai/OGAD``), Moonshine ``d8d8fa2``, Android-Document-QA ``e9d3403``, Sentence-Embeddings-Android ``3945171``, CLIP-Android ``34f8139``, Segment-Anything-Android ``5efe3b5`` y Depth-Anything-Android ``f4adf99``. Con deriva, sin actualizar (los hallazgos se fijan a la revisión inventariada):
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Referencia
+     - Revisión inventariada
+     - Rama remota el 2026-11-29
+   * - llama.cpp
+     - ``918fe468dbaae80bcdaf975c1b368023f2578ead`` y ``0ec4027a2a0183de87c007069adddc06e665f7de``
+     - ``f6d944f6d5d3fd08e21414811d592a68d1f2c558``
+   * - cpu_features
+     - ``4539c9bfc334f65acdf9db346a7411b789bd542a`` (fijada por SmolChat-Android)
+     - ``4814778e45acc394b37ca0837441ad32a2305bb1``
+
+Licencias verificadas por componente (1.4.2, §144)
+--------------------------------------------------
+
+Verificación independiente del 2026-11-29: cada licencia se leyó en el archivo del propio componente (``LICENSE``, ``NOTICE``, ``package.json``, ``package-lock.json``, ficha del modelo en su commit) y no en la propuesta del frente que lo investigó. La licencia principal de una referencia **no se extiende** a sus dependencias, binarios, modelos ni artefactos distribuidos. Niveles: *Inspeccionado* (archivo de licencia leído en la copia o en el commit), *Declarado* (manifiesto, *lockfile* o metadatos de ficha, sin texto de licencia propio), *Sin declarar* y ``UNVERIFIED``. Las licencias de modelos son insumo de D141-06; no deciden la utilización por el producto.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Componente
+     - Revisión
+     - Licencia
+     - Fuente y nivel
+     - Observación (divergencias; qué no se extiende)
+   * - Off Grid AI (repositorio OGAM)
+     - ``25ed01f844eb7dbf1ff8cb2a267862e40e2b7b90``
+     - MIT
+     - ``LICENSE`` (Inspeccionado)
+     - Solo el código del repositorio
+   * - Paquetes ``@offgrid/*`` (doce, de ``off-grid-ai/shared``)
+     - ``0.0.1`` en el *lockfile*; el commit de ``shared`` no está fijado en la publicación
+     - AGPL-3.0-only
+     - ``package-lock.json`` (Declarado; repositorio privado)
+     - ``@offgrid/automation`` solo aparece como dependencia de ``sync``, sin licencia declarada en el *lockfile*
+   * - Off Grid AI Desktop
+     - ``fe1b086f7cb9855928287dd056614c59d5c9537d``
+     - AGPL-3.0-only
+     - ``LICENSE`` y ``package.json`` (Inspeccionado)
+     - No es MIT como el móvil
+   * - Submódulos ``pro`` (``mobile-pro`` ``1674d818…``, ``desktop-pro`` ``3abd3680…``)
+     - Commits fijados por cada aplicación
+     - Desconocida
+     - Inaccesibles; ``docs/pro-licensing-plan.md`` de OGAM declara una versión Pro por clave
+     - ``UNVERIFIED``
+   * - SmolChat-Android
+     - ``af1ad0a686a4fea8bd4d0f7bc05995a11c219fd3``
+     - Apache-2.0
+     - ``LICENSE`` (Inspeccionado)
+     - No cubre los modelos que descarga
+   * - VoiceBlueprintPro
+     - ``e9a2a637d8710dfa7106c988c50be9525ce6d768``
+     - AGPL-3.0 (aplicación)
+     - ``LICENSE`` y ``NOTICE`` (Inspeccionado)
+     - ``NOTICE``: ``omnivoice/`` Apache-2.0; pesos por modelo en ``backend/config/model_licenses.json``
+   * - llama.cpp y GGML
+     - ``918fe468…`` y ``0ec4027a…``
+     - MIT («The ggml authors»)
+     - ``LICENSE`` raíz de las dos revisiones (Inspeccionado)
+     - GGML está en ``ggml/`` bajo la misma licencia; el *backend* ``ggml-hexagon`` es fuente MIT, pero eso no dice nada de los binarios ``libggml-htp`` que distribuye OGAM; ``vendor/`` con licencias propias (MIT)
+   * - whisper.cpp
+     - ``79b11911d9d38c4be2fc7dc8b4efeff3324c090f``
+     - MIT
+     - ``LICENSE`` (Inspeccionado)
+     - Los normalizadores de ``tests/`` tienen su propio ``LICENSE``
+   * - Moonshine (código)
+     - ``d8d8fa29d05ca67441a7719e70099f9f48917a93``
+     - MIT, salvo ``core/third-party``
+     - ``LICENSE`` y ``docs/license.md`` (Inspeccionado)
+     - Eigen limitado al subconjunto MPL-2.0; ONNX Runtime MIT
+   * - Moonshine (modelos de ASR)
+     - ``d8d8fa2`` (``LICENSE``, sección 2)
+     - MIT por omisión; **Moonshine AI Community License** para los modelos no *streaming* que no son de inglés (árabe, japonés, coreano, mandarín, ucraniano y vietnamita, Base y Tiny; español, Base)
+     - ``LICENSE`` (Inspeccionado)
+     - Community License: investigación y uso no comercial; uso comercial con registro y solo por debajo de 1 M USD de ingresos anuales; prohíbe usar salidas para crear o mejorar modelos generativos fundacionales; aviso y «Powered by Moonshine AI» al distribuir. TTS y G2P con licencias propias
+   * - Modelos Moonshine que descarga SmolChat-Android
+     - Hugging Face ``shubhxm0204/moonshine-asr-models`` en ``ab91fbd10f9fc2e93dd1a60086de3da3a4d3303f`` (SmolChat descarga de ``main``)
+     - Ficha: MIT
+     - Ficha y lista de archivos (Declarado)
+     - **Divergencia:** incluye ``base-zh.zip`` (mandarín Base), que el titular lista bajo la Community License; que el ZIP sea el modelo no *streaming* es inferencia por ``ASRModelArch.BASE``. La ficha de un redistribuidor no sustituye la licencia del titular
+   * - cpu_features
+     - ``4539c9bfc334f65acdf9db346a7411b789bd542a``
+     - Apache-2.0
+     - ``LICENSE`` (Inspeccionado)
+     - —
+   * - ONNX Runtime
+     - Copia vendorizada en Moonshine ``d8d8fa2``; ``onnxruntime-node`` 1.30.0 y ``onnxruntime-android`` 1.17.0 como dependencias
+     - MIT
+     - ``core/third-party/onnxruntime/LICENSE.txt`` (Inspeccionado en copia de tercero)
+     - Repositorio fuente sin clonar; las versiones de los paquetes no se leyeron
+   * - *Bindings*: ``llama.rn`` y ``@ogai/llama.rn``
+     - ``a8b691b`` (0.13.0-rc.12); ``@ogai/llama.rn`` 0.13.0-b12722
+     - MIT
+     - ``LICENSE`` de ``llama.rn`` (Inspeccionado); *lockfile* de OGAM para ``@ogai/llama.rn`` (Declarado)
+     - ``vendor/`` de ``llama.rn`` con licencias propias (OpenCL, ``codec.cpp``)
+   * - *Bindings*: ``whisper.rn``, ``react-native-executorch``
+     - 0.7.4; 0.11.1
+     - MIT
+     - *Lockfile* de OGAM (Declarado)
+     - PocketPal AI aplica un parche local a ``whisper.rn`` 0.7.4
+   * - *Binding*: ``litertlm-android``
+     - 0.20.0 (Maven, OGAM)
+     - No leída en el artefacto
+     - —
+     - LiteRT-LM es Apache-2.0 en su repositorio (1.4.1); no se extiende sin leer el artefacto: ``UNVERIFIED``
+   * - Bibliotecas nativas QNN y HTP de OGAM
+     - ``android/app/src/main/assets/qnnlibs`` (22 bibliotecas ``libQnn*``) y ``ggml-hexagon`` (``libggml-htp-v73`` a ``v85``)
+     - **Sin declarar**
+     - Ningún archivo de licencia ni aviso en el árbol (Inspeccionado: ausencia)
+     - Binarios de proveedor redistribuidos sin procedencia ni versión (OGP-13): no auditables ni redistribuibles con la evidencia disponible
+   * - ``native/video`` de OGAM
+     - ``25ed01f``
+     - MIT (stable-diffusion.cpp, leejet)
+     - ``native/video/RUNTIME-LICENSE`` (Inspeccionado)
+     - —
+   * - ``all-MiniLM-L6-v2-Q8_0.gguf`` (OGAM)
+     - En el árbol de ``25ed01f`` (25 008 064 bytes; SHA-256 ``263215c3cadd6e16740741a7624ab4cbb6c8e777688bd5331ecfbf5681c2f8ed``)
+     - Apache-2.0
+     - El SHA-256 coincide con el del archivo de ``second-state/All-MiniLM-L6-v2-Embedding-GGUF`` en ``544f204f2eaa2d71361ffc74d6df7170285b286a`` (ficha Apache-2.0; procedencia hallada por el frente de adquisición y recomprobada aquí); modelo base ``sentence-transformers/all-MiniLM-L6-v2`` en ``1110a243fdf4706b3f48f1d95db1a4f5529b4d41``, Apache-2.0 (Declarado)
+     - OGAM no registra en su árbol ni la procedencia ni el hash del archivo
+   * - ``nsfw_384_xnnpack_fp32.pte`` (OGAM, ExecuTorch)
+     - En el árbol de ``25ed01f`` (22 615 432 bytes; SHA-256 ``53d0be62ecb5e1d5221d2e7998b71e266d799739aeedd57af7710774f07adf1e``)
+     - Modelo de origen Apache-2.0
+     - ``scripts/content-safety/README.md`` declara que se exporta de ``Marqo/nsfw-image-detection-384`` con ``export_nsfw_classifier.py``; ficha en ``0c26ec22111b83f106d72a55f611ec35962bcb65``, Apache-2.0 (Declarado)
+     - Exportación no reproducida: que el ``.pte`` corresponda a esa revisión no está verificado (``UNVERIFIED``)
+   * - LFM3-VL-2B (Liquid AI), empaquetado por OGAM como Play AI pack
+     - Fijado en ``b36554cf`` según ``third_party/README.md``; ``HEAD`` de la ficha: ``23387beda43c60310348e83e25f78f33c3140d3a``
+     - LFM Open License v1.0
+     - ``third_party/LFM-Open-License-v1.0.txt`` (Inspeccionado)
+     - Uso comercial solo para entidades por debajo de 10 M USD de ingresos anuales (sección 5)
+   * - Kokoro-82M
+     - ``hexgrad/Kokoro-82M`` en ``f3ff3571791e39611d31c381e3a41a3af07b4987``; ``onnx-community/Kokoro-82M-v1.0-ONNX`` en ``1939ad2a8e416c0acfeecc08a694d14ef25f2231``
+     - Apache-2.0
+     - Fichas (Declarado)
+     - Qué revisión usa OGAM no es verificable (proveedor en ``pro``); el escritorio usa ``kokoro-js`` 1.2.1 (licencia no leída)
+   * - Whisper en formato GGML
+     - ``ggerganov/whisper.cpp`` en ``5359861c739e955e79d9a303bcbc70fb988958b1``
+     - MIT
+     - Ficha (Declarado)
+     - El catálogo de OGAM descarga de ``resolve/main`` sin revisión: la misma URL puede servir otro archivo
+   * - Qwen3-ASR 0.6B
+     - ``ggml-org/Qwen3-ASR-0.6B-GGUF`` en ``b98bf4381df3b400b929dcaff0dc83b6dafe221b``; base ``Qwen/Qwen3-ASR-0.6B`` en ``5eb144179a02acc5e5ba31e748d22b0cf3e303b0``
+     - Apache-2.0
+     - Fichas (Declarado)
+     - Pesos no descargados (frente de voz)
+   * - NLLB-200 distilled 600M
+     - ``facebook/nllb-200-distilled-600M`` en ``f8d333a098d19b4fd9a8b18f94170487ad3f821d``
+     - CC BY-NC 4.0
+     - Ficha (Declarado)
+     - Corrobora la restricción de la 1.4.1 (INF-03) en la revisión actual
+   * - Sortformer 4spk v1
+     - ``nvidia/diar_sortformer_4spk-v1`` en ``2617bffbd820aa29d8f1fb6ab6f9ed7f0adbc996``
+     - CC BY-NC 4.0
+     - Ficha (Declarado)
+     - Corrobora la 1.4.1
+   * - OmniVoice
+     - ``k2-fsa/OmniVoice`` en ``3fc979d1cd72492cd679c5ac2611e0d7ac047ba1``; ``Serveurperso/OmniVoice-GGUF`` en ``017094167b5c9ed565a5076ac9b3b93c5ecf5c73``
+     - Código Apache-2.0; modelo preentrenado CC BY-NC; GGUF: CC BY-NC 4.0
+     - ``README.md`` de ``k2-fsa/OmniVoice`` (sección *License*, sin campo de licencia en los metadatos); ficha del GGUF (Declarado)
+     - Corrobora la revisión actual de INF-04; la divergencia histórica (Apache-2.0 en la revisión que fija VoiceBlueprintPro) sigue registrada en R-37
+   * - Qwen2.5-VL-3B-Instruct
+     - ``Qwen/Qwen2.5-VL-3B-Instruct`` en ``66285546d2b821cf421d4f5eb2576359d3770cd3``
+     - ``qwen-research`` (``license_name`` de la ficha)
+     - Ficha (Declarado)
+     - Corrobora la 1.4.1: no es de uso comercial libre
+   * - Motores fijados por Off Grid AI Desktop (``resources/engine-pins.json``)
+     - llama.cpp ``b12810``; bifurcación Prism ``prism-b12232-f702476``; stable-diffusion.cpp ``79dc7ca9074d79419a46380cdb95a4524db9b74c``; whisper.cpp v1.9.5; sherpa-onnx v2.0.3; FFmpeg n9.0.2; MLX 0.32.4
+     - Las de cada proyecto upstream
+     - Manifiesto con SHA-256 por plataforma (Inspeccionado el manifiesto, no los binarios)
+     - Binarios no descargados: su licencia efectiva (en particular la de la build de FFmpeg, que depende de sus opciones) no se verificó
+
+Modalidades de reutilización por licencia (1.4.2, §145)
+-------------------------------------------------------
+
+Complementa la «Disposición vigente de reutilización» sin sustituirla. Durante la 1.4.2 **no se copia código de productos externos a ehangor**: las modalidades se registran para preparar decisiones (D141-06 y la elección futura de componentes), no para ejercerlas. Las ocho modalidades del §145 se agrupan por pares cuando la licencia las trata igual: *investigación* y *comprensión contractual* (leer, ejecutar aislado, describir contratos y comportamiento); *reutilización conceptual* e *implementación propia* (ideas, contratos y casos de prueba reescritos sin copiar la expresión); *incorporación de código*; *integración como biblioteca* y *utilización como proceso independiente*; *distribución*. Para pesos y corpus, «incorporar» y «usar como biblioteca» equivalen a cargar el modelo o usar el corpus en una cualificación. Lo que aquí figura como condición es la lectura del texto de la licencia; los límites jurídicos (por ejemplo, cuándo un proceso separado deja de ser obra derivada) los decide el Responsable.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Clase de licencia
+     - Ejemplos verificados (1.4.1 y 1.4.2)
+     - Investigación y comprensión contractual
+     - Reutilización conceptual e implementación propia
+     - Incorporación de código
+     - Biblioteca o proceso independiente
+     - Distribución
+     - Alternativa permitida si una modalidad queda impedida
+   * - Permisiva (MIT, BSD, Apache-2.0, The Unlicense, PSF)
+     - OGAM (repositorio), SmolChat-Android, llama.cpp y GGML, whisper.cpp, cpu_features, código de Moonshine, ``llama.rn``, ONNX Runtime, Android-Document-QA, Sentence-Embeddings-Android, sherpa-onnx, LiteRT-LM, yt-dlp
+     - Permitidas
+     - Permitidas
+     - Permitida conservando el aviso de *copyright* y la licencia; Apache-2.0 exige además conservar ``NOTICE`` e indicar cambios
+     - Permitidas
+     - Permitida con los avisos
+     - —
+   * - Copyleft débil (LGPL-2.1+, MPL-2.0)
+     - libVLC, LibVLCSharp, build gestionada de FFmpeg (LGPL, ADR-0039), Eigen (subconjunto MPL-2.0 en Moonshine), mpv con ``-Dgpl=false``
+     - Permitidas
+     - Permitidas
+     - Los archivos modificados del componente siguen bajo su licencia (MPL por archivo; LGPL por biblioteca)
+     - Biblioteca: permitida conservando la posibilidad de sustituirla (LGPL) y publicando las modificaciones del componente; proceso: permitido
+     - Con el código fuente del componente y sus avisos
+     - Enlace dinámico o proceso separado; implementación propia del contrato
+   * - Copyleft fuerte (GPL-2.0, GPL-3.0)
+     - Aplicación VLC, vlc-android, mpv por omisión, Seal, NewPipe, AiPaca, Janas, ChartQA (corpus)
+     - Permitidas
+     - Permitidas: ideas, comportamiento, contratos y casos de prueba descritos
+     - Solo si ehangor se distribuye bajo una licencia compatible (decisión del Responsable; R-52)
+     - Biblioteca: misma condición que la incorporación; proceso independiente: posible según la frontera jurídica entre programas separados (Responsable)
+     - Del componente, con su código fuente
+     - Implementación propia del contrato; componente equivalente con licencia permisiva o débil; proceso externo del Usuario
+   * - Copyleft fuerte de red (AGPL-3.0)
+     - Paquetes ``@offgrid/*``, Off Grid AI Desktop, VoiceBlueprintPro, VoiceStudio, ChatterUI, Open Video Downloader
+     - Permitidas
+     - Permitidas
+     - Como la GPL, y además ofrecer una versión modificada por red obliga a publicar su código
+     - Como la GPL
+     - Del componente, con su código fuente
+     - Como la GPL. Para OGAM: distinguir el repositorio MIT de los paquetes y del escritorio AGPL (OGP-21)
+   * - Sin licencia o comercial cerrada
+     - Lantern, PocketPal Device Rules, YTDownload-2026, ``awesome-build-local-ai-apps``, Layla, Locally AI, Private LLM
+     - Permitidas (lectura y ejecución aislada)
+     - Permitidas sin copiar la expresión
+     - No, sin licencia del titular
+     - Solo con licencia del titular (aplicaciones comerciales: como producto del Usuario, fuera de ehangor)
+     - No
+     - Implementación propia; referencia equivalente con licencia
+   * - Binarios de proveedor sin licencia declarada
+     - Bibliotecas QNN y ``libggml-htp`` incluidas en OGAM
+     - Permitidas: existencia, nombres, contrato de carga
+     - Permitidas
+     - No
+     - Solo obteniéndolos del proveedor bajo sus términos (no verificados)
+     - No con la evidencia disponible
+     - Ruta de aceleración con *runtime* de licencia conocida o sin aceleración; obtener el SDK del proveedor si el Responsable lo decide
+   * - Pesos con licencia no comercial o con umbral
+     - NLLB-200, Sortformer, OmniVoice (modelo), Qwen2.5-VL-3B (``qwen-research``), modelos Moonshine con Community License (incluido español Base), LFM3-VL-2B (umbral 10 M USD), modelos de Edge0
+     - Investigación y experimentación permitidas en las condiciones de cada licencia
+     - Permitidas (arquitectura, formato y método se describen sin copiar pesos)
+     - Cargar el modelo en el producto: solo si el uso previsto entra en la licencia (no comercial; o registro y umbral de ingresos en Moonshine y LFM)
+     - Cualificación: válida para investigar; para el producto, solo en las mismas condiciones
+     - No comercial o condicionada; nunca sin la licencia y los avisos exigidos
+     - Otra revisión o familia con licencia permisiva para la misma necesidad (Whisper MIT, Qwen3-ASR Apache-2.0, Moonshine *streaming* o inglés MIT, Kokoro Apache-2.0); no se descartan familias completas por una revisión (§139)
+   * - Corpus con NC, ND, SA o acceso condicionado
+     - TED-LIUM, TED (WIT3), MuST-C, Europarl-ST, CoVoST 2, IWSLT 2017 (NC o ND); Earnings-21, Earnings-22, People's Speech, FLORES+, SciFact (SA); FLORES+ (no realojar, fuera de entrenamiento)
+     - Permitidas
+     - Permitidas (protocolos, métricas y estructura del corpus)
+     - No aplica (datos, no código)
+     - Evaluación interna: según la licencia; si una evaluación para un producto comercial es «uso comercial» lo decide el Responsable (QF-26)
+     - ND: no distribuir referencias derivadas; SA: derivados bajo la misma licencia; NC: no comercial
+     - Corpus CC BY, CC0 o Apache-2.0 para la cualificación (LibriSpeech, MLS, FLEURS, AMI, VoxPopuli, WMT24++, MIRACL, CML-TTS); corpus propio con condiciones (cualificación, §19)
+   * - Adición NO-AI
+     - Opal (candidato ``opal-mediaplayer``)
+     - Solo metadatos (identidad, licencia, README): la adición prohíbe el entrenamiento de IA y la minería de textos y datos
+     - Comportamiento descrito en su README, sin analizar el código
+     - No
+     - No
+     - No
+     - Cualquier otra referencia multimedia (VLC, mpv)
 
 Métricas de referencias (1.4.1, §146)
 -------------------------------------
@@ -2090,3 +2983,129 @@ Poblaciones contadas sobre las fichas de este inventario. «Inicial» es el inve
      - 87
 
 Clasificación inicial por clase: las referencias del inventario en ``37c76d4`` se asignan a la clase que tienen en sus fichas (Edge0, Janas y kimi-k3-in-c en runtimes; Electrum, Electron Cash y Chaquopy en multiplataforma).
+
+Métricas de referencias (1.4.2, §174)
+-------------------------------------
+
+«Inicial» es este inventario al empezar la 1.4.2 (``develop`` en ``3a96c906cacf83e2beb212a55f85bb96d0044b13``, idéntico en este documento al punto de integración de la primera ola), es decir, el «final» de la 1.4.1; «final», este documento. Se usan las definiciones de las métricas de la 1.4.1. Los recuentos de fichas y de investigación pendiente se obtuvieron contando las filas de las tablas de este documento, no a mano; las poblaciones de flujo describen lo ocurrido en la 1.4.2. El crecimiento del inventario no mide la calidad de la investigación (§174): la mayor parte de las referencias nuevas son corpus de evaluación registrados por su licencia, no investigaciones de código.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Población
+     - Inicial
+     - Final
+     - Composición
+   * - Referencias registradas
+     - 87
+     - 121
+     - 34 nuevas: 26 corpus de evaluación; 5 con repositorio adquirido (Off Grid AI Desktop, Android-Document-QA, Sentence-Embeddings-Android, cpu_features, Moonshine); 3 identificadas sin copia (CLIP-Android, Segment-Anything-Android, Depth-Anything-Android)
+   * - Referencias con repositorio o copia en ``/tmp``
+     - 80
+     - 85
+     - Las cinco con repositorio adquirido. Los corpus solo tienen su ficha copiada en el espacio de experimentos (no persistente) y no se cuentan, salvo LibriSpeech, cuyos diez enunciados de la 1.4.1 ya estaban en ``qual-exp`` y no cambian el recuento
+   * - Referencias recuperadas y comprobadas
+     - —
+     - 80
+     - Barrido del 2026-11-29 de los repositorios Git de ``/tmp`` hasta cinco niveles, excluido el material de trabajo de ehangor: 79 repositorios con ``HEAD`` registrado en este inventario y árbol de trabajo limpio, más el repositorio vacío ``sandbox/ffmpeg-release-9.0`` (sin commits)
+   * - Referencias reutilizadas sin volver a clonar
+     - —
+     - 19
+     - OGAM y SmolChat-Android (§13), VLC, vlc-android, LibVLCSharp, mpv, Opal, ``llama.rn``, PocketPal AI, Google AI Edge Gallery, VoiceBlueprintPro, llama.cpp (``918fe46``), whisper.cpp (también su binario compilado de la 1.4.1), sherpa-onnx, ExecuTorch, LiteRT-LM, PrismLocal, MNN y la documentación de plataformas
+   * - Referencias adquiridas
+     - —
+     - 8 (más 26 corpus por ficha)
+     - Cinco referencias nuevas por repositorio; una segunda copia (historial de OGAM) y una segunda revisión (llama.cpp ``0ec4027``) de referencias existentes; tres por ``git ls-remote`` y archivos en el commit
+   * - Referencias actualizadas justificadamente
+     - —
+     - 2
+     - Por adquisición de otra revisión o copia, no por actualizar un clon: llama.cpp (revisión del submódulo de SmolChat-Android) y Off Grid AI (historial para el §47). Dos referencias con deriva no se actualizaron (llama.cpp ``master``, cpu_features)
+   * - Referencias inaccesibles
+     - 7
+     - 10
+     - Se añaden Common Voice (términos), TED-LIUM y MuST-C (fuente oficial); ONNX Runtime sigue inaccesible en cuanto a código, aunque su licencia se leyó en una copia de tercero. Opal sigue aparte como no verificada. Los repositorios privados de Off Grid AI limitan su ficha y no se cuentan como referencias
+   * - Referencias investigadas profundamente
+     - 15
+     - 19
+     - Off Grid AI y SmolChat-Android (de comparativas a profundas), Android-Document-QA y Sentence-Embeddings-Android
+   * - Referencias investigadas de forma especializada
+     - 15
+     - 18
+     - Off Grid AI Desktop, cpu_features, Moonshine
+   * - Referencias investigadas comparativamente
+     - 44
+     - 68
+     - 44 − 2 (Off Grid AI y SmolChat pasan a profundas) + 26 corpus
+   * - Referencias sin investigación por profundidad
+     - 13
+     - 16
+     - Las 13 de la 1.4.1 más las 3 de solo aplicabilidad. Reconciliación: 19 + 18 + 68 + 16 = 121
+   * - Referencias con restricciones
+     - 38
+     - 58
+     - Se añaden Off Grid AI (paquetes AGPL, binarios sin licencia, modelo LFM), Off Grid AI Desktop (AGPL), SmolChat-Android (modelo Moonshine con licencia divergente), Moonshine (Community License) y 16 corpus (NC, ND, SA, GPL, condiciones de acceso o licencia sin declarar o sin verificar). Que Off Grid AI y SmolChat no figuraran entre las 38 es inferencia: la 1.4.1 registró para ambos una disposición permisiva
+   * - Referencias con investigación pendiente
+     - 30 (36 según el criterio de la 1.4.1)
+     - 42
+     - Fichas cuyo campo «Investigación pendiente» no empieza por «Ninguna», contadas igual al inicio y al final. Se añaden Off Grid AI Desktop, SmolChat-Android, cpu_features, Sentence-Embeddings-Android, Moonshine y ocho corpus; deja de estar pendiente mpv (``libmpv`` leído)
+   * - Repositorios Git de referencia
+     - 73
+     - 80
+     - Los siete de ``/tmp/ref142`` (incluidos el historial de OGAM y la segunda revisión de llama.cpp)
+   * - Revisiones Git de código registradas
+     - 76 commits completos
+     - 85 commits completos
+     - Nueve: Off Grid AI Desktop, llama.cpp ``0ec4027``, cpu_features, Moonshine, Android-Document-QA, Sentence-Embeddings-Android, CLIP-Android, Segment-Anything-Android y Depth-Anything-Android. El historial de OGAM repite ``25ed01f``. Desde la 1.4.2 las fichas tocadas registran además el árbol de cada commit
+   * - Revisiones de fichas de Hugging Face y versiones sin Git
+     - 1 (``ggerganov/whisper.cpp`` ``5359861``, en la fila de experimentos)
+     - 41, más una versión sin Git
+     - 40 nuevas: 26 de corpus y 14 de modelos (la tabla de licencias registra 15; ``5359861`` ya figuraba); Europarl-ST v1.1 sin Git
+   * - Productos
+     - 65
+     - 72
+     - Android-Document-QA, Sentence-Embeddings-Android, CLIP-Android, Segment-Anything-Android, Depth-Anything-Android, cpu_features y Moonshine. Off Grid AI Desktop se agrupa con Off Grid AI; los corpus no son productos
+   * - Referencias tocadas en la 1.4.2
+     - —
+     - 48
+     - Por la profundidad de su investigación en la 1.4.2: profunda 4, especializada 9, comparativa 30, solo aplicabilidad 3, registro 2 (VoiceBlueprintPro y ONNX Runtime: evidencia de licencia sin investigación nueva)
+   * - Investigaciones ampliadas
+     - —
+     - 14
+     - Referencias existentes con evidencia nueva: Off Grid AI, SmolChat-Android, llama.cpp, VLC, vlc-android, LibVLCSharp, mpv, Opal, ``llama.rn``, PocketPal AI, Google AI Edge Gallery, VoiceBlueprintPro, ONNX Runtime y la documentación de plataformas
+   * - Componentes con licencia verificada (§144)
+     - —
+     - 29
+     - Filas de la tabla de licencias por componente: 13 Inspeccionadas (una en copia de tercero, ONNX Runtime; una mixta, los *bindings* de llama.cpp), 11 Declaradas o comprobadas por SHA-256 contra la ficha (entre ellas el MiniLM de OGAM), 1 sin declarar (QNN y HTP) y 4 ``UNVERIFIED`` (``pro``, ``litertlm-android``, la exportación ``.pte`` de OGAM y los binarios fijados por el escritorio). Una divergencia: los modelos Moonshine que descarga SmolChat-Android
+
+.. list-table:: Referencias por clase (1.4.2)
+   :header-rows: 1
+   :widths: auto
+
+   * - Clase
+     - Inicial
+     - Final
+   * - Metodología, ingeniería y documentación
+     - 13
+     - 13
+   * - Multimedia y aplicaciones de obtención y producción
+     - 24
+     - 24
+   * - Inteligencia artificial local: aplicaciones
+     - 21
+     - 26
+   * - Inteligencia artificial local: runtimes y motores
+     - 15
+     - 18
+   * - Inteligencia artificial local: benchmarks y cualificación
+     - 7
+     - 33
+   * - Organización multiplataforma
+     - 5
+     - 5
+   * - Catálogos de descubrimiento
+     - 2
+     - 2
+   * - **Total**
+     - 87
+     - 121
