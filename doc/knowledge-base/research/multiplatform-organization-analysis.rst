@@ -5,8 +5,8 @@ Organización multiplataforma, construcción y distribución
 =========================================================
 
 :Responsabilidad: preservar la investigación de cómo organizan, integran, construyen y distribuyen aplicaciones multiplataforma las referencias externas (Electron Cash como referencia prioritaria), qué significa la decisión aprobada del motor único y qué alternativas y restricciones de construcción, empaquetado y distribución existen por plataforma, con la evidencia y la disposición de cada hallazgo para ehangor. No diseña la arquitectura técnica de ehangor, no selecciona tecnologías, no crea repositorios y no modifica decisiones aprobadas.
-:Estado: investigación del 2026-11-29 (instrucción ehangor 1.4.1, Partes IX y X, §49 a §60). Análisis estático de código y configuración más documentación oficial primaria. No se compiló, instaló ni ejecutó ninguna referencia, ni se usó ningún dispositivo Android, iOS, Windows o macOS: ninguna afirmación de este documento es un resultado de ejecución.
-:Fuentes: referencias del §2 (repositorio, commit completo y profundidad); documentación oficial citada en cada tabla; investigación previa recuperada: :doc:`análisis de requisitos </requirements/requirements-analysis>` (§16.8, Electrum, Electron Cash y Chaquopy), :doc:`diseño, Parte 3 </architecture/03-target-architecture-and-evolution>` (§18.9, plataformas móviles), :doc:`inventario de referencias </knowledge-base/research/reference-inventory>`, :doc:`vlc-android y Android 17 </knowledge-base/research/vlc-android-android-17>` y :doc:`LibVLCSharp en Android y Android 17 </knowledge-base/research/libvlcsharp-android-17>`.
+:Estado: investigación del 2026-11-29 (instrucción ehangor 1.4.1, Partes IX y X, §49 a §60). Análisis estático de código y configuración más documentación oficial primaria. No se compiló, instaló ni ejecutó ninguna referencia, ni se usó ningún dispositivo Android, iOS, Windows o macOS: ninguna afirmación de este documento es un resultado de ejecución. **Ampliado en la instrucción ehangor 1.4.2** (Parte XXII, §120 a §123; §94 y §95; preparación de D141-04), 2026-11-29: el §16 añade solo lo diferencial, también en análisis estático; los §1 a §15 se conservan como evidencia de la 1.4.1.
+:Fuentes: referencias del §2 (repositorio, commit completo y profundidad); documentación oficial citada en cada tabla; investigación previa recuperada: :doc:`análisis de requisitos </requirements/requirements-analysis>` (§16.8, Electrum, Electron Cash y Chaquopy), :doc:`diseño, Parte 3 </architecture/03-target-architecture-and-evolution>` (§18.9, plataformas móviles), :doc:`inventario de referencias </knowledge-base/research/reference-inventory>`, :doc:`vlc-android y Android 17 </knowledge-base/research/vlc-android-android-17>` y :doc:`LibVLCSharp en Android y Android 17 </knowledge-base/research/libvlcsharp-android-17>`. En la 1.4.2, además: OGAM (``/tmp/ref141/OGAM``, ``25ed01f844eb7dbf1ff8cb2a267862e40e2b7b90``), SmolChat-Android (``/tmp/ref141/SmolChat-Android``, ``af1ad0a686a4fea8bd4d0f7bc05995a11c219fd3``), llama.rn (``/tmp/ref141/llama.rn``, ``a8b691b5be592ab540265f0d528d8f0c9ed7ce68``, disperso), :doc:`inferencia en dispositivo </knowledge-base/research/on-device-inference-analysis>` (§10) y :doc:`plan de continuidad </project-management/continuity-plan>` (§14.2, D141-04). El análisis detallado de OGAM y de SmolChat es de sus documentos propios (``off-grid-ai-analysis.rst`` y ``smolchat-android-analysis.rst``, en elaboración en esta misma ejecución); aquí solo se usa lo que toca a organización, construcción e integración.
 :Autoridades afectadas: :doc:`ADR-0032 </architecture/decisions/adr-0032-reusable-engine-and-platform-capabilities>` (solo interpretación, sin revocación), :doc:`ADR-0004 </architecture/decisions/adr-0004-windows-x64-target-platform>`, :doc:`ADR-0039 </architecture/decisions/adr-0039-ffmpeg-build-in-user-data-directory>`, :doc:`lista de riesgos </project-management/risk-list>` (R-32 a R-37), :doc:`especificación suplementaria </requirements/supplementary-specification>` (SUP-C06, SUP-C09, SUP-C12, SUP-C13), :doc:`necesidades </business/stakeholders-and-needs>` (NEED-03, NEED-07, NEED-08, NEED-10, NEED-12) y :doc:`capacidades </analysis/capabilities>` (C09, C13, C15, C16). Ninguna se modifica aquí: las propuestas están en el §14.
 
 1. Propósito y relación con otros documentos
@@ -1089,3 +1089,425 @@ Propuestas candidatas; ninguna se aplica en este documento.
 - Cualificar con Apple si la descarga de pesos de modelos está permitida por la guía 2.5.2.
 - Documentación primaria de Smart App Control frente a la firma (ADR-0026).
 - Contrastar con la investigación de inferencia la matriz Runtime–Plataforma completa a partir del §9.6.
+
+16. Ampliación diferencial (instrucción 1.4.2, Parte XXII, §94 y §95)
+---------------------------------------------------------------------
+
+Método: el de la 1.4.2 (§15 y §16 de la instrucción). Categorías de evidencia: **Declarado**, **Inspeccionado** (ruta, línea, símbolo), **Cubierto por pruebas**, **Ejecutado**, **Evaluado**, **Propuesto**, **Restringido** y *inferencia del investigador*. Nada de esta sección es un resultado de ejecución.
+
+16.1 Decisión vigente recuperada (§120)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El §6.1 ya recuperó :doc:`ADR-0032 </architecture/decisions/adr-0032-reusable-engine-and-platform-capabilities>`. Se completa con los elementos que pide el §120, sin revocarla ni modificarla.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Elemento
+     - Contenido
+     - Fuente
+   * - Significado original
+     - Aplicaciones para Windows (gráfica), Android e iOS «sin duplicar reglas ni reescribir el motor»: un modelo funcional, contratos públicos independientes de la presentación, un ensamblaje, capacidades por responsabilidad
+     - ADR-0032, Contexto y Decisión 1 a 4
+   * - Fundamento
+     - Las reglas ya no dependen de la CLI, pero el ensamblaje, la observación, las consultas y las identidades sí (A-1, A-2, A-3, A-6); Python solo embebido en móvil; sin procesos en iOS
+     - ADR-0032, Contexto
+   * - Alcance
+     - Contratos y ensamblaje del producto; no la tecnología gráfica, móvil ni de transporte (decisión 8)
+     - ADR-0032, Decisión 8
+   * - Restricciones
+     - El proceso es un mecanismo de escritorio (decisión 5); ejecución local en Windows, sin alternativa elegida para móvil y sin servidor (decisión 7); viabilidad en iOS de UC-03, UC-04, UC-15, UC-21, UC-24 y UC-26 *no demostrada*
+     - ADR-0032, Decisión 5 y 7; Consecuencias
+   * - Autoridad
+     - Aceptada (2026-11-26) por disposición del Responsable (instrucción 2.3.0)
+     - ADR-0032, Estado
+   * - Alternativas consideradas
+     - Tres productos (rechazada); capas genéricas con PlatformAdapter (rechazada); cliente-servidor (rechazada por ahora); conservar componentes y separar lo que impide reutilizar (elegida)
+     - ADR-0032, Opciones consideradas
+   * - Elementos afectados
+     - ADR-0001, ADR-0004, ADR-0008, ADR-0017 (relaciones declaradas); ADR-0033 (identidades); SUP-C09; R-46 (por la continuidad, D141-04)
+     - ADR-0032, Relación; continuidad, §14.2
+
+**Observación documental.** La decisión 1 dice «Los 26 casos de uso son únicos para todas las interfaces»; el modelo vigente tiene 41 archivos de caso de uso (UC-01 a UC-43 sin UC-12 ni UC-13). El sentido de la decisión (un modelo funcional único) no depende del número, pero la cifra está desactualizada. Disposición: CONFLICT documental menor; no se modifica la ADR (§120): se entrega como propuesta.
+
+16.2 Interpretaciones del §121 frente a las nueve del §6.2
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Elemento (§121)
+     - Interpretación equivalente del §6.2
+     - ¿La contempla ADR-0032?
+     - Evidencia diferencial de la 1.4.2
+   * - Product Core (lógica funcional compartida)
+     - Identidad funcional común
+     - Sí (decisión 1)
+     - OGAM comparte lógica entre su aplicación móvil y su escritorio mediante paquetes TypeScript ``@offgrid/*`` (``package.json``, 44-55); SmolChat la tiene en una sola aplicación Android (§16.4)
+   * - Functional Contract (comportamiento equivalente)
+     - Contratos equivalentes
+     - Sí (decisión 2)
+     - Sin novedad respecto de VoiceBlueprintPro (§6.2)
+   * - Information Model (información interoperable)
+     - Datos interoperables
+     - Parcial (decisión 6; ADR-0033)
+     - OGAM importa de ``@offgrid/models`` tipos de catálogo y residencia en 90 archivos (hallazgos del agente ``ogam-platform``); es un modelo de información compartido en código, no un formato de datos
+   * - Source Code (código común)
+     - Código fuente común
+     - Implícita, no explícita
+     - Las referencias de IA comparten código del **motor** (llama.cpp) pero cada una mantiene su propia copia (§16.5): ninguna comparte binarios
+   * - Runtime (motor común)
+     - Runtime común
+     - No
+     - OGAM usa a la vez llama.rn, whisper.rn y ExecuTorch (``package.json``, 71, 83 y 112): un producto con **varios** runtimes; un motor funcional único no exige un runtime único de IA
+   * - Native Library (biblioteca compartida conceptualmente)
+     - Bibliotecas comunes
+     - No
+     - llama.cpp como biblioteca común en SmolChat (submódulo), llama.rn (copia en ``vendor/``) y OGAM (fork publicado del binding)
+   * - Binding (integración específica)
+     - — (no estaba separada; incluida en «integraciones específicas»)
+     - Sí, como capacidad por responsabilidad (decisión 4)
+     - JNI en SmolChat (``smollm/src/main/cpp``), JSI en llama.rn (``cpp/jsi``), eventos .NET en LibVLCSharp
+   * - Backend (procesamiento específico)
+     - — (nueva)
+     - No la trata (la ADR no menciona inferencia)
+     - Variantes de CPU y backends por plataforma (documento de SmolChat; inferencia en dispositivo, §10.1)
+   * - Execution Target (dispositivo o entorno)
+     - Procesamiento compartido (en parte)
+     - Decisión 7 (local en Windows; móvil abierto)
+     - DC-28 «Destino de ejecución» es candidato en el modelo conceptual; equipos vinculados en el análisis de la ejecución en equipos vinculados de esta ejecución
+   * - Build Artifact (binario específico de plataforma)
+     - — (nueva)
+     - No
+     - §16.3: cada plataforma produce artefactos distintos aunque el código fuente sea el mismo
+   * - — (del §6.2, sin equivalente en el §121)
+     - Servicio común
+     - Rechazado por ahora (opción 3)
+     - SmolChat expone un servidor HTTP local (agente ``linked-devices``); no cambia la opción 3 de ehangor
+   * - — (del §6.2, sin equivalente en el §121)
+     - Integraciones específicas de plataforma
+     - Sí (decisión 4)
+     - Se desdobla en Binding y Backend en el §121
+
+**Lectura.** El §121 separa tres elementos que el §6.2 no distinguía (Binding, Backend y Build Artifact) y no incluye dos que el §6.2 sí (servicio común y procesamiento compartido, este último parcialmente cubierto por Execution Target). Las dos afirmaciones del §121 están respaldadas por las referencias: un motor funcional único no implica un runtime único de IA (OGAM usa tres) y una biblioteca común en código fuente no implica el mismo binario (§16.3). La interpretación que ADR-0032 declara (identidad funcional, contratos, capacidades por responsabilidad) es compatible con todas las organizaciones observadas. Disposición: EXTENDS_EXISTING sobre el §6.2 y MP-05; D141-04.
+
+16.3 Matriz de construcción por plataforma (§122)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Plataforma
+     - Herramientas y artefactos
+     - Observado en referencias
+     - Nivel
+   * - Android
+     - Gradle, SDK, NDK, CMake, JNI; ``.so`` por ABI; AAR para bibliotecas; APK o AAB para la aplicación
+     - SmolChat: NDK 27.2.12479018 (``smollm/build.gradle.kts``, 25), CMake con llama.cpp por ``add_subdirectory`` (``CMakeLists.txt``, 4-5), módulos Gradle no publicados; Gallery: ``litertlm-android`` 0.18.1 como artefacto Maven (``libs.versions.toml``, 23 y 80); vlc-android: libVLC como Maven (§2)
+     - Inspeccionado
+   * - iOS / iPadOS
+     - Xcode, SDK, Clang, Swift, Objective-C++; XCFramework o *framework* firmado; IPA
+     - llama.rn: ``ios/*.mm`` y podspec (``llama-rn.podspec``); OGAM: módulo nativo propio ``native/video`` con podspec; vlc-ios: VLCKit por SPM (§2); VoiceBlueprintPro: XCFrameworks (§9.5)
+     - Inspeccionado
+   * - Windows
+     - MSVC o MinGW, CMake; DLL, EXE; instalador o MSIX
+     - ehangor: build de FFmpeg ``win64-lgpl-shared`` con DLL (ADR-0018, ADR-0039); Electron Cash: MinGW en Linux (§3.6); LibVLCSharp: LibVLC por NuGet (``README.md``, 100-120)
+     - Inspeccionado
+   * - Linux
+     - GCC o Clang, CMake; ``.so``; AppImage, Flatpak, Snap, DEB, RPM
+     - Electron Cash: AppImage (§9.2); VoiceBlueprintPro: Snap
+     - Inspeccionado
+   * - macOS
+     - Xcode, Clang; DYLIB, *framework*; APP, DMG, PKG con firma y notarización
+     - Gallery publica un DMG para macOS (``README.md``, 15-17) cuya fuente no está en el repositorio (§16.4); Electron Cash: DMG (§9.3)
+     - Declarado; Inspeccionado
+
+.. list-table:: Qué puede compartirse
+   :header-rows: 1
+   :widths: auto
+
+   * - Nivel
+     - ¿Compartible entre plataformas?
+     - Evidencia
+   * - Código fuente del motor (C/C++)
+     - Sí: llama.cpp compila en las cinco (cada referencia lo integra en su cadena)
+     - SmolChat, llama.rn, VoiceBlueprintPro (Inspeccionado)
+   * - Código de producto (lógica y contratos)
+     - Sí, en el mismo lenguaje o detrás de un contrato: TypeScript en OGAM, Python en Electron Cash, especificación común en VoiceBlueprintPro
+     - §3, §7; ``@offgrid/*`` (Inspeccionado)
+   * - Configuración de construcción
+     - Parcialmente: CMake es común (``CMakeLists.txt`` de llama.cpp), pero Gradle, Xcode y los empaquetadores de escritorio son propios de cada plataforma
+     - SmolChat ``CMakeLists.txt`` dentro de Gradle; llama.rn ``scripts/build-android.sh`` y ``build-ios.sh`` (Inspeccionado)
+   * - Binarios
+     - **No**: ``.so`` por ABI y variantes de CPU (Android), XCFramework con *slices* de dispositivo y simulador (iOS), DLL (Windows); un binario no se reutiliza en otra plataforma
+     - §9.6; inferencia en dispositivo, §10.1 (Inspeccionado)
+   * - Aplicación
+     - Parcialmente: con un framework multiplataforma de interfaz (React Native en OGAM y PocketPal) se comparte la interfaz entre Android e iOS, no con escritorio; OGAM tiene escritorio en otro repositorio (Electron, AGPL-3.0, agente ``ogam-platform``)
+     - Inspeccionado
+   * - Distribución
+     - No: cada canal tiene su paquete, firma y reglas (§9, §10; MP-08, MP-09)
+     - Documental (1.4.1)
+
+**Lectura.** La disponibilidad de una cadena de construcción para una plataforma no demuestra portabilidad funcional (§122): que llama.cpp compile en iOS no dice nada de si un caso de uso concreto es viable allí (ADR-0032 deja UC-03, UC-04, UC-15, UC-21, UC-24 y UC-26 *no demostrados* en iOS por razones ajenas a la compilación). Lo único compartible en todas las referencias es **código fuente y contratos**; los binarios y la distribución son siempre por plataforma. Disposición: EXTENDS_EXISTING (§9.6, MP-12).
+
+16.4 Organización de repositorios (§123)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Referencia
+     - Forma
+     - Paquetes compartidos y publicación
+     - Dependencias privadas
+     - Reproducibilidad y versionado
+   * - Electron Cash
+     - Monorepo (núcleo, escritorio, Android, iOS)
+     - Sin paquetes: inclusión por ruta (Gradle ``../..``)
+     - Ninguna
+     - Construcción reproducible en contenedores y requisitos con hash (§3.6)
+   * - OGAM
+     - **Híbrido**: repositorio público de la aplicación móvil + repositorio hermano ``shared`` (12 paquetes por ``file:../shared/packages/*``, ``package.json``, 44-55) + submódulo ``pro`` (``.gitmodules``) + escritorio en otro repositorio
+     - Paquetes internos sin publicar (``file:``); binding de llama.cpp como fork **publicado** en npm (``"llama.rn": "npm:@ogai/llama.rn@0.13.0-b12722"``, ``package.json``, 71)
+     - ``pro`` y ``shared`` no accesibles sin credenciales (agente ``ogam-platform``)
+     - La publicación fija ``pro`` por commit (``git rev-parse HEAD:pro``) pero toma ``shared`` de ``main`` (``release.yml``, 32-43; ``release-ios.yml``, 45); solo la UAT registra el commit de ``shared`` (``uat-dev.yml``, 76). Inferencia: una publicación no se puede reconstruir solo desde el repositorio público
+   * - SmolChat-Android
+     - Monorepo Gradle: ``:app``, ``:smollm``, ``:hf-model-hub-api``, ``:smolvectordb`` (``settings.gradle.kts``)
+     - Módulos como dependencias de proyecto (``app/build.gradle.kts``, 95-96); sin publicación (búsqueda de ``maven-publish`` en ``*.kts``: 0)
+     - Ninguna; llama.cpp y cpu_features como submódulos públicos fijados por commit
+     - Versionado por el commit del submódulo (agente ``smolchat-native``)
+   * - VoiceBlueprintPro
+     - Monorepo políglota (Python, Electron, Kotlin, Swift, nativo)
+     - Contrato y catálogos generados en ``mobile/contract``; fijaciones de motores en ``mobile/native/pins.json``
+     - Ninguna observada
+     - Fijaciones con suma de comprobación, fallo cerrado (§10)
+   * - PocketPal AI
+     - Repositorio único de aplicación React Native
+     - Ninguno propio; consume ``llama.rn`` 0.13.0-rc.11 y ``whisper.rn`` 0.7.4 publicados (``package.json``, 62 y 104) con **parches locales** por ``patch-package`` (``patches/llama.rn+0.13.0-rc.11.patch``, ``whisper.rn+0.7.4.patch``, ``onnxruntime-react-native+1.24.3.patch``)
+     - Ninguna
+     - Versión de la dependencia más parche versionado en el repositorio
+   * - Google AI Edge Gallery
+     - Repositorio con la aplicación Android (``Android/src``, módulo ``:app``) y listas de modelos (``model_allowlist.json``)
+     - Runtime como artefacto Maven de terceros (LiteRT-LM, MediaPipe)
+     - Las aplicaciones de iOS y macOS se distribuyen (``README.md``, 15-17 y 61) pero su código no está en el repositorio (inferencia por la estructura)
+     - Versión del artefacto en ``libs.versions.toml``
+   * - llama.rn (binding)
+     - Repositorio de la biblioteca
+     - Copia parcheada de llama.cpp en ``vendor/`` «committed as-is (vendored + patched by scripts/sync-vendor.sh)» (``scripts/bootstrap.sh``, 14-16); publicada en npm (MIT)
+     - Ninguna
+     - Cada versión del binding fija una instantánea del motor
+
+.. list-table:: Criterios (§123) sobre lo observado
+   :header-rows: 1
+   :widths: auto
+
+   * - Criterio
+     - Observación
+   * - Monorepo, multirepo, híbrido
+     - Monorepo: Electron Cash, SmolChat, VoiceBlueprintPro, PocketPal. Multirepo: VLC (§8). Híbrido: OGAM (público + privado + hermano) y Gallery (fuente pública parcial)
+   * - Paquetes compartidos y bibliotecas reutilizables
+     - Por ruta (Electron Cash, SmolChat, OGAM ``file:``) o por artefacto publicado (libVLC, LiteRT-LM, llama.rn)
+   * - Publicación independiente de artefactos
+     - Solo los bindings y runtimes se publican (llama.rn, ``@ogai/llama.rn``, LiteRT-LM, libVLC); las bibliotecas internas de las aplicaciones no
+   * - Dependencias privadas
+     - OGAM: la construcción pública no es independiente sin ``shared`` (sin sustituto), aunque ``pro`` tiene uno (agente ``ogam-platform``)
+   * - Reproducibilidad
+     - Fijación por commit o hash (SmolChat, VoiceBlueprintPro, Electron Cash) frente a rama móvil (OGAM ``shared-ref: main``)
+   * - Versionado
+     - Cuatro formas de poseer la copia del motor: submódulo (SmolChat), copia parcheada dentro del binding (llama.rn), fork publicado del binding (OGAM), parche sobre el binding publicado (PocketPal). Todas obligan a seguir los cambios del motor por su cuenta
+   * - Compatibilidad y complejidad operativa
+     - Mayor en el híbrido: OGAM necesita credenciales para ``pro`` y ``shared`` y coordinación de tres o cuatro repositorios en CI (``ci.yml``, ``release.yml``)
+
+**Condición vigente de ehangor (sin cambio).** No se crean repositorios del producto (§5 de la instrucción) y la organización de una referencia no es una decisión. Lo que aporta la 1.4.2 es que la reproducibilidad de una publicación depende de **fijar por commit todas las piezas**, incluidas las privadas o hermanas, y que la propiedad de una copia parcheada del motor es un coste de mantenimiento con cualquier organización. Disposición: DEFERRED (MP-14), con EXTENDS_EXISTING por la evidencia nueva.
+
+16.5 Alternativas de integración de inferencia (§94)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La :doc:`investigación de inferencia </knowledge-base/research/on-device-inference-analysis>` ya compara la integración por runtime (§10.1) y por modalidad —biblioteca, proceso, servicio, equipo vinculado, servidor— (§10.2). Aquí se evalúan las siete **cadenas** del §94 con los doce criterios, sin repetir aquellas tablas. Ninguna se selecciona, y ninguna se valora por su lenguaje: lo que cambia entre ellas es la frontera entre la aplicación y el motor.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Cadena
+     - Portabilidad y compatibilidad
+     - Rendimiento
+     - Costo de integración y mantenimiento
+     - Dependencias y licenciamiento
+     - Aislamiento, ciclo de vida y seguridad
+     - Pruebas y distribución
+     - Evidencia
+   * - 1. Kotlin–JNI–llama.cpp
+     - Solo Android; el JNI se reescribe por plataforma
+     - Llamada directa; variantes de CPU por ABI (inferencia en dispositivo, §10.1)
+     - JNI propio por runtime; seguimiento del motor por submódulo
+     - llama.cpp MIT; NDK
+     - En el proceso de la aplicación: un fallo nativo la termina (INF-RT-3); cancelación cooperativa
+     - Pruebas instrumentadas en dispositivo; ``.so`` por ABI alineados a 16 KB (R-36)
+     - SmolChat ``smollm`` (Inspeccionado); llama.android (§10.1)
+   * - 2. React Native–llama.rn–llama.cpp
+     - Android e iOS con una interfaz; no escritorio
+     - JSI sin serialización por puente (``cpp/jsi``); el motor es el mismo
+     - El binding posee una copia parcheada del motor; las aplicaciones lo parchean o lo bifurcan (PocketPal, OGAM)
+     - MIT (llama.rn, llama.cpp); tercer lenguaje entre interfaz y motor
+     - En el proceso; ciclo de vida del binding
+     - Pruebas por plataforma; el binding fija la versión del motor
+     - llama.rn, PocketPal, OGAM (Inspeccionado)
+   * - 3. Swift–C/C++–runtime
+     - Solo plataformas Apple; C como ABI estable (``include/llama.h``)
+     - Directa; Metal disponible
+     - Capa Swift o *shim* C propio (VoiceBlueprintPro ``VSNative``)
+     - XCFramework firmado; licencias por componente
+     - En el proceso; iOS sin subprocesos (R-31)
+     - Xcode completo para validar; *slices* de dispositivo y simulador
+     - llama.swiftui (§10.1); VoiceBlueprintPro (§9.5)
+   * - 4. Python–binding–runtime
+     - Escritorio directo; en móvil solo con Python embebido (Chaquopy; ``Python.xcframework``) y ruedas binarias por plataforma
+     - Directa tras el binding; GIL compartido con la interfaz en móvil (§3.3)
+     - El binding y sus ruedas deben existir para cada plataforma y ABI; en Android, ``pip --only-binary`` (§3.4)
+     - Licencia del binding y del motor
+     - En el proceso; en escritorio, el pool de procesos de ehangor aísla (ADR-0008, ADR-0034)
+     - Ruedas por plataforma; en iOS cada módulo binario como *framework* (§9.5)
+     - Electron Cash (``ctypes`` sobre ``libsecp256k1``, §9.6); diseño §18.9
+   * - 5. Aplicación–API local–servidor
+     - Portable si el servidor existe en la plataforma; en iOS sin procesos solo dentro del proceso
+     - Serialización y red local
+     - Contrato de red que mantener
+     - Licencia del servidor
+     - Aislamiento por proceso en escritorio; puerto local que autenticar
+     - Pruebas de contrato; distribución del servidor como otro artefacto
+     - SmolChat (servidor HTTP, agente ``linked-devices``); ``llama serve`` (§10.2); ADR-0032 opción 3 rechazada por ahora
+   * - 6. Aplicación–equipo vinculado–runtime
+     - El cliente no ejecuta el modelo; depende del otro equipo
+     - Transferencia de entradas y resultados
+     - Emparejamiento, autorización, disponibilidad
+     - Las del equipo
+     - Aislamiento total del cliente; riesgo de transferencia no autorizada (R-49)
+     - Pruebas de dos equipos
+     - VoiceBlueprintPro (§7); OGAM Personal Mesh (agente ``linked-devices``)
+   * - 7. Integraciones nativas específicas de modelos
+     - Por runtime y plataforma (``litertlm-android``, whisper.rn, ExecuTorch)
+     - Optimizadas por el proveedor (NPU, GPU) sin cualificar en ehangor
+     - Una integración por familia de modelos; sin contrato común entre runtimes (§10.1)
+     - Artefacto binario de terceros y su calendario (R-50)
+     - En el proceso
+     - Artefactos publicados; ``minSdk`` impuestos (Gallery 31)
+     - Gallery, OGAM, PocketPal (Inspeccionado)
+
+**Lectura.** En las siete cadenas el motor es código nativo; la diferencia es dónde termina el producto y empieza el motor, y quién mantiene la copia del motor. Las cadenas 1 a 4 y 7 ejecutan en el proceso de la aplicación (sin aislamiento de fallos nativos); la 5 y la 6 aíslan a cambio de un contrato de red y de seguridad. Ninguna cubre las cinco plataformas con un mismo binario (§16.3). Para ehangor esto refuerza R-46 (un contrato de capacidad independiente del runtime) y la decisión 4 de ADR-0032 (capacidades por responsabilidad), sin elegir cadena. Disposición: EXTENDS_EXISTING (inferencia en dispositivo, §10; R-46; D141-04).
+
+16.6 Separación de responsabilidades (§95)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Clasificación de responsabilidades para analizar referencias y alternativas. **No es un diagrama de componentes ni una arquitectura aprobada**: no asigna paquetes, no define interfaces y no implica que cada fila sea un componente de ehangor.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Responsabilidad
+     - Qué incluye
+     - Ejemplo en las referencias
+     - Autoridad vigente de ehangor
+   * - Product Core
+     - Reglas, casos de uso, contratos funcionales
+     - ``electroncash/``; paquetes ``@offgrid/*`` de lógica
+     - ADR-0032, decisiones 1 y 2
+   * - Application
+     - Presentación e interacción por plataforma
+     - Aplicación React Native de OGAM; ``:app`` de SmolChat
+     - Visión, §9 (CLI primero; GUI diferidas)
+   * - Platform Integration
+     - Almacenamiento, permisos, segundo plano, notificaciones por plataforma
+     - Servicios en primer plano y WorkManager (§9.4)
+     - ADR-0032, decisión 4; SUP-C09
+   * - Native Binding
+     - Paso entre el lenguaje de la aplicación y el motor (JNI, JSI, Swift–C, ``ctypes``)
+     - ``smollm`` (JNI), llama.rn (JSI), LibVLCSharp (.NET)
+     - Sin autoridad propia (diseño §18.9, alternativas por cualificar)
+   * - Runtime
+     - Motor que ejecuta modelos o medios (llama.cpp, whisper.cpp, libVLC, FFmpeg)
+     - llama.cpp en SmolChat y llama.rn
+     - R-46; ADR-0018, ADR-0039 (solo FFmpeg)
+   * - Hardware Backend
+     - Implementación de cómputo del runtime (CPU con variantes, GPU, NPU)
+     - Variantes de CPU de SmolChat; Hexagon en llama.rn (``scripts/build-hexagon-htp.sh``)
+     - Inferencia en dispositivo, §5 y §8
+   * - Model
+     - Pesos, configuración y su licencia
+     - Catálogos de OGAM (``@offgrid/models``); ``model_allowlist.json`` de Gallery
+     - UC-39; R-37
+   * - Resource Management
+     - Memoria, residencia, concurrencia y admisión
+     - Documento de OGAM (agente ``ogam-resources``)
+     - C09; reconsideración de recursos de esta ejecución
+   * - Build & Distribution
+     - Cadenas, artefactos, firma, canales
+     - §16.3 y §16.4
+     - ADR-0003, ADR-0038, ADR-0039; SUP-C12
+
+Disposición: EXTENDS_EXISTING (§5 de este documento, que separaba cuatro perspectivas; ahora nueve responsabilidades).
+
+16.7 Hallazgos de la 1.4.2
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - ID
+     - Hallazgo
+     - Evidencia
+     - Disposición
+     - Autoridad afectada
+   * - MP-18
+     - ADR-0032 (decisión 1) cita 26 casos de uso; el modelo vigente tiene 41
+     - Inspeccionado
+     - CONFLICT documental menor (sin modificar la ADR)
+     - ADR-0032
+   * - MP-19
+     - El §121 separa Binding, Backend y Build Artifact, que el §6.2 no distinguía; ADR-0032 contempla Binding como capacidad por responsabilidad y no trata Backend ni Build Artifact
+     - Evaluado (§16.2)
+     - EXTENDS_EXISTING
+     - §6.2; MP-05; D141-04
+   * - MP-20
+     - Un producto observado usa tres runtimes de IA a la vez (OGAM: llama.rn, whisper.rn, ExecuTorch): motor funcional único no implica runtime único
+     - Inspeccionado (``package.json``, 71, 83, 112)
+     - EXTENDS_EXISTING
+     - ADR-0032 (interpretación); R-46
+   * - MP-21
+     - Solo código fuente y contratos se comparten entre plataformas en todas las referencias; binarios, aplicación (salvo móvil con RN) y distribución son por plataforma
+     - Evaluado (§16.3)
+     - EXTENDS_EXISTING
+     - §9.6; MP-12
+   * - MP-22
+     - OGAM publica fijando ``pro`` por commit y ``shared`` en ``main``; la publicación no se reconstruye desde el repositorio público
+     - Inspeccionado (``release.yml``, 32-43; ``release-ios.yml``, 45); inferencia
+     - EXTENDS_EXISTING
+     - MP-14 (criterio de reproducibilidad)
+   * - MP-23
+     - Cuatro formas de poseer la copia del motor (submódulo, copia parcheada en el binding, fork publicado, parche local) con el mismo coste de seguimiento
+     - Inspeccionado (§16.4)
+     - NEW_CANDIDATE (criterio de evaluación de runtimes)
+     - R-46; R-50
+   * - MP-24
+     - Gallery distribuye aplicaciones de iOS y macOS cuyo código no está en su repositorio
+     - Declarado (README); inferencia por la estructura
+     - NOT_APPLICABLE (dato de la referencia)
+     - —
+   * - MP-25
+     - Las siete cadenas del §94 integran código nativo; difieren en la frontera con el producto, el aislamiento y quién mantiene el motor
+     - Evaluado (§16.5)
+     - EXTENDS_EXISTING
+     - Inferencia en dispositivo, §10; R-46; D141-04
+
+16.8 Propuestas y limitaciones
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+No se modificó ninguna autoridad compartida. Propuestas a la coordinación: insumo de D141-04 con el contraste del §16.2 (mantener la interpretación declarada; Binding, Backend y Build Artifact como dimensiones por plataforma); nota en ADR-0032 sobre la cifra de 26 casos de uso, si el Responsable lo autoriza (MP-18); criterio «propiedad de la copia del motor» en R-46 o R-50 (MP-23).
+
+**Limitaciones.** Análisis estático; llama.rn y Gallery son clones superficiales o dispersos; ``shared`` y ``pro`` de OGAM no son accesibles; no se compiló ninguna cadena ni se comprobó ningún artefacto.
