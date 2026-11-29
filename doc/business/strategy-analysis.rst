@@ -312,3 +312,110 @@ La hoja de ruta conserva la autoridad sobre los horizontes; las contradicciones 
      - Modelo comercial aprobado; licencia del proyecto (ADR-0007)
      - Decisión D-27 sobre la continuidad comercial de Windows
      - Condición comercial inaplicable en un canal
+
+.. _business-strategy-analysis-8-principios-candidatos-de-la-1-4-1:
+
+8. Principios candidatos de la 1.4.1 (§117)
+-------------------------------------------
+
+Contraste de los principios provisionales de la instrucción 1.4.1 con las decisiones y requisitos vigentes. Los identificadores P-NN son referencias de esa instrucción y **no se incorporan** al repositorio como identidades; ninguno queda aprobado por figurar aquí.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Ref.
+     - Principio
+     - Relación con lo vigente
+     - Contraste
+     - Disposición
+   * - P-01
+     - Independencia respecto de un modelo específico
+     - BR-55 (especificación frente a ejecución); UC-39 administra varios modelos
+     - Compatible; ya implícito
+     - Ninguna decisión nueva; criterio para la 1.5.0
+   * - P-02
+     - Independencia respecto de un runtime específico cuando sea viable
+     - ADR-0032 (motor único: contratos independientes de la interfaz, no de un runtime); R-46
+     - Compatible; amplía la dirección
+     - Candidato: sin decisión; cualificar al menos dos combinaciones cuando existan
+   * - P-03
+     - Procesamiento prioritariamente local
+     - Visión, §10, principio 5 (propuesta 2.0); NEED-07 declarada
+     - Ya en la visión como propuesta
+     - Aprobación del Responsable
+   * - P-04
+     - Control del entorno de ejecución por el Usuario
+     - NEED-07; BR-49 (privacidad)
+     - Compatible
+     - Requisito de stakeholder candidato StReq-06
+   * - P-05
+     - Inteligencia artificial opcional cuando no sea necesaria
+     - R-48; análisis de inferencia, tabla actividad→alternativa
+     - Nuevo como principio; coherente con «necesidad antes que solución» (visión, §10.1)
+     - Candidato
+   * - P-06
+     - Selección según actividad y recursos
+     - C09 (recursos); análisis de inferencia (selección de modelo, runtime, backend, admisión, destino)
+     - Amplía C09 y C16
+     - Candidato; sin componentes
+   * - P-07
+     - Cualificación basada en evidencia
+     - Visión, §10.7; análisis de cualificación (unidad Q)
+     - Compatible
+     - Criterios de aceptación: decisión del Responsable
+   * - P-08
+     - Descarga bajo demanda
+     - UC-39 (administrar modelos); obtención verificada existente (ADR-0039)
+     - Amplía la obtención verificada sin un segundo sistema de descargas
+     - Candidato
+   * - P-09
+     - Conservación del contenido original
+     - BR-52, BR-53 (resultados reclamados); visión, §10.3
+     - Ya cubierto
+     - —
+   * - P-10
+     - Persistencia de productos derivados
+     - BR-29; UC-25; NEED-05 ampliada
+     - Ya cubierto en lo esencial
+     - Revisiones de resultado: pregunta del modelo conceptual
+   * - P-11
+     - Procesamiento incremental
+     - Análisis de inferencia, §13 (segmentación, checkpoints)
+     - Nuevo como principio; responsabilidad interna en gran parte
+     - Candidato
+   * - P-12
+     - Continuidad ante interrupciones
+     - NEED-02; UC-06; visión, §10.3
+     - Ya cubierto
+     - —
+   * - P-13
+     - Reutilización de resultados válidos
+     - BR-55 (reutilización); R-42
+     - Ya cubierto como regla
+     - —
+   * - P-14
+     - Transparencia de restricciones por plataforma
+     - Visión, §6; R-31, R-33
+     - Compatible
+     - Candidato
+   * - P-15
+     - Trazabilidad de modelos, configuraciones y resultados
+     - Visión, §10.4 (procedencia de resultados); BR-55; DC-18
+     - Amplía la procedencia a modelo y configuración
+     - Candidato
+   * - P-16
+     - Interoperabilidad
+     - Visión, §10.5 (propuesta); análisis de reproducción (formatos)
+     - Ya en la visión como propuesta
+     - Aprobación del Responsable
+   * - P-17
+     - Respeto de licencias y consentimiento
+     - R-37; clonación de voz fuera del dominio (visión, §9); consentimiento en VoiceBlueprintPro
+     - Compatible; el consentimiento solo aplica si se revisa la exclusión de clonación
+     - Candidato
+   * - P-18
+     - Prevención de dependencias innecesarias
+     - Visión, §10.5 (propuesta); ADR-0002
+     - Ya en la visión como propuesta
+     - Aprobación del Responsable

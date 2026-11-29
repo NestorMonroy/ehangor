@@ -301,7 +301,7 @@ P5 reúne dos resultados distintos que comparten la entrada (lo obtenido). Se di
    * - P5.3 Consultar y reproducir
      - Abrir un resultado con otra aplicación (aceptado, UC-25 A7); vista previa y reproducción en el producto (candidatas)
      - UC-25 A7
-     - Sin necesidad registrada propia (*propuesta*: valorar si la reproducción atiende NEED-06)
+     - NEED-13 (consumo multilingüe, declarada por el Responsable en la 1.4.1); antes: sin necesidad registrada propia
      - Por cualificar (H8)
 
 .. _analysis-processes-3-obtener-contenidos:

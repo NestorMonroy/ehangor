@@ -477,7 +477,7 @@ Campos de la instrucción 1.4.0, §70 que no están en §1 y §2. El alcance es 
      - Sostenibilidad
    * - C19 Reproducción y consulta integradas
      - Ver o escuchar el contenido y sus resultados sin salir del producto
-     - Sin necesidad registrada propia; *propuesta* (1.4.1): necesidad independiente de consumo multilingüe y ampliación de NEED-05 (§12)
+     - NEED-13 (consumo multilingüe, registrada por la coordinación en la 1.4.1 a partir de la propuesta del §12) y NEED-05 ampliada; el modo de consumo (resultados interoperables con reproductor externo, vista de transcripción enlazada o reproducción integrada) es decisión del Responsable
      - SH-01
      - OBJ-05 (si se aprueba)
      - Consulta del contenido en el producto

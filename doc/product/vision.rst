@@ -6,7 +6,7 @@ Visión
 
 :Proyecto: ehangor
 :Fase RUP: Inicio
-:Versión: 2.0 (2026-11-28; instrucción ehangor 1.4.0: visión actualizada y cualificada como autoridad de dirección del producto; la dirección conceptual autorizada por el Responsable (1.4.0, §26) se reconcilia con las decisiones aprobadas; las afirmaciones se clasifican por autoridad (§14); el problema, los interesados, el posicionamiento y los criterios de éxito dejan de ser los de la visión 1.0 del predecesor; las restricciones técnicas y el catálogo de capacidades pasan a sus autoridades). 1.7 (2026-11-27; ehangor 1.0.0: identidad ehangor (ADR-0037); build multimedia fuera del repositorio (ADR-0038); 38 casos de uso aceptados). 1.6 (2026-11-26; instrucción 2.7.0: UC-33 a UC-40 aceptados; modelo comercial ratificado). 1.5 (instrucción 2.6.0: orientación estratégica de procesamiento y modelo comercial). 1.4 (ampliaciones propuestas, 2.5.0). 1.3 (orientación multiplataforma, 2.3.0). 1.2: 26 casos de uso aceptados. 1.1: reconciliación de exclusiones. 1.0: 2026-11-23, borrador del predecesor
+:Versión: 2.1 (2026-11-29; instrucción ehangor 1.4.1: necesidades declaradas por el Responsable (§33), NEED-13 de consumo multilingüe, contraste de los principios candidatos de la instrucción (análisis estratégico, §8) y referencia a las investigaciones de inferencia local y multiplataforma; ninguna tecnología seleccionada). 2.0 (2026-11-28; instrucción ehangor 1.4.0: visión actualizada y cualificada como autoridad de dirección del producto; la dirección conceptual autorizada por el Responsable (1.4.0, §26) se reconcilia con las decisiones aprobadas; las afirmaciones se clasifican por autoridad (§14); el problema, los interesados, el posicionamiento y los criterios de éxito dejan de ser los de la visión 1.0 del predecesor; las restricciones técnicas y el catálogo de capacidades pasan a sus autoridades). 1.7 (2026-11-27; ehangor 1.0.0: identidad ehangor (ADR-0037); build multimedia fuera del repositorio (ADR-0038); 38 casos de uso aceptados). 1.6 (2026-11-26; instrucción 2.7.0: UC-33 a UC-40 aceptados; modelo comercial ratificado). 1.5 (instrucción 2.6.0: orientación estratégica de procesamiento y modelo comercial). 1.4 (ampliaciones propuestas, 2.5.0). 1.3 (orientación multiplataforma, 2.3.0). 1.2: 26 casos de uso aceptados. 1.1: reconciliación de exclusiones. 1.0: 2026-11-23, borrador del predecesor
 :Responsabilidad: dirección del producto: qué es ehangor, por qué existe, para quién, qué valor persigue, qué responsabilidades asume y cuáles quedan fuera. Orienta objetivos, necesidades, interesados, procesos, capacidades, modelos y requisitos; no los sustituye.
 :Estado: las afirmaciones aprobadas conservan su aprobación; las que esta versión introduce son **propuestas** o **hipótesis** hasta que el Responsable las apruebe (§14). La visión puede refinarse con lo que revele el análisis, de forma controlada (§13.3).
 
@@ -324,7 +324,7 @@ Cada exclusión está cualificada en el :ref:`análisis, §12 <requirements-requ
    * - La reproducción integrada figura en la dirección (§8) y como capacidad candidata C19, sin una necesidad propia identificada
      - §8
      - Modelo de capacidades (C19), hoja de ruta (H8)
-     - Decisión del Responsable: mantenerla en la dirección con una necesidad que la justifique o retirarla de ella
+     - Resuelta en parte en la 1.4.1: el Responsable declaró la necesidad de consumir contenido en distintos idiomas, registrada como NEED-13; C19 pasa a «consumo multilingüe»; elegir el modo de consumo (reproductor externo con resultados interoperables, vista de transcripción enlazada o reproducción integrada) sigue siendo decisión del Responsable (:ref:`capacidades, §12 <analysis-capabilities-12-reproduccion-multilingue>`)
    * - El periodo inicial de Windows se propone para la primera entrega mientras el acceso comercial (C18) está en H9; el procesamiento local (H5) depende de administrar recursos (C09, H1); H2 a H4 no fijan qué capacidades son esenciales por contexto
      - §7, §8
      - Hoja de ruta, §7.1
@@ -368,9 +368,9 @@ Cada exclusión está cualificada en el :ref:`análisis, §12 <requirements-requ
    * - Fiabilidad y preservación del trabajo como necesidades
      - Afirmación fundamentada
      - Campaña T42; R-20, R-21, R-25
-   * - Necesidad de organizar, de información derivada y de integrar las actividades
-     - Hipótesis
-     - U-01 a U-03
+   * - Necesidad de organizar, de información derivada, de integrar las actividades, de controlar datos, modelos y recursos, y de consumir el contenido en distintos idiomas
+     - Declarada por el Responsable (dirección del producto); validación con usuarios externos pendiente
+     - Instrucción 1.4.1, §33; NEED-04 a NEED-07 y NEED-13; U-01 a U-03 siguen siendo hipótesis sobre la demanda
    * - Procesamiento local viable en los equipos del Usuario
      - Hipótesis
      - U-04
