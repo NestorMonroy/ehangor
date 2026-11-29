@@ -2108,7 +2108,7 @@ Archivos: **290**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (§98–§105, §40–§41): investigación; todo lo propuesto es candidato
      - —
-     - 3
+     - 4
      - 9
      - ``PRESERVE``
      - ``doc/knowledge-base/research/inference-qualification-analysis.rst``
@@ -2178,7 +2178,7 @@ Archivos: **290**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (§61–§68, §128, §53): análisis estático del 2026-11-29, sin ejecución
      - —
-     - 3
+     - 4
      - 8
      - ``PRESERVE``
      - ``doc/knowledge-base/research/local-ai-applications-analysis.rst``
@@ -2192,7 +2192,7 @@ Archivos: **290**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (Parte VIII, §43, §44, §46 a §48), 2026-11-29: análisis estático y un experimento aislado con material sintético
      - —
-     - 2
+     - 3
      - 13
      - ``PRESERVE``
      - ``doc/knowledge-base/research/multimedia-playback-analysis.rst``
@@ -2206,7 +2206,7 @@ Archivos: **290**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (Partes IX y X, §49–§60), 2026-11-29: análisis estático y documentación oficial, sin ejecución
      - —
-     - 2
+     - 3
      - 13
      - ``PRESERVE``
      - ``doc/knowledge-base/research/multiplatform-organization-analysis.rst``
@@ -2220,7 +2220,7 @@ Archivos: **290**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (§69–§97): análisis estático y metadatos publicados; sin ejecución de runtimes
      - —
-     - 3
+     - 4
      - 9
      - ``PRESERVE``
      - ``doc/knowledge-base/research/on-device-inference-analysis.rst``
@@ -2290,7 +2290,7 @@ Archivos: **290**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (Parte V, §23 a §32): análisis estático del 2026-11-29 sobre ``e9a2a63``
      - —
-     - 3
+     - 4
      - 0
      - ``PRESERVE``
      - ``doc/knowledge-base/research/voiceblueprintpro-analysis.rst``
@@ -2389,7 +2389,7 @@ Archivos: **290**.
      - Autoridad persistente
      - —
      - 11
-     - 52
+     - 59
      - ``MOVE``
      - ``doc/project-management/compliance-matrix.rst``
      - ``CONVERTED``
@@ -2570,7 +2570,7 @@ Archivos: **290**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 14
+     - 15
      - 10
      - ``MOVE``
      - ``doc/project-management/risk-list.rst``
