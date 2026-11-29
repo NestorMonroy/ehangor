@@ -5,9 +5,9 @@ Análisis de cualificación de inferencia local
 =============================================
 
 :Responsabilidad: investigar cómo se evalúan y cualifican combinaciones de modelo, runtime, hardware y configuración para una actividad, a partir de las referencias de benchmarks y cualificación (PocketPal Device Rules, XeBench, Edge LLM Bench y cuatro tablas públicas), y dejar una metodología candidata de cualificación para ehangor: unidad de cualificación, métricas por dominio, corpus candidato, procedimiento experimental reproducible y veredictos, con un experimento aislado. No selecciona modelos, runtimes ni configuraciones, no fija umbrales de aceptación y no diseña componentes.
-:Estado: investigación de la instrucción ehangor 1.4.1 (Parte XVIII, §98 a §105, y §40 y §41 en lo que toca a la evaluación de la traducción técnica), 2026-11-29. Todo lo que propone es **candidato**; ninguna categoría, métrica, umbral ni veredicto queda aprobado.
-:Fuentes: repositorios ``a-ghorbani/pocketpal-device-rules``, ``a-ghorbani/xebench`` y ``john-rocky/edge-llm-bench`` (identidad en el §2); páginas ``pocketpal.dev/leaderboard/results``, ``benchmarks.layla-cloud.com``, ``tokforge.ai/leaderboard`` y ``ananasdda.github.io/pocket-ai-lab/benchmarks`` consultadas el 2026-11-29; literatura de evaluación de traducción citada en el §7.2; categorías vigentes del :doc:`modelo de verificación </quality/verification-model>` y del :doc:`estándar de verificación y evidencia </standards/verification-and-evidence>`; experimento :download:`whisper-cpp-cpu-transcription.json </quality/experiments/whisper-cpp-cpu-transcription.json>`.
-:Reproducción: clonar cada repositorio del §2 y fijar el commit indicado (``git checkout <commit>``); las páginas web cambian, así que lo citado de ellas vale solo para la fecha de consulta; el experimento se repite con los guiones incluidos en su JSON (``provenance.scripts``).
+:Estado: investigación de la instrucción ehangor 1.4.1 (Parte XVIII, §98 a §105, y §40 y §41 en lo que toca a la evaluación de la traducción técnica), 2026-11-29. **Ampliado en la 1.4.2** (Parte XX, §106 a §112, y §100 y §101 en su faceta metodológica), 2026-11-29: unidad de cualificación de dieciséis dimensiones y su aplicación retroactiva al experimento (§15), condiciones e interpretación pareada del experimento sin repetirlo (§16), modelos pequeños (§17), corpus diferenciados con licencias consultadas (§18), contenido técnico (§19), calidad de traducción (§20), rendimiento (§21), veredictos y DV-17 (§22), aportación de la campaña ASR (§23) y elementos para D141-07 (§24); corrección de una imprecisión del §11 con trazabilidad. Todo lo que propone es **candidato**; ninguna categoría, métrica, umbral ni veredicto queda aprobado.
+:Fuentes: repositorios ``a-ghorbani/pocketpal-device-rules``, ``a-ghorbani/xebench`` y ``john-rocky/edge-llm-bench`` (identidad en el §2); páginas ``pocketpal.dev/leaderboard/results``, ``benchmarks.layla-cloud.com``, ``tokforge.ai/leaderboard`` y ``ananasdda.github.io/pocket-ai-lab/benchmarks`` consultadas el 2026-11-29; literatura de evaluación de traducción citada en el §7.2; categorías vigentes del :doc:`modelo de verificación </quality/verification-model>` y del :doc:`estándar de verificación y evidencia </standards/verification-and-evidence>`; experimento :download:`whisper-cpp-cpu-transcription.json </quality/experiments/whisper-cpp-cpu-transcription.json>`. **1.4.2:** fichas de corpus en Hugging Face y páginas oficiales (OpenSLR, Europarl-ST, Mozilla Data Collective, ACL Anthology) consultadas el 2026-11-29 hacia las 20:55 UTC, con la revisión de cada ficha en el §18.2; artículo de ACL 60/60 (``https://aclanthology.org/2023.iwslt-1.2.pdf``); Amrhein y Sennrich (``https://arxiv.org/abs/2202.05148``), Zouhar et al. 2024 (``https://arxiv.org/abs/2408.15366``) y Kocmi et al. 2024 (``https://arxiv.org/abs/2406.11580``); hallazgos de los agentes ``speech`` y ``ogam-resources`` de la 1.4.2 citados donde se usan; artefactos conservados del experimento en ``/tmp/ref141/qual-exp``.
+:Reproducción: clonar cada repositorio del §2 y fijar el commit indicado (``git checkout <commit>``); las páginas web cambian, así que lo citado de ellas vale solo para la fecha de consulta; el experimento se repite con los guiones incluidos en su JSON (``provenance.scripts``); el análisis pareado del §16.3, con el guion descrito allí sobre las transcripciones conservadas en el JSON y el manifiesto de Edge LLM Bench.
 
 .. _knowledge-base-research-inference-qualification-analysis-1-proposito-y-relacion-con-las-autoridades-132:
 
@@ -18,6 +18,7 @@ Análisis de cualificación de inferencia local
 - **Población:** las siete referencias del §98, la unidad de cualificación del §101, las métricas del §102, el corpus del §103, el procedimiento del §104, los veredictos del §105 y un experimento.
 - **Autoridad:** documento especializado de la base de conocimiento; no sustituye a las autoridades compartidas. Lo que afecta a ellas queda como propuesta en el §13.
 - **Relación:** amplía la propuesta de cualificación del dispositivo SUP-P10 (:doc:`especificación suplementaria </requirements/supplementary-specification>`, propuesto en la 2.7.0), los riesgos R-38, R-39 y R-42 (:doc:`lista de riesgos </project-management/risk-list>`), los casos de uso UC-33 a UC-39 (:doc:`modelo de casos de uso </requirements/use-case-model>`), la capacidad C16 (:doc:`capacidades </analysis/capabilities>`) y las necesidades NEED-05 y NEED-07 (:doc:`interesados y necesidades </business/stakeholders-and-needs>`).
+- **Ampliación de la 1.4.2:** las secciones 15 a 24 se añaden después del §14 para conservar las etiquetas existentes; los registros del §12, las propuestas del §13 y las limitaciones del §14 incorporan lo nuevo con la marca «1.4.2».
 - **Mantenimiento:** las identidades de referencia y las fechas de consulta permiten repetir la investigación; una revisión nueva de una referencia se registra como fila nueva, sin reescribir la anterior.
 
 Clasificación de la evidencia (§21), usada en todo el documento: **AP** afirmación del proyecto; **OD** observación documental; **OC** observación de código o de datos versionados (ruta y línea); **PE** comportamiento cubierto por pruebas existentes no ejecutadas; **PX** prueba ejecutada; **RX** resultado experimental; **IN** inferencia del investigador; **EA** evaluación de aplicabilidad; **PC** propuesta candidata.
@@ -377,7 +378,7 @@ Arnés para comparar motores de inferencia en el mismo modelo, prompt, dispositi
 6. Unidad de cualificación (§101)
 ---------------------------------
 
-Propuesta candidata (PC): ``Q = (Model, Runtime, Hardware, Configuration, Use Case)``. Un veredicto se emite para una Q completa, nunca para un modelo aislado: el mismo modelo puede estar cualificado para transcribir en un equipo y no para traducir en ese equipo, o para traducir en un portátil y no en un teléfono.
+Propuesta candidata (PC): ``Q = (Model, Runtime, Hardware, Configuration, Use Case)``. La 1.4.2 despliega esta forma resumida en dieciséis dimensiones de identidad de evidencia (§15). Un veredicto se emite para una Q completa, nunca para un modelo aislado: el mismo modelo puede estar cualificado para transcribir en un equipo y no para traducir en ese equipo, o para traducir en un portátil y no en un teléfono.
 
 .. list-table::
    :header-rows: 1
@@ -768,6 +769,8 @@ Procedimiento candidato (PC) de 19 pasos. La columna «§11» indica cómo se ap
      - Equivale a ``FAIL``
      - Una métrica medida incumple el criterio aprobado, o la ejecución falla en la Q fijada
 
+La 1.4.2 añade reglas de emisión y la propuesta sobre DV-17 en el §22.
+
 **Reglas (PC):** un veredicto se emite para una Q, con su fecha y la evidencia que lo respalda; se invalida cuando cambia cualquier componente de la Q (lo que SUP-P10 ya prevé para driver, runtime, modelo o hardware); se recalcula desde la evidencia, no desde un veredicto registrado (XeBench). Para evitar la homonimia con ``QUALIFIED`` de las referencias, se propone dar a estos veredictos un espacio de nombres propio (p. ej., «veredicto de cualificación de inferencia») en el diccionario del dominio (§13, P-04).
 
 .. _knowledge-base-research-inference-qualification-analysis-11-experimento-transcripcion-con-whispercpp-en-cpu:
@@ -782,7 +785,7 @@ Procedimiento candidato (PC) de 19 pasos. La columna «§11» indica cómo se ap
 
 **Pregunta:** ¿una compilación fijada de whisper.cpp transcribe en CPU de Linux un flujo corto en inglés de uso permitido, y qué carga, RTF, memoria máxima, error y cancelación muestra con una configuración fija?
 
-**Configuración:** whisper.cpp ``79b11911d9d38c4be2fc7dc8b4efeff3324c090f`` (MIT), ``Release``, ``GGML_NATIVE=ON``, enlazado estático, gcc 13.3.0; modelos ``ggml-tiny.en.bin`` (77 704 715 B, SHA-256 ``921e4cf8…920b1f``) y ``ggml-base.en.bin`` (147 964 211 B, ``a03779c8…6c6d002``) de ``ggerganov/whisper.cpp`` en la revisión ``5359861c739e955e79d9a303bcbc70fb988958b1`` (tarjeta MIT), con el SHA-256 igual al oid LFS; ``-l en -t 2``, haz 5 y *best-of* 5 por omisión; audio: diez enunciados de LibriSpeech dev-clean del hablante 1272 (CC BY 4.0) concatenados según el manifiesto de Edge LLM Bench, 82,335 s, SHA-256 del flujo ``052852e6…9bcae9``. Hugging Face fue accesible desde el entorno.
+**Configuración:** whisper.cpp ``79b11911d9d38c4be2fc7dc8b4efeff3324c090f`` (MIT), ``Release``, ``GGML_NATIVE=ON``, enlazado estático, gcc 13.3.0 [**corrección 1.4.2:** «enlazado estático» es impreciso; ``BUILD_SHARED_LIBS=OFF`` enlaza estáticamente whisper y ggml, pero el ejecutable es dinámico con ``libc``, ``libstdc++``, ``libm``, ``libgcc_s`` y ``libgomp``; §15.2]; modelos ``ggml-tiny.en.bin`` (77 704 715 B, SHA-256 ``921e4cf8…920b1f``) y ``ggml-base.en.bin`` (147 964 211 B, ``a03779c8…6c6d002``) de ``ggerganov/whisper.cpp`` en la revisión ``5359861c739e955e79d9a303bcbc70fb988958b1`` (tarjeta MIT), con el SHA-256 igual al oid LFS; ``-l en -t 2``, haz 5 y *best-of* 5 por omisión; audio: diez enunciados de LibriSpeech dev-clean del hablante 1272 (CC BY 4.0) concatenados según el manifiesto de Edge LLM Bench, 82,335 s, SHA-256 del flujo ``052852e6…9bcae9``. Hugging Face fue accesible desde el entorno.
 
 **Resultados (RX):**
 
@@ -826,7 +829,7 @@ Procedimiento candidato (PC) de 19 pasos. La columna «§11» indica cómo se ap
 
 **Observaciones (RX e IN):**
 
-- El modelo mayor tarda 1,8 veces más y usa 1,45 veces más memoria para una mejora de WER de 0,005 sobre 188 palabras (una palabra): en este corpus no hay evidencia de que el tamaño compense; con un corpus técnico podría ser distinto (IN). Es un ejemplo del §40: no presuponer que mayor es mejor.
+- El modelo mayor tarda 1,8 veces más y usa 1,45 veces más memoria para una mejora de WER de 0,005 sobre 188 palabras (una palabra): en este corpus no hay evidencia de que el tamaño compense; con un corpus técnico podría ser distinto (IN). Es un ejemplo del §40: no presuponer que mayor es mejor. (1.4.2: el análisis pareado del §16.3 lo corrobora; la diferencia no es distinguible del azar.)
 - Buena parte del WER es normalización: «Mr.» frente a «MISTER», «20s» frente a «TWENTIES», «10» frente a «TEN», «Michelangelo» frente a «MICHAEL ANGELO». La normalización extendida solo mapea las formas observadas aquí, así que es ilustrativa y no una métrica: demuestra que un WER sin normalización declarada no es comparable.
 - Errores de contenido reales que la revisión humana vería: «Layton» por «Leighton», «idles» por «idylls», «wraps» por «raps» (tiny), «Lynille's» (base); nombres propios y homófonos, justo el tipo de error del §40 que una conferencia técnica multiplicaría.
 - La cancelación por SIGINT es **terminación del proceso** con la acción por omisión (código −2), no una cancelación cooperativa; con tiny ya se habían emitido 490 caracteres a la salida estándar antes de la señal, y no queda ningún resultado persistido de la ejecución interrumpida. La recuperación no se pudo evaluar: ``whisper-cli`` no reanuda.
@@ -935,6 +938,81 @@ Procedimiento candidato (PC) de 19 pasos. La columna «§11» indica cómo se ap
      - OD (§2)
      - ``NOT_APPLICABLE`` como resultados; Layla ``UNVERIFIED``
      - —
+   * - QF-18
+     - 1.4.2: unidad de cualificación de dieciséis dimensiones como identidad de evidencia, no como entidades; «no aplicable» distinto de «desconocido»
+     - PC (§15.1)
+     - ``EXTENDS_EXISTING`` (amplía QF-09)
+     - SUP-P10; modelo conceptual (sin concepto nuevo)
+   * - QF-19
+     - 1.4.2: el experimento de la 1.4.1 registra siete dimensiones, siete parcialmente, una implícita y ninguna de criterios; faltan memoria total, distribución, SHA-256 del manifiesto y parámetros efectivos
+     - EA (§15.2)
+     - ``EXTENDS_EXISTING`` (QF-15)
+     - Experimento ``whisper-cpp-cpu-transcription``
+   * - QF-20
+     - 1.4.2: «enlazado estático» del §11 es impreciso; el ejecutable es dinámico con libc, libstdc++, libm, libgcc_s y libgomp
+     - OC (``file``, ``ldd``)
+     - ``CONFLICT`` resuelto: anterior «enlazado estático»; evidencia nueva ``ldd``; sin impacto en resultados; texto corregido con nota
+     - Este documento, §11
+   * - QF-21
+     - 1.4.2: la diferencia de WER entre tiny.en y base.en (22 frente a 21 errores) no es distinguible del azar; base.en cuesta 1,82 veces el RTF y 1,45 veces la memoria
+     - EA (§16.3; McNemar exacta p = 1,0)
+     - ``EXTENDS_EXISTING`` (corrobora la observación del §11)
+     - UC-33; D141-07
+   * - QF-22
+     - 1.4.2: ``GGML_NATIVE=ON`` ata el binario a la ISA anfitriona; reproducir en otro equipo exige recompilar y es otra Q
+     - IN sobre la opción de compilación; OC del binario
+     - ``NEW_CANDIDATE``
+     - SUP-P10 (invalidación por hardware); R-39
+   * - QF-23
+     - 1.4.2: la combinación de menor costo es el conjunto de Q cualificadas no dominado en un vector de costos; la preferencia entre no dominadas es del Responsable; Qwen3.5-9B no es requisito
+     - PC (§17)
+     - ``NEW_CANDIDATE``
+     - D141-06; D141-07; UC-33 a UC-38
+   * - QF-24
+     - 1.4.2: inventario de 23 corpus con licencia leída en la ficha o la página oficial; seis ``UNVERIFIED`` (licencia solo declarada por espejos o no legible) y dos con la licencia solo en los metadatos de la ficha (FLEURS sin versión en el texto, LJSpeech)
+     - OD (§18.2)
+     - ``EXTENDS_EXISTING`` (§8)
+     - UC-33 a UC-38; inventario de referencias (propuesta)
+   * - QF-25
+     - 1.4.2: sigue sin existir un corpus con licencia verificada de conferencia técnica en inglés con referencia profesional en español y tiempos
+     - OD/IN (§18.1)
+     - ``DEFERRED`` (mantiene QF-12)
+     - UC-33, UC-34, UC-36, UC-38
+   * - QF-26
+     - 1.4.2: las licencias NC, ND y SA y las condiciones de acceso de FLORES+ condicionan qué cualificación y qué conservación son posibles
+     - OD (§18.3)
+     - ``NEW_CANDIDATE``
+     - R-37 (por analogía con los pesos); D141-06; D141-07
+   * - QF-27
+     - 1.4.2: precisión general no es precisión técnica; en ACL 60/60 los términos técnicos fueron la mayoría de los errores de ASR
+     - OD (§19)
+     - ``EXTENDS_EXISTING``
+     - R-38; UC-33; UC-34
+   * - QF-28
+     - 1.4.2: COMET es poco sensible a números y entidades, puntúa salidas vacías o en otro idioma y cambia con la versión y con la cuantización QINT8 en CPU
+     - OD (§20)
+     - ``EXTENDS_EXISTING`` (QF-11)
+     - R-38
+   * - QF-29
+     - 1.4.2: ESA como evaluación humana de menor costo que MQM
+     - OD (§20)
+     - ``NEW_CANDIDATE``
+     - R-38; D141-07
+   * - QF-30
+     - 1.4.2: catorce métricas de rendimiento con definición y perfiles por actividad; los tokens por segundo no son criterio único
+     - PC (§21)
+     - ``EXTENDS_EXISTING`` (§7.1)
+     - SUP-P10
+   * - QF-31
+     - 1.4.2: reglas de emisión añadidas (sin hardware → ``UNVERIFIED``; dimensión desconocida → ``UNVERIFIED``; con fallback, veredicto de la Q efectivamente ejecutada)
+     - PC (§22)
+     - ``EXTENDS_EXISTING`` (QF-14)
+     - SUP-P10
+   * - QF-32
+     - 1.4.2: quinto uso de «cualificado» (nivel de evidencia de la instrucción) y propuesta de equivalencia con los veredictos favorables sin renombrar autoridades ajenas
+     - OD/PC (§22)
+     - ``CONFLICT`` terminológico abierto (DV-17)
+     - Diccionario del dominio (DV-17); A-16
 
 .. _knowledge-base-research-inference-qualification-analysis-13-propuestas-para-autoridades-compartidas:
 
@@ -949,6 +1027,11 @@ Este documento **no** modifica las autoridades compartidas. Propuestas para su r
 - **P-04 (diccionario del dominio y modelo conceptual):** términos candidatos «unidad de cualificación», «compatibilidad», «ejecución demostrada», «cualificación», «recomendación» y los seis veredictos del §10 con un nombre que no colisione con ``QUALIFIED`` de las referencias (QF-09, QF-14).
 - **P-05 (inventario de referencias):** filas para PocketPal Device Rules, XeBench y Edge LLM Bench con la identidad del §2, la licencia de cada una (Device Rules sin licencia declarada) y su disposición.
 - **P-06 (registro de ejecuciones y matriz de cumplimiento):** registrar el experimento del §11 y la cobertura de §98 a §105 con los estados de esta investigación.
+- **P-07 (1.4.2; especificación suplementaria, SUP-P10):** identificar la configuración cualificada por las dieciséis dimensiones del §15.1 y añadir las reglas de emisión del §22 (sin hardware, ``UNVERIFIED``; con fallback, la Q efectivamente ejecutada) (QF-18, QF-31).
+- **P-08 (1.4.2; diccionario del dominio, DV-17):** añadir el quinto uso (nivel de evidencia «Cualificado») y la regla de equivalencia del §22, y aclarar que A-16 (resuelta) y DV-17 (abierta) no se contradicen (QF-32).
+- **P-09 (1.4.2; inventario de referencias):** registrar los corpus del §18.2 como referencias de evaluación, con la revisión de la ficha, la licencia y su estado (QF-24, QF-26).
+- **P-10 (1.4.2; lista de riesgos):** riesgos candidatos de licencias de corpus de evaluación (NC, ND, SA y condiciones de acceso) y de sesgo de las métricas neuronales cuantizadas al evaluar en el propio equipo (QF-26, QF-28).
+- **P-11 (1.4.2; plan de continuidad, D141-07):** los elementos del §24 como preparación metodológica de la decisión.
 
 .. _knowledge-base-research-inference-qualification-analysis-14-limitaciones-e-investigacion-pendiente:
 
@@ -962,6 +1045,8 @@ Este documento **no** modifica las autoridades compartidas. Propuestas para su r
 - Las pruebas de XeBench y Edge LLM Bench no se ejecutaron.
 - Las licencias de corpus se tomaron de las páginas oficiales leídas; Common Voice, ACL 60/60 y los vídeos de MIT OCW quedan ``UNVERIFIED``.
 - El experimento usa una VM de 2 vCPU sin GPU, sin sensores térmicos ni de energía, y un corpus de lectura de un hablante.
+- 1.4.2: las licencias de corpus son las declaradas en fichas y páginas leídas el 2026-11-29; la página oficial de AMI no respondió ese día, la de MuST-C no fue legible, TED-LIUM no se encontró en OpenSLR y los términos de Mozilla Data Collective no se leyeron sin registro. La interpretación jurídica de NC, ND y SA para cualificar un producto queda para el Responsable.
+- 1.4.2: el análisis pareado del §16.3 trata las palabras como independientes; con diez enunciados de un hablante los intervalos reales son más anchos.
 
 **Investigación pendiente (DEFERRED):**
 
@@ -970,3 +1055,1020 @@ Este documento **no** modifica las autoridades compartidas. Propuestas para su r
 - Medir Q de móvil en dispositivo y en primer plano, incluida la Q de Qwen3.5-9B para traducción por lotes.
 - Medir marcas temporales de ASR contra un alineamiento de referencia, rendimiento sostenido y recuperación con un runtime que admita reanudar o segmentación propia.
 - Ejecutar la traducción con un modelo pequeño cuando exista una referencia en español de uso permitido.
+- 1.4.2: confirmar la licencia del original de ACL 60/60 y crear su referencia en español si la licencia admite adaptaciones; construir el corpus técnico propio con las condiciones del §19.
+- 1.4.2: registrar en los próximos experimentos las dimensiones que faltaron (§15.2) y separar ejecuciones en frío y en caliente.
+
+.. _knowledge-base-research-inference-qualification-analysis-15-unidad-de-cualificacion-ampliada-106:
+
+15. Unidad de cualificación ampliada (§106 de la 1.4.2)
+-------------------------------------------------------
+
+Las secciones 15 a 23 amplían este documento en la instrucción ehangor 1.4.2 (Parte XX y §100–§101 en su faceta metodológica). Siguen la clasificación de la evidencia del §1; su equivalencia con los niveles del §16 de la 1.4.2 es: OD y AP ≈ *Declarado*; OC ≈ *Inspeccionado*; PE ≈ *Cubierto por pruebas*; PX y RX ≈ *Ejecutado*; EA ≈ *Evaluado*; PC ≈ *Propuesto*; IN es inferencia del investigador. Ningún resultado de esta ampliación alcanza el nivel *Cualificado* (§22).
+
+.. _knowledge-base-research-inference-qualification-analysis-151-dieciseis-dimensiones-de-identidad:
+
+15.1 Dieciséis dimensiones de identidad
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La Q de cinco componentes del §6 se conserva como **forma resumida**; cada componente se despliega en las dimensiones que la evidencia necesita para que un resultado sea interpretable (PC). Las dimensiones son **identidad de evidencia**: campos que un registro experimental debe contener, no entidades, clases, tablas ni servicios de ehangor (§106: «No conviertas cada dimensión en una entidad de software»). Tampoco son términos del dominio (:ref:`diccionario, §1.1 <analysis-domain-dictionary-11-terminos-tecnicos-de-inferencia>`).
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Dimensión (componente de la Q del §6)
+     - Identidad requerida
+     - Por qué cambia la interpretación del resultado (evidencia)
+   * - Model (Model)
+     - Repositorio, nombre y revisión (commit) del modelo
+     - Un mismo nombre se vuelve a subir con otro contenido (Device Rules, §3.4, OD); OGAM descarga Whisper por ``resolve/main`` sin revisión fija, de modo que la misma URL puede servir otro archivo (agente ``speech``, 1.4.2, ``whisperModels.ts:14-29``, OC)
+   * - Model Format (Model)
+     - Representación (GGUF, ggml, ONNX, MLX…) y cuantización exacta, leída del archivo cuando sea posible
+     - «"int4" is not a spec» (Edge LLM Bench, §5); Q4_0 frente a Q4_K_M cambia el prefill con Hexagon (Device Rules, §3.3)
+   * - Model Artifacts (Model)
+     - Cada archivo (pesos, proyector, borrador, tokenizer, VAD) con tamaño y SHA-256
+     - Qwen3-ASR exige dos archivos (pesos y ``mmproj``) que se cualifican juntos (agente ``speech``, 1.4.2, ``qwenAsrModel.ts:48-61``, OC); XeBench no mide un modelo con otro hash (§4)
+   * - Runtime (Runtime)
+     - Motor y revisión (commit o versión publicada)
+     - Ternary-Bonsai-2 carga con salida errónea en una versión de runtime y correcta en otra (§3.4)
+   * - Binding (Runtime)
+     - Capa de integración y su revisión (``llama.rn``, ``whisper.rn``, JNI propio, proceso CLI, API local), o «ninguna» si se invoca un proceso
+     - La compatibilidad en PocketPal la fija la versión de ``llama.rn`` incluida en cada versión de la app (§3.4); el fallback de OGAM cambia a la vez de modelo y de binding (``llama.rn`` → ``whisper.rn``, agente ``speech``, OC)
+   * - Build Configuration (Runtime)
+     - Compilador y versión, generador, opciones (``GGML_NATIVE``, backends habilitados), tipo de enlace y SHA-256 de cada artefacto construido
+     - Con ``GGML_NATIVE=ON`` el binario usa las instrucciones del equipo de compilación y no es trasladable a otra CPU (IN sobre la opción de CMake; §16.2)
+   * - ABI (Runtime)
+     - Arquitectura y ABI binaria (x86_64, ``arm64-v8a``…), biblioteca C y bibliotecas dinámicas de las que depende el artefacto
+     - El ejecutable del §11 depende dinámicamente de ``libc``, ``libstdc++``, ``libm``, ``libgcc_s`` y ``libgomp`` (``ldd``, 1.4.2, OC): otra distribución puede no ejecutarlo
+   * - ISA (Hardware)
+     - Extensiones disponibles **y** las que el runtime declara usar (``system_info``)
+     - Device Rules clasifica por ``i8mm``, ``sve2`` y ``dotprod`` (§3.2); whisper.cpp informa AVX-512 y AMX en el §11
+   * - Backend (Runtime)
+     - CPU, GPU (API) o NPU, con evidencia de colocación
+     - Regla 6 de XeBench (§4); OGAM fuerza CPU en Android y Metal en iOS para Qwen3-ASR (agente ``speech``, ``qwenAsrEngine.ts:230-232``, OC)
+   * - Hardware (Hardware)
+     - Dispositivo leído del sistema: modelo de CPU o SoC, núcleos, memoria total, GPU, almacenamiento; máquina virtual o física
+     - Un RTF de 2 vCPU no dice nada de un teléfono (§11)
+   * - Operating System (Hardware)
+     - Sistema, versión y núcleo; política de memoria (lowmemorykiller, jetsam)
+     - Márgenes de memoria distintos por plataforma (§3.3)
+   * - Execution Configuration (Configuration)
+     - Contexto, hilos, haz, *best-of*, temperatura y su política de reintento, *flash attention*, ``mmap``, segmentación, idioma, contexto de ejecución (primer plano, servicio, proceso hijo)
+     - Regla 0 de XeBench (§4); OGAM limita Qwen3-ASR a 4 096 tokens de contexto y 1 024 de salida (agente ``speech``, ``qwenAsrEngine.ts:197-198``, OC)
+   * - Resource Conditions (Configuration)
+     - Memoria total y libre al empezar, caché de páginas fría o caliente, otros procesos y modelos residentes, concurrencia, estado térmico y de energía cuando sean medibles
+     - La carga del §11 refleja un archivo ya en caché (``limitations`` del JSON); la co-residencia y la concurrencia cambian la memoria máxima admisible (investigación de recursos de la 1.4.2)
+   * - Use Case (Use Case)
+     - Actividad (UC), propósito (estudio, doblaje, consulta), idiomas, duración y tipo de contenido
+     - La misma transcripción da productos distintos según su propósito (§7.2)
+   * - Corpus (Use Case)
+     - Conjunto identificado por contenido (SHA-256 por archivo y del manifiesto), licencia, referencia y regla de normalización
+     - El WER del §11 vale 0,117 o 0,075 según la normalización (§7.1)
+   * - Acceptance Criteria (Use Case)
+     - Métricas, método de cálculo, valores aceptables con su fundamento, número de repeticiones y autoridad que los aprueba
+     - Sin criterios no puede emitirse ``QUALIFIED`` (§10); su ausencia es la causa del veredicto del §11
+
+**Reglas de uso (PC):**
+
+- **Identidad de la Q:** la tupla de las dieciséis identidades. Dos resultados son comparables solo si difieren en las dimensiones que se pretende comparar y en ninguna otra, o si el registro declara las demás diferencias.
+- **«No aplicable» frente a «desconocido»:** una dimensión puede no aplicar (por ejemplo, *Binding* cuando se invoca un proceso) y se registra como tal con su motivo; una dimensión relevante sin registrar es *desconocida* y, como en XeBench, «desconocido» nunca pasa (§9, paso 19).
+- **Invalidación:** cambiar cualquier dimensión crea otra Q; el veredicto anterior no se traslada (lo que SUP-P10 ya prevé para driver, runtime, modelo o hardware).
+- **Proporcionalidad:** registrar una dimensión cuesta poco cuando se automatiza en el instrumento del experimento (salida de ``system_info``, ``ldd``, ``/proc/meminfo``); no exige ningún componente del producto.
+
+.. _knowledge-base-research-inference-qualification-analysis-152-aplicacion-retroactiva-al-experimento-de-la-141:
+
+15.2 Aplicación retroactiva al experimento de la 1.4.1
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Contraste de :download:`whisper-cpp-cpu-transcription.json </quality/experiments/whisper-cpp-cpu-transcription.json>` con las dieciséis dimensiones (EA). «Registrada» significa que el JSON permite reconstruir el valor; lo comprobado el 2026-11-29 en la 1.4.2 sobre los artefactos conservados en ``/tmp/ref141/qual-exp`` se indica aparte y **no** modifica el JSON.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Dimensión
+     - Registrada
+     - Dónde (campo del JSON)
+     - Qué falta o se corrige
+   * - Model
+     - Sí
+     - ``provenance.models[].source`` y ``repository_revision`` (``5359861c…``)
+     - —
+   * - Model Format
+     - Parcial
+     - ``provenance.models[].format``: «ggml (whisper.cpp), F16 weights as distributed»
+     - Declarado por la ficha; no leído de la cabecera del archivo
+   * - Model Artifacts
+     - Sí
+     - ``size_bytes``, ``sha256``, ``sha256_matches_hf_lfs_oid``
+     - 1.4.2: los dos archivos conservados mantienen el SHA-256 registrado
+   * - Runtime
+     - Sí
+     - ``provenance.runtime.commit`` (``79b11911…``) y ``commit_date``
+     - —
+   * - Binding
+     - No aplica (implícito)
+     - ``provenance.command``: proceso ``whisper-cli``
+     - No se declaró «ninguno» como valor explícito
+   * - Build Configuration
+     - Sí
+     - ``provenance.runtime.build``, ``compiler``, ``cmake``, ``binary_sha256``
+     - 1.4.2: el binario conservado mantiene el SHA-256 ``e0b71515…``
+   * - ABI
+     - Parcial
+     - ``machine`` (x86_64); ``platform`` (glibc 2.39)
+     - **Corrección:** el §11 decía «enlazado estático»; ``BUILD_SHARED_LIBS=OFF`` solo enlaza estáticamente whisper y ggml, y el ejecutable es ELF x86-64 PIE **dinámico** con ``libgomp``, ``libstdc++``, ``libm``, ``libgcc_s`` y ``libc`` (``file`` y ``ldd`` en la 1.4.2, OC)
+   * - ISA
+     - Sí
+     - ``system_info`` (AVX2, AVX-512, AVX512_VNNI, AVX512_BF16, AMX_INT8, F16C, FMA…)
+     - Falta advertir que ``GGML_NATIVE=ON`` ata el binario a esa ISA
+   * - Backend
+     - Sí
+     - ``system_info``: solo CPU (con OpenMP y *repack*); ningún backend de GPU compilado
+     - —
+   * - Hardware
+     - Parcial
+     - ``cpu_count`` 2; ``limitations``: «2 vCPU Intel Xeon @ 2.10GHz»; máquina virtual
+     - **Memoria total no registrada.** 1.4.2: el entorno actual informa 8 216 208 kB de ``MemTotal`` y el mismo modelo de CPU; que sea la misma máquina es IN
+   * - Operating System
+     - Parcial
+     - ``platform``: Linux 6.18.44, glibc 2.39
+     - Distribución no registrada (el compilador sugiere Ubuntu 24.04; el entorno actual declara Ubuntu 24.04.5 LTS)
+   * - Execution Configuration
+     - Parcial
+     - ``provenance.command``: ``-l en -t 2``; haz 5, *best-of* 5 y *flash attention* declarados «por omisión»
+     - Los valores por omisión no se capturaron de la salida del programa; la política de temperatura y reintento no se registró
+   * - Resource Conditions
+     - Parcial
+     - ``limitations``: caché de páginas caliente tras la primera ejecución; ejecuciones secuenciales de un proceso
+     - Memoria libre, otros procesos, estado térmico (no medible en la VM) y concurrencia no registrados
+   * - Use Case
+     - Parcial
+     - ``applicability``: UC-33; ``experiment.question``
+     - Sin propósito ni especificación de calidad
+   * - Corpus
+     - Sí
+     - ``provenance.audio`` (SHA-256 por parte, licencia, orden, ``stream_frames``); ``audio.sha256``; ``reference_normalization``
+     - El SHA-256 del manifiesto de referencia no se registró; 1.4.2: ``863f0774…a61daae`` en el commit ``76711d45`` de Edge LLM Bench
+   * - Acceptance Criteria
+     - No
+     - ``experiment.verdict_reason``: «no acceptance criteria exist»
+     - Pendiente de D141-07
+
+**Balance (EA):** siete dimensiones registradas, siete parciales, una implícita y una ausente. Las ausencias no cambian el veredicto ``EXECUTABLE_NOT_QUALIFIED``, que ya se fundaba en la falta de criterios y de representatividad; sí limitan la reproducción fuera de esta máquina (§16.2). La corrección de «enlazado estático» es una imprecisión del §11, no un cambio de resultado; se conserva el texto original con la nota (§162).
+
+.. _knowledge-base-research-inference-qualification-analysis-16-condiciones-e-interpretacion-del-experimento-de-la-141-100-y-101:
+
+16. Condiciones e interpretación del experimento de la 1.4.1 (§100 y §101)
+--------------------------------------------------------------------------
+
+**El experimento no se repite** (§100): sus resultados están conservados con identidades completas, los artefactos mantienen sus SHA-256 y la pregunta del §101 se responde con la evidencia existente. La campaña ASR nueva de la 1.4.2 la ejecuta el agente ``speech`` (§23).
+
+.. _knowledge-base-research-inference-qualification-analysis-161-condiciones-recuperadas:
+
+16.1 Condiciones recuperadas
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Elemento (§100)
+     - Valor registrado
+     - Fuente
+   * - Hardware, CPU y memoria
+     - Máquina virtual, 2 vCPU «Intel Xeon @ 2.10GHz»; memoria total no registrada
+     - ``cpu_count``, ``limitations``
+   * - Sistema operativo
+     - Linux 6.18.44, glibc 2.39, x86_64
+     - ``platform``, ``machine``
+   * - Runtime, revisión y *flags*
+     - whisper.cpp ``79b11911d9d38c4be2fc7dc8b4efeff3324c090f``; ``Release``, ``GGML_NATIVE=ON``, ``BUILD_SHARED_LIBS=OFF``, ``WHISPER_BUILD_TESTS=OFF``; gcc 13.3.0; CMake 3.28.3
+     - ``provenance.runtime``
+   * - Modelo y *hashes*
+     - ``ggml-tiny.en.bin`` ``921e4cf8…920b1f`` y ``ggml-base.en.bin`` ``a03779c8…6c6d002`` en ``ggerganov/whisper.cpp`` ``5359861c``
+     - ``provenance.models``
+   * - Corpus y duración
+     - Diez enunciados de LibriSpeech dev-clean, hablante 1272, concatenados sin silencio; 82,335 s; 1 317 359 tramas; 188 palabras de referencia
+     - ``provenance.audio``; ``error_rates.reference_words``
+   * - Configuración
+     - ``-l en -t 2``; haz 5 y *best-of* 5 por omisión; *flash attention* por omisión
+     - ``provenance.command``
+   * - Repeticiones
+     - Tres por modelo, en procesos nuevos, orden fijo; transcripciones idénticas en las tres
+     - ``repetitions_per_model``; ``summary.identical_transcripts``
+   * - Normalización textual
+     - Minúsculas; guion → espacio; solo ``a-z``, ``0-9``, apóstrofo y espacio; sin expansión de números ni abreviaturas
+     - ``reference_normalization``
+   * - Cálculo de WER y CER
+     - Distancia de edición por palabras con recuento de sustituciones, omisiones e inserciones; CER por caracteres sobre las palabras normalizadas unidas por espacios
+     - ``provenance.scripts.run_whisper_experiment.py`` (fuente íntegra y SHA-256)
+   * - Medición de RSS
+     - ``ru_maxrss`` de ``os.wait4`` del proceso hijo
+     - ``provenance.memory_measurement``
+   * - Cálculo de RTF
+     - De procesamiento: (``total_time`` − ``load_time``) / duración; de reloj: tiempo del proceso / duración
+     - ``provenance.rtf_definition``
+
+.. _knowledge-base-research-inference-qualification-analysis-162-reproducibilidad:
+
+16.2 Reproducibilidad
+~~~~~~~~~~~~~~~~~~~~~
+
+- **En este entorno (EA):** se puede repetir. El binario, los dos modelos, las diez partes y el flujo concatenado conservados en ``/tmp/ref141/qual-exp`` tienen los SHA-256 registrados (comprobado el 2026-11-29 en la 1.4.2), y los guiones están íntegros en el JSON.
+- **En otro equipo x86_64:** hay que recompilar. ``GGML_NATIVE=ON`` compila para la CPU anfitriona (AVX-512, AMX) y el ejecutable depende de las bibliotecas dinámicas de la distribución; otra CPU puede no ejecutar el binario o ejecutar otras rutas de código, con otro RTF (IN). El resultado de calidad debería coincidir si la decodificación es determinista, pero no está demostrado fuera de esta máquina.
+- **Lo que falta para reproducir con garantías:** memoria total y libre, distribución, versión de Python de los guiones, SHA-256 del manifiesto de referencia, orden aleatorio con semilla y separación de ejecuciones en frío y en caliente (paso 8 del §9), y los parámetros efectivos impresos por el programa en lugar de «por omisión».
+- **Lo que no se puede reproducir aquí:** temperatura, energía y rendimiento sostenido (máquina virtual sin sensores); cualquier conclusión sobre móvil (Regla 0 de XeBench).
+
+.. _knowledge-base-research-inference-qualification-analysis-163-interpretacion-diferencial-de-tinyen-frente-a-baseen:
+
+16.3 Interpretación diferencial de tiny.en frente a base.en
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Análisis pareado de las transcripciones conservadas (EA, sin nueva ejecución):** guion propio ``wer_paired.py`` (SHA-256 ``45b48b75…332a5e``, fuera del repositorio, en ``/tmp/exp142/qualification/scripts``) que alinea cada transcripción con la referencia y compara palabra a palabra.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Medida
+     - Valor
+   * - Errores (sustituciones + omisiones + inserciones) sobre 188 palabras
+     - tiny.en 22; base.en 21
+   * - Intervalo de Wilson al 95 % del WER (palabras tratadas como independientes)
+     - tiny.en 0,079–0,171; base.en 0,074–0,165
+   * - Palabras que solo falla tiny.en / solo base.en / ambos
+     - 5 / 4 / 17
+   * - Prueba exacta de McNemar sobre las discordantes
+     - p = 1,0
+   * - *Bootstrap* por palabras (10 000 remuestreos, semilla 20261129), IC 95 % de WER(tiny) − WER(base)
+     - −0,027 a +0,037
+   * - De los 17 errores comunes, atribuibles a la normalización
+     - 8 («mister» ×4, «twenties», «ten», «michael angelo»)
+
+**Conclusión acotada (IN):** bajo estas condiciones la diferencia de WER (una palabra) **no es distinguible del azar**: los intervalos se solapan casi por completo, las discordancias son 5 frente a 4 y el intervalo de la diferencia contiene el cero. Frente a esa diferencia, base.en cuesta 1,82 veces el RTF de procesamiento (0,182 frente a 0,100), 1,45 veces la memoria máxima (366,9 frente a 253,6 MiB) y 1,9 veces el almacenamiento (148 frente a 78 MB). **En este corpus y este equipo, la mejora observada no justifica el incremento de recursos.** El análisis por palabras subestima la varianza: los errores están correlacionados dentro de un enunciado y solo hay diez enunciados de un hablante, así que los intervalos reales son más anchos.
+
+**Por qué no se generaliza (§101):**
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Factor
+     - Condición del experimento
+     - Efecto conocido o esperado
+   * - Variabilidad
+     - Decodificación determinista: tres repeticiones idénticas; la variabilidad medida es nula y la del corpus no se estimó
+     - La repetición no sustituye a un corpus mayor
+   * - Tamaño del corpus
+     - 188 palabras, 82 s
+     - Una diferencia de una palabra es ruido (tabla anterior)
+   * - Hablantes
+     - Uno
+     - En ACL 60/60 la diferencia de WER entre hablantes llega a 62,2 puntos en el peor caso y 8,0 en el mejor (Salesky et al. 2023, sección «Demographic fairness», OD)
+   * - Complejidad y terminología
+     - Prosa literaria leída; los errores son nombres propios y homófonos
+     - Un vocabulario técnico podría separar los modelos (hipótesis, §19)
+   * - Ruido
+     - Lectura limpia
+     - Sin evidencia sobre audio de sala o de reunión (AMI, §18)
+   * - Duración
+     - 82 s, por debajo de dos ventanas de 30 s de Whisper por enunciado largo
+     - Los errores de continuidad entre ventanas y las alucinaciones de contenido largo no se observan aquí
+   * - Configuración
+     - Haz 5, *best-of* 5, 2 hilos
+     - Otra configuración cambia RTF y posiblemente WER; cada una es otra Q
+   * - Modelos solo ingleses frente a multilingües
+     - Solo ``.en``
+     - Nada se sabe de ``tiny``/``base`` multilingües ni del español. En ACL 60/60, Whisper *base* multilingüe clasificó como no inglesas el 15 % de las frases de desarrollo y el 26 % de las de evaluación; fijar el inglés mejoró el WER un 23 % y aún quedó un 16 % por detrás del *base* solo inglés (Salesky et al. 2023, misma sección, OD): la identificación del idioma es una dimensión de la configuración. El español es objeto de la campaña del agente ``speech`` (§23)
+
+**Disposición:** la interpretación del §11 («no hay evidencia de que el tamaño compense») se **corrobora** con un análisis pareado y se precisa: no hay evidencia de diferencia, en ningún sentido. No se establece que tiny.en sea superior (§101).
+
+.. _knowledge-base-research-inference-qualification-analysis-17-modelos-pequenos-y-especializados-107:
+
+17. Modelos pequeños y especializados (§107)
+--------------------------------------------
+
+**Ya investigado (1.4.1):** las familias especializadas por actividad y la necesidad o no de inferencia están en la :ref:`investigación de inferencia en dispositivo, §2.2 <knowledge-base-research-on-device-inference-analysis-ai-need>` y su §3 (ASR, MT, TTS, LLM con revisión y licencia); el antecedente de Qwen3.5-9B, en el §3.5 de este documento. Aquí solo se añade **cómo cualificarlos**, sin repetir el catálogo.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Dimensión (§107)
+     - Qué es y cómo se mide en la Q
+     - Error que evita
+   * - Capacidad
+     - Lo que el modelo puede hacer: tarea, idiomas, entradas y salidas (marcas temporales, segmentos), longitud admitida. Se comprueba con la ficha y con una ejecución
+     - Tomar «puede ejecutarse» por «puede hacer la tarea» (Qwen3-ASR en OGAM no emite marcas temporales ni segmenta, agente ``speech``)
+   * - Calidad
+     - Métricas del §7, §19 y §20 sobre el corpus de la actividad
+     - Tomar una puntuación general (MMLU, la suite de Pocket AI Lab) por calidad en la actividad
+   * - Costo computacional
+     - Tiempo de la tarea completa, RTF o tokens procesados por segundo, energía cuando sea medible
+     - Medir solo el decode de un chat corto (§21)
+   * - Tamaño
+     - Bytes de todos los artefactos (§15.1) y almacenamiento de la caché
+     - Contar parámetros en vez de bytes efectivos de la cuantización
+   * - Contexto
+     - Ventana máxima y ventana necesaria para la unidad de trabajo (capítulo, segmento de 30 s, glosario)
+     - Que una traducción por documento no quepa y se trocee sin coherencia terminológica
+   * - Memoria
+     - Memoria máxima con su definición (§7.1) y la que queda para otros modelos residentes
+     - Admitir un modelo que solo cabe solo
+   * - Rendimiento
+     - Métricas del §21 en condiciones sostenidas
+     - Extrapolar del primer minuto
+   * - Reutilización
+     - Si el mismo artefacto sirve a varias actividades (un LLM que resume y traduce) frente a varios modelos especializados, y qué cuesta tenerlos residentes o recargarlos
+     - Elegir el modelo más pequeño por actividad y pagar recargas constantes, o un modelo grande para todo
+
+**Combinación de menor costo que satisface los criterios (PC):** para cada actividad, (1) decidir si necesita inferencia (§2.2 de la investigación de inferencia en dispositivo: la búsqueda exacta y el formato de subtítulos no la necesitan); (2) listar las Q candidatas ordenadas por un **vector** de costo (memoria máxima, tiempo de la tarea, almacenamiento, energía), no por parámetros; (3) cualificar en ese orden; (4) la combinación elegible es el conjunto de Q cualificadas que **no está dominado** en todas las dimensiones de costo por otro conjunto cualificado; (5) entre las no dominadas, la preferencia (menos memoria o menos tiempo) la fija el Responsable, porque es un criterio de producto y no un resultado experimental. Si dos actividades comparten un modelo, el costo se evalúa para el conjunto (reutilización y residencia), no por actividad aislada.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Actividad
+     - Familias candidatas (investigación de inferencia en dispositivo, §3)
+     - Qué domina el costo
+     - Estado de cualificación
+   * - Transcripción en inglés
+     - Whisper ``.en``, Moonshine, Zipformer, Parakeet
+     - Duración del audio (RTF), memoria del codificador
+     - tiny.en y base.en ``EXECUTABLE_NOT_QUALIFIED`` (§11); resto: agente ``speech`` (§23)
+   * - Transcripción en español
+     - Whisper multilingüe, Qwen3-ASR, Parakeet v3
+     - Ídem; identificación del idioma
+     - ``UNVERIFIED`` en este documento; agente ``speech`` (§23)
+   * - Traducción técnica en→es
+     - MT especializada (MarianMT por par; M2M100; MADLAD-400; NLLB con licencia no comercial) o LLM pequeño
+     - Longitud del documento, contexto para la terminología
+     - ``UNVERIFIED``: sin corpus técnico con referencia en español (§18)
+   * - Resumen
+     - LLM
+     - Contexto y longitud de entrada
+     - ``UNVERIFIED``
+   * - Subtítulos
+     - Sin modelo para el formato; dependen de la transcripción y la traducción
+     - Ninguno propio
+     - No necesita cualificación de inferencia; sí de legibilidad y sincronización (§7.1)
+   * - Voz y doblaje
+     - TTS especializado; clonación condicionada al consentimiento
+     - RTF de síntesis, duración por segmento
+     - ``UNVERIFIED``
+   * - Búsqueda semántica
+     - Modelo de *embeddings*
+     - Indexación del corpus del Usuario
+     - ``UNVERIFIED``; sin caso de uso aprobado (diccionario, §1.1)
+
+**Qwen3.5-9B (reutilizado del §3.5):** su exclusión en PocketPal es una decisión de recomendación para chat (Q4_K_M, CPU de Android, umbral de 12 tok/s, margen de memoria en 8 GiB) y no prueba incompatibilidad. Tampoco es un requisito: ninguna evidencia de ehangor muestra que una actividad necesite un modelo de 9B, y la regla de esta sección exige empezar por las Q de menor costo. Si un modelo pequeño no alcanza los criterios de traducción técnica, la Q de 9B se mide con el procedimiento del §9 (``UNVERIFIED`` hasta entonces). **Un modelo pequeño no se elige porque se ejecute** (§107): se elige si está cualificado y no dominado.
+
+.. _knowledge-base-research-inference-qualification-analysis-18-corpus-diferenciados-108:
+
+18. Corpus diferenciados (§108)
+-------------------------------
+
+Amplía el §8. Fichas consultadas el 2026-11-29 hacia las 20:55 UTC (README de la ficha en Hugging Face, API ``/api/datasets/<id>`` para la revisión, la licencia y el acceso, y páginas oficiales con ``curl``); **no se descargó ningún corpus**. Las copias de las fichas leídas y sus SHA-256 están fuera del repositorio, en ``/tmp/exp142/qualification`` (``hashes.txt``). La licencia es la **declarada** por el titular (OD); cuando solo la declara un tercero que redistribuye el conjunto («espejo»), el estado es ``UNVERIFIED``. Ninguna licencia se extiende a los modelos entrenados con el corpus.
+
+.. _knowledge-base-research-inference-qualification-analysis-181-referencia-necesaria-por-actividad:
+
+18.1 Referencia necesaria por actividad
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Actividad
+     - Referencia necesaria
+     - Candidatos con licencia verificada (§18.2)
+     - Brecha
+   * - ASR en inglés
+     - Audio y transcripción inglesa con normalización declarada
+     - LibriSpeech, MLS (inglés), VoxPopuli (incluido inglés con acento L2), AMI, Earnings-21, FLEURS, People's Speech
+     - Conferencia técnica: ACL 60/60 tiene licencia ``UNVERIFIED``
+   * - ASR en español
+     - Audio y transcripción española
+     - MLS (español), VoxPopuli (es), FLEURS (``es_419``)
+     - Common Voice ``UNVERIFIED``; nada técnico ni de conferencia
+   * - Traducción inglés–español
+     - Original y traducción de referencia
+     - FLORES+ (``eng_Latn``–``spa_Latn``), WMT24++ (``en-es_MX``), Europarl-ST (en→es, no comercial), TED/WIT3 (no comercial, sin obras derivadas)
+     - Ninguno técnico
+   * - Traducción técnica
+     - Terminología, contexto y criterios (glosario, especificación MQM)
+     - Ninguno en español; ACL 60/60 tiene terminología etiquetada pero no español
+     - Corpus propio (§19)
+   * - Subtítulos
+     - Texto y referencias temporales
+     - AMI (``begin_time``/``end_time`` por segmento), Earnings-21 (``ts``/``endTs`` por token), Europarl-ST (``segments.lst`` con inicio y fin; no comercial)
+     - Subtítulos en español con tiempos y licencia permisiva: no encontrados
+   * - TTS
+     - Texto, pronunciación e inteligibilidad
+     - CML-TTS (español), LJSpeech (inglés), MLS; textos de FLEURS/FLORES+ para la ida y vuelta con ASR
+     - Léxico de pronunciación técnica: propio
+   * - Doblaje
+     - Audio, traducción y sincronización
+     - Europarl-ST como aproximación (audio en→es con segmentos; no comercial)
+     - Sin corpus de doblaje en→es con licencia verificada
+   * - Búsqueda textual
+     - Consultas y coincidencias conocidas
+     - Construible sobre cualquier corpus de texto: la coincidencia exacta es determinista
+     - Normalización del español (acentos, mayúsculas) a definir
+   * - Búsqueda semántica
+     - Consultas y relevancia conocida
+     - MIRACL (es y en, juicios de hablantes nativos), SciFact (científico)
+     - Relevancia sobre transcripciones de conferencias: propia
+   * - Comprensión visual
+     - Imágenes y referencias pertinentes
+     - MMMU (ficha Apache-2.0, preguntas universitarias con imágenes)
+     - Diapositivas: SlideVQA ``UNVERIFIED``; ChartQA bajo GPL-3.0 (ficha)
+
+.. _knowledge-base-research-inference-qualification-analysis-182-inventario-de-corpus-candidatos:
+
+18.2 Inventario de corpus candidatos
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Corpus
+     - URL y revisión de la ficha
+     - Licencia exacta (estado)
+     - Tamaño
+     - Idioma
+     - Dominio
+     - Hablantes y acentos
+     - Duración
+     - Técnico
+   * - LibriSpeech
+     - ``https://www.openslr.org/12/``; ``openslr/librispeech_asr`` ``71cacbfb7e23``
+     - CC BY 4.0 (página oficial: «License: CC BY 4.0»)
+     - ~1 000 h; dev-clean 337 MB
+     - Inglés
+     - Audiolibros leídos (LibriVox)
+     - Particiones *clean* y *other* por dificultad
+     - Enunciados cortos
+     - No
+   * - MLS
+     - ``https://www.openslr.org/94/``; ``facebook/multilingual_librispeech`` ``2e83e61823b4``; inglés en ``parler-tts/mls_eng`` ``faf6604dcf0b``
+     - CC BY 4.0 (página oficial)
+     - ~44 500 h inglés, ~6 000 h el resto; español 220 701 / 2 408 / 2 385 enunciados (entrenamiento, desarrollo, prueba)
+     - Ocho idiomas, incluidos inglés y español
+     - Audiolibros leídos
+     - No descritos en la ficha
+     - Enunciados cortos
+     - No
+   * - VoxPopuli
+     - ``facebook/voxpopuli`` ``42f01879c780``
+     - CC0 para el conjunto; el audio original, bajo el aviso legal del Parlamento Europeo (reutilización con el elemento completo y la fuente citada, según la copia del aviso en el README de Europarl-ST)
+     - Transcrito: inglés 543 h, español 166 h
+     - 18 idiomas
+     - Debates del Parlamento Europeo 2009–2020
+     - Inglés 1 313 hablantes, español 305; inglés con 15 acentos L2, 29 h (solo prueba)
+     - Intervenciones parlamentarias
+     - No
+   * - FLEURS
+     - ``google/fleurs`` ``70bb2e84b976``
+     - CC BY 4.0 en los metadatos; el texto de la ficha dice «Creative Commons license (CC-BY)» sin versión
+     - 2 009 frases n-paralelas; ~1 000 / 400 / 400 por idioma
+     - 102 idiomas (``en_us``, ``es_419``)
+     - Frases de FLoRes leídas
+     - Hablantes distintos entre entrenamiento y evaluación
+     - Frases
+     - No
+   * - AMI Meeting Corpus
+     - ``edinburghcstr/ami`` ``46f28f2503e2``; página oficial inaccesible el 2026-11-29 (conexión reiniciada), leída en la 1.4.1
+     - CC BY 4.0
+     - 100 h
+     - Inglés
+     - Reuniones con diapositivas y pizarra
+     - Mayoría no nativos; tres salas; micrófonos cercanos y de campo
+     - Reuniones completas
+     - Parcial (diseño de producto en las series con escenario)
+   * - Earnings-21
+     - ``Revai/earnings21`` ``33b26fbc8bb1``
+     - CC BY-SA 4.0
+     - 39 h, 44 archivos
+     - Inglés
+     - Llamadas de resultados de nueve sectores
+     - Varios por llamada
+     - Larga duración
+     - Entidades, números y cantidades
+   * - Earnings-22
+     - Solo espejo ``anton-l/earnings22`` ``366fae9390a1``
+     - CC BY-SA 4.0 declarada por el espejo (``UNVERIFIED``)
+     - No verificado
+     - Inglés
+     - Llamadas de resultados
+     - No verificado
+     - Larga duración
+     - Entidades
+   * - People's Speech
+     - ``MLCommons/peoples_speech`` ``f10597c5d3d3``
+     - Mezcla por elemento: CC BY 2.0, 2.5, 3.0 y 4.0 y CC BY-SA 3.0 y 4.0
+     - 30 000+ h
+     - Inglés
+     - Diverso
+     - «diverse set of speakers»
+     - Variable
+     - No determinado
+   * - ACL 60/60
+     - ``https://aclanthology.org/2023.iwslt-1.2/``; espejo ``ymoslem/acl-6060``
+     - Sin licencia explícita en el artículo («publicly available through the ACL Anthology»); el espejo declara CC BY 4.0 (``UNVERIFIED``)
+     - Dos conjuntos de cinco charlas, ~1 h cada uno (~11,5 min por charla); espejo 468 + 416 segmentos, ~196 MB
+     - Inglés → diez idiomas, **sin español**
+     - Presentaciones de ACL 2022 (NLP, ML)
+     - Acentos de todos los continentes, nativos y no nativos; 3:7 mujeres:hombres
+     - ~11,5 min por charla, sin segmentar
+     - Sí, con terminología etiquetada
+   * - TED-LIUM
+     - ``https://www.openslr.org/51/`` (no encontrado el 2026-11-29); espejo ``distil-whisper/tedlium``
+     - CC BY-NC-ND 3.0 declarada por el espejo (``UNVERIFIED``)
+     - No verificado
+     - Inglés
+     - Charlas TED
+     - No verificado
+     - Charlas completas
+     - Divulgativo
+   * - Common Voice
+     - Ficha ``mozilla-foundation/common_voice_17_0``: desde octubre de 2025, solo en Mozilla Data Collective
+     - Términos de Mozilla Data Collective no legibles sin registro (``UNVERIFIED``)
+     - No verificado
+     - Muchos, incluidos inglés y español
+     - Frases leídas
+     - Metadatos de acento
+     - Frases
+     - No
+   * - FLORES+
+     - ``openlanguagedata/flores_plus`` ``286d1e920e5a`` (acceso con aceptación)
+     - CC BY-SA 4.0; condiciones de acceso: no volver a alojarlo donde lo indexen rastreadores y no usarlo como datos de entrenamiento si se evalúa con él
+     - Desarrollo y prueba de FLORES; tamaño exacto no leído (ficha restringida)
+     - ``eng_Latn``, ``spa_Latn`` y más de 200 variedades
+     - General (texto)
+     - —
+     - —
+     - No
+   * - WMT24++
+     - ``google/wmt24pp`` ``fd7405c06494``
+     - Apache-2.0
+     - 55 pares; categoría 10K–100K segmentos en total
+     - Inglés → español de México (``en-es_MX``)
+     - *news*, *social*, *speech*, *literary* y *canary*
+     - —
+     - —
+     - No; referencia = post-edición; excluir ``is_bad_source``
+   * - TED (WIT3)
+     - ``IWSLT/ted_talks_iwslt`` ``39479634113d``
+     - CC BY-NC-ND 4.0
+     - 2014–2016
+     - Inglés → más de 100 idiomas; español entre los casi completos
+     - Charlas TED (texto)
+     - —
+     - —
+     - Divulgativo
+   * - MuST-C (en–es)
+     - Página oficial no legible (``ict.fbk.eu/must-c`` redirige a una página genérica); espejo de texto ``kudo-research/mustc-en-es-text-only``
+     - CC BY-NC-ND 4.0 declarada por el espejo (``UNVERIFIED``)
+     - No verificado
+     - Inglés → español
+     - Charlas TED con audio
+     - No verificado
+     - Charlas
+     - Divulgativo
+   * - Europarl-ST v1.1
+     - ``https://www.mllp.upv.es/europarl-st/`` y su ``README.md``
+     - CC BY-NC 4.0 para la construcción del corpus; «All rights of the data belong to the European Union and respective copyright holders»
+     - en→es 81 h de entrenamiento; es→en 22 h; desarrollo y prueba de 3 a 6 h
+     - Nueve idiomas, 72 direcciones
+     - Debates del Parlamento Europeo 2008–2012
+     - Diputados
+     - Intervenciones; ``segments.lst`` con inicio y fin en segundos
+     - No
+   * - CoVoST 2
+     - ``facebook/covost2`` ``369b47c4c20a``
+     - CC BY-NC 4.0
+     - es→en 79 015 / 13 221 / 13 221
+     - Español → inglés (no hay inglés → español)
+     - Frases de Common Voice
+     - —
+     - Frases
+     - No
+   * - CML-TTS
+     - ``ylacombe/cml-tts`` ``48aedd7a8ea0``
+     - CC BY 4.0
+     - Español 168 524 / 3 148 / 3 080 muestras; 24 kHz
+     - Siete idiomas, incluido español
+     - Audiolibros (LibriVox)
+     - No descritos
+     - Enunciados
+     - No
+   * - LJSpeech
+     - ``keithito/lj_speech`` ``1532a199abd2``
+     - «unlicense» en los metadatos de la ficha
+     - No leído en la ficha
+     - Inglés
+     - Lectura
+     - Una hablante
+     - Enunciados
+     - No
+   * - MIRACL
+     - ``miracl/miracl`` ``5be20db95097``
+     - Apache-2.0
+     - es: 648 consultas y 6 443 juicios (desarrollo); en: 799 y 8 350
+     - 18 idiomas
+     - Wikipedia
+     - —
+     - —
+     - No
+   * - SciFact (BEIR)
+     - ``BeIR/scifact`` ``b3b5335604bf``
+     - CC BY-SA 4.0
+     - No leído
+     - Inglés
+     - Afirmaciones científicas
+     - —
+     - —
+     - Sí (ciencia)
+   * - MS MARCO
+     - ``microsoft/ms_marco``
+     - Ficha: «More Information Needed» (``UNVERIFIED``)
+     - —
+     - Inglés
+     - Búsqueda web
+     - —
+     - —
+     - No
+   * - MMMU
+     - ``MMMU/MMMU`` ``876ce5cb130f``
+     - Apache-2.0 en la ficha, con un descargo sobre los derechos de las fuentes
+     - 10K–100K
+     - Inglés
+     - Preguntas universitarias con imágenes
+     - —
+     - —
+     - Sí (varias disciplinas)
+
+**No aplicable (EA):** IWSLT 2017 (``IWSLT/iwslt2017``, CC BY-NC-ND) no tiene par inglés–español.
+
+.. _knowledge-base-research-inference-qualification-analysis-183-condiciones-de-uso-y-conservacion:
+
+18.3 Condiciones de uso y conservación
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- **Ningún corpus entra en Git** (regla del §11); se conservan fuera del repositorio con su identidad (revisión de la ficha, SHA-256 de lo usado, licencia y atribución).
+- **Atribución (BY):** cada resultado que cite un corpus lleva su atribución.
+- **Compartir igual (SA: FLORES+, Earnings-21, SciFact):** obliga a licenciar igual los derivados **distribuidos** (por ejemplo, una referencia corregida que se publique); no impide la evaluación interna.
+- **No comercial (NC: Europarl-ST, CoVoST 2, TED):** limita su uso a investigación; no sirven para cualificar un producto comercial si la cualificación se considera uso comercial. Esa interpretación es jurídica y queda para el Responsable (IN).
+- **Sin obras derivadas (ND: TED, MuST-C, TED-LIUM):** se pueden usar tal cual para evaluar; una traducción o una referencia nueva hecha sobre ellos es una adaptación que no se puede distribuir.
+- **Condiciones de acceso de FLORES+:** no publicarlo en lugares indexables y mantenerlo fuera de datos de entrenamiento. Por eso no se versiona ni un fragmento.
+- **Reconsulta:** las licencias y condiciones se vuelven a leer antes de cada uso; lo citado vale para la fecha de consulta.
+
+.. _knowledge-base-research-inference-qualification-analysis-19-contenido-tecnico-109:
+
+19. Contenido técnico (§109)
+----------------------------
+
+**Precisión general frente a precisión técnica (OD e IN):** en ACL 60/60 los términos técnicos fueron la mayoría de los errores de ASR; el 86 % de la terminología etiquetada se transcribió bien, el 8 % lo corrigieron los posteditores y el 6 % un experto del dominio (Salesky et al. 2023, apartado de posedición de la transcripción); en traducción, entre el 70 % y el 75 % de los términos etiquetados se tradujeron bien y entre el 2 % y el 5 % de las palabras quedaron en inglés, sobre todo terminología y nombres (mismo artículo, apartado de traducción automática). Un WER bajo puede ocultar que los errores se concentran en las palabras que más importan al usuario: en el §11, los errores de contenido fueron nombres propios y homófonos. Por eso la calidad técnica se mide aparte del WER global.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Tipo de contenido
+     - Riesgo específico
+     - Medida candidata (PC)
+   * - Machine Learning, Deep Learning, Reinforcement Learning, LLM, Transformers
+     - Términos ingleses que deben conservarse («fine-tuning», «embedding») o traducirse de forma fija; nombres de modelos y conjuntos de datos
+     - Exactitud y consistencia de términos contra un glosario por conferencia (§7.2, «Terminología»)
+   * - Ingeniería de software y arquitectura
+     - Identificadores, comandos y nombres de bibliotecas que no deben traducirse ni normalizarse
+     - Términos protegidos: coincidencia exacta en transcripción y traducción
+   * - Matemáticas y fórmulas
+     - Fórmulas dictadas («x sub i al cuadrado») frente a notación escrita; símbolos ambiguos al oído
+     - Revisión humana de cada fórmula; regla de normalización declarada para números y símbolos
+   * - Acrónimos
+     - Deletreo frente a lectura («R-L» frente a «RL»), expansión indebida
+     - Lista de acrónimos con su forma esperada; errores contados aparte
+   * - Terminología especializada y entidades
+     - Errores en nombres y cantidades
+     - Error por clase de entidad (Earnings-21 etiqueta clases de entidad, §8)
+   * - Larga duración
+     - Continuidad entre ventanas, alucinación, deriva terminológica
+     - Métricas por segmento y por documento; consistencia del término a lo largo del documento
+   * - Diferentes acentos
+     - Brechas entre hablantes (ACL 60/60: hasta 62,2 puntos de WER), identificación errónea del idioma
+     - WER por hablante y su dispersión, no solo el agregado
+
+**Propuesta de corpus técnico propio (PC, ``DEFERRED`` como producción):** no hay un corpus con licencia verificada que reúna conferencia técnica en inglés, transcripción revisada, traducción profesional al español y tiempos (§18.1). Composición candidata: charlas y clases de ML, aprendizaje profundo, refuerzo, LLM, Transformers, ingeniería de software, arquitectura y matemáticas; duraciones de minutos a más de una hora; hablantes nativos y no nativos; grabaciones de laptop y de sala; para cada pieza, transcripción verbatim revisada, traducción técnica escrita y, aparte, traducción para doblaje (§20), glosario con términos protegidos y acrónimos, y alineamiento temporal.
+
+**Condiciones legales para construirlo (PC; la interpretación jurídica es del Responsable):**
+
+1. **Material fuente:** obras con licencia que permita adaptaciones (CC BY o CC BY-SA; CC0), o grabaciones propias, o permiso escrito del titular. Las licencias ND no sirven, porque la transcripción revisada y la traducción son adaptaciones; las NC limitan la cualificación a investigación.
+2. **Personas grabadas:** la voz es un dato personal; hace falta el consentimiento del hablante para su uso en evaluación y, si se sintetiza o clona voz, el consentimiento específico ya exigido para la clonación (investigación de inferencia en dispositivo, §2.2).
+3. **Referencias producidas:** su autoría y licencia se fijan al encargarlas (traductores y revisores), con la licencia compatible con la del material fuente (SA obliga a la misma).
+4. **Conservación:** fuera de Git, con identidad por contenido y atribución; una parte de evaluación nunca se usa para ajustar modelos.
+5. **Candidatos a verificar:** ACL 60/60 (técnico, acentos variados, terminología; falta confirmar la licencia del original y crear la referencia en español) y los cursos de MIT OpenCourseWare con licencia por curso (CC BY-NC-SA según la 1.4.1, §8: no comercial).
+
+.. _knowledge-base-research-inference-qualification-analysis-20-calidad-de-traduccion-110:
+
+20. Calidad de traducción (§110)
+--------------------------------
+
+Recupera el §7.2 (métodos y fuentes de la 1.4.1) y lo convierte en criterios operativos. Ninguno lleva umbral.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Criterio
+     - Definición operativa (PC)
+     - Detección
+     - Traducción técnica escrita
+     - Traducción para doblaje
+   * - Significante y significado
+     - Se traduce el significado; la forma (orden, registro) puede cambiar si el significado se conserva
+     - Humana (MQM: exactitud frente a fluidez)
+     - Prioriza el significado exacto
+     - Prioriza el significado comunicable en el tiempo disponible
+   * - Fidelidad semántica
+     - Sin errores de sentido (MQM, *mistranslation*)
+     - Humana; métricas neuronales como cribado
+     - Máxima
+     - Máxima en el contenido técnico; se admite condensar lo redundante
+   * - Integridad
+     - Todo el contenido fuente tiene correspondencia
+     - Alineamiento de segmentos; relación de longitudes anómala
+     - Obligatoria
+     - Puede condensarse lo redundante, con la condensación declarada
+   * - Omisiones y adiciones
+     - Contenido perdido o inventado (MQM, *omission* y *addition*)
+     - Humana dirigida por el alineamiento
+     - Error
+     - Omisión de redundancia admitida si la especificación lo dice; adición nunca
+   * - Conservación de términos técnicos
+     - Los términos protegidos se conservan; los de traducción fijada se traducen según el glosario
+     - Automática contra glosario (coincidencia exacta y de ventana, 1-TERm; §7.2)
+     - Obligatoria
+     - Obligatoria; la pronunciación del término conservado pasa a la voz (§7.1, TTS)
+   * - Consistencia
+     - Un término se traduce igual en todo el documento
+     - Automática (recuento de variantes por término)
+     - Obligatoria
+     - Obligatoria
+   * - Contexto
+     - La traducción usa el contexto del documento (referentes, terminología previa)
+     - Humana con el documento completo
+     - Necesario
+     - Necesario, más el visual de la escena o la diapositiva
+   * - Nombres propios
+     - No se traducen salvo forma establecida; ortografía exacta
+     - Automática contra lista; humana
+     - Exactos
+     - Exactos y pronunciables
+   * - Fórmulas
+     - La notación y su lectura se conservan; nada se «simplifica»
+     - Humana
+     - Notación escrita
+     - Lectura hablada coherente con la notación en pantalla
+   * - Acrónimos
+     - Forma esperada por lista; expansión solo si el glosario la fija
+     - Automática contra lista
+     - Forma escrita
+     - Forma hablada (deletreada o leída) según la lista
+   * - *Spanglish* innecesario
+     - Palabra inglesa conservada cuando existe término español establecido y no está protegida por el glosario
+     - Automática (palabras inglesas fuera del glosario) y humana
+     - Error de estilo o de terminología
+     - Ídem, con mayor peso por la naturalidad oral
+   * - Naturalidad
+     - El español se lee o se oye como texto original del registro esperado
+     - Humana (MQM, fluidez y estilo; o valoración directa)
+     - Registro técnico escrito
+     - Registro oral y ajuste de duración por segmento (§7.1, doblaje)
+
+**Métricas automáticas y sus límites (OD salvo indicación):**
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Métrica
+     - Límite documentado
+     - Uso candidato (PC)
+   * - BLEU
+     - «Do not use BLEU» y mala ordenación con diferencias de 1–2 puntos (Kocmi et al. 2021, §7.2)
+     - No
+   * - chrF
+     - La mejor métrica de cadena de Kocmi et al. 2021, pero puesto 20 de 26 frente a MQM en WMT24 (§7.2)
+     - Señal barata y reproducible sin modelo
+   * - COMET y variantes
+     - Poco sensible a discrepancias en números y entidades (Amrhein y Sennrich, ``https://arxiv.org/abs/2202.05148``); puntúa positivo una hipótesis vacía y alto una salida en otro idioma; las versiones del paquete dan puntuaciones distintas; la cuantización QINT8 en CPU desplaza las puntuaciones y debilita la correlación con juicios humanos; no hay forma definida de usar varias referencias (Zouhar et al. 2024, ``https://arxiv.org/abs/2408.15366``)
+     - Cribado con versión, modelo y precisión registrados como una Q más; nunca veredicto. La advertencia sobre QINT8 importa para evaluar en el propio equipo
+   * - XCOMET, MetricX
+     - Entre las mejores frente a MQM en WMT24, con posible sobreajuste a sus dominios (§7.2)
+     - Ídem
+   * - Estimación de calidad sin referencia
+     - Hereda los límites anteriores; sensible a la *translationese* (Zouhar et al. 2024)
+     - Priorizar qué revisar cuando no hay referencia
+   * - Terminología (exactitud, 1-TERm)
+     - La coincidencia exacta se engaña añadiendo los términos (§7.2)
+     - Junto a la revisión humana
+
+**Evaluación humana:** MQM (tipología de errores con gravedad contra una especificación, §7.2); **valoración directa** (DA, puntuación continua de cada segmento); y **ESA** (*Error Span Annotation*), que combina la puntuación continua de DA con el marcado de tramos de error por gravedad de MQM y, según sus autores, ofrece anotaciones más rápidas y baratas que MQM al mismo nivel de calidad sin exigir expertos MQM (Kocmi et al. 2024, ``https://arxiv.org/abs/2406.11580``, OD). Para ehangor (PC): MQM con una especificación por propósito para cualificar; ESA o DA como alternativa de menor costo cuando no haya revisores MQM, con la limitación declarada.
+
+**Sin umbrales arbitrarios (PC):** un valor aceptable se fundamenta (1) en una especificación MQM aprobada por propósito, (2) contra una **línea base** medida en el mismo corpus (por ejemplo, la referencia humana revisada o el resultado aceptado de otra Q) y (3) con un número de segmentos que permita distinguir sistemas (Freitag et al. 2021 estiman unas 951 valoraciones por sistema para ordenar de forma fiable, §7.2). Lo fija el Responsable con esa evidencia (D141-07).
+
+.. _knowledge-base-research-inference-qualification-analysis-21-cualificacion-de-rendimiento-111:
+
+21. Cualificación de rendimiento (§111)
+---------------------------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Métrica
+     - Definición y método (PC; fuente)
+     - Por qué no basta sola
+   * - Prompt Processing (PP)
+     - Tokens de entrada por segundo, con el método de obtención (contador del motor o derivado) (XeBench, regla 3, §4)
+     - Depende de la longitud de entrada; una traducción de un capítulo es casi todo PP
+   * - Text Generation (TG)
+     - Tokens de salida por segundo, con presupuesto declarado (XeBench, regla 7)
+     - Es la cifra de chat; no refleja la tarea completa
+   * - TTFT
+     - Tiempo hasta el primer token, medido en el mismo punto para todos los motores
+     - Importa en interacción; poco en lotes
+   * - RTF
+     - Tiempo de procesamiento / duración del medio, con la carga excluida y aparte (Edge LLM Bench, ``asr-rtf-v1``, §5)
+     - Varía con el contenido (silencios, densidad de habla) y la segmentación
+   * - Tiempo total de actividad
+     - De la orden a la entrega del resultado completo, carga incluida
+     - Es la medida que percibe el Usuario en una tarea por lotes
+   * - Memoria máxima
+     - Con su definición (RSS máximo, PSS, ``phys_footprint``) y método (§7.1); RSS incluye páginas mapeadas del modelo
+     - Un pico momentáneo puede no repetirse; uno raro puede provocar la terminación del proceso por el sistema
+   * - Memoria residente
+     - Memoria mantenida entre tareas con el modelo cargado
+     - Determina la co-residencia con otros modelos
+   * - Tiempo de carga
+     - Con caché de páginas fría y caliente por separado (Edge LLM Bench, ``cold-warm-split``)
+     - El §11 solo midió en caliente
+   * - Tiempo de liberación
+     - Desde la orden de descarga hasta que la memoria vuelve a la línea base (Edge LLM Bench, memoria tras descargar)
+     - OGAM serializa la liberación por inestabilidad nativa (agente ``speech``, ``nativeLane``)
+   * - Rendimiento sostenido
+     - Degradación entre el inicio y el final de una carga continua (XeBench, fase sostenida; ``endurance-chat-30m``)
+     - El primer minuto no predice una hora
+   * - Consumo energético
+     - Energía por tarea o por minuto de medio, con método declarado; aproximada en Android, no fiable en iOS sin hardware externo (§4)
+     - No medible en la VM del §11
+   * - Presión térmica
+     - Estado térmico del sistema muestreado; una ejecución con estrangulamiento se marca y no se descarta (XeBench; Pocket AI Lab marca «throttled» con más del 20 %)
+     - Sus umbrales son elecciones de protocolo de cada referencia
+   * - Concurrencia
+     - Rendimiento y memoria con otras actividades o modelos activos
+     - OGAM serializa las operaciones de residencia con una cadena de promesas FIFO (``runExclusive``, hallazgos del agente ``ogam-resources`` de la 1.4.2, OC): la concurrencia efectiva puede ser nula aunque la interfaz admita varias tareas
+   * - Recuperación
+     - Trabajo perdido y tiempo para reanudar tras interrupción; latencia y estado tras cancelar (Edge LLM Bench, latencia de cancelación)
+     - ``whisper-cli`` termina por señal y no reanuda (§11)
+
+**Perfiles por actividad (IN):** una conversación breve depende de TTFT y TG; la traducción de una transcripción de una hora depende de PP, contexto, tiempo total, memoria máxima y rendimiento sostenido; la transcripción larga, de RTF sostenido, segmentación y recuperación. Por eso los tokens por segundo no son criterio único (§111) y los umbrales de chat de Device Rules no se adoptan (QF-02).
+
+.. _knowledge-base-research-inference-qualification-analysis-22-veredictos-y-divergencia-dv-17-112:
+
+22. Veredictos y divergencia DV-17 (§112)
+-----------------------------------------
+
+**Se conservan los seis veredictos candidatos del §10** con su contraste con lo vigente (``PASS``/``FAIL``/``REFUSED``, VE1, VE4, VE9). Reglas añadidas (PC):
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Situación observada
+     - Veredicto
+     - No es
+   * - Falta el hardware, el sistema o el dispositivo de la Q
+     - ``UNVERIFIED``
+     - ``INCOMPATIBLE`` (§112)
+   * - El modelo cargó y produjo salida, sin criterios o sin corpus representativo
+     - ``EXECUTABLE_NOT_QUALIFIED``
+     - ``QUALIFIED`` (§112)
+   * - Error reproducible del runtime con el formato o la arquitectura, o salida errónea demostrada con un runtime que declara compatibilidad
+     - ``INCOMPATIBLE``
+     - ``FAILED`` (no se llegó a medir la actividad)
+   * - Una métrica medida incumple un criterio aprobado, o la ejecución falla en la Q fijada sin causa de compatibilidad probada
+     - ``FAILED``
+     - ``INCOMPATIBLE``
+   * - Una dimensión relevante del §15.1 es desconocida
+     - ``UNVERIFIED`` hasta registrarla
+     - Cualquier veredicto favorable
+   * - Criterios satisfechos solo bajo condiciones delimitadas (duración, idioma, memoria libre)
+     - ``QUALIFIED_WITH_LIMITATIONS``, con las limitaciones como parte de la Q
+     - ``QUALIFIED``
+   * - La Q se ejecuta con un fallback a otro modelo o runtime (OGAM: Qwen3-ASR → Whisper)
+     - El veredicto es de la Q **efectivamente ejecutada**, que debe quedar registrada
+     - Un veredicto de la Q solicitada
+
+**DV-17 — cinco usos de «cualificado» (OD):** la divergencia del :ref:`diccionario, §6 <analysis-domain-dictionary-6-coherencia-y-divergencias>` enumera cuatro; la 1.4.2 añade un quinto.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Uso
+     - Objeto que califica
+     - Autoridad que lo administra
+   * - Estado «cualificado» de un concepto
+     - Concepto del modelo conceptual
+     - :doc:`Modelo conceptual </analysis/domain-model>`, §2.1
+   * - ``QUALIFIED`` (y los otros cinco)
+     - Unidad de cualificación de inferencia
+     - Este documento (candidato); su nombre normativo, SUP-P10 (especificación suplementaria)
+   * - ``QUALIFIED`` y ``PARTIALLY_QUALIFIED`` de referencias
+     - Aplicabilidad evaluada de una referencia
+     - Inventario de referencias; registro de ejecuciones
+   * - *device qualification*
+     - Comprobación técnica del equipo
+     - :doc:`Vocabulario </architecture/00-vocabulary>`, §1.3
+   * - Nivel de evidencia «Cualificado» (**nuevo**)
+     - Un hallazgo: «satisfacción demostrada de criterios de una actividad»
+     - Instrucción 1.4.2, §16 (convención de la ejecución, no autoridad de ehangor)
+
+**Propuesta para distinguirlos sin renombrar autoridades ajenas (PC):**
+
+1. **Calificar siempre por el objeto**, como ya fija A-16: «concepto cualificado», «veredicto de cualificación de inferencia ``QUALIFIED``», «referencia con aplicabilidad evaluada (``QUALIFIED``)», «cualificación del dispositivo», «evidencia de nivel Cualificado». El término sin calificar no se usa fuera del modelo conceptual.
+2. **Relación entre el quinto uso y el segundo:** un hallazgo alcanza el nivel de evidencia *Cualificado* **si y solo si** existe un veredicto de cualificación de inferencia ``QUALIFIED`` o ``QUALIFIED_WITH_LIMITATIONS`` para una Q completa (§15.1) con criterios aprobados. Así el nivel no tiene criterio propio y no puede divergir del veredicto.
+3. **Los identificadores en inglés son literales** (``QUALIFIED``) y la prosa española los acompaña con su objeto; ningún documento traduce ``QUALIFIED`` por «cualificado» a secas.
+4. **No se renombra** ``QUALIFIED`` del inventario ni el estado del modelo conceptual: no los administra este documento. Se propone a sus responsables una nota de remisión (§13, P-08).
+5. **Nombre normativo del veredicto:** sigue reservado a quien administre SUP-P10 (DV-17, última columna); este documento solo usa la forma candidata.
+
+**Observación (IN):** el modelo conceptual da A-16 por «resuelta en el diccionario» y el diccionario mantiene DV-17 «abierta». No es contradicción: A-16 es la ambigüedad de redacción, que la regla de calificar resuelve; DV-17 es la divergencia entre autoridades, que sigue abierta hasta que SUP-P10 fije el nombre. Conviene que el diccionario lo diga (P-08).
+
+.. _knowledge-base-research-inference-qualification-analysis-23-aportacion-de-la-campana-asr-de-la-142:
+
+23. Aportación de la campaña ASR de la 1.4.2
+--------------------------------------------
+
+La campaña experimental de ASR de la 1.4.2 (§102–§105) es responsabilidad del agente ``speech`` y su autoridad es ``doc/knowledge-base/research/speech-processing-analysis.rst`` (rama de trabajo ``ws/speech``; el documento no existe aún en la rama de integración en el momento de esta ampliación, por eso se cita por ruta). Este documento no reproduce sus resultados: integra solo lo metodológico.
+
+**Estado de la integración (2026-11-29):** los hallazgos del agente ``speech`` disponibles en este momento son estáticos (inspección de OGAM y del catálogo de Whisper); sus experimentos nuevos no tienen aún resultados. Consecuencias metodológicas ya integradas en este documento:
+
+- **Revisión del modelo:** OGAM descarga Whisper desde ``resolve/main`` sin revisión fija ni SHA-256 y valida el archivo solo por un tamaño mínimo (agente ``speech``, ``whisperModels.ts:14-29``, ``whisperModelFiles.ts:18``, OC): con esa adquisición la dimensión *Model* de la Q no es reconstruible (§15.1).
+- **Artefactos compuestos:** Qwen3-ASR exige pesos y ``mmproj``, con SHA-256 en un catálogo privado (agente ``speech``, OC/Restringido): ambos son *Model Artifacts* de una misma Q.
+- **Fallback:** la sustitución de Qwen3-ASR por el Whisper descargado más pequeño no conserva en el resultado qué modelo se usó (agente ``speech``, ``whisperService.ts:713-740``, OC): de ahí la regla del §22 sobre la Q efectivamente ejecutada.
+- **Capacidad frente a ejecución:** el motor de Qwen3-ASR de OGAM limita el contexto a 4 096 tokens sin segmentación ni marcas temporales (agente ``speech``, ``qwenAsrEngine.ts:196-198``, OC; la duración máxima por llamada es inferencia de ese agente): un ejemplo de la dimensión *Capacidad* del §17.
+- **Catálogo:** los tamaños de los modelos Whisper de la revisión ``5359861c`` coinciden con los archivos del §11 (agente ``speech``), lo que confirma la identidad de los artefactos del experimento.
+
+**Pendiente:** los resultados de la campaña ASR (Moonshine, Whisper multilingüe, Qwen3-ASR y alternativas de sherpa-onnx) y su veredicto se integrarán con la unidad del §15 y las reglas del §22 cuando estén en ``speech-processing-analysis.rst``. Hasta entonces, toda Q de ASR distinta de las del §11 es ``UNVERIFIED`` en este documento.
+
+.. _knowledge-base-research-inference-qualification-analysis-24-elementos-preparados-para-d141-07:
+
+24. Elementos preparados para D141-07
+-------------------------------------
+
+D141-07 («¿Qué criterios de aceptación y qué corpus convierten un modelo ``EXECUTABLE_NOT_QUALIFIED`` en cualificado?», :doc:`plan de continuidad </project-management/continuity-plan>`, §14.2) la decide el Responsable y la prepara el agente de decisiones. Recomendaciones metodológicas, **sin umbrales** (PC):
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Elemento
+     - Recomendación
+     - Fundamento
+   * - Corpus
+     - Uno por actividad (§18.1), identificado por contenido; separar un conjunto de desarrollo de uno de evaluación que no se use para ajustar
+     - §108; condiciones de FLORES+ (§18.3)
+   * - Idiomas
+     - Inglés y español por separado en ASR; dirección inglés → español en traducción; variedad del español declarada (``es_419``, ``es_MX``, ``spa_Latn``)
+     - Corpus disponibles (§18.2); brecha de identificación del idioma (§16.3)
+   * - Contenido técnico
+     - Corpus técnico propio con glosario por pieza; mientras no exista, ningún veredicto de traducción técnica pasa de ``EXECUTABLE_NOT_QUALIFIED``
+     - §19
+   * - Criterios
+     - Por actividad y propósito: WER y CER con normalización declarada, error en términos y entidades, MQM por propósito, legibilidad y sincronización de subtítulos, inteligibilidad de voz; aprobados con su fundamento
+     - §7, §19, §20
+   * - Repeticiones
+     - Al menos tres en procesos nuevos, orden aleatorio con semilla, frío y caliente separados; para comparar calidad, más segmentos y no más repeticiones cuando la decodificación sea determinista
+     - §9 paso 8; §16.3
+   * - Calidad
+     - Revisión humana obligatoria en traducción técnica; métricas automáticas como cribado con su versión y precisión registradas
+     - §20
+   * - Recursos
+     - Memoria máxima y residente con su definición, tiempo total, carga y liberación; condiciones de memoria libre y co-residencia registradas
+     - §21; §15.1
+   * - Configuración
+     - Configuración inmutable identificada por contenido; cambiarla crea otra Q
+     - §4 (XeBench); §15.1
+   * - Restricciones
+     - Licencias NC, ND y SA del corpus; consentimiento de voz; ausencia de hardware móvil → ``UNVERIFIED``
+     - §18.3; §19
+   * - Veredictos
+     - Los seis del §10 con las reglas del §22; nombre normativo en SUP-P10
+     - §22; DV-17
+
+**Umbrales:** se fijan con la línea base medida en el mismo corpus y la especificación aprobada (§20); los de las referencias (5–12 tok/s, 20 %, 15 %) no se adoptan.
