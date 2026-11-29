@@ -1586,7 +1586,7 @@ Licencias consultadas el 2026-11-29 en la API de Hugging Face (ficha de cada rev
    * - 16. Autoridad de aprobación
      - Responsable; el nombre normativo del veredicto, el responsable de SUP-P10
 
-**Pendiente de integración:** los resultados de la campaña ASR de la 1.4.2 (agente ``speech``; autoridad prevista ``doc/knowledge-base/research/speech-processing-analysis.rst``) no están en la rama de integración al preparar esta decisión. Cuando se integren, se contrastan con la unidad del §15 y las reglas del §22 del análisis de cualificación; hasta entonces toda unidad de ASR distinta de las del experimento de la 1.4.1 es ``UNVERIFIED`` y esta preparación no cambia.
+**Pendiente de integración:** los resultados de la campaña ASR de la 1.4.2 (agente ``speech``; autoridad prevista :doc:`procesamiento de voz </knowledge-base/research/speech-processing-analysis>`) no están en la rama de integración al preparar esta decisión. Cuando se integren, se contrastan con la unidad del §15 y las reglas del §22 del análisis de cualificación; hasta entonces toda unidad de ASR distinta de las del experimento de la 1.4.1 es ``UNVERIFIED`` y esta preparación no cambia.
 
 **D141-08 — Modelo conceptual (§141)**
 

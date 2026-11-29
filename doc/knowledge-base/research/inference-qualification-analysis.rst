@@ -2014,7 +2014,7 @@ Recupera el §7.2 (métodos y fuentes de la 1.4.1) y lo convierte en criterios o
 23. Aportación de la campaña ASR de la 1.4.2
 --------------------------------------------
 
-La campaña experimental de ASR de la 1.4.2 (§102–§105) es responsabilidad del agente ``speech`` y su autoridad es ``doc/knowledge-base/research/speech-processing-analysis.rst`` (rama de trabajo ``ws/speech``; el documento no existe aún en la rama de integración en el momento de esta ampliación, por eso se cita por ruta). Este documento no reproduce sus resultados: integra solo lo metodológico.
+La campaña experimental de ASR de la 1.4.2 (§102–§105) es responsabilidad del agente ``speech`` y su autoridad es :doc:`procesamiento de voz </knowledge-base/research/speech-processing-analysis>` (rama de trabajo ``ws/speech``; el documento no existe aún en la rama de integración en el momento de esta ampliación, por eso se cita por ruta). Este documento no reproduce sus resultados: integra solo lo metodológico.
 
 **Estado de la integración (2026-11-29, hacia las 21:30 UTC):** se integran los hallazgos del agente ``speech`` registrados hasta ese momento: inspección de OGAM, SmolChat y Moonshine, y el arranque de su campaña. Sus resultados experimentales completos no estaban disponibles. Consecuencias metodológicas:
 

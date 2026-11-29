@@ -24,7 +24,7 @@ Off Grid AI: plataforma, aceleración e ingeniería
      - Off Grid AI Desktop
    * - Origen
      - ``https://github.com/off-grid-ai/OGAM``, rama ``main``
-     - ``https://github.com/off-grid-ai/desktop``, rama por defecto; su ``README.md`` publica las versiones en ``off-grid-ai/OGAD`` (nombre distinto; la API de GitHub devolvió 403 y no se pudo comprobar si es un renombrado)
+     - ``https://github.com/off-grid-ai/desktop``, rama por defecto; su ``README.md`` publica las versiones en ``off-grid-ai/OGAD`` (nombre distinto; la API de GitHub devolvió 403; ``git ls-remote`` de ``off-grid-ai/OGAD`` devuelve el mismo HEAD ``fe1b086`` que ``off-grid-ai/desktop`` el 2026-11-29: identidad corroborada a nivel de commit; que sea un renombrado o una redirección es inferencia)
    * - Copia local
      - ``/tmp/ref141/OGAM`` (1.4.1; no se reclonó, §13)
      - ``/tmp/ref142/ogam-desktop`` (``git clone --depth 1``, 2026-11-29)
@@ -162,7 +162,7 @@ Recuento de rutas del árbol (``git ls-tree -r --name-only``) y responsabilidad 
 
 **Contratos inspeccionables sin el código.** Los nombres de los símbolos y su uso en ``src/``, los *mocks* y pruebas de ``__tests__`` y los comentarios de ``metro.config.js``. **No inspeccionables:** implementación, firmas exactas (no hay declaraciones ``.d.ts`` en el repositorio) y comportamiento.
 
-**Corrección a la 1.4.1.** La investigación anterior registró «``@offgrid/rag`` y ``@offgrid/speech`` y las extensiones Pro fuera del repositorio». La evidencia nueva es que **los doce paquetes** (más ``automation``) están fuera, en un repositorio privado, todos con licencia declarada AGPL-3.0-only, y que **ninguno tiene sustituto**: ``pro`` sí lo tiene (§5).
+**Corrección a la 1.4.1.** La investigación anterior registró «``@offgrid/rag`` y ``@offgrid/speech`` y las extensiones Pro fuera del repositorio». La evidencia nueva es que **los doce paquetes** (más ``automation``) están fuera, en un repositorio privado; los doce con licencia declarada AGPL-3.0-only y ``automation``, transitivo, sin entrada propia ni licencia en el *lockfile* (corrección de la coordinación con la evidencia del :doc:`inventario </knowledge-base/research/reference-inventory>`), y que **ninguno tiene sustituto**: ``pro`` sí lo tiene (§5).
 
 4. Aplicación de escritorio
 ---------------------------

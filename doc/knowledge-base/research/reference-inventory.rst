@@ -1285,7 +1285,7 @@ Inteligencia artificial local: aplicaciones (1.4.1)
      - Ninguna posible sin acceso
      - Inaccesible o no verificada
    * - Off Grid AI
-     - :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`; 1.4.2: :doc:`plataforma, aceleración e ingeniería </knowledge-base/research/off-grid-ai-analysis>` (autoridad de la ficha profunda), :doc:`residencia y memoria </knowledge-base/research/model-residency-and-memory-analysis>`, :doc:`adquisición de modelos </knowledge-base/research/model-artifact-acquisition-analysis>`, :doc:`ejecución entre dispositivos </knowledge-base/research/linked-device-execution-analysis>`, :doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, :doc:`organización multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §16; investigación de voz de la 1.4.2 (``doc/knowledge-base/research/speech-processing-analysis.rst``, integrada en la rama de investigación de la 1.4.2 después de abrir este inventario), §3 y §4
+     - :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`; 1.4.2: :doc:`plataforma, aceleración e ingeniería </knowledge-base/research/off-grid-ai-analysis>` (autoridad de la ficha profunda), :doc:`residencia y memoria </knowledge-base/research/model-residency-and-memory-analysis>`, :doc:`adquisición de modelos </knowledge-base/research/model-artifact-acquisition-analysis>`, :doc:`ejecución entre dispositivos </knowledge-base/research/linked-device-execution-analysis>`, :doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, :doc:`organización multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §16; investigación de voz de la 1.4.2 (:doc:`procesamiento de voz </knowledge-base/research/speech-processing-analysis>`, integrada en la rama de investigación de la 1.4.2 después de abrir este inventario), §3 y §4
      - H-06, H-12, H-13, H-15; 1.4.2: OGP-01 a OGP-22, RES-01 a RES-10, MA-01 a MA-09, LD-01 a LD-07, SR-01 a SR-07, MP-20 y MP-22, SP-01 a SP-05 (Qwen3-ASR sin troceo, *fallback* a Whisper sin registrar el modelo usado, catálogo Whisper sin revisión, carril nativo, TTS en ``pro``)
      - Residencia de varios modelos; índice semántico; 1.4.2: Engine Packs, capas de compatibilidad, colocación verificada por modalidad, evolución de descargas y grupos de artefactos, Personal Mesh (sincronización y delegación, no inferencia distribuida)
      - Código parcial; aceleración Hexagon. 1.4.2: sin construcción pública independiente (``shared`` y ``pro`` privados; política de residencia de ``@offgrid/models`` solo verificable por pruebas); binarios de proveedor sin procedencia ni licencia; salida incorrecta sin error declarada en HTP; 203 MB de binarios y modelos versionados en Git; pruebas del Personal Mesh que se omiten sin repositorios privados
@@ -1643,7 +1643,7 @@ Inteligencia artificial local: runtimes y motores (1.4.1)
      - Especializada; especializada (1.4.2)
    * - whisper.cpp
      - :doc:`inferencia local </knowledge-base/research/on-device-inference-analysis>`; :doc:`cualificación de inferencia </knowledge-base/research/inference-qualification-analysis>`, §11
-     - INF-05, INF-11, INF-24; QF-15, QF-16 (ejecuta en CPU; no reanuda); 1.4.2: SP-10 y SP-11 (experimento de la 1.4.1 reproducido con el mismo binario, SHA-256 ``e0b71515…``, y modelos multilingües ``ggml-tiny`` y ``ggml-base`` en la campaña ASR, investigación de voz de la 1.4.2 (``doc/knowledge-base/research/speech-processing-analysis.rst``, integrada en la rama de investigación de la 1.4.2 después de abrir este inventario))
+     - INF-05, INF-11, INF-24; QF-15, QF-16 (ejecuta en CPU; no reanuda); 1.4.2: SP-10 y SP-11 (experimento de la 1.4.1 reproducido con el mismo binario, SHA-256 ``e0b71515…``, y modelos multilingües ``ggml-tiny`` y ``ggml-base`` en la campaña ASR, investigación de voz de la 1.4.2 (:doc:`procesamiento de voz </knowledge-base/research/speech-processing-analysis>`, integrada en la rama de investigación de la 1.4.2 después de abrir este inventario))
      - Runtime candidato de ASR
      - Ninguna
      - Permisiva: copiable o adaptable con aviso y atribución; ``EXTENDS_EXISTING``
@@ -1651,7 +1651,7 @@ Inteligencia artificial local: runtimes y motores (1.4.1)
      - Especializada; especializada (1.4.2)
    * - sherpa-onnx
      - :doc:`inferencia local </knowledge-base/research/on-device-inference-analysis>`
-     - INF-05, INF-11, INF-13; 1.4.2: SP-11 y SP-12 (Zipformer, Parakeet v3 y Moonshine v1 ejecutados con las ruedas ``sherpa-onnx`` 2.0.3 de PyPI, no con el código de ``4ef1e51``; decodificar el archivo entero sin troceo da salida vacía, en otro idioma o en bucle con código 0, investigación de voz de la 1.4.2 (``doc/knowledge-base/research/speech-processing-analysis.rst``, integrada en la rama de investigación de la 1.4.2 después de abrir este inventario), §11 y §13)
+     - INF-05, INF-11, INF-13; 1.4.2: SP-11 y SP-12 (Zipformer, Parakeet v3 y Moonshine v1 ejecutados con las ruedas ``sherpa-onnx`` 2.0.3 de PyPI, no con el código de ``4ef1e51``; decodificar el archivo entero sin troceo da salida vacía, en otro idioma o en bucle con código 0, investigación de voz de la 1.4.2 (:doc:`procesamiento de voz </knowledge-base/research/speech-processing-analysis>`, integrada en la rama de investigación de la 1.4.2 después de abrir este inventario), §11 y §13)
      - Runtime candidato de ASR y TTS
      - Depende de ONNX Runtime; la campaña usó ruedas publicadas, no una construcción desde la fuente
      - Permisiva: copiable o adaptable con aviso y atribución; ``EXTENDS_EXISTING``
@@ -1770,7 +1770,7 @@ Inteligencia artificial local: runtimes y motores (1.4.1)
      - Ejecutar Model2Vec con lotes (SR-12); cualificar codificadores multilingües si entra la búsqueda semántica
      - Profunda (1.4.2)
    * - Moonshine
-     - investigación de voz de la 1.4.2 (``doc/knowledge-base/research/speech-processing-analysis.rst``, integrada en la rama de investigación de la 1.4.2 después de abrir este inventario), §6.2, §10, §11 y §13; :doc:`SmolChat-Android </knowledge-base/research/smolchat-android-analysis>` (uso en SmolChat)
+     - investigación de voz de la 1.4.2 (:doc:`procesamiento de voz </knowledge-base/research/speech-processing-analysis>`, integrada en la rama de investigación de la 1.4.2 después de abrir este inventario), §6.2, §10, §11 y §13; :doc:`SmolChat-Android </knowledge-base/research/smolchat-android-analysis>` (uso en SmolChat)
      - SP-08 (VAD integrada, tiempos por línea y por palabra, modelos *streaming* MIT también en español) y SP-12 (segmentación); ejecutado en la campaña ASR en CPU (``doc/quality/experiments/asr-cpu-comparison.json`` del frente de voz)
      - Alternativa ASR investigada, no seleccionada; dictado frente a transcripción de contenido extenso (§82)
      - Licencia de pesos por idioma y arquitectura: el modelo español Base no *streaming* no es de uso comercial libre (el *streaming* español sí es MIT); catálogo en su CDN con CRC32C, sin SHA-256
