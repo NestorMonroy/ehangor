@@ -347,11 +347,11 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Gates
      - 3
      - 3
-     - 2
+     - 3
      - 0
      - 0
-     - 1
-     - ``PENDING``
+     - 0
+     - ``SATISFIED``
    * - Hooks
      - 2
      - 2
@@ -435,11 +435,11 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Sphinx
      - 16
      - 16
-     - 15
+     - 16
      - 0
      - 0
-     - 1
-     - ``PENDING``
+     - 0
+     - ``SATISFIED``
    * - Gestión de configuración
      - 48
      - 48
@@ -584,18 +584,18 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - 1.4.1
      - 136
-     - 120
+     - 122
      - 2
-     - 8
+     - 6
      - 0
      - 5
      - 1
      - 0
    * - Total
      - 982
-     - 880
+     - 882
      - 27
-     - 9
+     - 7
      - 1
      - 59
      - 6
@@ -616,9 +616,9 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - ``NOT_APPLICABLE``
    * - Vigente sin cambios
      - 970
-     - 872
+     - 874
      - 27
-     - 9
+     - 7
      - 1
      - 56
      - 5
@@ -684,18 +684,18 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - Implícitos, uno por obligación (951 obligaciones)
      - 951
-     - 870
+     - 872
      - 7
-     - 9
+     - 7
      - 1
      - 59
      - 5
      - 0
    * - Total
      - 1026
-     - 919
+     - 921
      - 11
-     - 30
+     - 28
      - 1
      - 59
      - 6
@@ -8481,17 +8481,17 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Actividad
      - Verificación integral con los siete mecanismos vigentes, sin desactivarlos, eliminar pruebas ni confundir deseleccionadas u omitidas con satisfactorias
      - Gates
-     - ``PENDING``
-     - Cada frente pasó las siete verificaciones sobre su último commit (1142 satisfactorias y 16 deseleccionadas)
-     - Pendiente de la instrucción actual: verificación integral sobre la configuración final con árbol limpio y evidencia durable
+     - ``SATISFIED``
+     - Siete verificaciones sobre la candidata ``bd57403`` con árbol limpio (:download:`closure-1-4-1-checks.json <../quality/experiments/closure-1-4-1-checks.json>`): 1158 recogidas, 1142 satisfactorias, 0 fallidas, 0 errores, 0 omitidas, 16 deseleccionadas; repetidas en un clon limpio con las referencias ocultas (:download:`closure-1-4-1-clean-clone.json <../quality/experiments/closure-1-4-1-clean-clone.json>`); ningún mecanismo desactivado ni prueba eliminada (auditoría independiente, §140)
+     - —
    * - I141-142
      - 1.4.1, §142
      - Actividad
      - Verificación documental (Sphinx, referencias, identificadores, índices, inclusión, PlantUML, tablas, enlaces, trazabilidad, sin documentación paralela ni sufijos de instrucción, inventario coherente), corrigiendo lo introducido sin un proyecto de infraestructura
      - Sphinx
-     - ``PENDING``
-     - Construcciones ``sphinx-build -E -W`` y ``check_links`` sin errores registradas por cada frente
-     - Pendiente de la instrucción actual: verificación documental de la configuración final, incluida la coherencia del inventario de referencias integrado
+     - ``SATISFIED``
+     - Gate ``docs`` de la candidata ``bd57403`` en código 0 (enlaces, disposición documental con ``--check-output``, identidad de informes, PlantUML y ``sphinx-build -W``) en los dos registros de cierre; inventario de referencias integrado y auditado (QA141-11 y QA141-20); sin documentación paralela ni sufijos de instrucción (auditoría independiente)
+     - —
    * - I141-144a
      - 1.4.1, §144
      - Restricción
