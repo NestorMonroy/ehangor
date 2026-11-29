@@ -5,7 +5,7 @@ Modelo de capacidades
 =====================
 
 :Responsabilidad: organizar lo que ehangor necesita poder hacer para contribuir a un resultado, independientemente de cómo se implemente, con su necesidad, su objetivo, su estado y su horizonte. Una capacidad no es un módulo, una clase, un servicio, un caso de uso, un requisito funcional ni una herramienta.
-:Estado: consolidado en la instrucción ehangor 1.0.0 (§41): C01 a C13 son las necesidades de la visión 1.x con sus casos de uso; C14 a C18 agrupan las ampliaciones aceptadas en las instrucciones 2.6.0 y 2.7.0 y el candidato comercial. Reconciliado en la instrucción ehangor 1.4.0 (§68–§74) con la visión 2.0: estado de cada capacidad separado en aprobación, implementación y verificación (§2), corregida la contradicción C-7 con el modelo de casos de uso, contrato de cada capacidad (§3), jerarquía (§4), la IA como capacidad habilitadora (§5), el procesamiento local como dimensión conceptual (§6) y la relación con los horizontes (§7). Se añade una sola capacidad, C19, **candidata**, por la dirección de la visión. Ningún identificador ni conjunto de casos de uso de C01 a C18 cambia. La instrucción ehangor 1.4.1 (§34, §35, §39 a §42 y §118) añade la cobertura de los cinco dominios de investigación (§11), la reconciliación de la reproducción multilingüe con una necesidad propuesta (§12), el contraste de las doce capacidades candidatas de IA (§13) y la relación de los productos de información con las capacidades (§14), **sin añadir ni modificar capacidades**: la población sigue en 19.
+:Estado: consolidado en la instrucción ehangor 1.0.0 (§41): C01 a C13 son las necesidades de la visión 1.x con sus casos de uso; C14 a C18 agrupan las ampliaciones aceptadas en las instrucciones 2.6.0 y 2.7.0 y el candidato comercial. Reconciliado en la instrucción ehangor 1.4.0 (§68–§74) con la visión 2.0: estado de cada capacidad separado en aprobación, implementación y verificación (§2), corregida la contradicción C-7 con el modelo de casos de uso, contrato de cada capacidad (§3), jerarquía (§4), la IA como capacidad habilitadora (§5), el procesamiento local como dimensión conceptual (§6) y la relación con los horizontes (§7). Se añade una sola capacidad, C19, **candidata**, por la dirección de la visión. Ningún identificador ni conjunto de casos de uso de C01 a C18 cambia. La instrucción ehangor 1.4.1 (§34, §35, §39 a §42 y §118) añade la cobertura de los cinco dominios de investigación (§11), la reconciliación de la reproducción multilingüe con una necesidad propuesta (§12), el contraste de las doce capacidades candidatas de IA (§13) y la relación de los productos de información con las capacidades (§14), **sin añadir ni modificar capacidades**: la población sigue en 19. **Ampliado en la 1.4.2** (§85, §86, §125 y §126): configuraciones reutilizables y escenarios repetibles, glosario y extracción de terminología, y búsqueda entre transcripciones frente a generación (§15); el catálogo no cambia.
 
 .. _analysis-capabilities-1-catalogo:
 
@@ -1296,3 +1296,149 @@ Una misma transcripción puede originar **varias traducciones al mismo idioma co
      - Artefacto técnico de la búsqueda; no producto del User (§13, CAP-AI-12)
 
 **Lectura:** de los 15 productos, 1 es contenido existente (Source Media), 7 son resultados derivados o especializaciones suyas (Original Transcript, Translation, Subtitle Track, Generated Speech, Dubbed Audio Track, Multilingual Media, Summary), 2 son resultados intermedios (Source Audio, Dub Script), 2 son valores de un atributo (Technical Translation, Study Notes), 1 es una revisión (Reviewed Transcript), 1 es un artefacto técnico (Semantic Index) y 1 no tiene capacidad ni concepto (Glossary). Esta tabla no es un esquema de almacenamiento.
+
+.. _analysis-capabilities-15-reconciliacion-funcional-1-4-2:
+
+15. Reconciliación funcional de la 1.4.2
+----------------------------------------
+
+Faceta funcional de la instrucción ehangor 1.4.2 (§85, §86, §125 y §126). **No se modifica el catálogo del §1 ni se crea ninguna capacidad**; los identificadores ``A-01`` a ``G-08`` son los candidatos de control de la :doc:`trazabilidad </requirements/traceability>`, §12. La naturaleza conceptual de lo que aquí se clasifica es del :doc:`modelo conceptual </analysis/domain-model>` (§2.15 y Q12, Q16).
+
+.. _analysis-capabilities-151-configuraciones-reutilizables:
+
+15.1 Configuraciones reutilizables y actividades repetibles (§85, §86)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La entidad ``Task`` de SmolChat-Android (``af1ad0a``; inspeccionada: ``data/TasksDB.kt``, l. 28 a 37; ``ChatScreenViewModel.kt``, l. 396 a 411) es un **preset con nombre** (instrucción de sistema y modelo) que se copia en una conversación nueva al elegirlo, más un acceso directo del lanzador de Android. En ehangor esa responsabilidad ya pertenece a **C06 Configuración** mediante los perfiles (UC-18; perfil de procesamiento en UC-18 A10, propuesto), que se copian en la petición al encolar (D-19). No es un trabajo (C03) ni una secuencia.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Escenario (§86)
+     - Capacidades que lo atienden
+     - Lo que ya está especificado
+     - Hueco funcional
+     - Propuesta
+   * - A. Traducir con criterios técnicos ya establecidos
+     - C16.2 con C06
+     - UC-34 (objetivo y flujo básico aceptados)
+     - Propósito y criterios sin regla (``C-04``); glosario (``C-05``)
+     - Propósito como atributo de la especificación (§14.2); guardar propósito y glosario en un perfil de procesamiento (UC-18 A10)
+   * - B. 40 conferencias con el mismo glosario, idioma y criterios
+     - C16.2, C17, C06, C03
+     - UC-40 (reunir las conferencias); UC-34 (una traducción); UC-34 A1 (varios idiomas, propuesto)
+     - Ningún flujo pide una operación para todos los elementos de una colección
+     - Flujo «procesar los elementos de una colección»: una petición por elemento con la misma especificación, reutilizando lo existente (BR-55 (4))
+   * - C. Subtítulos de varios videos con preferencias comunes
+     - C16.4, C06
+     - UC-36; UC-18 A10 menciona el formato de subtítulos
+     - Solo la aprobación de UC-18 A10
+     - Ninguna adicional
+   * - D. Obtener, transcribir y traducir una colección con una secuencia reutilizable
+     - C01, C16.1, C16.2, C17
+     - UC-40 A2 (obtener pendientes); UC-33; UC-34; UC-35 A1 y UC-38 pasos 2 y 3 crean las entradas que faltan
+     - UC-34 exige una entrada textual existente: traducir un contenido sin transcripción no tiene flujo
+     - Flujo de UC-34 análogo a UC-35 A1; con el flujo del escenario B, la secuencia se pide sin definir un *workflow*
+
+**Determinación.** Los perfiles, la configuración, los trabajos y las colecciones existentes atienden los cuatro escenarios si se aprueban UC-18 A10 y los dos flujos propuestos; ninguno exige un motor de flujos ni reintroducir *Workflow* (modelo conceptual, §2.15). Las propuestas pasan a la reconciliación de la 1.5.0 (trazabilidad, §13.4).
+
+.. _analysis-capabilities-152-glosario-y-terminologia:
+
+15.2 Glosario y extracción de terminología (§125)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Clasificación de las propuestas relacionadas con los candidatos ``C-04``, ``C-05`` y ``F-03`` (§11.1 y §14.3). Clases del §125: capacidad, caso de uso, requisito, regla de negocio, producto de información, configuración reutilizable. No se asigna ningún identificador nuevo: la naturaleza del glosario es la pregunta Q16 del modelo conceptual.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Propuesta
+     - Clase
+     - Capacidad
+     - Fundamento
+   * - Extracción de términos (``F-03``)
+     - Producto de información (lista de términos extraídos, resultado derivado) de una operación que sería un flujo de UC-34 o UC-35, no un caso de uso propio
+     - C16.2 o C16.3
+     - Su resultado alimenta el glosario y la traducción técnica; VoiceBlueprintPro la hace como etapa de la traducción (§14.2)
+   * - Glosario (``C-05``)
+     - Configuración reutilizable del Usuario (glosario terminológico); su administración sería un caso de uso candidato o un flujo de UC-18 A10 o de UC-42
+     - C06 (configuración); C16.8 si se refiere desde un proyecto
+     - Fija la terminología entre traducciones (VBP-06; origen de UC-42)
+   * - Traducción técnica (``C-04``)
+     - Atributo de la especificación (propósito) más requisito suplementario de calidad candidato
+     - C16.2
+     - BR-55 (1) admite atributos por operación; propuesta del §14.2
+   * - Consistencia terminológica
+     - Requisito suplementario de calidad candidato (el glosario se respeta en cada segmento)
+     - C16.2
+     - Escenario B del §15.1; sin regla vigente
+   * - Reutilización del glosario
+     - Regla: el glosario forma parte de la especificación cuando cambia el resultado (aplicación de BR-55 (1), sin regla nueva)
+     - C16.2
+     - Un glosario distinto da una traducción distinta que coexiste (IN-15)
+   * - Contexto de proyecto
+     - Referencia opcional desde un proyecto o un perfil; ninguna agrupación es obligatoria
+     - C16.8 (candidata), C06
+     - Visión, §9 (ningún modelo de organización obligatorio); IN-07
+   * - Importación y exportación del glosario
+     - Portabilidad de una configuración del Usuario, como los perfiles; no es la operación «exportar» de BR-52, que es de resultados
+     - C12, C06
+     - BR-52 se aplica a resultados; la lista de términos extraídos sí es un resultado y se exporta con BR-52
+
+**Determinación.** Glosario y extracción **siguen siendo un mismo candidato funcional** (``NEW_CANDIDATE``) con dos naturalezas distintas: la configuración del Usuario y el resultado derivado. Ninguna de las dos es una capacidad nueva.
+
+.. _analysis-capabilities-153-busqueda-entre-transcripciones:
+
+15.3 Búsqueda entre transcripciones (§126)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Necesidad: NEED-04 («localizar y recuperar el contenido obtenido y los resultados producidos») y el candidato ``F-06``, dentro de C17. La pregunta del Usuario es **dónde se dice algo** (qué conferencia, qué segmento, en qué instante), no **qué responde un modelo**. La tecnología la investiga el agente ``retrieval`` de la misma ejecución; aquí solo se contrasta con la necesidad.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Forma
+     - Qué localiza
+     - ¿Necesita inferencia?
+     - Relación con la necesidad
+     - Evidencia
+   * - Búsqueda textual
+     - Segmentos que contienen los términos
+     - No
+     - Satisface la búsqueda por términos, que es el caso base
+     - :doc:`Aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>` (búsqueda exacta sin inferencia); OGAM: índice de texto completo con ``bm25`` que sigue respondiendo mientras faltan vectores (hallazgos O-04 y O-06 del agente ``retrieval``); experimento aislado del mismo agente (X-01, ejecutado): un término exacto devuelve el segmento con su transcripción y su intervalo, sin modelo ni embeddings
+   * - Búsqueda por metadatos
+     - Contenidos o resultados por título, sitio, fecha, colección, operación
+     - No
+     - Localiza el contenido, no el pasaje
+     - UC-40, UC-08 A6 (jobs)
+   * - Búsqueda por idioma
+     - Resultados en un idioma
+     - No
+     - Filtro sobre el atributo *idioma* (modelo conceptual, §2.5); la segmentación del texto por idioma condiciona lo que se encuentra (diacríticos, flexión, escrituras sin espacios): es una condición de la búsqueda, no una tecnología elegida
+     - Atributo existente; experimento aislado del agente ``retrieval`` (hallazgo X-01): sin igualar diacríticos no se encuentra la forma sin tilde, una forma flexionada rusa solo aparece con prefijo y una palabra china de dos caracteres no se encuentra
+   * - Búsqueda semántica (embeddings)
+     - Segmentos con significado parecido aunque cambien las palabras o el idioma
+     - Sí (codificador)
+     - Complemento cuando la textual no basta; alternativa tecnológica (CAP-AI-12)
+     - R-42 (identidad del codificador); OGAM borra todos los vectores al cambiar de codificador (hallazgo O-04)
+   * - Recuperación de fragmentos
+     - El segmento de una revisión
+     - No por sí misma
+     - Es la unidad del resultado de búsqueda (DC-26)
+     - Modelo conceptual, §2.12
+   * - Referencias temporales
+     - El instante del segmento en el medio
+     - No
+     - Permite ir al medio; solo si la transcripción es temporizada (IN-16)
+     - §14.1; navegación: C19 (D141-01)
+   * - RAG (recuperación más generación)
+     - Una respuesta redactada a partir de los fragmentos
+     - Sí (modelo generativo)
+     - **Fuera de** ``F-06``: generar una respuesta es otra actividad, sin necesidad ni caso de uso
+     - En OGAM los fragmentos solo los consume el modelo de conversación; no se localizó una búsqueda de pasajes para el usuario sin el modelo (hallazgo O-07)
+
+**Determinación.** Un fragmento relevante **puede localizarse sin generar una respuesta**: la búsqueda textual sobre los segmentos, con su revisión y su marca temporal, satisface ``F-06``; la semántica es un complemento opcional y la generación (RAG) es otra actividad que necesitaría una necesidad y un caso de uso propios. Buscar devuelve referencias a segmentos existentes; no produce un resultado derivado (inferencia del análisis). El índice es un artefacto técnico que sigue a la revisión vigente (§14.3, *Semantic Index*). ``F-06`` conserva la disposición ``NEW_CANDIDATE`` dentro de C17. **Queda abierto para la 1.5.0** si se busca en la revisión vigente, en todas las conservadas o en una elegida (depende de Q11); un segmento sin marcas de tiempo se encuentra, pero no permite ir al instante (IN-16).

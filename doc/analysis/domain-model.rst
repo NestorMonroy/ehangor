@@ -5,7 +5,7 @@ Modelo conceptual del dominio
 =============================
 
 :Responsabilidad: los conceptos del dominio de ehangor —qué representan, qué responsabilidad tienen, cómo se relacionan, qué los restringe y qué necesidades explican—, sin atributos técnicos, tipos, tablas ni clases de implementación. El significado de cada término lo fija el :ref:`diccionario del dominio <analysis-domain-dictionary>`; los cambios de estado, los :ref:`modelos de comportamiento <analysis-behavior-models>`.
-:Estado: nuevo en la instrucción ehangor 1.0.0 (§42); **reconstruido en la 1.4.0** (§75 a §87) con la técnica de modelado de conceptos (BABOK v3, 10.11) a partir de la visión 2.0, las necesidades, los procesos, las capacidades, las reglas, los casos de uso, el producto actual y las referencias. Cada concepto tiene contrato y estado de cualificación; los candidatos de la 1.4.0 (§77) se evalúan uno a uno; el diagrama Mermaid se sustituye por tres vistas en PlantUML. Nada de lo nuevo está aprobado: los conceptos cualificados lo están por la evidencia que citan, no por una decisión del Responsable sobre este modelo. **Revisado en la 1.4.1** (§111 a §116 y dimensión conceptual del §42) con los análisis de :doc:`VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>`, :doc:`reproducción multimedia </knowledge-base/research/multimedia-playback-analysis>`, :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>` y :doc:`cualificación de inferencia </knowledge-base/research/inference-qualification-analysis>`, los hallazgos aún no integrados de inferencia en dispositivo, multiplataforma y análisis funcional, y el código de ``ehangor/`` en ``c933494``: se evalúan los 33 candidatos del §112 y los 15 productos del §42 (§2.5 a §2.10), se añaden tres conceptos candidatos (DC-26 a DC-28), seis relaciones y tres invariantes candidatas, y las preguntas Q9 a Q17; ningún concepto existente se elimina y ninguna pregunta Q1 a Q8 se da por resuelta (§10).
+:Estado: nuevo en la instrucción ehangor 1.0.0 (§42); **reconstruido en la 1.4.0** (§75 a §87) con la técnica de modelado de conceptos (BABOK v3, 10.11) a partir de la visión 2.0, las necesidades, los procesos, las capacidades, las reglas, los casos de uso, el producto actual y las referencias. Cada concepto tiene contrato y estado de cualificación; los candidatos de la 1.4.0 (§77) se evalúan uno a uno; el diagrama Mermaid se sustituye por tres vistas en PlantUML. Nada de lo nuevo está aprobado: los conceptos cualificados lo están por la evidencia que citan, no por una decisión del Responsable sobre este modelo. **Revisado en la 1.4.1** (§111 a §116 y dimensión conceptual del §42) con los análisis de :doc:`VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>`, :doc:`reproducción multimedia </knowledge-base/research/multimedia-playback-analysis>`, :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>` y :doc:`cualificación de inferencia </knowledge-base/research/inference-qualification-analysis>`, los hallazgos aún no integrados de inferencia en dispositivo, multiplataforma y análisis funcional, y el código de ``ehangor/`` en ``c933494``: se evalúan los 33 candidatos del §112 y los 15 productos del §42 (§2.5 a §2.10), se añaden tres conceptos candidatos (DC-26 a DC-28), seis relaciones y tres invariantes candidatas, y las preguntas Q9 a Q17; ningún concepto existente se elimina y ninguna pregunta Q1 a Q8 se da por resuelta (§10). **Revisado en la 1.4.2** (§127 a §132 y faceta funcional del §85 y el §86): segmentaciones con y sin identidad, criterio entre revisión, versión de modelo y nueva ejecución, perspectiva del destino de ejecución, evidencia de la entidad ``Task`` de SmolChat-Android frente a *Workflow* y *Attempt* (§2.11 a §2.15), preparación de Q9 a Q17, nueva Q18 y síntesis para D141-08 (§9.1, §9.2); ningún concepto, relación ni invariante nuevos; Q11 y Q13 resueltas solo en parte por decisiones vigentes (§11).
 
 ----
 
@@ -988,6 +988,266 @@ Cada propiedad se justifica por la **calidad** (saber con qué se produjo un res
 
 **Contenido mínimo de la procedencia de un resultado derivado** (propuesta; amplía IN-05 sin regla nueva): las entradas con su identidad **y su revisión**; la operación; la especificación (incluidos modelo y revisión del modelo cuando cambian el resultado, BR-55 (1)); el origen (generado, obtenido del sitio, importado o corregido por el Usuario); y, si la ejecución se cualifica, el destino de ejecución. No forman parte: quién pulsó qué, tiempos de cada etapa, ni registros de actividad (que BR-49 permite suprimir en modo privado).
 
+.. _analysis-domain-model-211-reconciliacion-de-la-1-4-2:
+
+2.11 Reconciliación funcional y conceptual de la 1.4.2 (§127 a §131)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Revisión diferencial de la instrucción ehangor 1.4.2 (Parte XXIII y faceta funcional del §85 y el §86). No repite el §2.5: recupera los contratos de DC-26 a DC-28 y los descartes de *Workflow* y *Attempt*, y solo los precisa donde hay evidencia nueva o una tensión no registrada. **Ningún concepto cambia de estado, no se añade ningún concepto, relación ni invariante**; se añade la pregunta Q18 (§9). Evidencia nueva: la entidad ``Task`` de SmolChat-Android (``af1ad0a``, inspeccionada en esta asignación, §2.15), la búsqueda de OGAM (``25ed01f``; hallazgos del agente ``retrieval`` de la misma ejecución, destinados a la investigación de búsqueda y recuperación, en integración) y la relectura de las precondiciones y flujos de UC-33 a UC-38.
+
+.. _analysis-domain-model-212-segmento:
+
+2.12 Segmento: qué segmentaciones tienen identidad (§128)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+DC-26 no es una representación universal: cada operación fija su propia segmentación y la correspondencia entre segmentaciones depende de la operación. Solo tienen identidad persistente los segmentos de un **resultado publicado** que el Usuario corrige, regenera o referencia; las particiones que una ejecución hace para procesar son información interna de esa ejecución (A-17).
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Segmentación (§128)
+     - Qué es
+     - Quién la produce
+     - ¿Identidad persistente?
+     - Representación en el modelo
+     - Evidencia
+   * - Fragmento físico
+     - Trozo del audio preparado para el motor
+     - La ejecución
+     - No: artefacto de ejecución
+     - Ninguna (técnico; diccionario, §1.1)
+     - UC-33 paso 4 (aceptado)
+   * - Ventana de procesamiento
+     - Intervalo que el motor procesa de una vez, con o sin solapamiento
+     - La ejecución
+     - No
+     - Ninguna; contraejemplo de DC-26 (A-17)
+     - §4.22
+   * - Segmento ASR
+     - Texto con intervalo que devuelve el motor de transcripción
+     - La ejecución; al publicarse, la transcripción
+     - Sí desde que se publica como parte de la transcripción; antes es evidencia de recuperación (UC-33 paso 5)
+     - DC-26 de la transcripción
+     - UC-33 pasos 5 y 6 (aceptados); A5, A6, A7 (propuestos)
+   * - Segmento semántico (oración, tema)
+     - Agrupación por significado
+     - Resumen o identificación de temas
+     - No propia: el resumen referencia segmentos de su entrada y los temas son parte de un resultado
+     - Parte de DC-11; RC-19
+     - UC-35 paso 5 (aceptado); candidato ``F-02``
+   * - Intervención de hablante
+     - Sucesión de segmentos con el mismo hablante
+     - Vista sobre la transcripción
+     - No
+     - Atributo *hablante* del segmento (§2.5)
+     - UC-33 A4 (propuesto)
+   * - Unidad de traducción
+     - Segmento traducido que corresponde a uno de la entrada
+     - La traducción
+     - Sí (candidata): unidad de retraducción y de corrección
+     - DC-26 de la traducción; RC-36 uno a uno (inferida)
+     - UC-34 paso 4 (aceptado: «traduce por segmentos»); A4, A7 (propuestos)
+   * - Segmento de subtítulo (línea)
+     - Texto con intervalo y límites de lectura
+     - Los subtítulos
+     - Sí (candidata) dentro de su revisión: unidad de ajuste
+     - DC-26 de los subtítulos; RC-36 de varios a varios (candidata)
+     - UC-36 paso 3 (aceptado); A3 une o divide, A4 ajusta (propuestos)
+   * - Segmento de doblaje
+     - Intervalo del texto de destino que se sintetiza y se ajusta
+     - El doblaje
+     - Sí (candidata): unidad de regeneración; su audio es un resultado intermedio
+     - DC-26 del texto de destino más DC-25 por segmento
+     - UC-38 paso 4 (aceptado: «la voz de cada segmento»); UC-37 A3, A4; UC-38 A1, A3 (propuestos)
+   * - Capítulo
+     - Intervalo con nombre
+     - El sitio o el procesamiento
+     - No como segmento
+     - Información complementaria (DC-10) o parte de un resultado (§2.5)
+     - UC-02 A11, UC-15 A6, UC-35 A2
+
+**Consecuencias.** (1) RC-36 conserva la cardinalidad **pendiente** en general, pero se conoce su forma por operación: uno a uno inferido en la traducción (UC-34 paso 4) y de varios a varios candidato en los subtítulos (UC-36 A3); el doblaje usa los segmentos de su texto de destino (inferido de UC-38 paso 4). (2) La búsqueda entre transcripciones (:doc:`modelo de capacidades </analysis/capabilities>`, §15.3) localiza un **segmento de una revisión**: necesita la identidad estable de DC-26 y, si la transcripción es temporizada, su intervalo (IN-16 impide inventarlo). (3) Ninguna partición de la ejecución define la identidad de un segmento publicado: cambiar el motor o su ventana no debe cambiar los segmentos ya publicados de una revisión (inferencia; preservación de IN-14). **Preguntas:** Q11 y Q18.
+
+.. _analysis-domain-model-213-revision:
+
+2.13 Revisión: revisión de un resultado, versión de modelo y nueva ejecución (§129)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Criterio de lectura de las autoridades vigentes: una **revisión** (DC-27) es otra versión del **mismo** resultado con la **misma** especificación; un cambio de la especificación produce un **resultado distinto** que coexiste (IN-15); un cambio que solo afecta a la ejecución produce una **ejecución** distinta (BR-55 (1) y (2)). El criterio es inferencia del análisis a partir de BR-55, IN-15 y UC-33 A6; no es una regla aprobada.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Cambio (§129)
+     - Efecto en el modelo
+     - Fundamento
+     - Estado
+   * - Corrección de una transcripción
+     - Revisión del mismo resultado; origen «revisada»
+     - UC-33 A6
+     - Candidato (flujo propuesto)
+   * - Corrección de una traducción
+     - Revisión; los derivados de la revisión superada dejan de ser reutilizables para la nueva y no se borran
+     - UC-34 A7, UC-38 A1; IN-14; BR-55 (4)
+     - Candidato
+   * - Reproceso de una selección con la misma especificación
+     - Revisión que registra qué segmentos cambiaron
+     - UC-33 A7 (parámetros que no cambian el resultado)
+     - Candidato
+   * - Reproceso de una selección con otro modelo, o regeneración de segmentos con otra voz
+     - **Tensión**: BR-55 (1) incluye el modelo (cuando cambia el resultado) y los atributos que afectan al resultado en la especificación; una revisión con segmentos de dos especificaciones no tiene una especificación única
+     - UC-33 A7, UC-37 A4, UC-38 A3 (propuestos) frente a BR-55 (1) (aprobada en su orientación)
+     - **Pendiente** (Q18)
+   * - Cambio de glosario o de criterios de una traducción
+     - Si forman parte de la especificación: resultado distinto que coexiste, no revisión; si el Usuario los aplica corrigiendo segmentos: revisión
+     - BR-55 (1); IN-15; propósito como atributo (propuesta del candidato ``C-04``)
+     - Pendiente (Q16)
+   * - Regeneración de voz sin cambio de especificación (reanudar, segmento fallido)
+     - Ni revisión ni resultado nuevo: se completan los fragmentos que faltan (resultados intermedios)
+     - UC-37 A3, UC-38 A6; DC-25
+     - Candidato
+   * - Cambio de configuración que solo afecta a la ejecución (hilos, backend, destino)
+     - Nueva ejecución de la misma especificación; si el Usuario pide generar otra vez, un resultado nuevo de la misma especificación, no una revisión
+     - BR-55 (1), (2); UC-33 A1 («generar otro»)
+     - Inferido
+   * - Otra versión del modelo de inferencia
+     - Otro modelo (identidad de DC-18); nunca revisión de un resultado
+     - UC-39 A5; §4.18; A-19
+     - Atributo de identidad (preservado)
+   * - Reconstrucción de un índice de búsqueda
+     - Técnico: ni revisión ni resultado del Usuario; el índice sigue a la revisión vigente
+     - §2.6 (Semantic Index); OGAM borra todos los vectores al cambiar el codificador y reindexa después (hallazgo O-04 del agente ``retrieval``)
+     - Técnico
+   * - Conservación de antecedentes
+     - Qué revisiones anteriores se conservan
+     - UC-33 A6 («conserva la anterior»); NEED-07 (almacenamiento)
+     - Pendiente (Q11, parte no resuelta)
+   * - Validez de dependientes
+     - Un derivado de una revisión superada no es reutilizable para la nueva y no se sustituye sin petición explícita
+     - IN-14; BR-55 (4); BR-53 (D-22)
+     - Parte resuelta de Q11 (§9.1)
+
+**Cuatro sentidos que no se mezclan** (A-19): revisión de un resultado (DC-27), revisión de un modelo (atributo de DC-18), revisión de contexto de un perfil de acceso (vocabulario) y ejecución (DC-21). La relación de sucesión de RC-37 (0..1 — 0..1) se conserva candidata.
+
+.. _analysis-domain-model-214-destino-de-ejecucion:
+
+2.14 Destino de ejecución: dominio o perspectiva de soporte (§130)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Lo que ya fijan las autoridades.** (1) BR-55 (1), aprobada en su orientación: el dispositivo y el backend no forman parte de la especificación y «se registran en la ejecución». (2) Las precondiciones de UC-33, UC-34, UC-35, UC-37 y UC-38 admiten «un proveedor configurado por el User» y el paso 1 de sus flujos básicos aceptados hace que el User elija el modelo o el motor; que las precondiciones estén aceptadas es inferencia, porque la aceptación de la 2.7.0 nombra el objetivo y el flujo básico. (3) UC-34 A5 (propuesto) avisa antes de que el texto salga del equipo. (4) D-28 sigue **pendiente** en «local o remoto». (5) La visión, principio 5 (propuesta), prefiere el procesamiento local cuando resulte adecuado, y D-17 difiere el servidor de integración remota.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Valor (§130)
+     - ¿Es un destino de ejecución?
+     - Lo que el Usuario necesita saber o decidir
+     - Lo que es técnico
+     - Autoridad
+   * - Dispositivo actual
+     - Sí: «esta instalación», el valor por omisión
+     - Que el procesamiento no sale del equipo; si la operación puede hacerse sin conexión
+     - Runtime, backend, acelerador, hilos, residencia del modelo
+     - BR-55 (1); visión, principio 5
+   * - Dispositivo vinculado (computadora o teléfono propio)
+     - Sí, candidato: «otro equipo propio vinculado»; computadora y teléfono son el mismo valor con distinto equipo
+     - Qué equipo procesa y que la información sale de este equipo pero no del control del Usuario
+     - Descubrimiento, emparejamiento, transporte, puerto, servicio del sistema operativo
+     - DC-28; NEED-07; sin caso de uso (D-28)
+   * - Servidor propio
+     - Sí, si el Responsable lo admite: mismo lado de la frontera de control que un equipo vinculado
+     - Igual que el equipo vinculado
+     - Instalación y administración del servicio
+     - Diccionario, §1.1 (*self-hosted*); D-17 (diferido); D-28
+   * - Proveedor externo autorizado
+     - Sí: la información sale del control del Usuario hacia un tercero
+     - Que el contenido o el texto salen hacia ese proveedor antes de empezar; la credencial del proveedor; el coste si existe
+     - Protocolo, API, modelo del proveedor
+     - Precondiciones de UC-33 a UC-35, UC-37 y UC-38; UC-34 A5; SUP-SEC01; D-28
+   * - Importación de un resultado existente
+     - **No**: no hay ejecución, sino un origen de la procedencia (importado)
+     - Que el resultado fue aportado y no generado
+     - —
+     - Q9; UC-34 A6, UC-38 A2 (propuestos)
+   * - Actividad sin inferencia (multiplexar, exportar, convertir formato)
+     - No tiene sentido elegirlo: ocurre en esta instalación
+     - Nada propio
+     - Componente multimedia
+     - BR-52; inferencia del análisis
+
+**Conclusión (inferencia del análisis).** Lo que pertenece al dominio del Usuario es la **frontera de control**: si la información queda en este equipo, pasa a otro equipo bajo su control o sale hacia un tercero, y qué equipo o proveedor procesa. Todo lo demás (cómo se elige, cómo se transporta, con qué recursos) es perspectiva de soporte al procesamiento. DC-28 **sigue candidato** y se precisa su perspectiva como *D* (frontera de control y elección) con resolución técnica *S*; su cardinalidad (RC-39, Ejecución \* — 1 Destino) se conserva candidata. **Ninguna invariante ni relación hace obligatorio un destino distinto de esta instalación**: DC-28 no introduce un servidor obligatorio. Las partes de Q13 resueltas y pendientes están en el §9.1.
+
+.. _analysis-domain-model-215-workflow-y-attempt:
+
+2.15 Workflow y Attempt: evidencia nueva (§131, §85, §86)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Fundamento vigente de los descartes.** *Workflow* (§2.9): ninguna necesidad, regla ni caso de uso pide definir, conservar o repetir una secuencia elegida por el Usuario; encadenar es pedir sobre un resultado (RC-19); UC-38 es una operación compuesta fija «no un diseñador genérico de flujos de trabajo»; los perfiles ya repiten preferencias. *Attempt* (§2.8): propiedad del job (``attempt_count``), que solo crece con el reintento del Usuario (BR-15); la recuperación no gasta intentos (BR-19).
+
+**Evidencia nueva: la entidad Task de SmolChat-Android** (``af1ad0a686a4fea8bd4d0f7bc05995a11c219fd3``, Apache-2.0; inspeccionada, sin ejecución):
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - ¿Representa…? (§85)
+     - Comportamiento efectivo (ruta y líneas)
+     - Respuesta
+   * - Definición reutilizable de actividad
+     - ``Task`` solo tiene ``id``, ``name``, ``systemPrompt``, ``modelId`` y ``shortcutId`` (``data/TasksDB.kt``, l. 28 a 37); no tiene entradas, resultado, pasos ni estado
+     - No: no define una actividad sobre entradas
+   * - Configuración o preset
+     - Al elegirla se crea una conversación nueva copiando nombre, instrucción de sistema y modelo (``ChatScreenViewModel.kt``, l. 396 a 411; ``AppDB.addChat``, l. 66 a 93, con los demás parámetros de la configuración global); editar la conversación no cambia la tarea (``strings.xml``, l. 30)
+     - **Sí**: preset con nombre que se copia al usarse, sin vínculo posterior
+   * - Prompt template
+     - Instrucción de sistema fija; la plantilla de conversación viene del modelo (``model.chatTemplate``)
+     - Solo como instrucción de sistema
+   * - Modelo asociado
+     - ``modelId`` copiado en ``llmModelId`` de la conversación
+     - Sí, como valor del preset
+   * - Acceso directo
+     - ``shortcutId`` guarda el identificador de un acceso directo dinámico de Android que abre la conversación con ``task_id`` (``ui/components/TasksList.kt``, l. 124 a 160; ``ChatActivity.kt``, l. 139 a 147)
+     - Sí, de la interfaz de la plataforma
+   * - Operación ejecutable
+     - La conversación de tarea no guarda historial: se borran los mensajes antes de cada consulta (``ChatScreenViewModel.kt``, l. 739 a 743) y se carga con ``storeChats = !isTask`` (l. 240; ``LLMInference.cpp``, l. 125 a 128 y 271)
+     - No: es una conversación sin estado, sin cola, resultado ni reintento
+
+**Disposición de la evidencia.** Task de SmolChat **no es un Job** (DC-08) ni un *workflow*: es una configuración reutilizable que se copia al pedir, la misma semántica que el perfil de descarga (DC-14, RC-14, BR-33, IN-09) y que el perfil de procesamiento de UC-18 A10 (propuesto). ``ALREADY_COVERED`` en su semántica de copia; ``EXTENDS_EXISTING`` para el perfil de procesamiento (alternativa (b) de Q12); ``NOT_APPLICABLE`` el acceso directo del lanzador (interfaz de plataforma) y la conversación sin estado (ehangor no es una aplicación de chat). Sin pruebas sobre Task en el repositorio (``app/src/test``).
+
+**Escenarios repetibles del §86.**
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Escenario
+     - Conceptos existentes que lo atienden
+     - Hueco
+     - ¿Reabre Workflow?
+   * - A. Traducir una transcripción con criterios técnicos ya establecidos
+     - Petición de traducción (UC-34) con propósito y glosario como atributos de la especificación (BR-55 (1)); perfil de procesamiento que los guarda (UC-18 A10)
+     - Propósito sin regla (``C-04``); naturaleza del glosario (Q16)
+     - No
+   * - B. Traducir 40 conferencias con el mismo glosario, idioma y criterios
+     - Colección (DC-17) para reunir las entradas; una petición por entrada con la misma especificación fijada al encolar (IN-09, D-19); reutilización (BR-55 (4))
+     - Ningún flujo pide una operación para todos los elementos de una colección (UC-40 A2 solo obtiene pendientes); glosario compartido (Q16)
+     - No: es pedir lo mismo sobre una selección (alternativa (a) de Q12)
+   * - C. Subtítulos de varios videos con preferencias comunes
+     - UC-36 con perfil de procesamiento (UC-18 A10 nombra el formato de subtítulos)
+     - Solo la aprobación de UC-18 A10
+     - No
+   * - D. Obtener, transcribir y traducir una colección con una secuencia reutilizable
+     - UC-40 A2 (obtener pendientes, propuesto); UC-33 y UC-34; una operación crea las entradas que le faltan como resultados reutilizables (UC-35 A1; UC-38 pasos 2 y 3)
+     - UC-34 exige una entrada textual existente (precondición): traducir un contenido sin transcripción no tiene flujo análogo a UC-35 A1
+     - No, salvo que el Usuario quiera **nombrar** y reutilizar secuencias arbitrarias (alternativa (d)); ninguna evidencia nueva lo pide
+
+**Recuperación, regeneración y reintento.** Diferencia entre trabajo y realización concreta: Job frente a Ejecución (§2.8, sin cambio). Reintento frente a nueva solicitud: el reintento es del mismo job y suma un intento (BR-15); una nueva solicitud es otra petición, clasificable como duplicado, variante o ampliación (BR-32, RC-32). Regeneración: revisión o resultado nuevo según el §2.13 (Q18). Ninguna de las tres necesita *Attempt* como concepto.
+
+**Disposición.** *Workflow* y *Attempt* **siguen descartados** (preservado; ninguna evidencia nueva aporta una justificación semántica). Los escenarios B y D dejan dos huecos funcionales que no son conceptos: pedir una operación sobre los elementos de una colección y que la traducción obtenga la transcripción que le falta. Se entregan como propuestas en la :doc:`trazabilidad </requirements/traceability>`, §13.4.
+
 .. _analysis-domain-model-3-ambiguedades:
 
 3. Ambigüedades
@@ -1506,6 +1766,10 @@ Campos del §80 de la 1.4.0. Las relaciones (RC) e invariantes (IN) se detallan 
      - Unidad de corrección (UC-33 A6), de reproceso (A7, UC-34 A4), de regeneración (UC-37 A4, UC-38 A3) y de reanudación (UC-33 A5); clave de correspondencia entre productos
      - Ser la entrada exacta de los resultados derivados (RC-38) y conservar la anterior (UC-33 A6)
      - Ser una condición de la ejecución, nunca de la especificación (BR-55 (1))
+   * - Perspectiva (1.4.2)
+     - D (segmentos de resultados publicados); las particiones de la ejecución son S (§2.12)
+     - D
+     - D en la frontera de control (este equipo, otro equipo propio, un tercero) y la elección; S en su resolución técnica (§2.14)
    * - Identidad
      - Propia dentro de su resultado y estable entre revisiones (candidata)
      - Identidad del resultado más su posición en la sucesión (candidata)
@@ -1514,10 +1778,18 @@ Campos del §80 de la 1.4.0. Las relaciones (RC) e invariantes (IN) se detallan 
      - RC-35, RC-36
      - RC-37, RC-38
      - RC-39
+   * - Cardinalidades (1.4.2)
+     - RC-35 Resultado derivado 1 — \* Segmento (candidata); RC-36 pendiente, con forma conocida por operación: uno a uno en la traducción (inferida), de varios a varios en los subtítulos (candidata)
+     - RC-37 Resultado 1 — 1..\* Revisión y sucesión 0..1 — 0..1 (candidatas); RC-38 una revisión por entrada (candidata)
+     - RC-39 Ejecución \* — 1 Destino (candidata); una importación no tiene ejecución ni destino
    * - Invariantes
      - IN-16
      - IN-14
      - —
+   * - Restricciones (1.4.2)
+     - No hay representación universal; ninguna partición de la ejecución define un segmento publicado
+     - Revisión, versión de modelo y nueva ejecución son cosas distintas (§2.13)
+     - Nunca un servidor obligatorio; ninguna relación exige un destino distinto de esta instalación
    * - Contraejemplo
      - Una ventana de audio de 30 s del procesamiento (técnica, A-17)
      - Un contador de concurrencia (VBP-08); un borrador no publicado (DC-23)
@@ -1525,15 +1797,23 @@ Campos del §80 de la 1.4.0. Las relaciones (RC) e invariantes (IN) se detallan 
    * - Diferencias
      - Con la marca temporal (atributo) y con el capítulo (intervalo con nombre)
      - Con el borrador (no publicado) y con una traducción de otro propósito (resultado distinto, IN-15)
-     - Con el dispositivo (descartado) y con la instalación, que puede ser destino pero también guarda estado
+     - Con el dispositivo (descartado) y con la instalación, que puede ser destino pero también guarda estado. 1.4.2: el equipo vinculado puede ser un teléfono o una computadora y el destino se elige por operación, no por equipo (ningún equipo es cliente o servidor fijo); el servidor HTTP de un teléfono es un mecanismo, no un destino que distinga el Usuario
    * - Evidencia
      - UC-33 (objetivo aceptado); flujos propuestos citados; VBP (``id`` estable de segmento, PT)
      - Flujos propuestos citados; ``G-07``; contraejemplo VBP-08
-     - BR-55 (1), (2); UC-34 A5 (propuesto); hallazgos de inferencia §10.4 (equipos vinculados, NEW_CANDIDATE como necesidad)
+     - BR-55 (1), (2); UC-34 A5 (propuesto); hallazgos de inferencia §10.4 (equipos vinculados, NEW_CANDIDATE como necesidad); 1.4.2: hallazgos de ejecución entre dispositivos del agente ``linked-devices`` (OGAM y SmolChat-Android)
    * - Motivo del estado
      - Solo flujos alternativos propuestos le dan identidad estable
      - Solo flujos propuestos
      - Solo un flujo propuesto y una necesidad sin caso de uso; Q13
+   * - Preguntas pendientes (1.4.2)
+     - Q11, Q18
+     - Q11 (parte no resuelta), Q18
+     - Q13 (parte no resuelta), Q9 (la importación no es un destino), Q15
+   * - Revisión de la 1.4.2
+     - Sin cambio de estado; tabla de segmentaciones (§2.12)
+     - Sin cambio de estado; criterio frente a nueva ejecución y versión de modelo, y tensión Q18 (§2.13)
+     - Sin cambio de estado; perspectiva precisada y valores del §130 (§2.14); la elección del motor y el registro en la ejecución ya los fijan UC-33 a UC-35, UC-37, UC-38 y BR-55 (1)
 
 4.23 Especializaciones de Resultado derivado por operación
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -2051,7 +2331,7 @@ Código de ``ehangor/`` en ``0f844b6``, leído sin modificarlo (§85). Las difer
 9. Decisiones pendientes
 ------------------------
 
-Preguntas para el Responsable; ninguna se resuelve aquí.
+Preguntas para el Responsable; hasta la 1.4.1 ninguna se resolvía aquí. En la 1.4.2 se resuelven **en parte** Q11 y Q13, solo en lo que ya sostienen decisiones vigentes (§9.1), y se añade Q18.
 
 .. list-table::
    :header-rows: 1
@@ -2129,6 +2409,10 @@ Preguntas para el Responsable; ninguna se resuelve aquí.
      - ¿Debe conservarse por contenido un estado de consumo (posición, pista de audio y subtítulos elegidos), como proponen los hallazgos de reproducción (PB-07)?
      - Contenido, Resultado; C19 (candidata)
      - Sí: concepto candidato o atributo del contenido local. No: es preferencia de la interfaz (diseño)
+   * - Q18
+     - ¿Un reproceso o una regeneración parcial que cambia un atributo de la especificación (otro modelo en UC-33 A7, otra voz en UC-37 A4 o UC-38 A3) crea una revisión del mismo resultado, con la especificación registrada por segmento, o un resultado distinto que coexiste con el anterior (IN-15)?
+     - Revisión (DC-27), Segmento (DC-26), Resultado derivado; BR-55 (1)
+     - Revisión: procedencia por segmento y precisión de BR-55 (1). Resultado distinto: esos flujos crean otro resultado reutilizando lo válido (1.4.2, §2.13)
 
 **Revisión de Q1 a Q8 en la 1.4.1.** Ninguna se resuelve: todas piden una decisión del Responsable y la evidencia nueva solo las informa.
 
@@ -2163,6 +2447,484 @@ Preguntas para el Responsable; ninguna se resuelve aquí.
    * - Q8
      - Ninguna
      - Abierta
+
+.. _analysis-domain-model-91-preparacion-de-q9-a-q18:
+
+9.1 Preparación de Q9 a Q18 (1.4.2, §132)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El texto exacto de Q9 a Q17 se copia de la tabla anterior, que no cambia; Q18 es nueva. Prioridad del §132: Q9, Q11 y Q13. **Solo se resuelven las partes que ya sostiene una decisión vigente**, citada en cada caso; el resto se prepara para el Responsable. Ninguna recomendación es una decisión. La síntesis para la decisión D141-08 está en el §9.2.
+
+**Q9**
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Campo
+     - Contenido
+   * - Texto exacto
+     - ¿Una transcripción, una traducción o una pista que aporta el Usuario es el resultado de una operación de importación (con job) o un elemento sin job, como el medio local (Q5)?
+   * - Contexto
+     - El Usuario aporta texto o pistas que ya tiene; UC-34 A6 y UC-38 A2 los registran «con esa procedencia» y el candidato ``B-02`` pide importar una transcripción
+   * - Conceptos afectados
+     - Resultado (DC-10), especializaciones de DC-11, Contenido y medio local (Q5); no Destino de ejecución (una importación no tiene ejecución, §2.14)
+   * - Necesidades
+     - NEED-05; NEED-04 (localizar lo aportado con su procedencia)
+   * - Capacidades
+     - C16.1, C16.2, C16.6; C04
+   * - Casos de uso
+     - UC-33 (A2, flujo de importación propuesto), UC-34 A3 y A6, UC-38 A2, UC-40 (medio local)
+   * - Alternativas
+     - (a) operación de importación con job: el resultado tiene la identidad y la procedencia de DC-10, con origen «importado»; (b) elemento sin job con identidad propia, como el medio local (Q5); (c) borrador de un proyecto de procesamiento (DC-23; UC-42 candidato)
+   * - Evidencia existente
+     - DC-10 (identidad: job más clave del resultado); BR-29 (resultado de un job); IN-03, IN-04 (la propiedad exige que el job registre el archivo); VoiceBlueprintPro: historial de transcripciones independientes sin referencia al medio, contraejemplo de procedencia (:doc:`capacidades </analysis/capabilities>`, §14.1)
+   * - Evidencia nueva (1.4.2)
+     - OGAM identifica cada documento importado por el SHA-256 del archivo copiado y rechaza duplicados, sin job (hallazgo O-08 del agente ``retrieval``): prueba que (b) es realizable, no que ehangor lo necesite
+   * - Restricciones
+     - IN-05 (procedencia); IN-04 y BR-31: importar no da la propiedad del archivo original del Usuario (inferencia: haría falta una copia, BR-52)
+   * - Consecuencias
+     - (a) no necesita concepto nuevo; (b) exige la identidad que Q5 tampoco tiene y abre dos sistemas de identidad; (c) depende de UC-42
+   * - Recomendación
+     - (a), y decidir Q5 con el mismo criterio (incorporar como operación), para tener un solo sistema de identidad
+   * - Actividades condicionadas
+     - Flujo «Importar una transcripción» (``B-02``), UC-34 A6, UC-38 A2, incorporar archivo local (``A-01``); FR de UC-33 y UC-34 en la 1.5.0
+   * - Autoridad de aprobación
+     - Responsable (D141-08); redacción de flujos: agente ``requirements`` en la 1.5.0
+   * - Estado tras la 1.4.2
+     - Abierta: BR-29 define el resultado de un job, pero ninguna decisión excluye resultados sin job
+
+**Q10**
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Campo
+     - Contenido
+   * - Texto exacto
+     - ¿El guion de doblaje es una traducción con propósito *doblaje* que deriva de la transcripción, un resultado derivado de otra traducción, o una anotación de una traducción (como en VoiceBlueprintPro)?
+   * - Contexto
+     - UC-38 paso 3 obtiene el texto de destino; la traducción para doblaje cambia naturalidad y duración; la propuesta funcional (:doc:`capacidades </analysis/capabilities>`, §14.2) dice que el guion deriva de una traducción
+   * - Conceptos afectados
+     - Traducción (DC-11), Dub Script (§2.6), Borrador (DC-23), Segmento (DC-26)
+   * - Necesidades
+     - NEED-05, NEED-13
+   * - Capacidades
+     - C16.2, C16.6
+   * - Casos de uso
+     - UC-34; UC-38 paso 3 y A1
+   * - Alternativas
+     - (a) traducción con propósito *doblaje* derivada de la transcripción; (b) resultado derivado de otra traducción (adaptación); (c) anotación de una traducción (VoiceBlueprintPro)
+   * - Evidencia existente
+     - VBP-05 (anotación, sin identidad); IN-15; propuesta del §14.2 de capacidades
+   * - Evidencia nueva (1.4.2)
+     - Ninguna localizada en esta asignación (OGAM y SmolChat no tienen doblaje)
+   * - Restricciones
+     - IN-15: no sustituye a la traducción técnica; BR-55 (1)
+   * - Consecuencias
+     - (a) y (b) dan un resultado con revisiones propias; (c) no permite reutilizarlo ni corregirlo sin tocar la traducción; con (b), UC-38 A1 corrige el guion y no la traducción técnica
+   * - Recomendación
+     - (b), coherente con la propuesta funcional; (a) equivale a (b) cuando no existe traducción técnica previa
+   * - Actividades condicionadas
+     - FR de UC-38 paso 3 y A1; candidatos ``E-04`` y ``E-07``
+   * - Autoridad de aprobación
+     - Responsable
+   * - Estado tras la 1.4.2
+     - Abierta
+
+**Q11**
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Campo
+     - Contenido
+   * - Texto exacto
+     - ¿Se conservan todas las revisiones anteriores de un resultado o solo algunas, y los derivados de una revisión superada se conservan, se marcan o se regeneran a petición?
+   * - Contexto
+     - UC-33 A6 conserva la revisión anterior; IN-14 dice que los derivados de una revisión superada dejan de ser reutilizables pero no se borran; conservar todo cuesta almacenamiento
+   * - Conceptos afectados
+     - Revisión (DC-27), Segmento (DC-26), IN-14, RC-37, RC-38
+   * - Necesidades
+     - NEED-05 (corregir sin perder), NEED-07 (almacenamiento), NEED-02 (continuidad)
+   * - Capacidades
+     - C16.1, C16.2, C16.4, C16.6
+   * - Casos de uso
+     - UC-33 A6, A7; UC-34 A7; UC-36 A2 a A4; UC-38 A1
+   * - Alternativas
+     - Retención: (a) todas; (b) la vigente y las que tienen derivados conservados; (c) las N últimas o configurable. Derivados: (x) conservar y marcar; (y) regenerar a petición; (z) regenerar automáticamente
+   * - Evidencia existente
+     - BR-55 (4) («ninguna modificación lo invalidó»); BR-53 (D-22: reemplazo solo por petición explícita); IN-14 (candidata); VBP-08 (contador, no historial)
+   * - Evidencia nueva (1.4.2)
+     - OGAM no tiene revisiones de documentos: un archivo cambiado es otro documento, y al cambiar el codificador borra todos los vectores (hallazgos O-04 y O-08 del agente ``retrieval``): el índice sigue a lo vigente y no guarda historial
+   * - Restricciones
+     - IN-05: sin la revisión de la que deriva un resultado conservado se pierde su procedencia exacta (RC-38)
+   * - Consecuencias
+     - Decide si DC-27 pasa a cualificado, el alcance de IN-14 y la consulta del historial (``G-07``)
+   * - Recomendación
+     - Retención (b) como mínimo, con más retención configurable; derivados (x) y regeneración solo a petición (y)
+   * - Actividades condicionadas
+     - FR de UC-33 A6 y A7, UC-34 A7, UC-38 A1; candidatos ``B-08`` y ``G-07``
+   * - Autoridad de aprobación
+     - Responsable
+   * - Estado tras la 1.4.2
+     - **Resuelta en parte** (§9.1): por BR-55 (4), un derivado de una revisión superada no es reutilizable para la nueva; por BR-53 (D-22), no sustituye ni es sustituido por el de la nueva revisión sin petición explícita. Abiertas: retención y conservación o regeneración de los derivados
+
+**Q12**
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Campo
+     - Contenido
+   * - Texto exacto
+     - ¿Necesita el Usuario definir y repetir una secuencia de operaciones (por ejemplo, transcribir, traducir y subtitular cada conferencia de un curso)? Alternativas: (a) no, peticiones independientes o por selección con las mismas opciones; (b) un perfil de procesamiento con nombre, análogo al de descarga (DC-14); (c) operaciones compuestas fijas como UC-38; (d) una secuencia definida y nombrada por el Usuario
+   * - Contexto
+     - Escenarios del §86 de la instrucción 1.4.2 (A a D) y entidad ``Task`` de SmolChat (§2.15)
+   * - Conceptos afectados
+     - Workflow (descartado), Perfil de descarga (DC-14), Operación (DC-07), Colección (DC-17)
+   * - Necesidades
+     - NEED-02, NEED-04, NEED-05
+   * - Capacidades
+     - C06, C16, C17
+   * - Casos de uso
+     - UC-18 A10 (propuesto), UC-33 a UC-36, UC-38, UC-40 A2
+   * - Alternativas
+     - (a) a (d) del §9, sin cambio
+   * - Evidencia existente
+     - §2.9; D-19 (perfiles fijados al encolar, aprobada); UC-38 (operación compuesta fija); UC-35 A1
+   * - Evidencia nueva (1.4.2)
+     - Task de SmolChat es un preset copiado al usarse, no una secuencia (``data/TasksDB.kt``, l. 28 a 37; ``ChatScreenViewModel.kt``, l. 396 a 411): respalda (b) y no (d). Los cuatro escenarios se atienden con (a) y (b) más dos flujos que faltan (§2.15)
+   * - Restricciones
+     - Instrucción 1.4.2, §5: sin motor de flujos; visión, §9: ninguna forma de organizar es obligatoria
+   * - Consecuencias
+     - (a) a (c) no reabren Workflow; (d) lo reabriría como concepto del Usuario
+   * - Recomendación
+     - (a) y (b): aprobar UC-18 A10 y añadir los flujos «procesar los elementos de una colección» y «traducir un contenido sin transcripción previa» (análogo a UC-35 A1); no (d)
+   * - Actividades condicionadas
+     - UC-18 A10; flujos propuestos en la :doc:`trazabilidad </requirements/traceability>`, §13.4; candidato ``G-01``
+   * - Autoridad de aprobación
+     - Responsable
+   * - Estado tras la 1.4.2
+     - Abierta; la evidencia nueva no justifica (d)
+
+**Q13**
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Campo
+     - Contenido
+   * - Texto exacto
+     - ¿Debe el Usuario conocer y elegir dónde se procesa cada operación (esta instalación, un equipo propio vinculado, un proveedor externo) y debe quedar registrado con el resultado?
+   * - Contexto
+     - Precondiciones de UC-33, UC-34, UC-35, UC-37 y UC-38: modelo local o «proveedor configurado por el User»; UC-34 A5 avisa antes de que el texto salga del equipo; D-28 pendiente en «local o remoto»
+   * - Conceptos afectados
+     - Destino de ejecución (DC-28), Ejecución (DC-21), RC-39
+   * - Necesidades
+     - NEED-07, NEED-11, NEED-08
+   * - Capacidades
+     - C09, C16 (dimensión «control», §6); CAP-AI-05
+   * - Casos de uso
+     - UC-33 a UC-35, UC-37, UC-38 (paso 1 y precondiciones); UC-34 A5; UC-39
+   * - Alternativas
+     - Conocer: (a) solo cuando la información sale del equipo; (b) siempre. Elegir: (c) el motor, como ya hacen los flujos aceptados; (d) también un equipo vinculado o un servidor propio. Registrar: (e) en la ejecución; (f) también visible en la procedencia del resultado; (g) visible solo cuando no es esta instalación (alternativa intermedia propuesta por el agente ``linked-devices``)
+   * - Evidencia existente
+     - BR-55 (1): el dispositivo y el backend no forman parte de la especificación y se registran en la ejecución; paso 1 de los flujos básicos aceptados; hallazgos de inferencia de la 1.4.1 (§10.4, equipos vinculados)
+   * - Evidencia nueva (1.4.2)
+     - Valores del §130 contrastados (§2.14): la importación y las actividades sin inferencia no son destinos. Hallazgos del agente ``linked-devices``: OGAM registra el equipo que ejecuta y el solicitante en la ejecución sincronizada de una tarea (pruebas del submódulo privado, no ejecutables); SmolChat-Android no registra destino ni cliente y sustituye en silencio el modelo pedido en su servidor (contraejemplo)
+   * - Restricciones
+     - Ningún destino obligatorio distinto de esta instalación; SUP-SEC01 (credenciales del proveedor); BR-49 no decide por sí misma local o remoto
+   * - Consecuencias
+     - Sí a (d): DC-28 y RC-39 se cualifican con un caso de uso; no: el proveedor externo queda como opción del motor y aviso de UC-34 A5
+   * - Recomendación
+     - (a) para toda salida de información hacia un tercero, generalizando UC-34 A5; (c) ya vigente; (d) solo tras D-28 y un caso de uso; (e) ya vigente; (g) antes que (f), que solo procede si se cualifica DC-21 (Q6); nunca sustituir el destino o el modelo en silencio
+   * - Actividades condicionadas
+     - Regla de aviso previo de salida de información (propuesta a requisitos, 1.5.0); CAP-AI-05; equipos vinculados
+   * - Autoridad de aprobación
+     - Responsable (D-28 para local o remoto); regla: agente ``requirements``
+   * - Estado tras la 1.4.2
+     - **Resuelta en parte** (§9.1): por BR-55 (1), el destino nunca forma parte de la especificación ni de la identidad y se registra en la ejecución; por los flujos básicos aceptados de UC-33 a UC-35, UC-37 y UC-38, el User elige el modelo o motor, incluido un proveedor configurado. Abiertas: aviso general, equipos vinculados y servidor propio
+
+**Q14**
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Campo
+     - Contenido
+   * - Texto exacto
+     - ¿La falta de memoria u otros recursos para una operación es una condición externa que aplaza (DC-12, BR-04) o una incompatibilidad que exige una acción del Usuario (otro modelo, otro destino)?
+   * - Contexto
+     - El procesamiento local añade memoria y modelos a los recursos que BR-46 enumera (workers, espacio, red)
+   * - Conceptos afectados
+     - Condición externa (DC-12), Job (DC-08), elegibilidad
+   * - Necesidades
+     - NEED-07, NEED-02
+   * - Capacidades
+     - C09 (con SUP-P10 propuesto), C16.7
+   * - Casos de uso
+     - UC-11, UC-17, UC-33 paso 3 («admitido según los recursos»), UC-39 A2
+   * - Alternativas
+     - (a) condición externa que aplaza (BR-04); (b) incompatibilidad que exige una acción del Usuario; (c) disponibilidad de recursos para el envío (BR-46), sin estado guardado: el job sigue pendiente y no se envía
+   * - Evidencia existente
+     - BR-46 distingue «disponibilidad de recursos» de la condición que aplaza; BR-15: una admisión denegada no gasta intentos; BR-09 (unidad sin espacio)
+   * - Evidencia nueva (1.4.2)
+     - OGAM resuelve la falta de memoria liberando otros modelos o deteniendo la generación en curso, antes de cargar (hallazgos del agente ``ogam-resources``): es admisión técnica; no dice qué estado ve el trabajo
+   * - Restricciones
+     - IN-10: una condición externa nunca deja un job ``FAILED``; Resource Availability descartado como concepto (§2.5)
+   * - Consecuencias
+     - (a) amplía DC-12; (b) es un fallo con motivo o un rechazo antes de encolar; (c) amplía la lista de recursos de BR-46 sin concepto nuevo
+   * - Recomendación
+     - (c) para la falta transitoria (memoria ocupada) y (b) para la permanente (el equipo no puede ejecutar ese modelo), que UC-39 A2 ya muestra como compatibilidad
+   * - Actividades condicionadas
+     - SUP-P10; BR-46 (lista de recursos); FR de admisión de UC-33 a UC-38
+   * - Autoridad de aprobación
+     - Responsable; reglas: agente ``requirements``
+   * - Estado tras la 1.4.2
+     - Abierta
+
+**Q15**
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Campo
+     - Contenido
+   * - Texto exacto
+     - ¿Deben los resultados derivados poder reutilizarse en otra instalación del Usuario (escenario del §4, paso 19) conservando su procedencia y sus revisiones?
+   * - Contexto
+     - Escenario de referencia, paso 19; UC-22 y UC-23 no trasladan resultados
+   * - Conceptos afectados
+     - Resultado (identidad), Instalación (DC-20), Revisión
+   * - Necesidades
+     - NEED-07 (permanencia), NEED-08
+   * - Capacidades
+     - C12; CAP-AI-10
+   * - Casos de uso
+     - UC-22, UC-23, UC-42 A2
+   * - Alternativas
+     - (a) no; (b) sí, con identidad portable del resultado (como BR-32) e intercambio de resultados
+   * - Evidencia existente
+     - BR-32 (parte portable de la identidad de la petición); §2.10 (portabilidad insuficiente)
+   * - Evidencia nueva (1.4.2)
+     - OGAM sincroniza documentos entre equipos emparejados con un identificador de sincronización distinto del local (hallazgo O-08 del agente ``retrieval``): una identidad portable es realizable. Según el agente ``linked-devices``, 5 de los 7 escenarios del §54 de la instrucción 1.4.2 (consultar después, reproducir audio de otro equipo, recuperar lo sincronizado o importado, traducir sin repetir la inferencia fuera de la instalación, conservar transcripciones sin el modelo) dependen de esa identidad
+   * - Restricciones
+     - IN-04: la propiedad local no viaja con la identidad
+   * - Consecuencias
+     - (b) cambia la identidad de DC-10 y el alcance de C12
+   * - Recomendación
+     - Aplazar hasta D-28 y la decisión sobre equipos vinculados; no condiciona la reconciliación de UC-33 a UC-40 (inferencia)
+   * - Actividades condicionadas
+     - CAP-AI-10; ampliación de UC-22 y UC-23
+   * - Autoridad de aprobación
+     - Responsable
+   * - Estado tras la 1.4.2
+     - Abierta
+
+**Q16**
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Campo
+     - Contenido
+   * - Texto exacto
+     - ¿El glosario terminológico es un elemento reutilizable del Usuario (global, por colección o por proyecto) que forma parte de la especificación de una traducción, un resultado derivado del contenido, o ambos?
+   * - Contexto
+     - Candidatos ``C-05`` (glosario) y ``F-03`` (extracción de términos), ligados a ``C-04``; clasificación funcional en el :doc:`modelo de capacidades </analysis/capabilities>`, §15.2
+   * - Conceptos afectados
+     - Glossary (§2.6), Proyecto de procesamiento (DC-22), Traducción, Perfil de procesamiento (propuesto)
+   * - Necesidades
+     - NEED-05
+   * - Capacidades
+     - C16.2, C16.3, C16.8
+   * - Casos de uso
+     - UC-34; UC-42 (origen); UC-18 A10
+   * - Alternativas
+     - (a) elemento reutilizable del Usuario que entra en la especificación de una traducción; (b) resultado derivado del contenido; (c) ambos, como dos términos distintos
+   * - Evidencia existente
+     - VBP-06 (glosario por proyecto, manual y automático; el manual prevalece); UC-42, origen (VoiceStudio)
+   * - Evidencia nueva (1.4.2)
+     - Ninguna en OGAM ni en SmolChat: ``Task`` fija una instrucción de sistema, no una lista de términos
+   * - Restricciones
+     - BR-55 (1): solo entra en la especificación si cambia el resultado; IN-15
+   * - Consecuencias
+     - (a) concepto candidato nuevo, análogo a los perfiles; (b) especialización de DC-11; (c) los dos
+   * - Recomendación
+     - (c): el **glosario terminológico** como configuración reutilizable del Usuario, global o referida por un perfil o proyecto, y la **lista de términos extraídos** como resultado derivado que el Usuario puede adoptar en un glosario
+   * - Actividades condicionadas
+     - Candidatos ``C-04``, ``C-05``, ``F-03``; FR de UC-34
+   * - Autoridad de aprobación
+     - Responsable
+   * - Estado tras la 1.4.2
+     - Abierta
+
+**Q17**
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Campo
+     - Contenido
+   * - Texto exacto
+     - ¿Debe conservarse por contenido un estado de consumo (posición, pista de audio y subtítulos elegidos), como proponen los hallazgos de reproducción (PB-07)?
+   * - Contexto
+     - Depende de la modalidad de consumo de NEED-13 (D141-01)
+   * - Conceptos afectados
+     - Contenido, Resultado; C19 (candidata)
+   * - Necesidades
+     - NEED-13
+   * - Capacidades
+     - C19
+   * - Casos de uso
+     - Ninguno (UC-25 A7 abre con otra aplicación)
+   * - Alternativas
+     - (a) concepto candidato o atributo del contenido local; (b) preferencia de la interfaz (diseño)
+   * - Evidencia existente
+     - PB-07; vlc-android y vlc-ios guardan la pista por medio (:doc:`capacidades </analysis/capabilities>`, §12.4)
+   * - Evidencia nueva (1.4.2)
+     - Ninguna localizada en esta asignación
+   * - Restricciones
+     - No forma parte de la identidad del contenido ni de la petición (IN-02)
+   * - Consecuencias
+     - Con la modalidad A de D141-01 (reproductor externo) el estado es del reproductor externo y la pregunta no aplica
+   * - Recomendación
+     - Decidir después de D141-01; si se elige reproducción integrada, atributo por instalación (b), no concepto
+   * - Actividades condicionadas
+     - Contrato de C19
+   * - Autoridad de aprobación
+     - Responsable
+   * - Estado tras la 1.4.2
+     - Abierta, condicionada por D141-01
+
+**Q18**
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Campo
+     - Contenido
+   * - Texto exacto
+     - ¿Un reproceso o una regeneración parcial que cambia un atributo de la especificación (otro modelo en UC-33 A7, otra voz en UC-37 A4 o UC-38 A3) crea una revisión del mismo resultado, con la especificación registrada por segmento, o un resultado distinto que coexiste con el anterior (IN-15)?
+   * - Contexto
+     - Tensión no registrada en la 1.4.1 (§2.13)
+   * - Conceptos afectados
+     - Revisión (DC-27), Segmento (DC-26), Resultado derivado (DC-11), IN-14, IN-15
+   * - Necesidades
+     - NEED-05, NEED-02
+   * - Capacidades
+     - C16.1, C16.5, C16.6
+   * - Casos de uso
+     - UC-33 A7, UC-37 A4, UC-38 A3 (propuestos)
+   * - Alternativas
+     - (a) revisión con la especificación registrada por segmento; (b) resultado distinto que reutiliza los segmentos no afectados (BR-55 (4))
+   * - Evidencia existente
+     - BR-55 (1) (aprobada en su orientación); IN-15 (candidata)
+   * - Evidencia nueva (1.4.2)
+     - Relectura de las autoridades en esta asignación
+   * - Restricciones
+     - BR-55 (1) fija qué atributos identifican una especificación
+   * - Consecuencias
+     - (a) exige procedencia por segmento y precisar BR-55 (1); (b) mantiene una especificación por resultado y convierte esos flujos en «crear otro resultado reutilizando lo válido»
+   * - Recomendación
+     - (b), porque conserva la especificación única por resultado de BR-55 (1); la experiencia del Usuario puede ser la misma
+   * - Actividades condicionadas
+     - FR de UC-33 A7, UC-37 A4, UC-38 A3
+   * - Autoridad de aprobación
+     - Responsable; redacción: agente ``requirements``
+   * - Estado tras la 1.4.2
+     - Abierta (nueva)
+
+
+.. _analysis-domain-model-92-sintesis-para-d141-08:
+
+9.2 Síntesis para la decisión D141-08
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Insumo para la decisión D141-08 del :ref:`plan de continuidad, §14.2 <project-management-continuity-plan-14-2-decisiones-del-responsable>` (que no se modifica aquí). No es una aprobación en bloque: cada fila se decide por separado.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Pregunta
+     - Estado
+     - Conceptos
+     - Recomendación
+     - Cardinalidades e invariantes afectadas
+     - Consecuencia de decidirla
+   * - Q9
+     - Abierta (prioritaria)
+     - DC-10, DC-11, Q5
+     - Importación como operación con job
+     - RC-16, RC-19; IN-03 a IN-05
+     - Fija la identidad de lo aportado y la de UC-34 A6 y UC-38 A2
+   * - Q10
+     - Abierta
+     - DC-11, Dub Script
+     - Resultado derivado de una traducción
+     - RC-19, RC-38; IN-15
+     - Fija qué corrige UC-38 A1
+   * - Q11
+     - Resuelta en parte (prioritaria)
+     - DC-27, DC-26
+     - Conservar al menos las revisiones con derivados; marcar derivados y regenerar a petición
+     - RC-37, RC-38; IN-14
+     - DC-27 cualificable; alcance de IN-14 y de ``G-07``
+   * - Q12
+     - Abierta
+     - Workflow (descartado), DC-14, DC-17
+     - Peticiones por selección y perfil de procesamiento; sin secuencias nombradas
+     - — (sin relación nueva)
+     - UC-18 A10 y dos flujos (trazabilidad, §13.4); Workflow sigue descartado
+   * - Q13
+     - Resuelta en parte (prioritaria)
+     - DC-28, DC-21
+     - Aviso previo de toda salida a un tercero; equipos vinculados tras D-28
+     - RC-39 (candidata)
+     - DC-28 cualificable solo con un caso de uso
+   * - Q14
+     - Abierta
+     - DC-12, DC-08
+     - Disponibilidad de recursos para el envío (transitoria) e incompatibilidad (permanente)
+     - — ; IN-10
+     - Lista de recursos de BR-46; SUP-P10
+   * - Q15
+     - Abierta
+     - DC-10, DC-20
+     - Aplazar hasta D-28
+     - —
+     - Alcance de C12
+   * - Q16
+     - Abierta
+     - Glossary, DC-22
+     - Dos términos: glosario terminológico (configuración) y lista de términos extraídos (resultado)
+     - —
+     - Un concepto candidato posible; ``C-05``, ``F-03``
+   * - Q17
+     - Abierta, condicionada por D141-01
+     - DC-01; C19
+     - Después de D141-01
+     - —
+     - Contrato de C19
+   * - Q18
+     - Abierta (nueva)
+     - DC-27, DC-26, DC-11
+     - Resultado distinto que reutiliza lo válido
+     - RC-37; IN-14, IN-15
+     - Redacción de UC-33 A7, UC-37 A4, UC-38 A3 y de BR-55 (1)
+
+**Conclusión.** Q9, Q11 y Q13 siguen siendo las que condicionan la reconciliación de UC-33 a UC-40 (plan de continuidad, §14.2); Q11 y Q13 quedan acotadas por BR-55 (1), BR-55 (4) y BR-53. Q18 se suma a ellas porque afecta a los mismos flujos de UC-33, UC-37 y UC-38.
 
 .. _analysis-domain-model-10-reconciliacion-de-la-1-4-1:
 
@@ -2235,3 +2997,55 @@ Métricas del §148 de la instrucción. El crecimiento del modelo no es un indic
      - 3
      - 4
      - §7.4
+
+.. _analysis-domain-model-11-reconciliacion-de-la-1-4-2:
+
+11. Reconciliación de la 1.4.2: poblaciones
+-------------------------------------------
+
+La 1.4.2 (§127 a §132) precisa contratos y prepara decisiones; no hace crecer el modelo. Las cifras «antes» son las de la 1.4.1 (§10).
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Población
+     - Antes (1.4.1)
+     - Después (1.4.2)
+     - Detalle
+   * - Conceptos con contrato
+     - 28 (20 cualificados, 8 candidatos)
+     - 28 (20 cualificados, 8 candidatos)
+     - Ninguno nuevo ni cambiado de estado; DC-26 a DC-28 precisados (§2.12 a §2.14; §4.22)
+   * - Descartes revisados con evidencia nueva
+     - —
+     - 2 (*Workflow*, *Attempt*)
+     - Preservados (§2.15): ``Task`` de SmolChat es un preset copiado al usarse
+   * - Relaciones
+     - 39 (18 conocidas, 9 inferidas, 12 candidatas)
+     - 39 (sin cambio de clase)
+     - RC-36 conserva el extremo pendiente con su forma por operación (§2.12)
+   * - Cardinalidades pendientes
+     - 10
+     - 10
+     - Sin cambio
+   * - Invariantes
+     - 16 (13 y 3 candidatas)
+     - 16
+     - Sin cambio; IN-14 recibe soporte parcial de BR-55 (4) y BR-53 (Q11)
+   * - Modelos de estados
+     - 4
+     - 4
+     - Sin cambio
+   * - Preguntas del modelo
+     - 17 abiertas (Q1 a Q17)
+     - 18 abiertas (Q1 a Q18), de ellas 2 resueltas en parte (Q11, Q13)
+     - Q18 nueva (§2.13); ninguna se cierra
+   * - Ambigüedades
+     - 19 (3 abiertas)
+     - 19 (3 abiertas)
+     - Sin cambio
+   * - Vistas
+     - 4
+     - 4
+     - Sin cambio: la precisión de DC-26 a DC-28 no altera ningún diagrama
