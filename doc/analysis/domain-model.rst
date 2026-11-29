@@ -5,7 +5,7 @@ Modelo conceptual del dominio
 =============================
 
 :Responsabilidad: los conceptos del dominio de ehangor —qué representan, qué responsabilidad tienen, cómo se relacionan, qué los restringe y qué necesidades explican—, sin atributos técnicos, tipos, tablas ni clases de implementación. El significado de cada término lo fija el :ref:`diccionario del dominio <analysis-domain-dictionary>`; los cambios de estado, los :ref:`modelos de comportamiento <analysis-behavior-models>`.
-:Estado: nuevo en la instrucción ehangor 1.0.0 (§42); **reconstruido en la 1.4.0** (§75 a §87) con la técnica de modelado de conceptos (BABOK v3, 10.11) a partir de la visión 2.0, las necesidades, los procesos, las capacidades, las reglas, los casos de uso, el producto actual y las referencias. Cada concepto tiene contrato y estado de cualificación; los candidatos de la 1.4.0 (§77) se evalúan uno a uno; el diagrama Mermaid se sustituye por tres vistas en PlantUML. Nada de lo nuevo está aprobado: los conceptos cualificados lo están por la evidencia que citan, no por una decisión del Responsable sobre este modelo.
+:Estado: nuevo en la instrucción ehangor 1.0.0 (§42); **reconstruido en la 1.4.0** (§75 a §87) con la técnica de modelado de conceptos (BABOK v3, 10.11) a partir de la visión 2.0, las necesidades, los procesos, las capacidades, las reglas, los casos de uso, el producto actual y las referencias. Cada concepto tiene contrato y estado de cualificación; los candidatos de la 1.4.0 (§77) se evalúan uno a uno; el diagrama Mermaid se sustituye por tres vistas en PlantUML. Nada de lo nuevo está aprobado: los conceptos cualificados lo están por la evidencia que citan, no por una decisión del Responsable sobre este modelo. **Revisado en la 1.4.1** (§111 a §116 y dimensión conceptual del §42) con los análisis de :doc:`VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>`, :doc:`reproducción multimedia </knowledge-base/research/multimedia-playback-analysis>`, :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>` y :doc:`cualificación de inferencia </knowledge-base/research/inference-qualification-analysis>`, los hallazgos aún no integrados de inferencia en dispositivo, multiplataforma y análisis funcional, y el código de ``ehangor/`` en ``c933494``: se evalúan los 33 candidatos del §112 y los 15 productos del §42 (§2.5 a §2.10), se añaden tres conceptos candidatos (DC-26 a DC-28), seis relaciones y tres invariantes candidatas, y las preguntas Q9 a Q17; ningún concepto existente se elimina y ninguna pregunta Q1 a Q8 se da por resuelta (§10).
 
 ----
 
@@ -195,10 +195,28 @@ Estados de cualificación: **cualificado** (definición, diferencias y evidencia
      - Candidato
      - Diseño §18.3; BR-55 (4)
      - Ausente
+   * - DC-26
+     - Segmento
+     - ``segment``
+     - Candidato (1.4.1)
+     - UC-33 (objetivo aceptado: «con segmentos»); UC-33 A5, A7; UC-34 A4; UC-37 A4; UC-38 A3 (propuestos)
+     - Ausente
+   * - DC-27
+     - Revisión de un resultado
+     - ``output revision``
+     - Candidato (1.4.1)
+     - UC-33 A6, A7; UC-34 A4, A7; UC-36 A2 a A4 (propuestos); candidato ``G-07``
+     - Ausente
+   * - DC-28
+     - Destino de ejecución
+     - ``execution target``
+     - Candidato (1.4.1)
+     - BR-55 (1) y (2) (dispositivo como condición de la ejecución); UC-34 A5 (propuesto); NEED-07, NEED-11
+     - Ausente
 
 **Pendientes** (sin contrato hasta que haya información): *historial* (UC-22 y UC-40 lo nombran; ninguna regla lo define; el análisis §12.1 dice que «la cola no es un historial»), *medio local* (UC-40 admite como elemento un medio local que no tiene media key ni procede de un job: no hay identidad definida) y *anotación del usuario* (etiquetas o favoritos, escenario E8: sin evidencia en ehangor).
 
-**Población:** 25 conceptos con contrato (20 cualificados y 5 candidatos), 3 pendientes y 12 términos candidatos descartados como conceptos del dominio (§2.2).
+**Población:** 28 conceptos con contrato (20 cualificados y 8 candidatos), 3 pendientes y 12 términos candidatos descartados como conceptos del dominio en la 1.4.0 (§2.2). En la 1.4.0 eran 25 con contrato (20 y 5); la 1.4.1 añade DC-26 a DC-28 (§2.5) y la disposición de los demás candidatos del §112 está en el §2.5: no se cuentan como conceptos los que quedan como atributo, especialización, representación o descartados.
 
 .. _analysis-domain-model-22-evaluacion-de-los-candidatos-de-la-1-4-0:
 
@@ -460,12 +478,522 @@ La lista de la 1.4.0 no es un modelo obligatorio. Cada candidato se contrasta co
      - Descartado como concepto del dominio
      - Término de la ejecución; el vocabulario prohíbe usarlo por resultado
 
+.. _analysis-domain-model-25-candidatos-de-la-1-4-1:
+
+2.5 Evaluación de los candidatos de la 1.4.1 (§112)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Cada candidato se contrasta con el modelo vigente y con la evidencia de ehangor; las referencias externas solo prueban que un concepto **puede** existir o cómo falla cuando falta, nunca que ehangor lo necesite (§111). Disposiciones: *cualificado* o *candidato* (concepto con contrato), *atributo* (valor que describe a otro concepto), *especialización* (subtipo de un concepto existente sin responsabilidad propia distinta de su operación), *representación* (forma o formato de algo que ya tiene concepto), *descartado* (no es del dominio del Usuario o no tiene evidencia), *pendiente* (falta una decisión). Cardinalidad con la clase del §5: conocida, inferida, candidata o pendiente. **Perspectiva:** *D* dominio del Usuario; *S* solución (diseño o técnica); *Q* calidad del producto (cualificación).
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Candidato (§112)
+     - Significado e identidad
+     - Responsabilidad
+     - Persp.
+     - Necesidad y evidencia
+     - Relaciones, cardinalidad, invariantes y estados
+     - Preguntas
+     - Disposición
+   * - ``Media``
+     - Contenido (DC-01); identidad: ``media key``
+     - Identidad estable de la obra
+     - D
+     - Sin cambio; el escenario del §4 de la instrucción («obtener o incorporar») refuerza Q5
+     - RC-01, RC-18, RC-19, RC-24 (sin cambio)
+     - Q5, Q9
+     - **Cualificado** (preservado)
+   * - ``Audio Track``
+     - Secuencia de audio de un medio con un idioma y un origen (original, generada, aportada); identidad: posición o idioma dentro de un resultado multimedia (inferido)
+     - Ninguna propia: la elección de pista ya es un atributo de la petición («idioma de la pista de audio», vocabulario §1.2) y la pista producida es un resultado
+     - D
+     - UC-38 A2, A4, A7 (propuestos); C19 (candidata); reproducción PB-07 y PB-08
+     - La pista **producida** es la especialización *pista de voz* o *pista doblada* (§4.23); la pista **contenida** en un archivo es parte de un resultado multimedia; ningún estado
+     - Q17 (pista elegida al reproducir)
+     - **Representación** (pista contenida) y **especialización** (pista producida)
+   * - ``Subtitle Track``
+     - Subtítulos de un idioma, generados (UC-36), obtenidos del sitio (UC-24) o incorporados como pista a un medio (UC-36 A6)
+     - La de los subtítulos como resultado: texto sincronizado con límites de lectura
+     - D
+     - UC-36 (objetivo aceptado), UC-24
+     - Subtítulos generados: especialización de Resultado derivado (RC-20); obtenidos: información complementaria (DC-10); incorporados: un resultado multimedia **nuevo** (UC-36 A6) en el que la pista es representación
+     - Q2
+     - **Especialización** (generados); **representación** (pista incorporada)
+   * - ``Language``
+     - Idioma hablado, de destino, de una pista o de unos subtítulos; valor de una clasificación abierta, sin ciclo de vida
+     - Formar parte de la especificación cuando cambia el resultado (BR-55 (1): «idioma de destino»)
+     - D
+     - Vocabulario §1.2; UC-33 A3 (detectado), UC-34
+     - Atributo de Petición, Transcripción, Traducción, Subtítulos y pistas; el idioma **detectado** frente al **declarado** es procedencia del atributo (UC-33 A3)
+     - —
+     - **Atributo**
+   * - ``Transcript``
+     - Texto hablado de un medio, con segmentos y, si se conocen, marcas de tiempo; identidad: la del resultado (DC-10)
+     - Ser la base consultable, corregible y reutilizable de traducciones, subtítulos, resúmenes y voz, sin depender del doblaje (§39)
+     - D
+     - UC-33 (objetivo aceptado); VBP-01 (útil sin doblaje ni tiempos)
+     - Especialización de Resultado derivado por la operación *transcribir* (§4.23); se compone de segmentos (RC-35); revisiones (RC-37); formas de procedencia: generada, obtenida del sitio (información complementaria, UC-24), importada (Q9) y revisada (DC-27); IN-16
+     - Q9, Q11
+     - **Especialización** de DC-11
+   * - ``Translation``
+     - Texto en otro idioma derivado de una transcripción, unos subtítulos o un texto, con un propósito (técnica, estudio, doblaje)
+     - Conservar el significado según su propósito sin sustituir a otra traducción (§40, §41)
+     - D
+     - UC-34 (objetivo aceptado); VBP-03, VBP-05
+     - Especialización de Resultado derivado por la operación *traducir*; deriva de una revisión de su entrada (RC-38); varias por (entrada, idioma, propósito) coexisten (IN-15); el **propósito** es atributo de la especificación (propuesta del análisis funcional; BR-55 (1))
+     - Q10, Q16
+     - **Especialización** de DC-11
+   * - ``Summary``
+     - Síntesis del contenido hablado, general o por secciones
+     - La de todo resultado derivado
+     - D
+     - UC-35 (objetivo aceptado)
+     - Especialización por la operación *resumir*; deriva de una transcripción o traducción (RC-19)
+     - —
+     - **Especialización** de DC-11
+   * - ``Glossary``
+     - Dos sentidos: (a) criterio terminológico del Usuario que condiciona una traducción; (b) lista de términos extraída del contenido (candidatos ``C-05``, ``F-03``)
+     - (a) Fijar la terminología de una traducción; (b) la de un resultado derivado
+     - D
+     - (a) VBP-06 (glosario por proyecto, el manual prevalece); §40 de la instrucción. (b) Sin caso de uso
+     - (a) Si cambia el resultado, es atributo de la especificación de traducción (BR-55 (1)); (b) sería especialización de DC-11
+     - Q16
+     - **Pendiente** (Q16)
+   * - ``Segment``
+     - Parte con identidad estable de un resultado textual o temporal (intervalo, texto, hablante)
+     - Ser la unidad de corrección, regeneración y reanudación, y de correspondencia entre productos de un mismo contenido
+     - D
+     - UC-33 (objetivo aceptado: «con segmentos»); UC-33 A5, A7; UC-34 A4; UC-37 A4; UC-38 A3 (propuestos); VBP: ``id`` estable compartido (§17 del análisis)
+     - RC-35, RC-36; IN-16; sin estados (la validez es de sus derivados, IN-14)
+     - Q11
+     - **Candidato** (DC-26)
+   * - ``Timestamp``
+     - Instante o intervalo en la línea de tiempo del medio
+     - Ninguna propia
+     - D
+     - UC-33, UC-36; UC-34 A3 (texto sin tiempos)
+     - Atributo del segmento; «temporizada» es atributo de la transcripción; cada operación declara si lo exige (IN-16)
+     - —
+     - **Atributo**
+   * - ``Speaker``
+     - Etiqueta de quién habla en un segmento, sin identidad entre contenidos
+     - Ninguna propia
+     - D
+     - UC-33 A4 (propuesto); VBP-15
+     - Atributo del segmento; **no** es una Voz (contraejemplo de DC-24)
+     - —
+     - **Atributo**
+   * - ``Chapter``
+     - Intervalo con nombre de un contenido: publicado por el sitio o identificado al procesar
+     - Ninguna distinta de la del segmento o del resultado que lo contiene
+     - D
+     - UC-35 A2 (propuesto); candidato ``F-02``; reproducción (navegación)
+     - Publicado: información complementaria (DC-10); identificado: parte de un resultado derivado. Requiere marca temporal para navegar
+     - —
+     - **Atributo** o parte de un resultado
+   * - ``Voice``
+     - Voz reutilizable, predefinida o diseñada por atributos, con su modelo (DC-24)
+     - Generar voz coherente entre peticiones
+     - D
+     - UC-43 (candidato); UC-43 A2: no utilizable si su modelo no está disponible
+     - RC-33; nueva RC-40 (Voz requiere Modelo de inferencia, candidata); sin estados (pendiente)
+     - Q4 (si se acepta UC-42 la voz elegida es dato del proyecto)
+     - **Candidato** (DC-24, preservado)
+   * - ``Voice Reference``
+     - Grabación que condiciona un modelo para imitar una voz
+     - Solo tiene sentido en la clonación
+     - D
+     - La clonación está fuera del dominio (visión, exclusión ``7dc9842``; UC-37, UC-43); VBP-16
+     - —
+     - Si el Responsable reabriera la clonación, exigiría consentimiento y derechos (VBP §7.2)
+     - **Descartado** (fuera del dominio por la visión)
+   * - ``Generated Speech``
+     - Audio hablado producido a partir de un texto con una voz
+     - La de todo resultado derivado
+     - D
+     - UC-37 (objetivo aceptado)
+     - Especialización por la operación *generar voz*; los fragmentos por segmento son resultados intermedios (DC-25) que se reutilizan si su especificación no cambió (UC-37 A3, A4)
+     - —
+     - **Especialización** de DC-11
+   * - ``Project``
+     - Contexto persistente de un procesamiento (DC-22); un proyecto general orientado a objetivos sigue sin evidencia
+     - Continuar, revisar y volver a ejecutar (UC-42)
+     - D
+     - UC-42 (candidato); VBP-10 confirma un contexto que **referencia** y no contiene
+     - RC-25 (cardinalidad pendiente); IN-07; §2.7
+     - Q4, Q16
+     - **Candidato** (DC-22, preservado); proyecto general **descartado** (preservado)
+   * - ``Collection``
+     - Agrupación con nombre y orden definida por el Usuario (DC-17)
+     - Organizar por un criterio propio sin mover nada
+     - D
+     - UC-40; ninguna evidencia nueva en ehangor
+     - RC-24; sin pertenencia exclusiva (§2.7)
+     - Q1, Q2, Q5
+     - **Cualificado** con alcance limitado (preservado)
+   * - ``Library``
+     - Vista de todo lo obtenido y producido
+     - Ninguna que no tengan Resultado, Contenido y la consulta
+     - S
+     - Buscar entre conferencias (escenario del §4, paso 16; candidato ``F-06``) es consulta de resultados, no un concepto
+     - —
+     - —
+     - **Descartado** (preservado)
+   * - ``Job``
+     - Trabajo persistido que realiza una petición (DC-08)
+     - Estado del trabajo, procedencia, intentos, propiedad
+     - D
+     - BR-14, BR-15, BR-19, BR-47; código (§2.8)
+     - Sin cambio; DV-03 abierta
+     - —
+     - **Cualificado** (preservado)
+   * - ``Execution``
+     - Realización concreta de la especificación de un job con sus condiciones (DC-21)
+     - Registrar las condiciones de cada realización (BR-55 (2)); **no** el avance recuperable (§2.8)
+     - D/S
+     - BR-55 (1) y (2); VBP-11, VBP-13
+     - RC-22; nueva RC-39 (ocurre en un destino); sin modelo de estados (la ejecución en curso es una dimensión ya separada)
+     - Q6, Q13
+     - **Candidato** (DC-21, reconsiderado su alcance)
+   * - ``Attempt``
+     - Reintento pedido por el Usuario (BR-15)
+     - Ninguna propia
+     - D
+     - Código: ``attempt_count`` (``ehangor/jobs/job.py``, l. 50); VBP-11 (solo tablas heredadas)
+     - Propiedad del job
+     - —
+     - **Descartado** como concepto; propiedad del job (preservado)
+   * - ``Workflow``
+     - Secuencia de operaciones definida por el Usuario
+     - —
+     - D (si existiera) / S (orquestación)
+     - Ninguna necesidad registrada (§2.9)
+     - —
+     - Q12
+     - **Descartado** (preservado); necesidad de repetir secuencias **pendiente** (Q12)
+   * - ``Result``
+     - Resultado (DC-10)
+     - Lo producido con propiedad y procedencia
+     - D
+     - Sin cambio
+     - Nuevas RC-37 y RC-38
+     - Q9, Q15
+     - **Cualificado** (preservado)
+   * - ``Revision``
+     - Versión conservada de un resultado editable o reprocesado; identidad: la del resultado y su posición en la sucesión (candidata)
+     - Conservar la versión anterior al corregir o reprocesar y ser la entrada exacta de lo que deriva de ella
+     - D
+     - UC-33 A6 («conserva la anterior»), A7; UC-34 A4, A7; UC-36 A2 a A4 (propuestos); ``G-07``. Contraejemplo: VBP-08 (contador de concurrencia, no historial)
+     - RC-37, RC-38; IN-14; sin estados propios (vigente o superada es relación, no estado)
+     - Q11
+     - **Candidato** (DC-27)
+   * - ``Provenance``
+     - De qué contenido, entradas, operación, especificación y origen procede un resultado (A-10)
+     - —
+     - D
+     - IN-05; BR-29; BR-55; §2.10
+     - Representada por relaciones (RC-11, RC-16, RC-19, RC-38) y por los atributos de origen; no tiene identidad propia
+     - Q7
+     - **Representación** por relaciones (sin concepto)
+   * - ``Model``
+     - Modelo de inferencia (DC-18)
+     - Formar parte de la especificación cuando cambia el resultado
+     - D
+     - UC-39; identidad precisada en el §4.18
+     - RC-23; nueva RC-40
+     - —
+     - **Cualificado** (preservado; identidad precisada)
+   * - ``Model Revision``
+     - Contenido inmutable de un modelo en un momento
+     - Ninguna separada: forma parte de la identidad del modelo
+     - D
+     - UC-39 A5 («otra versión se obtiene como modelo distinto»); revisiones por *commit* en VBP-18 y en la unidad de cualificación (§6 de esa investigación)
+     - Atributo de identidad de DC-18
+     - —
+     - **Atributo** (identidad de DC-18)
+   * - ``Qualification``
+     - Veredicto de que una combinación de modelo, runtime, hardware, configuración y actividad satisface criterios aprobados
+     - Ninguna en el dominio: es resultado de una comprobación (:ref:`dimensiones de estado <analysis-behavior-models-1-modelos-de-estados>`, §1.2) sobre una unidad con componentes de la solución
+     - Q/S
+     - Investigación de cualificación §6 y §10 (QF-09, QF-14); SUP-P10 (propuesto). Lo que ve el Usuario (UC-39: «compatibilidad») es una observación sobre el modelo
+     - —
+     - A-16 (homonimia con «cualificado» de este modelo)
+     - **Descartado** como concepto del dominio; término técnico (diccionario §1)
+   * - ``Runtime``
+     - Programa que ejecuta un modelo
+     - —
+     - S
+     - DC-18: «distinto de su runtime y su backend»; diseño §18.5
+     - —
+     - —
+     - **Descartado** (solución)
+   * - ``Device``
+     - Equipo físico con su hardware
+     - —
+     - S
+     - BR-55 (1): el dispositivo solo afecta a la ejecución; su identidad es un componente de la unidad de cualificación
+     - Lo que el Usuario distingue es **dónde** se procesa: Destino de ejecución
+     - Q13
+     - **Descartado** (solución); su sentido para el Usuario lo toma DC-28
+   * - ``Execution Target``
+     - Dónde ocurre una ejecución desde el punto de vista del Usuario: esta instalación, otro equipo propio vinculado o un proveedor externo
+     - Hacer visible y controlable qué información sale del equipo y dónde se procesa (§110)
+     - D
+     - UC-34 A5 (propuesto: «el texto sale del equipo hacia el proveedor elegido»); NEED-07, NEED-11; BR-55 (1)
+     - RC-39 (candidata)
+     - Q13
+     - **Candidato** (DC-28)
+   * - ``Hardware Capability``
+     - Lo que el equipo puede ejecutar (instrucciones, GPU, NPU, memoria total)
+     - —
+     - S
+     - Contexto «recursos del equipo» (disposición de *Resource*, §2.2)
+     - —
+     - —
+     - **Descartado** (solución; contexto)
+   * - ``Resource Availability``
+     - Memoria, almacenamiento, batería o temperatura disponibles ahora
+     - —
+     - S
+     - Condición calculada de admisión, como la elegibilidad (BR-46): no se guarda como estado
+     - Si falta, puede ser condición externa (DC-12) o incompatibilidad: Q14
+     - Q14
+     - **Descartado** como concepto; su efecto en el job, **pendiente** (Q14)
+
+**Resumen:** de 33 candidatos, 8 corresponden a conceptos vigentes que se preservan (Media, Collection, Job, Result, Model cualificados; Project, Execution, Voice candidatos), 3 son conceptos candidatos nuevos (Segment, Revision, Execution Target), 6 son especializaciones o representaciones de Resultado derivado (Audio Track, Subtitle Track, Transcript, Translation, Summary, Generated Speech), 4 son atributos (Language, Timestamp, Speaker, Model Revision), 1 es atributo o parte (Chapter), 1 es representación por relaciones (Provenance), 1 queda pendiente (Glossary), y 9 se descartan o se mantienen descartados (Library, Attempt, Workflow, Voice Reference, Qualification, Runtime, Device, Hardware Capability, Resource Availability); dentro de Project se preserva además el descarte del proyecto general.
+
+.. _analysis-domain-model-26-productos-de-informacion:
+
+2.6 Productos de información (§42)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Naturaleza conceptual de cada producto, sin convertir la tabla en un esquema de almacenamiento: dos productos pueden ser el mismo concepto con distinta operación o distinto propósito, y un formato de exportación no es un producto (BR-52). La propuesta del análisis funcional de la 1.4.1 (hallazgos del agente ``functional``, destinados al :doc:`modelo de capacidades </analysis/capabilities>`, §14, aún no integrados en esta rama) coincide en lo esencial; las diferencias se indican.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Producto (§42)
+     - Naturaleza
+     - Concepto vigente
+     - Fundamento
+   * - Source Media
+     - Concepto (contenido remoto) y resultado (archivo obtenido, multimedia principal)
+     - DC-01; DC-10
+     - BR-29 (tipos de resultado); el medio local sin job sigue pendiente (Q5)
+   * - Source Audio
+     - Resultado intermedio si se conserva con identidad para reutilizarse; si no, artefacto de ejecución (técnico)
+     - DC-25 (candidato)
+     - Preparar la entrada de una transcripción es decodificar (UC-33 paso 4; reproducción PB-12); VBP lo conserva y lo identifica por su resumen (§9.2 de ese análisis)
+   * - Original Transcript
+     - Especialización de resultado derivado (generada) o información complementaria (publicada por el sitio)
+     - DC-11 (transcripción, §4.23); DC-10
+     - UC-33; UC-24; UC-33 A2
+   * - Reviewed Transcript
+     - **Revisión** de una transcripción, no otro producto
+     - DC-27 (candidato)
+     - UC-33 A6: la corrección «crea una nueva revisión del resultado y conserva la anterior»
+   * - Translation
+     - Especialización de resultado derivado
+     - DC-11 (traducción, §4.23)
+     - UC-34
+   * - Technical Translation
+     - Valor del atributo *propósito* de una traducción
+     - DC-11 (traducción)
+     - §40 de la instrucción; propuesta funcional (propósito en BR-55 (1)); VBP: parámetros de la misma traducción
+   * - Subtitle Track
+     - Especialización (subtítulos generados) o representación (pista incorporada a un medio nuevo)
+     - DC-11; DC-10
+     - UC-36, UC-36 A6
+   * - Dub Script
+     - **Pendiente** (Q10): traducción con propósito *doblaje* que deriva de la transcripción, resultado derivado de otra traducción, o anotación de una traducción (VBP)
+     - DC-11 o atributo
+     - VBP-05 (anotación, no producto); propuesta funcional (deriva de una traducción)
+   * - Generated Speech
+     - Especialización de resultado derivado; fragmentos por segmento como resultados intermedios
+     - DC-11; DC-25
+     - UC-37; UC-37 A3, A4
+   * - Dubbed Audio Track
+     - Especialización de resultado derivado (pista de voz como resultado)
+     - DC-11
+     - UC-38 A7 (cada pista es un resultado del job)
+   * - Multilingual Media
+     - Resultado derivado compuesto (medio nuevo con pistas y subtítulos); el original no cambia
+     - DC-11
+     - UC-38 paso 6; UC-36 A6; el contenedor es formato (reproducción, §6)
+   * - Summary
+     - Especialización de resultado derivado
+     - DC-11
+     - UC-35
+   * - Glossary
+     - **Pendiente** (Q16): criterio de la especificación de traducción o resultado derivado sin caso de uso
+     - —
+     - VBP-06; candidatos ``C-05``, ``F-03``
+   * - Study Notes
+     - Especialización de resultado derivado sin caso de uso (candidato ``F-04``); puede ser un resumen con otro propósito
+     - DC-11
+     - El análisis funcional la propone como valor de atributo; aquí no se decide entre operación propia y propósito del resumen hasta que exista un caso de uso
+   * - Semantic Index
+     - No es producto del Usuario: mecanismo de búsqueda (técnico)
+     - —
+     - La necesidad es **buscar** entre resultados (``F-06``); el índice es una forma de satisfacerla
+
+**Población del §42:** 1 concepto con resultado (Source Media), 9 especializaciones o variantes de Resultado derivado (Original Transcript, Translation, Technical Translation como valor de atributo, Subtitle Track, Generated Speech, Dubbed Audio Track, Multilingual Media, Summary, Study Notes), 1 intermedio o artefacto (Source Audio), 1 revisión (Reviewed Transcript), 2 pendientes (Dub Script, Glossary) y 1 técnico (Semantic Index).
+
+.. _analysis-domain-model-27-project-y-collection:
+
+2.7 Project y Collection (§113)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - ¿Project representa…? (§113)
+     - Evidencia en ehangor
+     - Lo atiende
+   * - Agrupación de contenidos
+     - UC-40 (aceptado)
+     - Colección (DC-17), no el proyecto
+   * - Contexto de trabajo
+     - UC-42 (candidato): entradas, preferencias, borradores, voz elegida, jobs enlazados
+     - Proyecto de procesamiento (DC-22, candidato)
+   * - Propósito persistente
+     - Ninguna regla ni caso de uso
+     - Nada (proyecto general descartado, §2.2)
+   * - Conjunto de productos derivados
+     - BR-55; RC-19
+     - La derivación y las revisiones (RC-19, RC-38); una colección puede referenciar resultados (RC-24)
+   * - Organización de múltiples trabajos
+     - UC-42 paso 5 («cada ejecución es un job enlazado al proyecto»)
+     - RC-25 (candidata); la cola sigue siendo la única que contiene jobs (RC-12)
+   * - Contexto de traducción
+     - Ninguna en ehangor; VBP-06 (glosario por proyecto)
+     - **Pendiente** (Q16): preferencia del proyecto o elemento reutilizable propio
+   * - Contexto de estudio
+     - Ejemplo de DC-17 («material del curso»); escenario del §4
+     - Colección más resultados derivados; ningún concepto nuevo
+
+**Collection** es agrupación bajo un criterio del Usuario (UC-40). **Ninguna pertenencia es exclusiva**: el modelo no impone que un contenido o un resultado esté en una sola colección ni en un solo proyecto; la cardinalidad del lado del elemento sigue **pendiente** en RC-24 (Q1) y en RC-25. No se modela relación directa entre proyecto y colección: ninguna regla ni caso de uso la pide. Un curso con varias conferencias se atiende con una colección (organizar) y, si UC-42 se acepta, con uno o varios proyectos (continuar el procesamiento); si un proyecto abarca varias entradas es parte de Q4.
+
+.. _analysis-domain-model-28-job-ejecucion-e-intento:
+
+2.8 Job, ejecución e intento (§114)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Las hipótesis del §114 se contrastan con el dominio vigente, con el código y con VoiceBlueprintPro.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Hipótesis (§114)
+     - Dominio vigente
+     - Código de ehangor (``c933494``)
+     - VoiceBlueprintPro
+     - Conclusión
+   * - «Un trabajo representa una actividad solicitada»
+     - Lo solicitado es la **Petición** (DC-06); el **Job** (DC-08) es el trabajo persistido que la realiza (RC-04)
+     - ``Job`` lleva la petición como ``url`` y ``download_options`` fijadas al encolar (``ehangor/jobs/job.py``, l. 32 a 57; BR-33)
+     - Pedido inmutable ``request.json`` del doblaje en el teléfono, con modelos fijados por SHA-256 (VBP-13)
+     - El «pedido inmutable» de VBP ya existe en ehangor como Petición con opciones fijadas al encolar (IN-09) y especificación de BR-55 (1): **ningún concepto nuevo**
+   * - «Una ejecución representa su realización concreta»
+     - DC-21 candidato; BR-55 (2): ejecuciones distintas de la misma especificación
+     - Ninguna clase; la realización es el periodo ``RUNNING``; la recuperación vuelve a ``PENDING`` sin gastar intento (``recover_from_interruption``, l. 230 a 245)
+     - Sin concepto; cada render es una tarea nueva y nada registra dispositivo, motor ni versión (VBP-11)
+     - La ejecución sigue **candidata** y su responsabilidad se reduce a registrar **condiciones** (destino, runtime, backend, versión) que BR-55 (1) excluye de la especificación
+   * - «Un intento es una unidad de repetición o recuperación»
+     - Propiedad del job; solo el reintento del Usuario cuenta (BR-15)
+     - ``attempt_count`` (l. 50) solo crece en ``retry`` (l. 111 a 125)
+     - Sin intentos en el código vivo; tablas heredadas sin uso (VBP-11)
+     - **Descartado** como concepto (preservado)
+   * - Avance recuperable (checkpoint)
+     - Recuperación (BR-19); resultados intermedios (DC-25); reutilización (BR-55 (4))
+     - ``retry`` conserva «el formato elegido y su carpeta de parciales, para reanudar» (docstring, l. 112 a 115): el avance de la obtención pertenece al **job**, no a una ejecución
+     - ``checkpoint.json`` por etapa y segmento; un cambio de modelo o la retirada de la licencia bloquea incluso lo guardado (VBP-13, PT)
+     - El avance recuperable **no** es un concepto: son los resultados intermedios y los segmentos con evidencia válida **para la especificación vigente** (UC-33 A5, UC-37 A3, UC-38 A6). Lo confirma VBP: la validez depende de la especificación y de la autorización (BR-55 (4))
+
+**Efecto:** Q6 se acota (el avance de la obtención no necesita la ejecución; queda por decidir si se registran sus condiciones), DV-05 sigue abierta y B-04 (``CANCELLATION_REQUESTED``) no cambia. No se modifica ningún modelo de estados.
+
+.. _analysis-domain-model-29-workflow:
+
+2.9 Workflow (§115)
+~~~~~~~~~~~~~~~~~~~
+
+**Necesidad funcional.** Ninguna necesidad, regla ni caso de uso de ehangor pide **definir, conservar o repetir** una secuencia de operaciones elegida por el Usuario. Lo que existe: (1) operaciones con entradas que son resultados de otras (RC-19), por lo que encadenar es pedir sobre un resultado; (2) UC-38 como operación compuesta fija, que se declara «no un diseñador genérico de flujos de trabajo»; (3) UC-35 A1 crea la transcripción que le falta como resultado reutilizable; (4) los perfiles de descarga (DC-14) ya son una forma aprobada de **repetir preferencias** sin repetir una secuencia. El escenario del §4 de la instrucción (las mismas operaciones para cada conferencia de un curso) es un escenario de investigación, no una necesidad registrada; sí plantea la pregunta Q12.
+
+**Workflow del usuario frente a orquestación interna.** El orden en que el producto realiza las etapas de una operación compuesta (extraer, transcribir, traducir, sintetizar, mezclar) es diseño (diseño §18.3) y no concepto del dominio. Un *workflow del usuario* solo existiría si el Usuario nombrara y reutilizara una secuencia (alternativa (d) de Q12). **Disposición:** descartado como concepto (preservado); Q12 registra las alternativas sin motor de flujos.
+
+.. _analysis-domain-model-210-productos-revision-y-procedencia:
+
+2.10 Productos, revisión y procedencia (§116)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Cada propiedad se justifica por la **calidad** (saber con qué se produjo un resultado), la **continuidad** (reanudar y reutilizar sin repetir) o la **confiabilidad** (no sustituir un producto por otro); no se añade registro administrativo que no sirva a una de las tres.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Propiedad (§116)
+     - Representación en el modelo
+     - Suficiencia
+     - Justificación
+   * - Dependencia entre resultados
+     - RC-19; en el nivel de segmento, RC-36 (candidata)
+     - Suficiente para el resultado; el segmento es candidato
+     - Continuidad: regenerar solo lo afectado (UC-38 A1, A3)
+   * - Revisión
+     - DC-27, RC-37 (candidatos)
+     - Candidata; falta decidir conservación (Q11)
+     - Confiabilidad: corregir sin perder la versión de la que derivan otros
+   * - Identidad
+     - DC-10 (job más clave del resultado); revisión dentro del resultado
+     - **Insuficiente** para lo importado sin job (Q9, Q5) y para otra instalación (Q15)
+     - Continuidad
+   * - Procedencia
+     - RC-11, RC-16, RC-19, RC-38 y el origen (generado, obtenido, importado, revisado por el Usuario); condiciones en la ejecución (RC-22, RC-39)
+     - Suficiente con los candidatos; contenido mínimo abajo
+     - Calidad
+   * - Validez
+     - Condiciones de reutilización de BR-55 (4)
+     - Suficiente (aprobada en su orientación)
+     - Confiabilidad
+   * - Obsolescencia
+     - Un derivado de una revisión superada deja de ser reutilizable para la nueva sin borrarse (IN-14, candidata)
+     - Candidata
+     - Confiabilidad y continuidad
+   * - Regeneración
+     - Segmento (DC-26) y resultados intermedios (DC-25)
+     - Candidata
+     - Continuidad: «ejecutar solo las operaciones necesarias» (escenario, paso 20)
+   * - Reutilización
+     - BR-55 (4); UC-33 A1
+     - Suficiente
+     - Continuidad
+   * - Exportación
+     - Copia que no es resultado (BR-52)
+     - Suficiente
+     - —
+   * - Independencia del formato
+     - El formato es atributo de la especificación solo cuando lo pide la operación (BR-55 (1)); la exportación en otro formato es copia (UC-33 A8, UC-36 A5)
+     - Suficiente (inferido)
+     - Confiabilidad: la transcripción no cambia por exportarse como SRT o como texto
+   * - Portabilidad entre dispositivos
+     - La identidad de la petición tiene parte portable (BR-32); la del resultado depende del job y de la instalación; el intercambio (UC-22, UC-23) no trae resultados
+     - **Insuficiente** (Q15)
+     - Continuidad (escenario, paso 19)
+
+**Contenido mínimo de la procedencia de un resultado derivado** (propuesta; amplía IN-05 sin regla nueva): las entradas con su identidad **y su revisión**; la operación; la especificación (incluidos modelo y revisión del modelo cuando cambian el resultado, BR-55 (1)); el origen (generado, obtenido del sitio, importado o corregido por el Usuario); y, si la ejecución se cualifica, el destino de ejecución. No forman parte: quién pulsó qué, tiempos de cada etapa, ni registros de actividad (que BR-49 permite suprimir en modo privado).
+
 .. _analysis-domain-model-3-ambiguedades:
 
 3. Ambigüedades
 ---------------
 
-A-01 a A-05 son las de la 1.0.0 y conservan su texto; A-06 a A-15 son de la 1.4.0. El tratamiento terminológico de cada término (sinónimos, polisémicos, heredados) está en el :ref:`diccionario, §4 <analysis-domain-dictionary-4-sinonimos-polisemia-y-ambiguedades>`.
+A-01 a A-05 son las de la 1.0.0 y conservan su texto; A-06 a A-15 son de la 1.4.0; A-16 a A-19, de la 1.4.1. El tratamiento terminológico de cada término (sinónimos, polisémicos, heredados) está en el :ref:`diccionario, §4 <analysis-domain-dictionary-4-sinonimos-polisemia-y-ambiguedades>`.
 
 .. list-table::
    :header-rows: 1
@@ -535,6 +1063,22 @@ A-01 a A-05 son las de la 1.0.0 y conservan su texto; A-06 a A-15 son de la 1.4.
      - proceso
      - Proceso de negocio (P1 a P6), proceso del sistema operativo (árbol de procesos) y procesamiento (operaciones de transformación)
      - Resuelta en el diccionario
+   * - A-16
+     - cualificación / cualificado
+     - Estado de cualificación de un concepto de este modelo (§2.1); veredicto de cualificación de inferencia sobre una unidad modelo–runtime–hardware–configuración–actividad (investigación de cualificación, §10; ``QUALIFIED``); ``QUALIFIED`` de las referencias de ehangor («aplicabilidad evaluada»); *device qualification* del vocabulario §1.3 (técnico)
+     - Resuelta en el diccionario: en el dominio «cualificado» solo califica conceptos; el veredicto se nombra siempre «veredicto de cualificación de inferencia» (QF-14)
+   * - A-17
+     - segmento
+     - Segmento de un resultado (DC-26), ventana o fragmento de procesamiento (técnico, sin identidad para el Usuario), segmento de subtítulo (línea de presentación) y segmento de doblaje (unidad de producción)
+     - Resuelta en el diccionario: sin calificar, «segmento» es el del resultado; los demás se califican
+   * - A-18
+     - pista
+     - Pista contenida en un archivo multimedia (representación) frente a pista producida como resultado (pista de voz, pista doblada)
+     - Resuelta en el diccionario (§2.5)
+   * - A-19
+     - revisión
+     - Revisión de un resultado (DC-27), revisión de un modelo (identidad de DC-18), revisión de contexto de un perfil de acceso (DC-15) y «revisión del guion» como acción del Usuario; en VoiceBlueprintPro, contador de concurrencia (``segments_rev``)
+     - Resuelta en el diccionario: siempre calificada
 
 .. _analysis-domain-model-4-contratos-de-concepto:
 
@@ -839,15 +1383,15 @@ Campos del §80 de la 1.4.0. Las relaciones (RC) e invariantes (IN) se detallan 
 - **Propósito:** elegir con qué se procesa conociendo compatibilidad, tamaño y licencia (UC-39, NEED-07).
 - **Responsabilidad:** formar parte de la especificación cuando cambia el resultado (BR-55 (1)).
 - **Contexto:** P5.
-- **Identidad:** nombre y versión (inferido).
-- **Relaciones:** RC-23.
+- **Identidad:** nombre y versión (inferido). **Precisión de la 1.4.1:** la versión es una revisión inmutable de su contenido (UC-39 A5: «otra versión se obtiene como modelo distinto»; revisiones por *commit* y resumen de los archivos en VoiceBlueprintPro, VBP-18, y en la unidad de cualificación); los archivos auxiliares que el modelo necesita (tokenizer, vocoder, datos de fonemización) forman parte de él y pueden tener licencias propias (hallazgos de inferencia INF-03, INF-07, propuesta). La revisión es atributo de identidad, no concepto (§2.5).
+- **Relaciones:** RC-23, RC-40.
 - **Restricciones:** distinto de su runtime y su backend.
 - **Invariantes:** —
 - **Ejemplos:** un modelo de reconocimiento del habla.
 - **Contraejemplos:** el runtime que lo ejecuta; una dependencia del producto (UC-27).
-- **Diferencias:** con la voz (candidato) y con las dependencias.
+- **Diferencias:** con la voz (candidato) y con las dependencias; con el veredicto de cualificación de inferencia, que no es un estado del modelo (A-16).
 - **Evidencia:** UC-39; vocabulario §1.3.
-- **Estado:** cualificado.
+- **Estado:** cualificado. Sin modelo de estados: de los once términos de estado del §84 de la 1.4.1 solo «instalado» es condición del dominio y no tiene condiciones intermedias que las reglas distingan (hallazgos de inferencia, §11.2); el modelo de comportamiento no cambia.
 
 4.19 DC-19 Acceso comercial (``access``)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -915,10 +1459,10 @@ Campos del §80 de la 1.4.0. Las relaciones (RC) e invariantes (IN) se detallan 
      - Pendiente
      - Propia (vocabulario §1.3)
    * - Relaciones
-     - RC-22, RC-23
+     - RC-22, RC-23, RC-39
      - RC-25
      - RC-25, RC-34
-     - RC-33
+     - RC-33, RC-40
      - RC-21
    * - Contraejemplo
      - Un intento (contador de reintentos del User)
@@ -933,11 +1477,115 @@ Campos del §80 de la 1.4.0. Las relaciones (RC) e invariantes (IN) se detallan 
      - UC-43
      - Diseño §18.3; BR-55 (4)
    * - Motivo del estado
-     - Aprobada solo la orientación; sin regla para la obtención; el vocabulario la define con «intentos» (DV-05)
+     - Aprobada solo la orientación; sin regla para la obtención; el vocabulario la define con «intentos» (DV-05). 1.4.1: su responsabilidad se limita a las condiciones de la realización; el avance recuperable no es suyo (§2.8)
      - UC-42 candidato; puede cubrirse con UC-38 y UC-40 (Q4)
      - Solo en flujos propuestos o candidatos
      - UC-43 candidato
      - Solo en el diseño
+
+4.22 Candidatos de la 1.4.1 (DC-26 a DC-28)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Campo
+     - DC-26 Segmento (``segment``)
+     - DC-27 Revisión de un resultado (``output revision``)
+     - DC-28 Destino de ejecución (``execution target``)
+   * - Definición
+     - Parte con identidad estable de un resultado textual o temporal: texto, intervalo en el medio si se conoce y hablante si se distingue
+     - Versión conservada de un resultado que el Usuario corrige o reprocesa; la más reciente es la vigente
+     - Dónde ocurre una ejecución tal como lo distingue el Usuario: esta instalación, otro equipo propio vinculado o un proveedor externo
+   * - Propósito
+     - Corregir, regenerar y reanudar solo lo necesario, y hacer corresponder los productos de un mismo contenido
+     - Corregir sin perder la versión de la que derivan otros resultados
+     - Que el Usuario sepa y decida qué información sale del equipo y dónde se procesa (NEED-07, NEED-11)
+   * - Responsabilidad
+     - Unidad de corrección (UC-33 A6), de reproceso (A7, UC-34 A4), de regeneración (UC-37 A4, UC-38 A3) y de reanudación (UC-33 A5); clave de correspondencia entre productos
+     - Ser la entrada exacta de los resultados derivados (RC-38) y conservar la anterior (UC-33 A6)
+     - Ser una condición de la ejecución, nunca de la especificación (BR-55 (1))
+   * - Identidad
+     - Propia dentro de su resultado y estable entre revisiones (candidata)
+     - Identidad del resultado más su posición en la sucesión (candidata)
+     - Pendiente
+   * - Relaciones
+     - RC-35, RC-36
+     - RC-37, RC-38
+     - RC-39
+   * - Invariantes
+     - IN-16
+     - IN-14
+     - —
+   * - Contraejemplo
+     - Una ventana de audio de 30 s del procesamiento (técnica, A-17)
+     - Un contador de concurrencia (VBP-08); un borrador no publicado (DC-23)
+     - El backend o el hardware (solución); la instalación como lugar de estado (DC-20)
+   * - Diferencias
+     - Con la marca temporal (atributo) y con el capítulo (intervalo con nombre)
+     - Con el borrador (no publicado) y con una traducción de otro propósito (resultado distinto, IN-15)
+     - Con el dispositivo (descartado) y con la instalación, que puede ser destino pero también guarda estado
+   * - Evidencia
+     - UC-33 (objetivo aceptado); flujos propuestos citados; VBP (``id`` estable de segmento, PT)
+     - Flujos propuestos citados; ``G-07``; contraejemplo VBP-08
+     - BR-55 (1), (2); UC-34 A5 (propuesto); hallazgos de inferencia §10.4 (equipos vinculados, NEW_CANDIDATE como necesidad)
+   * - Motivo del estado
+     - Solo flujos alternativos propuestos le dan identidad estable
+     - Solo flujos propuestos
+     - Solo un flujo propuesto y una necesidad sin caso de uso; Q13
+
+4.23 Especializaciones de Resultado derivado por operación
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+No son conceptos con contrato propio: su identidad, propiedad y procedencia son las de todo resultado derivado (DC-11) y la operación (DC-07) las clasifica. Se nombran porque el Usuario las reconoce como productos (§39) y porque cada operación declara qué exige de sus entradas.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Especialización
+     - Operación
+     - Entradas
+     - Atributos propios
+     - Exige de sus entradas
+     - Caso de uso
+   * - Transcripción
+     - Transcribir
+     - Contenido o resultado multimedia
+     - Idioma (declarado o detectado), temporizada o no, hablantes
+     - —
+     - UC-33
+   * - Traducción
+     - Traducir
+     - Transcripción, subtítulos o texto (una revisión)
+     - Idioma de destino, propósito (propuesto)
+     - Nada (conserva los tiempos si existen)
+     - UC-34
+   * - Subtítulos
+     - Generar subtítulos
+     - Transcripción o traducción
+     - Idioma, formato
+     - Marcas temporales
+     - UC-36
+   * - Resumen
+     - Resumir
+     - Transcripción o traducción
+     - Idioma, alcance (general o por secciones)
+     - Nada (referencias a segmentos si existen)
+     - UC-35
+   * - Voz generada
+     - Generar voz
+     - Texto o texto temporizado
+     - Voz (DC-24), idioma
+     - Marcas temporales solo para ajustar a duración (UC-37 A2)
+     - UC-37
+   * - Pista doblada y medio multilingüe
+     - Doblar
+     - Contenido, traducción, voz generada, pista de fondo
+     - Idioma de la pista
+     - Marcas temporales
+     - UC-38
 
 .. _analysis-domain-model-5-relaciones:
 
@@ -1154,17 +1802,53 @@ Cada relación tiene un significado (§82). Cardinalidad (§83): **conocida** (r
      - Pendiente
      - Candidata
      - UC-33, UC-34 (corregir); UC-42
+   * - RC-35
+     - Resultado derivado *se compone de* Segmento
+     - Composición conceptual
+     - Resultado derivado 1 — \* Segmento
+     - Candidata
+     - UC-33 (objetivo: «con segmentos»); UC-36; un resumen puede no tener segmentos (de ahí \*)
+   * - RC-36
+     - Segmento *corresponde a* Segmento de una entrada
+     - Derivación
+     - Pendiente (los subtítulos pueden unir o dividir segmentos, UC-36 A3)
+     - Candidata
+     - UC-34 («conservando la segmentación»); UC-38 A1 (invalidar solo los segmentos afectados)
+   * - RC-37
+     - Revisión *es versión de* Resultado y *sucede a* la revisión anterior
+     - Composición y sucesión
+     - Resultado 1 — 1..\* Revisión; Revisión 0..1 — 0..1 anterior
+     - Candidata
+     - UC-33 A6 (nueva revisión, conserva la anterior); UC-34 A7
+   * - RC-38
+     - Resultado derivado *deriva de* una Revisión de cada entrada (precisa RC-19)
+     - Derivación
+     - Cada entrada resultado: 1 revisión; Revisión 1 — \* derivados
+     - Candidata
+     - BR-55 (4) («ninguna modificación lo invalidó»); UC-38 A1
+   * - RC-39
+     - Ejecución *ocurre en* Destino de ejecución
+     - Asociación
+     - Ejecución \* — 1 Destino
+     - Candidata
+     - BR-55 (1), (2); UC-34 A5
+   * - RC-40
+     - Voz *requiere* Modelo de inferencia
+     - Dependencia
+     - Voz \* — 1 Modelo
+     - Candidata
+     - UC-43 A2 (no utilizable sin su modelo); UC-43 (objetivo)
 
 RC-31 no se asigna: la relación del acceso comercial con la instalación, la aplicación o una cuenta depende de D-27 (Q8) y no se dibuja.
 
-**Población:** 33 relaciones: 18 conocidas (al menos en un extremo), 9 inferidas y 6 candidatas; 9 tienen una cardinalidad o un extremo pendiente (RC-09, RC-10, RC-24, RC-25, RC-28, RC-29, RC-30, RC-33, RC-34). Los diagramas no dibujan multiplicidad en un extremo pendiente.
+**Población:** 39 relaciones: 18 conocidas (al menos en un extremo), 9 inferidas y 12 candidatas; 10 tienen una cardinalidad o un extremo pendiente (RC-09, RC-10, RC-24, RC-25, RC-28, RC-29, RC-30, RC-33, RC-34, RC-36). En la 1.4.0 eran 33 (18, 9 y 6; 9 pendientes); la 1.4.1 añade RC-35 a RC-40, todas candidatas, y no cambia la clase de ninguna existente. Los diagramas no dibujan multiplicidad en un extremo pendiente.
 
 .. _analysis-domain-model-6-invariantes:
 
 6. Invariantes
 --------------
 
-Condiciones que el dominio debe mantener, cada una con su necesidad conceptual (§84). Una restricción de la implementación actual no se convierte en invariante (ver restricciones heredadas en el §8).
+Condiciones que el dominio debe mantener, cada una con su necesidad conceptual (§84). Una restricción de la implementación actual no se convierte en invariante (ver restricciones heredadas en el §8). IN-14 a IN-16 (1.4.1) son **candidatas**: se apoyan en flujos propuestos o en conceptos candidatos.
 
 .. list-table::
    :header-rows: 1
@@ -1240,13 +1924,30 @@ Condiciones que el dominio debe mantener, cada una con su necesidad conceptual (
      - Restricción de estado
      - La operación desatendida respeta las decisiones del Usuario
      - BR-42
+   * - IN-14
+     - Una nueva revisión no modifica la anterior ni los resultados derivados de ella; esos derivados dejan de ser reutilizables para la nueva revisión, pero no se borran (candidata)
+     - Preservación de identidad
+     - Corregir no destruye lo producido; reutilizar solo lo válido
+     - UC-33 A6; UC-38 A1; BR-55 (4); IN-11 (análoga); VBP-04 (PT)
+   * - IN-15
+     - Dos resultados derivados de la misma entrada con especificación distinta (otro idioma, otro propósito) coexisten; ninguno sustituye al otro sin petición explícita del Usuario (candidata)
+     - Condición de consistencia
+     - Una traducción para doblaje no reemplaza a la técnica (§41)
+     - BR-55 (1); BR-53 (reemplazar solo por petición explícita); propuesta funcional (propósito)
+   * - IN-16
+     - Una marca temporal o un hablante desconocidos no se inventan: un segmento sin ellos es válido, y la operación que los necesita lo declara como condición de su entrada (candidata)
+     - Condición de validez
+     - Una transcripción es útil sin tiempos (§39); un tiempo inventado falsearía subtítulos y doblaje
+     - UC-34 A3; §4.23; VBP-01 (tiempos ``None`` en lugar de 0)
+
+**Población:** 16 invariantes (13 de la 1.4.0 y 3 candidatas de la 1.4.1).
 
 .. _analysis-domain-model-7-vistas:
 
 7. Vistas del modelo
 --------------------
 
-La población (25 conceptos) no cabe en un diagrama legible. Hay tres vistas por necesidad de comprensión (§87), que comparten nombres, identidades y relaciones; no son contextos delimitados ni una decisión de arquitectura. Convenciones: línea continua, relación conocida o inferida; línea discontinua o concepto marcado «candidato», candidata; las cardinalidades solo aparecen donde son conocidas o inferidas. Los diagramas no tienen métodos, tipos técnicos, persistencia ni componentes.
+La población (28 conceptos) no cabe en un diagrama legible. Hay cuatro vistas (la cuarta, de la 1.4.1) por necesidad de comprensión (§87), que comparten nombres, identidades y relaciones; no son contextos delimitados ni una decisión de arquitectura. Convenciones: línea continua, relación conocida o inferida; línea discontinua o concepto marcado «candidato», candidata; las cardinalidades solo aparecen donde son conocidas o inferidas. Los diagramas no tienen métodos, tipos técnicos, persistencia ni componentes.
 
 7.1 Petición y trabajo
 ~~~~~~~~~~~~~~~~~~~~~~
@@ -1277,6 +1978,16 @@ La población (25 conceptos) no cabe en un diagrama legible. Hay tres vistas por
    :alt: Cola, job, sitio, condición externa, ventana de ejecución, acceso comercial e instalación con sus relaciones
 
    Vista de las condiciones del trabajo (fuente: ``diagrams/domain-model-work-conditions.puml``).
+
+7.4 Productos de información, revisiones y destino
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Pregunta:** ¿cómo se relacionan la transcripción, la traducción, los subtítulos y la voz con su contenido, sus segmentos y sus revisiones sin depender del doblaje, y dónde se registra con qué y dónde se produjeron? (§39, §42, §116).
+
+.. figure:: diagrams/domain-model-information-products.svg
+   :alt: Resultado derivado con sus especializaciones, segmentos, revisiones, modelo de inferencia, voz, ejecución y destino de ejecución
+
+   Vista de productos de información, revisiones y destino (fuente: ``diagrams/domain-model-information-products.puml``).
 
 .. _analysis-domain-model-8-comparacion-con-el-codigo:
 
@@ -1325,6 +2036,12 @@ Código de ``ehangor/`` en ``0f844b6``, leído sin modificarlo (§85). Las difer
    * - Restricción heredada
      - Índice único ``unique_output_path``; identidad por media key más «solo audio»; ``Job.complete`` exige una ruta
      - Restricciones de la implementación que **no** son invariantes: el análisis §13.1 y BR-29 a BR-32 las sustituyen
+   * - Correspondencia (1.4.1, ``c933494``)
+     - Intento ↔ ``attempt_count``; recuperación ↔ ``recover_from_interruption``
+     - ``retry`` suma un intento y conserva formato y parciales (``ehangor/jobs/job.py``, l. 111 a 125); ``recover_from_interruption`` devuelve ``RUNNING`` a ``PENDING`` sin sumar (l. 230 a 245): coincide con BR-15 y con el descarte de *Attempt* (§2.8)
+   * - Ausente (1.4.1)
+     - Segmento, Revisión, Destino de ejecución; especializaciones de resultado derivado
+     - Candidatos sin implementar; ``JobKind`` sigue limitado a ``EXPANSION`` y ``DOWNLOAD``
    * - Posible divergencia
      - ``CANCELLATION_REQUESTED``
      - Mezcla la intención del Usuario (cancelar) con el estado de la ejecución (el worker aún no se detuvo); se analiza en los :ref:`modelos de comportamiento <analysis-behavior-models-1-modelos-de-estados>`
@@ -1376,3 +2093,145 @@ Preguntas para el Responsable; ninguna se resuelve aquí.
      - ¿El acceso comercial pertenece a la instalación, a la aplicación o a una cuenta (D-25 a D-27)?
      - Acceso comercial
      - Sin respuesta no se dibuja RC-31 ni se modela su identidad
+   * - Q9
+     - ¿Una transcripción, una traducción o una pista que aporta el Usuario es el resultado de una operación de importación (con job) o un elemento sin job, como el medio local (Q5)?
+     - Resultado, Transcripción, Traducción; UC-34 A6, UC-38 A2; importar transcripción (propuesta funcional)
+     - Con job: identidad y procedencia de DC-10 sin concepto nuevo. Sin job: hace falta la identidad que Q5 tampoco tiene
+   * - Q10
+     - ¿El guion de doblaje es una traducción con propósito *doblaje* que deriva de la transcripción, un resultado derivado de otra traducción, o una anotación de una traducción (como en VoiceBlueprintPro)?
+     - Traducción, Dub Script (§2.6)
+     - Las dos primeras dan un resultado con revisiones propias (IN-15); la tercera lo deja sin identidad ni reutilización
+   * - Q11
+     - ¿Se conservan todas las revisiones anteriores de un resultado o solo algunas, y los derivados de una revisión superada se conservan, se marcan o se regeneran a petición?
+     - Revisión (DC-27), IN-14
+     - Decide si DC-27 pasa a cualificado y el alcance de IN-14; conservar todo cuesta almacenamiento (NEED-07)
+   * - Q12
+     - ¿Necesita el Usuario definir y repetir una secuencia de operaciones (por ejemplo, transcribir, traducir y subtitular cada conferencia de un curso)? Alternativas: (a) no, peticiones independientes o por selección con las mismas opciones; (b) un perfil de procesamiento con nombre, análogo al de descarga (DC-14); (c) operaciones compuestas fijas como UC-38; (d) una secuencia definida y nombrada por el Usuario
+     - Workflow (descartado), Perfil de descarga, Operación
+     - (a) a (c) no reabren Workflow; solo (d) lo haría, como concepto del Usuario y nunca como motor de orquestación
+   * - Q13
+     - ¿Debe el Usuario conocer y elegir dónde se procesa cada operación (esta instalación, un equipo propio vinculado, un proveedor externo) y debe quedar registrado con el resultado?
+     - Destino de ejecución (DC-28), Ejecución (DC-21)
+     - Sí: DC-28 y RC-39 pasan a cualificarse con un caso de uso. No: el proveedor externo queda solo como aviso de UC-34 A5
+   * - Q14
+     - ¿La falta de memoria u otros recursos para una operación es una condición externa que aplaza (DC-12, BR-04) o una incompatibilidad que exige una acción del Usuario (otro modelo, otro destino)?
+     - Condición externa, Job
+     - Aplazar: amplía el alcance de DC-12 más allá de sitio, red y unidad. Incompatibilidad: es un fallo con motivo propio o un rechazo antes de encolar
+   * - Q15
+     - ¿Deben los resultados derivados poder reutilizarse en otra instalación del Usuario (escenario del §4, paso 19) conservando su procedencia y sus revisiones?
+     - Resultado (identidad), Instalación
+     - Sí: la identidad del resultado necesita una parte portable, como la de la petición (BR-32), y el intercambio (UC-22, UC-23) tendría que incluir resultados. No: la reutilización se limita a una instalación
+   * - Q16
+     - ¿El glosario terminológico es un elemento reutilizable del Usuario (global, por colección o por proyecto) que forma parte de la especificación de una traducción, un resultado derivado del contenido, o ambos?
+     - Glossary (§2.6), Proyecto de procesamiento, Traducción
+     - Elemento del Usuario: concepto candidato nuevo, análogo a los perfiles. Resultado: especialización de DC-11 (candidatos ``C-05``, ``F-03``). Ambos: dos términos distintos
+   * - Q17
+     - ¿Debe conservarse por contenido un estado de consumo (posición, pista de audio y subtítulos elegidos), como proponen los hallazgos de reproducción (PB-07)?
+     - Contenido, Resultado; C19 (candidata)
+     - Sí: concepto candidato o atributo del contenido local. No: es preferencia de la interfaz (diseño)
+
+**Revisión de Q1 a Q8 en la 1.4.1.** Ninguna se resuelve: todas piden una decisión del Responsable y la evidencia nueva solo las informa.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Pregunta
+     - Evidencia nueva
+     - Estado
+   * - Q1
+     - Ninguna en ehangor; VoiceBlueprintPro no tiene colecciones
+     - Abierta
+   * - Q2
+     - La pista de subtítulos incorporada crea un resultado nuevo (UC-36 A6), lo que separa la variante del complementario incorporado
+     - Abierta (informada)
+   * - Q3
+     - Ninguna
+     - Abierta
+   * - Q4
+     - VBP-10 confirma un proyecto que referencia y no contiene; se añaden los sentidos del §2.7
+     - Abierta (informada)
+   * - Q5
+     - El escenario del §4 («incorporar») y las importaciones (Q9) amplían su alcance
+     - Abierta; relacionada con Q9
+   * - Q6
+     - El avance de la obtención pertenece al job (``retry`` conserva parciales, §2.8)
+     - Abierta, acotada a registrar las condiciones de la ejecución
+   * - Q7
+     - Ninguna
+     - Abierta (DV-10, BR-46)
+   * - Q8
+     - Ninguna
+     - Abierta
+
+.. _analysis-domain-model-10-reconciliacion-de-la-1-4-1:
+
+10. Reconciliación de la 1.4.1: poblaciones
+-------------------------------------------
+
+Métricas del §148 de la instrucción. El crecimiento del modelo no es un indicador de progreso: lo nuevo son tres candidatos con evidencia propia de ehangor y el resto de la población del §112 queda absorbido por conceptos existentes.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Población
+     - 1.4.0
+     - 1.4.1
+     - Detalle
+   * - Conceptos con contrato
+     - 25 (20 cualificados, 5 candidatos)
+     - 28 (20 cualificados, 8 candidatos)
+     - DC-26 a DC-28 nuevos (candidatos)
+   * - Conceptos revisados
+     - —
+     - 10
+     - DC-01, DC-08, DC-10, DC-11, DC-17, DC-18, DC-21, DC-22, DC-24 y DC-25; se revisaron además los descartes de *Attempt*, *Library* y *Workflow*
+   * - Conceptos preservados sin cambio de estado
+     - —
+     - 25
+     - Todos los DC-01 a DC-25
+   * - Conceptos reconsiderados
+     - —
+     - 2
+     - DC-21 (alcance: condiciones, no avance) y DC-18 (identidad con revisión inmutable)
+   * - Candidatos del §112 evaluados
+     - —
+     - 33
+     - §2.5: 8 vigentes, 3 nuevos, 6 especializaciones o representaciones, 5 atributos o partes, 1 por relaciones, 1 pendiente, 9 descartados
+   * - Descartados justificadamente
+     - 12 términos
+     - 12 términos + 6 de la 1.4.1
+     - Nuevos descartes: Voice Reference, Qualification, Runtime, Device, Hardware Capability, Resource Availability; se preservan Library, Attempt y Workflow
+   * - Pendientes
+     - 3
+     - 3
+     - Historial, medio local, anotación; Glossary y Dub Script quedan como preguntas (Q16, Q10)
+   * - Relaciones
+     - 33
+     - 39
+     - RC-35 a RC-40, candidatas; ninguna existente cambia de clase
+   * - Cardinalidades pendientes
+     - 9
+     - 10
+     - + RC-36
+   * - Invariantes
+     - 13
+     - 16
+     - IN-14 a IN-16 candidatas
+   * - Modelos de estados
+     - 4
+     - 4
+     - Ningún estado del dominio cambia; el :doc:`modelo de comportamiento </analysis/behavior-models>` no se modifica
+   * - Preguntas abiertas
+     - 8
+     - 17
+     - Q1 a Q8 abiertas (Q2, Q4, Q5 y Q6 informadas); Q9 a Q17 nuevas
+   * - Ambigüedades
+     - 15 (3 abiertas)
+     - 19 (3 abiertas)
+     - A-16 a A-19 resueltas en el diccionario
+   * - Vistas
+     - 3
+     - 4
+     - §7.4
