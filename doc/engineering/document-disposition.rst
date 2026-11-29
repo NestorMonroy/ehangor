@@ -80,7 +80,7 @@ Qué se hace con cada autoridad afectada por la 1.1.1, sin sustituciones destruc
 
 .. document-disposition:start
 
-Archivos: **283**.
+Archivos: **284**.
 
 .. list-table::
    :header-rows: 1
@@ -117,8 +117,8 @@ Archivos: **283**.
      - 8
      - 1
    * - knowledge-base
-     - 21
-     - 2
+     - 22
+     - 3
      - 17
      - 2
    * - product
@@ -147,8 +147,8 @@ Archivos: **283**.
      - 14
      - 2
    * - **Total**
-     - **283**
-     - 83
+     - **284**
+     - 84
      - 184
      - 16
 
@@ -218,7 +218,7 @@ Archivos: **283**.
      - reStructuredText
      - Consolidado en la instrucción ehangor 1.0.0 (§41)
      - —
-     - 15
+     - 16
      - 2
      - ``MOVE``
      - ``doc/analysis/capabilities.rst``
@@ -596,7 +596,7 @@ Archivos: **283**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.0 (§88–§91): definiciones nuevas propuestas; el vocabulario de diseño conserva sus 144 términos
      - —
-     - 4
+     - 5
      - 4
      - ``PRESERVE``
      - ``doc/analysis/domain-dictionary.rst``
@@ -1983,7 +1983,7 @@ Archivos: **283**.
      - No declarado en la cabecera
      - ``README.md``
      - 4
-     - 23
+     - 24
      - ``UPDATE``
      - ``doc/knowledge-base/index.rst``
      - ``CONVERTED``
@@ -2066,7 +2066,7 @@ Archivos: **283**.
      - reStructuredText
      - Establecida en la instrucción ehangor 1.1.0 (§58 a §60), 2026-11-27; actualizada en la …
      - —
-     - 10
+     - 11
      - 8
      - ``MOVE``
      - ``doc/knowledge-base/research/applicability-matrix.rst``
@@ -2130,6 +2130,20 @@ Archivos: **283**.
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
+   * - ``knowledge-base/research/local-ai-applications-analysis.rst``
+     - Identificar, verificar y evaluar las aplicaciones de inteligencia artificial local de referencia, sus estrategias de integración y ejecución y su aplicabilidad a ehangor, con evidencia y disposición por hallazgo
+     - Canónica
+     - reStructuredText
+     - Nuevo en la instrucción ehangor 1.4.1 (§61–§68, §128, §53): análisis estático del 2026-11-29, sin ejecución
+     - —
+     - 1
+     - 8
+     - ``PRESERVE``
+     - ``doc/knowledge-base/research/local-ai-applications-analysis.rst``
+     - ``NONE``
+     - Autoridad nueva (1.4.1 §132): población de 22 aplicaciones externas sin autoridad equivalente; las propuestas para el inventario de referencias, SUP-P10, la lista de riesgos y el modelo de capacidades quedan en su §12
+     - Referencias externas en ``/tmp/ref141`` no persistentes: la evidencia queda en rutas, líneas y commits
+     - Construcción con ``-W``; enlaces del verificador
    * - ``knowledge-base/research/multimedia-playback-analysis.rst``
      - Investigar qué necesita ehangor para el consumo multilingüe (pistas, subtítulos, transcripción sincronizada), qué operaciones multimedia exige, cuáles requieren FFmpeg, qué aceleración y qué formatos son pertinentes, y contrastarlo con C19 y NEED-04 a NEED-07
      - Canónica
@@ -2150,7 +2164,7 @@ Archivos: **283**.
      - reStructuredText
      - Inventario de la instrucción ehangor 1.0.0; actualizado en la 1.2.0 (§18 y §19) con la …
      - —
-     - 7
+     - 8
      - 10
      - ``MOVE``
      - ``doc/knowledge-base/research/reference-inventory.rst``
@@ -2486,7 +2500,7 @@ Archivos: **283**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 10
+     - 11
      - 10
      - ``MOVE``
      - ``doc/project-management/risk-list.rst``
@@ -3256,7 +3270,7 @@ Archivos: **283**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 15
+     - 16
      - 14
      - ``MOVE``
      - ``doc/requirements/requirements-analysis.rst``
@@ -3298,7 +3312,7 @@ Archivos: **283**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 13
+     - 14
      - 28
      - ``MOVE``
      - ``doc/requirements/supplementary-specification.rst``
@@ -3326,7 +3340,7 @@ Archivos: **283**.
      - reStructuredText
      - No declarado en la cabecera
      - ``tests/tools/requirements/fixtures/rst/README.md``, ``tests/tools/requirements/test_check_requirements_model.py``
-     - 11
+     - 12
      - 49
      - ``MOVE``
      - ``doc/requirements/use-case-model.rst``
