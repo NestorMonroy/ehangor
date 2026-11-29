@@ -471,9 +471,9 @@ RUN-1.4.0
    * - Campo
      - Contenido
    * - Instrucción
-     - 1.4.0, visión del producto, análisis estratégico, del negocio y del dominio, transición definitiva a RST, PlantUML como única herramienta de diagramas y ubicación externa de FFmpeg (en curso)
+     - 1.4.0, visión del producto, análisis estratégico, del negocio y del dominio, transición definitiva a RST, PlantUML como única herramienta de diagramas y ubicación externa de FFmpeg
    * - Fecha
-     - Desde 2026-11-28 (``1d00df7``)
+     - 2026-11-28 a 2026-11-29 (desde ``1d00df7``)
    * - Alcance
      - Instrucción 1.4.0, §1 a §3
    * - Configuración inicial
@@ -481,13 +481,13 @@ RUN-1.4.0
    * - Ramas
      - Trabajo: ``analysis/product-vision-and-domain``, desde ``7f88cfd``
    * - Coordinación
-     - VM-a753 (:doc:`coordinación de agentes </project-management/agent-coordination>`, reconciliada con la 1.4.0 en ``f5394da``). Contexto común y contexto específico del análisis en archivos fuera del repositorio; hallazgos persistidos por agente. Investigación (solo lectura): ``current-state`` (estado actual, predecesor, problemas, contradicciones) y ``references`` (organización en productos de referencia, fundamentos, inventario). Ejecución concurrente con el análisis: ``ws/plantuml`` (19 diagramas, merge ``f3db241``), ``ws/ffmpeg`` (ubicación externa, ``9a40eff``), ``ws/markdown`` (material de referencia, inventario del predecesor, MyST, literales, ``ebd01d4``). Bloque estratégico por la coordinación (visión 2.0, análisis estratégico, interesados y necesidades: ``2a3a95b``, ``0f844b6``). Análisis: ``ws/business`` (objetivos, valor, modelo de negocio, contexto, actores, procesos, capacidades, hoja de ruta), ``ws/domain`` (modelo conceptual, diccionario, comportamiento), ``ws/requirements`` y ``ws/requirements2`` (reglas, BReq, StReq, trazabilidad, FR y UC). Propiedad temporal de autoridades declarada en el contexto del análisis; la visión, solo la coordinación. Retirada de Mermaid por la coordinación (``261d966``). Obligaciones: ``ws/obligations``. Auditoría independiente: ``audit``
+     - VM-a753 (:doc:`coordinación de agentes </project-management/agent-coordination>`, reconciliada con la 1.4.0 en ``f5394da``). Contexto común y contexto específico del análisis en archivos fuera del repositorio; hallazgos persistidos por agente. Investigación (solo lectura): ``current-state`` (estado actual, predecesor, problemas, contradicciones) y ``references`` (organización en productos de referencia, fundamentos, inventario). Ejecución concurrente con el análisis: ``ws/plantuml`` (19 diagramas, merge ``f3db241``), ``ws/ffmpeg`` (ubicación externa, ``9a40eff``), ``ws/markdown`` (material de referencia, inventario del predecesor, MyST, literales, ``ebd01d4``). Bloque estratégico por la coordinación (visión 2.0, análisis estratégico, interesados y necesidades: ``2a3a95b``, ``0f844b6``). Análisis: ``ws/business`` (objetivos, valor, modelo de negocio, contexto, actores, procesos, capacidades, hoja de ruta), ``ws/domain`` (modelo conceptual, diccionario, comportamiento), ``ws/requirements`` y ``ws/requirements2`` (reglas, BReq, StReq, trazabilidad, FR y UC). Propiedad temporal de autoridades declarada en el contexto del análisis; la visión, solo la coordinación. Retirada de Mermaid por la coordinación (``261d966``). Obligaciones: ``ws/obligations``. Auditoría independiente y reverificación: ``audit`` (§10). Correcciones de la auditoría: ``ws/requirements3``, ``ws/domain2``, ``ws/markdown2`` y la coordinación
    * - Incidencias
      - (1) Dos agentes asignaron ADR-0039 a decisiones distintas; la coordinación lo detectó antes de integrar y el de material de referencia renumeró a ADR-0040 con un commit nuevo. (2) Cada agente añadió filas a la matriz de disposición y su vista generada entró en conflicto en cada integración; se resolvió regenerándola desde el CSV fusionado. (3) ``check_diagrams`` informaba como huérfanos los SVG copiados en ``doc/_build`` tras una construcción local; corregido con una prueba discriminante (``7eae489``). (4) Un único intento de borrar una rama remota terminó con la conexión cortada; no se repitió
    * - Examinada, publicada, resultado
-     - Pendientes del cierre
+     - ``0b8e06fc92b08c6c0b5022068351b9f54af075ec`` (candidata): :download:`closure-1-4-0-checks.json <../quality/experiments/closure-1-4-0-checks.json>`, siete verificaciones con código 0, árbol limpio, 1158 recogidas / 1142 satisfactorias / 0 omitidas / 16 deseleccionadas (producto 569 / 554 / 15); :download:`closure-1-4-0-clean-clone.json <../quality/experiments/closure-1-4-0-clean-clone.json>`, clon limpio de la misma candidata con Thyrox, kaupamex-docs, Sphinx y el predecesor ocultos (movidos fuera de su ruta y restaurados; sus HEAD y árboles sin cambios): 594 archivos, ``uv sync`` 0, ``ehangor --version`` → ``ehangor 0.1.0``, hooks ``install`` y ``check`` 0, ``scripts.acquire_ffmpeg`` 0 con la build ya presente y verificada en la carpeta de datos del usuario (ningún binario dentro del clon), siete verificaciones con código 0, 1158 / 1142 / 0 / 16, subconjunto FFmpeg 12 / 8 / 4 deseleccionadas. Publicada: el commit de evidencia que sigue a la candidata (registros, filas de disposición, este campo y las obligaciones de cierre), integrado en ``develop`` por avance rápido desde ``7f88cfd`` y enviado con el ``pre-push``; su SHA y la comprobación de ``origin/develop`` se asientan al reanudar. ``main`` sin cambios. Ramas de agentes (``ws/*``) cerradas en local, nunca publicadas; la rama de trabajo se cierra tras la publicación
    * - Frontera
-     - Pendiente del cierre
+     - :doc:`Plan de continuidad </project-management/continuity-plan>`, §13
 
 5. Informes operativos retirados
 --------------------------------

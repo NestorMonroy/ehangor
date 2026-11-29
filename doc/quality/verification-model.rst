@@ -688,7 +688,7 @@ Instrucción ehangor 1.2.0, §51 a §54, §82, §91 y §94 a §100. El contrato,
    * - ``pytest``
      - Pruebas
      - ``tests/`` con ``-m "not windows and not network"``
-     - 1203 recogidas: 1187 satisfactorias, 0 omitidas, 16 deseleccionadas en el clon de trabajo con la build de FFmpeg; 1185 / 2 omitidas en un clon limpio sin ella (candidata de la 1.3.0, ``33e94ff``, 2026-11-28: ``quality/experiments/closure-1-3-0-checks.json`` y ``closure-1-3-0-clean-clone.json``, :doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.3.0; cierre de la 1.2.1: 1033 / 1018 / 0 / 15; de la 1.2.0: 802 / 787 / 0 / 15; corrección C5: el texto decía 777 / 760)
+     - 1158 recogidas: 1142 satisfactorias, 0 omitidas, 16 deseleccionadas, igual en el clon de trabajo y en un clon limpio (la build de FFmpeg está en la carpeta de datos del usuario, ADR-0039) (candidata de la 1.4.0, ``0b8e06f``, 2026-11-29: ``quality/experiments/closure-1-4-0-checks.json`` y ``closure-1-4-0-clean-clone.json``, :doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.4.0; 45 menos que en la 1.3.0: 58 retiradas con los instrumentos y lectores de Markdown (documentación −35, verificadores −18, gobierno −5) y 13 nuevas por la ubicación de FFmpeg (producto +8, herramientas +5); cierre de la 1.3.0: 1203 / 1187 / 0 / 16; cierre de la 1.2.1: 1033 / 1018 / 0 / 15; de la 1.2.0: 802 / 787 / 0 / 15; corrección C5: el texto decía 777 / 760)
      - ``windows`` y ``network`` (16 en la 1.3.0), todas del producto
      - ``pyproject.toml``
      - Sin Windows real ni red externa

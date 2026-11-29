@@ -80,7 +80,7 @@ Qué se hace con cada autoridad afectada por la 1.1.1, sin sustituciones destruc
 
 .. document-disposition:start
 
-Archivos: **279**.
+Archivos: **281**.
 
 .. list-table::
    :header-rows: 1
@@ -132,8 +132,8 @@ Archivos: **279**.
      - 18
      - 2
    * - quality
-     - 32
-     - 7
+     - 34
+     - 9
      - 24
      - 1
    * - requirements
@@ -147,8 +147,8 @@ Archivos: **279**.
      - 14
      - 2
    * - **Total**
-     - **279**
-     - 79
+     - **281**
+     - 81
      - 184
      - 16
 
@@ -2728,6 +2728,34 @@ Archivos: **279**.
      - 0
      - ``PRESERVE``
      - ``doc/quality/experiments/closure-1-3-0-clean-clone.json``
+     - ``NONE``
+     - Evidencia estructurada; no se edita
+     - Ninguno
+     - Registro de ``run_checks --record``
+   * - ``quality/experiments/closure-1-4-0-checks.json``
+     - Siete verificaciones de la configuración candidata de la 1.4.0 (1.4.0 §186 y §195)
+     - Evidencia
+     - JSON
+     - Medido sobre ``0b8e06f`` (1.4.0)
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/quality/experiments/closure-1-4-0-checks.json``
+     - ``NONE``
+     - Evidencia estructurada; no se edita
+     - Ninguno
+     - Registro de ``run_checks --record``
+   * - ``quality/experiments/closure-1-4-0-clean-clone.json``
+     - Siete verificaciones desde un clon limpio de la candidata con las referencias ocultas y FFmpeg externo (1.4.0 §194)
+     - Evidencia
+     - JSON
+     - Medido sobre ``0b8e06f`` (1.4.0)
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/quality/experiments/closure-1-4-0-clean-clone.json``
      - ``NONE``
      - Evidencia estructurada; no se edita
      - Ninguno

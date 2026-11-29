@@ -179,11 +179,11 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Verificación y evidencia
      - 43
      - 43
-     - 36
-     - 3
+     - 42
+     - 1
      - 0
-     - 4
-     - ``PENDING``
+     - 0
+     - ``PARTIAL``
    * - Inventario y disposición
      - 2
      - 2
@@ -291,10 +291,10 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Planificación
      - 32
      - 32
-     - 29
+     - 31
+     - 0
      - 1
-     - 1
-     - 1
+     - 0
      - ``NONCOMPLIANT``
    * - Procedencia
      - 1
@@ -363,18 +363,18 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Clon limpio
      - 4
      - 4
-     - 3
+     - 4
      - 0
      - 0
-     - 1
-     - ``PENDING``
+     - 0
+     - ``SATISFIED``
    * - Condiciones de cierre
      - 65
      - 65
-     - 32
+     - 34
      - 1
      - 0
-     - 32
+     - 30
      - ``PENDING``
    * - Reconciliación de instrucciones
      - 49
@@ -411,11 +411,11 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Productos de trabajo
      - 33
      - 33
-     - 32
-     - 1
+     - 33
      - 0
      - 0
-     - ``PARTIAL``
+     - 0
+     - ``SATISFIED``
    * - Aplicabilidad
      - 9
      - 9
@@ -443,8 +443,8 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Gestión de configuración
      - 43
      - 43
-     - 40
-     - 2
+     - 41
+     - 1
      - 0
      - 1
      - ``NOT_VERIFIED``
@@ -459,11 +459,11 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Herramientas de ingeniería
      - 33
      - 33
-     - 32
-     - 1
+     - 33
      - 0
      - 0
-     - ``PARTIAL``
+     - 0
+     - ``SATISFIED``
    * - Normativa propia
      - 17
      - 17
@@ -575,18 +575,18 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - 1.4.0
      - 157
-     - 131
-     - 7
-     - 14
+     - 145
+     - 1
+     - 6
      - 0
      - 4
      - 1
      - 0
    * - Total
      - 846
-     - 743
-     - 31
-     - 15
+     - 757
+     - 25
+     - 7
      - 1
      - 51
      - 5
@@ -607,9 +607,9 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - ``NOT_APPLICABLE``
    * - Vigente sin cambios
      - 834
-     - 735
-     - 31
-     - 15
+     - 749
+     - 25
+     - 7
      - 1
      - 48
      - 4
@@ -675,18 +675,18 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - Implícitos, uno por obligación (815 obligaciones)
      - 815
-     - 733
-     - 11
-     - 15
+     - 747
+     - 5
+     - 7
      - 1
      - 51
      - 4
      - 0
    * - Total
      - 890
-     - 782
-     - 15
-     - 36
+     - 796
+     - 9
+     - 28
      - 1
      - 51
      - 5
@@ -6280,9 +6280,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Actividad
      - Identificar el estado inicial (remoto, ramas, árbol, índice, stashes, worktrees, hooks, configuración, evidencia y continuidad) sin descartar trabajo y crear la rama descriptiva desde ``develop``
      - Gestión de configuración
-     - ``PARTIAL``
-     - Rama ``analysis/product-vision-and-domain`` creada desde ``develop`` (``7f88cfd``; primer commit ``1d00df7``); sin stashes ni etiquetas; las cuatro ramas remotas históricas siguen en ``origin`` (``git branch -a``); hooks activos en cada worktree (``core.hooksPath``)
-     - Pendiente de la instrucción actual: asentar el estado inicial completo en el :doc:`registro de ejecuciones </project-management/execution-register>` (RUN-1.4.0, I140-179b)
+     - ``SATISFIED``
+     - :doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.4.0, «Configuración inicial» (remoto, ramas permanentes y remotas, árbol, *stash*, *worktrees*, hooks) y :doc:`registro de ramas </project-management/repository-branches>`, §7
+     - —
    * - I140-11
      - 1.4.0, §11
      - Actividad
@@ -6296,9 +6296,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Obligación
      - Corregir las autoridades que confundan tipos de productos de trabajo, contratos, tipos documentales, representaciones físicas, artefactos interpretados e instancias reales
      - Productos de trabajo
-     - ``PARTIAL``
-     - Búsqueda de las poblaciones 17 y 48 en ``doc/`` (2026-11-28): el :doc:`modelo de productos </knowledge-base/methodology/work-product-model>` (§2 y §21) cuenta tipos de productos y contratos, y el :doc:`inventario de mecanismos </engineering/mechanism-inventory>` (§12.6), los 17 tipos documentales que leen los verificadores; ninguna las confunde en esa búsqueda
-     - Pendiente de la instrucción actual: contraste semántico de las autoridades en la auditoría metodológica (I140-188)
+     - ``SATISFIED``
+     - Búsqueda de las poblaciones 17 y 48 en ``doc/``: el :doc:`modelo de productos </knowledge-base/methodology/work-product-model>` (§2 y §21, 48 tipos tras la 1.4.0) cuenta tipos de productos y contratos, y el :doc:`inventario de mecanismos </engineering/mechanism-inventory>` (§12.6), los 17 tipos documentales que leen los verificadores; la auditoría metodológica independiente no encontró confusión (:doc:`registro de ejecuciones </project-management/execution-register>`, §10)
+     - —
    * - I140-13
      - 1.4.0, §13; reiterada con cambio de alcance en §18 a §22
      - Obligación
@@ -6952,9 +6952,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Obligación
      - Antes de un mecanismo nuevo, comprobar el equivalente propio, investigar implementaciones y pruebas de las referencias, evaluar traslado y adaptación, preservar la procedencia y justificar lo nuevo
      - Herramientas de ingeniería
-     - ``PARTIAL``
-     - FFmpeg resuelto sobre la obtención existente y la práctica de PlantUML (:doc:`ADR-0039 </architecture/decisions/adr-0039-ffmpeg-build-in-user-data-directory>`); Mermaid sustituido con los mecanismos PlantUML existentes; E5 registrado en el :doc:`inventario de mecanismos </engineering/mechanism-inventory>` (1.4.0, §131)
-     - Pendiente de la instrucción actual: registrar para E5 la búsqueda de un equivalente propio o de referencia y su justificación, y para los mecanismos modificados la investigación de pruebas de referencia (§122)
+     - ``SATISFIED``
+     - FFmpeg resuelto sobre la obtención existente y la práctica de PlantUML (:doc:`ADR-0039 </architecture/decisions/adr-0039-ffmpeg-build-in-user-data-directory>`); Mermaid sustituido con los mecanismos PlantUML existentes; búsqueda de equivalentes de E5 en verificadores propios, Sphinx, kaupamex-docs y Thyrox, sin equivalente, registrada en el :doc:`inventario de mecanismos </engineering/mechanism-inventory>`, §15.9 (``f91ce48``)
+     - —
    * - I140-119
      - 1.4.0, §119
      - Restricción
@@ -7216,9 +7216,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Obligación
      - Verificación por actividad ``Generate → Self-Review → Verify → Correct → Re-Verify → Integrate`` con verificador independiente cuando corresponda, sin corregir en silencio lo auditado
      - Verificación y evidencia
-     - ``PARTIAL``
-     - Cada rama de agente pasó las siete verificaciones sobre su último commit antes de integrarse (``055bd67``, ``0015415``, ``514685a``, ``8047b13``, ``1df2327``, ``31723ca``, según sus hallazgos) y corrigió sus defectos en commits propios (``3e050d4``, ``82a62e2``, ``0015415``)
-     - Pendiente de la instrucción actual: verificación independiente de los resultados (I140-188 e I140-190)
+     - ``SATISFIED``
+     - Cada rama de agente pasó las siete verificaciones sobre su último commit antes de integrarse y corrigió sus defectos en commits propios; auditoría independiente sobre ``ad90989``, corrección por los ejecutores o la coordinación y reverificación sobre ``1aa5cc4`` (:doc:`registro de ejecuciones </project-management/execution-register>`, §10 y §10.1)
+     - —
    * - I140-168
      - 1.4.0, §168
      - Restricción
@@ -7304,17 +7304,17 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Actividad
      - Registrar la ejecución en el registro de ejecuciones
      - Condiciones de cierre
-     - ``PENDING``
-     - :doc:`registro de ejecuciones </project-management/execution-register>`: sin RUN-1.4.0 en ``261d966``
-     - Pendiente de la instrucción actual: RUN-1.4.0 con configuración, agentes, incidencias y evidencia de cierre
+     - ``SATISFIED``
+     - :doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.4.0 (configuración, coordinación, incidencias, examinada, frontera) y §10 (auditoría)
+     - —
    * - I140-180
      - 1.4.0, §180
      - Actividad
      - Mantener una frontera persistente (objetivo, configuración, visión, decisiones, hallazgos, productos, agentes, dependencias, resultados, pendientes, bloqueos y próxima actividad)
      - Planificación
-     - ``PENDING``
-     - :doc:`plan de continuidad </project-management/continuity-plan>`: sin sección de la 1.4.0 en ``261d966``
-     - Pendiente de la instrucción actual: frontera de continuación de la 1.4.0 en el plan de continuidad
+     - ``SATISFIED``
+     - :doc:`plan de continuidad </project-management/continuity-plan>`, §13.1: hecho, pendiente, bloqueos, decisiones del Responsable, diferido y condiciones para reanudar
+     - —
    * - I140-181a
      - 1.4.0, §181
      - Restricción
@@ -7329,16 +7329,16 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Integrar los resultados cualificados en ``develop`` y publicarlos
      - Publicación
      - ``PENDING``
-     - ``develop`` = ``origin/develop`` = ``7f88cfd`` (sin la 1.4.0)
-     - Pendiente de la instrucción actual: integración y publicación tras la verificación integral y las auditorías
+     - Integración preparada: ``develop`` = ``origin/develop`` = ``7f88cfd``, ascendiente de la rama de trabajo
+     - Pendiente de la instrucción actual: la publicación es posterior al commit que contiene esta fila (avance rápido de ``develop`` y envío con el ``pre-push``); se asienta al reanudar, como I130-138
    * - I140-182
      - 1.4.0, §182; reiterada con cambio de alcance en §183
      - Actividad
      - Comprobar las ramas remotas pendientes (ascendencia, commits exclusivos, estado, disposición) y cerrar las concluidas sin repetir indefinidamente una eliminación rechazada
      - Publicación
      - ``PENDING``
-     - Siguen en ``origin`` las cuatro ramas históricas (``git branch -a``); disposición anterior en el :doc:`registro de ramas </project-management/repository-branches>`
-     - Pendiente de la instrucción actual: recomprobar ascendencia y disposición, reintentar una vez el borrado remoto si las condiciones cambiaron y cerrar las ramas ``ws/*`` y la rama de trabajo
+     - Cuatro ramas remotas antecesoras de ``origin/develop`` sin commits exclusivos; un intento de borrado sin efecto (conexión cortada); ramas ``ws/*`` cerradas en local (:doc:`registro de ramas </project-management/repository-branches>`, §7)
+     - Pendiente de la instrucción actual: cerrar la rama de trabajo tras la publicación; se asienta al reanudar
    * - I140-184
      - 1.4.0, §184
      - Restricción
@@ -7368,9 +7368,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Actividad
      - Verificación integral al finalizar
      - Verificación y evidencia
-     - ``PENDING``
+     - ``SATISFIED``
+     - :download:`closure-1-4-0-checks.json <../quality/experiments/closure-1-4-0-checks.json>`: siete verificaciones con código 0 sobre ``0b8e06f`` con árbol limpio, incluida la construcción con ``-W`` y ``check_diagrams``
      - —
-     - Pendiente de la instrucción actual: siete verificaciones y construcción documental sobre la configuración final, con registro durable
    * - I140-187
      - 1.4.0, §187
      - Obligación
@@ -7384,25 +7384,25 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Actividad
      - Auditoría metodológica independiente de visión, necesidades, estados actual y futuro, objetivos, valor, interesados, alcance, procesos, capacidades, modelo, diccionario, estados, interacciones, reglas, BReq, StReq y trazabilidad, más allá de archivos y encabezados
      - Verificación y evidencia
-     - ``PENDING``
+     - ``SATISFIED``
+     - Auditoría metodológica independiente sobre ``ad90989`` con las preguntas del §189 (:doc:`registro de ejecuciones </project-management/execution-register>`, §10)
      - —
-     - Pendiente de la instrucción actual: auditoría independiente sobre la configuración integrada, con las preguntas del §189
    * - I140-190
      - 1.4.0, §190
      - Actividad
      - Auditoría documental y técnica (RST, Markdown, MyST, Mermaid, PlantUML, referencias, navegación, Sphinx, FFmpeg, herramientas, pruebas, hooks y Git)
      - Verificación y evidencia
-     - ``PENDING``
+     - ``SATISFIED``
+     - Auditoría documental y técnica independiente sobre ``ad90989`` (RST, Markdown, MyST, Mermaid, PlantUML, referencias, navegación, literales, FFmpeg, herramientas, pruebas, hooks, Git) (:doc:`registro de ejecuciones </project-management/execution-register>`, §10)
      - —
-     - Pendiente de la instrucción actual: auditoría técnica independiente sobre la configuración integrada
    * - I140-191
      - 1.4.0, §191
      - Actividad
      - Corregir los hallazgos de QA con criterio, asignación, evidencia, nueva verificación y plan actualizado, distinguiendo defectos de optimizaciones
      - Verificación y evidencia
-     - ``PENDING``
+     - ``SATISFIED``
+     - QA140-01 a QA140-11 corregidos y reverificados sobre ``1aa5cc4``; RQA140-01 a RQA140-06 corregidos o registrados (RQA140-06 como pendiente proporcional) (:doc:`registro de ejecuciones </project-management/execution-register>`, §10.1)
      - —
-     - Pendiente de la instrucción actual: depende de los hallazgos de I140-188 e I140-190
    * - I140-192
      - 1.4.0, §192
      - Obligación
@@ -7424,25 +7424,25 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Actividad
      - Verificar la configuración final desde un clon limpio (instalación, dependencias, FFmpeg externo, construcción, PlantUML, hooks, herramientas, pruebas e independencia de referencias)
      - Clon limpio
-     - ``PENDING``
+     - ``SATISFIED``
+     - :download:`closure-1-4-0-clean-clone.json <../quality/experiments/closure-1-4-0-clean-clone.json>`: clon limpio de ``0b8e06f`` con las referencias ocultas, ``uv sync``, ``ehangor --version``, hooks, FFmpeg externo verificado y siete verificaciones con código 0
      - —
-     - Pendiente de la instrucción actual: clon limpio de la configuración final con registro durable
    * - I140-195
      - 1.4.0, §195
      - Actividad
      - Identificar los commits examinado, integrado y publicado con sus resultados y limitaciones, sin cadenas indefinidas de commits de evidencia
      - Condiciones de cierre
-     - ``PENDING``
+     - ``SATISFIED``
+     - Examinada ``0b8e06f`` (:download:`closure-1-4-0-checks.json <../quality/experiments/closure-1-4-0-checks.json>`); el commit de evidencia que la sigue es solo documental y sobre él se ejecutan requisitos, documentación y cumplimiento antes de publicar; integrada y publicada: ese commit, por avance rápido (:doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.4.0)
      - —
-     - Pendiente de la instrucción actual: registrar las tres configuraciones al cerrar y recomprobar en la publicada las restricciones evaluadas sobre ``261d966``
    * - I140-196
      - 1.4.0, §196
      - Obligación
      - Evidencia durable (fuente, comando, código, commit, rama, entorno, población, exclusiones, resultado, fecha, limitaciones) sin información indispensable solo en ubicaciones temporales ni duplicada
      - Verificación y evidencia
-     - ``PARTIAL``
-     - Registros durables de la 1.4.0: ``technical-literals.json`` y ``predecessor-inventory-conversion.json``; traslado de FFmpeg en el :doc:`registro de dependencias </engineering/dependency-register>`, §5
-     - Pendiente de la instrucción actual: evidencia de cierre, y asentar en sus autoridades o en la continuidad las propuestas y hallazgos que solo constan en los archivos de hallazgos de ``/tmp``
+     - ``SATISFIED``
+     - :download:`closure-1-4-0-checks.json <../quality/experiments/closure-1-4-0-checks.json>` y :download:`closure-1-4-0-clean-clone.json <../quality/experiments/closure-1-4-0-clean-clone.json>` (orden, códigos, commit, rama, árbol limpio, entorno, herramientas, ``uv.lock``, poblaciones, exclusiones, fecha); ``technical-literals.json``, ``predecessor-inventory-conversion.json``; inventario de diagramas en la estrategia documental, §24; hallazgos de los agentes asentados en sus autoridades y propuestas pendientes en el plan de continuidad, §13
+     - —
    * - I140-218
      - 1.4.0, §218; reiterada con cambio de alcance en §165, §169 y §219 a §222
      - Entregable
@@ -7472,9 +7472,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Actividad
      - Determinar las condiciones reales para iniciar la 1.5.0
      - Planificación
-     - ``PARTIAL``
-     - :doc:`trazabilidad </requirements/traceability>`, §10: información y condiciones para la reconciliación semántica de la 1.5.0 (``713059e``)
-     - Pendiente de la instrucción actual: determinación contrastada con la auditoría independiente en el plan de continuidad (regla preventiva de I111-89b)
+     - ``SATISFIED``
+     - :doc:`plan de continuidad </project-management/continuity-plan>`, §13.2: condiciones y determinación (comenzar es posible para UC-01 a UC-31 con dependencias condicionadas; no para los requisitos de hipótesis o decisiones pendientes); contrastada por la reverificación independiente (RQA140-04) y corregida (:doc:`registro de ejecuciones </project-management/execution-register>`, §10.1). No se inicia la 1.5.0
+     - —
    * - I140-232b
      - 1.4.0, §232; reiterada en §233
      - Restricción
