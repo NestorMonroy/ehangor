@@ -489,6 +489,35 @@ RUN-1.4.0
    * - Frontera
      - :doc:`Plan de continuidad </project-management/continuity-plan>`, §13
 
+
+RUN-1.4.1
+~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Campo
+     - Contenido
+   * - Instrucción
+     - 1.4.1, consolidación de investigación funcional, análisis del dominio, reproducción multilingüe, viabilidad multiplataforma e inteligencia artificial local
+   * - Fecha
+     - 2026-11-29 (desde ``37c76d4``)
+   * - Alcance
+     - Instrucción 1.4.1, §1 a §166; naturaleza de investigación, evaluación y documentación, sin implementación ni selección de tecnología
+   * - Configuración inicial
+     - ``develop`` = ``origin/develop`` = ``37c76d45042dd678dcee58c89f52bf57d30c886f`` (publicación de la 1.4.0); ``main`` = ``origin/main`` = ``2409ffe``; árbol limpio
+   * - Ramas
+     - Trabajo: ``research/multimedia-and-local-inference``, desde ``37c76d4``
+   * - Coordinación
+     - VM-a753. Contexto común y contexto de investigación (clases de evidencia, disposiciones y aplicabilidad) en archivos fuera del repositorio; hallazgos persistidos por agente; referencias adquiridas fuera del repositorio, con clones superficiales y *sparse* por el espacio en disco. Investigación: ``ws/vbp`` (VoiceBlueprintPro), ``ws/playback`` (reproducción multilingüe, con experimento sintético), ``ws/ai-apps`` (22 aplicaciones de IA local), ``ws/inference`` (inferencia en dispositivo), ``ws/qualification`` (cualificación, con experimento de transcripción en CPU), ``ws/multiplatform`` (Electron Cash y organización multiplataforma). Análisis: ``ws/functional`` (dominios, 56 candidatos, C19, CAP-AI, productos), ``ws/conceptual`` (modelo conceptual y diccionario), ``ws/inventory`` (inventario de referencias). Por la coordinación: riesgos R-43 a R-53, necesidades NEED-04 a NEED-07 y NEED-13, visión 2.1, contraste de P-01 a P-18, correcciones factuales y continuidad (§14). Obligaciones: ``ws/obligations``. Auditoría independiente: ``audit``
+   * - Incidencias
+     - (1) La unión automática de conflictos rompió una celda de tabla del índice de la base de conocimiento; se corrigió a mano y se añadió una corrección para las integraciones siguientes. (2) Un cuerpo de commit de integración superó 72 caracteres y el hook lo rechazó; se acortó. (3) Las páginas y la API de GitHub devuelven 403 desde el entorno; la clonación funciona, por lo que la lectura se limitó a repositorios clonables (ONNX Runtime no se pudo clonar). (4) Los identificadores provisionales de la instrucción (R-01 a R-18, A-01 a G-08) chocan con identidades existentes y no se usan como tales
+   * - Examinada, publicada, resultado
+     - Se completa al cierre
+   * - Frontera
+     - :doc:`Plan de continuidad </project-management/continuity-plan>`, §14
+
 5. Informes operativos retirados
 --------------------------------
 

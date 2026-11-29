@@ -712,3 +712,168 @@ La 1.5.0 corresponde a la reconciliación semántica de los requisitos. Condicio
 
 **Determinación:** existen condiciones suficientes para **comenzar** la 1.5.0 sobre los requisitos de necesidades observadas o declaradas (obtención, conservación del trabajo, preparación y operación: UC-01 a UC-31): sus insumos son localizables y la terminología tiene base. Incluso ahí quedan dependencias que la reconciliación tendrá que tratar como condicionadas: las reglas de UC-01 a UC-10 afectadas por BRF-01 y BRF-03, y UC-32, que depende de D-27 (:ref:`trazabilidad, §11 <requirements-traceability-11-fr-y-uc-entrada-para-la-1-5-0>`). No existen todavía para reconciliar como definitivos los requisitos que dependen de NEED-04 a NEED-07, de D-25 a D-28 o de las decisiones Q1 a Q8: la 1.5.0 puede tratarlos, pero su resultado quedará condicionado. Conviene que el Responsable decida antes la validación o asunción de esas necesidades y la identidad de una regla que cambia de significado. **No se inicia la 1.5.0.** La determinación la contrasta la auditoría independiente de esta ejecución (registro de ejecuciones, RUN-1.4.0).
 
+
+.. _project-management-continuity-plan-14-continuidad-tras-la-1-4-1:
+
+14. Continuidad tras la 1.4.1
+-----------------------------
+
+La 1.4.1 fue una ejecución de investigación, evaluación y documentación: no implementó funcionalidad, no seleccionó lenguaje, runtime ni modelos y no inició la 1.5.0 (instrucción 1.4.1, prohibiciones). Su identidad está en el :doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.4.1; el cumplimiento, en la :doc:`matriz </project-management/compliance-matrix>` (``I141-…``); los hallazgos, en las seis investigaciones de la :doc:`base de conocimiento </knowledge-base/index>` y en las autoridades que se reconciliaron con ellas.
+
+.. _project-management-continuity-plan-14-1-frontera-de-continuacion:
+
+14.1 Frontera de continuación
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Aspecto
+     - Estado al cerrar la 1.4.1
+     - Autoridad
+   * - Hecho
+     - VoiceBlueprintPro como referencia funcional principal, en lectura estática; reproducción multilingüe con un experimento sintético de multiplexación sin recodificar; 22 aplicaciones de IA local (cinco en profundidad); familias de modelos, runtimes, formatos, cuantización, modos de ejecución, gestión de modelos, admisión y procesamiento incremental; organización multiplataforma con Electron Cash; cualificación de inferencia (unidad Q, métricas, corpus, procedimiento, veredictos) con un experimento de transcripción en CPU; cobertura de los cinco dominios funcionales y disposición individual de los 56 candidatos; productos de información; C19 parcialmente resuelta con NEED-13; P-01 a P-18 contrastados sin incorporarlos; riesgos R-43 a R-53; modelo conceptual y diccionario reconciliados (Q9 a Q17); inventario de referencias consolidado
+     - :doc:`VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>`; :doc:`reproducción </knowledge-base/research/multimedia-playback-analysis>`; :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`; :doc:`inferencia en dispositivo </knowledge-base/research/on-device-inference-analysis>`; :doc:`cualificación </knowledge-base/research/inference-qualification-analysis>`; :doc:`multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`; :doc:`capacidades </analysis/capabilities>`, §11 a §14; :doc:`trazabilidad </requirements/traceability>`, §12; :doc:`modelo conceptual </analysis/domain-model>`; :doc:`lista de riesgos </project-management/risk-list>`
+   * - Pendiente
+     - Ningún modelo está cualificado: el único experimento (whisper.cpp en CPU) queda ``EXECUTABLE_NOT_QUALIFIED`` por falta de criterios de aceptación aprobados; no hay corpus de conferencias técnicas inglés–español con referencia de uso permitido; no se verificó nada en Android, iOS ni Windows nativo; las aplicaciones sin código público (Local AI Studio, Layla, Private LLM, Locally AI) solo se estudiaron por su documentación; ONNX Runtime no se pudo clonar; el enlace JNI de VoiceBlueprintPro y la identidad de «Opal» siguen ``UNVERIFIED``; incoherencia de marca BRF-05 entre BR-32 y BR-13; omisiones de UC (importar transcripción, exportar en UC-34, una sola voz en UC-38)
+     - Investigaciones citadas, apartados de hallazgos y de investigación restante; :doc:`reglas </business/business-rules>`, §7
+   * - Bloqueos
+     - Los heredados: borrado de ramas remotas integradas (sin permiso efectivo) y protección de ramas (DN-09)
+     - :doc:`Registro de ramas </project-management/repository-branches>`, §7
+   * - Decisiones del Responsable
+     - Las del §14.2, además de las heredadas del §13.1
+     - §14.2
+   * - Expresamente diferido
+     - Implementación de cualquier funcionalidad, aplicación, repositorio o servidor de inferencia; selección definitiva de lenguaje, runtime o modelos; diseño de API o clases; dependencias de producto; E3, móvil, interfaces gráficas, campaña de Windows; la 1.5.0
+     - Instrucción 1.4.1, prohibiciones
+   * - Condiciones para reanudar
+     - Las del §13.1. Las referencias adquiridas para la investigación no se versionan: cada investigación registra URL, revisión y licencia para volver a obtenerlas; ningún peso ni binario está en Git
+     - Inventario de referencias; investigaciones, apartado de fuentes
+
+.. _project-management-continuity-plan-14-2-decisiones-del-responsable:
+
+14.2 Decisiones del Responsable (1.4.1, §163)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Solo se registran las cuestiones que la investigación no puede cerrar sin una decisión del Responsable. Ninguna detiene las actividades independientes del §14.4. La recomendación es de la coordinación, fundada en la evidencia citada; no es una decisión.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Pregunta y por qué es necesaria
+     - Alternativas
+     - Evidencia
+     - Consecuencias, elementos afectados y actividades condicionadas
+     - Recomendación
+   * - **D141-01.** ¿Con qué modalidad se atiende el consumo multilingüe (C19) y se acepta NEED-13 como su necesidad? C19 es candidata sin caso de uso; sin esta respuesta no puede tener requisitos.
+     - A: resultados interoperables y reproductor externo. B: A más consulta de la transcripción con salto al reproductor externo en una posición. C: reproducción integrada controlable
+     - :doc:`Reproducción </knowledge-base/research/multimedia-playback-analysis>`, §10: A cubre 13 de las 16 situaciones sin C19 (14 si el reproductor acepta una posición inicial); el experimento sintético multiplexa audio y subtítulos en MKV sin recodificar; ninguna referencia de reproductor tiene vista de transcripción
+     - A no necesita C19 y encaja en UC-36 A6, UC-38 y UC-25 A7; B y C dan contenido a C19 y exigen un caso de uso nuevo; C añade un reproductor como biblioteca (licencias y R-47). Condiciona C19, NEED-13 y cualquier UC de consumo
+     - Aceptar NEED-13 y empezar por A, dejando B como ampliación evaluable cuando exista la vista de transcripción; C solo con necesidad demostrada
+   * - **D141-02.** ¿Qué significa UC-36 A6: pista de subtítulos seleccionable, subtítulos quemados o ambos? El flujo es ambiguo y las dos operaciones tienen costes distintos.
+     - Pista seleccionable; quemados; ambas como opción
+     - Reproducción, PB-14 y §6: MP4 con SRT falla y requiere ``mov_text``; quemar exige recodificar el video
+     - Afecta UC-36, R-51 y la elección de contenedor; condiciona los FR de UC-36
+     - Pista seleccionable por omisión; quemados como opción explícita
+   * - **D141-03.** ¿Se admite que un postprocesador de yt-dlp reemplace un resultado ya reclamado (``--embed-subs`` sustituye el archivo en su lugar)? Choca con BR-52 y BR-53.
+     - Admitirlo con aviso; exigir siempre un resultado nuevo; no reutilizar ese postprocesador
+     - Reproducción, PB-15
+     - Afecta BR-52, BR-53, UC-36 y la reutilización de yt-dlp; condiciona el diseño de la incrustación
+     - Exigir un resultado nuevo, coherente con BR-52 y BR-53
+   * - **D141-04.** ¿Qué interpretación de ADR-0032 rige: identidad funcional y contratos equivalentes, o también código fuente común o runtime común? La organización multiplataforma depende de ello.
+     - Las nueve interpretaciones del :doc:`análisis multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §6.2
+     - Multiplataforma, §6.2: ADR-0032 contempla identidad funcional, contratos equivalentes, integraciones específicas y, en parte, datos interoperables; Electron Cash usa Chaquopy 17.0.0 con Python 3.13 en Android y su cadena de iOS es histórica
+     - «Código común» o «runtime común» exigirían cualificación propia en iOS y Android; afecta ADR-0032, ADR-0004, SUP-C09 y R-46. No condiciona la investigación ya hecha
+     - Mantener las interpretaciones que la decisión declara; no imponer código ni runtime común sin un experimento en ambas plataformas
+   * - **D141-05.** ¿Se mantiene la exclusión de la clonación de voz frente a la generación de voz y el doblaje? La referencia principal basa su doblaje en extraer la voz del hablante sin consentimiento exigido.
+     - Mantener la exclusión; admitir solo voces diseñadas o propias verificadas; revisarla
+     - :doc:`VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>`, §7.2; visión, §13.3; riesgo R-49
+     - Afecta UC-37, UC-38 y UC-43; condiciona los FR de doblaje
+     - Mantener la exclusión y admitir voces diseñadas o propias verificadas para el doblaje
+   * - **D141-06.** ¿Qué tratamiento reciben los pesos con licencia no comercial o cambiante (OmniVoice, NLLB, Sortformer)? El modelo comercial no está decidido (D-25 a D-28).
+     - Excluirlos; admitirlos solo como opción del Usuario; aplazar hasta D-25 a D-28
+     - :doc:`Inferencia en dispositivo </knowledge-base/research/on-device-inference-analysis>`, §14: OmniVoice apache-2.0 en la revisión fijada y cc-by-nc-4.0 en la vigente (``CONFLICT``); NLLB y Sortformer cc-by-nc-4.0; riesgo R-37
+     - Afecta la cualificación (§14.3) y la selección futura; condiciona la lista de candidatos, no la investigación
+     - Registrar la licencia por revisión como condición de admisión y aplazar la exclusión hasta D-25 a D-28
+   * - **D141-07.** ¿Qué criterios de aceptación y qué corpus convierten un modelo ``EXECUTABLE_NOT_QUALIFIED`` en cualificado? Sin ellos ningún experimento puede pasar de ese veredicto.
+     - Umbrales por tarea (WER, RTF, memoria máxima) fijados por el Responsable; adoptar los de una referencia (Device Rules mide velocidad de chat, no calidad); corpus propio con referencia en español
+     - :doc:`Cualificación </knowledge-base/research/inference-qualification-analysis>`, §3.3, §8 y el experimento ``whisper-cpp-cpu-transcription.json`` (tiny.en WER 0,117, RTF 0,100; base.en WER 0,112, RTF 0,182)
+     - Afecta SUP-P10 y la terminología (DV-17: «cualificado» como estado de concepto y como veredicto); condiciona toda selección de modelos
+     - Fijar umbrales por tarea y dispositivo antes de seleccionar; crear un corpus de conferencias técnicas con licencia permitida y referencia profesional en español
+   * - **D141-08.** Preguntas del modelo conceptual Q9 a Q17 (importados sin trabajo, guion de doblaje, revisiones, repetición de secuencias, destino de ejecución, falta de recursos, portabilidad, glosario, estado de consumo). Fijan identidad y procedencia de los resultados derivados.
+     - Las registradas en el :doc:`modelo conceptual </analysis/domain-model>` para cada pregunta
+     - Modelo conceptual, preguntas abiertas; VoiceBlueprintPro, §9 y §10; reproducción, PB-07
+     - Afectan DC-26 a DC-28, RC-35 a RC-40, IN-14 a IN-16, BR-55 y UC-33; condicionan la reconciliación de esos requisitos en la 1.5.0
+     - Decidir al menos Q9, Q11 y Q13 antes de reconciliar UC-33 a UC-40
+   * - **D141-09.** ¿Cómo se identifica el «Opal» citado por la instrucción y su cláusula «NO-AI» permite investigarlo?
+     - Señalar el repositorio; retirarlo de la lista
+     - Reproducción, PB-23 (``UNVERIFIED``)
+     - Solo afecta la cobertura de referencias de reproducción
+     - Indicar la URL exacta o retirarlo
+
+.. _project-management-continuity-plan-14-3-preparacion-para-la-1-5-0:
+
+14.3 Preparación para la 1.5.0 (1.4.1, §162)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Elemento
+     - Estado
+     - Autoridad
+   * - Necesidades declaradas
+     - NEED-04 a NEED-07, declaradas por el Responsable en la 1.4.1 (§33); NEED-05 ampliada con la transcripción completa como producto
+     - :doc:`Interesados y necesidades </business/stakeholders-and-needs>`
+   * - Necesidades pendientes de validación
+     - NEED-13 (consumo multilingüe; D141-01); NEED-06 sigue siendo hipótesis en lo que justifica la integración
+     - Interesados y necesidades; D141-01
+   * - Capacidades cubiertas y que requieren ampliación
+     - Los cinco dominios funcionales están cubiertos salvo el consumo multimedia (C19); CAP-AI-01 a CAP-AI-12 caben en C16, C09 y C05; C17 se amplía con la búsqueda entre transcripciones
+     - Capacidades, §11 a §13
+   * - Casos de uso afectados
+     - UC-33 (temporizada como atributo, importar transcripción), UC-34 (sin exportación), UC-36 A6 (D141-02), UC-38 (una sola voz), UC-39 paso 4 (descarga reanudable de modelos), UC-37 y UC-43 (D141-05)
+     - Trazabilidad, §12; análisis de requisitos, §16.8
+   * - Requisitos candidatos
+     - 3 ``NEW_CANDIDATE`` (glosario y extracción de términos C-05 y F-03 como un candidato; búsqueda entre transcripciones F-06) y 19 ``EXTENDS_EXISTING`` de los 56 candidatos
+     - Trazabilidad, §12
+   * - Reglas afectadas
+     - BR-52 y BR-53 (D141-03); BR-55 (propósito de la traducción y revisión de cada entrada); BR-32 y BR-13 (marca BRF-05)
+     - Reglas, §7
+   * - Contradicciones
+     - Licencia de OmniVoice por revisión; DV-16 (UC-33 exige marcas de tiempo frente a transcripción útil sin ellas); DV-17 («cualificado»); UC-33 paso 4 dice «extrae» cuando la operación es decodificar
+     - Diccionario; inferencia, §14; reproducción
+   * - Conceptos y relaciones pendientes
+     - DC-26 a DC-28 candidatos; Q10 (guion de doblaje) y Q16 (glosario); RC-35 a RC-40 candidatas y 10 cardinalidades pendientes
+     - Modelo conceptual
+   * - Restricciones
+     - Servicios en primer plano de Android limitados a 6 h cada 24 h; AAB obligatorio; ejecución en segundo plano de iOS sin garantía de terminación; licencias no comerciales; cancelación no uniforme entre runtimes
+     - Multiplataforma; inferencia en dispositivo
+   * - Criterios de cualificación
+     - Unidad Q, métricas, procedimiento y veredictos definidos; criterios de aceptación pendientes (D141-07)
+     - Cualificación
+   * - Decisiones reservadas
+     - D141-01 a D141-09 y las heredadas del §13.1
+     - §14.2
+   * - Dependencias
+     - Los requisitos de UC-33 a UC-40 dependen de D141-01, D141-05, D141-07 y D141-08; la selección de modelos, de D141-06 y D141-07
+     - §14.2
+
+**Determinación:** la investigación de la 1.4.1 deja la frontera que pedía el §162: cada requisito candidato, regla afectada y contradicción tiene evidencia localizable y no hace falta repetir la investigación para comenzar la reconciliación semántica. Se mantiene la determinación del §13.2 para UC-01 a UC-31. Para UC-33 a UC-40, las necesidades ya están declaradas, pero su reconciliación sigue condicionada a D141-01, D141-05, D141-07 y D141-08. **No se inicia la 1.5.0.**
+
+.. _project-management-continuity-plan-14-4-actividades-independientes:
+
+14.4 Actividades independientes
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+No dependen de ninguna decisión pendiente:
+
+1. Leer el contrato de pistas de libmpv y reproducir las salidas sintéticas en VLC y mpv.
+2. Comprobar en Windows, con la build gestionada, las operaciones de multiplexación del análisis de reproducción, cuando se haga la campaña de Windows.
+3. Verificar la presencia de ``atempo`` y ``amix`` en la build gestionada de FFmpeg.
+4. Repetir el experimento de transcripción con más audio y con el procedimiento completo del análisis de cualificación, sin cambiar su veredicto mientras falten criterios.
+5. Corregir la marca BRF-05 de BR-32 y BR-13 en la reconciliación de reglas.
+6. Volver a obtener ONNX Runtime para completar su lectura.
