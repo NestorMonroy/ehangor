@@ -5,7 +5,7 @@ Diccionario del dominio
 =======================
 
 :Responsabilidad: el significado de los términos del dominio de ehangor —qué designa cada uno, cómo se distingue de los vecinos, cuál es su identificador técnico en inglés y qué autoridad normativa lo fija—, y el registro de sinónimos, polisemias, ambigüedades y divergencias terminológicas. No define identificadores de código, términos de la solución ni términos del método: esos están en sus autoridades (§1).
-:Estado: nuevo en la instrucción ehangor 1.4.0 (§88 a §91). Elaborado con el :ref:`modelo conceptual <analysis-domain-model>` de la misma instrucción y con el :ref:`vocabulario de diseño <architecture-00-vocabulary>`, del que no se borra ningún término. Las definiciones nuevas son **propuestas** hasta que el Responsable revise el diccionario; las que repiten una regla aprobada conservan su aprobación en la regla.
+:Estado: nuevo en la instrucción ehangor 1.4.0 (§88 a §91). Elaborado con el :ref:`modelo conceptual <analysis-domain-model>` de la misma instrucción y con el :ref:`vocabulario de diseño <architecture-00-vocabulary>`, del que no se borra ningún término. Las definiciones nuevas son **propuestas** hasta que el Responsable revise el diccionario; las que repiten una regla aprobada conservan su aprobación en la regla. **Ampliado en la 1.4.1** (§111 a §116, §42 y vocabulario del §69): términos del dominio de los productos de información, la revisión y el destino de ejecución (§3), separación de los términos técnicos de inferencia y ejecución (§1.1), cuatro clases de polisemia nuevas (§4), términos de las referencias de la 1.4.1 (§5) y divergencias DV-16 y DV-17 (§6). Como en la 1.4.0, lo nuevo es **propuesta**.
 
 ----
 
@@ -124,6 +124,90 @@ Hasta la 1.4.0, el :ref:`vocabulario <architecture-00-vocabulary>` (144 término
      -
 
 Ningún término se borra ni se mueve: el vocabulario de diseño los conserva con su identificador y sus palabras prohibidas, y una nota en cada sección remite aquí para el significado de los términos *D*. La propuesta de la estrategia documental de sustituir el vocabulario por un ``glossary.rst`` único (:ref:`estrategia documental, §12 <engineering-documentation-strategy-12-glosario-111-49>`) sigue sin aplicarse; este diccionario no es ese glosario y no usa la directiva ``glossary`` (regla R10 del :doc:`estándar RST </standards/rst-representation>`).
+
+.. _analysis-domain-dictionary-11-terminos-tecnicos-de-inferencia:
+
+1.1 Términos técnicos de inferencia y ejecución (1.4.1)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La investigación de la 1.4.1 introduce vocabulario de inferencia en dispositivo, de ejecución y de cualificación (§69 a §105 de la instrucción). **No son términos del dominio** del Usuario salvo los dos que se indican: describen dónde y cómo se ejecuta una operación, con qué componentes de la solución o con qué evidencia de calidad, y el Usuario no los necesita para pedir, consultar o reutilizar un resultado. Sus definiciones de trabajo están en la investigación de inferencia en dispositivo (``doc/knowledge-base/research/on-device-inference-analysis.rst``, §2.1 y §5, pendiente de integrar) y en la :doc:`investigación de cualificación </knowledge-base/research/inference-qualification-analysis>` (§6 y §10); aquí solo se fija su clase y dónde no deben usarse. *T*: técnico (solución); *Q*: calidad (cualificación); *P*: principio candidato del producto (visión); *D*: del dominio, con entrada en el §3.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Término
+     - Clase
+     - Qué designa
+     - Tratamiento en el dominio
+   * - On-device AI
+     - T
+     - Inferencia en el mismo equipo en que el Usuario usa el producto
+     - Es un valor posible del **destino de ejecución** («esta instalación»); no se usa como término del dominio
+   * - Edge AI
+     - T
+     - Procesamiento cerca del origen o del consumo de los datos
+     - No se usa: no distingue nada que el Usuario decida
+   * - Local AI
+     - T
+     - Inferencia en infraestructura del Usuario (su equipo u otro equipo suyo)
+     - Abarca dos destinos de ejecución (esta instalación, equipo vinculado); no es sinónimo de *on-device*
+   * - Local-first AI
+     - P
+     - Preferir el procesamiento y el control locales cuando satisfacen calidad y recursos
+     - Principio candidato (visión; NEED-07); no es un concepto ni un lugar de ejecución
+   * - Offline AI
+     - T
+     - Completar la operación sin conectividad externa una vez obtenidos los modelos
+     - Condición de una operación en un destino; relacionada con el modo de acceso a la red (BR-40), sin confundirse con él
+   * - Self-hosted AI
+     - T
+     - Servicio que el Usuario instala y administra
+     - Sin término del dominio; un servidor propio sería un destino de ejecución si el Responsable lo admite (Q13 del modelo)
+   * - Hybrid AI
+     - T
+     - Combinación de modalidades de ejecución en una actividad
+     - Se expresa con ejecuciones en destinos distintos (RC-39); sin término propio
+   * - Distributed inference; inference offloading
+     - T
+     - Repartir una misma inferencia entre recursos / delegar parte o toda la inferencia a otro recurso (GPU del mismo equipo u otro equipo)
+     - Mecanismos de la solución; no se usan en el dominio
+   * - Hardware-aware inference; resource-aware inference
+     - T
+     - Adaptar la ejecución a las capacidades del hardware / a los recursos disponibles ahora
+     - Diseño de la admisión; su efecto en un job está pendiente (Q14 del modelo)
+   * - Runtime; backend; binding; formato de pesos; cuantización; tokenizer
+     - T
+     - Programa que ejecuta un modelo; acelerador (CPU, GPU, NPU); enlace con el lenguaje; formato de archivo (GGUF, ONNX…); reducción de precisión; segmentador del texto o del audio
+     - Distintos del modelo de inferencia (DC-18). La cuantización solo entra en la especificación si cambia el resultado (BR-55 (1); decisión pendiente, hallazgo INF-22)
+   * - Residencia de modelo (``RESIDENT``)
+     - T
+     - Modelo cargado en memoria de un proceso en un momento
+     - Estado técnico interno; no se persiste como estado del dominio
+   * - Identidad del codificador (embeddings)
+     - T
+     - Modelo y revisión que produjeron un vector de búsqueda
+     - Técnico mientras no exista un caso de uso de búsqueda semántica
+   * - Modalidad de ejecución
+     - D (como destino)
+     - Biblioteca integrada, proceso independiente, equipo vinculado, servicio propio o proveedor externo
+     - Las variantes de integración (biblioteca, proceso) son técnicas; las que cambian **dónde** se procesa son valores del **destino de ejecución** (§3)
+   * - Equipo vinculado
+     - D (candidato)
+     - Otro equipo del Usuario autorizado como destino de ejecución
+     - Entrada en el §3
+   * - Hardware discovery; resource admission; model routing; checkpoint; ventana de procesamiento
+     - T
+     - Detección del hardware; admisión según recursos; selección de modelo y destino; punto de reanudación; fragmento físico del audio
+     - Diseño. El avance recuperable que ve el Usuario son los segmentos y resultados intermedios válidos (modelo, §2.8)
+   * - Unidad de cualificación; compatibilidad; ejecución demostrada; cualificación; recomendación
+     - Q
+     - ``Q = (Model, Runtime, Hardware, Configuration, Use Case)`` y los cuatro grados de evidencia sobre ella
+     - No son términos del dominio (modelo, §2.5). Lo que el Usuario ve es una observación sobre el modelo de inferencia para una operación (UC-39: «compatibilidad»)
+   * - Veredicto de cualificación de inferencia (``QUALIFIED``, ``QUALIFIED_WITH_LIMITATIONS``, ``EXECUTABLE_NOT_QUALIFIED``, ``INCOMPATIBLE``, ``UNVERIFIED``, ``FAILED``)
+     - Q
+     - Conclusión recalculable sobre una unidad de cualificación
+     - Siempre con el nombre completo: «cualificado» sin calificar es el estado de un concepto de este modelo (A-16, DV-17)
 
 .. _analysis-domain-dictionary-2-reglas-de-redaccion:
 
@@ -523,6 +607,84 @@ Ningún término se borra ni se mueve: el vocabulario de diseño los conserva co
      - Idioma de la interfaz (técnico; nunca cambia la identidad de una petición)
      - Vocabulario §1.2
      - Aprobado
+   * - Segmento
+     - ``segment``
+     - Parte con identidad estable de un resultado textual o temporal: su texto y, cuando se conocen, su intervalo en el medio y su hablante
+     - Ventana o fragmento de procesamiento (técnico); segmento de subtítulo; capítulo
+     - DC-26
+     - Candidato
+   * - Revisión de un resultado
+     - ``output revision``
+     - Versión conservada de un resultado que el Usuario corrige o reprocesa; la más reciente es la vigente y las anteriores no se modifican
+     - Borrador (no publicado); revisión de un modelo; revisión de contexto; contador de concurrencia
+     - DC-27; UC-33 A6
+     - Candidato
+   * - Destino de ejecución
+     - ``execution target``
+     - Lugar donde ocurre una ejecución tal como lo distingue el Usuario: esta instalación, otro equipo propio vinculado o un proveedor externo
+     - Dispositivo, backend (técnicos); instalación (lugar de estado)
+     - DC-28; BR-55 (1); UC-34 A5
+     - Candidato
+   * - Equipo vinculado
+     - ``linked device``
+     - Equipo del Usuario, distinto del que usa, que este autoriza como destino de ejecución
+     - Proveedor externo; servidor autoadministrado
+     - DC-28 (valor del destino)
+     - Candidato
+   * - Revisión de un modelo
+     - ``model revision``
+     - Contenido inmutable de un modelo de inferencia en un momento; otra revisión se trata como otro modelo
+     - Versión del runtime; revisión de un resultado
+     - DC-18; UC-39 A5
+     - Propuesto
+   * - Transcripción temporizada; transcripción generada, obtenida, importada o revisada
+     - ``timed transcript``; ``generated``, ``obtained``, ``imported``, ``revised``
+     - Transcripción cuyos segmentos tienen marcas de tiempo / origen de una transcripción: producida por el producto, publicada por el sitio, aportada por el Usuario o corregida por él
+     - Subtítulos (siempre temporizados)
+     - Modelo, §4.23; UC-33, UC-24, UC-33 A6
+     - Propuesto (la importada depende de Q9)
+   * - Propósito de la traducción
+     - ``translation purpose``
+     - Finalidad que fija qué debe conservar una traducción (técnica, estudio, bilingüe, doblaje, ajuste a duración); distinto propósito, distinto resultado
+     - Idioma de destino; refinamiento lingüístico (técnica de ejecución)
+     - Modelo, §2.5 e IN-15; BR-55 (1) (propuesta)
+     - Propuesto
+   * - Marca temporal; hablante
+     - ``timestamp``; ``speaker``
+     - Instante o intervalo de un segmento en la línea de tiempo del medio / etiqueta de quién habla en un segmento, sin identidad entre contenidos
+     - Duración de un resultado / voz (DC-24)
+     - Modelo, §2.5; UC-33 A4
+     - Propuesto
+   * - Capítulo
+     - ``chapter``
+     - Intervalo con nombre de un contenido, publicado por el sitio o identificado al procesar
+     - Segmento; colección
+     - Modelo, §2.5; UC-35 A2
+     - Propuesto
+   * - Pista de audio; pista de voz; pista doblada
+     - ``audio track``, ``voice track``, ``dubbed track``
+     - Secuencia de audio de un medio con su idioma y su origen / pista producida al generar voz o doblar, que es un resultado
+     - Idioma de la pista de audio (atributo de la petición)
+     - Modelo, §2.5 y A-18; UC-38 A7
+     - Propuesto
+   * - Medio multilingüe
+     - ``multilingual media``
+     - Resultado derivado que reúne el contenido con pistas de audio o subtítulos en otros idiomas sin modificar el original
+     - Exportación (copia, BR-52)
+     - Modelo, §2.6; UC-38 paso 6; UC-36 A6
+     - Propuesto
+   * - Guion de doblaje
+     - ``dub script``
+     - Texto adaptado para decirse dentro de la duración de cada segmento
+     - Traducción técnica; sugerencia de condensación
+     - Modelo, §2.6; Q10
+     - Propuesto (naturaleza pendiente: Q10)
+   * - Glosario terminológico
+     - ``glossary``
+     - Lista de términos con la traducción o el tratamiento que se les fija
+     - Diccionario de pronunciación de la voz
+     - Modelo, §2.6; Q16
+     - Propuesto (naturaleza pendiente: Q16)
    * - Resultado esperado
      - Sin identificador (término del método)
      - Efecto que se espera obtener en la situación del Usuario o del negocio al usar los entregables (*outcome* de PMBOK)
@@ -530,7 +692,7 @@ Ningún término se borra ni se mueve: el vocabulario de diseño los conserva co
      - :ref:`Análisis estratégico, §2 <business-strategy-analysis-2-cadena-de-valor>`
      - Propuesto (A-06)
 
-**Población:** 63 entradas que cubren 82 términos *D* del vocabulario y 6 términos que el vocabulario no tenía (cola, procedencia del resultado, propiedad de un resultado, modo de acceso a la red, especificación de la obtención, resultado esperado). Los términos *D* del vocabulario que no tienen entrada propia están cubiertos por la entrada que los agrupa (por ejemplo, ``required output`` en «Tipo de resultado»).
+**Población:** 76 entradas que cubren 82 términos *D* del vocabulario y 6 términos que el vocabulario no tenía (cola, procedencia del resultado, propiedad de un resultado, modo de acceso a la red, especificación de la obtención, resultado esperado), más 13 entradas de la 1.4.1 (segmento, revisión de un resultado, destino de ejecución, equipo vinculado, revisión de un modelo, formas de la transcripción, propósito de la traducción, marca temporal y hablante, capítulo, pistas, medio multilingüe, guion de doblaje y glosario terminológico). En la 1.4.0 eran 63. Los términos *D* del vocabulario que no tienen entrada propia están cubiertos por la entrada que los agrupa (por ejemplo, ``required output`` en «Tipo de resultado»).
 
 .. _analysis-domain-dictionary-4-sinonimos-polisemia-y-ambiguedades:
 
@@ -550,8 +712,8 @@ Las ambigüedades con identificador ``A-NN`` y su estado están en el :ref:`mode
      - *media* / *content* / contenido; *job output* / *output* / resultado; *recover* / *recovery*
      - Un término canónico por concepto: contenido (``media``), resultado (``job output``; ``output`` solo en el código), recuperación (A-01, A-08)
    * - Polisémicos
-     - resultado (*output* frente a *outcome*); procedencia; acceso; modelo; perfil; proceso; suscripción; exportar; fuente
-     - Siempre calificados: resultado esperado (A-06), procedencia del job o del resultado (A-10), acceso comercial o perfil de acceso (A-11), modelo de inferencia (A-12), perfil de descarga o de acceso (A-14), proceso de negocio o procesamiento (A-15), suscripción de contenido o comercial (A-02), exportar la cola o un resultado, fuente de contenido (A-09)
+     - resultado (*output* frente a *outcome*); procedencia; acceso; modelo; perfil; proceso; suscripción; exportar; fuente; cualificación; segmento; pista; revisión; local
+     - Siempre calificados: resultado esperado (A-06), procedencia del job o del resultado (A-10), acceso comercial o perfil de acceso (A-11), modelo de inferencia (A-12), perfil de descarga o de acceso (A-14), proceso de negocio o procesamiento (A-15), suscripción de contenido o comercial (A-02), exportar la cola o un resultado, fuente de contenido (A-09); 1.4.1: veredicto de cualificación de inferencia frente a concepto cualificado (A-16), segmento de un resultado frente a ventana de procesamiento (A-17), pista contenida frente a pista producida (A-18), revisión de un resultado, de un modelo o de contexto (A-19), y «local» (esta instalación o equipo vinculado, §1.1)
    * - Ambiguos
      - sitio (agrupación de extractores); identidad de la petición; medio local; historial
      - A-04 y A-05 abiertas; medio local e historial pendientes (modelo conceptual, §2.1)
@@ -568,8 +730,8 @@ Las ambigüedades con identificador ``A-NN`` y su estado están en el :ref:`mode
      - *site wait* («se guarda en la base de datos»), *output claim* («archivo exclusivo en ``state/output-claims/``»), *owner token* (``<id>@<created_at>``), *execution window* («``run`` puede enviar»), *format selector* (expresión de yt-dlp)
      - En el diccionario se definen sin la tecnología; el vocabulario conserva la forma técnica (DV-09)
    * - Pendientes de cualificación
-     - ejecución, proyecto de procesamiento, borrador, voz, resultado intermedio; historial, medio local, anotación
-     - Candidatos o pendientes del modelo conceptual
+     - ejecución, proyecto de procesamiento, borrador, voz, resultado intermedio, segmento, revisión de un resultado, destino de ejecución; historial, medio local, anotación; guion de doblaje, glosario terminológico, estado de consumo
+     - Candidatos o pendientes del modelo conceptual (Q9 a Q17 para los de la 1.4.1)
    * - No intercambiables (§81)
      - *Job*, *Task*, *Execution*, *Attempt*, *Process*, *Workflow*
      - Job (dominio); *task* (método, vocabulario §4); ejecución (candidato); intentos (propiedad); proceso (negocio o sistema operativo, A-15); *workflow* (descartado)
@@ -609,8 +771,32 @@ Terminología observada en productos de referencia (lectura de la 1.4.0; no se a
    * - *project*
      - VoiceStudio, VoiceBlueprintPro
      - Proyecto de procesamiento (candidato)
+   * - *dub job* (``job_id`` del doblaje), tarea de ``TaskManager``, *batch job*
+     - VoiceBlueprintPro
+     - Tres sentidos de *job* (VBP-09): espacio de trabajo de un medio, tarea de ejecución y lote. En ehangor solo el segundo se parece a una ejecución (candidato) y ninguno es el job
+   * - *studio project*
+     - VoiceBlueprintPro
+     - Instantánea del editor que referencia un job: proyecto de procesamiento (candidato), no colección
+   * - *voice profile* (``clone``, ``design``)
+     - VoiceBlueprintPro
+     - Voz (candidato) solo en su variante diseñada o predefinida; la clonación está fuera del dominio
+   * - ``segments_rev``, ``segments_write_rev``
+     - VoiceBlueprintPro
+     - Contadores de concurrencia; **no** son revisiones de un resultado (A-19)
+   * - ``request.json`` y ``checkpoint.json`` (doblaje en el teléfono)
+     - VoiceBlueprintPro (Android)
+     - Petición con especificación fijada / avance recuperable, que en ehangor son los segmentos y resultados intermedios válidos (modelo, §2.8)
+   * - *Run on: This phone / My computer*
+     - VoiceBlueprintPro (SPEC móvil)
+     - Destino de ejecución (candidato)
+   * - ``QUALIFIED``, ``PARTIALLY_QUALIFIED``
+     - Referencias de ehangor (inventario) y veredictos candidatos de cualificación
+     - En el inventario: aplicabilidad evaluada; en la cualificación: veredicto de inferencia. Ninguno es el estado «cualificado» de un concepto (A-16)
+   * - ``DISCOVERED``, ``DOWNLOADABLE``, ``INSTALLED``, ``RESIDENT``…
+     - Aplicaciones de IA local; §84 de la instrucción 1.4.1
+     - Solo «instalado» es condición del dominio del modelo de inferencia; los demás son hechos de catálogo, condiciones calculadas, resultados de comprobación o estado técnico
 
-Fuente: lectura de referencias de la 1.4.0 (commits Seal ``5a4f5fb9``, YTDLnis ``0c2fd4eb``, NewPipe ``62c87aa6b``, VidBee ``587f0d0``, Ghost-Downloader-3 ``b824a78f``, YTDownload-2026 ``0abda8e``, Parabolic ``1118e6a3``, Open Video Downloader ``c402ee3``, VoiceStudio ``d9061408c``, vlc-android ``17fbcc953``), resumida en :ref:`interesados y necesidades, §8 <business-stakeholders-and-needs-8-organizacion-en-productos-de-referencia>`.
+Fuente: lectura de referencias de la 1.4.0 (commits Seal ``5a4f5fb9``, YTDLnis ``0c2fd4eb``, NewPipe ``62c87aa6b``, VidBee ``587f0d0``, Ghost-Downloader-3 ``b824a78f``, YTDownload-2026 ``0abda8e``, Parabolic ``1118e6a3``, Open Video Downloader ``c402ee3``, VoiceStudio ``d9061408c``, vlc-android ``17fbcc953``), resumida en :ref:`interesados y necesidades, §8 <business-stakeholders-and-needs-8-organizacion-en-productos-de-referencia>`. Filas de la 1.4.1: :doc:`análisis de VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>` (``e9a2a63``), :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>` y :doc:`cualificación de inferencia </knowledge-base/research/inference-qualification-analysis>`.
 
 .. _analysis-domain-dictionary-6-coherencia-y-divergencias:
 
@@ -703,9 +889,19 @@ Comprobación de la terminología del modelo conceptual y del diccionario con la
      - Vocabulario, introducción
      - Términos del dominio sin forma técnica acordada
      - Identificadores pendientes; ``queue`` se propone (componente ``job_queue`` en el código)
+   * - DV-16
+     - El objetivo aceptado de UC-33 y la entrada «Transcripción» (§3) exigen marcas de tiempo; UC-34 A3 acepta texto sin tiempos, la investigación (§39 de la 1.4.1) pide reconocer la transcripción útil sin ellos, y la definición dice «obtenido del audio», lo que excluye la obtenida del sitio y la importada
+     - UC-33 (objetivo); §3 de este diccionario; UC-34 A3
+     - Una transcripción sin tiempos o aportada por el Usuario no cabría en la definición
+     - «Temporizada» como atributo y formas de la transcripción como entradas propuestas (§3; modelo, IN-16); la definición aprobada no se cambia aquí. Redacción del objetivo de UC-33: agente ``requirements`` (1.5.0)
+   * - DV-17
+     - «Cualificado» designa el estado de un concepto de este modelo, el veredicto ``QUALIFIED`` de la cualificación de inferencia, la aplicabilidad evaluada del inventario de referencias y *device qualification* del vocabulario §1.3
+     - Modelo conceptual §2.1; investigación de cualificación §10 (QF-14); inventario de referencias; vocabulario §1.3
+     - Una afirmación «modelo cualificado» es ambigua entre «concepto con evidencia» y «modelo de inferencia que satisface criterios»
+     - Calificar siempre (A-16; §1.1). Nombre del veredicto en la especificación suplementaria (SUP-P10): quien la administre
 
 **Coherencia comprobada sin divergencia:** la visión 2.0 no impone organización (§9) y el modelo no hace obligatoria ninguna agrupación (IN-07); los objetivos OBJ-01 y OBJ-05 usan «resultado» como *output* o como resultado esperado de forma distinguible; los procesos P1 a P6 y las capacidades C01 a C18 usan «resultado», «colección», «suscripción» y «acceso comercial» con el significado de este diccionario; las reglas de tipo hecho (BR-29, BR-32, BR-40, BR-46, BR-50, BR-52) coinciden con sus entradas.
 
 **Enlace desde el análisis estratégico.** El :ref:`análisis estratégico, §2 <business-strategy-analysis-2-cadena-de-valor>` y la visión, §10.4, remiten ya a este diccionario (§4) por la ambigüedad del término «resultado» y de «procedencia»; el detalle de A-06 y A-10 está en el :ref:`modelo conceptual, §3 <analysis-domain-model-3-ambiguedades>`.
 
-**Estado de las divergencias tras la integración de la 1.4.0:** cerradas DV-11, DV-13 y DV-14 por sus autoridades; DV-10 aplicada en la visión y abierta en BR-46; las demás, abiertas con la propuesta indicada.
+**Estado de las divergencias tras la integración de la 1.4.0:** cerradas DV-11, DV-13 y DV-14 por sus autoridades; DV-10 aplicada en la visión y abierta en BR-46; las demás, abiertas con la propuesta indicada. **1.4.1:** DV-16 y DV-17 nuevas y abiertas; ninguna anterior cambia de estado.

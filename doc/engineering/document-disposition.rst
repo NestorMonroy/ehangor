@@ -80,7 +80,7 @@ Qué se hace con cada autoridad afectada por la 1.1.1, sin sustituciones destruc
 
 .. document-disposition:start
 
-Archivos: **288**.
+Archivos: **290**.
 
 .. list-table::
    :header-rows: 1
@@ -97,8 +97,8 @@ Archivos: **288**.
      - 0
      - 2
    * - analysis
-     - 34
-     - 27
+     - 36
+     - 29
      - 6
      - 1
    * - architecture
@@ -147,8 +147,8 @@ Archivos: **288**.
      - 14
      - 2
    * - **Total**
-     - **288**
-     - 88
+     - **290**
+     - 90
      - 184
      - 16
 
@@ -204,7 +204,7 @@ Archivos: **288**.
      - reStructuredText
      - Inventario de la instrucción ehangor 1.0.0 (§44 y §45)
      - —
-     - 6
+     - 7
      - 1
      - ``MOVE``
      - ``doc/analysis/behavior-models.rst``
@@ -218,7 +218,7 @@ Archivos: **288**.
      - reStructuredText
      - Consolidado en la instrucción ehangor 1.0.0 (§41)
      - —
-     - 20
+     - 21
      - 5
      - ``MOVE``
      - ``doc/analysis/capabilities.rst``
@@ -422,6 +422,34 @@ Archivos: **288**.
      - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
      - SVG desactualizado frente a su fuente
      - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``analysis/diagrams/domain-model-information-products.puml``
+     - Fuente PlantUML de un diagrama citado en analysis/
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.1 (§111 a §116 y §42): vista del modelo conceptual de productos de información
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/domain-model-information-products.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``analysis/diagrams/domain-model-information-products.svg``
+     - SVG generado de diagrams/domain-model-information-products.puml, citado con figure en analysis/
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.1 (§111 a §116 y §42): vista del modelo conceptual de productos de información
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/analysis/diagrams/domain-model-information-products.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
    * - ``analysis/diagrams/domain-model-request-and-work.puml``
      - Fuente PlantUML de un diagrama citado en analysis/
      - Fuente de diagrama
@@ -597,7 +625,7 @@ Archivos: **288**.
      - Nuevo en la instrucción ehangor 1.4.0 (§88–§91): definiciones nuevas propuestas; el vocabulario de diseño conserva sus 144 términos
      - —
      - 6
-     - 4
+     - 7
      - ``PRESERVE``
      - ``doc/analysis/domain-dictionary.rst``
      - ``NONE``
@@ -611,7 +639,7 @@ Archivos: **288**.
      - Nuevo en la instrucción ehangor 1.0.0 (§42)
      - —
      - 17
-     - 1
+     - 7
      - ``MOVE``
      - ``doc/analysis/domain-model.rst``
      - ``CONVERTED``
@@ -2080,7 +2108,7 @@ Archivos: **288**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (§98–§105, §40–§41): investigación; todo lo propuesto es candidato
      - —
-     - 1
+     - 3
      - 9
      - ``PRESERVE``
      - ``doc/knowledge-base/research/inference-qualification-analysis.rst``
@@ -2150,7 +2178,7 @@ Archivos: **288**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (§61–§68, §128, §53): análisis estático del 2026-11-29, sin ejecución
      - —
-     - 1
+     - 3
      - 8
      - ``PRESERVE``
      - ``doc/knowledge-base/research/local-ai-applications-analysis.rst``
@@ -2164,7 +2192,7 @@ Archivos: **288**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (Parte VIII, §43, §44, §46 a §48), 2026-11-29: análisis estático y un experimento aislado con material sintético
      - —
-     - 1
+     - 2
      - 13
      - ``PRESERVE``
      - ``doc/knowledge-base/research/multimedia-playback-analysis.rst``
@@ -2262,7 +2290,7 @@ Archivos: **288**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (Parte V, §23 a §32): análisis estático del 2026-11-29 sobre ``e9a2a63``
      - —
-     - 1
+     - 3
      - 0
      - ``PRESERVE``
      - ``doc/knowledge-base/research/voiceblueprintpro-analysis.rst``

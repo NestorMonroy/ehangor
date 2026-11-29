@@ -1,0 +1,80 @@
+@startuml
+' Modelo conceptual, §7.4 Productos de información, revisiones y destino.
+' Pregunta: ¿cómo se relacionan la transcripción, la traducción, los
+' subtítulos y la voz con su contenido, sus segmentos y sus revisiones sin
+' depender del doblaje, y dónde se registra con qué y dónde se produjeron?
+' Las especializaciones (§4.23) no son conceptos con contrato propio: las
+' clasifica la operación. Los conceptos candidatos llevan la marca
+' «candidato» y borde discontinuo; sus relaciones son candidatas (línea
+' discontinua). Solo se dibuja cardinalidad donde la relación la fija.
+skinparam shadowing false
+hide circle
+hide methods
+hide empty members
+hide stereotype
+left to right direction
+
+class "Contenido\n(media)" as Content
+class "Resultado\n(job output)" as Output
+class "Resultado derivado\n(derived result)" as DerivedResult
+class "Transcripción" as Transcript {
+  idioma
+  temporizada o no
+}
+class "Traducción" as Translation {
+  idioma de destino
+  propósito, propuesto
+}
+class "Subtítulos" as Subtitles
+class "Resumen" as Summary
+class "Voz generada" as GeneratedSpeech
+class "Pista doblada" as DubbedTrack
+class "Segmento\n(segment)\ncandidato" as Segment <<candidato>> #F5F5F5;line.dashed {
+  texto
+  intervalo, si se conoce
+  hablante, si se distingue
+}
+class "Revisión de un resultado\n(output revision)\ncandidato" as Revision <<candidato>> #F5F5F5;line.dashed
+class "Modelo de inferencia\n(inference model)" as InferenceModel {
+  nombre y revisión inmutable
+}
+class "Voz\n(voice)\ncandidato" as Voice <<candidato>> #F5F5F5;line.dashed
+class "Job\n(job)" as Job
+class "Ejecución\n(execution)\ncandidato" as Execution <<candidato>> #F5F5F5;line.dashed
+class "Destino de ejecución\n(execution target)\ncandidato" as ExecutionTarget <<candidato>> #F5F5F5;line.dashed
+
+DerivedResult -up-|> Output : RC-20
+Transcript -up-|> DerivedResult
+Translation -up-|> DerivedResult
+Subtitles -up-|> DerivedResult
+Summary -up-|> DerivedResult
+GeneratedSpeech -up-|> DerivedResult
+DubbedTrack -up-|> DerivedResult
+Output "*" --> "0..1" Content : representa (RC-18)
+Transcript --> Content : deriva de (RC-19)
+DerivedResult ..> Segment : se compone de (RC-35)
+Segment ..> Segment : corresponde a (RC-36)
+Revision ..> Output : es versión de (RC-37)
+DerivedResult ..> Revision : deriva de (RC-38)
+Job "1" --> "0..*" Output : produce (RC-16)
+Job ..> Execution : se realiza en (RC-22)
+Execution ..> ExecutionTarget : ocurre en (RC-39)
+GeneratedSpeech ..> Voice : con
+Voice ..> InferenceModel : requiere (RC-40)
+
+note right of Transcript
+  Útil sin doblaje ni marcas
+  temporales (IN-16); formas:
+  generada, obtenida del sitio,
+  importada (Q9), revisada.
+end note
+note bottom of Revision
+  Una revisión nueva no modifica la
+  anterior ni sus derivados (IN-14).
+end note
+note bottom of Translation
+  Varias por idioma y propósito
+  coexisten (IN-15); guion de
+  doblaje: Q10.
+end note
+@enduml
