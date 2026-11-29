@@ -1186,3 +1186,488 @@ Los antecedentes de la instrucción se contrastan con sus autoridades al cerrar 
      - 3
      - 3
      - Las tres marcadas «(análisis)» del inventario de interacciones, junto a seis flujos vigentes; sin cambios en la 1.4.1
+
+
+.. _project-management-continuity-plan-15-continuidad-tras-la-1-4-2:
+
+15. Continuidad tras la 1.4.2
+-----------------------------
+
+La 1.4.2 es una ejecución de investigación diferencial, evaluación, experimentación aislada y documentación: no implementa funcionalidad, no selecciona lenguaje, runtime ni modelos y no inicia la 1.5.0 (instrucción 1.4.2, §5). El §14 se conserva como registro histórico de la 1.4.1: este apartado no lo reescribe y remite a él.
+
+.. _project-management-continuity-plan-15-1-preparacion-de-las-decisiones-del-responsable:
+
+15.1 Preparación de las decisiones del Responsable (1.4.2, §133 a §143)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Cada decisión D141-01 a D141-09 del :ref:`§14.2 <project-management-continuity-plan-14-2-decisiones-del-responsable>` se prepara de nuevo con la evidencia de la 1.4.2 y los dieciséis elementos del §143. **Preparar no es aprobar** (§133, §177): ninguna recomendación de este apartado es una decisión, ninguna cambia el estado de una autoridad y todas siguen pendientes del Responsable. Cuando una parte de la cuestión ya la resuelve una decisión vigente (ADR, D-xx, BR, visión o flujo básico aceptado), se cita esa decisión y esa parte **no se vuelve a pedir**; la pregunta exacta se reduce a lo que queda abierto. Las etiquetas de evidencia son las del §16 de la instrucción (Declarado, Inspeccionado, Ejecutado, Evaluado) más *inferencia del investigador*.
+
+.. list-table:: Relación con las decisiones vigentes y estado
+   :header-rows: 1
+   :widths: auto
+
+   * - Decisión
+     - Lo que ya resuelve una decisión vigente (no se pide de nuevo)
+     - Lo que queda para el Responsable
+     - Cambio frente a la recomendación de la 1.4.1
+     - Estado
+   * - D141-01 Consumo multilingüe
+     - D-23 (aprobada): consumo e IA son objetivos distintos; no decide la reproducción. R-48: el consumo no se condiciona a instalar modelos
+     - Alcance funcional objetivo de NEED-13 y, por separado, la secuencia
+     - Precisa: la necesidad de la reproducción integrada ya está declarada en NEED-13; falta la demanda externa, no la necesidad
+     - Preparada; pendiente de aprobación
+   * - D141-02 Subtítulos
+     - Ninguna sobre la preferencia; BR-52 (exportar no modifica el original)
+     - Preferencia funcional y significado de UC-36 A6 (flujo propuesto)
+     - Coincide; añade la evidencia de pérdida en MP4 y de recodificación al quemar
+     - Preparada; pendiente de aprobación
+   * - D141-03 Preservación del original
+     - BR-53 (D-22, aprobada): ningún reemplazo sin petición explícita, atómico; BR-52. El reemplazo por omisión ya está prohibido
+     - Vía explícita al reutilizar ``--embed-subs`` y política sin duplicación innecesaria
+     - Amplía: el postprocesador también descarta pistas de subtítulo existentes (Ejecutado)
+     - Preparada; pendiente de aprobación
+   * - D141-04 Motor único
+     - ADR-0032 (aceptada): modelo funcional único, contratos, ensamblaje, capacidades por responsabilidad, sin tecnología elegida
+     - Confirmar que «motor único» no impone código fuente, runtime, biblioteca ni binario comunes
+     - Coincide; añade Binding, Backend y Build Artifact como dimensiones por plataforma
+     - Preparada; pendiente de aprobación
+   * - D141-05 Clonación de voz
+     - Visión, §9 (exclusión aprobada en ``7dc9842``, no revertida); reglas, §7: una voz por hablante elegida o diseñada no la contradice
+     - Si se revisa la exclusión, por separado para voces de terceros y para la voz propia del Usuario
+     - **Corrige:** «admitir voces propias verificadas» implicaba clonar la voz del Usuario y modificaba la exclusión
+     - Preparada; pendiente de aprobación
+   * - D141-06 Licencias de modelos
+     - D-24 y el modelo comercial aprobado (explotación comercial ya decidida); UC-39, flujo básico aceptado (aceptar y registrar la licencia); tratamiento vigente de R-37
+     - Tratamiento por fase (investigación, experimentación, cualificación, uso por el producto, distribución comercial)
+     - Matiza: aplazar hasta D-25 a D-28 no cambia el tratamiento de la distribución, porque el carácter comercial ya está aprobado
+     - Preparada; pendiente de aprobación
+   * - D141-07 Corpus y cualificación
+     - Ninguna (SUP-P10 sigue propuesto)
+     - Criterios, corpus y condiciones por actividad
+     - Amplía con la metodología del análisis de cualificación (§15 a §24); sin umbrales
+     - Preparada; pendiente de aprobación; campaña ASR pendiente de integración
+   * - D141-08 Modelo conceptual
+     - Q11 en parte (BR-55 (4); BR-53 y D-22) y Q13 en parte (BR-55 (1); flujos básicos aceptados de UC-33 a UC-35, UC-37 y UC-38)
+     - El resto de Q9 a Q18, una a una
+     - Amplía: se añade Q18 a las prioritarias
+     - Preparada; pendiente de aprobación
+   * - D141-09 Opal
+     - Ninguna
+     - Indicar otra referencia o retirarla
+     - Coincide; identidad del candidato verificada, correspondencia no verificable
+     - Preparada; pendiente de respuesta
+
+**D141-01 — Consumo multilingüe (§134)**
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Elemento (§143)
+     - Contenido
+   * - 1. Pregunta exacta
+     - ¿Qué alcance funcional objetivo debe tener la atención de NEED-13 —A, exportación de resultados interoperables; B, consulta sincronizada del contenido y de su información derivada; C, reproducción integrada en ehangor, o una combinación— y, por separado, con qué secuencia incremental se aborda? La secuencia no fija el alcance
+   * - 2. Contexto
+     - NEED-13 declarada por el Responsable en la 1.4.1; C19 candidata sin caso de uso; ningún reproductor ni *framework* elegido (ADR-0032, decisión 8). D-23 separa consumo e IA y no decide la reproducción
+   * - 3. Necesidad
+     - NEED-13 (SH-01, perfiles P-C y P-D): comprender en el idioma elegido, elegir pista y subtítulos y pasar «del medio a su transcripción, traducción o subtítulos y de vuelta» sin perder la posición. OBJ-05 y BReq-06 siguen pendientes; la demanda de usuarios externos no está validada
+   * - 4. Alternativas
+     - (i) Alcance A permanente: el reproductor externo como límite. (ii) Alcance A + B, con salto del texto al reproductor externo en una posición o con un canal de control local. (iii) Alcance A + B + C, con secuencia A → B → C. (iv) Alcance C directamente
+   * - 5. Evidencia
+     - :doc:`Reproducción </knowledge-base/research/multimedia-playback-analysis>`, §14.3 (niveles evaluados por separado) y §14.4: un reproductor externo satisface los pasos 1 a 4 y 6 del escenario, 3 y 5 con condiciones y 9 en una dirección, y **no** los pasos 7, 8, 10 y 11 (PB-25; Inspeccionado e inferencia). §6 y §14.6: A se produce sin recodificar (Ejecutado). §14.5: libmpv y libVLC permiten controlar pistas, posición y eventos (PB-27, Inspeccionado). PB-09: ninguna referencia tiene vista de transcripción
+   * - 6. Restricciones
+     - Por plataforma: libVLC 4 no es la versión estable en Android (libVLC 3.7.8 por omisión) ni en iOS, y LibVLCSharp 3.x expone el contrato de libVLC 3 (PB-28); el IPC de mpv se declara inseguro y solo sirve en el equipo local (PB-29); servicios en primer plano limitados en Android y ejecución en segundo plano sin garantía en iOS (:doc:`multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`). Licencias LGPL o GPL del reproductor (reproducción, §7.2). El consumo no puede exigir IA (D-23, R-48)
+   * - 7. Ventajas
+     - (i) Coste mínimo, sin C19. (ii) Consulta y búsqueda sin reproductor propio. (iii) Cubre NEED-13 tal como está redactada con entrega incremental; los archivos de A y la vista de B sirven después a C (PB-26). (iv) Cubre todo de una vez
+   * - 8. Desventajas
+     - (i) Deja sin atender los pasos 7, 8, 10 y 11, que son los que distinguen NEED-13 de reproducir un video. (ii) Deja fuera el paso del medio al texto y la revisión con el medio. (iii) Exige más adelante integrar un reproductor por plataforma con contratos distintos. (iv) Coste alto antes de validar la demanda y sin reproductor estable en móvil
+   * - 9. Riesgos
+     - R-48; R-49 si un canal de control saliera del equipo; R-51 y R-52 por formatos y componentes; madurez desigual del reproductor como biblioteca por plataforma (riesgo candidato propuesto por la investigación de reproducción, sin número asignado)
+   * - 10. Consecuencias funcionales
+     - (ii) a (iv) dan contenido a C19 y exigen casos de uso de consumo (los 9 candidatos de consumo de la :doc:`trazabilidad </requirements/traceability>`, §12); (i) no. Ninguna cambia los UC aceptados
+   * - 11. Consecuencias conceptuales
+     - El estado de consumo por contenido (Q17, PB-07) solo tiene objeto con C o con un canal de control; B y C se apoyan en el Segmento con marcas de tiempo (DC-26, candidato) y en DV-16
+   * - 12. Consecuencias técnicas conocidas
+     - A reutiliza la multiplexación sin recodificar con el FFmpeg existente; B necesita una vista de los productos textuales y abrir el medio en una posición; C, una biblioteca de reproducción por plataforma (retrollamadas de libVLC 4 frente a eventos de libVLC 3; API C y de *render* de libmpv)
+   * - 13. Reversibilidad
+     - Declarar el alcance objetivo es reversible; A y B son acumulativos (PB-26). Elegir una biblioteca de reproducción por plataforma sería difícil de revertir y no se decide aquí
+   * - 14. Actividades condicionadas
+     - Requisitos y casos de uso de C19; Q17; evaluación de reproductores por plataforma con su versión estable; reconciliación del consumo en UC-33 a UC-40
+   * - 15. Recomendación fundamentada
+     - (iii): alcance objetivo A + B + C, porque NEED-13 enumera resultados que solo C satisface (§14.4); secuencia A → B → C, sin fecha y sin elegir reproductor; C condicionado a la validación de la demanda externa y a una evaluación por plataforma. No se recomienda limitar permanentemente el producto a reproductores externos (§134)
+   * - 16. Autoridad de aprobación
+     - Responsable (gestión del producto); OBJ-05 y BReq-06, también del Responsable
+
+**D141-02 — Subtítulos (§135)**
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Elemento (§143)
+     - Contenido
+   * - 1. Pregunta exacta
+     - ¿Qué preferencia **funcional** rige la entrega de subtítulos —seleccionables (pista del contenedor o archivo externo), permanentes, bilingües— y, en consecuencia, qué significa UC-36 A6 («incorporar a un medio», flujo propuesto)? La pregunta no elige formato, contenedor ni codificador
+   * - 2. Contexto
+     - UC-36 aceptado en su objetivo y flujo básico; A6 propuesto y ambiguo (PB-14). La instrucción orienta a preferir seleccionables con los permanentes como alternativa explícita (§118), sin selección tecnológica
+   * - 3. Necesidad
+     - NEED-13 (elegir subtítulos, dos idiomas a la vez); NEED-05 (los subtítulos como producto)
+   * - 4. Alternativas
+     - (i) Seleccionables por omisión y permanentes como opción explícita. (ii) Solo seleccionables. (iii) Permanentes por omisión. (iv) Solo externos. Bilingües, transversal: dos pistas seleccionables, un archivo con dos líneas por evento o quemados
+   * - 5. Evidencia
+     - Reproducción, §14.6 E2 a E4 y §14.7 (Ejecutado): los seleccionables no recodifican; quemar recodifica el video (PB-36); en MP4 la conversión a ``mov_text`` conserva cursiva y negrita y pierde color, posición y nombre del hablante, mientras MKV lo conserva todo (PB-31); el SRT en MP4 exige ``mov_text`` (PB-14, §6)
+   * - 6. Restricciones
+     - La build gestionada es LGPL y no incluye ``libx264`` (R-52); R-51; soporte desigual del subtítulo secundario (mpv sin estilos); la asociación de un externo se pierde al renombrar (inferencia)
+   * - 7. Ventajas
+     - (i) Conserva el original, permite cambiar de idioma, no recodifica y cubre los reproductores sin soporte de pistas. (ii) Un solo camino. (iii) Funciona en cualquier reproductor. (iv) No toca el medio
+   * - 8. Desventajas
+     - (i) Dos caminos que mantener. (ii) Sin salida para reproductores sin pistas. (iii) Irreversible, con pérdida de calidad y codificador de video necesario. (iv) Asociación frágil
+   * - 9. Riesgos
+     - R-51, R-52; pérdida de calidad por recodificación
+   * - 10. Consecuencias funcionales
+     - A6 se precisa en dos flujos: pista seleccionable y quemado como petición explícita con advertencia; el bilingüe como opción; los externos se exportan según BR-52
+   * - 11. Consecuencias conceptuales
+     - El medio con subtítulos incorporados es un resultado derivado nuevo (DC-11), como ya dice A6; un bilingüe en un archivo es una representación, no un producto nuevo (inferencia). Ningún concepto nuevo
+   * - 12. Consecuencias técnicas conocidas
+     - El contenedor sigue la finalidad (reproducción, §9): MKV conserva; MP4 convierte; quemar exige un codificador de video y recodificar
+   * - 13. Reversibilidad
+     - La preferencia es reversible; un archivo con subtítulos quemados no
+   * - 14. Actividades condicionadas
+     - FR de UC-36 A6; exportación con varias pistas (UC-38 A7); evaluación de un codificador de video para quemar
+   * - 15. Recomendación fundamentada
+     - (i), coincidente con la 1.4.1 y con la orientación del §118: advertir la pérdida en MP4 y la irreversibilidad al quemar; bilingüe preferente como dos pistas seleccionables, con el archivo de dos líneas para reproductores que no muestran dos pistas. No es una selección de formato
+   * - 16. Autoridad de aprobación
+     - Responsable; los flujos de UC-36 se aprueban con los requisitos
+
+**D141-03 — Preservación del original (§136)**
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Elemento (§143)
+     - Contenido
+   * - 1. Pregunta exacta
+     - Con BR-52 y BR-53 vigentes, ¿(a) se admite, **solo** como petición explícita conforme a BR-53, que un postprocesador de yt-dlp que reemplaza en sitio (``--embed-subs``) actúe sobre un resultado ya reclamado, o se excluye su uso sobre resultados reclamados?, y ¿(b) se acepta que el producto prefiera la asociación externa o un derivado compuesto que no copia el original, dejando la copia autocontenida a elección del Usuario?
+   * - 2. Contexto
+     - BR-53 (D-22) ya prohíbe el reemplazo por omisión, por configuración global o en colisión: la alternativa de la 1.4.1 «admitirlo con aviso» no queda abierta como comportamiento por omisión (§133). ADR-0033 propone identidades separadas de la ubicación; ADR-0030 fija la reclamación
+   * - 3. Necesidad
+     - NEED-05 (procedencia de los resultados), NEED-04 (retomar el trabajo); visión, principio 3 (preservar el trabajo del Usuario); NEED-07 (recursos del equipo, almacenamiento)
+   * - 4. Alternativas
+     - (a): (i) no reutilizar ese postprocesador sobre resultados reclamados; toda composición es un resultado nuevo; (ii) (i) por omisión y reemplazo solo como petición explícita conforme a BR-53, advirtiendo que se descartan las pistas existentes; (iii) reutilizarlo sin restricción, incompatible con BR-53 aprobada (solo se registra para trazar). (b): (α) asociación externa o derivado compuesto, copia autocontenida a petición; (β) duplicar siempre el original antes de transformar
+   * - 5. Evidencia
+     - Reproducción, §14.6 E8 (Ejecutado): ``FFmpegEmbedSubtitlePP`` cambia el inodo y el resumen del archivo, elimina la pista de subtítulo ya incrustada (``-map -0:s``) y devuelve el subtítulo externo como archivo a borrar (PB-34). E7: una revisión se compone sin tocar el derivado anterior (PB-33). §14.8: Source Media, Acquired, Derived y Exported Artifact se corresponden con DC-01, DC-10, DC-11 y la exportación de BR-52 (PB-35)
+   * - 6. Restricciones
+     - BR-52, BR-53, ADR-0030; ADR-0033 (propuesta); coste de almacenamiento no medido
+   * - 7. Ventajas
+     - (i) Cumple BR-52 y BR-53 sin excepción. (ii) Ahorra espacio cuando el Usuario lo pide. (α) Evita copias del original. (β) Máxima protección
+   * - 8. Desventajas
+     - (i) Un archivo más por composición. (ii) Exige confirmar y explicar la pérdida. (iii) Contradice BR-53. (β) Duplica almacenamiento sin necesidad (§136)
+   * - 9. Riesgos
+     - Pérdida silenciosa de pistas originales (E8); conflicto con la reclamación (ADR-0030); almacenamiento (NEED-07)
+   * - 10. Consecuencias funcionales
+     - UC-36 A6 y UC-38 paso 6 ya piden un output nuevo; la política se extiende a la reutilización de yt-dlp y a los perfiles que activen ``--embed-subs``
+   * - 11. Consecuencias conceptuales
+     - Ningún concepto nuevo (§14.8). Lo importado sin job (Q5, relacionada con Q9) y la retención de revisiones (Q11) siguen en D141-08
+   * - 12. Consecuencias técnicas conocidas
+     - No aplicar ``--embed-subs`` al resultado reclamado, o aplicarlo a una copia con ``already_have_subtitle`` (inferencia sobre el código del postprocesador)
+   * - 13. Reversibilidad
+     - La política es reversible; una pérdida no
+   * - 14. Actividades condicionadas
+     - Diseño de la incrustación; perfiles de descarga con ``--embed-subs``; FR de UC-36 A6
+   * - 15. Recomendación fundamentada
+     - (ii) con (α): composición como resultado nuevo por omisión, reemplazo solo por petición explícita conforme a BR-53 y con la advertencia de pistas descartadas, y sin duplicar el original salvo que el Usuario pida un archivo autocontenido. Amplía la recomendación de la 1.4.1 sin contradecirla
+   * - 16. Autoridad de aprobación
+     - Responsable; BR-53 no cambia
+
+**D141-04 — Motor único multiplataforma (§137)**
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Elemento (§143)
+     - Contenido
+   * - 1. Pregunta exacta
+     - ¿Se confirma que ADR-0032 se interpreta como núcleo funcional, contratos y modelo de información compartidos (decisiones 1, 2 y 6), con runtime, biblioteca nativa, *binding*, *backend*, destino de ejecución y artefacto de construcción como dimensiones de cada plataforma, o se quiere además código fuente común del producto o un runtime común?
+   * - 2. Contexto
+     - ADR-0032 está aceptada y ya decide lo funcional y los contratos; no trata la inferencia ni el runtime (multiplataforma, §16.1 y §16.2). Solo se pide lo que la ADR no declara. El servicio común (opción 3, rechazada por ahora) no se reabre
+   * - 3. Necesidad
+     - NEED-08 (usar el producto en cada contexto) y visión, principio 2 («un motor, varias interfaces»)
+   * - 4. Alternativas
+     - (i) La interpretación declarada, con las dimensiones por plataforma. (ii) Además, código fuente común del producto. (iii) Además, un runtime común (de IA o del producto)
+   * - 5. Evidencia
+     - :doc:`Multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §16.2 y §16.3: solo el código fuente y los contratos se comparten en todas las referencias; los binarios y la distribución son siempre por plataforma (MP-19, MP-21). §16.5: cada referencia posee su copia del motor (submódulo en SmolChat, copia parcheada en llama.rn, *fork* publicado en OGAM, parches locales en PocketPal; MP-23). :doc:`OGAM </knowledge-base/research/off-grid-ai-analysis>`, §2 y §4: la aplicación móvil integra tres runtimes en proceso por *bindings* y el escritorio ejecuta binarios fijados como procesos, con paquetes compartidos. :doc:`SmolChat </knowledge-base/research/smolchat-android-analysis>`, §9: un mismo código da varias bibliotecas por ISA en una sola plataforma. VoiceBlueprintPro y Electron Cash (multiplataforma, §3 y §6.2): especificación común y Python embebido en Android, con la cadena de iOS histórica
+   * - 6. Restricciones
+     - Python solo embebido en móvil y sin procesos en iOS (ADR-0032, contexto); viabilidad en iOS de UC-03, UC-04, UC-15, UC-21, UC-24 y UC-26 no demostrada; decisión 7: local en Windows, móvil abierto
+   * - 7. Ventajas
+     - (i) Compatible con todas las organizaciones observadas. (ii) Menos reimplementación. (iii) Un solo motor que cualificar
+   * - 8. Desventajas
+     - (i) Más pruebas de conformidad por plataforma. (ii) y (iii) Atan todas las plataformas a la más restrictiva y exigen cualificación propia en Android e iOS
+   * - 9. Riesgos
+     - R-46 (dependencia de un único runtime); propiedad de la copia del motor como coste de seguimiento de versiones (MP-23, ampliación propuesta de R-46 o R-50)
+   * - 10. Consecuencias funcionales
+     - Con (i), ninguna sobre los casos de uso
+   * - 11. Consecuencias conceptuales
+     - El Destino de ejecución (DC-28, candidato) es una dimensión de la ejecución, no un motor
+   * - 12. Consecuencias técnicas conocidas
+     - Binarios y distribución por plataforma en cualquier alternativa (§16.3)
+   * - 13. Reversibilidad
+     - (i) es reversible; (ii) y (iii) son difíciles de revertir una vez construidas
+   * - 14. Actividades condicionadas
+     - Organización de repositorios (diferida); selección de runtimes (con D141-06 y D141-07); SUP-C09
+   * - 15. Recomendación fundamentada
+     - (i), coincidente con la 1.4.1: registrar *binding*, *backend* y artefacto de construcción como dimensiones por plataforma y no imponer código ni runtime comunes sin un experimento en Android e iOS. Sin nueva ADR ni cambio de ADR-0032; la cifra desactualizada «26 casos de uso» de su decisión 1 (MP-18) se trata aparte como propuesta documental
+   * - 16. Autoridad de aprobación
+     - Responsable (ADR-0032 se aceptó por su disposición); esta decisión solo la interpreta
+
+**D141-05 — Clonación de voz (§138)**
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Elemento (§143)
+     - Contenido
+   * - 1. Pregunta exacta
+     - ¿Se mantiene sin cambios la exclusión de la clonación de voz de la visión (§9), por separado (a) para voces de terceros y (b) para la voz propia del Usuario, atendiendo el doblaje con voces sintéticas genéricas, asignadas por hablante o diseñadas por atributos?
+   * - 2. Contexto
+     - La exclusión está vigente y la repiten UC-37 y UC-43. Las :doc:`reglas </requirements/business-rules>`, §7, ya establecen que una voz por hablante elegida o diseñada no la contradice: ese doblaje no necesita decisión nueva. La recomendación de la 1.4.1 («mantener la exclusión y admitir voces diseñadas o propias verificadas») era incoherente: una voz propia verificada se obtiene clonando la voz del Usuario (VoiceBlueprintPro, ``verified_own_voice``), lo que modifica la exclusión (hallazgo del modelo conceptual en la 1.4.2)
+   * - 3. Necesidad
+     - NEED-05 (voz como producto) y NEED-13 (escuchar en el idioma elegido). Ninguna necesidad pide reproducir la identidad vocal de nadie; traducir y escuchar no depende de clonar (§138)
+   * - 4. Alternativas
+     - (i) Voz sintética genérica del motor. (ii) Voz asignada por hablante, elegida o diseñada (candidato ``E-03``). (iii) *Voice design* por atributos (UC-43, DC-24). (iv) Clonación de la voz propia del Usuario con verificación y consentimiento. (v) Clonación de un tercero con referencia vocal autorizada y consentimiento registrado con base declarada. (vi) Clonación del hablante original sin consentimiento (patrón de VoiceBlueprintPro)
+   * - 5. Evidencia
+     - :doc:`VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>`, §7.2 (Inspeccionado): consentimiento con texto, grabación y base ``own_voice`` o ``speaker_permission``, exigido solo en telefonía y en el doblaje del teléfono; la clonación en generación y doblaje no comprueba consentimiento. :doc:`Inferencia en dispositivo </knowledge-base/research/on-device-inference-analysis>`, §3 y §14: modelos de clonación (OmniVoice, Pocket TTS, ZipVoice) y voces predefinidas (Kokoro, Kitten, Piper). Ficha de ``k2-fsa/OmniVoice`` en ``3fc979d1`` (consultada el 2026-11-29): pesos CC-BY-NC y prohibición declarada de clonación no autorizada (Declarado). OGAM: OuteTTS declara clonación en pruebas de un submódulo privado (Declarado; Restringido)
+   * - 6. Restricciones
+     - Exclusión vigente; licencias por revisión (D141-06); privacidad; consentimiento revocable y su prueba
+   * - 7. Ventajas
+     - (i) a (iii): doblaje completo sin identidad de terceros, sin referencia vocal ni consentimiento. (iv) y (v): más parecido al original
+   * - 8. Desventajas
+     - (i) a (iii): menos parecido al hablante original. (iv) y (v): consentimiento, verificación de identidad, revocación y licencias. (vi): incompatible con la exclusión
+   * - 9. Riesgos
+     - Suplantación y uso no consentido con (iv) a (vi); licencias no comerciales (R-37); ningún riesgo registrado específico
+   * - 10. Consecuencias funcionales
+     - (i) a (iii) satisfacen UC-37, UC-38 y ``E-03`` sin cambiar la visión. (iv) y (v) exigen modificar la visión (§9), UC-43 («sin clonación») y añadir flujos de consentimiento
+   * - 11. Consecuencias conceptuales
+     - Con (i) a (iii), *Voice Reference* sigue descartado y DC-24 tiene origen predefinido o diseñado. Con (iv) o (v) reaparece *Voice Reference* con consentimiento, base y revocación, y RC-40 se amplía
+   * - 12. Consecuencias técnicas conocidas
+     - Motores con clonación (OmniVoice, OuteTTS) frente a voces predefinidas (Kokoro, Piper, Kitten); el único runtime verificado de OmniVoice no declara Android ni iOS (inferencia en dispositivo, INF-PL-1)
+   * - 13. Reversibilidad
+     - Mantener la exclusión es reversible; admitir clonación y distribuir voces clonadas es difícil de revertir
+   * - 14. Actividades condicionadas
+     - FR de UC-37, UC-38 (``E-03``) y UC-43; selección de motores de voz
+   * - 15. Recomendación fundamentada
+     - Mantener la exclusión completa, (a) y (b), y atender el doblaje con (i) a (iii), que la decisión vigente ya admite. Si en el futuro se admite (iv), que sea una decisión nueva que modifique la visión, con consentimiento de base declarada, verificación, revocación y licencia por revisión como condiciones de generación. Corrige la recomendación de la 1.4.1
+   * - 16. Autoridad de aprobación
+     - Responsable (visión del producto)
+
+**D141-06 — Licencias de modelos (§139)**
+
+Licencias consultadas el 2026-11-29 en la API de Hugging Face (ficha de cada revisión; Declarado), salvo donde se cita otra fuente. La licencia del código se registra aparte.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Modelo exacto
+     - Revisión
+     - Pesos
+     - Código
+     - Restricción comercial y divergencias
+   * - ``facebook/nllb-200-distilled-600M``
+     - ``f8d333a0``
+     - cc-by-nc-4.0
+     - No verificada en esta ejecución
+     - No comercial; las variantes ``distilled-1.3B`` (``7be3e246``) y ``3.3B`` (``1a07f7d1``) también: toda la familia NLLB-200 publicada lo es
+   * - ``nvidia/diar_sortformer_4spk-v1``
+     - ``2617bffb``
+     - cc-by-nc-4.0
+     - No verificada en esta ejecución
+     - No comercial. **Divergencia de familia:** ``nvidia/diar_streaming_sortformer_4spk-v2`` (``84edd514``) declara cc-by-4.0 en sus metadatos y en su sección de licencia
+   * - ``k2-fsa/OmniVoice``
+     - ``3fc979d1``
+     - CC-BY-NC (README, por los datos de entrenamiento)
+     - Apache 2.0 (README)
+     - Sin metadato de licencia en la ficha. La conversión ``Serveurperso/OmniVoice-GGUF`` declara apache-2.0 en ``36160938`` y cc-by-nc-4.0 en ``01709416`` (``CONFLICT`` de la 1.4.1, corroborado)
+   * - Moonshine (modelos sin *streaming* de idiomas distintos del inglés, incluido el español)
+     - ``d8d8fa29`` (repositorio)
+     - Licencia comunitaria no comercial; el resto MIT
+     - MIT
+     - El redistribuidor que usa SmolChat declara MIT para un modelo que el titular publica con la licencia comunitaria (agentes ``inventory`` y ``speech``)
+   * - LFM3-VL-2B (empaquetado por OGAM)
+     - ``b36554cf`` (fijada por OGAM)
+     - LFM Open License v1.0
+     - —
+     - Umbral de ingresos para el uso comercial (agente ``inventory``)
+   * - Alternativas permisivas de contraste
+     - ``55c2e61b``, ``fa184c67``, ``5bc4493d``, ``db04f0e6``
+     - M2M100 mit; MADLAD-400 apache-2.0; opus-mt-en-es apache-2.0; Pocket TTS cc-by-4.0 (acceso con aceptación)
+     - —
+     - La conversión int8 de Pocket TTS añade una restricción no comercial en su README (inferencia en dispositivo, §3)
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Elemento (§143)
+     - Contenido
+   * - 1. Pregunta exacta
+     - ¿Qué tratamiento reciben, en cada fase —investigación, experimentación, cualificación, uso por el producto y distribución comercial—, los pesos cuya licencia en la revisión considerada es no comercial, cambiante o de términos propios, evaluando por modelo exacto y revisión y no por familia?
+   * - 2. Contexto
+     - El carácter comercial del producto ya está aprobado (D-24; :ref:`modelo de negocio, §3 <business-business-model-and-case-3-modelo-comercial-aprobado>`: publicidad y modalidad adquirible); D-25 a D-28 deciden duración, precio, distribución y capacidades, no ese carácter. UC-39 (flujo básico aceptado, pasos 3 y 6) ya hace aceptar y registrar la licencia; R-37 ya trata la revisión de la evidencia de licencia. Nada de eso se pide de nuevo
+   * - 3. Necesidad
+     - NEED-05 y NEED-13 (resultados derivados de calidad); NEED-09 (modelo comercial); NEED-07 (modelos propios en el equipo)
+   * - 4. Alternativas
+     - (i) Excluirlos de todas las fases salvo la investigación. (ii) Admitir investigación, experimentación y cualificación comparativa con la licencia registrada; excluirlos del catálogo predeterminado, del empaquetado y de la distribución; decidir aparte si el Usuario puede obtenerlos por su cuenta (UC-39 no impone catálogo). (iii) Admitirlos como opción del Usuario sin más condiciones. (iv) Aplazar todo hasta D-28
+   * - 5. Evidencia
+     - Tabla anterior; :doc:`inferencia en dispositivo </knowledge-base/research/on-device-inference-analysis>`, §3, §11.3 (INF-CAT-1: la licencia se registra con la revisión de la evidencia) y §14; R-37; :doc:`OGAM </knowledge-base/research/off-grid-ai-analysis>`, §13 (modelos incluidos sin licencia declarada: ``UNVERIFIED``)
+   * - 6. Restricciones
+     - CC-BY-NC prohíbe el uso principalmente comercial; si la cualificación o el uso por el Usuario dentro de un producto comercial lo son es **interpretación jurídica**, que esta preparación no hace. Licencias que cambian entre revisiones del mismo repositorio
+   * - 7. Ventajas
+     - (i) Sin exposición jurídica. (ii) Conserva la comparación de calidad y separa la distribución. (iii) Máxima elección del Usuario. (iv) Ninguna decisión prematura
+   * - 8. Desventajas
+     - (i) Pierde referencias de calidad (NLLB, Sortformer v1). (ii) Exige registrar la fase en cada Q y una consulta jurídica para la obtención por el Usuario. (iii) Exposición jurídica. (iv) No cambia la distribución, porque el carácter comercial ya está aprobado
+   * - 9. Riesgos
+     - R-37; licencias de corpus (riesgo candidato del análisis de cualificación); descartar familias enteras por una revisión
+   * - 10. Consecuencias funcionales
+     - Qué modelos puede ofrecer UC-39 en un catálogo y cuáles solo puede registrar si el Usuario los aporta
+   * - 11. Consecuencias conceptuales
+     - La licencia es atributo de un artefacto de modelo en una revisión, no de una familia (UC-39, paso 6)
+   * - 12. Consecuencias técnicas conocidas
+     - Fijar revisión y huella de la evidencia de licencia (patrón de VoiceBlueprintPro, INF-CAT-1); alternativas permisivas por tarea: M2M100, MADLAD-400 y opus-mt para traducción; Sortformer v2 para diarización
+   * - 13. Reversibilidad
+     - Las exclusiones de catálogo son reversibles; distribuir pesos con licencia incompatible no lo es
+   * - 14. Actividades condicionadas
+     - Lista de candidatos de cualificación (D141-07); selección de modelos; catálogo de UC-39
+   * - 15. Recomendación fundamentada
+     - (ii): licencia registrada por modelo y revisión como condición de admisión en cada fase; investigación, experimentación y cualificación comparativa permitidas con la licencia anotada en la Q; ningún peso no comercial en el catálogo predeterminado, el empaquetado ni la distribución; la obtención por el Usuario, tras revisión jurídica. No descartar familias: Sortformer v2 y las alternativas permisivas muestran que la restricción es de la revisión. Matiza la recomendación de la 1.4.1 («aplazar la exclusión hasta D-25 a D-28»)
+   * - 16. Autoridad de aprobación
+     - Responsable, con asesoramiento jurídico externo para la interpretación de las licencias
+
+**D141-07 — Corpus y cualificación (§140)**
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Elemento (§143)
+     - Contenido
+   * - 1. Pregunta exacta
+     - ¿Qué criterios de aceptación, corpus y condiciones convierten una unidad de cualificación ``EXECUTABLE_NOT_QUALIFIED`` en ``QUALIFIED`` o ``QUALIFIED_WITH_LIMITATIONS``, por actividad (transcripción en inglés y en español, traducción técnica de inglés a español, subtítulos, voz y doblaje, búsqueda)?
+   * - 2. Contexto
+     - La unidad de cualificación tiene dieciséis dimensiones; el único experimento integrado (whisper.cpp tiny.en y base.en, 82 s) sigue ``EXECUTABLE_NOT_QUALIFIED`` y su diferencia de WER no es significativa (cualificación, §16.3: McNemar exacta p = 1,0; Evaluado). Ningún criterio está aprobado; SUP-P10 sigue propuesto
+   * - 3. Necesidad
+     - NEED-05 (información derivada con calidad), NEED-07 (recursos propios); UC-33 a UC-39; SUP-P10
+   * - 4. Alternativas
+     - (A) Criterios por actividad y propósito fijados por el Responsable con una línea base medida en un corpus propio o público de licencia verificada. (B) Adoptar umbrales de referencias (Device Rules mide velocidad de conversación, no calidad). (C) Cualificación solo relativa entre unidades, sin umbral absoluto. (D) Aplazar toda cualificación hasta tener el corpus técnico propio
+   * - 5. Evidencia
+     - :doc:`Cualificación </knowledge-base/research/inference-qualification-analysis>`, §15 (dimensiones), §16.3 (análisis pareado), :ref:`§18 <knowledge-base-research-inference-qualification-analysis-18-corpus-diferenciados-108>` (corpus con licencia: ninguno reúne conferencia técnica en inglés, referencia profesional en español y tiempos), §19 (ACL 60/60), §20 (límites de COMET; MQM y ESA), :ref:`§22 <knowledge-base-research-inference-qualification-analysis-22-veredictos-y-divergencia-dv-17-112>` (reglas de veredicto) y :ref:`§24 <knowledge-base-research-inference-qualification-analysis-24-elementos-preparados-para-d141-07>` (elementos preparados)
+   * - 6. Restricciones
+     - Sin hardware móvil (``UNVERIFIED``); licencias NC, ND y SA de corpus y condiciones de acceso de FLORES+; revisión humana costosa; ningún umbral sin fundamento (§140)
+   * - 7. Ventajas
+     - (A) Criterios trazables al propósito. (B) Inmediata. (C) Barata y sin juicio absoluto. (D) Evita cualificar con un corpus no representativo
+   * - 8. Desventajas
+     - (A) Exige corpus y revisores. (B) Criterio ajeno a la actividad. (C) Puede aceptar una unidad insuficiente. (D) Bloquea UC-33 a UC-38
+   * - 9. Riesgos
+     - R-38, R-39, R-42; riesgos candidatos de licencias de corpus y de métricas automáticas sesgadas (análisis de cualificación, propuestas)
+   * - 10. Consecuencias funcionales
+     - Qué resultados derivados puede presentar ehangor como cualificados y con qué limitaciones
+   * - 11. Consecuencias conceptuales
+     - DV-17 (cinco usos de «cualificado»); un hallazgo alcanza el nivel de evidencia Cualificado solo con un veredicto favorable de una unidad completa con criterios aprobados (§22)
+   * - 12. Consecuencias técnicas conocidas
+     - Registrar las dieciséis dimensiones en cada experimento; conservar la evidencia fuera de Git; invalidar al cambiar cualquier dimensión; con *fallback*, el veredicto es de la unidad efectivamente ejecutada
+   * - 13. Reversibilidad
+     - Criterios y corpus son revisables; un corpus propio construido con licencias incompatibles es difícil de reutilizar
+   * - 14. Actividades condicionadas
+     - Selección de modelos (con D141-06); reconciliación de UC-33 a UC-40 (con D141-01, D141-05 y D141-08); integración de la campaña ASR
+   * - 15. Recomendación fundamentada
+     - (A) con los elementos del §24 —corpus por actividad, inglés y español por separado, corpus técnico propio para la traducción técnica, criterios con línea base y especificación MQM por propósito, al menos tres repeticiones en procesos nuevos con orden aleatorio y frío y caliente separados, revisión humana obligatoria en traducción técnica, métricas automáticas solo como cribado, recursos y configuración como dimensiones— y **sin umbrales numéricos** en esta preparación. Mientras falte el corpus técnico, la traducción técnica no pasa de ``EXECUTABLE_NOT_QUALIFIED``
+   * - 16. Autoridad de aprobación
+     - Responsable; el nombre normativo del veredicto, el responsable de SUP-P10
+
+**Pendiente de integración:** los resultados de la campaña ASR de la 1.4.2 (agente ``speech``; autoridad prevista ``doc/knowledge-base/research/speech-processing-analysis.rst``) no están en la rama de integración al preparar esta decisión. Cuando se integren, se contrastan con la unidad del §15 y las reglas del §22 del análisis de cualificación; hasta entonces toda unidad de ASR distinta de las del experimento de la 1.4.1 es ``UNVERIFIED`` y esta preparación no cambia.
+
+**D141-08 — Modelo conceptual (§141)**
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Elemento (§143)
+     - Contenido
+   * - 1. Pregunta exacta
+     - Para cada una de Q9 a Q18 por separado (no en bloque): ¿qué alternativa se adopta para la parte que no resuelve una decisión vigente? Prioridad: Q9, el resto de Q11, el resto de Q13 y Q18
+   * - 2. Contexto
+     - Las preguntas fijan identidad y procedencia de los resultados derivados. :ref:`Modelo conceptual, §9.1 <analysis-domain-model-91-preparacion-de-q9-a-q18>` las prepara con quince campos cada una; la síntesis está en el :ref:`§9.2 <analysis-domain-model-92-sintesis-para-d141-08>`. Q18 es nueva en la 1.4.2
+   * - 3. Necesidad
+     - NEED-04, NEED-05 y NEED-13 (organizar, procedencia, consumo); visión, principio 4
+   * - 4. Alternativas
+     - Las registradas en el §9.1 para cada pregunta. Recomendadas (§9.2): Q9 importación como operación con job; Q10 resultado derivado de una traducción; Q11 conservar al menos las revisiones con derivados, marcarlos y regenerar a petición; Q12 peticiones por selección y perfil de procesamiento, sin secuencias nombradas; Q13 aviso previo de toda salida a un tercero y equipos vinculados tras D-28; Q14 transitoria frente a permanente; Q15 aplazar hasta D-28; Q16 dos términos; Q17 tras D141-01; Q18 resultado distinto que reutiliza lo válido
+   * - 5. Evidencia
+     - Modelo conceptual, §2.11 a §2.15 y §9.1; VoiceBlueprintPro, §9 y §10; reproducción, PB-07; flujos propuestos de UC-33 A7, UC-37 A4 y UC-38 A3 frente a BR-55 (1) para Q18 (Inspeccionado en autoridades)
+   * - 6. Restricciones
+     - Q11 y Q13 ya acotadas por BR-55 (1), BR-55 (4) y BR-53; Q15 depende de D-28; Q17 de D141-01; Q9 está ligada a Q5 (medio local sin job). Workflow y Attempt siguen descartados
+   * - 7. Ventajas
+     - Decidir las cuatro prioritarias fija la identidad de lo aportado, de las revisiones y del destino antes de reconciliar UC-33 a UC-40
+   * - 8. Desventajas
+     - Decidir antes de D141-01 y D-28 dejaría Q15 y Q17 sin fundamento: por eso se excluyen de la prioridad
+   * - 9. Riesgos
+     - Aprobar en bloque convertiría candidatos (DC-26 a DC-28, RC-35 a RC-40, IN-14 a IN-16) en cualificados sin decisión individual (§141); R-42 si la revisión ignora BR-55 (2)
+   * - 10. Consecuencias funcionales
+     - Redacción de UC-34 A6 y UC-38 A2 (Q9), UC-38 A1 (Q10), UC-33 A7, UC-37 A4 y UC-38 A3 (Q18), UC-18 A10 (Q12) y UC-34 A5 (Q13)
+   * - 11. Consecuencias conceptuales
+     - Conceptos: DC-26, DC-27 y DC-28 (candidatos), DC-10, DC-11, DC-12, DC-14. Cardinalidades: RC-36 pendiente; RC-37, RC-38 y RC-39 candidatas (10 cardinalidades pendientes en total). Invariantes: IN-14 (soporte parcial), IN-15, IN-16
+   * - 12. Consecuencias técnicas conocidas
+     - Ninguna técnica en esta etapa: son decisiones de análisis
+   * - 13. Reversibilidad
+     - Reversibles hasta que los requisitos de la 1.5.0 las incorporen; difíciles de revertir después
+   * - 14. Actividades condicionadas
+     - Reconciliación de UC-33 a UC-40 en la 1.5.0; estado de DC-26 a DC-28; BR-55 (1) si Q18 se resuelve como revisión
+   * - 15. Recomendación fundamentada
+     - Decidir al menos Q9, el resto de Q11, el resto de Q13 y Q18 antes de reconciliar UC-33 a UC-40, con las recomendaciones del §9.2; Q15 y Q17, después de D-28 y D141-01. Amplía la recomendación de la 1.4.1 (Q9, Q11 y Q13) con Q18
+   * - 16. Autoridad de aprobación
+     - Responsable; el modelo conceptual registra cada respuesta cuando se decida
+
+**D141-09 — Opal (§142)**
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Elemento (§143)
+     - Contenido
+   * - 1. Pregunta exacta
+     - ¿Es ``opal-mediaplayer`` la referencia «Opal» que pretendían las instrucciones y, si lo es, se mantiene en la lista de referencias dada su adición «NO-AI», o se retira?
+   * - 2. Contexto
+     - Candidato señalado en la 1.4.1 (PB-23, ``UNVERIFIED``); las instrucciones solo dicen «Opal»
+   * - 3. Necesidad
+     - Ninguna propia; referencia multimedia complementaria de NEED-13
+   * - 4. Alternativas
+     - (i) Confirmar el candidato. (ii) Indicar otra referencia. (iii) Retirarla
+   * - 5. Evidencia
+     - :doc:`Reproducción </knowledge-base/research/multimedia-playback-analysis>`, §14.9 (PB-37): ``Opal.MediaPlayer``, módulo QML para Sailfish OS; ``codeberg.org/opal-sfos/opal-mediaplayer`` y su anterior ubicación en GitHub con el mismo ``HEAD`` ``eaf4ef12``; ``LicenseRef-NO-AI-1.0`` sobre todo el repositorio y código GPL-3.0-or-later (Inspeccionado la identidad; Declarado la licencia)
+   * - 6. Restricciones
+     - La adición NO-AI 1.0 prohíbe el entrenamiento de IA y la minería de textos y datos; solo se leyeron metadatos, README, registro de cambios y la adición. Sailfish OS no es plataforma objetivo
+   * - 7. Ventajas
+     - (iii) Cierra la cuestión sin pérdida: VLC, mpv y Kodi cubren con más evidencia lo que declara
+   * - 8. Desventajas
+     - (i) Aporte mínimo y restricción de licencia. (ii) Requiere el dato del Responsable
+   * - 9. Riesgos
+     - Inspeccionar el código por medios que contravengan la adición NO-AI (inferencia)
+   * - 10. Consecuencias funcionales
+     - Ninguna
+   * - 11. Consecuencias conceptuales
+     - Ninguna
+   * - 12. Consecuencias técnicas conocidas
+     - Ninguna
+   * - 13. Reversibilidad
+     - Reversible
+   * - 14. Actividades condicionadas
+     - Ninguna: la investigación multimedia no depende de esta referencia (§142)
+   * - 15. Recomendación fundamentada
+     - Mantener la disposición ``UNVERIFIED`` en cuanto a la correspondencia y ``NOT_APPLICABLE`` como referencia funcional, y retirarla de la lista salvo que el Responsable indique otra referencia
+   * - 16. Autoridad de aprobación
+     - Responsable
+
+**Actividades condicionadas por estas decisiones (sin cambio de estado):** requisitos y casos de uso de C19 y Q17 (D141-01); FR de UC-36 A6 y elección de codificador para quemar (D141-02); diseño de la incrustación y perfiles con ``--embed-subs`` (D141-03); organización de repositorios y selección de runtimes (D141-04); FR de UC-37, UC-38 y UC-43 y motores de voz (D141-05); catálogo de UC-39 y lista de candidatos de cualificación (D141-06); selección de modelos y veredictos favorables (D141-07); reconciliación de UC-33 a UC-40 y estado de DC-26 a DC-28 (D141-08). D141-09 no condiciona ninguna. Ninguna detiene las actividades independientes de la investigación.
