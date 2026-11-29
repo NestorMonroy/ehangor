@@ -27,7 +27,7 @@ Organización
      - :doc:`Integración de marcos </knowledge-base/methodology/framework-integration>`, :doc:`GRAPPLE </knowledge-base/methodology/grapple>`, :doc:`Modelo de productos de trabajo </knowledge-base/methodology/work-product-model>`, :doc:`Metodología de investigación externa </knowledge-base/methodology/external-research>`
    * - ``research/``
      - Análisis de referencias externas y su reutilización
-     - :doc:`Análisis de kaupamex-docs </knowledge-base/research/kaupamex-analysis>`, :doc:`Inventario de kaupamex-docs </knowledge-base/research/kaupamex-inventory>`, :doc:`Inventario de referencias </knowledge-base/research/reference-inventory>`, :doc:`LibVLCSharp en Android y Android 17 </knowledge-base/research/libvlcsharp-android-17>`, :doc:`vlc-android y Android 17 </knowledge-base/research/vlc-android-android-17>`, :doc:`Análisis de Thyrox </knowledge-base/research/thyrox-analysis>`, :doc:`Análisis de la documentación de Sphinx </knowledge-base/research/sphinx-analysis>`, :doc:`Matriz canónica de aplicabilidad </knowledge-base/research/applicability-matrix>`
+     - :doc:`Análisis de kaupamex-docs </knowledge-base/research/kaupamex-analysis>`, :doc:`Inventario de kaupamex-docs </knowledge-base/research/kaupamex-inventory>`, :doc:`Inventario de referencias </knowledge-base/research/reference-inventory>`, :doc:`LibVLCSharp en Android y Android 17 </knowledge-base/research/libvlcsharp-android-17>`, :doc:`vlc-android y Android 17 </knowledge-base/research/vlc-android-android-17>`, :doc:`Análisis de VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>`, :doc:`Análisis de Thyrox </knowledge-base/research/thyrox-analysis>`, :doc:`Análisis de la documentación de Sphinx </knowledge-base/research/sphinx-analysis>`, :doc:`Matriz canónica de aplicabilidad </knowledge-base/research/applicability-matrix>`
    * - ``references/``
      - Material de terceros distribuido con el proyecto
      - :doc:`Material de referencia </knowledge-base/references/index>`
@@ -55,6 +55,7 @@ Los fundamentos se adaptan, no se copian, de la base cognitiva de ``kaupamex-doc
    research/reference-inventory
    research/libvlcsharp-android-17
    research/vlc-android-android-17
+   research/voiceblueprintpro-analysis
    research/thyrox-analysis
    research/sphinx-analysis
    research/applicability-matrix
