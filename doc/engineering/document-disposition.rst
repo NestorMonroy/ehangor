@@ -204,7 +204,7 @@ Archivos: **290**.
      - reStructuredText
      - Inventario de la instrucción ehangor 1.0.0 (§44 y §45)
      - —
-     - 7
+     - 8
      - 1
      - ``MOVE``
      - ``doc/analysis/behavior-models.rst``
@@ -624,7 +624,7 @@ Archivos: **290**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.0 (§88–§91): definiciones nuevas propuestas; el vocabulario de diseño conserva sus 144 términos
      - —
-     - 6
+     - 7
      - 8
      - ``PRESERVE``
      - ``doc/analysis/domain-dictionary.rst``
@@ -666,7 +666,7 @@ Archivos: **290**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.0.0 (§39)
      - —
-     - 11
+     - 12
      - 6
      - ``MOVE``
      - ``doc/analysis/processes.rst``
@@ -2178,7 +2178,7 @@ Archivos: **290**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (§61–§68, §128, §53): análisis estático del 2026-11-29, sin ejecución
      - —
-     - 6
+     - 7
      - 8
      - ``PRESERVE``
      - ``doc/knowledge-base/research/local-ai-applications-analysis.rst``
@@ -2206,7 +2206,7 @@ Archivos: **290**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (Partes IX y X, §49–§60), 2026-11-29: análisis estático y documentación oficial, sin ejecución
      - —
-     - 5
+     - 6
      - 13
      - ``PRESERVE``
      - ``doc/knowledge-base/research/multiplatform-organization-analysis.rst``
@@ -2221,7 +2221,7 @@ Archivos: **290**.
      - Nuevo en la instrucción ehangor 1.4.1 (§69–§97): análisis estático y metadatos publicados; sin ejecución de runtimes
      - —
      - 7
-     - 10
+     - 14
      - ``PRESERVE``
      - ``doc/knowledge-base/research/on-device-inference-analysis.rst``
      - ``NONE``
@@ -2234,7 +2234,7 @@ Archivos: **290**.
      - reStructuredText
      - Inventario de la instrucción ehangor 1.0.0; actualizado en la 1.2.0 (§18 y §19) con la …
      - —
-     - 10
+     - 11
      - 18
      - ``MOVE``
      - ``doc/knowledge-base/research/reference-inventory.rst``
@@ -2290,7 +2290,7 @@ Archivos: **290**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (Parte V, §23 a §32): análisis estático del 2026-11-29 sobre ``e9a2a63``
      - —
-     - 6
+     - 7
      - 0
      - ``PRESERVE``
      - ``doc/knowledge-base/research/voiceblueprintpro-analysis.rst``
@@ -2403,7 +2403,7 @@ Archivos: **290**.
      - Establecido en la instrucción ehangor 1.0.0 (§58, §59 y §97); reconciliado en la 1.1.0 …
      - —
      - 9
-     - 41
+     - 44
      - ``MOVE``
      - ``doc/project-management/continuity-plan.rst``
      - ``CONVERTED``

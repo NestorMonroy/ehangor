@@ -219,11 +219,11 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Negocio y producto
      - 24
      - 24
-     - 23
-     - 1
+     - 24
      - 0
      - 0
-     - ``PARTIAL``
+     - 0
+     - ``SATISFIED``
    * - Modelo comercial
      - 7
      - 7
@@ -291,10 +291,10 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Planificación
      - 39
      - 39
-     - 37
+     - 38
      - 0
      - 1
-     - 1
+     - 0
      - ``NONCOMPLIANT``
    * - Procedencia
      - 1
@@ -379,8 +379,8 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Reconciliación de instrucciones
      - 51
      - 51
-     - 47
-     - 4
+     - 48
+     - 3
      - 0
      - 0
      - ``PARTIAL``
@@ -584,18 +584,18 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - 1.4.1
      - 136
-     - 117
-     - 4
-     - 9
+     - 120
+     - 2
+     - 8
      - 0
      - 5
      - 1
      - 0
    * - Total
      - 982
-     - 877
-     - 29
-     - 10
+     - 880
+     - 27
+     - 9
      - 1
      - 59
      - 6
@@ -616,9 +616,9 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - ``NOT_APPLICABLE``
    * - Vigente sin cambios
      - 970
-     - 869
-     - 29
-     - 10
+     - 872
+     - 27
+     - 9
      - 1
      - 56
      - 5
@@ -684,18 +684,18 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - Implícitos, uno por obligación (951 obligaciones)
      - 951
-     - 867
+     - 870
+     - 7
      - 9
-     - 10
      - 1
      - 59
      - 5
      - 0
    * - Total
      - 1026
-     - 916
-     - 13
-     - 31
+     - 919
+     - 11
+     - 30
      - 1
      - 59
      - 6
@@ -7561,9 +7561,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Actividad
      - Reconstruir las poblaciones vigentes desde sus autoridades e identificar diferencias con los antecedentes, sin imponerlos ni confundir aceptado, implementado, verificado y cualificado
      - Reconciliación de instrucciones
-     - ``PARTIAL``
-     - Verificador de requisitos sobre ``1f3500a`` (I141-05); poblaciones del dominio de la 1.4.0 y de la 1.4.1 en el :doc:`modelo conceptual </analysis/domain-model>`, §10 (25 → 28 conceptos, 33 → 39 relaciones, 13 → 16 invariantes, 4 modelos de estados); 55 reglas frente a sus disposiciones en :doc:`reglas de negocio </requirements/business-rules>`, §7.2; 19 capacidades sin crecer (:doc:`capacidades </analysis/capabilities>`, §13)
-     - Pendiente de la instrucción actual: asentar la tabla de los trece antecedentes del §10 con su valor vigente y sus diferencias de lectura (38 UC aceptados frente a 43 identificadores; 43 FR del alcance básico; modelos de estados) en las métricas de cierre (I141-146)
+     - ``SATISFIED``
+     - :doc:`plan de continuidad </project-management/continuity-plan>`, §14.6: los trece antecedentes del §10 con su valor vigente y su lectura (38 UC aceptados de 43 identificadores; los 43 FR del «alcance básico» son los implementados; NEED-13 eleva las necesidades a 13; 28 conceptos, 39 relaciones y 16 invariantes; modelos de estados, sucesos e interacciones sin cambios); verificador de requisitos (I141-05)
+     - —
    * - I141-11
      - 1.4.1, §11
      - Actividad
@@ -8265,9 +8265,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Obligación
      - Investigar las condiciones para que el usuario conozca dónde se procesa su información, qué se transfiere, qué modelos y proveedores intervienen, qué se conserva y qué permisos se requieren, sin suponer que lo local garantiza privacidad
      - Negocio y producto
-     - ``PARTIAL``
-     - :doc:`inferencia local </knowledge-base/research/on-device-inference-analysis>`, §2.1 (lo local no garantiza privacidad) y §10.3 (privacidad por modalidad); R-49 (transferencia no autorizada) en la :doc:`lista de riesgos </project-management/risk-list>`; NEED-07 en :doc:`interesados y necesidades </business/stakeholders-and-needs>`
-     - Pendiente de la instrucción actual: las diez preguntas del §110 no están reunidas con sus condiciones en una autoridad; criterio: sección en la investigación de inferencia o en las capacidades (C16) con cada pregunta, su condición y su evidencia
+     - ``SATISFIED``
+     - :doc:`Inferencia en dispositivo </knowledge-base/research/on-device-inference-analysis>`, §12.6: las diez preguntas del §110 con la condición necesaria propuesta, lo que existe y su estado; ejemplos de referencias en las que lo local no impide la salida de datos (PocketPal AI, VoiceBlueprintPro)
+     - —
    * - I141-111
      - 1.4.1, §111
      - Obligación
@@ -8369,9 +8369,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Obligación
      - Cobertura individual de los 56 grupos temáticos (bloques 1 a 7), con disposición y fundamento de los no aplicables, sin que representen agentes ni documentos
      - Planificación
-     - ``PENDING``
-     - Los grupos tienen contenido en las investigaciones y autoridades citadas en I141-18 a I141-125
-     - Pendiente de la instrucción actual: no hay una correspondencia registrada grupo por grupo (A a BD); criterio: tabla de los 56 grupos con su autoridad o su disposición, contrastada por la auditoría de cobertura (I141-137)
+     - ``SATISFIED``
+     - :doc:`plan de continuidad </project-management/continuity-plan>`, §14.5: los 56 grupos (A a BD) con su autoridad y su disposición; ninguno sin autoridad; las restricciones y decisiones pendientes remiten a las autoridades y al §14.2
+     - —
    * - I141-127
      - 1.4.1, §127
      - Obligación

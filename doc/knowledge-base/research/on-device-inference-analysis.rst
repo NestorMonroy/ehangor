@@ -1960,6 +1960,64 @@ El orden no es estrictamente secuencial: una admisión negativa puede devolver a
 
 **Disposición:** ALREADY_COVERED (diseño §18.4: «No se impone un modelo por worker ni un único runtime compartido»). No se demuestra necesidad de mecanismos adicionales (§91).
 
+.. _knowledge-base-research-on-device-inference-analysis-12-6-privacidad-y-control-del-usuario-110:
+
+12.6 Privacidad y control del Usuario (§110)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Ejecutar en local no garantiza la privacidad por sí mismo: «edge» y «local» describen dónde ocurre la inferencia, no qué sale del dispositivo (§2.1). Las referencias lo confirman: PocketPal AI ejecuta los modelos en el teléfono, pero descarga reglas de dispositivo de un CDN y puede enviar los resultados de sus benchmarks a un servicio del proyecto (:doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`, §4 y §5.1, punto 20); VoiceBlueprintPro extrae la voz de los hablantes sin exigir consentimiento salvo en las llamadas salientes (:doc:`VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>`, §7.2). Para cada pregunta del §110, la condición que permite al Usuario conocer la respuesta y lo que ya existe. Las condiciones son propuestas de esta investigación (EA), no requisitos.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Pregunta del Usuario
+     - Condición necesaria (propuesta)
+     - Lo que existe
+     - Estado
+   * - Dónde se procesa su información
+     - Cada resultado registra la modalidad y el destino de ejecución (§10.3); ninguna modalidad se sustituye por otra en silencio (§10.4)
+     - Modalidades del §10.3; el destino de ejecución es candidato (DC-28) y pregunta abierta (Q13) del :doc:`modelo conceptual </analysis/domain-model>`
+     - Pendiente de decisión (Q13)
+   * - Qué archivos se transfieren
+     - Ninguna transferencia a otro equipo o proveedor sin la decisión explícita del Usuario y sin que el resultado lo registre
+     - Riesgo R-49 (transferencia no autorizada); las modalidades de equipo vinculado y servidor propio no tienen caso de uso (§10.3)
+     - DEFERRED con las modalidades
+   * - Qué modelos se utilizan
+     - La procedencia del resultado incluye el modelo con su revisión inmutable
+     - DC-18 incluye la revisión en la identidad del modelo; contenido mínimo de procedencia propuesto en el modelo conceptual
+     - Candidato
+   * - Qué modelos se descargan
+     - La descarga es una acción del Usuario con origen, revisión, tamaño, licencia y verificación SHA-256 visibles antes de aceptarla
+     - UC-39 (administrar modelos, aceptar licencia); R-37 y R-53; la descarga reanudable no es un mecanismo existente (§11.4)
+     - EXTENDS_EXISTING (UC-39)
+   * - Qué proveedores intervienen
+     - Un proveedor externo solo interviene con un perfil de acceso configurado por el Usuario y queda en la procedencia
+     - UC-34 y UC-35 prevén proveedor; perfiles de acceso (UC-19)
+     - ALREADY_COVERED en lo especificado; procedencia candidata
+   * - Qué datos se conservan
+     - Los originales no se modifican y los resultados intermedios se conservan o descartan según una política visible
+     - BR-52 y BR-53; en el :doc:`modelo conceptual </analysis/domain-model>`, el avance recuperable son los segmentos y resultados intermedios válidos para la especificación vigente
+     - ALREADY_COVERED para originales; intermedios candidatos
+   * - Qué resultados se generan
+     - Cada resultado derivado es consultable con sus entradas y su especificación
+     - Resultado derivado y BR-55; UC-25 (gestionar resultados)
+     - ALREADY_COVERED en lo especificado
+   * - Qué información sale del dispositivo
+     - Toda salida de red distinta de la obtención pedida (descargas de modelos o reglas, envío de métricas, proveedores) es identificable y se puede desactivar
+     - ES-05 de los :doc:`procesos </analysis/processes>` (traducir con proveedor saca texto del equipo); NEED-07
+     - EXTENDS_EXISTING (NEED-07)
+   * - Qué recursos se utilizan
+     - El producto informa de la memoria, el almacenamiento y la aceleración que pide una operación antes de admitirla
+     - Hardware discovery y admisión (§12.1 y §12.3)
+     - Candidato (C09)
+   * - Qué permisos se requieren
+     - Cada permiso de plataforma se pide cuando una operación lo necesita y se explica su motivo
+     - Restricciones de Android e iOS (servicios en primer plano, ejecución en segundo plano) en la :doc:`organización multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §9
+     - Investigación; sin caso de uso
+
+**Disposición:** EXTENDS_EXISTING sobre NEED-07 y C16; ninguna condición se convierte aquí en requisito. La elección de las condiciones corresponde a la reconciliación de la 1.5.0 y, en lo que depende del destino de ejecución, a la decisión sobre Q13.
+
 13. Procesamiento incremental, recuperación y reutilización (Parte XVII)
 ------------------------------------------------------------------------
 

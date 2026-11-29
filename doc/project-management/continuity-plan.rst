@@ -878,3 +878,311 @@ No dependen de ninguna decisión pendiente:
 5. Corregir la marca BRF-05 de BR-32 y BR-13 en la reconciliación de reglas.
 6. Volver a obtener ONNX Runtime para completar su lectura.
 7. Aplicar o descartar las ampliaciones de R-05, R-25, R-31, R-38, R-39 y R-42 propuestas en la investigación de inferencia en dispositivo (§16) y en la de aplicaciones de IA local.
+
+.. _project-management-continuity-plan-14-5-cobertura-de-los-grupos-tematicos:
+
+14.5 Cobertura de los grupos temáticos (1.4.1, §126)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Control de cobertura de los 56 grupos de la instrucción. No son agentes ni documentos: cada grupo remite a la autoridad que lo trata. «Con restricción» indica una limitación registrada en esa autoridad; «pendiente» remite a una decisión del §14.2.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Grupo
+     - Responsabilidad
+     - Autoridad
+     - Disposición
+   * - A
+     - Recuperar estado Git
+     - RUN-1.4.1, configuración inicial; matriz, I141-07
+     - Cubierto con restricción (estado inicial de *stash*, *worktrees* y hooks no registrado)
+   * - B
+     - Recuperar autoridades y decisiones
+     - §13 de este plan; visión 2.1; matriz, I141-11
+     - Cubierto
+   * - C
+     - Reconciliar pendientes pertinentes
+     - Matriz, I141-11 (publicación de la 1.4.0 asentada)
+     - Cubierto
+   * - D
+     - Establecer investigación diferencial
+     - :doc:`inventario de referencias </knowledge-base/research/reference-inventory>`, §13; cada investigación, apartado de referencias
+     - Cubierto
+   * - E
+     - NEED-04 a NEED-07
+     - :doc:`interesados y necesidades </business/stakeholders-and-needs>`
+     - Cubierto (declaradas; validación externa pendiente)
+   * - F
+     - Cinco dominios funcionales
+     - :doc:`capacidades </analysis/capabilities>`, §11
+     - Cubierto (consumo multimedia sin capacidad aceptada: D141-01)
+   * - G
+     - Investigación profunda de VoiceBlueprintPro
+     - :doc:`VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>`
+     - Cubierto (lectura estática)
+   * - H
+     - Reconciliación de 56 candidatos funcionales
+     - :doc:`trazabilidad </requirements/traceability>`, §12
+     - Cubierto
+   * - I
+     - Reproducción multilingüe
+     - :doc:`reproducción </knowledge-base/research/multimedia-playback-analysis>`; :doc:`capacidades </analysis/capabilities>`, §12
+     - Cubierto; modalidad pendiente (D141-01)
+   * - J
+     - Transcripción independiente
+     - :doc:`capacidades </analysis/capabilities>`, §14.1; :doc:`VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>`, §4
+     - Cubierto
+   * - K
+     - Traducción técnica y doblaje
+     - :doc:`capacidades </analysis/capabilities>`, §14.2; :doc:`VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>`, §5 y §8; :doc:`cualificación </knowledge-base/research/inference-qualification-analysis>`, §8
+     - Cubierto con restricción (sin corpus inglés–español: D141-07)
+   * - L
+     - Subtítulos, voz y doblaje
+     - :doc:`VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>`, §6 a §8; :doc:`reproducción </knowledge-base/research/multimedia-playback-analysis>`, §6
+     - Cubierto
+   * - M
+     - Comprensión multimodal
+     - :doc:`inferencia en dispositivo </knowledge-base/research/on-device-inference-analysis>`, §2.2 y §9.3; :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`, §5.2; :doc:`capacidades </analysis/capabilities>`, §13
+     - Cubierto
+   * - N
+     - Organización, trabajos y resultados
+     - :doc:`VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>`, §9; :doc:`modelo conceptual </analysis/domain-model>`
+     - Cubierto
+   * - O
+     - Electron Cash
+     - :doc:`multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §3
+     - Cubierto
+   * - P
+     - Comparación de estrategias multiplataforma
+     - :doc:`multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §7
+     - Cubierto
+   * - Q
+     - Motor único multiplataforma
+     - :doc:`multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §6
+     - Cubierto; interpretación pendiente (D141-04)
+   * - R
+     - Android
+     - :doc:`multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §9
+     - Cubierto (sin ejecución en dispositivo)
+   * - S
+     - iOS e iPadOS
+     - :doc:`multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §9
+     - Cubierto (sin ejecución en dispositivo)
+   * - T
+     - Escritorio
+     - :doc:`multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §9
+     - Cubierto (sin campaña de Windows: diferida)
+   * - U
+     - Monorepo, multirepo e híbrido
+     - :doc:`multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §8
+     - Cubierto
+   * - V
+     - Construcción y distribución
+     - :doc:`multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §9 y §10
+     - Cubierto
+   * - W
+     - Inventario de 22 aplicaciones
+     - :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`, §3
+     - Cubierto (cuatro sin código público, §7)
+   * - X
+     - PocketPal AI
+     - :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`, §5.1
+     - Cubierto
+   * - Y
+     - Google AI Edge Gallery
+     - :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`, §5.2
+     - Cubierto
+   * - Z
+     - Alibaba MNN
+     - :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`, §5.3
+     - Cubierto
+   * - AA
+     - MLC LLM, LiteRT-LM y ExecuTorch
+     - :doc:`inferencia en dispositivo </knowledge-base/research/on-device-inference-analysis>`, §4
+     - Cubierto
+   * - AB
+     - MLX, ONNX y runtimes especializados
+     - :doc:`inferencia en dispositivo </knowledge-base/research/on-device-inference-analysis>`, §4
+     - Cubierto con restricción (ONNX Runtime no clonable)
+   * - AC
+     - Bibliotecas, procesos y servicios
+     - :doc:`inferencia en dispositivo </knowledge-base/research/on-device-inference-analysis>`, §10.2
+     - Cubierto
+   * - AD
+     - Familias, formatos y cuantización
+     - :doc:`inferencia en dispositivo </knowledge-base/research/on-device-inference-analysis>`, §3, §6 y §7
+     - Cubierto
+   * - AE
+     - Model Management
+     - :doc:`inferencia en dispositivo </knowledge-base/research/on-device-inference-analysis>`, §11
+     - Cubierto
+   * - AF
+     - Adquisición y distribución de modelos
+     - :doc:`inferencia en dispositivo </knowledge-base/research/on-device-inference-analysis>`, §11.4; riesgo R-53
+     - Cubierto
+   * - AG
+     - Hardware Discovery
+     - :doc:`inferencia en dispositivo </knowledge-base/research/on-device-inference-analysis>`, §12.1
+     - Cubierto
+   * - AH
+     - Resource Admission
+     - :doc:`inferencia en dispositivo </knowledge-base/research/on-device-inference-analysis>`, §12.3
+     - Cubierto
+   * - AI
+     - Model Routing
+     - :doc:`inferencia en dispositivo </knowledge-base/research/on-device-inference-analysis>`, §12.4
+     - Cubierto
+   * - AJ
+     - Execution Target Selection
+     - :doc:`inferencia en dispositivo </knowledge-base/research/on-device-inference-analysis>`, §10.4; :doc:`modelo conceptual </analysis/domain-model>`, DC-28 y Q13
+     - Cubierto; decisión pendiente (Q13)
+   * - AK
+     - Modalidades de ejecución
+     - :doc:`inferencia en dispositivo </knowledge-base/research/on-device-inference-analysis>`, §10.3
+     - Cubierto
+   * - AL
+     - Perfiles funcionales
+     - :doc:`inferencia en dispositivo </knowledge-base/research/on-device-inference-analysis>`, §10.5
+     - Cubierto
+   * - AM
+     - Procesamiento incremental
+     - :doc:`inferencia en dispositivo </knowledge-base/research/on-device-inference-analysis>`, §13.1 a §13.3
+     - Cubierto
+   * - AN
+     - Recuperación y regeneración
+     - :doc:`inferencia en dispositivo </knowledge-base/research/on-device-inference-analysis>`, §13.4 a §13.6; :doc:`VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>`, §10
+     - Cubierto
+   * - AO
+     - PocketPal Device Rules
+     - :doc:`cualificación </knowledge-base/research/inference-qualification-analysis>`, §3
+     - Cubierto
+   * - AP
+     - XeBench y benchmarks
+     - :doc:`cualificación </knowledge-base/research/inference-qualification-analysis>`, §4 y §5
+     - Cubierto
+   * - AQ
+     - Criterios de evaluación
+     - :doc:`cualificación </knowledge-base/research/inference-qualification-analysis>`, §6, §7 y §10
+     - Cubierto; criterios de aceptación pendientes (D141-07)
+   * - AR
+     - Corpus y metodología experimental
+     - :doc:`cualificación </knowledge-base/research/inference-qualification-analysis>`, §8, §9 y §11
+     - Cubierto con restricción (corpus en español pendiente)
+   * - AS
+     - Calidad de traducción técnica
+     - :doc:`cualificación </knowledge-base/research/inference-qualification-analysis>`, §7 y §8; riesgo R-38
+     - Cubierto con restricción (sin experimento de traducción)
+   * - AT
+     - Restricciones de plataformas
+     - :doc:`multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §9; riesgos R-43 y R-44
+     - Cubierto
+   * - AU
+     - Licencias
+     - :doc:`VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>`, §13; :doc:`inferencia en dispositivo </knowledge-base/research/on-device-inference-analysis>`, §14; :doc:`multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §11; :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`, §11; :doc:`reproducción </knowledge-base/research/multimedia-playback-analysis>`, §7.2
+     - Cubierto; tratamiento pendiente (D141-06)
+   * - AV
+     - Privacidad
+     - :doc:`inferencia en dispositivo </knowledge-base/research/on-device-inference-analysis>`, §12.6
+     - Cubierto (condiciones propuestas)
+   * - AW
+     - Riesgos
+     - :doc:`lista de riesgos </project-management/risk-list>`, R-43 a R-53
+     - Cubierto
+   * - AX
+     - Reconciliación del dominio
+     - :doc:`modelo conceptual </analysis/domain-model>`; :doc:`diccionario </analysis/domain-dictionary>`
+     - Cubierto; Q9 a Q17 pendientes (D141-08)
+   * - AY
+     - Reconciliación funcional
+     - :doc:`capacidades </analysis/capabilities>`, §11 a §14; :doc:`reglas </requirements/business-rules>`, §7
+     - Cubierto
+   * - AZ
+     - Disposición y trazabilidad
+     - :doc:`trazabilidad </requirements/traceability>`, §12; disposición de hallazgos en cada investigación
+     - Cubierto
+   * - BA
+     - Integración documental
+     - Índice de la base de conocimiento; matriz de disposición documental
+     - Cubierto
+   * - BB
+     - Auditoría independiente
+     - RUN-1.4.1, campo «Auditoría independiente»
+     - Cubierto
+   * - BC
+     - Verificación, integración y publicación
+     - RUN-1.4.1, campo «Examinada, publicada, resultado»
+     - Cubierto al cierre
+   * - BD
+     - Frontera de continuidad
+     - §14.1 a §14.4 de este plan
+     - Cubierto
+
+.. _project-management-continuity-plan-14-6-poblaciones-vigentes:
+
+14.6 Poblaciones vigentes frente a los antecedentes (1.4.1, §10)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Los antecedentes de la instrucción se contrastan con sus autoridades al cerrar la 1.4.1. Aceptado no es implementado, verificado ni cualificado.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Población
+     - Antecedente
+     - Vigente
+     - Diferencia o lectura
+   * - Casos de uso aceptados
+     - 38
+     - 38
+     - 43 identificadores: 38 aceptados, 3 candidatos y 2 retirados (verificador de requisitos); ningún UC nuevo en la 1.4.1
+   * - Requisitos funcionales
+     - 133
+     - 133
+     - Sin cambios
+   * - Requisitos asociados al alcance básico
+     - 43
+     - 43
+     - Son los FR **implementados** de los 133 (:doc:`trazabilidad </requirements/traceability>`, estado de implementación), no un alcance aceptado aparte
+   * - Capacidades
+     - 19
+     - 19
+     - C19 sigue candidata, vinculada a NEED-13
+   * - Necesidades
+     - 12
+     - 13
+     - NEED-13 (consumo multilingüe), declarada por el Responsable en la 1.4.1
+   * - Stakeholders
+     - 8
+     - 8
+     - Sin cambios
+   * - Reglas de negocio revisadas
+     - 55
+     - 55
+     - 39 agrupadas en BRF-01 a BRF-12 (69 pertenencias) y 16 sin grupo (:doc:`reglas </requirements/business-rules>`, §7)
+   * - Conceptos del dominio
+     - 25
+     - 28
+     - Segment, Revision y Execution Target como candidatos (:doc:`modelo conceptual </analysis/domain-model>`)
+   * - Relaciones conceptuales
+     - 33
+     - 39
+     - RC-35 a RC-40, candidatas
+   * - Invariantes
+     - 13
+     - 16
+     - IN-14 a IN-16, candidatos
+   * - Modelos de estados
+     - 4
+     - 4
+     - Sin cambios; el Modelo de inferencia sigue sin modelo de estados
+   * - Clases de sucesos
+     - 7
+     - 7
+     - :doc:`Modelos de comportamiento </analysis/behavior-models>` sin cambios en la 1.4.1
+   * - Interacciones de análisis
+     - 3
+     - 3
+     - Las tres marcadas «(análisis)» del inventario de interacciones, junto a seis flujos vigentes; sin cambios en la 1.4.1
