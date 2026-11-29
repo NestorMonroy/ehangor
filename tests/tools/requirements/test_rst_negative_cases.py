@@ -1,11 +1,13 @@
-"""Casos negativos de la lectura en los dos formatos (instrucción 1.2.1, §70 y §71).
+"""Casos negativos de la lectura RST (instrucción 1.2.1, §70 y §71).
 
-Cada caso parte de una copia del fixture Markdown o RST equivalente
-(`fixtures/`), introduce un defecto y comprueba el veredicto del verificador:
+Cada caso parte de una copia del fixture RST (`fixtures/rst/`), introduce un
+defecto y comprueba el veredicto del verificador:
 `FAIL` (1) cuando el defecto está demostrado en el modelo, `REFUSED` (2)
 cuando el lector no puede interpretar lo que se le pide o la población
 esperada no existe. Nunca 0: un documento que no se entendió no se da por
-leído.
+leído. Hasta la 1.4.0 cada caso se repetía sobre un fixture Markdown
+equivalente; la lectura de Markdown se retiró (§130) y un artefacto en
+Markdown se rehúsa como formato no reconocido.
 """
 
 import shutil
@@ -17,10 +19,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[3]
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
-FORMATS = {
-    "markdown": (FIXTURES / "markdown", "doc", ".md"),
-    "rst": (FIXTURES / "rst", "doc", ".rst"),
-}
+FORMATS = {"rst": (FIXTURES / "rst", "doc", ".rst")}
 UC_01 = "requirements/use-cases/uc-01-enqueue"
 
 
@@ -60,11 +59,6 @@ EDITS = [
         "duplicate-identifier",
         "requirements/business-rules",
         {
-            "markdown": (
-                "| BR-02 | Cola | Un job encolado conserva su prioridad |",
-                "| BR-02 | Cola | Un job encolado conserva su prioridad |\n"
-                "| BR-02 | Cola | Repetida |",
-            ),
             "rst": (
                 "     - Un job encolado conserva su prioridad",
                 "     - Un job encolado conserva su prioridad\n"
@@ -78,7 +72,6 @@ EDITS = [
         "modified-identifier",
         UC_01,
         {
-            "markdown": ("# UC-01: Encolar", "# UC-07: Encolar"),
             "rst": ("UC-01: Encolar\n", "UC-07: Encolar\n"),
         },
         1,
@@ -88,7 +81,6 @@ EDITS = [
         "unknown-flow-state",
         UC_01,
         {
-            "markdown": ("`[estado: defecto]`", "`[estado: quizá]`"),
             "rst": ("``[estado: defecto]``", "``[estado: quizá]``"),
         },
         1,
@@ -98,7 +90,6 @@ EDITS = [
         "unknown-decision-state",
         "project-management/governance",
         {
-            "markdown": ("| Requisitos | Pendiente |", "| Requisitos | Dudosa |"),
             "rst": ("     - Pendiente", "     - Dudosa"),
         },
         1,
@@ -108,7 +99,6 @@ EDITS = [
         "broken-reference",
         "requirements/traceability",
         {
-            "markdown": ("# Trazabilidad\n", "# Trazabilidad\n\nVer UC-99.\n"),
             "rst": ("============\n\n", "============\n\nVer UC-99.\n\n"),
         },
         1,
@@ -118,10 +108,6 @@ EDITS = [
         "missing-required-field",
         UC_01,
         {
-            "markdown": (
-                "- **Estado:** aceptado (Responsable). Implementación: parcial.\n",
-                "",
-            ),
             "rst": (":Estado: aceptado (Responsable). Implementación: parcial.\n", ""),
         },
         1,
@@ -131,11 +117,6 @@ EDITS = [
         "incomplete-flow",
         "requirements/use-cases/uc-02-candidate",
         {
-            "markdown": (
-                "1. El User elige compartir la cola.\n"
-                "2. El sistema publica la cola en la carpeta indicada.\n",
-                "Pendiente.\n",
-            ),
             "rst": (
                 "1. El User elige compartir la cola.\n"
                 "2. El sistema publica la cola en la carpeta indicada.\n",
@@ -149,10 +130,6 @@ EDITS = [
         "incorrect-relation",
         "analysis/capabilities",
         {
-            "markdown": (
-                "| C2 | Cola compartida | UC-02 |",
-                "| C2 | Cola compartida | UC-01 |",
-            ),
             "rst": (
                 "     - Cola compartida\n     - UC-02",
                 "     - Cola compartida\n     - UC-01",
@@ -165,7 +142,6 @@ EDITS = [
         "flow-planned-that-does-not-exist",
         "project-management/iteration-plan-e3",
         {
-            "markdown": ("| UC-01 | E1 | U2 |", "| UC-01 | E1, A9 | U2 |"),
             "rst": ("     - E1\n     - U2", "     - E1, A9\n     - U2"),
         },
         1,
@@ -175,10 +151,6 @@ EDITS = [
         "invalid-table",
         "requirements/business-rules",
         {
-            "markdown": (
-                "| BR | Categoría | Regla |\n|---|---|---|",
-                "| BR | Categoría | Regla |\n|---|---|",
-            ),
             "rst": ("   * - BR-04\n     - Cola\n", "   * - BR-04\n"),
         },
         2,
@@ -188,10 +160,6 @@ EDITS = [
         "interpretation-error",
         "requirements/business-rules",
         {
-            "markdown": (
-                "# Reglas de negocio\n",
-                "# Reglas de negocio\n\n<!-- rules:start -->\n<!-- rules:start -->\n",
-            ),
             "rst": (
                 "=================\n\n",
                 "=================\n\n.. unknown-directive:: x\n\n",
@@ -237,7 +205,7 @@ def test_a_missing_document_is_refused(tmp_path: Path, format: str) -> None:
     result = verify(root, documentation)
 
     assert result.returncode == 2
-    assert "business-rules.md: canonical input missing" in result.stdout
+    assert "business-rules.rst: canonical input missing" in result.stdout
 
 
 @pytest.mark.parametrize("format", FORMATS)
@@ -276,32 +244,17 @@ def test_an_unrecognized_format_is_refused(tmp_path: Path, format: str) -> None:
     assert "requirements/business-rules: unrecognized format" in result.stdout
 
 
-def test_an_artifact_in_both_formats_is_refused(tmp_path: Path) -> None:
-    root, documentation, _ = prepare(tmp_path, "markdown")
-    shutil.copy(
-        FIXTURES / "rst/doc/requirements/business-rules.rst",
-        root / documentation / "requirements/business-rules.rst",
-    )
+def test_an_artifact_in_markdown_is_refused(tmp_path: Path) -> None:
+    root, documentation, _ = prepare(tmp_path, "rst")
+    rules = root / documentation / "requirements/business-rules.rst"
+    rules.rename(rules.with_suffix(".md"))
 
     result = verify(root, documentation)
 
     assert result.returncode == 2
-    assert "in more than one format (business-rules.md, business-rules.rst)" in (
+    assert "requirements/business-rules: unrecognized format (business-rules.md)" in (
         result.stdout
     )
-
-
-def test_a_use_case_in_both_formats_is_defined_twice(tmp_path: Path) -> None:
-    root, documentation, _ = prepare(tmp_path, "markdown")
-    shutil.copy(
-        FIXTURES / "rst/doc/requirements/use-cases/uc-02-candidate.rst",
-        root / documentation / "requirements/use-cases/uc-02-candidate.rst",
-    )
-
-    result = verify(root, documentation)
-
-    assert result.returncode == 1
-    assert "UC-02 defined 2 times" in result.stdout
 
 
 def test_a_label_repeated_in_one_rst_document_is_refused(tmp_path: Path) -> None:

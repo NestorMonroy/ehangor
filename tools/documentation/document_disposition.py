@@ -23,10 +23,10 @@ conversión no concuerda con el sufijo del destino (`CONVERTED` ⇒ origen y
 destino `.rst`; `NONE` ⇒ mismo sufijo) o falta un dato obligatorio; 2 (sin veredicto)
 si no se puede leer la población o está vacía.
 Si el documento de salida contiene las marcas de la sección generada
-`document-disposition` (`<!-- … -->` en Markdown, comentarios `.. …` en RST),
-solo reescribe lo que hay entre ellas, con `generated_sections.py`; la salida
-es Markdown o RST según el sufijo del documento (`.rst`). No es código de
-producción.
+`document-disposition` (comentarios `.. …`), solo reescribe lo que hay entre
+ellas, con `generated_sections.py`. La salida es siempre un `.rst` (2, sin
+veredicto, si no lo es: la salida en Markdown se retiró en la 1.4.0). No es
+código de producción.
 """
 
 import argparse
@@ -42,11 +42,12 @@ from typing import Any
 
 from tools.documentation.generated_sections import (
     GeneratedTable,
+    UnsupportedOutputError,
     View,
-    format_of,
     markers,
     render_view,
     replace_between_markers,
+    require_rst,
 )
 from tools.documentation.layout import DOCUMENTATION_ROOT
 from tools.documentation.source_documents import read_document
@@ -311,19 +312,26 @@ NAME = "document-disposition"
 
 def updated_text(path: Path, view: View) -> str:
     """Texto del documento de salida con la vista actual entre sus marcas."""
-    format = format_of(path)
-    content = render_view(view, format)
+    content = render_view(view)
     text = path.read_text("utf-8") if path.exists() else ""
-    replaced = replace_between_markers(text, markers(NAME, format), content, format)
+    replaced = replace_between_markers(text, markers(NAME), content)
     return replaced if replaced is not None else content + "\n"
 
 
 def write_output(path: Path, view: View) -> None:
-    """Escribe la vista entre las marcas del documento, o el archivo completo.
-
-    El formato (Markdown o RST) es el del documento de salida.
-    """
+    """Escribe la vista entre las marcas del documento RST, o el archivo completo."""
     path.write_text(updated_text(path, view), "utf-8")
+
+
+def output_refusal(*outputs: Path | None) -> str | None:
+    """Motivo para rehusar un documento de salida que no es RST, o None."""
+    try:
+        for output in outputs:
+            if output:
+                require_rst(output)
+    except UnsupportedOutputError as error:
+        return f"REFUSED: {error}"
+    return None
 
 
 def main() -> int:
@@ -339,6 +347,10 @@ def main() -> int:
         help="falla si la vista de este documento no es la que escribiría --output",
     )
     arguments = parser.parse_args()
+    refusal = output_refusal(arguments.output, arguments.check_output)
+    if refusal:
+        print(refusal)
+        return REFUSED
     root = arguments.root.rstrip("/")
     try:
         files = listed_files(arguments.repository, root)
@@ -359,16 +371,27 @@ def main() -> int:
     )
     if problems:
         return 1
-    if arguments.output or arguments.check_output:
-        view = render(rows, measured(arguments.repository, root, population))
-        if arguments.output:
-            write_output(arguments.output, view)
-        check = arguments.check_output
-        if check and (
-            not check.is_file() or check.read_text("utf-8") != updated_text(check, view)
-        ):
-            print(f"view out of date: {check} (regenerate with --output)")
-            return 1
+    return write_and_check(arguments, rows, root, population)
+
+
+def write_and_check(
+    arguments: argparse.Namespace,
+    rows: list[dict[str, str]],
+    root: str,
+    population: list[str],
+) -> int:
+    """Escribe la vista con --output y la compara con --check-output."""
+    if not (arguments.output or arguments.check_output):
+        return 0
+    view = render(rows, measured(arguments.repository, root, population))
+    if arguments.output:
+        write_output(arguments.output, view)
+    check = arguments.check_output
+    if check and (
+        not check.is_file() or check.read_text("utf-8") != updated_text(check, view)
+    ):
+        print(f"view out of date: {check} (regenerate with --output)")
+        return 1
     return 0
 
 

@@ -1,9 +1,8 @@
 """Lector de reStructuredText: interpreta un documento con docutils.
 
-Produce la misma estructura común que el lector de Markdown
-(`document_structure.py`) a partir del árbol de docutils, no de expresiones
-regulares sobre el texto. Las construcciones son las del estándar de
-representación RST (`doc/standards/rst-representation.rst`):
+Produce la estructura común (`document_structure.py`) a partir del árbol de
+docutils, no de expresiones regulares sobre el texto. Las construcciones son
+las del estándar de representación RST (`doc/standards/rst-representation.rst`):
 
 - Título: la sección de primer nivel; secciones y subsecciones, anidadas.
 - Metadatos: la lista de campos inmediatamente después del título (§4).
@@ -354,8 +353,8 @@ class _Collector:
             body = field_node.next_node(nodes.field_body)
             if name is None or body is None:
                 continue
-            # Como en el lector Markdown: el primer párrafo del campo, y un
-            # campo repetido conserva el primero.
+            # El primer párrafo del campo; un campo repetido conserva el
+            # primero.
             self.document.fields.setdefault(
                 name.astext().strip(), first_paragraph(body)
             )

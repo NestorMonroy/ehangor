@@ -1,19 +1,24 @@
-"""Estructura de un documento, común a Markdown y reStructuredText.
+"""Estructura de un documento, la que producen los lectores.
 
-Es la representación intermedia que producen los lectores de formato
-(`markdown_reader.py`, `rst_reader.py`) y que consumen los extractores de
+Es la representación intermedia que producen `rst_reader.py` (documentos de
+la raíz documental) y `readme_reader.py` (enlaces y anclas de `README.md`), y
+que consumen los extractores de
 artefactos (`tools/requirements/requirements_sources.py`) y el verificador de
 enlaces (`check_links.py`). Contiene solo lo que esos consumidores necesitan:
 título, metadatos, encabezados, listas, tablas, secciones generadas entre
 marcas, referencias, anclas, etiquetas y términos. No es un modelo del
 producto ni un árbol documental general: lo que no está aquí no se interpreta,
-y quien lo necesite debe ampliarlo con pruebas en los dos formatos.
+y quien lo necesite debe ampliarlo con pruebas.
 
-El texto en línea se conserva de dos formas: `source`, el texto en su formato
-de origen (lo que un generador del mismo formato reproduce tal cual), y
+El texto en línea se conserva de dos formas: `source`, el texto de origen, y
 `segments`, una secuencia neutral (texto, literal, negrita, cursiva,
-referencia) con la que se compara el contenido entre formatos (`plain`) y se
-convierte de un formato a otro al generar una vista.
+referencia) con la que se compara el contenido (`plain`) y se escribe en RST
+al generar una vista (`render_rst`).
+
+`markdown_inline` interpreta la notación en línea de los valores calculados,
+no documentos: la de los generadores (`f"`{ruta}`"`, `"**Total**"`) y la de
+los campos que escribe una persona en `document-disposition.csv`. Desde la
+1.4.0 no hay documentos Markdown que leer (§130).
 """
 
 import re
@@ -61,11 +66,6 @@ class Inline:
     def leading(self) -> list[Segment]:
         """Segmentos sin los de solo espacios."""
         return [s for s in self.segments if s.kind != TEXT or s.text.strip()]
-
-
-def plain_inline(text: str, format: str = MARKDOWN) -> Inline:
-    """Texto sin marcas (para celdas calculadas, no leídas)."""
-    return Inline(text, (Segment(TEXT, text),), format)
 
 
 @dataclass(frozen=True, slots=True)
@@ -189,7 +189,11 @@ def _code_span(text: str) -> str:
 
 
 def markdown_inline(text: str) -> Inline:
-    """Segmentos del texto en línea de Markdown (código, enlace, negrita, cursiva)."""
+    """Segmentos de un valor calculado en notación en línea.
+
+    Código, enlace, negrita y cursiva, con las reglas de CommonMark para esas
+    marcas.
+    """
     segments: list[Segment] = []
     position = 0
     for match in MARKDOWN_SEGMENT.finditer(text):
@@ -223,35 +227,15 @@ def markdown_inline(text: str) -> Inline:
     return Inline(text, tuple(segments), MARKDOWN)
 
 
-INLINE_LINK = re.compile(r"\[([^\]]*)\]\([^)]*\)")
 RST_ROLE = re.compile(r":[\w-]+:`(?:([^`<]*?)\s*<[^`>]*>|([^`]*))`")
 RST_HYPERLINK = re.compile(r"`([^`<]*?)\s*<[^`>]*>`__?")
 RST_SPECIAL = re.compile(r"([\\*`|_])")
 
 
 def without_links(inline: Inline) -> str:
-    """Texto original con las referencias reducidas a su texto."""
-    if inline.format == MARKDOWN:
-        return INLINE_LINK.sub(r"\1", inline.source)
+    """Texto RST original con las referencias reducidas a su texto."""
     text = RST_ROLE.sub(lambda m: m.group(1) or m.group(2), inline.source)
     return RST_HYPERLINK.sub(r"\1", text)
-
-
-def render_markdown(inline: Inline) -> str:
-    """Texto en línea en Markdown, sin enlaces."""
-    if inline.format == MARKDOWN:
-        return without_links(inline)
-    parts: list[str] = []
-    for segment in inline.segments:
-        if segment.kind == LITERAL:
-            parts.append(f"`{segment.text}`")
-        elif segment.kind == STRONG:
-            parts.append(f"**{segment.text}**")
-        elif segment.kind == EMPHASIS:
-            parts.append(f"*{segment.text}*")
-        else:
-            parts.append(segment.text)
-    return WHITESPACE.sub(" ", "".join(parts)).strip()
 
 
 def render_rst(inline: Inline) -> str:
@@ -269,8 +253,3 @@ def render_rst(inline: Inline) -> str:
         else:
             parts.append(RST_SPECIAL.sub(r"\\\1", segment.text))
     return WHITESPACE.sub(" ", "".join(parts)).strip()
-
-
-def render_inline(inline: Inline, format: str) -> str:
-    """Texto en línea en el formato pedido, sin enlaces."""
-    return render_rst(inline) if format == RST else render_markdown(inline)

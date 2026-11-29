@@ -3,8 +3,8 @@ r"""Extracción de los artefactos del modelo de requisitos desde la documentaci�
 Es la biblioteca del modelo de requisitos que el inventario de mecanismos
 (§6 y §11) ponía como condición para separar las comprobaciones del
 verificador: interpreta los artefactos canónicos a partir de la estructura
-común de un documento (`tools/documentation/document_structure.py`), sea su
-formato Markdown o reStructuredText, y produce la representación que ya usaban
+común de un documento RST (`tools/documentation/document_structure.py`), y
+produce la representación que ya usaban
 los verificadores (`UseCaseCounts`, `FunctionalRequirement`, conjuntos de
 identificadores, filas de relaciones y de tablas entre marcas). No es un
 modelo del producto: solo lo que las comprobaciones necesitan.
@@ -31,7 +31,7 @@ Qué lee y de dónde (rutas sin sufijo, relativas a la raíz documental):
   filas `HN.`.
 - Tablas entre marcas del diseño, del plan de E3 y del registro de decisiones.
 - Referencias a identificadores: expresiones de identificador sobre el texto
-  de todos los documentos (son símbolos, iguales en los dos formatos).
+  de todos los documentos (son símbolos).
 
 Uso como instrumento de preservación (comparar la representación de dos
 raíces documentales, por ejemplo antes y después de convertir un documento):
@@ -60,7 +60,6 @@ from tools.documentation.document_structure import (
     DocumentStructure,
     Inline,
     InterpretationError,
-    render_markdown,
 )
 from tools.documentation.layout import DOCUMENTATION_ROOT
 from tools.documentation.source_documents import (
@@ -184,11 +183,11 @@ class Sources:
         return path.resolve().relative_to(self.root).as_posix()
 
     def display(self, stem: Path) -> str:
-        """Ruta con la que se cita un artefacto: la real o, si falta, en Markdown."""
+        """Ruta con la que se cita un artefacto: la real o, si falta, en RST."""
         path = resolve(self.base, stem)
         if path is not None:
             return self.relative(path)
-        return f"{(self.documentation / stem).as_posix()}.md"
+        return f"{(self.documentation / stem).as_posix()}.rst"
 
     def path(self, stem: Path) -> Path | None:
         """Documento de un artefacto, o None si no existe."""
@@ -207,7 +206,7 @@ class Sources:
         return document
 
     def use_case_paths(self) -> list[Path]:
-        """Especificaciones de casos de uso, en los dos formatos."""
+        """Especificaciones de casos de uso (RST)."""
         return population(self.base / USE_CASE_DIRECTORY, "uc-*")
 
     def documents(self) -> list[Path]:
@@ -629,7 +628,7 @@ def snapshot(sources: Sources) -> dict[str, Any]:
     """Representación comparable de una raíz documental, sin su formato.
 
     La procedencia se expresa sin sufijo y relativa a la raíz documental, para
-    que la misma especificación en Markdown y en RST sea la misma procedencia.
+    que dos raíces se comparen por artefacto y no por archivo.
     """
 
     def stem(path_text: str) -> str:
@@ -727,11 +726,6 @@ def differences(first: Any, second: Any, location: str = "") -> list[str]:
             found += differences(a, b, f"{location}[{index}]")
         return found
     return [] if first == second else [f"{location}: {first!r} != {second!r}"]
-
-
-def capability_markdown(requirement: FunctionalRequirement) -> str:
-    """Capacidad de un FR en Markdown (la del catálogo publicado)."""
-    return render_markdown(requirement.capability)
 
 
 def main(argv: list[str] | None = None) -> int:

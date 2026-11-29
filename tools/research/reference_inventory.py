@@ -3,8 +3,8 @@
 Lee un CSV de disposiciones (una fila por archivo: ruta, área, categoría,
 profundidad, estado, aplicabilidad, relación) y comprueba que corresponda uno a
 uno con los archivos versionados del commit de referencia bajo las raíces
-indicadas. Si corresponde, escribe el inventario en Markdown con el resumen por
-área y estado y la tabla completa.
+indicadas. Si corresponde, escribe el inventario en RST con el resumen por área
+y estado y la tabla completa.
 
 Uso, desde la raíz del repositorio:
 
@@ -16,11 +16,11 @@ Uso, desde la raíz del repositorio:
 
 Salidas: 0 si el CSV corresponde a la población; 1 si falta o sobra algún
 elemento, o si un estado es desconocido; 2 (sin veredicto) si no se puede leer
-la referencia o la población está vacía. Si el documento de salida contiene las
-marcas de la sección generada `reference-inventory` (`<!-- … -->` en Markdown,
-comentarios `.. …` en RST), solo reescribe lo que hay entre ellas, con
-`generated_sections.py`; la salida es Markdown o RST según el sufijo del
-documento. No es código de producción.
+la referencia o la población está vacía, o si `--output` no es un `.rst` (la
+salida en Markdown se retiró en la 1.4.0). Si el documento de salida contiene
+las marcas de la sección generada `reference-inventory` (comentarios `.. …`),
+solo reescribe lo que hay entre ellas, con `generated_sections.py`. No es
+código de producción.
 """
 
 import argparse
@@ -32,11 +32,12 @@ from pathlib import Path
 
 from tools.documentation.generated_sections import (
     GeneratedTable,
+    UnsupportedOutputError,
     View,
-    format_of,
     markers,
     render_view,
     replace_between_markers,
+    require_rst,
 )
 
 STATES = (
@@ -143,14 +144,10 @@ NAME = "reference-inventory"
 
 
 def write_output(path: Path, view: View) -> None:
-    """Escribe la vista entre las marcas del documento, o el archivo completo.
-
-    El formato (Markdown o RST) es el del documento de salida.
-    """
-    format = format_of(path)
-    content = render_view(view, format)
+    """Escribe la vista entre las marcas del documento RST, o el archivo completo."""
+    content = render_view(view)
     text = path.read_text("utf-8") if path.exists() else ""
-    replaced = replace_between_markers(text, markers(NAME, format), content, format)
+    replaced = replace_between_markers(text, markers(NAME), content)
     path.write_text(replaced if replaced is not None else content + "\n", "utf-8")
 
 
@@ -164,6 +161,12 @@ def main() -> int:
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--output", type=Path)
     arguments = parser.parse_args()
+    try:
+        if arguments.output:
+            require_rst(arguments.output)
+    except UnsupportedOutputError as error:
+        print(f"REFUSED: {error}")
+        return REFUSED
     try:
         expected = population(
             arguments.repository, arguments.commit, arguments.root, arguments.scope

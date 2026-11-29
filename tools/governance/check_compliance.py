@@ -2,9 +2,9 @@
 
 Comprueba la consistencia estructural de la matriz
 `project-management/compliance-matrix` (relativa a la raíz documental), en
-Markdown (`.md`) o en reStructuredText (`.rst`): el documento se resuelve y se
-lee con los lectores comunes (`source_documents`), que entregan la misma
-estructura en los dos formatos; las tablas se leen como texto sin marcas.
+reStructuredText (`.rst`; la lectura de Markdown se retiró en la 1.4.0, §130):
+el documento se resuelve y se lee con los lectores comunes
+(`source_documents`); las tablas se leen como texto sin marcas.
 
 1. Obligaciones (`compliance-obligations`): ocho columnas por fila; un
    identificador `I<instrucción>-<sección>[sufijo]` único y coherente con su
@@ -48,9 +48,9 @@ Uso, desde la raíz del repositorio:
     uv run python -m tools.governance.check_compliance --root RUTA
 
 Termina con 0 si la matriz es coherente y con 1 si no. Rehúsa con 2, sin
-emitir veredicto, si falta la matriz, está en los dos formatos o en uno no
-reconocido, no se puede interpretar (incluida una tabla no uniforme) o su
-tabla de obligaciones está vacía.
+emitir veredicto, si falta la matriz o no está en RST, no se puede
+interpretar (incluida una tabla no uniforme) o su tabla de obligaciones está
+vacía.
 """
 
 import argparse

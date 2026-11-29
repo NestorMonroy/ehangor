@@ -2,10 +2,9 @@ r"""Verifica la coherencia del modelo de requisitos y genera sus vistas derivada
 
 Las rutas son relativas a la raíz documental (`--documentation-root`, por
 defecto DOCUMENTATION_ROOT de tools/documentation/layout.py: doc) y se
-nombran sin sufijo: cada artefacto puede estar en Markdown (`.md`) o en
-reStructuredText (`.rst`) durante la transición documental, nunca en los dos
-(instrucción 1.2.1, §62 a §76). La lectura y la interpretación de formato
-están en `tools/documentation/` (`source_documents.py`, `markdown_reader.py`,
+nombran sin sufijo: cada artefacto es un documento reStructuredText (`.rst`;
+la lectura de Markdown se retiró en la 1.4.0, §130). La lectura y la
+interpretación están en `tools/documentation/` (`source_documents.py`,
 `rst_reader.py`); la extracción de los artefactos, en `requirements_sources.py`;
 aquí quedan la validación y la generación de vistas.
 
@@ -45,9 +44,9 @@ formato del documento que las contiene (`generated_sections.py`). Los enlaces
 y las anclas los comprueba `tools/documentation/check_links.py` (gate
 `docs`); la matriz de cumplimiento, `tools/governance/check_compliance.py`.
 
-Estado de un flujo: la marca explícita `[estado: IMPLEMENTACIÓN]` (código en
-Markdown, literal en RST), con los sufijos opcionales `; condicionado` y
-`; propuesto` en ese orden, justo después de su título en negrita.
+Estado de un flujo: la marca explícita `[estado: IMPLEMENTACIÓN]` (un
+literal), con los sufijos opcionales `; condicionado` y `; propuesto` en ese
+orden, justo después de su título en negrita.
 IMPLEMENTACIÓN es implementado, parcial, defecto, divergente, ausente o sin
 cualificar. Un flujo sin marca, o con un valor desconocido, es un error: el
 estado nunca se deduce del texto libre.
@@ -66,7 +65,7 @@ Uso, desde la raíz del repositorio:
 Termina con 0 si todo es coherente y con 1 si no. Rehúsa con 2, sin emitir
 veredicto, si no puede medir: falta una entrada canónica (README.md, la raíz
 documental, el directorio de especificaciones, el modelo de casos de uso o un
-catálogo), un artefacto está en dos formatos o en uno no reconocido, un
+catálogo), un artefacto está en un formato que no es RST, un
 documento no se puede interpretar, o una población esperada está vacía
 (especificaciones, pasos básicos, BR, SUP, D o R). Una población vacía no es
 un modelo coherente, y un fallo del instrumento no es un defecto del modelo.

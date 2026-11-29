@@ -1,6 +1,6 @@
 """Plan de E3: cobertura de los flujos pendientes, unidades y estrategias.
 
-Comprueba `project-management/iteration-plan-e3` (Markdown o RST):
+Comprueba `project-management/iteration-plan-e3` (RST):
 
 - La tabla entre las marcas `e3-coverage` asigna una sola unidad a cada flujo
   no implementado de cada caso de uso aceptado o candidato, y «Básico» a los

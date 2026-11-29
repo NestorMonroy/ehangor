@@ -50,8 +50,9 @@ from tools.documentation.document_structure import (
     Reference,
 )
 from tools.documentation.layout import DOCUMENTATION_ROOT
+from tools.documentation.readme_reader import read_readme
 from tools.documentation.rst_standard import standard_problems
-from tools.documentation.source_documents import SUFFIXES, read_document
+from tools.documentation.source_documents import read_document
 
 PASS, FAIL, REFUSED = 0, 1, 2
 
@@ -69,7 +70,7 @@ def _path_problem(
     destination = (source.parent / target_path).resolve() if target_path else source
     if not destination.exists():
         return f"missing {target}"
-    if not fragment or destination.suffix not in SUFFIXES:
+    if not fragment or destination.suffix not in (".rst", ".md"):
         return None
     if fragment in anchors.get(destination.resolve(), set()):
         return None
@@ -166,8 +167,10 @@ def link_problems(root: Path, documentation: Path = DOCUMENTATION_ROOT) -> list[
     """Problemas de la raíz documental y de README.md."""
     root = root.resolve()
     base = root / documentation
-    paths = [*rst_documents(base), root / "README.md"]
-    population = Population(base, [read_document(path) for path in paths])
+    readme = root / "README.md"
+    documents = [read_document(path) for path in rst_documents(base)]
+    documents.append(read_readme(readme.read_text("utf-8"), readme.resolve()))
+    population = Population(base, documents)
     own = [
         f"{path.relative_to(root)}: Markdown document in the documentation root"
         " (reStructuredText only)"
