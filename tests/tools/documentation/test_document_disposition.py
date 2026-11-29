@@ -73,6 +73,26 @@ def row(
     }
 
 
+VIEW_DOCUMENT = (
+    "======\nMatriz\n======\n\n.. document-disposition:start\n\n"
+    ".. document-disposition:end\n"
+)
+
+
+def view_file(path: Path) -> Path:
+    """Documento RST con las marcas de la vista."""
+    path.write_text(VIEW_DOCUMENT, "utf-8")
+    return path
+
+
+def matrix_rows(path: Path) -> dict[str, list[str]]:
+    """Celdas sin marcas de la tabla completa de la vista, por ruta."""
+    from tools.documentation.rst_reader import read_rst
+
+    tables = read_rst(path.read_text("utf-8"), path).regions["document-disposition"]
+    return {cells[0]: cells for cells in tables[1].cells()}
+
+
 def run(
     repository: Path, data: Path, output: Path | None = None, *options: str
 ) -> subprocess.CompletedProcess[str]:
@@ -88,20 +108,15 @@ def test_a_complete_matrix_passes_and_measures_references(
     repository: Path, tmp_path: Path
 ) -> None:
     data = write_data(tmp_path / "d.csv", rows_of())
-    output = tmp_path / "out.md"
+    output = view_file(tmp_path / "out.rst")
 
     result = run(repository, data, output)
 
     assert result.returncode == 0, result.stdout
-    guide = next(
-        line
-        for line in output.read_text("utf-8").splitlines()
-        if "area/guide.rst" in line
-    )
-    cells = [cell.strip() for cell in guide.split("|")]
-    assert cells[6] == "`README.md`, `scripts/tool.py`"
-    assert cells[7] == "2"
-    assert cells[8] == "1"
+    cells = matrix_rows(output)["area/guide.rst"]
+    assert cells[5] == "README.md, scripts/tool.py"
+    assert cells[6] == "2"
+    assert cells[7] == "1"
 
 
 def test_a_missing_document_fails(repository: Path, tmp_path: Path) -> None:
@@ -157,42 +172,46 @@ def test_another_documentation_root_is_measured(tmp_path: Path) -> None:
     subprocess.run(["git", "init", "-q", str(root)], check=True)
     subprocess.run(["git", "-C", str(root), "add", "."], check=True)
     data = write_data(tmp_path / "d.csv", rows_of())
-    output = tmp_path / "out.md"
+    output = view_file(tmp_path / "out.rst")
 
     assert run(root, data, output).returncode == 2
     result = run(root, data, output, "--root", "docs/source")
 
     assert result.returncode == 0, result.stdout
     assert "population: 3" in result.stdout
-    assert "`README.md`, `scripts/tool.py`" in output.read_text("utf-8")
+    assert matrix_rows(output)["area/guide.rst"][5] == "README.md, scripts/tool.py"
 
 
-def test_the_matrix_is_written_in_rst_with_the_same_content(
+def test_the_matrix_is_written_whole_when_the_document_has_no_markers(
     repository: Path, tmp_path: Path
 ) -> None:
-    from tools.documentation.document_structure import markdown_inline
-    from tools.documentation.rst_reader import read_rst
-
     data = write_data(tmp_path / "d.csv", rows_of())
-    markdown, rst = tmp_path / "out.md", tmp_path / "out.rst"
-    rst.write_text(
-        "======\nMatriz\n======\n\n.. document-disposition:start\n\n"
-        ".. document-disposition:end\n",
-        "utf-8",
+    marked, whole = view_file(tmp_path / "marked.rst"), tmp_path / "whole.rst"
+
+    assert run(repository, data, marked).returncode == 0
+    assert run(repository, data, whole).returncode == 0
+
+    view = marked.read_text("utf-8").split(".. document-disposition:start\n\n")[1]
+    assert (
+        whole.read_text("utf-8")
+        == view.split("\n\n.. document-disposition:end")[0] + "\n"
     )
 
-    assert run(repository, data, markdown).returncode == 0
-    assert run(repository, data, rst).returncode == 0
 
-    document = read_rst(rst.read_text("utf-8"), rst)
-    tables = document.regions["document-disposition"]
-    expected = [
-        line.strip("|").split("|")
-        for line in markdown.read_text("utf-8").splitlines()
-        if line.startswith("| `area/guide.rst`")
-    ]
-    guide = next(r for r in tables[1].cells() if r[0] == "area/guide.rst")
-    assert [markdown_inline(cell.strip()).plain for cell in expected[0]] == guide
+@pytest.mark.parametrize("option", ["--output", "--check-output"])
+def test_a_markdown_view_is_refused(
+    repository: Path, tmp_path: Path, option: str
+) -> None:
+    data = write_data(tmp_path / "d.csv", rows_of())
+    view = tmp_path / "view.md"
+    command = [sys.executable, "-m", MODULE, "--repository", str(repository)]
+    command += ["--data", str(data), option, str(view)]
+
+    result = subprocess.run(command, capture_output=True, text=True, check=False)
+
+    assert result.returncode == 2
+    assert "REFUSED" in result.stdout and "written in .rst" in result.stdout
+    assert not view.exists()
 
 
 def test_rst_documents_are_measured_with_their_references(tmp_path: Path) -> None:
@@ -210,18 +229,14 @@ def test_rst_documents_are_measured_with_their_references(tmp_path: Path) -> Non
     subprocess.run(["git", "-C", str(root), "add", "."], check=True)
     rows = [row("conf.py"), row("index.rst"), row("area/guide.rst")]
     data = write_data(tmp_path / "d.csv", rows)
-    output = tmp_path / "out.md"
+    output = view_file(tmp_path / "out.rst")
 
     result = run(root, data, output, "--root", "doc")
 
     assert result.returncode == 0, result.stdout
-    lines = {
-        line.split(" | ")[0]: line.split(" | ")
-        for line in output.read_text("utf-8").splitlines()
-        if line.startswith("| `")
-    }
-    guide = lines["| `area/guide.rst`"]
-    index = lines["| `index.rst`"]
+    lines = matrix_rows(output)
+    guide = lines["area/guide.rst"]
+    index = lines["index.rst"]
     assert guide[3] == "reStructuredText"
     assert (guide[6], guide[7]) == ("2", "1")  # entrantes: índice y README
     assert (index[6], index[7]) == ("1", "1")
@@ -258,13 +273,13 @@ def test_the_conversion_must_agree_with_the_target(
 
 def test_the_view_shows_the_conversion(repository: Path, tmp_path: Path) -> None:
     rows = rows_of(row("index.rst", "MOVE", "doc/index.rst", "CONVERTED"))
-    output = tmp_path / "out.md"
+    output = view_file(tmp_path / "out.rst")
 
     assert run(repository, write_data(tmp_path / "d.csv", rows), output).returncode == 0
 
     text = output.read_text("utf-8")
-    assert "| Conversión |" in text
-    assert "| `doc/index.rst` | `CONVERTED` |" in text
+    assert "     - Conversión\n" in text
+    assert matrix_rows(output)["index.rst"][9:11] == ["doc/index.rst", "CONVERTED"]
 
 
 def test_a_converted_document_is_listed_by_its_rst_path(tmp_path: Path) -> None:
@@ -286,7 +301,7 @@ def test_a_converted_document_is_listed_by_its_rst_path(tmp_path: Path) -> None:
 
 def test_a_stale_view_fails_the_check(repository: Path, tmp_path: Path) -> None:
     data = write_data(tmp_path / "d.csv", rows_of())
-    view = tmp_path / "view.md"
+    view = view_file(tmp_path / "view.rst")
     assert run(repository, data, view).returncode == 0
 
     fresh = run(repository, data, None, "--check-output", str(view))

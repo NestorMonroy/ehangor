@@ -4,8 +4,8 @@ Tres tablas que no mezclan unidades ni dimensiones: obligaciones por
 instrucción y estado (veredicto), obligaciones por vigencia y estado (la
 vigencia sale de los cambios autorizados, no del estado) y criterios de
 aceptación por estado (explícitos e implícitos, con denominadores propios).
-Se publican entre las marcas `compliance-metrics` del documento, en su
-formato (Markdown o RST), y no se editan a mano.
+Se publican entre las marcas `compliance-metrics` del documento (RST) y
+no se editan a mano.
 """
 
 from collections import Counter

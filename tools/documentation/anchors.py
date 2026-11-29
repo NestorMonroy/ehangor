@@ -1,6 +1,6 @@
-"""Anclas de los encabezados de Markdown con las reglas de GitHub.
+"""Anclas de los encabezados de `README.md` con las reglas de GitHub.
 
-Las usa el lector de Markdown (`markdown_reader.py`) para que el verificador
+Las usa `readme_reader.py` para que el verificador
 de enlaces (`check_links.py`) compruebe las anclas de `README.md` y de los
 Markdown de fuera de la raíz documental como las resuelve GitHub. Desde la
 1.4.0 la construcción con Sphinx no lee Markdown (MyST retirado).

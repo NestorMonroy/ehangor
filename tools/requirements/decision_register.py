@@ -1,7 +1,7 @@
 """Registro de decisiones: completo, sin repeticiones y con estados conocidos.
 
 Comprueba la tabla entre las marcas `decision-register` de
-`project-management/governance` (Markdown o RST): una fila por cada decisión
+`project-management/governance` (RST): una fila por cada decisión
 `D-N` definida en el análisis de requisitos, y solo esas, sin repetir, con un
 estado de `DECISION_STATES`.
 

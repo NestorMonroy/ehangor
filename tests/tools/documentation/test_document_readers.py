@@ -1,4 +1,8 @@
-"""Lectores de Markdown y RST: la misma estructura en los dos formatos (§64 a §67)."""
+"""Lector RST, lector de README.md y notación en línea de los valores (§64 a §67).
+
+La lectura de documentos Markdown se retiró en la 1.4.0 (§130): los casos que
+comparaban los dos lectores conservan aquí su parte RST.
+"""
 
 from pathlib import Path
 
@@ -13,43 +17,15 @@ from tools.documentation.document_structure import (
     DocumentStructure,
     InterpretationError,
     markdown_inline,
-    render_markdown,
     render_rst,
 )
-from tools.documentation.markdown_reader import read_markdown
+from tools.documentation.readme_reader import read_readme
 from tools.documentation.rst_reader import read_rst
 from tools.documentation.source_documents import (
     UnresolvedSourceError,
     read_document,
     resolve,
 )
-
-MARKDOWN = """# UC-01: Encolar
-
-- **Estado:** aceptado. Implementación: parcial.
-- **Verificación:** pruebas automáticas.
-
-## Flujo básico
-
-1. El User ejecuta `encolar` ([UC-02](uc-02.md)).
-2. El sistema valida la URL.
-   - detalle anidado
-3. El worker publica el título.
-
-## Flujos alternativos
-
-- **A1. Repetida** `[estado: implementado]`: informa.
-
-```text
-| BR-99 | dentro de un bloque de código |
-```
-
-<!-- x-table:start -->
-| UC | Estado |
-|---|---|
-| UC-01 | **Windows** \\| CLI |
-<!-- x-table:end -->
-"""
 
 RST = """.. _uc-01:
 
@@ -93,15 +69,12 @@ Flujos alternativos
 """
 
 
-def structure(document_format: str) -> DocumentStructure:
-    if document_format == "markdown":
-        return read_markdown(MARKDOWN, Path("uc-01.md"))
+def structure() -> DocumentStructure:
     return read_rst(RST, Path("uc-01.rst"))
 
 
-@pytest.mark.parametrize("document_format", ["markdown", "rst"])
-def test_both_readers_give_the_same_structure(document_format: str) -> None:
-    document = structure(document_format)
+def test_the_rst_reader_gives_the_common_structure() -> None:
+    document = structure()
 
     assert document.title is not None and document.title.plain == "UC-01: Encolar"
     assert {name: value.plain for name, value in document.fields.items()} == {
@@ -201,20 +174,7 @@ def test_a_failed_parse_also_restores_the_docutils_registry(
     ) == before
 
 
-def test_a_repeated_markdown_marker_is_an_interpretation_error() -> None:
-    text = "# T\n\n<!-- a:start -->\n<!-- a:start -->\n<!-- a:end -->\n"
-
-    with pytest.raises(InterpretationError):
-        read_markdown(text, Path("t.md"))
-
-
-def test_an_unpaired_marker_opens_no_region() -> None:
-    document = read_markdown("# T\n\n<!-- a:start -->\n| x |\n", Path("t.md"))
-
-    assert "a" not in document.regions
-
-
-def test_markdown_inline_segments_and_conversions() -> None:
+def test_the_inline_notation_of_values_converts_to_rst() -> None:
     inline = markdown_inline("El `job` **activo** ([UC-02](uc-02.md)) a \\| b")
 
     assert [s.kind for s in inline.segments] == [
@@ -227,49 +187,61 @@ def test_markdown_inline_segments_and_conversions() -> None:
         TEXT,
     ]
     assert inline.plain == "El job activo (UC-02) a | b"
-    assert render_markdown(inline) == "El `job` **activo** (UC-02) a \\| b"
     assert render_rst(inline) == "El ``job`` **activo** (UC-02) a \\| b"
 
 
-def test_an_rst_inline_converts_to_markdown() -> None:
+def test_an_rst_inline_is_rendered_without_references() -> None:
     document = read_rst(RST, Path("uc-01.rst"))
     step = document.section_lists("Flujo básico", ordered=True)[0].content
 
     assert render_rst(step) == "El User ejecuta ``encolar`` (UC-02)."
-    assert render_markdown(step) == "El User ejecuta `encolar` (UC-02)."
 
 
-def test_resolution_refuses_two_formats_and_unknown_suffixes(tmp_path: Path) -> None:
-    (tmp_path / "a.md").write_text("# A\n", "utf-8")
-    assert resolve(tmp_path, Path("a")) == tmp_path / "a.md"
+def test_resolution_finds_rst_and_refuses_any_other_suffix(tmp_path: Path) -> None:
     (tmp_path / "a.rst").write_text("=\nA\n=\n", "utf-8")
-    with pytest.raises(UnresolvedSourceError, match="more than one format"):
-        resolve(tmp_path, Path("a"))
-    (tmp_path / "b.adoc").write_text("= B\n", "utf-8")
-    with pytest.raises(UnresolvedSourceError, match="unrecognized format"):
+    assert resolve(tmp_path, Path("a")) == tmp_path / "a.rst"
+    (tmp_path / "b.md").write_text("# B\n", "utf-8")
+    with pytest.raises(UnresolvedSourceError, match=r"unrecognized format \(b.md\)"):
         resolve(tmp_path, Path("b"))
-    assert resolve(tmp_path, Path("c")) is None
+    (tmp_path / "c.adoc").write_text("= C\n", "utf-8")
+    with pytest.raises(UnresolvedSourceError, match="unrecognized format"):
+        resolve(tmp_path, Path("c"))
+    assert resolve(tmp_path, Path("d")) is None
 
 
-def test_the_markdown_reader_does_not_read_myst_labels() -> None:
-    document = read_markdown("# T\n\n(t-a)=\n\n## A\n", Path("t.md"))
+def test_a_markdown_document_is_not_read(tmp_path: Path) -> None:
+    path = tmp_path / "notes.md"
+    path.write_text("# Notas\n", "utf-8")
 
-    assert document.labels == []
-    assert document.anchors == {"t", "a"}
+    with pytest.raises(InterpretationError, match="unrecognized format"):
+        read_document(path)
 
 
-def test_both_readers_take_the_first_paragraph_of_a_field() -> None:
-    markdown = read_markdown(
-        "# T\n\n- **Plan:** primero.\n\n  Segundo.\n- **Plan:** otro.\n", Path("t.md")
+def test_the_readme_reader_keeps_links_and_heading_anchors() -> None:
+    text = (
+        "# Proyecto\n\n## Uso rápido\n\n[Doc](doc/index.rst) y [web](https://x.y)\n"
+        "\n```shell\n[no](es-un-enlace.md)\n```\n\n(t-a)=\n"
     )
+
+    document = read_readme(text, Path("README.md"))
+
+    assert [(r.kind, r.target, r.line) for r in document.references] == [
+        ("path", "doc/index.rst", 5),
+        ("external", "https://x.y", 5),
+    ]
+    assert document.anchors == {"proyecto", "uso-rápido"}
+    assert document.labels == []
+
+
+def test_the_rst_reader_takes_the_first_paragraph_of_a_field() -> None:
     rst = read_rst(
         "=\nT\n=\n\n:Plan: primero.\n\n   Segundo.\n:Plan: otro.\n", Path("t.rst")
     )
 
-    assert markdown.fields["Plan"].plain == rst.fields["Plan"].plain == "primero."
+    assert rst.fields["Plan"].plain == "primero."
 
 
-def test_markdown_inline_follows_commonmark_escapes_and_code_spans() -> None:
+def test_the_inline_notation_follows_commonmark_escapes_and_code_spans() -> None:
     inline = markdown_inline("A\\<n> y ` x ` y `git diff a `b")
 
     assert inline.plain == "A<n> y x y git diff a b"
@@ -279,7 +251,22 @@ def test_markdown_inline_follows_commonmark_escapes_and_code_spans() -> None:
     ]
 
 
-def test_an_escaped_bar_in_a_markdown_cell_is_a_bar_also_in_code() -> None:
-    document = read_markdown("| A |\n|---|\n| `a \\| b` |\n", Path("t.md"))
+def test_a_bar_in_an_rst_cell_is_kept_also_in_code() -> None:
+    document = read_rst(
+        "=\nT\n=\n\n.. list-table::\n\n   * - ``a | b``\n", Path("t.rst")
+    )
 
     assert document.tables[0].cells() == [["a | b"]]
+
+
+def test_a_repeated_rst_marker_is_an_interpretation_error() -> None:
+    text = "=\nT\n=\n\n.. a:start\n\n.. a:start\n\n.. a:end\n"
+
+    with pytest.raises(InterpretationError, match="repeated or nested"):
+        read_rst(text, Path("t.rst"))
+
+
+def test_an_unpaired_rst_marker_opens_no_region() -> None:
+    text = "=\nT\n=\n\n.. a:start\n\n.. list-table::\n\n   * - x\n"
+
+    assert "a" not in read_rst(text, Path("t.rst")).regions

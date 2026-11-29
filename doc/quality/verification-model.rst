@@ -44,7 +44,7 @@ Modelo de verificación
      - Propio (1.2.1)
      - Biblioteca de V2; orden de comparación bajo demanda (0, 1, 2)
    * - ``tools/documentation/check_links.py``
-     - Enlaces, anclas, etiquetas y términos en Markdown y RST, y ``README.md``
+     - Enlaces, anclas, etiquetas y términos de la raíz RST (ningún ``.md`` en ella desde la 1.4.0) y de ``README.md``
      - Propio (1.2.1, separado de V2)
      - Vigente, gate ``docs``
    * - ``tools/documentation/check_report_identity.py``
@@ -946,6 +946,8 @@ Instrucción ehangor 1.2.1, §62 a §76 y §108 a §116. La separación de respo
 12.2 Equivalencia Markdown-RST (§69, §73)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+**Retirada en la 1.4.0 (§130):** el fixture ``markdown/`` y las comparaciones entre formatos se retiraron con la lectura de Markdown; las expectativas sobre el fixture ``rst/`` se conservan en ``tests/tools/requirements/test_rst_fixture_representation.py`` (antes ``test_markdown_rst_equivalence.py``; :ref:`inventario de mecanismos, §15.9 <engineering-mechanism-inventory-15-9-lectura-de-markdown-retirada-1-4-0-130>`). Lo que sigue describe los controles de la 1.2.1.
+
 Fixtures en ``tests/tools/requirements/fixtures/``: ``markdown/`` (raíz ``doc``, 17 documentos y ``README.md``) y ``rst/`` (raíz ``doc``, 17 documentos, un archivo incluido y ``README.md``), con 3 UC (aceptado, candidato y retirado), 7 flujos alternativos y de excepción con los seis estados y los sufijos, 6 pasos, 3 criterios, BR en cuatro secciones, SUP con estado, 2 decisiones, un riesgo, relaciones con un rango de UC, tablas de diseño, plan de E3 con los cinco estados de planificación, registro de decisiones, hoja de ruta y las tres vistas generadas. Comparación de representaciones (``requirements_sources.snapshot``), no de texto ni de HTML:
 
 .. list-table::
@@ -1297,7 +1299,7 @@ Las 2 omitidas sin build son ``test_obtained_build_has_exactly_the_files_of_the_
 12.7 Configuración examinada y publicación (§112, §113)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-La política de identidad de configuraciones (commit examinado, commit de evidencia, commit de publicación) está en el :ref:`registro de ejecuciones, §3 <project-management-execution-register-3-identidad-de-configuraciones-y-evidencia-posterior>`; aquí no se repite. Cuando el commit publicado difiere del examinado, la verificación de la diferencia sigue la tabla de su §3.2: se identifica el diff, se clasifica (código, documentación, evidencia) y se repiten las verificaciones que ese tipo de cambio afecta; un cambio documental o solo de evidencia exige los verificadores documentales (gates ``requirements`` y ``docs``), y cualquier cambio de código o de herramientas, las siete. **Desde la 1.2.1 una prueba lee el contenido real de** ``docs/source/requirements/`` (``test_the_real_documentation_is_read_without_losing_any_item``), así que un cambio documental en esa carpeta repite también ``pytest tests/tools/requirements/test_markdown_rst_equivalence.py``; la corrección de la fila documental del registro se propone a su responsable. El hook ``pre-push`` sigue ejecutando las siete sobre el HEAD que se publica.
+La política de identidad de configuraciones (commit examinado, commit de evidencia, commit de publicación) está en el :ref:`registro de ejecuciones, §3 <project-management-execution-register-3-identidad-de-configuraciones-y-evidencia-posterior>`; aquí no se repite. Cuando el commit publicado difiere del examinado, la verificación de la diferencia sigue la tabla de su §3.2: se identifica el diff, se clasifica (código, documentación, evidencia) y se repiten las verificaciones que ese tipo de cambio afecta; un cambio documental o solo de evidencia exige los verificadores documentales (gates ``requirements`` y ``docs``), y cualquier cambio de código o de herramientas, las siete. **Desde la 1.2.1 una prueba lee el contenido real de** ``docs/source/requirements/`` (``test_the_real_documentation_is_read_without_losing_any_item``), así que un cambio documental en esa carpeta repite también ``pytest tests/tools/requirements/test_rst_fixture_representation.py`` (``test_markdown_rst_equivalence.py`` hasta la 1.4.0); la corrección de la fila documental del registro se propone a su responsable. El hook ``pre-push`` sigue ejecutando las siete sobre el HEAD que se publica.
 
 .. _quality-verification-model-13-conversion-a-rst-130:
 

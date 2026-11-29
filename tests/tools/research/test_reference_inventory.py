@@ -71,17 +71,17 @@ def test_a_complete_inventory_passes_and_is_rendered(
     data = write_data(
         tmp_path / "d.csv", [("area/a.rst", "EXAMINED"), ("area/b.rst", "EXCLUDED")]
     )
-    output = tmp_path / "out.md"
+    output = tmp_path / "out.rst"
 
     result = run(repository, commit, data, output)
 
     assert result.returncode == 0, result.stdout
     text = output.read_text("utf-8")
-    assert "| `area/a.rst` |" in text
-    assert "| **Total** | **2** |" in text
+    assert "   * - ``area/a.rst``\n" in text
+    assert "   * - **Total**\n     - **2**\n" in text
 
 
-def test_the_table_is_written_between_the_document_markers(
+def test_a_markdown_output_is_refused_without_writing(
     reference: tuple[Path, str], tmp_path: Path
 ) -> None:
     repository, commit = reference
@@ -89,17 +89,12 @@ def test_the_table_is_written_between_the_document_markers(
         tmp_path / "d.csv", [("area/a.rst", "EXAMINED"), ("area/b.rst", "EXCLUDED")]
     )
     output = tmp_path / "doc.md"
-    output.write_text(
-        "# Doc\n\n<!-- reference-inventory:start -->\nold\n"
-        "<!-- reference-inventory:end -->\n\nTail\n",
-        "utf-8",
-    )
 
-    assert run(repository, commit, data, output).returncode == 0
+    result = run(repository, commit, data, output)
 
-    text = output.read_text("utf-8")
-    assert text.startswith("# Doc") and text.endswith("Tail\n")
-    assert "old" not in text and "| `area/b.rst` |" in text
+    assert result.returncode == 2
+    assert "REFUSED" in result.stdout and "written in .rst" in result.stdout
+    assert not output.exists()
 
 
 def test_a_missing_element_fails(reference: tuple[Path, str], tmp_path: Path) -> None:

@@ -93,10 +93,10 @@ def test_literal_blocks_are_not_examined() -> None:
     assert not any("list-table" in lines[i] for i in literal)
 
 
-def test_markdown_documents_are_not_examined() -> None:
-    from tools.documentation.markdown_reader import read_markdown
+def test_the_readme_is_not_examined() -> None:
+    from tools.documentation.readme_reader import read_readme
 
-    assert standard_problems(read_markdown("Sin título\n", Path("a.md"))) == []
+    assert standard_problems(read_readme("Sin título\n", Path("README.md"))) == []
 
 
 def test_check_links_fails_on_a_standard_defect(tmp_path: Path) -> None:

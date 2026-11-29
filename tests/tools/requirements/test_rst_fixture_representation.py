@@ -1,17 +1,20 @@
-"""Equivalencia estructural Markdown-RST del modelo de requisitos (1.2.1, §68 a §73).
+"""Representación del modelo de requisitos en el fixture RST (1.2.1, §68 a §73).
 
-Los fixtures `fixtures/markdown/` (raíz `doc`) y `fixtures/rst/` (raíz
-`doc`, la futura) representan el mismo modelo con las estructuras que los
-verificadores interpretan: casos de uso con flujos, estados y criterios, un
-candidato, un caso retirado, BR por sección, SUP con estado, decisiones,
-riesgos, BReq, procesos, capacidades (con un rango de UC), tablas de diseño,
-plan de E3, registro de decisiones, hoja de ruta y las tres vistas generadas.
+El fixture `fixtures/rst/` (raíz `doc`) representa un modelo con las
+estructuras que los verificadores interpretan: casos de uso con flujos,
+estados y criterios, un candidato, un caso retirado, BR por sección, SUP con
+estado, decisiones, riesgos, BReq, procesos, capacidades (con un rango de
+UC), tablas de diseño, plan de E3, registro de decisiones, hoja de ruta y
+las tres vistas generadas.
 El fixture RST sigue el estándar de representación RST e incluye un archivo
 con `include`, etiquetas, `:ref:`, `:doc:` y un glosario.
 
-La comparación es de representaciones estructuradas (identificadores,
-estados, textos sin marcas, relaciones, flujos, criterios, referencias,
-procedencia sin sufijo), no de texto ni de HTML.
+Hasta la 1.4.0 este módulo comparaba el fixture con su equivalente Markdown;
+la lectura de Markdown se retiró (§130) y las expectativas sobre la
+representación, las poblaciones y las vistas se comprueban sobre el fixture
+RST, con los mismos valores. La comparación de dos raíces
+(`requirements_sources --compare-root`) sigue vigente y se prueba entre dos
+copias RST.
 """
 
 import re
@@ -34,7 +37,6 @@ from tools.requirements.requirements_sources import (
 
 ROOT = Path(__file__).resolve().parents[3]
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
-MARKDOWN = (FIXTURES / "markdown", Path("doc"))
 RST = (FIXTURES / "rst", Path("doc"))
 VERIFIER = "tools.requirements.check_requirements_model"
 VIEWS = (
@@ -75,27 +77,22 @@ def population_line(output: str) -> str:
     return next(line for line in output.splitlines() if line.startswith("population:"))
 
 
-@pytest.mark.parametrize("fixture", [MARKDOWN, RST], ids=["markdown", "rst"])
-def test_each_fixture_is_a_coherent_model(fixture: tuple[Path, Path]) -> None:
-    result = verify(*fixture)
+def test_the_fixture_is_a_coherent_model() -> None:
+    result = verify(*RST)
 
     assert result.returncode == 0, result.stdout
     assert result.stdout.strip().endswith("requirements model: OK")
 
 
-def test_both_fixtures_give_the_same_populations() -> None:
-    markdown = population_line(verify(*MARKDOWN).stdout)
-    rst = population_line(verify(*RST).stdout)
-
-    assert markdown == rst
-    assert markdown == (
+def test_the_fixture_gives_the_expected_populations() -> None:
+    assert population_line(verify(*RST).stdout) == (
         "population: 3 UC, 2 specifications, 2 basic flows, 7 alternative and"
         " exception flows, 6 basic steps, 4 FR, 3 criteria, 3 BR, 2 SUP, 2 D, 1 R"
     )
 
 
-def test_the_markdown_fixture_gives_the_expected_representation() -> None:
-    representation = snapshot(Sources(*MARKDOWN))
+def test_the_fixture_gives_the_expected_representation() -> None:
+    representation = snapshot(Sources(*RST))
 
     first, second = representation["use_cases"]
     assert first["identifier"] == "UC-01"
@@ -157,17 +154,16 @@ def test_the_markdown_fixture_gives_the_expected_representation() -> None:
     assert representation["horizons"] == ["H1", "H5"]
 
 
-def test_the_rst_fixture_gives_an_equivalent_representation() -> None:
-    markdown = snapshot(Sources(*MARKDOWN))
-    rst = snapshot(Sources(*RST))
+def test_a_copy_of_the_fixture_has_no_differences(tmp_path: Path) -> None:
+    copied = copy(RST, tmp_path)
 
-    assert differences(markdown, rst) == []
+    assert differences(snapshot(Sources(*RST)), snapshot(Sources(copied, RST[1]))) == []
 
 
 def test_the_comparison_reports_equivalence_with_exit_zero() -> None:
     result = run(
         "tools.requirements.requirements_sources",
-        *("--root", str(MARKDOWN[0]), "--documentation-root", "doc"),
+        *("--root", str(RST[0]), "--documentation-root", "doc"),
         *("--compare-root", str(RST[0]), "--compare-documentation-root", "doc"),
     )
 
@@ -193,7 +189,7 @@ def test_the_comparison_reports_each_structural_difference(
 
     result = run(
         "tools.requirements.requirements_sources",
-        *("--root", str(MARKDOWN[0]), "--documentation-root", "doc"),
+        *("--root", str(RST[0]), "--documentation-root", "doc"),
         *("--compare-root", str(rst), "--compare-documentation-root", "doc"),
     )
 
@@ -203,13 +199,12 @@ def test_the_comparison_reports_each_structural_difference(
 
 def empty_views(root: Path, documentation: Path) -> None:
     for path in (root / documentation).rglob("*"):
-        if path.suffix not in (".md", ".rst"):
+        if path.suffix != ".rst":
             continue
         text = path.read_text("utf-8")
         for _, name in VIEWS:
             text = re.sub(
-                rf"(<!-- {name}:start -->|\.\. {name}:start).*?(<!-- {name}:end -->|"
-                rf"\.\. {name}:end)",
+                rf"(\.\. {name}:start).*?(\.\. {name}:end)",
                 r"\1\n\n\2",
                 text,
                 flags=re.DOTALL,
@@ -232,10 +227,10 @@ def view_cells(root: Path, documentation: Path) -> dict[str, list[list[str]]]:
     return cells
 
 
-@pytest.mark.parametrize("fixture", [MARKDOWN, RST], ids=["markdown", "rst"])
 def test_writing_the_views_is_deterministic_and_restores_the_fixture(
-    tmp_path: Path, fixture: tuple[Path, Path]
+    tmp_path: Path,
 ) -> None:
+    fixture = RST
     root = copy(fixture, tmp_path)
     empty_views(root, fixture[1])
     assert verify(root, fixture[1]).returncode == 1
@@ -259,26 +254,21 @@ def test_the_rst_views_are_list_tables_between_comment_markers() -> None:
     assert "<!--" not in text
 
 
-def test_the_generated_views_have_the_same_cells_in_both_formats() -> None:
-    assert view_cells(*MARKDOWN) == view_cells(*RST)
+def test_the_generated_views_have_the_expected_first_rows() -> None:
+    cells = view_cells(*RST)
 
-
-def test_a_view_in_rst_is_generated_from_markdown_sources(tmp_path: Path) -> None:
-    root = copy(MARKDOWN, tmp_path)
-    catalog = root / "doc/requirements/functional-requirements.md"
-    catalog.unlink()
-    catalog.with_suffix(".rst").write_text(
-        "=======================\nRequisitos funcionales\n=======================\n\n"
-        "El catálogo es preliminar; FR-01.2 valida la URL.\n\n"
-        ".. functional-requirements:start\n\n.. functional-requirements:end\n",
-        "utf-8",
-    )
-
-    assert verify(root, MARKDOWN[1], "--write").returncode == 0
-    assert verify(root, MARKDOWN[1]).returncode == 0
-    generated = view_cells(root, MARKDOWN[1])["functional-requirements"]
-    assert generated == view_cells(*MARKDOWN)["functional-requirements"]
-    assert "estado **pendiente**" in catalog.with_suffix(".rst").read_text("utf-8")
+    assert cells["completeness-matrix"][1] == [
+        *("UC-01", "aceptado", "3", "3", "1", "1", "1", "1", "1", "1", "1", "1"),
+        *("2", "1", "2", "prueba en desarrollo", "Sí"),
+    ]
+    assert cells["functional-requirements"][1] == [
+        *("FR-01.2", "UC-01 paso 2", "El sistema valida la URL y la normaliza."),
+        *("aceptado", "pendiente"),
+    ]
+    assert cells["traceability-matrix"][1] == [
+        *("UC-01", "aceptado", "BReq-1", "P1", "C1", "3", "3", "3", "2"),
+        *("pendiente", "prueba en desarrollo"),
+    ]
 
 
 FLOW_LINE = re.compile(r"^- \*\*[AE]\d+\.", re.MULTILINE)
