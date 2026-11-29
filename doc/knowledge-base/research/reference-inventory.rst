@@ -1978,3 +1978,111 @@ Revisiones con deriva comprobada (1.4.1)
    * - Electrum
      - ``fa102a2501a9db6442330348d75c88586a94fb21``
      - ``5cda0bf3b3331ff7122d5fd01e394ece9422ada2``
+
+Métricas de referencias (1.4.1, §146)
+-------------------------------------
+
+Poblaciones contadas sobre las fichas de este inventario. «Inicial» es el inventario en ``37c76d4`` (``develop`` al empezar la 1.4.1); «final», este documento. Una *referencia* es una fuente de conocimiento identificada (proyecto, componente, documento, página o catálogo); un *repositorio*, un clon Git en ``/tmp``; una *revisión*, un commit o una versión fijada; un *producto*, una aplicación o herramienta con titular y nombre propios (un producto puede tener varios repositorios o referencias: VLC agrupa VLC, vlc-android, vlc-ios y LibVLCSharp). Las poblaciones de flujo (recuperadas, reutilizadas, adquiridas, actualizadas) no tienen valor inicial: describen lo ocurrido en esta ejecución.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Población
+     - Inicial
+     - Final
+     - Composición
+   * - Referencias registradas
+     - 37
+     - 87
+     - 50 nuevas: 42 adquiridas como repositorio y 8 sin repositorio (Layla, Locally AI, Private LLM, ONNX Runtime y cuatro páginas de benchmarks)
+   * - Referencias con material en ``/tmp``
+     - 33
+     - 80
+     - Sin material local: RUP, documentación de Android 17 y de plataformas, Layla, Locally AI, Private LLM, ONNX Runtime
+   * - Referencias recuperadas
+     - —
+     - 33
+     - Todas las registradas que tenían material local, comprobadas en su ubicación; incluye las 13 del §13
+   * - Referencias reutilizadas
+     - —
+     - 9
+     - Copias anteriores usadas por las investigaciones de la 1.4.1 sin volver a clonar: VoiceBlueprintPro, VoiceStudio, yt-dlp, FFmpeg (build), vlc-android, LibVLCSharp, Seal, Electron Cash, Electrum. Además, ocho clones de ``ref141`` los usó más de un agente (MNN, MLC LLM, VLC, vlc-ios, PocketPal AI, Google AI Edge Gallery, Open Edge AI, whisper.cpp)
+   * - Referencias adquiridas
+     - —
+     - 48
+     - 44 por repositorio (45 repositorios, uno duplicado) y 4 páginas guardadas; dos de ellas eran referencias ya registradas (FFmpeg, Chaquopy)
+   * - Referencias actualizadas justificadamente
+     - —
+     - 3
+     - Por adquisición de otra revisión, no por actualizar un clon: FFmpeg (``fd87ea0c``, el *sparse* anterior no tenía ``doc/`` ni ``libavformat/``), Chaquopy (repositorio de documentación en lugar de la web) y documentación de plataformas (consultas del 2026-11-29). Siete referencias con deriva no se actualizaron
+   * - Referencias inaccesibles
+     - 1
+     - 7
+     - RUP, ONNX Runtime, Layla, Locally AI, Private LLM, Local AI Studio (sin código), Layla Benchmarks (metodología); Opal figura aparte como no verificada
+   * - Referencias investigadas profundamente
+     - 6
+     - 15 (9 en la 1.4.1)
+     - 1.4.1: VoiceBlueprintPro, Electron Cash, PocketPal AI, Google AI Edge Gallery, MNN, AiPaca, PrismLocal, PocketPal Device Rules, XeBench. Anteriores: ``queued-media-downloader``, ``kaupamex-docs``, Thyrox, Sphinx, vlc-android, LibVLCSharp
+   * - Referencias investigadas de forma especializada
+     - —
+     - 15 (17 en la 1.4.1)
+     - VLC, vlc-android, vlc-ios, LibVLCSharp, mpv, Opal, FFmpeg, llama.cpp, whisper.cpp, sherpa-onnx, LiteRT-LM, ExecuTorch, MLC LLM, MLX, MLX Swift, Cactus, omnivoice.cpp (vlc-android y LibVLCSharp cuentan como profundas por su análisis anterior)
+   * - Referencias investigadas comparativamente
+     - 24
+     - 44 (40 en la 1.4.1)
+     - Las restantes aplicaciones, catálogos, benchmarks y productos de obtención
+   * - Referencias con restricciones
+     - 18
+     - 38
+     - Licencia recíproca (GPL, AGPL, LGPL, MPL), sin licencia, comercial, cláusula NO-AI, pesos con otra licencia o derechos de bibliografía; el inicial se cuenta con la clasificación actual
+   * - Referencias pendientes
+     - No registrado
+     - 36
+     - Con investigación adicional necesaria en su ficha; el inventario inicial no tenía ese campo
+   * - Repositorios Git de referencia
+     - 28
+     - 73
+     - Inicial: 28 (uno sin commits, ``sandbox/ffmpeg-release-9.0``); se añaden 45 de ``ref141``. Excluidos los clones y worktrees de ehangor
+   * - Revisiones registradas
+     - 25 (7 commits completos)
+     - 76 commits completos, más versiones sin Git
+     - Inicial: 23 commits, 16 abreviados, y dos versiones (yt-dlp 2026.11.23, build de FFmpeg). Final: todos los commits completos; versiones sin Git: yt-dlp 2026.11.23, build de FFmpeg, tres APK de GreenTuber, tres fichas de App Store, cuatro instantáneas HTML, tres documentos con SHA-256
+   * - Productos
+     - 23
+     - 65
+     - Aplicaciones y herramientas distintas, agrupando sus repositorios
+
+.. list-table:: Referencias por clase
+   :header-rows: 1
+   :widths: auto
+
+   * - Clase
+     - Inicial
+     - Final
+   * - Metodología, ingeniería y documentación
+     - 13
+     - 13
+   * - Multimedia y aplicaciones de obtención y producción
+     - 18
+     - 24
+   * - Inteligencia artificial local: aplicaciones
+     - 0
+     - 21
+   * - Inteligencia artificial local: runtimes y motores
+     - 3
+     - 15
+   * - Inteligencia artificial local: benchmarks y cualificación
+     - 0
+     - 7
+   * - Organización multiplataforma
+     - 3
+     - 5
+   * - Catálogos de descubrimiento
+     - 0
+     - 2
+   * - **Total**
+     - 37
+     - 87
+
+Clasificación inicial por clase: las referencias del inventario en ``37c76d4`` se asignan a la clase que tienen en sus fichas (Edge0, Janas y kimi-k3-in-c en runtimes; Electrum, Electron Cash y Chaquopy en multiplataforma).
