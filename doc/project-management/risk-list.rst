@@ -4,7 +4,7 @@
 Lista de riesgos
 ================
 
-:Versión: 2.3 (2026-11-29; instrucción ehangor 1.4.1: R-43 a R-53 desde los riesgos candidatos del §119 y las investigaciones de inferencia, reproducción y aplicaciones de IA; los números provisionales del §119 no se usan porque chocan con los vigentes). 2.2 (2026-11-27; ehangor 1.0.0: R-03 y R-12 actualizados y R-08 y R-09 cerrados en ehangor por ADR-0038). 2.1 (instrucción 2.7.0, 2026-11-26: R-42). 2.0 (IA y modelo comercial, instrucción 2.6.0, 2026-11-26: R-37 a R-41). 1.9 (descubrimiento funcional y condiciones de distribución, instrucción 2.5.0, 2026-11-26: R-34 a R-36; R-31 y R-33 distinguen la evidencia documental). 1.8 (cierre de Analysis and Design: arquitectura de ejecución, 2026-11-26). 1.7: Analysis and Design multiplataforma. 1.6: alcance aceptado y resolución de decisiones
+:Versión: 2.4 (2026-11-29; instrucción ehangor 1.4.2: R-54 a R-58 nuevos y R-33, R-37 a R-39, R-42, R-43, R-46, R-47, R-49 a R-51 y R-53 ampliados desde las investigaciones de Off Grid AI, SmolChat-Android, residencia, adquisición, ejecución entre dispositivos, recuperación, reproducción y cualificación; las ampliaciones conservan el texto anterior y añaden la evidencia de la 1.4.2 al final). 2.3 (2026-11-29; instrucción ehangor 1.4.1: R-43 a R-53 desde los riesgos candidatos del §119 y las investigaciones de inferencia, reproducción y aplicaciones de IA; los números provisionales del §119 no se usan porque chocan con los vigentes). 2.2 (2026-11-27; ehangor 1.0.0: R-03 y R-12 actualizados y R-08 y R-09 cerrados en ehangor por ADR-0038). 2.1 (instrucción 2.7.0, 2026-11-26: R-42). 2.0 (IA y modelo comercial, instrucción 2.6.0, 2026-11-26: R-37 a R-41). 1.9 (descubrimiento funcional y condiciones de distribución, instrucción 2.5.0, 2026-11-26: R-34 a R-36; R-31 y R-33 distinguen la evidencia documental). 1.8 (cierre de Analysis and Design: arquitectura de ejecución, 2026-11-26). 1.7: Analysis and Design multiplataforma. 1.6: alcance aceptado y resolución de decisiones
 :Fecha: 2026-11-26
 :Revisión: al cerrar cada iteración
 
@@ -75,7 +75,7 @@ Un riesgo no se elimina porque exista una solución documentada; un defecto no s
    * - R-33
      - Riesgo identificado
      - UC-05, UC-06, UC-03 en Android e iOS
-     - Suite compartida del contrato de ejecución con el ejecutor móvil; la garantía menor documentada (§16.11 de la Parte 3)
+     - Suite compartida del contrato de ejecución con el ejecutor móvil; la garantía menor documentada (§16.11 de la Parte 3). 1.4.2: un contexto nativo solo se libera sin operaciones en curso; cancelar un job no termina la operación nativa
    * - R-34
      - Riesgo identificado (instrucción 2.5.0); condición de distribución, no regla del producto
      - Distribución en tiendas de todos los casos de uso que descargan
@@ -91,15 +91,15 @@ Un riesgo no se elimina porque exista una solución documentada; un defecto no s
    * - R-37
      - Riesgo identificado (instrucción 2.6.0)
      - UC-33 a UC-39
-     - Licencia de cada modelo registrada y aceptada antes de instalar (UC-39); motor y modelo con licencias separadas (diseño, §18.5)
+     - Licencia de cada modelo registrada y aceptada antes de instalar (UC-39); motor y modelo con licencias separadas (diseño, §18.5). 1.4.2: licencia por modelo concreto, no por familia ni por redistribuidor
    * - R-38
      - Riesgo identificado (instrucción 2.6.0)
      - UC-33 a UC-38
-     - Procedencia de cada resultado derivado (modelo, versión, parámetros); presentarlo como generado, sin afirmar exactitud; revisión y corrección por el User (UC-34 A4, UC-38 A1)
+     - Procedencia de cada resultado derivado (modelo, versión, parámetros); presentarlo como generado, sin afirmar exactitud; revisión y corrección por el User (UC-34 A4, UC-38 A1). 1.4.2: registrar el modelo efectivo cuando hay sustitución; ninguna métrica automática como veredicto único
    * - R-39
      - Riesgo identificado (instrucción 2.6.0)
      - UC-33, UC-37, UC-38
-     - Admisión por dimensiones de recursos (diseño, §18.4); medición en el hardware objetivo, no estimación
+     - Admisión por dimensiones de recursos (diseño, §18.4); medición en el hardware objetivo, no estimación. 1.4.2: comprobar la corrección de la salida en cada acelerador y la ISA efectiva de los *kernels*
    * - R-40
      - Riesgo identificado (instrucción 2.6.0); condición de distribución
      - UC-41; periodo inicial
@@ -111,7 +111,7 @@ Un riesgo no se elimina porque exista una solución documentada; un defecto no s
    * - R-42
      - Riesgo identificado (instrucción 2.7.0)
      - UC-33 a UC-38
-     - Distinguir especificación, ejecución, integridad y reutilización (BR-55); pruebas con motores simulados deterministas y criterios de compatibilidad, no de igualdad binaria
+     - Distinguir especificación, ejecución, integridad y reutilización (BR-55); pruebas con motores simulados deterministas y criterios de compatibilidad, no de igualdad binaria. 1.4.2: registrar el *backend* efectivo y la identidad completa del codificador de cada vector
    * - R-43
      - Riesgo identificado (instrucción 1.4.1)
      - UC-33 a UC-38 en dispositivo
@@ -155,7 +155,27 @@ Un riesgo no se elimina porque exista una solución documentada; un defecto no s
    * - R-53
      - Riesgo identificado (instrucción 1.4.1)
      - UC-39
-     - Verificación SHA-256 contra una revisión fijada, como la obtención verificada existente; INSTALLED no equivale a VERIFIED ni a QUALIFIED
+     - Verificación SHA-256 contra una revisión fijada, como la obtención verificada existente; INSTALLED no equivale a VERIFIED ni a QUALIFIED. 1.4.2: SHA-256 siempre, no solo ante tamaño discrepante; disponibilidad solo con todos los miembros obligatorios verificados
+   * - R-54
+     - Riesgo identificado (instrucción 1.4.2)
+     - Ejecución en equipo vinculado, servicio local de procesamiento o control de un reproductor externo
+     - Ningún servicio escuchando por omisión; si existe, enlazado al mínimo de interfaces, solo el tiempo necesario, con autenticación de cada solicitud y sin CORS abierto; el Usuario ve dónde se expone (BR-49, R-49)
+   * - R-55
+     - Riesgo identificado (instrucción 1.4.2)
+     - UC-33 a UC-38 con inferencia local, sobre todo en móviles
+     - Toda carga y liberación de un contexto pasa por la misma contabilidad; medir la memoria tras liberar, no solo estimar
+   * - R-56
+     - Riesgo identificado (instrucción 1.4.2)
+     - Cualificación de recursos (SUP-P10); admisión por memoria
+     - Definir cada métrica de memoria por plataforma (proceso o sistema, física o disponible) y registrar la definición con el valor
+   * - R-57
+     - Riesgo identificado (instrucción 1.4.2)
+     - C19 (reproducción integrada), NEED-13
+     - Evaluar el contrato de reproducción contra la versión estable de cada plataforma, no contra la rama en desarrollo
+   * - R-58
+     - Riesgo identificado (instrucción 1.4.2)
+     - Cualificación de UC-33 a UC-38 (D141-06, D141-07)
+     - Registrar licencia y estado de cada corpus; preferir CC BY, CC0 o Apache-2.0 para cualificar; corpus propio con condiciones
 
 **Tratamiento en el** :doc:`plan de E3 </project-management/iteration-plan-e3>`\ **:**
 
@@ -426,7 +446,7 @@ R-31 y R-33 son posteriores a E3. Ningún riesgo se mitiga con un cambio documen
      - 3
      - 2
      - **6**
-     - Mantener el pool de procesos en escritorio (ADR-0034); en móvil, cancelación cooperativa con un timeout acotado, ffmpeg y el runtime de JavaScript como procesos terminables donde existan (Android), y la garantía menor documentada
+     - Mantener el pool de procesos en escritorio (ADR-0034); en móvil, cancelación cooperativa con un timeout acotado, ffmpeg y el runtime de JavaScript como procesos terminables donde existan (Android), y la garantía menor documentada. **Ampliado en la 1.4.2:** con una biblioteca nativa integrada, cancelar un job no termina la operación nativa en curso, y liberar un contexto mientras otra operación lo usa produce uso tras liberar (fallos ``SIGSEGV`` documentados por OGAM, que serializa sesión, transcripción y liberación en un carril por servicio; carreras y fugas al cambiar de modelo y al cerrar en SmolChat-Android, SC-LIFE-01, inferido del código; leer metadatos GGUF con tipos inesperados aborta el proceso antes de cualquier validación, SC-GGUF-01): serializar todas las operaciones nativas por contexto, no solo carga y liberación, y aislar o validar la lectura de catálogos (:doc:`residencia y memoria </knowledge-base/research/model-residency-and-memory-analysis>`, §11; :doc:`SmolChat-Android </knowledge-base/research/smolchat-android-analysis>`, §14 y §16). Un servicio en primer plano no garantiza continuidad: ``dataSync`` y ``mediaProcessing`` tienen 6 h cada 24 h con *target* 35 o superior; otros tipos evitan ese presupuesto, pero no la terminación por memoria ni la revisión de la tienda; un *wake lock* parcial con tope se libera solo y cuenta para los *wake locks* excesivos de Android vitals (:doc:`ejecución entre dispositivos </knowledge-base/research/linked-device-execution-analysis>`, LD-06, LD-11 y LD-12)
      - Posterior a E3
      - Abierto
    * - R-34
@@ -458,7 +478,7 @@ R-31 y R-33 son posteriores a E3. Ningún riesgo se mitiga con un cambio documen
      - Sin cualificar
      - 3
      - Sin cualificar
-     - Registrar y aceptar la licencia por modelo (UC-39); no distribuir pesos sin cualificar su licencia; revisar la evidencia de licencia en la revisión fijada (1.4.1: la conversión GGUF de OmniVoice declaraba Apache-2.0 en la revisión que fija VoiceBlueprintPro y CC-BY-NC-4.0 en la actual; NLLB, Sortformer y Qwen2.5-VL-3B no son de uso comercial libre: análisis de inferencia, INF-03 e INF-04)
+     - Registrar y aceptar la licencia por modelo (UC-39); no distribuir pesos sin cualificar su licencia; revisar la evidencia de licencia en la revisión fijada (1.4.1: la conversión GGUF de OmniVoice declaraba Apache-2.0 en la revisión que fija VoiceBlueprintPro y CC-BY-NC-4.0 en la actual; NLLB, Sortformer y Qwen2.5-VL-3B no son de uso comercial libre: análisis de inferencia, INF-03 e INF-04). **Ampliado en la 1.4.2** (:doc:`inventario de referencias </knowledge-base/research/reference-inventory>`, licencias por componente): la licencia varía dentro de una misma familia y revisión (Moonshine ``d8d8fa2``: modelos MIT salvo los no *streaming* que no son de inglés, incluido el español Base, bajo una licencia comunitaria no comercial salvo registro y por debajo de 1 M USD de ingresos); un redistribuidor puede declarar otra licencia que el titular (SmolChat-Android descarga un modelo mandarín Base de un repositorio que declara MIT); hay licencias con umbral de ingresos (LFM Open License v1.0 del modelo que empaqueta OGAM, 10 M USD); y una aplicación MIT puede depender de paquetes AGPL-3.0-only (OGAM). Las restricciones de NLLB, Sortformer, OmniVoice y Qwen2.5-VL-3B se corroboran en sus revisiones actuales: registrar la licencia del archivo concreto, no la de la familia ni la del redistribuidor
      - Antes de aceptar un candidato de IA
      - Abierto
    * - R-38
@@ -466,7 +486,7 @@ R-31 y R-33 son posteriores a E3. Ningún riesgo se mitiga con un cambio documen
      - Sin cualificar
      - 2
      - Sin cualificar
-     - Procedencia por resultado; revisión y corrección por el User; medición por idioma antes de aceptar un motor
+     - Procedencia por resultado; revisión y corrección por el User; medición por idioma antes de aceptar un motor. **Ampliado en la 1.4.2:** la sustitución de un modelo por otro puede ocultarse (SmolChat-Android sirve otro modelo que el pedido sin avisar, :doc:`ejecución entre dispositivos </knowledge-base/research/linked-device-execution-analysis>`, LD-09; OGAM recurre de Qwen3-ASR a Whisper con un aviso, :doc:`residencia y memoria </knowledge-base/research/model-residency-and-memory-analysis>`, RES-05), así que la procedencia debe registrar el modelo efectivo; y la métrica automática puede dar un veredicto favorable indebido (COMET es poco sensible a números y entidades, puntúa salidas vacías o en otro idioma y cambia con la versión y la cuantización, :doc:`cualificación de inferencia </knowledge-base/research/inference-qualification-analysis>`, QF-28): versión, modelo y precisión registrados, nunca como veredicto único, con revisión humana (MQM o ESA)
      - Antes de aceptar un candidato de IA
      - Abierto
    * - R-39
@@ -474,7 +494,7 @@ R-31 y R-33 son posteriores a E3. Ningún riesgo se mitiga con un cambio documen
      - Sin cualificar
      - 3
      - Sin cualificar
-     - Admisión por recursos; motores aislados; medición en Windows x64 primero
+     - Admisión por recursos; motores aislados; medición en Windows x64 primero. **Ampliado en la 1.4.2:** (a) un acelerador puede aceptar el modelo y producir salida incorrecta sin error (OGAM declara Gemma ilegible en Hexagon HTP y salida constante de Wan en Hexagon; detectar la NPU y cargar no prueba corrección, :doc:`Off Grid AI </knowledge-base/research/off-grid-ai-analysis>`, OGP-11 y OGP-14); (b) elegir una biblioteca por extensiones de CPU no garantiza que los *kernels* las usen (las siete variantes de SmolChat-Android solo recompilan el JNI, SC-VAR-01); (c) un resultado de rendimiento está atado a la ISA y a la compilación (``GGML_NATIVE``, QF-22); (d) si la inferencia corriera dentro de los workers persistentes del pool, cada worker podría retener su propio modelo (hipótesis sobre ``process_worker_pool.py``, :doc:`residencia y memoria </knowledge-base/research/model-residency-and-memory-analysis>`): verificar la corrección contra CPU antes de usar un acelerador, registrar la ISA efectiva y medir con la compilación que se distribuirá
      - Antes de aceptar un candidato de IA
      - Abierto
    * - R-40
@@ -498,7 +518,7 @@ R-31 y R-33 son posteriores a E3. Ningún riesgo se mitiga con un cambio documen
      - Sin cualificar
      - 2
      - Sin cualificar
-     - Condiciones de reutilización por operación; pruebas por compatibilidad
+     - Condiciones de reutilización por operación; pruebas por compatibilidad. **Ampliado en la 1.4.2:** registrar el tipo de operación y el *backend* efectivo, no el pedido, para que una repetición sea comparable (:doc:`Off Grid AI </knowledge-base/research/off-grid-ai-analysis>`, OGP-08 y OGP-15); la compatibilidad de un vector depende también de la configuración del codificador y de la revisión de su entrada, y un índice que se vacía al cambiar de codificador degrada la búsqueda hasta reindexar (:doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, SR-03, SR-10 y SR-15)
      - Antes de implementar UC-33
      - Abierto
    * - R-23
@@ -522,7 +542,7 @@ R-31 y R-33 son posteriores a E3. Ningún riesgo se mitiga con un cambio documen
      - Sin cualificar
      - Sin cualificar
      - Sin cualificar
-     - Medir rendimiento sostenido en la cualificación (análisis de cualificación); no fijar umbrales sin evidencia
+     - Medir rendimiento sostenido en la cualificación (análisis de cualificación); no fijar umbrales sin evidencia. 1.4.2: corroborado por la evidencia de dispositivo que declara OGAM (:doc:`Off Grid AI </knowledge-base/research/off-grid-ai-analysis>`, OGP-22); sin cambio de tratamiento
      - Antes de cualificar procesamiento en dispositivo
      - Abierto
    * - R-44
@@ -546,7 +566,7 @@ R-31 y R-33 son posteriores a E3. Ningún riesgo se mitiga con un cambio documen
      - Sin cualificar
      - Sin cualificar
      - Sin cualificar
-     - Contratos de capacidad independientes del runtime (principio candidato «independencia respecto de un runtime específico», :doc:`análisis estratégico </business/strategy-analysis>`, §8); cualificar al menos dos combinaciones cuando exista alternativa
+     - Contratos de capacidad independientes del runtime (principio candidato «independencia respecto de un runtime específico», :doc:`análisis estratégico </business/strategy-analysis>`, §8); cualificar al menos dos combinaciones cuando exista alternativa. **Ampliado en la 1.4.2:** poseer la copia del motor (submódulo, copia parcheada dentro del *binding*, bifurcación publicada o parche local) tiene el mismo coste de seguimiento de versiones en todas sus formas (:doc:`organización multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, MP-23: SmolChat-Android, ``llama.rn``, ``@ogai/llama.rn`` de OGAM, PocketPal AI)
      - Antes de elegir runtimes
      - Abierto
    * - R-47
@@ -554,7 +574,7 @@ R-31 y R-33 son posteriores a E3. Ningún riesgo se mitiga con un cambio documen
      - Sin cualificar
      - Sin cualificar
      - Sin cualificar
-     - Traducción adaptada a duración como resultado distinto de la traducción escrita; métrica de duración en la cualificación del doblaje
+     - Traducción adaptada a duración como resultado distinto de la traducción escrita; métrica de duración en la cualificación del doblaje. **Ampliado en la 1.4.2:** al combinar pistas de distintas generaciones de remultiplexación puede aparecer un desfase de un relleno inicial del códec (≈21 ms con AAC a 48 kHz); su percepción no está verificada (:doc:`reproducción multilingüe </knowledge-base/research/multimedia-playback-analysis>`, PB-30)
      - Antes de diseñar UC-38
      - Abierto
    * - R-48
@@ -570,7 +590,7 @@ R-31 y R-33 son posteriores a E3. Ningún riesgo se mitiga con un cambio documen
      - Sin cualificar
      - Sin cualificar
      - Sin cualificar
-     - El Usuario conoce dónde se procesa y qué sale del dispositivo (BR-49); vinculación y autorización explícitas; ningún protocolo antes de su decisión
+     - El Usuario conoce dónde se procesa y qué sale del dispositivo (BR-49); vinculación y autorización explícitas; ningún protocolo antes de su decisión. **Ampliado en la 1.4.2:** la sincronización o la inferencia remota no conceden propiedad (BR-36) ni sustituyen el destino en silencio (:doc:`ejecución entre dispositivos </knowledge-base/research/linked-device-execution-analysis>`, §11); la exposición de servicios se trata en R-54
      - Antes de cualquier ejecución fuera del dispositivo
      - Abierto
    * - R-50
@@ -578,11 +598,11 @@ R-31 y R-33 son posteriores a E3. Ningún riesgo se mitiga con un cambio documen
      - Sin cualificar
      - Sin cualificar
      - Sin cualificar
-     - Verificar procedencia, licencia e integridad como para la build multimedia, sin extender ADR-0039 automáticamente
+     - Verificar procedencia, licencia e integridad como para la build multimedia, sin extender ADR-0039 automáticamente. **Ampliado en la 1.4.2:** OGAM distribuye 22 bibliotecas Qualcomm QNN y HTP y cinco ``libggml-htp`` sin licencia, versión ni procedencia en su árbol (:doc:`Off Grid AI </knowledge-base/research/off-grid-ai-analysis>`, OGP-13): no son auditables ni redistribuibles con esa evidencia y acoplan la capacidad a un binario no reproducible. En cambio, su aplicación de escritorio fija los binarios de sus motores con SHA-256 por plataforma (OGP-06), un patrón de procedencia verificable
      - Antes de distribuir un runtime
      - Abierto
    * - R-51
-     - Subtítulos de texto en MP4: la copia sin recodificar falla y exige convertir a ``mov_text``, con pérdida de estilos; un MKV conserva SRT y WebVTT (experimento sintético del análisis de reproducción)
+     - Subtítulos de texto en MP4: la copia sin recodificar falla y exige convertir a ``mov_text``, con pérdida de estilos; un MKV conserva SRT y WebVTT (experimento sintético del análisis de reproducción). Precisión de la 1.4.2: se pierden color, posiciones y nombre de hablante; la cursiva y la negrita se conservan (:doc:`reproducción multilingüe </knowledge-base/research/multimedia-playback-analysis>`, PB-31)
      - Sin cualificar
      - Sin cualificar
      - Sin cualificar
@@ -602,6 +622,46 @@ R-31 y R-33 son posteriores a E3. Ningún riesgo se mitiga con un cambio documen
      - Sin cualificar
      - Sin cualificar
      - Sin cualificar
-     - Verificación SHA-256 contra una revisión fijada, como la obtención verificada existente; INSTALLED no equivale a VERIFIED ni a QUALIFIED
+     - Verificación SHA-256 contra una revisión fijada, como la obtención verificada existente; INSTALLED no equivale a VERIFIED ni a QUALIFIED. **Ampliado en la 1.4.2** (:doc:`adquisición de modelos </knowledge-base/research/model-artifact-acquisition-analysis>`, MA-04, MA-07 y MA-10): OGAM recibe y persiste el SHA-256 de LFS, pero en Android solo lo calcula si el tamaño final difiere más de un 0,1 % (``WorkerDownload.kt``, líneas 252 a 278), no lo calcula en iOS y no verifica los modelos Whisper (tamaño redondeado con ``skipSizeValidation``); SmolChat-Android descarta el SHA-256 del árbol de Hugging Face y descarga de ``main``. Además, la completitud de un modelo de varios archivos se decide por existencia o tamaño mínimo: un conjunto parcial o con un miembro dañado puede considerarse disponible. Tratamiento: SHA-256 siempre, no solo ante tamaño discrepante; disponibilidad solo con todos los miembros obligatorios verificados (grupo de artefactos)
      - Antes de UC-39
+     - Abierto
+   * - R-54
+     - Servicio local de procesamiento o de control expuesto sin autenticación: un modelo local se vuelve un servicio de red utilizable por cualquier equipo o página web (servidor de SmolChat-Android ``af1ad0a``: ``OpenAIServerManager.kt``, líneas 161 a 174, ``0.0.0.0`` por omisión, CORS ``anyHost()`` y ninguna ruta que lea ``Authorization``, :doc:`ejecución entre dispositivos </knowledge-base/research/linked-device-execution-analysis>`, LD-10); y un reproductor externo controlado por IPC sin autenticación permite ejecutar órdenes (mpv declara su IPC JSON inseguro y expone la orden ``run``, :doc:`reproducción multilingüe </knowledge-base/research/multimedia-playback-analysis>`, PB-29)
+     - Sin cualificar
+     - Sin cualificar
+     - Sin cualificar
+     - Ningún servicio escuchando por omisión; si existe, enlazado al mínimo de interfaces, solo el tiempo necesario, con autenticación de cada solicitud y sin CORS abierto; el Usuario ve dónde se expone (BR-49, R-49). El control de un reproductor externo, solo local y nunca expuesto a la red
+     - Antes de cualquier ejecución fuera del dispositivo, servicio local o control de un reproductor externo
+     - Abierto
+   * - R-55
+     - La contabilidad de modelos residentes diverge de la memoria real: liberaciones fuera del coordinador, un tiempo límite que deja un modelo cargado sin registrar y descargas nativas por presión no notificadas (OGAM, :doc:`residencia y memoria </knowledge-base/research/model-residency-and-memory-analysis>`, RES-02 a RES-05); la admisión decidiría con un presupuesto falso
+     - Sin cualificar
+     - Sin cualificar
+     - Sin cualificar
+     - Toda carga y liberación de un contexto pasa por la misma contabilidad; medir la memoria tras liberar, no solo estimar (SUP-P10)
+     - Antes de diseñar la admisión de recursos de inferencia (diseño, §18.4)
+     - Abierto
+   * - R-56
+     - Métricas de memoria con el mismo nombre y distinto significado entre plataformas: OGAM llama «huella» en Android a ``totalMem − availMem``, memoria usada del sistema, y en iOS a ``phys_footprint`` del proceso (:doc:`residencia y memoria </knowledge-base/research/model-residency-and-memory-analysis>`, §4.3); una cualificación o una admisión que compare esas cifras compara magnitudes distintas
+     - Sin cualificar
+     - Sin cualificar
+     - Sin cualificar
+     - Definir cada métrica por plataforma (proceso o sistema; física, disponible o asignable) y registrar la definición junto al valor (SUP-P10; dimensiones de la cualificación)
+     - Antes de cualificar recursos en dispositivo
+     - Abierto
+   * - R-57
+     - Madurez desigual del contrato de un reproductor usado como biblioteca: libVLC 4 (retrollamadas, ``watch_time``) no es la versión estable en Android (por omisión 3.7.8) ni en iOS, y LibVLCSharp 3.x expone libVLC 3 (:doc:`reproducción multilingüe </knowledge-base/research/multimedia-playback-analysis>`, PB-28); un diseño de C19 sobre la rama en desarrollo no se podría distribuir
+     - Sin cualificar
+     - Sin cualificar
+     - Sin cualificar
+     - Evaluar el contrato de reproducción contra la versión estable de cada plataforma; no elegir reproductor antes de D141-01
+     - Antes de elegir reproductor para C19
+     - Abierto
+   * - R-58
+     - Las licencias de los corpus de evaluación (NC, ND, SA) y sus condiciones de acceso (FLORES+: no realojar, fuera de entrenamiento) pueden impedir cualificar para un producto comercial o conservar y distribuir referencias derivadas; ningún corpus con licencia verificada reúne conferencia técnica en inglés, referencia profesional en español y tiempos (:doc:`cualificación de inferencia </knowledge-base/research/inference-qualification-analysis>`, QF-25 y QF-26; :doc:`inventario de referencias </knowledge-base/research/reference-inventory>`, corpus de evaluación)
+     - Sin cualificar
+     - Sin cualificar
+     - Sin cualificar
+     - Registrar licencia y estado por corpus en el inventario; preferir CC BY, CC0 o Apache-2.0 para cualificar; corpus propio con las condiciones de la cualificación; la interpretación de NC para una cualificación de producto la decide el Responsable (D141-06, D141-07)
+     - Antes de cualificar UC-33 a UC-38
      - Abierto
