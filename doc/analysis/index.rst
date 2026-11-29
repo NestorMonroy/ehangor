@@ -41,7 +41,7 @@ Los modelos de análisis describen el problema, no la solución. Donde un modelo
    * - Modelo conceptual del dominio
      - Parcial: entidades de diseño (:ref:`Parte 1, §4 <architecture-01-architecture-4-entidades-y-contratos>`) y modelo de datos (:ref:`Parte 2, §2.1 <architecture-02-flows-persistence-and-operations-21-modelo>`)
      - :doc:`Modelo conceptual </analysis/domain-model>`
-     - Reconstruido en la 1.4.0: 25 conceptos con contrato (20 cualificados, 5 candidatos), 3 pendientes, 33 relaciones, 13 invariantes, 3 vistas en PlantUML; preguntas Q1 a Q8
+     - Reconstruido en la 1.4.0 y reconciliado en la 1.4.1: 28 conceptos con contrato (20 cualificados, 8 candidatos), 3 pendientes, 39 relaciones, 16 invariantes, 4 vistas en PlantUML, preguntas Q1 a Q17; preguntas Q1 a Q8
    * - Diccionario del dominio
      - Sí, mezclado: :doc:`vocabulario </architecture/00-vocabulary>`, 144 términos (dominio, técnicos, metodológicos e identificadores)
      - :doc:`Diccionario del dominio </analysis/domain-dictionary>` (significado); el vocabulario conserva los identificadores

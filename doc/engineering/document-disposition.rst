@@ -625,7 +625,7 @@ Archivos: **290**.
      - Nuevo en la instrucción ehangor 1.4.0 (§88–§91): definiciones nuevas propuestas; el vocabulario de diseño conserva sus 144 términos
      - —
      - 6
-     - 7
+     - 8
      - ``PRESERVE``
      - ``doc/analysis/domain-dictionary.rst``
      - ``NONE``
@@ -2220,7 +2220,7 @@ Archivos: **290**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (§69–§97): análisis estático y metadatos publicados; sin ejecución de runtimes
      - —
-     - 2
+     - 3
      - 9
      - ``PRESERVE``
      - ``doc/knowledge-base/research/on-device-inference-analysis.rst``
