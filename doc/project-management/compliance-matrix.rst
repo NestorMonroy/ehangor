@@ -5,7 +5,7 @@ Matriz de cumplimiento
 ======================
 
 :Responsabilidad: reconciliar, obligación por obligación, el cumplimiento de las instrucciones operativas del Responsable y derivar de ellas el estado de cada ámbito.
-:Estado: autoridad persistente. Creada en la instrucción 1.1.0 como matriz de la 1.0.0 por ámbitos (``succession/compliance-1-0-0.md``) y convertida en la 1.1.1 en esta autoridad única: inventario de obligaciones de todas las instrucciones y vista por ámbitos generada. En la 1.2.0 (§77 a §81) su unidad pasó de apartado a obligación individual; en la 1.2.1 (§9, §10 y §87 a §96) se añadieron los cambios autorizados, la vigencia, los criterios de aceptación y la clasificación de lo que falta. En la fase 2 de la 1.2.1 se fijaron los veredictos de la 1.2.0 que dependían del trabajo de esa ejecución, se añadieron las obligaciones de la 1.2.1 y el verificador pasó a leer la matriz en Markdown o en RST. En la 1.3.0 (§104 a §109) se añadieron sus obligaciones con el mismo método, se reconciliaron de forma focalizada las obligaciones históricas afectadas por la reorganización y los incumplimientos pasaron a registrar acción preventiva, estado de resolución y aplicabilidad actual (§5.3). En la 1.4.0 (§176 a §178) se añadieron sus obligaciones con el mismo método, agrupando los apartados que solo reiteran o precisan otros (§2), y se reconciliaron de forma focalizada las obligaciones de visión, negocio, interesados, dominio, RST, Mermaid, FFmpeg, reutilización y agentes, con dos cambios autorizados nuevos (AC-07 y AC-08). En la 1.4.1 (§11) se asentó la publicación de la 1.4.0 y se añadieron sus obligaciones con el mismo método, agrupando los apartados que solo reiteran o precisan otros, con las investigaciones integradas como evidencia, las dependientes del cierre ``PENDING`` y un incumplimiento nuevo (I141-124b, regeneraciones repetidas de una vista generada). Se mantiene con cada instrucción; no se crea una matriz por instrucción. Última comprobación: 2026-11-29, sobre ``1f3500a`` de la rama de trabajo de la 1.4.1 (``research/multimedia-and-local-inference``); las filas de cierre se completan con la configuración examinada.
+:Estado: autoridad persistente. Creada en la instrucción 1.1.0 como matriz de la 1.0.0 por ámbitos (``succession/compliance-1-0-0.md``) y convertida en la 1.1.1 en esta autoridad única: inventario de obligaciones de todas las instrucciones y vista por ámbitos generada. En la 1.2.0 (§77 a §81) su unidad pasó de apartado a obligación individual; en la 1.2.1 (§9, §10 y §87 a §96) se añadieron los cambios autorizados, la vigencia, los criterios de aceptación y la clasificación de lo que falta. En la fase 2 de la 1.2.1 se fijaron los veredictos de la 1.2.0 que dependían del trabajo de esa ejecución, se añadieron las obligaciones de la 1.2.1 y el verificador pasó a leer la matriz en Markdown o en RST. En la 1.3.0 (§104 a §109) se añadieron sus obligaciones con el mismo método, se reconciliaron de forma focalizada las obligaciones históricas afectadas por la reorganización y los incumplimientos pasaron a registrar acción preventiva, estado de resolución y aplicabilidad actual (§5.3). En la 1.4.0 (§176 a §178) se añadieron sus obligaciones con el mismo método, agrupando los apartados que solo reiteran o precisan otros (§2), y se reconciliaron de forma focalizada las obligaciones de visión, negocio, interesados, dominio, RST, Mermaid, FFmpeg, reutilización y agentes, con dos cambios autorizados nuevos (AC-07 y AC-08). En la 1.4.1 (§11) se asentó la publicación de la 1.4.0 y se añadieron sus obligaciones con el mismo método, agrupando los apartados que solo reiteran o precisan otros, con las investigaciones integradas como evidencia, las dependientes del cierre ``PENDING`` y un incumplimiento nuevo (I141-124b, regeneraciones repetidas de una vista generada). Se mantiene con cada instrucción; no se crea una matriz por instrucción. Última comprobación: 2026-11-29, sobre ``1f3500a`` de la rama de trabajo de la 1.4.1 (``research/multimedia-and-local-inference``) y, para las filas reconciliadas tras la integración y la auditoría independiente, sobre ``a9ff759`` y las correcciones que la siguen; las filas de cierre se completan con la configuración examinada.
 :Procedencia de las obligaciones: el texto de cada instrucción entregado por el Responsable. Cada obligación conserva la sección de la que procede; no se usa ningún registro de conversaciones y no se inventa contenido que no esté en el texto. Un cambio autorizado (§4.2) procede del texto de una instrucción o de una orden del Responsable que una instrucción posterior o un documento versionado registra; la matriz cita esa fuente.
 :Verificación: ``tools/governance/check_compliance.py``, que lee esta matriz en Markdown o en RST con los lectores comunes, comprueba identificadores, columnas, estados, evidencia, clasificación de lo que falta, población declarada, correspondencia, cambios autorizados, criterios y registros de incumplimiento (§5.3), y regenera la vista por ámbitos y las métricas (§2 y §3). Es una comprobación estructural: **no sustituye la auditoría semántica**; no comprueba que una fila sea una obligación individual ni que su estado corresponda a la evidencia.
 
@@ -179,11 +179,11 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Verificación y evidencia
      - 54
      - 54
-     - 49
+     - 53
      - 1
      - 0
-     - 4
-     - ``PENDING``
+     - 0
+     - ``PARTIAL``
    * - Inventario y disposición
      - 2
      - 2
@@ -243,8 +243,8 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Casos de uso y flujos
      - 7
      - 7
-     - 4
-     - 3
+     - 5
+     - 2
      - 0
      - 0
      - ``PARTIAL``
@@ -584,18 +584,18 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - 1.4.1
      - 136
-     - 112
-     - 5
-     - 13
+     - 117
+     - 4
+     - 9
      - 0
      - 5
      - 1
      - 0
    * - Total
      - 982
-     - 872
-     - 30
-     - 14
+     - 877
+     - 29
+     - 10
      - 1
      - 59
      - 6
@@ -616,9 +616,9 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - ``NOT_APPLICABLE``
    * - Vigente sin cambios
      - 970
-     - 864
-     - 30
-     - 14
+     - 869
+     - 29
+     - 10
      - 1
      - 56
      - 5
@@ -684,18 +684,18 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - Implícitos, uno por obligación (951 obligaciones)
      - 951
-     - 862
+     - 867
+     - 9
      - 10
-     - 14
      - 1
      - 59
      - 5
      - 0
    * - Total
      - 1026
-     - 911
-     - 14
-     - 35
+     - 916
+     - 13
+     - 31
      - 1
      - 59
      - 6
@@ -7195,7 +7195,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Agentes
      - ``NONCOMPLIANT``
      - Hecho: ``ws/ffmpeg`` y ``ws/markdown``, desde ``7f88cfd``, registraron cada uno un ADR-0039 distinto en el registro de decisiones; la colisión se corrigió antes de integrar renumerando el de ``ws/markdown`` a ADR-0040 (``4ebff10``). La tabla de propietarios del análisis no incluía el registro de decisiones. Las demás autoridades compartidas cambiaron solo por su propietario; la matriz de disposición admitía filas de cualquiera por regla
-     - Acción correctiva: renumeración antes de integrar (``4ebff10``), sin reescribir historia y sin pérdida; acción preventiva en la coordinación de agentes, §5. Registro en la tabla de incumplimientos (§5.3), resuelto
+     - Acción correctiva: renumeración antes de integrar (``4ebff10``), sin reescribir historia y sin pérdida; acción preventiva en la coordinación de agentes, §5. Registro en la tabla de incumplimientos (§5.3), abierto hasta comprobar la eficacia de la acción preventiva
    * - I140-160
      - 1.4.0, §160; reiterada con cambio de alcance en §161 y §165
      - Obligación
@@ -7513,9 +7513,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Actividad
      - Usar el escenario del curso universitario como escenario central, analizar otros escenarios representativos y contrastarlos con los vigentes, sin convertir sus pasos en casos de uso
      - Casos de uso y flujos
-     - ``PARTIAL``
-     - Pasos del escenario aplicados: :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`, §10 (puntos 4 a 16); :doc:`capacidades </analysis/capabilities>`, §11 y §12 (paso 19 y «no obliga a doblar para traducir»); :doc:`interesados y necesidades </business/stakeholders-and-needs>`, NEED-13 (§4 de la 1.4.1); :doc:`trazabilidad </requirements/traceability>`, §12 (paso 19). Ningún UC nuevo: verificador de requisitos sobre ``1f3500a`` con 43 UC, como en ``37c76d4``
-     - Pendiente de la instrucción actual: no hay un contraste registrado de otros escenarios representativos con los escenarios vigentes; criterio: tabla de escenarios con su relación con los UC y NEED vigentes en la trazabilidad o en las capacidades
+     - ``SATISFIED``
+     - Pasos del escenario aplicados: :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`, §10 (puntos 4 a 16); :doc:`capacidades </analysis/capabilities>`, §11 y §12 (paso 19 y «no obliga a doblar para traducir»); :doc:`interesados y necesidades </business/stakeholders-and-needs>`, NEED-13 (§4 de la 1.4.1); :doc:`trazabilidad </requirements/traceability>`, §12 (paso 19). Contraste con los escenarios vigentes: ES-09 (escenario central) y ES-10 (equipo vinculado) en la tabla de escenarios de los :doc:`procesos </analysis/processes>`, junto a ES-01 a ES-08. Ningún UC nuevo: verificador de requisitos sobre ``1f3500a`` con 43 UC, como en ``37c76d4``
+     - —
    * - I141-05
      - 1.4.1, §5; reiterada con cambio de alcance en §143
      - Restricción
@@ -8354,8 +8354,8 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - La producción distribuida de hallazgos evita regeneraciones repetitivas de vistas y matrices canónicas
      - Agentes
      - ``NONCOMPLIANT``
-     - Hecho: la vista generada ``doc/engineering/document-disposition.rst`` cambió en 18 commits de ``37c76d4..1f3500a`` (``git log -- doc/engineering/document-disposition.rst``): nueve de frentes (siete al añadir su fila al CSV y dos del frente conceptual), siete fusiones que la regeneraron al resolver conflictos y dos de la coordinación; la vista de ``3d15d17`` contó un archivo que solo se versionó en ``d9f02ac``. El contexto de la ejecución pidió a cada frente añadir su fila y su entrada de índice, mientras la :doc:`coordinación de agentes </project-management/agent-coordination>`, §5, reserva los índices compartidos a un único responsable. La matriz de cumplimiento solo la modifican la coordinación y este frente
-     - Acción correctiva: en lo que queda de la 1.4.1, las filas de disposición y entradas de índice de los frentes se entregan como propuesta y las aplica el coordinador con una sola regeneración por integración; acción preventiva aplicada en la :doc:`coordinación de agentes </project-management/agent-coordination>`, §5. Registro en la tabla de incumplimientos (§5.3), resuelto
+     - Hecho: la vista generada ``doc/engineering/document-disposition.rst`` cambió en 22 commits de ``37c76d4..a9ff759`` (``git log -- doc/engineering/document-disposition.rst``; 18 hasta ``1f3500a`` y después ``a3059b9`` y ``0ca5cc6`` de los frentes de inventario y obligaciones, con sus fusiones ``12d50d1`` y ``1cc10f2``): nueve de frentes (siete al añadir su fila al CSV y dos del frente conceptual), siete fusiones que la regeneraron al resolver conflictos y dos de la coordinación; la vista de ``3d15d17`` contó un archivo que solo se versionó en ``d9f02ac``. El contexto de la ejecución pidió a cada frente añadir su fila y su entrada de índice, mientras la :doc:`coordinación de agentes </project-management/agent-coordination>`, §5, reserva los índices compartidos a un único responsable. La matriz de cumplimiento solo la modifican la coordinación y este frente
+     - Acción correctiva: en lo que queda de la 1.4.1, las filas de disposición y entradas de índice de los frentes se entregan como propuesta y las aplica el coordinador con una sola regeneración por integración; acción preventiva aplicada en la :doc:`coordinación de agentes </project-management/agent-coordination>`, §5. Registro en la tabla de incumplimientos (§5.3), abierto hasta comprobar la eficacia de la acción preventiva
    * - I141-125
      - 1.4.1, §125
      - Obligación
@@ -8449,33 +8449,33 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Actividad
      - Auditoría independiente de cobertura (referencias, VoiceBlueprintPro, 56 candidatos, 22 aplicaciones, 11 familias, runtimes, benchmarks, 18 principios, 12 capacidades, 18 riesgos, 56 grupos, autoridades, trazabilidad, restricciones y evidencia) contrastando los productos integrados y no las declaraciones de los agentes
      - Verificación y evidencia
-     - ``PENDING``
+     - ``SATISFIED``
+     - Auditoría de cobertura por un agente independiente sobre ``a9ff759`` (:doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.4.1, campo «Auditoría independiente»): 56 candidatos con una única disposición (29/19/3/5), 22 aplicaciones, 15 productos del §42, 11 familias, 18 principios, 12 capacidades y 87 referencias; hallazgos QA141-11, QA141-15, QA141-16 y QA141-18 corregidos
      - —
-     - Pendiente de la instrucción actual: auditoría independiente sobre la configuración integrada, registrada en el registro de ejecuciones
    * - I141-138
      - 1.4.1, §138
      - Actividad
      - Auditoría semántica (necesidades falsamente validadas, requisitos no autorizados, conceptos impuestos, arquitectura anticipada, tecnologías seleccionadas, licencias, atribuciones, verificaciones o experimentos inexistentes, métricas, duplicados, identidades), corrigiendo lo resoluble y preservando lo que requiere decisión
      - Verificación y evidencia
-     - ``PENDING``
+     - ``SATISFIED``
+     - Auditoría semántica independiente sobre ``a9ff759`` (:doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.4.1, campo «Auditoría independiente»): cifras muestreadas contra fuentes y experimento; hallazgos QA141-01 a QA141-06, QA141-08 a QA141-10, QA141-12 a QA141-14 y QA141-17 corregidos
      - —
-     - Pendiente de la instrucción actual: auditoría independiente sobre la configuración integrada, registrada en el registro de ejecuciones
    * - I141-139
      - 1.4.1, §139
      - Actividad
      - Auditoría específica de VoiceBlueprintPro (referencia principal, identidad y revisión, evidencia propia, atribuciones, licencias, restricciones, aplicabilidad y ausencia de copia de código)
      - Verificación y evidencia
-     - ``PENDING``
+     - ``SATISFIED``
+     - Auditoría específica de VoiceBlueprintPro sobre ``a9ff759`` (:doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.4.1, campo «Auditoría independiente»): identidad ``e9a2a637``, licencias de modelos, discrepancia JNI, consentimiento limitado a llamadas y render de doblaje confirmados contra el clon; VoiceStudio separado como referencia histórica; sin copia de código
      - —
-     - Pendiente de la instrucción actual: auditoría independiente sobre la configuración integrada, registrada en el registro de ejecuciones
    * - I141-140
      - 1.4.1, §140
      - Actividad
      - Auditoría de reutilización (conocimiento, referencias, investigaciones ampliadas, adquisiciones y duplicaciones evitadas, descartes, mecanismos existentes, consolidación) con los desperdicios y correcciones de mecanismos sin infraestructura nueva
      - Verificación y evidencia
-     - ``PENDING``
+     - ``SATISFIED``
+     - Auditoría de reutilización sobre ``a9ff759`` (:doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.4.1, campo «Auditoría independiente»): 30 archivos cambiados, todos en ``doc/``; ``pyproject.toml``, ``uv.lock``, ``ehangor/``, ``tools/`` y ``tests/`` sin cambios; ningún peso ni binario en Git; licencias por componente registradas; QA141-07 (alcance de la verificación SHA-256 de PocketPal) corregido
      - —
-     - Pendiente de la instrucción actual: auditoría independiente sobre la configuración integrada, registrada en el registro de ejecuciones
    * - I141-141
      - 1.4.1, §141
      - Actividad
@@ -10610,15 +10610,15 @@ Un registro por incumplimiento (1.2.1, §93; 1.3.0, §106), entre las marcas ``c
    * - I141-124b
      - El contexto de la 1.4.1 pidió a cada frente añadir su fila al CSV de disposición y su entrada al índice de la base de conocimiento; la vista generada debe coincidir con el CSV en cada commit, de modo que cada frente la regeneró y cada fusión la volvió a regenerar al resolver conflictos
      - La vista ``doc/engineering/document-disposition.rst`` y el índice ``doc/knowledge-base/index.rst`` en ``37c76d4..1f3500a``
-     - 18 commits cambian la vista generada (``git log 37c76d4..1f3500a -- doc/engineering/document-disposition.rst``); la vista de ``3d15d17`` contó un archivo que solo se versionó en ``d9f02ac``; la :doc:`coordinación de agentes </project-management/agent-coordination>`, §5, reserva los índices compartidos a un único responsable
+     - 22 commits cambian la vista generada en ``37c76d4..a9ff759`` (18 hasta ``1f3500a``; después ``a3059b9``, ``0ca5cc6``, ``12d50d1`` y ``1cc10f2``); la vista de ``3d15d17`` contó un archivo que solo se versionó en ``d9f02ac``; la :doc:`coordinación de agentes </project-management/agent-coordination>`, §5, reserva los índices compartidos a un único responsable
      - Conflictos repetidos en cada integración, resueltos sin pérdida; un commit intermedio (``3d15d17``) no pasaría el gate ``docs`` por sí solo; ninguna fila perdida (vista regenerada y verificada en ``1f3500a``)
      - En lo que queda de la 1.4.1, los frentes entregan sus filas de disposición y entradas de índice como propuesta y el coordinador las aplica con una sola regeneración por integración
      - Propuesta para la coordinación de agentes, §5: las filas del CSV de disposición y las entradas de los índices de la base de conocimiento son autoridad transversal del coordinador; el contexto de cada ejecución no autoriza a los frentes a editarlas
      - Regla preventiva aplicada en la :doc:`coordinación de agentes </project-management/agent-coordination>`, §5 («Filas de disposición e índices de la base de conocimiento»)
-     - Regla vigente desde la integración de ``ws/obligations`` (``1cc10f2``); ningún frente activo edita la vista ni los índices desde entonces; la vista coincide con el CSV (``document_disposition --check-output``)
-     - Resuelto
+     - La acción correctiva se registró en ``5c0256e`` y el mismo frente regeneró después la vista (``0ca5cc6``); la regla preventiva rige desde ``a9ff759`` y no hay frentes activos que editen la vista; su eficacia no está demostrada en la 1.4.1 y se comprueba en la siguiente ejecución con agentes; la vista coincide con el CSV (``document_disposition --check-output``)
+     - Abierto
      - Rige en cada ejecución con agentes que añadan documentos
-     - ``NONCOMPLIANT``: hecho consumado en esta ejecución; corregido y con acción preventiva
+     - ``NONCOMPLIANT``: hecho consumado en esta ejecución; acción preventiva aplicada, eficacia por comprobar
 
 .. compliance-noncompliance:end
 
@@ -10870,4 +10870,4 @@ Recalculadas el 2026-11-28 sobre ``3dcf0c4``; las referencias son las del §18 d
    * - Instrucción 1.4.0 (reconciliación de obligaciones)
      - Sobre ``261d966`` (rama ``analysis/product-vision-and-domain``, con los seis frentes de agentes integrados y Mermaid retirado). §176 a §178: 233 apartados, 157 obligaciones (``I140-…``), 36 apartados sin fila y 48 reiterados (§5.1); los cierres pendientes quedan ``PENDING`` con la condición exacta; la validación nativa en Windows de la ubicación de FFmpeg es ``PARTIAL`` por bloqueo real del entorno. Reconciliación focalizada: I100-23, I100-28, I100-29 e I100-44 pasan a ``SATISFIED`` con el análisis de la 1.4.0 y sus criterios; I100-46 pasa de ``PENDING`` a ``PARTIAL``; I100-38, I100-42, I100-43 e I100-45 reducen lo pendiente; evidencia actualizada en I100-03a, I100-27, I100-49, I100-50, I100-66, I110-38, I121-43, I121-94, I130-54, I130-80, I130-91, I130-92 e I130-117 (``.md`` de ``doc/``: 59 → 0; Mermaid: 22 → 0; build de FFmpeg fuera del árbol; decisión §27.3 resuelta). Cambios autorizados: AC-07 (sustitución de la conservación de Mermaid) y AC-08 (RST único y retirada de MyST); AC-02 a AC-05 citan su confirmación en la 1.4.0. Incumplimientos: los históricos se conservan con su aplicabilidad actualizada; nuevo I140-158 (colisión de ADR-0039 entre dos frentes), corregido y resuelto con su acción preventiva (coordinación de agentes, §5). La identidad del §7 se añade a las procedencias de I100-03a, I100-03b, I110-03a, I110-03b e I111-04
    * - Instrucción 1.4.1 (reconciliación de obligaciones)
-     - Sobre ``1f3500a`` (rama ``research/multimedia-and-local-inference``, con los ocho frentes de investigación y reconciliación integrados; el inventario de referencias, en curso). §11: publicación de la 1.4.0 asentada (``6c8fa8f``; 145 → 148 obligaciones I140 ``SATISFIED`` y tres de la respuesta final ``NOT_VERIFIED``) y corrección focalizada de cifras desactualizadas (BRF-01 a BRF-12; poblaciones del modelo conceptual; ``ab88299``). 166 apartados, 136 obligaciones (``I141-…``), 12 apartados sin fila y 28 reiterados, 2 de ellos reiterados en parte (§5.1); las que dependen del cierre o del inventario quedan ``PENDING`` con la condición exacta; ``PARTIAL``: escenario de referencia, configuración inicial, trabajo existente, poblaciones, Opal, privacidad y productos de trabajo. Incumplimiento nuevo: I141-124b (regeneraciones repetidas de la vista de disposición), abierto con su acción correctiva y una preventiva propuesta (§5.3). AC-02 y AC-04 citan su confirmación en la 1.4.1; la terminología del §6 se añade, con cambio de alcance, a las procedencias de I100-03a, I100-03b, I110-03a e I110-03b. Reconciliación de la coordinación tras integrar el inventario, la continuidad (§14) y RUN-1.4.1: I141-08b, I141-13, I141-14, I141-133, I141-162a e I141-163 pasan a ``SATISFIED``; I141-07 sigue ``PARTIAL`` (estado inicial de *stash*, *worktrees* y hooks no registrado); I141-124b, resuelto con la regla preventiva aplicada en la coordinación de agentes, §5
+     - Sobre ``1f3500a`` (rama ``research/multimedia-and-local-inference``, con los ocho frentes de investigación y reconciliación integrados; el inventario de referencias, en curso). §11: publicación de la 1.4.0 asentada (``6c8fa8f``; 145 → 148 obligaciones I140 ``SATISFIED`` y tres de la respuesta final ``NOT_VERIFIED``) y corrección focalizada de cifras desactualizadas (BRF-01 a BRF-12; poblaciones del modelo conceptual; ``ab88299``). 166 apartados, 136 obligaciones (``I141-…``), 12 apartados sin fila y 28 reiterados, 2 de ellos reiterados en parte (§5.1); las que dependen del cierre o del inventario quedan ``PENDING`` con la condición exacta; ``PARTIAL``: escenario de referencia, configuración inicial, trabajo existente, poblaciones, Opal, privacidad y productos de trabajo. Incumplimiento nuevo: I141-124b (regeneraciones repetidas de la vista de disposición), abierto con su acción correctiva y una preventiva propuesta (§5.3). AC-02 y AC-04 citan su confirmación en la 1.4.1; la terminología del §6 se añade, con cambio de alcance, a las procedencias de I100-03a, I100-03b, I110-03a e I110-03b. Reconciliación de la coordinación tras integrar el inventario, la continuidad (§14) y RUN-1.4.1: I141-08b, I141-13, I141-14, I141-133, I141-162a e I141-163 pasan a ``SATISFIED``; I141-07 sigue ``PARTIAL`` (estado inicial de *stash*, *worktrees* y hooks no registrado); I141-124b, con la regla preventiva aplicada en la coordinación de agentes, §5, y abierto hasta comprobar su eficacia (QA141-05). Auditoría independiente sobre ``a9ff759`` (QA141-01 a QA141-18, RUN-1.4.1): I141-04 e I141-137 a I141-140 pasan a ``SATISFIED``

@@ -225,7 +225,7 @@ Cada necesidad se expresa sin solución. **Estado de validación:** *observada* 
      - No existe ninguna capacidad de procesamiento
      - Productos de información derivados del contenido, con su procedencia
      - Dependencia de otras herramientas para cada transformación
-     - UC-33 a UC-38 aceptados (2.7.0); referencias VoiceStudio, VidBee
+     - UC-33 a UC-38 aceptados (2.7.0); referencias VoiceBlueprintPro (principal desde la 1.4.1), VoiceStudio, VidBee
      - Declarada por el Responsable (1.4.1, §33, n.º 2 y n.º 5); demanda de usuarios externos: pendiente
    * - NEED-06
      - Realizar las actividades de obtención, organización y transformación sin repartirlas entre aplicaciones y procedimientos distintos
@@ -420,7 +420,7 @@ Una oportunidad no es una necesidad: describe una posibilidad cuyo valor debe de
      - —
      - C19 (contribuyen C02, C16.1, C16.2, C16.4 y C16.6)
 
-La columna de requisitos de stakeholder y la de capacidades las mantienen sus autoridades (:doc:`requisitos de stakeholder </requirements/stakeholder-requirements>`, :doc:`modelo de capacidades </analysis/capabilities>`); esta tabla es su entrada, no su sustituto. NEED-06, NEED-08, NEED-09 y NEED-10 no tienen requisito de stakeholder: la primera es una hipótesis sin interesado que la haya expresado y las otras tres son orientaciones o necesidades del negocio, que expresan los BReq. El identificador StReq-07 quedó sin asignar.
+La columna de requisitos de stakeholder y la de capacidades las mantienen sus autoridades (:doc:`requisitos de stakeholder </requirements/stakeholder-requirements>`, :doc:`modelo de capacidades </analysis/capabilities>`); esta tabla es su entrada, no su sustituto. NEED-06, NEED-08, NEED-09 y NEED-10 no tienen requisito de stakeholder: la primera la declaró el Responsable como dirección (1.4.1, §33) sin interesado externo que la haya expresado y las otras tres son orientaciones o necesidades del negocio, que expresan los BReq. El identificador StReq-07 quedó sin asignar.
 
 .. _business-stakeholders-and-needs-7-validacion-pendiente:
 

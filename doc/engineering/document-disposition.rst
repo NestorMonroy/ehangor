@@ -218,7 +218,7 @@ Archivos: **290**.
      - reStructuredText
      - Consolidado en la instrucción ehangor 1.0.0 (§41)
      - —
-     - 22
+     - 23
      - 5
      - ``MOVE``
      - ``doc/analysis/capabilities.rst``
@@ -667,7 +667,7 @@ Archivos: **290**.
      - Nuevo en la instrucción ehangor 1.0.0 (§39)
      - —
      - 11
-     - 3
+     - 6
      - ``MOVE``
      - ``doc/analysis/processes.rst``
      - ``CONVERTED``
@@ -1772,7 +1772,7 @@ Archivos: **290**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.0 (§14–§16 y §34–§38)
      - —
-     - 3
+     - 4
      - 7
      - ``PRESERVE``
      - ``doc/business/strategy-analysis.rst``
@@ -2108,7 +2108,7 @@ Archivos: **290**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (§98–§105, §40–§41): investigación; todo lo propuesto es candidato
      - —
-     - 6
+     - 7
      - 9
      - ``PRESERVE``
      - ``doc/knowledge-base/research/inference-qualification-analysis.rst``
@@ -2192,7 +2192,7 @@ Archivos: **290**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (Parte VIII, §43, §44, §46 a §48), 2026-11-29: análisis estático y un experimento aislado con material sintético
      - —
-     - 5
+     - 6
      - 13
      - ``PRESERVE``
      - ``doc/knowledge-base/research/multimedia-playback-analysis.rst``
@@ -2220,8 +2220,8 @@ Archivos: **290**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (§69–§97): análisis estático y metadatos publicados; sin ejecución de runtimes
      - —
-     - 6
-     - 9
+     - 7
+     - 10
      - ``PRESERVE``
      - ``doc/knowledge-base/research/on-device-inference-analysis.rst``
      - ``NONE``
@@ -2571,7 +2571,7 @@ Archivos: **290**.
      - No declarado en la cabecera
      - —
      - 15
-     - 10
+     - 11
      - ``MOVE``
      - ``doc/project-management/risk-list.rst``
      - ``CONVERTED``

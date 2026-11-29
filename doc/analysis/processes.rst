@@ -386,6 +386,16 @@ Escenarios representativos para comprender necesidades (1.4.0, §67). **No son c
      - Trasladar la cola no traslada los archivos; acceder desde otro contexto (móvil) no tiene caso de uso ni capacidad aceptada
      - NEED-08
      - Investigación pendiente; sin caso de uso nuevo
+   * - ES-09 Curso universitario multilingüe (escenario central de la 1.4.1, §4)
+     - P1 (UC-02, UC-04); P5.1 (UC-33, UC-34, UC-36, UC-37, UC-38); P5.3 consumo (C19, sin caso de uso); P3 (UC-06); resultados (UC-25)
+     - Los pasos de obtener, transcribir, traducir, subtitular y generar voz se recorren con UC aceptados; consultar a la vez original y traducción, cambiar de audio conservando la posición, navegar desde la transcripción y buscar entre conferencias no tienen caso de uso (:doc:`capacidades </analysis/capabilities>`, §11 y §12; :doc:`reproducción multilingüe </knowledge-base/research/multimedia-playback-analysis>`, §10); reutilizar desde otros dispositivos coincide con ES-08; el escenario no obliga a doblar para traducir ni a instalar modelos si los resultados existen (BR-55)
+     - NEED-04, NEED-05, NEED-07, NEED-13
+     - Contrastado sin crear casos de uso; la modalidad de consumo es decisión del Responsable (plan de continuidad, §14.2, D141-01)
+   * - ES-10 Procesar en un equipo vinculado lo que el dispositivo no admite (1.4.1, §81)
+     - P5.1 (UC-33, UC-38); administración de recursos (C09); P3 (UC-22, UC-23)
+     - Un teléfono sin memoria para una operación la pide a otro equipo del Usuario; si ese equipo no está disponible, la operación se aplaza o se informa, sin degradar a otra modalidad en silencio (:doc:`inferencia en dispositivo </knowledge-base/research/on-device-inference-analysis>`, §10.4); trasladar la cola no traslada los archivos (ES-08)
+     - NEED-07, NEED-08
+     - Investigación; el destino de ejecución es pregunta del modelo conceptual (Q13); sin caso de uso nuevo
 
 6. Procedimientos que ejecutan los procesos
 -------------------------------------------

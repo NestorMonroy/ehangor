@@ -150,7 +150,7 @@ Campos de la instrucción 1.4.0, §43. «Autoridad» es quien aprueba; «Estado�
    * - Necesidad
      - NEED-08 (declarada); se apoya en NEED-10 (ingeniería)
      - NEED-09 (declarada)
-     - NEED-04, NEED-05 (declaradas como objetivo; demanda: hipótesis), NEED-06 (hipótesis), NEED-07 (dirección)
+     - NEED-04, NEED-05 (declaradas como objetivo; demanda: hipótesis), NEED-06 (declarada por el Responsable; demanda: hipótesis), NEED-07 (dirección)
    * - Resultado esperado
      - Las capacidades esenciales disponibles en cada contexto, respetando sus límites
      - Ingresos según el modelo comercial aprobado, sin alterar los datos del Usuario

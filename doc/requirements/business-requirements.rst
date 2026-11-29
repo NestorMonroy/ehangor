@@ -175,7 +175,7 @@ Cada BReq se lee con el :ref:`contrato del requisito de negocio <knowledge-base-
 
 **BReq-06** (procesar y organizar los resultados)
 
-- **Necesidad:** NEED-04 (organizar; necesidad de usuario: hipótesis), NEED-05 (información derivada; demanda: hipótesis) y NEED-06 (hipótesis).
+- **Necesidad:** NEED-04 (organizar; necesidad de usuario: hipótesis), NEED-05 (información derivada; demanda: hipótesis) y NEED-06 (declarada por el Responsable; demanda: hipótesis).
 - **Justificación:** objetivos UC-33 a UC-40 aceptados (2.7.0); propuesta de valor (horizonte futuro); dirección autorizada (1.4.0, §26). **Objetivo:** OBJ-05.
 - **Interesados:** SH-01 (P-C, P-D). **Resultado esperado:** visión, §7: localizar, relacionar y reutilizar; información derivada eligiendo dónde se procesa.
 - **Restricciones:** BR-55; D-28; visión, §9 (no imponer un modelo de organización). **Autoridad y estado:** este catálogo; candidato.

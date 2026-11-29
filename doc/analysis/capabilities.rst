@@ -740,7 +740,7 @@ Las capacidades no son paquetes de código. La correspondencia entre capacidades
 
 - **C-7** (contradicción con el modelo de casos de uso) corregida en §1.
 - **C09 y el procesamiento:** la administración de recursos se definió para la obtención (SUP-P01 a SUP-P09); el procesamiento local añade dimensiones (dispositivo, modelos) que solo cubre SUP-P10, propuesto. *Propuesta* para requisitos: decidir si SUP-P10 amplía C09 o pertenece a C16.7.
-- **C19** se añade como candidata porque la visión 2.0 (§8) incluye la reproducción en su dirección y la hoja de ruta ya tenía H8 sin capacidad. No tiene caso de uso, requisito de negocio ni necesidad propia: su incorporación depende de una necesidad que la justifique (visión, principio 1).
+- **C19** se añade como candidata porque la visión 2.0 (§8) incluye la reproducción en su dirección y la hoja de ruta ya tenía H8 sin capacidad. En la 1.4.0 no tenía caso de uso, requisito de negocio ni necesidad propia: su incorporación dependía de una necesidad que la justificara (visión, principio 1). En la 1.4.1 se vincula a NEED-13 (§12).
 - **Importación y exportación de resultados** (1.4.0, §69): no hay necesidad registrada que las justifique como capacidades; la portabilidad de la cola y el historial ya está en C12.
 - **Aprovechamiento de resultados** (1.4.0, §69) no se añade como capacidad: es el resultado esperado de C04, C16, C17 y C19, no una capacidad propia.
 - **Proyectos y voces** (UC-42, UC-43) quedan dentro de C16 como candidatos; la relación entre «proyecto» y el modelo de organización es del :doc:`modelo conceptual </analysis/domain-model>`.
@@ -974,7 +974,7 @@ Reconciliación pedida por la instrucción ehangor 1.4.1 (§35). La finalidad no
 12.1 Estado recuperado
 ~~~~~~~~~~~~~~~~~~~~~~
 
-- **C19** (§1 a §3): candidata desde la 1.4.0, «ver o escuchar el contenido y sus resultados sin salir del producto», sin caso de uso, sin requisito de negocio (BReq-06 sería el candidato), sin necesidad propia, en H8 «por cualificar».
+- **C19** (§1 a §3): candidata desde la 1.4.0, «ver o escuchar el contenido y sus resultados sin salir del producto», sin caso de uso, sin requisito de negocio (BReq-06 sería el candidato), sin necesidad propia en la 1.4.0, en H8 «por cualificar».
 - **Relaciones vigentes:** complementaria de C04 (§4.2); UC-25 A7 (abrir con otra aplicación) aceptado; proceso P5.3 «Consultar y reproducir» sin necesidad (:doc:`procesos </analysis/processes>`); la visión (§8 y §13.3) la mantiene en la dirección y deja al Responsable mantenerla con una necesidad que la justifique o retirarla.
 - **Lo que ya producen otras capacidades para el consumo:** pistas y subtítulos obtenidos (C01, C02; preferencia de idioma de audio y de subtítulos en UC-18 A9 y SUP-U06), transcripción con marcas de tiempo (C16.1), traducción (C16.2), subtítulos (C16.4), pistas dobladas (C16.6).
 - **Dirección declarada por el Responsable** (instrucción 1.4.1, §33, puntos 5 y 6): «consultar, traducir y aprovechar transcripciones completas» y «consumir contenido multimedia utilizando diferentes idiomas». Es una declaración que autoriza investigar y reconciliar; **no** valida la necesidad con usuarios ni aprueba requisitos.

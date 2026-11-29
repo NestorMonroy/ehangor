@@ -1619,7 +1619,7 @@ Los 133 FR derivan de los pasos del flujo básico (``FR-NN.S``) y heredan la jus
 Se registran como escenarios para la 1.5.0, **no como casos de uso nuevos** (§110).
 
 - **NEED-04 (localizar y relacionar):** UC-08 y UC-09 listan jobs, UC-25 administra los resultados de un job y UC-40 ofrece una forma de organización; ninguno permite localizar un contenido o un resultado por lo que es, sin pasar por el job.
-- **NEED-06 (no repartir las actividades):** ningún caso de uso encadena obtención, organización y transformación; es una hipótesis (OPP-01).
+- **NEED-06 (no repartir las actividades):** ningún caso de uso encadena obtención, organización y transformación; está declarada por el Responsable y la demanda sigue siendo hipótesis (OPP-01).
 - **NEED-07 (dónde se procesa):** UC-39 administra modelos; elegir procesamiento local o remoto depende de D-28.
 - **Visión, principio 4 (procedencia de los resultados):** ningún caso de uso tiene como objetivo consultar la procedencia de un resultado.
 - **Dirección de la visión, reproducción:** sin caso de uso; «por cualificar» (H8 de la hoja de ruta).

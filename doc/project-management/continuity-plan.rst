@@ -767,11 +767,11 @@ Solo se registran las cuestiones que la investigación no puede cerrar sin una d
      - Evidencia
      - Consecuencias, elementos afectados y actividades condicionadas
      - Recomendación
-   * - **D141-01.** ¿Con qué modalidad se atiende el consumo multilingüe (C19) y se acepta NEED-13 como su necesidad? C19 es candidata sin caso de uso; sin esta respuesta no puede tener requisitos.
+   * - **D141-01.** ¿Con qué modalidad se atiende NEED-13 (consumo multilingüe, declarada por el Responsable en la 1.4.1, §33) mediante C19? C19 es candidata sin caso de uso; sin esta respuesta no puede tener requisitos.
      - A: resultados interoperables y reproductor externo. B: A más consulta de la transcripción con salto al reproductor externo en una posición. C: reproducción integrada controlable
      - :doc:`Reproducción </knowledge-base/research/multimedia-playback-analysis>`, §10: A cubre 13 de las 16 situaciones sin C19 (14 si el reproductor acepta una posición inicial); el experimento sintético multiplexa audio y subtítulos en MKV sin recodificar; ninguna referencia de reproductor tiene vista de transcripción
-     - A no necesita C19 y encaja en UC-36 A6, UC-38 y UC-25 A7; B y C dan contenido a C19 y exigen un caso de uso nuevo; C añade un reproductor como biblioteca (licencias y R-47). Condiciona C19, NEED-13 y cualquier UC de consumo
-     - Aceptar NEED-13 y empezar por A, dejando B como ampliación evaluable cuando exista la vista de transcripción; C solo con necesidad demostrada
+     - A no necesita C19 y encaja en UC-36 A6, UC-38 y UC-25 A7; B y C dan contenido a C19 y exigen un caso de uso nuevo; C añade un reproductor como biblioteca (licencia del reproductor, sin riesgo registrado; R-52 si arrastra componentes GPL). Condiciona C19, NEED-13 y cualquier UC de consumo
+     - Empezar por A, dejando B como ampliación evaluable cuando exista la vista de transcripción; C solo con necesidad demostrada
    * - **D141-02.** ¿Qué significa UC-36 A6: pista de subtítulos seleccionable, subtítulos quemados o ambos? El flujo es ambiguo y las dos operaciones tienen costes distintos.
      - Pista seleccionable; quemados; ambas como opción
      - Reproducción, PB-14 y §6: MP4 con SRT falla y requiere ``mov_text``; quemar exige recodificar el video
@@ -789,7 +789,7 @@ Solo se registran las cuestiones que la investigación no puede cerrar sin una d
      - Mantener las interpretaciones que la decisión declara; no imponer código ni runtime común sin un experimento en ambas plataformas
    * - **D141-05.** ¿Se mantiene la exclusión de la clonación de voz frente a la generación de voz y el doblaje? La referencia principal basa su doblaje en extraer la voz del hablante sin consentimiento exigido.
      - Mantener la exclusión; admitir solo voces diseñadas o propias verificadas; revisarla
-     - :doc:`VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>`, §7.2; visión, §13.3; riesgo R-49
+     - :doc:`VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>`, §7.2; visión, §13.3; sin riesgo registrado específico
      - Afecta UC-37, UC-38 y UC-43; condiciona los FR de doblaje
      - Mantener la exclusión y admitir voces diseñadas o propias verificadas para el doblaje
    * - **D141-06.** ¿Qué tratamiento reciben los pesos con licencia no comercial o cambiante (OmniVoice, NLLB, Sortformer)? El modelo comercial no está decidido (D-25 a D-28).
@@ -826,11 +826,11 @@ Solo se registran las cuestiones que la investigación no puede cerrar sin una d
      - Estado
      - Autoridad
    * - Necesidades declaradas
-     - NEED-04 a NEED-07, declaradas por el Responsable en la 1.4.1 (§33); NEED-05 ampliada con la transcripción completa como producto
+     - NEED-04 a NEED-07 y NEED-13, declaradas por el Responsable en la 1.4.1 (§33); NEED-05 ampliada con la transcripción completa como producto
      - :doc:`Interesados y necesidades </business/stakeholders-and-needs>`
    * - Necesidades pendientes de validación
-     - NEED-13 (consumo multilingüe; D141-01); NEED-06 sigue siendo hipótesis en lo que justifica la integración
-     - Interesados y necesidades; D141-01
+     - Todas las declaradas, ante interesados externos (U-01 a U-03); NEED-06 sigue siendo hipótesis en cuanto a la demanda de integración
+     - Interesados y necesidades
    * - Capacidades cubiertas y que requieren ampliación
      - Los cinco dominios funcionales están cubiertos salvo el consumo multimedia (C19); CAP-AI-01 a CAP-AI-12 caben en C16, C09 y C05; C17 se amplía con la búsqueda entre transcripciones
      - Capacidades, §11 a §13
@@ -838,7 +838,7 @@ Solo se registran las cuestiones que la investigación no puede cerrar sin una d
      - UC-33 (temporizada como atributo, importar transcripción), UC-34 (sin exportación), UC-36 A6 (D141-02), UC-38 (una sola voz), UC-39 paso 4 (descarga reanudable de modelos), UC-37 y UC-43 (D141-05)
      - Trazabilidad, §12; análisis de requisitos, §16.8
    * - Requisitos candidatos
-     - 3 ``NEW_CANDIDATE`` (glosario y extracción de términos C-05 y F-03 como un candidato; búsqueda entre transcripciones F-06) y 19 ``EXTENDS_EXISTING`` de los 56 candidatos
+     - 3 ``NEW_CANDIDATE`` (glosario y extracción de términos C-05 y F-03 como un candidato; búsqueda entre transcripciones F-06) y 19 ``EXTENDS_EXISTING`` de los 56 candidatos; además, 12 ``ALREADY_COVERED`` cuya cobertura depende de aprobar flujos alternativos propuestos (trazabilidad, §12.3)
      - Trazabilidad, §12
    * - Reglas afectadas
      - BR-52 y BR-53 (D141-03); BR-55 (propósito de la traducción y revisión de cada entrada); BR-32 y BR-13 (marca BRF-05)
@@ -877,3 +877,4 @@ No dependen de ninguna decisión pendiente:
 4. Repetir el experimento de transcripción con más audio y con el procedimiento completo del análisis de cualificación, sin cambiar su veredicto mientras falten criterios.
 5. Corregir la marca BRF-05 de BR-32 y BR-13 en la reconciliación de reglas.
 6. Volver a obtener ONNX Runtime para completar su lectura.
+7. Aplicar o descartar las ampliaciones de R-05, R-25, R-31, R-38, R-39 y R-42 propuestas en la investigación de inferencia en dispositivo (§16) y en la de aplicaciones de IA local.

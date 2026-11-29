@@ -2293,7 +2293,7 @@ Las licencias no impiden investigar comportamiento ni contratos (§107). **Dispo
      - EXTENDS_EXISTING
      - UC-39; R-37
    * - INF-04
-     - Licencia de OmniVoice: apache-2.0 en la revisión fijada de la conversión GGUF, CC-BY-NC en la vigente y en el original; VoiceBlueprintPro escritorio dice Apache-2.0 y su catálogo móvil CC-BY-NC
+     - Licencia de OmniVoice: apache-2.0 en la revisión fijada de la conversión GGUF, CC-BY-NC en la vigente y en el original; el README del motor de escritorio de VoiceBlueprintPro (``backend/engines/omnivoice_gguf/README.md``, línea 10) dice Apache-2.0; su registro de licencias (``backend/config/model_licenses.json``) y su catálogo móvil dicen CC-BY-NC-4.0
      - OD (§3, §11.3)
      - CONFLICT (en la referencia, no en ehangor)
      - R-37; estudio de VoiceBlueprintPro
@@ -2442,7 +2442,7 @@ Las licencias no impiden investigar comportamiento ni contratos (§107). **Dispo
    * - §119 n.º 03 Memoria insuficiente
      - R-39; R-02 (memoria de ffmpeg o deno)
      - EXTENDS_EXISTING
-     - Memoria ≈ 3,6 veces el archivo en whisper.cpp; jetsam (§12.2)
+     - Memoria ≈ 3,6 veces el archivo según el README de whisper.cpp (OD); 3,4 y 2,6 veces medido en CPU (cualificación, §11); jetsam (§12.2)
    * - §119 n.º 04 Sobrecalentamiento
      - Ninguno
      - NEW_CANDIDATE
@@ -2537,11 +2537,11 @@ Este documento no modifica autoridades compartidas (contexto de la instrucción)
 18. Limitaciones e investigación pendiente
 ------------------------------------------
 
-- **Sin ejecución:** ningún runtime se compiló ni ejecutó; ninguna combinación de §9 está cualificada. Corresponde a la Parte XVIII (cualificación) con el corpus y el procedimiento de esa parte.
+- **Sin ejecución:** esta investigación no compiló ni ejecutó ningún runtime; la única ejecución de la 1.4.1 es el experimento de whisper.cpp en CPU del :doc:`análisis de cualificación </knowledge-base/research/inference-qualification-analysis>`, §11 (``EXECUTABLE_NOT_QUALIFIED``); ninguna combinación de §9 está cualificada. Corresponde a la Parte XVIII (cualificación) con el corpus y el procedimiento de esa parte.
 - **Clones superficiales y dispersos:** solo se leyeron los archivos citados; la ausencia de un mecanismo (por ejemplo, JSI o cancelación en whisper.android) se refiere a los archivos leídos.
 - **ONNX Runtime** sin clon: su código, su licencia y la procedencia de los binarios de ``csukuangfj/onnxruntime-libs`` quedan por verificar.
 - **MNN** se leyó del clon de otro responsable; solo su README.
 - **Parámetros:** el recuento de parámetros de Qwen3-1.7B (2,03 G en safetensors frente a 1,7 B declarado) y la composición del decoder int8 de Whisper tiny son hipótesis no comprobadas.
-- **Memoria:** todas las cifras de memoria son declaraciones o cálculos; no hay mediciones propias.
+- **Memoria:** salvo el RSS máximo medido en el experimento de whisper.cpp en CPU (253,6 MiB con tiny.en y 366,9 MiB con base.en; ``doc/quality/experiments/whisper-cpp-cpu-transcription.json``), todas las cifras de memoria son declaraciones o cálculos.
 - **Pesos no descargados:** las licencias de pesos fuera de Hugging Face (Demucs) y de datos (Lessac) no se verificaron.
 - **Frontera de continuidad:** el siguiente paso es cualificar en dispositivo, con pesos de menos de 600 MB, al menos Whisper tiny int8 en sherpa-onnx y en whisper.cpp (mismo modelo, dos formatos: §6.2) para medir memoria máxima frente a tamaño de archivo; y contrastar con el estudio de VoiceBlueprintPro la inconsistencia del identificador de OmniVoice (INF-08) y la de su licencia (INF-04).

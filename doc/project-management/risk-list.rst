@@ -127,7 +127,7 @@ Un riesgo no se elimina porque exista una solución documentada; un defecto no s
    * - R-46
      - Riesgo identificado (instrucción 1.4.1)
      - UC-33 a UC-39
-     - Contratos de capacidad independientes del runtime (principio candidato P-02); cualificar al menos dos combinaciones cuando exista alternativa
+     - Contratos de capacidad independientes del runtime (principio candidato «independencia respecto de un runtime específico», :doc:`análisis estratégico </business/strategy-analysis>`, §8); cualificar al menos dos combinaciones cuando exista alternativa
    * - R-47
      - Riesgo identificado (instrucción 1.4.1)
      - UC-37, UC-38
@@ -546,7 +546,7 @@ R-31 y R-33 son posteriores a E3. Ningún riesgo se mitiga con un cambio documen
      - Sin cualificar
      - Sin cualificar
      - Sin cualificar
-     - Contratos de capacidad independientes del runtime (principio candidato P-02); cualificar al menos dos combinaciones cuando exista alternativa
+     - Contratos de capacidad independientes del runtime (principio candidato «independencia respecto de un runtime específico», :doc:`análisis estratégico </business/strategy-analysis>`, §8); cualificar al menos dos combinaciones cuando exista alternativa
      - Antes de elegir runtimes
      - Abierto
    * - R-47
@@ -598,7 +598,7 @@ R-31 y R-33 son posteriores a E3. Ningún riesgo se mitiga con un cambio documen
      - Antes de ampliar las operaciones multimedia
      - Abierto
    * - R-53
-     - Modelos descargados verificados solo por tamaño o firma de formato, sin SHA-256 (observado en PocketPal AI): un archivo corrupto o sustituido podría cargarse
+     - Modelos descargados verificados solo por tamaño o firma de formato, sin SHA-256 (observado en los modelos GGUF de PocketPal AI, ``DownloadManager.ts``, líneas 76 a 97; los archivos fijados de Phonon TTS sí se verifican con SHA-256, ``phonon/index.ts``, líneas 330 a 337): un archivo corrupto o sustituido podría cargarse
      - Sin cualificar
      - Sin cualificar
      - Sin cualificar

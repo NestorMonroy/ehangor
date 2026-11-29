@@ -41,7 +41,7 @@ Los modelos de análisis describen el problema, no la solución. Donde un modelo
    * - Modelo conceptual del dominio
      - Parcial: entidades de diseño (:ref:`Parte 1, §4 <architecture-01-architecture-4-entidades-y-contratos>`) y modelo de datos (:ref:`Parte 2, §2.1 <architecture-02-flows-persistence-and-operations-21-modelo>`)
      - :doc:`Modelo conceptual </analysis/domain-model>`
-     - Reconstruido en la 1.4.0 y reconciliado en la 1.4.1: 28 conceptos con contrato (20 cualificados, 8 candidatos), 3 pendientes, 39 relaciones, 16 invariantes, 4 vistas en PlantUML, preguntas Q1 a Q17; preguntas Q1 a Q8
+     - Reconstruido en la 1.4.0 y reconciliado en la 1.4.1: 28 conceptos con contrato (20 cualificados, 8 candidatos), 3 pendientes, 39 relaciones, 16 invariantes, 4 vistas en PlantUML, preguntas Q1 a Q17
    * - Diccionario del dominio
      - Sí, mezclado: :doc:`vocabulario </architecture/00-vocabulary>`, 144 términos (dominio, técnicos, metodológicos e identificadores)
      - :doc:`Diccionario del dominio </analysis/domain-dictionary>` (significado); el vocabulario conserva los identificadores
@@ -134,7 +134,7 @@ Los modelos de análisis describen el problema, no la solución. Donde un modelo
      - Propuestas para cada autoridad; no se corrigen en silencio
    * - G-12
      - Validación
-     - El modelo conceptual se apoya en decisiones del Responsable y en referencias; ninguna necesidad de organización está validada con usuarios (NEED-04 a NEED-06 son hipótesis)
+     - El modelo conceptual se apoya en decisiones del Responsable y en referencias; ninguna necesidad de organización está validada con usuarios (NEED-04 a NEED-06 están declaradas por el Responsable y sin validar con usuarios)
      - :ref:`Modelo conceptual, §2.3 <analysis-domain-model-23-organizacion-del-contenido-y-del-trabajo>`
      - Una organización equivocada si las hipótesis no se confirman
      - Validación pendiente (interesados y necesidades, §7)

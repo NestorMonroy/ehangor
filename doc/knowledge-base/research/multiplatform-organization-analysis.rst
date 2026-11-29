@@ -86,7 +86,7 @@ La investigación previa (:doc:`análisis de requisitos </requirements/requireme
 
 Se amplía en: comportamiento real de cada directorio; versiones fijadas de la cadena Android y su vigencia frente al historial de Chaquopy; ciclo de vida del proceso en Android; condicionales de plataforma dentro del núcleo; vigencia de la cadena iOS frente a la cadena actual de BeeWare y CPython; escritorio, distribución y pruebas; y separación entre lo específico de Electron Cash y lo generalizable.
 
-**Corrección a la investigación previa.** El §16.8 cita «Chaquopy 17.2» como documentación consultada; el plugin que Electron Cash fija es ``com.chaquo.python:gradle:17.0.0`` (``android/build.gradle``, línea 13). Las dos afirmaciones son compatibles (una describe la documentación vigente, la otra la versión usada), pero no deben leerse como la misma versión. Disposición: EXTENDS_EXISTING sobre el §16.8.
+**Corrección a la investigación previa.** El §16.8 cita «Chaquopy 17.2» como documentación consultada; el plugin que Electron Cash fija es ``com.chaquo.python:gradle:17.0.0`` (``android/build.gradle``, línea 12). Las dos afirmaciones son compatibles (una describe la documentación vigente, la otra la versión usada), pero no deben leerse como la misma versión. Disposición: EXTENDS_EXISTING sobre el §16.8.
 
 3.2 Componentes y comportamiento observado
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -188,7 +188,7 @@ Se amplía en: comportamiento real de cada directorio; versiones fijadas de la c
      - Estado oficial (documental)
      - Valoración
    * - Plugin Chaquopy
-     - ``17.0.0`` (``android/build.gradle``, línea 13), adoptado en ``a709ca2d2`` (2026-11-02, «Update android build for Python 3.13 with Chaquopy 17»)
+     - ``17.0.0`` (``android/build.gradle``, línea 12), adoptado en ``a709ca2d2`` (2026-11-02, «Update android build for Python 3.13 with Chaquopy 17»)
      - 17.0.0 publicada el 2025-12-01; 17.1.0 el 2026-10-12 (Python 3.15, ``.so`` de solo lectura); 17.2.0 el 2026-10-26 (AGP 9.5) (``changelog.rst``)
      - **Vigente, no la última.** Inferencia: la elección de 17.0.0 un año después no se justifica en el commit
    * - Python en el dispositivo

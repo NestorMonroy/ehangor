@@ -2019,19 +2019,23 @@ Poblaciones contadas sobre las fichas de este inventario. «Inicial» es el inve
    * - Referencias inaccesibles
      - 1
      - 7
-     - RUP, ONNX Runtime, Layla, Locally AI, Private LLM, Local AI Studio (sin código), Layla Benchmarks (metodología); Opal figura aparte como no verificada
+     - RUP, ONNX Runtime, Layla, Locally AI, Private LLM, Local AI Studio (repositorio accesible, sin código: inaccesible en cuanto a código), Layla Benchmarks (metodología); Opal figura aparte como no verificada
    * - Referencias investigadas profundamente
      - 6
      - 15 (9 en la 1.4.1)
      - 1.4.1: VoiceBlueprintPro, Electron Cash, PocketPal AI, Google AI Edge Gallery, MNN, AiPaca, PrismLocal, PocketPal Device Rules, XeBench. Anteriores: ``queued-media-downloader``, ``kaupamex-docs``, Thyrox, Sphinx, vlc-android, LibVLCSharp
    * - Referencias investigadas de forma especializada
      - —
-     - 15 (17 en la 1.4.1)
+     - 15 (17 investigadas así en la 1.4.1; vlc-android y LibVLCSharp se cuentan entre las profundas)
      - VLC, vlc-android, vlc-ios, LibVLCSharp, mpv, Opal, FFmpeg, llama.cpp, whisper.cpp, sherpa-onnx, LiteRT-LM, ExecuTorch, MLC LLM, MLX, MLX Swift, Cactus, omnivoice.cpp (vlc-android y LibVLCSharp cuentan como profundas por su análisis anterior)
    * - Referencias investigadas comparativamente
      - 24
      - 44 (40 en la 1.4.1)
      - Las restantes aplicaciones, catálogos, benchmarks y productos de obtención
+   * - Referencias sin investigación por profundidad
+     - —
+     - 13
+     - Diferencia entre las 87 registradas y las 74 contadas por profundidad (15 + 15 + 44): referencias de registro, sin investigación nueva, o inaccesibles; las tres clases de profundidad se cuentan sin solape (vlc-android y LibVLCSharp, solo como profundas)
    * - Referencias con restricciones
      - 18
      - 38

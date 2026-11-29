@@ -1078,7 +1078,7 @@ No se modificó ninguna autoridad compartida. Propuestas concretas:
      - Reformular el contrato como «consumo y consulta multilingüe sincronizados» con necesidad NEED-05 (y NEED-06 como hipótesis), y registrar las alternativas A, B y C del §10 sin elegir
      - PB-03, PB-09, PB-10, PB-20
    * - :doc:`Interesados y necesidades </business/stakeholders-and-needs>`
-     - No crear necesidad nueva: el consumo multilingüe es aprovechamiento de NEED-05; registrar la relación con C19 como propuesta pendiente de validación
+     - No crear necesidad nueva: el consumo multilingüe es aprovechamiento de NEED-05; registrar la relación con C19 como propuesta pendiente de validación. *Superada por la coordinación: el Responsable declaró la necesidad y se registró NEED-13 (``d4a19db``).*
      - PB-20
    * - :doc:`UC-36 </requirements/use-cases/uc-36-generate-subtitles>` A6
      - Distinguir «incorporar como pista» (multiplexación) de «quemar en la imagen» (recodificación de video); añadir la restricción de MP4 (``mov_text``)

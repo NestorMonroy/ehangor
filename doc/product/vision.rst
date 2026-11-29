@@ -324,7 +324,7 @@ Cada exclusión está cualificada en el :ref:`análisis, §12 <requirements-requ
    * - La reproducción integrada figura en la dirección (§8) y como capacidad candidata C19, sin una necesidad propia identificada
      - §8
      - Modelo de capacidades (C19), hoja de ruta (H8)
-     - Resuelta en parte en la 1.4.1: el Responsable declaró la necesidad de consumir contenido en distintos idiomas, registrada como NEED-13; C19 pasa a «consumo multilingüe»; elegir el modo de consumo (reproductor externo con resultados interoperables, vista de transcripción enlazada o reproducción integrada) sigue siendo decisión del Responsable (:ref:`capacidades, §12 <analysis-capabilities-12-reproduccion-multilingue>`)
+     - Resuelta en parte en la 1.4.1: el Responsable declaró la necesidad de consumir contenido en distintos idiomas, registrada como NEED-13; C19 queda vinculada a NEED-13 (consumo multilingüe) sin cambiar su nombre en el catálogo; elegir el modo de consumo (reproductor externo con resultados interoperables, vista de transcripción enlazada o reproducción integrada) sigue siendo decisión del Responsable (:ref:`capacidades, §12 <analysis-capabilities-12-reproduccion-multilingue>`)
    * - El periodo inicial de Windows se propone para la primera entrega mientras el acceso comercial (C18) está en H9; el procesamiento local (H5) depende de administrar recursos (C09, H1); H2 a H4 no fijan qué capacidades son esenciales por contexto
      - §7, §8
      - Hoja de ruta, §7.1

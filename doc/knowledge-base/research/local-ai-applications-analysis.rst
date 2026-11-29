@@ -616,7 +616,7 @@ Commit ``25b1c1c495c8a280e5579b4ddd670c2587ddbea2``. ``llama.rn`` se leyó en ``
      - ``addLocalModel`` registra un archivo local, lee su tamaño y obtiene los metadatos GGUF
      - OC ``src/store/ModelStore.ts:3144-3190``, ``:1991``
    * - 13 Verificación
-     - Un archivo descargado se acepta si su tamaño difiere menos de 0,1 % del esperado y, si es ``.gguf``, si empieza por la firma GGUF. **No se verifica SHA-256**; el ``sha256`` que traen las reglas de dispositivo se descarta al interpretarlas
+     - Un archivo descargado se acepta si su tamaño difiere menos de 0,1 % del esperado y, si es ``.gguf``, si empieza por la firma GGUF. **No se verifica SHA-256** en estas descargas de modelos GGUF (``DownloadManager.ts``, líneas 76 a 97); el ``sha256`` que traen las reglas de dispositivo se descarta al interpretarlas. Los archivos fijados de Phonon TTS sí se verifican con SHA-256 (``phonon/index.ts``, líneas 330 a 337)
      - OC ``src/services/downloads/DownloadManager.ts:76-97``; ``src/utils/index.ts:562``; ``src/services/deviceRules/types.ts`` (comentario de ``RuleCandidate``)
    * - 14, 15 Configuración y carga
      - ``initContext`` en dos fases: fuera del *mutex*, resolución multimodal, borrador especulativo y comprobación de memoria con confirmación del usuario; dentro del *mutex*, «gana el último pedido» (``pendingModelId``), liberación del contexto anterior y ``initLlama`` con ``n_ctx``, ``n_gpu_layers``, ``devices``, ``flash_attn_type``, tipos de caché KV y ``use_mmap``; luego ``initMultimodal`` con el proyector
@@ -1101,7 +1101,7 @@ Evaluación según §22. «Cobertura» indica la autoridad existente; «Disposic
      - ``Range``/``If-Range`` con ``.part`` (PocketPal); partes persistidas y SHA-256 (AiPaca); UIDT en Android 14+ o WorkManager
      - OC §5.1, §5.4
      - Descarga sin reanudación con reintento completo
-     - PocketPal no verifica hash: la verificación por tamaño y firma no detecta una corrupción de igual tamaño (INF)
+     - PocketPal no verifica hash en las descargas GGUF: la verificación por tamaño y firma no detecta una corrupción de igual tamaño (INF)
      - UC-39, C05
      - EXTENDS_EXISTING
    * - H-04 Carga con «gana el último pedido» y *mutex* único de contexto
