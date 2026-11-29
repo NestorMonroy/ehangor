@@ -5,7 +5,7 @@ Diccionario del dominio
 =======================
 
 :Responsabilidad: el significado de los términos del dominio de ehangor —qué designa cada uno, cómo se distingue de los vecinos, cuál es su identificador técnico en inglés y qué autoridad normativa lo fija—, y el registro de sinónimos, polisemias, ambigüedades y divergencias terminológicas. No define identificadores de código, términos de la solución ni términos del método: esos están en sus autoridades (§1).
-:Estado: nuevo en la instrucción ehangor 1.4.0 (§88 a §91). Elaborado con el :ref:`modelo conceptual <analysis-domain-model>` de la misma instrucción y con el :ref:`vocabulario de diseño <architecture-00-vocabulary>`, del que no se borra ningún término. Las definiciones nuevas son **propuestas** hasta que el Responsable revise el diccionario; las que repiten una regla aprobada conservan su aprobación en la regla. **Ampliado en la 1.4.1** (§111 a §116, §42 y vocabulario del §69): términos del dominio de los productos de información, la revisión y el destino de ejecución (§3), separación de los términos técnicos de inferencia y ejecución (§1.1), cuatro clases de polisemia nuevas (§4), términos de las referencias de la 1.4.1 (§5) y divergencias DV-16 y DV-17 (§6). Como en la 1.4.0, lo nuevo es **propuesta**.
+:Estado: nuevo en la instrucción ehangor 1.4.0 (§88 a §91). Elaborado con el :ref:`modelo conceptual <analysis-domain-model>` de la misma instrucción y con el :ref:`vocabulario de diseño <architecture-00-vocabulary>`, del que no se borra ningún término. Las definiciones nuevas son **propuestas** hasta que el Responsable revise el diccionario; las que repiten una regla aprobada conservan su aprobación en la regla. **Ampliado en la 1.4.1** (§111 a §116, §42 y vocabulario del §69): términos del dominio de los productos de información, la revisión y el destino de ejecución (§3), separación de los términos técnicos de inferencia y ejecución (§1.1), cuatro clases de polisemia nuevas (§4), términos de las referencias de la 1.4.1 (§5) y divergencias DV-16 y DV-17 (§6). Como en la 1.4.0, lo nuevo es **propuesta**. **Ampliado en la 1.4.2** (§85, §125, §126 y §131): perfil de procesamiento (§3), términos técnicos de búsqueda (§1.1), *task* de SmolChat y base de conocimiento de Off Grid AI (§5); propuesta, como en las versiones anteriores.
 
 ----
 
@@ -184,6 +184,10 @@ La investigación de la 1.4.1 introduce vocabulario de inferencia en dispositivo
      - T
      - Modelo cargado en memoria de un proceso en un momento
      - Estado técnico interno; no se persiste como estado del dominio
+   * - Búsqueda textual (índice de texto completo); búsqueda semántica (índice vectorial, embeddings); recuperación aumentada con generación (RAG)
+     - T
+     - Localizar segmentos por sus términos / por su significado / redactar una respuesta con un modelo generativo a partir de los fragmentos recuperados
+     - Técnicos (1.4.2). Lo que el Usuario hace es **buscar** (localizar un segmento, NEED-04); generar una respuesta es otra actividad sin caso de uso (:doc:`capacidades </analysis/capabilities>`, §15.3)
    * - Identidad del codificador (embeddings)
      - T
      - Modelo y revisión que produjeron un vector de búsqueda
@@ -505,6 +509,12 @@ La investigación de la 1.4.1 introduce vocabulario de inferencia en dispositivo
      - Configuración efectiva; perfil de utilización (P-A a P-E)
      - DC-14; BR-33
      - Aprobado
+   * - Perfil de procesamiento
+     - ``processing profile``
+     - Conjunto con nombre de preferencias de procesamiento (idioma de destino, propósito, modelo por operación, voz, formato de subtítulos, nivel de detalle) que se copia en la petición al crear el job, como el perfil de descarga
+     - Secuencia de operaciones (*workflow*, descartado); proyecto de procesamiento (contexto que se continúa); *task* de SmolChat (equivalente ajeno, §5)
+     - UC-18 A10 (propuesto); D-19; modelo, §2.15 y Q12 (b)
+     - Propuesto (depende de UC-18 A10)
    * - Perfil de acceso; clase de contexto de acceso; revisión de contexto
      - ``access profile``, ``access context class``, ``context revision``
      - Referencia con nombre a credenciales legítimas del Usuario, sin el secreto / su id opaco con la revisión, o anónimo, que entra en la identidad de la petición / número que cambia al declarar otra cuenta
@@ -682,7 +692,7 @@ La investigación de la 1.4.1 introduce vocabulario de inferencia en dispositivo
    * - Glosario terminológico
      - ``glossary``
      - Lista de términos con la traducción o el tratamiento que se les fija
-     - Diccionario de pronunciación de la voz
+     - Diccionario de pronunciación de la voz; lista de términos extraídos del contenido, que sería un resultado derivado (1.4.2: :doc:`capacidades </analysis/capabilities>`, §15.2; Q16)
      - Modelo, §2.6; Q16
      - Propuesto (naturaleza pendiente: Q16)
    * - Resultado esperado
@@ -692,7 +702,7 @@ La investigación de la 1.4.1 introduce vocabulario de inferencia en dispositivo
      - :ref:`Análisis estratégico, §2 <business-strategy-analysis-2-cadena-de-valor>`
      - Propuesto (A-06)
 
-**Población:** 76 entradas que cubren 82 términos *D* del vocabulario y 6 términos que el vocabulario no tenía (cola, procedencia del resultado, propiedad de un resultado, modo de acceso a la red, especificación de la obtención, resultado esperado), más 13 entradas de la 1.4.1 (segmento, revisión de un resultado, destino de ejecución, equipo vinculado, revisión de un modelo, formas de la transcripción, propósito de la traducción, marca temporal y hablante, capítulo, pistas, medio multilingüe, guion de doblaje y glosario terminológico). En la 1.4.0 eran 63. Los términos *D* del vocabulario que no tienen entrada propia están cubiertos por la entrada que los agrupa (por ejemplo, ``required output`` en «Tipo de resultado»).
+**Población:** 77 entradas. Las 76 de la 1.4.1 cubren 82 términos *D* del vocabulario y 6 términos que el vocabulario no tenía (cola, procedencia del resultado, propiedad de un resultado, modo de acceso a la red, especificación de la obtención, resultado esperado), más 13 entradas de la 1.4.1 (segmento, revisión de un resultado, destino de ejecución, equipo vinculado, revisión de un modelo, formas de la transcripción, propósito de la traducción, marca temporal y hablante, capítulo, pistas, medio multilingüe, guion de doblaje y glosario terminológico); la 1.4.2 añade 1 (perfil de procesamiento). En la 1.4.0 eran 63. Los términos *D* del vocabulario que no tienen entrada propia están cubiertos por la entrada que los agrupa (por ejemplo, ``required output`` en «Tipo de resultado»).
 
 .. _analysis-domain-dictionary-4-sinonimos-polisemia-y-ambiguedades:
 
@@ -734,7 +744,7 @@ Las ambigüedades con identificador ``A-NN`` y su estado están en el :ref:`mode
      - Candidatos o pendientes del modelo conceptual (Q9 a Q17 para los de la 1.4.1)
    * - No intercambiables (§81)
      - *Job*, *Task*, *Execution*, *Attempt*, *Process*, *Workflow*
-     - Job (dominio); *task* (método, vocabulario §4); ejecución (candidato); intentos (propiedad); proceso (negocio o sistema operativo, A-15); *workflow* (descartado)
+     - Job (dominio); *task* (método, vocabulario §4; en SmolChat, un preset copiado al usarse: perfil, §5); ejecución (candidato); intentos (propiedad); proceso (negocio o sistema operativo, A-15); *workflow* (descartado)
    * - No intercambiables (§81)
      - *Media*, *Content*, *Asset*, *Resource*, *Artifact*, *Result*
      - Contenido; *content* = contenido; *asset* y *resource* descartados; artefacto (técnico, de ejecución); resultado
@@ -789,6 +799,12 @@ Terminología observada en productos de referencia (lectura de la 1.4.0; no se a
    * - *Run on: This phone / My computer*
      - VoiceBlueprintPro (SPEC móvil)
      - Destino de ejecución (candidato)
+   * - *Task* (``name``, ``systemPrompt``, ``modelId``, ``shortcutId``)
+     - SmolChat-Android (``af1ad0a``, ``data/TasksDB.kt``)
+     - Perfil (configuración reutilizable que se copia al pedir: DC-14; perfil de procesamiento, propuesto). **No** es un job ni una secuencia; ``shortcutId`` es un acceso directo del lanzador, sin equivalente en el dominio (modelo, §2.15)
+   * - *Knowledge base* de proyecto; búsqueda de documentos para el modelo
+     - Off Grid AI (``25ed01f``; hallazgos del agente ``retrieval`` de la 1.4.2)
+     - Sin equivalente: en ehangor la necesidad es localizar segmentos de resultados propios (``F-06``, C17); los documentos importados con identidad por resumen informan Q9
    * - ``QUALIFIED``, ``PARTIALLY_QUALIFIED``
      - Referencias de ehangor (inventario) y veredictos candidatos de cualificación
      - En el inventario: aplicabilidad evaluada; en la cualificación: veredicto de inferencia. Ninguno es el estado «cualificado» de un concepto (A-16)
@@ -796,7 +812,7 @@ Terminología observada en productos de referencia (lectura de la 1.4.0; no se a
      - Aplicaciones de IA local; §84 de la instrucción 1.4.1
      - Solo «instalado» es condición del dominio del modelo de inferencia; los demás son hechos de catálogo, condiciones calculadas, resultados de comprobación o estado técnico
 
-Fuente: lectura de referencias de la 1.4.0 (commits Seal ``5a4f5fb9``, YTDLnis ``0c2fd4eb``, NewPipe ``62c87aa6b``, VidBee ``587f0d0``, Ghost-Downloader-3 ``b824a78f``, YTDownload-2026 ``0abda8e``, Parabolic ``1118e6a3``, Open Video Downloader ``c402ee3``, VoiceStudio ``d9061408c``, vlc-android ``17fbcc953``), resumida en :ref:`interesados y necesidades, §8 <business-stakeholders-and-needs-8-organizacion-en-productos-de-referencia>`. Filas de la 1.4.1: :doc:`análisis de VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>` (``e9a2a63``), :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>` y :doc:`cualificación de inferencia </knowledge-base/research/inference-qualification-analysis>`.
+Fuente: lectura de referencias de la 1.4.0 (commits Seal ``5a4f5fb9``, YTDLnis ``0c2fd4eb``, NewPipe ``62c87aa6b``, VidBee ``587f0d0``, Ghost-Downloader-3 ``b824a78f``, YTDownload-2026 ``0abda8e``, Parabolic ``1118e6a3``, Open Video Downloader ``c402ee3``, VoiceStudio ``d9061408c``, vlc-android ``17fbcc953``), resumida en :ref:`interesados y necesidades, §8 <business-stakeholders-and-needs-8-organizacion-en-productos-de-referencia>`. Filas de la 1.4.2: SmolChat-Android ``af1ad0a`` (inspeccionado en la asignación del modelo conceptual) y Off Grid AI ``25ed01f`` (hallazgos del agente ``retrieval``). Filas de la 1.4.1: :doc:`análisis de VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>` (``e9a2a63``), :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>` y :doc:`cualificación de inferencia </knowledge-base/research/inference-qualification-analysis>`.
 
 .. _analysis-domain-dictionary-6-coherencia-y-divergencias:
 
