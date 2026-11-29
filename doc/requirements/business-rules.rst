@@ -6,7 +6,7 @@ Reglas de negocio
 
 :Fase RUP: Elaboración
 :Responsabilidad: autoridad única del texto, el tipo, el estado y la identidad de las reglas de negocio (``BR-NN``) y de sus parámetros.
-:Estado: instrucción ehangor 1.4.0 (§99–§103): las 55 reglas se examinan una a una en el :ref:`§6 <requirements-business-rules-6-reconciliacion-analitica-1-4-0>` (significado, autoridad, procedencia, necesidad, alcance, condiciones, relaciones, estado semántico y evidencia). **No cambia el texto, el tipo, la sección, el estado de aprobación ni el identificador de ninguna regla**; los cambios que el examen aconseja son propuestas para el Responsable.
+:Estado: instrucción ehangor 1.4.0 (§99–§103): las 55 reglas se examinan una a una en el :ref:`§6 <requirements-business-rules-6-reconciliacion-analitica-1-4-0>` (significado, autoridad, procedencia, necesidad, alcance, condiciones, relaciones, estado semántico y evidencia). **No cambia el texto, el tipo, la sección, el estado de aprobación ni el identificador de ninguna regla**; los cambios que el examen aconseja son propuestas para el Responsable. La instrucción ehangor 1.4.1 (§12) recupera los grupos ``BRF-01`` a ``BRF-12`` y reconcilia la población con ellos en el :ref:`§7 <requirements-business-rules-7-grupos-de-hallazgos-y-poblacion>`, con el mismo límite.
 :Versión: 3.4 (2026-11-28; instrucción ehangor 1.4.0: reconciliación analítica en el §6; segunda asignación: hallazgos BRF-11 y BRF-12 y nombres de conceptos reconciliados con el modelo conceptual y el diccionario del dominio). 3.3 (2026-11-26; instrucción 2.7.0: BR-49 delimitada al modo privado; BR-54 separa preservación y elegibilidad comercial; BR-55 aprobada en su orientación con identidad, ejecución, integridad y reutilización diferenciadas). 3.2 (2026-11-26; instrucción 2.6.0: BR-46 a BR-52 aprobadas con redacción revisada y BR-53, BR-54 nuevas en §2; BR-55 propuesta en §5). 3.1 (2026-11-26; reglas propuestas BR-46 a BR-52, §5, pendientes de aprobación). 3.0 (2026-11-26; alcance aceptado por el Responsable: estado de cada regla según su resolución; BR-29, BR-30 y BR-38 corregidos; BR-40 a BR-45). 2.2 (2026-11-26; resultados de un job, identidad de las variantes, perfiles, credenciales, intercambio, programación, verificación y avisos). 2.1: las condiciones de almacenamiento se separan. 2.0 (2026-11-26). Las reglas vigentes describen el código de ``main``; las propuestas indican la decisión de la que dependen.
 :Técnica (BABOK v3): 10.9 Business Rules Analysis
 :Origen: :doc:`análisis de requisitos </requirements/requirements-analysis>` y casos de uso vigentes
@@ -1218,3 +1218,222 @@ Relación de cada concepto con las reglas que lo definen, lo restringen o expres
 **Ambigüedad terminológica:** «procedencia» significa en BR-46, BR-47 y BR-48 quién pidió el job, y en la visión 2.0 (principio 4) y en NEED-05 de qué contenido y de qué actividad procede un resultado. El análisis del dominio la registra como ambigüedad abierta (A-10) y el diccionario separa los dos términos; la calificación de las reglas está propuesta en BRF-11.
 
 **Procesos (1.4.0, §102):** P1 (obtener) recibe las reglas de identidad, resultados y reclamación; P2 (operar la cola), las de ejecución; P3 (conservar y recuperar), las de condiciones externas y recuperación; P4 (entorno), BR-44 y BR-51; P5 (procesar y organizar), BR-52 y BR-55; P6 (acceso comercial), BR-54. **Objetivos:** ninguna regla se relaciona directamente con un objetivo; lo hace a través del BReq al que influye (20 reglas) o del caso de uso que restringe (las 55).
+
+.. _requirements-business-rules-7-grupos-de-hallazgos-y-poblacion:
+
+7. Grupos de hallazgos y población de las reglas
+------------------------------------------------
+
+Recuperación de los grupos ``BRF-01`` a ``BRF-12`` (§6.3) pedida por la instrucción ehangor 1.4.1 (§12): reconciliación de la población de 55 reglas con sus disposiciones individuales y aplicación del criterio de identidad de esa instrucción, contrastado con la convención vigente. **No cambia el texto, el tipo, la sección, el estado ni el identificador de ninguna regla** y no adelanta la reconciliación semántica reservada a la 1.5.0.
+
+7.1 Grupos recuperados
+~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Grupo
+     - Clase (§6.3)
+     - Reglas
+     - Clase de cambio que implica su propuesta (§27.2)
+     - Tratamiento (1.4.1, §12)
+     - Decisión pendiente
+   * - BRF-01
+     - Describen soluciones técnicas
+     - 16: BR-01, BR-02, BR-06, BR-07, BR-08, BR-17, BR-22, BR-24, BR-25, BR-26, BR-27, BR-31, BR-35, BR-38, BR-40, BR-44
+     - Aclaración o refinamiento (separar el mecanismo); BR-07 y BR-25: posible retirada con sucesor
+     - Conservar la identidad; si BR-07 o BR-25 pasan a SUP o ADR, retiro con fundamento e historial
+     - Responsable: traslado de BR-07 y BR-25; §27.2 solo si una directiva cambia
+   * - BRF-02
+     - Contradicen la visión (redacción)
+     - 7: BR-02, BR-11, BR-19, BR-35, BR-37, BR-42, BR-45
+     - Corrección editorial
+     - Conservar la identidad
+     - Ninguna de identidad
+   * - BRF-03
+     - Contradicen la visión (plataforma)
+     - 6: BR-08, BR-26, BR-27, BR-34, BR-35, BR-40
+     - Aclaración
+     - Conservar la identidad cuando pueda justificarse que no se admiten casos nuevos; la aplicabilidad en Android e iOS sigue sin cualificar
+     - Ninguna de identidad mientras no cambie un caso admitido
+   * - BRF-04
+     - Mezclan responsabilidades
+     - 7: BR-12, BR-29, BR-46, BR-48, BR-51, BR-52, BR-55
+     - División (definiciones al diccionario y estados al modelo de comportamiento)
+     - Preservar el antecedente y relacionar los elementos resultantes
+     - Responsable (H-04) y §27.2 (alternativa de identidad)
+   * - BRF-05
+     - Contradicen o duplican otras reglas
+     - 8: BR-03, BR-41; BR-17, BR-31; BR-07, BR-26; BR-13, BR-32
+     - Consolidación (tres pares) y sustitución declarada (BR-13 por BR-32)
+     - Justificar la identidad canónica y las sustituciones; BR-32 ya es la identidad nueva
+     - Responsable (consolidación); ``SUPERSEDES`` al implementar BR-32
+   * - BRF-06
+     - Contradicen otras reglas (incompletitud)
+     - 2: BR-46, BR-54
+     - Cambio semántico (añadir un caso de elegibilidad)
+     - Investigar identidad nueva y relación histórica
+     - D-25, D-27 y §27.2
+   * - BRF-07
+     - Dependen de decisiones pendientes
+     - 11: BR-02, BR-03, BR-24, BR-28, BR-38, BR-43, BR-45, BR-46, BR-51, BR-54, BR-55
+     - Ninguna (se completan con la decisión o la medición)
+     - Sin cambio; un valor medido pasa a parámetro (refinamiento)
+     - D-25, D-27, D-28, diseño §18.4, mediciones
+   * - BRF-08
+     - Confunden condiciones comerciales y técnicas
+     - 2: BR-51, BR-54
+     - Aclaración (BR-54) y división (BR-51)
+     - Conservar (BR-54); preservar antecedente y relacionar (BR-51)
+     - Responsable (división de BR-51)
+   * - BRF-09
+     - Carecen de autoridad registrada
+     - 4: BR-12, BR-19, BR-20, BR-21
+     - Ninguna (se registra procedencia)
+     - Sin cambio
+     - Registro de la decisión de PO Tokens como ``D-n``
+   * - BRF-10
+     - Sin contexto suficiente
+     - 2: BR-48, BR-52
+     - Ninguna
+     - Sin cambio
+     - Necesidad de automatización; flujo de «mover» (1.5.0)
+   * - BRF-11
+     - Término sin calificar
+     - 3: BR-46, BR-47, BR-48
+     - Corrección editorial
+     - Conservar la identidad
+     - Ninguna de identidad
+   * - BRF-12
+     - Contradice otra autoridad
+     - 1: BR-29
+     - Ninguna sobre BR-29 (se corrige el análisis); refinamiento si se enuncia «no verificable»
+     - Mantener la evidencia y la disposición pendiente (contradicción)
+     - Coordinador (análisis §13.13); Responsable (división, BRF-04)
+
+7.2 Población frente a disposiciones individuales
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Recuento sobre el §6.2 y el §6.3 de esta configuración (lectura de las 55 fichas y de las 12 filas de grupos):
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Medida
+     - Valor
+     - Explicación
+   * - Reglas definidas
+     - 55
+     - §1 (10) y §2 (45); coincide con ``check_requirements_model`` («55 BR»)
+   * - Pertenencias a grupos
+     - 69
+     - Suma de las reglas de cada grupo (16 + 7 + 6 + 7 + 8 + 2 + 11 + 2 + 4 + 2 + 3 + 1); una regla puede estar en varios
+   * - Reglas en al menos un grupo
+     - 39
+     - Unión de los 12 grupos
+   * - Reglas en ningún grupo
+     - 16
+     - BR-04, BR-05, BR-09, BR-10, BR-14, BR-15, BR-16, BR-18, BR-23, BR-30, BR-33, BR-36, BR-39, BR-49, BR-50, BR-53: todas «coherentes» en su ficha
+   * - Fichas «con hallazgo»
+     - 35
+     - Fichas que citan al menos un ``BRF-NN`` en su estado semántico
+   * - Miembros de un grupo sin la marca en su ficha
+     - 4
+     - BR-28 y BR-43 (solo en BRF-07; su ficha dice «Dependiente de medición»); BR-13 y BR-32 (solo en BRF-05; fichas «Divergente» y «Coherente»)
+   * - Recuento del examen (§6.2)
+     - 17 + 35 + 1 + 2 = 55
+     - Coherentes, con hallazgo, divergente (BR-13) y solo dependientes (BR-28, BR-43); 39 = 35 + 4
+
+**Diferencias explicadas.** (1) BRF-07 agrupa dependencias, no defectos: sus 11 reglas son exactamente las 11 que el examen da «con alguna dependencia», y solo BR-46 lleva la marca BRF-07 en su ficha; las demás expresan la dependencia con la palabra «dependiente». (2) **BR-32 figura en BRF-05 y su ficha dice «Coherente»**: la contradicción del par está en BR-13 (vigente, divergente de D-16) y la sustitución ya está declarada, de modo que el examen no la contó como hallazgo de BR-32; la ficha de BR-13 tampoco cita BRF-05. Es una diferencia de marcado, no de población. *Propuesta:* citar BRF-05 en la ficha de BR-13 al revisar el §6 en la 1.5.0 y conservar BR-32 coherente con la nota «sustituye a BR-13 (BRF-05)». Las fichas de la 1.4.0 no se modifican aquí para preservar su registro.
+
+7.3 Criterio de identidad de la 1.4.1 frente a la convención vigente
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Convención vigente: :ref:`estándar de requisitos, §5.2 <standards-requirements-and-modeling-52-criterios-de-identidad-de-una-br-53>` y :ref:`modelo de productos, §27.2 <knowledge-base-methodology-work-product-model-272-identidad-de-una-regla-de-negocio-cuando-cambia-su-significado>` (criterio: ¿cambia el conjunto de situaciones que la regla define, obliga o prohíbe?; elección para cambios sustanciales abierta, recomendación «d»: identificador nuevo solo hacia delante).
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Cambio (1.4.1, §12)
+     - Tratamiento de la 1.4.1
+     - Clase vigente equivalente
+     - Contraste
+   * - Corrección ortográfica
+     - Conservar identidad
+     - Corrección editorial
+     - Coincide
+   * - Mejora de redacción sin cambio semántico
+     - Conservar identidad
+     - Corrección editorial
+     - Coincide
+   * - Aclaración de una condición existente
+     - Conservar identidad cuando pueda justificarse
+     - Aclaración; refinamiento
+     - Coincide; la justificación exigida es el criterio vigente: que no se admitan ni excluyan casos
+   * - Cambio sustantivo de significado
+     - Investigar nueva identidad y relación histórica
+     - Cambio semántico; sustitución
+     - Compatible: la convención deja la elección abierta (§27.2) y la 1.4.1 no la cierra; ningún cambio sustantivo se aplica mientras el Responsable no decida
+   * - División de una regla
+     - Preservar antecedente y relacionar elementos resultantes
+     - División
+     - Coincide con el §5.2 («preservar la correspondencia»); la identidad de la regla original sigue sujeta al §27.2
+   * - Consolidación de equivalentes
+     - Justificar identidad canónica y sustituciones
+     - Consolidación
+     - Amplía el §5.2: además de la trazabilidad, pide elegir y justificar cuál identidad queda (precedente: UC-12 y UC-13 retirados en UC-11)
+   * - Retiro
+     - Preservar fundamento e historial
+     - Retirada
+     - Coincide (§4; el identificador no se reutiliza)
+   * - Contradicción
+     - Mantener evidencia y disposición pendiente
+     - — (no es una clase de cambio)
+     - **Nueva**: la convención clasifica cambios, no hallazgos; la 1.4.1 añade un estado de espera que corresponde a BRF-05 (BR-13 y BR-32), BRF-06 y BRF-12
+
+7.4 Reglas y candidatos funcionales de la 1.4.1
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Efecto de los 56 candidatos de la :doc:`trazabilidad </requirements/traceability>`, §12 sobre el catálogo. **No se crea ninguna regla ni se asigna ningún identificador:** las propuestas sin identificador quedan para el Responsable.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Regla o propuesta
+     - Candidatos
+     - Efecto
+     - Clase de cambio (§7.3)
+   * - Especificación de procesamiento (BR-55, 1)
+     - ``C-04`` (traducción técnica); traducciones por propósito (:doc:`capacidades </analysis/capabilities>`, §14.2)
+     - El propósito de una traducción entra entre los «atributos que afectan al resultado», que la regla ya fija «por operación»
+     - Refinamiento: mismo identificador (no admite casos nuevos; concreta uno previsto)
+   * - Reutilización (BR-55, 4)
+     - ``G-06``, ``E-04``
+     - Una traducción con otro propósito no es reutilizable en lugar de la pedida
+     - Consecuencia del refinamiento anterior
+   * - Operaciones sobre un resultado (BR-52)
+     - ``B-06``, ``C-08``, ``E-09``, ``F-05``
+     - Ya cubre exportar cualquier resultado; la omisión está en UC-34, no en la regla
+     - Sin cambio
+   * - Resultado de un job (BR-29)
+     - ``E-08``, ``G-03``
+     - Los resultados derivados son resultados de su job (reclamación); el alcance de UC-25 sobre ellos está por aclarar (BRF-12 sigue abierto)
+     - Sin cambio
+   * - Propuesta sin identificador: conservar la revisión anterior
+     - ``B-05``, ``B-08``, ``C-06``, ``G-07``
+     - Hoy es criterio de aceptación de UC-33 (4) y UC-34 (4); si se quiere que valga para todo resultado derivado editable, sería una regla de conducta nueva
+     - Regla nueva (decisión del Responsable)
+   * - Propuesta sin identificador: una traducción no sustituye a otra de distinto propósito
+     - ``C-04``, ``E-03``, ``E-10``
+     - Directiva derivable de BR-55 refinada; solo sería regla propia si el Responsable quiere enunciarla aparte
+     - Ninguna mientras se exprese en BR-55
+   * - Exclusión de la clonación de voz
+     - ``E-03``
+     - Ya es un límite de la visión (§9), no una regla; una voz por hablante elegida o diseñada no la contradice
+     - Sin cambio
+
+**Población tras esta sección:** 55 reglas, 0 propuestas con identificador, 2 propuestas sin identificador.
