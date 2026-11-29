@@ -5,7 +5,7 @@ Matriz de cumplimiento
 ======================
 
 :Responsabilidad: reconciliar, obligación por obligación, el cumplimiento de las instrucciones operativas del Responsable y derivar de ellas el estado de cada ámbito.
-:Estado: autoridad persistente. Creada en la instrucción 1.1.0 como matriz de la 1.0.0 por ámbitos (``succession/compliance-1-0-0.md``) y convertida en la 1.1.1 en esta autoridad única: inventario de obligaciones de todas las instrucciones y vista por ámbitos generada. En la 1.2.0 (§77 a §81) su unidad pasó de apartado a obligación individual; en la 1.2.1 (§9, §10 y §87 a §96) se añadieron los cambios autorizados, la vigencia, los criterios de aceptación y la clasificación de lo que falta. En la fase 2 de la 1.2.1 se fijaron los veredictos de la 1.2.0 que dependían del trabajo de esa ejecución, se añadieron las obligaciones de la 1.2.1 y el verificador pasó a leer la matriz en Markdown o en RST. En la 1.3.0 (§104 a §109) se añadieron sus obligaciones con el mismo método, se reconciliaron de forma focalizada las obligaciones históricas afectadas por la reorganización y los incumplimientos pasaron a registrar acción preventiva, estado de resolución y aplicabilidad actual (§5.3). En la 1.4.0 (§176 a §178) se añadieron sus obligaciones con el mismo método, agrupando los apartados que solo reiteran o precisan otros (§2), y se reconciliaron de forma focalizada las obligaciones de visión, negocio, interesados, dominio, RST, Mermaid, FFmpeg, reutilización y agentes, con dos cambios autorizados nuevos (AC-07 y AC-08). Se mantiene con cada instrucción; no se crea una matriz por instrucción. Última comprobación: 2026-11-28, sobre ``261d966`` de la rama de trabajo de la 1.4.0 (``analysis/product-vision-and-domain``) más esta reconciliación.
+:Estado: autoridad persistente. Creada en la instrucción 1.1.0 como matriz de la 1.0.0 por ámbitos (``succession/compliance-1-0-0.md``) y convertida en la 1.1.1 en esta autoridad única: inventario de obligaciones de todas las instrucciones y vista por ámbitos generada. En la 1.2.0 (§77 a §81) su unidad pasó de apartado a obligación individual; en la 1.2.1 (§9, §10 y §87 a §96) se añadieron los cambios autorizados, la vigencia, los criterios de aceptación y la clasificación de lo que falta. En la fase 2 de la 1.2.1 se fijaron los veredictos de la 1.2.0 que dependían del trabajo de esa ejecución, se añadieron las obligaciones de la 1.2.1 y el verificador pasó a leer la matriz en Markdown o en RST. En la 1.3.0 (§104 a §109) se añadieron sus obligaciones con el mismo método, se reconciliaron de forma focalizada las obligaciones históricas afectadas por la reorganización y los incumplimientos pasaron a registrar acción preventiva, estado de resolución y aplicabilidad actual (§5.3). En la 1.4.0 (§176 a §178) se añadieron sus obligaciones con el mismo método, agrupando los apartados que solo reiteran o precisan otros (§2), y se reconciliaron de forma focalizada las obligaciones de visión, negocio, interesados, dominio, RST, Mermaid, FFmpeg, reutilización y agentes, con dos cambios autorizados nuevos (AC-07 y AC-08). Se mantiene con cada instrucción; no se crea una matriz por instrucción. Última comprobación: 2026-11-29, sobre ``1aa5cc4`` de la rama de trabajo de la 1.4.0 (``analysis/product-vision-and-domain``) más la reconciliación de la reverificación independiente; las filas de cierre se completan con la configuración examinada.
 :Procedencia de las obligaciones: el texto de cada instrucción entregado por el Responsable. Cada obligación conserva la sección de la que procede; no se usa ningún registro de conversaciones y no se inventa contenido que no esté en el texto. Un cambio autorizado (§4.2) procede del texto de una instrucción o de una orden del Responsable que una instrucción posterior o un documento versionado registra; la matriz cita esa fuente.
 :Verificación: ``tools/governance/check_compliance.py``, que lee esta matriz en Markdown o en RST con los lectores comunes, comprueba identificadores, columnas, estados, evidencia, clasificación de lo que falta, población declarada, correspondencia, cambios autorizados, criterios y registros de incumplimiento (§5.3), y regenera la vista por ámbitos y las métricas (§2 y §3). Es una comprobación estructural: **no sustituye la auditoría semántica**; no comprueba que una fila sea una obligación individual ni que su estado corresponda a la evidencia.
 
@@ -259,8 +259,8 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Trazabilidad
      - 10
      - 10
-     - 8
-     - 2
+     - 9
+     - 1
      - 0
      - 0
      - ``PARTIAL``
@@ -275,8 +275,8 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Arquitectura documental
      - 59
      - 59
-     - 57
-     - 2
+     - 58
+     - 1
      - 0
      - 0
      - ``PARTIAL``
@@ -411,8 +411,8 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Productos de trabajo
      - 33
      - 33
-     - 31
-     - 2
+     - 32
+     - 1
      - 0
      - 0
      - ``PARTIAL``
@@ -575,8 +575,8 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - 1.4.0
      - 157
-     - 128
-     - 10
+     - 131
+     - 7
      - 14
      - 0
      - 4
@@ -584,8 +584,8 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - Total
      - 846
-     - 740
-     - 34
+     - 743
+     - 31
      - 15
      - 1
      - 51
@@ -607,8 +607,8 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - ``NOT_APPLICABLE``
    * - Vigente sin cambios
      - 834
-     - 732
-     - 34
+     - 735
+     - 31
      - 15
      - 1
      - 48
@@ -675,8 +675,8 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - Implícitos, uno por obligación (815 obligaciones)
      - 815
-     - 730
-     - 14
+     - 733
+     - 11
      - 15
      - 1
      - 51
@@ -684,8 +684,8 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - Total
      - 890
-     - 779
-     - 18
+     - 782
+     - 15
      - 36
      - 1
      - 51
@@ -6920,9 +6920,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Obligación
      - Relaciones prioritarias con origen, destino, significado, dirección, justificación, evidencia y estado, reutilizando las relaciones semánticas y sin relaciones por coincidencia textual
      - Trazabilidad
-     - ``PARTIAL``
-     - :doc:`trazabilidad </requirements/traceability>`, §8 (``713059e``): las trece relaciones por tipo con sus siete elementos
-     - Pendiente de la instrucción actual: las filas «Capacidades y procesos» y «Procesos y conceptos» del §8 dicen «No declarada», pero la integración posterior las declara (:doc:`procesos </analysis/processes>`, §2, columna «Capacidades»; contratos de concepto, campo «Contexto»); reconciliar la trazabilidad con esas autoridades
+     - ``SATISFIED``
+     - :doc:`trazabilidad </requirements/traceability>`, §8 (``713059e``, reconciliada en ``055a07a`` tras la auditoría QA140-01): las trece relaciones por tipo con origen, destino, significado, dirección, justificación, evidencia y estado; «Capacidades y procesos» y «Procesos y conceptos» declaradas por :doc:`procesos </analysis/processes>`, §2, y los contratos de concepto
+     - —
    * - I140-114
      - 1.4.0, §114
      - Obligación
@@ -7024,9 +7024,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Actividad
      - Inventariar los diagramas (ubicación, identidad, propósito, autoridad, tipo, nivel, elementos, relaciones, estado, consumidores, fuente, disposición) sin suponer que todos son UML
      - Arquitectura documental
-     - ``PARTIAL``
-     - Población real 22 (19 sustituidos y 3 rehechos por el análisis: :doc:`estrategia documental </engineering/documentation-strategy>`, §24); el inventario por diagrama con sus campos y las divergencias no corregidas constan solo en los hallazgos del agente, fuera del repositorio
-     - Pendiente de la instrucción actual: asentar en la estrategia documental, §24, el inventario de los 22 diagramas y las divergencias registradas y no corregidas (dependencias de la Parte 1 frente al código, contratos de la Parte 1, ciclo de vida del análisis §13.13)
+     - ``SATISFIED``
+     - Población real 22: 19 sustituidos y 3 rehechos por el análisis, con el inventario por diagrama (ubicación, representación real, disposición) y las divergencias registradas y no corregidas en la :doc:`estrategia documental </engineering/documentation-strategy>`, §24 (``8a42e76``)
+     - —
    * - I140-134
      - 1.4.0, §134
      - Restricción
@@ -7256,9 +7256,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Obligación
      - Corregir los defectos de los contratos que afecten la actividad actual sin otra auditoría general
      - Productos de trabajo
-     - ``PARTIAL``
-     - :doc:`modelo de productos </knowledge-base/methodology/work-product-model>`, §11 y §12.1 a §12.3 corregidos con la población real (``e03fb43``)
-     - Pendiente de la instrucción actual: el mismo modelo sigue describiendo el requisito de stakeholder como inexistente o con ejemplo sintético (§2, §5, §21, §23, §24 y §26), contradicho por el catálogo de la 1.4.0
+     - ``SATISFIED``
+     - :doc:`modelo de productos </knowledge-base/methodology/work-product-model>`, §11 y §12.1 a §12.3 con la población real (``e03fb43``); §2, §5, §8, §19.1, §21, §23, §24, §26 y §27.3 actualizados (``cbfb554``, ``57de198``): requisito de stakeholder cualificado con ejemplos y premisa de elicitación no cumplida declarada
+     - —
    * - I140-174
      - 1.4.0, §174
      - Restricción
@@ -9539,4 +9539,4 @@ Recalculadas el 2026-11-28 sobre ``3dcf0c4``; las referencias son las del §18 d
    * - Instrucción 1.3.0 (reconciliación de obligaciones)
      - Sobre ``d1e0363`` (rama de trabajo, con los cuatro frentes de preparación, el traslado y los seis lotes integrados). §104 a §109: 157 apartados, 144 obligaciones (``I130-…``), 9 apartados sin fila y 9 reiterados (§5.1), con veredictos sobre los artefactos de ``d1e0363``; las que dependen del cierre (auditoría integral, clon limpio, verificación final, publicación, cierre de ramas, registro de ejecuciones, plan de continuidad y respuesta final) y las que evalúan esta reconciliación, aún no integrada, quedan ``PENDING`` o ``PARTIAL``. Reconciliación focalizada (§104), sin revisar de nuevo los 545 registros: I121-135 pasa a ``SATISFIED`` (publicación de la 1.2.1 asentada en ``6dfd8ae``, §105); AC-05 (reutilización, §38) y AC-06 (traslado y conversión, §50) registran como cambiadas después de su ejecución I121-85 e I120-05j; AC-02 cita la confirmación de la 1.3.0, §9; I120-14 e I120-128 citan el nuevo HTTP 403; I110-70 y su criterio, el recuento de metadatos en RST; I121-99, DN-08 resuelta; I110-03b sigue ``PENDING`` con la propuesta de criterio terminológico (§108); I121-89 e I121-94 reclasifican lo que falta (I111-90 no se divide porque no afecta al trabajo actual, §107; el análisis queda fuera del alcance, §156); las identidades I100-03a, I100-03b, I110-03a, I110-03b e I111-04 añaden las procedencias de la 1.2.1, §5, y la 1.3.0, §4. §106: el §5.3 pasa a ser tabla verificada con acción preventiva, estado de resolución y aplicabilidad actual, e incorpora I121-30, que faltaba; I111-89b, I120-05a e I121-30 quedan «Resuelto» sin cambiar su veredicto, e I100-33 «Abierto»
    * - Instrucción 1.4.0 (reconciliación de obligaciones)
-     - Sobre ``261d966`` (rama ``analysis/product-vision-and-domain``, con los seis frentes de agentes integrados y Mermaid retirado). §176 a §178: 233 apartados, 157 obligaciones (``I140-…``), 36 apartados sin fila y 48 reiterados (§5.1); los cierres pendientes quedan ``PENDING`` con la condición exacta; la validación nativa en Windows de la ubicación de FFmpeg es ``PARTIAL`` por bloqueo real del entorno. Reconciliación focalizada: I100-23, I100-28, I100-29 e I100-44 pasan a ``SATISFIED`` con el análisis de la 1.4.0 y sus criterios; I100-46 pasa de ``PENDING`` a ``PARTIAL``; I100-38, I100-42, I100-43 e I100-45 reducen lo pendiente; evidencia actualizada en I100-03a, I100-27, I100-49, I100-50, I100-66, I110-38, I121-43, I121-94, I130-54, I130-80, I130-91, I130-92 e I130-117 (``.md`` de ``doc/``: 59 → 0; Mermaid: 22 → 0; build de FFmpeg fuera del árbol; decisión §27.3 resuelta). Cambios autorizados: AC-07 (sustitución de la conservación de Mermaid) y AC-08 (RST único y retirada de MyST); AC-02 a AC-05 citan su confirmación en la 1.4.0. Incumplimientos: los históricos se conservan con su aplicabilidad actualizada; nuevo I140-158 (colisión de ADR-0039 entre dos frentes), corregido y abierto hasta su acción preventiva. La identidad del §7 se añade a las procedencias de I100-03a, I100-03b, I110-03a, I110-03b e I111-04
+     - Sobre ``261d966`` (rama ``analysis/product-vision-and-domain``, con los seis frentes de agentes integrados y Mermaid retirado). §176 a §178: 233 apartados, 157 obligaciones (``I140-…``), 36 apartados sin fila y 48 reiterados (§5.1); los cierres pendientes quedan ``PENDING`` con la condición exacta; la validación nativa en Windows de la ubicación de FFmpeg es ``PARTIAL`` por bloqueo real del entorno. Reconciliación focalizada: I100-23, I100-28, I100-29 e I100-44 pasan a ``SATISFIED`` con el análisis de la 1.4.0 y sus criterios; I100-46 pasa de ``PENDING`` a ``PARTIAL``; I100-38, I100-42, I100-43 e I100-45 reducen lo pendiente; evidencia actualizada en I100-03a, I100-27, I100-49, I100-50, I100-66, I110-38, I121-43, I121-94, I130-54, I130-80, I130-91, I130-92 e I130-117 (``.md`` de ``doc/``: 59 → 0; Mermaid: 22 → 0; build de FFmpeg fuera del árbol; decisión §27.3 resuelta). Cambios autorizados: AC-07 (sustitución de la conservación de Mermaid) y AC-08 (RST único y retirada de MyST); AC-02 a AC-05 citan su confirmación en la 1.4.0. Incumplimientos: los históricos se conservan con su aplicabilidad actualizada; nuevo I140-158 (colisión de ADR-0039 entre dos frentes), corregido y resuelto con su acción preventiva (coordinación de agentes, §5). La identidad del §7 se añade a las procedencias de I100-03a, I100-03b, I110-03a, I110-03b e I111-04

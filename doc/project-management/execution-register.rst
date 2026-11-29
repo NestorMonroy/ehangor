@@ -967,3 +967,96 @@ Agente de verificación independiente sobre ``ac02892``: QA130-02 a QA130-05 y Q
    * - RQA130-08
      - La determinación sobre la 1.4.0 exageraba las plantillas disponibles y no decía que depende del clon limpio y de la publicación
      - Plan de continuidad, §12.3, corregido
+
+.. _project-management-execution-register-10-auditoria-de-la-1-4-0:
+
+10. Auditoría independiente de la 1.4.0 (§188 a §192)
+-----------------------------------------------------
+
+Agente de verificación independiente, sin participación en la producción, sobre ``ad90989`` (solo lectura): auditoría metodológica de la visión, el análisis estratégico, los interesados y necesidades, los objetivos, el modelo de negocio, el contexto, los procesos, las capacidades, el modelo conceptual, el diccionario, el comportamiento, las reglas, los BReq, los StReq y la trazabilidad, con las preguntas del §189; auditoría documental y técnica (§190) y de alcance (§216). Veredicto: metodológico conforme con defectos; documental y técnico conforme; alcance conforme. Decisiones comerciales del §49 y D-25 a D-28 intactas; Project y Collection no se imponen; el §225 tiene disposición explícita. Siete verificaciones con código 0 (1180 recogidas, 1164 satisfactorias, 16 deseleccionadas).
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Hallazgo
+     - Clase y severidad
+     - Problema
+     - Corrección
+   * - QA140-01
+     - Inconsistencia de referencia; alta
+     - La trazabilidad, §8 a §10, describía el estado previo a la integración (cobertura, relaciones, condición del modelo conceptual)
+     - ``055a07a``: reconciliada con las autoridades integradas
+   * - QA140-02
+     - Brecha de justificación; media
+     - Una alternativa propuesta al Responsable (NEED-07 con OBJ-01) se aplicó en la tabla de relaciones como decidida
+     - ``9f8b415`` (visión y necesidades): NEED-07 vuelve a OBJ-05 y la alternativa queda como decisión pendiente
+   * - QA140-03
+     - Inconsistencia de referencia; media
+     - El diccionario mantenía abiertas divergencias ya aplicadas (DV-11, DV-13, DV-14) y ambigüedades A-06 y A-10
+     - ``5f0c176``
+   * - QA140-04
+     - Defecto semántico; media
+     - El diagrama de resultados y organización afirmaba pertenencia única a una colección, pendiente en RC-24 y Q1
+     - ``fd1263c``: extremos pendientes sin multiplicidad; RC-10 pendiente
+   * - QA140-05, 06, 08, 09
+     - Inconsistencia de referencia o mejora; baja
+     - Alcance implementado en la visión, §1; referencia a la visión, §12; criterios de la 1.0 reescritos sin registrarlo; posicionamiento con un mecanismo
+     - ``9f8b415``
+   * - QA140-07
+     - Incumplimiento parcial (§130); media-baja
+     - Lectura permanente de Markdown en lectores, verificadores y *fixtures*
+     - ``88c328e`` y ``f91ce48``: solo se leen enlaces y anclas de ``README.md``
+   * - QA140-10
+     - Mejora opcional
+     - Borde discontinuo de los candidatos descrito y no dibujado
+     - ``fd1263c``
+   * - QA140-11
+     - Brecha de justificación; baja
+     - El catálogo de StReq aplicó la alternativa (b) del §27.3 sin su premisa de elicitación
+     - ``57de198`` y ``cbfb554``: premisa no cumplida declarada
+   * - QA140-12
+     - Bloqueo externo; informativo
+     - La build gestionada de FFmpeg (win64) no se ejecuta en Linux
+     - Limitación declarada en ADR-0039; sin corrección posible en el entorno
+
+.. _project-management-execution-register-10-1-reverificacion:
+
+10.1 Reverificación (§166, §191)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El mismo agente sobre ``1aa5cc4``: QA140-01 a QA140-11 resueltos; matriz de cumplimiento sin estados ``SATISFIED`` sin evidencia; sin regresiones de identificadores entre visión, interesados y necesidades, objetivos, BReq, StReq y trazabilidad; ``develop`` y ``main`` intactas; siete verificaciones con código 0 (1158 recogidas, 1142 satisfactorias, 16 deseleccionadas: 23 pruebas de lectura de Markdown retiradas con ``88c328e``). Hallazgos nuevos, corregidos en el commit que sigue a ``1aa5cc4``:
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Hallazgo
+     - Clase y severidad
+     - Problema
+     - Corrección
+   * - RQA140-01
+     - Evidencia insuficiente; media
+     - I140-112, I140-133 e I140-173 en ``PARTIAL`` con su pendiente ya hecho; I140-180 con evidencia antigua
+     - Filas actualizadas
+   * - RQA140-02
+     - Inconsistencia; baja
+     - Cabecera de la matriz sobre ``261d966``; línea de cierre que daba I140-158 por abierto
+     - Corregidas
+   * - RQA140-03
+     - Inconsistencia; baja
+     - El plan de continuidad, §13.1, listaba como pendiente la lectura de Markdown ya retirada
+     - Corregido; en su lugar, la falta de verificador de los enlaces de ``third_party/ffmpeg/SOURCE.md`` (RQA140-06)
+   * - RQA140-04
+     - Brecha de justificación; media-baja
+     - La determinación sobre la 1.5.0 daba UC-01 a UC-32 como independientes de decisiones pendientes
+     - Reformulada: UC-01 a UC-31 con las dependencias condicionadas que quedan (BRF-01, BRF-03; UC-32 depende de D-27)
+   * - RQA140-05
+     - Inconsistencia; baja
+     - El catálogo de StReq clasificaba NEED-02 como declarada
+     - Corregido: observada
+   * - RQA140-06
+     - Mejora; baja
+     - Ningún verificador examina los enlaces de ``third_party/ffmpeg/SOURCE.md``
+     - Registrado como pendiente en el plan de continuidad, §13.1; no se crea un verificador nuevo (proporcionalidad, §175)
+
