@@ -1925,7 +1925,7 @@ Archivos: **279**.
      - Índice
      - reStructuredText
      - No declarado en la cabecera
-     - ``README.md``, ``tests/tools/documentation/test_check_links.py``, ``tests/tools/documentation/test_document_disposition.py``, ``tests/tools/documentation/test_rst_standard.py``
+     - ``README.md``, ``tests/tools/documentation/test_check_links.py``, ``tests/tools/documentation/test_document_disposition.py``, ``tests/tools/documentation/test_document_readers.py``, ``tests/tools/documentation/test_rst_standard.py``
      - 2
      - 9
      - ``UPDATE``
@@ -3031,7 +3031,7 @@ Archivos: **279**.
      - Canónica
      - reStructuredText
      - No declarado en la cabecera
-     - ``tests/tools/requirements/test_rst_negative_cases.py``
+     - —
      - 49
      - 10
      - ``MOVE``
@@ -3255,7 +3255,7 @@ Archivos: **279**.
      - Canónica
      - reStructuredText
      - Establecida en la instrucción ehangor 1.0.0 (§35, §54 a §57)
-     - ``tests/tools/requirements/test_markdown_rst_equivalence.py``
+     - ``tests/tools/requirements/test_rst_fixture_representation.py``
      - 7
      - 30
      - ``MOVE``
@@ -3269,7 +3269,7 @@ Archivos: **279**.
      - Canónica
      - reStructuredText
      - No declarado en la cabecera
-     - ``tests/tools/requirements/fixtures/rst/README.md``
+     - ``tests/tools/requirements/fixtures/rst/README.md``, ``tests/tools/requirements/test_check_requirements_model.py``
      - 11
      - 49
      - ``MOVE``

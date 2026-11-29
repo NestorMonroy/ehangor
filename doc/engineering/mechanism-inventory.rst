@@ -268,7 +268,7 @@ Un mismo mecanismo puede ser script, ofrecer un comando, actuar como verificador
      - Pruebas
      - M (pytest)
 
-Módulos de apoyo: ``tests/real_environment_guard.py`` y ``tests/doubles/`` (en ``cf43cf5``); ``tools/documentation/layout.py``, ``tools/documentation/anchors.py``, ``tools/documentation/generated_sections.py`` y ``tests/populations.py`` (nuevos en la 1.2.0); ``tools/documentation/document_structure.py``, ``markdown_reader.py``, ``rst_reader.py``, ``source_documents.py``, ``tools/requirements/decision_register.py``, ``iteration_plan.py`` (1.2.1, ingeniería) y ``tools/governance/compliance_vocabulary.py``, ``compliance_changes.py``, ``compliance_criteria.py``, ``compliance_metrics.py`` (1.2.1, obligaciones; los importa V3); ``tools/documentation/diagrams/plantuml.py`` (1.3.0, diagramas; lo importan D5 y D6) y ``tools/documentation/rst_standard.py`` (1.3.0; lo importa D3).
+Módulos de apoyo: ``tests/real_environment_guard.py`` y ``tests/doubles/`` (en ``cf43cf5``); ``tools/documentation/layout.py``, ``tools/documentation/anchors.py``, ``tools/documentation/generated_sections.py`` y ``tests/populations.py`` (nuevos en la 1.2.0); ``tools/documentation/document_structure.py``, ``markdown_reader.py`` (retirado en la 1.4.0, §15.9), ``rst_reader.py``, ``source_documents.py``, ``readme_reader.py`` (1.4.0; lo importa D3), ``tools/requirements/decision_register.py``, ``iteration_plan.py`` (1.2.1, ingeniería) y ``tools/governance/compliance_vocabulary.py``, ``compliance_changes.py``, ``compliance_criteria.py``, ``compliance_metrics.py`` (1.2.1, obligaciones; los importa V3); ``tools/documentation/diagrams/plantuml.py`` (1.3.0, diagramas; lo importan D5 y D6) y ``tools/documentation/rst_standard.py`` (1.3.0; lo importa D3).
 
 .. _engineering-mechanism-inventory-4-matriz-de-contratos-34:
 
@@ -1321,9 +1321,9 @@ Las pruebas del producto no cambiaron: la población ``product`` tiene 561 prueb
      - Una constante; las rutas canónicas son relativas a ella
    * - Resolución de artefacto y lectura
      - ``source_documents.py``
-     - Un artefacto se nombra sin sufijo y se resuelve a un solo documento ``.md`` o ``.rst``; en los dos formatos, o solo con un sufijo no reconocido, rehúsa (``UnresolvedSourceError``)
+     - Un artefacto se nombra sin sufijo y se resuelve a su documento ``.rst``; si solo existe con otro sufijo (``.md`` incluido desde la 1.4.0), rehúsa (``UnresolvedSourceError``)
    * - Interpretación de formato
-     - ``markdown_reader.py``, ``rst_reader.py``
+     - ``rst_reader.py`` (documentos); ``readme_reader.py`` (enlaces y anclas de ``README.md``, 1.4.0); hasta la 1.4.0 también ``markdown_reader.py``
      - Producen ``DocumentStructure``; un documento que no se puede interpretar lanza ``InterpretationError`` (veredicto 2)
    * - Representación estructurada
      - ``document_structure.py``
@@ -1482,7 +1482,7 @@ Diferencial sobre ``docs/source`` (2026-11-28, ``267451a`` frente al árbol de e
 12.4 Límites declarados
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-- El lector Markdown interpreta el subconjunto que fija el contrato del verificador (encabezados ATX, lista de cabecera, listas en la columna 0, tablas con barras, marcas HTML), no CommonMark ni MyST; la construcción interpreta lo publicado. Una tabla Markdown es inválida solo si su separador no tiene tantas celdas como el encabezado (regla de GitHub): ``SUP-U06`` de ``requirements/supplementary-specification.md`` tiene una celda de más, que GitHub descarta y el verificador conserva.
+- (Hasta la 1.4.0; retirado, §15.9.) El lector Markdown interpretaba el subconjunto que fija el contrato del verificador (encabezados ATX, lista de cabecera, listas en la columna 0, tablas con barras, marcas HTML), no CommonMark ni MyST; la construcción interpreta lo publicado. Una tabla Markdown es inválida solo si su separador no tiene tantas celdas como el encabezado (regla de GitHub): ``SUP-U06`` de ``requirements/supplementary-specification.md`` tiene una celda de más, que GitHub descarta y el verificador conserva.
 - El lector RST usa docutils con sustitutos de ``toctree``, ``glossary``, ``code-block``, ``literalinclude``, ``only`` y de los roles ``ref``, ``doc``, ``term``: conserva el destino, no lo resuelve. Cualquier otra directiva o rol, y todo aviso de docutils, rehúsa.
 - La marca de estado de un flujo en RST es un literal (:literal:`\`\`[estado: …]\`\``); con comillas simples es una referencia de título y no cuenta (prueba negativa). Es una decisión de representación que el estándar RST (§7, R14) aún no fija con esa precisión: dependencia anotada para la revisión normativa.
 - Condiciones del estándar RST: el lector acepta cualquier forma válida de docutils; desde la 1.3.0, D3 (con ``rst_standard.py``) comprueba en cada documento propio en RST la parte automática de R1, R2, R3, R6 y R15 (§15.2). Lo que no admite criterio automático (campos por familia, estabilidad de la etiqueta al mover, tablas de catálogo fuera de marcas, números citados) queda en revisión o en la comparación de la conversión.
@@ -1920,7 +1920,7 @@ Orden de un lote (sobre la raíz futura): ``uv run python -m tools.documentation
 
 No se retiró en la 1.3.0.
 
-**Retirada (1.4.0, §125 a §131).** Las 58 fuentes de terceros salen de la raíz documental a ``reference-material/`` (ADR-0040) y ``succession/predecessor-inventory`` se convierte a RST: ningún documento de la construcción está en Markdown. Se retiran la extensión y su configuración de ``conf.py`` (con el filtro de avisos de terceros), ``myst-parser`` y ``mdit-py-plugins`` de ``pyproject.toml`` y ``uv.lock``, ``myst-parser`` de ``run_checks.TOOLS``, D8 y D9 con sus pruebas, la lectura de ``{toctree}`` de MyST en ``check_toctree``, las etiquetas ``(x)=`` y la raíz mixta en el lector Markdown y en ``check_links``, la clasificación de terceros (``layout.THIRD_PARTY_MATERIAL``, sustituida por ``REFERENCE_MATERIAL`` fuera de la raíz) y la conversión ``CONVERT`` de ``document_disposition``. Las pruebas de construcción y de diagramas se escriben en RST. ``check_links`` rechaza un ``.md`` dentro de la raíz documental. Se conservan, con responsabilidad vigente: el lector Markdown y ``anchors.py`` (``README.md`` y ``third_party/``), ``markdown-it-py`` (dependencia de ``rich``, no de MyST) y el gancho ``source-read`` de Mermaid (sin entrada; su retirada es de la responsabilidad de Mermaid). La lectura de Markdown de los verificadores de requisitos y de cumplimiento sigue ejercida solo por sus pruebas (propuesta en la :ref:`estrategia documental, §23 <engineering-documentation-strategy-23-formato-unico-rst-y-retirada-de-myst-1-4-0>`).
+**Retirada (1.4.0, §125 a §131).** Las 58 fuentes de terceros salen de la raíz documental a ``reference-material/`` (ADR-0040) y ``succession/predecessor-inventory`` se convierte a RST: ningún documento de la construcción está en Markdown. Se retiran la extensión y su configuración de ``conf.py`` (con el filtro de avisos de terceros), ``myst-parser`` y ``mdit-py-plugins`` de ``pyproject.toml`` y ``uv.lock``, ``myst-parser`` de ``run_checks.TOOLS``, D8 y D9 con sus pruebas, la lectura de ``{toctree}`` de MyST en ``check_toctree``, las etiquetas ``(x)=`` y la raíz mixta en el lector Markdown y en ``check_links``, la clasificación de terceros (``layout.THIRD_PARTY_MATERIAL``, sustituida por ``REFERENCE_MATERIAL`` fuera de la raíz) y la conversión ``CONVERT`` de ``document_disposition``. Las pruebas de construcción y de diagramas se escriben en RST. ``check_links`` rechaza un ``.md`` dentro de la raíz documental. Se conservaron, con responsabilidad vigente: el lector Markdown y ``anchors.py`` (``README.md`` y ``third_party/``), ``markdown-it-py`` (dependencia de ``rich``, no de MyST) y el gancho ``source-read`` de Mermaid (sin entrada; su retirada es de la responsabilidad de Mermaid). La lectura de Markdown de los verificadores de requisitos y de cumplimiento se retiró después, en la misma instrucción (§15.9).
 
 15.7 Separación de ``iteration_plan.py`` y ``decision_register.py`` (§100)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1932,3 +1932,86 @@ No es necesaria por la conversión: los dos módulos leen la estructura común (
 
 D8 y D9 convirtieron y compararon los seis lotes (estrategia documental, §22). La auditoría independiente del lote F (F-01) y la de los lotes A a C (AUD-ABC-01) encontraron que un literal dentro de una negrita, escrito como texto de la negrita porque RST no anida marcas, perdía su forma en el sitio: la transformación tipográfica de Sphinx cambiaba ``--`` por una raya. ``compare_conversion`` no lo detectaba porque compara la fuente, no la página. D8 escapa desde ``0b96773`` las rayas, los puntos suspensivos y las comillas rectas de esos literales (prueba ``test_inline_code_inside_bold_keeps_its_dashes_on_the_site``; sin el escape falla). Se acepta como límite declarado que 113 literales anidados en negrita, cursiva o el texto de un enlace (54 en los lotes A a C y 59 en el F, contados por las auditorías en el HTML) pierdan su **formato** de código sin perder texto. **Recuperado en la 1.4.0 (§131):** recontados sobre el Markdown anterior a cada lote (``git show <lote>^``, analizador de MyST antes de retirarlo), había 231 contenedores con literal anidado: 188 negritas o cursivas y 43 textos de enlace. 148 negritas o cursivas recuperan el formato de código partiendo la marca alrededor del literal (estándar RST, §6.1). Quedan 40: 39 títulos de flujo de casos de uso (``**AN. …**`` seguido del literal ``[estado: …]``), que el modelo de requisitos lee como una sola negrita seguida de la marca (``requirements_sources.flow_state``, R14), y 1 en ``execution-register.rst``, fuera de la autoridad de la 1.4.0 (propuesta). Los 43 enlaces cuyo texto entero era un literal (nombres de archivos de evidencia, sin caracteres tipográficos) siguen como texto del enlace: un rol no admite texto literal. Medición en el sitio con E5 (``tools/experiments/technical_literals.py``): 0 literales que falten y 0 alteraciones significativas (antes 2: los apóstrofos de dos títulos de terceros); 8 negritas de títulos de flujo conservan caracteres escapados (antes 16), publicados sin alterar; :download:`evidencia </quality/experiments/technical-literals.json>`. **Disposición de D8 y D9 (coordinación, 1.3.0): ``PRESERVE``.** No queda documentación canónica propia en Markdown, pero se conservan porque (1) la verificación automática de R14 al convertir es ``compare_conversion`` (estándar RST, §16); (2) cualquier Markdown propio que llegue después (por ejemplo, si se decide convertir ``succession/predecessor-inventory.md``) necesita el mismo convertidor cualificado y su comparación, y reconstruirlos costaría más que mantenerlos; (3) tienen pruebas propias (37) y no dependen de referencias externas, por lo que su coste de mantenimiento es acotado. No es el caso de I2, cuya responsabilidad terminó (§15.3). Se retirarán si una instrucción posterior declara cerrada toda conversión. **Disposición 1.4.0: ``REMOVE``.** La 1.4.0 convirtió el último Markdown propio (``predecessor-inventory``, con D8 y D9 antes de retirarlos) y fija RST como único formato de la raíz documental, comprobado por ``check_links`` (R16 del estándar RST). Las razones de la 1.3.0 dejan de valer: (1) sin Markdown que convertir, R14 no tiene conversión que verificar; (2) no puede llegar Markdown propio a la raíz; (3) al retirar ``myst-parser``, D8 y D9 dejan de poder ejecutarse. Recuperables con ``git show d4e61aa:tools/documentation/convert_markdown.py``, ``git show d4e61aa:tools/documentation/compare_conversion.py`` y sus pruebas en ``tests/tools/documentation/``.
 
+
+
+.. _engineering-mechanism-inventory-15-9-lectura-de-markdown-retirada-1-4-0-130:
+
+15.9 Lectura de Markdown retirada (1.4.0, §130)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La auditoría de la 1.4.0 (QA140-07) aplicó el §130: no se conserva un lector Markdown permanente para documentos que ya no existen en la documentación activa. Cada lectura se clasificó por su entrada:
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Lectura
+     - Entrada
+     - Responsabilidad vigente
+     - Disposición
+   * - Enlaces relativos y anclas de encabezados
+     - ``README.md`` (Markdown por convención de la plataforma, fuera de la raíz)
+     - Sí: ``check_links`` comprueba sus enlaces a la documentación con las reglas de GitHub
+     - ``PRESERVE``, reducida a ``tools/documentation/readme_reader.py`` (enlaces y anclas; nada más) con ``anchors.py``
+   * - Enlaces relativos (expresión regular propia)
+     - ``README.md`` y ``third_party/*.md`` en ``document_disposition`` (conteo de referencias entrantes)
+     - Sí: son referentes de la documentación fuera de la raíz; no es un lector de documentos
+     - ``PRESERVE``
+   * - Notación en línea de valores calculados (``markdown_inline``)
+     - Celdas que escriben los generadores (:literal:`\`ruta\``, ``**Total**``) y campos del CSV de la matriz de disposición
+     - Sí: es la notación de datos activos, no de documentos; se escribe siempre en RST
+     - ``PRESERVE``, documentada como notación de valores en ``document_structure.py``
+   * - Lector Markdown de documentos (``markdown_reader.py``: encabezados, metadatos, listas, tablas con barras, marcas en comentarios HTML)
+     - Documentos de la raíz documental, ya inexistentes; solo lo ejercían pruebas
+     - No
+     - ``REMOVE`` (recuperable con ``git show eb93219:tools/documentation/markdown_reader.py``)
+   * - Resolución y población con sufijo ``.md`` (``source_documents``)
+     - Artefactos canónicos de los verificadores de requisitos y de cumplimiento
+     - No
+     - ``REMOVE``: solo ``.rst``; un artefacto que solo existe en Markdown se rehúsa como formato no reconocido (código 2)
+   * - Escritura y lectura de vistas en Markdown (``generated_sections``: tablas con barras, marcas ``<!-- … -->``, ``marked_rows``), ``render_markdown`` y ``capability_markdown``
+     - Documentos de destino Markdown, ya inexistentes
+     - No
+     - ``REMOVE``: las vistas se escriben solo en RST; ``document_disposition`` y ``reference_inventory`` rehúsan (2) un ``--output`` que no sea ``.rst``
+   * - Sufijo ``.md`` de un artefacto que falta en los mensajes (``Sources.display``)
+     - Mensajes de los verificadores
+     - No
+     - Cambia a ``.rst``
+
+**Pruebas.** Se retiraron los 18 archivos del fixture Markdown (``tests/tools/requirements/fixtures/markdown/``: 17 documentos y su ``README.md``) y las pruebas que comparaban los dos formatos o solo describían Markdown; las que probaban comportamiento vigente se reescribieron en RST con las mismas expectativas (solo cambia el sufijo ``.md`` → ``.rst`` de un artefacto que falta):
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Módulo
+     - Casos antes → después
+     - Cambio
+   * - ``tests/tools/requirements/test_check_requirements_model.py``
+     - 71 → 72
+     - 38 pruebas con documentos Markdown en línea reescritas en RST (los 71 casos); 1 nueva: un catálogo en Markdown se rehúsa
+   * - ``test_markdown_rst_equivalence.py`` → ``test_rst_fixture_representation.py``
+     - 15 → 12
+     - Retiradas las comparaciones Markdown-RST (poblaciones iguales, representación equivalente, celdas iguales, vista RST desde fuentes Markdown, parametrización Markdown); sus expectativas (poblaciones exactas, representación, primeras filas de las vistas, escritura determinista) se comprueban sobre el fixture RST; la comparación de raíces se prueba entre dos copias RST
+   * - ``tests/tools/requirements/test_rst_negative_cases.py``
+     - 36 → 20
+     - Retirada la parametrización Markdown de cada caso (los 19 casos RST se conservan) y los dos casos de «dos formatos»; 1 nuevo: un artefacto en Markdown se rehúsa
+   * - ``tests/tools/governance/test_check_compliance.py``
+     - 177 → 172
+     - Matriz mínima en RST; retirados los casos propios de tablas con barras (fila con 4 celdas, separador incompleto; en RST una tabla no uniforme se rehúsa y lo prueba ``test_a_non_uniform_obligation_table_is_refused``) y la comparación de filas entre formatos, sustituida por la lectura de las filas RST; «matriz en los dos formatos» pasa a «matriz en Markdown se rehúsa»
+   * - ``tests/tools/documentation/test_document_readers.py``
+     - 19 → 19
+     - Retiradas las pruebas del lector Markdown; sus casos de marcas repetidas o sin pareja, primer párrafo de un campo y barra en una celda se comprueban en RST; nuevas: un ``.md`` no se lee, resolución solo ``.rst``, lector de ``README.md``
+   * - ``tests/tools/documentation/test_generated_sections.py``
+     - 7 → 6
+     - Escritura, idempotencia y marcas que faltan sobre RST; retiradas ``marked_rows`` y la vista en Markdown; nueva: una vista no se escribe en un ``.md``
+   * - ``test_document_disposition.py``, ``test_reference_inventory.py``, ``test_rst_standard.py``
+     - 19 → 21, 7 → 7, 12 → 12
+     - Vistas leídas del RST escrito; una salida ``.md`` se rehúsa; ``README.md`` no se examina con el estándar RST
+
+**E5 y la búsqueda de equivalentes (§117, §122).** ``tools/experiments/technical_literals.py`` se creó en la 1.4.0 (§131) tras buscar un mecanismo propio o de referencia que comparase los literales de la fuente RST con la página construida:
+
+- Propios: ``check_links`` y ``rst_standard.py`` (D3) examinan la fuente, no el HTML; ``compare_conversion`` (D9, retirado) comparaba representaciones de la fuente y por eso no detectó la raya de los literales anidados (§15.8); ``sphinx-build -W`` no avisa de la transformación tipográfica.
+- Sphinx (``035a07c``): la transformación ``SphinxSmartQuotes`` (``sphinx/transforms/__init__.py``, línea 372) y las opciones ``smartquotes``, ``smartquotes_action`` y ``smartquotes_excludes`` (``sphinx/config.py``, líneas 289 a 291) previenen por configuración; ningún constructor (``sphinx/builders/``: ``linkcheck``, ``text``, ``xml``…) verifica que un literal se publique igual.
+- kaupamex-docs (``8fa9ef9``): ``source/conf.py``, líneas 51 y 52, ``smartquotes_action = 'De'``; Thyrox (``59dfd027b``): la configuración de referencia de podman (``_references/podman-docs/docs/source/conf.py``, líneas 65 y 66, ``smartquotes_action = "qe"``) y los verificadores ``src/verify/check_binary_literal_citations.py`` (cita literal frente al ejecutable) y ``src/verify/check_rst_sintaxis.py`` (sintaxis con el analizador de Sphinx): ninguno compara fuente y sitio.
+- Alternativa de configuración (desactivar o limitar ``smartquotes``): evitaría las rayas, pero cambia las comillas de cita en español, que no son datos, y no verifica nada. Se mantuvo la configuración y se creó el experimento E5, bajo demanda, sin dependencias nuevas (``html.parser`` y ``rst_standard.literal_lines``); evidencia en ``quality/experiments/technical-literals.json``.
