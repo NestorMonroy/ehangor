@@ -5,7 +5,7 @@ Trazabilidad
 ============
 
 :Responsabilidad: navegar de las necesidades a la evidencia y de la evidencia a las necesidades; registrar la completitud del análisis y las solicitudes y hallazgos de la transición.
-:Estado: establecida en la instrucción ehangor 1.0.0 (§35, §54 a §57). La instrucción ehangor 1.4.0 (§111–§115) añade las relaciones prioritarias por tipo (§8), la cobertura (§9) y la información para la reconciliación semántica de la 1.5.0 (§10), y registra como entrada para esa reconciliación las dependencias y contradicciones de los FR y los UC (§11), sin iniciarla. La instrucción ehangor 1.4.1 (§36–§38) añade el contraste individual de sus 56 candidatos funcionales con las autoridades vigentes y la recuperación de los contratos de los casos de uso relacionados (§12), sin crear casos de uso ni modificar especificaciones. La matriz descendente del §3 se **genera** desde las relaciones canónicas (catálogo de BReq, modelo de procesos, modelo de capacidades y especificaciones) con ``uv run python -m tools.requirements.check_requirements_model --write``, y la verificación ``requirements`` falla si un caso de uso no tiene BReq, proceso o capacidad, o si la matriz no coincide.
+:Estado: establecida en la instrucción ehangor 1.0.0 (§35, §54 a §57). La instrucción ehangor 1.4.0 (§111–§115) añade las relaciones prioritarias por tipo (§8), la cobertura (§9) y la información para la reconciliación semántica de la 1.5.0 (§10), y registra como entrada para esa reconciliación las dependencias y contradicciones de los FR y los UC (§11), sin iniciarla. La instrucción ehangor 1.4.1 (§36–§38) añade el contraste individual de sus 56 candidatos funcionales con las autoridades vigentes y la recuperación de los contratos de los casos de uso relacionados (§12), sin crear casos de uso ni modificar especificaciones. La matriz descendente del §3 se **genera** desde las relaciones canónicas (catálogo de BReq, modelo de procesos, modelo de capacidades y especificaciones) con ``uv run python -m tools.requirements.check_requirements_model --write``, y la verificación ``requirements`` falla si un caso de uso no tiene BReq, proceso o capacidad, o si la matriz no coincide. **Ampliada en la 1.4.2** (§124): clases de cobertura de los 56 candidatos, evidencia nueva sin cambio de disposición y propuestas para la 1.5.0 (§13).
 :Fundamento: :doc:`relaciones semánticas </knowledge-base/traceability/semantic-relations>`.
 
 1. Relaciones
@@ -2311,3 +2311,163 @@ Entrada para la reconciliación semántica de la 1.5.0; **ningún caso de uso se
      - Localizar contenido o resultados por lo que dicen (búsqueda entre transcripciones) y consultar la procedencia
      - — (C17, NEED-04)
      - Candidato dentro de C17 (``F-06``, ``F-07``); ya registrado como necesidad insuficientemente cubierta (§11.4)
+
+.. _requirements-traceability-13-candidatos-funcionales-en-la-1-4-2:
+
+13. Candidatos funcionales A-01 a G-08 en la 1.4.2 (§124)
+---------------------------------------------------------
+
+Recuperación de la disposición individual del §12 sin repetir su evaluación (§124 de la instrucción ehangor 1.4.2). Se distinguen siete clases de cobertura dentro de las cuatro disposiciones vigentes, se registra la evidencia nueva que toca a algún candidato con el formato del §162 de esa instrucción y se entregan las propuestas para la 1.5.0. **Ninguna disposición cambia, ningún flujo propuesto se aprueba y ningún caso de uso se modifica.**
+
+.. _requirements-traceability-131-clases-de-cobertura:
+
+13.1 Clases de cobertura
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+La clase se lee del texto del §12.2 («Contraste» y «Corresponde a»); no es una evaluación nueva. *Aceptada*: la cubre un flujo básico de un caso de uso aceptado o una regla aprobada (aunque sea en su orientación). *Mediante propuestas*: solo flujos alternativos propuestos. *Mixta*: aceptada en una parte del alcance y propuesta en otra. *Parcial*: una autoridad aceptada cubre una parte y el resto depende de otra capacidad o de una aclaración de alcance. *Ampliación*: hace falta un flujo, un requisito, un atributo o un formato que hoy no existe en un caso de uso existente.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Clase (§124)
+     - Disposición del §12
+     - Candidatos
+     - Cantidad
+   * - Cobertura vigente aceptada
+     - ``ALREADY_COVERED``
+     - ``A-02``, ``A-04``, ``B-01``, ``C-01``, ``D-01``, ``D-02``, ``D-04``, ``E-01``, ``E-02``, ``E-05``, ``E-09``, ``F-01``, ``G-02``, ``G-03``, ``G-06``, ``G-08``
+     - 16
+   * - Cobertura mixta
+     - ``ALREADY_COVERED``
+     - ``G-05``: aceptada para la obtención (UC-06, flujo básico implementado) y mediante propuestas para el procesamiento (UC-33 A5, UC-37 A3, UC-38 A6)
+     - 1
+   * - Cobertura mediante propuestas
+     - ``ALREADY_COVERED``
+     - ``B-03``, ``B-05``, ``B-06``, ``B-08``, ``C-02``, ``C-06``, ``C-07``, ``D-03``, ``D-06``, ``E-04``, ``E-06``, ``E-07``
+     - 12
+   * - Cobertura parcial
+     - ``EXTENDS_EXISTING``
+     - ``A-06``, ``A-07`` (obtención cubierta; reproducción en C19); ``E-08`` (UC-25 A7 abre con otra aplicación; alcance por aclarar); ``F-04`` (mismo comportamiento que UC-35 A3, otro propósito); ``F-08`` (UC-35 paso 5 cita segmentos; navegación en C19); ``G-04`` (UC-08 y UC-09 muestran cualquier job; tipos y avance por aclarar)
+     - 6
+   * - Ampliación
+     - ``EXTENDS_EXISTING``
+     - ``A-01``, ``A-03``, ``B-02``, ``B-04``, ``C-03``, ``C-04``, ``C-08``, ``E-03``, ``E-10``, ``F-02``, ``F-05``, ``F-07``, ``G-07``
+     - 13
+   * - Contradicción
+     - ``CONFLICT``
+     - Ninguno: la tensión nueva (§13.4) es entre flujos propuestos y una regla, y cualquiera de sus resoluciones cubre el propósito de ``B-08`` y ``E-07``
+     - 0
+   * - Diferimiento
+     - ``DEFERRED``
+     - ``A-05``, ``A-08``, ``B-07``, ``D-05`` (C19, D141-01); ``G-01`` (UC-42, Q4)
+     - 5
+   * - Candidato nuevo
+     - ``NEW_CANDIDATE``
+     - ``C-05`` y ``F-03`` (un mismo candidato funcional; :doc:`capacidades </analysis/capabilities>`, §15.2); ``F-06`` (C17; §15.3)
+     - 3
+
+**Reconciliación:** 16 + 1 + 12 = 29 ``ALREADY_COVERED``; 6 + 13 = 19 ``EXTENDS_EXISTING``; 29 + 19 + 0 + 5 + 3 = 56. La única diferencia con el §12.3 es que ``G-05``, contado allí entre los 17 de flujo básico aceptado, tiene una parte de su alcance cubierta solo por propuestas. ``D-02`` se apoya en la precondición de UC-36 (admite una traducción como entrada); la aceptación de la 2.7.0 nombra el objetivo y el flujo básico, de modo que considerar aceptada la precondición es inferencia.
+
+.. _requirements-traceability-132-evidencia-nueva:
+
+13.2 Evidencia nueva de la 1.4.2
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Candidato
+     - Disposición anterior (1.4.1)
+     - Evidencia nueva
+     - Fundamento
+     - Impacto
+     - Disposición (1.4.2)
+   * - ``F-06``
+     - ``NEW_CANDIDATE``
+     - OGAM (``25ed01f``): índice de texto completo que responde sin vectores; los fragmentos solo los consume el modelo de conversación (hallazgos O-04, O-06 y O-07 del agente ``retrieval``)
+     - Localizar no exige generar (capacidades, §15.3)
+     - Alcance precisado: la generación de respuestas (RAG) queda fuera de ``F-06``
+     - ``NEW_CANDIDATE`` (sin cambio)
+   * - ``C-05``, ``F-03``
+     - ``NEW_CANDIDATE``
+     - Clasificación del §125: configuración reutilizable y resultado derivado; ``Task`` de SmolChat no contiene glosario
+     - Capacidades, §15.2; modelo conceptual, Q16
+     - Dos naturalezas en un mismo candidato
+     - ``NEW_CANDIDATE`` (sin cambio)
+   * - ``B-08``, ``E-07``
+     - ``ALREADY_COVERED`` (propuestas)
+     - Tensión entre UC-33 A7, UC-37 A4 y UC-38 A3 y BR-55 (1)
+     - Revisión o resultado distinto cubren el mismo propósito del Usuario
+     - La forma de la cobertura depende también de Q18
+     - ``ALREADY_COVERED`` (sin cambio)
+   * - ``G-01``
+     - ``DEFERRED``
+     - Los escenarios B y D del §86 se atienden con colección, perfil y dos flujos, sin UC-42 (capacidades, §15.1)
+     - UC-42 sigue candidato
+     - Ninguno sobre el candidato; informa Q4
+     - ``DEFERRED`` (sin cambio)
+   * - ``E-03``
+     - ``EXTENDS_EXISTING``
+     - Un motor de voz de OGAM declara clonación de voz en sus pruebas (hallazgos del agente ``speech``)
+     - La clonación sigue fuera del dominio (visión, §9); la voz por hablante se atiende con voces elegidas o diseñadas
+     - Ninguno
+     - ``EXTENDS_EXISTING`` (sin cambio)
+   * - ``G-08``
+     - ``ALREADY_COVERED``
+     - Residencia de modelos en memoria y descargas de OGAM (agentes ``ogam-resources`` y ``model-acquisition``)
+     - Tener un modelo cargado en memoria no es administrar modelos (UC-39); no hay cobertura por similitud de nombres
+     - Ninguno sobre el candidato
+     - ``ALREADY_COVERED`` (sin cambio)
+   * - ``G-05``
+     - ``ALREADY_COVERED``
+     - Ninguna; relectura del §12.2
+     - Alcance mixto (§13.1)
+     - Clase de cobertura precisada
+     - ``ALREADY_COVERED`` (sin cambio)
+
+Los candidatos de consumo (``A-05`` a ``A-08``, ``B-07``, ``D-05``, ``E-08``, ``F-08``) dependen de D141-01; la investigación de reproducción de la misma ejecución puede informarlos sin cambiar su disposición mientras el Responsable no decida.
+
+.. _requirements-traceability-133-preguntas-del-modelo:
+
+13.3 Preguntas del modelo conceptual relacionadas
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Preparadas en el :ref:`modelo conceptual, §9.1 <analysis-domain-model-91-preparacion-de-q9-a-q18>`: Q9 (``A-01``, ``B-02``, ``C-07``), Q10 (``E-04``, ``E-07``), Q11 (``B-05``, ``B-08``, ``C-06``, ``G-07``), Q12 (``G-01`` y escenarios del §86), Q13 (precondiciones de UC-33 a UC-35, UC-37 y UC-38), Q16 (``C-04``, ``C-05``, ``F-03``), Q17 (candidatos de C19), Q18 (``B-08``, ``E-07``).
+
+.. _requirements-traceability-134-propuestas-para-la-1-5-0:
+
+13.4 Propuestas para la 1.5.0
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Entrada para la reconciliación semántica; **ningún caso de uso ni regla se modifica aquí**.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Clase
+     - Hallazgo
+     - Casos de uso
+     - Propuesta y autoridad
+   * - Omisión
+     - Ningún flujo pide una operación para todos los elementos de una colección; UC-40 A2 solo obtiene los pendientes
+     - UC-40, UC-33 a UC-36
+     - Flujo «procesar los elementos de una colección»: una petición por elemento con la misma especificación y reutilización (BR-55 (4)); Q12
+   * - Omisión
+     - UC-34 exige una entrada textual existente; traducir un contenido sin transcripción no tiene flujo, mientras UC-35 A1 sí crea la transcripción que falta
+     - UC-34, UC-35
+     - Flujo de UC-34 análogo a UC-35 A1; Q12
+   * - Tensión
+     - Reprocesar o regenerar una parte con otro modelo o con otra voz crea una «revisión» con segmentos de dos especificaciones, mientras BR-55 (1) identifica una especificación por el modelo y los atributos que afectan al resultado
+     - UC-33 A7, UC-37 A4, UC-38 A3
+     - Decidir Q18; recomendación del modelo conceptual: resultado distinto que reutiliza lo válido
+   * - Omisión
+     - Solo UC-34 A5 avisa antes de que la información salga del equipo; UC-33, UC-35, UC-37 y UC-38 admiten un proveedor sin ese aviso
+     - UC-33 a UC-35, UC-37, UC-38
+     - Regla candidata de aviso previo para toda salida a un tercero (NEED-07, NEED-11); Q13
+   * - Ambigüedad de alcance
+     - Las precondiciones de los casos de uso aceptados en la 2.7.0 (por ejemplo, «un proveedor configurado por el User») no están nombradas en la aceptación, que cubre objetivo y flujo básico
+     - UC-33 a UC-38
+     - Declarar si las precondiciones forman parte de lo aceptado; autoridad: Responsable y agente ``requirements``
