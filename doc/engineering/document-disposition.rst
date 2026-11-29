@@ -2080,7 +2080,7 @@ Archivos: **288**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (§98–§105, §40–§41): investigación; todo lo propuesto es candidato
      - —
-     - 1
+     - 2
      - 9
      - ``PRESERVE``
      - ``doc/knowledge-base/research/inference-qualification-analysis.rst``
@@ -2122,7 +2122,7 @@ Archivos: **288**.
      - reStructuredText
      - Autoridad persistente, establecida en la instrucción ehangor 1.1.1 el 2026-11-27. Se …
      - ``tools/research/reference_inventory.py``
-     - 11
+     - 12
      - 2
      - ``MOVE``
      - ``doc/knowledge-base/research/kaupamex-inventory.rst``
@@ -2150,7 +2150,7 @@ Archivos: **288**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (§61–§68, §128, §53): análisis estático del 2026-11-29, sin ejecución
      - —
-     - 1
+     - 2
      - 8
      - ``PRESERVE``
      - ``doc/knowledge-base/research/local-ai-applications-analysis.rst``
@@ -2164,7 +2164,7 @@ Archivos: **288**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (Parte VIII, §43, §44, §46 a §48), 2026-11-29: análisis estático y un experimento aislado con material sintético
      - —
-     - 1
+     - 2
      - 13
      - ``PRESERVE``
      - ``doc/knowledge-base/research/multimedia-playback-analysis.rst``
@@ -2178,7 +2178,7 @@ Archivos: **288**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (Partes IX y X, §49–§60), 2026-11-29: análisis estático y documentación oficial, sin ejecución
      - —
-     - 1
+     - 2
      - 13
      - ``PRESERVE``
      - ``doc/knowledge-base/research/multiplatform-organization-analysis.rst``
@@ -2192,7 +2192,7 @@ Archivos: **288**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (§69–§97): análisis estático y metadatos publicados; sin ejecución de runtimes
      - —
-     - 1
+     - 2
      - 9
      - ``PRESERVE``
      - ``doc/knowledge-base/research/on-device-inference-analysis.rst``
@@ -2207,7 +2207,7 @@ Archivos: **288**.
      - Inventario de la instrucción ehangor 1.0.0; actualizado en la 1.2.0 (§18 y §19) con la …
      - —
      - 10
-     - 10
+     - 18
      - ``MOVE``
      - ``doc/knowledge-base/research/reference-inventory.rst``
      - ``CONVERTED``
@@ -2234,7 +2234,7 @@ Archivos: **288**.
      - reStructuredText
      - Análisis estático y ejecución de seis suites, instrucción ehangor 1.1.0 (§26 a §30), …
      - —
-     - 5
+     - 6
      - 9
      - ``MOVE``
      - ``doc/knowledge-base/research/thyrox-analysis.rst``
@@ -2262,7 +2262,7 @@ Archivos: **288**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (Parte V, §23 a §32): análisis estático del 2026-11-29 sobre ``e9a2a63``
      - —
-     - 1
+     - 2
      - 0
      - ``PRESERVE``
      - ``doc/knowledge-base/research/voiceblueprintpro-analysis.rst``
