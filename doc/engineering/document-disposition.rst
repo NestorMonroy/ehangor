@@ -80,7 +80,7 @@ Qué se hace con cada autoridad afectada por la 1.1.1, sin sustituciones destruc
 
 .. document-disposition:start
 
-Archivos: **281**.
+Archivos: **282**.
 
 .. list-table::
    :header-rows: 1
@@ -117,8 +117,8 @@ Archivos: **281**.
      - 8
      - 1
    * - knowledge-base
-     - 19
-     - 0
+     - 20
+     - 1
      - 17
      - 2
    * - product
@@ -147,8 +147,8 @@ Archivos: **281**.
      - 14
      - 2
    * - **Total**
-     - **281**
-     - 81
+     - **282**
+     - 82
      - 184
      - 16
 
@@ -218,7 +218,7 @@ Archivos: **281**.
      - reStructuredText
      - Consolidado en la instrucción ehangor 1.0.0 (§41)
      - —
-     - 14
+     - 15
      - 2
      - ``MOVE``
      - ``doc/analysis/capabilities.rst``
@@ -708,7 +708,7 @@ Archivos: **281**.
      - reStructuredText
      - Analysis and Design cerrado (instrucciones 2.3.0 y 2.4.0; la 2.4.0 añade la cualificación …
      - —
-     - 9
+     - 10
      - 11
      - ``MOVE``
      - ``doc/architecture/03-target-architecture-and-evolution.rst``
@@ -778,7 +778,7 @@ Archivos: **281**.
      - reStructuredText
      - Aceptada
      - —
-     - 7
+     - 8
      - 2
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0004-windows-x64-target-platform.rst``
@@ -1170,7 +1170,7 @@ Archivos: **281**.
      - reStructuredText
      - Aceptada
      - —
-     - 7
+     - 8
      - 8
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0032-reusable-engine-and-platform-capabilities.rst``
@@ -1268,7 +1268,7 @@ Archivos: **281**.
      - reStructuredText
      - Aceptada
      - ``README.md``, ``third_party/ffmpeg/SOURCE.md``
-     - 10
+     - 11
      - 2
      - ``PRESERVE``
      - ``doc/architecture/decisions/adr-0039-ffmpeg-build-in-user-data-directory.rst``
@@ -1730,7 +1730,7 @@ Archivos: **281**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.0 (§39–§42 y §53–§57): elaborado con evidencia existente; ninguna necesidad validada por usuarios
      - —
-     - 7
+     - 8
      - 9
      - ``PRESERVE``
      - ``doc/business/stakeholders-and-needs.rst``
@@ -1983,7 +1983,7 @@ Archivos: **281**.
      - No declarado en la cabecera
      - ``README.md``
      - 4
-     - 21
+     - 22
      - ``UPDATE``
      - ``doc/knowledge-base/index.rst``
      - ``CONVERTED``
@@ -2122,7 +2122,7 @@ Archivos: **281**.
      - reStructuredText
      - Análisis estático del 2026-11-26, cualificado el 2026-11-27 (instrucción ehangor 1.1.0, …
      - —
-     - 5
+     - 6
      - 4
      - ``MOVE``
      - ``doc/knowledge-base/research/libvlcsharp-android-17.rst``
@@ -2130,13 +2130,27 @@ Archivos: **281**.
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
+   * - ``knowledge-base/research/multiplatform-organization-analysis.rst``
+     - Preservar la investigación de organización multiplataforma, integración nativa, construcción, empaquetado y distribución de las referencias externas (Electron Cash prioritaria), las interpretaciones del motor único y la disposición de cada hallazgo
+     - Canónica
+     - reStructuredText
+     - Nuevo en la instrucción ehangor 1.4.1 (Partes IX y X, §49–§60), 2026-11-29: análisis estático y documentación oficial, sin ejecución
+     - —
+     - 1
+     - 13
+     - ``PRESERVE``
+     - ``doc/knowledge-base/research/multiplatform-organization-analysis.rst``
+     - ``NONE``
+     - Investigación especializada (1.4.1 §132): su población (cadenas multiplataforma de referencias) no cabe en el inventario de referencias ni en el análisis de requisitos, y no es una decisión de arquitectura
+     - Confundir alternativas investigadas con decisiones; desactualización de versiones de cadenas citadas
+     - Construcción con ``-W``; enlaces del verificador
    * - ``knowledge-base/research/reference-inventory.rst``
      - Identificar el conocimiento externo del que dependen los artefactos de ehangor, con su procedencia y sus condiciones de uso.
      - Canónica
      - reStructuredText
      - Inventario de la instrucción ehangor 1.0.0; actualizado en la 1.2.0 (§18 y §19) con la …
      - —
-     - 6
+     - 7
      - 10
      - ``MOVE``
      - ``doc/knowledge-base/research/reference-inventory.rst``
@@ -2178,7 +2192,7 @@ Archivos: **281**.
      - reStructuredText
      - Análisis estático del 2026-11-26, cualificado el 2026-11-27 (instrucción ehangor 1.1.0, …
      - —
-     - 4
+     - 5
      - 8
      - ``MOVE``
      - ``doc/knowledge-base/research/vlc-android-android-17.rst``
@@ -2248,7 +2262,7 @@ Archivos: **281**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 12
+     - 13
      - 10
      - ``MOVE``
      - ``doc/product/vision.rst``
@@ -2458,7 +2472,7 @@ Archivos: **281**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 10
+     - 11
      - 10
      - ``MOVE``
      - ``doc/project-management/risk-list.rst``
@@ -3228,7 +3242,7 @@ Archivos: **281**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 14
+     - 15
      - 14
      - ``MOVE``
      - ``doc/requirements/requirements-analysis.rst``
@@ -3270,7 +3284,7 @@ Archivos: **281**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 13
+     - 14
      - 28
      - ``MOVE``
      - ``doc/requirements/supplementary-specification.rst``
