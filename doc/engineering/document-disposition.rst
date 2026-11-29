@@ -80,7 +80,7 @@ Qué se hace con cada autoridad afectada por la 1.1.1, sin sustituciones destruc
 
 .. document-disposition:start
 
-Archivos: **281**.
+Archivos: **282**.
 
 .. list-table::
    :header-rows: 1
@@ -117,8 +117,8 @@ Archivos: **281**.
      - 8
      - 1
    * - knowledge-base
-     - 19
-     - 0
+     - 20
+     - 1
      - 17
      - 2
    * - product
@@ -147,8 +147,8 @@ Archivos: **281**.
      - 14
      - 2
    * - **Total**
-     - **281**
-     - 81
+     - **282**
+     - 82
      - 184
      - 16
 
@@ -204,7 +204,7 @@ Archivos: **281**.
      - reStructuredText
      - Inventario de la instrucción ehangor 1.0.0 (§44 y §45)
      - —
-     - 5
+     - 6
      - 1
      - ``MOVE``
      - ``doc/analysis/behavior-models.rst``
@@ -218,7 +218,7 @@ Archivos: **281**.
      - reStructuredText
      - Consolidado en la instrucción ehangor 1.0.0 (§41)
      - —
-     - 14
+     - 15
      - 2
      - ``MOVE``
      - ``doc/analysis/capabilities.rst``
@@ -596,7 +596,7 @@ Archivos: **281**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.0 (§88–§91): definiciones nuevas propuestas; el vocabulario de diseño conserva sus 144 términos
      - —
-     - 4
+     - 5
      - 4
      - ``PRESERVE``
      - ``doc/analysis/domain-dictionary.rst``
@@ -610,7 +610,7 @@ Archivos: **281**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.0.0 (§42)
      - —
-     - 15
+     - 16
      - 1
      - ``MOVE``
      - ``doc/analysis/domain-model.rst``
@@ -708,7 +708,7 @@ Archivos: **281**.
      - reStructuredText
      - Analysis and Design cerrado (instrucciones 2.3.0 y 2.4.0; la 2.4.0 añade la cualificación …
      - —
-     - 9
+     - 10
      - 11
      - ``MOVE``
      - ``doc/architecture/03-target-architecture-and-evolution.rst``
@@ -1983,7 +1983,7 @@ Archivos: **281**.
      - No declarado en la cabecera
      - ``README.md``
      - 4
-     - 21
+     - 22
      - ``UPDATE``
      - ``doc/knowledge-base/index.rst``
      - ``CONVERTED``
@@ -2130,13 +2130,27 @@ Archivos: **281**.
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
+   * - ``knowledge-base/research/on-device-inference-analysis.rst``
+     - Conocimiento investigado sobre inferencia local para el procesamiento de ehangor: vocabulario, familias de modelos y tamaños verificados, runtimes, integración nativa, modalidades, ciclo de vida de modelos, recursos y procesamiento incremental
+     - Canónica
+     - reStructuredText
+     - Nuevo en la instrucción ehangor 1.4.1 (§69–§97): análisis estático y metadatos publicados; sin ejecución de runtimes
+     - —
+     - 1
+     - 9
+     - ``PRESERVE``
+     - ``doc/knowledge-base/research/on-device-inference-analysis.rst``
+     - ``NONE``
+     - Investigación especializada (1.4.1, §132): la profundidad sobre modelos e inferencia no cabe en la matriz tecnológica del análisis de requisitos (§16.6), que remite a ella
+     - Cifras de terceros que cambian con nuevas revisiones de los modelos
+     - Construcción con ``-W``; enlaces del verificador
    * - ``knowledge-base/research/reference-inventory.rst``
      - Identificar el conocimiento externo del que dependen los artefactos de ehangor, con su procedencia y sus condiciones de uso.
      - Canónica
      - reStructuredText
      - Inventario de la instrucción ehangor 1.0.0; actualizado en la 1.2.0 (§18 y §19) con la …
      - —
-     - 6
+     - 7
      - 10
      - ``MOVE``
      - ``doc/knowledge-base/research/reference-inventory.rst``
@@ -2458,7 +2472,7 @@ Archivos: **281**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 10
+     - 11
      - 10
      - ``MOVE``
      - ``doc/project-management/risk-list.rst``
@@ -3060,7 +3074,7 @@ Archivos: **281**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 49
+     - 50
      - 10
      - ``MOVE``
      - ``doc/requirements/business-rules.rst``
@@ -3228,7 +3242,7 @@ Archivos: **281**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 14
+     - 15
      - 14
      - ``MOVE``
      - ``doc/requirements/requirements-analysis.rst``
