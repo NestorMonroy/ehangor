@@ -1,0 +1,48 @@
+@startuml
+' Análisis de residencia de modelos y memoria, §9.1: cadena real de una carga
+' de modelo de texto en OGAM (25ed01f), reconstruida por inspección estática.
+' Cada mensaje lleva la ruta y la línea; no es un diseño de ehangor.
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+hide footbox
+
+participant "activeModelService\n(activeModelService/index.ts)" as AMS
+participant "ModelResidencyManager\n(modelResidency/index.ts)" as MRM
+participant "@offgrid/models\n(no publico)" as POL
+participant "hardwareService\n(hardware.ts)" as HW
+participant "Residente expulsado\n(unload registrado)" as VIC
+participant "llmService\n(llm.ts)" as LLM
+
+AMS -> AMS : 1. loadTextModel (188); ruta rapida sin lock si ya esta cargado (194-200)
+AMS -> MRM : 2. runExclusive("load:text", ...) (203 -> 141-153)
+activate MRM
+note right of MRM : opChain: espera la promesa anterior;\nrelease() en finally (150-152)
+MRM -> AMS : doLoadTextModelLocked (207); se vuelve a comprobar (213-219)
+AMS -> AMS : estimateTextModelMemoryMB (241; memory.ts:47-86)
+AMS -> MRM : 3. makeRoomFor(textSpec) (253 -> 295)
+MRM -> HW : refreshMemoryInfo (301)
+MRM -> MRM : budgetForSpec (307 -> 199-224)
+MRM -> POL : admissionBudgetMB, hasDirtyPressure (216-223)
+MRM -> POL : 4. planEviction via planFor (316 -> 285-293)
+MRM -> POL : exceedsDirtyCeiling (342)
+alt no cabe y sin override (344-348)
+  MRM --> AMS : fits=false, nada expulsado
+  AMS -> AMS : OverridableMemoryError (255-266)
+else cabe
+  loop por victima del plan (362-377)
+    MRM -> VIC : 5. await reg.unload()
+    alt unload rechazado
+      MRM --> AMS : fits=false; la victima sigue contada (369-380)
+    else liberado
+      MRM -> MRM : residents.delete(victim)
+    end
+  end
+  MRM --> AMS : fits=true (393)
+  AMS -> LLM : 6. doLoadTextModel -> llmService.loadModel (270; loaders.ts:223-226)
+  note right of LLM : Promise.race con timeout (loaders.ts:208-229):\nsi vence, el lock se libera\naunque el init nativo siga
+  LLM --> AMS : contexto cargado
+  AMS -> MRM : 7. register(textSpec, unload) en onLoaded (281-285)
+end
+MRM -> MRM : 8. release() del lock (finally 150-152)
+deactivate MRM
+@enduml
