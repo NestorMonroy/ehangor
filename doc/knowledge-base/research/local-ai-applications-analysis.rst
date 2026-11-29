@@ -5,7 +5,7 @@ Aplicaciones de inteligencia artificial local
 ==============================================
 
 :Responsabilidad: identificar, verificar y evaluar las aplicaciones de inteligencia artificial local de referencia (población inicial de 22), sus estrategias de integración y de ejecución y el conocimiento que aportan a ehangor, con la evidencia de cada afirmación y la disposición de cada hallazgo.
-:Estado: análisis estático del 2026-11-29 (instrucción ehangor 1.4.1, Parte XI, §61 a §68, §128 y la parte de aplicaciones de §53). No se compiló ni se ejecutó ninguna aplicación, no se instaló ningún APK ni se descargó ningún peso de modelo: ninguna afirmación de este documento es un resultado de ejecución ni una prueba ejecutada.
+:Estado: análisis estático del 2026-11-29 (instrucción ehangor 1.4.1, Parte XI, §61 a §68, §128 y la parte de aplicaciones de §53). No se compiló ni se ejecutó ninguna aplicación, no se instaló ningún APK ni se descargó ningún peso de modelo: ninguna afirmación de este documento es un resultado de ejecución ni una prueba ejecutada. **Ampliado y corregido el 2026-11-29 (instrucción ehangor 1.4.2, Parte XVII, §92 y §93):** §14 compara de forma integral las referencias y OGAM frente a SmolChat; las correcciones de la 1.4.2 a las tablas de los §3, §4.1, §6, §8, §9, §10 y §11 conservan el texto anterior y se marcan «corregido en la 1.4.2» con su evidencia (§14.4).
 :Fuentes: 19 repositorios públicos clonados en ``/tmp/ref141/`` (§2), ``mybigday/llama.rn`` como dependencia de PocketPal AI, el clon de MLC LLM adquirido para la investigación de inferencia, los catálogos de §128 y, para las tres aplicaciones sin código público, sus fichas oficiales de App Store y el blog oficial de LM Studio (§7). Solo se citan rutas, líneas, símbolos y commits; no se copia código.
 :Alcance de la inspección: clones superficiales (``--depth 1``). No se leyeron enteros: se leyeron los archivos citados y en el resto solo se buscaron patrones. Las líneas citadas corresponden al commit indicado de cada repositorio.
 :Relación con ehangor: insumo para NEED-02, NEED-04, NEED-05, NEED-07 y NEED-08, para C05, C09, C16, C17 y C19 del :doc:`modelo de capacidades </analysis/capabilities>`, para UC-33 a UC-39 del :doc:`modelo de casos de uso </requirements/use-case-model>`, para SUP-P10 y para R-31, R-33, R-37, R-38, R-39 y R-42 de la :doc:`lista de riesgos </project-management/risk-list>`. No es una decisión ni una selección de lenguaje, runtime, modelo ni arquitectura.
@@ -122,8 +122,8 @@ No hay en este documento resultados experimentales, pruebas ejecutadas ni decisi
      - Off Grid AI
      - ``https://github.com/off-grid-ai/OGAM`` ``main`` ``25ed01f844eb7dbf1ff8cb2a267862e40e2b7b90`` (versión 0.0.128). El catálogo de §128 lo lista con la URL anterior ``alichherawalla/off-grid-mobile``
      - Android, iOS / ídem y macOS
-     - Público parcial: los paquetes ``@offgrid/rag`` y ``@offgrid/speech`` y las extensiones Pro están fuera del repositorio
-     - MIT
+     - Público parcial: los paquetes ``@offgrid/rag`` y ``@offgrid/speech`` y las extensiones Pro están fuera del repositorio. **Corregido en la 1.4.2:** están fuera los doce paquetes ``@offgrid/*`` (más ``@offgrid/automation``), en el repositorio privado ``off-grid-ai/shared``, y el submódulo privado ``pro`` (:doc:`Off Grid AI, §3 </knowledge-base/research/off-grid-ai-analysis>`, OGP-02)
+     - MIT (código del repositorio). **Corregido en la 1.4.2:** los paquetes ``@offgrid/*`` declaran AGPL-3.0-only en ``package-lock.json`` (§11)
      - 2026-11-28
      - Proporcional ampliada (§6)
      - EXTENDS_EXISTING
@@ -335,11 +335,11 @@ No hay en este documento resultados experimentales, pruebas ejecutadas ni decisi
      - Biblioteca en proceso; *foreground service* de generación
    * - SmolChat
      - Kotlin, Compose; C++
-     - JNI propio, siete bibliotecas por características de CPU
+     - JNI propio, siete bibliotecas por características de CPU. **Corregido en la 1.4.2:** las siete variantes solo recompilan el JNI y la integración; ``libllama.so`` y ``libggml-cpu.so`` son comunes (:doc:`SmolChat, §9 </knowledge-base/research/smolchat-android-analysis>`, SC-VAR-01)
      - llama.cpp (submódulo), Moonshine (ASR)
      - GGUF
-     - CPU ARM (dotprod, i8mm, SVE)
-     - Biblioteca en proceso
+     - CPU ARM (dotprod, i8mm, SVE). **Corregido en la 1.4.2:** esas extensiones solo están en el JNI; los kernels de ggml quedan en ARMv8-A base con NEON; Vulkan enlazado sin *backend* construido (:doc:`SmolChat, §9 y §10 </knowledge-base/research/smolchat-android-analysis>`)
+     - Biblioteca en proceso. **Corregido en la 1.4.2:** biblioteca en proceso; servidor HTTP opcional (Ktor) en un servicio en primer plano ``specialUse`` (:doc:`ejecución entre dispositivos, §4, §8 y §12.3 </knowledge-base/research/linked-device-execution-analysis>`)
    * - ChatterUI
      - Expo/React Native; TypeScript
      - ``cui-llama.rn`` 1.12.2
@@ -899,7 +899,7 @@ Profundidad proporcional a su aportación diferencial.
    * - Off Grid AI
      - (1) **Gestor de residencia de modelos para varias modalidades** (texto, ASR, TTS, imagen) con presupuesto físico por dispositivo y plataforma, expulsión y veto del propietario («no expulsar un modelo en uso, p. ej. TTS reproduciendo»). (2) Dos motores de texto (LiteRT y llama.rn) con capacidades derivadas del motor. (3) ASR con Qwen3-ASR (GGUF y proyector de audio de llama.cpp ``mtmd``), con un contexto de 4096 tokens que el código describe como «unos minutos» de audio a unos 13 tokens por segundo, y con Whisper en tiempo real. (4) RAG con un modelo de embeddings dedicado (``all-MiniLM-L6-v2-Q8_0.gguf``) y documento identificado por SHA-256. (5) Equipo emparejado: búsqueda en Off Grid AI Desktop, servidores OpenAI de la LAN, sincronización directa cifrada sin relay (puerto 37878) y trabajos remotos de vídeo que conservan el identificador al reintentar
      - OC ``src/services/modelResidency/residents.ts:1-30``; ``src/services/memoryBudget.ts:1-20``; ``src/services/engines.ts``; ``src/services/qwenAsrEngine.ts:1-20``; ``src/services/whisperService.ts:1-2``; ``src/services/rag/embedding.ts:11-16``; ``src/services/rag/database.ts:2``; ``src/services/pairedComputerSearch.ts``; OD ``docs/PERSONAL_MESH.md``; ``docs/VIDEO_GENERATION.md:13``, ``:58``
-     - EXTENDS_EXISTING (C09, NEED-08, R-39); DEFERRED (Qwen3-ASR, a la investigación de modelos)
+     - EXTENDS_EXISTING (C09, NEED-08, R-39); DEFERRED (Qwen3-ASR, a la investigación de modelos). **Ampliado en la 1.4.2:** la política de residencia está en el paquete privado ``@offgrid/models`` y solo se conoce por pruebas; ningún residente se fija en producción; la contabilidad diverge de la memoria real en varios caminos (:doc:`residencia de modelos y memoria </knowledge-base/research/model-residency-and-memory-analysis>`, RES-01 a RES-10); la sincronización entre equipos y la delegación de tareas son Pro, no del núcleo público (:doc:`ejecución entre dispositivos, §2 </knowledge-base/research/linked-device-execution-analysis>`)
    * - OnDevice LLM
      - (1) ``RecoveryState``: registro atómico de cierre limpio; si la sesión anterior no cerró bien, el siguiente arranque entra en modo seguro sin cargas pesadas automáticas. (2) ``ModelResidency``: decide si LLM y VLM caben a la vez y precarga pesos en la caché de páginas. (3) Transcripción de **archivos** con ``SFSpeechRecognizer`` en modo local y Whisper con ``whisper_full``. (4) APIs locales OpenAI, Anthropic y Ollama autenticadas y canal con Mac emparejado
      - OC ``IOSLocalLLM/Services/RecoveryState.swift:1-12``; ``ModelResidency.swift:1-8``; ``AudioTranscriptionService.swift:1-20``; ``Voice/WhisperService.swift:53-100``; OD ``ARCHITECTURE.md:12``, ``:46``
@@ -922,8 +922,8 @@ Profundidad proporcional a su aportación diferencial.
      - EXTENDS_EXISTING (NEED-07)
    * - SmolChat
      - Siete bibliotecas nativas compiladas para combinaciones de extensiones ARM (``armv8``, ``fp16``, ``dotprod``, ``i8mm``, ``SVE``) y elección en tiempo de ejecución con ``cpu_features``; ASR Moonshine. El módulo ``smolvectordb`` no aparece referenciado desde ``app/`` en las búsquedas realizadas
-     - OC ``smollm/src/main/cpp/CMakeLists.txt:125-134``; ``smollm/src/main/java/io/shubham0204/smollm/SmolLM.kt:33-73``; ``app/.../llm/speech2text/MyTranscriber.java:9-10``
-     - EXTENDS_EXISTING (R-39)
+     - OC ``smollm/src/main/cpp/CMakeLists.txt:125-134``; ``smollm/src/main/java/io/shubham0204/smollm/SmolLM.kt:33-73``; ``app/.../llm/speech2text/MyTranscriber.java:9-10``. **Ampliado en la 1.4.2:** las variantes no optimizan los kernels de ggml (:doc:`SmolChat, §9 </knowledge-base/research/smolchat-android-analysis>`); ``smolvectordb`` no figura en las dependencias de ``app`` (``app/build.gradle.kts:95-96``; :doc:`búsqueda y recuperación, §6 </knowledge-base/research/search-and-retrieval-analysis>`, SR-08); servidor compatible con OpenAI en Ktor (:doc:`ejecución entre dispositivos, §4 </knowledge-base/research/linked-device-execution-analysis>`)
+     - EXTENDS_EXISTING (R-39), conservada; la lectura «optimizada para dotprod, i8mm y SVE» se corrige (SC-VAR-01)
    * - Pocket LLM
      - LiteRT-LM, ONNX Runtime y sherpa-onnx en una sola aplicación Kotlin; servidor LAN con interfaz web; traductor sin conexión y dictado con Whisper declarados
      - OC ``pocket_llm_src/app/build.gradle.kts:115-164``; AP ``README.md``
@@ -998,7 +998,7 @@ Esta sección contrasta las aplicaciones de inteligencia artificial de §53 (Poc
      - Dependencia de un *binding* de terceros que hay que fijar y parchear (§5.1); cabeceras ggml duplicadas entre ``llama.rn`` y ``whisper.rn`` (``ios/Podfile:66-68``); un fallo nativo tumba la aplicación
    * - Biblioteca integrada vía JNI propio
      - PrismLocal, SmolChat, OfflineLLM, HushAI, Local-LLM, MNN Chat
-     - Control total del ciclo de vida, la cancelación y la memoria; variantes por CPU (SmolChat)
+     - Control total del ciclo de vida, la cancelación y la memoria; variantes por CPU (SmolChat). **Precisado en la 1.4.2:** el control es posible, no garantizado: el chat de SmolChat libera el contexto sin esperar a la operación nativa y sus variantes solo afectan al JNI (:doc:`SmolChat, §9 y §16 </knowledge-base/research/smolchat-android-analysis>`)
      - Mantenimiento del puente frente a cambios de llama.cpp (HushAI evita ``common/``); solo Android
    * - Biblioteca de proveedor (AAR o paquete) con formato propio
      - Gallery, Open Edge AI, Pocket LLM (LiteRT-LM, MediaPipe)
@@ -1017,7 +1017,7 @@ Esta sección contrasta las aplicaciones de inteligencia artificial de §53 (Poc
      - Aislamiento de fallos, liberación completa, contrato estable
      - Solo Android (R-31); arranque lento; condiciones de tienda por cualificar (§5.4)
    * - Servidor HTTP local expuesto por la propia app
-     - PocketPal AI, MNN Chat, AiPaca, OnDevice LLM, Pocket LLM
+     - PocketPal AI, MNN Chat, AiPaca, OnDevice LLM, Pocket LLM; SmolChat (añadido en la 1.4.2: Ktor en un servicio en primer plano)
      - Reutilizar el modelo cargado desde otras apps o equipos
      - Superficie de ataque (por eso claves de API y límites de conexión, §5.1); consumo continuo
    * - Equipos vinculados (procesamiento en otro equipo del usuario)
@@ -1045,7 +1045,7 @@ Esta sección contrasta las aplicaciones de inteligencia artificial de §53 (Poc
      - Solo hay código Android
      - iOS y macOS: UNVERIFIED en código
    * - Off Grid AI hace RAG con MiniLM y voz con Kokoro (``README.md``)
-     - El embebedor MiniLM está en ``src/services/rag``; los paquetes ``@offgrid/rag`` y ``@offgrid/speech`` y las extensiones Pro no están en el repositorio
+     - El embebedor MiniLM está en ``src/services/rag``; los paquetes ``@offgrid/rag`` y ``@offgrid/speech`` y las extensiones Pro no están en el repositorio. **Corregido en la 1.4.2:** los doce paquetes ``@offgrid/*`` (no solo ``rag`` y ``speech``) están en el repositorio privado ``shared``; Kokoro está en el submódulo privado ``pro`` y corre en CPU con ExecuTorch (:doc:`Off Grid AI, §3 y §7 </knowledge-base/research/off-grid-ai-analysis>`)
      - Parcialmente verificable
    * - Local AI Studio usa MLX con arquitectura limpia (``README.md``)
      - No hay código
@@ -1057,8 +1057,8 @@ Esta sección contrasta las aplicaciones de inteligencia artificial de §53 (Poc
      - No hay experimento propio
      - Afirmación del proyecto; no se adopta como dato
    * - Hexagon de Off Grid AI solo acelera ``Q4_0`` y ``Q8_0`` (``README.md:92``)
-     - No se leyó el código de selección de *backend*
-     - Afirmación del proyecto, coherente con la documentación de MNN para su propio *backend* Hexagon (§5.3) pero no comprobada
+     - No se leyó el código de selección de *backend*. **Corregido en la 1.4.2 (de AP a OC):** ``ACCELERABLE_QUANTS = ['Q4_0', 'Q8_0']`` y el comentario de que un K-quant carga pero corre en CPU sin aviso (``src/utils/acceleration.ts:5-18``; :doc:`Off Grid AI, §9 </knowledge-base/research/off-grid-ai-analysis>`, OGP-12)
+     - Afirmación del proyecto, coherente con la documentación de MNN para su propio *backend* Hexagon (§5.3) pero no comprobada. **1.4.2:** verificado en código (elegibilidad); la aceleración efectiva en dispositivo sigue sin medirse
    * - PocketPal AI tiene benchmarks y clasificación de dispositivos
      - Sí, con pruebas existentes (no ejecutadas) para la clasificación
      - Verificado en código
@@ -1101,7 +1101,7 @@ Evaluación según §22. «Cobertura» indica la autoridad existente; «Disposic
      - ``Range``/``If-Range`` con ``.part`` (PocketPal); partes persistidas y SHA-256 (AiPaca); UIDT en Android 14+ o WorkManager
      - OC §5.1, §5.4
      - Descarga sin reanudación con reintento completo
-     - PocketPal no verifica hash en las descargas GGUF: la verificación por tamaño y firma no detecta una corrupción de igual tamaño (INF)
+     - PocketPal no verifica hash en las descargas GGUF: la verificación por tamaño y firma no detecta una corrupción de igual tamaño (INF). **Ampliado en la 1.4.2:** OGAM recibe el SHA-256 pero en Android solo lo calcula si el tamaño final difiere y no lo calcula en iOS ni para Whisper; SmolChat descarta el SHA-256 y descarga de ``main`` sin revisión fijada; la completitud de un modelo de varios archivos se decide por existencia o tamaño (:doc:`adquisición de modelos y artefactos </knowledge-base/research/model-artifact-acquisition-analysis>`, MA-04, MA-07, MA-10; R-53)
      - UC-39, C05
      - EXTENDS_EXISTING
    * - H-04 Carga con «gana el último pedido» y *mutex* único de contexto
@@ -1173,9 +1173,9 @@ Evaluación según §22. «Cobertura» indica la autoridad existente; «Disposic
      - Fragmentación con solapamiento, ingesta todo o nada, identidad del codificador por vector (PrismLocal); modelo de embeddings dedicado (Off Grid AI)
      - OC §5.5, §6
      - Búsqueda exacta textual (sin inferencia)
-     - El codificador generativo de PrismLocal no es trasladable; búsqueda por fuerza bruta
+     - El codificador generativo de PrismLocal no es trasladable; búsqueda por fuerza bruta. **Ampliado en la 1.4.2:** en OGAM la identidad del codificador es un identificador por documento, no el contenido del modelo, y un cambio de codificador vacía todos los vectores (:doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, SR-02, SR-03); ninguna referencia liga el vector a la revisión de su entrada
      - NEED-04, C17, R-42
-     - NEW_CANDIDATE
+     - NEW_CANDIDATE (sin cambio)
    * - H-13 Transcripción local de audio largo
      - Transcribir conferencias completas (UC-33)
      - Las referencias transcriben **micrófono o clips cortos** (PocketPal, Gallery ≤ 30 s, Off Grid AI «unos minutos»); solo OnDevice LLM transcribe un archivo (``SFSpeechRecognizer``) y tiene ``whisper_full``
@@ -1231,7 +1231,7 @@ Solo se registran las licencias leídas en los archivos ``LICENSE`` de los clone
      - Consecuencia para ehangor (INF)
    * - Aplicaciones: PocketPal AI, Off Grid AI, Open Edge AI, Local-LLM, Pocket LLM, mobileLLM, OnDevice LLM
      - MIT
-     - Reutilizable con atribución; aquí solo se estudian
+     - Reutilizable con atribución; aquí solo se estudian. **Corregido en la 1.4.2 para Off Grid AI:** MIT cubre solo el código del repositorio; los doce paquetes ``@offgrid/*`` de los que depende toda construcción declaran AGPL-3.0-only (``package-lock.json:130-262``) y la aplicación de escritorio es AGPL-3.0: para esos contratos, copyleft fuerte y solo conocimiento conceptual (:doc:`Off Grid AI, §13 y OGP-21 </knowledge-base/research/off-grid-ai-analysis>`; disposición anterior «permisiva», nueva «MIT con dependencias AGPL», §14.4)
    * - Aplicaciones: Gallery, MNN, SmolChat, OfflineLLM, PrismLocal, HushAI, llmobi; MLC LLM
      - Apache-2.0
      - Reutilizable con atribución y aviso de patentes
@@ -1296,3 +1296,254 @@ Propuestas candidatas (PC). Este documento no modifica esas autoridades.
 - Contrastar las afirmaciones de rendimiento de MNN y de Off Grid AI con un experimento proporcionado (§104), si la cualificación lo requiere.
 - Leer ``@offgrid/rag`` y ``@offgrid/speech`` si se publican.
 - Descubrimientos de §128 no investigados (DEFERRED, sin verificar en fuente primaria): Private Mind (Software Mansion, ExecuTorch), NobodyWho, Cactus, Runanywhere, ``react-native-litert-lm``, OmniInfer y Lemonade.
+
+.. _knowledge-base-research-local-ai-applications-analysis-14-integral-comparison:
+
+14. Comparación integral de referencias (instrucción 1.4.2, Parte XVII)
+-----------------------------------------------------------------------
+
+Ampliación del 2026-11-29 (instrucción ehangor 1.4.2, §92 y §93). Ninguna fila convierte una referencia en dependencia ni selecciona tecnología.
+
+14.1 Ubicación, método y evidencia
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Por qué aquí.** La comparación de la Parte XVII es una comparación **entre referencias**; este documento ya es la autoridad que compara aplicaciones por integración, runtimes, aceleradores y modalidad (§4.1 y §8) y contiene las filas de OGAM y de SmolChat que la 1.4.2 corrige (§14.4). La :doc:`investigación de inferencia local </knowledge-base/research/on-device-inference-analysis>` conserva otra responsabilidad: la cobertura de las responsabilidades de **ehangor** (su §19). Poner la comparación allí mezclaría la evaluación de ehangor con la de las referencias; ponerla aquí evita además un documento paralelo. Las referencias del §92 que no son aplicaciones de inteligencia artificial (Electron Cash, VLC, mpv, FFmpeg) solo se **citan** por su autoridad, sin repetir su investigación.
+
+**Evidencia** (instrucción 1.4.2, §16): **Declarado**, **Inspeccionado** (ruta, línea), **Cubierto por pruebas**, **Ejecutado**, **Restringido** e *inferencia del investigador*. Las afirmaciones de la instrucción se tratan como hipótesis que hay que comprobar en la revisión investigada; «verificada» significa que el código o el documento de la referencia, en esa revisión, la sostiene.
+
+14.2 Responsabilidades prioritarias (§92)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Referencia y revisión
+     - Responsabilidad según la instrucción
+     - Verificación
+     - Precisión de la 1.4.2
+     - Autoridad
+   * - VoiceBlueprintPro ``e9a2a637``
+     - Transcripción, traducción, voz y doblaje
+     - Verificada (Inspeccionado; pruebas identificadas, no ejecutadas)
+     - Aporta también el modelo de pedido inmutable y *checkpoint* por segmento; la inferencia en el teléfono sigue sin corroborar (discrepancia JNI ampliada con ``NativeMp3Bridge``)
+     - :doc:`análisis de VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>`, §4 a §10
+   * - Electron Cash ``eb43136``
+     - Organización multiplataforma
+     - Verificada
+     - Núcleo Python con interfaces por plataforma; Android con Chaquopy; la cadena iOS es histórica, no vigente; no aporta nada sobre inferencia ni multimedia
+     - :doc:`organización multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §3
+   * - VLC ``a75e766`` y mpv ``33b4c05``
+     - Reproducción
+     - Verificada
+     - Incluye selección de pistas y subtítulos; licencias LGPL y GPL por componente
+     - :doc:`reproducción multimedia </knowledge-base/research/multimedia-playback-analysis>`, §2, §7 y §14
+   * - FFmpeg ``fd87ea0`` (fuentes) y build ``n9.0.2-39-g7adfbe40dc``
+     - Procesamiento multimedia
+     - Verificada
+     - **No es solo una referencia:** es dependencia de ehangor con build gestionada y verificada fuera del repositorio (ADR-0038, ADR-0039; ``scripts/acquire_ffmpeg.py``)
+     - :doc:`reproducción multimedia </knowledge-base/research/multimedia-playback-analysis>`, §7; :doc:`inventario </knowledge-base/research/reference-inventory>`
+   * - PocketPal AI ``25b1c1c``
+     - Administración de modelos móviles
+     - Verificada
+     - Estimación de memoria, descarga reanudable, reglas de dispositivo y benchmark; **no** verifica el hash de las descargas GGUF (R-53); su servidor local es de PocketPal, no de OGAM (§14.4)
+     - §5.1; :doc:`adquisición de modelos y artefactos </knowledge-base/research/model-artifact-acquisition-analysis>`, §7
+   * - Google AI Edge Gallery ``e4624eb``
+     - Comprensión multimodal
+     - Parcialmente verificada
+     - Solo hay código Android; iOS y macOS, declarados, sin código en el repositorio
+     - §5.2 y §9
+   * - MNN ``73d5297``
+     - Optimización y motores de inferencia
+     - Parcialmente verificada (clon disperso)
+     - Los *kernels* y *backends* (``source/``) no se leyeron; las cifras de rendimiento son afirmaciones del proyecto
+     - §5.3
+   * - OGAM ``25ed01f``
+     - Residencia, memoria, coordinación de runtimes
+     - Verificada con restricción
+     - La política de residencia está en ``@offgrid/models`` (privado): solo verificable por pruebas; no existe construcción pública independiente; los paquetes compartidos son AGPL-3.0-only
+     - :doc:`residencia de modelos y memoria </knowledge-base/research/model-residency-and-memory-analysis>`; :doc:`Off Grid AI </knowledge-base/research/off-grid-ai-analysis>`
+   * - SmolChat ``af1ad0a``
+     - Integración nativa Android y construcción
+     - Verificada
+     - Las variantes por CPU no optimizan ggml; tiene además un servidor de inferencia (Ktor); el AAR no se construye en CI
+     - :doc:`análisis de SmolChat-Android </knowledge-base/research/smolchat-android-analysis>`
+   * - Moonshine (``moonshine-voice`` 0.0.56 en SmolChat; repositorio ``d8d8fa2``, agente ``speech``)
+     - ASR especializado
+     - Parcialmente verificada
+     - Verificado como dependencia de SmolChat (``gradle/libs.versions.toml:19``; ``app/build.gradle.kts:138-139``, Inspeccionado); licencia MIT salvo los modelos sin *streaming* de idiomas distintos del inglés, incluido el español (Declarado); su calidad para ehangor no está evaluada
+     - :doc:`cualificación de inferencia </knowledge-base/research/inference-qualification-analysis>`, §23
+   * - PocketPal Device Rules ``87da0ef``
+     - Cualificación según dispositivo
+     - Precisada
+     - Es **clasificación y recomendación** por RAM y SoC con umbrales de chat, no cualificación de una actividad; sus categorías no se adoptan
+     - :doc:`cualificación de inferencia </knowledge-base/research/inference-qualification-analysis>`, §3
+   * - XeBench ``1d7a74d``
+     - Evaluación reproducible
+     - Verificada en su método
+     - Veredicto recalculado desde la evidencia; sin calidad todavía («Missing quality cannot qualify a comparison»); no es dependencia
+     - :doc:`cualificación de inferencia </knowledge-base/research/inference-qualification-analysis>`, §4
+
+**Lectura (inferencia del investigador).** Ninguna referencia cubre por sí sola la combinación que ehangor necesita (contenido extenso, recuperación por segmento, resultados con procedencia): cada una aporta una responsabilidad, y ninguna la convierte en dependencia obligatoria (§92).
+
+14.3 OGAM frente a SmolChat (§93)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Revisiones: OGAM ``25ed01f844eb7dbf1ff8cb2a267862e40e2b7b90``; SmolChat-Android ``af1ad0a686a4fea8bd4d0f7bc05995a11c219fd3``. Las doce primeras filas son las de la instrucción; las demás, ampliaciones.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Dimensión
+     - OGAM
+     - SmolChat
+     - Afirmación de la instrucción
+   * - Aplicación
+     - React Native 0.83.1 (``package.json:77``), con módulos nativos Kotlin (``android/app/src/main/java/ai/offgridmobile/``) y Swift/Objective-C (``ios/``)
+     - Android nativo con Jetpack Compose; cuatro módulos Gradle
+     - Verificada en ambas
+   * - Integración principal LLM
+     - ``llama.rn`` como bifurcación publicada ``@ogai/llama.rn@0.13.0-b12722`` (``package.json:71``); además LiteRT en Android (``android/app/build.gradle:228``)
+     - JNI propio sobre llama.cpp (``smollm``), con la integración en ``LLMInference.cpp``
+     - Verificada; se precisa que OGAM usa una **bifurcación** y un segundo motor de texto
+   * - Lenguaje de aplicación
+     - TypeScript (``typescript`` ``^5.8.3``, ``package.json:152``) más Kotlin y Swift en los módulos nativos
+     - Kotlin; C++ en el JNI
+     - Verificada
+   * - Runtimes
+     - llama.cpp, whisper.cpp, LiteRT (Android), ExecuTorch, stable-diffusion.cpp, MNN y QNN en un proceso aparte para imagen, Core ML (iOS) (:doc:`Off Grid AI, §7 </knowledge-base/research/off-grid-ai-analysis>`)
+     - llama.cpp (submódulo ``0ec4027``) para LLM; la biblioteca Moonshine para ASR (su runtime interno no se inspeccionó)
+     - Verificada
+   * - Model Residency
+     - Gestor con registro, presupuesto, expulsión y *lock* FIFO global; política en paquete privado; divergencias con la memoria real (:doc:`residencia, §2 y §9 </knowledge-base/research/model-residency-and-memory-analysis>`)
+     - **No cubierta:** una instancia por función (chat y servidor), sin registro ni coordinación de memoria; descarga en ``onStop`` si no hay inferencia
+     - «Investigar cobertura» de SmolChat: **ausente**
+   * - Memory Budget
+     - Fracciones por plataforma y RAM, verificadas por pruebas, no por código (política privada)
+     - **Ausente:** delega en ``mmap``; muestra ``availMem`` como memoria «usada» (:doc:`SmolChat, §15 </knowledge-base/research/smolchat-android-analysis>`)
+     - «Política identificada» en OGAM: verificada con restricción; SmolChat: **ausente**
+   * - ASR
+     - Whisper (``whisper.rn`` 0.7.4) y Qwen3-ASR (llama.cpp con proyector de audio), con respaldo Qwen3-ASR → Whisper avisado (``src/services/whisperService.ts:703-731``)
+     - Moonshine (``moonshine-voice`` 0.0.56) para dictado
+     - Verificada; se añade el respaldo entre motores
+   * - Construcción
+     - npm, Gradle y CocoaPods; **sin construcción pública independiente**: depende del repositorio privado ``shared`` (OGP-03)
+     - Gradle con módulos ``app``, ``smollm``, ``smolvectordb`` y ``hf-model-hub-api``; CMake y NDK 27.2; la CI produce solo el APK (:doc:`SmolChat, §2 y §5 </knowledge-base/research/smolchat-android-analysis>`)
+     - Precisada: «dependencias compartidas» son privadas; el AAR de SmolChat no se publica en CI
+   * - Servidor de inferencia
+     - En el núcleo público no se encontró un servidor compatible con OpenAI en el teléfono (``git grep -i localApiServer`` sin resultados; Inspeccionado): el teléfono es **cliente** de servidores de la LAN (``src/services/networkDiscovery.ts``); los únicos servidores HTTP locales son el subproceso de imagen en ``localhost:18081`` (``LocalDreamModule.kt:30-31``) y el canal de archivos de sincronización (``sync/BlobServer.kt``); lo que haya en ``pro`` es Restringido
+     - Ktor 3.0.2 (CIO) en un servicio en primer plano ``specialUse`` (``app/build.gradle.kts:145-147``; :doc:`ejecución entre dispositivos, §4 a §8 </knowledge-base/research/linked-device-execution-analysis>`)
+     - OGAM: investigado (ausente en el núcleo público); SmolChat: verificada
+   * - iOS
+     - Proyecto ``ios/OffgridMobile.xcodeproj`` con ``Podfile``; LiteRT sin módulo iOS
+     - Ninguna (no hay directorio iOS)
+     - Verificada
+   * - Vectorización
+     - RAG con embebedor MiniLM en ``src/services/rag`` y motor ``@offgrid/rag`` privado; vaciado y re-embedding al cambiar de codificador (SR-03)
+     - ``smolvectordb`` existe pero **no está integrado**; dimensión fija 328; sin RAG (SR-08)
+     - Precisada: la «biblioteca vectorial identificada» de SmolChat no la usa la aplicación
+   * - Licencia principal
+     - MIT del repositorio; paquetes ``@offgrid/*`` AGPL-3.0-only (Declarado en ``package-lock.json``)
+     - Apache-2.0 (``LICENSE``); llama.cpp MIT; cpu_features Apache-2.0
+     - Precisada para OGAM: la licencia efectiva de una construcción no es solo MIT
+   * - Seguridad del contexto nativo
+     - Carril nativo por contexto para ASR y espera de las llamadas nativas antes de liberar el texto
+     - El chat libera sin esperar y no serializa; el servidor sí, con ``Mutex`` (SC-LIFE-01)
+     - Ampliación
+   * - Presión de memoria
+     - ``handleMemoryWarning`` bajo el mismo *lock*; en Android depende de ``AppState`` de React Native (no verificado)
+     - Sin ``onTrimMemory`` ni ``onLowMemory``
+     - Ampliación
+   * - Sustitución de modelo
+     - Avisada (ASR)
+     - Silenciosa en el servidor (``OpenAIServerManager.kt:557-567``)
+     - Ampliación
+   * - Aceleración
+     - OpenCL, Hexagon HTP (solo ``Q4_0`` y ``Q8_0``), Metal, Core ML, NPU de LiteRT; comprobación de equivalencia y de aterrizaje en NPU
+     - Solo CPU; variantes que afectan al JNI; Vulkan enlazado sin *backend*
+     - Ampliación
+   * - Adquisición de modelos
+     - SHA-256 solo ante tamaño discrepante en Android; ninguno en iOS ni en Whisper (MA-04)
+     - API de Hugging Face; sin SHA-256 ni revisión fijada (MA-10)
+     - Ampliación
+   * - Actualización del motor
+     - Engine Packs firmados, a prueba y con retorno (OGP-16)
+     - Submódulo de llama.cpp fijado; actualización por recompilación
+     - Ampliación
+   * - Pruebas e integración continua
+     - 1191 rutas en ``__tests__/`` más JUnit y XCTest (no ejecutadas); la CI necesita el repositorio privado
+     - Cuatro archivos de prueba (dos instrumentadas); la CI no ejecuta pruebas
+     - Ampliación
+   * - Otros equipos del Usuario
+     - Cliente de servidores de la LAN; sincronización y delegación de tareas en Pro (no inspeccionable)
+     - Servidor para otros clientes; ninguna selección de destino
+     - Ampliación
+
+**Lectura (inferencia del investigador).** Las dos referencias resuelven problemas distintos: OGAM coordina **varios modelos en un mismo proceso** y por eso necesita residencia, presupuesto y serialización; SmolChat integra **un runtime** en Android con una construcción nativa propia y deja la memoria al sistema. Para ehangor, OGAM informa la matriz de responsabilidades (:ref:`inferencia local, §19 <knowledge-base-research-on-device-inference-analysis-19-differential-coverage-matrix>`) y SmolChat, la construcción nativa y sus límites.
+
+14.4 Correcciones trazables de la 1.4.1 (§162)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Las tablas anteriores conservan el texto de la 1.4.1 y añaden la corrección marcada.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Ubicación
+     - Disposición o afirmación anterior
+     - Evidencia nueva
+     - Fundamento
+     - Impacto
+     - Nueva disposición
+   * - §4.1 y §8, SmolChat, modalidad
+     - «Biblioteca en proceso»
+     - Servidor Ktor en un servicio en primer plano ``specialUse`` (``server/OpenAIServerManager.kt``, ``OpenAIServerService.kt``, ``AndroidManifest.xml:67-74``)
+     - Inspección en el mismo commit que la 1.4.1 (:doc:`ejecución entre dispositivos, §12.3 </knowledge-base/research/linked-device-execution-analysis>`)
+     - Columna de modalidades y estrategia «servidor HTTP local»
+     - Biblioteca en proceso; servidor HTTP opcional en servicio en primer plano
+   * - §4.1 y §6, SmolChat, aceleradores
+     - «CPU ARM (dotprod, i8mm, SVE)»; EXTENDS_EXISTING (R-39)
+     - ``-march`` solo en los objetivos del JNI; ggml común sin esas extensiones (Inspeccionado y configuración simulada Ejecutada)
+     - :doc:`SmolChat, §9 </knowledge-base/research/smolchat-android-analysis>`, SC-VAR-01
+     - Interpretación de la aceleración; R-39
+     - EXTENDS_EXISTING (R-39) conservada; la aceleración se corrige: biblioteca seleccionada ≠ *kernels* optimizados
+   * - §3 y §9, Off Grid AI, alcance público
+     - «Los paquetes ``@offgrid/rag`` y ``@offgrid/speech`` y las extensiones Pro están fuera»
+     - Doce paquetes ``@offgrid/*`` (más ``automation``) en el repositorio privado ``shared``
+     - :doc:`Off Grid AI, §3 </knowledge-base/research/off-grid-ai-analysis>`, OGP-02
+     - Reproducibilidad de la referencia
+     - EXTENDS_EXISTING (sin cambio de disposición; afirmación corregida)
+   * - §11, Off Grid AI, licencia
+     - «MIT: reutilizable con atribución» (en el inventario: «Permisiva»)
+     - 12 entradas ``"license": "AGPL-3.0-only"`` en ``package-lock.json`` (comprobado)
+     - MIT solo cubre el código del repositorio (OGP-21)
+     - Modalidad de reutilización (§145)
+     - MIT con dependencias AGPL-3.0-only: solo conocimiento conceptual para los contratos compartidos
+   * - §9, Off Grid AI, Hexagon
+     - Afirmación del proyecto no comprobada
+     - ``src/utils/acceleration.ts:5-18``
+     - :doc:`Off Grid AI, §9 </knowledge-base/research/off-grid-ai-analysis>`, OGP-12
+     - Nivel de evidencia
+     - Verificado en código (ALREADY_COVERED, corroborado)
+   * - §10, H-03
+     - Solo PocketPal sin hash
+     - OGAM y SmolChat tampoco verifican siempre; completitud de conjuntos por existencia o tamaño
+     - :doc:`adquisición </knowledge-base/research/model-artifact-acquisition-analysis>`, MA-04, MA-07, MA-10
+     - R-53; Model Artifact Group
+     - EXTENDS_EXISTING (sin cambio)
+
+**Corrección pendiente en otra autoridad (no aplicada aquí).** La :doc:`investigación de ejecución entre dispositivos </knowledge-base/research/linked-device-execution-analysis>`, §2.6, atribuye a la 1.4.1 el registro de un «servidor local de OGAM» (``localApiServer``); el registro de la 1.4.1 lo sitúa en PocketPal AI (``src/services/localApiServer/`` existe en ``25b1c1c``) y en OGAM ``25ed01f`` no aparece. Se entrega como propuesta a su responsable.
+
+14.5 Alternativas de integración y separación de responsabilidades (§94 y §95)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Ya cubiertas por la :doc:`organización multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §16.5 (las siete cadenas del §94 con los doce criterios) y §16.6 (las nueve responsabilidades del §95). No se duplican: la diferencia entre OGAM y SmolChat en quién mantiene la copia del motor (bifurcación del *binding* frente a submódulo) ya está en aquella §16.5. Lo único que esta comparación añade es la dimensión de actualización del motor de la tabla del §14.3 (Engine Packs frente a recompilación).
+
+14.6 Disposición y métricas
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- **§92:** 12 referencias contrastadas: 6 verificadas, 1 verificada con restricción (OGAM), 4 parcial o precisada (Gallery, MNN, Moonshine, Device Rules), 1 verificada en su método (XeBench); una precisión de categoría (FFmpeg es dependencia). **EXTENDS_EXISTING** sobre el inventario de referencias.
+- **§93:** 12 dimensiones de la instrucción contrastadas (6 verificadas, 3 precisadas y 3 marcadas «investigar» resueltas; ninguna refutada por completo) y 8 añadidas. Dos «investigar cobertura» resueltas: SmolChat **no** tiene residencia ni presupuesto de memoria. Un «investigar por separado» resuelto: el núcleo público de OGAM no expone un servidor de inferencia en el teléfono. **EXTENDS_EXISTING**.
+- **Correcciones de la 1.4.1:** 6 en este documento (§14.4) y 1 propuesta a otra autoridad.

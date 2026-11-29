@@ -5,8 +5,8 @@ Inferencia local: modelos, runtimes y ejecución
 ===============================================
 
 :Responsabilidad: conocimiento investigado sobre inferencia local (on-device, edge y local-first) para las capacidades de procesamiento de ehangor: vocabulario diferenciado, familias de modelos y tamaños verificados, runtimes y sus dimensiones, integración nativa, alternativas y modalidades de ejecución, ciclo de vida de modelos, recursos, admisión, selección de ejecución y procesamiento incremental, con la evidencia y la disposición de cada hallazgo frente a las autoridades vigentes.
-:Estado: investigación del 2026-11-29 (instrucción ehangor 1.4.1, Partes XII a XVII, §69 a §97). Análisis estático de código y documentación, y consulta de metadatos públicos de Hugging Face sin descargar pesos. **No se compiló ni se ejecutó ningún runtime y no se midió nada en un dispositivo:** ninguna cifra de este documento es un resultado experimental propio, salvo las comprobaciones de tamaño y SHA-256 contra los metadatos publicados (§7). No es una decisión, una selección de runtime o de modelo, ni una arquitectura de ehangor.
-:Fuentes: once clones de referencia en ``/tmp/ref141/`` con su commit (§1); el catálogo móvil de VoiceBlueprintPro (``mobile/contract/models.json`` en ``e9a2a637d8710dfa7106c988c50be9525ce6d768``), que es el origen de las cifras del §75 de la instrucción; la API pública de Hugging Face (``/api/models/<repo>/revision/<rev>?blobs=true``) y las fichas de modelo; los archivos ``LICENSE`` publicados; la documentación web de ONNX Runtime; y las autoridades de ehangor citadas en cada sección. Solo se citan rutas, líneas y símbolos; no se copia código.
+:Estado: investigación del 2026-11-29 (instrucción ehangor 1.4.1, Partes XII a XVII, §69 a §97). Análisis estático de código y documentación, y consulta de metadatos públicos de Hugging Face sin descargar pesos. **No se compiló ni se ejecutó ningún runtime y no se midió nada en un dispositivo:** ninguna cifra de este documento es un resultado experimental propio, salvo las comprobaciones de tamaño y SHA-256 contra los metadatos publicados (§7). No es una decisión, una selección de runtime o de modelo, ni una arquitectura de ehangor. **Ampliado el 2026-11-29 (instrucción ehangor 1.4.2, Parte XVIII, §96 a §99):** §19 reconsidera la disposición del §12.5 con una matriz contractual de 19 responsabilidades frente al código de ehangor (``f797d18``), sin ejecución nueva.
+:Fuentes: once clones de referencia en ``/tmp/ref141/`` con su commit (§1); el catálogo móvil de VoiceBlueprintPro (``mobile/contract/models.json`` en ``e9a2a637d8710dfa7106c988c50be9525ce6d768``), que es el origen de las cifras del §75 de la instrucción; la API pública de Hugging Face (``/api/models/<repo>/revision/<rev>?blobs=true``) y las fichas de modelo; los archivos ``LICENSE`` publicados; la documentación web de ONNX Runtime; y las autoridades de ehangor citadas en cada sección. Para el §19 (1.4.2): OGAM ``25ed01f844eb7dbf1ff8cb2a267862e40e2b7b90``, SmolChat-Android ``af1ad0a686a4fea8bd4d0f7bc05995a11c219fd3``, el código y las pruebas de ehangor en ``f797d18`` y las investigaciones de la 1.4.2 citadas en su §19.1. Solo se citan rutas, líneas y símbolos; no se copia código.
 :Relación con ehangor: insumo de C16 (Procesamiento), UC-33 a UC-39 y SUP-P10 (propuesto), del :doc:`diseño, §18 </architecture/03-target-architecture-and-evolution>` y de los riesgos R-37 a R-39 y R-42. Complementa, sin sustituirla, la :doc:`matriz tecnológica del análisis de requisitos, §16.6 </requirements/requirements-analysis>` y el estudio de VoiceBlueprintPro de la misma instrucción.
 
 1. Método, evidencia y referencias
@@ -1960,6 +1960,8 @@ El orden no es estrictamente secuencial: una admisión negativa puede devolver a
 
 **Disposición:** ALREADY_COVERED (diseño §18.4: «No se impone un modelo por worker ni un único runtime compartido»). No se demuestra necesidad de mecanismos adicionales (§91).
 
+**Reconsiderada en la 1.4.2 (§162).** La disposición anterior se conserva aquí como registro. Con evidencia nueva de OGAM, de SmolChat y del código de ehangor, la nueva disposición es **EXTENDS_EXISTING**: se mantiene ALREADY_COVERED para la admisión como concepto, la cancelación en pasos, el aislamiento por proceso en escritorio y la cola única, y se retira «no se demuestra necesidad de mecanismos adicionales» para residencia, expulsión, presupuesto de memoria, ciclo de vida del contexto nativo y serialización de operaciones nativas (:ref:`§19.2 <knowledge-base-research-on-device-inference-analysis-19-differential-coverage-matrix>`).
+
 .. _knowledge-base-research-on-device-inference-analysis-12-6-privacidad-y-control-del-usuario-110:
 
 12.6 Privacidad y control del Usuario (§110)
@@ -2271,6 +2273,8 @@ No toda modificación obliga a regenerar todo, y no se reutiliza un resultado cu
 
 **Conclusión (II, PC):** los escenarios de inferencia caben en la cola, el job, los reintentos, la cancelación, la recuperación y la persistencia existentes, ampliados con nuevos tipos de job, motivos de fallo y evidencia de recuperación por segmento. No se encuentra ninguna necesidad que exija una segunda cola, un segundo sistema de trabajos o un segundo sistema de recuperación (§97). **Disposición:** ALREADY_COVERED (diseño §18.3 y §18.6; ADR-0035 en orientación).
 
+**Revisada en la 1.4.2 sin cambio de disposición:** la comparación contractual con OGAM y SmolChat confirma la conclusión y la precisa: las responsabilidades de recursos y de contexto nativo que la cola no cubre necesitan contratos diferenciados, no una segunda cola (:ref:`§19.6 <knowledge-base-research-on-device-inference-analysis-19-6-consolidation>`).
+
 14. Licencias por componente (§106 y §107)
 ------------------------------------------
 
@@ -2475,6 +2479,31 @@ Las licencias no impiden investigar comportamiento ni contratos (§107). **Dispo
      - Ausencia (§1.2)
      - UNVERIFIED
      - Inventario de referencias
+   * - INF-29 (1.4.2)
+     - Disposición del §12.5 reconsiderada: la cobertura se apoyaba en la ausencia de una imposición, no en un contrato; la serialización la hace quien integra, no el runtime
+     - Inspeccionado (ehangor, OGAM, SmolChat); II (§19.2)
+     - EXTENDS_EXISTING (antes ALREADY_COVERED)
+     - Diseño §18.4; BR-46; SUP-P10
+   * - INF-30 (1.4.2)
+     - La cancelación cooperativa de ehangor solo se observa en el siguiente evento publicado; una operación que no publica se detiene terminando el árbol de procesos
+     - Inspeccionado (``worker_loop.py:70-88``; ``run_queue.py:174-192``); Cubierto por pruebas (§19.5)
+     - EXTENDS_EXISTING
+     - Diseño §18.4; UC-05; R-33
+   * - INF-31 (1.4.2)
+     - Workers persistentes conservan estado entre jobs: un modelo cargado en un worker quedaría residente sin que la cola lo sepa
+     - Inspeccionado (``worker_loop.py:122``; ``process_worker_pool.py:312-327``); II
+     - EXTENDS_EXISTING
+     - Diseño §18.4; R-39
+   * - INF-32 (1.4.2)
+     - Matriz diferencial de 19 responsabilidades: 4 cubiertas, 8 parciales, 3 no cubiertas, 3 diferidas, 1 no aplicable
+     - Inspeccionado; II (§19.4 y §19.5)
+     - Por responsabilidad (§19.4)
+     - C03, C05, C09, C13, C16, C17
+   * - INF-33 (1.4.2)
+     - Consolidación sin segundo mecanismo; contratos diferenciados para admisión, residencia, expulsión, contexto nativo, *backend* y sustitución de modelo
+     - II, PC (§19.6)
+     - ALREADY_COVERED (INF-26 confirmado) / EXTENDS_EXISTING
+     - ADR-0034, ADR-0035; diseño §18.4
 
 16. Riesgos candidatos (§119): equivalencias con el registro
 ------------------------------------------------------------
@@ -2603,3 +2632,458 @@ Este documento no modifica autoridades compartidas (contexto de la instrucción)
 - **Memoria:** salvo el RSS máximo medido en el experimento de whisper.cpp en CPU (253,6 MiB con tiny.en y 366,9 MiB con base.en; ``doc/quality/experiments/whisper-cpp-cpu-transcription.json``), todas las cifras de memoria son declaraciones o cálculos.
 - **Pesos no descargados:** las licencias de pesos fuera de Hugging Face (Demucs) y de datos (Lessac) no se verificaron.
 - **Frontera de continuidad:** el siguiente paso es cualificar en dispositivo, con pesos de menos de 600 MB, al menos Whisper tiny int8 en sherpa-onnx y en whisper.cpp (mismo modelo, dos formatos: §6.2) para medir memoria máxima frente a tamaño de archivo; y contrastar con el estudio de VoiceBlueprintPro la inconsistencia del identificador de OmniVoice (INF-08) y la de su licencia (INF-04).
+
+.. _knowledge-base-research-on-device-inference-analysis-19-differential-coverage-matrix:
+
+19. Reconsideración de recursos y matriz diferencial de cobertura (instrucción 1.4.2, Parte XVIII)
+--------------------------------------------------------------------------------------------------
+
+Ampliación del 2026-11-29 (instrucción ehangor 1.4.2, §96 a §99). Esta sección no sustituye las anteriores: recupera la disposición del §12.5 y la reconsidera con una comparación **contractual**, responsabilidad por responsabilidad, entre lo que ehangor ya tiene y lo que muestran Off Grid AI (OGAM) y SmolChat-Android. No diseña componentes, no selecciona runtimes y no autoriza ninguna implementación (instrucción 1.4.2, §5): identificar una responsabilidad no es autorizarla.
+
+19.1 Método, evidencia y fuentes
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Niveles de evidencia (instrucción 1.4.2, §16).** **Declarado** (equivale a AP u OD del §1.1), **Inspeccionado** (OC: ruta, línea, símbolo), **Cubierto por pruebas** (PT: prueba identificada y aserciones leídas, no ejecutada por separado), **Ejecutado**, **Propuesto** (PC) y **Restringido**, más *inferencia del investigador* (II). Ninguna fila de esta sección es un resultado experimental propio.
+
+**Revisión de ehangor.** Todas las rutas de ehangor se inspeccionaron en la rama de integración de la 1.4.2 (``f797d18``, que no cambia código respecto de ``develop`` ``3a96c90``). Las pruebas citadas se identificaron por nombre y se leyeron sus aserciones; solo se ejecutan dentro del gate ``tests`` del repositorio, no una a una.
+
+**Insumos de la misma instrucción**, cuya evidencia sobre las referencias se reutiliza sin repetirla: :doc:`residencia de modelos y memoria </knowledge-base/research/model-residency-and-memory-analysis>` (§2 a §12), :doc:`análisis de SmolChat-Android </knowledge-base/research/smolchat-android-analysis>` (§8 a §16 y §22), :doc:`adquisición de modelos y artefactos </knowledge-base/research/model-artifact-acquisition-analysis>` (§4, §8 y §9), :doc:`ejecución entre dispositivos </knowledge-base/research/linked-device-execution-analysis>` (§3 y §12), :doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>` (§4, §5, §10 y §11) y :doc:`Off Grid AI: plataforma, aceleración e ingeniería </knowledge-base/research/off-grid-ai-analysis>` (§6 a §8 y §14). Las afirmaciones sobre **ehangor** de esos documentos se volvieron a comprobar en el código; las afirmaciones sobre OGAM que deciden una fila se comprobaron en ``25ed01f`` cuando se indica.
+
+**Referencias.** OGAM ``https://github.com/off-grid-ai/OGAM`` ``25ed01f844eb7dbf1ff8cb2a267862e40e2b7b90`` (la política de ``@offgrid/models`` está en un repositorio privado: solo se conoce por pruebas y comentarios, :doc:`residencia, §14 </knowledge-base/research/model-residency-and-memory-analysis>`); SmolChat-Android ``https://github.com/shubham0204/SmolChat-Android`` ``af1ad0a686a4fea8bd4d0f7bc05995a11c219fd3``.
+
+19.2 Recuperación y reconsideración de la disposición del §12.5 (§96 y §162)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Elemento (§162)
+     - Contenido
+   * - Disposición anterior
+     - «**ALREADY_COVERED** (diseño §18.4: "No se impone un modelo por worker ni un único runtime compartido"). No se demuestra necesidad de mecanismos adicionales (§91).» (§12.5, instrucción 1.4.1). La tabla del mismo §12.5 atribuía la serialización por contexto al runtime («lo impone el runtime») y dejaba la carga y descarga perezosas y la reutilización de recursos «por medir»
+   * - Evidencia nueva
+     - (1) OGAM necesitó, además de un *lock* FIFO global para cargar y descargar (``src/services/modelResidency/index.ts:141-153``, Inspeccionado en ``25ed01f``), un carril nativo por contexto para **todas** las operaciones de transcripción (``src/services/whisperService.ts:111-118``) porque sus fallos nativos ocurrieron entre uso y liberación, no en la carga (:doc:`residencia, §11 </knowledge-base/research/model-residency-and-memory-analysis>`); aun así su contabilidad de residentes diverge de la memoria real (RES-02 a RES-05). (2) SmolChat libera el contexto del chat sin esperar a la operación nativa en curso y no serializa las llamadas del chat, mientras su servidor sí lo hace con un ``Mutex`` (SC-LIFE-01; :doc:`SmolChat, §16 </knowledge-base/research/smolchat-android-analysis>`). (3) En ehangor la cola envía un job por worker libre sin estado de modelos ni de memoria (``ehangor/job_queue/run_queue.py:245-260``), los workers son procesos persistentes que conservan lo que creó su ``MediaSource`` entre jobs (``ehangor/workers/worker_loop.py:122``; ``ehangor/workers/process_worker_pool.py:312-327``) y la cancelación cooperativa solo se observa en el siguiente evento publicado (``ehangor/workers/worker_loop.py:70-88``): una operación que no publica se detiene únicamente terminando el árbol de procesos (``run_queue.py:174-192``; prueba ``test_job_without_progress_is_terminated_with_its_child_after_the_grace_period``, ``tests/job_queue/test_cancellation_with_real_workers.py:166``)
+   * - Fundamento
+     - La frase citada del diseño **no impone** un modelo de residencia, pero tampoco **asigna** las responsabilidades de residencia, expulsión, presupuesto de memoria, ciclo de vida del contexto nativo y serialización de operaciones nativas: la cobertura se apoyaba en la ausencia de una imposición, no en un contrato. Las dos referencias muestran además que la serialización no la «impone el runtime»: llama.cpp no la proporciona y la tuvo que añadir quien integra la biblioteca (OGAM) o la omitió (chat de SmolChat). Criterio del §98: «la cola puede controlar trabajos sin administrar memoria residente» y «la cancelación de trabajos no demuestra cancelación segura de operaciones nativas»
+   * - Impacto
+     - Ningún cambio de código, de requisitos ni de identidades. Afecta, cuando se reconcilien, a la redacción del diseño, §18.4, a BR-46 (qué es un recurso), a SUP-P10 (medir la huella tras cargar) y a la cualificación. No justifica una segunda cola, un segundo sistema de trabajos, de descargas o de recuperación ni un coordinador nuevo (§19.6)
+   * - Nueva disposición
+     - **EXTENDS_EXISTING** para concurrencia y ciclo de vida, con la cobertura por responsabilidad de la matriz (§19.4): Model Residency y Native Operation Serialization no cubiertas; Model Eviction, Memory Budget, Resource Admission y Native Context Lifecycle parcialmente cubiertas. Se **conserva ALREADY_COVERED** para lo que sí tenía contrato: admisión como concepto (BR-46, diseño §18.4), cancelación en pasos (diseño §18.4), aislamiento por proceso en escritorio (ADR-0034) y una única cola (§13.6)
+
+**Contradicción entre las propuestas recibidas y su resolución.** El responsable de residencia propuso cambiar la disposición a EXTENDS_EXISTING (:doc:`residencia, §12.3 </knowledge-base/research/model-residency-and-memory-analysis>`); el de SmolChat, conservar ALREADY_COVERED «para la necesidad» y añadir la evidencia (:doc:`SmolChat, §16 </knowledge-base/research/smolchat-android-analysis>`). Ambas coinciden en los hechos y difieren en el alcance de la frase. Se resuelve dividiéndola: lo que tenía contrato conserva ALREADY_COVERED y la afirmación «no se demuestra necesidad de mecanismos adicionales» se retira, porque la evidencia nueva demuestra necesidades contractuales (no componentes) en cuanto ehangor integre una biblioteca de inferencia en un proceso que no termina por job.
+
+19.3 Criterio de cobertura (§98)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Categorías: **Cubierta**, **Parcialmente cubierta**, **No cubierta**, **No aplicable**, **No necesaria bajo las condiciones actuales**, **Requiere ampliación conceptual**, **Diferida** y **No verificada**. Una responsabilidad está **cubierta** solo si existe un contrato de ehangor (requisito, regla, diseño aprobado o código) que diga qué se garantiza para esa responsabilidad, con evidencia en código o en una autoridad vigente; la coincidencia de nombres no cuenta (la cola ordena trabajos, no modelos residentes). «Condiciones actuales» significa: ehangor obtiene contenido en escritorio con un pool de procesos, sin ninguna capacidad de inferencia implementada. Las disposiciones usan las categorías del §162 de la instrucción 1.4.2 y la autoridad afectada de ehangor.
+
+19.4 Matriz resumida
+~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Responsabilidad (§97)
+     - Cobertura (§98)
+     - Disposición
+     - Relación funcional
+     - Consolidación (§99)
+   * - Job Management
+     - Cubierta (datos por ampliar)
+     - ALREADY_COVERED; EXTENDS_EXISTING en tipos y motivos
+     - NEED-01, NEED-02; C03; UC-02, UC-03
+     - Se consolida: el mismo job
+   * - Queue Management
+     - Cubierta para trabajos
+     - ALREADY_COVERED
+     - NEED-01; C03; BR-46; UC-03
+     - Se consolida: la misma cola
+   * - Retry
+     - Cubierta
+     - ALREADY_COVERED
+     - NEED-02; C03; UC-07
+     - Se consolida
+   * - Job Recovery
+     - Cubierta para la obtención; por segmento, requiere ampliación conceptual
+     - ALREADY_COVERED; EXTENDS_EXISTING (§18.3, INF-20)
+     - NEED-02; C05; UC-06
+     - Se consolida: la misma recuperación
+   * - Resource Admission
+     - Parcialmente cubierta
+     - EXTENDS_EXISTING
+     - NEED-07; C09; BR-46; UC-33 a UC-38
+     - Contrato diferenciado en la admisión existente
+   * - Memory Budget
+     - Parcialmente cubierta; no necesaria bajo las condiciones actuales
+     - EXTENDS_EXISTING (estructura); NOT_APPLICABLE (cifras de OGAM)
+     - NEED-07; C09; SUP-P10
+     - Entrada de la admisión, no servicio propio
+   * - Model Management
+     - Parcialmente cubierta
+     - ALREADY_COVERED en orientación; EXTENDS_EXISTING
+     - NEED-05, NEED-07; C13, C16; UC-39, UC-17, UC-26
+     - Se consolida con la obtención verificada y la cola
+   * - Model Residency
+     - No cubierta; requiere ampliación conceptual
+     - EXTENDS_EXISTING
+     - NEED-07; C09, C16; diseño §18.4
+     - Contrato diferenciado (admisión y adaptador del runtime)
+   * - Model Eviction
+     - Parcialmente cubierta
+     - EXTENDS_EXISTING
+     - NEED-07; C09; diseño §18.4
+     - Contrato diferenciado, con la residencia
+   * - Co-residency
+     - No necesaria bajo las condiciones actuales; diferida
+     - DEFERRED
+     - C09, C16; UC-33 a UC-38
+     - Resultado de la admisión, no responsabilidad propia
+   * - Model Pinning
+     - No necesaria bajo las condiciones actuales
+     - NOT_APPLICABLE (por ahora)
+     - —
+     - La protección del modelo en uso pertenece a Model Eviction
+   * - Native Context Lifecycle
+     - Parcialmente cubierta (proceso aislado sí; biblioteca integrada no)
+     - EXTENDS_EXISTING
+     - NEED-02; C16; UC-05; R-33
+     - Contrato diferenciado del adaptador del runtime
+   * - Native Operation Serialization
+     - No cubierta en proceso; no necesaria bajo las condiciones actuales
+     - EXTENDS_EXISTING
+     - C16; R-33
+     - Contrato diferenciado por contexto; nunca una segunda cola
+   * - Runtime Selection
+     - Parcialmente cubierta (orientación)
+     - ALREADY_COVERED en parte; EXTENDS_EXISTING (§12.4, sin cambio)
+     - C16; diseño §18.5
+     - Decisión dentro de la operación, no componente
+   * - Backend Selection
+     - Parcialmente cubierta; requiere ampliación conceptual
+     - EXTENDS_EXISTING
+     - C09, C16; SUP-P10; R-39
+     - Contrato de cualificación y registro
+   * - Model Fallback
+     - No cubierta; requiere ampliación conceptual
+     - EXTENDS_EXISTING (BR-55 (1); INF-22, sin cambio)
+     - NEED-07; C16; BR-55; UC-33 a UC-39
+     - Regla de la especificación; no es Retry
+   * - Execution Target Selection
+     - No cubierta; diferida
+     - DEFERRED (Q13; INF-15 e INF-16, sin cambio)
+     - NEED-07, NEED-08; C09, C16
+     - Condición de la ejecución del mismo job
+   * - Model Artifact Group
+     - Parcialmente cubierta como patrón; requiere ampliación conceptual para modelos
+     - NEW_CANDIDATE (concepto, DC-18)
+     - NEED-07; C05, C13; UC-39; DC-18
+     - Se consolida con la obtención verificada
+   * - Embedding Index Lifecycle
+     - No cubierta; diferida
+     - DEFERRED
+     - NEED-04; C17; R-42; DC-26, DC-27
+     - Un reindexado sería un job más
+
+19.5 Detalle por responsabilidad
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Cada entrada tiene los diez campos del §97. «Implementación existente» se refiere a ehangor; la evidencia de las referencias se cita por su documento.
+
+**Job Management (solicitudes, estados y trabajos).**
+
+- *Necesidad:* que cada petición del Usuario sea un trabajo persistente con identidad, estado y causa de fallo comprensible (NEED-01, NEED-02).
+- *Contrato esperado:* identidad estable; estados y transiciones válidas; tipo de operación; motivo de fallo clasificado; persistencia entre reinicios.
+- *Implementación existente:* entidad ``Job`` inmutable (``ehangor/jobs/job.py:31-253``); siete estados (``ehangor/jobs/job_status.py:6-15``) con ``ALLOWED_TRANSITIONS`` (``ehangor/jobs/job_lifecycle.py:5-22``); ``SqliteJobStore`` y bandeja de peticiones por SQLite (ADR-0034). ``JobKind`` solo tiene ``EXPANSION`` y ``DOWNLOAD`` (``ehangor/jobs/job_kind.py:6-10``) y ``FailureReason`` no tiene categorías de recurso, modelo, licencia ni integridad (``ehangor/jobs/failure_reason.py:6-17``).
+- *Evidencia:* Inspeccionado. OGAM y SmolChat no aportan un sistema de trabajos que ehangor no tenga (OGAM delega tareas sincronizadas a un escritorio con identidad de ejecución, :doc:`ejecución entre dispositivos, §2 </knowledge-base/research/linked-device-execution-analysis>`).
+- *Pruebas:* ``tests/jobs/test_job_lifecycle.py:37`` y ``:48`` (transición permitida solo si figura en el diagrama); ``tests/jobs/test_job.py``; ``tests/job_storage/test_sqlite_job_store.py:315`` (los jobs sobreviven al cierre de la base de datos).
+- *Cobertura:* Cubierta; los tipos de operación y motivos de fallo de inferencia son datos por ampliar, no otro contrato.
+- *Restricciones:* el job viaja entre procesos (inmutable, serializable); el progreso por segmento es estado de ejecución, no del dominio (§13.6).
+- *Disposición:* ALREADY_COVERED (sin cambio respecto de §13.6); EXTENDS_EXISTING en ``JobKind`` y ``FailureReason`` (diseño §18.8, «Errores»).
+- *Relación funcional:* NEED-01, NEED-02; C03; UC-02, UC-03, UC-33 a UC-38.
+- *Trabajo futuro:* nuevos tipos de job y motivos de fallo cuando se implementen las operaciones de procesamiento (etapa posterior, no autorizada).
+
+**Queue Management (orden y concurrencia de trabajos).**
+
+- *Necesidad:* ejecutar los trabajos pendientes en un orden determinista y con concurrencia acotada (NEED-01).
+- *Contrato esperado:* qué job se envía, cuándo y a qué ejecutor; desempate determinista; elegibilidad, prioridad y recursos (BR-46).
+- *Implementación existente:* un job pendiente por worker libre (``ehangor/job_queue/run_queue.py:245-260``), en orden de identificador (``ehangor/job_storage/sqlite_job_store.py:128-134``); la concurrencia es ``worker_count`` (``ehangor/workers/process_worker_pool.py:80-115``). La prioridad, la elegibilidad y la disponibilidad de recursos de BR-46 están aprobadas y **sin implementar** (:doc:`reglas de negocio </requirements/business-rules>`, BR-46).
+- *Evidencia:* Inspeccionado. OGAM ordena **operaciones sobre modelos** con un *lock* FIFO global, no trabajos del Usuario (:doc:`residencia, §9 </knowledge-base/research/model-residency-and-memory-analysis>`): mismo nombre de «orden», otra responsabilidad.
+- *Pruebas:* ``test_jobs_are_submitted_as_running_only_to_idle_workers_oldest_first`` (``tests/job_queue/test_run_queue.py:170``); ``test_each_worker_runs_one_job_at_a_time`` (``tests/workers/test_process_worker_pool.py:152``).
+- *Cobertura:* Cubierta para el orden y la concurrencia de trabajos; la cola **no** controla memoria ni modelos cargados (§98).
+- *Restricciones:* ``worker_count`` no basta como límite cuando las operaciones usan recursos distintos (diseño §18.4).
+- *Disposición:* ALREADY_COVERED.
+- *Relación funcional:* NEED-01; C03; BR-46; UC-03, UC-14.
+- *Trabajo futuro:* implementar BR-46 (etapa posterior); el envío consultaría la admisión de recursos en lugar de contar solo workers libres.
+
+**Retry (repetición controlada).**
+
+- *Necesidad:* repetir un trabajo fallido o cancelado sin perder lo reutilizable (NEED-02).
+- *Contrato esperado:* solo desde estados finales repetibles; nuevo intento contado; conserva lo registrado y los parciales.
+- *Implementación existente:* ``Job.retry`` (``ehangor/jobs/job.py:111-123``; repetibles: ``FAILED`` y ``CANCELLED``, l. 25); ``RunQueue._retry`` con descendientes (``ehangor/job_queue/run_queue.py:206-218``); ``RetryJob`` (``ehangor/job_queue/retry_job.py:28-61``). Distinto de los reintentos internos de red de yt-dlp, que son de la dependencia (``tests/media_extraction/test_yt_dlp_download_retry_contract.py``).
+- *Evidencia:* Inspeccionado. OGAM distingue cuatro casos de reintento de descarga (:doc:`adquisición, §9 </knowledge-base/research/model-artifact-acquisition-analysis>`), que caben en el mismo contrato.
+- *Pruebas:* ``test_retried_failed_job_runs_again_as_a_new_attempt`` y ``test_retrying_a_playlist_is_idempotent_and_never_downloads_twice`` (``tests/job_queue/test_run_queue_job_requests.py:168``, ``:327``); ``tests/job_queue/test_retry_job.py:43``.
+- *Cobertura:* Cubierta.
+- *Restricciones:* el reintento repite el job entero; reanudar por segmento es Job Recovery. Sustituir el modelo no es reintentar (Model Fallback).
+- *Disposición:* ALREADY_COVERED.
+- *Relación funcional:* NEED-02; C03; UC-07.
+- *Trabajo futuro:* —
+
+**Job Recovery (continuación y recuperación).**
+
+- *Necesidad:* que un cierre inesperado no pierda el trabajo hecho (NEED-02).
+- *Contrato esperado:* tras un cierre, los trabajos en curso vuelven a la cola y los que se cancelaban quedan cancelados, con un único escritor de estado; reanudación desde la evidencia conservada.
+- *Implementación existente:* ``RecoverInterruptedJobs`` (``ehangor/job_queue/recover_interrupted_jobs.py:29-50``) y ``Job.recover_from_interruption`` (``ehangor/jobs/job.py:230-246``); parciales propios por job (``job.py:144-164``) que yt-dlp reanuda. Un worker caído deja su job ``FAILED`` con ``WORKER_CRASHED`` (``process_worker_pool.py:340-365``) y no se reintenta solo.
+- *Evidencia:* Inspeccionado. OGAM marca una carga copiada «en curso» y, si el siguiente arranque la encuentra, carga mapeado para no repetir el cierre (:doc:`residencia, §2.4 </knowledge-base/research/model-residency-and-memory-analysis>`). En ehangor no hay reintento automático tras ``WORKER_CRASHED``, así que no puede formarse un ciclo de cierres (II).
+- *Pruebas:* ``tests/job_queue/test_recover_interrupted_jobs.py:48`` y ``:73``; ``test_download_interrupted_for_real_resumes_from_its_partial_file`` (``tests/job_queue/test_real_interruption_recovery.py:112``).
+- *Cobertura:* Cubierta para la obtención; la recuperación por segmento de una operación de inferencia requiere ampliación conceptual (diseño §18.3: dónde vive la evidencia de recuperación) y la descarga de modelos no reanuda (INF-20).
+- *Restricciones:* un modelo cargado no se recupera: se vuelve a cargar.
+- *Disposición:* ALREADY_COVERED; EXTENDS_EXISTING (diseño §18.3; INF-20).
+- *Relación funcional:* NEED-02; C05; UC-06, UC-39 A3.
+- *Trabajo futuro:* evidencia de recuperación por segmento (diseño §18.3, pendiente de cualificación).
+
+**Resource Admission (disponibilidad antes de ejecutar).**
+
+- *Necesidad:* no iniciar una operación que no puede completarse con los recursos del equipo, y decir por qué (NEED-07).
+- *Contrato esperado:* antes de enviar o cargar, decidir con recursos declarados y medidos —incluidos memoria y modelos cargados— si se ejecuta, se aplaza, se elige una alternativa cualificada o se informa; nunca reducir la calidad en silencio (§12.3).
+- *Implementación existente:* ninguna en código: el envío solo cuenta workers libres (``run_queue.py:251-254``). BR-46 limita los recursos a «workers, espacio, red»; el diseño, §18.4, enumera además RAM, VRAM, memoria unificada, NPU, batería, condiciones térmicas, «sesiones de inferencia y modelos cargados» y los tipos de evidencia.
+- *Evidencia:* Inspeccionado (ehangor); OGAM decide con ``makeRoomFor`` antes de cargar y bajo el *lock* global (:doc:`residencia, §2.2 y §9 </knowledge-base/research/model-residency-and-memory-analysis>`); SmolChat no admite nada (:doc:`SmolChat, §15 </knowledge-base/research/smolchat-android-analysis>`).
+- *Pruebas:* ninguna en ehangor.
+- *Cobertura:* Parcialmente cubierta (especificada en el diseño; BR-46 no incluye memoria ni modelos; sin implementar).
+- *Restricciones:* la admisión no conoce motores concretos (diseño §18.4); en móvil la memoria disponible cambia por decisión del sistema (:doc:`residencia, §10 </knowledge-base/research/model-residency-and-memory-analysis>`).
+- *Disposición:* EXTENDS_EXISTING (antes: ALREADY_COVERED en parte, §12.4).
+- *Relación funcional:* NEED-07; C09; BR-46; UC-33 a UC-38.
+- *Trabajo futuro:* que BR-46, al reconciliarse, nombre la memoria y los modelos cargados como recursos.
+
+**Memory Budget (límites computacionales).**
+
+- *Necesidad:* que la suma de lo cargado no supere lo que el sistema permite al proceso (NEED-07).
+- *Contrato esperado:* distinguir techo físico, memoria disponible y memoria asignable al proceso, y memoria limpia (páginas de archivo mapeadas) frente a sucia; estimar antes y **medir después** de cargar; métricas con el mismo significado en cada plataforma.
+- *Implementación existente:* ninguna en código; el diseño, §18.4, trata RAM, VRAM y memoria unificada como recursos y respeta el «presupuesto explícito del runtime»; SUP-P10 (propuesto) mide en la cualificación.
+- *Evidencia:* OGAM: fracciones por plataforma y RAM, verificadas solo por pruebas porque la política está en un paquete privado; su métrica de huella en Android mide el uso del sistema, no el del proceso (:doc:`residencia, §4 y §10 </knowledge-base/research/model-residency-and-memory-analysis>`). SmolChat: sin presupuesto; delega en ``mmap`` (:doc:`SmolChat, §15 </knowledge-base/research/smolchat-android-analysis>`).
+- *Pruebas:* ninguna en ehangor.
+- *Cobertura:* Parcialmente cubierta (enunciada como recurso); no necesaria bajo las condiciones actuales (la obtención no carga modelos).
+- *Restricciones:* las cifras de OGAM son decisiones de su producto y no se trasladan.
+- *Disposición:* EXTENDS_EXISTING (estructura); NOT_APPLICABLE (cifras).
+- *Relación funcional:* NEED-07; C09; SUP-P10; R-39.
+- *Trabajo futuro:* medir huella tras cargar en la cualificación (SUP-P10).
+
+**Model Management (modelos disponibles).**
+
+- *Necesidad:* obtener, verificar, registrar y eliminar modelos con procedencia, revisión y licencia (NEED-05, NEED-07).
+- *Contrato esperado:* UC-39: obtención con espacio previo, verificación de integridad antes de publicar, registro con procedencia y licencia, propiedad del Usuario respetada.
+- *Implementación existente:* ninguna para modelos. Patrón existente para un artefacto: ``scripts/acquire_ffmpeg.py`` verifica la lista exacta y el SHA-256 de cada archivo (``verify_build``, l. 123-146), extrae a un lado y publica con un renombrado (``install_build``, l. 182-202); no reanuda (``download``, l. 149-159); verificación al localizar en ``ehangor/ffmpeg_discovery/managed_build.py:31`` con caché de sumas (``checksum_cache.py:18``).
+- *Evidencia:* Inspeccionado. OGAM y SmolChat no aportan una necesidad que exija otro sistema de descargas (MA-11).
+- *Pruebas:* ``tests/scripts/test_acquire_ffmpeg.py`` (17 pruebas, l. 107 a 347: archivo con otra suma rechazado sin instalar nada, build dañada sustituida, URL que no responde sin dejar build); ``tests/ffmpeg_discovery/test_managed_ffmpeg_build.py``.
+- *Cobertura:* Parcialmente cubierta (orientación y patrón; sin implementación para modelos; sin reanudación).
+- *Restricciones:* INF-20; el diseño §18.6 conserva el texto de UC-39, paso 4, hasta la 1.5.0.
+- *Disposición:* ALREADY_COVERED en orientación; EXTENDS_EXISTING (MA-04, MA-10, MA-11).
+- *Relación funcional:* NEED-05, NEED-07; C13, C16; UC-39, UC-17, UC-26.
+- *Trabajo futuro:* reanudación con validador y SHA-256 siempre (:doc:`adquisición, §8.3 </knowledge-base/research/model-artifact-acquisition-analysis>`).
+
+**Model Residency (modelos cargados).**
+
+- *Necesidad:* saber qué modelos están cargados, dónde y con qué huella, para que la admisión no sobreasigne memoria y no se dupliquen modelos (NEED-07).
+- *Contrato esperado:* toda carga y liberación de un contexto queda registrada en la misma contabilidad que consulta la admisión; la contabilidad se corrige con la medición.
+- *Implementación existente:* **ninguna**. La cola no tiene estado de modelos; los workers son procesos persistentes que crean su ``MediaSource`` una vez y la conservan entre jobs (``worker_loop.py:122``) hasta reciclarse tras ``max_jobs_per_worker`` (``process_worker_pool.py:312-327``; prueba ``tests/workers/test_process_worker_pool.py:413``). Si un runtime de inferencia viviera en un worker, su modelo quedaría residente entre jobs sin que la cola lo supiera, y con ``worker_count > 1`` podría haber una copia por worker (II).
+- *Evidencia:* OGAM: registro de residentes, presupuesto y expulsión bajo *lock* global, con divergencias entre contabilidad y memoria real (RES-02 a RES-05); SmolChat: dos instancias de modelo sin coordinación (chat y servidor) (:doc:`residencia, §2 y §6 </knowledge-base/research/model-residency-and-memory-analysis>`).
+- *Pruebas:* ninguna en ehangor; en OGAM, pruebas unitarias no ejecutadas.
+- *Cobertura:* No cubierta; requiere ampliación conceptual.
+- *Restricciones:* el diseño, §18.4, deja la reutilización de runtimes como hipótesis por medir.
+- *Disposición:* EXTENDS_EXISTING (contrato de la admisión y del adaptador de cada runtime; no un componente nuevo).
+- *Relación funcional:* NEED-07; C09, C16; diseño §18.4; R-39.
+- *Trabajo futuro:* decidir, cuando se cualifique un runtime, si el modelo vive en el worker, en un proceso propio o se carga por operación (diseño §18.4).
+
+**Model Eviction (liberación).**
+
+- *Necesidad:* liberar memoria cuando hace falta sin perder el trabajo hecho ni liberar lo que una operación usa.
+- *Contrato esperado:* qué se libera y cuándo; nunca durante el uso (esperar o detener la operación antes); liberación verificada midiendo después.
+- *Implementación existente:* enunciado en el diseño, §18.4 («un recurso no se declara liberado mientras la operación lo usa»); el reciclado de workers libera en bloque todo lo que retiene un proceso en escritorio (``process_worker_pool.py:312-327``), sin decisión por modelo.
+- *Evidencia:* OGAM: prioridad, veto del modelo en uso para imagen y embeddings, detención de texto y transcripción antes de liberar (:doc:`residencia, §7 </knowledge-base/research/model-residency-and-memory-analysis>`).
+- *Pruebas:* ``test_worker_is_recycled_after_max_jobs_per_worker`` (liberación por proceso, no por modelo).
+- *Cobertura:* Parcialmente cubierta (enunciado sin contrato; liberación gruesa por proceso en escritorio).
+- *Restricciones:* expulsar y recargar en cada alternancia desperdicia trabajo (:doc:`residencia, §7 </knowledge-base/research/model-residency-and-memory-analysis>`).
+- *Disposición:* EXTENDS_EXISTING.
+- *Relación funcional:* NEED-07; C09; diseño §18.4.
+- *Trabajo futuro:* —
+
+**Co-residency (coexistencia).**
+
+- *Necesidad:* que varios modelos coexistan cuando una actividad los alterna.
+- *Contrato esperado:* qué combinaciones caben por dispositivo y actividad, como resultado de la admisión.
+- *Implementación existente:* ninguna.
+- *Evidencia:* análisis de escenarios (:doc:`residencia, §8 </knowledge-base/research/model-residency-and-memory-analysis>`): solo el procesamiento incremental alternado (ASR y traducción por segmentos) y la búsqueda semántica junto a la traducción podrían necesitarla.
+- *Pruebas:* ninguna.
+- *Cobertura:* No necesaria bajo las condiciones actuales; diferida a la cualificación por dispositivo.
+- *Restricciones:* depende del tamaño de los modelos cualificados.
+- *Disposición:* DEFERRED.
+- *Relación funcional:* C09, C16; UC-33 a UC-38.
+- *Trabajo futuro:* comprobar en la cualificación si los escenarios B y E del análisis de residencia se presentan.
+
+**Model Pinning (protección).**
+
+- *Necesidad:* no demostrada.
+- *Contrato esperado:* un modelo marcado no se expulsa.
+- *Implementación existente:* ninguna.
+- *Evidencia:* en OGAM el campo existe pero ningún residente se fija en producción; solo en pruebas y en un documento de diseño (:doc:`residencia, §7 </knowledge-base/research/model-residency-and-memory-analysis>`; ``git grep pinned`` en ``src`` de ``25ed01f`` sin uso de residencia, Inspeccionado).
+- *Pruebas:* ninguna.
+- *Cobertura:* No necesaria bajo las condiciones actuales.
+- *Restricciones:* —
+- *Disposición:* NOT_APPLICABLE por ahora; la protección del modelo **en uso** es parte de Model Eviction.
+- *Relación funcional:* —
+- *Trabajo futuro:* —
+
+**Native Context Lifecycle (recursos nativos).**
+
+- *Necesidad:* que un contexto nativo tenga un propietario y se libere solo cuando ninguna operación lo usa.
+- *Contrato esperado:* carga parcial sin fugas; cambio de modelo explícito (liberar lo anterior); liberación tras la terminación efectiva de la operación en curso; la cancelación de un job no se da por completa hasta entonces o hasta terminar el proceso.
+- *Implementación existente:* ehangor no tiene contextos nativos propios. En escritorio la terminación del árbol de procesos tras el plazo libera todo lo del proceso (``run_queue.py:174-192``; ``process_worker_pool.py:147-162``); la cancelación cooperativa solo se ve en el siguiente evento (``worker_loop.py:70-88``). El diseño, §18.4, separa pedir, cancelar cooperativamente, terminar y liberar.
+- *Evidencia:* SmolChat libera sin esperar a la operación nativa (SC-LIFE-01); OGAM espera las llamadas nativas registradas antes de liberar (:doc:`residencia, §11 </knowledge-base/research/model-residency-and-memory-analysis>`; :doc:`SmolChat, §16 </knowledge-base/research/smolchat-android-analysis>`).
+- *Pruebas:* ``test_job_without_progress_is_terminated_with_its_child_after_the_grace_period`` y ``test_real_download_stops_at_its_next_progress_and_keeps_its_partial_file`` (``tests/job_queue/test_cancellation_with_real_workers.py:166`` y ``:136``): demuestran la terminación de procesos y la parada cooperativa, **no** la seguridad de un contexto nativo dentro de un proceso que sigue vivo.
+- *Cobertura:* Parcialmente cubierta: cubierta por terminación de proceso cuando la operación está aislada en su proceso; no cubierta para una biblioteca integrada en un proceso que no termina por job (móvil, donde ADR-0034 no se impone).
+- *Restricciones:* R-33 (un fallo nativo termina el proceso); en iOS no hay proceso aparte (R-31).
+- *Disposición:* EXTENDS_EXISTING.
+- *Relación funcional:* NEED-02; C16; UC-05; R-33.
+- *Trabajo futuro:* contrato de terminación de la operación nativa antes de liberar, en el adaptador de cada runtime.
+
+**Native Operation Serialization (operaciones incompatibles).**
+
+- *Necesidad:* excluir uso concurrente, uso tras liberar y liberación durante el uso sobre un mismo contexto.
+- *Contrato esperado:* exclusión por contexto que cubre la llamada nativa completa, no solo el estado de la aplicación.
+- *Implementación existente:* ninguna sobre contextos. La exclusión de ehangor es de otro nivel: un job por worker (prueba ``tests/workers/test_process_worker_pool.py:152``) y ``owner_token`` para salidas y parciales (``ehangor/jobs/job.py:129-142``), no para modelos. Dentro de un job de un worker de escritorio las operaciones son secuenciales por construcción (II).
+- *Evidencia:* OGAM, carril nativo por contexto (``whisperService.ts:111-118``) y ``contextMutex`` de texto; SmolChat, ``Mutex`` en el servidor y ninguno en el chat (:doc:`residencia, §11 </knowledge-base/research/model-residency-and-memory-analysis>`; :doc:`SmolChat, §16 </knowledge-base/research/smolchat-android-analysis>`).
+- *Pruebas:* ninguna en ehangor.
+- *Cobertura:* No cubierta para operaciones en proceso; no necesaria bajo las condiciones actuales.
+- *Restricciones:* el runtime no la proporciona: la hace quien integra.
+- *Disposición:* EXTENDS_EXISTING.
+- *Relación funcional:* C16; R-33.
+- *Trabajo futuro:* granularidad (contexto, modelo o recurso) al cualificar un runtime; **no** se resuelve con una segunda cola.
+
+**Runtime Selection (selección de motor).**
+
+- *Necesidad:* que cada operación se ejecute con un runtime capaz para su modelo, formato y plataforma.
+- *Contrato esperado:* selección con evidencia de cualificación y registro del runtime efectivo junto al resultado cuando afecta a la reproducibilidad.
+- *Implementación existente:* ninguna en código; orientación en el diseño, §18.5, y en las seis decisiones del §12.4 y las matrices del §9.
+- *Evidencia:* OGAM coloca cada modalidad con reglas y mediciones (``modalityPlacement.ts``) y elige entre LiteRT y llama.rn por formato (:doc:`Off Grid AI, §6 y §7 </knowledge-base/research/off-grid-ai-analysis>`); SmolChat tiene un solo runtime de texto (llama.cpp) y no selecciona.
+- *Pruebas:* ninguna en ehangor.
+- *Cobertura:* Parcialmente cubierta (orientación sin contrato de registro).
+- *Restricciones:* principio de independencia tecnológica (instrucción 1.4.2, §4); sin selección definitiva.
+- *Disposición:* ALREADY_COVERED en parte; EXTENDS_EXISTING (§12.4, sin cambio).
+- *Relación funcional:* C16; diseño §18.5.
+- *Trabajo futuro:* —
+
+**Backend Selection (selección de *backend*).**
+
+- *Necesidad:* usar un acelerador solo cuando está construido, disponible, seleccionado y produce resultados correctos.
+- *Contrato esperado:* distinguir construido, disponible, seleccionado y efectivo; comprobar equivalencia antes de usar un acelerador; registrar el *backend* efectivo, no el pedido.
+- *Implementación existente:* principio en SUP-P10 (propuesto); nada en código.
+- *Evidencia:* OGAM: comprobación de aterrizaje en NPU y coseno ≥ 0,99 frente a CPU (OGP-09, OGP-15) y salida incorrecta sin error en aceleradores (OGP-14); SmolChat: variantes que solo recompilan el JNI (SC-VAR-01), selección por ``cpu_features`` sin respaldo (SC-SEL-01) y Vulkan enlazado sin *backend* (SC-VUL-01).
+- *Pruebas:* ninguna en ehangor.
+- *Cobertura:* Parcialmente cubierta; requiere ampliación conceptual (efectivo frente a pedido; corrección).
+- *Restricciones:* R-39.
+- *Disposición:* EXTENDS_EXISTING.
+- *Relación funcional:* C09, C16; SUP-P10; R-39.
+- *Trabajo futuro:* incorporar estas distinciones a la unidad de cualificación (:doc:`cualificación de inferencia </knowledge-base/research/inference-qualification-analysis>`).
+
+**Model Fallback (sustitución de modelo).**
+
+- *Necesidad:* que, si un modelo no puede ejecutarse, otro cualificado para la misma actividad pueda sustituirlo sin engañar al Usuario.
+- *Contrato esperado:* solo un modelo cualificado para la misma actividad; aviso al Usuario; registro como cambio de especificación o como atributo de ejecución (BR-55 (1)); nunca en silencio.
+- *Implementación existente:* ninguna; el §12.3 lo registró como brecha y el diseño, §18.4, exige informar antes de crear el job.
+- *Evidencia:* OGAM sustituye Qwen3-ASR por el Whisper descargado más pequeño que admita el idioma y avisa en una línea (``src/services/whisperService.ts:703-731``, Inspeccionado en ``25ed01f``), pero lo hace fuera del *lock* de residencia (:doc:`residencia, §2.5 </knowledge-base/research/model-residency-and-memory-analysis>`); el servidor de SmolChat sustituye en silencio el modelo pedido por el cargado o el primero (``OpenAIServerManager.kt:557-567``, Inspeccionado en ``af1ad0a``); VoiceBlueprintPro cambia de cuantización de forma documentada (INF-ADM-1).
+- *Pruebas:* ninguna en ehangor.
+- *Cobertura:* No cubierta; requiere ampliación conceptual.
+- *Restricciones:* la calidad pedida no se reduce en silencio (§12.3).
+- *Disposición:* EXTENDS_EXISTING (BR-55 (1); INF-22, sin cambio).
+- *Relación funcional:* NEED-07; C16; BR-55; UC-33 a UC-39.
+- *Trabajo futuro:* decidir al cualificar por operación si el modelo es atributo de la especificación o de la ejecución.
+
+**Execution Target Selection (selección de dispositivo).**
+
+- *Necesidad:* elegir dónde se procesa y qué sale del equipo (NEED-07, NEED-08).
+- *Contrato esperado:* por operación, destino elegido o confirmado por el Usuario; indisponibilidad del destino → aplazar o informar, nunca sustituir en silencio; destino como condición de la ejecución.
+- *Implementación existente:* ninguna (sin caso de uso, §10.4).
+- *Evidencia:* :doc:`ejecución entre dispositivos, §3, §9 y §12 </knowledge-base/research/linked-device-execution-analysis>` (OGAM dirige tareas a un escritorio nombrado y no sincroniza los ajustes del dispositivo; SmolChat no selecciona destino).
+- *Pruebas:* ninguna en ehangor.
+- *Cobertura:* No cubierta; diferida a la decisión Q13.
+- *Restricciones:* R-49; iOS sin segundo plano indefinido.
+- *Disposición:* DEFERRED (INF-15 e INF-16, sin cambio); EXTENDS_EXISTING en evidencia.
+- *Relación funcional:* NEED-07, NEED-08; C09, C16; UC-33 a UC-38.
+- *Trabajo futuro:* caso de uso si el Responsable decide Q13; no implica inferencia distribuida.
+
+**Model Artifact Group (conjuntos de archivos).**
+
+- *Necesidad:* que un modelo de varios archivos solo esté disponible cuando todos sus miembros obligatorios están verificados (NEED-07).
+- *Contrato esperado:* identidad del conjunto, miembros con rol, integridad individual y conjunta, parcial distinto de disponible, degradación declarada para miembros opcionales, licencia por miembro.
+- *Implementación existente:* el patrón ya existe para **un** grupo: la build multimedia se verifica como conjunto exacto de archivos con SHA-256 por miembro y se publica entera o nada (``scripts/acquire_ffmpeg.py:123-146``, ``:182-202``); no hay grupos de modelos.
+- *Evidencia:* OGAM decide la completitud por existencia o tamaño mínimo; SmolChat da por descargado un directorio que existe (:doc:`adquisición, §4 y §6 </knowledge-base/research/model-artifact-acquisition-analysis>`).
+- *Pruebas:* ``test_file_of_the_manifest_missing_from_the_archive_is_rejected`` e ``test_installed_build_with_a_file_outside_the_manifest_is_replaced`` (``tests/scripts/test_acquire_ffmpeg.py:168``, ``:195``), para la build.
+- *Cobertura:* Parcialmente cubierta como patrón; requiere ampliación conceptual para modelos (roles, opcionales, licencias por miembro).
+- *Restricciones:* sin catálogo de modelos en ehangor.
+- *Disposición:* NEW_CANDIDATE (precisión de DC-18; MA-07, MA-08).
+- *Relación funcional:* NEED-07; C05, C13; UC-39 pasos 2, 5 y 6; DC-18.
+- *Trabajo futuro:* concepto en la reconciliación conceptual.
+
+**Embedding Index Lifecycle (compatibilidad y regeneración).**
+
+- *Necesidad:* buscar por significado sin mezclar vectores incompatibles (NEED-04), solo si la búsqueda semántica entra en el alcance.
+- *Contrato esperado:* un vector solo se compara con vectores de la misma identidad (codificador por contenido, configuración, revisión de la entrada y unidad); el índice anterior sigue válido hasta publicar el nuevo completo, o se declara la degradación a búsqueda textual.
+- *Implementación existente:* ninguna.
+- *Evidencia:* OGAM vacía todos los vectores al cambiar de codificador y reindexa de forma perezosa (``src/services/rag/embedding.ts:74-89``, Inspeccionado; SR-03); contraejemplos SmolVectorDB y Document-QA (:doc:`búsqueda y recuperación, §4, §6, §7 y §10 </knowledge-base/research/search-and-retrieval-analysis>`).
+- *Pruebas:* ninguna en ehangor.
+- *Cobertura:* No cubierta; diferida (sin caso de uso de búsqueda semántica). La búsqueda textual no la necesita.
+- *Restricciones:* motor ``@offgrid/rag`` privado; ningún codificador multilingüe cualificado.
+- *Disposición:* DEFERRED.
+- *Relación funcional:* NEED-04; C17; R-42; DC-26, DC-27.
+- *Trabajo futuro:* decidir si la búsqueda semántica entra en el alcance.
+
+.. _knowledge-base-research-on-device-inference-analysis-19-6-consolidation:
+
+19.6 Consolidación y contratos diferenciados (§99)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Se consolidan en lo existente (sin segundo mecanismo):** Job Management, Queue Management, Retry y Job Recovery (la cola, el job, el reintento y la recuperación de ehangor, ampliados con datos: tipos de operación, motivos de fallo y evidencia por segmento); Model Management y Model Artifact Group (la obtención verificada de ``scripts/acquire_ffmpeg.py`` como patrón y, si una descarga es un trabajo, la misma cola); Embedding Index Lifecycle (un reindexado sería un job más). Ninguna evidencia de OGAM ni de SmolChat justifica una segunda cola, un segundo sistema de trabajos, un segundo mecanismo de descargas, un segundo coordinador ni un segundo sistema de recuperación: las ampliaciones de §13.6 (INF-26) se confirman.
+
+**Necesitan contrato diferenciado:** Resource Admission (con Memory Budget como entrada y Co-residency como resultado), Model Residency y Model Eviction, Native Context Lifecycle y Native Operation Serialization, Backend Selection y Model Fallback. Son diferenciadas porque garantizan cosas que la cola no garantiza: la cola decide **qué trabajo** se ejecuta; la admisión, **si hay recursos**; la residencia, **qué está cargado**; el contrato del contexto nativo, **qué operación toca un contexto** dentro de un proceso.
+
+**Diferenciar no es separar en servicios (II, PC).** Esos contratos pueden ser obligaciones de la admisión existente (BR-46, diseño §18.4) y del adaptador de cada runtime, dentro del proceso donde viva la operación. La separación en procesos o servicios es una decisión técnica posterior que depende de la cualificación (diseño §18.4, «Reutilización de runtimes») y no se toma aquí.
+
+**Antipatrón observado.** OGAM tiene dos exclusiones distintas (un *lock* global para cargas y descargas y un carril por contexto para operaciones) y su respaldo de ASR cruza ambas sin pasar por la primera (:doc:`residencia, §2.5 </knowledge-base/research/model-residency-and-memory-analysis>`): cuando un contrato diferenciado tiene dos implementaciones que no se conocen, aparecen liberaciones fuera de la contabilidad. Para ehangor (II): un solo punto que registre carga y liberación de contextos, consultado por la admisión.
+
+19.7 Diferencias respecto de la 1.4.1 y métricas de cobertura (§175)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Métrica
+     - Valor
+     - Detalle
+   * - Responsabilidades investigadas
+     - 19
+     - Las del §97
+   * - Cubiertas
+     - 4
+     - Job Management, Queue Management, Retry, Job Recovery (para la obtención)
+   * - Parcialmente cubiertas
+     - 8
+     - Resource Admission, Memory Budget, Model Management, Model Eviction, Native Context Lifecycle, Runtime Selection, Backend Selection, Model Artifact Group
+   * - No cubiertas
+     - 3
+     - Model Residency, Native Operation Serialization, Model Fallback (además, Execution Target Selection y Embedding Index Lifecycle no están cubiertas pero se cuentan como diferidas)
+   * - Diferidas
+     - 3
+     - Co-residency, Execution Target Selection, Embedding Index Lifecycle
+   * - No aplicables o no necesarias
+     - 1
+     - Model Pinning
+   * - Disposiciones reconsideradas
+     - 3
+     - §12.5: ALREADY_COVERED → EXTENDS_EXISTING (cambio, §19.2); §13.6 (INF-26) y §12.4 (INF-23): revisadas y confirmadas sin cambio
+   * - Contradicciones
+     - 2
+     - Entre las propuestas de residencia y de SmolChat sobre el §12.5 (resuelta en §19.2); entre la atribución «la serialización la impone el runtime» del §12.5 y la evidencia de OGAM y SmolChat (resuelta: la hace quien integra)
+
+**Diferencia respecto de la 1.4.1.** La 1.4.1 evaluó la concurrencia y el ciclo de vida con una lista de mecanismos (§12.5) y concluyó por ausencia de imposición; la 1.4.2 evalúa contratos por responsabilidad, inspecciona de nuevo el código de ehangor (cancelación cooperativa solo en eventos publicados; workers persistentes) y separa cinco responsabilidades que la 1.4.1 agrupaba: residencia, expulsión, presupuesto de memoria, ciclo de vida del contexto nativo y serialización de operaciones nativas. La conclusión de §13.6 (sin segunda cola ni segundo sistema de trabajos o de recuperación) no cambia.
