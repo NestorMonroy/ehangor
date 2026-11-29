@@ -1,0 +1,1500 @@
+{
+ "experiment": {
+  "id": "qwen3-asr-cpu-transcription",
+  "nature": "isolated research experiment (ehangor 1.4.2, sections 39, 102-104 and 188); not product code, not a product dependency",
+  "question": "Does Qwen3-ASR 0.6B (the GGUF and audio projector that Off Grid AI uses) transcribe the corpora of the 1.4.2 ASR campaign on llama.cpp CPU under the limits fixed by Off Grid AI (context 4096, 1024 output tokens), with what error, memory and CPU cost, and what happens above the about 236 s bound with and without the campaign VAD?",
+  "emulated_call": "Off Grid AI src/services/qwenAsrEngine.ts at 25ed01f844eb7dbf1ff8cb2a267862e40e2b7b90, lines 15-16 (n_ctx 4096, n_predict 1024), 45-54 (Android: CPU, no GPU layers), 65-86 (one user turn holding only the audio; pinned language prefill 'language <Name><asr_text>'; temperature 0), 28-32 (parseQwenAsrText). llama-server replaces llama.rn: same llama.cpp model code, different binding (llama.rn not executed).",
+  "verdict_rule": "No acceptance criteria are approved (D141-07 pending): a combination that ran 3/3 with output is EXECUTABLE_NOT_QUALIFIED; output that is unusable without any error is an observed failure mode of that configuration, not INCOMPATIBLE.",
+  "date_utc": "2026-11-29T23:31:33+00:00"
+ },
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "cpu_count": 2,
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz, 2 vCPU (same VM as asr-cpu-comparison.json)",
+  "memory_total_mib": 8023,
+  "swap": "none",
+  "os": "Ubuntu 24.04.5 LTS, kernel 6.18.44",
+  "shared_vm": "other agents of the run used the same VM; loadavg before and after each repetition and foreign_cpu_s are recorded",
+  "omp_wait_policy": "PASSIVE"
+ },
+ "provenance": {
+  "runtime": {
+   "name": "llama.cpp",
+   "repository": "https://github.com/ggml-org/llama.cpp",
+   "commit": "918fe468dbaae80bcdaf975c1b368023f2578ead",
+   "tree": "bdbdb2597716650d5f3742a4316d54ec8473abf7",
+   "commit_date": "2026-11-28T23:03:31+01:00",
+   "license": "MIT",
+   "acquisition": "git fetch --depth 1 of the commit into /tmp/exp142/experiments/src/llama.cpp (the /tmp/ref141 checkout of the same commit is sparse, without src/)",
+   "build": "cmake -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=ON -DBUILD_SHARED_LIBS=OFF -DLLAMA_CURL=OFF -DLLAMA_OPENSSL=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF; targets llama-server and llama-mtmd-cli; GCC 13.3.0, CMake 3.28.3",
+   "version_string": "1.1.0-dev (build 1, commit 918fe46)",
+   "binaries_sha256": {
+    "llama-server": "8f9e336731b1e2c3f1f9775816a186608c1d7c4a2ae911f6bc5297f1b3cce567",
+    "llama-mtmd-cli": "4f8dee0e019bc62b5a9aaa6cc968ca8d8c46b1c09fad88ce4e1a2cadd154f3f1"
+   },
+   "qwen3a_support": "tools/mtmd/mtmd-audio.cpp lines 581-606 (mtmd_audio_preprocessor_qwen3a), tools/mtmd/mtmd-graph.cpp line 960",
+   "server_command": "llama-server -m <Q8_0> --mmproj <mmproj Q8_0> -c 4096 -np 1 -t 2 -ngl 0 --no-mmproj-offload --host 127.0.0.1 --port 18142 --no-webui (env LLAMA_MEDIA_MARKER=<__media__>, OMP_WAIT_POLICY=PASSIVE)",
+   "requests": "POST /apply-template {messages:[{role:user, content:[{type:input_audio, input_audio:{data:<base64 wav>, format:wav}}]}]}; then POST /completion {prompt:{prompt_string:<template>+'language <English|Spanish><asr_text>', multimodal_data:[<base64 wav>]}, n_predict:1024, temperature:0, cache_prompt:false, seed:0}",
+   "server_log_lines_first_repetition": [
+    "0.00.004.485 I srv    load_model: loading model '/tmp/exp142/experiments/models/Qwen3-ASR-0.6B-Q8_0.gguf'",
+    "0.01.124.364 W init_audio: audio input is in experimental stage and may have reduced quality:",
+    "0.01.124.488 I srv    load_model: loaded multimodal model, '/tmp/exp142/experiments/models/mmproj-Qwen3-ASR-0.6B-Q8_0.gguf'",
+    "0.01.278.271 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'"
+   ]
+  },
+  "model": {
+   "repository": "https://huggingface.co/ggml-org/Qwen3-ASR-0.6B-GGUF",
+   "revision": "b98bf4381df3b400b929dcaff0dc83b6dafe221b",
+   "revision_date": "2026-11-21T11:49:58Z",
+   "license": "apache-2.0 (card and tags)",
+   "base_model": "Qwen/Qwen3-ASR-0.6B at 5eb144179a02acc5e5ba31e748d22b0cf3e303b0 (license:apache-2.0; equals .src_sha PRIMARY)",
+   "card_requirement": "a llama.cpp build that includes ggml-org/llama.cpp pull request 32571 (not verified by number: the depth-1 clone has no history; qwen3a support is present in the source)",
+   "files": [
+    {
+     "name": "Qwen3-ASR-0.6B-Q8_0.gguf",
+     "size_bytes": 804749536,
+     "sha256": "05c9e10cecb37f6fc0cac0e786195dba82f12c15021f0b8a09473dbf3b6f090d"
+    },
+    {
+     "name": "mmproj-Qwen3-ASR-0.6B-Q8_0.gguf",
+     "size_bytes": 214392544,
+     "sha256": "3b5e371a03e7d14bc1b5a66f38ff3c5eec3a99b3f96deb72b3814da9adafb16d"
+    }
+   ],
+   "source": "https://huggingface.co/ggml-org/Qwen3-ASR-0.6B-GGUF/resolve/b98bf4381df3b400b929dcaff0dc83b6dafe221b/<file> (normal TLS verification); sha256 equals the LFS oid",
+   "deleted_after_run": true
+  },
+  "scripts": {
+   "run_qwen3_asr.py": {
+    "path": "/tmp/exp142/experiments/scripts/run_qwen3_asr.py",
+    "sha256": "28d50e225cc7563c79a19be52e36be7ba1a91f982177c3254e400836fcfc53d9"
+   },
+   "vad_segment.py": {
+    "path": "/tmp/exp142/experiments/scripts/vad_segment.py",
+    "sha256": "0ee7cbe534a1fb96b5e38826d30f10ef6ad9778b8c6b861c81bde272c8ce5f6e"
+   },
+   "finalize_qwen3_asr.py": {
+    "path": "/tmp/exp142/experiments/scripts/finalize_qwen3_asr.py",
+    "sha256": "bfdf67b3244c154cbc90bd9ab2eedda30928177d03e04840c9ceff002e81937b"
+   },
+   "qwen3-asr-config.json": {
+    "path": "/tmp/exp142/experiments/qwen3-asr-config.json",
+    "sha256": "0a0dd4b7e4807f31d5c912ef0a537001821a88dd24828e3a0cc0eba00f570aa2"
+   },
+   "campaign_driver_functions": {
+    "path": "/tmp/exp142/speech/scripts/run_asr_campaign.py",
+    "sha256": "fcbe01403565d81816679a542a951d05def563d7025e4f473a07bf62ab5e973a",
+    "use": "normalize, edit_ops and cer are loaded from this file (ast) so the metrics use the campaign implementation"
+   }
+  },
+  "vad": {
+   "engine": "sherpa-onnx 2.0.3 Silero VAD (campaign venv)",
+   "model_sha256": "a35ebf52fd3ce5f1469b2a36158dba761bc47b973ea3382b3186ca15b1f5af28",
+   "settings": "threshold 0.5, min silence 0.25 s, min speech 0.25 s, max speech 15 s (asr_worker.py of the campaign)",
+   "check": "109 segments with bounds identical to sherpa-parakeet-v3-vad-es-long of asr-cpu-comparison.json",
+   "note": "segmentation runs before the measured server process; its cost is reported in the vad field of the run"
+  }
+ },
+ "corpora": {
+  "en": {
+   "audio": "/tmp/ref141/qual-exp/audio/librispeech-dev-clean-1272-82s.wav",
+   "duration_s": 82.335,
+   "language": "en",
+   "normalizations": [
+    "en-ascii"
+   ],
+   "sha256": "052852e6cfea635451498cea71d3b6285719a9fa697656420e3a16d7459bcae9"
+  },
+  "es": {
+   "audio": "/tmp/exp142/speech/audio/es/mls-es-test-4spk-83s.wav",
+   "duration_s": 82.73,
+   "language": "es",
+   "normalizations": [
+    "es-unicode",
+    "es-folded"
+   ],
+   "sha256": "7ee4ccfaa68d03fc5bb488d232315f34d545e90564f947dfda941c75f071bf66"
+  },
+  "es-long": {
+   "audio": "/tmp/exp142/speech/audio/es/mls-es-test-2spk-long.wav",
+   "duration_s": 309.76,
+   "language": "es",
+   "normalizations": [
+    "es-unicode",
+    "es-folded"
+   ],
+   "sha256": "0d754688dcc129a5d14546b73b0f5957cacfd28944bdadb78ec28f61808fef7a"
+  }
+ },
+ "method": {
+  "repetitions": 3,
+  "process_per_repetition": "fresh llama-server process; peak RSS and CPU from os.wait4 after SIGTERM",
+  "normalization_and_rates": "same as asr-cpu-comparison.json (functions loaded from the campaign driver)",
+  "rtf": "rtf_cpu = (user+sys of the server process, load included) / audio duration; rtf_engine = sum of prompt_ms + predicted_ms reported by the server / duration; rtf_serve = wall time from health OK to last response / duration (only clean repetitions in rtf_serve_clean_median); load_s = wall time until /health answers 200",
+  "clean_repetition": "foreign_cpu_s <= max(0.5 s, 10 % of the server CPU), as in the campaign"
+ },
+ "runs": [
+  {
+   "id": "qwen3-asr-0.6b-q8-en",
+   "corpus": "en",
+   "segmentation": "whole-file",
+   "inputs": 1,
+   "repetitions_ok": 3,
+   "identical_text_across_repetitions": true,
+   "error_rates": {
+    "en-ascii": {
+     "substitutions": 8,
+     "deletions": 2,
+     "insertions": 0,
+     "reference_words": 188,
+     "wer": 0.0532,
+     "cer": 0.017
+    }
+   },
+   "max_rss_mib_median": 2249.4,
+   "rtf_cpu_median": 0.7954,
+   "rtf_engine_median": 0.4649,
+   "rtf_serve_clean_median": 0.4673,
+   "load_s_median": 1.29,
+   "cpu_s_median": 65.5,
+   "clean_repetitions": 3,
+   "tokens_evaluated_first_rep": [
+    1084
+   ],
+   "tokens_predicted_first_rep": [
+    235
+   ],
+   "segment_bounds": null,
+   "transcript_first_rep": "Nor is Mister Quilter's manner less interesting than his matter. He has grave doubts whether Sir Frederick Leighton's work is really Greek after all, and can discover in it but little of Rocky Ithaca. Linel's pictures are a sort of up guards and Adam paintings, and Mason's exquisite idles are as national as a jingo poem. Mister Berkett Foster's landscapes smile at one much in the same way that Mister Carker used to flash his teeth. And Mister John Collier gives his sitter a cheerful slap on the back before he says, like a shampooer in a Turkish bath, \"Next man.\" He laments most bitterly the divorce that has been made between decorative art and what we usually call pictures, makes a customary appeal to the last judgment and reminds us that in the great days of art, Michelangelo was the furnishing upholsterer. The little girl had been asleep, but she heard the raps and opened the door. \"Where is that?\" The buzzers were triggered; his muscles into complete relaxation. The other voice snapped with a harsh urgency, clearly used to command. The twenties, ten seconds.",
+   "repetitions": [
+    {
+     "repetition": 1,
+     "exit_code": 0,
+     "load_s": 1.29,
+     "serve_s": 38.958,
+     "wall_s": 40.378,
+     "user_s": 62.663,
+     "sys_s": 3.582,
+     "max_rss_kib": 2302636,
+     "foreign_cpu_s": 0.855,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.01,
+     "loadavg_before": [
+      "1.19",
+      "2.18",
+      "1.74"
+     ],
+     "loadavg_after": [
+      "1.53",
+      "2.14",
+      "1.75"
+     ],
+     "rtf_cpu": 0.8046,
+     "rtf_wall": 0.4904,
+     "rtf_serve": 0.4732,
+     "rtf_engine": 0.4704,
+     "prompt_ms_total": 17107.5,
+     "predicted_ms_total": 21619.6,
+     "text_sha256": "8de741b80ed5d179804d85e8fdc248baa4a4ee9a21ef44cd53a555a43efa5ac5",
+     "error_rates": {
+      "en-ascii": {
+       "substitutions": 8,
+       "deletions": 2,
+       "insertions": 0,
+       "reference_words": 188,
+       "wer": 0.0532,
+       "cer": 0.017
+      }
+     },
+     "errors": 0,
+     "tokens_evaluated_total": 1084,
+     "tokens_predicted_total": 235,
+     "truncated_outputs": 0,
+     "stop_types": {
+      "eos": 1
+     }
+    },
+    {
+     "repetition": 2,
+     "exit_code": 0,
+     "load_s": 1.397,
+     "serve_s": 35.603,
+     "wall_s": 37.126,
+     "user_s": 58.78,
+     "sys_s": 3.173,
+     "max_rss_kib": 2303340,
+     "foreign_cpu_s": 0.597,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.02,
+     "loadavg_before": [
+      "1.53",
+      "2.14",
+      "1.75"
+     ],
+     "loadavg_after": [
+      "1.62",
+      "2.09",
+      "1.75"
+     ],
+     "rtf_cpu": 0.7525,
+     "rtf_wall": 0.4509,
+     "rtf_serve": 0.4324,
+     "rtf_engine": 0.4297,
+     "prompt_ms_total": 15367.2,
+     "predicted_ms_total": 20011.1,
+     "text_sha256": "8de741b80ed5d179804d85e8fdc248baa4a4ee9a21ef44cd53a555a43efa5ac5",
+     "error_rates": {
+      "en-ascii": {
+       "substitutions": 8,
+       "deletions": 2,
+       "insertions": 0,
+       "reference_words": 188,
+       "wer": 0.0532,
+       "cer": 0.017
+      }
+     },
+     "errors": 0,
+     "tokens_evaluated_total": 1084,
+     "tokens_predicted_total": 235,
+     "truncated_outputs": 0,
+     "stop_types": {
+      "eos": 1
+     }
+    },
+    {
+     "repetition": 3,
+     "exit_code": 0,
+     "load_s": 1.24,
+     "serve_s": 38.475,
+     "wall_s": 39.864,
+     "user_s": 61.922,
+     "sys_s": 3.564,
+     "max_rss_kib": 2303600,
+     "foreign_cpu_s": 0.984,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.022,
+     "loadavg_before": [
+      "1.62",
+      "2.09",
+      "1.75"
+     ],
+     "loadavg_after": [
+      "1.86",
+      "2.09",
+      "1.76"
+     ],
+     "rtf_cpu": 0.7954,
+     "rtf_wall": 0.4842,
+     "rtf_serve": 0.4673,
+     "rtf_engine": 0.4649,
+     "prompt_ms_total": 17355.3,
+     "predicted_ms_total": 20918.9,
+     "text_sha256": "8de741b80ed5d179804d85e8fdc248baa4a4ee9a21ef44cd53a555a43efa5ac5",
+     "error_rates": {
+      "en-ascii": {
+       "substitutions": 8,
+       "deletions": 2,
+       "insertions": 0,
+       "reference_words": 188,
+       "wer": 0.0532,
+       "cer": 0.017
+      }
+     },
+     "errors": 0,
+     "tokens_evaluated_total": 1084,
+     "tokens_predicted_total": 235,
+     "truncated_outputs": 0,
+     "stop_types": {
+      "eos": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "qwen3-asr-0.6b-q8-es",
+   "corpus": "es",
+   "segmentation": "whole-file",
+   "inputs": 1,
+   "repetitions_ok": 3,
+   "identical_text_across_repetitions": true,
+   "error_rates": {
+    "es-unicode": {
+     "substitutions": 8,
+     "deletions": 4,
+     "insertions": 1,
+     "reference_words": 219,
+     "wer": 0.0594,
+     "cer": 0.0123
+    },
+    "es-folded": {
+     "substitutions": 6,
+     "deletions": 4,
+     "insertions": 1,
+     "reference_words": 219,
+     "wer": 0.0502,
+     "cer": 0.0099
+    }
+   },
+   "max_rss_mib_median": 2249.3,
+   "rtf_cpu_median": 0.9003,
+   "rtf_engine_median": 0.5233,
+   "rtf_serve_clean_median": 0.5258,
+   "load_s_median": 1.398,
+   "cpu_s_median": 74.5,
+   "clean_repetitions": 3,
+   "tokens_evaluated_first_rep": [
+    1089
+   ],
+   "tokens_predicted_first_rep": [
+    322
+   ],
+   "segment_bounds": null,
+   "transcript_first_rep": "y las almas buscando algún alivio se revuelven ansiosas y hacen el mundo, que así resulta ser del dolor obra, el dolor o la nada quien tenga corazón venga y escoge. Como con esas cosas le verá vuestra merced si vive respondió el paje, pardios términos lleva de caminar con papa higo con solos dos meses que le dure el gobierno. Y como mozo poco experimentado ni sabía qué decir ni qué hacer cuyo silencio admiraba más aleocadia la cual con las manos procuraba desengañarse si era fantasma sombra la que con ella estaba. Contó las sillas y los escritorios, notó la parte donde la puerta estaba y aunque vi pendientes de las paredes algunas tablas no pudo alcanzar a ver las pinturas que contenían. La ventana era grande, guarnecida y guardada de una gruesa reja. Yo no tenía historia le referí lo poco que mi pasado encerraba. Creo que llegar a reconciliarse conmigo sin embargo notaba siempre en él algún recelo y mi amistad por víctor le contrariaba vivamente. Que iba a ser de mí la tormenta había cesado esta nos había sorprendido muy de mañana y era bien entrada la tarde cuando logré hacerme cargo de mi situación. Hacia qué punto me encontraba había alguna hospitalaria tierra cerca de allí hallaría quién me socorriese.",
+   "repetitions": [
+    {
+     "repetition": 1,
+     "exit_code": 0,
+     "load_s": 1.494,
+     "serve_s": 43.497,
+     "wall_s": 45.109,
+     "user_s": 70.273,
+     "sys_s": 4.212,
+     "max_rss_kib": 2303572,
+     "foreign_cpu_s": 0.645,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.002,
+     "loadavg_before": [
+      "1.71",
+      "2.06",
+      "1.75"
+     ],
+     "loadavg_after": [
+      "1.87",
+      "2.05",
+      "1.77"
+     ],
+     "rtf_cpu": 0.9003,
+     "rtf_wall": 0.5453,
+     "rtf_serve": 0.5258,
+     "rtf_engine": 0.5233,
+     "prompt_ms_total": 15936.7,
+     "predicted_ms_total": 27359.7,
+     "text_sha256": "c4aedc0deb2337ea13c40ef5ce59a8b4ed479238a80a076f1649eb622533d01e",
+     "error_rates": {
+      "es-unicode": {
+       "substitutions": 8,
+       "deletions": 4,
+       "insertions": 1,
+       "reference_words": 219,
+       "wer": 0.0594,
+       "cer": 0.0123
+      },
+      "es-folded": {
+       "substitutions": 6,
+       "deletions": 4,
+       "insertions": 1,
+       "reference_words": 219,
+       "wer": 0.0502,
+       "cer": 0.0099
+      }
+     },
+     "errors": 0,
+     "tokens_evaluated_total": 1089,
+     "tokens_predicted_total": 322,
+     "truncated_outputs": 0,
+     "stop_types": {
+      "eos": 1
+     }
+    },
+    {
+     "repetition": 2,
+     "exit_code": 0,
+     "load_s": 1.398,
+     "serve_s": 43.158,
+     "wall_s": 44.666,
+     "user_s": 69.825,
+     "sys_s": 4.292,
+     "max_rss_kib": 2303324,
+     "foreign_cpu_s": 0.163,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.002,
+     "loadavg_before": [
+      "1.72",
+      "2.01",
+      "1.76"
+     ],
+     "loadavg_after": [
+      "1.78",
+      "1.99",
+      "1.76"
+     ],
+     "rtf_cpu": 0.8959,
+     "rtf_wall": 0.5399,
+     "rtf_serve": 0.5217,
+     "rtf_engine": 0.5192,
+     "prompt_ms_total": 15506.9,
+     "predicted_ms_total": 27450.2,
+     "text_sha256": "c4aedc0deb2337ea13c40ef5ce59a8b4ed479238a80a076f1649eb622533d01e",
+     "error_rates": {
+      "es-unicode": {
+       "substitutions": 8,
+       "deletions": 4,
+       "insertions": 1,
+       "reference_words": 219,
+       "wer": 0.0594,
+       "cer": 0.0123
+      },
+      "es-folded": {
+       "substitutions": 6,
+       "deletions": 4,
+       "insertions": 1,
+       "reference_words": 219,
+       "wer": 0.0502,
+       "cer": 0.0099
+      }
+     },
+     "errors": 0,
+     "tokens_evaluated_total": 1089,
+     "tokens_predicted_total": 322,
+     "truncated_outputs": 0,
+     "stop_types": {
+      "eos": 1
+     }
+    },
+    {
+     "repetition": 3,
+     "exit_code": 0,
+     "load_s": 1.287,
+     "serve_s": 44.166,
+     "wall_s": 45.567,
+     "user_s": 71.515,
+     "sys_s": 3.99,
+     "max_rss_kib": 2303284,
+     "foreign_cpu_s": 0.565,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.003,
+     "loadavg_before": [
+      "1.71",
+      "1.98",
+      "1.76"
+     ],
+     "loadavg_after": [
+      "1.87",
+      "1.98",
+      "1.77"
+     ],
+     "rtf_cpu": 0.9127,
+     "rtf_wall": 0.5508,
+     "rtf_serve": 0.5339,
+     "rtf_engine": 0.5313,
+     "prompt_ms_total": 15819.2,
+     "predicted_ms_total": 28134.2,
+     "text_sha256": "c4aedc0deb2337ea13c40ef5ce59a8b4ed479238a80a076f1649eb622533d01e",
+     "error_rates": {
+      "es-unicode": {
+       "substitutions": 8,
+       "deletions": 4,
+       "insertions": 1,
+       "reference_words": 219,
+       "wer": 0.0594,
+       "cer": 0.0123
+      },
+      "es-folded": {
+       "substitutions": 6,
+       "deletions": 4,
+       "insertions": 1,
+       "reference_words": 219,
+       "wer": 0.0502,
+       "cer": 0.0099
+      }
+     },
+     "errors": 0,
+     "tokens_evaluated_total": 1089,
+     "tokens_predicted_total": 322,
+     "truncated_outputs": 0,
+     "stop_types": {
+      "eos": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "qwen3-asr-0.6b-q8-es-long-whole",
+   "corpus": "es-long",
+   "segmentation": "whole-file",
+   "inputs": 1,
+   "repetitions_ok": 3,
+   "identical_text_across_repetitions": true,
+   "error_rates": {
+    "es-unicode": {
+     "substitutions": 0,
+     "deletions": 695,
+     "insertions": 0,
+     "reference_words": 736,
+     "wer": 0.9443,
+     "cer": 0.944
+    },
+    "es-folded": {
+     "substitutions": 0,
+     "deletions": 695,
+     "insertions": 0,
+     "reference_words": 736,
+     "wer": 0.9443,
+     "cer": 0.944
+    }
+   },
+   "max_rss_mib_median": 2427.3,
+   "rtf_cpu_median": 0.5302,
+   "rtf_engine_median": 0.292,
+   "rtf_serve_clean_median": 0.2947,
+   "load_s_median": 1.393,
+   "cpu_s_median": 164.2,
+   "clean_repetitions": 3,
+   "tokens_evaluated_first_rep": [
+    4040
+   ],
+   "tokens_predicted_first_rep": [
+    56
+   ],
+   "segment_bounds": null,
+   "transcript_first_rep": "todas las tardes a la hora del té se acordaban siempre del loro y recordaban también cuánto le gustaba comer pan mojado en té con leche pobre pedrito nunca más lo verían porque había muerto ahora bien en medio de esta",
+   "repetitions": [
+    {
+     "repetition": 1,
+     "exit_code": 0,
+     "load_s": 1.39,
+     "serve_s": 91.921,
+     "wall_s": 93.454,
+     "user_s": 162.664,
+     "sys_s": 2.663,
+     "max_rss_kib": 2485088,
+     "foreign_cpu_s": 2.553,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.005,
+     "loadavg_before": [
+      "1.72",
+      "1.95",
+      "1.76"
+     ],
+     "loadavg_after": [
+      "1.92",
+      "1.95",
+      "1.78"
+     ],
+     "rtf_cpu": 0.5337,
+     "rtf_wall": 0.3017,
+     "rtf_serve": 0.2967,
+     "rtf_engine": 0.2942,
+     "prompt_ms_total": 80288.4,
+     "predicted_ms_total": 10858.2,
+     "text_sha256": "9e03b04c72eaf7e2359dc2022d0428826bae9f74f6032fe9ef0086a0ab2469b2",
+     "error_rates": {
+      "es-unicode": {
+       "substitutions": 0,
+       "deletions": 695,
+       "insertions": 0,
+       "reference_words": 736,
+       "wer": 0.9443,
+       "cer": 0.944
+      },
+      "es-folded": {
+       "substitutions": 0,
+       "deletions": 695,
+       "insertions": 0,
+       "reference_words": 736,
+       "wer": 0.9443,
+       "cer": 0.944
+      }
+     },
+     "errors": 0,
+     "tokens_evaluated_total": 4040,
+     "tokens_predicted_total": 56,
+     "truncated_outputs": 1,
+     "stop_types": {
+      "limit": 1
+     }
+    },
+    {
+     "repetition": 2,
+     "exit_code": 0,
+     "load_s": 1.393,
+     "serve_s": 90.757,
+     "wall_s": 92.302,
+     "user_s": 161.568,
+     "sys_s": 2.601,
+     "max_rss_kib": 2485632,
+     "foreign_cpu_s": 2.381,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.005,
+     "loadavg_before": [
+      "1.92",
+      "1.95",
+      "1.78"
+     ],
+     "loadavg_after": [
+      "1.70",
+      "1.88",
+      "1.78"
+     ],
+     "rtf_cpu": 0.53,
+     "rtf_wall": 0.298,
+     "rtf_serve": 0.293,
+     "rtf_engine": 0.2904,
+     "prompt_ms_total": 79142.7,
+     "predicted_ms_total": 10801.2,
+     "text_sha256": "9e03b04c72eaf7e2359dc2022d0428826bae9f74f6032fe9ef0086a0ab2469b2",
+     "error_rates": {
+      "es-unicode": {
+       "substitutions": 0,
+       "deletions": 695,
+       "insertions": 0,
+       "reference_words": 736,
+       "wer": 0.9443,
+       "cer": 0.944
+      },
+      "es-folded": {
+       "substitutions": 0,
+       "deletions": 695,
+       "insertions": 0,
+       "reference_words": 736,
+       "wer": 0.9443,
+       "cer": 0.944
+      }
+     },
+     "errors": 0,
+     "tokens_evaluated_total": 4040,
+     "tokens_predicted_total": 56,
+     "truncated_outputs": 1,
+     "stop_types": {
+      "limit": 1
+     }
+    },
+    {
+     "repetition": 3,
+     "exit_code": 0,
+     "load_s": 1.401,
+     "serve_s": 91.272,
+     "wall_s": 92.793,
+     "user_s": 161.646,
+     "sys_s": 2.583,
+     "max_rss_kib": 2485596,
+     "foreign_cpu_s": 2.702,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.003,
+     "loadavg_before": [
+      "1.70",
+      "1.88",
+      "1.78"
+     ],
+     "loadavg_after": [
+      "1.65",
+      "1.80",
+      "1.76"
+     ],
+     "rtf_cpu": 0.5302,
+     "rtf_wall": 0.2996,
+     "rtf_serve": 0.2947,
+     "rtf_engine": 0.292,
+     "prompt_ms_total": 80228.5,
+     "predicted_ms_total": 10213.8,
+     "text_sha256": "9e03b04c72eaf7e2359dc2022d0428826bae9f74f6032fe9ef0086a0ab2469b2",
+     "error_rates": {
+      "es-unicode": {
+       "substitutions": 0,
+       "deletions": 695,
+       "insertions": 0,
+       "reference_words": 736,
+       "wer": 0.9443,
+       "cer": 0.944
+      },
+      "es-folded": {
+       "substitutions": 0,
+       "deletions": 695,
+       "insertions": 0,
+       "reference_words": 736,
+       "wer": 0.9443,
+       "cer": 0.944
+      }
+     },
+     "errors": 0,
+     "tokens_evaluated_total": 4040,
+     "tokens_predicted_total": 56,
+     "truncated_outputs": 1,
+     "stop_types": {
+      "limit": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "qwen3-asr-0.6b-q8-vad-es-long",
+   "corpus": "es-long",
+   "segmentation": "vad",
+   "inputs": 109,
+   "repetitions_ok": 3,
+   "identical_text_across_repetitions": true,
+   "error_rates": {
+    "es-unicode": {
+     "substitutions": 36,
+     "deletions": 8,
+     "insertions": 7,
+     "reference_words": 736,
+     "wer": 0.0693,
+     "cer": 0.0227
+    },
+    "es-folded": {
+     "substitutions": 35,
+     "deletions": 8,
+     "insertions": 7,
+     "reference_words": 736,
+     "wer": 0.0679,
+     "cer": 0.0222
+    }
+   },
+   "max_rss_mib_median": 2834.2,
+   "rtf_cpu_median": 0.6051,
+   "rtf_engine_median": 0.3618,
+   "rtf_serve_clean_median": 0.3671,
+   "load_s_median": 1.292,
+   "cpu_s_median": 187.4,
+   "clean_repetitions": 3,
+   "tokens_evaluated_first_rep": {
+    "total": 4702,
+    "max": 121,
+    "per_input": [
+     42,
+     36,
+     69,
+     27,
+     44,
+     21,
+     33,
+     79,
+     43,
+     33,
+     44,
+     35,
+     68,
+     31,
+     35,
+     39,
+     121,
+     42,
+     64,
+     31,
+     54,
+     58,
+     42,
+     19,
+     61,
+     31,
+     32,
+     44,
+     83,
+     63,
+     64,
+     31,
+     63,
+     44,
+     21,
+     31,
+     56,
+     28,
+     25,
+     48,
+     34,
+     32,
+     36,
+     22,
+     42,
+     47,
+     54,
+     34,
+     67,
+     29,
+     73,
+     27,
+     45,
+     21,
+     24,
+     48,
+     40,
+     59,
+     47,
+     37,
+     31,
+     63,
+     31,
+     31,
+     80,
+     61,
+     48,
+     47,
+     28,
+     46,
+     42,
+     43,
+     62,
+     45,
+     52,
+     27,
+     38,
+     45,
+     46,
+     50,
+     41,
+     40,
+     82,
+     55,
+     41,
+     35,
+     27,
+     29,
+     27,
+     33,
+     36,
+     21,
+     44,
+     44,
+     23,
+     44,
+     45,
+     23,
+     37,
+     50,
+     31,
+     38,
+     36,
+     48,
+     54,
+     40,
+     37,
+     37,
+     35
+    ]
+   },
+   "tokens_predicted_first_rep": {
+    "total": 1311,
+    "max": 43
+   },
+   "segment_bounds": [
+    [
+     0.646,
+     2.886
+    ],
+    [
+     3.334,
+     5.126
+    ],
+    [
+     5.574,
+     9.894
+    ],
+    [
+     10.438,
+     11.494
+    ],
+    [
+     12.198,
+     14.598
+    ],
+    [
+     15.526,
+     16.134
+    ],
+    [
+     16.486,
+     18.022
+    ],
+    [
+     18.278,
+     23.334
+    ],
+    [
+     23.622,
+     25.926
+    ],
+    [
+     26.214,
+     27.75
+    ],
+    [
+     28.038,
+     30.374
+    ],
+    [
+     30.79,
+     32.454
+    ],
+    [
+     32.742,
+     36.966
+    ],
+    [
+     37.446,
+     38.854
+    ],
+    [
+     39.078,
+     40.806
+    ],
+    [
+     41.222,
+     43.206
+    ],
+    [
+     44.006,
+     52.262
+    ],
+    [
+     52.518,
+     54.694
+    ],
+    [
+     55.014,
+     58.918
+    ],
+    [
+     59.558,
+     60.934
+    ],
+    [
+     61.382,
+     64.518
+    ],
+    [
+     65.19,
+     68.614
+    ],
+    [
+     69.414,
+     71.654
+    ],
+    [
+     72.326,
+     72.806
+    ],
+    [
+     73.03,
+     76.71
+    ],
+    [
+     77.062,
+     78.406
+    ],
+    [
+     78.662,
+     80.134
+    ],
+    [
+     80.614,
+     82.982
+    ],
+    [
+     83.558,
+     88.902
+    ],
+    [
+     89.542,
+     93.414
+    ],
+    [
+     93.702,
+     97.67
+    ],
+    [
+     97.958,
+     99.302
+    ],
+    [
+     100.102,
+     103.942
+    ],
+    [
+     104.582,
+     106.95
+    ],
+    [
+     107.302,
+     107.942
+    ],
+    [
+     108.262,
+     109.67
+    ],
+    [
+     110.054,
+     113.35
+    ],
+    [
+     113.862,
+     115.014
+    ],
+    [
+     115.462,
+     116.422
+    ],
+    [
+     117.19,
+     119.91
+    ],
+    [
+     120.326,
+     121.958
+    ],
+    [
+     122.406,
+     123.846
+    ],
+    [
+     124.102,
+     125.894
+    ],
+    [
+     126.438,
+     127.142
+    ],
+    [
+     127.686,
+     129.894
+    ],
+    [
+     130.694,
+     133.286
+    ],
+    [
+     133.542,
+     136.678
+    ],
+    [
+     137.094,
+     138.694
+    ],
+    [
+     139.27,
+     143.43
+    ],
+    [
+     143.782,
+     145.03
+    ],
+    [
+     145.574,
+     150.182
+    ],
+    [
+     150.406,
+     151.43
+    ],
+    [
+     151.686,
+     154.118
+    ],
+    [
+     154.342,
+     154.918
+    ],
+    [
+     155.27,
+     156.102
+    ],
+    [
+     156.518,
+     159.174
+    ],
+    [
+     160.166,
+     162.182
+    ],
+    [
+     162.95,
+     166.502
+    ],
+    [
+     166.886,
+     169.478
+    ],
+    [
+     170.822,
+     172.678
+    ],
+    [
+     172.966,
+     174.31
+    ],
+    [
+     174.822,
+     178.662
+    ],
+    [
+     178.918,
+     180.262
+    ],
+    [
+     180.678,
+     182.086
+    ],
+    [
+     182.47,
+     187.622
+    ],
+    [
+     188.23,
+     191.942
+    ],
+    [
+     192.678,
+     195.398
+    ],
+    [
+     196.166,
+     198.79
+    ],
+    [
+     199.238,
+     200.39
+    ],
+    [
+     200.806,
+     203.302
+    ],
+    [
+     203.718,
+     205.926
+    ],
+    [
+     207.526,
+     209.83
+    ],
+    [
+     210.374,
+     214.118
+    ],
+    [
+     214.886,
+     217.35
+    ],
+    [
+     217.702,
+     220.678
+    ],
+    [
+     221.35,
+     222.438
+    ],
+    [
+     223.014,
+     224.934
+    ],
+    [
+     225.35,
+     227.814
+    ],
+    [
+     228.102,
+     230.63
+    ],
+    [
+     230.982,
+     233.83
+    ],
+    [
+     234.662,
+     236.806
+    ],
+    [
+     237.03,
+     239.078
+    ],
+    [
+     240.134,
+     245.414
+    ],
+    [
+     245.83,
+     249.062
+    ],
+    [
+     250.758,
+     252.902
+    ],
+    [
+     253.254,
+     254.918
+    ],
+    [
+     255.398,
+     256.422
+    ],
+    [
+     256.774,
+     258.022
+    ],
+    [
+     258.374,
+     259.462
+    ],
+    [
+     259.942,
+     261.478
+    ],
+    [
+     261.862,
+     263.654
+    ],
+    [
+     264.582,
+     265.222
+    ],
+    [
+     265.702,
+     268.102
+    ],
+    [
+     268.806,
+     271.142
+    ],
+    [
+     271.462,
+     272.262
+    ],
+    [
+     272.646,
+     275.014
+    ],
+    [
+     275.398,
+     277.83
+    ],
+    [
+     279.206,
+     279.942
+    ],
+    [
+     280.454,
+     282.342
+    ],
+    [
+     282.95,
+     285.83
+    ],
+    [
+     286.214,
+     287.622
+    ],
+    [
+     288.742,
+     290.694
+    ],
+    [
+     291.014,
+     292.774
+    ],
+    [
+     293.126,
+     295.846
+    ],
+    [
+     296.71,
+     299.878
+    ],
+    [
+     300.486,
+     302.566
+    ],
+    [
+     302.822,
+     304.71
+    ],
+    [
+     305.286,
+     307.174
+    ],
+    [
+     307.622,
+     309.35
+    ]
+   ],
+   "transcript_first_rep": "todas las tardes a la hora del té\nSe acordaban siempre del loro.\ny recordaban también cuánto le gustaba comer pan mojado en té con leche\nPobre Pedrito.\nNunca más lo verían porque había muerto.\nAhora bien.\nEn medio de esta felicidad.\nSucedió que una tarde de lluvia salió por fin el sol después de cinco días de temporal.\ny Pedrito se puso a volar gritando.\nQué lindo día, Lorito.\nle gustaba también burlarse de las gallinas\na las cuatro o cinco de la tarde\nQuería la hora en que tomaban el té en la casa. El oro entraba también en el comedor.\ny se subía por el mantel.\nA comer pan mojado en leche.\nTenía locura por el té con leche.\nvivieron en adelante muy contentos pero el loro no se olvidaba de lo que le había hecho el tigre y todas las tardes cuando entraban el comedor para tomar el té\nse acercaba siempre a la piel del tigre\ntendida delante de la estufa y lo invitaba a tomarte con leche\npero Pedrito no había muerto.\nsino que continuaba en su cueva sin dejarse ver por nadie\nporque sentía mucha vergüenza de verse pelado como un ratón\nDe noche bajaba a comer y subía en seguida.\nrica.\nPapa en casa repitió gritando cuanto podía.\nMás cerca.\nNo oigo.\nRespondió el tigre con su voz ronca.\ny volviendo a entrar en la casa para tomar la escopeta emprendió junto con Pedrito el viaje al Paraguay.\nConvinieron en que cuando Pedrito hubiera al tigre lo distraería charlando.\nPara que el hombre pudiera acercarse despacito con la escopeta.\ny así pasó el oro\npero entre tanto en el comedor todos extrañaban su ausencia\ndónde estará pedrito decían y llamaban\nPedrito.\nRica papa, Pedrito.\nTe con leche, Pedrito, pero Pedrito no se movía de su cueva.\nni respondía nada\nMudo y quieto.\ny aquí que de pronto vio brillar en el suelo\nA través de las ramas.\nDos luces verdes.\ncomo enormes bichos de luz\nQué será.\nSe dijo el loro: \"Rica, papa.\"\nEntonces vio que aquellas dos luces verdes.\neran los ojos de un tigre que estaba agachado.\nMirándolo fijamente.\npero pedrito estaba tan contento con el lindo día que no tuvo ningún miedo\nRica papa.\nPata pedrito y volaba lejos hasta que vio debajo de él muy abajo.\nEl río Paraná.\nque parecía una lejana y ancha cinta blanca.\nY siguió.\nSigue volando.\nHasta que se asentó por fin en un árbol a descansar.\nNo fueron golpes, dijo Sancho.\nsino que la peña tenía muchos picos y tropiezones\nY que cada uno había hecho su cardenal.\nEsta gentil moza pues.\nAyudó a la doncella.\ny las dos hicieron una muy mala cama a Don Quixote.\nEn un camaranchón.\nque en otros tiempos.\nDaba manifestos indicios que había servido de pajar muchos años.\nque a no mostrar que eran de lana por algunas roturas\nTiento en la dureza, se mejor antequillo.\ny dos sábanas hechas de cuero de adarga\ny una fraseada\ncuyos hilos si se quisieran contar\nNo se perdiera uno solo de las cuentas.\nTenía el ventero por mujer a una.\nNo de la condición que suelen tener las de semejante trato.\nporque naturalmente era caritativa\ny se dolía de las calamidades de sus prójimos.\ny también le dijo.\nHaga vuestra merced señora.\nde manera que queden algunas estopas\nQue no faltará quien las haya menester.\nque también me duelen a mí un poco los lomos\nDe esa manera respondió la ventera.\ntambién de viste voz de caer\ncomo al bisme y eviese la ventera tan acartonado aparte a Don Quixote\ndijo que aquello más parecía golpes que caída\nServía en la venta asimismo.\nUna moza asturiana.\nAncha de cara.\nllana de cogote\nDe nariz roja.\nDel un ojo tuerca\ny del otro no muy sana\ny así.\nAcudió luego a curar a Don Quixote.\nY hizo que una hija suya.\nTonseya.\nmuchacha y de muy buen parecer\nLa ayudase a curar a su huésped.\nEn el cual.\nTambién alojaba un arriero.\nque tenía su cama hecha un poco más allá\nde la de nuestro don Quijote.\nY aunque era de las enjalmas\nY mantas de sus machos.\nHacía mucha ventaja a la de Don Quixote.\nEn esta maldita cama se acostó Don Quijote.\ny luego la ventera y su hija\nle emplastaron de arriba abajo.\nAlumbrándoles maritornes.\nQue así se llamaba la Asturiana.",
+   "repetitions": [
+    {
+     "repetition": 1,
+     "exit_code": 0,
+     "load_s": 1.291,
+     "serve_s": 113.699,
+     "wall_s": 115.13,
+     "user_s": 172.729,
+     "sys_s": 14.708,
+     "max_rss_kib": 2902464,
+     "foreign_cpu_s": -0.557,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.003,
+     "loadavg_before": [
+      "1.52",
+      "1.77",
+      "1.75"
+     ],
+     "loadavg_after": [
+      "1.70",
+      "1.74",
+      "1.73"
+     ],
+     "rtf_cpu": 0.6051,
+     "rtf_wall": 0.3717,
+     "rtf_serve": 0.3671,
+     "rtf_engine": 0.3618,
+     "prompt_ms_total": 60689.8,
+     "predicted_ms_total": 51378.3,
+     "text_sha256": "caceb06935b97db9b5074f8d385762083eca1c46c11fd5d42dd027844cfa8cc7",
+     "error_rates": {
+      "es-unicode": {
+       "substitutions": 36,
+       "deletions": 8,
+       "insertions": 7,
+       "reference_words": 736,
+       "wer": 0.0693,
+       "cer": 0.0227
+      },
+      "es-folded": {
+       "substitutions": 35,
+       "deletions": 8,
+       "insertions": 7,
+       "reference_words": 736,
+       "wer": 0.0679,
+       "cer": 0.0222
+      }
+     },
+     "errors": 0,
+     "tokens_evaluated_total": 4702,
+     "tokens_predicted_total": 1311,
+     "truncated_outputs": 0,
+     "stop_types": {
+      "eos": 109
+     }
+    },
+    {
+     "repetition": 2,
+     "exit_code": 0,
+     "load_s": 1.292,
+     "serve_s": 112.357,
+     "wall_s": 113.79,
+     "user_s": 171.325,
+     "sys_s": 14.492,
+     "max_rss_kib": 2901144,
+     "foreign_cpu_s": -0.728,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.002,
+     "loadavg_before": [
+      "1.64",
+      "1.73",
+      "1.73"
+     ],
+     "loadavg_after": [
+      "1.55",
+      "1.70",
+      "1.72"
+     ],
+     "rtf_cpu": 0.5999,
+     "rtf_wall": 0.3673,
+     "rtf_serve": 0.3627,
+     "rtf_engine": 0.3579,
+     "prompt_ms_total": 59876.1,
+     "predicted_ms_total": 50971.8,
+     "text_sha256": "caceb06935b97db9b5074f8d385762083eca1c46c11fd5d42dd027844cfa8cc7",
+     "error_rates": {
+      "es-unicode": {
+       "substitutions": 36,
+       "deletions": 8,
+       "insertions": 7,
+       "reference_words": 736,
+       "wer": 0.0693,
+       "cer": 0.0227
+      },
+      "es-folded": {
+       "substitutions": 35,
+       "deletions": 8,
+       "insertions": 7,
+       "reference_words": 736,
+       "wer": 0.0679,
+       "cer": 0.0222
+      }
+     },
+     "errors": 0,
+     "tokens_evaluated_total": 4702,
+     "tokens_predicted_total": 1311,
+     "truncated_outputs": 0,
+     "stop_types": {
+      "eos": 109
+     }
+    },
+    {
+     "repetition": 3,
+     "exit_code": 0,
+     "load_s": 1.394,
+     "serve_s": 118.595,
+     "wall_s": 120.19,
+     "user_s": 179.223,
+     "sys_s": 16.597,
+     "max_rss_kib": 2902176,
+     "foreign_cpu_s": -1.769,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.005,
+     "loadavg_before": [
+      "1.50",
+      "1.68",
+      "1.72"
+     ],
+     "loadavg_after": [
+      "1.71",
+      "1.70",
+      "1.72"
+     ],
+     "rtf_cpu": 0.6322,
+     "rtf_wall": 0.388,
+     "rtf_serve": 0.3829,
+     "rtf_engine": 0.3773,
+     "prompt_ms_total": 63598.3,
+     "predicted_ms_total": 53262.9,
+     "text_sha256": "caceb06935b97db9b5074f8d385762083eca1c46c11fd5d42dd027844cfa8cc7",
+     "error_rates": {
+      "es-unicode": {
+       "substitutions": 36,
+       "deletions": 8,
+       "insertions": 7,
+       "reference_words": 736,
+       "wer": 0.0693,
+       "cer": 0.0227
+      },
+      "es-folded": {
+       "substitutions": 35,
+       "deletions": 8,
+       "insertions": 7,
+       "reference_words": 736,
+       "wer": 0.0679,
+       "cer": 0.0222
+      }
+     },
+     "errors": 0,
+     "tokens_evaluated_total": 4702,
+     "tokens_predicted_total": 1311,
+     "truncated_outputs": 0,
+     "stop_types": {
+      "eos": 109
+     }
+    }
+   ],
+   "vad": {
+    "settings": {
+     "threshold": 0.5,
+     "min_silence_s": 0.25,
+     "min_speech_s": 0.25,
+     "max_speech_s": 15
+    },
+    "vad_wall_s": 2.168,
+    "vad_cpu_s": 1.965,
+    "speech_s": 252.224,
+    "vad_model_sha256": "a35ebf52fd3ce5f1469b2a36158dba761bc47b973ea3382b3186ca15b1f5af28"
+   }
+  }
+ ]
+}

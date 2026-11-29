@@ -5,7 +5,7 @@ Búsqueda, recuperación e índices de embeddings
 =====================================================
 
 :Responsabilidad: conocimiento investigado sobre búsqueda textual, búsqueda semántica, recuperación de fragmentos y generación aumentada por recuperación (RAG) en las referencias asignadas, sobre el ciclo de vida de los embeddings y de sus índices y sobre su relación con la necesidad de ehangor de buscar entre transcripciones y navegar al instante; con la evidencia y la disposición de cada hallazgo.
-:Estado: investigación diferencial del 2026-11-29 (instrucción ehangor 1.4.2, §44 a §46, §87, §91 y el lado de investigación del §126). Análisis estático de código más dos experimentos aislados fuera del repositorio (§9.2 y §6). No se compiló ni se ejecutó ninguna aplicación de referencia ni se ejecutó ninguna de sus pruebas. No es una decisión ni una selección de tecnología, modelo, base de datos vectorial ni arquitectura.
+:Estado: investigación diferencial del 2026-11-29 (instrucción ehangor 1.4.2, §44 a §46, §87, §91 y el lado de investigación del §126). Análisis estático de código más dos experimentos aislados fuera del repositorio (§9.2 y §6) y, en la ola 3 de la 1.4.2 (§188), la ejecución aislada del código de Model2Vec de Sentence-Embeddings-Android (§7.3). No se compiló ni se ejecutó ninguna aplicación de referencia ni se ejecutó ninguna de sus pruebas. No es una decisión ni una selección de tecnología, modelo, base de datos vectorial ni arquitectura.
 :Fuentes: OGAM ``25ed01f844eb7dbf1ff8cb2a267862e40e2b7b90`` (``/tmp/ref141/OGAM``); SmolChat-Android ``af1ad0a686a4fea8bd4d0f7bc05995a11c219fd3`` (``/tmp/ref141/SmolChat-Android``); Android-Document-QA ``e9d340357fae749134fd9443a5921e1a1add305a`` y Sentence-Embeddings-Android ``3945171c033e9369f340bed1b82aa118ac4f0dda``, adquiridas con ``--depth 1`` en ``/tmp/ref142/``; README de CLIP-Android, Segment-Anything-Android y Depth-Anything-Android en commits fijos (§8); metadatos de la API de Hugging Face (§7.2); la investigación de la 1.4.1 en :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>` (PrismLocal, Off Grid AI, SmolChat, H-11 y H-12) y en :doc:`inferencia local </knowledge-base/research/on-device-inference-analysis>` (§2.2 y §3). Solo se citan rutas, líneas, símbolos y commits; no se copia código.
 :Relación con ehangor: insumo para NEED-04, C17 y el candidato ``F-06`` (:doc:`trazabilidad </requirements/traceability>`), para CAP-AI-11 y CAP-AI-12 del :doc:`modelo de capacidades </analysis/capabilities>`, para DC-26 (Segmento), DC-27 (Revisión), RC-37, RC-38, IN-14 e IN-16 del :doc:`modelo del dominio </analysis/domain-model>`, para R-42 de la :doc:`lista de riesgos </project-management/risk-list>` y para la responsabilidad *Embedding Index Lifecycle* de la matriz diferencial del §97 de la instrucción.
 
@@ -335,10 +335,10 @@ Bibliotecas Android de embeddings de frases; ``main`` en ``3945171c033e9369f340b
      - La demo configura tres modelos (all-MiniLM-L6-v2, bge-small-en-v1.5, snowflake-arctic-embed-s) con ``normalizeEmbeddings = true``; Document-QA usa el mismo MiniLM con ``normalizeEmbeddings = false`` y sin ``token_type_ids``. El mismo modelo con otra configuración produce otro espacio de vectores
      - Inspeccionado: ``app/src/main/java/com/projects/shubham0204/demo/Config.kt:18-49``; Document-QA ``…/domain/SentenceEmbeddingProvider.kt:21-28``
    * - Embeddings estáticos (Model2Vec)
-     - Tabla ``embeddings`` en safetensors y media de los vectores de los tokens: sin red neuronal al consultar; demo con potion-base-8M (256 dimensiones, 30 236 760 B)
-     - Inspeccionado: ``rs-model2vec/src/static_model.rs:20-102``; ``model2vec/src/androidTest/java/com/ml/shubham0204/model2vec/Model2VecTest.kt:21``
+     - Tabla ``embeddings`` en safetensors y media de los vectores de los tokens: sin red neuronal al consultar; la demo incluye una tabla de 256 dimensiones (30 236 760 B). **Corregido en el §7.3:** esa tabla no es potion-base-8M en ninguna revisión publicada; su identidad no está declarada ni verificada
+     - Inspeccionado: ``rs-model2vec/src/static_model.rs:20-102``; ``model2vec/src/androidTest/java/com/ml/shubham0204/model2vec/Model2VecTest.kt:21``; Ejecutado (comparación de la tabla, §7.3)
    * - Observaciones de código de Model2Vec
-     - (a) ``encode`` recorre las secuencias con ``par_iter`` y añade cada resultado a un ``Vec`` protegido por ``Mutex`` en orden de terminación: para lotes de más de una frase el orden de salida no está garantizado respecto de la entrada (inferencia del investigador; no ejecutado); (b) asume ``f32`` sin comprobar el tipo; (c) una secuencia sin tokens divide por cero; (d) proyecta el archivo en memoria y luego copia la tabla completa; (e) libera en ``finalize()``. La prueba solo afirma tamaño 1 y 256 dimensiones de una frase; la llamada con dos frases no se verifica
+     - (a) ``encode`` recorre las secuencias con ``par_iter`` y añade cada resultado a un ``Vec`` protegido por ``Mutex`` en orden de terminación: para lotes de más de una frase el orden de salida no está garantizado respecto de la entrada (inferencia del investigador; **confirmada por ejecución en el §7.3**); (b) asume ``f32`` sin comprobar el tipo; (c) una secuencia sin tokens divide por cero (**ejecutado en el §7.3:** 256 valores NaN); (d) proyecta el archivo en memoria y luego copia la tabla completa; (e) libera en ``finalize()``. La prueba solo afirma tamaño 1 y 256 dimensiones de una frase; la llamada con dos frases no se verifica
      - Inspeccionado: ``static_model.rs:30-36``, ``:58-88``; ``model2vec/src/main/java/com/ml/shubham0204/model2vec/Model2Vec.kt:27-29``; ``Model2VecTest.kt:24-30``
    * - Seguridad del guion de descarga
      - ``download_models.sh`` usa ``wget --no-check-certificate`` (desactiva la verificación TLS); no se ejecutó
@@ -347,6 +347,68 @@ Bibliotecas Android de embeddings de frases; ``main`` en ``3945171c033e9369f340b
 **Metadatos de Hugging Face (API, 2026-11-29).** ``minishlab/potion-base-8M`` ``bf8b0566…``, MIT, sin idioma declarado; ``minishlab/potion-multilingual-128M`` ``73908c34…``, MIT, 102 entradas de idioma; ``sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`` ``e8f8c211…`` (ya en la 1.4.1), apache-2.0, multilingüe. Datos publicados, no evaluados.
 
 **Aportación diferencial.** (1) El codificador es un artefacto con identidad propia separable del índice; (2) los embeddings estáticos son una alternativa intermedia entre la búsqueda textual y los embeddings neuronales, sin inferencia neuronal en la consulta (hipótesis por cualificar: calidad multilingüe sobre transcripciones no evaluada); (3) la configuración del codificador (*pooling*, normalización, entradas, tensor de salida) forma parte de la identidad del espacio de vectores. **Disposición:** ``EXTENDS_EXISTING`` (R-42, H-12; familia «Embeddings» de la :doc:`inferencia local </knowledge-base/research/on-device-inference-analysis>`, §3); la selección de modelo queda ``DEFERRED``.
+
+7.3 Verificación por ejecución del orden de los lotes de Model2Vec (§188)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+:Evidencia: :download:`model2vec-batch-order.json </quality/experiments/model2vec-batch-order.json>` (clase durable)
+:Fecha: 2026-11-29, 23:13 UTC
+:Aislamiento: arnés propio en ``/tmp/exp142/experiments/m2v-harness`` (fuera de Git) que compila **sin modificar** ``rs-model2vec/src/static_model.rs`` del commit ``3945171c…`` mediante ``#[path]``, con el ``Cargo.lock`` de la referencia (tokenizers 0.19.1, rayon 1.10.0, safetensors 0.5.3); rustc 1.97.0. No se compiló la biblioteca JNI ni la aplicación Android
+:Modelo: ``minishlab/potion-base-8M`` en ``bf8b056651a2c21b8d2565580b8569da283cab23`` (MIT), descargado por ``resolve/<revisión>`` con verificación TLS normal; ``download_models.sh`` no se ejecutó. SHA-256 en el JSON; pesos borrados después
+
+**Método.** El vector de referencia de cada frase es ``encode`` con un lote de una sola frase (orden trivial). Cada fila de una llamada por lotes se empareja bit a bit con esos vectores para recuperar la permutación. Dos casos: dos frases, larga (3931 palabras) y corta (2), la forma de ``MainActivity.kt``, línea 183, y de ``Model2VecTest.kt``, línea 27; y 32 frases de 1 a 3931 palabras. 200 llamadas por caso y un proceso por número de hilos, porque ``StaticModel::new`` fija el grupo global de rayon una sola vez (``static_model.rs``, líneas 26 a 28). Máquina de 2 vCPU compartida (carga media 3,7 a 3,8 durante las ejecuciones).
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Hilos de rayon
+     - Dos frases: llamadas desordenadas
+     - 32 frases: llamadas desordenadas
+     - 32 frases: permutaciones distintas; filas desplazadas (media)
+   * - 1
+     - 0 de 200
+     - 0 de 200
+     - 1; 0
+   * - 2
+     - 10 de 200 (permutación ``[1, 0]``)
+     - 97 de 200
+     - 34; 19,1
+   * - 4
+     - 23 de 200
+     - 62 de 200
+     - 32; 18,2
+
+**Resultados (Ejecutado).** (1) Con dos o más hilos, ``encode`` devuelve en algunas llamadas los vectores en un orden distinto del de la entrada, de forma no determinista; con un hilo no se observó ningún desorden en 400 llamadas. (2) Los valores no se alteran: todas las filas coinciden bit a bit con algún vector de referencia y la longitud de la salida es siempre la de la entrada; solo cambia la posición. (3) Una cadena vacía produce 256 valores NaN (división por ``ids.len()`` igual a cero). (4) Las frecuencias dependen de la planificación y de la carga de la máquina: **no** son una tasa característica de la biblioteca.
+
+**Alcance hacia Android (Inspeccionado, no ejecutado).** La función JNI copia las filas en el orden del ``Vec`` (``rs-model2vec/src/lib.rs``, líneas 60 a 93), así que el desorden llega a ``Model2Vec.encode`` en Kotlin (``Model2Vec.kt``, líneas 20 a 25). La demo usa dos hilos (``MainActivity.kt``, línea 52) y solo calcula el coseno entre los dos vectores (líneas 183 y 184); el coseno es simétrico, por lo que su resultado no cambia. Cualquier uso que asocie vector y texto por posición, como indexar fragmentos, sí recibiría vectores cambiados de fragmento sin error. Observación lateral: ``Model2Vec.kt``, línea 22, pasa a ``encode`` un número de hilos que la función JNI no declara (``lib.rs``, líneas 61 a 65); el número efectivo es el de ``create``.
+
+**Identidad de la tabla de la demo (Ejecutado).** ``rs-model2vec/embeddings.safetensors`` y ``app-model2vec/src/main/assets/embeddings.safetensors`` (SHA-256 ``7b92697b…b73b3f``, forma ``[29528, 256]`` F32) no coinciden con el ``model.safetensors`` de ninguna de las 17 revisiones de potion-base-8M que lo contienen (todas con el mismo oid LFS ``f65d0f32…``): ninguna fila es igual y el coseno mediano por fila es 0,44. El ``tokenizer.json`` sí es idéntico. El repositorio no declara qué modelo es.
+
+**Trazabilidad del cambio de disposición (§162).**
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Hallazgo
+     - Disposición anterior
+     - Evidencia nueva
+     - Fundamento
+     - Impacto
+     - Disposición nueva
+   * - SR-12
+     - ``UNVERIFIED`` (inferencia por inspección; requería ejecución)
+     - Ejecución aislada del código sin modificar: desorden en 10 a 97 de 200 llamadas con 2 y 4 hilos; ninguno con 1 hilo
+     - La inferencia queda confirmada para la revisión ``3945171c…``; el defecto es de la referencia, no de Model2Vec como técnica
+     - Para ehangor: la asociación entre un vector y su fragmento no puede depender de la posición en la salida de un lote sin una garantía verificada del componente; amplía R-42 (compatibilidad e identidad de cada vector)
+     - ``EXTENDS_EXISTING`` (R-42); cobertura: No cubierta (ninguna autoridad de ehangor lo exige; propuesta en el §12)
+   * - Atribución «demo con potion-base-8M» (fila de embeddings estáticos de este apartado)
+     - Dato de referencia, sin disposición propia
+     - La tabla versionada no es potion-base-8M en ninguna revisión publicada
+     - Comparación de SHA-256 y del tensor contra todas las revisiones del repositorio de Hugging Face
+     - El tamaño y la forma no identifican un modelo: un artefacto se identifica por contenido (SR-10)
+     - Corregida en la fila; identidad de la tabla ``UNVERIFIED``
 
 8. Referencias visuales: aplicabilidad (§91)
 --------------------------------------------
@@ -610,11 +672,11 @@ Buscar devuelve evidencia existente (un segmento de una revisión concreta, con 
      - Diferida
      - ``DEFERRED``
    * - SR-12
-     - Model2Vec puede devolver los vectores de un lote en otro orden que la entrada
-     - Inspeccionado (inferencia)
+     - Model2Vec (Sentence-Embeddings-Android ``3945171c…``) devuelve los vectores de un lote en otro orden que la entrada cuando usa más de un hilo
+     - Ejecutado (§7.3); antes Inspeccionado (inferencia)
      - R-42
-     - No verificada
-     - ``UNVERIFIED`` (requiere ejecución)
+     - No cubierta
+     - ``EXTENDS_EXISTING`` (antes ``UNVERIFIED``; trazabilidad en el §7.3)
    * - SR-13
      - Se localiza un segmento con su instante sin LLM; los límites son de tokenización e idioma
      - Ejecutado
@@ -655,15 +717,15 @@ Propuestas, no decisiones; la coordinación las integra en sus autoridades.
 
 #. **Matriz diferencial del §97, fila *Embedding Index Lifecycle*.** Necesidad: buscar por significado entre transcripciones y productos derivados sin mezclar vectores incompatibles (NEED-04, CAP-AI-12). Contrato esperado: cada vector se compara solo con vectores de la misma identidad (codificador por contenido, configuración y revisión de la entrada); un cambio de codificador o una nueva revisión no deja un índice mezclado; el índice anterior sigue válido hasta que el nuevo esté completo o se declara la degradación a búsqueda textual. Implementación existente en ehangor: ninguna. Evidencia en referencias: OGAM (vaciado y re-embedding perezoso, §5), PrismLocal (identidad por vector), contraejemplos SmolVectorDB y Document-QA. Pruebas en referencias: ``searchModelChange`` y ``searchModelSwitch`` de OGAM (no ejecutadas). Cobertura: **No cubierta**. Restricciones: motor compartido de OGAM restringido; ningún codificador multilingüe cualificado. Disposición: ``DEFERRED`` hasta que exista caso de uso de búsqueda semántica. Relación funcional: C17, ``F-06``, CAP-AI-12, R-42. Trabajo futuro: decidir si la búsqueda semántica entra en el alcance; si entra, definir la identidad del índice en el modelo del dominio.
 #. **Agente de dominio, candidato ``F-06``.** (a) Registrar que la búsqueda entre transcripciones se satisface sin inferencia mediante búsqueda textual sobre segmentos con intervalo (SR-13) y que la semántica es una ampliación opcional (CAP-AI-12); (b) registrar que el resultado de una búsqueda es un **segmento de una revisión** con su intervalo, y que un segmento sin tiempos (IN-16) se encuentra pero no permite navegar al instante; (c) añadir a las preguntas del dominio: ¿un índice de búsqueda es un resultado derivado con procedencia (RC-38) o una representación interna sin identidad del dominio? ¿se busca en la revisión vigente, en todas o en una elegida?; (d) recoger los límites de idioma del §9.2 como condición de la búsqueda por idioma (tokenización por idioma), sin elegir tecnología.
-#. **Lista de riesgos, R-42.** Ampliar con: la configuración del codificador y la revisión de la entrada forman parte de la compatibilidad de un vector (SR-10, SR-15); un índice que se vacía al cambiar de codificador degrada la búsqueda hasta reindexar (SR-03).
+#. **Lista de riesgos, R-42.** Ampliar con: la configuración del codificador y la revisión de la entrada forman parte de la compatibilidad de un vector (SR-10, SR-15); un índice que se vacía al cambiar de codificador degrada la búsqueda hasta reindexar (SR-03); un codificador por lotes puede devolver los vectores en otro orden que la entrada sin error, de modo que la asociación entre vector y fragmento no debe depender de la posición sin una garantía verificada (SR-12, ejecutado en el §7.3).
 #. **Inventario de referencias.** Añadir Android-Document-QA y Sentence-Embeddings-Android (adquiridas) y CLIP-Android, Segment-Anything-Android y Depth-Anything-Android (solo identidad); precisar en Off Grid AI que ``@offgrid/rag`` está en el repositorio privado ``off-grid-ai/shared``; ampliar SmolChat con SR-08. Filas exactas en los hallazgos del frente.
 
 13. Limitaciones e investigación pendiente
 ------------------------------------------
 
-- **Sin ejecución de referencias:** no se compiló ni se ejecutó OGAM, SmolChat, Document-QA ni Sentence-Embeddings; ninguna de sus pruebas se ejecutó (las de OGAM necesitan el paquete privado).
+- **Sin ejecución de referencias:** no se compiló ni se ejecutó OGAM, SmolChat, Document-QA ni las aplicaciones de Sentence-Embeddings; ninguna de sus pruebas se ejecutó (las de OGAM necesitan el paquete privado). Excepción: el módulo Rust de Model2Vec se ejecutó aislado en Linux (§7.3), no en Android ni a través de JNI.
 - **Motor compartido de OGAM:** fragmentación, ranking híbrido, re-embedding perezoso y comparación de ``embedder`` siguen sin verificar en código (SR-06).
 - **Experimentos:** corpus sintético mínimo; no evalúan calidad de búsqueda ni de embeddings; el de SmolVectorDB no se ejecutó en Android.
-- **Pendiente, si la búsqueda semántica entra en el alcance:** cualificar codificadores multilingües (paraphrase-multilingual-MiniLM-L12-v2, potion-multilingual-128M, EmbeddingGemma) sobre transcripciones reales en los idiomas objetivo, con métricas de recuperación; verificar SR-12 ejecutando Model2Vec con lotes; medir el coste de reindexar una biblioteca de transcripciones.
+- **Pendiente, si la búsqueda semántica entra en el alcance:** cualificar codificadores multilingües (paraphrase-multilingual-MiniLM-L12-v2, potion-multilingual-128M, EmbeddingGemma) sobre transcripciones reales en los idiomas objetivo, con métricas de recuperación; medir el coste de reindexar una biblioteca de transcripciones.
 - **Pendiente sin condición:** probar tokenizadores con lematización o ICU para ruso y chino frente a la búsqueda textual del §9.2.
 - **Experimentos fuera del repositorio:** las evidencias JSON están en ``/tmp/exp142/retrieval/`` y no se incorporan a ``doc/quality/experiments/`` sin autorización de la coordinación.

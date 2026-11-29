@@ -5,8 +5,8 @@ Análisis del procesamiento de voz (ASR y TTS)
 ==================================================
 
 :Responsabilidad: investigar de forma diferencial cómo las referencias reconocen y generan voz (Off Grid AI y SmolChat-Android, con Moonshine, whisper.cpp, sherpa-onnx y llama.cpp como upstream), separar el dictado y la voz conversacional de la transcripción y la voz persistentes que necesita ehangor, recuperar el experimento de whisper.cpp de la 1.4.1 y ampliarlo con una campaña comparativa aislada en CPU (inglés y español), y dejar la segmentación de contenido extenso, la aplicabilidad y las disposiciones con su evidencia. No selecciona modelos, motores ni runtimes, no fija umbrales, no diseña componentes y no cualifica ninguna combinación.
-:Estado: investigación de la instrucción ehangor 1.4.2 (Parte VII, §37 a §43; Parte XV, §81 y §82; Parte XIX, §100 a §105), 2026-11-29. Todo lo que propone es **candidato**; ningún veredicto es ``QUALIFIED`` porque no hay criterios de aceptación aprobados (decisión D141-07 pendiente).
-:Fuentes: clones de Off Grid AI (OGAM y escritorio), SmolChat-Android, moonshine, whisper.cpp, sherpa-onnx y llama.cpp (identidades en el §2); fichas y árboles de Hugging Face consultados el 2026-11-29 (revisiones en el §2); paquetes de PyPI con su SHA-256; investigaciones previas que este documento no repite: :doc:`análisis de inferencia local </knowledge-base/research/on-device-inference-analysis>`, :doc:`análisis de aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`, :doc:`análisis de cualificación de inferencia </knowledge-base/research/inference-qualification-analysis>` y :doc:`análisis de VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>`; evidencias :download:`whisper-cpp-cpu-transcription.json </quality/experiments/whisper-cpp-cpu-transcription.json>` y :download:`asr-cpu-comparison.json </quality/experiments/asr-cpu-comparison.json>`.
+:Estado: investigación de la instrucción ehangor 1.4.2 (Parte VII, §37 a §43; Parte XV, §81 y §82; Parte XIX, §100 a §105), 2026-11-29. Todo lo que propone es **candidato**; ningún veredicto es ``QUALIFIED`` porque no hay criterios de aceptación aprobados (decisión D141-07 pendiente). Ampliado el mismo día en la ola 3 (§188 de la instrucción) con la ejecución de Qwen3-ASR 0.6B en CPU (§11.8).
+:Fuentes: clones de Off Grid AI (OGAM y escritorio), SmolChat-Android, moonshine, whisper.cpp, sherpa-onnx y llama.cpp (identidades en el §2); fichas y árboles de Hugging Face consultados el 2026-11-29 (revisiones en el §2); paquetes de PyPI con su SHA-256; investigaciones previas que este documento no repite: :doc:`análisis de inferencia local </knowledge-base/research/on-device-inference-analysis>`, :doc:`análisis de aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`, :doc:`análisis de cualificación de inferencia </knowledge-base/research/inference-qualification-analysis>` y :doc:`análisis de VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>`; evidencias :download:`whisper-cpp-cpu-transcription.json </quality/experiments/whisper-cpp-cpu-transcription.json>`, :download:`asr-cpu-comparison.json </quality/experiments/asr-cpu-comparison.json>` y :download:`qwen3-asr-cpu-transcription.json </quality/experiments/qwen3-asr-cpu-transcription.json>`.
 :Reproducción: fijar cada clon en el commit del §2; los pesos se obtienen de las URL con revisión y se comprueban con el SHA-256 del JSON de la campaña; los guiones viven fuera del repositorio (``/tmp/exp142/speech/scripts``) y el JSON registra su ruta y su SHA-256. Las páginas y árboles de Hugging Face cambian: lo citado vale para la fecha de consulta y la revisión indicada.
 
 Convenciones de evidencia (§16 de la instrucción): **D** declarado (documentación del proyecto); **I** inspeccionado (ruta, líneas, símbolo); **P** cubierto por pruebas identificadas y leídas, **no ejecutadas**; **E** ejecutado aquí; **V** evaluado contra un criterio explícito; **R** restringido (fuente no accesible o condicionada); **IN** inferencia del investigador; **PR** propuesta. Disposiciones del §162 y cobertura del §98 de la instrucción.
@@ -110,7 +110,7 @@ No modifica autoridades compartidas: las filas de disposición, índice, inventa
      - 157,8 MB
      - CC BY 4.0 (ficha)
 
-Descargas totales: unos 1,35 GB (pesos 1,19 GB y datos 0,16 GB), dentro del presupuesto de 2 GB. Qwen3-ASR (1,02 GB en Q8_0) no cabía junto con las alternativas priorizadas (§11.6).
+Descargas totales: unos 1,35 GB (pesos 1,19 GB y datos 0,16 GB), dentro del presupuesto de 2 GB. Qwen3-ASR (1,02 GB en Q8_0) no cabía junto con las alternativas priorizadas (§11.6); se descargó y ejecutó después, en la ola 3, y sus pesos se borraron al terminar (§11.8).
 
 3. ASR en Off Grid AI (§37 a §41)
 ---------------------------------
@@ -247,6 +247,8 @@ El catálogo integrado tiene diez entradas, cuatro solo en inglés y seis multil
      - D; I
 
 **Interpretación (IN):** con unos 13 tokens de audio por segundo, (4096 − 1024) / 13 ≈ 236 s es la cota teórica de audio por llamada, antes de contar el *prompt*; 1024 tokens de salida acotan además el texto (unas 700 a 800 palabras en inglés, según el tokenizador). La configuración está pensada para notas de voz; **no** demuestra la capacidad de transcribir archivos de varias horas, ni siquiera de varios minutos sin troceo externo (riesgo R-45). Que Android use CPU es una decisión de esta integración, no un límite del runtime.
+
+**Verificación por ejecución (E, §11.8):** con la llamada de OGAM emulada sobre llama.cpp en CPU, el codificador produjo unos 13 tokens por segundo de audio (1084 tokens de *prompt* para 82,3 s; 4040 para 309,8 s), como dice el comentario. La cota no se manifiesta como rechazo: un *prompt* de 4040 tokens se admite en el contexto de 4096 y la generación se detiene por falta de contexto a los 56 tokens, con ``truncated`` verdadero, respuesta HTTP 200 y sin error; los 1024 tokens de salida son un máximo, no una reserva. El texto devuelto cubre solo el comienzo del audio. Con llama.rn no se ejecutó: que se comporte igual es inferencia.
 
 3.4 *Fallback* de Qwen3-ASR a Whisper (§40)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -497,7 +499,7 @@ Registro, carga, pausa y liberación: ``EngineRegistry`` libera el motor anterio
      - Sí
      - Sí
    * - Contenido extenso
-     - No demostrado (Qwen3-ASR acotado por contexto, §3.3)
+     - No demostrado (Qwen3-ASR acotado por contexto, §3.3; E: 310 s enteros se truncan sin error, §11.8)
      - No
      - VAD con segmentos ≤ 15 s; E en 82 s
      - Ventanas de 30 s y VAD opcional; E en 82 s
@@ -696,7 +698,7 @@ Cada alternativa es una combinación concreta (modelo exacto, revisión, formato
      - llama.cpp mtmd (``llama-mtmd-cli`` o ``/v1/audio/transcriptions``); en OGAM, llama.rn
      - apache-2.0 (ficha)
      - Sin tiempos ni segmentación; contexto de 4096 tokens en OGAM
-     - No (§11.6)
+     - Sí, en la ola 3 (§11.8); antes no (§11.6)
    * - Whisper en sherpa-onnx (int8)
      - ``csukuangfj/sherpa-onnx-whisper-tiny`` / ``-base`` (1.4.1)
      - 99 idiomas
@@ -946,7 +948,7 @@ Carga en repeticiones limpias: whisper.cpp 0,09 s (``tiny``) y 0,14 s (``base``)
    * - Qwen3-ASR 0.6B Q8_0 + proyector Q8_0 (``b98bf438``) en llama.cpp CPU
      - 1 019 142 080 B de descarga: no cabía con las alternativas priorizadas en 2 GB; el checkout local de llama.cpp es parcial (sin ``src/``) y una compilación completa no estaba justificada dentro del presupuesto
      - Clon completo de llama.cpp en un commit fijo; ``cmake -DGGML_NATIVE=ON``; compilar ``llama-server`` y ``llama-mtmd-cli``; descargar los dos Q8_0 en la revisión fijada y comprobar SHA-256; ``llama-server -m … --mmproj … -c 4096 -t 2`` y enviar cada WAV a ``/v1/audio/transcriptions`` con idioma; tres repeticiones, misma normalización; repetir con el corpus de 310 s para observar la cota de contexto (§3.3)
-     - ``UNVERIFIED``
+     - ``UNVERIFIED`` en la campaña; **ejecutado en la ola 3** con este procedimiento, adaptado (§11.8): ``EXECUTABLE_NOT_QUALIFIED``
    * - Whisper small y large-v3-turbo-q5_0; Moonshine small-streaming-es; Parakeet TDT-CTC 110M
      - Fuera de prioridades y del presupuesto; el repositorio int8 de Parakeet 110M está vacío y la conversión FP32 no declara licencia
      - Mismo procedimiento del §11.1 con su URL y revisión
@@ -960,6 +962,107 @@ Carga en repeticiones limpias: whisper.cpp 0,09 s (``tiny``) y 0,14 s (``base``)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Para cada Q ejecutada ``(modelo @ revisión, runtime @ versión, CPU Linux x86_64 de 2 vCPU compartida, configuración del §11.1, transcripción de lectura en inglés o español)``: ``EXECUTABLE_NOT_QUALIFIED``. La inferencia se demostró con identidades completas, pero no hay criterios de aceptación aprobados (D141-07), los corpus son lectura de audiolibros sin terminología técnica ni ruido, los tiempos no se alinearon contra una referencia y los tiempos de pared están contaminados. Las combinaciones «archivo entero» de Parakeet en español corto y de Moonshine v1 se registran como **modo de fallo observado de esa configuración**, no como ``INCOMPATIBLE``: el mismo modelo funciona con troceo, y la regla de ``INCOMPATIBLE`` exige incompatibilidad del componente, no de un uso.
+
+11.8 Qwen3-ASR 0.6B en CPU (ola 3, §188)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+:Evidencia: :download:`qwen3-asr-cpu-transcription.json </quality/experiments/qwen3-asr-cpu-transcription.json>` (clase durable)
+:Fecha: 2026-11-29, 23:16 a 23:31 UTC; carga media de 1,3 a 1,9 durante las repeticiones (``uptime`` antes y después de cada una en el JSON)
+:Justificación: §188: actividad pendiente del §11.6 que el entorno permitía; no se transfiere a la 1.5.0
+:Aislamiento: ``/tmp/exp142/experiments``; pesos borrados al terminar (URL, revisión y SHA-256 en el JSON)
+
+**Combinación.** Modelo ``ggml-org/Qwen3-ASR-0.6B-GGUF`` en ``b98bf4381df3b400b929dcaff0dc83b6dafe221b`` (apache-2.0; base ``Qwen/Qwen3-ASR-0.6B`` en ``5eb14417…``, apache-2.0): ``Qwen3-ASR-0.6B-Q8_0.gguf`` (804 749 536 B, ``05c9e10c…f090d``) y ``mmproj-Qwen3-ASR-0.6B-Q8_0.gguf`` (214 392 544 B, ``3b5e371a…fb16d``), los SHA-256 coinciden con el oid LFS y con el §3.3. Runtime: llama.cpp ``918fe468dbaae80bcdaf975c1b368023f2578ead`` (el checkout de ``/tmp/ref141`` es parcial, sin ``src/``; se obtuvo de nuevo el mismo commit con ``--depth 1``), compilado con ``GGML_NATIVE=ON`` y sin bibliotecas compartidas; contiene el preprocesador de audio ``qwen3a`` (``tools/mtmd/mtmd-audio.cpp``, líneas 581 a 606). Se usó ``llama-server`` en lugar de ``llama-mtmd-cli`` porque permite la precarga del idioma de OGAM y muchas peticiones en un proceso; ``llama-mtmd-cli`` se compiló pero no se usó.
+
+**Llamada emulada (I sobre OGAM, E aquí).** La de ``qwenAsrEngine.ts``: contexto 4096 y ``n_predict`` 1024 (líneas 15 y 16), CPU sin capas en GPU y dos hilos (líneas 45 a 54), un turno de usuario solo con el audio y el idioma fijado precargado como ``language English<asr_text>`` o ``language Spanish<asr_text>`` (líneas 65 a 86), temperatura 0 y el mismo filtrado de ``parseQwenAsrText`` (líneas 28 a 32). El servidor formatea el turno (``/apply-template``) y transcribe con ``/completion``. llama.rn no se ejecutó: comparte el código del modelo de llama.cpp pero no el bucle de completado. Corpus, normalización, WER, CER y criterio de repetición limpia son los de la campaña (las funciones se cargan del propio guion de la campaña). El corpus de 310 s se probó entero (por encima de la cota del §3.3) y troceado con la VAD de la campaña: 109 segmentos con límites idénticos a los de Parakeet v3 + VAD; la VAD se ejecutó antes del proceso medido (2,2 s de pared y 2,0 s de CPU).
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Combinación (3 de 3 repeticiones, código 0, texto idéntico)
+     - WER (S/D/I)
+     - CER
+     - RSS máx., MiB
+     - RTF de CPU
+     - RTF del motor
+     - Carga, s
+     - Tokens de *prompt*; fin
+   * - en (82,3 s), archivo entero
+     - 0,053 (8/2/0)
+     - 0,017
+     - 2249,4
+     - 0,795
+     - 0,465
+     - 1,29
+     - 1084; ``eos``
+   * - es (82,7 s), archivo entero
+     - 0,059 (8/4/1); ``es-folded`` 0,050
+     - 0,012
+     - 2249,3
+     - 0,900
+     - 0,523
+     - 1,40
+     - 1089; ``eos``
+   * - es-largo (309,8 s), archivo entero
+     - 0,944 (0/695/0)
+     - 0,944
+     - 2427,3
+     - 0,530
+     - 0,292
+     - 1,39
+     - 4040; ``limit``, ``truncated``, 56 tokens generados
+   * - es-largo, VAD de la campaña (109 segmentos)
+     - 0,069 (36/8/7); ``es-folded`` 0,068
+     - 0,023
+     - 2834,2
+     - 0,605
+     - 0,362
+     - 1,29
+     - 4702 en total (máx. 121); 109 ``eos``
+
+RTF de CPU = (usuario + sistema del proceso del servidor, carga incluida) / duración, como en la campaña; RTF del motor = tiempos de evaluación del *prompt* y de generación que informa el servidor / duración. Las doce repeticiones cumplen el criterio de repetición limpia.
+
+**Resultados (E).**
+
+- **Reproducibilidad:** 12 procesos con código 0 y sin errores HTTP; texto idéntico en las tres repeticiones de cada combinación.
+- **Calidad en este material:** en inglés, el mismo WER y los mismos recuentos que Parakeet v3 entero (0,053; 8/2/0); en el español corto, el menor WER medido en la 1.4.2 (0,059 frente a 0,105 de Moonshine ``tiny-streaming-es``); en el español largo troceado, 0,069, dentro del intervalo de 0,061 a 0,073 de las mejores combinaciones del §11.4. No se verificó si LibriSpeech o MLS forman parte del entrenamiento de Qwen3-ASR (mismo sesgo posible que en el §11.5).
+- **Coste:** RTF de CPU de 0,80 en inglés frente a 0,289 de Whisper ``base.en`` y 0,332 de Parakeet v3 (§11.3); RSS de 2,2 a 2,8 GiB, frente a 250 a 500 MiB de Whisper y Moonshine. El RSS crece con el número de peticiones en un mismo proceso (2249 MiB con una, 2834 MiB con 109); la causa no se investigó. Ninguna cifra describe un teléfono.
+- **Presupuesto de OGAM (dato para el responsable de recursos):** OGAM reserva tamaño más 512 MB para Qwen3-ASR (§3.1, ``whisperModels.ts``, líneas 56 a 64), unos 1,5 GB con los tamaños publicados; el RSS medido aquí es mayor. La comparación no es directa (servidor HTTP en Linux frente a llama.rn en Android; páginas proyectadas en memoria contadas en el RSS) y queda como dato, no como conclusión.
+- **Por encima de la cota (modo de fallo observado):** con 309,8 s en una llamada el *prompt* de 4040 tokens cabe en el contexto, la generación se detiene a los 56 tokens por falta de contexto y el servidor responde con éxito (``stop_type`` ``limit``, ``truncated`` verdadero). La transcripción cubre solo los primeros segundos: 695 omisiones de 736 palabras. Es otra degradación silenciosa como las del §11.5, distinta en su mecanismo: la salida se corta, no se repite ni cambia de idioma. Con algo más de 315 s el propio *prompt* superaría el contexto (inferencia; no probado).
+- **Con troceo:** el mismo modelo y la misma configuración transcriben el corpus largo completo con la VAD de la campaña (109 de 109 respuestas terminadas en ``eos``).
+
+**Veredicto candidato.** ``(Qwen3-ASR-0.6B Q8_0 + proyector Q8_0 @ b98bf438, llama.cpp 918fe46 llama-server en CPU, Linux x86_64 de 2 vCPU compartida, contexto 4096, salida máxima 1024, idioma fijado, lectura en inglés o español de hasta 83 s o troceada con VAD)``: ``EXECUTABLE_NOT_QUALIFIED`` (D141-07 pendiente). El archivo entero de 310 s se registra como **modo de fallo observado de esa configuración** (truncado silencioso), no como ``INCOMPATIBLE``: el modelo funciona con troceo.
+
+**Trazabilidad de los cambios (§162).**
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Elemento
+     - Disposición anterior
+     - Evidencia nueva
+     - Fundamento
+     - Impacto
+     - Disposición nueva
+   * - SP-01 (capacidad de Qwen3-ASR)
+     - EXTENDS_EXISTING (R-45); capacidad ``UNVERIFIED`` (no ejecutada)
+     - Ejecución con la llamada de OGAM emulada: 3 de 3 en cada combinación, métricas de la tabla anterior
+     - La inferencia es ejecutable con identidades completas; no hay criterios aprobados
+     - Ninguno sobre requisitos; aporta datos a D141-07 y al presupuesto de residencia
+     - EXTENDS_EXISTING (R-45); capacidad ``EXECUTABLE_NOT_QUALIFIED``
+   * - §3.3, interpretación de la cota de ≈ 236 s
+     - IN: «cota teórica de audio por llamada»
+     - El runtime admite un *prompt* de hasta el contexto completo y trunca la salida sin error
+     - La reserva de 1024 tokens no existe en llama.cpp: ``n_predict`` es un máximo
+     - Amplía R-45: el riesgo no es solo no transcribir horas, sino devolver con éxito un texto parcial
+     - EXTENDS_EXISTING (R-45), con evidencia E
+   * - §11.6, combinación Qwen3-ASR
+     - ``UNVERIFIED`` (no ejecutada por presupuesto)
+     - Ejecutada con el procedimiento preservado, adaptado (``/completion`` con precarga de idioma en lugar de ``/v1/audio/transcriptions``)
+     - El entorno de la ola 3 lo permitía (§188)
+     - Cierra la actividad pendiente del §16
+     - ``EXECUTABLE_NOT_QUALIFIED``; nuevo hallazgo SP-13
 
 12. Métricas (§104)
 -------------------
@@ -1051,7 +1154,7 @@ Las métricas críticas para el propósito del usuario (exactitud terminológica
    * - Ninguno
      - Qwen3-ASR en OGAM
      - Archivo entero en una llamada, acotado por el contexto
-     - I (§3.3)
+     - I (§3.3); E (§11.8: truncado silencioso a 310 s; con la VAD de la campaña, transcripción completa)
    * - Recomendación del publicador
      - Parakeet v3 (sherpa-onnx)
      - «Split at silences into 15-20 s chunks; never use fixed windows»; en su prueba de estrés, 184,6 s enteros dieron 66,50 % de WER y +1645 MB, frente a 14,91 % y +142 MB troceando
@@ -1126,7 +1229,7 @@ Diferencial (§15): «1.4.1» indica qué estaba investigado; «Nuevo» lo que a
      - I; D; R (catálogo)
      - UC-33; R-45
      - No cubierta para contenido extenso
-     - EXTENDS_EXISTING (R-45); la capacidad queda UNVERIFIED (no ejecutada)
+     - EXTENDS_EXISTING (R-45); la capacidad, antes UNVERIFIED, queda ``EXECUTABLE_NOT_QUALIFIED`` en CPU de Linux (§11.8, trazabilidad del §162)
    * - SP-02
      - *Fallback* Qwen3-ASR → Whisper más pequeño, sin modelo usado en el resultado (§3.4)
      - Nuevo
@@ -1204,6 +1307,13 @@ Diferencial (§15): «1.4.1» indica qué estaba investigado; «Nuevo» lo que a
      - UC-33, UC-36; R-45; DC-26
      - Requiere ampliación conceptual (segmentación como responsabilidad explícita de la transcripción de archivos)
      - EXTENDS_EXISTING
+   * - SP-13
+     - Qwen3-ASR 0.6B ejecutado en CPU con los límites de OGAM: error comparable o menor que el de las alternativas de la campaña en lectura, con 2,8 veces la CPU de Whisper ``base.en`` y 2,2 a 2,8 GiB de RSS; por encima de la cota trunca sin error; con VAD transcribe el corpus largo (§11.8)
+     - Nuevo (ola 3)
+     - E
+     - UC-33; R-45; D141-07; presupuesto de residencia (responsable de recursos)
+     - Diferida (sin criterios aprobados)
+     - EXTENDS_EXISTING (R-45, SP-12); veredicto ``EXECUTABLE_NOT_QUALIFIED``; cualificación DEFERRED a D141-07
 
 15. No aplicable
 ----------------
@@ -1230,7 +1340,7 @@ Explícitamente no aplicable a ehangor (§161 de la instrucción), con su motivo
 
 **Investigación pendiente:**
 
-- Qwen3-ASR 0.6B con llama.cpp en CPU (procedimiento del §11.6), cuando el presupuesto lo permita.
+- Qwen3-ASR en dispositivo (llama.rn en Android con CPU y en iOS con Metal), sin idioma fijado (detección) y con un corpus técnico; causa del crecimiento del RSS con muchas peticiones (§11.8).
 - Moonshine small-streaming-es y Whisper small con un corpus técnico en español, si D141-07 aprueba corpus y criterios.
 - Alineamiento de marcas temporales contra una referencia con tiempos y medición de continuidad en horas de audio.
 - Cancelación cooperativa y reanudación de transcripciones largas (``abort_callback`` de whisper.cpp; retrollamadas de sherpa-onnx), en relación con NEED-02.
