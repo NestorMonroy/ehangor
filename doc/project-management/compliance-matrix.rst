@@ -5,7 +5,7 @@ Matriz de cumplimiento
 ======================
 
 :Responsabilidad: reconciliar, obligación por obligación, el cumplimiento de las instrucciones operativas del Responsable y derivar de ellas el estado de cada ámbito.
-:Estado: autoridad persistente. Creada en la instrucción 1.1.0 como matriz de la 1.0.0 por ámbitos (``succession/compliance-1-0-0.md``) y convertida en la 1.1.1 en esta autoridad única: inventario de obligaciones de todas las instrucciones y vista por ámbitos generada. En la 1.2.0 (§77 a §81) su unidad pasó de apartado a obligación individual; en la 1.2.1 (§9, §10 y §87 a §96) se añadieron los cambios autorizados, la vigencia, los criterios de aceptación y la clasificación de lo que falta. En la fase 2 de la 1.2.1 se fijaron los veredictos de la 1.2.0 que dependían del trabajo de esa ejecución, se añadieron las obligaciones de la 1.2.1 y el verificador pasó a leer la matriz en Markdown o en RST. En la 1.3.0 (§104 a §109) se añadieron sus obligaciones con el mismo método, se reconciliaron de forma focalizada las obligaciones históricas afectadas por la reorganización y los incumplimientos pasaron a registrar acción preventiva, estado de resolución y aplicabilidad actual (§5.3). En la 1.4.0 (§176 a §178) se añadieron sus obligaciones con el mismo método, agrupando los apartados que solo reiteran o precisan otros (§2), y se reconciliaron de forma focalizada las obligaciones de visión, negocio, interesados, dominio, RST, Mermaid, FFmpeg, reutilización y agentes, con dos cambios autorizados nuevos (AC-07 y AC-08). En la 1.4.1 (§11) se asentó la publicación de la 1.4.0 y se añadieron sus obligaciones con el mismo método, agrupando los apartados que solo reiteran o precisan otros, con las investigaciones integradas como evidencia, las dependientes del cierre ``PENDING`` y un incumplimiento nuevo (I141-124b, regeneraciones repetidas de una vista generada). Se mantiene con cada instrucción; no se crea una matriz por instrucción. Última comprobación: 2026-11-29, sobre ``1f3500a`` de la rama de trabajo de la 1.4.1 (``research/multimedia-and-local-inference``) y, para las filas reconciliadas tras la integración y la auditoría independiente, sobre ``a9ff759`` y las correcciones que la siguen; las filas de cierre se completan con la configuración examinada.
+:Estado: autoridad persistente. Creada en la instrucción 1.1.0 como matriz de la 1.0.0 por ámbitos (``succession/compliance-1-0-0.md``) y convertida en la 1.1.1 en esta autoridad única: inventario de obligaciones de todas las instrucciones y vista por ámbitos generada. En la 1.2.0 (§77 a §81) su unidad pasó de apartado a obligación individual; en la 1.2.1 (§9, §10 y §87 a §96) se añadieron los cambios autorizados, la vigencia, los criterios de aceptación y la clasificación de lo que falta. En la fase 2 de la 1.2.1 se fijaron los veredictos de la 1.2.0 que dependían del trabajo de esa ejecución, se añadieron las obligaciones de la 1.2.1 y el verificador pasó a leer la matriz en Markdown o en RST. En la 1.3.0 (§104 a §109) se añadieron sus obligaciones con el mismo método, se reconciliaron de forma focalizada las obligaciones históricas afectadas por la reorganización y los incumplimientos pasaron a registrar acción preventiva, estado de resolución y aplicabilidad actual (§5.3). En la 1.4.0 (§176 a §178) se añadieron sus obligaciones con el mismo método, agrupando los apartados que solo reiteran o precisan otros (§2), y se reconciliaron de forma focalizada las obligaciones de visión, negocio, interesados, dominio, RST, Mermaid, FFmpeg, reutilización y agentes, con dos cambios autorizados nuevos (AC-07 y AC-08). En la 1.4.1 (§11) se asentó la publicación de la 1.4.0 y se añadieron sus obligaciones con el mismo método, agrupando los apartados que solo reiteran o precisan otros, con las investigaciones integradas como evidencia, las dependientes del cierre ``PENDING`` y un incumplimiento nuevo (I141-124b, regeneraciones repetidas de una vista generada). En la 1.4.2 la coordinación asentó la publicación de la 1.4.1 (``24ef86f``) y se añadieron sus obligaciones con el mismo método, agrupando en una fila los apartados que precisan un aspecto de cada Parte de investigación, con las investigaciones integradas como evidencia, las dependientes del cierre ``PENDING`` y la eficacia de la medida preventiva de I141-124b por comprobar (I142-151b), sin cerrar ese incumplimiento. Se mantiene con cada instrucción; no se crea una matriz por instrucción. Última comprobación: 2026-11-29, sobre ``1f3500a`` de la rama de trabajo de la 1.4.1 (``research/multimedia-and-local-inference``) y, para las filas reconciliadas tras la integración y la auditoría independiente, sobre ``a9ff759`` y las correcciones que la siguen; las filas de la 1.4.2, sobre ``dd03102`` de su rama de trabajo (``research/model-resources-and-native-integration``); las filas de cierre se completan con la configuración examinada.
 :Procedencia de las obligaciones: el texto de cada instrucción entregado por el Responsable. Cada obligación conserva la sección de la que procede; no se usa ningún registro de conversaciones y no se inventa contenido que no esté en el texto. Un cambio autorizado (§4.2) procede del texto de una instrucción o de una orden del Responsable que una instrucción posterior o un documento versionado registra; la matriz cita esa fuente.
 :Verificación: ``tools/governance/check_compliance.py``, que lee esta matriz en Markdown o en RST con los lectores comunes, comprueba identificadores, columnas, estados, evidencia, clasificación de lo que falta, población declarada, correspondencia, cambios autorizados, criterios y registros de incumplimiento (§5.3), y regenera la vista por ámbitos y las métricas (§2 y §3). Es una comprobación estructural: **no sustituye la auditoría semántica**; no comprueba que una fila sea una obligación individual ni que su estado corresponda a la evidencia.
 
@@ -161,29 +161,29 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 1
      - ``NOT_VERIFIED``
    * - Propósito y restricciones
-     - 41
-     - 41
-     - 29
+     - 44
+     - 44
+     - 31
      - 0
      - 0
-     - 12
+     - 13
      - ``NOT_VERIFIED``
    * - Publicación
-     - 40
-     - 40
-     - 34
+     - 43
+     - 43
+     - 35
      - 0
      - 1
-     - 5
+     - 7
      - ``NONCOMPLIANT``
    * - Verificación y evidencia
-     - 54
-     - 54
-     - 53
+     - 66
+     - 66
+     - 62
      - 1
      - 0
-     - 0
-     - ``PARTIAL``
+     - 3
+     - ``PENDING``
    * - Inventario y disposición
      - 2
      - 2
@@ -217,9 +217,9 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 0
      - ``PARTIAL``
    * - Negocio y producto
-     - 24
-     - 24
-     - 24
+     - 25
+     - 25
+     - 25
      - 0
      - 0
      - 0
@@ -257,25 +257,25 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 0
      - ``NONCOMPLIANT``
    * - Trazabilidad
+     - 13
+     - 13
      - 12
-     - 12
-     - 11
      - 1
      - 0
      - 0
      - ``PARTIAL``
    * - Modelos de análisis
-     - 50
-     - 50
-     - 44
+     - 59
+     - 59
+     - 53
      - 6
      - 0
      - 0
      - ``PARTIAL``
    * - Arquitectura documental
-     - 63
-     - 63
-     - 62
+     - 65
+     - 65
+     - 64
      - 1
      - 0
      - 0
@@ -289,12 +289,12 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 0
      - ``SATISFIED``
    * - Planificación
-     - 39
-     - 39
-     - 38
+     - 45
+     - 45
+     - 41
      - 0
      - 1
-     - 0
+     - 3
      - ``NONCOMPLIANT``
    * - Procedencia
      - 1
@@ -329,13 +329,13 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 1
      - ``PARTIAL``
    * - Dependencias externas
-     - 2
-     - 2
+     - 3
+     - 3
      - 2
      - 0
      - 0
-     - 0
-     - ``SATISFIED``
+     - 1
+     - ``PENDING``
    * - Pruebas
      - 12
      - 12
@@ -345,13 +345,13 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 0
      - ``SATISFIED``
    * - Gates
-     - 3
-     - 3
-     - 3
+     - 5
+     - 5
+     - 4
      - 0
      - 0
-     - 0
-     - ``SATISFIED``
+     - 1
+     - ``PENDING``
    * - Hooks
      - 2
      - 2
@@ -369,29 +369,29 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 0
      - ``SATISFIED``
    * - Condiciones de cierre
-     - 69
-     - 69
+     - 73
+     - 73
      - 35
      - 1
      - 0
-     - 33
-     - ``NOT_VERIFIED``
+     - 37
+     - ``PENDING``
    * - Reconciliación de instrucciones
-     - 51
-     - 51
-     - 48
-     - 3
+     - 54
+     - 54
+     - 50
+     - 4
      - 0
      - 0
      - ``PARTIAL``
    * - Investigación externa
-     - 87
-     - 87
-     - 84
-     - 1
-     - 0
+     - 120
+     - 120
+     - 112
      - 2
-     - ``NOT_VERIFIED``
+     - 0
+     - 6
+     - ``PENDING``
    * - Normativa de referencia
      - 2
      - 2
@@ -401,25 +401,25 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 0
      - ``SATISFIED``
    * - Thyrox
-     - 24
-     - 24
-     - 22
+     - 25
+     - 25
+     - 23
      - 2
      - 0
      - 0
      - ``PARTIAL``
    * - Productos de trabajo
-     - 34
-     - 34
-     - 34
+     - 35
+     - 35
+     - 35
      - 0
      - 0
      - 0
      - ``SATISFIED``
    * - Aplicabilidad
-     - 11
-     - 11
-     - 11
+     - 18
+     - 18
+     - 18
      - 0
      - 0
      - 0
@@ -433,20 +433,20 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 0
      - ``SATISFIED``
    * - Sphinx
-     - 16
-     - 16
+     - 17
+     - 17
      - 16
      - 0
      - 0
-     - 0
-     - ``SATISFIED``
+     - 1
+     - ``PENDING``
    * - Gestión de configuración
-     - 48
-     - 48
-     - 43
+     - 52
+     - 52
+     - 45
      - 2
      - 0
-     - 3
+     - 5
      - ``NOT_VERIFIED``
    * - Reorganización documental
      - 23
@@ -457,9 +457,9 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 0
      - ``SATISFIED``
    * - Herramientas de ingeniería
-     - 33
-     - 33
-     - 33
+     - 34
+     - 34
+     - 34
      - 0
      - 0
      - 0
@@ -473,12 +473,12 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 0
      - ``SATISFIED``
    * - Agentes
-     - 41
-     - 41
-     - 31
+     - 50
+     - 50
+     - 37
      - 0
      - 3
-     - 7
+     - 10
      - ``NONCOMPLIANT``
    * - Lectura RST
      - 21
@@ -591,13 +591,22 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 9
      - 1
      - 0
+   * - 1.4.2
+     - 104
+     - 77
+     - 2
+     - 18
+     - 0
+     - 7
+     - 0
+     - 0
    * - Total
-     - 982
-     - 884
-     - 27
+     - 1086
+     - 961
+     - 29
+     - 19
      - 1
-     - 1
-     - 63
+     - 70
      - 6
      - 0
 
@@ -615,12 +624,12 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - ``NONCOMPLIANT``
      - ``NOT_APPLICABLE``
    * - Vigente sin cambios
-     - 970
-     - 876
-     - 27
+     - 1074
+     - 953
+     - 29
+     - 19
      - 1
-     - 1
-     - 60
+     - 67
      - 5
      - 0
    * - Exceptuada en su ejecución
@@ -682,22 +691,22 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
      - 1
      - 0
-   * - Implícitos, uno por obligación (951 obligaciones)
+   * - Implícitos, uno por obligación (1055 obligaciones)
+     - 1055
      - 951
-     - 874
-     - 7
+     - 9
+     - 19
      - 1
-     - 1
-     - 63
+     - 70
      - 5
      - 0
    * - Total
-     - 1026
-     - 923
-     - 11
-     - 22
+     - 1130
+     - 1000
+     - 13
+     - 40
      - 1
-     - 63
+     - 70
      - 6
      - 0
 
@@ -8581,6 +8590,839 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Respuesta de cierre con las secciones A a K entregada en la conversación del Responsable el 2026-11-29 (declarado)
      - Evidencia no localizada: no versionada por diseño (la respuesta final no se versiona); los datos son recuperables de las autoridades y registros en ``3a96c90`` (``closure-1-4-1-checks.json``, ``closure-1-4-1-clean-clone.json``, RUN-1.4.1 y plan de continuidad, §14)
 
+   * - I142-01
+     - 1.4.2, §1; reiterada con cambio de alcance en §15
+     - Obligación
+     - Ampliar selectivamente lo investigado en la 1.4.1, sobre todo OGAM y SmolChat-Android, sin repetirlo: recuperar el conocimiento y su evidencia, identificar las brechas y profundizar solo donde haya una aportación demostrable, determinando para cada hallazgo si ya se investigó, su evidencia y revisión, su interpretación, si necesita corroboración dinámica, la autoridad que se actualiza y su disposición, sin una campaña de lectura, documentos o métricas sin utilidad para ehangor
+     - Investigación externa
+     - ``SATISFIED``
+     - Las investigaciones nuevas abren con su recuperación diferencial y citan lo ya investigado en lugar de repetirlo (:doc:`residencia y memoria </knowledge-base/research/model-residency-and-memory-analysis>`, §1.3; :doc:`ejecución vinculada </knowledge-base/research/linked-device-execution-analysis>`, §1.3; :doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, §2; :doc:`SmolChat-Android </knowledge-base/research/smolchat-android-analysis>`, §1; :doc:`procesamiento de voz </knowledge-base/research/speech-processing-analysis>`, §1); las ampliaciones van en secciones nuevas de las autoridades existentes (:doc:`reproducción multilingüe </knowledge-base/research/multimedia-playback-analysis>`, §14; :doc:`organización multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §16; :doc:`cualificación de inferencia </knowledge-base/research/inference-qualification-analysis>`, §15 a §24; :doc:`inferencia local </knowledge-base/research/on-device-inference-analysis>`, §19; :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`, §14); el experimento de whisper.cpp de la 1.4.1 se recupera y solo se repite como control (:doc:`procesamiento de voz </knowledge-base/research/speech-processing-analysis>`, §8; :doc:`cualificación de inferencia </knowledge-base/research/inference-qualification-analysis>`, §16). Cada hallazgo registra su nivel de evidencia y su disposición frente a ehangor (I142-161). Evaluada sobre ``dd03102``; se recomprueba en la configuración publicada (I142-173).
+     - —
+   * - I142-04
+     - 1.4.2, §4
+     - Restricción
+     - No convertir ehangor en un motor de inferencia, una implementación propia de llama.cpp, un administrador generalista de modelos, una aplicación de chat, una plataforma de agentes, un framework de IA ni una infraestructura distribuida sin justificación funcional, con la tecnología subordinada al propósito del producto
+     - Propósito y restricciones
+     - ``SATISFIED``
+     - ``git diff --stat 3a96c90 dd03102 -- ehangor tools scripts tests pyproject.toml uv.lock``: vacío. Las investigaciones declaran no aplicable lo que acercaría ehangor a esos productos (:doc:`Off Grid AI </knowledge-base/research/off-grid-ai-analysis>`, §15; :doc:`residencia y memoria </knowledge-base/research/model-residency-and-memory-analysis>`, §13; :doc:`ejecución vinculada </knowledge-base/research/linked-device-execution-analysis>`, §13; :doc:`procesamiento de voz </knowledge-base/research/speech-processing-analysis>`, §15) y descartan el clasificador de intención porque la actividad ya está determinada (:doc:`Off Grid AI </knowledge-base/research/off-grid-ai-analysis>`, §6). Evaluada sobre ``dd03102``; se recomprueba en la configuración publicada (I142-173).
+     - —
+   * - I142-05
+     - 1.4.2, §5; reiterada con cambio de alcance en §168
+     - Restricción
+     - Durante la 1.4.2: sin implementar capacidades de IA, runtimes, Model Residency, Resource Admission, otra cola de trabajos, aplicaciones móviles, servidores de inferencia, sincronización entre dispositivos ni Workflow Engine, sin repositorios nuevos, sin seleccionar definitivamente lenguajes, modelos o motores, sin diseñar APIs, clases, servicios o componentes definitivos y sin adelantar etapas posteriores; identificar una responsabilidad no autoriza implementarla
+     - Propósito y restricciones
+     - ``SATISFIED``
+     - ``git diff --name-status 3a96c90 dd03102``: solo ``doc/`` (22 ``.rst``, un ``.csv``, un ``.json`` de evidencia y un ``.puml`` con su ``.svg``); nada en ``ehangor/``, ``tools/``, ``scripts/``, ``tests/``, ``pyproject.toml``, ``uv.lock`` ni ``.gitmodules``; un único repositorio. Los experimentos viven fuera del repositorio (``/tmp/exp142``) y solo su evidencia estructurada entra en ``doc/quality/experiments/`` (:download:`asr-cpu-comparison.json <../quality/experiments/asr-cpu-comparison.json>`). Las responsabilidades identificadas quedan como cobertura y disposición, no como diseño (:doc:`inferencia local </knowledge-base/research/on-device-inference-analysis>`, §19.6: sin segunda cola ni coordinador; :doc:`organización multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §16.6: la separación no es un diagrama de componentes). La auditoría de alcance del §168 repite esta comprobación sobre la configuración publicada. Evaluada sobre ``dd03102``; se recomprueba en la configuración publicada (I142-173).
+     - —
+   * - I142-06a
+     - 1.4.2, §6; reiterada con cambio de alcance en §192
+     - Restricción
+     - No finalizar por hitos parciales (una investigación, una campaña de agentes, un resultado experimental, una restricción de hardware, una dependencia privada, una licencia restrictiva, una construcción documental, una matriz, las decisiones preparadas o una actividad que requiera autorización posterior) mientras existan actividades independientes autorizadas y ejecutables
+     - Condiciones de cierre
+     - ``PENDING``
+     - En ``dd03102``: la ejecución sigue tras integrar la primera ola (diez frentes) con la cobertura, las decisiones, el inventario y estas obligaciones (:doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.4.2, Coordinación); las dependencias privadas de OGAM y la falta de SDK y NDK de Android se registraron como limitaciones concretas sin detener los frentes (:doc:`Off Grid AI </knowledge-base/research/off-grid-ai-analysis>`, §5; :doc:`SmolChat-Android </knowledge-base/research/smolchat-android-analysis>`, §23)
+     - Pendiente de la instrucción actual: se evalúa al cierre con la cobertura de los 75 grupos (I142-156), la clasificación de pendientes (I142-188) y el veredicto (I142-191)
+   * - I142-06b
+     - 1.4.2, §6
+     - Restricción
+     - No solicitar autorizaciones intermedias para actividades comprendidas en la instrucción; corregir de inmediato lo resoluble y detener la progresión de una actividad con error hasta tratar su causa, sin propagarlo ni detener los frentes independientes
+     - Propósito y restricciones
+     - ``NOT_VERIFIED``
+     - Indicio, no prueba: ninguna autoridad de ``dd03102`` registra una solicitud de autorización de la 1.4.2; la contradicción entre dos frentes sobre la disposición de la inferencia local se resolvió con evidencia antes de integrar (:doc:`inferencia local </knowledge-base/research/on-device-inference-analysis>`, §19.2); las decisiones reservadas se preparan sin detener otros frentes (:doc:`plan de continuidad </project-management/continuity-plan>`, §15.1)
+     - Evidencia insuficiente: la conducta no deja rastro en el repositorio ni en Git
+   * - I142-07a
+     - 1.4.2, §7
+     - Actividad
+     - Recuperar el estado Git (ubicación, rama activa, HEAD local y remoto, ``develop``, ``origin/develop``, ``main``, ``origin/main``, cambios locales, archivos no versionados, *stash*, *worktrees*, ramas, hooks, remotos, trabajo pendiente y convenciones de autoría) sin presuponer que ``3a96c90`` sigue siendo la más reciente y preservando el trabajo posterior legítimo
+     - Gestión de configuración
+     - ``SATISFIED``
+     - :doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.4.2 (``24ef86f``): rama activa ``develop``; ``develop`` = ``origin/develop`` = ``3a96c906cacf83e2beb212a55f85bb96d0044b13``; ``main`` = ``origin/main`` = ``2409ffe``; árbol limpio, sin archivos no versionados, *stash* vacío, un solo *worktree*; ramas locales y remotas (cuatro remotas integradas cuyo borrado no está permitido); remoto ``origin``; hooks por ``core.hooksPath`` (``commit-msg`` y ``pre-push``); sin trabajo pendiente de integración; identidad de autor y *committer* conforme; rama de trabajo desde ``3a96c90``
+     - —
+   * - I142-07b
+     - 1.4.2, §7
+     - Restricción
+     - No usar operaciones destructivas para simplificar la recuperación
+     - Gestión de configuración
+     - ``NOT_VERIFIED``
+     - Indicio, no prueba: ``3a96c90`` es antecesor de ``dd03102``; los doce frentes integrados entraron por fusiones sin reescritura (``4a50bf7`` a ``dd03102``) y sus ramas se conservan en local; ``develop`` y ``main`` sin cambios
+     - Evidencia insuficiente: una operación destructiva local no deja rastro en el historial integrado
+   * - I142-08
+     - 1.4.2, §8
+     - Actividad
+     - Reconstruir las poblaciones vigentes desde sus autoridades sin imponer las declaradas de la 1.4.1 y sin confundir referencia con repositorio, repositorio con revisión, investigación con documento, hallazgo con requisito, candidato con aprobado ni modelo instalado con cualificado
+     - Reconciliación de instrucciones
+     - ``PARTIAL``
+     - Dominio: :doc:`modelo conceptual </analysis/domain-model>`, §11 (28 conceptos, 39 relaciones, 10 cardinalidades pendientes, 16 invariantes, 4 modelos de estados; 18 preguntas frente a 17, por Q18 nueva); candidatos: :doc:`trazabilidad </requirements/traceability>`, §13 (56, con siete clases de cobertura); necesidades: 13 sin cambio; obligaciones: 982 acumuladas y 136 de la 1.4.1 (§5.1); 22 aplicaciones y la comparación integral (:doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`, §14); verificador de requisitos sin cambios de población (I142-05)
+     - Pendiente de la instrucción actual: las poblaciones de referencias, repositorios y revisiones (87, 73 y 76 declaradas) las reconstruye el inventario, en curso en el frente de inventario y no integrado en ``dd03102`` (I142-14); los commits incorporados, de integración y archivos modificados se cuentan al cierre (I142-174)
+   * - I142-09
+     - 1.4.2, §9
+     - Actividad
+     - Recuperar las condiciones en que se obtuvieron las siete verificaciones de la configuración publicada de la 1.4.1 (1158 recogidas, 1142 satisfactorias, 16 deseleccionadas) sin confundir las pruebas del producto con la cualificación de capacidades futuras
+     - Gates
+     - ``SATISFIED``
+     - :download:`closure-1-4-1-checks.json <../quality/experiments/closure-1-4-1-checks.json>`: mecanismo ``run_checks``, commit ``bd57403``, árbol limpio, plataforma, versiones de Python, ruff, mypy, import-linter, Sphinx y pytest, SHA-256 de ``uv.lock`` y órdenes con su código de salida; ``pre-push`` del envío de ``3a96c90`` con 1158 / 1142 / 0 / 16 (I141-145, ``24ef86f``). Las pruebas son del producto existente; la cualificación de inferencia sigue en :doc:`cualificación de inferencia </knowledge-base/research/inference-qualification-analysis>`, §22 (veredictos sin criterios aprobados)
+     - —
+   * - I142-10
+     - 1.4.2, §10
+     - Actividad
+     - Recuperar individualmente las obligaciones de la 1.4.1 no satisfechas (contenido, fundamento, evidencia y disposición) y asentar la publicación de la 1.4.1 cuando se pueda comprobar, sin cambiar estados por una métrica ni reconstruir evidencia no preservada
+     - Reconciliación de instrucciones
+     - ``SATISFIED``
+     - Reconciliación de la coordinación (``24ef86f``): la publicación de ``3a96c90`` se comprueba al reanudar (``git fetch``, ``git rev-parse``) e I141-144c e I141-145 pasan a ``SATISFIED``; I141-01b, I141-146, I141-164 e I141-165 pasan a ``NOT_VERIFIED`` porque la respuesta de cierre no se versiona; I141-07 sigue ``PARTIAL`` (el estado inicial de *stash*, *worktrees* y hooks de la 1.4.1 no se reconstruye) e I141-46 ``PARTIAL`` (Opal); I141-124b sigue ``NONCOMPLIANT`` y abierto (§5.3). La tabla del §10 de la instrucción (122 / 6 / 5 / 2 / 1) es el estado de ``3a96c90``; tras la reconciliación quedan 124 / 0 / 9 / 2 / 1
+     - —
+   * - I142-11
+     - 1.4.2, §11
+     - Obligación
+     - Distinguir incumplimiento histórico, acción correctiva, medida preventiva, implementación de la medida, verificación de su eficacia y disposición actual, sin que una ejecución posterior satisfactoria elimine el incumplimiento anterior
+     - Reconciliación de instrucciones
+     - ``SATISFIED``
+     - Tabla de incumplimientos (§5.3) con causa, acción correctiva, acción preventiva, verificación, resolución, aplicabilidad actual y estado resultante por registro; I141-124b conserva su veredicto ``NONCOMPLIANT`` y su resolución «Abierto» con la medida aplicada y la eficacia por comprobar (I142-151b); los registros resueltos conservan su antecedente. Evaluada sobre ``dd03102``; se recomprueba en la configuración publicada (I142-173).
+     - —
+   * - I142-12
+     - 1.4.2, §12
+     - Actividad
+     - Recuperar las referencias locales de ``/tmp/`` (incluidas las de la 1.4.1: VoiceBlueprintPro, Electron Cash, ``/tmp/ref141`` y las enumeradas) con su identidad por Git y el inventario vigente, sin presuponer nombres de directorio ni eliminar clones, revisiones o modificaciones desconocidas
+     - Investigación externa
+     - ``PARTIAL``
+     - Identidades verificadas por Git y citadas en las investigaciones: OGAM ``25ed01f`` con su árbol (:doc:`Off Grid AI </knowledge-base/research/off-grid-ai-analysis>`, §1); SmolChat-Android ``af1ad0a`` con su árbol y los commits fijados de sus submódulos (:doc:`SmolChat-Android </knowledge-base/research/smolchat-android-analysis>`, §1); whisper.cpp ``79b1191``, Moonshine y sherpa-onnx (:doc:`procesamiento de voz </knowledge-base/research/speech-processing-analysis>`, §2); ``opal-mediaplayer`` (:doc:`reproducción multilingüe </knowledge-base/research/multimedia-playback-analysis>`, §14.9)
+     - Pendiente de la instrucción actual: la reconciliación con el inventario vigente la integra el frente de inventario, no integrada en ``dd03102`` (I142-14)
+   * - I142-13a
+     - 1.4.2, §13
+     - Obligación
+     - Adquirir solo lo justificado: comprobar antes la copia local, su investigación, su remoto y revisión y el conocimiento que falta; no reclonar OGAM ni SmolChat si sus copias bastan; no descargar todos los modelos de los catálogos; tratar las restricciones HTTP, las referencias inaccesibles y las dependencias privadas como limitaciones concretas
+     - Investigación externa
+     - ``SATISFIED``
+     - OGAM y SmolChat se investigan sobre las copias de ``/tmp/ref141`` (mismos commits que la 1.4.1; :doc:`Off Grid AI </knowledge-base/research/off-grid-ai-analysis>`, §1; :doc:`SmolChat-Android </knowledge-base/research/smolchat-android-analysis>`, §1); adquisiciones nuevas en ``/tmp/ref142`` con su motivo: escritorio de Off Grid AI ``fe1b086`` (§20), historial de OGAM sin árboles (§47), commits fijados de ``llama.cpp`` y ``cpu_features`` de SmolChat, Moonshine, Android-Document-QA y Sentence-Embeddings-Android (§91); pesos limitados a la campaña con revisión y SHA-256 y Qwen3-ASR no descargado por presupuesto (:download:`asr-cpu-comparison.json <../quality/experiments/asr-cpu-comparison.json>`, ``not_executed``); ``mobile-pro`` y ``shared`` piden credenciales y quedan como restricción (:doc:`Off Grid AI </knowledge-base/research/off-grid-ai-analysis>`, §5)
+     - —
+   * - I142-13b
+     - 1.4.2, §13
+     - Restricción
+     - No ejecutar scripts externos sin inspeccionar antes su comportamiento
+     - Investigación externa
+     - ``NOT_VERIFIED``
+     - Indicio, no prueba: la campaña ASR instaló ruedas de PyPI y usó binarios propios con SHA-256 registrado (:download:`asr-cpu-comparison.json <../quality/experiments/asr-cpu-comparison.json>`, ``provenance``); la investigación de la ejecución vinculada es estática (:doc:`ejecución vinculada </knowledge-base/research/linked-device-execution-analysis>`, §1.1) y los experimentos de SmolChat compilan fuentes copiadas fuera del repositorio, sin pesos (:doc:`SmolChat-Android </knowledge-base/research/smolchat-android-analysis>`, §23)
+     - Evidencia insuficiente: la ejecución de un script externo no deja rastro en este repositorio
+   * - I142-14
+     - 1.4.2, §14
+     - Entregable
+     - Inventario de referencias actualizado con los campos del §14 (identidad, URL, commit completo, árbol cuando proceda, rama, versión, fecha, licencia, submódulos, dependencias, disponibilidad, investigaciones, hallazgos, aplicabilidad, restricciones, disposición y evidencia), sin confundir el SHA de un árbol con el de un commit
+     - Investigación externa
+     - ``PENDING``
+     - En ``dd03102``: las investigaciones registran por separado commit y árbol (OGAM ``25ed01f`` y árbol ``4a7b299e``, que la instrucción llama «árbol»: :doc:`Off Grid AI </knowledge-base/research/off-grid-ai-analysis>`, §1; SmolChat ``af1ad0a`` y árbol ``b7d2e3c1``: :doc:`SmolChat-Android </knowledge-base/research/smolchat-android-analysis>`, §1) y los frentes entregaron sus filas de inventario como propuesta; el :doc:`inventario </knowledge-base/research/reference-inventory>` no cambia en ``3a96c90..dd03102``
+     - Pendiente de la instrucción actual: lo integra el frente de inventario en paralelo; se evalúa campo por campo sobre el inventario integrado
+   * - I142-16
+     - 1.4.2, §16
+     - Obligación
+     - Distinguir los niveles de evidencia (declarado, inspeccionado, cubierto por pruebas, ejecutado, evaluado, cualificado, propuesto, restringido) sin declarar implementada una capacidad por un documento estratégico, cualificada por una prueba ni reproducible por un README
+     - Verificación y evidencia
+     - ``SATISFIED``
+     - Cada investigación nueva declara su escala y etiqueta cada hallazgo (:doc:`residencia y memoria </knowledge-base/research/model-residency-and-memory-analysis>`, §1.1; :doc:`ejecución vinculada </knowledge-base/research/linked-device-execution-analysis>`, §1.1; :doc:`SmolChat-Android </knowledge-base/research/smolchat-android-analysis>`, §1; :doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, §1; :doc:`adquisición de artefactos </knowledge-base/research/model-artifact-acquisition-analysis>`, §1); las pruebas de OGAM y SmolChat figuran como «cubierto por pruebas (no ejecutado)» tras leer sus aserciones (:doc:`Off Grid AI </knowledge-base/research/off-grid-ai-analysis>`, §12; :doc:`SmolChat-Android </knowledge-base/research/smolchat-android-analysis>`, §20); las estrategias declaradas de OGAM se contrastan con las dependencias efectivas (:doc:`Off Grid AI </knowledge-base/research/off-grid-ai-analysis>`, §6 y §7); los veredictos ejecutados son ``EXECUTABLE_NOT_QUALIFIED`` sin criterios aprobados (:doc:`procesamiento de voz </knowledge-base/research/speech-processing-analysis>`, §11.7)
+     - —
+   * - I142-17
+     - 1.4.2, §17; reiterada con cambio de alcance en §18 a §21
+     - Obligación
+     - Investigar a fondo Off Grid AI (OGAM) como referencia prioritaria: identidad efectiva de la copia local, organización por directorios y responsabilidades, los doce paquetes ``@offgrid/*`` por su uso real, la aplicación de escritorio y sus diferencias, y la construcción con sus dependencias privadas (disponibilidad real, construcción pública, necesidad por actividad, Node.js declarado frente al de CI), sin deducir responsabilidades de los nombres ni adoptar sus versiones como requisito de ehangor
+     - Investigación externa
+     - ``SATISFIED``
+     - :doc:`Off Grid AI </knowledge-base/research/off-grid-ai-analysis>`, §1 a §5 y §13 a §16: commit ``25ed01f`` (no «árbol»: árbol ``4a7b299e``), 4038 entradas = 3561 blobs + 476 árboles + submódulo ``pro``, versión 0.0.128, MIT; importaciones reales de cada paquete en ``src/`` y paquete transitivo ``@offgrid/automation``, declarados AGPL-3.0-only en el *lockfile*; escritorio ``fe1b086`` (AGPL-3.0, Electron, distinto de la aplicación iOS en Apple Silicon); ``mobile-pro`` y ``shared`` sin acceso público, ``pro`` con *stub* y ``shared`` sin él, por lo que no hay construcción pública independiente (inspeccionado, no ejecutado); Node.js 26 exigido por la suite de pruebas en CI, no por la aplicación; disposición por hallazgo y lo no aplicable
+     - —
+   * - I142-21
+     - 1.4.2, §21
+     - Restricción
+     - No intentar acceder a componentes privados sin autorización
+     - Investigación externa
+     - ``NOT_VERIFIED``
+     - Indicio, no prueba: el acceso a ``mobile-pro`` y ``shared`` se limitó a ``git ls-remote`` sin credenciales, que las pidió, y no se reintentó (:doc:`Off Grid AI </knowledge-base/research/off-grid-ai-analysis>`, §5); lo privado queda como Restringido (:doc:`residencia y memoria </knowledge-base/research/model-residency-and-memory-analysis>`, §14)
+     - Evidencia insuficiente: un intento de acceso no deja rastro en el repositorio
+   * - I142-22
+     - 1.4.2, §22; reiterada con cambio de alcance en §24 a §31
+     - Obligación
+     - Reconstruir el comportamiento real de la residencia de modelos de OGAM (gestor, consumidores, contratos, carga, permanencia, protección, liberación, sustitución, recuperación y pruebas), sus políticas, el Memory Budget efectivo, la clasificación de memoria, mmap y presión, *pinning* y expulsión, la co-residencia en escenarios de ehangor, el *lock* FIFO global con su cadena real de llamadas y la presión de memoria en Android e iOS, sin reproducir sus porcentajes como política de ehangor, sin una estrategia universal de residencia y sin diseñar un coordinador de recursos
+     - Investigación externa
+     - ``SATISFIED``
+     - :doc:`residencia y memoria </knowledge-base/research/model-residency-and-memory-analysis>`, §2 a §11 y §13 a §14, con el diagrama PlantUML de la cadena del *lock* (``model-residency-fifo-chain``): política pura en ``@offgrid/models`` (no público), verificada por las pruebas; fracciones 0,50 / 0,60 / 0,70 confirmadas por pruebas y 0,78 en iOS solo por un comentario; sin llamadores de producción de ``markUsed`` ni ``pinned: true`` en ``src/``; liberaciones fuera del coordinador; en Android, memoria del sistema y no del proceso; disposición NOT_APPLICABLE para las cifras y escenarios A a E sin estrategia universal (§8)
+     - —
+   * - I142-23
+     - 1.4.2, §23
+     - Obligación
+     - Diferenciar Model Management, Selection, Qualification, Loading, Residency, Eviction, Memory Budget, Resource Admission, Routing, Execution Target Selection e Inference Execution y determinar cuáles corresponden a necesidades diferenciadas de ehangor, sin convertir sus nombres en componentes
+     - Aplicabilidad
+     - ``SATISFIED``
+     - :doc:`residencia y memoria </knowledge-base/research/model-residency-and-memory-analysis>`, §12.1 a §12.3: evidencia contractual de ehangor por responsabilidad y disposición propuesta; la cobertura consolidada está en :doc:`inferencia local </knowledge-base/research/on-device-inference-analysis>`, §19.4 y §19.5 (I142-97)
+     - —
+   * - I142-32
+     - 1.4.2, §32; reiterada con cambio de alcance en §33 a §36
+     - Obligación
+     - Investigar Model Routing (implementado frente a propuesto), la estrategia de aceleración frente a dependencias e integraciones efectivas, las diez capas de compatibilidad, los binarios Hexagon y QNN (procedencia, versión, licencia, selección, *fallback*, riesgos) y los Engine Packs (distribución, adquisición y separación aplicación–motor–modelo), sin introducir un clasificador de intención, sin declarar integrado un runtime por la estrategia ni aceleración efectiva por la presencia de bibliotecas
+     - Investigación externa
+     - ``SATISFIED``
+     - :doc:`Off Grid AI </knowledge-base/research/off-grid-ai-analysis>`, §6 a §10: ``MODEL_ROUTING.md`` es una propuesta y ``orchestrateTurn`` no existe; ``onnxruntime-react-native`` no está en las dependencias; ``libggml-htp-v*.so`` son binarios DSP compilados en una bifurcación de llama.rn, con licencia no verificada, y QNN sin licencia declarada (Restringido); los Engine Packs son binarios del motor por ABI con manifiesto firmado, no pesos; clasificador de intención NOT_APPLICABLE para ehangor
+     - —
+   * - I142-37
+     - 1.4.2, §37; reiterada con cambio de alcance en §38 a §43
+     - Obligación
+     - Investigar el ASR y el TTS de OGAM (catálogo Whisper con su revisión y archivos, Qwen3-ASR mediante llama.rn, *fallback* de ASR, carril nativo y seguridad de contextos, contratos TTS frente a motores registrados) y diferenciar la voz conversacional del audio persistente, sin tamaños universales, sin interpretar la configuración como capacidad demostrada sobre archivos largos, sin degradaciones silenciosas y sin declarar cualificado un motor por su estado documental
+     - Investigación externa
+     - ``SATISFIED``
+     - :doc:`procesamiento de voz </knowledge-base/research/speech-processing-analysis>`, §3 a §5: catálogo contrastado con los modelos del experimento de ehangor (§3.2); Qwen3-ASR con contexto de 4096 tokens, sin segmentación ni marcas temporales (§3.3); el *fallback* no conserva qué modelo se usó (§3.4); tipos de *fallback* distinguidos; carril nativo y antecedentes de fallos también en :doc:`residencia y memoria </knowledge-base/research/model-residency-and-memory-analysis>`, §11; Kokoro en el submódulo privado (Restringido) y Qwen3-TTS sin registrar (§4); VoiceBlueprintPro sigue como referencia funcional (§5)
+     - —
+   * - I142-44
+     - 1.4.2, §44; reiterada con cambio de alcance en §45 y §46
+     - Obligación
+     - Investigar la Project Knowledge Base de OGAM, el ciclo de vida de los embeddings (verificando cada dato declarado) y la reconstrucción de índices, distinguiendo búsqueda textual, búsqueda semántica y RAG y relacionándolos con procedencia, revisión, validez y regeneración selectiva, sin seleccionar una base de datos vectorial
+     - Investigación externa
+     - ``SATISFIED``
+     - :doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, §3 a §5 y §10: declarado frente a código, motor compartido no público, verificación de los antecedentes del modelo de embeddings y del *rebuild* con sus condiciones de publicación; identidad de embeddings e índices frente a procedencia y revisión; ninguna tecnología seleccionada
+     - —
+   * - I142-47
+     - 1.4.2, §47; reiterada con cambio de alcance en §48, §49 y §51
+     - Obligación
+     - Investigar la evolución de las descargas de OGAM (problemas históricos, corregidos y vigentes), ``ModelDownloadService`` con sus proveedores y operaciones efectivas, los grupos de artefactos de un modelo (identidad, dependencias, integridad individual y conjunta, estado parcial) y los artefactos versionados en Git, sin considerar disponible un modelo por existir su archivo principal ni adoptar la inclusión de modelos y binarios en Git
+     - Investigación externa
+     - ``SATISFIED``
+     - :doc:`adquisición de artefactos </knowledge-base/research/model-artifact-acquisition-analysis>`, §2 a §5 y §9 a §13: cronología con el historial de OGAM, operaciones por proveedor y aserciones de las pruebas nativas de descarga, criterios candidatos de grupo de artefactos (precisión de DC-18) e inventario de artefactos en ``android/app/src/main/assets/`` con tamaño, procedencia y licencia; la decisión de FFmpeg y la separación de artefactos se preservan
+     - —
+   * - I142-50
+     - 1.4.2, §50
+     - Obligación
+     - Contrastar la adquisición, la cola, los trabajos, reintentos, reanudación, cancelación, integridad, persistencia y la adquisición de FFmpeg de ehangor con la adquisición de video, audio, subtítulos, modelos, proyectores, tokenizers, runtimes, bibliotecas nativas y Engine Packs, sin declarar necesaria otra cola de descargas sin una diferencia contractual
+     - Aplicabilidad
+     - ``SATISFIED``
+     - :doc:`adquisición de artefactos </knowledge-base/research/model-artifact-acquisition-analysis>`, §8: mecanismos existentes con su código, matriz de adquisición por tipo de artefacto y condiciones que la reanudación de modelos tendría que respetar; ninguna cola nueva
+     - —
+   * - I142-52
+     - 1.4.2, §52; reiterada con cambio de alcance en §53 y §54
+     - Obligación
+     - Investigar Personal Mesh (alcance, vinculación, descubrimiento, identidad, autorización, cifrado, comunicación, sincronización, revocación) distinguiendo lo público de lo Pro, separar las diez capacidades entre dispositivos y determinar las necesidades del usuario independientes del mecanismo de comunicación, sin atribuir comportamiento a código no inspeccionable, sin confundir sincronización con procesamiento distribuido y sin diseñar protocolos
+     - Investigación externa
+     - ``SATISFIED``
+     - :doc:`ejecución vinculada </knowledge-base/research/linked-device-execution-analysis>`, §2, §3 y §10: canal de archivos inspeccionado, aserciones de las pruebas indicadas, residencia del proceso en segundo plano (no de modelos), contradicciones internas de OGAM y lo Pro como Restringido; necesidades sin protocolo
+     - —
+   * - I142-55
+     - 1.4.2, §55; reiterada con cambio de alcance en §56 y §57
+     - Obligación
+     - Investigar la documentación de ingeniería prioritaria de OGAM (problemas, alternativas, resultados, correcciones, divergencias y conocimiento aplicable), inspeccionar las aserciones, entradas y precondiciones de sus pruebas prioritarias y evaluar su CI y la consolidación de pruebas frente a los mecanismos de ehangor, sin introducir herramientas innecesarias
+     - Investigación externa
+     - ``SATISFIED``
+     - :doc:`Off Grid AI </knowledge-base/research/off-grid-ai-analysis>`, §11 y §12 (documentos desactualizados respecto del código y particiones de Jest con su motivo); aserciones de las pruebas de residencia en :doc:`residencia y memoria </knowledge-base/research/model-residency-and-memory-analysis>`, §2.6, de descarga en :doc:`adquisición de artefactos </knowledge-base/research/model-artifact-acquisition-analysis>`, §3.4, de Personal Mesh en :doc:`ejecución vinculada </knowledge-base/research/linked-device-execution-analysis>`, §2.3, y de empaquetado de embeddings en :doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, §4.3, como «cubierto por pruebas (no ejecutado)»; ninguna herramienta añadida (I142-155)
+     - —
+   * - I142-58
+     - 1.4.2, §58; reiterada con cambio de alcance en §59 a §61
+     - Obligación
+     - Investigar a fondo SmolChat-Android como referencia prioritaria: revisión efectiva, módulos (dependencias, responsabilidades, artefactos, uso funcional real, pruebas y licencias), el módulo ``smollm`` y su AAR, y la separación de artefactos por plataforma, sin confundir la inclusión en Gradle con el uso efectivo ni exigir una construcción Android que el entorno no permite
+     - Investigación externa
+     - ``SATISFIED``
+     - :doc:`SmolChat-Android </knowledge-base/research/smolchat-android-analysis>`, §1 a §4: commit ``af1ad0a`` y árbol ``b7d2e3c1``, submódulos no inicializados con sus commits fijados adquiridos aparte; ``smolvectordb`` declarado y no usado por la aplicación; contenido del AAR por inspección: sin SDK ni NDK no se construyó AAR, APK ni ``.so`` ARM, y los experimentos se hicieron en un anfitrión x86_64, registrado como limitación (§23)
+     - —
+   * - I142-62
+     - 1.4.2, §62; reiterada con cambio de alcance en §63 a §67
+     - Obligación
+     - Investigar la cadena de construcción nativa de SmolChat (configuración y su alcance, responsabilidades de SDK, NDK, Gradle, CMake, Clang, JNI y llama.cpp por fase, ABI frente a ISA, detección de instrucciones con ``cpu_features``, variantes de bibliotecas con su alcance real y Vulkan clasificado por niveles), sin usar la arquitectura como criterio completo de cualificación, sin declarar optimizado el runtime por los *flags* de la biblioteca JNI ni inferencia Vulkan sin evidencia
+     - Investigación externa
+     - ``SATISFIED``
+     - :doc:`SmolChat-Android </knowledge-base/research/smolchat-android-analysis>`, §5 a §10: valores verificados con su alcance por módulo; selección de la variante con ``cpu_features``; las optimizaciones de las variantes alcanzan el código JNI y no el de llama.cpp ni los *kernels* GGML (SC-VAR-01, corregido también en :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`, §14.4); Vulkan en la orden de enlace del JNI, pero ``GGML_VULKAN`` desactivado: backend no construido ni seleccionado
+     - —
+   * - I142-68
+     - 1.4.2, §68; reiterada con cambio de alcance en §69 a §74
+     - Obligación
+     - Reconstruir el flujo Kotlin–JNI–C++–llama.cpp de SmolChat, documentar por operación la API de inferencia (contrato, precondiciones, estado, recursos, errores, cancelación y pruebas) separando lo de chat de lo general, ``InferenceParams``, ``GGUFReader``, ``mmap``/``mlock``, la seguridad del ciclo de vida y la compatibilidad JNI en relación con la divergencia de VoiceBlueprintPro, sin tratar la lectura de metadatos como compatibilidad ni una diferencia estática como fallo demostrado
+     - Investigación externa
+     - ``SATISFIED``
+     - :doc:`SmolChat-Android </knowledge-base/research/smolchat-android-analysis>`, §11 a §17 (con el contraste con el carril nativo y el gestor de residencia de OGAM); discrepancia JNI de VoiceBlueprintPro ampliada sin declararla fallo de ejecución (:doc:`análisis de VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>`, §10.3; ``68e2354``)
+     - —
+   * - I142-75
+     - 1.4.2, §75; reiterada con cambio de alcance en §76 a §80
+     - Obligación
+     - Investigar el servidor de inferencia Ktor de SmolChat (implementación, subconjunto HTTP efectivo, configuración, seguridad), los servicios en primer plano de Android con sus propiedades de continuidad y el teléfono como proveedor de recursos, distinguiendo código existente de funcionalidad cualificada, sin declarar compatibilidad completa con la API de OpenAI, sin recomendar su configuración para ehangor y sin fijar un dispositivo como cliente o servidor permanente
+     - Investigación externa
+     - ``SATISFIED``
+     - :doc:`ejecución vinculada </knowledge-base/research/linked-device-execution-analysis>`, §4 a §9: rutas y campos efectivos, valores verificados en su origen, exposición en ``0.0.0.0`` sin autenticación efectiva, *wake lock* de cuatro horas verificado y continuidad no garantizada; escenarios entre dispositivos como necesidades, restricciones y alternativas
+     - —
+   * - I142-78
+     - 1.4.2, §78; reiterada en §147
+     - Restricción
+     - No exponer servicios experimentales a redes externas ni información del usuario; si se experimenta, hacerlo en entornos controlados y aislados
+     - Investigación externa
+     - ``NOT_VERIFIED``
+     - Indicio, no prueba: el servidor de SmolChat se investigó sin ejecutarlo (ningún hallazgo de :doc:`ejecución vinculada </knowledge-base/research/linked-device-execution-analysis>` alcanza el nivel Ejecutado, §1.1); el experimento de búsqueda y el de multiplexación son locales y sin red (:doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, §9.2; :doc:`reproducción multilingüe </knowledge-base/research/multimedia-playback-analysis>`, §14.6)
+     - Evidencia insuficiente: la exposición de un servicio durante un experimento no deja rastro en el repositorio
+   * - I142-81
+     - 1.4.2, §81; reiterada con cambio de alcance en §82
+     - Obligación
+     - Investigar Moonshine en SmolChat y en su biblioteca (variantes, formatos, revisiones, licencias y capacidades efectivas) y distinguir dictado, reconocimiento en tiempo real y transcripción multimedia completa, sin atribuirles transcripción multimedia por reconocer voz desde el micrófono
+     - Investigación externa
+     - ``SATISFIED``
+     - :doc:`procesamiento de voz </knowledge-base/research/speech-processing-analysis>`, §6 y §7: uso de Moonshine en SmolChat, biblioteca ``moonshine`` adquirida con su commit, licencia por modelo (no comercial para los modelos sin *streaming* de idiomas distintos del inglés, incluido el español base) y alternativas *upstream* para la transcripción de archivos
+     - —
+   * - I142-83
+     - 1.4.2, §83; reiterada con cambio de alcance en §84
+     - Obligación
+     - Investigar el módulo de Hugging Face de SmolChat y su descarga y registro de modelos (identidad, integridad, SHA-256, revisiones fijadas, reanudación, recuperación, transacciones, conjuntos de archivos) y contrastarlos con OGAM y con ehangor
+     - Investigación externa
+     - ``SATISFIED``
+     - :doc:`adquisición de artefactos </knowledge-base/research/model-artifact-acquisition-analysis>`, §6 (lo que se sabe antes y después de descargar y las comprobaciones del §84) y §8 a §9 (contraste)
+     - —
+   * - I142-85
+     - 1.4.2, §85; reiterada con cambio de alcance en §86
+     - Obligación
+     - Determinar el comportamiento efectivo de ``Task`` de SmolChat sin confundirlo con Job de ehangor y si los perfiles, configuración, trabajos y proyectos existentes satisfacen las actividades repetibles de los escenarios A a D, sin implementar un motor de *workflows* ni reintroducir Workflow sin justificación semántica y funcional
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`capacidades </analysis/capabilities>`, §15.1 y :doc:`modelo conceptual </analysis/domain-model>`, §2.15: ``Task`` es un *preset* copiado al usarse; las actividades repetibles se clasifican con los conceptos y capacidades existentes; Workflow sigue descartado
+     - —
+   * - I142-87
+     - 1.4.2, §87
+     - Obligación
+     - Investigar SmolVectorDB (contrato, identidad de datos, persistencia, dimensiones, métrica, carga, liberación y pruebas) y comprobar si la aplicación lo usa, sin declarar RAG de extremo a extremo por la existencia de una biblioteca vectorial
+     - Investigación externa
+     - ``SATISFIED``
+     - :doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, §6; :doc:`SmolChat-Android </knowledge-base/research/smolchat-android-analysis>`, §2 (módulo no usado por la aplicación)
+     - —
+   * - I142-88
+     - 1.4.2, §88; reiterada con cambio de alcance en §89 y §90
+     - Obligación
+     - Investigar el *benchmark* integrado de SmolChat frente a XeBench, el significado y las condiciones de la tabla histórica de *flags* ARM y las aserciones y brechas de sus pruebas instrumentadas, sin extrapolar resultados a otros dispositivos ni declarar ejecutadas pruebas solo identificadas
+     - Investigación externa
+     - ``SATISFIED``
+     - :doc:`SmolChat-Android </knowledge-base/research/smolchat-android-analysis>`, §18 a §20
+     - —
+   * - I142-91
+     - 1.4.2, §91
+     - Obligación
+     - Adquirir las referencias adicionales con aportación diferencial (priorizando Moonshine, Android-Document-QA, Sentence-Embeddings-Android y ``cpu_features``) y determinar la aplicabilidad de las referencias visuales según las necesidades reales de comprensión multimedia, sin ampliar indiscriminadamente el alcance
+     - Investigación externa
+     - ``SATISFIED``
+     - Moonshine (:doc:`procesamiento de voz </knowledge-base/research/speech-processing-analysis>`, §6.2), ``cpu_features`` en el commit fijado por SmolChat (:doc:`SmolChat-Android </knowledge-base/research/smolchat-android-analysis>`, §8), Android-Document-QA y Sentence-Embeddings-Android (:doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, §7) adquiridas en ``/tmp/ref142``; CLIP, Segment-Anything y Depth-Anything evaluadas por aplicabilidad sin adquirirlas (:doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, §8)
+     - —
+   * - I142-92
+     - 1.4.2, §92; reiterada con cambio de alcance en §93
+     - Obligación
+     - Consolidar la comparación de responsabilidades principales de las doce referencias y la comparación OGAM–SmolChat, verificando cada afirmación en las revisiones investigadas y ampliando las dimensiones pertinentes, sin convertir la clasificación en dependencia tecnológica
+     - Investigación externa
+     - ``SATISFIED``
+     - :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`, §14.1 a §14.4 y §14.6: doce referencias y doce dimensiones verificadas o precisadas, tres «investigar» resueltos y ocho dimensiones añadidas; correcciones trazables de la 1.4.1 (licencia de OGAM, alcance de las variantes de SmolChat)
+     - —
+   * - I142-94
+     - 1.4.2, §94; reiterada con cambio de alcance en §95
+     - Obligación
+     - Evaluar las siete alternativas de integración de inferencia (portabilidad, rendimiento, costes, mantenimiento, dependencias, aislamiento, compatibilidad, ciclo de vida, seguridad, pruebas, distribución y licencias) y preservar la separación entre núcleo, aplicación, integración de plataforma, *binding*, runtime, backend, modelo, gestión de recursos y construcción, sin seleccionar una alternativa por el lenguaje ni aprobar un diagrama de componentes
+     - Investigación externa
+     - ``SATISFIED``
+     - :doc:`organización multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §16.5 y §16.6; citado sin duplicar en :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`, §14.5
+     - —
+   * - I142-96
+     - 1.4.2, §96
+     - Obligación
+     - Recuperar la disposición ALREADY_COVERED de la concurrencia y el ciclo de vida y reconsiderarla mediante una comparación contractual con OGAM y SmolChat, sin cambiarla automáticamente
+     - Aplicabilidad
+     - ``SATISFIED``
+     - :doc:`inferencia local </knowledge-base/research/on-device-inference-analysis>`, §19.2: disposición anterior, evidencia nueva, fundamento, impacto y nueva disposición (EXTENDS_EXISTING por responsabilidad, conservando ALREADY_COVERED para lo que tenía contrato); la contradicción entre las propuestas de dos frentes se resuelve dividiendo la frase; el texto del §12.5 se conserva
+     - —
+   * - I142-97
+     - 1.4.2, §97; reiterada con cambio de alcance en §98
+     - Entregable
+     - Matriz diferencial de las diecinueve responsabilidades (necesidad, contrato esperado, implementación existente, evidencia, pruebas, cobertura, restricciones, disposición, relación funcional y trabajo futuro) en la autoridad existente, con las categorías de cobertura vigentes y sin declarar cubierta una responsabilidad por similitud de nombres
+     - Aplicabilidad
+     - ``SATISFIED``
+     - :doc:`inferencia local </knowledge-base/research/on-device-inference-analysis>`, §19.3 a §19.5 y §19.7: 4 cubiertas, 8 parciales, 3 no cubiertas (Model Residency, Native Operation Serialization, Model Fallback), 3 diferidas y 1 no aplicable; la cola controla trabajos y no memoria residente, y cancelar un trabajo no demuestra cancelación segura de operaciones nativas
+     - —
+   * - I142-99
+     - 1.4.2, §99
+     - Restricción
+     - No justificar una segunda cola, sistema de trabajos, mecanismo de descargas, coordinador ni sistema de recuperación; determinar qué responsabilidades se consolidan y cuáles necesitan contratos diferenciados, sin presuponer servicios independientes
+     - Aplicabilidad
+     - ``SATISFIED``
+     - :doc:`inferencia local </knowledge-base/research/on-device-inference-analysis>`, §19.6; :doc:`adquisición de artefactos </knowledge-base/research/model-artifact-acquisition-analysis>`, §8 (sin cola de descargas nueva)
+     - —
+   * - I142-100
+     - 1.4.2, §100; reiterada con cambio de alcance en §101
+     - Actividad
+     - Recuperar íntegramente el experimento de whisper.cpp de la 1.4.1 (hardware, runtime, revisión, *flags*, modelos, *hashes*, corpus, configuración, repeticiones, normalización y cálculo de WER, RSS y RTF), comprobar la reproducibilidad de sus condiciones e interpretar si la mejora de WER justifica el coste, sin repetirlo por la mera mención ni generalizar una diferencia pequeña
+     - Verificación y evidencia
+     - ``SATISFIED``
+     - :doc:`cualificación de inferencia </knowledge-base/research/inference-qualification-analysis>`, §16 (condiciones, reproducibilidad e interpretación diferencial) y :doc:`procesamiento de voz </knowledge-base/research/speech-processing-analysis>`, §8 y §9; control repetido solo como parte de la campaña: tiny.en tres de tres con WER 0,117 idéntico y RSS máximo 253,9 MiB frente a 253,6 (:download:`asr-cpu-comparison.json <../quality/experiments/asr-cpu-comparison.json>`; :download:`whisper-cpp-cpu-transcription.json <../quality/experiments/whisper-cpp-cpu-transcription.json>`)
+     - —
+   * - I142-102
+     - 1.4.2, §102
+     - Obligación
+     - Investigar las alternativas ASR (Whisper tiny, base y otras justificadas, Moonshine Tiny y Base, Qwen3-ASR, Zipformer, Parakeet y sherpa-onnx) con modelo exacto, revisión, idioma, tamaño, representación, runtime, backend, licencia, marcas temporales, segmentación, *streaming* y requisitos, sin clasificar por número de parámetros
+     - Investigación externa
+     - ``SATISFIED``
+     - :doc:`procesamiento de voz </knowledge-base/research/speech-processing-analysis>`, §10
+     - —
+   * - I142-103
+     - 1.4.2, §103; reiterada con cambio de alcance en §104 y §105
+     - Actividad
+     - Realizar experimentos ASR aislados, proporcionados y justificados, con métricas generales y críticas para el propósito del usuario y con la segmentación de contenido extenso, preservando causa, combinación, evidencia, preparación, procedimiento y veredicto de lo no ejecutable, sin descargas indiscriminadas de varios gigabytes ni servicios remotos como sustituto de la inferencia local
+     - Verificación y evidencia
+     - ``SATISFIED``
+     - :download:`asr-cpu-comparison.json <../quality/experiments/asr-cpu-comparison.json>`: 24 combinaciones registradas, cada una con sus repeticiones, con procedencia de guiones, binarios y modelos con SHA-256, corpus inglés (LibriSpeech, el de la 1.4.1) y español (MLS) y tres combinaciones no ejecutadas con su causa y procedimiento (Qwen3-ASR por presupuesto); :doc:`procesamiento de voz </knowledge-base/research/speech-processing-analysis>`, §11 a §13 (WER, CER, RSS, tiempos, contención de la máquina compartida, archivo largo entero frente a VAD); veredictos candidatos ``EXECUTABLE_NOT_QUALIFIED``
+     - —
+   * - I142-106
+     - 1.4.2, §106
+     - Obligación
+     - Ampliar la unidad de cualificación con las dimensiones de identidad pertinentes (modelo, formato, artefactos, runtime, *binding*, construcción, ABI, ISA, backend, hardware, sistema, configuración, condiciones de recursos, caso de uso, corpus y criterios) sin convertirlas en entidades de software
+     - Verificación y evidencia
+     - ``SATISFIED``
+     - :doc:`cualificación de inferencia </knowledge-base/research/inference-qualification-analysis>`, §15 (dieciséis dimensiones y su aplicación retroactiva al experimento de la 1.4.1)
+     - —
+   * - I142-107
+     - 1.4.2, §107
+     - Obligación
+     - Investigar modelos pequeños y especializados distinguiendo capacidad, calidad, coste, tamaño, contexto, memoria, rendimiento y reutilización, buscando la combinación de menor coste que satisfaga cada actividad, sin imponer Qwen3.5-9B ni elegir un modelo solo porque se ejecuta
+     - Verificación y evidencia
+     - ``SATISFIED``
+     - :doc:`cualificación de inferencia </knowledge-base/research/inference-qualification-analysis>`, §17
+     - —
+   * - I142-108
+     - 1.4.2, §108; reiterada con cambio de alcance en §109
+     - Obligación
+     - Investigar corpus diferenciados por actividad, priorizando contenido técnico de larga duración y con distintos acentos, con material cuya investigación y conservación estén permitidas, sin un corpus genérico único ni confundir precisión general con suficiencia técnica
+     - Verificación y evidencia
+     - ``SATISFIED``
+     - :doc:`cualificación de inferencia </knowledge-base/research/inference-qualification-analysis>`, §18 (referencia por actividad, inventario de corpus candidatos y condiciones de uso) y §19
+     - —
+   * - I142-110
+     - 1.4.2, §110
+     - Obligación
+     - Recuperar los criterios de calidad de traducción, distinguir la traducción técnica escrita de la adaptada al doblaje e investigar la evaluación automática y humana, sin umbrales arbitrarios
+     - Verificación y evidencia
+     - ``SATISFIED``
+     - :doc:`cualificación de inferencia </knowledge-base/research/inference-qualification-analysis>`, §20
+     - —
+   * - I142-111
+     - 1.4.2, §111
+     - Obligación
+     - Investigar la cualificación de rendimiento (procesamiento del *prompt*, generación, TTFT, RTF, tiempo total, memoria, carga, liberación, rendimiento sostenido, energía, temperatura, concurrencia y recuperación) sin usar los tokens por segundo como criterio único
+     - Verificación y evidencia
+     - ``SATISFIED``
+     - :doc:`cualificación de inferencia </knowledge-base/research/inference-qualification-analysis>`, §21
+     - —
+   * - I142-112
+     - 1.4.2, §112
+     - Obligación
+     - Conservar los veredictos de cualificación vigentes sin declarar incompatible una combinación por falta de hardware ni cualificada por producir una respuesta
+     - Verificación y evidencia
+     - ``SATISFIED``
+     - :doc:`cualificación de inferencia </knowledge-base/research/inference-qualification-analysis>`, §22 (con la divergencia DV-17); Qwen3-ASR no ejecutado queda ``UNVERIFIED``, no ``INCOMPATIBLE`` (:doc:`procesamiento de voz </knowledge-base/research/speech-processing-analysis>`, §11.6 y §11.7)
+     - —
+   * - I142-113
+     - 1.4.2, §113; reiterada con cambio de alcance en §114 y §115
+     - Obligación
+     - Recuperar NEED-13 y su relación con C19 distinguiendo la necesidad de la solución, investigar por separado los niveles A (exportación), B (consulta sincronizada) y C (reproducción integrada) y el escenario de reproducción multilingüe, determinando qué satisface un reproductor externo, sin ordenar todavía la implementación
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`reproducción multilingüe </knowledge-base/research/multimedia-playback-analysis>`, §14.2 a §14.4: el reproductor externo satisface parte de los doce pasos y no la transcripción relacionada, la búsqueda de terminología ni las revisiones; sin orden de implementación
+     - —
+   * - I142-116
+     - 1.4.2, §116; reiterada con cambio de alcance en §117
+     - Obligación
+     - Ampliar solo lo necesario de las referencias multimedia (audio externo, pistas, idioma, sincronización, *seeking*, eventos, subtítulos, integración y compatibilidad) y el experimento de multiplexación, distinguiendo reproducir, crear contenedor, asociar, recodificar y transformar, sin un reproductor propio ni exigir aceleración de video donde no hace falta
+     - Investigación externa
+     - ``SATISFIED``
+     - :doc:`reproducción multilingüe </knowledge-base/research/multimedia-playback-analysis>`, §14.5 y §14.6 (experimento aislado sobre material sintético, sin red, con órdenes fuera del repositorio)
+     - —
+   * - I142-118
+     - 1.4.2, §118
+     - Obligación
+     - Investigar los subtítulos externos, seleccionables, permanentes, bilingües, originales y traducidos con su sincronización, importación y exportación, usando la preferencia por los seleccionables solo como orientación para preparar decisiones
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`reproducción multilingüe </knowledge-base/research/multimedia-playback-analysis>`, §14.7
+     - —
+   * - I142-119
+     - 1.4.2, §119
+     - Obligación
+     - Investigar las relaciones entre contenido de origen, artefacto adquirido, derivado y exportado y los mecanismos conceptuales de identidad, procedencia, revisiones, conservación, sustitución autorizada, eliminación y recuperación, sin duplicación innecesaria ni destrucción silenciosa
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`reproducción multilingüe </knowledge-base/research/multimedia-playback-analysis>`, §14.8
+     - —
+   * - I142-120
+     - 1.4.2, §120; reiterada con cambio de alcance en §121
+     - Obligación
+     - Recuperar la decisión de motor único multiplataforma (significado, fundamento, alcance, restricciones, autoridad, alternativas, elementos afectados) y contrastar sus interpretaciones, sin revocarla ni modificarla y sin equiparar motor funcional único con runtime único
+     - Investigación externa
+     - ``SATISFIED``
+     - :doc:`organización multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §16.1 y §16.2 (ADR-0032 recuperado; las interpretaciones del §121 frente a las nueve del §6.2)
+     - —
+   * - I142-122
+     - 1.4.2, §122
+     - Obligación
+     - Contrastar la construcción por plataforma (Android, iOS/iPadOS, Windows, Linux, macOS) distinguiendo código, configuración, binarios, aplicación y distribución, sin tomar la disponibilidad de una cadena como prueba de portabilidad funcional
+     - Investigación externa
+     - ``SATISFIED``
+     - :doc:`organización multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §16.3
+     - —
+   * - I142-123
+     - 1.4.2, §123
+     - Restricción
+     - Contrastar de nuevo la organización de repositorios de las referencias sin crear repositorios de ehangor ni convertir la organización de una referencia en decisión del producto
+     - Investigación externa
+     - ``SATISFIED``
+     - :doc:`organización multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §16.4; un único repositorio (I142-05)
+     - —
+   * - I142-124
+     - 1.4.2, §124
+     - Obligación
+     - Recuperar la disposición individual de los 56 candidatos distinguiendo cobertura aceptada, mediante propuestas, parcial, ampliación, contradicción, diferimiento y candidato nuevo, sin aprobar flujos propuestos por disposición administrativa ni repetir la evaluación completa
+     - Trazabilidad
+     - ``SATISFIED``
+     - :doc:`trazabilidad </requirements/traceability>`, §13: siete clases dentro de las cuatro disposiciones vigentes (16 aceptadas, 1 mixta y 12 mediante propuestas dentro de los 29 cubiertos), evidencia nueva con el formato del §162 y propuestas para la 1.5.0; ninguna disposición cambia ni se aprueba un flujo
+     - —
+   * - I142-125
+     - 1.4.2, §125
+     - Obligación
+     - Recuperar las propuestas de extracción de términos y glosarios y clasificarlas como capacidad, caso de uso, requisito, regla, producto de información o configuración reutilizable, sin imponer identificadores fuera de las autoridades vigentes
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`capacidades </analysis/capabilities>`, §15.2
+     - —
+   * - I142-126
+     - 1.4.2, §126
+     - Obligación
+     - Contrastar las necesidades de búsqueda entre transcripciones con búsqueda textual, por metadatos, por idioma, semántica, embeddings, fragmentos, referencias temporales y RAG, y determinar si se localiza un fragmento sin generar una respuesta con un LLM
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`capacidades </analysis/capabilities>`, §15.3; :doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, §9 (con un experimento aislado que localiza un segmento sin LLM)
+     - —
+   * - I142-127
+     - 1.4.2, §127; reiterada con cambio de alcance en §128 a §130
+     - Obligación
+     - Recuperar los contratos de Segment, Revision y Execution Target (significado, identidad, responsabilidad, perspectiva, relaciones, cardinalidades, invariantes, restricciones y preguntas), distinguiendo las segmentaciones con identidad persistente, la revisión de un producto frente a versión de modelo y nueva ejecución, y si Execution Target es dominio o soporte, sin convertir conceptos tecnológicos en conceptos de negocio ni Execution Target en un servidor obligatorio
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`modelo conceptual </analysis/domain-model>`, §2.11 a §2.14 y §11: DC-26 a DC-28 precisados sin cambio de estado; Q18 nueva
+     - —
+   * - I142-131
+     - 1.4.2, §131
+     - Obligación
+     - Recuperar el fundamento del descarte de Workflow y Attempt y reconsiderarlo solo con evidencia nueva, determinando si las necesidades se satisfacen con los conceptos existentes, sin reabrirlos por similitud
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`modelo conceptual </analysis/domain-model>`, §2.15: descartes preservados con la evidencia de SmolChat y de las actividades repetibles
+     - —
+   * - I142-132
+     - 1.4.2, §132
+     - Obligación
+     - Recuperar Q9 a Q17 desde sus autoridades con texto exacto, contexto, conceptos, necesidades, capacidades, UC, alternativas, evidencia existente y nueva, restricciones, consecuencias, recomendación, actividades condicionadas y autoridad de aprobación, priorizando Q9, Q11 y Q13, resolviendo las sustentadas por decisiones vigentes y preparando las demás
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`modelo conceptual </analysis/domain-model>`, §9.1 y §9.2: Q9 a Q18 con los catorce elementos; Q11 y Q13 resueltas en parte por decisiones y reglas vigentes; ninguna se cierra
+     - —
+   * - I142-133
+     - 1.4.2, §133; reiterada con cambio de alcance en §134 a §142
+     - Obligación
+     - Recuperar e investigar D141-01 a D141-09 y preparar recomendaciones fundamentadas con la evaluación específica de cada una (consumo multilingüe, subtítulos, preservación del original, motor único, clonación de voz, licencias de modelos, corpus y cualificación, modelo conceptual y Opal), relacionando las cuestiones resueltas por decisiones vigentes, sin registrar recomendaciones como decisiones aprobadas ni volver a pedir una decisión ya aprobada
+     - Planificación
+     - ``SATISFIED``
+     - :doc:`plan de continuidad </project-management/continuity-plan>`, §15.1 (``b89ecd6``): nueve decisiones preparadas y ninguna aprobada; relaciones con decisiones vigentes no registradas en la 1.4.1 (BR-53 y D-22 con D141-03; D-24 con D141-06); cambios de recomendación con su fundamento (D141-01, D141-03, D141-05, D141-06, D141-08); licencias de NLLB, Sortformer y OmniVoice por revisión; Opal identificado como candidato con su disposición (:doc:`reproducción multilingüe </knowledge-base/research/multimedia-playback-analysis>`, §14.9)
+     - —
+   * - I142-143
+     - 1.4.2, §143
+     - Obligación
+     - Preparar cada decisión en las autoridades existentes con sus dieciséis elementos (pregunta, contexto, necesidad, alternativas, evidencia, restricciones, ventajas, desventajas, riesgos, consecuencias funcionales, conceptuales y técnicas, reversibilidad, actividades condicionadas, recomendación y autoridad), sin decisiones genéricas
+     - Planificación
+     - ``SATISFIED``
+     - :doc:`plan de continuidad </project-management/continuity-plan>`, §15.1: una tabla de dieciséis filas por decisión y dieciséis actividades condicionadas registradas
+     - —
+   * - I142-144
+     - 1.4.2, §144
+     - Obligación
+     - Verificar de forma independiente las licencias de OGAM, SmolChat, VoiceBlueprintPro, llama.cpp, GGML, whisper.cpp, Moonshine, ``cpu_features``, *bindings*, bibliotecas nativas, modelos, pesos y artefactos distribuidos, sin extender las licencias principales a dependencias y modelos
+     - Investigación externa
+     - ``SATISFIED``
+     - :doc:`Off Grid AI </knowledge-base/research/off-grid-ai-analysis>`, §13 (MIT del repositorio frente a paquetes AGPL-3.0-only, escritorio AGPL-3.0 y binarios sin licencia declarada); :doc:`SmolChat-Android </knowledge-base/research/smolchat-android-analysis>`, §21 (Apache-2.0 y MIT por componente); :doc:`procesamiento de voz </knowledge-base/research/speech-processing-analysis>`, §2 y §6.2 (Moonshine por modelo; whisper.cpp MIT); :doc:`análisis de VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>` sin cambio (AGPL-3.0-only); modelos por revisión en :doc:`plan de continuidad </project-management/continuity-plan>`, §15.1 (D141-06)
+     - —
+   * - I142-145
+     - 1.4.2, §145
+     - Restricción
+     - Distinguir investigación, comprensión contractual, reutilización conceptual, incorporación de código, integración como biblioteca, proceso independiente, distribución e implementación propia; no copiar código de productos externos a ehangor durante la 1.4.2 y buscar modalidades permitidas en lugar de abandonar una necesidad por su licencia
+     - Investigación externa
+     - ``SATISFIED``
+     - Ningún archivo fuera de ``doc/`` en ``3a96c90..dd03102`` (I142-05); las investigaciones citan rutas, líneas y símbolos sin copiar código; las licencias restrictivas se tratan por modalidad (modelos de Moonshine no comerciales investigables y no aplicables al producto mientras D141-06 no diga otra cosa: :doc:`procesamiento de voz </knowledge-base/research/speech-processing-analysis>`, §15; distribución sin pesos no comerciales: :doc:`plan de continuidad </project-management/continuity-plan>`, §15.1, D141-06). Evaluada sobre ``dd03102``; se recomprueba en la configuración publicada (I142-173).
+     - —
+   * - I142-146
+     - 1.4.2, §146
+     - Restricción
+     - Sin Thyrox como *provider* ni dependencias, contratos obligatorios, servicios, infraestructura o código de Thyrox sin autorización en ehangor (AC-04)
+     - Thyrox
+     - ``SATISFIED``
+     - ``pyproject.toml`` y ``uv.lock`` sin cambios y ningún archivo fuera de ``doc/`` en ``3a96c90..dd03102``; ninguna investigación de la 1.4.2 usa Thyrox. Evaluada sobre ``dd03102``; se recomprueba en la configuración publicada (I142-173).
+     - —
+   * - I142-147
+     - 1.4.2, §147
+     - Obligación
+     - Investigar la privacidad y seguridad de la inferencia local y remota, telemetría, transferencia, exposición de servidores, identidad y autorización de dispositivos, cifrado, eliminación, consentimiento, procedencia e integridad de modelos y artefactos, datos sensibles y referencias vocales, sin declarar privacidad garantizada por ser local
+     - Negocio y producto
+     - ``SATISFIED``
+     - :doc:`ejecución vinculada </knowledge-base/research/linked-device-execution-analysis>`, §7 y §11 (servidores, credenciales en claro en la red local en OGAM, autorización y revocación); integridad y procedencia de artefactos en :doc:`adquisición de artefactos </knowledge-base/research/model-artifact-acquisition-analysis>`, §2 y §6; firma y verificación de Engine Packs en :doc:`Off Grid AI </knowledge-base/research/off-grid-ai-analysis>`, §10; referencias vocales y consentimiento en :doc:`plan de continuidad </project-management/continuity-plan>`, §15.1 (D141-05)
+     - —
+   * - I142-148a
+     - 1.4.2, §148
+     - Obligación
+     - Usar agentes y subagentes en VM-a753 para investigación, inspección, comparación, experimentación aislada, documentación y auditoría (AC-02, confirmada por la 1.4.2)
+     - Agentes
+     - ``SATISFIED``
+     - :doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.4.2, Coordinación: diez frentes en la primera ola (``ws/ogam-platform`` a ``ws/domain``) y, en la segunda, cobertura, decisiones, inventario y obligaciones; doce fusiones en ``3a96c90..dd03102``
+     - —
+   * - I142-148b
+     - 1.4.2, §148
+     - Restricción
+     - La autorización corresponde exclusivamente a VM-a753 (AC-02)
+     - Agentes
+     - ``NOT_VERIFIED``
+     - Indicio, no prueba: los commits de ``3a96c90..dd03102`` y los hallazgos de los frentes proceden de esta VM
+     - Evidencia insuficiente: un uso en otro entorno no deja rastro en este repositorio
+   * - I142-149
+     - 1.4.2, §149
+     - Obligación
+     - Distribuir los frentes A a Q agrupando responsabilidades y evitando duplicaciones, sin un agente por frente
+     - Agentes
+     - ``SATISFIED``
+     - Catorce frentes de agentes para diecisiete frentes de la instrucción: OGAM en dos (plataforma; residencia y memoria) más adquisición, voz, búsqueda y dispositivos vinculados agrupando partes de B a I; cobertura y decisiones en la segunda ola sobre lo integrado (:doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.4.2); las contradicciones entre frentes se resolvieron en un solo lugar (:doc:`inferencia local </knowledge-base/research/on-device-inference-analysis>`, §19.2). La auditoría independiente (frente Q) está pendiente (I142-163). Evaluada sobre ``dd03102``; se recomprueba en la configuración publicada (I142-173).
+     - —
+   * - I142-150
+     - 1.4.2, §150
+     - Obligación
+     - Cada agente preserva progresivamente referencia, revisión, ubicación, símbolos, contratos, hallazgos, evidencia, pruebas, restricciones, evaluación, disposición, preguntas y estado, sin dejarlos solo en su contexto, con los mecanismos existentes y sin un sistema de persistencia nuevo
+     - Agentes
+     - ``SATISFIED``
+     - Archivos de hallazgos por agente fuera del repositorio, actualizados por hitos, con el procedimiento de la :doc:`coordinación de agentes </project-management/agent-coordination>`, §7; su contenido con autoridad está en las investigaciones integradas y las propuestas para autoridades ajenas se entregan como «propuestas integrables»; ningún mecanismo nuevo (I142-155)
+     - —
+   * - I142-151a
+     - 1.4.2, §151
+     - Obligación
+     - Recuperar el incumplimiento I141-124b e investigar su causa, responsabilidades, autoridades afectadas, comportamiento de los agentes y medidas correctivas y preventivas, sin declararlo resuelto porque exista una regla documental
+     - Agentes
+     - ``SATISFIED``
+     - Registro I141-124b de la tabla de incumplimientos (§5.3) con causa, alcance, evidencia (22 commits de la vista generada en ``37c76d4..a9ff759``), acción correctiva y preventiva (coordinación de agentes, §5); sigue «Abierto» y ``NONCOMPLIANT`` en ``dd03102``; la regla preventiva rige el reparto de la 1.4.2 (:doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.4.2, Coordinación). La eficacia y las reincidencias se evalúan en I142-151b. Evaluada sobre ``dd03102``; se recomprueba en la configuración publicada (I142-173).
+     - —
+   * - I142-152
+     - 1.4.2, §152
+     - Restricción
+     - Identificar qué autoridades compartidas son fuentes y cuáles vistas generadas (CSV y vista de disposición, índices, inventario, matrices, registros de obligaciones y de ejecución, trazabilidad) y no permitir modificaciones concurrentes no coordinadas
+     - Agentes
+     - ``SATISFIED``
+     - Contexto de los frentes: CSV, vista de disposición, índices, inventario, matriz, registro de ejecuciones, continuidad y riesgos prohibidos en sus commits salvo delegación exclusiva; la comprobación de cada fusión no encuentra archivos prohibidos tocados salvo el plan de continuidad por su único delegado (``b89ecd6``); ``git log 3a96c90..dd03102`` de esos archivos: solo ``24ef86f`` y ``f797d18`` de la coordinación y ``b89ecd6``. Evaluada sobre ``dd03102``; se recomprueba en la configuración publicada (I142-173).
+     - —
+   * - I142-153
+     - 1.4.2, §153
+     - Obligación
+     - Establecer responsabilidades explícitas de agentes y coordinador antes de distribuir el trabajo, sin que cada agente regenere vistas compartidas: la regeneración la hace el coordinador en puntos de integración justificados, tras consolidar las fuentes
+     - Agentes
+     - ``SATISFIED``
+     - :doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.4.2, Coordinación (``24ef86f``, antes de la primera fusión): los frentes entregan propuestas y la coordinación las aplica con una regeneración por punto de integración; en ``3a96c90..dd03102`` la vista de disposición cambia en un solo commit, de la coordinación (``f797d18``), y ninguna rama ``ws/*`` tiene commits propios sobre la vista, el CSV ni el índice. Evaluada sobre ``dd03102``; se recomprueba en la configuración publicada (I142-173).
+     - —
+   * - I142-151b
+     - 1.4.2, §151; reiterada con cambio de alcance en §154
+     - Actividad
+     - Investigar la eficacia y las reincidencias de la medida preventiva de I141-124b reuniendo durante la ejecución su evidencia (regeneraciones necesarias y realizadas, quién y por qué, duplicadas, conflictos evitables y reincidencias), distinguiendo cambios de fuentes de regeneraciones de vistas, y ante una reincidencia identificar su causa, corregir el mecanismo, verificar de nuevo y preservar el incumplimiento, sin borrar el registro histórico ni cerrarlo retrospectivamente
+     - Agentes
+     - ``PENDING``
+     - En ``dd03102``: una regeneración de la vista de disposición, por la coordinación (``f797d18``, ocho filas de seis documentos y un diagrama de la primera ola); ningún frente commiteó la vista, el CSV ni el índice; la segunda integración aún debe añadir las filas de ``speech-processing-analysis.rst`` y ``asr-cpu-comparison.json``, sin las cuales el gate ``docs`` falla en ``dd03102`` (``missing row``); I141-124b sigue abierto
+     - Pendiente de la instrucción actual: se completa al cierre con el recuento final de regeneraciones necesarias y realizadas y la auditoría de coordinación (I142-167); hasta entonces I141-124b no cambia de resolución
+   * - I142-155
+     - 1.4.2, §155; reiterada con cambio de alcance en §159
+     - Restricción
+     - No implementar otro coordinador, registro de agentes, sistema de *claims*, generador documental, framework de investigación ni mecanismo de sincronización, ni convertir ``ehangor/scripts/`` en utilerías de documentación o administración de la ejecución; corregir el uso de los mecanismos existentes
+     - Herramientas de ingeniería
+     - ``SATISFIED``
+     - ``git diff --stat 3a96c90 dd03102 -- tools scripts ehangor``: vacío; los frentes usan ``run_checks``, ``render_diagrams``, ``check_links`` y ``document_disposition`` existentes; los guiones de los experimentos viven en ``/tmp/exp142`` con su SHA-256 (:download:`asr-cpu-comparison.json <../quality/experiments/asr-cpu-comparison.json>`). Evaluada sobre ``dd03102``; se recomprueba en la configuración publicada (I142-173).
+     - —
+   * - I142-156
+     - 1.4.2, §156
+     - Obligación
+     - Cobertura individual de los 75 grupos temáticos (bloques A a F) con su disposición, sin que representen agentes, documentos ni tareas obligatorias
+     - Planificación
+     - ``PENDING``
+     - En ``dd03102``: cada grupo de los bloques B a E tiene una sección de investigación o autoridad con su apartado de la instrucción (I142-17 a I142-143); los de recuperación y consolidación dependen del cierre
+     - Pendiente de la instrucción actual: la tabla de cobertura de los 75 grupos con su autoridad y disposición la consolida la coordinación al cierre en el plan de continuidad (como §14.5 para la 1.4.1)
+   * - I142-157
+     - 1.4.2, §157
+     - Restricción
+     - Recuperar las autoridades vigentes de ``doc/`` y consolidar en ellas, sin autoridades paralelas
+     - Arquitectura documental
+     - ``SATISFIED``
+     - Siete investigaciones nuevas en ``doc/knowledge-base/research/`` por responsabilidades no cubiertas (Off Grid AI, residencia, adquisición, SmolChat, ejecución vinculada, búsqueda, voz) y el resto en secciones nuevas de autoridades existentes: comparación integral en :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`, §14; matriz diferencial en :doc:`inferencia local </knowledge-base/research/on-device-inference-analysis>`, §19; conceptos y preguntas en :doc:`modelo conceptual </analysis/domain-model>`; candidatos en :doc:`trazabilidad </requirements/traceability>`, §13; decisiones en :doc:`plan de continuidad </project-management/continuity-plan>`, §15.1. Evaluada sobre ``dd03102``; se recomprueba en la configuración publicada (I142-173).
+     - —
+   * - I142-158
+     - 1.4.2, §158
+     - Restricción
+     - Preservar Sphinx, ``doc/``, RST, PlantUML, referencias cruzadas, índices, identidades y nombres semánticos y permanentes, sin MyST, Mermaid, mecanismos de migración retirados, representaciones accidentales ni nombres con la versión de la instrucción
+     - Arquitectura documental
+     - ``SATISFIED``
+     - Archivos nuevos de ``3a96c90..dd03102`` en RST con nombres semánticos (``off-grid-ai-analysis.rst``, ``model-residency-and-memory-analysis.rst``, ``model-artifact-acquisition-analysis.rst``, ``smolchat-android-analysis.rst``, ``linked-device-execution-analysis.rst``, ``search-and-retrieval-analysis.rst``, ``speech-processing-analysis.rst``), el diagrama en PlantUML con su SVG generado y la evidencia ``asr-cpu-comparison.json``; ninguno contiene ``1-4-2``; ninguna directiva Mermaid ni MyST añadida; ``check_links`` sin enlaces rotos en ``dd03102``. Evaluada sobre ``dd03102``; se recomprueba en la configuración publicada (I142-173).
+     - —
+   * - I142-160
+     - 1.4.2, §160
+     - Obligación
+     - Integrar los productos de conocimiento esperados donde resulte pertinente, sin un documento independiente por producto
+     - Productos de trabajo
+     - ``SATISFIED``
+     - OGAM en :doc:`Off Grid AI </knowledge-base/research/off-grid-ai-analysis>`; SmolChat en :doc:`SmolChat-Android </knowledge-base/research/smolchat-android-analysis>`; comparación en :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`, §14; matriz de responsabilidades en :doc:`inferencia local </knowledge-base/research/on-device-inference-analysis>`, §19; memoria y residencia en :doc:`residencia y memoria </knowledge-base/research/model-residency-and-memory-analysis>`; JNI en :doc:`SmolChat-Android </knowledge-base/research/smolchat-android-analysis>`, §17 y :doc:`análisis de VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>`, §10.3; matriz de construcción en :doc:`organización multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §16.3; ASR en :doc:`procesamiento de voz </knowledge-base/research/speech-processing-analysis>`; metodología y corpus en :doc:`cualificación de inferencia </knowledge-base/research/inference-qualification-analysis>`, §15 a §24; reproducción en :doc:`reproducción multilingüe </knowledge-base/research/multimedia-playback-analysis>`, §14; reconciliación conceptual en :doc:`modelo conceptual </analysis/domain-model>`, §2.11 a §2.15; decisiones y licencias de modelos en :doc:`plan de continuidad </project-management/continuity-plan>`, §15.1. La evidencia de coordinación y la frontera dependen del cierre (I142-151b e I142-187a)
+     - —
+   * - I142-161
+     - 1.4.2, §161
+     - Obligación
+     - Registrar cada hallazgo significativo con referencia, revisión, ubicación, símbolo, descripción, comportamiento, evidencia, restricción, alternativas, aplicabilidad, necesidad, cobertura, disposición y autoridad, identificando lo no aplicable y sin convertir hallazgos en requisitos
+     - Aplicabilidad
+     - ``SATISFIED``
+     - Secciones de hallazgos y de lo no aplicable de cada investigación nueva (:doc:`Off Grid AI </knowledge-base/research/off-grid-ai-analysis>`, §14 y §15; :doc:`residencia y memoria </knowledge-base/research/model-residency-and-memory-analysis>`, §12 y §13; :doc:`adquisición de artefactos </knowledge-base/research/model-artifact-acquisition-analysis>`, §10 y §11; :doc:`SmolChat-Android </knowledge-base/research/smolchat-android-analysis>`, §22; :doc:`ejecución vinculada </knowledge-base/research/linked-device-execution-analysis>`, §12 y §13; :doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, §11; :doc:`procesamiento de voz </knowledge-base/research/speech-processing-analysis>`, §14 y §15) y de las ampliaciones (:doc:`reproducción multilingüe </knowledge-base/research/multimedia-playback-analysis>`, §14.10; :doc:`organización multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §16.7); ningún FR, UC ni BR nuevo (I142-05)
+     - —
+   * - I142-162
+     - 1.4.2, §162
+     - Obligación
+     - Clasificar con las disposiciones vigentes y, cuando la evidencia nueva contradiga una disposición anterior, preservar disposición anterior, evidencia, fundamento, impacto y nueva disposición
+     - Aplicabilidad
+     - ``SATISFIED``
+     - :doc:`inferencia local </knowledge-base/research/on-device-inference-analysis>`, §19.2 (§12.5 de la 1.4.1); :doc:`ejecución vinculada </knowledge-base/research/linked-device-execution-analysis>`, §12.3; :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`, §14.4; :doc:`reproducción multilingüe </knowledge-base/research/multimedia-playback-analysis>`, §14.10; :doc:`trazabilidad </requirements/traceability>`, §13.2; cambios de recomendación de D141-01, D141-03, D141-05, D141-06 y D141-08 con su fundamento (:doc:`plan de continuidad </project-management/continuity-plan>`, §15.1)
+     - —
+   * - I142-163
+     - 1.4.2, §163; reiterada con cambio de alcance en §164
+     - Actividad
+     - Auditoría independiente de la cobertura de OGAM y SmolChat contra el código correspondiente, no contra las declaraciones de los agentes, manteniendo diferenciadas las funcionalidades declaradas y las implementadas
+     - Verificación y evidencia
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: auditoría independiente sobre la configuración integrada, asentada en RUN-1.4.2
+   * - I142-165
+     - 1.4.2, §165
+     - Actividad
+     - Auditoría semántica (capacidades o requisitos no autorizados, conceptos impuestos, interpretaciones incorrectas, cobertura por similitud, arquitectura anticipada, dependencias, cualificación sin evidencia, falsa compatibilidad, licencias generalizadas, atribuciones incorrectas), corrigiendo las divergencias demostradas
+     - Verificación y evidencia
+     - ``PENDING``
+     - En ``dd03102``: divergencias conocidas por corregir: el plan de continuidad, §15.1 (D141-07), y la cualificación de inferencia, §23, dicen pendiente de integración la campaña ASR, ya integrada (``4889794``); la ejecución vinculada, §2.6, atribuye a OGAM el servidor local ``localApiServer`` que la 1.4.1 registró en PocketPal AI
+     - Pendiente de la instrucción actual: auditoría independiente sobre la configuración integrada y corrección de lo demostrado antes de publicar
+   * - I142-166
+     - 1.4.2, §166
+     - Actividad
+     - Auditoría individual de D141-01 a D141-09 y Q9 a Q17 (alternativas, evidencia, recomendaciones, impacto, autoridad, actividades condicionadas), sin declarar resuelta una decisión por existir una recomendación
+     - Verificación y evidencia
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: auditoría independiente sobre la configuración integrada
+   * - I142-167
+     - 1.4.2, §167
+     - Actividad
+     - Auditoría de coordinación (distribución, persistencia, exclusividad sobre autoridades, regeneraciones justificadas y duplicadas, conflictos, integración, eficacia de las medidas preventivas) que determine si la ejecución mejora respecto de I141-124b, con el veredicto histórico y la evidencia actual por separado
+     - Agentes
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: auditoría independiente al cierre, con la evidencia de I142-151b
+   * - I142-169
+     - 1.4.2, §169
+     - Actividad
+     - Verificación técnica con los siete mecanismos vigentes, sin desactivarlos ni modificar pruebas para ocultar errores, corrigiendo las regresiones y distinguiendo errores preexistentes, restricciones externas y errores nuevos
+     - Gates
+     - ``PENDING``
+     - En ``dd03102``: format, lint, types, architecture y requirements en código 0; ``docs`` falla por las dos filas de disposición no integradas (I142-151b) y ``tests`` no se ejecuta por parada en el primer error
+     - Pendiente de la instrucción actual: siete verificaciones sobre la configuración final con árbol limpio, con su registro
+   * - I142-170
+     - 1.4.2, §170
+     - Actividad
+     - Verificación documental (Sphinx, advertencias, referencias, índices, identidades, tablas, PlantUML, integridad de autoridades, trazabilidad, inventario, disposición de referencias, sin duplicaciones) sin convertirla en un proyecto de infraestructura
+     - Sphinx
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: gate ``docs`` y comprobación del inventario y de la disposición sobre la configuración final
+   * - I142-171
+     - 1.4.2, §171
+     - Restricción
+     - La configuración resultante no depende de clones de ``/tmp/``, entornos experimentales, componentes privados, modelos descargados, Thyrox, kaupamex-docs ni referencias metodológicas no distribuidas, y la documentación conserva el conocimiento aunque desaparezcan
+     - Dependencias externas
+     - ``PENDING``
+     - En ``dd03102``: ningún cambio fuera de ``doc/``; las investigaciones conservan commit, ruta, línea y símbolo de lo citado y la evidencia experimental tiene procedencia y SHA-256 (:download:`asr-cpu-comparison.json <../quality/experiments/asr-cpu-comparison.json>`)
+     - Pendiente de la instrucción actual: verificación sobre la configuración final con las referencias temporales ocultas
+   * - I142-172a
+     - 1.4.2, §172
+     - Restricción
+     - Commits coherentes con las convenciones Git vigentes y responsabilidades preservadas, sin *force push*, operaciones destructivas, alteración injustificada de la autoría ni reescritura del trabajo publicado
+     - Gestión de configuración
+     - ``SATISFIED``
+     - 35 commits en ``3a96c90..dd03102`` (23 y 12 fusiones) con autor Nestor Monroy y *committer* jcg-admin y sin *trailers* (``git log --format``); asuntos de hasta 50 caracteres validados por ``commit-msg``; un frente por rama y las autoridades compartidas en commits de la coordinación; ``3a96c90`` es antecesor. Evaluada sobre ``dd03102``; se recomprueba en la configuración publicada (I142-173).
+     - —
+   * - I142-172b
+     - 1.4.2, §172
+     - Restricción
+     - Sin ``--no-verify`` en ninguna operación de la ejecución
+     - Gestión de configuración
+     - ``NOT_VERIFIED``
+     - Indicio, no prueba: los 35 commits de ``3a96c90..dd03102`` cumplen las reglas del validador y la prohibición, extendida a clones desechables y simulaciones, figura en el contexto común de cada frente
+     - Evidencia insuficiente: omitir los hooks no deja rastro en Git
+   * - I142-172c
+     - 1.4.2, §172
+     - Actividad
+     - Integrar los resultados verificados en ``develop``
+     - Publicación
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: integración de la rama de trabajo verificada en ``develop`` con el procedimiento vigente
+   * - I142-172d
+     - 1.4.2, §172
+     - Restricción
+     - No hacer merge a ``main`` como consecuencia automática de la instrucción
+     - Publicación
+     - ``SATISFIED``
+     - ``main`` = ``origin/main`` = ``2409ffe`` (:doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.4.2). Evaluada sobre ``dd03102``; se recomprueba en la configuración publicada (I142-173).
+     - —
+   * - I142-173
+     - 1.4.2, §173
+     - Actividad
+     - Publicar la configuración integrada comprobando HEAD local y remoto, coincidencia de referencias, verificaciones, árbol, *stash*, *worktrees*, ramas, evidencia y frontera, sin declarar publicada una configuración no comprobada en el remoto y preservando el trabajo ante una restricción real
+     - Publicación
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: publicación y comprobación remota al cierre
+   * - I142-174
+     - 1.4.2, §174; reiterada con cambio de alcance en §175 a §178
+     - Entregable
+     - Métricas iniciales y finales de investigación, cobertura (con las diferencias respecto de la 1.4.1), experimentales, de decisiones y de coordinación, solo con valores obtenidos, sin el crecimiento de archivos como sustituto de calidad ni confundir preparación con aprobación o una instrucción documental con una conducta corregida
+     - Condiciones de cierre
+     - ``PENDING``
+     - En ``dd03102``: métricas parciales en las autoridades: cobertura (:doc:`inferencia local </knowledge-base/research/on-device-inference-analysis>`, §19.7), experimentales (:download:`asr-cpu-comparison.json <../quality/experiments/asr-cpu-comparison.json>`; :doc:`procesamiento de voz </knowledge-base/research/speech-processing-analysis>`, §12), dominio (:doc:`modelo conceptual </analysis/domain-model>`, §11) y decisiones (:doc:`plan de continuidad </project-management/continuity-plan>`, §15.1)
+     - Pendiente de la instrucción actual: se consolidan al cierre con las de investigación, referencias y coordinación
+   * - I142-187a
+     - 1.4.2, §187; reiterada con cambio de alcance en §189
+     - Actividad
+     - Identificar la frontera concreta para la reconciliación semántica de requisitos (necesidades, capacidades, UC, requisitos, reglas, SUP, conceptos, relaciones, cardinalidades, invariantes, preguntas, decisiones, criterios, restricciones, evidencia, alternativas y actividades independientes) con conocimiento suficiente para que otro responsable continúe sin el contexto de un agente
+     - Planificación
+     - ``PENDING``
+     - En ``dd03102``: insumos en :doc:`trazabilidad </requirements/traceability>`, §13.4, :doc:`modelo conceptual </analysis/domain-model>`, §9 y §11, :doc:`inferencia local </knowledge-base/research/on-device-inference-analysis>`, §19 y :doc:`plan de continuidad </project-management/continuity-plan>`, §15.1
+     - Pendiente de la instrucción actual: la frontera la completa la coordinación al cierre en el plan de continuidad, §15
+   * - I142-187b
+     - 1.4.2, §187
+     - Restricción
+     - No iniciar anticipadamente la reconciliación integral de la 1.5.0
+     - Planificación
+     - ``SATISFIED``
+     - Sin ramas, commits ni autoridades de la 1.5.0 en ``3a96c90..dd03102``; ningún FR, UC ni BR cambia (I142-05). Evaluada sobre ``dd03102``; se recomprueba en la configuración publicada (I142-173).
+     - —
+   * - I142-188
+     - 1.4.2, §188
+     - Actividad
+     - Clasificar los pendientes (decisión, hardware, acceso externo, cualificación, reconciliación semántica, arquitectura posterior, no aplicable, resoluble ahora) y ejecutar lo resoluble antes de finalizar, sin transferir actividades ejecutables
+     - Planificación
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: clasificación al cierre en el plan de continuidad, §15
+   * - I142-190
+     - 1.4.2, §190
+     - Entregable
+     - Respuesta final con las secciones A a M (identidad, recuperación, OGAM, SmolChat, cobertura, cualificación, producto, dominio, decisiones, coordinación, auditoría, verificación y continuidad), comprobable en las autoridades persistentes
+     - Condiciones de cierre
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: respuesta de cierre de la 1.4.2
+   * - I142-191
+     - 1.4.2, §191
+     - Criterio
+     - Veredicto integral con las categorías vigentes, distinguiendo completado, completado con restricciones, parcial, incumplimientos, diferido y no verificado, sin declarar cumplimiento integral con obligaciones sin evidencia ni bloqueo general por actividades individuales
+     - Condiciones de cierre
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: veredicto de la respuesta de cierre
+
 .. compliance-obligations:end
 
 4.1 Correspondencia de los apartados sin fila propia
@@ -9807,6 +10649,506 @@ Los tratamientos «Reiterada» se revisaron uno a uno en la 1.2.1 (§91) contra 
      - Prohibición de finalización prematura
      - Reiterada con cambio de alcance
      - I141-01b
+   * - I142-02
+     - 1.4.2, §2
+     - Objetivo general
+     - Sin obligación propia: contexto
+     - Los catorce objetivos se desarrollan en las Partes IV a XXXII (I142-17 a I142-187a); sin implementación de la arquitectura técnica → I142-05
+   * - I142-03
+     - 1.4.2, §3
+     - Dirección del producto
+     - Sin obligación propia: contexto
+     - Sin IA donde no hace falta → I142-04; las actividades del producto se contrastan en I142-85, I142-113, I142-126 e I142-133
+   * - I142-15
+     - 1.4.2, §15
+     - Investigación diferencial
+     - Reiterada con cambio de alcance
+     - I142-01 (las ocho determinaciones por hallazgo se registran con la misma evidencia)
+   * - I142-18
+     - 1.4.2, §18
+     - Organización del producto
+     - Reiterada con cambio de alcance
+     - I142-17 (aspecto de la investigación de OGAM, con su sección propia en el análisis)
+   * - I142-19
+     - 1.4.2, §19
+     - Paquetes compartidos
+     - Reiterada con cambio de alcance
+     - I142-17 (aspecto de la investigación de OGAM, con su sección propia en el análisis)
+   * - I142-20
+     - 1.4.2, §20
+     - Aplicación de escritorio
+     - Reiterada con cambio de alcance
+     - I142-17 (aspecto de la investigación de OGAM, con su sección propia en el análisis)
+   * - I142-21
+     - 1.4.2, §21
+     - Construcción y dependencias privadas
+     - Reiterada en parte
+     - Investigación de la construcción y las dependencias privadas → I142-17; lo nuevo es I142-21
+   * - I142-24
+     - 1.4.2, §24
+     - Políticas de residencia
+     - Reiterada con cambio de alcance
+     - I142-22 (aspecto de la residencia de OGAM, con su sección propia en el análisis)
+   * - I142-25
+     - 1.4.2, §25
+     - Memory Budget
+     - Reiterada con cambio de alcance
+     - I142-22 (aspecto de la residencia de OGAM, con su sección propia en el análisis)
+   * - I142-26
+     - 1.4.2, §26
+     - Clasificación de memoria
+     - Reiterada con cambio de alcance
+     - I142-22 (aspecto de la residencia de OGAM, con su sección propia en el análisis)
+   * - I142-27
+     - 1.4.2, §27
+     - Memory Mapping y presión de memoria
+     - Reiterada con cambio de alcance
+     - I142-22 (aspecto de la residencia de OGAM, con su sección propia en el análisis)
+   * - I142-28
+     - 1.4.2, §28
+     - Model Pinning y Model Eviction
+     - Reiterada con cambio de alcance
+     - I142-22 (aspecto de la residencia de OGAM, con su sección propia en el análisis)
+   * - I142-29
+     - 1.4.2, §29
+     - Co-residency
+     - Reiterada con cambio de alcance
+     - I142-22 (aspecto de la residencia de OGAM, con su sección propia en el análisis)
+   * - I142-30
+     - 1.4.2, §30
+     - Concurrencia y global FIFO lock
+     - Reiterada con cambio de alcance
+     - I142-22 (aspecto de la residencia de OGAM, con su sección propia en el análisis)
+   * - I142-31
+     - 1.4.2, §31
+     - Memory Pressure
+     - Reiterada con cambio de alcance
+     - I142-22 (aspecto de la residencia de OGAM, con su sección propia en el análisis)
+   * - I142-33
+     - 1.4.2, §33
+     - Hardware Acceleration Strategy
+     - Reiterada con cambio de alcance
+     - I142-32
+   * - I142-34
+     - 1.4.2, §34
+     - Capas de compatibilidad
+     - Reiterada con cambio de alcance
+     - I142-32
+   * - I142-35
+     - 1.4.2, §35
+     - NPU, Qualcomm Hexagon y QNN
+     - Reiterada con cambio de alcance
+     - I142-32
+   * - I142-36
+     - 1.4.2, §36
+     - Engine Packs
+     - Reiterada con cambio de alcance
+     - I142-32
+   * - I142-38
+     - 1.4.2, §38
+     - Catálogo Whisper
+     - Reiterada con cambio de alcance
+     - I142-37
+   * - I142-39
+     - 1.4.2, §39
+     - Qwen3-ASR
+     - Reiterada con cambio de alcance
+     - I142-37
+   * - I142-40
+     - 1.4.2, §40
+     - Fallback de ASR
+     - Reiterada con cambio de alcance
+     - I142-37
+   * - I142-41
+     - 1.4.2, §41
+     - Native Lane y seguridad de contextos
+     - Reiterada con cambio de alcance
+     - I142-37
+   * - I142-42
+     - 1.4.2, §42
+     - TTS Engine Interface
+     - Reiterada con cambio de alcance
+     - I142-37
+   * - I142-43
+     - 1.4.2, §43
+     - Voz conversacional frente a audio persistente
+     - Reiterada con cambio de alcance
+     - I142-37
+   * - I142-45
+     - 1.4.2, §45
+     - Embedding Lifecycle
+     - Reiterada con cambio de alcance
+     - I142-44
+   * - I142-46
+     - 1.4.2, §46
+     - Reconstrucción de índices
+     - Reiterada con cambio de alcance
+     - I142-44
+   * - I142-48
+     - 1.4.2, §48
+     - ModelDownloadService
+     - Reiterada con cambio de alcance
+     - I142-47
+   * - I142-49
+     - 1.4.2, §49
+     - Model Artifact Group
+     - Reiterada con cambio de alcance
+     - I142-47
+   * - I142-51
+     - 1.4.2, §51
+     - Artefactos incluidos en Git
+     - Reiterada con cambio de alcance
+     - I142-47
+   * - I142-53
+     - 1.4.2, §53
+     - Separación conceptual
+     - Reiterada con cambio de alcance
+     - I142-52
+   * - I142-54
+     - 1.4.2, §54
+     - Aplicabilidad al producto
+     - Reiterada con cambio de alcance
+     - I142-52
+   * - I142-56
+     - 1.4.2, §56
+     - Pruebas prioritarias
+     - Reiterada con cambio de alcance
+     - I142-55
+   * - I142-57
+     - 1.4.2, §57
+     - CI y desperdicios
+     - Reiterada con cambio de alcance
+     - I142-55
+   * - I142-59
+     - 1.4.2, §59
+     - Organización de módulos
+     - Reiterada con cambio de alcance
+     - I142-58
+   * - I142-60
+     - 1.4.2, §60
+     - Módulo smollm
+     - Reiterada con cambio de alcance
+     - I142-58
+   * - I142-61
+     - 1.4.2, §61
+     - Separación de artefactos
+     - Reiterada con cambio de alcance
+     - I142-58
+   * - I142-63
+     - 1.4.2, §63
+     - Responsabilidades de herramientas
+     - Reiterada con cambio de alcance
+     - I142-62
+   * - I142-64
+     - 1.4.2, §64
+     - ABI e ISA
+     - Reiterada con cambio de alcance
+     - I142-62
+   * - I142-65
+     - 1.4.2, §65
+     - Detección de instrucciones
+     - Reiterada con cambio de alcance
+     - I142-62
+   * - I142-66
+     - 1.4.2, §66
+     - Variantes de bibliotecas
+     - Reiterada con cambio de alcance
+     - I142-62
+   * - I142-67
+     - 1.4.2, §67
+     - Vulkan
+     - Reiterada con cambio de alcance
+     - I142-62
+   * - I142-69
+     - 1.4.2, §69
+     - API de inferencia
+     - Reiterada con cambio de alcance
+     - I142-68
+   * - I142-70
+     - 1.4.2, §70
+     - InferenceParams
+     - Reiterada con cambio de alcance
+     - I142-68
+   * - I142-71
+     - 1.4.2, §71
+     - GGUFReader
+     - Reiterada con cambio de alcance
+     - I142-68
+   * - I142-72
+     - 1.4.2, §72
+     - Memory Mapping y Memory Locking
+     - Reiterada con cambio de alcance
+     - I142-68
+   * - I142-73
+     - 1.4.2, §73
+     - Seguridad del ciclo de vida
+     - Reiterada con cambio de alcance
+     - I142-68
+   * - I142-74
+     - 1.4.2, §74
+     - Compatibilidad JNI
+     - Reiterada con cambio de alcance
+     - I142-68
+   * - I142-76
+     - 1.4.2, §76
+     - Contrato HTTP
+     - Reiterada con cambio de alcance
+     - I142-75
+   * - I142-77
+     - 1.4.2, §77
+     - Configuración del servidor
+     - Reiterada con cambio de alcance
+     - I142-75
+   * - I142-79
+     - 1.4.2, §79
+     - Android Foreground Services
+     - Reiterada con cambio de alcance
+     - I142-75
+   * - I142-80
+     - 1.4.2, §80
+     - El teléfono como proveedor de recursos
+     - Reiterada con cambio de alcance
+     - I142-75
+   * - I142-78
+     - 1.4.2, §78
+     - Seguridad
+     - Reiterada en parte
+     - Investigación de la seguridad del servidor → I142-75; lo nuevo es I142-78
+   * - I142-82
+     - 1.4.2, §82
+     - Dictado frente a transcripción multimedia
+     - Reiterada con cambio de alcance
+     - I142-81
+   * - I142-84
+     - 1.4.2, §84
+     - Descarga y registro de modelos
+     - Reiterada con cambio de alcance
+     - I142-83
+   * - I142-86
+     - 1.4.2, §86
+     - Aplicabilidad a actividades repetibles
+     - Reiterada con cambio de alcance
+     - I142-85 (sin motor de *workflows*: también I142-05)
+   * - I142-89
+     - 1.4.2, §89
+     - Investigación de flags ARM
+     - Reiterada con cambio de alcance
+     - I142-88
+   * - I142-90
+     - 1.4.2, §90
+     - Pruebas instrumentadas
+     - Reiterada con cambio de alcance
+     - I142-88
+   * - I142-93
+     - 1.4.2, §93
+     - OGAM frente a SmolChat
+     - Reiterada con cambio de alcance
+     - I142-92
+   * - I142-95
+     - 1.4.2, §95
+     - Separación de responsabilidades
+     - Reiterada con cambio de alcance
+     - I142-94
+   * - I142-98
+     - 1.4.2, §98
+     - Criterio de cobertura
+     - Reiterada con cambio de alcance
+     - I142-97
+   * - I142-101
+     - 1.4.2, §101
+     - Interpretación diferencial
+     - Reiterada con cambio de alcance
+     - I142-100
+   * - I142-104
+     - 1.4.2, §104
+     - Métricas ASR
+     - Reiterada con cambio de alcance
+     - I142-103
+   * - I142-105
+     - 1.4.2, §105
+     - Segmentación de contenido extenso
+     - Reiterada con cambio de alcance
+     - I142-103
+   * - I142-109
+     - 1.4.2, §109
+     - Contenido técnico
+     - Reiterada con cambio de alcance
+     - I142-108
+   * - I142-114
+     - 1.4.2, §114
+     - Alcance objetivo frente a secuencia de implementación
+     - Reiterada con cambio de alcance
+     - I142-113
+   * - I142-115
+     - 1.4.2, §115
+     - Escenario de reproducción multilingüe
+     - Reiterada con cambio de alcance
+     - I142-113
+   * - I142-117
+     - 1.4.2, §117
+     - Multiplexación y reproducción
+     - Reiterada con cambio de alcance
+     - I142-116
+   * - I142-121
+     - 1.4.2, §121
+     - Interpretaciones que deben contrastarse
+     - Reiterada con cambio de alcance
+     - I142-120
+   * - I142-128
+     - 1.4.2, §128
+     - Segment
+     - Reiterada con cambio de alcance
+     - I142-127
+   * - I142-129
+     - 1.4.2, §129
+     - Revision
+     - Reiterada con cambio de alcance
+     - I142-127
+   * - I142-130
+     - 1.4.2, §130
+     - Execution Target
+     - Reiterada con cambio de alcance
+     - I142-127
+   * - I142-134
+     - 1.4.2, §134
+     - D141-01 — Consumo multilingüe
+     - Reiterada con cambio de alcance
+     - I142-133 (evaluación específica de cada decisión, con su bloque propio en el plan de continuidad, §15.1)
+   * - I142-135
+     - 1.4.2, §135
+     - D141-02 — Subtítulos
+     - Reiterada con cambio de alcance
+     - I142-133 (evaluación específica de cada decisión, con su bloque propio en el plan de continuidad, §15.1)
+   * - I142-136
+     - 1.4.2, §136
+     - D141-03 — Preservación del original
+     - Reiterada con cambio de alcance
+     - I142-133 (evaluación específica de cada decisión, con su bloque propio en el plan de continuidad, §15.1)
+   * - I142-137
+     - 1.4.2, §137
+     - D141-04 — Motor único multiplataforma
+     - Reiterada con cambio de alcance
+     - I142-133 (evaluación específica de cada decisión, con su bloque propio en el plan de continuidad, §15.1)
+   * - I142-138
+     - 1.4.2, §138
+     - D141-05 — Clonación de voz
+     - Reiterada con cambio de alcance
+     - I142-133 (evaluación específica de cada decisión, con su bloque propio en el plan de continuidad, §15.1)
+   * - I142-139
+     - 1.4.2, §139
+     - D141-06 — Licencias de modelos
+     - Reiterada con cambio de alcance
+     - I142-133 (evaluación específica de cada decisión, con su bloque propio en el plan de continuidad, §15.1)
+   * - I142-140
+     - 1.4.2, §140
+     - D141-07 — Corpus y cualificación
+     - Reiterada con cambio de alcance
+     - I142-133 (evaluación específica de cada decisión, con su bloque propio en el plan de continuidad, §15.1)
+   * - I142-141
+     - 1.4.2, §141
+     - D141-08 — Modelo conceptual
+     - Reiterada con cambio de alcance
+     - I142-133 (evaluación específica de cada decisión, con su bloque propio en el plan de continuidad, §15.1)
+   * - I142-142
+     - 1.4.2, §142
+     - D141-09 — Opal
+     - Reiterada con cambio de alcance
+     - I142-133 (evaluación específica de cada decisión, con su bloque propio en el plan de continuidad, §15.1)
+   * - I142-147
+     - 1.4.2, §147
+     - Privacidad y seguridad
+     - Reiterada en parte
+     - No exponer servicios experimentales ni información del usuario → I142-78; lo nuevo es I142-147
+   * - I142-154
+     - 1.4.2, §154
+     - Verificación de eficacia
+     - Reiterada con cambio de alcance
+     - I142-151b (recuento de regeneraciones necesarias y realizadas, autores, motivos, duplicados, conflictos y reincidencias)
+   * - I142-159
+     - 1.4.2, §159
+     - Separación de responsabilidades
+     - Reiterada con cambio de alcance
+     - I142-155
+   * - I142-164
+     - 1.4.2, §164
+     - Auditoría de SmolChat
+     - Reiterada con cambio de alcance
+     - I142-163
+   * - I142-168
+     - 1.4.2, §168
+     - Auditoría de alcance
+     - Reiterada con cambio de alcance
+     - I142-05 (sin implementación anticipada; experimentos aislados del código de producto); se recomprueba en la configuración publicada (I142-173)
+   * - I142-175
+     - 1.4.2, §175
+     - Métricas de cobertura
+     - Reiterada con cambio de alcance
+     - I142-174
+   * - I142-176
+     - 1.4.2, §176
+     - Métricas experimentales
+     - Reiterada con cambio de alcance
+     - I142-174
+   * - I142-177
+     - 1.4.2, §177
+     - Métricas de decisiones
+     - Reiterada con cambio de alcance
+     - I142-174
+   * - I142-178
+     - 1.4.2, §178
+     - Métricas de coordinación
+     - Reiterada con cambio de alcance
+     - I142-174
+   * - I142-179
+     - 1.4.2, §179
+     - Condición de aceptación: OGAM
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I142-17, I142-22, I142-32, I142-37, I142-44, I142-47, I142-52, I142-55 e I142-144
+   * - I142-180
+     - 1.4.2, §180
+     - Condición de aceptación: SmolChat
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I142-58, I142-62, I142-68, I142-75, I142-81, I142-83, I142-88 e I142-144 (inspección, ejecución y cualificación diferenciadas: I142-16)
+   * - I142-181
+     - 1.4.2, §181
+     - Condición de aceptación: recursos
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I142-23, I142-96 e I142-97
+   * - I142-182
+     - 1.4.2, §182
+     - Condición de aceptación: cualificación
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I142-100, I142-102, I142-103, I142-106, I142-108 e I142-112
+   * - I142-183
+     - 1.4.2, §183
+     - Condición de aceptación: producto
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I142-85, I142-113, I142-116, I142-118, I142-119, I142-120, I142-126, I142-132 e I142-133
+   * - I142-184
+     - 1.4.2, §184
+     - Condición de aceptación: coordinación
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I142-151a e I142-151b (reincidencia: causa, corrección, nueva verificación y preservación del incumplimiento; sin cierre retrospectivo de I141-124b)
+   * - I142-185
+     - 1.4.2, §185
+     - Condición de aceptación: alcance
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I142-05, I142-99 e I142-187b
+   * - I142-186
+     - 1.4.2, §186
+     - Condición de aceptación: publicación
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I142-172c e I142-173 (la respuesta de cierre no sustituye a las autoridades persistentes)
+   * - I142-189
+     - 1.4.2, §189
+     - Continuidad autónoma
+     - Reiterada con cambio de alcance
+     - I142-187a
+   * - I142-192
+     - 1.4.2, §192
+     - Prohibición de finalización prematura
+     - Reiterada con cambio de alcance
+     - I142-06a
 
 .. _project-management-compliance-matrix-42-cambios-autorizados:
 
@@ -9842,7 +11184,7 @@ Un registro por cambio autorizado de una instrucción (1.2.1, §9 y §10; defini
    * - AC-02
      - Sustitución
      - I100-05g, I110-04i, I111-05h, I120-05a
-     - 1.2.1, §6; confirmada por la 1.3.0, §5 y §9, por la 1.4.0, §5 y §149, y por la 1.4.1, §120
+     - 1.2.1, §6; confirmada por la 1.3.0, §5 y §9, por la 1.4.0, §5 y §149, por la 1.4.1, §120, y por la 1.4.2, §148
      - El Responsable
      - Exclusivamente VM-a753 y el trabajo autorizado de ehangor (investigación, análisis, herramientas de ingeniería, pruebas y auditoría); no amplía el alcance, no autoriza E3 ni la arquitectura técnica futura y no se extiende a otras VM, otros proyectos ni a las restricciones de Kaupamex o Thyrox
      - 1.2.1
@@ -9860,7 +11202,7 @@ Un registro por cambio autorizado de una instrucción (1.2.1, §9 y §10; defini
    * - AC-04
      - Sustitución
      - I110-26, I110-30
-     - 1.2.0, §18; confirmada por la 1.2.1, §83; reiterada por la 1.4.0, §119, y por la 1.4.1, §109
+     - 1.2.0, §18; confirmada por la 1.2.1, §83; reiterada por la 1.4.0, §119, por la 1.4.1, §109, y por la 1.4.2, §146
      - El Responsable
      - Thyrox es referencia de conocimiento e implementación y no Provider de ehangor: deja sin efecto la relación Provider–Consumer que la 1.1.0 (§26 y §30) pedía investigar y contratar
      - 1.2.0
@@ -10344,10 +11686,13 @@ Población declarada, que el verificador contrasta con las filas del §4 y del �
    * - 1.4.1
      - 166
      - Encabezados ``## N.`` del texto entregado
+   * - 1.4.2
+     - 192
+     - Encabezados ``## N.`` del texto entregado
 
 .. compliance-population:end
 
-Medido el 2026-11-27 (recalculado el 2026-11-28, con la 1.2.1, la 1.3.0 y la 1.4.0, y el 2026-11-29, con la 1.4.1) sobre el texto de las ocho instrucciones (encabezados numerados) y sobre las tablas del §4 y del §4.1, con un recuento que comprueba además que cada apartado tiene fila o correspondencia, que ninguna fila cita un apartado inexistente y que ningún apartado subdividido conserva una fila sin sufijo.
+Medido el 2026-11-27 (recalculado el 2026-11-28, con la 1.2.1, la 1.3.0 y la 1.4.0, y el 2026-11-29, con la 1.4.1 y la 1.4.2) sobre el texto de las nueve instrucciones (encabezados numerados) y sobre las tablas del §4 y del §4.1, con un recuento que comprueba además que cada apartado tiene fila o correspondencia, que ninguna fila cita un apartado inexistente y que ningún apartado subdividido conserva una fila sin sufijo.
 
 .. list-table::
    :header-rows: 1
@@ -10416,15 +11761,22 @@ Medido el 2026-11-27 (recalculado el 2026-11-28, con la 1.2.1, la 1.3.0 y la 1.4
      - 28
      - 2
      - 136
+   * - 1.4.2
+     - 192
+     - 95 (7 subdivididos)
+     - 10 (2 de contexto, 8 criterios)
+     - 87
+     - 3
+     - 104
    * - Total
-     - 1126
-     - 904
-     - 107
-     - 115
-     - 20
-     - 982
+     - 1318
+     - 999
+     - 117
+     - 202
+     - 23
+     - 1086
 
-Lectura: 904 + 107 + 115 = 1126 apartados; las 982 obligaciones salen de los 904 apartados con fila (46 subdivididos). En la 1.4.1 (166 apartados) se aplica el mismo método que en la 1.4.0: no crecer en obligaciones por sí mismas (1.4.0, §2) ni dejar que la reconstrucción administrativa desplace la investigación (1.4.1, §11). Se subdividen §1, §8, §15, §16, §120, §124, §144 y §162 en lo comprobable, lo que no deja rastro o lo que depende del cierre; 27 apartados se reiteran con cambio de alcance en obligaciones de la misma instrucción (los aspectos de VoiceBlueprintPro §25 a §31 en I141-24, la disposición de candidatos, la traducción para doblaje, la integración Python, las demás aplicaciones, la evaluación de runtimes, GPL, LGPL y AGPL, los conceptos §113 a §116 en I141-112, la preservación progresiva, las autoridades documentales, la verificación de alcance, las métricas §147 a §152 en I141-146 y la prohibición de finalización prematura) y el §6 reitera, con cambio de alcance, la identidad y las convenciones de idioma de instrucciones anteriores; §125 y §163 se reiteran en parte (la conducta de no solicitar decisiones ni autorizaciones, en I141-15b) y conservan fila para su condición nueva; 2 apartados son de contexto (§2 y §3) y 10 son criterios que reiteran obligaciones (§32 y §153 a §161). Los identificadores provisionales de la instrucción (A-01 a G-08, P-01 a P-18, CAP-AI-01 a CAP-AI-12, R-01 a R-18) no son identidades del repositorio. Las obligaciones de la 1.4.1 que dependen de actividades no realizadas en ``1f3500a`` (inventario de referencias, auditorías independientes, verificación integral, integración y publicación en ``develop``, registro RUN-1.4.1, frontera del plan de continuidad, preguntas al Responsable, métricas, veredicto y respuesta final) quedan ``PENDING`` con la clase «Pendiente de la instrucción actual»; no se exige un clon limpio porque el texto de la 1.4.1 no lo pide. Hasta la 1.4.0: 778 + 95 + 87 = 960 apartados y 846 obligaciones (38 subdivididos). En la 1.4.0 (233 apartados) se subdividen §8, §147, §149, §179, §181, §186 y §232 en lo comprobable, lo que no deja rastro o lo que depende del cierre; 47 apartados se reiteran con cambio de alcance en obligaciones de la misma instrucción (los diagramas de cada modelo en I140-136, los contratos que precisan una obligación, las métricas en I140-218 y las partes de la respuesta final en I140-223), el §7 reitera la identidad, 18 apartados son de contexto (objetivos, principios, autorizaciones, roles y bloques de trabajo) y 18 son criterios que reiteran obligaciones (§33, §140, §148, §189, §206 a §217, §231 y §233). La 1.4.0 pide no crecer en obligaciones por sí mismas (§2): un apartado que solo precisa otro no tiene fila. Las obligaciones de la 1.4.0 que dependen de actividades no realizadas en ``261d966`` (auditorías, verificación integral, clon limpio, publicación, cierre de ramas, registro de ejecuciones, continuidad, métricas, respuesta final y veredicto) quedan ``PENDING`` con la clase «Pendiente de la instrucción actual». Hasta la 1.3.0: 629 + 59 + 39 = 727 apartados y 689 obligaciones (31 subdivididos). Hasta la 1.2.1: 490 + 50 + 30 = 570 apartados y 545 obligaciones (26 subdivididos; en la 1.2.1, tras el QA final, I121-06 e I121-31 se dividieron en ``a``/``b``: lo comprobable y la conducta sin rastro). Hasta la 1.2.0: 358 + 33 + 27 = 418 apartados y 408 obligaciones (21 subdivididos). En la 1.2.1 se separaron dos registros que agrupaban condiciones con vigencia, evidencia o estado distintos: ``I100-05g`` (subagentes; ahora con AC-02) e ``I100-05h`` (deuda deliberada), e ``I111-91a`` (contenido del informe, evidencia perdida) e ``I111-91b`` (información vigente asentada, comprobable en ``2409ffe``); de ahí 106 → 107 y 98 → 99. El apartado con más obligaciones tiene 10 (``I120-05a`` a ``I120-05j``), dentro del límite de una letra. 169 obligaciones tienen más de una procedencia (reiteraciones y criterios que las repiten; eran 160 antes de la 1.3.0). En ``dd9523d`` la 1.2.0 tenía 16 obligaciones ``PENDING`` que dependían del cierre de su ejecución (no 17, como decía este texto hasta la 1.2.1); al cerrarla (``2a7e964``) quedaron 15 ``SATISFIED`` y 1 ``PARTIAL`` (I120-128). En la 1.3.0 (157 apartados) se subdividen §7, §8, §9, §26 y §157 en lo comprobable y lo que no deja rastro o depende del cierre; los §18, §20, §21, §29, §30, §32, §42 y §101 se reiteran con cambio de alcance en obligaciones de la misma instrucción (misma evidencia), el §4 reitera la identidad y los §139 a §145 son criterios que reiteran obligaciones. Las obligaciones de la 1.3.0 que dependen de actividades no realizadas en ``d1e0363`` (auditoría integral, clon limpio, verificación final, publicación, cierre de ramas, registro de ejecuciones, plan de continuidad y respuesta final) y las que evalúan esta misma reconciliación, que aún no está integrada (I130-104 a I130-107), quedan ``PENDING`` o ``PARTIAL`` con la condición exacta.
+Lectura: 999 + 117 + 202 = 1318 apartados; las 1086 obligaciones salen de los 999 apartados con fila (53 subdivididos). En la 1.4.2 (192 apartados) se aplica el mismo método: no crecer en obligaciones por sí mismas (1.4.0, §2). Se subdividen §6, §7, §13, §148, §151, §172 y §187 en lo comprobable, lo que no deja rastro o lo que depende del cierre; 87 apartados se reiteran con cambio de alcance en obligaciones de la misma instrucción: los aspectos de cada Parte de investigación que tienen su sección propia en la investigación correspondiente (Off Grid AI §18 a §20 en I142-17; residencia §24 a §31 en I142-22; *routing* y aceleración §33 a §36 en I142-32; voz §38 a §43 en I142-37; recuperación de información §45 y §46 en I142-44; descargas §48, §49 y §51 en I142-47; Personal Mesh §53 y §54 en I142-52; ingeniería §56 y §57 en I142-55; SmolChat §59 a §61, §63 a §67, §69 a §74, §76, §77, §79, §80, §82, §84, §86, §89 y §90 en I142-58, I142-62, I142-68, I142-75, I142-81, I142-83, I142-85 e I142-88), las comparaciones §93 y §95, el criterio de cobertura §98, la interpretación del experimento §101, las métricas y la segmentación ASR §104 y §105, el contenido técnico §109, el alcance y el escenario de reproducción §114 y §115, la multiplexación §117, las interpretaciones del motor único §121, los conceptos §128 a §130 en I142-127, las nueve decisiones §134 a §142 en I142-133, la eficacia de la medida preventiva §154 en I142-151b, la separación de ``scripts/`` §159, la auditoría de SmolChat §164, la auditoría de alcance §168 en I142-05 (como el §143 de la 1.4.1 en I141-05), las métricas §175 a §178 en I142-174, la continuidad autónoma §189 y la prohibición de finalización prematura §192; §21, §78 y §147 se reiteran en parte y conservan fila para su condición nueva (§21: no acceder a componentes privados; §78: no exponer servicios experimentales; §147: la investigación de privacidad y seguridad); 2 apartados son de contexto (§2 y §3) y 8 son criterios que reiteran obligaciones (§179 a §186). Las obligaciones de la 1.4.2 que dependen de actividades no realizadas en ``dd03102`` (inventario de referencias, cobertura de los 75 grupos, auditorías independientes, verificación técnica y documental, independencia de la configuración, integración y publicación, eficacia de la medida preventiva de I141-124b, métricas, frontera, clasificación de pendientes, veredicto y respuesta final) quedan ``PENDING`` con la clase «Pendiente de la instrucción actual»; las conductas sin rastro, ``NOT_VERIFIED`` con su indicio. Hasta la 1.4.1: 904 + 107 + 115 = 1126 apartados y 982 obligaciones (46 subdivididos). En la 1.4.1 (166 apartados) se aplica el mismo método que en la 1.4.0: no crecer en obligaciones por sí mismas (1.4.0, §2) ni dejar que la reconstrucción administrativa desplace la investigación (1.4.1, §11). Se subdividen §1, §8, §15, §16, §120, §124, §144 y §162 en lo comprobable, lo que no deja rastro o lo que depende del cierre; 27 apartados se reiteran con cambio de alcance en obligaciones de la misma instrucción (los aspectos de VoiceBlueprintPro §25 a §31 en I141-24, la disposición de candidatos, la traducción para doblaje, la integración Python, las demás aplicaciones, la evaluación de runtimes, GPL, LGPL y AGPL, los conceptos §113 a §116 en I141-112, la preservación progresiva, las autoridades documentales, la verificación de alcance, las métricas §147 a §152 en I141-146 y la prohibición de finalización prematura) y el §6 reitera, con cambio de alcance, la identidad y las convenciones de idioma de instrucciones anteriores; §125 y §163 se reiteran en parte (la conducta de no solicitar decisiones ni autorizaciones, en I141-15b) y conservan fila para su condición nueva; 2 apartados son de contexto (§2 y §3) y 10 son criterios que reiteran obligaciones (§32 y §153 a §161). Los identificadores provisionales de la instrucción (A-01 a G-08, P-01 a P-18, CAP-AI-01 a CAP-AI-12, R-01 a R-18) no son identidades del repositorio. Las obligaciones de la 1.4.1 que dependen de actividades no realizadas en ``1f3500a`` (inventario de referencias, auditorías independientes, verificación integral, integración y publicación en ``develop``, registro RUN-1.4.1, frontera del plan de continuidad, preguntas al Responsable, métricas, veredicto y respuesta final) quedan ``PENDING`` con la clase «Pendiente de la instrucción actual»; no se exige un clon limpio porque el texto de la 1.4.1 no lo pide. Hasta la 1.4.0: 778 + 95 + 87 = 960 apartados y 846 obligaciones (38 subdivididos). En la 1.4.0 (233 apartados) se subdividen §8, §147, §149, §179, §181, §186 y §232 en lo comprobable, lo que no deja rastro o lo que depende del cierre; 47 apartados se reiteran con cambio de alcance en obligaciones de la misma instrucción (los diagramas de cada modelo en I140-136, los contratos que precisan una obligación, las métricas en I140-218 y las partes de la respuesta final en I140-223), el §7 reitera la identidad, 18 apartados son de contexto (objetivos, principios, autorizaciones, roles y bloques de trabajo) y 18 son criterios que reiteran obligaciones (§33, §140, §148, §189, §206 a §217, §231 y §233). La 1.4.0 pide no crecer en obligaciones por sí mismas (§2): un apartado que solo precisa otro no tiene fila. Las obligaciones de la 1.4.0 que dependen de actividades no realizadas en ``261d966`` (auditorías, verificación integral, clon limpio, publicación, cierre de ramas, registro de ejecuciones, continuidad, métricas, respuesta final y veredicto) quedan ``PENDING`` con la clase «Pendiente de la instrucción actual». Hasta la 1.3.0: 629 + 59 + 39 = 727 apartados y 689 obligaciones (31 subdivididos). Hasta la 1.2.1: 490 + 50 + 30 = 570 apartados y 545 obligaciones (26 subdivididos; en la 1.2.1, tras el QA final, I121-06 e I121-31 se dividieron en ``a``/``b``: lo comprobable y la conducta sin rastro). Hasta la 1.2.0: 358 + 33 + 27 = 418 apartados y 408 obligaciones (21 subdivididos). En la 1.2.1 se separaron dos registros que agrupaban condiciones con vigencia, evidencia o estado distintos: ``I100-05g`` (subagentes; ahora con AC-02) e ``I100-05h`` (deuda deliberada), e ``I111-91a`` (contenido del informe, evidencia perdida) e ``I111-91b`` (información vigente asentada, comprobable en ``2409ffe``); de ahí 106 → 107 y 98 → 99. El apartado con más obligaciones tiene 10 (``I120-05a`` a ``I120-05j``), dentro del límite de una letra. 169 obligaciones tienen más de una procedencia (reiteraciones y criterios que las repiten; eran 160 antes de la 1.3.0). En ``dd9523d`` la 1.2.0 tenía 16 obligaciones ``PENDING`` que dependían del cierre de su ejecución (no 17, como decía este texto hasta la 1.2.1); al cerrarla (``2a7e964``) quedaron 15 ``SATISFIED`` y 1 ``PARTIAL`` (I120-128). En la 1.3.0 (157 apartados) se subdividen §7, §8, §9, §26 y §157 en lo comprobable y lo que no deja rastro o depende del cierre; los §18, §20, §21, §29, §30, §32, §42 y §101 se reiteran con cambio de alcance en obligaciones de la misma instrucción (misma evidencia), el §4 reitera la identidad y los §139 a §145 son criterios que reiteran obligaciones. Las obligaciones de la 1.3.0 que dependen de actividades no realizadas en ``d1e0363`` (auditoría integral, clon limpio, verificación final, publicación, cierre de ramas, registro de ejecuciones, plan de continuidad y respuesta final) y las que evalúan esta misma reconciliación, que aún no está integrada (I130-104 a I130-107), quedan ``PENDING`` o ``PARTIAL`` con la condición exacta.
 
 Las cifras por estado y por vigencia son las de las métricas generadas (§3.1), que el verificador recalcula; esta sección no las repite para que no puedan divergir. Antes de la 1.2.1 (``2a7e964``) eran 406 obligaciones: 357 ``SATISFIED``, 27 ``PARTIAL``, 17 ``NOT_VERIFIED``, 3 ``NONCOMPLIANT``, 1 ``PENDING`` y 1 ``DEFERRED`` (1.2.1, §88: recalculado el 2026-11-28 con el verificador sobre ``267451a``, igual a la referencia).
 
@@ -10615,7 +11967,7 @@ Un registro por incumplimiento (1.2.1, §93; 1.3.0, §106), entre las marcas ``c
      - En lo que queda de la 1.4.1, los frentes entregan sus filas de disposición y entradas de índice como propuesta y el coordinador las aplica con una sola regeneración por integración
      - Propuesta para la coordinación de agentes, §5: las filas del CSV de disposición y las entradas de los índices de la base de conocimiento son autoridad transversal del coordinador; el contexto de cada ejecución no autoriza a los frentes a editarlas
      - Regla preventiva aplicada en la :doc:`coordinación de agentes </project-management/agent-coordination>`, §5 («Filas de disposición e índices de la base de conocimiento»)
-     - La acción correctiva se registró en ``5c0256e`` y el mismo frente regeneró después la vista (``0ca5cc6``); la regla preventiva rige desde ``a9ff759`` y no hay frentes activos que editen la vista; su eficacia no está demostrada en la 1.4.1 y se comprueba en la siguiente ejecución con agentes; la vista coincide con el CSV (``document_disposition --check-output``)
+     - La acción correctiva se registró en ``5c0256e`` y el mismo frente regeneró después la vista (``0ca5cc6``); la regla preventiva rige desde ``a9ff759`` y no hay frentes activos que editen la vista; su eficacia no está demostrada en la 1.4.1 y se comprueba en la siguiente ejecución con agentes; la vista coincide con el CSV (``document_disposition --check-output``). En la 1.4.2 la regla rige desde el reparto (RUN-1.4.2) y su eficacia se mide en I142-151b: hasta ``dd03102``, una regeneración de la vista, por la coordinación (``f797d18``), y ningún frente la commiteó; el resultado se evalúa al cierre, sin cerrar este registro retrospectivamente
      - Abierto
      - Rige en cada ejecución con agentes que añadan documentos
      - ``NONCOMPLIANT``: hecho consumado en esta ejecución; acción preventiva aplicada, eficacia por comprobar
@@ -10871,3 +12223,5 @@ Recalculadas el 2026-11-28 sobre ``3dcf0c4``; las referencias son las del §18 d
      - Sobre ``261d966`` (rama ``analysis/product-vision-and-domain``, con los seis frentes de agentes integrados y Mermaid retirado). §176 a §178: 233 apartados, 157 obligaciones (``I140-…``), 36 apartados sin fila y 48 reiterados (§5.1); los cierres pendientes quedan ``PENDING`` con la condición exacta; la validación nativa en Windows de la ubicación de FFmpeg es ``PARTIAL`` por bloqueo real del entorno. Reconciliación focalizada: I100-23, I100-28, I100-29 e I100-44 pasan a ``SATISFIED`` con el análisis de la 1.4.0 y sus criterios; I100-46 pasa de ``PENDING`` a ``PARTIAL``; I100-38, I100-42, I100-43 e I100-45 reducen lo pendiente; evidencia actualizada en I100-03a, I100-27, I100-49, I100-50, I100-66, I110-38, I121-43, I121-94, I130-54, I130-80, I130-91, I130-92 e I130-117 (``.md`` de ``doc/``: 59 → 0; Mermaid: 22 → 0; build de FFmpeg fuera del árbol; decisión §27.3 resuelta). Cambios autorizados: AC-07 (sustitución de la conservación de Mermaid) y AC-08 (RST único y retirada de MyST); AC-02 a AC-05 citan su confirmación en la 1.4.0. Incumplimientos: los históricos se conservan con su aplicabilidad actualizada; nuevo I140-158 (colisión de ADR-0039 entre dos frentes), corregido y resuelto con su acción preventiva (coordinación de agentes, §5). La identidad del §7 se añade a las procedencias de I100-03a, I100-03b, I110-03a, I110-03b e I111-04
    * - Instrucción 1.4.1 (reconciliación de obligaciones)
      - Sobre ``1f3500a`` (rama ``research/multimedia-and-local-inference``, con los ocho frentes de investigación y reconciliación integrados; el inventario de referencias, en curso). §11: publicación de la 1.4.0 asentada (``6c8fa8f``; 145 → 148 obligaciones I140 ``SATISFIED`` y tres de la respuesta final ``NOT_VERIFIED``) y corrección focalizada de cifras desactualizadas (BRF-01 a BRF-12; poblaciones del modelo conceptual; ``ab88299``). 166 apartados, 136 obligaciones (``I141-…``), 12 apartados sin fila y 28 reiterados, 2 de ellos reiterados en parte (§5.1); las que dependen del cierre o del inventario quedan ``PENDING`` con la condición exacta; ``PARTIAL``: escenario de referencia, configuración inicial, trabajo existente, poblaciones, Opal, privacidad y productos de trabajo. Incumplimiento nuevo: I141-124b (regeneraciones repetidas de la vista de disposición), abierto con su acción correctiva y una preventiva propuesta (§5.3). AC-02 y AC-04 citan su confirmación en la 1.4.1; la terminología del §6 se añade, con cambio de alcance, a las procedencias de I100-03a, I100-03b, I110-03a e I110-03b. Reconciliación de la coordinación tras integrar el inventario, la continuidad (§14) y RUN-1.4.1: I141-08b, I141-13, I141-14, I141-133, I141-162a e I141-163 pasan a ``SATISFIED``; I141-07 sigue ``PARTIAL`` (estado inicial de *stash*, *worktrees* y hooks no registrado); I141-124b, con la regla preventiva aplicada en la coordinación de agentes, §5, y abierto hasta comprobar su eficacia (QA141-05). Auditoría independiente sobre ``a9ff759`` (QA141-01 a QA141-18, RUN-1.4.1): I141-04 e I141-137 a I141-140 pasan a ``SATISFIED``
+   * - Instrucción 1.4.2 (reconciliación de obligaciones)
+     - Asentamiento de la coordinación al reanudar (``24ef86f``): publicación de ``3a96c90`` comprobada; I141-144c e I141-145 pasan a ``SATISFIED``; I141-01b, I141-146, I141-164 e I141-165 pasan a ``NOT_VERIFIED`` porque la respuesta de cierre no se versiona (124 / 0 / 9 / 2 / 1 frente a la tabla 122 / 6 / 5 / 2 / 1 del §10 de la instrucción, que era el estado de ``3a96c90``). Obligaciones de la 1.4.2 sobre ``dd03102`` (rama ``research/model-resources-and-native-integration``, con los diez frentes de la primera ola y la cobertura y las decisiones de la segunda integrados; inventario en curso): 192 apartados, 104 obligaciones (``I142-…``), 10 apartados sin fila y 87 reiterados, 3 de ellos reiterados en parte (§5.1); las que dependen del cierre, del inventario o de la cobertura de los 75 grupos quedan ``PENDING`` con la condición exacta; ``PARTIAL``: poblaciones y referencias locales, a la espera del inventario. I141-124b sigue ``NONCOMPLIANT`` y «Abierto»: su registro (§5.3) añade la medición parcial de la 1.4.2 y la eficacia se evalúa en I142-151b. AC-02 y AC-04 citan su confirmación en la 1.4.2
