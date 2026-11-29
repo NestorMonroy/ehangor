@@ -1052,7 +1052,7 @@ Control de cobertura de los 56 grupos de la instrucción. No son agentes ni docu
      - Cubierto
    * - AN
      - Recuperación y regeneración
-     - :doc:`inferencia en dispositivo </knowledge-base/research/on-device-inference-analysis>`, §13.4 a §13.6; :doc:`VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>`, §10
+     - :doc:`inferencia en dispositivo </knowledge-base/research/on-device-inference-analysis>`, §13.4 a §13.6; :doc:`VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>`, §10.2 y §11.4
      - Cubierto
    * - AO
      - PocketPal Device Rules
@@ -1113,7 +1113,7 @@ Control de cobertura de los 56 grupos de la instrucción. No son agentes ni docu
    * - BC
      - Verificación, integración y publicación
      - RUN-1.4.1, campo «Examinada, publicada, resultado»
-     - Cubierto al cierre
+     - Pendiente del cierre (I141-141, I141-142, I141-144c, I141-145)
    * - BD
      - Frontera de continuidad
      - §14.1 a §14.4 de este plan
@@ -1177,7 +1177,7 @@ Los antecedentes de la instrucción se contrastan con sus autoridades al cerrar 
    * - Modelos de estados
      - 4
      - 4
-     - Sin cambios; el Modelo de inferencia sigue sin modelo de estados
+     - Contados por concepto con ciclo de vida (Job, Resultado, Cola y Acceso comercial); el inventario de modelos de estados tiene seis filas; sin cambios, y el Modelo de inferencia sigue sin modelo de estados
    * - Clases de sucesos
      - 7
      - 7

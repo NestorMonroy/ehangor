@@ -1965,7 +1965,7 @@ El orden no es estrictamente secuencial: una admisión negativa puede devolver a
 12.6 Privacidad y control del Usuario (§110)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Ejecutar en local no garantiza la privacidad por sí mismo: «edge» y «local» describen dónde ocurre la inferencia, no qué sale del dispositivo (§2.1). Las referencias lo confirman: PocketPal AI ejecuta los modelos en el teléfono, pero descarga reglas de dispositivo de un CDN y puede enviar los resultados de sus benchmarks a un servicio del proyecto (:doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`, §4 y §5.1, punto 20); VoiceBlueprintPro extrae la voz de los hablantes sin exigir consentimiento salvo en las llamadas salientes (:doc:`VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>`, §7.2). Para cada pregunta del §110, la condición que permite al Usuario conocer la respuesta y lo que ya existe. Las condiciones son propuestas de esta investigación (EA), no requisitos.
+Ejecutar en local no garantiza la privacidad por sí mismo: «edge» y «local» describen dónde ocurre la inferencia, no qué sale del dispositivo (§2.1). Las referencias lo confirman: PocketPal AI ejecuta los modelos en el teléfono, pero descarga reglas de dispositivo de un CDN y puede enviar los resultados de sus benchmarks a un servicio del proyecto (:doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`, §4 y §5.1, punto 20); VoiceBlueprintPro extrae la voz de los hablantes sin exigir consentimiento salvo en las llamadas salientes y en el doblaje en el teléfono Android (:doc:`VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>`, §7.2). Para cada pregunta del §110, la condición que permite al Usuario conocer la respuesta y lo que ya existe. Las condiciones son propuestas de esta investigación (EA), no requisitos.
 
 .. list-table::
    :header-rows: 1
@@ -1993,8 +1993,8 @@ Ejecutar en local no garantiza la privacidad por sí mismo: «edge» y «local»
      - EXTENDS_EXISTING (UC-39)
    * - Qué proveedores intervienen
      - Un proveedor externo solo interviene con un perfil de acceso configurado por el Usuario y queda en la procedencia
-     - UC-34 y UC-35 prevén proveedor; perfiles de acceso (UC-19)
-     - ALREADY_COVERED en lo especificado; procedencia candidata
+     - UC-34 y UC-35 admiten un proveedor configurado por el Usuario (precondición); aviso de salida y tratamiento de la clave en UC-34 A5 (propuesto) y SUP-SEC01
+     - EXTENDS_EXISTING (flujos propuestos); procedencia candidata
    * - Qué datos se conservan
      - Los originales no se modifican y los resultados intermedios se conservan o descartan según una política visible
      - BR-52 y BR-53; en el :doc:`modelo conceptual </analysis/domain-model>`, el avance recuperable son los segmentos y resultados intermedios válidos para la especificación vigente
