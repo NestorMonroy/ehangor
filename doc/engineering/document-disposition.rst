@@ -80,7 +80,7 @@ Qué se hace con cada autoridad afectada por la 1.1.1, sin sustituciones destruc
 
 .. document-disposition:start
 
-Archivos: **282**.
+Archivos: **283**.
 
 .. list-table::
    :header-rows: 1
@@ -117,8 +117,8 @@ Archivos: **282**.
      - 8
      - 1
    * - knowledge-base
-     - 20
-     - 1
+     - 21
+     - 2
      - 17
      - 2
    * - product
@@ -147,8 +147,8 @@ Archivos: **282**.
      - 14
      - 2
    * - **Total**
-     - **282**
-     - 82
+     - **283**
+     - 83
      - 184
      - 16
 
@@ -1983,7 +1983,7 @@ Archivos: **282**.
      - No declarado en la cabecera
      - ``README.md``
      - 4
-     - 22
+     - 23
      - ``UPDATE``
      - ``doc/knowledge-base/index.rst``
      - ``CONVERTED``
@@ -2199,6 +2199,20 @@ Archivos: **282**.
      - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
+     - Construcción con ``-W``; enlaces del verificador
+   * - ``knowledge-base/research/voiceblueprintpro-analysis.rst``
+     - Investigar VoiceBlueprintPro como referencia funcional principal de transcripción, traducción, subtítulos, voz, doblaje, trabajos e inferencia local, con evidencia, disposición y autoridad afectada.
+     - Canónica
+     - reStructuredText
+     - Nuevo en la instrucción ehangor 1.4.1 (Parte V, §23 a §32): análisis estático del 2026-11-29 sobre ``e9a2a63``
+     - —
+     - 1
+     - 0
+     - ``PRESERVE``
+     - ``doc/knowledge-base/research/voiceblueprintpro-analysis.rst``
+     - ``NONE``
+     - Investigación especializada (1.4.1 §132): una referencia prioritaria con población propia (hallazgos VBP-01 a VBP-25); no duplica el inventario de referencias, al que propone una fila
+     - Rutas y líneas ligadas al commit ``e9a2a63``; una revisión posterior de la referencia exige revalidarlas
      - Construcción con ``-W``; enlaces del verificador
    * - ``knowledge-base/traceability/semantic-relations.rst``
      - Definir las relaciones entre artefactos, su dirección, su cardinalidad y cómo se declaran y verifican en ehangor.
