@@ -4,7 +4,7 @@
 Lista de riesgos
 ================
 
-:Versión: 2.2 (2026-11-27; ehangor 1.0.0: R-03 y R-12 actualizados y R-08 y R-09 cerrados en ehangor por ADR-0038). 2.1 (instrucción 2.7.0, 2026-11-26: R-42). 2.0 (IA y modelo comercial, instrucción 2.6.0, 2026-11-26: R-37 a R-41). 1.9 (descubrimiento funcional y condiciones de distribución, instrucción 2.5.0, 2026-11-26: R-34 a R-36; R-31 y R-33 distinguen la evidencia documental). 1.8 (cierre de Analysis and Design: arquitectura de ejecución, 2026-11-26). 1.7: Analysis and Design multiplataforma. 1.6: alcance aceptado y resolución de decisiones
+:Versión: 2.3 (2026-11-29; instrucción ehangor 1.4.1: R-43 a R-53 desde los riesgos candidatos del §119 y las investigaciones de inferencia, reproducción y aplicaciones de IA; los números provisionales del §119 no se usan porque chocan con los vigentes). 2.2 (2026-11-27; ehangor 1.0.0: R-03 y R-12 actualizados y R-08 y R-09 cerrados en ehangor por ADR-0038). 2.1 (instrucción 2.7.0, 2026-11-26: R-42). 2.0 (IA y modelo comercial, instrucción 2.6.0, 2026-11-26: R-37 a R-41). 1.9 (descubrimiento funcional y condiciones de distribución, instrucción 2.5.0, 2026-11-26: R-34 a R-36; R-31 y R-33 distinguen la evidencia documental). 1.8 (cierre de Analysis and Design: arquitectura de ejecución, 2026-11-26). 1.7: Analysis and Design multiplataforma. 1.6: alcance aceptado y resolución de decisiones
 :Fecha: 2026-11-26
 :Revisión: al cerrar cada iteración
 
@@ -112,6 +112,50 @@ Un riesgo no se elimina porque exista una solución documentada; un defecto no s
      - Riesgo identificado (instrucción 2.7.0)
      - UC-33 a UC-38
      - Distinguir especificación, ejecución, integridad y reutilización (BR-55); pruebas con motores simulados deterministas y criterios de compatibilidad, no de igualdad binaria
+   * - R-43
+     - Riesgo identificado (instrucción 1.4.1)
+     - UC-33 a UC-38 en dispositivo
+     - Medir rendimiento sostenido en la cualificación (análisis de cualificación); no fijar umbrales sin evidencia
+   * - R-44
+     - Riesgo identificado (instrucción 1.4.1)
+     - UC-33 a UC-38 en móviles
+     - Medir consumo en la cualificación; diferir o delegar en un equipo vinculado como alternativa de admisión de recursos
+   * - R-45
+     - Riesgo identificado (instrucción 1.4.1)
+     - UC-33 a UC-35
+     - Segmentación semántica con contexto controlado (análisis de inferencia, §13); identidad de segmentos conservada
+   * - R-46
+     - Riesgo identificado (instrucción 1.4.1)
+     - UC-33 a UC-39
+     - Contratos de capacidad independientes del runtime (principio candidato P-02); cualificar al menos dos combinaciones cuando exista alternativa
+   * - R-47
+     - Riesgo identificado (instrucción 1.4.1)
+     - UC-37, UC-38
+     - Traducción adaptada a duración como resultado distinto de la traducción escrita; métrica de duración en la cualificación del doblaje
+   * - R-48
+     - Riesgo identificado (instrucción 1.4.1)
+     - C16, C19
+     - Modalidades sin inferencia y resultado importado (análisis de inferencia, §2.2 y §10.3); perfil de consumo y estudio sin modelos
+   * - R-49
+     - Riesgo identificado (instrucción 1.4.1)
+     - Ejecución en equipo vinculado o proveedor
+     - El Usuario conoce dónde se procesa y qué sale del dispositivo (BR-49); vinculación y autorización explícitas; ningún protocolo antes de su decisión
+   * - R-50
+     - Riesgo identificado (instrucción 1.4.1)
+     - UC-39; distribución de runtimes
+     - Verificar procedencia, licencia e integridad como para la build multimedia, sin extender ADR-0039 automáticamente
+   * - R-51
+     - Riesgo identificado (instrucción 1.4.1)
+     - UC-36; exportación
+     - Elegir contenedor por finalidad; advertir de la conversión; nunca modificar el original (BR-52, BR-53)
+   * - R-52
+     - Riesgo identificado (instrucción 1.4.1)
+     - UC-38; operaciones multimedia
+     - Mantener LGPL o decidir expresamente la licencia de distribución (ADR-0007, ADR-0018); alternativas sin GPL por operación
+   * - R-53
+     - Riesgo identificado (instrucción 1.4.1)
+     - UC-39
+     - Verificación SHA-256 contra una revisión fijada, como la obtención verificada existente; INSTALLED no equivale a VERIFIED ni a QUALIFIED
 
 **Tratamiento en el** :doc:`plan de E3 </project-management/iteration-plan-e3>`\ **:**
 
@@ -414,7 +458,7 @@ R-31 y R-33 son posteriores a E3. Ningún riesgo se mitiga con un cambio documen
      - Sin cualificar
      - 3
      - Sin cualificar
-     - Registrar y aceptar la licencia por modelo (UC-39); no distribuir pesos sin cualificar su licencia
+     - Registrar y aceptar la licencia por modelo (UC-39); no distribuir pesos sin cualificar su licencia; revisar la evidencia de licencia en la revisión fijada (1.4.1: la conversión GGUF de OmniVoice declaraba Apache-2.0 en la revisión que fija VoiceBlueprintPro y CC-BY-NC-4.0 en la actual; NLLB, Sortformer y Qwen2.5-VL-3B no son de uso comercial libre: análisis de inferencia, INF-03 e INF-04)
      - Antes de aceptar un candidato de IA
      - Abierto
    * - R-38
@@ -473,3 +517,91 @@ R-31 y R-33 son posteriores a E3. Ningún riesgo se mitiga con un cambio documen
      - Hasta 3 intentos de arranque, cada intento fallido terminado y liberado; si todos fallan, apagado inmediato, error con código 1 y jobs ``RUNNING`` recuperables
      - E2
      - Mitigado (Linux, con dobles); el comportamiento nativo es un criterio explícito de T42
+   * - R-43
+     - Ejecución sostenida de inferencia en móviles y portátiles con limitación térmica: el rendimiento baja durante trabajos largos (§119 n.º 04)
+     - Sin cualificar
+     - Sin cualificar
+     - Sin cualificar
+     - Medir rendimiento sostenido en la cualificación (análisis de cualificación); no fijar umbrales sin evidencia
+     - Antes de cualificar procesamiento en dispositivo
+     - Abierto
+   * - R-44
+     - Consumo de batería del procesamiento local en dispositivos móviles (§119 n.º 05)
+     - Sin cualificar
+     - Sin cualificar
+     - Sin cualificar
+     - Medir consumo en la cualificación; diferir o delegar en un equipo vinculado como alternativa de admisión de recursos
+     - Antes de cualificar procesamiento en dispositivo
+     - Abierto
+   * - R-45
+     - Contexto insuficiente para transcripciones o traducciones extensas: la caché KV crece con el contexto y la ventana de los modelos limita la coherencia (§119 n.º 06)
+     - Sin cualificar
+     - Sin cualificar
+     - Sin cualificar
+     - Segmentación semántica con contexto controlado (análisis de inferencia, §13); identidad de segmentos conservada
+     - Antes de diseñar UC-34 y UC-35
+     - Abierto
+   * - R-46
+     - Dependencia de un único runtime para una capacidad (por ejemplo, la generación de voz con un solo runtime C++; cambios de forma de un runtime en su rama principal) (§119 n.º 07)
+     - Sin cualificar
+     - Sin cualificar
+     - Sin cualificar
+     - Contratos de capacidad independientes del runtime (principio candidato P-02); cualificar al menos dos combinaciones cuando exista alternativa
+     - Antes de elegir runtimes
+     - Abierto
+   * - R-47
+     - Desincronización audiovisual del audio generado: la duración de la voz difiere de la del segmento original (§119 n.º 14)
+     - Sin cualificar
+     - Sin cualificar
+     - Sin cualificar
+     - Traducción adaptada a duración como resultado distinto de la traducción escrita; métrica de duración en la cualificación del doblaje
+     - Antes de diseñar UC-38
+     - Abierto
+   * - R-48
+     - Dependencia obligatoria de IA: actividades que no la necesitan (reproducir, seleccionar pistas, importar subtítulos, consultar transcripciones, búsqueda exacta) quedarían condicionadas a instalar modelos (§119 n.º 15)
+     - Sin cualificar
+     - Sin cualificar
+     - Sin cualificar
+     - Modalidades sin inferencia y resultado importado (análisis de inferencia, §2.2 y §10.3); perfil de consumo y estudio sin modelos
+     - Antes de diseñar C16 y C19
+     - Abierto
+   * - R-49
+     - Transferencia no autorizada de contenido o resultados al procesar en un equipo vinculado o un proveedor externo (§119 n.º 17)
+     - Sin cualificar
+     - Sin cualificar
+     - Sin cualificar
+     - El Usuario conoce dónde se procesa y qué sale del dispositivo (BR-49); vinculación y autorización explícitas; ningún protocolo antes de su decisión
+     - Antes de cualquier ejecución fuera del dispositivo
+     - Abierto
+   * - R-50
+     - Procedencia de binarios nativos de terceros que descargan los runtimes (por ejemplo, ONNX Runtime precompilado que obtiene sherpa-onnx; binarios incluidos en Cactus)
+     - Sin cualificar
+     - Sin cualificar
+     - Sin cualificar
+     - Verificar procedencia, licencia e integridad como para la build multimedia, sin extender ADR-0039 automáticamente
+     - Antes de distribuir un runtime
+     - Abierto
+   * - R-51
+     - Subtítulos de texto en MP4: la copia sin recodificar falla y exige convertir a ``mov_text``, con pérdida de estilos; un MKV conserva SRT y WebVTT (experimento sintético del análisis de reproducción)
+     - Sin cualificar
+     - Sin cualificar
+     - Sin cualificar
+     - Elegir contenedor por finalidad; advertir de la conversión; nunca modificar el original (BR-52, BR-53)
+     - Antes de diseñar la exportación con varias pistas
+     - Abierto
+   * - R-52
+     - Obligaciones GPL si se activan componentes GPL de FFmpeg (``x264``, ``x265``, ``rubberband``) para doblaje o mezcla; la build gestionada actual es LGPL y no los incluye
+     - Sin cualificar
+     - Sin cualificar
+     - Sin cualificar
+     - Mantener LGPL o decidir expresamente la licencia de distribución (ADR-0007, ADR-0018); alternativas sin GPL por operación
+     - Antes de ampliar las operaciones multimedia
+     - Abierto
+   * - R-53
+     - Modelos descargados verificados solo por tamaño o firma de formato, sin SHA-256 (observado en PocketPal AI): un archivo corrupto o sustituido podría cargarse
+     - Sin cualificar
+     - Sin cualificar
+     - Sin cualificar
+     - Verificación SHA-256 contra una revisión fijada, como la obtención verificada existente; INSTALLED no equivale a VERIFIED ni a QUALIFIED
+     - Antes de UC-39
+     - Abierto
