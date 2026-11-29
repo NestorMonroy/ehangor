@@ -4869,7 +4869,7 @@ La admisión recibe la condición de acceso como una entrada de la elegibilidad 
 18.6 Administración de modelos
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Reutiliza los mecanismos existentes para descargas y resultados: descarga reanudable, verificación de integridad antes de publicar (UC-26), escritura atómica, propiedad explícita (un modelo del User no se mueve ni se borra) y espacio previo (UC-17). No hay catálogo obligatorio de proveedores predeterminados.
+Reutiliza los mecanismos existentes para descargas y resultados: descarga reanudable, verificación de integridad antes de publicar (UC-26), escritura atómica, propiedad explícita (un modelo del User no se mueve ni se borra) y espacio previo (UC-17). No hay catálogo obligatorio de proveedores predeterminados. Corrección (1.4.1): de esos mecanismos, solo la descarga de medios (yt-dlp) reanuda; la obtención verificada de la build multimedia (``scripts/acquire_ffmpeg.py``) verifica y publica de forma atómica, pero no reanuda: la reanudación de modelos sería una ampliación de esa obtención, no un mecanismo existente (:doc:`análisis de inferencia local </knowledge-base/research/on-device-inference-analysis>`, INF-20). UC-39, paso 4, conserva su texto hasta la reconciliación de la 1.5.0.
 
 .. _architecture-03-target-architecture-and-evolution-187-frontera-comercial:
 

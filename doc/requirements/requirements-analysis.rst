@@ -4531,12 +4531,12 @@ Los elementos que no se pudieron determinar (por ejemplo, los valores predetermi
      - Reproducción integrada, en segundo plano, en ventana, con cola y gestos
      - GreenTuber L2; NewPipe L2
      - Evidencia insuficiente
-     - Decisión estratégica pendiente D-23
+     - Decisión estratégica pendiente D-23 (corrección de la 1.4.1: D-23 está aprobada —consumo e IA como objetivos distintos— y no decide la reproducción; queda vinculada a NEED-13 y C19, cuyo modo de consumo decide el Responsable)
    * - N59
      - Historial y posiciones de reproducción
      - GreenTuber L1; NewPipe L2
      - Evidencia insuficiente
-     - Depende de D-23
+     - Depende de D-23 (corrección de la 1.4.1: ídem; el estado de consumo por contenido es una pregunta del modelo conceptual)
    * - N60
      - Colecciones y playlists locales; marcadores de playlists remotas
      - GreenTuber L2; NewPipe L2
@@ -5455,7 +5455,7 @@ Evidencia para la arquitectura (ADR-0032 a ADR-0034 se conservan; no se reabre l
 
 - **Electrum (hecho, L3):** un registro de comandos con decorador ``@command`` compartido por CLI, JSON-RPC, consola y complementos; un demonio con JSON-RPC autenticado; interfaces gráficas cargadas por nombre; un solo bucle asyncio en un hilo; escritura atómica (temporal, ``fsync``, ``os.replace``) y migraciones secuenciales del almacenamiento; aviso de actualización firmado que solo notifica. Android con python-for-android y una interfaz QML de Qt6 (la de Kivy se retiró en 2023).
 - **Electron Cash (hecho, L3):** Android con **Chaquopy** (``minSdkVersion 24``, ABI ``arm64-v8a`` y ``x86_64``); Kotlin llama en proceso a ``AndroidCommands(commands.Commands)`` y recibe retrollamadas en LiveData; última modificación de ``android/`` el 2026-11-02. iOS con Briefcase 0.2.6, rubicon-objc y Python 3.6, última modificación en 2023. Complementos externos en zip verificados con SHA-256.
-- **Chaquopy 17.2 (hecho documental):** Python 3.10 por defecto y 3.11 a 3.15 disponibles; 3.12 y posteriores solo 64 bits; minSdk 24; la mayoría de las API de ``multiprocessing`` fallan (no hay IPC de System V) y se recomienda ``multiprocessing.dummy``; Electron Cash figura como ejemplo de producción publicado en Google Play.
+- **Chaquopy 17.2 (hecho documental):** Python 3.10 por defecto y 3.11 a 3.15 disponibles; 3.12 y posteriores solo 64 bits; minSdk 24; la mayoría de las API de ``multiprocessing`` fallan (no hay IPC de System V) y se recomienda ``multiprocessing.dummy``; Electron Cash figura como ejemplo de producción publicado en Google Play. Precisión (1.4.1): esa es la documentación vigente; Electron Cash (``eb43136``) usa el plugin Chaquopy 17.0.0 con Python 3.13 y su cadena de iOS (Briefcase 0.2.6, Python 3.6) es histórica (:doc:`análisis de organización multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`).
 - **Consecuencia:** el pool de procesos de escritorio (ADR-0008, ADR-0034) no se impone a Android ni a la IA; en Android, la ejecución en proceso de Chaquopy es la alternativa prioritaria (:ref:`diseño, §18.9 <architecture-03-target-architecture-and-evolution-189-plataformas-moviles>`).
 
 16.9 Decisiones pendientes

@@ -709,7 +709,7 @@ Archivos: **288**.
      - Analysis and Design cerrado (instrucciones 2.3.0 y 2.4.0; la 2.4.0 añade la cualificación …
      - —
      - 11
-     - 11
+     - 12
      - ``MOVE``
      - ``doc/architecture/03-target-architecture-and-evolution.rst``
      - ``CONVERTED``
@@ -2178,7 +2178,7 @@ Archivos: **288**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (Partes IX y X, §49–§60), 2026-11-29: análisis estático y documentación oficial, sin ejecución
      - —
-     - 1
+     - 2
      - 13
      - ``PRESERVE``
      - ``doc/knowledge-base/research/multiplatform-organization-analysis.rst``
@@ -2192,7 +2192,7 @@ Archivos: **288**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (§69–§97): análisis estático y metadatos publicados; sin ejecución de runtimes
      - —
-     - 1
+     - 2
      - 9
      - ``PRESERVE``
      - ``doc/knowledge-base/research/on-device-inference-analysis.rst``
@@ -3327,7 +3327,7 @@ Archivos: **288**.
      - No declarado en la cabecera
      - —
      - 18
-     - 14
+     - 15
      - ``MOVE``
      - ``doc/requirements/requirements-analysis.rst``
      - ``CONVERTED``
