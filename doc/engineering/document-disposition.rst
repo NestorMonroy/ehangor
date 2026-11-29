@@ -625,7 +625,7 @@ Archivos: **288**.
      - Nuevo en la instrucción ehangor 1.4.0 (§88–§91): definiciones nuevas propuestas; el vocabulario de diseño conserva sus 144 términos
      - —
      - 5
-     - 4
+     - 7
      - ``PRESERVE``
      - ``doc/analysis/domain-dictionary.rst``
      - ``NONE``
@@ -2108,7 +2108,7 @@ Archivos: **288**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (§98–§105, §40–§41): investigación; todo lo propuesto es candidato
      - —
-     - 2
+     - 3
      - 9
      - ``PRESERVE``
      - ``doc/knowledge-base/research/inference-qualification-analysis.rst``
@@ -2178,7 +2178,7 @@ Archivos: **288**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (§61–§68, §128, §53): análisis estático del 2026-11-29, sin ejecución
      - —
-     - 2
+     - 3
      - 8
      - ``PRESERVE``
      - ``doc/knowledge-base/research/local-ai-applications-analysis.rst``
@@ -2262,7 +2262,7 @@ Archivos: **288**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (Parte V, §23 a §32): análisis estático del 2026-11-29 sobre ``e9a2a63``
      - —
-     - 2
+     - 3
      - 0
      - ``PRESERVE``
      - ``doc/knowledge-base/research/voiceblueprintpro-analysis.rst``
