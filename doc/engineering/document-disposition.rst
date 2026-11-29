@@ -80,7 +80,7 @@ Qué se hace con cada autoridad afectada por la 1.1.1, sin sustituciones destruc
 
 .. document-disposition:start
 
-Archivos: **281**.
+Archivos: **282**.
 
 .. list-table::
    :header-rows: 1
@@ -117,8 +117,8 @@ Archivos: **281**.
      - 8
      - 1
    * - knowledge-base
-     - 19
-     - 0
+     - 20
+     - 1
      - 17
      - 2
    * - product
@@ -147,8 +147,8 @@ Archivos: **281**.
      - 14
      - 2
    * - **Total**
-     - **281**
-     - 81
+     - **282**
+     - 82
      - 184
      - 16
 
@@ -218,7 +218,7 @@ Archivos: **281**.
      - reStructuredText
      - Consolidado en la instrucción ehangor 1.0.0 (§41)
      - —
-     - 14
+     - 15
      - 2
      - ``MOVE``
      - ``doc/analysis/capabilities.rst``
@@ -610,7 +610,7 @@ Archivos: **281**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.0.0 (§42)
      - —
-     - 15
+     - 16
      - 1
      - ``MOVE``
      - ``doc/analysis/domain-model.rst``
@@ -1268,7 +1268,7 @@ Archivos: **281**.
      - reStructuredText
      - Aceptada
      - ``README.md``, ``third_party/ffmpeg/SOURCE.md``
-     - 10
+     - 11
      - 2
      - ``PRESERVE``
      - ``doc/architecture/decisions/adr-0039-ffmpeg-build-in-user-data-directory.rst``
@@ -1730,7 +1730,7 @@ Archivos: **281**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.0 (§39–§42 y §53–§57): elaborado con evidencia existente; ninguna necesidad validada por usuarios
      - —
-     - 7
+     - 8
      - 9
      - ``PRESERVE``
      - ``doc/business/stakeholders-and-needs.rst``
@@ -1983,7 +1983,7 @@ Archivos: **281**.
      - No declarado en la cabecera
      - ``README.md``
      - 4
-     - 21
+     - 22
      - ``UPDATE``
      - ``doc/knowledge-base/index.rst``
      - ``CONVERTED``
@@ -2122,7 +2122,7 @@ Archivos: **281**.
      - reStructuredText
      - Análisis estático del 2026-11-26, cualificado el 2026-11-27 (instrucción ehangor 1.1.0, …
      - —
-     - 5
+     - 6
      - 4
      - ``MOVE``
      - ``doc/knowledge-base/research/libvlcsharp-android-17.rst``
@@ -2130,13 +2130,27 @@ Archivos: **281**.
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
+   * - ``knowledge-base/research/multimedia-playback-analysis.rst``
+     - Investigar qué necesita ehangor para el consumo multilingüe (pistas, subtítulos, transcripción sincronizada), qué operaciones multimedia exige, cuáles requieren FFmpeg, qué aceleración y qué formatos son pertinentes, y contrastarlo con C19 y NEED-04 a NEED-07
+     - Canónica
+     - reStructuredText
+     - Nuevo en la instrucción ehangor 1.4.1 (Parte VIII, §43, §44, §46 a §48), 2026-11-29: análisis estático y un experimento aislado con material sintético
+     - —
+     - 1
+     - 13
+     - ``PRESERVE``
+     - ``doc/knowledge-base/research/multimedia-playback-analysis.rst``
+     - ``NONE``
+     - Investigación especializada (1.4.1, §132): amplía las de vlc-android y LibVLCSharp, que solo trataban Android 17; no es una decisión ni sustituye ADR-0039
+     - Referencias en clones superficiales que pueden desaparecer de /tmp; los commits permiten recuperarlas
+     - Construcción con ``-W``; enlaces del verificador
    * - ``knowledge-base/research/reference-inventory.rst``
      - Identificar el conocimiento externo del que dependen los artefactos de ehangor, con su procedencia y sus condiciones de uso.
      - Canónica
      - reStructuredText
      - Inventario de la instrucción ehangor 1.0.0; actualizado en la 1.2.0 (§18 y §19) con la …
      - —
-     - 6
+     - 7
      - 10
      - ``MOVE``
      - ``doc/knowledge-base/research/reference-inventory.rst``
@@ -2178,7 +2192,7 @@ Archivos: **281**.
      - reStructuredText
      - Análisis estático del 2026-11-26, cualificado el 2026-11-27 (instrucción ehangor 1.1.0, …
      - —
-     - 4
+     - 5
      - 8
      - ``MOVE``
      - ``doc/knowledge-base/research/vlc-android-android-17.rst``
@@ -3228,7 +3242,7 @@ Archivos: **281**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 14
+     - 15
      - 14
      - ``MOVE``
      - ``doc/requirements/requirements-analysis.rst``
@@ -3606,7 +3620,7 @@ Archivos: **281**.
      - reStructuredText
      - Aceptado (Responsable, 2026-11-26)
      - —
-     - 2
+     - 3
      - 1
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-24-retrieve-supplementary-media-information.rst``
@@ -3620,7 +3634,7 @@ Archivos: **281**.
      - reStructuredText
      - Aceptado (Responsable, 2026-11-26)
      - —
-     - 4
+     - 5
      - 1
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-25-manage-downloaded-media.rst``
@@ -3732,7 +3746,7 @@ Archivos: **281**.
      - reStructuredText
      - Aceptado (Responsable, instrucción 2.7.0): el objetivo y su flujo básico están en el …
      - —
-     - 1
+     - 2
      - 1
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-33-transcribe-media.rst``
@@ -3774,7 +3788,7 @@ Archivos: **281**.
      - reStructuredText
      - Aceptado (Responsable, instrucción 2.7.0): el objetivo y su flujo básico están en el …
      - —
-     - 1
+     - 2
      - 1
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-36-generate-subtitles.rst``
@@ -3802,7 +3816,7 @@ Archivos: **281**.
      - reStructuredText
      - Aceptado (Responsable, instrucción 2.7.0): el objetivo y su flujo básico están en el …
      - —
-     - 1
+     - 2
      - 1
      - ``MOVE``
      - ``doc/requirements/use-cases/uc-38-dub-media.rst``
