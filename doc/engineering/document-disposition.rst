@@ -218,7 +218,7 @@ Archivos: **290**.
      - reStructuredText
      - Consolidado en la instrucción ehangor 1.0.0 (§41)
      - —
-     - 21
+     - 22
      - 5
      - ``MOVE``
      - ``doc/analysis/capabilities.rst``
@@ -638,7 +638,7 @@ Archivos: **290**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.0.0 (§42)
      - —
-     - 17
+     - 18
      - 7
      - ``MOVE``
      - ``doc/analysis/domain-model.rst``
@@ -1758,7 +1758,7 @@ Archivos: **290**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.0 (§39–§42 y §53–§57): elaborado con evidencia existente; ninguna necesidad validada por usuarios
      - —
-     - 10
+     - 11
      - 9
      - ``PRESERVE``
      - ``doc/business/stakeholders-and-needs.rst``
@@ -2010,7 +2010,7 @@ Archivos: **290**.
      - reStructuredText
      - No declarado en la cabecera
      - ``README.md``
-     - 4
+     - 5
      - 27
      - ``UPDATE``
      - ``doc/knowledge-base/index.rst``
@@ -2108,7 +2108,7 @@ Archivos: **290**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (§98–§105, §40–§41): investigación; todo lo propuesto es candidato
      - —
-     - 3
+     - 5
      - 9
      - ``PRESERVE``
      - ``doc/knowledge-base/research/inference-qualification-analysis.rst``
@@ -2150,7 +2150,7 @@ Archivos: **290**.
      - reStructuredText
      - Autoridad persistente, establecida en la instrucción ehangor 1.1.1 el 2026-11-27. Se …
      - ``tools/research/reference_inventory.py``
-     - 11
+     - 12
      - 2
      - ``MOVE``
      - ``doc/knowledge-base/research/kaupamex-inventory.rst``
@@ -2178,7 +2178,7 @@ Archivos: **290**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (§61–§68, §128, §53): análisis estático del 2026-11-29, sin ejecución
      - —
-     - 3
+     - 5
      - 8
      - ``PRESERVE``
      - ``doc/knowledge-base/research/local-ai-applications-analysis.rst``
@@ -2192,7 +2192,7 @@ Archivos: **290**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (Parte VIII, §43, §44, §46 a §48), 2026-11-29: análisis estático y un experimento aislado con material sintético
      - —
-     - 2
+     - 4
      - 13
      - ``PRESERVE``
      - ``doc/knowledge-base/research/multimedia-playback-analysis.rst``
@@ -2206,7 +2206,7 @@ Archivos: **290**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (Partes IX y X, §49–§60), 2026-11-29: análisis estático y documentación oficial, sin ejecución
      - —
-     - 2
+     - 4
      - 13
      - ``PRESERVE``
      - ``doc/knowledge-base/research/multiplatform-organization-analysis.rst``
@@ -2220,7 +2220,7 @@ Archivos: **290**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (§69–§97): análisis estático y metadatos publicados; sin ejecución de runtimes
      - —
-     - 3
+     - 5
      - 9
      - ``PRESERVE``
      - ``doc/knowledge-base/research/on-device-inference-analysis.rst``
@@ -2235,7 +2235,7 @@ Archivos: **290**.
      - Inventario de la instrucción ehangor 1.0.0; actualizado en la 1.2.0 (§18 y §19) con la …
      - —
      - 10
-     - 10
+     - 18
      - ``MOVE``
      - ``doc/knowledge-base/research/reference-inventory.rst``
      - ``CONVERTED``
@@ -2262,7 +2262,7 @@ Archivos: **290**.
      - reStructuredText
      - Análisis estático y ejecución de seis suites, instrucción ehangor 1.1.0 (§26 a §30), …
      - —
-     - 5
+     - 6
      - 9
      - ``MOVE``
      - ``doc/knowledge-base/research/thyrox-analysis.rst``
@@ -2290,7 +2290,7 @@ Archivos: **290**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (Parte V, §23 a §32): análisis estático del 2026-11-29 sobre ``e9a2a63``
      - —
-     - 3
+     - 5
      - 0
      - ``PRESERVE``
      - ``doc/knowledge-base/research/voiceblueprintpro-analysis.rst``
@@ -2403,7 +2403,7 @@ Archivos: **290**.
      - Establecido en la instrucción ehangor 1.0.0 (§58, §59 y §97); reconciliado en la 1.1.0 …
      - —
      - 9
-     - 29
+     - 41
      - ``MOVE``
      - ``doc/project-management/continuity-plan.rst``
      - ``CONVERTED``
@@ -3186,7 +3186,7 @@ Archivos: **290**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 51
+     - 52
      - 12
      - ``MOVE``
      - ``doc/requirements/business-rules.rst``
@@ -3410,7 +3410,7 @@ Archivos: **290**.
      - reStructuredText
      - Establecida en la instrucción ehangor 1.0.0 (§35, §54 a §57)
      - ``tests/tools/requirements/test_rst_fixture_representation.py``
-     - 9
+     - 10
      - 30
      - ``MOVE``
      - ``doc/requirements/traceability.rst``
