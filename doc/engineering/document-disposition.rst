@@ -80,7 +80,7 @@ Qué se hace con cada autoridad afectada por la 1.1.1, sin sustituciones destruc
 
 .. document-disposition:start
 
-Archivos: **292**.
+Archivos: **300**.
 
 .. list-table::
    :header-rows: 1
@@ -117,8 +117,8 @@ Archivos: **292**.
      - 8
      - 1
    * - knowledge-base
-     - 25
-     - 6
+     - 33
+     - 14
      - 17
      - 2
    * - product
@@ -147,8 +147,8 @@ Archivos: **292**.
      - 14
      - 2
    * - **Total**
-     - **292**
-     - 92
+     - **300**
+     - 100
      - 184
      - 16
 
@@ -218,7 +218,7 @@ Archivos: **292**.
      - reStructuredText
      - Consolidado en la instrucción ehangor 1.0.0 (§41)
      - —
-     - 23
+     - 26
      - 5
      - ``MOVE``
      - ``doc/analysis/capabilities.rst``
@@ -638,7 +638,7 @@ Archivos: **292**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.0.0 (§42)
      - —
-     - 18
+     - 21
      - 7
      - ``MOVE``
      - ``doc/analysis/domain-model.rst``
@@ -666,7 +666,7 @@ Archivos: **292**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.0.0 (§39)
      - —
-     - 12
+     - 13
      - 6
      - ``MOVE``
      - ``doc/analysis/processes.rst``
@@ -694,7 +694,7 @@ Archivos: **292**.
      - reStructuredText
      - Borrador para revisión
      - —
-     - 23
+     - 24
      - 14
      - ``MOVE``
      - ``doc/architecture/00-vocabulary.rst``
@@ -736,7 +736,7 @@ Archivos: **292**.
      - reStructuredText
      - Analysis and Design cerrado (instrucciones 2.3.0 y 2.4.0; la 2.4.0 añade la cualificación …
      - —
-     - 11
+     - 12
      - 12
      - ``MOVE``
      - ``doc/architecture/03-target-architecture-and-evolution.rst``
@@ -1212,7 +1212,7 @@ Archivos: **292**.
      - reStructuredText
      - Propuesta cualificada (instrucciones 2.3.0 y 2.4.0)
      - —
-     - 7
+     - 8
      - 1
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0033-output-identity-and-storage-references.rst``
@@ -2011,7 +2011,7 @@ Archivos: **292**.
      - No declarado en la cabecera
      - ``README.md``
      - 5
-     - 27
+     - 33
      - ``UPDATE``
      - ``doc/knowledge-base/index.rst``
      - ``CONVERTED``
@@ -2102,14 +2102,42 @@ Archivos: **292**.
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
+   * - ``knowledge-base/research/diagrams/model-residency-fifo-chain.puml``
+     - Fuente PlantUML de un diagrama citado en knowledge-base/research/model-residency-and-memory-analysis.rst
+     - Fuente de diagrama
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.2 (§30): cadena real del lock FIFO global de OGAM en PlantUML
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/knowledge-base/research/diagrams/model-residency-fifo-chain.puml``
+     - ``NONE``
+     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - —
+     - check\_diagrams (gate docs); construcción con ``-W``
+   * - ``knowledge-base/research/diagrams/model-residency-fifo-chain.svg``
+     - SVG generado de diagrams/model-residency-fifo-chain.puml, citado con figure en knowledge-base/research/model-residency-and-memory-analysis.rst
+     - Salida generada de su fuente
+     - Otro
+     - Nuevo en la instrucción ehangor 1.4.2 (§30): cadena real del lock FIFO global de OGAM en PlantUML
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/knowledge-base/research/diagrams/model-residency-fifo-chain.svg``
+     - ``NONE``
+     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - SVG desactualizado frente a su fuente
+     - check\_diagrams (gate docs); construcción con ``-W``
    * - ``knowledge-base/research/inference-qualification-analysis.rst``
      - Investigar cómo se evalúan y cualifican combinaciones de modelo, runtime, hardware y configuración para una actividad, y dejar una metodología candidata de cualificación (unidad, métricas, corpus, procedimiento y veredictos) con un experimento aislado
      - Canónica
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (§98–§105, §40–§41): investigación; todo lo propuesto es candidato
      - —
-     - 7
      - 9
+     - 12
      - ``PRESERVE``
      - ``doc/knowledge-base/research/inference-qualification-analysis.rst``
      - ``NONE``
@@ -2172,13 +2200,27 @@ Archivos: **292**.
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
+   * - ``knowledge-base/research/linked-device-execution-analysis.rst``
+     - Conocimiento investigado sobre la ejecución y el aprovechamiento de resultados entre dispositivos del Usuario: Personal Mesh de Off Grid AI, separación conceptual, servidor de inferencia de SmolChat-Android y su seguridad, servicios en primer plano, teléfono como proveedor y necesidades independientes del mecanismo
+     - Canónica
+     - reStructuredText
+     - Nuevo en la instrucción ehangor 1.4.2 (§52–§54, §75–§80, §147): análisis estático del 2026-11-29, sin ejecución
+     - —
+     - 1
+     - 5
+     - ``PRESERVE``
+     - ``doc/knowledge-base/research/linked-device-execution-analysis.rst``
+     - ``NONE``
+     - Investigación especializada (1.4.2, §160): amplía los §10.2–§10.4 y §12.6 de la investigación de inferencia local, que no cubren el Personal Mesh, el servidor de SmolChat ni la dirección teléfono-proveedor; las propuestas a autoridades compartidas quedan en los hallazgos del frente
+     - Código de OGAM en repositorios privados no inspeccionables (pro, shared); referencias externas en ``/tmp/ref141`` no persistentes: la evidencia queda en rutas, líneas y commits
+     - Construcción con ``-W``; enlaces del verificador
    * - ``knowledge-base/research/local-ai-applications-analysis.rst``
      - Identificar, verificar y evaluar las aplicaciones de inteligencia artificial local de referencia, sus estrategias de integración y ejecución y su aplicabilidad a ehangor, con evidencia y disposición por hallazgo
      - Canónica
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (§61–§68, §128, §53): análisis estático del 2026-11-29, sin ejecución
      - —
-     - 7
+     - 12
      - 8
      - ``PRESERVE``
      - ``doc/knowledge-base/research/local-ai-applications-analysis.rst``
@@ -2186,6 +2228,34 @@ Archivos: **292**.
      - Autoridad nueva (1.4.1 §132): población de 22 aplicaciones externas sin autoridad equivalente; las propuestas para el inventario de referencias, SUP-P10, la lista de riesgos y el modelo de capacidades quedan en su §12
      - Referencias externas en ``/tmp/ref141`` no persistentes: la evidencia queda en rutas, líneas y commits
      - Construcción con ``-W``; enlaces del verificador
+   * - ``knowledge-base/research/model-artifact-acquisition-analysis.rst``
+     - Conocimiento investigado sobre la adquisición de modelos y artefactos de ejecución en las referencias (descargas de OGAM y su evolución, ModelDownloadService por proveedor, grupos de artefactos, artefactos versionados en Git, Hugging Face y registro en SmolChat, PocketPal como referencia) frente a los mecanismos existentes de ehangor, con evidencia, cobertura y disposición por hallazgo
+     - Canónica
+     - reStructuredText
+     - Nuevo en la instrucción ehangor 1.4.2 (§47–§51, §83–§84): análisis estático del 2026-11-29; solo se ejecutó el cálculo de SHA-256 de artefactos versionados de OGAM
+     - —
+     - 1
+     - 4
+     - ``PRESERVE``
+     - ``doc/knowledge-base/research/model-artifact-acquisition-analysis.rst``
+     - ``NONE``
+     - Investigación especializada (1.4.2, Parte VIII): amplía el análisis de inferencia local §11 y §13.6 y el de aplicaciones de IA local sin duplicarlos; las propuestas para riesgos, inventario y matriz §97 quedan en el registro de hallazgos del agente
+     - Referencias externas en ``/tmp/ref141`` y ``/tmp/ref142`` no persistentes: la evidencia queda en rutas, líneas y commits; submódulo ``pro`` y paquetes ``@offgrid/*`` no disponibles
+     - Construcción con ``-W``; enlaces del verificador
+   * - ``knowledge-base/research/model-residency-and-memory-analysis.rst``
+     - Conocimiento investigado sobre residencia de modelos, presupuesto y clasificación de memoria, mmap y presión, expulsión, co-residencia, concurrencia y ciclo de vida de contextos nativos, reconstruido desde OGAM y contrastado con SmolChat, con la evidencia contractual por responsabilidad frente a ehangor
+     - Canónica
+     - reStructuredText
+     - Nuevo en la instrucción ehangor 1.4.2 (Parte V, §22–§31, §41, §56): análisis estático del 2026-11-29, sin ejecución
+     - —
+     - 1
+     - 0
+     - ``PRESERVE``
+     - ``doc/knowledge-base/research/model-residency-and-memory-analysis.rst``
+     - ``NONE``
+     - Investigación especializada (1.4.2, §160 «Investigación de memoria» e «Investigación de residencia»): la profundidad sobre residencia y memoria no cabe en la investigación de inferencia local, §12, que se amplía sin modificarse; entrega la evidencia para la revisión de su §12.5
+     - Política de @offgrid/models y submódulo pro no accesibles; referencias en /tmp no persistentes: la evidencia queda en rutas, líneas y commits
+     - Construcción con ``-W``; enlaces del verificador; check\_diagrams
    * - ``knowledge-base/research/multimedia-playback-analysis.rst``
      - Investigar qué necesita ehangor para el consumo multilingüe (pistas, subtítulos, transcripción sincronizada), qué operaciones multimedia exige, cuáles requieren FFmpeg, qué aceleración y qué formatos son pertinentes, y contrastarlo con C19 y NEED-04 a NEED-07
      - Canónica
@@ -2193,7 +2263,7 @@ Archivos: **292**.
      - Nuevo en la instrucción ehangor 1.4.1 (Parte VIII, §43, §44, §46 a §48), 2026-11-29: análisis estático y un experimento aislado con material sintético
      - —
      - 6
-     - 13
+     - 17
      - ``PRESERVE``
      - ``doc/knowledge-base/research/multimedia-playback-analysis.rst``
      - ``NONE``
@@ -2206,13 +2276,27 @@ Archivos: **292**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (Partes IX y X, §49–§60), 2026-11-29: análisis estático y documentación oficial, sin ejecución
      - —
-     - 6
-     - 13
+     - 8
+     - 15
      - ``PRESERVE``
      - ``doc/knowledge-base/research/multiplatform-organization-analysis.rst``
      - ``NONE``
      - Investigación especializada (1.4.1 §132): su población (cadenas multiplataforma de referencias) no cabe en el inventario de referencias ni en el análisis de requisitos, y no es una decisión de arquitectura
      - Confundir alternativas investigadas con decisiones; desactualización de versiones de cadenas citadas
+     - Construcción con ``-W``; enlaces del verificador
+   * - ``knowledge-base/research/off-grid-ai-analysis.rst``
+     - Investigar de forma diferencial la organización, los paquetes compartidos, la aplicación de escritorio, la construcción y las dependencias privadas, el enrutamiento, la aceleración, Hexagon y QNN, los Engine Packs, la documentación de ingeniería, las pruebas, la CI y las licencias de Off Grid AI, con evidencia y disposición por hallazgo
+     - Canónica
+     - reStructuredText
+     - Nuevo en la instrucción ehangor 1.4.2 (Partes IV, VI y X: §17–§21, §32–§36, §55–§57; §144–§145), 2026-11-29: análisis estático sin ejecución
+     - —
+     - 1
+     - 8
+     - ``PRESERVE``
+     - ``doc/knowledge-base/research/off-grid-ai-analysis.rst``
+     - ``NONE``
+     - Investigación especializada: la investigación profunda de OGAM (§160) no cabe en el análisis de aplicaciones de IA local (22 aplicaciones, ficha comparativa) ni en el inventario; amplía su evidencia sin duplicarla y la citan las demás investigaciones de OGAM de la 1.4.2 por ruta
+     - Referencias en /tmp no persistentes (la evidencia queda en rutas, líneas y commits); repositorios privados shared y mobile-pro no inspeccionables; propuestas sin aprobar
      - Construcción con ``-W``; enlaces del verificador
    * - ``knowledge-base/research/on-device-inference-analysis.rst``
      - Conocimiento investigado sobre inferencia local para el procesamiento de ehangor: vocabulario, familias de modelos y tamaños verificados, runtimes, integración nativa, modalidades, ciclo de vida de modelos, recursos y procesamiento incremental
@@ -2220,7 +2304,7 @@ Archivos: **292**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (§69–§97): análisis estático y metadatos publicados; sin ejecución de runtimes
      - —
-     - 7
+     - 12
      - 14
      - ``PRESERVE``
      - ``doc/knowledge-base/research/on-device-inference-analysis.rst``
@@ -2234,13 +2318,41 @@ Archivos: **292**.
      - reStructuredText
      - Inventario de la instrucción ehangor 1.0.0; actualizado en la 1.2.0 (§18 y §19) con la …
      - —
-     - 11
+     - 13
      - 18
      - ``MOVE``
      - ``doc/knowledge-base/research/reference-inventory.rst``
      - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
+     - Construcción con ``-W``; enlaces del verificador
+   * - ``knowledge-base/research/search-and-retrieval-analysis.rst``
+     - Conocimiento investigado sobre búsqueda textual, búsqueda semántica, recuperación de fragmentos y RAG en las referencias, ciclo de vida de embeddings e índices y su relación con la búsqueda entre transcripciones de ehangor, con evidencia y disposición por hallazgo
+     - Canónica
+     - reStructuredText
+     - Nuevo en la instrucción ehangor 1.4.2 (§44–§46, §87, §91, §126): análisis estático y dos experimentos aislados fuera del repositorio
+     - —
+     - 1
+     - 6
+     - ``PRESERVE``
+     - ``doc/knowledge-base/research/search-and-retrieval-analysis.rst``
+     - ``NONE``
+     - Investigación especializada (1.4.2): búsqueda, recuperación e índices de embeddings no tienen autoridad con este detalle; las propuestas para la matriz §97, el dominio (F-06), R-42 y el inventario quedan en su §12
+     - Referencias externas en ``/tmp/ref141`` y ``/tmp/ref142`` y evidencias en ``/tmp/exp142/retrieval`` no persistentes: la evidencia queda en rutas, líneas, commits y SHA-256
+     - Construcción con ``-W``; enlaces del verificador
+   * - ``knowledge-base/research/smolchat-android-analysis.rst``
+     - Investigar SmolChat-Android como referencia de integración nativa Kotlin–JNI–C++–llama.cpp en Android (módulos, construcción NDK y CMake, artefactos, variantes por CPU, Vulkan, contratos de inferencia, GGUF, mmap/mlock, ciclo de vida, JNI, benchmark y pruebas) con evidencia y disposición de cada hallazgo
+     - Canónica
+     - reStructuredText
+     - Nuevo en la instrucción ehangor 1.4.2 (Partes XI–XIII, §58–§74, y XVI, §88–§90), 2026-11-29: análisis estático y experimentos aislados fuera del repositorio, sin construcción Android
+     - —
+     - 1
+     - 5
+     - ``PRESERVE``
+     - ``doc/knowledge-base/research/smolchat-android-analysis.rst``
+     - ``NONE``
+     - Investigación especializada: la 1.4.1 solo registró SmolChat en el análisis de aplicaciones de IA local; la profundidad nativa (§58–§74) no cabe allí sin mezclar responsabilidades
+     - Interpretar inferencias del código como comportamiento observado en Android; desactualización respecto de nuevas revisiones de SmolChat o llama.cpp
      - Construcción con ``-W``; enlaces del verificador
    * - ``knowledge-base/research/sphinx-analysis.rst``
      - Estudiar cómo organiza, construye, verifica y gobierna su documentación un proyecto que usa una raíz ``doc/`` sin ``source/``, en reStructuredText, para informar …
@@ -2290,7 +2402,7 @@ Archivos: **292**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (Parte V, §23 a §32): análisis estático del 2026-11-29 sobre ``e9a2a63``
      - —
-     - 7
+     - 8
      - 0
      - ``PRESERVE``
      - ``doc/knowledge-base/research/voiceblueprintpro-analysis.rst``
@@ -2402,7 +2514,7 @@ Archivos: **292**.
      - reStructuredText
      - Establecido en la instrucción ehangor 1.0.0 (§58, §59 y §97); reconciliado en la 1.1.0 …
      - —
-     - 9
+     - 12
      - 44
      - ``MOVE``
      - ``doc/project-management/continuity-plan.rst``
@@ -2570,7 +2682,7 @@ Archivos: **292**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 15
+     - 17
      - 11
      - ``MOVE``
      - ``doc/project-management/risk-list.rst``
@@ -3214,7 +3326,7 @@ Archivos: **292**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 52
+     - 53
      - 12
      - ``MOVE``
      - ``doc/requirements/business-rules.rst``
@@ -3424,7 +3536,7 @@ Archivos: **292**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 16
+     - 17
      - 28
      - ``MOVE``
      - ``doc/requirements/supplementary-specification.rst``
@@ -3438,7 +3550,7 @@ Archivos: **292**.
      - reStructuredText
      - Establecida en la instrucción ehangor 1.0.0 (§35, §54 a §57)
      - ``tests/tools/requirements/test_rst_fixture_representation.py``
-     - 10
+     - 12
      - 30
      - ``MOVE``
      - ``doc/requirements/traceability.rst``
@@ -3452,7 +3564,7 @@ Archivos: **292**.
      - reStructuredText
      - No declarado en la cabecera
      - ``tests/tools/requirements/fixtures/rst/README.md``, ``tests/tools/requirements/test_check_requirements_model.py``
-     - 13
+     - 14
      - 49
      - ``MOVE``
      - ``doc/requirements/use-case-model.rst``
