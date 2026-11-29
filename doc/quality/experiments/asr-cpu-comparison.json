@@ -1,0 +1,6396 @@
+{
+ "experiment": {
+  "id": "asr-cpu-comparison",
+  "nature": "isolated research experiment (ehangor 1.4.2, sections 100-105); not product code, not a product dependency",
+  "question": "Under one fixed CPU environment, how do whisper.cpp (English-only and multilingual), Moonshine (native runtime and sherpa-onnx), Zipformer and Parakeet compare in error rate, memory, CPU cost and load time on short English and Spanish read speech, does the 1.4.1 whisper.cpp result reproduce, and what changes when a long file is decoded whole or split with VAD?",
+  "verdict_rule": "No acceptance criteria are approved (D141-07 pending), so no combination can be QUALIFIED; a combination that ran 3/3 with output is EXECUTABLE_NOT_QUALIFIED; a combination whose output is unusable without any error is reported as an observed failure mode, not as INCOMPATIBLE (the model is fine when the audio is segmented).",
+  "contention": "The VM was shared with other agents running builds and documentation checks. Each repetition records foreign_cpu_s (system busy CPU minus the child's CPU). Error rates, transcripts and peak RSS are not affected by contention; wall-clock RTF and load times of contaminated repetitions are not representative; rtf_cpu ((user+sys)/duration) is the contention-robust cost indicator (still affected by shared caches and hyper-threads). A timing-only re-run was attempted and aborted because contention persisted (runs/timing-aborted.log, outside Git)."
+ },
+ "date_utc": "2026-11-29T22:17:14+00:00",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 2,
+  "threads": 2,
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz, 2 vCPU, AVX2/AVX-512/AVX-VNNI/AMX (whisper.cpp system_info)",
+  "memory_total_mib": 8023,
+  "swap": "none",
+  "os": "Ubuntu 24.04.5 LTS, kernel 6.18.44",
+  "python": "3.13.18 (uv venv)",
+  "ffmpeg": "6.1.1-3ubuntu5 (audio conversion only)",
+  "omp_wait_policy": "PASSIVE for every child process"
+ },
+ "provenance": {
+  "scripts": {
+   "prepare_spanish_audio.py": {
+    "path": "/tmp/exp142/speech/scripts/prepare_spanish_audio.py",
+    "sha256": "f02fd89c237173a0cdfbc58436598fd6e5add5d1a3b5d2d3dd9008bdec19cdc9"
+   },
+   "prepare_long_spanish.py": {
+    "path": "/tmp/exp142/speech/scripts/prepare_long_spanish.py",
+    "sha256": "e93a1583046dbb3ab54c2ad6ee98fcb4ce6f8027de8beb3954e3354b9b1f8e65"
+   },
+   "asr_worker.py": {
+    "path": "/tmp/exp142/speech/scripts/asr_worker.py",
+    "sha256": "071f627ed0855af80b116fd50b62dd30ba30fce06a97fbff0367f541c08fe6c9"
+   },
+   "run_asr_campaign.py": {
+    "path": "/tmp/exp142/speech/scripts/run_asr_campaign.py",
+    "sha256": "fcbe01403565d81816679a542a951d05def563d7025e4f473a07bf62ab5e973a"
+   },
+   "finalize_campaign.py": {
+    "path": "/tmp/exp142/speech/scripts/finalize_campaign.py",
+    "sha256": "5dfe73ff99401b117bbbbe74cbe84404f04307e4a31c5a1efffaa75f08806d1d"
+   },
+   "campaign.json": {
+    "path": "/tmp/exp142/speech/campaign.json",
+    "sha256": "19e7d9a3f4f8ea0e9fe37f2feb2cec4c16f62b3c592e114ba72dc9a249debc35"
+   }
+  },
+  "runtimes": {
+   "whisper.cpp": {
+    "commit": "79b11911d9d38c4be2fc7dc8b4efeff3324c090f",
+    "binary": "/tmp/ref141/qual-exp/whisper-build/bin/whisper-cli",
+    "binary_sha256": "e0b7151559a847df88c7ede14da98e0cf43ae632b51787a473bbc088cf43872b",
+    "build": "the 1.4.1 build (Release, GGML_NATIVE=ON, BUILD_SHARED_LIBS=OFF; dynamic PIE)",
+    "license": "MIT",
+    "command": "whisper-cli -m <model> -f <wav> -l <en|es> -t 2 -otxt -oj -of <tmp> (beam 5, best-of 5, flash attention default)"
+   },
+   "moonshine-voice": {
+    "version": "0.1.6",
+    "wheel": "moonshine_voice-0.1.6-py3-none-manylinux_2_34_x86_64.whl",
+    "wheel_sha256": "04e438f393af3f963ac7988204f379d04a9c8949801595cab4bd68a7ceedf6c7",
+    "source_repository": "https://github.com/moonshine-ai/moonshine",
+    "source_commit_inspected": "d8d8fa29d05ca67441a7719e70099f9f48917a93",
+    "license": "MIT",
+    "api": "Transcriber(model_dir, ModelArch, options={return_audio_data:false}).transcribe_without_streaming(samples, 16000)"
+   },
+   "sherpa-onnx": {
+    "version": "2.0.3",
+    "wheels": {
+     "sherpa_onnx-2.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": "fd9ae354b544781399efb3302d5a822627b8be3971ea7671198af490dbb38408",
+     "sherpa_onnx_core-2.0.3-py3-none-manylinux2014_x86_64.whl": "3c4e54ed9ac03ef8cc9b7340dc18a1203017bdd0e4ecc9923562560006d881e0"
+    },
+    "license": "Apache-2.0",
+    "api": "OfflineRecognizer.from_transducer / from_moonshine, num_threads=2, greedy_search; VAD: VoiceActivityDetector with silero (threshold 0.5, min_silence 0.25 s, min_speech 0.25 s, max_speech 15 s)"
+   }
+  },
+  "models": [
+   {
+    "name": "ggml-tiny.bin / ggml-base.bin",
+    "source": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/<file>",
+    "license": "MIT (model card)"
+   },
+   {
+    "name": "ggml-tiny.en.bin / ggml-base.en.bin",
+    "source": "same revision; reused from the 1.4.1 experiment",
+    "license": "MIT (model card)"
+   },
+   {
+    "name": "moonshine tiny-en, base-en, tiny-streaming-en, tiny-streaming-es",
+    "source": "https://download.moonshine.ai/model/{tiny-en/quantized/tiny-en, base-en/quantized/base-en, tiny-streaming-en/quantized_26_11_02, tiny-streaming-es/quantized_26_08_24}/<file>",
+    "revision": "dated CDN directory; sizes match core/moonshine-model-file-metadata.generated.cpp at d8d8fa2",
+    "license": "MIT (LICENSE of the repository: English and streaming models)"
+   },
+   {
+    "name": "sherpa-onnx-moonshine-tiny-en-int8",
+    "source": "https://huggingface.co/csukuangfj/sherpa-onnx-moonshine-tiny-en-int8/resolve/bf2b762c076d8ea61e2af0b3851c9564fb77552e/<file>",
+    "license": "MIT (LICENSE file in the repository; no card field)"
+   },
+   {
+    "name": "sherpa-onnx-zipformer-small-en-2023-06-26 (int8)",
+    "source": "https://huggingface.co/csukuangfj/sherpa-onnx-zipformer-small-en-2023-06-26/resolve/e8add5377a6cb7b629b5a0e08d6afe7a73442814/<file>",
+    "license": "Apache-2.0 (card)",
+    "training_data_note": "trained on LibriSpeech (Zengwei/icefall-asr-librispeech-zipformer-small-2023-05-16): the English corpus is LibriSpeech dev-clean, so the domain is shared"
+   },
+   {
+    "name": "sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8",
+    "source": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/ed5d745623472f97cfc2e6c2916ee248798fc5a8/<file>",
+    "license": "CC-BY-4.0 (card); export Apache-2.0"
+   },
+   {
+    "name": "silero_vad.onnx",
+    "source": "https://huggingface.co/csukuangfj/vad/resolve/fba88cd2e921609e7675c3aaf51e0b9b295da4bc/silero_vad.onnx",
+    "size_bytes": 1807522,
+    "sha256": "a35ebf52fd3ce5f1469b2a36158dba761bc47b973ea3382b3186ca15b1f5af28",
+    "license": "MIT (Silero VAD upstream; no card field in the mirror)"
+   }
+  ],
+  "downloads_total_bytes_approx": 1350000000
+ },
+ "corpora": {
+  "en": {
+   "duration_s": 82.335,
+   "language": "en",
+   "normalizations": [
+    "en-ascii"
+   ],
+   "sha256": "052852e6cfea635451498cea71d3b6285719a9fa697656420e3a16d7459bcae9",
+   "reference_words_en_or_es": 188,
+   "source": "LibriSpeech dev-clean speaker 1272, ten utterances, via edge-llm-bench evaldata at 76711d45 (the 1.4.1 corpus)",
+   "license": "CC BY 4.0",
+   "words": 188
+  },
+  "es": {
+   "duration_s": 82.73,
+   "language": "es",
+   "normalizations": [
+    "es-unicode",
+    "es-folded"
+   ],
+   "sha256": "7ee4ccfaa68d03fc5bb488d232315f34d545e90564f947dfda941c75f071bf66",
+   "reference_words_en_or_es": 219,
+   "source": "MLS spanish/test, facebook/multilingual_librispeech@2e83e61823b4c47dcbcb1980bb88601274127609 (parquet sha256 ffc32cb4a2d015c9b812a3c1dab3b60d4ea3fd01e3c3f8c9631fd51b730c99f3)",
+   "license": "CC BY 4.0",
+   "stored_audio": "Ogg Opus in the parquet (lossy)",
+   "utterances": [
+    "11266_10604_000000",
+    "3471_1378_000100",
+    "5691_4369_000007",
+    "5691_4369_000008",
+    "8306_7405_000106",
+    "8306_7405_000105"
+   ],
+   "speakers": 4,
+   "stream_sha256": "7ee4ccfaa68d03fc5bb488d232315f34d545e90564f947dfda941c75f071bf66",
+   "words": 219,
+   "stream_rule": "concatenate in the listed order, no inserted silence"
+  },
+  "es-long": {
+   "duration_s": 309.76,
+   "language": "es",
+   "normalizations": [
+    "es-unicode",
+    "es-folded"
+   ],
+   "sha256": "0d754688dcc129a5d14546b73b0f5957cacfd28944bdadb78ec28f61808fef7a",
+   "reference_words_en_or_es": 736,
+   "source": "same parquet",
+   "license": "CC BY 4.0",
+   "rule": "consecutive utterances of the first chapter of speakers 10667 and 97 until each passes 150 s; no inserted silence",
+   "utterances": [
+    "10667_6706_000000",
+    "10667_6706_000001",
+    "10667_6706_000002",
+    "10667_6706_000003",
+    "10667_6706_000004",
+    "10667_6706_000005",
+    "10667_6706_000006",
+    "10667_6706_000007",
+    "10667_6706_000008",
+    "10667_6706_000009",
+    "10667_6706_000010",
+    "97_567_000000",
+    "97_567_000001",
+    "97_567_000002",
+    "97_567_000003",
+    "97_567_000004",
+    "97_567_000005",
+    "97_567_000006",
+    "97_567_000007",
+    "97_567_000008",
+    "97_567_000009"
+   ],
+   "speakers": 2,
+   "stream_sha256": "0d754688dcc129a5d14546b73b0f5957cacfd28944bdadb78ec28f61808fef7a",
+   "words": 736
+  }
+ },
+ "method": {
+  "repetitions": 3,
+  "process_per_repetition": "fresh process",
+  "peak_rss": "ru_maxrss of the child via os.wait4; baseline-en measures the interpreter with numpy, sherpa_onnx and moonshine_voice imported and no model (about 63 MiB)",
+  "normalization": {
+   "en-ascii": "the 1.4.1 rule: lowercase; hyphen -> space; keep a-z 0-9 apostrophe space; collapse; no number expansion",
+   "es-unicode": "lowercase (NFC); hyphen -> space; keep Unicode letters, digits and apostrophe; collapse; accents kept",
+   "es-folded": "es-unicode then remove combining marks (accent-insensitive), illustrative: MLS keeps old orthography such as 'á' as a preposition"
+  },
+  "wer": "word Levenshtein with backtrace for substitutions, deletions, insertions over the normalized reference",
+  "cer": "character Levenshtein over normalized words joined by single spaces",
+  "rtf": "rtf_processing = engine processing time without load / duration (whisper: total-load from whisper_print_timings; workers: decode time measured in-process, including conversion of samples to the engine input); rtf_wall = process wall time / duration; rtf_cpu = (user+sys CPU of the child) / duration",
+  "segments": "whisper JSON segments; moonshine lines; VAD segments; whole-file sherpa decoding returns no segments",
+  "clean_repetition": "foreign_cpu_s <= max(0.5 s, 10 % of the child's user+sys CPU); *_clean_median fields use only those repetitions; contaminated_repetitions counts the others"
+ },
+ "runs": [
+  {
+   "id": "baseline-en",
+   "corpus": "en",
+   "engine": "baseline",
+   "model": "none (interpreter + numpy + runtimes imported)",
+   "model_files": [
+    {
+     "name": "ggml-base.bin",
+     "size_bytes": 147951465,
+     "sha256": "60ed5bc3dd14eea856493d334349b405782ddcaf0028d4b5df4088345fba2efe"
+    },
+    {
+     "name": "ggml-tiny.bin",
+     "size_bytes": 77691713,
+     "sha256": "be07e048e1e599ad46341c8d2a135645097a538221678b7acdd1b1919c6e1b21"
+    },
+    {
+     "name": "decoder_model_merged.ort",
+     "size_bytes": 109424400,
+     "sha256": "d9d7b333af34bc552580576ddcf248a1c6c839e0d3b43b09afb9376ed009899d"
+    },
+    {
+     "name": "encoder_model.ort",
+     "size_bytes": 31326816,
+     "sha256": "7c66495948d0d08ec1af454cd4b5514862ae6511e94712a60e6d83eaec8dc8cf"
+    },
+    {
+     "name": "tokenizer.bin",
+     "size_bytes": 249974,
+     "sha256": "6884b35fd6377d4c4d32336a0bc152f36b64d1e45b6503683cdc238250a8472d"
+    },
+    {
+     "name": "decoder_model_merged.ort",
+     "size_bytes": 30412256,
+     "sha256": "cf524c4862d36e9e5ab032eddc73637efd822d70e868ac575cf1a46e1e4708a0"
+    },
+    {
+     "name": "encoder_model.ort",
+     "size_bytes": 13281600,
+     "sha256": "94e90a4654fc45cdfedb77c4c08e1739f48862998e58fada384b25118134f221"
+    },
+    {
+     "name": "tokenizer.bin",
+     "size_bytes": 249974,
+     "sha256": "6884b35fd6377d4c4d32336a0bc152f36b64d1e45b6503683cdc238250a8472d"
+    },
+    {
+     "name": "adapter.ort",
+     "size_bytes": 1319616,
+     "sha256": "c5f9f7cc98c27a965d8e200816f7e5c07b892712bb30cf07444bbde4ffd38199"
+    },
+    {
+     "name": "cross_kv.ort",
+     "size_bytes": 1287504,
+     "sha256": "5f68900da4ea20f40fbe67bbec36399f0d47faedbd7198b29abd9dc5f472ef9f"
+    },
+    {
+     "name": "decoder_kv.ort",
+     "size_bytes": 32748720,
+     "sha256": "6564f2c9a19de44195a53e336e07d05108f14babab57105d623bb68b79572d75"
+    },
+    {
+     "name": "encoder.ort",
+     "size_bytes": 7675392,
+     "sha256": "617e403b2aae48f2474e0b148bf835deb9510bc8692efeabfe27203959a3256e"
+    },
+    {
+     "name": "frontend.model.ort",
+     "size_bytes": 23392,
+     "sha256": "5662679f0e5758646d8eade3bc4b5d9ebda875feb6e696c0cc5f1a08fea2219e"
+    },
+    {
+     "name": "frontend.weights.ort",
+     "size_bytes": 2093416,
+     "sha256": "55c91d7efab9f7506d7d753131cba72145ff016be3447319fe414a31e13f25b4"
+    },
+    {
+     "name": "streaming_config.json",
+     "size_bytes": 509,
+     "sha256": "74fe5ddebd63b17caf59e8a3b18c17547ff7bce1642050edbb1c3962674f8950"
+    },
+    {
+     "name": "tokenizer.bin",
+     "size_bytes": 249974,
+     "sha256": "6884b35fd6377d4c4d32336a0bc152f36b64d1e45b6503683cdc238250a8472d"
+    },
+    {
+     "name": "adapter.ort",
+     "size_bytes": 1318472,
+     "sha256": "2efd97cd2ee7d89578dd1d429a849be9fe37ac81dd9c4e1d31c8a2e7f85d43e6"
+    },
+    {
+     "name": "cross_kv.ort",
+     "size_bytes": 1288120,
+     "sha256": "9e268b1b3bb0f9ff79bca6e76055d41298de0a5ba52505ee04907a2642efa3ae"
+    },
+    {
+     "name": "decoder_kv.ort",
+     "size_bytes": 19717336,
+     "sha256": "7adf56b982df98e385d71823b9a40cf9296ae3a746efcf03f3d7bb4604032db0"
+    },
+    {
+     "name": "encoder.ort",
+     "size_bytes": 7772792,
+     "sha256": "ec9eb43a01fbfe242a2c6a86050cffe4a31050e1c9f084e98560d6c100004505"
+    },
+    {
+     "name": "frontend.model.ort",
+     "size_bytes": 23176,
+     "sha256": "9d19434b861de0c1d2aff52556911ae565cf3212ebe6d7f797c76c5c5066c2fc"
+    },
+    {
+     "name": "frontend.weights.ort",
+     "size_bytes": 2093280,
+     "sha256": "5e4d5471cd5d984d4b94a603d861539ebf1dc72de11b0cf13f38316725d5ce48"
+    },
+    {
+     "name": "streaming_config.json",
+     "size_bytes": 509,
+     "sha256": "d31afd7c2dd5ee9ae3fa232312c5b42cb3e4fe1c6e9c53d885f2bea63023790a"
+    },
+    {
+     "name": "tokenizer.bin",
+     "size_bytes": 102888,
+     "sha256": "5fbb7d4314dcb18e03c5f975609e4a4cd572b22b01d2b2accb1b3e6830696f36"
+    },
+    {
+     "name": "LICENSE",
+     "size_bytes": 1071,
+     "sha256": "29f60769d1779eb7e196d96b8d2dd471d0263cf8200c79e55c0c00183971ee1b"
+    },
+    {
+     "name": "README.md",
+     "size_bytes": 175,
+     "sha256": "47c3767ed840f4176000cd6b8bab82c6c5e0acfc1c702d93cdefe85ee48d7d89"
+    },
+    {
+     "name": "cached_decode.int8.onnx",
+     "size_bytes": 45264830,
+     "sha256": "2aff28bba6a03d8dcf5c9feac45462629bae37317442299f28115ad09da773f6"
+    },
+    {
+     "name": "encode.int8.onnx",
+     "size_bytes": 18249187,
+     "sha256": "8774dfba578de027ec6595c2c654a0836434489bc963a0db124a7f181f571acb"
+    },
+    {
+     "name": "preprocess.onnx",
+     "size_bytes": 6800738,
+     "sha256": "f33addce61a143460fe753b5ee5b7db255e5140b5b779c065b94f6c83ff0bf4e"
+    },
+    {
+     "name": "tokens.txt",
+     "size_bytes": 436688,
+     "sha256": "1165c2aeb9f72f457a83be2d459a09054f27490acd9b41bd43794dfd25e296ea"
+    },
+    {
+     "name": "uncached_decode.int8.onnx",
+     "size_bytes": 53216096,
+     "sha256": "216737000dd5881a17aa043f6bbd286add33e4c3b0ae257153e2ec15438bdc41"
+    },
+    {
+     "name": "README.md",
+     "size_bytes": 4905,
+     "sha256": "701a3375e3fe77308d280c673d34146162d2f1602b44f97d99086e3f537a1119"
+    },
+    {
+     "name": "decoder.int8.onnx",
+     "size_bytes": 11845274,
+     "sha256": "0222a86147299d4dee90edf95b6d13827edb42ad8b7c9cf0b2582f030937c0b5"
+    },
+    {
+     "name": "encoder.int8.onnx",
+     "size_bytes": 652282294,
+     "sha256": "1afbe69c1ffdabee94755f42e4daf1d93549131a3da11356bda84fcef0f2c479"
+    },
+    {
+     "name": "joiner.int8.onnx",
+     "size_bytes": 6355277,
+     "sha256": "cbd02f3696e9944970111fb439d9c3fd365a80374565f13f2b9c7007d253fc98"
+    },
+    {
+     "name": "tokens.txt",
+     "size_bytes": 93939,
+     "sha256": "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d"
+    },
+    {
+     "name": "README.md",
+     "size_bytes": 212,
+     "sha256": "491b4319e0f8fcb3297816d4feb85adc6d208e1c9f03b934fc8d057be977f589"
+    },
+    {
+     "name": "decoder-epoch-99-avg-1.int8.onnx",
+     "size_bytes": 1307236,
+     "sha256": "f462ab9189ba6f9b2658774e6bf3d651913de54a3833655dc5e093e2f5e4c2b6"
+    },
+    {
+     "name": "encoder-epoch-99-avg-1.int8.onnx",
+     "size_bytes": 26015366,
+     "sha256": "3a6ac78a31cc2c60ca8c1e2e2f43c878fbbcaf051ada4900e0a42ef8ba53d375"
+    },
+    {
+     "name": "joiner-epoch-99-avg-1.int8.onnx",
+     "size_bytes": 259335,
+     "sha256": "6b183b6ec656e4d3ca6b86d0aeca992dac14df80aae6b416d7c068d0ff2bd4d7"
+    },
+    {
+     "name": "tokens.txt",
+     "size_bytes": 5048,
+     "sha256": "49e3c2646595fd907228b3c6787069658f67b17377c60aeb8619c4551b2316fb"
+    },
+    {
+     "name": "silero_vad.onnx",
+     "size_bytes": 1807522,
+     "sha256": "a35ebf52fd3ce5f1469b2a36158dba761bc47b973ea3382b3186ca15b1f5af28"
+    }
+   ],
+   "summary": {
+    "repetitions": 3,
+    "exit_codes": [
+     0,
+     0,
+     0
+    ],
+    "identical_transcripts": true,
+    "contaminated_repetitions": 3,
+    "foreign_cpu_s": [
+     0.551,
+     1.05,
+     1.075
+    ],
+    "clean_repetitions": 0,
+    "rtf_processing_clean_median": null,
+    "load_s_clean_median": null,
+    "load_s_median": 0.0,
+    "load_s_range": [
+     0.0,
+     0.0
+    ],
+    "release_s_median": 0.0,
+    "rtf_processing_median": 0.0,
+    "rtf_processing_range": [
+     0.0,
+     0.0
+    ],
+    "rtf_wall_median": 0.0074,
+    "rtf_cpu_median": 0.0019,
+    "rtf_cpu_range": [
+     0.0017,
+     0.0023
+    ],
+    "max_rss_mib_median": 62.8,
+    "max_rss_mib_range": [
+     62.7,
+     62.8
+    ],
+    "segments": 0,
+    "error_rates": {
+     "en-ascii": {
+      "substitutions": 0,
+      "deletions": 188,
+      "insertions": 0,
+      "reference_words": 188,
+      "wer": 1.0,
+      "cer": 1.0
+     }
+    },
+    "error_rates_identical_across_repetitions": true
+   },
+   "segment_bounds_rep1": [],
+   "transcript_rep1": "",
+   "repetitions_raw": [
+    {
+     "repetition": 1,
+     "exit_code": 0,
+     "wall_s": 0.347,
+     "max_rss_kib": 64292,
+     "user_s": 0.132,
+     "sys_s": 0.027,
+     "load_s": 0.0,
+     "process_s": 0.0,
+     "release_s": 0.0,
+     "rtf_processing": 0.0,
+     "rtf_wall": 0.0042,
+     "foreign_cpu_s": 0.551,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.998,
+     "loadavg_after": [
+      "8.83",
+      "10.05",
+      "8.30"
+     ],
+     "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "repetition": 2,
+     "exit_code": 0,
+     "wall_s": 0.622,
+     "max_rss_kib": 64224,
+     "user_s": 0.136,
+     "sys_s": 0.054,
+     "load_s": 0.0,
+     "process_s": 0.0,
+     "release_s": 0.0,
+     "rtf_processing": 0.0,
+     "rtf_wall": 0.0076,
+     "foreign_cpu_s": 1.05,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 1.0,
+     "loadavg_after": [
+      "8.60",
+      "9.99",
+      "8.29"
+     ],
+     "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "repetition": 3,
+     "exit_code": 0,
+     "wall_s": 0.608,
+     "max_rss_kib": 64356,
+     "user_s": 0.116,
+     "sys_s": 0.028,
+     "load_s": 0.0,
+     "process_s": 0.0,
+     "release_s": 0.0,
+     "rtf_processing": 0.0,
+     "rtf_wall": 0.0074,
+     "foreign_cpu_s": 1.075,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 1.001,
+     "loadavg_after": [
+      "8.47",
+      "9.94",
+      "8.28"
+     ],
+     "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ],
+   "verdict_candidate": "NOT_APPLICABLE (measurement baseline)"
+  },
+  {
+   "id": "whispercpp-tiny.en-en",
+   "corpus": "en",
+   "engine": "whisper.cpp",
+   "model": "ggml-tiny.en.bin",
+   "model_files": [
+    {
+     "name": "ggml-tiny.en.bin",
+     "size_bytes": 77704715,
+     "sha256": "921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f"
+    }
+   ],
+   "summary": {
+    "repetitions": 3,
+    "exit_codes": [
+     0,
+     0,
+     0
+    ],
+    "identical_transcripts": true,
+    "contaminated_repetitions": 3,
+    "foreign_cpu_s": [
+     83.368,
+     71.332,
+     80.267
+    ],
+    "clean_repetitions": 0,
+    "rtf_processing_clean_median": null,
+    "load_s_clean_median": null,
+    "load_s_median": 0.3249,
+    "load_s_range": [
+     0.1679,
+     0.3807
+    ],
+    "release_s_median": null,
+    "rtf_processing_median": 0.5557,
+    "rtf_processing_range": [
+     0.4973,
+     0.5788
+    ],
+    "rtf_wall_median": 0.562,
+    "rtf_cpu_median": 0.1492,
+    "rtf_cpu_range": [
+     0.1398,
+     0.1529
+    ],
+    "max_rss_mib_median": 254.0,
+    "max_rss_mib_range": [
+     253.9,
+     254.1
+    ],
+    "segments": 18,
+    "error_rates": {
+     "en-ascii": {
+      "substitutions": 20,
+      "deletions": 2,
+      "insertions": 0,
+      "reference_words": 188,
+      "wer": 0.117,
+      "cer": 0.0537
+     }
+    },
+    "error_rates_identical_across_repetitions": true
+   },
+   "segment_bounds_rep1": [
+    [
+     0.0,
+     5.44
+    ],
+    [
+     5.44,
+     11.12
+    ],
+    [
+     11.12,
+     15.44
+    ],
+    [
+     15.44,
+     21.48
+    ],
+    [
+     21.48,
+     26.36
+    ],
+    [
+     26.36,
+     32.04
+    ],
+    [
+     32.04,
+     34.6
+    ],
+    [
+     34.6,
+     40.36
+    ],
+    [
+     40.36,
+     42.88
+    ],
+    [
+     42.88,
+     48.96
+    ],
+    [
+     48.96,
+     53.16
+    ],
+    [
+     53.16,
+     58.64
+    ],
+    [
+     58.64,
+     62.76
+    ],
+    [
+     62.76,
+     67.88
+    ],
+    [
+     67.88,
+     69.4
+    ],
+    [
+     69.4,
+     74.16
+    ],
+    [
+     74.16,
+     79.44
+    ],
+    [
+     79.44,
+     81.78
+    ]
+   ],
+   "transcript_rep1": "Nor is Mr. Quilter's manner less interesting than his matter.\nHe has grave doubts whether Sir Frederick Layton's work is really Greek after all, and\ncan discover in it but little of rocky Ithaca.\nLinnell's pictures are a sort of up-gards and atom paintings, and Mason's exquisite\nidles are as national as a jingo poem.\nMr. Burkett Foster's landscapes smile at one much in the same way that Mr. Carker used\nto flash his teeth.\nAnd Mr. John Collier gives his sitter a cheerful slap in the back, before he says, like\na shampooer and a Turkish bath.\nNext man, he laments most bitterly the divorce that has been made between decorative\nart and what we usually call pictures.\nSix a customary appeal to the last judgment and reminds us that in the great days of art\nMichelangelo was the furnishing upholsterer.\nThe little girl had been asleep, but she heard the wraps and opened the door.\nWhere is that?\nThe buzzers were triggered as muscles into complete relaxation.\nThe other voice snapped with a harsh urgency, clearly used to command.\nthe 20s, 10 seconds.",
+   "repetitions_raw": [
+    {
+     "repetition": 1,
+     "exit_code": 0,
+     "wall_s": 47.983,
+     "max_rss_kib": 259956,
+     "user_s": 12.31,
+     "sys_s": 0.282,
+     "load_s": 0.1679,
+     "process_s": 47.6532,
+     "release_s": null,
+     "rtf_processing": 0.5788,
+     "rtf_wall": 0.5828,
+     "foreign_cpu_s": 83.368,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 1.0,
+     "loadavg_after": [
+      "10.19",
+      "10.17",
+      "8.45"
+     ],
+     "text_sha256": "cb84082343cd7ee9ce190be0f13c3329861d5fe7bddec0e42100dcc6d68f173c"
+    },
+    {
+     "repetition": 2,
+     "exit_code": 0,
+     "wall_s": 41.411,
+     "max_rss_kib": 260056,
+     "user_s": 11.203,
+     "sys_s": 0.304,
+     "load_s": 0.3249,
+     "process_s": 40.9486,
+     "release_s": null,
+     "rtf_processing": 0.4973,
+     "rtf_wall": 0.503,
+     "foreign_cpu_s": 71.332,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 1.0,
+     "loadavg_after": [
+      "9.70",
+      "10.03",
+      "8.49"
+     ],
+     "text_sha256": "cb84082343cd7ee9ce190be0f13c3329861d5fe7bddec0e42100dcc6d68f173c"
+    },
+    {
+     "repetition": 3,
+     "exit_code": 0,
+     "wall_s": 46.274,
+     "max_rss_kib": 260196,
+     "user_s": 11.942,
+     "sys_s": 0.341,
+     "load_s": 0.3807,
+     "process_s": 45.7531,
+     "release_s": null,
+     "rtf_processing": 0.5557,
+     "rtf_wall": 0.562,
+     "foreign_cpu_s": 80.267,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.999,
+     "loadavg_after": [
+      "9.69",
+      "9.97",
+      "8.55"
+     ],
+     "text_sha256": "cb84082343cd7ee9ce190be0f13c3329861d5fe7bddec0e42100dcc6d68f173c"
+    }
+   ],
+   "verdict_candidate": "EXECUTABLE_NOT_QUALIFIED"
+  },
+  {
+   "id": "whispercpp-base.en-en",
+   "corpus": "en",
+   "engine": "whisper.cpp",
+   "model": "ggml-base.en.bin",
+   "model_files": [
+    {
+     "name": "ggml-base.en.bin",
+     "size_bytes": 147964211,
+     "sha256": "a03779c86df3323075f5e796cb2ce5029f00ec8869eee3fdfb897afe36c6d002"
+    }
+   ],
+   "summary": {
+    "repetitions": 3,
+    "exit_codes": [
+     0,
+     0,
+     0
+    ],
+    "identical_transcripts": true,
+    "contaminated_repetitions": 3,
+    "foreign_cpu_s": [
+     160.963,
+     139.809,
+     106.701
+    ],
+    "clean_repetitions": 0,
+    "rtf_processing_clean_median": null,
+    "load_s_clean_median": null,
+    "load_s_median": 0.602,
+    "load_s_range": [
+     0.3654,
+     0.6842
+    ],
+    "release_s_median": null,
+    "rtf_processing_median": 0.9841,
+    "rtf_processing_range": [
+     0.7793,
+     1.1116
+    ],
+    "rtf_wall_median": 0.9943,
+    "rtf_cpu_median": 0.2885,
+    "rtf_cpu_range": [
+     0.2758,
+     0.2908
+    ],
+    "max_rss_mib_median": 367.4,
+    "max_rss_mib_range": [
+     367.3,
+     367.4
+    ],
+    "segments": 17,
+    "error_rates": {
+     "en-ascii": {
+      "substitutions": 18,
+      "deletions": 3,
+      "insertions": 0,
+      "reference_words": 188,
+      "wer": 0.1117,
+      "cer": 0.0537
+     }
+    },
+    "error_rates_identical_across_repetitions": true
+   },
+   "segment_bounds_rep1": [
+    [
+     0.0,
+     5.44
+    ],
+    [
+     5.44,
+     11.12
+    ],
+    [
+     11.12,
+     14.76
+    ],
+    [
+     14.76,
+     21.48
+    ],
+    [
+     21.48,
+     26.36
+    ],
+    [
+     26.36,
+     32.04
+    ],
+    [
+     32.04,
+     34.6
+    ],
+    [
+     34.6,
+     41.12
+    ],
+    [
+     41.12,
+     43.24
+    ],
+    [
+     43.24,
+     49.32
+    ],
+    [
+     49.32,
+     55.92
+    ],
+    [
+     55.92,
+     62.76
+    ],
+    [
+     62.76,
+     67.84
+    ],
+    [
+     67.84,
+     69.4
+    ],
+    [
+     69.4,
+     74.16
+    ],
+    [
+     74.16,
+     79.44
+    ],
+    [
+     79.44,
+     81.78
+    ]
+   ],
+   "transcript_rep1": "Nor is Mr. Quilter's manner less interesting than his matter.\nHe has grave doubts whether Sir Frederick Layton's work is really Greek after all, and\ncan discover in it but little of rocky Ithaca.\nLynille's pictures are a sort of up-guards and atom paintings, and Mason's exquisite\nidols are as national as a jingo poem.\nMr. Birkett Foster's landscapes smile at one much in the same way that Mr. Carker used\nto flash his teeth.\nAnd Mr. John Collier gives his sitter a cheerful slap on the back, before he says, like a shampoo\nor a Turkish bath.\nNext man, he laments most bitterly the divorce that has been made between decorative art\nand what we usually call pictures, makes a customary appeal to the last judgment and\nreminds us that in the great days of art Michelangelo was the furnishing upholsteror.\nThe little girl had been asleep, but she heard the raps and opened the door.\nWhere is that?\nThe buzzers were triggered his muscles into complete relaxation.\nThe other voice snapped with a harsh urgency clearly used to command.\n20s, 10 seconds.",
+   "repetitions_raw": [
+    {
+     "repetition": 1,
+     "exit_code": 0,
+     "wall_s": 92.361,
+     "max_rss_kib": 376224,
+     "user_s": 23.316,
+     "sys_s": 0.441,
+     "load_s": 0.602,
+     "process_s": 91.5269,
+     "release_s": null,
+     "rtf_processing": 1.1116,
+     "rtf_wall": 1.1218,
+     "foreign_cpu_s": 160.963,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 1.001,
+     "loadavg_after": [
+      "10.23",
+      "10.03",
+      "8.70"
+     ],
+     "text_sha256": "74ebc1337150b975521e42cdd95603311b7d7c786e581e6bf33b06e492271c96"
+    },
+    {
+     "repetition": 2,
+     "exit_code": 0,
+     "wall_s": 81.868,
+     "max_rss_kib": 376080,
+     "user_s": 23.497,
+     "sys_s": 0.444,
+     "load_s": 0.6842,
+     "process_s": 81.0263,
+     "release_s": null,
+     "rtf_processing": 0.9841,
+     "rtf_wall": 0.9943,
+     "foreign_cpu_s": 139.809,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 1.0,
+     "loadavg_after": [
+      "8.60",
+      "9.60",
+      "8.67"
+     ],
+     "text_sha256": "74ebc1337150b975521e42cdd95603311b7d7c786e581e6bf33b06e492271c96"
+    },
+    {
+     "repetition": 3,
+     "exit_code": 0,
+     "wall_s": 64.693,
+     "max_rss_kib": 376184,
+     "user_s": 22.271,
+     "sys_s": 0.438,
+     "load_s": 0.3654,
+     "process_s": 64.1631,
+     "release_s": null,
+     "rtf_processing": 0.7793,
+     "rtf_wall": 0.7857,
+     "foreign_cpu_s": 106.701,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 1.0,
+     "loadavg_after": [
+      "8.09",
+      "9.23",
+      "8.61"
+     ],
+     "text_sha256": "74ebc1337150b975521e42cdd95603311b7d7c786e581e6bf33b06e492271c96"
+    }
+   ],
+   "verdict_candidate": "EXECUTABLE_NOT_QUALIFIED"
+  },
+  {
+   "id": "whispercpp-tiny-en",
+   "corpus": "en",
+   "engine": "whisper.cpp",
+   "model": "ggml-tiny.bin",
+   "model_files": [
+    {
+     "name": "ggml-tiny.bin",
+     "size_bytes": 77691713,
+     "sha256": "be07e048e1e599ad46341c8d2a135645097a538221678b7acdd1b1919c6e1b21"
+    }
+   ],
+   "summary": {
+    "repetitions": 3,
+    "exit_codes": [
+     0,
+     0,
+     0
+    ],
+    "identical_transcripts": true,
+    "contaminated_repetitions": 3,
+    "foreign_cpu_s": [
+     52.207,
+     55.018,
+     45.153
+    ],
+    "clean_repetitions": 0,
+    "rtf_processing_clean_median": null,
+    "load_s_clean_median": null,
+    "load_s_median": 0.2246,
+    "load_s_range": [
+     0.2064,
+     0.3352
+    ],
+    "release_s_median": null,
+    "rtf_processing_median": 0.382,
+    "rtf_processing_range": [
+     0.3403,
+     0.3994
+    ],
+    "rtf_wall_median": 0.3877,
+    "rtf_cpu_median": 0.1392,
+    "rtf_cpu_range": [
+     0.139,
+     0.1412
+    ],
+    "max_rss_mib_median": 259.9,
+    "max_rss_mib_range": [
+     259.8,
+     260.0
+    ],
+    "segments": 17,
+    "error_rates": {
+     "en-ascii": {
+      "substitutions": 20,
+      "deletions": 4,
+      "insertions": 0,
+      "reference_words": 188,
+      "wer": 0.1277,
+      "cer": 0.0575
+     }
+    },
+    "error_rates_identical_across_repetitions": true
+   },
+   "segment_bounds_rep1": [
+    [
+     0.0,
+     5.48
+    ],
+    [
+     5.48,
+     11.08
+    ],
+    [
+     11.08,
+     15.48
+    ],
+    [
+     15.48,
+     21.96
+    ],
+    [
+     21.96,
+     26.4
+    ],
+    [
+     26.4,
+     32.04
+    ],
+    [
+     32.04,
+     34.6
+    ],
+    [
+     34.6,
+     41.28
+    ],
+    [
+     41.28,
+     43.24
+    ],
+    [
+     43.24,
+     49.32
+    ],
+    [
+     49.32,
+     55.92
+    ],
+    [
+     55.92,
+     62.72
+    ],
+    [
+     62.72,
+     67.88
+    ],
+    [
+     67.88,
+     69.36
+    ],
+    [
+     69.36,
+     74.12
+    ],
+    [
+     74.12,
+     79.44
+    ],
+    [
+     79.44,
+     81.84
+    ]
+   ],
+   "transcript_rep1": "Norris, Mr. Quilter's manner, less interesting than his matter.\nHe has grieved oats, whether Sir Frederick Layton's work is really Greek after all, and\ncan discover in it but little of Rocky Ithaca.\nLennils, pictures, are a sort of upguards and Adam paintings, and Mason's exquisite Idols\nare as national as a jingo poem.\nSir Berkett Foster's landscapes smile at one much in the same way that Mr. Carker used\nto flash his teeth.\nAnd Mr. John Collier gives his sitter a cheerful slap on the back before he says, like a shampoo\nin a Turkish bath.\nNext man, he laments most bitterly the divorce that has been made between decorative art\nand what we usually call pictures, makes a customary appeal to the last judgment and\nreminds us that in the great days of art, Michelangelo was the furnishing upholsterer.\nThe little girl had been asleep, but she heard the raps and opened the door.\nWhere is that?\nThe buzzer's were triggered as muscles into complete relaxation.\nThe other voice snapped with a harsh urgency, clearly used to command.\nthe 20s, 10 seconds.",
+   "repetitions_raw": [
+    {
+     "repetition": 1,
+     "exit_code": 0,
+     "wall_s": 31.919,
+     "max_rss_kib": 266004,
+     "user_s": 11.262,
+     "sys_s": 0.361,
+     "load_s": 0.3352,
+     "process_s": 31.4509,
+     "release_s": null,
+     "rtf_processing": 0.382,
+     "rtf_wall": 0.3877,
+     "foreign_cpu_s": 52.207,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 1.002,
+     "loadavg_after": [
+      "7.39",
+      "8.92",
+      "8.53"
+     ],
+     "text_sha256": "19078d396d92cb96a34ff7e822301b35535465669e1468bb3d8bb5022be65694"
+    },
+    {
+     "repetition": 2,
+     "exit_code": 0,
+     "wall_s": 33.244,
+     "max_rss_kib": 266128,
+     "user_s": 11.141,
+     "sys_s": 0.32,
+     "load_s": 0.2246,
+     "process_s": 32.8871,
+     "release_s": null,
+     "rtf_processing": 0.3994,
+     "rtf_wall": 0.4038,
+     "foreign_cpu_s": 55.018,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 1.001,
+     "loadavg_after": [
+      "7.56",
+      "8.78",
+      "8.49"
+     ],
+     "text_sha256": "19078d396d92cb96a34ff7e822301b35535465669e1468bb3d8bb5022be65694"
+    },
+    {
+     "repetition": 3,
+     "exit_code": 0,
+     "wall_s": 28.314,
+     "max_rss_kib": 266248,
+     "user_s": 11.031,
+     "sys_s": 0.416,
+     "load_s": 0.2064,
+     "process_s": 28.0213,
+     "release_s": null,
+     "rtf_processing": 0.3403,
+     "rtf_wall": 0.3439,
+     "foreign_cpu_s": 45.153,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 1.0,
+     "loadavg_after": [
+      "7.66",
+      "8.65",
+      "8.46"
+     ],
+     "text_sha256": "19078d396d92cb96a34ff7e822301b35535465669e1468bb3d8bb5022be65694"
+    }
+   ],
+   "verdict_candidate": "EXECUTABLE_NOT_QUALIFIED"
+  },
+  {
+   "id": "whispercpp-base-en",
+   "corpus": "en",
+   "engine": "whisper.cpp",
+   "model": "ggml-base.bin",
+   "model_files": [
+    {
+     "name": "ggml-base.bin",
+     "size_bytes": 147951465,
+     "sha256": "60ed5bc3dd14eea856493d334349b405782ddcaf0028d4b5df4088345fba2efe"
+    }
+   ],
+   "summary": {
+    "repetitions": 3,
+    "exit_codes": [
+     0,
+     0,
+     0
+    ],
+    "identical_transcripts": true,
+    "contaminated_repetitions": 3,
+    "foreign_cpu_s": [
+     97.566,
+     122.457,
+     111.849
+    ],
+    "clean_repetitions": 0,
+    "rtf_processing_clean_median": null,
+    "load_s_clean_median": null,
+    "load_s_median": 0.3942,
+    "load_s_range": [
+     0.2697,
+     0.5596
+    ],
+    "release_s_median": null,
+    "rtf_processing_median": 0.8081,
+    "rtf_processing_range": [
+     0.7298,
+     0.8751
+    ],
+    "rtf_wall_median": 0.8179,
+    "rtf_cpu_median": 0.278,
+    "rtf_cpu_range": [
+     0.2774,
+     0.2844
+    ],
+    "max_rss_mib_median": 372.0,
+    "max_rss_mib_range": [
+     372.0,
+     372.1
+    ],
+    "segments": 17,
+    "error_rates": {
+     "en-ascii": {
+      "substitutions": 22,
+      "deletions": 3,
+      "insertions": 1,
+      "reference_words": 188,
+      "wer": 0.1383,
+      "cer": 0.0575
+     }
+    },
+    "error_rates_identical_across_repetitions": true
+   },
+   "segment_bounds_rep1": [
+    [
+     0.0,
+     5.44
+    ],
+    [
+     5.44,
+     11.08
+    ],
+    [
+     11.08,
+     15.4
+    ],
+    [
+     15.4,
+     21.48
+    ],
+    [
+     21.48,
+     26.44
+    ],
+    [
+     26.44,
+     31.84
+    ],
+    [
+     31.84,
+     34.6
+    ],
+    [
+     34.6,
+     40.36
+    ],
+    [
+     40.36,
+     43.24
+    ],
+    [
+     43.24,
+     50.56
+    ],
+    [
+     50.56,
+     56.4
+    ],
+    [
+     56.4,
+     62.76
+    ],
+    [
+     62.76,
+     67.84
+    ],
+    [
+     67.84,
+     69.36
+    ],
+    [
+     69.36,
+     74.16
+    ],
+    [
+     74.16,
+     79.44
+    ],
+    [
+     79.44,
+     81.84
+    ]
+   ],
+   "transcript_rep1": "Nor is Mr. quilters' manner less interesting than his matter.\nHe has graved doubts whether Sir Frederick Layton's work is really Greek after all, and\ncan discover in it but little of Rocky Ithaca.\nLennel's pictures are a sort of \"upguards and atom\" paintings, and Mason's exquisite\nittles are as national as a jingo poem.\nMr. Burkett Foster's landscapes smile at one much in the same way that Mr. Carker\nused to flash his teeth.\nAnd Mr. John Collier gives his sitter a cheerful slap on the back, before he says, like\na shampooer and a turkish bath.\nNext man, he laments most bitterly the divorce that has been made between decorative art and\nwhat we usually call pictures, makes a customary appeal to the last judgment and reminds\nus that in the great days of art Michelangelo was the \"frenishing\" upholsterer.\nThe little girl had been asleep but she heard the raps and opened the door.\nWhere is that?\nThe buzzers were triggered as muscles in the complete relaxation.\nThe other voice snapped with a harsh urgency clearly used to command.\nthe 20s, 10 seconds.",
+   "repetitions_raw": [
+    {
+     "repetition": 1,
+     "exit_code": 0,
+     "wall_s": 60.49,
+     "max_rss_kib": 380920,
+     "user_s": 22.946,
+     "sys_s": 0.468,
+     "load_s": 0.2697,
+     "process_s": 60.0878,
+     "release_s": null,
+     "rtf_processing": 0.7298,
+     "rtf_wall": 0.7347,
+     "foreign_cpu_s": 97.566,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.997,
+     "loadavg_after": [
+      "7.47",
+      "8.33",
+      "8.36"
+     ],
+     "text_sha256": "07e2b96605e621f454cf16953065951988bf0c062c74666e6b956f7f3843ba2a"
+    },
+    {
+     "repetition": 2,
+     "exit_code": 0,
+     "wall_s": 72.674,
+     "max_rss_kib": 380944,
+     "user_s": 22.508,
+     "sys_s": 0.385,
+     "load_s": 0.3942,
+     "process_s": 72.0515,
+     "release_s": null,
+     "rtf_processing": 0.8751,
+     "rtf_wall": 0.8827,
+     "foreign_cpu_s": 122.457,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 1.0,
+     "loadavg_after": [
+      "7.45",
+      "8.13",
+      "8.28"
+     ],
+     "text_sha256": "07e2b96605e621f454cf16953065951988bf0c062c74666e6b956f7f3843ba2a"
+    },
+    {
+     "repetition": 3,
+     "exit_code": 0,
+     "wall_s": 67.34,
+     "max_rss_kib": 381000,
+     "user_s": 22.361,
+     "sys_s": 0.48,
+     "load_s": 0.5596,
+     "process_s": 66.5376,
+     "release_s": null,
+     "rtf_processing": 0.8081,
+     "rtf_wall": 0.8179,
+     "foreign_cpu_s": 111.849,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.999,
+     "loadavg_after": [
+      "7.72",
+      "8.08",
+      "8.26"
+     ],
+     "text_sha256": "07e2b96605e621f454cf16953065951988bf0c062c74666e6b956f7f3843ba2a"
+    }
+   ],
+   "verdict_candidate": "EXECUTABLE_NOT_QUALIFIED"
+  },
+  {
+   "id": "moonshine-tiny-en",
+   "corpus": "en",
+   "engine": "moonshine-native-tiny",
+   "model": "moonshine tiny-en (quantized .ort)",
+   "model_files": [
+    {
+     "name": "decoder_model_merged.ort",
+     "size_bytes": 30412256,
+     "sha256": "cf524c4862d36e9e5ab032eddc73637efd822d70e868ac575cf1a46e1e4708a0"
+    },
+    {
+     "name": "encoder_model.ort",
+     "size_bytes": 13281600,
+     "sha256": "94e90a4654fc45cdfedb77c4c08e1739f48862998e58fada384b25118134f221"
+    },
+    {
+     "name": "tokenizer.bin",
+     "size_bytes": 249974,
+     "sha256": "6884b35fd6377d4c4d32336a0bc152f36b64d1e45b6503683cdc238250a8472d"
+    }
+   ],
+   "summary": {
+    "repetitions": 3,
+    "exit_codes": [
+     0,
+     0,
+     0
+    ],
+    "identical_transcripts": true,
+    "contaminated_repetitions": 3,
+    "foreign_cpu_s": [
+     70.132,
+     62.456,
+     58.531
+    ],
+    "clean_repetitions": 0,
+    "rtf_processing_clean_median": null,
+    "load_s_clean_median": null,
+    "load_s_median": 1.2726,
+    "load_s_range": [
+     1.0478,
+     1.3965
+    ],
+    "release_s_median": 0.0593,
+    "rtf_processing_median": 0.4228,
+    "rtf_processing_range": [
+     0.3995,
+     0.4745
+    ],
+    "rtf_wall_median": 0.4468,
+    "rtf_cpu_median": 0.1349,
+    "rtf_cpu_range": [
+     0.1332,
+     0.146
+    ],
+    "max_rss_mib_median": 268.4,
+    "max_rss_mib_range": [
+     268.0,
+     272.9
+    ],
+    "segments": 17,
+    "error_rates": {
+     "en-ascii": {
+      "substitutions": 27,
+      "deletions": 2,
+      "insertions": 2,
+      "reference_words": 188,
+      "wer": 0.1649,
+      "cer": 0.0679
+     }
+    },
+    "error_rates_identical_across_repetitions": true
+   },
+   "segment_bounds_rep1": [
+    [
+     0.29,
+     4.77
+    ],
+    [
+     5.09,
+     14.59
+    ],
+    [
+     15.01,
+     17.66
+    ],
+    [
+     17.47,
+     20.0
+    ],
+    [
+     19.87,
+     24.99
+    ],
+    [
+     25.98,
+     33.66
+    ],
+    [
+     34.18,
+     44.06
+    ],
+    [
+     44.45,
+     50.21
+    ],
+    [
+     50.18,
+     52.67
+    ],
+    [
+     52.8,
+     62.27
+    ],
+    [
+     62.5,
+     64.58
+    ],
+    [
+     64.42,
+     67.04
+    ],
+    [
+     67.46,
+     68.74
+    ],
+    [
+     69.09,
+     73.63
+    ],
+    [
+     73.86,
+     78.69
+    ],
+    [
+     79.17,
+     80.58
+    ],
+    [
+     80.77,
+     82.11
+    ]
+   ],
+   "transcript_rep1": "Nor is Mr. Quilter's manner less interesting than his matter.\nHe has grave doubts whether Sir Frederick Layton's work is really Greek after all, and can discover in it but little of Waukee Ithaca.\nLinels, pictures are a sort of.\nUp guards and Adam paintings.\nAnd Mason's exquisite idols are as national as a jingo poem.\nMr. Burke fosters landscapes, smile at one, much in the same way as at Mr. Carcor, as to flash his teeth.\nAnd Mr. John Caldier gives his sitter a cheerful slap in the back before he says, like a shampoo or an attorneys bath next man.\nHe laments most bitterly the divorce that has been made between decorative art and.\nWhat we usually call pictures.\nMakes a customary appeal to the last judgment and reminds us that in the great days of art, Michelangelo was the furnishing upholsterer.\nThe little girl had been asleep.\nBut she heard the raps and opened the door.\nWhere is that?\nThe buzzers were triggered as muscles and complete relaxation.\nThe other voice snapped with a harsh urgency, clearly used to command.\nThe twenty s..\nTen seconds.",
+   "repetitions_raw": [
+    {
+     "repetition": 1,
+     "exit_code": 0,
+     "wall_s": 41.076,
+     "max_rss_kib": 279424,
+     "user_s": 11.804,
+     "sys_s": 0.215,
+     "load_s": 1.3965,
+     "process_s": 39.0696,
+     "release_s": 0.0365,
+     "rtf_processing": 0.4745,
+     "rtf_wall": 0.4989,
+     "foreign_cpu_s": 70.132,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.999,
+     "loadavg_after": [
+      "8.57",
+      "8.25",
+      "8.30"
+     ],
+     "text_sha256": "dd85f9ab90a33e0b144fd0ea734797b263db58ec7bb3fc02e941cb07d059d004"
+    },
+    {
+     "repetition": 2,
+     "exit_code": 0,
+     "wall_s": 36.787,
+     "max_rss_kib": 274796,
+     "user_s": 10.934,
+     "sys_s": 0.17,
+     "load_s": 1.0478,
+     "process_s": 34.8136,
+     "release_s": 0.1459,
+     "rtf_processing": 0.4228,
+     "rtf_wall": 0.4468,
+     "foreign_cpu_s": 62.456,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.998,
+     "loadavg_after": [
+      "8.98",
+      "8.38",
+      "8.35"
+     ],
+     "text_sha256": "dd85f9ab90a33e0b144fd0ea734797b263db58ec7bb3fc02e941cb07d059d004"
+    },
+    {
+     "repetition": 3,
+     "exit_code": 0,
+     "wall_s": 34.749,
+     "max_rss_kib": 274472,
+     "user_s": 10.833,
+     "sys_s": 0.136,
+     "load_s": 1.2726,
+     "process_s": 32.8913,
+     "release_s": 0.0593,
+     "rtf_processing": 0.3995,
+     "rtf_wall": 0.422,
+     "foreign_cpu_s": 58.531,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.999,
+     "loadavg_after": [
+      "8.43",
+      "8.31",
+      "8.33"
+     ],
+     "text_sha256": "dd85f9ab90a33e0b144fd0ea734797b263db58ec7bb3fc02e941cb07d059d004"
+    }
+   ],
+   "verdict_candidate": "EXECUTABLE_NOT_QUALIFIED"
+  },
+  {
+   "id": "moonshine-base-en",
+   "corpus": "en",
+   "engine": "moonshine-native-base",
+   "model": "moonshine base-en (quantized .ort)",
+   "model_files": [
+    {
+     "name": "decoder_model_merged.ort",
+     "size_bytes": 109424400,
+     "sha256": "d9d7b333af34bc552580576ddcf248a1c6c839e0d3b43b09afb9376ed009899d"
+    },
+    {
+     "name": "encoder_model.ort",
+     "size_bytes": 31326816,
+     "sha256": "7c66495948d0d08ec1af454cd4b5514862ae6511e94712a60e6d83eaec8dc8cf"
+    },
+    {
+     "name": "tokenizer.bin",
+     "size_bytes": 249974,
+     "sha256": "6884b35fd6377d4c4d32336a0bc152f36b64d1e45b6503683cdc238250a8472d"
+    }
+   ],
+   "summary": {
+    "repetitions": 3,
+    "exit_codes": [
+     0,
+     0,
+     0
+    ],
+    "identical_transcripts": true,
+    "contaminated_repetitions": 3,
+    "foreign_cpu_s": [
+     71.723,
+     83.206,
+     70.878
+    ],
+    "clean_repetitions": 0,
+    "rtf_processing_clean_median": null,
+    "load_s_clean_median": null,
+    "load_s_median": 1.7233,
+    "load_s_range": [
+     1.5548,
+     1.7247
+    ],
+    "release_s_median": 0.0841,
+    "rtf_processing_median": 0.5167,
+    "rtf_processing_range": [
+     0.508,
+     0.5836
+    ],
+    "rtf_wall_median": 0.5421,
+    "rtf_cpu_median": 0.213,
+    "rtf_cpu_range": [
+     0.2117,
+     0.2141
+    ],
+    "max_rss_mib_median": 490.2,
+    "max_rss_mib_range": [
+     490.2,
+     490.4
+    ],
+    "segments": 17,
+    "error_rates": {
+     "en-ascii": {
+      "substitutions": 17,
+      "deletions": 3,
+      "insertions": 2,
+      "reference_words": 188,
+      "wer": 0.117,
+      "cer": 0.0547
+     }
+    },
+    "error_rates_identical_across_repetitions": true
+   },
+   "segment_bounds_rep1": [
+    [
+     0.29,
+     4.77
+    ],
+    [
+     5.09,
+     14.59
+    ],
+    [
+     15.01,
+     17.66
+    ],
+    [
+     17.47,
+     20.0
+    ],
+    [
+     19.87,
+     24.99
+    ],
+    [
+     25.98,
+     33.66
+    ],
+    [
+     34.18,
+     44.06
+    ],
+    [
+     44.45,
+     50.21
+    ],
+    [
+     50.18,
+     52.67
+    ],
+    [
+     52.8,
+     62.27
+    ],
+    [
+     62.5,
+     64.58
+    ],
+    [
+     64.42,
+     67.04
+    ],
+    [
+     67.46,
+     68.74
+    ],
+    [
+     69.09,
+     73.63
+    ],
+    [
+     73.86,
+     78.69
+    ],
+    [
+     79.17,
+     80.58
+    ],
+    [
+     80.77,
+     82.11
+    ]
+   ],
+   "transcript_rep1": "Nor is Mr. Quilter's manner less interesting than his matter.\nHe has grave doubts whether Sir Frederick Layton's work is really Greek after all, and can discover in it but little of wacky.\nLinel's pictures are a sort of.\nUp guards and adam paintings.\nAnd Mason's exquisite idols are as national as a jingo poem.\nMr. Burke had fostered his landscapes, smile at one much in the same way that Mr. Carker used to flash his teeth.\nAnd Mr. John Collier gives his sitter a cheerful slap on the back before he says, like a shampooer in a Turkish bath next man.\nHe laments most bitterly the divorce that has been made between decorative art and.\nWhat we usually call pictures.\nMakes a customary appeal to the last judgment and reminds us that in the great days of art, Michelangelo was the furnishing upholsterer.\nThe little girl had been asleep.\nBut she heard the wraps and opened the door.\nWhere is that?\nThe buzzers were, triggered his muscles in complete relaxation.\nThe other voice snapped with a harsh urgency, clearly used to command.\nThe twenties.\nTen seconds.",
+   "repetitions_raw": [
+    {
+     "repetition": 1,
+     "exit_code": 0,
+     "wall_s": 44.632,
+     "max_rss_kib": 502016,
+     "user_s": 17.284,
+     "sys_s": 0.253,
+     "load_s": 1.5548,
+     "process_s": 42.5432,
+     "release_s": 0.0478,
+     "rtf_processing": 0.5167,
+     "rtf_wall": 0.5421,
+     "foreign_cpu_s": 71.723,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 1.001,
+     "loadavg_after": [
+      "7.40",
+      "8.04",
+      "8.23"
+     ],
+     "text_sha256": "1460fac28595261c7d6360751594c7418ce6d62c200b886bf489800471e52810"
+    },
+    {
+     "repetition": 2,
+     "exit_code": 0,
+     "wall_s": 50.415,
+     "max_rss_kib": 501972,
+     "user_s": 17.375,
+     "sys_s": 0.249,
+     "load_s": 1.7247,
+     "process_s": 48.049,
+     "release_s": 0.0841,
+     "rtf_processing": 0.5836,
+     "rtf_wall": 0.6123,
+     "foreign_cpu_s": 83.206,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 1.0,
+     "loadavg_after": [
+      "7.06",
+      "7.83",
+      "8.15"
+     ],
+     "text_sha256": "1460fac28595261c7d6360751594c7418ce6d62c200b886bf489800471e52810"
+    },
+    {
+     "repetition": 3,
+     "exit_code": 0,
+     "wall_s": 44.137,
+     "max_rss_kib": 502184,
+     "user_s": 17.195,
+     "sys_s": 0.236,
+     "load_s": 1.7233,
+     "process_s": 41.8261,
+     "release_s": 0.1088,
+     "rtf_processing": 0.508,
+     "rtf_wall": 0.5361,
+     "foreign_cpu_s": 70.878,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.999,
+     "loadavg_after": [
+      "6.47",
+      "7.54",
+      "8.03"
+     ],
+     "text_sha256": "1460fac28595261c7d6360751594c7418ce6d62c200b886bf489800471e52810"
+    }
+   ],
+   "verdict_candidate": "EXECUTABLE_NOT_QUALIFIED"
+  },
+  {
+   "id": "moonshine-tiny-streaming-en",
+   "corpus": "en",
+   "engine": "moonshine-native-tiny-streaming",
+   "model": "moonshine tiny-streaming-en quantized_26_11_02",
+   "model_files": [
+    {
+     "name": "adapter.ort",
+     "size_bytes": 1319616,
+     "sha256": "c5f9f7cc98c27a965d8e200816f7e5c07b892712bb30cf07444bbde4ffd38199"
+    },
+    {
+     "name": "cross_kv.ort",
+     "size_bytes": 1287504,
+     "sha256": "5f68900da4ea20f40fbe67bbec36399f0d47faedbd7198b29abd9dc5f472ef9f"
+    },
+    {
+     "name": "decoder_kv.ort",
+     "size_bytes": 32748720,
+     "sha256": "6564f2c9a19de44195a53e336e07d05108f14babab57105d623bb68b79572d75"
+    },
+    {
+     "name": "encoder.ort",
+     "size_bytes": 7675392,
+     "sha256": "617e403b2aae48f2474e0b148bf835deb9510bc8692efeabfe27203959a3256e"
+    },
+    {
+     "name": "frontend.model.ort",
+     "size_bytes": 23392,
+     "sha256": "5662679f0e5758646d8eade3bc4b5d9ebda875feb6e696c0cc5f1a08fea2219e"
+    },
+    {
+     "name": "frontend.weights.ort",
+     "size_bytes": 2093416,
+     "sha256": "55c91d7efab9f7506d7d753131cba72145ff016be3447319fe414a31e13f25b4"
+    },
+    {
+     "name": "streaming_config.json",
+     "size_bytes": 509,
+     "sha256": "74fe5ddebd63b17caf59e8a3b18c17547ff7bce1642050edbb1c3962674f8950"
+    },
+    {
+     "name": "tokenizer.bin",
+     "size_bytes": 249974,
+     "sha256": "6884b35fd6377d4c4d32336a0bc152f36b64d1e45b6503683cdc238250a8472d"
+    }
+   ],
+   "summary": {
+    "repetitions": 3,
+    "exit_codes": [
+     0,
+     0,
+     0
+    ],
+    "identical_transcripts": true,
+    "contaminated_repetitions": 3,
+    "foreign_cpu_s": [
+     39.057,
+     28.694,
+     13.106
+    ],
+    "clean_repetitions": 0,
+    "rtf_processing_clean_median": null,
+    "load_s_clean_median": null,
+    "load_s_median": 0.3487,
+    "load_s_range": [
+     0.2423,
+     0.7535
+    ],
+    "release_s_median": 0.01,
+    "rtf_processing_median": 0.2411,
+    "rtf_processing_range": [
+     0.1536,
+     0.3024
+    ],
+    "rtf_wall_median": 0.2476,
+    "rtf_cpu_median": 0.1581,
+    "rtf_cpu_range": [
+     0.1468,
+     0.1601
+    ],
+    "max_rss_mib_median": 293.8,
+    "max_rss_mib_range": [
+     284.2,
+     298.5
+    ],
+    "segments": 17,
+    "error_rates": {
+     "en-ascii": {
+      "substitutions": 18,
+      "deletions": 2,
+      "insertions": 1,
+      "reference_words": 188,
+      "wer": 0.1117,
+      "cer": 0.0481
+     }
+    },
+    "error_rates_identical_across_repetitions": true
+   },
+   "segment_bounds_rep1": [
+    [
+     0.29,
+     4.77
+    ],
+    [
+     5.09,
+     14.59
+    ],
+    [
+     15.01,
+     17.66
+    ],
+    [
+     17.47,
+     20.0
+    ],
+    [
+     19.87,
+     24.99
+    ],
+    [
+     25.98,
+     33.66
+    ],
+    [
+     34.18,
+     44.06
+    ],
+    [
+     44.45,
+     50.21
+    ],
+    [
+     50.18,
+     52.67
+    ],
+    [
+     52.8,
+     62.27
+    ],
+    [
+     62.5,
+     64.58
+    ],
+    [
+     64.42,
+     67.04
+    ],
+    [
+     67.46,
+     68.74
+    ],
+    [
+     69.09,
+     73.63
+    ],
+    [
+     73.86,
+     78.69
+    ],
+    [
+     79.17,
+     80.58
+    ],
+    [
+     80.77,
+     82.11
+    ]
+   ],
+   "transcript_rep1": "Nor is Mr. Crawter's manner less interesting than his matter.\nHe has grieved those, whether Sir Frederick Layton's work is really Greek after all, and can discover in it but little of Rocky Ithaca.\nLinnell's pictures are a sort of.\nUp guards and adam paintings.\nAnd Mason's exquisite idols are as national as a jingo poem.\nMr. Burke at Foster's Landscapes, smiled at one much in the same way that Mr. Carker used to flash his teeth.\nAnd Mr. John Collier gives his sitter a cheerful slap in the back before he says, like a shampooer in a Turkish bath next man.\nHe laments most bitterly the divorce that has been made between decorative art and.\nWhat we usually call pictures,\nMakes the customary appeal to the last judgment and reminds us that in the great days of art Michelangelo was the furnishing upholsterer.\nThe little girl had been asleep,\nBut she heard the wraps and opened the door.\nWhere is that?\nThe buzzers were triggered as muscles into complete relaxation.\nThe other voice snapped with a harsh urgency, clearly used to command.\nThe twenties,\nTen seconds.",
+   "repetitions_raw": [
+    {
+     "repetition": 1,
+     "exit_code": 0,
+     "wall_s": 26.125,
+     "max_rss_kib": 291012,
+     "user_s": 13.015,
+     "sys_s": 0.168,
+     "load_s": 0.7535,
+     "process_s": 24.8941,
+     "release_s": 0.0405,
+     "rtf_processing": 0.3024,
+     "rtf_wall": 0.3173,
+     "foreign_cpu_s": 39.057,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.999,
+     "loadavg_after": [
+      "5.98",
+      "7.32",
+      "7.94"
+     ],
+     "text_sha256": "0f4be22b7d15fcc25fec8de8829f7893b18a9991a724369e326d753008926731"
+    },
+    {
+     "repetition": 2,
+     "exit_code": 0,
+     "wall_s": 20.387,
+     "max_rss_kib": 300884,
+     "user_s": 11.93,
+     "sys_s": 0.156,
+     "load_s": 0.3487,
+     "process_s": 19.8499,
+     "release_s": 0.0087,
+     "rtf_processing": 0.2411,
+     "rtf_wall": 0.2476,
+     "foreign_cpu_s": 28.694,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.997,
+     "loadavg_after": [
+      "5.73",
+      "7.17",
+      "7.87"
+     ],
+     "text_sha256": "0f4be22b7d15fcc25fec8de8829f7893b18a9991a724369e326d753008926731"
+    },
+    {
+     "repetition": 3,
+     "exit_code": 0,
+     "wall_s": 13.076,
+     "max_rss_kib": 305656,
+     "user_s": 12.836,
+     "sys_s": 0.178,
+     "load_s": 0.2423,
+     "process_s": 12.6456,
+     "release_s": 0.01,
+     "rtf_processing": 0.1536,
+     "rtf_wall": 0.1588,
+     "foreign_cpu_s": 13.106,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.976,
+     "loadavg_after": [
+      "5.40",
+      "7.00",
+      "7.80"
+     ],
+     "text_sha256": "0f4be22b7d15fcc25fec8de8829f7893b18a9991a724369e326d753008926731"
+    }
+   ],
+   "verdict_candidate": "EXECUTABLE_NOT_QUALIFIED"
+  },
+  {
+   "id": "sherpa-moonshine-tiny-en",
+   "corpus": "en",
+   "engine": "sherpa-moonshine",
+   "model": "sherpa-onnx-moonshine-tiny-en-int8",
+   "model_files": [
+    {
+     "name": "LICENSE",
+     "size_bytes": 1071,
+     "sha256": "29f60769d1779eb7e196d96b8d2dd471d0263cf8200c79e55c0c00183971ee1b"
+    },
+    {
+     "name": "README.md",
+     "size_bytes": 175,
+     "sha256": "47c3767ed840f4176000cd6b8bab82c6c5e0acfc1c702d93cdefe85ee48d7d89"
+    },
+    {
+     "name": "cached_decode.int8.onnx",
+     "size_bytes": 45264830,
+     "sha256": "2aff28bba6a03d8dcf5c9feac45462629bae37317442299f28115ad09da773f6"
+    },
+    {
+     "name": "encode.int8.onnx",
+     "size_bytes": 18249187,
+     "sha256": "8774dfba578de027ec6595c2c654a0836434489bc963a0db124a7f181f571acb"
+    },
+    {
+     "name": "preprocess.onnx",
+     "size_bytes": 6800738,
+     "sha256": "f33addce61a143460fe753b5ee5b7db255e5140b5b779c065b94f6c83ff0bf4e"
+    },
+    {
+     "name": "tokens.txt",
+     "size_bytes": 436688,
+     "sha256": "1165c2aeb9f72f457a83be2d459a09054f27490acd9b41bd43794dfd25e296ea"
+    },
+    {
+     "name": "uncached_decode.int8.onnx",
+     "size_bytes": 53216096,
+     "sha256": "216737000dd5881a17aa043f6bbd286add33e4c3b0ae257153e2ec15438bdc41"
+    }
+   ],
+   "summary": {
+    "repetitions": 3,
+    "exit_codes": [
+     0,
+     0,
+     0
+    ],
+    "identical_transcripts": true,
+    "contaminated_repetitions": 3,
+    "foreign_cpu_s": [
+     77.419,
+     76.826,
+     88.594
+    ],
+    "clean_repetitions": 0,
+    "rtf_processing_clean_median": null,
+    "load_s_clean_median": null,
+    "load_s_median": 1.6647,
+    "load_s_range": [
+     1.2658,
+     1.6651
+    ],
+    "release_s_median": 0.2009,
+    "rtf_processing_median": 0.6622,
+    "rtf_processing_range": [
+     0.6598,
+     0.7386
+    ],
+    "rtf_wall_median": 0.686,
+    "rtf_cpu_median": 0.4372,
+    "rtf_cpu_range": [
+     0.4317,
+     0.4496
+    ],
+    "max_rss_mib_median": 1656.5,
+    "max_rss_mib_range": [
+     1656.4,
+     1656.7
+    ],
+    "segments": 0,
+    "error_rates": {
+     "en-ascii": {
+      "substitutions": 90,
+      "deletions": 14,
+      "insertions": 167,
+      "reference_words": 188,
+      "wer": 1.4415,
+      "cer": 0.9095
+     }
+    },
+    "error_rates_identical_across_repetitions": true
+   },
+   "segment_bounds_rep1": [],
+   "transcript_rep1": "He has great doubts whether Sir Frederick Lately's work is really Greek after all, and can discover in it but little of rocky Ithaca. Lynn Ehl's pictures are a sort of up-guards and Adam paintings, and Mason's exquisite idols are a national as a jingo poem. Mr. Birken fosters landscapes, smiling when much missing ways that Mr. Carcor used to flash his teeth. And Mr. John Collier gives his sitter a cheerful slap in the back. Before he says, like a shampoo or an Turkish bath, Mr. John Collier gives his sitter a cheerful slap in the back. Before he says, like a shampoo or an Turkish bath, Mr. John Collier gives his sitter a cheerful slap in the back. Before he says, like a shampoo or an Turkish bath, Mr. John Collier gives his sitter a cheerful slap in the back. Before he says, like a cheerful slap in the back, before he says, like a cheerful slap in the back, because he says, like a cheerful slap in the back, because he says, like a shampoo or an a Turkish bath. The Mr. John Collier gives his seller a cheerful slap in the back, which is a great slap in the back. The bosses, like a shampoo or a slap in the back, the slap in the back, and the slap in the back, and the slap in the back, and the slap in the back, the slap in the back, and the slap in the back, and the slap in the back, and the slap in the back, and the slap in the back, and the slap in the back, and the slap in the back, and the slap in the back, and the slap in the back, and the slap in the back, and the slap in the slap, and the slap in the slap, and the slap in the back, and the slap in the slap in the slap, and the slap in the slap in the slap in the slap in the slap, and",
+   "repetitions_raw": [
+    {
+     "repetition": 1,
+     "exit_code": 0,
+     "wall_s": 56.48,
+     "max_rss_kib": 1696260,
+     "user_s": 34.62,
+     "sys_s": 0.92,
+     "load_s": 1.6651,
+     "process_s": 54.3242,
+     "release_s": 0.2009,
+     "rtf_processing": 0.6598,
+     "rtf_wall": 0.686,
+     "foreign_cpu_s": 77.419,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.972,
+     "loadavg_after": [
+      "4.63",
+      "6.52",
+      "7.59"
+     ],
+     "text_sha256": "96af036a8c6ced21710bae1a722ec489ee40bcdb779f8e49fca4049db1ab6c33"
+    },
+    {
+     "repetition": 2,
+     "exit_code": 0,
+     "wall_s": 56.425,
+     "max_rss_kib": 1696200,
+     "user_s": 35.117,
+     "sys_s": 0.877,
+     "load_s": 1.2658,
+     "process_s": 54.524,
+     "release_s": 0.2723,
+     "rtf_processing": 0.6622,
+     "rtf_wall": 0.6853,
+     "foreign_cpu_s": 76.826,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.992,
+     "loadavg_after": [
+      "4.46",
+      "6.13",
+      "7.39"
+     ],
+     "text_sha256": "96af036a8c6ced21710bae1a722ec489ee40bcdb779f8e49fca4049db1ab6c33"
+    },
+    {
+     "repetition": 3,
+     "exit_code": 0,
+     "wall_s": 62.872,
+     "max_rss_kib": 1696476,
+     "user_s": 36.144,
+     "sys_s": 0.872,
+     "load_s": 1.6647,
+     "process_s": 60.8163,
+     "release_s": 0.0875,
+     "rtf_processing": 0.7386,
+     "rtf_wall": 0.7636,
+     "foreign_cpu_s": 88.594,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.997,
+     "loadavg_after": [
+      "4.76",
+      "5.89",
+      "7.21"
+     ],
+     "text_sha256": "96af036a8c6ced21710bae1a722ec489ee40bcdb779f8e49fca4049db1ab6c33"
+    }
+   ],
+   "verdict_candidate": "EXECUTABLE_NOT_QUALIFIED"
+  },
+  {
+   "id": "sherpa-zipformer-small-en",
+   "corpus": "en",
+   "engine": "sherpa-zipformer",
+   "model": "sherpa-onnx-zipformer-small-en-2023-06-26 int8",
+   "model_files": [
+    {
+     "name": "README.md",
+     "size_bytes": 212,
+     "sha256": "491b4319e0f8fcb3297816d4feb85adc6d208e1c9f03b934fc8d057be977f589"
+    },
+    {
+     "name": "decoder-epoch-99-avg-1.int8.onnx",
+     "size_bytes": 1307236,
+     "sha256": "f462ab9189ba6f9b2658774e6bf3d651913de54a3833655dc5e093e2f5e4c2b6"
+    },
+    {
+     "name": "encoder-epoch-99-avg-1.int8.onnx",
+     "size_bytes": 26015366,
+     "sha256": "3a6ac78a31cc2c60ca8c1e2e2f43c878fbbcaf051ada4900e0a42ef8ba53d375"
+    },
+    {
+     "name": "joiner-epoch-99-avg-1.int8.onnx",
+     "size_bytes": 259335,
+     "sha256": "6b183b6ec656e4d3ca6b86d0aeca992dac14df80aae6b416d7c068d0ff2bd4d7"
+    },
+    {
+     "name": "tokens.txt",
+     "size_bytes": 5048,
+     "sha256": "49e3c2646595fd907228b3c6787069658f67b17377c60aeb8619c4551b2316fb"
+    }
+   ],
+   "summary": {
+    "repetitions": 3,
+    "exit_codes": [
+     0,
+     0,
+     0
+    ],
+    "identical_transcripts": true,
+    "contaminated_repetitions": 3,
+    "foreign_cpu_s": [
+     15.737,
+     16.557,
+     10.546
+    ],
+    "clean_repetitions": 0,
+    "rtf_processing_clean_median": null,
+    "load_s_clean_median": null,
+    "load_s_median": 1.3248,
+    "load_s_range": [
+     1.2927,
+     1.5666
+    ],
+    "release_s_median": 0.2118,
+    "rtf_processing_median": 0.1214,
+    "rtf_processing_range": [
+     0.091,
+     0.1224
+    ],
+    "rtf_wall_median": 0.1436,
+    "rtf_cpu_median": 0.0954,
+    "rtf_cpu_range": [
+     0.0922,
+     0.0958
+    ],
+    "max_rss_mib_median": 2221.4,
+    "max_rss_mib_range": [
+     2221.2,
+     2221.5
+    ],
+    "segments": 0,
+    "error_rates": {
+     "en-ascii": {
+      "substitutions": 11,
+      "deletions": 1,
+      "insertions": 1,
+      "reference_words": 188,
+      "wer": 0.0691,
+      "cer": 0.0236
+     }
+    },
+    "error_rates_identical_across_repetitions": true
+   },
+   "segment_bounds_rep1": [],
+   "transcript_rep1": "NOR IS MISTER QUILTER'S MANNER LESS INTERESTING THAN HIS MATTER HE HAS GRAVE DOUBTS WHETHER SIR FREDERIC LAYTON'S WORK IS REALLY GREEK AFTER ALL AND CAN DISCOVER IN IT BUT LITTLE OF ROCKY ITHACA LENNILLE'S PICTURES ARE A SORT OF UP GUARDS AND ATOM PAINTINGS AND MASON'S EXQUISITE ITLLS ARE AS NATIONAL AS A JINGO POEM MISTER BURKET FOSTERS LANDSCAPES SMILE AT ONE MUCH IN THE SAME WAY THAT MISTER CARKER USED TO FLASH HIS TEETH AND MISTER JOHN COLLIER GIVES HIS SITTER A CHEERFUL SLAP ON THE BACK BEFORE HE SAYS LIKE A CHAMPOO WERE IN A TURKISH BATH NEXT MAN HE LAMENTS MOST BITTERLY THE DIVORCE THAT HAS BEEN MADE BETWEEN DECORATIVE ART AND WHAT WE USUALLY CALL PICTURES MAKES A CUSTOMARY APPEAL TO THE LAST JUDGMENT AND REMINDS US THAT IN THE GREAT DAYS OF ART MICHAEL ANGELO WAS THE FURNISHING UPHOLSTERER THE LITTLE GIRL HAD BEEN ASLEEP BUT SHE HEARD THE RAPS AND OPENED THE DOOR WHERE IS THAT THE BUZZERS WERE TRIGGERED HIS MUSCLES INTO COMPLETE RELAXATION THE OTHER VOICE SNAPPED WITH A HARSH URGENCY CLEARLY USED TO COMMAND THE TWENTIES TEN SECONDS",
+   "repetitions_raw": [
+    {
+     "repetition": 1,
+     "exit_code": 0,
+     "wall_s": 11.823,
+     "max_rss_kib": 2274800,
+     "user_s": 6.781,
+     "sys_s": 1.072,
+     "load_s": 1.3248,
+     "process_s": 10.0815,
+     "release_s": 0.1447,
+     "rtf_processing": 0.1224,
+     "rtf_wall": 0.1436,
+     "foreign_cpu_s": 15.737,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.606,
+     "loadavg_after": [
+      "4.58",
+      "5.79",
+      "7.16"
+     ],
+     "text_sha256": "34b03f73d16183e2eee908a294fc2f1f446cc0c9d75a719ed624e510b2964ec1"
+    },
+    {
+     "repetition": 2,
+     "exit_code": 0,
+     "wall_s": 12.08,
+     "max_rss_kib": 2274712,
+     "user_s": 6.502,
+     "sys_s": 1.091,
+     "load_s": 1.5666,
+     "process_s": 9.9936,
+     "release_s": 0.275,
+     "rtf_processing": 0.1214,
+     "rtf_wall": 0.1467,
+     "foreign_cpu_s": 16.557,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.922,
+     "loadavg_after": [
+      "4.45",
+      "5.70",
+      "7.11"
+     ],
+     "text_sha256": "34b03f73d16183e2eee908a294fc2f1f446cc0c9d75a719ed624e510b2964ec1"
+    },
+    {
+     "repetition": 3,
+     "exit_code": 0,
+     "wall_s": 9.221,
+     "max_rss_kib": 2274512,
+     "user_s": 6.862,
+     "sys_s": 1.023,
+     "load_s": 1.2927,
+     "process_s": 7.4943,
+     "release_s": 0.2118,
+     "rtf_processing": 0.091,
+     "rtf_wall": 0.112,
+     "foreign_cpu_s": 10.546,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.999,
+     "loadavg_after": [
+      "4.31",
+      "5.63",
+      "7.07"
+     ],
+     "text_sha256": "34b03f73d16183e2eee908a294fc2f1f446cc0c9d75a719ed624e510b2964ec1"
+    }
+   ],
+   "verdict_candidate": "EXECUTABLE_NOT_QUALIFIED"
+  },
+  {
+   "id": "sherpa-parakeet-v3-en",
+   "corpus": "en",
+   "engine": "sherpa-parakeet",
+   "model": "sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8",
+   "model_files": [
+    {
+     "name": "README.md",
+     "size_bytes": 4905,
+     "sha256": "701a3375e3fe77308d280c673d34146162d2f1602b44f97d99086e3f537a1119"
+    },
+    {
+     "name": "decoder.int8.onnx",
+     "size_bytes": 11845274,
+     "sha256": "0222a86147299d4dee90edf95b6d13827edb42ad8b7c9cf0b2582f030937c0b5"
+    },
+    {
+     "name": "encoder.int8.onnx",
+     "size_bytes": 652282294,
+     "sha256": "1afbe69c1ffdabee94755f42e4daf1d93549131a3da11356bda84fcef0f2c479"
+    },
+    {
+     "name": "joiner.int8.onnx",
+     "size_bytes": 6355277,
+     "sha256": "cbd02f3696e9944970111fb439d9c3fd365a80374565f13f2b9c7007d253fc98"
+    },
+    {
+     "name": "tokens.txt",
+     "size_bytes": 93939,
+     "sha256": "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d"
+    }
+   ],
+   "summary": {
+    "repetitions": 3,
+    "exit_codes": [
+     0,
+     0,
+     0
+    ],
+    "identical_transcripts": true,
+    "contaminated_repetitions": 3,
+    "foreign_cpu_s": [
+     32.209,
+     27.821,
+     25.543
+    ],
+    "clean_repetitions": 0,
+    "rtf_processing_clean_median": null,
+    "load_s_clean_median": null,
+    "load_s_median": 2.8209,
+    "load_s_range": [
+     2.4459,
+     3.6672
+    ],
+    "release_s_median": 0.071,
+    "rtf_processing_median": 0.29,
+    "rtf_processing_range": [
+     0.2847,
+     0.3386
+    ],
+    "rtf_wall_median": 0.3345,
+    "rtf_cpu_median": 0.3323,
+    "rtf_cpu_range": [
+     0.3282,
+     0.3588
+    ],
+    "max_rss_mib_median": 1997.7,
+    "max_rss_mib_range": [
+     1993.5,
+     1997.9
+    ],
+    "segments": 0,
+    "error_rates": {
+     "en-ascii": {
+      "substitutions": 8,
+      "deletions": 2,
+      "insertions": 0,
+      "reference_words": 188,
+      "wer": 0.0532,
+      "cer": 0.0189
+     }
+    },
+    "error_rates_identical_across_repetitions": true
+   },
+   "segment_bounds_rep1": [],
+   "transcript_rep1": "Nor is mister Quilter's manner less interesting than his matter. He has grave doubts whether Sir Frederick Leighton's work is really Greek after all, and can discover in it but little of Rocky Ithaca. Linell's pictures are a sort of Up Guards and Adam paintings, and Mason's exquisite idols are as national as a jingo poem. Mr Burkett Foster's landscapes smile at one much in the same way that mister Carker used to flash his teeth. And mister John Collier gives his sitter a cheerful slap on the back, before he says, like a shampooer in a Turkish bath Next man He laments most bitterly the divorce that has been made between decorative art and what we usually call pictures, makes a customary appeal to the last judgment, and reminds us that in the great days of art Michelangelo was the furnishing upholsterer. The little girl had been asleep, but she heard the raps and opened the door. Where is that? The buzzer's were triggered his muscles into complete relaxation. The other voice snapped with a harsh urgency, clearly used to command. The twenties ten seconds",
+   "repetitions_raw": [
+    {
+     "repetition": 1,
+     "exit_code": 0,
+     "wall_s": 30.992,
+     "max_rss_kib": 2041328,
+     "user_s": 28.369,
+     "sys_s": 1.172,
+     "load_s": 2.8209,
+     "process_s": 27.8756,
+     "release_s": 0.0782,
+     "rtf_processing": 0.3386,
+     "rtf_wall": 0.3764,
+     "foreign_cpu_s": 32.209,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.603,
+     "loadavg_after": [
+      "3.84",
+      "5.36",
+      "6.92"
+     ],
+     "text_sha256": "2fd7ac56d21152cda6a9859379a55c969eb42ad5565933caa822d6655809c347"
+    },
+    {
+     "repetition": 2,
+     "exit_code": 0,
+     "wall_s": 27.542,
+     "max_rss_kib": 2045804,
+     "user_s": 25.801,
+     "sys_s": 1.218,
+     "load_s": 3.6672,
+     "process_s": 23.4373,
+     "release_s": 0.0691,
+     "rtf_processing": 0.2847,
+     "rtf_wall": 0.3345,
+     "foreign_cpu_s": 27.821,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.703,
+     "loadavg_after": [
+      "3.46",
+      "5.12",
+      "6.79"
+     ],
+     "text_sha256": "2fd7ac56d21152cda6a9859379a55c969eb42ad5565933caa822d6655809c347"
+    },
+    {
+     "repetition": 3,
+     "exit_code": 0,
+     "wall_s": 26.595,
+     "max_rss_kib": 2045628,
+     "user_s": 26.232,
+     "sys_s": 1.126,
+     "load_s": 2.4459,
+     "process_s": 23.8761,
+     "release_s": 0.071,
+     "rtf_processing": 0.29,
+     "rtf_wall": 0.323,
+     "foreign_cpu_s": 25.543,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.507,
+     "loadavg_after": [
+      "3.11",
+      "4.87",
+      "6.65"
+     ],
+     "text_sha256": "2fd7ac56d21152cda6a9859379a55c969eb42ad5565933caa822d6655809c347"
+    }
+   ],
+   "verdict_candidate": "EXECUTABLE_NOT_QUALIFIED"
+  },
+  {
+   "id": "whispercpp-tiny-es",
+   "corpus": "es",
+   "engine": "whisper.cpp",
+   "model": "ggml-tiny.bin",
+   "model_files": [
+    {
+     "name": "ggml-tiny.bin",
+     "size_bytes": 77691713,
+     "sha256": "be07e048e1e599ad46341c8d2a135645097a538221678b7acdd1b1919c6e1b21"
+    }
+   ],
+   "summary": {
+    "repetitions": 3,
+    "exit_codes": [
+     0,
+     0,
+     0
+    ],
+    "identical_transcripts": true,
+    "contaminated_repetitions": 3,
+    "foreign_cpu_s": [
+     11.625,
+     14.295,
+     14.312
+    ],
+    "clean_repetitions": 0,
+    "rtf_processing_clean_median": null,
+    "load_s_clean_median": null,
+    "load_s_median": 0.0855,
+    "load_s_range": [
+     0.0793,
+     0.0951
+    ],
+    "release_s_median": null,
+    "rtf_processing_median": 0.1754,
+    "rtf_processing_range": [
+     0.1655,
+     0.1763
+    ],
+    "rtf_wall_median": 0.1768,
+    "rtf_cpu_median": 0.1758,
+    "rtf_cpu_range": [
+     0.1727,
+     0.1776
+    ],
+    "max_rss_mib_median": 271.5,
+    "max_rss_mib_range": [
+     271.4,
+     271.6
+    ],
+    "segments": 15,
+    "error_rates": {
+     "es-unicode": {
+      "substitutions": 55,
+      "deletions": 3,
+      "insertions": 9,
+      "reference_words": 219,
+      "wer": 0.3059,
+      "cer": 0.1134
+     },
+     "es-folded": {
+      "substitutions": 49,
+      "deletions": 3,
+      "insertions": 9,
+      "reference_words": 219,
+      "wer": 0.2785,
+      "cer": 0.1011
+     }
+    },
+    "error_rates_identical_across_repetitions": true
+   },
+   "segment_bounds_rep1": [
+    [
+     0.0,
+     8.14
+    ],
+    [
+     8.14,
+     17.42
+    ],
+    [
+     17.42,
+     23.3
+    ],
+    [
+     23.3,
+     30.68
+    ],
+    [
+     30.68,
+     35.66
+    ],
+    [
+     35.66,
+     40.22
+    ],
+    [
+     40.22,
+     44.7
+    ],
+    [
+     44.7,
+     49.94
+    ],
+    [
+     49.94,
+     54.82
+    ],
+    [
+     54.82,
+     60.3
+    ],
+    [
+     60.3,
+     66.24
+    ],
+    [
+     66.24,
+     71.5
+    ],
+    [
+     71.5,
+     76.12
+    ],
+    [
+     76.12,
+     81.56
+    ],
+    [
+     81.56,
+     82.4
+    ]
+   ],
+   "transcript_rep1": "y las almas, buscando alguna livió, se arravo el venancio seciá en el mundo, que así resulta\na ser del dolor obra. El dolor o la nada, que entenda corazón venga y escoger.\nComo con esas cosas libera vuestra Mercedes y vive respondió el pai, partidos, términos\nlleva de caminar con papayigo con solos dos meses que le dure el gobierno. Y como moso poco experimentado\nni sabía que decir mi que hacer, cuyo silencio admiraba más aleo cadia, la cual, con las manos\nprocuraba desenganarse si era fantasma sombra a la que con ella estaba. Con todas las\nsigas y los escritorios, no te la paredo en la puerta estaba, y aunque había pendientes de\nlas paredes algunas tablas, no pudo cantar a ver las pinturas que contenían. La ventana\nera grande, cuernecli de guardada de una gruesa reja. Yo no tenía historia, lo referí lo\npoco que mi pasada en Sarrava, creo que llegó a reconciliarse conmigo, sin embargo no\nestaba siempre en él algún resello y mi amistad por dito le contrariaba, vivamente, que\niba a ser de mí, la tormenta había gestado, esta no sabía sorprendido muy de mañana\ny era bien entrada a la tarde cuando lo gría a ser mecaron de mi situación. Así\nque, punto me encontraba, había algunas hospitalarias tierras que de allí, ayería quién\nme escorriesse.",
+   "repetitions_raw": [
+    {
+     "repetition": 1,
+     "exit_code": 0,
+     "wall_s": 13.829,
+     "max_rss_kib": 277936,
+     "user_s": 14.156,
+     "sys_s": 0.539,
+     "load_s": 0.0951,
+     "process_s": 13.6907,
+     "release_s": null,
+     "rtf_processing": 0.1655,
+     "rtf_wall": 0.1672,
+     "foreign_cpu_s": 11.625,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.508,
+     "loadavg_after": [
+      "2.96",
+      "4.71",
+      "6.56"
+     ],
+     "text_sha256": "7ce1b2553ff9d8155d211a0df83e7b6f366c1a66697a74e9cb83706a9e2d71d2"
+    },
+    {
+     "repetition": 2,
+     "exit_code": 0,
+     "wall_s": 14.702,
+     "max_rss_kib": 278112,
+     "user_s": 14.199,
+     "sys_s": 0.347,
+     "load_s": 0.0855,
+     "process_s": 14.5817,
+     "release_s": null,
+     "rtf_processing": 0.1763,
+     "rtf_wall": 0.1777,
+     "foreign_cpu_s": 14.295,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.508,
+     "loadavg_after": [
+      "2.83",
+      "4.60",
+      "6.50"
+     ],
+     "text_sha256": "7ce1b2553ff9d8155d211a0df83e7b6f366c1a66697a74e9cb83706a9e2d71d2"
+    },
+    {
+     "repetition": 3,
+     "exit_code": 0,
+     "wall_s": 14.625,
+     "max_rss_kib": 278044,
+     "user_s": 13.897,
+     "sys_s": 0.391,
+     "load_s": 0.0793,
+     "process_s": 14.5105,
+     "release_s": null,
+     "rtf_processing": 0.1754,
+     "rtf_wall": 0.1768,
+     "foreign_cpu_s": 14.312,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.503,
+     "loadavg_after": [
+      "2.97",
+      "4.51",
+      "6.43"
+     ],
+     "text_sha256": "7ce1b2553ff9d8155d211a0df83e7b6f366c1a66697a74e9cb83706a9e2d71d2"
+    }
+   ],
+   "verdict_candidate": "EXECUTABLE_NOT_QUALIFIED"
+  },
+  {
+   "id": "whispercpp-base-es",
+   "corpus": "es",
+   "engine": "whisper.cpp",
+   "model": "ggml-base.bin",
+   "model_files": [
+    {
+     "name": "ggml-base.bin",
+     "size_bytes": 147951465,
+     "sha256": "60ed5bc3dd14eea856493d334349b405782ddcaf0028d4b5df4088345fba2efe"
+    }
+   ],
+   "summary": {
+    "repetitions": 3,
+    "exit_codes": [
+     0,
+     0,
+     0
+    ],
+    "identical_transcripts": true,
+    "contaminated_repetitions": 3,
+    "foreign_cpu_s": [
+     8.887,
+     28.567,
+     28.134
+    ],
+    "clean_repetitions": 0,
+    "rtf_processing_clean_median": null,
+    "load_s_clean_median": null,
+    "load_s_median": 0.1364,
+    "load_s_range": [
+     0.1233,
+     0.1386
+    ],
+    "release_s_median": null,
+    "rtf_processing_median": 0.3445,
+    "rtf_processing_range": [
+     0.2587,
+     0.3553
+    ],
+    "rtf_wall_median": 0.3467,
+    "rtf_cpu_median": 0.3527,
+    "rtf_cpu_range": [
+     0.3419,
+     0.3741
+    ],
+    "max_rss_mib_median": 382.6,
+    "max_rss_mib_range": [
+     382.3,
+     382.6
+    ],
+    "segments": 24,
+    "error_rates": {
+     "es-unicode": {
+      "substitutions": 40,
+      "deletions": 6,
+      "insertions": 5,
+      "reference_words": 219,
+      "wer": 0.2329,
+      "cer": 0.0789
+     },
+     "es-folded": {
+      "substitutions": 35,
+      "deletions": 7,
+      "insertions": 6,
+      "reference_words": 219,
+      "wer": 0.2192,
+      "cer": 0.0698
+     }
+    },
+    "error_rates_identical_across_repetitions": true
+   },
+   "segment_bounds_rep1": [
+    [
+     0.0,
+     6.0
+    ],
+    [
+     6.0,
+     10.5
+    ],
+    [
+     10.5,
+     16.0
+    ],
+    [
+     16.0,
+     21.0
+    ],
+    [
+     21.0,
+     25.0
+    ],
+    [
+     25.0,
+     28.0
+    ],
+    [
+     28.0,
+     32.0
+    ],
+    [
+     32.0,
+     34.0
+    ],
+    [
+     34.0,
+     39.0
+    ],
+    [
+     39.0,
+     43.0
+    ],
+    [
+     43.0,
+     46.0
+    ],
+    [
+     46.0,
+     49.0
+    ],
+    [
+     49.0,
+     53.0
+    ],
+    [
+     53.0,
+     58.0
+    ],
+    [
+     58.0,
+     60.0
+    ],
+    [
+     60.0,
+     63.0
+    ],
+    [
+     63.0,
+     66.0
+    ],
+    [
+     66.0,
+     68.0
+    ],
+    [
+     68.0,
+     70.0
+    ],
+    [
+     70.0,
+     73.0
+    ],
+    [
+     73.0,
+     76.0
+    ],
+    [
+     76.0,
+     78.0
+    ],
+    [
+     78.0,
+     81.0
+    ],
+    [
+     81.0,
+     82.56
+    ]
+   ],
+   "transcript_rep1": "Y las almas, buscando alguna livio, se revuelven ansioses y hacen el mundo,\nque así resulta ser del dolor obra.\nEl dolor o la nada, que entenga corazón venga y escoja.\nComo con esas cosas liberaba nuestra Mercedes y vive respondió el Pai.\nPara Dios, términos lleva a decaminar con papáigo,\ncon solos dos meses que le dure el gobierno.\nY como mozo poco experimentado ni sabía que decir ni qué hacer,\ncuyo silencio admiraba más aleocadia,\nla cual con las manos procuraba desenganarse si era fantasma asombrada que con ella estaba.\nCon todas las sillas y los escritorios, no te la pared donde la puerta estaba,\ny aunque había pendientes de las paredes algunas tablas,\nno pudo alcanzar a ver las pinturas que contenían.\nLa ventana era grande, o armecida y guardada de una gruesa reja.\nYo no tenía historia, le referí lo poco que mi pasada enserraba.\nQuiero que yo garresconciliarse conmigo.\nSin embargo, notaba siempre en él algún recelo,\ny mi amistad por dicto le contrariava vivamente.\n¿Qué iba a hacer de mí?\nLa tormenta había acessado.\nEsta no se había sorprendido muy de mañana y era bien entrada la tarde\ncuando logré hacerme cargo de mi situación.\nAsí a qué punto me encontraba.\nHabía algunas hospitalarias tierra cerca de allí.\n¿Quién me hizo corriese?",
+   "repetitions_raw": [
+    {
+     "repetition": 1,
+     "exit_code": 0,
+     "wall_s": 21.563,
+     "max_rss_kib": 391768,
+     "user_s": 29.746,
+     "sys_s": 1.207,
+     "load_s": 0.1233,
+     "process_s": 21.3992,
+     "release_s": null,
+     "rtf_processing": 0.2587,
+     "rtf_wall": 0.2606,
+     "foreign_cpu_s": 8.887,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.372,
+     "loadavg_after": [
+      "2.66",
+      "4.31",
+      "6.31"
+     ],
+     "text_sha256": "aef6e4a3e9e9edbf53d998ea0fb3ae5831a0f82fc4ee4da657355686e02a3646"
+    },
+    {
+     "repetition": 2,
+     "exit_code": 0,
+     "wall_s": 29.576,
+     "max_rss_kib": 391832,
+     "user_s": 28.498,
+     "sys_s": 0.685,
+     "load_s": 0.1386,
+     "process_s": 29.3914,
+     "release_s": null,
+     "rtf_processing": 0.3553,
+     "rtf_wall": 0.3575,
+     "foreign_cpu_s": 28.567,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.508,
+     "loadavg_after": [
+      "2.64",
+      "4.12",
+      "6.17"
+     ],
+     "text_sha256": "aef6e4a3e9e9edbf53d998ea0fb3ae5831a0f82fc4ee4da657355686e02a3646"
+    },
+    {
+     "repetition": 3,
+     "exit_code": 0,
+     "wall_s": 28.686,
+     "max_rss_kib": 391492,
+     "user_s": 27.718,
+     "sys_s": 0.568,
+     "load_s": 0.1364,
+     "process_s": 28.5035,
+     "release_s": null,
+     "rtf_processing": 0.3445,
+     "rtf_wall": 0.3467,
+     "foreign_cpu_s": 28.134,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.505,
+     "loadavg_after": [
+      "2.86",
+      "4.02",
+      "6.07"
+     ],
+     "text_sha256": "aef6e4a3e9e9edbf53d998ea0fb3ae5831a0f82fc4ee4da657355686e02a3646"
+    }
+   ],
+   "verdict_candidate": "EXECUTABLE_NOT_QUALIFIED"
+  },
+  {
+   "id": "moonshine-tiny-streaming-es",
+   "corpus": "es",
+   "engine": "moonshine-native-tiny-streaming",
+   "model": "moonshine tiny-streaming-es quantized_26_08_24",
+   "model_files": [
+    {
+     "name": "adapter.ort",
+     "size_bytes": 1318472,
+     "sha256": "2efd97cd2ee7d89578dd1d429a849be9fe37ac81dd9c4e1d31c8a2e7f85d43e6"
+    },
+    {
+     "name": "cross_kv.ort",
+     "size_bytes": 1288120,
+     "sha256": "9e268b1b3bb0f9ff79bca6e76055d41298de0a5ba52505ee04907a2642efa3ae"
+    },
+    {
+     "name": "decoder_kv.ort",
+     "size_bytes": 19717336,
+     "sha256": "7adf56b982df98e385d71823b9a40cf9296ae3a746efcf03f3d7bb4604032db0"
+    },
+    {
+     "name": "encoder.ort",
+     "size_bytes": 7772792,
+     "sha256": "ec9eb43a01fbfe242a2c6a86050cffe4a31050e1c9f084e98560d6c100004505"
+    },
+    {
+     "name": "frontend.model.ort",
+     "size_bytes": 23176,
+     "sha256": "9d19434b861de0c1d2aff52556911ae565cf3212ebe6d7f797c76c5c5066c2fc"
+    },
+    {
+     "name": "frontend.weights.ort",
+     "size_bytes": 2093280,
+     "sha256": "5e4d5471cd5d984d4b94a603d861539ebf1dc72de11b0cf13f38316725d5ce48"
+    },
+    {
+     "name": "streaming_config.json",
+     "size_bytes": 509,
+     "sha256": "d31afd7c2dd5ee9ae3fa232312c5b42cb3e4fe1c6e9c53d885f2bea63023790a"
+    },
+    {
+     "name": "tokenizer.bin",
+     "size_bytes": 102888,
+     "sha256": "5fbb7d4314dcb18e03c5f975609e4a4cd572b22b01d2b2accb1b3e6830696f36"
+    }
+   ],
+   "summary": {
+    "repetitions": 3,
+    "exit_codes": [
+     0,
+     0,
+     0
+    ],
+    "identical_transcripts": true,
+    "contaminated_repetitions": 1,
+    "foreign_cpu_s": [
+     11.351,
+     0.149,
+     0.3
+    ],
+    "clean_repetitions": 2,
+    "rtf_processing_clean_median": 0.0616,
+    "load_s_clean_median": 0.1244,
+    "load_s_median": 0.1367,
+    "load_s_range": [
+     0.1121,
+     0.2942
+    ],
+    "release_s_median": 0.0055,
+    "rtf_processing_median": 0.0627,
+    "rtf_processing_range": [
+     0.0605,
+     0.132
+    ],
+    "rtf_wall_median": 0.0659,
+    "rtf_cpu_median": 0.1106,
+    "rtf_cpu_range": [
+     0.109,
+     0.1373
+    ],
+    "max_rss_mib_median": 258.8,
+    "max_rss_mib_range": [
+     251.9,
+     260.7
+    ],
+    "segments": 23,
+    "error_rates": {
+     "es-unicode": {
+      "substitutions": 18,
+      "deletions": 3,
+      "insertions": 2,
+      "reference_words": 219,
+      "wer": 0.105,
+      "cer": 0.037
+     },
+     "es-folded": {
+      "substitutions": 12,
+      "deletions": 3,
+      "insertions": 2,
+      "reference_words": 219,
+      "wer": 0.0776,
+      "cer": 0.0288
+     }
+    },
+    "error_rates_identical_across_repetitions": true
+   },
+   "segment_bounds_rep1": [
+    [
+     0.06,
+     1.57
+    ],
+    [
+     1.31,
+     6.34
+    ],
+    [
+     6.37,
+     7.39
+    ],
+    [
+     7.36,
+     9.79
+    ],
+    [
+     9.66,
+     10.66
+    ],
+    [
+     11.07,
+     13.15
+    ],
+    [
+     12.86,
+     15.81
+    ],
+    [
+     17.06,
+     21.76
+    ],
+    [
+     21.63,
+     22.88
+    ],
+    [
+     22.66,
+     25.54
+    ],
+    [
+     25.34,
+     28.61
+    ],
+    [
+     28.9,
+     38.94
+    ],
+    [
+     38.46,
+     39.3
+    ],
+    [
+     39.58,
+     41.82
+    ],
+    [
+     41.47,
+     43.71
+    ],
+    [
+     43.52,
+     48.99
+    ],
+    [
+     49.31,
+     53.06
+    ],
+    [
+     53.09,
+     57.09
+    ],
+    [
+     57.06,
+     65.98
+    ],
+    [
+     65.89,
+     75.33
+    ],
+    [
+     75.68,
+     77.73
+    ],
+    [
+     77.5,
+     80.77
+    ],
+    [
+     80.58,
+     82.72
+    ]
+   ],
+   "transcript_rep1": "y las almas\nbuscando algún alivio se revuelven ansiosas y hacen el mundo\nque así\nresulta ser del dolor\nobra\nel dolor o la nada\nque entenda corazón venga y escoja\ncomo con esas cosas liberaba vuestra merced si vive respondió el paje\npar dios\ntérminos lleva de caminar con papahigo\ncon solos dos meses que le dure el gobierno\ny como mozo poco experimentado ni sabía qué decir ni qué hacer cuyo silencio admiraba más a leocadia la cual con las manos procuraba desengañarse si era fantasma o sombra la que con ella estaba\nlas tapa\ncontó las siglas y los escritorios\nnoté la parte donde la puerta estaba\ny aunque había pendientes de las paredes algunas tablas no pudo alcanzar a ver las pinturas que contenían\nla ventana era grande guarnecida y guardada de una gruesa reja\nyo no tenía historia le referí lo poco que mi pasado encerraba\ncreo que llegar reconciliarse conmigo sin embargo notaba siempre en él algún recelo y mi amistad por dicto le contrariaba vivamente\nque iba a ser de mi la tormenta habia cesado esta nos habia sorprendido muy de mañana y era bien entrada la tarde cuando logré hacerme cargo de mi situacion\nhacia qué punto me encontraba\nhabía algunas hospitalarias tierras cerca de allí\nhalladia quien me socorriese",
+   "repetitions_raw": [
+    {
+     "repetition": 1,
+     "exit_code": 0,
+     "wall_s": 11.366,
+     "max_rss_kib": 257932,
+     "user_s": 11.229,
+     "sys_s": 0.131,
+     "load_s": 0.2942,
+     "process_s": 10.9214,
+     "release_s": 0.0055,
+     "rtf_processing": 0.132,
+     "rtf_wall": 0.1374,
+     "foreign_cpu_s": 11.351,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.502,
+     "loadavg_after": [
+      "2.83",
+      "3.96",
+      "6.02"
+     ],
+     "text_sha256": "c61bc099b29ee108310a1c91a0735fc1afcb00e2e0b5ef224d61f7ab0eac84df"
+    },
+    {
+     "repetition": 2,
+     "exit_code": 0,
+     "wall_s": 5.309,
+     "max_rss_kib": 266920,
+     "user_s": 8.895,
+     "sys_s": 0.126,
+     "load_s": 0.1367,
+     "process_s": 5.0046,
+     "release_s": 0.0053,
+     "rtf_processing": 0.0605,
+     "rtf_wall": 0.0642,
+     "foreign_cpu_s": 0.149,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.385,
+     "loadavg_after": [
+      "2.71",
+      "3.89",
+      "5.97"
+     ],
+     "text_sha256": "c61bc099b29ee108310a1c91a0735fc1afcb00e2e0b5ef224d61f7ab0eac84df"
+    },
+    {
+     "repetition": 3,
+     "exit_code": 0,
+     "wall_s": 5.456,
+     "max_rss_kib": 265052,
+     "user_s": 9.039,
+     "sys_s": 0.111,
+     "load_s": 0.1121,
+     "process_s": 5.1838,
+     "release_s": 0.0062,
+     "rtf_processing": 0.0627,
+     "rtf_wall": 0.0659,
+     "foreign_cpu_s": 0.3,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.02,
+     "loadavg_after": [
+      "2.69",
+      "3.85",
+      "5.93"
+     ],
+     "text_sha256": "c61bc099b29ee108310a1c91a0735fc1afcb00e2e0b5ef224d61f7ab0eac84df"
+    }
+   ],
+   "verdict_candidate": "EXECUTABLE_NOT_QUALIFIED"
+  },
+  {
+   "id": "sherpa-parakeet-v3-es",
+   "corpus": "es",
+   "engine": "sherpa-parakeet",
+   "model": "sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8",
+   "model_files": [
+    {
+     "name": "README.md",
+     "size_bytes": 4905,
+     "sha256": "701a3375e3fe77308d280c673d34146162d2f1602b44f97d99086e3f537a1119"
+    },
+    {
+     "name": "decoder.int8.onnx",
+     "size_bytes": 11845274,
+     "sha256": "0222a86147299d4dee90edf95b6d13827edb42ad8b7c9cf0b2582f030937c0b5"
+    },
+    {
+     "name": "encoder.int8.onnx",
+     "size_bytes": 652282294,
+     "sha256": "1afbe69c1ffdabee94755f42e4daf1d93549131a3da11356bda84fcef0f2c479"
+    },
+    {
+     "name": "joiner.int8.onnx",
+     "size_bytes": 6355277,
+     "sha256": "cbd02f3696e9944970111fb439d9c3fd365a80374565f13f2b9c7007d253fc98"
+    },
+    {
+     "name": "tokens.txt",
+     "size_bytes": 93939,
+     "sha256": "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d"
+    }
+   ],
+   "summary": {
+    "repetitions": 3,
+    "exit_codes": [
+     0,
+     0,
+     0
+    ],
+    "identical_transcripts": true,
+    "contaminated_repetitions": 3,
+    "foreign_cpu_s": [
+     14.628,
+     25.122,
+     39.53
+    ],
+    "clean_repetitions": 0,
+    "rtf_processing_clean_median": null,
+    "load_s_clean_median": null,
+    "load_s_median": 2.4234,
+    "load_s_range": [
+     2.3934,
+     2.5077
+    ],
+    "release_s_median": 0.103,
+    "rtf_processing_median": 0.2762,
+    "rtf_processing_range": [
+     0.2238,
+     0.3638
+    ],
+    "rtf_wall_median": 0.3086,
+    "rtf_cpu_median": 0.3132,
+    "rtf_cpu_range": [
+     0.3032,
+     0.3213
+    ],
+    "max_rss_mib_median": 2002.7,
+    "max_rss_mib_range": [
+     1998.6,
+     2006.6
+    ],
+    "segments": 0,
+    "error_rates": {
+     "es-unicode": {
+      "substitutions": 6,
+      "deletions": 213,
+      "insertions": 0,
+      "reference_words": 219,
+      "wer": 1.0,
+      "cer": 0.9737
+     },
+     "es-folded": {
+      "substitutions": 6,
+      "deletions": 213,
+      "insertions": 0,
+      "reference_words": 219,
+      "wer": 1.0,
+      "cer": 0.9737
+     }
+    },
+    "error_rates_identical_across_repetitions": true
+   },
+   "segment_bounds_rep1": [],
+   "transcript_rep1": "And the alma, busing alive, result.",
+   "repetitions_raw": [
+    {
+     "repetition": 1,
+     "exit_code": 0,
+     "wall_s": 21.262,
+     "max_rss_kib": 2054768,
+     "user_s": 23.887,
+     "sys_s": 1.195,
+     "load_s": 2.4234,
+     "process_s": 18.5134,
+     "release_s": 0.103,
+     "rtf_processing": 0.2238,
+     "rtf_wall": 0.257,
+     "foreign_cpu_s": 14.628,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.003,
+     "loadavg_after": [
+      "2.62",
+      "3.73",
+      "5.84"
+     ],
+     "text_sha256": "789ff91494a25175f889a58256c93ade8389b7c1a280a25fc35c680e474903ed"
+    },
+    {
+     "repetition": 2,
+     "exit_code": 0,
+     "wall_s": 25.532,
+     "max_rss_kib": 2046516,
+     "user_s": 24.785,
+     "sys_s": 1.123,
+     "load_s": 2.3934,
+     "process_s": 22.8489,
+     "release_s": 0.0693,
+     "rtf_processing": 0.2762,
+     "rtf_wall": 0.3086,
+     "foreign_cpu_s": 25.122,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.503,
+     "loadavg_after": [
+      "2.69",
+      "3.66",
+      "5.76"
+     ],
+     "text_sha256": "789ff91494a25175f889a58256c93ade8389b7c1a280a25fc35c680e474903ed"
+    },
+    {
+     "repetition": 3,
+     "exit_code": 0,
+     "wall_s": 33.102,
+     "max_rss_kib": 2050768,
+     "user_s": 25.467,
+     "sys_s": 1.113,
+     "load_s": 2.5077,
+     "process_s": 30.0943,
+     "release_s": 0.1693,
+     "rtf_processing": 0.3638,
+     "rtf_wall": 0.4001,
+     "foreign_cpu_s": 39.53,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.503,
+     "loadavg_after": [
+      "3.04",
+      "3.61",
+      "5.65"
+     ],
+     "text_sha256": "789ff91494a25175f889a58256c93ade8389b7c1a280a25fc35c680e474903ed"
+    }
+   ],
+   "verdict_candidate": "EXECUTABLE_NOT_QUALIFIED"
+  },
+  {
+   "id": "sherpa-parakeet-v3-vad-en",
+   "corpus": "en",
+   "engine": "sherpa-parakeet+vad",
+   "model": "sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8 + silero VAD",
+   "model_files": [
+    {
+     "name": "README.md",
+     "size_bytes": 4905,
+     "sha256": "701a3375e3fe77308d280c673d34146162d2f1602b44f97d99086e3f537a1119"
+    },
+    {
+     "name": "decoder.int8.onnx",
+     "size_bytes": 11845274,
+     "sha256": "0222a86147299d4dee90edf95b6d13827edb42ad8b7c9cf0b2582f030937c0b5"
+    },
+    {
+     "name": "encoder.int8.onnx",
+     "size_bytes": 652282294,
+     "sha256": "1afbe69c1ffdabee94755f42e4daf1d93549131a3da11356bda84fcef0f2c479"
+    },
+    {
+     "name": "joiner.int8.onnx",
+     "size_bytes": 6355277,
+     "sha256": "cbd02f3696e9944970111fb439d9c3fd365a80374565f13f2b9c7007d253fc98"
+    },
+    {
+     "name": "tokens.txt",
+     "size_bytes": 93939,
+     "sha256": "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d"
+    }
+   ],
+   "summary": {
+    "repetitions": 3,
+    "exit_codes": [
+     0,
+     0,
+     0
+    ],
+    "identical_transcripts": true,
+    "contaminated_repetitions": 3,
+    "foreign_cpu_s": [
+     51.091,
+     32.749,
+     12.405
+    ],
+    "clean_repetitions": 0,
+    "rtf_processing_clean_median": null,
+    "load_s_clean_median": null,
+    "load_s_median": 3.2735,
+    "load_s_range": [
+     2.5339,
+     3.7619
+    ],
+    "release_s_median": 0.0427,
+    "rtf_processing_median": 0.3148,
+    "rtf_processing_range": [
+     0.1813,
+     0.41
+    ],
+    "rtf_wall_median": 0.3588,
+    "rtf_cpu_median": 0.3006,
+    "rtf_cpu_range": [
+     0.2788,
+     0.3199
+    ],
+    "max_rss_mib_median": 1100.8,
+    "max_rss_mib_range": [
+     1096.6,
+     1104.6
+    ],
+    "segments": 17,
+    "error_rates": {
+     "en-ascii": {
+      "substitutions": 9,
+      "deletions": 3,
+      "insertions": 2,
+      "reference_words": 188,
+      "wer": 0.0745,
+      "cer": 0.0245
+     }
+    },
+    "error_rates_identical_across_repetitions": true
+   },
+   "segment_bounds_rep1": [
+    [
+     0.52,
+     4.45
+    ],
+    [
+     5.38,
+     10.41
+    ],
+    [
+     10.92,
+     14.28
+    ],
+    [
+     15.27,
+     17.35
+    ],
+    [
+     17.93,
+     19.72
+    ],
+    [
+     20.1,
+     24.65
+    ],
+    [
+     26.21,
+     33.41
+    ],
+    [
+     34.47,
+     43.94
+    ],
+    [
+     44.65,
+     49.8
+    ],
+    [
+     50.41,
+     52.39
+    ],
+    [
+     53.03,
+     61.99
+    ],
+    [
+     62.69,
+     67.4
+    ],
+    [
+     67.69,
+     69.09
+    ],
+    [
+     69.32,
+     73.67
+    ],
+    [
+     74.09,
+     78.76
+    ],
+    [
+     79.4,
+     80.39
+    ],
+    [
+     81.0,
+     81.99
+    ]
+   ],
+   "transcript_rep1": "Nor is Mr Quilter's manner less interesting than his matter.\nHe has grave doubts whether Sir Frederick Leighton's work is really Greek after all.\nand can discover in it but little of rocky Ithaca.\nLinnell's pictures are a sort of\nGuards and Adam paintings.\nand Mason's exquisite idols are as national as a jingo poem.\nmister Burkett foster his landscapes smile at one much in the same way that mister Carker used to flash his teeth.\nAnd mister John Collier gives his sitter a cheerful slap on the back before he says, like a shampooer in a Turkish bath, Next man.\nHe laments most bitterly the divorce that has been made between decorative art and\nWhat we usually call pictures.\nmakes a customary appeal to the last judgment and reminds us that in the great days of art Michelangelo was the furnishing upholsterer.\nThe little girl had been asleep, but she heard the raps and opened the door.\nWhere is that?\nThe buzzer of whir triggered his muscles into complete relaxation.\nThe other voice snapped with a harsh urgency clearly used to command.\nThe twenties.\nTen seconds.",
+   "repetitions_raw": [
+    {
+     "repetition": 1,
+     "exit_code": 0,
+     "wall_s": 37.924,
+     "max_rss_kib": 1131112,
+     "user_s": 24.037,
+     "sys_s": 0.712,
+     "load_s": 3.7619,
+     "process_s": 33.7535,
+     "release_s": 0.0765,
+     "rtf_processing": 0.41,
+     "rtf_wall": 0.4606,
+     "foreign_cpu_s": 51.091,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.997,
+     "loadavg_after": [
+      "3.46",
+      "3.64",
+      "5.57"
+     ],
+     "text_sha256": "155d446c9e0c55460929899e321f0e29f733b5b57d296221cc77f16625afe334"
+    },
+    {
+     "repetition": 2,
+     "exit_code": 0,
+     "wall_s": 29.544,
+     "max_rss_kib": 1122932,
+     "user_s": 25.673,
+     "sys_s": 0.668,
+     "load_s": 3.2735,
+     "process_s": 25.9181,
+     "release_s": 0.0427,
+     "rtf_processing": 0.3148,
+     "rtf_wall": 0.3588,
+     "foreign_cpu_s": 32.749,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.997,
+     "loadavg_after": [
+      "3.40",
+      "3.61",
+      "5.50"
+     ],
+     "text_sha256": "155d446c9e0c55460929899e321f0e29f733b5b57d296221cc77f16625afe334"
+    },
+    {
+     "repetition": 3,
+     "exit_code": 0,
+     "wall_s": 17.772,
+     "max_rss_kib": 1127216,
+     "user_s": 22.213,
+     "sys_s": 0.742,
+     "load_s": 2.5339,
+     "process_s": 14.9267,
+     "release_s": 0.0374,
+     "rtf_processing": 0.1813,
+     "rtf_wall": 0.2158,
+     "foreign_cpu_s": 12.405,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.503,
+     "loadavg_after": [
+      "3.07",
+      "3.52",
+      "5.42"
+     ],
+     "text_sha256": "155d446c9e0c55460929899e321f0e29f733b5b57d296221cc77f16625afe334"
+    }
+   ],
+   "verdict_candidate": "EXECUTABLE_NOT_QUALIFIED"
+  },
+  {
+   "id": "sherpa-parakeet-v3-vad-es",
+   "corpus": "es",
+   "engine": "sherpa-parakeet+vad",
+   "model": "sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8 + silero VAD",
+   "model_files": [
+    {
+     "name": "README.md",
+     "size_bytes": 4905,
+     "sha256": "701a3375e3fe77308d280c673d34146162d2f1602b44f97d99086e3f537a1119"
+    },
+    {
+     "name": "decoder.int8.onnx",
+     "size_bytes": 11845274,
+     "sha256": "0222a86147299d4dee90edf95b6d13827edb42ad8b7c9cf0b2582f030937c0b5"
+    },
+    {
+     "name": "encoder.int8.onnx",
+     "size_bytes": 652282294,
+     "sha256": "1afbe69c1ffdabee94755f42e4daf1d93549131a3da11356bda84fcef0f2c479"
+    },
+    {
+     "name": "joiner.int8.onnx",
+     "size_bytes": 6355277,
+     "sha256": "cbd02f3696e9944970111fb439d9c3fd365a80374565f13f2b9c7007d253fc98"
+    },
+    {
+     "name": "tokens.txt",
+     "size_bytes": 93939,
+     "sha256": "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d"
+    }
+   ],
+   "summary": {
+    "repetitions": 3,
+    "exit_codes": [
+     0,
+     0,
+     0
+    ],
+    "identical_transcripts": true,
+    "contaminated_repetitions": 2,
+    "foreign_cpu_s": [
+     30.832,
+     8.163,
+     1.03
+    ],
+    "clean_repetitions": 1,
+    "rtf_processing_clean_median": 0.1318,
+    "load_s_clean_median": 2.3864,
+    "load_s_median": 2.6489,
+    "load_s_range": [
+     2.3864,
+     2.6879
+    ],
+    "release_s_median": 0.0431,
+    "rtf_processing_median": 0.16,
+    "rtf_processing_range": [
+     0.1318,
+     0.3308
+    ],
+    "rtf_wall_median": 0.1954,
+    "rtf_cpu_median": 0.2892,
+    "rtf_cpu_range": [
+     0.2775,
+     0.3607
+    ],
+    "max_rss_mib_median": 1091.1,
+    "max_rss_mib_range": [
+     1091.1,
+     1095.1
+    ],
+    "segments": 30,
+    "error_rates": {
+     "es-unicode": {
+      "substitutions": 20,
+      "deletions": 5,
+      "insertions": 4,
+      "reference_words": 219,
+      "wer": 0.1324,
+      "cer": 0.0501
+     },
+     "es-folded": {
+      "substitutions": 15,
+      "deletions": 5,
+      "insertions": 4,
+      "reference_words": 219,
+      "wer": 0.1096,
+      "cer": 0.0435
+     }
+    },
+    "error_rates_identical_across_repetitions": true
+   },
+   "segment_bounds_rep1": [
+    [
+     0.29,
+     1.29
+    ],
+    [
+     1.77,
+     3.01
+    ],
+    [
+     3.33,
+     5.8
+    ],
+    [
+     6.6,
+     7.11
+    ],
+    [
+     7.59,
+     8.61
+    ],
+    [
+     8.84,
+     9.51
+    ],
+    [
+     9.86,
+     10.37
+    ],
+    [
+     11.27,
+     12.81
+    ],
+    [
+     13.22,
+     15.37
+    ],
+    [
+     17.57,
+     21.45
+    ],
+    [
+     21.83,
+     22.6
+    ],
+    [
+     22.85,
+     25.22
+    ],
+    [
+     25.57,
+     28.23
+    ],
+    [
+     29.16,
+     34.85
+    ],
+    [
+     35.11,
+     38.95
+    ],
+    [
+     39.81,
+     41.45
+    ],
+    [
+     41.8,
+     43.33
+    ],
+    [
+     43.78,
+     46.12
+    ],
+    [
+     46.5,
+     48.61
+    ],
+    [
+     49.57,
+     50.6
+    ],
+    [
+     50.89,
+     52.71
+    ],
+    [
+     53.35,
+     56.77
+    ],
+    [
+     57.32,
+     59.3
+    ],
+    [
+     59.56,
+     62.44
+    ],
+    [
+     62.69,
+     65.67
+    ],
+    [
+     66.15,
+     67.17
+    ],
+    [
+     67.43,
+     74.98
+    ],
+    [
+     75.91,
+     77.38
+    ],
+    [
+     77.73,
+     80.45
+    ],
+    [
+     80.81,
+     82.73
+    ]
+   ],
+   "transcript_rep1": "Y las almas.\nbuscando algún alivio.\nse revuelven ansiosas y hacen el mundo.\nYeah.\nResulta ser\nEl dolor\nOh.\nEl dolor o la nada.\nQuien tenga corazón, venga y escoga.\nCon esas cosas le verá vuestra Merced si vive, respondió el pai.\nPardios.\ntérminos lleva de caminar con papáigo\ncon solo dos meses que le dure el gobierno.\nY como mozo poco experimentado, ni sabía qué decir ni qué hacer, cuyencio admiraba más a Leocadia, la cual\nCon las manos procuraba desengañarse si era fantasma o sombra la que con ella estaba.\ncon todas las sillas y los escritorios.\nNotó la parte donde la puerta estaba.\nY aunque vio pendientes de las paredes algunas tablas,\nno pudo alcanzar a ver las pinturas que contenían.\nLa ventana era grande.\nguarnetida y guardada de una gruesa reja.\nYo no tenía historia, le referí a lo poco que mi pasado encerraba.\ncreo que llegaba a reconciliarse conmigo.\nSin embargo notaba siempre en él algún recelo\nY mi amistad por Victor le contrariaba vivamente.\nque iba a hacer de mi.\nLa tormenta había cesado, ésta nos había sorprendido muy de mañana, y era bien entrada a la tarde cuando logré hacerme cargo de mi situación.\n¿Hacia qué punto me encontraba?\nHabía alguna hospitalaria tierra cerca de allí.\n¿ay quién me hizo corriese?",
+   "repetitions_raw": [
+    {
+     "repetition": 1,
+     "exit_code": 0,
+     "wall_s": 30.355,
+     "max_rss_kib": 1121432,
+     "user_s": 29.083,
+     "sys_s": 0.755,
+     "load_s": 2.6879,
+     "process_s": 27.3702,
+     "release_s": 0.056,
+     "rtf_processing": 0.3308,
+     "rtf_wall": 0.3669,
+     "foreign_cpu_s": 30.832,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.462,
+     "loadavg_after": [
+      "3.04",
+      "3.47",
+      "5.34"
+     ],
+     "text_sha256": "d80f7f83c3967e3f14073e4b85aaacfd55d953ce51594d54e3b01c6dffa74552"
+    },
+    {
+     "repetition": 2,
+     "exit_code": 0,
+     "wall_s": 16.167,
+     "max_rss_kib": 1117272,
+     "user_s": 23.171,
+     "sys_s": 0.756,
+     "load_s": 2.6489,
+     "process_s": 13.2373,
+     "release_s": 0.0431,
+     "rtf_processing": 0.16,
+     "rtf_wall": 0.1954,
+     "foreign_cpu_s": 8.163,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.533,
+     "loadavg_after": [
+      "3.13",
+      "3.45",
+      "5.29"
+     ],
+     "text_sha256": "d80f7f83c3967e3f14073e4b85aaacfd55d953ce51594d54e3b01c6dffa74552"
+    },
+    {
+     "repetition": 3,
+     "exit_code": 0,
+     "wall_s": 13.546,
+     "max_rss_kib": 1117252,
+     "user_s": 22.264,
+     "sys_s": 0.697,
+     "load_s": 2.3864,
+     "process_s": 10.9014,
+     "release_s": 0.0316,
+     "rtf_processing": 0.1318,
+     "rtf_wall": 0.1637,
+     "foreign_cpu_s": 1.03,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.025,
+     "loadavg_after": [
+      "2.88",
+      "3.37",
+      "5.23"
+     ],
+     "text_sha256": "d80f7f83c3967e3f14073e4b85aaacfd55d953ce51594d54e3b01c6dffa74552"
+    }
+   ],
+   "verdict_candidate": "EXECUTABLE_NOT_QUALIFIED"
+  },
+  {
+   "id": "sherpa-zipformer-small-vad-en",
+   "corpus": "en",
+   "engine": "sherpa-zipformer+vad",
+   "model": "sherpa-onnx-zipformer-small-en-2023-06-26 int8 + silero VAD",
+   "model_files": [
+    {
+     "name": "README.md",
+     "size_bytes": 212,
+     "sha256": "491b4319e0f8fcb3297816d4feb85adc6d208e1c9f03b934fc8d057be977f589"
+    },
+    {
+     "name": "decoder-epoch-99-avg-1.int8.onnx",
+     "size_bytes": 1307236,
+     "sha256": "f462ab9189ba6f9b2658774e6bf3d651913de54a3833655dc5e093e2f5e4c2b6"
+    },
+    {
+     "name": "encoder-epoch-99-avg-1.int8.onnx",
+     "size_bytes": 26015366,
+     "sha256": "3a6ac78a31cc2c60ca8c1e2e2f43c878fbbcaf051ada4900e0a42ef8ba53d375"
+    },
+    {
+     "name": "joiner-epoch-99-avg-1.int8.onnx",
+     "size_bytes": 259335,
+     "sha256": "6b183b6ec656e4d3ca6b86d0aeca992dac14df80aae6b416d7c068d0ff2bd4d7"
+    },
+    {
+     "name": "tokens.txt",
+     "size_bytes": 5048,
+     "sha256": "49e3c2646595fd907228b3c6787069658f67b17377c60aeb8619c4551b2316fb"
+    }
+   ],
+   "summary": {
+    "repetitions": 3,
+    "exit_codes": [
+     0,
+     0,
+     0
+    ],
+    "identical_transcripts": true,
+    "contaminated_repetitions": 1,
+    "foreign_cpu_s": [
+     0.806,
+     0.129,
+     0.329
+    ],
+    "clean_repetitions": 2,
+    "rtf_processing_clean_median": 0.0297,
+    "load_s_clean_median": 0.7103,
+    "load_s_median": 0.7264,
+    "load_s_range": [
+     0.6721,
+     0.7484
+    ],
+    "release_s_median": 0.0286,
+    "rtf_processing_median": 0.0307,
+    "rtf_processing_range": [
+     0.0287,
+     0.0393
+    ],
+    "rtf_wall_median": 0.0415,
+    "rtf_cpu_median": 0.0649,
+    "rtf_cpu_range": [
+     0.0622,
+     0.0729
+    ],
+    "max_rss_mib_median": 238.4,
+    "max_rss_mib_range": [
+     238.4,
+     238.5
+    ],
+    "segments": 17,
+    "error_rates": {
+     "en-ascii": {
+      "substitutions": 12,
+      "deletions": 4,
+      "insertions": 0,
+      "reference_words": 188,
+      "wer": 0.0851,
+      "cer": 0.0358
+     }
+    },
+    "error_rates_identical_across_repetitions": true
+   },
+   "segment_bounds_rep1": [
+    [
+     0.52,
+     4.45
+    ],
+    [
+     5.38,
+     10.41
+    ],
+    [
+     10.92,
+     14.28
+    ],
+    [
+     15.27,
+     17.35
+    ],
+    [
+     17.93,
+     19.72
+    ],
+    [
+     20.1,
+     24.65
+    ],
+    [
+     26.21,
+     33.41
+    ],
+    [
+     34.47,
+     43.94
+    ],
+    [
+     44.65,
+     49.8
+    ],
+    [
+     50.41,
+     52.39
+    ],
+    [
+     53.03,
+     61.99
+    ],
+    [
+     62.69,
+     67.4
+    ],
+    [
+     67.69,
+     69.09
+    ],
+    [
+     69.32,
+     73.67
+    ],
+    [
+     74.09,
+     78.76
+    ],
+    [
+     79.4,
+     80.39
+    ],
+    [
+     81.0,
+     81.99
+    ]
+   ],
+   "transcript_rep1": "NOR IS MISTER QUILTER'S MANNER LESS INTERESTING THAN HIS MATTER\nIN HIS GRAVE DOUBTS WHETHER SIR FREDERIC LEYDEN'S WORK IS REALLY GREEK AFTER ALL\nAND CAN DISCOVER IN IT BUT LITTLE OF ROCKY ITHACA\nNELL'S PICTURES ARE A SORT OF\nGUARDS AND ATOM PAINTINGS\nAND MASON'S EXQUISITE ITDOLS ARE AS NATIONAL AS A JINGO POEM\nMISTER BIRKET FOSTER'S LANDSCAPES SMILE AT ONE MUCH IN THE SAME WAY THAT MISTER CARKER USED TO FLASH HIS TEETH\nMISTER JOHN COLLIER GIVES HIS SITTER A CHEERFUL SLAP IN THE BACK BEFORE HE SAYS LIKE A SHAMPOO IN A TURKISH BATH NEXT MAN\nHE LAMENTS MOST BITTERLY THE DIVORCE THAT HAS BEEN MADE BETWEEN DECORATIVE ART AND\nWHAT WE USUALLY CALL PICTURES\nMAKES A CUSTOMARY APPEAL TO THE LAST JUDGMENT AND REMINDS US THAT IN THE GREAT DAYS OF ART MICHAEL ANGELO WAS THE FURNISHING UPHOLSTERER\nTHE LITTLE GIRL HAD BEEN ASLEEP BUT SHE HEARD THE RAPS AND OPENED THE DOOR\nWHERE IS THAT\nTHE BUZZERS WERE TRIGGERED HIS MUSCLES INTO COMPLETE RELAXATION\nTHE OTHER VOICE SNAPPED WITH A HARSH URGENCY CLEARLY USED TO COMMAND\nTWENTIES\nTEN SECONDS",
+   "repetitions_raw": [
+    {
+     "repetition": 1,
+     "exit_code": 0,
+     "wall_s": 4.195,
+     "max_rss_kib": 244100,
+     "user_s": 5.836,
+     "sys_s": 0.168,
+     "load_s": 0.7264,
+     "process_s": 3.2376,
+     "release_s": 0.0264,
+     "rtf_processing": 0.0393,
+     "rtf_wall": 0.051,
+     "foreign_cpu_s": 0.806,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.022,
+     "loadavg_after": [
+      "2.65",
+      "3.32",
+      "5.20"
+     ],
+     "text_sha256": "0d8e7513137f23345520759c58e52a7e636118d6306b24bda2c5a8c75497aca9"
+    },
+    {
+     "repetition": 2,
+     "exit_code": 0,
+     "wall_s": 3.42,
+     "max_rss_kib": 244112,
+     "user_s": 5.216,
+     "sys_s": 0.125,
+     "load_s": 0.6721,
+     "process_s": 2.5285,
+     "release_s": 0.0345,
+     "rtf_processing": 0.0307,
+     "rtf_wall": 0.0415,
+     "foreign_cpu_s": 0.129,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.133,
+     "loadavg_after": [
+      "2.63",
+      "3.29",
+      "5.17"
+     ],
+     "text_sha256": "0d8e7513137f23345520759c58e52a7e636118d6306b24bda2c5a8c75497aca9"
+    },
+    {
+     "repetition": 3,
+     "exit_code": 0,
+     "wall_s": 3.391,
+     "max_rss_kib": 244236,
+     "user_s": 4.992,
+     "sys_s": 0.129,
+     "load_s": 0.7484,
+     "process_s": 2.3592,
+     "release_s": 0.0286,
+     "rtf_processing": 0.0287,
+     "rtf_wall": 0.0412,
+     "foreign_cpu_s": 0.329,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.168,
+     "loadavg_after": [
+      "2.66",
+      "3.29",
+      "5.16"
+     ],
+     "text_sha256": "0d8e7513137f23345520759c58e52a7e636118d6306b24bda2c5a8c75497aca9"
+    }
+   ],
+   "verdict_candidate": "EXECUTABLE_NOT_QUALIFIED"
+  },
+  {
+   "id": "whispercpp-tiny-es-long",
+   "corpus": "es-long",
+   "engine": "whisper.cpp",
+   "model": "ggml-tiny.bin",
+   "model_files": [
+    {
+     "name": "ggml-tiny.bin",
+     "size_bytes": 77691713,
+     "sha256": "be07e048e1e599ad46341c8d2a135645097a538221678b7acdd1b1919c6e1b21"
+    }
+   ],
+   "summary": {
+    "repetitions": 3,
+    "exit_codes": [
+     0,
+     0,
+     0
+    ],
+    "identical_transcripts": true,
+    "contaminated_repetitions": 0,
+    "foreign_cpu_s": [
+     4.221,
+     0.907,
+     5.401
+    ],
+    "clean_repetitions": 3,
+    "rtf_processing_clean_median": 0.1152,
+    "load_s_clean_median": 0.0853,
+    "load_s_median": 0.0853,
+    "load_s_range": [
+     0.0821,
+     0.1024
+    ],
+    "release_s_median": null,
+    "rtf_processing_median": 0.1152,
+    "rtf_processing_range": [
+     0.1099,
+     0.1288
+    ],
+    "rtf_wall_median": 0.1156,
+    "rtf_cpu_median": 0.189,
+    "rtf_cpu_range": [
+     0.184,
+     0.2082
+    ],
+    "max_rss_mib_median": 304.7,
+    "max_rss_mib_range": [
+     304.5,
+     304.7
+    ],
+    "segments": 47,
+    "error_rates": {
+     "es-unicode": {
+      "substitutions": 81,
+      "deletions": 21,
+      "insertions": 16,
+      "reference_words": 736,
+      "wer": 0.1603,
+      "cer": 0.0439
+     },
+     "es-folded": {
+      "substitutions": 70,
+      "deletions": 21,
+      "insertions": 16,
+      "reference_words": 736,
+      "wer": 0.1454,
+      "cer": 0.0387
+     }
+    },
+    "error_rates_identical_across_repetitions": true
+   },
+   "segment_bounds_rep1": [
+    [
+     0.0,
+     6.76
+    ],
+    [
+     6.76,
+     13.48
+    ],
+    [
+     13.48,
+     19.64
+    ],
+    [
+     19.64,
+     25.24
+    ],
+    [
+     25.24,
+     31.04
+    ],
+    [
+     31.04,
+     35.48
+    ],
+    [
+     35.48,
+     41.04
+    ],
+    [
+     41.04,
+     46.6
+    ],
+    [
+     46.6,
+     50.88
+    ],
+    [
+     50.88,
+     56.28
+    ],
+    [
+     56.28,
+     62.36
+    ],
+    [
+     62.36,
+     67.92
+    ],
+    [
+     67.92,
+     75.76
+    ],
+    [
+     75.76,
+     84.04
+    ],
+    [
+     84.04,
+     88.4
+    ],
+    [
+     88.4,
+     93.8
+    ],
+    [
+     93.8,
+     101.04
+    ],
+    [
+     101.04,
+     107.32
+    ],
+    [
+     107.32,
+     113.96
+    ],
+    [
+     113.96,
+     120.4
+    ],
+    [
+     120.4,
+     128.12
+    ],
+    [
+     128.12,
+     135.48
+    ],
+    [
+     135.48,
+     142.08
+    ],
+    [
+     142.08,
+     148.84
+    ],
+    [
+     148.84,
+     154.48
+    ],
+    [
+     154.48,
+     160.2
+    ],
+    [
+     160.2,
+     167.2
+    ],
+    [
+     167.2,
+     176.12
+    ],
+    [
+     176.12,
+     185.0
+    ],
+    [
+     185.0,
+     191.2
+    ],
+    [
+     191.2,
+     199.36
+    ],
+    [
+     199.36,
+     207.52
+    ],
+    [
+     207.52,
+     213.64
+    ],
+    [
+     213.64,
+     221.48
+    ],
+    [
+     221.48,
+     228.04
+    ],
+    [
+     228.04,
+     234.76
+    ],
+    [
+     234.76,
+     241.6
+    ],
+    [
+     241.6,
+     248.34
+    ],
+    [
+     248.34,
+     250.84
+    ],
+    [
+     250.84,
+     260.0
+    ],
+    [
+     260.0,
+     268.76
+    ],
+    [
+     268.76,
+     277.36
+    ],
+    [
+     277.36,
+     286.2
+    ],
+    [
+     286.2,
+     293.52
+    ],
+    [
+     293.52,
+     300.96
+    ],
+    [
+     300.96,
+     308.48
+    ],
+    [
+     308.48,
+     309.32
+    ]
+   ],
+   "transcript_rep1": "Todas las tardes, a la hora del té, se acordaban siempre del loro, y recordaban también\ncuánto le gustaba comer pan mojado en teco leche, pobre pedrito. Nunca más lo verían\nporque había muerto. Ahora bien, en medio de esta felicidad, sucedió que un atarde de\nlluvia salió por fin el sol después de cinco días de temporal, y pedrito se puso a volar\ngritando que el hindo diálorito le gustaba también burlarse de las gallinas. A las\ncuatro o cinco de la tarde, queda la hora en que tomaban el té en la casa, el loro\nentraba también en el comedor, y se subía por el mantel a comer pan mojado en leche,\ntenía locura por el té con leche, vivieron en adelante muy contentos, pero el loro no\nse olvidaba de lo que le había hecho el tigre, y todas las tardes cuando entraban el\ncomedor para tomar el té, se acercaba siempre a la piel del tigre, tendida delante de la\nestufa, y lo invita a tomarte con leche, pero pedrito no había muerto, sino que continuaba\nen su cueva sin dejarse ver por nadie, porque sentía mucha vergüenza de verse pelado como\nun ratón, de noche bajaba comer y subía enseguida, rica papá en casa, repetió gritando\ncuanto podía, más cerca, no, oigo, respondió el tigre con su voz ronca, y volviendo\nentrar en la casa para tomar la escopeta, enprendió junto con pedrito al viaje al\npara hoy, combinieron en que cuando pedrito viera el tigre, lo distraría a charlando, para\nque lumbre pudiera acercarse despacito con la escopeta, y así pasó el loro, pero entre tanto\nen el comedor todo se extrañaban su ausencia, donde estará pedritos decían, y llamaban,\npedrito, rica papá pedrito, te con leche pedrito, pero pedrito no se movía de su cueva,\nni respondía nada, mudo y quieto, y aquí que de pronto vio brillar en el suelo,\na través de las arramas, dos luces verdes, como enormes vichos de luces, que será, se dijo\nel holo, rica papá, entonces vio que aquellas dos luces verdes eran los ojos de un tigre\nque estaba gachado, mirándolo fijamente, pero pedrito estaba tan contento con el lindodía\nque no tuvo ningún miedo, rica papá, la pata pedrito, y volvalejos hasta que vio debajo\nde él, muy abajo, el río parana, que pareció una alejana y ancha a cinta blanca, y\nsiguió, siguió volando hasta que se asentó por fin en un árbol a descansar.\nNo fueron golpes, dijo sancho, sino que la peña tenía muchos picos y tropesones, y que\ncada uno había hecho su carne, esta gentilmosa pues ayudó a la donsella, y las dos hicieron\nuna muy mala cama a donquijote, en un camaranchón, que en otros tiempos daba manifestos indicios\nque había servido de pájar muchos años, que a no mostrar que eran de la napora algunas\nroturas, al tiento en la dureza semejaban tequijaron, y dos sabanas hechas de cuero de arga,\ny una frasada, cuyocilos, si se quisieran contar, no se perdiera uno solo de la cuenta.\nTenía el ventero por mujer a una, no de la condición que suelen tener las desemejantes\ntrato, porque naturalmente era caritativa y se dolía de las calamidades de sus próximos,\ny también le dijo, haga vuestra mercencia de señora de manera que queden algunas stopas\nque no faltará quien las hay a menester, que también me dolen a mi un poco los lomos.\nDe esa manera respondió la ventera, también debiste vos de caer, y como alvisma llevié\na la ventera tan acardenalado a partes a donquijote, dijo que aquello más parecía en golpes\nque caída.\nServia en la venta a sí mismo, una mosa asturiana, ancha de cara, llana de cogote, de nariz roma,\ndel hongo jotuerta y del otro no muy sana, y así acudió luego a curar a donquijote,\ny hizo que una hija suya, entonces ya, muchacha y de muy buen parecer, la ayudase a curar a su\nespel, en el cual también a lojaba un arriero, que tenía su cama hecha un poco más allá\nde la de nuestro donquijote, y aunque era de las engalmas y mantas de sus machos, así\nha mucha ventaja a la de donquijote, en esta maldita cama se acostó donquijote, y luego\nla ventera y su hija le emplastaron de arriba abajo, alumbrándoles maritornes, que sí se llamaba\nla asturiana.",
+   "repetitions_raw": [
+    {
+     "repetition": 1,
+     "exit_code": 0,
+     "wall_s": 40.041,
+     "max_rss_kib": 311828,
+     "user_s": 61.496,
+     "sys_s": 2.983,
+     "load_s": 0.0853,
+     "process_s": 39.898,
+     "release_s": null,
+     "rtf_processing": 0.1288,
+     "rtf_wall": 0.1293,
+     "foreign_cpu_s": 4.221,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.027,
+     "loadavg_after": [
+      "2.34",
+      "3.11",
+      "5.01"
+     ],
+     "text_sha256": "788c84de4d218de24a4e6a0f94158278a4dc66560cccc02090a39e804fdb1707"
+    },
+    {
+     "repetition": 2,
+     "exit_code": 0,
+     "wall_s": 34.153,
+     "max_rss_kib": 311964,
+     "user_s": 55.625,
+     "sys_s": 2.927,
+     "load_s": 0.0821,
+     "process_s": 34.0275,
+     "release_s": null,
+     "rtf_processing": 0.1099,
+     "rtf_wall": 0.1103,
+     "foreign_cpu_s": 0.907,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.038,
+     "loadavg_after": [
+      "2.02",
+      "2.92",
+      "4.86"
+     ],
+     "text_sha256": "788c84de4d218de24a4e6a0f94158278a4dc66560cccc02090a39e804fdb1707"
+    },
+    {
+     "repetition": 3,
+     "exit_code": 0,
+     "wall_s": 35.819,
+     "max_rss_kib": 311972,
+     "user_s": 53.963,
+     "sys_s": 3.047,
+     "load_s": 0.1024,
+     "process_s": 35.6769,
+     "release_s": null,
+     "rtf_processing": 0.1152,
+     "rtf_wall": 0.1156,
+     "foreign_cpu_s": 5.401,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.035,
+     "loadavg_after": [
+      "1.85",
+      "2.74",
+      "4.71"
+     ],
+     "text_sha256": "788c84de4d218de24a4e6a0f94158278a4dc66560cccc02090a39e804fdb1707"
+    }
+   ],
+   "verdict_candidate": "EXECUTABLE_NOT_QUALIFIED"
+  },
+  {
+   "id": "whispercpp-base-es-long",
+   "corpus": "es-long",
+   "engine": "whisper.cpp",
+   "model": "ggml-base.bin",
+   "model_files": [
+    {
+     "name": "ggml-base.bin",
+     "size_bytes": 147951465,
+     "sha256": "60ed5bc3dd14eea856493d334349b405782ddcaf0028d4b5df4088345fba2efe"
+    }
+   ],
+   "summary": {
+    "repetitions": 3,
+    "exit_codes": [
+     0,
+     0,
+     0
+    ],
+    "identical_transcripts": true,
+    "contaminated_repetitions": 0,
+    "foreign_cpu_s": [
+     1.723,
+     1.225,
+     1.159
+    ],
+    "clean_repetitions": 3,
+    "rtf_processing_clean_median": 0.1954,
+    "load_s_clean_median": 0.1361,
+    "load_s_median": 0.1361,
+    "load_s_range": [
+     0.1176,
+     0.1398
+    ],
+    "release_s_median": null,
+    "rtf_processing_median": 0.1954,
+    "rtf_processing_range": [
+     0.1894,
+     0.1998
+    ],
+    "rtf_wall_median": 0.196,
+    "rtf_cpu_median": 0.3422,
+    "rtf_cpu_range": [
+     0.3313,
+     0.347
+    ],
+    "max_rss_mib_median": 414.3,
+    "max_rss_mib_range": [
+     414.3,
+     414.4
+    ],
+    "segments": 46,
+    "error_rates": {
+     "es-unicode": {
+      "substitutions": 41,
+      "deletions": 6,
+      "insertions": 7,
+      "reference_words": 736,
+      "wer": 0.0734,
+      "cer": 0.0196
+     },
+     "es-folded": {
+      "substitutions": 35,
+      "deletions": 6,
+      "insertions": 7,
+      "reference_words": 736,
+      "wer": 0.0652,
+      "cer": 0.017
+     }
+    },
+    "error_rates_identical_across_repetitions": true
+   },
+   "segment_bounds_rep1": [
+    [
+     0.0,
+     6.76
+    ],
+    [
+     6.76,
+     13.44
+    ],
+    [
+     13.44,
+     19.64
+    ],
+    [
+     19.64,
+     25.2
+    ],
+    [
+     25.2,
+     31.0
+    ],
+    [
+     31.0,
+     35.56
+    ],
+    [
+     35.56,
+     41.56
+    ],
+    [
+     41.56,
+     47.2
+    ],
+    [
+     47.2,
+     51.48
+    ],
+    [
+     51.48,
+     57.04
+    ],
+    [
+     57.04,
+     62.4
+    ],
+    [
+     62.4,
+     67.96
+    ],
+    [
+     67.96,
+     75.8
+    ],
+    [
+     75.8,
+     84.04
+    ],
+    [
+     84.04,
+     90.0
+    ],
+    [
+     90.0,
+     94.64
+    ],
+    [
+     94.64,
+     101.32
+    ],
+    [
+     101.32,
+     108.48
+    ],
+    [
+     108.48,
+     114.64
+    ],
+    [
+     114.64,
+     122.52
+    ],
+    [
+     122.52,
+     130.96
+    ],
+    [
+     130.96,
+     137.72
+    ],
+    [
+     137.72,
+     143.36
+    ],
+    [
+     143.36,
+     150.92
+    ],
+    [
+     150.92,
+     157.28
+    ],
+    [
+     157.28,
+     164.36
+    ],
+    [
+     164.36,
+     172.36
+    ],
+    [
+     172.36,
+     180.0
+    ],
+    [
+     180.0,
+     187.4
+    ],
+    [
+     187.4,
+     194.48
+    ],
+    [
+     194.48,
+     202.6
+    ],
+    [
+     202.6,
+     210.84
+    ],
+    [
+     210.84,
+     217.76
+    ],
+    [
+     217.76,
+     225.44
+    ],
+    [
+     225.44,
+     231.48
+    ],
+    [
+     231.48,
+     237.48
+    ],
+    [
+     237.48,
+     244.24
+    ],
+    [
+     244.24,
+     251.08
+    ],
+    [
+     251.08,
+     258.56
+    ],
+    [
+     258.56,
+     267.2
+    ],
+    [
+     267.2,
+     276.38
+    ],
+    [
+     276.38,
+     284.52
+    ],
+    [
+     284.52,
+     291.86
+    ],
+    [
+     291.86,
+     299.0
+    ],
+    [
+     299.0,
+     306.24
+    ],
+    [
+     306.24,
+     309.28
+    ]
+   ],
+   "transcript_rep1": "Todas las tardes, a la hora del té, se acordaban siempre del loro, y recordaban también\ncuánto le gustaba comer pan mojado en té con leche, pobre pedrito. Nunca más lo verían\nporque había muerto. Ahora bien, en medio de esta felicidad, sucedió que una tarde de\nlluvia salió por fin el sol después de cinco días de temporal, y pedrito se puso a volar\ngritando \"¡Qué lindo día, Loreto!\" le gustaba también burlarse de las gallinas. A las\ncuatro o cinco de la tarde, que era la hora en que tomaban el té en la casa, el loro\nentraba también en el comedor, y se subía por el mantel a comer pan mojado en leche. Tenía\nlocura por el té con leche. Vivieron en adelante muy contentos, pero el loro no se olvidaba\nde lo que le había hecho el tigre, y todas las tardes, cuando entraban el comedor para\ntomar el té, se acercaba siempre a la piel del tigre, tendida delante de la estufa,\ny lo invitaba a tomarte con leche. Pero pedrito no había muerto, sino que continuaba en\nsu cueva sin dejarse ver por nadie, porque sentía mucha vergüenza de verse pelado como\nun ratón. De noche bajaba comer y subía enseguida. \"Rica, papa, en casa!\" repitió gritando\ncuánto podía. \"Más cerca! No, oigo!\" respondió el tigre con su voz ronca. Y volviendo\na entrar en la casa para tomar la escopeta, emprendió junto con pedrito al viaje al Paraguay.\nConvinieron en que cuando pedrito viera el tigre lo distraería charlando, para que el hombre\npudiera acercarse despacito con la escopeta. Y así pasó, el loro. Pero entre tanto, en\nel comedor todos extrañaban su ausencia. Donde estará pedrito, decían, y llamaban, \"Pedrito,\nrica, papa, pedrito! Te con leche, pedrito, pero pedrito no se movía de su cueva. Ni respondía\nnada. Mudo y quieto. Y aquí que de pronto vio brillar en el suelo, a través de las ramas,\ndos luces verdes, como enormes bichos de luz. \"¿Qué será?\" se dijo el loro. \"Rica, papa!\"\nentonces vio que aquellas dos luces verdes eran los ojos de un tigre que estaba gachado, mirándolo\nfijamente. Pero pedrito estaba tan contento con el lindo día que no tuvo ningún miedo.\n\"Rica, papa, la papa, pedrito!\" y volaba lejos, hasta que vio debajo de él, muy abajo, el río\nparana, que pareció una lejana y ancha cinta blanca. Y siguió, siguió volando, hasta que se asentó\npor fin en un árbol a descansar. \"No fueron golpes\", dijo Sancio. \"Sinó que la peña tenía\nmuchos picos y tropezones, y que cada uno había hecho su cardenal\". Esta agentilmosa, pues,\nayudó a la doncella, y las dos hicieron una muy mala cama a Don Quijote en un camaranchón,\nque en otros tiempos daba manifiestos indicios que había servido de pajar muchos años,\nque, a no mostrar que eran de lana por algunas roturas, al tiento en la dureza se mejaban\ntequijaro, y dos sabanas hechas de cuero de adarga y una frasada, cuyos hilos, si se quisieran\ncontar, no se perdiera uno solo de la cuenta. Tenía el ventero por mujer a una, no de la\ncondición que suelen tener las de semejante trato, porque naturalmente era caritativa y\nse dolía de las calamidades de sus prógimos. Y también le dijo, \"Haga vuestra merced señora,\nde manera que queden algunas stopas, que no faltará quien las haya menester, que también\nme duele a mí un poco los lomos\". De esa manera respondió la ventera, también\nde viste voz de caer, y como al vismaya viese la ventera, tan a cardenalado aparte\na Don Quijote, dijo que aquello más parecían golpes que caída.\nServía en la venta, así mismo, una mosa asturiana, ancha de cara, llana de cogote, de\nnarizroma, del un ojo tuerta y del otro no muy sana. Y así acudió luego a curar\na Don Quijote, y hizo que una hija suya, donsella, muchacha y de muy buen parecer, la ayudase\na curar a su huesbe. En el cual, también alojaba un arriero, que tenía su cama hecha\nun poco más allá de la de nuestro Don Quijote. Y aunque era de las enhalmas y mantas de\nsus machos, hacía mucha ventaja a la de Don Quijote. En esta maldita cama se acostó\nDon Quijote, y luego la ventera y su hija le emplastaron de arriba abajo, alumbrándoles\nmaritornes que sí se llamaba a la esturiana.",
+   "repetitions_raw": [
+    {
+     "repetition": 1,
+     "exit_code": 0,
+     "wall_s": 62.07,
+     "max_rss_kib": 424200,
+     "user_s": 103.199,
+     "sys_s": 4.298,
+     "load_s": 0.1176,
+     "process_s": 61.8874,
+     "release_s": null,
+     "rtf_processing": 0.1998,
+     "rtf_wall": 0.2004,
+     "foreign_cpu_s": 1.723,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.003,
+     "loadavg_after": [
+      "1.92",
+      "2.57",
+      "4.50"
+     ],
+     "text_sha256": "89bec85f728cc9e87ab09ef2341bdfb9c56d5f5f4e28edf473808c16d4b6eb52"
+    },
+    {
+     "repetition": 2,
+     "exit_code": 0,
+     "wall_s": 60.723,
+     "max_rss_kib": 424288,
+     "user_s": 101.904,
+     "sys_s": 4.091,
+     "load_s": 0.1361,
+     "process_s": 60.5367,
+     "release_s": null,
+     "rtf_processing": 0.1954,
+     "rtf_wall": 0.196,
+     "foreign_cpu_s": 1.225,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.003,
+     "loadavg_after": [
+      "1.65",
+      "2.35",
+      "4.28"
+     ],
+     "text_sha256": "89bec85f728cc9e87ab09ef2341bdfb9c56d5f5f4e28edf473808c16d4b6eb52"
+    },
+    {
+     "repetition": 3,
+     "exit_code": 0,
+     "wall_s": 58.867,
+     "max_rss_kib": 424340,
+     "user_s": 98.667,
+     "sys_s": 3.964,
+     "load_s": 0.1398,
+     "process_s": 58.6794,
+     "release_s": null,
+     "rtf_processing": 0.1894,
+     "rtf_wall": 0.19,
+     "foreign_cpu_s": 1.159,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.002,
+     "loadavg_after": [
+      "1.93",
+      "2.29",
+      "4.13"
+     ],
+     "text_sha256": "89bec85f728cc9e87ab09ef2341bdfb9c56d5f5f4e28edf473808c16d4b6eb52"
+    }
+   ],
+   "verdict_candidate": "EXECUTABLE_NOT_QUALIFIED"
+  },
+  {
+   "id": "moonshine-tiny-streaming-es-long",
+   "corpus": "es-long",
+   "engine": "moonshine-native-tiny-streaming",
+   "model": "moonshine tiny-streaming-es quantized_26_08_24",
+   "model_files": [
+    {
+     "name": "adapter.ort",
+     "size_bytes": 1318472,
+     "sha256": "2efd97cd2ee7d89578dd1d429a849be9fe37ac81dd9c4e1d31c8a2e7f85d43e6"
+    },
+    {
+     "name": "cross_kv.ort",
+     "size_bytes": 1288120,
+     "sha256": "9e268b1b3bb0f9ff79bca6e76055d41298de0a5ba52505ee04907a2642efa3ae"
+    },
+    {
+     "name": "decoder_kv.ort",
+     "size_bytes": 19717336,
+     "sha256": "7adf56b982df98e385d71823b9a40cf9296ae3a746efcf03f3d7bb4604032db0"
+    },
+    {
+     "name": "encoder.ort",
+     "size_bytes": 7772792,
+     "sha256": "ec9eb43a01fbfe242a2c6a86050cffe4a31050e1c9f084e98560d6c100004505"
+    },
+    {
+     "name": "frontend.model.ort",
+     "size_bytes": 23176,
+     "sha256": "9d19434b861de0c1d2aff52556911ae565cf3212ebe6d7f797c76c5c5066c2fc"
+    },
+    {
+     "name": "frontend.weights.ort",
+     "size_bytes": 2093280,
+     "sha256": "5e4d5471cd5d984d4b94a603d861539ebf1dc72de11b0cf13f38316725d5ce48"
+    },
+    {
+     "name": "streaming_config.json",
+     "size_bytes": 509,
+     "sha256": "d31afd7c2dd5ee9ae3fa232312c5b42cb3e4fe1c6e9c53d885f2bea63023790a"
+    },
+    {
+     "name": "tokenizer.bin",
+     "size_bytes": 102888,
+     "sha256": "5fbb7d4314dcb18e03c5f975609e4a4cd572b22b01d2b2accb1b3e6830696f36"
+    }
+   ],
+   "summary": {
+    "repetitions": 3,
+    "exit_codes": [
+     0,
+     0,
+     0
+    ],
+    "identical_transcripts": true,
+    "contaminated_repetitions": 0,
+    "foreign_cpu_s": [
+     0.883,
+     0.426,
+     0.383
+    ],
+    "clean_repetitions": 3,
+    "rtf_processing_clean_median": 0.0705,
+    "load_s_clean_median": 0.1229,
+    "load_s_median": 0.1229,
+    "load_s_range": [
+     0.1022,
+     0.1266
+    ],
+    "release_s_median": 0.0063,
+    "rtf_processing_median": 0.0705,
+    "rtf_processing_range": [
+     0.0673,
+     0.0705
+    ],
+    "rtf_wall_median": 0.0715,
+    "rtf_cpu_median": 0.1143,
+    "rtf_cpu_range": [
+     0.1105,
+     0.1157
+    ],
+    "max_rss_mib_median": 465.7,
+    "max_rss_mib_range": [
+     465.5,
+     467.9
+    ],
+    "segments": 97,
+    "error_rates": {
+     "es-unicode": {
+      "substitutions": 30,
+      "deletions": 3,
+      "insertions": 13,
+      "reference_words": 736,
+      "wer": 0.0625,
+      "cer": 0.0183
+     },
+     "es-folded": {
+      "substitutions": 24,
+      "deletions": 3,
+      "insertions": 13,
+      "reference_words": 736,
+      "wer": 0.0543,
+      "cer": 0.016
+     }
+    },
+    "error_rates_identical_across_repetitions": true
+   },
+   "segment_bounds_rep1": [
+    [
+     0.42,
+     3.2
+    ],
+    [
+     3.07,
+     5.44
+    ],
+    [
+     5.34,
+     10.18
+    ],
+    [
+     10.21,
+     11.78
+    ],
+    [
+     11.97,
+     14.88
+    ],
+    [
+     15.3,
+     16.42
+    ],
+    [
+     16.26,
+     26.3
+    ],
+    [
+     25.82,
+     28.06
+    ],
+    [
+     27.84,
+     30.69
+    ],
+    [
+     30.56,
+     37.34
+    ],
+    [
+     37.18,
+     41.09
+    ],
+    [
+     40.99,
+     43.49
+    ],
+    [
+     43.74,
+     53.79
+    ],
+    [
+     53.31,
+     55.01
+    ],
+    [
+     54.75,
+     59.2
+    ],
+    [
+     59.33,
+     61.28
+    ],
+    [
+     61.12,
+     64.83
+    ],
+    [
+     64.96,
+     68.96
+    ],
+    [
+     69.12,
+     71.97
+    ],
+    [
+     72.06,
+     73.66
+    ],
+    [
+     73.38,
+     76.99
+    ],
+    [
+     76.8,
+     78.69
+    ],
+    [
+     78.43,
+     80.38
+    ],
+    [
+     80.35,
+     83.26
+    ],
+    [
+     83.33,
+     89.22
+    ],
+    [
+     89.31,
+     97.98
+    ],
+    [
+     97.73,
+     99.65
+    ],
+    [
+     99.87,
+     104.22
+    ],
+    [
+     104.26,
+     107.26
+    ],
+    [
+     107.07,
+     108.29
+    ],
+    [
+     108.03,
+     109.98
+    ],
+    [
+     109.82,
+     113.73
+    ],
+    [
+     113.63,
+     115.36
+    ],
+    [
+     115.14,
+     116.7
+    ],
+    [
+     116.96,
+     120.26
+    ],
+    [
+     120.1,
+     122.27
+    ],
+    [
+     122.08,
+     124.13
+    ],
+    [
+     123.87,
+     126.18
+    ],
+    [
+     126.21,
+     127.39
+    ],
+    [
+     127.42,
+     130.18
+    ],
+    [
+     130.5,
+     136.99
+    ],
+    [
+     136.83,
+     138.98
+    ],
+    [
+     139.04,
+     143.78
+    ],
+    [
+     143.52,
+     145.25
+    ],
+    [
+     145.02,
+     155.07
+    ],
+    [
+     154.59,
+     155.2
+    ],
+    [
+     155.04,
+     159.49
+    ],
+    [
+     159.9,
+     162.5
+    ],
+    [
+     162.66,
+     166.78
+    ],
+    [
+     166.69,
+     169.79
+    ],
+    [
+     170.59,
+     172.96
+    ],
+    [
+     172.74,
+     174.59
+    ],
+    [
+     174.59,
+     180.58
+    ],
+    [
+     180.45,
+     182.34
+    ],
+    [
+     182.18,
+     187.87
+    ],
+    [
+     188.0,
+     192.22
+    ],
+    [
+     192.22,
+     195.68
+    ],
+    [
+     195.94,
+     199.1
+    ],
+    [
+     199.01,
+     200.67
+    ],
+    [
+     200.58,
+     203.62
+    ],
+    [
+     203.49,
+     206.3
+    ],
+    [
+     207.26,
+     210.14
+    ],
+    [
+     210.11,
+     214.43
+    ],
+    [
+     214.62,
+     217.63
+    ],
+    [
+     217.47,
+     220.93
+    ],
+    [
+     221.12,
+     222.75
+    ],
+    [
+     222.78,
+     225.25
+    ],
+    [
+     225.09,
+     228.06
+    ],
+    [
+     227.87,
+     230.88
+    ],
+    [
+     230.75,
+     234.11
+    ],
+    [
+     234.4,
+     239.36
+    ],
+    [
+     239.74,
+     245.76
+    ],
+    [
+     245.6,
+     249.38
+    ],
+    [
+     250.53,
+     253.18
+    ],
+    [
+     253.02,
+     255.23
+    ],
+    [
+     255.17,
+     256.7
+    ],
+    [
+     256.48,
+     258.27
+    ],
+    [
+     258.14,
+     259.74
+    ],
+    [
+     259.71,
+     261.76
+    ],
+    [
+     261.63,
+     263.97
+    ],
+    [
+     264.32,
+     265.5
+    ],
+    [
+     265.47,
+     268.35
+    ],
+    [
+     268.58,
+     271.42
+    ],
+    [
+     271.23,
+     272.54
+    ],
+    [
+     272.38,
+     275.26
+    ],
+    [
+     275.17,
+     278.11
+    ],
+    [
+     279.01,
+     280.26
+    ],
+    [
+     280.22,
+     282.62
+    ],
+    [
+     282.72,
+     286.14
+    ],
+    [
+     285.95,
+     288.0
+    ],
+    [
+     288.51,
+     290.98
+    ],
+    [
+     290.78,
+     293.06
+    ],
+    [
+     292.9,
+     296.13
+    ],
+    [
+     296.48,
+     300.13
+    ],
+    [
+     300.26,
+     305.09
+    ],
+    [
+     305.06,
+     307.46
+    ],
+    [
+     307.39,
+     309.66
+    ]
+   ],
+   "transcript_rep1": "todas las tardes a la hora del té\nse acordaban siempre del loro\ny recordaban también cuanto le gustaba comer pan mojado en té con leche\npobre pedrito\nnunca más lo verían porque había muerto\nahora bien\nen medio de esta felicidad sucedió que una tarde de lluvia salió por fin el sol después de cinco días de temporal y pedrito se puso a volar gritando\n¡Qué lindo! ¡Dían lorito!\nle gustaba también burlarse de las gallinas\na las cuatro o cinco de la tarde queda la hora en que tomaban el té en la casa el oro entraba también en el comedor\ny se subía por el mantel a comer pan mojado en leche\ntenía locura por el té con leche\nvivieron en adelante muy contentos pero el loro no se olvidaba de lo que le había hecho el tigre y todas las tardes cuando entraban el comedor para tomar el té se acercaba siempre\nsiempre a la piel del tigre\ntendida delante de la estufa y lo invitaba a tomarte con leche\npero pedrito no había muerto\nsino que continuaba en su cueva sin dejarse ver por nadie\nporque sentía mucha vergüenza de verse pelado como un ratón\nde noche bajaba a comer y subía en seguida\nrica papa\nen casa repitió gritando cuanto podía\nmas cerca\nno oigo\nrespondió el tigre con su voz ronca\ny volviendo a entrar en la casa para tomar la escopeta emprendió junto con pedrito el viaje al paraguay\nconvinieron en que cuando pedrito viera al tigre lo distraería charlando para que el hombre pudiera acercarse despacito con la escopeta\ny así pasó el loro\npero entre tanto en el comedor todos extrañaban su ausencia\ndonde estará pedrito decían y llamaban\npedrito\nrica papa pedrito\nte con leche pedrito pero pedrito no se movía de su cueva\nni respondía nada\nmudo y quieto\ny he aquí que de pronto vió brillar en el suelo\na través de las ramas\ndos luces verdes\ncomo enormes bichos de luz\nqué será\nse dijo el loro rica papa\nentonces vio que aquellas dos luces verdes eran los ojos de un tigre que estaba agachado\nmirándolo fijamente\npero pedrito estaba tan contento con el lindo día que no tuvo ningún miedo\nrica papa\nla pata pedrito y volaba lejos hasta que vio debajo de él muy abajo el río paraná que parecía una lejana y ancha cinta blanca y siguió\ny yo\nsiguió volando hasta que se asentó por fin en un árbol a descansar\nno fueron golpes dijo sancho\nsi no que la peña tenía muchos picos y tropezones\ny que cada uno había hecho su cardenal\nesta gentil moza pues\nayudó a la doncella\ny las dos hicieron una muy mala cama a don quijote en un camaranchón\nque en otros tiempos\ndaba manifiestos indicios que había servido de pajar muchos años\nque a no mostrar que eran de lana por algunas roturas\nal tiempo en la dureza semejaba ante quijarro\ny dos sabanas hechas de cuero de adarga\ny una frazada\ncuyos hilos si se quisieran contar\nno se perdiera uno solo de la cuenta\ntenía el ventero por mujer a una\nno de la condición que suelen tener las de semejante trato\nporque naturalmente era caritativa\ny se dolía de las calamidades de sus prójimos\ny también le dijo\nhaga vuestra merced señora\nde manera que queden algunas estopas\nque no faltará quien las haya menester\nque también me duelen a mí un poco los lomos\nde esa manera respondió la ventera también debís de vos de caer\ny como al bismaye diese la ventera tan a cardenalado apartes a don quijote\ndijo que aquello más parecían golpes que caída\nservía en la venta a sí mismo\nuna moza asturiana\nancha de cara\nllana de cogote\nde nariz roma\ndel un ojo tuerta\ny del otro no muy sana\ny así\nacudió luego a curar a don quijote\ny hizo que una hija suya\ndoncella\nmuchacha y de muy buen parecer\nla ayudase a curar a su huésped\nen el cual\ntambién alojaba un arriero\nque tenía su cama hecha un poco más allá\nde la de nuestro don quijote\ny aunque era de las enjalmas\nni mantas de sus machos\nhacía mucha ventaja a la de don quijote\nen esta maldita cama se acostó don quijote\ny luego la ventera y su hija le emplastaron de arriba a abajo\nalumbrándoles maritormes\nque así se llamaba la asturiana",
+   "repetitions_raw": [
+    {
+     "repetition": 1,
+     "exit_code": 0,
+     "wall_s": 22.139,
+     "max_rss_kib": 476648,
+     "user_s": 35.144,
+     "sys_s": 0.273,
+     "load_s": 0.1266,
+     "process_s": 21.8228,
+     "release_s": 0.0065,
+     "rtf_processing": 0.0705,
+     "rtf_wall": 0.0715,
+     "foreign_cpu_s": 0.883,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.002,
+     "loadavg_after": [
+      "2.18",
+      "2.30",
+      "4.07"
+     ],
+     "text_sha256": "4af765a30a5aaf6c56a8c520ae525d00f0d0f5c82f87ad4b702f7b1d995fbe9a"
+    },
+    {
+     "repetition": 2,
+     "exit_code": 0,
+     "wall_s": 22.182,
+     "max_rss_kib": 476884,
+     "user_s": 35.479,
+     "sys_s": 0.365,
+     "load_s": 0.1022,
+     "process_s": 21.8429,
+     "release_s": 0.0063,
+     "rtf_processing": 0.0705,
+     "rtf_wall": 0.0716,
+     "foreign_cpu_s": 0.426,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.003,
+     "loadavg_after": [
+      "2.11",
+      "2.26",
+      "4.00"
+     ],
+     "text_sha256": "4af765a30a5aaf6c56a8c520ae525d00f0d0f5c82f87ad4b702f7b1d995fbe9a"
+    },
+    {
+     "repetition": 3,
+     "exit_code": 0,
+     "wall_s": 21.187,
+     "max_rss_kib": 479100,
+     "user_s": 33.908,
+     "sys_s": 0.309,
+     "load_s": 0.1229,
+     "process_s": 20.8334,
+     "release_s": 0.006,
+     "rtf_processing": 0.0673,
+     "rtf_wall": 0.0684,
+     "foreign_cpu_s": 0.383,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.03,
+     "loadavg_after": [
+      "2.08",
+      "2.22",
+      "3.93"
+     ],
+     "text_sha256": "4af765a30a5aaf6c56a8c520ae525d00f0d0f5c82f87ad4b702f7b1d995fbe9a"
+    }
+   ],
+   "verdict_candidate": "EXECUTABLE_NOT_QUALIFIED"
+  },
+  {
+   "id": "sherpa-parakeet-v3-vad-es-long",
+   "corpus": "es-long",
+   "engine": "sherpa-parakeet+vad",
+   "model": "sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8 + silero VAD",
+   "model_files": [
+    {
+     "name": "README.md",
+     "size_bytes": 4905,
+     "sha256": "701a3375e3fe77308d280c673d34146162d2f1602b44f97d99086e3f537a1119"
+    },
+    {
+     "name": "decoder.int8.onnx",
+     "size_bytes": 11845274,
+     "sha256": "0222a86147299d4dee90edf95b6d13827edb42ad8b7c9cf0b2582f030937c0b5"
+    },
+    {
+     "name": "encoder.int8.onnx",
+     "size_bytes": 652282294,
+     "sha256": "1afbe69c1ffdabee94755f42e4daf1d93549131a3da11356bda84fcef0f2c479"
+    },
+    {
+     "name": "joiner.int8.onnx",
+     "size_bytes": 6355277,
+     "sha256": "cbd02f3696e9944970111fb439d9c3fd365a80374565f13f2b9c7007d253fc98"
+    },
+    {
+     "name": "tokens.txt",
+     "size_bytes": 93939,
+     "sha256": "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d"
+    }
+   ],
+   "summary": {
+    "repetitions": 3,
+    "exit_codes": [
+     0,
+     0,
+     0
+    ],
+    "identical_transcripts": true,
+    "contaminated_repetitions": 0,
+    "foreign_cpu_s": [
+     1.709,
+     2.37,
+     2.705
+    ],
+    "clean_repetitions": 3,
+    "rtf_processing_clean_median": 0.1228,
+    "load_s_clean_median": 2.3113,
+    "load_s_median": 2.3113,
+    "load_s_range": [
+     2.2287,
+     2.3127
+    ],
+    "release_s_median": 0.0311,
+    "rtf_processing_median": 0.1228,
+    "rtf_processing_range": [
+     0.1207,
+     0.1242
+    ],
+    "rtf_wall_median": 0.1311,
+    "rtf_cpu_median": 0.2399,
+    "rtf_cpu_range": [
+     0.2387,
+     0.2422
+    ],
+    "max_rss_mib_median": 1148.2,
+    "max_rss_mib_range": [
+     1147.4,
+     1148.3
+    ],
+    "segments": 109,
+    "error_rates": {
+     "es-unicode": {
+      "substitutions": 30,
+      "deletions": 7,
+      "insertions": 9,
+      "reference_words": 736,
+      "wer": 0.0625,
+      "cer": 0.0224
+     },
+     "es-folded": {
+      "substitutions": 26,
+      "deletions": 7,
+      "insertions": 9,
+      "reference_words": 736,
+      "wer": 0.0571,
+      "cer": 0.0206
+     }
+    },
+    "error_rates_identical_across_repetitions": true
+   },
+   "segment_bounds_rep1": [
+    [
+     0.65,
+     2.89
+    ],
+    [
+     3.33,
+     5.13
+    ],
+    [
+     5.57,
+     9.89
+    ],
+    [
+     10.44,
+     11.49
+    ],
+    [
+     12.2,
+     14.6
+    ],
+    [
+     15.53,
+     16.13
+    ],
+    [
+     16.49,
+     18.02
+    ],
+    [
+     18.28,
+     23.33
+    ],
+    [
+     23.62,
+     25.93
+    ],
+    [
+     26.21,
+     27.75
+    ],
+    [
+     28.04,
+     30.37
+    ],
+    [
+     30.79,
+     32.45
+    ],
+    [
+     32.74,
+     36.97
+    ],
+    [
+     37.45,
+     38.85
+    ],
+    [
+     39.08,
+     40.81
+    ],
+    [
+     41.22,
+     43.21
+    ],
+    [
+     44.01,
+     52.26
+    ],
+    [
+     52.52,
+     54.69
+    ],
+    [
+     55.01,
+     58.92
+    ],
+    [
+     59.56,
+     60.93
+    ],
+    [
+     61.38,
+     64.52
+    ],
+    [
+     65.19,
+     68.61
+    ],
+    [
+     69.41,
+     71.65
+    ],
+    [
+     72.33,
+     72.81
+    ],
+    [
+     73.03,
+     76.71
+    ],
+    [
+     77.06,
+     78.41
+    ],
+    [
+     78.66,
+     80.13
+    ],
+    [
+     80.61,
+     82.98
+    ],
+    [
+     83.56,
+     88.9
+    ],
+    [
+     89.54,
+     93.41
+    ],
+    [
+     93.7,
+     97.67
+    ],
+    [
+     97.96,
+     99.3
+    ],
+    [
+     100.1,
+     103.94
+    ],
+    [
+     104.58,
+     106.95
+    ],
+    [
+     107.3,
+     107.94
+    ],
+    [
+     108.26,
+     109.67
+    ],
+    [
+     110.05,
+     113.35
+    ],
+    [
+     113.86,
+     115.01
+    ],
+    [
+     115.46,
+     116.42
+    ],
+    [
+     117.19,
+     119.91
+    ],
+    [
+     120.33,
+     121.96
+    ],
+    [
+     122.41,
+     123.85
+    ],
+    [
+     124.1,
+     125.89
+    ],
+    [
+     126.44,
+     127.14
+    ],
+    [
+     127.69,
+     129.89
+    ],
+    [
+     130.69,
+     133.29
+    ],
+    [
+     133.54,
+     136.68
+    ],
+    [
+     137.09,
+     138.69
+    ],
+    [
+     139.27,
+     143.43
+    ],
+    [
+     143.78,
+     145.03
+    ],
+    [
+     145.57,
+     150.18
+    ],
+    [
+     150.41,
+     151.43
+    ],
+    [
+     151.69,
+     154.12
+    ],
+    [
+     154.34,
+     154.92
+    ],
+    [
+     155.27,
+     156.1
+    ],
+    [
+     156.52,
+     159.17
+    ],
+    [
+     160.17,
+     162.18
+    ],
+    [
+     162.95,
+     166.5
+    ],
+    [
+     166.89,
+     169.48
+    ],
+    [
+     170.82,
+     172.68
+    ],
+    [
+     172.97,
+     174.31
+    ],
+    [
+     174.82,
+     178.66
+    ],
+    [
+     178.92,
+     180.26
+    ],
+    [
+     180.68,
+     182.09
+    ],
+    [
+     182.47,
+     187.62
+    ],
+    [
+     188.23,
+     191.94
+    ],
+    [
+     192.68,
+     195.4
+    ],
+    [
+     196.17,
+     198.79
+    ],
+    [
+     199.24,
+     200.39
+    ],
+    [
+     200.81,
+     203.3
+    ],
+    [
+     203.72,
+     205.93
+    ],
+    [
+     207.53,
+     209.83
+    ],
+    [
+     210.37,
+     214.12
+    ],
+    [
+     214.89,
+     217.35
+    ],
+    [
+     217.7,
+     220.68
+    ],
+    [
+     221.35,
+     222.44
+    ],
+    [
+     223.01,
+     224.93
+    ],
+    [
+     225.35,
+     227.81
+    ],
+    [
+     228.1,
+     230.63
+    ],
+    [
+     230.98,
+     233.83
+    ],
+    [
+     234.66,
+     236.81
+    ],
+    [
+     237.03,
+     239.08
+    ],
+    [
+     240.13,
+     245.41
+    ],
+    [
+     245.83,
+     249.06
+    ],
+    [
+     250.76,
+     252.9
+    ],
+    [
+     253.25,
+     254.92
+    ],
+    [
+     255.4,
+     256.42
+    ],
+    [
+     256.77,
+     258.02
+    ],
+    [
+     258.37,
+     259.46
+    ],
+    [
+     259.94,
+     261.48
+    ],
+    [
+     261.86,
+     263.65
+    ],
+    [
+     264.58,
+     265.22
+    ],
+    [
+     265.7,
+     268.1
+    ],
+    [
+     268.81,
+     271.14
+    ],
+    [
+     271.46,
+     272.26
+    ],
+    [
+     272.65,
+     275.01
+    ],
+    [
+     275.4,
+     277.83
+    ],
+    [
+     279.21,
+     279.94
+    ],
+    [
+     280.45,
+     282.34
+    ],
+    [
+     282.95,
+     285.83
+    ],
+    [
+     286.21,
+     287.62
+    ],
+    [
+     288.74,
+     290.69
+    ],
+    [
+     291.01,
+     292.77
+    ],
+    [
+     293.13,
+     295.85
+    ],
+    [
+     296.71,
+     299.88
+    ],
+    [
+     300.49,
+     302.57
+    ],
+    [
+     302.82,
+     304.71
+    ],
+    [
+     305.29,
+     307.17
+    ],
+    [
+     307.62,
+     309.35
+    ]
+   ],
+   "transcript_rep1": "todas las tardes, a la hora del té.\nSe acordaban siempre del loro.\nY recordaban también cuánto le gustaba comer pan mojado en té con leche.\nPobre Pedrito.\nnunca más lo verían porque había muerto.\nAhora bien.\nEn medio de esta felicidad\nSucido que una tarde de lluvia salió por fin el sol después de cinco días de temporal.\nY Pedrito se puso a volar gritando.\n¡Qué lindo día, Lolito!\nle gustaba también burlarse de las gallinas.\na las cuatro o cinco de la tarde.\nque era la hora en que tomaban el té en la casa, el oro entraba también en el comedor.\ny se subía por el mantel.\na comer pan mojado en leche.\nTenía locura por el té con leche.\nVivieron en adelante muy contentos, pero el loro no se olvidaba de lo que le había hecho el tigre, y todas las tardes, cuando entraban el comedor para tomar el té,\nse acercaba siempre a la piel del tigre.\ntendida delante de la estufa, y lo invitaba a tomar té con leche.\nPero Pedrito no había muerto.\nsino que continuaba en su cueva sin dejarse ver por nadie.\nporque sentía mucha vergüenza de verse pelado como un ratón.\nDe noche bajaba a comer y subía enseguida.\nRica.\n<unk>Papa, en casa<unk>repitió gritando cuanto podía.\nMah cerka.\nNo oigo.\nrespondió el tigre con su voz ronca.\nY volviendo a entrar en la casa para tomar la escopeta, emprendió junto con Pedrito el viaje al Paraguay.\nConvinieron en que cuando Pedrito viera al tigre, lo distraería charlando.\npara que el hombre pudiera acercarse despacito con la escopeta.\nY así pasó el loro.\nPero, entre tanto, en el comedor todos extrañaban su ausencia.\n¿Dónde estará Pedrito? decían, y llamaban.\nPedrito.\n¡Rica papa, Pedrito!\nTe con leche, Pedrito, pero Pedrito no se movía de su cueva.\nni respondía nada.\nMudo y quieto.\nY he aquí que de pronto vio brillar en el suelo.\na través de las ramas\nDos luces verdes.\ncomo enormes bichos de luz.\nQue será?\nSe dijo el loro. ¡Rica, papa!\nEntonces vio que aquellas dos luces verdes\nEran los ojos de un tigre que estaba agachado.\nMirándolo fijamente.\nPero Pedrito estaba tan contento con el lindo día que no tuvo ningún miedo.\n¡Rica, papa!\n¡Pata, Pedrito! Y volaba lejos, hasta que vio debajo de él, muy abajo,\nEl río Paraná.\nque parecía una lejana y ancha cinta blanca.\nHe siguing.\nSiguió volando.\nhasta que se asentó por fin en un árbol a descansar.\nNo fueron golpes, dijo Sancho.\nsino que la peña tenía muchos picos y tropezones.\ny que cada uno había hecho su cardenal.\nEsta gentil moza, pues...\nayudó a la doncella.\ny las dos hicieron una muy mala cama a Don Quijote\nEn un camaranchón\nQue en otros tiempos\ndaba manifiestos indicios que había servido de pajar muchos años.\nque a no mostrar que eran de lana por algunas roturas\ntiento en la dureza semejaban tequijarro.\ny dos sabanas hechas de cuero de Adarga\nY una frazada.\ncuyos hilos si se quisieran contar\nno se perdiera uno solo de las cuentas.\nTenía el ventero por mujer a una.\nno de la condición que suelen tener las de semejante trato.\nporque naturalmente era caritativa.\ny se dolía de las calamidades de sus prójimos.\nY también le dijo.\nHaga vuestra merced, señora.\nDe manera que queden algunas estopas.\nque no faltará quien las haya amenester.\nque también me duelen a mi un poco los lomos.\nDe esa manera, respondió la ventera.\nTambién debiste vos de caer.\ncomo al Bismayese la Ventera tan acardenalado apartes a Don Quijote,\nDijo que aquello más parecían golpes que caída.\nServía en la venta a sí mismo.\nUna moza asturiana.\nAncha de cara.\nLlana de cogote.\nThen that is trauma.\ndel un ojo tuerta\ny del otro no muy sana.\nYeah, see?\nAcudió luego a curar a Don Quijote.\nY hizo que una hija suya.\nEncella.\nmuchacha y de muy buen parecer\nLa ayudase a curar a su huésped.\nEn el cual\nTambién alojaba un arriero.\nque tenía su cama hecha un poco más allá\nde la de nuestro Don Quijote.\nY aunque era de las enjalmas.\ny mantas de sus machos\nhacía mucha ventaja a la de Don Quijote.\nEn esta maldita cama se acostó Don Quijote.\ny luego la Ventera y su hija\nLe emplastaron de arriba abajo.\nalumbrándoles maritornes.\nque sí se llamaba la asturiana.",
+   "repetitions_raw": [
+    {
+     "repetition": 1,
+     "exit_code": 0,
+     "wall_s": 40.093,
+     "max_rss_kib": 1175760,
+     "user_s": 73.117,
+     "sys_s": 0.814,
+     "load_s": 2.3113,
+     "process_s": 37.3879,
+     "release_s": 0.0311,
+     "rtf_processing": 0.1207,
+     "rtf_wall": 0.1294,
+     "foreign_cpu_s": 1.709,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.002,
+     "loadavg_after": [
+      "1.87",
+      "2.13",
+      "3.81"
+     ],
+     "text_sha256": "2d912656d0b4676f15b2697b804b4eb51eab19499509669b251b2dda3d5ea752"
+    },
+    {
+     "repetition": 2,
+     "exit_code": 0,
+     "wall_s": 40.602,
+     "max_rss_kib": 1174960,
+     "user_s": 73.5,
+     "sys_s": 0.801,
+     "load_s": 2.2287,
+     "process_s": 38.03,
+     "release_s": 0.0326,
+     "rtf_processing": 0.1228,
+     "rtf_wall": 0.1311,
+     "foreign_cpu_s": 2.37,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.002,
+     "loadavg_after": [
+      "2.09",
+      "2.14",
+      "3.73"
+     ],
+     "text_sha256": "2d912656d0b4676f15b2697b804b4eb51eab19499509669b251b2dda3d5ea752"
+    },
+    {
+     "repetition": 3,
+     "exit_code": 0,
+     "wall_s": 41.145,
+     "max_rss_kib": 1175908,
+     "user_s": 74.245,
+     "sys_s": 0.781,
+     "load_s": 2.3127,
+     "process_s": 38.4776,
+     "release_s": 0.0295,
+     "rtf_processing": 0.1242,
+     "rtf_wall": 0.1328,
+     "foreign_cpu_s": 2.705,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.015,
+     "loadavg_after": [
+      "1.98",
+      "2.09",
+      "3.63"
+     ],
+     "text_sha256": "2d912656d0b4676f15b2697b804b4eb51eab19499509669b251b2dda3d5ea752"
+    }
+   ],
+   "verdict_candidate": "EXECUTABLE_NOT_QUALIFIED"
+  },
+  {
+   "id": "sherpa-parakeet-v3-es-long",
+   "corpus": "es-long",
+   "engine": "sherpa-parakeet",
+   "model": "sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8",
+   "model_files": [
+    {
+     "name": "README.md",
+     "size_bytes": 4905,
+     "sha256": "701a3375e3fe77308d280c673d34146162d2f1602b44f97d99086e3f537a1119"
+    },
+    {
+     "name": "decoder.int8.onnx",
+     "size_bytes": 11845274,
+     "sha256": "0222a86147299d4dee90edf95b6d13827edb42ad8b7c9cf0b2582f030937c0b5"
+    },
+    {
+     "name": "encoder.int8.onnx",
+     "size_bytes": 652282294,
+     "sha256": "1afbe69c1ffdabee94755f42e4daf1d93549131a3da11356bda84fcef0f2c479"
+    },
+    {
+     "name": "joiner.int8.onnx",
+     "size_bytes": 6355277,
+     "sha256": "cbd02f3696e9944970111fb439d9c3fd365a80374565f13f2b9c7007d253fc98"
+    },
+    {
+     "name": "tokens.txt",
+     "size_bytes": 93939,
+     "sha256": "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d"
+    }
+   ],
+   "summary": {
+    "repetitions": 3,
+    "exit_codes": [
+     0,
+     0,
+     0
+    ],
+    "identical_transcripts": true,
+    "contaminated_repetitions": 1,
+    "foreign_cpu_s": [
+     5.31,
+     4.395,
+     98.069
+    ],
+    "clean_repetitions": 2,
+    "rtf_processing_clean_median": 0.2487,
+    "load_s_clean_median": 4.3352,
+    "load_s_median": 2.4961,
+    "load_s_range": [
+     2.2375,
+     6.4329
+    ],
+    "release_s_median": 0.1942,
+    "rtf_processing_median": 0.2505,
+    "rtf_processing_range": [
+     0.2469,
+     0.3722
+    ],
+    "rtf_wall_median": 0.273,
+    "rtf_cpu_median": 0.4211,
+    "rtf_cpu_range": [
+     0.4163,
+     0.427
+    ],
+    "max_rss_mib_median": 4036.5,
+    "max_rss_mib_range": [
+     4036.4,
+     4036.6
+    ],
+    "segments": 0,
+    "error_rates": {
+     "es-unicode": {
+      "substitutions": 21,
+      "deletions": 16,
+      "insertions": 8,
+      "reference_words": 736,
+      "wer": 0.0611,
+      "cer": 0.0299
+     },
+     "es-folded": {
+      "substitutions": 21,
+      "deletions": 16,
+      "insertions": 8,
+      "reference_words": 736,
+      "wer": 0.0611,
+      "cer": 0.0297
+     }
+    },
+    "error_rates_identical_across_repetitions": true
+   },
+   "segment_bounds_rep1": [],
+   "transcript_rep1": "Todas las tardes a la hora del té. Se acordaban siempre del loro. Y recordaban también cuán le gustaba comer pan mojado en té con leche. Pobre Pedrito. Nunca más lo verían porque había muerto. Ahora bien, en medio de esta felicidad sucedió que una tarde de lluvia salió por fin el sol después de cinco días de temporal. Y Pedrito se puso a volar gritando. Qué lindo día, Lorito. Le gustaba también burlarse de las gallinas. A las cuatro o cinco de la tarde, que era la hora en que tomaban el té en la casa, el oro entraba también en el comedor. Y se subía por el mantel a comer pan mojado en leche. Tenía locura por el té con leche. Vivieron en adelante muy contentos, pero el oro no se olvidaba de lo que le había hecho el tigre, y todas las tardes, cuando entraba en el comedor para tomar el té, se acercaba siempre a la piel del tigre, tendida delante de la estufa, y lo invitaba a tomar té con leche. Pero Pedrito no había muerto, sino que continuaba en su cueva sin dejarse ver por nadie. Porque sentía mucha vergüenza de verse pelado como un ratón. De noche bajaba a comer y subía enseguida. Rica en casa, repitió gritando cuanto podía. Más cerca. No oigo respondió el tigre con su voz ronca. Y volviendo a entrar en la casa para tomar la escopeta, emprendió junto con Pedrito el viaje al Paraguay. Convinieron en que cuando Pedrito viera al tigre, lo distraería charlando, para que el hombre pudiera acercarse despacito con la escopeta. Y así pasó el loro. Pero entre tanto, en el comedor todos extrañaban su ausencia. Decían, y llamaban, Pedrito Rica Papa, Pedrito. Té con leche, Pedrito. Pero Pedrito no se movía de su cueva. Ni respondía nada, mudo y quieto. Y aquí que de pronto vio brillar en el suelo, a través de las ramas, dos luces verdes, como enormes bichos de luz. Se dijo el loro, rica papa. Entonces vio que aquellas dos luces verdes eran los ojos de un tigre que estaba agachado, mirándolo fijamente. Pero Pedrito estaba tan contento con el lindo día que no tuvo ningún miedo. Rica Papa la pata, Pedrito, y volaba lejos, hasta que vio debajo de él, muy abajo, el río Paraná, que parecía una lejana y ancha cinta blanca, y siguió, siguió volando, hasta que se asentó por fin en un árbol a descansar. No fueron golpes, dijo Sancho, sino que la peña tenía muchos picos y tropezones, y que cada uno había hecho su cardenal. Esta gentilmosa, pues ayudó a la doncella, y las dos hicieron una muy mala cama a Don Quijote en un camaranchón que en otros tiempos daba manifiestos indicios que había servido de pajar muchos años. Que al no mostrar que eran de lana por algunas roturas, al tiento en la dureza semejaban tequijarro. Y dos sábanas hechas de cuero de adarga, y una frazada, cuyos hilos, si se quisieran contar, no se perdiera uno solo de la cuenta. Tenía el ventero por mujer a una, no de la condición que suelen tener las de semejante trato. Porque naturalmente era caritativa, y se dolía de las calamidades de sus prójimos. Y también le dijo. Haga vuestra merced, señora. De manera que queden algunas estupas, que no faltará quien las haya menester. Que también me duelen a mí un poco los lomos. De esa manera respondió la ventana también debiste voz de caer. Y como al misma lleviese la ventana tan acardenalado apartes a Don Quijote, dijo que aquello más parecían golpes que caída. Servía en la venta a sí mismo una mosa asturiana, ancha de cara, llana de cogote, de nariz Roma, del un ojo tuerta y del otro no muy sana. Y así acudió luego a curar a Don Quijote. Y hizo que una hija suya, Don Cella, muchacha y de muy buen parecer, la ayudase a curar a su huésped. En el cual también alojaba un arriero que tenía su cama hecha un poco más allá de la de nuestro Don Quijote. Y aunque era de las enjalmas y mantas de sus machos, hacía mucha ventaja a la de Don Quijote. En esta maldita cama se acostó Don Quijote, y luego la ventera y su hija le emplastaron de arriba a abajo, alumbrándolas maritornes.",
+   "repetitions_raw": [
+    {
+     "repetition": 1,
+     "exit_code": 0,
+     "wall_s": 79.195,
+     "max_rss_kib": 4133428,
+     "user_s": 125.427,
+     "sys_s": 3.533,
+     "load_s": 2.2375,
+     "process_s": 76.488,
+     "release_s": 0.1942,
+     "rtf_processing": 0.2469,
+     "rtf_wall": 0.2557,
+     "foreign_cpu_s": 5.31,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.027,
+     "loadavg_after": [
+      "1.87",
+      "2.01",
+      "3.45"
+     ],
+     "text_sha256": "a2cebb986689c4aaaaebd3d57910e0240b312d9541abfa8d17cb443f120de821"
+    },
+    {
+     "repetition": 2,
+     "exit_code": 0,
+     "wall_s": 84.578,
+     "max_rss_kib": 4133256,
+     "user_s": 129.173,
+     "sys_s": 3.091,
+     "load_s": 6.4329,
+     "process_s": 77.5817,
+     "release_s": 0.2408,
+     "rtf_processing": 0.2505,
+     "rtf_wall": 0.273,
+     "foreign_cpu_s": 4.395,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.022,
+     "loadavg_after": [
+      "1.65",
+      "1.88",
+      "3.27"
+     ],
+     "text_sha256": "a2cebb986689c4aaaaebd3d57910e0240b312d9541abfa8d17cb443f120de821"
+    },
+    {
+     "repetition": 3,
+     "exit_code": 0,
+     "wall_s": 118.201,
+     "max_rss_kib": 4133400,
+     "user_s": 127.503,
+     "sys_s": 2.928,
+     "load_s": 2.4961,
+     "process_s": 115.2796,
+     "release_s": 0.1541,
+     "rtf_processing": 0.3722,
+     "rtf_wall": 0.3816,
+     "foreign_cpu_s": 98.069,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.0,
+     "loadavg_after": [
+      "2.74",
+      "2.15",
+      "3.18"
+     ],
+     "text_sha256": "a2cebb986689c4aaaaebd3d57910e0240b312d9541abfa8d17cb443f120de821"
+    }
+   ],
+   "verdict_candidate": "EXECUTABLE_NOT_QUALIFIED"
+  },
+  {
+   "id": "sherpa-moonshine-tiny-vad-en",
+   "corpus": "en",
+   "engine": "sherpa-moonshine+vad",
+   "model": "sherpa-onnx-moonshine-tiny-en-int8 + silero VAD",
+   "model_files": [
+    {
+     "name": "LICENSE",
+     "size_bytes": 1071,
+     "sha256": "29f60769d1779eb7e196d96b8d2dd471d0263cf8200c79e55c0c00183971ee1b"
+    },
+    {
+     "name": "README.md",
+     "size_bytes": 175,
+     "sha256": "47c3767ed840f4176000cd6b8bab82c6c5e0acfc1c702d93cdefe85ee48d7d89"
+    },
+    {
+     "name": "cached_decode.int8.onnx",
+     "size_bytes": 45264830,
+     "sha256": "2aff28bba6a03d8dcf5c9feac45462629bae37317442299f28115ad09da773f6"
+    },
+    {
+     "name": "encode.int8.onnx",
+     "size_bytes": 18249187,
+     "sha256": "8774dfba578de027ec6595c2c654a0836434489bc963a0db124a7f181f571acb"
+    },
+    {
+     "name": "preprocess.onnx",
+     "size_bytes": 6800738,
+     "sha256": "f33addce61a143460fe753b5ee5b7db255e5140b5b779c065b94f6c83ff0bf4e"
+    },
+    {
+     "name": "tokens.txt",
+     "size_bytes": 436688,
+     "sha256": "1165c2aeb9f72f457a83be2d459a09054f27490acd9b41bd43794dfd25e296ea"
+    },
+    {
+     "name": "uncached_decode.int8.onnx",
+     "size_bytes": 53216096,
+     "sha256": "216737000dd5881a17aa043f6bbd286add33e4c3b0ae257153e2ec15438bdc41"
+    }
+   ],
+   "summary": {
+    "repetitions": 3,
+    "exit_codes": [
+     0,
+     0,
+     0
+    ],
+    "identical_transcripts": true,
+    "contaminated_repetitions": 3,
+    "foreign_cpu_s": [
+     24.415,
+     26.677,
+     28.415
+    ],
+    "clean_repetitions": 0,
+    "rtf_processing_clean_median": null,
+    "load_s_clean_median": null,
+    "load_s_median": 1.7216,
+    "load_s_range": [
+     1.7091,
+     1.7372
+    ],
+    "release_s_median": 0.092,
+    "rtf_processing_median": 0.1892,
+    "rtf_processing_range": [
+     0.1772,
+     0.2018
+    ],
+    "rtf_wall_median": 0.215,
+    "rtf_cpu_median": 0.1135,
+    "rtf_cpu_range": [
+     0.1062,
+     0.1136
+    ],
+    "max_rss_mib_median": 311.3,
+    "max_rss_mib_range": [
+     310.9,
+     312.0
+    ],
+    "segments": 17,
+    "error_rates": {
+     "en-ascii": {
+      "substitutions": 25,
+      "deletions": 5,
+      "insertions": 1,
+      "reference_words": 188,
+      "wer": 0.1649,
+      "cer": 0.0688
+     }
+    },
+    "error_rates_identical_across_repetitions": true
+   },
+   "segment_bounds_rep1": [
+    [
+     0.52,
+     4.45
+    ],
+    [
+     5.38,
+     10.41
+    ],
+    [
+     10.92,
+     14.28
+    ],
+    [
+     15.27,
+     17.35
+    ],
+    [
+     17.93,
+     19.72
+    ],
+    [
+     20.1,
+     24.65
+    ],
+    [
+     26.21,
+     33.41
+    ],
+    [
+     34.47,
+     43.94
+    ],
+    [
+     44.65,
+     49.8
+    ],
+    [
+     50.41,
+     52.39
+    ],
+    [
+     53.03,
+     61.99
+    ],
+    [
+     62.69,
+     67.4
+    ],
+    [
+     67.69,
+     69.09
+    ],
+    [
+     69.32,
+     73.67
+    ],
+    [
+     74.09,
+     78.76
+    ],
+    [
+     79.4,
+     80.39
+    ],
+    [
+     81.0,
+     81.99
+    ]
+   ],
+   "transcript_rep1": "Nor is Mr. Quilter's manner less interesting than his matter.\nHe has grave doubts, whether Sir Frederick Layton's work is really Greek after all.\nAnd can discover in it but little of rocky Iseka.\nLinels, pictures are a sort of...\nGuards and Adam paintings.\nand Mason's exquisite idols are as national as a jingo poem.\nMr. Burke fosters landscapes, smiling at one, much in the same way as at Mr. Carcor, used to flash his teeth.\nAnd Mr. John Caldier gives his sitter a cheerful slap in the back before he says, like a shampoo or an Turkish bath. Next man,\nHe laments most bitterly the divorce that has been made between decorative art and\nWhat we usually call pictures.\nMakes a customary appeal to the last judgment and reminds us that in the great days of art, Michelangelo was the furnishing upholsterer.\nThe little girl had been asleep, but she heard the wraps and opened the door.\nWhere is that?\nThe buzzerware triggers muscles into complete relaxation.\nThe other voice snapped with a harsh urgency, clearly used to command.\nThe twenty's\nTen seconds.",
+   "repetitions_raw": [
+    {
+     "repetition": 1,
+     "exit_code": 0,
+     "wall_s": 16.884,
+     "max_rss_kib": 318724,
+     "user_s": 9.129,
+     "sys_s": 0.225,
+     "load_s": 1.7372,
+     "process_s": 14.5883,
+     "release_s": 0.092,
+     "rtf_processing": 0.1772,
+     "rtf_wall": 0.2051,
+     "foreign_cpu_s": 24.415,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.998,
+     "loadavg_after": [
+      "4.20",
+      "3.54",
+      "3.24"
+     ],
+     "text_sha256": "026c1acbaf06f1ff61b6e5bc39f6da8dd74f372ddca8a64d84946ab28c163448"
+    },
+    {
+     "repetition": 2,
+     "exit_code": 0,
+     "wall_s": 17.702,
+     "max_rss_kib": 319444,
+     "user_s": 8.519,
+     "sys_s": 0.224,
+     "load_s": 1.7091,
+     "process_s": 15.5759,
+     "release_s": 0.0619,
+     "rtf_processing": 0.1892,
+     "rtf_wall": 0.215,
+     "foreign_cpu_s": 26.677,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.998,
+     "loadavg_after": [
+      "4.37",
+      "3.62",
+      "3.27"
+     ],
+     "text_sha256": "026c1acbaf06f1ff61b6e5bc39f6da8dd74f372ddca8a64d84946ab28c163448"
+    },
+    {
+     "repetition": 3,
+     "exit_code": 0,
+     "wall_s": 18.885,
+     "max_rss_kib": 318404,
+     "user_s": 9.154,
+     "sys_s": 0.192,
+     "load_s": 1.7216,
+     "process_s": 16.6129,
+     "release_s": 0.0983,
+     "rtf_processing": 0.2018,
+     "rtf_wall": 0.2294,
+     "foreign_cpu_s": 28.415,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.997,
+     "loadavg_after": [
+      "4.63",
+      "3.73",
+      "3.32"
+     ],
+     "text_sha256": "026c1acbaf06f1ff61b6e5bc39f6da8dd74f372ddca8a64d84946ab28c163448"
+    }
+   ],
+   "verdict_candidate": "EXECUTABLE_NOT_QUALIFIED"
+  }
+ ],
+ "not_executed": [
+  {
+   "combination": "Qwen3-ASR 0.6B Q8_0 + mmproj Q8_0 (ggml-org/Qwen3-ASR-0.6B-GGUF@b98bf4381df3b400b929dcaff0dc83b6dafe221b) on llama.cpp 918fe46 CPU",
+   "cause": "download of 1 019 142 080 B would exceed the 2 GB campaign budget together with the prioritized alternatives; the local llama.cpp checkout is partial (no src/) and a full build was not justified within the budget",
+   "evidence": "file sizes and sha256 from the Hugging Face tree API; llama.cpp docs/multimodal.md lines 119-121; OGAM qwenAsrEngine.ts lines 14-16, 48-54",
+   "preparation": "full clone of llama.cpp at a pinned commit; cmake -DGGML_NATIVE=ON; build llama-mtmd-cli and llama-server; download both Q8_0 files at the pinned revision and check sha256 (05c9e10c...f090d, 3b5e371a...fb16d)",
+   "procedure": "llama-server -m Qwen3-ASR-0.6B-Q8_0.gguf --mmproj mmproj-Qwen3-ASR-0.6B-Q8_0.gguf -c 4096 -t 2, then POST each corpus WAV to /v1/audio/transcriptions with language en|es, 3 repetitions, same normalization; repeat with -c 4096 and a 300 s file to observe the context bound",
+   "verdict": "UNVERIFIED"
+  },
+  {
+   "combination": "Whisper small and large-v3-turbo-q5_0; Moonshine small-streaming-es; Parakeet TDT-CTC 110M",
+   "cause": "outside the priorities and the remaining budget; Parakeet 110M int8 repository is empty and the FP32 conversion has no declared license",
+   "verdict": "UNVERIFIED"
+  },
+  {
+   "combination": "Moonshine base-es (non-streaming)",
+   "cause": "Moonshine Community License (non-commercial) for non-English non-streaming models",
+   "verdict": "UNVERIFIED (not downloaded)"
+  }
+ ]
+}
