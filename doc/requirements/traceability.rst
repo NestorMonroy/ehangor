@@ -5,7 +5,7 @@ Trazabilidad
 ============
 
 :Responsabilidad: navegar de las necesidades a la evidencia y de la evidencia a las necesidades; registrar la completitud del análisis y las solicitudes y hallazgos de la transición.
-:Estado: establecida en la instrucción ehangor 1.0.0 (§35, §54 a §57). La instrucción ehangor 1.4.0 (§111–§115) añade las relaciones prioritarias por tipo (§8), la cobertura (§9) y la información para la reconciliación semántica de la 1.5.0 (§10), y registra como entrada para esa reconciliación las dependencias y contradicciones de los FR y los UC (§11), sin iniciarla. La matriz descendente del §3 se **genera** desde las relaciones canónicas (catálogo de BReq, modelo de procesos, modelo de capacidades y especificaciones) con ``uv run python -m tools.requirements.check_requirements_model --write``, y la verificación ``requirements`` falla si un caso de uso no tiene BReq, proceso o capacidad, o si la matriz no coincide.
+:Estado: establecida en la instrucción ehangor 1.0.0 (§35, §54 a §57). La instrucción ehangor 1.4.0 (§111–§115) añade las relaciones prioritarias por tipo (§8), la cobertura (§9) y la información para la reconciliación semántica de la 1.5.0 (§10), y registra como entrada para esa reconciliación las dependencias y contradicciones de los FR y los UC (§11), sin iniciarla. La instrucción ehangor 1.4.1 (§36–§38) añade el contraste individual de sus 56 candidatos funcionales con las autoridades vigentes y la recuperación de los contratos de los casos de uso relacionados (§12), sin crear casos de uso ni modificar especificaciones. La matriz descendente del §3 se **genera** desde las relaciones canónicas (catálogo de BReq, modelo de procesos, modelo de capacidades y especificaciones) con ``uv run python -m tools.requirements.check_requirements_model --write``, y la verificación ``requirements`` falla si un caso de uso no tiene BReq, proceso o capacidad, o si la matriz no coincide.
 :Fundamento: :doc:`relaciones semánticas </knowledge-base/traceability/semantic-relations>`.
 
 1. Relaciones
@@ -1663,3 +1663,651 @@ Registradas en la segunda asignación de la 1.4.0 a partir del :ref:`diccionario
      - UC-42, campo «Independencia», frente a BR-55 (2) (dos ejecuciones de la misma especificación son ejecuciones distintas) y a la ejecución como concepto candidato distinto del job (DC-21; A-07)
      - Si UC-42 se aprobara con esa frase, fijaría la identidad entre job y ejecución antes de que se decida si la ejecución es un concepto propio (Q4); BR-55 y la reutilización de resultados derivados dependen de esa distinción
      - Revisar el campo al decidir UC-42 y Q4 (autoridad del modelo de casos de uso y del Responsable); redacción posible: «un job es una unidad de trabajo persistida; cada ejecución del procesamiento se registra como un job enlazado al proyecto», coherente con su paso 5
+
+.. _requirements-traceability-12-candidatos-funcionales-de-investigacion:
+
+12. Candidatos funcionales de investigación A-01 a G-08
+-------------------------------------------------------
+
+Contraste individual de las 56 actividades candidatas de la instrucción ehangor 1.4.1 (§36 y §37) con los casos de uso, los flujos, los FR, las reglas, los SUP y las capacidades vigentes. Los identificadores ``A-01`` a ``G-08`` son **solo de control de cobertura** de esa instrucción: no son identificadores de ehangor y no deben confundirse con las ambigüedades ``A-NN`` del modelo conceptual, las divergencias ``B-NN`` y las brechas ``G-NN`` del modelo de comportamiento ni las decisiones ``D-N``. **Ningún candidato se convierte en caso de uso canónico** y ninguna disposición aprueba un flujo: un flujo alternativo «propuesto» sigue pendiente del Responsable aunque cubra un candidato.
+
+12.1 Método
+~~~~~~~~~~~
+
+- **Criterio:** una relación solo se establece si coinciden el propósito, el actor (siempre el User), el comportamiento y el resultado; la coincidencia de nombre no basta (§37). Se leyeron íntegras las especificaciones de UC-02, UC-03, UC-06, UC-08, UC-09, UC-15, UC-18, UC-22, UC-24, UC-25 y UC-33 a UC-43, el catálogo de FR, las reglas BR-18, BR-29, BR-31, BR-52 y BR-55 y los SUP citados (configuración ``6c8fa8f``).
+- **«Corresponde a»** usa las clases del §37 (caso de uso existente, flujo principal, flujo alternativo, excepción, extensión, requisito funcional, regla, requisito suplementario, operación interna, capacidad transversal, nuevo candidato justificado, no aplicable).
+- **Disposición:** el vocabulario de la instrucción, §134 (``ALREADY_COVERED``, ``EXTENDS_EXISTING``, ``NEW_CANDIDATE``, ``CONFLICT``, ``NOT_APPLICABLE``, ``DEFERRED``, ``UNVERIFIED``). ``ALREADY_COVERED`` significa que el comportamiento está **especificado**, no que esté aprobado ni implementado; ``DEFERRED`` significa que depende de una capacidad candidata (C19) o de un caso de uso candidato (UC-42).
+- **Evidencia de referencias:** lo que procede de VoiceBlueprintPro (``e9a2a63``) y de los reproductores multimedia se toma de los hallazgos de los agentes ``vbp`` y ``playback`` de la misma ejecución (observación de código con ruta y línea en sus documentos); las líneas de VoiceBlueprintPro sobre marcas de tiempo nulas en la transcripción (``backend/api/routers/capture.py``, función ``_timing``) y el glosario automático de la traducción (``backend/api/routers/dub_translate.py``) se comprobaron además en esta asignación.
+
+12.2 Disposición individual
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Id
+     - Actividad candidata
+     - Contraste (propósito, actor, comportamiento y resultado)
+     - Corresponde a (§37)
+     - Autoridad relacionada
+     - Disposición
+   * - ``A-01``
+     - Incorporar contenido desde un archivo local
+     - El User quiere que un archivo que ya tiene forme parte del producto sin obtenerlo de un sitio. Hoy un archivo local solo entra como entrada de una operación (UC-33 paso 1 y paso 4) o como elemento de una colección (UC-40, «medio local»); no hay flujo que lo registre como contenido con identidad y su identidad está pendiente (modelo conceptual, Q5)
+     - Flujo alternativo de entrada de UC-33 y UC-40; capacidad C01 o C04 por decidir
+     - UC-33 pasos 1 y 4; UC-40 flujo básico; FR-33.4; C01, C04, C17
+     - ``EXTENDS_EXISTING``
+   * - ``A-02``
+     - Obtener contenido desde una fuente externa autorizada
+     - Mismo actor, propósito y resultado que el alcance aceptado: el contenido pedido queda obtenido; el acceso legítimo con credenciales del User es UC-19
+     - Caso de uso existente (flujo principal)
+     - UC-02, UC-03 (flujos básicos implementados), UC-19; FR-02.2 a FR-02.5, FR-03.2 a FR-03.12; BR-12; C01, C08
+     - ``ALREADY_COVERED``
+   * - ``A-03``
+     - Obtener las pistas de audio disponibles
+     - Consultar los formatos está en UC-15 (paso 4) y elegir una pista preferida, en UC-18 A9 y SUP-U06; obtener **varias** pistas de audio del mismo contenido como resultados distintos no está en ningún flujo (UC-03 A17 solo cubre capítulos y secciones)
+     - Flujo alternativo de UC-03 (varios resultados, D-15) y de UC-15
+     - UC-15 paso 4 (FR-15.4), UC-18 A9, UC-03 A17; SUP-U06; BR-29; D-15; C01, C02
+     - ``EXTENDS_EXISTING``
+   * - ``A-04``
+     - Obtener los subtítulos disponibles
+     - UC-24 obtiene y conserva los subtítulos del sitio en los idiomas elegidos (A1 automáticos); UC-15 A4 lista los idiomas; UC-02 A7 y UC-03 A16 los obtienen junto con el contenido
+     - Caso de uso existente (flujo principal y alternativos)
+     - UC-24 (FR-24.2 a FR-24.4), UC-15 A4, UC-02 A7, UC-03 A16; BR-29; C02
+     - ``ALREADY_COVERED``
+   * - ``A-05``
+     - Reproducir contenido multimedia
+     - Abrir un resultado con otra aplicación es UC-25 A7 (aceptado). Reproducir dentro del producto no tiene caso de uso: C19 es candidata, sin necesidad propia, en H8 «por cualificar»
+     - Capacidad candidata (C19); abrir con otra aplicación: flujo de UC-25
+     - UC-25 A7; C19, C04; hoja de ruta H8
+     - ``DEFERRED``
+   * - ``A-06``
+     - Seleccionar idioma de audio
+     - Al obtener: preferencia de pista de audio en UC-18 A9 y SUP-U06 (cubierto). Al reproducir: cambiar de pista conservando la posición no tiene caso de uso (C19)
+     - Flujo de UC-18 (obtención); comportamiento de C19 (reproducción)
+     - UC-18 A9; SUP-U06; C19
+     - ``EXTENDS_EXISTING``
+   * - ``A-07``
+     - Seleccionar idioma de subtítulos
+     - Al obtener: idiomas pedidos en UC-24 y preferencia en UC-18 A9 (cubierto). Al reproducir: elegir o cambiar la pista de subtítulos no tiene caso de uso (C19)
+     - Flujo de UC-24 y UC-18 (obtención); comportamiento de C19 (reproducción)
+     - UC-24, UC-18 A9; SUP-U06; C02, C19
+     - ``EXTENDS_EXISTING``
+   * - ``A-08``
+     - Consultar la transcripción sincronizada
+     - Necesita la transcripción con marcas de tiempo (UC-33 paso 6) **y** la reproducción; el resultado esperado (ver el segmento que suena) no lo produce ningún caso de uso
+     - Comportamiento de C19 sobre un resultado de C16.1
+     - UC-33 paso 6 (FR-33.6); C19, C16.1
+     - ``DEFERRED``
+   * - ``B-01``
+     - Generar la transcripción completa
+     - Mismo propósito, actor y resultado: texto completo con segmentos, marcas de tiempo, idioma y procedencia
+     - Caso de uso existente (flujo principal)
+     - UC-33 (FR-33.2 a FR-33.6); BR-55; C16.1
+     - ``ALREADY_COVERED``
+   * - ``B-02``
+     - Importar una transcripción existente
+     - UC-33 A2 ofrece obtener una transcripción **publicada por el sitio** (UC-24); UC-34 A3 acepta texto importado como entrada de la traducción. Registrar como transcripción un texto que el User ya tiene (con o sin tiempos) no es un flujo de UC-33, cuyo objetivo exige segmentos y marcas de tiempo
+     - Flujo alternativo de UC-33 (propuesta); condición de entrada de UC-34
+     - UC-33 A2, UC-34 A3, UC-24; BR-55; C16.1
+     - ``EXTENDS_EXISTING``
+   * - ``B-03``
+     - Identificar hablantes
+     - Mismo comportamiento que UC-33 A4: etiqueta de hablante por segmento si el motor lo admite, aviso previo si no
+     - Flujo alternativo existente (propuesto)
+     - UC-33 A4; C16.1
+     - ``ALREADY_COVERED``
+   * - ``B-04``
+     - Consultar y buscar dentro de una transcripción
+     - El objetivo de UC-33 dice «consultar», pero ningún flujo describe la consulta ni la búsqueda dentro del texto; UC-08 A6 busca jobs, no texto de un resultado
+     - Requisito funcional candidato de UC-33 (consulta); búsqueda: C17
+     - UC-33 objetivo; UC-08 A6 (contraejemplo); C16.1, C17; NEED-04
+     - ``EXTENDS_EXISTING``
+   * - ``B-05``
+     - Revisar y corregir una transcripción
+     - Mismo comportamiento que UC-33 A6: la corrección crea una revisión nueva y conserva la anterior (criterio 4)
+     - Flujo alternativo existente (propuesto)
+     - UC-33 A6; C16.1
+     - ``ALREADY_COVERED``
+   * - ``B-06``
+     - Exportar una transcripción
+     - Mismo comportamiento que UC-33 A8, como copia (BR-52)
+     - Flujo alternativo existente (propuesto)
+     - UC-33 A8; BR-52; C16.1
+     - ``ALREADY_COVERED``
+   * - ``B-07``
+     - Navegar al segmento correspondiente del video
+     - Los segmentos con tiempos existen (UC-33); posicionar la reproducción en un segmento necesita reproducción integrada, sin caso de uso
+     - Comportamiento de C19
+     - UC-33 paso 6; C19
+     - ``DEFERRED``
+   * - ``B-08``
+     - Preservar la transcripción original y sus revisiones
+     - UC-33 A6 conserva la revisión anterior y A7 registra qué segmentos cambiaron; BR-55 (3) comprueba la integridad. La revisión no tiene concepto propio (el borrador DC-23 es otra cosa: no publicado)
+     - Flujos alternativos existentes (propuestos) y regla
+     - UC-33 A6, A7; BR-55; DC-23 (contraejemplo); C16.1
+     - ``ALREADY_COVERED``
+   * - ``C-01``
+     - Traducir una transcripción completa
+     - Mismo propósito y resultado que UC-34 (segmentos y tiempos conservados)
+     - Caso de uso existente (flujo principal)
+     - UC-34 (FR-34.2 a FR-34.5); BR-55; C16.2
+     - ``ALREADY_COVERED``
+   * - ``C-02``
+     - Traducir a múltiples idiomas
+     - UC-34 A1: un job por idioma, independientes
+     - Flujo alternativo existente (propuesto)
+     - UC-34 A1; C16.2
+     - ``ALREADY_COVERED``
+   * - ``C-03``
+     - Consultar texto original y traducido
+     - UC-34 conserva la segmentación, lo que permite alinear original y traducción, pero ningún flujo presenta ambos; el resultado buscado es una consulta, no un resultado nuevo
+     - Requisito funcional candidato (consulta) de UC-34
+     - UC-34 paso 4 (FR-34.4); C16.2; C19 si se consulta con el medio
+     - ``EXTENDS_EXISTING``
+   * - ``C-04``
+     - Aplicar criterios de traducción técnica
+     - Ni UC-34 ni ninguna regla distinguen el propósito de la traducción ni criterios de fidelidad, terminología o integridad; BR-55 (1) admite atributos de la especificación «por operación», sin enumerar el propósito
+     - Atributo de la especificación de UC-34 (BR-55, 1) y requisito suplementario de calidad candidato
+     - UC-34 paso 1; BR-55; C16.2
+     - ``EXTENDS_EXISTING``
+   * - ``C-05``
+     - Administrar un glosario
+     - Ningún caso de uso ni concepto. Evidencia en referencias: glosario por proyecto (VoiceStudio, citado en UC-42; VoiceBlueprintPro, ``glossary_terms`` y glosario manual y automático en la traducción). Propósito propio del User: fijar la terminología entre traducciones
+     - Nuevo candidato justificado (flujo de UC-42 o entrada de UC-34); concepto candidato para el modelo conceptual
+     - UC-42 (origen), UC-34; C16.2, C16.8
+     - ``NEW_CANDIDATE``
+   * - ``C-06``
+     - Revisar y corregir traducciones
+     - UC-34 A7 (nueva revisión) y UC-38 A1 (corrección que invalida solo lo posterior)
+     - Flujos alternativos existentes (propuestos)
+     - UC-34 A7, UC-38 A1; C16.2
+     - ``ALREADY_COVERED``
+   * - ``C-07``
+     - Importar una traducción externa
+     - UC-34 A6: el User aporta la traducción; se alinea y se registra con esa procedencia
+     - Flujo alternativo existente (propuesto)
+     - UC-34 A6; C16.2
+     - ``ALREADY_COVERED``
+   * - ``C-08``
+     - Exportar traducciones
+     - UC-34 no tiene flujo de exportación (UC-33 A8 y UC-35 A5 sí); solo A2 exporta como subtítulos a través de UC-36. BR-52 ya define la operación «exportar» para cualquier resultado: es una omisión del caso de uso, no una regla nueva
+     - Flujo alternativo omitido en UC-34
+     - UC-34 A2; UC-33 A8, UC-35 A5 (análogos); BR-52; C16.2
+     - ``EXTENDS_EXISTING``
+   * - ``D-01``
+     - Generar subtítulos desde una transcripción
+     - Mismo propósito y resultado que UC-36
+     - Caso de uso existente (flujo principal)
+     - UC-36 (FR-36.2 a FR-36.5); C16.4
+     - ``ALREADY_COVERED``
+   * - ``D-02``
+     - Generar subtítulos traducidos
+     - UC-36 admite una traducción como entrada y UC-34 A2 traduce subtítulos sin repetir la transcripción
+     - Caso de uso existente y flujo alternativo
+     - UC-36 precondición, UC-34 A2; C16.2, C16.4
+     - ``ALREADY_COVERED``
+   * - ``D-03``
+     - Revisar la sincronización de subtítulos
+     - UC-36 A4: desplazar o estirar tiempos de una línea, una selección o todo el archivo
+     - Flujo alternativo existente (propuesto)
+     - UC-36 A4; C16.4
+     - ``ALREADY_COVERED``
+   * - ``D-04``
+     - Exportar subtítulos
+     - UC-36 paso 4 escribe el archivo como resultado reclamado y A5 admite otros formatos
+     - Caso de uso existente (flujo principal y alternativo)
+     - UC-36 paso 4 (FR-36.4), A5; C16.4
+     - ``ALREADY_COVERED``
+   * - ``D-05``
+     - Visualizar subtítulos bilingües
+     - Ver dos idiomas a la vez durante la reproducción necesita C19; producir un archivo con dos idiomas sería un formato de UC-36 A5, sin flujo. Referencias: segunda pista de subtítulos simultánea en reproductores (hallazgos del agente ``playback``) y exportación ``dual`` en VoiceBlueprintPro (hallazgos del agente ``vbp``)
+     - Comportamiento de C19; formato candidato de UC-36
+     - UC-36 A5; C19, C16.4
+     - ``DEFERRED``
+   * - ``D-06``
+     - Importar subtítulos existentes
+     - UC-36 A1 (validar y ajustar sin generar) y UC-34 A2
+     - Flujo alternativo existente (propuesto)
+     - UC-36 A1, UC-34 A2; C16.4
+     - ``ALREADY_COVERED``
+   * - ``E-01``
+     - Generar audio desde texto traducido
+     - UC-37 acepta un texto, una traducción o unos subtítulos
+     - Caso de uso existente (flujo principal)
+     - UC-37 (FR-37.2 a FR-37.5); C16.5
+     - ``ALREADY_COVERED``
+   * - ``E-02``
+     - Seleccionar una voz
+     - UC-37 paso 1 y UC-38 paso 1; voces reutilizables en UC-43 (candidato)
+     - Paso del flujo principal
+     - UC-37 paso 1, UC-38 paso 1, UC-43; C16.5
+     - ``ALREADY_COVERED``
+   * - ``E-03``
+     - Asignar voces a diferentes hablantes
+     - UC-38 elige «la voz» (una) y UC-33 A4 etiqueta hablantes, pero ningún flujo asigna una voz por hablante. Una voz por hablante **diseñada o elegida** está dentro del dominio; una voz clonada del hablante original está fuera (visión, §9)
+     - Flujo alternativo de UC-38 (propuesta), con exclusión de la clonación
+     - UC-38 paso 1, UC-33 A4, UC-43; C16.6
+     - ``EXTENDS_EXISTING``
+   * - ``E-04``
+     - Generar pistas de audio en diferentes idiomas
+     - UC-38 dobla «a un idioma»; A7 publica también la pista de voz como resultado. Varias pistas se obtienen repitiendo UC-38 por idioma, con reutilización de la transcripción (BR-55)
+     - Caso de uso existente repetido y flujo alternativo
+     - UC-38 A7, UC-34 A1; BR-55; C16.6
+     - ``ALREADY_COVERED``
+   * - ``E-05``
+     - Preservar música y sonido ambiental
+     - UC-38 paso 5 mezcla la voz con el fondo si se pidió y A4 cambia la pista de fondo; la separación del fondo es una operación interna sin mecanismo elegido
+     - Paso del flujo principal; operación interna
+     - UC-38 paso 5 (FR-38.5), A4; C16.6
+     - ``ALREADY_COVERED``
+   * - ``E-06``
+     - Revisar la sincronización del audio generado
+     - UC-38 A3 (cambiar la sincronización de segmentos) y UC-37 A2 (ajustar a una duración)
+     - Flujos alternativos existentes (propuestos)
+     - UC-38 A3, UC-37 A2; C16.5, C16.6
+     - ``ALREADY_COVERED``
+   * - ``E-07``
+     - Regenerar segmentos modificados
+     - UC-37 A4, UC-38 A1 y A3: solo se rehace lo afectado
+     - Flujos alternativos existentes (propuestos)
+     - UC-37 A4, UC-38 A1, A3; BR-55; C16.5, C16.6
+     - ``ALREADY_COVERED``
+   * - ``E-08``
+     - Escuchar el video con el audio generado
+     - El medio doblado es un resultado del job (UC-38 paso 6) y UC-25 A7 abre un resultado con otra aplicación, pero UC-25 se titula «resultados descargados» y no declara que alcance a los resultados derivados; dentro del producto es C19
+     - Flujo de UC-25 (alcance por aclarar); comportamiento de C19
+     - UC-25 A7, UC-38 paso 6 (FR-38.6); BR-29; C04, C19
+     - ``EXTENDS_EXISTING``
+   * - ``E-09``
+     - Exportar pistas de audio
+     - UC-37 escribe el audio como resultado y UC-38 A7 publica la pista de voz; exportar es la operación de BR-52
+     - Flujos existentes y regla
+     - UC-37 paso 5, UC-38 A7, A5; BR-52; C16.5, C16.6
+     - ``ALREADY_COVERED``
+   * - ``E-10``
+     - Exportar contenido con múltiples pistas de audio
+     - UC-38 compone un medio doblado en un idioma; un contenedor con la pista original y varias traducidas no está descrito. Referencia: MP4 multipista en VoiceBlueprintPro (hallazgos del agente ``vbp``); remultiplexar sin recodificar (hallazgos del agente ``playback``)
+     - Flujo alternativo de UC-38 (varios outputs, D-15)
+     - UC-38 A5, A7; D-15; SUP-M01; C16.6
+     - ``EXTENDS_EXISTING``
+   * - ``F-01``
+     - Generar un resumen
+     - Mismo propósito y resultado que UC-35
+     - Caso de uso existente (flujo principal)
+     - UC-35 (FR-35.2 a FR-35.5); C16.3
+     - ``ALREADY_COVERED``
+   * - ``F-02``
+     - Identificar temas y capítulos
+     - UC-35 A2 usa los capítulos del medio o una segmentación del texto **para resumir**; los capítulos del sitio se obtienen con UC-02 A11 y UC-15 A6. Producir capítulos o temas como resultado propio no tiene flujo
+     - Flujo alternativo de UC-35 (propuesta)
+     - UC-35 A2, A3; UC-02 A11, UC-15 A6; C16.3, C02
+     - ``EXTENDS_EXISTING``
+   * - ``F-03``
+     - Extraer términos técnicos
+     - Sin caso de uso; su resultado alimenta el glosario (C-05) y la traducción técnica (C-04). La extracción automática de glosario existe en VoiceBlueprintPro como etapa de la traducción (hallazgos del agente ``vbp``)
+     - Nuevo candidato justificado, ligado a C-05
+     - UC-34; C16.2, C16.3
+     - ``NEW_CANDIDATE``
+   * - ``F-04``
+     - Generar notas de estudio
+     - Resultado textual derivado con referencias a segmentos, como UC-35 A3 (ideas principales); difiere en el propósito (estudio), no en el comportamiento
+     - Tipo de resumen de UC-35 (paso 1)
+     - UC-35 paso 1, A3; C16.3
+     - ``EXTENDS_EXISTING``
+   * - ``F-05``
+     - Generar documentos bilingües
+     - Representación conjunta de una transcripción y su traducción alineadas por segmento (UC-34 conserva la segmentación); es una exportación (BR-52) que UC-34 no describe (C-08)
+     - Formato de exportación candidato de UC-34
+     - UC-34 paso 4; BR-52; C16.2
+     - ``EXTENDS_EXISTING``
+   * - ``F-06``
+     - Buscar información entre múltiples transcripciones
+     - NEED-04 pide localizar; la trazabilidad (§11.4) registra que ningún caso de uso localiza un contenido o un resultado por lo que es; C17 incluye «localizar» en su propósito sin caso de uso que lo haga
+     - Nuevo candidato justificado dentro de C17 (no un caso de uso canónico)
+     - C17; NEED-04; UC-40
+     - ``NEW_CANDIDATE``
+   * - ``F-07``
+     - Relacionar contenido multimedia con documentos derivados
+     - La procedencia se registra (UC-33 a UC-38, BR-55) y una colección puede reunir contenido y resultados (UC-40), pero ningún caso de uso tiene como objetivo consultar la procedencia (trazabilidad, §11.4)
+     - Requisito funcional candidato (consulta de procedencia)
+     - UC-33 paso 6, UC-40, UC-09 A6; BR-55; C04, C17
+     - ``EXTENDS_EXISTING``
+   * - ``F-08``
+     - Consultar referencias al contenido original
+     - UC-35 paso 5 y criterio 3: el resumen cita segmentos existentes; ir del segmento al medio es C19
+     - Paso del flujo principal; navegación en C19
+     - UC-35 paso 5 (FR-35.5); C16.3, C19
+     - ``EXTENDS_EXISTING``
+   * - ``G-01``
+     - Crear proyectos
+     - Coincide con el objetivo de UC-42, que sigue **candidato**; su aprobación depende del Responsable y de Q4, con la contradicción DV-12 («un job es una ejecución») registrada (§11.5)
+     - Caso de uso candidato
+     - UC-42; DC-22; C16.8
+     - ``DEFERRED``
+   * - ``G-02``
+     - Organizar contenido en colecciones
+     - Mismo propósito y resultado que UC-40
+     - Caso de uso existente (flujo principal)
+     - UC-40 (FR-40.3); C17
+     - ``ALREADY_COVERED``
+   * - ``G-03``
+     - Conservar los productos derivados
+     - Cada operación publica su resultado con procedencia (UC-33 a UC-38) y purgar nunca borra archivos (BR-18)
+     - Pasos del flujo principal y reglas
+     - UC-33 a UC-38 (último paso); BR-18, BR-31, BR-55; C04, C16
+     - ``ALREADY_COVERED``
+   * - ``G-04``
+     - Consultar el estado de procesamiento
+     - UC-08 y UC-09 muestran cualquier job, pero los tipos de job y el avance por etapa o por segmento de un procesamiento (UC-38) no están descritos
+     - Flujos de UC-08 y UC-09 (alcance por aclarar)
+     - UC-08, UC-09 A6 (FR-08.3, FR-09.3); C03
+     - ``EXTENDS_EXISTING``
+   * - ``G-05``
+     - Reanudar trabajos interrumpidos
+     - UC-06 recupera la cola; UC-33 A5, UC-37 A3 y UC-38 A6 no repiten lo que tiene evidencia válida
+     - Caso de uso existente y flujos alternativos
+     - UC-06, UC-33 A5, UC-37 A3, UC-38 A6; BR-55; C05
+     - ``ALREADY_COVERED``
+   * - ``G-06``
+     - Reutilizar resultados existentes
+     - BR-55 (4) y el paso de búsqueda de reutilizables de UC-33 a UC-38 (A1 en UC-33)
+     - Regla y pasos del flujo principal
+     - BR-55; FR-33.2, FR-34.2, FR-36.2, FR-37.2, FR-38.2; C16
+     - ``ALREADY_COVERED``
+   * - ``G-07``
+     - Consultar el historial de modificaciones
+     - Las revisiones se crean (UC-33 A6, UC-34 A7) pero ningún flujo las consulta; «historial» es un concepto pendiente del modelo conceptual
+     - Requisito funcional candidato de UC-33 y UC-34
+     - UC-33 A6, UC-34 A7; C16.1, C16.2
+     - ``EXTENDS_EXISTING``
+   * - ``G-08``
+     - Administrar modelos locales de procesamiento
+     - Mismo propósito y resultado que UC-39
+     - Caso de uso existente (flujo principal)
+     - UC-39 (FR-39.2 a FR-39.6); C16.7
+     - ``ALREADY_COVERED``
+
+12.3 Sumas y reconciliación
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Disposición
+     - A
+     - B
+     - C
+     - D
+     - E
+     - F
+     - G
+     - Total
+   * - ``ALREADY_COVERED``
+     - 2
+     - 5
+     - 4
+     - 5
+     - 7
+     - 1
+     - 5
+     - 29
+   * - ``EXTENDS_EXISTING``
+     - 4
+     - 2
+     - 3
+     - 0
+     - 3
+     - 5
+     - 2
+     - 19
+   * - ``NEW_CANDIDATE``
+     - 0
+     - 0
+     - 1
+     - 0
+     - 0
+     - 2
+     - 0
+     - 3
+   * - ``CONFLICT``
+     - 0
+     - 0
+     - 0
+     - 0
+     - 0
+     - 0
+     - 0
+     - 0
+   * - ``NOT_APPLICABLE``
+     - 0
+     - 0
+     - 0
+     - 0
+     - 0
+     - 0
+     - 0
+     - 0
+   * - ``DEFERRED``
+     - 2
+     - 1
+     - 0
+     - 1
+     - 0
+     - 0
+     - 1
+     - 5
+   * - ``UNVERIFIED``
+     - 0
+     - 0
+     - 0
+     - 0
+     - 0
+     - 0
+     - 0
+     - 0
+   * - Total
+     - 8
+     - 8
+     - 8
+     - 6
+     - 10
+     - 8
+     - 8
+     - 56
+
+**Reconciliación:** 29 + 19 + 3 + 5 = 56; ningún candidato queda sin disposición ni tiene dos. De los 29 ``ALREADY_COVERED``, 17 los cubre un flujo básico aceptado o una regla aprobada (``A-02``, ``A-04``, ``B-01``, ``C-01``, ``D-01``, ``D-02``, ``D-04``, ``E-01``, ``E-02``, ``E-05``, ``E-09``, ``F-01``, ``G-02``, ``G-03``, ``G-05``, ``G-06``, ``G-08``) y 12 solo flujos alternativos **propuestos** (``B-03``, ``B-05``, ``B-06``, ``B-08``, ``C-02``, ``C-06``, ``C-07``, ``D-03``, ``D-06``, ``E-04``, ``E-06``, ``E-07``): su cobertura depende de que el Responsable apruebe esos flujos. Los 5 ``DEFERRED`` dependen de C19 (``A-05``, ``A-08``, ``B-07``, ``D-05``) o de UC-42 (``G-01``). No hay ``CONFLICT``: las contradicciones encontradas son de los casos de uso entre sí (§12.5), no de un candidato con una autoridad; tampoco ``NOT_APPLICABLE`` (la clonación de voz queda excluida **dentro** de ``E-03``) ni ``UNVERIFIED`` (todas las relaciones se apoyan en texto de autoridades leído).
+
+**Los 3 ``NEW_CANDIDATE``** no son casos de uso: glosario (``C-05``) y extracción de términos (``F-03``) forman un mismo candidato funcional, ligado a la traducción técnica (``C-04``) y a UC-42; la búsqueda entre transcripciones (``F-06``) amplía C17, cuyo propósito ya incluye «localizar», y atiende NEED-04. Su incorporación necesita la decisión del Responsable y el fundamento de una necesidad (visión, principio 1).
+
+**Por capacidad** (un candidato puede citar varias): C16 o una de sus subcapacidades aparece en 42 de los 56; C19 en 9 (``A-05`` a ``A-08``, ``B-07``, ``C-03``, ``D-05``, ``E-08``, ``F-08``), ninguno con caso de uso; C04 y C17 en 5 cada una; C02 en 4; C01 en 3; C03, C05 y C08 en 1. El reparto confirma que la cobertura funcional del procesamiento es amplia en especificación y que el hueco está en el **consumo** (C19) y en el **aprovechamiento** (búsqueda y procedencia).
+
+.. _requirements-traceability-124-casos-de-uso-relacionados:
+
+12.4 Casos de uso relacionados: contratos recuperados
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Contratos tal como están en sus especificaciones (§38); el nombre en inglés es el del archivo de la especificación. «Flujos» cuenta alternativos y excepciones del verificador; «FR» son los derivados del flujo básico. UC-42 **conserva** su condición de candidato.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - UC
+     - Nombre (especificación · archivo)
+     - Estado
+     - Objetivo (resumen fiel)
+     - Flujo básico y FR
+     - Candidatos que cubre
+   * - UC-33
+     - Transcribir un medio · ``transcribe-media``
+     - Aceptado (2.7.0): objetivo y flujo básico; A1 a A9 y E1 a E3 propuestos
+     - Texto hablado de un audio o video, con segmentos y marcas de tiempo, consultable, corregible, exportable y reutilizable
+     - 6 pasos; FR-33.2 a FR-33.6
+     - ``B-01``, ``B-03``, ``B-05``, ``B-06``, ``B-08``; parcial ``A-01``, ``B-02``, ``B-04``, ``G-07``
+   * - UC-34
+     - Traducir una transcripción · ``translate-transcript``
+     - Aceptado (2.7.0); A1 a A7 y E1, E2 propuestos
+     - Texto en otro idioma desde una transcripción, unos subtítulos o un texto, con segmentación y tiempos cuando existen
+     - 5 pasos; FR-34.2 a FR-34.5
+     - ``C-01``, ``C-02``, ``C-06``, ``C-07``, ``D-02``; parcial ``C-03``, ``C-04``, ``C-08``, ``F-05``
+   * - UC-35
+     - Resumir el contenido de un medio · ``summarize-media-content``
+     - Aceptado (2.7.0); A1 a A5 y E1 propuestos
+     - Resumen general, por secciones o de ideas principales, en el idioma y nivel pedidos, con referencias a segmentos
+     - 5 pasos; FR-35.2 a FR-35.5
+     - ``F-01``; parcial ``F-02``, ``F-04``, ``F-08``
+   * - UC-36
+     - Generar subtítulos · ``generate-subtitles``
+     - Aceptado (2.7.0); A1 a A7 y E1, E2 propuestos
+     - Subtítulos sincronizados desde una transcripción o traducción, ajustados, exportados o incorporados a un medio
+     - 5 pasos; FR-36.2 a FR-36.5
+     - ``D-01`` a ``D-04``, ``D-06``; parcial ``D-05``
+   * - UC-37
+     - Generar voz · ``generate-speech``
+     - Aceptado (2.7.0); A1 a A5 y E1, E2 propuestos
+     - Audio hablado desde un texto, con idioma, voz e indicaciones de pronunciación, velocidad y pausas
+     - 5 pasos; FR-37.2 a FR-37.5
+     - ``E-01``, ``E-02``, ``E-06``, ``E-07``, ``E-09``
+   * - UC-38
+     - Doblar un medio · ``dub-media``
+     - Aceptado (2.7.0); A1 a A7 y E1, E2 propuestos
+     - Versión con la voz en otro idioma, sincronizada con el original, reutilizando las partes existentes
+     - 6 pasos; FR-38.2 a FR-38.6
+     - ``E-04``, ``E-05``, ``E-06``, ``E-07``; parcial ``E-03``, ``E-10``
+   * - UC-39
+     - Administrar modelos de inferencia · ``manage-inference-models``
+     - Aceptado (2.7.0); A1 a A8 y E1 a E4 propuestos
+     - Consultar, obtener, verificar, actualizar, seleccionar y eliminar modelos con compatibilidad, tamaño y licencia
+     - 6 pasos; FR-39.2, FR-39.4 a FR-39.6
+     - ``G-08``
+   * - UC-40
+     - Administrar colecciones de medios · ``manage-media-collections``
+     - Aceptado (2.7.0); A1 a A6 y E1 propuestos
+     - Agrupar contenidos remotos, locales, resultados y pendientes en colecciones con nombre y orden, sin descargarlos
+     - 4 pasos; FR-40.3
+     - ``G-02``; parcial ``A-01``, ``F-07``
+   * - UC-42
+     - Administrar proyectos de procesamiento · ``manage-processing-projects``
+     - **Candidato** (2.7.0)
+     - Guardar el contexto de un procesamiento (entradas, preferencias, borradores, voz, pistas) para continuarlo y volver a ejecutarlo
+     - 5 pasos; FR-42.3
+     - ``G-01`` (diferido); origen del glosario (``C-05``)
+   * - UC-43
+     - Administrar voces · ``manage-voices``
+     - Candidato (2.7.0)
+     - Mantener voces reutilizables, predefinidas o diseñadas por atributos, sin clonación
+     - 4 pasos; FR-43.2
+     - Apoyo de ``E-02`` y ``E-03``
+   * - UC-02, UC-03
+     - Encolar contenido · ``enqueue-media``; Descargar un contenido · ``download-single-media``
+     - Aceptados; flujos básicos implementados
+     - Contenido en la cola con sus opciones; contenido descargado sin vigilancia
+     - FR-02.2 a FR-02.5; FR-03.2 a FR-03.12
+     - ``A-02``; parcial ``A-03`` (UC-03 A17)
+   * - UC-15
+     - Consultar un contenido antes de encolarlo · ``inspect-media-before-enqueueing``
+     - Aceptado; sin implementar
+     - Saber qué contiene una URL (formatos, calidades, entradas) sin descargar
+     - FR-15.2 a FR-15.5
+     - Parcial ``A-03`` (paso 4), ``A-04`` (A4), ``F-02`` (A6)
+   * - UC-18
+     - Administrar perfiles de descarga · ``manage-download-profiles``
+     - Aceptado; A10 propuesto (2.7.0)
+     - Preferencias de descarga con nombre, reutilizables; A9 idiomas de audio y subtítulos; A10 preferencias de procesamiento
+     - FR-18.2, FR-18.3
+     - Parcial ``A-06``, ``A-07``
+   * - UC-24
+     - Obtener la información complementaria de un contenido · ``retrieve-supplementary-media-information``
+     - Aceptado; sin implementar
+     - Subtítulos del sitio (también automáticos), descripción, metadatos, miniatura e ``info.json``, sin el medio
+     - FR-24.2 a FR-24.4
+     - ``A-04``; parcial ``A-07``, ``B-02`` (UC-33 A2)
+   * - UC-25
+     - Administrar los resultados descargados · ``manage-downloaded-media``
+     - Aceptado; parcial
+     - Qué produjo cada job, dónde, qué falta; abrir (A7), compartir (A8), exportar (A9, A10)
+     - FR-25.2, FR-25.3
+     - Parcial ``A-05``, ``E-08``
+   * - UC-06, UC-08, UC-09
+     - Recuperar la cola · ``recover-and-resume-queue``; Listar jobs · ``list-jobs``; Ver un job · ``show-job``
+     - Aceptados; flujos básicos implementados
+     - Continuar tras un cierre; ver el estado de la cola y de un job
+     - FR-06.2 a FR-06.5; FR-08.2, FR-08.3; FR-09.2, FR-09.3
+     - ``G-05``; parcial ``G-04``
+   * - UC-22, UC-23
+     - Exportar e importar la cola y el historial · ``export-and-import-queue``; Respaldar y restaurar la cola · ``back-up-and-restore-queue``
+     - Aceptados; UC-23 parcial
+     - Llevar jobs e historial a otra instalación; copia coherente del estado
+     - FR-22.2 a FR-22.7; FR-23.2, FR-23.3
+     - Ninguno directamente; la portabilidad de resultados derivados entre equipos (escenario de referencia, paso 19) no está en su alcance
+
+.. _requirements-traceability-125-cobertura-omisiones-y-contradicciones:
+
+12.5 Cobertura, omisiones, contradicciones y dependencias
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Entrada para la reconciliación semántica de la 1.5.0; **ningún caso de uso se modifica aquí** (autoridad de las especificaciones y del Responsable).
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Clase
+     - Hallazgo
+     - Casos de uso
+     - Propuesta y autoridad
+   * - Omisión
+     - UC-34 no tiene flujo de exportación, mientras UC-33 (A8) y UC-35 (A5) sí; BR-52 ya define exportar para cualquier resultado
+     - UC-34
+     - Flujo «Exportar» en UC-34 como copia (BR-52), con formatos de texto, subtítulos y documento bilingüe (``C-08``, ``F-05``)
+   * - Omisión
+     - Ningún flujo registra como transcripción un texto que el User ya tiene; UC-33 A2 solo obtiene la del sitio
+     - UC-33, UC-34 A3
+     - Flujo «Importar una transcripción» en UC-33, con procedencia «aportada por el User» y marcas de tiempo opcionales (``B-02``; §39 de la instrucción 1.4.1 en el :doc:`modelo de capacidades </analysis/capabilities>`, §14.1)
+   * - Contradicción
+     - El objetivo de UC-33 exige «segmentos y marcas de tiempo»; UC-34 A3 admite texto sin tiempos y la instrucción 1.4.1 (§39) reconoce transcripciones útiles sin ellos
+     - UC-33, UC-34
+     - Tratar las marcas de tiempo como atributo de la transcripción (temporizada o no) y declarar qué operaciones las exigen (UC-36, UC-38, C19)
+   * - Omisión
+     - UC-38 elige «la voz» (una) aunque UC-33 A4 distingue hablantes
+     - UC-38, UC-33, UC-43
+     - Flujo «Una voz por hablante» en UC-38, con voces elegidas o diseñadas (UC-43) y la clonación excluida (visión, §9) (``E-03``)
+   * - Omisión
+     - UC-38 compone un medio en un idioma; un contenedor con la pista original y varias traducidas no está descrito
+     - UC-38
+     - Ampliar A7 o añadir un flujo de composición multipista sin recodificar lo que no cambia (``E-10``; SUP-M01; D-15)
+   * - Ambigüedad de alcance
+     - UC-25 «resultados descargados» frente a los resultados derivados, que también son resultados de un job con reclamación (UC-36 paso 4, UC-37 paso 5, UC-38 paso 6; BR-29)
+     - UC-25, UC-33 a UC-38
+     - Declarar si UC-25 (abrir, compartir, exportar, eliminar) alcanza a los resultados derivados o si cada operación tiene sus flujos (``E-08``); relacionado con la ambigüedad «resultado, información complementaria, información derivada» (§11.3)
+   * - Ambigüedad de alcance
+     - UC-08 y UC-09 muestran «tipo» de job; los tipos y el avance por etapa de un procesamiento no están definidos
+     - UC-08, UC-09, UC-38
+     - Precisar en la 1.5.0 los tipos de job de procesamiento (operación, DC-07) y el avance por etapa (``G-04``)
+   * - Omisión
+     - Las revisiones se crean (UC-33 A6, UC-34 A7) pero no se consultan ni tienen concepto
+     - UC-33, UC-34
+     - Flujo de consulta de revisiones; concepto «revisión de un resultado» propuesto al modelo conceptual (``B-08``, ``G-07``)
+   * - Omisión
+     - La traducción no distingue propósito (técnica, de estudio, para doblaje) ni criterios de calidad; UC-35 sí declara criterios de evaluación
+     - UC-34, UC-38
+     - Propósito como atributo de la especificación (BR-55, 1) y SUP de calidad candidato (``C-04``; §40 y §41 de la instrucción 1.4.1 en el :doc:`modelo de capacidades </analysis/capabilities>`, §14.2)
+   * - Contradicción (ya registrada)
+     - «Un job es una ejecución» en UC-42 frente a BR-55 (2) (DV-12)
+     - UC-42
+     - Sin cambio: §11.5
+   * - Dependencia
+     - UC-35 depende de UC-33 (A1); UC-36 de UC-33, UC-34 o UC-24; UC-38 compone UC-33, UC-34, UC-36 y UC-37 y usa voces de UC-43; UC-33 a UC-38 dependen de UC-39 para el procesamiento local y de BR-55 para la reutilización; UC-33 A2 depende de UC-24, que es un job de la cola; UC-40 A2 depende de UC-02
+     - UC-24, UC-33 a UC-40, UC-43
+     - Conservar como relaciones ``DEPENDS_ON`` en la reconciliación de la 1.5.0
+   * - Hueco sin caso de uso
+     - Reproducir en el producto, cambiar de pista o de subtítulos al reproducir, transcripción sincronizada y navegación (9 candidatos, todos de C19)
+     - — (UC-25 A7 solo abre con otra aplicación)
+     - Necesidad propuesta en el :doc:`modelo de capacidades </analysis/capabilities>`, §12; ningún caso de uso hasta que el Responsable decida
+   * - Hueco sin caso de uso
+     - Localizar contenido o resultados por lo que dicen (búsqueda entre transcripciones) y consultar la procedencia
+     - — (C17, NEED-04)
+     - Candidato dentro de C17 (``F-06``, ``F-07``); ya registrado como necesidad insuficientemente cubierta (§11.4)
