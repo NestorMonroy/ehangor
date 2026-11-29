@@ -218,8 +218,8 @@ Archivos: **281**.
      - reStructuredText
      - Consolidado en la instrucción ehangor 1.0.0 (§41)
      - —
-     - 14
-     - 2
+     - 15
+     - 5
      - ``MOVE``
      - ``doc/analysis/capabilities.rst``
      - ``CONVERTED``
@@ -638,7 +638,7 @@ Archivos: **281**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.0.0 (§39)
      - —
-     - 10
+     - 11
      - 3
      - ``MOVE``
      - ``doc/analysis/processes.rst``
@@ -3060,8 +3060,8 @@ Archivos: **281**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 49
-     - 10
+     - 50
+     - 12
      - ``MOVE``
      - ``doc/requirements/business-rules.rst``
      - ``CONVERTED``
@@ -3284,7 +3284,7 @@ Archivos: **281**.
      - reStructuredText
      - Establecida en la instrucción ehangor 1.0.0 (§35, §54 a §57)
      - ``tests/tools/requirements/test_rst_fixture_representation.py``
-     - 7
+     - 9
      - 30
      - ``MOVE``
      - ``doc/requirements/traceability.rst``
