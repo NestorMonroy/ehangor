@@ -5,8 +5,8 @@ Reproducción multilingüe y operaciones multimedia
 =================================================
 
 :Responsabilidad: investigar con evidencia qué necesita ehangor para que el Usuario consuma contenido multimedia en su idioma original o en otros idiomas (pistas, subtítulos, transcripción sincronizada), qué operaciones multimedia exige eso (reproducción, multiplexación, remultiplexación, decodificación, codificación, renderizado, transformaciones), cuáles requieren FFmpeg y cuáles no, qué aceleración multimedia es pertinente y qué formatos sirven a cada finalidad; contrastarlo con la capacidad candidata C19 y con NEED-04 a NEED-07.
-:Estado: investigación de la instrucción ehangor 1.4.1 (Parte VIII, §46 a §48; §43, §44 y §35), 2026-11-29. Análisis estático de referencias y un experimento aislado con material sintético. **No es una decisión**: no selecciona reproductor, biblioteca, formato ni aceleración, no crea casos de uso ni requisitos y no modifica ADR-0005, ADR-0018, ADR-0038 ni ADR-0039.
-:Fuentes: las referencias del §2 en los commits indicados; el código y la documentación de ehangor en ``37c76d4`` (``ehangor/ffmpeg_discovery/``, ``ehangor/media_extraction/yt_dlp_parameters.py``, ``third_party/ffmpeg/SOURCE.md``, :doc:`ADR-0039 </architecture/decisions/adr-0039-ffmpeg-build-in-user-data-directory>` y las que ajusta); :doc:`capacidades </analysis/capabilities>` (C19); :doc:`interesados y necesidades </business/stakeholders-and-needs>` (NEED-04 a NEED-07); :doc:`UC-33 </requirements/use-cases/uc-33-transcribe-media>` a :doc:`UC-38 </requirements/use-cases/uc-38-dub-media>`, :doc:`UC-24 </requirements/use-cases/uc-24-retrieve-supplementary-media-information>` y :doc:`UC-25 </requirements/use-cases/uc-25-manage-downloaded-media>`; las investigaciones previas :doc:`vlc-android y Android 17 </knowledge-base/research/vlc-android-android-17>` y :doc:`LibVLCSharp en Android y Android 17 </knowledge-base/research/libvlcsharp-android-17>`.
+:Estado: investigación de la instrucción ehangor 1.4.1 (Parte VIII, §46 a §48; §43, §44 y §35), 2026-11-29. Análisis estático de referencias y un experimento aislado con material sintético. **No es una decisión**: no selecciona reproductor, biblioteca, formato ni aceleración, no crea casos de uso ni requisitos y no modifica ADR-0005, ADR-0018, ADR-0038 ni ADR-0039. **Ampliado en la instrucción ehangor 1.4.2** (Parte XXI, §113 a §119, y preparación de D141-01, D141-02, D141-03 y D141-09), 2026-11-29: el §14 añade solo lo diferencial; los §1 a §13 se conservan como evidencia de la 1.4.1 y sus disposiciones solo cambian donde el §14.10 lo registra con su trazabilidad.
+:Fuentes: las referencias del §2 en los commits indicados; el código y la documentación de ehangor en ``37c76d4`` (``ehangor/ffmpeg_discovery/``, ``ehangor/media_extraction/yt_dlp_parameters.py``, ``third_party/ffmpeg/SOURCE.md``, :doc:`ADR-0039 </architecture/decisions/adr-0039-ffmpeg-build-in-user-data-directory>` y las que ajusta); :doc:`capacidades </analysis/capabilities>` (C19); :doc:`interesados y necesidades </business/stakeholders-and-needs>` (NEED-04 a NEED-07); :doc:`UC-33 </requirements/use-cases/uc-33-transcribe-media>` a :doc:`UC-38 </requirements/use-cases/uc-38-dub-media>`, :doc:`UC-24 </requirements/use-cases/uc-24-retrieve-supplementary-media-information>` y :doc:`UC-25 </requirements/use-cases/uc-25-manage-downloaded-media>`; las investigaciones previas :doc:`vlc-android y Android 17 </knowledge-base/research/vlc-android-android-17>` y :doc:`LibVLCSharp en Android y Android 17 </knowledge-base/research/libvlcsharp-android-17>`. En la 1.4.2, además: :doc:`ADR-0033 </architecture/decisions/adr-0033-output-identity-and-storage-references>`, :doc:`reglas de negocio </requirements/business-rules>` (BR-52, BR-53, BR-55), :doc:`modelo conceptual </analysis/domain-model>` (DC-01, DC-10, DC-11, DC-25, DC-27), :doc:`plan de continuidad </project-management/continuity-plan>` (§14.2, D141-01 a D141-09) y el código de yt-dlp 2026.11.23 instalado en el entorno del proyecto.
 :Alcance de la inspección: clones superficiales (``--depth 1``, ``--filter=blob:none``; *sparse* en VLC, FFmpeg y Kodi). Se leyeron solo los archivos y las líneas que se citan; las búsquedas de ausencia se indican con su alcance. Ninguna referencia se compiló ni se ejecutó; ningún comportamiento de reproductor está probado en un dispositivo. No se copia código: se citan rutas, líneas y símbolos.
 :Regla aplicada: la reproducción no se investiga para imitar reproductores (§35): la pregunta es qué necesita el Usuario para consumir y comprender el contenido en varios idiomas. Las categorías de evidencia son las del §21 y las disposiciones, las del §134.
 
@@ -1098,3 +1098,603 @@ No se modificó ninguna autoridad compartida. Propuestas concretas:
    * - Riesgos
      - Candidato: pérdida de estilos o rechazo de subtítulos al elegir MP4 como contenedor de exportación; candidato: obligaciones GPL si se activaran ``librubberband``, ``libx264`` o ``libx265`` en una build del producto
      - PB-02, PB-17
+
+14. Ampliación diferencial (instrucción 1.4.2, Parte XXI)
+---------------------------------------------------------
+
+14.1 Método y alcance diferencial
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Cada tema del §113 al §119 se contrastó primero con los §1 a §13 (1.4.1) y con las autoridades de ehangor; solo se amplía donde hay una aportación demostrable. Las categorías de evidencia son las de la 1.4.2 (§16): **Declarado**, **Inspeccionado** (ruta, línea, símbolo), **Cubierto por pruebas** (prueba identificada, no ejecutada), **Ejecutado**, **Evaluado**, **Propuesto** y **Restringido**, más *inferencia del investigador*. Las disposiciones son las del §162 de la instrucción (las mismas del §11).
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Tema
+     - Ya investigado en la 1.4.1
+     - Aportación de la 1.4.2
+   * - NEED-13 y C19 (§113)
+     - Contraste con C19 y NEED-04 a NEED-07 (§10); NEED-13 se registró después, por la coordinación (``d4a19db``)
+     - Recuperación de NEED-13 tal como quedó registrada y separación necesidad–solución (§14.2)
+   * - Niveles A, B y C (§114)
+     - Alternativas A, B y C (§10)
+     - Separación entre alcance funcional objetivo y secuencia de implementación (§14.3)
+   * - Escenario de 12 pasos (§115)
+     - Escenario de 20 pasos de la 1.4.1 (§4, 16 alternativas)
+     - Lectura paso a paso del escenario nuevo (§14.4)
+   * - Referencias (§116)
+     - Pistas, idioma, estado y navegación (§4 y §5); ``libmpv.rst`` no leído (§12)
+     - Contrato de libmpv y de libVLC 4, eventos, precisión del posicionamiento, retardos, integración por plataforma (§14.5)
+   * - Multiplexación (§117)
+     - Experimento sintético (§6)
+     - Repetición y ampliación: estilos, ASS, bilingüe, quemado, desfase, revisión, marcas de tiempo y ejecución del postprocesador de yt-dlp (§14.6)
+   * - Subtítulos (§118)
+     - Formatos (§9), PB-02, PB-04, PB-14
+     - Tipología completa y orientación funcional (§14.7)
+   * - Preservación del original (§119)
+     - PB-15, alternativa 16 del §4
+     - Relación Source Media, Acquired Artifact, Derived Artifact y Exported Artifact con los conceptos vigentes (§14.8)
+   * - Opal (D141-09)
+     - PB-23
+     - Verificación de identidad y licencia (§14.9)
+
+14.2 NEED-13 y C19 recuperados (§113)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Elemento
+     - Contenido vigente
+     - Fuente
+   * - Significado
+     - «Consumir y comprender el contenido multimedia en su idioma original o en otros idiomas disponibles, eligiendo la pista de audio y los subtítulos y pasando del medio a su transcripción, traducción o subtítulos y de vuelta»
+     - :doc:`Interesados y necesidades </business/stakeholders-and-needs>`, tabla de necesidades, fila NEED-13
+   * - Interesados
+     - SH-01 (perfiles P-C y P-D)
+     - Ídem
+   * - Objetivos
+     - OBJ-05 (propuesta; aprobación del Responsable); requisito de negocio BReq-06 o uno propio (decisión del Responsable); sin requisito de stakeholder
+     - Ídem, tabla de trazabilidad
+   * - Alcance (resultado deseado)
+     - Consultar el contenido y sus productos de información en el idioma elegido sin perder la posición y **sin obligar a generar un doblaje para leer una traducción**
+     - Ídem
+   * - Evidencia
+     - Declarada por el Responsable (1.4.1, §33, n.º 6); demanda de usuarios externos pendiente (validación pendiente, §7 de la misma autoridad)
+     - Ídem
+   * - Dependencias
+     - C19 como capacidad; contribuyen C02, C16.1, C16.2, C16.4 y C16.6; restricciones de C19: sin reproductor ni framework elegido, políticas de segundo plano en móviles
+     - :doc:`Capacidades </analysis/capabilities>`, §3 (contrato de C19) y §12.3
+   * - Casos de uso
+     - Ninguno propio. Contribuyen UC-24 (subtítulos obtenidos), UC-33 a UC-38 (productos) y UC-25 A7 (abrir con otra aplicación). Los 9 candidatos de consumo siguen ``DEFERRED`` o ``EXTENDS_EXISTING`` en la :doc:`trazabilidad </requirements/traceability>`, §12
+     - Capacidades, §12.3, punto 4
+   * - Disposición vigente
+     - C19 candidata vinculada a NEED-13; el modo de consumo es la decisión D141-01 del Responsable, aún sin respuesta
+     - :doc:`Plan de continuidad </project-management/continuity-plan>`, §14.2
+
+**Necesidad frente a solución.** NEED-13 describe un resultado del Usuario (comprender en el idioma elegido y moverse entre el medio y sus productos textuales). No nombra reproductor, contenedor, biblioteca ni plataforma. Las tres modalidades del §10 y las tecnologías del §14.5 son **soluciones candidatas**: ninguna forma parte de la necesidad, y ninguna se elige aquí. Disposición: ALREADY_COVERED (NEED-13 y C19 ya expresan la necesidad sin acoplarla a una solución); sin cambio de autoridad.
+
+14.3 Alcance funcional objetivo frente a secuencia de implementación (§114)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Los niveles de la instrucción coinciden con las alternativas del §10 (A, B y C), pero la 1.4.2 pide evaluarlos **por separado** y no como escalera. Dos preguntas distintas: qué debe permitir el producto cuando la necesidad esté atendida (alcance objetivo) y por dónde empezar (secuencia). La segunda no fija la primera.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Nivel
+     - Qué parte de NEED-13 satisface por sí solo
+     - Qué no puede satisfacer
+     - Lo que exige
+     - Evidencia
+   * - A. Exportación de resultados interoperables
+     - Elegir pista de audio y subtítulos, dos idiomas a la vez, conservar la posición entre sesiones: **en el reproductor del Usuario**, no en ehangor
+     - Pasar de la transcripción al medio y de vuelta; revisar traducción o doblaje con el medio; cualquier estado compartido con ehangor
+     - Multiplexación sin recodificar o archivos externos (§6, §14.6); UC-25 A7
+     - Ejecutado (§6, §14.6); Inspeccionado (§4, filas 1 a 10)
+   * - B. Consulta sincronizada de contenido e información derivada
+     - Lectura de la transcripción, traducción y subtítulos con sus marcas de tiempo; búsqueda; salto del texto al instante del medio
+     - Medio → texto en tiempo real si el reproductor es externo y no ofrece canal de retorno; cambio de idioma de audio sin salir del producto
+     - Una vista de los productos textuales con marcas de tiempo (C16.1, C16.2, C16.4); abrir el medio en una posición (mpv ``--start``; reproductores con ``seek``)
+     - Inspeccionado (§5); inferencia del investigador sobre la combinación
+   * - C. Reproducción integrada
+     - Todos los resultados de NEED-13, incluidos medio → texto en tiempo real, cambio de idioma conservando la posición dentro del producto y revisión de segmentos con el medio
+     - —
+     - Un reproductor controlable (biblioteca o proceso con canal de control), estado de consumo por contenido (PB-07) y la integración por plataforma (§14.5)
+     - Inspeccionado (§14.5); ninguna referencia ofrece la vista de transcripción (PB-09)
+
+**Evaluación de la necesidad de reproducción integrada (inferencia del investigador, no decisión).** Con la evidencia disponible, tres resultados que NEED-13 enumera explícitamente —«pasar del medio a su transcripción… y de vuelta», «sin perder la posición» y revisar segmentos de traducción o doblaje mientras se escuchan (§14.4, pasos 7, 9, 10 y 11)— no se satisfacen completamente sin un reproductor bajo el control del producto o, como mínimo, un reproductor externo con canal de control (el IPC de mpv es el único observado, y es inseguro fuera del equipo local, §14.5). Por tanto:
+
+- A satisface una parte de NEED-13 y es **condición previa** útil de B y C (los mismos archivos sirven a los tres), pero no es un alcance objetivo suficiente si NEED-13 se mantiene tal como está redactada.
+- B satisface la parte de consulta y búsqueda (pasos 7 a 9 en una dirección) sin reproductor propio.
+- C es la única que cubre la relación bidireccional y la revisión con el medio.
+- Empezar por A o B **no impide** C: ninguna de las dos exige un formato ni un contrato que C tuviera que deshacer (inferencia sobre §6 y §14.6: los contenedores y subtítulos producidos los leen libVLC y libmpv).
+
+**Lo que no se hace aquí:** no se ordena implementar C, no se elige biblioteca y no se fija la secuencia. La recomendación de la 1.4.1 («empezar por A, B evaluable, C solo con necesidad demostrada», plan de continuidad, D141-01) se mantiene como **secuencia** posible, pero su última cláusula se precisa en el insumo de D141-01: la necesidad de C ya está declarada por el Responsable en NEED-13; lo que falta demostrar es la demanda de usuarios externos, no la necesidad funcional. Disposición: EXTENDS_EXISTING (capacidades, §12; continuidad, D141-01).
+
+14.4 Escenario de reproducción multilingüe (§115)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+«Externo» supone un reproductor de escritorio o móvil que lee pistas y subtítulos (VLC, mpv u otro) abierto por ehangor con UC-25 A7. «Integración adicional» es lo que exige algo más que entregar archivos.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Paso
+     - ¿Lo satisface un reproductor externo?
+     - Integración adicional necesaria
+     - Evidencia
+   * - 1. Reproducir una conferencia
+     - Sí
+     - Ninguna (UC-25 A7)
+     - Inspeccionado (§4, fila 1)
+   * - 2. Seleccionar audio original
+     - Sí, si la pista está en el contenedor o se carga como externa
+     - Ninguna; etiquetar idioma y título por pista ayuda (§6)
+     - Ejecutado (§6); Inspeccionado (§4, filas 1 y 2)
+   * - 3. Seleccionar una pista traducida
+     - Sí, multiplexada (§6, §14.6 E6) o como audio externo (mpv ``--audio-file``; libVLC ``add_slave``); el Usuario debe cargarla a mano si es externa, salvo carga automática por nombre (mpv ``--audio-file-auto``, ``options.rst``, 2431)
+     - Ninguna si se multiplexa; asociación automática si es externa
+     - Ejecutado (§14.6 E5, E6); Inspeccionado
+   * - 4. Cambiar de idioma durante la reproducción
+     - Sí, en el reproductor
+     - Ninguna
+     - Inspeccionado (Kodi, §4 fila 6; libVLC ``on_track_selection_changed``)
+   * - 5. Conservar la posición
+     - Sí, dentro del reproductor (Kodi; VLC; mpv ``watch_later``)
+     - Para conservarla **entre** el reproductor y la vista de ehangor: canal de control o reproductor integrado
+     - Inspeccionado (§4, filas 6 a 8)
+   * - 6. Seleccionar subtítulos
+     - Sí, incluidos dos simultáneos en VLC y mpv
+     - Ninguna
+     - Inspeccionado (PB-04)
+   * - 7. Mostrar transcripción relacionada
+     - **No**: ningún reproductor inspeccionado tiene vista de transcripción (PB-09); como sustituto, la transcripción cargada como subtítulo
+     - Vista de transcripción del producto (nivel B) y, para resaltar el segmento que suena, la posición del reproductor (nivel C o canal de control)
+     - Búsqueda de ausencia (§4, fila 11); Inspeccionado (mpv ``sub-text``)
+   * - 8. Buscar terminología
+     - **No**: los reproductores no buscan en el texto de los subtítulos (búsqueda de ausencia en el §4, fila 11, sobre «transcript»; no se buscó una función de búsqueda de subtítulos en sí, inferencia)
+     - Búsqueda en los productos textuales (candidato ``F-06`` de C17, «búsqueda entre transcripciones»; búsqueda exacta sin IA, R-48)
+     - Inferencia del investigador
+   * - 9. Navegar al instante correspondiente
+     - Parcial: abrir en una posición (mpv ``--start``) o buscar con IPC
+     - Nivel B basta para texto → medio; medio → texto exige nivel C o canal de control
+     - Inspeccionado (§5; mpv ``seek``, ``input.rst``, 300-324)
+   * - 10. Revisar la traducción
+     - **No**: el reproductor muestra el texto pero no permite editarlo ni asociar la corrección a una revisión
+     - Vista de revisión (UC-34 A4, A7 propuestos; DC-27 candidato) y, para escuchar el segmento, posicionamiento por segmento
+     - Inferencia sobre UC-34 y DC-27
+   * - 11. Revisar segmentos de doblaje
+     - **No**: comparar el original y la voz generada por segmento, con duración (R-47), exige reproducir intervalos y alternar pistas desde la vista de revisión
+     - Reproducción por intervalo controlada por el producto (nivel C) o reproductor externo con IPC; UC-37 A4 y UC-38 A3 (propuestos)
+     - Inferencia; mpv ``--ab-loop-a``/``--ab-loop-b`` (``options.rst``, 509; ``input.rst``, 1739) y libVLC ``set_time`` muestran que los mecanismos existen (Inspeccionado)
+   * - 12. Reutilizar los resultados
+     - Sí para los archivos exportados
+     - Reutilizar dentro del producto exige identidad y procedencia de los resultados (§14.8)
+     - Ejecutado (§14.6 E7); BR-55; ADR-0033
+
+**Lectura.** Un reproductor externo satisface los pasos 1 a 4 y 6 completos, 3 y 5 con condiciones, y 9 en una dirección. No satisface 7, 8, 10 y 11, que son precisamente los que distinguen NEED-13 de «reproducir un video»: requieren productos textuales consultables (nivel B) y, para 7 (resaltado), 9 (medio → texto), 10 y 11 (con el medio), control del reproductor (nivel C). Disposición: EXTENDS_EXISTING (§10; capacidades, §12.4).
+
+14.5 Referencias multimedia: aspectos ampliados (§116)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Se recuperan las identidades del §2 (mismos commits; sin reclonar). Solo se añaden los aspectos que la 1.4.1 no había leído. Kodi, Jellyfin, vlc-ios y FFmpeg no aportan evidencia nueva para estos aspectos más allá del §4 y del §14.6.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Aspecto
+     - libmpv / mpv (``33b4c05``)
+     - libVLC (``a75e766``), vlc-android (``17fbcc9``), LibVLCSharp (``dca4f53``, rama ``3.x``)
+     - Nivel
+   * - Integración con aplicaciones (embebido)
+     - API C en ``include/mpv/client.h`` (``DOCS/man/libmpv.rst``, 1-17); «generally fully thread-safe» (``client.h``, 136); API de renderizado propia con D3D11, OpenGL o software (``include/mpv/render.h``, 52-54); ventana ajena con ``--wid``: ``HWND`` en Windows, ``Window`` en X11 y ``android.view.Surface`` en Android (``options.rst``, 3844-3869)
+     - Ventana ajena por plataforma: ``libvlc_media_player_set_hwnd`` (``libvlc_media_player.h``, 1574), ``set_xwindow`` (1550), ``set_nsobject`` (1500), ``set_android_context`` (1595); salida por retrollamadas (1406). LibVLCSharp: un binding .NET con TFM ``netstandard`` a ``net10.0`` (``LibVLCSharp.csproj``, 30) y LibVLC nativo publicado aparte por plataforma (``README.md``, 100-120)
+     - Inspeccionado
+   * - Eventos de reproducción
+     - ``MPV_EVENT_START_FILE``, ``END_FILE``, ``FILE_LOADED``, ``SEEK``, ``PLAYBACK_RESTART``, ``PROPERTY_CHANGE`` (``client.h``, 1250-1374); ``mpv_observe_property`` (1231). Por IPC JSON: ``observe_property`` con sucesos ``property-change`` (``ipc.rst``, 267-277)
+     - libVLC 4: estructura ``libvlc_media_player_cbs`` con ``on_position_changed`` (326), ``on_track_list_changed`` (355), ``on_track_selection_changed`` (371), ``on_media_stopping`` (264). LibVLCSharp 3.x (libVLC 3): eventos .NET ``TimeChanged`` (``MediaPlayer.cs``, 2246), ``ESAdded`` (2336), ``ESDeleted`` (2345), ``ESSelected`` (2354)
+     - Inspeccionado
+   * - Referencias temporales
+     - Propiedades ``time-pos`` y ``playback-time`` (``input.rst``, 2416 y 2453); ``sub-start`` y ``sub-text`` (§5)
+     - ``libvlc_media_player_watch_time`` con interpolación: el reproductor notifica la hora cada «5ms, 30ms, 1s or 10s…» según la fuente y la aplicación interpola desde su propio bucle (``libvlc_media_player.h``, 3592-3775). Es el mecanismo pertinente para resaltar el segmento que suena
+     - Inspeccionado
+   * - Seeking
+     - ``seek`` absoluto es **exacto** por omisión; relativo usa fotogramas clave (rápido) (``input.rst``, 300-324); ``--hr-seek`` (``options.rst``, 395)
+     - ``libvlc_media_player_set_time(t, b_fast)``: el llamador elige rápido o preciso (``libvlc_media_player.h``, 1800-1811)
+     - Inspeccionado
+   * - Sincronización y retardos
+     - ``--audio-delay`` (2235), ``--sub-delay`` (2526), ``--secondary-sub-delay`` (2529)
+     - ``libvlc_audio_set_delay`` (3366) y ``libvlc_video_set_spu_delay`` (2700); LibVLCSharp ``SetAudioDelay`` (1251) y ``SetSpuDelay`` (1454)
+     - Inspeccionado
+   * - Audio externo, pistas múltiples y selección de idioma
+     - Carga automática de audio y subtítulos externos por nombre (``--audio-file-auto``, 2431; ``--sub-auto``, 2913); ``track-list/N/lang``, ``external``, ``external-filename`` y ``selected`` (``input.rst``, 3545-3648)
+     - Ya cubierto en el §4 (``add_slave``, selección por pista, idioma preferido)
+     - Inspeccionado
+   * - Compatibilidad multiplataforma
+     - Decodificación por hardware ``mediacodec`` en Android y ``videotoolbox`` con ``--vo=libmpv`` en iOS (``options.rst``, 1422-1444). mpv no publica aplicaciones móviles en este repositorio
+     - vlc-android construye por omisión con **VLC 3** (``libvlcVersion`` 3.7.8) y solo con ``forceVlc4`` usa ``4.0.0-eap29`` (``build.gradle.kts``, 13 y 24-26); vlc-ios fija VLCKit ``4.0.0-a26`` (§2 del análisis multiplataforma). **El contrato de libVLC 4 citado arriba no es el de la versión estable en Android**; LibVLCSharp 3.x expone el de libVLC 3 (eventos en lugar de retrollamadas)
+     - Declarado (versiones); Inspeccionado
+   * - Seguridad del control externo
+     - El IPC JSON «is not intended to be a secure network protocol… explicitly insecure… the ``run`` command is exposed» (``ipc.rst``, 10-17)
+     - No investigado (sin IPC equivalente en el alcance leído)
+     - Declarado
+   * - Licencia de la modalidad embebida
+     - libmpv LGPL solo si se construye con ``-Dgpl=false`` (§7.2)
+     - libVLC LGPL (§7.2)
+     - Declarado
+
+**Lectura.** Los dos motores cubren los mecanismos que el nivel C necesita (eventos, posición interpolable, posicionamiento exacto, retardos, varias pistas, integración en ventana por plataforma). Las diferencias pertinentes para una decisión posterior son de **madurez por plataforma** (libVLC 4 aún preliminar en Android e iOS) y de **forma del contrato** (retrollamadas, eventos, propiedades observables). Un reproductor externo controlado por IPC es una alternativa intermedia entre los niveles B y C solo en escritorio local, por su falta de autenticación. Disposición: EXTENDS_EXISTING (C19; PB-03, PB-09, PB-10). No se desarrolla un reproductor propio ni se elige biblioteca.
+
+14.6 Experimento ampliado de multiplexación (§117)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+:Tipo: Ejecutado, aislado, material sintético, sin red.
+:Entorno: Linux x86_64; ``ffmpeg`` y ``ffprobe`` 6.1.1-3ubuntu5 del sistema (``--enable-gpl``, ``--enable-libass``, ``--enable-libx264``). La build gestionada de los datos del usuario (``n9.0.2-39-g7adfbe40dc-win64-lgpl-shared``) es un ejecutable de Windows y no se ejecutó: los resultados demuestran operaciones, **no** el comportamiento de la build del producto. yt-dlp 2026.11.23 del entorno del proyecto.
+:Carpetas: órdenes en ``/tmp/exp142/playback-scripts/`` (``run.sh``, ``embed_subs_pp.py``), datos y registro (``experiment.log``) en ``/tmp/exp142/playback/``; ambos fuera del repositorio y desechables.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Ensayo
+     - Operación
+     - Resultado observado
+   * - E1. Repetición del material de la 1.4.1
+     - Generación sintética
+     - Mismos SHA-256 de ``original.mp4`` y ``dub-es.m4a`` y mismos hash de paquetes (video ``f2a2fa54…``, audio ``2702cac7…``, voz ``36dcd43e…``): el §6 es **reproducible**
+   * - E2. SRT con ``<i>``, ``<b>`` y ``<font color>``
+     - Multiplexación a MKV (*streamcopy*) y a MP4 (``mov_text``); extracción de vuelta a SRT
+     - MKV: etiquetas conservadas; marcas desplazadas +21 ms (0,500 → 0,521). MP4: conserva cursiva y negrita, **pierde el color**; marcas exactas
+   * - E3. ASS con ``{\an8}``, ``{\pos(160,120)}`` y campo de nombre «Ponente»
+     - Ídem
+     - MKV conserva posiciones y nombre (+20 ms). MP4 los pierde: quedan solo el texto y el estilo por omisión
+   * - E4. Bilingüe
+     - (a) dos pistas seleccionables en MKV; (b) un SRT con dos líneas por evento como pista única (``language=mul``); (c) quemado con el filtro ``subtitles``
+     - (a) y (b) sin recodificar. (c) recodifica el video (hash de paquetes ``cb84d560…`` ≠ original) y copia el audio; 0,239 s frente a 0,052 s del (b) en un clip de 5 s a 320×240 (cifra indicativa, no medición de rendimiento). (c) usó ``libx264`` (GPL), ausente en la build gestionada (R-52)
+   * - E5. Audio externo con desfase
+     - Multiplexación con ``-itsoffset 0.25``
+     - ``start_time`` 0,25 en la pista añadida; paquetes idénticos: el desfase se corrige en el contenedor **sin recodificar**
+   * - E6. MKV → MP4 con todas las pistas
+     - Remultiplexación (subtítulos a ``mov_text``)
+     - Paquetes de video, audio original y voz idénticos
+   * - E7. Revisión de un doblaje
+     - Nuevo contenedor a partir de un derivado, sustituyendo la pista de voz por una revisión
+     - ``multi-r2.mkv`` con la revisión 2 (paquetes ``407bc96f…`` = entrada); video idéntico; ``multi.mkv`` sin cambios (``sha256sum -c``)
+   * - E8. ``FFmpegEmbedSubtitlePP`` de yt-dlp sobre una copia con un subtítulo ya incrustado
+     - Ejecución directa de ``run()`` (sin red)
+     - El archivo se **reemplaza** (inodo 2843316 → 2843318; SHA-256 distinto); la pista de subtítulo en español que ya tenía **desaparece** y queda solo la nueva; el postprocesador devuelve el subtítulo externo como archivo a borrar. Coincide con el código: ``'-map', '-0:s'`` con el comentario «we may be running the postprocessor a second time» y ``os.replace`` (``yt_dlp/postprocessor/ffmpeg.py``, 640-656)
+   * - E9. Marcas de tiempo del primer paquete
+     - Inspección con ``ffprobe``
+     - ``original.mp4``: audio en −0,021333 s (relleno inicial del códec AAC). En MKV todo se desplaza +0,021 para empezar en cero. En una segunda generación (``multi-r2.mkv``) las pistas copiadas del MKV quedan en +0,042 / +0,021 y la pista nueva en 0,000
+   * - Originales
+     - ``sha256sum -c``
+     - Las siete entradas sin cambios
+
+Los SHA-256 de los contenedores MKV cambian entre ejecuciones (``e2.mkv`` ``43f19fc4…`` y ``1ea29d34…``) por metadatos del multiplexor; los hash de paquetes son estables y son los que demuestran la ausencia de recodificación.
+
+**Conclusiones acotadas.** (1) *Streamcopy* conserva los paquetes, **no necesariamente las marcas de tiempo absolutas** (E2, E3, E9): al combinar pistas de distintas generaciones puede aparecer un desfase de una duración de relleno inicial (1024 muestras a 48 kHz ≈ 21 ms). Si un reproductor lo percibe no se comprobó (hipótesis; relación con R-47). (2) La conversión a ``mov_text`` pierde color, posición y nombre de hablante, no cursiva ni negrita (E2, E3): **corrige** la inferencia del §6 («pérdida de estilos y posiciones») en lo que toca a los estilos básicos. (3) Corregir un desfase de una pista no exige recodificar (E5). (4) Una revisión de un derivado puede generarse desde el derivado anterior sin tocarlo ni recodificar el video (E7). (5) ``--embed-subs`` de yt-dlp no solo modifica el archivo en su sitio: **descarta las pistas de subtítulo ya incrustadas** (E8).
+
+.. list-table:: Operaciones que no deben confundirse (§117)
+   :header-rows: 1
+   :widths: auto
+
+   * - Operación
+     - Escribe un archivo
+     - Decodifica o codifica
+     - Ensayo
+   * - Reproducir múltiples pistas
+     - No
+     - Decodifica para presentar
+     - §4, filas 1 a 10 (Inspeccionado)
+   * - Asociar pistas externamente
+     - No (o solo una lista o una preferencia)
+     - Decodifica para presentar
+     - §4, fila 2; mpv ``--audio-file-auto`` (Inspeccionado)
+   * - Crear un nuevo contenedor (multiplexar, remultiplexar)
+     - Sí, uno nuevo
+     - No (*streamcopy*); los subtítulos de texto se convierten en MP4
+     - E2, E5, E6, E7 (Ejecutado)
+   * - Recodificar
+     - Sí
+     - Sí
+     - E4c (Ejecutado)
+   * - Transformar audio
+     - Si se guarda
+     - Sí (decodificar, filtrar y, si se guarda, codificar)
+     - §6 (WAV 16 kHz)
+   * - Transformar video
+     - Sí
+     - Sí, siempre con codificador de video
+     - E4c (quemado)
+
+Ninguna de las operaciones de los ensayos E1 a E9 necesitó aceleración de video; solo E4c (transformar video) se beneficiaría de ella. Se mantiene PB-18.
+
+14.7 Subtítulos (§118)
+~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Tipo
+     - Qué es
+     - Operación y coste
+     - Conservación y portabilidad
+     - Evidencia
+   * - Externos (*sidecar*)
+     - Archivo aparte, asociado por nombre o por el Usuario
+     - Ninguna sobre el medio
+     - El original no cambia; el formato se conserva tal cual; la asociación se pierde si se renombra (inferencia; mpv la resuelve por nombre con ``--sub-auto``)
+     - Inspeccionado (mpv ``options.rst``, 2913; libVLC ``add_slave``)
+   * - Soft (pista en el contenedor)
+     - Pista de texto seleccionable dentro de un contenedor nuevo
+     - Multiplexación; en MP4 conversión a ``mov_text``
+     - MKV conserva SRT, WebVTT y ASS con estilos y posiciones (marcas +21 ms al pasar de MP4 a MKV); MP4 pierde color, posición y nombre
+     - Ejecutado (§6; §14.6 E2, E3)
+   * - Hard (quemados)
+     - Texto dibujado en la imagen
+     - Transformación y recodificación del video; codificador de video necesario
+     - Irreversible: no se puede quitar ni cambiar de idioma; se pierde la calidad del video original por la recodificación
+     - Ejecutado (§14.6 E4c); Inspeccionado (Jellyfin ``Encode``, PB-14)
+   * - Bilingües
+     - Dos idiomas a la vez
+     - (a) dos pistas seleccionables mostradas a la vez por el reproductor; (b) un archivo con dos líneas por evento; (c) quemados
+     - (a) depende del reproductor (VLC simultánea; mpv secundario sin estilos); (b) funciona en cualquier reproductor pero no se separa después; (c) irreversible
+     - Ejecutado (E4); Inspeccionado (PB-04)
+   * - Seleccionables
+     - Elegibles por el Usuario en reproducción
+     - Externos o soft
+     - Requieren reproductor que los admita
+     - §4, filas 5 y 9
+   * - Originales
+     - Publicados por el sitio u obtenidos
+     - Obtención (UC-24); información complementaria (DC-10)
+     - Deben conservarse como se obtuvieron (§14.8; E8 muestra cómo pueden perderse)
+     - Ejecutado (E8)
+   * - Traducidos
+     - Generados (UC-36) a partir de una traducción (UC-34)
+     - Escritura de texto, sin FFmpeg (PB-11)
+     - Resultado derivado (DC-11) con procedencia
+     - Afirmación del proyecto (UC-36)
+   * - Sincronización
+     - Corrección de desfase
+     - En reproducción (``sub-delay``, ``set_spu_delay``) sin tocar el archivo; en archivo (UC-36 A4) o en contenedor (``-itsoffset``, E5) sin recodificar
+     - La corrección en reproducción no se exporta; la del archivo es una revisión (DC-27)
+     - Inspeccionado (§14.5); Ejecutado (E5)
+   * - Importación
+     - Incorporar subtítulos del Usuario
+     - Lectura; conversión de formato de texto sin FFmpeg necesariamente (§7)
+     - Resultado importado con procedencia (R-48: sin IA)
+     - Inferencia sobre UC-36 y R-48
+   * - Exportación
+     - Entregar subtítulos para uso externo
+     - Escritura de texto o multiplexación
+     - Formato por finalidad (§9); verificación de la copia (BR-52)
+     - §9; BR-52
+
+**Orientación funcional (§118, sin selección).** La instrucción considera preferible conservar subtítulos **seleccionables** cuando el formato y el propósito lo permitan, con los **permanentes** como alternativa explícita. La evidencia la apoya: los seleccionables se producen sin recodificar (E2 a E4b), conservan el original y admiten cambiar de idioma; los quemados exigen recodificar el video, un codificador de video que la build gestionada no tiene en su variante GPL (``libx264``) y no se pueden revertir (E4c). La orientación no elige formato ni contenedor: el contenedor sigue la finalidad (§9) y la pérdida de estilos en MP4 debe advertirse (R-51). Disposición: EXTENDS_EXISTING (UC-36 A6, PB-14; D141-02).
+
+14.8 Preservación del contenido original (§119)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Los cuatro términos de la instrucción son categorías de análisis, no conceptos nuevos del dominio: se relacionan con los vigentes del :doc:`modelo conceptual </analysis/domain-model>` y de las reglas de negocio.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Término (§119)
+     - Concepto vigente más cercano
+     - Identidad vigente
+     - Observación
+   * - Source Media (contenido procedente de la fuente)
+     - DC-01 Contenido (con su fuente, DC-03)
+     - La del contenido remoto; no es un archivo
+     - El modelo conceptual ya separa la obra de sus representaciones; el medio local sin job sigue pendiente (Q5)
+   * - Acquired Artifact (archivo incorporado)
+     - DC-10 Resultado (output de un job de obtención) o, para lo importado, Q5 pendiente
+     - ``(identidad del job, clave del output)``, independiente de la ubicación (ADR-0033, decisión 1)
+     - Es el «original» que BR-53 protege. Lo **incorporado** sin job (importado por el Usuario) no tiene identidad propia todavía (Q5)
+   * - Derived Artifact (resultado de transformación)
+     - DC-11 Resultado derivado; DC-25 Resultado intermedio (candidato); DC-27 Revisión (candidato)
+     - La del resultado, con procedencia obligatoria (BR-55)
+     - Incluye el medio multilingüe (UC-38 paso 6), la pista de voz, los subtítulos y las revisiones
+   * - Exported Artifact (representación para uso externo)
+     - Operación **exportar** de BR-52 (copia verificada a un destino elegido)
+     - No transfiere la reclamación ni la identidad del original (BR-52)
+     - Un formato de exportación no es un producto (BR-52; modelo conceptual, productos del §42)
+
+**Relaciones.** Un Source Media tiene cero o más Acquired Artifacts (variantes); un Acquired Artifact es entrada de cero o más Derived Artifacts; un Derived Artifact puede derivar de otro (revisión o composición, E7); cualquiera de ellos puede tener cero o más Exported Artifacts, que no cambian su origen. Ninguna relación exige copiar el original: un Derived Artifact compuesto (MKV multilingüe) **contiene** paquetes idénticos a los del original (E6, E7) pero es otro archivo, y una asociación externa (§14.7, externos) no escribe nada.
+
+.. list-table:: Mecanismos conceptuales
+   :header-rows: 1
+   :widths: auto
+
+   * - Mecanismo
+     - Autoridad vigente
+     - Brecha observada
+   * - Identidad
+     - ADR-0033 (identidad separada de la ubicación); DC-10, DC-11
+     - Lo importado sin job (Q5)
+   * - Procedencia
+     - BR-55 (especificación, ejecución, integridad, reutilización); visión, principio 4
+     - Ninguna nueva: E7 muestra que una revisión puede registrar de qué derivado parte
+   * - Revisiones
+     - DC-27 candidato; UC-33 A6 («crea una nueva revisión… y conserva la anterior»)
+     - DC-27 sigue candidato
+   * - Conservación
+     - BR-52 (compartir, copiar y exportar no modifican el original); UC-36 criterio 3; UC-38 criterio 4
+     - Ninguna para lo que produce ehangor; **sí** para lo que haría un postprocesador reutilizado (E8)
+   * - Sustitución autorizada
+     - BR-53 (reemplazo solo por petición explícita, atómico, original intacto hasta verificar)
+     - E8: ``--embed-subs`` reemplaza el archivo **y** descarta pistas de subtítulo existentes sin petición explícita
+   * - Eliminación
+     - UC-25 (solo lo propio); BR-52
+     - El postprocesador de yt-dlp devuelve el subtítulo externo como archivo a borrar si no se pidió conservarlo (E8; ``already_have_subtitle``)
+   * - Recuperación
+     - BR-53 (atomicidad); ADR-0030 (reclamación)
+     - No investigado más allá de la atomicidad del reemplazo
+
+**Sin duplicación innecesaria (inferencia).** La evidencia permite evitar la pérdida silenciosa sin duplicar sistemáticamente: (a) la asociación externa no escribe; (b) un derivado compuesto es un archivo nuevo, pero el original sigue siendo el mismo archivo y no se copia; (c) el coste de almacenamiento de un derivado compuesto es aproximadamente el del original más las pistas añadidas (no medido aquí). La duplicación solo es inevitable si el Usuario pide un único archivo autocontenido; esa elección es del Usuario, no del producto. Disposición: EXTENDS_EXISTING (BR-52, BR-53, PB-15) y relación con D141-03.
+
+14.9 Opal (D141-09)
+~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Elemento
+     - Resultado (2026-11-29)
+     - Nivel
+   * - Identidad del candidato
+     - ``Opal.MediaPlayer`` (``REUSE.toml``, ``SPDX-PackageName``), módulo de la colección Opal para Sailfish OS
+     - Declarado
+   * - URL y repositorio
+     - ``https://codeberg.org/opal-sfos/opal-mediaplayer`` (desarrollo vigente, README); ``https://github.com/Pretty-SFOS/opal-mediaplayer`` (anterior). ``git ls-remote`` de ambas: mismo ``HEAD`` ``eaf4ef12966c1153872ecb2dc559035a7907c366``, rama ``main``; árbol ``af8c3dc46ac3660c2d07129256c747919d85bd35``; 2026-07-21, «Clarify that AI is not permitted; and move to Codeberg». Copia local ``/tmp/ref141/opal-mediaplayer`` en ese commit
+     - Inspeccionado
+   * - Propósito
+     - «QML module for adding media player views to Sailfish apps… media player page with support for subtitles»; basado en un reproductor de Sailfish OS de otro autor (README); versión 1.0.11 del 2026-01-10 (``CHANGELOG.md``)
+     - Declarado
+   * - Disponibilidad
+     - Pública por ``git``
+     - Inspeccionado
+   * - Licencia
+     - ``LicenseRef-NO-AI-1.0`` sobre todo el repositorio (agregada); cabeceras del código QML GPL-3.0-or-later (y en dos archivos GPL-3.0-or-later OR AGPL-3.0-or-later), traducciones GPL-3.0-or-later, imágenes CC-BY-SA-4.0, README GFDL-1.3-or-later. La adición NO-AI 1.0, punto 1: «AI training and Text/Data Mining ("TDM") using any material… is explicitly forbidden». Solo se leyeron metadatos SPDX, README, ``CHANGELOG.md`` y el texto de la adición; el código no se leyó
+     - Declarado; Restringido
+   * - Aplicabilidad
+     - Mínima: Sailfish OS no es plataforma objetivo; lo que declara (página de reproducción con subtítulos externos) ya está cubierto con más evidencia por VLC, mpv y Kodi (§4)
+     - Evaluado
+   * - Correspondencia con el «Opal» de la instrucción
+     - No verificable: las instrucciones 1.4.1 y 1.4.2 solo dicen «Opal»; una búsqueda web general no mostró otra referencia multimedia con ese nombre
+     - —
+
+Disposición: UNVERIFIED (identidad respecto de la instrucción) y NOT_APPLICABLE como referencia funcional; la investigación multimedia no depende de ella.
+
+14.10 Hallazgos de la 1.4.2 y cambios de disposición
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - ID
+     - Hallazgo
+     - Evidencia
+     - Disposición
+     - Autoridad afectada
+   * - PB-25
+     - Un reproductor externo no satisface los pasos 7, 8, 10 y 11 del escenario (transcripción, búsqueda, revisión de traducción y de doblaje), que distinguen NEED-13 de la reproducción
+     - Evaluado (§14.4) sobre Inspeccionado (§4, §5)
+     - EXTENDS_EXISTING
+     - C19; NEED-13; D141-01
+   * - PB-26
+     - Empezar por resultados interoperables no impide la reproducción integrada: los archivos de A los leen libVLC y libmpv
+     - Inferencia sobre Ejecutado (§6, §14.6)
+     - EXTENDS_EXISTING
+     - D141-01
+   * - PB-27
+     - libmpv y libVLC exponen eventos, posición interpolable, posicionamiento exacto o rápido, retardos e integración en ventana por plataforma
+     - Inspeccionado (§14.5)
+     - EXTENDS_EXISTING
+     - C19 (nivel C)
+   * - PB-28
+     - libVLC 4 (contrato con retrollamadas y ``watch_time``) no es la versión estable en Android (por omisión 3.7.8; 4.0.0-eap29 opcional); LibVLCSharp 3.x expone libVLC 3
+     - Declarado; Inspeccionado
+     - NEW_CANDIDATE (restricción de madurez)
+     - C19; riesgo candidato (§14.11)
+   * - PB-29
+     - El IPC JSON de mpv se declara inseguro (sin autenticación; orden ``run`` expuesta)
+     - Declarado (``ipc.rst``, 10-17)
+     - NEW_CANDIDATE (restricción)
+     - C19; seguridad (R-49 si se usara fuera del equipo)
+   * - PB-30
+     - *Streamcopy* conserva paquetes pero no necesariamente las marcas absolutas; entre generaciones puede aparecer un desfase de un relleno inicial AAC (~21 ms)
+     - Ejecutado (E2, E3, E9); percepción no verificada
+     - NEW_CANDIDATE
+     - R-47; UC-38; R-51
+   * - PB-31
+     - ``mov_text`` pierde color, posición y nombre de hablante, no cursiva ni negrita
+     - Ejecutado (E2, E3)
+     - EXTENDS_EXISTING (corrige la inferencia del §6)
+     - R-51; PB-02
+   * - PB-32
+     - Un desfase de pista se corrige en el contenedor sin recodificar
+     - Ejecutado (E5)
+     - EXTENDS_EXISTING
+     - UC-36 A4; UC-38
+   * - PB-33
+     - Una revisión de un derivado se produce desde el derivado anterior sin modificarlo ni recodificar el video
+     - Ejecutado (E7)
+     - EXTENDS_EXISTING
+     - DC-27; BR-55; UC-38 A5
+   * - PB-34
+     - ``FFmpegEmbedSubtitlePP`` de yt-dlp reemplaza el archivo, descarta las pistas de subtítulo ya incrustadas y pide borrar el subtítulo externo si no se pidió conservarlo
+     - Ejecutado (E8); Inspeccionado (``ffmpeg.py``, 640-659)
+     - CONFLICT con BR-53 y BR-52 si se reutiliza sobre un resultado reclamado
+     - BR-52; BR-53; D141-03
+   * - PB-35
+     - Los cuatro términos del §119 se corresponden con DC-01, DC-10, DC-11 y la operación exportar de BR-52; la única brecha de identidad es lo importado sin job (Q5)
+     - Evaluado (§14.8)
+     - ALREADY_COVERED (salvo Q5, ya pendiente)
+     - Modelo conceptual; ADR-0033
+   * - PB-36
+     - Los subtítulos quemados son irreversibles y exigen codificador de video; los seleccionables se producen sin recodificar
+     - Ejecutado (E4)
+     - EXTENDS_EXISTING
+     - UC-36 A6; D141-02; R-52
+   * - PB-37
+     - El candidato Opal es ``Opal.MediaPlayer`` (Sailfish OS), con adición NO-AI sobre todo el repositorio; su correspondencia con la instrucción no es verificable
+     - Inspeccionado (identidad); Declarado (licencia)
+     - UNVERIFIED; NOT_APPLICABLE como referencia funcional
+     - Inventario de referencias; D141-09
+
+.. list-table:: Cambios de disposición con trazabilidad (§162)
+   :header-rows: 1
+   :widths: auto
+
+   * - Hallazgo
+     - Disposición anterior
+     - Evidencia nueva
+     - Fundamento e impacto
+     - Disposición nueva
+   * - PB-15
+     - CONFLICT con BR-52/BR-53 si se reutiliza ``--embed-subs`` (Inspeccionado)
+     - E8 (Ejecutado): además del reemplazo, se pierden las pistas de subtítulo existentes
+     - El conflicto es más amplio que la modificación en sitio; afecta también a subtítulos originales (§14.8)
+     - CONFLICT, ampliado en PB-34
+   * - PB-02 (inferencia del §6 sobre estilos)
+     - NEW_CANDIDATE (restricción de formato), con «pérdida de estilos y posiciones» como inferencia
+     - E2 y E3 (Ejecutado)
+     - Se pierden color, posición y nombre; se conservan cursiva y negrita. R-51 dice «con pérdida de estilos»: conviene precisarlo
+     - NEW_CANDIDATE (sin cambio), precisado por PB-31
+   * - PB-23
+     - UNVERIFIED
+     - Identidad del candidato verificada (§14.9)
+     - La correspondencia con la instrucción sigue sin verificarse
+     - UNVERIFIED (sin cambio), ampliado en PB-37
+   * - Pendiente del §12 «contrato de pistas de libmpv»
+     - Investigación pendiente
+     - §14.5
+     - Leído ``libmpv.rst`` y las cabeceras ``client.h`` y ``render.h``
+     - Resuelto (PB-27)
+
+14.11 Propuestas, limitaciones e investigación restante
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+No se modificó ninguna autoridad compartida. Las propuestas concretas (texto para las autoridades, riesgos candidatos e insumos de D141-01, D141-02, D141-03 y D141-09) se entregan a la coordinación; en resumen:
+
+- **C19** (capacidades, §12): registrar que el alcance objetivo y la secuencia se evalúan por separado y que A no satisface los pasos 7, 8, 10 y 11 de NEED-13 (PB-25, PB-26).
+- **R-51:** precisar «pérdida de estilos» como pérdida de color, posición y nombre de hablante (PB-31). **R-47:** añadir el posible desfase entre generaciones de remultiplexación (PB-30). Riesgo candidato: madurez de libVLC 4 en Android e iOS (PB-28).
+- **BR-53 y UC-36 A6:** registrar que ``--embed-subs`` descarta pistas existentes (PB-34).
+- **Inventario de referencias:** actualizar el candidato Opal (PB-37) y añadir la lectura de libmpv a mpv.
+
+**Limitaciones.** Ninguna salida se reprodujo en VLC ni en mpv; la percepción del desfase de E9 no se comprobó; la build gestionada no se ejecutó (es de Windows); las cifras de tiempo de E4 no son mediciones de rendimiento; no se investigaron las APIs multimedia de Android (MediaCodec, Media3) ni de iOS (AVFoundation).
+
+**Investigación restante.** Reproducir las salidas del §6 y del §14.6 en libVLC 3 y libmpv y comprobar el desfase de E9; repetir E2 a E8 con la build gestionada en la campaña de Windows; evaluar las APIs multimedia de las plataformas móviles para el nivel C; medir el coste de almacenamiento de los derivados compuestos con material real.
