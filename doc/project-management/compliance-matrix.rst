@@ -7195,7 +7195,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Agentes
      - ``NONCOMPLIANT``
      - Hecho: ``ws/ffmpeg`` y ``ws/markdown``, desde ``7f88cfd``, registraron cada uno un ADR-0039 distinto en el registro de decisiones; la colisión se corrigió antes de integrar renumerando el de ``ws/markdown`` a ADR-0040 (``4ebff10``). La tabla de propietarios del análisis no incluía el registro de decisiones. Las demás autoridades compartidas cambiaron solo por su propietario; la matriz de disposición admitía filas de cualquiera por regla
-     - Acción correctiva: renumeración antes de integrar (``4ebff10``), sin reescribir historia y sin pérdida; acción preventiva en la coordinación de agentes, §5. Registro en la tabla de incumplimientos (§5.3), abierto hasta comprobar la eficacia de la acción preventiva
+     - Acción correctiva: renumeración antes de integrar (``4ebff10``), sin reescribir historia y sin pérdida; acción preventiva en la coordinación de agentes, §5. Registro en la tabla de incumplimientos (§5.3), resuelto
    * - I140-160
      - 1.4.0, §160; reiterada con cambio de alcance en §161 y §165
      - Obligación

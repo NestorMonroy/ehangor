@@ -2035,7 +2035,7 @@ Poblaciones contadas sobre las fichas de este inventario. «Inicial» es el inve
    * - Referencias sin investigación por profundidad
      - —
      - 13
-     - Diferencia entre las 87 registradas y las 74 contadas por profundidad (15 + 15 + 44): referencias de registro, sin investigación nueva, o inaccesibles; las tres clases de profundidad se cuentan sin solape (vlc-android y LibVLCSharp, solo como profundas)
+     - Diferencia entre las 87 registradas y las 74 contadas por profundidad (15 + 15 + 44): referencias de registro, sin investigación nueva (14 en las fichas), o inaccesibles (7), menos 8 de ellas que se cuentan como profundas (4) o comparativas (4) por su investigación anterior; vlc-android y LibVLCSharp, solo como profundas
    * - Referencias con restricciones
      - 18
      - 38
