@@ -1797,11 +1797,11 @@ Campos del §80 de la 1.4.0. Las relaciones (RC) e invariantes (IN) se detallan 
    * - Diferencias
      - Con la marca temporal (atributo) y con el capítulo (intervalo con nombre)
      - Con el borrador (no publicado) y con una traducción de otro propósito (resultado distinto, IN-15)
-     - Con el dispositivo (descartado) y con la instalación, que puede ser destino pero también guarda estado
+     - Con el dispositivo (descartado) y con la instalación, que puede ser destino pero también guarda estado. 1.4.2: el equipo vinculado puede ser un teléfono o una computadora y el destino se elige por operación, no por equipo (ningún equipo es cliente o servidor fijo); el servidor HTTP de un teléfono es un mecanismo, no un destino que distinga el Usuario
    * - Evidencia
      - UC-33 (objetivo aceptado); flujos propuestos citados; VBP (``id`` estable de segmento, PT)
      - Flujos propuestos citados; ``G-07``; contraejemplo VBP-08
-     - BR-55 (1), (2); UC-34 A5 (propuesto); hallazgos de inferencia §10.4 (equipos vinculados, NEW_CANDIDATE como necesidad)
+     - BR-55 (1), (2); UC-34 A5 (propuesto); hallazgos de inferencia §10.4 (equipos vinculados, NEW_CANDIDATE como necesidad); 1.4.2: hallazgos de ejecución entre dispositivos del agente ``linked-devices`` (OGAM y SmolChat-Android)
    * - Motivo del estado
      - Solo flujos alternativos propuestos le dan identidad estable
      - Solo flujos propuestos
@@ -2632,17 +2632,17 @@ El texto exacto de Q9 a Q17 se copia de la tabla anterior, que no cambia; Q18 es
    * - Casos de uso
      - UC-33 a UC-35, UC-37, UC-38 (paso 1 y precondiciones); UC-34 A5; UC-39
    * - Alternativas
-     - Conocer: (a) solo cuando la información sale del equipo; (b) siempre. Elegir: (c) el motor, como ya hacen los flujos aceptados; (d) también un equipo vinculado o un servidor propio. Registrar: (e) en la ejecución; (f) también visible en la procedencia del resultado
+     - Conocer: (a) solo cuando la información sale del equipo; (b) siempre. Elegir: (c) el motor, como ya hacen los flujos aceptados; (d) también un equipo vinculado o un servidor propio. Registrar: (e) en la ejecución; (f) también visible en la procedencia del resultado; (g) visible solo cuando no es esta instalación (alternativa intermedia propuesta por el agente ``linked-devices``)
    * - Evidencia existente
      - BR-55 (1): el dispositivo y el backend no forman parte de la especificación y se registran en la ejecución; paso 1 de los flujos básicos aceptados; hallazgos de inferencia de la 1.4.1 (§10.4, equipos vinculados)
    * - Evidencia nueva (1.4.2)
-     - Valores del §130 contrastados (§2.14): la importación y las actividades sin inferencia no son destinos; el servidor de SmolChat y la malla personal de OGAM los investiga el agente ``linked-devices`` de la misma ejecución
+     - Valores del §130 contrastados (§2.14): la importación y las actividades sin inferencia no son destinos. Hallazgos del agente ``linked-devices``: OGAM registra el equipo que ejecuta y el solicitante en la ejecución sincronizada de una tarea (pruebas del submódulo privado, no ejecutables); SmolChat-Android no registra destino ni cliente y sustituye en silencio el modelo pedido en su servidor (contraejemplo)
    * - Restricciones
      - Ningún destino obligatorio distinto de esta instalación; SUP-SEC01 (credenciales del proveedor); BR-49 no decide por sí misma local o remoto
    * - Consecuencias
      - Sí a (d): DC-28 y RC-39 se cualifican con un caso de uso; no: el proveedor externo queda como opción del motor y aviso de UC-34 A5
    * - Recomendación
-     - (a) para toda salida de información hacia un tercero, generalizando UC-34 A5; (c) ya vigente; (d) solo tras D-28 y un caso de uso; (e) ya vigente, (f) solo si se cualifica DC-21 (Q6)
+     - (a) para toda salida de información hacia un tercero, generalizando UC-34 A5; (c) ya vigente; (d) solo tras D-28 y un caso de uso; (e) ya vigente; (g) antes que (f), que solo procede si se cualifica DC-21 (Q6); nunca sustituir el destino o el modelo en silencio
    * - Actividades condicionadas
      - Regla de aviso previo de salida de información (propuesta a requisitos, 1.5.0); CAP-AI-05; equipos vinculados
    * - Autoridad de aprobación
@@ -2714,7 +2714,7 @@ El texto exacto de Q9 a Q17 se copia de la tabla anterior, que no cambia; Q18 es
    * - Evidencia existente
      - BR-32 (parte portable de la identidad de la petición); §2.10 (portabilidad insuficiente)
    * - Evidencia nueva (1.4.2)
-     - OGAM sincroniza documentos entre equipos emparejados con un identificador de sincronización distinto del local (hallazgo O-08 del agente ``retrieval``): una identidad portable es realizable
+     - OGAM sincroniza documentos entre equipos emparejados con un identificador de sincronización distinto del local (hallazgo O-08 del agente ``retrieval``): una identidad portable es realizable. Según el agente ``linked-devices``, 5 de los 7 escenarios del §54 de la instrucción 1.4.2 (consultar después, reproducir audio de otro equipo, recuperar lo sincronizado o importado, traducir sin repetir la inferencia fuera de la instalación, conservar transcripciones sin el modelo) dependen de esa identidad
    * - Restricciones
      - IN-04: la propiedad local no viaja con la identidad
    * - Consecuencias
