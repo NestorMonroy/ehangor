@@ -80,7 +80,7 @@ Qué se hace con cada autoridad afectada por la 1.1.1, sin sustituciones destruc
 
 .. document-disposition:start
 
-Archivos: **302**.
+Archivos: **304**.
 
 .. list-table::
    :header-rows: 1
@@ -132,8 +132,8 @@ Archivos: **302**.
      - 18
      - 2
    * - quality
-     - 38
-     - 13
+     - 40
+     - 15
      - 24
      - 1
    * - requirements
@@ -147,8 +147,8 @@ Archivos: **302**.
      - 14
      - 2
    * - **Total**
-     - **302**
-     - 102
+     - **304**
+     - 104
      - 184
      - 16
 
@@ -2206,7 +2206,7 @@ Archivos: **302**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.2 (§52–§54, §75–§80, §147): análisis estático del 2026-11-29, sin ejecución
      - —
-     - 5
+     - 7
      - 5
      - ``PRESERVE``
      - ``doc/knowledge-base/research/linked-device-execution-analysis.rst``
@@ -2234,7 +2234,7 @@ Archivos: **302**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.2 (§47–§51, §83–§84): análisis estático del 2026-11-29; solo se ejecutó el cálculo de SHA-256 de artefactos versionados de OGAM
      - —
-     - 5
+     - 7
      - 4
      - ``PRESERVE``
      - ``doc/knowledge-base/research/model-artifact-acquisition-analysis.rst``
@@ -2248,7 +2248,7 @@ Archivos: **302**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.2 (Parte V, §22–§31, §41, §56): análisis estático del 2026-11-29, sin ejecución
      - —
-     - 6
+     - 8
      - 0
      - ``PRESERVE``
      - ``doc/knowledge-base/research/model-residency-and-memory-analysis.rst``
@@ -2290,7 +2290,7 @@ Archivos: **302**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.2 (Partes IV, VI y X: §17–§21, §32–§36, §55–§57; §144–§145), 2026-11-29: análisis estático sin ejecución
      - —
-     - 6
+     - 7
      - 8
      - ``PRESERVE``
      - ``doc/knowledge-base/research/off-grid-ai-analysis.rst``
@@ -2332,7 +2332,7 @@ Archivos: **302**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.2 (§44–§46, §87, §91, §126): análisis estático y dos experimentos aislados fuera del repositorio
      - —
-     - 5
+     - 7
      - 6
      - ``PRESERVE``
      - ``doc/knowledge-base/research/search-and-retrieval-analysis.rst``
@@ -2346,7 +2346,7 @@ Archivos: **302**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.2 (Partes XI–XIII, §58–§74, y XVI, §88–§90), 2026-11-29: análisis estático y experimentos aislados fuera del repositorio, sin construcción Android
      - —
-     - 7
+     - 8
      - 6
      - ``PRESERVE``
      - ``doc/knowledge-base/research/smolchat-android-analysis.rst``
@@ -2360,7 +2360,7 @@ Archivos: **302**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.2 (Parte VII §37–§43, Parte XV §81–§82, Parte XIX §100–§105): investigación; todo lo propuesto es candidato
      - —
-     - 5
+     - 6
      - 4
      - ``PRESERVE``
      - ``doc/knowledge-base/research/speech-processing-analysis.rst``
@@ -2515,7 +2515,7 @@ Archivos: **302**.
      - Autoridad persistente
      - —
      - 11
-     - 59
+     - 66
      - ``MOVE``
      - ``doc/project-management/compliance-matrix.rst``
      - ``CONVERTED``
@@ -2529,7 +2529,7 @@ Archivos: **302**.
      - Establecido en la instrucción ehangor 1.0.0 (§58, §59 y §97); reconciliado en la 1.1.0 …
      - —
      - 12
-     - 47
+     - 51
      - ``MOVE``
      - ``doc/project-management/continuity-plan.rst``
      - ``CONVERTED``
@@ -3124,6 +3124,20 @@ Archivos: **302**.
      - Evidencia estructurada de la preparación del traslado (1.3.0 §57 a §62): se traslada sin convertir (§80)
      - —
      - Enlaces desde la estrategia documental resueltos
+   * - ``quality/experiments/model2vec-batch-order.json``
+     - Resultados en bruto de un experimento
+     - Evidencia
+     - JSON
+     - Nuevo en la instrucción ehangor 1.4.2 (§188): verificación por ejecución del orden de los lotes de Model2Vec de Sentence-Embeddings-Android, 2026-11-29
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/quality/experiments/model2vec-batch-order.json``
+     - ``NONE``
+     - Evidencia estructurada durable citada desde el análisis de búsqueda y recuperación (§7.3); sin pesos en Git
+     - Frecuencias dependientes de la planificación y de la carga de una VM compartida; módulo Rust ejecutado en Linux sin JNI ni Android
+     - Enlaces desde su documento resueltos
    * - ``quality/experiments/path-dependencies.json``
      - Consumidores de rutas documentales con forma, cambio necesario y traslado simulado (1.3.0 §59)
      - Evidencia
@@ -3152,6 +3166,20 @@ Archivos: **302**.
      - Evidencia estructurada; no se edita
      - Ninguno
      - Registro de ``compare_conversion --json``
+   * - ``quality/experiments/qwen3-asr-cpu-transcription.json``
+     - Resultados en bruto de un experimento
+     - Evidencia
+     - JSON
+     - Nuevo en la instrucción ehangor 1.4.2 (§188, actividad pendiente de §102–§104): transcripción aislada con Qwen3-ASR 0.6B en llama.cpp sobre CPU de Linux (inglés y español), 2026-11-29
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/quality/experiments/qwen3-asr-cpu-transcription.json``
+     - ``NONE``
+     - Evidencia estructurada durable citada desde el análisis del procesamiento de voz (§11.8); sin pesos ni audio en Git
+     - Entorno de una sola VM compartida; llama-server en lugar de llama.rn; no describe un dispositivo móvil
+     - Enlaces desde su documento resueltos
    * - ``quality/experiments/requirements-qualification-linux.json``
      - Resultados en bruto de un experimento
      - Evidencia

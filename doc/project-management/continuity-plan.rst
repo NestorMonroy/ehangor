@@ -5,7 +5,7 @@ Plan de continuidad
 ===================
 
 :Responsabilidad: preservar la planificación y el trabajo pendiente tras la transición a ehangor, y proponer la siguiente fase sin iniciarla.
-:Estado: establecido en la instrucción ehangor 1.0.0 (§58, §59 y §97); reconciliado en la 1.1.0 (§63 a §68) en los §6 a §8, en la 1.1.1 (§84 a §89) en el §9, y en la 1.2.0 (§106, §110 a §113) en el §10, el 2026-11-27. **E3 no se ha iniciado; la campaña final de Windows y la implementación móvil tampoco.** La propuesta del §5 sigue vigente y el §6 la ordena dentro de la secuencia candidata.
+:Estado: establecido en la instrucción ehangor 1.0.0 (§58, §59 y §97); continuidad de la 1.4.0 en el §13, de la 1.4.1 en el §14 y de la 1.4.2 en el §15; reconciliado en la 1.1.0 (§63 a §68) en los §6 a §8, en la 1.1.1 (§84 a §89) en el §9, y en la 1.2.0 (§106, §110 a §113) en el §10, el 2026-11-27. **E3 no se ha iniciado; la campaña final de Windows y la implementación móvil tampoco.** La propuesta del §5 sigue vigente y el §6 la ordena dentro de la secuencia candidata.
 
 .. _project-management-continuity-plan-1-planificacion-preservada-59:
 
@@ -1245,7 +1245,7 @@ Cada decisión D141-01 a D141-09 del :ref:`§14.2 <project-management-continuity
      - Ninguna (SUP-P10 sigue propuesto)
      - Criterios, corpus y condiciones por actividad
      - Amplía con la metodología del análisis de cualificación (§15 a §24); sin umbrales
-     - Preparada; pendiente de aprobación; campaña ASR pendiente de integración
+     - Preparada; pendiente de aprobación; campaña ASR y Qwen3-ASR integradas después (voz, §11 y §11.8)
    * - D141-08 Modelo conceptual
      - Q11 en parte (BR-55 (4); BR-53 y D-22) y Q13 en parte (BR-55 (1); flujos básicos aceptados de UC-33 a UC-35, UC-37 y UC-38)
      - El resto de Q9 a Q18, una a una
@@ -1586,7 +1586,7 @@ Licencias consultadas el 2026-11-29 en la API de Hugging Face (ficha de cada rev
    * - 16. Autoridad de aprobación
      - Responsable; el nombre normativo del veredicto, el responsable de SUP-P10
 
-**Pendiente de integración:** los resultados de la campaña ASR de la 1.4.2 (agente ``speech``; autoridad prevista :doc:`procesamiento de voz </knowledge-base/research/speech-processing-analysis>`) no están en la rama de integración al preparar esta decisión. Cuando se integren, se contrastan con la unidad del §15 y las reglas del §22 del análisis de cualificación; hasta entonces toda unidad de ASR distinta de las del experimento de la 1.4.1 es ``UNVERIFIED`` y esta preparación no cambia.
+**Integración posterior (coordinación):** la campaña ASR de la 1.4.2 (24 combinaciones con tres repeticiones) y la ejecución de Qwen3-ASR en CPU están integradas en :doc:`procesamiento de voz </knowledge-base/research/speech-processing-analysis>`, §11 y §11.8; todas quedan ``EXECUTABLE_NOT_QUALIFIED``. Para esta decisión aportan que los criterios de aceptación de la transcripción de archivos necesitan, además del WER, la continuidad entre segmentos y la cobertura temporal, porque decodificar un archivo largo entero falla en silencio en varias combinaciones; y que el corpus español disponible (83 s y 310 s de lectura) no basta para generalizar. La recomendación no cambia.
 
 **D141-08 — Modelo conceptual (§141)**
 
@@ -2103,3 +2103,87 @@ Control de cobertura de los 75 grupos de la instrucción. No son agentes, docume
      - Frontera de continuidad
      - §15.2 a §15.4 de este plan
      - Cubierto
+
+.. _project-management-continuity-plan-15-6-poblaciones-vigentes:
+
+15.6 Poblaciones vigentes frente a los antecedentes (1.4.2, §8)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Reconstruidas desde sus autoridades al cerrar la 1.4.2. Una referencia no es un repositorio, un repositorio no es una revisión, una investigación no es un documento, un hallazgo no es un requisito, un candidato no está aprobado y un modelo ejecutado no está cualificado. Los commits, las fusiones y los archivos de la ejecución están en el registro de ejecuciones, RUN-1.4.2.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Población
+     - Antecedente (1.4.1)
+     - Vigente
+     - Lectura
+   * - Referencias registradas
+     - 87
+     - 121
+     - 34 nuevas: 26 corpus registrados por su licencia, 5 repositorios adquiridos y 3 identificadas sin copia (:doc:`inventario </knowledge-base/research/reference-inventory>`)
+   * - Repositorios registrados
+     - 73
+     - 80
+     - Inventario
+   * - Revisiones Git registradas
+     - 76
+     - 85
+     - Commits de código; además, 49 revisiones de Hugging Face y 3 versiones sin Git
+   * - Productos de investigación
+     - 65
+     - 72
+     - Inventario
+   * - Aplicaciones de IA investigadas
+     - 22
+     - 22
+     - OGAM y SmolChat ya estaban entre las 22; la 1.4.2 las investiga en profundidad sin añadir aplicaciones
+   * - Familias de modelos
+     - 11
+     - 11
+     - Tabla del §3 de la :doc:`inferencia en dispositivo </knowledge-base/research/on-device-inference-analysis>` sin cambios; Moonshine, Zipformer y Parakeet se investigan y ejecutan en :doc:`voz </knowledge-base/research/speech-processing-analysis>`, §10 y §11, sin ampliar esa tabla
+   * - Runtimes investigados
+     - 11
+     - 11
+     - Misma tabla; sherpa-onnx y el runtime de Moonshine se usan en la campaña de voz sin registrarse como runtimes nuevos de la tabla
+   * - Candidatos funcionales evaluados
+     - 56
+     - 56
+     - Disposiciones sin cambio (29 / 19 / 3 / 5) y siete clases de cobertura (:doc:`trazabilidad </requirements/traceability>`, §13)
+   * - Necesidades
+     - 13
+     - 13
+     - Sin cambios
+   * - Conceptos con contrato
+     - 28
+     - 28
+     - 20 cualificados y 8 candidatos; ningún cambio de estado
+   * - Relaciones conceptuales
+     - 39
+     - 39
+     - Sin cambios
+   * - Cardinalidades pendientes
+     - 10
+     - 10
+     - Sin cambios
+   * - Invariantes
+     - 16
+     - 16
+     - Sin cambios
+   * - Modelos de estados
+     - 4
+     - 4
+     - Sin cambios
+   * - Preguntas abiertas del dominio
+     - 17
+     - 18
+     - Q18 nueva (revisiones de segmentos frente a BR-55); Q11 y Q13 resueltas solo en parte
+   * - Obligaciones acumuladas
+     - 982
+     - 1086
+     - 104 de la 1.4.2 (:doc:`matriz de cumplimiento </project-management/compliance-matrix>`)
+   * - Obligaciones de la 1.4.1
+     - 136
+     - 136
+     - 124 ``SATISFIED``, 9 ``NOT_VERIFIED``, 2 ``PARTIAL`` y 1 ``NONCOMPLIANT`` tras asentar la publicación de la 1.4.1

@@ -291,10 +291,10 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Planificación
      - 45
      - 45
-     - 41
+     - 44
      - 0
      - 1
-     - 3
+     - 0
      - ``NONCOMPLIANT``
    * - Procedencia
      - 1
@@ -379,19 +379,19 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Reconciliación de instrucciones
      - 54
      - 54
-     - 50
-     - 4
+     - 51
+     - 3
      - 0
      - 0
      - ``PARTIAL``
    * - Investigación externa
      - 120
      - 120
-     - 112
-     - 2
+     - 114
+     - 1
      - 0
-     - 6
-     - ``PENDING``
+     - 5
+     - ``NOT_VERIFIED``
    * - Normativa de referencia
      - 2
      - 2
@@ -593,18 +593,18 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - 1.4.2
      - 104
-     - 77
-     - 2
-     - 18
+     - 83
+     - 0
+     - 14
      - 0
      - 7
      - 0
      - 0
    * - Total
      - 1086
-     - 961
-     - 29
-     - 19
+     - 967
+     - 27
+     - 15
      - 1
      - 70
      - 6
@@ -625,9 +625,9 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - ``NOT_APPLICABLE``
    * - Vigente sin cambios
      - 1074
-     - 953
-     - 29
-     - 19
+     - 959
+     - 27
+     - 15
      - 1
      - 67
      - 5
@@ -693,18 +693,18 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - Implícitos, uno por obligación (1055 obligaciones)
      - 1055
-     - 951
-     - 9
-     - 19
+     - 957
+     - 7
+     - 15
      - 1
      - 70
      - 5
      - 0
    * - Total
      - 1130
-     - 1000
-     - 13
-     - 40
+     - 1006
+     - 11
+     - 36
      - 1
      - 70
      - 6
@@ -8651,9 +8651,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Actividad
      - Reconstruir las poblaciones vigentes desde sus autoridades sin imponer las declaradas de la 1.4.1 y sin confundir referencia con repositorio, repositorio con revisión, investigación con documento, hallazgo con requisito, candidato con aprobado ni modelo instalado con cualificado
      - Reconciliación de instrucciones
-     - ``PARTIAL``
-     - Dominio: :doc:`modelo conceptual </analysis/domain-model>`, §11 (28 conceptos, 39 relaciones, 10 cardinalidades pendientes, 16 invariantes, 4 modelos de estados; 18 preguntas frente a 17, por Q18 nueva); candidatos: :doc:`trazabilidad </requirements/traceability>`, §13 (56, con siete clases de cobertura); necesidades: 13 sin cambio; obligaciones: 982 acumuladas y 136 de la 1.4.1 (§5.1); 22 aplicaciones y la comparación integral (:doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`, §14); verificador de requisitos sin cambios de población (I142-05)
-     - Pendiente de la instrucción actual: las poblaciones de referencias, repositorios y revisiones (87, 73 y 76 declaradas) las reconstruye el inventario, en curso en el frente de inventario y no integrado en ``dd03102`` (I142-14); los commits incorporados, de integración y archivos modificados se cuentan al cierre (I142-174)
+     - ``SATISFIED``
+     - :doc:`plan de continuidad </project-management/continuity-plan>`, §15.6: las 18 poblaciones del §8 reconstruidas desde sus autoridades con su lectura (referencias 87→121, repositorios 73→80, revisiones 76→85 commits más 49 de Hugging Face, productos 65→72; preguntas 17→18; obligaciones 982→1086), distinguiendo referencia, repositorio, revisión, investigación, hallazgo, candidato y modelo ejecutado frente a cualificado
+     - —
    * - I142-09
      - 1.4.2, §9
      - Actividad
@@ -8683,9 +8683,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Actividad
      - Recuperar las referencias locales de ``/tmp/`` (incluidas las de la 1.4.1: VoiceBlueprintPro, Electron Cash, ``/tmp/ref141`` y las enumeradas) con su identidad por Git y el inventario vigente, sin presuponer nombres de directorio ni eliminar clones, revisiones o modificaciones desconocidas
      - Investigación externa
-     - ``PARTIAL``
-     - Identidades verificadas por Git y citadas en las investigaciones: OGAM ``25ed01f`` con su árbol (:doc:`Off Grid AI </knowledge-base/research/off-grid-ai-analysis>`, §1); SmolChat-Android ``af1ad0a`` con su árbol y los commits fijados de sus submódulos (:doc:`SmolChat-Android </knowledge-base/research/smolchat-android-analysis>`, §1); whisper.cpp ``79b1191``, Moonshine y sherpa-onnx (:doc:`procesamiento de voz </knowledge-base/research/speech-processing-analysis>`, §2); ``opal-mediaplayer`` (:doc:`reproducción multilingüe </knowledge-base/research/multimedia-playback-analysis>`, §14.9)
-     - Pendiente de la instrucción actual: la reconciliación con el inventario vigente la integra el frente de inventario, no integrada en ``dd03102`` (I142-14)
+     - ``SATISFIED``
+     - :doc:`inventario de referencias </knowledge-base/research/reference-inventory>` (``0712c41``, ``6a7934f``): cada fila comprobada contra su clon (commit, árbol, URL, árbol de trabajo limpio) sin discrepancias; referencias de la 1.4.1 recuperadas por identidad Git; clones y revisiones históricas conservados
+     - —
    * - I142-13a
      - 1.4.2, §13
      - Obligación
@@ -8707,9 +8707,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Entregable
      - Inventario de referencias actualizado con los campos del §14 (identidad, URL, commit completo, árbol cuando proceda, rama, versión, fecha, licencia, submódulos, dependencias, disponibilidad, investigaciones, hallazgos, aplicabilidad, restricciones, disposición y evidencia), sin confundir el SHA de un árbol con el de un commit
      - Investigación externa
-     - ``PENDING``
-     - En ``dd03102``: las investigaciones registran por separado commit y árbol (OGAM ``25ed01f`` y árbol ``4a7b299e``, que la instrucción llama «árbol»: :doc:`Off Grid AI </knowledge-base/research/off-grid-ai-analysis>`, §1; SmolChat ``af1ad0a`` y árbol ``b7d2e3c1``: :doc:`SmolChat-Android </knowledge-base/research/smolchat-android-analysis>`, §1) y los frentes entregaron sus filas de inventario como propuesta; el :doc:`inventario </knowledge-base/research/reference-inventory>` no cambia en ``3a96c90..dd03102``
-     - Pendiente de la instrucción actual: lo integra el frente de inventario en paralelo; se evalúa campo por campo sobre el inventario integrado
+     - ``SATISFIED``
+     - :doc:`inventario de referencias </knowledge-base/research/reference-inventory>`: 121 referencias en siete clases con los veinte campos; commit y árbol registrados por separado (OGAM ``25ed01f`` / ``4a7b299e``; SmolChat ``af1ad0a`` / ``b7d2e3c1``); licencias por componente (§144) y modalidades de reutilización (§145); métricas inicial y final reconciliadas (19 + 18 + 68 + 16 = 121)
+     - —
    * - I142-16
      - 1.4.2, §16
      - Obligación
@@ -9235,9 +9235,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Obligación
      - Cobertura individual de los 75 grupos temáticos (bloques A a F) con su disposición, sin que representen agentes, documentos ni tareas obligatorias
      - Planificación
-     - ``PENDING``
-     - En ``dd03102``: cada grupo de los bloques B a E tiene una sección de investigación o autoridad con su apartado de la instrucción (I142-17 a I142-143); los de recuperación y consolidación dependen del cierre
-     - Pendiente de la instrucción actual: la tabla de cobertura de los 75 grupos con su autoridad y disposición la consolida la coordinación al cierre en el plan de continuidad (como §14.5 para la 1.4.1)
+     - ``SATISFIED``
+     - :doc:`plan de continuidad </project-management/continuity-plan>`, §15.5: los 75 grupos (A a BW) con autoridad y disposición; ninguno sin autoridad; cuatro remiten al cierre (BQ, BT, BU, BV)
+     - —
    * - I142-157
      - 1.4.2, §157
      - Restricción
@@ -9387,9 +9387,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Actividad
      - Identificar la frontera concreta para la reconciliación semántica de requisitos (necesidades, capacidades, UC, requisitos, reglas, SUP, conceptos, relaciones, cardinalidades, invariantes, preguntas, decisiones, criterios, restricciones, evidencia, alternativas y actividades independientes) con conocimiento suficiente para que otro responsable continúe sin el contexto de un agente
      - Planificación
-     - ``PENDING``
-     - En ``dd03102``: insumos en :doc:`trazabilidad </requirements/traceability>`, §13.4, :doc:`modelo conceptual </analysis/domain-model>`, §9 y §11, :doc:`inferencia local </knowledge-base/research/on-device-inference-analysis>`, §19 y :doc:`plan de continuidad </project-management/continuity-plan>`, §15.1
-     - Pendiente de la instrucción actual: la frontera la completa la coordinación al cierre en el plan de continuidad, §15
+     - ``SATISFIED``
+     - :doc:`plan de continuidad </project-management/continuity-plan>`, §15.2 (frontera) y §15.4 (preparación para la 1.5.0: necesidades, capacidades, casos de uso, requisitos y reglas, conceptos, relaciones, cardinalidades, invariantes, preguntas, decisiones, criterios, restricciones, evidencia, alternativas y actividades independientes) con su determinación; la 1.5.0 no se inicia
+     - —
    * - I142-187b
      - 1.4.2, §187
      - Restricción
@@ -9403,9 +9403,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Actividad
      - Clasificar los pendientes (decisión, hardware, acceso externo, cualificación, reconciliación semántica, arquitectura posterior, no aplicable, resoluble ahora) y ejecutar lo resoluble antes de finalizar, sin transferir actividades ejecutables
      - Planificación
-     - ``PENDING``
+     - ``SATISFIED``
+     - :doc:`plan de continuidad </project-management/continuity-plan>`, §15.3: pendientes clasificados en las ocho clases del §188; lo que podía resolverse se ejecutó en la instrucción (Qwen3-ASR en CPU y orden de Model2Vec, ``ws/experiments``)
      - —
-     - Pendiente de la instrucción actual: clasificación al cierre en el plan de continuidad, §15
    * - I142-190
      - 1.4.2, §190
      - Entregable
