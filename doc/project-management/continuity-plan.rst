@@ -1671,3 +1671,435 @@ Licencias consultadas el 2026-11-29 en la API de Hugging Face (ficha de cada rev
      - Responsable
 
 **Actividades condicionadas por estas decisiones (sin cambio de estado):** requisitos y casos de uso de C19 y Q17 (D141-01); FR de UC-36 A6 y elección de codificador para quemar (D141-02); diseño de la incrustación y perfiles con ``--embed-subs`` (D141-03); organización de repositorios y selección de runtimes (D141-04); FR de UC-37, UC-38 y UC-43 y motores de voz (D141-05); catálogo de UC-39 y lista de candidatos de cualificación (D141-06); selección de modelos y veredictos favorables (D141-07); reconciliación de UC-33 a UC-40 y estado de DC-26 a DC-28 (D141-08). D141-09 no condiciona ninguna. Ninguna detiene las actividades independientes de la investigación.
+
+.. _project-management-continuity-plan-15-2-frontera-de-continuacion:
+
+15.2 Frontera de continuación
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Aspecto
+     - Estado al cerrar la 1.4.2
+     - Autoridad
+   * - Hecho
+     - Investigación diferencial y evaluada de Off Grid AI (plataforma, paquetes privados, escritorio, construcción, enrutamiento, aceleración, Engine Packs, pruebas, CI, licencias), de su residencia de modelos y presupuesto de memoria (cadena real del lock FIFO, presión de memoria, Native Lane), de la adquisición de modelos y artefactos (OGAM, SmolChat, PocketPal frente a ehangor), de SmolChat-Android (construcción nativa, ABI e ISA, variantes, Vulkan, JNI, contratos, GGUF, ciclo de vida, benchmarks), de la ejecución entre dispositivos (Personal Mesh, servidor Ktor y su seguridad, servicios en primer plano, teléfono como proveedor), de la búsqueda y recuperación (base de conocimiento, embeddings, reconstrucción de índices, búsqueda textual con marcas de tiempo) y del procesamiento de voz (ASR y TTS, Moonshine, *fallback*, campaña comparativa en CPU de 24 combinaciones); matriz diferencial de 19 responsabilidades con la disposición del ciclo de vida de modelos reconsiderada; metodología de cualificación con la unidad de 16 dimensiones, corpus diferenciados y reglas de veredicto; reproducción multilingüe por niveles A, B y C y escenario de 12 pasos; interpretaciones del motor único y matriz de construcción; Task de SmolChat como perfil reutilizable; Q9 a Q18 y D141-01 a D141-09 preparadas; inventario de 121 referencias con licencias por componente; riesgos R-54 a R-58
+     - Investigaciones de la :doc:`base de conocimiento </knowledge-base/index>`; :doc:`inferencia en dispositivo </knowledge-base/research/on-device-inference-analysis>`, §19; :doc:`cualificación </knowledge-base/research/inference-qualification-analysis>`, §15 a §24; :doc:`modelo conceptual </analysis/domain-model>`, §9 y §11; §15.1; :doc:`inventario </knowledge-base/research/reference-inventory>`; :doc:`lista de riesgos </project-management/risk-list>`
+   * - Pendiente
+     - Ningún modelo cualificado: todos los veredictos son ``EXECUTABLE_NOT_QUALIFIED`` mientras D141-07 siga sin decidir; código privado de OGAM no inspeccionable (``shared`` con ``@offgrid/models``, ``@offgrid/rag`` y ``@offgrid/sync``; submódulo ``pro`` con los motores de TTS); nada construido ni ejecutado en Android, iOS o Windows nativo (sin SDK ni NDK, sin dispositivo); pruebas de las referencias inspeccionadas, no ejecutadas; sin corpus técnico inglés–español con licencia verificada; sin experimento de traducción
+     - §15.3
+   * - Bloqueos
+     - Los heredados: borrado de ramas remotas integradas (sin permiso efectivo) y protección de ramas (DN-09)
+     - :doc:`Registro de ramas </project-management/repository-branches>`, §7
+   * - Decisiones del Responsable
+     - D141-01 a D141-09 (preparadas de nuevo en el §15.1), Q9 a Q18 (D141-08) y las heredadas del §13.1
+     - §15.1
+   * - Expresamente diferido
+     - Implementación de residencia, admisión de recursos, enrutamiento, runtimes, servidores de inferencia, aplicaciones móviles, sincronización y motor de flujos; selección de lenguaje, runtime o modelos; diseño de componentes; la 1.5.0
+     - Instrucción 1.4.2, §5
+   * - Condiciones para reanudar
+     - Las del §13.1. Las referencias y los experimentos viven fuera del repositorio: cada investigación registra URL, commit, árbol, licencia, rutas, líneas y SHA-256 para volver a obtenerlos; los experimentos se reproducen con el procedimiento y la evidencia de ``doc/quality/experiments/``
+     - :doc:`Inventario </knowledge-base/research/reference-inventory>`; investigaciones, apartados de método y de limitaciones
+
+.. _project-management-continuity-plan-15-3-clasificacion-de-los-pendientes:
+
+15.3 Clasificación de los pendientes (1.4.2, §188)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Clasificación
+     - Pendientes
+     - Tratamiento
+   * - Requiere decisión del Responsable
+     - D141-01 a D141-09; Q9 a Q18 (Q11 y Q13 resueltas en parte por reglas vigentes); D-25 a D-28
+     - Alternativas y recomendación preparadas en el §15.1 y en el :doc:`modelo conceptual </analysis/domain-model>`, §9
+   * - Requiere hardware
+     - Carreras del ciclo de vida nativo de SmolChat y su límite de ``mlock``; alineación de páginas de 16 KB y dependencia de ``libvulkan.so``; presión de memoria de OGAM en Android e iOS; calidad de Hexagon y QNN; mediciones de memoria y energía en dispositivo
+     - Procedimientos y condiciones preservados en :doc:`SmolChat </knowledge-base/research/smolchat-android-analysis>`, §23 y §24, :doc:`residencia y memoria </knowledge-base/research/model-residency-and-memory-analysis>`, §14, y :doc:`OGAM </knowledge-base/research/off-grid-ai-analysis>`, §16
+   * - Requiere acceso externo
+     - Repositorios privados ``off-grid-ai/shared`` y ``off-grid-ai/mobile-pro``; código fuente de ONNX Runtime; API de GitHub (403); licencias ``UNVERIFIED`` de seis corpus; licencia original de ACL 60/60
+     - Restricción preservada en el inventario y en cada investigación; no se intenta acceder a lo privado
+   * - Requiere cualificación adicional
+     - Criterios de aceptación por actividad (D141-07); Whisper small y large-v3-turbo, Moonshine small-streaming-es y Parakeet 110M sin ejecutar; corpus técnico propio; experimento de traducción técnica; tiempos en máquina sin contención
+     - Experimentos identificados en :doc:`voz </knowledge-base/research/speech-processing-analysis>`, §11.6 y §16, y en :doc:`cualificación </knowledge-base/research/inference-qualification-analysis>`, §18, §19 y §24
+   * - Requiere reconciliación semántica (1.5.0)
+     - UC-18 A10 y los flujos de procesar una colección y de traducir sin transcripción previa; UC-33 (temporizada, importar), UC-34 (exportar), UC-36 A6, UC-38 (voces); BR-53 frente a la incrustación con reemplazo; BR-55 frente a las revisiones de segmentos (Q18); aviso previo antes de que un dato salga hacia un tercero; SUP-P10 y DV-17; señalamientos sobre BR-46 y el diseño §18.4; los 12 candidatos cubiertos solo por flujos propuestos
+     - Se transfieren a la 1.5.0 con la evidencia de :doc:`trazabilidad </requirements/traceability>`, §13, y :doc:`capacidades </analysis/capabilities>`, §15
+   * - Corresponde a arquitectura posterior
+     - Contratos de residencia y expulsión, admisión con presupuesto y co-residencia, ciclo de vida del contexto nativo y serialización de operaciones nativas, selección de backend, sustitución de modelo y dónde vive un runtime de inferencia en escritorio
+     - Diferidos con su justificación en :doc:`inferencia en dispositivo </knowledge-base/research/on-device-inference-analysis>`, §19.5 y §19.6; ninguno justifica una segunda cola ni un segundo sistema de trabajos
+   * - No aplicable
+     - Clasificador de intención por LLM; identidad de equipos por asiento de licencia; modelos y binarios en Git; SmolVectorDB; Segment-Anything y Depth-Anything; Model Pinning como mecanismo
+     - Fundamento en el apartado «No aplicable» de cada investigación
+   * - Puede resolverse actualmente
+     - Qwen3-ASR en CPU y la confirmación por ejecución del orden de resultados de Model2Vec
+     - Ejecutados en esta instrucción por el frente de experimentos (RUN-1.4.2)
+
+.. _project-management-continuity-plan-15-4-preparacion-para-la-1-5-0:
+
+15.4 Preparación para la 1.5.0 (1.4.2, §187)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Elemento
+     - Estado
+     - Autoridad
+   * - Necesidades vigentes
+     - NEED-01 a NEED-13; NEED-04 a NEED-07 y NEED-13 declaradas por el Responsable y sin validar con usuarios externos
+     - :doc:`Interesados y necesidades </business/stakeholders-and-needs>`
+   * - Capacidades
+     - C01 a C19 (C19 candidata, vinculada a NEED-13); perfil de procesamiento reutilizable como patrón de configuración, sin capacidad nueva
+     - :doc:`Capacidades </analysis/capabilities>`, §12 a §15
+   * - Casos de uso afectados
+     - UC-18 A10, UC-33 a UC-40, UC-22 y UC-23 (resultados portables, Q15)
+     - :doc:`Trazabilidad </requirements/traceability>`, §13; :doc:`ejecución vinculada </knowledge-base/research/linked-device-execution-analysis>`, §10
+   * - Requisitos y reglas
+     - Sin FR, BR ni SUP nuevos; afectados BR-46, BR-52, BR-53, BR-55 y SUP-P10
+     - §15.3
+   * - Conceptos, relaciones, cardinalidades e invariantes
+     - 28 conceptos (20 cualificados, 8 candidatos), 39 relaciones, 10 cardinalidades pendientes, 16 invariantes; Workflow y Attempt siguen descartados
+     - :doc:`Modelo conceptual </analysis/domain-model>`, §11
+   * - Preguntas pendientes y decisiones reservadas
+     - Q9 a Q18; D141-01 a D141-09; D-25 a D-28
+     - §15.1
+   * - Criterios de aceptación
+     - Unidad de cualificación de 16 dimensiones y reglas de veredicto definidas; criterios por actividad pendientes (D141-07)
+     - :doc:`Cualificación </knowledge-base/research/inference-qualification-analysis>`, §15 y §22
+   * - Restricciones
+     - Licencias no comerciales por revisión (NLLB, Sortformer v1, OmniVoice, Moonshine no *streaming* no inglés); servicios en primer plano limitados; código privado de OGAM; libVLC 4 no estable en todas las plataformas
+     - :doc:`Inventario </knowledge-base/research/reference-inventory>`, licencias y modalidades; :doc:`lista de riesgos </project-management/risk-list>`
+   * - Evidencia
+     - Siete investigaciones nuevas y seis ampliadas; experimentos con evidencia estructurada en ``doc/quality/experiments/``
+     - :doc:`Base de conocimiento </knowledge-base/index>`
+   * - Alternativas tecnológicas
+     - Siete alternativas de integración de inferencia evaluadas sin selección; ASR con varias combinaciones ejecutables en CPU
+     - :doc:`Multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §16.5; :doc:`voz </knowledge-base/research/speech-processing-analysis>`, §11
+   * - Actividades independientes
+     - Las de la clasificación «Requiere cualificación adicional» que no dependen de D141-07 (experimentos de ASR pendientes, tiempos sin contención), el corpus técnico propio en cuanto el Responsable fije sus condiciones, y la lectura de ONNX Runtime cuando sea accesible
+     - §15.3
+
+**Determinación:** la frontera de la reconciliación semántica de la 1.5.0 queda localizada: cada caso de uso, regla y pregunta afectada tiene evidencia y autoridad, y no hace falta repetir la investigación. Se mantienen las determinaciones de los §13.2 y §14.3. **No se inicia la 1.5.0.**
+
+.. _project-management-continuity-plan-15-5-cobertura-de-los-grupos-tematicos:
+
+15.5 Cobertura de los grupos temáticos (1.4.2, §156)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Control de cobertura de los 75 grupos de la instrucción. No son agentes, documentos ni tareas: cada grupo remite a la autoridad que lo trata. «Con restricción» indica una limitación registrada en esa autoridad; «pendiente» remite a una decisión del §15.1 o al cierre.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Grupo
+     - Responsabilidad
+     - Autoridad
+     - Disposición
+   * - A
+     - Recuperación Git
+     - RUN-1.4.2, configuración inicial
+     - Cubierto
+   * - B
+     - Obligaciones
+     - Matriz de cumplimiento, I141 reconciliadas (``24ef86f``) e I142
+     - Cubierto
+   * - C
+     - Autoridades
+     - RUN-1.4.2; cada investigación, apartado diferencial respecto de la 1.4.1
+     - Cubierto
+   * - D
+     - Referencias locales
+     - :doc:`inventario </knowledge-base/research/reference-inventory>`
+     - Cubierto
+   * - E
+     - OGAM: identidad y organización
+     - :doc:`OGAM </knowledge-base/research/off-grid-ai-analysis>`, §1 y §2
+     - Cubierto (``25ed01f`` es un commit; su árbol es ``4a7b299``)
+   * - F
+     - Paquetes compartidos
+     - :doc:`OGAM </knowledge-base/research/off-grid-ai-analysis>`, §3
+     - Cubierto con restricción (doce paquetes en el repositorio privado ``shared``, AGPL-3.0-only)
+   * - G
+     - Construcción y dependencias privadas
+     - :doc:`OGAM </knowledge-base/research/off-grid-ai-analysis>`, §4 y §5
+     - Cubierto con restricción (sin construcción pública independiente)
+   * - H
+     - Model Residency
+     - :doc:`residencia y memoria </knowledge-base/research/model-residency-and-memory-analysis>`, §2 y §3
+     - Cubierto con restricción (política en ``@offgrid/models``, privado)
+   * - I
+     - Memory Budget
+     - :doc:`residencia y memoria </knowledge-base/research/model-residency-and-memory-analysis>`, §4 y §5
+     - Cubierto
+   * - J
+     - Model Eviction y Pinning
+     - :doc:`residencia y memoria </knowledge-base/research/model-residency-and-memory-analysis>`, §7
+     - Cubierto
+   * - K
+     - Co-residency
+     - :doc:`residencia y memoria </knowledge-base/research/model-residency-and-memory-analysis>`, §8
+     - Cubierto
+   * - L
+     - Memory Pressure
+     - :doc:`residencia y memoria </knowledge-base/research/model-residency-and-memory-analysis>`, §10
+     - Cubierto con restricción (Android sin ``onTrimMemory`` verificable)
+   * - M
+     - Concurrencia
+     - :doc:`residencia y memoria </knowledge-base/research/model-residency-and-memory-analysis>`, §9
+     - Cubierto
+   * - N
+     - Model Routing
+     - :doc:`OGAM </knowledge-base/research/off-grid-ai-analysis>`, §6
+     - Cubierto
+   * - O
+     - Hardware Acceleration
+     - :doc:`OGAM </knowledge-base/research/off-grid-ai-analysis>`, §7 a §9
+     - Cubierto
+   * - P
+     - Engine Packs
+     - :doc:`OGAM </knowledge-base/research/off-grid-ai-analysis>`, §10
+     - Cubierto
+   * - Q
+     - Whisper y Qwen3-ASR
+     - :doc:`voz </knowledge-base/research/speech-processing-analysis>`, §3
+     - Cubierto; Qwen3-ASR sin ejecutar
+   * - R
+     - Native Lane
+     - :doc:`residencia y memoria </knowledge-base/research/model-residency-and-memory-analysis>`, §11; :doc:`voz </knowledge-base/research/speech-processing-analysis>`, §3.5
+     - Cubierto
+   * - S
+     - TTS
+     - :doc:`voz </knowledge-base/research/speech-processing-analysis>`, §4 y §5
+     - Cubierto con restricción (motores en ``pro``, privado)
+   * - T
+     - Descargas
+     - :doc:`adquisición de modelos </knowledge-base/research/model-artifact-acquisition-analysis>`, §2 y §3
+     - Cubierto
+   * - U
+     - Model Artifact Group
+     - :doc:`adquisición de modelos </knowledge-base/research/model-artifact-acquisition-analysis>`, §4
+     - Cubierto
+   * - V
+     - Embeddings y RAG
+     - :doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, §3 a §5 y §10
+     - Cubierto con restricción (``@offgrid/rag``, privado)
+   * - W
+     - Personal Mesh
+     - :doc:`ejecución vinculada </knowledge-base/research/linked-device-execution-analysis>`, §2 y §3
+     - Cubierto con restricción (emparejamiento y claves en código privado)
+   * - X
+     - Pruebas y CI
+     - :doc:`OGAM </knowledge-base/research/off-grid-ai-analysis>`, §11 y §12; :doc:`residencia y memoria </knowledge-base/research/model-residency-and-memory-analysis>`, §2.6
+     - Cubierto (pruebas inspeccionadas, no ejecutadas)
+   * - Y
+     - SmolChat: identidad y módulos
+     - :doc:`SmolChat </knowledge-base/research/smolchat-android-analysis>`, §1 y §2
+     - Cubierto
+   * - Z
+     - Construcción AAR
+     - :doc:`SmolChat </knowledge-base/research/smolchat-android-analysis>`, §3 y §4
+     - Cubierto con restricción (sin SDK ni NDK: AAR no construido)
+   * - AA
+     - Android NDK y CMake
+     - :doc:`SmolChat </knowledge-base/research/smolchat-android-analysis>`, §5 y §6
+     - Cubierto
+   * - AB
+     - ABI e ISA
+     - :doc:`SmolChat </knowledge-base/research/smolchat-android-analysis>`, §7 y §8
+     - Cubierto
+   * - AC
+     - Selección de bibliotecas
+     - :doc:`SmolChat </knowledge-base/research/smolchat-android-analysis>`, §8 y §9
+     - Cubierto
+   * - AD
+     - JNI
+     - :doc:`SmolChat </knowledge-base/research/smolchat-android-analysis>`, §11 y §17
+     - Cubierto
+   * - AE
+     - Contratos de inferencia
+     - :doc:`SmolChat </knowledge-base/research/smolchat-android-analysis>`, §12 y §13
+     - Cubierto
+   * - AF
+     - GGUFReader
+     - :doc:`SmolChat </knowledge-base/research/smolchat-android-analysis>`, §14
+     - Cubierto (ejecutado en el anfitrión)
+   * - AG
+     - Ciclo de vida
+     - :doc:`SmolChat </knowledge-base/research/smolchat-android-analysis>`, §15 y §16
+     - Cubierto
+   * - AH
+     - Vulkan
+     - :doc:`SmolChat </knowledge-base/research/smolchat-android-analysis>`, §10
+     - Cubierto
+   * - AI
+     - Servidor Ktor
+     - :doc:`ejecución vinculada </knowledge-base/research/linked-device-execution-analysis>`, §4 a §6
+     - Cubierto
+   * - AJ
+     - Foreground Services
+     - :doc:`ejecución vinculada </knowledge-base/research/linked-device-execution-analysis>`, §8
+     - Cubierto
+   * - AK
+     - Seguridad
+     - :doc:`ejecución vinculada </knowledge-base/research/linked-device-execution-analysis>`, §7 y §11
+     - Cubierto
+   * - AL
+     - Moonshine
+     - :doc:`voz </knowledge-base/research/speech-processing-analysis>`, §6 y §7
+     - Cubierto
+   * - AM
+     - Adquisición de modelos
+     - :doc:`adquisición de modelos </knowledge-base/research/model-artifact-acquisition-analysis>`, §6
+     - Cubierto
+   * - AN
+     - Task
+     - :doc:`capacidades </analysis/capabilities>`, §15.1
+     - Cubierto
+   * - AO
+     - SmolVectorDB
+     - :doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, §6
+     - Cubierto
+   * - AP
+     - Benchmarks
+     - :doc:`SmolChat </knowledge-base/research/smolchat-android-analysis>`, §18 y §19
+     - Cubierto
+   * - AQ
+     - Comparación OGAM–SmolChat
+     - :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`, §14
+     - Cubierto
+   * - AR
+     - Cobertura diferencial
+     - :doc:`inferencia en dispositivo </knowledge-base/research/on-device-inference-analysis>`, §19
+     - Cubierto
+   * - AS
+     - Recursos y memoria
+     - :doc:`residencia y memoria </knowledge-base/research/model-residency-and-memory-analysis>`; :doc:`inferencia en dispositivo </knowledge-base/research/on-device-inference-analysis>`, §19
+     - Cubierto
+   * - AT
+     - Cualificación ASR
+     - :doc:`voz </knowledge-base/research/speech-processing-analysis>`, §8 a §11; :doc:`cualificación </knowledge-base/research/inference-qualification-analysis>`, §16 y §23
+     - Cubierto; veredictos ``EXECUTABLE_NOT_QUALIFIED``
+   * - AU
+     - Modelos especializados
+     - :doc:`cualificación </knowledge-base/research/inference-qualification-analysis>`, §17; :doc:`voz </knowledge-base/research/speech-processing-analysis>`, §10
+     - Cubierto
+   * - AV
+     - Corpus
+     - :doc:`cualificación </knowledge-base/research/inference-qualification-analysis>`, §18 y §19
+     - Cubierto con restricción (sin corpus técnico inglés–español con licencia verificada)
+   * - AW
+     - Traducción técnica
+     - :doc:`cualificación </knowledge-base/research/inference-qualification-analysis>`, §20
+     - Cubierto (sin experimento de traducción)
+   * - AX
+     - Métricas
+     - :doc:`cualificación </knowledge-base/research/inference-qualification-analysis>`, §21; :doc:`voz </knowledge-base/research/speech-processing-analysis>`, §12
+     - Cubierto
+   * - AY
+     - Integración multiplataforma
+     - :doc:`multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §16
+     - Cubierto
+   * - AZ
+     - NEED-13 y C19
+     - :doc:`reproducción </knowledge-base/research/multimedia-playback-analysis>`, §14.2 y §14.3
+     - Cubierto; modalidad pendiente (D141-01)
+   * - BA
+     - Reproducción integrada
+     - :doc:`reproducción </knowledge-base/research/multimedia-playback-analysis>`, §14.3 a §14.5
+     - Cubierto
+   * - BB
+     - Subtítulos
+     - :doc:`reproducción </knowledge-base/research/multimedia-playback-analysis>`, §14.6 y §14.7
+     - Cubierto
+   * - BC
+     - Preservación del original
+     - :doc:`reproducción </knowledge-base/research/multimedia-playback-analysis>`, §14.8
+     - Cubierto
+   * - BD
+     - Candidatos funcionales
+     - :doc:`trazabilidad </requirements/traceability>`, §13
+     - Cubierto
+   * - BE
+     - Glosarios
+     - :doc:`capacidades </analysis/capabilities>`, §15.2
+     - Cubierto
+   * - BF
+     - Búsqueda
+     - :doc:`capacidades </analysis/capabilities>`, §15.3; :doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, §9
+     - Cubierto
+   * - BG
+     - Motor único
+     - :doc:`multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §16.1 a §16.4
+     - Cubierto; interpretación pendiente (D141-04)
+   * - BH
+     - Segment
+     - :doc:`modelo conceptual </analysis/domain-model>`, §11
+     - Cubierto
+   * - BI
+     - Revision
+     - :doc:`modelo conceptual </analysis/domain-model>`, §11
+     - Cubierto; Q18 nueva
+   * - BJ
+     - Execution Target
+     - :doc:`modelo conceptual </analysis/domain-model>`, §11; :doc:`ejecución vinculada </knowledge-base/research/linked-device-execution-analysis>`, §9 y §10
+     - Cubierto; Q13 resuelta en parte
+   * - BK
+     - Workflow y Attempt
+     - :doc:`modelo conceptual </analysis/domain-model>`, §11; :doc:`capacidades </analysis/capabilities>`, §15.1
+     - Cubierto (siguen descartados)
+   * - BL
+     - Q9–Q18
+     - :doc:`modelo conceptual </analysis/domain-model>`, §9.1 y §9.2
+     - Cubierto; preparadas, no resueltas salvo Q11 y Q13 en parte
+   * - BM
+     - D141-01 a D141-09
+     - §15.1 de este plan
+     - Cubierto; preparadas, pendientes del Responsable
+   * - BN
+     - Licencias
+     - :doc:`inventario </knowledge-base/research/reference-inventory>`; cada investigación, apartado de licencias
+     - Cubierto
+   * - BO
+     - Seguridad
+     - :doc:`ejecución vinculada </knowledge-base/research/linked-device-execution-analysis>`, §7 y §11; :doc:`inferencia en dispositivo </knowledge-base/research/on-device-inference-analysis>`, §12.6
+     - Cubierto
+   * - BP
+     - Coordinación
+     - RUN-1.4.2, coordinación e incidencias
+     - Cubierto
+   * - BQ
+     - Eficacia de medidas preventivas
+     - RUN-1.4.2; matriz, I141-124b
+     - Pendiente del cierre
+   * - BR
+     - Documentación
+     - Índice de la base de conocimiento; matriz de disposición documental
+     - Cubierto
+   * - BS
+     - Trazabilidad
+     - :doc:`trazabilidad </requirements/traceability>`, §13
+     - Cubierto
+   * - BT
+     - Auditoría
+     - RUN-1.4.2, campo «Auditoría independiente»
+     - Pendiente del cierre
+   * - BU
+     - Verificación
+     - RUN-1.4.2, campo «Examinada, publicada, resultado»
+     - Pendiente del cierre
+   * - BV
+     - Integración y publicación
+     - RUN-1.4.2, campo «Examinada, publicada, resultado»
+     - Pendiente del cierre
+   * - BW
+     - Frontera de continuidad
+     - §15.2 a §15.4 de este plan
+     - Cubierto
