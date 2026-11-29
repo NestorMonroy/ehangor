@@ -5,7 +5,7 @@ Modelo de capacidades
 =====================
 
 :Responsabilidad: organizar lo que ehangor necesita poder hacer para contribuir a un resultado, independientemente de cómo se implemente, con su necesidad, su objetivo, su estado y su horizonte. Una capacidad no es un módulo, una clase, un servicio, un caso de uso, un requisito funcional ni una herramienta.
-:Estado: consolidado en la instrucción ehangor 1.0.0 (§41): C01 a C13 son las necesidades de la visión 1.x con sus casos de uso; C14 a C18 agrupan las ampliaciones aceptadas en las instrucciones 2.6.0 y 2.7.0 y el candidato comercial. Reconciliado en la instrucción ehangor 1.4.0 (§68–§74) con la visión 2.0: estado de cada capacidad separado en aprobación, implementación y verificación (§2), corregida la contradicción C-7 con el modelo de casos de uso, contrato de cada capacidad (§3), jerarquía (§4), la IA como capacidad habilitadora (§5), el procesamiento local como dimensión conceptual (§6) y la relación con los horizontes (§7). Se añade una sola capacidad, C19, **candidata**, por la dirección de la visión. Ningún identificador ni conjunto de casos de uso de C01 a C18 cambia.
+:Estado: consolidado en la instrucción ehangor 1.0.0 (§41): C01 a C13 son las necesidades de la visión 1.x con sus casos de uso; C14 a C18 agrupan las ampliaciones aceptadas en las instrucciones 2.6.0 y 2.7.0 y el candidato comercial. Reconciliado en la instrucción ehangor 1.4.0 (§68–§74) con la visión 2.0: estado de cada capacidad separado en aprobación, implementación y verificación (§2), corregida la contradicción C-7 con el modelo de casos de uso, contrato de cada capacidad (§3), jerarquía (§4), la IA como capacidad habilitadora (§5), el procesamiento local como dimensión conceptual (§6) y la relación con los horizontes (§7). Se añade una sola capacidad, C19, **candidata**, por la dirección de la visión. Ningún identificador ni conjunto de casos de uso de C01 a C18 cambia. La instrucción ehangor 1.4.1 (§34, §35, §39 a §42 y §118) añade la cobertura de los cinco dominios de investigación (§11), la reconciliación de la reproducción multilingüe con una necesidad propuesta (§12), el contraste de las doce capacidades candidatas de IA (§13) y la relación de los productos de información con las capacidades (§14), **sin añadir ni modificar capacidades**: la población sigue en 19.
 
 .. _analysis-capabilities-1-catalogo:
 
@@ -477,7 +477,7 @@ Campos de la instrucción 1.4.0, §70 que no están en §1 y §2. El alcance es 
      - Sostenibilidad
    * - C19 Reproducción y consulta integradas
      - Ver o escuchar el contenido y sus resultados sin salir del producto
-     - Sin necesidad registrada propia; *propuesta*: valorar si atiende NEED-06 o NEED-04
+     - Sin necesidad registrada propia; *propuesta* (1.4.1): necesidad independiente de consumo multilingüe y ampliación de NEED-05 (§12)
      - SH-01
      - OBJ-05 (si se aprueba)
      - Consulta del contenido en el producto
@@ -744,3 +744,555 @@ Las capacidades no son paquetes de código. La correspondencia entre capacidades
 - **Importación y exportación de resultados** (1.4.0, §69): no hay necesidad registrada que las justifique como capacidades; la portabilidad de la cola y el historial ya está en C12.
 - **Aprovechamiento de resultados** (1.4.0, §69) no se añade como capacidad: es el resultado esperado de C04, C16, C17 y C19, no una capacidad propia.
 - **Proyectos y voces** (UC-42, UC-43) quedan dentro de C16 como candidatos; la relación entre «proyecto» y el modelo de organización es del :doc:`modelo conceptual </analysis/domain-model>`.
+
+.. _analysis-capabilities-11-cobertura-de-los-dominios-de-investigacion:
+
+11. Cobertura de los dominios funcionales de investigación
+----------------------------------------------------------
+
+La instrucción ehangor 1.4.1 (§34) propone cinco dominios como **perspectivas de análisis**: no son paquetes, módulos, *bounded contexts* ni componentes, y no cambian el catálogo del §1. Esta sección dice qué capacidades vigentes cubren cada perspectiva y dónde quedan huecos; los huecos se expresan con los candidatos funcionales ``A-01`` a ``G-08`` de la :doc:`trazabilidad </requirements/traceability>`, §12.
+
+11.1 Dominio frente a capacidades
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Dominio (§34)
+     - Responsabilidad
+     - Capacidades que lo cubren
+     - Cobertura
+     - Huecos (candidatos)
+   * - Media Acquisition
+     - Obtener e incorporar contenido multimedia
+     - C01 (UC-02 a UC-04, UC-15), C02 (UC-24), C08 (UC-19), C14 (UC-29 a UC-31); habilitada por C13
+     - Alta para contenido remoto: flujos básicos de obtención implementados; información complementaria y suscripciones aceptadas sin implementar
+     - Incorporar un archivo local como contenido con identidad (``A-01``; modelo conceptual, Q5); obtener varias pistas de audio del mismo contenido como resultados (``A-03``)
+   * - Media Consumption
+     - Reproducir, navegar y seleccionar contenido, audio y subtítulos
+     - C19 (candidata, sin caso de uso); C04 solo para abrir con otra aplicación (UC-25 A7); C02 aporta subtítulos obtenidos y C16.4 subtítulos generados
+     - **Baja:** ningún caso de uso aceptado tiene como resultado consumir el contenido en el producto
+     - Reproducir (``A-05``), cambiar idioma de audio o de subtítulos al reproducir (``A-06``, ``A-07``), transcripción sincronizada (``A-08``), navegar al segmento (``B-07``), subtítulos bilingües (``D-05``), escuchar el doblaje (``E-08``), ir de una referencia al medio (``F-08``)
+   * - Content Understanding
+     - Transcribir, traducir, identificar hablantes y comprender información
+     - C16.1 (UC-33, con hablantes en A4), C16.2 (UC-34), C16.3 (UC-35, en su parte de comprensión); habilitada por C16.7
+     - Alta en especificación (objetivos y flujos básicos aceptados), nula en implementación
+     - Criterios de traducción técnica y glosario (``C-04``, ``C-05``, ``F-03``); comprensión multimodal (OCR, fotogramas, diagramas) sin capacidad ni necesidad (§5); importar una transcripción (``B-02``)
+   * - Content Transformation
+     - Generar subtítulos, voz, doblajes y otros productos derivados
+     - C16.3, C16.4 (UC-36), C16.5 (UC-37), C16.6 (UC-38); C16.8 (UC-42, candidato) y voces (UC-43, candidato)
+     - Alta en especificación, nula en implementación
+     - Una voz por hablante (``E-03``), contenido con varias pistas de audio (``E-10``), capítulos o temas como resultado (``F-02``), notas de estudio y documentos bilingües (``F-04``, ``F-05``)
+   * - Knowledge Utilization
+     - Organizar, buscar, estudiar y reutilizar información
+     - C17 (UC-40), C04 (UC-25), C05 y C12 (recuperar y trasladar), BR-55 (reutilización de resultados derivados)
+     - Media: organizar y reutilizar están cubiertos; buscar y consultar la procedencia, no
+     - Búsqueda entre transcripciones (``F-06``), relación y procedencia (``F-07``), historial de revisiones (``G-07``), resultados derivados en otros equipos autorizados (escenario de referencia, paso 19; §13, CAP-AI-10)
+
+11.2 Capacidades frente a dominios
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+«P» = la capacidad pertenece principalmente al dominio; «a» = lo apoya o lo habilita; «T» = transversal (restringe o habilita a todos sin resultado propio en ninguno).
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Capacidad
+     - Acquisition
+     - Consumption
+     - Understanding
+     - Transformation
+     - Utilization
+   * - C01 Obtención multimedia
+     - P
+     - —
+     - —
+     - —
+     - —
+   * - C02 Información complementaria
+     - P
+     - a (subtítulos del sitio)
+     - a (transcripción publicada, UC-33 A2)
+     - —
+     - a (metadatos)
+   * - C03 Administración de trabajos
+     - T
+     - —
+     - T
+     - T
+     - —
+   * - C04 Administración de resultados
+     - —
+     - a (abrir, UC-25 A7)
+     - —
+     - —
+     - P
+   * - C05 Recuperación e integridad
+     - T
+     - —
+     - T
+     - T
+     - a
+   * - C06 Configuración
+     - T
+     - T
+     - T
+     - T
+     - T
+   * - C07 Operación desatendida
+     - a
+     - —
+     - a
+     - a
+     - —
+   * - C08 Acceso autorizado
+     - P
+     - —
+     - —
+     - —
+     - —
+   * - C09 Administración de recursos
+     - T
+     - T
+     - T
+     - T
+     - —
+   * - C10 Automatización e interoperabilidad
+     - T
+     - T
+     - T
+     - T
+     - T
+   * - C11 Diagnóstico
+     - T
+     - T
+     - T
+     - T
+     - T
+   * - C12 Portabilidad de la información
+     - —
+     - —
+     - —
+     - —
+     - P
+   * - C13 Dependencias
+     - a
+     - a (componente multimedia)
+     - a
+     - a
+     - —
+   * - C14 Modificación y suscripciones
+     - P
+     - —
+     - —
+     - —
+     - —
+   * - C15 Actualización de la aplicación
+     - T
+     - T
+     - T
+     - T
+     - T
+   * - C16.1 Transcripción
+     - —
+     - a (texto sincronizable)
+     - P
+     - a (base de C16.4 y C16.6)
+     - a
+   * - C16.2 Traducción
+     - —
+     - a
+     - P
+     - a
+     - a
+   * - C16.3 Resumen
+     - —
+     - —
+     - P
+     - P
+     - a
+   * - C16.4 Subtitulado
+     - —
+     - a
+     - —
+     - P
+     - —
+   * - C16.5 Generación de voz
+     - —
+     - —
+     - —
+     - P
+     - —
+   * - C16.6 Doblaje
+     - —
+     - a (pistas en otro idioma)
+     - —
+     - P
+     - —
+   * - C16.7 Administración de modelos
+     - —
+     - —
+     - a
+     - a
+     - —
+   * - C16.8 Proyectos de procesamiento (candidata)
+     - —
+     - —
+     - a
+     - a
+     - P
+   * - C17 Organización
+     - —
+     - —
+     - —
+     - —
+     - P
+   * - C18 Acceso comercial
+     - T
+     - T
+     - T
+     - T
+     - T
+   * - C19 Reproducción y consulta integradas (candidata)
+     - —
+     - P
+     - a
+     - —
+     - a
+
+**Lectura.** Las 19 capacidades cubren los cinco dominios sin necesidad de una capacidad nueva por dominio; ningún dominio coincide con una sola capacidad (Acquisition reúne cuatro; Understanding y Transformation comparten C16). El único dominio sin cobertura aceptada es **Media Consumption**, que solo tiene una capacidad candidata (C19) sin caso de uso ni necesidad propia (§12). C16.3 figura en dos dominios porque un resumen es a la vez comprensión y producto derivado: esa doble pertenencia es una razón más para no convertir los dominios en paquetes.
+
+.. _analysis-capabilities-12-reproduccion-multilingue:
+
+12. Reproducción y consumo multilingüe (C19)
+--------------------------------------------
+
+Reconciliación pedida por la instrucción ehangor 1.4.1 (§35). La finalidad no es tener un reproductor porque otros productos lo tienen, sino que el User **consuma y comprenda** el contenido en su idioma original o en otros idiomas disponibles.
+
+12.1 Estado recuperado
+~~~~~~~~~~~~~~~~~~~~~~
+
+- **C19** (§1 a §3): candidata desde la 1.4.0, «ver o escuchar el contenido y sus resultados sin salir del producto», sin caso de uso, sin requisito de negocio (BReq-06 sería el candidato), sin necesidad propia, en H8 «por cualificar».
+- **Relaciones vigentes:** complementaria de C04 (§4.2); UC-25 A7 (abrir con otra aplicación) aceptado; proceso P5.3 «Consultar y reproducir» sin necesidad (:doc:`procesos </analysis/processes>`); la visión (§8 y §13.3) la mantiene en la dirección y deja al Responsable mantenerla con una necesidad que la justifique o retirarla.
+- **Lo que ya producen otras capacidades para el consumo:** pistas y subtítulos obtenidos (C01, C02; preferencia de idioma de audio y de subtítulos en UC-18 A9 y SUP-U06), transcripción con marcas de tiempo (C16.1), traducción (C16.2), subtítulos (C16.4), pistas dobladas (C16.6).
+- **Dirección declarada por el Responsable** (instrucción 1.4.1, §33, puntos 5 y 6): «consultar, traducir y aprovechar transcripciones completas» y «consumir contenido multimedia utilizando diferentes idiomas». Es una declaración que autoriza investigar y reconciliar; **no** valida la necesidad con usuarios ni aprueba requisitos.
+
+12.2 ¿Está ya representada la necesidad?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Necesidad vigente
+     - Lo que cubre del consumo multilingüe
+     - Lo que no cubre
+   * - NEED-05 (información derivada)
+     - **Producir** texto, traducción, subtítulos y voz con procedencia
+     - Usarlos junto con el medio: su resultado deseado son «productos de información», no su consumo
+   * - NEED-04 (organizar, localizar, recuperar)
+     - Encontrar lo obtenido y lo producido
+     - Reproducirlo o navegar dentro de él
+   * - NEED-06 (no repartir actividades; hipótesis)
+     - El argumento de no cambiar de aplicación para consumir lo producido
+     - Es una necesidad de integración de cualquier actividad; no dice qué resultado obtiene el User al consumir
+   * - NEED-07 (control, sin servicios innecesarios)
+     - Consumir sin depender de un servicio externo
+     - Condición, no resultado
+   * - NEED-08 (cada contexto)
+     - Las políticas de segundo plano en móviles condicionan C19
+     - Condición de contexto
+
+**Conclusión (inferencia del análisis):** el consumo multilingüe **corresponde parcialmente a varias necesidades** (NEED-04, NEED-05, NEED-06, NEED-07) pero **ninguna expresa su resultado**: que el User entienda el contenido escuchándolo o leyéndolo en el idioma que elija y pase del medio a sus productos textuales y de vuelta. Ampliar NEED-05 mezclaría producir con consumir, dos resultados que el escenario de referencia separa (pasos 4 a 10 frente a 11 a 14) y que el Responsable enumera por separado (§33, puntos 5 y 6). Por eso la propuesta es una **necesidad independiente**, con el punto 5 (transcripciones completas) como ampliación de NEED-05.
+
+12.3 Propuesta para el coordinador (autoridad de necesidades)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+*Propuesta candidata; no se modifica el catálogo de necesidades ni el catálogo del §1.*
+
+1. **Necesidad nueva** (identificador a asignar por la autoridad de necesidades): «Consumir y comprender el contenido multimedia en su idioma original o en otros idiomas disponibles, eligiendo la pista de audio y los subtítulos y pasando del medio a su transcripción, traducción o subtítulos y de vuelta». Interesado: SH-01. Validación: **declarada** (dirección del Responsable, 1.4.1, §33); demanda de usuarios: hipótesis. Capacidad: C19; contribuyen C02, C16.1, C16.2, C16.4 y C16.6. Objetivo: OBJ-05 (si se aprueba); requisito de negocio: BReq-06 o uno propio (decisión del Responsable).
+2. **Ampliación de NEED-05:** precisar que la transcripción completa es un producto de información por sí misma, consultable sin traducirla ni doblarla (escenario de referencia: no obliga a doblar para traducir ni a traducir para consultar).
+3. **Contrato de C19 si se aprueba la necesidad:** propósito «consumir el contenido y sus productos en el idioma elegido»; resultados: reproducir con pista original o generada, cambiar de pista conservando la posición, elegir subtítulos (uno o dos idiomas), transcripción sincronizada y navegación entre segmento y medio; dependencias: C02, C16.1, C16.2, C16.4, C16.6, C13 (componente multimedia); restricciones: no modificar el original, no recodificar lo que no cambia, políticas de segundo plano por plataforma. **No se elige reproductor, framework ni biblioteca.**
+4. **Sin caso de uso nuevo** en esta instrucción: los 9 candidatos de consumo quedan ``DEFERRED`` o ``EXTENDS_EXISTING`` en la :doc:`trazabilidad </requirements/traceability>`, §12 hasta que el Responsable decida la necesidad.
+
+12.4 Navegación sincronizada: qué exige cada relación
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Relación
+     - Exige
+     - Producto que la hace posible
+     - Evidencia en referencias (agente ``playback``, observación de código)
+   * - Medio → transcripción (segmento que suena)
+     - Marcas de tiempo por segmento y posición de reproducción
+     - Transcripción temporizada (C16.1)
+     - mpv: propiedades ``sub-text`` y ``sub-start`` sobre la pista de subtítulos
+   * - Transcripción → medio (ir al segmento)
+     - Marcas de tiempo y posicionamiento
+     - Transcripción temporizada; resumen con referencias a segmentos (UC-35 paso 5)
+     - mpv: ``sub-seek`` (navegación por sucesos de subtítulo)
+   * - Cambiar el idioma del audio sin perder la posición
+     - Pistas alternativas asociadas al mismo medio
+     - Pistas del contenedor o pistas generadas externas (C16.6)
+     - Kodi: cambio de pista con reposicionamiento al tiempo actual; VLC y libVLC: pistas de audio externas como esclavas del medio
+   * - Dos idiomas de subtítulos a la vez
+     - Dos pistas de texto temporizadas
+     - Subtítulos (C02, C16.4) o transcripción y traducción alineadas
+     - VLC: selección simultánea de dos subtítulos; mpv: ``--secondary-sid``
+   * - Recordar la elección por medio
+     - Estado de reproducción por contenido
+     - — (C19)
+     - vlc-android y vlc-ios: pista guardada por medio por encima del idioma preferido
+
+La procedencia de cada fila de evidencia (repositorio, commit, ruta y línea) está en el documento de investigación multimedia del agente ``playback``; aquí solo se usa para fundamentar que las relaciones son realizables sin decidir el mecanismo.
+
+.. _analysis-capabilities-13-capacidades-candidatas-de-ia:
+
+13. Capacidades candidatas de inteligencia artificial
+-----------------------------------------------------
+
+Contraste de las doce capacidades provisionales de la instrucción ehangor 1.4.1 (§118). La IA sigue siendo habilitadora (§5): una capacidad se justifica por el resultado que el User necesita, no por la técnica. **No se incrementa la población de 19 capacidades**: ninguna de las doce tiene un resultado propio para el User que no esté ya en una capacidad vigente.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Id provisional
+     - Capacidad
+     - Naturaleza
+     - Capacidad vigente relacionada
+     - Fundamento
+     - Necesidad
+   * - CAP-AI-01
+     - On-device Inference
+     - Alternativa tecnológica y dimensión de procesamiento
+     - C16 (§6, dimensión «privacidad» y «disponibilidad»)
+     - Ejecutar en el equipo es un **dónde**, no un **qué**: el resultado (texto, traducción, voz) es el de C16.1 a C16.6; la elección local, remota o híbrida es D-28
+     - NEED-07
+   * - CAP-AI-02
+     - Model Selection
+     - Ampliación de una existente
+     - C16.7 (UC-39 A6, modelo predeterminado por operación) y C09
+     - Elegir modelo por operación ya está en UC-39 A6; elegir según los recursos del equipo es la dimensión «selección según necesidades» del §6
+     - NEED-07
+   * - CAP-AI-03
+     - Model Management
+     - Ya cubierta
+     - C16.7 (UC-39)
+     - Obtener, verificar, actualizar, seleccionar y eliminar modelos con licencia y compatibilidad es el objetivo de UC-39; la descarga bajo demanda es su paso 3 a 6 y el disparador «otra operación necesita un modelo que falta»
+     - NEED-05, NEED-07
+   * - CAP-AI-04
+     - Resource-aware Processing
+     - Ampliación de una transversal
+     - C09 (con SUP-P10 propuesto)
+     - El §10 ya registra que C09 se definió para la obtención y que el procesamiento añade dispositivo y modelos
+     - NEED-07
+   * - CAP-AI-05
+     - Execution Target Selection
+     - Ampliación de una transversal, condicionada
+     - C09 y C16 (§6, dimensión «control»)
+     - NEED-07 pide «elegir dónde se procesa»; equipos vinculados o remotos dependen de D-28 y no tienen caso de uso. Si D-28 admite procesamiento en otro equipo autorizado, revisar si la ampliación basta
+     - NEED-07
+   * - CAP-AI-06
+     - Incremental Processing
+     - Responsabilidad interna
+     - C16, C05
+     - Procesar por segmentos y conservar los terminados es un paso de UC-33 (5) y UC-37 (4); el User no lo pide como resultado: lo nota como continuidad
+     - NEED-02
+   * - CAP-AI-07
+     - Job Recovery
+     - Ampliación de una existente
+     - C05 (UC-06) con UC-33 A5, UC-37 A3, UC-38 A6
+     - La recuperación existe para la obtención; la de procesamiento está en flujos propuestos con BR-55 como condición
+     - NEED-02
+   * - CAP-AI-08
+     - Model Qualification
+     - Responsabilidad interna y del proyecto
+     - C16.7 (UC-39 A2) y SUP-P10
+     - La compatibilidad con el equipo es un dato que ve el User (UC-39 A2); la cualificación de calidad con corpus y métricas es una actividad del proyecto, no del producto
+     - NEED-12 (proyecto) para la cualificación; NEED-07 para la compatibilidad
+   * - CAP-AI-09
+     - Result Reuse
+     - Regla del dominio, no capacidad
+     - C16, C04 (BR-55, 4)
+     - El §10 ya decidió que el aprovechamiento de resultados no es una capacidad propia; la reutilización es una condición de cada operación (paso 2 de UC-33 a UC-38)
+     - NEED-02, NEED-05
+   * - CAP-AI-10
+     - Result Portability
+     - Ampliación de una existente
+     - C12
+     - C12 traslada la cola y el historial; trasladar resultados derivados entre equipos autorizados (escenario de referencia, paso 19) no está en UC-22 ni UC-23. UC-42 A2 (candidato) intercambia proyectos sin credenciales ni pesos
+     - NEED-07 (permanencia), NEED-08
+   * - CAP-AI-11
+     - Multimodal Content Understanding
+     - Sin necesidad: diferida
+     - Ninguna (§5, «localizar contenido por lo que muestra»)
+     - OCR, fotogramas y diagramas no tienen caso de uso ni necesidad; incorporarlos solo porque una referencia los tiene está excluido (1.4.1, §45)
+     - Ninguna registrada; NEED-04 podría justificarla si el Responsable la amplía
+   * - CAP-AI-12
+     - Semantic Media Search
+     - Ampliación de una existente; semántica frente a textual es una alternativa tecnológica
+     - C17 (su propósito incluye «localizar»)
+     - Corresponde al candidato ``F-06``; la trazabilidad (§11.4) ya registra que ningún caso de uso localiza por contenido
+     - NEED-04
+
+**Resumen:** 1 ya cubierta (CAP-AI-03), 6 ampliaciones (CAP-AI-02, CAP-AI-04, CAP-AI-05, CAP-AI-07, CAP-AI-10, CAP-AI-12), 2 responsabilidades internas (CAP-AI-06, CAP-AI-08), 1 regla del dominio (CAP-AI-09), 1 alternativa tecnológica (CAP-AI-01) y 1 diferida por falta de necesidad (CAP-AI-11). **Ninguna se propone como capacidad candidata nueva.** Las ampliaciones son propuestas para el contrato de su capacidad (§3) en la reconciliación de la 1.5.0.
+
+.. _analysis-capabilities-14-productos-de-informacion:
+
+14. Productos de información y capacidades
+------------------------------------------
+
+Dimensión funcional de la instrucción ehangor 1.4.1 (§39 a §42). La naturaleza conceptual de cada producto (concepto, especialización, representación, atributo o resultado) es del :doc:`modelo conceptual </analysis/domain-model>`; aquí se propone y se relaciona con capacidades y casos de uso.
+
+14.1 La transcripción como producto independiente
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+UC-33 ya la trata como resultado consultable, corregible, exportable y reutilizable, y UC-34, UC-35 y UC-36 la usan sin exigir un doblaje. Lo que no admite es una transcripción **sin marcas de tiempo**: su objetivo las exige, mientras UC-34 A3 acepta texto sin tiempos. En VoiceBlueprintPro la transcripción sin job admite tiempos nulos cuando el motor no los da (``backend/api/routers/capture.py``, ``_timing``, ``e9a2a63``; comprobado) y su historial de transcripciones independientes no guarda referencia al medio de origen (hallazgo del agente ``vbp``): ese segundo caso es un contraejemplo de la procedencia que ehangor exige (BR-55; visión, principio 4).
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Operación o resultado
+     - ¿Requiere marcas de tiempo?
+     - Motivo
+     - Capacidad · caso de uso
+   * - Subtítulos
+     - Sí
+     - Un subtítulo es texto sincronizado
+     - C16.4 · UC-36
+   * - Doblaje y voz ajustada a duración
+     - Sí
+     - Cada segmento de voz se ajusta a su intervalo
+     - C16.6, C16.5 · UC-38, UC-37 A2
+   * - Transcripción sincronizada, navegación, subtítulos bilingües
+     - Sí
+     - Relacionan texto y posición de reproducción
+     - C19 · sin caso de uso
+   * - Capítulos navegables
+     - Sí
+     - Un capítulo útil para navegar tiene inicio en el medio
+     - C16.3 · UC-35 A2
+   * - Lectura, consulta y búsqueda del texto
+     - No
+     - Operan sobre el texto
+     - C16.1, C17 · UC-33; candidatos ``B-04``, ``F-06``
+   * - Traducción escrita
+     - No (los conserva si existen)
+     - UC-34 A3 ya admite texto sin tiempos
+     - C16.2 · UC-34
+   * - Resumen, notas, glosario, documento bilingüe
+     - No (las referencias a segmentos son opcionales)
+     - UC-35 paso 5 cita segmentos «cuando existen»; la alineación bilingüe es por segmento, no por tiempo
+     - C16.3, C16.2 · UC-35; candidatos ``C-05``, ``F-04``, ``F-05``
+   * - Exportación como texto
+     - No
+     - UC-33 A8 distingue texto y formato con tiempos
+     - C16.1 · UC-33 A8
+
+**Propuesta para la 1.5.0:** «temporizada» es un atributo de la transcripción, no una condición de su existencia; cada operación declara si lo exige (como hace la tabla). Formas que el modelo conceptual debe distinguir (propuesta, no decisión): original generada (UC-33), importada (aportada por el User, candidato ``B-02``), publicada por el sitio (UC-24, UC-33 A2) y revisada (UC-33 A6), con idioma, hablantes (A4), procedencia y relaciones con traducciones, subtítulos y exportaciones.
+
+14.2 Traducciones según su propósito
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Una misma transcripción puede originar **varias traducciones al mismo idioma con propósitos distintos** (§40 y §41): técnica (fidelidad, terminología, integridad), de estudio, bilingüe, adaptada para voz o a una duración, y externa (UC-34 A6). La traducción para doblaje cambia la naturalidad, la duración y la pronunciación; la técnica no admite perder significado para ajustarse a un tiempo.
+
+- **En las autoridades:** UC-34 traduce sin propósito declarado; UC-38 A1 corrige la traducción usada para doblar e invalida lo posterior; BR-55 (1) identifica una especificación por «los atributos que afectan al resultado», fijados por operación, sin enumerar el propósito.
+- **En VoiceBlueprintPro** (hallazgo del agente ``vbp``; el glosario automático se comprobó en ``backend/api/routers/dub_translate.py``): la traducción admite modos de calidad, glosario manual y automático y un plan de duración que sugiere condensar sin aplicarlo; las traducciones viven en el estado del editor por idioma, **una por idioma**, sin identidad ni procedencia propias.
+- **Propuesta:** el propósito es un atributo de la especificación de la traducción (BR-55, 1); dos traducciones de la misma transcripción al mismo idioma con propósito distinto son resultados distintos, se conservan las dos y ninguna sustituye a la otra; el guion de doblaje **deriva** de una traducción (adaptación) y corregirlo no modifica la traducción técnica de la que procede. Encaja en la orientación aprobada de BR-55 sin regla nueva (refinamiento: :doc:`reglas </requirements/business-rules>`, §7).
+
+14.3 Inventario de productos derivados (§42)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Producto (§42)
+     - Capacidad
+     - Caso de uso que lo produce o lo usa
+     - Concepto vigente más cercano
+     - Propuesta funcional al agente conceptual
+   * - Source Media
+     - C01, C04
+     - UC-03 (resultado), UC-40 (medio local)
+     - DC-01 Contenido; DC-10 Resultado
+     - Concepto existente; el medio local sin job queda pendiente (Q5)
+   * - Source Audio
+     - C16.1 (entrada)
+     - UC-33 paso 4
+     - — (artefacto de preparación)
+     - Resultado intermedio (DC-25) o representación del contenido; no producto del User salvo que se exporte
+   * - Original Transcript
+     - C16.1
+     - UC-33 paso 6; UC-24 (publicada)
+     - DC-11 Resultado derivado
+     - Especialización de resultado derivado, con atributo «temporizada» (§14.1)
+   * - Reviewed Transcript
+     - C16.1
+     - UC-33 A6
+     - — (revisión sin concepto)
+     - Revisión de un resultado, no producto distinto
+   * - Translation
+     - C16.2
+     - UC-34
+     - DC-11
+     - Especialización de resultado derivado con propósito (§14.2)
+   * - Technical Translation
+     - C16.2
+     - UC-34 (sin propósito declarado)
+     - DC-11
+     - Valor del atributo «propósito», no concepto propio
+   * - Subtitle Track
+     - C02, C16.4
+     - UC-24, UC-36
+     - DC-10 (complementario) y DC-11 (generado)
+     - Representación temporizada de un texto; dos orígenes con la misma forma
+   * - Dub Script
+     - C16.6
+     - UC-38 paso 3 y A1 (implícito)
+     - DC-23 Borrador (candidato)
+     - Resultado intermedio derivado de una traducción (adaptación)
+   * - Generated Speech
+     - C16.5
+     - UC-37
+     - DC-11
+     - Resultado derivado
+   * - Dubbed Audio Track
+     - C16.6
+     - UC-38 A7
+     - DC-11
+     - Resultado derivado (pista de voz o mezcla)
+   * - Multilingual Media
+     - C16.6, C19
+     - UC-38 paso 6 (un idioma); varias pistas sin flujo (``E-10``)
+     - DC-11
+     - Resultado derivado compuesto; el original no cambia
+   * - Summary
+     - C16.3
+     - UC-35
+     - DC-11
+     - Resultado derivado con referencias a segmentos
+   * - Glossary
+     - Ninguna (candidato ``C-05``)
+     - — (glosario por proyecto en el origen de UC-42)
+     - —
+     - Candidato: entrada del User y resultado de una extracción (``F-03``)
+   * - Study Notes
+     - C16.3
+     - UC-35 (tipo de resumen, candidato ``F-04``)
+     - DC-11
+     - Valor del tipo de resumen, no concepto propio
+   * - Semantic Index
+     - C17 (candidato ``F-06``)
+     - —
+     - —
+     - Artefacto técnico de la búsqueda; no producto del User (§13, CAP-AI-12)
+
+**Lectura:** de los 15 productos, 1 es contenido existente (Source Media), 7 son resultados derivados o especializaciones suyas (Original Transcript, Translation, Subtitle Track, Generated Speech, Dubbed Audio Track, Multilingual Media, Summary), 2 son resultados intermedios (Source Audio, Dub Script), 2 son valores de un atributo (Technical Translation, Study Notes), 1 es una revisión (Reviewed Transcript), 1 es un artefacto técnico (Semantic Index) y 1 no tiene capacidad ni concepto (Glossary). Esta tabla no es un esquema de almacenamiento.
