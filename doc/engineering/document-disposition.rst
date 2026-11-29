@@ -80,7 +80,7 @@ Qué se hace con cada autoridad afectada por la 1.1.1, sin sustituciones destruc
 
 .. document-disposition:start
 
-Archivos: **287**.
+Archivos: **288**.
 
 .. list-table::
    :header-rows: 1
@@ -117,8 +117,8 @@ Archivos: **287**.
      - 8
      - 1
    * - knowledge-base
-     - 24
-     - 5
+     - 25
+     - 6
      - 17
      - 2
    * - product
@@ -147,8 +147,8 @@ Archivos: **287**.
      - 14
      - 2
    * - **Total**
-     - **287**
-     - 87
+     - **288**
+     - 88
      - 184
      - 16
 
@@ -218,7 +218,7 @@ Archivos: **287**.
      - reStructuredText
      - Consolidado en la instrucción ehangor 1.0.0 (§41)
      - —
-     - 18
+     - 19
      - 2
      - ``MOVE``
      - ``doc/analysis/capabilities.rst``
@@ -708,7 +708,7 @@ Archivos: **287**.
      - reStructuredText
      - Analysis and Design cerrado (instrucciones 2.3.0 y 2.4.0; la 2.4.0 añade la cualificación …
      - —
-     - 10
+     - 11
      - 11
      - ``MOVE``
      - ``doc/architecture/03-target-architecture-and-evolution.rst``
@@ -778,7 +778,7 @@ Archivos: **287**.
      - reStructuredText
      - Aceptada
      - —
-     - 7
+     - 8
      - 2
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0004-windows-x64-target-platform.rst``
@@ -1170,7 +1170,7 @@ Archivos: **287**.
      - reStructuredText
      - Aceptada
      - —
-     - 7
+     - 8
      - 8
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0032-reusable-engine-and-platform-capabilities.rst``
@@ -1268,7 +1268,7 @@ Archivos: **287**.
      - reStructuredText
      - Aceptada
      - ``README.md``, ``third_party/ffmpeg/SOURCE.md``
-     - 11
+     - 12
      - 2
      - ``PRESERVE``
      - ``doc/architecture/decisions/adr-0039-ffmpeg-build-in-user-data-directory.rst``
@@ -1730,7 +1730,7 @@ Archivos: **287**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.0 (§39–§42 y §53–§57): elaborado con evidencia existente; ninguna necesidad validada por usuarios
      - —
-     - 9
+     - 10
      - 9
      - ``PRESERVE``
      - ``doc/business/stakeholders-and-needs.rst``
@@ -1983,7 +1983,7 @@ Archivos: **287**.
      - No declarado en la cabecera
      - ``README.md``
      - 4
-     - 26
+     - 27
      - ``UPDATE``
      - ``doc/knowledge-base/index.rst``
      - ``CONVERTED``
@@ -2136,7 +2136,7 @@ Archivos: **287**.
      - reStructuredText
      - Análisis estático del 2026-11-26, cualificado el 2026-11-27 (instrucción ehangor 1.1.0, …
      - —
-     - 6
+     - 7
      - 4
      - ``MOVE``
      - ``doc/knowledge-base/research/libvlcsharp-android-17.rst``
@@ -2172,6 +2172,20 @@ Archivos: **287**.
      - Investigación especializada (1.4.1, §132): amplía las de vlc-android y LibVLCSharp, que solo trataban Android 17; no es una decisión ni sustituye ADR-0039
      - Referencias en clones superficiales que pueden desaparecer de /tmp; los commits permiten recuperarlas
      - Construcción con ``-W``; enlaces del verificador
+   * - ``knowledge-base/research/multiplatform-organization-analysis.rst``
+     - Preservar la investigación de organización multiplataforma, integración nativa, construcción, empaquetado y distribución de las referencias externas (Electron Cash prioritaria), las interpretaciones del motor único y la disposición de cada hallazgo
+     - Canónica
+     - reStructuredText
+     - Nuevo en la instrucción ehangor 1.4.1 (Partes IX y X, §49–§60), 2026-11-29: análisis estático y documentación oficial, sin ejecución
+     - —
+     - 1
+     - 13
+     - ``PRESERVE``
+     - ``doc/knowledge-base/research/multiplatform-organization-analysis.rst``
+     - ``NONE``
+     - Investigación especializada (1.4.1 §132): su población (cadenas multiplataforma de referencias) no cabe en el inventario de referencias ni en el análisis de requisitos, y no es una decisión de arquitectura
+     - Confundir alternativas investigadas con decisiones; desactualización de versiones de cadenas citadas
+     - Construcción con ``-W``; enlaces del verificador
    * - ``knowledge-base/research/on-device-inference-analysis.rst``
      - Conocimiento investigado sobre inferencia local para el procesamiento de ehangor: vocabulario, familias de modelos y tamaños verificados, runtimes, integración nativa, modalidades, ciclo de vida de modelos, recursos y procesamiento incremental
      - Canónica
@@ -2192,7 +2206,7 @@ Archivos: **287**.
      - reStructuredText
      - Inventario de la instrucción ehangor 1.0.0; actualizado en la 1.2.0 (§18 y §19) con la …
      - —
-     - 9
+     - 10
      - 10
      - ``MOVE``
      - ``doc/knowledge-base/research/reference-inventory.rst``
@@ -2234,7 +2248,7 @@ Archivos: **287**.
      - reStructuredText
      - Análisis estático del 2026-11-26, cualificado el 2026-11-27 (instrucción ehangor 1.1.0, …
      - —
-     - 5
+     - 6
      - 8
      - ``MOVE``
      - ``doc/knowledge-base/research/vlc-android-android-17.rst``
@@ -2318,7 +2332,7 @@ Archivos: **287**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 12
+     - 13
      - 10
      - ``MOVE``
      - ``doc/product/vision.rst``
@@ -2528,7 +2542,7 @@ Archivos: **287**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 13
+     - 14
      - 10
      - ``MOVE``
      - ``doc/project-management/risk-list.rst``
@@ -3312,7 +3326,7 @@ Archivos: **287**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 17
+     - 18
      - 14
      - ``MOVE``
      - ``doc/requirements/requirements-analysis.rst``
@@ -3354,7 +3368,7 @@ Archivos: **287**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 15
+     - 16
      - 28
      - ``MOVE``
      - ``doc/requirements/supplementary-specification.rst``
