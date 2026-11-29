@@ -291,10 +291,10 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Planificación
      - 39
      - 39
-     - 35
+     - 37
      - 0
      - 1
-     - 3
+     - 1
      - ``NONCOMPLIANT``
    * - Procedencia
      - 1
@@ -387,11 +387,11 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Investigación externa
      - 87
      - 87
-     - 82
+     - 84
      - 1
      - 0
-     - 4
-     - ``PENDING``
+     - 2
+     - ``NOT_VERIFIED``
    * - Normativa de referencia
      - 2
      - 2
@@ -411,11 +411,11 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Productos de trabajo
      - 34
      - 34
-     - 33
-     - 1
+     - 34
      - 0
      - 0
-     - ``PARTIAL``
+     - 0
+     - ``SATISFIED``
    * - Aplicabilidad
      - 11
      - 11
@@ -443,8 +443,8 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Gestión de configuración
      - 48
      - 48
-     - 42
-     - 3
+     - 43
+     - 2
      - 0
      - 3
      - ``NOT_VERIFIED``
@@ -584,18 +584,18 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - 1.4.1
      - 136
-     - 106
-     - 7
-     - 17
+     - 112
+     - 5
+     - 13
      - 0
      - 5
      - 1
      - 0
    * - Total
      - 982
-     - 866
-     - 32
-     - 18
+     - 872
+     - 30
+     - 14
      - 1
      - 59
      - 6
@@ -616,9 +616,9 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - ``NOT_APPLICABLE``
    * - Vigente sin cambios
      - 970
-     - 858
-     - 32
-     - 18
+     - 864
+     - 30
+     - 14
      - 1
      - 56
      - 5
@@ -684,18 +684,18 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - Implícitos, uno por obligación (951 obligaciones)
      - 951
-     - 856
-     - 12
-     - 18
+     - 862
+     - 10
+     - 14
      - 1
      - 59
      - 5
      - 0
    * - Total
      - 1026
-     - 905
-     - 16
-     - 39
+     - 911
+     - 14
+     - 35
      - 1
      - 59
      - 6
@@ -7530,8 +7530,8 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Recuperar el estado inicial (ubicación, rama, árbol, cambios, *stash*, ramas, remotos, ``develop`` y ``origin/develop``, configuración de la 1.4.0, instrucciones persistentes, decisiones, frontera y obligaciones pendientes) sin asumir el HEAD antecedente ni restaurar configuraciones antiguas
      - Gestión de configuración
      - ``PARTIAL``
-     - ``develop`` = ``origin/develop`` = ``37c76d45042dd678dcee58c89f52bf57d30c886f`` comprobado al empezar con ``git fetch`` y ``git rev-parse``, asentado en el :doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.4.0, y en I140-181b (``6c8fa8f``); rama de trabajo ``research/multimedia-and-local-inference`` creada desde ``37c76d4``, antecesor de ``1f3500a`` (``git merge-base --is-ancestor``); obligaciones pendientes de la 1.4.0 reconciliadas (I141-11)
-     - Pendiente de la instrucción actual: registro de la configuración inicial completa (árbol, *stash*, *worktrees*, hooks, ramas y remotos) en RUN-1.4.1; plan de continuidad, §14, y RUN-1.4.1 no están en ``1f3500a``
+     - ``develop`` = ``origin/develop`` = ``37c76d45042dd678dcee58c89f52bf57d30c886f`` comprobado al empezar con ``git fetch`` y ``git rev-parse`` (I140-181b, ``6c8fa8f``); ``main`` = ``2409ffe``; árbol limpio; rama de trabajo creada desde ``37c76d4``; asentado en el :doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.4.1 (``4720ff4``); obligaciones pendientes de la 1.4.0 reconciliadas (I141-11); frontera recuperada del :doc:`plan de continuidad </project-management/continuity-plan>`, §13
+     - Pendiente de la instrucción actual: RUN-1.4.1 no registra el estado inicial de *stash*, *worktrees* y hooks; al cierre se declara esa ausencia y se registra el estado observado, sin reconstruir el inicial
    * - I141-08a
      - 1.4.1, §8
      - Restricción
@@ -7545,9 +7545,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Actividad
      - Identificar y preservar el trabajo existente distinguiendo integrado, publicado, local, pendiente de integración, evidencia temporal, productos documentales, referencias externas y cambios de origen indeterminado, con los mecanismos existentes
      - Gestión de configuración
-     - ``PARTIAL``
-     - Trabajo de los frentes preservado por fusión sin reescritura (ocho fusiones en ``37c76d4..1f3500a``); evidencia temporal de los agentes fuera del repositorio por diseño (:doc:`coordinación de agentes </project-management/agent-coordination>`, §7) y su contenido con autoridad asentado en las seis investigaciones; referencias externas sin cambios atribuibles (I141-16b)
-     - Pendiente de la instrucción actual: clasificación del trabajo encontrado al empezar en RUN-1.4.1; plan de continuidad, §14, y RUN-1.4.1 no están en ``1f3500a``
+     - ``SATISFIED``
+     - Trabajo de los frentes preservado por fusión sin reescritura en la rama de trabajo; evidencia temporal de los agentes fuera del repositorio por diseño (:doc:`coordinación de agentes </project-management/agent-coordination>`, §7) y su contenido con autoridad asentado en las seis investigaciones; referencias externas sin cambios atribuibles (I141-16b); material recuperado, duplicados, copias sin Git y artefactos experimentales clasificados en el :doc:`inventario de referencias </knowledge-base/research/reference-inventory>`, §13 (``b762cf2``); configuración inicial en RUN-1.4.1
+     - —
    * - I141-09
      - 1.4.1, §9; reiterada con cambio de alcance en §129
      - Obligación
@@ -7585,17 +7585,17 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Actividad
      - Recuperar exhaustivamente las referencias de ``/tmp/`` (repositorios, *worktrees*, clones, copias, distribuciones, material documental, experimental, histórico y metodológico, duplicados e indisponibles), sin limitarse a la lista dada ni reclonar lo utilizable
      - Investigación externa
-     - ``PENDING``
-     - Las seis investigaciones registran las referencias que usan con URL, rama, commit completo y profundidad (:doc:`análisis de VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>`, §1; :doc:`reproducción multilingüe </knowledge-base/research/multimedia-playback-analysis>`, §2; :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`, §3; :doc:`inferencia local </knowledge-base/research/on-device-inference-analysis>`, §1.2; :doc:`cualificación de inferencia </knowledge-base/research/inference-qualification-analysis>`, §2; :doc:`organización multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §2), reutilizando las copias existentes (VoiceBlueprintPro, Electron Cash, vlc-android, LibVLCSharp, Seal, yt-dlp)
-     - Pendiente de la instrucción actual: el :doc:`inventario de referencias </knowledge-base/research/reference-inventory>` de ``1f3500a`` es el de la 1.4.0; su ampliación de la 1.4.1 se trabaja en ``ws/inventory`` y no está integrada
+     - ``SATISFIED``
+     - :doc:`inventario de referencias </knowledge-base/research/reference-inventory>`, §13 (``b762cf2``): las 13 referencias del §13 localizadas, 33 recuperadas, duplicados (VidBee, whisper.cpp, AAR de ``lvs-aar``), copias sin Git, artefactos experimentales y referencias inaccesibles; procedencia de dos copias de Thyrox registrada como inferencia
+     - —
    * - I141-14
      - 1.4.1, §14
      - Entregable
      - Inventario de referencias ampliado con los veinte campos por referencia pertinente, de modo que la desaparición de la copia local no pierda identidad ni conocimiento
      - Investigación externa
-     - ``PENDING``
+     - ``SATISFIED``
+     - :doc:`inventario de referencias </knowledge-base/research/reference-inventory>`, §14 (``b762cf2``) y métricas del §146 (``4b971c4``): 87 referencias en siete clases con los veinte campos (campos 1 a 13 y 14 a 20 en dos tablas por clase), commit completo, profundidad, *sparse*, licencia por componente, autoridad, hallazgos, disposición e investigación pendiente
      - —
-     - Pendiente de la instrucción actual: el :doc:`inventario de referencias </knowledge-base/research/reference-inventory>` de ``1f3500a`` es el de la 1.4.0; su ampliación de la 1.4.1 se trabaja en ``ws/inventory`` y no está integrada
    * - I141-15a
      - 1.4.1, §15
      - Obligación
@@ -8355,7 +8355,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Agentes
      - ``NONCOMPLIANT``
      - Hecho: la vista generada ``doc/engineering/document-disposition.rst`` cambió en 18 commits de ``37c76d4..1f3500a`` (``git log -- doc/engineering/document-disposition.rst``): nueve de frentes (siete al añadir su fila al CSV y dos del frente conceptual), siete fusiones que la regeneraron al resolver conflictos y dos de la coordinación; la vista de ``3d15d17`` contó un archivo que solo se versionó en ``d9f02ac``. El contexto de la ejecución pidió a cada frente añadir su fila y su entrada de índice, mientras la :doc:`coordinación de agentes </project-management/agent-coordination>`, §5, reserva los índices compartidos a un único responsable. La matriz de cumplimiento solo la modifican la coordinación y este frente
-     - Acción correctiva: en lo que queda de la 1.4.1, las filas de disposición y entradas de índice de los frentes se entregan como propuesta y las aplica el coordinador con una sola regeneración por integración; acción preventiva propuesta para la coordinación de agentes, §5. Registro en la tabla de incumplimientos (§5.3), abierto
+     - Acción correctiva: en lo que queda de la 1.4.1, las filas de disposición y entradas de índice de los frentes se entregan como propuesta y las aplica el coordinador con una sola regeneración por integración; acción preventiva aplicada en la :doc:`coordinación de agentes </project-management/agent-coordination>`, §5. Registro en la tabla de incumplimientos (§5.3), resuelto
    * - I141-125
      - 1.4.1, §125
      - Obligación
@@ -8417,9 +8417,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Obligación
      - Integrar los productos de información esperados (inventario, investigaciones, catálogos, matrices, restricciones, recursos, cualificación, corpus, evidencia, aplicabilidad, glosario, riesgos, decisiones pendientes, frontera) en secciones y autoridades existentes
      - Productos de trabajo
-     - ``PARTIAL``
-     - Matrices Modelo–Runtime, Runtime–Plataforma y Capacidad–Modelo (:doc:`inferencia local </knowledge-base/research/on-device-inference-analysis>`, §9; :doc:`organización multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §9.6); candidatos frente a UC y capacidades (:doc:`trazabilidad </requirements/traceability>`, §12.2); operación frente a tecnología (:doc:`reproducción multilingüe </knowledge-base/research/multimedia-playback-analysis>`, §3 y §7); metodología y corpus de cualificación (:doc:`cualificación de inferencia </knowledge-base/research/inference-qualification-analysis>`, §8 y §9); evidencia (:download:`whisper-cpp-cpu-transcription.json <../quality/experiments/whisper-cpp-cpu-transcription.json>`); aplicabilidad (:doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`, §10; :doc:`reproducción multilingüe </knowledge-base/research/multimedia-playback-analysis>`, §11.1); glosario (:doc:`diccionario del dominio </analysis/domain-dictionary>`, §1.1); riesgos (``cee766a``); decisiones pendientes en cada investigación
-     - Pendiente de la instrucción actual: inventario de referencias (I141-14) y frontera de continuidad (I141-162a)
+     - ``SATISFIED``
+     - Matrices Modelo–Runtime, Runtime–Plataforma y Capacidad–Modelo (:doc:`inferencia local </knowledge-base/research/on-device-inference-analysis>`, §9; :doc:`organización multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §9.6); candidatos frente a UC y capacidades (:doc:`trazabilidad </requirements/traceability>`, §12.2); operación frente a tecnología (:doc:`reproducción multilingüe </knowledge-base/research/multimedia-playback-analysis>`, §3 y §7); metodología y corpus de cualificación (:doc:`cualificación de inferencia </knowledge-base/research/inference-qualification-analysis>`, §8 y §9); evidencia (:download:`whisper-cpp-cpu-transcription.json <../quality/experiments/whisper-cpp-cpu-transcription.json>`); aplicabilidad (:doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`, §10; :doc:`reproducción multilingüe </knowledge-base/research/multimedia-playback-analysis>`, §11.1); glosario (:doc:`diccionario del dominio </analysis/domain-dictionary>`, §1.1); riesgos (``cee766a``); inventario (:doc:`inventario de referencias </knowledge-base/research/reference-inventory>`, §13 y §14); decisiones pendientes y frontera (:doc:`plan de continuidad </project-management/continuity-plan>`, §14)
+     - —
    * - I141-134
      - 1.4.1, §134
      - Obligación
@@ -8545,9 +8545,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Actividad
      - Preparar la frontera para la 1.5.0 (necesidades declaradas y por validar, capacidades, UC afectados, requisitos candidatos, reglas, contradicciones, conceptos y relaciones pendientes, restricciones, criterios de cualificación, decisiones reservadas, dependencias y actividades independientes)
      - Planificación
-     - ``PENDING``
-     - Material de entrada: propuestas para la 1.5.0 en :doc:`trazabilidad </requirements/traceability>`, §12.5, preguntas Q1 a Q17 del :doc:`modelo conceptual </analysis/domain-model>`, §9, y decisiones pendientes de cada investigación
-     - Pendiente de la instrucción actual: plan de continuidad, §14, y RUN-1.4.1 no están en ``1f3500a``
+     - ``SATISFIED``
+     - :doc:`Plan de continuidad </project-management/continuity-plan>`, §14.1 (frontera), §14.3 (preparación para la 1.5.0, con los quince elementos del §162 y la determinación) y §14.4 (actividades independientes) (``4720ff4``); entrada: :doc:`trazabilidad </requirements/traceability>`, §12.5, y Q1 a Q17 del :doc:`modelo conceptual </analysis/domain-model>`
+     - —
    * - I141-162b
      - 1.4.1, §162
      - Restricción
@@ -8561,9 +8561,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Obligación
      - Formular cada decisión del Responsable con pregunta exacta, necesidad, alternativas, evidencia, consecuencias, elementos afectados, actividades condicionadas y recomendación, sin listas genéricas
      - Planificación
-     - ``PENDING``
-     - Decisiones identificadas en las investigaciones (por ejemplo, :doc:`reproducción multilingüe </knowledge-base/research/multimedia-playback-analysis>`, §12; :doc:`organización multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §14; :doc:`capacidades </analysis/capabilities>`, §12.3)
-     - Pendiente de la instrucción actual: preguntas consolidadas en la frontera; plan de continuidad, §14, y RUN-1.4.1 no están en ``1f3500a``
+     - ``SATISFIED``
+     - :doc:`Plan de continuidad </project-management/continuity-plan>`, §14.2 (``4720ff4``): D141-01 a D141-09, cada una con pregunta exacta y necesidad, alternativas, evidencia, consecuencias, elementos afectados y actividades condicionadas, y recomendación de la coordinación; las actividades independientes no quedan detenidas (§14.4)
+     - —
    * - I141-164
      - 1.4.1, §164
      - Criterio
@@ -10614,11 +10614,11 @@ Un registro por incumplimiento (1.2.1, §93; 1.3.0, §106), entre las marcas ``c
      - Conflictos repetidos en cada integración, resueltos sin pérdida; un commit intermedio (``3d15d17``) no pasaría el gate ``docs`` por sí solo; ninguna fila perdida (vista regenerada y verificada en ``1f3500a``)
      - En lo que queda de la 1.4.1, los frentes entregan sus filas de disposición y entradas de índice como propuesta y el coordinador las aplica con una sola regeneración por integración
      - Propuesta para la coordinación de agentes, §5: las filas del CSV de disposición y las entradas de los índices de la base de conocimiento son autoridad transversal del coordinador; el contexto de cada ejecución no autoriza a los frentes a editarlas
-     - Aplicar la propuesta en la coordinación de agentes (propietario: el coordinador)
-     - ``check_compliance`` y la vista regenerada coinciden en la configuración publicada; número de commits que cambian la vista en lo que queda de la ejecución
-     - Abierto
+     - Regla preventiva aplicada en la :doc:`coordinación de agentes </project-management/agent-coordination>`, §5 («Filas de disposición e índices de la base de conocimiento»)
+     - Regla vigente desde la integración de ``ws/obligations`` (``1cc10f2``); ningún frente activo edita la vista ni los índices desde entonces; la vista coincide con el CSV (``document_disposition --check-output``)
+     - Resuelto
      - Rige en cada ejecución con agentes que añadan documentos
-     - ``NONCOMPLIANT``: hecho consumado en esta ejecución; acción preventiva propuesta, no aplicada
+     - ``NONCOMPLIANT``: hecho consumado en esta ejecución; corregido y con acción preventiva
 
 .. compliance-noncompliance:end
 
@@ -10870,4 +10870,4 @@ Recalculadas el 2026-11-28 sobre ``3dcf0c4``; las referencias son las del §18 d
    * - Instrucción 1.4.0 (reconciliación de obligaciones)
      - Sobre ``261d966`` (rama ``analysis/product-vision-and-domain``, con los seis frentes de agentes integrados y Mermaid retirado). §176 a §178: 233 apartados, 157 obligaciones (``I140-…``), 36 apartados sin fila y 48 reiterados (§5.1); los cierres pendientes quedan ``PENDING`` con la condición exacta; la validación nativa en Windows de la ubicación de FFmpeg es ``PARTIAL`` por bloqueo real del entorno. Reconciliación focalizada: I100-23, I100-28, I100-29 e I100-44 pasan a ``SATISFIED`` con el análisis de la 1.4.0 y sus criterios; I100-46 pasa de ``PENDING`` a ``PARTIAL``; I100-38, I100-42, I100-43 e I100-45 reducen lo pendiente; evidencia actualizada en I100-03a, I100-27, I100-49, I100-50, I100-66, I110-38, I121-43, I121-94, I130-54, I130-80, I130-91, I130-92 e I130-117 (``.md`` de ``doc/``: 59 → 0; Mermaid: 22 → 0; build de FFmpeg fuera del árbol; decisión §27.3 resuelta). Cambios autorizados: AC-07 (sustitución de la conservación de Mermaid) y AC-08 (RST único y retirada de MyST); AC-02 a AC-05 citan su confirmación en la 1.4.0. Incumplimientos: los históricos se conservan con su aplicabilidad actualizada; nuevo I140-158 (colisión de ADR-0039 entre dos frentes), corregido y resuelto con su acción preventiva (coordinación de agentes, §5). La identidad del §7 se añade a las procedencias de I100-03a, I100-03b, I110-03a, I110-03b e I111-04
    * - Instrucción 1.4.1 (reconciliación de obligaciones)
-     - Sobre ``1f3500a`` (rama ``research/multimedia-and-local-inference``, con los ocho frentes de investigación y reconciliación integrados; el inventario de referencias, en curso). §11: publicación de la 1.4.0 asentada (``6c8fa8f``; 145 → 148 obligaciones I140 ``SATISFIED`` y tres de la respuesta final ``NOT_VERIFIED``) y corrección focalizada de cifras desactualizadas (BRF-01 a BRF-12; poblaciones del modelo conceptual; ``ab88299``). 166 apartados, 136 obligaciones (``I141-…``), 12 apartados sin fila y 28 reiterados, 2 de ellos reiterados en parte (§5.1); las que dependen del cierre o del inventario quedan ``PENDING`` con la condición exacta; ``PARTIAL``: escenario de referencia, configuración inicial, trabajo existente, poblaciones, Opal, privacidad y productos de trabajo. Incumplimiento nuevo: I141-124b (regeneraciones repetidas de la vista de disposición), abierto con su acción correctiva y una preventiva propuesta (§5.3). AC-02 y AC-04 citan su confirmación en la 1.4.1; la terminología del §6 se añade, con cambio de alcance, a las procedencias de I100-03a, I100-03b, I110-03a e I110-03b
+     - Sobre ``1f3500a`` (rama ``research/multimedia-and-local-inference``, con los ocho frentes de investigación y reconciliación integrados; el inventario de referencias, en curso). §11: publicación de la 1.4.0 asentada (``6c8fa8f``; 145 → 148 obligaciones I140 ``SATISFIED`` y tres de la respuesta final ``NOT_VERIFIED``) y corrección focalizada de cifras desactualizadas (BRF-01 a BRF-12; poblaciones del modelo conceptual; ``ab88299``). 166 apartados, 136 obligaciones (``I141-…``), 12 apartados sin fila y 28 reiterados, 2 de ellos reiterados en parte (§5.1); las que dependen del cierre o del inventario quedan ``PENDING`` con la condición exacta; ``PARTIAL``: escenario de referencia, configuración inicial, trabajo existente, poblaciones, Opal, privacidad y productos de trabajo. Incumplimiento nuevo: I141-124b (regeneraciones repetidas de la vista de disposición), abierto con su acción correctiva y una preventiva propuesta (§5.3). AC-02 y AC-04 citan su confirmación en la 1.4.1; la terminología del §6 se añade, con cambio de alcance, a las procedencias de I100-03a, I100-03b, I110-03a e I110-03b. Reconciliación de la coordinación tras integrar el inventario, la continuidad (§14) y RUN-1.4.1: I141-08b, I141-13, I141-14, I141-133, I141-162a e I141-163 pasan a ``SATISFIED``; I141-07 sigue ``PARTIAL`` (estado inicial de *stash*, *worktrees* y hooks no registrado); I141-124b, resuelto con la regla preventiva aplicada en la coordinación de agentes, §5
