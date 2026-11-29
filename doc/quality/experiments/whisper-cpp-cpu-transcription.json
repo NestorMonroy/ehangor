@@ -1,0 +1,478 @@
+{
+  "models": [
+    {
+      "file": "ggml-tiny.en.bin",
+      "size_bytes": 77704715,
+      "sha256": "921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f",
+      "repetitions": [
+        {
+          "repetition": 1,
+          "exit_code": 0,
+          "wall_s": 8.755,
+          "max_rss_kib": 259604,
+          "user_s": 15.509,
+          "sys_s": 0.218,
+          "timings": {
+            "load_time_ms": 101.31,
+            "mel_time_ms": 180.15,
+            "sample_time_ms": 1346.09,
+            "encode_time_ms": 2041.43,
+            "decode_time_ms": 45.71,
+            "batchd_time_ms": 4563.13,
+            "prompt_time_ms": 356.87,
+            "total_time_ms": 8715.42
+          },
+          "rtf_processing": 0.1046,
+          "rtf_wall": 0.1063,
+          "segments": 18,
+          "last_segment_end_s": 81.78,
+          "segment_offsets_monotonic": true,
+          "text_sha256": "2128a4a2bc3ba4861b08c4d8546f3ef206edbee02e6ef1522d3b4f2ccd4a4ad7",
+          "error_rates": {
+            "substitutions": 20,
+            "deletions": 2,
+            "insertions": 0,
+            "reference_words": 188,
+            "wer": 0.117,
+            "cer": 0.0537
+          },
+          "transcript": "Nor is Mr. Quilter's manner less interesting than his matter.\nHe has grave doubts whether Sir Frederick Layton's work is really Greek after all, and\ncan discover in it but little of rocky Ithaca.\nLinnell's pictures are a sort of up-gards and atom paintings, and Mason's exquisite\nidles are as national as a jingo poem.\nMr. Burkett Foster's landscapes smile at one much in the same way that Mr. Carker used\nto flash his teeth.\nAnd Mr. John Collier gives his sitter a cheerful slap in the back, before he says, like\na shampooer and a Turkish bath.\nNext man, he laments most bitterly the divorce that has been made between decorative\nart and what we usually call pictures.\nSix a customary appeal to the last judgment and reminds us that in the great days of art\nMichelangelo was the furnishing upholsterer.\nThe little girl had been asleep, but she heard the wraps and opened the door.\nWhere is that?\nThe buzzers were triggered as muscles into complete relaxation.\nThe other voice snapped with a harsh urgency, clearly used to command.\nthe 20s, 10 seconds."
+        },
+        {
+          "repetition": 2,
+          "exit_code": 0,
+          "wall_s": 8.252,
+          "max_rss_kib": 259840,
+          "user_s": 14.781,
+          "sys_s": 0.212,
+          "timings": {
+            "load_time_ms": 124.62,
+            "mel_time_ms": 184.1,
+            "sample_time_ms": 1257.01,
+            "encode_time_ms": 2146.4,
+            "decode_time_ms": 44.12,
+            "batchd_time_ms": 4039.2,
+            "prompt_time_ms": 345.82,
+            "total_time_ms": 8216.51
+          },
+          "rtf_processing": 0.0983,
+          "rtf_wall": 0.1002,
+          "segments": 18,
+          "last_segment_end_s": 81.78,
+          "segment_offsets_monotonic": true,
+          "text_sha256": "2128a4a2bc3ba4861b08c4d8546f3ef206edbee02e6ef1522d3b4f2ccd4a4ad7",
+          "error_rates": {
+            "substitutions": 20,
+            "deletions": 2,
+            "insertions": 0,
+            "reference_words": 188,
+            "wer": 0.117,
+            "cer": 0.0537
+          },
+          "transcript": "Nor is Mr. Quilter's manner less interesting than his matter.\nHe has grave doubts whether Sir Frederick Layton's work is really Greek after all, and\ncan discover in it but little of rocky Ithaca.\nLinnell's pictures are a sort of up-gards and atom paintings, and Mason's exquisite\nidles are as national as a jingo poem.\nMr. Burkett Foster's landscapes smile at one much in the same way that Mr. Carker used\nto flash his teeth.\nAnd Mr. John Collier gives his sitter a cheerful slap in the back, before he says, like\na shampooer and a Turkish bath.\nNext man, he laments most bitterly the divorce that has been made between decorative\nart and what we usually call pictures.\nSix a customary appeal to the last judgment and reminds us that in the great days of art\nMichelangelo was the furnishing upholsterer.\nThe little girl had been asleep, but she heard the wraps and opened the door.\nWhere is that?\nThe buzzers were triggered as muscles into complete relaxation.\nThe other voice snapped with a harsh urgency, clearly used to command.\nthe 20s, 10 seconds."
+        },
+        {
+          "repetition": 3,
+          "exit_code": 0,
+          "wall_s": 8.421,
+          "max_rss_kib": 259724,
+          "user_s": 15.039,
+          "sys_s": 0.301,
+          "timings": {
+            "load_time_ms": 142.26,
+            "mel_time_ms": 224.96,
+            "sample_time_ms": 1278.86,
+            "encode_time_ms": 2266.26,
+            "decode_time_ms": 46.56,
+            "batchd_time_ms": 4031.66,
+            "prompt_time_ms": 317.07,
+            "total_time_ms": 8382.46
+          },
+          "rtf_processing": 0.1001,
+          "rtf_wall": 0.1023,
+          "segments": 18,
+          "last_segment_end_s": 81.78,
+          "segment_offsets_monotonic": true,
+          "text_sha256": "2128a4a2bc3ba4861b08c4d8546f3ef206edbee02e6ef1522d3b4f2ccd4a4ad7",
+          "error_rates": {
+            "substitutions": 20,
+            "deletions": 2,
+            "insertions": 0,
+            "reference_words": 188,
+            "wer": 0.117,
+            "cer": 0.0537
+          },
+          "transcript": "Nor is Mr. Quilter's manner less interesting than his matter.\nHe has grave doubts whether Sir Frederick Layton's work is really Greek after all, and\ncan discover in it but little of rocky Ithaca.\nLinnell's pictures are a sort of up-gards and atom paintings, and Mason's exquisite\nidles are as national as a jingo poem.\nMr. Burkett Foster's landscapes smile at one much in the same way that Mr. Carker used\nto flash his teeth.\nAnd Mr. John Collier gives his sitter a cheerful slap in the back, before he says, like\na shampooer and a Turkish bath.\nNext man, he laments most bitterly the divorce that has been made between decorative\nart and what we usually call pictures.\nSix a customary appeal to the last judgment and reminds us that in the great days of art\nMichelangelo was the furnishing upholsterer.\nThe little girl had been asleep, but she heard the wraps and opened the door.\nWhere is that?\nThe buzzers were triggered as muscles into complete relaxation.\nThe other voice snapped with a harsh urgency, clearly used to command.\nthe 20s, 10 seconds."
+        }
+      ],
+      "cancellation": [
+        {
+          "repetition": 1,
+          "exit_code": -2,
+          "wall_s": 3.014,
+          "signal": "SIGINT",
+          "sent_after_s": 3.004,
+          "exit_latency_s": 0.01,
+          "stdout_chars": 490
+        },
+        {
+          "repetition": 2,
+          "exit_code": -2,
+          "wall_s": 3.015,
+          "signal": "SIGINT",
+          "sent_after_s": 3.005,
+          "exit_latency_s": 0.01,
+          "stdout_chars": 490
+        },
+        {
+          "repetition": 3,
+          "exit_code": -2,
+          "wall_s": 3.013,
+          "signal": "SIGINT",
+          "sent_after_s": 3.001,
+          "exit_latency_s": 0.012,
+          "stdout_chars": 490
+        }
+      ],
+      "summary": {
+        "repetitions": 3,
+        "all_exit_codes_zero": true,
+        "identical_transcripts": true,
+        "load_time_ms_median": 124.62,
+        "load_time_ms_range": [
+          101.31,
+          142.26
+        ],
+        "rtf_processing_median": 0.1001,
+        "rtf_processing_range": [
+          0.0983,
+          0.1046
+        ],
+        "rtf_wall_median": 0.1023,
+        "max_rss_mib_median": 253.6,
+        "wer_manifest_normalization": 0.117,
+        "cer_manifest_normalization": 0.0537,
+        "wer_extended_normalization_illustrative": 0.0745,
+        "cancellation_exit_latency_s_range": [
+          0.01,
+          0.012
+        ]
+      }
+    },
+    {
+      "file": "ggml-base.en.bin",
+      "size_bytes": 147964211,
+      "sha256": "a03779c86df3323075f5e796cb2ce5029f00ec8869eee3fdfb897afe36c6d002",
+      "repetitions": [
+        {
+          "repetition": 1,
+          "exit_code": 0,
+          "wall_s": 15.122,
+          "max_rss_kib": 375564,
+          "user_s": 27.588,
+          "sys_s": 0.35,
+          "timings": {
+            "load_time_ms": 129.74,
+            "mel_time_ms": 167.8,
+            "sample_time_ms": 1237.77,
+            "encode_time_ms": 4624.74,
+            "decode_time_ms": 50.93,
+            "batchd_time_ms": 8140.63,
+            "prompt_time_ms": 637.12,
+            "total_time_ms": 15090.93
+          },
+          "rtf_processing": 0.1817,
+          "rtf_wall": 0.1837,
+          "segments": 17,
+          "last_segment_end_s": 81.78,
+          "segment_offsets_monotonic": true,
+          "text_sha256": "6dc378f5d40dfd121309e58c661214fbdfd227b7d8d3d1de9217b301591a4d56",
+          "error_rates": {
+            "substitutions": 18,
+            "deletions": 3,
+            "insertions": 0,
+            "reference_words": 188,
+            "wer": 0.1117,
+            "cer": 0.0537
+          },
+          "transcript": "Nor is Mr. Quilter's manner less interesting than his matter.\nHe has grave doubts whether Sir Frederick Layton's work is really Greek after all, and\ncan discover in it but little of rocky Ithaca.\nLynille's pictures are a sort of up-guards and atom paintings, and Mason's exquisite\nidols are as national as a jingo poem.\nMr. Birkett Foster's landscapes smile at one much in the same way that Mr. Carker used\nto flash his teeth.\nAnd Mr. John Collier gives his sitter a cheerful slap on the back, before he says, like a shampoo\nor a Turkish bath.\nNext man, he laments most bitterly the divorce that has been made between decorative art\nand what we usually call pictures, makes a customary appeal to the last judgment and\nreminds us that in the great days of art Michelangelo was the furnishing upholsteror.\nThe little girl had been asleep, but she heard the raps and opened the door.\nWhere is that?\nThe buzzers were triggered his muscles into complete relaxation.\nThe other voice snapped with a harsh urgency clearly used to command.\n20s, 10 seconds."
+        },
+        {
+          "repetition": 2,
+          "exit_code": 0,
+          "wall_s": 15.23,
+          "max_rss_kib": 375736,
+          "user_s": 27.461,
+          "sys_s": 0.35,
+          "timings": {
+            "load_time_ms": 135.51,
+            "mel_time_ms": 236.64,
+            "sample_time_ms": 1251.22,
+            "encode_time_ms": 4510.74,
+            "decode_time_ms": 44.58,
+            "batchd_time_ms": 8464.66,
+            "prompt_time_ms": 459.51,
+            "total_time_ms": 15198.67
+          },
+          "rtf_processing": 0.1829,
+          "rtf_wall": 0.185,
+          "segments": 17,
+          "last_segment_end_s": 81.78,
+          "segment_offsets_monotonic": true,
+          "text_sha256": "6dc378f5d40dfd121309e58c661214fbdfd227b7d8d3d1de9217b301591a4d56",
+          "error_rates": {
+            "substitutions": 18,
+            "deletions": 3,
+            "insertions": 0,
+            "reference_words": 188,
+            "wer": 0.1117,
+            "cer": 0.0537
+          },
+          "transcript": "Nor is Mr. Quilter's manner less interesting than his matter.\nHe has grave doubts whether Sir Frederick Layton's work is really Greek after all, and\ncan discover in it but little of rocky Ithaca.\nLynille's pictures are a sort of up-guards and atom paintings, and Mason's exquisite\nidols are as national as a jingo poem.\nMr. Birkett Foster's landscapes smile at one much in the same way that Mr. Carker used\nto flash his teeth.\nAnd Mr. John Collier gives his sitter a cheerful slap on the back, before he says, like a shampoo\nor a Turkish bath.\nNext man, he laments most bitterly the divorce that has been made between decorative art\nand what we usually call pictures, makes a customary appeal to the last judgment and\nreminds us that in the great days of art Michelangelo was the furnishing upholsteror.\nThe little girl had been asleep, but she heard the raps and opened the door.\nWhere is that?\nThe buzzers were triggered his muscles into complete relaxation.\nThe other voice snapped with a harsh urgency clearly used to command.\n20s, 10 seconds."
+        },
+        {
+          "repetition": 3,
+          "exit_code": 0,
+          "wall_s": 15.027,
+          "max_rss_kib": 375800,
+          "user_s": 27.356,
+          "sys_s": 0.39,
+          "timings": {
+            "load_time_ms": 139.5,
+            "mel_time_ms": 169.37,
+            "sample_time_ms": 1244.76,
+            "encode_time_ms": 4588.28,
+            "decode_time_ms": 47.3,
+            "batchd_time_ms": 8156.48,
+            "prompt_time_ms": 532.87,
+            "total_time_ms": 14986.28
+          },
+          "rtf_processing": 0.1803,
+          "rtf_wall": 0.1825,
+          "segments": 17,
+          "last_segment_end_s": 81.78,
+          "segment_offsets_monotonic": true,
+          "text_sha256": "6dc378f5d40dfd121309e58c661214fbdfd227b7d8d3d1de9217b301591a4d56",
+          "error_rates": {
+            "substitutions": 18,
+            "deletions": 3,
+            "insertions": 0,
+            "reference_words": 188,
+            "wer": 0.1117,
+            "cer": 0.0537
+          },
+          "transcript": "Nor is Mr. Quilter's manner less interesting than his matter.\nHe has grave doubts whether Sir Frederick Layton's work is really Greek after all, and\ncan discover in it but little of rocky Ithaca.\nLynille's pictures are a sort of up-guards and atom paintings, and Mason's exquisite\nidols are as national as a jingo poem.\nMr. Birkett Foster's landscapes smile at one much in the same way that Mr. Carker used\nto flash his teeth.\nAnd Mr. John Collier gives his sitter a cheerful slap on the back, before he says, like a shampoo\nor a Turkish bath.\nNext man, he laments most bitterly the divorce that has been made between decorative art\nand what we usually call pictures, makes a customary appeal to the last judgment and\nreminds us that in the great days of art Michelangelo was the furnishing upholsteror.\nThe little girl had been asleep, but she heard the raps and opened the door.\nWhere is that?\nThe buzzers were triggered his muscles into complete relaxation.\nThe other voice snapped with a harsh urgency clearly used to command.\n20s, 10 seconds."
+        }
+      ],
+      "cancellation": [
+        {
+          "repetition": 1,
+          "exit_code": -2,
+          "wall_s": 3.019,
+          "signal": "SIGINT",
+          "sent_after_s": 3.001,
+          "exit_latency_s": 0.018,
+          "stdout_chars": 0
+        },
+        {
+          "repetition": 2,
+          "exit_code": -2,
+          "wall_s": 3.021,
+          "signal": "SIGINT",
+          "sent_after_s": 3.001,
+          "exit_latency_s": 0.02,
+          "stdout_chars": 0
+        },
+        {
+          "repetition": 3,
+          "exit_code": -2,
+          "wall_s": 3.013,
+          "signal": "SIGINT",
+          "sent_after_s": 3.001,
+          "exit_latency_s": 0.012,
+          "stdout_chars": 0
+        }
+      ],
+      "summary": {
+        "repetitions": 3,
+        "all_exit_codes_zero": true,
+        "identical_transcripts": true,
+        "load_time_ms_median": 135.51,
+        "load_time_ms_range": [
+          129.74,
+          139.5
+        ],
+        "rtf_processing_median": 0.1817,
+        "rtf_processing_range": [
+          0.1803,
+          0.1829
+        ],
+        "rtf_wall_median": 0.1837,
+        "max_rss_mib_median": 366.9,
+        "wer_manifest_normalization": 0.1117,
+        "cer_manifest_normalization": 0.0537,
+        "wer_extended_normalization_illustrative": 0.0691,
+        "cancellation_exit_latency_s_range": [
+          0.012,
+          0.02
+        ]
+      }
+    }
+  ],
+  "date_utc": "2026-11-29T02:38:31+00:00",
+  "system_info": "n_threads = 2 / 2 | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | OPENMP = 1 | REPACK = 1 |",
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 2,
+  "threads": 2,
+  "repetitions_per_model": 3,
+  "audio": {
+    "path_role": "concatenated stream (not versioned)",
+    "sha256": "052852e6cfea635451498cea71d3b6285719a9fa697656420e3a16d7459bcae9",
+    "duration_s": 82.335
+  },
+  "reference_normalization": "lowercase; hyphen -> space; drop every character except a-z, 0-9, apostrophe, space; collapse whitespace; no number expansion (a spelled-out reference vs a digit hypothesis counts as an error)",
+  "experiment": {
+    "id": "whisper-cpp-cpu-transcription",
+    "nature": "isolated research experiment (ehangor 1.4.1, section 104); not product code, not a product dependency",
+    "question": "Can a pinned whisper.cpp build transcribe a short permitted-use English stream on a Linux CPU, and what load time, processing RTF, peak RSS, error rate and cancellation behaviour does it show under a fixed configuration?",
+    "verdict_candidate": "EXECUTABLE_NOT_QUALIFIED",
+    "verdict_reason": "Inference demonstrated (3/3 repetitions per model, exit 0, identical transcripts) but no acceptance criteria exist for any ehangor activity, the corpus is 82 s of one read-speech speaker, timestamps were not compared with a reference alignment, recovery was not evaluated and the environment is one 2-vCPU virtual machine."
+  },
+  "provenance": {
+    "runtime": {
+      "name": "whisper.cpp",
+      "url": "https://github.com/ggml-org/whisper.cpp",
+      "commit": "79b11911d9d38c4be2fc7dc8b4efeff3324c090f",
+      "commit_date": "2026-11-26T11:14:52+01:00",
+      "license": "MIT (LICENSE at the commit)",
+      "build": "cmake -S whisper-src -B whisper-build -DCMAKE_BUILD_TYPE=Release -DWHISPER_BUILD_TESTS=OFF -DBUILD_SHARED_LIBS=OFF -DGGML_NATIVE=ON; cmake --build whisper-build -j2 --target whisper-cli",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "cmake": "cmake version 3.28.3",
+      "binary_sha256": "e0b7151559a847df88c7ede14da98e0cf43ae632b51787a473bbc088cf43872b",
+      "note": "Built from a separate full shallow clone at the same commit as /tmp/ref141/whisper.cpp, whose sparse checkout lacks src/ and ggml/."
+    },
+    "models": [
+      {
+        "file": "ggml-tiny.en.bin",
+        "source": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-tiny.en.bin",
+        "repository_revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+        "size_bytes": 77704715,
+        "sha256": "921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f",
+        "sha256_matches_hf_lfs_oid": true,
+        "license": "MIT (repository card); OpenAI Whisper weights released under MIT",
+        "format": "ggml (whisper.cpp), F16 weights as distributed"
+      },
+      {
+        "file": "ggml-base.en.bin",
+        "source": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-base.en.bin",
+        "repository_revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+        "size_bytes": 147964211,
+        "sha256": "a03779c86df3323075f5e796cb2ce5029f00ec8869eee3fdfb897afe36c6d002",
+        "sha256_matches_hf_lfs_oid": true,
+        "license": "MIT (repository card); OpenAI Whisper weights released under MIT",
+        "format": "ggml (whisper.cpp), F16 weights as distributed"
+      }
+    ],
+    "audio": {
+      "source": "LibriSpeech dev-clean (Panayotov, Chen, Povey, Khudanpur 2015), speaker 1272, ten utterances",
+      "license": "CC BY 4.0",
+      "obtained_from": "edge-llm-bench evaldata/asr/librispeech-dev-clean-1272-82s at 76711d45aee03541835a02cb1624cbbb3d112c31",
+      "parts": [
+        {
+          "file": "libri_1272_128104_0001.wav",
+          "sha256": "473b1bb573e8f7cdcd639c6e318036236190107b66bfe6892286121a92d464c1",
+          "duration_s": 4.815
+        },
+        {
+          "file": "libri_1272_128104_0003.wav",
+          "sha256": "fc23353b884061a5c5784b0cf6b5c539680c50cfae993882822ebdd4a06ddf8c",
+          "duration_s": 9.9
+        },
+        {
+          "file": "libri_1272_128104_0004.wav",
+          "sha256": "4798e34d9a323ed835ae6055172236f8965dd5ccf146c25758711023ecc8b2e6",
+          "duration_s": 29.4
+        },
+        {
+          "file": "libri_1272_128104_0009.wav",
+          "sha256": "f91fae94e75d6e831eede05bff930beab5300cfc484a806ea196df2d6f219e19",
+          "duration_s": 18.29
+        },
+        {
+          "file": "libri_1272_135031_0003.wav",
+          "sha256": "97d4e34f22051bbb0d356a9edfb520c7ea97680a711d27f1588097fe01882fd0",
+          "duration_s": 4.755
+        },
+        {
+          "file": "libri_1272_135031_0014.wav",
+          "sha256": "3f2d957a489d4ef52b7005e7291a49b8dc16260909228b9604d895fc8e642f2d",
+          "duration_s": 1.74
+        },
+        {
+          "file": "libri_1272_141231_0006.wav",
+          "sha256": "67b89253e6607a0a1ee53f5db5517922621c3bf524f5270a1dfe6890a61161e8",
+          "duration_s": 4.93
+        },
+        {
+          "file": "libri_1272_141231_0011.wav",
+          "sha256": "5fe345e051f4ee7a00c6e9291a3ab9d6352ad802b3ec76e566dc39f236f9eb0d",
+          "duration_s": 5.015
+        },
+        {
+          "file": "libri_1272_141231_0013.wav",
+          "sha256": "c667674a25acacf6a120ec4234dfdb95015f3711d6f713946fa48da76068a6f6",
+          "duration_s": 1.64
+        },
+        {
+          "file": "libri_1272_141231_0016.wav",
+          "sha256": "1a75673943ef4b7ed38985fe1355b00683c89fd69cf32207ad913f900247a313",
+          "duration_s": 1.85
+        }
+      ],
+      "stream_rule": "concatenate the files in this order with no inserted silence; the driver writes the stream WAV and records its sha256",
+      "stream_frames": 1317359
+    },
+    "memory_measurement": "os.wait4 ru_maxrss of the whisper-cli child (equivalent to GNU time 'Maximum resident set size'); /usr/bin/time is not installed on the host",
+    "rtf_definition": "rtf_processing = (whisper total_time - load_time) / audio duration; rtf_wall = process wall time / audio duration",
+    "command": "whisper-cli -m <model> -f <stream.wav> -l en -t 2 -otxt -oj -of <tmp>/out (defaults: beam size 5, best-of 5, flash attention on)",
+    "cancellation_command": "whisper-cli -m <model> -f <stream.wav> -l en -t 2 -np; SIGINT 3 s after start",
+    "scripts": {
+      "prepare_audio.py": {
+        "sha256": "54e24139d5818104a63f30eb123db3ab23c3d730e2ce6264708726bbfd5b3615",
+        "source": "\"\"\"Verify the LibriSpeech dev-clean 1272 parts against the edge-llm-bench manifest and concatenate them.\"\"\"\nimport hashlib, json, shutil, sys, wave\nfrom pathlib import Path\n\nsrc = Path(sys.argv[1]); out = Path(sys.argv[2])\nmanifest = json.loads((src / \"manifest.json\").read_text())\nby_id = {u[\"utterance\"]: u for u in manifest[\"utterances\"]}\nout.mkdir(parents=True, exist_ok=True)\nframes = []; params = None\nfor uid in manifest[\"stream\"][\"order\"]:\n    u = by_id[uid]; f = src / u[\"file\"]\n    digest = hashlib.sha256(f.read_bytes()).hexdigest()\n    if digest != u[\"sha256\"]:\n        sys.exit(f\"sha256 mismatch {f}\")\n    shutil.copyfile(f, out / u[\"file\"])\n    with wave.open(str(f)) as w:\n        p = (w.getnchannels(), w.getsampwidth(), w.getframerate())\n        params = params or p\n        assert p == params, (f, p)\n        frames.append(w.readframes(w.getnframes()))\nstream = out / \"librispeech-dev-clean-1272-82s.wav\"\nwith wave.open(str(stream), \"wb\") as w:\n    w.setnchannels(params[0]); w.setsampwidth(params[1]); w.setframerate(params[2])\n    w.writeframes(b\"\".join(frames))\nwith wave.open(str(stream)) as w:\n    n = w.getnframes(); rate = w.getframerate()\nprint(json.dumps({\"stream\": str(stream), \"frames\": n, \"expected_frames\": manifest[\"stream\"][\"frames\"],\n                  \"duration_s\": n / rate, \"sha256\": hashlib.sha256(stream.read_bytes()).hexdigest(),\n                  \"params\": params}))\n"
+      },
+      "run_whisper_experiment.py": {
+        "sha256": "af850574a4e66e42ca7ecd263bbdc4120e74b9d56b171b573017ae03ba2ed214",
+        "source": "\"\"\"Isolated whisper.cpp CPU transcription experiment (research only, not product code).\n\nUsage: python3 -I run_whisper_experiment.py <whisper-cli> <audio.wav> <manifest.json> <out.json> <model>...\nEach repetition is a fresh process; peak resident memory comes from os.wait4 (ru_maxrss).\n\"\"\"\nimport datetime, hashlib, json, os, platform, re, signal, subprocess, sys, tempfile, time\nfrom pathlib import Path\n\ncli, audio, manifest_path, out_path = map(Path, sys.argv[1:5])\nmodels = [Path(m) for m in sys.argv[5:]]\nREPS = 3\nTHREADS = 2\nmanifest = json.loads(manifest_path.read_text())\nreference = manifest[\"stream\"][\"reference\"]\n\n\ndef normalize(text):\n    # Manifest rule: lowercase; hyphen -> space; keep a-z 0-9 apostrophe space; collapse.\n    text = text.lower().replace(\"-\", \" \")\n    text = re.sub(r\"[^a-z0-9' ]\", \" \", text)\n    return text.split()\n\n\ndef edit_ops(ref, hyp):\n    n, m = len(ref), len(hyp)\n    d = [[0] * (m + 1) for _ in range(n + 1)]\n    for i in range(n + 1):\n        d[i][0] = i\n    for j in range(m + 1):\n        d[0][j] = j\n    for i in range(1, n + 1):\n        for j in range(1, m + 1):\n            d[i][j] = min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (ref[i - 1] != hyp[j - 1]))\n    i, j, s, dl, ins = n, m, 0, 0, 0\n    while i > 0 or j > 0:\n        if i > 0 and j > 0 and d[i][j] == d[i - 1][j - 1] + (ref[i - 1] != hyp[j - 1]):\n            s += ref[i - 1] != hyp[j - 1]; i -= 1; j -= 1\n        elif i > 0 and d[i][j] == d[i - 1][j] + 1:\n            dl += 1; i -= 1\n        else:\n            ins += 1; j -= 1\n    return {\"substitutions\": s, \"deletions\": dl, \"insertions\": ins, \"reference_words\": n,\n            \"wer\": round((s + dl + ins) / n, 4)}\n\n\ndef cer(ref_words, hyp_words):\n    r, h = list(\" \".join(ref_words)), list(\" \".join(hyp_words))\n    prev = list(range(len(h) + 1))\n    for i in range(1, len(r) + 1):\n        cur = [i] + [0] * len(h)\n        for j in range(1, len(h) + 1):\n            cur[j] = min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (r[i - 1] != h[j - 1]))\n        prev = cur\n    return round(prev[-1] / len(r), 4)\n\n\ndef timings(stderr):\n    out = {}\n    for key in (\"load time\", \"mel time\", \"sample time\", \"encode time\", \"decode time\", \"batchd time\",\n                \"prompt time\", \"total time\"):\n        m = re.search(rf\"whisper_print_timings:\\s+{key}\\s*=\\s*([0-9.]+) ms\", stderr)\n        if m:\n            out[key.replace(\" \", \"_\") + \"_ms\"] = float(m.group(1))\n    sysinfo = re.search(r\"system_info: (.*)\", stderr)\n    return out, (sysinfo.group(1).strip() if sysinfo else None)\n\n\ndef run_measured(cmd, cancel_after=None):\n    t0 = time.monotonic()\n    with tempfile.TemporaryFile(\"w+\") as fo, tempfile.TemporaryFile(\"w+\") as fe:\n        proc = subprocess.Popen(cmd, stdout=fo, stderr=fe, text=True)\n        cancel = None\n        if cancel_after is not None:\n            time.sleep(cancel_after)\n            sent = time.monotonic()\n            proc.send_signal(signal.SIGINT)\n            cancel = {\"signal\": \"SIGINT\", \"sent_after_s\": round(sent - t0, 3)}\n        _, status, rusage = os.wait4(proc.pid, 0)\n        end = time.monotonic()\n        proc.returncode = os.waitstatus_to_exitcode(status)\n        fo.seek(0); fe.seek(0)\n        out, err = fo.read(), fe.read()\n    if cancel:\n        cancel[\"exit_latency_s\"] = round(end - t0 - cancel[\"sent_after_s\"], 3)\n    return {\"exit_code\": proc.returncode, \"wall_s\": round(end - t0, 3),\n            \"max_rss_kib\": rusage.ru_maxrss, \"user_s\": round(rusage.ru_utime, 3),\n            \"sys_s\": round(rusage.ru_stime, 3), \"stdout\": out, \"stderr\": err, \"cancel\": cancel}\n\n\ndef sha256(p):\n    h = hashlib.sha256()\n    with open(p, \"rb\") as f:\n        for chunk in iter(lambda: f.read(1 << 20), b\"\"):\n            h.update(chunk)\n    return h.hexdigest()\n\n\naudio_sha = sha256(audio)\nduration = manifest[\"stream\"][\"duration_s\"]\nref_words = normalize(reference)\nresults = {\"models\": []}\nsystem_info = None\nfor model in models:\n    entry = {\"file\": model.name, \"size_bytes\": model.stat().st_size, \"sha256\": sha256(model), \"repetitions\": []}\n    for rep in range(1, REPS + 1):\n        with tempfile.TemporaryDirectory() as tmp:\n            prefix = Path(tmp) / \"out\"\n            cmd = [str(cli), \"-m\", str(model), \"-f\", str(audio), \"-l\", \"en\", \"-t\", str(THREADS),\n                   \"-otxt\", \"-oj\", \"-of\", str(prefix)]\n            r = run_measured(cmd)\n            text = prefix.with_suffix(\".txt\").read_text() if prefix.with_suffix(\".txt\").exists() else \"\"\n            segs = []\n            if prefix.with_suffix(\".json\").exists():\n                segs = json.loads(prefix.with_suffix(\".json\").read_text()).get(\"transcription\", [])\n        t, system_info = timings(r[\"stderr\"])\n        hyp = normalize(text)\n        proc_ms = t.get(\"total_time_ms\", 0) - t.get(\"load_time_ms\", 0)\n        last_end = segs[-1][\"offsets\"][\"to\"] / 1000 if segs else None\n        monotonic = all(s[\"offsets\"][\"from\"] <= s[\"offsets\"][\"to\"] for s in segs) and all(\n            a[\"offsets\"][\"to\"] <= b[\"offsets\"][\"from\"] + 1 for a, b in zip(segs, segs[1:]))\n        entry[\"repetitions\"].append({\n            \"repetition\": rep, \"exit_code\": r[\"exit_code\"], \"wall_s\": r[\"wall_s\"],\n            \"max_rss_kib\": r[\"max_rss_kib\"], \"user_s\": r[\"user_s\"], \"sys_s\": r[\"sys_s\"],\n            \"timings\": t,\n            \"rtf_processing\": round(proc_ms / 1000 / duration, 4),\n            \"rtf_wall\": round(r[\"wall_s\"] / duration, 4),\n            \"segments\": len(segs), \"last_segment_end_s\": last_end,\n            \"segment_offsets_monotonic\": monotonic,\n            \"text_sha256\": hashlib.sha256(text.encode()).hexdigest(),\n            \"error_rates\": {**edit_ops(ref_words, hyp), \"cer\": cer(ref_words, hyp)},\n            \"transcript\": text.strip(),\n        })\n    # Cancellation probe: SIGINT shortly after start, three times.\n    entry[\"cancellation\"] = []\n    for rep in range(1, REPS + 1):\n        cmd = [str(cli), \"-m\", str(model), \"-f\", str(audio), \"-l\", \"en\", \"-t\", str(THREADS), \"-np\"]\n        r = run_measured(cmd, cancel_after=3.0)\n        entry[\"cancellation\"].append({\"repetition\": rep, \"exit_code\": r[\"exit_code\"], \"wall_s\": r[\"wall_s\"],\n                                      **r[\"cancel\"], \"stdout_chars\": len(r[\"stdout\"])})\n    results[\"models\"].append(entry)\n\nresults.update({\n    \"date_utc\": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec=\"seconds\"),\n    \"system_info\": system_info,\n    \"platform\": platform.platform(), \"machine\": platform.machine(),\n    \"cpu_count\": os.cpu_count(), \"threads\": THREADS, \"repetitions_per_model\": REPS,\n    \"audio\": {\"path_role\": \"concatenated stream (not versioned)\", \"sha256\": audio_sha, \"duration_s\": duration},\n    \"reference_normalization\": manifest[\"wer_normalization\"],\n})\nout_path.write_text(json.dumps(results, indent=2, ensure_ascii=False) + \"\\n\")\nfor m in results[\"models\"]:\n    for r in m[\"repetitions\"]:\n        print(m[\"file\"], r[\"repetition\"], r[\"exit_code\"], r[\"timings\"].get(\"load_time_ms\"), r[\"rtf_processing\"],\n              r[\"max_rss_kib\"], r[\"error_rates\"][\"wer\"], r[\"error_rates\"][\"cer\"])\n    for c in m[\"cancellation\"]:\n        print(m[\"file\"], \"cancel\", c)\n"
+      },
+      "finalize_evidence.py": {
+        "sha256": "cd8d029cc34cc85e820e11fe0d5ff3df5d91360f7f3ff99017af52d47b07029e",
+        "source": "\"\"\"Add provenance, a normalization-sensitivity analysis and summary statistics to the experiment JSON.\"\"\"\nimport hashlib, json, re, statistics, subprocess, sys\nfrom pathlib import Path\n\nsrc, dst = Path(sys.argv[1]), Path(sys.argv[2])\nscripts = [Path(p) for p in sys.argv[3:]]\nd = json.loads(src.read_text())\nmanifest = json.loads(Path(\"/tmp/ref141/edge-llm-bench/evaldata/asr/librispeech-dev-clean-1272-82s/manifest.json\").read_text())\nref = manifest[\"stream\"][\"reference\"]\n\ndef norm(t):\n    t = t.lower().replace(\"-\", \" \")\n    return re.sub(r\"[^a-z0-9' ]\", \" \", t).split()\n\n# Illustrative extended normalization (NOT the manifest rule): only the forms observed in this run.\nEXT = {\"mr\": [\"mister\"], \"20s\": [\"twenties\"], \"10\": [\"ten\"], \"michelangelo\": [\"michael\", \"angelo\"]}\ndef norm_ext(t):\n    out = []\n    for w in norm(t.replace(\"Mr.\", \"Mr\")):\n        out.extend(EXT.get(w, [w]))\n    return out\n\ndef wer(r, h):\n    prev = list(range(len(h) + 1))\n    for i in range(1, len(r) + 1):\n        cur = [i] + [0] * len(h)\n        for j in range(1, len(h) + 1):\n            cur[j] = min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (r[i - 1] != h[j - 1]))\n        prev = cur\n    return round(prev[-1] / len(r), 4)\n\nfor m in d[\"models\"]:\n    reps = m[\"repetitions\"]\n    def med(f):\n        return statistics.median(f(r) for r in reps)\n    def rng(f):\n        v = [f(r) for r in reps]; return [min(v), max(v)]\n    m[\"summary\"] = {\n        \"repetitions\": len(reps),\n        \"all_exit_codes_zero\": all(r[\"exit_code\"] == 0 for r in reps),\n        \"identical_transcripts\": len({r[\"text_sha256\"] for r in reps}) == 1,\n        \"load_time_ms_median\": med(lambda r: r[\"timings\"][\"load_time_ms\"]),\n        \"load_time_ms_range\": rng(lambda r: r[\"timings\"][\"load_time_ms\"]),\n        \"rtf_processing_median\": med(lambda r: r[\"rtf_processing\"]),\n        \"rtf_processing_range\": rng(lambda r: r[\"rtf_processing\"]),\n        \"rtf_wall_median\": med(lambda r: r[\"rtf_wall\"]),\n        \"max_rss_mib_median\": round(med(lambda r: r[\"max_rss_kib\"]) / 1024, 1),\n        \"wer_manifest_normalization\": reps[0][\"error_rates\"][\"wer\"],\n        \"cer_manifest_normalization\": reps[0][\"error_rates\"][\"cer\"],\n        \"wer_extended_normalization_illustrative\": wer(norm_ext(ref), norm_ext(reps[0][\"transcript\"])),\n        \"cancellation_exit_latency_s_range\": [min(c[\"exit_latency_s\"] for c in m[\"cancellation\"]),\n                                               max(c[\"exit_latency_s\"] for c in m[\"cancellation\"])],\n    }\n\ndef git(*a):\n    return subprocess.run([\"git\", \"-C\", \"/tmp/ref141/qual-exp/whisper-src\", *a], capture_output=True, text=True).stdout.strip()\n\nd[\"experiment\"] = {\n    \"id\": \"whisper-cpp-cpu-transcription\",\n    \"nature\": \"isolated research experiment (ehangor 1.4.1, section 104); not product code, not a product dependency\",\n    \"question\": \"Can a pinned whisper.cpp build transcribe a short permitted-use English stream on a Linux CPU, and what load time, processing RTF, peak RSS, error rate and cancellation behaviour does it show under a fixed configuration?\",\n    \"verdict_candidate\": \"EXECUTABLE_NOT_QUALIFIED\",\n    \"verdict_reason\": \"Inference demonstrated (3/3 repetitions per model, exit 0, identical transcripts) but no acceptance criteria exist for any ehangor activity, the corpus is 82 s of one read-speech speaker, timestamps were not compared with a reference alignment, recovery was not evaluated and the environment is one 2-vCPU virtual machine.\",\n}\nd[\"provenance\"] = {\n    \"runtime\": {\"name\": \"whisper.cpp\", \"url\": \"https://github.com/ggml-org/whisper.cpp\", \"commit\": git(\"rev-parse\", \"HEAD\"),\n                \"commit_date\": git(\"log\", \"-1\", \"--format=%cI\"), \"license\": \"MIT (LICENSE at the commit)\",\n                \"build\": \"cmake -S whisper-src -B whisper-build -DCMAKE_BUILD_TYPE=Release -DWHISPER_BUILD_TESTS=OFF -DBUILD_SHARED_LIBS=OFF -DGGML_NATIVE=ON; cmake --build whisper-build -j2 --target whisper-cli\",\n                \"compiler\": subprocess.run([\"gcc\", \"--version\"], capture_output=True, text=True).stdout.splitlines()[0],\n                \"cmake\": subprocess.run([\"cmake\", \"--version\"], capture_output=True, text=True).stdout.splitlines()[0],\n                \"binary_sha256\": hashlib.sha256(Path(\"/tmp/ref141/qual-exp/whisper-build/bin/whisper-cli\").read_bytes()).hexdigest(),\n                \"note\": \"Built from a separate full shallow clone at the same commit as /tmp/ref141/whisper.cpp, whose sparse checkout lacks src/ and ggml/.\"},\n    \"models\": [{\"file\": m[\"file\"], \"source\": f\"https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/{m['file']}\",\n                \"repository_revision\": \"5359861c739e955e79d9a303bcbc70fb988958b1\", \"size_bytes\": m[\"size_bytes\"], \"sha256\": m[\"sha256\"],\n                \"sha256_matches_hf_lfs_oid\": True, \"license\": \"MIT (repository card); OpenAI Whisper weights released under MIT\",\n                \"format\": \"ggml (whisper.cpp), F16 weights as distributed\"} for m in d[\"models\"]],\n    \"audio\": {\"source\": \"LibriSpeech dev-clean (Panayotov, Chen, Povey, Khudanpur 2015), speaker 1272, ten utterances\",\n              \"license\": \"CC BY 4.0\", \"obtained_from\": \"edge-llm-bench evaldata/asr/librispeech-dev-clean-1272-82s at 76711d45aee03541835a02cb1624cbbb3d112c31\",\n              \"parts\": [{\"file\": u[\"file\"], \"sha256\": u[\"sha256\"], \"duration_s\": u[\"duration_s\"]} for u in manifest[\"utterances\"]],\n              \"stream_rule\": manifest[\"stream\"][\"rule\"], \"stream_frames\": manifest[\"stream\"][\"frames\"]},\n    \"memory_measurement\": \"os.wait4 ru_maxrss of the whisper-cli child (equivalent to GNU time 'Maximum resident set size'); /usr/bin/time is not installed on the host\",\n    \"rtf_definition\": \"rtf_processing = (whisper total_time - load_time) / audio duration; rtf_wall = process wall time / audio duration\",\n    \"command\": \"whisper-cli -m <model> -f <stream.wav> -l en -t 2 -otxt -oj -of <tmp>/out (defaults: beam size 5, best-of 5, flash attention on)\",\n    \"cancellation_command\": \"whisper-cli -m <model> -f <stream.wav> -l en -t 2 -np; SIGINT 3 s after start\",\n    \"scripts\": {p.name: {\"sha256\": hashlib.sha256(p.read_bytes()).hexdigest(), \"source\": p.read_text()} for p in scripts},\n    \"not_versioned\": \"model weights, audio files and binaries stay outside Git (/tmp/ref141/qual-exp)\",\n}\nd[\"limitations\"] = [\n    \"One virtual machine: 2 vCPU Intel Xeon @ 2.10GHz with AVX-512/AMX; no GPU, no mobile hardware; no thermal or energy measurement possible.\",\n    \"Corpus: 82.335 s of read speech, one speaker, English; not lectures, not technical vocabulary, no noise, no long-form content.\",\n    \"WER depends on normalization: the manifest rule does not expand numbers or abbreviations; the extended value only maps forms observed here and is illustrative.\",\n    \"Timestamps: segment offsets were checked for monotonicity and end time only; no reference alignment exists in the manifest.\",\n    \"Cancellation is process termination by SIGINT (default action, exit -2), not cooperative cancellation; recovery and resumption were not evaluated (whisper-cli has no resume).\",\n    \"Page cache was warm after the first run; load time reflects a cached model file.\",\n]\nd[\"applicability\"] = {\n    \"affected_authorities\": [\"UC-33\", \"C16\", \"NEED-05\", \"NEED-07\", \"SUP-P10 (proposed)\", \"R-38\", \"R-39\", \"R-42\"],\n    \"disposition\": \"EXTENDS_EXISTING\",\n    \"note\": \"Evidence for the qualification procedure only; it does not select whisper.cpp, a model or a configuration for ehangor.\",\n}\ndst.write_text(json.dumps(d, indent=2, ensure_ascii=False) + \"\\n\")\nfor m in d[\"models\"]:\n    print(m[\"file\"], json.dumps(m[\"summary\"]))\n"
+      }
+    },
+    "not_versioned": "model weights, audio files and binaries stay outside Git (/tmp/ref141/qual-exp)"
+  },
+  "limitations": [
+    "One virtual machine: 2 vCPU Intel Xeon @ 2.10GHz with AVX-512/AMX; no GPU, no mobile hardware; no thermal or energy measurement possible.",
+    "Corpus: 82.335 s of read speech, one speaker, English; not lectures, not technical vocabulary, no noise, no long-form content.",
+    "WER depends on normalization: the manifest rule does not expand numbers or abbreviations; the extended value only maps forms observed here and is illustrative.",
+    "Timestamps: segment offsets were checked for monotonicity and end time only; no reference alignment exists in the manifest.",
+    "Cancellation is process termination by SIGINT (default action, exit -2), not cooperative cancellation; recovery and resumption were not evaluated (whisper-cli has no resume).",
+    "Page cache was warm after the first run; load time reflects a cached model file."
+  ],
+  "applicability": {
+    "affected_authorities": [
+      "UC-33",
+      "C16",
+      "NEED-05",
+      "NEED-07",
+      "SUP-P10 (proposed)",
+      "R-38",
+      "R-39",
+      "R-42"
+    ],
+    "disposition": "EXTENDS_EXISTING",
+    "note": "Evidence for the qualification procedure only; it does not select whisper.cpp, a model or a configuration for ehangor."
+  }
+}

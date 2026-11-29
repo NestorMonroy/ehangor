@@ -80,7 +80,7 @@ Qué se hace con cada autoridad afectada por la 1.1.1, sin sustituciones destruc
 
 .. document-disposition:start
 
-Archivos: **281**.
+Archivos: **283**.
 
 .. list-table::
    :header-rows: 1
@@ -117,8 +117,8 @@ Archivos: **281**.
      - 8
      - 1
    * - knowledge-base
-     - 19
-     - 0
+     - 20
+     - 1
      - 17
      - 2
    * - product
@@ -132,8 +132,8 @@ Archivos: **281**.
      - 18
      - 2
    * - quality
-     - 34
-     - 9
+     - 35
+     - 10
      - 24
      - 1
    * - requirements
@@ -147,8 +147,8 @@ Archivos: **281**.
      - 14
      - 2
    * - **Total**
-     - **281**
-     - 81
+     - **283**
+     - 83
      - 184
      - 16
 
@@ -218,7 +218,7 @@ Archivos: **281**.
      - reStructuredText
      - Consolidado en la instrucción ehangor 1.0.0 (§41)
      - —
-     - 14
+     - 15
      - 2
      - ``MOVE``
      - ``doc/analysis/capabilities.rst``
@@ -1730,7 +1730,7 @@ Archivos: **281**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.0 (§39–§42 y §53–§57): elaborado con evidencia existente; ninguna necesidad validada por usuarios
      - —
-     - 7
+     - 8
      - 9
      - ``PRESERVE``
      - ``doc/business/stakeholders-and-needs.rst``
@@ -1983,7 +1983,7 @@ Archivos: **281**.
      - No declarado en la cabecera
      - ``README.md``
      - 4
-     - 21
+     - 22
      - ``UPDATE``
      - ``doc/knowledge-base/index.rst``
      - ``CONVERTED``
@@ -2074,6 +2074,20 @@ Archivos: **281**.
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
+   * - ``knowledge-base/research/inference-qualification-analysis.rst``
+     - Investigar cómo se evalúan y cualifican combinaciones de modelo, runtime, hardware y configuración para una actividad, y dejar una metodología candidata de cualificación (unidad, métricas, corpus, procedimiento y veredictos) con un experimento aislado
+     - Canónica
+     - reStructuredText
+     - Nuevo en la instrucción ehangor 1.4.1 (§98–§105, §40–§41): investigación; todo lo propuesto es candidato
+     - —
+     - 1
+     - 9
+     - ``PRESERVE``
+     - ``doc/knowledge-base/research/inference-qualification-analysis.rst``
+     - ``NONE``
+     - Investigación especializada (1.4.1, §132): la cualificación de inferencia no tenía autoridad; no duplica SUP-P10 ni el modelo de verificación, los amplía con propuestas
+     - Propuestas sin aprobar; páginas web consultadas en una fecha
+     - Construcción con ``-W``; enlaces del verificador
    * - ``knowledge-base/research/kaupamex-analysis.rst``
      - Registrar qué se analizó de la referencia metodológica, qué se encontró y qué se reutiliza.
      - Canónica
@@ -2108,7 +2122,7 @@ Archivos: **281**.
      - reStructuredText
      - Autoridad persistente, establecida en la instrucción ehangor 1.1.1 el 2026-11-27. Se …
      - ``tools/research/reference_inventory.py``
-     - 10
+     - 11
      - 2
      - ``MOVE``
      - ``doc/knowledge-base/research/kaupamex-inventory.rst``
@@ -2346,7 +2360,7 @@ Archivos: **281**.
      - reStructuredText
      - Autoridad persistente desde la instrucción ehangor 1.2.1 (§34 a §41, §112, §113 y §117), 2026-11-28. Sustituye a los informes por instrucción retirados.
      - —
-     - 9
+     - 10
      - 12
      - ``MOVE``
      - ``doc/project-management/execution-register.rst``
@@ -2458,7 +2472,7 @@ Archivos: **281**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 10
+     - 11
      - 10
      - ``MOVE``
      - ``doc/project-management/risk-list.rst``
@@ -3012,6 +3026,20 @@ Archivos: **281**.
      - Evidencia estructurada; no se edita
      - Ninguno
      - Registro de ``technical_literals.py --output``
+   * - ``quality/experiments/whisper-cpp-cpu-transcription.json``
+     - Resultados en bruto de un experimento
+     - Evidencia
+     - JSON
+     - Nuevo en la instrucción ehangor 1.4.1 (§104): transcripción aislada con whisper.cpp en CPU de Linux, 2026-11-29
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/quality/experiments/whisper-cpp-cpu-transcription.json``
+     - ``NONE``
+     - Evidencia estructurada durable citada desde el análisis de cualificación de inferencia; sin pesos ni audio en Git
+     - Entorno de una sola VM; no reproducible igual en otro equipo
+     - Enlaces desde su documento resueltos
    * - ``quality/index.rst``
      - Índice de quality
      - Índice
@@ -3032,7 +3060,7 @@ Archivos: **281**.
      - reStructuredText
      - Instrucción ehangor 1.1.0 (§51 a §57), 2026-11-27; ampliado en la 1.1.1 (§76 a §80) con …
      - —
-     - 10
+     - 11
      - 6
      - ``MOVE``
      - ``doc/quality/verification-model.rst``
@@ -3270,7 +3298,7 @@ Archivos: **281**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 13
+     - 14
      - 28
      - ``MOVE``
      - ``doc/requirements/supplementary-specification.rst``
@@ -3298,7 +3326,7 @@ Archivos: **281**.
      - reStructuredText
      - No declarado en la cabecera
      - ``tests/tools/requirements/fixtures/rst/README.md``, ``tests/tools/requirements/test_check_requirements_model.py``
-     - 11
+     - 12
      - 49
      - ``MOVE``
      - ``doc/requirements/use-case-model.rst``
@@ -4096,7 +4124,7 @@ Archivos: **281**.
      - reStructuredText
      - Estándar propuesto, establecido en la instrucción ehangor 1.2.0 (§57 y §58)
      - —
-     - 3
+     - 4
      - 3
      - ``MOVE``
      - ``doc/standards/verification-and-evidence.rst``
