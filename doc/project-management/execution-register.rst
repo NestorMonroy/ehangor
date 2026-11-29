@@ -516,9 +516,38 @@ RUN-1.4.1
    * - Auditoría independiente
      - Agente ``audit`` sin participación en el trabajo, en solo lectura sobre ``a9ff759`` (§137 a §140): cobertura completa en lo verificable; VoiceBlueprintPro contrastado con su clon; reutilización y prohibiciones cumplidas (todo el cambio en ``doc/``, sin dependencias, pesos ni binarios); siete verificaciones con código 0. 18 hallazgos (QA141-01 a QA141-18: cinco de severidad media, nueve baja y cuatro informativos), corregidos por la coordinación: alcance de «sin ejecución» y «sin mediciones» frente al experimento de transcripción; identificadores de riesgo erróneos en D141-01 y D141-05; NEED-13 y NEED-06 como declaradas; evidencia de I141-124b (22 regeneraciones; eficacia de la acción preventiva por comprobar); C19 sin renombrar; alcance de la verificación SHA-256 de PocketPal; licencia de OmniVoice en VoiceBlueprintPro; línea de Chaquopy; P-02 sin identificador; métricas del inventario; texto duplicado; referencia principal en NEED-05; dependencias de flujos propuestos y ampliaciones de riesgos en la frontera; nota de reconciliación en la reproducción; escenarios ES-09 y ES-10. Reverificación del mismo agente sobre ``0b8258f``: los 18 resueltos, siete verificaciones con código 0, y tres hallazgos nuevos corregidos después: QA141-19 (media; una corrección cambió por error el texto del incumplimiento histórico I140-158, restituido), QA141-20 (baja; explicación de la fila de referencias sin investigación por profundidad) y QA141-21 (informativo; este registro de la reverificación). Segunda reverificación sobre ``98aa34c`` (privacidad del §110, cobertura de los 56 grupos y poblaciones vigentes): QA141-19 a QA141-21 corregidos y tres hallazgos de severidad baja corregidos después: QA141-22 (cobertura de proveedores en la sección de privacidad), QA141-23 (consentimiento en el doblaje de Android) y QA141-24 (el grupo BC no estaba cubierto antes del cierre). Juicio sobre la preparación para la 1.5.0: justificada; las reservas de QA141-02 a QA141-04 quedan resueltas
    * - Examinada, publicada, resultado
-     - ``bd57403ce3b7f990be43135e47c553ec9530ac02`` (candidata): :download:`closure-1-4-1-checks.json <../quality/experiments/closure-1-4-1-checks.json>`, siete verificaciones con código 0, árbol limpio, 1158 recogidas / 1142 satisfactorias / 0 fallidas / 0 errores / 0 omitidas / 16 deseleccionadas; :download:`closure-1-4-1-clean-clone.json <../quality/experiments/closure-1-4-1-clean-clone.json>`, clon limpio de la misma candidata con Thyrox, kaupamex-docs, Sphinx y el predecesor ocultos (movidos fuera de su ruta y restaurados; sus HEAD sin cambios): 605 archivos, ``uv sync`` 0, ``ehangor --version`` → ``ehangor 0.1.0``, hooks ``install`` y ``check`` 0, ``scripts.acquire_ffmpeg`` 0 con la build ya presente y verificada en la carpeta de datos del usuario, siete verificaciones con código 0, 1158 / 1142 / 0 / 16. Publicada: el commit de evidencia que sigue a la candidata (registros, filas de disposición, este campo y las obligaciones de cierre), integrado en ``develop`` por avance rápido desde ``37c76d4`` y enviado con el ``pre-push``; la comprobación de ``origin/develop`` se asienta al reanudar, como en la 1.4.0. ``main`` sin cambios. Ramas de agentes (``ws/*``) y rama de trabajo cerradas en local, nunca publicadas
+     - ``bd57403ce3b7f990be43135e47c553ec9530ac02`` (candidata): :download:`closure-1-4-1-checks.json <../quality/experiments/closure-1-4-1-checks.json>`, siete verificaciones con código 0, árbol limpio, 1158 recogidas / 1142 satisfactorias / 0 fallidas / 0 errores / 0 omitidas / 16 deseleccionadas; :download:`closure-1-4-1-clean-clone.json <../quality/experiments/closure-1-4-1-clean-clone.json>`, clon limpio de la misma candidata con Thyrox, kaupamex-docs, Sphinx y el predecesor ocultos (movidos fuera de su ruta y restaurados; sus HEAD sin cambios): 605 archivos, ``uv sync`` 0, ``ehangor --version`` → ``ehangor 0.1.0``, hooks ``install`` y ``check`` 0, ``scripts.acquire_ffmpeg`` 0 con la build ya presente y verificada en la carpeta de datos del usuario, siete verificaciones con código 0, 1158 / 1142 / 0 / 16. Publicada: el commit de evidencia que sigue a la candidata (registros, filas de disposición, este campo y las obligaciones de cierre), integrado en ``develop`` por avance rápido desde ``37c76d4`` y enviado con el ``pre-push``; ``origin/develop`` = ``3a96c906cacf83e2beb212a55f85bb96d0044b13`` comprobado al reanudar (``git fetch`` y ``git rev-parse``, inicio de la 1.4.2). ``main`` sin cambios. Ramas de agentes (``ws/*``) y rama de trabajo cerradas en local, nunca publicadas
    * - Frontera
      - :doc:`Plan de continuidad </project-management/continuity-plan>`, §14
+
+
+RUN-1.4.2
+~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Campo
+     - Contenido
+   * - Instrucción
+     - 1.4.2, profundización diferencial de inferencia nativa, administración de modelos y recursos, cualificación de capacidades, reproducción multilingüe y preparación de decisiones del producto
+   * - Fecha
+     - 2026-11-29 (desde ``3a96c90``)
+   * - Alcance
+     - Instrucción 1.4.2, §1 a §192; investigación diferencial, experimentación aislada y documentación, sin implementación ni selección de tecnología
+   * - Configuración inicial
+     - Rama activa ``develop``; ``develop`` = ``origin/develop`` = ``3a96c906cacf83e2beb212a55f85bb96d0044b13`` (publicación de la 1.4.1); ``main`` = ``origin/main`` = ``2409ffe8a0f4de7f1573e956af9805a41568b820``; árbol limpio, sin archivos no versionados, *stash* vacío, un solo *worktree* (``/tmp/ehangor``); ramas locales ``develop`` y ``main``; remotas ``develop``, ``main`` y cuatro ramas integradas cuyo borrado no está permitido (``analysis/engineering-and-documentation-governance``, ``analyze-libvlcsharp-android``, ``close-qualification-gaps``, ``instruction-1-1-0``); remoto ``origin`` = ``https://github.com/NestorMonroy/ehangor``; hooks por ``core.hooksPath`` = ``.githooks`` (``commit-msg`` y ``pre-push``); sin trabajo pendiente de integración; identidad de autor y de *committer* del último commit conforme a la convención
+   * - Ramas
+     - Trabajo: ``research/model-resources-and-native-integration``, desde ``3a96c90``
+   * - Coordinación
+     - VM-a753. Regla preventiva de I141-124b aplicada desde el reparto: el contexto de los frentes prohíbe en sus commits el CSV de disposición, su vista, los índices compartidos, el inventario, la matriz, el registro, la continuidad y los riesgos; los frentes entregan propuestas y la coordinación las aplica con una regeneración por punto de integración. Ola 1: ``ws/ogam-platform``, ``ws/ogam-resources``, ``ws/model-acquisition``, ``ws/speech``, ``ws/retrieval``, ``ws/smolchat-native``, ``ws/linked-devices``, ``ws/qualification``, ``ws/product-platform``, ``ws/domain``
+   * - Incidencias
+     - Se completa durante la ejecución
+   * - Examinada, publicada, resultado
+     - Se completa al cierre
+   * - Frontera
+     - Se completa al cierre
 
 5. Informes operativos retirados
 --------------------------------

@@ -171,10 +171,10 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Publicación
      - 40
      - 40
-     - 32
+     - 34
      - 0
      - 1
-     - 7
+     - 5
      - ``NONCOMPLIANT``
    * - Verificación y evidencia
      - 54
@@ -375,7 +375,7 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 1
      - 0
      - 33
-     - ``PENDING``
+     - ``NOT_VERIFIED``
    * - Reconciliación de instrucciones
      - 51
      - 51
@@ -584,20 +584,20 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - 1.4.1
      - 136
-     - 122
+     - 124
      - 2
-     - 6
      - 0
-     - 5
+     - 0
+     - 9
      - 1
      - 0
    * - Total
      - 982
-     - 882
+     - 884
      - 27
-     - 7
      - 1
-     - 59
+     - 1
+     - 63
      - 6
      - 0
 
@@ -616,11 +616,11 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - ``NOT_APPLICABLE``
    * - Vigente sin cambios
      - 970
-     - 874
+     - 876
      - 27
-     - 7
      - 1
-     - 56
+     - 1
+     - 60
      - 5
      - 0
    * - Exceptuada en su ejecución
@@ -684,20 +684,20 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - Implícitos, uno por obligación (951 obligaciones)
      - 951
-     - 872
-     - 7
+     - 874
      - 7
      - 1
-     - 59
+     - 1
+     - 63
      - 5
      - 0
    * - Total
      - 1026
-     - 921
+     - 923
      - 11
-     - 28
+     - 22
      - 1
-     - 59
+     - 63
      - 6
      - 0
 
@@ -7505,9 +7505,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Restricción
      - No finalizar por hitos parciales (una investigación, una campaña de agentes, un documento, una compilación, una matriz, una restricción o una decisión pendiente) mientras existan actividades independientes ejecutables, preservando los resultados y delimitando lo condicionado
      - Condiciones de cierre
-     - ``PENDING``
-     - Hasta ``1f3500a``: ocho frentes integrados y frentes de inventario y obligaciones en curso; restricciones registradas sin detener lo independiente (I141-125)
-     - Pendiente de la instrucción actual: se evalúa al cierre con las obligaciones de esta matriz que sigan abiertas y la frontera del §162
+     - ``NOT_VERIFIED``
+     - La ejecución cerró tras integrar los diez frentes, la auditoría con tres pasadas y la publicación; las obligaciones abiertas al cierre eran solo las de cierre y las conductas sin rastro (declarado en la respuesta final)
+     - Evidencia no localizada: no versionada por diseño (la respuesta final no se versiona); los datos son recuperables de las autoridades y registros en ``3a96c90`` (``closure-1-4-1-checks.json``, ``closure-1-4-1-clean-clone.json``, RUN-1.4.1 y plan de continuidad, §14)
    * - I141-04
      - 1.4.1, §4
      - Actividad
@@ -8513,9 +8513,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Actividad
      - Integrar el trabajo verificado en ``develop`` con el procedimiento vigente
      - Publicación
-     - ``PENDING``
-     - Integración preparada: ``develop`` = ``origin/develop`` = ``37c76d4``, antecesor de la rama de trabajo
-     - Pendiente de la instrucción actual: avance rápido de ``develop`` tras la verificación integral (I141-141)
+     - ``SATISFIED``
+     - Avance rápido de ``develop`` de ``37c76d4`` a ``3a96c90`` (candidata ``bd57403`` más el commit de evidencia); ``develop`` = ``origin/develop`` = ``3a96c906cacf83e2beb212a55f85bb96d0044b13`` comprobado al reanudar con ``git fetch`` y ``git rev-parse`` (2026-11-29, inicio de la 1.4.2); ``37c76d4`` es antecesor; ``main`` = ``origin/main`` = ``2409ffe`` sin cambios
+     - —
    * - I141-144d
      - 1.4.1, §144
      - Restricción
@@ -8529,17 +8529,17 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Actividad
      - Publicar la configuración integrada y verificada comprobando HEAD local y remoto, integración, verificaciones, árbol, *stash*, trabajo pendiente, evidencia y frontera, sin declarar publicada una configuración no verificada en el remoto
      - Publicación
-     - ``PENDING``
+     - ``SATISFIED``
+     - Envío con el ``pre-push`` (siete verificaciones con código 0; 1158 / 1142 / 0 / 16) y ``develop`` = ``origin/develop`` = ``3a96c906cacf83e2beb212a55f85bb96d0044b13`` comprobado al reanudar con ``git fetch`` y ``git rev-parse`` (2026-11-29, inicio de la 1.4.2); ``37c76d4`` es antecesor; ``main`` = ``origin/main`` = ``2409ffe`` sin cambios; árbol limpio, sin *stash*, un solo *worktree*; ramas de agentes y de trabajo cerradas en local (registro de ejecuciones, RUN-1.4.1)
      - —
-     - Pendiente de la instrucción actual: envío con el ``pre-push`` y comprobación de ``origin/develop``; se asienta al reanudar, como I140-181b
    * - I141-146
      - 1.4.1, §146; reiterada con cambio de alcance en §147 a §152
      - Entregable
      - Métricas iniciales y finales de referencias, funcionales, de dominio, tecnológicas, de agentes, documentales y de verificación, con sumas reconciliadas y sin cantidades como sustituto de calidad ni valores inventados
      - Condiciones de cierre
-     - ``PENDING``
-     - Métricas de dominio del §148 ya registradas en el :doc:`modelo conceptual </analysis/domain-model>`, §10; sumas de los candidatos en :doc:`trazabilidad </requirements/traceability>`, §12.3
-     - Pendiente de la instrucción actual: se entregan con las poblaciones de la configuración publicada
+     - ``NOT_VERIFIED``
+     - Métricas entregadas en la respuesta de cierre de la 1.4.1 en la conversación del Responsable el 2026-11-29 (declarado); las de dominio, en el :doc:`modelo conceptual </analysis/domain-model>`; las de referencias, en el :doc:`inventario </knowledge-base/research/reference-inventory>`; las poblaciones, en el plan de continuidad, §14.6
+     - Evidencia no localizada: no versionada por diseño (la respuesta final no se versiona); los datos son recuperables de las autoridades y registros en ``3a96c90`` (``closure-1-4-1-checks.json``, ``closure-1-4-1-clean-clone.json``, RUN-1.4.1 y plan de continuidad, §14)
    * - I141-162a
      - 1.4.1, §162
      - Actividad
@@ -8569,17 +8569,17 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Criterio
      - Veredicto integral con las categorías vigentes, distinguiendo completado, completado con restricciones, parcial, diferido, no verificado, incumplimientos y restricciones externas, sin declarar cumplimiento integral con obligaciones sin evidencia ni bloqueo general por una actividad condicionada
      - Condiciones de cierre
-     - ``PENDING``
-     - —
-     - Pendiente de la instrucción actual: veredicto al cierre, con las obligaciones de esta matriz
+     - ``NOT_VERIFIED``
+     - Veredicto entregado en la respuesta de cierre de la 1.4.1 (declarado): investigación completada con restricciones, un incumplimiento abierto (I141-124b) y seis obligaciones de cierre
+     - Evidencia no localizada: no versionada por diseño (la respuesta final no se versiona); los datos son recuperables de las autoridades y registros en ``3a96c90`` (``closure-1-4-1-checks.json``, ``closure-1-4-1-clean-clone.json``, RUN-1.4.1 y plan de continuidad, §14)
    * - I141-165
      - 1.4.1, §165
      - Entregable
      - Respuesta final con identidad de ejecución, recuperación, VoiceBlueprintPro, investigación multiplataforma, inteligencia artificial, análisis funcional, dominio, evaluación y documentación, auditoría, verificación y continuidad, comprobable en las autoridades persistentes
      - Condiciones de cierre
-     - ``PENDING``
-     - —
-     - Pendiente de la instrucción actual: respuesta al Responsable al cerrar la ejecución
+     - ``NOT_VERIFIED``
+     - Respuesta de cierre con las secciones A a K entregada en la conversación del Responsable el 2026-11-29 (declarado)
+     - Evidencia no localizada: no versionada por diseño (la respuesta final no se versiona); los datos son recuperables de las autoridades y registros en ``3a96c90`` (``closure-1-4-1-checks.json``, ``closure-1-4-1-clean-clone.json``, RUN-1.4.1 y plan de continuidad, §14)
 
 .. compliance-obligations:end
 
