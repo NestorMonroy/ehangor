@@ -973,8 +973,8 @@ Archivos: **279**.
      - Canónica
      - reStructuredText
      - Aceptada
-     - —
-     - 7
+     - ``third_party/ffmpeg/SOURCE.md``
+     - 8
      - 4
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0018-ffmpeg-build-selection.rst``
@@ -1253,8 +1253,8 @@ Archivos: **279**.
      - Canónica
      - reStructuredText
      - Aceptada
-     - ``README.md``
-     - 14
+     - ``README.md``, ``third_party/ffmpeg/SOURCE.md``
+     - 15
      - 6
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0038-ffmpeg-outside-the-repository.rst``

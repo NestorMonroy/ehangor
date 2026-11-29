@@ -435,11 +435,11 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Sphinx
      - 15
      - 15
-     - 14
-     - 1
+     - 15
      - 0
      - 0
-     - ``PARTIAL``
+     - 0
+     - ``SATISFIED``
    * - Gestión de configuración
      - 43
      - 43
@@ -575,8 +575,8 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - 1.4.0
      - 157
-     - 127
-     - 11
+     - 128
+     - 10
      - 14
      - 0
      - 4
@@ -584,8 +584,8 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - Total
      - 846
-     - 739
-     - 35
+     - 740
+     - 34
      - 15
      - 1
      - 51
@@ -607,8 +607,8 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - ``NOT_APPLICABLE``
    * - Vigente sin cambios
      - 834
-     - 731
-     - 35
+     - 732
+     - 34
      - 15
      - 1
      - 48
@@ -675,8 +675,8 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - Implícitos, uno por obligación (815 obligaciones)
      - 815
-     - 729
-     - 15
+     - 730
+     - 14
      - 15
      - 1
      - 51
@@ -684,8 +684,8 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - Total
      - 890
-     - 778
-     - 19
+     - 779
+     - 18
      - 36
      - 1
      - 51
@@ -7000,9 +7000,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Obligación
      - Retirar MyST de la construcción con sus dependencias, lectores, generadores, pruebas y herramientas, sin conservar un analizador Markdown permanente para documentos inexistentes ni eliminar evidencia sin disposición
      - Sphinx
-     - ``PARTIAL``
-     - ``0eed0f5``: ``conf.py`` solo RST; ``myst-parser`` y ``mdit-py-plugins`` fuera de ``pyproject.toml`` y ``uv.lock``; D8 y D9 retirados con sus pruebas, recuperables en ``d4e61aa`` (:doc:`estrategia documental </engineering/documentation-strategy>`, §23)
-     - Pendiente de la instrucción actual: los lectores comunes (``source_documents``, ``markdown_reader``) y los verificadores de requisitos y de cumplimiento siguen leyendo Markdown en sus pruebas; retirarlo o justificar una responsabilidad vigente (propuesta de la estrategia documental, §23)
+     - ``SATISFIED``
+     - ``0eed0f5``: ``conf.py`` solo RST; ``myst-parser`` y ``mdit-py-plugins`` fuera de ``pyproject.toml`` y ``uv.lock``; D8 y D9 retirados con sus pruebas, recuperables en ``d4e61aa`` (:doc:`estrategia documental </engineering/documentation-strategy>`, §23). ``88c328e`` (QA140-07): ``markdown_reader`` sustituido por un lector solo de enlaces y anclas de ``README.md``; los verificadores, lectores comunes y *fixtures* leen solo RST; un artefacto en Markdown se rehúsa (:doc:`inventario de mecanismos </engineering/mechanism-inventory>`, §15.9)
+     - —
    * - I140-131
      - 1.4.0, §131
      - Actividad
