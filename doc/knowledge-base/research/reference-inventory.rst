@@ -825,7 +825,7 @@ Multimedia y aplicaciones de obtención y producción (1.4.1)
      - Profundidad (1.4.1; 1.4.2)
    * - VoiceBlueprintPro
      - :doc:`análisis de VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>` (autoridad); :ref:`análisis de requisitos, §5.1, §15 y §16 <requirements-requirements-analysis-51-referencias>`; :ref:`interesados y necesidades, §8 <business-stakeholders-and-needs-8-organizacion-en-productos-de-referencia>`
-     - VBP-01 a VBP-25 (transcripción independiente, traducción por propósito, pedido inmutable y checkpoint en Android, revisiones por contador); INF-04, INF-08, INF-22; MP-07, MP-13; 1.4.2: SC-JNI-01, contraste de nombres JNI (``NativeBridge`` y ``NativeMp3Bridge`` sin ``RegisterNatives`` ni alias) en :doc:`SmolChat-Android </knowledge-base/research/smolchat-android-analysis>`, §17; licencia reverificada (``LICENSE`` AGPL-3.0, ``NOTICE``: ``omnivoice/`` Apache-2.0)
+     - VBP-01 a VBP-25 (transcripción independiente, traducción por propósito, pedido inmutable y checkpoint en Android, revisiones por contador); INF-04, INF-08, INF-22; MP-07, MP-13; 1.4.2: SP-06 (sigue siendo la referencia de audio persistente frente a la voz conversacional de OGAM); SC-JNI-01, contraste de nombres JNI (``NativeBridge`` y ``NativeMp3Bridge`` sin ``RegisterNatives`` ni alias) en :doc:`SmolChat-Android </knowledge-base/research/smolchat-android-analysis>`, §17; licencia reverificada (``LICENSE`` AGPL-3.0, ``NOTICE``: ``omnivoice/`` Apache-2.0)
      - Referencia funcional principal de los cinco dominios
      - AGPL en la aplicación; pesos no comerciales; inferencia móvil no corroborada (VBP-20)
      - Recíproca: conocimiento, comportamiento, contratos y pruebas como evidencia; incorporar código exige cumplir la licencia del componente; hallazgos ``EXTENDS_EXISTING`` y ``NEW_CANDIDATE``
@@ -1285,8 +1285,8 @@ Inteligencia artificial local: aplicaciones (1.4.1)
      - Ninguna posible sin acceso
      - Inaccesible o no verificada
    * - Off Grid AI
-     - :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`; 1.4.2: :doc:`plataforma, aceleración e ingeniería </knowledge-base/research/off-grid-ai-analysis>` (autoridad de la ficha profunda), :doc:`residencia y memoria </knowledge-base/research/model-residency-and-memory-analysis>`, :doc:`adquisición de modelos </knowledge-base/research/model-artifact-acquisition-analysis>`, :doc:`ejecución entre dispositivos </knowledge-base/research/linked-device-execution-analysis>`, :doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, :doc:`organización multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §16
-     - H-06, H-12, H-13, H-15; 1.4.2: OGP-01 a OGP-22, RES-01 a RES-10, MA-01 a MA-09, LD-01 a LD-07, SR-01 a SR-07, MP-20 y MP-22
+     - :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`; 1.4.2: :doc:`plataforma, aceleración e ingeniería </knowledge-base/research/off-grid-ai-analysis>` (autoridad de la ficha profunda), :doc:`residencia y memoria </knowledge-base/research/model-residency-and-memory-analysis>`, :doc:`adquisición de modelos </knowledge-base/research/model-artifact-acquisition-analysis>`, :doc:`ejecución entre dispositivos </knowledge-base/research/linked-device-execution-analysis>`, :doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, :doc:`organización multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §16; investigación de voz de la 1.4.2 (``doc/knowledge-base/research/speech-processing-analysis.rst``, integrada en la rama de investigación de la 1.4.2 después de abrir este inventario), §3 y §4
+     - H-06, H-12, H-13, H-15; 1.4.2: OGP-01 a OGP-22, RES-01 a RES-10, MA-01 a MA-09, LD-01 a LD-07, SR-01 a SR-07, MP-20 y MP-22, SP-01 a SP-05 (Qwen3-ASR sin troceo, *fallback* a Whisper sin registrar el modelo usado, catálogo Whisper sin revisión, carril nativo, TTS en ``pro``)
      - Residencia de varios modelos; índice semántico; 1.4.2: Engine Packs, capas de compatibilidad, colocación verificada por modalidad, evolución de descargas y grupos de artefactos, Personal Mesh (sincronización y delegación, no inferencia distribuida)
      - Código parcial; aceleración Hexagon. 1.4.2: sin construcción pública independiente (``shared`` y ``pro`` privados; política de residencia de ``@offgrid/models`` solo verificable por pruebas); binarios de proveedor sin procedencia ni licencia; salida incorrecta sin error declarada en HTP; 203 MB de binarios y modelos versionados en Git; pruebas del Personal Mesh que se omiten sin repositorios privados
      - Repositorio: permisiva, copiable o adaptable con aviso y atribución; ``EXTENDS_EXISTING``. **Cambio de disposición (1.4.2, §162, OGP-21):** *anterior*, «Permisiva; ``EXTENDS_EXISTING``» para toda la referencia; *evidencia nueva*, paquetes ``@offgrid/*`` AGPL-3.0-only y escritorio AGPL-3.0; *fundamento*, la MIT solo cubre el código del repositorio; *impacto*, ninguno en la 1.4.2 (no se copia código); *nueva*, paquetes ``@offgrid/*`` en copyleft fuerte: solo conocimiento conceptual. Cifras de memoria ``NOT_APPLICABLE``; estructura ``EXTENDS_EXISTING``
@@ -1310,7 +1310,7 @@ Inteligencia artificial local: aplicaciones (1.4.1)
      - Comparativa
    * - SmolChat
      - :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`; 1.4.2: :doc:`SmolChat-Android </knowledge-base/research/smolchat-android-analysis>` (autoridad de la ficha profunda), :doc:`ejecución entre dispositivos </knowledge-base/research/linked-device-execution-analysis>`, :doc:`adquisición de modelos </knowledge-base/research/model-artifact-acquisition-analysis>`, :doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, :doc:`residencia y memoria </knowledge-base/research/model-residency-and-memory-analysis>`
-     - Sin hallazgo propio en la 1.4.1 (§6). 1.4.2: SC-VAR-01, SC-SEL-01, SC-VUL-01, SC-API-01, SC-API-02, SC-PAR-01, SC-GGUF-01, SC-MEM-01, SC-LIFE-01, SC-JNI-01, SC-BEN-01, SC-ARM-01, SC-TST-01, SC-DOC-01 (variantes que solo recompilan el JNI, Vulkan enlazado sin *backend*, carreras al cambiar de modelo, GGUF que aborta); LD-08 a LD-11 y LD-15 (servidor Ktor sin autenticación, CORS abierto, ``0.0.0.0``; *wake lock* de 4 h); MA-06 y MA-10 (adquisición sin hash, revisión ni transacción); SR-08 (SmolVectorDB no integrado)
+     - Sin hallazgo propio en la 1.4.1 (§6). 1.4.2: SC-VAR-01, SC-SEL-01, SC-VUL-01, SC-API-01, SC-API-02, SC-PAR-01, SC-GGUF-01, SC-MEM-01, SC-LIFE-01, SC-JNI-01, SC-BEN-01, SC-ARM-01, SC-TST-01, SC-DOC-01 (variantes que solo recompilan el JNI, Vulkan enlazado sin *backend*, carreras al cambiar de modelo, GGUF que aborta); LD-08 a LD-11 y LD-15 (servidor Ktor sin autenticación, CORS abierto, ``0.0.0.0``; *wake lock* de 4 h); MA-06 y MA-10 (adquisición sin hash, revisión ni transacción); SR-08 (SmolVectorDB no integrado); SP-07 (solo dictado con Moonshine; micrófono abierto tras parar y *listeners* duplicados, inferencia)
      - Referencia de integración nativa Kotlin–JNI–C++–llama.cpp en Android; contraejemplo de adquisición y de servicio local expuesto
      - Sin construcción Android en el entorno: nada construido ni ejecutado en Android (experimentos solo en el anfitrión); modelos Moonshine descargados de ``main`` sin revisión ni SHA-256, uno con licencia divergente (abajo)
      - Permisiva: copiable o adaptable con aviso y atribución; ``EXTENDS_EXISTING`` (R-39, con corrección: variantes de CPU ≠ aceleración de los *kernels*). La 1.4.1 lo clasificó como «biblioteca en proceso»; la 1.4.2 añade el servidor HTTP opcional (LD-08, §162). SmolVectorDB ``NOT_APPLICABLE``
@@ -1616,7 +1616,7 @@ Inteligencia artificial local: runtimes y motores (1.4.1)
      - ``https://github.com/moonshine-ai/moonshine``
      - ``/tmp/ref142/moonshine``
      - ``main`` en ``d8d8fa29d05ca67441a7719e70099f9f48917a93`` (commit; árbol ``5263a2456cfdf9ffad930a552c5c018c10b9b48f``)
-     - 2026-11-05
+     - 2026-11-05; ``moonshine-voice`` 0.1.6 (``language-bindings/python/pyproject.toml``)
      - limpio; superficial (1 commit); sin filtro (275 MB)
      - Copia de trabajo completa; ``core/third-party`` con Eigen (subconjunto MPL-2.0), ONNX Runtime, kissfft, kaldi-native-fbank, utf8proc y otros; enlace de Python (``language-bindings/python``); SmolChat usa ``moonshine-voice`` 0.0.56
      - Código MIT salvo ``core/third-party`` (licencias propias). **Modelos:** MIT por omisión, **excepto** los modelos no *streaming* que no son de inglés (árabe, japonés, coreano, mandarín, ucraniano y vietnamita, Base y Tiny; español, Base), bajo la Moonshine AI Community License (``LICENSE``, sección 2; ``docs/license.md``); modelos de TTS y G2P con licencias propias
@@ -1643,20 +1643,20 @@ Inteligencia artificial local: runtimes y motores (1.4.1)
      - Especializada; especializada (1.4.2)
    * - whisper.cpp
      - :doc:`inferencia local </knowledge-base/research/on-device-inference-analysis>`; :doc:`cualificación de inferencia </knowledge-base/research/inference-qualification-analysis>`, §11
-     - INF-05, INF-11, INF-24; QF-15, QF-16 (ejecuta en CPU; no reanuda)
+     - INF-05, INF-11, INF-24; QF-15, QF-16 (ejecuta en CPU; no reanuda); 1.4.2: SP-10 y SP-11 (experimento de la 1.4.1 reproducido con el mismo binario, SHA-256 ``e0b71515…``, y modelos multilingües ``ggml-tiny`` y ``ggml-base`` en la campaña ASR, investigación de voz de la 1.4.2 (``doc/knowledge-base/research/speech-processing-analysis.rst``, integrada en la rama de investigación de la 1.4.2 después de abrir este inventario))
      - Runtime candidato de ASR
      - Ninguna
      - Permisiva: copiable o adaptable con aviso y atribución; ``EXTENDS_EXISTING``
      - Comparar con sherpa-onnx (Whisper tiny int8)
-     - Especializada
+     - Especializada; especializada (1.4.2)
    * - sherpa-onnx
      - :doc:`inferencia local </knowledge-base/research/on-device-inference-analysis>`
-     - INF-05, INF-11, INF-13
+     - INF-05, INF-11, INF-13; 1.4.2: SP-11 y SP-12 (Zipformer, Parakeet v3 y Moonshine v1 ejecutados con las ruedas ``sherpa-onnx`` 2.0.3 de PyPI, no con el código de ``4ef1e51``; decodificar el archivo entero sin troceo da salida vacía, en otro idioma o en bucle con código 0, investigación de voz de la 1.4.2 (``doc/knowledge-base/research/speech-processing-analysis.rst``, integrada en la rama de investigación de la 1.4.2 después de abrir este inventario), §11 y §13)
      - Runtime candidato de ASR y TTS
-     - Depende de ONNX Runtime
+     - Depende de ONNX Runtime; la campaña usó ruedas publicadas, no una construcción desde la fuente
      - Permisiva: copiable o adaptable con aviso y atribución; ``EXTENDS_EXISTING``
      - Cualificación en dispositivo
-     - Especializada
+     - Especializada; especializada (1.4.2)
    * - LiteRT-LM
      - :doc:`inferencia local </knowledge-base/research/on-device-inference-analysis>`
      - INF-11, INF-14; MP-12
@@ -1770,12 +1770,12 @@ Inteligencia artificial local: runtimes y motores (1.4.1)
      - Ejecutar Model2Vec con lotes (SR-12); cualificar codificadores multilingües si entra la búsqueda semántica
      - Profunda (1.4.2)
    * - Moonshine
-     - :doc:`SmolChat-Android </knowledge-base/research/smolchat-android-analysis>` (uso en SmolChat); investigación de voz de la 1.4.2 (pendiente de integrar al cerrar este inventario)
-     - Catálogo con tamaño y CRC32C; VAD Silero integrada; tiempos por línea y por palabra solo en inglés (hallazgos del frente de voz, Inspeccionado)
-     - ASR alternativo; dictado frente a transcripción de contenido extenso (§82)
-     - Licencia de pesos por idioma y arquitectura: el modelo español Base no es de uso comercial libre
-     - Código permisivo; modelos MIT ``EXTENDS_EXISTING``; modelos con Community License: investigación y experimentación, sin distribución comercial sin registro y por debajo del umbral
-     - Resultados de la campaña ASR; licencia efectiva de cada modelo usado
+     - investigación de voz de la 1.4.2 (``doc/knowledge-base/research/speech-processing-analysis.rst``, integrada en la rama de investigación de la 1.4.2 después de abrir este inventario), §6.2, §10, §11 y §13; :doc:`SmolChat-Android </knowledge-base/research/smolchat-android-analysis>` (uso en SmolChat)
+     - SP-08 (VAD integrada, tiempos por línea y por palabra, modelos *streaming* MIT también en español) y SP-12 (segmentación); ejecutado en la campaña ASR en CPU (``doc/quality/experiments/asr-cpu-comparison.json`` del frente de voz)
+     - Alternativa ASR investigada, no seleccionada; dictado frente a transcripción de contenido extenso (§82)
+     - Licencia de pesos por idioma y arquitectura: el modelo español Base no *streaming* no es de uso comercial libre (el *streaming* español sí es MIT); catálogo en su CDN con CRC32C, sin SHA-256
+     - Código permisivo; modelos MIT ``NEW_CANDIDATE``; modelos con Community License: investigación y experimentación, sin distribución comercial sin registro y por debajo del umbral
+     - Ninguna inmediata; cualificación en dispositivo si se elige
      - Especializada (1.4.2)
 
 Inteligencia artificial local: benchmarks y cualificación (1.4.1)
@@ -2757,18 +2757,18 @@ Verificación independiente del 2026-11-29: cada licencia se leyó en el archivo
      - Fichas (Declarado)
      - Pesos no descargados (frente de voz)
    * - NLLB-200 distilled 600M
-     - ``facebook/nllb-200-distilled-600M`` en ``f8d333a098d19b4fd9a8b18f94170487ad3f821d``
-     - CC BY-NC 4.0
-     - Ficha (Declarado)
-     - Corrobora la restricción de la 1.4.1 (INF-03) en la revisión actual
+     - ``facebook/nllb-200-distilled-600M`` en ``f8d333a098d19b4fd9a8b18f94170487ad3f821d``; además ``nllb-200-distilled-1.3B`` en ``7be3e24664b38ce1cac29b8aeed6911aa0cf0576`` y ``nllb-200-3.3B`` en ``1a07f7d195896b2114afcb79b7b57ab512e7b43e``
+     - CC BY-NC 4.0 (las tres)
+     - Fichas (Declarado; tamaños mayores aportados por el frente de decisiones y recomprobados)
+     - Corrobora la restricción de la 1.4.1 (INF-03) en la revisión actual y en la familia NLLB-200; licencia del código (fairseq) no verificada
    * - Sortformer 4spk v1
-     - ``nvidia/diar_sortformer_4spk-v1`` en ``2617bffbd820aa29d8f1fb6ab6f9ed7f0adbc996``
-     - CC BY-NC 4.0
-     - Ficha (Declarado)
-     - Corrobora la 1.4.1
+     - ``nvidia/diar_sortformer_4spk-v1`` en ``2617bffbd820aa29d8f1fb6ab6f9ed7f0adbc996``; ``nvidia/diar_streaming_sortformer_4spk-v2`` en ``84edd514b8ef68004c10086918cd62f2148cbd59``
+     - v1: CC BY-NC 4.0; **v2 *streaming*: CC BY 4.0**
+     - Fichas (Declarado; v2 hallada por el frente de decisiones y recomprobada)
+     - Corrobora la 1.4.1 para v1; la familia Sortformer no es entera no comercial (§139). Licencia del código (NeMo) no verificada
    * - OmniVoice
-     - ``k2-fsa/OmniVoice`` en ``3fc979d1cd72492cd679c5ac2611e0d7ac047ba1``; ``Serveurperso/OmniVoice-GGUF`` en ``017094167b5c9ed565a5076ac9b3b93c5ecf5c73``
-     - Código Apache-2.0; modelo preentrenado CC BY-NC; GGUF: CC BY-NC 4.0
+     - ``k2-fsa/OmniVoice`` en ``3fc979d1cd72492cd679c5ac2611e0d7ac047ba1``; ``Serveurperso/OmniVoice-GGUF`` en ``017094167b5c9ed565a5076ac9b3b93c5ecf5c73`` (actual) y ``361609388ae572a820d085185bbbe2a2aac4b30e`` (anterior)
+     - Código Apache-2.0; modelo preentrenado CC BY-NC; GGUF: CC BY-NC 4.0 en la actual, Apache-2.0 en la anterior
      - ``README.md`` de ``k2-fsa/OmniVoice`` (sección *License*, sin campo de licencia en los metadatos); ficha del GGUF (Declarado)
      - Corrobora la revisión actual de INF-04; la divergencia histórica (Apache-2.0 en la revisión que fija VoiceBlueprintPro) sigue registrada en R-37
    * - Qwen2.5-VL-3B-Instruct
@@ -2776,6 +2776,26 @@ Verificación independiente del 2026-11-29: cada licencia se leyó en el archivo
      - ``qwen-research`` (``license_name`` de la ficha)
      - Ficha (Declarado)
      - Corrobora la 1.4.1: no es de uso comercial libre
+   * - Modelos Moonshine de la campaña ASR (CDN de Moonshine)
+     - Directorios fechados como revisión (``tiny-streaming-en`` en ``quantized_26_11_02``, ``tiny-streaming-es`` en ``quantized_26_08_24``; ``tiny-en`` y ``base-en``), con tamaños iguales a los del catálogo de ``d8d8fa2``
+     - MIT (inglés y *streaming*)
+     - ``LICENSE`` de Moonshine ``d8d8fa2`` (Inspeccionado); sin Git
+     - El modelo español *streaming* es MIT; el español Base no *streaming* no lo es
+   * - Moonshine tiny inglés para sherpa-onnx (int8)
+     - ``csukuangfj/sherpa-onnx-moonshine-tiny-en-int8`` en ``bf2b762c076d8ea61e2af0b3851c9564fb77552e``
+     - MIT
+     - ``LICENSE`` del repositorio de la ficha (Inspeccionado: «Copyright (c) 2024 Useful Sensors»); sin campo de licencia en los metadatos
+     - —
+   * - Zipformer small (inglés) para sherpa-onnx (int8)
+     - ``csukuangfj/sherpa-onnx-zipformer-small-en-2023-06-26`` en ``e8add5377a6cb7b629b5a0e08d6afe7a73442814``
+     - Apache-2.0
+     - Ficha (Declarado)
+     - Entrenado en LibriSpeech: sesgo favorable con el corpus de la 1.4.1
+   * - Parakeet TDT 0.6B v3 para sherpa-onnx (int8)
+     - ``csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8`` en ``ed5d745623472f97cfc2e6c2916ee248798fc5a8``; modelo de origen ``nvidia/parakeet-tdt-0.6b-v3`` en ``541d1f99c6b0c3cd0b11a95167540bb8edefd82b``
+     - CC BY 4.0
+     - Fichas (Declarado)
+     - Atribución; no es una licencia de software
    * - Motores fijados por Off Grid AI Desktop (``resources/engine-pins.json``)
      - llama.cpp ``b12810``; bifurcación Prism ``prism-b12232-f702476``; stable-diffusion.cpp ``79dc7ca9074d79419a46380cdb95a4524db9b74c``; whisper.cpp v1.9.5; sherpa-onnx v2.0.3; FFmpeg n9.0.2; MLX 0.32.4
      - Las de cada proyecto upstream
@@ -3012,7 +3032,7 @@ Métricas de referencias (1.4.2, §174)
    * - Referencias reutilizadas sin volver a clonar
      - —
      - 19
-     - OGAM y SmolChat-Android (§13), VLC, vlc-android, LibVLCSharp, mpv, Opal, ``llama.rn``, PocketPal AI, Google AI Edge Gallery, VoiceBlueprintPro, llama.cpp (``918fe46``), whisper.cpp (también su binario compilado de la 1.4.1), sherpa-onnx, ExecuTorch, LiteRT-LM, PrismLocal, MNN y la documentación de plataformas
+     - OGAM y SmolChat-Android (§13), VLC, vlc-android, LibVLCSharp, mpv, Opal, ``llama.rn``, PocketPal AI, Google AI Edge Gallery, VoiceBlueprintPro, llama.cpp (``918fe46``), whisper.cpp (también su binario compilado de la 1.4.1), sherpa-onnx (código; la campaña usó ruedas de PyPI), ExecuTorch, LiteRT-LM, PrismLocal, MNN y la documentación de plataformas
    * - Referencias adquiridas
      - —
      - 8 (más 26 corpus por ficha)
@@ -3047,8 +3067,8 @@ Métricas de referencias (1.4.2, §174)
      - Se añaden Off Grid AI (paquetes AGPL, binarios sin licencia, modelo LFM), Off Grid AI Desktop (AGPL), SmolChat-Android (modelo Moonshine con licencia divergente), Moonshine (Community License) y 16 corpus (NC, ND, SA, GPL, condiciones de acceso o licencia sin declarar o sin verificar). Que Off Grid AI y SmolChat no figuraran entre las 38 es inferencia: la 1.4.1 registró para ambos una disposición permisiva
    * - Referencias con investigación pendiente
      - 30 (36 según el criterio de la 1.4.1)
-     - 42
-     - Fichas cuyo campo «Investigación pendiente» no empieza por «Ninguna», contadas igual al inicio y al final. Se añaden Off Grid AI Desktop, SmolChat-Android, cpu_features, Sentence-Embeddings-Android, Moonshine y ocho corpus; deja de estar pendiente mpv (``libmpv`` leído)
+     - 41
+     - Fichas cuyo campo «Investigación pendiente» no empieza por «Ninguna», contadas igual al inicio y al final. Se añaden Off Grid AI Desktop, SmolChat-Android, cpu_features, Sentence-Embeddings-Android y ocho corpus; deja de estar pendiente mpv (``libmpv`` leído). Moonshine entra sin pendiente inmediato
    * - Repositorios Git de referencia
      - 73
      - 80
@@ -3059,24 +3079,24 @@ Métricas de referencias (1.4.2, §174)
      - Nueve: Off Grid AI Desktop, llama.cpp ``0ec4027``, cpu_features, Moonshine, Android-Document-QA, Sentence-Embeddings-Android, CLIP-Android, Segment-Anything-Android y Depth-Anything-Android. El historial de OGAM repite ``25ed01f``. Desde la 1.4.2 las fichas tocadas registran además el árbol de cada commit
    * - Revisiones de fichas de Hugging Face y versiones sin Git
      - 1 (``ggerganov/whisper.cpp`` ``5359861``, en la fila de experimentos)
-     - 41, más una versión sin Git
-     - 40 nuevas: 26 de corpus y 14 de modelos (la tabla de licencias registra 15; ``5359861`` ya figuraba); Europarl-ST v1.1 sin Git
+     - 49, más tres versiones sin Git
+     - 48 nuevas: 26 de corpus y 22 de modelos (la tabla de licencias registra 23; ``5359861`` ya figuraba). Sin Git: Europarl-ST v1.1 y los directorios ``quantized_26_11_02`` y ``quantized_26_08_24`` del CDN de Moonshine
    * - Productos
      - 65
      - 72
      - Android-Document-QA, Sentence-Embeddings-Android, CLIP-Android, Segment-Anything-Android, Depth-Anything-Android, cpu_features y Moonshine. Off Grid AI Desktop se agrupa con Off Grid AI; los corpus no son productos
    * - Referencias tocadas en la 1.4.2
      - —
-     - 48
-     - Por la profundidad de su investigación en la 1.4.2: profunda 4, especializada 9, comparativa 30, solo aplicabilidad 3, registro 2 (VoiceBlueprintPro y ONNX Runtime: evidencia de licencia sin investigación nueva)
+     - 50
+     - Por la profundidad de su investigación en la 1.4.2: profunda 4, especializada 11, comparativa 30, solo aplicabilidad 3, registro 2 (VoiceBlueprintPro y ONNX Runtime: evidencia de licencia o cita sin investigación nueva)
    * - Investigaciones ampliadas
      - —
-     - 14
-     - Referencias existentes con evidencia nueva: Off Grid AI, SmolChat-Android, llama.cpp, VLC, vlc-android, LibVLCSharp, mpv, Opal, ``llama.rn``, PocketPal AI, Google AI Edge Gallery, VoiceBlueprintPro, ONNX Runtime y la documentación de plataformas
+     - 16
+     - Referencias existentes con evidencia nueva: Off Grid AI, SmolChat-Android, llama.cpp, whisper.cpp y sherpa-onnx (campaña ASR), VLC, vlc-android, LibVLCSharp, mpv, Opal, ``llama.rn``, PocketPal AI, Google AI Edge Gallery, VoiceBlueprintPro, ONNX Runtime y la documentación de plataformas
    * - Componentes con licencia verificada (§144)
      - —
-     - 29
-     - Filas de la tabla de licencias por componente: 13 Inspeccionadas (una en copia de tercero, ONNX Runtime; una mixta, los *bindings* de llama.cpp), 11 Declaradas o comprobadas por SHA-256 contra la ficha (entre ellas el MiniLM de OGAM), 1 sin declarar (QNN y HTP) y 4 ``UNVERIFIED`` (``pro``, ``litertlm-android``, la exportación ``.pte`` de OGAM y los binarios fijados por el escritorio). Una divergencia: los modelos Moonshine que descarga SmolChat-Android
+     - 33
+     - Filas de la tabla de licencias por componente: 15 Inspeccionadas (una en copia de tercero, ONNX Runtime; una mixta, los *bindings* de llama.cpp), 13 Declaradas o comprobadas por SHA-256 contra la ficha (entre ellas el MiniLM de OGAM), 1 sin declarar (QNN y HTP) y 4 ``UNVERIFIED`` (``pro``, ``litertlm-android``, la exportación ``.pte`` de OGAM y los binarios fijados por el escritorio). Una divergencia: los modelos Moonshine que descarga SmolChat-Android
 
 .. list-table:: Referencias por clase (1.4.2)
    :header-rows: 1
