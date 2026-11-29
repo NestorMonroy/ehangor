@@ -1023,7 +1023,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Analizar individualmente las BR con los doce campos y detectar las ambiguas, compuestas, redundantes, contradictorias, incompletas, dependientes, no trazadas o técnicas
      - Jerarquía de requisitos
      - ``SATISFIED``
-     - :ref:`Clasificación, §2 <requirements-requirements-classification-2-reglas-de-negocio>`: tipo y modalidad de las 55; 15 compuestas; contradicciones BR-13 frente a D-16 y BR-22 (H-03). En la 1.4.0 (``96327f5``), ficha de las 55 con procedencia, alcance (UC), condiciones y excepciones, necesidad y estado (:doc:`reglas de negocio </requirements/business-rules>`, §6.2) y hallazgos por categoría: técnicas, de redacción, compuestas, redundantes, incompletas, dependientes, sin autoridad o sin contexto (BRF-01 a BRF-10, §6.3), con las ambigüedades «procedencia» y «perfil» (§6.4)
+     - :ref:`Clasificación, §2 <requirements-requirements-classification-2-reglas-de-negocio>`: tipo y modalidad de las 55; 15 compuestas; contradicciones BR-13 frente a D-16 y BR-22 (H-03). En la 1.4.0 (``96327f5``), ficha de las 55 con procedencia, alcance (UC), condiciones y excepciones, necesidad y estado (:doc:`reglas de negocio </requirements/business-rules>`, §6.2) y hallazgos por categoría: técnicas, de redacción, compuestas, redundantes, incompletas, dependientes, sin autoridad o sin contexto (BRF-01 a BRF-12, §6.3; BRF-11 y BRF-12 en ``2a49603``), con las ambigüedades «procedencia» y «perfil» (§6.4)
      - —
    * - I100-29
      - 1.0.0, §29; criterio en §87
@@ -1143,7 +1143,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Modelo conceptual del dominio: examinar los conceptos candidatos y distinguir entidades, valores, roles, eventos, estados y recursos
      - Modelos de análisis
      - ``PARTIAL``
-     - :ref:`Modelo conceptual, §2 <analysis-domain-model-2-conceptos>`: 14 conceptos con regla e implementación. En la 1.4.0 (``7c51a1a``), 25 conceptos con contrato y estado de cualificación y disposición de los 17 candidatos del §77 de la 1.4.0 (:doc:`modelo conceptual </analysis/domain-model>`, §2.2 y §4)
+     - :ref:`Modelo conceptual, §2 <analysis-domain-model-2-conceptos>`: 14 conceptos con regla e implementación. En la 1.4.0 (``7c51a1a``), 25 conceptos con contrato y estado de cualificación y disposición de los 17 candidatos del §77 de la 1.4.0 (:doc:`modelo conceptual </analysis/domain-model>`, §2.2 y §4). En la 1.4.1 (``bd2ac76``), 28 conceptos (DC-26 a DC-28, candidatos) y disposición de los 33 candidatos del §112 de la 1.4.1 (§2.5 y §10 del modelo)
      - Pendiente de instrucciones anteriores: disposición de los candidatos del §42 de la 1.0.0 que la lista de la 1.4.0 no recoge (por ejemplo, Device) y clase conceptual (entidad, valor, rol, suceso, estado, recurso) de cada concepto
    * - I100-43
      - 1.0.0, §43; criterio en §86
@@ -6737,7 +6737,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Relaciones conceptuales con significado y cardinalidades solo con conocimiento suficiente (conocida, inferida, candidata o pendiente)
      - Modelos de análisis
      - ``SATISFIED``
-     - :doc:`modelo conceptual </analysis/domain-model>`, §5: 33 relaciones (18 conocidas, 9 inferidas, 6 candidatas; 8 con cardinalidad pendiente)
+     - :doc:`modelo conceptual </analysis/domain-model>`, §5: 33 relaciones (18 conocidas, 9 inferidas, 6 candidatas; 9 con cardinalidad pendiente según el §10 del modelo, donde esta fila decía 8). En la 1.4.1 (``bd2ac76``), 39 relaciones: RC-35 a RC-40 candidatas, sin cambiar la clase de ninguna existente, y 10 cardinalidades pendientes
      - —
    * - I140-84
      - 1.4.0, §84
@@ -6865,7 +6865,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Identificar reglas que mezclan responsabilidades, describen soluciones, carecen de autoridad o contradicen la visión u otras reglas, preservando identidad y procedencia y manteniendo como propuestas los cambios funcionales
      - Jerarquía de requisitos
      - ``SATISFIED``
-     - :doc:`reglas de negocio </requirements/business-rules>`, §6.3: BRF-01 a BRF-10 como propuestas
+     - :doc:`reglas de negocio </requirements/business-rules>`, §6.3: BRF-01 a BRF-12 como propuestas (BRF-11 y BRF-12 en ``2a49603``)
      - —
    * - I140-104
      - 1.4.0, §104; reiterada con cambio de alcance en §105
@@ -8649,7 +8649,7 @@ Criterios explícitos de las obligaciones cuyas condiciones tienen estados disti
    * - I100-28.3
      - Revisión de las categorías ambigua, redundante, incompleta, dependiente, no trazada y técnica
      - ``SATISFIED``
-     - Reglas de negocio, §6.3 (BRF-01 a BRF-10) y §6.4 (ambigüedades «procedencia» y «perfil»)
+     - Reglas de negocio, §6.3 (BRF-01 a BRF-12) y §6.4 (ambigüedades «procedencia» y «perfil»)
      - —
    * - I100-29.1
      - BReq-01 a BReq-07 con enunciado, medida, objetivo, reglas, UC y estado
