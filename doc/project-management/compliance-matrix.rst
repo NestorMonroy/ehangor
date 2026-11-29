@@ -171,10 +171,10 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Publicación
      - 37
      - 37
-     - 29
+     - 31
      - 0
      - 1
-     - 7
+     - 5
      - ``NONCOMPLIANT``
    * - Verificación y evidencia
      - 43
@@ -371,11 +371,11 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Condiciones de cierre
      - 65
      - 65
-     - 34
+     - 35
      - 1
      - 0
-     - 30
-     - ``PENDING``
+     - 29
+     - ``NOT_VERIFIED``
    * - Reconciliación de instrucciones
      - 49
      - 49
@@ -575,20 +575,20 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - 1.4.0
      - 157
-     - 145
+     - 148
      - 1
-     - 6
      - 0
-     - 4
+     - 0
+     - 7
      - 1
      - 0
    * - Total
      - 846
-     - 757
+     - 760
      - 25
-     - 7
      - 1
-     - 51
+     - 1
+     - 54
      - 5
      - 0
 
@@ -607,11 +607,11 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - ``NOT_APPLICABLE``
    * - Vigente sin cambios
      - 834
-     - 749
+     - 752
      - 25
-     - 7
      - 1
-     - 48
+     - 1
+     - 51
      - 4
      - 0
    * - Exceptuada en su ejecución
@@ -675,20 +675,20 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - Implícitos, uno por obligación (815 obligaciones)
      - 815
-     - 747
+     - 750
      - 5
-     - 7
      - 1
-     - 51
+     - 1
+     - 54
      - 4
      - 0
    * - Total
      - 890
-     - 796
+     - 799
      - 9
-     - 28
+     - 22
      - 1
-     - 51
+     - 54
      - 5
      - 0
 
@@ -6264,9 +6264,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Restricción
      - No finalizar mientras existan actividades autorizadas, necesarias y ejecutables
      - Condiciones de cierre
-     - ``PENDING``
-     - Al ``261d966`` quedan actividades ejecutables (auditorías, verificación integral, clon limpio, publicación, cierre de ramas, registros y continuidad: I140-179b a I140-232a)
-     - Pendiente de la instrucción actual: se evalúa al cierre, cuando solo queden actividades diferidas o bloqueadas con su evidencia
+     - ``SATISFIED``
+     - En la configuración publicada (``37c76d4``) las únicas obligaciones I140 no satisfechas eran la publicación y el cierre de rama (posteriores al commit) y las que se cumplen con la respuesta de cierre; lo demás es diferido (1.4.0, §6), bloqueado con evidencia (I140-147b, H-37, DN-09) o decisión del Responsable (plan de continuidad, §13.1)
+     - —
    * - I140-09
      - 1.4.0, §9
      - Actividad
@@ -7328,17 +7328,17 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Actividad
      - Integrar los resultados cualificados en ``develop`` y publicarlos
      - Publicación
-     - ``PENDING``
-     - Integración preparada: ``develop`` = ``origin/develop`` = ``7f88cfd``, ascendiente de la rama de trabajo
-     - Pendiente de la instrucción actual: la publicación es posterior al commit que contiene esta fila (avance rápido de ``develop`` y envío con el ``pre-push``); se asienta al reanudar, como I130-138
+     - ``SATISFIED``
+     - ``develop`` = ``origin/develop`` = ``37c76d45042dd678dcee58c89f52bf57d30c886f``: avance rápido desde ``7f88cfd`` (83 commits), ``pre-push`` con las siete verificaciones en código 0; ``main`` = ``2409ffe`` sin cambios; comprobado al empezar la 1.4.1 con ``git fetch`` y ``git rev-parse``
+     - —
    * - I140-182
      - 1.4.0, §182; reiterada con cambio de alcance en §183
      - Actividad
      - Comprobar las ramas remotas pendientes (ascendencia, commits exclusivos, estado, disposición) y cerrar las concluidas sin repetir indefinidamente una eliminación rechazada
      - Publicación
-     - ``PENDING``
-     - Cuatro ramas remotas antecesoras de ``origin/develop`` sin commits exclusivos; un intento de borrado sin efecto (conexión cortada); ramas ``ws/*`` cerradas en local (:doc:`registro de ramas </project-management/repository-branches>`, §7)
-     - Pendiente de la instrucción actual: cerrar la rama de trabajo tras la publicación; se asienta al reanudar
+     - ``SATISFIED``
+     - Rama de trabajo ``analysis/product-vision-and-domain`` y ramas ``ws/*`` cerradas en local tras la publicación, nunca publicadas; las cuatro ramas remotas integradas siguen existiendo con 0 commits exclusivos (borrado sin permiso efectivo, :doc:`registro de ramas </project-management/repository-branches>`, §7); comprobado al empezar la 1.4.1
+     - —
    * - I140-184
      - 1.4.0, §184
      - Restricción
@@ -7448,25 +7448,25 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Entregable
      - Métricas reales de análisis, documentación, agentes, reutilización y pruebas (inicial, final, cualificada, pendiente), sin cantidades como objetivo ni resultados inventados
      - Condiciones de cierre
-     - ``PENDING``
-     - —
-     - Pendiente de la instrucción actual: se entregan en la respuesta final con las poblaciones de la configuración publicada
+     - ``NOT_VERIFIED``
+     - La respuesta de cierre de la 1.4.0 se entregó en la conversación del Responsable el 2026-11-29 (declarado)
+     - Evidencia no localizada: no versionada por diseño (1.4.0, §229: sin informe narrativo versionado); los datos son recuperables de las autoridades y registros en ``37c76d4`` (``closure-1-4-0-checks.json``, ``closure-1-4-0-clean-clone.json``, registro de ejecuciones, RUN-1.4.0 y §10)
    * - I140-223
      - 1.4.0, §223; reiterada con cambio de alcance en §224 a §229
      - Entregable
      - Respuesta final al Responsable con la visión y sus cambios, el análisis del negocio, el dominio (Project, Collection, Library, Job, Execution, Attempt, Workflow, Media, Artifact), requisitos y trazabilidad, correcciones técnicas, agentes y referencias, publicación y continuidad, sin informe versionado
      - Condiciones de cierre
-     - ``PENDING``
-     - —
-     - Pendiente de la instrucción actual: respuesta de cierre
+     - ``NOT_VERIFIED``
+     - La respuesta de cierre de la 1.4.0 se entregó en la conversación del Responsable el 2026-11-29 (declarado)
+     - Evidencia no localizada: no versionada por diseño (1.4.0, §229: sin informe narrativo versionado); los datos son recuperables de las autoridades y registros en ``37c76d4`` (``closure-1-4-0-checks.json``, ``closure-1-4-0-clean-clone.json``, registro de ejecuciones, RUN-1.4.0 y §10)
    * - I140-230
      - 1.4.0, §230
      - Criterio
      - Veredicto de la ejecución con el vocabulario del §230, sin ocultar trabajo corregible tras un veredicto de completitud
      - Condiciones de cierre
-     - ``PENDING``
-     - —
-     - Pendiente de la instrucción actual: veredicto al cierre, con las obligaciones de esta matriz
+     - ``NOT_VERIFIED``
+     - La respuesta de cierre de la 1.4.0 se entregó en la conversación del Responsable el 2026-11-29 (declarado)
+     - Evidencia no localizada: no versionada por diseño (1.4.0, §229: sin informe narrativo versionado); los datos son recuperables de las autoridades y registros en ``37c76d4`` (``closure-1-4-0-checks.json``, ``closure-1-4-0-clean-clone.json``, registro de ejecuciones, RUN-1.4.0 y §10)
    * - I140-232a
      - 1.4.0, §232
      - Actividad
