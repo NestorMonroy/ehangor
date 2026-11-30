@@ -119,7 +119,14 @@
   `agent-roles-and-skills` registra para `doc/project-management/agent-coordination.rst`
   un SHA-256 que ya no coincide con el archivo (editado después de su
   integración). No es de este `write_scope`: propuesta 4.
-- Gates: ver «Frontera».
+- Gates sobre `c093e1a` con árbol limpio: `format`, `lint`, `types`,
+  `architecture` y `requirements` en verde; `docs` falla con «view out of
+  date» (`document-disposition.rst`), efecto previsto: la vista cuenta las
+  referencias desde el workspace y la regenera la coordinación. Con la vista
+  regenerada solo en el árbol de trabajo (28 líneas; restaurada después con
+  `git checkout`), los siete gates pasan (tests: 1142 satisfactorias, 16
+  deseleccionadas). La exclusión de ruff de `.agents/workspace` ya está
+  integrada en la base.
 
 ## Artefactos no recuperados (§18)
 
@@ -173,9 +180,8 @@ guion aproximado ni se presenta una reconstrucción como original.
 - Hecho: examen archivo por archivo de los 78 directorios; 0 filas `DEFERRED`;
   445 artefactos conservados; inventario, manifiestos, README e índice
   actualizados; verificador corregido.
-- Pendiente para la coordinación: integrar la rama; aplicar la exclusión de
-  ruff de la primera pasada (los `.py` conservados no se reformatean);
-  regenerar la vista de disposición; propuestas 1–7.
+- Pendiente para la coordinación: integrar la rama; regenerar la vista de
+  disposición; propuestas 1–7.
 - Cómo continuar: leer `recovery-inventory/README.md` («Segunda pasada»),
   este archivo y `git log ws/knowledge-recovery-second-pass`; recalcular con
   los guiones de `scripts/` si `/tmp` sigue disponible.
