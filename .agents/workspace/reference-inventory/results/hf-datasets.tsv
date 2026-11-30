@@ -1,0 +1,26 @@
+openslr/librispeech_asr	71cacbfb7e2354c4226d01e70d77d5fca3d04ba1 	 ['cc-by-4.0'] 	 False 	 2025-07-25T15:13:49.000Z
+facebook/multilingual_librispeech	2e83e61823b4c47dcbcb1980bb88601274127609 	 ['cc-by-4.0'] 	 False 	 2024-08-12T16:50:57.000Z
+parler-tts/mls_eng	faf6604dcf0bb9ec0d9c280a140ad74da9c931b0 	 ['cc-by-4.0'] 	 False 	 2024-04-09T14:37:17.000Z
+facebook/voxpopuli	42f01879c780b4a2e90ec0b4f616c2ece526e4f1 	 ['cc0-1.0', 'other'] 	 False 	 2026-01-30T14:45:10.000Z
+google/fleurs	70bb2e84b976b7e960aa89f1c648e09c59f894dd 	 ['cc-by-4.0'] 	 False 	 2026-05-15T09:35:34.000Z
+edinburghcstr/ami	46f28f2503e2ec48f8867a84eef356c70476beab 	 ['cc-by-4.0'] 	 False 	 2026-01-13T17:18:38.000Z
+Revai/earnings21	33b26fbc8bb1e1ab1815d89867c65f13ffdb7422 	 cc-by-sa-4.0 	 False 	 2025-05-27T15:52:51.000Z
+anton-l/earnings22	366fae9390a1eb6c77e4aa619c709b73d0d78d5c 	 cc-by-sa-4.0 	 False 	 2022-06-08T12:39:18.000Z
+MLCommons/peoples_speech	f10597c5d3d3a63f8b6827701297c3afdf178272 	 ['cc-by-2.0', 'cc-by-2.5', 'cc-by-3.0', 'cc-by-4.0', 'cc-by-sa-3.0', 'cc-by-sa-4.0'] 	 False 	 2024-11-20T15:17:45.000Z
+ymoslem/acl-6060	1a18f068a97e7d656fee8e57c02c65b885281c9d 	 cc-by-4.0 	 False 	 2025-03-14T19:14:58.000Z
+distil-whisper/tedlium	31aa998c1cbc36063c5bd5c0ca87b082d443da02 	 cc-by-nc-nd-3.0 	 False 	 2023-09-25T10:30:14.000Z
+mozilla-foundation/common_voice_17_0	11dc88355e899d1bf2df74f01b904a8544a17b33 	 None 	 False 	 2025-10-24T18:02:20.000Z
+openlanguagedata/flores_plus	286d1e920e5ad8cf3a5bbbb5baac111d13d082de 	 ['cc-by-sa-4.0'] 	 auto 	 2026-11-22T17:26:50.000Z
+google/wmt24pp	fd7405c06494bc66a57b25f55d217a72f96e60dc 	 apache-2.0 	 False 	 2026-07-30T21:54:28.000Z
+IWSLT/ted_talks_iwslt	39479634113d3d716305d294dfa5581fa29df496 	 ['cc-by-nc-nd-4.0'] 	 False 	 2024-01-18T11:16:58.000Z
+kudo-research/mustc-en-es-text-only	c03311f799a8599b310cf2a5f43ee8a1f86cfd1f 	 ['cc-by-nc-nd-4.0'] 	 False 	 2022-10-22T08:40:43.000Z
+facebook/covost2	369b47c4c20aff1193b8edeeedc37d14ae28226b 	 ['cc-by-nc-4.0'] 	 False 	 2024-01-18T11:02:25.000Z
+ylacombe/cml-tts	48aedd7a8ea08efc75cae3e81fbefa9720df0812 	 cc-by-4.0 	 False 	 2023-11-24T14:48:29.000Z
+keithito/lj_speech	1532a199abd253d1d9511ea04d6d7f45a12a39f9 	 ['unlicense'] 	 False 	 2024-08-14T11:13:15.000Z
+miracl/miracl	5be20db9509754dadad47689368639fcec739c00 	 ['apache-2.0'] 	 False 	 2024-12-29T05:45:14.000Z
+BeIR/scifact	b3b5335604bf5ee3c4447671af975ea25143d4f5 	 ['cc-by-sa-4.0'] 	 False 	 2026-04-09T17:52:02.000Z
+microsoft/ms_marco	a47ee7aae8d7d466ba15f9f0bfac3b3681087b3a 	 None 	 False 	 2024-01-04T16:01:29.000Z
+MMMU/MMMU	876ce5cb130f7f7e290ce4d9984357737d4db5cf 	 apache-2.0 	 False 	 2026-10-05T02:04:29.000Z
+IWSLT/iwslt2017	c18a4f81a47ae6fa079fe9d32db288ddde38451d 	 ['cc-by-nc-nd-4.0'] 	 False 	 2023-04-05T10:07:51.000Z
+NTT-hil-insight/SlideVQA	e780ea258d734958befbfaed19fa059584642ca8 	 None 	 auto 	 2025-03-27T07:11:19.000Z
+HuggingFaceM4/ChartQA	b605b6e08b57faf4359aeb2fe6a3ca595f99b6c5 	 gpl-3.0 	 False 	 2024-03-05T23:09:27.000Z

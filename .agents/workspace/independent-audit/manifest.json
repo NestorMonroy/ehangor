@@ -1,0 +1,140 @@
+{
+  "activity": "independent-audit",
+  "kind": "findings",
+  "title": "Auditorías independientes y sus correcciones",
+  "objective": "Conservar los informes de auditoría independiente (visión y dominio, multimedia e inferencia local, técnica y semántica de la investigación diferencial), las correcciones y las propuestas de corrección de la matriz.",
+  "git": {
+    "recovery": {
+      "base_branch": "process/agent-development-reconciliation",
+      "base_commit": "b76c634",
+      "branch": "ws/knowledge-recovery",
+      "worktree": "/tmp/w143-recovery"
+    },
+    "origin": {
+      "audited": {
+        "ad90989": "analysis/product-vision-and-domain",
+        "a9ff759": "research/multimedia-and-local-inference",
+        "a250e61": "research/model-resources-and-native-integration"
+      },
+      "fronts": {
+        "ws/corrections": "5cd8d50"
+      }
+    },
+    "origin_commits_in_history": {
+      "5cd8d50": true
+    }
+  },
+  "scope": {
+    "write_scope": [
+      ".agents/workspace/independent-audit/**"
+    ]
+  },
+  "provenance": {
+    "instruction": "1.4.0; 1.4.1; 1.4.2",
+    "agent": "audit; audit-sem; audit-tech; corrections",
+    "execution": "RUN-1.4.0; RUN-1.4.1; RUN-1.4.2",
+    "recovered_by": "knowledge-recovery (RUN-1.4.3, instrucción 1.4.3 §14-§21, §27-§32, §205)",
+    "recovered_on": "2026-11-30"
+  },
+  "references": [],
+  "dependencies": [],
+  "experimental_conditions": null,
+  "artifacts": [
+    {
+      "path": "findings/audit-ad90989.md",
+      "role": "finding",
+      "origin": "/tmp/ctx140/findings/audit.md",
+      "sha256": "8cd9d25fe7c58e6099d11d17195f79d606499cb9285f1532b5dfea69830dd25c",
+      "size_bytes": 19067,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/audit-a9ff759.md",
+      "role": "finding",
+      "origin": "/tmp/ctx141/findings/audit.md",
+      "sha256": "a270e871f35c0df8f092413b1d1ad265e32f0b9361260cc8ec18e753060e5a88",
+      "size_bytes": 28205,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/audit-semantic-a250e61.md",
+      "role": "finding",
+      "origin": "/tmp/ctx142/findings/audit-sem.md",
+      "sha256": "6a61a6945d262a483cb3ad535b93a421021570b5c8cb6ca9e9bb0eb462ef8f8c",
+      "size_bytes": 23994,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/audit-technical-a250e61.md",
+      "role": "finding",
+      "origin": "/tmp/ctx142/findings/audit-tech.md",
+      "sha256": "08bbec05f65257371b99f0f4e0984e457736a81eb00fe79e7329cdd2d603f7f0",
+      "size_bytes": 27866,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/corrections-agent.md",
+      "role": "finding",
+      "origin": "/tmp/ctx142/findings/corrections.md",
+      "sha256": "e20aac4f8e65edadbe2a31e4b4279fc9a9967138454e5069d04f18f64fb69e49",
+      "size_bytes": 15407,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/compliance-matrix-correction-proposals.txt",
+      "role": "finding",
+      "origin": "/tmp/ctx142/corr-matrix.txt",
+      "sha256": "944f9b8ce88f742e10d7362af9c5648492bb82fc0b899ec7668bf35d750cf6d3",
+      "size_bytes": 2113,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "scripts/matrix_rows.py",
+      "role": "script",
+      "origin": "/tmp/audit141-scripts/rows.py",
+      "sha256": "8faea04b0fa40c8971d5c1614de52255729aa5bf77b1d4e1d008634890679b3e",
+      "size_bytes": 847,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    }
+  ],
+  "not_preserved": [
+    {
+      "origin": "/tmp/audit141-scripts (rows.json, m.diff, m3.rst, gates*.log)",
+      "disposition": "SUPERSEDED",
+      "destination": "doc/project-management/compliance-matrix.rst",
+      "justification": "Salida del guion conservado, diferencias y copia de la matriz",
+      "verification": "-"
+    }
+  ],
+  "evidence": [],
+  "target_authorities": [
+    "doc/project-management/execution-register.rst",
+    "doc/project-management/compliance-matrix.rst"
+  ],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "branch": "ws/knowledge-recovery",
+    "commit": null,
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+  },
+  "reproduction": [
+    "`scripts/matrix_rows.py` extrae las filas I141 de la matriz de un árbol de auditoría (ruta fija /tmp/w141-audit) para contarlas y comprobarlas."
+  ],
+  "limitations": [],
+  "recovery": "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
+  "disposition": "PRESERVED_AS_EVIDENCE"
+}
