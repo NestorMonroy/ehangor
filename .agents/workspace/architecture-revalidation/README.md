@@ -8,7 +8,7 @@
 | Rama | `ws/architecture-revalidation`, desde `process/agent-development-reconciliation` (`698bae0`) |
 | Alcance de escritura | Ver [`assignment.md`](assignment.md) (incluye la ampliación de la coordinación para P-01 a P-04) |
 | Autoridades de destino | `doc/architecture/decisions/index.rst` (y una nota de una línea en 13 ADR), `doc/architecture/architecture-classification.rst`, `doc/architecture/target-architecture-and-evolution.rst`, `doc/architecture/index.rst`, títulos de los cuatro documentos de diseño, `doc/engineering/mechanism-inventory.rst`, `doc/knowledge-base/research/multiplatform-organization-analysis.rst` |
-| Estado | Entregada; pendiente de verificación e integración por la coordinación |
+| Estado | Entregada; integrada en `3d1a272` (manifiesto, `integration`) |
 
 ## Resultado
 

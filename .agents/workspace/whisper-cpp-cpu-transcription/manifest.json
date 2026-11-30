@@ -208,20 +208,25 @@
     "doc/knowledge-base/research/inference-qualification-analysis.rst"
   ],
   "integration": {
-    "state": "PENDING_INTEGRATION",
+    "state": "PRESERVED_AS_EVIDENCE",
+    "commit": "351a05d",
     "branch": "ws/knowledge-recovery",
-    "commit": null,
-    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities.; Copia conservada de una ejecución anterior; el conocimiento está en target_authorities"
   },
   "reproduction": [
-    "Regenerar la evidencia publicada: `python3 -I scripts/finalize_evidence.py results/raw-run.json <salida>.json scripts/prepare_audio.py scripts/run_whisper_experiment.py scripts/finalize_evidence.py` con el manifiesto de edge-llm-bench, el clon de whisper.cpp y el binario en las rutas fijas del guion (byte a byte idéntico en esta recuperación, con los guiones en sus rutas originales).",
-    "Repetir: `prepare_audio.py` concatena los diez WAV del manifiesto; `run_whisper_experiment.py` ejecuta whisper-cli tres veces por modelo y escribe el JSON bruto."
+    "scripts/finalize_evidence.py",
+    "scripts/prepare_audio.py",
+    "scripts/run_whisper_experiment.py"
   ],
   "limitations": [
     "results/raw-run.json es la salida bruta de run_whisper_experiment.py (antes de finalize_evidence.py); en /tmp se llamaba whisper-cpp-cpu-transcription.json y se renombra para no confundirlo con la evidencia publicada.",
     "finalize_evidence.py escribe en el JSON la ruta de los guiones que recibe; regenerar con otras rutas cambia esos campos."
   ],
-  "recovery": "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
+  "recovery": [
+    "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
+    "Regenerar la evidencia publicada: `python3 -I scripts/finalize_evidence.py results/raw-run.json <salida>.json scripts/prepare_audio.py scripts/run_whisper_experiment.py scripts/finalize_evidence.py` con el manifiesto de edge-llm-bench, el clon de whisper.cpp y el binario en las rutas fijas del guion (byte a byte idéntico en esta recuperación, con los guiones en sus rutas originales).",
+    "Repetir: `prepare_audio.py` concatena los diez WAV del manifiesto; `run_whisper_experiment.py` ejecuta whisper-cli tres veces por modelo y escribe el JSON bruto."
+  ],
   "disposition": "PRESERVED_AS_EVIDENCE",
   "verification": {
     "date_utc": "2026-11-30",

@@ -376,20 +376,31 @@
     "doc/knowledge-base/research/inference-qualification-analysis.rst"
   ],
   "integration": {
-    "state": "PENDING_INTEGRATION",
+    "state": "PRESERVED_AS_EVIDENCE",
+    "commit": "351a05d",
     "branch": "ws/knowledge-recovery",
-    "commit": null,
-    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities.; Copia conservada de una ejecución anterior; el conocimiento está en target_authorities"
   },
   "reproduction": [
-    "Regenerar la evidencia publicada sin modelos: `python3 -I scripts/finalize_campaign.py results/raw-merged.json configuration/campaign.json configuration/provenance.json <salida>.json` y comparar con `doc/quality/experiments/asr-cpu-comparison.json` (byte a byte idéntico en esta recuperación).",
-    "Repetir la campaña: preparar los corpus con `prepare_spanish_audio.py` y `prepare_long_spanish.py` (manifiestos en `configuration/`), obtener pesos y ruedas por URL con revisión comprobando el SHA-256 del JSON publicado y ejecutar `run_asr_campaign.py` (driver) que lanza `asr_worker.py` por repetición. Los guiones contienen rutas absolutas de `/tmp/exp142/speech` que deben adaptarse."
+    "configuration/campaign.json",
+    "configuration/corpus-es-long-manifest.json",
+    "configuration/corpus-es-manifest.json",
+    "configuration/provenance.json",
+    "scripts/asr_worker.py",
+    "scripts/finalize_campaign.py",
+    "scripts/prepare_long_spanish.py",
+    "scripts/prepare_spanish_audio.py",
+    "scripts/run_asr_campaign.py"
   ],
   "limitations": [
     "raw-merged.json reúne raw-campaign.json (23 combinaciones) y raw-extra.json (1); las 24 combinaciones son idénticas a las de los originales y los campos de cabecera son los de raw-campaign.json (raw-extra.json difería solo en date_utc = 2026-11-29T22:29:27+00:00). El procedimiento de fusión no se conservó como guion.",
     "No se versionan audio, pesos, ruedas ni entorno virtual (recuperables por URL, revisión y SHA-256)."
   ],
-  "recovery": "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
+  "recovery": [
+    "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
+    "Regenerar la evidencia publicada sin modelos: `python3 -I scripts/finalize_campaign.py results/raw-merged.json configuration/campaign.json configuration/provenance.json <salida>.json` y comparar con `doc/quality/experiments/asr-cpu-comparison.json` (byte a byte idéntico en esta recuperación).",
+    "Repetir la campaña: preparar los corpus con `prepare_spanish_audio.py` y `prepare_long_spanish.py` (manifiestos en `configuration/`), obtener pesos y ruedas por URL con revisión comprobando el SHA-256 del JSON publicado y ejecutar `run_asr_campaign.py` (driver) que lanza `asr_worker.py` por repetición. Los guiones contienen rutas absolutas de `/tmp/exp142/speech` que deben adaptarse."
+  ],
   "disposition": "PRESERVED_AS_EVIDENCE",
   "verification": {
     "date_utc": "2026-11-30",

@@ -63,16 +63,20 @@
     "doc/knowledge-base/methodology/work-product-model.rst"
   ],
   "integration": {
-    "state": "PENDING_INTEGRATION",
+    "state": "PRESERVED_AS_EVIDENCE",
+    "commit": "4c7d65c",
     "branch": "ws/knowledge-recovery-second-pass",
-    "commit": null,
-    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities.; Copia conservada de una ejecución anterior; el conocimiento está en target_authorities"
   },
   "reproduction": [
-    "python3 -I scripts/measure.py <raíz-del-repositorio> sobre un árbol con docs/source (anterior a la migración a doc/)."
+    "scripts/measure.py",
+    "scripts/steps.py"
   ],
   "limitations": [
     "El resultado de la medición se integró en la autoridad (wpm-final.md es un blob de la historia); la salida de consola no se conservó."
   ],
-  "disposition": "PRESERVED_AS_EVIDENCE"
+  "disposition": "PRESERVED_AS_EVIDENCE",
+  "recovery": [
+    "python3 -I scripts/measure.py <raíz-del-repositorio> sobre un árbol con docs/source (anterior a la migración a doc/)."
+  ]
 }

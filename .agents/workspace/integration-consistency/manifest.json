@@ -23,9 +23,13 @@
       "disposition": "PRESERVED_AS_EVIDENCE"
     }
   ],
-  "reproduction": "scripts/check_integration_line.sh <repo> <range> <out.tsv>",
+  "reproduction": [
+    "scripts/check_integration_line.sh"
+  ],
   "metric": "commits failing check_toctree, check_links or document_disposition --check-output per first-parent commit",
-  "limitations": "no per-commit Sphinx build; view counts references from .agents Markdown",
+  "limitations": [
+    "no per-commit Sphinx build; view counts references from .agents Markdown"
+  ],
   "target_authorities": [
     "doc/project-management/compliance-matrix.rst",
     "doc/project-management/execution-register.rst"
@@ -36,5 +40,13 @@
     "created_by": "coordinator",
     "date": "2026-11-30"
   },
-  "integration": "pending closing run"
+  "integration": {
+    "state": "INTEGRATED",
+    "commit": "8a9befc",
+    "branch": null,
+    "note": "pending closing run; Actividad del coordinador sin rama; b59875f introdujo antes solo scripts/check_integration_line.sh por error (INC1). El TSV de la línea de la 1.4.3 se añade al cerrar (README)"
+  },
+  "recovery": [
+    "scripts/check_integration_line.sh <repo> <range> <out.tsv>"
+  ]
 }

@@ -48,27 +48,32 @@
     {
       "path": "assignment.md",
       "role": "assignment",
-      "sha256": "c66c6348124675c35205c3f949f1a2ca19f4ea5157b9f7f00a2d552a4c9fd44f"
+      "sha256": "c66c6348124675c35205c3f949f1a2ca19f4ea5157b9f7f00a2d552a4c9fd44f",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     },
     {
       "path": "findings/adr-audit.md",
       "role": "finding",
-      "sha256": "cbafb6d3a842caea4bedf05c3d9839e611c21e683e4132b309ab4dac242ec15c"
+      "sha256": "cbafb6d3a842caea4bedf05c3d9839e611c21e683e4132b309ab4dac242ec15c",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     },
     {
       "path": "findings/apple-distribution-clause.md",
       "role": "finding",
-      "sha256": "a2c283e2dabbe1ec55cb5b87f4d3f3fb637af3cbf11381ab31f52baa490f3656"
+      "sha256": "a2c283e2dabbe1ec55cb5b87f4d3f3fb637af3cbf11381ab31f52baa490f3656",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     },
     {
       "path": "findings/proposals.md",
       "role": "proposals",
-      "sha256": "9b33e231679727ba284488325cc735d34d8813a721a97f89ac4a2a64abfe455e"
+      "sha256": "9b33e231679727ba284488325cc735d34d8813a721a97f89ac4a2a64abfe455e",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     },
     {
       "path": "findings/verification.md",
       "role": "verification",
-      "sha256": "3b8c94a39c84d160e1fc640ab86e7ca1089087d274e89a38a7bdcc3f4f2784be"
+      "sha256": "3b8c94a39c84d160e1fc640ab86e7ca1089087d274e89a38a7bdcc3f4f2784be",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     }
   ],
   "evidence": [
@@ -98,18 +103,21 @@
     "doc/knowledge-base/research/multiplatform-organization-analysis.rst"
   ],
   "integration": {
-    "state": "PENDING_INTEGRATION",
-    "branch": "ws/architecture-revalidation",
-    "commit": null
+    "state": "INTEGRATED",
+    "commit": "3d1a272",
+    "branch": "ws/architecture-revalidation"
   },
   "reproduction": [],
   "limitations": [
     "Ninguna ejecución en Windows; la evidencia de Windows citada es del predecesor (T42, T33)",
     "La interpretación de la guía 5.2.3 es evaluación del investigador; no se leyeron casos de revisión de Apple",
-    "Las disposiciones son conclusiones de evaluación; aceptar o retirar ADR es del Responsable"
+    "Las disposiciones son conclusiones de evaluación; aceptar o retirar ADR es del Responsable",
+    "[workspace-integrity] Sin medios de reproducción propios en la carpeta (sin scripts/ ni configuration/): reproduction vacía (§19.5)"
   ],
-  "recovery": "Leer assignment.md, README.md (Frontera) y git log de ws/architecture-revalidation.",
-  "disposition": "PENDING_INTEGRATION",
+  "recovery": [
+    "Leer assignment.md, README.md (Frontera) y git log de ws/architecture-revalidation."
+  ],
+  "disposition": "PRESERVED_AS_EVIDENCE",
   "results": {
     "adr_population": 41,
     "adr_dispositions": {

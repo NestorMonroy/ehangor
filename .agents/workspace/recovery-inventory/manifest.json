@@ -47,55 +47,80 @@
   "dependencies": [
     "Python 3 (biblioteca estándar) para los guiones"
   ],
-  "artifacts": [],
-  "outputs": [
+  "artifacts": [
     {
       "path": "inventory.tsv",
-      "sha256": "9366fef22be28267f4ae1b848a9bdb4e841f3ff3520a621e8d3639392684c922"
+      "sha256": "aa6e729bd15dcafb6e90565f7c42cfb91e4cba78b6db674552c26db0ce3f4bfb",
+      "kind": "result",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "note": "sha256 actualizado por workspace-integrity: c250cf2 cambió el archivo sin actualizar el manifiesto (antes 9366fef22be28267f4ae1b848a9bdb4e841f3ff3520a621e8d3639392684c922)"
     },
     {
       "path": "verification.json",
-      "sha256": "bc935985da867d663d5dcf4047ce3764d8b38adc977d3310ece6a1e46c390c1d"
+      "sha256": "bc935985da867d663d5dcf4047ce3764d8b38adc977d3310ece6a1e46c390c1d",
+      "kind": "result",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     },
     {
       "path": "second-pass-classification.tsv",
-      "sha256": "b2e1bf46a84a09a8089804fd692daf94de60b7a612a23a0b3088024ce48560ae"
+      "sha256": "b2e1bf46a84a09a8089804fd692daf94de60b7a612a23a0b3088024ce48560ae",
+      "kind": "result",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     },
     {
       "path": "scripts/verify_preserved.py",
-      "sha256": "deb94dd2afb1f29b204f758226beed3666883d64a2c4dd2cd81516239f6aa99f"
+      "sha256": "deb94dd2afb1f29b204f758226beed3666883d64a2c4dd2cd81516239f6aa99f",
+      "kind": "script",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     },
     {
       "path": "scripts/compare_fts.py",
-      "sha256": "70e9c03b2c7a7200c38a0fffa087258ff437cf7d591fa0f6bbc78a4de595539a"
+      "sha256": "70e9c03b2c7a7200c38a0fffa087258ff437cf7d591fa0f6bbc78a4de595539a",
+      "kind": "script",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     },
     {
       "path": "scripts/scan_deferred.py",
-      "sha256": "886f0a31a88568754bac4a3445496eee1f3b8a237ae1ec75d102b8531f7761ab"
+      "sha256": "886f0a31a88568754bac4a3445496eee1f3b8a237ae1ec75d102b8531f7761ab",
+      "kind": "script",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     },
     {
       "path": "scripts/build_corpus.py",
-      "sha256": "1175511c5c6d7207abe678895116b424db93d51b4310ba1e7b4f0a7612288e35"
+      "sha256": "1175511c5c6d7207abe678895116b424db93d51b4310ba1e7b4f0a7612288e35",
+      "kind": "script",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     },
     {
       "path": "scripts/contained_lines.py",
-      "sha256": "bf2ea8b839511a7321d91830427ddbc119953b698aef680ae94399e253cc7c65"
+      "sha256": "bf2ea8b839511a7321d91830427ddbc119953b698aef680ae94399e253cc7c65",
+      "kind": "script",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     },
     {
       "path": "scripts/classify_deferred.py",
-      "sha256": "a9bf5c3c18506a23cd0db6593a7454d12c819cb22d3a5a2b3b826a87d0ccf210"
+      "sha256": "a9bf5c3c18506a23cd0db6593a7454d12c819cb22d3a5a2b3b826a87d0ccf210",
+      "kind": "script",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     },
     {
       "path": "scripts/replace_deferred_rows.py",
-      "sha256": "e7b93e51052ac1dc02b4476e87593d72fc60c44c6afee53f13fa5d5cdfaa1ea8"
+      "sha256": "e7b93e51052ac1dc02b4476e87593d72fc60c44c6afee53f13fa5d5cdfaa1ea8",
+      "kind": "script",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     },
     {
       "path": "findings/knowledge-recovery.md",
-      "sha256": "8a3dcf64a3d5fd5a72e6d4c002463f3ebec82d2e85011d73a67be634541b9a60"
+      "sha256": "8a3dcf64a3d5fd5a72e6d4c002463f3ebec82d2e85011d73a67be634541b9a60",
+      "kind": "finding",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     },
     {
       "path": "findings/knowledge-recovery-second-pass.md",
-      "sha256": "3e0c7f93dcd6623423fd7be24164fcd79cc4f8c70e5ece9eeaa86064da3af6f2"
+      "sha256": "d2c2633214953c461b2768b69d631eef3b00d2b949c17b51016064de031479c3",
+      "kind": "finding",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "note": "sha256 actualizado por workspace-integrity: c250cf2 cambió el archivo sin actualizar el manifiesto (antes 3e0c7f93dcd6623423fd7be24164fcd79cc4f8c70e5ece9eeaa86064da3af6f2)"
     }
   ],
   "evidence": [
@@ -150,11 +175,27 @@
     "doc/project-management/execution-register.rst",
     "doc/project-management/continuity-plan.rst"
   ],
-  "integration": "INTEGRATED in 351a05d (first pass) and 4c7d65c (second pass)",
-  "recovery": "Leer README.md (cifras, segunda pasada, §18, §20), findings/knowledge-recovery.md y findings/knowledge-recovery-second-pass.md (propuestas); ejecutar scripts/verify_preserved.py desde la raíz del repositorio.",
+  "integration": {
+    "state": "INTEGRATED",
+    "commit": "351a05d",
+    "branch": "ws/knowledge-recovery",
+    "note": "INTEGRATED in 351a05d (first pass) and 4c7d65c (second pass); Segunda pasada integrada en 4c7d65c (ws/knowledge-recovery-second-pass)"
+  },
+  "recovery": [
+    "Leer README.md (cifras, segunda pasada, §18, §20), findings/knowledge-recovery.md y findings/knowledge-recovery-second-pass.md (propuestas); ejecutar scripts/verify_preserved.py desde la raíz del repositorio."
+  ],
   "disposition": "PRESERVED_AS_EVIDENCE",
   "limitations": [
     "La clasificación de la segunda pasada depende de /tmp para rehacerse; su resultado queda en inventory.tsv y second-pass-classification.tsv.",
     "La contención de líneas mide presencia literal, no equivalencia semántica."
+  ],
+  "reproduction": [
+    "scripts/build_corpus.py",
+    "scripts/classify_deferred.py",
+    "scripts/compare_fts.py",
+    "scripts/contained_lines.py",
+    "scripts/replace_deferred_rows.py",
+    "scripts/scan_deferred.py",
+    "scripts/verify_preserved.py"
   ]
 }

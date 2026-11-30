@@ -346,16 +346,21 @@
     "doc/knowledge-base/research/reference-inventory.rst"
   ],
   "integration": {
-    "state": "PENDING_INTEGRATION",
+    "state": "PRESERVED_AS_EVIDENCE",
+    "commit": "4c7d65c",
     "branch": "ws/knowledge-recovery-second-pass",
-    "commit": null,
-    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities.; Copia conservada de una ejecución anterior; el conocimiento está en target_authorities"
   },
   "reproduction": [
-    "scripts/apk_inventory.py APK SALIDA regenera manifest, assets, xml, dex y strings; scripts/apk_diff.py DIR_A DIR_B SALIDA.json regenera gt-diff.json; scripts/removed_paths.py REPO SALIDA.json regenera results/removed-documents/."
+    "scripts/apk_diff.py",
+    "scripts/apk_inventory.py",
+    "scripts/removed_paths.py"
   ],
   "limitations": [
     "dex.json, strings.json y xml.json (extracción bruta de binarios de terceros) no se conservan; regenerarlos requiere los APK del archivo del Responsable."
   ],
-  "disposition": "PRESERVED_AS_EVIDENCE"
+  "disposition": "PRESERVED_AS_EVIDENCE",
+  "recovery": [
+    "scripts/apk_inventory.py APK SALIDA regenera manifest, assets, xml, dex y strings; scripts/apk_diff.py DIR_A DIR_B SALIDA.json regenera gt-diff.json; scripts/removed_paths.py REPO SALIDA.json regenera results/removed-documents/."
+  ]
 }

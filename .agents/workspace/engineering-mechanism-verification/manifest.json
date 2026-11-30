@@ -443,19 +443,28 @@
     "doc/project-management/execution-register.rst"
   ],
   "integration": {
-    "state": "PENDING_INTEGRATION",
+    "state": "PRESERVED_AS_EVIDENCE",
+    "commit": "4c7d65c",
     "branch": "ws/knowledge-recovery-second-pass",
-    "commit": null,
-    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities.; Copia conservada de una ejecución anterior; el conocimiento está en target_authorities"
   },
   "reproduction": [
-    "scripts/nullify.py y scripts/nullify2.py anulan cada control, ejecutan su suite y restauran; ROOT fijo /tmp/wt121-engineering (rama de ingeniería de la 1.2.1); results/nullify*.json son su salida.",
-    "scripts/dump_old.py y dump_new.py vuelcan la extracción del verificador en 267451a y en la rama; results/old.json y new.json son su salida.",
-    "results/instruction-1-1-0/ y instruction-1-2-0/ son salidas de consola de anulaciones y recuentos; la orden exacta no se registró."
+    "scripts/docpaths.py",
+    "scripts/dump_new.py",
+    "scripts/dump_old.py",
+    "scripts/moved_compliance_tests.py",
+    "scripts/nullify.py",
+    "scripts/nullify2.py",
+    "scripts/show_rst_negative_cases.py"
   ],
   "limitations": [
     "Los guiones tienen rutas absolutas de /tmp y no registran el commit exacto de ejecución.",
     "Las salidas de gates intermedias se descartaron (precedente de la primera pasada)."
   ],
-  "disposition": "PRESERVED_AS_EVIDENCE"
+  "disposition": "PRESERVED_AS_EVIDENCE",
+  "recovery": [
+    "scripts/nullify.py y scripts/nullify2.py anulan cada control, ejecutan su suite y restauran; ROOT fijo /tmp/wt121-engineering (rama de ingeniería de la 1.2.1); results/nullify*.json son su salida.",
+    "scripts/dump_old.py y dump_new.py vuelcan la extracción del verificador en 267451a y en la rama; results/old.json y new.json son su salida.",
+    "results/instruction-1-1-0/ y instruction-1-2-0/ son salidas de consola de anulaciones y recuentos; la orden exacta no se registró."
+  ]
 }

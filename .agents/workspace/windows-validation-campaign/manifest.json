@@ -1334,20 +1334,22 @@
     "doc/quality/experiments/t33-process-tree-termination.rst"
   ],
   "integration": {
-    "state": "PENDING_INTEGRATION",
+    "state": "PRESERVED_AS_EVIDENCE",
+    "commit": "4c7d65c",
     "branch": "ws/knowledge-recovery-second-pass",
-    "commit": null,
-    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities.; Copia conservada de una ejecución anterior; el conocimiento está en target_authorities"
   },
-  "reproduction": [
-    "No reproducible sin una nueva ejecución del Responsable en Windows: la carpeta conserva lo que esas ejecuciones registraron.",
-    "Los JSON t33 de cada ejecución son idénticos (blob Git) a la evidencia publicada y no se duplican aquí."
-  ],
+  "reproduction": [],
   "limitations": [
     "Los medios descargados (Me at the zoo, .webm y .opus) son contenido de terceros y no se conservan; su SHA-256 está en recovery-inventory/inventory.tsv.",
     "El directorio state/ de cada cola se renombra a queue-state/ porque .gitignore ignora state/ sin ancla; la ruta original figura en el manifiesto.",
     "Los archivos -wal y -shm vacíos o versionados no se copian (blob idéntico en la historia).",
-    "t42-candidate-1/evidence/step3-run-checks.log contiene en una ruta el nombre de la cuenta local de Windows, que ya figura en los dos JSON t33 publicados."
+    "t42-candidate-1/evidence/step3-run-checks.log contiene en una ruta el nombre de la cuenta local de Windows, que ya figura en los dos JSON t33 publicados.",
+    "[workspace-integrity] Sin medios de reproducción propios en la carpeta (sin scripts/ ni configuration/): reproduction vacía (§19.5)"
   ],
-  "disposition": "PRESERVED_AS_EVIDENCE"
+  "disposition": "PRESERVED_AS_EVIDENCE",
+  "recovery": [
+    "No reproducible sin una nueva ejecución del Responsable en Windows: la carpeta conserva lo que esas ejecuciones registraron.",
+    "Los JSON t33 de cada ejecución son idénticos (blob Git) a la evidencia publicada y no se duplican aquí."
+  ]
 }

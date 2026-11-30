@@ -141,15 +141,22 @@
     "doc/knowledge-base/research/voiceblueprintpro-analysis.rst"
   ],
   "integration": {
-    "state": "PENDING_INTEGRATION",
+    "state": "PRESERVED_AS_EVIDENCE",
+    "commit": "351a05d",
     "branch": "ws/knowledge-recovery",
-    "commit": null,
-    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities.; Copia conservada de una ejecución anterior; el conocimiento está en target_authorities"
   },
   "reproduction": [
+    "scripts/clone.sh",
+    "scripts/hfcards.py",
+    "scripts/hfverify.py"
+  ],
+  "limitations": [
+    "[workspace-integrity] La actividad no declaró limitaciones (lista vacía o ausente en el manifiesto; README sin sección o con «(ninguno)»); no se reconstruyen"
+  ],
+  "recovery": [
+    "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
     "`scripts/clone.sh <nombre> <url> <rutas…>` hizo los clones dispersos de /tmp/ref141 (identidades en el inventario de referencias); `hfcards.py` y `hfverify.py` consultan la API de Hugging Face (fichas, licencias, SHA-256 de blobs). Requieren red."
   ],
-  "limitations": [],
-  "recovery": "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
   "disposition": "PRESERVED_AS_EVIDENCE"
 }

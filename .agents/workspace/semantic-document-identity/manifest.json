@@ -11,14 +11,22 @@
     "base_commit": "b76c634",
     "manifest_added_by": "coordinator, after integration (the activity had only README.md)"
   },
-  "reproduction": "Rename table and updated references reproduce with git log --follow on the renamed paths",
-  "limitations": "The 53 architecture-0N labels were kept; no aliases added",
+  "reproduction": [],
+  "limitations": [
+    "The 53 architecture-0N labels were kept; no aliases added",
+    "[workspace-integrity] Sin medios de reproducción propios en la carpeta (sin scripts/ ni configuration/): reproduction vacía (§19.5)"
+  ],
   "target_authorities": [
     "doc/architecture/",
     "doc/standards/configuration-management.rst",
     "doc/engineering/document-disposition.csv"
   ],
-  "integration": "INTEGRATED in 2d0082b",
+  "integration": {
+    "state": "INTEGRATED",
+    "commit": "2d0082b",
+    "branch": "ws/semantic-document-identity",
+    "note": "INTEGRATED in 2d0082b"
+  },
   "disposition": "PRESERVED_AS_EVIDENCE",
   "artifacts": [
     {
@@ -51,5 +59,8 @@
       "role": "finding",
       "disposition": "PRESERVED_AS_EVIDENCE"
     }
+  ],
+  "recovery": [
+    "Rename table and updated references reproduce with git log --follow on the renamed paths"
   ]
 }
