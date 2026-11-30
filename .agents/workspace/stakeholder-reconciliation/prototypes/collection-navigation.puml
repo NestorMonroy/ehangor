@@ -1,0 +1,47 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Monospaced
+skinparam rectangleBorderColor #555555
+skinparam rectangleBackgroundColor #FFFFFF
+skinparam legendBackgroundColor #F4F4F4
+title Prototipo de baja fidelidad: organizar material y recuperar resultados (ES-12, ES-15, ES-17)
+
+rectangle GROUPS [
+**Organizar**
+----
+Todo lo obtenido y producido
+----
+Colecciones
+  Curso de termodinámica   (12)
+  Charlas técnicas          (5)
+  [+ Nueva colección]
+----
+Buscar en resultados
+[ término...           ] [Buscar]
+]
+
+rectangle LIST [
+**Colección «Curso de termodinámica»**     [Ordenar: posición v]
+----
+|= # |= Contenido |= Transcripción |= Traducción es |= Subtítulos es |= Voz es |
+| 1 | Conferencia 1 | disponible | disponible, revisada | disponible | — |
+| 2 | Conferencia 2 | disponible | disponible | — | — |
+| 3 | Conferencia 3 | disponible | revisándose (12/340) | disponible | — |
+| 4 | Conferencia 4 | en curso, 62 % | — | — | — |
+| 5 | Conferencia 5 | — | — | — | — |
+----
+Selección: 4, 5     [Pedir lo que falta...]  [Exportar...]  [Quitar de la colección]
+<i>Quitar de la colección no borra el contenido ni sus resultados (IN-07)</i>
+<i>¿Un contenido en varias colecciones? Pregunta Q1 pendiente</i>
+]
+
+GROUPS -[hidden]right- LIST
+
+legend bottom
+Escenario e hipótesis de interacción (instrucción 1.4.3, §55, §120 y §160). No es una
+interfaz aprobada ni resultado de una prueba con usuarios. «Todo lo obtenido y producido»
+es una vista de consulta, no una entidad (Library descartada como concepto en el modelo
+conceptual). Estados escritos como texto, no solo con color.
+Cubre: organización, navegación, recuperación, reutilización, eliminación.
+endlegend
+@enduml

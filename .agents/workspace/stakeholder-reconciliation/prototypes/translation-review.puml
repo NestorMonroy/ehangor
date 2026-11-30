@@ -1,0 +1,42 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Monospaced
+skinparam rectangleBorderColor #555555
+skinparam rectangleBackgroundColor #FFFFFF
+skinparam legendBackgroundColor #F4F4F4
+title Prototipo de baja fidelidad: revisar una traducción o una transcripción (ES-16)
+
+rectangle HEAD [
+Conferencia 3 > Traducción al español (revisión 2, desde la transcripción en inglés)
+Mostrar: ( ) todos  (o) sin revisar  ( ) con cambios       Revisados: 12 de 340
+]
+
+rectangle SEGMENTS [
+|= # |= Tiempo |= Original |= Traducción |= Estado |
+| 12 | 00:12:02 | Recall the first law. | Recordemos el primer principio. | revisado |
+| <b>13</b> | <b>00:12:09</b> | <b>Entropy is a state function.</b> | <b>La entropía es función de estado.</b> | <b>sin revisar</b> |
+| 14 | 00:12:16 | It does not depend on the path. | No depende del camino. | sin revisar |
+]
+
+rectangle EDIT [
+**Segmento 13**   00:12:09 - 00:12:15
+[Escuchar el segmento]  [Escuchar desde 5 s antes]
+----
+Original:    Entropy is a state function.
+Traducción:  [ La entropía es una función de estado.          ]
+Término:     entropy -> entropía   (glosario: pregunta Q16 pendiente)
+----
+[Aceptar]  [Guardar cambio]  [Siguiente sin revisar >]
+<i>Guardar crea una revisión; la generada se conserva (DC-27 candidato)</i>
+]
+
+HEAD -[hidden]down- SEGMENTS
+SEGMENTS -[hidden]down- EDIT
+
+legend bottom
+Escenario e hipótesis de interacción (instrucción 1.4.3, §55 y §120). No es una interfaz
+aprobada ni resultado de una prueba con usuarios. La misma estructura sirve para revisar
+una transcripción (una sola columna de texto).
+Cubre: revisión de traducciones, referencias temporales, progreso de la revisión.
+endlegend
+@enduml
