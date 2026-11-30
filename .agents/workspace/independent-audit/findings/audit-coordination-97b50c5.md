@@ -532,8 +532,11 @@ excepción; sonda `9c56e93`: toctree y disposition FAIL; sonda `6790fb2`: PASS.
   `methodological-reconciliation/findings/proposals.md`).
 - **Recuperación (§85).** La segunda pasada de recuperación reanudó la primera
   desde lo persistido: `inventory.tsv` tenía 84 filas `DEFERRED` en `5ef1741` y
-  0 en `216553d` (recuento de la columna `disposition`). Seis actividades
-  tienen sección «Frontera» o «Recuperación» en sus hallazgos o README.
+  0 en `216553d` (recuento de la columna `disposition`). Ocho de las diez
+  carpetas de actividad de la ejecución tienen sección «Frontera» (siete) o
+  «Recuperación» (`thyrox-evaluation`) en sus hallazgos, README o asignación
+  (`grep -rl -i frontera`); no la tienen `semantic-document-identity` ni
+  `integration-consistency`.
 - **Ejecución no bloqueante (§83), en lo observable.** La tercera ola se creó
   a las 07:41:10 desde `37adc62` mientras `ws/knowledge-recovery-second-pass`
   seguía abierta (integrada a las 07:45:17); las dependencias de la segunda ola
@@ -570,6 +573,6 @@ excepción; sonda `9c56e93`: toctree y disposition FAIL; sonda `6790fb2`: PASS.
   (AC-05, AC-06, AC-09) e I141-124b (AC-09). El registro de ramas
   (`doc/project-management/repository-branches.rst`) aún no nombra las ramas
   `ws/*` de la 1.4.3 (`grep` = 0); se espera al cierre.
-- Reanudación: los resultados en bruto quedan solo en
-  `/tmp/w143-audit-coordination-tmp/` (se borra al terminar); se reproducen con
+- Reanudación: los resultados en bruto estuvieron en
+  `/tmp/w143-audit-coordination-tmp/` (borrado al terminar); se reproducen con
   las órdenes de «Método».
