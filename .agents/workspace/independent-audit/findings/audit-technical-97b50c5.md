@@ -302,7 +302,8 @@ justificación junto a la configuración. La justificación sí está en
    test-infrastructure 24). `pytest --collect-only -q` en ambas: 1142 IDs,
    `comm -3` vacío (ninguna prueba borrada ni renombrada). Diferencias de
    población documentales: disposición 308→309 filas, 199→200 documentos
-   narrativos, riesgos 58→62; obligaciones 1086 en ambas.
+   narrativos, contador `R` del modelo de requisitos 58→62 (su significado
+   no se comprobó); obligaciones 1086 en ambas.
 3. **Ninguna prueba ni herramienta borrada.**
    `git diff --stat --diff-filter=D 5d15513 97b50c5 -- tests tools ehangor`
    vacío. Con `--no-renames` aparece un borrado: el *fixture*
