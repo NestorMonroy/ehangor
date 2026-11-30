@@ -385,7 +385,7 @@ Las cinco áreas de enfoque (inicio, planificación, ejecución, seguimiento y c
      - :ref:`Hoja de ruta, §3 <product-product-roadmap-3-horizontes>`
      - Horizontes H2 a H9; no es una unidad de trabajo
    * - Decisiones pendientes
-     - Registro de decisiones (§8)
+     - Registro de decisiones (§8, D-1 a D-28); decisiones D141-01 a D141-09 (:ref:`plan de continuidad, §16.1 <project-management-continuity-plan-16-1-reconciliacion-de-d141>`); decisiones reservadas R-A1 a R-A4 (:ref:`auditoría de revalidación de los ADR <architecture-decisions-index-revalidation-audit>`); relación consolidada de lo pendiente del Responsable en el :ref:`plan de continuidad, §16.4 <project-management-continuity-plan-16-4-frontera>`
      - Estado «Pendiente»
    * - Dependencias
      - Plan de E3, §3

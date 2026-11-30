@@ -43,6 +43,8 @@ Cada sección tiene una responsabilidad principal. Las secciones se ordenan desd
      - Fundamentos conceptuales, metodología y material de referencia
      - Analista
 
+El desarrollo mediante agentes de IA se organiza fuera de esta documentación, en ``.agents/`` (``.agents/README.md``): contexto común, roles, skills y el espacio de trabajo persistente con hallazgos, evidencia y medios experimentales por actividad. Sus reglas están en la :doc:`coordinación de agentes </project-management/agent-coordination>`.
+
 La documentación se construye con ``uv run python -m tools.verification.run_checks`` (verificación ``docs``) o directamente con ``uv run sphinx-build -W --keep-going -b html doc doc/_build/html``.
 
 .. toctree::

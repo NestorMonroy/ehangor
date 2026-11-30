@@ -415,7 +415,7 @@ Metodología, ingeniería y documentación (1.4.1)
      - BSD-2-Clause (``LICENSE.rst``)
    * - **BABOK v3**. IIBA, *A Guide to the Business Analysis Body of Knowledge* v3
      - Copia entregada por el Responsable
-     - ``/tmp/babok/BABOK_Guide_v3.pdf`` (SHA-256 ``66109762b5cb7ea2ae9a8f15447d4da26dcd88f23bc39dd5fb74254ffc434922``) y texto extraído ``babok.txt``
+     - ``/tmp/babok/BABOK_Guide_v3.pdf`` (SHA-256 ``66109762b5cb7ea2ae9a8f15447d4da26dcd88f23bc39dd5fb74254ffc434922``) y texto extraído ``babok.txt`` (SHA-256 ``4e4563209b9f6b0c084472a2f79e0a0ed507459cd9dad642de410a50b3087cf0``, 23 915 líneas)
      - —
      - v3
      - —
@@ -423,7 +423,7 @@ Metodología, ingeniería y documentación (1.4.1)
      - IIBA (derechos reservados)
    * - **PMBOK 8**. PMI, *The Standard for Project Management* y *PMBOK Guide*, 8.ª ed.
      - Copia entregada por el Responsable
-     - ``/tmp/pmbok8/pmp-8th.pdf`` (SHA-256 ``7bdfd1235070523a8d237df90c72ec89c8169de880a6c8888aaed3dd58d08f0d``) y ``pmbok8.txt``
+     - ``/tmp/pmbok8/pmp-8th.pdf`` (SHA-256 ``7bdfd1235070523a8d237df90c72ec89c8169de880a6c8888aaed3dd58d08f0d``) y ``pmbok8.txt`` (SHA-256 ``5c53a6982f535a283d4e1096c2a07b1940a88acdf6a4aaab0c5346fef7a8e8bf``, 20 814 líneas)
      - —
      - 8.ª ed.
      - —
@@ -431,7 +431,7 @@ Metodología, ingeniería y documentación (1.4.1)
      - PMI (derechos reservados)
    * - ***UML en 24 horas***. Libro de UML (autor no legible en la copia OCR)
      - Copia entregada por el Responsable
-     - ``/tmp/uml24-src/UMLen24hs--.pdf`` (SHA-256 ``e0bf0633e80332910dd47722c7aa58bcf512cca16c5da5e6715abeda802db5c8``, 383 páginas) y ``uml24.txt``
+     - ``/tmp/uml24-src/UMLen24hs--.pdf`` (SHA-256 ``e0bf0633e80332910dd47722c7aa58bcf512cca16c5da5e6715abeda802db5c8``, 383 páginas) y ``uml24.txt`` (SHA-256 ``72fc44c3d1b4abcb10e7d307f1a54a0563f57af4932cf7478b7e96dae4d5d16f``, 15 363 líneas)
      - —
      - —
      - —
@@ -485,6 +485,8 @@ Metodología, ingeniería y documentación (1.4.1)
      - —
      - Documentos y clones anidados
      - Propio
+
+**Textos extraídos de BABOK v3, PMBOK 8 y *UML en 24 horas*.** Las citas por línea de ``babok.txt``, ``pmbok8.txt`` y ``uml24.txt`` (en el análisis, los estándares y la base de conocimiento) se refieren a la extracción ``pdftotext -layout <pdf> <txt>`` de poppler 24.02.0 sobre el PDF identificado por su SHA-256 en la tabla. Comprobado el 2026-11-30 (instrucción 1.4.3, prueba de recuperación desde configuración limpia, propuesta P5): las tres extracciones se regeneran idénticas byte a byte. Los textos no se versionan porque las obras tienen derechos reservados; con el PDF entregado por el Responsable, la orden y la versión de poppler, cualquier cita por línea se puede verificar.
 
 .. list-table:: Conocimiento y disposición (campos 14 a 20)
    :header-rows: 1

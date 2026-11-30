@@ -1982,7 +1982,7 @@ Archivos: **309**.
      - No declarado en la cabecera
      - ``.agents/workspace/clean-configuration-recovery/findings/documentary-recovery.md``, ``.agents/workspace/clean-configuration-recovery/findings/proposals.md``, ``.agents/workspace/clean-configuration-recovery/scripts/check-documentary-recovery.py``, ``README.md``, ``tests/tools/documentation/test_check_links.py``, ``tests/tools/documentation/test_document_disposition.py``, ``tests/tools/documentation/test_document_readers.py``, ``tests/tools/documentation/test_rst_standard.py``
      - 2
-     - 9
+     - 10
      - ``UPDATE``
      - ``doc/index.rst``
      - ``CONVERTED``
@@ -2527,7 +2527,7 @@ Archivos: **309**.
      - reStructuredText
      - Establecido en la instrucción ehangor 1.2.1 (§6, §26 a §33), 2026-11-28.
      - ``.agents/README.md``, ``.agents/context/assignment-template.md``, ``.agents/roles/coordinator.md``, ``.agents/roles/qa.md``, ``.agents/roles/research.md``, ``.agents/skills/configuration-recovery/SKILL.md``, ``.agents/skills/consistent-integration/SKILL.md``, ``.agents/skills/experiment-reproduction/SKILL.md``, ``.agents/skills/findings-preservation/SKILL.md``, ``.agents/skills/handoff/SKILL.md``, ``.agents/skills/independent-review/SKILL.md``, ``.agents/skills/systematic-debugging/SKILL.md``, ``.agents/workspace/agent-integration-coordination/README.md``, ``.agents/workspace/agent-roles-and-skills/README.md``, ``.agents/workspace/agent-roles-and-skills/assignment.md``, ``.agents/workspace/agent-roles-and-skills/findings/roles-and-skills-reconciliation.md``, ``.agents/workspace/clean-configuration-recovery/assignment.md``, ``.agents/workspace/clean-configuration-recovery/findings/documentary-recovery.md``, ``.agents/workspace/independent-audit/findings/audit-coordination-97b50c5.md``, ``.agents/workspace/independent-audit/findings/audit-semantic-97b50c5.md``, ``.agents/workspace/independent-audit/findings/audit-technical-97b50c5.md``, ``.agents/workspace/methodological-reconciliation/findings/methodological-reconciliation.md``, ``.agents/workspace/obligations-reconciliation/findings/progress.md``, ``.agents/workspace/recovery-inventory/findings/knowledge-recovery-second-pass.md``, ``.agents/workspace/stakeholder-reconciliation/assignment.md``, ``.agents/workspace/thyrox-evaluation/findings/proposals.md``
-     - 13
+     - 14
      - 13
      - ``MOVE``
      - ``doc/project-management/agent-coordination.rst``

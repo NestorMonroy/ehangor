@@ -41,6 +41,8 @@ uv run python -m tools.verification.run_checks       # siete verificaciones con 
 
 Las verificaciones son: formato, lint, tipos, arquitectura (import-linter), modelo de requisitos, documentación (Sphinx con avisos como errores) y pruebas. El proceso está en el [caso de desarrollo](doc/engineering/development-case.rst).
 
+El desarrollo mediante agentes de IA usa [`.agents/`](.agents/README.md): contexto común, roles, skills y el espacio de trabajo persistente con los hallazgos, la evidencia y los medios experimentales de cada actividad. No es documentación formal; las autoridades están en `doc/`.
+
 ## Documentación
 
 La documentación está en [`doc/`](doc/index.rst) (solo reStructuredText) y se construye con Sphinx y Furo. El material de terceros que [ADR-0040](doc/architecture/decisions/adr-0040-reference-material-outside-the-documentation.rst) distribuye con el proyecto se conserva tal como se entregó en [`reference-material/`](reference-material/), fuera de la documentación:
