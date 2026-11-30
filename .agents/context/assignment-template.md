@@ -24,7 +24,7 @@ el motivo.
 | dependencies | Condiciones previas y resultados de otras actividades; si una no es bloqueante, decirlo y fijar hasta cuándo se espera | «Hallazgos de `thyrox-evaluation`, opcionales» |
 | authorities | Documentos de `doc/` que debe consultar (sin modificarlos salvo delegación) y por qué | `doc/quality/verification-model.rst` §9 (clases de evidencia) |
 | allowed_operations | Operaciones permitidas (leer, ejecutar verificadores, descargar fuera del repositorio dentro de un presupuesto, commits en su rama) | — |
-| write_scope | Rutas que puede modificar; delegaciones exclusivas de autoridades transversales, si las hay, nombradas una a una; identificadores compartidos reservados | `.agents/workspace/<task_id>/**`; «ADR-NNNN reservado» con el número que fije la coordinación |
+| write_scope | Rutas que puede modificar; delegaciones exclusivas de autoridades transversales, si las hay, nombradas una a una (exclusivas para toda la ejecución: un único responsable por autoridad, coordinación de agentes §5; ningún otro agente ni el coordinador las edita después); identificadores compartidos reservados | `.agents/workspace/<task_id>/**`; «ADR-NNNN reservado» con el número que fije la coordinación |
 | constraints | Restricciones específicas además de `common.md` (presupuesto de disco o CPU, archivos prohibidos, vistas que no se commitean) | «No commitear `document-disposition.rst`» |
 | acceptance_criteria | Condiciones de satisfacción comprobables, con su orden de verificación | `check_links` código 0 sobre el commit |
 | evidence | Evidencia requerida y nivel (common.md §8) | «Ejecutado: registro JSON …» |
