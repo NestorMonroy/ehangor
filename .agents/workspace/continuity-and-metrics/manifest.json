@@ -1,0 +1,54 @@
+{
+  "activity": "continuity-and-metrics",
+  "objective": "Cobertura de los 75 grupos de trabajo A-BG (§191), métricas iniciales y finales con denominador y medio de reproducción (§207-§209), frontera de la 1.4.3 y preparación para la 1.5.0 (§169, §226-§229) en el plan de continuidad, sin aprobar decisiones",
+  "roles": ["research", "knowledge-management"],
+  "git": {
+    "base_branch": "process/agent-development-reconciliation",
+    "base_commit": "37adc62",
+    "branch": "ws/continuity-and-metrics",
+    "worktree": "/tmp/w143-cont"
+  },
+  "scope": {
+    "write_scope": [
+      ".agents/workspace/continuity-and-metrics/**",
+      "doc/project-management/continuity-plan.rst (ampliar §16 sin duplicar §16.1)"
+    ],
+    "excluded": [
+      "doc/engineering/document-disposition.csv",
+      "doc/engineering/document-disposition.rst (vista generada)",
+      "doc/**/index.rst",
+      "doc/project-management/compliance-matrix.rst",
+      "doc/project-management/execution-register.rst"
+    ]
+  },
+  "provenance": {
+    "instruction": "1.4.3 (§169, §191-§193, §207-§209, §226-§229)",
+    "execution": "RUN-1.4.3",
+    "created_by": "continuity-and-metrics",
+    "date": "2026-11-30"
+  },
+  "dependencies": [
+    "Actividades integradas en process/agent-development-reconciliation hasta 37adc62",
+    "No bloqueantes: knowledge-recovery-second-pass, obligations-reconciliation, auditorías independientes, prueba desde configuración limpia, cierre y publicación"
+  ],
+  "artifacts": [
+    {
+      "path": "scripts/measure-execution-metrics.py",
+      "kind": "script",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "authority": "doc/project-management/continuity-plan.rst, §16.3"
+    }
+  ],
+  "evidence": [],
+  "reproduction": [
+    "python3 -I .agents/workspace/continuity-and-metrics/scripts/measure-execution-metrics.py --repo . --base 5d15513 --rev <sha> --python .venv/bin/python --output <salida.json> [--run-gates]"
+  ],
+  "limitations": [],
+  "target_authorities": ["doc/project-management/continuity-plan.rst"],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "commit": null
+  },
+  "recovery": "Leer assignment.md, findings/continuity-and-metrics.md (Frontera) y git log 37adc62..ws/continuity-and-metrics",
+  "disposition": "PENDING_INTEGRATION"
+}
