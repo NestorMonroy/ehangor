@@ -107,3 +107,69 @@ proveedor.
 
 Comprobado: 9 Skills, cada una con los seis apartados (`grep` de encabezados =
 6); enlaces resueltos. Ejecutado.
+
+## Hito 4 — Contrato de asignación y contexto común
+
+- `.agents/context/assignment-template.md`: los 13 campos del §76, las siete
+  identidades del §77 y reglas de uso. Se usa como encargo o como
+  `assignment.md`; esta actividad lo usa (`assignment.md`), primera evidencia
+  de utilización (§217).
+- `common.md`: cuerpo de commit obligatorio (comprobado: el *hook* rechazó
+  `git commit -m "<asunto>"` con «no blank line between subject and body»,
+  `tools/repository/check_commit_message.py` l. 58; Ejecutado); reglas de la
+  carpeta de actividad; identificadores de disposición de artefactos; §9 de
+  roles, Skills y asignación.
+- `.agents/README.md`: catálogo de roles con activación y de Skills.
+
+## Hito 5 — Coordinación de agentes
+
+Secciones nuevas §10–§20 en `doc/project-management/agent-coordination.rst`;
+§1–§9 conservan su texto. Cambios en lo existente, todos aditivos: cabecera
+(responsabilidad y estado), §1 (fila «Autorización posterior» con 1.4.3 §79),
+§4 y §7 (notas de lo que la 1.4.3 sustituye, con el antecedente conservado).
+
+Decisiones sobre §25 (en §19.2): `context/` incorporada; `handoffs/`,
+`execution-records/`, `checkpoints/`, `templates/` no incorporadas (frontera
+en `findings/`, registro de ejecuciones, commits por hito, plantilla única en
+`context/`).
+
+Disposición de artefactos (§19): no existía clasificación para este eje (la de
+documentos, la de cobertura y la de aplicabilidad son otros ejes y se
+conservan); se fijan `INTEGRATED` … `NOT_RECOVERED` en §19.8.
+
+## Hito 6 — Prácticas de `thyrox-evaluation`
+
+Leídos `README.md`, `findings/mechanism-population.md`,
+`findings/proposals.md` y §17.5 de su `thyrox-analysis.rst` en
+`ws/thyrox-evaluation` (`bdf8796`). Respuesta a sus propuestas:
+
+| Propuesta | Respuesta |
+|---|---|
+| P1, P2 (§4 y §7 de la coordinación) | Aplicadas como notas que conservan el antecedente (no se reescribe el texto histórico) |
+| P3 (mensajes de otros agentes), P4 (identificadores efímeros) | Aplicadas en `common.md` §2 y §3 |
+| P7 (contenido de roles) | Sin campos de modelo o proveedor en los roles (comprobado); «entrega, no cierra» en `common.md` §2; «rehusar si falta un insumo» en la plantilla (pedir a la coordinación) |
+| P8 (asignaciones) | Aplicadas en la plantilla (reglas de uso), `coordinator.md` y §20 |
+| P9 (manifiesto y validador) | `reproduction` y `limitations` (de `blind_to`) obligatorios; `metric` opcional; identidad = nombre de carpeta, con `activity` obligatorio y coincidente; `executions` cita el JSON de `doc/quality/experiments/` si ya tiene las condiciones. Validador: propuesta P-08 |
+| P5, P6, P10 | Fuera de mi alcance (inventario, vista): para la coordinación |
+
+## Verificación
+
+- Con la vista `document-disposition.rst` regenerada solo en el árbol de
+  trabajo (sobre `eac9fc9` más la vista): `run_checks` gates format, lint,
+  types, architecture, requirements y docs con código 0; `pytest` aparte (el
+  primer intento de `run_checks` se cortó por el límite de 590 s en la fase de
+  pruebas, máquina compartida): 1158 recogidas, 1142 satisfactorias, 0
+  fallidas, 16 deseleccionadas, código 0. Vista restaurada con
+  `git checkout --` antes del commit. Ejecutado.
+- Tras `076ec55`: `check_links` 0 rotos; Sphinx `-E -W` código 0. Ejecutado.
+- Sobre los commits de la rama, sin la vista regenerada, `document_disposition
+  --check-output` termina con 1 («view out of date»): esperado; la regenera la
+  coordinación (propuesta P-01).
+
+## Frontera
+
+- Hecho: roles (14), Skills (9), plantilla, `common.md`, README, §10–§20 de la
+  coordinación, propuestas.
+- Pendiente para la coordinación: P-01 a P-08 de `proposals.md`; regenerar la
+  vista al integrar; decidir si crea el verificador de manifiestos (P-08).
+- Sin bloqueos. Restricción vigente: la vista no se commitea en esta rama.
