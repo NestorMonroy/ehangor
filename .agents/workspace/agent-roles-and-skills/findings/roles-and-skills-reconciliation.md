@@ -76,3 +76,34 @@ topología con servidor no está aprobada (core-engineering §14).
 Comprobado: 14 archivos, 15 secciones numeradas cada uno, 0 apariciones de
 «eres un experto»; enlaces relativos de `.agents/` resueltos (guion
 `/tmp/w143-roles-tools/mdlinks.py`, fuera del repositorio: 0 rotos). Ejecutado.
+
+## Hito 3 — Skills
+
+Criterio (1.4.3 §74–§75): una Skill solo si existe un procedimiento practicado
+en el repositorio o en las ejecuciones registradas que **no** tenga ya una
+autoridad que lo describa como procedimiento operativo.
+
+| Candidata §74 | Decisión | Fundamento |
+|---|---|---|
+| Recuperación de configuración | `configuration-recovery` | «Configuración inicial» de RUN-1.4.2 (registro de ejecuciones l. 540) |
+| Investigación profunda | **No creada** | Procedimiento ya en la metodología de investigación externa §3–§5; el rol `research` la cita |
+| Preservación de hallazgos | `findings-preservation` | Coordinación de agentes §7 (1.4.0 §160–§161); common.md §6 |
+| Evaluación diferencial | `differential-evaluation` | Sin autoridad única de procedimiento; aplicada en la 1.4.2 (`ws/coverage`) y Thyrox; usa vocabularios existentes (aplicabilidad, cobertura) |
+| Análisis del dominio | **No creada** | Método en modelo conceptual §1 |
+| Análisis de requisitos / Trazabilidad | **No creadas** | Estándar de requisitos y modelado; `check_requirements_model` |
+| Evaluación arquitectónica | **Diferida** | Sin práctica acumulada; la revalidación de la 1.4.3 está en curso. Condición: un procedimiento repetido en al menos una ejecución |
+| Verificación contractual | **Fusionada** en `independent-review` (paso 2) y en `systematic-debugging` (control de anulación) | Evita una Skill que repita el modelo de verificación |
+| Revisión independiente | `independent-review` | Coordinación §8; registro §7; auditorías 1.4.1/1.4.2 |
+| Integración documental | `consistent-integration` | Coordinación §5 (I141-124b, QA142-S-09/S-17), §9 |
+| Reproducción experimental | `experiment-reproduction` | Modelo de verificación §9; experimentos 1.4.1/1.4.2 con guiones fuera del repositorio |
+| Handoff + Continuidad | `handoff` (una sola) | La continuidad del proyecto es el plan de continuidad (autoridad del coordinador); la de la actividad es la «Frontera» de sus hallazgos |
+| Publicación | `publication` | Cierres de RUN-1.4.1/1.4.2; modelo de verificación §9 |
+| Depuración sistemática | `systematic-debugging` | common.md §7; incidencias de RUN-1.4.2 |
+
+Consulta de Skills (§34, §75): no hay descubrimiento automático; la asignación
+nombra las Skills y el agente lee `.agents/skills/<skill>/SKILL.md`. El
+catálogo está en `.agents/README.md`. No se construye integración específica de
+proveedor.
+
+Comprobado: 9 Skills, cada una con los seis apartados (`grep` de encabezados =
+6); enlaces resueltos. Ejecutado.
