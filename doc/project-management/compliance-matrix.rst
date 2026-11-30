@@ -10262,7 +10262,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Aprovechar los resultados de la 1.4.2 (OGAM, Model Residency, Model Routing, SmolChat-Android, voz, experimentos ASR, búsqueda, Model2Vec, reproducción multilingüe y preservación del original) para retroalimentar necesidades, requisitos, dominio, restricciones, riesgos, calidad, alternativas y decisiones, sin otra campaña de descubrimiento ni implementar residencia, *routing* ni reproductor propio
      - Investigación externa
      - ``SATISFIED``
-     - :doc:`trazabilidad </requirements/traceability>`, §14.2 (una fila por cada uno de los §176 a §185 con su hallazgo clave); ``.agents/workspace/domain-and-requirements-independence/findings/03-results-of-1-4-2.md``; ``ehangor/`` sin cambios
+     - :doc:`trazabilidad </requirements/traceability>`, §14.2 (una fila por cada uno de los §176 a §185 con su hallazgo clave); ``.agents/workspace/domain-and-requirements-independence/findings/results-of-1-4-2.md``; ``ehangor/`` sin cambios
      - —
    * - I143-186
      - 1.4.3, §186; reiterada con cambio de alcance en §187 a §190
