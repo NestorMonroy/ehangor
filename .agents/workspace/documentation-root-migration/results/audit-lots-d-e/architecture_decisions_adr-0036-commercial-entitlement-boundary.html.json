@@ -1,0 +1,59 @@
+{
+ "text": [
+  {
+   "op": "replace",
+   "old": "Estado:",
+   "new": "Estado :",
+   "ctx": "responsabilidades comerciales respecto del núcleo multimedia"
+  },
+  {
+   "op": "replace",
+   "old": "Fecha:",
+   "new": "Fecha :",
+   "ctx": "implementación pendientes. Propuesta en la 2.6.0."
+  },
+  {
+   "op": "replace",
+   "old": "Relación:",
+   "new": "Relación :",
+   "ctx": "2026-11-26 (reconciliado en la instrucción 2.7.0)."
+  }
+ ],
+ "links": [],
+ "nlinks": [
+  3,
+  3
+ ],
+ "tables": {
+  "count": [
+   0,
+   0
+  ],
+  "diff": [],
+  "shape_old": [],
+  "shape_new": []
+ },
+ "lists": [
+  {
+   "op": "delete",
+   "old": "[\"ul\", \"\", 3, [\"Estado: Orientación aceptada (instrucción 2.7.0, §43 y §45);\", \"Fecha: 2026-11-26 (reconciliado en la instrucción 2.7.0).\", \"Relación: aplica ADR-0032 (motor reutilizable en todas las p\"]]",
+   "new": "",
+   "ctx": ""
+  }
+ ],
+ "code": [],
+ "mermaid": [],
+ "nmermaid": [
+  0,
+  0
+ ],
+ "headings": [],
+ "emph": [
+  {
+   "op": "delete",
+   "old": "strong:Estado: strong:Fecha: strong:Relación:",
+   "new": "",
+   "ctx": ""
+  }
+ ]
+}

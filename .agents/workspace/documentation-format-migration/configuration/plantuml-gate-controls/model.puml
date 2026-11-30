@@ -1,0 +1,8 @@
+@startuml
+' Fixture: clases minimas -- con comentario
+class Job {
+  +id : int
+}
+class Queue
+Queue "1" --> "*" Job : contains
+@enduml

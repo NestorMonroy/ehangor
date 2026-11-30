@@ -1,0 +1,19 @@
+N1 filas con celdas de más: antes 0 fallos/18 ok; anulado 2 fallos; restaurado 0 fallos/18 ok
+N2 etiqueta de encabezado citado: antes 0 fallos/18 ok; anulado 4 fallos; restaurado 0 fallos/18 ok
+N3 reescritura de enlaces en lotes: antes 0 fallos/18 ok; anulado 2 fallos; restaurado 0 fallos/18 ok
+N4 guarda de comienzo de bloque: antes 0 fallos/18 ok; anulado 2 fallos; restaurado 0 fallos/18 ok
+N5 comparación de bloques: antes 0 fallos/18 ok; anulado 3 fallos; restaurado 0 fallos/18 ok
+N6 comparación de lectores: antes 0 fallos/18 ok; anulado 7 fallos; restaurado 0 fallos/18 ok
+N7 rechazo de nodos desconocidos: antes 0 fallos/18 ok; anulado 2 fallos; restaurado 0 fallos/18 ok
+N8 aceptaciones obsoletas: antes 0 fallos/18 ok; anulado 1 fallos; restaurado 0 fallos/18 ok
+N9 :download: sin archivo: antes 0 fallos/17 ok; anulado 1 fallos; restaurado 0 fallos/17 ok
+N10 clase de referencia desconocida: antes 0 fallos/17 ok; anulado 1 fallos; restaurado 0 fallos/17 ok
+N11 etiquetas (x)= de MyST: antes 0 fallos/36 ok; anulado 2 fallos; restaurado 0 fallos/36 ok
+N12 R1: antes 0 fallos/12 ok; anulado 3 fallos; restaurado 0 fallos/12 ok
+N13 R2: antes 0 fallos/12 ok; anulado 2 fallos; restaurado 0 fallos/12 ok
+N14 R3: antes 0 fallos/12 ok; anulado 2 fallos; restaurado 0 fallos/12 ok
+N15 R6: antes 0 fallos/12 ok; anulado 1 fallos; restaurado 0 fallos/12 ok
+N16 R15: antes 0 fallos/12 ok; anulado 1 fallos; restaurado 0 fallos/12 ok
+N17 primer párrafo del campo RST: antes 0 fallos/19 ok; anulado 1 fallos; restaurado 0 fallos/19 ok
+N18 conversión frente al destino: antes 0 fallos/17 ok; anulado 3 fallos; restaurado 0 fallos/17 ok
+N19 exclusión de _build: antes 0 fallos/24 ok; anulado 1 fallos; restaurado 0 fallos/24 ok

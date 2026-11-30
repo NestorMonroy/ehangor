@@ -1,0 +1,65 @@
+{
+ "text": [
+  {
+   "op": "replace",
+   "old": "Estado:",
+   "new": "Estado :",
+   "ctx": "y capacidades de plataforma por responsabilidad"
+  },
+  {
+   "op": "replace",
+   "old": "Fecha:",
+   "new": "Fecha :",
+   "ctx": "la Parte 3 del diseño ."
+  },
+  {
+   "op": "replace",
+   "old": "Relación:",
+   "new": "Relación :",
+   "ctx": "3 del diseño . Fecha: 2026-11-26"
+  },
+  {
+   "op": "replace",
+   "old": "PlatformAdapter .",
+   "new": "PlatformAdapter.",
+   "ctx": "application/ , infrastructure/ ) con un"
+  }
+ ],
+ "links": [],
+ "nlinks": [
+  8,
+  8
+ ],
+ "tables": {
+  "count": [
+   0,
+   0
+  ],
+  "diff": [],
+  "shape_old": [],
+  "shape_new": []
+ },
+ "lists": [
+  {
+   "op": "delete",
+   "old": "[\"ul\", \"\", 3, [\"Estado: Aceptada. La orientación es una disposición del Resp\", \"Fecha: 2026-11-26\", \"Relación: aclara ADR-0001: la CLI es la primera interfaz, no\"]]",
+   "new": "",
+   "ctx": ""
+  }
+ ],
+ "code": [],
+ "mermaid": [],
+ "nmermaid": [
+  0,
+  0
+ ],
+ "headings": [],
+ "emph": [
+  {
+   "op": "delete",
+   "old": "strong:Estado: strong:Fecha: strong:Relación:",
+   "new": "",
+   "ctx": ""
+  }
+ ]
+}

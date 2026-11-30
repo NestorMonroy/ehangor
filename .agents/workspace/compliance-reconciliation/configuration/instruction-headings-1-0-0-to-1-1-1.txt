@@ -1,0 +1,280 @@
+90b5a5ce|1. Objetivo principal
+90b5a5ce|2. Objetivos específicos
+90b5a5ce|3. Identidad oficial del producto
+90b5a5ce|4. Naturaleza del repositorio sucesor
+90b5a5ce|5. Restricciones de ejecución
+90b5a5ce|6. Continuidad y stop-on-error
+90b5a5ce|7. Verificación del estado real
+90b5a5ce|8. Referencia cuantitativa esperada
+90b5a5ce|9. Inventario exhaustivo del repositorio
+90b5a5ce|10. Matriz de disposición
+90b5a5ce|11. Obtención de la referencia metodológica
+90b5a5ce|12. Alcance del análisis
+90b5a5ce|13. Fundamentos conceptuales de revisión obligatoria
+90b5a5ce|14. Reconciliación crítica de los fundamentos
+90b5a5ce|15. Análisis de la arquitectura documental de Kaupamex
+90b5a5ce|16. Matriz de reutilización metodológica
+90b5a5ce|17. Propósito de la base cognitiva
+90b5a5ce|18. Integración de los marcos existentes
+90b5a5ce|19. Fundamentos de UML y GRAPPLE
+90b5a5ce|20. Productos de trabajo metodológicos
+90b5a5ce|21. Organización candidata de la base cognitiva
+90b5a5ce|22. Separación conceptual obligatoria
+90b5a5ce|23. Objetivos de negocio
+90b5a5ce|24. Propuesta de valor
+90b5a5ce|25. Modelo comercial
+90b5a5ce|26. Jerarquía conceptual de referencia
+90b5a5ce|27. Niveles de requisitos
+90b5a5ce|28. Revisión de las reglas de negocio
+90b5a5ce|29. Requisitos de negocio
+90b5a5ce|30. Casos de uso existentes
+90b5a5ce|31. Casos de uso candidatos
+90b5a5ce|32. Análisis de los flujos
+90b5a5ce|33. Derivación de requisitos funcionales
+90b5a5ce|34. Requisitos suplementarios y no funcionales
+90b5a5ce|35. Reconciliación descendente y ascendente
+90b5a5ce|36. Inventario previo de modelos
+90b5a5ce|37. Contexto del producto
+90b5a5ce|38. Modelo de actores
+90b5a5ce|39. Modelos de procesos
+90b5a5ce|40. Modelado mediante UML y BPMN
+90b5a5ce|41. Modelo de capacidades
+90b5a5ce|42. Modelo conceptual del dominio
+90b5a5ce|43. Diccionario canónico del modelo
+90b5a5ce|44. Modelos de estados
+90b5a5ce|45. Modelos de interacción
+90b5a5ce|46. Modelado de reglas y decisiones
+90b5a5ce|47. Principios de organización
+90b5a5ce|48. Estructura documental candidata
+90b5a5ce|49. Sistema documental
+90b5a5ce|50. Diagramas y recursos gráficos
+90b5a5ce|51. Metadatos documentales
+90b5a5ce|52. Verificación documental
+90b5a5ce|53. Construcción documental
+90b5a5ce|54. Relaciones semánticas
+90b5a5ce|55. Trazabilidad bidireccional
+90b5a5ce|56. Matriz de completitud del análisis
+90b5a5ce|57. Gestión de solicitudes y hallazgos
+90b5a5ce|58. Gestión del proyecto con PMBOK 8
+90b5a5ce|59. Preservación de la planificación
+90b5a5ce|60. Preparación del repositorio destino
+90b5a5ce|61. Transferencia selectiva
+90b5a5ce|62. Preservación de procedencia
+90b5a5ce|63. Migración de identidad
+90b5a5ce|64. Organización física del código
+90b5a5ce|65. Persistencia y datos existentes
+90b5a5ce|66. Decisión de transición
+90b5a5ce|67. Inventario de dependencias
+90b5a5ce|68. Reutilización de mecanismos existentes
+90b5a5ce|69. Procedencia de los binarios actuales
+90b5a5ce|70. Alternativa mínima reproducible
+90b5a5ce|71. Alcance permitido de implementación
+90b5a5ce|72. Verificación de equivalencia de FFmpeg
+90b5a5ce|73. Git LFS
+90b5a5ce|74. Clasificación de la arquitectura
+90b5a5ce|75. Mecanismos que deben preservarse
+90b5a5ce|76. Decisiones arquitectónicas pendientes
+90b5a5ce|77. Preservación de pruebas
+90b5a5ce|78. Gates de calidad
+90b5a5ce|79. Hooks y publicación
+90b5a5ce|80. Pruebas negativas
+90b5a5ce|81. Verificación desde un clon limpio
+90b5a5ce|82. Aislamiento
+90b5a5ce|83. Validación multiplataforma
+90b5a5ce|84. Criterios de consolidación
+90b5a5ce|85. Criterios metodológicos
+90b5a5ce|86. Criterios de análisis
+90b5a5ce|87. Criterios de requisitos
+90b5a5ce|88. Criterios documentales
+90b5a5ce|89. Criterios relativos a FFmpeg
+90b5a5ce|90. Criterios de continuidad
+90b5a5ce|91. Publicación progresiva
+90b5a5ce|92. Publicación de la línea base
+90b5a5ce|93. Entregables canónicos
+90b5a5ce|94. Informe cuantitativo final
+90b5a5ce|95. Informe final de ejecución
+90b5a5ce|96. Estado esperado
+90b5a5ce|97. Directiva final
+ae50ac15|1. Objetivo principal
+ae50ac15|2. Objetivos específicos
+ae50ac15|3. Identidad del producto
+ae50ac15|4. Restricciones generales
+ae50ac15|5. Continuidad de ejecución
+ae50ac15|6. Estado del repositorio
+ae50ac15|7. Recuperación de investigaciones pendientes
+ae50ac15|8. Cualificación de las investigaciones existentes
+ae50ac15|9. Preservación y publicación
+ae50ac15|10. Recuperación de las obligaciones originales
+ae50ac15|11. Matriz canónica de cumplimiento
+ae50ac15|12. Reconciliación cuantitativa
+ae50ac15|13. Obtención de la referencia
+ae50ac15|14. Alcance obligatorio del análisis
+ae50ac15|15. Inventario de la base cognitiva
+ae50ac15|16. Fundamentos FND_00–FND_10
+ae50ac15|17. Normativa y estándares
+ae50ac15|18. Plantillas y productos reales
+ae50ac15|19. Reconstrucción de la cadena metodológica
+ae50ac15|20. Fuentes y marcos
+ae50ac15|21. BABOK
+ae50ac15|22. PMBOK 8
+ae50ac15|23. UML, GRAPPLE y modelado de negocios
+ae50ac15|24. COSMIC
+ae50ac15|25. Clean Code y fundamentos arquitectónicos
+ae50ac15|26. Naturaleza de la investigación
+ae50ac15|27. Inspección de mecanismos
+ae50ac15|28. Verificadores documentales candidatos
+ae50ac15|29. Mecanismos adicionales de investigación prioritaria
+ae50ac15|30. Contratos Provider–Consumer
+ae50ac15|31. Responsabilidad de la investigación
+ae50ac15|32. Tipos de conocimiento
+ae50ac15|33. Secuencia de investigación
+ae50ac15|34. Investigación de repositorios externos
+ae50ac15|35. Afirmaciones de ausencia
+ae50ac15|36. Aplicación a las investigaciones existentes
+ae50ac15|37. Objetivo
+ae50ac15|38. Inventario candidato
+ae50ac15|39. Contrato de cada producto de trabajo
+ae50ac15|40. Relaciones semánticas
+ae50ac15|41. Preservación de autoridades existentes
+ae50ac15|42. Requisitos funcionales preliminares
+ae50ac15|43. Cobertura semántica
+ae50ac15|44. Cualificación de los FR
+ae50ac15|45. Restricciones externas cambiantes
+ae50ac15|46. Inventario documental actual
+ae50ac15|47. Dirección documental hacia reStructuredText
+ae50ac15|48. Preparación de verificadores
+ae50ac15|49. Sphinx y PlantUML
+ae50ac15|50. Organización documental candidata
+ae50ac15|51. Contrato de veredictos
+ae50ac15|52. Cobertura de verificadores
+ae50ac15|53. Stop-on-error
+ae50ac15|54. Verificación incremental e integral
+ae50ac15|55. Pruebas negativas
+ae50ac15|56. Investigación de antecedentes
+ae50ac15|57. Transformación de hallazgos en prevención
+ae50ac15|58. Clasificaciones
+ae50ac15|59. Información mínima
+ae50ac15|60. Dimensiones independientes
+ae50ac15|61. Reconciliación de la obligación original
+ae50ac15|62. Dirección de tratamiento
+ae50ac15|63. Alcance estratégico del producto
+ae50ac15|64. Modelo comercial
+ae50ac15|65. Horizontes y unidades existentes
+ae50ac15|66. Reconciliación de pendientes
+ae50ac15|67. Secuencia candidata
+ae50ac15|68. Criterios de secuenciación
+ae50ac15|69. Entregables obligatorios
+ae50ac15|70. Metadatos
+ae50ac15|71. Reconciliación
+ae50ac15|72. Investigación
+ae50ac15|73. Metodología
+ae50ac15|74. Documentación
+ae50ac15|75. Calidad y publicación
+ae50ac15|76. Informe cuantitativo
+ae50ac15|77. Informe de cumplimiento
+ae50ac15|78. Informe de aplicabilidad
+ae50ac15|79. Preguntas obligatorias
+ae50ac15|80. Estado objetivo
+ae50ac15|81. Directiva final
+537a7a02|1. Objetivo principal
+537a7a02|2. Objetivos específicos
+537a7a02|3. Principios obligatorios
+537a7a02|4. Identidad del producto
+537a7a02|5. Restricciones
+537a7a02|6. Continuidad de ejecución
+537a7a02|7. Verificación del estado real
+537a7a02|8. Resultados que deben preservarse
+537a7a02|9. Línea base cuantitativa de referencia
+537a7a02|10. Preservación de correcciones
+537a7a02|11. Revisión de la matriz de cumplimiento
+537a7a02|12. Cobertura de instrucciones anteriores
+537a7a02|13. Clasificaciones
+537a7a02|14. Divide y vencerás
+537a7a02|15. Inventario y estados de investigación
+537a7a02|16. Continuidad entre lotes
+537a7a02|17. Evidencia de cobertura
+537a7a02|18. Referencia metodológica
+537a7a02|19. Brecha de cobertura
+537a7a02|20. Base cognitiva completa
+537a7a02|21. Investigación normativa completa
+537a7a02|22. Ejemplos reales
+537a7a02|23. Cadena metodológica
+537a7a02|24. Lecciones aprendidas
+537a7a02|25. Cualificación de las fuentes
+537a7a02|26. BABOK
+537a7a02|27. PMBOK 8
+537a7a02|28. UML en 24 horas y GRAPPLE
+537a7a02|29. Integración de marcos
+537a7a02|30. Naturaleza del Provider
+537a7a02|31. Reconciliación de la referencia
+537a7a02|32. Inventario de verificadores
+537a7a02|33. Investigación prioritaria
+537a7a02|34. Resolución de raíces documentales
+537a7a02|35. Clasificación de aplicabilidad
+537a7a02|36. Obtención de la referencia
+537a7a02|37. Estructura documental de Sphinx
+537a7a02|38. Archivos de investigación obligatoria
+537a7a02|39. Prácticas documentales
+537a7a02|40. Construcción documental
+537a7a02|41. Gobierno y contribución
+537a7a02|42. Historial de cambios
+537a7a02|43. Decisiones documentales
+537a7a02|44. Estructura candidata
+537a7a02|45. Separación de responsabilidades
+537a7a02|46. Prioridades de la etapa actual
+537a7a02|47. Plantillas
+537a7a02|48. Recursos gráficos
+537a7a02|49. Glosario
+537a7a02|50. Navegación documental
+537a7a02|51. Principio de identidad persistente
+537a7a02|52. Separación de ciclos de vida
+537a7a02|53. Censo de denominaciones documentales
+537a7a02|54. Documentos canónicos
+537a7a02|55. Registros históricos
+537a7a02|56. Reconciliación de documentos existentes
+537a7a02|57. Gestión de configuración
+537a7a02|58. Metadatos documentales
+537a7a02|59. Estándar de nomenclatura
+537a7a02|60. Inventario de dependencias de rutas
+537a7a02|61. Matriz de disposición documental
+537a7a02|62. Separación de cambios
+537a7a02|63. Compatibilidad con los verificadores
+537a7a02|64. Modelo existente
+537a7a02|65. Contrato semántico
+537a7a02|66. Diferenciación de conceptos
+537a7a02|67. Relaciones semánticas
+537a7a02|68. Naturaleza del incumplimiento existente
+537a7a02|69. Poblaciones de análisis
+537a7a02|70. Procedimiento de derivación
+537a7a02|71. Casos de cualificación
+537a7a02|72. Identificadores
+537a7a02|73. Autoridad del catálogo
+537a7a02|74. Metodología de investigación externa
+537a7a02|75. Afirmaciones de ausencia
+537a7a02|76. Preservación durable de evidencia
+537a7a02|77. Stop-on-error
+537a7a02|78. Contrato de veredictos
+537a7a02|79. Controles de anulación
+537a7a02|80. Eficiencia de ejecución
+537a7a02|81. Matriz de aplicabilidad
+537a7a02|82. Dimensiones independientes
+537a7a02|83. Autoridades existentes
+537a7a02|84. FFmpeg
+537a7a02|85. Alcance funcional
+537a7a02|86. Modelo comercial
+537a7a02|87. Planificación
+537a7a02|88. Secuencia operativa
+537a7a02|89. Condiciones para iniciar la infraestructura normativa
+537a7a02|90. Productos de trabajo obligatorios
+537a7a02|91. Informe operativo
+537a7a02|92. Cobertura
+537a7a02|93. Gestión documental
+537a7a02|94. Metodología
+537a7a02|95. Thyrox
+537a7a02|96. Calidad
+537a7a02|97. Commits
+537a7a02|98. Publicación
+537a7a02|99. Métricas
+537a7a02|100. Preguntas obligatorias
+537a7a02|101. Estado objetivo
+537a7a02|102. Directiva final

@@ -1,0 +1,8 @@
+@startuml
+@startmindmap
+* Efecto
+left side
+** Procesos
+*** a
+@endmindmap
+@enduml

@@ -1,0 +1,2467 @@
+{
+ "analysis/actors": {
+  "words": [
+   352,
+   352
+  ],
+  "word_diff": [],
+  "tables": [
+   2,
+   2
+  ],
+  "table_diff": [],
+  "lists_equal": true,
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   6,
+   6
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "analysis/behavior-models": {
+  "words": [
+   386,
+   386
+  ],
+  "word_diff": [],
+  "tables": [
+   2,
+   2
+  ],
+  "table_diff": [],
+  "lists_equal": true,
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   8,
+   8
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "analysis/domain-model": {
+  "words": [
+   711,
+   711
+  ],
+  "word_diff": [],
+  "tables": [
+   2,
+   2
+  ],
+  "table_diff": [],
+  "lists_equal": true,
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   5,
+   5
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "analysis/index": {
+  "words": [
+   740,
+   740
+  ],
+  "word_diff": [],
+  "tables": [
+   3,
+   3
+  ],
+  "table_diff": [],
+  "lists_equal": true,
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   35,
+   35
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "analysis/processes": {
+  "words": [
+   584,
+   584
+  ],
+  "word_diff": [],
+  "tables": [
+   1,
+   1
+  ],
+  "table_diff": [],
+  "lists_equal": true,
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   4,
+   4
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "architecture/00-vocabulary": {
+  "words": [
+   4163,
+   4163
+  ],
+  "word_diff": [],
+  "tables": [
+   10,
+   10
+  ],
+  "table_diff": [],
+  "lists_equal": true,
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   37,
+   37
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "architecture/01-architecture": {
+  "words": [
+   2722,
+   2722
+  ],
+  "word_diff": [],
+  "tables": [
+   2,
+   2
+  ],
+  "table_diff": [],
+  "lists_equal": true,
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   11,
+   11
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "architecture/02-flows-persistence-and-operations": {
+  "words": [
+   3604,
+   3604
+  ],
+  "word_diff": [],
+  "tables": [
+   6,
+   6
+  ],
+  "table_diff": [],
+  "lists_equal": true,
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   27,
+   27
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "architecture/03-target-architecture-and-evolution": {
+  "words": [
+   21900,
+   21900
+  ],
+  "word_diff": [],
+  "tables": [
+   76,
+   76
+  ],
+  "table_diff": [],
+  "lists_equal": true,
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   22,
+   22
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "business/business-model-and-case": {
+  "words": [
+   1720,
+   1720
+  ],
+  "word_diff": [],
+  "tables": [
+   8,
+   8
+  ],
+  "table_diff": [],
+  "lists_equal": true,
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   9,
+   9
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "business/business-objectives": {
+  "words": [
+   477,
+   477
+  ],
+  "word_diff": [],
+  "tables": [
+   2,
+   2
+  ],
+  "table_diff": [],
+  "lists_equal": true,
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   10,
+   10
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "engineering/document-disposition": {
+  "words": [
+   15097,
+   15097
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "5",
+    "new": "4",
+    "ctx": "instrucción ehangor 1.0.0 (§42) — 8 [...] MOVE doc/analysis/domain-model.rst CONVERT Misma responsabilidad (1.3.0"
+   },
+   {
+    "tag": "replace",
+    "old": "7",
+    "new": "6",
+    "ctx": "( d40f2d1 ) y … README.md [...] 18 UPDATE doc/analysis/index.rst CONVERT Índice: se"
+   },
+   {
+    "tag": "replace",
+    "old": "12",
+    "new": "11",
+    "ctx": "API pública y grafo comprobado) — [...] 10 MOVE doc/architecture/01-architecture.rst CONVERT Misma responsabilidad"
+   },
+   {
+    "tag": "replace",
+    "old": "19",
+    "new": "18",
+    "ctx": "revisión (versión 2: vocabulario corregido) — [...] 17 MOVE doc/architecture/02-flows-persistence-and-operations.rst CONVERT Misma responsabilidad"
+   },
+   {
+    "tag": "replace",
+    "old": "30",
+    "new": "27",
+    "ctx": "2.4.0 añade la cualificación … — [...] 14 MOVE doc/architecture/03-target-architecture-and-evolution.rst CONVERT Misma responsabilidad"
+   },
+   {
+    "tag": "replace",
+    "old": "17",
+    "new": "15",
+    "ctx": "pendientes y no se … — [...] 4 MOVE doc/business/business-model-and-case.rst CONVERT Misma responsabilidad"
+   },
+   {
+    "tag": "replace",
+    "old": "5",
+    "new": "4",
+    "ctx": "a partir de … — 8 [...] MOVE doc/business/business-objectives.rst CONVERT Misma responsabilidad (1.3.0"
+   },
+   {
+    "tag": "replace",
+    "old": "13 16",
+    "new": "9 15",
+    "ctx": "a §50), 2026-11-27, completada … — [...] MOVE doc/engineering/documentation-strategy.rst CONVERT Métodos de ingeniería"
+   },
+   {
+    "tag": "replace",
+    "old": "knowledge-base/foundations/business-rules.md",
+    "new": "knowledge-base/foundations/business-rules.rst",
+    "ctx": "Construcción con -W : 0 huérfanos [...] Definir qué es una regla de"
+   },
+   {
+    "tag": "replace",
+    "old": "Markdown",
+    "new": "reStructuredText",
+    "ctx": "produce en los demás artefactos. Canónica [...] Vigente desde la instrucción ehangor 1.0.0."
+   },
+   {
+    "tag": "replace",
+    "old": "CONVERT",
+    "new": "CONVERTED",
+    "ctx": "1.0.0. — 5 2 MOVE doc/knowledge-base/foundations/business-rules.rst [...] Misma responsabilidad (1.3.0 §72): mismo directorio"
+   },
+   {
+    "tag": "replace",
+    "old": "knowledge-base/foundations/process-and-value.md",
+    "new": "knowledge-base/foundations/process-and-value.rst",
+    "ctx": "con -W ; enlaces del verificador [...] Distinguir proceso de procedimiento y ubicar"
+   },
+   {
+    "tag": "replace",
+    "old": "Markdown",
+    "new": "reStructuredText",
+    "ctx": "de la entrega de valor. Canónica [...] Vigente desde la instrucción ehangor 1.0.0."
+   },
+   {
+    "tag": "replace",
+    "old": "4",
+    "new": "3",
+    "ctx": "desde la instrucción ehangor 1.0.0. — [...] 9 MOVE doc/knowledge-base/foundations/process-and-value.rst CONVERT Misma responsabilidad"
+   },
+   {
+    "tag": "replace",
+    "old": "CONVERT",
+    "new": "CONVERTED",
+    "ctx": "1.0.0. — 4 9 MOVE doc/knowledge-base/foundations/process-and-value.rst [...] Misma responsabilidad (1.3.0 §72): mismo directorio"
+   },
+   {
+    "tag": "replace",
+    "old": "knowledge-base/foundations/requirements-hierarchy.md",
+    "new": "knowledge-base/foundations/requirements-hierarchy.rst",
+    "ctx": "con -W ; enlaces del verificador [...] Definir qué es un requisito en"
+   },
+   {
+    "tag": "replace",
+    "old": "Markdown",
+    "new": "reStructuredText",
+    "ctx": "relacionan y cómo se identifican. Canónica [...] Vigente desde la instrucción ehangor 1.0.0"
+   },
+   {
+    "tag": "replace",
+    "old": "14 10",
+    "new": "9 8",
+    "ctx": "la instrucción ehangor 1.0.0 (2026-11-27) — [...] MOVE doc/knowledge-base/foundations/requirements-hierarchy.rst CONVERT Misma responsabilidad (1.3.0"
+   },
+   {
+    "tag": "replace",
+    "old": "CONVERT",
+    "new": "CONVERTED",
+    "ctx": "(2026-11-27) — 14 10 MOVE doc/knowledge-base/foundations/requirements-hierarchy.rst [...] Misma responsabilidad (1.3.0 §72): mismo directorio"
+   },
+   {
+    "tag": "replace",
+    "old": "knowledge-base/index.md",
+    "new": "knowledge-base/index.rst",
+    "ctx": "con -W ; enlaces del verificador [...] Índice de knowledge-base Índice Markdown No"
+   },
+   {
+    "tag": "replace",
+    "old": "Markdown",
+    "new": "reStructuredText",
+    "ctx": "verificador knowledge-base/index.md Índice de knowledge-base Índice [...] No declarado en la cabecera README.md"
+   },
+   {
+    "tag": "replace",
+    "old": "CONVERT",
+    "new": "CONVERTED",
+    "ctx": "cabecera README.md 4 20 UPDATE doc/knowledge-base/index.rst [...] Índice: se traslada, se convierte y"
+   },
+   {
+    "tag": "replace",
+    "old": "knowledge-base/methodology/external-research.md",
+    "new": "knowledge-base/methodology/external-research.rst",
+    "ctx": "Construcción con -W : 0 huérfanos [...] Decir cómo se investigan productos, repositorios,"
+   },
+   {
+    "tag": "replace",
+    "old": "Markdown",
+    "new": "reStructuredText",
+    "ctx": "externos a ehangor, y … Canónica [...] Establecida en la instrucción ehangor 1.1.0"
+   },
+   {
+    "tag": "replace",
+    "old": "16 18",
+    "new": "7 13",
+    "ctx": "el 2026-11-27; ampliada en … — [...] MOVE doc/knowledge-base/methodology/external-research.rst CONVERT Misma responsabilidad (1.3.0"
+   },
+   {
+    "tag": "replace",
+    "old": "CONVERT",
+    "new": "CONVERTED",
+    "ctx": "… — 16 18 MOVE doc/knowledge-base/methodology/external-research.rst [...] Misma responsabilidad (1.3.0 §72): mismo directorio"
+   },
+   {
+    "tag": "replace",
+    "old": "knowledge-base/methodology/framework-integration.md",
+    "new": "knowledge-base/methodology/framework-integration.rst",
+    "ctx": "con -W ; enlaces del verificador [...] Decir qué aporta cada marco a"
+   },
+   {
+    "tag": "replace",
+    "old": "Markdown",
+    "new": "reStructuredText",
+    "ctx": "fuente y con qué límites. Canónica [...] Vigente desde la instrucción ehangor 1.0.0"
+   },
+   {
+    "tag": "replace",
+    "old": "16 24",
+    "new": "9 20",
+    "ctx": "a §25) con la … — [...] MOVE doc/knowledge-base/methodology/framework-integration.rst CONVERT Misma responsabilidad (1.3.0"
+   },
+   {
+    "tag": "replace",
+    "old": "CONVERT",
+    "new": "CONVERTED",
+    "ctx": "… — 16 24 MOVE doc/knowledge-base/methodology/framework-integration.rst [...] Misma responsabilidad (1.3.0 §72): mismo directorio"
+   },
+   {
+    "tag": "replace",
+    "old": "knowledge-base/methodology/grapple.md",
+    "new": "knowledge-base/methodology/grapple.rst",
+    "ctx": "con -W ; enlaces del verificador [...] Resumir el proceso GRAPPLE y relacionar"
+   },
+   {
+    "tag": "replace",
+    "old": "Markdown",
+    "new": "reStructuredText",
+    "ctx": "de ehangor y su estado. Canónica [...] Vigente desde la instrucción ehangor 1.0.0"
+   },
+   {
+    "tag": "replace",
+    "old": "9 19",
+    "new": "8 17",
+    "ctx": "la instrucción ehangor 1.0.0 (§19). — [...] MOVE doc/knowledge-base/methodology/grapple.rst CONVERT Misma responsabilidad (1.3.0"
+   },
+   {
+    "tag": "replace",
+    "old": "CONVERT",
+    "new": "CONVERTED",
+    "ctx": "(§19). — 9 19 MOVE doc/knowledge-base/methodology/grapple.rst [...] Misma responsabilidad (1.3.0 §72): mismo directorio"
+   },
+   {
+    "tag": "replace",
+    "old": "knowledge-base/methodology/work-product-model.md",
+    "new": "knowledge-base/methodology/work-product-model.rst",
+    "ctx": "con -W ; enlaces del verificador [...] Decir qué productos de trabajo necesita"
+   },
+   {
+    "tag": "replace",
+    "old": "Markdown",
+    "new": "reStructuredText",
+    "ctx": "contrato semántico individual y … Canónica [...] Establecido en la instrucción ehangor 1.1.0"
+   },
+   {
+    "tag": "replace",
+    "old": "16 66",
+    "new": "10 53",
+    "ctx": "el 2026-11-27, reconciliando la … — [...] MOVE doc/knowledge-base/methodology/work-product-model.rst CONVERT Misma responsabilidad (1.3.0"
+   },
+   {
+    "tag": "replace",
+    "old": "CONVERT",
+    "new": "CONVERTED",
+    "ctx": "… — 16 66 MOVE doc/knowledge-base/methodology/work-product-model.rst [...] Misma responsabilidad (1.3.0 §72): mismo directorio"
+   },
+   {
+    "tag": "replace",
+    "old": "knowledge-base/references/index.md",
+    "new": "knowledge-base/references/index.rst",
+    "ctx": "estrategia §2) — Construcción con -W [...] Material de terceros: Material de referencia"
+   },
+   {
+    "tag": "replace",
+    "old": "Markdown",
+    "new": "reStructuredText",
+    "ctx": "de terceros: Material de referencia Índice [...] Material de terceros tests/tools/documentation/test_convert_markdown.py 4 2"
+   },
+   {
+    "tag": "replace",
+    "old": "tests/tools/documentation/test_convert_markdown.py",
+    "new": "—",
+    "ctx": "referencia Índice Markdown Material de terceros [...] 4 2 UPDATE doc/knowledge-base/references/index.rst CONVERT Índice"
+   },
+   {
+    "tag": "replace",
+    "old": "CONVERT",
+    "new": "CONVERTED",
+    "ctx": "terceros tests/tools/documentation/test_convert_markdown.py 4 2 UPDATE doc/knowledge-base/references/index.rst [...] Índice propio del material de terceros:"
+   },
+   {
+    "tag": "replace",
+    "old": "knowledge-base/research/applicability-matrix.md",
+    "new": "knowledge-base/research/applicability-matrix.rst",
+    "ctx": "estrategia §2) — Construcción con -W [...] Registrar, para cada fundamento, estándar, plantilla,"
+   },
+   {
+    "tag": "replace",
+    "old": "Markdown",
+    "new": "reStructuredText",
+    "ctx": "las referencias, si ehangor … Canónica [...] Establecida en la instrucción ehangor 1.1.0"
+   },
+   {
+    "tag": "replace",
+    "old": "13 13",
+    "new": "10 8",
+    "ctx": "2026-11-27; actualizada en la … — [...] MOVE doc/knowledge-base/research/applicability-matrix.rst CONVERT Misma responsabilidad (1.3.0"
+   },
+   {
+    "tag": "replace",
+    "old": "CONVERT",
+    "new": "CONVERTED",
+    "ctx": "… — 13 13 MOVE doc/knowledge-base/research/applicability-matrix.rst [...] Misma responsabilidad (1.3.0 §72): mismo directorio"
+   },
+   {
+    "tag": "replace",
+    "old": "knowledge-base/research/kaupamex-analysis.md",
+    "new": "knowledge-base/research/kaupamex-analysis.rst",
+    "ctx": "con -W ; enlaces del verificador [...] Registrar qué se analizó de la"
+   },
+   {
+    "tag": "replace",
+    "old": "Markdown",
+    "new": "reStructuredText",
+    "ctx": "encontró y qué se reutiliza. Canónica [...] Análisis de la instrucción ehangor 1.0.0"
+   },
+   {
+    "tag": "replace",
+    "old": "12 13",
+    "new": "9 9",
+    "ctx": "(§7 a §12) y … — [...] MOVE doc/knowledge-base/research/kaupamex-analysis.rst CONVERT Misma responsabilidad (1.3.0"
+   },
+   {
+    "tag": "replace",
+    "old": "CONVERT",
+    "new": "CONVERTED",
+    "ctx": "… — 12 13 MOVE doc/knowledge-base/research/kaupamex-analysis.rst [...] Misma responsabilidad (1.3.0 §72): mismo directorio"
+   },
+   {
+    "tag": "replace",
+    "old": "1",
+    "new": "0",
+    "ctx": "No declarado en la cabecera tools/research/reference_inventory.py [...] 0 MOVE doc/knowledge-base/research/kaupamex-inventory.csv NONE Datos estructurados"
+   },
+   {
+    "tag": "replace",
+    "old": "knowledge-base/research/kaupamex-inventory.md",
+    "new": "knowledge-base/research/kaupamex-inventory.rst",
+    "ctx": "con -W ; enlaces del verificador [...] Estado de investigación de cada elemento"
+   },
+   {
+    "tag": "replace",
+    "old": "Markdown",
+    "new": "reStructuredText",
+    "ctx": "su aplicabilidad y su … Canónica [...] Autoridad persistente, establecida en la instrucción"
+   },
+   {
+    "tag": "replace",
+    "old": "tools/research/reference_inventory.py",
+    "new": "—",
+    "ctx": "ehangor 1.1.1 el 2026-11-27. Se … [...] 10 5 MOVE doc/knowledge-base/research/kaupamex-inventory.rst CONVERT Misma"
+   },
+   {
+    "tag": "replace",
+    "old": "5",
+    "new": "2",
+    "ctx": "el 2026-11-27. Se … tools/research/reference_inventory.py 10 [...] MOVE doc/knowledge-base/research/kaupamex-inventory.rst CONVERT Misma responsabilidad (1.3.0"
+   },
+   {
+    "tag": "replace",
+    "old": "CONVERT",
+    "new": "CONVERTED",
+    "ctx": "… tools/research/reference_inventory.py 10 5 MOVE doc/knowledge-base/research/kaupamex-inventory.rst [...] Misma responsabilidad (1.3.0 §72): mismo directorio"
+   },
+   {
+    "tag": "replace",
+    "old": "knowledge-base/research/libvlcsharp-android-17.md",
+    "new": "knowledge-base/research/libvlcsharp-android-17.rst",
+    "ctx": "con -W ; enlaces del verificador [...] Identificar los flujos de LibVLCSharp en"
+   },
+   {
+    "tag": "replace",
+    "old": "Markdown",
+    "new": "reStructuredText",
+    "ctx": "la evidencia de cada afirmación. Canónica [...] Análisis estático del 2026-11-26, cualificado el"
+   },
+   {
+    "tag": "delete",
+    "old": "6",
+    "new": "",
+    "ctx": "2026-11-27 (instrucción ehangor 1.1.0, … — [...] 5 MOVE doc/knowledge-base/research/libvlcsharp-android-17.rst CONVERT Misma responsabilidad"
+   },
+   {
+    "tag": "insert",
+    "old": "",
+    "new": "4",
+    "ctx": "ehangor 1.1.0, … — 6 5 [...] MOVE doc/knowledge-base/research/libvlcsharp-android-17.rst CONVERT Misma responsabilidad (1.3.0"
+   },
+   {
+    "tag": "replace",
+    "old": "CONVERT",
+    "new": "CONVERTED",
+    "ctx": "… — 6 5 MOVE doc/knowledge-base/research/libvlcsharp-android-17.rst [...] Misma responsabilidad (1.3.0 §72): mismo directorio"
+   },
+   {
+    "tag": "replace",
+    "old": "knowledge-base/research/reference-inventory.md",
+    "new": "knowledge-base/research/reference-inventory.rst",
+    "ctx": "con -W ; enlaces del verificador [...] Identificar el conocimiento externo del que"
+   },
+   {
+    "tag": "replace",
+    "old": "Markdown",
+    "new": "reStructuredText",
+    "ctx": "y sus condiciones de uso. Canónica [...] Inventario de la instrucción ehangor 1.0.0;"
+   },
+   {
+    "tag": "replace",
+    "old": "14",
+    "new": "10",
+    "ctx": "§19) con la … — 4 [...] MOVE doc/knowledge-base/research/reference-inventory.rst CONVERT Misma responsabilidad (1.3.0"
+   },
+   {
+    "tag": "replace",
+    "old": "CONVERT",
+    "new": "CONVERTED",
+    "ctx": "… — 4 14 MOVE doc/knowledge-base/research/reference-inventory.rst [...] Misma responsabilidad (1.3.0 §72): mismo directorio"
+   },
+   {
+    "tag": "replace",
+    "old": "knowledge-base/research/sphinx-analysis.md",
+    "new": "knowledge-base/research/sphinx-analysis.rst",
+    "ctx": "con -W ; enlaces del verificador [...] Estudiar cómo organiza, construye, verifica y"
+   },
+   {
+    "tag": "replace",
+    "old": "Markdown",
+    "new": "reStructuredText",
+    "ctx": "en reStructuredText, para informar … Canónica [...] Análisis estático, instrucción ehangor 1.1.1 (§36"
+   },
+   {
+    "tag": "replace",
+    "old": "10",
+    "new": "9",
+    "ctx": "1.1.1 (§36 a §42), 2026-11-27. — [...] 2 MOVE doc/knowledge-base/research/sphinx-analysis.rst CONVERT Misma responsabilidad"
+   },
+   {
+    "tag": "replace",
+    "old": "CONVERT",
+    "new": "CONVERTED",
+    "ctx": "2026-11-27. — 10 2 MOVE doc/knowledge-base/research/sphinx-analysis.rst [...] Misma responsabilidad (1.3.0 §72): mismo directorio"
+   },
+   {
+    "tag": "replace",
+    "old": "knowledge-base/research/thyrox-analysis.md",
+    "new": "knowledge-base/research/thyrox-analysis.rst",
+    "ctx": "con -W ; enlaces del verificador [...] Investigar Thyrox como referencia de conocimiento"
+   },
+   {
+    "tag": "replace",
+    "old": "Markdown",
+    "new": "reStructuredText",
+    "ctx": "y continuidad: qué problema … Canónica [...] Análisis estático y ejecución de seis"
+   },
+   {
+    "tag": "replace",
+    "old": "11 13",
+    "new": "5 9",
+    "ctx": "1.1.0 (§26 a §30), … — [...] MOVE doc/knowledge-base/research/thyrox-analysis.rst CONVERT Misma responsabilidad (1.3.0"
+   },
+   {
+    "tag": "replace",
+    "old": "CONVERT",
+    "new": "CONVERTED",
+    "ctx": "… — 11 13 MOVE doc/knowledge-base/research/thyrox-analysis.rst [...] Misma responsabilidad (1.3.0 §72): mismo directorio"
+   },
+   {
+    "tag": "replace",
+    "old": "knowledge-base/research/vlc-android-android-17.md",
+    "new": "knowledge-base/research/vlc-android-android-17.rst",
+    "ctx": "con -W ; enlaces del verificador [...] Identificar los flujos de vlc-android que"
+   },
+   {
+    "tag": "replace",
+    "old": "Markdown",
+    "new": "reStructuredText",
+    "ctx": "la evidencia de cada … Canónica [...] Análisis estático del 2026-11-26, cualificado el"
+   },
+   {
+    "tag": "replace",
+    "old": "5 9",
+    "new": "4 8",
+    "ctx": "2026-11-27 (instrucción ehangor 1.1.0, … — [...] MOVE doc/knowledge-base/research/vlc-android-android-17.rst CONVERT Misma responsabilidad (1.3.0"
+   },
+   {
+    "tag": "replace",
+    "old": "CONVERT",
+    "new": "CONVERTED",
+    "ctx": "… — 5 9 MOVE doc/knowledge-base/research/vlc-android-android-17.rst [...] Misma responsabilidad (1.3.0 §72): mismo directorio"
+   },
+   {
+    "tag": "replace",
+    "old": "knowledge-base/traceability/semantic-relations.md",
+    "new": "knowledge-base/traceability/semantic-relations.rst",
+    "ctx": "con -W ; enlaces del verificador [...] Definir las relaciones entre artefactos, su"
+   },
+   {
+    "tag": "replace",
+    "old": "Markdown",
+    "new": "reStructuredText",
+    "ctx": "declaran y verifican en ehangor. Canónica [...] Vigente desde la instrucción ehangor 1.0.0"
+   },
+   {
+    "tag": "replace",
+    "old": "13 12",
+    "new": "11 7",
+    "ctx": "las relaciones de la … — [...] MOVE doc/knowledge-base/traceability/semantic-relations.rst CONVERT Misma responsabilidad (1.3.0"
+   },
+   {
+    "tag": "replace",
+    "old": "CONVERT",
+    "new": "CONVERTED",
+    "ctx": "… — 13 12 MOVE doc/knowledge-base/traceability/semantic-relations.rst [...] Misma responsabilidad (1.3.0 §72): mismo directorio"
+   },
+   {
+    "tag": "replace",
+    "old": "10",
+    "new": "9",
+    "ctx": "No declarado en la cabecera — [...] 14 MOVE doc/product/vision.rst CONVERT Misma responsabilidad"
+   },
+   {
+    "tag": "replace",
+    "old": "5",
+    "new": "4",
+    "ctx": "(§6, §26 a §33), 2026-11-28. — [...] 3 MOVE doc/project-management/agent-coordination.rst CONVERT Misma responsabilidad"
+   },
+   {
+    "tag": "replace",
+    "old": "63",
+    "new": "56",
+    "ctx": "Canónica Markdown Autoridad persistente — 11 [...] MOVE doc/project-management/compliance-matrix.rst CONVERT Misma responsabilidad (1.3.0"
+   },
+   {
+    "tag": "replace",
+    "old": "33",
+    "new": "30",
+    "ctx": "en la 1.1.0 … — 10 [...] MOVE doc/project-management/continuity-plan.rst CONVERT Misma responsabilidad (1.3.0"
+   },
+   {
+    "tag": "replace",
+    "old": "14",
+    "new": "13",
+    "ctx": "del proyecto Canónica Markdown Vigente — [...] 8 MOVE doc/project-management/governance.rst CONVERT Misma responsabilidad"
+   },
+   {
+    "tag": "replace",
+    "old": "19",
+    "new": "18",
+    "ctx": "publicación de esa … — 4 [...] MOVE doc/project-management/succession/final-report.rst CONVERT Registro histórico propio:"
+   },
+   {
+    "tag": "replace",
+    "old": "5",
+    "new": "4",
+    "ctx": "declarado en la cabecera — 6 [...] MOVE doc/quality/experiments/android-17-absence-searches.rst CONVERT Informe de evidencia"
+   },
+   {
+    "tag": "replace",
+    "old": "4",
+    "new": "3",
+    "ctx": "No declarado en la cabecera — [...] 0 MOVE doc/quality/experiments/closure-1-1-1-checks.json NONE Evidencia estructurada:"
+   },
+   {
+    "tag": "replace",
+    "old": "3",
+    "new": "2",
+    "ctx": "No declarado en la cabecera — [...] 0 MOVE doc/quality/experiments/t33-windows-results-f3e041a.json NONE Evidencia estructurada:"
+   },
+   {
+    "tag": "replace",
+    "old": "18 12",
+    "new": "13 9",
+    "ctx": "(§76 a §80) con … — [...] MOVE doc/quality/verification-model.rst CONVERT Misma responsabilidad (1.3.0"
+   },
+   {
+    "tag": "replace",
+    "old": "3",
+    "new": "2",
+    "ctx": "partir de la … — 7 [...] MOVE doc/requirements/business-requirements.rst CONVERT Misma responsabilidad (1.3.0"
+   },
+   {
+    "tag": "replace",
+    "old": "15 11",
+    "new": "12 6",
+    "ctx": "(2026-11-27); cualificación preliminar del … tests/tools/requirements/test_markdown_rst_equivalence.py [...] MOVE doc/requirements/functional-requirements.rst CONVERT Misma responsabilidad (1.3.0"
+   },
+   {
+    "tag": "replace",
+    "old": "51",
+    "new": "49",
+    "ctx": "No declarado en la cabecera — [...] 17 MOVE doc/requirements/requirements-analysis.rst CONVERT Misma responsabilidad"
+   },
+   {
+    "tag": "replace",
+    "old": "15",
+    "new": "13",
+    "ctx": "1.0.0 (2026-11-27), pendiente de … — [...] 4 MOVE doc/requirements/requirements-classification.rst CONVERT Misma responsabilidad"
+   },
+   {
+    "tag": "replace",
+    "old": "17 37",
+    "new": "13 34",
+    "ctx": "1.0.0 (§35, §54 a §57) — [...] MOVE doc/requirements/traceability.rst CONVERT Misma responsabilidad (1.3.0"
+   }
+  ],
+  "tables": [
+   4,
+   4
+  ],
+  "table_diff": [
+   {
+    "table": 3,
+    "old_rows": 261,
+    "new_rows": 261,
+    "cells_old": [
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14
+    ],
+    "cells_new": [
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14
+    ],
+    "first_diff": [
+     5,
+     [
+      "analysis/domain-model.md",
+      "Los conceptos del dominio de ehangor y sus relaciones, sin atributos técnicos, tipos ni tablas.",
+      "Canónica",
+      "Markdown",
+      "Nuevo en la instrucción ehangor 1.0.0 (§42)",
+      "—",
+      "8",
+      "5",
+      "MOVE",
+      "doc/analysis/domain-model.rst",
+      "CONVERT",
+      "Misma responsabilidad (1.3.0 §72): mismo directorio bajo doc/ ; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)",
+      "—",
+      "Construcción con -W ; enlaces del verificador"
+     ],
+     [
+      "analysis/domain-model.md",
+      "Los conceptos del dominio de ehangor y sus relaciones, sin atributos técnicos, tipos ni tablas.",
+      "Canónica",
+      "Markdown",
+      "Nuevo en la instrucción ehangor 1.0.0 (§42)",
+      "—",
+      "8",
+      "4",
+      "MOVE",
+      "doc/analysis/domain-model.rst",
+      "CONVERT",
+      "Misma responsabilidad (1.3.0 §72): mismo directorio bajo doc/ ; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)",
+      "—",
+      "Construcción con -W ; enlaces del verificador"
+     ]
+    ]
+   }
+  ],
+  "lists_equal": true,
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "code",
+     "CONVERT"
+    ],
+    [
+     "code",
+     "CONVERT"
+    ],
+    [
+     "code",
+     "CONVERT"
+    ],
+    [
+     "code",
+     "CONVERT"
+    ],
+    [
+     "code",
+     "CONVERT"
+    ],
+    [
+     "code",
+     "CONVERT"
+    ],
+    [
+     "code",
+     "CONVERT"
+    ],
+    [
+     "code",
+     "CONVERT"
+    ],
+    [
+     "code",
+     "CONVERT"
+    ],
+    [
+     "code",
+     "CONVERT"
+    ],
+    [
+     "code",
+     "CONVERT"
+    ],
+    [
+     "code",
+     "CONVERT"
+    ],
+    [
+     "code",
+     "CONVERT"
+    ],
+    [
+     "code",
+     "CONVERT"
+    ],
+    [
+     "code",
+     "CONVERT"
+    ],
+    [
+     "code",
+     "CONVERT"
+    ],
+    [
+     "code",
+     "CONVERT"
+    ],
+    [
+     "code",
+     "CONVERT"
+    ],
+    [
+     "code",
+     "tests/tools/documentation/test_convert_markdown.py"
+    ],
+    [
+     "code",
+     "knowledge-base/foundations/business-rules.md"
+    ],
+    [
+     "code",
+     "knowledge-base/foundations/process-and-value.md"
+    ],
+    [
+     "code",
+     "knowledge-base/foundations/requirements-hierarchy.md"
+    ],
+    [
+     "code",
+     "knowledge-base/index.md"
+    ],
+    [
+     "code",
+     "knowledge-base/methodology/external-research.md"
+    ],
+    [
+     "code",
+     "knowledge-base/methodology/framework-integration.md"
+    ],
+    [
+     "code",
+     "knowledge-base/methodology/grapple.md"
+    ],
+    [
+     "code",
+     "knowledge-base/methodology/work-product-model.md"
+    ],
+    [
+     "code",
+     "knowledge-base/references/index.md"
+    ],
+    [
+     "code",
+     "knowledge-base/research/applicability-matrix.md"
+    ],
+    [
+     "code",
+     "knowledge-base/research/kaupamex-analysis.md"
+    ],
+    [
+     "code",
+     "tools/research/reference_inventory.py"
+    ],
+    [
+     "code",
+     "knowledge-base/research/kaupamex-inventory.md"
+    ],
+    [
+     "code",
+     "knowledge-base/research/libvlcsharp-android-17.md"
+    ],
+    [
+     "code",
+     "knowledge-base/research/reference-inventory.md"
+    ],
+    [
+     "code",
+     "knowledge-base/research/sphinx-analysis.md"
+    ],
+    [
+     "code",
+     "knowledge-base/research/thyrox-analysis.md"
+    ],
+    [
+     "code",
+     "knowledge-base/research/vlc-android-android-17.md"
+    ],
+    [
+     "code",
+     "knowledge-base/traceability/semantic-relations.md"
+    ]
+   ],
+   "added": [
+    [
+     "code",
+     "knowledge-base/foundations/business-rules.rst"
+    ],
+    [
+     "code",
+     "CONVERTED"
+    ],
+    [
+     "code",
+     "CONVERTED"
+    ],
+    [
+     "code",
+     "CONVERTED"
+    ],
+    [
+     "code",
+     "CONVERTED"
+    ],
+    [
+     "code",
+     "CONVERTED"
+    ],
+    [
+     "code",
+     "CONVERTED"
+    ],
+    [
+     "code",
+     "CONVERTED"
+    ],
+    [
+     "code",
+     "CONVERTED"
+    ],
+    [
+     "code",
+     "CONVERTED"
+    ],
+    [
+     "code",
+     "CONVERTED"
+    ],
+    [
+     "code",
+     "CONVERTED"
+    ],
+    [
+     "code",
+     "CONVERTED"
+    ],
+    [
+     "code",
+     "CONVERTED"
+    ],
+    [
+     "code",
+     "CONVERTED"
+    ],
+    [
+     "code",
+     "CONVERTED"
+    ],
+    [
+     "code",
+     "CONVERTED"
+    ],
+    [
+     "code",
+     "CONVERTED"
+    ],
+    [
+     "code",
+     "CONVERTED"
+    ],
+    [
+     "code",
+     "knowledge-base/foundations/process-and-value.rst"
+    ],
+    [
+     "code",
+     "knowledge-base/foundations/requirements-hierarchy.rst"
+    ],
+    [
+     "code",
+     "knowledge-base/index.rst"
+    ],
+    [
+     "code",
+     "knowledge-base/methodology/external-research.rst"
+    ],
+    [
+     "code",
+     "knowledge-base/methodology/framework-integration.rst"
+    ],
+    [
+     "code",
+     "knowledge-base/methodology/grapple.rst"
+    ],
+    [
+     "code",
+     "knowledge-base/methodology/work-product-model.rst"
+    ],
+    [
+     "code",
+     "knowledge-base/references/index.rst"
+    ],
+    [
+     "code",
+     "knowledge-base/research/applicability-matrix.rst"
+    ],
+    [
+     "code",
+     "knowledge-base/research/kaupamex-analysis.rst"
+    ],
+    [
+     "code",
+     "knowledge-base/research/kaupamex-inventory.rst"
+    ],
+    [
+     "code",
+     "knowledge-base/research/libvlcsharp-android-17.rst"
+    ],
+    [
+     "code",
+     "knowledge-base/research/reference-inventory.rst"
+    ],
+    [
+     "code",
+     "knowledge-base/research/sphinx-analysis.rst"
+    ],
+    [
+     "code",
+     "knowledge-base/research/thyrox-analysis.rst"
+    ],
+    [
+     "code",
+     "knowledge-base/research/vlc-android-android-17.rst"
+    ],
+    [
+     "code",
+     "knowledge-base/traceability/semantic-relations.rst"
+    ]
+   ]
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   23,
+   23
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "engineering/documentation-strategy": {
+  "words": [
+   6797,
+   6797
+  ],
+  "word_diff": [],
+  "tables": [
+   29,
+   29
+  ],
+  "table_diff": [],
+  "lists_equal": true,
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   39,
+   39
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "index": {
+  "words": [
+   200,
+   200
+  ],
+  "word_diff": [],
+  "tables": [
+   1,
+   1
+  ],
+  "table_diff": [],
+  "lists_equal": true,
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   9,
+   9
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "product/product-roadmap": {
+  "words": [
+   680,
+   680
+  ],
+  "word_diff": [],
+  "tables": [
+   5,
+   5
+  ],
+  "table_diff": [],
+  "lists_equal": true,
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   6,
+   6
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "product/vision": {
+  "words": [
+   1457,
+   1457
+  ],
+  "word_diff": [],
+  "tables": [
+   5,
+   5
+  ],
+  "table_diff": [],
+  "lists_equal": true,
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   20,
+   20
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "project-management/agent-coordination": {
+  "words": [
+   1457,
+   1457
+  ],
+  "word_diff": [],
+  "tables": [
+   2,
+   2
+  ],
+  "table_diff": [],
+  "lists_equal": true,
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   4,
+   4
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "project-management/compliance-matrix": {
+  "words": [
+   32666,
+   32666
+  ],
+  "word_diff": [],
+  "tables": [
+   19,
+   19
+  ],
+  "table_diff": [],
+  "lists_equal": true,
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   483,
+   483
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "project-management/continuity-plan": {
+  "words": [
+   3481,
+   3481
+  ],
+  "word_diff": [],
+  "tables": [
+   11,
+   11
+  ],
+  "table_diff": [],
+  "lists_equal": true,
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   66,
+   66
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "project-management/execution-register": {
+  "words": [
+   5788,
+   5788
+  ],
+  "word_diff": [],
+  "tables": [
+   20,
+   20
+  ],
+  "table_diff": [],
+  "lists_equal": true,
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   52,
+   52
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "project-management/governance": {
+  "words": [
+   3161,
+   3161
+  ],
+  "word_diff": [],
+  "tables": [
+   18,
+   18
+  ],
+  "table_diff": [],
+  "lists_equal": true,
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   17,
+   17
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "project-management/succession/final-report": {
+  "words": [
+   2286,
+   2286
+  ],
+  "word_diff": [],
+  "tables": [
+   4,
+   4
+  ],
+  "table_diff": [],
+  "lists_equal": true,
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   25,
+   25
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "quality/experiments/android-17-absence-searches": {
+  "words": [
+   766,
+   766
+  ],
+  "word_diff": [],
+  "tables": [
+   2,
+   2
+  ],
+  "table_diff": [],
+  "lists_equal": true,
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   5,
+   5
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "quality/verification-model": {
+  "words": [
+   7277,
+   7277
+  ],
+  "word_diff": [],
+  "tables": [
+   22,
+   22
+  ],
+  "table_diff": [],
+  "lists_equal": true,
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   23,
+   23
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "requirements/business-requirements": {
+  "words": [
+   525,
+   525
+  ],
+  "word_diff": [],
+  "tables": [
+   2,
+   2
+  ],
+  "table_diff": [],
+  "lists_equal": true,
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   3,
+   3
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "requirements/business-rules": {
+  "words": [
+   5210,
+   5210
+  ],
+  "word_diff": [],
+  "tables": [
+   5,
+   5
+  ],
+  "table_diff": [],
+  "lists_equal": true,
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   10,
+   10
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "requirements/functional-requirements": {
+  "words": [
+   8973,
+   8973
+  ],
+  "word_diff": [],
+  "tables": [
+   17,
+   17
+  ],
+  "table_diff": [],
+  "lists_equal": true,
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   27,
+   27
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "requirements/index": {
+  "words": [
+   279,
+   279
+  ],
+  "word_diff": [],
+  "tables": [
+   0,
+   0
+  ],
+  "table_diff": [],
+  "lists_equal": true,
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   51,
+   51
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "requirements/requirements-analysis": {
+  "words": [
+   30741,
+   30741
+  ],
+  "word_diff": [],
+  "tables": [
+   81,
+   81
+  ],
+  "table_diff": [],
+  "lists_equal": true,
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   41,
+   41
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "requirements/requirements-classification": {
+  "words": [
+   1413,
+   1413
+  ],
+  "word_diff": [],
+  "tables": [
+   2,
+   2
+  ],
+  "table_diff": [],
+  "lists_equal": true,
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   4,
+   4
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "requirements/traceability": {
+  "words": [
+   3187,
+   3187
+  ],
+  "word_diff": [],
+  "tables": [
+   5,
+   5
+  ],
+  "table_diff": [],
+  "lists_equal": true,
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   57,
+   57
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ }
+}

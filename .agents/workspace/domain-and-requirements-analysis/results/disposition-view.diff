@@ -1,0 +1,51 @@
+diff --git a/doc/engineering/document-disposition.rst b/doc/engineering/document-disposition.rst
+index 91f93db..e6183bd 100644
+--- a/doc/engineering/document-disposition.rst
++++ b/doc/engineering/document-disposition.rst
+@@ -218,8 +218,8 @@ Archivos: **292**.
+      - reStructuredText
+      - Consolidado en la instrucción ehangor 1.0.0 (§41)
+      - —
+-     - 23
+-     - 5
++     - 24
++     - 6
+      - ``MOVE``
+      - ``doc/analysis/capabilities.rst``
+      - ``CONVERTED``
+@@ -625,7 +625,7 @@ Archivos: **292**.
+      - Nuevo en la instrucción ehangor 1.4.0 (§88–§91): definiciones nuevas propuestas; el vocabulario de diseño conserva sus 144 términos
+      - —
+      - 7
+-     - 8
++     - 9
+      - ``PRESERVE``
+      - ``doc/analysis/domain-dictionary.rst``
+      - ``NONE``
+@@ -639,7 +639,7 @@ Archivos: **292**.
+      - Nuevo en la instrucción ehangor 1.0.0 (§42)
+      - —
+      - 18
+-     - 7
++     - 8
+      - ``MOVE``
+      - ``doc/analysis/domain-model.rst``
+      - ``CONVERTED``
+@@ -2178,7 +2178,7 @@ Archivos: **292**.
+      - reStructuredText
+      - Nuevo en la instrucción ehangor 1.4.1 (§61–§68, §128, §53): análisis estático del 2026-11-29, sin ejecución
+      - —
+-     - 7
++     - 8
+      - 8
+      - ``PRESERVE``
+      - ``doc/knowledge-base/research/local-ai-applications-analysis.rst``
+@@ -3438,7 +3438,7 @@ Archivos: **292**.
+      - reStructuredText
+      - Establecida en la instrucción ehangor 1.0.0 (§35, §54 a §57)
+      - ``tests/tools/requirements/test_rst_fixture_representation.py``
+-     - 10
++     - 11
+      - 30
+      - ``MOVE``
+      - ``doc/requirements/traceability.rst``

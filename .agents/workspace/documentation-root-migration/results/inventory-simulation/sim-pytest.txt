@@ -1,0 +1,70 @@
+population                total     passed     failed      error    skipped deselected
+FAILED tests/tools/documentation/test_document_disposition.py::test_a_complete_matrix_passes_and_measures_references
+FAILED tests/tools/documentation/test_document_disposition.py::test_a_missing_document_fails
+FAILED tests/tools/documentation/test_document_disposition.py::test_an_unknown_disposition_fails
+FAILED tests/tools/documentation/test_document_disposition.py::test_a_move_without_target_fails
+FAILED tests/tools/documentation/test_document_disposition.py::test_a_deferred_document_needs_no_target
+FAILED tests/tools/documentation/test_document_disposition.py::test_another_documentation_root_is_measured
+FAILED tests/tools/documentation/test_document_disposition.py::test_the_matrix_is_written_in_rst_with_the_same_content
+FAILED tests/tools/requirements/test_markdown_rst_equivalence.py::test_the_real_documentation_is_read_without_losing_any_item
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_a_coherent_model_passes
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_the_generated_matrix_counts_flows_by_state
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_an_undefined_identifier_fails[BR-07]
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_an_undefined_identifier_fails[SUP-X09]
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_an_undefined_identifier_fails[D-9]
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_an_undefined_identifier_fails[R-55]
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_an_undefined_identifier_fails[UC-44]
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_an_undefined_identifier_fails[FR-01.9]
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_audit_findings_are_not_taken_for_decisions
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_an_outdated_matrix_fails_until_it_is_regenerated
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_a_flow_without_a_mark_fails
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_the_design_tables_cover_each_accepted_use_case_with_known_states[change0-uc-realization lacks UC-01]
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_the_design_tables_cover_each_accepted_use_case_with_known_states[change1-UC-01 has unknown design state 'Casi']
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_the_design_tables_cover_each_accepted_use_case_with_known_states[change2-UC-01 has unknown Android state 'Quiz\xe1']
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_the_design_tables_cover_each_accepted_use_case_with_known_states[change3-platform-applicability repeats UC-01]
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_the_design_tables_cover_each_accepted_use_case_with_known_states[change4-uc-realization has UC-44, which is not an accepted or candidate use case]
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_the_design_tables_cover_each_accepted_use_case_with_known_states[change5-missing platform-applicability markers]
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_available_on_windows_requires_automated_tests
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_the_e3_plan_covers_each_pending_flow_once_with_acyclic_units[change0-messages0]
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_the_e3_plan_covers_each_pending_flow_once_with_acyclic_units[change1-messages1]
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_the_e3_plan_covers_each_pending_flow_once_with_acyclic_units[change2-messages2]
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_the_e3_plan_covers_each_pending_flow_once_with_acyclic_units[change3-messages3]
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_the_e3_plan_covers_each_pending_flow_once_with_acyclic_units[change4-messages4]
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_the_e3_plan_covers_each_pending_flow_once_with_acyclic_units[change5-messages5]
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_a_pending_rule_or_requirement_needs_a_strategy_in_the_plan
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_a_proposed_flow_is_planned_as_a_candidate
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_each_planning_state_needs_its_justification[| UC-01 | E1 | U2 | Quiz\xe1 | E3 |-UC-01 has unknown planning state 'Quiz\xe1']
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_each_planning_state_needs_its_justification[| UC-01 | E1 | U9 | Planificado | E3 |-UC-01 is Planificado with unknown unit U9]
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_each_planning_state_needs_its_justification[| UC-01 | E1 | U2 | Futuro | H5 |-UC-01 is Futuro but names unit U2]
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_each_planning_state_needs_its_justification[| UC-01 | E1 | \u2014 | Futuro | m\xe1s tarde |-UC-01 is Futuro without a roadmap horizon]
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_each_planning_state_needs_its_justification[| UC-01 | E1 | \u2014 | Futuro | H9 |-UC-01 is Futuro without a roadmap horizon]
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_each_planning_state_needs_its_justification[| UC-01 | E1 | \u2014 | Candidato | H5 |-UC-01 E1 is approved and cannot be Candidato]
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_each_planning_state_needs_its_justification[| UC-01 | E1 | U2 | Bloqueado | D-1 |-UC-01 is Bloqueado without a pending decision]
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_each_planning_state_needs_its_justification[| UC-01 | E1 | \u2014 | No aplicable | \u2014 |-UC-01 is No aplicable without a reason]
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_future_and_blocked_flows_are_valid_with_their_justification
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_a_candidate_use_case_is_planned_as_a_proposal_and_designed_as_a_candidate
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_a_proposal_is_not_mixed_with_approved_requirements
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_the_decision_register_lists_each_decision_once_with_a_known_state[-D-1 is not registered]
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_the_decision_register_lists_each_decision_once_with_a_known_state[| D-1 | Algo | Requisitos | Aprobada |\n| D-1 | Algo | Requisitos | Aprobada |-D-1 is registered twice]
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_the_decision_register_lists_each_decision_once_with_a_known_state[| D-1 | Algo | Requisitos | Aprobada |\n| D-9 | Otra | Requisitos | Aprobada |-D-9 is not a defined decision]
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_the_decision_register_lists_each_decision_once_with_a_known_state[| D-1 | Algo | Requisitos | Quiz\xe1 |-D-1 has unknown state 'Quiz\xe1']
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_a_missing_decision_register_fails
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_a_business_rule_defined_twice_fails
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_a_retired_version_of_a_rule_is_not_a_duplicate
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_a_supplementary_requirement_defined_twice_fails
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_two_specifications_with_the_same_number_fail
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_an_empty_use_case_population_is_refused
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_a_missing_use_case_model_is_refused
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_the_refusal_disappears_when_the_population_exists
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_fr_are_derived_only_from_steps_of_the_system
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_a_cited_fr_must_exist
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_an_outdated_fr_catalog_fails_until_it_is_regenerated
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_a_fr_catalog_without_markers_fails
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_the_traceability_matrix_relates_each_use_case
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_a_use_case_without_capability_fails
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_an_outdated_traceability_matrix_fails
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_the_model_is_verified_under_the_configured_documentation_root[docs/source]
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_the_model_is_verified_under_the_configured_documentation_root[doc]
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_a_documentation_root_that_does_not_exist_is_refused
+ERROR tests/tools/requirements/test_check_requirements_model.py::test_generated_sections_are_written_under_the_configured_root
+8 failed, 948 passed, 2 skipped, 15 deselected, 60 errors in 183.17s (0:03:03)

@@ -45,3 +45,24 @@ SHA-256), aunque no sigan *kebab-case*.
 - `/tmp/audit141-scripts (rows.json, m.diff, m3.rst, gates*.log)` — SUPERSEDED: Salida del guion conservado, diferencias y copia de la matriz
 
 Procedencia completa, referencias, dependencias y condiciones: `manifest.json`.
+
+## Segunda pasada de recuperación
+
+Auditorías de la 1.2.1 (auditoría inicial, QA final y dos reauditorías), sus registros de run_checks citados y las entradas del control de anulación de remolques.
+
+Procedencia: `/tmp/ev121`, `/tmp/reqa2-tools`.
+
+| Ruta | Papel | SHA-256 | Origen |
+|---|---|---|---|
+| `findings/audit-initial-267451a.md` | finding | `fdc64b8f1e55…` | `ev121/audit-findings.md` |
+| `findings/reaudit-second-0b4fdbf.md` | finding | `dd3e8177a8b1…` | `ev121/reqa2-findings.md` |
+| `results/qa-checks.json` | result | `3cc4237eabf0…` | `ev121/qa-checks.json` |
+| `findings/reaudit-fd96e7e.md` | finding | `213435cfc009…` | `ev121/reqa-findings.md` |
+| `results/qa-checks-formatfix.json` | result | `bca2e6da9ec2…` | `ev121/qa-checks-formatfix.json` |
+| `results/reqa2-checks.json` | result | `bae6087086ab…` | `ev121/reqa2-checks.json` |
+| `findings/qa-final-982765d.md` | finding | `19a0445fe06f…` | `ev121/qa-findings.md` |
+| `results/reqa-checks.json` | result | `198f5c135884…` | `ev121/reqa-checks.json` |
+| `configuration/probe` | configuration | `975313869f61…` | `reqa2-tools/probe` |
+| `configuration/probe2` | configuration | `032e50828fe9…` | `reqa2-tools/probe2` |
+
+Disposición del resto de esos directorios: `recovery-inventory/inventory.tsv`.

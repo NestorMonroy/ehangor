@@ -1,0 +1,1741 @@
+{
+ "project-management/agent-coordination": {
+  "words": [
+   1457,
+   1460
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "Coordinación de agentes [...] fijar cuándo y cómo puede el"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "cómo se integra y se verifica. [...] procedimiento vigente desde la instrucción ehangor"
+   },
+   {
+    "tag": "replace",
+    "old": "Autoridad:",
+    "new": "Autoridad :",
+    "ctx": "en el registro de ejecuciones . [...] el Responsable. La autorización es una"
+   }
+  ],
+  "tables": [
+   2,
+   2
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     3,
+     "Responsabilidad: fijar cuándo y cómo pue"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "strong",
+     "Autoridad:"
+    ]
+   ],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   4,
+   4
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "project-management/compliance-matrix": {
+  "words": [
+   32666,
+   32670
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "Matriz de cumplimiento [...] reconciliar, obligación por obligación, el cumplimiento"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "ellas el estado de cada ámbito. [...] autoridad persistente. Creada en la instrucción"
+   },
+   {
+    "tag": "replace",
+    "old": "obligaciones:",
+    "new": "obligaciones :",
+    "ctx": "de ejecuciones, RUN-1.2.1). Procedencia de las [...] el texto de cada instrucción entregado"
+   },
+   {
+    "tag": "replace",
+    "old": "Verificación:",
+    "new": "Verificación :",
+    "ctx": "registra; la matriz cita esa fuente. [...] tools/governance/check_compliance.py , que lee esta matriz"
+   }
+  ],
+  "tables": [
+   19,
+   19
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     4,
+     "Responsabilidad: reconciliar, obligación"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "strong",
+     "Procedencia de las obligaciones:"
+    ],
+    [
+     "strong",
+     "Verificación:"
+    ]
+   ],
+   "added": [
+    [
+     "code",
+     "Registro de cierre"
+    ],
+    [
+     "code",
+     "clon limpio"
+    ],
+    [
+     "code",
+     "clon limpio"
+    ]
+   ]
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   483,
+   483
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "project-management/continuity-plan": {
+  "words": [
+   3481,
+   3483
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "Plan de continuidad [...] preservar la planificación y el trabajo"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "proponer la siguiente fase sin iniciarla. [...] establecido en la instrucción ehangor 1.0.0"
+   }
+  ],
+  "tables": [
+   11,
+   11
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     2,
+     "Responsabilidad: preservar la planificac"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "em",
+     "Resuelta por la 1.2.0, §18: Thyrox no será dependencia; los mecanismos se resuelven con soluciones propias ( Thyrox, §13 )."
+    ],
+    [
+     "em",
+     "(1.3.0, §50: la reorganización física y la transición a RST quedan autorizadas por la instrucción; la cabecera de la gestión de configuración ya no lo impide, DN-01 .)"
+    ]
+   ],
+   "added": [
+    [
+     "em",
+     "Resuelta por la 1.2.0, §18: Thyrox no será dependencia; los mecanismos se resuelven con soluciones propias ("
+    ],
+    [
+     "em",
+     ")."
+    ],
+    [
+     "em",
+     "(1.3.0, §50: la reorganización física y la transición a RST quedan autorizadas por la instrucción; la cabecera de la gestión de configuración ya no lo impide,"
+    ],
+    [
+     "em",
+     ".)"
+    ]
+   ]
+  },
+  "strong_links": {
+   "lost": [
+    [
+     "em",
+     "Resuelta por la 1.2.0, §18: Thyrox no será dependencia; los mecanismos se resuelven con soluciones propias ( Thyrox, §13 )."
+    ],
+    [
+     "em",
+     "(1.3.0, §50: la reorganización física y la transición a RST quedan autorizadas por la instrucción; la cabecera de la gestión de configuración ya no lo impide, DN-01 .)"
+    ]
+   ],
+   "added": []
+  },
+  "links": [
+   66,
+   66
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "project-management/evaluation-guide-e1": {
+  "words": [
+   1422,
+   1425
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Rol:",
+    "new": "Rol :",
+    "ctx": "evaluación de E1 en Windows (T19) [...] Evaluador en Windows ( caso de"
+   },
+   {
+    "tag": "replace",
+    "old": "Criterios:",
+    "new": "Criterios :",
+    "ctx": "Windows ( caso de desarrollo ). [...] sección 5 del plan de la"
+   },
+   {
+    "tag": "replace",
+    "old": "estimada:",
+    "new": "estimada :",
+    "ctx": "de la iteración E1 . Duración [...] una hora, la mayor parte en"
+   }
+  ],
+  "tables": [
+   3,
+   3
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     3,
+     "Rol: Evaluador en Windows ( caso de desa"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Rol:"
+    ],
+    [
+     "strong",
+     "Criterios:"
+    ],
+    [
+     "strong",
+     "Duración estimada:"
+    ]
+   ],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   5,
+   5
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "project-management/execution-register": {
+  "words": [
+   5788,
+   5790
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "Registro de ejecuciones [...] identificar cada ejecución de una instrucción"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "un cambio posterior a la verificación. [...] autoridad persistente desde la instrucción ehangor"
+   },
+   {
+    "tag": "replace",
+    "old": "datos:",
+    "new": "datos :",
+    "ctx": "a crear (§6). Fuentes de los [...] git log , git show ,"
+   },
+   {
+    "tag": "replace",
+    "old": "E .",
+    "new": "E.",
+    "ctx": "commit para documentar la verificación de [...] Sus códigos de salida van en"
+   }
+  ],
+  "tables": [
+   20,
+   20
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     3,
+     "Responsabilidad: identificar cada ejecuc"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "strong",
+     "Fuentes de los datos:"
+    ],
+    [
+     "code",
+     "E"
+    ],
+    [
+     "strong",
+     "No se crea otro commit para documentar la verificación de E ."
+    ]
+   ],
+   "added": [
+    [
+     "strong",
+     "No se crea otro commit para documentar la verificación de E."
+    ]
+   ]
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   52,
+   52
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "project-management/governance": {
+  "words": [
+   3161,
+   3165
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Versión:",
+    "new": "Versión :",
+    "ctx": "Gobierno del proyecto [...] 1.0 (instrucción 2.6.0, 2026-11-26). Fecha: 2026-11-26"
+   },
+   {
+    "tag": "replace",
+    "old": "Fecha:",
+    "new": "Fecha :",
+    "ctx": "proyecto Versión: 1.0 (instrucción 2.6.0, 2026-11-26). [...] 2026-11-26 Revisión: al cerrar cada iteración"
+   },
+   {
+    "tag": "replace",
+    "old": "Revisión:",
+    "new": "Revisión :",
+    "ctx": "1.0 (instrucción 2.6.0, 2026-11-26). Fecha: 2026-11-26 [...] al cerrar cada iteración y ante"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "ante cada cambio de línea base. [...] vigente. Describe cómo se gobierna el"
+   }
+  ],
+  "tables": [
+   18,
+   18
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     4,
+     "Versión: 1.0 (instrucción 2.6.0, 2026-11"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Versión:"
+    ],
+    [
+     "strong",
+     "Fecha:"
+    ],
+    [
+     "strong",
+     "Revisión:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ]
+   ],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   17,
+   17
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "project-management/index": {
+  "words": [
+   138,
+   138
+  ],
+  "word_diff": [],
+  "tables": [
+   0,
+   0
+  ],
+  "table_diff": [],
+  "lists_equal": true,
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   16,
+   16
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "project-management/iteration-plan-e1": {
+  "words": [
+   1779,
+   1784
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "RUP:",
+    "new": "RUP :",
+    "ctx": "de iteración E1: esqueleto ejecutable Fase [...] Elaboración Iteración: E1 de 2 (la"
+   },
+   {
+    "tag": "replace",
+    "old": "Iteración:",
+    "new": "Iteración :",
+    "ctx": "E1: esqueleto ejecutable Fase RUP: Elaboración [...] E1 de 2 (la Elaboración se"
+   },
+   {
+    "tag": "replace",
+    "old": "Inicio:",
+    "new": "Inicio :",
+    "ctx": "acortó al pasar UC-04 a E2) [...] al crear el repositorio (T01) Duración:"
+   },
+   {
+    "tag": "replace",
+    "old": "Duración:",
+    "new": "Duración :",
+    "ctx": "Inicio: al crear el repositorio (T01) [...] delimitada por alcance: la iteración se"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "( caso de desarrollo, §5 ) [...] cerrada el 2026-11-23, con el criterio"
+   }
+  ],
+  "tables": [
+   10,
+   10
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     5,
+     "Fase RUP: Elaboración"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Fase RUP:"
+    ],
+    [
+     "strong",
+     "Iteración:"
+    ],
+    [
+     "strong",
+     "Inicio:"
+    ],
+    [
+     "strong",
+     "Duración:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ]
+   ],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   15,
+   15
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "project-management/iteration-plan-e2": {
+  "words": [
+   5828,
+   5833
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "RUP:",
+    "new": "RUP :",
+    "ctx": "E2: playlists, recuperación y cancelación Fase [...] Elaboración Iteración: E2 de 2 (cierra"
+   },
+   {
+    "tag": "replace",
+    "old": "Iteración:",
+    "new": "Iteración :",
+    "ctx": "recuperación y cancelación Fase RUP: Elaboración [...] E2 de 2 (cierra la Elaboración;"
+   },
+   {
+    "tag": "replace",
+    "old": "Inicio:",
+    "new": "Inicio :",
+    "ctx": "la evaluación deja riesgos sin neutralizar) [...] al integrar este plan en main"
+   },
+   {
+    "tag": "replace",
+    "old": "Duración:",
+    "new": "Duración :",
+    "ctx": "al integrar este plan en main [...] delimitada por alcance: la iteración se"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "( caso de desarrollo, §5 ) [...] en curso (enfoque híbrido, ADR-0022 )"
+   }
+  ],
+  "tables": [
+   25,
+   25
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     5,
+     "Fase RUP: Elaboración"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Fase RUP:"
+    ],
+    [
+     "strong",
+     "Iteración:"
+    ],
+    [
+     "strong",
+     "Inicio:"
+    ],
+    [
+     "strong",
+     "Duración:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ]
+   ],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   39,
+   39
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "project-management/iteration-plan-e3": {
+  "words": [
+   5530,
+   5533
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "Plan de la iteración E3 [...] Planificada; ejecución no autorizada. E3 empieza"
+   },
+   {
+    "tag": "replace",
+    "old": "Fecha:",
+    "new": "Fecha :",
+    "ctx": "contratos necesarios antes de implementar (§12). [...] 2026-11-26 Base: diseño, Parte 3 :"
+   },
+   {
+    "tag": "replace",
+    "old": "Base:",
+    "new": "Base :",
+    "ctx": "antes de implementar (§12). Fecha: 2026-11-26 [...] diseño, Parte 3 : arquitectura objetivo,"
+   },
+   {
+    "tag": "replace",
+    "old": "plan:",
+    "new": "plan :",
+    "ctx": "lista de riesgos . Verificación del [...] tools/requirements/check_requirements_model.py comprueba: que cada flujo no"
+   },
+   {
+    "tag": "replace",
+    "old": "output_path :",
+    "new": "output_path:",
+    "ctx": "con su owner token y configuración. [...] pasa a ser el output principal."
+   }
+  ],
+  "tables": [
+   27,
+   27
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     4,
+     "Estado: Planificada; ejecución no autori"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "strong",
+     "Fecha:"
+    ],
+    [
+     "strong",
+     "Base:"
+    ],
+    [
+     "strong",
+     "Verificación del plan:"
+    ],
+    [
+     "code",
+     "output_path"
+    ],
+    [
+     "strong",
+     "output_path :"
+    ]
+   ],
+   "added": [
+    [
+     "strong",
+     "output_path:"
+    ]
+   ]
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   14,
+   14
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "project-management/pre-acceptance-audit": {
+  "words": [
+   2359,
+   2364
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Fecha:",
+    "new": "Fecha :",
+    "ctx": "integral previa a la aceptación (T49) [...] 2026-11-26 Rol que la ejecuta: Agente"
+   },
+   {
+    "tag": "replace",
+    "old": "ejecuta:",
+    "new": "ejecuta :",
+    "ctx": "(T49) Fecha: 2026-11-26 Rol que la [...] Agente de implementación (entorno Linux) Base"
+   },
+   {
+    "tag": "replace",
+    "old": "auditada:",
+    "new": "auditada :",
+    "ctx": "Agente de implementación (entorno Linux) Base [...] main = origin/main = 7d54511 al"
+   },
+   {
+    "tag": "replace",
+    "old": "Instrucción:",
+    "new": "Instrucción :",
+    "ctx": "= origin/main = 7d54511 al empezar [...] «Auditoría integral de completitud…», versión 1.0.0,"
+   },
+   {
+    "tag": "replace",
+    "old": "Resultado:",
+    "new": "Resultado :",
+    "ctx": "versión 1.0.0, del Responsable del proyecto [...] IMPLEMENTATION_COMPLETE , DEVELOPMENT_VERIFICATION_PASSED , WINDOWS_VALIDATION_PENDING ,"
+   }
+  ],
+  "tables": [
+   5,
+   5
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     5,
+     "Fecha: 2026-11-26"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Fecha:"
+    ],
+    [
+     "strong",
+     "Rol que la ejecuta:"
+    ],
+    [
+     "strong",
+     "Base auditada:"
+    ],
+    [
+     "strong",
+     "Instrucción:"
+    ],
+    [
+     "strong",
+     "Resultado:"
+    ],
+    [
+     "code",
+     "READY_FOR_WINDOWS_VALIDATION"
+    ]
+   ],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   5,
+   5
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "project-management/repository-branches": {
+  "words": [
+   1220,
+   1222
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "Registro de ramas del repositorio [...] inventario vigente de las ramas de"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "de que su historia se preservó. [...] autoridad persistente desde la instrucción ehangor"
+   },
+   {
+    "tag": "replace",
+    "old": "datos:",
+    "new": "datos :",
+    "ctx": "normativa de ramas. Fuente de los [...] git fetch --prune , git ls-remote"
+   },
+   {
+    "tag": "replace",
+    "old": "develop :",
+    "new": "develop:",
+    "ctx": "activa. Integración de la 1.2.0 en [...] fast-forward de 2409ffe a dd9523de2b17a9928463b0450d578772ded92f2a (ancestro"
+   }
+  ],
+  "tables": [
+   5,
+   5
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     3,
+     "Responsabilidad: inventario vigente de l"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "strong",
+     "Fuente de los datos:"
+    ],
+    [
+     "code",
+     "develop"
+    ],
+    [
+     "strong",
+     "Integración de la 1.2.0 en develop :"
+    ]
+   ],
+   "added": [
+    [
+     "strong",
+     "Integración de la 1.2.0 en develop:"
+    ]
+   ]
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   5,
+   5
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "project-management/risk-list": {
+  "words": [
+   3812,
+   3815
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Versión:",
+    "new": "Versión :",
+    "ctx": "Lista de riesgos [...] 2.2 (2026-11-27; ehangor 1.0.0: R-03 y"
+   },
+   {
+    "tag": "replace",
+    "old": "Fecha:",
+    "new": "Fecha :",
+    "ctx": "alcance aceptado y resolución de decisiones [...] 2026-11-26 Revisión: al cerrar cada iteración"
+   },
+   {
+    "tag": "replace",
+    "old": "Revisión:",
+    "new": "Revisión :",
+    "ctx": "y resolución de decisiones Fecha: 2026-11-26 [...] al cerrar cada iteración Exposición ="
+   }
+  ],
+  "tables": [
+   2,
+   2
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     3,
+     "Versión: 2.2 (2026-11-27; ehangor 1.0.0:"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Versión:"
+    ],
+    [
+     "strong",
+     "Fecha:"
+    ],
+    [
+     "strong",
+     "Revisión:"
+    ],
+    [
+     "strong",
+     "Tratamiento en el plan de E3 :"
+    ]
+   ],
+   "added": [
+    [
+     "strong",
+     "Tratamiento en el"
+    ],
+    [
+     "strong",
+     ":"
+    ]
+   ]
+  },
+  "strong_links": {
+   "lost": [
+    [
+     "strong",
+     "Tratamiento en el plan de E3 :"
+    ]
+   ],
+   "added": []
+  },
+  "links": [
+   16,
+   16
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "project-management/succession/final-report": {
+  "words": [
+   2286,
+   2288
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "Informe final de la transición [...] informe cuantitativo (§94) y respuestas a"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "ehangor 1.0.0 (§95), con su evidencia. [...] escrito el 2026-11-27 con la línea"
+   },
+   {
+    "tag": "replace",
+    "old": "Naturaleza:",
+    "new": "Naturaleza :",
+    "ctx": "su verificación desde un clon limpio. [...] registro histórico de la ejecución de"
+   },
+   {
+    "tag": "replace",
+    "old": "vendor/ :",
+    "new": "vendor/:",
+    "ctx": "LFS, con 2 pruebas). ffmpeg sin [...] scripts.acquire_ffmpeg obtiene la build fijada de"
+   }
+  ],
+  "tables": [
+   4,
+   4
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     3,
+     "Responsabilidad: informe cuantitativo (§"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "strong",
+     "Naturaleza:"
+    ],
+    [
+     "code",
+     "vendor/"
+    ],
+    [
+     "strong",
+     "ffmpeg sin vendor/ :"
+    ]
+   ],
+   "added": [
+    [
+     "strong",
+     "ffmpeg sin vendor/:"
+    ]
+   ]
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   25,
+   25
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "project-management/succession/index": {
+  "words": [
+   206,
+   208
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "Sucesión desde queued-media-downloader [...] registrar cómo ehangor sucede al producto"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "equivalencia y resultado de la transición. [...] transición de la instrucción ehangor 1.0.0"
+   }
+  ],
+  "tables": [
+   1,
+   1
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     2,
+     "Responsabilidad: registrar cómo ehangor "
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ]
+   ],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   11,
+   11
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "project-management/succession/provenance-baseline": {
+  "words": [
+   770,
+   772
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "Línea base de procedencia [...] identificar con evidencia el estado heredado"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "o se excluyó al establecer ehangor. [...] verificada el 2026-11-26 y el 2026-11-27"
+   }
+  ],
+  "tables": [
+   5,
+   5
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     2,
+     "Responsabilidad: identificar con evidenc"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ]
+   ],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   7,
+   7
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "project-management/succession/test-equivalence": {
+  "words": [
+   1458,
+   1460
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "Equivalencia de pruebas [...] demostrar que ehangor conserva la cobertura"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "resultante, los cambios y el resultado. [...] generado el 2026-11-27 a partir de"
+   }
+  ],
+  "tables": [
+   3,
+   3
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     2,
+     "Responsabilidad: demostrar que ehangor c"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ]
+   ],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   0,
+   0
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "project-management/t42-results": {
+  "words": [
+   4111,
+   4111
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Guion:",
+    "new": "Guion :",
+    "ctx": "de resultados de la campaña T42 [...] windows-validation-campaign.md Evaluador en Windows: Responsable del"
+   },
+   {
+    "tag": "replace",
+    "old": "Windows:",
+    "new": "Windows :",
+    "ctx": "campaña T42 Guion: windows-validation-campaign.md Evaluador en [...] Responsable del proyecto Equipo: Windows 11"
+   },
+   {
+    "tag": "replace",
+    "old": "Equipo:",
+    "new": "Equipo :",
+    "ctx": "Evaluador en Windows: Responsable del proyecto [...] Windows 11 Home Single Language 10.0.26200"
+   },
+   {
+    "tag": "replace",
+    "old": "Evidencia:",
+    "new": "Evidencia :",
+    "ctx": "Python 3.12.13; git 2.53.0; git-lfs 3.7.1 [...] carpeta C:\\qmd-t42\\ del Evaluador (entregada como"
+   },
+   {
+    "tag": "replace",
+    "old": "( upstream/source/yt-dlp-gui-kannagi ):",
+    "new": "(upstream/source/yt-dlp-gui-kannagi):",
+    "ctx": "lo resuelve la GUI de referencia [...] no trata los retos de JavaScript."
+   },
+   {
+    "tag": "replace",
+    "old": "( upstream/source/yt-dlp-2026.10.26 ):",
+    "new": "(upstream/source/yt-dlp-2026.10.26):",
+    "ctx": "Qué permite yt-dlp 2026.10.26 sin actualizarse [...] la versión del script solucionador está"
+   }
+  ],
+  "tables": [
+   11,
+   11
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     4,
+     "Guion: windows-validation-campaign.md"
+    ],
+    [
+     "ul",
+     "",
+     3,
+     "Cómo lo resuelve la GUI de referencia ( "
+    ]
+   ],
+   "added": [
+    [
+     "ul",
+     "",
+     3,
+     "Cómo lo resuelve la GUI de referencia (u"
+    ]
+   ]
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Guion:"
+    ],
+    [
+     "strong",
+     "Evaluador en Windows:"
+    ],
+    [
+     "strong",
+     "Equipo:"
+    ],
+    [
+     "strong",
+     "Evidencia:"
+    ],
+    [
+     "strong",
+     "Cómo lo resuelve la GUI de referencia ( upstream/source/yt-dlp-gui-kannagi ):"
+    ],
+    [
+     "code",
+     "upstream/source/yt-dlp-gui-kannagi"
+    ],
+    [
+     "strong",
+     "Qué permite yt-dlp 2026.10.26 sin actualizarse ( upstream/source/yt-dlp-2026.10.26 ):"
+    ],
+    [
+     "code",
+     "upstream/source/yt-dlp-2026.10.26"
+    ],
+    [
+     "code",
+     "tv"
+    ],
+    [
+     "code",
+     "player_js_variant"
+    ]
+   ],
+   "added": [
+    [
+     "code",
+     "t33-windows-results-candidate-1.json"
+    ],
+    [
+     "strong",
+     "Cómo lo resuelve la GUI de referencia (upstream/source/yt-dlp-gui-kannagi):"
+    ],
+    [
+     "strong",
+     "Qué permite yt-dlp 2026.10.26 sin actualizarse (upstream/source/yt-dlp-2026.10.26):"
+    ],
+    [
+     "code",
+     "t33-windows-results-f3e041a.json"
+    ]
+   ]
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   5,
+   5
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "project-management/windows-validation-campaign": {
+  "words": [
+   3633,
+   3637
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Rol:",
+    "new": "Rol :",
+    "ctx": "la validación en Windows (campaña T42) [...] Evaluador en Windows ( caso de"
+   },
+   {
+    "tag": "replace",
+    "old": "criterios:",
+    "new": "criterios :",
+    "ctx": "caso de desarrollo ). Procedimiento y [...] plan de E2, §7 y §5"
+   },
+   {
+    "tag": "replace",
+    "old": "valida:",
+    "new": "valida :",
+    "ctx": "§7 y §5 . Qué se [...] cada escenario de la matriz de"
+   },
+   {
+    "tag": "replace",
+    "old": "estimada:",
+    "new": "estimada :",
+    "ctx": "§8 marcado Windows ⏳ . Duración [...] medio día. Versión del guion: 3.0"
+   },
+   {
+    "tag": "replace",
+    "old": "guion:",
+    "new": "guion :",
+    "ctx": "Duración estimada: medio día. Versión del [...] 3.0 (2026-11-26). Las versiones 2.x evaluaban"
+   },
+   {
+    "tag": "replace",
+    "old": "evalúa:",
+    "new": "evalúa :",
+    "ctx": "conserva en C:\\qmd-t42\\ . Qué se [...] el estado publicado de main ."
+   },
+   {
+    "tag": "replace",
+    "old": "( --playlist ,",
+    "new": "(–playlist,",
+    "ctx": "5.3 Video dentro de una lista [...] ADR-0027) uv run ehangor enqueue \"https://www.youtube.com/watch?v=<VIDEO>&list=<LISTA>\""
+   },
+   {
+    "tag": "replace",
+    "old": "--keep-waiting",
+    "new": "–keep-waiting",
+    "ctx": "(el video aparece como duplicado). 5.4 [...] y dos terminales (UC-03 A5; UC-02"
+   }
+  ],
+  "tables": [
+   4,
+   4
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     6,
+     "Rol: Evaluador en Windows ( caso de desa"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Rol:"
+    ],
+    [
+     "strong",
+     "Procedimiento y criterios:"
+    ],
+    [
+     "strong",
+     "Qué se valida:"
+    ],
+    [
+     "strong",
+     "Duración estimada:"
+    ],
+    [
+     "strong",
+     "Versión del guion:"
+    ],
+    [
+     "strong",
+     "Qué se evalúa:"
+    ],
+    [
+     "strong",
+     "5.3 Video dentro de una lista ( --playlist , ADR-0027)"
+    ],
+    [
+     "code",
+     "--playlist"
+    ],
+    [
+     "strong",
+     "5.4 --keep-waiting y dos terminales (UC-03 A5; UC-02 A2)"
+    ],
+    [
+     "code",
+     "--keep-waiting"
+    ]
+   ],
+   "added": [
+    [
+     "strong",
+     "5.3 Video dentro de una lista (–playlist, ADR-0027)"
+    ],
+    [
+     "strong",
+     "5.4 –keep-waiting y dos terminales (UC-03 A5; UC-02 A2)"
+    ]
+   ]
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   10,
+   10
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ }
+}

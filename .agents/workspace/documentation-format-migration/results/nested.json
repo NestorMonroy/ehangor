@@ -1,0 +1,2106 @@
+[
+ {
+  "batch": "627fee2",
+  "path": "doc/standards/configuration-management.md",
+  "container": "strong",
+  "literal": "docs",
+  "container_text": "ejecutado en el gate docs de las siete verificaciones",
+  "line": null
+ },
+ {
+  "batch": "627fee2",
+  "path": "doc/standards/engineering-mechanisms.md",
+  "container": "strong",
+  "literal": "knowledge-base/references/clean-code-guidelines/",
+  "container_text": "Fuente leída (Clean Code, material entregado en knowledge-base/references/clean-code-guidelines/, secundaria):",
+  "line": null
+ },
+ {
+  "batch": "627fee2",
+  "path": "doc/standards/engineering-mechanisms.md",
+  "container": "strong",
+  "literal": "5bc5c6b",
+  "container_text": "Ejemplos de referencia leídos (Thyrox, 5bc5c6b, sin copiar código):",
+  "line": null
+ },
+ {
+  "batch": "627fee2",
+  "path": "doc/standards/git-branches-commits-and-hooks.md",
+  "container": "strong",
+  "literal": "develop",
+  "container_text": "Se integran en su rama temporal con la misma regla que una rama temporal en develop",
+  "line": null
+ },
+ {
+  "batch": "627fee2",
+  "path": "doc/standards/git-branches-commits-and-hooks.md",
+  "container": "strong",
+  "literal": "commit-msg",
+  "container_text": "Los commits de merge pasan por el hook commit-msg.",
+  "line": null
+ },
+ {
+  "batch": "627fee2",
+  "path": "doc/standards/git-branches-commits-and-hooks.md",
+  "container": "strong",
+  "literal": "--reset-author",
+  "container_text": "No se usa --reset-author",
+  "line": null
+ },
+ {
+  "batch": "627fee2",
+  "path": "doc/standards/index.md",
+  "container": "strong",
+  "literal": "G1",
+  "container_text": "Los identificadores de condición (G1, N1…) son locales a su estándar",
+  "line": null
+ },
+ {
+  "batch": "627fee2",
+  "path": "doc/standards/index.md",
+  "container": "strong",
+  "literal": "N1",
+  "container_text": "Los identificadores de condición (G1, N1…) son locales a su estándar",
+  "line": null
+ },
+ {
+  "batch": "627fee2",
+  "path": "doc/standards/index.md",
+  "container": "link",
+  "literal": "templates/",
+  "container_text": "templates/",
+  "line": null
+ },
+ {
+  "batch": "627fee2",
+  "path": "doc/standards/index.md",
+  "container": "strong",
+  "literal": "982765d",
+  "container_text": "Reconciliado el 2026-11-28 con el código integrado en 982765d:",
+  "line": null
+ },
+ {
+  "batch": "627fee2",
+  "path": "doc/standards/requirements-and-modeling.md",
+  "container": "strong",
+  "literal": "babok.txt",
+  "container_text": "Fuente primaria leída (BABOK v3, babok.txt):",
+  "line": null
+ },
+ {
+  "batch": "627fee2",
+  "path": "doc/standards/rst-representation.md",
+  "container": "link",
+  "literal": "templates/",
+  "container_text": "templates/",
+  "line": null
+ },
+ {
+  "batch": "627fee2",
+  "path": "doc/standards/rst-representation.md",
+  "container": "strong",
+  "literal": ".rst",
+  "container_text": "0 documentos .rst propios",
+  "line": null
+ },
+ {
+  "batch": "627fee2",
+  "path": "doc/standards/templates/finding.md",
+  "container": "strong",
+  "literal": "H",
+  "container_text": "37 filas H, 13 valores de «Tipo»",
+  "line": null
+ },
+ {
+  "batch": "627fee2",
+  "path": "doc/standards/verification-and-evidence.md",
+  "container": "strong",
+  "literal": "5bc5c6b",
+  "container_text": "Ejemplos de referencia leídos (Thyrox, 5bc5c6b, sin copiar código):",
+  "line": null
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/methodology/external-research.md",
+  "container": "strong",
+  "literal": "toctree",
+  "container_text": "Aplicación al detector de toctree",
+  "line": null
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/methodology/external-research.md",
+  "container": "em",
+  "literal": "ebd219a",
+  "container_text": "Antecedente (1.2.0, ebd219a): «Si el cuarto no autoriza copiar, se detiene el traslado: se conserva el conocimiento conceptual y se evalúa una solución propia.»",
+  "line": null
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/methodology/work-product-model.md",
+  "container": "link",
+  "literal": "knowledge-base/foundations/",
+  "container_text": "knowledge-base/foundations/",
+  "line": null
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/methodology/work-product-model.md",
+  "container": "link",
+  "literal": "quality/experiments/",
+  "container_text": "quality/experiments/",
+  "line": null
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/methodology/work-product-model.md",
+  "container": "link",
+  "literal": "project-management/execution-register.md",
+  "container_text": "project-management/execution-register.md",
+  "line": null
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/methodology/work-product-model.md",
+  "container": "link",
+  "literal": "quality/experiments/",
+  "container_text": "quality/experiments/",
+  "line": null
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/methodology/work-product-model.md",
+  "container": "link",
+  "literal": "closure-1-1-1-checks.json",
+  "container_text": "closure-1-1-1-checks.json",
+  "line": null
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/methodology/work-product-model.md",
+  "container": "link",
+  "literal": "t33-windows-results-f3e041a.json",
+  "container_text": "t33-windows-results-f3e041a.json",
+  "line": null
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/methodology/work-product-model.md",
+  "container": "link",
+  "literal": "t33-process-tree-termination.md",
+  "container_text": "t33-process-tree-termination.md",
+  "line": null
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/methodology/work-product-model.md",
+  "container": "link",
+  "literal": "succession/final-report.md",
+  "container_text": "succession/final-report.md",
+  "line": null
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/methodology/work-product-model.md",
+  "container": "link",
+  "literal": "project-management/execution-register.md",
+  "container_text": "project-management/execution-register.md",
+  "line": null
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/methodology/work-product-model.md",
+  "container": "link",
+  "literal": "project-management/execution-register.md",
+  "container_text": "project-management/execution-register.md",
+  "line": null
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/methodology/work-product-model.md",
+  "container": "link",
+  "literal": "standards/templates/",
+  "container_text": "standards/templates/",
+  "line": null
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/methodology/work-product-model.md",
+  "container": "link",
+  "literal": "standards/templates/",
+  "container_text": "standards/templates/",
+  "line": null
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/research/applicability-matrix.md",
+  "container": "strong",
+  "literal": "REUSE",
+  "container_text": "Reconciliación de REUSE e INTEGRATE (1.2.0, §21).",
+  "line": null
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/research/applicability-matrix.md",
+  "container": "strong",
+  "literal": "INTEGRATE",
+  "container_text": "Reconciliación de REUSE e INTEGRATE (1.2.0, §21).",
+  "line": null
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/research/applicability-matrix.md",
+  "container": "em",
+  "literal": "REFERENCE",
+  "container_text": "(Desde la 1.2.0, REFERENCIA corresponde a REFERENCE cuando el conocimiento se conserva como consulta.)",
+  "line": null
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/research/libvlcsharp-android-17.md",
+  "container": "strong",
+  "literal": "static final",
+  "container_text": "static final inmutables",
+  "line": null
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/research/libvlcsharp-android-17.md",
+  "container": "strong",
+  "literal": "MessageQueue",
+  "container_text": "MessageQueue sin bloqueos",
+  "line": null
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/research/sphinx-analysis.md",
+  "container": "strong",
+  "literal": "doc/",
+  "container_text": "Implicaciones de usar doc/ como raíz para ehangor:",
+  "line": null
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/research/thyrox-analysis.md",
+  "container": "strong",
+  "literal": "develop",
+  "container_text": "no hubo cambios en develop",
+  "line": null
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/research/thyrox-analysis.md",
+  "container": "strong",
+  "literal": "src/verify/",
+  "container_text": "Mecanismos fuera de src/verify/",
+  "line": null
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/research/thyrox-analysis.md",
+  "container": "strong",
+  "literal": "source",
+  "container_text": "añade un source fijo",
+  "line": null
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/research/thyrox-analysis.md",
+  "container": "strong",
+  "literal": "run_checks.py",
+  "container_text": "No está conectado a run_checks.py",
+  "line": null
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/research/thyrox-analysis.md",
+  "container": "strong",
+  "literal": "check_unbounded_pipe.py",
+  "container_text": "Búsqueda de check_unbounded_pipe.py y check_reference_root_resolution.py",
+  "line": null
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/research/thyrox-analysis.md",
+  "container": "strong",
+  "literal": "check_reference_root_resolution.py",
+  "container_text": "Búsqueda de check_unbounded_pipe.py y check_reference_root_resolution.py",
+  "line": null
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/research/thyrox-analysis.md",
+  "container": "em",
+  "literal": "PORT",
+  "container_text": "(Resuelto en la 1.3.0, §38: el titular, el Responsable, autoriza copiar y trasladar; PORT se reconsidera con necesidad demostrada, §16.)",
+  "line": null
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/research/vlc-android-android-17.md",
+  "container": "strong",
+  "literal": "static final",
+  "container_text": "static final inmutables",
+  "line": null
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/research/vlc-android-android-17.md",
+  "container": "strong",
+  "literal": "MessageQueue",
+  "container_text": "MessageQueue sin bloqueos",
+  "line": null
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/research/vlc-android-android-17.md",
+  "container": "strong",
+  "literal": "IntentSender",
+  "container_text": "Lanzamiento de actividades desde segundo plano con IntentSender",
+  "line": null
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/compliance-matrix.md",
+  "container": "link",
+  "literal": "closure-1-2-0-checks.json",
+  "container_text": "closure-1-2-0-checks.json",
+  "line": null
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/compliance-matrix.md",
+  "container": "link",
+  "literal": "closure-1-2-0-clean-clone.json",
+  "container_text": "closure-1-2-0-clean-clone.json",
+  "line": null
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/compliance-matrix.md",
+  "container": "link",
+  "literal": "closure-1-2-1-checks.json",
+  "container_text": "closure-1-2-1-checks.json",
+  "line": null
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/compliance-matrix.md",
+  "container": "link",
+  "literal": "closure-1-2-1-clean-clone.json",
+  "container_text": "closure-1-2-1-clean-clone.json",
+  "line": null
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/compliance-matrix.md",
+  "container": "link",
+  "literal": "closure-1-2-1-checks.json",
+  "container_text": "closure-1-2-1-checks.json",
+  "line": null
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/compliance-matrix.md",
+  "container": "link",
+  "literal": "closure-1-2-1-clean-clone.json",
+  "container_text": "closure-1-2-1-clean-clone.json",
+  "line": null
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/compliance-matrix.md",
+  "container": "link",
+  "literal": "closure-1-2-1-clean-clone.json",
+  "container_text": "closure-1-2-1-clean-clone.json",
+  "line": null
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/compliance-matrix.md",
+  "container": "link",
+  "literal": "closure-1-2-1-checks.json",
+  "container_text": "closure-1-2-1-checks.json",
+  "line": null
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/compliance-matrix.md",
+  "container": "link",
+  "literal": "closure-1-2-1-clean-clone.json",
+  "container_text": "closure-1-2-1-clean-clone.json",
+  "line": null
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/execution-register.md",
+  "container": "strong",
+  "literal": "E",
+  "container_text": "No se crea otro commit para documentar la verificación de E.",
+  "line": null
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/execution-register.md",
+  "container": "link",
+  "literal": "closure-1-2-0-checks.json",
+  "container_text": "closure-1-2-0-checks.json",
+  "line": null
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/execution-register.md",
+  "container": "link",
+  "literal": "closure-1-1-1-checks.json",
+  "container_text": "closure-1-1-1-checks.json",
+  "line": null
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/execution-register.md",
+  "container": "link",
+  "literal": "closure-1-1-1-clean-clone.json",
+  "container_text": "closure-1-1-1-clean-clone.json",
+  "line": null
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/execution-register.md",
+  "container": "link",
+  "literal": "closure-1-2-0-checks.json",
+  "container_text": "closure-1-2-0-checks.json",
+  "line": null
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/execution-register.md",
+  "container": "link",
+  "literal": "closure-1-2-0-clean-clone.json",
+  "container_text": "closure-1-2-0-clean-clone.json",
+  "line": null
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/execution-register.md",
+  "container": "link",
+  "literal": "closure-1-2-1-checks.json",
+  "container_text": "closure-1-2-1-checks.json",
+  "line": null
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/execution-register.md",
+  "container": "link",
+  "literal": "closure-1-2-1-clean-clone.json",
+  "container_text": "closure-1-2-1-clean-clone.json",
+  "line": null
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/iteration-plan-e3.md",
+  "container": "strong",
+  "literal": "output_path",
+  "container_text": "output_path:",
+  "line": null
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/pre-acceptance-audit.md",
+  "container": "strong",
+  "literal": "READY_FOR_WINDOWS_VALIDATION",
+  "container_text": "READY_FOR_WINDOWS_VALIDATION",
+  "line": null
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/repository-branches.md",
+  "container": "strong",
+  "literal": "develop",
+  "container_text": "Integración de la 1.2.0 en develop:",
+  "line": null
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/succession/final-report.md",
+  "container": "strong",
+  "literal": "vendor/",
+  "container_text": "ffmpeg sin vendor/:",
+  "line": null
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/t42-results.md",
+  "container": "strong",
+  "literal": "upstream/source/yt-dlp-gui-kannagi",
+  "container_text": "Cómo lo resuelve la GUI de referencia (upstream/source/yt-dlp-gui-kannagi):",
+  "line": null
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/t42-results.md",
+  "container": "strong",
+  "literal": "upstream/source/yt-dlp-2026.10.26",
+  "container_text": "Qué permite yt-dlp 2026.10.26 sin actualizarse (upstream/source/yt-dlp-2026.10.26):",
+  "line": null
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/t42-results.md",
+  "container": "em",
+  "literal": "tv",
+  "container_text": "Use tv as default player_js_variant",
+  "line": null
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/t42-results.md",
+  "container": "em",
+  "literal": "player_js_variant",
+  "container_text": "Use tv as default player_js_variant",
+  "line": null
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/windows-validation-campaign.md",
+  "container": "strong",
+  "literal": "--playlist",
+  "container_text": "5.3 Video dentro de una lista (--playlist, ADR-0027)",
+  "line": null
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/windows-validation-campaign.md",
+  "container": "strong",
+  "literal": "--keep-waiting",
+  "container_text": "5.4 --keep-waiting y dos terminales (UC-03 A5; UC-02 A2)",
+  "line": null
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/engineering/document-disposition.md",
+  "container": "link",
+  "literal": "document-disposition.csv",
+  "container_text": "document-disposition.csv",
+  "line": null
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/engineering/documentation-strategy.md",
+  "container": "link",
+  "literal": "documentation-baseline.json",
+  "container_text": "documentation-baseline.json",
+  "line": null
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/engineering/documentation-strategy.md",
+  "container": "link",
+  "literal": "doc/standards/templates/",
+  "container_text": "doc/standards/templates/",
+  "line": null
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/engineering/documentation-strategy.md",
+  "container": "link",
+  "literal": "path-dependencies.json",
+  "container_text": "path-dependencies.json",
+  "line": null
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/engineering/documentation-strategy.md",
+  "container": "link",
+  "literal": "internal-links.json",
+  "container_text": "internal-links.json",
+  "line": null
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/engineering/documentation-strategy.md",
+  "container": "link",
+  "literal": "rst-label-map.csv",
+  "container_text": "rst-label-map.csv",
+  "line": null
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/engineering/documentation-strategy.md",
+  "container": "strong",
+  "literal": "tools/documentation/document_disposition.py",
+  "container_text": "Propuesta para tools/documentation/document_disposition.py",
+  "line": null
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/engineering/documentation-strategy.md",
+  "container": "link",
+  "literal": "documentation-baseline.json",
+  "container_text": "documentation-baseline.json",
+  "line": null
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/engineering/mechanism-inventory.md",
+  "container": "strong",
+  "literal": "tools/",
+  "container_text": "tools/.",
+  "line": null
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/engineering/mechanism-inventory.md",
+  "container": "strong",
+  "literal": "tools/dependencies/",
+  "container_text": "No se creó tools/dependencies/",
+  "line": null
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/engineering/mechanism-inventory.md",
+  "container": "strong",
+  "literal": "scripts/",
+  "container_text": "scripts/ (§44).",
+  "line": null
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/engineering/mechanism-inventory.md",
+  "container": "strong",
+  "literal": ".githooks/",
+  "container_text": ".githooks/ (§45).",
+  "line": null
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/engineering/mechanism-inventory.md",
+  "container": "strong",
+  "literal": "install",
+  "container_text": "Un clon con hooks copiados antes de la 1.2.0 debe ejecutar install una vez",
+  "line": null
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/quality/experiments/requirements-qualification.md",
+  "container": "strong",
+  "literal": "UNKNOWN",
+  "container_text": "UNKNOWN",
+  "line": null
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/quality/experiments/requirements-qualification.md",
+  "container": "strong",
+  "literal": "UNKNOWN",
+  "container_text": "UNKNOWN",
+  "line": null
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/quality/experiments/t33-process-tree-termination.md",
+  "container": "link",
+  "literal": "tools/experiments/process_tree_termination.py",
+  "container_text": "tools/experiments/process_tree_termination.py",
+  "line": null
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/quality/experiments/t33-process-tree-termination.md",
+  "container": "em",
+  "literal": "run",
+  "container_text": "sin huérfanos aunque el proceso de run muera",
+  "line": null
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/quality/experiments/t33-process-tree-termination.md",
+  "container": "link",
+  "literal": "t33-linux-results.json",
+  "container_text": "t33-linux-results.json",
+  "line": null
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/quality/experiments/t33-process-tree-termination.md",
+  "container": "strong",
+  "literal": "t42-candidate-1",
+  "container_text": "Primera ejecución: campaña T42, t42-candidate-1, 2026-11-25",
+  "line": null
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/quality/experiments/t33-process-tree-termination.md",
+  "container": "link",
+  "literal": "t33-windows-results-candidate-1.json",
+  "container_text": "t33-windows-results-candidate-1.json",
+  "line": null
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/quality/experiments/t33-process-tree-termination.md",
+  "container": "strong",
+  "literal": "f3e041a",
+  "container_text": "Segunda ejecución: commit f3e041a, 2026-11-25",
+  "line": null
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/quality/experiments/t33-process-tree-termination.md",
+  "container": "link",
+  "literal": "t33-windows-results-f3e041a.json",
+  "container_text": "t33-windows-results-f3e041a.json",
+  "line": null
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/quality/verification-model.md",
+  "container": "link",
+  "literal": "closure-1-1-1-checks.json",
+  "container_text": "closure-1-1-1-checks.json",
+  "line": null
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/quality/verification-model.md",
+  "container": "link",
+  "literal": "closure-1-1-1-clean-clone.json",
+  "container_text": "closure-1-1-1-clean-clone.json",
+  "line": null
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/quality/verification-model.md",
+  "container": "strong",
+  "literal": "docs/source/requirements/",
+  "container_text": "Desde la 1.2.1 una prueba lee el contenido real de docs/source/requirements/",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "container": "strong",
+  "literal": "__init__.py",
+  "container_text": "Cada componente expone una API pública en su __init__.py",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "container": "strong",
+  "literal": "yt_dlp_*",
+  "container_text": "Solo los módulos yt_dlp_* de media_extraction/ importan yt_dlp.",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "container": "strong",
+  "literal": "media_extraction/",
+  "container_text": "Solo los módulos yt_dlp_* de media_extraction/ importan yt_dlp.",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "container": "strong",
+  "literal": "yt_dlp",
+  "container_text": "Solo los módulos yt_dlp_* de media_extraction/ importan yt_dlp.",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "container": "strong",
+  "literal": "src/",
+  "container_text": "Sin src/:",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "container": "strong",
+  "literal": "__init__.py",
+  "container_text": "Cada componente se usa solo a través de su __init__.py.",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "container": "strong",
+  "literal": "__init__.py",
+  "container_text": "El __init__.py exporta contratos y tipos, nunca implementaciones.",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "container": "strong",
+  "literal": "command_line/composition_root.py",
+  "container_text": "Solo command_line/composition_root.py importa módulos internos de otros componentes",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "container": "strong",
+  "literal": "yt_dlp_*",
+  "container_text": "Solo los módulos yt_dlp_* importan yt_dlp.",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "container": "strong",
+  "literal": "yt_dlp",
+  "container_text": "Solo los módulos yt_dlp_* importan yt_dlp.",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "container": "strong",
+  "literal": "protected",
+  "container_text": "Un contrato protected por componente, no uno compartido:",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "container": "strong",
+  "literal": "MediaKey",
+  "container_text": "MediaKey como objeto de valor.",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "container": "strong",
+  "literal": "JobStore",
+  "container_text": "JobStore y JobRequestInbox separados",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "container": "strong",
+  "literal": "JobRequestInbox",
+  "container_text": "JobStore y JobRequestInbox separados",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "container": "strong",
+  "literal": "WorkerPool",
+  "container_text": "WorkerPool sin argumentos booleanos.",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "container": "strong",
+  "literal": "selected_format_id",
+  "container_text": "selected_format_id vacío hasta que el worker lo elige.",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "container": "strong",
+  "literal": "FailureReason",
+  "container_text": "FailureReason es una clasificación de dominio,",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "container": "strong",
+  "literal": "jobs/",
+  "container_text": "Los job events viven en jobs/, no en workers/.",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "container": "strong",
+  "literal": "workers/",
+  "container_text": "Los job events viven en jobs/, no en workers/.",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "container": "strong",
+  "literal": "PlaylistContext",
+  "container_text": "PlaylistContext admite título y número de entradas desconocidos (None).",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "container": "strong",
+  "literal": "None",
+  "container_text": "PlaylistContext admite título y número de entradas desconocidos (None).",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "container": "strong",
+  "literal": "collect_events",
+  "container_text": "collect_events devuelve WorkerMessage, no JobEvent.",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "container": "strong",
+  "literal": "WorkerMessage",
+  "container_text": "collect_events devuelve WorkerMessage, no JobEvent.",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "container": "strong",
+  "literal": "JobEvent",
+  "container_text": "collect_events devuelve WorkerMessage, no JobEvent.",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "container": "strong",
+  "literal": "CANCELLATION_REQUESTED",
+  "container_text": "CANCELLATION_REQUESTED es un estado explícito.",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "container": "strong",
+  "literal": "COMPLETED",
+  "container_text": "Una expansión termina en COMPLETED",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/02-flows-persistence-and-operations.md",
+  "container": "strong",
+  "literal": "process=False",
+  "container_text": "process=False",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/02-flows-persistence-and-operations.md",
+  "container": "strong",
+  "literal": "multi_video",
+  "container_text": "multi_video",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/02-flows-persistence-and-operations.md",
+  "container": "strong",
+  "literal": "JobCompleted",
+  "container_text": "Contrato de JobCompleted:",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/02-flows-persistence-and-operations.md",
+  "container": "strong",
+  "literal": "YoutubeDL",
+  "container_text": "Parámetros fijos en cada YoutubeDL:",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/02-flows-persistence-and-operations.md",
+  "container": "strong",
+  "literal": "JobCancelledError",
+  "container_text": "JobCancelledError hereda de DownloadCancelled de yt-dlp,",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/02-flows-persistence-and-operations.md",
+  "container": "strong",
+  "literal": "DownloadCancelled",
+  "container_text": "JobCancelledError hereda de DownloadCancelled de yt-dlp,",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/02-flows-persistence-and-operations.md",
+  "container": "strong",
+  "literal": "download_options",
+  "container_text": "download_options como JSON:",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/02-flows-persistence-and-operations.md",
+  "container": "strong",
+  "literal": "cancellation_queue",
+  "container_text": "cancellation_queue separada:",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/02-flows-persistence-and-operations.md",
+  "container": "strong",
+  "literal": "sequence_number",
+  "container_text": "sequence_number",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/02-flows-persistence-and-operations.md",
+  "container": "strong",
+  "literal": "RunJob",
+  "container_text": "Por cada RunJob:",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/02-flows-persistence-and-operations.md",
+  "container": "strong",
+  "literal": "--playlist",
+  "container_text": "--playlist:",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/02-flows-persistence-and-operations.md",
+  "container": "strong",
+  "literal": "--audio-only",
+  "container_text": "--audio-only:",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/02-flows-persistence-and-operations.md",
+  "container": "strong",
+  "literal": "run",
+  "container_text": "run verifica ffmpeg antes de ejecutar ningún job",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/02-flows-persistence-and-operations.md",
+  "container": "strong",
+  "literal": "--keep-waiting",
+  "container_text": "--keep-waiting",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/02-flows-persistence-and-operations.md",
+  "container": "strong",
+  "literal": "Ctrl+C",
+  "container_text": "Ctrl+C durante run (interrupción, no cancelación; UC-05 A6):",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/02-flows-persistence-and-operations.md",
+  "container": "strong",
+  "literal": "run",
+  "container_text": "Ctrl+C durante run (interrupción, no cancelación; UC-05 A6):",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/02-flows-persistence-and-operations.md",
+  "container": "strong",
+  "literal": "purge",
+  "container_text": "purge:",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/02-flows-persistence-and-operations.md",
+  "container": "strong",
+  "literal": "state/",
+  "container_text": "state/ dentro del proyecto",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/03-target-architecture-and-evolution.md",
+  "container": "strong",
+  "literal": "PlatformAdapter",
+  "container_text": "No hay un PlatformAdapter",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/03-target-architecture-and-evolution.md",
+  "container": "strong",
+  "literal": "output_path",
+  "container_text": "output_path:",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/03-target-architecture-and-evolution.md",
+  "container": "strong",
+  "literal": "asyncio",
+  "container_text": "Sin asyncio.",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/03-target-architecture-and-evolution.md",
+  "container": "strong",
+  "literal": "workers",
+  "container_text": "Nombre workers.",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0003-packaging-with-uv-and-pyproject.md",
+  "container": "strong",
+  "literal": "requirements.txt",
+  "container_text": "requirements.txt + pip:",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0003-packaging-with-uv-and-pyproject.md",
+  "container": "strong",
+  "literal": "pyproject.toml",
+  "container_text": "pyproject.toml + uv + uv.lock:",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0003-packaging-with-uv-and-pyproject.md",
+  "container": "strong",
+  "literal": "uv.lock",
+  "container_text": "pyproject.toml + uv + uv.lock:",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0003-packaging-with-uv-and-pyproject.md",
+  "container": "strong",
+  "literal": "pyproject.toml",
+  "container_text": "pyproject.toml es la única fuente de verdad",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0005-vendored-ffmpeg-lgpl-shared.md",
+  "container": "strong",
+  "literal": "ffplay.exe",
+  "container_text": "Sin ffplay.exe:",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0006-ffmpeg-resolution-and-verification.md",
+  "container": "strong",
+  "literal": "doctor",
+  "container_text": "Comando doctor:",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0008-process-based-worker-pool.md",
+  "container": "strong",
+  "literal": "YoutubeDL",
+  "container_text": "Una instancia de YoutubeDL por trabajo",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0009-playlist-expansion-into-jobs.md",
+  "container": "strong",
+  "literal": "outtmpl",
+  "container_text": "construyendo el outtmpl de cada trabajo",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0009-playlist-expansion-into-jobs.md",
+  "container": "strong",
+  "literal": "multi_video",
+  "container_text": "multi_video:",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0010-sqlite-persistent-queue.md",
+  "container": "strong",
+  "literal": "format_id",
+  "container_text": "format_id elegido",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0011-code-conventions.md",
+  "container": "em",
+  "literal": "import-linter",
+  "container_text": "El linter de importaciones (import-linter) quedó decidido en ADR-0017.",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0012-no-download-archive-no-database-triggers.md",
+  "container": "strong",
+  "literal": "download_archive",
+  "container_text": "Usar el archivo de download_archive además de la base de datos.",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0012-no-download-archive-no-database-triggers.md",
+  "container": "strong",
+  "literal": "download_archive",
+  "container_text": "Adaptador que implemente la interfaz de download_archive sobre la base de datos.",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0012-no-download-archive-no-database-triggers.md",
+  "container": "strong",
+  "literal": "download_archive",
+  "container_text": "No usar download_archive.",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0015-project-and-package-name.md",
+  "container": "strong",
+  "literal": "yt_dlp_",
+  "container_text": "Prefijo yt_dlp_:",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0015-project-and-package-name.md",
+  "container": "strong",
+  "literal": "queued_media_downloader",
+  "container_text": "queued_media_downloader:",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0015-project-and-package-name.md",
+  "container": "strong",
+  "literal": "media_download_queue",
+  "container_text": "media_download_queue:",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0015-project-and-package-name.md",
+  "container": "strong",
+  "literal": "media_fetcher",
+  "container_text": "media_fetcher:",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0016-component-packages-and-flat-layout.md",
+  "container": "strong",
+  "literal": "jobs/",
+  "container_text": "Los job events viven en jobs/",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0016-component-packages-and-flat-layout.md",
+  "container": "strong",
+  "literal": "src/",
+  "container_text": "Paquete en la raíz del proyecto, sin src/:",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0018-ffmpeg-build-selection.md",
+  "container": "strong",
+  "literal": "vendor/ffmpeg/<version>-win64-lgpl-shared/",
+  "container_text": "Contenido de vendor/ffmpeg/<version>-win64-lgpl-shared/:",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0018-ffmpeg-build-selection.md",
+  "container": "strong",
+  "literal": "bin/",
+  "container_text": "Git LFS solo para bin/:",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0029-process-tree-termination-on-windows.md",
+  "container": "strong",
+  "literal": "run",
+  "container_text": "Si run muere, los workers también quedan vivos.",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0029-process-tree-termination-on-windows.md",
+  "container": "strong",
+  "literal": "Ctrl+C",
+  "container_text": "Ctrl+C llega a todo el grupo de consola.",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0029-process-tree-termination-on-windows.md",
+  "container": "strong",
+  "literal": "KILL_ON_JOB_CLOSE",
+  "container_text": "Un Job Object por worker con KILL_ON_JOB_CLOSE como WindowsProcessTreeTerminator, y grupos de procesos como implementación POSIX para ejecutar las pruebas del contrato en cualquier sistema.",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0029-process-tree-termination-on-windows.md",
+  "container": "strong",
+  "literal": "WindowsProcessTreeTerminator",
+  "container_text": "Un Job Object por worker con KILL_ON_JOB_CLOSE como WindowsProcessTreeTerminator, y grupos de procesos como implementación POSIX para ejecutar las pruebas del contrato en cualquier sistema.",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0029-process-tree-termination-on-windows.md",
+  "container": "em",
+  "literal": "run",
+  "container_text": "la terminación forzada no deja procesos huérfanos aunque el proceso de run muera",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0029-process-tree-termination-on-windows.md",
+  "container": "strong",
+  "literal": "WindowsProcessTreeTerminator",
+  "container_text": "WindowsProcessTreeTerminator",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0029-process-tree-termination-on-windows.md",
+  "container": "strong",
+  "literal": "PosixProcessTreeTerminator",
+  "container_text": "PosixProcessTreeTerminator",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0029-process-tree-termination-on-windows.md",
+  "container": "strong",
+  "literal": "terminate_worker_running(job_id)",
+  "container_text": "terminate_worker_running(job_id)",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0029-process-tree-termination-on-windows.md",
+  "container": "strong",
+  "literal": "t42-candidate-1",
+  "container_text": "Resultado parcial (T42, t42-candidate-1, 2026-11-25):",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0029-process-tree-termination-on-windows.md",
+  "container": "strong",
+  "literal": "f3e041a",
+  "container_text": "Repetido con el experimento corregido (commit f3e041a, 2026-11-25): las 13 filas coinciden con lo esperado; criterio cumplido.",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0029-process-tree-termination-on-windows.md",
+  "container": "strong",
+  "literal": "WindowsProcessTreeTerminator",
+  "container_text": "WindowsProcessTreeTerminator con un Job Object por worker (ctypes, KILL_ON_JOB_CLOSE, TerminateJobObject), sin dependencias nuevas, y PosixProcessTreeTerminator con grupos de procesos para las pruebas en cualquier sistema.",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0029-process-tree-termination-on-windows.md",
+  "container": "strong",
+  "literal": "ctypes",
+  "container_text": "WindowsProcessTreeTerminator con un Job Object por worker (ctypes, KILL_ON_JOB_CLOSE, TerminateJobObject), sin dependencias nuevas, y PosixProcessTreeTerminator con grupos de procesos para las pruebas en cualquier sistema.",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0029-process-tree-termination-on-windows.md",
+  "container": "strong",
+  "literal": "KILL_ON_JOB_CLOSE",
+  "container_text": "WindowsProcessTreeTerminator con un Job Object por worker (ctypes, KILL_ON_JOB_CLOSE, TerminateJobObject), sin dependencias nuevas, y PosixProcessTreeTerminator con grupos de procesos para las pruebas en cualquier sistema.",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0029-process-tree-termination-on-windows.md",
+  "container": "strong",
+  "literal": "TerminateJobObject",
+  "container_text": "WindowsProcessTreeTerminator con un Job Object por worker (ctypes, KILL_ON_JOB_CLOSE, TerminateJobObject), sin dependencias nuevas, y PosixProcessTreeTerminator con grupos de procesos para las pruebas en cualquier sistema.",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0029-process-tree-termination-on-windows.md",
+  "container": "strong",
+  "literal": "PosixProcessTreeTerminator",
+  "container_text": "WindowsProcessTreeTerminator con un Job Object por worker (ctypes, KILL_ON_JOB_CLOSE, TerminateJobObject), sin dependencias nuevas, y PosixProcessTreeTerminator con grupos de procesos para las pruebas en cualquier sistema.",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0030-final-file-ownership-claims.md",
+  "container": "strong",
+  "literal": "<final>.claim",
+  "container_text": "Reclamación junto al archivo final (<final>.claim):",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0030-final-file-ownership-claims.md",
+  "container": "strong",
+  "literal": "download_directory/.partial",
+  "container_text": "Reclamación en download_directory/.partial:",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0030-final-file-ownership-claims.md",
+  "container": "strong",
+  "literal": "nopostoverwrites=True",
+  "container_text": "nopostoverwrites=True y --no-overwrites:",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0030-final-file-ownership-claims.md",
+  "container": "strong",
+  "literal": "--no-overwrites",
+  "container_text": "nopostoverwrites=True y --no-overwrites:",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0031-site-waits-and-network-waits.md",
+  "container": "strong",
+  "literal": "JobDeferred(defer_reason, site_key, host, message)",
+  "container_text": "JobDeferred(defer_reason, site_key, host, message)",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0031-site-waits-and-network-waits.md",
+  "container": "strong",
+  "literal": "JobDeferred",
+  "container_text": "JobDeferred devuelve el job a PENDING",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0031-site-waits-and-network-waits.md",
+  "container": "strong",
+  "literal": "PENDING",
+  "container_text": "JobDeferred devuelve el job a PENDING",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0031-site-waits-and-network-waits.md",
+  "container": "strong",
+  "literal": "site_key",
+  "container_text": "Sitio de un job (site_key):",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0031-site-waits-and-network-waits.md",
+  "container": "strong",
+  "literal": "run",
+  "container_text": "La planificación es del proceso de run.",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0031-site-waits-and-network-waits.md",
+  "container": "strong",
+  "literal": "--cookies-from-browser",
+  "container_text": "Repetir con --cookies-from-browser al ver el error,",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0031-site-waits-and-network-waits.md",
+  "container": "strong",
+  "literal": "sleep_interval",
+  "container_text": "Ritmo con sleep_interval de yt-dlp en el worker:",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0034-single-coordinator-and-isolated-execution.md",
+  "container": "strong",
+  "literal": "asyncio",
+  "container_text": "Sin asyncio.",
+  "line": null
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0034-single-coordinator-and-isolated-execution.md",
+  "container": "strong",
+  "literal": "workers",
+  "container_text": "El nombre workers se conserva.",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/failure-conditions.md",
+  "container": "strong",
+  "literal": "UNKNOWN",
+  "container_text": "UNKNOWN",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/failure-conditions.md",
+  "container": "strong",
+  "literal": "UNKNOWN",
+  "container_text": "UNKNOWN",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/functional-requirements.md",
+  "container": "strong",
+  "literal": "COMPLETED",
+  "container_text": "sin opciones, COMPLETED y CANCELLED",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/functional-requirements.md",
+  "container": "strong",
+  "literal": "CANCELLED",
+  "container_text": "sin opciones, COMPLETED y CANCELLED",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/requirements-analysis.md",
+  "container": "strong",
+  "literal": "DownloadDialog",
+  "container_text": "Conflicto de nombre al descargar (NewPipe, DownloadDialog):",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/requirements-analysis.md",
+  "container": "strong",
+  "literal": "DownloadMissionRecover",
+  "container_text": "Recuperación de una URL caducada (NewPipe, DownloadMissionRecover):",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/requirements-analysis.md",
+  "container": "strong",
+  "literal": "ObserveSourceWorker",
+  "container_text": "Observación de una fuente (YTDLnis, ObserveSourceWorker):",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/requirements-analysis.md",
+  "container": "strong",
+  "literal": "DownloadQueueUtil",
+  "container_text": "Duplicados al encolar (YTDLnis, DownloadQueueUtil):",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/requirements-analysis.md",
+  "container": "strong",
+  "literal": "NewVersionWorker",
+  "container_text": "Comprobación de actualizaciones (NewPipe, NewVersionWorker):",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/requirements-analysis.md",
+  "container": "strong",
+  "literal": "DownloadWorker",
+  "container_text": "Modo privado (YTDLnis DownloadWorker; Seal DownloadUtil):",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/requirements-analysis.md",
+  "container": "strong",
+  "literal": "DownloadUtil",
+  "container_text": "Modo privado (YTDLnis DownloadWorker; Seal DownloadUtil):",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/requirements-analysis.md",
+  "container": "strong",
+  "literal": "modules/DoneAction.js",
+  "container_text": "Acción al terminar la cola (Open Video Downloader, modules/DoneAction.js de la versión Electron):",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/requirements-analysis.md",
+  "container": "strong",
+  "literal": "config/distributions.mjs",
+  "container_text": "Perfil de distribución (VoiceStudio, config/distributions.mjs):",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/requirements-analysis.md",
+  "container": "strong",
+  "literal": "scheduler.ts",
+  "container_text": "Envío por prioridad (VidBee, scheduler.ts):",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/requirements-analysis.md",
+  "container": "em",
+  "literal": "native-api.md",
+  "container_text": "Contrato de la API nativa (hecho, L2, native-api.md):",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/requirements-analysis.md",
+  "container": "em",
+  "literal": "architecture.md",
+  "container_text": "Arquitectura (hecho, L2, architecture.md):",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/requirements-analysis.md",
+  "container": "em",
+  "literal": "hardware.md",
+  "container_text": "Hardware (hecho, L2, hardware.md):",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/requirements-analysis.md",
+  "container": "em",
+  "literal": "library.md",
+  "container_text": "Biblioteca (hecho, L2, library.md):",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/requirements-analysis.md",
+  "container": "em",
+  "literal": "how-it-works.md",
+  "container_text": "Funcionamiento (declaración, how-it-works.md):",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/requirements-analysis.md",
+  "container": "em",
+  "literal": "TESTING.md",
+  "container_text": "Estrategia de pruebas (hecho, L2, TESTING.md y tests/):",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/requirements-analysis.md",
+  "container": "em",
+  "literal": "tests/",
+  "container_text": "Estrategia de pruebas (hecho, L2, TESTING.md y tests/):",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/requirements-analysis.md",
+  "container": "strong",
+  "literal": "main",
+  "container_text": "Qué guarda hoy el producto (hecho, L4, código de main):",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-01-install-and-verify-environment.md",
+  "container": "strong",
+  "literal": "PATH",
+  "container_text": "A4. ffmpeg desde PATH",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-02-enqueue-media.md",
+  "container": "strong",
+  "literal": "run",
+  "container_text": "A2. run en ejecución en otra terminal",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-02-enqueue-media.md",
+  "container": "strong",
+  "literal": "busy_timeout",
+  "container_text": "A3. Base de datos bloqueada más allá de busy_timeout",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-03-download-single-media.md",
+  "container": "strong",
+  "literal": "--keep-waiting",
+  "container_text": "A5. --keep-waiting",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-03-download-single-media.md",
+  "container": "strong",
+  "literal": "Ctrl+C",
+  "container_text": "A9. Ctrl+C",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-03-download-single-media.md",
+  "container": "strong",
+  "literal": "busy_timeout",
+  "container_text": "A10. Otro programa retiene la base de datos más allá de busy_timeout",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-04-expand-playlist.md",
+  "container": "strong",
+  "literal": "multi_video",
+  "container_text": "A4. Contenido multi_video",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-05-cancel-job.md",
+  "container": "strong",
+  "literal": "PENDING",
+  "container_text": "A1. Job PENDING",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-05-cancel-job.md",
+  "container": "strong",
+  "literal": "cancellation_grace_seconds",
+  "container_text": "A2. Sin confirmación en cancellation_grace_seconds",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-05-cancel-job.md",
+  "container": "strong",
+  "literal": "run",
+  "container_text": "A5. run no está en ejecución",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-05-cancel-job.md",
+  "container": "strong",
+  "literal": "Ctrl+C",
+  "container_text": "A6. Ctrl+C durante run (interrupción, no cancelación):",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-05-cancel-job.md",
+  "container": "strong",
+  "literal": "run",
+  "container_text": "A6. Ctrl+C durante run (interrupción, no cancelación):",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-05-cancel-job.md",
+  "container": "strong",
+  "literal": "CANCELLATION_REQUESTED",
+  "container_text": "A8. Job CANCELLATION_REQUESTED",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-05-cancel-job.md",
+  "container": "strong",
+  "literal": "busy_timeout",
+  "container_text": "E2. Base de datos bloqueada más allá de busy_timeout",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-06-recover-and-resume-queue.md",
+  "container": "strong",
+  "literal": "JobCompleted",
+  "container_text": "A4. El cierre ocurrió después de mover el archivo final y antes de registrar JobCompleted",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-06-recover-and-resume-queue.md",
+  "container": "strong",
+  "literal": "Ctrl+C",
+  "container_text": "A5. La interrupción fue un Ctrl+C",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-06-recover-and-resume-queue.md",
+  "container": "strong",
+  "literal": "COMPLETED",
+  "container_text": "A9. Un job COMPLETED cuyo archivo final ya no existe",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-07-retry-job.md",
+  "container": "strong",
+  "literal": "--all-failed",
+  "container_text": "A1. --all-failed",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-07-retry-job.md",
+  "container": "strong",
+  "literal": "run",
+  "container_text": "A5. run no está en ejecución",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-07-retry-job.md",
+  "container": "strong",
+  "literal": "--all-failed",
+  "container_text": "E1. Sin ids ni --all-failed:",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-07-retry-job.md",
+  "container": "strong",
+  "literal": "busy_timeout",
+  "container_text": "E3. Base de datos ocupada más allá de busy_timeout",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-08-list-jobs.md",
+  "container": "strong",
+  "literal": "--parent",
+  "container_text": "A2. --parent",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-08-list-jobs.md",
+  "container": "strong",
+  "literal": "run",
+  "container_text": "A3. run escribe a la vez en otra terminal",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-08-list-jobs.md",
+  "container": "strong",
+  "literal": "--parent",
+  "container_text": "E2. --parent de un job inexistente:",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-10-purge-finished-jobs.md",
+  "container": "strong",
+  "literal": "COMPLETED",
+  "container_text": "sin opciones, COMPLETED y CANCELLED",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-10-purge-finished-jobs.md",
+  "container": "strong",
+  "literal": "CANCELLED",
+  "container_text": "sin opciones, COMPLETED y CANCELLED",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-10-purge-finished-jobs.md",
+  "container": "strong",
+  "literal": "run",
+  "container_text": "A4. run en ejecución en otra terminal",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-10-purge-finished-jobs.md",
+  "container": "strong",
+  "literal": "busy_timeout",
+  "container_text": "E1. Base de datos ocupada más allá de busy_timeout",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-11-preserve-jobs-under-external-conditions.md",
+  "container": "strong",
+  "literal": "run",
+  "container_text": "A7. run termina o se cierra con jobs aplazados:",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-14-control-queue-execution.md",
+  "container": "strong",
+  "literal": "pause --now",
+  "container_text": "A1. pause --now",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-14-control-queue-execution.md",
+  "container": "strong",
+  "literal": "stop",
+  "container_text": "A2. stop",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-14-control-queue-execution.md",
+  "container": "strong",
+  "literal": "run",
+  "container_text": "A3. run no está en ejecución",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-14-control-queue-execution.md",
+  "container": "strong",
+  "literal": "run",
+  "container_text": "A4. run con la cola en pausa y sin --keep-waiting:",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-14-control-queue-execution.md",
+  "container": "strong",
+  "literal": "--keep-waiting",
+  "container_text": "A4. run con la cola en pausa y sin --keep-waiting:",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-14-control-queue-execution.md",
+  "container": "strong",
+  "literal": "pause",
+  "container_text": "A5. pause con la cola ya en pausa, o resume sin pausa:",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-14-control-queue-execution.md",
+  "container": "strong",
+  "literal": "resume",
+  "container_text": "A5. pause con la cola ya en pausa, o resume sin pausa:",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-14-control-queue-execution.md",
+  "container": "strong",
+  "literal": "list",
+  "container_text": "A6. list y show durante la pausa",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-14-control-queue-execution.md",
+  "container": "strong",
+  "literal": "show",
+  "container_text": "A6. list y show durante la pausa",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-14-control-queue-execution.md",
+  "container": "strong",
+  "literal": "busy_timeout",
+  "container_text": "E1. Base de datos ocupada más allá de busy_timeout:",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-15-inspect-media-before-enqueueing.md",
+  "container": "strong",
+  "literal": "--format SELECTOR",
+  "container_text": "A3. --format SELECTOR",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-20-manage-application-configuration.md",
+  "container": "strong",
+  "literal": "run",
+  "container_text": "A6. Cambio durante run:",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-20-manage-application-configuration.md",
+  "container": "strong",
+  "literal": "config.toml",
+  "container_text": "E2. config.toml ilegible:",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-22-export-and-import-queue.md",
+  "container": "strong",
+  "literal": "run",
+  "container_text": "A6. run en ejecución:",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-23-back-up-and-restore-queue.md",
+  "container": "strong",
+  "literal": "run",
+  "container_text": "A2. Primer run tras restaurar:",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-23-back-up-and-restore-queue.md",
+  "container": "strong",
+  "literal": "run",
+  "container_text": "E2. run en ejecución durante restore:",
+  "line": null
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-23-back-up-and-restore-queue.md",
+  "container": "strong",
+  "literal": "restore",
+  "container_text": "E2. run en ejecución durante restore:",
+  "line": null
+ }
+]

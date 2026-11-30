@@ -1,0 +1,431 @@
+{
+ "documents": 237,
+ "formats": {
+  ".md->.md": 59,
+  ".md->.rst": 178
+ },
+ "blocks": 69984,
+ "block_kinds": {
+  "cell": 52748,
+  "code": 69,
+  "colon-fence": 40,
+  "directive": 38,
+  "end-list": 992,
+  "end-quote": 4,
+  "field": 816,
+  "front-matter": 57,
+  "heading": 1988,
+  "item": 4673,
+  "list": 992,
+  "marker": 32,
+  "paragraph": 6609,
+  "quote": 4,
+  "table": 873,
+  "transition": 49
+ },
+ "converted": [
+  "analysis/actors",
+  "analysis/behavior-models",
+  "analysis/capabilities",
+  "analysis/domain-model",
+  "analysis/index",
+  "analysis/processes",
+  "analysis/system-context",
+  "architecture/00-vocabulary",
+  "architecture/01-architecture",
+  "architecture/02-flows-persistence-and-operations",
+  "architecture/03-target-architecture-and-evolution",
+  "architecture/architecture-classification",
+  "architecture/decisions/adr-0001-project-scope",
+  "architecture/decisions/adr-0002-pinned-yt-dlp-version",
+  "architecture/decisions/adr-0003-packaging-with-uv-and-pyproject",
+  "architecture/decisions/adr-0004-windows-x64-target-platform",
+  "architecture/decisions/adr-0005-vendored-ffmpeg-lgpl-shared",
+  "architecture/decisions/adr-0006-ffmpeg-resolution-and-verification",
+  "architecture/decisions/adr-0007-project-license-unlicense",
+  "architecture/decisions/adr-0008-process-based-worker-pool",
+  "architecture/decisions/adr-0009-playlist-expansion-into-jobs",
+  "architecture/decisions/adr-0010-sqlite-persistent-queue",
+  "architecture/decisions/adr-0011-code-conventions",
+  "architecture/decisions/adr-0012-no-download-archive-no-database-triggers",
+  "architecture/decisions/adr-0013-process-tree-terminator-abstraction",
+  "architecture/decisions/adr-0014-use-case-structure-and-vocabulary",
+  "architecture/decisions/adr-0015-project-and-package-name",
+  "architecture/decisions/adr-0016-component-packages-and-flat-layout",
+  "architecture/decisions/adr-0017-ffmpeg-inspired-public-api-and-dependency-graph",
+  "architecture/decisions/adr-0018-ffmpeg-build-selection",
+  "architecture/decisions/adr-0019-code-quality-tools",
+  "architecture/decisions/adr-0020-repository-branching-and-lfs",
+  "architecture/decisions/adr-0021-tdd-and-windows-validation-without-ci",
+  "architecture/decisions/adr-0022-hybrid-approach-and-task-decomposition",
+  "architecture/decisions/adr-0023-roles-and-scope-boxed-iterations",
+  "architecture/decisions/adr-0024-verification-by-tdd-and-review-focus",
+  "architecture/decisions/adr-0025-reference-material-distribution",
+  "architecture/decisions/adr-0026-smart-app-control-precondition",
+  "architecture/decisions/adr-0027-video-links-inside-lists",
+  "architecture/decisions/adr-0028-playlist-child-output-template",
+  "architecture/decisions/adr-0029-process-tree-termination-on-windows",
+  "architecture/decisions/adr-0030-final-file-ownership-claims",
+  "architecture/decisions/adr-0031-site-waits-and-network-waits",
+  "architecture/decisions/adr-0032-reusable-engine-and-platform-capabilities",
+  "architecture/decisions/adr-0033-output-identity-and-storage-references",
+  "architecture/decisions/adr-0034-single-coordinator-and-isolated-execution",
+  "architecture/decisions/adr-0035-derived-results-and-stage-composition",
+  "architecture/decisions/adr-0036-commercial-entitlement-boundary",
+  "architecture/decisions/adr-0037-product-identity-ehangor",
+  "architecture/decisions/adr-0038-ffmpeg-outside-the-repository",
+  "architecture/decisions/index",
+  "architecture/index",
+  "business/business-model-and-case",
+  "business/business-objectives",
+  "business/index",
+  "engineering/dependency-register",
+  "engineering/development-case",
+  "engineering/document-disposition",
+  "engineering/documentation-strategy",
+  "engineering/index",
+  "engineering/mechanism-inventory",
+  "engineering/validation-use-case-model",
+  "engineering/yt-dlp-update-procedure",
+  "index",
+  "knowledge-base/foundations/business-rules",
+  "knowledge-base/foundations/process-and-value",
+  "knowledge-base/foundations/requirements-hierarchy",
+  "knowledge-base/index",
+  "knowledge-base/methodology/external-research",
+  "knowledge-base/methodology/framework-integration",
+  "knowledge-base/methodology/grapple",
+  "knowledge-base/methodology/work-product-model",
+  "knowledge-base/references/index",
+  "knowledge-base/research/applicability-matrix",
+  "knowledge-base/research/kaupamex-analysis",
+  "knowledge-base/research/kaupamex-inventory",
+  "knowledge-base/research/libvlcsharp-android-17",
+  "knowledge-base/research/reference-inventory",
+  "knowledge-base/research/sphinx-analysis",
+  "knowledge-base/research/thyrox-analysis",
+  "knowledge-base/research/vlc-android-android-17",
+  "knowledge-base/traceability/semantic-relations",
+  "product/index",
+  "product/product-roadmap",
+  "product/vision",
+  "project-management/agent-coordination",
+  "project-management/compliance-matrix",
+  "project-management/continuity-plan",
+  "project-management/evaluation-guide-e1",
+  "project-management/execution-register",
+  "project-management/governance",
+  "project-management/index",
+  "project-management/iteration-plan-e1",
+  "project-management/iteration-plan-e2",
+  "project-management/iteration-plan-e3",
+  "project-management/pre-acceptance-audit",
+  "project-management/repository-branches",
+  "project-management/risk-list",
+  "project-management/succession/final-report",
+  "project-management/succession/index",
+  "project-management/succession/provenance-baseline",
+  "project-management/succession/test-equivalence",
+  "project-management/t42-results",
+  "project-management/windows-validation-campaign",
+  "quality/experiments/android-17-absence-searches",
+  "quality/experiments/architecture-inventory",
+  "quality/experiments/execution-alternatives",
+  "quality/experiments/requirements-qualification",
+  "quality/experiments/t33-process-tree-termination",
+  "quality/index",
+  "quality/verification-model",
+  "requirements/business-requirements",
+  "requirements/business-rules",
+  "requirements/failure-conditions",
+  "requirements/functional-requirements",
+  "requirements/index",
+  "requirements/requirements-analysis",
+  "requirements/requirements-classification",
+  "requirements/supplementary-specification",
+  "requirements/traceability",
+  "requirements/use-case-model",
+  "requirements/use-cases/uc-01-install-and-verify-environment",
+  "requirements/use-cases/uc-02-enqueue-media",
+  "requirements/use-cases/uc-03-download-single-media",
+  "requirements/use-cases/uc-04-expand-playlist",
+  "requirements/use-cases/uc-05-cancel-job",
+  "requirements/use-cases/uc-06-recover-and-resume-queue",
+  "requirements/use-cases/uc-07-retry-job",
+  "requirements/use-cases/uc-08-list-jobs",
+  "requirements/use-cases/uc-09-show-job",
+  "requirements/use-cases/uc-10-purge-finished-jobs",
+  "requirements/use-cases/uc-11-preserve-jobs-under-external-conditions",
+  "requirements/use-cases/uc-14-control-queue-execution",
+  "requirements/use-cases/uc-15-inspect-media-before-enqueueing",
+  "requirements/use-cases/uc-16-prepare-a-diagnostic-report",
+  "requirements/use-cases/uc-17-preserve-work-under-storage-failures",
+  "requirements/use-cases/uc-18-manage-download-profiles",
+  "requirements/use-cases/uc-19-manage-authorized-access-profiles",
+  "requirements/use-cases/uc-20-manage-application-configuration",
+  "requirements/use-cases/uc-21-schedule-queue-execution",
+  "requirements/use-cases/uc-22-export-and-import-queue",
+  "requirements/use-cases/uc-23-back-up-and-restore-queue",
+  "requirements/use-cases/uc-24-retrieve-supplementary-media-information",
+  "requirements/use-cases/uc-25-manage-downloaded-media",
+  "requirements/use-cases/uc-26-verify-downloaded-media",
+  "requirements/use-cases/uc-27-manage-media-dependencies",
+  "requirements/use-cases/uc-28-receive-operational-notifications",
+  "requirements/use-cases/uc-29-modify-pending-jobs",
+  "requirements/use-cases/uc-30-manage-content-subscriptions",
+  "requirements/use-cases/uc-31-retrieve-new-content",
+  "requirements/use-cases/uc-32-update-the-application",
+  "requirements/use-cases/uc-33-transcribe-media",
+  "requirements/use-cases/uc-34-translate-transcript",
+  "requirements/use-cases/uc-35-summarize-media-content",
+  "requirements/use-cases/uc-36-generate-subtitles",
+  "requirements/use-cases/uc-37-generate-speech",
+  "requirements/use-cases/uc-38-dub-media",
+  "requirements/use-cases/uc-39-manage-inference-models",
+  "requirements/use-cases/uc-40-manage-media-collections",
+  "requirements/use-cases/uc-41-acquire-ad-free-mode",
+  "requirements/use-cases/uc-42-manage-processing-projects",
+  "requirements/use-cases/uc-43-manage-voices",
+  "standards/configuration-management",
+  "standards/engineering-mechanisms",
+  "standards/git-branches-commits-and-hooks",
+  "standards/index",
+  "standards/references-and-external-research",
+  "standards/requirements-and-modeling",
+  "standards/rst-representation",
+  "standards/templates/business-rule",
+  "standards/templates/decision",
+  "standards/templates/experiment",
+  "standards/templates/finding",
+  "standards/templates/functional-requirement",
+  "standards/templates/index",
+  "standards/templates/supplementary-requirement",
+  "standards/templates/use-case",
+  "standards/verification-and-evidence"
+ ],
+ "requirements_population": {
+  "UC": 43,
+  "specifications": 41,
+  "basic flows": 41,
+  "alternative and exception flows": 396,
+  "basic steps": 213,
+  "FR": 133,
+  "criteria": 137,
+  "BR": 55,
+  "SUP": 76,
+  "D": 28,
+  "R": 42
+ },
+ "differences": [],
+ "accepted": [
+  {
+   "difference": "architecture/01-architecture: readers/strong: only after \"Solo los módulos yt_dlp_* de media_extraction/ importan yt_dlp.\"",
+   "reason": "Lector Markdown: su expresión de negrita (`\\*\\*([^*\\n]+?)\\*\\*`) no reconoce una negrita con `*` o cursiva interior, o empareja marcas de dos negritas distintas; la publicación (markdown-it) y el lector RST sí la leen. Artefacto del lector, no pérdida."
+  },
+  {
+   "difference": "architecture/01-architecture: readers/strong: only after \"Solo los módulos yt_dlp_* importan yt_dlp.\"",
+   "reason": "Lector Markdown: su expresión de negrita (`\\*\\*([^*\\n]+?)\\*\\*`) no reconoce una negrita con `*` o cursiva interior, o empareja marcas de dos negritas distintas; la publicación (markdown-it) y el lector RST sí la leen. Artefacto del lector, no pérdida."
+  },
+  {
+   "difference": "architecture/03-target-architecture-and-evolution: readers/strong: only before \"Prioridad y elegibilidad (BR-46).\"",
+   "reason": "Conversión: RST no anida un enlace dentro de una negrita; la negrita se parte alrededor del enlace, que se conserva (se pierde solo el realce del texto del enlace). Límite declarado de convert_markdown.py."
+  },
+  {
+   "difference": "architecture/03-target-architecture-and-evolution: readers/strong: only before \"Vencimiento (BR-54):\"",
+   "reason": "Conversión: RST no anida un enlace dentro de una negrita; la negrita se parte alrededor del enlace, que se conserva (se pierde solo el realce del texto del enlace). Límite declarado de convert_markdown.py."
+  },
+  {
+   "difference": "architecture/03-target-architecture-and-evolution: readers/strong: only after \").\"",
+   "reason": "Conversión: RST no anida un enlace dentro de una negrita; la negrita se parte alrededor del enlace, que se conserva (se pierde solo el realce del texto del enlace). Límite declarado de convert_markdown.py."
+  },
+  {
+   "difference": "architecture/03-target-architecture-and-evolution: readers/strong: only after \"):\"",
+   "reason": "Conversión: RST no anida un enlace dentro de una negrita; la negrita se parte alrededor del enlace, que se conserva (se pierde solo el realce del texto del enlace). Límite declarado de convert_markdown.py."
+  },
+  {
+   "difference": "architecture/03-target-architecture-and-evolution: readers/strong: only after \"Prioridad y elegibilidad (\"",
+   "reason": "Conversión: RST no anida un enlace dentro de una negrita; la negrita se parte alrededor del enlace, que se conserva (se pierde solo el realce del texto del enlace). Límite declarado de convert_markdown.py."
+  },
+  {
+   "difference": "architecture/03-target-architecture-and-evolution: readers/strong: only after \"Vencimiento (\"",
+   "reason": "Conversión: RST no anida un enlace dentro de una negrita; la negrita se parte alrededor del enlace, que se conserva (se pierde solo el realce del texto del enlace). Límite declarado de convert_markdown.py."
+  },
+  {
+   "difference": "architecture/decisions/adr-0004-windows-x64-target-platform: readers/strong: only after \"Procesos con spawn:\"",
+   "reason": "Lector Markdown: su expresión de negrita (`\\*\\*([^*\\n]+?)\\*\\*`) no reconoce una negrita con `*` o cursiva interior, o empareja marcas de dos negritas distintas; la publicación (markdown-it) y el lector RST sí la leen. Artefacto del lector, no pérdida."
+  },
+  {
+   "difference": "architecture/decisions/adr-0020-repository-branching-and-lfs: readers/strong: only after \"Ramas (trunk-based):\"",
+   "reason": "Lector Markdown: su expresión de negrita (`\\*\\*([^*\\n]+?)\\*\\*`) no reconoce una negrita con `*` o cursiva interior, o empareja marcas de dos negritas distintas; la publicación (markdown-it) y el lector RST sí la leen. Artefacto del lector, no pérdida."
+  },
+  {
+   "difference": "architecture/decisions/adr-0022-hybrid-approach-and-task-decomposition: readers/lists: only before [\"Decisión\", true, [[1, \"El enfoque del proyecto es híbrido. Se fija de antemano lo que es caro cambiar (alcance, arquitectura, contratos entre componentes, plataforma, licencias) y se decide durante la iteración lo que es barato cambiar (implementación interna de un componente, orden de las tareas de un slice).\"], [2, \"Descomposición en cuatro niveles: fase → iteración (por riesgo o por casos de uso) → slice (incremento ejecutable de extremo a extremo de un escenario de caso de uso) → tarea (un cambio en un componente con TDD, con una prueba como criterio de terminado, en un PR de menos de un día).\"], [3, \"Término *slice* en lugar de su traducción, añadido al vocabulario junto con phase, iteration y task. Task es un concepto del proceso y nunca sinónimo de job.\"], [4, \"No se descompone por capas técnicas. El primer slice de un proyecto prepara el entorno; los demás implementan escenarios de casos de uso.\"]]]",
+   "reason": "Lector Markdown: interpreta como texto del elemento una negrita con cursiva interior (`**Término *slice* …**`) con las marcas; la publicación y el lector RST leen el texto sin marcas. Artefacto del lector."
+  },
+  {
+   "difference": "architecture/decisions/adr-0022-hybrid-approach-and-task-decomposition: readers/lists: only after [\"Decisión\", true, [[1, \"El enfoque del proyecto es híbrido. Se fija de antemano lo que es caro cambiar (alcance, arquitectura, contratos entre componentes, plataforma, licencias) y se decide durante la iteración lo que es barato cambiar (implementación interna de un componente, orden de las tareas de un slice).\"], [2, \"Descomposición en cuatro niveles: fase → iteración (por riesgo o por casos de uso) → slice (incremento ejecutable de extremo a extremo de un escenario de caso de uso) → tarea (un cambio en un componente con TDD, con una prueba como criterio de terminado, en un PR de menos de un día).\"], [3, \"Término slice en lugar de su traducción, añadido al vocabulario junto con phase, iteration y task. Task es un concepto del proceso y nunca sinónimo de job.\"], [4, \"No se descompone por capas técnicas. El primer slice de un proyecto prepara el entorno; los demás implementan escenarios de casos de uso.\"]]]",
+   "reason": "Lector Markdown: interpreta como texto del elemento una negrita con cursiva interior (`**Término *slice* …**`) con las marcas; la publicación y el lector RST leen el texto sin marcas. Artefacto del lector."
+  },
+  {
+   "difference": "architecture/decisions/adr-0022-hybrid-approach-and-task-decomposition: readers/strong: only after \"Término slice\"",
+   "reason": "Lector Markdown: su expresión de negrita (`\\*\\*([^*\\n]+?)\\*\\*`) no reconoce una negrita con `*` o cursiva interior, o empareja marcas de dos negritas distintas; la publicación (markdown-it) y el lector RST sí la leen. Artefacto del lector, no pérdida."
+  },
+  {
+   "difference": "architecture/decisions/adr-0029-process-tree-termination-on-windows: readers/lists: only before [\"9. Propuesta de implementación (T34 y T35, tras aprobar D1)\", true, [[1, \"Contrato en workers/process_tree_terminator.py (corrige la ubicación de ADR-0013):\"]]]",
+   "reason": "Lector Markdown: un bloque de código sangrado dentro de un elemento parte la lista numerada en dos; la publicación y el lector RST ven una sola lista con los mismos números y textos. Artefacto del lector."
+  },
+  {
+   "difference": "architecture/decisions/adr-0029-process-tree-termination-on-windows: readers/lists: only before [\"9. Propuesta de implementación (T34 y T35, tras aprobar D1)\", true, [[2, \"WindowsProcessTreeTerminator (workers/windows_process_tree_terminator.py): crea el Job Object en __init__ y asigna el worker en register_root_process (OpenProcess con PROCESS_SET_QUOTA | PROCESS_TERMINATE; el handle de multiprocessing impide que el PID se reutilice entretanto). terminate_tree llama a TerminateJobObject y espera a que ActiveProcesses llegue a 0; release llama a CloseHandle.\"], [3, \"PosixProcessTreeTerminator: terminate_tree llama a os.killpg(pgid, SIGKILL) mientras el grupo tenga miembros. El worker crea su grupo al arrancar (worker_loop, antes de leer la primera instrucción), porque un proceso padre no puede cambiar el grupo de un hijo que ya ejecutó exec.\"], [4, \"Inyección: ProcessWorkerPool recibe una fábrica Callable[[], ProcessTreeTerminator]; composition_root.py elige la implementación según sys.platform.\"], [5, \"Uso en el pool:\"], [6, \"Estado: el pool no cambia estados; publica lo que ocurrió y el proceso principal escribe CANCELLED, FAILED o nada, según la situación (tabla del contexto).\"]]]",
+   "reason": "Lector Markdown: un bloque de código sangrado dentro de un elemento parte la lista numerada en dos; la publicación y el lector RST ven una sola lista con los mismos números y textos. Artefacto del lector."
+  },
+  {
+   "difference": "architecture/decisions/adr-0029-process-tree-termination-on-windows: readers/lists: only after [\"9. Propuesta de implementación (T34 y T35, tras aprobar D1)\", true, [[1, \"Contrato en workers/process_tree_terminator.py (corrige la ubicación de ADR-0013):\"], [2, \"WindowsProcessTreeTerminator (workers/windows_process_tree_terminator.py): crea el Job Object en __init__ y asigna el worker en register_root_process (OpenProcess con PROCESS_SET_QUOTA | PROCESS_TERMINATE; el handle de multiprocessing impide que el PID se reutilice entretanto). terminate_tree llama a TerminateJobObject y espera a que ActiveProcesses llegue a 0; release llama a CloseHandle.\"], [3, \"PosixProcessTreeTerminator: terminate_tree llama a os.killpg(pgid, SIGKILL) mientras el grupo tenga miembros. El worker crea su grupo al arrancar (worker_loop, antes de leer la primera instrucción), porque un proceso padre no puede cambiar el grupo de un hijo que ya ejecutó exec.\"], [4, \"Inyección: ProcessWorkerPool recibe una fábrica Callable[[], ProcessTreeTerminator]; composition_root.py elige la implementación según sys.platform.\"], [5, \"Uso en el pool:\"], [6, \"Estado: el pool no cambia estados; publica lo que ocurrió y el proceso principal escribe CANCELLED, FAILED o nada, según la situación (tabla del contexto).\"]]]",
+   "reason": "Lector Markdown: un bloque de código sangrado dentro de un elemento parte la lista numerada en dos; la publicación y el lector RST ven una sola lista con los mismos números y textos. Artefacto del lector."
+  },
+  {
+   "difference": "architecture/decisions/adr-0034-single-coordinator-and-isolated-execution: readers/tables: only after [\"Contexto\", null, [[\"Alternativa\", \"Tiempo\", \"Memoria\"]], [[\"Pool caliente\", \"0,594 s\", \"327 MiB\"], [\"Hilos\", \"0,691 s\", \"89 MiB\"], [\"Un proceso por job\", \"2,138 s\", \"371 MiB\"], [\"Secuencial\", \"2,107 s\", \"—\"]]]",
+   "reason": "Lector Markdown: solo lee tablas en la columna 0; esta tabla está dentro de un elemento de lista. La publicación y el lector RST la leen. Artefacto del lector; ningún verificador consume esa tabla."
+  },
+  {
+   "difference": "engineering/documentation-strategy: readers/strong: only before \"A1. …\"",
+   "reason": "Lector Markdown: cuenta como negrita el texto `**…**` escrito dentro de código en línea; ni la publicación ni el lector RST lo tratan como negrita. Artefacto del lector, no pérdida."
+  },
+  {
+   "difference": "engineering/documentation-strategy: readers/references: ('external', 'https://…'): 1 != None",
+   "reason": "Lector Markdown: cuenta como enlace el texto `[texto](https://…)` escrito dentro de código en línea; ni la publicación ni el lector RST lo tratan como enlace. Artefacto del lector, no pérdida."
+  },
+  {
+   "difference": "engineering/mechanism-inventory: readers/strong: only before \"AN.\"",
+   "reason": "Lector Markdown: cuenta como negrita el texto `**…**` escrito dentro de código en línea; ni la publicación ni el lector RST lo tratan como negrita. Artefacto del lector, no pérdida."
+  },
+  {
+   "difference": "engineering/mechanism-inventory: readers/strong: only before \"Estado:\"",
+   "reason": "Lector Markdown: cuenta como negrita el texto `**…**` escrito dentro de código en línea; ni la publicación ni el lector RST lo tratan como negrita. Artefacto del lector, no pérdida."
+  },
+  {
+   "difference": "engineering/mechanism-inventory: readers/strong: only before \"Verificación:\"",
+   "reason": "Lector Markdown: cuenta como negrita el texto `**…**` escrito dentro de código en línea; ni la publicación ni el lector RST lo tratan como negrita. Artefacto del lector, no pérdida."
+  },
+  {
+   "difference": "knowledge-base/methodology/framework-integration: readers/strong: only before \"Requisitos (BABOK con la jerarquía de la base de conocimiento):\"",
+   "reason": "Conversión: RST no anida un enlace dentro de una negrita; la negrita se parte alrededor del enlace, que se conserva (se pierde solo el realce del texto del enlace). Límite declarado de convert_markdown.py."
+  },
+  {
+   "difference": "knowledge-base/methodology/framework-integration: readers/strong: only after \"):\"",
+   "reason": "Conversión: RST no anida un enlace dentro de una negrita; la negrita se parte alrededor del enlace, que se conserva (se pierde solo el realce del texto del enlace). Límite declarado de convert_markdown.py."
+  },
+  {
+   "difference": "knowledge-base/methodology/framework-integration: readers/strong: only after \"Requisitos (BABOK con la jerarquía de la\"",
+   "reason": "Conversión: RST no anida un enlace dentro de una negrita; la negrita se parte alrededor del enlace, que se conserva (se pierde solo el realce del texto del enlace). Límite declarado de convert_markdown.py."
+  },
+  {
+   "difference": "knowledge-base/methodology/work-product-model: readers/strong: only before \"Estado:\"",
+   "reason": "Lector Markdown: cuenta como negrita el texto `**…**` escrito dentro de código en línea; ni la publicación ni el lector RST lo tratan como negrita. Artefacto del lector, no pérdida."
+  },
+  {
+   "difference": "knowledge-base/research/sphinx-analysis: readers/strong: only before \"Lección para la gestión de configuración:\"",
+   "reason": "Conversión: RST no anida un enlace dentro de una negrita; la negrita se parte alrededor del enlace, que se conserva (se pierde solo el realce del texto del enlace). Límite declarado de convert_markdown.py."
+  },
+  {
+   "difference": "knowledge-base/research/sphinx-analysis: readers/strong: only after \":\"",
+   "reason": "Conversión: RST no anida un enlace dentro de una negrita; la negrita se parte alrededor del enlace, que se conserva (se pierde solo el realce del texto del enlace). Límite declarado de convert_markdown.py."
+  },
+  {
+   "difference": "knowledge-base/research/sphinx-analysis: readers/strong: only after \"Lección para la\"",
+   "reason": "Conversión: RST no anida un enlace dentro de una negrita; la negrita se parte alrededor del enlace, que se conserva (se pierde solo el realce del texto del enlace). Límite declarado de convert_markdown.py."
+  },
+  {
+   "difference": "knowledge-base/research/vlc-android-android-17: readers/strong: only before \"H3 (Android) y la ejecución larga de UC-03.\"",
+   "reason": "Conversión: RST no anida un enlace dentro de una negrita; la negrita se parte alrededor del enlace, que se conserva (se pierde solo el realce del texto del enlace). Límite declarado de convert_markdown.py."
+  },
+  {
+   "difference": "knowledge-base/research/vlc-android-android-17: readers/strong: only before \"SUP-C13\"",
+   "reason": "Conversión: RST no anida un enlace dentro de una negrita; la negrita se parte alrededor del enlace, que se conserva (se pierde solo el realce del texto del enlace). Límite declarado de convert_markdown.py."
+  },
+  {
+   "difference": "knowledge-base/research/vlc-android-android-17: readers/strong: only before \"UC-25 A7.\"",
+   "reason": "Conversión: RST no anida un enlace dentro de una negrita; la negrita se parte alrededor del enlace, que se conserva (se pierde solo el realce del texto del enlace). Límite declarado de convert_markdown.py."
+  },
+  {
+   "difference": "knowledge-base/research/vlc-android-android-17: readers/strong: only before \"UC-27 y diseño, §18.9.\"",
+   "reason": "Conversión: RST no anida un enlace dentro de una negrita; la negrita se parte alrededor del enlace, que se conserva (se pierde solo el realce del texto del enlace). Límite declarado de convert_markdown.py."
+  },
+  {
+   "difference": "knowledge-base/research/vlc-android-android-17: readers/strong: only after \".\"",
+   "reason": "Conversión: RST no anida un enlace dentro de una negrita; la negrita se parte alrededor del enlace, que se conserva (se pierde solo el realce del texto del enlace). Límite declarado de convert_markdown.py."
+  },
+  {
+   "difference": "knowledge-base/research/vlc-android-android-17: readers/strong: only after \"A7.\"",
+   "reason": "Conversión: RST no anida un enlace dentro de una negrita; la negrita se parte alrededor del enlace, que se conserva (se pierde solo el realce del texto del enlace). Límite declarado de convert_markdown.py."
+  },
+  {
+   "difference": "knowledge-base/research/vlc-android-android-17: readers/strong: only after \"H3 (Android) y la ejecución larga de\"",
+   "reason": "Conversión: RST no anida un enlace dentro de una negrita; la negrita se parte alrededor del enlace, que se conserva (se pierde solo el realce del texto del enlace). Límite declarado de convert_markdown.py."
+  },
+  {
+   "difference": "knowledge-base/research/vlc-android-android-17: readers/strong: only after \"y diseño, §18.9.\"",
+   "reason": "Conversión: RST no anida un enlace dentro de una negrita; la negrita se parte alrededor del enlace, que se conserva (se pierde solo el realce del texto del enlace). Límite declarado de convert_markdown.py."
+  },
+  {
+   "difference": "project-management/compliance-matrix: readers/strong: only before \"N.\"",
+   "reason": "Lector Markdown: cuenta como negrita el texto `**…**` escrito dentro de código en línea; ni la publicación ni el lector RST lo tratan como negrita. Artefacto del lector, no pérdida."
+  },
+  {
+   "difference": "project-management/risk-list: readers/strong: only before \"Tratamiento en el plan de E3:\"",
+   "reason": "Conversión: RST no anida un enlace dentro de una negrita; la negrita se parte alrededor del enlace, que se conserva (se pierde solo el realce del texto del enlace). Límite declarado de convert_markdown.py."
+  },
+  {
+   "difference": "project-management/risk-list: readers/strong: only after \":\"",
+   "reason": "Conversión: RST no anida un enlace dentro de una negrita; la negrita se parte alrededor del enlace, que se conserva (se pierde solo el realce del texto del enlace). Límite declarado de convert_markdown.py."
+  },
+  {
+   "difference": "project-management/risk-list: readers/strong: only after \"Tratamiento en el\"",
+   "reason": "Conversión: RST no anida un enlace dentro de una negrita; la negrita se parte alrededor del enlace, que se conserva (se pierde solo el realce del texto del enlace). Límite declarado de convert_markdown.py."
+  },
+  {
+   "difference": "requirements/requirements-analysis: readers/tables: only after [\"9. Decisiones\", null, [[\"Parámetro\", \"Alcance\"]], [[\"sleep_interval, max_sleep_interval\", \"Antes de cada descarga de la instancia\"], [\"sleep_interval_requests\", \"Entre peticiones de una extracción\"], [\"ratelimit\", \"Por transferencia\"], [\"concurrent_fragment_downloads\", \"Hilos por descarga\"], [\"retries, fragment_retries, extractor_retries, file_access_retries\", \"Reintentos por tipo de operación\"], [\"retry_sleep_functions\", \"Espera entre reintentos\"], [\"socket_timeout\", \"Por conexión\"]]]",
+   "reason": "Lector Markdown: solo lee tablas en la columna 0; esta tabla está dentro de un elemento de lista. La publicación y el lector RST la leen. Artefacto del lector; ningún verificador consume esa tabla."
+  },
+  {
+   "difference": "standards/configuration-management: readers/strong: only before \"Estado:\"",
+   "reason": "Lector Markdown: cuenta como negrita el texto `**…**` escrito dentro de código en línea; ni la publicación ni el lector RST lo tratan como negrita. Artefacto del lector, no pérdida."
+  },
+  {
+   "difference": "standards/configuration-management: readers/strong: only before \"Fuentes:\"",
+   "reason": "Lector Markdown: cuenta como negrita el texto `**…**` escrito dentro de código en línea; ni la publicación ni el lector RST lo tratan como negrita. Artefacto del lector, no pérdida."
+  },
+  {
+   "difference": "standards/configuration-management: readers/strong: only before \"Responsabilidad:\"",
+   "reason": "Lector Markdown: cuenta como negrita el texto `**…**` escrito dentro de código en línea; ni la publicación ni el lector RST lo tratan como negrita. Artefacto del lector, no pérdida."
+  },
+  {
+   "difference": "standards/configuration-management: readers/strong: only before \"kebab-case\"",
+   "reason": "Conversión: `***x***` es negrita y cursiva anidadas; RST no anida y se conserva la marca exterior (cursiva). Se pierde el realce de negrita, no el texto."
+  },
+  {
+   "difference": "standards/git-branches-commits-and-hooks: readers/strong: only after \"Los commits de merge pasan por el hook commit-msg.\"",
+   "reason": "Lector Markdown: su expresión de negrita (`\\*\\*([^*\\n]+?)\\*\\*`) no reconoce una negrita con `*` o cursiva interior, o empareja marcas de dos negritas distintas; la publicación (markdown-it) y el lector RST sí la leen. Artefacto del lector, no pérdida."
+  },
+  {
+   "difference": "standards/requirements-and-modeling: readers/strong: only before \"conocimiento documentado en la integración de marcos, §5 (primaria consultada en la 1.1.0, Hora 15); el 2026-11-28 el entorno solo tiene el PDF (/tmp/uml24-src/UMLen24hs--.pdf), sin texto extraído, y no se releyó → RQ8.\"",
+   "reason": "Lector Markdown: su expresión de negrita (`\\*\\*([^*\\n]+?)\\*\\*`) no reconoce una negrita con `*` o cursiva interior, o empareja marcas de dos negritas distintas; la publicación (markdown-it) y el lector RST sí la leen. Artefacto del lector, no pérdida."
+  },
+  {
+   "difference": "standards/requirements-and-modeling: readers/strong: only after \"Convenciones propias de ehangor:\"",
+   "reason": "Lector Markdown: su expresión de negrita (`\\*\\*([^*\\n]+?)\\*\\*`) no reconoce una negrita con `*` o cursiva interior, o empareja marcas de dos negritas distintas; la publicación (markdown-it) y el lector RST sí la leen. Artefacto del lector, no pérdida."
+  },
+  {
+   "difference": "standards/requirements-and-modeling: readers/strong: only after \"UML en 24 horas y GRAPPLE:\"",
+   "reason": "Lector Markdown: su expresión de negrita (`\\*\\*([^*\\n]+?)\\*\\*`) no reconoce una negrita con `*` o cursiva interior, o empareja marcas de dos negritas distintas; la publicación (markdown-it) y el lector RST sí la leen. Artefacto del lector, no pérdida."
+  },
+  {
+   "difference": "standards/templates/use-case: readers/strong: only before \"A<n>. <nombre>:\"",
+   "reason": "Lector Markdown: cuenta como negrita el texto `**…**` escrito dentro de código en línea; ni la publicación ni el lector RST lo tratan como negrita. Artefacto del lector, no pérdida."
+  },
+  {
+   "difference": "standards/templates/use-case: readers/strong: only before \"E<n>. <nombre>:\"",
+   "reason": "Lector Markdown: cuenta como negrita el texto `**…**` escrito dentro de código en línea; ni la publicación ni el lector RST lo tratan como negrita. Artefacto del lector, no pérdida."
+  }
+ ],
+ "stale_acceptances": []
+}

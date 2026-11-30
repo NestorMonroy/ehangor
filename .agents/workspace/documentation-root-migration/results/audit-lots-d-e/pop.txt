@@ -1,0 +1,74 @@
+006b9ac A  doc/engineering/dependency-register.rst
+006b9ac A  doc/engineering/development-case.rst
+006b9ac A  doc/engineering/document-disposition.rst
+006b9ac A  doc/engineering/documentation-strategy.rst
+006b9ac A  doc/engineering/index.rst
+006b9ac A  doc/engineering/mechanism-inventory.rst
+006b9ac R053 doc/engineering/validation-use-case-model.md doc/engineering/validation-use-case-model.rst
+006b9ac A  doc/engineering/yt-dlp-update-procedure.rst
+006b9ac A  doc/quality/experiments/android-17-absence-searches.rst
+006b9ac A  doc/quality/experiments/architecture-inventory.rst
+006b9ac A  doc/quality/experiments/execution-alternatives.rst
+006b9ac A  doc/quality/experiments/requirements-qualification.rst
+006b9ac A  doc/quality/experiments/t33-process-tree-termination.rst
+006b9ac A  doc/quality/index.rst
+006b9ac A  doc/quality/verification-model.rst
+5c38f45 A  doc/analysis/actors.rst
+5c38f45 A  doc/analysis/behavior-models.rst
+5c38f45 A  doc/analysis/capabilities.rst
+5c38f45 A  doc/analysis/domain-model.rst
+5c38f45 A  doc/analysis/index.rst
+5c38f45 A  doc/analysis/processes.rst
+5c38f45 A  doc/analysis/system-context.rst
+5c38f45 A  doc/architecture/00-vocabulary.rst
+5c38f45 A  doc/architecture/01-architecture.rst
+5c38f45 A  doc/architecture/02-flows-persistence-and-operations.rst
+5c38f45 A  doc/architecture/03-target-architecture-and-evolution.rst
+5c38f45 A  doc/architecture/architecture-classification.rst
+5c38f45 A  doc/architecture/decisions/adr-0001-project-scope.rst
+5c38f45 A  doc/architecture/decisions/adr-0002-pinned-yt-dlp-version.rst
+5c38f45 A  doc/architecture/decisions/adr-0003-packaging-with-uv-and-pyproject.rst
+5c38f45 A  doc/architecture/decisions/adr-0004-windows-x64-target-platform.rst
+5c38f45 A  doc/architecture/decisions/adr-0005-vendored-ffmpeg-lgpl-shared.rst
+5c38f45 A  doc/architecture/decisions/adr-0006-ffmpeg-resolution-and-verification.rst
+5c38f45 A  doc/architecture/decisions/adr-0007-project-license-unlicense.rst
+5c38f45 A  doc/architecture/decisions/adr-0008-process-based-worker-pool.rst
+5c38f45 A  doc/architecture/decisions/adr-0009-playlist-expansion-into-jobs.rst
+5c38f45 A  doc/architecture/decisions/adr-0010-sqlite-persistent-queue.rst
+5c38f45 A  doc/architecture/decisions/adr-0011-code-conventions.rst
+5c38f45 A  doc/architecture/decisions/adr-0012-no-download-archive-no-database-triggers.rst
+5c38f45 A  doc/architecture/decisions/adr-0013-process-tree-terminator-abstraction.rst
+5c38f45 A  doc/architecture/decisions/adr-0014-use-case-structure-and-vocabulary.rst
+5c38f45 A  doc/architecture/decisions/adr-0015-project-and-package-name.rst
+5c38f45 A  doc/architecture/decisions/adr-0016-component-packages-and-flat-layout.rst
+5c38f45 A  doc/architecture/decisions/adr-0017-ffmpeg-inspired-public-api-and-dependency-graph.rst
+5c38f45 A  doc/architecture/decisions/adr-0018-ffmpeg-build-selection.rst
+5c38f45 A  doc/architecture/decisions/adr-0019-code-quality-tools.rst
+5c38f45 A  doc/architecture/decisions/adr-0020-repository-branching-and-lfs.rst
+5c38f45 A  doc/architecture/decisions/adr-0021-tdd-and-windows-validation-without-ci.rst
+5c38f45 R054 doc/architecture/decisions/adr-0022-hybrid-approach-and-task-decomposition.md doc/architecture/decisions/adr-0022-hybrid-approach-and-task-decomposition.rst
+5c38f45 R053 doc/architecture/decisions/adr-0023-roles-and-scope-boxed-iterations.md doc/architecture/decisions/adr-0023-roles-and-scope-boxed-iterations.rst
+5c38f45 R057 doc/architecture/decisions/adr-0024-verification-by-tdd-and-review-focus.md doc/architecture/decisions/adr-0024-verification-by-tdd-and-review-focus.rst
+5c38f45 A  doc/architecture/decisions/adr-0025-reference-material-distribution.rst
+5c38f45 A  doc/architecture/decisions/adr-0026-smart-app-control-precondition.rst
+5c38f45 A  doc/architecture/decisions/adr-0027-video-links-inside-lists.rst
+5c38f45 A  doc/architecture/decisions/adr-0028-playlist-child-output-template.rst
+5c38f45 A  doc/architecture/decisions/adr-0029-process-tree-termination-on-windows.rst
+5c38f45 A  doc/architecture/decisions/adr-0030-final-file-ownership-claims.rst
+5c38f45 A  doc/architecture/decisions/adr-0031-site-waits-and-network-waits.rst
+5c38f45 R055 doc/architecture/decisions/adr-0032-reusable-engine-and-platform-capabilities.md doc/architecture/decisions/adr-0032-reusable-engine-and-platform-capabilities.rst
+5c38f45 A  doc/architecture/decisions/adr-0033-output-identity-and-storage-references.rst
+5c38f45 A  doc/architecture/decisions/adr-0034-single-coordinator-and-isolated-execution.rst
+5c38f45 R067 doc/architecture/decisions/adr-0035-derived-results-and-stage-composition.md doc/architecture/decisions/adr-0035-derived-results-and-stage-composition.rst
+5c38f45 R061 doc/architecture/decisions/adr-0036-commercial-entitlement-boundary.md doc/architecture/decisions/adr-0036-commercial-entitlement-boundary.rst
+5c38f45 A  doc/architecture/decisions/adr-0037-product-identity-ehangor.rst
+5c38f45 A  doc/architecture/decisions/adr-0038-ffmpeg-outside-the-repository.rst
+5c38f45 A  doc/architecture/decisions/index.rst
+5c38f45 A  doc/architecture/index.rst
+5c38f45 A  doc/business/business-model-and-case.rst
+5c38f45 A  doc/business/business-objectives.rst
+5c38f45 R067 doc/business/index.md doc/business/index.rst
+5c38f45 M  doc/engineering/document-disposition.rst
+5c38f45 A  doc/product/index.rst
+5c38f45 A  doc/product/product-roadmap.rst
+5c38f45 A  doc/product/vision.rst

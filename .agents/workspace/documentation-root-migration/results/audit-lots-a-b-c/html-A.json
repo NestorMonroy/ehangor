@@ -1,0 +1,1702 @@
+{
+ "standards/configuration-management": {
+  "words": [
+   6138,
+   6143
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "Gestión de configuración documental [...] estándar de identidad documental, gestión de"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "los metadatos de cada familia documental. [...] estándar revisado (vocabulario de la normativa,"
+   },
+   {
+    "tag": "replace",
+    "old": "Fuentes:",
+    "new": "Fuentes :",
+    "ctx": "otros documentos enlazan esas anclas (N9). [...] PMBOK 8 para línea base, plan"
+   },
+   {
+    "tag": "replace",
+    "old": "(objetivo doc/ ),",
+    "new": "(raíz desde la instrucción 1.3.0),",
+    "ctx": "registro Alcance Documentos propios de doc/ [...] registros de evidencia de quality/experiments/ y"
+   }
+  ],
+  "tables": [
+   12,
+   12
+  ],
+  "table_diff": [
+   {
+    "table": 9,
+    "old_rows": 13,
+    "new_rows": 13,
+    "cells_old": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "cells_new": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "first_diff": [
+     3,
+     [
+      "Alcance",
+      "Documentos propios de doc/ (objetivo doc/ ), registros de evidencia de quality/experiments/ y elementos de configuración del §6. No gobierna el material de terceros más allá de su excepción, ni los nombres de código (los gobiernan ADR-0011 y PEP 8)"
+     ],
+     [
+      "Alcance",
+      "Documentos propios de doc/ (raíz desde la instrucción 1.3.0), registros de evidencia de quality/experiments/ y elementos de configuración del §6. No gobierna el material de terceros más allá de su excepción, ni los nombres de código (los gobiernan ADR-0011 y PEP 8)"
+     ]
+    ]
+   }
+  ],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     3,
+     "Responsabilidad: estándar de identidad d"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "code",
+     "doc/"
+    ],
+    [
+     "strong",
+     "Fuentes:"
+    ],
+    [
+     "code",
+     "docs"
+    ],
+    [
+     "strong",
+     "kebab-case"
+    ]
+   ],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   33,
+   33
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "standards/engineering-mechanisms": {
+  "words": [
+   1294,
+   1295
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "de responsabilidades y mecanismos de ingeniería [...] estándar que fija cómo se separan"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "(hooks, verificadores, generadores, instrumentos de experimentos). [...] estándar revisado (vocabulario de la normativa,"
+   },
+   {
+    "tag": "replace",
+    "old": "Fuentes:",
+    "new": "Fuentes :",
+    "ctx": "ingeniería ( inventario de mecanismos ). [...] instrucción 1.2.0, §29 a §35 (separación"
+   },
+   {
+    "tag": "replace",
+    "old": "knowledge-base/references/clean-code-guidelines/ ,",
+    "new": "knowledge-base/references/clean-code-guidelines/,",
+    "ctx": "leída (Clean Code, material entregado en [...] secundaria): cohesión como grado en que"
+   },
+   {
+    "tag": "replace",
+    "old": "5bc5c6b ,",
+    "new": "5bc5c6b,",
+    "ctx": "EM9. Ejemplos de referencia leídos (Thyrox, [...] sin copiar código): mecanismos de verificación"
+   }
+  ],
+  "tables": [
+   4,
+   4
+  ],
+  "table_diff": [
+   {
+    "table": 1,
+    "old_rows": 12,
+    "new_rows": 12,
+    "cells_old": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "cells_new": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "first_diff": [
+     4,
+     [
+      "Fundamentos",
+      "Origen: instrucción 1.2.0, §29 a §35 y §138. Fuente leída (Clean Code, material entregado en knowledge-base/references/clean-code-guidelines/ , secundaria): cohesión como grado en que los elementos de un módulo sirven a un propósito único ( glossary/cohesion.md , líneas 9 a 11) y responsabilidad única: un módulo con una sola razón para cambiar ( principle/srp.md , línea 9) → EM2, EM5 y EM9. Ejemplos de referencia leídos (Thyrox, 5bc5c6b , sin copiar código): mecanismos de verificación con contrato de salida explícito ( src/verify/commit_identity.py , línea 28) y su organización en src/verify/ ( análisis de Thyrox ) → §3; Thyrox no es dependencia (EM4, EM8). Convenciones propias: la ubicación tools/<responsabilidad>/ y las cinco naturalezas del §2. RUP: no disponible"
+     ],
+     [
+      "Fundamentos",
+      "Origen: instrucción 1.2.0, §29 a §35 y §138. Fuente leída (Clean Code, material entregado en knowledge-base/references/clean-code-guidelines/, secundaria): cohesión como grado en que los elementos de un módulo sirven a un propósito único ( glossary/cohesion.md , líneas 9 a 11) y responsabilidad única: un módulo con una sola razón para cambiar ( principle/srp.md , línea 9) → EM2, EM5 y EM9. Ejemplos de referencia leídos (Thyrox, 5bc5c6b, sin copiar código): mecanismos de verificación con contrato de salida explícito ( src/verify/commit_identity.py , línea 28) y su organización en src/verify/ ( análisis de Thyrox ) → §3; Thyrox no es dependencia (EM4, EM8). Convenciones propias: la ubicación tools/<responsabilidad>/ y las cinco naturalezas del §2. RUP: no disponible"
+     ]
+    ]
+   }
+  ],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     3,
+     "Responsabilidad: estándar que fija cómo "
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "strong",
+     "Fuentes:"
+    ],
+    [
+     "strong",
+     "Fuente leída (Clean Code, material entregado en knowledge-base/references/clean-code-guidelines/ , secundaria):"
+    ],
+    [
+     "code",
+     "knowledge-base/references/clean-code-guidelines/"
+    ],
+    [
+     "strong",
+     "Ejemplos de referencia leídos (Thyrox, 5bc5c6b , sin copiar código):"
+    ],
+    [
+     "code",
+     "5bc5c6b"
+    ]
+   ],
+   "added": [
+    [
+     "strong",
+     "Fuente leída (Clean Code, material entregado en knowledge-base/references/clean-code-guidelines/, secundaria):"
+    ],
+    [
+     "strong",
+     "Ejemplos de referencia leídos (Thyrox, 5bc5c6b, sin copiar código):"
+    ]
+   ]
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   15,
+   15
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "standards/git-branches-commits-and-hooks": {
+  "words": [
+   5126,
+   5129
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "Ramas, commits y hooks [...] estándar de gestión de configuración en"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "base, releases , etiquetas y recuperación. [...] estándar revisado (vocabulario de la normativa,"
+   },
+   {
+    "tag": "replace",
+    "old": "Fuentes:",
+    "new": "Fuentes :",
+    "ctx": "Git del caso de desarrollo . [...] dirección de ramas de la instrucción"
+   },
+   {
+    "tag": "replace",
+    "old": "vivo:",
+    "new": "vivo :",
+    "ctx": "PMBOK 8, UML ni GRAPPLE. Registro [...] el inventario de ramas, su disposición"
+   },
+   {
+    "tag": "replace",
+    "old": "commit-msg .",
+    "new": "commit-msg.",
+    "ctx": "de merge pasan por el hook [...] Comprobado con Git 2.43.0: git merge"
+   },
+   {
+    "tag": "replace",
+    "old": "--reset-author",
+    "new": "–reset-author",
+    "ctx": "sobre la configuración. No se usa [...] para sustituir la autoría. Los mensajes"
+   }
+  ],
+  "tables": [
+   12,
+   12
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     4,
+     "Responsabilidad: estándar de gestión de "
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "code",
+     "develop"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "strong",
+     "Fuentes:"
+    ],
+    [
+     "strong",
+     "Registro vivo:"
+    ],
+    [
+     "strong",
+     "Los commits de merge pasan por el hook commit-msg ."
+    ],
+    [
+     "em",
+     "merge"
+    ],
+    [
+     "code",
+     "commit-msg"
+    ],
+    [
+     "strong",
+     "No se usa --reset-author"
+    ],
+    [
+     "code",
+     "--reset-author"
+    ]
+   ],
+   "added": [
+    [
+     "strong",
+     "Los commits de merge pasan por el hook commit-msg."
+    ],
+    [
+     "strong",
+     "No se usa –reset-author"
+    ]
+   ]
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   29,
+   29
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "standards/index": {
+  "words": [
+   9074,
+   9073
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "Normativa [...] autoridad normativa propia de ehangor: distinguir"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "la necesidad que satisface cada uno. [...] propuesta normativa establecida en la instrucción"
+   },
+   {
+    "tag": "replace",
+    "old": "Ubicación:",
+    "new": "Ubicación :",
+    "ctx": "( gestión de configuración, §6 ). [...] doc/standards/ prepara la ubicación objetivo doc/standards/"
+   },
+   {
+    "tag": "replace",
+    "old": "prepara la ubicación objetivo doc/standards/ (§56). Forma parte",
+    "new": ", dentro",
+    "ctx": "de configuración, §6 ). Ubicación: doc/standards/ [...] de la raíz documental vigente doc/"
+   },
+   {
+    "tag": "delete",
+    "old": "vigente",
+    "new": "",
+    "ctx": "Forma parte de la raíz documental [...] doc/ ; no es una segunda"
+   },
+   {
+    "tag": "replace",
+    "old": ";",
+    "new": "(trasladada desde docs/source/standards/ en la instrucción 1.3.0, §76);",
+    "ctx": "de la raíz documental vigente doc/ [...] no es una segunda raíz. Se"
+   },
+   {
+    "tag": "replace",
+    "old": "traslada",
+    "new": "trasladó",
+    "ctx": "no es una segunda raíz. Se [...] con el resto del árbol según"
+   },
+   {
+    "tag": "replace",
+    "old": "( G1 , N1 …)",
+    "new": "(G1, N1…)",
+    "ctx": "leen juntos. Los identificadores de condición [...] son locales a su estándar :"
+   },
+   {
+    "tag": "replace",
+    "old": "982765d :",
+    "new": "982765d:",
+    "ctx": "2026-11-28 con el código integrado en [...] las mediciones de abajo que citan"
+   }
+  ],
+  "tables": [
+   31,
+   31
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     3,
+     "Responsabilidad: autoridad normativa pro"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "strong",
+     "Ubicación:"
+    ],
+    [
+     "code",
+     "doc/standards/"
+    ],
+    [
+     "strong",
+     "Los identificadores de condición ( G1 , N1 …) son locales a su estándar"
+    ],
+    [
+     "code",
+     "G1"
+    ],
+    [
+     "code",
+     "N1"
+    ],
+    [
+     "code",
+     "982765d"
+    ],
+    [
+     "code",
+     "templates/"
+    ],
+    [
+     "strong",
+     "Reconciliado el 2026-11-28 con el código integrado en 982765d :"
+    ]
+   ],
+   "added": [
+    [
+     "code",
+     "docs/source/standards/"
+    ],
+    [
+     "strong",
+     "Los identificadores de condición (G1, N1…) son locales a su estándar"
+    ],
+    [
+     "strong",
+     "Reconciliado el 2026-11-28 con el código integrado en 982765d:"
+    ]
+   ]
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   58,
+   58
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "standards/references-and-external-research": {
+  "words": [
+   1348,
+   1351
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "Referencias e investigación externa [...] estándar de cómo ehangor cita fuentes,"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "investigación externa, remitiendo a su metodología. [...] estándar revisado (vocabulario de la normativa,"
+   },
+   {
+    "tag": "replace",
+    "old": "Fuentes:",
+    "new": "Fuentes :",
+    "ctx": "; este estándar no lo repite. [...] instrucción 1.2.0, §18 a §23 (naturaleza"
+   }
+  ],
+  "tables": [
+   3,
+   3
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     3,
+     "Responsabilidad: estándar de cómo ehango"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "strong",
+     "Fuentes:"
+    ]
+   ],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   15,
+   15
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "standards/requirements-and-modeling": {
+  "words": [
+   2304,
+   2306
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "modelado, trazabilidad y productos de trabajo [...] estándar que reúne las obligaciones de"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "diciendo cómo se verifica cada una. [...] estándar revisado (vocabulario de la normativa,"
+   },
+   {
+    "tag": "replace",
+    "old": "Fuentes:",
+    "new": "Fuentes :",
+    "ctx": "cada uno sigue en su autoridad. [...] BABOK v3 y PMBOK 8 tal"
+   },
+   {
+    "tag": "replace",
+    "old": "babok.txt ):",
+    "new": "babok.txt):",
+    "ctx": "Fundamentos Fuente primaria leída (BABOK v3, [...] 5.1 Trace Requirements (línea 3915) →"
+   }
+  ],
+  "tables": [
+   7,
+   7
+  ],
+  "table_diff": [
+   {
+    "table": 1,
+    "old_rows": 12,
+    "new_rows": 12,
+    "cells_old": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "cells_new": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "first_diff": [
+     4,
+     [
+      "Fundamentos",
+      "Fuente primaria leída (BABOK v3, babok.txt ): 5.1 Trace Requirements (línea 3915) → RQ3 y RQ9; 5.2 Maintain Requirements (línea 4142) → RQ1 y RQ2; 5.4 Assess Requirements Changes (línea 4504) y 5.5 Approve Requirements (líneas 4700 a 4712) → RQ6; 3.4 Plan Business Analysis Information Management : organización, nivel de detalle y relaciones de la información (líneas 2213 a 2235) → RQ10. UML en 24 horas y GRAPPLE: conocimiento documentado en la integración de marcos, §5 (primaria consultada en la 1.1.0, Hora 15); el 2026-11-28 el entorno solo tiene el PDF ( /tmp/uml24-src/UMLen24hs--.pdf ), sin texto extraído, y no se releyó → RQ8. Convenciones propias de ehangor: prefijos de identificador, marcas de estado de los flujos, vocabularios y la regla RQ10 (BABOK no prescribe un modelo de productos de trabajo). RUP: no disponible en el entorno ( integración de marcos, §4 )"
+     ],
+     [
+      "Fundamentos",
+      "Fuente primaria leída (BABOK v3, babok.txt): 5.1 Trace Requirements (línea 3915) → RQ3 y RQ9; 5.2 Maintain Requirements (línea 4142) → RQ1 y RQ2; 5.4 Assess Requirements Changes (línea 4504) y 5.5 Approve Requirements (líneas 4700 a 4712) → RQ6; 3.4 Plan Business Analysis Information Management : organización, nivel de detalle y relaciones de la información (líneas 2213 a 2235) → RQ10. UML en 24 horas y GRAPPLE: conocimiento documentado en la integración de marcos, §5 (primaria consultada en la 1.1.0, Hora 15); el 2026-11-28 el entorno solo tiene el PDF ( /tmp/uml24-src/UMLen24hs--.pdf ), sin texto extraído, y no se releyó → RQ8. Convenciones propias de ehangor: prefijos de identificador, marcas de estado de los flujos, vocabularios y la regla RQ10 (BABOK no prescribe un modelo de productos de trabajo). RUP: no disponible en el entorno ( integración de marcos, §4 )"
+     ]
+    ]
+   }
+  ],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     3,
+     "Responsabilidad: estándar que reúne las "
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "strong",
+     "Fuentes:"
+    ],
+    [
+     "em",
+     "UML en 24 horas"
+    ],
+    [
+     "strong",
+     "Fuente primaria leída (BABOK v3, babok.txt ):"
+    ],
+    [
+     "code",
+     "babok.txt"
+    ]
+   ],
+   "added": [
+    [
+     "strong",
+     "Fuente primaria leída (BABOK v3, babok.txt):"
+    ]
+   ]
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   41,
+   41
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "standards/rst-representation": {
+  "words": [
+   3611,
+   3614
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "Representación en reStructuredText [...] estándar de representación de la documentación"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "y contenido generado, con sus excepciones. [...] estándar revisado (vocabulario de la normativa,"
+   },
+   {
+    "tag": "replace",
+    "old": "Fuentes:",
+    "new": "Fuentes :",
+    "ctx": "cabecera decía «No autoriza ninguna conversión». [...] la decisión confirmada de que RST"
+   },
+   {
+    "tag": "replace",
+    "old": "(hoy",
+    "new": "(",
+    "ctx": "documentos propios de la raíz documental [...] doc/ , objetivo doc/ ) cuando"
+   },
+   {
+    "tag": "replace",
+    "old": ", objetivo doc/ )",
+    "new": "desde la instrucción 1.3.0)",
+    "ctx": "de la raíz documental (hoy doc/ [...] cuando estén en RST. No se"
+   }
+  ],
+  "tables": [
+   10,
+   10
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     3,
+     "Responsabilidad: estándar de representac"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "strong",
+     "Fuentes:"
+    ],
+    [
+     "code",
+     "doc/"
+    ],
+    [
+     "code",
+     "templates/"
+    ],
+    [
+     "code",
+     ".rst"
+    ]
+   ],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   20,
+   20
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "standards/templates/business-rule": {
+  "words": [
+   878,
+   881
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "Plantilla: regla de negocio [...] estructura de una regla de negocio"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "los tres lugares que la contienen. [...] elaborada en la instrucción ehangor 1.2.0"
+   },
+   {
+    "tag": "replace",
+    "old": "Contrato:",
+    "new": "Contrato :",
+    "ctx": "y, en parte, por check_requirements_model.py . [...] regla de negocio, §14.1 , y"
+   }
+  ],
+  "tables": [
+   3,
+   3
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     3,
+     "Responsabilidad: estructura de una regla"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "strong",
+     "Contrato:"
+    ]
+   ],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   11,
+   11
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "standards/templates/decision": {
+  "words": [
+   779,
+   783
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "Plantilla: decisión [...] estructura de una decisión de análisis"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "fila en el registro de decisiones. [...] elaborada en la instrucción ehangor 1.2.0"
+   },
+   {
+    "tag": "replace",
+    "old": "Contrato:",
+    "new": "Contrato :",
+    "ctx": "check_requirements_model.py y por medición documentada (§5). [...] decisión de análisis, §15.1 del modelo"
+   },
+   {
+    "tag": "replace",
+    "old": "alcance:",
+    "new": "alcance :",
+    "ctx": "productos de trabajo . Fuera de [...] las decisiones de arquitectura (ADR) no"
+   }
+  ],
+  "tables": [
+   3,
+   3
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     4,
+     "Responsabilidad: estructura de una decis"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "strong",
+     "Contrato:"
+    ],
+    [
+     "strong",
+     "Fuera de alcance:"
+    ]
+   ],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   8,
+   8
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "standards/templates/experiment": {
+  "words": [
+   655,
+   658
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "Plantilla: experimento [...] estructura del documento de un experimento"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "de un experimento de quality/experiments/ . [...] elaborada en la instrucción ehangor 1.2.0"
+   },
+   {
+    "tag": "replace",
+    "old": "Contrato:",
+    "new": "Contrato :",
+    "ctx": "es no conforme en parte . [...] experimento, §16.4 del modelo de productos"
+   }
+  ],
+  "tables": [
+   3,
+   3
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     3,
+     "Responsabilidad: estructura del document"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "strong",
+     "Contrato:"
+    ]
+   ],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   6,
+   6
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "standards/templates/finding": {
+  "words": [
+   759,
+   762
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "Plantilla: hallazgo [...] estructura de una entrada de hallazgo"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "el registro de solicitudes y hallazgos. [...] elaborada en la instrucción ehangor 1.2.0"
+   },
+   {
+    "tag": "replace",
+    "old": "Contrato:",
+    "new": "Contrato :",
+    "ctx": "(H-37), y se amplía; medición repetida. [...] hallazgo, §15.5 del modelo de productos"
+   },
+   {
+    "tag": "replace",
+    "old": "compartido:",
+    "new": "compartido :",
+    "ctx": "de productos de trabajo . Registro [...] las solicitudes de cambio ( S-NN"
+   },
+   {
+    "tag": "replace",
+    "old": "H ,",
+    "new": "H,",
+    "ctx": "con la misma orden: 37 filas [...] 13 valores de «Tipo» : «Hallazgo»"
+   }
+  ],
+  "tables": [
+   3,
+   3
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     4,
+     "Responsabilidad: estructura de una entra"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "strong",
+     "Contrato:"
+    ],
+    [
+     "strong",
+     "Registro compartido:"
+    ],
+    [
+     "code",
+     "H"
+    ],
+    [
+     "strong",
+     "37 filas H , 13 valores de «Tipo»"
+    ]
+   ],
+   "added": [
+    [
+     "strong",
+     "37 filas H, 13 valores de «Tipo»"
+    ]
+   ]
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   4,
+   4
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "standards/templates/functional-requirement": {
+  "words": [
+   1601,
+   1604
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "Plantilla: requisito funcional [...] estructura de una entrada del catálogo"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "requisitos funcionales que la atomización creará. [...] elaborada en la instrucción ehangor 1.2.0"
+   },
+   {
+    "tag": "replace",
+    "old": "Contrato:",
+    "new": "Contrato :",
+    "ctx": "FR. No cambia ningún FR existente. [...] requisito funcional, §14.5 del modelo de"
+   }
+  ],
+  "tables": [
+   3,
+   3
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     3,
+     "Responsabilidad: estructura de una entra"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "strong",
+     "Contrato:"
+    ]
+   ],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   10,
+   10
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "standards/templates/index": {
+  "words": [
+   498,
+   501
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "Plantillas metodológicas [...] estructura documental de los productos de"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "comprueba que los productos la siguen. [...] elaboradas en la instrucción ehangor 1.2.0"
+   },
+   {
+    "tag": "replace",
+    "old": "Fuentes:",
+    "new": "Fuentes :",
+    "ctx": "su contrato difieren, gana el contrato. [...] modelo de productos de trabajo, §23"
+   }
+  ],
+  "tables": [
+   1,
+   1
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     3,
+     "Responsabilidad: estructura documental d"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "strong",
+     "Fuentes:"
+    ]
+   ],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   29,
+   29
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "standards/templates/supplementary-requirement": {
+  "words": [
+   710,
+   713
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "Plantilla: requisito suplementario [...] estructura de un requisito suplementario (SUP)"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "incluida la de requisito no funcional. [...] elaborada en la instrucción ehangor 1.2.0"
+   },
+   {
+    "tag": "replace",
+    "old": "Contrato:",
+    "new": "Contrato :",
+    "ctx": "es no conforme en parte . [...] requisito suplementario, §14.6 , y requisito"
+   }
+  ],
+  "tables": [
+   3,
+   3
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     3,
+     "Responsabilidad: estructura de un requis"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "strong",
+     "Contrato:"
+    ]
+   ],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   6,
+   6
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "standards/templates/use-case": {
+  "words": [
+   1104,
+   1108
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "Plantilla: caso de uso [...] estructura de una especificación de caso"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "de caso de uso de ehangor. [...] elaborada en la instrucción ehangor 1.2.0"
+   },
+   {
+    "tag": "replace",
+    "old": "Contrato:",
+    "new": "Contrato :",
+    "ctx": "y, en parte, por check_requirements_model.py . [...] caso de uso, §14.4 del modelo"
+   },
+   {
+    "tag": "replace",
+    "old": "concreta:",
+    "new": "concreta :",
+    "ctx": "contrato ( §16.1 ). Formato que [...] modelo de casos de uso, §2"
+   }
+  ],
+  "tables": [
+   3,
+   3
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     4,
+     "Responsabilidad: estructura de una espec"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "strong",
+     "Contrato:"
+    ],
+    [
+     "strong",
+     "Formato que concreta:"
+    ]
+   ],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   6,
+   6
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "standards/verification-and-evidence": {
+  "words": [
+   1141,
+   1143
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "Verificación, calidad y evidencia [...] estándar de las obligaciones de verificación"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "modelo de verificación para el detalle. [...] estándar revisado (vocabulario de la normativa,"
+   },
+   {
+    "tag": "replace",
+    "old": "Fuentes:",
+    "new": "Fuentes :",
+    "ctx": "; este estándar no los duplica. [...] instrucciones 1.1.0 y 1.1.1 (verificación y"
+   },
+   {
+    "tag": "replace",
+    "old": "5bc5c6b ,",
+    "new": "5bc5c6b,",
+    "ctx": "VE7. Ejemplos de referencia leídos (Thyrox, [...] sin copiar código): contrato de salida"
+   }
+  ],
+  "tables": [
+   3,
+   3
+  ],
+  "table_diff": [
+   {
+    "table": 0,
+    "old_rows": 12,
+    "new_rows": 12,
+    "cells_old": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "cells_new": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "first_diff": [
+     4,
+     [
+      "Fundamentos",
+      "Origen: instrucciones 1.1.0, 1.1.1 y 1.2.0 (§59, §94 a §100) y las lecciones registradas en el modelo de verificación. Fuente primaria leída: PMBOK 8, actividades de configuración que incluyen verificar y auditar los elementos de configuración ( pmbok8.txt , líneas 12202 a 12204) → VE6 y VE7. Ejemplos de referencia leídos (Thyrox, 5bc5c6b , sin copiar código): contrato de salida «0 conforme · 1 violación · 2 sin declaración o sin git» en src/verify/commit_identity.py , línea 28 → VE1; control de anulación como parche aplicado y restauración medida por blob en src/verify/annulment_control.py , líneas 1 a 20 → VE8. Convenciones propias: el contrato de veredictos 0/1/2 y las siete verificaciones son decisiones de ehangor"
+     ],
+     [
+      "Fundamentos",
+      "Origen: instrucciones 1.1.0, 1.1.1 y 1.2.0 (§59, §94 a §100) y las lecciones registradas en el modelo de verificación. Fuente primaria leída: PMBOK 8, actividades de configuración que incluyen verificar y auditar los elementos de configuración ( pmbok8.txt , líneas 12202 a 12204) → VE6 y VE7. Ejemplos de referencia leídos (Thyrox, 5bc5c6b, sin copiar código): contrato de salida «0 conforme · 1 violación · 2 sin declaración o sin git» en src/verify/commit_identity.py , línea 28 → VE1; control de anulación como parche aplicado y restauración medida por blob en src/verify/annulment_control.py , líneas 1 a 20 → VE8. Convenciones propias: el contrato de veredictos 0/1/2 y las siete verificaciones son decisiones de ehangor"
+     ]
+    ]
+   }
+  ],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     3,
+     "Responsabilidad: estándar de las obligac"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "strong",
+     "Fuentes:"
+    ],
+    [
+     "strong",
+     "Ejemplos de referencia leídos (Thyrox, 5bc5c6b , sin copiar código):"
+    ],
+    [
+     "code",
+     "5bc5c6b"
+    ]
+   ],
+   "added": [
+    [
+     "strong",
+     "Ejemplos de referencia leídos (Thyrox, 5bc5c6b, sin copiar código):"
+    ]
+   ]
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   15,
+   15
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ }
+}

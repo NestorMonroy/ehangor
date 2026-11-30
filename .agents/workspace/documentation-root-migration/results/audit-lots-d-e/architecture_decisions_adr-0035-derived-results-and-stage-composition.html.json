@@ -1,0 +1,59 @@
+{
+ "text": [
+  {
+   "op": "replace",
+   "old": "Estado:",
+   "new": "Estado :",
+   "ctx": "identidad propia y composición de operaciones"
+  },
+  {
+   "op": "replace",
+   "old": "Fecha:",
+   "new": "Fecha :",
+   "ctx": "de cualificación. Propuesta en la 2.6.0."
+  },
+  {
+   "op": "replace",
+   "old": "Relación:",
+   "new": "Relación :",
+   "ctx": "2026-11-26 (reconciliado en la instrucción 2.7.0)."
+  }
+ ],
+ "links": [],
+ "nlinks": [
+  4,
+  4
+ ],
+ "tables": {
+  "count": [
+   0,
+   0
+  ],
+  "diff": [],
+  "shape_old": [],
+  "shape_new": []
+ },
+ "lists": [
+  {
+   "op": "delete",
+   "old": "[\"ul\", \"\", 3, [\"Estado: Orientación aceptada (instrucción 2.7.0, §46 y §55);\", \"Fecha: 2026-11-26 (reconciliado en la instrucción 2.7.0).\", \"Relación: generaliza ADR-0033 a operaciones que no son desca\"]]",
+   "new": "",
+   "ctx": ""
+  }
+ ],
+ "code": [],
+ "mermaid": [],
+ "nmermaid": [
+  0,
+  0
+ ],
+ "headings": [],
+ "emph": [
+  {
+   "op": "delete",
+   "old": "strong:Estado: strong:Fecha: strong:Relación:",
+   "new": "",
+   "ctx": ""
+  }
+ ]
+}

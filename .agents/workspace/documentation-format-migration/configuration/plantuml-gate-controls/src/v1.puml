@@ -1,0 +1,10 @@
+
+
+@startuml first-name
+
+  class A   
+	class B
+A --> B
+
+@enduml
+

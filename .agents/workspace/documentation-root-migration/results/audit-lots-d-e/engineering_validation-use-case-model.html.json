@@ -1,0 +1,109 @@
+{
+ "text": [
+  {
+   "op": "replace",
+   "old": "Versión:",
+   "new": "Versión :",
+   "ctx": "uso de la validación en Windows"
+  },
+  {
+   "op": "replace",
+   "old": "Fecha:",
+   "new": "Fecha :",
+   "ctx": "1.1: consolidación del modelo de requisitos"
+  },
+  {
+   "op": "replace",
+   "old": "Origen:",
+   "new": "Origen :",
+   "ctx": "del modelo de requisitos Fecha: 2026-11-26"
+  },
+  {
+   "op": "replace",
+   "old": "actual:",
+   "new": "actual :",
+   "ctx": "requisitos , §2.2 y §3.2 Herramienta"
+  },
+  {
+   "op": "replace",
+   "old": "Reglas:",
+   "new": "Reglas :",
+   "ctx": "scripts/windows/validation_campaign.ps1 ; guion de la campaña"
+  }
+ ],
+ "links": [],
+ "nlinks": [
+  9,
+  9
+ ],
+ "tables": {
+  "count": [
+   3,
+   3
+  ],
+  "diff": [],
+  "shape_old": [
+   [
+    6,
+    [
+     3
+    ]
+   ],
+   [
+    9,
+    [
+     5
+    ]
+   ],
+   [
+    6,
+    [
+     3
+    ]
+   ]
+  ],
+  "shape_new": [
+   [
+    6,
+    [
+     3
+    ]
+   ],
+   [
+    9,
+    [
+     5
+    ]
+   ],
+   [
+    6,
+    [
+     3
+    ]
+   ]
+  ]
+ },
+ "lists": [
+  {
+   "op": "replace",
+   "old": "[\"ul\", \"\", 6, [\"Versión: 1.2 (propuesta; revisada en la reconciliación de ex\", \"Fecha: 2026-11-26\", \"Origen: análisis de requisitos, §2.2 y §3.2\", \"Herramienta actual: scripts/windows/validation_campaign.ps1;\", \"Reglas: VBR-01 a VBR-04 del catálogo de reglas\", \"Principios (SUP-V01 a SUP-V03): lo que no depende de Windows\"]]",
+   "new": "[\"ul\", \"\", 1, [\"Principios (SUP-V01 a SUP-V03): lo que no depende de Windows\"]]",
+   "ctx": ""
+  }
+ ],
+ "code": [],
+ "mermaid": [],
+ "nmermaid": [
+  1,
+  1
+ ],
+ "headings": [],
+ "emph": [
+  {
+   "op": "delete",
+   "old": "strong:Versión: strong:Fecha: strong:Origen: strong:Herramienta actual: strong:Reglas:",
+   "new": "",
+   "ctx": ""
+  }
+ ]
+}

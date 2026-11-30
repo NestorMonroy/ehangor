@@ -1,0 +1,106 @@
+{
+ "documents": 18,
+ "formats": {
+  ".md->.rst": 18
+ },
+ "blocks": 13477,
+ "block_kinds": {
+  "cell": 9909,
+  "directive": 2,
+  "end-list": 95,
+  "end-quote": 1,
+  "field": 59,
+  "heading": 236,
+  "item": 1308,
+  "list": 95,
+  "marker": 2,
+  "paragraph": 1616,
+  "quote": 1,
+  "table": 153
+ },
+ "converted": [
+  "knowledge-base/foundations/business-rules",
+  "knowledge-base/foundations/process-and-value",
+  "knowledge-base/foundations/requirements-hierarchy",
+  "knowledge-base/index",
+  "knowledge-base/methodology/external-research",
+  "knowledge-base/methodology/framework-integration",
+  "knowledge-base/methodology/grapple",
+  "knowledge-base/methodology/work-product-model",
+  "knowledge-base/references/index",
+  "knowledge-base/research/applicability-matrix",
+  "knowledge-base/research/kaupamex-analysis",
+  "knowledge-base/research/kaupamex-inventory",
+  "knowledge-base/research/libvlcsharp-android-17",
+  "knowledge-base/research/reference-inventory",
+  "knowledge-base/research/sphinx-analysis",
+  "knowledge-base/research/thyrox-analysis",
+  "knowledge-base/research/vlc-android-android-17",
+  "knowledge-base/traceability/semantic-relations"
+ ],
+ "requirements_population": null,
+ "differences": [],
+ "accepted": [
+  {
+   "difference": "knowledge-base/methodology/framework-integration: readers/strong: only before \"Requisitos (BABOK con la jerarquía de la base de conocimiento):\"",
+   "reason": "Conversión: RST no anida un enlace dentro de una negrita; la negrita se parte alrededor del enlace, que se conserva (se pierde solo el realce del texto del enlace). Límite declarado de convert_markdown.py."
+  },
+  {
+   "difference": "knowledge-base/methodology/framework-integration: readers/strong: only after \"):\"",
+   "reason": "Conversión: RST no anida un enlace dentro de una negrita; la negrita se parte alrededor del enlace, que se conserva (se pierde solo el realce del texto del enlace). Límite declarado de convert_markdown.py."
+  },
+  {
+   "difference": "knowledge-base/methodology/framework-integration: readers/strong: only after \"Requisitos (BABOK con la jerarquía de la\"",
+   "reason": "Conversión: RST no anida un enlace dentro de una negrita; la negrita se parte alrededor del enlace, que se conserva (se pierde solo el realce del texto del enlace). Límite declarado de convert_markdown.py."
+  },
+  {
+   "difference": "knowledge-base/methodology/work-product-model: readers/strong: only before \"Estado:\"",
+   "reason": "Lector Markdown: cuenta como negrita el texto `**…**` escrito dentro de código en línea; ni la publicación ni el lector RST lo tratan como negrita. Artefacto del lector, no pérdida."
+  },
+  {
+   "difference": "knowledge-base/research/sphinx-analysis: readers/strong: only before \"Lección para la gestión de configuración:\"",
+   "reason": "Conversión: RST no anida un enlace dentro de una negrita; la negrita se parte alrededor del enlace, que se conserva (se pierde solo el realce del texto del enlace). Límite declarado de convert_markdown.py."
+  },
+  {
+   "difference": "knowledge-base/research/sphinx-analysis: readers/strong: only after \":\"",
+   "reason": "Conversión: RST no anida un enlace dentro de una negrita; la negrita se parte alrededor del enlace, que se conserva (se pierde solo el realce del texto del enlace). Límite declarado de convert_markdown.py."
+  },
+  {
+   "difference": "knowledge-base/research/sphinx-analysis: readers/strong: only after \"Lección para la\"",
+   "reason": "Conversión: RST no anida un enlace dentro de una negrita; la negrita se parte alrededor del enlace, que se conserva (se pierde solo el realce del texto del enlace). Límite declarado de convert_markdown.py."
+  },
+  {
+   "difference": "knowledge-base/research/vlc-android-android-17: readers/strong: only before \"H3 (Android) y la ejecución larga de UC-03.\"",
+   "reason": "Conversión: RST no anida un enlace dentro de una negrita; la negrita se parte alrededor del enlace, que se conserva (se pierde solo el realce del texto del enlace). Límite declarado de convert_markdown.py."
+  },
+  {
+   "difference": "knowledge-base/research/vlc-android-android-17: readers/strong: only before \"SUP-C13\"",
+   "reason": "Conversión: RST no anida un enlace dentro de una negrita; la negrita se parte alrededor del enlace, que se conserva (se pierde solo el realce del texto del enlace). Límite declarado de convert_markdown.py."
+  },
+  {
+   "difference": "knowledge-base/research/vlc-android-android-17: readers/strong: only before \"UC-25 A7.\"",
+   "reason": "Conversión: RST no anida un enlace dentro de una negrita; la negrita se parte alrededor del enlace, que se conserva (se pierde solo el realce del texto del enlace). Límite declarado de convert_markdown.py."
+  },
+  {
+   "difference": "knowledge-base/research/vlc-android-android-17: readers/strong: only before \"UC-27 y diseño, §18.9.\"",
+   "reason": "Conversión: RST no anida un enlace dentro de una negrita; la negrita se parte alrededor del enlace, que se conserva (se pierde solo el realce del texto del enlace). Límite declarado de convert_markdown.py."
+  },
+  {
+   "difference": "knowledge-base/research/vlc-android-android-17: readers/strong: only after \".\"",
+   "reason": "Conversión: RST no anida un enlace dentro de una negrita; la negrita se parte alrededor del enlace, que se conserva (se pierde solo el realce del texto del enlace). Límite declarado de convert_markdown.py."
+  },
+  {
+   "difference": "knowledge-base/research/vlc-android-android-17: readers/strong: only after \"A7.\"",
+   "reason": "Conversión: RST no anida un enlace dentro de una negrita; la negrita se parte alrededor del enlace, que se conserva (se pierde solo el realce del texto del enlace). Límite declarado de convert_markdown.py."
+  },
+  {
+   "difference": "knowledge-base/research/vlc-android-android-17: readers/strong: only after \"H3 (Android) y la ejecución larga de\"",
+   "reason": "Conversión: RST no anida un enlace dentro de una negrita; la negrita se parte alrededor del enlace, que se conserva (se pierde solo el realce del texto del enlace). Límite declarado de convert_markdown.py."
+  },
+  {
+   "difference": "knowledge-base/research/vlc-android-android-17: readers/strong: only after \"y diseño, §18.9.\"",
+   "reason": "Conversión: RST no anida un enlace dentro de una negrita; la negrita se parte alrededor del enlace, que se conserva (se pierde solo el realce del texto del enlace). Límite declarado de convert_markdown.py."
+  }
+ ],
+ "stale_acceptances": []
+}

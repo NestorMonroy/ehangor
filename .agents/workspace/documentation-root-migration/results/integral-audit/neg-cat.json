@@ -1,0 +1,2188 @@
+{
+ "catalogs": [
+  {
+   "catalog": "BR (business-rules)",
+   "doc": "requirements/business-rules",
+   "rows_md": 56,
+   "rows_rst": 57,
+   "ids_md": 54,
+   "ids_rst": 55,
+   "only_md": [],
+   "only_rst": [
+    "BR-20"
+   ],
+   "dup_md": [
+    "BR-07",
+    "BR-08"
+   ],
+   "dup_rst": [
+    "BR-07",
+    "BR-08"
+   ],
+   "order_equal": false,
+   "content_equal": false,
+   "cells": 269,
+   "content_diffs": [
+    [
+     [
+      "BR-21",
+      "1. Reglas vigentes",
+      [
+       "BR-21",
+       "C",
+       "Si el formato guardado ya no está disponible al reanudar, el job se reintenta una sola vez con el format selector original",
+       "UC-06 A1"
+      ]
+     ],
+     [
+      "BR-20",
+      "1. Reglas vigentes",
+      [
+       "BR-20",
+       "C",
+       "Una entrada de playlist que el sitio marca no disponible en la propia lista se crea SKIPPED",
+       "UC-04 A3"
+      ]
+     ]
+    ],
+    [
+     [
+      "BR-22",
+      "1. Reglas vigentes",
+      [
+       "BR-22",
+       "C",
+       "El motivo de un fallo es el que asigna el clasificador a partir de la causa más interna de la excepción (catálogo de condiciones de fallo)",
+       "UC-03 A2"
+      ]
+     ],
+     [
+      "BR-21",
+      "1. Reglas vigentes",
+      [
+       "BR-21",
+       "C",
+       "Si el formato guardado ya no está disponible al reanudar, el job se reintenta una sola vez con el format selector original",
+       "UC-06 A1"
+      ]
+     ]
+    ],
+    [
+     [
+      "BR-01",
+      "2. Reglas aprobadas sin implementar",
+      [
+       "BR-01",
+       "D",
+       "Una restricción del sitio es una respuesta que rechaza la sesión o la IP, no el contenido. Con yt-dlp 2026.11.23 son: Sign in to confirm you're not a bot, la petición de un captcha, This content isn't available, try again later y HTTP 429. Un contenido que pide una cuenta por sí mismo (privado, con restricción de edad, solo para miembros) no es una restricción del sitio",
+       "UC-11 A1, UC-03 A2, UC-15 E3",
+       "Aprobada (resolución funcional, 2026-11-26)"
+      ]
+     ],
+     [
+      "BR-22",
+      "1. Reglas vigentes",
+      [
+       "BR-22",
+       "C",
+       "El motivo de un fallo es el que asigna el clasificador a partir de la causa más interna de la excepción (catálogo de condiciones de fallo)",
+       "UC-03 A2"
+      ]
+     ]
+    ],
+    [
+     [
+      "BR-02",
+      "2. Reglas aprobadas sin implementar",
+      [
+       "BR-02",
+       "C",
+       "El ritmo de peticiones se regula con las capacidades de yt-dlp dentro de una instancia (sleep_interval_requests en la extracción) y, entre jobs del mismo sitio, en la admisión de run, porque ningún parámetro de yt-dlp es global entre workers. No hay un intervalo universal: los valores son por sitio y configurables (parámetros site_request_*)",
+       "UC-11 A1, UC-15",
+       "Aprobada (resolución funcional, 2026-11-26); valores pendientes de medición (D-3)"
+      ]
+     ],
+     [
+      "BR-01",
+      "2. Reglas aprobadas sin implementar",
+      [
+       "BR-01",
+       "D",
+       "Una restricción del sitio es una respuesta que rechaza la sesión o la IP, no el contenido. Con yt-dlp 2026.11.23 son: Sign in to confirm you're not a bot, la petición de un captcha, This content isn't available, try again later y HTTP 429. Un contenido que pide una cuenta por sí mismo (privado, con restricción de edad, solo para miembros) no es una restricción del sitio",
+       "UC-11 A1, UC-03 A2, UC-15 E3",
+       "Aprobada (resolución funcional, 2026-11-26)"
+      ]
+     ]
+    ],
+    [
+     [
+      "BR-03",
+      "2. Reglas aprobadas sin implementar",
+      [
+       "BR-03",
+       "C",
+       "Mientras dura una restricción de un sitio, el sistema no le envía jobs. Si el sitio informa de un plazo (Retry-After), se respeta (BR-41); si no, el plazo crece entre comprobaciones hasta un límite configurable, nunca de forma indefinida (parámetros site_block_*)",
+       "UC-11",
+       "Aprobada (resolución funcional, 2026-11-26); valores pendientes de medición (D-4)"
+      ]
+     ],
+     [
+      "BR-02",
+      "2. Reglas aprobadas sin implementar",
+      [
+       "BR-02",
+       "C",
+       "El ritmo de peticiones se regula con las capacidades de yt-dlp dentro de una instancia (sleep_interval_requests en la extracción) y, entre jobs del mismo sitio, en la admisión de run, porque ningún parámetro de yt-dlp es global entre workers. No hay un intervalo universal: los valores son por sitio y configurables (parámetros site_request_*)",
+       "UC-11 A1, UC-15",
+       "Aprobada (resolución funcional, 2026-11-26); valores pendientes de medición (D-3)"
+      ]
+     ]
+    ],
+    [
+     [
+      "BR-04",
+      "2. Reglas aprobadas sin implementar",
+      [
+       "BR-04",
+       "C",
+       "Un job aplazado por una condición externa vuelve a PENDING sin incrementar attempt_count y conserva sus parciales y su reclamación. Un aplazamiento nunca deja un job FAILED",
+       "UC-11",
+       "Aprobada (resolución funcional, 2026-11-26)"
+      ]
+     ],
+     [
+      "BR-03",
+      "2. Reglas aprobadas sin implementar",
+      [
+       "BR-03",
+       "C",
+       "Mientras dura una restricción de un sitio, el sistema no le envía jobs. Si el sitio informa de un plazo (Retry-After), se respeta (BR-41); si no, el plazo crece entre comprobaciones hasta un límite configurable, nunca de forma indefinida (parámetros site_block_*)",
+       "UC-11",
+       "Aprobada (resolución funcional, 2026-11-26); valores pendientes de medición (D-4)"
+      ]
+     ]
+    ],
+    [
+     [
+      "BR-05",
+      "2. Reglas aprobadas sin implementar",
+      [
+       "BR-05",
+       "D",
+       "Hay un corte de conectividad cuando un job falla porque no se resuelve el nombre del host, la conexión es rechazada o la red no es alcanzable, en cualquier punto de la cadena de causas",
+       "UC-11 A2",
+       "Aprobada (resolución funcional, 2026-11-26)"
+      ]
+     ],
+     [
+      "BR-04",
+      "2. Reglas aprobadas sin implementar",
+      [
+       "BR-04",
+       "C",
+       "Un job aplazado por una condición externa vuelve a PENDING sin incrementar attempt_count y conserva sus parciales y su reclamación. Un aplazamiento nunca deja un job FAILED",
+       "UC-11",
+       "Aprobada (resolución funcional, 2026-11-26)"
+      ]
+     ]
+    ],
+    [
+     [
+      "BR-06",
+      "2. Reglas aprobadas sin implementar",
+      [
+       "BR-06",
+       "D",
+       "Hay conexión cuando el sistema resuelve el nombre del último host que falló y abre una conexión TCP a su puerto. La comprobación nunca hace peticiones HTTP al sitio",
+       "UC-11 A2",
+       "Aprobada (resolución funcional, 2026-11-26)"
+      ]
+     ],
+     [
+      "BR-05",
+      "2. Reglas aprobadas sin implementar",
+      [
+       "BR-05",
+       "D",
+       "Hay un corte de conectividad cuando un job falla porque no se resuelve el nombre del host, la conexión es rechazada o la red no es alcanzable, en cualquier punto de la cadena de causas",
+       "UC-11 A2",
+       "Aprobada (resolución funcional, 2026-11-26)"
+      ]
+     ]
+    ],
+    [
+     [
+      "BR-07",
+      "2. Reglas aprobadas sin implementar",
+      [
+       "BR-07",
+       "C",
+       "Los reintentos ante fallos transitorios de una descarga (HTTP 5xx, timeouts, conexiones cortadas) se delegan en yt-dlp, con los mismos valores que yt-dlp usa por defecto en su línea de comandos (parámetros retries y fragment_retries). La cola no añade un reintento propio por encima",
+       "UC-03, UC-11 paso 1",
+       "Aprobada (resolución funcional, 2026-11-26); técnica cualificada por el experimento retries (D-3); corrige la divergencia R-24"
+      ]
+     ],
+     [
+      "BR-06",
+      "2. Reglas aprobadas sin implementar",
+      [
+       "BR-06",
+       "D",
+       "Hay conexión cuando el sistema resuelve el nombre del último host que falló y abre una conexión TCP a su puerto. La comprobación nunca hace peticiones HTTP al sitio",
+       "UC-11 A2",
+       "Aprobada (resolución funcional, 2026-11-26)"
+      ]
+     ]
+    ],
+    [
+     [
+      "BR-08",
+      "2. Reglas aprobadas sin implementar",
+      [
+       "BR-08",
+       "D",
+       "Hay almacenamiento insuficiente en una unidad cuando una escritura falla por falta de espacio (ENOSPC, winerror 112 o 39) o por cuota excedida (EDQUOT, winerror 1295), según el código en la cadena de causas (BR-25) o, sin código, el texto equivalente de ffmpeg o de yt-dlp. Es una condición de la unidad, no del job. No incluye el acceso denegado ni el uso compartido (BR-26, BR-27)",
+       "UC-17 A4, A5",
+       "Aprobada (resolución funcional, 2026-11-26)"
+      ]
+     ],
+     [
+      "BR-07",
+      "2. Reglas aprobadas sin implementar",
+      [
+       "BR-07",
+       "C",
+       "Los reintentos ante fallos transitorios de una descarga (HTTP 5xx, timeouts, conexiones cortadas) se delegan en yt-dlp, con los mismos valores que yt-dlp usa por defecto en su línea de comandos (parámetros retries y fragment_retries). La cola no añade un reintento propio por encima",
+       "UC-03, UC-11 paso 1",
+       "Aprobada (resolución funcional, 2026-11-26); técnica cualificada por el experimento retries (D-3); corrige la divergencia R-24"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "catalog": "BR (classification)",
+   "doc": "requirements/requirements-classification",
+   "rows_md": 55,
+   "rows_rst": 55,
+   "ids_md": 55,
+   "ids_rst": 55,
+   "only_md": [],
+   "only_rst": [],
+   "dup_md": [],
+   "dup_rst": [],
+   "order_equal": true,
+   "content_equal": true,
+   "cells": 330
+  },
+  {
+   "catalog": "BReq",
+   "doc": "requirements/business-requirements",
+   "rows_md": 7,
+   "rows_rst": 7,
+   "ids_md": 7,
+   "ids_rst": 7,
+   "only_md": [],
+   "only_rst": [],
+   "dup_md": [],
+   "dup_rst": [],
+   "order_equal": true,
+   "content_equal": true,
+   "cells": 49
+  },
+  {
+   "catalog": "SUP",
+   "doc": "requirements/supplementary-specification",
+   "rows_md": 76,
+   "rows_rst": 76,
+   "ids_md": 76,
+   "ids_rst": 76,
+   "only_md": [
+    "SUP-R92"
+   ],
+   "only_rst": [
+    "SUP-R02"
+   ],
+   "dup_md": [],
+   "dup_rst": [],
+   "order_equal": false,
+   "content_equal": false,
+   "cells": 222,
+   "content_diffs": [
+    [
+     [
+      "SUP-R92",
+      "Fiabilidad",
+      [
+       "SUP-R92",
+       "Cancelar o terminar un worker nunca deja procesos de ffmpeg o deno en ejecución, aunque el proceso principal muera",
+       "ADR-0013"
+      ]
+     ],
+     [
+      "SUP-R02",
+      "Fiabilidad",
+      [
+       "SUP-R02",
+       "Cancelar o terminar un worker nunca deja procesos de ffmpeg o deno en ejecución, aunque el proceso principal muera",
+       "ADR-0013"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "catalog": "FR (vista generada y otras tablas)",
+   "doc": "requirements/functional-requirements",
+   "rows_md": 145,
+   "rows_rst": 145,
+   "ids_md": 133,
+   "ids_rst": 133,
+   "only_md": [],
+   "only_rst": [],
+   "dup_md": [
+    "FR-01.6",
+    "FR-01.7",
+    "FR-01.8",
+    "FR-01.9",
+    "FR-03.12",
+    "FR-03.4",
+    "FR-03.5",
+    "FR-03.9",
+    "FR-19.2",
+    "FR-19.5",
+    "FR-25.2",
+    "FR-28.3"
+   ],
+   "dup_rst": [
+    "FR-01.6",
+    "FR-01.7",
+    "FR-01.8",
+    "FR-01.9",
+    "FR-03.12",
+    "FR-03.4",
+    "FR-03.5",
+    "FR-03.9",
+    "FR-19.2",
+    "FR-19.5",
+    "FR-25.2",
+    "FR-28.3"
+   ],
+   "order_equal": true,
+   "content_equal": true,
+   "cells": 701
+  },
+  {
+   "catalog": "UC (modelo, todas las tablas)",
+   "doc": "requirements/use-case-model",
+   "rows_md": 97,
+   "rows_rst": 97,
+   "ids_md": 43,
+   "ids_rst": 43,
+   "only_md": [],
+   "only_rst": [],
+   "dup_md": [
+    "UC-01",
+    "UC-02",
+    "UC-03",
+    "UC-04",
+    "UC-05",
+    "UC-06",
+    "UC-07",
+    "UC-08",
+    "UC-09",
+    "UC-10",
+    "UC-11",
+    "UC-14",
+    "UC-15",
+    "UC-16",
+    "UC-17",
+    "UC-18",
+    "UC-19",
+    "UC-20",
+    "UC-21",
+    "UC-22",
+    "UC-23",
+    "UC-24",
+    "UC-25",
+    "UC-26",
+    "UC-27",
+    "UC-28",
+    "UC-29",
+    "UC-30",
+    "UC-31",
+    "UC-32",
+    "UC-33",
+    "UC-34",
+    "UC-35",
+    "UC-36",
+    "UC-37",
+    "UC-38",
+    "UC-39",
+    "UC-40",
+    "UC-41",
+    "UC-42",
+    "UC-43"
+   ],
+   "dup_rst": [
+    "UC-01",
+    "UC-02",
+    "UC-03",
+    "UC-04",
+    "UC-05",
+    "UC-06",
+    "UC-07",
+    "UC-08",
+    "UC-09",
+    "UC-10",
+    "UC-11",
+    "UC-14",
+    "UC-15",
+    "UC-16",
+    "UC-17",
+    "UC-18",
+    "UC-19",
+    "UC-20",
+    "UC-21",
+    "UC-22",
+    "UC-23",
+    "UC-24",
+    "UC-25",
+    "UC-26",
+    "UC-27",
+    "UC-28",
+    "UC-29",
+    "UC-30",
+    "UC-31",
+    "UC-32",
+    "UC-33",
+    "UC-34",
+    "UC-35",
+    "UC-36",
+    "UC-37",
+    "UC-38",
+    "UC-39",
+    "UC-40",
+    "UC-41",
+    "UC-42",
+    "UC-43"
+   ],
+   "order_equal": true,
+   "content_equal": true,
+   "cells": 994
+  },
+  {
+   "catalog": "UC (trazabilidad)",
+   "doc": "requirements/traceability",
+   "rows_md": 41,
+   "rows_rst": 41,
+   "ids_md": 41,
+   "ids_rst": 41,
+   "only_md": [],
+   "only_rst": [],
+   "dup_md": [],
+   "dup_rst": [],
+   "order_equal": true,
+   "content_equal": true,
+   "cells": 451
+  },
+  {
+   "catalog": "condiciones de fallo (todas las filas)",
+   "doc": "requirements/failure-conditions",
+   "rows_md": 69,
+   "rows_rst": 69,
+   "ids_md": 64,
+   "ids_rst": 64,
+   "only_md": [],
+   "only_rst": [],
+   "dup_md": [
+    "Condición"
+   ],
+   "dup_rst": [
+    "Condición"
+   ],
+   "order_equal": true,
+   "content_equal": true,
+   "cells": 340
+  },
+  {
+   "catalog": "análisis (filas D/R/N/H)",
+   "doc": "requirements/requirements-analysis",
+   "rows_md": 327,
+   "rows_rst": 327,
+   "ids_md": 123,
+   "ids_rst": 123,
+   "only_md": [],
+   "only_rst": [],
+   "dup_md": [
+    "D-1",
+    "D-14",
+    "D-2",
+    "D-3",
+    "D-5",
+    "D-8",
+    "D-9",
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N06",
+    "N07",
+    "N08",
+    "N09",
+    "N10",
+    "N11",
+    "N12",
+    "N13",
+    "N14",
+    "N15",
+    "N16",
+    "N17",
+    "N18",
+    "N19",
+    "N20",
+    "N21",
+    "N22",
+    "N23",
+    "N24",
+    "N25",
+    "N26",
+    "N27",
+    "N28",
+    "N29",
+    "N30",
+    "N31",
+    "N32",
+    "N33",
+    "N34",
+    "N35",
+    "N36",
+    "N37",
+    "N38",
+    "N39",
+    "N40",
+    "N41",
+    "N42",
+    "N43",
+    "N44",
+    "N45",
+    "N46",
+    "N47",
+    "N48",
+    "N49",
+    "N50",
+    "N51",
+    "N52",
+    "N53",
+    "N54",
+    "N55",
+    "N56",
+    "N57",
+    "N58",
+    "N59",
+    "N60",
+    "N61",
+    "N62",
+    "N63",
+    "N64",
+    "N65",
+    "N66",
+    "N67",
+    "N68",
+    "N69",
+    "N70",
+    "N71",
+    "N72",
+    "N73",
+    "N74",
+    "N75",
+    "N76",
+    "N77",
+    "N78",
+    "N79",
+    "N80",
+    "N81",
+    "N82",
+    "N83",
+    "N84",
+    "N85",
+    "N86",
+    "N87",
+    "N88",
+    "N89",
+    "N90",
+    "N91",
+    "N92",
+    "N93",
+    "N94"
+   ],
+   "dup_rst": [
+    "D-1",
+    "D-14",
+    "D-2",
+    "D-3",
+    "D-5",
+    "D-8",
+    "D-9",
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N06",
+    "N07",
+    "N08",
+    "N09",
+    "N10",
+    "N11",
+    "N12",
+    "N13",
+    "N14",
+    "N15",
+    "N16",
+    "N17",
+    "N18",
+    "N19",
+    "N20",
+    "N21",
+    "N22",
+    "N23",
+    "N24",
+    "N25",
+    "N26",
+    "N27",
+    "N28",
+    "N29",
+    "N30",
+    "N31",
+    "N32",
+    "N33",
+    "N34",
+    "N35",
+    "N36",
+    "N37",
+    "N38",
+    "N39",
+    "N40",
+    "N41",
+    "N42",
+    "N43",
+    "N44",
+    "N45",
+    "N46",
+    "N47",
+    "N48",
+    "N49",
+    "N50",
+    "N51",
+    "N52",
+    "N53",
+    "N54",
+    "N55",
+    "N56",
+    "N57",
+    "N58",
+    "N59",
+    "N60",
+    "N61",
+    "N62",
+    "N63",
+    "N64",
+    "N65",
+    "N66",
+    "N67",
+    "N68",
+    "N69",
+    "N70",
+    "N71",
+    "N72",
+    "N73",
+    "N74",
+    "N75",
+    "N76",
+    "N77",
+    "N78",
+    "N79",
+    "N80",
+    "N81",
+    "N82",
+    "N83",
+    "N84",
+    "N85",
+    "N86",
+    "N87",
+    "N88",
+    "N89",
+    "N90",
+    "N91",
+    "N92",
+    "N93",
+    "N94"
+   ],
+   "order_equal": true,
+   "content_equal": true,
+   "cells": 1263
+  }
+ ],
+ "use_cases": [
+  {
+   "doc": "requirements/use-cases/uc-01-install-and-verify-environment",
+   "headings": [
+    10,
+    10,
+    true
+   ],
+   "basic": [
+    9,
+    9,
+    true
+   ],
+   "flows": [
+    11,
+    11,
+    true
+   ],
+   "criteria": [
+    3,
+    3,
+    true
+   ],
+   "rows": [
+    10,
+    10,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-02-enqueue-media",
+   "headings": [
+    11,
+    11,
+    true
+   ],
+   "basic": [
+    5,
+    5,
+    true
+   ],
+   "flows": [
+    19,
+    19,
+    true
+   ],
+   "criteria": [
+    3,
+    3,
+    true
+   ],
+   "rows": [
+    5,
+    5,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-03-download-single-media",
+   "headings": [
+    11,
+    11,
+    true
+   ],
+   "basic": [
+    12,
+    12,
+    true
+   ],
+   "flows": [
+    21,
+    21,
+    true
+   ],
+   "criteria": [
+    4,
+    4,
+    true
+   ],
+   "rows": [
+    9,
+    9,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-04-expand-playlist",
+   "headings": [
+    10,
+    10,
+    true
+   ],
+   "basic": [
+    7,
+    7,
+    true
+   ],
+   "flows": [
+    8,
+    8,
+    true
+   ],
+   "criteria": [
+    3,
+    3,
+    true
+   ],
+   "rows": [
+    5,
+    5,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-05-cancel-job",
+   "headings": [
+    13,
+    13,
+    true
+   ],
+   "basic": [
+    7,
+    7,
+    false
+   ],
+   "flows": [
+    13,
+    13,
+    false
+   ],
+   "criteria": [
+    4,
+    4,
+    true
+   ],
+   "rows": [
+    13,
+    13,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-06-recover-and-resume-queue",
+   "headings": [
+    12,
+    12,
+    true
+   ],
+   "basic": [
+    7,
+    7,
+    true
+   ],
+   "flows": [
+    12,
+    12,
+    true
+   ],
+   "criteria": [
+    4,
+    4,
+    true
+   ],
+   "rows": [
+    9,
+    9,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-07-retry-job",
+   "headings": [
+    13,
+    13,
+    true
+   ],
+   "basic": [
+    5,
+    5,
+    true
+   ],
+   "flows": [
+    11,
+    11,
+    true
+   ],
+   "criteria": [
+    3,
+    3,
+    true
+   ],
+   "rows": [
+    12,
+    12,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-08-list-jobs",
+   "headings": [
+    10,
+    10,
+    true
+   ],
+   "basic": [
+    3,
+    3,
+    true
+   ],
+   "flows": [
+    9,
+    9,
+    true
+   ],
+   "criteria": [
+    2,
+    2,
+    true
+   ],
+   "rows": [
+    3,
+    3,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-09-show-job",
+   "headings": [
+    10,
+    10,
+    true
+   ],
+   "basic": [
+    3,
+    3,
+    true
+   ],
+   "flows": [
+    8,
+    8,
+    true
+   ],
+   "criteria": [
+    2,
+    2,
+    true
+   ],
+   "rows": [
+    4,
+    4,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-10-purge-finished-jobs",
+   "headings": [
+    12,
+    12,
+    true
+   ],
+   "basic": [
+    6,
+    6,
+    true
+   ],
+   "flows": [
+    9,
+    9,
+    true
+   ],
+   "criteria": [
+    3,
+    3,
+    true
+   ],
+   "rows": [
+    13,
+    13,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-11-preserve-jobs-under-external-conditions",
+   "headings": [
+    10,
+    10,
+    true
+   ],
+   "basic": [
+    6,
+    6,
+    true
+   ],
+   "flows": [
+    13,
+    13,
+    true
+   ],
+   "criteria": [
+    5,
+    5,
+    true
+   ],
+   "rows": [
+    7,
+    7,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-14-control-queue-execution",
+   "headings": [
+    10,
+    10,
+    true
+   ],
+   "basic": [
+    6,
+    6,
+    true
+   ],
+   "flows": [
+    11,
+    11,
+    true
+   ],
+   "criteria": [
+    4,
+    4,
+    true
+   ],
+   "rows": [
+    4,
+    4,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-15-inspect-media-before-enqueueing",
+   "headings": [
+    10,
+    10,
+    true
+   ],
+   "basic": [
+    5,
+    5,
+    true
+   ],
+   "flows": [
+    9,
+    9,
+    true
+   ],
+   "criteria": [
+    3,
+    3,
+    true
+   ],
+   "rows": [
+    4,
+    4,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-16-prepare-a-diagnostic-report",
+   "headings": [
+    10,
+    10,
+    true
+   ],
+   "basic": [
+    5,
+    5,
+    true
+   ],
+   "flows": [
+    3,
+    3,
+    true
+   ],
+   "criteria": [
+    3,
+    3,
+    true
+   ],
+   "rows": [
+    3,
+    3,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-17-preserve-work-under-storage-failures",
+   "headings": [
+    10,
+    10,
+    true
+   ],
+   "basic": [
+    5,
+    5,
+    true
+   ],
+   "flows": [
+    15,
+    15,
+    true
+   ],
+   "criteria": [
+    5,
+    5,
+    true
+   ],
+   "rows": [
+    8,
+    8,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-18-manage-download-profiles",
+   "headings": [
+    10,
+    10,
+    true
+   ],
+   "basic": [
+    4,
+    4,
+    true
+   ],
+   "flows": [
+    13,
+    13,
+    true
+   ],
+   "criteria": [
+    3,
+    3,
+    true
+   ],
+   "rows": [
+    3,
+    3,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-19-manage-authorized-access-profiles",
+   "headings": [
+    10,
+    10,
+    true
+   ],
+   "basic": [
+    5,
+    5,
+    true
+   ],
+   "flows": [
+    14,
+    14,
+    true
+   ],
+   "criteria": [
+    4,
+    4,
+    true
+   ],
+   "rows": [
+    4,
+    4,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-20-manage-application-configuration",
+   "headings": [
+    11,
+    11,
+    true
+   ],
+   "basic": [
+    3,
+    3,
+    true
+   ],
+   "flows": [
+    12,
+    12,
+    true
+   ],
+   "criteria": [
+    3,
+    3,
+    true
+   ],
+   "rows": [
+    18,
+    18,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-21-schedule-queue-execution",
+   "headings": [
+    10,
+    10,
+    true
+   ],
+   "basic": [
+    5,
+    5,
+    true
+   ],
+   "flows": [
+    12,
+    12,
+    true
+   ],
+   "criteria": [
+    3,
+    3,
+    true
+   ],
+   "rows": [
+    3,
+    3,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-22-export-and-import-queue",
+   "headings": [
+    10,
+    10,
+    true
+   ],
+   "basic": [
+    7,
+    7,
+    true
+   ],
+   "flows": [
+    9,
+    9,
+    true
+   ],
+   "criteria": [
+    4,
+    4,
+    true
+   ],
+   "rows": [
+    3,
+    3,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-23-back-up-and-restore-queue",
+   "headings": [
+    10,
+    10,
+    true
+   ],
+   "basic": [
+    3,
+    3,
+    true
+   ],
+   "flows": [
+    6,
+    6,
+    true
+   ],
+   "criteria": [
+    3,
+    3,
+    true
+   ],
+   "rows": [
+    3,
+    3,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-24-retrieve-supplementary-media-information",
+   "headings": [
+    10,
+    10,
+    true
+   ],
+   "basic": [
+    5,
+    5,
+    true
+   ],
+   "flows": [
+    10,
+    10,
+    true
+   ],
+   "criteria": [
+    3,
+    3,
+    true
+   ],
+   "rows": [
+    4,
+    4,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-25-manage-downloaded-media",
+   "headings": [
+    10,
+    10,
+    true
+   ],
+   "basic": [
+    3,
+    3,
+    true
+   ],
+   "flows": [
+    14,
+    14,
+    true
+   ],
+   "criteria": [
+    3,
+    3,
+    true
+   ],
+   "rows": [
+    4,
+    4,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-26-verify-downloaded-media",
+   "headings": [
+    10,
+    10,
+    true
+   ],
+   "basic": [
+    5,
+    5,
+    true
+   ],
+   "flows": [
+    6,
+    6,
+    true
+   ],
+   "criteria": [
+    3,
+    3,
+    true
+   ],
+   "rows": [
+    3,
+    3,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-27-manage-media-dependencies",
+   "headings": [
+    10,
+    10,
+    true
+   ],
+   "basic": [
+    3,
+    3,
+    true
+   ],
+   "flows": [
+    7,
+    7,
+    true
+   ],
+   "criteria": [
+    3,
+    3,
+    true
+   ],
+   "rows": [
+    3,
+    3,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-28-receive-operational-notifications",
+   "headings": [
+    10,
+    10,
+    true
+   ],
+   "basic": [
+    3,
+    3,
+    true
+   ],
+   "flows": [
+    5,
+    5,
+    true
+   ],
+   "criteria": [
+    2,
+    2,
+    true
+   ],
+   "rows": [
+    3,
+    3,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-29-modify-pending-jobs",
+   "headings": [
+    12,
+    12,
+    true
+   ],
+   "basic": [
+    5,
+    5,
+    true
+   ],
+   "flows": [
+    8,
+    8,
+    true
+   ],
+   "criteria": [
+    5,
+    5,
+    true
+   ],
+   "rows": [
+    15,
+    15,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-30-manage-content-subscriptions",
+   "headings": [
+    11,
+    11,
+    true
+   ],
+   "basic": [
+    4,
+    4,
+    true
+   ],
+   "flows": [
+    11,
+    11,
+    true
+   ],
+   "criteria": [
+    4,
+    4,
+    true
+   ],
+   "rows": [
+    2,
+    2,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-31-retrieve-new-content",
+   "headings": [
+    11,
+    11,
+    true
+   ],
+   "basic": [
+    6,
+    6,
+    true
+   ],
+   "flows": [
+    9,
+    9,
+    true
+   ],
+   "criteria": [
+    4,
+    4,
+    true
+   ],
+   "rows": [
+    2,
+    2,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-32-update-the-application",
+   "headings": [
+    11,
+    11,
+    true
+   ],
+   "basic": [
+    5,
+    5,
+    true
+   ],
+   "flows": [
+    8,
+    8,
+    true
+   ],
+   "criteria": [
+    3,
+    3,
+    true
+   ],
+   "rows": [
+    3,
+    3,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-33-transcribe-media",
+   "headings": [
+    11,
+    11,
+    true
+   ],
+   "basic": [
+    6,
+    6,
+    true
+   ],
+   "flows": [
+    12,
+    12,
+    true
+   ],
+   "criteria": [
+    5,
+    5,
+    true
+   ],
+   "rows": [
+    3,
+    3,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-34-translate-transcript",
+   "headings": [
+    11,
+    11,
+    true
+   ],
+   "basic": [
+    5,
+    5,
+    true
+   ],
+   "flows": [
+    9,
+    9,
+    true
+   ],
+   "criteria": [
+    4,
+    4,
+    true
+   ],
+   "rows": [
+    2,
+    2,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-35-summarize-media-content",
+   "headings": [
+    11,
+    11,
+    true
+   ],
+   "basic": [
+    5,
+    5,
+    true
+   ],
+   "flows": [
+    6,
+    6,
+    true
+   ],
+   "criteria": [
+    3,
+    3,
+    true
+   ],
+   "rows": [
+    2,
+    2,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-36-generate-subtitles",
+   "headings": [
+    11,
+    11,
+    true
+   ],
+   "basic": [
+    5,
+    5,
+    true
+   ],
+   "flows": [
+    9,
+    9,
+    true
+   ],
+   "criteria": [
+    4,
+    4,
+    true
+   ],
+   "rows": [
+    2,
+    2,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-37-generate-speech",
+   "headings": [
+    11,
+    11,
+    true
+   ],
+   "basic": [
+    5,
+    5,
+    true
+   ],
+   "flows": [
+    7,
+    7,
+    true
+   ],
+   "criteria": [
+    3,
+    3,
+    true
+   ],
+   "rows": [
+    2,
+    2,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-38-dub-media",
+   "headings": [
+    11,
+    11,
+    true
+   ],
+   "basic": [
+    6,
+    6,
+    true
+   ],
+   "flows": [
+    9,
+    9,
+    true
+   ],
+   "criteria": [
+    4,
+    4,
+    true
+   ],
+   "rows": [
+    2,
+    2,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-39-manage-inference-models",
+   "headings": [
+    11,
+    11,
+    true
+   ],
+   "basic": [
+    6,
+    6,
+    true
+   ],
+   "flows": [
+    12,
+    12,
+    true
+   ],
+   "criteria": [
+    4,
+    4,
+    true
+   ],
+   "rows": [
+    2,
+    2,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-40-manage-media-collections",
+   "headings": [
+    11,
+    11,
+    true
+   ],
+   "basic": [
+    4,
+    4,
+    true
+   ],
+   "flows": [
+    7,
+    7,
+    true
+   ],
+   "criteria": [
+    3,
+    3,
+    true
+   ],
+   "rows": [
+    2,
+    2,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-41-acquire-ad-free-mode",
+   "headings": [
+    11,
+    11,
+    true
+   ],
+   "basic": [
+    5,
+    5,
+    true
+   ],
+   "flows": [
+    6,
+    6,
+    true
+   ],
+   "criteria": [
+    3,
+    3,
+    true
+   ],
+   "rows": [
+    2,
+    2,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-42-manage-processing-projects",
+   "headings": [
+    11,
+    11,
+    true
+   ],
+   "basic": [
+    5,
+    5,
+    true
+   ],
+   "flows": [
+    3,
+    3,
+    true
+   ],
+   "criteria": [
+    2,
+    2,
+    true
+   ],
+   "rows": [
+    2,
+    2,
+    true
+   ]
+  },
+  {
+   "doc": "requirements/use-cases/uc-43-manage-voices",
+   "headings": [
+    11,
+    11,
+    true
+   ],
+   "basic": [
+    4,
+    4,
+    true
+   ],
+   "flows": [
+    3,
+    3,
+    true
+   ],
+   "criteria": [
+    1,
+    1,
+    true
+   ],
+   "rows": [
+    2,
+    2,
+    true
+   ]
+  }
+ ],
+ "headers": [
+  {
+   "doc": "requirements/business-requirements",
+   "md": 2,
+   "rst": 2,
+   "equal": true
+  },
+  {
+   "doc": "requirements/business-rules",
+   "md": 6,
+   "rst": 4,
+   "equal": false,
+   "diff": []
+  },
+  {
+   "doc": "requirements/failure-conditions",
+   "md": 5,
+   "rst": 5,
+   "equal": true
+  },
+  {
+   "doc": "requirements/functional-requirements",
+   "md": 3,
+   "rst": 3,
+   "equal": true
+  },
+  {
+   "doc": "requirements/requirements-analysis",
+   "md": 4,
+   "rst": 4,
+   "equal": true
+  },
+  {
+   "doc": "requirements/requirements-classification",
+   "md": 3,
+   "rst": 3,
+   "equal": true
+  },
+  {
+   "doc": "requirements/supplementary-specification",
+   "md": 3,
+   "rst": 3,
+   "equal": true
+  },
+  {
+   "doc": "requirements/traceability",
+   "md": 3,
+   "rst": 3,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-case-model",
+   "md": 4,
+   "rst": 4,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-01-install-and-verify-environment",
+   "md": 7,
+   "rst": 7,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-02-enqueue-media",
+   "md": 9,
+   "rst": 9,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-03-download-single-media",
+   "md": 9,
+   "rst": 9,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-04-expand-playlist",
+   "md": 9,
+   "rst": 9,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-05-cancel-job",
+   "md": 9,
+   "rst": 9,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-06-recover-and-resume-queue",
+   "md": 9,
+   "rst": 9,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-07-retry-job",
+   "md": 8,
+   "rst": 8,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-08-list-jobs",
+   "md": 7,
+   "rst": 7,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-09-show-job",
+   "md": 7,
+   "rst": 7,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-10-purge-finished-jobs",
+   "md": 9,
+   "rst": 9,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-11-preserve-jobs-under-external-conditions",
+   "md": 11,
+   "rst": 11,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-14-control-queue-execution",
+   "md": 10,
+   "rst": 10,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-15-inspect-media-before-enqueueing",
+   "md": 9,
+   "rst": 9,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-16-prepare-a-diagnostic-report",
+   "md": 9,
+   "rst": 9,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-17-preserve-work-under-storage-failures",
+   "md": 11,
+   "rst": 11,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-18-manage-download-profiles",
+   "md": 11,
+   "rst": 11,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-19-manage-authorized-access-profiles",
+   "md": 11,
+   "rst": 11,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-20-manage-application-configuration",
+   "md": 11,
+   "rst": 11,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-21-schedule-queue-execution",
+   "md": 11,
+   "rst": 11,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-22-export-and-import-queue",
+   "md": 10,
+   "rst": 10,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-23-back-up-and-restore-queue",
+   "md": 9,
+   "rst": 9,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-24-retrieve-supplementary-media-information",
+   "md": 10,
+   "rst": 10,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-25-manage-downloaded-media",
+   "md": 11,
+   "rst": 11,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-26-verify-downloaded-media",
+   "md": 9,
+   "rst": 9,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-27-manage-media-dependencies",
+   "md": 10,
+   "rst": 10,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-28-receive-operational-notifications",
+   "md": 10,
+   "rst": 10,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-29-modify-pending-jobs",
+   "md": 9,
+   "rst": 9,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-30-manage-content-subscriptions",
+   "md": 9,
+   "rst": 9,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-31-retrieve-new-content",
+   "md": 9,
+   "rst": 9,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-32-update-the-application",
+   "md": 9,
+   "rst": 9,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-33-transcribe-media",
+   "md": 9,
+   "rst": 9,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-34-translate-transcript",
+   "md": 9,
+   "rst": 9,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-35-summarize-media-content",
+   "md": 9,
+   "rst": 9,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-36-generate-subtitles",
+   "md": 9,
+   "rst": 9,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-37-generate-speech",
+   "md": 9,
+   "rst": 9,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-38-dub-media",
+   "md": 9,
+   "rst": 9,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-39-manage-inference-models",
+   "md": 9,
+   "rst": 9,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-40-manage-media-collections",
+   "md": 9,
+   "rst": 9,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-41-acquire-ad-free-mode",
+   "md": 9,
+   "rst": 9,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-42-manage-processing-projects",
+   "md": 9,
+   "rst": 9,
+   "equal": true
+  },
+  {
+   "doc": "requirements/use-cases/uc-43-manage-voices",
+   "md": 9,
+   "rst": 9,
+   "equal": true
+  }
+ ],
+ "uc_totals": {
+  "basic": 213,
+  "flows": 399,
+  "criteria": 137,
+  "states": 396,
+  "ucs": 41
+ }
+}

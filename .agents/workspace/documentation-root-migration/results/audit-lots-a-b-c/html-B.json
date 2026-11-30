@@ -1,0 +1,1612 @@
+{
+ "knowledge-base/foundations/business-rules": {
+  "words": [
+   571,
+   574
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "Reglas de negocio [...] definir qué es una regla de"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "qué produce en los demás artefactos. [...] vigente desde la instrucción ehangor 1.0.0."
+   },
+   {
+    "tag": "replace",
+    "old": "Procedencia:",
+    "new": "Procedencia :",
+    "ctx": "vigente desde la instrucción ehangor 1.0.0. [...] BABOK v3, 10.9 (Business Rules Analysis),"
+   }
+  ],
+  "tables": [
+   3,
+   3
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     3,
+     "Responsabilidad: definir qué es una regl"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "strong",
+     "Procedencia:"
+    ]
+   ],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   2,
+   2
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "knowledge-base/foundations/process-and-value": {
+  "words": [
+   490,
+   493
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "Proceso, procedimiento y entrega de valor [...] distinguir proceso de procedimiento y ubicar"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "respecto de la entrega de valor. [...] vigente desde la instrucción ehangor 1.0.0."
+   },
+   {
+    "tag": "replace",
+    "old": "Procedencia:",
+    "new": "Procedencia :",
+    "ctx": "vigente desde la instrucción ehangor 1.0.0. [...] FND_09 y FND_10 de kaupamex-docs ,"
+   }
+  ],
+  "tables": [
+   3,
+   3
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     3,
+     "Responsabilidad: distinguir proceso de p"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "strong",
+     "Procedencia:"
+    ]
+   ],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   10,
+   10
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "knowledge-base/foundations/requirements-hierarchy": {
+  "words": [
+   1454,
+   1457
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "Jerarquía de requisitos [...] definir qué es un requisito en"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "se relacionan y cómo se identifican. [...] vigente desde la instrucción ehangor 1.0.0"
+   },
+   {
+    "tag": "replace",
+    "old": "Procedencia:",
+    "new": "Procedencia :",
+    "ctx": "identidad de FR y BR (§6). [...] adaptación de FND_01, FND_05, FND_06, FND_07,"
+   }
+  ],
+  "tables": [
+   3,
+   3
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     3,
+     "Responsabilidad: definir qué es un requi"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "strong",
+     "Procedencia:"
+    ]
+   ],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   21,
+   21
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "knowledge-base/index": {
+  "words": [
+   366,
+   366
+  ],
+  "word_diff": [],
+  "tables": [
+   1,
+   1
+  ],
+  "table_diff": [],
+  "lists_equal": true,
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   38,
+   38
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "knowledge-base/methodology/external-research": {
+  "words": [
+   3767,
+   3769
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "Metodología de investigación externa [...] decir cómo se investigan productos, repositorios,"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "sí solo el alcance del producto. [...] establecida en la instrucción ehangor 1.1.0"
+   },
+   {
+    "tag": "replace",
+    "old": "Autoridad:",
+    "new": "Autoridad :",
+    "ctx": "una metodología cualificada por uso repetido. [...] gobierna los documentos de knowledge-base/research/ y"
+   },
+   {
+    "tag": "replace",
+    "old": "ebd219a ):",
+    "new": "ebd219a):",
+    "ctx": "no prohibir el aprovechamiento. Antecedente (1.2.0, [...] «Si el cuarto no autoriza copiar,"
+   }
+  ],
+  "tables": [
+   14,
+   14
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     3,
+     "Responsabilidad: decir cómo se investiga"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "code",
+     "toctree"
+    ],
+    [
+     "strong",
+     "Autoridad:"
+    ],
+    [
+     "em",
+     "Antecedente (1.2.0, ebd219a ): «Si el cuarto no autoriza copiar, se detiene el traslado: se conserva el conocimiento conceptual y se evalúa una solución propia.»"
+    ],
+    [
+     "code",
+     "ebd219a"
+    ]
+   ],
+   "added": [
+    [
+     "em",
+     "Antecedente (1.2.0, ebd219a): «Si el cuarto no autoriza copiar, se detiene el traslado: se conserva el conocimiento conceptual y se evalúa una solución propia.»"
+    ]
+   ]
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   31,
+   31
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "knowledge-base/methodology/framework-integration": {
+  "words": [
+   4423,
+   4426
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "Integración de marcos [...] decir qué aporta cada marco a"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "qué fuente y con qué límites. [...] vigente desde la instrucción ehangor 1.0.0"
+   },
+   {
+    "tag": "replace",
+    "old": "Relación:",
+    "new": "Relación :",
+    "ctx": "los marcos y su incorporación (§16). [...] reparte la autoridad metodológica igual que"
+   }
+  ],
+  "tables": [
+   16,
+   16
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     3,
+     "Responsabilidad: decir qué aporta cada m"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "strong",
+     "Relación:"
+    ],
+    [
+     "strong",
+     "Requisitos (BABOK con la jerarquía de la base de conocimiento ):"
+    ]
+   ],
+   "added": [
+    [
+     "strong",
+     "Requisitos (BABOK con la jerarquía de la"
+    ],
+    [
+     "strong",
+     "):"
+    ]
+   ]
+  },
+  "strong_links": {
+   "lost": [
+    [
+     "strong",
+     "Requisitos (BABOK con la jerarquía de la base de conocimiento ):"
+    ]
+   ],
+   "added": []
+  },
+  "links": [
+   39,
+   39
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "knowledge-base/methodology/grapple": {
+  "words": [
+   706,
+   709
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "GRAPPLE en ehangor [...] resumir el proceso GRAPPLE y relacionar"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "artefactos de ehangor y su estado. [...] vigente desde la instrucción ehangor 1.0.0"
+   },
+   {
+    "tag": "replace",
+    "old": "Fuente:",
+    "new": "Fuente :",
+    "ctx": "desde la instrucción ehangor 1.0.0 (§19). [...] UML en 24 horas , Hora"
+   }
+  ],
+  "tables": [
+   2,
+   2
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     3,
+     "Responsabilidad: resumir el proceso GRAP"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "strong",
+     "Fuente:"
+    ]
+   ],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   22,
+   22
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "knowledge-base/methodology/work-product-model": {
+  "words": [
+   32618,
+   32622
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "Modelo de productos de trabajo [...] decir qué productos de trabajo necesita"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "semántico individual y cómo se relacionan. [...] establecido en la instrucción ehangor 1.1.0"
+   },
+   {
+    "tag": "replace",
+    "old": "Regla:",
+    "new": "Regla :",
+    "ctx": "implementación y los aprueba el Responsable. [...] un producto de trabajo no es"
+   },
+   {
+    "tag": "replace",
+    "old": "(1.2.0):",
+    "new": "(1.2.0) :",
+    "ctx": "no se crea. Decisión de organización [...] los contratos viven en este documento,"
+   }
+  ],
+  "tables": [
+   25,
+   25
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     4,
+     "Responsabilidad: decir qué productos de "
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "strong",
+     "Regla:"
+    ],
+    [
+     "strong",
+     "Decisión de organización (1.2.0):"
+    ],
+    [
+     "code",
+     "knowledge-base/foundations/"
+    ],
+    [
+     "code",
+     "quality/experiments/"
+    ],
+    [
+     "code",
+     "quality/experiments/"
+    ],
+    [
+     "code",
+     "project-management/execution-register.md"
+    ],
+    [
+     "code",
+     "project-management/execution-register.md"
+    ],
+    [
+     "code",
+     "project-management/execution-register.md"
+    ],
+    [
+     "code",
+     "t33-process-tree-termination.md"
+    ],
+    [
+     "code",
+     "succession/final-report.md"
+    ],
+    [
+     "code",
+     "standards/templates/"
+    ],
+    [
+     "code",
+     "standards/templates/"
+    ]
+   ],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   296,
+   296
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "knowledge-base/references/index": {
+  "words": [
+   204,
+   204
+  ],
+  "word_diff": [],
+  "tables": [
+   0,
+   0
+  ],
+  "table_diff": [],
+  "lists_equal": true,
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   94,
+   94
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "knowledge-base/research/applicability-matrix": {
+  "words": [
+   4272,
+   4275
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "Matriz canónica de aplicabilidad [...] registrar, para cada fundamento, estándar, plantilla,"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "con su justificación y sus condiciones. [...] establecida en la instrucción ehangor 1.1.0"
+   },
+   {
+    "tag": "replace",
+    "old": "Fuentes:",
+    "new": "Fuentes :",
+    "ctx": "como cualificadas en la dimensión «Cualificación». [...] análisis de kaupamex-docs ( 8fa9ef9bf46bf72ac2ffdb6468123b1a3e86cc4f ),"
+   }
+  ],
+  "tables": [
+   7,
+   7
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     3,
+     "Responsabilidad: registrar, para cada fu"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "strong",
+     "Fuentes:"
+    ],
+    [
+     "code",
+     "REFERENCE"
+    ],
+    [
+     "code",
+     "REUSE"
+    ],
+    [
+     "code",
+     "INTEGRATE"
+    ]
+   ],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   29,
+   29
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "knowledge-base/research/kaupamex-analysis": {
+  "words": [
+   5545,
+   5549
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "Análisis de kaupamex-docs [...] registrar qué se analizó de la"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "se encontró y qué se reutiliza. [...] análisis de la instrucción ehangor 1.0.0"
+   },
+   {
+    "tag": "replace",
+    "old": "Referencia:",
+    "new": "Referencia :",
+    "ctx": "en el inventario de kaupamex-docs . [...] https://github.com/jcg-admin/kaupamex-docs.git , rama feature/vm-x2hokp-orm-root , commit"
+   },
+   {
+    "tag": "replace",
+    "old": "Tratamiento:",
+    "new": "Tratamiento :",
+    "ctx": "completo, no superficial; obtenido el 2026-11-26). [...] solo lectura. No se modificó ni"
+   }
+  ],
+  "tables": [
+   17,
+   17
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     4,
+     "Responsabilidad: registrar qué se analiz"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "strong",
+     "Referencia:"
+    ],
+    [
+     "strong",
+     "Tratamiento:"
+    ]
+   ],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   25,
+   25
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "knowledge-base/research/kaupamex-inventory": {
+  "words": [
+   9655,
+   9660
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "Inventario de kaupamex-docs [...] estado de investigación de cada elemento"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "depender del contexto de una conversación. [...] autoridad persistente, establecida en la instrucción"
+   },
+   {
+    "tag": "replace",
+    "old": "Referencia:",
+    "new": "Referencia :",
+    "ctx": "categoría (§2) sin cambiar ningún estado. [...] https://github.com/jcg-admin/kaupamex-docs.git , rama feature/vm-x2hokp-orm-root , commit"
+   },
+   {
+    "tag": "replace",
+    "old": "Datos:",
+    "new": "Datos :",
+    "ctx": "se volvió a descargar la historia. [...] kaupamex-inventory.csv , una fila por elemento."
+   },
+   {
+    "tag": "replace",
+    "old": "Análisis:",
+    "new": "Análisis :",
+    "ctx": "reconciliación de exclusiones: el mismo resultado. [...] las conclusiones están en el análisis"
+   }
+  ],
+  "tables": [
+   8,
+   8
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     5,
+     "Responsabilidad: estado de investigación"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "strong",
+     "Referencia:"
+    ],
+    [
+     "strong",
+     "Datos:"
+    ],
+    [
+     "strong",
+     "Análisis:"
+    ]
+   ],
+   "added": [
+    [
+     "code",
+     "kaupamex-inventory.csv"
+    ]
+   ]
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   7,
+   7
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "knowledge-base/research/libvlcsharp-android-17": {
+  "words": [
+   2812,
+   2817
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "LibVLCSharp en Android y Android 17 [...] identificar los flujos de LibVLCSharp en"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "con la evidencia de cada afirmación. [...] análisis estático del 2026-11-26, cualificado el"
+   },
+   {
+    "tag": "replace",
+    "old": "Referencia:",
+    "new": "Referencia :",
+    "ctx": "documento es un resultado de ejecución. [...] https://github.com/videolan/libvlcsharp . Rama por defecto 3.x"
+   },
+   {
+    "tag": "replace",
+    "old": "inspección:",
+    "new": "inspección :",
+    "ctx": "se copia código. Alcance de la [...] el clon es completo (no superficial),"
+   },
+   {
+    "tag": "replace",
+    "old": "ehangor:",
+    "new": "ehangor :",
+    "ctx": "búsquedas de ausencia . Relación con [...] posible insumo para el horizonte H8"
+   }
+  ],
+  "tables": [
+   6,
+   6
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     5,
+     "Responsabilidad: identificar los flujos "
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "strong",
+     "Referencia:"
+    ],
+    [
+     "strong",
+     "Alcance de la inspección:"
+    ],
+    [
+     "strong",
+     "Relación con ehangor:"
+    ],
+    [
+     "code",
+     "static final"
+    ],
+    [
+     "code",
+     "MessageQueue"
+    ]
+   ],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   9,
+   9
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "knowledge-base/research/reference-inventory": {
+  "words": [
+   985,
+   987
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "Inventario de referencias [...] identificar el conocimiento externo del que"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "procedencia y sus condiciones de uso. [...] inventario de la instrucción ehangor 1.0.0;"
+   }
+  ],
+  "tables": [
+   2,
+   2
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     2,
+     "Responsabilidad: identificar el conocimi"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ]
+   ],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   17,
+   17
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "knowledge-base/research/sphinx-analysis": {
+  "words": [
+   2321,
+   2326
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "Análisis de la documentación de Sphinx [...] estudiar cómo organiza, construye, verifica y"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "nueva: ehangor ya construye con Sphinx. [...] análisis estático, instrucción ehangor 1.1.1 (§36"
+   },
+   {
+    "tag": "replace",
+    "old": "Referencia:",
+    "new": "Referencia :",
+    "ctx": "ehangor 1.1.1 (§36 a §42), 2026-11-27. [...] https://github.com/sphinx-doc/sphinx.git , rama master , commit"
+   },
+   {
+    "tag": "replace",
+    "old": "tratamiento:",
+    "new": "tratamiento :",
+    "ctx": "cláusulas ( LICENSE.rst ). Obtención y [...] clon superficial ( --depth 1 )"
+   },
+   {
+    "tag": "replace",
+    "old": "Reproducción:",
+    "new": "Reproducción :",
+    "ctx": "y no afectan a este análisis. [...] git clone --depth 1 --branch master"
+   }
+  ],
+  "tables": [
+   10,
+   10
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     5,
+     "Responsabilidad: estudiar cómo organiza,"
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "code",
+     "doc/"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "strong",
+     "Referencia:"
+    ],
+    [
+     "strong",
+     "Obtención y tratamiento:"
+    ],
+    [
+     "strong",
+     "Reproducción:"
+    ],
+    [
+     "strong",
+     "Lección para la gestión de configuración :"
+    ]
+   ],
+   "added": [
+    [
+     "strong",
+     "Lección para la"
+    ],
+    [
+     "strong",
+     ":"
+    ]
+   ]
+  },
+  "strong_links": {
+   "lost": [
+    [
+     "strong",
+     "Lección para la gestión de configuración :"
+    ]
+   ],
+   "added": []
+  },
+  "links": [
+   5,
+   5
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "knowledge-base/research/thyrox-analysis": {
+  "words": [
+   7544,
+   7548
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "Análisis de Thyrox [...] investigar Thyrox como referencia de conocimiento"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "1.2.0, §18; §11 de este documento). [...] análisis estático y ejecución de seis"
+   },
+   {
+    "tag": "replace",
+    "old": "Referencia:",
+    "new": "Referencia :",
+    "ctx": "de la 1.2.0 donde se indica. [...] https://github.com/NestorMonroy/thyrox (privado), rama develop , commit"
+   },
+   {
+    "tag": "replace",
+    "old": "Tratamiento:",
+    "new": "Tratamiento :",
+    "ctx": "pruebas que leen versiones anteriores (§4). [...] solo lectura, es decir, sin modificar"
+   }
+  ],
+  "tables": [
+   22,
+   22
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     4,
+     "Responsabilidad: investigar Thyrox como "
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "strong",
+     "Referencia:"
+    ],
+    [
+     "code",
+     "develop"
+    ],
+    [
+     "strong",
+     "Tratamiento:"
+    ],
+    [
+     "code",
+     "src/verify/"
+    ],
+    [
+     "code",
+     "run_checks.py"
+    ],
+    [
+     "code",
+     "source"
+    ],
+    [
+     "code",
+     "PORT"
+    ],
+    [
+     "code",
+     "check_unbounded_pipe.py"
+    ],
+    [
+     "code",
+     "check_reference_root_resolution.py"
+    ]
+   ],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   23,
+   23
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "knowledge-base/research/vlc-android-android-17": {
+  "words": [
+   2210,
+   2216
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "vlc-android y Android 17 [...] identificar los flujos de vlc-android que"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "con la evidencia de cada afirmación. [...] análisis estático del 2026-11-26, cualificado el"
+   },
+   {
+    "tag": "replace",
+    "old": "Referencia:",
+    "new": "Referencia :",
+    "ctx": "documento es un resultado de ejecución. [...] https://github.com/videolan/vlc-android , rama master en 17fbcc953672310797009931f5945fe4dfaf8c2c"
+   },
+   {
+    "tag": "replace",
+    "old": "inspección:",
+    "new": "inspección :",
+    "ctx": "se copia código. Alcance de la [...] el clon es completo, pero eso"
+   },
+   {
+    "tag": "replace",
+    "old": "aplicada:",
+    "new": "aplicada :",
+    "ctx": "las búsquedas de ausencia . Regla [...] según la instrucción ehangor 1.0.0, §30,"
+   },
+   {
+    "tag": "replace",
+    "old": "relacionado:",
+    "new": "relacionado :",
+    "ctx": "o se declara sin correspondencia. Documento [...] LibVLCSharp en Android y Android 17"
+   }
+  ],
+  "tables": [
+   6,
+   6
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     6,
+     "Responsabilidad: identificar los flujos "
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "strong",
+     "Referencia:"
+    ],
+    [
+     "strong",
+     "Alcance de la inspección:"
+    ],
+    [
+     "strong",
+     "Regla aplicada:"
+    ],
+    [
+     "strong",
+     "Documento relacionado:"
+    ],
+    [
+     "code",
+     "static final"
+    ],
+    [
+     "code",
+     "MessageQueue"
+    ],
+    [
+     "code",
+     "IntentSender"
+    ],
+    [
+     "strong",
+     "SUP-C13"
+    ],
+    [
+     "strong",
+     "H3 (Android) y la ejecución larga de UC-03 ."
+    ],
+    [
+     "strong",
+     "UC-25 A7."
+    ],
+    [
+     "strong",
+     "UC-27 y diseño, §18.9."
+    ]
+   ],
+   "added": [
+    [
+     "strong",
+     "H3 (Android) y la ejecución larga de"
+    ],
+    [
+     "strong",
+     "."
+    ],
+    [
+     "strong",
+     "A7."
+    ],
+    [
+     "strong",
+     "y diseño, §18.9."
+    ]
+   ]
+  },
+  "strong_links": {
+   "lost": [
+    [
+     "strong",
+     "SUP-C13"
+    ],
+    [
+     "strong",
+     "H3 (Android) y la ejecución larga de UC-03 ."
+    ],
+    [
+     "strong",
+     "UC-25 A7."
+    ],
+    [
+     "strong",
+     "UC-27 y diseño, §18.9."
+    ]
+   ],
+   "added": []
+  },
+  "links": [
+   15,
+   15
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ },
+ "knowledge-base/traceability/semantic-relations": {
+  "words": [
+   2668,
+   2671
+  ],
+  "word_diff": [
+   {
+    "tag": "replace",
+    "old": "Responsabilidad:",
+    "new": "Responsabilidad :",
+    "ctx": "Relaciones semánticas [...] definir las relaciones entre artefactos, su"
+   },
+   {
+    "tag": "replace",
+    "old": "Estado:",
+    "new": "Estado :",
+    "ctx": "se declaran y verifican en ehangor. [...] vigente desde la instrucción ehangor 1.0.0"
+   },
+   {
+    "tag": "replace",
+    "old": "Procedencia:",
+    "new": "Procedencia :",
+    "ctx": "los tipos nuevos, sin añadir relaciones. [...] FND_04 de kaupamex-docs (enlaces influye ,"
+   }
+  ],
+  "tables": [
+   8,
+   8
+  ],
+  "table_diff": [],
+  "lists_equal": false,
+  "lists": {
+   "lost": [
+    [
+     "ul",
+     "",
+     3,
+     "Responsabilidad: definir las relaciones "
+    ]
+   ],
+   "added": []
+  },
+  "code_equal": true,
+  "mermaid_equal": true,
+  "headings_equal": true,
+  "inline": {
+   "lost": [
+    [
+     "strong",
+     "Responsabilidad:"
+    ],
+    [
+     "strong",
+     "Estado:"
+    ],
+    [
+     "strong",
+     "Procedencia:"
+    ]
+   ],
+   "added": []
+  },
+  "strong_links": {
+   "lost": [],
+   "added": []
+  },
+  "links": [
+   25,
+   25
+  ],
+  "links_diff": {
+   "lost": [],
+   "added": []
+  },
+  "links_order_equal": true
+ }
+}

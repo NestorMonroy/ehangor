@@ -1,0 +1,65 @@
+{
+ "text": [
+  {
+   "op": "replace",
+   "old": "Estado:",
+   "new": "Estado :",
+   "ctx": "Roles e iteraciones delimitadas por alcance"
+  },
+  {
+   "op": "replace",
+   "old": "Fecha:",
+   "new": "Fecha :",
+   "ctx": "iteraciones delimitadas por alcance Estado: Aceptada"
+  },
+  {
+   "op": "replace",
+   "old": "Nota:",
+   "new": "Nota :",
+   "ctx": "por alcance Estado: Aceptada Fecha: 2026-11-23"
+  },
+  {
+   "op": "replace",
+   "old": "Ajusta:",
+   "new": "Ajusta :",
+   "ctx": "T05 se elimina en ADR-0025 ."
+  }
+ ],
+ "links": [],
+ "nlinks": [
+  5,
+  5
+ ],
+ "tables": {
+  "count": [
+   0,
+   0
+  ],
+  "diff": [],
+  "shape_old": [],
+  "shape_new": []
+ },
+ "lists": [
+  {
+   "op": "delete",
+   "old": "[\"ul\", \"\", 4, [\"Estado: Aceptada\", \"Fecha: 2026-11-23\", \"Nota: la consecuencia sobre el cuello de botella se corrige \", \"Ajusta: el tamaño de una tarea definido en ADR-0022\"]]",
+   "new": "",
+   "ctx": ""
+  }
+ ],
+ "code": [],
+ "mermaid": [],
+ "nmermaid": [
+  0,
+  0
+ ],
+ "headings": [],
+ "emph": [
+  {
+   "op": "delete",
+   "old": "strong:Estado: strong:Fecha: strong:Nota: strong:Ajusta:",
+   "new": "",
+   "ctx": ""
+  }
+ ]
+}

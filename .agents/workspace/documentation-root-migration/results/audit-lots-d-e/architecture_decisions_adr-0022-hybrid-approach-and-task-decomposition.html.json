@@ -1,0 +1,71 @@
+{
+ "text": [
+  {
+   "op": "replace",
+   "old": "Estado:",
+   "new": "Estado :",
+   "ctx": "y descomposición del trabajo en slices"
+  },
+  {
+   "op": "replace",
+   "old": "Fecha:",
+   "new": "Fecha :",
+   "ctx": "del trabajo en slices Estado: Aceptada"
+  },
+  {
+   "op": "replace",
+   "old": "Nota:",
+   "new": "Nota :",
+   "ctx": "en slices Estado: Aceptada Fecha: 2026-11-23"
+  },
+  {
+   "op": "replace",
+   "old": "Nota:",
+   "new": "Nota :",
+   "ctx": "tras eliminar T05 ( ADR-0025 )."
+  }
+ ],
+ "links": [],
+ "nlinks": [
+  6,
+  6
+ ],
+ "tables": {
+  "count": [
+   0,
+   0
+  ],
+  "diff": [],
+  "shape_old": [],
+  "shape_new": []
+ },
+ "lists": [
+  {
+   "op": "delete",
+   "old": "[\"ul\", \"\", 4, [\"Estado: Aceptada\", \"Fecha: 2026-11-23\", \"Nota: el plan de E1 tiene 18 tareas tras eliminar T05 (ADR-0\", \"Nota: el tamaño de una tarea («menos de un día») y la duraci\"]]",
+   "new": "",
+   "ctx": ""
+  }
+ ],
+ "code": [],
+ "mermaid": [],
+ "nmermaid": [
+  0,
+  0
+ ],
+ "headings": [],
+ "emph": [
+  {
+   "op": "delete",
+   "old": "strong:Estado: strong:Fecha: strong:Nota: strong:Nota:",
+   "new": "",
+   "ctx": ""
+  },
+  {
+   "op": "delete",
+   "old": "em:slice",
+   "new": "",
+   "ctx": ""
+  }
+ ]
+}

@@ -1,0 +1,6644 @@
+{
+ "population": {
+  "UC": 43,
+  "specifications": 41,
+  "basic flows": 41,
+  "alternative and exception flows": 396,
+  "basic steps": 213,
+  "FR": 133,
+  "criteria": 137,
+  "BR": 55,
+  "SUP": 76,
+  "D": 28,
+  "R": 42
+ },
+ "use_cases": [
+  {
+   "identifier": "UC-01",
+   "provenance": "requirements/use-cases/uc-01-install-and-verify-environment",
+   "definition": "aceptado",
+   "verification": "prueba en desarrollo",
+   "basic_pending": false,
+   "steps": [
+    [
+     1,
+     "El User clona el repositorio (git clone)."
+    ],
+    [
+     2,
+     "El User ejecuta uv sync."
+    ],
+    [
+     3,
+     "uv descarga un Python ≥3.11 si no hay uno compatible, crea .venv e instala las versiones exactas de uv.lock (yt-dlp, deno y el resto de dependencias). El User ejecuta uv run python -m scripts.acquire_ffmpeg, que descarga la build de ffmpeg de la URL fechada del manifiesto (third_party/ffmpeg/SOURCE.md), comprueba el SHA-256 del zip y de cada archivo y la deja en third_party/ffmpeg/<build>/."
+    ],
+    [
+     4,
+     "El User ejecuta uv run ehangor diagnose."
+    ],
+    [
+     5,
+     "El sistema carga y valida la configuración."
+    ],
+    [
+     6,
+     "El sistema localiza ffmpeg siguiendo el orden de ADR-0006 (ruta configurada, build gestionada en third_party/ffmpeg/<build>/, PATH)."
+    ],
+    [
+     7,
+     "El sistema verifica que ffmpeg.exe y ffprobe.exe existen y responden a -version, y calcula su SHA-256 si no lo tiene en caché o si el archivo cambió."
+    ],
+    [
+     8,
+     "El sistema verifica que deno está disponible y que la base de datos se abre y tiene las migraciones aplicadas (las aplica si faltan)."
+    ],
+    [
+     9,
+     "El sistema muestra, en inglés, la versión y la ruta de cada componente y el resultado de cada comprobación, y termina con código de salida 0."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "implementado"
+    ],
+    [
+     "A2",
+     "implementado"
+    ],
+    [
+     "A3",
+     "implementado"
+    ],
+    [
+     "A4",
+     "implementado"
+    ],
+    [
+     "A5",
+     "implementado"
+    ],
+    [
+     "A6",
+     "implementado"
+    ],
+    [
+     "A7",
+     "implementado"
+    ],
+    [
+     "A8",
+     "implementado"
+    ],
+    [
+     "A9",
+     "ausente"
+    ],
+    [
+     "A10",
+     "ausente"
+    ],
+    [
+     "A11",
+     "ausente"
+    ]
+   ],
+   "conditioned": 0,
+   "proposed": 0,
+   "criteria": 3,
+   "rules": 3,
+   "supplementary": 7,
+   "needs_windows": true,
+   "problems": []
+  },
+  {
+   "identifier": "UC-02",
+   "provenance": "requirements/use-cases/uc-02-enqueue-media",
+   "definition": "aceptado",
+   "verification": "prueba en desarrollo",
+   "basic_pending": false,
+   "steps": [
+    [
+     1,
+     "El User ejecuta uv run ehangor enqueue URL... [--format SELECTOR] [--audio-only] [--playlist] [--download-directory DIR]."
+    ],
+    [
+     2,
+     "El sistema construye las download options combinando los argumentos con la configuración (argumentos > variables de entorno > config.toml > valores por defecto)."
+    ],
+    [
+     3,
+     "El sistema valida cada URL (forma de URL) y las download options."
+    ],
+    [
+     4,
+     "Para cada URL, el sistema crea un job EXPANSION en estado PENDING con sus download options fijadas."
+    ],
+    [
+     5,
+     "El sistema muestra el id de cada job creado (por ejemplo, Queued job 42) y termina con código 0."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "implementado"
+    ],
+    [
+     "A2",
+     "implementado"
+    ],
+    [
+     "A3",
+     "implementado"
+    ],
+    [
+     "A4",
+     "implementado"
+    ],
+    [
+     "A5",
+     "ausente"
+    ],
+    [
+     "A6",
+     "ausente"
+    ],
+    [
+     "A7",
+     "ausente"
+    ],
+    [
+     "A8",
+     "ausente"
+    ],
+    [
+     "A9",
+     "ausente"
+    ],
+    [
+     "A10",
+     "ausente"
+    ],
+    [
+     "A11",
+     "ausente"
+    ],
+    [
+     "A12",
+     "ausente"
+    ],
+    [
+     "A13",
+     "ausente"
+    ],
+    [
+     "A14",
+     "ausente"
+    ],
+    [
+     "A15",
+     "ausente"
+    ],
+    [
+     "A16",
+     "ausente"
+    ],
+    [
+     "A17",
+     "ausente"
+    ],
+    [
+     "A18",
+     "ausente"
+    ],
+    [
+     "E1",
+     "ausente"
+    ]
+   ],
+   "conditioned": 1,
+   "proposed": 0,
+   "criteria": 3,
+   "rules": 8,
+   "supplementary": 3,
+   "needs_windows": false,
+   "problems": []
+  },
+  {
+   "identifier": "UC-03",
+   "provenance": "requirements/use-cases/uc-03-download-single-media",
+   "definition": "aceptado",
+   "verification": "prueba en desarrollo",
+   "basic_pending": false,
+   "steps": [
+    [
+     1,
+     "El User ejecuta uv run ehangor run."
+    ],
+    [
+     2,
+     "El sistema recupera los jobs interrumpidos (UC-06) y verifica ffmpeg con el estado guardado."
+    ],
+    [
+     3,
+     "El sistema arranca el pool con worker_count workers."
+    ],
+    [
+     4,
+     "El sistema toma un job EXPANSION pendiente y lo envía a un worker libre; el job pasa a RUNNING."
+    ],
+    [
+     5,
+     "El worker extrae la URL con el Media site y descubre que es un solo contenido; publica SingleMediaFound. El job pasa a DOWNLOAD y vuelve a PENDING."
+    ],
+    [
+     6,
+     "El sistema vuelve a enviar el job a un worker; pasa a RUNNING."
+    ],
+    [
+     7,
+     "El worker construye los parámetros de yt-dlp y la plantilla de salida, y empieza la descarga."
+    ],
+    [
+     8,
+     "Antes de descargar, el worker publica FormatSelected; el sistema guarda selected_format_id."
+    ],
+    [
+     9,
+     "Durante la descarga, el worker publica DownloadProgressed como máximo cada progress_interval_seconds; el sistema muestra el progreso en inglés."
+    ],
+    [
+     10,
+     "Si el formato requiere unir audio y video, ffmpeg los une; el worker publica PostprocessingProgressed."
+    ],
+    [
+     11,
+     "El worker publica JobCompleted con la ruta final; el job pasa a COMPLETED."
+    ],
+    [
+     12,
+     "Cuando no quedan jobs pendientes, el sistema detiene el pool y termina con código 0."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "divergente"
+    ],
+    [
+     "A2",
+     "defecto"
+    ],
+    [
+     "A3",
+     "implementado"
+    ],
+    [
+     "A4",
+     "implementado"
+    ],
+    [
+     "A5",
+     "implementado"
+    ],
+    [
+     "A6",
+     "implementado"
+    ],
+    [
+     "A7",
+     "implementado"
+    ],
+    [
+     "A8",
+     "implementado"
+    ],
+    [
+     "A9",
+     "implementado"
+    ],
+    [
+     "A11",
+     "ausente"
+    ],
+    [
+     "A12",
+     "ausente"
+    ],
+    [
+     "A13",
+     "ausente"
+    ],
+    [
+     "A14",
+     "ausente"
+    ],
+    [
+     "A15",
+     "divergente"
+    ],
+    [
+     "A16",
+     "ausente"
+    ],
+    [
+     "A17",
+     "ausente"
+    ],
+    [
+     "A18",
+     "ausente"
+    ],
+    [
+     "A19",
+     "ausente"
+    ],
+    [
+     "A10",
+     "implementado"
+    ],
+    [
+     "E1",
+     "ausente"
+    ],
+    [
+     "E2",
+     "implementado"
+    ]
+   ],
+   "conditioned": 1,
+   "proposed": 0,
+   "criteria": 4,
+   "rules": 15,
+   "supplementary": 9,
+   "needs_windows": true,
+   "problems": []
+  },
+  {
+   "identifier": "UC-04",
+   "provenance": "requirements/use-cases/uc-04-expand-playlist",
+   "definition": "aceptado",
+   "verification": "prueba en desarrollo",
+   "basic_pending": false,
+   "steps": [
+    [
+     1,
+     "El worker extrae la URL sin resolver sus entradas (process=False)."
+    ],
+    [
+     2,
+     "El worker recorre las playlist entries de forma perezosa, calculando playlist_index al enumerar."
+    ],
+    [
+     3,
+     "Por cada lote (por ejemplo, de 50 entradas), el worker publica PlaylistEntriesFound."
+    ],
+    [
+     4,
+     "El sistema crea un job hijo DOWNLOAD PENDING por entrada, con su PlaylistContext (id, título, índice y número de entradas de la playlist)."
+    ],
+    [
+     5,
+     "Se repiten los pasos 3 y 4 hasta agotar las entradas."
+    ],
+    [
+     6,
+     "El worker publica JobCompleted; la expansión pasa a COMPLETED."
+    ],
+    [
+     7,
+     "Los jobs hijos se descargan como en UC-03 (pasos 6 a 11), en la carpeta de su playlist (ADR-0028)."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "implementado"
+    ],
+    [
+     "A2",
+     "implementado"
+    ],
+    [
+     "A3",
+     "implementado"
+    ],
+    [
+     "A4",
+     "implementado"
+    ],
+    [
+     "A5",
+     "implementado"
+    ],
+    [
+     "A6",
+     "parcial"
+    ],
+    [
+     "A7",
+     "implementado"
+    ],
+    [
+     "A8",
+     "ausente"
+    ]
+   ],
+   "conditioned": 0,
+   "proposed": 0,
+   "criteria": 3,
+   "rules": 2,
+   "supplementary": 2,
+   "needs_windows": false,
+   "problems": []
+  },
+  {
+   "identifier": "UC-05",
+   "provenance": "requirements/use-cases/uc-05-cancel-job",
+   "definition": "aceptado",
+   "verification": "prueba en desarrollo",
+   "basic_pending": false,
+   "steps": [
+    [
+     1,
+     "El User ejecuta uv run ehangor cancel JOB_ID...."
+    ],
+    [
+     2,
+     "El sistema registra una job request CANCEL por cada job y termina con código 0."
+    ],
+    [
+     3,
+     "El proceso de run lee las job requests pendientes."
+    ],
+    [
+     4,
+     "El job está RUNNING: el sistema lo pasa a CANCELLATION_REQUESTED y pide la cancelación al worker."
+    ],
+    [
+     5,
+     "El hilo de cancelación del worker activa la bandera; en el siguiente hook de progreso, yt-dlp detiene la descarga."
+    ],
+    [
+     6,
+     "El worker publica JobCancelled; el job pasa a CANCELLED."
+    ],
+    [
+     7,
+     "El sistema marca la job request como procesada."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "implementado"
+    ],
+    [
+     "A2",
+     "implementado"
+    ],
+    [
+     "A3",
+     "implementado"
+    ],
+    [
+     "A4",
+     "implementado"
+    ],
+    [
+     "A5",
+     "implementado"
+    ],
+    [
+     "A6",
+     "implementado"
+    ],
+    [
+     "A7",
+     "implementado"
+    ],
+    [
+     "A8",
+     "implementado"
+    ],
+    [
+     "A9",
+     "ausente"
+    ],
+    [
+     "A10",
+     "ausente"
+    ],
+    [
+     "E1",
+     "implementado"
+    ],
+    [
+     "E2",
+     "implementado"
+    ],
+    [
+     "E3",
+     "implementado"
+    ]
+   ],
+   "conditioned": 0,
+   "proposed": 0,
+   "criteria": 4,
+   "rules": 2,
+   "supplementary": 2,
+   "needs_windows": true,
+   "problems": []
+  },
+  {
+   "identifier": "UC-06",
+   "provenance": "requirements/use-cases/uc-06-recover-and-resume-queue",
+   "definition": "aceptado",
+   "verification": "prueba en desarrollo",
+   "basic_pending": false,
+   "steps": [
+    [
+     1,
+     "El User ejecuta uv run ehangor run."
+    ],
+    [
+     2,
+     "El sistema pasa los jobs RUNNING a PENDING y los CANCELLATION_REQUESTED a CANCELLED."
+    ],
+    [
+     3,
+     "El sistema procesa las job requests pendientes (por ejemplo, cancelaciones registradas mientras run no estaba activo)."
+    ],
+    [
+     4,
+     "El sistema envía un job de descarga interrumpido a un worker."
+    ],
+    [
+     5,
+     "El worker pide a yt-dlp el formato selected_format_id guardado, con la misma plantilla de salida y continuedl activo."
+    ],
+    [
+     6,
+     "yt-dlp vuelve a extraer las URLs de descarga (caducan en horas) y continúa desde el archivo .part o el estado .ytdl."
+    ],
+    [
+     7,
+     "La descarga termina como en UC-03 (pasos 9 a 11)."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "implementado"
+    ],
+    [
+     "A2",
+     "implementado"
+    ],
+    [
+     "A3",
+     "implementado"
+    ],
+    [
+     "A4",
+     "defecto"
+    ],
+    [
+     "A5",
+     "implementado"
+    ],
+    [
+     "A6",
+     "implementado"
+    ],
+    [
+     "A7",
+     "implementado"
+    ],
+    [
+     "A8",
+     "implementado"
+    ],
+    [
+     "A9",
+     "implementado"
+    ],
+    [
+     "A10",
+     "ausente"
+    ],
+    [
+     "A11",
+     "ausente"
+    ],
+    [
+     "A12",
+     "ausente"
+    ]
+   ],
+   "conditioned": 0,
+   "proposed": 0,
+   "criteria": 4,
+   "rules": 9,
+   "supplementary": 3,
+   "needs_windows": true,
+   "problems": []
+  },
+  {
+   "identifier": "UC-07",
+   "provenance": "requirements/use-cases/uc-07-retry-job",
+   "definition": "aceptado",
+   "verification": "prueba en desarrollo",
+   "basic_pending": false,
+   "steps": [
+    [
+     1,
+     "El User ejecuta uv run ehangor retry JOB_ID...."
+    ],
+    [
+     2,
+     "El sistema registra, en una sola transacción, una job request RETRY por cada job FAILED o CANCELLED (una sola por job aunque se repita el id), informa de cada una y termina con código 0."
+    ],
+    [
+     3,
+     "El proceso de run lee las job requests pendientes (al arrancar o en su siguiente ciclo)."
+    ],
+    [
+     4,
+     "El job vuelve a PENDING, incrementa attempt_count y borra su failure reason y su mensaje. Conserva selected_format_id y su carpeta de parciales, para reanudar (UC-06)."
+    ],
+    [
+     5,
+     "El sistema marca la job request como procesada; el job se ejecuta como en UC-03 o UC-04."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "implementado"
+    ],
+    [
+     "A2",
+     "implementado"
+    ],
+    [
+     "A3",
+     "implementado"
+    ],
+    [
+     "A4",
+     "implementado"
+    ],
+    [
+     "A5",
+     "implementado"
+    ],
+    [
+     "A6",
+     "implementado"
+    ],
+    [
+     "A7",
+     "implementado"
+    ],
+    [
+     "A8",
+     "ausente"
+    ],
+    [
+     "E1",
+     "implementado"
+    ],
+    [
+     "E2",
+     "implementado"
+    ],
+    [
+     "E3",
+     "implementado"
+    ]
+   ],
+   "conditioned": 0,
+   "proposed": 0,
+   "criteria": 3,
+   "rules": 4,
+   "supplementary": 2,
+   "needs_windows": true,
+   "problems": []
+  },
+  {
+   "identifier": "UC-08",
+   "provenance": "requirements/use-cases/uc-08-list-jobs",
+   "definition": "aceptado",
+   "verification": "prueba en desarrollo",
+   "basic_pending": false,
+   "steps": [
+    [
+     1,
+     "El User ejecuta uv run ehangor list [--status STATUS] [--parent JOB_ID]."
+    ],
+    [
+     2,
+     "El sistema lee los jobs en orden de creación, con los filtros indicados."
+    ],
+    [
+     3,
+     "El sistema escribe una línea por job: id, tipo, estado, título (o la URL, si aún no tiene título) y, si falló, su failure reason. Termina con código 0."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "implementado"
+    ],
+    [
+     "A2",
+     "implementado"
+    ],
+    [
+     "A3",
+     "implementado"
+    ],
+    [
+     "A4",
+     "ausente"
+    ],
+    [
+     "A5",
+     "ausente"
+    ],
+    [
+     "A6",
+     "ausente"
+    ],
+    [
+     "E1",
+     "implementado"
+    ],
+    [
+     "E2",
+     "implementado"
+    ],
+    [
+     "E3",
+     "implementado"
+    ]
+   ],
+   "conditioned": 0,
+   "proposed": 0,
+   "criteria": 2,
+   "rules": 0,
+   "supplementary": 2,
+   "needs_windows": true,
+   "problems": []
+  },
+  {
+   "identifier": "UC-09",
+   "provenance": "requirements/use-cases/uc-09-show-job",
+   "definition": "aceptado",
+   "verification": "prueba en desarrollo",
+   "basic_pending": false,
+   "steps": [
+    [
+     1,
+     "El User ejecuta uv run ehangor show JOB_ID."
+    ],
+    [
+     2,
+     "El sistema lee el job."
+    ],
+    [
+     3,
+     "El sistema escribe: id, tipo, estado, URL, título, intento (attempt_count + 1), formato elegido (o el format selector), solo audio, carpeta de descargas y archivo final. Termina con código 0."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "implementado"
+    ],
+    [
+     "A2",
+     "parcial"
+    ],
+    [
+     "A3",
+     "implementado"
+    ],
+    [
+     "A4",
+     "ausente"
+    ],
+    [
+     "A5",
+     "ausente"
+    ],
+    [
+     "A6",
+     "ausente"
+    ],
+    [
+     "E1",
+     "implementado"
+    ],
+    [
+     "E2",
+     "implementado"
+    ]
+   ],
+   "conditioned": 0,
+   "proposed": 0,
+   "criteria": 2,
+   "rules": 1,
+   "supplementary": 3,
+   "needs_windows": true,
+   "problems": []
+  },
+  {
+   "identifier": "UC-10",
+   "provenance": "requirements/use-cases/uc-10-purge-finished-jobs",
+   "definition": "aceptado",
+   "verification": "prueba en desarrollo",
+   "basic_pending": false,
+   "steps": [
+    [
+     1,
+     "El User ejecuta uv run ehangor purge [--completed] [--cancelled]."
+    ],
+    [
+     2,
+     "El sistema elige los estados: los indicados o, sin opciones, COMPLETED y CANCELLED (decisión del Responsable)."
+    ],
+    [
+     3,
+     "Por cada job en esos estados, el sistema reúne sus descendientes (si es una playlist)."
+    ],
+    [
+     4,
+     "El sistema borra los jobs en una sola transacción (con sus job requests, por ON DELETE CASCADE)."
+    ],
+    [
+     5,
+     "El sistema borra la carpeta de parciales de cada job borrado y las reclamaciones de nombres finales cuyo job ya no está en la cola."
+    ],
+    [
+     6,
+     "El sistema informa cuántos jobs borró (downloaded files are kept) y termina con código 0."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "implementado"
+    ],
+    [
+     "A2",
+     "implementado"
+    ],
+    [
+     "A3",
+     "implementado"
+    ],
+    [
+     "A4",
+     "implementado"
+    ],
+    [
+     "A5",
+     "ausente"
+    ],
+    [
+     "A6",
+     "ausente"
+    ],
+    [
+     "A7",
+     "ausente"
+    ],
+    [
+     "E1",
+     "implementado"
+    ],
+    [
+     "E2",
+     "implementado"
+    ]
+   ],
+   "conditioned": 0,
+   "proposed": 0,
+   "criteria": 3,
+   "rules": 2,
+   "supplementary": 1,
+   "needs_windows": true,
+   "problems": []
+  },
+  {
+   "identifier": "UC-11",
+   "provenance": "requirements/use-cases/uc-11-preserve-jobs-under-external-conditions",
+   "definition": "aceptado",
+   "verification": "sin evidencia",
+   "basic_pending": true,
+   "steps": [
+    [
+     1,
+     "Un job encuentra una condición externa (BR-01 o BR-05), después de agotar los reintentos propios de yt-dlp (BR-07)."
+    ],
+    [
+     2,
+     "El sistema aplaza el job (BR-04): vuelve a la cola sin gastar un intento y conserva sus parciales y la reclamación de su nombre."
+    ],
+    [
+     3,
+     "El sistema deja de enviar los jobs afectados por la condición (BR-03); los demás continúan (continuidad selectiva)."
+    ],
+    [
+     4,
+     "El sistema informa al User de la condición, su alcance, los jobs aplazados y lo que hará la cola (BR-11)."
+    ],
+    [
+     5,
+     "El sistema aplica la política de continuidad (decisión D-2): esperar y comprobar, o terminar de forma ordenada cuando solo queden jobs aplazados."
+    ],
+    [
+     6,
+     "Cuando la condición desaparece, en esta ejecución o en un run posterior, los jobs aplazados continúan desde lo ya descargado (UC-06)."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "ausente"
+    ],
+    [
+     "A2",
+     "ausente"
+    ],
+    [
+     "A3",
+     "ausente"
+    ],
+    [
+     "A4",
+     "ausente"
+    ],
+    [
+     "A5",
+     "ausente"
+    ],
+    [
+     "A6",
+     "ausente"
+    ],
+    [
+     "A7",
+     "ausente"
+    ],
+    [
+     "A8",
+     "ausente"
+    ],
+    [
+     "A9",
+     "ausente"
+    ],
+    [
+     "E1",
+     "ausente"
+    ],
+    [
+     "E2",
+     "ausente"
+    ],
+    [
+     "E3",
+     "ausente"
+    ],
+    [
+     "E4",
+     "ausente"
+    ]
+   ],
+   "conditioned": 0,
+   "proposed": 0,
+   "criteria": 5,
+   "rules": 10,
+   "supplementary": 7,
+   "needs_windows": true,
+   "problems": []
+  },
+  {
+   "identifier": "UC-14",
+   "provenance": "requirements/use-cases/uc-14-control-queue-execution",
+   "definition": "aceptado",
+   "verification": "sin evidencia",
+   "basic_pending": true,
+   "steps": [
+    [
+     1,
+     "El User ejecuta uv run ehangor pause."
+    ],
+    [
+     2,
+     "El sistema registra la pausa, informa (Queue paused; running jobs will finish) y termina con código 0."
+    ],
+    [
+     3,
+     "El proceso de run deja de enviar jobs y deja terminar los que están en curso (BR-10). Avisa de que la cola está en pausa (BR-11)."
+    ],
+    [
+     4,
+     "El User ejecuta uv run ehangor resume."
+    ],
+    [
+     5,
+     "El sistema registra la continuación, informa (Queue resumed) y termina con código 0."
+    ],
+    [
+     6,
+     "El proceso de run vuelve a enviar jobs."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "ausente"
+    ],
+    [
+     "A2",
+     "ausente"
+    ],
+    [
+     "A3",
+     "ausente"
+    ],
+    [
+     "A4",
+     "ausente"
+    ],
+    [
+     "A5",
+     "ausente"
+    ],
+    [
+     "A6",
+     "ausente"
+    ],
+    [
+     "A7",
+     "ausente"
+    ],
+    [
+     "A8",
+     "ausente"
+    ],
+    [
+     "A9",
+     "ausente"
+    ],
+    [
+     "E1",
+     "ausente"
+    ],
+    [
+     "E2",
+     "ausente"
+    ]
+   ],
+   "conditioned": 0,
+   "proposed": 0,
+   "criteria": 4,
+   "rules": 3,
+   "supplementary": 2,
+   "needs_windows": true,
+   "problems": []
+  },
+  {
+   "identifier": "UC-15",
+   "provenance": "requirements/use-cases/uc-15-inspect-media-before-enqueueing",
+   "definition": "aceptado",
+   "verification": "sin evidencia",
+   "basic_pending": true,
+   "steps": [
+    [
+     1,
+     "El User ejecuta uv run ehangor inspect URL."
+    ],
+    [
+     2,
+     "El sistema valida la URL, como en UC-02."
+    ],
+    [
+     3,
+     "El sistema extrae la información del contenido con yt-dlp, sin descargar."
+    ],
+    [
+     4,
+     "El sistema muestra:"
+    ],
+    [
+     5,
+     "El sistema termina con código 0. La cola no cambia."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "ausente"
+    ],
+    [
+     "A2",
+     "ausente"
+    ],
+    [
+     "A3",
+     "ausente"
+    ],
+    [
+     "A4",
+     "ausente"
+    ],
+    [
+     "A5",
+     "ausente"
+    ],
+    [
+     "A6",
+     "ausente"
+    ],
+    [
+     "E1",
+     "ausente"
+    ],
+    [
+     "E2",
+     "ausente"
+    ],
+    [
+     "E3",
+     "ausente"
+    ]
+   ],
+   "conditioned": 0,
+   "proposed": 0,
+   "criteria": 3,
+   "rules": 3,
+   "supplementary": 3,
+   "needs_windows": true,
+   "problems": []
+  },
+  {
+   "identifier": "UC-16",
+   "provenance": "requirements/use-cases/uc-16-prepare-a-diagnostic-report",
+   "definition": "aceptado",
+   "verification": "sin evidencia",
+   "basic_pending": true,
+   "steps": [
+    [
+     1,
+     "El User ejecuta uv run ehangor report."
+    ],
+    [
+     2,
+     "El sistema ejecuta las comprobaciones de diagnose (UC-01)."
+    ],
+    [
+     3,
+     "El sistema recoge:"
+    ],
+    [
+     4,
+     "El sistema limpia los datos sensibles de todo el contenido (SUP-SEC01)."
+    ],
+    [
+     5,
+     "El sistema escribe el .zip y muestra su ruta."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "ausente"
+    ],
+    [
+     "A2",
+     "ausente"
+    ],
+    [
+     "E1",
+     "ausente"
+    ]
+   ],
+   "conditioned": 0,
+   "proposed": 0,
+   "criteria": 3,
+   "rules": 0,
+   "supplementary": 3,
+   "needs_windows": false,
+   "problems": []
+  },
+  {
+   "identifier": "UC-17",
+   "provenance": "requirements/use-cases/uc-17-preserve-work-under-storage-failures",
+   "definition": "aceptado",
+   "verification": "sin evidencia",
+   "basic_pending": true,
+   "steps": [
+    [
+     1,
+     "run elige el siguiente job."
+    ],
+    [
+     2,
+     "El sistema comprueba el destino del job (BR-28): la carpeta de descargas y la de parciales existen o se pueden crear, admiten escritura, y sus unidades tienen espacio libre por encima del tamaño estimado del job, si se conoce, más el margen configurado."
+    ],
+    [
+     3,
+     "La comprobación pasa y el sistema envía el job."
+    ],
+    [
+     4,
+     "El job escribe sus parciales, ffmpeg une o convierte, y el archivo final se mueve a su destino (UC-03, pasos 6 a 11)."
+    ],
+    [
+     5,
+     "El job termina COMPLETED."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "ausente"
+    ],
+    [
+     "A2",
+     "ausente"
+    ],
+    [
+     "A3",
+     "ausente"
+    ],
+    [
+     "A4",
+     "ausente"
+    ],
+    [
+     "A5",
+     "ausente"
+    ],
+    [
+     "A6",
+     "ausente"
+    ],
+    [
+     "A7",
+     "ausente"
+    ],
+    [
+     "A8",
+     "ausente"
+    ],
+    [
+     "A9",
+     "ausente"
+    ],
+    [
+     "A10",
+     "ausente"
+    ],
+    [
+     "E1",
+     "ausente"
+    ],
+    [
+     "E2",
+     "ausente"
+    ]
+   ],
+   "conditioned": 0,
+   "proposed": 0,
+   "criteria": 5,
+   "rules": 8,
+   "supplementary": 4,
+   "needs_windows": true,
+   "problems": []
+  },
+  {
+   "identifier": "UC-18",
+   "provenance": "requirements/use-cases/uc-18-manage-download-profiles",
+   "definition": "aceptado",
+   "verification": "sin evidencia",
+   "basic_pending": true,
+   "steps": [
+    [
+     1,
+     "El User ejecuta profile create NOMBRE con las opciones del perfil (las mismas de enqueue)."
+    ],
+    [
+     2,
+     "El sistema valida cada opción y su combinación (BR-33)."
+    ],
+    [
+     3,
+     "El sistema guarda el perfil en la configuración y muestra su contenido efectivo."
+    ],
+    [
+     4,
+     "Después, el User encola con enqueue URL --profile NOMBRE (UC-02 A13). El job recibe una copia de las opciones del perfil (BR-33)."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "ausente"
+    ],
+    [
+     "A2",
+     "ausente"
+    ],
+    [
+     "A3",
+     "ausente"
+    ],
+    [
+     "A4",
+     "ausente"
+    ],
+    [
+     "A5",
+     "ausente"
+    ],
+    [
+     "A6",
+     "ausente"
+    ],
+    [
+     "A7",
+     "ausente"
+    ],
+    [
+     "A8",
+     "ausente"
+    ],
+    [
+     "A9",
+     "ausente"
+    ],
+    [
+     "A10",
+     "ausente"
+    ],
+    [
+     "E1",
+     "ausente"
+    ],
+    [
+     "E2",
+     "ausente"
+    ],
+    [
+     "E3",
+     "ausente"
+    ]
+   ],
+   "conditioned": 0,
+   "proposed": 1,
+   "criteria": 3,
+   "rules": 2,
+   "supplementary": 2,
+   "needs_windows": false,
+   "problems": []
+  },
+  {
+   "identifier": "UC-19",
+   "provenance": "requirements/use-cases/uc-19-manage-authorized-access-profiles",
+   "definition": "aceptado",
+   "verification": "sin evidencia",
+   "basic_pending": true,
+   "steps": [
+    [
+     1,
+     "El User ejecuta access add NOMBRE --site youtube --cookies RUTA."
+    ],
+    [
+     2,
+     "El sistema valida el archivo: formato Netscape, tamaño razonable y cookies del sitio indicado. Nunca muestra su contenido."
+    ],
+    [
+     3,
+     "El sistema guarda el perfil con la referencia al archivo y los sitios. No copia las cookies a la configuración ni a la base de datos (BR-34)."
+    ],
+    [
+     4,
+     "Al enviar un job de ese sitio, el sistema hace una copia temporal de las cookies para ese job (BR-35) y se la pasa a yt-dlp."
+    ],
+    [
+     5,
+     "Al terminar el job, con cualquier resultado, el sistema borra la copia. El archivo original no cambia."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "ausente"
+    ],
+    [
+     "A2",
+     "ausente"
+    ],
+    [
+     "A3",
+     "ausente"
+    ],
+    [
+     "A4",
+     "ausente"
+    ],
+    [
+     "A5",
+     "ausente"
+    ],
+    [
+     "A6",
+     "ausente"
+    ],
+    [
+     "A7",
+     "ausente"
+    ],
+    [
+     "A8",
+     "ausente"
+    ],
+    [
+     "A9",
+     "ausente"
+    ],
+    [
+     "A10",
+     "ausente"
+    ],
+    [
+     "A11",
+     "ausente"
+    ],
+    [
+     "E1",
+     "ausente"
+    ],
+    [
+     "E2",
+     "ausente"
+    ],
+    [
+     "E3",
+     "ausente"
+    ]
+   ],
+   "conditioned": 1,
+   "proposed": 0,
+   "criteria": 4,
+   "rules": 3,
+   "supplementary": 3,
+   "needs_windows": true,
+   "problems": []
+  },
+  {
+   "identifier": "UC-20",
+   "provenance": "requirements/use-cases/uc-20-manage-application-configuration",
+   "definition": "aceptado",
+   "verification": "sin evidencia",
+   "basic_pending": true,
+   "steps": [
+    [
+     1,
+     "El User ejecuta config show."
+    ],
+    [
+     2,
+     "El sistema resuelve la configuración con la precedencia vigente (SUP-F03)."
+    ],
+    [
+     3,
+     "El sistema muestra cada clave con su valor efectivo y su origen (argumento, variable de entorno, config.toml o valor por defecto) y oculta los valores sensibles (SUP-SEC01)."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "ausente"
+    ],
+    [
+     "A2",
+     "ausente"
+    ],
+    [
+     "A3",
+     "ausente"
+    ],
+    [
+     "A4",
+     "ausente"
+    ],
+    [
+     "A5",
+     "ausente"
+    ],
+    [
+     "A6",
+     "ausente"
+    ],
+    [
+     "A7",
+     "ausente"
+    ],
+    [
+     "A8",
+     "ausente"
+    ],
+    [
+     "A9",
+     "ausente"
+    ],
+    [
+     "A10",
+     "ausente"
+    ],
+    [
+     "E1",
+     "ausente"
+    ],
+    [
+     "E2",
+     "ausente"
+    ]
+   ],
+   "conditioned": 0,
+   "proposed": 0,
+   "criteria": 3,
+   "rules": 4,
+   "supplementary": 6,
+   "needs_windows": false,
+   "problems": []
+  },
+  {
+   "identifier": "UC-21",
+   "provenance": "requirements/use-cases/uc-21-schedule-queue-execution",
+   "definition": "aceptado",
+   "verification": "sin evidencia",
+   "basic_pending": true,
+   "steps": [
+    [
+     1,
+     "El User ejecuta schedule set --window \"lun-vie 23:00-06:00\"."
+    ],
+    [
+     2,
+     "El sistema valida la ventana y la guarda con la zona horaria local."
+    ],
+    [
+     3,
+     "Con run en ejecución, fuera de la ventana el sistema no envía jobs (BR-37) y lo avisa una vez, con la hora de apertura (BR-11)."
+    ],
+    [
+     4,
+     "Al abrirse la ventana, run envía jobs."
+    ],
+    [
+     5,
+     "Al cerrarse, run deja de enviar jobs y deja terminar los que están en curso (como UC-14)."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "ausente"
+    ],
+    [
+     "A2",
+     "ausente"
+    ],
+    [
+     "A3",
+     "ausente"
+    ],
+    [
+     "A4",
+     "ausente"
+    ],
+    [
+     "A5",
+     "ausente"
+    ],
+    [
+     "A6",
+     "ausente"
+    ],
+    [
+     "A7",
+     "ausente"
+    ],
+    [
+     "A8",
+     "ausente"
+    ],
+    [
+     "A9",
+     "ausente"
+    ],
+    [
+     "A10",
+     "ausente"
+    ],
+    [
+     "E1",
+     "ausente"
+    ],
+    [
+     "E2",
+     "ausente"
+    ]
+   ],
+   "conditioned": 0,
+   "proposed": 0,
+   "criteria": 3,
+   "rules": 3,
+   "supplementary": 2,
+   "needs_windows": true,
+   "problems": []
+  },
+  {
+   "identifier": "UC-22",
+   "provenance": "requirements/use-cases/uc-22-export-and-import-queue",
+   "definition": "aceptado",
+   "verification": "sin evidencia",
+   "basic_pending": true,
+   "steps": [
+    [
+     1,
+     "El User ejecuta export ARCHIVO [--status ...]."
+    ],
+    [
+     2,
+     "El sistema lee los jobs en una transacción de solo lectura."
+    ],
+    [
+     3,
+     "El sistema escribe el documento con la versión del formato, la versión del programa y la fecha, sin credenciales ni rutas de reclamaciones (BR-34)."
+    ],
+    [
+     4,
+     "En la otra instalación, el User ejecuta import ARCHIVO."
+    ],
+    [
+     5,
+     "El sistema valida el documento completo: versión, campos y URLs."
+    ],
+    [
+     6,
+     "El sistema crea un job PENDING por cada entrada que requiere trabajo, con sus download options, en una sola transacción. Las playlists se reconstruyen con su relación con las entradas."
+    ],
+    [
+     7,
+     "El sistema muestra cuántos jobs creó, cuántos omitió por duplicados y por qué."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "ausente"
+    ],
+    [
+     "A2",
+     "ausente"
+    ],
+    [
+     "A3",
+     "ausente"
+    ],
+    [
+     "A4",
+     "ausente"
+    ],
+    [
+     "A5",
+     "ausente"
+    ],
+    [
+     "A6",
+     "ausente"
+    ],
+    [
+     "E1",
+     "ausente"
+    ],
+    [
+     "E2",
+     "ausente"
+    ],
+    [
+     "E3",
+     "ausente"
+    ]
+   ],
+   "conditioned": 0,
+   "proposed": 0,
+   "criteria": 4,
+   "rules": 4,
+   "supplementary": 2,
+   "needs_windows": false,
+   "problems": []
+  },
+  {
+   "identifier": "UC-23",
+   "provenance": "requirements/use-cases/uc-23-back-up-and-restore-queue",
+   "definition": "aceptado",
+   "verification": "sin evidencia",
+   "basic_pending": true,
+   "steps": [
+    [
+     1,
+     "El User ejecuta backup [CARPETA]."
+    ],
+    [
+     2,
+     "El sistema copia la base de datos con la API de copia de seguridad de SQLite, también si run está activo, y copia las reclamaciones."
+    ],
+    [
+     3,
+     "El sistema verifica la copia (integridad de SQLite) y muestra su ruta y su tamaño."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "ausente"
+    ],
+    [
+     "A2",
+     "ausente"
+    ],
+    [
+     "A3",
+     "ausente"
+    ],
+    [
+     "E1",
+     "ausente"
+    ],
+    [
+     "E2",
+     "ausente"
+    ],
+    [
+     "E3",
+     "ausente"
+    ]
+   ],
+   "conditioned": 0,
+   "proposed": 0,
+   "criteria": 3,
+   "rules": 4,
+   "supplementary": 2,
+   "needs_windows": false,
+   "problems": []
+  },
+  {
+   "identifier": "UC-24",
+   "provenance": "requirements/use-cases/uc-24-retrieve-supplementary-media-information",
+   "definition": "aceptado",
+   "verification": "sin evidencia",
+   "basic_pending": true,
+   "steps": [
+    [
+     1,
+     "El User ejecuta enqueue URL --info-only --subtitles es,en --description."
+    ],
+    [
+     2,
+     "El sistema crea el job con esas opciones (UC-02)."
+    ],
+    [
+     3,
+     "run envía el job; el worker extrae la información sin descargar el contenido."
+    ],
+    [
+     4,
+     "El worker escribe cada resultado pedido junto al nombre del contenido, con la reclamación de ese nombre (BR-31)."
+    ],
+    [
+     5,
+     "El job termina COMPLETED cuando están todos sus resultados obligatorios (BR-30). Todo resultado pedido es obligatorio salvo que el User lo marque como opcional (--subtitles es,en?, BR-29). Para cada opcional que el sitio no ofrece, se registra que no estaba disponible."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "ausente"
+    ],
+    [
+     "A2",
+     "ausente"
+    ],
+    [
+     "A3",
+     "ausente"
+    ],
+    [
+     "A4",
+     "ausente"
+    ],
+    [
+     "A5",
+     "ausente"
+    ],
+    [
+     "A6",
+     "ausente"
+    ],
+    [
+     "A7",
+     "ausente"
+    ],
+    [
+     "A8",
+     "ausente"
+    ],
+    [
+     "E1",
+     "ausente"
+    ],
+    [
+     "E2",
+     "ausente"
+    ]
+   ],
+   "conditioned": 0,
+   "proposed": 0,
+   "criteria": 3,
+   "rules": 5,
+   "supplementary": 3,
+   "needs_windows": true,
+   "problems": []
+  },
+  {
+   "identifier": "UC-25",
+   "provenance": "requirements/use-cases/uc-25-manage-downloaded-media",
+   "definition": "aceptado",
+   "verification": "sin evidencia",
+   "basic_pending": true,
+   "steps": [
+    [
+     1,
+     "El User ejecuta files ID."
+    ],
+    [
+     2,
+     "El sistema lee los resultados registrados del job."
+    ],
+    [
+     3,
+     "El sistema comprueba cada ruta en el disco y muestra el tipo, la ruta, el tamaño y su estado (presente, ausente o cambiado de tamaño)."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "ausente"
+    ],
+    [
+     "A2",
+     "ausente"
+    ],
+    [
+     "A3",
+     "ausente"
+    ],
+    [
+     "A4",
+     "ausente"
+    ],
+    [
+     "A5",
+     "ausente"
+    ],
+    [
+     "A6",
+     "ausente"
+    ],
+    [
+     "A7",
+     "ausente"
+    ],
+    [
+     "A8",
+     "ausente"
+    ],
+    [
+     "A9",
+     "ausente"
+    ],
+    [
+     "A10",
+     "ausente"
+    ],
+    [
+     "E1",
+     "ausente"
+    ],
+    [
+     "E2",
+     "ausente"
+    ],
+    [
+     "E3",
+     "ausente"
+    ],
+    [
+     "E4",
+     "ausente"
+    ]
+   ],
+   "conditioned": 0,
+   "proposed": 0,
+   "criteria": 3,
+   "rules": 5,
+   "supplementary": 2,
+   "needs_windows": true,
+   "problems": []
+  },
+  {
+   "identifier": "UC-26",
+   "provenance": "requirements/use-cases/uc-26-verify-downloaded-media",
+   "definition": "aceptado",
+   "verification": "sin evidencia",
+   "basic_pending": true,
+   "steps": [
+    [
+     1,
+     "El User ejecuta verify ID."
+    ],
+    [
+     2,
+     "El sistema obtiene los resultados registrados del job y lo que se pidió."
+    ],
+    [
+     3,
+     "Para cada resultado, aplica las comprobaciones de su tipo (BR-38)."
+    ],
+    [
+     4,
+     "El sistema informa por resultado: correcto, ausente, ajeno, ilegible o distinto de lo pedido, con el motivo."
+    ],
+    [
+     5,
+     "Termina con código 0 si todo es correcto, o 1 si algo falla. El estado de los jobs no cambia."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "ausente"
+    ],
+    [
+     "A2",
+     "ausente"
+    ],
+    [
+     "A3",
+     "ausente"
+    ],
+    [
+     "A4",
+     "ausente"
+    ],
+    [
+     "E1",
+     "ausente"
+    ],
+    [
+     "E2",
+     "ausente"
+    ]
+   ],
+   "conditioned": 0,
+   "proposed": 0,
+   "criteria": 3,
+   "rules": 5,
+   "supplementary": 2,
+   "needs_windows": true,
+   "problems": []
+  },
+  {
+   "identifier": "UC-27",
+   "provenance": "requirements/use-cases/uc-27-manage-media-dependencies",
+   "definition": "aceptado",
+   "verification": "sin evidencia",
+   "basic_pending": true,
+   "steps": [
+    [
+     1,
+     "El User ejecuta dependencies show."
+    ],
+    [
+     2,
+     "El sistema muestra cada dependencia con su versión en uso, la cualificada y su origen (incluida, del sistema o configurada)."
+    ],
+    [
+     3,
+     "Si una versión no coincide con la cualificada, lo marca y explica el riesgo."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "ausente"
+    ],
+    [
+     "A2",
+     "ausente"
+    ],
+    [
+     "A3",
+     "ausente"
+    ],
+    [
+     "A4",
+     "ausente"
+    ],
+    [
+     "A5",
+     "ausente"
+    ],
+    [
+     "E1",
+     "ausente"
+    ],
+    [
+     "E2",
+     "ausente"
+    ]
+   ],
+   "conditioned": 1,
+   "proposed": 0,
+   "criteria": 3,
+   "rules": 0,
+   "supplementary": 3,
+   "needs_windows": false,
+   "problems": []
+  },
+  {
+   "identifier": "UC-28",
+   "provenance": "requirements/use-cases/uc-28-receive-operational-notifications",
+   "definition": "aceptado",
+   "verification": "sin evidencia",
+   "basic_pending": true,
+   "steps": [
+    [
+     1,
+     "Un suceso configurado ocurre (por ejemplo, la cola terminó)."
+    ],
+    [
+     2,
+     "El sistema comprueba si ya avisó de ese mismo suceso en el intervalo de agrupación (BR-39)."
+    ],
+    [
+     3,
+     "El sistema emite un aviso con el suceso, su alcance (job, sitio, unidad o cola) y, si hace falta, la acción esperada."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "ausente"
+    ],
+    [
+     "A2",
+     "ausente"
+    ],
+    [
+     "A3",
+     "ausente"
+    ],
+    [
+     "A4",
+     "ausente"
+    ],
+    [
+     "E1",
+     "ausente"
+    ]
+   ],
+   "conditioned": 0,
+   "proposed": 0,
+   "criteria": 2,
+   "rules": 2,
+   "supplementary": 3,
+   "needs_windows": true,
+   "problems": []
+  },
+  {
+   "identifier": "UC-29",
+   "provenance": "requirements/use-cases/uc-29-modify-pending-jobs",
+   "definition": "aceptado",
+   "verification": "sin evidencia",
+   "basic_pending": true,
+   "steps": [
+    [
+     1,
+     "El User selecciona uno o varios jobs no terminados y los atributos que quiere cambiar."
+    ],
+    [
+     2,
+     "El sistema comprueba el estado de cada job: un job terminado no se modifica (A3) y uno activo exige detenerlo antes (A6)."
+    ],
+    [
+     3,
+     "El sistema valida el resultado de aplicar los cambios con las mismas reglas que UC-02 y UC-18 (combinaciones incompatibles, perfil de acceso existente)."
+    ],
+    [
+     4,
+     "El sistema clasifica cada cambio con la matriz de modificaciones: recalcula la identidad portable si cambia la especificación del resultado o la clase de contexto de acceso, recalcula la identidad local si cambia la portable o el destino, y comprueba duplicados con la identidad local (BR-32, BR-47)."
+    ],
+    [
+     5,
+     "El sistema registra los cambios con un suceso por job, conserva el identificador, el orden y la procedencia, e informa del resultado por job."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "ausente"
+    ],
+    [
+     "A2",
+     "ausente"
+    ],
+    [
+     "A3",
+     "ausente"
+    ],
+    [
+     "A5",
+     "ausente"
+    ],
+    [
+     "A6",
+     "ausente"
+    ],
+    [
+     "A4",
+     "ausente"
+    ],
+    [
+     "E1",
+     "ausente"
+    ],
+    [
+     "E2",
+     "ausente"
+    ]
+   ],
+   "conditioned": 0,
+   "proposed": 0,
+   "criteria": 5,
+   "rules": 5,
+   "supplementary": 0,
+   "needs_windows": false,
+   "problems": []
+  },
+  {
+   "identifier": "UC-30",
+   "provenance": "requirements/use-cases/uc-30-manage-content-subscriptions",
+   "definition": "aceptado",
+   "verification": "sin evidencia",
+   "basic_pending": true,
+   "steps": [
+    [
+     1,
+     "El User indica la URL de la fuente y, opcionalmente, nombre, perfil, destino, filtros y política."
+    ],
+    [
+     2,
+     "El sistema comprueba que la URL corresponde a una fuente que yt-dlp puede listar (canal, playlist o feed), sin descargar contenido."
+    ],
+    [
+     3,
+     "El sistema registra la suscripción y, si el User lo pidió, marca como conocido el contenido actual de la fuente sin encolarlo (solo lo nuevo a partir de ahora)."
+    ],
+    [
+     4,
+     "El sistema informa de la suscripción creada."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "ausente"
+    ],
+    [
+     "A2",
+     "ausente"
+    ],
+    [
+     "A3",
+     "ausente"
+    ],
+    [
+     "A4",
+     "ausente"
+    ],
+    [
+     "A5",
+     "ausente"
+    ],
+    [
+     "A6",
+     "ausente"
+    ],
+    [
+     "A7",
+     "ausente"
+    ],
+    [
+     "A8",
+     "ausente"
+    ],
+    [
+     "E1",
+     "ausente"
+    ],
+    [
+     "E2",
+     "ausente"
+    ],
+    [
+     "E3",
+     "ausente"
+    ]
+   ],
+   "conditioned": 0,
+   "proposed": 0,
+   "criteria": 4,
+   "rules": 1,
+   "supplementary": 0,
+   "needs_windows": false,
+   "problems": []
+  },
+  {
+   "identifier": "UC-31",
+   "provenance": "requirements/use-cases/uc-31-retrieve-new-content",
+   "definition": "aceptado",
+   "verification": "sin evidencia",
+   "basic_pending": true,
+   "steps": [
+    [
+     1,
+     "El User pide consultar todas sus suscripciones, un grupo o una."
+    ],
+    [
+     2,
+     "El sistema lista cada fuente con yt-dlp sin descargar contenido."
+    ],
+    [
+     3,
+     "El sistema calcula el contenido nuevo: lo que no está en el conjunto conocido y supera los filtros."
+    ],
+    [
+     4,
+     "El sistema presenta el contenido nuevo por suscripción."
+    ],
+    [
+     5,
+     "El User selecciona qué encolar; el sistema crea los jobs como en UC-02, con el perfil y el destino de la suscripción y la procedencia «suscripción»."
+    ],
+    [
+     6,
+     "El sistema añade al conjunto conocido lo presentado (encolado o descartado) y registra la consulta."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "ausente"
+    ],
+    [
+     "A2",
+     "ausente"
+    ],
+    [
+     "A3",
+     "ausente"
+    ],
+    [
+     "A4",
+     "ausente"
+    ],
+    [
+     "A5",
+     "ausente"
+    ],
+    [
+     "A6",
+     "ausente"
+    ],
+    [
+     "A7",
+     "ausente"
+    ],
+    [
+     "E1",
+     "ausente"
+    ],
+    [
+     "E2",
+     "ausente"
+    ]
+   ],
+   "conditioned": 0,
+   "proposed": 0,
+   "criteria": 4,
+   "rules": 3,
+   "supplementary": 0,
+   "needs_windows": false,
+   "problems": []
+  },
+  {
+   "identifier": "UC-32",
+   "provenance": "requirements/use-cases/uc-32-update-the-application",
+   "definition": "aceptado",
+   "verification": "sin evidencia",
+   "basic_pending": true,
+   "steps": [
+    [
+     1,
+     "El User pide comprobar actualizaciones."
+    ],
+    [
+     2,
+     "El sistema identifica el canal de la instalación y consulta la versión publicada en él."
+    ],
+    [
+     3,
+     "El sistema informa de la versión instalada, de la publicada y de sus notas."
+    ],
+    [
+     4,
+     "El User inicia la actualización con el mecanismo del canal."
+    ],
+    [
+     5,
+     "Tras instalarla, el primer arranque migra el esquema (UC-01 A8) y conserva jobs, resultados, configuración y perfiles."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "ausente"
+    ],
+    [
+     "A2",
+     "ausente"
+    ],
+    [
+     "A3",
+     "ausente"
+    ],
+    [
+     "A4",
+     "ausente"
+    ],
+    [
+     "A5",
+     "ausente"
+    ],
+    [
+     "E1",
+     "ausente"
+    ],
+    [
+     "E2",
+     "ausente"
+    ],
+    [
+     "E3",
+     "ausente"
+    ]
+   ],
+   "conditioned": 0,
+   "proposed": 0,
+   "criteria": 3,
+   "rules": 2,
+   "supplementary": 2,
+   "needs_windows": false,
+   "problems": []
+  },
+  {
+   "identifier": "UC-33",
+   "provenance": "requirements/use-cases/uc-33-transcribe-media",
+   "definition": "aceptado",
+   "verification": "sin evidencia",
+   "basic_pending": true,
+   "steps": [
+    [
+     1,
+     "El User elige la entrada, el idioma hablado (o la detección) y el modelo."
+    ],
+    [
+     2,
+     "El sistema calcula la especificación de procesamiento y busca un resultado reutilizable que cumpla las condiciones de BR-55."
+    ],
+    [
+     3,
+     "Si no lo hay, el sistema crea un job de transcripción admitido según los recursos de la operación (diseño, §18.4)."
+    ],
+    [
+     4,
+     "El sistema prepara la entrada de audio: la extrae del archivo local o del resultado, o la obtiene del contenido remoto sin exigir el video completo."
+    ],
+    [
+     5,
+     "El sistema transcribe por segmentos y conserva cada segmento terminado como evidencia de recuperación."
+    ],
+    [
+     6,
+     "El sistema publica la transcripción (texto, segmentos, marcas de tiempo e idioma) como resultado del job, con su procedencia."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "ausente"
+    ],
+    [
+     "A2",
+     "ausente"
+    ],
+    [
+     "A3",
+     "ausente"
+    ],
+    [
+     "A4",
+     "ausente"
+    ],
+    [
+     "A5",
+     "ausente"
+    ],
+    [
+     "A6",
+     "ausente"
+    ],
+    [
+     "A7",
+     "ausente"
+    ],
+    [
+     "A8",
+     "ausente"
+    ],
+    [
+     "A9",
+     "ausente"
+    ],
+    [
+     "E1",
+     "ausente"
+    ],
+    [
+     "E2",
+     "ausente"
+    ],
+    [
+     "E3",
+     "ausente"
+    ]
+   ],
+   "conditioned": 0,
+   "proposed": 12,
+   "criteria": 5,
+   "rules": 2,
+   "supplementary": 0,
+   "needs_windows": true,
+   "problems": []
+  },
+  {
+   "identifier": "UC-34",
+   "provenance": "requirements/use-cases/uc-34-translate-transcript",
+   "definition": "aceptado",
+   "verification": "sin evidencia",
+   "basic_pending": true,
+   "steps": [
+    [
+     1,
+     "El User elige la entrada, el idioma de destino y el motor."
+    ],
+    [
+     2,
+     "El sistema busca un resultado reutilizable según BR-55."
+    ],
+    [
+     3,
+     "Si no lo hay, el sistema crea un job de traducción."
+    ],
+    [
+     4,
+     "El sistema traduce por segmentos, conservando sus marcas de tiempo cuando existen."
+    ],
+    [
+     5,
+     "El sistema publica la traducción como resultado del job, con su procedencia."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "ausente"
+    ],
+    [
+     "A2",
+     "ausente"
+    ],
+    [
+     "A3",
+     "ausente"
+    ],
+    [
+     "A4",
+     "ausente"
+    ],
+    [
+     "A5",
+     "ausente"
+    ],
+    [
+     "A6",
+     "ausente"
+    ],
+    [
+     "A7",
+     "ausente"
+    ],
+    [
+     "E1",
+     "ausente"
+    ],
+    [
+     "E2",
+     "ausente"
+    ]
+   ],
+   "conditioned": 0,
+   "proposed": 9,
+   "criteria": 4,
+   "rules": 1,
+   "supplementary": 2,
+   "needs_windows": false,
+   "problems": []
+  },
+  {
+   "identifier": "UC-35",
+   "provenance": "requirements/use-cases/uc-35-summarize-media-content",
+   "definition": "aceptado",
+   "verification": "sin evidencia",
+   "basic_pending": true,
+   "steps": [
+    [
+     1,
+     "El User elige la entrada, el tipo de resumen, el idioma, el nivel de detalle y el modelo."
+    ],
+    [
+     2,
+     "El sistema obtiene la transcripción de la entrada."
+    ],
+    [
+     3,
+     "El sistema busca un resultado reutilizable según BR-55."
+    ],
+    [
+     4,
+     "Si no lo hay, el sistema crea un job y genera el resumen."
+    ],
+    [
+     5,
+     "El sistema publica el resumen como resultado del job, con su procedencia y las referencias a segmentos cuando existen."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "ausente"
+    ],
+    [
+     "A2",
+     "ausente"
+    ],
+    [
+     "A3",
+     "ausente"
+    ],
+    [
+     "A4",
+     "ausente"
+    ],
+    [
+     "A5",
+     "ausente"
+    ],
+    [
+     "E1",
+     "ausente"
+    ]
+   ],
+   "conditioned": 0,
+   "proposed": 6,
+   "criteria": 3,
+   "rules": 2,
+   "supplementary": 0,
+   "needs_windows": false,
+   "problems": []
+  },
+  {
+   "identifier": "UC-36",
+   "provenance": "requirements/use-cases/uc-36-generate-subtitles",
+   "definition": "aceptado",
+   "verification": "sin evidencia",
+   "basic_pending": true,
+   "steps": [
+    [
+     1,
+     "El User elige la entrada, el formato y el destino."
+    ],
+    [
+     2,
+     "El sistema busca un resultado reutilizable según BR-55."
+    ],
+    [
+     3,
+     "El sistema segmenta el texto en líneas con límites de longitud y duración."
+    ],
+    [
+     4,
+     "El sistema escribe el archivo con escritura atómica y lo registra como output reclamado (ADR-0033)."
+    ],
+    [
+     5,
+     "El sistema informa de la ruta del archivo."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "ausente"
+    ],
+    [
+     "A2",
+     "ausente"
+    ],
+    [
+     "A3",
+     "ausente"
+    ],
+    [
+     "A4",
+     "ausente"
+    ],
+    [
+     "A5",
+     "ausente"
+    ],
+    [
+     "A6",
+     "ausente"
+    ],
+    [
+     "A7",
+     "ausente"
+    ],
+    [
+     "E1",
+     "ausente"
+    ],
+    [
+     "E2",
+     "ausente"
+    ]
+   ],
+   "conditioned": 0,
+   "proposed": 9,
+   "criteria": 4,
+   "rules": 3,
+   "supplementary": 0,
+   "needs_windows": false,
+   "problems": []
+  },
+  {
+   "identifier": "UC-37",
+   "provenance": "requirements/use-cases/uc-37-generate-speech",
+   "definition": "aceptado",
+   "verification": "sin evidencia",
+   "basic_pending": true,
+   "steps": [
+    [
+     1,
+     "El User elige el texto, el idioma, la voz y el formato de salida."
+    ],
+    [
+     2,
+     "El sistema busca un resultado reutilizable según BR-55."
+    ],
+    [
+     3,
+     "El sistema crea un job y divide el texto en fragmentos."
+    ],
+    [
+     4,
+     "El sistema sintetiza cada fragmento y conserva cada uno terminado como evidencia de recuperación."
+    ],
+    [
+     5,
+     "El sistema compone el audio, lo escribe con escritura atómica y lo registra como output."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "ausente"
+    ],
+    [
+     "A2",
+     "ausente"
+    ],
+    [
+     "A3",
+     "ausente"
+    ],
+    [
+     "A4",
+     "ausente"
+    ],
+    [
+     "A5",
+     "ausente"
+    ],
+    [
+     "E1",
+     "ausente"
+    ],
+    [
+     "E2",
+     "ausente"
+    ]
+   ],
+   "conditioned": 0,
+   "proposed": 7,
+   "criteria": 3,
+   "rules": 1,
+   "supplementary": 0,
+   "needs_windows": false,
+   "problems": []
+  },
+  {
+   "identifier": "UC-38",
+   "provenance": "requirements/use-cases/uc-38-dub-media",
+   "definition": "aceptado",
+   "verification": "sin evidencia",
+   "basic_pending": true,
+   "steps": [
+    [
+     1,
+     "El User elige el medio, el idioma de destino, la voz y las entradas que ya tiene."
+    ],
+    [
+     2,
+     "El sistema determina qué operaciones hacen falta y busca resultados reutilizables según BR-55."
+    ],
+    [
+     3,
+     "El sistema obtiene el texto de destino: reutiliza la traducción, traduce una transcripción o subtítulos existentes, o transcribe y traduce."
+    ],
+    [
+     4,
+     "El sistema genera la voz de cada segmento (UC-37), o usa la voz o las pistas aportadas."
+    ],
+    [
+     5,
+     "El sistema sincroniza, mezcla la voz con el fondo si se pidió y compone el medio doblado."
+    ],
+    [
+     6,
+     "El sistema publica el medio doblado como output nuevo, con reclamación, y conserva el original."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "ausente"
+    ],
+    [
+     "A2",
+     "ausente"
+    ],
+    [
+     "A3",
+     "ausente"
+    ],
+    [
+     "A4",
+     "ausente"
+    ],
+    [
+     "A5",
+     "ausente"
+    ],
+    [
+     "A6",
+     "ausente"
+    ],
+    [
+     "A7",
+     "ausente"
+    ],
+    [
+     "E1",
+     "ausente"
+    ],
+    [
+     "E2",
+     "ausente"
+    ]
+   ],
+   "conditioned": 0,
+   "proposed": 9,
+   "criteria": 4,
+   "rules": 2,
+   "supplementary": 0,
+   "needs_windows": false,
+   "problems": []
+  },
+  {
+   "identifier": "UC-39",
+   "provenance": "requirements/use-cases/uc-39-manage-inference-models",
+   "definition": "aceptado",
+   "verification": "sin evidencia",
+   "basic_pending": true,
+   "steps": [
+    [
+     1,
+     "El User pide la lista de modelos."
+    ],
+    [
+     2,
+     "El sistema muestra, para cada modelo conocido o instalado, sus operaciones, formato, tamaño, requisitos, compatibilidad con el equipo, licencia y estado."
+    ],
+    [
+     3,
+     "El User elige obtener un modelo y acepta su licencia si la exige."
+    ],
+    [
+     4,
+     "El sistema comprueba el espacio y descarga con reanudación."
+    ],
+    [
+     5,
+     "El sistema verifica la integridad y publica el modelo con escritura atómica."
+    ],
+    [
+     6,
+     "El sistema registra el modelo con su procedencia y su licencia."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "ausente"
+    ],
+    [
+     "A2",
+     "ausente"
+    ],
+    [
+     "A3",
+     "ausente"
+    ],
+    [
+     "A4",
+     "ausente"
+    ],
+    [
+     "A5",
+     "ausente"
+    ],
+    [
+     "A6",
+     "ausente"
+    ],
+    [
+     "A7",
+     "ausente"
+    ],
+    [
+     "A8",
+     "ausente"
+    ],
+    [
+     "E1",
+     "ausente"
+    ],
+    [
+     "E2",
+     "ausente"
+    ],
+    [
+     "E3",
+     "ausente"
+    ],
+    [
+     "E4",
+     "ausente"
+    ]
+   ],
+   "conditioned": 0,
+   "proposed": 12,
+   "criteria": 4,
+   "rules": 0,
+   "supplementary": 1,
+   "needs_windows": false,
+   "problems": []
+  },
+  {
+   "identifier": "UC-40",
+   "provenance": "requirements/use-cases/uc-40-manage-media-collections",
+   "definition": "aceptado",
+   "verification": "sin evidencia",
+   "basic_pending": true,
+   "steps": [
+    [
+     1,
+     "El User crea una colección con un nombre."
+    ],
+    [
+     2,
+     "El User añade elementos."
+    ],
+    [
+     3,
+     "El sistema guarda las referencias en orden."
+    ],
+    [
+     4,
+     "El User consulta la colección con el estado de cada elemento."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "ausente"
+    ],
+    [
+     "A2",
+     "ausente"
+    ],
+    [
+     "A3",
+     "ausente"
+    ],
+    [
+     "A4",
+     "ausente"
+    ],
+    [
+     "A5",
+     "ausente"
+    ],
+    [
+     "A6",
+     "ausente"
+    ],
+    [
+     "E1",
+     "ausente"
+    ]
+   ],
+   "conditioned": 0,
+   "proposed": 7,
+   "criteria": 3,
+   "rules": 1,
+   "supplementary": 1,
+   "needs_windows": false,
+   "problems": []
+  },
+  {
+   "identifier": "UC-41",
+   "provenance": "requirements/use-cases/uc-41-acquire-ad-free-mode",
+   "definition": "candidato",
+   "verification": "sin evidencia",
+   "basic_pending": true,
+   "steps": [
+    [
+     1,
+     "El User pide consultar su acceso."
+    ],
+    [
+     2,
+     "El sistema muestra el estado del periodo inicial y la modalidad vigente."
+    ],
+    [
+     3,
+     "En Android o iOS, el User elige adquirir la modalidad sin publicidad."
+    ],
+    [
+     4,
+     "El adaptador del canal realiza la adquisición con el mecanismo de la tienda."
+    ],
+    [
+     5,
+     "El sistema registra el resultado de la adquisición y la interfaz deja de mostrar publicidad; los jobs, outputs y datos no cambian."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "ausente"
+    ],
+    [
+     "A2",
+     "ausente"
+    ],
+    [
+     "A3",
+     "ausente"
+    ],
+    [
+     "A4",
+     "ausente"
+    ],
+    [
+     "E1",
+     "ausente"
+    ],
+    [
+     "E2",
+     "ausente"
+    ]
+   ],
+   "conditioned": 0,
+   "proposed": 0,
+   "criteria": 3,
+   "rules": 2,
+   "supplementary": 2,
+   "needs_windows": false,
+   "problems": []
+  },
+  {
+   "identifier": "UC-42",
+   "provenance": "requirements/use-cases/uc-42-manage-processing-projects",
+   "definition": "candidato",
+   "verification": "sin evidencia",
+   "basic_pending": true,
+   "steps": [
+    [
+     1,
+     "El User crea un proyecto con un nombre y sus entradas."
+    ],
+    [
+     2,
+     "El User edita borradores y elige preferencias."
+    ],
+    [
+     3,
+     "El sistema guarda el proyecto."
+    ],
+    [
+     4,
+     "El User reabre el proyecto y continúa."
+    ],
+    [
+     5,
+     "El User ejecuta el procesamiento desde el proyecto; cada ejecución es un job enlazado al proyecto."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "ausente"
+    ],
+    [
+     "A2",
+     "ausente"
+    ],
+    [
+     "E1",
+     "ausente"
+    ]
+   ],
+   "conditioned": 0,
+   "proposed": 0,
+   "criteria": 2,
+   "rules": 0,
+   "supplementary": 0,
+   "needs_windows": false,
+   "problems": []
+  },
+  {
+   "identifier": "UC-43",
+   "provenance": "requirements/use-cases/uc-43-manage-voices",
+   "definition": "candidato",
+   "verification": "sin evidencia",
+   "basic_pending": true,
+   "steps": [
+    [
+     1,
+     "El User crea una voz eligiendo un modelo y sus atributos."
+    ],
+    [
+     2,
+     "El sistema genera una muestra con la voz."
+    ],
+    [
+     3,
+     "El User guarda la voz."
+    ],
+    [
+     4,
+     "El User consulta sus voces y las elige en UC-37 o UC-38."
+    ]
+   ],
+   "flows": [
+    [
+     "A1",
+     "ausente"
+    ],
+    [
+     "A2",
+     "ausente"
+    ],
+    [
+     "E1",
+     "ausente"
+    ]
+   ],
+   "conditioned": 0,
+   "proposed": 0,
+   "criteria": 1,
+   "rules": 0,
+   "supplementary": 0,
+   "needs_windows": false,
+   "problems": []
+  }
+ ],
+ "specification_problems": [],
+ "functional_requirements": [
+  [
+   "FR-01.5",
+   "UC-01",
+   5,
+   "El sistema carga y valida la configuración."
+  ],
+  [
+   "FR-01.6",
+   "UC-01",
+   6,
+   "El sistema localiza ffmpeg siguiendo el orden de ADR-0006 (ruta configurada, build gestionada en third_party/ffmpeg/<build>/, PATH)."
+  ],
+  [
+   "FR-01.7",
+   "UC-01",
+   7,
+   "El sistema verifica que ffmpeg.exe y ffprobe.exe existen y responden a -version, y calcula su SHA-256 si no lo tiene en caché o si el archivo cambió."
+  ],
+  [
+   "FR-01.8",
+   "UC-01",
+   8,
+   "El sistema verifica que deno está disponible y que la base de datos se abre y tiene las migraciones aplicadas (las aplica si faltan)."
+  ],
+  [
+   "FR-01.9",
+   "UC-01",
+   9,
+   "El sistema muestra, en inglés, la versión y la ruta de cada componente y el resultado de cada comprobación, y termina con código de salida 0."
+  ],
+  [
+   "FR-02.2",
+   "UC-02",
+   2,
+   "El sistema construye las download options combinando los argumentos con la configuración (argumentos > variables de entorno > config.toml > valores por defecto)."
+  ],
+  [
+   "FR-02.3",
+   "UC-02",
+   3,
+   "El sistema valida cada URL (forma de URL) y las download options."
+  ],
+  [
+   "FR-02.4",
+   "UC-02",
+   4,
+   "Para cada URL, el sistema crea un job EXPANSION en estado PENDING con sus download options fijadas."
+  ],
+  [
+   "FR-02.5",
+   "UC-02",
+   5,
+   "El sistema muestra el id de cada job creado (por ejemplo, Queued job 42) y termina con código 0."
+  ],
+  [
+   "FR-03.2",
+   "UC-03",
+   2,
+   "El sistema recupera los jobs interrumpidos (UC-06) y verifica ffmpeg con el estado guardado."
+  ],
+  [
+   "FR-03.3",
+   "UC-03",
+   3,
+   "El sistema arranca el pool con worker_count workers."
+  ],
+  [
+   "FR-03.4",
+   "UC-03",
+   4,
+   "El sistema toma un job EXPANSION pendiente y lo envía a un worker libre; el job pasa a RUNNING."
+  ],
+  [
+   "FR-03.5",
+   "UC-03",
+   5,
+   "El worker extrae la URL con el Media site y descubre que es un solo contenido; publica SingleMediaFound. El job pasa a DOWNLOAD y vuelve a PENDING."
+  ],
+  [
+   "FR-03.6",
+   "UC-03",
+   6,
+   "El sistema vuelve a enviar el job a un worker; pasa a RUNNING."
+  ],
+  [
+   "FR-03.7",
+   "UC-03",
+   7,
+   "El worker construye los parámetros de yt-dlp y la plantilla de salida, y empieza la descarga."
+  ],
+  [
+   "FR-03.8",
+   "UC-03",
+   8,
+   "Antes de descargar, el worker publica FormatSelected; el sistema guarda selected_format_id."
+  ],
+  [
+   "FR-03.9",
+   "UC-03",
+   9,
+   "Durante la descarga, el worker publica DownloadProgressed como máximo cada progress_interval_seconds; el sistema muestra el progreso en inglés."
+  ],
+  [
+   "FR-03.10",
+   "UC-03",
+   10,
+   "Si el formato requiere unir audio y video, ffmpeg los une; el worker publica PostprocessingProgressed."
+  ],
+  [
+   "FR-03.11",
+   "UC-03",
+   11,
+   "El worker publica JobCompleted con la ruta final; el job pasa a COMPLETED."
+  ],
+  [
+   "FR-03.12",
+   "UC-03",
+   12,
+   "Cuando no quedan jobs pendientes, el sistema detiene el pool y termina con código 0."
+  ],
+  [
+   "FR-04.1",
+   "UC-04",
+   1,
+   "El worker extrae la URL sin resolver sus entradas (process=False)."
+  ],
+  [
+   "FR-04.2",
+   "UC-04",
+   2,
+   "El worker recorre las playlist entries de forma perezosa, calculando playlist_index al enumerar."
+  ],
+  [
+   "FR-04.3",
+   "UC-04",
+   3,
+   "Por cada lote (por ejemplo, de 50 entradas), el worker publica PlaylistEntriesFound."
+  ],
+  [
+   "FR-04.4",
+   "UC-04",
+   4,
+   "El sistema crea un job hijo DOWNLOAD PENDING por entrada, con su PlaylistContext (id, título, índice y número de entradas de la playlist)."
+  ],
+  [
+   "FR-04.6",
+   "UC-04",
+   6,
+   "El worker publica JobCompleted; la expansión pasa a COMPLETED."
+  ],
+  [
+   "FR-05.2",
+   "UC-05",
+   2,
+   "El sistema registra una job request CANCEL por cada job y termina con código 0."
+  ],
+  [
+   "FR-05.6",
+   "UC-05",
+   6,
+   "El worker publica JobCancelled; el job pasa a CANCELLED."
+  ],
+  [
+   "FR-05.7",
+   "UC-05",
+   7,
+   "El sistema marca la job request como procesada."
+  ],
+  [
+   "FR-06.2",
+   "UC-06",
+   2,
+   "El sistema pasa los jobs RUNNING a PENDING y los CANCELLATION_REQUESTED a CANCELLED."
+  ],
+  [
+   "FR-06.3",
+   "UC-06",
+   3,
+   "El sistema procesa las job requests pendientes (por ejemplo, cancelaciones registradas mientras run no estaba activo)."
+  ],
+  [
+   "FR-06.4",
+   "UC-06",
+   4,
+   "El sistema envía un job de descarga interrumpido a un worker."
+  ],
+  [
+   "FR-06.5",
+   "UC-06",
+   5,
+   "El worker pide a yt-dlp el formato selected_format_id guardado, con la misma plantilla de salida y continuedl activo."
+  ],
+  [
+   "FR-07.2",
+   "UC-07",
+   2,
+   "El sistema registra, en una sola transacción, una job request RETRY por cada job FAILED o CANCELLED (una sola por job aunque se repita el id), informa de cada una y termina con código 0."
+  ],
+  [
+   "FR-07.5",
+   "UC-07",
+   5,
+   "El sistema marca la job request como procesada; el job se ejecuta como en UC-03 o UC-04."
+  ],
+  [
+   "FR-08.2",
+   "UC-08",
+   2,
+   "El sistema lee los jobs en orden de creación, con los filtros indicados."
+  ],
+  [
+   "FR-08.3",
+   "UC-08",
+   3,
+   "El sistema escribe una línea por job: id, tipo, estado, título (o la URL, si aún no tiene título) y, si falló, su failure reason. Termina con código 0."
+  ],
+  [
+   "FR-09.2",
+   "UC-09",
+   2,
+   "El sistema lee el job."
+  ],
+  [
+   "FR-09.3",
+   "UC-09",
+   3,
+   "El sistema escribe: id, tipo, estado, URL, título, intento (attempt_count + 1), formato elegido (o el format selector), solo audio, carpeta de descargas y archivo final. Termina con código 0."
+  ],
+  [
+   "FR-10.2",
+   "UC-10",
+   2,
+   "El sistema elige los estados: los indicados o, sin opciones, COMPLETED y CANCELLED (decisión del Responsable)."
+  ],
+  [
+   "FR-10.3",
+   "UC-10",
+   3,
+   "Por cada job en esos estados, el sistema reúne sus descendientes (si es una playlist)."
+  ],
+  [
+   "FR-10.4",
+   "UC-10",
+   4,
+   "El sistema borra los jobs en una sola transacción (con sus job requests, por ON DELETE CASCADE)."
+  ],
+  [
+   "FR-10.5",
+   "UC-10",
+   5,
+   "El sistema borra la carpeta de parciales de cada job borrado y las reclamaciones de nombres finales cuyo job ya no está en la cola."
+  ],
+  [
+   "FR-10.6",
+   "UC-10",
+   6,
+   "El sistema informa cuántos jobs borró (downloaded files are kept) y termina con código 0."
+  ],
+  [
+   "FR-11.2",
+   "UC-11",
+   2,
+   "El sistema aplaza el job (BR-04): vuelve a la cola sin gastar un intento y conserva sus parciales y la reclamación de su nombre."
+  ],
+  [
+   "FR-11.3",
+   "UC-11",
+   3,
+   "El sistema deja de enviar los jobs afectados por la condición (BR-03); los demás continúan (continuidad selectiva)."
+  ],
+  [
+   "FR-11.4",
+   "UC-11",
+   4,
+   "El sistema informa al User de la condición, su alcance, los jobs aplazados y lo que hará la cola (BR-11)."
+  ],
+  [
+   "FR-11.5",
+   "UC-11",
+   5,
+   "El sistema aplica la política de continuidad (decisión D-2): esperar y comprobar, o terminar de forma ordenada cuando solo queden jobs aplazados."
+  ],
+  [
+   "FR-14.2",
+   "UC-14",
+   2,
+   "El sistema registra la pausa, informa (Queue paused; running jobs will finish) y termina con código 0."
+  ],
+  [
+   "FR-14.5",
+   "UC-14",
+   5,
+   "El sistema registra la continuación, informa (Queue resumed) y termina con código 0."
+  ],
+  [
+   "FR-15.2",
+   "UC-15",
+   2,
+   "El sistema valida la URL, como en UC-02."
+  ],
+  [
+   "FR-15.3",
+   "UC-15",
+   3,
+   "El sistema extrae la información del contenido con yt-dlp, sin descargar."
+  ],
+  [
+   "FR-15.4",
+   "UC-15",
+   4,
+   "El sistema muestra:"
+  ],
+  [
+   "FR-15.5",
+   "UC-15",
+   5,
+   "El sistema termina con código 0. La cola no cambia."
+  ],
+  [
+   "FR-16.2",
+   "UC-16",
+   2,
+   "El sistema ejecuta las comprobaciones de diagnose (UC-01)."
+  ],
+  [
+   "FR-16.3",
+   "UC-16",
+   3,
+   "El sistema recoge:"
+  ],
+  [
+   "FR-16.4",
+   "UC-16",
+   4,
+   "El sistema limpia los datos sensibles de todo el contenido (SUP-SEC01)."
+  ],
+  [
+   "FR-16.5",
+   "UC-16",
+   5,
+   "El sistema escribe el .zip y muestra su ruta."
+  ],
+  [
+   "FR-17.2",
+   "UC-17",
+   2,
+   "El sistema comprueba el destino del job (BR-28): la carpeta de descargas y la de parciales existen o se pueden crear, admiten escritura, y sus unidades tienen espacio libre por encima del tamaño estimado del job, si se conoce, más el margen configurado."
+  ],
+  [
+   "FR-18.2",
+   "UC-18",
+   2,
+   "El sistema valida cada opción y su combinación (BR-33)."
+  ],
+  [
+   "FR-18.3",
+   "UC-18",
+   3,
+   "El sistema guarda el perfil en la configuración y muestra su contenido efectivo."
+  ],
+  [
+   "FR-19.2",
+   "UC-19",
+   2,
+   "El sistema valida el archivo: formato Netscape, tamaño razonable y cookies del sitio indicado. Nunca muestra su contenido."
+  ],
+  [
+   "FR-19.3",
+   "UC-19",
+   3,
+   "El sistema guarda el perfil con la referencia al archivo y los sitios. No copia las cookies a la configuración ni a la base de datos (BR-34)."
+  ],
+  [
+   "FR-19.4",
+   "UC-19",
+   4,
+   "Al enviar un job de ese sitio, el sistema hace una copia temporal de las cookies para ese job (BR-35) y se la pasa a yt-dlp."
+  ],
+  [
+   "FR-19.5",
+   "UC-19",
+   5,
+   "Al terminar el job, con cualquier resultado, el sistema borra la copia. El archivo original no cambia."
+  ],
+  [
+   "FR-20.2",
+   "UC-20",
+   2,
+   "El sistema resuelve la configuración con la precedencia vigente (SUP-F03)."
+  ],
+  [
+   "FR-20.3",
+   "UC-20",
+   3,
+   "El sistema muestra cada clave con su valor efectivo y su origen (argumento, variable de entorno, config.toml o valor por defecto) y oculta los valores sensibles (SUP-SEC01)."
+  ],
+  [
+   "FR-21.2",
+   "UC-21",
+   2,
+   "El sistema valida la ventana y la guarda con la zona horaria local."
+  ],
+  [
+   "FR-22.2",
+   "UC-22",
+   2,
+   "El sistema lee los jobs en una transacción de solo lectura."
+  ],
+  [
+   "FR-22.3",
+   "UC-22",
+   3,
+   "El sistema escribe el documento con la versión del formato, la versión del programa y la fecha, sin credenciales ni rutas de reclamaciones (BR-34)."
+  ],
+  [
+   "FR-22.5",
+   "UC-22",
+   5,
+   "El sistema valida el documento completo: versión, campos y URLs."
+  ],
+  [
+   "FR-22.6",
+   "UC-22",
+   6,
+   "El sistema crea un job PENDING por cada entrada que requiere trabajo, con sus download options, en una sola transacción. Las playlists se reconstruyen con su relación con las entradas."
+  ],
+  [
+   "FR-22.7",
+   "UC-22",
+   7,
+   "El sistema muestra cuántos jobs creó, cuántos omitió por duplicados y por qué."
+  ],
+  [
+   "FR-23.2",
+   "UC-23",
+   2,
+   "El sistema copia la base de datos con la API de copia de seguridad de SQLite, también si run está activo, y copia las reclamaciones."
+  ],
+  [
+   "FR-23.3",
+   "UC-23",
+   3,
+   "El sistema verifica la copia (integridad de SQLite) y muestra su ruta y su tamaño."
+  ],
+  [
+   "FR-24.2",
+   "UC-24",
+   2,
+   "El sistema crea el job con esas opciones (UC-02)."
+  ],
+  [
+   "FR-24.3",
+   "UC-24",
+   3,
+   "run envía el job; el worker extrae la información sin descargar el contenido."
+  ],
+  [
+   "FR-24.4",
+   "UC-24",
+   4,
+   "El worker escribe cada resultado pedido junto al nombre del contenido, con la reclamación de ese nombre (BR-31)."
+  ],
+  [
+   "FR-25.2",
+   "UC-25",
+   2,
+   "El sistema lee los resultados registrados del job."
+  ],
+  [
+   "FR-25.3",
+   "UC-25",
+   3,
+   "El sistema comprueba cada ruta en el disco y muestra el tipo, la ruta, el tamaño y su estado (presente, ausente o cambiado de tamaño)."
+  ],
+  [
+   "FR-26.2",
+   "UC-26",
+   2,
+   "El sistema obtiene los resultados registrados del job y lo que se pidió."
+  ],
+  [
+   "FR-26.4",
+   "UC-26",
+   4,
+   "El sistema informa por resultado: correcto, ausente, ajeno, ilegible o distinto de lo pedido, con el motivo."
+  ],
+  [
+   "FR-27.2",
+   "UC-27",
+   2,
+   "El sistema muestra cada dependencia con su versión en uso, la cualificada y su origen (incluida, del sistema o configurada)."
+  ],
+  [
+   "FR-28.2",
+   "UC-28",
+   2,
+   "El sistema comprueba si ya avisó de ese mismo suceso en el intervalo de agrupación (BR-39)."
+  ],
+  [
+   "FR-28.3",
+   "UC-28",
+   3,
+   "El sistema emite un aviso con el suceso, su alcance (job, sitio, unidad o cola) y, si hace falta, la acción esperada."
+  ],
+  [
+   "FR-29.2",
+   "UC-29",
+   2,
+   "El sistema comprueba el estado de cada job: un job terminado no se modifica (A3) y uno activo exige detenerlo antes (A6)."
+  ],
+  [
+   "FR-29.3",
+   "UC-29",
+   3,
+   "El sistema valida el resultado de aplicar los cambios con las mismas reglas que UC-02 y UC-18 (combinaciones incompatibles, perfil de acceso existente)."
+  ],
+  [
+   "FR-29.4",
+   "UC-29",
+   4,
+   "El sistema clasifica cada cambio con la matriz de modificaciones: recalcula la identidad portable si cambia la especificación del resultado o la clase de contexto de acceso, recalcula la identidad local si cambia la portable o el destino, y comprueba duplicados con la identidad local (BR-32, BR-47)."
+  ],
+  [
+   "FR-29.5",
+   "UC-29",
+   5,
+   "El sistema registra los cambios con un suceso por job, conserva el identificador, el orden y la procedencia, e informa del resultado por job."
+  ],
+  [
+   "FR-30.2",
+   "UC-30",
+   2,
+   "El sistema comprueba que la URL corresponde a una fuente que yt-dlp puede listar (canal, playlist o feed), sin descargar contenido."
+  ],
+  [
+   "FR-30.3",
+   "UC-30",
+   3,
+   "El sistema registra la suscripción y, si el User lo pidió, marca como conocido el contenido actual de la fuente sin encolarlo (solo lo nuevo a partir de ahora)."
+  ],
+  [
+   "FR-30.4",
+   "UC-30",
+   4,
+   "El sistema informa de la suscripción creada."
+  ],
+  [
+   "FR-31.2",
+   "UC-31",
+   2,
+   "El sistema lista cada fuente con yt-dlp sin descargar contenido."
+  ],
+  [
+   "FR-31.3",
+   "UC-31",
+   3,
+   "El sistema calcula el contenido nuevo: lo que no está en el conjunto conocido y supera los filtros."
+  ],
+  [
+   "FR-31.4",
+   "UC-31",
+   4,
+   "El sistema presenta el contenido nuevo por suscripción."
+  ],
+  [
+   "FR-31.5",
+   "UC-31",
+   5,
+   "El User selecciona qué encolar; el sistema crea los jobs como en UC-02, con el perfil y el destino de la suscripción y la procedencia «suscripción»."
+  ],
+  [
+   "FR-31.6",
+   "UC-31",
+   6,
+   "El sistema añade al conjunto conocido lo presentado (encolado o descartado) y registra la consulta."
+  ],
+  [
+   "FR-32.2",
+   "UC-32",
+   2,
+   "El sistema identifica el canal de la instalación y consulta la versión publicada en él."
+  ],
+  [
+   "FR-32.3",
+   "UC-32",
+   3,
+   "El sistema informa de la versión instalada, de la publicada y de sus notas."
+  ],
+  [
+   "FR-33.2",
+   "UC-33",
+   2,
+   "El sistema calcula la especificación de procesamiento y busca un resultado reutilizable que cumpla las condiciones de BR-55."
+  ],
+  [
+   "FR-33.3",
+   "UC-33",
+   3,
+   "Si no lo hay, el sistema crea un job de transcripción admitido según los recursos de la operación (diseño, §18.4)."
+  ],
+  [
+   "FR-33.4",
+   "UC-33",
+   4,
+   "El sistema prepara la entrada de audio: la extrae del archivo local o del resultado, o la obtiene del contenido remoto sin exigir el video completo."
+  ],
+  [
+   "FR-33.5",
+   "UC-33",
+   5,
+   "El sistema transcribe por segmentos y conserva cada segmento terminado como evidencia de recuperación."
+  ],
+  [
+   "FR-33.6",
+   "UC-33",
+   6,
+   "El sistema publica la transcripción (texto, segmentos, marcas de tiempo e idioma) como resultado del job, con su procedencia."
+  ],
+  [
+   "FR-34.2",
+   "UC-34",
+   2,
+   "El sistema busca un resultado reutilizable según BR-55."
+  ],
+  [
+   "FR-34.3",
+   "UC-34",
+   3,
+   "Si no lo hay, el sistema crea un job de traducción."
+  ],
+  [
+   "FR-34.4",
+   "UC-34",
+   4,
+   "El sistema traduce por segmentos, conservando sus marcas de tiempo cuando existen."
+  ],
+  [
+   "FR-34.5",
+   "UC-34",
+   5,
+   "El sistema publica la traducción como resultado del job, con su procedencia."
+  ],
+  [
+   "FR-35.2",
+   "UC-35",
+   2,
+   "El sistema obtiene la transcripción de la entrada."
+  ],
+  [
+   "FR-35.3",
+   "UC-35",
+   3,
+   "El sistema busca un resultado reutilizable según BR-55."
+  ],
+  [
+   "FR-35.4",
+   "UC-35",
+   4,
+   "Si no lo hay, el sistema crea un job y genera el resumen."
+  ],
+  [
+   "FR-35.5",
+   "UC-35",
+   5,
+   "El sistema publica el resumen como resultado del job, con su procedencia y las referencias a segmentos cuando existen."
+  ],
+  [
+   "FR-36.2",
+   "UC-36",
+   2,
+   "El sistema busca un resultado reutilizable según BR-55."
+  ],
+  [
+   "FR-36.3",
+   "UC-36",
+   3,
+   "El sistema segmenta el texto en líneas con límites de longitud y duración."
+  ],
+  [
+   "FR-36.4",
+   "UC-36",
+   4,
+   "El sistema escribe el archivo con escritura atómica y lo registra como output reclamado (ADR-0033)."
+  ],
+  [
+   "FR-36.5",
+   "UC-36",
+   5,
+   "El sistema informa de la ruta del archivo."
+  ],
+  [
+   "FR-37.2",
+   "UC-37",
+   2,
+   "El sistema busca un resultado reutilizable según BR-55."
+  ],
+  [
+   "FR-37.3",
+   "UC-37",
+   3,
+   "El sistema crea un job y divide el texto en fragmentos."
+  ],
+  [
+   "FR-37.4",
+   "UC-37",
+   4,
+   "El sistema sintetiza cada fragmento y conserva cada uno terminado como evidencia de recuperación."
+  ],
+  [
+   "FR-37.5",
+   "UC-37",
+   5,
+   "El sistema compone el audio, lo escribe con escritura atómica y lo registra como output."
+  ],
+  [
+   "FR-38.2",
+   "UC-38",
+   2,
+   "El sistema determina qué operaciones hacen falta y busca resultados reutilizables según BR-55."
+  ],
+  [
+   "FR-38.3",
+   "UC-38",
+   3,
+   "El sistema obtiene el texto de destino: reutiliza la traducción, traduce una transcripción o subtítulos existentes, o transcribe y traduce."
+  ],
+  [
+   "FR-38.4",
+   "UC-38",
+   4,
+   "El sistema genera la voz de cada segmento (UC-37), o usa la voz o las pistas aportadas."
+  ],
+  [
+   "FR-38.5",
+   "UC-38",
+   5,
+   "El sistema sincroniza, mezcla la voz con el fondo si se pidió y compone el medio doblado."
+  ],
+  [
+   "FR-38.6",
+   "UC-38",
+   6,
+   "El sistema publica el medio doblado como output nuevo, con reclamación, y conserva el original."
+  ],
+  [
+   "FR-39.2",
+   "UC-39",
+   2,
+   "El sistema muestra, para cada modelo conocido o instalado, sus operaciones, formato, tamaño, requisitos, compatibilidad con el equipo, licencia y estado."
+  ],
+  [
+   "FR-39.4",
+   "UC-39",
+   4,
+   "El sistema comprueba el espacio y descarga con reanudación."
+  ],
+  [
+   "FR-39.5",
+   "UC-39",
+   5,
+   "El sistema verifica la integridad y publica el modelo con escritura atómica."
+  ],
+  [
+   "FR-39.6",
+   "UC-39",
+   6,
+   "El sistema registra el modelo con su procedencia y su licencia."
+  ],
+  [
+   "FR-40.3",
+   "UC-40",
+   3,
+   "El sistema guarda las referencias en orden."
+  ],
+  [
+   "FR-41.2",
+   "UC-41",
+   2,
+   "El sistema muestra el estado del periodo inicial y la modalidad vigente."
+  ],
+  [
+   "FR-41.5",
+   "UC-41",
+   5,
+   "El sistema registra el resultado de la adquisición y la interfaz deja de mostrar publicidad; los jobs, outputs y datos no cambian."
+  ],
+  [
+   "FR-42.3",
+   "UC-42",
+   3,
+   "El sistema guarda el proyecto."
+  ],
+  [
+   "FR-43.2",
+   "UC-43",
+   2,
+   "El sistema genera una muestra con la voz."
+  ]
+ ],
+ "basic_steps": 213,
+ "defined": {
+  "UC": [
+   "01",
+   "02",
+   "03",
+   "04",
+   "05",
+   "06",
+   "07",
+   "08",
+   "09",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15",
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43"
+  ],
+  "BR": [
+   "01",
+   "02",
+   "03",
+   "04",
+   "05",
+   "06",
+   "07",
+   "08",
+   "09",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15",
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45",
+   "46",
+   "47",
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55"
+  ],
+  "SUP": [
+   "C01",
+   "C02",
+   "C03",
+   "C04",
+   "C05",
+   "C06",
+   "C07",
+   "C08",
+   "C09",
+   "C10",
+   "C11",
+   "C12",
+   "C13",
+   "D01",
+   "D02",
+   "D03",
+   "F01",
+   "F02",
+   "F03",
+   "I01",
+   "I02",
+   "I03",
+   "I04",
+   "I05",
+   "I06",
+   "L01",
+   "L02",
+   "L03",
+   "M01",
+   "O01",
+   "O02",
+   "O03",
+   "P01",
+   "P02",
+   "P03",
+   "P04",
+   "P05",
+   "P06",
+   "P07",
+   "P08",
+   "P09",
+   "P10",
+   "R01",
+   "R02",
+   "R03",
+   "R04",
+   "R05",
+   "R06",
+   "R07",
+   "R08",
+   "R09",
+   "R10",
+   "R11",
+   "R12",
+   "S01",
+   "S02",
+   "S03",
+   "S04",
+   "S05",
+   "S06",
+   "SEC01",
+   "SEC02",
+   "SEC03",
+   "SEC04",
+   "SEC05",
+   "SEC06",
+   "SEC07",
+   "U01",
+   "U02",
+   "U03",
+   "U04",
+   "U05",
+   "U06",
+   "V01",
+   "V02",
+   "V03"
+  ],
+  "D": [
+   "1",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15",
+   "16",
+   "17",
+   "18",
+   "19",
+   "2",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27",
+   "28",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9"
+  ],
+  "R": [
+   "01",
+   "02",
+   "03",
+   "04",
+   "05",
+   "06",
+   "07",
+   "08",
+   "09",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15",
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42"
+  ],
+  "FR": [
+   "01.5",
+   "01.6",
+   "01.7",
+   "01.8",
+   "01.9",
+   "02.2",
+   "02.3",
+   "02.4",
+   "02.5",
+   "03.10",
+   "03.11",
+   "03.12",
+   "03.2",
+   "03.3",
+   "03.4",
+   "03.5",
+   "03.6",
+   "03.7",
+   "03.8",
+   "03.9",
+   "04.1",
+   "04.2",
+   "04.3",
+   "04.4",
+   "04.6",
+   "05.2",
+   "05.6",
+   "05.7",
+   "06.2",
+   "06.3",
+   "06.4",
+   "06.5",
+   "07.2",
+   "07.5",
+   "08.2",
+   "08.3",
+   "09.2",
+   "09.3",
+   "10.2",
+   "10.3",
+   "10.4",
+   "10.5",
+   "10.6",
+   "11.2",
+   "11.3",
+   "11.4",
+   "11.5",
+   "14.2",
+   "14.5",
+   "15.2",
+   "15.3",
+   "15.4",
+   "15.5",
+   "16.2",
+   "16.3",
+   "16.4",
+   "16.5",
+   "17.2",
+   "18.2",
+   "18.3",
+   "19.2",
+   "19.3",
+   "19.4",
+   "19.5",
+   "20.2",
+   "20.3",
+   "21.2",
+   "22.2",
+   "22.3",
+   "22.5",
+   "22.6",
+   "22.7",
+   "23.2",
+   "23.3",
+   "24.2",
+   "24.3",
+   "24.4",
+   "25.2",
+   "25.3",
+   "26.2",
+   "26.4",
+   "27.2",
+   "28.2",
+   "28.3",
+   "29.2",
+   "29.3",
+   "29.4",
+   "29.5",
+   "30.2",
+   "30.3",
+   "30.4",
+   "31.2",
+   "31.3",
+   "31.4",
+   "31.5",
+   "31.6",
+   "32.2",
+   "32.3",
+   "33.2",
+   "33.3",
+   "33.4",
+   "33.5",
+   "33.6",
+   "34.2",
+   "34.3",
+   "34.4",
+   "34.5",
+   "35.2",
+   "35.3",
+   "35.4",
+   "35.5",
+   "36.2",
+   "36.3",
+   "36.4",
+   "36.5",
+   "37.2",
+   "37.3",
+   "37.4",
+   "37.5",
+   "38.2",
+   "38.3",
+   "38.4",
+   "38.5",
+   "38.6",
+   "39.2",
+   "39.4",
+   "39.5",
+   "39.6",
+   "40.3",
+   "41.2",
+   "41.5",
+   "42.3",
+   "43.2"
+  ]
+ },
+ "rules": {
+  "1. Reglas vigentes": [
+   "BR-13",
+   "BR-14",
+   "BR-15",
+   "BR-16",
+   "BR-17",
+   "BR-18",
+   "BR-19",
+   "BR-20",
+   "BR-21",
+   "BR-22"
+  ],
+  "2. Reglas aprobadas sin implementar": [
+   "BR-01",
+   "BR-02",
+   "BR-03",
+   "BR-04",
+   "BR-05",
+   "BR-06",
+   "BR-07",
+   "BR-08",
+   "BR-09",
+   "BR-10",
+   "BR-11",
+   "BR-12",
+   "BR-23",
+   "BR-24",
+   "BR-25",
+   "BR-26",
+   "BR-27",
+   "BR-28",
+   "BR-29",
+   "BR-30",
+   "BR-31",
+   "BR-32",
+   "BR-33",
+   "BR-34",
+   "BR-35",
+   "BR-36",
+   "BR-37",
+   "BR-38",
+   "BR-39",
+   "BR-40",
+   "BR-41",
+   "BR-42",
+   "BR-43",
+   "BR-44",
+   "BR-45",
+   "BR-46",
+   "BR-47",
+   "BR-48",
+   "BR-49",
+   "BR-50",
+   "BR-51",
+   "BR-52",
+   "BR-53",
+   "BR-54",
+   "BR-55"
+  ],
+  "5. Reglas propuestas": []
+ },
+ "supplementary": [
+  [
+   "SUP-F01",
+   "La salida de la línea de comandos y los logs están en inglés"
+  ],
+  [
+   "SUP-F02",
+   "Códigos de salida: 0 todo correcto, 1 algún job falló o la cola está ocupada o no se puede abrir, 2 error de uso o de configuración, 130 run interrumpido con Ctrl+C (decisión del Responsable, T49)"
+  ],
+  [
+   "SUP-F03",
+   "La configuración se toma de argumentos, variables de entorno EHANGOR_* (ADR-0037; antes QUEUED_MEDIA_DOWNLOADER_*), config.toml y valores por defecto, en ese orden de prioridad"
+  ],
+  [
+   "SUP-U01",
+   "Todo mensaje de error indica la acción concreta para corregirlo (por ejemplo, uv run python -m scripts.acquire_ffmpeg, o la clave de configuración no válida)"
+  ],
+  [
+   "SUP-U02",
+   "El progreso se muestra como máximo cada progress_interval_seconds"
+  ],
+  [
+   "SUP-U03",
+   "La instalación completa se describe en el README en no más de cuatro comandos"
+  ],
+  [
+   "SUP-U04",
+   "Aceptado, sin implementar (UC-11, UC-14): toda espera o pausa de run se anuncia con su motivo, su alcance y la hora local estimada de continuación, y el aviso se repite mientras dura (BR-11). Criterio: en una prueba con un reloj falso, el aviso aparece al empezar la espera y una vez por intervalo"
+  ],
+  [
+   "SUP-U05",
+   "Aceptado, sin implementar: el mensaje de cada fallo indica si reintentar puede servir y qué acción lo resuelve (catálogo de condiciones de fallo). Criterio: cada FailureReason tiene una indicación, comprobada por una prueba que recorre la enumeración"
+  ],
+  [
+   "SUP-U06",
+   "Aceptado (2.6.0), sin implementar: el idioma de la interfaz, el idioma y el país con que se consulta un sitio, el idioma de la pista de audio y el de los subtítulos son preferencias distintas, con valores y efectos documentados; solo las que cambian el resultado pedido forman parte de su identidad. Criterio: tabla de preferencias con su efecto y prueba de que cambiar el idioma de la interfaz no cambia la identidad de una petición | UC-18 A9; vocabulario; análisis, §15"
+  ],
+  [
+   "SUP-R01",
+   "Un cierre inesperado no pierde jobs: al volver a ejecutar run, la cola se recupera y las descargas continúan desde lo descargado"
+  ],
+  [
+   "SUP-R02",
+   "Cancelar o terminar un worker nunca deja procesos de ffmpeg o deno en ejecución, aunque el proceso principal muera"
+  ],
+  [
+   "SUP-R03",
+   "El fallo de un job no detiene el resto de la cola"
+  ],
+  [
+   "SUP-R04",
+   "Un worker que muere de forma inesperada se detecta y se reemplaza; su job queda FAILED con WORKER_CRASHED"
+  ],
+  [
+   "SUP-R05",
+   "Un mismo contenido no se descarga dos veces mientras haya un job activo para su media key"
+  ],
+  [
+   "SUP-R06",
+   "Aceptado, sin implementar: un corte de conectividad no marca ningún job FAILED ni gasta intentos. Criterio: UC-11, criterio 1"
+  ],
+  [
+   "SUP-R07",
+   "Aceptado, sin implementar: una restricción del sitio no marca ningún job FAILED ni gasta intentos, y el sitio no recibe más peticiones que las que permite BR-03; sin PO Tokens ni evasión. Criterio: UC-11, criterios 1 a 3"
+  ],
+  [
+   "SUP-R08",
+   "Aceptado, sin implementar (prioridad media): mientras hay jobs en curso, run impide que Windows suspenda el equipo, sin impedir que se apague la pantalla; al terminar o detenerse, deja de impedirlo. Criterio: powercfg /requests muestra la petición durante run y no después (Windows)"
+  ],
+  [
+   "SUP-R09",
+   "Aceptado, sin implementar: el almacenamiento insuficiente (espacio o cuota) no marca ningún job FAILED ni gasta intentos, también cuando aparece tras una comprobación previa correcta; el sistema nunca borra archivos para liberar espacio; las demás condiciones de almacenamiento fallan con la ruta y la acción. Criterio: UC-17, criterios 1 a 5, con una unidad pequeña"
+  ],
+  [
+   "SUP-R10",
+   "Aceptado, sin implementar: un job interrumpido entre el final de la descarga y el registro de JobCompleted se completa sin consultar al sitio cuando la evidencia local basta (BR-23), y nunca se completa por la sola existencia de un archivo no vacío ni se apropia de un archivo ajeno. Criterio: UC-06 A11"
+  ],
+  [
+   "SUP-R12",
+   "Aceptado, sin implementar: un respaldo hecho con run activo es coherente y pasa la comprobación de integridad de SQLite (UC-23)"
+  ],
+  [
+   "SUP-R11",
+   "Aceptado; hoy divergente (R-24): los fallos transitorios de una descarga se reintentan como en la línea de comandos de yt-dlp (BR-07). Hoy la librería recibe 0 reintentos HTTP y 0 de fragmentos porque no se pasan los parámetros (R-24). Criterio: una prueba de contrato con un servidor local que falla una vez y luego responde"
+  ],
+  [
+   "SUP-P01",
+   "Concurrencia por defecto: 1 worker; configurable"
+  ],
+  [
+   "SUP-P02",
+   "La memoria de un worker no crece con el número de entradas de una playlist"
+  ],
+  [
+   "SUP-P03",
+   "El progreso de las descargas no se escribe en la base de datos"
+  ],
+  [
+   "SUP-P05",
+   "Aceptado, sin implementar: ritmo de peticiones por sitio (BR-02); para YouTube, los valores del preajuste -t sleep de yt-dlp; configurable hasta 0 (decisión D-3). Criterio: con un reloj falso, dos jobs de YouTube no empiezan con menos separación que la configurada"
+  ],
+  [
+   "SUP-P06",
+   "Aceptado, sin implementar: límite opcional de ancho de banda por descarga (rate_limit, sin límite por defecto), con el parámetro ratelimit de yt-dlp; un límite global entre workers es la decisión D-20. Criterio: el parámetro llega a yt-dlp"
+  ],
+  [
+   "SUP-P07",
+   "Pendiente de medición: espacio en disco que necesita un job además del archivo final (parciales y unión de ffmpeg). Sin este dato no se pueden fijar storage_margin_mib ni storage_estimate_factor (BR-28)"
+  ],
+  [
+   "SUP-P08",
+   "Pendiente de medición: con N resultados por job (capítulos, secciones, complementarios) y con colas de larga duración, el espacio y la memoria por job dependen del número de resultados. SUP-P04 y SUP-P07 se miden también con un job de capítulos y con una playlist larga"
+  ],
+  [
+   "SUP-P09",
+   "Aceptado, sin implementar: el número de fragmentos concurrentes por descarga es configurable (concurrent_fragments, 1 por omisión) y se usa con el valor de yt-dlp, sin un descargador propio. Criterio: el parámetro llega a yt-dlp; la concurrencia total es worker_count × concurrent_fragments"
+  ],
+  [
+   "SUP-P04",
+   "Pendiente de medición. Presupuesto de memoria (proceso principal + 1 worker, sin contar ffmpeg ni deno): pendiente: se fija con la medición en Windows de la campaña T42 (paso 13; trasladada desde E1). Referencia de la medición en Linux: ~38 MB por proceso con yt-dlp cargado"
+  ],
+  [
+   "SUP-P10",
+   "Propuesto (2.7.0), pendiente de aprobación: cualificación del dispositivo para las operaciones de procesamiento, con pasos distintos: detectar el hardware y los backends disponibles; identificar la compatibilidad de un modelo con ellos; ejecutar una comprobación de corrección cuando la operación lo requiera; medir el rendimiento solo cuando el User lo pide o al usar por primera vez una combinación de modelo y dispositivo; conservar la configuración cualificada por equipo y modelo; e invalidarla cuando cambian condiciones relevantes (driver, runtime, modelo o hardware). Detectar una GPU no prueba que todos los modelos puedan usarla, y no hay pruebas de rendimiento extensas obligatorias en cada inicio. Evidencia: Janas (configuración medida y recordada por máquina y modelo; autocomprobación de la GPU guardada por driver); VoiceStudio (inventario y selección de rendimiento); análisis, §17.5"
+  ],
+  [
+   "SUP-S01",
+   "Actualizar yt-dlp es un procedimiento documentado: cambiar la versión fijada, ejecutar las pruebas de contrato, publicar"
+  ],
+  [
+   "SUP-S02",
+   "Todo el código cumple las reglas de importación (lint-imports), el formato y el linter (Ruff) y la verificación de tipos estricta (mypy)"
+  ],
+  [
+   "SUP-S03",
+   "Identificadores en inglés según el vocabulario; docstrings y comentarios en español"
+  ],
+  [
+   "SUP-S04",
+   "Las reglas de la cola (jobs/, job_queue/) se prueban sin yt-dlp, sin SQLite y sin procesos"
+  ],
+  [
+   "SUP-S05",
+   "Aceptado; vigente: las reglas, los casos de uso y los componentes del motor no dependen de la interfaz: solo command_line importa argparse, y jobs no importa mecanismos que varían por ambiente (sqlite3, subprocess, multiprocessing, ctypes, signal, yt_dlp). Criterio: los contratos AR-02 y AR-04 de lint-imports"
+  ],
+  [
+   "SUP-S06",
+   "Aceptado, sin implementar: el ensamblaje del producto (abrir la instalación, componer las implementaciones, recuperar y ejecutar la sesión) existe una sola vez y ninguna interfaz lo duplica. Criterio: un programa cliente de prueba ejecuta una sesión completa sin argparse ni stdout (AAC-02); command_line no importa sqlite3 (AR-03)"
+  ],
+  [
+   "SUP-SEC01",
+   "Aceptado, sin implementar: ningún valor de una credencial configurada (cookies, contraseña de un proxy, también dentro de la URL del proxy) aparece en el log, la base de datos (failure_message), diagnose, la salida JSON, un aviso, un informe (UC-16), una exportación, un respaldo ni la evidencia de validación. El enmascarado se hace en el origen, antes de que el dato llegue a una autoridad de registro o persistencia (D-7), no solo al presentarlo. Criterio: prueba con valores trampa que busca el valor en cada salida"
+  ],
+  [
+   "SUP-SEC02",
+   "Aceptado, sin implementar: el informe de diagnóstico y la evidencia nunca incluyen archivos multimedia"
+  ],
+  [
+   "SUP-SEC04",
+   "Aceptado, sin implementar (condicionado a D-1 y D-7): ninguna copia temporal de credenciales sobrevive al job que la usó ni a un arranque de run (BR-35). Criterio: prueba con un cierre a mitad del job"
+  ],
+  [
+   "SUP-SEC05",
+   "Aceptado, sin implementar: los documentos importados (UC-22) y los respaldos (UC-23) se tratan como entrada no confiable: se validan su esquema, su versión y sus rutas antes de escribir nada, y nunca conceden la propiedad de un archivo (BR-36). Criterio: pruebas con documentos y respaldos manipulados (rutas fuera del destino, versiones desconocidas, campos de más)"
+  ],
+  [
+   "SUP-SEC06",
+   "Aceptado; vigente en parte: toda ruta final se resuelve dentro de la carpeta de descargas configurada, sin escribir fuera aunque el título o la plantilla contengan .. o enlaces. Hoy canonical_stem_path normaliza la ruta (ADR-0030), pero no hay una prueba de escritura fuera del destino. Criterio: prueba con títulos y plantillas maliciosos"
+  ],
+  [
+   "SUP-SEC07",
+   "Aceptado (2.6.0), sin implementar: una URL puede llevar secretos (tokens, firmas, claves de acceso, usuario y contraseña). El producto distingue cuatro representaciones de una misma URL: operativa (la completa, que se usa para obtener el contenido y que nunca se recorta si un parámetro es necesario), pública (la que se muestra en la interfaz y en las listas, con los secretos reconocidos ocultos), de diagnóstico (la del log, diagnose y la evidencia, sin secretos ni credenciales) y exportable (la de UC-22 y de las exportaciones, sin secretos salvo petición explícita del User para ese documento). Hoy la URL se guarda completa en jobs.url y puede llegar al log. Criterio: pruebas con URLs con usuario y contraseña, parámetros de firma y tokens que comprueban cada representación sin quitar parámetros necesarios para la descarga"
+  ],
+  [
+   "SUP-SEC03",
+   "Aceptado, sin implementar (condicionado a D-1 y D-7): un archivo que guarde credenciales (cookies, proxy con contraseña) se crea ya restringido al usuario actual, sin un intervalo en que otros puedan leerlo. Criterio: prueba que crea el archivo y comprueba sus permisos (en Windows, su ACL)"
+  ],
+  [
+   "SUP-O01",
+   "El log se escribe en la carpeta de estado y rota (5 MB, 3 copias). Vigente"
+  ],
+  [
+   "SUP-O02",
+   "diagnose comprueba ffmpeg, ffprobe, yt-dlp, deno y la base de datos, y termina con código distinto de 0 si algo falla. Vigente"
+  ],
+  [
+   "SUP-O03",
+   "Aceptado, sin implementar: el diagnóstico operativo (UC-16) y la evidencia de validación (VUC-07) comparten el mismo mecanismo de recogida y de limpieza"
+  ],
+  [
+   "SUP-V01",
+   "Parcial (hoy, las de los jobs y la cola; faltan las condiciones externas): toda condición de failure-conditions.md que no dependa de un sitio real se prueba con pytest, fixtures y el servidor local, en cualquier sistema"
+  ],
+  [
+   "SUP-V02",
+   "Aceptado, sin implementar: quien ejecuta una prueba no emite su veredicto (VBR-04)"
+  ],
+  [
+   "SUP-V03",
+   "Aceptado, sin implementar: cada mensaje real de un sitio que el producto reconoce tiene una prueba de regresión con el texto literal, incluidas sus variantes tipográficas"
+  ],
+  [
+   "SUP-I01",
+   "Aceptado, sin implementar: otros programas pueden usar todas las operaciones del producto (encolar; consultar jobs, resultados y progreso; cancelar, reintentar, controlar la ejecución; perfiles, configuración, programación, diagnóstico, verificación, importación y exportación) sin interpretar texto pensado para personas. La salida JSON es un contrato de datos con su esquema, no una tabla de consola convertida. Cada comando de consulta tiene una salida JSON (--json), y cada comando informa los errores con un código estable, el mensaje y la acción. Los códigos de salida siguen SUP-F02. El contrato está versionado y documentado. El mecanismo adicional (API, MCP, biblioteca) es la decisión D-17. Criterio: una prueba de contrato por comando valida su JSON contra el esquema publicado"
+  ],
+  [
+   "SUP-I02",
+   "Aceptado, sin implementar: el formato de intercambio de UC-22 es JSON con su versión, documentado; una versión anterior soportada se convierte al importar; nunca contiene secretos (BR-34). Criterio: pruebas de ida y vuelta por versión"
+  ],
+  [
+   "SUP-I03",
+   "Aceptado, sin implementar: la confianza en las entradas depende de la interfaz (§13.7 del análisis). La CLI acepta URLs locales y privadas; un documento importado se valida (SUP-SEC05); una interfaz remota futura restringe las URLs privadas por defecto. Criterio: pruebas por origen de la entrada"
+  ],
+  [
+   "SUP-I04",
+   "Aceptado, sin implementar: las vistas, los eventos, los errores, el progreso y las capacidades que se ofrecen a los consumidores llevan la versión del contrato; los cambios compatibles solo añaden campos, y quitar o cambiar uno exige una versión mayor. No exponen el owner token, la ruta de los parciales ni secretos. Criterio: pruebas de esquema por versión y valores trampa (AAC-03, AAC-06)"
+  ],
+  [
+   "SUP-I05",
+   "Aceptado, sin implementar: el canal de observación entrega el job event y el estado del job después de aplicarlo; ningún consumidor recibe el transporte interno de los workers. El progreso distingue un tamaño conocido, uno estimado y uno desconocido. Criterio: pruebas del canal; regla AR-05"
+  ],
+  [
+   "SUP-I06",
+   "Aceptado (2.6.0), sin implementar: el motor acepta solicitudes de otras aplicaciones con el mecanismo de cada plataforma (en Android, SEND y VIEW con text/plain; en iOS y Windows, el mecanismo que se cualifique) y las convierte en el mismo comando público de encolado (BR-48). Criterio: prueba del adaptador de cada plataforma con texto con una URL, con varias y sin ninguna"
+  ],
+  [
+   "SUP-D01",
+   "Aceptado, sin implementar: cada clase de dato (historial, logs, caché, parciales, configuración, credenciales, respaldos, exportaciones, evidencia) tiene una retención definida y documentada (§13.14 del análisis). La del historial es configurable (UC-10 A6). Ninguna limpieza borra resultados ni reclamaciones de jobs existentes. Plazos por defecto: pendientes de decisión (D-21). Criterio: prueba por clase con un reloj falso"
+  ],
+  [
+   "SUP-D03",
+   "Aceptado (2.6.0), revisado en la 2.7.0, sin implementar: cada clase de dato que el producto guarda (historial, estado operativo, datos de recuperación, metadatos de resultados, evidencia de propiedad, logs, credenciales y, cuando existan, cachés de modelos, artefactos de procesamiento y derechos de uso) tiene documentados dónde se guarda, su finalidad, su retención, su comportamiento en modo privado y si es exportable (análisis, §16.4). Una clase nueva —por ejemplo métricas operativas o de rendimiento, estadísticas locales, diagnóstico, telemetría, analítica remota o medición publicitaria— entra en el inventario solo con su propio objetivo, sus requisitos y la decisión que la aprueba; este requisito no la autoriza ni la excluye. Criterio: inspección del inventario frente al esquema y las rutas de estado de cada versión"
+  ],
+  [
+   "SUP-D02",
+   "Aceptado (2.6.0), sin implementar: el modo privado es verificable: después de completar jobs en modo privado no queda historial terminado, búsqueda ni log de actividad de esos jobs, y un cierre a mitad de un job privado se recupera (BR-49). Criterio: prueba que recorre los almacenes de datos después de completar y de interrumpir"
+  ],
+  [
+   "SUP-M01",
+   "Aceptado; recodificar a H.264 o HEVC condicionado a la decisión sobre patentes (R-29, D-18): el User obtiene un resultado reproducible en sus dispositivos, por este orden de preferencia: elegir formatos compatibles del sitio (selector o preajuste), unir o cambiar el contenedor sin recodificar, convertir el audio y, solo si se pide, recodificar el video con un codificador presente en la build incluida. Criterio: con el codificador disponible, el resultado tiene el códec pedido según ffprobe; sin él, enqueue lo rechaza"
+  ],
+  [
+   "SUP-C06",
+   "La plataforma soportada es Windows 10/11 x64 (SUP-C01): la primera que se implementa y se acepta, no una restricción permanente (ADR-0032). Windows ARM64, Linux y macOS son decisiones de soporte. La GUI de Windows y las aplicaciones de Android e iOS son evolución prevista, sin implementar y con su viabilidad por cualificar (aplicabilidad por plataforma). Los componentes fuera de workers, ffmpeg_discovery y command_line no dependen de Windows. Criterio: las pruebas sin marca windows pasan en Linux"
+  ],
+  [
+   "SUP-C07",
+   "La distribución es el clon con uv sync (ADR-0003). Publicar en PyPI es una alternativa de distribución, sin una necesidad que el procedimiento actual no cubra"
+  ],
+  [
+   "SUP-C08",
+   "Aceptado, sin implementar: la parte portable de la identidad de una petición y la identidad de cada output no dependen de rutas, de su normalización ni del sistema operativo. Criterio: son iguales en dos instalaciones con rutas distintas (AAC-04, AR-06)"
+  ],
+  [
+   "SUP-C09",
+   "Aceptado, parcial: cada responsabilidad que varía por ambiente (ejecución, terminación, almacenamiento, ubicación de la instalación, secretos, programación, avisos, multimedia) tiene su propio contrato, con un consumidor real y una suite de pruebas que cumple toda implementación; ningún contrato reúne varias. Ningún contrato funcional exige que un job sea un proceso. Criterio: AAC-05; las pruebas de job_queue pasan con ScriptedWorkerPool (hoy se cumple para WorkerPool, JobStore y ProcessTreeTerminator)"
+  ],
+  [
+   "SUP-C10",
+   "Aceptado, sin implementar: una instalación existente se actualiza a cada versión nueva sin borrar su base de datos, sus reclamaciones ni su historial. Criterio: prueba de migración desde cada versión publicada del esquema (AAC-08)"
+  ],
+  [
+   "SUP-C11",
+   "Aceptado (2.6.0), sin implementar: los nombres de archivo que genera el producto son válidos en el sistema de archivos del destino (caracteres y nombres reservados, longitud y normalización de cada sistema), con un carácter de reemplazo configurable y sin una normalización única para todos los sistemas. Criterio: tabla de casos por sistema de archivos (NTFS, FAT32/exFAT, ext4, APFS y almacenamiento compartido de Android)"
+  ],
+  [
+   "SUP-C12",
+   "Aceptado (2.6.0), sin implementar: cada canal de distribución tiene un perfil declarado: quién actualiza la aplicación (la aplicación o la tienda), la política de código en tiempo de ejecución (descarga iniciada por el User o solo incluido en el paquete, que afecta a UC-27), el acceso a archivos (elegidos por el User, confinado o con alcance del sandbox) y la firma. El canal se fija al construir el paquete y un canal desconocido es un error. En la distribución directa, el procedimiento documentado, con verificación de firma o hash si se publican paquetes. Criterio: tabla de canales con su perfil y prueba de la comprobación con un canal simulado"
+  ],
+  [
+   "SUP-C13",
+   "Aceptado (2.6.0), sin implementar: el paquete Android cumple las condiciones técnicas vigentes de Google Play si ese canal se elige: target API exigido (Android 16, API 36, para apps nuevas y actualizaciones desde el 31 de agosto de 2026) y bibliotecas nativas compatibles con páginas de 16 KB (apps con target API 35 o más). Criterio: comprobación del paquete con el analizador de APK y la alineación de cada .so"
+  ],
+  [
+   "SUP-C01",
+   "Windows 10/11 x64; Python ≥3.11 gestionado por uv"
+  ],
+  [
+   "SUP-C02",
+   "yt-dlp 2026.11.23 como librería (antes 2026.10.26; ver el seguimiento de ADR-0002); solo los módulos yt_dlp_* lo importan"
+  ],
+  [
+   "SUP-C03",
+   "ffmpeg 9.0 LGPL compartido, build fijada en third_party/ffmpeg/SOURCE.md, obtenida de su URL fechada y verificada por SHA-256 fuera del control de versiones (revisado por ADR-0038; antes, incluido en vendor/ffmpeg/ con Git LFS)"
+  ],
+  [
+   "SUP-C04",
+   "Persistencia en SQLite; solo el proceso de run cambia el estado de los jobs"
+  ],
+  [
+   "SUP-C05",
+   "Sin servidor de integración continua; las pruebas se ejecutan con uv run pytest"
+  ],
+  [
+   "SUP-L01",
+   "Código del proyecto bajo The Unlicense"
+  ],
+  [
+   "SUP-L02",
+   "El manifiesto de la build de ffmpeg registra su licencia (LGPL) y la referencia al código fuente de la build exacta, y la build obtenida incluye el texto de la LGPL, verificado por SHA-256 (revisado por ADR-0038; antes, en vendor/ffmpeg/)"
+  ],
+  [
+   "SUP-L03",
+   "Todo material incluido en el repositorio tiene su distribución confirmada (cumplido para el material de referencia, hoy en doc/knowledge-base/references/)"
+  ]
+ ],
+ "relations": {
+  "BReq-": {
+   "BReq-01": [
+    "UC-06",
+    "UC-11",
+    "UC-17",
+    "UC-22",
+    "UC-23",
+    "UC-26"
+   ],
+   "BReq-02": [
+    "UC-02",
+    "UC-03",
+    "UC-04",
+    "UC-05",
+    "UC-07",
+    "UC-08",
+    "UC-09",
+    "UC-10",
+    "UC-14",
+    "UC-15",
+    "UC-21",
+    "UC-24",
+    "UC-25",
+    "UC-28",
+    "UC-29",
+    "UC-30",
+    "UC-31"
+   ],
+   "BReq-03": [
+    "UC-01",
+    "UC-16",
+    "UC-18",
+    "UC-20",
+    "UC-27",
+    "UC-32"
+   ],
+   "BReq-04": [],
+   "BReq-05": [
+    "UC-41"
+   ],
+   "BReq-06": [
+    "UC-33",
+    "UC-34",
+    "UC-35",
+    "UC-36",
+    "UC-37",
+    "UC-38",
+    "UC-39",
+    "UC-40",
+    "UC-42",
+    "UC-43"
+   ],
+   "BReq-07": [
+    "UC-19",
+    "UC-20"
+   ]
+  },
+  "P": {
+   "P1": [
+    "UC-02",
+    "UC-03",
+    "UC-04",
+    "UC-15",
+    "UC-24",
+    "UC-25",
+    "UC-26"
+   ],
+   "P2": [
+    "UC-05",
+    "UC-07",
+    "UC-08",
+    "UC-09",
+    "UC-10",
+    "UC-14",
+    "UC-21",
+    "UC-28",
+    "UC-29",
+    "UC-30",
+    "UC-31"
+   ],
+   "P3": [
+    "UC-06",
+    "UC-11",
+    "UC-17",
+    "UC-22",
+    "UC-23"
+   ],
+   "P4": [
+    "UC-01",
+    "UC-16",
+    "UC-18",
+    "UC-19",
+    "UC-20",
+    "UC-27",
+    "UC-32"
+   ],
+   "P5": [
+    "UC-33",
+    "UC-34",
+    "UC-35",
+    "UC-36",
+    "UC-37",
+    "UC-38",
+    "UC-39",
+    "UC-40",
+    "UC-42",
+    "UC-43"
+   ],
+   "P6": [
+    "UC-41"
+   ]
+  },
+  "C": {
+   "C01": [
+    "UC-02",
+    "UC-03",
+    "UC-04",
+    "UC-15"
+   ],
+   "C02": [
+    "UC-02",
+    "UC-03",
+    "UC-24"
+   ],
+   "C03": [
+    "UC-05",
+    "UC-07",
+    "UC-08",
+    "UC-09",
+    "UC-10"
+   ],
+   "C04": [
+    "UC-25"
+   ],
+   "C05": [
+    "UC-06",
+    "UC-23",
+    "UC-26"
+   ],
+   "C06": [
+    "UC-18",
+    "UC-20"
+   ],
+   "C07": [
+    "UC-11",
+    "UC-14",
+    "UC-17",
+    "UC-21",
+    "UC-28"
+   ],
+   "C08": [
+    "UC-19"
+   ],
+   "C09": [],
+   "C10": [],
+   "C11": [
+    "UC-01",
+    "UC-16"
+   ],
+   "C12": [
+    "UC-20",
+    "UC-22",
+    "UC-23"
+   ],
+   "C13": [
+    "UC-01",
+    "UC-27"
+   ],
+   "C14": [
+    "UC-29",
+    "UC-30",
+    "UC-31"
+   ],
+   "C15": [
+    "UC-32"
+   ],
+   "C16": [
+    "UC-33",
+    "UC-34",
+    "UC-35",
+    "UC-36",
+    "UC-37",
+    "UC-38",
+    "UC-39",
+    "UC-42",
+    "UC-43"
+   ],
+   "C17": [
+    "UC-40"
+   ],
+   "C18": [
+    "UC-41"
+   ]
+  }
+ },
+ "horizons": [
+  "H1",
+  "H2",
+  "H3",
+  "H4",
+  "H5",
+  "H6",
+  "H7",
+  "H8",
+  "H9"
+ ],
+ "tables": {
+  "uc-realization": [
+   [
+    "UC-01",
+    "Verificar dependencias y capacidades",
+    "diagnostics, ffmpeg_discovery, media_extraction",
+    "Capacidades (§8.7)",
+    "Instalación y dependencias",
+    "Ninguna",
+    "tests/diagnostics más capacidades",
+    "U6, U8, U12",
+    "Definido"
+   ],
+   [
+    "UC-02",
+    "Validar y persistir la petición",
+    "job_queue.EnqueueMedia, JobStore",
+    "Identidad de la petición (§6.2), perfiles (§6.4), vista (§5.2)",
+    "Ninguno",
+    "Jobs",
+    "tests/job_queue más identidad compartida",
+    "U6, U9, U12",
+    "Definido"
+   ],
+   [
+    "UC-03",
+    "Descargar, procesar, publicar, completar",
+    "RunQueue, WorkerPool, MediaSource, OutputClaims, applier",
+    "N outputs (§6.1), progreso (§5.4), errores (§5.5), reintentos (D-3)",
+    "Ejecución, multimedia, almacenamiento",
+    "Jobs, outputs, reclamaciones",
+    "tests/media_extraction, tests/workers; pruebas windows",
+    "U1, U3, U7, U8, U9",
+    "Definido"
+   ],
+   [
+    "UC-04",
+    "Expandir sin descargar",
+    "yt_dlp_expansion, applier",
+    "Ritmo (D-3)",
+    "Runtime de JavaScript",
+    "Hijos",
+    "tests/media_extraction",
+    "U7, U12",
+    "Realizado"
+   ],
+   [
+    "UC-05",
+    "Cancelar cooperativa y forzadamente",
+    "CancelJob, bandeja, ProcessTreeTerminator",
+    "Código de error (§5.5)",
+    "Terminación",
+    "Bandeja",
+    "tests/job_queue, tests/workers; windows",
+    "U2",
+    "Realizado"
+   ],
+   [
+    "UC-06",
+    "Recuperar local primero",
+    "RecoverInterruptedJobs, OutputClaims",
+    "Evidencia por output (D-9), sesión (§4.2)",
+    "Almacenamiento",
+    "Jobs, reclamaciones",
+    "Criterio de regresión de R-25",
+    "U5, U7",
+    "Definido"
+   ],
+   [
+    "UC-07",
+    "Reintentar",
+    "RetryJob",
+    "Código de error",
+    "Ninguno",
+    "Jobs",
+    "tests/job_queue",
+    "U5",
+    "Realizado"
+   ],
+   [
+    "UC-08",
+    "Listar",
+    "ListJobs",
+    "Vista pública (§5.2)",
+    "Ninguno",
+    "Lectura",
+    "Pruebas de vistas",
+    "U4, U7",
+    "Definido"
+   ],
+   [
+    "UC-09",
+    "Ver un job",
+    "ShowJob",
+    "Vista pública, errores (§5.5)",
+    "Ninguno",
+    "Lectura",
+    "Pruebas de vistas",
+    "U3, U4, U7",
+    "Definido"
+   ],
+   [
+    "UC-10",
+    "Purgar registros y parciales",
+    "PurgeFinishedJobs, remove_partial_directory",
+    "Evidencia por operación (análisis §13.12)",
+    "Almacenamiento",
+    "Jobs",
+    "tests/job_queue",
+    "U5, U11",
+    "Realizado"
+   ],
+   [
+    "UC-11",
+    "Aplazar ante el sitio o la red",
+    "RunQueue (sin admisión)",
+    "Admisión (D-2), restricciones temporales (D-4)",
+    "Red (tipo de red en móvil)",
+    "Condición del job",
+    "Pruebas de admisión",
+    "U7, U8",
+    "Definido"
+   ],
+   [
+    "UC-14",
+    "Pausar, continuar, detener",
+    "Bandeja, interrupción",
+    "Intención persistida (BR-42)",
+    "Ciclo de vida (§8.4)",
+    "Bandeja",
+    "Pruebas de la bandeja",
+    "U7",
+    "Definido"
+   ],
+   [
+    "UC-15",
+    "Consultar antes de encolar",
+    "MediaSource (extracción)",
+    "Operación y vista (§5.1)",
+    "Runtime de JavaScript",
+    "Ninguna",
+    "Servidor local",
+    "U12",
+    "Definido"
+   ],
+   [
+    "UC-16",
+    "Preparar un informe enmascarado",
+    "diagnostics, log",
+    "Enmascarado en el origen (SUP-SEC01)",
+    "Compartir el archivo",
+    "Ninguna",
+    "Valores trampa (R-27)",
+    "U12",
+    "Definido"
+   ],
+   [
+    "UC-17",
+    "Preservar ante fallos de almacenamiento",
+    "failure_classifier",
+    "Cadena de causas (BR-25), admisión por recurso",
+    "Almacenamiento (§8.8)",
+    "Condición del job",
+    "Criterio de regresión de R-28",
+    "U8",
+    "Definido"
+   ],
+   [
+    "UC-18",
+    "Administrar perfiles de descarga",
+    "configuration (sin perfiles)",
+    "Identidad de perfiles (§6.4)",
+    "Ninguno",
+    "Perfiles",
+    "Pruebas compartidas de perfiles",
+    "U6, U11",
+    "Definido"
+   ],
+   [
+    "UC-19",
+    "Administrar perfiles de acceso",
+    "—",
+    "Almacén de secretos (§8.9), clase de contexto de acceso (§6.2)",
+    "Credenciales",
+    "Perfiles y secretos",
+    "Valores trampa; windows (ACL)",
+    "U6",
+    "Condicionado"
+   ],
+   [
+    "UC-20",
+    "Administrar la configuración",
+    "configuration",
+    "Clases y precedencia (análisis §13.17)",
+    "Ubicación (A-8)",
+    "Archivo",
+    "tests/configuration",
+    "U6, U11",
+    "Definido"
+   ],
+   [
+    "UC-21",
+    "Programar",
+    "—",
+    "Programación y lanzador (§8.5)",
+    "Programación",
+    "Programación",
+    "Pruebas de ventanas; windows (lanzador)",
+    "U10",
+    "Condicionado"
+   ],
+   [
+    "UC-22",
+    "Exportar e importar",
+    "—",
+    "Intercambio versionado (§6.5)",
+    "Selector de archivos",
+    "Ninguna nueva",
+    "Ida y vuelta entre instalaciones con rutas distintas (AAC-04)",
+    "U11",
+    "Definido"
+   ],
+   [
+    "UC-23",
+    "Respaldar y restaurar",
+    "JobStore, owner token",
+    "Copia coherente y reconciliación (§6.5)",
+    "Ubicación",
+    "Copia",
+    "Experimento E2 convertido en prueba; reconciliación",
+    "U11",
+    "Definido"
+   ],
+   [
+    "UC-24",
+    "Información complementaria",
+    "MediaSource",
+    "N outputs con sidecars (§6.1, R-30)",
+    "Multimedia",
+    "Outputs",
+    "Servidor local",
+    "U9",
+    "Definido"
+   ],
+   [
+    "UC-25",
+    "Administrar los outputs",
+    "output_path",
+    "Referencia de almacenamiento y autorización (§6.1, BR-17, BR-31)",
+    "Almacenamiento",
+    "Outputs",
+    "Pruebas compartidas de propiedad",
+    "U5",
+    "Definido"
+   ],
+   [
+    "UC-26",
+    "Verificar los outputs",
+    "ffmpeg_discovery",
+    "Verificación con ffprobe (§10.4)",
+    "Multimedia",
+    "Evidencia",
+    "ffprobe con archivos de prueba",
+    "U5",
+    "Condicionado"
+   ],
+   [
+    "UC-27",
+    "Administrar las dependencias",
+    "diagnostics",
+    "Procedimiento cualificado (D-8), capacidades",
+    "Distribución (§7.2)",
+    "Ninguna",
+    "Entorno aislado",
+    "U12",
+    "Condicionado"
+   ],
+   [
+    "UC-28",
+    "Recibir avisos",
+    "—",
+    "Canal de observación (§5.3), entrega (§8.6)",
+    "Avisos",
+    "Preferencias",
+    "Pruebas del canal; entrega sin permiso",
+    "U10",
+    "Definido"
+   ],
+   [
+    "UC-29",
+    "Modificar la petición de jobs no terminados",
+    "queue_store, run_queue",
+    "Comando modify con resultado por job; suceso de modificación; recálculo de identidad (§17.2); compatibilidad de parciales y reclamaciones (BR-47)",
+    "No",
+    "Sucesos del job",
+    "Pruebas de identidad conservada, duplicado, parciales incompatibles y carrera con el envío",
+    "U13",
+    "Definido"
+   ],
+   [
+    "UC-30",
+    "Registrar fuentes y su contenido conocido",
+    "—",
+    "Consultas y comandos de suscripción; documento de intercambio versionado",
+    "No",
+    "Suscripciones y contenido conocido (nuevas, sin esquema)",
+    "Pruebas con fuentes simuladas",
+    "U14",
+    "Definido"
+   ],
+   [
+    "UC-31",
+    "Descubrir contenido nuevo y crear jobs con procedencia",
+    "media_extraction (listado sin descarga)",
+    "Procedencia en la creación de jobs; suceso de consulta",
+    "Programación (como UC-21)",
+    "Contenido conocido, consultas",
+    "Consultas sucesivas con fuente simulada",
+    "U14",
+    "Definido"
+   ],
+   [
+    "UC-32",
+    "Comprobar y aplicar versiones del producto por canal",
+    "diagnostics",
+    "Identidad del canal de la instalación; consulta de versión",
+    "Canal de distribución",
+    "Ninguna nueva (migraciones existentes)",
+    "Canal simulado; migración desde la versión anterior",
+    "U16",
+    "Definido"
+   ],
+   [
+    "UC-33",
+    "Transcribir un medio",
+    "—",
+    "Operación de procesamiento con resultado derivado (§18.2); motor aislado (§18.4)",
+    "Inferencia",
+    "Resultados derivados, etapas",
+    "Motor simulado sin modelos",
+    "H5",
+    "Condicionado"
+   ],
+   [
+    "UC-34",
+    "Traducir una transcripción",
+    "—",
+    "Resultado derivado de otro; proveedor remoto con secreto (§18.8)",
+    "Inferencia, red",
+    "Resultados derivados",
+    "Motor y proveedor simulados",
+    "H6",
+    "Condicionado"
+   ],
+   [
+    "UC-35",
+    "Resumir el contenido",
+    "—",
+    "Etapa previa de transcripción; modelo de lenguaje",
+    "Inferencia",
+    "Resultados derivados",
+    "Modelo simulado",
+    "H6",
+    "Condicionado"
+   ],
+   [
+    "UC-36",
+    "Generar subtítulos",
+    "output_claims",
+    "Output con reclamación (ADR-0033) desde un resultado derivado",
+    "Almacenamiento",
+    "Outputs",
+    "Validación de formato",
+    "H5",
+    "Definido"
+   ],
+   [
+    "UC-37",
+    "Generar voz",
+    "—",
+    "Síntesis por fragmentos con recuperación por fragmento (§18.3)",
+    "Inferencia, GPU",
+    "Resultados derivados, etapas",
+    "Motor simulado",
+    "H6",
+    "Condicionado"
+   ],
+   [
+    "UC-38",
+    "Doblar un medio",
+    "output_claims",
+    "Composición de etapas con identidad por etapa (§18.3); varios outputs (D-15)",
+    "Inferencia, multimedia",
+    "Etapas, outputs",
+    "Canalización simulada con cierre a mitad",
+    "H6",
+    "Condicionado"
+   ],
+   [
+    "UC-39",
+    "Administrar modelos",
+    "partial_files (reutilizable)",
+    "Descarga reanudable y verificada de modelos con los mecanismos de descarga e integridad (§18.6)",
+    "Almacenamiento, red",
+    "Modelos instalados",
+    "Descarga simulada con cortes",
+    "H5",
+    "Condicionado"
+   ],
+   [
+    "UC-40",
+    "Administrar colecciones",
+    "—",
+    "Referencias ordenadas a outputs registrados",
+    "No",
+    "Colecciones",
+    "Ciclo de vida con outputs que desaparecen",
+    "H7",
+    "Definido"
+   ],
+   [
+    "UC-41",
+    "Adquirir acceso a la aplicación",
+    "—",
+    "Contrato de acceso compartido y adaptadores de canal (§18.7, BR-54)",
+    "Canal de distribución",
+    "Estado de acceso (fuera de los componentes multimedia)",
+    "Adaptador de canal simulado",
+    "H9",
+    "Candidato"
+   ],
+   [
+    "UC-42",
+    "Administrar proyectos de procesamiento",
+    "—",
+    "Entidad persistente con borradores y referencias, distinta del job (§18.2)",
+    "No",
+    "Proyectos",
+    "Borradores y eliminación",
+    "H6",
+    "Candidato"
+   ],
+   [
+    "UC-43",
+    "Administrar voces",
+    "—",
+    "Entidad referenciada por UC-37 y UC-38",
+    "Inferencia",
+    "Voces",
+    "Motor simulado",
+    "H6",
+    "Candidato"
+   ]
+  ],
+  "platform-applicability": [
+   [
+    "UC-01",
+    "Disponible",
+    "Futura",
+    "Restringida",
+    "Restringida",
+    "En móvil la instalación es la de la tienda; se verifican capacidades, no uv sync"
+   ],
+   [
+    "UC-02",
+    "Disponible",
+    "Futura",
+    "Futura",
+    "Futura",
+    "—"
+   ],
+   [
+    "UC-03",
+    "Disponible",
+    "Futura",
+    "Restringida",
+    "No demostrada",
+    "Android: límite de servicios en primer plano y ejecutables empaquetados. iOS: sin procesos para FFmpeg ni para el runtime de JavaScript"
+   ],
+   [
+    "UC-04",
+    "Disponible",
+    "Futura",
+    "Futura",
+    "No demostrada",
+    "iOS: retos de JavaScript sin procesos"
+   ],
+   [
+    "UC-05",
+    "Disponible",
+    "Futura",
+    "Restringida",
+    "Restringida",
+    "En móvil, cancelación cooperativa; terminación forzada solo de procesos lanzados (Android)"
+   ],
+   [
+    "UC-06",
+    "Disponible",
+    "Futura",
+    "Restringida",
+    "Restringida",
+    "El sistema termina o suspende la aplicación; permisos revocables"
+   ],
+   [
+    "UC-07",
+    "Disponible",
+    "Futura",
+    "Futura",
+    "Futura",
+    "—"
+   ],
+   [
+    "UC-08",
+    "Disponible",
+    "Futura",
+    "Futura",
+    "Futura",
+    "—"
+   ],
+   [
+    "UC-09",
+    "Disponible",
+    "Futura",
+    "Futura",
+    "Futura",
+    "—"
+   ],
+   [
+    "UC-10",
+    "Disponible",
+    "Futura",
+    "Restringida",
+    "Restringida",
+    "Borrar parciales en el almacenamiento elegido por el User (SAF, selector)"
+   ],
+   [
+    "UC-11",
+    "Futura",
+    "Futura",
+    "Restringida",
+    "Restringida",
+    "Políticas de red y energía del sistema"
+   ],
+   [
+    "UC-14",
+    "Futura",
+    "Futura",
+    "Restringida",
+    "Restringida",
+    "La suspensión del sistema no es una pausa del User"
+   ],
+   [
+    "UC-15",
+    "Futura",
+    "Futura",
+    "Futura",
+    "No demostrada",
+    "iOS: retos de JavaScript"
+   ],
+   [
+    "UC-16",
+    "Futura",
+    "Futura",
+    "Futura",
+    "Futura",
+    "Se comparte con el mecanismo del sistema"
+   ],
+   [
+    "UC-17",
+    "Futura",
+    "Futura",
+    "Restringida",
+    "Restringida",
+    "Cuotas y errores de SAF o del selector de documentos sin cualificar"
+   ],
+   [
+    "UC-18",
+    "Futura",
+    "Futura",
+    "Futura",
+    "Futura",
+    "—"
+   ],
+   [
+    "UC-19",
+    "Futura",
+    "Futura",
+    "Restringida",
+    "Restringida",
+    "Keystore o Keychain; sin lectura de cookies del navegador (A10 no aplica en móvil)"
+   ],
+   [
+    "UC-20",
+    "Parcial",
+    "Futura",
+    "Futura",
+    "Futura",
+    "En móvil no se expone el archivo de configuración"
+   ],
+   [
+    "UC-21",
+    "Futura",
+    "Futura",
+    "Restringida",
+    "No demostrada",
+    "Android: WorkManager sin hora exacta. iOS: sin ejecución garantizada en segundo plano"
+   ],
+   [
+    "UC-22",
+    "Futura",
+    "Futura",
+    "Futura",
+    "Futura",
+    "Intercambio versionado sin rutas absolutas"
+   ],
+   [
+    "UC-23",
+    "Parcial",
+    "Futura",
+    "Restringida",
+    "Restringida",
+    "Solo dentro del mismo ambiente; entre plataformas se usa UC-22"
+   ],
+   [
+    "UC-24",
+    "Futura",
+    "Futura",
+    "Futura",
+    "No demostrada",
+    "iOS: incrustar subtítulos y metadatos requiere FFmpeg"
+   ],
+   [
+    "UC-25",
+    "Parcial",
+    "Futura",
+    "Restringida",
+    "Restringida",
+    "Borrar en MediaStore o SAF requiere el consentimiento del User"
+   ],
+   [
+    "UC-26",
+    "Futura",
+    "Futura",
+    "Restringida",
+    "No demostrada",
+    "ffprobe como ejecutable en Android; iOS sin cualificar"
+   ],
+   [
+    "UC-27",
+    "Futura",
+    "Futura",
+    "Restringida",
+    "Restringida",
+    "Políticas de tienda sobre código descargado"
+   ],
+   [
+    "UC-28",
+    "Futura",
+    "Futura",
+    "Futura",
+    "Futura",
+    "Requiere permiso de notificaciones; el producto funciona sin él"
+   ],
+   [
+    "UC-29",
+    "Futura",
+    "Futura",
+    "Futura",
+    "Futura",
+    "Mismo comando público en todas las interfaces"
+   ],
+   [
+    "UC-30",
+    "Futura",
+    "Futura",
+    "Futura",
+    "Futura",
+    "—"
+   ],
+   [
+    "UC-31",
+    "Futura",
+    "Futura",
+    "Restringida",
+    "No demostrada",
+    "En Android la consulta programada es inexacta (WorkManager); en iOS la ejecución en segundo plano no está demostrada (R-31)"
+   ],
+   [
+    "UC-32",
+    "Futura",
+    "Futura",
+    "Restringida",
+    "Restringida",
+    "En tiendas la instalación la hace la tienda (BR-51, R-35)"
+   ],
+   [
+    "UC-33",
+    "Futura",
+    "Futura",
+    "No demostrada",
+    "No demostrada",
+    "Candidato; en móviles depende del motor y de la memoria (§18.9)"
+   ],
+   [
+    "UC-34",
+    "Futura",
+    "Futura",
+    "No demostrada",
+    "No demostrada",
+    "Candidato; los proveedores remotos funcionan en todas"
+   ],
+   [
+    "UC-35",
+    "Futura",
+    "Futura",
+    "No demostrada",
+    "No demostrada",
+    "Candidato"
+   ],
+   [
+    "UC-36",
+    "Futura",
+    "Futura",
+    "Futura",
+    "Futura",
+    "Candidato"
+   ],
+   [
+    "UC-37",
+    "Futura",
+    "Futura",
+    "No demostrada",
+    "No demostrada",
+    "Candidato"
+   ],
+   [
+    "UC-38",
+    "Futura",
+    "Futura",
+    "No demostrada",
+    "No demostrada",
+    "Candidato"
+   ],
+   [
+    "UC-39",
+    "Futura",
+    "Futura",
+    "Restringida",
+    "Restringida",
+    "Candidato; políticas de tienda sobre contenido descargado (R-35)"
+   ],
+   [
+    "UC-40",
+    "Futura",
+    "Futura",
+    "Futura",
+    "Futura",
+    "Candidato"
+   ],
+   [
+    "UC-41",
+    "Futura",
+    "Futura",
+    "Futura",
+    "Futura",
+    "Candidato; en Windows no hay publicidad y la continuidad tras el periodo inicial está pendiente (D-27)"
+   ],
+   [
+    "UC-42",
+    "Futura",
+    "Futura",
+    "Futura",
+    "Futura",
+    "Candidato"
+   ],
+   [
+    "UC-43",
+    "Futura",
+    "Futura",
+    "No demostrada",
+    "No demostrada",
+    "Candidato; depende del motor de voz"
+   ]
+  ],
+  "e3-dependencies": [
+   [
+    "U1",
+    "—",
+    "—",
+    "Corrige comportamiento vigente sin contratos nuevos"
+   ],
+   [
+    "U2",
+    "—",
+    "Diseño",
+    "Contrato de ejecución y ensamblaje definidos en ADR-0034 y en la Parte 3, §16.15"
+   ],
+   [
+    "U3",
+    "U2",
+    "Verificación",
+    "Sus pruebas usan el programa cliente y el canal de observación de U2"
+   ],
+   [
+    "U4",
+    "U2",
+    "Implementación",
+    "Las vistas y la observación pública se ofrecen a través de la instalación"
+   ],
+   [
+    "U4",
+    "U3",
+    "Diseño e implementación",
+    "Las vistas incluyen los outputs; definirlas antes daría un contrato temporal"
+   ],
+   [
+    "U5",
+    "U3",
+    "Implementación y migración",
+    "La evidencia es por output y por reclamación"
+   ],
+   [
+    "U6",
+    "U3",
+    "Implementación y migración",
+    "La identidad de la petición incluye la clase de contexto de acceso"
+   ],
+   [
+    "U7",
+    "U1",
+    "Implementación",
+    "La admisión reacciona a las condiciones que clasifica U1"
+   ],
+   [
+    "U7",
+    "U2",
+    "Implementación",
+    "La admisión vive en la coordinación de la sesión"
+   ],
+   [
+    "U7",
+    "U4",
+    "Implementación",
+    "El estado de los jobs aplazados y de la cola se expone en las vistas"
+   ],
+   [
+    "U8",
+    "U1",
+    "Implementación",
+    "Clasificación de las condiciones de almacenamiento (R-28)"
+   ],
+   [
+    "U8",
+    "U7",
+    "Implementación",
+    "Los recursos son clases de la admisión"
+   ],
+   [
+    "U9",
+    "U3",
+    "Implementación",
+    "Los outputs complementarios son outputs"
+   ],
+   [
+    "U9",
+    "U6",
+    "Implementación",
+    "Los perfiles fijan las transformaciones pedidas"
+   ],
+   [
+    "U10",
+    "U4",
+    "Implementación",
+    "Los avisos consumen el canal público"
+   ],
+   [
+    "U10",
+    "U7",
+    "Implementación",
+    "Las ventanas se aplican en la admisión"
+   ],
+   [
+    "U11",
+    "U3",
+    "Implementación",
+    "El intercambio usa las identidades portables"
+   ],
+   [
+    "U11",
+    "U5",
+    "Implementación",
+    "Restaurar concilia con la evidencia local"
+   ],
+   [
+    "U11",
+    "U6",
+    "Implementación",
+    "Se exportan perfiles sin secretos"
+   ],
+   [
+    "U12",
+    "U4",
+    "Implementación",
+    "La consulta previa y el informe usan las vistas y la salida para otros programas"
+   ],
+   [
+    "U12",
+    "U9",
+    "Implementación",
+    "El diagnóstico informa las capacidades de transformación"
+   ],
+   [
+    "U13",
+    "U3",
+    "Diseño e implementación",
+    "La modificación recalcula la identidad de la petición y respeta las reclamaciones"
+   ],
+   [
+    "U13",
+    "U7",
+    "Implementación",
+    "Elegibilidad, prioridad y orden viven en la admisión"
+   ],
+   [
+    "U14",
+    "U4",
+    "Implementación",
+    "Suscripciones y contenido nuevo se exponen con el contrato estructurado"
+   ],
+   [
+    "U14",
+    "U10",
+    "Implementación",
+    "La consulta programada usa la programación y los avisos"
+   ],
+   [
+    "U14",
+    "U13",
+    "Implementación",
+    "Los jobs de una suscripción tienen procedencia y prioridad (BR-46)"
+   ],
+   [
+    "U15",
+    "U4",
+    "Implementación",
+    "La solicitud externa es el comando público de encolado (BR-48)"
+   ],
+   [
+    "U15",
+    "U5",
+    "Implementación",
+    "Abrir, compartir y exportar operan sobre outputs registrados y verificados"
+   ],
+   [
+    "U16",
+    "U11",
+    "Implementación",
+    "El modo privado y el borrado por categoría dependen de la retención (D-21)"
+   ],
+   [
+    "U16",
+    "U12",
+    "Implementación",
+    "La comprobación de versión comparte el diagnóstico de la instalación"
+   ]
+  ],
+  "e3-coverage": [
+   [
+    "UC-01",
+    "A9",
+    "U12",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-01",
+    "A10",
+    "U8",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-01",
+    "A11",
+    "U6",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-02",
+    "A5, A6",
+    "U12",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-02",
+    "A7, A8, A10, A11, A14",
+    "U9",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-02",
+    "A9, A12, A13",
+    "U6",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-03",
+    "A1, A16, A17",
+    "U3",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-03",
+    "A2, A15",
+    "U1",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-03",
+    "A11, A12, A14",
+    "U7",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-03",
+    "A13, E1",
+    "U8",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-03",
+    "A18, A19",
+    "U9",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-04",
+    "A6",
+    "U7",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-04",
+    "A8",
+    "U12",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-05",
+    "A9",
+    "U2",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-06",
+    "A4, A11, A12",
+    "U5",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-06",
+    "A10",
+    "U7",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-07",
+    "A8",
+    "U5",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-08",
+    "A4",
+    "U7",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-08",
+    "A5, A6",
+    "U4",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-09",
+    "A2, A5",
+    "U4",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-09",
+    "A4",
+    "U7",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-09",
+    "A6",
+    "U3",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-10",
+    "A5",
+    "U5",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-10",
+    "A6",
+    "U11",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-11",
+    "Básico, A1, A2, A4, A5, A6, A7, A8, A9, E1, E2, E4",
+    "U7",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-11",
+    "A3, E3",
+    "U8",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-14",
+    "Básico, A1, A2, A3, A4, A5, A6, E1",
+    "U7",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-15",
+    "Básico, A1, A2, A3, A4, A5, A6, E1, E2, E3",
+    "U12",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-16",
+    "Básico, A1, A2, E1",
+    "U12",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-17",
+    "Básico, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, E1, E2",
+    "U8",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-18",
+    "Básico, A1, A2, A3, A4, A5, A6, E1, E2, E3",
+    "U6",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-18",
+    "A7",
+    "U11",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-19",
+    "Básico, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, E1, E2, E3",
+    "U6",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-20",
+    "Básico, A1, A2, A3, A4, A6, A7, E1, E2",
+    "U6",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-20",
+    "A5",
+    "U11",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-21",
+    "Básico, A1, A2, A3, A4, A5, A6, A7, A8, A9, E1, E2",
+    "U10",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-22",
+    "Básico, A1, A2, A3, A4, A5, A6, E1, E2, E3",
+    "U11",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-23",
+    "Básico, A1, A2, A3, E1, E2, E3",
+    "U11",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-24",
+    "Básico, A1, A2, A3, A4, A5, A6, A7, A8, E1, E2",
+    "U9",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-25",
+    "Básico, A1, A2, A3, A4, A5, A6, E1, E2, E3",
+    "U5",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-26",
+    "Básico, A1, A2, A3, A4, E1, E2",
+    "U5",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-27",
+    "Básico, A1, A2, A3, A4, A5, E1, E2",
+    "U12",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-28",
+    "Básico, A1, A2, A3, A4, E1",
+    "U10",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-02",
+    "A17",
+    "U13",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-05",
+    "A10",
+    "U13",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-10",
+    "A7",
+    "U13",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-14",
+    "A7, A8, A9, E2",
+    "U13",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-21",
+    "A10",
+    "U13",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-29",
+    "Básico, A1, A2, A3, A4, A5, A6, E1, E2",
+    "U13",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-30",
+    "Básico, A1, A2, A3, A4, A5, A6, A7, A8, E1, E2, E3",
+    "U14",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-31",
+    "Básico, A1, A2, A3, A4, A5, A6, A7, E1, E2",
+    "U14",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-02",
+    "A15, A16, E1",
+    "U15",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-25",
+    "A7, A8, A9, A10, E4",
+    "U15",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-18",
+    "A8, A9",
+    "U6",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-19",
+    "A11",
+    "U6",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-20",
+    "A8, A9, A10",
+    "U16",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-32",
+    "Básico, A1, A2, A3, A4, A5, E1, E2, E3",
+    "U16",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-02",
+    "A18",
+    "U5",
+    "Planificado",
+    "E3"
+   ],
+   [
+    "UC-33",
+    "Básico",
+    "—",
+    "Futuro",
+    "H5"
+   ],
+   [
+    "UC-33",
+    "A1, A2, A3, A4, A5, A6, A7, A8, A9, E1, E2, E3",
+    "—",
+    "Candidato",
+    "H5"
+   ],
+   [
+    "UC-34",
+    "Básico",
+    "—",
+    "Futuro",
+    "H6"
+   ],
+   [
+    "UC-34",
+    "A1, A2, A3, A4, A5, A6, A7, E1, E2",
+    "—",
+    "Candidato",
+    "H6"
+   ],
+   [
+    "UC-35",
+    "Básico",
+    "—",
+    "Futuro",
+    "H6"
+   ],
+   [
+    "UC-35",
+    "A1, A2, A3, A4, A5, E1",
+    "—",
+    "Candidato",
+    "H6"
+   ],
+   [
+    "UC-36",
+    "Básico",
+    "—",
+    "Futuro",
+    "H5"
+   ],
+   [
+    "UC-36",
+    "A1, A2, A3, A4, A5, A6, A7, E1, E2",
+    "—",
+    "Candidato",
+    "H5"
+   ],
+   [
+    "UC-37",
+    "Básico",
+    "—",
+    "Futuro",
+    "H6"
+   ],
+   [
+    "UC-37",
+    "A1, A2, A3, A4, A5, E1, E2",
+    "—",
+    "Candidato",
+    "H6"
+   ],
+   [
+    "UC-38",
+    "Básico",
+    "—",
+    "Futuro",
+    "H6"
+   ],
+   [
+    "UC-38",
+    "A1, A2, A3, A4, A5, A6, A7, E1, E2",
+    "—",
+    "Candidato",
+    "H6"
+   ],
+   [
+    "UC-39",
+    "Básico",
+    "—",
+    "Futuro",
+    "H5"
+   ],
+   [
+    "UC-39",
+    "A1, A2, A3, A4, A5, A6, A7, A8, E1, E2, E3, E4",
+    "—",
+    "Candidato",
+    "H5"
+   ],
+   [
+    "UC-40",
+    "Básico",
+    "—",
+    "Futuro",
+    "H7"
+   ],
+   [
+    "UC-40",
+    "A1, A2, A3, A4, A5, A6, E1",
+    "—",
+    "Candidato",
+    "H7"
+   ],
+   [
+    "UC-41",
+    "Básico, A1, A2, A3, A4, E1, E2",
+    "—",
+    "Candidato",
+    "H9"
+   ],
+   [
+    "UC-42",
+    "Básico, A1, A2, E1",
+    "—",
+    "Candidato",
+    "H6"
+   ],
+   [
+    "UC-43",
+    "Básico, A1, A2, E1",
+    "—",
+    "Candidato",
+    "H6"
+   ],
+   [
+    "UC-18",
+    "A10",
+    "—",
+    "Candidato",
+    "H5"
+   ]
+  ],
+  "decision-register": [
+   [
+    "D-1",
+    "Cookies: archivo del User, perfiles y selección por job y por sitio",
+    "Requisitos",
+    "Aprobada"
+   ],
+   [
+    "D-2",
+    "Continuidad selectiva cuando nada es elegible",
+    "Requisitos",
+    "Aprobada"
+   ],
+   [
+    "D-3",
+    "Ritmo de peticiones con las capacidades nativas de yt-dlp",
+    "Requisitos",
+    "Aprobada"
+   ],
+   [
+    "D-4",
+    "Restricciones temporales con política limitada y configurable",
+    "Requisitos",
+    "Aprobada"
+   ],
+   [
+    "D-5",
+    "Almacenamiento preventivo adaptativo",
+    "Requisitos",
+    "Aprobada"
+   ],
+   [
+    "D-6",
+    "Pausa gradual e inmediata recuperable",
+    "Requisitos",
+    "Aprobada"
+   ],
+   [
+    "D-7",
+    "Proxy: sistema, directo y explícito",
+    "Requisitos",
+    "Aprobada"
+   ],
+   [
+    "D-8",
+    "Administración de dependencias controlada y reversible",
+    "Arquitectura",
+    "Aprobada"
+   ],
+   [
+    "D-9",
+    "Recuperación local primero",
+    "Arquitectura",
+    "Aprobada"
+   ],
+   [
+    "D-10",
+    "Directos y programados dentro del alcance",
+    "Requisitos",
+    "Aprobada"
+   ],
+   [
+    "D-11",
+    "Purga: registros y archivos separados",
+    "Requisitos",
+    "Aprobada"
+   ],
+   [
+    "D-12",
+    "Fallos de almacenamiento clasificados",
+    "Requisitos",
+    "Aprobada"
+   ],
+   [
+    "D-13",
+    "Programación propia",
+    "Requisitos",
+    "Aprobada"
+   ],
+   [
+    "D-14",
+    "Avisos configurables",
+    "Requisitos",
+    "Aprobada"
+   ],
+   [
+    "D-15",
+    "Cero, uno o N resultados por job",
+    "Arquitectura",
+    "Aprobada"
+   ],
+   [
+    "D-16",
+    "Identidad del contenido separada de la del resultado",
+    "Arquitectura",
+    "Aprobada"
+   ],
+   [
+    "D-17",
+    "Integración transversal; CLI primero",
+    "Arquitectura",
+    "Aprobada"
+   ],
+   [
+    "D-18",
+    "Transformaciones ligadas a la obtención",
+    "Requisitos",
+    "Aprobada"
+   ],
+   [
+    "D-19",
+    "Perfiles fijados al encolar",
+    "Requisitos",
+    "Aprobada"
+   ],
+   [
+    "D-20",
+    "Ancho de banda individual y global",
+    "Requisitos",
+    "Aprobada"
+   ],
+   [
+    "D-21",
+    "Retención y privacidad diferenciadas",
+    "Requisitos",
+    "Aprobada"
+   ],
+   [
+    "D-22",
+    "Reemplazo de archivos solo por petición explícita",
+    "Requisitos",
+    "Aprobada"
+   ],
+   [
+    "D-23",
+    "Consumo e IA descompuestos en objetivos distintos",
+    "Gestión del producto",
+    "Aprobada"
+   ],
+   [
+    "D-24",
+    "Modelo comercial y canales separados por responsabilidad",
+    "Gestión del producto",
+    "Aprobada"
+   ],
+   [
+    "D-25",
+    "Periodo inicial (duración resuelta): evento, cómputo, persistencia, reinstalación, sin conexión, transición",
+    "Gestión del producto",
+    "Pendiente"
+   ],
+   [
+    "D-26",
+    "Adquisición comercial: precio, modalidad, alcance, restauración, capacidades incluidas",
+    "Gestión del producto",
+    "Pendiente"
+   ],
+   [
+    "D-27",
+    "Windows tras el periodo y distribución, en cinco cuestiones separadas",
+    "Estrategia de negocio, Gestión del producto, Requisitos, Arquitectura, Publicación",
+    "Pendiente"
+   ],
+   [
+    "D-28",
+    "IA y modelo comercial, en seis cuestiones separadas",
+    "Alcance, Modelo de negocio, Finanzas, Arquitectura, Cualificación, Diseño técnico",
+    "Pendiente"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+@startuml
+' Fixture del control de diagramas: clases mínimas -- con comentario
+class Queue
+class Job {
+  +identifier : int
+}
+Queue "1" --> "*" Job : contains
+@enduml
+' change

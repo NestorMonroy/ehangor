@@ -56,3 +56,19 @@ SHA-256), aunque no sigan *kebab-case*.
 - `registro de una ejecución anterior de la 1.4.2 (e2.mkv 43f19fc4…)` — NOT_RECOVERED: La evidencia publicada declara que su registro no se conservó; no se localizó en /tmp
 
 Procedencia completa, referencias, dependencias y condiciones: `manifest.json`.
+
+## Segunda pasada de recuperación
+
+Generador del JSON de evidencia (mux.py): con results/extended-run/experiment.log, scripts/run.sh y scripts/embed_subs_pp.py regenera multilingual-muxing-experiment.json salvo la redacción posterior de stability_note.
+
+Procedencia: `/tmp/corr-scripts/gen`.
+
+| Ruta | Papel | SHA-256 | Origen |
+|---|---|---|---|
+| `scripts/mux.py` | script | `9e1ecb85803d…` | `corr-scripts/gen/mux.py` |
+
+Reproducción:
+
+- python3 -I scripts/mux.py results/extended-run/experiment.log scripts/run.sh scripts/embed_subs_pp.py > out.json; difiere de la evidencia publicada solo en experiment.stability_note (Ejecutado en la segunda pasada).
+
+Disposición del resto de esos directorios: `recovery-inventory/inventory.tsv`.

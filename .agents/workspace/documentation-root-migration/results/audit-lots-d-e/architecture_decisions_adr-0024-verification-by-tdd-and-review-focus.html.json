@@ -1,0 +1,59 @@
+{
+ "text": [
+  {
+   "op": "replace",
+   "old": "Estado:",
+   "new": "Estado :",
+   "ctx": "y revisión centrada en las pruebas"
+  },
+  {
+   "op": "replace",
+   "old": "Fecha:",
+   "new": "Fecha :",
+   "ctx": "centrada en las pruebas Estado: Aceptada"
+  },
+  {
+   "op": "replace",
+   "old": "Corrige:",
+   "new": "Corrige :",
+   "ctx": "las pruebas Estado: Aceptada Fecha: 2026-11-23"
+  }
+ ],
+ "links": [],
+ "nlinks": [
+  3,
+  3
+ ],
+ "tables": {
+  "count": [
+   0,
+   0
+  ],
+  "diff": [],
+  "shape_old": [],
+  "shape_new": []
+ },
+ "lists": [
+  {
+   "op": "delete",
+   "old": "[\"ul\", \"\", 3, [\"Estado: Aceptada\", \"Fecha: 2026-11-23\", \"Corrige: una consecuencia de ADR-0023 («el cuello de botella\"]]",
+   "new": "",
+   "ctx": ""
+  }
+ ],
+ "code": [],
+ "mermaid": [],
+ "nmermaid": [
+  0,
+  0
+ ],
+ "headings": [],
+ "emph": [
+  {
+   "op": "delete",
+   "old": "strong:Estado: strong:Fecha: strong:Corrige:",
+   "new": "",
+   "ctx": ""
+  }
+ ]
+}

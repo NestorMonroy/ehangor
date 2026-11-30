@@ -1,0 +1,1705 @@
+[
+ {
+  "batch": "627fee2",
+  "path": "doc/standards/configuration-management.md",
+  "kind": "strong",
+  "current": "**ejecutado en el gate docs de las siete verificaciones**",
+  "recovered": "**ejecutado en el gate** ``docs`` **de las siete verificaciones**"
+ },
+ {
+  "batch": "627fee2",
+  "path": "doc/standards/engineering-mechanisms.md",
+  "kind": "strong",
+  "current": "**Fuente leída (Clean Code, material entregado en knowledge-base/references/clean-code-guidelines/, secundaria):**",
+  "recovered": "**Fuente leída (Clean Code, material entregado en** ``knowledge-base/references/clean-code-guidelines/``\\ **, secundaria):**"
+ },
+ {
+  "batch": "627fee2",
+  "path": "doc/standards/engineering-mechanisms.md",
+  "kind": "strong",
+  "current": "**Ejemplos de referencia leídos (Thyrox, 5bc5c6b, sin copiar código):**",
+  "recovered": "**Ejemplos de referencia leídos (Thyrox,** ``5bc5c6b``\\ **, sin copiar código):**"
+ },
+ {
+  "batch": "627fee2",
+  "path": "doc/standards/git-branches-commits-and-hooks.md",
+  "kind": "strong",
+  "current": "**Se integran en su rama temporal con la misma regla que una rama temporal en develop**",
+  "recovered": "**Se integran en su rama temporal con la misma regla que una rama temporal en** ``develop``"
+ },
+ {
+  "batch": "627fee2",
+  "path": "doc/standards/git-branches-commits-and-hooks.md",
+  "kind": "strong",
+  "current": "**Los commits de merge pasan por el hook commit-msg.**",
+  "recovered": "**Los commits de merge pasan por el hook** ``commit-msg``."
+ },
+ {
+  "batch": "627fee2",
+  "path": "doc/standards/git-branches-commits-and-hooks.md",
+  "kind": "strong",
+  "current": "**No se usa -\\-reset-author**",
+  "recovered": "**No se usa** ``--reset-author``"
+ },
+ {
+  "batch": "627fee2",
+  "path": "doc/standards/index.md",
+  "kind": "strong",
+  "current": "**Los identificadores de condición (G1, N1…) son locales a su estándar**",
+  "recovered": "**Los identificadores de condición (**\\ ``G1``, ``N1``\\ **…) son locales a su estándar**"
+ },
+ {
+  "batch": "627fee2",
+  "path": "doc/standards/index.md",
+  "kind": "link",
+  "text": "templates/",
+  "literals": [
+   "templates/"
+  ]
+ },
+ {
+  "batch": "627fee2",
+  "path": "doc/standards/index.md",
+  "kind": "strong",
+  "current": "**Reconciliado el 2026-11-28 con el código integrado en 982765d:**",
+  "recovered": "**Reconciliado el 2026-11-28 con el código integrado en** ``982765d``:"
+ },
+ {
+  "batch": "627fee2",
+  "path": "doc/standards/requirements-and-modeling.md",
+  "kind": "strong",
+  "current": "**Fuente primaria leída (BABOK v3, babok.txt):**",
+  "recovered": "**Fuente primaria leída (BABOK v3,** ``babok.txt``):"
+ },
+ {
+  "batch": "627fee2",
+  "path": "doc/standards/rst-representation.md",
+  "kind": "link",
+  "text": "templates/",
+  "literals": [
+   "templates/"
+  ]
+ },
+ {
+  "batch": "627fee2",
+  "path": "doc/standards/rst-representation.md",
+  "kind": "strong",
+  "current": "**0 documentos .rst propios**",
+  "recovered": "**0 documentos** ``.rst`` **propios**"
+ },
+ {
+  "batch": "627fee2",
+  "path": "doc/standards/templates/finding.md",
+  "kind": "strong",
+  "current": "**37 filas H, 13 valores de «Tipo»**",
+  "recovered": "**37 filas** ``H``\\ **, 13 valores de «Tipo»**"
+ },
+ {
+  "batch": "627fee2",
+  "path": "doc/standards/verification-and-evidence.md",
+  "kind": "strong",
+  "current": "**Ejemplos de referencia leídos (Thyrox, 5bc5c6b, sin copiar código):**",
+  "recovered": "**Ejemplos de referencia leídos (Thyrox,** ``5bc5c6b``\\ **, sin copiar código):**"
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/methodology/external-research.md",
+  "kind": "strong",
+  "current": "**Aplicación al detector de toctree**",
+  "recovered": "**Aplicación al detector de** ``toctree``"
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/methodology/external-research.md",
+  "kind": "em",
+  "current": "*Antecedente (1.2.0, ebd219a): «Si el cuarto no autoriza copiar, se detiene el traslado: se conserva el conocimiento conceptual y se evalúa una solución propia.»*",
+  "recovered": "*Antecedente (1.2.0,* ``ebd219a``\\ *): «Si el cuarto no autoriza copiar, se detiene el traslado: se conserva el conocimiento conceptual y se evalúa una solución propia.»*"
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/methodology/work-product-model.md",
+  "kind": "link",
+  "text": "knowledge-base/foundations/",
+  "literals": [
+   "knowledge-base/foundations/"
+  ]
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/methodology/work-product-model.md",
+  "kind": "link",
+  "text": "quality/experiments/",
+  "literals": [
+   "quality/experiments/"
+  ]
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/methodology/work-product-model.md",
+  "kind": "link",
+  "text": "project-management/execution-register.md",
+  "literals": [
+   "project-management/execution-register.md"
+  ]
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/methodology/work-product-model.md",
+  "kind": "link",
+  "text": "quality/experiments/",
+  "literals": [
+   "quality/experiments/"
+  ]
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/methodology/work-product-model.md",
+  "kind": "link",
+  "text": "closure-1-1-1-checks.json",
+  "literals": [
+   "closure-1-1-1-checks.json"
+  ]
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/methodology/work-product-model.md",
+  "kind": "link",
+  "text": "t33-windows-results-f3e041a.json",
+  "literals": [
+   "t33-windows-results-f3e041a.json"
+  ]
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/methodology/work-product-model.md",
+  "kind": "link",
+  "text": "t33-process-tree-termination.md",
+  "literals": [
+   "t33-process-tree-termination.md"
+  ]
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/methodology/work-product-model.md",
+  "kind": "link",
+  "text": "succession/final-report.md",
+  "literals": [
+   "succession/final-report.md"
+  ]
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/methodology/work-product-model.md",
+  "kind": "link",
+  "text": "project-management/execution-register.md",
+  "literals": [
+   "project-management/execution-register.md"
+  ]
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/methodology/work-product-model.md",
+  "kind": "link",
+  "text": "project-management/execution-register.md",
+  "literals": [
+   "project-management/execution-register.md"
+  ]
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/methodology/work-product-model.md",
+  "kind": "link",
+  "text": "standards/templates/",
+  "literals": [
+   "standards/templates/"
+  ]
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/methodology/work-product-model.md",
+  "kind": "link",
+  "text": "standards/templates/",
+  "literals": [
+   "standards/templates/"
+  ]
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/research/applicability-matrix.md",
+  "kind": "strong",
+  "current": "**Reconciliación de REUSE e INTEGRATE (1.2.0, §21).**",
+  "recovered": "**Reconciliación de** ``REUSE`` **e** ``INTEGRATE`` **(1.2.0, §21).**"
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/research/applicability-matrix.md",
+  "kind": "em",
+  "current": "*(Desde la 1.2.0, REFERENCIA corresponde a REFERENCE cuando el conocimiento se conserva como consulta.)*",
+  "recovered": "*(Desde la 1.2.0, REFERENCIA corresponde a* ``REFERENCE`` *cuando el conocimiento se conserva como consulta.)*"
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/research/libvlcsharp-android-17.md",
+  "kind": "strong",
+  "current": "**static final inmutables**",
+  "recovered": "``static final`` **inmutables**"
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/research/libvlcsharp-android-17.md",
+  "kind": "strong",
+  "current": "**MessageQueue sin bloqueos**",
+  "recovered": "``MessageQueue`` **sin bloqueos**"
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/research/sphinx-analysis.md",
+  "kind": "strong",
+  "current": "**Implicaciones de usar doc/ como raíz para ehangor:**",
+  "recovered": "**Implicaciones de usar** ``doc/`` **como raíz para ehangor:**"
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/research/thyrox-analysis.md",
+  "kind": "strong",
+  "current": "**no hubo cambios en develop**",
+  "recovered": "**no hubo cambios en** ``develop``"
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/research/thyrox-analysis.md",
+  "kind": "strong",
+  "current": "**Mecanismos fuera de src/verify/**",
+  "recovered": "**Mecanismos fuera de** ``src/verify/``"
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/research/thyrox-analysis.md",
+  "kind": "strong",
+  "current": "**añade un source fijo**",
+  "recovered": "**añade un** ``source`` **fijo**"
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/research/thyrox-analysis.md",
+  "kind": "strong",
+  "current": "**No está conectado a run_checks.py**",
+  "recovered": "**No está conectado a** ``run_checks.py``"
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/research/thyrox-analysis.md",
+  "kind": "strong",
+  "current": "**Búsqueda de check_unbounded_pipe.py y check_reference_root_resolution.py**",
+  "recovered": "**Búsqueda de** ``check_unbounded_pipe.py`` **y** ``check_reference_root_resolution.py``"
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/research/thyrox-analysis.md",
+  "kind": "em",
+  "current": "*(Resuelto en la 1.3.0, §38: el titular, el Responsable, autoriza copiar y trasladar; PORT se reconsidera con necesidad demostrada, §16.)*",
+  "recovered": "*(Resuelto en la 1.3.0, §38: el titular, el Responsable, autoriza copiar y trasladar;* ``PORT`` *se reconsidera con necesidad demostrada, §16.)*"
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/research/vlc-android-android-17.md",
+  "kind": "strong",
+  "current": "**static final inmutables**",
+  "recovered": "``static final`` **inmutables**"
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/research/vlc-android-android-17.md",
+  "kind": "strong",
+  "current": "**MessageQueue sin bloqueos**",
+  "recovered": "``MessageQueue`` **sin bloqueos**"
+ },
+ {
+  "batch": "0a68203",
+  "path": "doc/knowledge-base/research/vlc-android-android-17.md",
+  "kind": "strong",
+  "current": "**Lanzamiento de actividades desde segundo plano con IntentSender**",
+  "recovered": "**Lanzamiento de actividades desde segundo plano con** ``IntentSender``"
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/compliance-matrix.md",
+  "kind": "link",
+  "text": "closure-1-2-0-checks.json",
+  "literals": [
+   "closure-1-2-0-checks.json"
+  ]
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/compliance-matrix.md",
+  "kind": "link",
+  "text": "closure-1-2-0-clean-clone.json",
+  "literals": [
+   "closure-1-2-0-clean-clone.json"
+  ]
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/compliance-matrix.md",
+  "kind": "link",
+  "text": "closure-1-2-1-checks.json",
+  "literals": [
+   "closure-1-2-1-checks.json"
+  ]
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/compliance-matrix.md",
+  "kind": "link",
+  "text": "closure-1-2-1-clean-clone.json",
+  "literals": [
+   "closure-1-2-1-clean-clone.json"
+  ]
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/compliance-matrix.md",
+  "kind": "link",
+  "text": "closure-1-2-1-checks.json",
+  "literals": [
+   "closure-1-2-1-checks.json"
+  ]
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/compliance-matrix.md",
+  "kind": "link",
+  "text": "closure-1-2-1-clean-clone.json",
+  "literals": [
+   "closure-1-2-1-clean-clone.json"
+  ]
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/compliance-matrix.md",
+  "kind": "link",
+  "text": "closure-1-2-1-clean-clone.json",
+  "literals": [
+   "closure-1-2-1-clean-clone.json"
+  ]
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/compliance-matrix.md",
+  "kind": "link",
+  "text": "closure-1-2-1-checks.json",
+  "literals": [
+   "closure-1-2-1-checks.json"
+  ]
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/compliance-matrix.md",
+  "kind": "link",
+  "text": "closure-1-2-1-clean-clone.json",
+  "literals": [
+   "closure-1-2-1-clean-clone.json"
+  ]
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/execution-register.md",
+  "kind": "strong",
+  "current": "**No se crea otro commit para documentar la verificación de E.**",
+  "recovered": "**No se crea otro commit para documentar la verificación de** ``E``."
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/execution-register.md",
+  "kind": "link",
+  "text": "closure-1-2-0-checks.json",
+  "literals": [
+   "closure-1-2-0-checks.json"
+  ]
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/execution-register.md",
+  "kind": "link",
+  "text": "closure-1-1-1-checks.json",
+  "literals": [
+   "closure-1-1-1-checks.json"
+  ]
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/execution-register.md",
+  "kind": "link",
+  "text": "closure-1-1-1-clean-clone.json",
+  "literals": [
+   "closure-1-1-1-clean-clone.json"
+  ]
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/execution-register.md",
+  "kind": "link",
+  "text": "closure-1-2-0-checks.json",
+  "literals": [
+   "closure-1-2-0-checks.json"
+  ]
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/execution-register.md",
+  "kind": "link",
+  "text": "closure-1-2-0-clean-clone.json",
+  "literals": [
+   "closure-1-2-0-clean-clone.json"
+  ]
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/execution-register.md",
+  "kind": "link",
+  "text": "closure-1-2-1-checks.json",
+  "literals": [
+   "closure-1-2-1-checks.json"
+  ]
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/execution-register.md",
+  "kind": "link",
+  "text": "closure-1-2-1-clean-clone.json",
+  "literals": [
+   "closure-1-2-1-clean-clone.json"
+  ]
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/iteration-plan-e3.md",
+  "kind": "strong",
+  "current": "**output_path:**",
+  "recovered": "``output_path``:"
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/pre-acceptance-audit.md",
+  "kind": "strong",
+  "current": "**READY_FOR_WINDOWS_VALIDATION**",
+  "recovered": "``READY_FOR_WINDOWS_VALIDATION``"
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/repository-branches.md",
+  "kind": "strong",
+  "current": "**Integración de la 1.2.0 en develop:**",
+  "recovered": "**Integración de la 1.2.0 en** ``develop``:"
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/succession/final-report.md",
+  "kind": "strong",
+  "current": "**ffmpeg sin vendor/:**",
+  "recovered": "**ffmpeg sin** ``vendor/``:"
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/t42-results.md",
+  "kind": "strong",
+  "current": "**Cómo lo resuelve la GUI de referencia (upstream/source/yt-dlp-gui-kannagi):**",
+  "recovered": "**Cómo lo resuelve la GUI de referencia (**\\ ``upstream/source/yt-dlp-gui-kannagi``):"
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/t42-results.md",
+  "kind": "strong",
+  "current": "**Qué permite yt-dlp 2026.10.26 sin actualizarse (upstream/source/yt-dlp-2026.10.26):**",
+  "recovered": "**Qué permite yt-dlp 2026.10.26 sin actualizarse (**\\ ``upstream/source/yt-dlp-2026.10.26``):"
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/t42-results.md",
+  "kind": "em",
+  "current": "*Use tv as default player_js_variant*",
+  "recovered": "*Use* ``tv`` *as default* ``player_js_variant``"
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/windows-validation-campaign.md",
+  "kind": "strong",
+  "current": "**5.3 Video dentro de una lista (-\\-playlist, ADR-0027)**",
+  "recovered": "**5.3 Video dentro de una lista (**\\ ``--playlist``\\ **, ADR-0027)**"
+ },
+ {
+  "batch": "708ccc5",
+  "path": "doc/project-management/windows-validation-campaign.md",
+  "kind": "strong",
+  "current": "**5.4 -\\-keep-waiting y dos terminales (UC-03 A5; UC-02 A2)**",
+  "recovered": "**5.4** ``--keep-waiting`` **y dos terminales (UC-03 A5; UC-02 A2)**"
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/engineering/document-disposition.md",
+  "kind": "link",
+  "text": "document-disposition.csv",
+  "literals": [
+   "document-disposition.csv"
+  ]
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/engineering/documentation-strategy.md",
+  "kind": "link",
+  "text": "documentation-baseline.json",
+  "literals": [
+   "documentation-baseline.json"
+  ]
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/engineering/documentation-strategy.md",
+  "kind": "link",
+  "text": "doc/standards/templates/",
+  "literals": [
+   "doc/standards/templates/"
+  ]
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/engineering/documentation-strategy.md",
+  "kind": "link",
+  "text": "path-dependencies.json",
+  "literals": [
+   "path-dependencies.json"
+  ]
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/engineering/documentation-strategy.md",
+  "kind": "link",
+  "text": "internal-links.json",
+  "literals": [
+   "internal-links.json"
+  ]
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/engineering/documentation-strategy.md",
+  "kind": "link",
+  "text": "rst-label-map.csv",
+  "literals": [
+   "rst-label-map.csv"
+  ]
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/engineering/documentation-strategy.md",
+  "kind": "strong",
+  "current": "**Propuesta para tools/documentation/document_disposition.py**",
+  "recovered": "**Propuesta para** ``tools/documentation/document_disposition.py``"
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/engineering/documentation-strategy.md",
+  "kind": "link",
+  "text": "documentation-baseline.json",
+  "literals": [
+   "documentation-baseline.json"
+  ]
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/engineering/mechanism-inventory.md",
+  "kind": "strong",
+  "current": "**tools/.**",
+  "recovered": "``tools/``."
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/engineering/mechanism-inventory.md",
+  "kind": "strong",
+  "current": "**No se creó tools/dependencies/**",
+  "recovered": "**No se creó** ``tools/dependencies/``"
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/engineering/mechanism-inventory.md",
+  "kind": "strong",
+  "current": "**scripts/ (§44).**",
+  "recovered": "``scripts/`` **(§44).**"
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/engineering/mechanism-inventory.md",
+  "kind": "strong",
+  "current": "**.githooks/ (§45).**",
+  "recovered": "``.githooks/`` **(§45).**"
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/engineering/mechanism-inventory.md",
+  "kind": "strong",
+  "current": "**Un clon con hooks copiados antes de la 1.2.0 debe ejecutar install una vez**",
+  "recovered": "**Un clon con hooks copiados antes de la 1.2.0 debe ejecutar** ``install`` **una vez**"
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/quality/experiments/requirements-qualification.md",
+  "kind": "strong",
+  "current": "**UNKNOWN**",
+  "recovered": "``UNKNOWN``"
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/quality/experiments/requirements-qualification.md",
+  "kind": "strong",
+  "current": "**UNKNOWN**",
+  "recovered": "``UNKNOWN``"
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/quality/experiments/t33-process-tree-termination.md",
+  "kind": "link",
+  "text": "tools/experiments/process_tree_termination.py",
+  "literals": [
+   "tools/experiments/process_tree_termination.py"
+  ]
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/quality/experiments/t33-process-tree-termination.md",
+  "kind": "em",
+  "current": "*sin huérfanos aunque el proceso de run muera*",
+  "recovered": "*sin huérfanos aunque el proceso de* ``run`` *muera*"
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/quality/experiments/t33-process-tree-termination.md",
+  "kind": "link",
+  "text": "t33-linux-results.json",
+  "literals": [
+   "t33-linux-results.json"
+  ]
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/quality/experiments/t33-process-tree-termination.md",
+  "kind": "strong",
+  "current": "**Primera ejecución: campaña T42, t42-candidate-1, 2026-11-25**",
+  "recovered": "**Primera ejecución: campaña T42,** ``t42-candidate-1``\\ **, 2026-11-25**"
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/quality/experiments/t33-process-tree-termination.md",
+  "kind": "link",
+  "text": "t33-windows-results-candidate-1.json",
+  "literals": [
+   "t33-windows-results-candidate-1.json"
+  ]
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/quality/experiments/t33-process-tree-termination.md",
+  "kind": "strong",
+  "current": "**Segunda ejecución: commit f3e041a, 2026-11-25**",
+  "recovered": "**Segunda ejecución: commit** ``f3e041a``\\ **, 2026-11-25**"
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/quality/experiments/t33-process-tree-termination.md",
+  "kind": "link",
+  "text": "t33-windows-results-f3e041a.json",
+  "literals": [
+   "t33-windows-results-f3e041a.json"
+  ]
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/quality/verification-model.md",
+  "kind": "link",
+  "text": "closure-1-1-1-checks.json",
+  "literals": [
+   "closure-1-1-1-checks.json"
+  ]
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/quality/verification-model.md",
+  "kind": "link",
+  "text": "closure-1-1-1-clean-clone.json",
+  "literals": [
+   "closure-1-1-1-clean-clone.json"
+  ]
+ },
+ {
+  "batch": "006b9ac",
+  "path": "doc/quality/verification-model.md",
+  "kind": "strong",
+  "current": "**Desde la 1.2.1 una prueba lee el contenido real de docs/source/requirements/**",
+  "recovered": "**Desde la 1.2.1 una prueba lee el contenido real de** ``docs/source/requirements/``"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "kind": "strong",
+  "current": "**Cada componente expone una API pública en su \\_\\_init\\_\\_.py**",
+  "recovered": "**Cada componente expone una API pública en su** ``__init__.py``"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "kind": "strong",
+  "current": "**Solo los módulos yt_dlp\\_\\* de media_extraction/ importan yt_dlp.**",
+  "recovered": "**Solo los módulos** ``yt_dlp_*`` **de** ``media_extraction/`` **importan** ``yt_dlp``."
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "kind": "strong",
+  "current": "**Sin src/:**",
+  "recovered": "**Sin** ``src/``:"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "kind": "strong",
+  "current": "**Cada componente se usa solo a través de su \\_\\_init\\_\\_.py.**",
+  "recovered": "**Cada componente se usa solo a través de su** ``__init__.py``."
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "kind": "strong",
+  "current": "**El \\_\\_init\\_\\_.py exporta contratos y tipos, nunca implementaciones.**",
+  "recovered": "**El** ``__init__.py`` **exporta contratos y tipos, nunca implementaciones.**"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "kind": "strong",
+  "current": "**Solo command_line/composition_root.py importa módulos internos de otros componentes**",
+  "recovered": "**Solo** ``command_line/composition_root.py`` **importa módulos internos de otros componentes**"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "kind": "strong",
+  "current": "**Solo los módulos yt_dlp\\_\\* importan yt_dlp.**",
+  "recovered": "**Solo los módulos** ``yt_dlp_*`` **importan** ``yt_dlp``."
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "kind": "strong",
+  "current": "**Un contrato protected por componente, no uno compartido:**",
+  "recovered": "**Un contrato** ``protected`` **por componente, no uno compartido:**"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "kind": "strong",
+  "current": "**MediaKey como objeto de valor.**",
+  "recovered": "``MediaKey`` **como objeto de valor.**"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "kind": "strong",
+  "current": "**JobStore y JobRequestInbox separados**",
+  "recovered": "``JobStore`` **y** ``JobRequestInbox`` **separados**"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "kind": "strong",
+  "current": "**WorkerPool sin argumentos booleanos.**",
+  "recovered": "``WorkerPool`` **sin argumentos booleanos.**"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "kind": "strong",
+  "current": "**selected_format_id vacío hasta que el worker lo elige.**",
+  "recovered": "``selected_format_id`` **vacío hasta que el worker lo elige.**"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "kind": "strong",
+  "current": "**FailureReason es una clasificación de dominio,**",
+  "recovered": "``FailureReason`` **es una clasificación de dominio,**"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "kind": "strong",
+  "current": "**Los job events viven en jobs/, no en workers/.**",
+  "recovered": "**Los job events viven en** ``jobs/``\\ **, no en** ``workers/``."
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "kind": "strong",
+  "current": "**PlaylistContext admite título y número de entradas desconocidos (None).**",
+  "recovered": "``PlaylistContext`` **admite título y número de entradas desconocidos (**\\ ``None``)."
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "kind": "strong",
+  "current": "**collect_events devuelve WorkerMessage, no JobEvent.**",
+  "recovered": "``collect_events`` **devuelve** ``WorkerMessage``\\ **, no** ``JobEvent``."
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "kind": "strong",
+  "current": "**CANCELLATION_REQUESTED es un estado explícito.**",
+  "recovered": "``CANCELLATION_REQUESTED`` **es un estado explícito.**"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/01-architecture.md",
+  "kind": "strong",
+  "current": "**Una expansión termina en COMPLETED**",
+  "recovered": "**Una expansión termina en** ``COMPLETED``"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/02-flows-persistence-and-operations.md",
+  "kind": "strong",
+  "current": "**process=False**",
+  "recovered": "``process=False``"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/02-flows-persistence-and-operations.md",
+  "kind": "strong",
+  "current": "**multi_video**",
+  "recovered": "``multi_video``"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/02-flows-persistence-and-operations.md",
+  "kind": "strong",
+  "current": "**Contrato de JobCompleted:**",
+  "recovered": "**Contrato de** ``JobCompleted``:"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/02-flows-persistence-and-operations.md",
+  "kind": "strong",
+  "current": "**Parámetros fijos en cada YoutubeDL:**",
+  "recovered": "**Parámetros fijos en cada** ``YoutubeDL``:"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/02-flows-persistence-and-operations.md",
+  "kind": "strong",
+  "current": "**JobCancelledError hereda de DownloadCancelled de yt-dlp,**",
+  "recovered": "``JobCancelledError`` **hereda de** ``DownloadCancelled`` **de yt-dlp,**"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/02-flows-persistence-and-operations.md",
+  "kind": "strong",
+  "current": "**download_options como JSON:**",
+  "recovered": "``download_options`` **como JSON:**"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/02-flows-persistence-and-operations.md",
+  "kind": "strong",
+  "current": "**cancellation_queue separada:**",
+  "recovered": "``cancellation_queue`` **separada:**"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/02-flows-persistence-and-operations.md",
+  "kind": "strong",
+  "current": "**sequence_number**",
+  "recovered": "``sequence_number``"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/02-flows-persistence-and-operations.md",
+  "kind": "strong",
+  "current": "**Por cada RunJob:**",
+  "recovered": "**Por cada** ``RunJob``:"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/02-flows-persistence-and-operations.md",
+  "kind": "strong",
+  "current": "**-\\-playlist:**",
+  "recovered": "``--playlist``:"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/02-flows-persistence-and-operations.md",
+  "kind": "strong",
+  "current": "**-\\-audio-only:**",
+  "recovered": "``--audio-only``:"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/02-flows-persistence-and-operations.md",
+  "kind": "strong",
+  "current": "**run verifica ffmpeg antes de ejecutar ningún job**",
+  "recovered": "``run`` **verifica ffmpeg antes de ejecutar ningún job**"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/02-flows-persistence-and-operations.md",
+  "kind": "strong",
+  "current": "**-\\-keep-waiting**",
+  "recovered": "``--keep-waiting``"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/02-flows-persistence-and-operations.md",
+  "kind": "strong",
+  "current": "**Ctrl+C durante run (interrupción, no cancelación; UC-05 A6):**",
+  "recovered": "``Ctrl+C`` **durante** ``run`` **(interrupción, no cancelación; UC-05 A6):**"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/02-flows-persistence-and-operations.md",
+  "kind": "strong",
+  "current": "**purge:**",
+  "recovered": "``purge``:"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/02-flows-persistence-and-operations.md",
+  "kind": "strong",
+  "current": "**state/ dentro del proyecto**",
+  "recovered": "``state/`` **dentro del proyecto**"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/03-target-architecture-and-evolution.md",
+  "kind": "strong",
+  "current": "**No hay un PlatformAdapter**",
+  "recovered": "**No hay un** ``PlatformAdapter``"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/03-target-architecture-and-evolution.md",
+  "kind": "strong",
+  "current": "**output_path:**",
+  "recovered": "``output_path``:"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/03-target-architecture-and-evolution.md",
+  "kind": "strong",
+  "current": "**Sin asyncio.**",
+  "recovered": "**Sin** ``asyncio``."
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/03-target-architecture-and-evolution.md",
+  "kind": "strong",
+  "current": "**Nombre workers.**",
+  "recovered": "**Nombre** ``workers``."
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0003-packaging-with-uv-and-pyproject.md",
+  "kind": "strong",
+  "current": "**requirements.txt + pip:**",
+  "recovered": "``requirements.txt`` **+ pip:**"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0003-packaging-with-uv-and-pyproject.md",
+  "kind": "strong",
+  "current": "**pyproject.toml + uv + uv.lock:**",
+  "recovered": "``pyproject.toml`` **+ uv +** ``uv.lock``:"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0003-packaging-with-uv-and-pyproject.md",
+  "kind": "strong",
+  "current": "**pyproject.toml es la única fuente de verdad**",
+  "recovered": "``pyproject.toml`` **es la única fuente de verdad**"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0005-vendored-ffmpeg-lgpl-shared.md",
+  "kind": "strong",
+  "current": "**Sin ffplay.exe:**",
+  "recovered": "**Sin** ``ffplay.exe``:"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0006-ffmpeg-resolution-and-verification.md",
+  "kind": "strong",
+  "current": "**Comando doctor:**",
+  "recovered": "**Comando** ``doctor``:"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0008-process-based-worker-pool.md",
+  "kind": "strong",
+  "current": "**Una instancia de YoutubeDL por trabajo**",
+  "recovered": "**Una instancia de** ``YoutubeDL`` **por trabajo**"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0009-playlist-expansion-into-jobs.md",
+  "kind": "strong",
+  "current": "**construyendo el outtmpl de cada trabajo**",
+  "recovered": "**construyendo el** ``outtmpl`` **de cada trabajo**"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0009-playlist-expansion-into-jobs.md",
+  "kind": "strong",
+  "current": "**multi_video:**",
+  "recovered": "``multi_video``:"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0010-sqlite-persistent-queue.md",
+  "kind": "strong",
+  "current": "**format_id elegido**",
+  "recovered": "``format_id`` **elegido**"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0012-no-download-archive-no-database-triggers.md",
+  "kind": "strong",
+  "current": "**Usar el archivo de download_archive además de la base de datos.**",
+  "recovered": "**Usar el archivo de** ``download_archive`` **además de la base de datos.**"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0012-no-download-archive-no-database-triggers.md",
+  "kind": "strong",
+  "current": "**Adaptador que implemente la interfaz de download_archive sobre la base de datos.**",
+  "recovered": "**Adaptador que implemente la interfaz de** ``download_archive`` **sobre la base de datos.**"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0012-no-download-archive-no-database-triggers.md",
+  "kind": "strong",
+  "current": "**No usar download_archive.**",
+  "recovered": "**No usar** ``download_archive``."
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0015-project-and-package-name.md",
+  "kind": "strong",
+  "current": "**Prefijo yt_dlp\\_:**",
+  "recovered": "**Prefijo** ``yt_dlp_``:"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0015-project-and-package-name.md",
+  "kind": "strong",
+  "current": "**queued_media_downloader:**",
+  "recovered": "``queued_media_downloader``:"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0015-project-and-package-name.md",
+  "kind": "strong",
+  "current": "**media_download_queue:**",
+  "recovered": "``media_download_queue``:"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0015-project-and-package-name.md",
+  "kind": "strong",
+  "current": "**media_fetcher:**",
+  "recovered": "``media_fetcher``:"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0016-component-packages-and-flat-layout.md",
+  "kind": "strong",
+  "current": "**Los job events viven en jobs/**",
+  "recovered": "**Los job events viven en** ``jobs/``"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0016-component-packages-and-flat-layout.md",
+  "kind": "strong",
+  "current": "**Paquete en la raíz del proyecto, sin src/:**",
+  "recovered": "**Paquete en la raíz del proyecto, sin** ``src/``:"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0018-ffmpeg-build-selection.md",
+  "kind": "strong",
+  "current": "**Contenido de vendor/ffmpeg/<version>-win64-lgpl-shared/:**",
+  "recovered": "**Contenido de** ``vendor/ffmpeg/<version>-win64-lgpl-shared/``:"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0018-ffmpeg-build-selection.md",
+  "kind": "strong",
+  "current": "**Git LFS solo para bin/:**",
+  "recovered": "**Git LFS solo para** ``bin/``:"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0029-process-tree-termination-on-windows.md",
+  "kind": "strong",
+  "current": "**Si run muere, los workers también quedan vivos.**",
+  "recovered": "**Si** ``run`` **muere, los workers también quedan vivos.**"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0029-process-tree-termination-on-windows.md",
+  "kind": "strong",
+  "current": "**Ctrl+C llega a todo el grupo de consola.**",
+  "recovered": "``Ctrl+C`` **llega a todo el grupo de consola.**"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0029-process-tree-termination-on-windows.md",
+  "kind": "strong",
+  "current": "**Un Job Object por worker con KILL_ON_JOB_CLOSE como WindowsProcessTreeTerminator, y grupos de procesos como implementación POSIX para ejecutar las pruebas del contrato en cualquier sistema.**",
+  "recovered": "**Un Job Object por worker con** ``KILL_ON_JOB_CLOSE`` **como** ``WindowsProcessTreeTerminator``\\ **, y grupos de procesos como implementación POSIX para ejecutar las pruebas del contrato en cualquier sistema.**"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0029-process-tree-termination-on-windows.md",
+  "kind": "em",
+  "current": "*la terminación forzada no deja procesos huérfanos aunque el proceso de run muera*",
+  "recovered": "*la terminación forzada no deja procesos huérfanos aunque el proceso de* ``run`` *muera*"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0029-process-tree-termination-on-windows.md",
+  "kind": "strong",
+  "current": "**WindowsProcessTreeTerminator**",
+  "recovered": "``WindowsProcessTreeTerminator``"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0029-process-tree-termination-on-windows.md",
+  "kind": "strong",
+  "current": "**PosixProcessTreeTerminator**",
+  "recovered": "``PosixProcessTreeTerminator``"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0029-process-tree-termination-on-windows.md",
+  "kind": "strong",
+  "current": "**terminate_worker_running(job_id)**",
+  "recovered": "``terminate_worker_running(job_id)``"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0029-process-tree-termination-on-windows.md",
+  "kind": "strong",
+  "current": "**Resultado parcial (T42, t42-candidate-1, 2026-11-25):**",
+  "recovered": "**Resultado parcial (T42,** ``t42-candidate-1``\\ **, 2026-11-25):**"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0029-process-tree-termination-on-windows.md",
+  "kind": "strong",
+  "current": "**Repetido con el experimento corregido (commit f3e041a, 2026-11-25): las 13 filas coinciden con lo esperado; criterio cumplido.**",
+  "recovered": "**Repetido con el experimento corregido (commit** ``f3e041a``\\ **, 2026-11-25): las 13 filas coinciden con lo esperado; criterio cumplido.**"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0029-process-tree-termination-on-windows.md",
+  "kind": "strong",
+  "current": "**WindowsProcessTreeTerminator con un Job Object por worker (ctypes, KILL_ON_JOB_CLOSE, TerminateJobObject), sin dependencias nuevas, y PosixProcessTreeTerminator con grupos de procesos para las pruebas en cualquier sistema.**",
+  "recovered": "``WindowsProcessTreeTerminator`` **con un Job Object por worker (**\\ ``ctypes``, ``KILL_ON_JOB_CLOSE``, ``TerminateJobObject``\\ **), sin dependencias nuevas, y** ``PosixProcessTreeTerminator`` **con grupos de procesos para las pruebas en cualquier sistema.**"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0030-final-file-ownership-claims.md",
+  "kind": "strong",
+  "current": "**Reclamación junto al archivo final (<final>.claim):**",
+  "recovered": "**Reclamación junto al archivo final (**\\ ``<final>.claim``):"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0030-final-file-ownership-claims.md",
+  "kind": "strong",
+  "current": "**Reclamación en download_directory/.partial:**",
+  "recovered": "**Reclamación en** ``download_directory/.partial``:"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0030-final-file-ownership-claims.md",
+  "kind": "strong",
+  "current": "**nopostoverwrites=True y -\\-no-overwrites:**",
+  "recovered": "``nopostoverwrites=True`` **y** ``--no-overwrites``:"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0031-site-waits-and-network-waits.md",
+  "kind": "strong",
+  "current": "**JobDeferred(defer_reason, site_key, host, message)**",
+  "recovered": "``JobDeferred(defer_reason, site_key, host, message)``"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0031-site-waits-and-network-waits.md",
+  "kind": "strong",
+  "current": "**JobDeferred devuelve el job a PENDING**",
+  "recovered": "``JobDeferred`` **devuelve el job a** ``PENDING``"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0031-site-waits-and-network-waits.md",
+  "kind": "strong",
+  "current": "**Sitio de un job (site_key):**",
+  "recovered": "**Sitio de un job (**\\ ``site_key``):"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0031-site-waits-and-network-waits.md",
+  "kind": "strong",
+  "current": "**La planificación es del proceso de run.**",
+  "recovered": "**La planificación es del proceso de** ``run``."
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0031-site-waits-and-network-waits.md",
+  "kind": "strong",
+  "current": "**Repetir con -\\-cookies-from-browser al ver el error,**",
+  "recovered": "**Repetir con** ``--cookies-from-browser`` **al ver el error,**"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0031-site-waits-and-network-waits.md",
+  "kind": "strong",
+  "current": "**Ritmo con sleep_interval de yt-dlp en el worker:**",
+  "recovered": "**Ritmo con** ``sleep_interval`` **de yt-dlp en el worker:**"
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0034-single-coordinator-and-isolated-execution.md",
+  "kind": "strong",
+  "current": "**Sin asyncio.**",
+  "recovered": "**Sin** ``asyncio``."
+ },
+ {
+  "batch": "5c38f45",
+  "path": "doc/architecture/decisions/adr-0034-single-coordinator-and-isolated-execution.md",
+  "kind": "strong",
+  "current": "**El nombre workers se conserva.**",
+  "recovered": "**El nombre** ``workers`` **se conserva.**"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/failure-conditions.md",
+  "kind": "strong",
+  "current": "**UNKNOWN**",
+  "recovered": "``UNKNOWN``"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/failure-conditions.md",
+  "kind": "strong",
+  "current": "**UNKNOWN**",
+  "recovered": "``UNKNOWN``"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/functional-requirements.md",
+  "kind": "strong",
+  "current": "**sin opciones, COMPLETED y CANCELLED**",
+  "recovered": "**sin opciones,** ``COMPLETED`` **y** ``CANCELLED``"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/requirements-analysis.md",
+  "kind": "strong",
+  "current": "**Conflicto de nombre al descargar (NewPipe, DownloadDialog):**",
+  "recovered": "**Conflicto de nombre al descargar (NewPipe,** ``DownloadDialog``):"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/requirements-analysis.md",
+  "kind": "strong",
+  "current": "**Recuperación de una URL caducada (NewPipe, DownloadMissionRecover):**",
+  "recovered": "**Recuperación de una URL caducada (NewPipe,** ``DownloadMissionRecover``):"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/requirements-analysis.md",
+  "kind": "strong",
+  "current": "**Observación de una fuente (YTDLnis, ObserveSourceWorker):**",
+  "recovered": "**Observación de una fuente (YTDLnis,** ``ObserveSourceWorker``):"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/requirements-analysis.md",
+  "kind": "strong",
+  "current": "**Duplicados al encolar (YTDLnis, DownloadQueueUtil):**",
+  "recovered": "**Duplicados al encolar (YTDLnis,** ``DownloadQueueUtil``):"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/requirements-analysis.md",
+  "kind": "strong",
+  "current": "**Comprobación de actualizaciones (NewPipe, NewVersionWorker):**",
+  "recovered": "**Comprobación de actualizaciones (NewPipe,** ``NewVersionWorker``):"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/requirements-analysis.md",
+  "kind": "strong",
+  "current": "**Modo privado (YTDLnis DownloadWorker; Seal DownloadUtil):**",
+  "recovered": "**Modo privado (YTDLnis** ``DownloadWorker``\\ **; Seal** ``DownloadUtil``):"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/requirements-analysis.md",
+  "kind": "strong",
+  "current": "**Acción al terminar la cola (Open Video Downloader, modules/DoneAction.js de la versión Electron):**",
+  "recovered": "**Acción al terminar la cola (Open Video Downloader,** ``modules/DoneAction.js`` **de la versión Electron):**"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/requirements-analysis.md",
+  "kind": "strong",
+  "current": "**Perfil de distribución (VoiceStudio, config/distributions.mjs):**",
+  "recovered": "**Perfil de distribución (VoiceStudio,** ``config/distributions.mjs``):"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/requirements-analysis.md",
+  "kind": "strong",
+  "current": "**Envío por prioridad (VidBee, scheduler.ts):**",
+  "recovered": "**Envío por prioridad (VidBee,** ``scheduler.ts``):"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/requirements-analysis.md",
+  "kind": "em",
+  "current": "*Contrato de la API nativa (hecho, L2, native-api.md):*",
+  "recovered": "*Contrato de la API nativa (hecho, L2,* ``native-api.md``):"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/requirements-analysis.md",
+  "kind": "em",
+  "current": "*Arquitectura (hecho, L2, architecture.md):*",
+  "recovered": "*Arquitectura (hecho, L2,* ``architecture.md``):"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/requirements-analysis.md",
+  "kind": "em",
+  "current": "*Hardware (hecho, L2, hardware.md):*",
+  "recovered": "*Hardware (hecho, L2,* ``hardware.md``):"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/requirements-analysis.md",
+  "kind": "em",
+  "current": "*Biblioteca (hecho, L2, library.md):*",
+  "recovered": "*Biblioteca (hecho, L2,* ``library.md``):"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/requirements-analysis.md",
+  "kind": "em",
+  "current": "*Funcionamiento (declaración, how-it-works.md):*",
+  "recovered": "*Funcionamiento (declaración,* ``how-it-works.md``):"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/requirements-analysis.md",
+  "kind": "em",
+  "current": "*Estrategia de pruebas (hecho, L2, TESTING.md y tests/):*",
+  "recovered": "*Estrategia de pruebas (hecho, L2,* ``TESTING.md`` *y* ``tests/``):"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/requirements-analysis.md",
+  "kind": "strong",
+  "current": "**Qué guarda hoy el producto (hecho, L4, código de main):**",
+  "recovered": "**Qué guarda hoy el producto (hecho, L4, código de** ``main``):"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-01-install-and-verify-environment.md",
+  "kind": "strong",
+  "current": "**A4. ffmpeg desde PATH**",
+  "recovered": "**A4. ffmpeg desde** ``PATH``"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-02-enqueue-media.md",
+  "kind": "strong",
+  "current": "**A2. run en ejecución en otra terminal**",
+  "recovered": "**A2.** ``run`` **en ejecución en otra terminal**"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-02-enqueue-media.md",
+  "kind": "strong",
+  "current": "**A3. Base de datos bloqueada más allá de busy_timeout**",
+  "recovered": "**A3. Base de datos bloqueada más allá de** ``busy_timeout``"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-03-download-single-media.md",
+  "kind": "strong",
+  "current": "**A5. -\\-keep-waiting**",
+  "recovered": "**A5.** ``--keep-waiting``"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-03-download-single-media.md",
+  "kind": "strong",
+  "current": "**A9. Ctrl+C**",
+  "recovered": "**A9.** ``Ctrl+C``"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-03-download-single-media.md",
+  "kind": "strong",
+  "current": "**A10. Otro programa retiene la base de datos más allá de busy_timeout**",
+  "recovered": "**A10. Otro programa retiene la base de datos más allá de** ``busy_timeout``"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-04-expand-playlist.md",
+  "kind": "strong",
+  "current": "**A4. Contenido multi_video**",
+  "recovered": "**A4. Contenido** ``multi_video``"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-05-cancel-job.md",
+  "kind": "strong",
+  "current": "**A1. Job PENDING**",
+  "recovered": "**A1. Job** ``PENDING``"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-05-cancel-job.md",
+  "kind": "strong",
+  "current": "**A2. Sin confirmación en cancellation_grace_seconds**",
+  "recovered": "**A2. Sin confirmación en** ``cancellation_grace_seconds``"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-05-cancel-job.md",
+  "kind": "strong",
+  "current": "**A5. run no está en ejecución**",
+  "recovered": "**A5.** ``run`` **no está en ejecución**"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-05-cancel-job.md",
+  "kind": "strong",
+  "current": "**A6. Ctrl+C durante run (interrupción, no cancelación):**",
+  "recovered": "**A6.** ``Ctrl+C`` **durante** ``run`` **(interrupción, no cancelación):**"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-05-cancel-job.md",
+  "kind": "strong",
+  "current": "**A8. Job CANCELLATION_REQUESTED**",
+  "recovered": "**A8. Job** ``CANCELLATION_REQUESTED``"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-05-cancel-job.md",
+  "kind": "strong",
+  "current": "**E2. Base de datos bloqueada más allá de busy_timeout**",
+  "recovered": "**E2. Base de datos bloqueada más allá de** ``busy_timeout``"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-06-recover-and-resume-queue.md",
+  "kind": "strong",
+  "current": "**A4. El cierre ocurrió después de mover el archivo final y antes de registrar JobCompleted**",
+  "recovered": "**A4. El cierre ocurrió después de mover el archivo final y antes de registrar** ``JobCompleted``"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-06-recover-and-resume-queue.md",
+  "kind": "strong",
+  "current": "**A5. La interrupción fue un Ctrl+C**",
+  "recovered": "**A5. La interrupción fue un** ``Ctrl+C``"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-06-recover-and-resume-queue.md",
+  "kind": "strong",
+  "current": "**A9. Un job COMPLETED cuyo archivo final ya no existe**",
+  "recovered": "**A9. Un job** ``COMPLETED`` **cuyo archivo final ya no existe**"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-07-retry-job.md",
+  "kind": "strong",
+  "current": "**A1. -\\-all-failed**",
+  "recovered": "**A1.** ``--all-failed``"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-07-retry-job.md",
+  "kind": "strong",
+  "current": "**A5. run no está en ejecución**",
+  "recovered": "**A5.** ``run`` **no está en ejecución**"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-07-retry-job.md",
+  "kind": "strong",
+  "current": "**E1. Sin ids ni -\\-all-failed:**",
+  "recovered": "**E1. Sin ids ni** ``--all-failed``:"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-07-retry-job.md",
+  "kind": "strong",
+  "current": "**E3. Base de datos ocupada más allá de busy_timeout**",
+  "recovered": "**E3. Base de datos ocupada más allá de** ``busy_timeout``"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-08-list-jobs.md",
+  "kind": "strong",
+  "current": "**A2. -\\-parent**",
+  "recovered": "**A2.** ``--parent``"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-08-list-jobs.md",
+  "kind": "strong",
+  "current": "**A3. run escribe a la vez en otra terminal**",
+  "recovered": "**A3.** ``run`` **escribe a la vez en otra terminal**"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-08-list-jobs.md",
+  "kind": "strong",
+  "current": "**E2. -\\-parent de un job inexistente:**",
+  "recovered": "**E2.** ``--parent`` **de un job inexistente:**"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-10-purge-finished-jobs.md",
+  "kind": "strong",
+  "current": "**sin opciones, COMPLETED y CANCELLED**",
+  "recovered": "**sin opciones,** ``COMPLETED`` **y** ``CANCELLED``"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-10-purge-finished-jobs.md",
+  "kind": "strong",
+  "current": "**A4. run en ejecución en otra terminal**",
+  "recovered": "**A4.** ``run`` **en ejecución en otra terminal**"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-10-purge-finished-jobs.md",
+  "kind": "strong",
+  "current": "**E1. Base de datos ocupada más allá de busy_timeout**",
+  "recovered": "**E1. Base de datos ocupada más allá de** ``busy_timeout``"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-11-preserve-jobs-under-external-conditions.md",
+  "kind": "strong",
+  "current": "**A7. run termina o se cierra con jobs aplazados:**",
+  "recovered": "**A7.** ``run`` **termina o se cierra con jobs aplazados:**"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-14-control-queue-execution.md",
+  "kind": "strong",
+  "current": "**A1. pause -\\-now**",
+  "recovered": "**A1.** ``pause --now``"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-14-control-queue-execution.md",
+  "kind": "strong",
+  "current": "**A2. stop**",
+  "recovered": "**A2.** ``stop``"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-14-control-queue-execution.md",
+  "kind": "strong",
+  "current": "**A3. run no está en ejecución**",
+  "recovered": "**A3.** ``run`` **no está en ejecución**"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-14-control-queue-execution.md",
+  "kind": "strong",
+  "current": "**A4. run con la cola en pausa y sin -\\-keep-waiting:**",
+  "recovered": "**A4.** ``run`` **con la cola en pausa y sin** ``--keep-waiting``:"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-14-control-queue-execution.md",
+  "kind": "strong",
+  "current": "**A5. pause con la cola ya en pausa, o resume sin pausa:**",
+  "recovered": "**A5.** ``pause`` **con la cola ya en pausa, o** ``resume`` **sin pausa:**"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-14-control-queue-execution.md",
+  "kind": "strong",
+  "current": "**A6. list y show durante la pausa**",
+  "recovered": "**A6.** ``list`` **y** ``show`` **durante la pausa**"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-14-control-queue-execution.md",
+  "kind": "strong",
+  "current": "**E1. Base de datos ocupada más allá de busy_timeout:**",
+  "recovered": "**E1. Base de datos ocupada más allá de** ``busy_timeout``:"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-15-inspect-media-before-enqueueing.md",
+  "kind": "strong",
+  "current": "**A3. -\\-format SELECTOR**",
+  "recovered": "**A3.** ``--format SELECTOR``"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-20-manage-application-configuration.md",
+  "kind": "strong",
+  "current": "**A6. Cambio durante run:**",
+  "recovered": "**A6. Cambio durante** ``run``:"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-20-manage-application-configuration.md",
+  "kind": "strong",
+  "current": "**E2. config.toml ilegible:**",
+  "recovered": "**E2.** ``config.toml`` **ilegible:**"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-22-export-and-import-queue.md",
+  "kind": "strong",
+  "current": "**A6. run en ejecución:**",
+  "recovered": "**A6.** ``run`` **en ejecución:**"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-23-back-up-and-restore-queue.md",
+  "kind": "strong",
+  "current": "**A2. Primer run tras restaurar:**",
+  "recovered": "**A2. Primer** ``run`` **tras restaurar:**"
+ },
+ {
+  "batch": "5ec0b9e",
+  "path": "doc/requirements/use-cases/uc-23-back-up-and-restore-queue.md",
+  "kind": "strong",
+  "current": "**E2. run en ejecución durante restore:**",
+  "recovered": "**E2.** ``run`` **en ejecución durante** ``restore``:"
+ }
+]
