@@ -196,3 +196,21 @@ modelo.
   desarrollo y del gobierno son propuestas pendientes de revisión del
   Responsable.
 - Fuera de alcance, entregado en `proposals.md`: P-01 a P-09.
+
+## Hito 7 — Reverificación final (`ea53146`)
+
+- `ea53146` corrige el contexto de ADR-0041: retira un número de casos de uso
+  en la fecha de ADR-0022 que no se había contrastado con la historia y marca
+  como evaluación (no como hecho) el juicio sobre la regla anterior.
+- Siete gates sobre `ea53146`, con P-01 y P-02 aplicadas solo en el árbol de
+  trabajo y la vista regenerada una vez: los siete PASSED (código 0). Después
+  se restauraron con `git checkout --`.
+- Fusión de prueba con `ws/semantic-document-identity` (`git merge-tree`):
+  sin conflictos; `check_links` sobre el árbol fusionado: 0 rotos.
+
+## Frontera
+
+Actividad terminada a falta de lo que tiene otro responsable: integrar P-01 y
+P-02 (necesarias) y decidir P-03 a P-09; revisión del Responsable de los
+criterios de ADR-0041 y de las versiones 1.1 del caso de desarrollo y del
+gobierno.
