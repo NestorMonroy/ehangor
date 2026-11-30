@@ -1,15 +1,20 @@
 """Mide las poblaciones de la 1.4.3 (instrucción, §207 a §209) en un commit.
 
 Cada métrica lleva su población (denominador) y la orden que la obtiene. La
-configuración se extrae con ``git archive`` en un directorio temporal fuera
-del repositorio; los verificadores que se ejecutan son los de esa misma
-configuración (``tools/`` del commit medido), con el intérprete indicado.
+configuración se materializa en un *worktree* desprendido (``git worktree
+add --detach``) dentro de ``--scratch`` y se elimina al terminar; los
+verificadores que se ejecutan son los de esa misma configuración
+(``tools/`` del commit medido), con el intérprete indicado.
 
 Uso, desde cualquier directorio:
 
     python3 -I measure-execution-metrics.py --repo <repo> --base <sha> \
         --rev <sha> --python <venv>/bin/python --output <salida.json> \
-        [--run-gates]
+        [--scratch <directorio>] [--run-gates]
+
+Hasta ``1271fa2`` el árbol se extraía con ``git archive`` y se indexaba en un
+repositorio temporal sin commits (resultados de ``5d15513`` y ``37adc62``); el
+*worktree* desprendido da además commit y rama al registro de ``run_checks``.
 
 Las métricas de estado del repositorio (ramas, worktrees, stashes) no son
 propiedad de un commit: se miden en el momento de la ejecución y se marcan
@@ -23,11 +28,9 @@ import os
 import re
 import subprocess
 import sys
-import tarfile
 import tempfile
 from collections import Counter
 from datetime import UTC, datetime
-from io import BytesIO
 from pathlib import Path
 
 VIEW = "doc/engineering/document-disposition.rst"
@@ -70,22 +73,18 @@ def metric(value, population: str, command: str, note: str = "") -> dict:
     return entry
 
 
-def extract(repo: Path, rev: str, target: Path) -> None:
-    """Extrae el árbol de un commit e indexa sus archivos sin commit."""
-    archive = subprocess.run(
-        ["git", "-C", str(repo), "archive", rev],
+def materialize(repo: Path, rev: str, target: Path) -> None:
+    """Crea un worktree desprendido del commit en ``target``."""
+    git(repo, "worktree", "add", "--detach", "--quiet", str(target), rev)
+
+
+def dispose(repo: Path, target: Path) -> None:
+    """Elimina el worktree desprendido y su registro."""
+    subprocess.run(
+        ["git", "-C", str(repo), "worktree", "remove", "--force", str(target)],
         capture_output=True,
-        check=True,
-    ).stdout
-    with tarfile.open(fileobj=BytesIO(archive)) as tar:
-        tar.extractall(target, filter="data")
-    # Los verificadores de documentación listan archivos con git ls-files: un
-    # índice con todos los archivos extraídos (-f, también los que .gitignore
-    # ignoraría) reproduce la población versionada del commit sin worktree.
-    for command in (["init", "-q"], ["add", "-A", "-f"]):
-        subprocess.run(
-            ["git", "-C", str(target), *command], check=True, capture_output=True
-        )
+    )
+    subprocess.run(["git", "-C", str(repo), "worktree", "prune"], capture_output=True)
 
 
 def configuration(repo: Path, base: str, rev: str) -> dict:
@@ -216,7 +215,7 @@ def manifests(tree: Path) -> list[dict]:
     return found
 
 
-def knowledge(tree: Path) -> dict:
+def knowledge(tree: Path, python: str) -> dict:
     """Métricas de conocimiento preservado del Persistent Agent Workspace."""
     workspace = tree / ".agents" / "workspace"
     result = {}
@@ -255,6 +254,7 @@ def knowledge(tree: Path) -> dict:
         "json: claves activity, objective, provenance, reproduction, limitations, "
         "target_authorities, integration, disposition",
     )
+    result["workspace_verifier"] = workspace_verifier(tree, python, folders)
     inventory = workspace / "recovery-inventory" / "inventory.tsv"
     if inventory.exists():
         with inventory.open(newline="") as handle:
@@ -308,6 +308,45 @@ def knowledge(tree: Path) -> dict:
             None, "verification.json", "—", "No existe en esta configuración"
         )
     return result
+
+
+def workspace_verifier(tree: Path, python: str, folders: list[Path]) -> dict:
+    """Carpetas que pasan ``check_agent_workspace --git`` del propio commit."""
+    if not (tree / "tools/governance/check_agent_workspace.py").exists():
+        return metric(
+            None,
+            "carpetas de .agents/workspace/ frente a check_agent_workspace --git",
+            "—",
+            "El verificador no existe en esta configuración",
+        )
+    run = subprocess.run(
+        [python, "-m", "tools.governance.check_agent_workspace", "--git"],
+        cwd=tree,
+        capture_output=True,
+        text=True,
+    )
+    lines = run.stdout.strip().splitlines()
+    names = {p.name for p in folders}
+    failing = sorted(
+        {
+            line.split(":", 1)[0]
+            for line in lines
+            if ":" in line
+            and line.split(":", 1)[0] in names
+            and "undeclared file" not in line
+        }
+    )
+    return metric(
+        {
+            "exit": run.returncode,
+            "summary": lines[-1] if lines else "",
+            "folders": len(folders),
+            "passing": len(folders) - len(failing),
+            "failing": failing,
+        },
+        "carpetas de .agents/workspace/ comprobadas por el verificador del commit",
+        "python -m tools.governance.check_agent_workspace --git",
+    )
 
 
 def agents(tree: Path) -> dict:
@@ -509,7 +548,13 @@ def compliance(tree: Path, python: str) -> dict:
     }
 
 
-def quality(tree: Path, python: str, run_gates: bool, scratch: Path) -> dict:
+def quality(
+    tree: Path,
+    python: str,
+    run_gates: bool,
+    scratch: Path,
+    audit_range: tuple[Path, str],
+) -> dict:
     """Pruebas, hallazgos de auditoría y, si se pide, las siete verificaciones."""
     environment = {
         **os.environ,
@@ -535,13 +580,7 @@ def quality(tree: Path, python: str, run_gates: bool, scratch: Path) -> dict:
             "python -m pytest --collect-only -q",
         )
     }
-    register = (tree / "doc/project-management/execution-register.rst").read_text()
-    result["audit_findings_qa143"] = metric(
-        len(set(re.findall(r"QA143-\d+", register))),
-        "identificadores QA143-NN distintos en execution-register.rst",
-        "re.findall(r'QA143-\\d+', execution-register.rst)",
-        "Hallazgos de auditoría independiente de la 1.4.3 registrados",
-    )
+    result["independent_audits"] = independent_audits(tree, *audit_range)
     if run_gates:
         record = scratch / "checks.json"
         run = subprocess.run(
@@ -557,11 +596,55 @@ def quality(tree: Path, python: str, run_gates: bool, scratch: Path) -> dict:
             "siete verificaciones de tools.verification.run_checks "
             "sobre el árbol extraído",
             "python -m tools.verification.run_checks --record <salida>",
-            "Árbol extraído con git archive e indexado en un repositorio "
-            "temporal sin commits: el registro no da commit ni rama del "
-            "repositorio medido",
+            "Worktree desprendido del commit medido",
         )
     return result
+
+
+AUDIT_FINDING = re.compile(r"^### (A[CPST]-\d+)\b", re.M)
+DISPOSITION_ROW = re.compile(
+    r"^\| *(A[CPST]-\d+)[^|]*\|(?:[^|]*\|)? *"
+    r"(CORRECTED|PARTIALLY_CORRECTED|NOT_CORRECTED|REJECTED)\b",
+    re.M,
+)
+
+
+def independent_audits(tree: Path, repo: Path, base: str) -> dict:
+    """Auditorías de la ejecución, sus hallazgos y las disposiciones registradas."""
+    folder = tree / ".agents/workspace/independent-audit/findings"
+    audits = {}
+    for path in sorted(folder.glob("audit-*-*.md")) if folder.exists() else []:
+        audited = path.stem.rsplit("-", 1)[-1]
+        inside = (
+            subprocess.run(
+                ["git", "-C", str(repo), "merge-base", "--is-ancestor", base, audited],
+                capture_output=True,
+            ).returncode
+            == 0
+            and audited != base[: len(audited)]
+        )
+        if inside:
+            audits[path.name] = sorted(set(AUDIT_FINDING.findall(path.read_text())))
+    findings = {f for ids in audits.values() for f in ids}
+    dispositions: dict[str, str] = {}
+    for path in sorted((tree / ".agents/workspace").glob("*/findings/*.md")):
+        for finding, value in DISPOSITION_ROW.findall(path.read_text()):
+            if finding in findings:
+                dispositions[finding] = value
+    return metric(
+        {
+            "audits": {name: len(ids) for name, ids in audits.items()},
+            "findings": len(findings),
+            "dispositions": dict(sorted(Counter(dispositions.values()).items())),
+            "without_disposition_row": sorted(findings - set(dispositions)),
+        },
+        f"informes audit-<tipo>-<sha>.md de independent-audit/findings/ con <sha> "
+        f"posterior a {base[:7]}; hallazgos '### Ax-NN'; filas de disposición "
+        "'| Ax-NN … | ESTADO' en findings/*.md del workspace",
+        "regex sobre los informes y las tablas de disposición",
+        "Una disposición registrada fuera de una tabla de findings/ (p. ej. en el "
+        "registro de ejecuciones) no se cuenta",
+    )
 
 
 def main() -> int:
@@ -573,29 +656,48 @@ def main() -> int:
     parser.add_argument("--python", required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--run-gates", action="store_true")
+    parser.add_argument("--scratch", type=Path, default=None)
     arguments = parser.parse_args()
     repo = arguments.repo.resolve()
+    # Ruta absoluta sin resolver enlaces: el intérprete de un entorno virtual es
+    # un enlace y resolverlo saldría del entorno; los verificadores se ejecutan
+    # con cwd en el worktree, donde una ruta relativa no existe.
+    arguments.python = os.path.abspath(arguments.python)
     rev = git(repo, "rev-parse", arguments.rev).strip()
     base = git(repo, "rev-parse", arguments.base).strip()
-    with tempfile.TemporaryDirectory(prefix="metrics-") as scratch:
+    state = repository_state(repo)
+    if arguments.scratch:
+        arguments.scratch.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(
+        prefix="metrics-", dir=arguments.scratch
+    ) as scratch:
         tree = Path(scratch) / "tree"
-        tree.mkdir()
-        extract(repo, rev, tree)
-        result = {
-            "rev": rev,
-            "base": base,
-            "measured_at": datetime.now(UTC).isoformat(timespec="seconds"),
-            "configuration": configuration(repo, base, rev),
-            "repository_state": repository_state(repo),
-            "knowledge": knowledge(tree),
-            "agents": agents(tree),
-            "architecture": architecture(tree, repo, base, rev),
-            "domain_and_requirements": domain_and_requirements(tree, arguments.python),
-            "compliance": compliance(tree, arguments.python),
-            "quality": quality(
-                tree, arguments.python, arguments.run_gates, Path(scratch)
-            ),
-        }
+        materialize(repo, rev, tree)
+        try:
+            result = {
+                "rev": rev,
+                "base": base,
+                "measured_at": datetime.now(UTC).isoformat(timespec="seconds"),
+                "method": "detached worktree (git worktree add --detach)",
+                "configuration": configuration(repo, base, rev),
+                "repository_state": state,
+                "knowledge": knowledge(tree, arguments.python),
+                "agents": agents(tree),
+                "architecture": architecture(tree, repo, base, rev),
+                "domain_and_requirements": domain_and_requirements(
+                    tree, arguments.python
+                ),
+                "compliance": compliance(tree, arguments.python),
+                "quality": quality(
+                    tree,
+                    arguments.python,
+                    arguments.run_gates,
+                    Path(scratch),
+                    (repo, base),
+                ),
+            }
+        finally:
+            dispose(repo, tree)
     arguments.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
     return 0
 
