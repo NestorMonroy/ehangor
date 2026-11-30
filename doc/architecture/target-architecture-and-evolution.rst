@@ -4,7 +4,9 @@
 Diseño — Parte 3: arquitectura objetivo, contratos públicos y evolución multiplataforma
 =======================================================================================
 
-:Estado: Analysis and Design cerrado (instrucciones 2.3.0 y 2.4.0; la 2.4.0 añade la cualificación de la arquitectura de ejecución, §16; la 2.5.0, la reconciliación con el descubrimiento funcional, §17, y los candidatos UC-29 a UC-32 en §12 y §13; la 2.6.0 acepta esos candidatos y añade el procesamiento, los resultados derivados y la frontera comercial, §18). Es diseño, no implementación: ningún componente marcado *propuesto* existe en el código.
+:Estado: análisis y diseño del alcance heredado del descargador (predecesor ``queued-media-downloader``, instrucciones 2.3.0 a 2.7.0), cerrado en su configuración: commit de partida ``b4ac64a`` y población de casos de uso de cada instrucción (26 aceptados en la 2.3.0; 38 al cerrar la 2.7.0). **No es el cierre del análisis y diseño de ehangor.** Los estados de sus elementos son los de la :ref:`clasificación de la arquitectura <architecture-architecture-classification-2-conocimiento-arquitectonico-clasificado>`; la nota de reclasificación está a continuación de los metadatos.
+:Estado histórico: texto original, conservado sin cambios: «Analysis and Design cerrado (instrucciones 2.3.0 y 2.4.0; la 2.4.0 añade la cualificación de la arquitectura de ejecución, §16; la 2.5.0, la reconciliación con el descubrimiento funcional, §17, y los candidatos UC-29 a UC-32 en §12 y §13; la 2.6.0 acepta esos candidatos y añade el procesamiento, los resultados derivados y la frontera comercial, §18). Es diseño, no implementación: ningún componente marcado *propuesto* existe en el código.»
+:Reclasificación: instrucción ehangor 1.4.3 (§141), 2026-11-30; texto anterior en el campo «Estado histórico» y en el historial de Git del documento
 :Fecha: 2026-11-26
 :Base:
 
@@ -13,6 +15,37 @@ Diseño — Parte 3: arquitectura objetivo, contratos públicos y evolución mul
    - :doc:`análisis de requisitos </requirements/requirements-analysis>`: decisiones D-1 a D-21 y contratos de §13;
    - :doc:`ADR-0032 </architecture/decisions/adr-0032-reusable-engine-and-platform-capabilities>` y :doc:`ADR-0033 </architecture/decisions/adr-0033-output-identity-and-storage-references>`.
 :Commit de partida: ``b4ac64a``.
+
+**Nota de reclasificación (1.4.3, §141).** La declaración «Analysis and Design cerrado» procede del predecesor: el documento llegó a ehangor con la importación de ``queued-media-downloader`` (commit ``fd20093``; :doc:`inventario del predecesor </project-management/succession/predecessor-inventory>`). Su alcance es el del descargador heredado en la configuración en que se hizo: el código de ``b4ac64a``, la población de casos de uso aceptada en cada instrucción (26 en la 2.3.0, 30 en la 2.6.0 y 38 en la 2.7.0). No cierra el análisis ni el diseño de todo ehangor (:doc:`visión </product/vision>`). Población vigente, comprobada el 2026-11-30 en el :doc:`modelo de casos de uso </requirements/use-case-model>` y con ``tools.requirements.check_requirements_model``: 43 identificadores, 38 aceptados, 3 candidatos (UC-41 a UC-43) y 2 retirados (UC-12, UC-13); 41 especificaciones. Las menciones de «26 casos de uso» de este documento son de la población de la 2.3.0 y se conservan como texto histórico, con una nota donde se usan como título. Los estados de los elementos son los de la :ref:`clasificación de la arquitectura <architecture-architecture-classification-2-conocimiento-arquitectonico-clasificado>`, no la declaración de cierre:
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Contenido de este documento
+     - Estado en la clasificación
+     - Fila de la clasificación
+   * - Inventario y grafo de dependencias verificados (§2)
+     - ``IMPLEMENTED``
+     - API pública por componente y grafo de dependencias por niveles (ADR-0017)
+   * - Contratos públicos y separación del ensamblaje (§4, §5)
+     - ``ACCEPTED_DIRECTION`` / ``PROPOSED``
+     - Motor reutilizable (ADR-0032); núcleo compartido y contratos públicos (§4 de la clasificación)
+   * - Identidad y ubicación de los outputs (§6.1, §16.16)
+     - ``PROPOSED`` (cualificada)
+     - Identidad de los outputs separada de su ubicación (ADR-0033)
+   * - Arquitectura objetivo y estrategia de evolución (§10, §11)
+     - ``PROPOSED``
+     - Arquitectura objetivo (vista lógica, ejecución, persistencia, integración, interfaces)
+   * - Arquitectura de ejecución (§16)
+     - ``PROPOSED`` (recomendada con evidencia); pool de procesos ``QUALIFIED`` en Linux
+     - Coordinación única con ejecución intercambiable (ADR-0034); pool fijo de workers en procesos (ADR-0008)
+   * - Resultados derivados y frontera comercial (§18)
+     - ``ACCEPTED_DIRECTION``
+     - Resultados derivados (ADR-0035); frontera comercial (ADR-0036)
+   * - GUI de Windows, Android e iOS (§7, §13)
+     - ``DEFERRED``
+     - GUI de Windows, Android, iOS
 
 **Evidencia.** Cada conclusión indica su nivel:
 
@@ -45,6 +78,8 @@ Diseño — Parte 3: arquitectura objetivo, contratos públicos y evolución mul
 - Más adelante habrá una GUI para Windows y aplicaciones para Android e iOS. Son drivers de arquitectura, no trabajo autorizado.
 
 - El modelo de requisitos es único: 26 casos de uso, sin variantes por plataforma.
+
+  *Reclasificación (1.4.3, §141):* 26 era la población aceptada en la 2.3.0; hoy el modelo único tiene 43 identificadores y 38 casos de uso aceptados (nota de reclasificación, arriba).
 
 ----
 
@@ -642,6 +677,8 @@ La CLI será el primer consumidor de estas representaciones: ``list --json``, ``
 
 5.1 Operaciones necesarias para los 26 casos de uso
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+*Reclasificación (1.4.3, §141):* título histórico. La tabla cubre la población aceptada en la 2.3.0 (UC-01 a UC-28 sin los retirados UC-12 y UC-13); UC-29 a UC-43 no figuran en ella: su realización está en el §12 y su diseño en los §17 y §18.
 
 .. list-table::
    :header-rows: 1
@@ -2442,6 +2479,8 @@ Ningún componente se clasifica **Replace**: no hay ninguna incompatibilidad dem
 
 12. Realización de los 26 casos de uso
 --------------------------------------
+
+*Reclasificación (1.4.3, §141):* título histórico, de la población de la 2.3.0. La tabla tiene una fila por cada caso de uso aceptado o candidato (41: 38 aceptados y 3 candidatos), como comprueba ``tools.requirements.check_requirements_model``.
 
 La tabla incluye UC-29 a UC-32 (aceptados en la 2.6.0, §17), UC-33 a UC-40 (aceptados en la 2.7.0; «Condicionado» cuando su realización depende de la cualificación de motores y modelos) y los candidatos UC-41 a UC-43; la columna de unidad indica el horizonte de la hoja de ruta cuando no hay unidad de E3 (diseño en §18).
 

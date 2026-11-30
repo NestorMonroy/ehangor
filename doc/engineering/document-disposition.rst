@@ -1713,10 +1713,10 @@ Archivos: **308**.
      - Diseño — Parte 3: arquitectura objetivo, contratos públicos y evolución multiplataforma
      - Canónica
      - reStructuredText
-     - Analysis and Design cerrado (instrucciones 2.3.0 y 2.4.0; la 2.4.0 añade la cualificación …
+     - Análisis y diseño del alcance heredado del descargador, cerrado en su configuración (b4ac64a; 26 casos de uso en la 2.3.0, 38 en la 2.7.0); no es el cierre de ehangor (reclasificado en la 1.4.3, §141). Texto anterior: «Analysis and Design cerrado (instrucciones 2.3.0 y 2.4.0; …»
      - —
      - 12
-     - 12
+     - 15
      - ``RENAME``
      - ``doc/architecture/target-architecture-and-evolution.rst``
      - ``CONVERTED``
@@ -2499,7 +2499,7 @@ Archivos: **308**.
      - reStructuredText
      - No declarado en la cabecera
      - ``.agents/context/common.md``
-     - 13
+     - 14
      - 10
      - ``MOVE``
      - ``doc/product/vision.rst``
@@ -2751,7 +2751,7 @@ Archivos: **308**.
      - reStructuredText
      - Registro histórico de la 1.0.0 (generador retirado en la 1.3.0)
      - —
-     - 6
+     - 7
      - 0
      - ``MOVE``
      - ``doc/project-management/succession/predecessor-inventory.rst``
@@ -3689,7 +3689,7 @@ Archivos: **308**.
      - reStructuredText
      - No declarado en la cabecera
      - ``tests/tools/requirements/fixtures/rst/README.md``, ``tests/tools/requirements/test_check_requirements_model.py``
-     - 14
+     - 15
      - 49
      - ``MOVE``
      - ``doc/requirements/use-case-model.rst``
