@@ -1118,7 +1118,7 @@ Criterio de lectura de las autoridades vigentes: una **revisión** (DC-27) es ot
      - Atributo de identidad (preservado)
    * - Reconstrucción de un índice de búsqueda
      - Técnico: ni revisión ni resultado del Usuario; el índice sigue a la revisión vigente
-     - §2.6 (Semantic Index); OGAM borra todos los vectores al cambiar el codificador y reindexa después (hallazgo O-04 del agente ``retrieval``)
+     - §2.6 (Semantic Index); OGAM borra todos los vectores al cambiar el codificador y reindexa después (:doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, §5 y SR-03)
      - Técnico
    * - Conservación de antecedentes
      - Qué revisiones anteriores se conservan
@@ -2480,7 +2480,7 @@ El texto exacto de Q9 a Q17 se copia de la tabla anterior, que no cambia; Q18 es
    * - Evidencia existente
      - DC-10 (identidad: job más clave del resultado); BR-29 (resultado de un job); IN-03, IN-04 (la propiedad exige que el job registre el archivo); VoiceBlueprintPro: historial de transcripciones independientes sin referencia al medio, contraejemplo de procedencia (:doc:`capacidades </analysis/capabilities>`, §14.1)
    * - Evidencia nueva (1.4.2)
-     - OGAM identifica cada documento importado por el SHA-256 del archivo copiado y rechaza duplicados, sin job (hallazgo O-08 del agente ``retrieval``): prueba que (b) es realizable, no que ehangor lo necesite
+     - OGAM identifica cada documento importado por el SHA-256 del archivo copiado y rechaza duplicados, sin job (:doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, §3 filas «Importación» e «Identidad de documentos»): prueba que (b) es realizable, no que ehangor lo necesite
    * - Restricciones
      - IN-05 (procedencia); IN-04 y BR-31: importar no da la propiedad del archivo original del Usuario (inferencia: haría falta una copia, BR-52)
    * - Consecuencias
@@ -2558,7 +2558,7 @@ El texto exacto de Q9 a Q17 se copia de la tabla anterior, que no cambia; Q18 es
    * - Evidencia existente
      - BR-55 (4) («ninguna modificación lo invalidó»); BR-53 (D-22: reemplazo solo por petición explícita); IN-14 (candidata); VBP-08 (contador, no historial)
    * - Evidencia nueva (1.4.2)
-     - OGAM no tiene revisiones de documentos: un archivo cambiado es otro documento, y al cambiar el codificador borra todos los vectores (hallazgos O-04 y O-08 del agente ``retrieval``): el índice sigue a lo vigente y no guarda historial
+     - OGAM no tiene revisiones de documentos: un archivo cambiado es otro documento, y al cambiar el codificador borra todos los vectores (:doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, §3 fila «Actualización», §5 y SR-03): el índice sigue a lo vigente y no guarda historial
    * - Restricciones
      - IN-05: sin la revisión de la que deriva un resultado conservado se pierde su procedencia exacta (RC-38)
    * - Consecuencias
@@ -2714,7 +2714,7 @@ El texto exacto de Q9 a Q17 se copia de la tabla anterior, que no cambia; Q18 es
    * - Evidencia existente
      - BR-32 (parte portable de la identidad de la petición); §2.10 (portabilidad insuficiente)
    * - Evidencia nueva (1.4.2)
-     - OGAM sincroniza documentos entre equipos emparejados con un identificador de sincronización distinto del local (hallazgo O-08 del agente ``retrieval``): una identidad portable es realizable. Según el agente ``linked-devices``, 5 de los 7 escenarios del §54 de la instrucción 1.4.2 (consultar después, reproducir audio de otro equipo, recuperar lo sincronizado o importado, traducir sin repetir la inferencia fuera de la instalación, conservar transcripciones sin el modelo) dependen de esa identidad
+     - OGAM sincroniza documentos entre equipos emparejados con un identificador de sincronización distinto del local (:doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, §3 filas «Organización por proyectos» y «Privacidad»): una identidad portable es realizable. Según el agente ``linked-devices``, 5 de los 7 escenarios del §54 de la instrucción 1.4.2 (consultar después, reproducir audio de otro equipo, recuperar lo sincronizado o importado, traducir sin repetir la inferencia fuera de la instalación, conservar transcripciones sin el modelo) dependen de esa identidad
    * - Restricciones
      - IN-04: la propiedad local no viaja con la identidad
    * - Consecuencias

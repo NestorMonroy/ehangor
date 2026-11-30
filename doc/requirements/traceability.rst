@@ -2386,7 +2386,7 @@ La clase se lee del texto del §12.2 («Contraste» y «Corresponde a»); no es 
      - Disposición (1.4.2)
    * - ``F-06``
      - ``NEW_CANDIDATE``
-     - OGAM (``25ed01f``): índice de texto completo que responde sin vectores; los fragmentos solo los consume el modelo de conversación (hallazgos O-04, O-06 y O-07 del agente ``retrieval``)
+     - OGAM (``25ed01f``): índice de texto completo que responde sin vectores; los fragmentos solo los consume el modelo de conversación (:doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, §3 filas «Búsqueda» y «Generación de respuestas», §5; SR-03 y SR-04)
      - Localizar no exige generar (capacidades, §15.3)
      - Alcance precisado: la generación de respuestas (RAG) queda fuera de ``F-06``
      - ``NEW_CANDIDATE`` (sin cambio)

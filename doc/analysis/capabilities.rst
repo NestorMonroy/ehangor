@@ -1409,7 +1409,7 @@ Necesidad: NEED-04 («localizar y recuperar el contenido obtenido y los resultad
      - Segmentos que contienen los términos
      - No
      - Satisface la búsqueda por términos, que es el caso base
-     - :doc:`Aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>` (búsqueda exacta sin inferencia); OGAM: índice de texto completo con ``bm25`` que sigue respondiendo mientras faltan vectores (hallazgos O-04 y O-06 del agente ``retrieval``); experimento aislado del mismo agente (X-01, ejecutado): un término exacto devuelve el segmento con su transcripción y su intervalo, sin modelo ni embeddings
+     - :doc:`Aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>` (búsqueda exacta sin inferencia); OGAM: índice de texto completo con ``bm25`` que sigue respondiendo mientras faltan vectores (:doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, §3 fila «Búsqueda», §5 y SR-03); experimento aislado (mismo documento, §9.2 y SR-13, ejecutado): un término exacto devuelve el segmento con su transcripción y su intervalo, sin modelo ni embeddings
    * - Búsqueda por metadatos
      - Contenidos o resultados por título, sitio, fecha, colección, operación
      - No
@@ -1419,12 +1419,12 @@ Necesidad: NEED-04 («localizar y recuperar el contenido obtenido y los resultad
      - Resultados en un idioma
      - No
      - Filtro sobre el atributo *idioma* (modelo conceptual, §2.5); la segmentación del texto por idioma condiciona lo que se encuentra (diacríticos, flexión, escrituras sin espacios): es una condición de la búsqueda, no una tecnología elegida
-     - Atributo existente; experimento aislado del agente ``retrieval`` (hallazgo X-01): sin igualar diacríticos no se encuentra la forma sin tilde, una forma flexionada rusa solo aparece con prefijo y una palabra china de dos caracteres no se encuentra
+     - Atributo existente; experimento aislado de :doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>` (§9.2, SR-13): sin igualar diacríticos no se encuentra la forma sin tilde, una forma flexionada rusa solo aparece con prefijo y una palabra china de dos caracteres no se encuentra
    * - Búsqueda semántica (embeddings)
      - Segmentos con significado parecido aunque cambien las palabras o el idioma
      - Sí (codificador)
      - Complemento cuando la textual no basta; alternativa tecnológica (CAP-AI-12)
-     - R-42 (identidad del codificador); OGAM borra todos los vectores al cambiar de codificador (hallazgo O-04)
+     - R-42 (identidad del codificador); OGAM borra todos los vectores al cambiar de codificador (:doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, §5 y SR-03)
    * - Recuperación de fragmentos
      - El segmento de una revisión
      - No por sí misma
@@ -1439,6 +1439,6 @@ Necesidad: NEED-04 («localizar y recuperar el contenido obtenido y los resultad
      - Una respuesta redactada a partir de los fragmentos
      - Sí (modelo generativo)
      - **Fuera de** ``F-06``: generar una respuesta es otra actividad, sin necesidad ni caso de uso
-     - En OGAM los fragmentos solo los consume el modelo de conversación; no se localizó una búsqueda de pasajes para el usuario sin el modelo (hallazgo O-07)
+     - En OGAM los fragmentos solo los consume el modelo de conversación; no se localizó una búsqueda de pasajes para el usuario sin el modelo (:doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, §3 fila «Generación de respuestas» y SR-04)
 
 **Determinación.** Un fragmento relevante **puede localizarse sin generar una respuesta**: la búsqueda textual sobre los segmentos, con su revisión y su marca temporal, satisface ``F-06``; la semántica es un complemento opcional y la generación (RAG) es otra actividad que necesitaría una necesidad y un caso de uso propios. Buscar devuelve referencias a segmentos existentes; no produce un resultado derivado (inferencia del análisis). El índice es un artefacto técnico que sigue a la revisión vigente (§14.3, *Semantic Index*). ``F-06`` conserva la disposición ``NEW_CANDIDATE`` dentro de C17. **Queda abierto para la 1.5.0** si se busca en la revisión vigente, en todas las conservadas o en una elegida (depende de Q11); un segmento sin marcas de tiempo se encuentra, pero no permite ir al instante (IN-16).
