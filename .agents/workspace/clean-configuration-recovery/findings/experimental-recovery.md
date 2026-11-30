@@ -12,7 +12,7 @@ yt-dlp 2026.11.23 del entorno de `uv sync`).
 |---|---|---|
 | `transcript-full-text-search` | Guion y resultado bruto con SHA-256 registrado en la evidencia publicada; sin dependencias externas | < 1 s |
 | `multilingual-muxing` | ffmpeg 6.1.1-3ubuntu5 disponible, la misma versión registrada | 19 s |
-| `integration-consistency` (sonda sintética y línea de integración de la 1.4.2) | Sonda de un verificador del proceso; los commits de la línea están en la historia | 5–7 min la sonda; ≈1–2 min por commit la línea |
+| `integration-consistency` (sonda sintética y línea de integración de la 1.4.2) | Sonda de un verificador del proceso; los commits de la línea están en la historia | 5–7 min la sonda; 30 min la línea (26 commits) |
 
 Descartados por proporcionalidad: los de ASR e inferencia (`asr-cpu-comparison`,
 `qwen3-asr-transcription`, `whisper-cpp-cpu-transcription`,
@@ -102,17 +102,25 @@ yt-dlp que la ejecución original: no es independiente.
 | Línea de integración de la 1.4.2 | `check_integration_line.sh <clon> 3a96c90..5d15513` | Ver «Línea de integración» |
 
 **Clasificación:** recuperación de medios del instrumento; **reproducción
-exacta** del resultado de la sonda sobre los commits registrados (que solo
+exacta** de la línea de integración de la 1.4.2 y del resultado de la sonda sobre los commits registrados (que solo
 existen como objetos no referenciados); **reconstrucción** de la sonda desde
 su contenido con los mismos veredictos sobre otra base.
 
 ### Línea de integración
 
-Se completa al terminar (`results/integration-line-3a96c90-5d15513.tsv`).
+`PYTHON=<clon>/.venv/bin/python bash
+.agents/workspace/integration-consistency/scripts/check_integration_line.sh
+<clon> 3a96c90..5d15513 out.tsv`: 26 commits *first-parent*, código 1
+(esperado: hay commits que fallan), 30 min 29 s de pared y 16 min de CPU de
+usuario en 2 vCPU compartidas con otras actividades.
+`results/integration-line-3a96c90-5d15513.tsv` es **idéntico byte a byte** al
+conservado en `integration-consistency/results/` (17 commits con al menos un
+FAIL). **Reproducción exacta** con el mismo instrumento y la misma historia;
+no independiente.
 
 ## Frontera
 
 Hecho: FTS (exacta), muxing (parcial), sonda (exacta sobre commits registrados
-y reconstrucción). Pendiente: resultado de la línea de integración de la
-1.4.2. Reanudación: `scripts/` y los comandos de este archivo sobre un clon de
+y reconstrucción), línea de integración de la 1.4.2 (exacta). No queda nada
+pendiente en este archivo. Reanudación: `scripts/` y los comandos de este archivo sobre un clon de
 `97b50c5`.

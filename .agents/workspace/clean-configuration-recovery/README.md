@@ -26,7 +26,7 @@ El directorio desechable se borró al terminar.
 | Parte | Resultado |
 |---|---|
 | §204 | 10 elementos encontrados, 1 ambiguo (decisiones pendientes); 2 enlaces rotos en contratos de rol; `.agents/` sin enlace desde los puntos de entrada |
-| §205 | FTS: reproducción exacta. Multiplexación: reproducción parcial (MKV distintas, como se declara). Sonda de integración: exacta sobre los commits registrados (no referenciados) y reconstrucción con los mismos veredictos. Línea de integración de la 1.4.2: ver `findings/experimental-recovery.md` |
+| §205 | FTS: reproducción exacta. Multiplexación: reproducción parcial (MKV distintas, como se declara). Sonda de integración: exacta sobre los commits registrados (no referenciados) y reconstrucción con los mismos veredictos. Línea de integración de la 1.4.2 (26 commits): reproducción exacta |
 | §206 | Sin dependencia de ejecución de Thyrox, referencias ni `/tmp`; coincidencias de la búsqueda clasificadas como referencia documental o dato de prueba |
 | §203 | Sin dependencia de la conversación, de un agente ni de un proveedor de IA; tres casos de temporales no preservados; caché de uv como condición de entorno |
 

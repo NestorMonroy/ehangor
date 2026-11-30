@@ -34,7 +34,7 @@ Rol `qa` con apoyo de `devops`. Instrucción 1.4.3, §203 y §204.
 | Agent Roles | `doc/project-management/agent-coordination.rst` §16; `.agents/roles/*.md`; catálogo en `.agents/README.md` | README → `development-case.rst` (nombra ``.agents/`` y enlaza la coordinación) → `agent-coordination.rst` §16 → `.agents/roles/` | 3 | Encontrado | `README.md` y `doc/index.rst` no nombran `.agents` (comprobado); `.agents/README.md` solo se alcanza por rutas literales, no por enlace. Dos enlaces rotos: `.agents/roles/ai-ml.md:27` y `.agents/roles/core-engineering.md:12` → `../../doc/architecture/00-vocabulary.rst` (el archivo es `design-vocabulary.rst`) |
 | Skills | `doc/project-management/agent-coordination.rst` §17; `.agents/skills/<skill>/SKILL.md` | README → `development-case.rst` → `agent-coordination.rst` §17 → `.agents/skills/` | 3 | Encontrado | Mismo defecto de entrada que Agent Roles |
 | Autoridades | `doc/index.rst` (columna «Autoridad»); `doc/project-management/governance.rst` §2 y §3; `agent-coordination.rst` §5; tabla «Autoridad formal» de `.agents/README.md` | README → `doc/index.rst`; README → `doc/project-management/index.rst` → `governance.rst` | 1–2 | Encontrado | — |
-| Decisiones pendientes | `doc/project-management/continuity-plan.rst` §14.2, §15.1 y §16.1 (D141-01 a D141-09, todas «Pendiente»); `governance.rst` §8 (D-1 a D-28: 4 «Pendiente»); `doc/architecture/decisions/index.rst` (R-A1 a R-A4); `doc/analysis/domain-model.rst` §9; `doc/requirements/functional-requirements.rst` §6.2 | README → `doc/project-management/index.rst` → `continuity-plan.rst` §16.1 | 2 | Ambiguo | `governance.rst` §6 declara como línea base de las decisiones pendientes el «Registro de decisiones (§8), Estado “Pendiente”», pero ese registro solo contiene D-1 a D-28; la cadena `D141` no aparece en `governance.rst` y R-A1 a R-A4 están solo en el índice de ADR (comprobado). Una sesión nueva que siga la línea base declarada no encuentra D141 ni R-A |
+| Decisiones pendientes | `doc/project-management/continuity-plan.rst` §14.2, §15.1 y §16.1 (D141-01 a D141-09; las nueve con estado «Pendiente…» en §16.1); `governance.rst` §8 (D-1 a D-28: 4 «Pendiente»); `doc/architecture/decisions/index.rst` (R-A1 a R-A4); `doc/analysis/domain-model.rst` §9; `doc/requirements/functional-requirements.rst` §6.2 | README → `doc/project-management/index.rst` → `continuity-plan.rst` §16.1 | 2 | Ambiguo | `governance.rst` §6 declara como línea base de las decisiones pendientes el «Registro de decisiones (§8), Estado “Pendiente”», pero ese registro solo contiene D-1 a D-28; ni `D141` ni `R-A1`…`R-A4` aparecen en `governance.rst`; R-A1 a R-A4 están en `doc/architecture/decisions/index.rst` y `architecture-classification.rst` (comprobado con `git grep`). Una sesión nueva que siga la línea base declarada no encuentra D141 ni R-A |
 | Hallazgos | `doc/requirements/traceability.rst` §6 «Solicitudes de cambio y hallazgos»; `.agents/workspace/<actividad>/findings/` | README → `doc/requirements/index.rst` → `traceability.rst` §6; README → `development-case.rst` → `agent-coordination.rst` §19 → `.agents/workspace/` | 2–3 | Encontrado | — |
 | Evidencia | `doc/quality/experiments/` (JSON y RST); política en `doc/quality/verification-model.rst` §9 | README → `doc/quality/index.rst` → `experiments/*` | 2 | Encontrado | Los JSON publicados registran rutas `/tmp/…` como procedencia (ver «Referencias a `/tmp`») |
 | Medios experimentales | `.agents/workspace/<experimento>/scripts/` y `results/`; índice `.agents/workspace/README.md` | README → `doc/knowledge-base/index.rst` → p. ej. `search-and-retrieval-analysis.rst` (nombra ``.agents/workspace/transcript-full-text-search/scripts/``) → carpeta | 3 | Encontrado | Desde la evidencia publicada (`doc/quality/experiments/*.json`) no hay ruta al workspace: los JSON nombran el `/tmp` de origen; el vínculo está en la autoridad de destino o en el manifiesto (`origin`). Las 6 actividades de tipo experimento son nombradas por su autoridad de destino; de las 39 actividades, 14 (comprobado) |
@@ -81,12 +81,17 @@ Rol `qa` con apoyo de `devops`. Instrucción 1.4.3, §203 y §204.
 
 ## Gates en el clon
 
-Ver `results/gates.json` (se completa al terminar la ejecución de los gates).
+`results/gates.json` y `results/run-checks-console.txt`:
+
+- `uv run --offline python -m tools.verification.run_checks`: código 0;
+  format, lint, types, architecture (14 contratos), requirements, docs y tests
+  (1142 pasadas, 16 deseleccionadas) PASSED.
+- `uv run --offline sphinx-build -E -W -q -b html doc <tmp>/html`: código 0,
+  sin avisos.
 
 ## Frontera
 
 Hecho: navegación de los once elementos, comprobaciones automáticas,
-clasificación de `/tmp`. Pendiente: registrar el resultado de los gates
-(`run_checks` y `sphinx-build -E -W`). Nada de esta sección depende de la
+clasificación de `/tmp` y gates. No queda nada pendiente en este archivo. Nada de esta sección depende de la
 conversación: se reproduce con los dos guiones citados sobre un clon de
 `97b50c5`.

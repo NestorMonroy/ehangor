@@ -1,0 +1,243 @@
+{
+ "activity": "clean-configuration-recovery",
+ "kind": "verification",
+ "title": "Prueba de recuperación desde una configuración limpia",
+ "objective": "Comprobar que una sesión nueva, partiendo solo de un clon del repositorio en 97b50c5, identifica los once elementos del §204, recupera experimentos proporcionados (§205), mantiene la independencia de ejecución de Thyrox, de repositorios de referencia y de /tmp (§206) y no depende de la conversación, de un agente, de temporales no preservados, de un proveedor de IA ni de configuraciones privadas no declaradas (§203).",
+ "role": "qa (con devops)",
+ "git": {
+  "base_commit": "97b50c5",
+  "branch": "ws/clean-configuration-recovery",
+  "worktree": "/tmp/w143-cleanrec"
+ },
+ "scope": {
+  "write_scope": [
+   ".agents/workspace/clean-configuration-recovery/**"
+  ]
+ },
+ "provenance": {
+  "instruction": "1.4.3",
+  "sections": [
+   "203",
+   "204",
+   "205",
+   "206"
+  ],
+  "execution": "RUN-1.4.3",
+  "date_utc": "2026-11-30",
+  "isolation": "git clone --no-hardlinks /tmp/ehangor <disposable>/clone; git checkout 97b50c5 (detached); uv sync --offline; the disposable directory was deleted at the end",
+  "sources": "only the clone; not the conversation, other /tmp/w143-* worktrees, /tmp/ctx143, temporaries of earlier runs, Thyrox or any AI provider"
+ },
+ "environment": {
+  "host": "Linux x86_64 VM, 2 vCPU shared with other activities",
+  "uv": "0.11.32",
+  "python": "3.13.18",
+  "sqlite": "3.53.1",
+  "ffmpeg": "6.1.1-3ubuntu5 (system)",
+  "yt_dlp": "2026.11.23 (uv environment)"
+ },
+ "dependencies": [
+  "uv with an existing cache (no network needed here); PyPI otherwise (uv.lock)",
+  "Python 3.13 with sqlite3 FTS5",
+  "ffmpeg/ffprobe 6.1.1 with libx264 and libass (multilingual-muxing)",
+  "Git"
+ ],
+ "reproduction": [
+  "python3 -I scripts/check-documentary-recovery.py <clone> > documentary-recovery.json",
+  "python3 -I scripts/classify-tmp-references.py <clone> > doc-tmp-references.json",
+  "python3 -I scripts/check-runtime-independence.py <clone> > runtime-independence.json (needs <clone>/.venv)",
+  "uv run python -m tools.verification.run_checks; uv run sphinx-build -E -W -q -b html doc <tmp>/html (in the clone)",
+  "transcript-full-text-search: python3 -I scripts/fts_segments.py > r.json; python3 -I scripts/fts.py scripts/fts_segments.py r.json results/fts-evidence.json > e.json; cmp with the published JSON",
+  "multilingual-muxing: bash scripts/run.sh <empty> <clone>/.venv/bin/python > log; python3 -I scripts/compare-muxing-run.py <published.json> log results/extended-run/experiment.log",
+  "integration-consistency: PYTHON=<clone>/.venv/bin/python bash scripts/check_integration_line.sh <clone> 698bae0..6790fb2 out.tsv and 3a96c90..5d15513 out.tsv; bash scripts/reconstruct-synthetic-probe.sh <disposable clone> 97b50c5 <python> out.tsv"
+ ],
+ "limitations": [
+  "Hops are counted along the shortest path found by reading; a shorter path is not excluded.",
+  "classify-tmp-references.py is lexical and per line; it overstates 'unresolved' in multi-line tables.",
+  "Module origins were measured only for 'ehangor --help'; run and enqueue were not executed (they need network and real URLs).",
+  "The three experiments ran with the same tool versions as the originals: none is an independent reproduction.",
+  "That a network clone would lack the probe commits 9c56e93/6790fb2 is an inference from Git semantics, not tested.",
+  "The gate console logs were in the disposable directory; run-checks-console.txt keeps the run_checks output without pytest progress lines.",
+  "The generated view doc/engineering/document-disposition.rst is out of date on this branch because these files cite doc/ paths; doc/ is outside the write scope (findings/proposals.md, P11)."
+ ],
+ "target_authorities": [
+  "doc/project-management/execution-register.rst",
+  "doc/project-management/compliance-matrix.rst",
+  "doc/project-management/continuity-plan.rst",
+  "doc/project-management/governance.rst",
+  "doc/project-management/agent-coordination.rst"
+ ],
+ "integration": {
+  "state": "PENDING_INTEGRATION",
+  "branch": "ws/clean-configuration-recovery",
+  "commit": null,
+  "note": "The coordination integrates; proposals for authorities are in findings/proposals.md and none was applied."
+ },
+ "disposition": "PRESERVED_AS_EVIDENCE",
+ "results_summary": {
+  "section_204": "10 found, 1 ambiguous (pending decisions); 2 broken operational links; .agents not linked from README.md or doc/index.rst",
+  "gates": "run_checks exit 0 (7 PASSED, 1142 tests passed); sphinx-build -E -W exit 0",
+  "section_205": {
+   "transcript-full-text-search": "exact reproduction",
+   "multilingual-muxing": "partial reproduction",
+   "integration-consistency": "exact reproduction (1.4.2 line, 26 commits; probe on recorded unreferenced commits) and reconstruction of the probe on 97b50c5"
+  },
+  "section_206": "no runtime dependency on Thyrox, reference repositories or /tmp",
+  "section_203": "no dependency on the conversation, an agent identity or an AI provider; three unpreserved temporaries; uv cache as environment condition"
+ },
+ "artifacts": [
+  {
+   "path": "README.md",
+   "role": "readme",
+   "sha256": "4bb419a5452a42433d57effa601b22d3b8f1706243944f48c49fdc072abc1a6b",
+   "size_bytes": 3649,
+   "disposition": "PRESERVED_AS_EVIDENCE"
+  },
+  {
+   "path": "assignment.md",
+   "role": "assignment",
+   "sha256": "e671a14247f4e4441460a8be45d1013eef7d9f3f41d6e73b85bda28705813797",
+   "size_bytes": 2513,
+   "disposition": "PRESERVED_AS_EVIDENCE"
+  },
+  {
+   "path": "findings/documentary-recovery.md",
+   "role": "finding",
+   "sha256": "327dd8782a87b370c92e8d8e9906dd32c031d6854a40a99d22aef7396dcdf1cd",
+   "size_bytes": 8938,
+   "disposition": "PRESERVED_AS_EVIDENCE"
+  },
+  {
+   "path": "findings/experimental-recovery.md",
+   "role": "finding",
+   "sha256": "7a6e36e24720328a10bd4537144a94b9f1082ca8c705d303af1230f73d9cba73",
+   "size_bytes": 9544,
+   "disposition": "PRESERVED_AS_EVIDENCE"
+  },
+  {
+   "path": "findings/independence.md",
+   "role": "finding",
+   "sha256": "d44664e55654ca164b65173b84d653b3e5c38e8da4e2b837f19b89d3e6c22975",
+   "size_bytes": 5665,
+   "disposition": "PRESERVED_AS_EVIDENCE"
+  },
+  {
+   "path": "findings/proposals.md",
+   "role": "finding",
+   "sha256": "826af9b6124e853ee3e73df2ed8d85910071c6fd0519e1c73c0a7bf0eb08af52",
+   "size_bytes": 4733,
+   "disposition": "PRESERVED_AS_EVIDENCE"
+  },
+  {
+   "path": "results/doc-tmp-references.json",
+   "role": "result",
+   "sha256": "720990d3a8e57d55a5663c2f146b2b2db3bf284923f41ac20678601724aa077d",
+   "size_bytes": 49279,
+   "disposition": "PRESERVED_AS_EVIDENCE"
+  },
+  {
+   "path": "results/documentary-recovery.json",
+   "role": "result",
+   "sha256": "5cd3a62d359bfacd8f3a82db8247fb20490f67a2a25d149b5d7790d646271e89",
+   "size_bytes": 25953,
+   "disposition": "PRESERVED_AS_EVIDENCE"
+  },
+  {
+   "path": "results/gates.json",
+   "role": "result",
+   "sha256": "a2e4261284aa01b6e82e880adf5ddb4636c0220fe63b24a231c3074973ff2546",
+   "size_bytes": 1363,
+   "disposition": "PRESERVED_AS_EVIDENCE"
+  },
+  {
+   "path": "results/integration-line-3a96c90-5d15513.tsv",
+   "role": "result",
+   "sha256": "48a0a1c0ab144c837b64198711c9461a8e6a9a8ba593294c27fee2c2568560f2",
+   "size_bytes": 1659,
+   "disposition": "PRESERVED_AS_EVIDENCE"
+  },
+  {
+   "path": "results/multilingual-muxing-comparison.json",
+   "role": "result",
+   "sha256": "d646fed52ca92d3f38b32b39dbd9a651fe4232430da6cbf24f8c8c98b1e98df7",
+   "size_bytes": 823,
+   "disposition": "PRESERVED_AS_EVIDENCE"
+  },
+  {
+   "path": "results/multilingual-muxing-run.log",
+   "role": "result",
+   "sha256": "ecb6d11525585ac4dcb6957ad6d27c0da3b03f0b1245ca3eb1af70c60717f736",
+   "size_bytes": 8433,
+   "disposition": "PRESERVED_AS_EVIDENCE"
+  },
+  {
+   "path": "results/run-checks-console.txt",
+   "role": "result",
+   "sha256": "5b31f8e17112258a8f3c363237d0f1f549afd56b3e293b76d1b6839dbb0b1c0e",
+   "size_bytes": 4629,
+   "disposition": "PRESERVED_AS_EVIDENCE"
+  },
+  {
+   "path": "results/runtime-independence.json",
+   "role": "result",
+   "sha256": "944aee4b3a30c35bdc083713d8a1f9abc1484dfc6ca3ccfa9206d166d704dfc4",
+   "size_bytes": 3739,
+   "disposition": "PRESERVED_AS_EVIDENCE"
+  },
+  {
+   "path": "results/synthetic-probe-reconstructed.tsv",
+   "role": "result",
+   "sha256": "853fbd81be7ac3dc0b7e18288ff434788b9deef6f3819881a8c187be8cf6b7b4",
+   "size_bytes": 155,
+   "disposition": "PRESERVED_AS_EVIDENCE"
+  },
+  {
+   "path": "results/synthetic-probe-recorded-commits.tsv",
+   "role": "result",
+   "sha256": "c0091390d4a234d39c847685e5d01f0701f032a9b64d3beb32cef82b75fee1ee",
+   "size_bytes": 155,
+   "disposition": "PRESERVED_AS_EVIDENCE"
+  },
+  {
+   "path": "scripts/check-documentary-recovery.py",
+   "role": "script",
+   "sha256": "5c64e6de188eeebb77209f55bd597d27eec306c5f5888cf2ec8a6d3bc47e217a",
+   "size_bytes": 8099,
+   "disposition": "PRESERVED_AS_EVIDENCE"
+  },
+  {
+   "path": "scripts/check-runtime-independence.py",
+   "role": "script",
+   "sha256": "363823024f7f05504e8d7f0ad12886f4529cf73998af88855e7ba7f3d3c9872e",
+   "size_bytes": 3975,
+   "disposition": "PRESERVED_AS_EVIDENCE"
+  },
+  {
+   "path": "scripts/classify-tmp-references.py",
+   "role": "script",
+   "sha256": "66c58ad1e2c1d4094a471e3acaafcfe3919f0d87358d2d9fc7aab6428ce86072",
+   "size_bytes": 4030,
+   "disposition": "PRESERVED_AS_EVIDENCE"
+  },
+  {
+   "path": "scripts/compare-muxing-run.py",
+   "role": "script",
+   "sha256": "05ccf4f210e00d6f097cd00087bf050b450983f2e8be1d6dab565e6ace1e2c42",
+   "size_bytes": 3487,
+   "disposition": "PRESERVED_AS_EVIDENCE"
+  },
+  {
+   "path": "scripts/diff-json-paths.py",
+   "role": "script",
+   "sha256": "5e9a5b0c6a4d10899eb9c0445318679b010ee26b222275a750b5bb2b8b119e15",
+   "size_bytes": 1307,
+   "disposition": "PRESERVED_AS_EVIDENCE"
+  },
+  {
+   "path": "scripts/reconstruct-synthetic-probe.sh",
+   "role": "script",
+   "sha256": "8bd5f428c69a569e33f6a33b701b1fbc272a2517b37fd9888b02d0328a091a65",
+   "size_bytes": 2419,
+   "disposition": "PRESERVED_AS_EVIDENCE"
+  }
+ ]
+}
