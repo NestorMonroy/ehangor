@@ -1247,7 +1247,7 @@ Cada decisión D141-01 a D141-09 del :ref:`§14.2 <project-management-continuity
      - Amplía con la metodología del análisis de cualificación (§15 a §24); sin umbrales
      - Preparada; pendiente de aprobación; campaña ASR y Qwen3-ASR integradas después (voz, §11 y §11.8)
    * - D141-08 Modelo conceptual
-     - Q11 en parte (BR-55 (4); BR-53 y D-22) y Q13 en parte (BR-55 (1); flujos básicos aceptados de UC-33 a UC-35, UC-37 y UC-38)
+     - Q11 en parte (BR-55 (4), aprobada solo en su orientación; la extensión de BR-53 y D-22, que regulan el reemplazo de archivos, a revisiones de derivados es interpretación propuesta) y Q13 en parte (BR-55 (1), aprobada solo en su orientación; paso 1 de los flujos básicos aceptados de UC-33 a UC-35; UC-37 y UC-38 solo mencionan el proveedor en sus precondiciones, que la aceptación no nombra). Precisado por QA142-S-02; antes: «Q11 en parte (BR-55 (4); BR-53 y D-22) y Q13 en parte (BR-55 (1); flujos básicos aceptados de UC-33 a UC-35, UC-37 y UC-38)»
      - El resto de Q9 a Q18, una a una
      - Amplía: se añade Q18 a las prioritarias
      - Preparada; pendiente de aprobación
@@ -1607,7 +1607,7 @@ Licencias consultadas el 2026-11-29 en la API de Hugging Face (ficha de cada rev
    * - 5. Evidencia
      - Modelo conceptual, §2.11 a §2.15 y §9.1; VoiceBlueprintPro, §9 y §10; reproducción, PB-07; flujos propuestos de UC-33 A7, UC-37 A4 y UC-38 A3 frente a BR-55 (1) para Q18 (Inspeccionado en autoridades)
    * - 6. Restricciones
-     - Q11 y Q13 ya acotadas por BR-55 (1), BR-55 (4) y BR-53; Q15 depende de D-28; Q17 de D141-01; Q9 está ligada a Q5 (medio local sin job). Workflow y Attempt siguen descartados
+     - Q11 y Q13 ya acotadas por BR-55 (1) y BR-55 (4), aprobadas en su orientación (BR-53 solo por extensión interpretativa, por decidir); Q15 depende de D-28; Q17 de D141-01; Q9 está ligada a Q5 (medio local sin job). Workflow y Attempt siguen descartados
    * - 7. Ventajas
      - Decidir las cuatro prioritarias fija la identidad de lo aportado, de las revisiones y del destino antes de reconciliar UC-33 a UC-40
    * - 8. Desventajas
