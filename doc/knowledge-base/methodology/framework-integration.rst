@@ -967,7 +967,7 @@ UML se usa para comprender el problema, comunicar conocimiento, modelar comporta
      - Una agrupación funcional no implica una agrupación física; ningún dialecto propio de UML
    * - 15. GRAPPLE
      - ¿Qué acción, con qué propósito, responsable y producto de trabajo?
-     - :ref:`GRAPPLE, §5 <knowledge-base-methodology-grapple-overlapping-segments>`
+     - :ref:`GRAPPLE, §2.1 <knowledge-base-methodology-grapple-overlapping-segments>`
      - Segmentos superpuestos; no una secuencia de documentos
    * - 16. Procesos del negocio
      - ¿Cómo obtienen, organizan, consultan, estudian y aprovechan contenido las personas; cómo resuelven barreras lingüísticas, recuperan resultados y continúan entre dispositivos?
