@@ -8,7 +8,7 @@ Plan de iteración E2: playlists, recuperación y cancelación
 :Iteración: E2 de 2 (cierra la Elaboración; E3 solo si la evaluación deja riesgos sin neutralizar)
 :Inicio: al integrar este plan en ``main``
 :Duración: delimitada por alcance: la iteración se cierra cuando T42 confirma los criterios de la sección 5 (:ref:`caso de desarrollo, §5 <engineering-development-case-5-roles-y-duracion-de-las-iteraciones>`)
-:Estado: en curso (enfoque híbrido, :doc:`ADR-0022 </architecture/decisions/adr-0022-hybrid-approach-and-task-decomposition>`)
+:Estado: en curso (enfoque híbrido, :doc:`ADR-0022 </architecture/decisions/adr-0022-hybrid-approach-and-task-decomposition>`; regla de equilibrio ajustada por :doc:`ADR-0041 </architecture/decisions/adr-0041-early-investigation-and-evidence-based-approval>` en la 1.4.3; las decisiones 2 a 4 de ADR-0022, de las que depende este plan, siguen vigentes)
 
 ..
 
