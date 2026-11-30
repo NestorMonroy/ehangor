@@ -5,7 +5,7 @@ Modelos de comportamiento
 =========================
 
 :Responsabilidad: los estados, sucesos e interacciones de los conceptos del dominio de ehangor que tienen ciclo de vida, al nivel del análisis, con su autoridad, su evidencia y sus brechas. No describe llamadas entre clases ni secuencias de implementación: esas están en el diseño.
-:Estado: inventario de la instrucción ehangor 1.0.0 (§44 y §45); **ampliado en la 1.4.0** (§92 a §98): dimensiones de estado separadas, tabla de transiciones del job con las divergencias registradas, modelos del resultado, de la pausa de la cola y del acceso comercial en lo que la evidencia permite (brechas G-01 a G-03), sucesos del dominio clasificados e interacciones de análisis en PlantUML. Las transiciones aceptadas sin implementar y las inferidas se marcan; ninguna se inventa para completar un diagrama.
+:Estado: inventario de la instrucción ehangor 1.0.0 (§44 y §45); **ampliado en la 1.4.0** (§92 a §98): dimensiones de estado separadas, tabla de transiciones del job con las divergencias registradas, modelos del resultado, de la pausa de la cola y del acceso comercial en lo que la evidencia permite (brechas G-01 a G-03), sucesos del dominio clasificados e interacciones de análisis en PlantUML. Las transiciones aceptadas sin implementar y las inferidas se marcan; ninguna se inventa para completar un diagrama. En la 1.4.3, §1.2 añade tres filas que no son estados del dominio (vigencia de una revisión, grado de evidencia de un modelo, estado de un índice), tomadas del :ref:`modelo conceptual, §12.9 <analysis-domain-model-129-estados-por-perspectiva>`; ningún estado se reconcilia.
 
 ----
 
@@ -100,6 +100,18 @@ Cada dimensión tiene su vocabulario; ninguna se expresa con el de otra (§93).
      - Situación de mecanismos de la solución
      - Sesión de ``run`` activa, worker vivo, reclamación presente, solicitud pendiente en el buzón
      - Diseño (no se modela aquí)
+   * - Vigencia de una revisión (no es estado)
+     - Si una revisión de un resultado es la vigente o está superada
+     - Relación de sucesión (RC-37); la validez de sus derivados es relación con la revisión (IN-14)
+     - :ref:`Modelo conceptual, §12.9 <analysis-domain-model-129-estados-por-perspectiva>`
+   * - Grado de evidencia de un modelo (no es estado)
+     - Compatible, instalado, verificado, ejecutable, cualificado o recomendado para una combinación identificada
+     - Veredictos de la unidad de cualificación; solo «instalado» es condición del dominio (DC-18)
+     - :doc:`Plan de continuidad </project-management/continuity-plan>`, §16.1 (D141-07)
+   * - Estado de un índice (técnico)
+     - Si un índice de búsqueda refleja la revisión vigente
+     - No se modela en el dominio: el índice no es un resultado del Usuario
+     - Modelo conceptual, §2.13
 
 ``CANCELLATION_REQUESTED`` mezcla dos dimensiones: la intención del Usuario (dominio) y que la ejecución aún no se detuvo (ejecución). Se conserva porque está implementado y aprobado; la mezcla se registra como divergencia B-04.
 

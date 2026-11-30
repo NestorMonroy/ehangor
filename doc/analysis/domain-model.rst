@@ -2331,7 +2331,7 @@ Código de ``ehangor/`` en ``0f844b6``, leído sin modificarlo (§85). Las difer
 9. Decisiones pendientes
 ------------------------
 
-Preguntas para el Responsable; hasta la 1.4.1 ninguna se resolvía aquí. En la 1.4.2 se resuelven **en parte** Q11 y Q13, solo en lo que ya sostienen decisiones vigentes (§9.1) —BR-55, aprobada en su orientación, y el paso 1 de UC-33 a UC-35—; la extensión de BR-53 a revisiones y la inclusión de un proveedor configurado son inferencias por decidir. Se añade Q18. La 1.4.3 añade Q19 y restringe Q9, Q11 y Q13 sin responderlas (§12.10).
+Preguntas para el Responsable; hasta la 1.4.1 ninguna se resolvía aquí. En la 1.4.2 se resuelven **en parte** Q11 y Q13, solo en lo que ya sostienen decisiones vigentes (§9.1) —BR-55, aprobada en su orientación, y el paso 1 de UC-33 a UC-35—; la extensión de BR-53 a revisiones y la inclusión de un proveedor configurado son inferencias por decidir. Se añade Q18. La 1.4.3 añade Q19 y restringe Q9, Q11 y Q13 sin responderlas (§12.10); Q20 y Q21 proceden de los escenarios del usuario (:ref:`procesos, §5.3 <analysis-processes-53-organizacion-desde-la-perspectiva-del-usuario>`) y de las propuestas de ``stakeholder-reconciliation``.
 
 .. list-table::
    :header-rows: 1
@@ -2417,6 +2417,14 @@ Preguntas para el Responsable; hasta la 1.4.1 ninguna se resolvía aquí. En la 
      - ¿Una corrección de una transcripción que une o divide segmentos, o que mueve sus límites, conserva la identidad de los segmentos afectados (y su correspondencia con los de las traducciones y subtítulos derivados) o crea segmentos nuevos que sustituyen a los anteriores en la nueva revisión? (1.4.3, §12.8)
      - Segmento (DC-26), Revisión (DC-27); RC-35, RC-36
      - Conservar: la correspondencia con los derivados se mantiene para la parte que conserva la identidad. Crear nuevos: la correspondencia con la revisión anterior se registra aparte. No admitir: la transcripción solo corrige texto y tiempos (UC-33 A6)
+   * - Q20
+     - ¿Puede el Usuario eliminar un contenido obtenido y conservar sus resultados derivados (transcripción, traducción)? ¿Qué queda de la procedencia de esos resultados? (escenario ES-15)
+     - Contenido (DC-01), Resultado derivado, Procedencia
+     - Ninguna regla examinada lo resuelve: BR-18 trata la purga de registros, BR-52 la eliminación de un resultado propio sin efecto declarado sobre sus derivados e IN-07 la organización. Conservar: la procedencia debe sobrevivir a la eliminación de su origen. No conservar: eliminar un contenido arrastra o bloquea sus derivados
+   * - Q21
+     - ¿El progreso de estudio (qué conferencias o pasajes ha estudiado el Usuario) forma parte del estado de consumo (Q17, PB-07), es un concepto del dominio o no responde a ninguna necesidad? (escenarios ES-11 y ES-18; la anotación es Q3)
+     - Contenido, Colección; C19 (candidata)
+     - Hipótesis sin fuente declarada. Estado de consumo: se resuelve con Q17. Concepto: candidato nuevo con necesidad por registrar. Ninguna necesidad: queda fuera del modelo
 
 **Revisión de Q1 a Q8 en la 1.4.1.** Ninguna se resuelve: todas piden una decisión del Responsable y la evidencia nueva solo las informa.
 

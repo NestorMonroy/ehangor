@@ -6,7 +6,7 @@ Visión
 
 :Proyecto: ehangor
 :Fase RUP: Inicio
-:Versión: 2.1 (2026-11-29; instrucción ehangor 1.4.1: necesidades declaradas por el Responsable (§33), NEED-13 de consumo multilingüe, contraste de los principios candidatos de la instrucción (análisis estratégico, §8) y referencia a las investigaciones de inferencia local y multiplataforma; ninguna tecnología seleccionada). 2.0 (2026-11-28; instrucción ehangor 1.4.0: visión actualizada y cualificada como autoridad de dirección del producto; la dirección conceptual autorizada por el Responsable (1.4.0, §26) se reconcilia con las decisiones aprobadas; las afirmaciones se clasifican por autoridad (§14); el problema, los interesados, el posicionamiento y los criterios de éxito dejan de ser los de la visión 1.0 del predecesor; las restricciones técnicas y el catálogo de capacidades pasan a sus autoridades). 1.7 (2026-11-27; ehangor 1.0.0: identidad ehangor (ADR-0037); build multimedia fuera del repositorio (ADR-0038); 38 casos de uso aceptados). 1.6 (2026-11-26; instrucción 2.7.0: UC-33 a UC-40 aceptados; modelo comercial ratificado). 1.5 (instrucción 2.6.0: orientación estratégica de procesamiento y modelo comercial). 1.4 (ampliaciones propuestas, 2.5.0). 1.3 (orientación multiplataforma, 2.3.0). 1.2: 26 casos de uso aceptados. 1.1: reconciliación de exclusiones. 1.0: 2026-11-23, borrador del predecesor
+:Versión: 2.1 (2026-11-29; instrucción ehangor 1.4.1: necesidades declaradas por el Responsable (§33), NEED-13 de consumo multilingüe, contraste de los principios candidatos de la instrucción (análisis estratégico, §8) y referencia a las investigaciones de inferencia local y multiplataforma; ninguna tecnología seleccionada); corregida el 2026-11-30 (instrucción ehangor 1.4.3) sin cambio de dirección: estado de SH-03, SH-04 y SH-07 según :doc:`interesados y necesidades </business/stakeholders-and-needs>`, §2.1, y nota de estado en el §8. 2.0 (2026-11-28; instrucción ehangor 1.4.0: visión actualizada y cualificada como autoridad de dirección del producto; la dirección conceptual autorizada por el Responsable (1.4.0, §26) se reconcilia con las decisiones aprobadas; las afirmaciones se clasifican por autoridad (§14); el problema, los interesados, el posicionamiento y los criterios de éxito dejan de ser los de la visión 1.0 del predecesor; las restricciones técnicas y el catálogo de capacidades pasan a sus autoridades). 1.7 (2026-11-27; ehangor 1.0.0: identidad ehangor (ADR-0037); build multimedia fuera del repositorio (ADR-0038); 38 casos de uso aceptados). 1.6 (2026-11-26; instrucción 2.7.0: UC-33 a UC-40 aceptados; modelo comercial ratificado). 1.5 (instrucción 2.6.0: orientación estratégica de procesamiento y modelo comercial). 1.4 (ampliaciones propuestas, 2.5.0). 1.3 (orientación multiplataforma, 2.3.0). 1.2: 26 casos de uso aceptados. 1.1: reconciliación de exclusiones. 1.0: 2026-11-23, borrador del predecesor
 :Responsabilidad: dirección del producto: qué es ehangor, por qué existe, para quién, qué valor persigue, qué responsabilidades asume y cuáles quedan fuera. Orienta objetivos, necesidades, interesados, procesos, capacidades, modelos y requisitos; no los sustituye.
 :Estado: las afirmaciones aprobadas conservan su aprobación; las que esta versión introduce son **propuestas** o **hipótesis** hasta que el Responsable las apruebe (§14). La visión puede refinarse con lo que revele el análisis, de forma controlada (§13.3).
 
@@ -77,13 +77,15 @@ La disponibilidad de una tecnología no es por sí misma una oportunidad: cada u
      - Confirmado
    * - Mantenedor (SH-03)
      - Un motor único y documentado; dependencias actualizables de forma controlada
-     - Declarado
+     - Declarado como rol; lo asume el Responsable (interesados, §2.1)
    * - Evaluador (SH-04)
      - Validaciones sin esperas ni pasos manuales innecesarios
-     - Observado (campaña del predecesor)
+     - Observado (campaña del predecesor); rol de proyecto que desempeñó el Responsable
    * - Canales de distribución, proveedores de componentes, titulares de contenido, red de publicidad (SH-05 a SH-08)
      - Condicionan el producto con sus políticas, licencias, controles o condiciones
-     - Identificados; SH-07 es hipótesis y SH-08 candidato
+     - Identificados; SH-07 es una clase con efectos observados cuya inclusión como interesado está pendiente de confirmación; SH-08 candidato
+
+Ningún usuario distinto del Responsable está registrado. Las necesidades que el Responsable declaró son dirección del producto, no demanda demostrada (:ref:`interesados y necesidades, §4.1 <business-stakeholders-and-needs-41-direcciones-declaradas-y-validacion-externa>`).
 
 Autoridad, contrato completo de cada interesado y perfiles de utilización: :doc:`interesados y necesidades </business/stakeholders-and-needs>`. Un interesado no es un actor (:doc:`modelo de actores </analysis/actors>`).
 
@@ -149,6 +151,8 @@ Análisis completo (BABOK v3, 6.1 a 6.4), riesgos para el valor y estrategia de 
 La agrupación de esos casos de uso en capacidades, con su estado (documentada, aprobada, implementada, verificada, candidata, futura), está en el :doc:`modelo de capacidades </analysis/capabilities>`; el estado de cada caso de uso, en el :ref:`modelo de casos de uso <requirements-use-case-model-4-casos-de-uso>`; los horizontes, en la :doc:`hoja de ruta </product/product-roadmap>`.
 
 **Dirección del producto:** obtener, conservar, organizar, procesar, transformar y aprovechar contenido multimedia y la información derivada. Las capacidades que la dirección contempla —obtención, reproducción, organización, transcripción, subtitulado, traducción, resumen, generación de voz, doblaje y otras transformaciones— son **candidatas** salvo las que ya tienen un caso de uso aceptado; la dirección no las convierte en requisitos aprobados.
+
+**Nota de estado (1.4.3).** La instrucción 1.4.3 (§2) reitera esta dirección como población de análisis e incluye la importación de contenido existente y la interoperabilidad, que no tienen necesidad registrada (:ref:`interesados y necesidades, §4.1 <business-stakeholders-and-needs-41-direcciones-declaradas-y-validacion-externa>`). La importación no figura en la enumeración anterior; la interoperabilidad figura en el principio 5 (§10). Incorporar la importación a la enumeración cambia la dirección y queda para el Responsable.
 
 .. _product-vision-9-limites:
 

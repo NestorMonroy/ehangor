@@ -790,7 +790,7 @@ Ejecutar en local no garantiza la privacidad: un servidor local mal expuesto con
 14. Propuestas para autoridades compartidas
 -------------------------------------------
 
-El texto exacto se entrega a la coordinación en los hallazgos de este frente (``/tmp/ctx142/findings/linked-devices.md``, sección «PROPUESTAS INTEGRABLES»): fila de disposición documental y entrada de índice de este documento; actualización del inventario de referencias para OGAM y SmolChat; riesgo nuevo de servicio expuesto sin autenticación y ampliaciones de R-49 y R-33; fila «Execution Target Selection» de la matriz diferencial (§97); propuestas al responsable del modelo conceptual sobre DC-28, Q13 y Q15; y la corrección de la clasificación de SmolChat. Este documento no modifica ninguna de esas autoridades.
+El texto exacto se entrega a la coordinación en los hallazgos de este frente (``/tmp/ctx142/findings/linked-devices.md``, sección «PROPUESTAS INTEGRABLES»; conservado en ``.agents/workspace/linked-device-execution-research/findings/linked-devices-agent.md``): fila de disposición documental y entrada de índice de este documento; actualización del inventario de referencias para OGAM y SmolChat; riesgo nuevo de servicio expuesto sin autenticación y ampliaciones de R-49 y R-33; fila «Execution Target Selection» de la matriz diferencial (§97); propuestas al responsable del modelo conceptual sobre DC-28, Q13 y Q15; y la corrección de la clasificación de SmolChat. Este documento no modifica ninguna de esas autoridades.
 
 15. Limitaciones e investigación pendiente
 ------------------------------------------

@@ -6,7 +6,7 @@ Análisis estratégico
 
 :Responsabilidad: estado actual, estado futuro, riesgos para el valor y estrategia de cambio de ehangor (BABOK v3, capítulo 6), y la aplicación del modelo de conceptos centrales (BACCM, BABOK v3, 2.1) al producto. La :doc:`visión </product/vision>` resume sus conclusiones; las necesidades y los interesados están en :doc:`interesados y necesidades </business/stakeholders-and-needs>`.
 :Estado: elaborado en la instrucción ehangor 1.4.0 (§14–§16, §34–§38, §42) con la evidencia del repositorio. Las afirmaciones se clasifican como *hecho* (verificado), *declarado* (decisión del Responsable), *inferido* o *hipótesis*. No es un plan de implementación.
-:Fecha: 2026-11-28.
+:Fecha: 2026-11-28; actualizado el 2026-11-30 (instrucción ehangor 1.4.3, §56: en el §7, la declaración del Responsable deja de figurar como información que valida U-01 a U-03).
 
 .. _business-strategy-analysis-1-conceptos-centrales-aplicados-a-ehangor:
 
@@ -290,17 +290,17 @@ La hoja de ruta conserva la autoridad sobre los horizontes; las contradicciones 
    * - U-01
      - Los usuarios necesitan organizar y recuperar el contenido obtenido más allá de las carpetas del sistema
      - Aceptación de UC-25 y UC-40 por el Responsable; referencias
-     - Uso observado o declaraciones de usuarios; decisión explícita del Responsable
+     - Uso observado o declaraciones de usuarios. La declaración del Responsable (1.4.1, §33; :ref:`interesados y necesidades, §4.1 <business-stakeholders-and-needs-41-direcciones-declaradas-y-validacion-externa>`) fija la dirección y no valida el supuesto
      - Modelo de organización innecesario o equivocado
    * - U-02
      - Los usuarios necesitan transformar el contenido (texto, traducción, resumen, subtítulos, voz) dentro del mismo producto
      - Aceptación de UC-33 a UC-38; propuesta de visión 1.4.0
-     - Evidencia de demanda; decisión D-28
+     - Evidencia de demanda; decisión D-28. La declaración del Responsable (1.4.1, §33; :ref:`interesados y necesidades, §4.1 <business-stakeholders-and-needs-41-direcciones-declaradas-y-validacion-externa>`) fija la dirección y no valida el supuesto
      - Capacidades costosas sin uso
    * - U-03
      - Integrar las actividades reduce la fragmentación que percibe el Usuario
      - Propuesta de visión 1.4.0, §27
-     - Evidencia de que los usuarios encadenan las actividades
+     - Evidencia de que los usuarios encadenan las actividades. La declaración del Responsable (1.4.1, §33; :ref:`interesados y necesidades, §4.1 <business-stakeholders-and-needs-41-direcciones-declaradas-y-validacion-externa>`) fija la dirección y no valida el supuesto
      - Integración sin beneficio frente a herramientas separadas
    * - U-04
      - Los equipos del Usuario permiten procesar localmente las transformaciones previstas

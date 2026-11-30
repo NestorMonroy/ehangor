@@ -5,7 +5,7 @@ Modelo de actores
 =================
 
 :Responsabilidad: quién interactúa con ehangor, con qué objetivo y en qué casos de uso, y qué interesado desempeña cada actor.
-:Estado: consolidado en la instrucción ehangor 1.0.0. La lista de actores sigue siendo autoridad del :ref:`modelo de casos de uso, §1 <requirements-use-case-model-1-actores>`; este documento añade su clasificación, sus objetivos y su relación con los procesos. Reconciliado en la instrucción ehangor 1.4.0 (§56): distingue interesado, actor, rol, sistema externo, servicio externo y entidad del dominio (§3) y relaciona cada actor con los interesados de :doc:`interesados y necesidades </business/stakeholders-and-needs>` (§4). No se añadió ni retiró ningún actor. Reconciliado en la instrucción ehangor 1.4.3 (§52, §106): §2 distingue roles de proyecto, *Agent Roles* y actores del sistema de validación; §3.1 separa el modelo del producto del modelo del desarrollo con las ocho nociones del §52; §5 añade los hallazgos sobre bibliotecas integradas y agentes. Ningún actor se añade ni se retira.
+:Estado: consolidado en la instrucción ehangor 1.0.0. La lista de actores sigue siendo autoridad del :ref:`modelo de casos de uso, §1 <requirements-use-case-model-1-actores>`; este documento añade su clasificación, sus objetivos y su relación con los procesos. Reconciliado en la instrucción ehangor 1.4.0 (§56): distingue interesado, actor, rol, sistema externo, servicio externo y entidad del dominio (§3) y relaciona cada actor con los interesados de :doc:`interesados y necesidades </business/stakeholders-and-needs>` (§4). No se añadió ni retiró ningún actor. Reconciliado en la instrucción ehangor 1.4.3 (§52, §106): §2 distingue roles de proyecto, *Agent Roles* y actores del sistema de validación; §3.1 separa el modelo del producto del modelo del desarrollo con las ocho nociones del §52; §5 añade los hallazgos sobre bibliotecas integradas y agentes. Ningún actor se añade ni se retira. En la integración de propuestas de la 1.4.3 (actividad ``cross-authority-reconciliation``) se enlaza §3.1 con la coordinación de agentes, §15, en lugar de añadir al §3 el párrafo propuesto por ``agent-roles-and-skills``, que §3.1 ya cubre.
 
 .. _analysis-actors-1-actores-del-producto:
 
@@ -91,7 +91,7 @@ No son actores del producto: actúan sobre el proyecto. Hasta la 1.4.2 esta tabl
      - Valida un commit en Windows (VUC-01 a VUC-08)
      - :doc:`Modelo de casos de uso de la validación </engineering/validation-use-case-model>`
    * - Agente de implementación
-     - Denominación del gobierno para quien ejecuta los roles de proyecto delegados; lo desempeñan instancias de agente con *Agent Roles* (catálogo de la 1.4.3, §57 a §72, en integración)
+     - Denominación del gobierno para quien ejecuta los roles de proyecto delegados; lo desempeñan instancias de agente con *Agent Roles* (catálogo de la 1.4.3, §57 a §72: :ref:`coordinación de agentes, §16 <project-management-agent-coordination-16-catalogo-de-agent-roles>`)
      - Analiza, diseña, implementa y verifica según las instrucciones
      - :ref:`Gobierno, §2 <project-management-governance-2-roles-y-autoridades>`; :doc:`coordinación de agentes </project-management/agent-coordination>`
 
@@ -140,7 +140,7 @@ Seis nociones que no se confunden (1.4.0, §56). Un interesado puede desempeñar
 3.1 Modelo del producto y modelo del desarrollo
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Ocho nociones de la instrucción 1.4.3, §52, en los dos modelos que no se confunden: el **modelo del producto** (ehangor y quienes interactúan con él) y el **modelo del desarrollo** (quienes y con qué construyen ehangor). Lo que pertenece solo al desarrollo no aparece en el :doc:`contexto del sistema </analysis/system-context>` ni en los casos de uso del producto.
+Ocho nociones de la instrucción 1.4.3, §52, en los dos modelos que no se confunden: el **modelo del producto** (ehangor y quienes interactúan con él) y el **modelo del desarrollo** (quienes y con qué construyen ehangor). Lo que pertenece solo al desarrollo no aparece en el :doc:`contexto del sistema </analysis/system-context>` ni en los casos de uso del producto. La :ref:`coordinación de agentes, §15 <project-management-agent-coordination-15-distinciones>` aplica estas nociones a la ejecución mediante agentes sin redefinirlas.
 
 .. list-table::
    :header-rows: 1

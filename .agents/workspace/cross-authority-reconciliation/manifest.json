@@ -1,0 +1,124 @@
+{
+  "activity": "cross-authority-reconciliation",
+  "objective": "Integrar las PROPUESTAS que los frentes ya integrados dejaron para autoridades fuera de su alcance, verificando cada una contra la autoridad y la evidencia antes de aplicarla (no apliques nada a ciegas; rechaza con motivo lo que no proceda).",
+  "git": {
+    "base_branch": "process/agent-development-reconciliation",
+    "base_commit": "698bae0",
+    "branch": "ws/cross-authority-reconciliation",
+    "worktree": "/tmp/w143-xauth"
+  },
+  "scope": {
+    "write_scope": [
+      ".agents/workspace/cross-authority-reconciliation/**",
+      "doc/product/vision.rst (solo correcciones de estado documentado o factuales)",
+      "doc/business/*",
+      "doc/analysis/actors.rst",
+      "doc/analysis/processes.rst",
+      "doc/analysis/capabilities.rst",
+      "doc/analysis/behavior-models.rst",
+      "doc/analysis/domain-model.rst",
+      "doc/project-management/governance.rst",
+      "doc/project-management/agent-coordination.rst",
+      "doc/project-management/risk-list.rst",
+      "doc/project-management/iteration-plan-e2.rst",
+      "doc/engineering/development-case.rst",
+      "doc/knowledge-base/research/reference-inventory.rst",
+      "doc/knowledge-base/research/thyrox-analysis.rst",
+      "doc/knowledge-base/research/* que citen rutas /tmp",
+      ".agents/context/common.md"
+    ],
+    "excluded": [
+      "doc/architecture/**",
+      "doc/engineering/mechanism-inventory.rst",
+      "doc/knowledge-base/research/multiplatform-organization-analysis.rst",
+      "doc/requirements/** (UC, FR, BR, SUP)",
+      "doc/project-management/continuity-plan.rst",
+      "doc/project-management/compliance-matrix.rst",
+      "doc/project-management/execution-register.rst",
+      "doc/engineering/document-disposition.csv",
+      "doc/engineering/document-disposition.rst (vista generada)",
+      "doc/**/index.rst",
+      "doc/quality/experiments/*.json"
+    ]
+  },
+  "roles": ["knowledge-management", "business-analysis"],
+  "provenance": {
+    "instruction": "1.4.3",
+    "execution": "RUN-1.4.3",
+    "sources": [
+      ".agents/workspace/agent-roles-and-skills/findings/proposals.md",
+      ".agents/workspace/thyrox-evaluation/findings/proposals.md",
+      ".agents/workspace/stakeholder-reconciliation/findings/proposals.md",
+      ".agents/workspace/domain-and-requirements-independence/findings/05-proposals-for-other-authorities.md",
+      ".agents/workspace/methodological-reconciliation/findings/proposals.md",
+      ".agents/workspace/recovery-inventory/findings/knowledge-recovery.md"
+    ]
+  },
+  "references": [
+    {
+      "identity": "Thyrox (referencia del Responsable)",
+      "location": "/tmp/thyrox, /tmp/thyrox-dev, /tmp/thyrox-pcr (fuera del repositorio, solo lectura)",
+      "revision": "59dfd027bc8a3103f121054c9e2ee11496850be7; 5bc5c6b295c8b698eb036af748a14dfc45044807"
+    }
+  ],
+  "dependencies": [
+    "Ramas de los seis frentes integradas en process/agent-development-reconciliation (698bae0)"
+  ],
+  "artifacts": [
+    {
+      "path": "scripts/origin-map.py",
+      "kind": "script",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "authority": "findings/reconciliation.md, §2.2"
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "integridad de copias de Thyrox",
+      "command": "git ls-tree -r <rev> -- src tests frente a git hash-object --no-filters --stdin-paths",
+      "result": "59dfd02: 7069/0/0, 7 extra __pycache__; 5bc5c6b: 7781/0/0, 22 extra __pycache__",
+      "level": "Ejecutado"
+    },
+    {
+      "kind": "artefactos conservados",
+      "command": "python3 -I scripts/origin-map.py <raíz>",
+      "result": "142 artefactos con origen en /tmp, 142 coinciden; control negativo con un byte alterado: MISMATCH, salida 1",
+      "level": "Ejecutado"
+    }
+  ],
+  "reproduction": ["scripts/origin-map.py"],
+  "limitations": [
+    "El texto de las instrucciones 1.4.1 y 1.4.3 no está disponible en este entorno: las citas a sus secciones se apoyan en las autoridades del repositorio que las registran",
+    "No se comprobó si las propuestas de los frentes no incluidas en el encargo ya están aplicadas (proposals.md, C-5)",
+    "La vista generada de disposición queda desactualizada hasta que la coordinación la regenere"
+  ],
+  "target_authorities": [
+    "doc/product/vision.rst",
+    "doc/business/strategy-analysis.rst",
+    "doc/analysis/actors.rst",
+    "doc/analysis/processes.rst",
+    "doc/analysis/capabilities.rst",
+    "doc/analysis/behavior-models.rst",
+    "doc/analysis/domain-model.rst",
+    "doc/project-management/governance.rst",
+    "doc/project-management/agent-coordination.rst",
+    "doc/project-management/risk-list.rst",
+    "doc/project-management/iteration-plan-e2.rst",
+    "doc/engineering/development-case.rst",
+    "doc/knowledge-base/research/reference-inventory.rst",
+    "doc/knowledge-base/research/thyrox-analysis.rst",
+    "doc/knowledge-base/research/speech-processing-analysis.rst",
+    "doc/knowledge-base/research/inference-qualification-analysis.rst",
+    "doc/knowledge-base/research/linked-device-execution-analysis.rst",
+    "doc/knowledge-base/research/multimedia-playback-analysis.rst",
+    "doc/knowledge-base/research/smolchat-android-analysis.rst",
+    "doc/knowledge-base/research/search-and-retrieval-analysis.rst",
+    ".agents/context/common.md"
+  ],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "commit": null
+  },
+  "recovery": "Leer assignment.md, después findings/reconciliation.md (tabla y Frontera) y git log 698bae0..ws/cross-authority-reconciliation",
+  "disposition": "PENDING_INTEGRATION"
+}

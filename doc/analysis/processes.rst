@@ -5,7 +5,7 @@ Modelo de procesos
 ==================
 
 :Responsabilidad: los procesos de negocio y del usuario que ehangor soporta y el comportamiento observable del producto en ellos: qué transforman, quién responde por su resultado, qué valor persiguen, qué necesidad y qué objetivo atienden y qué casos de uso automatizan cada actividad.
-:Estado: nuevo en la instrucción ehangor 1.0.0 (§39), agrupando los casos de uso del :doc:`modelo </requirements/use-case-model>` por el resultado que persiguen, con los objetivos del User del :ref:`análisis, §4.1 <requirements-requirements-analysis-41-lista-de-actores-y-objetivos>`. Reconciliado en la instrucción ehangor 1.4.0 (§63–§67): nivel de análisis de cada proceso (§1), contrato completo por proceso (§2), subprocesos de P5 (§2.3), diagramas de actividades en PlantUML que sustituyen el bloque Mermaid (§3, §4) y escenarios de análisis (§5). Los identificadores P1 a P6 y los casos de uso de cada uno no cambian; no se añade comportamiento ni casos de uso. Ampliado en la instrucción ehangor 1.4.3 (§110, §115, §159, §160): perspectivas de análisis (§1.2), procesos del usuario (§5.1), escenarios ES-11 a ES-19 (§5.2) y organización desde la perspectiva del usuario (§5.3); ningún proceso, caso de uso ni concepto nuevo.
+:Estado: nuevo en la instrucción ehangor 1.0.0 (§39), agrupando los casos de uso del :doc:`modelo </requirements/use-case-model>` por el resultado que persiguen, con los objetivos del User del :ref:`análisis, §4.1 <requirements-requirements-analysis-41-lista-de-actores-y-objetivos>`. Reconciliado en la instrucción ehangor 1.4.0 (§63–§67): nivel de análisis de cada proceso (§1), contrato completo por proceso (§2), subprocesos de P5 (§2.3), diagramas de actividades en PlantUML que sustituyen el bloque Mermaid (§3, §4) y escenarios de análisis (§5). Los identificadores P1 a P6 y los casos de uso de cada uno no cambian; no se añade comportamiento ni casos de uso. Ampliado en la instrucción ehangor 1.4.3 (§110, §115, §159, §160): perspectivas de análisis (§1.2), procesos del usuario (§5.1), escenarios ES-11 a ES-19 (§5.2) y organización desde la perspectiva del usuario (§5.3); ningún proceso, caso de uso ni concepto nuevo. En la integración de propuestas de la 1.4.3 se precisa la entrada de P5 (§1, clarificación: lo importado solo en flujos propuestos) y §5.3 remite a Q20 y Q21 del modelo conceptual.
 :Fundamento: :doc:`proceso, procedimiento y valor </knowledge-base/foundations/process-and-value>`.
 
 .. _analysis-processes-1-catalogo:
@@ -54,7 +54,7 @@ Modelo de procesos
      - UC-01 implementado; UC-20 parcial; el resto aceptado sin implementar
    * - P5
      - Procesar y organizar resultados
-     - Resultados descargados
+     - Resultados obtenidos o producidos; también importados, solo en flujos propuestos (UC-34 A3 y A6, UC-36 A1, UC-38 A2) y sin necesidad registrada (:ref:`interesados, §4.1 <business-stakeholders-and-needs-41-direcciones-declaradas-y-validacion-externa>`; modelo conceptual, Q9)
      - Transcripciones, traducciones, resúmenes, subtítulos, voz, doblaje y colecciones
      - User
      - UC-33 a UC-40; candidatos UC-42 y UC-43
@@ -611,7 +611,7 @@ Instrucción 1.4.3, §160. Lo que el Usuario ve (una vista) no es necesariamente
      - ¿Puedo borrar el video y conservar la transcripción? (ES-15)
      - Sin regla explícita en las autoridades examinadas
      - —
-     - Pregunta para el modelo conceptual (propuesta)
+     - :ref:`Modelo conceptual, Q20 <analysis-domain-model-9-decisiones-pendientes>` (registrada en la 1.4.3)
    * - Navegación
      - ¿Cómo paso de una conferencia a la siguiente? (ES-11)
      - Orden de la colección (RC-24, «en orden»)
@@ -631,7 +631,7 @@ Instrucción 1.4.3, §160. Lo que el Usuario ve (una vista) no es necesariamente
      - ¿Dónde sigo el trabajo de traducir el curso? (ES-18)
      - Proyecto de procesamiento candidato (DC-22, UC-42); proyecto general descartado por falta de regla o caso de uso, no por una referencia
      - —
-     - Si el progreso de estudio (ES-11) pide un contexto propio (propuesta)
+     - Si el progreso de estudio (ES-11) pide un contexto propio: modelo conceptual, Q21 (registrada en la 1.4.3)
 
 6. Procedimientos que ejecutan los procesos
 -------------------------------------------

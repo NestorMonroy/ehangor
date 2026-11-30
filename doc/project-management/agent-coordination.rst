@@ -329,7 +329,7 @@ Un verificador nuevo debe comprobar contratos, no solo la existencia de archivos
 15. Distinciones de la coordinación (1.4.3, §52)
 ------------------------------------------------
 
-Complementa las seis nociones de :ref:`actores, §3 <analysis-actors-3-interesado-actor-rol-y-entidad>` en lo que toca a la ejecución mediante agentes:
+Complementa las nociones de :ref:`actores, §3 <analysis-actors-3-interesado-actor-rol-y-entidad>` y :ref:`§3.1 <analysis-actors-31-modelo-del-producto-y-modelo-del-desarrollo>` (modelo del producto y modelo del desarrollo) en lo que toca a la ejecución mediante agentes; si difieren, prevalece aquella autoridad:
 
 .. list-table::
    :header-rows: 1
@@ -343,7 +343,7 @@ Complementa las seis nociones de :ref:`actores, §3 <analysis-actors-3-interesad
      - El Responsable (SH-02 en :ref:`interesados <business-stakeholders-and-needs-2-interesados>`); un agente no es un interesado
    * - Actor
      - Rol externo que participa en una interacción con el sistema modelado
-     - Responsable, Evaluador y Agente de implementación actúan sobre el proyecto, no sobre el producto (:ref:`actores, §2 <analysis-actors-2-actores-del-proceso-de-desarrollo-y-validacion>`)
+     - Responsable, Evaluador y Agente de implementación actúan sobre el proyecto, no sobre el producto; de ellos solo el Evaluador es actor, y lo es del sistema de validación, no de ``ehangor`` (:ref:`actores, §2 <analysis-actors-2-actores-del-proceso-de-desarrollo-y-validacion>`). Un agente no es actor del producto
    * - Project Role
      - Responsabilidad dentro del desarrollo
      - Los roles del :ref:`gobierno, §2 <project-management-governance-2-roles-y-autoridades>` y los tres de ADR-0023 (Responsable del proyecto, Agente de implementación, Evaluador en Windows)
@@ -567,7 +567,7 @@ Una sesión puede terminar y otra asumir la misma asignación. ``task_id`` es el
 
 Dentro de una carpeta de actividad, solo lo que la actividad use: ``README.md`` (qué es y cómo se recupera), ``manifest.json`` (§19.5, desde la creación de la carpeta), ``assignment.md`` (opcional, §18), ``findings/`` (hallazgos progresivos, «Frontera» y ``proposals.md`` con propuestas para otras autoridades), ``scripts/`` y ``configuration/`` (medios de reproducción propios). No se crea ``agents/`` dentro de una carpeta: las identidades de agente son procedencia (§18). No se crean directorios vacíos.
 
-Restricciones comprobadas del repositorio: ``ruff`` examina los ``.py`` de ``.agents/`` (gates ``format`` y ``lint``), ``mypy`` no; ``.gitignore`` ignora sin ancla ``state/`` y ``config.toml``, de modo que esos nombres no se usan en el espacio de trabajo.
+Restricciones comprobadas del repositorio: ``pyproject.toml`` excluye ``.agents/workspace`` de ``ruff`` (``extend-exclude``, desde la integración de ``knowledge-recovery`` en la 1.4.3), de modo que los gates ``format`` y ``lint`` no examinan los ``.py`` del espacio de trabajo; los guiones nuevos de una actividad se comprueban con ``ruff check`` y ``ruff format --check`` invocados sobre su ruta, que sí los examinan (comprobado el 2026-11-30: sobre ``.agents/workspace`` completo, ``ruff check`` informa errores de las copias conservadas; sobre ``recovery-inventory/scripts/``, ninguno). ``mypy`` no examina ``.agents/``; ``.gitignore`` ignora sin ancla ``state/`` y ``config.toml``, de modo que esos nombres no se usan en el espacio de trabajo.
 
 .. _project-management-agent-coordination-19-2-responsabilidades-candidatas:
 
@@ -637,6 +637,8 @@ Una investigación cuyo contenido canónico está en ``doc/knowledge-base/`` no 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 La carpeta se nombra por la actividad o investigación que representa (``asr-cpu-comparison``, ``multilingual-muxing``), en inglés y *kebab-case*, igual que el ``task_id`` (§18). No se usa la versión de una instrucción, una fecha ni un ordinal como identidad (``workspace-1-4-3``, ``experiment-1-4-2``): la versión es procedencia y va en el manifiesto. Varias ejecuciones de una misma actividad se conservan en la misma carpeta, cada una con su identidad y condiciones en el manifiesto (campo ``executions``), sin duplicar la estructura.
+
+**Nombres de lo conservado** (propuesta de ``knowledge-recovery``, integrada en la 1.4.3). Un medio de reproducción conservado por contenido cuyo nombre registra una evidencia publicada (por ejemplo, ``provenance.scripts`` de un JSON de ``doc/quality/experiments/``, que guarda el nombre y el SHA-256 de cada guion) mantiene ese nombre y su contenido exacto aunque no siga *kebab-case* (``wer_paired.py``, ``Cargo.toml``), y no se reformatea: nombre y SHA-256 son su identidad registrada. El manifiesto anota su ``origin`` y su ``sha256``. Lo que ninguna evidencia nombra puede recibir un nombre semántico al conservarse, con la ruta original en ``origin`` (así se conservaron los hallazgos de agentes de la 1.4.0 a la 1.4.2). La convención de nombres de los archivos propios nuevos sigue siendo la del contexto común, §3.
 
 .. _project-management-agent-coordination-19-5-manifiesto:
 
@@ -726,7 +728,7 @@ Aplica las clases de la :ref:`política de evidencia <quality-verification-model
      - Clase de evidencia
    * - Artefactos propios versionables
      - Guiones, configuraciones, manifiestos, asignaciones y hallazgos de la actividad
-     - Versionados en ``.agents/workspace/<task_id>/``; los ``.py`` cumplen ``ruff``
+     - Versionados en ``.agents/workspace/<task_id>/``; los ``.py`` nuevos cumplen ``ruff`` comprobado sobre su ruta (§19.1); las copias conservadas mantienen nombre y contenido (§19.4)
      - Reproducible (la orden) o durable
    * - Información persistente
      - Conocimiento consolidado, evidencia publicada, decisiones

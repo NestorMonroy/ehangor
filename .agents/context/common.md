@@ -43,7 +43,10 @@ corrige este archivo.
 
 - Identificadores en inglés; documentación y comentarios en español técnico;
   archivos propios en inglés y *kebab-case*; nombres semánticos, nunca con el
-  número de una instrucción ni con prefijos ordinales de lectura.
+  número de una instrucción ni con prefijos ordinales de lectura. Excepción:
+  un medio conservado por contenido cuyo nombre registra una evidencia
+  mantiene su nombre original y no se reformatea (coordinación de agentes,
+  §19.4).
 - Documentación formal: `doc/` en RST con Sphinx (`doc/standards/`). Diagramas:
   solo PlantUML (`.puml` versionado con su SVG, `tools.documentation.diagrams`).
   Sin Mermaid ni MyST. Dentro de `.agents/` se admiten Markdown, JSON, TSV y
@@ -110,8 +113,11 @@ corrige este archivo.
   subdirectorios que use (`findings/`, `scripts/`, `configuration/`). Skill
   `findings-preservation`.
 - `.gitignore` ignora sin ancla `state/` y `config.toml`: no usar esos nombres
-  en el workspace (`git check-ignore -v <ruta>` para comprobarlo). Los `.py`
-  del workspace pasan los gates `format` y `lint`.
+  en el workspace (`git check-ignore -v <ruta>` para comprobarlo).
+  `pyproject.toml` excluye `.agents/workspace` de `ruff`: los gates `format` y
+  `lint` no examinan sus `.py`. Los guiones nuevos se comprueban con
+  `ruff check <ruta>` y `ruff format --check <ruta>`; las copias conservadas
+  no se reformatean (coordinación de agentes, §19.1 y §19.4).
 - No versionar entornos virtuales, pesos de modelos, cachés, repositorios de
   terceros, compilaciones reconstruibles, conversaciones ni razonamientos.
 
