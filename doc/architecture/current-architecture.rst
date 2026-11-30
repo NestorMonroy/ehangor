@@ -6,7 +6,7 @@ Diseño — Parte 1: arquitectura, dominio y ciclo de vida
 
 :Estado: Borrador para revisión (versión 4: componentes con API pública y grafo comprobado)
 :Fecha: 2026-11-22
-:Base: :doc:`vocabulario </architecture/00-vocabulary>` y :doc:`ADR-0001 a ADR-0017 </architecture/decisions/index>`
+:Base: :doc:`vocabulario </architecture/design-vocabulary>` y :doc:`ADR-0001 a ADR-0017 </architecture/decisions/index>`
 
 ----
 
@@ -170,10 +170,10 @@ Qué se toma de yt-dlp y de FFmpeg, y qué no
 5. **Solo los módulos** ``yt_dlp_*`` **importan** ``yt_dlp``.
 6. **Sin ciclos:** cada componente solo depende de componentes de niveles inferiores.
 
-.. figure:: diagrams/01-architecture-component-dependencies.svg
+.. figure:: diagrams/current-architecture-component-dependencies.svg
    :alt: Componentes de ehangor y sus dependencias permitidas
 
-   Componentes y dependencias permitidas (fuente: ``diagrams/01-architecture-component-dependencies.puml``).
+   Componentes y dependencias permitidas (fuente: ``diagrams/current-architecture-component-dependencies.puml``).
 
 - ``command_line/composition_root.py`` importa además los módulos internos con las implementaciones de todos los componentes; no se dibuja para no saturar el diagrama.
 - ``workers/`` recibe una fábrica de ``MediaSource`` que inyecta ``composition_root``; la fábrica es una función de módulo, para que pueda enviarse a otro proceso.
@@ -236,10 +236,10 @@ Las reglas se declaran en ``pyproject.toml`` y las comprueba ``import-linter`` (
 4. Entidades y contratos
 ------------------------
 
-.. figure:: diagrams/01-architecture-entities-and-contracts.svg
+.. figure:: diagrams/current-architecture-entities-and-contracts.svg
    :alt: Entidad Job, objetos de valor, enumeraciones y contratos por componente
 
-   Entidades y contratos (fuente: ``diagrams/01-architecture-entities-and-contracts.puml``).
+   Entidades y contratos (fuente: ``diagrams/current-architecture-entities-and-contracts.puml``).
 
 Decisiones de modelado
 ~~~~~~~~~~~~~~~~~~~~~~
@@ -310,10 +310,10 @@ Los workers publican job events; ``job_event_applier`` los aplica a los jobs. So
 
 La máquina de estados es la misma para expansión y descarga. Las reglas viven en ``jobs/job_lifecycle.py``: cualquier transición no listada se rechaza.
 
-.. figure:: diagrams/01-architecture-job-lifecycle.svg
+.. figure:: diagrams/current-architecture-job-lifecycle.svg
    :alt: Máquina de estados de un job
 
-   Ciclo de vida de un job (fuente: ``diagrams/01-architecture-job-lifecycle.puml``).
+   Ciclo de vida de un job (fuente: ``diagrams/current-architecture-job-lifecycle.puml``).
 
 Reglas
 ~~~~~~
@@ -331,4 +331,4 @@ Reglas
 7. Continúa en
 --------------
 
-:doc:`Parte 2: flujos, persistencia y operación </architecture/02-flows-persistence-and-operations>`. La arquitectura objetivo, los contratos públicos y la evolución multiplataforma están en la :doc:`Parte 3 </architecture/03-target-architecture-and-evolution>`.
+:doc:`Parte 2: flujos, persistencia y operación </architecture/current-flows-persistence-and-operations>`. La arquitectura objetivo, los contratos públicos y la evolución multiplataforma están en la :doc:`Parte 3 </architecture/target-architecture-and-evolution>`.

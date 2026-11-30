@@ -112,7 +112,7 @@ Población: las **112** rutas versionadas fuera de ``knowledge-base/references/`
    * - Ordinal de lectura
      - ``architecture/00-vocabulary.md`` a ``03-target-architecture-and-evolution.md`` (4)
      - Orden de las partes del diseño
-     - Legítimo mientras las partes no cambien de orden; un ordinal no es identidad
+     - Legítimo mientras las partes no cambien de orden; un ordinal no es identidad. **Retirado en la 1.4.3** (§133 a §138): la serie se renombró por responsabilidad (``design-vocabulary``, ``current-architecture``, ``current-flows-persistence-and-operations``, ``target-architecture-and-evolution``) y el orden lo da el ``toctree`` (N5). El censo conserva el juicio de su fecha
    * - Iteración
      - ``iteration-plan-e1.md``, ``-e2.md``, ``-e3.md``, ``evaluation-guide-e1.md`` (4)
      - Un plan por iteración: la iteración forma parte de la responsabilidad
@@ -464,9 +464,9 @@ Reglas comprobables, para documentos propios de la raíz documental ``doc/`` (de
    * - N4. Identificadores de producto de trabajo como prefijo con ancho fijo
      - ``adr-NNNN-``, ``uc-NN-``; el número coincide con el identificador del contenido
      - —
-   * - N5. Ordinal de lectura solo en series cerradas con orden propio
-     - ``NN-`` en ``architecture/``
-     - Se revisa si se añade una parte
+   * - N5. Sin ordinales de lectura en los nombres: el orden de lectura lo da el ``toctree`` (1.4.3, §133 y §137)
+     - Revisión al crear o renombrar: ningún nombre base empieza por un número que solo fije el orden de lectura. Hasta la 1.4.3, «ordinal de lectura solo en series cerradas con orden propio» admitía ``NN-`` en ``architecture/``
+     - Números que son identidad (N4) o que distinguen una ejecución (N6)
    * - N6. Registros de evidencia con su ejecución
      - Prefijo de tarea (``tNN-``) y sufijo de ejecución o *commit*
      - —
@@ -482,7 +482,7 @@ Reglas comprobables, para documentos propios de la raíz documental ``doc/`` (de
 
 **Una infracción** es un nombre que incumple N1, N3 o N4 sin pertenecer a una excepción. **Una diferencia semántica legítima** es un número o una fecha que forma parte de la identidad (N4, N5, N6, migraciones, registros históricos). Por eso un comprobador que solo buscara dígitos en los nombres sería incorrecto: marcaría las 38 ADR, las 41 especificaciones de UC y las 4 migraciones. Un comprobador futuro aplicaría N1, N3 y N4 con la lista de clases del §3; queda diferido hasta la reorganización. La clase de verificación de cada regla está en el §10.
 
-**Criterio terminológico de la documentación propia (CM14; instrucciones 1.1.0, §3, y 1.3.0, §4 y §108).** (1) El texto explicativo se escribe en español técnico. (2) Los identificadores técnicos (símbolos, rutas, archivos, órdenes, opciones y valores de vocabularios controlados como ``SATISFIED`` o ``MOVE``) van en inglés y como literal, sin traducirlos. (3) Un término metodológico o técnico de una fuente citada (BABOK, PMBOK, UML, RUP, Sphinx) se usa en su forma establecida en español si existe («línea base» para *baseline*) y, si no, en inglés y en cursiva; nunca con una traducción que cambie el significado (*stakeholder* no es «actor»). (4) Una palabra por concepto: los términos del diseño y del dominio salen del :doc:`vocabulario </architecture/00-vocabulary>`; un concepto nuevo se añade allí antes de usarse y no se introducen sinónimos por estilo. (5) No se usan como sinónimos en el mismo texto un término inglés y su traducción, salvo en la primera mención, que puede dar la equivalencia entre paréntesis. Se exceptúan las citas literales, los registros históricos y el material de terceros.
+**Criterio terminológico de la documentación propia (CM14; instrucciones 1.1.0, §3, y 1.3.0, §4 y §108).** (1) El texto explicativo se escribe en español técnico. (2) Los identificadores técnicos (símbolos, rutas, archivos, órdenes, opciones y valores de vocabularios controlados como ``SATISFIED`` o ``MOVE``) van en inglés y como literal, sin traducirlos. (3) Un término metodológico o técnico de una fuente citada (BABOK, PMBOK, UML, RUP, Sphinx) se usa en su forma establecida en español si existe («línea base» para *baseline*) y, si no, en inglés y en cursiva; nunca con una traducción que cambie el significado (*stakeholder* no es «actor»). (4) Una palabra por concepto: los términos del diseño y del dominio salen del :doc:`vocabulario </architecture/design-vocabulary>`; un concepto nuevo se añade allí antes de usarse y no se introducen sinónimos por estilo. (5) No se usan como sinónimos en el mismo texto un término inglés y su traducción, salvo en la primera mención, que puede dar la equivalencia entre paréntesis. Se exceptúan las citas literales, los registros históricos y el material de terceros.
 
 .. _standards-configuration-management-9-contrato-del-estandar-120-58:
 
@@ -667,9 +667,9 @@ Las reglas de nombres N1 a N9 del §8 y las condiciones de identidad y configura
      - Ninguna
      - Revisada
    * - N5
-     - Ordinal solo en series cerradas
-     - Convención propia
-     - ``architecture/``
+     - Sin ordinales de lectura (antes: ordinal solo en series cerradas)
+     - Instrucción 1.4.3, §133 y §137
+     - Nombres de documentos propios, diagramas y directorios
      - Obligatoria
      - Ninguna
      - Revisada
@@ -804,10 +804,10 @@ Las reglas de nombres N1 a N9 del §8 y las condiciones de identidad y configura
      - V2 toma el número del UC del nombre y rechaza duplicados; comparación nombre–título
      - V2: 0; correspondencia: 0 de 38 ADR y 0 de 41 UC distintos
    * - N5
-     - Los prefijos ``NN-`` solo aparecen en una serie cerrada y continua cuyo orden es parte de la lectura
+     - Ningún nombre lleva un número que solo fije el orden de lectura
      - Revisión semántica
-     - Revisión al añadir una parte
-     - 4 ordinales en ``architecture/``, serie ``00`` a ``03`` continua
+     - Revisión al crear o renombrar; nombres base de ``git ls-files doc tools tests`` que empiezan por dígitos y guion
+     - 0 tras la 1.4.3 (antes, 4 ordinales en ``architecture/``, serie ``00`` a ``03``, y 13 diagramas con su prefijo)
    * - N6
      - Un registro de evidencia que puede repetirse lleva en su nombre la tarea o la ejecución que lo distingue
      - Revisión semántica

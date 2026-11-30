@@ -167,7 +167,7 @@ Estados de la columna «Situación»: **existe** (con autoridad e identificador)
    * - Análisis
      - Diccionario del modelo
      - Existe
-     - :ref:`Diccionario del dominio <analysis-domain-dictionary>` (significado, desde la 1.4.0); el :doc:`vocabulario </architecture/00-vocabulary>` conserva los identificadores y los términos de diseño
+     - :ref:`Diccionario del dominio <analysis-domain-dictionary>` (significado, desde la 1.4.0); el :doc:`vocabulario </architecture/design-vocabulary>` conserva los identificadores y los términos de diseño
      - Término
      - §13.5
    * - Análisis
@@ -1074,7 +1074,7 @@ Las afirmaciones de los §2, §5, §21, §23, §24 y §26 de este modelo según 
 19. **Retirada:** no aplica mientras exista el producto.
 20. **Plantilla:** ninguna.
 21. **Ejemplo:** fila «yt-dlp» del §2: dependencia (librería) dentro de la frontera de extracción, versión fijada por ADR-0002.
-22. **Contraejemplo:** el :doc:`diagrama de componentes del diseño </architecture/01-architecture>`: describe el interior del sistema, no su frontera.
+22. **Contraejemplo:** el :doc:`diagrama de componentes del diseño </architecture/current-architecture>`: describe el interior del sistema, no su frontera.
 23. **Revisión:** al cambiar el registro de dependencias o el modelo de casos de uso.
 24. **Verificación:** la construcción de Sphinx con ``-W`` comprueba que el diagrama se procesa; nada comprueba la completitud de los elementos.
 
@@ -1171,7 +1171,7 @@ Las afirmaciones de los §2, §5, §21, §23, §24 y §26 de este modelo según 
 2. **Propósito:** que requisitos, diseño y código usen el mismo término para lo mismo.
 3. **Responsabilidad:** el agente lo mantiene; el Responsable lo revisa.
 4. **Nivel:** análisis, transversal a todos los documentos.
-5. **Autoridad:** :ref:`diccionario del dominio <analysis-domain-dictionary>` para el **significado** de los términos del dominio (desde la 1.4.0). El :doc:`vocabulario </architecture/00-vocabulary>` sigue siendo la autoridad de los **identificadores** y de los términos de diseño, del método y de terceros, y conserva todos sus términos (:ref:`diccionario, §1 <analysis-domain-dictionary-1-autoridad-y-separacion-de-responsabilidades>`). *Corrección de la 1.4.0 (DV-13):* hasta la 1.3.0 el vocabulario era la autoridad única.
+5. **Autoridad:** :ref:`diccionario del dominio <analysis-domain-dictionary>` para el **significado** de los términos del dominio (desde la 1.4.0). El :doc:`vocabulario </architecture/design-vocabulary>` sigue siendo la autoridad de los **identificadores** y de los términos de diseño, del método y de terceros, y conserva todos sus términos (:ref:`diccionario, §1 <analysis-domain-dictionary-1-autoridad-y-separacion-de-responsabilidades>`). *Corrección de la 1.4.0 (DV-13):* hasta la 1.3.0 el vocabulario era la autoridad única.
 6. **Entradas válidas:** conceptos del modelo conceptual, reglas definicionales y de tipo hecho (que el diccionario cita y no redefine), principios de nombres, términos nuevos de cualquier artefacto (se añaden antes de usarse).
 7. **Salidas:** términos usados por todos los productos; identificadores del código a través del vocabulario.
 8. **Identidad:** el término; los sinónimos, polisemias y divergencias se registran en el diccionario, §4 y §6 (``DV-NN``).

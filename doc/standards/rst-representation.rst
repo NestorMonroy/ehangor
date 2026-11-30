@@ -266,7 +266,7 @@ Las plantillas metodológicas (:doc:`templates/ </standards/templates/index>`) m
 12. Glosario
 ------------
 
-Un solo glosario, ``glossary.rst`` en la raíz documental, con la directiva ``.. glossary::`` y secciones por tipo de vocabulario; los documentos lo citan con ``:term:``. Al migrar sustituye a ``architecture/00-vocabulary.md``, que se convierte y no se copia (:ref:`estrategia documental, §12 <engineering-documentation-strategy-12-glosario-111-49>`).
+Un solo glosario, ``glossary.rst`` en la raíz documental, con la directiva ``.. glossary::`` y secciones por tipo de vocabulario; los documentos lo citan con ``:term:``. Al migrar sustituye a ``architecture/design-vocabulary.rst``, que se convierte y no se copia (:ref:`estrategia documental, §12 <engineering-documentation-strategy-12-glosario-111-49>`).
 
 13. Navegación
 --------------

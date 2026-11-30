@@ -170,10 +170,10 @@ Mantenibilidad
      - :ref:`Parte 1, §1 <architecture-01-architecture-1-principios-de-diseno>`
    * - SUP-S05
      - **Aceptado; vigente:** las reglas, los casos de uso y los componentes del motor no dependen de la interfaz: solo ``command_line`` importa ``argparse``, y ``jobs`` no importa mecanismos que varían por ambiente (``sqlite3``, ``subprocess``, ``multiprocessing``, ``ctypes``, ``signal``, ``yt_dlp``). Criterio: los contratos AR-02 y AR-04 de ``lint-imports``
-     - ADR-0032; :doc:`diseño, Parte 3 </architecture/03-target-architecture-and-evolution>`, §9.1
+     - ADR-0032; :doc:`diseño, Parte 3 </architecture/target-architecture-and-evolution>`, §9.1
    * - SUP-S06
      - **Aceptado, sin implementar:** el ensamblaje del producto (abrir la instalación, componer las implementaciones, recuperar y ejecutar la sesión) existe una sola vez y ninguna interfaz lo duplica. Criterio: un programa cliente de prueba ejecuta una sesión completa sin ``argparse`` ni stdout (AAC-02); ``command_line`` no importa ``sqlite3`` (AR-03)
-     - ADR-0032; :doc:`diseño, Parte 3 </architecture/03-target-architecture-and-evolution>`, §4.2
+     - ADR-0032; :doc:`diseño, Parte 3 </architecture/target-architecture-and-evolution>`, §4.2
 
 Seguridad
 ---------
@@ -268,10 +268,10 @@ Interoperabilidad
      - D-17
    * - SUP-I04
      - **Aceptado, sin implementar:** las vistas, los eventos, los errores, el progreso y las capacidades que se ofrecen a los consumidores llevan la versión del contrato; los cambios compatibles solo añaden campos, y quitar o cambiar uno exige una versión mayor. No exponen el owner token, la ruta de los parciales ni secretos. Criterio: pruebas de esquema por versión y valores trampa (AAC-03, AAC-06)
-     - D-17; :doc:`diseño, Parte 3 </architecture/03-target-architecture-and-evolution>`, §5
+     - D-17; :doc:`diseño, Parte 3 </architecture/target-architecture-and-evolution>`, §5
    * - SUP-I05
      - **Aceptado, sin implementar:** el canal de observación entrega el job event y el estado del job después de aplicarlo; ningún consumidor recibe el transporte interno de los workers. El progreso distingue un tamaño conocido, uno estimado y uno desconocido. Criterio: pruebas del canal; regla AR-05
-     - :doc:`diseño, Parte 3 </architecture/03-target-architecture-and-evolution>`, §5.3 y §5.4
+     - :doc:`diseño, Parte 3 </architecture/target-architecture-and-evolution>`, §5.3 y §5.4
    * - SUP-I06
      - **Aceptado (2.6.0), sin implementar:** el motor acepta solicitudes de otras aplicaciones con el mecanismo de cada plataforma (en Android, ``SEND`` y ``VIEW`` con ``text/plain``; en iOS y Windows, el mecanismo que se cualifique) y las convierte en el mismo comando público de encolado (BR-48). Criterio: prueba del adaptador de cada plataforma con texto con una URL, con varias y sin ninguna
      - UC-02 A15; :ref:`análisis, §15 <requirements-requirements-analysis-15-descubrimiento-funcional-250>`
@@ -328,13 +328,13 @@ Portabilidad y distribución
      - Revisión de exclusiones
    * - SUP-C08
      - **Aceptado, sin implementar:** la parte portable de la identidad de una petición y la identidad de cada output no dependen de rutas, de su normalización ni del sistema operativo. Criterio: son iguales en dos instalaciones con rutas distintas (AAC-04, AR-06)
-     - ADR-0033; :doc:`diseño, Parte 3 </architecture/03-target-architecture-and-evolution>`, §6
+     - ADR-0033; :doc:`diseño, Parte 3 </architecture/target-architecture-and-evolution>`, §6
    * - SUP-C09
      - **Aceptado, parcial:** cada responsabilidad que varía por ambiente (ejecución, terminación, almacenamiento, ubicación de la instalación, secretos, programación, avisos, multimedia) tiene su propio contrato, con un consumidor real y una suite de pruebas que cumple toda implementación; ningún contrato reúne varias. Ningún contrato funcional exige que un job sea un proceso. Criterio: AAC-05; las pruebas de ``job_queue`` pasan con ``ScriptedWorkerPool`` (hoy se cumple para ``WorkerPool``, ``JobStore`` y ``ProcessTreeTerminator``)
-     - ADR-0032; :doc:`diseño, Parte 3 </architecture/03-target-architecture-and-evolution>`, §8
+     - ADR-0032; :doc:`diseño, Parte 3 </architecture/target-architecture-and-evolution>`, §8
    * - SUP-C10
      - **Aceptado, sin implementar:** una instalación existente se actualiza a cada versión nueva sin borrar su base de datos, sus reclamaciones ni su historial. Criterio: prueba de migración desde cada versión publicada del esquema (AAC-08)
-     - :doc:`diseño, Parte 3 </architecture/03-target-architecture-and-evolution>`, §11.2
+     - :doc:`diseño, Parte 3 </architecture/target-architecture-and-evolution>`, §11.2
    * - SUP-C11
      - **Aceptado (2.6.0), sin implementar:** los nombres de archivo que genera el producto son válidos en el sistema de archivos del destino (caracteres y nombres reservados, longitud y normalización de cada sistema), con un carácter de reemplazo configurable y sin una normalización única para todos los sistemas. Criterio: tabla de casos por sistema de archivos (NTFS, FAT32/exFAT, ext4, APFS y almacenamiento compartido de Android)
      - UC-18; GreenTuber y NewPipe (``file_rename_charset``, ``file_replacement_character``), YTDLnis (``restrict_filenames``, ``trim_filenames``); :ref:`análisis, §15 <requirements-requirements-analysis-15-descubrimiento-funcional-250>`

@@ -1,0 +1,47 @@
+file	updated	kinds
+doc/analysis/index.rst	2	doc=2
+doc/analysis/processes.rst	1	doc=1
+doc/analysis/system-context.rst	2	doc=2
+doc/architecture/architecture-classification.rst	1	doc=1
+doc/architecture/current-architecture.rst	9	doc=3, figure=6
+doc/architecture/current-flows-persistence-and-operations.rst	17	doc=5, figure=12
+doc/architecture/decisions/adr-0011-code-conventions.rst	1	doc=1
+doc/architecture/decisions/adr-0013-process-tree-terminator-abstraction.rst	1	doc=1
+doc/architecture/decisions/adr-0014-use-case-structure-and-vocabulary.rst	2	doc=2
+doc/architecture/decisions/adr-0015-project-and-package-name.rst	1	doc=1
+doc/architecture/decisions/adr-0016-component-packages-and-flat-layout.rst	1	doc=1
+doc/architecture/decisions/adr-0017-ffmpeg-inspired-public-api-and-dependency-graph.rst	1	doc=1
+doc/architecture/decisions/adr-0022-hybrid-approach-and-task-decomposition.rst	1	doc=1
+doc/architecture/decisions/adr-0023-roles-and-scope-boxed-iterations.rst	1	doc=1
+doc/architecture/decisions/adr-0028-playlist-child-output-template.rst	1	doc=1
+doc/architecture/decisions/adr-0032-reusable-engine-and-platform-capabilities.rst	1	doc=1
+doc/architecture/index.rst	4	toctree=4
+doc/architecture/target-architecture-and-evolution.rst	10	doc=2, figure=8
+doc/engineering/development-case.rst	4	doc=4
+doc/engineering/documentation-strategy.rst	1	literal=1
+doc/engineering/mechanism-inventory.rst	2	literal=2
+doc/knowledge-base/index.rst	1	doc=1
+doc/knowledge-base/methodology/grapple.rst	4	doc=4
+doc/knowledge-base/methodology/work-product-model.rst	3	doc=3
+doc/knowledge-base/research/applicability-matrix.rst	1	doc=1
+doc/knowledge-base/research/inference-qualification-analysis.rst	1	doc=1
+doc/knowledge-base/research/model-artifact-acquisition-analysis.rst	1	doc=1
+doc/knowledge-base/research/multiplatform-organization-analysis.rst	1	doc=1
+doc/knowledge-base/research/on-device-inference-analysis.rst	4	doc=4
+doc/knowledge-base/research/thyrox-analysis.rst	1	doc=1
+doc/project-management/compliance-matrix.rst	1	doc=1
+doc/project-management/iteration-plan-e3.rst	1	doc=1
+doc/requirements/requirements-analysis.rst	2	doc=2
+doc/requirements/supplementary-specification.rst	7	doc=7
+doc/requirements/traceability.rst	1	doc=1
+doc/requirements/use-case-model.rst	1	doc=1
+doc/requirements/use-cases/uc-18-manage-download-profiles.rst	1	doc=1
+doc/standards/configuration-management.rst	1	doc=1
+doc/standards/requirements-and-modeling.rst	1	doc=1
+doc/standards/rst-representation.rst	1	literal=1
+tests/tools/requirements/fixtures/rst/doc/index.rst	1	literal=1
+tests/tools/requirements/test_check_requirements_model.py	1	literal=1
+tools/requirements/check_requirements_model.py	1	literal=1
+tools/requirements/requirements_sources.py	1	literal=1
+doc/engineering/document-disposition.csv	30	rows=30 (path, target, disposition RENAME, justification; responsibility of 13 SVG rows)
+doc/engineering/document-disposition.rst	-	regenerated view (document_disposition --output)

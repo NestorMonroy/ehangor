@@ -74,7 +74,7 @@ Modelo de procesos
 1.1 Niveles de análisis
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-Cuatro niveles (1.4.0, §64); este documento trata los tres primeros. Los procesos técnicos (cómo se reparten los trabajos entre procesos del sistema operativo, cómo se guarda la cola) están en el :doc:`diseño </architecture/02-flows-persistence-and-operations>` y no se rediseñan aquí. Un proceso no es una secuencia de operaciones de código.
+Cuatro niveles (1.4.0, §64); este documento trata los tres primeros. Los procesos técnicos (cómo se reparten los trabajos entre procesos del sistema operativo, cómo se guarda la cola) están en el :doc:`diseño </architecture/current-flows-persistence-and-operations>` y no se rediseñan aquí. Un proceso no es una secuencia de operaciones de código.
 
 .. list-table::
    :header-rows: 1

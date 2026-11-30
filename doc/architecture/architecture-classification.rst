@@ -63,7 +63,7 @@ Clasificación de la arquitectura
    * - Cola persistente en SQLite con migraciones
      - Lógica, física
      - ``IMPLEMENTED``
-     - ADR-0010, :doc:`Parte 2, §2 </architecture/02-flows-persistence-and-operations>`
+     - ADR-0010, :doc:`Parte 2, §2 </architecture/current-flows-persistence-and-operations>`
      - ``tests/job_storage``; fixture del predecesor (ADR-0037)
    * - Pool fijo de workers en procesos
      - Proceso

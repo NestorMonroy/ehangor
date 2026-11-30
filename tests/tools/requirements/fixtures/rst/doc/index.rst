@@ -23,7 +23,7 @@ El fixture usa el :term:`modelo de casos de uso` y la regla :ref:`BR-01 <br-01>`
    requirements/traceability
    analysis/processes
    analysis/capabilities
-   architecture/03-target-architecture-and-evolution
+   architecture/target-architecture-and-evolution
    project-management/risk-list
    project-management/iteration-plan-e3
    project-management/governance

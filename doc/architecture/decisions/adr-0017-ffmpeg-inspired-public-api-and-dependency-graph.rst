@@ -47,5 +47,5 @@ Consecuencias
 
 - La regla "fuera de un paquete solo se importan sus contratos" deja de depender de la memoria de cada persona: la comprueba ``lint-imports``.
 - ``import-linter`` se añade a ``[dependency-groups] dev`` y se ejecuta junto con las pruebas.
-- El vocabulario incorpora *public API* y *composition root* (:doc:`vocabulario </architecture/00-vocabulary>`).
+- El vocabulario incorpora *public API* y *composition root* (:doc:`vocabulario </architecture/design-vocabulary>`).
 - Que ``media_source.py`` no importe ``yt_dlp`` se revisa en código: los patrones de ``import-linter`` trabajan por segmentos completos del nombre y el contrato autoriza a todo ``media_extraction/``.

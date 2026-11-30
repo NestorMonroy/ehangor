@@ -1,0 +1,19 @@
+old	new	reason
+doc/architecture/00-vocabulary.rst	doc/architecture/design-vocabulary.rst	Vocabulario de diseño (identificadores, términos de la solución y del método); desde la 1.4.0 el significado de los términos del dominio lo fija el diccionario del dominio (campo «Separación de responsabilidades» del propio documento)
+doc/architecture/01-architecture.rst	doc/architecture/current-architecture.rst	Arquitectura vigente: principios, paquetes, reglas de dependencia, entidades y contratos, job events, ciclo de vida
+doc/architecture/02-flows-persistence-and-operations.rst	doc/architecture/current-flows-persistence-and-operations.rst	Flujos, persistencia y operación vigentes. Se descartó el candidato current-execution-and-persistence porque omite §4 (CLI y configuración) y §5 (estrategia de pruebas)
+doc/architecture/03-target-architecture-and-evolution.rst	doc/architecture/target-architecture-and-evolution.rst	Responsabilidad vigente: arquitectura objetivo propuesta, contratos públicos y evolución, con las cualificaciones que los sustentan. El carácter histórico y el alcance heredado son estado, no responsabilidad: van en los metadatos (reclasificación §141), no en el nombre
+doc/architecture/diagrams/01-architecture-component-dependencies.{puml,svg}	doc/architecture/diagrams/current-architecture-component-dependencies.{puml,svg}	Prefijo = documento propietario (convención de los demás diagrams/: behavior-models-*, domain-model-*, requirements-analysis-*)
+doc/architecture/diagrams/01-architecture-entities-and-contracts.{puml,svg}	doc/architecture/diagrams/current-architecture-entities-and-contracts.{puml,svg}	Ídem
+doc/architecture/diagrams/01-architecture-job-lifecycle.{puml,svg}	doc/architecture/diagrams/current-architecture-job-lifecycle.{puml,svg}	Ídem
+doc/architecture/diagrams/02-flows-cancellation.{puml,svg}	doc/architecture/diagrams/current-flows-cancellation.{puml,svg}	Ídem (current-flows abrevia current-flows-persistence-and-operations, como 02-flows abreviaba el anterior)
+doc/architecture/diagrams/02-flows-download.{puml,svg}	doc/architecture/diagrams/current-flows-download.{puml,svg}	Ídem
+doc/architecture/diagrams/02-flows-enqueue.{puml,svg}	doc/architecture/diagrams/current-flows-enqueue.{puml,svg}	Ídem
+doc/architecture/diagrams/02-flows-expansion.{puml,svg}	doc/architecture/diagrams/current-flows-expansion.{puml,svg}	Ídem
+doc/architecture/diagrams/02-flows-recovery-and-resume.{puml,svg}	doc/architecture/diagrams/current-flows-recovery-and-resume.{puml,svg}	Ídem
+doc/architecture/diagrams/02-flows-sqlite-model.{puml,svg}	doc/architecture/diagrams/current-flows-sqlite-model.{puml,svg}	Ídem
+doc/architecture/diagrams/03-target-capabilities.{puml,svg}	doc/architecture/diagrams/target-architecture-capabilities.{puml,svg}	Ídem
+doc/architecture/diagrams/03-target-current-execution-flow.{puml,svg}	doc/architecture/diagrams/target-architecture-current-execution-flow.{puml,svg}	Ídem; el prefijo nombra el documento, no el estado (el diagrama muestra el flujo vigente, §16.2)
+doc/architecture/diagrams/03-target-logical-view.{puml,svg}	doc/architecture/diagrams/target-architecture-logical-view.{puml,svg}	Ídem
+doc/architecture/diagrams/03-target-verified-dependency-graph.{puml,svg}	doc/architecture/diagrams/target-architecture-verified-dependency-graph.{puml,svg}	Ídem; muestra el grafo vigente verificado (§2.2)
+tests/tools/requirements/fixtures/rst/doc/architecture/03-target-architecture-and-evolution.rst	tests/tools/requirements/fixtures/rst/doc/architecture/target-architecture-and-evolution.rst	El fixture reproduce la ruta que lee el modelo de requisitos (requirements_sources.DESIGN)

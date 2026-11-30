@@ -38,7 +38,7 @@ Decisión
   - Windows garantiza que no queden procesos huérfanos aunque el proceso principal muera.
   - No añade dependencias.
 
-- **Nombre:** el término *Job Object* no aparece en nombres propios. En el proyecto, *job* significa un job de la cola (:doc:`vocabulario </architecture/00-vocabulary>`); usarlo para un mecanismo del sistema operativo sería desinformación (principios de nombres #2 y #8).
+- **Nombre:** el término *Job Object* no aparece en nombres propios. En el proyecto, *job* significa un job de la cola (:doc:`vocabulario </architecture/design-vocabulary>`); usarlo para un mecanismo del sistema operativo sería desinformación (principios de nombres #2 y #8).
 
 Principios aplicados:
 

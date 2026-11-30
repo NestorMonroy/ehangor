@@ -6,7 +6,7 @@ Diseño — Parte 2: flujos, persistencia y operación
 
 :Estado: Borrador para revisión (versión 2: vocabulario corregido)
 :Fecha: 2026-11-22
-:Base: :doc:`vocabulario </architecture/00-vocabulary>`, :doc:`Parte 1 </architecture/01-architecture>` y :doc:`ADR-0001 a ADR-0021 </architecture/decisions/index>`
+:Base: :doc:`vocabulario </architecture/design-vocabulary>`, :doc:`Parte 1 </architecture/current-architecture>` y :doc:`ADR-0001 a ADR-0021 </architecture/decisions/index>`
 
 ----
 
@@ -57,10 +57,10 @@ Participantes:
 
 ``enqueue`` solo crea el job: no extrae ni descarga. Puede ejecutarse mientras otro proceso ejecuta ``run`` (:ref:`§2.4 <architecture-02-flows-persistence-and-operations-24-escritura-desde-varios-procesos>`).
 
-.. figure:: diagrams/02-flows-enqueue.svg
+.. figure:: diagrams/current-flows-enqueue.svg
    :alt: Secuencia de enqueue: CommandLine, EnqueueMedia y JobStore
 
-   Secuencia: encolar (fuente: ``diagrams/02-flows-enqueue.puml``).
+   Secuencia: encolar (fuente: ``diagrams/current-flows-enqueue.puml``).
 
 Las download options se fijan al encolar y viajan con el job: si después cambia la configuración, los jobs ya encolados no cambian de comportamiento.
 
@@ -69,10 +69,10 @@ Las download options se fijan al encolar y viajan con el job: si después cambia
 1.2 Expansión
 ~~~~~~~~~~~~~
 
-.. figure:: diagrams/02-flows-expansion.svg
+.. figure:: diagrams/current-flows-expansion.svg
    :alt: Secuencia de la expansión de un job
 
-   Secuencia: expansión (fuente: ``diagrams/02-flows-expansion.puml``).
+   Secuencia: expansión (fuente: ``diagrams/current-flows-expansion.puml``).
 
 - Los job events viajan del worker a ``RunQueue`` por el ``WorkerPool`` (:ref:`§3 <architecture-02-flows-persistence-and-operations-3-contrato-del-worker>`); el diagrama los simplifica como una flecha directa a ``JobEventApplier``.
 - ``process=False`` devuelve las playlist entries como un iterable perezoso. Se recorren por lotes (por ejemplo, de 50) sin cargar la playlist completa en memoria; ``playlist_index`` se calcula al enumerar. **A validar en el prototipo** con canales grandes.
@@ -85,10 +85,10 @@ Las download options se fijan al encolar y viajan con el job: si después cambia
 1.3 Descarga
 ~~~~~~~~~~~~
 
-.. figure:: diagrams/02-flows-download.svg
+.. figure:: diagrams/current-flows-download.svg
    :alt: Secuencia de la descarga de un job
 
-   Secuencia: descarga (fuente: ``diagrams/02-flows-download.puml``).
+   Secuencia: descarga (fuente: ``diagrams/current-flows-download.puml``).
 
 - **Dos postprocessors de registro:** ``SelectedFormatRecorder`` (``when='before_dl'``) y ``FinalPathRecorder`` (``when='after_move'``). La ruta final puede diferir de la plantilla tras unir o convertir.
 - **Reclamación del nombre final antes de descargar:** ``OutputOwnershipGuard`` (``when='before_dl'``, el primero) reclama la ruta final sin extensión en ``state/output-claims/``, a nombre del owner token del job (id e instante de creación). Si es de otro job, o si ya hay un archivo con ese nombre que el job no escribió, el job falla con ``FILESYSTEM`` sin tocar nada: yt-dlp ejecuta ``fixup`` y los postprocessors incluso sobre un archivo "ya descargado" (:doc:`ADR-0030 </architecture/decisions/adr-0030-final-file-ownership-claims>`).
@@ -101,10 +101,10 @@ Las download options se fijan al encolar y viajan con el job: si después cambia
 1.4 Cancelación
 ~~~~~~~~~~~~~~~
 
-.. figure:: diagrams/02-flows-cancellation.svg
+.. figure:: diagrams/current-flows-cancellation.svg
    :alt: Secuencia de la cancelación cooperativa y forzada
 
-   Secuencia: cancelación (fuente: ``diagrams/02-flows-cancellation.puml``).
+   Secuencia: cancelación (fuente: ``diagrams/current-flows-cancellation.puml``).
 
 - ``JobCancelledError`` **hereda de** ``DownloadCancelled`` **de yt-dlp,** para que yt-dlp la propague hasta ``download()`` sin convertirla en error.
 - **La bandera la activa un hilo de cancelación del worker,** que escucha ``cancellation_queue`` mientras el hilo principal ejecuta yt-dlp.
@@ -116,12 +116,12 @@ Las download options se fijan al encolar y viajan con el job: si después cambia
 1.5 Recuperación y reanudación
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. figure:: diagrams/02-flows-recovery-and-resume.svg
+.. figure:: diagrams/current-flows-recovery-and-resume.svg
    :alt: Secuencia de la recuperación y la reanudación
 
-   Secuencia: recuperación y reanudación (fuente: ``diagrams/02-flows-recovery-and-resume.puml``).
+   Secuencia: recuperación y reanudación (fuente: ``diagrams/current-flows-recovery-and-resume.puml``).
 
-- **Recuperar** (corregir estados tras un cierre inesperado) y **reanudar** (continuar una descarga parcial) son conceptos distintos (:doc:`vocabulario </architecture/00-vocabulary>`).
+- **Recuperar** (corregir estados tras un cierre inesperado) y **reanudar** (continuar una descarga parcial) son conceptos distintos (:doc:`vocabulario </architecture/design-vocabulary>`).
 - La reanudación de bytes la hace yt-dlp (``.part``, ``.ytdl``). El proyecto solo garantiza que **plantilla y formato sean los mismos** que en el primer intento.
 - **Cada job tiene su carpeta de parciales** (``<carpeta de descargas>/.partial/job-<id>``, ``paths.temp`` de yt-dlp), marcada con su owner token en ``.owner``: todo lo intermedio va ahí y solo el archivo terminado pasa a la carpeta final. Una carpeta con el mismo id y otro dueño (copia antigua de la base de datos restaurada) se aparta como ``orphan-job-<id>-<instante>`` sin borrar nada, y la descarga empieza de cero. Al terminar la descarga se borra la carpeta del job (:ref:`ADR-0010, seguimiento de T44 <architecture-decisions-adr-0010-sqlite-persistent-queue-seguimiento-de-t44-propiedad-de-los-archivos-de-cada-job-2026-11-25>`).
 - Si el sitio retiró el formato guardado, se acepta perder lo descargado antes que fallar.
@@ -138,10 +138,10 @@ Las download options se fijan al encolar y viajan con el job: si después cambia
 2.1 Modelo
 ~~~~~~~~~~
 
-.. figure:: diagrams/02-flows-sqlite-model.svg
+.. figure:: diagrams/current-flows-sqlite-model.svg
    :alt: Tablas jobs y job_requests y sus relaciones
 
-   Modelo del esquema SQLite (fuente: ``diagrams/02-flows-sqlite-model.puml``).
+   Modelo del esquema SQLite (fuente: ``diagrams/current-flows-sqlite-model.puml``).
 
 2.2 DDL inicial
 ~~~~~~~~~~~~~~~
@@ -198,7 +198,7 @@ Las download options se fijan al encolar y viajan con el job: si después cambia
 2.3 Decisiones del esquema
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-- **Nombres sin codificación** (:doc:`vocabulario </architecture/00-vocabulary>`): los índices se nombran por lo que permiten (``jobs_by_status``, ``unique_active_download_per_media``), sin prefijos ``ix_``/``ux_``; ``download_options`` no lleva el sufijo ``_json``, aunque se almacene como JSON.
+- **Nombres sin codificación** (:doc:`vocabulario </architecture/design-vocabulary>`): los índices se nombran por lo que permiten (``jobs_by_status``, ``unique_active_download_per_media``), sin prefijos ``ix_``/``ux_``; ``download_options`` no lleva el sufijo ``_json``, aunque se almacene como JSON.
 - ``download_options`` **como JSON:** cambian con más frecuencia que el resto del modelo y nunca se filtra por ellas; así no hace falta una migración por cada opción nueva.
 - **Contexto de playlist en columnas:** sí se consulta (orden, agrupación en ``list``) y alimenta la plantilla de salida.
 - **Fechas en texto ISO 8601 UTC:** SQLite no tiene tipo fecha; el texto ISO es legible y se ordena bien.
@@ -447,6 +447,6 @@ Los comandos usan los mismos verbos que los casos de uso, para que haya una sola
    * - Configuración concreta de Ruff y mypy
      - Iteración E1 (:doc:`ADR-0019 </architecture/decisions/adr-0019-code-quality-tools>`)
    * - Arquitectura objetivo, contratos públicos y evolución multiplataforma
-     - Analysis and Design en la :doc:`Parte 3 </architecture/03-target-architecture-and-evolution>`
+     - Analysis and Design en la :doc:`Parte 3 </architecture/target-architecture-and-evolution>`
    * - Reevaluación del contrato del worker (ADR-0008)
      - Cerrada en la :ref:`Parte 3, §16 <architecture-03-target-architecture-and-evolution-16-arquitectura-de-ejecucion-cualificacion-de-adr-0008>` y :doc:`ADR-0034 </architecture/decisions/adr-0034-single-coordinator-and-isolated-execution>`: se conserva el pool como mecanismo de escritorio

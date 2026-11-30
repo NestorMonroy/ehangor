@@ -168,7 +168,7 @@ SUPPLEMENTARY_PATH = "docs/source/requirements/supplementary-specification.rst"
 ANALYSIS_PATH = "docs/source/requirements/requirements-analysis.rst"
 MODEL_PATH = "docs/source/requirements/use-case-model.rst"
 USE_CASE_PATH = "docs/source/requirements/use-cases/uc-01-enqueue.rst"
-DESIGN_PATH = "docs/source/architecture/03-target-architecture-and-evolution.rst"
+DESIGN_PATH = "docs/source/architecture/target-architecture-and-evolution.rst"
 RULES = document("Reglas", table(row("BR-01", "C", "Regla")))
 SUPPLEMENTARY = document("Suplementarios", table(row("SUP-F01", "Salida")))
 

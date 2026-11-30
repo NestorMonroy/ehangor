@@ -39,7 +39,7 @@ Las reglas sobre requisitos y modelos están repartidas entre la base de conocim
      - :doc:`Análisis </analysis/index>`: contexto, actores, procesos, capacidades, dominio, comportamiento
      - Qué modela cada uno
    * - Vocabulario
-     - :doc:`Vocabulario del proyecto </architecture/00-vocabulary>`
+     - :doc:`Vocabulario del proyecto </architecture/design-vocabulary>`
      - Una palabra por concepto
    * - Relaciones
      - :doc:`Relaciones semánticas </knowledge-base/traceability/semantic-relations>`

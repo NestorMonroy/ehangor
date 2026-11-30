@@ -72,7 +72,7 @@ La instrucción (§19) lista quince actividades que recorren los cinco segmentos
      - Existente en el diseño; conceptual nuevo
    * - \5. Diccionario del modelo
      - Necesidades
-     - :doc:`Vocabulario </architecture/00-vocabulary>`, declarado diccionario canónico
+     - :doc:`Vocabulario </architecture/design-vocabulary>`, declarado diccionario canónico
      - Existente
    * - \6. Necesidades del sistema
      - Necesidades
@@ -92,7 +92,7 @@ La instrucción (§19) lista quince actividades que recorren los cinco segmentos
      - Existente
    * - \10. Interacciones
      - Análisis
-     - Secuencias del :doc:`diseño, Parte 2, §1 </architecture/02-flows-persistence-and-operations>`; :doc:`modelos de comportamiento </analysis/behavior-models>`
+     - Secuencias del :doc:`diseño, Parte 2, §1 </architecture/current-flows-persistence-and-operations>`; :doc:`modelos de comportamiento </analysis/behavior-models>`
      - Existente para 5 flujos; brechas registradas
    * - \11. Cambios de estado
      - Análisis
@@ -104,7 +104,7 @@ La instrucción (§19) lista quince actividades que recorren los cinco segmentos
      - Existente; clasificación nueva
    * - \13. Diseño guiado por requisitos
      - Diseño
-     - :doc:`Diseño, Parte 3 </architecture/03-target-architecture-and-evolution>` (realización de los UC)
+     - :doc:`Diseño, Parte 3 </architecture/target-architecture-and-evolution>` (realización de los UC)
      - Existente; diseño objetivo pendiente de E3
    * - \14. Verificación
      - Desarrollo
@@ -119,4 +119,4 @@ La instrucción (§19) lista quince actividades que recorren los cinco segmentos
 -----------------
 
 - Los segmentos guían qué modelo falta, no el orden de las carpetas. Las brechas están en el :ref:`inventario de modelos <analysis-index-2-matriz-de-brechas>`.
-- El libro sitúa el modelo de datos y el despliegue también en el análisis; en ehangor el modelo de datos implementado está en el :doc:`diseño, Parte 2, §2 </architecture/02-flows-persistence-and-operations>` y el despliegue de los sistemas cooperantes en el :doc:`contexto </analysis/system-context>`.
+- El libro sitúa el modelo de datos y el despliegue también en el análisis; en ehangor el modelo de datos implementado está en el :doc:`diseño, Parte 2, §2 </architecture/current-flows-persistence-and-operations>` y el despliegue de los sistemas cooperantes en el :doc:`contexto </analysis/system-context>`.

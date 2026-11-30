@@ -1994,7 +1994,7 @@ Recupera el §7.2 (métodos y fuentes de la 1.4.1) y lo convierte en criterios o
      - Inventario de referencias; registro de ejecuciones
    * - *device qualification*
      - Comprobación técnica del equipo
-     - :doc:`Vocabulario </architecture/00-vocabulary>`, §1.3
+     - :doc:`Vocabulario </architecture/design-vocabulary>`, §1.3
    * - Nivel de evidencia «Cualificado» (**nuevo**)
      - Un hallazgo: «satisfacción demostrada de criterios de una actividad»
      - Instrucción 1.4.2, §16 (convención de la ejecución, no autoridad de ehangor)
