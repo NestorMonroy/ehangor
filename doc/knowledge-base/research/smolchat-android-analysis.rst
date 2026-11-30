@@ -324,7 +324,7 @@ Dos dispositivos ``arm64-v8a`` pueden diferir en extensiones; por eso SmolChat c
 
 **Información incorrecta y *fallback* (INF):** si el núcleo infra-informa (por ejemplo, un núcleo antiguo sin el bit ``HWCAP2`` de I8MM) se carga una variante menos específica: es seguro y solo pierde lo que la variante aporte. Si sobre-informa, la variante podría ejecutar una instrucción no soportada (``SIGILL``); el riesgo se limita al código JNI porque ggml es común a todas (§9). No hay *fallback* ante un fallo de carga: ``System.loadLibrary`` no está protegido, así que un ``UnsatisfiedLinkError`` en el bloque estático deja la clase ``SmolLM`` sin inicializar (``ExceptionInInitializerError`` y, después, ``NoClassDefFoundError``). En ARM con núcleos heterogéneos, ``/proc/cpuinfo`` y ``HWCAP`` describen el conjunto común que el núcleo expone (INF; no verificado en dispositivos).
 
-**EJE (anfitrión x86_64):** la biblioteca ``smollm_cpu_features`` compilada para el anfitrión devuelve características x86 (por ejemplo ``avx512_fp16``, que contiene la subcadena ``fp16``); ilustra la fragilidad de la comprobación por subcadena, aunque en x86 la selección ARM no se ejecuta (``/tmp/exp142/smolchat/run-smollm.log``).
+**EJE (anfitrión x86_64):** la biblioteca ``smollm_cpu_features`` compilada para el anfitrión devuelve características x86 (por ejemplo ``avx512_fp16``, que contiene la subcadena ``fp16``); ilustra la fragilidad de la comprobación por subcadena, aunque en x86 la selección ARM no se ejecuta (``/tmp/exp142/smolchat/run-smollm.log``; conservado en ``.agents/workspace/smolchat-android-research/results/``).
 
 .. _knowledge-base-research-smolchat-android-analysis-9-variantes:
 
@@ -562,7 +562,7 @@ Estado común: ``nativePtr`` (no ``@Volatile``) en Kotlin; en C++, ``_model``, `
 
 **Mecanismo (INS):** ``gguf_init_from_file`` con ``no_alloc = true`` (``GGUFReader.cpp:9-10``) lee cabecera, pares clave-valor y descriptores de tensores **sin leer pesos**. Solo se exponen ``<arquitectura>.context_length`` leído como ``u32`` (l. 15-28) y ``tokenizer.chat_template`` (l. 30-41). No hay ``gguf_free`` ni ``close()``: cada ``load`` pierde el contexto GGUF (vocabulario incluido), en ``SmolLM.load`` y en dos puntos de ``DownloadModelsViewModel`` (l. 97 y 165). La importación comprueba solo los cuatro bytes de ``GGUF`` (``DownloadModelActivity.kt:237-243``).
 
-**EJE (arnés Java propio con el** ``libggufreader`` **compilado para el anfitrión y GGUF sintéticos escritos con un generador propio,** ``/tmp/exp142/smolchat/run-gguf.log``\ **):**
+**EJE (arnés Java propio con el** ``libggufreader`` **compilado para el anfitrión y GGUF sintéticos escritos con un generador propio,** ``/tmp/exp142/smolchat/run-gguf.log``\ **; conservado en** ``.agents/workspace/smolchat-android-research/results/``\ **):**
 
 .. list-table::
    :header-rows: 1
@@ -911,7 +911,7 @@ Reutilización (instrucción, §145): solo investigación y comprensión contrac
 
 **Restricción del entorno (RES):** ``sdkmanager``, ``ndk-build`` y ``$ANDROID_HOME`` no existen; no se descargaron SDK ni NDK (varios GB). No se construyeron AAR, APK ni ``.so`` ARM. Procedimiento para quien disponga de la cadena: inicializar los submódulos en un clon desechable, instalar plataforma 36, NDK 27.2.12479018 y CMake 3.22.1, ejecutar ``./gradlew :smollm:assembleRelease`` y examinar el AAR con ``unzip -l`` y ``llvm-readelf -d -l`` (``DT_NEEDED``, alineación ``LOAD`` de 16 KB) y ``llvm-objdump -d`` sobre ``libggml-cpu.so`` buscando instrucciones ``sdot``/``smmla`` para confirmar el §9.
 
-**Experimentos ejecutados** (fuera del repositorio, ``/tmp/exp142/smolchat``; no se copia nada a ehangor; el árbol de trabajo usa una copia de ``smollm/src/main/cpp`` y enlaces simbólicos a ``/tmp/ref142``):
+**Experimentos ejecutados** (fuera del repositorio, ``/tmp/exp142/smolchat``; no se copia nada a ehangor —desde la 1.4.3 los guiones, el arnés y los registros se conservan por contenido en ``.agents/workspace/smolchat-android-research/``—; el árbol de trabajo usa una copia de ``smollm/src/main/cpp`` y enlaces simbólicos a ``/tmp/ref142``):
 
 .. list-table::
    :header-rows: 1
