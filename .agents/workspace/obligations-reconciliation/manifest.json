@@ -1,0 +1,110 @@
+{
+  "activity": "obligations-reconciliation",
+  "kind": "findings",
+  "title": "Registro de las obligaciones de la 1.4.3 en la matriz de cumplimiento",
+  "objective": "Registrar las obligaciones I143-* de la instrucción 1.4.3 en doc/project-management/compliance-matrix.rst con el método, los estados y las clases de la matriz, con evidencia comprobada sobre 37adc62 y sin inventarla.",
+  "roles": ["requirements", "qa"],
+  "git": {
+    "base_branch": "process/agent-development-reconciliation",
+    "base_commit": "37adc62",
+    "branch": "ws/obligations-reconciliation",
+    "worktree": "/tmp/w143-oblig"
+  },
+  "scope": {
+    "write_scope": [
+      ".agents/workspace/obligations-reconciliation/**",
+      "doc/project-management/compliance-matrix.rst (delegación exclusiva) y sus vistas generadas"
+    ],
+    "exclusions": [
+      "doc/engineering/document-disposition.csv y su vista",
+      "índices toctree",
+      "cierre de I141-124b y veredicto de §91"
+    ]
+  },
+  "provenance": {
+    "instruction": "1.4.3 (§1–§232)",
+    "execution": "RUN-1.4.3",
+    "source_text": "Texto de la instrucción 1.4.3 entregado por el Responsable (4512 líneas, 232 apartados con encabezado '## N.')",
+    "date": "2026-11-30"
+  },
+  "references": [],
+  "dependencies": [
+    "Actividades integradas hasta 37adc62 (git log --first-parent 5d15513..37adc62)",
+    ".agents/workspace/integration-consistency/scripts/check_integration_line.sh",
+    ".agents/workspace/recovery-inventory/scripts/verify_preserved.py"
+  ],
+  "artifacts": [
+    {
+      "path": "findings/progress.md",
+      "kind": "finding",
+      "disposition": "PENDING_INTEGRATION",
+      "authority": "doc/project-management/compliance-matrix.rst"
+    },
+    {
+      "path": "findings/proposals.md",
+      "kind": "finding",
+      "disposition": "PENDING_INTEGRATION",
+      "authority": "doc/project-management/compliance-matrix.rst; doc/project-management/execution-register.rst; .agents/workspace/README.md"
+    },
+    {
+      "path": "findings/integration-line-5d15513-37adc62.tsv",
+      "sha256": "9282fa3a49f28a8acef41ec9995578639ada7e517cfac976409b8a69c6ccbc59",
+      "kind": "result",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "authority": "doc/project-management/compliance-matrix.rst (I143-88, I143-91)"
+    },
+    {
+      "path": "scripts/check_preserved_subset.py",
+      "sha256": "bf1b46771561917e1570d3931d733d7365fdded1a4963e28c9ae3d2839844fcf",
+      "kind": "script",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "authority": "doc/project-management/compliance-matrix.rst (I143-16, I143-29)"
+    }
+  ],
+  "not_preserved": [
+    {
+      "origin": "/tmp/w143-oblig-scripts/rows143.py, apply143.py",
+      "disposition": "INTEGRATED",
+      "destination": "doc/project-management/compliance-matrix.rst",
+      "justification": "Generadores de un solo uso: 133 filas I143, 103 correspondencias y las actualizaciones del §5.1, §5.3 y §6 están en la matriz (e295697)"
+    },
+    {
+      "origin": "/tmp/w143-oblig-line (clon local compartido)",
+      "disposition": "DISCARDED",
+      "destination": "—",
+      "justification": "Clon temporal para ejecutar check_integration_line.sh sin añadir worktrees al repositorio compartido; su resultado está en findings/integration-line-5d15513-37adc62.tsv"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "findings/integration-line-5d15513-37adc62.tsv",
+      "level": "Ejecutado",
+      "note": "PYTHON=<venv> check_integration_line.sh <clon> 5d15513..37adc62: 12 commits first-parent, 2 FAIL en enlaces (2d0082b, 065758e)"
+    },
+    {
+      "path": "doc/project-management/compliance-matrix.rst",
+      "level": "Ejecutado",
+      "note": "uv run python -m tools.governance.check_compliance: OK, 1219 obligaciones"
+    }
+  ],
+  "reproduction": [
+    "scripts/check_preserved_subset.py"
+  ],
+  "limitations": [
+    "La evidencia de cada fila se comprobó sobre 37adc62; lo integrado después exige actualizar las filas PENDING y PARTIAL y recomprobar las marcadas 'Evaluada sobre 37adc62'.",
+    "La línea de integración se midió solo en 5d15513..37adc62, con check_toctree, check_links y document_disposition --check-output, sin Sphinx por commit.",
+    "Las conductas sin rastro (§6, §14, §78, §79, §83, §202, §211) quedan NOT_VERIFIED con su indicio.",
+    "El registro de la obligación I143-13 lo hace el mismo frente que registra las filas; la auditoría independiente (I143-197) puede revisarlo.",
+    "Los guiones del generador no se conservan (precedente de la 1.4.2)."
+  ],
+  "target_authorities": [
+    "doc/project-management/compliance-matrix.rst"
+  ],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "branch": "ws/obligations-reconciliation",
+    "commit": null
+  },
+  "recovery": "Leer assignment.md, findings/progress.md (sección «Frontera») y findings/proposals.md; git log de ws/obligations-reconciliation. python3 -I .agents/workspace/obligations-reconciliation/scripts/check_preserved_subset.py desde la raíz.",
+  "disposition": "PENDING_INTEGRATION"
+}

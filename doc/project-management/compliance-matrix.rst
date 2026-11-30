@@ -5,7 +5,7 @@ Matriz de cumplimiento
 ======================
 
 :Responsabilidad: reconciliar, obligación por obligación, el cumplimiento de las instrucciones operativas del Responsable y derivar de ellas el estado de cada ámbito.
-:Estado: autoridad persistente. Creada en la instrucción 1.1.0 como matriz de la 1.0.0 por ámbitos (``succession/compliance-1-0-0.md``) y convertida en la 1.1.1 en esta autoridad única: inventario de obligaciones de todas las instrucciones y vista por ámbitos generada. En la 1.2.0 (§77 a §81) su unidad pasó de apartado a obligación individual; en la 1.2.1 (§9, §10 y §87 a §96) se añadieron los cambios autorizados, la vigencia, los criterios de aceptación y la clasificación de lo que falta. En la fase 2 de la 1.2.1 se fijaron los veredictos de la 1.2.0 que dependían del trabajo de esa ejecución, se añadieron las obligaciones de la 1.2.1 y el verificador pasó a leer la matriz en Markdown o en RST. En la 1.3.0 (§104 a §109) se añadieron sus obligaciones con el mismo método, se reconciliaron de forma focalizada las obligaciones históricas afectadas por la reorganización y los incumplimientos pasaron a registrar acción preventiva, estado de resolución y aplicabilidad actual (§5.3). En la 1.4.0 (§176 a §178) se añadieron sus obligaciones con el mismo método, agrupando los apartados que solo reiteran o precisan otros (§2), y se reconciliaron de forma focalizada las obligaciones de visión, negocio, interesados, dominio, RST, Mermaid, FFmpeg, reutilización y agentes, con dos cambios autorizados nuevos (AC-07 y AC-08). En la 1.4.1 (§11) se asentó la publicación de la 1.4.0 y se añadieron sus obligaciones con el mismo método, agrupando los apartados que solo reiteran o precisan otros, con las investigaciones integradas como evidencia, las dependientes del cierre ``PENDING`` y un incumplimiento nuevo (I141-124b, regeneraciones repetidas de una vista generada). En la 1.4.2 la coordinación asentó la publicación de la 1.4.1 (``24ef86f``) y se añadieron sus obligaciones con el mismo método, agrupando en una fila los apartados que precisan un aspecto de cada Parte de investigación, con las investigaciones integradas como evidencia, las dependientes del cierre ``PENDING`` y la eficacia de la medida preventiva de I141-124b por comprobar (I142-151b), sin cerrar ese incumplimiento. Se mantiene con cada instrucción; no se crea una matriz por instrucción. Última comprobación: 2026-11-29, sobre ``1f3500a`` de la rama de trabajo de la 1.4.1 (``research/multimedia-and-local-inference``) y, para las filas reconciliadas tras la integración y la auditoría independiente, sobre ``a9ff759`` y las correcciones que la siguen; las filas de la 1.4.2, sobre ``dd03102`` de su rama de trabajo (``research/model-resources-and-native-integration``); las filas de cierre se completan con la configuración examinada.
+:Estado: autoridad persistente. Creada en la instrucción 1.1.0 como matriz de la 1.0.0 por ámbitos (``succession/compliance-1-0-0.md``) y convertida en la 1.1.1 en esta autoridad única: inventario de obligaciones de todas las instrucciones y vista por ámbitos generada. En la 1.2.0 (§77 a §81) su unidad pasó de apartado a obligación individual; en la 1.2.1 (§9, §10 y §87 a §96) se añadieron los cambios autorizados, la vigencia, los criterios de aceptación y la clasificación de lo que falta. En la fase 2 de la 1.2.1 se fijaron los veredictos de la 1.2.0 que dependían del trabajo de esa ejecución, se añadieron las obligaciones de la 1.2.1 y el verificador pasó a leer la matriz en Markdown o en RST. En la 1.3.0 (§104 a §109) se añadieron sus obligaciones con el mismo método, se reconciliaron de forma focalizada las obligaciones históricas afectadas por la reorganización y los incumplimientos pasaron a registrar acción preventiva, estado de resolución y aplicabilidad actual (§5.3). En la 1.4.0 (§176 a §178) se añadieron sus obligaciones con el mismo método, agrupando los apartados que solo reiteran o precisan otros (§2), y se reconciliaron de forma focalizada las obligaciones de visión, negocio, interesados, dominio, RST, Mermaid, FFmpeg, reutilización y agentes, con dos cambios autorizados nuevos (AC-07 y AC-08). En la 1.4.1 (§11) se asentó la publicación de la 1.4.0 y se añadieron sus obligaciones con el mismo método, agrupando los apartados que solo reiteran o precisan otros, con las investigaciones integradas como evidencia, las dependientes del cierre ``PENDING`` y un incumplimiento nuevo (I141-124b, regeneraciones repetidas de una vista generada). En la 1.4.2 la coordinación asentó la publicación de la 1.4.1 (``24ef86f``) y se añadieron sus obligaciones con el mismo método, agrupando en una fila los apartados que precisan un aspecto de cada Parte de investigación, con las investigaciones integradas como evidencia, las dependientes del cierre ``PENDING`` y la eficacia de la medida preventiva de I141-124b por comprobar (I142-151b), sin cerrar ese incumplimiento. En la 1.4.3 se añadieron sus obligaciones con el mismo método sobre ``37adc62`` de la rama de trabajo ``process/agent-development-reconciliation``, con las actividades integradas como evidencia, las que dependen de actividades en curso ``PENDING`` o ``PARTIAL``, la eficacia de la medida preventiva de I141-124b ``PARTIAL`` sin cerrar ese incumplimiento (I143-91) y un incumplimiento nuevo (I143-88, referencias a un documento renombrado rotas en dos fusiones intermedias). Se mantiene con cada instrucción; no se crea una matriz por instrucción. Última comprobación: 2026-11-30, sobre ``37adc62`` para las filas de la 1.4.3; 2026-11-29, sobre ``1f3500a`` de la rama de trabajo de la 1.4.1 (``research/multimedia-and-local-inference``) y, para las filas reconciliadas tras la integración y la auditoría independiente, sobre ``a9ff759`` y las correcciones que la siguen; las filas de la 1.4.2, sobre ``dd03102`` de su rama de trabajo (``research/model-resources-and-native-integration``); las filas de cierre se completan con la configuración examinada.
 :Procedencia de las obligaciones: el texto de cada instrucción entregado por el Responsable. Cada obligación conserva la sección de la que procede; no se usa ningún registro de conversaciones y no se inventa contenido que no esté en el texto. Un cambio autorizado (§4.2) procede del texto de una instrucción o de una orden del Responsable que una instrucción posterior o un documento versionado registra; la matriz cita esa fuente.
 :Verificación: ``tools/governance/check_compliance.py``, que lee esta matriz en Markdown o en RST con los lectores comunes, comprueba identificadores, columnas, estados, evidencia, clasificación de lo que falta, población declarada, correspondencia, cambios autorizados, criterios y registros de incumplimiento (§5.3), y regenera la vista por ámbitos y las métricas (§2 y §3). Es una comprobación estructural: **no sustituye la auditoría semántica**; no comprueba que una fila sea una obligación individual ni que su estado corresponda a la evidencia.
 
@@ -161,37 +161,37 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 1
      - ``NOT_VERIFIED``
    * - Propósito y restricciones
-     - 44
-     - 44
-     - 31
+     - 48
+     - 48
+     - 34
      - 0
      - 0
-     - 13
+     - 14
      - ``NOT_VERIFIED``
    * - Publicación
-     - 43
-     - 43
+     - 45
+     - 45
      - 37
      - 0
      - 1
-     - 5
+     - 7
      - ``NONCOMPLIANT``
    * - Verificación y evidencia
+     - 79
+     - 79
      - 66
-     - 66
-     - 65
+     - 6
      - 1
-     - 0
-     - 0
-     - ``PARTIAL``
+     - 6
+     - ``NONCOMPLIANT``
    * - Inventario y disposición
-     - 2
-     - 2
-     - 2
+     - 12
+     - 12
+     - 8
+     - 3
      - 0
-     - 0
-     - 0
-     - ``SATISFIED``
+     - 1
+     - ``NOT_VERIFIED``
    * - Fundamentos de Kaupamex
      - 20
      - 20
@@ -209,17 +209,17 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 0
      - ``SATISFIED``
    * - Metodologías
-     - 19
-     - 19
-     - 18
+     - 30
+     - 30
+     - 29
      - 1
      - 0
      - 0
      - ``PARTIAL``
    * - Negocio y producto
-     - 25
-     - 25
-     - 25
+     - 29
+     - 29
+     - 29
      - 0
      - 0
      - 0
@@ -233,10 +233,10 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 0
      - ``SATISFIED``
    * - Jerarquía de requisitos
-     - 20
-     - 20
-     - 19
-     - 1
+     - 23
+     - 23
+     - 21
+     - 2
      - 0
      - 0
      - ``PARTIAL``
@@ -257,44 +257,44 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 0
      - ``NONCOMPLIANT``
    * - Trazabilidad
+     - 14
+     - 14
      - 13
-     - 13
-     - 12
      - 1
      - 0
      - 0
      - ``PARTIAL``
    * - Modelos de análisis
-     - 59
-     - 59
-     - 53
+     - 68
+     - 68
+     - 62
      - 6
      - 0
      - 0
      - ``PARTIAL``
    * - Arquitectura documental
-     - 65
-     - 65
-     - 64
+     - 72
+     - 72
+     - 71
      - 1
      - 0
      - 0
      - ``PARTIAL``
    * - Gobernanza
-     - 6
-     - 6
-     - 6
-     - 0
-     - 0
-     - 0
-     - ``SATISFIED``
-   * - Planificación
-     - 45
-     - 45
-     - 44
-     - 0
+     - 8
+     - 8
+     - 7
      - 1
      - 0
+     - 0
+     - ``PARTIAL``
+   * - Planificación
+     - 51
+     - 51
+     - 45
+     - 1
+     - 1
+     - 4
      - ``NONCOMPLIANT``
    * - Procedencia
      - 1
@@ -305,25 +305,25 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 0
      - ``SATISFIED``
    * - Arquitectura existente
-     - 4
-     - 4
-     - 4
+     - 8
+     - 8
+     - 8
      - 0
      - 0
      - 0
      - ``SATISFIED``
    * - Preservación funcional
-     - 3
-     - 3
-     - 3
+     - 4
+     - 4
+     - 4
      - 0
      - 0
      - 0
      - ``SATISFIED``
    * - FFmpeg
-     - 21
-     - 21
-     - 19
+     - 22
+     - 22
+     - 20
      - 1
      - 0
      - 1
@@ -337,21 +337,21 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 0
      - ``SATISFIED``
    * - Pruebas
-     - 12
-     - 12
-     - 12
+     - 13
+     - 13
+     - 13
      - 0
      - 0
      - 0
      - ``SATISFIED``
    * - Gates
-     - 5
-     - 5
+     - 6
+     - 6
      - 5
      - 0
      - 0
-     - 0
-     - ``SATISFIED``
+     - 1
+     - ``PENDING``
    * - Hooks
      - 2
      - 2
@@ -361,33 +361,33 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 0
      - ``SATISFIED``
    * - Clon limpio
+     - 8
+     - 8
      - 4
-     - 4
-     - 4
+     - 1
      - 0
-     - 0
-     - 0
-     - ``SATISFIED``
+     - 3
+     - ``PENDING``
    * - Condiciones de cierre
-     - 73
-     - 73
+     - 76
+     - 76
      - 35
      - 1
      - 0
-     - 37
-     - ``NOT_VERIFIED``
+     - 40
+     - ``PENDING``
    * - Reconciliación de instrucciones
-     - 54
-     - 54
-     - 51
+     - 56
+     - 56
+     - 53
      - 3
      - 0
      - 0
      - ``PARTIAL``
    * - Investigación externa
-     - 120
-     - 120
-     - 114
+     - 124
+     - 124
+     - 118
      - 1
      - 0
      - 5
@@ -401,21 +401,21 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 0
      - ``SATISFIED``
    * - Thyrox
-     - 25
-     - 25
-     - 23
+     - 30
+     - 30
+     - 28
      - 2
      - 0
      - 0
      - ``PARTIAL``
    * - Productos de trabajo
+     - 36
+     - 36
      - 35
-     - 35
-     - 35
+     - 1
      - 0
      - 0
-     - 0
-     - ``SATISFIED``
+     - ``PARTIAL``
    * - Aplicabilidad
      - 18
      - 18
@@ -433,20 +433,20 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 0
      - ``SATISFIED``
    * - Sphinx
-     - 17
-     - 17
-     - 17
+     - 18
+     - 18
+     - 18
      - 0
      - 0
      - 0
      - ``SATISFIED``
    * - Gestión de configuración
-     - 52
-     - 52
-     - 45
+     - 57
+     - 57
+     - 49
      - 2
      - 0
-     - 5
+     - 6
      - ``NOT_VERIFIED``
    * - Reorganización documental
      - 23
@@ -473,12 +473,12 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 0
      - ``SATISFIED``
    * - Agentes
-     - 50
-     - 50
-     - 39
-     - 0
+     - 78
+     - 78
+     - 57
+     - 5
      - 3
-     - 8
+     - 13
      - ``NONCOMPLIANT``
    * - Lectura RST
      - 21
@@ -600,14 +600,23 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 11
      - 0
      - 0
+   * - 1.4.3
+     - 133
+     - 87
+     - 18
+     - 19
+     - 0
+     - 8
+     - 1
+     - 0
    * - Total
-     - 1086
-     - 977
-     - 27
+     - 1219
+     - 1064
+     - 45
+     - 20
      - 1
-     - 1
-     - 74
-     - 6
+     - 82
+     - 7
      - 0
 
 .. list-table::
@@ -624,13 +633,13 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - ``NONCOMPLIANT``
      - ``NOT_APPLICABLE``
    * - Vigente sin cambios
-     - 1074
-     - 969
-     - 27
+     - 1207
+     - 1056
+     - 45
+     - 20
      - 1
-     - 1
-     - 71
-     - 5
+     - 79
+     - 6
      - 0
    * - Exceptuada en su ejecución
      - 1
@@ -691,23 +700,23 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
      - 1
      - 0
-   * - Implícitos, uno por obligación (1055 obligaciones)
-     - 1055
-     - 967
-     - 7
+   * - Implícitos, uno por obligación (1188 obligaciones)
+     - 1188
+     - 1054
+     - 25
+     - 20
      - 1
-     - 1
-     - 74
-     - 5
+     - 82
+     - 6
      - 0
    * - Total
-     - 1130
-     - 1016
-     - 11
-     - 22
+     - 1263
+     - 1103
+     - 29
+     - 41
      - 1
-     - 74
-     - 6
+     - 82
+     - 7
      - 0
 
 .. compliance-metrics:end
@@ -9423,6 +9432,1071 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Veredicto entregado en la respuesta de cierre (declarado): investigación completada con restricciones, un incumplimiento histórico abierto (I141-124b) y ningún modelo cualificado
      - Evidencia no localizada: no versionada por diseño (la respuesta final no se versiona); los datos son recuperables de las autoridades y registros en ``5d15513`` (``closure-1-4-2-checks.json``, ``closure-1-4-2-clean-clone.json``, RUN-1.4.2 y plan de continuidad, §15)
 
+   * - I143-04
+     - 1.4.3, §4
+     - Restricción
+     - Distinguir el desarrollo de ehangor (organización del trabajo, agentes, *Context Engineering*, Skills, investigación, análisis, planificación, verificación, integración, preservación y continuidad), que puede mejorarse en la instrucción, del producto (capacidades, experiencia del usuario, multimedia, persistencia, clientes, runtimes, modelos, bibliotecas, arquitectura y distribución), que sigue bajo análisis según su madurez; mejorar la infraestructura de desarrollo no autoriza funcionalidad nueva del producto
+     - Propósito y restricciones
+     - ``SATISFIED``
+     - :doc:`gobierno </project-management/governance>`, §10 («Dos responsabilidades separadas (1.4.3, §4)»); ``git diff --name-status 5d15513 37adc62 -- ehangor scripts uv.lock .gitmodules``: vacío; fuera de ``doc/`` solo se añade ``.agents/`` y la exclusión de ``.agents/workspace`` en ``ruff`` (``pyproject.toml``). Evaluada sobre ``37adc62``; se recomprueba en la configuración publicada (I143-214).
+     - —
+   * - I143-05
+     - 1.4.3, §5
+     - Obligación
+     - Establecer como descripción del enfoque *Human-directed, agent-executed software development*: el Responsable conserva la dirección estratégica, las decisiones reservadas y la autoridad sobre el producto y los agentes ejecutan actividades autorizadas; es una adaptación operativa, no una metodología internacional estandarizada
+     - Gobernanza
+     - ``SATISFIED``
+     - :doc:`gobierno </project-management/governance>`, §10 (definición); :doc:`coordinación de agentes </project-management/agent-coordination>`, §10 («no una metodología internacional estandarizada»); ``.agents/README.md``, primer párrafo
+     - —
+   * - I143-06a
+     - 1.4.3, §6; reiterada con cambio de alcance en §232
+     - Restricción
+     - Ejecutar la instrucción de forma continua y no finalizar por hitos parciales (primera investigación, diagnóstico, plan, ola de agentes, matriz, resumen, restricción que afecta solo una parte, cantidad de documentos o commits); ante una actividad que no puede continuar, identificar su causa, preservar el estado y seleccionar otra elegible
+     - Condiciones de cierre
+     - ``PENDING``
+     - En ``37adc62``: diez actividades integradas en la línea de ``process/agent-development-reconciliation`` (``b59875f`` a ``37adc62``) y, según el encargo de esta actividad (``.agents/workspace/obligations-reconciliation/assignment.md``), cinco frentes en curso (segunda pasada de preservación de ``/tmp``, continuidad y métricas, auditorías independientes, configuración limpia, cierre y publicación); las decisiones reservadas R-A1 a R-A4 quedan registradas sin detener las demás actividades (``.agents/workspace/architecture-revalidation/README.md``, «Frontera»)
+     - Pendiente de la instrucción actual: se evalúa al cierre con las auditorías (I143-196 a I143-199), la frontera (I143-227) y el veredicto (I143-231)
+   * - I143-06b
+     - 1.4.3, §6
+     - Restricción
+     - No convertir decisiones reservadas al Responsable en bloqueos globales ni solicitar autorizaciones reiteradas para actividades comprendidas en la instrucción
+     - Propósito y restricciones
+     - ``NOT_VERIFIED``
+     - Indicio, no prueba: las decisiones reservadas se preparan con su identidad, alternativas y consecuencias y las actividades continúan (R-A1 a R-A4 en ``.agents/workspace/architecture-revalidation/findings/adr-audit.md``; D141-01 a D141-09 reconciliadas sin aprobar en el :doc:`plan de continuidad </project-management/continuity-plan>`, §16.1); ninguna autoridad de ``37adc62`` registra una solicitud de autorización de la 1.4.3
+     - Evidencia insuficiente: la conducta no deja rastro completo en el repositorio ni en Git
+   * - I143-08
+     - 1.4.3, §8
+     - Restricción
+     - Durante la 1.4.3, no seleccionar lenguaje, sustituir Python, eliminar yt-dlp, sustituir SQLite, elegir *framework* gráfico ni runtime universal de inferencia, construir aplicaciones Android o iOS, motor multimedia, administración de modelos, sistema de trabajos, Model Residency, Native Lane ni Model Routing, establecer microservicios o APIs definitivas, crear repositorios del producto, reescribir la implementación, fijar una arquitectura objetivo definitiva, imponer paridad funcional, construir un Agent Runtime o un sistema distribuido de agentes ni reproducir Thyrox; la modificación de una herramienta de desarrollo se evalúa con independencia de la arquitectura del producto
+     - Propósito y restricciones
+     - ``SATISFIED``
+     - ``git diff --name-status 5d15513 37adc62 -- ehangor scripts uv.lock .gitmodules .githooks doc/conf.py``: vacío; ``tools/`` y ``tests/``: cinco archivos con rutas renombradas (``d3ba212``); un único repositorio. Las disposiciones de ADR y de mecanismos son conclusiones de evaluación que no autorizan modificaciones (:doc:`índice de decisiones </architecture/decisions/index>`, «Auditoría de revalidación»; :doc:`inventario de mecanismos </engineering/mechanism-inventory>`, §16). Evaluada sobre ``37adc62``; se recomprueba en la configuración publicada (I143-214).
+     - —
+   * - I143-09
+     - 1.4.3, §9
+     - Restricción
+     - Mantener operativas las capacidades actuales, sin regresiones por la reconciliación metodológica y sin eliminar código ni pruebas porque su arquitectura esté bajo revalidación; la disposición futura queda fundamentada y diferenciada del estado actual
+     - Preservación funcional
+     - ``SATISFIED``
+     - ``git diff --diff-filter=D --name-only 5d15513 37adc62``: vacío; ``ehangor/`` sin cambios; siete gates de ``tools.verification.run_checks`` sobre ``b5bf6d3`` de la rama de esta actividad (``37adc62`` más su carpeta de ``.agents/workspace/``), con la vista de disposición regenerada solo en el árbol de trabajo: código 0, 1142 pruebas satisfactorias y 16 deseleccionadas (Ejecutado, 2026-11-30); disposiciones futuras separadas del estado actual en el :doc:`inventario de mecanismos </engineering/mechanism-inventory>`, §16 («conclusiones de evaluación: no autorizan ninguna modificación»). Evaluada sobre ``37adc62``; se recomprueba en la configuración publicada (I143-214).
+     - —
+   * - I143-10
+     - 1.4.3, §10
+     - Actividad
+     - Recuperar y comprobar ``develop``, ``origin/develop``, ``main`` y ``origin/main`` sin presuponer que ``5d15513`` sigue siendo la más reciente, y verificar HEAD, árbol de trabajo, ramas, *worktrees*, *stashes*, cambios pendientes, hooks, dependencias, autoridades, artefactos anteriores y directorios temporales disponibles, preservando el trabajo legítimo no integrado
+     - Gestión de configuración
+     - ``SATISFIED``
+     - :doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.4.3, «Configuración inicial» (``c882fdf``): ``develop`` = ``origin/develop`` = ``5d155136a326e6920aa25f46049591af0326cd15``; ``main`` = ``origin/main`` = ``2409ffe``; árbol limpio, *stash* vacío, un *worktree*; ramas locales y remotas; ``core.hooksPath`` = ``.githooks``; ``uv.lock`` sin cambios; directorios temporales de ejecuciones anteriores disponibles. ``git rev-parse develop origin/develop main origin/main`` da esos valores (Ejecutado, 2026-11-30). El trabajo de ``/tmp`` no integrado se inventaría y conserva en I143-14a
+     - —
+   * - I143-11
+     - 1.4.3, §11
+     - Actividad
+     - Reconciliar y verificar antes de usarlas como línea base las métricas entre las configuraciones publicadas de la 1.4.1 y la 1.4.2 (71 commits, 35 archivos, 0 eliminados, 0 fuera de ``doc/``, 1142 pruebas satisfactorias, 7 de 7 gates, 0 modelos cualificados), sin confundirlas con las de la candidata (70 commits, 33 archivos)
+     - Gestión de configuración
+     - ``SATISFIED``
+     - Ejecutado sobre ``37adc62``: ``git rev-list --count 3a96c90..5d15513`` = 71 (16 fusiones); ``git diff --name-only 3a96c90 5d15513``: 35 archivos, 0 eliminados, 0 fuera de ``doc/``; candidata ``81ce94b``: 70 commits y 33 archivos. Pruebas y gates: :download:`closure-1-4-2-checks.json <../quality/experiments/closure-1-4-2-checks.json>` (``81ce94b``, árbol limpio; 1158 recogidas, 1142 satisfactorias, 16 deseleccionadas). RUN-1.4.2 del :doc:`registro de ejecuciones </project-management/execution-register>` distingue ambas configuraciones con esas cifras. Modelos cualificados: 0 según la respuesta de cierre de la 1.4.2 (declarado; I142-191)
+     - —
+   * - I143-12
+     - 1.4.3, §12
+     - Actividad
+     - Identificar las autoridades efectivas de visión, estrategia, interesados, necesidades, objetivos, dominio, capacidades, procesos, contexto, casos de uso, requisitos, reglas, restricciones, arquitectura, decisiones, investigación, calidad, experimentos, metodología, gobierno, coordinación de agentes, cumplimiento y continuidad, comprobando ubicación, responsabilidad, relaciones y vigencia, sin crear autoridades nuevas cuando una existente satisface la responsabilidad
+     - Gobernanza
+     - ``PARTIAL``
+     - Las doce rutas que cita el apartado existen en ``37adc62`` (Ejecutado); las actividades integradas actualizan autoridades existentes y solo se añade un documento a ``doc/`` (``git diff --diff-filter=A --name-only 5d15513 37adc62 -- doc``: ADR-0041, mecanismo de revisión de ADR-0022, I143-93); el inventario de referencias y el análisis de Thyrox se corrigen en su lugar (``.agents/workspace/cross-authority-reconciliation/findings/reconciliation.md``, TX-P5 y TX-P6)
+     - Pendiente de la instrucción actual: no se localizó en ``37adc62`` un registro que reúna, para las 23 responsabilidades del apartado, su autoridad efectiva con responsabilidad, relaciones y vigencia; se completa en la frontera (I143-227) o se declara su ausencia
+   * - I143-13a
+     - 1.4.3, §13
+     - Actividad
+     - Recuperar y contrastar individualmente con la evidencia disponible las obligaciones pendientes que afectan la continuidad (I141-07, I141-46, I141-124b, I142-06a, I142-172c, I142-173, I142-174, I142-190 e I142-191) y la población declarada de la 1.4.2 (91 ``SATISFIED``, 7 ``NOT_VERIFIED`` y 6 ``PENDING``)
+     - Reconciliación de instrucciones
+     - ``SATISFIED``
+     - ``c882fdf``: publicación de ``5d15513`` comprobada; I142-172c e I142-173 pasan a ``SATISFIED`` con su evidencia, e I142-06a, I142-174, I142-190 e I142-191, que dependen de la respuesta de cierre, a ``NOT_VERIFIED`` con «Evidencia no localizada»; I141-07 se reclasifica como «Pendiente de instrucciones anteriores». En ``37adc62`` la 1.4.2 tiene 93 ``SATISFIED`` y 11 ``NOT_VERIFIED`` (la diferencia con 91 / 7 / 6 es ese asentamiento; §5.1); I141-46 sigue ``PARTIAL`` por decisión del Responsable; la eficacia de I141-124b se evalúa en I143-91
+     - —
+   * - I143-13b
+     - 1.4.3, §13
+     - Restricción
+     - No reclasificar automáticamente una obligación por haber publicado una configuración, no fabricar evidencia de actividades conversacionales que no puedan comprobarse y no iniciar otra campaña indiscriminada de revisión de las obligaciones históricas
+     - Reconciliación de instrucciones
+     - ``SATISFIED``
+     - ``git diff 5d15513 37adc62 -- doc/project-management/compliance-matrix.rst``: 36 líneas cambiadas, las de ``c882fdf`` (seis obligaciones de la 1.4.2, I141-07 y métricas generadas) y las de las rutas renombradas (``d3ba212``); las obligaciones que dependen de la respuesta final quedan ``NOT_VERIFIED`` y no ``SATISFIED``, porque la respuesta no se versiona. La reconciliación de la 1.4.3 añade sus filas sin cambiar estados históricos (§6)
+     - —
+   * - I143-14a
+     - 1.4.3, §14
+     - Actividad
+     - Recuperar, antes de nuevas investigaciones extensas, los artefactos propios que siguen fuera del control de configuración, de modo que la desaparición de una sesión, un agente, un directorio temporal o la VM no obligue a repetir una investigación cuyo conocimiento ya se obtuvo
+     - Inventario y disposición
+     - ``PARTIAL``
+     - Actividad ``knowledge-recovery`` integrada en ``351a05d``, tercera fusión de la línea: 142 artefactos propios conservados por contenido en ``.agents/workspace/`` con su SHA-256 en los manifiestos, 27 integrados y 5 no recuperados con su identidad (``.agents/workspace/recovery-inventory/README.md``, «Cifras»)
+     - Pendiente de la instrucción actual: 84 entradas ``DEFERRED`` (77 directorios de ``/tmp`` sin examen individual); segunda pasada de preservación de ``/tmp`` en curso según el encargo de esta actividad (``.agents/workspace/obligations-reconciliation/assignment.md``)
+   * - I143-14b
+     - 1.4.3, §14
+     - Restricción
+     - No realizar operaciones de limpieza antes de identificar qué información necesita preservarse
+     - Inventario y disposición
+     - ``NOT_VERIFIED``
+     - Indicio, no prueba: RUN-1.4.3 registra al empezar los directorios temporales de las ejecuciones anteriores todavía disponibles y ``.agents/workspace/recovery-inventory/inventory.tsv`` (594 filas) los examina y dispone
+     - Evidencia insuficiente: una limpieza local no deja rastro en Git
+   * - I143-15
+     - 1.4.3, §15
+     - Actividad
+     - Inventariar la población de recuperación (hallazgos, contextos, planes, asignaciones, *checkpoints*, guiones y configuraciones experimentales, manifiestos, procedimientos, resultados, evidencia negativa, salidas discriminantes, corpus propios y referencias de corpus externos, auditorías, investigaciones interrumpidas, resultados pendientes e información de decisiones anteriores), extendida a instrucciones anteriores cuando haya riesgo real de pérdida
+     - Inventario y disposición
+     - ``PARTIAL``
+     - ``.agents/workspace/recovery-inventory/inventory.tsv`` (594 filas: actividad, identidad, origen, SHA-256, registro previo, verificación, disposición, destino y justificación): 142 ``PRESERVED_AS_EVIDENCE``, 27 ``INTEGRATED``, 15 ``SUPERSEDED``, 321 ``DISCARDED``, 84 ``DEFERRED`` y 5 ``NOT_RECOVERED`` (``.agents/workspace/recovery-inventory/README.md``); de la 1.0.0 a la 1.2.x y gran parte de la 1.3.0 solo a nivel de directorio (77 directorios ``DEFERRED``, «Limitaciones»)
+     - Pendiente de la instrucción actual: segunda pasada de preservación de ``/tmp`` sobre lo diferido sin examen individual, en curso según el encargo de esta actividad (``.agents/workspace/obligations-reconciliation/assignment.md``)
+   * - I143-16
+     - 1.4.3, §16
+     - Actividad
+     - Localizar los medios que produjeron ``asr-cpu-comparison.json``, ``qwen3-asr-cpu-transcription.json``, ``model2vec-batch-order.json``, ``multilingual-muxing-experiment.json`` y ``transcript-full-text-search.json`` (entre otros, los doce nombres del apartado), sin presuponer su disponibilidad ni que pertenezcan a un mismo experimento, y contrastar su identidad por hash cuando haya referencias registradas
+     - Inventario y disposición
+     - ``SATISFIED``
+     - Los doce nombres están versionados en ``37adc62`` en cuatro actividades distintas: ``.agents/workspace/asr-cpu-comparison/`` (``prepare_spanish_audio.py``, ``prepare_long_spanish.py``, ``asr_worker.py``, ``run_asr_campaign.py``, ``finalize_campaign.py`` y ``configuration/campaign.json``), ``model2vec-batch-order/scripts/harness/`` (``main.rs``, ``Cargo.toml``, ``Cargo.lock``), ``multilingual-muxing/scripts/`` (``run.sh``, ``embed_subs_pp.py``) y ``transcript-full-text-search/scripts/`` (``fts_segments.py``). Los 23 medios con SHA-256 registrado antes coinciden (``recovery-inventory/README.md``); recomprobado el 2026-11-30 con ``check_artifact`` de ``verify_preserved.py`` sobre los 142 artefactos de las actividades recuperadas: 0 discrepancias (el guion completo termina con error en ``37adc62`` por manifiestos posteriores, I143-29)
+     - —
+   * - I143-17
+     - 1.4.3, §17
+     - Obligación
+     - No considerar suficiente una ruta temporal, un SHA-256, el nombre de un guion, una afirmación de ejecución o una captura sin procedimiento: preservar el contenido efectivo, o una representación de equivalencia demostrada, de los artefactos propios, significativos y necesarios para reproducir una investigación
+     - Inventario y disposición
+     - ``SATISFIED``
+     - 142 artefactos conservados por contenido con su SHA-256 en los manifiestos de ``.agents/workspace/`` (``351a05d``); ``asr-cpu-comparison.json``, ``qwen3-asr-cpu-transcription.json``, ``model2vec-batch-order.json`` y ``whisper-cpp-cpu-transcription.json`` se regeneran byte a byte desde lo conservado y ``fts_segments.py`` reproduce el resultado bruto de ``transcript-full-text-search.json`` (``.agents/workspace/recovery-inventory/README.md``, «Reproducción»; ``verification.json``); las autoridades de investigación añaden la ubicación conservada junto a la ruta de ``/tmp`` (``.agents/workspace/cross-authority-reconciliation/findings/reconciliation.md``, KR-4: 142 de 142 coinciden, con control negativo)
+     - —
+   * - I143-18
+     - 1.4.3, §18
+     - Obligación
+     - Para un artefacto no localizable, registrar su identidad, investigación, evidencia disponible, conocimiento preservado, capacidad de reproducción perdida y posibilidad de reconstrucción, diferenciando reconstrucción de recuperación exacta, sin presentar un guion aproximado como original ni repetir automáticamente la campaña
+     - Inventario y disposición
+     - ``SATISFIED``
+     - ``.agents/workspace/recovery-inventory/README.md``, «Artefactos no recuperados (§18)»: cinco ``NOT_RECOVERED`` con identidad, investigación, evidencia, conocimiento preservado, reproducción perdida y reconstrucción; «No se ha generado ningún guion aproximado ni se presenta una reconstrucción como recuperación exacta»; ninguna reproducción repite la inferencia de modelos
+     - —
+   * - I143-19
+     - 1.4.3, §19
+     - Obligación
+     - Dar a todo hallazgo significativo una disposición verificable que distinga integrado, conservado como evidencia, pendiente de integración, diferido, sustituido, descartado, no verificable y no recuperado, usando la clasificación existente si satisface estas responsabilidades
+     - Inventario y disposición
+     - ``PARTIAL``
+     - :doc:`coordinación de agentes </project-management/agent-coordination>`, §19.8: ocho disposiciones con lo que exige cada una, tras comprobar que la disposición documental, la cobertura y la aplicabilidad son ejes distintos; aplicadas a cada artefacto del inventario y de los manifiestos (``.agents/workspace/recovery-inventory/README.md``)
+     - Pendiente de la instrucción actual: los hallazgos dentro de cada archivo de hallazgos conservado no tienen disposición individual (``.agents/workspace/recovery-inventory/README.md``, «Completitud semántica»); lo comprueba la auditoría de preservación (I143-198)
+   * - I143-20
+     - 1.4.3, §20
+     - Obligación
+     - No declarar ausencia de pérdida de información porque Git esté limpio, todo esté publicado, existan JSON, no se eliminaran archivos o los gates pasen; evaluar persistencia, integridad, procedencia, localización, vigencia, reproducibilidad, trazabilidad, continuidad, completitud semántica e independencia, sin veredicto absoluto con evidencia parcial
+     - Inventario y disposición
+     - ``SATISFIED``
+     - ``.agents/workspace/recovery-inventory/README.md``, «Evaluación de ausencia de pérdida (§20)»: las diez dimensiones con evaluación, fundamento y límite; «Sin veredicto absoluto: la evidencia es parcial»
+     - —
+   * - I143-21
+     - 1.4.3, §21
+     - Restricción
+     - Conservar selectivamente: no copiar directorios completos ni versionar por omisión entornos virtuales, pesos, cachés, repositorios de terceros, compilaciones reconstruibles, credenciales, tokens, información sensible, conversaciones, razonamientos internos ni redundancias; conservar artefactos propios, procedimientos, configuraciones, evidencia, resultados y referencias cuando su valor lo justifique
+     - Inventario y disposición
+     - ``SATISFIED``
+     - ``.agents/workspace/recovery-inventory/inventory.tsv``: 321 ``DISCARDED`` (terceros, construcciones, entornos, temporales); copias de fichas, páginas y README de terceros no conservadas (``.agents/workspace/recovery-inventory/README.md``, «Limitaciones»); política en la :doc:`coordinación de agentes </project-management/agent-coordination>`, §19.6. ``.agents/workspace/`` ocupa 3,2 MB en ``37adc62``; su mayor archivo versionado es ``asr-cpu-comparison/results/raw-merged.json`` (296 KB, entrada bruta que regenera la evidencia publicada). Evaluada sobre ``37adc62``; se recomprueba en la configuración publicada (I143-214).
+     - —
+   * - I143-22
+     - 1.4.3, §22
+     - Obligación
+     - Establecer ``.agents/`` como raíz de los recursos propios de desarrollo mediante agentes, sin usar ``.claude/`` ni ``workbench/``, sin dependencias nominales u operativas de un proveedor de IA y sin implicar conformidad con un estándar externo
+     - Agentes
+     - ``SATISFIED``
+     - ``.agents/`` (``b76c634`` y ``387782a``); :doc:`coordinación de agentes </project-management/agent-coordination>`, §10; ``git ls-files``: ninguna ruta ``.claude/`` ni ``workbench/``; ``git grep -i -E "claude|codex|gemini|openai|anthropic"`` sobre ``.agents/README.md``, ``.agents/context``, ``.agents/roles`` y ``.agents/skills``: sin coincidencias (Ejecutado)
+     - —
+   * - I143-23
+     - 1.4.3, §23
+     - Obligación
+     - Establecer ``.agents/workspace/`` como *Persistent Agent Workspace* para conservar actividades, hallazgos y artefactos que deban sobrevivir a las sesiones, con fines de continuidad y recuperación y sin convertirlo en una segunda base de conocimiento del producto
+     - Agentes
+     - ``SATISFIED``
+     - :doc:`coordinación de agentes </project-management/agent-coordination>`, §19 y §19.3; ``.agents/workspace/README.md`` (índice de actividades)
+     - —
+   * - I143-24
+     - 1.4.3, §24; reiterada con cambio de alcance en §28
+     - Obligación
+     - Evaluar y establecer la estructura mínima de ``.agents/`` (``roles/``, ``skills/``, ``workspace/``) adaptada al repositorio, con responsabilidad y justificación por directorio, sin directorios vacíos ni estructuras ceremoniales, y la organización interna de cada carpeta de actividad como referencia adaptable
+     - Agentes
+     - ``SATISFIED``
+     - :doc:`coordinación de agentes </project-management/agent-coordination>`, §19.1 (``README.md``, ``context/``, ``roles/``, ``skills/<skill>/SKILL.md`` y ``workspace/<task_id>/`` con su responsabilidad; dentro de una carpeta, solo lo que la actividad usa y sin ``agents/``); ``.agents/README.md``, tabla de rutas
+     - —
+   * - I143-25
+     - 1.4.3, §25
+     - Actividad
+     - Evaluar ``context/``, ``handoffs/``, ``execution-records/``, ``checkpoints/`` y ``templates/`` con los siete pasos del apartado, sin duplicar el registro de ejecuciones, el plan de continuidad ni las autoridades documentales
+     - Agentes
+     - ``SATISFIED``
+     - :doc:`coordinación de agentes </project-management/agent-coordination>`, §19.2: ``context/`` incorporada con su autoridad, ciclo de vida y persistencia; las otras cuatro no incorporadas, con su mecanismo equivalente (frontera de los hallazgos, registro de ejecuciones, commits por hito, plantilla en ``.agents/context/``)
+     - —
+   * - I143-26
+     - 1.4.3, §26
+     - Obligación
+     - Establecer la diferencia entre ``.agents/workspace/`` y ``doc/knowledge-base/``, ``doc/quality/``, ``doc/analysis/``, ``doc/requirements/``, ``doc/architecture/`` y ``doc/project-management/``, sin copiar al espacio de trabajo investigaciones cuyo contenido canónico está en ``doc/`` y con referencia a su autoridad
+     - Agentes
+     - ``SATISFIED``
+     - :doc:`coordinación de agentes </project-management/agent-coordination>`, §19.3; ``.agents/workspace/asr-cpu-comparison/`` no contiene copia de ``doc/quality/experiments/asr-cpu-comparison.json`` (ningún archivo del espacio de trabajo tiene su SHA-256, Ejecutado)
+     - —
+   * - I143-27
+     - 1.4.3, §27
+     - Obligación
+     - Identificar cada espacio de trabajo por la actividad o investigación que representa, sin la versión de una instrucción como identidad principal, conservando varias ejecuciones sin duplicar la estructura
+     - Agentes
+     - ``SATISFIED``
+     - :doc:`coordinación de agentes </project-management/agent-coordination>`, §19.4 (versión como procedencia; campo ``executions``); las 34 carpetas de ``.agents/workspace/`` en ``37adc62`` llevan nombre de actividad sin versión, fecha ni ordinal (Ejecutado)
+     - —
+   * - I143-29
+     - 1.4.3, §29
+     - Obligación
+     - Evaluar los manifiestos de Thyrox y los formatos existentes y establecer un manifiesto que permita recuperar identidad, objetivo, configuración Git, alcance, responsabilidades, referencias, artefactos, procedencia, hashes, dependencias, condiciones experimentales, evidencia, autoridades de destino, integración, recuperación y disposición, sin un formato complejo innecesario
+     - Agentes
+     - ``PARTIAL``
+     - Contrato en la :doc:`coordinación de agentes </project-management/agent-coordination>`, §19.5 (dieciséis elementos con su campo, ocho obligatorios; manifiesto de Thyrox evaluado). Comprobado en ``37adc62`` (Ejecutado): no tienen ``manifest.json`` las carpetas ``thyrox-evaluation``, ``semantic-document-identity``, ``domain-and-requirements-independence`` y ``methodological-reconciliation``; ``recovery-inventory`` y ``stakeholder-reconciliation`` carecen de ``reproduction`` y ``limitations``; ``verify_preserved.py`` termina con error por artefactos sin ``sha256`` (``architecture-revalidation``, ``cross-authority-reconciliation``) y por ``artifacts`` como objeto (``integration-consistency``), y no resuelve rutas relativas al repositorio (27 de ``agent-roles-and-skills``)
+     - Pendiente de la instrucción actual: completar los manifiestos ausentes o incompletos y, si se crea, un verificador que distinga manifiestos válidos e inválidos sobre todas las carpetas (:doc:`coordinación de agentes </project-management/agent-coordination>`, §19.5, «Límite»)
+   * - I143-30
+     - 1.4.3, §30
+     - Obligación
+     - Organizar la recuperación de la comparación ASR en ``.agents/workspace/asr-cpu-comparison/`` (guiones y ``configuration/campaign.json``), relacionada con ``doc/quality/experiments/asr-cpu-comparison.json``, que conserva su autoridad y no se copia
+     - Inventario y disposición
+     - ``SATISFIED``
+     - ``.agents/workspace/asr-cpu-comparison/``: ``scripts/`` con los cinco guiones del apartado, ``configuration/campaign.json`` y las entradas brutas en ``results/``; ``finalize_campaign.py`` regenera byte a byte el JSON publicado (``.agents/workspace/recovery-inventory/README.md``, «Reproducción»); ningún archivo del espacio de trabajo tiene el SHA-256 de ``asr-cpu-comparison.json`` (Ejecutado)
+     - —
+   * - I143-31
+     - 1.4.3, §31
+     - Obligación
+     - Establecer una política de versionado que distinga artefactos propios versionables, información persistente, recuperable por referencias, temporal, sensible y que requiere almacenamiento independiente, sin dejar hallazgos significativos en directorios ignorados ni versionar todos los temporales
+     - Agentes
+     - ``SATISFIED``
+     - :doc:`coordinación de agentes </project-management/agent-coordination>`, §19.6 (seis clases con tratamiento y clase de evidencia); Skill ``.agents/skills/findings-preservation/SKILL.md`` (``git check-ignore``)
+     - —
+   * - I143-32
+     - 1.4.3, §32
+     - Obligación
+     - Definir un ciclo de vida proporcionado del espacio de trabajo (identificar, asignar, registrar condiciones, ejecutar, persistir, verificar, integrar, disponer y recuperar), sin acumular espacios sin valor operativo ni eliminar información significativa para reducir el tamaño
+     - Agentes
+     - ``SATISFIED``
+     - :doc:`coordinación de agentes </project-management/agent-coordination>`, §19.7 (nueve pasos con responsable y lugar; «Retirada» con sus condiciones y lectura por ``git show``)
+     - —
+   * - I143-33
+     - 1.4.3, §33
+     - Restricción
+     - Mantener RST y Sphinx como autoridades de la documentación formal; Markdown, JSON, TSV y código solo en ``.agents/`` para contenido operativo, sin regresar ``doc/`` a Markdown
+     - Sphinx
+     - ``SATISFIED``
+     - ``git ls-files doc``: ningún ``.md`` (Ejecutado); :doc:`coordinación de agentes </project-management/agent-coordination>`, §10; ``.agents/context/common.md``, §3. Evaluada sobre ``37adc62``; se recomprueba en la configuración publicada (I143-214).
+     - —
+   * - I143-34
+     - 1.4.3, §34
+     - Obligación
+     - No suponer que los entornos descubren ``.agents/roles/`` o ``.agents/skills/``; evaluar cómo recibe cada agente sus contratos, usar los mecanismos de carga existentes y no construir integraciones de un proveedor sin necesidad demostrada
+     - Agentes
+     - ``SATISFIED``
+     - :doc:`coordinación de agentes </project-management/agent-coordination>`, §17, «Consulta (§34, §75)»; ``.agents/README.md``, «Cómo se carga (carga progresiva)» («Ningún entorno descubre estos archivos automáticamente; la coordinación los indica en cada asignación»)
+     - —
+   * - I143-35
+     - 1.4.3, §35; reiterada con cambio de alcance en §36
+     - Obligación
+     - Distinguir Agent Runtime, Agent Loop, Workspace, Memory System, Context, Tools, Skills y Harness sin construir un Agent Runtime propio, y aplicar Working, Episodic, Semantic y Procedural Memory sobre Git, documentos y registros, sin bases de datos dedicadas ni base vectorial
+     - Agentes
+     - ``SATISFIED``
+     - :doc:`coordinación de agentes </project-management/agent-coordination>`, §11 (realización de cada concepto en ehangor y lugar de cada memoria); ``ehangor/`` sin cambios y ``tools/`` solo con rutas renombradas en ``5d15513..37adc62``
+     - —
+   * - I143-37
+     - 1.4.3, §37; reiterada con cambio de alcance en §38 y §39
+     - Obligación
+     - Construir el contexto de los agentes por capas (común, rol, iteración, asignación, retroalimentación) sin copiar instrucciones históricas, con carga progresiva que no omita restricciones obligatorias y sin tratar la ventana de contexto, la compactación ni un resumen conversacional como almacenamiento durable
+     - Agentes
+     - ``SATISFIED``
+     - :doc:`coordinación de agentes </project-management/agent-coordination>`, §12; ``.agents/context/common.md``; ``.agents/README.md``, «Cómo se carga (carga progresiva)»
+     - —
+   * - I143-40
+     - 1.4.3, §40; reiterada con cambio de alcance en §41
+     - Obligación
+     - Distinguir Compact, Checkpoint, Handoff, Work Product y Git, con traspasos que identifican lo realizado, la evidencia, su ubicación, lo que falta y las restricciones sin sustituir los productos, y distinguir plan de preparación, progreso de la sesión, plan de continuidad y planificación del proyecto sin mantener solo en el contexto de un modelo lo necesario para recuperar
+     - Agentes
+     - ``SATISFIED``
+     - :doc:`coordinación de agentes </project-management/agent-coordination>`, §13; Skill ``.agents/skills/handoff/SKILL.md``
+     - —
+   * - I143-42
+     - 1.4.3, §42; reiterada con cambio de alcance en §43
+     - Obligación
+     - Aplicar controles proporcionados (restricciones de escritura, verificadores, aislamiento, revisión independiente, evidencia de ejecución, depuración, prevención de duplicación, integración controlada, recuperación y comprobación de resultados), sin verificadores que solo comprueben la existencia de archivos y sin medir el éxito solo por cantidades
+     - Agentes
+     - ``SATISFIED``
+     - :doc:`coordinación de agentes </project-management/agent-coordination>`, §14 (mecanismo y límite conocido de cada control; evaluación de agentes con el criterio del §8)
+     - —
+   * - I143-44
+     - 1.4.3, §44
+     - Restricción
+     - Mantener Thyrox como proyecto independiente: no usarlo como *provider* obligatorio ni establecer dependencias operativas entre los repositorios; se autoriza investigar sus mecanismos de desarrollo y gestión
+     - Thyrox
+     - ``SATISFIED``
+     - ``git grep -i thyrox -- pyproject.toml ehangor tools scripts .githooks``: una mención de procedencia en un comentario de ``tools/documentation/check_toctree.py``, sin importación ni ruta (Ejecutado); :doc:`análisis de Thyrox </knowledge-base/research/thyrox-analysis>`, §17.1. Evaluada sobre ``37adc62``; se recomprueba en la configuración publicada (I143-214).
+     - —
+   * - I143-45
+     - 1.4.3, §45
+     - Actividad
+     - Localizar las referencias de Thyrox disponibles y comprobar ubicación, repositorio, revisión, rama, estado, integridad, alcance y disponibilidad de los componentes, aprovechando la investigación existente
+     - Thyrox
+     - ``SATISFIED``
+     - :doc:`análisis de Thyrox </knowledge-base/research/thyrox-analysis>`, §17.1; :doc:`inventario de referencias </knowledge-base/research/reference-inventory>`, ficha de Thyrox corregida en ``37adc62`` (``.agents/workspace/cross-authority-reconciliation/findings/reconciliation.md``, TX-P5 y TX-P6: ``59dfd02`` y ``5bc5c6b`` comparadas por blob, 0 ausentes y 0 distintos)
+     - —
+   * - I143-46
+     - 1.4.3, §46; reiterada con cambio de alcance en §48, §49 y §51
+     - Actividad
+     - Investigar por responsabilidad y comportamiento, con proporcionalidad, los contratos y realizaciones de los mecanismos prioritarios de Thyrox (de ``workbench`` a ``pool_integrate`` y, si procede, ``model_coordinator``, ``resource_admission`` y ``headless-pool``) con los doce criterios de la evaluación diferencial y una disposición de reutilización, sin crear componentes equivalentes ni reconstruir Thyrox
+     - Thyrox
+     - ``SATISFIED``
+     - :doc:`análisis de Thyrox </knowledge-base/research/thyrox-analysis>`, §17.2 (criterios 1 a 7), §17.3 (8 a 12), §17.4 (conteo de disposiciones) y §17.8 (límites); los diecisiete nombres del apartado aparecen en el §17 (Ejecutado)
+     - —
+   * - I143-47
+     - 1.4.3, §47
+     - Actividad
+     - Recuperar el propósito de ``thyrox/.claude/workbench/`` y adaptar sus responsabilidades pertinentes a ``.agents/workspace/`` sin trasladar el nombre, copiar los bancos históricos ni reproducir proliferación, duplicación o acumulación
+     - Thyrox
+     - ``SATISFIED``
+     - :doc:`análisis de Thyrox </knowledge-base/research/thyrox-analysis>`, §17.5 y §17.6; prácticas adoptadas sin código en la :doc:`coordinación de agentes </project-management/agent-coordination>`, §19.9
+     - —
+   * - I143-50
+     - 1.4.3, §50
+     - Restricción
+     - Respetar la autorización, procedencia y condiciones de cada elemento al incorporar literalmente código o artefactos de Thyrox; sin licencia aplicable, no inventarla ni equiparar disponibilidad con autorización, y diseñar una realización propia verificada cuando esté justificada, sin detener la instrucción
+     - Thyrox
+     - ``SATISFIED``
+     - :doc:`análisis de Thyrox </knowledge-base/research/thyrox-analysis>`, §17.1 («Referencias y autorización»); :doc:`coordinación de agentes </project-management/agent-coordination>`, §19.9 (prácticas adoptadas «sin código ni dependencia»)
+     - —
+   * - I143-52
+     - 1.4.3, §52
+     - Obligación
+     - Separar Stakeholder, Actor, Project Role, Agent Role, Agent Instance, Tool, Model y Approval Authority
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`actores </analysis/actors>`, §3.1; :doc:`coordinación de agentes </project-management/agent-coordination>`, §15 (corregida para coincidir con actores, §2: ``.agents/workspace/cross-authority-reconciliation/findings/reconciliation.md``, AR-P-04)
+     - —
+   * - I143-53
+     - 1.4.3, §53
+     - Obligación
+     - Adaptar las categorías de interesados de BABOK v3 sin exigir personas distintas, delegando a agentes solo responsabilidades operativas y sin sustituir a interesados reales cuyo consentimiento, experiencia, derechos o autoridad no puedan representarse
+     - Negocio y producto
+     - ``SATISFIED``
+     - :doc:`interesados y necesidades </business/stakeholders-and-needs>`, §2.3
+     - —
+   * - I143-54
+     - 1.4.3, §54
+     - Actividad
+     - Revisar cada interesado distinguiendo existencia, participación, interés, necesidad, evidencia, autoridad, restricción y ausencia de interacción, y evaluar responsable, usuarios, clientes, titulares, canales, proveedores y reguladores, sin inventar departamentos, equipos, entrevistas, encuestas ni interesados
+     - Negocio y producto
+     - ``SATISFIED``
+     - :doc:`interesados y necesidades </business/stakeholders-and-needs>`, §2.1 y §2.2 («—» indica ausencia comprobada: ningún documento registra usuarios distintos del Responsable, entrevistas, encuestas, datos de uso ni reguladores)
+     - —
+   * - I143-55
+     - 1.4.3, §55
+     - Restricción
+     - Identificar los resultados de los agentes sobre perspectivas de usuarios como escenario, hipótesis, investigación, propuesta, evaluación heurística o evidencia indirecta, sin declararlos validación de usuarios reales
+     - Negocio y producto
+     - ``SATISFIED``
+     - :doc:`interesados y necesidades </business/stakeholders-and-needs>`, §2.3 (fila «Escenarios, evaluaciones heurísticas y prototipos de baja fidelidad (1.4.3, §55)»); ``.agents/workspace/stakeholder-reconciliation/README.md`` (los prototipos «**no** son interfaces aprobadas ni validación con usuarios»)
+     - —
+   * - I143-56
+     - 1.4.3, §56
+     - Obligación
+     - Distinguir las direcciones declaradas por el Responsable de la evidencia de demanda o aceptación externa, sin degradarlas a hipótesis por falta de entrevistas ni elevarlas a demanda demostrada, en especial en organización, productos derivados, reducción de fragmentación, control de recursos y privacidad
+     - Negocio y producto
+     - ``SATISFIED``
+     - :doc:`interesados y necesidades </business/stakeholders-and-needs>`, §4.1; :doc:`objetivos de negocio </business/business-objectives>` y :doc:`análisis de estrategia </business/strategy-analysis>`, §7 (actualizados el 2026-11-30 por el §56); :doc:`visión </product/vision>`, «Nota de estado (1.4.3)»
+     - —
+   * - I143-57
+     - 1.4.3, §57
+     - Obligación
+     - Separar Agent Role de la asignación, sin una definición de agente por investigación: una responsabilidad asume varias actividades, una sesión varias responsabilidades compatibles y no se exige una instancia por rol
+     - Agentes
+     - ``SATISFIED``
+     - :doc:`coordinación de agentes </project-management/agent-coordination>`, §16, primer párrafo; ``.agents/context/assignment-template.md``, «Identidades que la asignación no confunde»
+     - —
+   * - I143-58
+     - 1.4.3, §58; reiterada con cambio de alcance en §59 y §72
+     - Entregable
+     - Catálogo de Agent Roles en ``.agents/roles/`` (Coordinator, Business Analysis, Domain Analysis, Requirements, Research, UI/UX, Backend, Architecture, DevOps, QA, Knowledge Management, Security, AI/ML y Multimedia) reconciliado con los roles documentados, sin redundancias, con nombres en inglés y activación por iteración
+     - Agentes
+     - ``SATISFIED``
+     - Catorce contratos en ``.agents/roles/`` (``387782a``); :doc:`coordinación de agentes </project-management/agent-coordination>`, §16 (rol de proyecto al que sirve, rol anterior y activación; «Backend» establecido como ``core-engineering.md`` por el §66); ``.agents/README.md``, catálogo de roles
+     - —
+   * - I143-60
+     - 1.4.3, §60; reiterada con cambio de alcance en §61 a §71
+     - Entregable
+     - Contrato de cada Agent Role con identidad, propósito, responsabilidad, competencias, contexto obligatorio, autoridades, operaciones permitidas y restringidas, Skills, productos, evidencia, relaciones, preservación, condiciones de revisión y límites de autoridad, sin definirlo como «experto en» un tema y con las responsabilidades y restricciones específicas de los §61 a §71
+     - Agentes
+     - ``SATISFIED``
+     - Cada uno de los catorce archivos de ``.agents/roles/`` tiene quince secciones numeradas (``grep -c '^## [0-9]'``, Ejecutado); restricciones específicas en la :doc:`coordinación de agentes </project-management/agent-coordination>`, §16; Backend, Core y Server distinguidos (§66)
+     - —
+   * - I143-74
+     - 1.4.3, §74; reiterada con cambio de alcance en §73 y §75
+     - Entregable
+     - Skills necesarias en ``.agents/skills/``, distinguidas de Agent Role, Tool, Task y Work Product, con propósito, condiciones de uso, procedimiento, restricciones, evidencia y resultado esperado, aprovechando procedimientos existentes, sin Skills sin aplicación efectiva ni suponer descubrimiento automático
+     - Agentes
+     - ``SATISFIED``
+     - Nueve ``SKILL.md`` con las seis secciones (Ejecutado); :doc:`coordinación de agentes </project-management/agent-coordination>`, §17 (práctica de procedencia de cada Skill; las no creadas con la autoridad que ya tiene su procedimiento; evaluación arquitectónica diferida; «Consulta (§34, §75)»)
+     - —
+   * - I143-76
+     - 1.4.3, §76; reiterada con cambio de alcance en §77
+     - Entregable
+     - Contrato de asignación que permita recuperar ``role``, ``task_id``, ``objective``, ``scope``, ``dependencies``, ``authorities``, ``allowed_operations``, ``write_scope``, ``constraints``, ``acceptance_criteria``, ``evidence``, ``reviewer`` y ``continuation``, sin imponer JSON, con identidades separadas que no dependen del nombre temporal del agente ni de ordinales de tablero
+     - Agentes
+     - ``SATISFIED``
+     - ``.agents/context/assignment-template.md`` (trece campos e identidades); :doc:`coordinación de agentes </project-management/agent-coordination>`, §18
+     - —
+   * - I143-78
+     - 1.4.3, §78
+     - Restricción
+     - Los agentes no inventan aprobaciones, no aprueban cambios de alcance, no declaran validadas hipótesis sin evidencia, no modifican políticas reservadas, no cambian criterios para obtener un veredicto favorable ni reinterpretan una restricción como autorización
+     - Agentes
+     - ``NOT_VERIFIED``
+     - Regla en ``.agents/context/common.md``, §2, y en la :doc:`coordinación de agentes </project-management/agent-coordination>`, §18. Indicio, no prueba: ADR-0041 declara «Orientación aceptada» solo para lo que dispone el §93 y deja sus criterios como redacción propuesta pendiente de revisión del Responsable; las disposiciones de ADR y de mecanismos se declaran conclusiones de evaluación (I143-144, I143-153); las decisiones D141 no se aprueban (:doc:`plan de continuidad </project-management/continuity-plan>`, §16.1)
+     - Evidencia insuficiente: la conducta de cada instancia no deja rastro completo; la auditoría semántica independiente (I143-197) busca afirmaciones elevadas indebidamente
+   * - I143-79
+     - 1.4.3, §79
+     - Restricción
+     - Usar agentes para esta instrucción en VM-a753 con los mecanismos del entorno, sin construir otra infraestructura de ejecución y sin que los agentes secundarios inicien agentes indiscriminadamente
+     - Agentes
+     - ``NOT_VERIFIED``
+     - Autorización registrada en la :doc:`coordinación de agentes </project-management/agent-coordination>`, §1 y §20. Parte comprobable: el repositorio no contiene infraestructura de ejecución de agentes (``tools/`` solo cambia rutas en ``5d15513..37adc62``; ``.agents/`` contiene Markdown, JSON, TSV y guiones de actividades)
+     - Evidencia insuficiente: que los agentes secundarios no iniciaran agentes no deja rastro en el repositorio
+   * - I143-80
+     - 1.4.3, §80
+     - Actividad
+     - Identificar antes de asignar en paralelo independencia, dependencias, autoridades compartidas, alcance de escritura, recursos, evidencia, riesgo de duplicación y condiciones de integración, sin confundir grupos de trabajo con instancias
+     - Agentes
+     - ``PARTIAL``
+     - Regla en la :doc:`coordinación de agentes </project-management/agent-coordination>`, §20; asignaciones con ``write_scope``, dependencias y exclusiones en ``assignment.md`` de ``agent-roles-and-skills``, ``stakeholder-reconciliation``, ``architecture-revalidation`` y ``cross-authority-reconciliation``, y en el ``README.md`` de ``methodological-reconciliation`` y ``semantic-document-identity`` (``.agents/workspace/``)
+     - Pendiente de la instrucción actual: RUN-1.4.3, «Coordinación», dice «Se completa durante la ejecución»; la auditoría de coordinación (I143-199) comprueba la descomposición
+   * - I143-81
+     - 1.4.3, §81
+     - Obligación
+     - Cada agente conserva sus hallazgos durante la ejecución (qué examinó, comprobó y descartó, qué falta, evidencia, restricciones y autoridad que actualizar) sin esperar a la respuesta final, que no sustituye esa persistencia
+     - Agentes
+     - ``PARTIAL``
+     - Regla en la :doc:`coordinación de agentes </project-management/agent-coordination>`, §7 y §20, y Skill ``findings-preservation``. Commits sin fusión que tocan cada carpeta en ``5d15513..37adc62`` (Ejecutado): ``stakeholder-reconciliation`` 6; ``thyrox-evaluation``, ``agent-roles-and-skills``, ``domain-and-requirements-independence`` y ``architecture-revalidation`` 4; ``methodological-reconciliation`` 3; ``recovery-inventory``, ``semantic-document-identity`` y ``cross-authority-reconciliation`` 2; ``integration-consistency`` 1. ``semantic-document-identity`` registra su carpeta en un commit final («Persistencia de la actividad», su ``README.md``)
+     - Pendiente de la instrucción actual: la auditoría de coordinación (I143-199) evalúa la persistencia progresiva de cada actividad
+   * - I143-82
+     - 1.4.3, §82
+     - Restricción
+     - Cada agente escribe solo en su alcance autorizado, aislado en directorios, ramas o *worktrees*; índices, matrices, vistas generadas, catálogos, identificadores, registros y autoridades centrales los consolida la coordinación
+     - Agentes
+     - ``PARTIAL``
+     - Regla en la :doc:`coordinación de agentes </project-management/agent-coordination>`, §5, §6 y §20. En ``5d15513..37adc62`` la vista de disposición cambia en 14 commits: 9 fusiones y 2 commits de la coordinación (``b76c634``, ``8a9befc``) y 3 de ``ws/semantic-document-identity`` (``d3ba212``, ``14f26c9``, ``9571f86``), que tenía el CSV y la vista delegados en exclusiva para el renombrado (su ``README.md``); el CSV solo cambia en ``d3ba212``, ``14f26c9`` y la fusión ``698bae0`` (Ejecutado)
+     - Pendiente de la instrucción actual: comprobar el ``write_scope`` de cada rama con ``git diff --name-only`` (Skill ``independent-review``); lo hace la auditoría de coordinación (I143-199)
+   * - I143-83
+     - 1.4.3, §83
+     - Restricción
+     - Mientras haya actividades independientes elegibles, la coordinación sigue trabajando sin esperas prolongadas como planificación; ante una dependencia real, registrar qué se espera y por qué, evaluar alternativas, continuar con lo independiente y reanudar, sin un sistema complejo de planificación
+     - Agentes
+     - ``NOT_VERIFIED``
+     - Regla en la :doc:`coordinación de agentes </project-management/agent-coordination>`, §7 y §20 (dependencia no bloqueante declarada en la asignación con hasta cuándo se espera); el repositorio no contiene planificador
+     - Evidencia insuficiente: las esperas no dejan rastro; RUN-1.4.3, «Coordinación», se completa durante la ejecución
+   * - I143-84
+     - 1.4.3, §84
+     - Actividad
+     - El coordinador no confía solo en la declaración de terminación de un agente: comprueba existencia de resultados, cobertura, evidencia, coherencia, restricciones, integridad y criterios de aceptación, y da retroalimentación específica cuando el resultado es insuficiente
+     - Agentes
+     - ``PARTIAL``
+     - Regla en la :doc:`coordinación de agentes </project-management/agent-coordination>`, §20, y Skill ``independent-review``; ``.agents/workspace/cross-authority-reconciliation/findings/reconciliation.md``, §1: cada propuesta de los frentes se comprobó contra la autoridad vigente antes de aplicarla (aplicada, corregida, ya cubierta, rechazada o fuera de alcance, con su verificación)
+     - Pendiente de la instrucción actual: la verificación de cada entrega no está registrada en RUN-1.4.3 («Coordinación», se completa durante la ejecución); la comprueba la auditoría de coordinación (I143-199)
+   * - I143-85
+     - 1.4.3, §85
+     - Actividad
+     - Ante la interrupción de una instancia, recuperar su asignación y estado persistente, preservar resultados parciales, no repetir lo investigado, identificar lo restante y reasignar, sin declarar perdido el trabajo porque terminó una sesión
+     - Agentes
+     - ``NOT_VERIFIED``
+     - Regla en la :doc:`coordinación de agentes </project-management/agent-coordination>`, §20, y Skill ``handoff``; los hallazgos de agentes de la 1.4.0 a la 1.4.2 se recuperaron de ``/tmp`` sin repetir sus investigaciones (``.agents/workspace/compliance-reconciliation/manifest.json`` y demás carpetas de ``knowledge-recovery``)
+     - Evidencia no localizada: ninguna autoridad de ``37adc62`` registra interrupciones de instancias de la 1.4.3 (RUN-1.4.3, «Incidencias», se completa durante la ejecución)
+   * - I143-86
+     - 1.4.3, §86
+     - Actividad
+     - Evaluar investigaciones duplicadas, regeneraciones, conflictos, relecturas, esperas, contexto redundante, hallazgos no integrados y correcciones repetidas, sin imponer métricas que incentiven trabajo innecesario
+     - Agentes
+     - ``PENDING``
+     - Regla en la :doc:`coordinación de agentes </project-management/agent-coordination>`, §20 (se registran como incidencias en el registro de ejecuciones)
+     - Pendiente de la instrucción actual: RUN-1.4.3, «Incidencias», dice «Se completa durante la ejecución»
+   * - I143-87
+     - 1.4.3, §87
+     - Obligación
+     - Preservar el incumplimiento I141-124b sin eliminar su identidad ni modificar retrospectivamente su evidencia histórica, comprobando las poblaciones exactas (25 regeneraciones anteriores, 6 posteriores, 13 de 20 commits intermedios) antes de compararlas
+     - Verificación y evidencia
+     - ``SATISFIED``
+     - I141-124b sigue en el §4 (``NONCOMPLIANT``) y en el §5.3 («Abierto»); su fila y su registro son idénticos en ``5d15513`` y ``37adc62`` (Ejecutado). Poblaciones comprobadas (Ejecutado): 25 commits cambian la vista de disposición en ``37c76d4..3a96c90`` (22 hasta ``a9ff759``, la cifra del §5.3); 6 en ``3a96c90..5d15513`` (RUN-1.4.2); 20 commits *first-parent* en ``3a96c90..a250e61``, de los que 13 no pasaban el gate ``docs`` (QA142-S-09, RUN-1.4.2, «Incidencias»); con otro criterio y rango, 17 de 26 commits *first-parent* de ``3a96c90..5d15513`` fallan alguna comprobación (``.agents/workspace/integration-consistency/results/integration-line-3a96c90-5d15513.tsv``)
+     - —
+   * - I143-88
+     - 1.4.3, §88
+     - Restricción
+     - No integrar un documento nuevo dejando para un commit posterior su entrada de índice, su disposición, su autoridad, sus referencias o sus vistas generadas
+     - Verificación y evidencia
+     - ``NONCOMPLIANT``
+     - En ``5d15513..37adc62`` el único documento nuevo de ``doc/`` (ADR-0041) entra en la fusión ``698bae0`` con su entrada en el índice de decisiones y su fila del CSV, que la rama ``ws/methodological-reconciliation`` no tocó (``git log 7368367..3600196`` sobre esos archivos: vacío); los renombrados de ``d3ba212`` cambian CSV, vista, ``toctree`` y referencias en el mismo commit. ``check_integration_line.sh`` de ``integration-consistency`` sobre ``5d15513..37adc62`` (Ejecutado el 2026-11-30; ``.agents/workspace/obligations-reconciliation/findings/integration-line-5d15513-37adc62.tsv``): de 12 commits *first-parent*, ``2d0082b`` y ``065758e`` fallan ``check_links`` porque tres ``:doc:`` de ``doc/project-management/agent-coordination.rst`` (integrado en ``387782a``) apuntan a ``/architecture/00-vocabulary``, renombrado por la rama integrada en ``2d0082b``; los corrige la fusión posterior ``7368367``.
+     - Acción correctiva: aplicada en ``7368367`` (las tres referencias apuntan a ``/architecture/design-vocabulary``; ``check_links`` pasa desde ese commit); acción preventiva propuesta y registro en el §5.3; la línea de integración completa de la 1.4.3 se comprueba al cierre (I143-91)
+   * - I143-89
+     - 1.4.3, §89
+     - Actividad
+     - Integrar, cuando proceda, con ``git merge --no-ff --no-commit``, preparando juntos productos, referencias, índices, disposiciones, vistas y correcciones, y verificar el árbol integrado antes de crear el commit, sin uso ceremonial
+     - Verificación y evidencia
+     - ``PARTIAL``
+     - Procedimiento en la :doc:`coordinación de agentes </project-management/agent-coordination>`, §5, y Skill ``consistent-integration``. ``698bae0`` añade en la fusión la fila de disposición y las entradas del índice de ADR-0041 (su mensaje y ``git diff 7368367 698bae0``); ``2d0082b``, ``3d1a272`` y ``37adc62`` declaran la vista regenerada en la misma fusión; ``git show --remerge-diff 698bae0`` no muestra conflictos; ``2d0082b`` y ``065758e`` no pasan ``check_links`` (I143-88)
+     - Pendiente de la instrucción actual: la verificación del árbol integrado antes de cada commit de fusión no está registrada; RUN-1.4.3, «Coordinación», se completa durante la ejecución, y la línea de integración se comprueba al cierre (I143-91)
+   * - I143-90
+     - 1.4.3, §90
+     - Restricción
+     - Regenerar solo las vistas afectadas, sin que agentes independientes regeneren repetidamente autoridades compartidas y sin aplazar una regeneración necesaria más allá de una configuración que deba pasar los gates
+     - Verificación y evidencia
+     - ``PARTIAL``
+     - En ``5d15513..37adc62`` (Ejecutado) la vista de disposición cambia en 14 commits: una vez en cada una de las nueve fusiones, en dos commits de la coordinación y en tres de un único frente con delegación exclusiva (``ws/semantic-document-identity``: ``9571f86`` la regenera porque sus registros de ``.agents/`` citan rutas de ``doc/``, su mensaje); ningún otro frente la cambia. Límite registrado: la vista cuenta referencias desde Markdown de ``.agents/`` (:doc:`coordinación de agentes </project-management/agent-coordination>`, §14)
+     - Pendiente de la instrucción actual: recuento final de regeneraciones necesarias y realizadas al cierre, con la línea de integración (I143-91)
+   * - I143-91
+     - 1.4.3, §91
+     - Actividad
+     - Cualificar la medida preventiva de I141-124b con evidencia discriminante: la integración consistente pasa los verificadores, una integración incompleta se detecta, la regeneración está delimitada, las configuraciones presentadas como integradas cumplen sus contratos y no se depende solo de una corrección posterior; sin confundir commits provisionales con configuraciones integradas y sin cerrar I141-124b hasta tener evidencia suficiente, preservando su historial
+     - Verificación y evidencia
+     - ``PARTIAL``
+     - ``.agents/workspace/integration-consistency/`` (``8a9befc``): ``scripts/check_integration_line.sh`` comprueba ``check_toctree``, ``check_links`` y ``document_disposition --check-output`` en cada commit *first-parent* de un rango; ``results/synthetic-probe.tsv``: el commit incompleto (``9c56e93``, documento sin fila ni índice) falla en navegación y disposición y el completo (``6790fb2``) pasa; ``results/integration-line-3a96c90-5d15513.tsv``: en la línea de la 1.4.2, 17 de 26 commits fallan al menos una comprobación (Ejecutado: recuento de las filas). I141-124b sigue ``NONCOMPLIANT`` y «Abierto» (§5.3), sin cambios ; ejecución parcial sobre la línea de la 1.4.3 (``5d15513..37adc62``, 12 commits *first-parent*, Ejecutado el 2026-11-30): 10 pasan y 2 fallan en enlaces (``2d0082b`` y ``065758e``, I143-88), de modo que no todas las configuraciones presentadas como integradas cumplieron su contrato y la corrección dependió de un commit posterior
+     - Pendiente de la instrucción actual: falta la ejecución sobre la línea de integración completa de la 1.4.3 al cierre; la decisión sobre la eficacia y la resolución de I141-124b corresponde a la coordinación
+   * - I143-92
+     - 1.4.3, §92
+     - Obligación
+     - Reconciliar BABOK, PMBOK 8, RUP, GRAPPLE, UML, Agile, Clean Code, Git, Sphinx y Agent Engineering según su responsabilidad efectiva, sin fusionarlos como equivalentes ni inventar una metodología completa
+     - Metodologías
+     - ``SATISFIED``
+     - :doc:`integración de marcos </knowledge-base/methodology/framework-integration>`, §17.2
+     - —
+   * - I143-93
+     - 1.4.3, §93
+     - Obligación
+     - Revalidar ADR-0022 y las autoridades que dependen de su formulación y establecer el principio «investigar tempranamente lo costoso, riesgoso o difícil de revertir; aprobarlo con evidencia suficiente y justificación proporcional», con su tabla de orientaciones, sin borrar el ADR histórico y con el mecanismo vigente de revisión trazable
+     - Metodologías
+     - ``SATISFIED``
+     - :doc:`ADR-0041 </architecture/decisions/adr-0041-early-investigation-and-evidence-based-approval>` (ajusta la decisión 1 de ADR-0022; las decisiones 2 a 4 siguen vigentes); ADR-0022 se conserva con una nota que remite a ADR-0041; :doc:`caso de desarrollo </engineering/development-case>`, «Principio de decisión»; :doc:`plan de iteración E2 </project-management/iteration-plan-e2>` (``.agents/workspace/cross-authority-reconciliation/findings/reconciliation.md``, MR-P-05). ADR-0041 deja sus criterios de aprobación como redacción propuesta pendiente de revisión del Responsable
+     - —
+   * - I143-94
+     - 1.4.3, §94; reiterada con cambio de alcance en §95
+     - Obligación
+     - Distinguir las fases de RUP de las disciplinas de cada iteración, sin cascada rígida ni lectura de Agile como ausencia de análisis o arquitectura, admitiendo investigar y validar arquitectura en Elaboration sin aprobarla solo por experimentos ni seleccionar tecnología sin la incertidumbre que resuelve
+     - Metodologías
+     - ``SATISFIED``
+     - :doc:`caso de desarrollo </engineering/development-case>`, §1.1; ADR-0041 (cita el §95)
+     - —
+   * - I143-96
+     - 1.4.3, §96
+     - Obligación
+     - Evaluar la madurez por capacidad y producto de trabajo, sin inferir una fase global de todo ehangor por la cola de descargas implementada
+     - Metodologías
+     - ``SATISFIED``
+     - :doc:`caso de desarrollo </engineering/development-case>`, §1.2; :doc:`modelo de productos de trabajo </knowledge-base/methodology/work-product-model>`, §28.3
+     - —
+   * - I143-97
+     - 1.4.3, §97
+     - Actividad
+     - Revalidar ``development-case.rst``: qué criterios históricos (descargador, casos de uso iniciales, actualización de yt-dlp, pruebas Windows, instalación del producto heredado) siguen válidos, y reconciliarlo con la visión ampliada, el consumo multilingüe, los productos de información, el procesamiento, la organización, los dispositivos, el desarrollo mediante agentes, la recuperación y la verificación independiente, sin criterios históricos como condiciones universales
+     - Metodologías
+     - ``SATISFIED``
+     - :doc:`caso de desarrollo </engineering/development-case>`, §6 («Revalidación del caso de desarrollo (1.4.3, §97)»): §6.1 criterios históricos y §6.2 reconciliación con la dirección vigente
+     - —
+   * - I143-98
+     - 1.4.3, §98
+     - Obligación
+     - Tratar una instrucción como configuración de trabajo y no como fase completa de RUP: cerrarla no concluye las disciplinas, se admite retroalimentación hacia productos anteriores y se preservan las configuraciones históricas
+     - Metodologías
+     - ``SATISFIED``
+     - :doc:`caso de desarrollo </engineering/development-case>`, §1.3
+     - —
+   * - I143-99
+     - 1.4.3, §99; reiterada con cambio de alcance en §100 a §123
+     - Obligación
+     - Aplicar UML y GRAPPLE (las 24 horas de los §100 a §123) para comprender el problema, comunicar, modelar comportamiento y evaluar soluciones, como adaptación metodológica y no como citas literales ni requisitos normativos, sin documentar solo código ni exigir un diagrama por concepto, con modelos que respondan preguntas concretas
+     - Metodologías
+     - ``SATISFIED``
+     - :doc:`integración de marcos </knowledge-base/methodology/framework-integration>`, §17.3 (aplicación por hora, §99 a §123) y §17.5 (§100); aspectos con sección propia: :doc:`GRAPPLE </knowledge-base/methodology/grapple>`, §2.1 (§114); :doc:`modelo conceptual </analysis/domain-model>`, §12.3 (§101), §12.4 (§104) y §12.9 (§107); :doc:`actores </analysis/actors>` y :doc:`contexto del sistema </analysis/system-context>` (§106); :doc:`procesos </analysis/processes>` (§115)
+     - —
+   * - I143-124
+     - 1.4.3, §124
+     - Obligación
+     - Atender a las figuras indicadas cuando la fuente esté disponible, sin bloquear la ejecución por la falta de una figura ni afirmar que se examinó una fuente no disponible
+     - Metodologías
+     - ``SATISFIED``
+     - :doc:`integración de marcos </knowledge-base/methodology/framework-integration>`, §17.4 (figuras del §124 localizadas en el PDF, páginas 195 a 360, y examinadas una a una); pasajes con archivo y línea o página en ``.agents/workspace/methodological-reconciliation/findings/source-verification.md``
+     - —
+   * - I143-125
+     - 1.4.3, §125; reiterada con cambio de alcance en §128 a §132
+     - Obligación
+     - Distinguir negocio, dominio, requisitos, análisis de solución, diseño, implementación y distribución como perspectivas y no como fases rígidas, separando necesidades de realizaciones en adquisición, transcripción, traducción, persistencia y concurrencia
+     - Metodologías
+     - ``SATISFIED``
+     - :doc:`modelo de productos de trabajo </knowledge-base/methodology/work-product-model>`, §28.1 y §28.2 (ejemplos de los §128 a §132 como guía de separación; «No son requisitos»)
+     - —
+   * - I143-126
+     - 1.4.3, §126; reiterada con cambio de alcance en §127
+     - Obligación
+     - Recuperar del código existente comportamientos, contratos, dependencias, arquitectura, restricciones, evidencia y decisiones como conocimiento de la solución examinada, no como requisitos universales, y partir de visión, necesidades, objetivos, procesos, dominio, casos de uso y restricciones para evaluar después las realizaciones
+     - Metodologías
+     - ``SATISFIED``
+     - :doc:`investigación externa </knowledge-base/methodology/external-research>`, §14 («Ingeniería inversa e ingeniería directa (1.4.3, §126 y §127)»)
+     - —
+   * - I143-133
+     - 1.4.3, §133; reiterada con cambio de alcance en §134 y §137
+     - Obligación
+     - Nombrar los archivos de todo ``doc/`` (documentos, diagramas, fuentes PlantUML, SVG, directorios, índices, etiquetas, referencias, verificadores y recursos) por su responsabilidad, sin ordinales que solo fijen el orden de lectura, que da ``toctree``
+     - Arquitectura documental
+     - ``SATISFIED``
+     - :doc:`gestión de configuración </standards/configuration-management>`, regla N5 (``47185e6``); ``git ls-files doc``: ningún nombre con prefijo ``NN-`` en ``37adc62`` (Ejecutado); renombrados de ``d3ba212`` en ``.agents/workspace/semantic-document-identity/findings/rename-table.tsv``
+     - —
+   * - I143-135
+     - 1.4.3, §135
+     - Restricción
+     - No eliminar números que representan identidades persistentes (ADR-0022, UC-33, FR-0001, BR-53, NEED-07), distinguir identidad de posición ordinal y no renumerar poblaciones por estética
+     - Arquitectura documental
+     - ``SATISFIED``
+     - Las 53 etiquetas ``architecture-0N-…`` se conservan (``.agents/workspace/semantic-document-identity/README.md``); ``check_requirements_model`` OK con las poblaciones sin renumerar (``findings/verification.md`` de la misma carpeta)
+     - —
+   * - I143-136
+     - 1.4.3, §136
+     - Actividad
+     - Renombrar los documentos de arquitectura según su responsabilidad efectiva, eliminando los prefijos ordinales innecesarios y sin aplicar mecánicamente los nombres candidatos
+     - Arquitectura documental
+     - ``SATISFIED``
+     - ``d3ba212``: ``00-vocabulary.rst`` → ``design-vocabulary.rst``, ``01-architecture.rst`` → ``current-architecture.rst``, ``02-flows-persistence-and-operations.rst`` → ``current-flows-persistence-and-operations.rst`` y ``03-target-architecture-and-evolution.rst`` → ``target-architecture-and-evolution.rst``; ``architecture-classification.rst`` e ``index.rst`` se conservan; títulos semánticos en ``6ac9099``
+     - —
+   * - I143-138
+     - 1.4.3, §138
+     - Actividad
+     - Verificar la población efectiva de diagramas y renombrar semánticamente las fuentes PlantUML manteniendo sincronizados sus productos generados y la correspondencia entre fuente, representación y autoridad, sin Mermaid
+     - Arquitectura documental
+     - ``SATISFIED``
+     - ``d3ba212``: 13 ``.puml`` y 13 ``.svg`` de ``doc/architecture/diagrams/`` renombrados por pares (similitud 100 %); ``check_diagrams`` sin problemas (``.agents/workspace/semantic-document-identity/findings/verification.md``)
+     - —
+   * - I143-139
+     - 1.4.3, §139
+     - Actividad
+     - Verificar tras los cambios ``toctree``, etiquetas, referencias internas, rutas de imágenes, enlaces, manifiestos, índices, verificadores, configuraciones y herramientas, preservando las etiquetas compatibles
+     - Arquitectura documental
+     - ``SATISFIED``
+     - ``.agents/workspace/semantic-document-identity/findings/updated-references.tsv`` (102 referencias en 44 archivos) y ``verification.md`` (``check_links`` 0 rotos, ``check_requirements_model``, ``document_disposition``, ``check_diagrams``, ``sphinx-build -W`` y siete gates); ``tools/requirements/requirements_sources.py``, su prueba y su *fixture* actualizados en ``d3ba212``
+     - —
+   * - I143-140
+     - 1.4.3, §140
+     - Obligación
+     - Delimitar los términos job, job kind, media, media key, playlist y format selector del vocabulario de diseño a la realización que representan, sin que sustituyan al diccionario del dominio
+     - Arquitectura documental
+     - ``SATISFIED``
+     - :doc:`vocabulario de diseño </architecture/design-vocabulary>`, «Términos de la realización actual (1.4.3, §140)» (``130675e``)
+     - —
+   * - I143-141
+     - 1.4.3, §141
+     - Actividad
+     - Investigar «Analysis and Design cerrado» y las poblaciones de 26 y 38 casos de uso, verificar las vigentes y reclasificar las declaraciones de cierre por alcance y configuración
+     - Arquitectura documental
+     - ``SATISFIED``
+     - :doc:`arquitectura objetivo </architecture/target-architecture-and-evolution>`, «Nota de reclasificación (1.4.3, §141)» (``14f26c9``: texto original conservado; población vigente de 43 identificadores, 38 aceptados)
+     - —
+   * - I143-142
+     - 1.4.3, §142; reiterada con cambio de alcance en §143
+     - Obligación
+     - Distinguir las perspectivas AS-IS, Reference, Candidate, TO-BE y Transition y verificar si la clasificación existente (``AS_IS`` … ``SUPERSEDED``) representa estado, vigencia, aplicabilidad, evidencia y restricciones, sin taxonomía paralela
+     - Arquitectura existente
+     - ``SATISFIED``
+     - :doc:`clasificación de la arquitectura </architecture/architecture-classification>`, §5 («Contratos de los estados y perspectivas (1.4.3, §142 y §143)»); :doc:`arquitectura objetivo </architecture/target-architecture-and-evolution>`, «Perspectivas (1.4.3, §142)»
+     - —
+   * - I143-144
+     - 1.4.3, §144; reiterada con cambio de alcance en §145 a §151
+     - Actividad
+     - Auditar individualmente todos los ADR, verificando antes la población efectiva, con los diecisiete puntos por decisión, los ADR prioritarios, las decisiones derivadas de ADR-0001, los principios de ADR-0016 y ADR-0017, ADR-0032, ADR-0034 y ADR-0035, y una disposición (``RETAIN`` … ``HISTORICAL``) que preserve identidad, evidencia y contexto
+     - Arquitectura existente
+     - ``SATISFIED``
+     - :doc:`índice de decisiones </architecture/decisions/index>`, «Auditoría de revalidación (instrucción 1.4.3, §144 a §152)»: población 41 (ADR-0001 a ADR-0041) comprobada en el árbol (41 archivos ``adr-*.rst``, Ejecutado); RETAIN 24, RESTRICT 9, REVALIDATE 4, DEFER 2 y HISTORICAL 2; fichas de diecisiete puntos y §146 a §150 en ``.agents/workspace/architecture-revalidation/findings/adr-audit.md``; campo ``:Revalidación (1.4.3):`` en los 13 ADR en RESTRICT o REVALIDATE (``6ef6506``)
+     - —
+   * - I143-152
+     - 1.4.3, §152
+     - Obligación
+     - Para cada conclusión que requiera aprobación del Responsable, conservar su identidad, documentar alternativas y consecuencias, registrar evidencia y precisar la decisión necesaria, continuando lo independiente y sin pedir una aprobación global
+     - Arquitectura existente
+     - ``SATISFIED``
+     - R-A1 a R-A4 en ``.agents/workspace/architecture-revalidation/findings/adr-audit.md`` (pregunta, alternativas, consecuencias y evidencia por decisión) y en el ``README.md`` de la actividad; la auditoría declara las disposiciones conclusiones de evaluación y reserva al Responsable aceptar, sustituir o retirar un ADR
+     - —
+   * - I143-153
+     - 1.4.3, §153; reiterada con cambio de alcance en §154 y §155
+     - Actividad
+     - Inventariar los mecanismos relevantes de la implementación actual (integración yt-dlp y FFmpeg, cola, persistencia, concurrencia, expansión, configuración, recuperación, cancelación, identidad, interfaces, distribución y dependencias Python) con responsabilidad, contrato, alcance, dependencias, pruebas, restricciones, estado, acoplamiento, portabilidad y reutilización, con disposiciones que no autorizan modificaciones y sin reescritura
+     - Arquitectura existente
+     - ``SATISFIED``
+     - :doc:`inventario de mecanismos </engineering/mechanism-inventory>`, §16 y §16.1 (13 mecanismos evaluados desde el código de ``698bae0``: RETAIN 6, RESTRICT 4, ADAPT 2, DEFER 1; «conclusiones de evaluación: no autorizan ninguna modificación»)
+     - —
+   * - I143-156
+     - 1.4.3, §156
+     - Restricción
+     - Distinguir pruebas funcionales, de implementación, arquitectónicas, de regresión, de cualificación y de aceptación; una prueba verde demuestra solo el contrato comprobado; preservar las pruebas vigentes sin eliminarlas para obtener una configuración aparentemente satisfactoria
+     - Pruebas
+     - ``SATISFIED``
+     - :doc:`inventario de mecanismos </engineering/mechanism-inventory>`, §16.2 (grupos por el contrato que demuestran; 1158 pruebas recogidas); ``git diff --diff-filter=D --name-only 5d15513 37adc62 -- tests``: vacío (Ejecutado). Evaluada sobre ``37adc62``; se recomprueba en la configuración publicada (I143-214).
+     - —
+   * - I143-157
+     - 1.4.3, §157
+     - Actividad
+     - Recuperar la configuración del modelo del dominio y verificar la población reportada (28 conceptos, 39 relaciones, 10 cardinalidades pendientes, 16 invariantes), sin darla por cerrada ni aumentar conceptos artificialmente
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`modelo conceptual </analysis/domain-model>`, §12.1 («Población verificada (§157)»: valor reportado frente a verificado) y §12.11 (poblaciones antes y después de la 1.4.3)
+     - —
+   * - I143-158
+     - 1.4.3, §158
+     - Actividad
+     - Investigar los conceptos prioritarios (de Media a Resource Availability) distinguiendo conceptos del negocio, del dominio, operativos, de análisis, de diseño, de implementación y de infraestructura, sin suponer que todos pertenecen al dominio
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`modelo conceptual </analysis/domain-model>`, §12.2 («Perspectiva de los conceptos prioritarios (§158, §161)»)
+     - —
+   * - I143-159
+     - 1.4.3, §159
+     - Actividad
+     - Profundizar en escenarios del usuario (conferencias, material educativo, información técnica, idiomas, traducciones, transcripciones, reutilización, continuidad y dispositivos limitados) sin fabricar validación externa
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`modelo conceptual </analysis/domain-model>`, §12.7; :doc:`procesos </analysis/processes>` (escenarios citados con el §159)
+     - —
+   * - I143-160
+     - 1.4.3, §160
+     - Actividad
+     - Investigar organización, agrupación, referencia, pertenencia, identidad, propiedad, reutilización, eliminación, navegación y relaciones múltiples de proyectos, colecciones y biblioteca, distinguiendo entidad del dominio de vista de interfaz y sin descartar Project o Library porque una referencia use otro mecanismo
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`modelo conceptual </analysis/domain-model>`, §12.4 (fila Library: el descarte se funda en que no añade responsabilidad, no en el mecanismo de una referencia); :doc:`procesos </analysis/processes>`, §5.3
+     - —
+   * - I143-161
+     - 1.4.3, §161
+     - Actividad
+     - Distinguir actividad solicitada, trabajo, ejecución, intento, operación interna, perfil reutilizable, workflow y resultado, sin la cola actual como autoridad única y conservando la pertinencia operativa de lo descartado como entidad
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`modelo conceptual </analysis/domain-model>`, §12.5
+     - —
+   * - I143-162
+     - 1.4.3, §162
+     - Actividad
+     - Investigar independencia, identidad, revisiones, procedencia, relaciones, integridad, exportación, reutilización, validez y dependencias de los productos de información, sin exigir que todos se generen en el sistema y considerando la importación
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`modelo conceptual </analysis/domain-model>`, §12.6 («Productos de información e importación (§162)»)
+     - —
+   * - I143-163
+     - 1.4.3, §163
+     - Actividad
+     - Recuperar y evaluar individualmente las preguntas del dominio, en especial Q9, Q11, Q13 y Q18, comprobando sus formulaciones efectivas y sin inventar respuestas para cerrar la población
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`modelo conceptual </analysis/domain-model>`, §12.10 («Preguntas Q1 a Q19 (§163)», con la comparación de formulaciones); Q9, Q11 y Q13 quedan restringidas sin responderse (:doc:`plan de continuidad </project-management/continuity-plan>`, §16.1); Q20 y Q21 añadidas después (``.agents/workspace/cross-authority-reconciliation/findings/reconciliation.md``, SH-D)
+     - —
+   * - I143-164
+     - 1.4.3, §164
+     - Actividad
+     - Investigar la corrección de un término en una transcripción y sus consecuencias sobre segmento, revisión anterior, traducciones, subtítulos, audio generado, índices, referencias temporales y resultados reutilizables, distinguiendo vigencia de existencia, sin implementar mecanismos de invalidación o regeneración
+     - Modelos de análisis
+     - ``SATISFIED``
+     - :doc:`modelo conceptual </analysis/domain-model>`, §12.8 («Revisión de un segmento: corrección de un término (§164)»; Q19 nueva)
+     - —
+   * - I143-165
+     - 1.4.3, §165; reiterada con cambio de alcance en §167
+     - Actividad
+     - Identificar los requisitos que describen necesidad, comportamiento, restricción, decisión o implementación, mezclan perspectivas, dependen de tecnología histórica o carecen de fundamento, y las redacciones que convierten una realización en comportamiento obligatorio, reubicándolas o delimitándolas sin eliminar la información técnica ni renumerar
+     - Jerarquía de requisitos
+     - ``PARTIAL``
+     - :doc:`clasificación de requisitos </requirements/requirements-classification>`, §6 (§6.1 clases y detección, §6.2 inventario, §6.3 recuento: 80 entradas sobre 149 identificadores, §6.4 «Lo que esta sección no hace»); resumen en :doc:`trazabilidad </requirements/traceability>`, §14.1
+     - Pendiente de la instrucción actual: la detección no incluye «modelo de lenguaje» (UC-35 y modelo de casos de uso; ``.agents/workspace/cross-authority-reconciliation/findings/reconciliation.md``, MR-P-07, «Cubierta en parte»; residuo en ``findings/proposals.md``, R-4)
+   * - I143-166
+     - 1.4.3, §166
+     - Actividad
+     - Examinar NEED, SH, OBJ, BReq, StReq, UC, FR, BR, SUP, capacidades, criterios, trazabilidad y decisiones e identificar sus poblaciones efectivas y autoridades
+     - Jerarquía de requisitos
+     - ``SATISFIED``
+     - :doc:`clasificación de requisitos </requirements/requirements-classification>`, §6.1 («Poblaciones examinadas» con su autoridad; «Poblaciones efectivas»: 43 UC, 133 FR, 137 criterios, 55 BR, 76 SUP, 28 D, 13 NEED, 8 SH, 5 OBJ, 7 BReq, 7 StReq y 19 capacidades)
+     - —
+   * - I143-168
+     - 1.4.3, §168
+     - Restricción
+     - Preservar los identificadores de requisitos distinguiendo corrección editorial, clarificación, refinamiento, cambio semántico, división, consolidación, sustitución y retiro, registrando la transición y sin renumerar poblaciones
+     - Jerarquía de requisitos
+     - ``SATISFIED``
+     - :doc:`clasificación de requisitos </requirements/requirements-classification>`, §6.2 y §6.3 (una transición por entrada; «Lo que esta sección no hace», §6.4); siete gates de ``tools.verification.run_checks`` sobre ``b5bf6d3`` de la rama de esta actividad (``37adc62`` más su carpeta de ``.agents/workspace/``), con la vista de disposición regenerada solo en el árbol de trabajo: código 0, 1142 pruebas satisfactorias y 16 deseleccionadas (Ejecutado, 2026-11-30)
+     - —
+   * - I143-169
+     - 1.4.3, §169
+     - Obligación
+     - Preparar la reconciliación semántica de la 1.5.0 partiendo de visión, necesidades, objetivos, procesos, dominio, comportamientos y restricciones, sin el código como autoridad superior a las necesidades
+     - Trazabilidad
+     - ``SATISFIED``
+     - :doc:`trazabilidad </requirements/traceability>`, §14.3 («Frontera para la 1.5.0 (§169)»)
+     - —
+   * - I143-170
+     - 1.4.3, §170; reiterada con cambio de alcance en §172
+     - Actividad
+     - Investigar restricciones de Windows, Linux, macOS, Android, iOS e iPadOS por compatibilidad, recursos, construcción, distribución, licencias, seguridad, operación, experiencia y cualificación, y las actividades viables por plataforma, sin imponer paridad tecnológica ni funcional
+     - Investigación externa
+     - ``SATISFIED``
+     - :doc:`organización multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §17 (alcance: viabilidad, no selección), §17.1 (restricciones por dimensión) y §17.3 (capacidades por plataforma)
+     - —
+   * - I143-171
+     - 1.4.3, §171
+     - Actividad
+     - Evaluar el caso yt-dlp e iOS por comportamiento, derechos, fuentes y canal de distribución, consultando y registrando las condiciones vigentes, sin leerlo como prohibición nominal de yt-dlp, sin mecanismos para eludir restricciones y sin eliminar toda capacidad de adquisición
+     - Investigación externa
+     - ``SATISFIED``
+     - :doc:`organización multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §17.2 (guías 5.2.2 y 5.2.3 en texto literal, consultadas el 2026-11-30, página «Last Updated: October 16, 2026»; interpretación declarada como evaluación); ``.agents/workspace/architecture-revalidation/findings/apple-distribution-clause.md``
+     - —
+   * - I143-173
+     - 1.4.3, §173
+     - Obligación
+     - Establecer que «doblaje solo en servidor» y «local donde sea viable, servidor para tareas pesadas» no son decisiones aprobadas ni restricciones permanentes, mantener como alternativas las cuatro modalidades sin una obligatoria y mantener D-28, Q13 y las decisiones relacionadas bajo evaluación
+     - Investigación externa
+     - ``SATISFIED``
+     - :doc:`plan de continuidad </project-management/continuity-plan>`, §16.1, «Procesamiento local y servidor (§173)» (las dos expresiones no son decisiones aprobadas ni restricciones permanentes; cuatro alternativas sin orden; D-28, Q13, D-17 y Q15 bajo evaluación)
+     - —
+   * - I143-174
+     - 1.4.3, §174
+     - Actividad
+     - Revalidar el alcance de las decisiones de distribución de FFmpeg distinguiendo herramienta de investigación, dependencia, bibliotecas, ejecutables, artefactos y operaciones requeridas, sin incorporar binarios a ``vendor/`` ni elegir una estrategia definitiva para todas las plataformas
+     - FFmpeg
+     - ``SATISFIED``
+     - :doc:`organización multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §17.4; ADR-0039 en la auditoría de revalidación del :doc:`índice de decisiones </architecture/decisions/index>`; ``git ls-files vendor``: vacío (Ejecutado)
+     - —
+   * - I143-175
+     - 1.4.3, §175; reiterada con cambio de alcance en §176 a §185
+     - Obligación
+     - Aprovechar los resultados de la 1.4.2 (OGAM, Model Residency, Model Routing, SmolChat-Android, voz, experimentos ASR, búsqueda, Model2Vec, reproducción multilingüe y preservación del original) para retroalimentar necesidades, requisitos, dominio, restricciones, riesgos, calidad, alternativas y decisiones, sin otra campaña de descubrimiento ni implementar residencia, *routing* ni reproductor propio
+     - Investigación externa
+     - ``SATISFIED``
+     - :doc:`trazabilidad </requirements/traceability>`, §14.2 (una fila por cada uno de los §176 a §185 con su hallazgo clave); ``.agents/workspace/domain-and-requirements-independence/findings/03-results-of-1-4-2.md``; ``ehangor/`` sin cambios
+     - —
+   * - I143-186
+     - 1.4.3, §186; reiterada con cambio de alcance en §187 a §190
+     - Actividad
+     - Recuperar y evaluar individualmente D141-01 a D141-09 con las orientaciones del §187, sin aprobarlas en bloque, con las distinciones de la voz (§188), la cualificación de modelos (§189) y la traducción técnica sin evidencia suficiente ni corpus o licencias inventados (§190)
+     - Planificación
+     - ``SATISFIED``
+     - :doc:`plan de continuidad </project-management/continuity-plan>`, §16.1 (una fila por decisión con orientación, reconciliación, cambio frente al §15.1 y estado; «Reconciliar no es aprobar»; §188, §189 y §190 citados en sus filas)
+     - —
+   * - I143-191
+     - 1.4.3, §191
+     - Actividad
+     - Organizar la instrucción mediante los grupos A a BG de los bloques A a G como responsabilidades, sin un agente, archivo o tarea por grupo, integrándolos en los mecanismos existentes sin una segunda autoridad de planificación
+     - Planificación
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: continuidad y métricas en curso según el encargo de esta actividad (``.agents/workspace/obligations-reconciliation/assignment.md``)
+   * - I143-192
+     - 1.4.3, §192
+     - Restricción
+     - Actualizar las autoridades existentes según su responsabilidad, sin un documento por sección de la instrucción ni sufijos de versión como identidad de documentos permanentes, registrando la versión en la configuración y la procedencia
+     - Propósito y restricciones
+     - ``SATISFIED``
+     - ``git diff --diff-filter=A --name-only 5d15513 37adc62 -- doc``: solo ADR-0041; ``git ls-files``: ningún nombre con ``1-4-3`` (Ejecutado); la versión figura en ``:Estado:`` o ``:Fecha:`` de las autoridades y en ``provenance`` de los manifiestos. Evaluada sobre ``37adc62``; se recomprueba en la configuración publicada (I143-214).
+     - —
+   * - I143-193
+     - 1.4.3, §193
+     - Entregable
+     - Los treinta productos de trabajo del apartado integrados en las autoridades pertinentes, no necesariamente treinta archivos
+     - Productos de trabajo
+     - ``PARTIAL``
+     - En ``37adc62``, los productos 1 a 27 tienen su autoridad o carpeta, con las limitaciones de sus filas: inventario, disposición, preservación y medios (I143-14a a I143-21, I143-30); política del espacio de trabajo y ``.agents/`` (I143-22 a I143-34); roles, Skills, asignaciones y contexto (I143-58, I143-60, I143-74, I143-76, I143-37); continuidad de actividades (I143-40); Thyrox (I143-46, I143-47); caso de desarrollo, ADR-0022 y metodología (I143-97, I143-93, I143-92, I143-99); interesados, actores y agentes (I143-54, I143-52); convenciones y renombrado (I143-133, I143-136); ADR, AS-IS e implementación (I143-144, I143-142, I143-153); requisitos condicionados (I143-165); restricciones (I143-170, I143-173); resultados experimentales (I143-175); preparación semántica (I143-169)
+     - Pendiente de la instrucción actual: 28 (evidencia de integración consistente de la línea de la 1.4.3, I143-91), 29 (auditorías independientes, I143-196 a I143-199) y 30 (estado de continuidad, I143-227)
+   * - I143-194
+     - 1.4.3, §194
+     - Restricción
+     - No incorporar conclusiones no verificadas como decisiones aprobadas, distinguiendo declaración, hipótesis, investigación, inspección estática, prueba existente y ejecutada, evidencia discriminante, evaluación, cualificación y decisión aprobada, y preservando las limitaciones de cada hallazgo
+     - Verificación y evidencia
+     - ``PARTIAL``
+     - Distinciones en ``.agents/context/common.md``, §2 y §8; ADR-0041 separa lo dispuesto por el Responsable de la redacción propuesta; las disposiciones de ADR y de mecanismos se declaran conclusiones de evaluación; los manifiestos registran ``limitations`` (salvo los de I143-29)
+     - Pendiente de la instrucción actual: la auditoría semántica independiente (I143-197) comprueba que ninguna conclusión se elevó indebidamente
+   * - I143-195
+     - 1.4.3, §195
+     - Restricción
+     - Aprovechar las referencias metodológicas disponibles en el entorno sin depender de recursos externos de disponibilidad no comprobada, sin inventar citas ni declarar consultas inexistentes
+     - Metodologías
+     - ``SATISFIED``
+     - ``.agents/workspace/methodological-reconciliation/README.md`` (fuentes disponibles: textos de *UML en 24 horas*, BABOK y PMBOK 8; «RUP no tiene texto fuente en el entorno») y ``findings/source-verification.md`` (pasajes comprobados con archivo y línea o página)
+     - —
+   * - I143-196
+     - 1.4.3, §196
+     - Actividad
+     - Auditoría técnica independiente de la estructura ``.agents/``, artefactos, manifiestos, recuperación, verificadores, configuración, integración, independencia de Thyrox, ausencia de regresiones y herramientas afectadas
+     - Verificación y evidencia
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: auditorías independientes en curso según el encargo de esta actividad (``.agents/workspace/obligations-reconciliation/assignment.md``)
+   * - I143-197
+     - 1.4.3, §197
+     - Actividad
+     - Auditoría semántica independiente de independencia tecnológica, visión, interesados, roles, dominio, requisitos, arquitectura, ADR, autoridades, clasificaciones y trazabilidad, detectando afirmaciones elevadas indebidamente a decisiones o evidencia
+     - Verificación y evidencia
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: auditorías independientes en curso según el encargo de esta actividad (``.agents/workspace/obligations-reconciliation/assignment.md``)
+   * - I143-198
+     - 1.4.3, §198
+     - Actividad
+     - Auditoría de preservación de hallazgos originales, destinos, evidencia, disposiciones, artefactos recuperados, hashes, reproducibilidad e información no recuperada, sin aceptar como completitud una declaración del coordinador
+     - Verificación y evidencia
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: auditorías independientes en curso según el encargo de esta actividad (``.agents/workspace/obligations-reconciliation/assignment.md``)
+   * - I143-199
+     - 1.4.3, §199
+     - Actividad
+     - Auditoría de coordinación de contratos de roles, asignaciones, independencia, persistencia progresiva, escritura delimitada, duplicación, integración consistente, recuperación, ejecución no bloqueante y eficacia de I141-124b
+     - Verificación y evidencia
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: auditorías independientes en curso según el encargo de esta actividad (``.agents/workspace/obligations-reconciliation/assignment.md``)
+   * - I143-200
+     - 1.4.3, §200
+     - Actividad
+     - Ante cada hallazgo, identificar la causa, preservar evidencia, corregir dentro del alcance, verificar, comprobar la ausencia de regresión y registrar la disposición, sin detenerse tras la primera auditoría ni declarar resuelto un hallazgo solo por modificar un documento
+     - Verificación y evidencia
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: depende de los hallazgos de las auditorías (I143-196 a I143-199)
+   * - I143-201
+     - 1.4.3, §201
+     - Obligación
+     - Al incorporar mecanismos de desarrollo o verificadores, establecer evidencia que distinga configuración válida e inválida, artefacto recuperable y ausente, integración completa e incompleta y referencia válida e inconsistente, sin verificadores tautológicos
+     - Verificación y evidencia
+     - ``PARTIAL``
+     - ``.agents/workspace/integration-consistency/results/synthetic-probe.tsv`` (integración incompleta falla y completa pasa); ``.agents/workspace/cross-authority-reconciliation/scripts/origin-map.py`` con control negativo (un byte añadido a una copia da ``MISMATCH`` y salida 1; ``findings/reconciliation.md``, KR-4)
+     - Pendiente de la instrucción actual: ``verify_preserved.py`` no distingue un manifiesto inválido de uno válido sino que termina con traza en ``37adc62`` y no hay verificador del manifiesto (I143-29); lo evalúa la auditoría técnica (I143-196)
+   * - I143-202
+     - 1.4.3, §202
+     - Restricción
+     - Ante un error efectivo de verificación, no acumular cambios incompatibles: investigar la causa, corregir, reejecutar las verificaciones afectadas y continuar, sin convertir un error localizado en la terminación global
+     - Verificación y evidencia
+     - ``NOT_VERIFIED``
+     - Indicio, no prueba: ``.agents/workspace/semantic-document-identity/findings/verification.md`` registra el fallo del gate ``docs`` sobre ``d71010d``, su causa y su corrección en ``9571f86`` antes de continuar
+     - Evidencia insuficiente: la conducta no deja rastro completo en el repositorio ni en Git
+   * - I143-203
+     - 1.4.3, §203; reiterada con cambio de alcance en §228
+     - Actividad
+     - Comprobar con aislamiento seguro, sin destruir originales, que una sesión, instancia, modelo o entorno nuevos recuperan el trabajo sin la conversación anterior, la identidad de un agente, temporales no preservados, un proveedor de IA, Thyrox como servicio ni configuraciones privadas no declaradas
+     - Clon limpio
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: prueba desde configuración limpia en curso según el encargo de esta actividad (``.agents/workspace/obligations-reconciliation/assignment.md``)
+   * - I143-204
+     - 1.4.3, §204
+     - Actividad
+     - Verificar desde una configuración limpia que se identifican visión, estado del producto, metodología, Agent Roles, Skills, autoridades, decisiones pendientes, hallazgos, evidencia, medios experimentales y continuidad
+     - Clon limpio
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: prueba desde configuración limpia en curso según el encargo de esta actividad (``.agents/workspace/obligations-reconciliation/assignment.md``)
+   * - I143-205
+     - 1.4.3, §205
+     - Actividad
+     - Seleccionar experimentos de reproducción proporcionada y comprobar identidad de guiones, configuraciones, procedencia, dependencias, procedimiento y correspondencia con resultados, distinguiendo recuperación de medios, reconstrucción y reproducción parcial, exacta e independiente, sin descargar todos los modelos ni repetir campañas
+     - Clon limpio
+     - ``PARTIAL``
+     - ``.agents/workspace/recovery-inventory/README.md``, «Reproducción (§205, sin descargar modelos)»: cuatro evidencias regeneradas byte a byte desde la finalización, ``transcript-full-text-search.json`` con resultado bruto idéntico, ``multilingual-muxing-experiment.json`` con 11 de 19 hashes iguales (los MKV difieren por metadatos, como declara su ``stability_note``); «reproducciones parciales»; ninguna repite la inferencia
+     - Pendiente de la instrucción actual: comprobación desde una configuración limpia (I143-203); las reproducciones de ``knowledge-recovery`` se hicieron en la VM
+   * - I143-206
+     - 1.4.3, §206
+     - Obligación
+     - Verificar que ehangor sigue siendo independiente de Thyrox y de los repositorios de referencia para su funcionamiento ordinario, sin confundir referencia documental con dependencia de ejecución
+     - Clon limpio
+     - ``PENDING``
+     - Indicio en ``37adc62``: ninguna dependencia de Thyrox en el código ni en ``pyproject.toml`` (I143-44)
+     - Pendiente de la instrucción actual: se comprueba en la configuración limpia (I143-203)
+   * - I143-207
+     - 1.4.3, §207; reiterada con cambio de alcance en §208 y §209
+     - Actividad
+     - Establecer métricas iniciales y finales comparables de configuración, conocimiento, agentes, metodología, arquitectura, dominio y requisitos y calidad, con su población, sin confundir frentes con instancias, resultados experimentales con modelos cualificados ni archivos con conocimiento, y distinguiendo configuraciones inicial, candidatas, verificada, integrada y publicada
+     - Planificación
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: métricas en curso según el encargo de esta actividad (``.agents/workspace/obligations-reconciliation/assignment.md``); se consolidan al cierre con la configuración publicada
+   * - I143-210
+     - 1.4.3, §210
+     - Obligación
+     - Recuperar la organización de ramas y usar una rama de trabajo con identidad semántica, no solo un número de versión, manteniendo ``main`` como autoridad estable y ``develop`` como configuración de evolución
+     - Gestión de configuración
+     - ``SATISFIED``
+     - RUN-1.4.3, «Ramas»: ``process/agent-development-reconciliation`` desde ``5d15513``; ramas ``ws/<task_id>`` por actividad; ``git rev-parse main origin/main`` = ``2409ffe8a0f4de7f1573e956af9805a41568b820`` (Ejecutado). Evaluada sobre ``37adc62``; se recomprueba en la configuración publicada (I143-214).
+     - —
+   * - I143-211a
+     - 1.4.3, §211
+     - Obligación
+     - Commits coherentes y trazables, sin commits artificiales para aumentar métricas, preservando autores, identidades y procedencia
+     - Gestión de configuración
+     - ``SATISFIED``
+     - ``git log 5d15513..37adc62``: los 112 commits tienen autor «Nestor Monroy» y *committer* «jcg-admin» (Ejecutado); asunto y cuerpo validados por ``.githooks/commit-msg``; renombrado físico separado de los cambios semánticos (``d3ba212`` frente a ``130675e`` y ``14f26c9``). Evaluada sobre ``37adc62``; se recomprueba en la configuración publicada (I143-214).
+     - —
+   * - I143-211b
+     - 1.4.3, §211
+     - Restricción
+     - No usar operaciones destructivas para modificar historial legítimo
+     - Gestión de configuración
+     - ``NOT_VERIFIED``
+     - Indicio, no prueba: ``5d15513`` es antecesor de ``37adc62`` (``git merge-base --is-ancestor``); las actividades entran por fusiones
+     - Evidencia insuficiente: una operación destructiva local no deja rastro en el historial integrado
+   * - I143-212
+     - 1.4.3, §212
+     - Actividad
+     - Integrar los productos de trabajo con los mecanismos existentes, reconciliando autoridades, índices, referencias, vistas, disposiciones, evidencia, contratos y métricas, y comprobar que la configuración integrada es consistente
+     - Publicación
+     - ``PENDING``
+     - En ``37adc62``: diez actividades integradas por fusiones en ``process/agent-development-reconciliation``
+     - Pendiente de la instrucción actual: integración final, cierre y publicación en curso según el encargo de esta actividad (``.agents/workspace/obligations-reconciliation/assignment.md``)
+   * - I143-213
+     - 1.4.3, §213
+     - Actividad
+     - Ejecutar los verificadores vigentes, incluidos los gates de formato, lint, tipos, arquitectura, requisitos, documentación y pruebas, comprobando sus nombres y contratos y añadiendo verificaciones solo ante una responsabilidad insuficientemente cubierta
+     - Gates
+     - ``PENDING``
+     - siete gates de ``tools.verification.run_checks`` sobre ``b5bf6d3`` de la rama de esta actividad (``37adc62`` más su carpeta de ``.agents/workspace/``), con la vista de disposición regenerada solo en el árbol de trabajo: código 0, 1142 pruebas satisfactorias y 16 deseleccionadas (Ejecutado, 2026-11-30)
+     - Pendiente de la instrucción actual: siete gates sobre la configuración integrada y la publicada al cierre
+   * - I143-214
+     - 1.4.3, §214
+     - Actividad
+     - Integrar en ``develop``, publicar, verificar el commit remoto y la correspondencia local y remota y confirmar el estado final, sin modificar ``main`` sin autorización, sin envío forzado, sin ``--no-verify`` y sin eliminar ramas con trabajo no recuperado
+     - Publicación
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: cierre y publicación en curso según el encargo de esta actividad (``.agents/workspace/obligations-reconciliation/assignment.md``)
+   * - I143-226
+     - 1.4.3, §226
+     - Obligación
+     - Preparar la reconciliación semántica de requisitos de la 1.5.0 sin comenzar automáticamente bajo esa denominación una implementación general de arquitectura
+     - Planificación
+     - ``PARTIAL``
+     - :doc:`trazabilidad </requirements/traceability>`, §14.3; :doc:`clasificación de requisitos </requirements/requirements-classification>`, §6; :doc:`plan de continuidad </project-management/continuity-plan>`, §16 («no implementa funcionalidad ni inicia la 1.5.0»); ``ehangor/`` sin cambios en ``5d15513..37adc62``
+     - Pendiente de la instrucción actual: frontera de continuación del plan de continuidad (I143-227), en curso según el encargo de esta actividad (``.agents/workspace/obligations-reconciliation/assignment.md``)
+   * - I143-227
+     - 1.4.3, §227
+     - Entregable
+     - Frontera de continuación con actividades elegibles, dependencias, decisiones reservadas, preguntas del dominio, requisitos afectados, evidencia, restricciones, responsabilidades, artefactos y configuración, no un resumen narrativo
+     - Planificación
+     - ``PENDING``
+     - :doc:`plan de continuidad </project-management/continuity-plan>`, §16 abierto con la reconciliación de D141 (§16.1); RUN-1.4.3, «Frontera», dice «Se completa al cierre»
+     - Pendiente de la instrucción actual: continuidad en curso según el encargo de esta actividad (``.agents/workspace/obligations-reconciliation/assignment.md``)
+   * - I143-229
+     - 1.4.3, §229
+     - Obligación
+     - Consolidar los mecanismos persistentes para que las instrucciones siguientes no tengan que repetir las reglas de Git, preservación, roles, evidencia, coordinación, *Context Engineering*, integración, verificación y metodología, recuperables desde sus autoridades
+     - Planificación
+     - ``PENDING``
+     - Indicio en ``37adc62``: ``.agents/context/common.md`` (§3 a §8: convenciones, Git, autoridades compartidas, persistencia, verificación y evidencia), ``.agents/roles/``, ``.agents/skills/`` y la :doc:`coordinación de agentes </project-management/agent-coordination>`, §10 a §20
+     - Pendiente de la instrucción actual: se evalúa con la frontera (I143-227) y la recuperación desde configuración limpia (I143-203), en curso según el encargo de esta actividad (``.agents/workspace/obligations-reconciliation/assignment.md``)
+   * - I143-230
+     - 1.4.3, §230
+     - Entregable
+     - Respuesta final verificable con las treinta partes del apartado, sin introducir conocimiento significativo no preservado antes
+     - Condiciones de cierre
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: al cierre de la instrucción
+   * - I143-231
+     - 1.4.3, §231; reiterada con cambio de alcance en §225
+     - Obligación
+     - Emitir el veredicto con la clasificación existente y la evidencia efectiva, distinguiendo cumplimiento, cumplimiento con restricciones, responsabilidades parciales, actividades no verificadas, decisiones pendientes e incumplimientos, sin modificar retrospectivamente hechos históricos ni usar un porcentaje como sustituto
+     - Condiciones de cierre
+     - ``PENDING``
+     - —
+     - Pendiente de la instrucción actual: al cierre de la instrucción
+
 .. compliance-obligations:end
 
 4.1 Correspondencia de los apartados sin fila propia
@@ -11149,6 +12223,521 @@ Los tratamientos «Reiterada» se revisaron uno a uno en la 1.2.1 (§91) contra 
      - Prohibición de finalización prematura
      - Reiterada con cambio de alcance
      - I142-06a
+   * - I143-01
+     - 1.4.3, §1
+     - Objetivo principal
+     - Sin obligación propia: contexto
+     - Desarrollado en las Partes II a XXXII (I143-04 a I143-231); sin otro informe aislado → I143-192
+   * - I143-02
+     - 1.4.3, §2
+     - Dirección del producto
+     - Sin obligación propia: contexto
+     - Población de análisis, no funcionalidad aprobada → I143-56; sin funcionalidad del producto → I143-04 e I143-08
+   * - I143-03
+     - 1.4.3, §3
+     - Principio rector
+     - Sin obligación propia: contexto
+     - La implementación como realización histórica se evalúa en I143-126, I143-144 e I143-153
+   * - I143-07
+     - 1.4.3, §7
+     - Actividades autorizadas
+     - Sin obligación propia: contexto
+     - Autorización; sus límites son I143-08 e I143-09
+   * - I143-28
+     - 1.4.3, §28
+     - Organización interna
+     - Reiterada con cambio de alcance
+     - I143-24 (organización de la carpeta de actividad como referencia adaptable, coordinación de agentes, §19.1)
+   * - I143-36
+     - 1.4.3, §36
+     - Tipos de memoria
+     - Reiterada con cambio de alcance
+     - I143-35 (coordinación de agentes, §11)
+   * - I143-38
+     - 1.4.3, §38
+     - Carga progresiva
+     - Reiterada con cambio de alcance
+     - I143-37 (coordinación de agentes, §12; ``.agents/README.md``)
+   * - I143-39
+     - 1.4.3, §39
+     - Contexto frente a memoria persistente
+     - Reiterada con cambio de alcance
+     - I143-37 (coordinación de agentes, §12)
+   * - I143-41
+     - 1.4.3, §41
+     - Planificación persistente
+     - Reiterada con cambio de alcance
+     - I143-40 (coordinación de agentes, §13)
+   * - I143-43
+     - 1.4.3, §43
+     - Evaluación de agentes
+     - Reiterada con cambio de alcance
+     - I143-42 (coordinación de agentes, §14)
+   * - I143-48
+     - 1.4.3, §48
+     - Evaluación diferencial
+     - Reiterada con cambio de alcance
+     - I143-46 (criterios 1 a 12 en el análisis de Thyrox, §17.2 y §17.3)
+   * - I143-49
+     - 1.4.3, §49
+     - Disposiciones de reutilización
+     - Reiterada con cambio de alcance
+     - I143-46 (análisis de Thyrox, §17.4)
+   * - I143-51
+     - 1.4.3, §51
+     - Proporcionalidad
+     - Reiterada con cambio de alcance
+     - I143-46 (análisis de Thyrox, §17.8)
+   * - I143-59
+     - 1.4.3, §59
+     - Organización inicial
+     - Reiterada con cambio de alcance
+     - I143-58 (catorce archivos de ``.agents/roles/``; Backend como ``core-engineering.md``)
+   * - I143-61
+     - 1.4.3, §61
+     - Coordinator
+     - Reiterada con cambio de alcance
+     - I143-60 (restricciones específicas en cada contrato y en la coordinación de agentes, §16)
+   * - I143-62
+     - 1.4.3, §62
+     - Business Analysis
+     - Reiterada con cambio de alcance
+     - I143-60 (restricciones específicas en cada contrato y en la coordinación de agentes, §16)
+   * - I143-63
+     - 1.4.3, §63
+     - Domain Analysis
+     - Reiterada con cambio de alcance
+     - I143-60 (restricciones específicas en cada contrato y en la coordinación de agentes, §16)
+   * - I143-64
+     - 1.4.3, §64
+     - Requirements
+     - Reiterada con cambio de alcance
+     - I143-60 (restricciones específicas en cada contrato y en la coordinación de agentes, §16)
+   * - I143-65
+     - 1.4.3, §65
+     - UI/UX
+     - Reiterada con cambio de alcance
+     - I143-60 (restricciones específicas en cada contrato y en la coordinación de agentes, §16)
+   * - I143-66
+     - 1.4.3, §66
+     - Backend
+     - Reiterada con cambio de alcance
+     - I143-60 (restricciones específicas en cada contrato y en la coordinación de agentes, §16)
+   * - I143-67
+     - 1.4.3, §67
+     - Architecture
+     - Reiterada con cambio de alcance
+     - I143-60 (restricciones específicas en cada contrato y en la coordinación de agentes, §16)
+   * - I143-68
+     - 1.4.3, §68
+     - QA
+     - Reiterada con cambio de alcance
+     - I143-60 (restricciones específicas en cada contrato y en la coordinación de agentes, §16)
+   * - I143-69
+     - 1.4.3, §69
+     - DevOps
+     - Reiterada con cambio de alcance
+     - I143-60 (restricciones específicas en cada contrato y en la coordinación de agentes, §16)
+   * - I143-70
+     - 1.4.3, §70
+     - Research y Knowledge Management
+     - Reiterada con cambio de alcance
+     - I143-60 (restricciones específicas en cada contrato y en la coordinación de agentes, §16)
+   * - I143-71
+     - 1.4.3, §71
+     - Security, AI/ML y Multimedia
+     - Reiterada con cambio de alcance
+     - I143-60 (restricciones específicas en cada contrato y en la coordinación de agentes, §16)
+   * - I143-72
+     - 1.4.3, §72
+     - Activación por iteración
+     - Reiterada con cambio de alcance
+     - I143-58 (columna «Activación» de la coordinación de agentes, §16)
+   * - I143-73
+     - 1.4.3, §73
+     - Skill frente a Agent Role
+     - Reiterada con cambio de alcance
+     - I143-74 (coordinación de agentes, §17)
+   * - I143-75
+     - 1.4.3, §75
+     - Organización de Skills
+     - Reiterada con cambio de alcance
+     - I143-74 (seis secciones por ``SKILL.md``; consulta sin descubrimiento automático)
+   * - I143-77
+     - 1.4.3, §77
+     - Identidades
+     - Reiterada con cambio de alcance
+     - I143-76 (coordinación de agentes, §18; ``.agents/context/assignment-template.md``)
+   * - I143-95
+     - 1.4.3, §95
+     - Arquitectura durante Elaboration
+     - Reiterada con cambio de alcance
+     - I143-94 (caso de desarrollo, §1.1; ADR-0041)
+   * - I143-100
+     - 1.4.3, §100
+     - Hora 1 — Introducción a UML
+     - Reiterada con cambio de alcance
+     - I143-99 (integración de marcos, §17.3; §17.5)
+   * - I143-101
+     - 1.4.3, §101
+     - Hora 2 — Orientación a objetos
+     - Reiterada con cambio de alcance
+     - I143-99 (integración de marcos, §17.3; modelo conceptual, §12.3)
+   * - I143-102
+     - 1.4.3, §102
+     - Hora 3 — Conceptos y responsabilidades
+     - Reiterada con cambio de alcance
+     - I143-99 (integración de marcos, §17.3)
+   * - I143-103
+     - 1.4.3, §103
+     - Hora 4 — Relaciones
+     - Reiterada con cambio de alcance
+     - I143-99 (integración de marcos, §17.3)
+   * - I143-104
+     - 1.4.3, §104
+     - Hora 5 — Agregación, composición e interfaces
+     - Reiterada con cambio de alcance
+     - I143-99 (integración de marcos, §17.3; modelo conceptual, §12.4)
+   * - I143-105
+     - 1.4.3, §105
+     - Hora 6 — Casos de uso
+     - Reiterada con cambio de alcance
+     - I143-99 (integración de marcos, §17.3)
+   * - I143-106
+     - 1.4.3, §106
+     - Hora 7 — Límites y actores
+     - Reiterada con cambio de alcance
+     - I143-99 (integración de marcos, §17.3; actores y contexto del sistema)
+   * - I143-107
+     - 1.4.3, §107
+     - Hora 8 — Estados
+     - Reiterada con cambio de alcance
+     - I143-99 (integración de marcos, §17.3; modelo conceptual, §12.9)
+   * - I143-108
+     - 1.4.3, §108
+     - Hora 9 — Secuencias
+     - Reiterada con cambio de alcance
+     - I143-99 (integración de marcos, §17.3)
+   * - I143-109
+     - 1.4.3, §109
+     - Hora 10 — Colaboraciones
+     - Reiterada con cambio de alcance
+     - I143-99 (integración de marcos, §17.3)
+   * - I143-110
+     - 1.4.3, §110
+     - Hora 11 — Actividades
+     - Reiterada con cambio de alcance
+     - I143-99 (integración de marcos, §17.3)
+   * - I143-111
+     - 1.4.3, §111
+     - Hora 12 — Componentes
+     - Reiterada con cambio de alcance
+     - I143-99 (integración de marcos, §17.3)
+   * - I143-112
+     - 1.4.3, §112
+     - Hora 13 — Distribución
+     - Reiterada con cambio de alcance
+     - I143-99 (integración de marcos, §17.3)
+   * - I143-113
+     - 1.4.3, §113
+     - Hora 14 — Organización de modelos
+     - Reiterada con cambio de alcance
+     - I143-99 (integración de marcos, §17.3)
+   * - I143-114
+     - 1.4.3, §114
+     - Hora 15 — GRAPPLE
+     - Reiterada con cambio de alcance
+     - I143-99 (integración de marcos, §17.3; GRAPPLE, §2.1)
+   * - I143-115
+     - 1.4.3, §115
+     - Hora 16 — Procesos del negocio
+     - Reiterada con cambio de alcance
+     - I143-99 (integración de marcos, §17.3; procesos)
+   * - I143-116
+     - 1.4.3, §116
+     - Hora 17 — Análisis del dominio
+     - Reiterada con cambio de alcance
+     - I143-99 (integración de marcos, §17.3)
+   * - I143-117
+     - 1.4.3, §117
+     - Hora 18 — Necesidades del sistema
+     - Reiterada con cambio de alcance
+     - I143-99 (integración de marcos, §17.3)
+   * - I143-118
+     - 1.4.3, §118
+     - Hora 19 — Análisis de casos de uso
+     - Reiterada con cambio de alcance
+     - I143-99 (integración de marcos, §17.3)
+   * - I143-119
+     - 1.4.3, §119
+     - Hora 20 — Interacciones y estados
+     - Reiterada con cambio de alcance
+     - I143-99 (integración de marcos, §17.3)
+   * - I143-120
+     - 1.4.3, §120
+     - Hora 21 — Interfaces y distribución
+     - Reiterada con cambio de alcance
+     - I143-99 (integración de marcos, §17.3)
+   * - I143-121
+     - 1.4.3, §121
+     - Hora 22 — Patrones de diseño
+     - Reiterada con cambio de alcance
+     - I143-99 (integración de marcos, §17.3)
+   * - I143-122
+     - 1.4.3, §122
+     - Hora 23 — Sistemas incrustados
+     - Reiterada con cambio de alcance
+     - I143-99 (integración de marcos, §17.3)
+   * - I143-123
+     - 1.4.3, §123
+     - Hora 24 — Negocio, interfaces y conocimiento
+     - Reiterada con cambio de alcance
+     - I143-99 (integración de marcos, §17.3)
+   * - I143-127
+     - 1.4.3, §127
+     - Ingeniería directa
+     - Reiterada con cambio de alcance
+     - I143-126 (investigación externa, §14)
+   * - I143-128
+     - 1.4.3, §128
+     - Ejemplo de adquisición
+     - Reiterada con cambio de alcance
+     - I143-125 (modelo de productos de trabajo, §28.2)
+   * - I143-129
+     - 1.4.3, §129
+     - Ejemplo de transcripción
+     - Reiterada con cambio de alcance
+     - I143-125 (modelo de productos de trabajo, §28.2)
+   * - I143-130
+     - 1.4.3, §130
+     - Ejemplo de traducción
+     - Reiterada con cambio de alcance
+     - I143-125 (modelo de productos de trabajo, §28.2)
+   * - I143-131
+     - 1.4.3, §131
+     - Ejemplo de persistencia
+     - Reiterada con cambio de alcance
+     - I143-125 (modelo de productos de trabajo, §28.2)
+   * - I143-132
+     - 1.4.3, §132
+     - Ejemplo de concurrencia
+     - Reiterada con cambio de alcance
+     - I143-125 (modelo de productos de trabajo, §28.2)
+   * - I143-134
+     - 1.4.3, §134
+     - Alcance de la convención
+     - Reiterada con cambio de alcance
+     - I143-133 (todo ``doc/``, sin nombres con prefijo ordinal)
+   * - I143-137
+     - 1.4.3, §137
+     - Orden de navegación
+     - Reiterada con cambio de alcance
+     - I143-133 (regla N5: el orden lo da el ``toctree``)
+   * - I143-143
+     - 1.4.3, §143
+     - Clasificación existente
+     - Reiterada con cambio de alcance
+     - I143-142 (clasificación de la arquitectura, §5)
+   * - I143-145
+     - 1.4.3, §145
+     - Decisiones prioritarias
+     - Reiterada con cambio de alcance
+     - I143-144 (los catorce ADR prioritarios dentro de la población de 41)
+   * - I143-146
+     - 1.4.3, §146
+     - ADR-0001 y decisiones derivadas
+     - Reiterada con cambio de alcance
+     - I143-144 (fichas de ``adr-audit.md``)
+   * - I143-147
+     - 1.4.3, §147
+     - ADR-0016 y ADR-0017
+     - Reiterada con cambio de alcance
+     - I143-144 (fichas de ``adr-audit.md``)
+   * - I143-148
+     - 1.4.3, §148
+     - ADR-0032
+     - Reiterada con cambio de alcance
+     - I143-144 (fichas de ``adr-audit.md``; decisión reservada R-A1 en I143-152)
+   * - I143-149
+     - 1.4.3, §149
+     - ADR-0034
+     - Reiterada con cambio de alcance
+     - I143-144 (fichas de ``adr-audit.md``; decisión reservada R-A2 en I143-152)
+   * - I143-150
+     - 1.4.3, §150
+     - ADR-0035
+     - Reiterada con cambio de alcance
+     - I143-144 (fichas de ``adr-audit.md``)
+   * - I143-151
+     - 1.4.3, §151
+     - Disposición de decisiones
+     - Reiterada con cambio de alcance
+     - I143-144 (criterio de disposición del índice de decisiones)
+   * - I143-154
+     - 1.4.3, §154
+     - Poblaciones prioritarias
+     - Reiterada con cambio de alcance
+     - I143-153 (inventario de mecanismos, §16.1)
+   * - I143-155
+     - 1.4.3, §155
+     - Disposiciones de implementación
+     - Reiterada con cambio de alcance
+     - I143-153 (inventario de mecanismos, §16)
+   * - I143-167
+     - 1.4.3, §167
+     - Requisitos condicionados por tecnología
+     - Reiterada con cambio de alcance
+     - I143-165 (clasificación de requisitos, §6.2)
+   * - I143-172
+     - 1.4.3, §172
+     - Capacidades por plataforma
+     - Reiterada con cambio de alcance
+     - I143-170 (organización multiplataforma, §17.3)
+   * - I143-176
+     - 1.4.3, §176
+     - OGAM
+     - Reiterada con cambio de alcance
+     - I143-175 (trazabilidad, §14.2, fila del §176)
+   * - I143-177
+     - 1.4.3, §177
+     - Model Residency
+     - Reiterada con cambio de alcance
+     - I143-175 (trazabilidad, §14.2, fila del §177)
+   * - I143-178
+     - 1.4.3, §178
+     - Model Routing y sustitución
+     - Reiterada con cambio de alcance
+     - I143-175 (trazabilidad, §14.2, fila del §178)
+   * - I143-179
+     - 1.4.3, §179
+     - SmolChat-Android
+     - Reiterada con cambio de alcance
+     - I143-175 (trazabilidad, §14.2, fila del §179)
+   * - I143-180
+     - 1.4.3, §180
+     - Procesamiento de voz
+     - Reiterada con cambio de alcance
+     - I143-175 (trazabilidad, §14.2, fila del §180)
+   * - I143-181
+     - 1.4.3, §181
+     - Experimentos ASR
+     - Reiterada con cambio de alcance
+     - I143-175 (trazabilidad, §14.2, fila del §181)
+   * - I143-182
+     - 1.4.3, §182
+     - Búsqueda y recuperación
+     - Reiterada con cambio de alcance
+     - I143-175 (trazabilidad, §14.2, fila del §182)
+   * - I143-183
+     - 1.4.3, §183
+     - Model2Vec
+     - Reiterada con cambio de alcance
+     - I143-175 (trazabilidad, §14.2, fila del §183)
+   * - I143-184
+     - 1.4.3, §184
+     - Reproducción multilingüe
+     - Reiterada con cambio de alcance
+     - I143-175 (trazabilidad, §14.2, fila del §184)
+   * - I143-185
+     - 1.4.3, §185
+     - Preservación del original
+     - Reiterada con cambio de alcance
+     - I143-175 (trazabilidad, §14.2, fila del §185)
+   * - I143-187
+     - 1.4.3, §187
+     - Orientaciones de evaluación
+     - Reiterada con cambio de alcance
+     - I143-186 (plan de continuidad, §16.1, columna «Orientación (§187)»)
+   * - I143-188
+     - 1.4.3, §188
+     - Generación y clonación de voz
+     - Reiterada con cambio de alcance
+     - I143-186 (plan de continuidad, §16.1, D141-05)
+   * - I143-189
+     - 1.4.3, §189
+     - Cualificación de modelos
+     - Reiterada con cambio de alcance
+     - I143-186 (plan de continuidad, §16.1, D141-07)
+   * - I143-190
+     - 1.4.3, §190
+     - Traducción técnica
+     - Reiterada con cambio de alcance
+     - I143-186 (plan de continuidad, §16.1)
+   * - I143-208
+     - 1.4.3, §208
+     - Denominadores
+     - Reiterada con cambio de alcance
+     - I143-207
+   * - I143-209
+     - 1.4.3, §209
+     - Métricas finales reales
+     - Reiterada con cambio de alcance
+     - I143-207
+   * - I143-215
+     - 1.4.3, §215
+     - Preservación
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I143-14a, I143-15, I143-17, I143-18, I143-19 e I143-205
+   * - I143-216
+     - 1.4.3, §216
+     - Agent Workspace
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I143-22, I143-23, I143-31, I143-26, I143-17 e I143-205
+   * - I143-217
+     - 1.4.3, §217
+     - Agent Roles y Skills
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I143-58, I143-60, I143-57, I143-74, I143-37, I143-78 e I143-196
+   * - I143-218
+     - 1.4.3, §218
+     - Reutilización de Thyrox
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I143-46, I143-47, I143-50 e I143-44
+   * - I143-219
+     - 1.4.3, §219
+     - Metodología
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I143-93, I143-97, I143-94, I143-99, I143-53, I143-05 e I143-125
+   * - I143-220
+     - 1.4.3, §220
+     - Documentación
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I143-133, I143-135, I143-136, I143-138, I143-139 e I143-213
+   * - I143-221
+     - 1.4.3, §221
+     - Arquitectura
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I143-144, I143-142, I143-152 e I143-08
+   * - I143-222
+     - 1.4.3, §222
+     - Dominio y requisitos
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I143-163, I143-165, I143-168, I143-169 e I143-186
+   * - I143-223
+     - 1.4.3, §223
+     - Coordinación
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I143-81, I143-80, I143-82, I143-90, I143-91 e I143-196 a I143-199
+   * - I143-224
+     - 1.4.3, §224
+     - Producto existente
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I143-09, I143-156 e I143-08
+   * - I143-225
+     - 1.4.3, §225
+     - Condición integral
+     - Reiterada con cambio de alcance
+     - I143-231 (cada responsabilidad con su evidencia, sin porcentaje)
+   * - I143-228
+     - 1.4.3, §228
+     - Recuperación por otra sesión
+     - Reiterada con cambio de alcance
+     - I143-203
+   * - I143-232
+     - 1.4.3, §232
+     - Condición final de la instrucción
+     - Sin obligación propia: criterio que reitera obligaciones
+     - I143-06a, I143-212, I143-213, I143-214 e I143-231
 
 .. _project-management-compliance-matrix-42-cambios-autorizados:
 
@@ -11184,7 +12773,7 @@ Un registro por cambio autorizado de una instrucción (1.2.1, §9 y §10; defini
    * - AC-02
      - Sustitución
      - I100-05g, I110-04i, I111-05h, I120-05a
-     - 1.2.1, §6; confirmada por la 1.3.0, §5 y §9, por la 1.4.0, §5 y §149, por la 1.4.1, §120, y por la 1.4.2, §148
+     - 1.2.1, §6; confirmada por la 1.3.0, §5 y §9, por la 1.4.0, §5 y §149, por la 1.4.1, §120, por la 1.4.2, §148, y por la 1.4.3, §79
      - El Responsable
      - Exclusivamente VM-a753 y el trabajo autorizado de ehangor (investigación, análisis, herramientas de ingeniería, pruebas y auditoría); no amplía el alcance, no autoriza E3 ni la arquitectura técnica futura y no se extiende a otras VM, otros proyectos ni a las restricciones de Kaupamex o Thyrox
      - 1.2.1
@@ -11202,7 +12791,7 @@ Un registro por cambio autorizado de una instrucción (1.2.1, §9 y §10; defini
    * - AC-04
      - Sustitución
      - I110-26, I110-30
-     - 1.2.0, §18; confirmada por la 1.2.1, §83; reiterada por la 1.4.0, §119, por la 1.4.1, §109, y por la 1.4.2, §146
+     - 1.2.0, §18; confirmada por la 1.2.1, §83; reiterada por la 1.4.0, §119, por la 1.4.1, §109, por la 1.4.2, §146, y por la 1.4.3, §44
      - El Responsable
      - Thyrox es referencia de conocimiento e implementación y no Provider de ehangor: deja sin efecto la relación Provider–Consumer que la 1.1.0 (§26 y §30) pedía investigar y contratar
      - 1.2.0
@@ -11689,10 +13278,13 @@ Población declarada, que el verificador contrasta con las filas del §4 y del �
    * - 1.4.2
      - 192
      - Encabezados ``## N.`` del texto entregado
+   * - 1.4.3
+     - 232
+     - Encabezados ``## N.`` del texto entregado
 
 .. compliance-population:end
 
-Medido el 2026-11-27 (recalculado el 2026-11-28, con la 1.2.1, la 1.3.0 y la 1.4.0, y el 2026-11-29, con la 1.4.1 y la 1.4.2) sobre el texto de las nueve instrucciones (encabezados numerados) y sobre las tablas del §4 y del §4.1, con un recuento que comprueba además que cada apartado tiene fila o correspondencia, que ninguna fila cita un apartado inexistente y que ningún apartado subdividido conserva una fila sin sufijo.
+Medido el 2026-11-27 (recalculado el 2026-11-28, con la 1.2.1, la 1.3.0 y la 1.4.0, el 2026-11-29, con la 1.4.1 y la 1.4.2, y el 2026-11-30, con la 1.4.3) sobre el texto de las diez instrucciones (encabezados numerados) y sobre las tablas del §4 y del §4.1, con un recuento que comprueba además que cada apartado tiene fila o correspondencia, que ninguna fila cita un apartado inexistente y que ningún apartado subdividido conserva una fila sin sufijo.
 
 .. list-table::
    :header-rows: 1
@@ -11768,15 +13360,22 @@ Medido el 2026-11-27 (recalculado el 2026-11-28, con la 1.2.1, la 1.3.0 y la 1.4
      - 87
      - 3
      - 104
+   * - 1.4.3
+     - 232
+     - 129 (4 subdivididos)
+     - 15 (4 de contexto, 11 criterios)
+     - 88
+     - 0
+     - 133
    * - Total
-     - 1318
-     - 999
-     - 117
-     - 202
+     - 1550
+     - 1128
+     - 132
+     - 290
      - 23
-     - 1086
+     - 1219
 
-Lectura: 999 + 117 + 202 = 1318 apartados; las 1086 obligaciones salen de los 999 apartados con fila (53 subdivididos). En la 1.4.2 (192 apartados) se aplica el mismo método: no crecer en obligaciones por sí mismas (1.4.0, §2). Se subdividen §6, §7, §13, §148, §151, §172 y §187 en lo comprobable, lo que no deja rastro o lo que depende del cierre; 87 apartados se reiteran con cambio de alcance en obligaciones de la misma instrucción: los aspectos de cada Parte de investigación que tienen su sección propia en la investigación correspondiente (Off Grid AI §18 a §20 en I142-17; residencia §24 a §31 en I142-22; *routing* y aceleración §33 a §36 en I142-32; voz §38 a §43 en I142-37; recuperación de información §45 y §46 en I142-44; descargas §48, §49 y §51 en I142-47; Personal Mesh §53 y §54 en I142-52; ingeniería §56 y §57 en I142-55; SmolChat §59 a §61, §63 a §67, §69 a §74, §76, §77, §79, §80, §82, §84, §86, §89 y §90 en I142-58, I142-62, I142-68, I142-75, I142-81, I142-83, I142-85 e I142-88), las comparaciones §93 y §95, el criterio de cobertura §98, la interpretación del experimento §101, las métricas y la segmentación ASR §104 y §105, el contenido técnico §109, el alcance y el escenario de reproducción §114 y §115, la multiplexación §117, las interpretaciones del motor único §121, los conceptos §128 a §130 en I142-127, las nueve decisiones §134 a §142 en I142-133, la eficacia de la medida preventiva §154 en I142-151b, la separación de ``scripts/`` §159, la auditoría de SmolChat §164, la auditoría de alcance §168 en I142-05 (como el §143 de la 1.4.1 en I141-05), las métricas §175 a §178 en I142-174, la continuidad autónoma §189 y la prohibición de finalización prematura §192; §21, §78 y §147 se reiteran en parte y conservan fila para su condición nueva (§21: no acceder a componentes privados; §78: no exponer servicios experimentales; §147: la investigación de privacidad y seguridad); 2 apartados son de contexto (§2 y §3) y 8 son criterios que reiteran obligaciones (§179 a §186). Las obligaciones de la 1.4.2 que dependen de actividades no realizadas en ``dd03102`` (inventario de referencias, cobertura de los 75 grupos, auditorías independientes, verificación técnica y documental, independencia de la configuración, integración y publicación, eficacia de la medida preventiva de I141-124b, métricas, frontera, clasificación de pendientes, veredicto y respuesta final) quedan ``PENDING`` con la clase «Pendiente de la instrucción actual»; las conductas sin rastro, ``NOT_VERIFIED`` con su indicio. Hasta la 1.4.1: 904 + 107 + 115 = 1126 apartados y 982 obligaciones (46 subdivididos). En la 1.4.1 (166 apartados) se aplica el mismo método que en la 1.4.0: no crecer en obligaciones por sí mismas (1.4.0, §2) ni dejar que la reconstrucción administrativa desplace la investigación (1.4.1, §11). Se subdividen §1, §8, §15, §16, §120, §124, §144 y §162 en lo comprobable, lo que no deja rastro o lo que depende del cierre; 27 apartados se reiteran con cambio de alcance en obligaciones de la misma instrucción (los aspectos de VoiceBlueprintPro §25 a §31 en I141-24, la disposición de candidatos, la traducción para doblaje, la integración Python, las demás aplicaciones, la evaluación de runtimes, GPL, LGPL y AGPL, los conceptos §113 a §116 en I141-112, la preservación progresiva, las autoridades documentales, la verificación de alcance, las métricas §147 a §152 en I141-146 y la prohibición de finalización prematura) y el §6 reitera, con cambio de alcance, la identidad y las convenciones de idioma de instrucciones anteriores; §125 y §163 se reiteran en parte (la conducta de no solicitar decisiones ni autorizaciones, en I141-15b) y conservan fila para su condición nueva; 2 apartados son de contexto (§2 y §3) y 10 son criterios que reiteran obligaciones (§32 y §153 a §161). Los identificadores provisionales de la instrucción (A-01 a G-08, P-01 a P-18, CAP-AI-01 a CAP-AI-12, R-01 a R-18) no son identidades del repositorio. Las obligaciones de la 1.4.1 que dependen de actividades no realizadas en ``1f3500a`` (inventario de referencias, auditorías independientes, verificación integral, integración y publicación en ``develop``, registro RUN-1.4.1, frontera del plan de continuidad, preguntas al Responsable, métricas, veredicto y respuesta final) quedan ``PENDING`` con la clase «Pendiente de la instrucción actual»; no se exige un clon limpio porque el texto de la 1.4.1 no lo pide. Hasta la 1.4.0: 778 + 95 + 87 = 960 apartados y 846 obligaciones (38 subdivididos). En la 1.4.0 (233 apartados) se subdividen §8, §147, §149, §179, §181, §186 y §232 en lo comprobable, lo que no deja rastro o lo que depende del cierre; 47 apartados se reiteran con cambio de alcance en obligaciones de la misma instrucción (los diagramas de cada modelo en I140-136, los contratos que precisan una obligación, las métricas en I140-218 y las partes de la respuesta final en I140-223), el §7 reitera la identidad, 18 apartados son de contexto (objetivos, principios, autorizaciones, roles y bloques de trabajo) y 18 son criterios que reiteran obligaciones (§33, §140, §148, §189, §206 a §217, §231 y §233). La 1.4.0 pide no crecer en obligaciones por sí mismas (§2): un apartado que solo precisa otro no tiene fila. Las obligaciones de la 1.4.0 que dependen de actividades no realizadas en ``261d966`` (auditorías, verificación integral, clon limpio, publicación, cierre de ramas, registro de ejecuciones, continuidad, métricas, respuesta final y veredicto) quedan ``PENDING`` con la clase «Pendiente de la instrucción actual». Hasta la 1.3.0: 629 + 59 + 39 = 727 apartados y 689 obligaciones (31 subdivididos). Hasta la 1.2.1: 490 + 50 + 30 = 570 apartados y 545 obligaciones (26 subdivididos; en la 1.2.1, tras el QA final, I121-06 e I121-31 se dividieron en ``a``/``b``: lo comprobable y la conducta sin rastro). Hasta la 1.2.0: 358 + 33 + 27 = 418 apartados y 408 obligaciones (21 subdivididos). En la 1.2.1 se separaron dos registros que agrupaban condiciones con vigencia, evidencia o estado distintos: ``I100-05g`` (subagentes; ahora con AC-02) e ``I100-05h`` (deuda deliberada), e ``I111-91a`` (contenido del informe, evidencia perdida) e ``I111-91b`` (información vigente asentada, comprobable en ``2409ffe``); de ahí 106 → 107 y 98 → 99. El apartado con más obligaciones tiene 10 (``I120-05a`` a ``I120-05j``), dentro del límite de una letra. 169 obligaciones tienen más de una procedencia (reiteraciones y criterios que las repiten; eran 160 antes de la 1.3.0). En ``dd9523d`` la 1.2.0 tenía 16 obligaciones ``PENDING`` que dependían del cierre de su ejecución (no 17, como decía este texto hasta la 1.2.1); al cerrarla (``2a7e964``) quedaron 15 ``SATISFIED`` y 1 ``PARTIAL`` (I120-128). En la 1.3.0 (157 apartados) se subdividen §7, §8, §9, §26 y §157 en lo comprobable y lo que no deja rastro o depende del cierre; los §18, §20, §21, §29, §30, §32, §42 y §101 se reiteran con cambio de alcance en obligaciones de la misma instrucción (misma evidencia), el §4 reitera la identidad y los §139 a §145 son criterios que reiteran obligaciones. Las obligaciones de la 1.3.0 que dependen de actividades no realizadas en ``d1e0363`` (auditoría integral, clon limpio, verificación final, publicación, cierre de ramas, registro de ejecuciones, plan de continuidad y respuesta final) y las que evalúan esta misma reconciliación, que aún no está integrada (I130-104 a I130-107), quedan ``PENDING`` o ``PARTIAL`` con la condición exacta.
+Lectura: 1128 + 132 + 290 = 1550 apartados; las 1219 obligaciones salen de los 1128 apartados con fila (57 subdivididos). En la 1.4.3 (232 apartados) se aplica el mismo método, sobre ``37adc62`` de la rama de trabajo ``process/agent-development-reconciliation``: se subdividen §6, §13, §14 y §211 en lo comprobable y lo que no deja rastro o depende del cierre; 88 apartados se reiteran con cambio de alcance en obligaciones de la misma instrucción cuando su evidencia es la misma sección de una autoridad (los tipos de memoria, la carga progresiva, el contexto frente a la memoria, la planificación y la evaluación de agentes en I143-35, I143-37, I143-40 e I143-42; la organización interna §28 en I143-24; la evaluación diferencial, las disposiciones y la proporcionalidad de Thyrox §48, §49 y §51 en I143-46; la organización y la activación de roles §59 y §72 en I143-58 y sus responsabilidades específicas §61 a §71 en I143-60; las Skills §73 y §75 en I143-74; las identidades §77 en I143-76; la arquitectura en Elaboration §95 en I143-94; las 24 horas de UML §100 a §123 en I143-99; la ingeniería directa §127 en I143-126; los ejemplos §128 a §132 en I143-125; el alcance y la navegación §134 y §137 en I143-133; la clasificación §143 en I143-142; los ADR prioritarios y su disposición §145 a §151 en I143-144; las poblaciones y disposiciones de implementación §154 y §155 en I143-153; los requisitos condicionados §167 en I143-165; las capacidades por plataforma §172 en I143-170; los resultados de la 1.4.2 §176 a §185 en I143-175; las decisiones D141 §187 a §190 en I143-186; las métricas §208 y §209 en I143-207; la condición integral §225 en I143-231; la recuperación por otra sesión §228 en I143-203); 4 apartados son de contexto (§1, §2, §3 y §7) y 11 son criterios que reiteran obligaciones (§215 a §224 y §232). Las obligaciones que dependen de actividades en curso en ``37adc62`` (segunda pasada de preservación, continuidad y métricas, auditorías independientes, configuración limpia, integración, verificación final, publicación, respuesta y veredicto) quedan ``PENDING`` o ``PARTIAL`` con la clase «Pendiente de la instrucción actual»; las conductas sin rastro, ``NOT_VERIFIED`` con su indicio; I143-88 es ``NONCOMPLIANT`` (§5.3). Hasta la 1.4.2: 999 + 117 + 202 = 1318 apartados y 1086 obligaciones (53 subdivididos). En la 1.4.2 (192 apartados) se aplica el mismo método: no crecer en obligaciones por sí mismas (1.4.0, §2). Se subdividen §6, §7, §13, §148, §151, §172 y §187 en lo comprobable, lo que no deja rastro o lo que depende del cierre; 87 apartados se reiteran con cambio de alcance en obligaciones de la misma instrucción: los aspectos de cada Parte de investigación que tienen su sección propia en la investigación correspondiente (Off Grid AI §18 a §20 en I142-17; residencia §24 a §31 en I142-22; *routing* y aceleración §33 a §36 en I142-32; voz §38 a §43 en I142-37; recuperación de información §45 y §46 en I142-44; descargas §48, §49 y §51 en I142-47; Personal Mesh §53 y §54 en I142-52; ingeniería §56 y §57 en I142-55; SmolChat §59 a §61, §63 a §67, §69 a §74, §76, §77, §79, §80, §82, §84, §86, §89 y §90 en I142-58, I142-62, I142-68, I142-75, I142-81, I142-83, I142-85 e I142-88), las comparaciones §93 y §95, el criterio de cobertura §98, la interpretación del experimento §101, las métricas y la segmentación ASR §104 y §105, el contenido técnico §109, el alcance y el escenario de reproducción §114 y §115, la multiplexación §117, las interpretaciones del motor único §121, los conceptos §128 a §130 en I142-127, las nueve decisiones §134 a §142 en I142-133, la eficacia de la medida preventiva §154 en I142-151b, la separación de ``scripts/`` §159, la auditoría de SmolChat §164, la auditoría de alcance §168 en I142-05 (como el §143 de la 1.4.1 en I141-05), las métricas §175 a §178 en I142-174, la continuidad autónoma §189 y la prohibición de finalización prematura §192; §21, §78 y §147 se reiteran en parte y conservan fila para su condición nueva (§21: no acceder a componentes privados; §78: no exponer servicios experimentales; §147: la investigación de privacidad y seguridad); 2 apartados son de contexto (§2 y §3) y 8 son criterios que reiteran obligaciones (§179 a §186). Las obligaciones de la 1.4.2 que dependen de actividades no realizadas en ``dd03102`` (inventario de referencias, cobertura de los 75 grupos, auditorías independientes, verificación técnica y documental, independencia de la configuración, integración y publicación, eficacia de la medida preventiva de I141-124b, métricas, frontera, clasificación de pendientes, veredicto y respuesta final) quedan ``PENDING`` con la clase «Pendiente de la instrucción actual»; las conductas sin rastro, ``NOT_VERIFIED`` con su indicio. Hasta la 1.4.1: 904 + 107 + 115 = 1126 apartados y 982 obligaciones (46 subdivididos). En la 1.4.1 (166 apartados) se aplica el mismo método que en la 1.4.0: no crecer en obligaciones por sí mismas (1.4.0, §2) ni dejar que la reconstrucción administrativa desplace la investigación (1.4.1, §11). Se subdividen §1, §8, §15, §16, §120, §124, §144 y §162 en lo comprobable, lo que no deja rastro o lo que depende del cierre; 27 apartados se reiteran con cambio de alcance en obligaciones de la misma instrucción (los aspectos de VoiceBlueprintPro §25 a §31 en I141-24, la disposición de candidatos, la traducción para doblaje, la integración Python, las demás aplicaciones, la evaluación de runtimes, GPL, LGPL y AGPL, los conceptos §113 a §116 en I141-112, la preservación progresiva, las autoridades documentales, la verificación de alcance, las métricas §147 a §152 en I141-146 y la prohibición de finalización prematura) y el §6 reitera, con cambio de alcance, la identidad y las convenciones de idioma de instrucciones anteriores; §125 y §163 se reiteran en parte (la conducta de no solicitar decisiones ni autorizaciones, en I141-15b) y conservan fila para su condición nueva; 2 apartados son de contexto (§2 y §3) y 10 son criterios que reiteran obligaciones (§32 y §153 a §161). Los identificadores provisionales de la instrucción (A-01 a G-08, P-01 a P-18, CAP-AI-01 a CAP-AI-12, R-01 a R-18) no son identidades del repositorio. Las obligaciones de la 1.4.1 que dependen de actividades no realizadas en ``1f3500a`` (inventario de referencias, auditorías independientes, verificación integral, integración y publicación en ``develop``, registro RUN-1.4.1, frontera del plan de continuidad, preguntas al Responsable, métricas, veredicto y respuesta final) quedan ``PENDING`` con la clase «Pendiente de la instrucción actual»; no se exige un clon limpio porque el texto de la 1.4.1 no lo pide. Hasta la 1.4.0: 778 + 95 + 87 = 960 apartados y 846 obligaciones (38 subdivididos). En la 1.4.0 (233 apartados) se subdividen §8, §147, §149, §179, §181, §186 y §232 en lo comprobable, lo que no deja rastro o lo que depende del cierre; 47 apartados se reiteran con cambio de alcance en obligaciones de la misma instrucción (los diagramas de cada modelo en I140-136, los contratos que precisan una obligación, las métricas en I140-218 y las partes de la respuesta final en I140-223), el §7 reitera la identidad, 18 apartados son de contexto (objetivos, principios, autorizaciones, roles y bloques de trabajo) y 18 son criterios que reiteran obligaciones (§33, §140, §148, §189, §206 a §217, §231 y §233). La 1.4.0 pide no crecer en obligaciones por sí mismas (§2): un apartado que solo precisa otro no tiene fila. Las obligaciones de la 1.4.0 que dependen de actividades no realizadas en ``261d966`` (auditorías, verificación integral, clon limpio, publicación, cierre de ramas, registro de ejecuciones, continuidad, métricas, respuesta final y veredicto) quedan ``PENDING`` con la clase «Pendiente de la instrucción actual». Hasta la 1.3.0: 629 + 59 + 39 = 727 apartados y 689 obligaciones (31 subdivididos). Hasta la 1.2.1: 490 + 50 + 30 = 570 apartados y 545 obligaciones (26 subdivididos; en la 1.2.1, tras el QA final, I121-06 e I121-31 se dividieron en ``a``/``b``: lo comprobable y la conducta sin rastro). Hasta la 1.2.0: 358 + 33 + 27 = 418 apartados y 408 obligaciones (21 subdivididos). En la 1.2.1 se separaron dos registros que agrupaban condiciones con vigencia, evidencia o estado distintos: ``I100-05g`` (subagentes; ahora con AC-02) e ``I100-05h`` (deuda deliberada), e ``I111-91a`` (contenido del informe, evidencia perdida) e ``I111-91b`` (información vigente asentada, comprobable en ``2409ffe``); de ahí 106 → 107 y 98 → 99. El apartado con más obligaciones tiene 10 (``I120-05a`` a ``I120-05j``), dentro del límite de una letra. 169 obligaciones tienen más de una procedencia (reiteraciones y criterios que las repiten; eran 160 antes de la 1.3.0). En ``dd9523d`` la 1.2.0 tenía 16 obligaciones ``PENDING`` que dependían del cierre de su ejecución (no 17, como decía este texto hasta la 1.2.1); al cerrarla (``2a7e964``) quedaron 15 ``SATISFIED`` y 1 ``PARTIAL`` (I120-128). En la 1.3.0 (157 apartados) se subdividen §7, §8, §9, §26 y §157 en lo comprobable y lo que no deja rastro o depende del cierre; los §18, §20, §21, §29, §30, §32, §42 y §101 se reiteran con cambio de alcance en obligaciones de la misma instrucción (misma evidencia), el §4 reitera la identidad y los §139 a §145 son criterios que reiteran obligaciones. Las obligaciones de la 1.3.0 que dependen de actividades no realizadas en ``d1e0363`` (auditoría integral, clon limpio, verificación final, publicación, cierre de ramas, registro de ejecuciones, plan de continuidad y respuesta final) y las que evalúan esta misma reconciliación, que aún no está integrada (I130-104 a I130-107), quedan ``PENDING`` o ``PARTIAL`` con la condición exacta.
 
 Las cifras por estado y por vigencia son las de las métricas generadas (§3.1), que el verificador recalcula; esta sección no las repite para que no puedan divergir. Antes de la 1.2.1 (``2a7e964``) eran 406 obligaciones: 357 ``SATISFIED``, 27 ``PARTIAL``, 17 ``NOT_VERIFIED``, 3 ``NONCOMPLIANT``, 1 ``PENDING`` y 1 ``DEFERRED`` (1.2.1, §88: recalculado el 2026-11-28 con el verificador sobre ``267451a``, igual a la referencia).
 
@@ -11971,6 +13570,18 @@ Un registro por incumplimiento (1.2.1, §93; 1.3.0, §106), entre las marcas ``c
      - Abierto
      - Rige en cada ejecución con agentes que añadan documentos
      - ``NONCOMPLIANT``: hecho consumado en la 1.4.1; acción preventiva eficaz para las regeneraciones en la 1.4.2 y ampliada para los commits intermedios, por comprobar
+   * - I143-88
+     - Al integrar ``ws/semantic-document-identity`` (``2d0082b``), que renombra los documentos de arquitectura desde ``b76c634``, el árbol integrado conservaba en ``doc/project-management/agent-coordination.rst`` tres enlaces ``:doc:`` a ``/architecture/00-vocabulary`` añadidos por ``ws/agent-roles-and-skills`` (integrada antes, ``387782a``); la verificación del árbol integrado (Skill ``consistent-integration``, paso 5) no se ejecutó o su fallo no impidió el commit (inferencia: los registros no permiten distinguirlo)
+     - Commits *first-parent* ``2d0082b`` y ``065758e`` de ``process/agent-development-reconciliation``; tres referencias de ``doc/project-management/agent-coordination.rst``
+     - ``check_links`` sobre extracciones de ``2d0082b`` y ``065758e``: «links: 3 broken» (``missing document /architecture/00-vocabulary``); ``check_integration_line.sh`` de ``.agents/workspace/integration-consistency/`` sobre ``5d15513..37adc62`` (Ejecutado el 2026-11-30): esos dos commits fallan en enlaces; ``git diff 065758e 7368367 -- doc/project-management/agent-coordination.rst`` muestra la corrección, que el mensaje de ``7368367`` no menciona
+     - Dos configuraciones presentadas como integradas no satisfacen el contrato de enlaces; la corrección dependió de una fusión posterior; ningún contenido perdido
+     - Aplicada en ``7368367``: las tres referencias apuntan a ``/architecture/design-vocabulary``; ``check_links`` pasa desde ese commit
+     - Propuesta para la coordinación: ejecutar el paso 5 de ``consistent-integration`` sobre el árbol de cada fusión y crear el commit solo con código 0; cuando la rama integrada renombra o retira documentos, buscar en el árbol integrado (``git grep``) referencias a los nombres anteriores antes del commit
+     - I143-91 (eficacia de la medida preventiva de I141-124b; esta evidencia forma parte de ella)
+     - ``check_integration_line.sh`` sobre la línea de integración completa de la 1.4.3 al cierre
+     - Abierto
+     - Rige en cada integración de la 1.4.3 que añada, renombre o retire documentos
+     - ``NONCOMPLIANT``: dos configuraciones intermedias integradas con enlaces rotos, corregidos en ``7368367``; acción preventiva por aplicar y comprobar
 
 .. compliance-noncompliance:end
 
@@ -12225,3 +13836,5 @@ Recalculadas el 2026-11-28 sobre ``3dcf0c4``; las referencias son las del §18 d
      - Sobre ``1f3500a`` (rama ``research/multimedia-and-local-inference``, con los ocho frentes de investigación y reconciliación integrados; el inventario de referencias, en curso). §11: publicación de la 1.4.0 asentada (``6c8fa8f``; 145 → 148 obligaciones I140 ``SATISFIED`` y tres de la respuesta final ``NOT_VERIFIED``) y corrección focalizada de cifras desactualizadas (BRF-01 a BRF-12; poblaciones del modelo conceptual; ``ab88299``). 166 apartados, 136 obligaciones (``I141-…``), 12 apartados sin fila y 28 reiterados, 2 de ellos reiterados en parte (§5.1); las que dependen del cierre o del inventario quedan ``PENDING`` con la condición exacta; ``PARTIAL``: escenario de referencia, configuración inicial, trabajo existente, poblaciones, Opal, privacidad y productos de trabajo. Incumplimiento nuevo: I141-124b (regeneraciones repetidas de la vista de disposición), abierto con su acción correctiva y una preventiva propuesta (§5.3). AC-02 y AC-04 citan su confirmación en la 1.4.1; la terminología del §6 se añade, con cambio de alcance, a las procedencias de I100-03a, I100-03b, I110-03a e I110-03b. Reconciliación de la coordinación tras integrar el inventario, la continuidad (§14) y RUN-1.4.1: I141-08b, I141-13, I141-14, I141-133, I141-162a e I141-163 pasan a ``SATISFIED``; I141-07 sigue ``PARTIAL`` (estado inicial de *stash*, *worktrees* y hooks no registrado); I141-124b, con la regla preventiva aplicada en la coordinación de agentes, §5, y abierto hasta comprobar su eficacia (QA141-05). Auditoría independiente sobre ``a9ff759`` (QA141-01 a QA141-18, RUN-1.4.1): I141-04 e I141-137 a I141-140 pasan a ``SATISFIED``
    * - Instrucción 1.4.2 (reconciliación de obligaciones)
      - Asentamiento de la coordinación al reanudar (``24ef86f``): publicación de ``3a96c90`` comprobada; I141-144c e I141-145 pasan a ``SATISFIED``; I141-01b, I141-146, I141-164 e I141-165 pasan a ``NOT_VERIFIED`` porque la respuesta de cierre no se versiona (124 / 0 / 9 / 2 / 1 frente a la tabla 122 / 6 / 5 / 2 / 1 del §10 de la instrucción, que era el estado de ``3a96c90``). Obligaciones de la 1.4.2 sobre ``dd03102`` (rama ``research/model-resources-and-native-integration``, con los diez frentes de la primera ola y la cobertura y las decisiones de la segunda integrados; inventario en curso): 192 apartados, 104 obligaciones (``I142-…``), 10 apartados sin fila y 87 reiterados, 3 de ellos reiterados en parte (§5.1); las que dependen del cierre, del inventario o de la cobertura de los 75 grupos quedan ``PENDING`` con la condición exacta; ``PARTIAL``: poblaciones y referencias locales, a la espera del inventario. I141-124b sigue ``NONCOMPLIANT`` y «Abierto»: su registro (§5.3) añade la medición parcial de la 1.4.2 y la eficacia se evalúa en I142-151b. AC-02 y AC-04 citan su confirmación en la 1.4.2
+   * - Instrucción 1.4.3 (reconciliación de obligaciones)
+     - Sobre ``37adc62`` (rama ``process/agent-development-reconciliation``, con diez actividades integradas; segunda pasada de preservación, continuidad y métricas, auditorías independientes, configuración limpia, cierre y publicación en curso). 232 apartados, 133 obligaciones (``I143-…``), 15 apartados sin fila y 88 reiterados (§5.1). §13: la población de la 1.4.2 que declara la instrucción (91 / 7 / 6) es la anterior al asentamiento de ``c882fdf`` (93 / 11 / 0). I141-124b se conserva sin cambios en el §4 y el §5.3; la eficacia de su medida preventiva es ``PARTIAL`` en I143-91 con la evidencia discriminante de ``integration-consistency`` y falta su ejecución sobre la línea de la 1.4.3 al cierre. Incumplimiento nuevo: I143-88 (dos fusiones intermedias con referencias rotas a un documento renombrado, corregidas en ``7368367``), abierto con su acción preventiva propuesta (§5.3). AC-02 y AC-04 citan su confirmación en la 1.4.3
