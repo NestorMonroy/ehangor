@@ -4,7 +4,7 @@
 Lista de riesgos
 ================
 
-:Versión: 2.4 (2026-11-29; instrucción ehangor 1.4.2: R-54 a R-58 nuevos y R-33, R-37 a R-39, R-42, R-43, R-45 a R-47, R-49 a R-51 y R-53 ampliados desde las investigaciones de Off Grid AI, SmolChat-Android, residencia, adquisición, ejecución entre dispositivos, recuperación, reproducción, voz y cualificación; las ampliaciones conservan el texto anterior y añaden la evidencia de la 1.4.2 al final). 2.3 (2026-11-29; instrucción ehangor 1.4.1: R-43 a R-53 desde los riesgos candidatos del §119 y las investigaciones de inferencia, reproducción y aplicaciones de IA; los números provisionales del §119 no se usan porque chocan con los vigentes). 2.2 (2026-11-27; ehangor 1.0.0: R-03 y R-12 actualizados y R-08 y R-09 cerrados en ehangor por ADR-0038). 2.1 (instrucción 2.7.0, 2026-11-26: R-42). 2.0 (IA y modelo comercial, instrucción 2.6.0, 2026-11-26: R-37 a R-41). 1.9 (descubrimiento funcional y condiciones de distribución, instrucción 2.5.0, 2026-11-26: R-34 a R-36; R-31 y R-33 distinguen la evidencia documental). 1.8 (cierre de Analysis and Design: arquitectura de ejecución, 2026-11-26). 1.7: Analysis and Design multiplataforma. 1.6: alcance aceptado y resolución de decisiones
+:Versión: 2.5 (2026-11-30; instrucción ehangor 1.4.3: R-59 a R-62, riesgos del desarrollo mediante agentes que el :ref:`gobierno, §10 <project-management-governance-development-approach>` enumeraba como propuesta, integrados desde las propuestas de ``methodological-reconciliation``). 2.4 (2026-11-29; instrucción ehangor 1.4.2: R-54 a R-58 nuevos y R-33, R-37 a R-39, R-42, R-43, R-45 a R-47, R-49 a R-51 y R-53 ampliados desde las investigaciones de Off Grid AI, SmolChat-Android, residencia, adquisición, ejecución entre dispositivos, recuperación, reproducción, voz y cualificación; las ampliaciones conservan el texto anterior y añaden la evidencia de la 1.4.2 al final). 2.3 (2026-11-29; instrucción ehangor 1.4.1: R-43 a R-53 desde los riesgos candidatos del §119 y las investigaciones de inferencia, reproducción y aplicaciones de IA; los números provisionales del §119 no se usan porque chocan con los vigentes). 2.2 (2026-11-27; ehangor 1.0.0: R-03 y R-12 actualizados y R-08 y R-09 cerrados en ehangor por ADR-0038). 2.1 (instrucción 2.7.0, 2026-11-26: R-42). 2.0 (IA y modelo comercial, instrucción 2.6.0, 2026-11-26: R-37 a R-41). 1.9 (descubrimiento funcional y condiciones de distribución, instrucción 2.5.0, 2026-11-26: R-34 a R-36; R-31 y R-33 distinguen la evidencia documental). 1.8 (cierre de Analysis and Design: arquitectura de ejecución, 2026-11-26). 1.7: Analysis and Design multiplataforma. 1.6: alcance aceptado y resolución de decisiones
 :Fecha: 2026-11-26
 :Revisión: al cerrar cada iteración
 
@@ -176,6 +176,22 @@ Un riesgo no se elimina porque exista una solución documentada; un defecto no s
      - Riesgo identificado (instrucción 1.4.2)
      - Cualificación de UC-33 a UC-38 (D141-06, D141-07)
      - Registrar licencia y estado de cada corpus; preferir CC BY, CC0 o Apache-2.0 para cualificar; corpus propio con condiciones
+   * - R-59
+     - Riesgo identificado (instrucción 1.4.3)
+     - Desarrollo mediante agentes: afirmaciones de un agente en hallazgos, propuestas o autoridades
+     - Niveles de evidencia y prohibición de presentar deducciones como hechos (``.agents/context/common.md``, §2 y §8); verificación independiente de la entrega (:doc:`coordinación de agentes </project-management/agent-coordination>`, §8)
+   * - R-60
+     - Riesgo identificado (instrucción 1.4.3)
+     - Desarrollo mediante agentes: varios frentes paralelos sobre la misma autoridad
+     - Propietario único por autoridad y propuestas textuales para lo ajeno (coordinación de agentes, §5); ``write_scope`` sin solape por prefijo de ruta al asignar (``.agents/context/assignment-template.md``)
+   * - R-61
+     - Riesgo identificado (instrucción 1.4.3)
+     - Desarrollo mediante agentes: interrupción, agotamiento de presupuesto o compactación de contexto
+     - Persistencia progresiva por hito y frontera recuperable (coordinación de agentes, §7; ``common.md``, §6)
+   * - R-62
+     - Riesgo identificado (instrucción 1.4.3)
+     - Desarrollo mediante agentes: verificadores y comprobaciones del repositorio y de las actividades
+     - Evidencia discriminante: un verificador nuevo distingue configuración válida de inválida, no solo la existencia de archivos (``common.md``, §7)
 
 **Tratamiento en el** :doc:`plan de E3 </project-management/iteration-plan-e3>`\ **:**
 
@@ -664,4 +680,36 @@ R-31 y R-33 son posteriores a E3. Ningún riesgo se mitiga con un cambio documen
      - Sin cualificar
      - Registrar licencia y estado por corpus en el inventario; preferir CC BY, CC0 o Apache-2.0 para cualificar; corpus propio con las condiciones de la cualificación; la interpretación de NC para una cualificación de producto la decide el Responsable (D141-06, D141-07)
      - Antes de cualificar UC-33 a UC-38
+     - Abierto
+   * - R-59
+     - Afirmaciones no sustentadas de un agente: una deducción presentada como hecho o una fuente no examinada citada como consultada (PMBOK 8, Guía, 2.1.6.6: alucinaciones); el Responsable decidiría sobre bases falsas
+     - Sin cualificar
+     - Sin cualificar
+     - Sin cualificar
+     - Niveles de evidencia y prohibiciones del contexto común (``.agents/context/common.md``, §2 y §8); verificación de la entrega por el coordinador y revisión independiente por un agente distinto del productor (:doc:`coordinación de agentes </project-management/agent-coordination>`, §8)
+     - Toda iteración con agentes
+     - Abierto
+   * - R-60
+     - Conflicto de escritura entre frentes paralelos: varias ramas modifican la misma autoridad y producen conflictos de integración o regeneraciones repetidas de autoridades compartidas
+     - Sin cualificar
+     - Sin cualificar
+     - Sin cualificar
+     - Propietario único por autoridad; lo ajeno se entrega como propuesta textual; integración con ``merge --no-ff --no-commit`` y una sola regeneración de vistas (coordinación de agentes, §5); comprobación de solape de ``write_scope`` por prefijo de ruta antes de asignar (``.agents/context/assignment-template.md``)
+     - Toda iteración con agentes
+     - Abierto
+   * - R-61
+     - Pérdida de trabajo o de contexto al interrumpirse un agente (agotamiento de presupuesto, compactación, fin de sesión): trabajo repetido y hallazgos perdidos
+     - Sin cualificar
+     - Sin cualificar
+     - Sin cualificar
+     - Persistencia progresiva de hallazgos por hito en ``.agents/workspace/<task_id>/`` y frontera recuperable (coordinación de agentes, §7 y §13; ``common.md``, §6)
+     - Toda iteración con agentes
+     - Abierto
+   * - R-62
+     - Verificación aparente: un verificador o una comprobación que solo constata la existencia de archivos da una conformidad falsa
+     - Sin cualificar
+     - Sin cualificar
+     - Sin cualificar
+     - Evidencia discriminante: todo verificador nuevo distingue configuración válida de inválida (``common.md``, §7); controles de anulación en las pruebas del verificador
+     - Toda iteración con agentes
      - Abierto
