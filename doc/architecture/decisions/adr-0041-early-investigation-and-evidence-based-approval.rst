@@ -13,7 +13,7 @@ ADR-0041: Investigación temprana y aprobación proporcional a la evidencia
 Contexto
 --------
 
-ADR-0022 (2026-11-23) declaró el enfoque híbrido con esta regla: «Se fija de antemano lo que es caro cambiar (alcance, arquitectura, contratos entre componentes, plataforma, licencias) y se decide durante la iteración lo que es barato cambiar». La regla se escribió para la cola de descargas del predecesor, con un alcance de 26 casos de uso, una plataforma (Windows x64) y una interfaz (CLI).
+ADR-0022 (2026-11-23) declaró el enfoque híbrido con esta regla: «Se fija de antemano lo que es caro cambiar (alcance, arquitectura, contratos entre componentes, plataforma, licencias) y se decide durante la iteración lo que es barato cambiar». La regla se escribió al planificar la iteración E1 de la cola de descargas, con una plataforma objetivo (Windows x64, ADR-0004) y una interfaz (CLI, ADR-0001).
 
 Desde entonces ocurrieron hechos registrados en el :doc:`índice de decisiones </architecture/decisions/index>` que muestran que varias de esas fijaciones tempranas tuvieron que aclararse o revisarse con evidencia posterior:
 
@@ -22,7 +22,7 @@ Desde entonces ocurrieron hechos registrados en el :doc:`índice de decisiones <
 - ADR-0008 (pool de workers en procesos) fue **acotada** por ADR-0032 y **revisada** por ADR-0034 como mecanismo de escritorio.
 - ADR-0005 (ffmpeg en el repositorio) fue **reemplazada** por ADR-0038.
 
-La visión pasó de una herramienta de descarga a un producto para obtener, conservar, organizar y aprovechar contenido multimedia y la información derivada (:doc:`visión </product/vision>`, §1), y la implementación existente pasó a considerarse una realización histórica de necesidades, restricciones y decisiones concretas (instrucción 1.4.3, §3). La regla de ADR-0022 tiene dos efectos no deseados en ese contexto: invita a **aprobar** pronto lo costoso aunque la incertidumbre que lo rodea no esté resuelta, y no distingue **investigar** de **aprobar**.
+La visión pasó de una herramienta de descarga a un producto para obtener, conservar, organizar y aprovechar contenido multimedia y la información derivada (:doc:`visión </product/vision>`, §1), y la implementación existente pasó a considerarse una realización histórica de necesidades, restricciones y decisiones concretas (instrucción 1.4.3, §3). Evaluación de esta revalidación (no es un hecho comprobado, sino el motivo de la instrucción 1.4.3, §93): en ese contexto la regla invita a **aprobar** pronto lo costoso aunque la incertidumbre que lo rodea no esté resuelta, y no distingue **investigar** de **aprobar**.
 
 Fuentes examinadas (pasajes en la :ref:`integración de marcos, §17.1 <knowledge-base-methodology-framework-integration-reconciliation-sources>`):
 
