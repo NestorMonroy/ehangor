@@ -359,8 +359,8 @@ Para cada combinación, las diez capas de §34. Abreviaturas: **D** declarado po
      - I (``devices: ['HTP0','CPU']``)
      - I (``HTP_ENABLED = true``)
      - I (5 ``libggml-htp``; §9)
-     - D (Gemma ilegible)
-     - I (``Q4_0``, ``Q8_0``; K-quant en CPU)
+     - D (arquitecturas ilegibles; «gemma-style» en ``docs/MANUAL_TEST_CHECKLIST.md:98``)
+     - D (lista de elegibilidad de la aplicación: ``Q4_0``, ``Q8_0``; K-quant en CPU según comentario; no es la implementación de ggml-hexagon)
      - I (SM8450+)
      - NV
      - DD (B22: carga, genera basura en SM8635)
@@ -520,7 +520,7 @@ Para cada combinación, las diez capas de §34. Abreviaturas: **D** declarado po
      - SoC Qualcomm con ``qnnVariant`` (``hardware.ts:30``, 8 Gen 1 = SM8450/SM8475; ``:366``, ``:508`` ``hasNpu = HTP_ENABLED && soc.hasNPU``); la arquitectura ``vNN`` la elige el propio ggml-hexagon al abrir la sesión (NV en esta revisión)
      - ``qnnVariant`` del SoC elige la variante de modelo (``8gen1``, ``8gen2``, ``min``); los ``.so`` se copian a un directorio de ejecución y se exportan ``LD_LIBRARY_PATH``, ``DSP_LIBRARY_PATH`` y ``ADSP_LIBRARY_PATH`` (``LocalDreamModule.kt:205``, ``:253-281``)
    * - Condiciones y operadores
-     - Solo texto; *repack* de ``Q4_0``, ``Q8_0`` (y MXFP4); un K-quant carga y corre en CPU sin aviso (``src/utils/acceleration.ts:6-18``); *flash attention* desactivada y KV en F16 para HTP (``llmHelpers.ts:92``)
+     - Solo texto; *repack* de ``Q4_0``, ``Q8_0`` (y MXFP4); un K-quant carga y corre en CPU sin aviso, según el comentario y la lista de elegibilidad de la aplicación (``src/utils/acceleration.ts:5-17``; Declarado en código, véase la corrección al final de esta sección); *flash attention* desactivada y KV en F16 para HTP (``src/services/llmHelpers.ts:92`` KV en F16 con ``backendForcesF16Cache``; ``:116-120`` *flash attention*)
      - Modelos preconvertidos por SoC
    * - *Fallback*
      - ``HTP_DEVICES = ['HTP0', 'CPU']`` (``llmHelpers.ts:27``): sin ``CPU`` explícito, si la sesión Hexagon no abre, llama.rn trata la lista como vacía y usa OpenCL, y el *driver* Adreno cerraba la aplicación; ``contextUsesHtp`` (``:30``) comprueba si el contexto aterrizó en la NPU e ``initContextWithFallback`` (``:223``) lo trata como intento fallido
@@ -534,7 +534,7 @@ Para cada combinación, las diez capas de §34. Abreviaturas: **D** declarado po
 
 El runtime de vídeo aísla sus propias bibliotecas HTP: ``scripts/video/android-hexagon.patch`` renombra ``libggml-htp-v`` a ``liboffgrid-video-htp-v`` y exige que la aplicación configure su directorio, para no mezclarlas con las de llama.rn.
 
-**Corroboración de la 1.4.1.** La afirmación «Hexagon solo acelera ``Q4_0`` y ``Q8_0``» (AP en la 1.4.1) pasa a **Inspeccionado** (``utils/acceleration.ts``), sin ejecución.
+**Corroboración de la 1.4.1 (corregida por la auditoría técnica QA142-T-01).** La afirmación «Hexagon solo acelera ``Q4_0`` y ``Q8_0``» (AP en la 1.4.1) se elevó en esta ejecución a **Inspeccionado** (``utils/acceleration.ts``), sin ejecución. *Disposición anterior conservada:* Inspeccionado; ALREADY_COVERED (corroborado). *Evidencia nueva:* ``src/utils/acceleration.ts:5-17`` es un comentario del proyecto y la lista de elegibilidad de la propia aplicación (``ACCELERABLE_QUANTS``, l. 17, que alimenta la insignia de modelos acelerables), no la implementación de ggml-hexagon; en llama.cpp ``0ec4027`` el *backend* Hexagon ya hace corresponder tipos HTP a ``Q4_1``, ``IQ4_NL``, ``Q4_K``, ``Q5_K``, ``Q6_K``, ``Q3_K``, ``Q2_K`` y ``BF16``, entre otros (``ggml/src/ggml-hexagon/ggml-hexagon.cpp:3370-3392``, ``static_assert`` de correspondencia de tipos), y ``htp_can_rt_repack`` (``ggml/src/ggml-hexagon/htp-common.h:54``) decide el reempaquetado en tiempo de ejecución (Inspeccionado en esa revisión, no ejecutado). *Fundamento:* lo inspeccionado es la política de OGAM; lo que acelera el *backend* depende de la revisión de llama.cpp con que se compilaron las ``libggml-htp`` incluidas, que no está determinada (tabla anterior, «Versión»). *Nueva disposición:* **Declarado en código; dependiente de la revisión de llama.cpp** (no corroborado en el *backend*). *Impacto:* OGP-12 y la fila correspondiente del :doc:`análisis de aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>` (§14.3 y §14.4); ninguna capacidad ni disposición de ehangor cambia.
 
 **Riesgos para ehangor (propuestos).** (a) Incorporar binarios de proveedor sin procedencia, versión ni licencia registradas impide auditarlos y redistribuirlos (amplía R-37 y R-46). (b) Un acelerador puede producir **salida incorrecta sin error** (Gemma en HTP, Wan en Hexagon): la ausencia de error no es evidencia de corrección (amplía R-39 y R-42).
 
@@ -809,10 +809,10 @@ Columnas según §161 en forma compacta: el hallazgo, su evidencia (§16), la di
      - EXTENDS_EXISTING
      - SUP-P10, R-39; :doc:`cualificación de inferencia </knowledge-base/research/inference-qualification-analysis>`
    * - OGP-12
-     - Hexagon solo ``Q4_0``/``Q8_0``; K-quant en CPU sin aviso
-     - Inspeccionado (antes AP)
-     - Corrobora
-     - ALREADY_COVERED (corroborado)
+     - Hexagon solo ``Q4_0``/``Q8_0``; K-quant en CPU sin aviso (política de la aplicación)
+     - Declarado en código (política de la aplicación); dependiente de la revisión de llama.cpp. Antes: Inspeccionado (y AP en la 1.4.1); corregido por QA142-T-01 (§9)
+     - No corrobora el *backend*
+     - ALREADY_COVERED (sin corroborar en el *backend*; antes «corroborado»)
      - R-39
    * - OGP-13
      - ``libggml-htp`` compiladas en la CI de ``llama.rn-evergreen``; QNN sin procedencia ni licencia declaradas

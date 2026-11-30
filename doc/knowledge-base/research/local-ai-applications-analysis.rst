@@ -1058,7 +1058,7 @@ Esta sección contrasta las aplicaciones de inteligencia artificial de §53 (Poc
      - Afirmación del proyecto; no se adopta como dato
    * - Hexagon de Off Grid AI solo acelera ``Q4_0`` y ``Q8_0`` (``README.md:92``)
      - No se leyó el código de selección de *backend*. **Corregido en la 1.4.2 (de AP a OC):** ``ACCELERABLE_QUANTS = ['Q4_0', 'Q8_0']`` y el comentario de que un K-quant carga pero corre en CPU sin aviso (``src/utils/acceleration.ts:5-18``; :doc:`Off Grid AI, §9 </knowledge-base/research/off-grid-ai-analysis>`, OGP-12)
-     - Afirmación del proyecto, coherente con la documentación de MNN para su propio *backend* Hexagon (§5.3) pero no comprobada. **1.4.2:** verificado en código (elegibilidad); la aceleración efectiva en dispositivo sigue sin medirse
+     - Afirmación del proyecto, coherente con la documentación de MNN para su propio *backend* Hexagon (§5.3) pero no comprobada. **1.4.2:** verificado en código (elegibilidad); la aceleración efectiva en dispositivo sigue sin medirse. **Corrección QA142-T-10:** lo verificado es la lista de elegibilidad y un comentario de la aplicación (Declarado en código), no el *backend*; en llama.cpp ``0ec4027`` ggml-hexagon ya define tipos K-quant, por lo que la restricción depende de la revisión de llama.cpp de las ``libggml-htp`` incluidas, no determinada
    * - PocketPal AI tiene benchmarks y clasificación de dispositivos
      - Sí, con pruebas existentes (no ejecutadas) para la clasificación
      - Verificado en código
@@ -1460,7 +1460,7 @@ Revisiones: OGAM ``25ed01f844eb7dbf1ff8cb2a267862e40e2b7b90``; SmolChat-Android 
      - Silenciosa en el servidor (``OpenAIServerManager.kt:557-567``)
      - Ampliación
    * - Aceleración
-     - OpenCL, Hexagon HTP (solo ``Q4_0`` y ``Q8_0``), Metal, Core ML, NPU de LiteRT; comprobación de equivalencia y de aterrizaje en NPU
+     - OpenCL, Hexagon HTP (la aplicación solo marca como acelerables ``Q4_0`` y ``Q8_0``), Metal, Core ML, NPU de LiteRT; comprobación de equivalencia y de aterrizaje en NPU
      - Solo CPU; variantes que afectan al JNI; Vulkan enlazado sin *backend*
      - Ampliación
    * - Adquisición de modelos
@@ -1526,7 +1526,7 @@ Las tablas anteriores conservan el texto de la 1.4.1 y añaden la corrección ma
      - ``src/utils/acceleration.ts:5-18``
      - :doc:`Off Grid AI, §9 </knowledge-base/research/off-grid-ai-analysis>`, OGP-12
      - Nivel de evidencia
-     - Verificado en código (ALREADY_COVERED, corroborado)
+     - Declarado en código (comentario y lista de elegibilidad de la aplicación); dependiente de la revisión de llama.cpp, no determinada para las ``libggml-htp`` incluidas (ALREADY_COVERED, sin corroborar en el *backend*). Antes: «Verificado en código (ALREADY_COVERED, corroborado)»; corregido por QA142-T-10
    * - §10, H-03
      - Solo PocketPal sin hash
      - OGAM y SmolChat tampoco verifican siempre; completitud de conjuntos por existencia o tamaño
