@@ -71,7 +71,7 @@ No modifica autoridades compartidas: las filas de disposición, índice, inventa
      - AGPL-3.0-only
      - Referencia funcional principal (§43); se cita su análisis de la 1.4.1
 
-**Pesos y datos adquiridos para la campaña** (fuera de Git, en ``/tmp/exp142/speech``; SHA-256 por archivo en el JSON):
+**Pesos y datos adquiridos para la campaña** (fuera de Git, en ``/tmp/exp142/speech``, no conservados por ser de terceros; SHA-256 por archivo en el JSON; guiones y entradas propias en ``.agents/workspace/asr-cpu-comparison/``):
 
 .. list-table::
    :header-rows: 1

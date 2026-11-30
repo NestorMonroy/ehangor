@@ -340,7 +340,7 @@ Comprobado el 2026-11-29. Las copias de la 1.4.1 (``/tmp/ref141``, ``/tmp/VoiceB
      - Referencia adicional de SmolChat (§91): codificadores de embeddings
      - Sentence-Embeddings-Android (referencia nueva)
 
-Otras adquisiciones sin clon: CLIP-Android, Segment-Anything-Android y Depth-Anything-Android se identificaron con ``git ls-remote`` y su ``README.md`` y ``LICENSE`` leídos en el commit fijado (§91, solo aplicabilidad); los corpus de evaluación, con la API y las fichas de Hugging Face y las páginas oficiales, sin descargar los corpus (las copias de las fichas están en ``/tmp/exp142/qualification``); los pesos de modelos, solo los autorizados al frente de voz, con su SHA-256 en su autoridad. Los repositorios privados que piden credenciales a ``git ls-remote`` (``off-grid-ai/shared`` y ``off-grid-ai/mobile-pro``, comprobados; ``desktop-pro``, ``operator-ui`` y ``executorch-speech``, citados por el escritorio) son una limitación concreta de Off Grid AI, no referencias aparte (tabla de inaccesibles).
+Otras adquisiciones sin clon: CLIP-Android, Segment-Anything-Android y Depth-Anything-Android se identificaron con ``git ls-remote`` y su ``README.md`` y ``LICENSE`` leídos en el commit fijado (§91, solo aplicabilidad); los corpus de evaluación, con la API y las fichas de Hugging Face y las páginas oficiales, sin descargar los corpus (las copias de las fichas estaban en ``/tmp/exp142/qualification`` y no se conservan, por ser de terceros; sus huellas SHA-256 abreviadas están en ``.agents/workspace/inference-qualification-research/results/dataset-card-hashes.txt``); los pesos de modelos, solo los autorizados al frente de voz, con su SHA-256 en su autoridad. Los repositorios privados que piden credenciales a ``git ls-remote`` (``off-grid-ai/shared`` y ``off-grid-ai/mobile-pro``, comprobados; ``desktop-pro``, ``operator-ui`` y ``executorch-speech``, citados por el escritorio) son una limitación concreta de Off Grid AI, no referencias aparte (tabla de inaccesibles).
 
 Clases de referencias y lectura de las fichas (1.4.1, §14)
 ----------------------------------------------------------
@@ -479,7 +479,7 @@ Metodología, ingeniería y documentación (1.4.1)
      - Términos de cada sitio
    * - **Espacio de análisis ``yt-dlp-gui-clone``**. Antecedente histórico propio, congelado (ADR-0001)
      - Sin Git propio
-     - ``/tmp/yt-dlp-gui-clone`` (``doc/``, ``reference/``, ``scripts/``, ``sandbox/``, ``upstream/``); ``sandbox/ffmpeg-release-9.0`` es un repositorio vacío (sin commits)
+     - ``/tmp/yt-dlp-gui-clone`` (``doc/``, ``reference/``, ``scripts/``, ``sandbox/``, ``upstream/``; el contenido propio, conservado en ``.agents/workspace/predecessor-analysis-space/snapshot/``); ``sandbox/ffmpeg-release-9.0`` es un repositorio vacío (sin commits)
      - —
      - Contiene yt-dlp 2026.10.26, Kannagi y FFmpeg ``329157f5``
      - —
@@ -1855,7 +1855,7 @@ Desde la 1.4.2 la clase incluye los **corpus de evaluación** del inventario de 
      - Términos del sitio
    * - **LibriSpeech**. OpenSLR 12, lectura en inglés (LibriVox), ~1000 h (1.4.2)
      - ``https://www.openslr.org/12/``; Hugging Face ``openslr/librispeech_asr``
-     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente); diez enunciados del experimento de la 1.4.1 en ``/tmp/ref141/qual-exp``
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente; copia de terceros no conservada; huella SHA-256 abreviada en ``.agents/workspace/inference-qualification-research/results/dataset-card-hashes.txt``); diez enunciados del experimento de la 1.4.1 en ``/tmp/ref141/qual-exp``
      - ``openslr/librispeech_asr``: ``main`` en ``71cacbfb7e2354c4226d01e70d77d5fca3d04ba1``
      - Consulta 2026-11-29; ficha modificada 2025-07-25
      - Sin copia del corpus completo
@@ -1863,7 +1863,7 @@ Desde la 1.4.2 la clase incluye los **corpus de evaluación** del inventario de 
      - CC BY 4.0 (página oficial y ficha)
    * - **MLS**. Multilingual LibriSpeech, OpenSLR 94, audiolibros leídos (inglés y español) (1.4.2)
      - ``https://www.openslr.org/94/``; Hugging Face ``facebook/multilingual_librispeech`` y ``parler-tts/mls_eng``
-     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente); seis enunciados de ``spanish/test`` usados por el frente de voz (borrados tras registrar su SHA-256)
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente; copia de terceros no conservada; huella SHA-256 abreviada en ``.agents/workspace/inference-qualification-research/results/dataset-card-hashes.txt``); seis enunciados de ``spanish/test`` usados por el frente de voz (borrados tras registrar su SHA-256)
      - ``facebook/multilingual_librispeech``: ``main`` en ``2e83e61823b4c47dcbcb1980bb88601274127609``; ``parler-tts/mls_eng``: ``main`` en ``faf6604dcf0bb9ec0d9c280a140ad74da9c931b0``
      - Consulta 2026-11-29; ficha modificada 2024-08-12, 2024-04-09
      - Sin copia del corpus completo
@@ -1871,7 +1871,7 @@ Desde la 1.4.2 la clase incluye los **corpus de evaluación** del inventario de 
      - CC BY 4.0 (página oficial y fichas)
    * - **VoxPopuli**. Discursos del Parlamento Europeo; inglés con acentos L2 (solo prueba) (1.4.2)
      - Hugging Face ``facebook/voxpopuli``
-     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente; copia de terceros no conservada; huella SHA-256 abreviada en ``.agents/workspace/inference-qualification-research/results/dataset-card-hashes.txt``)
      - ``facebook/voxpopuli``: ``main`` en ``42f01879c780b4a2e90ec0b4f616c2ece526e4f1``
      - Consulta 2026-11-29; ficha modificada 2026-01-30
      - Sin copia del corpus completo
@@ -1879,7 +1879,7 @@ Desde la 1.4.2 la clase incluye los **corpus de evaluación** del inventario de 
      - CC0 (ficha: ``cc0-1.0`` y ``other``) con aviso legal del Parlamento Europeo para el audio
    * - **FLEURS**. 2009 frases paralelas de FLoRes en 102 idiomas (``en_us``, ``es_419``) (1.4.2)
      - Hugging Face ``google/fleurs``
-     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente; copia de terceros no conservada; huella SHA-256 abreviada en ``.agents/workspace/inference-qualification-research/results/dataset-card-hashes.txt``)
      - ``google/fleurs``: ``main`` en ``70bb2e84b976b7e960aa89f1c648e09c59f894dd``
      - Consulta 2026-11-29; ficha modificada 2026-05-15
      - Sin copia del corpus completo
@@ -1887,7 +1887,7 @@ Desde la 1.4.2 la clase incluye los **corpus de evaluación** del inventario de 
      - CC BY 4.0 en los metadatos; la prosa de la ficha dice CC-BY sin versión
    * - **AMI Meeting Corpus**. Reuniones de varios hablantes con micrófonos cercanos y de sala, diapositivas (1.4.2)
      - Hugging Face ``edinburghcstr/ami``; ``https://groups.inf.ed.ac.uk/ami/`` (sin respuesta el 2026-11-29; leída en la 1.4.1)
-     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente; copia de terceros no conservada; huella SHA-256 abreviada en ``.agents/workspace/inference-qualification-research/results/dataset-card-hashes.txt``)
      - ``edinburghcstr/ami``: ``main`` en ``46f28f2503e2ec48f8867a84eef356c70476beab``
      - Consulta 2026-11-29; ficha modificada 2026-01-13
      - Sin copia del corpus completo
@@ -1895,7 +1895,7 @@ Desde la 1.4.2 la clase incluye los **corpus de evaluación** del inventario de 
      - CC BY 4.0 (ficha; página oficial leída en la 1.4.1)
    * - **Earnings-21**. 39 h de llamadas de resultados financieros, densas en entidades (1.4.2)
      - Hugging Face ``Revai/earnings21``; ``https://github.com/revdotcom/speech-datasets``
-     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente; copia de terceros no conservada; huella SHA-256 abreviada en ``.agents/workspace/inference-qualification-research/results/dataset-card-hashes.txt``)
      - ``Revai/earnings21``: ``main`` en ``33b26fbc8bb1e1ab1815d89867c65f13ffdb7422``
      - Consulta 2026-11-29; ficha modificada 2025-05-27
      - Sin copia del corpus completo
@@ -1903,7 +1903,7 @@ Desde la 1.4.2 la clase incluye los **corpus de evaluación** del inventario de 
      - CC BY-SA 4.0 (ficha)
    * - **Earnings-22**. Llamadas de resultados con acentos; solo espejo de tercero (1.4.2)
      - Hugging Face ``anton-l/earnings22`` (espejo)
-     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente; copia de terceros no conservada; sin huella conservada de ``anton-l/earnings22``)
      - ``anton-l/earnings22``: ``main`` en ``366fae9390a1eb6c77e4aa619c709b73d0d78d5c``
      - Consulta 2026-11-29; ficha modificada 2022-06-08
      - Sin copia del corpus completo
@@ -1911,7 +1911,7 @@ Desde la 1.4.2 la clase incluye los **corpus de evaluación** del inventario de 
      - CC BY-SA 4.0 declarada por el espejo; fuente original no leída
    * - **People's Speech**. MLCommons, más de 30 000 h en inglés diverso (1.4.2)
      - Hugging Face ``MLCommons/peoples_speech``
-     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente; copia de terceros no conservada; huella SHA-256 abreviada en ``.agents/workspace/inference-qualification-research/results/dataset-card-hashes.txt``)
      - ``MLCommons/peoples_speech``: ``main`` en ``f10597c5d3d3a63f8b6827701297c3afdf178272``
      - Consulta 2026-11-29; ficha modificada 2024-11-20
      - Sin copia del corpus completo
@@ -1919,7 +1919,7 @@ Desde la 1.4.2 la clase incluye los **corpus de evaluación** del inventario de 
      - Mezcla por elemento: CC BY 2.0, 2.5, 3.0 y 4.0 y CC BY-SA 3.0 y 4.0 (ficha)
    * - **ACL 60/60**. Diez charlas técnicas de ACL 2022 con terminología etiquetada; sin español entre los destinos (1.4.2)
      - ``https://aclanthology.org/2023.iwslt-1.2/``; espejo Hugging Face ``ymoslem/acl-6060``
-     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente) (artículo en PDF)
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente; copia de terceros no conservada; huella SHA-256 abreviada en ``.agents/workspace/inference-qualification-research/results/dataset-card-hashes.txt``) (artículo en PDF)
      - ``ymoslem/acl-6060``: ``main`` en ``1a18f068a97e7d656fee8e57c02c65b885281c9d``
      - Consulta 2026-11-29; ficha modificada 2025-03-14
      - Sin copia del corpus completo
@@ -1927,7 +1927,7 @@ Desde la 1.4.2 la clase incluye los **corpus de evaluación** del inventario de 
      - Sin licencia explícita del original; el espejo declara CC BY 4.0
    * - **TED-LIUM**. Charlas TED transcritas (1.4.2)
      - OpenSLR 51 («Resource not found» el 2026-11-29); espejo Hugging Face ``distil-whisper/tedlium``
-     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente; copia de terceros no conservada; la lista conserva la huella de ``LIUM_tedlium.md``, no la del espejo ``distil-whisper/tedlium``)
      - ``distil-whisper/tedlium``: ``main`` en ``31aa998c1cbc36063c5bd5c0ca87b082d443da02``
      - Consulta 2026-11-29; ficha modificada 2023-09-25
      - Sin copia del corpus completo
@@ -1935,7 +1935,7 @@ Desde la 1.4.2 la clase incluye los **corpus de evaluación** del inventario de 
      - CC BY-NC-ND 3.0 declarada por el espejo; fuente oficial no encontrada
    * - **Common Voice**. Mozilla, frases leídas con muchos acentos (1.4.2)
      - Ficha Hugging Face ``mozilla-foundation/common_voice_17_0`` (desde 2025 solo por Mozilla Data Collective)
-     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente; copia de terceros no conservada; huella SHA-256 abreviada en ``.agents/workspace/inference-qualification-research/results/dataset-card-hashes.txt``)
      - ``mozilla-foundation/common_voice_17_0``: ``main`` en ``11dc88355e899d1bf2df74f01b904a8544a17b33``
      - Consulta 2026-11-29; ficha modificada 2025-10-24
      - Sin copia del corpus completo
@@ -1943,7 +1943,7 @@ Desde la 1.4.2 la clase incluye los **corpus de evaluación** del inventario de 
      - CC0 según Mozilla (1.4.1); términos actuales de Mozilla Data Collective no legibles sin registro
    * - **FLORES+**. Frases paralelas multilingües (``eng_Latn``, ``spa_Latn``) (1.4.2)
      - Hugging Face ``openlanguagedata/flores_plus``
-     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente; copia de terceros no conservada; huella SHA-256 abreviada en ``.agents/workspace/inference-qualification-research/results/dataset-card-hashes.txt``)
      - ``openlanguagedata/flores_plus``: ``main`` en ``286d1e920e5ad8cf3a5bbbb5baac111d13d082de``
      - Consulta 2026-11-29; ficha modificada 2026-11-22
      - Sin copia del corpus completo
@@ -1951,7 +1951,7 @@ Desde la 1.4.2 la clase incluye los **corpus de evaluación** del inventario de 
      - CC BY-SA 4.0 con acceso condicionado (``gated: auto``): no realojar donde lo indexen rastreadores; mantenerlo fuera de datos de entrenamiento
    * - **WMT24++**. Google, inglés–español (México) por dominios, referencia posteditada (1.4.2)
      - Hugging Face ``google/wmt24pp``
-     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente; copia de terceros no conservada; huella SHA-256 abreviada en ``.agents/workspace/inference-qualification-research/results/dataset-card-hashes.txt``)
      - ``google/wmt24pp``: ``main`` en ``fd7405c06494bc66a57b25f55d217a72f96e60dc``
      - Consulta 2026-11-29; ficha modificada 2026-07-30
      - Sin copia del corpus completo
@@ -1959,7 +1959,7 @@ Desde la 1.4.2 la clase incluye los **corpus de evaluación** del inventario de 
      - Apache-2.0 (ficha)
    * - **TED (WIT3)**. Charlas TED traducidas por voluntarios, 2014 a 2016 (1.4.2)
      - Hugging Face ``IWSLT/ted_talks_iwslt``
-     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente; copia de terceros no conservada; huella SHA-256 abreviada en ``.agents/workspace/inference-qualification-research/results/dataset-card-hashes.txt``)
      - ``IWSLT/ted_talks_iwslt``: ``main`` en ``39479634113d3d716305d294dfa5581fa29df496``
      - Consulta 2026-11-29; ficha modificada 2024-01-18
      - Sin copia del corpus completo
@@ -1967,7 +1967,7 @@ Desde la 1.4.2 la clase incluye los **corpus de evaluación** del inventario de 
      - CC BY-NC-ND 4.0 (ficha)
    * - **MuST-C (inglés–español)**. Traducción de voz de charlas TED (1.4.2)
      - ``https://ict.fbk.eu/must-c/`` (no legible el 2026-11-29); espejo de solo texto ``kudo-research/mustc-en-es-text-only``
-     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente; copia de terceros no conservada; sin huella conservada)
      - ``kudo-research/mustc-en-es-text-only``: ``main`` en ``c03311f799a8599b310cf2a5f43ee8a1f86cfd1f``
      - Consulta 2026-11-29; ficha modificada 2022-10-22
      - Sin copia del corpus completo
@@ -1975,7 +1975,7 @@ Desde la 1.4.2 la clase incluye los **corpus de evaluación** del inventario de 
      - CC BY-NC-ND 4.0 declarada por el espejo; página oficial no legible
    * - **Europarl-ST v1.1**. Traducción de voz del Parlamento Europeo con segmentos (``segments.lst``) (1.4.2)
      - ``https://www.mllp.upv.es/europarl-st/`` (``README.md``)
-     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente; copia de terceros no conservada; huella SHA-256 abreviada en ``.agents/workspace/inference-qualification-research/results/dataset-card-hashes.txt``)
      - — (versión v1.1, sin Git)
      - v1.1 (2020-09-03); consulta 2026-11-29
      - Sin copia del corpus completo
@@ -1983,7 +1983,7 @@ Desde la 1.4.2 la clase incluye los **corpus de evaluación** del inventario de 
      - Construcción CC BY-NC 4.0; «All rights of the data belong to the European Union and respective copyright holders» (``README.md``, releído el 2026-11-29)
    * - **CoVoST 2**. Traducción de voz de Common Voice (1.4.2)
      - Hugging Face ``facebook/covost2``
-     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente; copia de terceros no conservada; huella SHA-256 abreviada en ``.agents/workspace/inference-qualification-research/results/dataset-card-hashes.txt``)
      - ``facebook/covost2``: ``main`` en ``369b47c4c20aff1193b8edeeedc37d14ae28226b``
      - Consulta 2026-11-29; ficha modificada 2024-01-18
      - Sin copia del corpus completo
@@ -1991,7 +1991,7 @@ Desde la 1.4.2 la clase incluye los **corpus de evaluación** del inventario de 
      - CC BY-NC 4.0 (ficha)
    * - **CML-TTS**. Voz multilingüe para TTS; español a 24 kHz (1.4.2)
      - Hugging Face ``ylacombe/cml-tts``
-     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente; copia de terceros no conservada; huella SHA-256 abreviada en ``.agents/workspace/inference-qualification-research/results/dataset-card-hashes.txt``)
      - ``ylacombe/cml-tts``: ``main`` en ``48aedd7a8ea08efc75cae3e81fbefa9720df0812``
      - Consulta 2026-11-29; ficha modificada 2023-11-24
      - Sin copia del corpus completo
@@ -1999,7 +1999,7 @@ Desde la 1.4.2 la clase incluye los **corpus de evaluación** del inventario de 
      - CC BY 4.0 (ficha)
    * - **LJSpeech**. Voz en inglés de una hablante para TTS (1.4.2)
      - Hugging Face ``keithito/lj_speech``
-     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente; copia de terceros no conservada; huella SHA-256 abreviada en ``.agents/workspace/inference-qualification-research/results/dataset-card-hashes.txt``)
      - ``keithito/lj_speech``: ``main`` en ``1532a199abd253d1d9511ea04d6d7f45a12a39f9``
      - Consulta 2026-11-29; ficha modificada 2024-08-14
      - Sin copia del corpus completo
@@ -2007,7 +2007,7 @@ Desde la 1.4.2 la clase incluye los **corpus de evaluación** del inventario de 
      - ``unlicense`` en los metadatos de la ficha
    * - **MIRACL**. Recuperación multilingüe con juicios de relevancia (español e inglés) (1.4.2)
      - Hugging Face ``miracl/miracl``
-     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente; copia de terceros no conservada; huella SHA-256 abreviada en ``.agents/workspace/inference-qualification-research/results/dataset-card-hashes.txt``)
      - ``miracl/miracl``: ``main`` en ``5be20db9509754dadad47689368639fcec739c00``
      - Consulta 2026-11-29; ficha modificada 2024-12-29
      - Sin copia del corpus completo
@@ -2015,7 +2015,7 @@ Desde la 1.4.2 la clase incluye los **corpus de evaluación** del inventario de 
      - Apache-2.0 (ficha)
    * - **SciFact (BEIR)**. Recuperación de afirmaciones científicas (1.4.2)
      - Hugging Face ``BeIR/scifact``
-     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente; copia de terceros no conservada; huella SHA-256 abreviada en ``.agents/workspace/inference-qualification-research/results/dataset-card-hashes.txt``)
      - ``BeIR/scifact``: ``main`` en ``b3b5335604bf5ee3c4447671af975ea25143d4f5``
      - Consulta 2026-11-29; ficha modificada 2026-04-09
      - Sin copia del corpus completo
@@ -2023,7 +2023,7 @@ Desde la 1.4.2 la clase incluye los **corpus de evaluación** del inventario de 
      - CC BY-SA 4.0 (ficha)
    * - **MS MARCO**. Microsoft, recuperación de pasajes (1.4.2)
      - Hugging Face ``microsoft/ms_marco``
-     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente; copia de terceros no conservada; huella SHA-256 abreviada en ``.agents/workspace/inference-qualification-research/results/dataset-card-hashes.txt``)
      - ``microsoft/ms_marco``: ``main`` en ``a47ee7aae8d7d466ba15f9f0bfac3b3681087b3a``
      - Consulta 2026-11-29; ficha modificada 2024-01-04
      - Sin copia del corpus completo
@@ -2031,7 +2031,7 @@ Desde la 1.4.2 la clase incluye los **corpus de evaluación** del inventario de 
      - No declarada en la ficha («More Information Needed»)
    * - **MMMU**. Comprensión multimodal de nivel universitario (1.4.2)
      - Hugging Face ``MMMU/MMMU``
-     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente; copia de terceros no conservada; huella SHA-256 abreviada en ``.agents/workspace/inference-qualification-research/results/dataset-card-hashes.txt``)
      - ``MMMU/MMMU``: ``main`` en ``876ce5cb130f7f7e290ce4d9984357737d4db5cf``
      - Consulta 2026-11-29; ficha modificada 2026-10-05
      - Sin copia del corpus completo
@@ -2039,7 +2039,7 @@ Desde la 1.4.2 la clase incluye los **corpus de evaluación** del inventario de 
      - Apache-2.0 (ficha), con descargo sobre los derechos de las fuentes
    * - **IWSLT 2017**. Traducción de charlas TED, IWSLT 2017 (1.4.2)
      - Hugging Face ``IWSLT/iwslt2017``
-     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)
+     - Ficha guardada en ``/tmp/exp142/qualification`` (no persistente; copia de terceros no conservada; huella SHA-256 abreviada en ``.agents/workspace/inference-qualification-research/results/dataset-card-hashes.txt``)
      - ``IWSLT/iwslt2017``: ``main`` en ``c18a4f81a47ae6fa079fe9d32db288ddde38451d``
      - Consulta 2026-11-29; ficha modificada 2023-04-05
      - Sin copia del corpus completo

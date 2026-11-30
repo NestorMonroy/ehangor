@@ -212,6 +212,15 @@
       "verification": "Ejecutado (SHA-256)",
       "files": 3,
       "size_bytes": 689071
+    },
+    {
+      "origin": "/tmp/exp142/experiments/m2v-harness/target",
+      "disposition": "DISCARDED",
+      "destination": "-",
+      "justification": "Directorio de compilación de cargo (salvo el binario, entrada propia); reconstruible desde src/main.rs, Cargo.toml y Cargo.lock conservados. Añadido por preservation-corrections (AP-09)",
+      "verification": "Inspeccionado",
+      "files": 695,
+      "size_bytes": 209291081
     }
   ],
   "evidence": [

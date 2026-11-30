@@ -29,6 +29,7 @@ Conservar lo propio del espacio de análisis del predecesor que no está en ning
 |---|---|---|---|
 | `snapshot/README.md` | result | `7915c6c39406…` | `yt-dlp-gui-clone/README.md` |
 | `snapshot/sandbox/part1_sections_1_3.md` | result | `fa661f04e874…` | `yt-dlp-gui-clone/sandbox/part1_sections_1_3.md` |
+| `snapshot/sandbox/commit-messages/t23-progress.txt` | result | `4d5b2294a86f…` | `yt-dlp-gui-clone/sandbox/commit-messages/t23-progress.txt` (añadido por `preservation-corrections`, AP-07: único registro del motivo de un cambio de `bd5d02a`) |
 | `snapshot/sandbox/e1_work_section.md` | result | `4e2b30178bde…` | `yt-dlp-gui-clone/sandbox/e1_work_section.md` |
 | `snapshot/sandbox/import-linter-check/pyproject.toml` | result | `902c76fe2d69…` | `yt-dlp-gui-clone/sandbox/import-linter-check/pyproject.toml` |
 | `snapshot/sandbox/import-linter-check/queued_media_downloader/jobs/__init__.py` | result | `6f8cc14185cd…` | `yt-dlp-gui-clone/sandbox/import-linter-check/queued_media_downloader/jobs/__init__.py` |

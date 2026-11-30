@@ -1,0 +1,5 @@
+{"asr-cpu-comparison": {"results/raw-merged.json": "Entrada de finalize_campaign.py que regenera la evidencia publicada byte a byte (2026-11-30)", "configuration/provenance.json": "Entrada de finalize_campaign.py que regenera la evidencia publicada byte a byte (2026-11-30)"},
+ "qwen3-asr-transcription": {"results/raw-qwen3-asr.json": "Entrada de finalize_qwen3_asr.py que regenera la evidencia publicada byte a byte (2026-11-30)"},
+ "model2vec-batch-order": {"scripts/finalize_m2v.py": "Regenera la evidencia publicada byte a byte (2026-11-30)", "results/threads-1.json": "Entrada de finalize_m2v.py (regeneración byte a byte)", "results/threads-2.json": "Entrada de finalize_m2v.py (regeneración byte a byte)", "results/threads-4.json": "Entrada de finalize_m2v.py (regeneración byte a byte)"},
+ "whisper-cpp-cpu-transcription": {"results/raw-run.json": "Entrada de finalize_evidence.py que regenera la evidencia publicada byte a byte (2026-11-30)"},
+ "inference-qualification-research": {"scripts/wer_paired.py": "SHA-256 citado como 45b48b75…332a5e en la autoridad"}}

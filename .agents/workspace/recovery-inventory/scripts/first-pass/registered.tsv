@@ -1,0 +1,84 @@
+asr-cpu-comparison.json	.provenance.scripts.prepare_spanish_audio.py.sha256	/tmp/exp142/speech/scripts/prepare_spanish_audio.py	f02fd89c237173a0cdfbc58436598fd6e5add5d1a3b5d2d3dd9008bdec19cdc9
+asr-cpu-comparison.json	.provenance.scripts.prepare_long_spanish.py.sha256	/tmp/exp142/speech/scripts/prepare_long_spanish.py	e93a1583046dbb3ab54c2ad6ee98fcb4ce6f8027de8beb3954e3354b9b1f8e65
+asr-cpu-comparison.json	.provenance.scripts.asr_worker.py.sha256	/tmp/exp142/speech/scripts/asr_worker.py	071f627ed0855af80b116fd50b62dd30ba30fce06a97fbff0367f541c08fe6c9
+asr-cpu-comparison.json	.provenance.scripts.run_asr_campaign.py.sha256	/tmp/exp142/speech/scripts/run_asr_campaign.py	fcbe01403565d81816679a542a951d05def563d7025e4f473a07bf62ab5e973a
+asr-cpu-comparison.json	.provenance.scripts.finalize_campaign.py.sha256	/tmp/exp142/speech/scripts/finalize_campaign.py	5dfe73ff99401b117bbbbe74cbe84404f04307e4a31c5a1efffaa75f08806d1d
+asr-cpu-comparison.json	.provenance.scripts.campaign.json.sha256	/tmp/exp142/speech/campaign.json	19e7d9a3f4f8ea0e9fe37f2feb2cec4c16f62b3c592e114ba72dc9a249debc35
+asr-cpu-comparison.json	.provenance.runtimes.whisper.cpp.binary_sha256		e0b7151559a847df88c7ede14da98e0cf43ae632b51787a473bbc088cf43872b
+asr-cpu-comparison.json	.provenance.runtimes.moonshine-voice.wheel_sha256		04e438f393af3f963ac7988204f379d04a9c8949801595cab4bd68a7ceedf6c7
+asr-cpu-comparison.json	.provenance.runtimes.sherpa-onnx.wheels.sherpa_onnx-2.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl		fd9ae354b544781399efb3302d5a822627b8be3971ea7671198af490dbb38408
+asr-cpu-comparison.json	.provenance.runtimes.sherpa-onnx.wheels.sherpa_onnx_core-2.0.3-py3-none-manylinux2014_x86_64.whl		3c4e54ed9ac03ef8cc9b7340dc18a1203017bdd0e4ecc9923562560006d881e0
+asr-cpu-comparison.json	.provenance.models[6].sha256	silero_vad.onnx	a35ebf52fd3ce5f1469b2a36158dba761bc47b973ea3382b3186ca15b1f5af28
+asr-cpu-comparison.json	.corpora.en.sha256		052852e6cfea635451498cea71d3b6285719a9fa697656420e3a16d7459bcae9
+asr-cpu-comparison.json	.corpora.es.sha256		7ee4ccfaa68d03fc5bb488d232315f34d545e90564f947dfda941c75f071bf66
+asr-cpu-comparison.json	.corpora.es.stream_sha256		7ee4ccfaa68d03fc5bb488d232315f34d545e90564f947dfda941c75f071bf66
+asr-cpu-comparison.json	.corpora.es-long.sha256		0d754688dcc129a5d14546b73b0f5957cacfd28944bdadb78ec28f61808fef7a
+asr-cpu-comparison.json	.corpora.es-long.stream_sha256		0d754688dcc129a5d14546b73b0f5957cacfd28944bdadb78ec28f61808fef7a
+qwen3-asr-cpu-transcription.json	.provenance.runtime.binaries_sha256.llama-server		8f9e336731b1e2c3f1f9775816a186608c1d7c4a2ae911f6bc5297f1b3cce567
+qwen3-asr-cpu-transcription.json	.provenance.runtime.binaries_sha256.llama-mtmd-cli		4f8dee0e019bc62b5a9aaa6cc968ca8d8c46b1c09fad88ce4e1a2cadd154f3f1
+qwen3-asr-cpu-transcription.json	.provenance.model.files[0].sha256	Qwen3-ASR-0.6B-Q8_0.gguf	05c9e10cecb37f6fc0cac0e786195dba82f12c15021f0b8a09473dbf3b6f090d
+qwen3-asr-cpu-transcription.json	.provenance.model.files[1].sha256	mmproj-Qwen3-ASR-0.6B-Q8_0.gguf	3b5e371a03e7d14bc1b5a66f38ff3c5eec3a99b3f96deb72b3814da9adafb16d
+qwen3-asr-cpu-transcription.json	.provenance.scripts.run_qwen3_asr.py.sha256	/tmp/exp142/experiments/scripts/run_qwen3_asr.py	28d50e225cc7563c79a19be52e36be7ba1a91f982177c3254e400836fcfc53d9
+qwen3-asr-cpu-transcription.json	.provenance.scripts.vad_segment.py.sha256	/tmp/exp142/experiments/scripts/vad_segment.py	0ee7cbe534a1fb96b5e38826d30f10ef6ad9778b8c6b861c81bde272c8ce5f6e
+qwen3-asr-cpu-transcription.json	.provenance.scripts.finalize_qwen3_asr.py.sha256	/tmp/exp142/experiments/scripts/finalize_qwen3_asr.py	bfdf67b3244c154cbc90bd9ab2eedda30928177d03e04840c9ceff002e81937b
+qwen3-asr-cpu-transcription.json	.provenance.scripts.qwen3-asr-config.json.sha256	/tmp/exp142/experiments/qwen3-asr-config.json	0a0dd4b7e4807f31d5c912ef0a537001821a88dd24828e3a0cc0eba00f570aa2
+qwen3-asr-cpu-transcription.json	.provenance.scripts.campaign_driver_functions.sha256	/tmp/exp142/speech/scripts/run_asr_campaign.py	fcbe01403565d81816679a542a951d05def563d7025e4f473a07bf62ab5e973a
+qwen3-asr-cpu-transcription.json	.provenance.vad.model_sha256		a35ebf52fd3ce5f1469b2a36158dba761bc47b973ea3382b3186ca15b1f5af28
+qwen3-asr-cpu-transcription.json	.corpora.en.sha256		052852e6cfea635451498cea71d3b6285719a9fa697656420e3a16d7459bcae9
+qwen3-asr-cpu-transcription.json	.corpora.es.sha256		7ee4ccfaa68d03fc5bb488d232315f34d545e90564f947dfda941c75f071bf66
+qwen3-asr-cpu-transcription.json	.corpora.es-long.sha256		0d754688dcc129a5d14546b73b0f5957cacfd28944bdadb78ec28f61808fef7a
+qwen3-asr-cpu-transcription.json	.runs[3].vad.vad_model_sha256		a35ebf52fd3ce5f1469b2a36158dba761bc47b973ea3382b3186ca15b1f5af28
+model2vec-batch-order.json	.harness.main_rs_sha256	/tmp/exp142/experiments/m2v-harness (outside Git)	d18e741e08ce59e2357689abc9d3547f3cbb93edd2805e3ed853051bcb7e964d
+model2vec-batch-order.json	.harness.cargo_toml_sha256	/tmp/exp142/experiments/m2v-harness (outside Git)	f384368649e313882dfb9429316231988fe87682070ac9378861ea1af351f00c
+model2vec-batch-order.json	.harness.cargo_lock_sha256	/tmp/exp142/experiments/m2v-harness (outside Git)	874f137470e1c4ea0bb79284422b9a6177a5be8aa28307843bebf90535cb55c9
+model2vec-batch-order.json	.harness.binary_sha256	/tmp/exp142/experiments/m2v-harness (outside Git)	f49ee4335c1fa37f729e976b4af65bc7fe4799a5b02de59ad604fe29147f9d2d
+model2vec-batch-order.json	.model.files[0].sha256	model.safetensors	f65d0f325faadc1e121c319e2faa41170d3fa07d8c89abd48ca5358d9a223de2
+model2vec-batch-order.json	.model.files[1].sha256	tokenizer.json	e67e803f624fb4d67dea1c730d06e1067e1b14d830e2c2202569e3ef0f70bb50
+model2vec-batch-order.json	.side_observation_bundled_weights.sha256		7b92697b5376a9416a4c761c3a193ce536b8a178ae52c5cf52b0af3266b73b3f
+multilingual-muxing-experiment.json	.provenance.script.sha256	/tmp/exp142/playback-scripts/run.sh	c34d079b76bd246d4409a39b47bd46942fb144fa00735eb71de34c05f05a6c78
+multilingual-muxing-experiment.json	.provenance.helper.sha256	/tmp/exp142/playback-scripts/embed_subs_pp.py	087cf84a31e652114daae218e34440493ab30a3a5a5ff398292f94e0b9ba37e4
+multilingual-muxing-experiment.json	.provenance.log.sha256	/tmp/exp142/playback/experiment.log	92ed55fae5fce23dfc576e3a0b60b77be9aec60d98b342fdd88dd0cb2fbd393c
+multilingual-muxing-experiment.json	.inputs_sha256.original.mp4		25c3eeb7ad60d929e7c7da71e6344d37b53a177acf9d16b9673833e24a950536
+multilingual-muxing-experiment.json	.inputs_sha256.dub-es.m4a		a4fe6f06610f66afc609fbe4978b117155cab9241a11534b79ba6c8c7b25d3ab
+multilingual-muxing-experiment.json	.inputs_sha256.dub-es-r2.m4a		2b2f2542e1f9af7c67f217249ecc23012587fc034f5a23f6ae3dc5fc8689452f
+multilingual-muxing-experiment.json	.inputs_sha256.es.srt		50dbf0bc477bb677575bb7061c4acb0c7e52ae16a1d8c49677a42c3fea145247
+multilingual-muxing-experiment.json	.inputs_sha256.en.srt		a55eee6a7d9e5e0f8c251453695a4cd26b9fa13c06ca218f54df5baba781aaa8
+multilingual-muxing-experiment.json	.inputs_sha256.es.ass		41a306d20072056631385fdca259282a8338c12d0608789968ff50a8cfc51604
+multilingual-muxing-experiment.json	.inputs_sha256.bilingual.srt		655a3aba677943ff095aec160b07f5f3fa965a6186134108e56b090cca0f4117
+multilingual-muxing-experiment.json	.input_packet_sha256.original.mp4 v:0		f2a2fa54e86e92aa647d4a6711f82bbc744ec525d0aeb170e95ed75bf2fbd8ef
+multilingual-muxing-experiment.json	.input_packet_sha256.original.mp4 a:0		2702cac78770797e971a8193468ef7babe43c78e941a80d6466a94e00c7356c9
+multilingual-muxing-experiment.json	.input_packet_sha256.dub-es.m4a a:0		36dcd43e4d6c79cbc80be085e442f6fe656a18a044401f71c9cbcbb91209f49e
+multilingual-muxing-experiment.json	.outputs_sha256.e2.mkv		1ea29d34a1f9c1fe9b1aa70d7dd012c3475d1d1e9dfd26ffeca3948997a8b8e7
+multilingual-muxing-experiment.json	.outputs_sha256.e2.mp4		2794fad9604014ccbb864e65d0e9cce15e37f364b1acfaab9c10052a79be7248
+multilingual-muxing-experiment.json	.outputs_sha256.e3.mkv		56d6463e0e59e27e3cfbdee29c0007e423138fea0fa54c6ce330ab59ecc6e407
+multilingual-muxing-experiment.json	.outputs_sha256.e3.mp4		3b0866a62ba1b27bc5dedac736bb3f5c011c8590fb8546f95675812113665a9d
+multilingual-muxing-experiment.json	.outputs_sha256.e4a.mkv		44feaab647ba4644975e7266307fc9851f33ef6ad5c89859c9c959b9e300dd5c
+multilingual-muxing-experiment.json	.outputs_sha256.e4b.mkv		398cfa0a3f6ad4e562854807b14064871d309be1af895e6c9500b5df2591e463
+multilingual-muxing-experiment.json	.outputs_sha256.e4c-burned.mp4		5662f79b497e2f444050ce4643f16e2133178191c0346bbff2ae0b4a3eb127dc
+multilingual-muxing-experiment.json	.outputs_sha256.e5.mkv		45019875ba4a81a956871ea089c36225e96830321bff2145d338a1e407221c64
+multilingual-muxing-experiment.json	.outputs_sha256.multi.mkv		48c2e0b5377c2729b9dee7a18a7ac56c6ef38dbb01abdae9736077eebfc2e7e6
+multilingual-muxing-experiment.json	.outputs_sha256.multi-remux.mp4		0c967f16beb78c1dc133cf1df819e0f66c863559bb435beb1192f6917e588eae
+multilingual-muxing-experiment.json	.outputs_sha256.multi-r2.mkv		65c7d06bbfa01c5ced41c0d949fd58293986ba50af75e18cbf066011c6cdab55
+multilingual-muxing-experiment.json	.outputs_sha256.e8.mkv		5b850a818cc9589d55e6e739a9dd521a53c26130246ab22d0689c1b03f6da8b2
+transcript-full-text-search.json	.provenance.script.sha256	/tmp/exp142/retrieval/scripts/fts_segments.py	50347eddf23a83c07beb89f5646c79e8b2a31e669fb0199ae6577b6b9388e161
+transcript-full-text-search.json	.provenance.raw_result.sha256	/tmp/exp142/retrieval/fts/fts-result.json	f09a5c8c2d2c38b724ba42e1a28b70a355160bfd41b7879005aa1fde1147f8e3
+transcript-full-text-search.json	.provenance.summary.sha256	/tmp/exp142/retrieval/fts-evidence.json	7232c4a8d22860d70eaedbd227ff13815211cf6b849fc11c1abbe1d289572786
+whisper-cpp-cpu-transcription.json	.models[0].sha256	ggml-tiny.en.bin	921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f
+whisper-cpp-cpu-transcription.json	.models[1].sha256	ggml-base.en.bin	a03779c86df3323075f5e796cb2ce5029f00ec8869eee3fdfb897afe36c6d002
+whisper-cpp-cpu-transcription.json	.audio.sha256		052852e6cfea635451498cea71d3b6285719a9fa697656420e3a16d7459bcae9
+whisper-cpp-cpu-transcription.json	.provenance.runtime.binary_sha256	whisper.cpp	e0b7151559a847df88c7ede14da98e0cf43ae632b51787a473bbc088cf43872b
+whisper-cpp-cpu-transcription.json	.provenance.models[0].sha256	ggml-tiny.en.bin	921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f
+whisper-cpp-cpu-transcription.json	.provenance.models[1].sha256	ggml-base.en.bin	a03779c86df3323075f5e796cb2ce5029f00ec8869eee3fdfb897afe36c6d002
+whisper-cpp-cpu-transcription.json	.provenance.audio.parts[0].sha256	libri_1272_128104_0001.wav	473b1bb573e8f7cdcd639c6e318036236190107b66bfe6892286121a92d464c1
+whisper-cpp-cpu-transcription.json	.provenance.audio.parts[1].sha256	libri_1272_128104_0003.wav	fc23353b884061a5c5784b0cf6b5c539680c50cfae993882822ebdd4a06ddf8c
+whisper-cpp-cpu-transcription.json	.provenance.audio.parts[2].sha256	libri_1272_128104_0004.wav	4798e34d9a323ed835ae6055172236f8965dd5ccf146c25758711023ecc8b2e6
+whisper-cpp-cpu-transcription.json	.provenance.audio.parts[3].sha256	libri_1272_128104_0009.wav	f91fae94e75d6e831eede05bff930beab5300cfc484a806ea196df2d6f219e19
+whisper-cpp-cpu-transcription.json	.provenance.audio.parts[4].sha256	libri_1272_135031_0003.wav	97d4e34f22051bbb0d356a9edfb520c7ea97680a711d27f1588097fe01882fd0
+whisper-cpp-cpu-transcription.json	.provenance.audio.parts[5].sha256	libri_1272_135031_0014.wav	3f2d957a489d4ef52b7005e7291a49b8dc16260909228b9604d895fc8e642f2d
+whisper-cpp-cpu-transcription.json	.provenance.audio.parts[6].sha256	libri_1272_141231_0006.wav	67b89253e6607a0a1ee53f5db5517922621c3bf524f5270a1dfe6890a61161e8
+whisper-cpp-cpu-transcription.json	.provenance.audio.parts[7].sha256	libri_1272_141231_0011.wav	5fe345e051f4ee7a00c6e9291a3ab9d6352ad802b3ec76e566dc39f236f9eb0d
+whisper-cpp-cpu-transcription.json	.provenance.audio.parts[8].sha256	libri_1272_141231_0013.wav	c667674a25acacf6a120ec4234dfdb95015f3711d6f713946fa48da76068a6f6
+whisper-cpp-cpu-transcription.json	.provenance.audio.parts[9].sha256	libri_1272_141231_0016.wav	1a75673943ef4b7ed38985fe1355b00683c89fd69cf32207ad913f900247a313
+whisper-cpp-cpu-transcription.json	.provenance.scripts.prepare_audio.py.sha256		54e24139d5818104a63f30eb123db3ab23c3d730e2ce6264708726bbfd5b3615
+whisper-cpp-cpu-transcription.json	.provenance.scripts.run_whisper_experiment.py.sha256		af850574a4e66e42ca7ecd263bbdc4120e74b9d56b171b573017ae03ba2ed214
+whisper-cpp-cpu-transcription.json	.provenance.scripts.finalize_evidence.py.sha256		cd8d029cc34cc85e820e11fe0d5ff3df5d91360f7f3ff99017af52d47b07029e

@@ -1,0 +1,6 @@
+Show a file already on disk as fully downloaded
+
+When yt-dlp finds the file already on disk, it reports it finished
+with only its total size and no downloaded bytes. The presenter
+then showed 0.0% for a complete file, as seen in the Windows
+evaluation. A finished file now counts as fully downloaded.

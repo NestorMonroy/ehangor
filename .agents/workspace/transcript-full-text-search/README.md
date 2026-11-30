@@ -39,7 +39,7 @@ SHA-256), aunque no sigan *kebab-case*.
 
 ## Limitaciones
 
-- fts-evidence.json (resumen intermedio) se conserva porque su SHA-256 está registrado; el JSON publicado es la copia durable y no se regenera con un guion conservado.
+- fts-evidence.json (resumen intermedio) se conserva porque su SHA-256 está registrado y porque es entrada de scripts/fts.py, que regenera el JSON publicado byte a byte (comprobado por preservation-corrections el 2026-11-30, Python 3.13.18, SQLite 3.53.1). La limitación anterior («no se regenera con un guion conservado») quedó superada en la segunda pasada, al recuperarse fts.py.
 
 ## No conservado (con disposición)
 

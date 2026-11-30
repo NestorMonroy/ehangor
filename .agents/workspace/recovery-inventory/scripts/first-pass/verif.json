@@ -1,0 +1,79 @@
+{
+ "asr-cpu-comparison": {
+  "date_utc": "2026-11-30",
+  "kind": "partial reproduction (finalization only, no models)",
+  "summary": [
+   "6/6 medios registrados en provenance.scripts coinciden por SHA-256 (5 guiones y campaign.json).",
+   "finalize_campaign.py sobre raw-merged.json, campaign.json y provenance.json regenera doc/quality/experiments/asr-cpu-comparison.json byte a byte (SHA-256 d70ec265…cbd, ambos).",
+   "No se repitió la inferencia (§205: sin descargar modelos)."
+  ],
+  "command": "python3 -I scripts/finalize_campaign.py results/raw-merged.json configuration/campaign.json configuration/provenance.json out.json",
+  "output_sha256": "d70ec26558a72f5011b82fad695e160a8d74e936879f16c372391165e91cbcbd",
+  "published_sha256": "d70ec26558a72f5011b82fad695e160a8d74e936879f16c372391165e91cbcbd",
+  "result": "IDENTICAL"
+ },
+ "qwen3-asr-transcription": {
+  "date_utc": "2026-11-30",
+  "kind": "partial reproduction (finalization only, no models)",
+  "summary": [
+   "4/4 medios registrados en provenance.scripts coinciden por SHA-256 (3 guiones y qwen3-asr-config.json); el quinto registro es run_asr_campaign.py de asr-cpu-comparison, también coincidente.",
+   "finalize_qwen3_asr.py sobre results/raw-qwen3-asr.json regenera el JSON publicado byte a byte.",
+   "Los binarios llama-server y llama-mtmd-cli presentes en /tmp coincidían con los SHA-256 registrados (no se conservan)."
+  ],
+  "command": "python3 -I scripts/finalize_qwen3_asr.py results/raw-qwen3-asr.json out.json",
+  "result": "IDENTICAL"
+ },
+ "model2vec-batch-order": {
+  "date_utc": "2026-11-30",
+  "kind": "partial reproduction (finalization only)",
+  "summary": [
+   "main.rs, Cargo.toml y Cargo.lock coinciden con harness.*_sha256 del JSON publicado; el binario de /tmp coincidía con binary_sha256 (no se conserva).",
+   "finalize_m2v.py con results/threads-*.json regenera el JSON publicado byte a byte."
+  ],
+  "command": "python3 -I scripts/finalize_m2v.py out.json (lee /tmp/exp142/experiments/runs/m2v/threads-{1,2,4}.json)",
+  "result": "IDENTICAL"
+ },
+ "multilingual-muxing": {
+  "date_utc": "2026-11-30",
+  "kind": "independent re-execution of run.sh on this VM",
+  "summary": [
+   "run.sh y embed_subs_pp.py coinciden con provenance.script y provenance.helper; experiment.log coincide con provenance.log.",
+   "Nueva ejecución de run.sh (ffmpeg 6.1.1-3ubuntu5, yt-dlp 2026.11.23): 11/19 SHA-256 de entradas y salidas iguales a los publicados (todas las entradas, MP4 y SRT); los 8 contenedores MKV difieren; todos los hashes de paquetes del registro son iguales.",
+   "La diferencia de los MKV es la que anticipa stability_note del JSON publicado (metadatos del multiplexor); el registro solo difiere además en la ruta absoluta de E8."
+  ],
+  "result": "CONSISTENT_WITH_PUBLISHED (not byte-exact for MKV containers)"
+ },
+ "transcript-full-text-search": {
+  "date_utc": "2026-11-30",
+  "kind": "exact reproduction",
+  "summary": [
+   "fts_segments.py coincide con provenance.script (50347edd…); fts-result.json y fts-evidence.json coinciden con provenance.raw_result y provenance.summary.",
+   "Nueva ejecución (Python 3.13.18, SQLite 3.53.1) produce fts-result.json idéntico (SHA-256 f09a5c8c…e3).",
+   "La matriz derivada de la salida es igual a results.matrix del JSON publicado (3 tokenizadores, 36 celdas)."
+  ],
+  "command": "python3 -I scripts/fts_segments.py > out.json",
+  "output_sha256": "f09a5c8c2d2c38b724ba42e1a28b70a355160bfd41b7879005aa1fde1147f8e3",
+  "result": "IDENTICAL"
+ },
+ "whisper-cpp-cpu-transcription": {
+  "date_utc": "2026-11-30",
+  "kind": "partial reproduction (finalization only, no models)",
+  "summary": [
+   "prepare_audio.py, run_whisper_experiment.py y finalize_evidence.py coinciden con provenance.scripts; los 10 WAV, el flujo concatenado y el binario whisper-cli presentes en /tmp coincidían con los SHA-256 registrados.",
+   "finalize_evidence.py sobre results/raw-run.json (con los guiones en sus rutas originales) regenera el JSON publicado byte a byte."
+  ],
+  "command": "python3 -I finalize_evidence.py raw-run.json out.json prepare_audio.py run_whisper_experiment.py finalize_evidence.py",
+  "result": "IDENTICAL"
+ },
+ "documentation-root-migration": {
+  "date_utc": "2026-11-30",
+  "kind": "partial reproduction on detached trees",
+  "summary": [
+   "Ningún medio de la 1.3.0 tiene SHA-256 registrado en la evidencia publicada; la identidad se apoya en la regeneración.",
+   "path_dependencies.py en un árbol de 9f2b0e9 regenera path-dependencies.json igual salvo date.",
+   "anchor_labels.py en un árbol de 355e60d regenera rst-label-map.csv byte a byte (481e1d73…) y el summary y collisions de internal-links.json; la salida completa no es igual a internal-links-full.json (diferido).",
+   "documentation_baseline.py no se reprodujo (ejecuta gates y una construcción)."
+  ],
+  "result": "PARTIAL"
+ }
+}

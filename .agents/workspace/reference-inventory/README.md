@@ -30,6 +30,7 @@ Conservar hallazgos, guiones de inspección de /tmp y datos de disponibilidad de
 | `results/existing.tsv` | result | `fa2eb9f0d19c…` | sin hash registrado |
 | `results/metrics.json` | result | `598ff4f3fce8…` | sin hash registrado |
 | `results/hf-datasets.tsv` | result | `ab5352565f5e…` | sin hash registrado |
+| `results/clone-playback.log` | result | `74bf21f88fa3…` | sin hash registrado (añadido por `preservation-corrections`, AP-09: órdenes de clonado de vlc, vlc-ios, mpv, FFmpeg, xbmc y jellyfin; tres `sparse-checkout set` fallaron con «is not a directory») |
 
 Los nombres de los guiones se conservan tal como se usaron (identidad por nombre y
 SHA-256), aunque no sigan *kebab-case*.
@@ -45,7 +46,7 @@ SHA-256), aunque no sigan *kebab-case*.
 ## No conservado (con disposición)
 
 - `/tmp/exp142/inventory/corpora-id.rst, corpora-kn.rst, modalities.rst` — INTEGRATED: 208/208, 208/208 y 86/86 líneas presentes literalmente
-- `/tmp/exp142/inventory/licenses.rst` — INTEGRATED: 149/156 líneas presentes literalmente; 7 no encontradas literalmente
+- `/tmp/exp142/inventory/licenses.rst` — INTEGRATED: 149/156 líneas presentes literalmente en `reference-inventory.rst` (destino corregido por `preservation-corrections`, AP-08; antes `inference-qualification-analysis.rst`, que contiene 25/156); 7 no encontradas literalmente
 - `/tmp/exp142/inventory/scripts` — INTEGRATED: Generadores (corpora.py, count.py, pend.py) de secciones ya integradas
 - `/tmp/exp142/inventory (html, gates*.log, inv-before.rst, disposition-view.diff, p0.txt, p1.txt)` — DISCARDED: Construcciones, salidas de gates y copias de autoridades
 - `/tmp/ctx141/inv-scripts (gen.py, assemble.py, data_refs.py, data_common.py, idmap.py, part-*.rst, out-classes.rst, dd.rst)` — INTEGRATED: Generadores y salidas; out-classes.rst 1542/1560 y part-intro.rst 56/57 líneas presentes literalmente
