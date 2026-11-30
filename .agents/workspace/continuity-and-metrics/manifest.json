@@ -1,7 +1,10 @@
 {
   "activity": "continuity-and-metrics",
-  "objective": "Cobertura de los 75 grupos de trabajo A-BG (§191), métricas iniciales y finales con denominador y medio de reproducción (§207-§209), frontera de la 1.4.3 y preparación para la 1.5.0 (§169, §226-§229) en el plan de continuidad, sin aprobar decisiones",
-  "roles": ["research", "knowledge-management"],
+  "objective": "Cobertura de los grupos de trabajo A-BG (§191), métricas iniciales y finales con denominador y medio de reproducción (§207-§209), frontera de la 1.4.3 y preparación para la 1.5.0 (§169, §226-§229) en el plan de continuidad, sin aprobar decisiones",
+  "roles": [
+    "research",
+    "knowledge-management"
+  ],
   "git": {
     "base_branch": "process/agent-development-reconciliation",
     "base_commit": "37adc62",
@@ -35,16 +38,59 @@
     {
       "path": "scripts/measure-execution-metrics.py",
       "kind": "script",
+      "sha256": "139caef514ab93f1cc1194b163b2404d968370ddfdaea764a222984ff7efa85e",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "authority": "doc/project-management/continuity-plan.rst, §16.3"
+    },
+    {
+      "path": "results/metrics-5d15513.json",
+      "kind": "result",
+      "sha256": "49ab00d589556fa877a292cedefacd348988fbfa7d1fcdfdac3be34b5c9f3ec0",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "authority": "doc/project-management/continuity-plan.rst, §16.3"
+    },
+    {
+      "path": "results/metrics-37adc62.json",
+      "kind": "result",
+      "sha256": "2c59627473b3114fac4d8f732f13a78bb941ace097ba25b366da787af9963100",
       "disposition": "PRESERVED_AS_EVIDENCE",
       "authority": "doc/project-management/continuity-plan.rst, §16.3"
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "kind": "métricas de la configuración inicial",
+      "command": "python3 -I scripts/measure-execution-metrics.py --repo <repo> --base 5d15513 --rev 5d15513 --python .venv/bin/python --output results/metrics-5d15513.json --run-gates",
+      "result": "7/7 verificaciones con código 0; 1158/1142/0/16; 1086 obligaciones",
+      "level": "Ejecutado"
+    },
+    {
+      "kind": "métricas de la candidata provisional",
+      "command": "python3 -I scripts/measure-execution-metrics.py --repo <repo> --base 5d15513 --rev 37adc62 --python .venv/bin/python --output results/metrics-37adc62.json --run-gates",
+      "result": "7/7 verificaciones con código 0; 1158/1142/0/16; 1086 obligaciones; 112 commits; 393 rutas",
+      "level": "Ejecutado"
+    },
+    {
+      "kind": "cobertura de los 59 grupos de §191",
+      "command": "lectura de la autoridad de destino de cada grupo en 37adc62",
+      "result": "Cubierto 46, Parcial 9, Pendiente 4, Fuera de alcance 0",
+      "level": "Inspeccionado"
+    }
+  ],
   "reproduction": [
     "python3 -I .agents/workspace/continuity-and-metrics/scripts/measure-execution-metrics.py --repo . --base 5d15513 --rev <sha> --python .venv/bin/python --output <salida.json> [--run-gates]"
   ],
-  "limitations": [],
-  "target_authorities": ["doc/project-management/continuity-plan.rst"],
+  "limitations": [
+    "37adc62 es una candidata provisional: la rama de trabajo avanzó después (97b50c5); las métricas de cierre se recalculan con el mismo guion",
+    "Instancias de agente, handoffs y recuperaciones no son medibles desde el repositorio (NOT_VERIFIED, evidencia no localizada)",
+    "Roles utilizados, cardinalidades pendientes y contradicciones son lecturas de autoridades (Inspeccionado), no recálculos del guion",
+    "El estado del repositorio (ramas, worktrees, stashes) se mide en el momento de ejecutar el guion, no es propiedad de un commit",
+    "Con --run-gates el guion tarda entre 10 y 24 min por commit en la VM de 2 vCPU con otros agentes en paralelo",
+    "El texto de la instrucción se leyó del archivo subido; la población de §191 es de 59 grupos, no 75 como decía el encargo"
+  ],
+  "target_authorities": [
+    "doc/project-management/continuity-plan.rst"
+  ],
   "integration": {
     "state": "PENDING_INTEGRATION",
     "commit": null

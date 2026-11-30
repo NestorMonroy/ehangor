@@ -14,7 +14,7 @@ coordinación el 2026-11-30 (instrucción 1.4.3, RUN-1.4.3).
 | allowed_operations | Leer; extraer configuraciones con `git archive` fuera del repositorio; ejecutar verificadores; commits en `ws/continuity-and-metrics` |
 | write_scope | `.agents/workspace/continuity-and-metrics/**`; delegación en `doc/project-management/continuity-plan.rst` (ampliar §16 sin duplicar §16.1) |
 | constraints | No editar `document-disposition.csv`, su vista, índices `toctree`, `compliance-matrix.rst` ni `execution-register.rst`. Salida de Sphinx en `/tmp/w143-cont-html` (se borra). Disco ≈5 GB |
-| acceptance_criteria | Tabla de 75 grupos comprobada; métricas con denominador y medio de reproducción; frontera y preparación para la 1.5.0 sin decisiones aprobadas; `run_checks` (el gate `docs` solo puede fallar por «view out of date») y `sphinx-build -E -W` en verde |
+| acceptance_criteria | Tabla de los grupos de §191 comprobada (59; el encargo decía 75, ver «Comprobación de premisas»); métricas con denominador y medio de reproducción; frontera y preparación para la 1.5.0 sin decisiones aprobadas; `run_checks` (el gate `docs` solo puede fallar por «view out of date») y `sphinx-build -E -W` en verde |
 | evidence | Inspeccionado (autoridad y sección) para la cobertura; Ejecutado para las métricas (script y resultados versionados) |
 | reviewer | Coordinación (§84); auditoría independiente si se asigna |
 | continuation | `findings/continuity-and-metrics.md`, sección «Frontera» |
@@ -36,3 +36,6 @@ Rama `ws/continuity-and-metrics` desde
 - §192–§193 no asignan otra autoridad a los grupos de §191 ni a las métricas:
   §191 manda «integrarla mediante los mecanismos existentes» y el
   antecedente es el plan de continuidad (§14.5, §15.5 y §15.6).
+- El encargo dice «75 grupos A–BG»; el §191 de la instrucción tiene **59**
+  (A–Z, AA–AZ, BA–BG). 75 es la población de grupos de la 1.4.2 (plan de
+  continuidad, §15.5). Se usa la población de la instrucción.

@@ -1,0 +1,853 @@
+{
+  "rev": "5d155136a326e6920aa25f46049591af0326cd15",
+  "base": "5d155136a326e6920aa25f46049591af0326cd15",
+  "measured_at": "2026-11-30T08:27:12+00:00",
+  "configuration": {
+    "commits_reachable": {
+      "value": 445,
+      "population": "commits alcanzables desde 5d155136a326e6920aa25f46049591af0326cd15",
+      "command": "git rev-list --count 5d155136a326e6920aa25f46049591af0326cd15"
+    },
+    "commits_since_base": {
+      "value": 0,
+      "population": "commits en 5d155136a326e6920aa25f46049591af0326cd15..5d155136a326e6920aa25f46049591af0326cd15",
+      "command": "git rev-list --count 5d155136a326e6920aa25f46049591af0326cd15..5d155136a326e6920aa25f46049591af0326cd15"
+    },
+    "merges_since_base": {
+      "value": 0,
+      "population": "commits de fusión en 5d155136a326e6920aa25f46049591af0326cd15..5d155136a326e6920aa25f46049591af0326cd15",
+      "command": "git rev-list --count --merges 5d155136a326e6920aa25f46049591af0326cd15..5d155136a326e6920aa25f46049591af0326cd15"
+    },
+    "first_parent_commits_since_base": {
+      "value": 0,
+      "population": "commits de la línea de integración (first-parent) en 5d155136a326e6920aa25f46049591af0326cd15..5d155136a326e6920aa25f46049591af0326cd15",
+      "command": "git rev-list --first-parent 5d155136a326e6920aa25f46049591af0326cd15..5d155136a326e6920aa25f46049591af0326cd15"
+    },
+    "tracked_files": {
+      "value": 623,
+      "population": "archivos versionados en el árbol de 5d155136a326e6920aa25f46049591af0326cd15",
+      "command": "git ls-tree -r --name-only 5d155136a326e6920aa25f46049591af0326cd15"
+    },
+    "files_changed_since_base": {
+      "value": {
+        "total": 0,
+        "by_status": {},
+        "outside_doc_by_top_level": {}
+      },
+      "population": "rutas distintas entre 5d155136a326e6920aa25f46049591af0326cd15 y 5d155136a326e6920aa25f46049591af0326cd15 (renombrados detectados con -M)",
+      "command": "git diff --name-status -M 5d155136a326e6920aa25f46049591af0326cd15 5d155136a326e6920aa25f46049591af0326cd15",
+      "note": "Archivos modificados no equivalen a conocimiento preservado (§208)"
+    },
+    "view_regenerations": {
+      "value": {
+        "integration_line": 0,
+        "integration_line_commits": [],
+        "branch_commits_outside_integration_line": 0,
+        "branch_commits": []
+      },
+      "population": "commits de 5d155136a326e6920aa25f46049591af0326cd15..5d155136a326e6920aa25f46049591af0326cd15 que cambian doc/engineering/document-disposition.rst: los de la línea first-parent (frente a su primer padre) y los commits sin fusión de las ramas",
+      "command": "git diff --quiet <c>^1 <c> -- doc/engineering/document-disposition.rst; git log --no-merges 5d155136a326e6920aa25f46049591af0326cd15..5d155136a326e6920aa25f46049591af0326cd15 -- doc/engineering/document-disposition.rst",
+      "note": "Un commit de rama que cambia la vista puede ser una renombración delegada (semantic-document-identity), no una regeneración indebida"
+    }
+  },
+  "repository_state": {
+    "measured_at": "2026-11-30T08:27:12+00:00",
+    "local_branches": {
+      "value": 20,
+      "population": "ramas locales",
+      "command": "git branch"
+    },
+    "local_branch_names": [
+      "develop",
+      "main",
+      "process/agent-development-reconciliation",
+      "ws/agent-roles-and-skills",
+      "ws/architecture-revalidation",
+      "ws/audit-coordination",
+      "ws/audit-preservation",
+      "ws/audit-semantic",
+      "ws/audit-technical",
+      "ws/clean-configuration-recovery",
+      "ws/continuity-and-metrics",
+      "ws/cross-authority-reconciliation",
+      "ws/domain-and-requirements-independence",
+      "ws/knowledge-recovery",
+      "ws/knowledge-recovery-second-pass",
+      "ws/methodological-reconciliation",
+      "ws/obligations-reconciliation",
+      "ws/semantic-document-identity",
+      "ws/stakeholder-reconciliation",
+      "ws/thyrox-evaluation"
+    ],
+    "remote_branches": {
+      "value": 6,
+      "population": "ramas remotas conocidas",
+      "command": "git branch -r"
+    },
+    "worktrees": {
+      "value": 12,
+      "population": "worktrees registrados",
+      "command": "git worktree list"
+    },
+    "stashes": {
+      "value": 0,
+      "population": "entradas de stash",
+      "command": "git stash list"
+    }
+  },
+  "knowledge": {
+    "workspace_activities": {
+      "value": {
+        "folders": 0,
+        "with_manifest": 0,
+        "with_readme": 0,
+        "with_assignment": 0
+      },
+      "population": "carpetas de .agents/workspace/",
+      "command": "ls .agents/workspace/*/{manifest.json,README.md,assignment.md}"
+    },
+    "manifest_required_fields": {
+      "value": {
+        "manifests": 0,
+        "complete": 0,
+        "incomplete": {},
+        "folders_without_manifest": []
+      },
+      "population": "manifest.json de .agents/workspace/ frente a los ocho campos obligatorios de la coordinación de agentes, §19.5",
+      "command": "json: claves activity, objective, provenance, reproduction, limitations, target_authorities, integration, disposition"
+    },
+    "recovery_inventory": {
+      "value": null,
+      "population": "inventory.tsv",
+      "command": "—",
+      "note": "No existe en esta configuración"
+    },
+    "reproductions": {
+      "value": null,
+      "population": "verification.json",
+      "command": "—",
+      "note": "No existe en esta configuración"
+    }
+  },
+  "agents": {
+    "roles_defined": {
+      "value": 0,
+      "population": "contratos en .agents/roles/*.md",
+      "command": "ls .agents/roles/*.md"
+    },
+    "skills_defined": {
+      "value": 0,
+      "population": "Skills en .agents/skills/*/SKILL.md",
+      "command": "ls .agents/skills/*/SKILL.md"
+    },
+    "roles_declared_in_manifests": {
+      "value": {},
+      "population": "campos role/roles de los 0 manifest.json de .agents/workspace/",
+      "command": "json: manifest.json role | roles",
+      "note": "Solo manifiestos que declaran rol; no cuenta instancias de agente"
+    },
+    "assignments": {
+      "value": 0,
+      "population": "archivos assignment.md en .agents/workspace/",
+      "command": "ls .agents/workspace/*/assignment.md",
+      "note": "Una asignación también puede entregarse como texto del encargo sin archivo"
+    }
+  },
+  "architecture": {
+    "adr_files": {
+      "value": 40,
+      "population": "archivos adr-*.rst",
+      "command": "ls doc/architecture/decisions/adr-*.rst"
+    },
+    "adr_audit_dispositions": {
+      "value": {},
+      "population": "filas de la tabla de auditoría de decisions/index.rst con disposición",
+      "command": "regex '^     - ``DISPOSICIÓN``$' tras 'Auditoría de revalidación'"
+    },
+    "renamed_paths_since_base": {
+      "value": {},
+      "population": "renombrados detectados por git diff -M entre 5d155136a326e6920aa25f46049591af0326cd15 y 5d155136a326e6920aa25f46049591af0326cd15",
+      "command": "git diff --name-status -M 5d155136a326e6920aa25f46049591af0326cd15 5d155136a326e6920aa25f46049591af0326cd15 | grep ^R"
+    },
+    "updated_reference_rows": {
+      "value": null,
+      "population": "filas de semantic-document-identity/findings/updated-references.tsv",
+      "command": "wc -l menos la cabecera"
+    }
+  },
+  "domain_and_requirements": {
+    "concepts": {
+      "value": 28,
+      "population": "identificadores distintos de conceptos (DC-NN) en la primera celda de filas de tablas de doc/analysis/domain-model.rst",
+      "command": "re.findall(r'^   \\* - (DC-\\d+)\\b', domain-model.rst)"
+    },
+    "relations": {
+      "value": 39,
+      "population": "identificadores distintos de relaciones (RC-NN) en la primera celda de filas de tablas de doc/analysis/domain-model.rst",
+      "command": "re.findall(r'^   \\* - (RC-\\d+)\\b', domain-model.rst)"
+    },
+    "invariants": {
+      "value": 16,
+      "population": "identificadores distintos de invariantes (IN-NN) en la primera celda de filas de tablas de doc/analysis/domain-model.rst",
+      "command": "re.findall(r'^   \\* - (IN-\\d+)\\b', domain-model.rst)"
+    },
+    "questions": {
+      "value": 18,
+      "population": "identificadores distintos de preguntas (QN) en la primera celda de filas de tablas de doc/analysis/domain-model.rst",
+      "command": "re.findall(r'^   \\* - (Q\\d+)\\b', domain-model.rst)"
+    },
+    "requirements_population": {
+      "value": {
+        "UC": 43,
+        "specifications": 41,
+        "basic flows": 41,
+        "alternative and exception flows": 396,
+        "basic steps": 213,
+        "FR": 133,
+        "criteria": 137,
+        "BR": 55,
+        "SUP": 76,
+        "D": 28,
+        "R": 58
+      },
+      "population": "poblaciones del modelo de requisitos (UC, FR, BR, SUP, D, R…)",
+      "command": "python -m tools.requirements.requirements_sources --root . --json <salida>"
+    },
+    "technology_conditioned_entries": {
+      "value": 0,
+      "population": "filas de datos de la tabla de requirements-classification.rst §6.2",
+      "command": "filas '   * - ' entre '6.2 Inventario' y '6.3 ' menos la cabecera",
+      "note": "Una entrada puede agrupar varios identificadores (§6.3)"
+    }
+  },
+  "compliance": {
+    "obligations": {
+      "value": {
+        "check_compliance_exit": 0,
+        "output": [
+          "obligations: 1086; applicable: 1086",
+          "compliance matrix: OK"
+        ],
+        "by_instruction": {
+          "1.0.0": {
+            "Obligaciones": "107",
+            "``SATISFIED``": "89",
+            "``PARTIAL``": "11",
+            "``PENDING``": "0",
+            "``DEFERRED``": "1",
+            "``NOT_VERIFIED``": "5",
+            "``NONCOMPLIANT``": "1",
+            "``NOT_APPLICABLE``": "0"
+          },
+          "1.1.0": {
+            "Obligaciones": "83",
+            "``SATISFIED``": "73",
+            "``PARTIAL``": "6",
+            "``PENDING``": "1",
+            "``DEFERRED``": "0",
+            "``NOT_VERIFIED``": "3",
+            "``NONCOMPLIANT``": "0",
+            "``NOT_APPLICABLE``": "0"
+          },
+          "1.1.1": {
+            "Obligaciones": "99",
+            "``SATISFIED``": "88",
+            "``PARTIAL``": "3",
+            "``PENDING``": "0",
+            "``DEFERRED``": "0",
+            "``NOT_VERIFIED``": "7",
+            "``NONCOMPLIANT``": "1",
+            "``NOT_APPLICABLE``": "0"
+          },
+          "1.2.0": {
+            "Obligaciones": "119",
+            "``SATISFIED``": "115",
+            "``PARTIAL``": "2",
+            "``PENDING``": "0",
+            "``DEFERRED``": "0",
+            "``NOT_VERIFIED``": "2",
+            "``NONCOMPLIANT``": "0",
+            "``NOT_APPLICABLE``": "0"
+          },
+          "1.2.1": {
+            "Obligaciones": "137",
+            "``SATISFIED``": "117",
+            "``PARTIAL``": "2",
+            "``PENDING``": "0",
+            "``DEFERRED``": "0",
+            "``NOT_VERIFIED``": "17",
+            "``NONCOMPLIANT``": "1",
+            "``NOT_APPLICABLE``": "0"
+          },
+          "1.3.0": {
+            "Obligaciones": "144",
+            "``SATISFIED``": "130",
+            "``PARTIAL``": "0",
+            "``PENDING``": "0",
+            "``DEFERRED``": "0",
+            "``NOT_VERIFIED``": "13",
+            "``NONCOMPLIANT``": "1",
+            "``NOT_APPLICABLE``": "0"
+          },
+          "1.4.0": {
+            "Obligaciones": "157",
+            "``SATISFIED``": "148",
+            "``PARTIAL``": "1",
+            "``PENDING``": "0",
+            "``DEFERRED``": "0",
+            "``NOT_VERIFIED``": "7",
+            "``NONCOMPLIANT``": "1",
+            "``NOT_APPLICABLE``": "0"
+          },
+          "1.4.1": {
+            "Obligaciones": "136",
+            "``SATISFIED``": "124",
+            "``PARTIAL``": "2",
+            "``PENDING``": "0",
+            "``DEFERRED``": "0",
+            "``NOT_VERIFIED``": "9",
+            "``NONCOMPLIANT``": "1",
+            "``NOT_APPLICABLE``": "0"
+          },
+          "1.4.2": {
+            "Obligaciones": "104",
+            "``SATISFIED``": "91",
+            "``PARTIAL``": "0",
+            "``PENDING``": "6",
+            "``DEFERRED``": "0",
+            "``NOT_VERIFIED``": "7",
+            "``NONCOMPLIANT``": "0",
+            "``NOT_APPLICABLE``": "0"
+          },
+          "Total": {
+            "Obligaciones": "1086",
+            "``SATISFIED``": "975",
+            "``PARTIAL``": "27",
+            "``PENDING``": "7",
+            "``DEFERRED``": "1",
+            "``NOT_VERIFIED``": "70",
+            "``NONCOMPLIANT``": "6",
+            "``NOT_APPLICABLE``": "0"
+          }
+        }
+      },
+      "population": "obligaciones de la matriz de cumplimiento (tabla generada §3.1, primera tabla)",
+      "command": "python -m tools.governance.check_compliance --root .; tabla compliance-metrics"
+    },
+    "i143_rows": {
+      "value": 0,
+      "population": "identificadores I143-NNN distintos en compliance-matrix.rst",
+      "command": "re.findall(r'I143-\\d+', compliance-matrix.rst)"
+    }
+  },
+  "quality": {
+    "tests_collected": {
+      "value": "1142/1158 tests collected (16 deselected) in 3.98s",
+      "population": "pruebas recogidas por pytest con la configuración del commit (pyproject.toml)",
+      "command": "python -m pytest --collect-only -q"
+    },
+    "audit_findings_qa143": {
+      "value": 0,
+      "population": "identificadores QA143-NN distintos en execution-register.rst",
+      "command": "re.findall(r'QA143-\\d+', execution-register.rst)",
+      "note": "Hallazgos de auditoría independiente de la 1.4.3 registrados"
+    },
+    "gates": {
+      "value": {
+        "exit": 0,
+        "record": {
+          "record_format": 2,
+          "mechanism": "tools/verification/run_checks.py",
+          "command": [
+            "/tmp/metrics-bdl72wn9/tree/tools/verification/run_checks.py",
+            "--record",
+            "/tmp/metrics-bdl72wn9/checks.json"
+          ],
+          "commit": null,
+          "branch": "master",
+          "worktree_clean": false,
+          "date_utc": "2026-11-30T08:47:14+00:00",
+          "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+          "python": "3.13.18",
+          "tools": {
+            "ruff": "0.17.6",
+            "mypy": "2.4.1",
+            "import-linter": "2.17",
+            "sphinx": "8.2.3",
+            "furo": "2025.9.25",
+            "pytest": "9.2.0"
+          },
+          "uv_lock_sha256": "9938a101ac8f4148a149baa26aeef3154e193917035d5309abbba9902bfb00ba",
+          "checks": [
+            {
+              "name": "format",
+              "commands": [
+                {
+                  "command": [
+                    "ruff",
+                    "format",
+                    "--check",
+                    "."
+                  ],
+                  "exit_code": 0,
+                  "seconds": 0.2
+                }
+              ],
+              "exit_code": 0,
+              "seconds": 0.2
+            },
+            {
+              "name": "lint",
+              "commands": [
+                {
+                  "command": [
+                    "ruff",
+                    "check",
+                    "."
+                  ],
+                  "exit_code": 0,
+                  "seconds": 0.2
+                }
+              ],
+              "exit_code": 0,
+              "seconds": 0.2
+            },
+            {
+              "name": "types",
+              "commands": [
+                {
+                  "command": [
+                    "mypy"
+                  ],
+                  "exit_code": 0,
+                  "seconds": 12.2
+                }
+              ],
+              "exit_code": 0,
+              "seconds": 12.2
+            },
+            {
+              "name": "architecture",
+              "commands": [
+                {
+                  "command": [
+                    "lint-imports"
+                  ],
+                  "exit_code": 0,
+                  "seconds": 0.6
+                }
+              ],
+              "exit_code": 0,
+              "seconds": 0.6
+            },
+            {
+              "name": "requirements",
+              "commands": [
+                {
+                  "command": [
+                    "/tmp/w143-cont/.venv/bin/python",
+                    "-m",
+                    "tools.requirements.check_requirements_model"
+                  ],
+                  "exit_code": 0,
+                  "seconds": 15.8
+                },
+                {
+                  "command": [
+                    "/tmp/w143-cont/.venv/bin/python",
+                    "-m",
+                    "tools.governance.check_compliance"
+                  ],
+                  "exit_code": 0,
+                  "seconds": 9.2
+                }
+              ],
+              "exit_code": 0,
+              "seconds": 25.0
+            },
+            {
+              "name": "docs",
+              "commands": [
+                {
+                  "command": [
+                    "/tmp/w143-cont/.venv/bin/python",
+                    "-m",
+                    "tools.documentation.check_links"
+                  ],
+                  "exit_code": 0,
+                  "seconds": 80.7
+                },
+                {
+                  "command": [
+                    "/tmp/w143-cont/.venv/bin/python",
+                    "-m",
+                    "tools.documentation.document_disposition",
+                    "--data",
+                    "doc/engineering/document-disposition.csv",
+                    "--check-output",
+                    "doc/engineering/document-disposition.rst"
+                  ],
+                  "exit_code": 0,
+                  "seconds": 89.2
+                },
+                {
+                  "command": [
+                    "/tmp/w143-cont/.venv/bin/python",
+                    "-m",
+                    "tools.documentation.check_report_identity",
+                    "--root",
+                    "doc"
+                  ],
+                  "exit_code": 0,
+                  "seconds": 0.2
+                },
+                {
+                  "command": [
+                    "/tmp/w143-cont/.venv/bin/python",
+                    "-m",
+                    "tools.documentation.diagrams.check_diagrams",
+                    "--root",
+                    "doc"
+                  ],
+                  "exit_code": 0,
+                  "seconds": 0.3
+                },
+                {
+                  "command": [
+                    "sphinx-build",
+                    "-E",
+                    "-W",
+                    "--keep-going",
+                    "-q",
+                    "-b",
+                    "html",
+                    "doc",
+                    "doc/_build/html"
+                  ],
+                  "exit_code": 0,
+                  "seconds": 266.9
+                }
+              ],
+              "exit_code": 0,
+              "seconds": 437.4
+            },
+            {
+              "name": "tests",
+              "commands": [
+                {
+                  "command": [
+                    "pytest",
+                    "--population-summary=/tmp/tmp6qh0eye9/populations.json"
+                  ],
+                  "exit_code": 0,
+                  "seconds": 697.1
+                }
+              ],
+              "exit_code": 0,
+              "seconds": 697.1
+            }
+          ],
+          "not_run": [],
+          "tests": {
+            "arguments": [
+              "--population-summary=/tmp/tmp6qh0eye9/populations.json"
+            ],
+            "markexpr": "not windows and not network",
+            "keywordexpr": "",
+            "exit_status": 0,
+            "rule": "primary population by test file directory (tests/populations.py)",
+            "totals": {
+              "passed": 1142,
+              "failed": 0,
+              "error": 0,
+              "skipped": 0,
+              "xfailed": 0,
+              "xpassed": 0,
+              "deselected": 16,
+              "total": 1158
+            },
+            "populations": {
+              "product": {
+                "passed": 554,
+                "failed": 0,
+                "error": 0,
+                "skipped": 0,
+                "xfailed": 0,
+                "xpassed": 0,
+                "deselected": 15,
+                "total": 569
+              },
+              "verifiers": {
+                "passed": 117,
+                "failed": 0,
+                "error": 0,
+                "skipped": 0,
+                "xfailed": 0,
+                "xpassed": 0,
+                "deselected": 0,
+                "total": 117
+              },
+              "governance": {
+                "passed": 201,
+                "failed": 0,
+                "error": 0,
+                "skipped": 0,
+                "xfailed": 0,
+                "xpassed": 0,
+                "deselected": 0,
+                "total": 201
+              },
+              "documentation": {
+                "passed": 222,
+                "failed": 0,
+                "error": 0,
+                "skipped": 0,
+                "xfailed": 0,
+                "xpassed": 0,
+                "deselected": 1,
+                "total": 223
+              },
+              "tools": {
+                "passed": 24,
+                "failed": 0,
+                "error": 0,
+                "skipped": 0,
+                "xfailed": 0,
+                "xpassed": 0,
+                "deselected": 0,
+                "total": 24
+              },
+              "test-infrastructure": {
+                "passed": 24,
+                "failed": 0,
+                "error": 0,
+                "skipped": 0,
+                "xfailed": 0,
+                "xpassed": 0,
+                "deselected": 0,
+                "total": 24
+              }
+            },
+            "areas": {
+              "command_line": {
+                "passed": 90,
+                "failed": 0,
+                "error": 0,
+                "skipped": 0,
+                "xfailed": 0,
+                "xpassed": 0,
+                "deselected": 1,
+                "total": 91
+              },
+              "configuration": {
+                "passed": 15,
+                "failed": 0,
+                "error": 0,
+                "skipped": 0,
+                "xfailed": 0,
+                "xpassed": 0,
+                "deselected": 0,
+                "total": 15
+              },
+              "dependency_rules": {
+                "passed": 5,
+                "failed": 0,
+                "error": 0,
+                "skipped": 0,
+                "xfailed": 0,
+                "xpassed": 0,
+                "deselected": 0,
+                "total": 5
+              },
+              "diagnostics": {
+                "passed": 8,
+                "failed": 0,
+                "error": 0,
+                "skipped": 0,
+                "xfailed": 0,
+                "xpassed": 0,
+                "deselected": 0,
+                "total": 8
+              },
+              "documentation": {
+                "passed": 21,
+                "failed": 0,
+                "error": 0,
+                "skipped": 0,
+                "xfailed": 0,
+                "xpassed": 0,
+                "deselected": 0,
+                "total": 21
+              },
+              "ffmpeg_discovery": {
+                "passed": 21,
+                "failed": 0,
+                "error": 0,
+                "skipped": 0,
+                "xfailed": 0,
+                "xpassed": 0,
+                "deselected": 4,
+                "total": 25
+              },
+              "job_queue": {
+                "passed": 83,
+                "failed": 0,
+                "error": 0,
+                "skipped": 0,
+                "xfailed": 0,
+                "xpassed": 0,
+                "deselected": 0,
+                "total": 83
+              },
+              "job_storage": {
+                "passed": 52,
+                "failed": 0,
+                "error": 0,
+                "skipped": 0,
+                "xfailed": 0,
+                "xpassed": 0,
+                "deselected": 0,
+                "total": 52
+              },
+              "jobs": {
+                "passed": 152,
+                "failed": 0,
+                "error": 0,
+                "skipped": 0,
+                "xfailed": 0,
+                "xpassed": 0,
+                "deselected": 0,
+                "total": 152
+              },
+              "media_extraction": {
+                "passed": 108,
+                "failed": 0,
+                "error": 0,
+                "skipped": 0,
+                "xfailed": 0,
+                "xpassed": 0,
+                "deselected": 6,
+                "total": 114
+              },
+              "scripts": {
+                "passed": 17,
+                "failed": 0,
+                "error": 0,
+                "skipped": 0,
+                "xfailed": 0,
+                "xpassed": 0,
+                "deselected": 0,
+                "total": 17
+              },
+              "tests": {
+                "passed": 24,
+                "failed": 0,
+                "error": 0,
+                "skipped": 0,
+                "xfailed": 0,
+                "xpassed": 0,
+                "deselected": 0,
+                "total": 24
+              },
+              "tools/documentation": {
+                "passed": 201,
+                "failed": 0,
+                "error": 0,
+                "skipped": 0,
+                "xfailed": 0,
+                "xpassed": 0,
+                "deselected": 1,
+                "total": 202
+              },
+              "tools/governance": {
+                "passed": 172,
+                "failed": 0,
+                "error": 0,
+                "skipped": 0,
+                "xfailed": 0,
+                "xpassed": 0,
+                "deselected": 0,
+                "total": 172
+              },
+              "tools/repository": {
+                "passed": 29,
+                "failed": 0,
+                "error": 0,
+                "skipped": 0,
+                "xfailed": 0,
+                "xpassed": 0,
+                "deselected": 0,
+                "total": 29
+              },
+              "tools/requirements": {
+                "passed": 104,
+                "failed": 0,
+                "error": 0,
+                "skipped": 0,
+                "xfailed": 0,
+                "xpassed": 0,
+                "deselected": 0,
+                "total": 104
+              },
+              "tools/research": {
+                "passed": 7,
+                "failed": 0,
+                "error": 0,
+                "skipped": 0,
+                "xfailed": 0,
+                "xpassed": 0,
+                "deselected": 0,
+                "total": 7
+              },
+              "tools/verification": {
+                "passed": 8,
+                "failed": 0,
+                "error": 0,
+                "skipped": 0,
+                "xfailed": 0,
+                "xpassed": 0,
+                "deselected": 0,
+                "total": 8
+              },
+              "workers": {
+                "passed": 25,
+                "failed": 0,
+                "error": 0,
+                "skipped": 0,
+                "xfailed": 0,
+                "xpassed": 0,
+                "deselected": 4,
+                "total": 29
+              }
+            },
+            "deselected_by_condition": {
+              "windows": {
+                "product": 10
+              },
+              "network": {
+                "product": 5,
+                "documentation": 1
+              }
+            },
+            "dependencies": {
+              "ffmpeg": {
+                "passed": 8,
+                "failed": 0,
+                "error": 0,
+                "skipped": 0,
+                "xfailed": 0,
+                "xpassed": 0,
+                "deselected": 4,
+                "total": 12
+              }
+            }
+          },
+          "exit_code": 0
+        }
+      },
+      "population": "siete verificaciones de tools.verification.run_checks sobre el árbol extraído",
+      "command": "python -m tools.verification.run_checks --record <salida>",
+      "note": "Árbol extraído con git archive e indexado en un repositorio temporal sin commits: el registro no da commit ni rama del repositorio medido"
+    }
+  }
+}

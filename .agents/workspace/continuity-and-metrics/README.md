@@ -6,7 +6,7 @@ coordinación.
 
 Los productos de trabajo viven en el
 [plan de continuidad](../../../doc/project-management/continuity-plan.rst),
-§16.2 a §16.5 (cobertura de los 75 grupos, métricas, frontera y preparación
+§16.2 a §16.6 (cobertura de los 59 grupos, métricas, frontera y preparación
 para la 1.5.0). Esta carpeta conserva el encargo, el medio de reproducción de
 las métricas, sus resultados y los hallazgos.
 
