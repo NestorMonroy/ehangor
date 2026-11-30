@@ -1,0 +1,42 @@
+{
+  "activity": "obligations-reconciliation",
+  "kind": "findings",
+  "title": "Registro de las obligaciones de la 1.4.3 en la matriz de cumplimiento",
+  "objective": "Registrar las obligaciones I143-* de la instrucción 1.4.3 en doc/project-management/compliance-matrix.rst con el método, los estados y las clases de la matriz, con evidencia comprobada sobre 37adc62 y sin inventarla.",
+  "role": "requirements; qa",
+  "git": {
+    "base_branch": "process/agent-development-reconciliation",
+    "base_commit": "37adc62",
+    "branch": "ws/obligations-reconciliation",
+    "worktree": "/tmp/w143-oblig"
+  },
+  "scope": {
+    "write_scope": [
+      ".agents/workspace/obligations-reconciliation/**",
+      "doc/project-management/compliance-matrix.rst (delegación exclusiva)"
+    ]
+  },
+  "provenance": {
+    "instruction": "1.4.3 (§1–§232)",
+    "execution": "RUN-1.4.3",
+    "source_text": "Texto de la instrucción 1.4.3 entregado por el Responsable (4512 líneas, 232 apartados con encabezado '## N.')",
+    "date": "2026-11-30"
+  },
+  "artifacts": [],
+  "evidence": [],
+  "reproduction": [
+    "uv run python -m tools.governance.check_compliance",
+    "git log --first-parent --oneline 5d15513..37adc62"
+  ],
+  "limitations": [],
+  "target_authorities": [
+    "doc/project-management/compliance-matrix.rst"
+  ],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "branch": "ws/obligations-reconciliation",
+    "commit": null
+  },
+  "recovery": "Leer assignment.md y la sección «Frontera» de findings/progress.md; git log de ws/obligations-reconciliation.",
+  "disposition": "PENDING_INTEGRATION"
+}
