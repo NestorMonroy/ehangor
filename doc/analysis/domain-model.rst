@@ -5,7 +5,7 @@ Modelo conceptual del dominio
 =============================
 
 :Responsabilidad: los conceptos del dominio de ehangor —qué representan, qué responsabilidad tienen, cómo se relacionan, qué los restringe y qué necesidades explican—, sin atributos técnicos, tipos, tablas ni clases de implementación. El significado de cada término lo fija el :ref:`diccionario del dominio <analysis-domain-dictionary>`; los cambios de estado, los :ref:`modelos de comportamiento <analysis-behavior-models>`.
-:Estado: nuevo en la instrucción ehangor 1.0.0 (§42); **reconstruido en la 1.4.0** (§75 a §87) con la técnica de modelado de conceptos (BABOK v3, 10.11) a partir de la visión 2.0, las necesidades, los procesos, las capacidades, las reglas, los casos de uso, el producto actual y las referencias. Cada concepto tiene contrato y estado de cualificación; los candidatos de la 1.4.0 (§77) se evalúan uno a uno; el diagrama Mermaid se sustituye por tres vistas en PlantUML. Nada de lo nuevo está aprobado: los conceptos cualificados lo están por la evidencia que citan, no por una decisión del Responsable sobre este modelo. **Revisado en la 1.4.1** (§111 a §116 y dimensión conceptual del §42) con los análisis de :doc:`VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>`, :doc:`reproducción multimedia </knowledge-base/research/multimedia-playback-analysis>`, :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>` y :doc:`cualificación de inferencia </knowledge-base/research/inference-qualification-analysis>`, los hallazgos aún no integrados de inferencia en dispositivo, multiplataforma y análisis funcional, y el código de ``ehangor/`` en ``c933494``: se evalúan los 33 candidatos del §112 y los 15 productos del §42 (§2.5 a §2.10), se añaden tres conceptos candidatos (DC-26 a DC-28), seis relaciones y tres invariantes candidatas, y las preguntas Q9 a Q17; ningún concepto existente se elimina y ninguna pregunta Q1 a Q8 se da por resuelta (§10). **Revisado en la 1.4.2** (§127 a §132 y faceta funcional del §85 y el §86): segmentaciones con y sin identidad, criterio entre revisión, versión de modelo y nueva ejecución, perspectiva del destino de ejecución, evidencia de la entidad ``Task`` de SmolChat-Android frente a *Workflow* y *Attempt* (§2.11 a §2.15), preparación de Q9 a Q17, nueva Q18 y síntesis para D141-08 (§9.1, §9.2); ningún concepto, relación ni invariante nuevos; Q11 y Q13 resueltas solo en parte por decisiones vigentes (§11). **Revisado en la 1.4.3** (Parte XIX, §101 a §104, §107, §116 a §119 y §123; §12): población verificada, perspectiva de siete valores de los conceptos del §158, contraste de conceptos con tecnologías (formulaciones T-01 a T-05), proyecto, colección y biblioteca como entidad o proyección, productos de información con importación, escenario de revisión de un segmento, estados por perspectiva y Q1 a Q18 con restricciones fundamentadas; nueva Q19; ningún concepto, relación ni invariante nuevos ni cambiados de estado.
+:Estado: nuevo en la instrucción ehangor 1.0.0 (§42); **reconstruido en la 1.4.0** (§75 a §87) con la técnica de modelado de conceptos (BABOK v3, 10.11) a partir de la visión 2.0, las necesidades, los procesos, las capacidades, las reglas, los casos de uso, el producto actual y las referencias. Cada concepto tiene contrato y estado de cualificación; los candidatos de la 1.4.0 (§77) se evalúan uno a uno; el diagrama Mermaid se sustituye por tres vistas en PlantUML. Nada de lo nuevo está aprobado: los conceptos cualificados lo están por la evidencia que citan, no por una decisión del Responsable sobre este modelo. **Revisado en la 1.4.1** (§111 a §116 y dimensión conceptual del §42) con los análisis de :doc:`VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>`, :doc:`reproducción multimedia </knowledge-base/research/multimedia-playback-analysis>`, :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>` y :doc:`cualificación de inferencia </knowledge-base/research/inference-qualification-analysis>`, los hallazgos aún no integrados de inferencia en dispositivo, multiplataforma y análisis funcional, y el código de ``ehangor/`` en ``c933494``: se evalúan los 33 candidatos del §112 y los 15 productos del §42 (§2.5 a §2.10), se añaden tres conceptos candidatos (DC-26 a DC-28), seis relaciones y tres invariantes candidatas, y las preguntas Q9 a Q17; ningún concepto existente se elimina y ninguna pregunta Q1 a Q8 se da por resuelta (§10). **Revisado en la 1.4.2** (§127 a §132 y faceta funcional del §85 y el §86): segmentaciones con y sin identidad, criterio entre revisión, versión de modelo y nueva ejecución, perspectiva del destino de ejecución, evidencia de la entidad ``Task`` de SmolChat-Android frente a *Workflow* y *Attempt* (§2.11 a §2.15), preparación de Q9 a Q17, nueva Q18 y síntesis para D141-08 (§9.1, §9.2); ningún concepto, relación ni invariante nuevos; Q11 y Q13 resueltas solo en parte por decisiones vigentes (§11). **Revisado en la 1.4.3** (Parte XIX, §101 a §104, §107, §116 a §119 y §123; §12): población verificada, perspectiva de siete valores de los conceptos del §158, contraste de conceptos con tecnologías (formulaciones T-01 a T-05), proyecto, colección y biblioteca como entidad o proyección, productos de información con importación, escenario de revisión de un segmento, estados por perspectiva y Q1 a Q18 con restricciones fundamentadas; nuevas Q19 (escenario del §164) y Q20 y Q21 (escenarios del usuario y propuestas de ``stakeholder-reconciliation``, §9); ningún concepto, relación ni invariante nuevos ni cambiados de estado.
 
 ----
 
@@ -3067,7 +3067,7 @@ La 1.4.2 (§127 a §132) precisa contratos y prepara decisiones; no hace crecer 
 12. Reconciliación de la 1.4.3: dominio con independencia tecnológica
 ---------------------------------------------------------------------
 
-Instrucción ehangor 1.4.3, Parte XIX (§157 a §164), §101 a §104, §107, §116 a §119 y §123. La 1.4.3 no hace crecer el modelo por cuota (§157, §116): verifica la población, precisa la perspectiva de los conceptos del §158, contrasta conceptos con tecnologías, reexamina organización, trabajo y productos de información, recorre el escenario de revisión de un segmento y las perspectivas de estado, y revisa Q1 a Q18. **Ningún concepto cambia de estado, no se añade ningún concepto, relación ni invariante, y ninguna pregunta se da por resuelta.** Se añade una pregunta (Q19) que nace del escenario del §164. Etiquetas de evidencia de la :doc:`coordinación de agentes </project-management/agent-coordination>`: *Inspeccionado* (autoridad y apartado citados), *inferencia del análisis* (marcada).
+Instrucción ehangor 1.4.3, Parte XIX (§157 a §164), §101 a §104, §107, §116 a §119 y §123. La 1.4.3 no hace crecer el modelo por cuota (§157, §116): verifica la población, precisa la perspectiva de los conceptos del §158, contrasta conceptos con tecnologías, reexamina organización, trabajo y productos de información, recorre el escenario de revisión de un segmento y las perspectivas de estado, y revisa Q1 a Q18. **Ningún concepto cambia de estado, no se añade ningún concepto, relación ni invariante, y ninguna pregunta se da por resuelta.** Se añaden tres preguntas: Q19, que nace del escenario del §164, y Q20 y Q21, que proceden de los escenarios del usuario (:ref:`procesos, §5.3 <analysis-processes-53-organizacion-desde-la-perspectiva-del-usuario>`) y de las propuestas de ``stakeholder-reconciliation`` (§9). Etiquetas de evidencia de la :doc:`coordinación de agentes </project-management/agent-coordination>`: *Inspeccionado* (autoridad y apartado citados), *inferencia del análisis* (marcada).
 
 .. _analysis-domain-model-121-poblacion-verificada:
 
@@ -3103,7 +3103,7 @@ Recuento sobre el texto de este documento en la rama de la 1.4.3 (filas de las t
    * - Preguntas
      - Q1 a Q18
      - 18 al empezar la 1.4.3 (Q11 y Q13 resueltas en parte)
-     - Coincide; el texto efectivo de cada una se comprueba en el §12.10. La 1.4.3 añade Q19 (§12.8)
+     - Coincide; el texto efectivo de cada una se comprueba en el §12.10. La 1.4.3 añade Q19 (§12.8), Q20 y Q21 (§9)
    * - Ambigüedades
      - —
      - 19 (A-01 a A-19; 3 abiertas: A-04, A-05, A-13)
@@ -3113,7 +3113,7 @@ Recuento sobre el texto de este documento en la rama de la 1.4.3 (filas de las t
      - 4 con diagrama (job, resultado, pausa de la cola, acceso comercial); el inventario del :ref:`comportamiento, §1.8 <analysis-behavior-models-1-modelos-de-estados>` lista además el ciclo ampliado y la suscripción sin diagrama
      - Sin cambio (§12.9)
 
-**La población no se considera cerrada** (§157): Q1 a Q19 y los candidatos DC-21 a DC-28 siguen pendientes de decisión.
+**La población no se considera cerrada** (§157): Q1 a Q21 y los candidatos DC-21 a DC-28 siguen pendientes de decisión.
 
 .. _analysis-domain-model-122-perspectiva-de-los-conceptos:
 
@@ -3626,7 +3626,7 @@ Contraste de las siete perspectivas del §107 con las :ref:`dimensiones de estad
 
 .. _analysis-domain-model-1210-preguntas-q1-a-q19:
 
-12.10 Preguntas Q1 a Q19 (§163)
+12.10 Preguntas Q1 a Q21 (§163)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 **Formulación efectiva.** El texto de Q1 a Q18 de la tabla del §9 se comparó con el del §9.1 y con la síntesis del §9.2: coincide literalmente para Q9 a Q18 (Inspeccionado). D141-08 en el :ref:`plan de continuidad, §14.2 <project-management-continuity-plan-14-2-decisiones-del-responsable>` aún dice «Q9 a Q17»; el §15.1 ya incluye Q18. Ninguna pregunta se responde aquí: la columna «Estado tras la 1.4.3» indica si la 1.4.3 aporta una restricción fundamentada, nunca una respuesta.
@@ -3687,6 +3687,14 @@ Contraste de las siete perspectivas del §107 con las :ref:`dimensiones de estad
      - —
      - Abierta (nueva)
      - §12.8
+   * - Q20
+     - —
+     - Abierta (nueva)
+     - §9; escenario ES-15 (:ref:`procesos, §5.3 <analysis-processes-53-organizacion-desde-la-perspectiva-del-usuario>`)
+   * - Q21
+     - —
+     - Abierta (nueva)
+     - §9; escenarios ES-11 y ES-18; hipótesis sin fuente declarada
 
 .. _analysis-domain-model-1211-poblaciones:
 
@@ -3723,8 +3731,8 @@ Contraste de las siete perspectivas del §107 con las :ref:`dimensiones de estad
      - Sin cambio (§12.9)
    * - Preguntas del modelo
      - 18 (Q11 y Q13 resueltas en parte)
-     - 19 (Q11 y Q13 resueltas en parte; Q9, Q11 y Q13 restringidas)
-     - Q19 nueva (§12.8); ninguna se cierra
+     - 21 (Q11 y Q13 resueltas en parte; Q9, Q11 y Q13 restringidas)
+     - Q19 nueva (§12.8); Q20 y Q21 nuevas (§9); ninguna se cierra
    * - Formulaciones atadas a una realización
      - — (no inventariadas)
      - 5 (T-01 a T-05)
