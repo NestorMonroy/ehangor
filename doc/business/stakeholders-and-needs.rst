@@ -206,7 +206,7 @@ Distinciones de la instrucción 1.4.3, §54. «—» indica ausencia comprobada 
      - Privacidad de su SDK (R-41) si se elige
      - Ninguna
 
-**Conteo por clase de evidencia (8 interesados):** existencia comprobada con evidencia directa, 3 (SH-02, SH-05, SH-06); clase con efectos observados y evidencia indirecta, 1 (SH-07); rol desempeñado por un interesado ya catalogado, 2 (SH-03, SH-04); categoría declarada sin persona comprobada, 1 (SH-01); candidato condicionado a una decisión, 1 (SH-08). Participación efectiva: solo SH-02, también en sus roles SH-03 y SH-04.
+**Conteo por clase de evidencia (8 entradas del catálogo: 6 interesados y 2 roles):** existencia comprobada con evidencia directa, 3 (SH-02, SH-05, SH-06); clase con efectos observados y evidencia indirecta, 1 (SH-07); categoría declarada sin persona comprobada, 1 (SH-01); candidato condicionado a una decisión, 1 (SH-08). Aparte, sin contarse como interesados: rol desempeñado por un interesado ya catalogado, 2 (SH-03 y SH-04, roles de SH-02); conservan su identificador. Participación efectiva: solo SH-02, también en sus roles SH-03 y SH-04.
 
 .. _business-stakeholders-and-needs-22-categorias-evaluadas:
 
@@ -527,7 +527,7 @@ Instrucción 1.4.3, §56. Una dirección expresamente declarada por el Responsab
      - No demostrada como preferencia de usuarios externos
      - Una norma legal aplicable: no está analizada (§7)
 
-**Elementos de la dirección de la 1.4.3 (§2) sin necesidad registrada.** La *importación de contenido existente* (también «obtener o incorporar» en 1.4.1, §4, paso 1) y la *interoperabilidad* (canal Programa cliente, SUP-I01) no tienen ``NEED`` propio: la primera figuraba como investigación pendiente «sin necesidad registrada» y ahora es dirección declarada; la segunda solo tiene el perfil hipotético P-E. Se proponen como candidatas a la coordinación, que reserva los identificadores (hallazgos de la actividad, ``findings/proposals.md``); aquí no se crea ningún ``NEED``. La *continuidad de trabajos* y la *preservación de resultados* las atienden NEED-02 y BR-54; la *reutilización*, NEED-04 y NEED-05.
+**Elementos de la dirección de la 1.4.3 (§2) sin necesidad registrada.** La *importación de contenido existente* (también «obtener o incorporar» en 1.4.1, §4, paso 1) y la *interoperabilidad* (canal Programa cliente, SUP-I01) no tienen ``NEED`` propio: la primera figuraba como investigación pendiente «sin necesidad registrada»; la 1.4.3, §2, la enumera entre las capacidades que representan la dirección como población de análisis, no como funcionalidad aprobada, e incorporarla a la dirección registrada en la :ref:`visión, §8 <product-vision-4-capacidades-del-producto>` es decisión pendiente del Responsable; la segunda solo tiene el perfil hipotético P-E. Se proponen como candidatas a la coordinación, que reserva los identificadores (hallazgos de la actividad, ``findings/proposals.md``); aquí no se crea ningún ``NEED``. La *continuidad de trabajos* y la *preservación de resultados* las atienden NEED-02 y BR-54; la *reutilización*, NEED-04 y NEED-05.
 
 .. _business-stakeholders-and-needs-5-oportunidades:
 

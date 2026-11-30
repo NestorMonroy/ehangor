@@ -700,7 +700,9 @@ Ningún diagrama se mueve a ``_static/`` por ser un diagrama: un modelo conserva
 12. Glosario (1.1.1, §49)
 -------------------------
 
-**Autoridad actual:** ``architecture/00-vocabulary.md``, declarado diccionario canónico (una palabra por concepto). El :doc:`modelo conceptual </analysis/domain-model>` remite a él y no define de nuevo. Las 22 entradas de ``references/clean-code-guidelines/glossary/`` son material de terceros y no forman parte del vocabulario propio.
+**Autoridad vigente (reclasificación, instrucción 1.4.3, §140):** el significado de los términos del dominio lo fija el :ref:`diccionario del dominio <analysis-domain-dictionary>` (desde la 1.4.0, §88); el :doc:`vocabulario de diseño </architecture/design-vocabulary>` conserva los identificadores, los términos técnicos y del método y los de la realización heredada, y no sustituye al diccionario del dominio. El texto siguiente es el de la 1.1.1 y se conserva como antecedente.
+
+**Autoridad declarada en la 1.1.1 (antecedente):** ``architecture/00-vocabulary.md``, declarado diccionario canónico (una palabra por concepto). El :doc:`modelo conceptual </analysis/domain-model>` remite a él y no define de nuevo. Las 22 entradas de ``references/clean-code-guidelines/glossary/`` son material de terceros y no forman parte del vocabulario propio.
 
 .. list-table::
    :header-rows: 1

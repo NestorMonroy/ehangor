@@ -53,7 +53,7 @@
     {
       "path": "findings/adr-audit.md",
       "role": "finding",
-      "sha256": "cbafb6d3a842caea4bedf05c3d9839e611c21e683e4132b309ab4dac242ec15c"
+      "sha256": "f3658c309740070e5b320272cb29e3bcd80ba3d6249cdb2fa8d720c334110ec2"
     },
     {
       "path": "findings/apple-distribution-clause.md",
@@ -132,7 +132,8 @@
       "R-A1",
       "R-A2",
       "R-A3",
-      "R-A4"
+      "R-A4",
+      "R-A5"
     ]
   }
 }

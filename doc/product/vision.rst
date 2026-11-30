@@ -152,7 +152,7 @@ La agrupación de esos casos de uso en capacidades, con su estado (documentada, 
 
 **Dirección del producto:** obtener, conservar, organizar, procesar, transformar y aprovechar contenido multimedia y la información derivada. Las capacidades que la dirección contempla —obtención, reproducción, organización, transcripción, subtitulado, traducción, resumen, generación de voz, doblaje y otras transformaciones— son **candidatas** salvo las que ya tienen un caso de uso aceptado; la dirección no las convierte en requisitos aprobados.
 
-**Nota de estado (1.4.3).** La instrucción 1.4.3 (§2) reitera esta dirección como población de análisis e incluye la importación de contenido existente y la interoperabilidad, que no tienen necesidad registrada (:ref:`interesados y necesidades, §4.1 <business-stakeholders-and-needs-41-direcciones-declaradas-y-validacion-externa>`). La importación no figura en la enumeración anterior; la interoperabilidad figura en el principio 5 (§10). Incorporar la importación a la enumeración cambia la dirección y queda para el Responsable.
+**Nota de estado (1.4.3).** La instrucción 1.4.3 (§2) reitera esta dirección como población de análisis e incluye la importación de contenido existente y la interoperabilidad, que no tienen necesidad registrada (:ref:`interesados y necesidades, §4.1 <business-stakeholders-and-needs-41-direcciones-declaradas-y-validacion-externa>`). La importación no figura en la enumeración anterior; la interoperabilidad figura en el principio 5 (§10). Incorporar la importación a la enumeración de esta visión es decisión pendiente del Responsable; la 1.4.3, §2, la enumera como dirección y población de análisis, no como funcionalidad aprobada.
 
 .. _product-vision-9-limites:
 

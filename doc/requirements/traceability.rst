@@ -2511,7 +2511,7 @@ El inventario completo, con texto afectado, perspectiva, tecnología, clase y tr
      - Implementación
      - Refinamiento en la 1.5.0
    * - Servidor como condición universal de doblaje
-     - **Ninguna autoridad lo establece** (comprobado); D-28 lo niega expresamente
+     - **Ninguna autoridad lo establece** (comprobado). D-28 no lo establece: dice que no todas las funciones necesitan servicios externos y deja abiertas las modalidades local, remota, del proveedor del Usuario e híbrida; no dice nada del doblaje en particular. :doc:`ADR-0032 </architecture/decisions/adr-0032-reusable-engine-and-platform-capabilities>`, decisión 7 («No se construye un servidor»), se formuló para la ejecución del motor; su alcance frente al procesamiento es la decisión reservada R-A5, sin resolver
      - —
      - —; registro explícito en el :doc:`plan de continuidad </project-management/continuity-plan>`, §16.1
 
@@ -2604,7 +2604,7 @@ La reconciliación semántica de la 1.5.0 parte, en este orden, de las autoridad
      - La entrada de P5 dice «resultados descargados» y excluye lo importado (propuesta a la autoridad de procesos en los hallazgos de la actividad)
    * - 5. Dominio
      - Modelo conceptual y diccionario
-     - 28 conceptos, 39 relaciones, 16 invariantes, Q1 a Q19 (§12 del modelo)
+     - 28 conceptos, 39 relaciones, 16 invariantes, Q1 a Q21 (§12 del modelo)
      - Q9, Q11 (resto), Q13 (resto), Q18 y Q19 antes de reconciliar UC-33 a UC-40; T-01 a T-05 y DV-18
    * - 6. Comportamientos
      - UC, FR, BR

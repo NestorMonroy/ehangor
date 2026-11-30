@@ -87,8 +87,8 @@ La instrucción (§19) lista quince actividades que recorren los cinco segmentos
      - Existente en el diseño; conceptual nuevo
    * - \5. Diccionario del modelo
      - Necesidades
-     - :doc:`Vocabulario </architecture/design-vocabulary>`, declarado diccionario canónico
-     - Existente
+     - :ref:`Diccionario del dominio <analysis-domain-dictionary>` (significado de los términos, desde la 1.4.0); el :doc:`vocabulario de diseño </architecture/design-vocabulary>` conserva los identificadores y los términos de la realización y no lo sustituye (1.4.3, §140)
+     - Existente. Hasta la 1.4.3 esta fila declaraba el vocabulario «diccionario canónico»
    * - \6. Necesidades del sistema
      - Necesidades
      - :doc:`Análisis de requisitos </requirements/requirements-analysis>`, §1 y §4

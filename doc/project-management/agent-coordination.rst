@@ -346,7 +346,7 @@ Complementa las nociones de :ref:`actores, §3 <analysis-actors-3-interesado-act
      - Responsable, Evaluador y Agente de implementación actúan sobre el proyecto, no sobre el producto; de ellos solo el Evaluador es actor, y lo es del sistema de validación, no de ``ehangor`` (:ref:`actores, §2 <analysis-actors-2-actores-del-proceso-de-desarrollo-y-validacion>`). Un agente no es actor del producto
    * - Project Role
      - Responsabilidad dentro del desarrollo
-     - Los roles del :ref:`gobierno, §2 <project-management-governance-2-roles-y-autoridades>` y los tres de ADR-0023 (Responsable del proyecto, Agente de implementación, Evaluador en Windows)
+     - Los nueve roles del :ref:`gobierno, §2 <project-management-governance-2-roles-y-autoridades>`, como en :ref:`actores, §3.1 <analysis-actors-31-modelo-del-producto-y-modelo-del-desarrollo>`. Responsable del proyecto, Agente de implementación y Evaluador en Windows, que ADR-0023 llama «roles», figuran en el gobierno como quienes asumen esos roles; su noción está en :ref:`actores, §2 <analysis-actors-2-actores-del-proceso-de-desarrollo-y-validacion>`. La lectura de ADR-0023 está pendiente del Responsable (actores, §3.1)
    * - Agent Role
      - Responsabilidad operativa delegable a un agente
      - Los archivos de ``.agents/roles/`` (§16); subdividen lo que el gobierno atribuye al Agente de implementación y a la coordinación del ejecutor
