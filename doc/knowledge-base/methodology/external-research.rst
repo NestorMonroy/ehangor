@@ -5,7 +5,7 @@ Metodología de investigación externa
 ====================================
 
 :Responsabilidad: decir cómo se investigan productos, repositorios, bibliotecas, plataformas, estándares, metodologías, documentación y comportamientos externos a ehangor, y cómo su resultado se convierte en conocimiento cualificado sin cambiar por sí solo el alcance del producto.
-:Estado: establecida en la instrucción ehangor 1.1.0 (§31 a §36 y §45), el 2026-11-27; ampliada en la 1.2.0 (§19, §20, §22 y §23) con la naturaleza común de las referencias (§9), el proceso de incorporación de conocimiento (§10), los requisitos de independencia (§11) y los pasos de licencia y procedencia (§12); corregida en la 1.3.0 (§38, §39 y §45) con la disposición vigente de reutilización (§10 y §12), conservando los antecedentes. Es una metodología **propuesta y aplicada a casos reales** (§7 y, desde la 1.2.0, el detector de ``toctree`` del §10), no una metodología cualificada por uso repetido.
+:Estado: establecida en la instrucción ehangor 1.1.0 (§31 a §36 y §45), el 2026-11-27; ampliada en la 1.2.0 (§19, §20, §22 y §23) con la naturaleza común de las referencias (§9), el proceso de incorporación de conocimiento (§10), los requisitos de independencia (§11) y los pasos de licencia y procedencia (§12); corregida en la 1.3.0 (§38, §39 y §45) con la disposición vigente de reutilización (§10 y §12), conservando los antecedentes. Ampliada en la 1.4.3 (§126 y §127) con la ingeniería inversa y la ingeniería directa (§14), que alcanzan también a la implementación propia heredada. Es una metodología **propuesta y aplicada a casos reales** (§7 y, desde la 1.2.0, el detector de ``toctree`` del §10), no una metodología cualificada por uso repetido.
 :Autoridad: gobierna los documentos de ``knowledge-base/research/`` y las búsquedas de ``quality/experiments/``. No aprueba requisitos, decisiones ni riesgos: esos siguen sus propios catálogos.
 
 1. Principio
@@ -613,3 +613,21 @@ No se trasladan indiscriminadamente materiales bibliográficos protegidos: los t
 - La clasificación de los tipos del §2 es manual; no hay un verificador que la compruebe.
 - No sustituye la revisión semántica: un patrón bien buscado puede no capturar el fenómeno.
 - El proceso de incorporación (§10) se ha aplicado de punta a punta a un solo mecanismo; los requisitos de independencia (§11) se comprueban con una búsqueda y con las pruebas, no con un verificador automático.
+
+.. _knowledge-base-methodology-external-research-reverse-and-forward-engineering:
+
+14. Ingeniería inversa e ingeniería directa (1.4.3, §126 y §127)
+----------------------------------------------------------------
+
+El procedimiento de los §3 a §5 se aplica también al código propio heredado: la implementación existente de ehangor es una realización histórica (instrucción 1.4.3, §3) y se investiga con la misma cualificación que una referencia externa.
+
+**Ingeniería inversa** (del código al conocimiento). Del código existente se recuperan comportamientos, contratos, dependencias, arquitectura, restricciones, evidencia y decisiones históricas. Ese conocimiento:
+
+- se clasifica como **conocimiento de la solución examinada**, con su ubicación (ruta y línea, commit) y su nivel de evidencia;
+- no se convierte por sí solo en requisito universal: un comportamiento implementado es evidencia de lo que la solución hace, no de lo que el producto debe hacer;
+- puede revelar divergencias con el dominio, que se registran como tales (ejemplo: el :doc:`modelo conceptual </analysis/domain-model>` registra que el código clasifica como fallo lo que el dominio trata como condición que aplaza);
+- corresponde a BABOK v3, 6.1 (analizar el estado actual).
+
+**Ingeniería directa** (de la necesidad a la realización). Parte de la visión, las necesidades, los objetivos, los procesos, el dominio, los casos de uso y las restricciones, y evalúa después las realizaciones posibles (BABOK v3, 7.5, definir opciones de diseño).
+
+**Relación entre ambas.** El conocimiento recuperado por ingeniería inversa se relaciona con las necesidades vigentes, no al revés: para cada elemento recuperado se pregunta qué necesidad realiza y si sigue vigente. La disposición del elemento (conservar, adaptar, sustituir, retirar) se decide con los diez criterios de la instrucción 1.4.3, §3 (visión, necesidades, objetivos, dominio, comportamientos requeridos, restricciones, viabilidad, riesgos, calidad y valor), no por su existencia. Los niveles de abstracción y los ejemplos de separación están en el :ref:`modelo de productos de trabajo, §28 <knowledge-base-methodology-work-product-model-abstraction-levels>`.
