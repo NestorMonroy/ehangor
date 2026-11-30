@@ -4,7 +4,7 @@
 Gobierno del proyecto
 =====================
 
-:Versión: 1.1 (instrucción ehangor 1.4.3, §4, §5 y §92, 2026-11-30: enfoque de desarrollo y adaptación al desarrollo mediante agentes, §10; marcos por responsabilidad, §1). 1.0 (instrucción 2.6.0, 2026-11-26).
+:Versión: 1.1 (instrucción ehangor 1.4.3, §4, §5 y §92, 2026-11-30: enfoque de desarrollo y adaptación al desarrollo mediante agentes, §10; marcos por responsabilidad, §1; relación de los *Agent Roles* con los roles del §2 y riesgos R-59 a R-62 del desarrollo mediante agentes, integrados desde las propuestas de los frentes de la 1.4.3). 1.0 (instrucción 2.6.0, 2026-11-26).
 :Fecha: 2026-11-26; actualizado el 2026-11-30
 :Revisión: al cerrar cada iteración y ante cada cambio de línea base.
 :Estado: vigente. Describe cómo se gobierna el trabajo; no autoriza E3 ni ninguna implementación. Lo añadido en la 1.1 es la adaptación que dispone la instrucción 1.4.3; su redacción es propuesta del agente de análisis pendiente de revisión del Responsable.
@@ -111,6 +111,8 @@ Los roles son responsabilidades, no personas ni herramientas (:doc:`ADR-0023 </a
    * - Calidad y aceptación
      - Criterios de terminado, comprobaciones, aceptación de iteraciones
      - Responsable (acepta); Agente (ejecuta las comprobaciones locales)
+
+Los *Agent Roles* de ``.agents/roles/`` subdividen, para delegar trabajo entre agentes, lo que esta tabla atribuye al Agente de implementación y a la coordinación del ejecutor; no son roles de proyecto ni asumen decisiones reservadas (:ref:`coordinación de agentes, §16 <project-management-agent-coordination-16-catalogo-de-agent-roles>`).
 
 **Decisiones reservadas al Responsable:** aprobar o retirar casos de uso, reglas y requisitos; aceptar ADR; autorizar una iteración o una implementación; cambiar una línea base; toda decisión comercial (precio, modalidad de pago, anuncios, canales); integrar en ``main`` cuando la instrucción no delega esa integración. El Agente nunca convierte una propuesta, una hipótesis o una deducción en una restricción.
 
@@ -824,7 +826,7 @@ La fila del registro no basta: cada disposición significativa conserva su orige
      - ``.agents/context/common.md``; ``.agents/workspace/``
    * - Identify Risks y Monitor Risks (Riesgo)
      - Riesgos propios del desarrollo mediante agentes: afirmaciones no sustentadas, conflictos de escritura entre frentes paralelos, pérdida de contexto o de trabajo al interrumpirse un agente, verificación aparente sin evidencia discriminante
-     - :doc:`Lista de riesgos </project-management/risk-list>` (propuesta de la 1.4.3); coordinación de agentes, §7 y §8
+     - :doc:`Lista de riesgos </project-management/risk-list>`, R-59 a R-62 (registrados en la 1.4.3); coordinación de agentes, §5, §7 y §8
    * - Assess and Implement Changes
      - Un agente nunca aprueba un cambio: entrega su propuesta con evidencia e impacto (§5)
      - Este documento, §5

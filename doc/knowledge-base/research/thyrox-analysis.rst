@@ -1183,9 +1183,9 @@ Ninguno estaba ausente ni con otro nombre. Los 17 mecanismos del §25 existen en
    * - Ubicación
      - Estado comprobado el 2026-11-30
    * - ``/tmp/thyrox``
-     - ``origin`` ``https://github.com/NestorMonroy/thyrox``; rama ``develop`` en ``59dfd02``, superficial, 0 cambios, ``git fsck --connectivity-only`` código 0. Contiene la rama remota ``feature/provider-consolidation-recovery`` en ``5bc5c6b`` con su historia hasta el injerto (9 892 commits): **el inventario la registra «sin clon»**, pero se lee con ``git show`` y ``git archive`` (propuesta de corrección en los hallazgos). ``git ls-remote``: ``develop``, la rama de recuperación y ``main`` (``9dbaba5``) sin cambios
+     - ``origin`` ``https://github.com/NestorMonroy/thyrox``; rama ``develop`` en ``59dfd02``, superficial, 0 cambios, ``git fsck --connectivity-only`` código 0. Contiene la rama remota ``feature/provider-consolidation-recovery`` en ``5bc5c6b`` con su historia hasta el injerto (9 892 commits): **el inventario la registraba «sin clon»**, pero se lee con ``git show`` y ``git archive`` (corregido en el :doc:`inventario de referencias </knowledge-base/research/reference-inventory>` en la 1.4.3, actividad ``cross-authority-reconciliation``). ``git ls-remote``: ``develop``, la rama de recuperación y ``main`` (``9dbaba5``) sin cambios
    * - ``/tmp/thyrox-dev``
-     - Sin Git. Los 7 069 blobs de ``59dfd02:{src,tests}`` están con hash idéntico; 0 ausentes, 0 distintos; solo sobran 7 ``__pycache__``. La procedencia «por fechas, inferencia» del inventario pasa a **comprobada por contenido**
+     - Sin Git. Los 7 069 blobs de ``59dfd02:{src,tests}`` están con hash idéntico; 0 ausentes, 0 distintos; solo sobran 7 ``__pycache__``. La procedencia «por fechas, inferencia» del inventario pasa a **comprobada por contenido** (corregida en el inventario en la 1.4.3; recomprobada el 2026-11-30 por la actividad ``cross-authority-reconciliation`` con el mismo resultado)
    * - ``/tmp/thyrox-pcr``
      - Sin Git. Los 7 781 blobs de ``5bc5c6b:{src,tests}``, idénticos; 22 ``__pycache__`` de más. Ni esta copia ni la anterior contienen ``.claude/``: **el workbench solo es accesible por los objetos de** ``/tmp/thyrox``
 
