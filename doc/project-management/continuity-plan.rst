@@ -2372,7 +2372,9 @@ Cada decisión D141-01 a D141-09 se reconcilia con su orientación del §187 de 
 - Ninguna modalidad se vuelve obligatoria a partir de las limitaciones de los modelos y dispositivos disponibles hoy (todas las unidades medidas son ``EXECUTABLE_NOT_QUALIFIED``; nada se ejecutó en Android, iOS ni Windows nativo, §15.2).
 - **D-28** (inferencia y costes de la IA, :ref:`análisis, §17.9 <requirements-requirements-analysis-17-consolidacion-270>`), **Q13** (modelo conceptual, §9.1 y §12.10) y las decisiones relacionadas (D-17, Q15) **siguen bajo evaluación** conforme a sus autoridades.
 
-**Actividades condicionadas (sin cambio):** las del §15.1. La reconciliación semántica de UC-33 a UC-40 en la 1.5.0 sigue condicionada a D141-01, D141-05, D141-07 y D141-08, ahora con Q19 dentro de D141-08.
+**Actividades condicionadas (sin cambio):** las del §15.1. La reconciliación semántica de UC-33 a UC-40 en la 1.5.0 sigue condicionada a D141-01, D141-05, D141-07 y D141-08, ahora con Q19 dentro de D141-08. Q20 y Q21, añadidas después al modelo conceptual por ``cross-authority-reconciliation``, no se asignan aquí a D141-08 aunque se relacionan con ella: Q20 trata de la procedencia de los resultados derivados cuando se elimina su contenido de origen y Q21 remite a Q17, que ya forma parte de D141-08. Si se incorporan a D141-08 lo decide el Responsable.
+
+**ADR-0032 y el procesamiento mediante servidor:** ADR-0032 (aceptada), decisión 7, dice «No se construye un servidor»; se formuló para la ejecución del motor y su texto no delimita si alcanza al procesamiento. La tensión con la alternativa del procesamiento mediante servidor (instrucción 1.4.3, §112 y §173; D-28) queda registrada como decisión reservada R-A5 (:ref:`auditoría de revalidación de los ADR <architecture-decisions-index-revalidation-audit>`), sin aprobar ni excluir ninguna modalidad.
 
 .. _project-management-continuity-plan-16-2-cobertura-de-los-grupos:
 

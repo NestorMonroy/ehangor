@@ -316,7 +316,7 @@ Auditoría de revalidación (instrucción 1.4.3, §144 a §152)
    * - 0032
      - Aceptada (diseño propuesto)
      - ``REVALIDATE``
-     - Fija modelo conceptual y contratos comunes; no fija código, componentes, runtime ni binario comunes en móvil. El alcance de «sin reescribir el motor» es decisión reservada
+     - Fija modelo conceptual y contratos comunes; no fija código, componentes, runtime ni binario comunes en móvil. El alcance de «sin reescribir el motor» es decisión reservada. El alcance de la decisión 7 («No se construye un servidor», formulada para la ejecución del motor) frente al procesamiento mediante servidor de la instrucción 1.4.3 (§112 y §173) y de D-28 es la decisión reservada R-A5
    * - 0033
      - Propuesta cualificada
      - ``DEFER``
@@ -360,6 +360,7 @@ Auditoría de revalidación (instrucción 1.4.3, §144 a §152)
 - **R-A2.** Si ADR-0034 se acepta con E3 tal como está, limitada a la ejecución de descargas en escritorio, o se revalida antes su alcance.
 - **R-A3.** Cómo registrar en ADR-0021 la campaña única de validación en Windows (nota o ADR nuevo).
 - **R-A4.** Si la evidencia de Windows del predecesor cuenta para el estado de ADR-0029 en ehangor y qué falta para su aceptación final.
+- **R-A5.** Si la decisión 7 de ADR-0032 («No se construye un servidor») alcanza al procesamiento (UC-33 a UC-40) o solo a la ejecución del motor de la cola; D-28 y la instrucción 1.4.3 (§112, §173) mantienen el servidor como alternativa.
 
 .. toctree::
    :hidden:
