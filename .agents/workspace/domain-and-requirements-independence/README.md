@@ -33,3 +33,14 @@ resultados de la 1.4.2 y reconcilia las decisiones D141-01 a D141-09.
   cookies, proxy, servidor) en las filas de identificadores de cada autoridad y
   lectura de cada fila encontrada. La búsqueda localiza candidatos; la clase la
   asigna la lectura (inferencia del analista, marcada).
+
+## Verificación
+
+Sobre `c04135f` con árbol limpio, `uv run python -m tools.verification.run_checks`:
+format, lint, types, architecture y requirements PASSED; docs FAILED solo porque la
+vista generada de la matriz de disposición documental queda desactualizada (sus
+columnas de referencias cuentan también las menciones de estos hallazgos y los
+enlaces nuevos). Con la vista regenerada en el árbol de trabajo
+(`tools.documentation.document_disposition --output`) los siete gates pasan
+(docs PASSED, tests 1142 passed); la vista se restauró antes del commit porque es de
+la coordinación, que la regenera al integrar.
