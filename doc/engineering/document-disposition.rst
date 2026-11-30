@@ -664,7 +664,7 @@ Archivos: **308**.
      - Índice
      - reStructuredText
      - Inventario verificado el 2026-11-27 contra los documentos del predecesor (``d40f2d1``) y …
-     - ``README.md``
+     - ``.agents/workspace/semantic-document-identity/findings/decisions-and-proposals.md``, ``README.md``
      - 5
      - 14
      - ``UPDATE``
@@ -1700,7 +1700,7 @@ Archivos: **308**.
      - Índice
      - reStructuredText
      - No declarado en la cabecera
-     - ``README.md``
+     - ``.agents/workspace/semantic-document-identity/findings/decisions-and-proposals.md``, ``README.md``
      - 4
      - 0
      - ``UPDATE``
@@ -1798,7 +1798,7 @@ Archivos: **308**.
      - Configuración
      - Python
      - No declarado en la cabecera
-     - ``pyproject.toml``, ``tests/documentation/test_documentation_build.py``, ``tests/tools/documentation/test_document_disposition.py``
+     - ``.agents/workspace/semantic-document-identity/README.md``, ``.agents/workspace/semantic-document-identity/findings/residual-occurrences.md``, ``pyproject.toml``, ``tests/documentation/test_documentation_build.py``, ``tests/tools/documentation/test_document_disposition.py``
      - 0
      - 0
      - ``UPDATE``
@@ -1826,7 +1826,7 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - Versión 1.0 sin estado de aprobación declarado en el documento
-     - ``README.md``
+     - ``.agents/workspace/semantic-document-identity/findings/residual-occurrences.md``, ``README.md``
      - 14
      - 25
      - ``MOVE``
@@ -1868,7 +1868,7 @@ Archivos: **308**.
      - Datos de una tabla generada
      - CSV
      - No declarado en la cabecera
-     - ``.agents/context/common.md``, ``tools/documentation/document_disposition.py``
+     - ``.agents/context/common.md``, ``.agents/workspace/semantic-document-identity/README.md``, ``.agents/workspace/semantic-document-identity/findings/decisions-and-proposals.md``, ``.agents/workspace/semantic-document-identity/findings/residual-occurrences.md``, ``tools/documentation/document_disposition.py``
      - 0
      - 0
      - ``MOVE``
@@ -1896,7 +1896,7 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - Propuesta normativa de la instrucción ehangor 1.1.0 (§46 a §50), 2026-11-27, completada …
-     - —
+     - ``.agents/workspace/semantic-document-identity/findings/residual-occurrences.md``
      - 7
      - 14
      - ``MOVE``
@@ -2022,7 +2022,7 @@ Archivos: **308**.
      - Índice
      - reStructuredText
      - No declarado en la cabecera
-     - ``README.md``
+     - ``.agents/workspace/semantic-document-identity/findings/decisions-and-proposals.md``, ``README.md``
      - 5
      - 34
      - ``UPDATE``
@@ -2526,7 +2526,7 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - Autoridad persistente
-     - —
+     - ``.agents/workspace/semantic-document-identity/findings/decisions-and-proposals.md``, ``.agents/workspace/semantic-document-identity/findings/residual-occurrences.md``
      - 11
      - 66
      - ``MOVE``
@@ -2750,7 +2750,7 @@ Archivos: **308**.
      - Registro histórico
      - reStructuredText
      - Registro histórico de la 1.0.0 (generador retirado en la 1.3.0)
-     - —
+     - ``.agents/workspace/semantic-document-identity/findings/residual-occurrences.md``
      - 7
      - 0
      - ``MOVE``
@@ -4276,7 +4276,7 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - Estándar propuesto
-     - —
+     - ``.agents/workspace/semantic-document-identity/README.md``, ``.agents/workspace/semantic-document-identity/findings/residual-occurrences.md``
      - 15
      - 11
      - ``MOVE``
@@ -4360,7 +4360,7 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - Estándar propuesto, establecido en la instrucción ehangor 1.2.0 (§93)
-     - ``tools/documentation/rst_reader.py``
+     - ``.agents/workspace/semantic-document-identity/findings/residual-occurrences.md``, ``tools/documentation/rst_reader.py``
      - 6
      - 7
      - ``MOVE``
