@@ -1,9 +1,10 @@
 .. _architecture-02-flows-persistence-and-operations:
 
-==================================================
-Diseño — Parte 2: flujos, persistencia y operación
-==================================================
+=========================================
+Flujos, persistencia y operación vigentes
+=========================================
 
+:Designación anterior: «Diseño — Parte 2» (título hasta la instrucción 1.4.3). Las citas «Parte 2, §N» de otros documentos, ADR y fuentes PlantUML remiten a este documento y a su sección N, cuya numeración no cambia; equivalencias en el :ref:`índice de arquitectura <architecture-index>`.
 :Estado: Borrador para revisión (versión 2: vocabulario corregido)
 :Fecha: 2026-11-22
 :Base: :doc:`vocabulario </architecture/design-vocabulary>`, :doc:`Parte 1 </architecture/current-architecture>` y :doc:`ADR-0001 a ADR-0021 </architecture/decisions/index>`

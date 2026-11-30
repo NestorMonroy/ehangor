@@ -1,9 +1,10 @@
 .. _architecture-03-target-architecture-and-evolution:
 
-=======================================================================================
-Diseño — Parte 3: arquitectura objetivo, contratos públicos y evolución multiplataforma
-=======================================================================================
+=====================================================================
+Arquitectura objetivo, contratos públicos y evolución multiplataforma
+=====================================================================
 
+:Designación anterior: «Diseño — Parte 3» (título hasta la instrucción 1.4.3). Las citas «Parte 3, §N» de otros documentos, ADR y fuentes PlantUML remiten a este documento y a su sección N, cuya numeración no cambia; equivalencias en el :ref:`índice de arquitectura <architecture-index>`.
 :Estado: análisis y diseño del alcance heredado del descargador (predecesor ``queued-media-downloader``, instrucciones 2.3.0 a 2.7.0), cerrado en su configuración: commit de partida ``b4ac64a`` y población de casos de uso de cada instrucción (26 aceptados en la 2.3.0; 38 al cerrar la 2.7.0). **No es el cierre del análisis y diseño de ehangor.** Los estados de sus elementos son los de la :ref:`clasificación de la arquitectura <architecture-architecture-classification-2-conocimiento-arquitectonico-clasificado>`; la nota de reclasificación está a continuación de los metadatos.
 :Estado histórico: texto original, conservado sin cambios: «Analysis and Design cerrado (instrucciones 2.3.0 y 2.4.0; la 2.4.0 añade la cualificación de la arquitectura de ejecución, §16; la 2.5.0, la reconciliación con el descubrimiento funcional, §17, y los candidatos UC-29 a UC-32 en §12 y §13; la 2.6.0 acepta esos candidatos y añade el procesamiento, los resultados derivados y la frontera comercial, §18). Es diseño, no implementación: ningún componente marcado *propuesto* existe en el código.»
 :Reclasificación: instrucción ehangor 1.4.3 (§141), 2026-11-30; texto anterior en el campo «Estado histórico» y en el historial de Git del documento
