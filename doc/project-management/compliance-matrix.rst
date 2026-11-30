@@ -171,10 +171,10 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Publicación
      - 43
      - 43
-     - 35
+     - 37
      - 0
      - 1
-     - 7
+     - 5
      - ``NONCOMPLIANT``
    * - Verificación y evidencia
      - 66
@@ -375,7 +375,7 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
      - 1
      - 0
      - 37
-     - ``PENDING``
+     - ``NOT_VERIFIED``
    * - Reconciliación de instrucciones
      - 54
      - 54
@@ -593,20 +593,20 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - 1.4.2
      - 104
-     - 91
+     - 93
      - 0
-     - 6
      - 0
-     - 7
+     - 0
+     - 11
      - 0
      - 0
    * - Total
      - 1086
-     - 975
+     - 977
      - 27
-     - 7
      - 1
-     - 70
+     - 1
+     - 74
      - 6
      - 0
 
@@ -625,11 +625,11 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - ``NOT_APPLICABLE``
    * - Vigente sin cambios
      - 1074
-     - 967
+     - 969
      - 27
-     - 7
      - 1
-     - 67
+     - 1
+     - 71
      - 5
      - 0
    * - Exceptuada en su ejecución
@@ -693,20 +693,20 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - Implícitos, uno por obligación (1055 obligaciones)
      - 1055
-     - 965
-     - 7
+     - 967
      - 7
      - 1
-     - 70
+     - 1
+     - 74
      - 5
      - 0
    * - Total
      - 1130
-     - 1014
+     - 1016
      - 11
-     - 28
+     - 22
      - 1
-     - 70
+     - 74
      - 6
      - 0
 
@@ -7540,7 +7540,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Gestión de configuración
      - ``PARTIAL``
      - ``develop`` = ``origin/develop`` = ``37c76d45042dd678dcee58c89f52bf57d30c886f`` comprobado al empezar con ``git fetch`` y ``git rev-parse`` (I140-181b, ``6c8fa8f``); ``main`` = ``2409ffe``; árbol limpio; rama de trabajo creada desde ``37c76d4``; asentado en el :doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.4.1 (``4720ff4``); obligaciones pendientes de la 1.4.0 reconciliadas (I141-11); frontera recuperada del :doc:`plan de continuidad </project-management/continuity-plan>`, §13
-     - Pendiente de la instrucción actual: RUN-1.4.1 no registra el estado inicial de *stash*, *worktrees* y hooks; al cierre se declara esa ausencia y se registra el estado observado, sin reconstruir el inicial
+     - Pendiente de instrucciones anteriores: el estado inicial de *stash*, *worktrees* y hooks de la 1.4.1 no se registró y no puede reconstruirse; el defecto se corrigió desde RUN-1.4.2, que registra el estado inicial completo
    * - I141-08a
      - 1.4.1, §8
      - Restricción
@@ -8619,9 +8619,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Restricción
      - No finalizar por hitos parciales (una investigación, una campaña de agentes, un resultado experimental, una restricción de hardware, una dependencia privada, una licencia restrictiva, una construcción documental, una matriz, las decisiones preparadas o una actividad que requiera autorización posterior) mientras existan actividades independientes autorizadas y ejecutables
      - Condiciones de cierre
-     - ``PENDING``
-     - En ``dd03102``: la ejecución sigue tras integrar la primera ola (diez frentes) con la cobertura, las decisiones, el inventario y estas obligaciones (:doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.4.2, Coordinación); las dependencias privadas de OGAM y la falta de SDK y NDK de Android se registraron como limitaciones concretas sin detener los frentes (:doc:`Off Grid AI </knowledge-base/research/off-grid-ai-analysis>`, §5; :doc:`SmolChat-Android </knowledge-base/research/smolchat-android-analysis>`, §23)
-     - Pendiente de la instrucción actual: se evalúa al cierre con la cobertura de los 75 grupos (I142-156), la clasificación de pendientes (I142-188) y el veredicto (I142-191)
+     - ``NOT_VERIFIED``
+     - La ejecución cerró tras integrar tres olas, dos auditorías con reverificación y la publicación (declarado en la respuesta final; RUN-1.4.2)
+     - Evidencia no localizada: no versionada por diseño (la respuesta final no se versiona); los datos son recuperables de las autoridades y registros en ``5d15513`` (``closure-1-4-2-checks.json``, ``closure-1-4-2-clean-clone.json``, RUN-1.4.2 y plan de continuidad, §15)
    * - I142-06b
      - 1.4.2, §6
      - Restricción
@@ -9355,9 +9355,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Actividad
      - Integrar los resultados verificados en ``develop``
      - Publicación
-     - ``PENDING``
+     - ``SATISFIED``
+     - Avance rápido de ``develop`` de ``3a96c90`` a ``5d15513`` (candidata ``81ce94b`` más el commit de evidencia); ``develop`` = ``origin/develop`` = ``5d155136a326e6920aa25f46049591af0326cd15`` comprobado al reanudar con ``git fetch`` y ``git rev-parse`` (inicio de la 1.4.3); ``3a96c90`` es antecesor; ``main`` = ``origin/main`` = ``2409ffe`` sin cambios; 71 commits (16 fusiones) y 35 archivos en ``3a96c90..5d15513``, ninguno fuera de ``doc/`` ni eliminado
      - —
-     - Pendiente de la instrucción actual: integración de la rama de trabajo verificada en ``develop`` con el procedimiento vigente
    * - I142-172d
      - 1.4.2, §172
      - Restricción
@@ -9371,17 +9371,17 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Actividad
      - Publicar la configuración integrada comprobando HEAD local y remoto, coincidencia de referencias, verificaciones, árbol, *stash*, *worktrees*, ramas, evidencia y frontera, sin declarar publicada una configuración no comprobada en el remoto y preservando el trabajo ante una restricción real
      - Publicación
-     - ``PENDING``
+     - ``SATISFIED``
+     - Envío con el ``pre-push`` (siete verificaciones con código 0; 1158 / 1142 / 0 / 16) y ``develop`` = ``origin/develop`` = ``5d155136a326e6920aa25f46049591af0326cd15`` comprobado al reanudar con ``git fetch`` y ``git rev-parse`` (inicio de la 1.4.3); ``3a96c90`` es antecesor; ``main`` = ``origin/main`` = ``2409ffe`` sin cambios; 71 commits (16 fusiones) y 35 archivos en ``3a96c90..5d15513``, ninguno fuera de ``doc/`` ni eliminado; árbol limpio, sin *stash*, un solo *worktree*; ramas de los frentes y de trabajo cerradas en local (RUN-1.4.2)
      - —
-     - Pendiente de la instrucción actual: publicación y comprobación remota al cierre
    * - I142-174
      - 1.4.2, §174; reiterada con cambio de alcance en §175 a §178
      - Entregable
      - Métricas iniciales y finales de investigación, cobertura (con las diferencias respecto de la 1.4.1), experimentales, de decisiones y de coordinación, solo con valores obtenidos, sin el crecimiento de archivos como sustituto de calidad ni confundir preparación con aprobación o una instrucción documental con una conducta corregida
      - Condiciones de cierre
-     - ``PENDING``
-     - En ``dd03102``: métricas parciales en las autoridades: cobertura (:doc:`inferencia local </knowledge-base/research/on-device-inference-analysis>`, §19.7), experimentales (:download:`asr-cpu-comparison.json <../quality/experiments/asr-cpu-comparison.json>`; :doc:`procesamiento de voz </knowledge-base/research/speech-processing-analysis>`, §12), dominio (:doc:`modelo conceptual </analysis/domain-model>`, §11) y decisiones (:doc:`plan de continuidad </project-management/continuity-plan>`, §15.1)
-     - Pendiente de la instrucción actual: se consolidan al cierre con las de investigación, referencias y coordinación
+     - ``NOT_VERIFIED``
+     - Métricas entregadas en la respuesta de cierre de la 1.4.2 (declarado); en las autoridades: poblaciones (plan de continuidad, §15.6), cobertura (inferencia en dispositivo, §19.7), experimentales (``asr-cpu-comparison.json``, ``qwen3-asr-cpu-transcription.json``), referencias (inventario) y coordinación (RUN-1.4.2)
+     - Evidencia no localizada: no versionada por diseño (la respuesta final no se versiona); los datos son recuperables de las autoridades y registros en ``5d15513`` (``closure-1-4-2-checks.json``, ``closure-1-4-2-clean-clone.json``, RUN-1.4.2 y plan de continuidad, §15)
    * - I142-187a
      - 1.4.2, §187; reiterada con cambio de alcance en §189
      - Actividad
@@ -9411,17 +9411,17 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Entregable
      - Respuesta final con las secciones A a M (identidad, recuperación, OGAM, SmolChat, cobertura, cualificación, producto, dominio, decisiones, coordinación, auditoría, verificación y continuidad), comprobable en las autoridades persistentes
      - Condiciones de cierre
-     - ``PENDING``
-     - —
-     - Pendiente de la instrucción actual: respuesta de cierre de la 1.4.2
+     - ``NOT_VERIFIED``
+     - Respuesta de cierre con las secciones A a M entregada en la conversación del Responsable (declarado)
+     - Evidencia no localizada: no versionada por diseño (la respuesta final no se versiona); los datos son recuperables de las autoridades y registros en ``5d15513`` (``closure-1-4-2-checks.json``, ``closure-1-4-2-clean-clone.json``, RUN-1.4.2 y plan de continuidad, §15)
    * - I142-191
      - 1.4.2, §191
      - Criterio
      - Veredicto integral con las categorías vigentes, distinguiendo completado, completado con restricciones, parcial, incumplimientos, diferido y no verificado, sin declarar cumplimiento integral con obligaciones sin evidencia ni bloqueo general por actividades individuales
      - Condiciones de cierre
-     - ``PENDING``
-     - —
-     - Pendiente de la instrucción actual: veredicto de la respuesta de cierre
+     - ``NOT_VERIFIED``
+     - Veredicto entregado en la respuesta de cierre (declarado): investigación completada con restricciones, un incumplimiento histórico abierto (I141-124b) y ningún modelo cualificado
+     - Evidencia no localizada: no versionada por diseño (la respuesta final no se versiona); los datos son recuperables de las autoridades y registros en ``5d15513`` (``closure-1-4-2-checks.json``, ``closure-1-4-2-clean-clone.json``, RUN-1.4.2 y plan de continuidad, §15)
 
 .. compliance-obligations:end
 

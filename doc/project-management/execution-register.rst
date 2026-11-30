@@ -547,9 +547,38 @@ RUN-1.4.2
    * - Auditoría independiente
      - Dos auditores sin participación en el trabajo, en solo lectura sobre ``a250e61``. Técnico (§163 y §164): unas 110 afirmaciones contrastadas con el código de las referencias y con los tres JSON de evidencia (WER recalculado sin discrepancias); 11 hallazgos (QA142-T-01 a T-11: cuatro medios, seis bajos y uno informativo), entre ellos la aceleración de Hexagon limitada a Q4_0 y Q8_0 elevada indebidamente a «Inspeccionado» y la fracción de memoria del 70 % de Android dada por corroborada con una prueba tautológica; §179 cumplida con reservas y §180 cumplida. Semántico y de gobierno (§165 a §168): 15 hallazgos (QA142-S-01 a S-15: ocho medios, seis bajos y uno informativo), entre ellos fuentes citadas que solo existían fuera del repositorio, bases de Q11 y Q13 más débiles de lo declarado, compatibilidad en cinco plataformas sin sustento, licencias contadas como verificadas sin estarlo, experimentos ejecutados sin evidencia versionada y delegaciones de autoridades compartidas; §181, §183 y §185 cumplidas y §184 con mejora demostrada. Correcciones: 21 en ``ws/corrections`` (dos experimentos pasan a evidencia versionada) y las de coordinación (S-07, S-08, S-09, S-11, S-15) registradas en este registro y en la matriz sin reescribir historia. Reverificación de los mismos auditores sobre ``3979a6c``: T-01 a T-11 resueltos y S-01 a S-15 corregidos o registrados sin reescribir; ocho hallazgos nuevos corregidos después: QA142-T-12 (nivel de evidencia de la restricción OpenCL, mismo patrón que T-01), T-13 a T-15 (línea citada, etiqueta de elevación y un SHA-256 de una ejecución sin registro atribuido a su fuente), T-16 (este resumen se adelantó a la reverificación), QA142-S-16 (citas a frentes como fuente, sustituidas por los documentos integrados en lo introducido en la 1.4.2; las heredadas de la 1.4.1 se registran), S-17 (el cierre de I141-124b sin reservas no estaba justificado: queda abierto y la acción preventiva se amplía en la coordinación de agentes, §5) y S-18 (filas de la matriz incoherentes con ese registro, coherentes al quedar abierto). Juicios finales: §179, §180, §181, §183 y §185 cumplidas; §184 con mejora demostrada en las regeneraciones
    * - Examinada, publicada, resultado
-     - ``81ce94b3dacc849912e5ef86bcae3ab59dd03fdb`` (candidata; 70 commits desde ``3a96c90``, 16 de ellos fusiones, 33 archivos, todos en ``doc/``; ``ehangor/``, ``tools/``, ``tests/``, ``scripts/``, ``pyproject.toml`` y ``uv.lock`` sin cambios): :download:`closure-1-4-2-checks.json <../quality/experiments/closure-1-4-2-checks.json>`, siete verificaciones con código 0, árbol limpio, 1158 recogidas / 1142 satisfactorias / 0 fallidas / 0 errores / 0 omitidas / 16 deseleccionadas; :download:`closure-1-4-2-clean-clone.json <../quality/experiments/closure-1-4-2-clean-clone.json>`, clon limpio de la misma candidata con Thyrox, kaupamex-docs, Sphinx, el predecesor, las referencias de la 1.4.2 (``/tmp/ref142``) y los experimentos (``/tmp/exp142``) ocultos y restaurados sin cambios: 621 archivos, ``uv sync`` 0, ``ehangor --version`` → ``ehangor 0.1.0``, hooks ``install`` y ``check`` 0, ``scripts.acquire_ffmpeg`` 0 con la build ya presente y verificada, siete verificaciones con código 0, 1158 / 1142 / 0 / 16. Regeneraciones de la vista en la ejecución: seis, todas de la coordinación, una por punto de integración (``f797d18``, ``541c955``, ``a250e61``, ``e316eab``, ``81ce94b`` y este commit de evidencia), ninguna de los frentes. Publicada: este commit de evidencia, integrado en ``develop`` por avance rápido desde ``3a96c90`` y enviado con el ``pre-push``; la comprobación de ``origin/develop`` se asienta al reanudar. ``main`` sin cambios
+     - ``81ce94b3dacc849912e5ef86bcae3ab59dd03fdb`` (candidata; 70 commits desde ``3a96c90``, 16 de ellos fusiones, 33 archivos, todos en ``doc/``; ``ehangor/``, ``tools/``, ``tests/``, ``scripts/``, ``pyproject.toml`` y ``uv.lock`` sin cambios): :download:`closure-1-4-2-checks.json <../quality/experiments/closure-1-4-2-checks.json>`, siete verificaciones con código 0, árbol limpio, 1158 recogidas / 1142 satisfactorias / 0 fallidas / 0 errores / 0 omitidas / 16 deseleccionadas; :download:`closure-1-4-2-clean-clone.json <../quality/experiments/closure-1-4-2-clean-clone.json>`, clon limpio de la misma candidata con Thyrox, kaupamex-docs, Sphinx, el predecesor, las referencias de la 1.4.2 (``/tmp/ref142``) y los experimentos (``/tmp/exp142``) ocultos y restaurados sin cambios: 621 archivos, ``uv sync`` 0, ``ehangor --version`` → ``ehangor 0.1.0``, hooks ``install`` y ``check`` 0, ``scripts.acquire_ffmpeg`` 0 con la build ya presente y verificada, siete verificaciones con código 0, 1158 / 1142 / 0 / 16. Regeneraciones de la vista en la ejecución: seis, todas de la coordinación, una por punto de integración (``f797d18``, ``541c955``, ``a250e61``, ``e316eab``, ``81ce94b`` y este commit de evidencia), ninguna de los frentes. Publicada: este commit de evidencia, integrado en ``develop`` por avance rápido desde ``3a96c90`` y enviado con el ``pre-push``; ``origin/develop`` = ``5d155136a326e6920aa25f46049591af0326cd15`` comprobado al reanudar (``git fetch`` y ``git rev-parse``, inicio de la 1.4.3). Métricas de la configuración publicada frente a ``3a96c90``: 71 commits (16 fusiones), 35 archivos, ninguno eliminado ni fuera de ``doc/``; las de la candidata ``81ce94b`` (70 commits, 33 archivos) no incluyen el commit de evidencia. ``main`` sin cambios
    * - Frontera
      - :doc:`Plan de continuidad </project-management/continuity-plan>`, §15
+
+
+RUN-1.4.3
+~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Campo
+     - Contenido
+   * - Instrucción
+     - 1.4.3, preservación del conocimiento, reconciliación metodológica, independencia tecnológica, revalidación de la solución existente y adaptación del desarrollo mediante agentes de inteligencia artificial
+   * - Fecha
+     - 2026-11-29 (desde ``5d15513``)
+   * - Alcance
+     - Instrucción 1.4.3, §1 a §232; mejora del desarrollo de ehangor (organización, agentes, contexto, preservación, metodología, documentación) y análisis del producto; sin funcionalidad nueva del producto ni selección de tecnología
+   * - Configuración inicial
+     - Rama activa ``develop``; ``develop`` = ``origin/develop`` = ``5d155136a326e6920aa25f46049591af0326cd15`` (publicación de la 1.4.2); ``main`` = ``origin/main`` = ``2409ffe8a0f4de7f1573e956af9805a41568b820``; árbol limpio, *stash* vacío, un solo *worktree*; ramas locales ``develop`` y ``main``; remotas ``develop``, ``main`` y las cuatro ramas integradas sin permiso de borrado; hooks por ``core.hooksPath`` = ``.githooks``; dependencias de ``uv.lock`` sin cambios desde la 1.4.2; directorios temporales de las ejecuciones anteriores todavía disponibles (contextos, hallazgos, experimentos y referencias en ``/tmp``), sin trabajo pendiente de integración en Git
+   * - Ramas
+     - Trabajo: ``process/agent-development-reconciliation``, desde ``5d15513``
+   * - Coordinación
+     - Se completa durante la ejecución
+   * - Incidencias
+     - Se completa durante la ejecución
+   * - Examinada, publicada, resultado
+     - Se completa al cierre
+   * - Frontera
+     - Se completa al cierre
 
 5. Informes operativos retirados
 --------------------------------
