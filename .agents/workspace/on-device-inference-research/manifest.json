@@ -1,0 +1,155 @@
+{
+  "activity": "on-device-inference-research",
+  "kind": "findings",
+  "title": "Inferencia local y aplicaciones de IA local",
+  "objective": "Conservar los hallazgos operativos de inference, ai-apps, vbp y coverage y los guiones propios de adquisición y verificación de referencias.",
+  "git": {
+    "recovery": {
+      "base_branch": "process/agent-development-reconciliation",
+      "base_commit": "b76c634",
+      "branch": "ws/knowledge-recovery",
+      "worktree": "/tmp/w143-recovery"
+    },
+    "origin": {
+      "fronts": {
+        "ws/inference": "dc15bc1",
+        "ws/ai-apps": "494d352",
+        "ws/vbp": "e92d985",
+        "ws/coverage": "8bb9a89"
+      }
+    },
+    "origin_commits_in_history": {
+      "dc15bc1": true,
+      "494d352": true,
+      "e92d985": true,
+      "8bb9a89": true
+    }
+  },
+  "scope": {
+    "write_scope": [
+      ".agents/workspace/on-device-inference-research/**"
+    ]
+  },
+  "provenance": {
+    "instruction": "1.4.1; 1.4.2",
+    "sections": [
+      "Parte V, XI-XVII (1.4.1)",
+      "92-99 (1.4.2)"
+    ],
+    "agent": "inference; ai-apps; vbp; coverage",
+    "execution": "RUN-1.4.1; RUN-1.4.2",
+    "recovered_by": "knowledge-recovery (RUN-1.4.3, instrucción 1.4.3 §14-§21, §27-§32, §205)",
+    "recovered_on": "2026-11-30"
+  },
+  "references": [],
+  "dependencies": [],
+  "experimental_conditions": null,
+  "artifacts": [
+    {
+      "path": "findings/inference-agent.md",
+      "role": "finding",
+      "origin": "/tmp/ctx141/findings/inference.md",
+      "sha256": "e3c68938bdda2848bcdddcd7ad7b1daf765b2439717ef5ecbcf505681bd9532a",
+      "size_bytes": 10863,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/ai-apps-agent.md",
+      "role": "finding",
+      "origin": "/tmp/ctx141/findings/ai-apps.md",
+      "sha256": "2aaaaa94c7b4218cd52c42bc87eda4ade5fe3b35e18b8967352aa043912cbbac",
+      "size_bytes": 22088,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/voiceblueprintpro-agent.md",
+      "role": "finding",
+      "origin": "/tmp/ctx141/findings/vbp.md",
+      "sha256": "461d11d869ac6dfe4ddc002b58f27985561eb01693c3c44a86f7cff95caae233",
+      "size_bytes": 11695,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/coverage-agent.md",
+      "role": "finding",
+      "origin": "/tmp/ctx142/findings/coverage.md",
+      "sha256": "0cd16d85448484ae5789669eb71c61166a560505c9480cf15e3b2aa0668b8607",
+      "size_bytes": 15140,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "scripts/clone.sh",
+      "role": "script",
+      "origin": "/tmp/scripts141inf/clone.sh",
+      "sha256": "7a78d6d2d6eb277c1d6fd253f6724dcd27939dc24ed5d8d060efcb958e1b8b4e",
+      "size_bytes": 505,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "scripts/hfcards.py",
+      "role": "script",
+      "origin": "/tmp/scripts141inf/hfcards.py",
+      "sha256": "f4ad2c2d43e2c1a5f3738eb5d2eb959356a81dfbe98e37776f0c7a14479693aa",
+      "size_bytes": 744,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "scripts/hfverify.py",
+      "role": "script",
+      "origin": "/tmp/scripts141inf/hfverify.py",
+      "sha256": "5d1e4a3ecc240c6e3767a3ede6fad0220704cbb33c971b080598f35e3924f895",
+      "size_bytes": 1205,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    }
+  ],
+  "not_preserved": [
+    {
+      "origin": "/tmp/scripts141inf (*.log, html, gates.log, sphinx.log)",
+      "disposition": "DISCARDED",
+      "destination": "doc/knowledge-base/research/reference-inventory.rst",
+      "justification": "Registros de clonado (identidades en el inventario de referencias) y construcciones",
+      "verification": "-"
+    },
+    {
+      "origin": "/tmp/ref141/qual-sites",
+      "disposition": "DISCARDED",
+      "destination": "-",
+      "justification": "Copias de páginas web de terceros",
+      "verification": "-",
+      "files": 4,
+      "size_bytes": 8543052
+    }
+  ],
+  "evidence": [],
+  "target_authorities": [
+    "doc/knowledge-base/research/on-device-inference-analysis.rst",
+    "doc/knowledge-base/research/local-ai-applications-analysis.rst",
+    "doc/knowledge-base/research/voiceblueprintpro-analysis.rst"
+  ],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "branch": "ws/knowledge-recovery",
+    "commit": null,
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+  },
+  "reproduction": [
+    "`scripts/clone.sh <nombre> <url> <rutas…>` hizo los clones dispersos de /tmp/ref141 (identidades en el inventario de referencias); `hfcards.py` y `hfverify.py` consultan la API de Hugging Face (fichas, licencias, SHA-256 de blobs). Requieren red."
+  ],
+  "limitations": [],
+  "recovery": "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
+  "disposition": "PRESERVED_AS_EVIDENCE"
+}
