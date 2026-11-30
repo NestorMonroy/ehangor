@@ -313,3 +313,134 @@ añada una referencia quede con la vista desactualizada (lo declara
 columnas de referencias de la vista deben excluir `.agents/`; mientras tanto,
 no contar estas regeneraciones como reincidencia de I141-124b, sino
 registrarlas aparte.
+
+### AC-09 — I141-124b: dos configuraciones integradas de la 1.4.3 no pasan `check_links`; la medida no es eficaz todavía (Alta)
+
+**Evidencia.**
+
+- Ejecución del auditor de
+  `.agents/workspace/integration-consistency/scripts/check_integration_line.sh`
+  (SHA-256 `927e5543bc53…`, igual al del manifiesto) con
+  `PYTHON=/tmp/ehangor/.venv/bin/python` sobre `5d15513..97b50c5`; resultado
+  por commit en la sección «Resultado de la línea de integración» (abajo).
+  `2d0082b` (fusión de `ws/semantic-document-identity`) y `065758e` (fusión de
+  `ws/domain-and-requirements-independence`) dan `links` = FAIL.
+- Reproducción aislada en *worktrees* desprendidos: `check_links` sobre
+  `2d0082b` y sobre `065758e` termina con código 1: «links: 3 broken»,
+  `doc/project-management/agent-coordination.rst: missing document
+  /architecture/00-vocabulary` (tres veces).
+- Origen: `git log -S'/architecture/00-vocabulary' b76c634..07655c1 --
+  doc/project-management/agent-coordination.rst` = `eac9fc9`
+  (`ws/agent-roles-and-skills`); en `387782a` el destino aún existía; la fusión
+  del renombrado (`2d0082b`) lo retiró sin reapuntar las referencias que otra
+  rama paralela había añadido (AC-02). Se corrigió dentro de la enmienda de
+  `7368367` (`git diff e3d9b90 7368367 --name-only` incluye
+  `agent-coordination.rst`).
+- RUN-1.4.3, «Coordinación», afirma que cada fusión se comprobó «con enlaces,
+  navegación, cumplimiento y ``sphinx-build -W`` antes del commit». Es falso
+  para `2d0082b` y `065758e`. `/tmp/ctx143/incidents.txt` reconoce que
+  `finish.sh` «did not stop on checker failures» hasta su corrección (archivo
+  con hora 06:54; ambas fusiones son de 06:52 y 06:53).
+- Las incidencias de RUN-1.4.3 no mencionan estas dos configuraciones.
+
+**Comprobado:** la medida preventiva (fusión preparada con filas, índices y
+vista en el mismo commit) funcionó para la disposición y la navegación en
+todos los commits examinados, pero no evitó configuraciones integradas con
+referencias rotas: es la causa del §88 («sus referencias») y el criterio del
+§91 («las configuraciones que se presentan como integradas satisfacen los
+contratos») no se cumple en la línea de la 1.4.3. No es un commit provisional:
+son fusiones de la rama de integración.
+
+**Corrección propuesta:** registrar la reincidencia en I141-124b (sin cerrarlo)
+y en RUN-1.4.3 con los dos SHA; corregir la afirmación de verificación previa
+para las fusiones anteriores a la corrección de `finish.sh`; mantener
+I141-124b abierto hasta que una línea completa pase.
+
+### AC-10 — La evidencia de `integration-consistency` es discriminante pero insuficiente y autoevaluada (Media)
+
+**Evidencia.**
+
+- Sonda sintética: reproducida por el auditor sobre los objetos `9c56e93`
+  (toctree 1, links 0, disposition 1) y `6790fb2` (0, 0, 0); coincide con
+  `results/synthetic-probe.tsv`. Discrimina, pero solo un tipo de defecto
+  (documento nuevo sin fila ni índice). No prueba referencias rotas por
+  renombrado, que es justo lo que ocurrió en AC-09, ni autoridades.
+- Los dos commits de la sonda son objetos inalcanzables (`git branch -a
+  --contains` vacío) a los que el manifiesto no se refiere; se perderán con
+  `git gc`; la sonda no es reproducible desde el repositorio salvo
+  reconstruyéndola.
+- El instrumento no ejecuta Sphinx ni `check_compliance`
+  (`scripts/check_integration_line.sh`; README «Limitaciones»): un PASS del
+  instrumento no equivale al gate `docs` que exige el §91.
+- `results/integration-line-<rango>.tsv` de la 1.4.3 no existe en `97b50c5`
+  («Se añade al cerrar»); `manifest.json` dice `"integration": "pending
+  closing run"`.
+- Poblaciones del §87: el README compara 17 de 26 (criterio del instrumento,
+  `3a96c90..5d15513`; contados por el auditor en el TSV: 17 FAIL y
+  `git rev-list --first-parent --count 3a96c90..5d15513` = 26) con 13 de 20
+  (gate `docs`, `3a96c90..a250e61`; `git rev-list --first-parent --count` = 20)
+  y dice que criterio y rango difieren, pero no reconcilia las cifras de
+  regeneraciones del §87: «25 anteriores» frente a 22 commits que cambian la
+  vista en `37c76d4..a9ff759` (`git log -- <vista> | wc -l`, la cifra de la
+  matriz, I141-124b) y «6 posteriores» = 6 en `3a96c90..5d15513`.
+- Autoría: `manifest.json` (`"role": "coordinator"`, `"created_by":
+  "coordinator"`) y RUN-1.4.3 («Actividad propia del coordinador»): quien
+  integra es quien cualifica la eficacia de su propia integración, y la
+  actividad se escribió directamente en la línea de integración (`8a9befc`),
+  sin rama.
+
+**Corrección propuesta:** ampliar la sonda con un caso de referencia rota por
+renombrado y con una regeneración por agente; versionar la sonda como guion que
+la reconstruya; añadir el TSV de la línea de la 1.4.3 (puede usarse el de esta
+auditoría); reconciliar 25 frente a 22 o explicar la población de la
+instrucción; dejar la cualificación final a la revisión independiente.
+
+### AC-11 — El control preventivo de INC2 y los guiones de integración solo existen fuera del repositorio (Media)
+
+**Evidencia.**
+
+- `/tmp/ctx143/merge.sh` y `/tmp/ctx143/finish.sh` (no versionados;
+  `git ls-files | grep -c finish.sh` = 0) contienen la integración real:
+  `merge --no-ff --no-commit`, rechazo de conflictos y marcadores,
+  `check_compliance --write`, regeneración de la vista, `check_links`,
+  `check_toctree`, `sphinx-build -E -W` y `git add -u`.
+- La Skill `consistent-integration` no incluye rechazar marcadores de
+  conflicto ni detenerse en el primer fallo de verificación
+  (`.agents/skills/consistent-integration/SKILL.md`, «Procedimiento»).
+- `/tmp/ctx143/incidents.txt` es la única fuente de las causas de INC1–INC3
+  más allá del resumen de RUN-1.4.3.
+
+**Efecto:** una sesión que retome la coordinación (§85) no recupera el control
+que corrigió INC2 ni la corrección de INC1 (`git add -u` en lugar de `-A`).
+
+**Corrección propuesta:** versionar los guiones en
+`.agents/workspace/integration-consistency/scripts/` o incorporar sus pasos a la
+Skill.
+
+### AC-12 — Rol `ai-ml` sin la prohibición del §71 (Baja)
+
+**Evidencia.** `.agents/roles/security.md:48-49` y `.agents/roles/multimedia.md:45`
+recogen «no introducir mecanismos técnicos por su especialización (§71)»;
+`.agents/roles/ai-ml.md`, §8 (líneas 46–53), no la recoge (`grep -n -i
+'especializaci\|automáticamente' .agents/roles/ai-ml.md` sin resultados).
+«No selecciona modelo ni runtime» cubre solo una parte.
+
+**Corrección propuesta:** añadir la prohibición al §8 de `ai-ml.md`.
+
+### AC-13 — Independencia no verificable desde Git (Baja)
+
+**Evidencia.** Los 122 commits de `5d15513..97b50c5` tienen el mismo autor y
+el mismo *committer* (`git log --format='%an <%ae>|%cn <%ce>' | sort | uniq
+-c`), como exige `common.md`. Ninguna marca en Git distingue al coordinador de
+los agentes ni a un agente de otro; la independencia solo consta por
+declaración (README, asignaciones, RUN-1.4.3). Las ramas y los *worktrees*
+(`/tmp/w143-<actividad>`) son la única separación comprobable.
+
+**Comprobado:** en `97b50c5` no hay ninguna auditoría independiente de trabajo
+de la 1.4.3; las actividades con QA «como rol compatible en la misma sesión»
+(`architecture-revalidation/assignment.md:9`, `methodological-reconciliation/README.md:5`)
+no presentan su comprobación como auditoría independiente.
+
+**Corrección propuesta:** registrar en cada hallazgo de auditoría la
+procedencia (Agent Identity como procedencia, lo que la plantilla ya permite)
+y la rama, para que la independencia sea comprobable por rama y *worktree*.
