@@ -1,0 +1,142 @@
+{
+  "activity": "compliance-reconciliation",
+  "kind": "findings",
+  "title": "Reconciliación de obligaciones (matriz de cumplimiento)",
+  "objective": "Conservar los hallazgos operativos de los frentes obligations. Los generadores de filas no se conservan: sus 507 identificadores (I140, I141, I142) están en la matriz.",
+  "git": {
+    "recovery": {
+      "base_branch": "process/agent-development-reconciliation",
+      "base_commit": "b76c634",
+      "branch": "ws/knowledge-recovery",
+      "worktree": "/tmp/w143-recovery"
+    },
+    "origin": {
+      "fronts": {
+        "ws/obligations (analysis)": "eb93219",
+        "ws/obligations (multimedia)": "1cc10f2",
+        "ws/obligations (differential)": "ccf844c"
+      }
+    },
+    "origin_commits_in_history": {
+      "eb93219": true,
+      "1cc10f2": true,
+      "ccf844c": true
+    }
+  },
+  "scope": {
+    "write_scope": [
+      ".agents/workspace/compliance-reconciliation/**"
+    ]
+  },
+  "provenance": {
+    "instruction": "1.4.0; 1.4.1; 1.4.2",
+    "agent": "obligations",
+    "execution": "RUN-1.4.0; RUN-1.4.1; RUN-1.4.2",
+    "recovered_by": "knowledge-recovery (RUN-1.4.3, instrucción 1.4.3 §14-§21, §27-§32, §205)",
+    "recovered_on": "2026-11-30"
+  },
+  "references": [],
+  "dependencies": [],
+  "experimental_conditions": null,
+  "artifacts": [
+    {
+      "path": "findings/obligations-agent-vision-run.md",
+      "role": "finding",
+      "origin": "/tmp/ctx140/findings/obligations.md",
+      "sha256": "0aab0cd8c3818532e799397e120cc559f44ecb426eb19cd91b50a9b0358c0ca8",
+      "size_bytes": 7302,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/obligations-agent-multimedia-run.md",
+      "role": "finding",
+      "origin": "/tmp/ctx141/findings/obligations.md",
+      "sha256": "f11b13486e9b4c8e25c444b273deadb22f79eddc69c7287f93cfb27b8c397d1e",
+      "size_bytes": 1839,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/obligations-agent-differential-run.md",
+      "role": "finding",
+      "origin": "/tmp/ctx142/findings/obligations.md",
+      "sha256": "19adc1d7bfd72b1570dcf471a4c4df94a249bc1649d389aac38084d31a9e4acf",
+      "size_bytes": 6998,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    }
+  ],
+  "not_preserved": [
+    {
+      "origin": "/tmp/obl142/gen_rows.py, apply.py, multi.py, rows.py",
+      "disposition": "INTEGRATED",
+      "destination": "doc/project-management/compliance-matrix.rst",
+      "justification": "104/104 identificadores I142 presentes en la matriz; el texto de las filas es el de la autoridad",
+      "verification": "Ejecutado (identificadores)"
+    },
+    {
+      "origin": "/tmp/obl142 (csv.bak, index.bak, view*.rst, m3a.rst, matrix-*.rst, html, gates*.log)",
+      "disposition": "SUPERSEDED",
+      "destination": "autoridades de doc/",
+      "justification": "Copias de autoridades, construcciones y salidas de gates",
+      "verification": "-"
+    },
+    {
+      "origin": "/tmp/ctx141/obl141.py",
+      "disposition": "INTEGRATED",
+      "destination": "doc/project-management/compliance-matrix.rst",
+      "justification": "150/150 identificadores I141 presentes",
+      "verification": "Ejecutado (identificadores)",
+      "sha256": "05e9263e49bcdf9c8ce2688e98e7db37ebb848de1258a640f8285ca7ac616fba",
+      "size_bytes": 69703
+    },
+    {
+      "origin": "/tmp/ctx140/obl-gen/rows140.py, patch.py",
+      "disposition": "INTEGRATED",
+      "destination": "doc/project-management/compliance-matrix.rst",
+      "justification": "241/241 identificadores I140 presentes",
+      "verification": "Ejecutado (identificadores)"
+    },
+    {
+      "origin": "/tmp/obl130/rows130.py",
+      "disposition": "INTEGRATED",
+      "destination": "doc/project-management/compliance-matrix.rst",
+      "justification": "162/162 identificadores I130 presentes",
+      "verification": "Ejecutado (identificadores)",
+      "sha256": "eac8bf8cde22c25305cabbbcd025bce0c57257c66d4c66086ee19d87e30ad41d",
+      "size_bytes": 75523
+    },
+    {
+      "origin": "/tmp/ctx140/rows.tsv, i130rows.txt",
+      "disposition": "SUPERSEDED",
+      "destination": "doc/project-management/compliance-matrix.rst",
+      "justification": "Extractos de la matriz",
+      "verification": "Inspeccionado"
+    },
+    {
+      "origin": "/tmp/exp142/obligations/*.diff",
+      "disposition": "SUPERSEDED",
+      "destination": "doc/engineering/document-disposition.rst",
+      "justification": "Diferencias de la vista generada",
+      "verification": "-"
+    }
+  ],
+  "evidence": [],
+  "target_authorities": [
+    "doc/project-management/compliance-matrix.rst"
+  ],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "branch": "ws/knowledge-recovery",
+    "commit": null,
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+  },
+  "reproduction": [],
+  "limitations": [],
+  "recovery": "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
+  "disposition": "PRESERVED_AS_EVIDENCE"
+}
