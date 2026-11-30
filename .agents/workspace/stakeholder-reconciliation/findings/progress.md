@@ -45,3 +45,19 @@
   coordinación (G), decisiones del Responsable (H).
 - **Pendiente para la coordinación:** regenerar la vista de disposición (G-1);
   fila del índice del workspace (G-2).
+
+## Verificación sobre `1ac9965` (árbol limpio)
+
+| Gate | Resultado |
+|---|---|
+| format | 230 archivos formateados |
+| lint | sin problemas |
+| types | sin problemas (217 fuentes) |
+| architecture | 14 contratos cumplidos |
+| requirements | modelo OK; cumplimiento OK (1086 obligaciones) |
+| docs: enlaces | 0 rotos |
+| docs: disposición | 308/308 filas sin problemas; **vista desactualizada** por los recuentos de enlaces y dependencias. Con la propuesta G-1 aplicada en el árbol, la comprobación pasa; restaurada antes de cualquier commit |
+| docs: identidad de informes | 0 informes por versión |
+| docs: diagramas | 34 fuentes, 0 problemas |
+| docs: Sphinx `-E -W` | sin avisos |
+| tests | 1142 pasadas, 16 deseleccionadas |
