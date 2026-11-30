@@ -1,0 +1,31 @@
+commit	subject	toctree	links	disposition	workspace
+b76c634	Establish the .agents common context	PASS	PASS	PASS	N/A
+c882fdf	Settle the 1.4.2 publication and open RUN-1.4.3	PASS	PASS	PASS	N/A
+b59875f	Merge ws/thyrox-evaluation into process	PASS	PASS	PASS	N/A
+387782a	Merge ws/agent-roles-and-skills into process	PASS	PASS	PASS	N/A
+351a05d	Merge ws/knowledge-recovery into process	PASS	PASS	PASS	N/A
+2d0082b	Merge ws/semantic-document-identity into process	PASS	FAIL	PASS	N/A
+065758e	Merge ws/domain-and-requirements-independence	PASS	FAIL	PASS	N/A
+7368367	Merge ws/stakeholder-reconciliation into process	PASS	PASS	PASS	N/A
+698bae0	Merge ws/methodological-reconciliation	PASS	PASS	PASS	N/A
+8a9befc	Add discriminating integration-line evidence	PASS	PASS	PASS	N/A
+3d1a272	Merge architecture revalidation	PASS	PASS	PASS	N/A
+37adc62	Merge cross-authority reconciliation	PASS	PASS	PASS	N/A
+4c7d65c	Merge second knowledge preservation pass	PASS	PASS	PASS	N/A
+adff5b0	Complete the workspace manifests and index	PASS	PASS	PASS	N/A
+c250cf2	Apply the second preservation pass proposals	PASS	PASS	PASS	N/A
+97b50c5	Record coordination and incidents of 1.4.3	PASS	PASS	PASS	N/A
+8dd4824	Merge three independent audits of 97b50c5	PASS	PASS	PASS	N/A
+8c911f8	Merge 1.4.3 obligations reconciliation	PASS	PASS	PASS	N/A
+600505e	Correct the 1.4.3 integration record	PASS	PASS	PASS	N/A
+c11ca41	Merge continuity, work groups and metrics	PASS	PASS	PASS	N/A
+7d44959	Merge the clean configuration recovery test	PASS	PASS	PASS	N/A
+5cf87e2	Apply clean recovery proposals P1, P3, P5, P11	PASS	PASS	PASS	N/A
+aba8b21	State why ws branches leave the view stale	PASS	PASS	PASS	N/A
+defb14d	Merge semantic corrections and preservation audit	PASS	PASS	PASS	N/A
+1c4c8b3	Apply the semantic corrections proposals	PASS	PASS	PASS	N/A
+00f213b	Merge workspace integrity corrections	PASS	PASS	PASS	FAIL
+356cb9b	Gate the agent workspace manifests	PASS	PASS	PASS	PASS
+f9362da	Extend the integration consistency evidence	PASS	PASS	PASS	PASS
+3ccdddd	Merge preservation corrections	PASS	PASS	PASS	PASS
+ff35a4a	Merge closing updates of obligations and plan	PASS	PASS	PASS	PASS

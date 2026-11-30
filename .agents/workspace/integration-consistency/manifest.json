@@ -29,8 +29,9 @@
     {
       "path": "scripts/finish-integration.sh",
       "role": "script",
-      "sha256": "d6e2289a46f9dd9a70a7392e5cf6105271de9e33585aeef5d5004a5bc0f1c1c2",
-      "disposition": "PRESERVED_AS_EVIDENCE"
+      "sha256": "1ed338ab63e3aa3b7422f372405a5b2993ec7047c20b0f1c1fa9ebf81ebbff28",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "sha256_as_executed_until_ff35a4a": "d6e2289a46f9dd9a70a7392e5cf6105271de9e33585aeef5d5004a5bc0f1c1c2"
     },
     {
       "path": "scripts/merge-prepared.sh",
@@ -54,6 +55,12 @@
       "path": "results/synthetic-probe-three-defects.tsv",
       "role": "result",
       "sha256": "fb25bba4caa9fa4a3a7a8a1e77d8efa8b71c94147e09ed093f7bfbbfbb21669d",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/integration-line-5d15513-ff35a4a.tsv",
+      "role": "result",
+      "sha256": "8e03e722d5c4db43b79c54d2bbaf951079d404233d12b21bf6b334279607bcfa",
       "disposition": "PRESERVED_AS_EVIDENCE"
     }
   ],

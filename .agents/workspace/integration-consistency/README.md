@@ -40,7 +40,7 @@ documentales.
 | `results/synthetic-probe-three-defects.tsv` | 6 commits sintéticos sobre `356cb9b` en un clon desechable con los hooks instalados | Cada commit con defecto falla solo en su columna (toctree y disposición; enlaces; workspace) y cada integración completa pasa las cuatro. Discrimina tres tipos de defecto |
 | `results/synthetic-probe.tsv` (`SUPERSEDED`) | 2 commits sintéticos | El incompleto falla; el completo pasa |
 | `results/integration-line-3a96c90-5d15513.tsv` | Los 26 commits *first-parent* de la 1.4.2 | 17 fallan al menos una comprobación |
-| `results/integration-line-5d15513-<cierre>.tsv` | Línea de integración de la 1.4.3 | Se añade al cerrar |
+| `results/integration-line-5d15513-ff35a4a.tsv` | Los 30 commits *first-parent* de la 1.4.3 hasta la última fusión antes de la candidata de cierre | 27 pasan y 3 fallan: `2d0082b` y `065758e` (enlaces; fusiones creadas con un guion de cierre que no se detenía ante el fallo, INC2 e I143-88) y `00f213b` (workspace: la fusión que introdujo `check_agent_workspace` se creó antes de que ese verificador estuviera en el guion de cierre y en el gate; las 18 faltas de seis carpetas se corrigieron en `356cb9b`). Desde el endurecimiento del guion (`7368367`), 22 de 23 pasan; desde que el verificador entró en el gate (`356cb9b`), todos. El guion de cierre conservado ejecuta desde entonces también `check_agent_workspace --git`. Registros de cada verificador por commit: no se versionan (368 KB en `/tmp`) |
 
 **Poblaciones del §87 comprobadas** (commits que cambian
 `doc/engineering/document-disposition.rst`, `git rev-list --count <rango> --

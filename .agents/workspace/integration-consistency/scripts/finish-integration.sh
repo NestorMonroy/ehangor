@@ -10,6 +10,7 @@ uv run --quiet python -m tools.governance.check_compliance --write >/dev/null ||
 uv run --quiet python -m tools.documentation.document_disposition --data doc/engineering/document-disposition.csv --output doc/engineering/document-disposition.rst >/dev/null || { echo DISPOSITION FAIL; exit 1; }
 uv run --quiet python -m tools.documentation.check_links >/dev/null || { echo LINKS FAIL; exit 1; }
 uv run --quiet python -m tools.documentation.check_toctree --root doc >/dev/null || { echo TOCTREE FAIL; exit 1; }
+uv run --quiet python -m tools.governance.check_agent_workspace --git >/dev/null || { echo WORKSPACE FAIL; exit 1; }
 uv run --quiet sphinx-build -E -W -q -b html doc /tmp/b143 >/tmp/b143.log 2>&1 || { echo SPHINX FAIL; tail -5 /tmp/b143.log; exit 1; }
 echo checks-ok
 git add -u
