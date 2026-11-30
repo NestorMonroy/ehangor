@@ -87,7 +87,7 @@ No son actores del producto: actúan sobre el proyecto. Hasta la 1.4.2 esta tabl
      - Decide alcance, aprobaciones y modelo comercial
      - :ref:`Gobierno, §2 <project-management-governance-2-roles-y-autoridades>`
    * - Evaluador
-     - Rol de proyecto (SH-04) y actor del sistema de validación
+     - Rol de ADR-0023 desempeñado por el Responsable (SH-04), que aporta la evidencia de Windows del rol de proyecto «Cualificación técnica» (gobierno, §2); actor del sistema de validación
      - Valida un commit en Windows (VUC-01 a VUC-08)
      - :doc:`Modelo de casos de uso de la validación </engineering/validation-use-case-model>`
    * - Agente de implementación
@@ -112,7 +112,7 @@ Seis nociones que no se confunden (1.4.0, §56). Un interesado puede desempeñar
      - No es
    * - Interesado
      - Tiene interés en ehangor o es afectado por él; puede no interactuar nunca con el producto
-     - SH-01 a SH-08 (:ref:`interesados <business-stakeholders-and-needs-2-interesados>`)
+     - SH-01, SH-02 y SH-05 a SH-08 (:ref:`interesados <business-stakeholders-and-needs-2-interesados>`); SH-03 y SH-04 son roles de SH-02 (:ref:`interesados, §2.1 <business-stakeholders-and-needs-21-reconciliacion-de-cada-interesado>`)
      - Un actor: SH-07 (titulares de contenido) no interactúa; SH-02 (Responsable) decide pero no usa el producto como actor
    * - Actor
      - Papel externo que participa en una interacción con el producto
@@ -164,7 +164,7 @@ Ocho nociones de la instrucción 1.4.3, §52, en los dos modelos que no se confu
    * - Rol de proyecto (*project role*)
      - Responsabilidad dentro del desarrollo
      - —
-     - Gestión del producto, Dirección del proyecto, Análisis de negocio, Requisitos, Análisis y diseño, Arquitectura, Cualificación técnica, Publicación y distribución, Calidad y aceptación (:ref:`gobierno, §2 <project-management-governance-2-roles-y-autoridades>`)
+     - Gestión del producto, Dirección del proyecto, Análisis de negocio, Requisitos, Análisis y diseño, Arquitectura, Cualificación técnica, Publicación y distribución, Calidad y aceptación (:ref:`gobierno, §2 <project-management-governance-2-roles-y-autoridades>`). ADR-0023 llama también «roles» a Responsable del proyecto, Agente de implementación y Evaluador en Windows; el gobierno, §2, los registra como quienes asumen los nueve («Lo asume hoy») y el §2 de este documento da la noción de cada uno. Si esos tres son roles de proyecto en el sentido del §52 o denominaciones de quien los asume es una lectura de ADR-0023 pendiente del Responsable; mientras tanto se cuentan aparte de los nueve
      - Una persona ni una herramienta (ADR-0023)
    * - *Agent Role*
      - Responsabilidad operativa delegable a un agente

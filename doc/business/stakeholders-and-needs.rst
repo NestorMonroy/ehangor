@@ -206,7 +206,7 @@ Distinciones de la instrucción 1.4.3, §54. «—» indica ausencia comprobada 
      - Privacidad de su SDK (R-41) si se elige
      - Ninguna
 
-**Conteo por clase de evidencia (8 interesados):** existencia comprobada con evidencia directa, 3 (SH-02, SH-05, SH-06); clase con efectos observados y evidencia indirecta, 1 (SH-07); rol desempeñado por un interesado ya catalogado, 2 (SH-03, SH-04); categoría declarada sin persona comprobada, 1 (SH-01); candidato condicionado a una decisión, 1 (SH-08). Participación efectiva: solo SH-02, también en sus roles SH-03 y SH-04.
+**Conteo por clase de evidencia (8 entradas del catálogo: 6 interesados y 2 roles):** existencia comprobada con evidencia directa, 3 (SH-02, SH-05, SH-06); clase con efectos observados y evidencia indirecta, 1 (SH-07); categoría declarada sin persona comprobada, 1 (SH-01); candidato condicionado a una decisión, 1 (SH-08). Aparte, sin contarse como interesados: rol desempeñado por un interesado ya catalogado, 2 (SH-03 y SH-04, roles de SH-02); conservan su identificador. Participación efectiva: solo SH-02, también en sus roles SH-03 y SH-04.
 
 .. _business-stakeholders-and-needs-22-categorias-evaluadas:
 
