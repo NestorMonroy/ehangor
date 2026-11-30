@@ -4,10 +4,10 @@
 Gobierno del proyecto
 =====================
 
-:Versión: 1.0 (instrucción 2.6.0, 2026-11-26).
-:Fecha: 2026-11-26
+:Versión: 1.1 (instrucción ehangor 1.4.3, §4, §5 y §92, 2026-11-30: enfoque de desarrollo y adaptación al desarrollo mediante agentes, §10; marcos por responsabilidad, §1). 1.0 (instrucción 2.6.0, 2026-11-26).
+:Fecha: 2026-11-26; actualizado el 2026-11-30
 :Revisión: al cerrar cada iteración y ante cada cambio de línea base.
-:Estado: vigente. Describe cómo se gobierna el trabajo; no autoriza E3 ni ninguna implementación.
+:Estado: vigente. Describe cómo se gobierna el trabajo; no autoriza E3 ni ninguna implementación. Lo añadido en la 1.1 es la adaptación que dispone la instrucción 1.4.3; su redacción es propuesta del agente de análisis pendiente de revisión del Responsable.
 
 Este documento reúne en un solo lugar los artefactos de dirección de proyectos de PMBOK 8 que el proyecto adapta: modelo de gobierno, autoridades, control de cambios, líneas base, registros (supuestos, incidencias, cambios, lecciones aprendidas), matriz de asignación de responsabilidades y registro de decisiones. La descomposición del trabajo (EDT) y los paquetes de trabajo están en el :ref:`plan de E3 <project-management-iteration-plan-e3-12-edt-y-lineas-base>`, los riesgos en la :doc:`lista de riesgos </project-management/risk-list>` y el producto en el :doc:`espacio de gestión del producto </business/business-model-and-case>`. No hay procesos paralelos: cada asunto tiene un solo artefacto canónico.
 
@@ -32,6 +32,8 @@ Este documento reúne en un solo lugar los artefactos de dirección de proyectos
    * - RUP
      - Ingeniería: fases, iteraciones, disciplinas de análisis y diseño, implementación y pruebas
      - Caso de desarrollo, documentos de diseño, ADR, planes de iteración
+
+Desde la 1.4.3 (§92) los marcos se reconcilian por responsabilidad efectiva —BABOK, PMBOK 8, RUP, GRAPPLE, UML, Agile, Clean Code, Git, Sphinx y Agent Engineering—, sin fusionarlos ni crear una metodología nueva: la tabla completa, con la fuente de cada uno, está en la :ref:`integración de marcos, §17 <knowledge-base-methodology-framework-integration-methodological-reconciliation>`. La organización de la ejecución mediante agentes y su gobierno están en el §10.
 
 **Responsabilidad y autoridad metodológica principal** (instrucción 2.7.0, §6; no implica departamentos ni personas distintas):
 
@@ -193,17 +195,17 @@ La columna «Adaptación» dice cómo se aplica cada proceso en un proyecto de u
    * - Proceso
      - Adaptación
    * - Initiate Project or Phase
-     - Cada instrucción numerada del Responsable inicia una fase de trabajo; cada iteración se inicia con su plan aprobado
+     - Cada instrucción numerada del Responsable inicia una configuración de trabajo con un objetivo autorizado; no es una fase de RUP (:ref:`caso de desarrollo, §1.3 <engineering-development-case-iterations-and-instructions>`; hasta la 1.4.3 decía «inicia una fase de trabajo»). Cada iteración se inicia con su plan aprobado
    * - Integrate and Align Project Plans
      - El plan de iteración, este documento, la lista de riesgos y el espacio de producto se referencian entre sí; ``check_requirements_model.py`` verifica la coherencia documental
    * - Plan Sourcing Strategy
      - Adquisición de software de terceros: dependencias fijadas (``uv.lock``, manifiesto ``third_party/ffmpeg/SOURCE.md``); no se cambian sin autorización (D-8)
    * - Manage Project Execution
-     - Una rama por tarea, comprobaciones locales, integración ``--ff-only``
+     - Ramas temporales por responsabilidad (o por agente, ``ws/<actividad>``), comprobaciones locales e integración según el :doc:`estándar de ramas </standards/git-branches-commits-and-hooks>` (hasta la 1.4.3 decía «una rama por tarea, integración ``--ff-only``»)
    * - Manage Quality Assurance
-     - Seis comprobaciones (formato, estilo, tipos, arquitectura, requisitos, pruebas); TDD (:doc:`ADR-0024 </architecture/decisions/adr-0024-verification-by-tdd-and-review-focus>`)
+     - Siete comprobaciones (formato, estilo, tipos, arquitectura, requisitos, documentación, pruebas; hasta la 1.4.3 decía «seis»); TDD (:doc:`ADR-0024 </architecture/decisions/adr-0024-verification-by-tdd-and-review-focus>`); verificación independiente después de integrar (§10)
    * - Manage Project Knowledge
-     - Documentos canónicos en ``docs/source/`` (antes ``doc/``), ADR y registro de lecciones (§7.4)
+     - Documentos canónicos en ``doc/`` (raíz documental desde la 1.3.0; hasta la 1.4.3 decía «``docs/source/`` (antes ``doc/``)»), ADR, registro de lecciones (§7.4) y hallazgos persistentes de los agentes en ``.agents/workspace/`` (§10)
    * - Monitor and Control Project Performance
      - Avance en tareas terminadas sobre el total de la iteración, no en días (caso de desarrollo, §5)
    * - Assess and Implement Changes
@@ -770,3 +772,64 @@ La fila del registro no basta: cada disposición significativa conserva su orige
      - U7; H9
      - Ninguno
      - Con D-25 a D-27
+
+.. _project-management-governance-development-approach:
+
+10. Enfoque de desarrollo: *Human-directed, agent-executed software development*
+---------------------------------------------------------------------------------
+
+**Definición** (instrucción ehangor 1.4.3, §5): el Responsable humano conserva la dirección estratégica, las decisiones reservadas (§2) y la autoridad sobre el producto; los agentes ejecutan actividades autorizadas de investigación, análisis, diseño, implementación, verificación y gestión. La denominación describe la **adaptación operativa** de ehangor; no es una metodología internacional estandarizada y no se presenta como tal.
+
+**Dos responsabilidades separadas** (1.4.3, §4):
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Responsabilidad
+     - Comprende
+     - Qué puede cambiar una instrucción de desarrollo
+   * - Desarrollo de ehangor
+     - Organización del trabajo, agentes, *Context Engineering*, skills, investigación, análisis, planificación, verificación, integración, preservación y continuidad
+     - Puede mejorarse dentro de la instrucción que lo autoriza
+   * - Producto ehangor
+     - Capacidades funcionales, experiencia del usuario, procesamiento multimedia, persistencia, aplicaciones cliente, runtimes, modelos, bibliotecas, arquitectura y distribución
+     - Sigue bajo análisis según su madurez (:ref:`caso de desarrollo, §1.2 <engineering-development-case-maturity>`). Mejorar la infraestructura de desarrollo **no autoriza** implementar funcionalidades del producto
+
+**Autoridad.** Las decisiones reservadas del §2 siguen siendo del Responsable con cualquier número de agentes. Un agente investiga, propone, ejecuta y verifica dentro del alcance delegado; no aprueba requisitos, ADR, líneas base, cambios de alcance ni decisiones comerciales, no convierte una propuesta, una hipótesis o una deducción en restricción y no lee un límite de autorización como autorización. Un agente que desarrolla ehangor no es un actor del producto.
+
+**Adaptación de PMBOK 8 al desarrollo mediante agentes.** Fuentes leídas (detalle en la :ref:`integración de marcos, §17.1 <knowledge-base-methodology-framework-integration-reconciliation-sources>`): el Estándar, 1.1, liga el efecto de la IA a la calidad de las entradas y a la supervisión humana; la Guía, 2.1.6.6, señala los riesgos de exponer información sensible y de las alucinaciones y pide políticas de IA responsable; la 2.5.3 pide evaluar el uso de la IA en cada proyecto con un proceso de decisión; el Apéndice X3.1.1 gradúa la intervención humana según la complejidad de la tarea (automatización, asistencia, aumento) y no da por completo el resultado de las primeras iteraciones sin revisión. Adaptación propia de ehangor:
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Proceso o consideración (PMBOK 8)
+     - Adaptación al desarrollo mediante agentes
+     - Autoridad operativa
+   * - Initiate Project or Phase (Gobierno)
+     - La instrucción del Responsable autoriza el uso de agentes y su alcance; cada agente recibe una asignación escrita con su ``write_scope``
+     - :doc:`Coordinación de agentes </project-management/agent-coordination>`, §1 y §4
+   * - Evaluar el uso de IA por proyecto (2.5.3)
+     - La autorización es expresa por instrucción, no una política general
+     - Coordinación de agentes, §1
+   * - Manage Project Execution
+     - Un *worktree* y una rama ``ws/<actividad>`` por agente; autoridades transversales con un solo responsable de integración; lo demás se entrega como propuesta
+     - Coordinación de agentes, §5 y §6
+   * - Manage Quality Assurance; supervisión graduada (X3.1.1)
+     - Las siete comprobaciones sobre el commit; verificación independiente por un agente de QA distinto del productor; el Responsable revisa lo que le está reservado
+     - Coordinación de agentes, §8; caso de desarrollo, §3
+   * - Manage Project Knowledge; IA responsable (2.1.6.6)
+     - Contexto común persistente con prohibiciones (inventar aprobaciones, fuentes o evidencia; presentar deducciones como hechos; credenciales en artefactos); hallazgos persistidos progresivamente en el espacio de trabajo de cada actividad
+     - ``.agents/context/common.md``; ``.agents/workspace/``
+   * - Identify Risks y Monitor Risks (Riesgo)
+     - Riesgos propios del desarrollo mediante agentes: afirmaciones no sustentadas, conflictos de escritura entre frentes paralelos, pérdida de contexto o de trabajo al interrumpirse un agente, verificación aparente sin evidencia discriminante
+     - :doc:`Lista de riesgos </project-management/risk-list>` (propuesta de la 1.4.3); coordinación de agentes, §7 y §8
+   * - Assess and Implement Changes
+     - Un agente nunca aprueba un cambio: entrega su propuesta con evidencia e impacto (§5)
+     - Este documento, §5
+   * - Lead the Team
+     - Contratos de rol y skills como contexto persistente; los roles de agente son responsabilidades, no personas
+     - ``.agents/roles/``, ``.agents/skills/``; coordinación de agentes
+
+Las demás adaptaciones de PMBOK 8 (§4) no cambian. Lo que esta sección no resuelve sigue en la coordinación de agentes, que es su autoridad operativa.
