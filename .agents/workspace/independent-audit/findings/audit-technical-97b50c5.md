@@ -159,3 +159,109 @@ manifiestos.
 **Corrección propuesta:** registrar el incumplimiento como incidencia de la
 ejecución y añadir la comprobación de manifiesto a la integración (Skill
 `consistent-integration`) o al verificador de manifiestos.
+
+### AT-05 (Media) — Dos commits first-parent de la 1.4.3 con enlaces rotos, no registrados como incidencia
+
+**Evidencia:** `check_integration_line.sh /tmp/w143-audit-technical
+5d15513..97b50c5` (ejecutado en esta auditoría, ver «Comprobaciones que
+pasaron» para el resto de la línea) da `links=FAIL` en `2d0082b` (Merge
+ws/semantic-document-identity) y `065758e` (Merge
+ws/domain-and-requirements-independence). Diagnóstico en un *worktree*
+desprendido en `2d0082b`: `python -m tools.documentation.check_links` →
+`doc/project-management/agent-coordination.rst: missing document
+/architecture/00-vocabulary` (×3), `links: 3 broken`. Causa comprobada:
+`387782a` introdujo tres `:doc:` a `/architecture/00-vocabulary`
+(`git grep -c 00-vocabulary <c> -- doc/project-management/agent-coordination.rst`
+= 3 en `387782a`, `351a05d`, `2d0082b`, `065758e`); `2d0082b` fusionó el
+renombrado `d3ba212` (`00-vocabulary` → `design-vocabulary`) sin actualizar
+esas referencias; las corrigió la fusión `7368367` (Merge
+ws/stakeholder-reconciliation), cuyo mensaje no lo menciona
+(`git diff 065758e 7368367 -- doc/project-management/agent-coordination.rst`).
+
+El registro (`doc/project-management/execution-register.rst:577`, INC2)
+solo describe la fusión enmendada `e3d9b90`→`7368367` y afirma que las rutas
+antiguas de arquitectura en `:doc:` son algo «que `check_links` no detecta»;
+la ejecución anterior muestra que `check_links` sí las detecta («missing
+document»). `2d0082b` y `065758e` no figuran en el registro
+(`grep` sin resultados). La Skill `consistent-integration` exige
+disposición, índices y vista coherentes en el mismo commit de fusión.
+
+**Causa probable (inferencia):** el guion de fusión no ejecutaba
+`check_links` ni `sphinx-build -W` antes de cada commit hasta después de INC2.
+
+**Corrección propuesta:** añadir a las incidencias de RUN-1.4.3 los dos
+commits con enlaces rotos y la fusión que los corrigió, y corregir en INC2
+la afirmación sobre `check_links`.
+
+### AT-06 (Baja) — `check_integration_line.sh`: discrimina, no es tautológico, pero su cobertura es parcial y sus fallos no se diagnostican
+
+**Evidencia:**
+
+- Discrimina: en esta auditoría separa commits con enlaces rotos (AT-05) del
+  resto; la sonda sintética conservada
+  (`results/synthetic-probe.tsv`) y la línea de la 1.4.2 (17 de 26 commits
+  con algún FAIL, recontado sobre
+  `results/integration-line-3a96c90-5d15513.tsv`) también.
+- No es tautológico: cada comprobación deriva la expectativa del árbol del
+  commit (población de archivos de `doc/`, destinos de enlaces, vista
+  generada desde el CSV) y no de un resultado anterior del mismo guion.
+- Falla cerrado: con `PYTHON=/nonexistent/python` sobre `b76c634..c882fdf`
+  da `FAIL FAIL FAIL` y salida 1. Pero la salida de los verificadores se
+  descarta (`check_integration_line.sh:17-19`, `>/dev/null 2>&1`), de modo
+  que el TSV no distingue una inconsistencia de un fallo de entorno; el
+  diagnóstico de AT-05 exigió reejecutar a mano.
+- No comprueba manifiestos (las cuatro fusiones de AT-04 dan PASS), ni el
+  índice `.agents/workspace/README.md`, ni Sphinx (declarado en su README).
+- Los commits de la sonda (`9c56e93`, `6790fb2`) existen como objetos pero
+  ninguna referencia los contiene (`git for-each-ref --contains 9c56e93`
+  vacío): un `git gc` puede eliminarlos y la sonda no tiene guion que la
+  regenere.
+- La evidencia de la 1.4.3 no está en la configuración auditada:
+  `integration-consistency/README.md` («Se añade al cerrar») y su manifiesto
+  (`"integration": "pending closing run"`).
+- Sin `trap`: si se interrumpe, deja un *worktree* registrado en el
+  repositorio común (observado durante esta auditoría mientras corría).
+
+**Corrección propuesta:** conservar la salida de cada verificador por commit
+(p. ej. un archivo por commit y comprobación), añadir la comprobación de
+manifiestos, anclar la sonda en una referencia o en un guion que la
+regenere, y añadir `trap` de limpieza.
+
+### AT-07 (Media) — Los guiones nuevos de la segunda pasada incumplen `ruff` y la afirmación comprobada del §19.1 ya no es cierta
+
+**Evidencia:** `agent-coordination.rst` §19.1 afirma: «sobre
+`recovery-inventory/scripts/`, ninguno» [error de `ruff`], y el §19.6 exige
+que «los `.py` nuevos cumplen `ruff` comprobado sobre su ruta». En
+`97b50c5`, `ruff check --output-format concise` y `ruff format --check`
+sobre cada guion de `.agents/workspace/recovery-inventory/scripts/`:
+
+| Guion | Errores `ruff check` | `format --check` | Añadido en |
+|---|---:|---|---|
+| `build_corpus.py` | 13 | falla | `c093e1a` |
+| `classify_deferred.py` | 169 | falla | `c093e1a` |
+| `contained_lines.py` | 19 | falla | `c093e1a` |
+| `replace_deferred_rows.py` | 15 | falla | `c093e1a` |
+| `scan_deferred.py` | 6 | falla | `c093e1a` |
+| `compare_fts.py` | 0 | pasa | `478bb1d` |
+| `verify_preserved.py` | 0 | pasa | `478bb1d` |
+
+`c093e1a` («Resolve the deferred recovery inventory rows», 2026-11-30,
+posterior a `5d15513`) los crea en la ejecución; no tienen `origin` en el
+manifiesto, es decir, no son copias conservadas exentas por el §19.4. Los
+gates `format` y `lint` no los ven por `extend-exclude`
+(`pyproject.toml:51`).
+
+**Corrección propuesta:** formatear y corregir los cinco guiones (o, si se
+decide conservarlos tal como se ejecutaron, declararlo en su manifiesto y
+matizar el §19.1); actualizar la afirmación del §19.1 con el commit en que se
+comprobó.
+
+### AT-08 (Baja) — Comentario de `pyproject.toml` desactualizado respecto de la exclusión
+
+**Evidencia:** `pyproject.toml:49-50` justifica `extend-exclude` solo por
+«material de terceros» y «la build de ffmpeg»; la línea 51 añade
+`.agents/workspace` (introducido en `351a05d`, `git log -S`), sin
+justificación junto a la configuración. La justificación sí está en
+`agent-coordination.rst` §19.1.
+
+**Corrección propuesta:** ampliar el comentario y citar §19.1.
