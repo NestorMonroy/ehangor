@@ -80,7 +80,7 @@ Qué se hace con cada autoridad afectada por la 1.1.1, sin sustituciones destruc
 
 .. document-disposition:start
 
-Archivos: **304**.
+Archivos: **306**.
 
 .. list-table::
    :header-rows: 1
@@ -132,8 +132,8 @@ Archivos: **304**.
      - 18
      - 2
    * - quality
-     - 40
-     - 15
+     - 42
+     - 17
      - 24
      - 1
    * - requirements
@@ -147,8 +147,8 @@ Archivos: **304**.
      - 14
      - 2
    * - **Total**
-     - **304**
-     - 104
+     - **306**
+     - 106
      - 184
      - 16
 
@@ -219,7 +219,7 @@ Archivos: **304**.
      - Consolidado en la instrucción ehangor 1.0.0 (§41)
      - —
      - 27
-     - 6
+     - 7
      - ``MOVE``
      - ``doc/analysis/capabilities.rst``
      - ``CONVERTED``
@@ -625,7 +625,7 @@ Archivos: **304**.
      - Nuevo en la instrucción ehangor 1.4.0 (§88–§91): definiciones nuevas propuestas; el vocabulario de diseño conserva sus 144 términos
      - —
      - 7
-     - 9
+     - 10
      - ``PRESERVE``
      - ``doc/analysis/domain-dictionary.rst``
      - ``NONE``
@@ -639,7 +639,7 @@ Archivos: **304**.
      - Nuevo en la instrucción ehangor 1.0.0 (§42)
      - —
      - 21
-     - 8
+     - 10
      - ``MOVE``
      - ``doc/analysis/domain-model.rst``
      - ``CONVERTED``
@@ -2234,7 +2234,7 @@ Archivos: **304**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.2 (§47–§51, §83–§84): análisis estático del 2026-11-29; solo se ejecutó el cálculo de SHA-256 de artefactos versionados de OGAM
      - —
-     - 7
+     - 8
      - 4
      - ``PRESERVE``
      - ``doc/knowledge-base/research/model-artifact-acquisition-analysis.rst``
@@ -2277,7 +2277,7 @@ Archivos: **304**.
      - Nuevo en la instrucción ehangor 1.4.1 (Partes IX y X, §49–§60), 2026-11-29: análisis estático y documentación oficial, sin ejecución
      - —
      - 10
-     - 15
+     - 18
      - ``PRESERVE``
      - ``doc/knowledge-base/research/multiplatform-organization-analysis.rst``
      - ``NONE``
@@ -2290,7 +2290,7 @@ Archivos: **304**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.2 (Partes IV, VI y X: §17–§21, §32–§36, §55–§57; §144–§145), 2026-11-29: análisis estático sin ejecución
      - —
-     - 7
+     - 8
      - 8
      - ``PRESERVE``
      - ``doc/knowledge-base/research/off-grid-ai-analysis.rst``
@@ -2332,7 +2332,7 @@ Archivos: **304**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.2 (§44–§46, §87, §91, §126): análisis estático y dos experimentos aislados fuera del repositorio
      - —
-     - 7
+     - 11
      - 6
      - ``PRESERVE``
      - ``doc/knowledge-base/research/search-and-retrieval-analysis.rst``
@@ -2360,8 +2360,8 @@ Archivos: **304**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.2 (Parte VII §37–§43, Parte XV §81–§82, Parte XIX §100–§105): investigación; todo lo propuesto es candidato
      - —
-     - 6
-     - 4
+     - 7
+     - 5
      - ``PRESERVE``
      - ``doc/knowledge-base/research/speech-processing-analysis.rst``
      - ``NONE``
@@ -2416,7 +2416,7 @@ Archivos: **304**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (Parte V, §23 a §32): análisis estático del 2026-11-29 sobre ``e9a2a63``
      - —
-     - 10
+     - 11
      - 1
      - ``PRESERVE``
      - ``doc/knowledge-base/research/voiceblueprintpro-analysis.rst``
@@ -3138,6 +3138,20 @@ Archivos: **304**.
      - Evidencia estructurada durable citada desde el análisis de búsqueda y recuperación (§7.3); sin pesos en Git
      - Frecuencias dependientes de la planificación y de la carga de una VM compartida; módulo Rust ejecutado en Linux sin JNI ni Android
      - Enlaces desde su documento resueltos
+   * - ``quality/experiments/multilingual-muxing-experiment.json``
+     - Resultados en bruto de un experimento
+     - Evidencia
+     - JSON
+     - Nuevo en la instrucción ehangor 1.4.2 (§117; persistido por QA142-S-06): experimento aislado de multiplexación multilingüe E1 a E9 con material sintético en Linux, 2026-11-29
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/quality/experiments/multilingual-muxing-experiment.json``
+     - ``NONE``
+     - Evidencia estructurada durable citada desde el análisis de reproducción multimedia (§14.6); transcrita del registro conservado; sin medios en Git
+     - ffmpeg 6.1.1 del sistema y no la build gestionada; solo se conservó el registro de la segunda ejecución; tiempos indicativos
+     - Enlaces desde su documento resueltos
    * - ``quality/experiments/path-dependencies.json``
      - Consumidores de rutas documentales con forma, cambio necesario y traslado simulado (1.3.0 §59)
      - Evidencia
@@ -3320,6 +3334,20 @@ Archivos: **304**.
      - Evidencia estructurada; no se edita
      - Ninguno
      - Registro de ``technical_literals.py --output``
+   * - ``quality/experiments/transcript-full-text-search.json``
+     - Resultados en bruto de un experimento
+     - Evidencia
+     - JSON
+     - Nuevo en la instrucción ehangor 1.4.2 (§126; persistido por QA142-S-06): búsqueda de texto completo FTS5 sobre segmentos sintéticos temporizados en cuatro idiomas, 2026-11-29
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/quality/experiments/transcript-full-text-search.json``
+     - ``NONE``
+     - Evidencia estructurada durable citada desde el análisis de búsqueda y recuperación (§9.2); corpus sintético propio sin contenido de terceros
+     - Corpus de juguete; no es una evaluación de calidad; sin tokenizador ICU ni embeddings
+     - Enlaces desde su documento resueltos
    * - ``quality/experiments/whisper-cpp-cpu-transcription.json``
      - Resultados en bruto de un experimento
      - Evidencia
@@ -3382,7 +3410,7 @@ Archivos: **304**.
      - reStructuredText
      - No declarado en la cabecera
      - —
-     - 53
+     - 54
      - 12
      - ``MOVE``
      - ``doc/requirements/business-rules.rst``
@@ -3607,7 +3635,7 @@ Archivos: **304**.
      - Establecida en la instrucción ehangor 1.0.0 (§35, §54 a §57)
      - ``tests/tools/requirements/test_rst_fixture_representation.py``
      - 13
-     - 30
+     - 31
      - ``MOVE``
      - ``doc/requirements/traceability.rst``
      - ``CONVERTED``
