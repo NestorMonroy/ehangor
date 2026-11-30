@@ -1,0 +1,32 @@
+{
+  "activity": "workspace-integrity",
+  "objective": "Normalizar los manifiestos al §19.5, fijar el estado de integración real, crear un verificador discriminante de manifiestos e identidad, resolver ruff en recovery-inventory/scripts, añadir la prohibición del §71 al rol ai-ml y completar asignaciones (AT-01, AT-02, AT-03, AT-07, AT-08, AC-03, AC-07, AC-12, P-08)",
+  "git": {
+    "base_branch": "process/agent-development-reconciliation",
+    "base_commit": "8dd4824",
+    "branch": "ws/workspace-integrity",
+    "worktree": "/tmp/w143-wsint"
+  },
+  "roles": ["devops", "qa"],
+  "provenance": {
+    "instruction": "1.4.3",
+    "sections": ["200", "201"],
+    "execution": "RUN-1.4.3"
+  },
+  "reproduction": [],
+  "limitations": [
+    "En curso: se completa al cerrar la actividad"
+  ],
+  "target_authorities": [
+    "doc/project-management/agent-coordination.rst"
+  ],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "commit": null
+  },
+  "artifacts": [],
+  "recovery": [
+    "Leer assignment.md y la sección «Frontera» de findings/workspace-integrity.md; git log de ws/workspace-integrity"
+  ],
+  "disposition": "PENDING_INTEGRATION"
+}
