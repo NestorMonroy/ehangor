@@ -484,6 +484,10 @@ def compliance(tree: Path, python: str) -> dict:
         if cells[0] in ("Instrucción",) or len(cells) != len(header):
             break
         by_instruction[cells[0]] = dict(zip(header[1:], cells[1:], strict=True))
+        if cells[0] == "Total":
+            # Fin de la primera tabla (obligaciones); la siguiente cuenta
+            # criterios con las mismas columnas y no se mezcla.
+            break
     instr = re.findall(r"I143-\d+", matrix)
     return {
         "obligations": metric(
