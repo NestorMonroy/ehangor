@@ -567,7 +567,7 @@ Una sesión puede terminar y otra asumir la misma asignación. ``task_id`` es el
 
 Dentro de una carpeta de actividad, solo lo que la actividad use: ``README.md`` (qué es y cómo se recupera), ``manifest.json`` (§19.5, desde la creación de la carpeta), ``assignment.md`` (opcional, §18), ``findings/`` (hallazgos progresivos, «Frontera» y ``proposals.md`` con propuestas para otras autoridades), ``scripts/`` y ``configuration/`` (medios de reproducción propios). No se crea ``agents/`` dentro de una carpeta: las identidades de agente son procedencia (§18). No se crean directorios vacíos.
 
-Restricciones comprobadas del repositorio: ``pyproject.toml`` excluye ``.agents/workspace`` de ``ruff`` (``extend-exclude``, desde la integración de ``knowledge-recovery`` en la 1.4.3), de modo que los gates ``format`` y ``lint`` no examinan los ``.py`` del espacio de trabajo; los guiones nuevos de una actividad se comprueban con ``ruff check`` y ``ruff format --check`` invocados sobre su ruta, que sí los examinan (comprobado el 2026-11-30: sobre ``.agents/workspace`` completo, ``ruff check`` informa errores de las copias conservadas; sobre ``recovery-inventory/scripts/``, ninguno). ``mypy`` no examina ``.agents/``; ``.gitignore`` ignora sin ancla ``state/`` y ``config.toml``, de modo que esos nombres no se usan en el espacio de trabajo.
+Restricciones comprobadas del repositorio: ``pyproject.toml`` excluye ``.agents/workspace`` de ``ruff`` (``extend-exclude``, desde la integración de ``knowledge-recovery`` en la 1.4.3), de modo que los gates ``format`` y ``lint`` no examinan los ``.py`` del espacio de trabajo; los guiones nuevos de una actividad se comprueban con ``ruff check`` y ``ruff format --check`` invocados sobre su ruta, que sí los examinan (comprobado el 2026-11-30 con ``ruff`` 0.16.9 en ``ws/workspace-integrity``: sobre ``.agents/workspace`` completo, ``ruff check`` informa errores de las copias conservadas; sobre ``recovery-inventory/scripts/`` y ``workspace-integrity/scripts/``, ninguno. En ``97b50c5`` no era así: cinco guiones de la segunda pasada de recuperación, añadidos en ``c093e1a``, no cumplían ``ruff``; se formatearon con AST idéntico al ejecutado y con supresión justificada, en el propio archivo, de las reglas cuya corrección cambiaría el AST, porque sus entradas de ``/tmp`` ya no existen y no pueden reejecutarse. Los guiones trasladados de ``/tmp`` a ``thyrox-evaluation/scripts/`` tampoco cumplen ``ruff`` y se conservan tal como se ejecutaron). ``mypy`` no examina ``.agents/``; ``.gitignore`` ignora sin ancla ``state/`` y ``config.toml``, de modo que esos nombres no se usan en el espacio de trabajo.
 
 .. _project-management-agent-coordination-19-2-responsabilidades-candidatas:
 
@@ -686,7 +686,7 @@ La carpeta se nombra por la actividad o investigación que representa (``asr-cpu
      - Por ejecución: fecha, hardware, sistema, versiones, entradas, órdenes, presupuesto. Si el registro JSON publicado en ``doc/quality/experiments/`` ya contiene esas condiciones (por ejemplo ``environment``, ``provenance``, ``method`` y ``runs``), se cita su ruta y no se copian
    * - Medios de reproducción
      - ``reproduction``
-     - Rutas, relativas a la carpeta, de los guiones y configuraciones que reproducen la actividad; cada una existe. Lista vacía si no hay medios, declarándolo en ``limitations``
+     - Rutas, relativas a la carpeta, de los guiones y configuraciones que reproducen la actividad; cada una existe. Lista vacía si no hay medios, declarándolo en ``limitations``. Las órdenes en prosa van en ``recovery``
    * - Qué se mide
      - ``metric``
      - Solo en actividades que miden algo
@@ -701,7 +701,7 @@ La carpeta se nombra por la actividad o investigación que representa (``asr-cpu
      - Documentos de ``doc/`` donde se integra el conocimiento
    * - Estado de integración
      - ``integration``
-     - ``state`` (un valor del §19.8) y ``commit`` de integración
+     - Objeto con ``state`` (un valor del §19.8) y ``commit`` de integración (*first-parent* de la rama de integración); claves opcionales ``branch`` (rama integrada) y ``note``. Una actividad de la ejecución integrada: ``INTEGRATED``. Una carpeta conservada de una ejecución anterior: ``PRESERVED_AS_EVIDENCE`` con el commit que introdujo la copia (propuesta de ``workspace-integrity``, 1.4.3, aplicada a todos los manifiestos)
    * - Condiciones de recuperación
      - ``recovery``
      - Qué leer y qué ejecutar para continuar o reproducir
@@ -709,7 +709,7 @@ La carpeta se nombra por la actividad o investigación que representa (``asr-cpu
      - ``disposition``
      - Disposición global de la carpeta (§19.8)
 
-**Límite.** No hay todavía un verificador del manifiesto; la coordinación lo comprueba al integrar (Skill ``consistent-integration``). Si se crea, debe distinguir manifiestos válidos de inválidos (campos obligatorios, ``activity`` igual al nombre de la carpeta, disposiciones del vocabulario, rutas de ``reproduction`` y ``artifacts`` existentes, SHA-256 coincidentes) y examinar todas las carpetas, no solo las nuevas: el gate de Thyrox solo mide manifiestos añadidos y el 49,2 % de sus *runs* no tiene manifiesto (hallazgos de ``thyrox-evaluation``).
+**Verificador.** ``uv run python -m tools.governance.check_agent_workspace --git`` (actividad ``workspace-integrity``, 1.4.3) examina todas las carpetas, no solo las nuevas (el gate de Thyrox solo mide manifiestos añadidos y el 49,2 % de sus *runs* no tiene manifiesto: hallazgos de ``thyrox-evaluation``): ``README.md`` y ``manifest.json`` presentes, campos obligatorios no vacíos, ``activity`` igual al nombre de la carpeta, disposiciones del vocabulario, ``integration`` como objeto, rutas de ``reproduction`` existentes (vacía solo sin ``scripts/`` ni ``configuration/``), cada artefacto con ``sha256`` coincidente o con ``sha256_at_integration`` comprobado contra ``git show``, ``artifacts`` como única clave de archivos; informa los archivos no declarados. Con ``--baseline <commit>`` detecta carpetas o entradas que existían en ese commit y ya no. Sus pruebas (``tests/tools/governance/test_check_agent_workspace.py``) muestran que la configuración válida pasa y cada defecto falla. No es todavía un gate: la coordinación lo ejecuta al integrar (Skill ``consistent-integration``).
 
 .. _project-management-agent-coordination-19-6-politica-de-versionado:
 
