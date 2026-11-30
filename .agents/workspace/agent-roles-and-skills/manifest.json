@@ -64,192 +64,219 @@
   "artifacts": [
     {
       "path": ".agents/README.md",
-      "sha256": "78b50a14f39fae2aff5f89d29467244431887a4486bcfd6acd0bf71b699ea894",
       "kind": "index",
-      "disposition": "PENDING_INTEGRATION",
-      "authority": "doc/project-management/agent-coordination.rst"
+      "disposition": "INTEGRATED",
+      "authority": "doc/project-management/agent-coordination.rst",
+      "sha256_at_integration": "78b50a14f39fae2aff5f89d29467244431887a4486bcfd6acd0bf71b699ea894",
+      "integrated_in": "387782a"
     },
     {
       "path": ".agents/context/assignment-template.md",
-      "sha256": "fc6ae1c05090dcfdfb8396190f012b9a425a979aeef72c2d6549af401abf4a94",
       "kind": "context",
-      "disposition": "PENDING_INTEGRATION",
-      "authority": "doc/project-management/agent-coordination.rst"
+      "disposition": "INTEGRATED",
+      "authority": "doc/project-management/agent-coordination.rst",
+      "sha256_at_integration": "fc6ae1c05090dcfdfb8396190f012b9a425a979aeef72c2d6549af401abf4a94",
+      "integrated_in": "387782a"
     },
     {
       "path": ".agents/context/common.md",
-      "sha256": "34f360f085cbff4d8d186ece5cd4c48dc5749fc119a323331f49082b12f8c32e",
       "kind": "context",
-      "disposition": "PENDING_INTEGRATION",
-      "authority": "doc/project-management/agent-coordination.rst"
+      "disposition": "INTEGRATED",
+      "authority": "doc/project-management/agent-coordination.rst",
+      "sha256_at_integration": "34f360f085cbff4d8d186ece5cd4c48dc5749fc119a323331f49082b12f8c32e",
+      "integrated_in": "387782a"
     },
     {
       "path": ".agents/roles/ai-ml.md",
-      "sha256": "35cf103cc15585f4bd065e4fea652f783a6a0e5ecf8d12699797933da600061c",
       "kind": "agent-role",
-      "disposition": "PENDING_INTEGRATION",
-      "authority": "doc/project-management/agent-coordination.rst"
+      "disposition": "INTEGRATED",
+      "authority": "doc/project-management/agent-coordination.rst",
+      "sha256_at_integration": "35cf103cc15585f4bd065e4fea652f783a6a0e5ecf8d12699797933da600061c",
+      "integrated_in": "387782a"
     },
     {
       "path": ".agents/roles/architecture.md",
-      "sha256": "93cbea2bc35822cc9492597026299f6afde3d1791ad7ce81a4114008c2eaec0f",
       "kind": "agent-role",
-      "disposition": "PENDING_INTEGRATION",
-      "authority": "doc/project-management/agent-coordination.rst"
+      "disposition": "INTEGRATED",
+      "authority": "doc/project-management/agent-coordination.rst",
+      "sha256_at_integration": "93cbea2bc35822cc9492597026299f6afde3d1791ad7ce81a4114008c2eaec0f",
+      "integrated_in": "387782a"
     },
     {
       "path": ".agents/roles/business-analysis.md",
-      "sha256": "b6b1d0d764ddb8a19b327e4d7aa1e89c6e1beb9e1b6fe7a1b329e15cc3c63443",
       "kind": "agent-role",
-      "disposition": "PENDING_INTEGRATION",
-      "authority": "doc/project-management/agent-coordination.rst"
+      "disposition": "INTEGRATED",
+      "authority": "doc/project-management/agent-coordination.rst",
+      "sha256_at_integration": "b6b1d0d764ddb8a19b327e4d7aa1e89c6e1beb9e1b6fe7a1b329e15cc3c63443",
+      "integrated_in": "387782a"
     },
     {
       "path": ".agents/roles/coordinator.md",
-      "sha256": "cefe1fdde0bf5c407564d874d14e40327ad51b1b02f9ecfb8bdf8812d58c381e",
       "kind": "agent-role",
-      "disposition": "PENDING_INTEGRATION",
-      "authority": "doc/project-management/agent-coordination.rst"
+      "disposition": "INTEGRATED",
+      "authority": "doc/project-management/agent-coordination.rst",
+      "sha256_at_integration": "cefe1fdde0bf5c407564d874d14e40327ad51b1b02f9ecfb8bdf8812d58c381e",
+      "integrated_in": "387782a"
     },
     {
       "path": ".agents/roles/core-engineering.md",
-      "sha256": "154586945f468d547f8fb878e25fe182e0352eadf46d258489e910cdc5c9c469",
       "kind": "agent-role",
-      "disposition": "PENDING_INTEGRATION",
-      "authority": "doc/project-management/agent-coordination.rst"
+      "disposition": "INTEGRATED",
+      "authority": "doc/project-management/agent-coordination.rst",
+      "sha256_at_integration": "154586945f468d547f8fb878e25fe182e0352eadf46d258489e910cdc5c9c469",
+      "integrated_in": "387782a"
     },
     {
       "path": ".agents/roles/devops.md",
-      "sha256": "3ebf908d6b692e4b11e9f6dbf61ee05cbddd94489f6ea8f2b96c3991e2324dab",
       "kind": "agent-role",
-      "disposition": "PENDING_INTEGRATION",
-      "authority": "doc/project-management/agent-coordination.rst"
+      "disposition": "INTEGRATED",
+      "authority": "doc/project-management/agent-coordination.rst",
+      "sha256_at_integration": "3ebf908d6b692e4b11e9f6dbf61ee05cbddd94489f6ea8f2b96c3991e2324dab",
+      "integrated_in": "387782a"
     },
     {
       "path": ".agents/roles/domain-analysis.md",
-      "sha256": "77a8c44b39a7113333d0dec49e88e41fcdde5fa5467be067cc535dd084f71ff3",
       "kind": "agent-role",
-      "disposition": "PENDING_INTEGRATION",
-      "authority": "doc/project-management/agent-coordination.rst"
+      "disposition": "INTEGRATED",
+      "authority": "doc/project-management/agent-coordination.rst",
+      "sha256_at_integration": "77a8c44b39a7113333d0dec49e88e41fcdde5fa5467be067cc535dd084f71ff3",
+      "integrated_in": "387782a"
     },
     {
       "path": ".agents/roles/knowledge-management.md",
-      "sha256": "992abd1998f45537fa58d391c126efd77ec6c6c59b12fb05cee49229eb14c645",
       "kind": "agent-role",
-      "disposition": "PENDING_INTEGRATION",
-      "authority": "doc/project-management/agent-coordination.rst"
+      "disposition": "INTEGRATED",
+      "authority": "doc/project-management/agent-coordination.rst",
+      "sha256_at_integration": "992abd1998f45537fa58d391c126efd77ec6c6c59b12fb05cee49229eb14c645",
+      "integrated_in": "387782a"
     },
     {
       "path": ".agents/roles/multimedia.md",
-      "sha256": "8bf57024f94a800baaee908b82c39ecf3e57904b0ea3dfa570f7cb8e43cb61b7",
       "kind": "agent-role",
-      "disposition": "PENDING_INTEGRATION",
-      "authority": "doc/project-management/agent-coordination.rst"
+      "disposition": "INTEGRATED",
+      "authority": "doc/project-management/agent-coordination.rst",
+      "sha256_at_integration": "8bf57024f94a800baaee908b82c39ecf3e57904b0ea3dfa570f7cb8e43cb61b7",
+      "integrated_in": "387782a"
     },
     {
       "path": ".agents/roles/qa.md",
-      "sha256": "246892164a1b6197f30840a0409e9d1cbb903fe0cb50cde9159d29046480668f",
       "kind": "agent-role",
-      "disposition": "PENDING_INTEGRATION",
-      "authority": "doc/project-management/agent-coordination.rst"
+      "disposition": "INTEGRATED",
+      "authority": "doc/project-management/agent-coordination.rst",
+      "sha256_at_integration": "246892164a1b6197f30840a0409e9d1cbb903fe0cb50cde9159d29046480668f",
+      "integrated_in": "387782a"
     },
     {
       "path": ".agents/roles/requirements.md",
-      "sha256": "de118b28e6135f3986e012e6f78bac83029d3f259d79bd392265c62bb44761c9",
       "kind": "agent-role",
-      "disposition": "PENDING_INTEGRATION",
-      "authority": "doc/project-management/agent-coordination.rst"
+      "disposition": "INTEGRATED",
+      "authority": "doc/project-management/agent-coordination.rst",
+      "sha256_at_integration": "de118b28e6135f3986e012e6f78bac83029d3f259d79bd392265c62bb44761c9",
+      "integrated_in": "387782a"
     },
     {
       "path": ".agents/roles/research.md",
-      "sha256": "b5f7226b0d3f061e0ef5dda127faeddea83a58520c9e9e7fa2d32bf0d7f122c3",
       "kind": "agent-role",
-      "disposition": "PENDING_INTEGRATION",
-      "authority": "doc/project-management/agent-coordination.rst"
+      "disposition": "INTEGRATED",
+      "authority": "doc/project-management/agent-coordination.rst",
+      "sha256_at_integration": "b5f7226b0d3f061e0ef5dda127faeddea83a58520c9e9e7fa2d32bf0d7f122c3",
+      "integrated_in": "387782a"
     },
     {
       "path": ".agents/roles/security.md",
-      "sha256": "9538a3d6a02ce726ab5f91e949cd3f58b34b145cc2a6e1a34107dad4d2332d02",
       "kind": "agent-role",
-      "disposition": "PENDING_INTEGRATION",
-      "authority": "doc/project-management/agent-coordination.rst"
+      "disposition": "INTEGRATED",
+      "authority": "doc/project-management/agent-coordination.rst",
+      "sha256_at_integration": "9538a3d6a02ce726ab5f91e949cd3f58b34b145cc2a6e1a34107dad4d2332d02",
+      "integrated_in": "387782a"
     },
     {
       "path": ".agents/roles/ui-ux.md",
-      "sha256": "2b46df3506f10474b20c2b90f20d25c607ed9a635a63d5920473005c3bd6cf70",
       "kind": "agent-role",
-      "disposition": "PENDING_INTEGRATION",
-      "authority": "doc/project-management/agent-coordination.rst"
+      "disposition": "INTEGRATED",
+      "authority": "doc/project-management/agent-coordination.rst",
+      "sha256_at_integration": "2b46df3506f10474b20c2b90f20d25c607ed9a635a63d5920473005c3bd6cf70",
+      "integrated_in": "387782a"
     },
     {
       "path": ".agents/skills/configuration-recovery/SKILL.md",
-      "sha256": "ef4aad04cdd49ed6007e9f9f1d5a078a9cc040bbb42c9e5bac75061f5e2fedb3",
       "kind": "skill",
-      "disposition": "PENDING_INTEGRATION",
-      "authority": "doc/project-management/agent-coordination.rst"
+      "disposition": "INTEGRATED",
+      "authority": "doc/project-management/agent-coordination.rst",
+      "sha256_at_integration": "ef4aad04cdd49ed6007e9f9f1d5a078a9cc040bbb42c9e5bac75061f5e2fedb3",
+      "integrated_in": "387782a"
     },
     {
       "path": ".agents/skills/consistent-integration/SKILL.md",
-      "sha256": "af8e725a640d5ec1d3e7ca219d04bda5a0a379e1b8ebc1ce65886805cbe09ae5",
       "kind": "skill",
-      "disposition": "PENDING_INTEGRATION",
-      "authority": "doc/project-management/agent-coordination.rst"
+      "disposition": "INTEGRATED",
+      "authority": "doc/project-management/agent-coordination.rst",
+      "sha256_at_integration": "af8e725a640d5ec1d3e7ca219d04bda5a0a379e1b8ebc1ce65886805cbe09ae5",
+      "integrated_in": "387782a"
     },
     {
       "path": ".agents/skills/differential-evaluation/SKILL.md",
-      "sha256": "87def69cdd69c43206240a83064c84d9c6c39abceec7f8d36fba9e3daf5009e7",
       "kind": "skill",
-      "disposition": "PENDING_INTEGRATION",
-      "authority": "doc/project-management/agent-coordination.rst"
+      "disposition": "INTEGRATED",
+      "authority": "doc/project-management/agent-coordination.rst",
+      "sha256_at_integration": "87def69cdd69c43206240a83064c84d9c6c39abceec7f8d36fba9e3daf5009e7",
+      "integrated_in": "387782a"
     },
     {
       "path": ".agents/skills/experiment-reproduction/SKILL.md",
-      "sha256": "77d73e0490e1ccbfe275b72c3d5450e8b667180e45f10df915c90b77be5a6e2e",
       "kind": "skill",
-      "disposition": "PENDING_INTEGRATION",
-      "authority": "doc/project-management/agent-coordination.rst"
+      "disposition": "INTEGRATED",
+      "authority": "doc/project-management/agent-coordination.rst",
+      "sha256_at_integration": "77d73e0490e1ccbfe275b72c3d5450e8b667180e45f10df915c90b77be5a6e2e",
+      "integrated_in": "387782a"
     },
     {
       "path": ".agents/skills/findings-preservation/SKILL.md",
-      "sha256": "0406bcbdbd300fc6ad6f57c9e1080c316c987e11d60e9d72fcccb260f224ba98",
       "kind": "skill",
-      "disposition": "PENDING_INTEGRATION",
-      "authority": "doc/project-management/agent-coordination.rst"
+      "disposition": "INTEGRATED",
+      "authority": "doc/project-management/agent-coordination.rst",
+      "sha256_at_integration": "0406bcbdbd300fc6ad6f57c9e1080c316c987e11d60e9d72fcccb260f224ba98",
+      "integrated_in": "387782a"
     },
     {
       "path": ".agents/skills/handoff/SKILL.md",
-      "sha256": "2e1b27af08f342da02fa2208661966313389270514d1fc516cec6836eaf2b4dd",
       "kind": "skill",
-      "disposition": "PENDING_INTEGRATION",
-      "authority": "doc/project-management/agent-coordination.rst"
+      "disposition": "INTEGRATED",
+      "authority": "doc/project-management/agent-coordination.rst",
+      "sha256_at_integration": "2e1b27af08f342da02fa2208661966313389270514d1fc516cec6836eaf2b4dd",
+      "integrated_in": "387782a"
     },
     {
       "path": ".agents/skills/independent-review/SKILL.md",
-      "sha256": "08a9829fee966e094f39840705547b563b1a21f24abbbbcae90d492fb1a44f1f",
       "kind": "skill",
-      "disposition": "PENDING_INTEGRATION",
-      "authority": "doc/project-management/agent-coordination.rst"
+      "disposition": "INTEGRATED",
+      "authority": "doc/project-management/agent-coordination.rst",
+      "sha256_at_integration": "08a9829fee966e094f39840705547b563b1a21f24abbbbcae90d492fb1a44f1f",
+      "integrated_in": "387782a"
     },
     {
       "path": ".agents/skills/publication/SKILL.md",
-      "sha256": "cd72d42360ecd6949a6ba3222ac086be3c2908cdda66e4137843f26950b917dc",
       "kind": "skill",
-      "disposition": "PENDING_INTEGRATION",
-      "authority": "doc/project-management/agent-coordination.rst"
+      "disposition": "INTEGRATED",
+      "authority": "doc/project-management/agent-coordination.rst",
+      "sha256_at_integration": "cd72d42360ecd6949a6ba3222ac086be3c2908cdda66e4137843f26950b917dc",
+      "integrated_in": "387782a"
     },
     {
       "path": ".agents/skills/systematic-debugging/SKILL.md",
-      "sha256": "f4b9738de76bd07b888b4ce48fa7adc6ee883f75c006813318ddf873228d0a3a",
       "kind": "skill",
-      "disposition": "PENDING_INTEGRATION",
-      "authority": "doc/project-management/agent-coordination.rst"
+      "disposition": "INTEGRATED",
+      "authority": "doc/project-management/agent-coordination.rst",
+      "sha256_at_integration": "f4b9738de76bd07b888b4ce48fa7adc6ee883f75c006813318ddf873228d0a3a",
+      "integrated_in": "387782a"
     },
     {
       "path": "doc/project-management/agent-coordination.rst",
-      "sha256": "62166ca7c65f3cec410d2aedcc472224032f8aaa8f4f74199c8b50ea6491ada3",
       "kind": "authority",
-      "disposition": "PENDING_INTEGRATION",
-      "authority": "doc/project-management/agent-coordination.rst"
+      "disposition": "INTEGRATED",
+      "authority": "doc/project-management/agent-coordination.rst",
+      "sha256_at_integration": "62166ca7c65f3cec410d2aedcc472224032f8aaa8f4f74199c8b50ea6491ada3",
+      "integrated_in": "387782a"
     }
   ],
   "evidence": [

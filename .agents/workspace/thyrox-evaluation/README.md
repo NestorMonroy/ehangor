@@ -14,7 +14,7 @@ ehangor sin dependencia ni reconstrucción de Thyrox.
 | Autoridad de destino | `doc/knowledge-base/research/thyrox-analysis.rst`, §17 (la evaluación consolidada vive allí; este espacio no la duplica) |
 | Referencias | `/tmp/thyrox` (Git, `develop@59dfd02`; rama remota `feature/provider-consolidation-recovery@5bc5c6b`); `/tmp/thyrox-dev` y `/tmp/thyrox-pcr` (copias sin Git de `src/` y `tests/`, verificadas por contenido) |
 | Material temporal (no versionado) | `/tmp/thyrox-eval-scratch/`: extracción `git archive` de `5bc5c6b` y guiones de censo; se reconstruye con los órdenes de `findings/` |
-| Estado de integración | Pendiente de integración por la coordinación |
+| Estado de integración | Integrado en `b59875f` (§17 del análisis) |
 | Disposición prevista | Hallazgos: conservados como evidencia hasta que la coordinación integre las propuestas; después, sustituibles por el §17 del análisis |
 
 ## Hallazgos

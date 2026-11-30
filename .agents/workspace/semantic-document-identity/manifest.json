@@ -1,0 +1,55 @@
+{
+  "activity": "semantic-document-identity",
+  "objective": "Identidad semántica de documentos y diagramas de doc/ sin ordinales (§133–§141)",
+  "roles": [
+    "knowledge-management",
+    "architecture"
+  ],
+  "provenance": {
+    "instruction": "1.4.3",
+    "branch": "ws/semantic-document-identity",
+    "base_commit": "b76c634",
+    "manifest_added_by": "coordinator, after integration (the activity had only README.md)"
+  },
+  "reproduction": "Rename table and updated references reproduce with git log --follow on the renamed paths",
+  "limitations": "The 53 architecture-0N labels were kept; no aliases added",
+  "target_authorities": [
+    "doc/architecture/",
+    "doc/standards/configuration-management.rst",
+    "doc/engineering/document-disposition.csv"
+  ],
+  "integration": "INTEGRATED in 2d0082b",
+  "disposition": "PRESERVED_AS_EVIDENCE",
+  "artifacts": [
+    {
+      "path": "findings/decisions-and-proposals.md",
+      "sha256": "a085d2f19df1a6368ee2a9f7ace12144b2c2aa5289308748bf9efaaa51350b21",
+      "role": "finding",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/rename-table.tsv",
+      "sha256": "e2da003a11cf9e19361a0245ec8f5d40e62392b162b54ef32f14151d19b1fef3",
+      "role": "finding",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/residual-occurrences.md",
+      "sha256": "b1ce4b1e45b4341539952525ed113bae48c8ee9ea328781bac728952c2cc7b28",
+      "role": "finding",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/updated-references.tsv",
+      "sha256": "08310a0f6fe6765850c8a4fb4ecb0f824b8e396db4c3f08386ab74391f03e6d8",
+      "role": "finding",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/verification.md",
+      "sha256": "335f32fcd31c64a4b1075164e68dae70d34d22e78320ac17df6ea7cf9d35fa91",
+      "role": "finding",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    }
+  ]
+}

@@ -47,23 +47,28 @@
   "artifacts": [
     {
       "path": "assignment.md",
-      "role": "assignment"
+      "role": "assignment",
+      "sha256": "c66c6348124675c35205c3f949f1a2ca19f4ea5157b9f7f00a2d552a4c9fd44f"
     },
     {
       "path": "findings/adr-audit.md",
-      "role": "finding"
+      "role": "finding",
+      "sha256": "cbafb6d3a842caea4bedf05c3d9839e611c21e683e4132b309ab4dac242ec15c"
     },
     {
       "path": "findings/apple-distribution-clause.md",
-      "role": "finding"
+      "role": "finding",
+      "sha256": "a2c283e2dabbe1ec55cb5b87f4d3f3fb637af3cbf11381ab31f52baa490f3656"
     },
     {
       "path": "findings/proposals.md",
-      "role": "proposals"
+      "role": "proposals",
+      "sha256": "9b33e231679727ba284488325cc735d34d8813a721a97f89ac4a2a64abfe455e"
     },
     {
       "path": "findings/verification.md",
-      "role": "verification"
+      "role": "verification",
+      "sha256": "3b8c94a39c84d160e1fc640ab86e7ca1089087d274e89a38a7bdcc3f4f2784be"
     }
   ],
   "evidence": [

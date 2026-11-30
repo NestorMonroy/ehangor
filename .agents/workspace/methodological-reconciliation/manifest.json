@@ -1,0 +1,44 @@
+{
+  "activity": "methodological-reconciliation",
+  "objective": "Revalidar ADR-0022, distinguir fases y disciplinas de RUP, revalidar el caso de desarrollo y aplicar UML en 24 horas y GRAPPLE",
+  "roles": [
+    "business-analysis",
+    "qa"
+  ],
+  "provenance": {
+    "instruction": "1.4.3",
+    "branch": "ws/methodological-reconciliation",
+    "base_commit": "c882fdf",
+    "manifest_added_by": "coordinator, after integration (the activity had only README.md)"
+  },
+  "reproduction": "Source passages are cited by file:line or PDF page in findings/source-verification.md",
+  "limitations": "Book sources are external and not versioned; RUP has no source text in the environment",
+  "target_authorities": [
+    "doc/architecture/decisions/adr-0041-early-investigation-and-evidence-based-approval.rst",
+    "doc/engineering/development-case.rst",
+    "doc/project-management/governance.rst",
+    "doc/knowledge-base/methodology/framework-integration.rst"
+  ],
+  "integration": "INTEGRATED in 698bae0",
+  "disposition": "PRESERVED_AS_EVIDENCE",
+  "artifacts": [
+    {
+      "path": "findings/methodological-reconciliation.md",
+      "sha256": "7e5b4246f3a74ea116ea215097cd44b9f9cb87489b46331295d2598c8cb95bfc",
+      "role": "finding",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/proposals.md",
+      "sha256": "357459842d0ed457487d5d822d38edc12ed501c7cb050ff3411d763138983f81",
+      "role": "finding",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/source-verification.md",
+      "sha256": "baf7648f437bbee39b6b2ea20473e66b66b192c25d36cecbdf5c8f13ddbab165",
+      "role": "finding",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    }
+  ]
+}

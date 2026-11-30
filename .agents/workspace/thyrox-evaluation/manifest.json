@@ -1,0 +1,40 @@
+{
+  "activity": "thyrox-evaluation",
+  "objective": "Evaluación diferencial de los mecanismos de Thyrox por responsabilidad y comportamiento, sin dependencia ni reconstrucción de Thyrox",
+  "roles": [
+    "research"
+  ],
+  "provenance": {
+    "instruction": "1.4.3 (§44–§51)",
+    "branch": "ws/thyrox-evaluation",
+    "base_commit": "b76c634",
+    "manifest_added_by": "coordinator, after integration (the activity had only README.md)"
+  },
+  "reproduction": "git -C <thyrox> ls-tree -r -l 5bc5c6b -- .claude/workbench and the commands recorded in each finding",
+  "limitations": "Requires a Thyrox clone with develop@59dfd02 and 5bc5c6b; the scratch extraction is not versioned",
+  "target_authorities": [
+    "doc/knowledge-base/research/thyrox-analysis.rst"
+  ],
+  "integration": "INTEGRATED in b59875f (thyrox-analysis.rst §17)",
+  "disposition": "PRESERVED_AS_EVIDENCE",
+  "artifacts": [
+    {
+      "path": "findings/mechanism-population.md",
+      "sha256": "ea68ae8466312cec9a7f4cc52b5fe04a3bb611de61f582d814aa93ff2380b288",
+      "role": "finding",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/proposals.md",
+      "sha256": "b238f4374e330d7ad705f9e4db5aff627df05d2c94498bf4613be7d260d35fc3",
+      "role": "finding",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/sources-and-integrity.md",
+      "sha256": "f75939bb13664f0797c8e64422626cb8686e50594bb4660560ade28a7f702ec0",
+      "role": "finding",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    }
+  ]
+}

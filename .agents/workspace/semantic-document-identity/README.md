@@ -8,7 +8,7 @@
 | Rama | `ws/semantic-document-identity`, desde `process/agent-development-reconciliation` (`b76c634`) |
 | Alcance de escritura | `doc/` (documentos, diagramas, referencias), `tools/` y `tests/` con rutas afectadas; CSV de disposición y su vista, delegados en exclusiva por la renombración; este directorio |
 | Autoridades de destino | `doc/architecture/`, `doc/standards/configuration-management.rst` (N5), `doc/engineering/document-disposition.csv` |
-| Estado | Ejecutada; pendiente de integración por la coordinación |
+| Estado | Ejecutada; integrada en `2d0082b` |
 
 ## Resultado
 

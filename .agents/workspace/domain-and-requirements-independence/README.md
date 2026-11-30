@@ -17,11 +17,11 @@ resultados de la 1.4.2 y reconcilia las decisiones D141-01 a D141-09.
 
 | Archivo | Hito |
 |---|---|
-| `findings/01-domain-reconciliation.md` | Dominio (§157–§164, §101–§104, §107) |
-| `findings/02-technology-conditioned-requirements.md` | Requisitos condicionados por tecnología (§165–§169) |
-| `findings/03-results-of-1-4-2.md` | Aprovechamiento de la 1.4.2 (§175–§185) |
-| `findings/04-d141-and-local-server.md` | D141-01 a D141-09 y §173 |
-| `findings/05-proposals-for-other-authorities.md` | Propuestas textuales para autoridades ajenas |
+| `findings/domain-reconciliation.md` | Dominio (§157–§164, §101–§104, §107) |
+| `findings/technology-conditioned-requirements.md` | Requisitos condicionados por tecnología (§165–§169) |
+| `findings/results-of-1-4-2.md` | Aprovechamiento de la 1.4.2 (§175–§185) |
+| `findings/d141-and-local-server.md` | D141-01 a D141-09 y §173 |
+| `findings/proposals-for-other-authorities.md` | Propuestas textuales para autoridades ajenas |
 
 ## Reproducción
 

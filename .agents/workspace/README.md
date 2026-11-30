@@ -6,9 +6,9 @@ de destino de `doc/` prevalecen y el workspace no es una segunda base de
 conocimiento (§26). La versión de la instrucción figura solo como procedencia
 en cada manifiesto.
 
-Estado común de integración: `PENDING_INTEGRATION` (ramas
-`ws/knowledge-recovery` y `ws/knowledge-recovery-second-pass`, pendientes de
-la coordinación). Disposiciones y cifras:
+Estado común de integración: integradas en
+`process/agent-development-reconciliation` mediante fusiones con
+`--no-ff --no-commit` (instrucción 1.4.3, §89). Disposiciones y cifras:
 [`recovery-inventory/`](recovery-inventory/README.md). Verificación de
 identidad: `python3 -I .agents/workspace/recovery-inventory/scripts/verify_preserved.py`
 desde la raíz del repositorio.
@@ -45,6 +45,12 @@ desde la raíz del repositorio.
 | [`on-device-inference-research/`](on-device-inference-research/README.md) | Hallazgos de agentes | Inferencia local y aplicaciones de IA local | 7 | `PRESERVED_AS_EVIDENCE` | `on-device-inference-analysis.rst`, `local-ai-applications-analysis.rst`, `voiceblueprintpro-analysis.rst` |
 | [`reference-inventory/`](reference-inventory/README.md) | Hallazgos de agentes | Inventario de referencias | 10 | `PRESERVED_AS_EVIDENCE` | `reference-inventory.rst` |
 | [`recovery-inventory/`](recovery-inventory/README.md) | Inventario | Inventario de recuperación del conocimiento | 8 | `PENDING_INTEGRATION` | `agent-coordination.rst`, `execution-register.rst`, `continuity-plan.rst` |
-
-Actividades de otras ramas, no presentes en este árbol: `agent-roles-and-skills/`
-(`ws/agent-roles-and-skills`) y `thyrox-evaluation/` (`ws/thyrox-evaluation`).
+| [`agent-roles-and-skills/`](agent-roles-and-skills/README.md) | Hallazgos de agentes | Establecer el catálogo persistente de Agent Roles, las Skills necesarias, el contrato de asignación, la … | 27 | `PENDING_INTEGRATION` | `agent-coordination.rst` |
+| [`thyrox-evaluation/`](thyrox-evaluation/README.md) | Hallazgos de agentes | Evaluación diferencial de los mecanismos de Thyrox por responsabilidad y comportamiento, sin dependencia … | 3 | `PRESERVED_AS_EVIDENCE` | `thyrox-analysis.rst` |
+| [`semantic-document-identity/`](semantic-document-identity/README.md) | Hallazgos de agentes | Identidad semántica de documentos y diagramas de doc/ sin ordinales (§133–§141) | 5 | `PRESERVED_AS_EVIDENCE` | `architecture`, `configuration-management.rst`, `document-disposition.csv` |
+| [`domain-and-requirements-independence/`](domain-and-requirements-independence/README.md) | Hallazgos de agentes | Reconciliar el dominio con independencia tecnológica, inventariar requisitos condicionados por tecnología, … | 6 | `PRESERVED_AS_EVIDENCE` | `domain-model.rst`, `domain-dictionary.rst`, `requirements-classification.rst` … |
+| [`stakeholder-reconciliation/`](stakeholder-reconciliation/README.md) | Hallazgos de agentes | Reconcile stakeholders, actors, project and agent roles, declared needs and user processes; prepare … | 8 | `PENDING_INTEGRATION` | `stakeholders-and-needs.rst`, `business-objectives.rst`, `actors.rst` … |
+| [`methodological-reconciliation/`](methodological-reconciliation/README.md) | Hallazgos de agentes | Revalidar ADR-0022, distinguir fases y disciplinas de RUP, revalidar el caso de desarrollo y aplicar UML … | 3 | `PRESERVED_AS_EVIDENCE` | `adr-0041-early-investigation-and-evidence-based-approval.rst`, `development-case.rst`, `governance.rst` … |
+| [`integration-consistency/`](integration-consistency/README.md) | Hallazgos de agentes | Discriminating evidence for the I141-124b preventive measure | 3 | `PRESERVED_AS_EVIDENCE` | `compliance-matrix.rst`, `execution-register.rst` |
+| [`architecture-revalidation/`](architecture-revalidation/README.md) | Hallazgos de agentes | Auditar la población efectiva de ADR (§144), revisar la clasificación y las perspectivas (§142, §143), … | 5 | `PENDING_INTEGRATION` | `index.rst`, `architecture-classification.rst`, `target-architecture-and-evolution.rst` … |
+| [`cross-authority-reconciliation/`](cross-authority-reconciliation/README.md) | Hallazgos de agentes | Integrar las PROPUESTAS que los frentes ya integrados dejaron para autoridades fuera de su alcance, … | 1 | `PENDING_INTEGRATION` | `vision.rst`, `strategy-analysis.rst`, `actors.rst` … |

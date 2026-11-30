@@ -61,14 +61,38 @@
     }
   ],
   "artifacts": [
-    "prototypes/lecture-study-view.puml",
-    "prototypes/lecture-study-view.svg",
-    "prototypes/collection-navigation.puml",
-    "prototypes/collection-navigation.svg",
-    "prototypes/translation-review.puml",
-    "prototypes/translation-review.svg",
-    "prototypes/work-progress-and-recovery.puml",
-    "prototypes/work-progress-and-recovery.svg"
+    {
+      "path": "prototypes/lecture-study-view.puml",
+      "sha256": "993843bbc742f7fdb22d987d3c8cbd3506c1abb26f65ee481ba1825b7790cb0c"
+    },
+    {
+      "path": "prototypes/lecture-study-view.svg",
+      "sha256": "61fe1063103479a9172e7dee534805556e5779aa91e5196df1e40ea6078e169c"
+    },
+    {
+      "path": "prototypes/collection-navigation.puml",
+      "sha256": "be765a26df4c714a54111e87238776bd5ce30fa98a90d810fab17d627754a1e0"
+    },
+    {
+      "path": "prototypes/collection-navigation.svg",
+      "sha256": "45b92200d5bdb3bbea86fb2daa5c3710abeab54f433631df1258e998120b6a01"
+    },
+    {
+      "path": "prototypes/translation-review.puml",
+      "sha256": "4799c1d4fa2b8b2d4886e1c1764396f8e15ebb36589368f0a8b8e82e3b9061fe"
+    },
+    {
+      "path": "prototypes/translation-review.svg",
+      "sha256": "be4fc6e7697035a5b2fccb9b53b23362d9a8a317d39d5ed9e9df430289a8cc78"
+    },
+    {
+      "path": "prototypes/work-progress-and-recovery.puml",
+      "sha256": "16c1a7ea0b2855ecd49cd978ab2a327927c2a80a4e0668ddbb4f526fa20dcac7"
+    },
+    {
+      "path": "prototypes/work-progress-and-recovery.svg",
+      "sha256": "96e4d9f4e4ac23e2b1c853bcd04b3077eaed878475b24c23863fc5122e678151"
+    }
   ],
   "evidence": [
     {

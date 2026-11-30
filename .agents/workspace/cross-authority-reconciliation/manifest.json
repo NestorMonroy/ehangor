@@ -41,7 +41,10 @@
       "doc/quality/experiments/*.json"
     ]
   },
-  "roles": ["knowledge-management", "business-analysis"],
+  "roles": [
+    "knowledge-management",
+    "business-analysis"
+  ],
   "provenance": {
     "instruction": "1.4.3",
     "execution": "RUN-1.4.3",
@@ -49,7 +52,7 @@
       ".agents/workspace/agent-roles-and-skills/findings/proposals.md",
       ".agents/workspace/thyrox-evaluation/findings/proposals.md",
       ".agents/workspace/stakeholder-reconciliation/findings/proposals.md",
-      ".agents/workspace/domain-and-requirements-independence/findings/05-proposals-for-other-authorities.md",
+      ".agents/workspace/domain-and-requirements-independence/findings/proposals-for-other-authorities.md",
       ".agents/workspace/methodological-reconciliation/findings/proposals.md",
       ".agents/workspace/recovery-inventory/findings/knowledge-recovery.md"
     ]
@@ -69,7 +72,8 @@
       "path": "scripts/origin-map.py",
       "kind": "script",
       "disposition": "PRESERVED_AS_EVIDENCE",
-      "authority": "findings/reconciliation.md, §2.2"
+      "authority": "findings/reconciliation.md, §2.2",
+      "sha256": "b5cafbde3c024dea7d8c0ca284b9b1316e4aee3890b7510695a0f8a237a749b5"
     }
   ],
   "evidence": [
@@ -86,7 +90,9 @@
       "level": "Ejecutado"
     }
   ],
-  "reproduction": ["scripts/origin-map.py"],
+  "reproduction": [
+    "scripts/origin-map.py"
+  ],
   "limitations": [
     "El texto de las instrucciones 1.4.1 y 1.4.3 no está disponible en este entorno: las citas a sus secciones se apoyan en las autoridades del repositorio que las registran",
     "No se comprobó si las propuestas de los frentes no incluidas en el encargo ya están aplicadas (proposals.md, C-5)",
