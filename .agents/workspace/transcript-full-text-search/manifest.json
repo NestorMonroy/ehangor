@@ -1,144 +1,144 @@
 {
- "activity": "transcript-full-text-search",
- "kind": "experiment",
- "title": "Búsqueda de texto completo en segmentos de transcripción (SQLite FTS5)",
- "objective": "Comprobar si un segmento temporizado se localiza con su instante sin LLM, con tres tokenizadores FTS5 sobre un corpus sintético es/ru/zh/en.",
- "git": {
-  "recovery": {
-   "base_branch": "process/agent-development-reconciliation",
-   "base_commit": "b76c634",
-   "branch": "ws/knowledge-recovery",
-   "worktree": "/tmp/w143-recovery"
+  "activity": "transcript-full-text-search",
+  "kind": "experiment",
+  "title": "Búsqueda de texto completo en segmentos de transcripción (SQLite FTS5)",
+  "objective": "Comprobar si un segmento temporizado se localiza con su instante sin LLM, con tres tokenizadores FTS5 sobre un corpus sintético es/ru/zh/en.",
+  "git": {
+    "recovery": {
+      "base_branch": "process/agent-development-reconciliation",
+      "base_commit": "b76c634",
+      "branch": "ws/knowledge-recovery",
+      "worktree": "/tmp/w143-recovery"
+    },
+    "origin": {
+      "research_branch": "research/model-resources-and-native-integration",
+      "front": "ws/retrieval y ws/corrections",
+      "evidence_commit": "20c4fe5",
+      "run_date_utc": "2026-11-29"
+    },
+    "origin_commits_in_history": {
+      "20c4fe5": true
+    },
+    "second_pass": {
+      "base_branch": "process/agent-development-reconciliation",
+      "base_commit": "698bae0",
+      "branch": "ws/knowledge-recovery-second-pass",
+      "worktree": "/tmp/w143-recovery2"
+    }
   },
-  "origin": {
-   "research_branch": "research/model-resources-and-native-integration",
-   "front": "ws/retrieval y ws/corrections",
-   "evidence_commit": "20c4fe5",
-   "run_date_utc": "2026-11-29"
+  "scope": {
+    "write_scope": [
+      ".agents/workspace/transcript-full-text-search/**"
+    ]
   },
-  "origin_commits_in_history": {
-   "20c4fe5": true
+  "provenance": {
+    "instruction": "1.4.2",
+    "sections": [
+      "126"
+    ],
+    "agent": "retrieval",
+    "execution": "RUN-1.4.2",
+    "recovered_by": "knowledge-recovery (RUN-1.4.3, instrucción 1.4.3 §14-§21, §27-§32, §205)",
+    "recovered_on": "2026-11-30",
+    "second_pass": {
+      "recovered_by": "knowledge-recovery, segunda pasada (RUN-1.4.3, instrucción 1.4.3 §14-§21, §31)",
+      "recovered_on": "2026-11-30",
+      "sources": [
+        "/tmp/corr-scripts/gen"
+      ],
+      "summary": "Generador del JSON de evidencia (fts.py): con scripts/fts_segments.py, results/fts-result.json y results/fts-evidence.json regenera transcript-full-text-search.json byte a byte."
+    }
   },
-  "second_pass": {
-   "base_branch": "process/agent-development-reconciliation",
-   "base_commit": "698bae0",
-   "branch": "ws/knowledge-recovery-second-pass",
-   "worktree": "/tmp/w143-recovery2"
-  }
- },
- "scope": {
-  "write_scope": [
-   ".agents/workspace/transcript-full-text-search/**"
-  ]
- },
- "provenance": {
-  "instruction": "1.4.2",
-  "sections": [
-   "126"
+  "references": [],
+  "dependencies": [
+    "Python 3.13.18 con sqlite3 3.53.1 (FTS5, tokenizador trigram)"
   ],
-  "agent": "retrieval",
-  "execution": "RUN-1.4.2",
-  "recovered_by": "knowledge-recovery (RUN-1.4.3, instrucción 1.4.3 §14-§21, §27-§32, §205)",
-  "recovered_on": "2026-11-30",
-  "second_pass": {
-   "recovered_by": "knowledge-recovery, segunda pasada (RUN-1.4.3, instrucción 1.4.3 §14-§21, §31)",
-   "recovered_on": "2026-11-30",
-   "sources": [
-    "/tmp/corr-scripts/gen"
-   ],
-   "summary": "Generador del JSON de evidencia (fts.py): con scripts/fts_segments.py, results/fts-result.json y results/fts-evidence.json regenera transcript-full-text-search.json byte a byte."
-  }
- },
- "references": [],
- "dependencies": [
-  "Python 3.13.18 con sqlite3 3.53.1 (FTS5, tokenizador trigram)"
- ],
- "experimental_conditions": "Corpus sintético de 10 segmentos escrito en el propio guion; sin contenido de terceros.",
- "artifacts": [
-  {
-   "path": "scripts/fts_segments.py",
-   "role": "script",
-   "origin": "/tmp/exp142/retrieval/scripts/fts_segments.py",
-   "sha256": "50347eddf23a83c07beb89f5646c79e8b2a31e669fb0199ae6577b6b9388e161",
-   "size_bytes": 3086,
-   "registered_in": [
-    "doc/quality/experiments/transcript-full-text-search.json#provenance.script.sha256",
-    "doc/knowledge-base/research/search-and-retrieval-analysis.rst (fts_segments.py, SHA-256 50347edd…)"
-   ],
-   "verification": "MATCHES_REGISTERED",
-   "disposition": "PRESERVED_AS_EVIDENCE"
-  },
-  {
-   "path": "results/fts-result.json",
-   "role": "result",
-   "origin": "/tmp/exp142/retrieval/fts/fts-result.json",
-   "sha256": "f09a5c8c2d2c38b724ba42e1a28b70a355160bfd41b7879005aa1fde1147f8e3",
-   "size_bytes": 4897,
-   "registered_in": [
-    "doc/quality/experiments/transcript-full-text-search.json#provenance.raw_result.sha256"
-   ],
-   "verification": "MATCHES_REGISTERED",
-   "disposition": "PRESERVED_AS_EVIDENCE"
-  },
-  {
-   "path": "results/fts-evidence.json",
-   "role": "result",
-   "origin": "/tmp/exp142/retrieval/fts-evidence.json",
-   "sha256": "7232c4a8d22860d70eaedbd227ff13815211cf6b849fc11c1abbe1d289572786",
-   "size_bytes": 1490,
-   "registered_in": [
-    "doc/quality/experiments/transcript-full-text-search.json#provenance.summary.sha256"
-   ],
-   "verification": "MATCHES_REGISTERED",
-   "disposition": "PRESERVED_AS_EVIDENCE"
-  },
-  {
-   "path": "scripts/fts.py",
-   "role": "script",
-   "origin": "/tmp/corr-scripts/gen/fts.py",
-   "sha256": "fe0e50ab43468da467196895c39014b2545e278eba5741002311d4aa6e0e1448",
-   "size_bytes": 2526,
-   "registered_in": [],
-   "verification": "NO_REGISTERED_HASH",
-   "disposition": "PRESERVED_AS_EVIDENCE",
-   "recovered_by": "second-pass"
-  }
- ],
- "not_preserved": [],
- "evidence": [
-  {
-   "path": "doc/quality/experiments/transcript-full-text-search.json",
-   "sha256_at_base": "4b306fa66f8920cfb32228766e4e63576fddc7901f001496cd4d486aace523cc"
-  }
- ],
- "target_authorities": [
-  "doc/knowledge-base/research/search-and-retrieval-analysis.rst"
- ],
- "integration": {
-  "state": "PENDING_INTEGRATION",
-  "branch": "ws/knowledge-recovery",
-  "commit": null,
-  "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
- },
- "reproduction": [
-  "`python3 -I scripts/fts_segments.py > fts-result.json` y comparar con `results/fts-result.json` (SHA-256 f09a5c8c… registrado en el JSON publicado; idéntico en esta recuperación) y con la matriz `results.matrix` del JSON publicado.",
-  "python3 -I scripts/fts.py scripts/fts_segments.py results/fts-result.json results/fts-evidence.json > out.json; igual byte a byte a doc/quality/experiments/transcript-full-text-search.json (Ejecutado en la segunda pasada)."
- ],
- "limitations": [
-  "fts-evidence.json (resumen intermedio) se conserva porque su SHA-256 está registrado; el JSON publicado es la copia durable y no se regenera con un guion conservado."
- ],
- "recovery": "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
- "disposition": "PRESERVED_AS_EVIDENCE",
- "verification": {
-  "date_utc": "2026-11-30",
-  "kind": "exact reproduction",
-  "summary": [
-   "fts_segments.py coincide con provenance.script (50347edd…); fts-result.json y fts-evidence.json coinciden con provenance.raw_result y provenance.summary.",
-   "Nueva ejecución (Python 3.13.18, SQLite 3.53.1) produce fts-result.json idéntico (SHA-256 f09a5c8c…e3).",
-   "La matriz derivada de la salida es igual a results.matrix del JSON publicado (3 tokenizadores, 36 celdas)."
+  "experimental_conditions": "Corpus sintético de 10 segmentos escrito en el propio guion; sin contenido de terceros.",
+  "artifacts": [
+    {
+      "path": "scripts/fts_segments.py",
+      "role": "script",
+      "origin": "/tmp/exp142/retrieval/scripts/fts_segments.py",
+      "sha256": "50347eddf23a83c07beb89f5646c79e8b2a31e669fb0199ae6577b6b9388e161",
+      "size_bytes": 3086,
+      "registered_in": [
+        "doc/quality/experiments/transcript-full-text-search.json#provenance.script.sha256",
+        "doc/knowledge-base/research/search-and-retrieval-analysis.rst (fts_segments.py, SHA-256 50347edd…)"
+      ],
+      "verification": "MATCHES_REGISTERED",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/fts-result.json",
+      "role": "result",
+      "origin": "/tmp/exp142/retrieval/fts/fts-result.json",
+      "sha256": "f09a5c8c2d2c38b724ba42e1a28b70a355160bfd41b7879005aa1fde1147f8e3",
+      "size_bytes": 4897,
+      "registered_in": [
+        "doc/quality/experiments/transcript-full-text-search.json#provenance.raw_result.sha256"
+      ],
+      "verification": "MATCHES_REGISTERED",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/fts-evidence.json",
+      "role": "result",
+      "origin": "/tmp/exp142/retrieval/fts-evidence.json",
+      "sha256": "7232c4a8d22860d70eaedbd227ff13815211cf6b849fc11c1abbe1d289572786",
+      "size_bytes": 1490,
+      "registered_in": [
+        "doc/quality/experiments/transcript-full-text-search.json#provenance.summary.sha256"
+      ],
+      "verification": "MATCHES_REGISTERED",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "scripts/fts.py",
+      "role": "script",
+      "origin": "/tmp/corr-scripts/gen/fts.py",
+      "sha256": "fe0e50ab43468da467196895c39014b2545e278eba5741002311d4aa6e0e1448",
+      "size_bytes": 2526,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    }
   ],
-  "command": "python3 -I scripts/fts_segments.py > out.json",
-  "output_sha256": "f09a5c8c2d2c38b724ba42e1a28b70a355160bfd41b7879005aa1fde1147f8e3",
-  "result": "IDENTICAL"
- }
+  "not_preserved": [],
+  "evidence": [
+    {
+      "path": "doc/quality/experiments/transcript-full-text-search.json",
+      "sha256_at_base": "4b306fa66f8920cfb32228766e4e63576fddc7901f001496cd4d486aace523cc"
+    }
+  ],
+  "target_authorities": [
+    "doc/knowledge-base/research/search-and-retrieval-analysis.rst"
+  ],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "branch": "ws/knowledge-recovery",
+    "commit": null,
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+  },
+  "reproduction": [
+    "`python3 -I scripts/fts_segments.py > fts-result.json` y comparar con `results/fts-result.json` (SHA-256 f09a5c8c… registrado en el JSON publicado; idéntico en esta recuperación) y con la matriz `results.matrix` del JSON publicado.",
+    "python3 -I scripts/fts.py scripts/fts_segments.py results/fts-result.json results/fts-evidence.json > out.json; igual byte a byte a doc/quality/experiments/transcript-full-text-search.json (Ejecutado en la segunda pasada)."
+  ],
+  "limitations": [
+    "fts-evidence.json (resumen intermedio) se conserva porque su SHA-256 está registrado; el JSON publicado es la copia durable y no se regenera con un guion conservado."
+  ],
+  "recovery": "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
+  "disposition": "PRESERVED_AS_EVIDENCE",
+  "verification": {
+    "date_utc": "2026-11-30",
+    "kind": "exact reproduction",
+    "summary": [
+      "fts_segments.py coincide con provenance.script (50347edd…); fts-result.json y fts-evidence.json coinciden con provenance.raw_result y provenance.summary.",
+      "Nueva ejecución (Python 3.13.18, SQLite 3.53.1) produce fts-result.json idéntico (SHA-256 f09a5c8c…e3).",
+      "La matriz derivada de la salida es igual a results.matrix del JSON publicado (3 tokenizadores, 36 celdas)."
+    ],
+    "command": "python3 -I scripts/fts_segments.py > out.json",
+    "output_sha256": "f09a5c8c2d2c38b724ba42e1a28b70a355160bfd41b7879005aa1fde1147f8e3",
+    "result": "IDENTICAL"
+  }
 }

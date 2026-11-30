@@ -1,347 +1,347 @@
 {
- "activity": "compliance-reconciliation",
- "kind": "findings",
- "title": "Reconciliación de obligaciones (matriz de cumplimiento)",
- "objective": "Conservar los hallazgos operativos de los frentes obligations. Los generadores de filas no se conservan: sus 507 identificadores (I140, I141, I142) están en la matriz.",
- "git": {
-  "recovery": {
-   "base_branch": "process/agent-development-reconciliation",
-   "base_commit": "b76c634",
-   "branch": "ws/knowledge-recovery",
-   "worktree": "/tmp/w143-recovery"
+  "activity": "compliance-reconciliation",
+  "kind": "findings",
+  "title": "Reconciliación de obligaciones (matriz de cumplimiento)",
+  "objective": "Conservar los hallazgos operativos de los frentes obligations. Los generadores de filas no se conservan: sus 507 identificadores (I140, I141, I142) están en la matriz.",
+  "git": {
+    "recovery": {
+      "base_branch": "process/agent-development-reconciliation",
+      "base_commit": "b76c634",
+      "branch": "ws/knowledge-recovery",
+      "worktree": "/tmp/w143-recovery"
+    },
+    "origin": {
+      "fronts": {
+        "ws/obligations (analysis)": "eb93219",
+        "ws/obligations (multimedia)": "1cc10f2",
+        "ws/obligations (differential)": "ccf844c"
+      }
+    },
+    "origin_commits_in_history": {
+      "eb93219": true,
+      "1cc10f2": true,
+      "ccf844c": true
+    },
+    "second_pass": {
+      "base_branch": "process/agent-development-reconciliation",
+      "base_commit": "698bae0",
+      "branch": "ws/knowledge-recovery-second-pass",
+      "worktree": "/tmp/w143-recovery2"
+    }
   },
-  "origin": {
-   "fronts": {
-    "ws/obligations (analysis)": "eb93219",
-    "ws/obligations (multimedia)": "1cc10f2",
-    "ws/obligations (differential)": "ccf844c"
-   }
+  "scope": {
+    "write_scope": [
+      ".agents/workspace/compliance-reconciliation/**"
+    ]
   },
-  "origin_commits_in_history": {
-   "eb93219": true,
-   "1cc10f2": true,
-   "ccf844c": true
+  "provenance": {
+    "instruction": "1.4.0; 1.4.1; 1.4.2",
+    "agent": "obligations",
+    "execution": "RUN-1.4.0; RUN-1.4.1; RUN-1.4.2",
+    "recovered_by": "knowledge-recovery (RUN-1.4.3, instrucción 1.4.3 §14-§21, §27-§32, §205)",
+    "recovered_on": "2026-11-30",
+    "second_pass": {
+      "recovered_by": "knowledge-recovery, segunda pasada (RUN-1.4.3, instrucción 1.4.3 §14-§21, §31)",
+      "recovered_on": "2026-11-30",
+      "sources": [
+        "/tmp/obl",
+        "/tmp/obl130",
+        "/tmp/ev121-obl",
+        "/tmp/ev121-obl2",
+        "/tmp/ev111"
+      ],
+      "summary": "Medios de la reconciliación de obligaciones de la 1.2.0 a la 1.3.0 (recuento, comparación, identificadores, consultas y controles de anulación) y estados por obligación de dos commits."
+    }
   },
-  "second_pass": {
-   "base_branch": "process/agent-development-reconciliation",
-   "base_commit": "698bae0",
-   "branch": "ws/knowledge-recovery-second-pass",
-   "worktree": "/tmp/w143-recovery2"
-  }
- },
- "scope": {
-  "write_scope": [
-   ".agents/workspace/compliance-reconciliation/**"
-  ]
- },
- "provenance": {
-  "instruction": "1.4.0; 1.4.1; 1.4.2",
-  "agent": "obligations",
-  "execution": "RUN-1.4.0; RUN-1.4.1; RUN-1.4.2",
-  "recovered_by": "knowledge-recovery (RUN-1.4.3, instrucción 1.4.3 §14-§21, §27-§32, §205)",
-  "recovered_on": "2026-11-30",
-  "second_pass": {
-   "recovered_by": "knowledge-recovery, segunda pasada (RUN-1.4.3, instrucción 1.4.3 §14-§21, §31)",
-   "recovered_on": "2026-11-30",
-   "sources": [
-    "/tmp/obl",
-    "/tmp/obl130",
-    "/tmp/ev121-obl",
-    "/tmp/ev121-obl2",
-    "/tmp/ev111"
-   ],
-   "summary": "Medios de la reconciliación de obligaciones de la 1.2.0 a la 1.3.0 (recuento, comparación, identificadores, consultas y controles de anulación) y estados por obligación de dos commits."
-  }
- },
- "references": [],
- "dependencies": [],
- "experimental_conditions": null,
- "artifacts": [
-  {
-   "path": "findings/obligations-agent-vision-run.md",
-   "role": "finding",
-   "origin": "/tmp/ctx140/findings/obligations.md",
-   "sha256": "0aab0cd8c3818532e799397e120cc559f44ecb426eb19cd91b50a9b0358c0ca8",
-   "size_bytes": 7302,
-   "registered_in": [],
-   "verification": "NO_REGISTERED_HASH",
-   "disposition": "PRESERVED_AS_EVIDENCE"
+  "references": [],
+  "dependencies": [],
+  "experimental_conditions": null,
+  "artifacts": [
+    {
+      "path": "findings/obligations-agent-vision-run.md",
+      "role": "finding",
+      "origin": "/tmp/ctx140/findings/obligations.md",
+      "sha256": "0aab0cd8c3818532e799397e120cc559f44ecb426eb19cd91b50a9b0358c0ca8",
+      "size_bytes": 7302,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/obligations-agent-multimedia-run.md",
+      "role": "finding",
+      "origin": "/tmp/ctx141/findings/obligations.md",
+      "sha256": "f11b13486e9b4c8e25c444b273deadb22f79eddc69c7287f93cfb27b8c397d1e",
+      "size_bytes": 1839,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/obligations-agent-differential-run.md",
+      "role": "finding",
+      "origin": "/tmp/ctx142/findings/obligations.md",
+      "sha256": "19adc1d7bfd72b1570dcf471a4c4df94a249bc1649d389aac38084d31a9e4acf",
+      "size_bytes": 6998,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "configuration/instruction-headings-1-0-0-to-1-1-1.txt",
+      "role": "configuration",
+      "origin": "/tmp/ev111/headings.txt",
+      "sha256": "97757043bf8f7efe5598c00ef4a5c4d3a8df0e66ebc1adec29e354114a2c2918",
+      "size_bytes": 11393,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/states-2a7e964.txt",
+      "role": "result",
+      "origin": "/tmp/ev121-obl/2a7e964.txt",
+      "sha256": "e9c11e08702a323bf55f241b958b17c484ed7abaecfd1f1d3ec4d2167f8823d3",
+      "size_bytes": 2737,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "scripts/annul-phase1.sh",
+      "role": "script",
+      "origin": "/tmp/ev121-obl/annul.sh",
+      "sha256": "00fa4dc33a5493713bce3cf334232db0bfc9d00221c71344da3a140c8554898c",
+      "size_bytes": 558,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/states-dd9523d.txt",
+      "role": "result",
+      "origin": "/tmp/ev121-obl/dd9523d.txt",
+      "sha256": "a33fc043558250589473e8bc8ec6b65b19834f2a018f3e36f4bf55fa686eec4d",
+      "size_bytes": 2707,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "scripts/annul-phase2.sh",
+      "role": "script",
+      "origin": "/tmp/ev121-obl2/annul.sh",
+      "sha256": "b24858c776b33deb58a54e9461d7d268a8b4c3689764fc908be7b2544ba73f40",
+      "size_bytes": 562,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "scripts/compare.py",
+      "role": "script",
+      "origin": "/tmp/obl/compare.py",
+      "sha256": "136e29531bca4d7ed19b58adb23bd7fb186c178ace0fc55cd3fe860ed812da4d",
+      "size_bytes": 1023,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "scripts/identifiers.py",
+      "role": "script",
+      "origin": "/tmp/obl/identifiers.py",
+      "sha256": "1d52fcb672a8aff241199ed9b62f1bec5a8a0c2239df076e183780279f6cbcc4",
+      "size_bytes": 1143,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "scripts/build.py",
+      "role": "script",
+      "origin": "/tmp/obl/build.py",
+      "sha256": "4b2dc3b37711af928467d4ed443a7bca41ee564e28126759127b638c9faa69ab",
+      "size_bytes": 2977,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "scripts/count-obligations-command.txt",
+      "role": "script",
+      "origin": "/tmp/obl/cmd.txt",
+      "sha256": "34277fbd2c812e6741e197c535f582d06f638cc0a9c139d47ef21e49a8d90ded",
+      "size_bytes": 307,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "scripts/measure.py",
+      "role": "script",
+      "origin": "/tmp/obl/measure.py",
+      "sha256": "49df5efd06fc2f040a32a4f82b5fdefc8b8da4ff62fdca78afb4f2661942f60c",
+      "size_bytes": 4676,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "scripts/dump.py",
+      "role": "script",
+      "origin": "/tmp/obl130/dump.py",
+      "sha256": "8b282f1bb6b0752376896b086c51338a44192ed99f87e3da17be6644179154ad",
+      "size_bytes": 485,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "scripts/kw2.py",
+      "role": "script",
+      "origin": "/tmp/obl130/kw2.py",
+      "sha256": "387fd0269c237e4653ec92ce3b7c0d0c4cea9804ff67fa0a42e9d5359b73b856",
+      "size_bytes": 609,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "scripts/kw.py",
+      "role": "script",
+      "origin": "/tmp/obl130/kw.py",
+      "sha256": "abb4be6221f5ff0ab28d330873e849b345d6b5bed5cb03f7b1b846b4f85f8325",
+      "size_bytes": 481,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "scripts/open.py",
+      "role": "script",
+      "origin": "/tmp/obl130/open.py",
+      "sha256": "c66461d60bf130079f6c3b77835ef8c0e8ca8b77a8ab8a55515dbc33b80062d3",
+      "size_bytes": 376,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "scripts/scopes.py",
+      "role": "script",
+      "origin": "/tmp/obl130/scopes.py",
+      "sha256": "b3cb6aa8d249d43eef623d7fa7c0e5d0d5e281b95ce62d416ea165721c6e2e10",
+      "size_bytes": 346,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "scripts/crit.py",
+      "role": "script",
+      "origin": "/tmp/obl130/crit.py",
+      "sha256": "9134cc10425cf1888f161f2d75a87b6b3fb524626d0e8159c9184649539c9ea9",
+      "size_bytes": 341,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "scripts/run.py",
+      "role": "script",
+      "origin": "/tmp/obl130/null/run.py",
+      "sha256": "1b62d0a92a922b044c6a681de08ead34f9dc1cbfc74989b276c76ae73f9a223d",
+      "size_bytes": 1659,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    }
+  ],
+  "not_preserved": [
+    {
+      "origin": "/tmp/obl142/gen_rows.py, apply.py, multi.py, rows.py",
+      "disposition": "INTEGRATED",
+      "destination": "doc/project-management/compliance-matrix.rst",
+      "justification": "104/104 identificadores I142 presentes en la matriz; el texto de las filas es el de la autoridad",
+      "verification": "Ejecutado (identificadores)"
+    },
+    {
+      "origin": "/tmp/obl142 (csv.bak, index.bak, view*.rst, m3a.rst, matrix-*.rst, html, gates*.log)",
+      "disposition": "SUPERSEDED",
+      "destination": "autoridades de doc/",
+      "justification": "Copias de autoridades, construcciones y salidas de gates",
+      "verification": "-"
+    },
+    {
+      "origin": "/tmp/ctx141/obl141.py",
+      "disposition": "INTEGRATED",
+      "destination": "doc/project-management/compliance-matrix.rst",
+      "justification": "150/150 identificadores I141 presentes",
+      "verification": "Ejecutado (identificadores)",
+      "sha256": "05e9263e49bcdf9c8ce2688e98e7db37ebb848de1258a640f8285ca7ac616fba",
+      "size_bytes": 69703
+    },
+    {
+      "origin": "/tmp/ctx140/obl-gen/rows140.py, patch.py",
+      "disposition": "INTEGRATED",
+      "destination": "doc/project-management/compliance-matrix.rst",
+      "justification": "241/241 identificadores I140 presentes",
+      "verification": "Ejecutado (identificadores)"
+    },
+    {
+      "origin": "/tmp/obl130/rows130.py",
+      "disposition": "INTEGRATED",
+      "destination": "doc/project-management/compliance-matrix.rst",
+      "justification": "162/162 identificadores I130 presentes",
+      "verification": "Ejecutado (identificadores)",
+      "sha256": "eac8bf8cde22c25305cabbbcd025bce0c57257c66d4c66086ee19d87e30ad41d",
+      "size_bytes": 75523
+    },
+    {
+      "origin": "/tmp/ctx140/rows.tsv, i130rows.txt",
+      "disposition": "SUPERSEDED",
+      "destination": "doc/project-management/compliance-matrix.rst",
+      "justification": "Extractos de la matriz",
+      "verification": "Inspeccionado"
+    },
+    {
+      "origin": "/tmp/exp142/obligations/*.diff",
+      "disposition": "SUPERSEDED",
+      "destination": "doc/engineering/document-disposition.rst",
+      "justification": "Diferencias de la vista generada",
+      "verification": "-"
+    }
+  ],
+  "evidence": [],
+  "target_authorities": [
+    "doc/project-management/compliance-matrix.rst"
+  ],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "branch": "ws/knowledge-recovery",
+    "commit": null,
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
   },
-  {
-   "path": "findings/obligations-agent-multimedia-run.md",
-   "role": "finding",
-   "origin": "/tmp/ctx141/findings/obligations.md",
-   "sha256": "f11b13486e9b4c8e25c444b273deadb22f79eddc69c7287f93cfb27b8c397d1e",
-   "size_bytes": 1839,
-   "registered_in": [],
-   "verification": "NO_REGISTERED_HASH",
-   "disposition": "PRESERVED_AS_EVIDENCE"
-  },
-  {
-   "path": "findings/obligations-agent-differential-run.md",
-   "role": "finding",
-   "origin": "/tmp/ctx142/findings/obligations.md",
-   "sha256": "19adc1d7bfd72b1570dcf471a4c4df94a249bc1649d389aac38084d31a9e4acf",
-   "size_bytes": 6998,
-   "registered_in": [],
-   "verification": "NO_REGISTERED_HASH",
-   "disposition": "PRESERVED_AS_EVIDENCE"
-  },
-  {
-   "path": "configuration/instruction-headings-1-0-0-to-1-1-1.txt",
-   "role": "configuration",
-   "origin": "/tmp/ev111/headings.txt",
-   "sha256": "97757043bf8f7efe5598c00ef4a5c4d3a8df0e66ebc1adec29e354114a2c2918",
-   "size_bytes": 11393,
-   "registered_in": [],
-   "verification": "NO_REGISTERED_HASH",
-   "disposition": "PRESERVED_AS_EVIDENCE",
-   "recovered_by": "second-pass"
-  },
-  {
-   "path": "results/states-2a7e964.txt",
-   "role": "result",
-   "origin": "/tmp/ev121-obl/2a7e964.txt",
-   "sha256": "e9c11e08702a323bf55f241b958b17c484ed7abaecfd1f1d3ec4d2167f8823d3",
-   "size_bytes": 2737,
-   "registered_in": [],
-   "verification": "NO_REGISTERED_HASH",
-   "disposition": "PRESERVED_AS_EVIDENCE",
-   "recovered_by": "second-pass"
-  },
-  {
-   "path": "scripts/annul-phase1.sh",
-   "role": "script",
-   "origin": "/tmp/ev121-obl/annul.sh",
-   "sha256": "00fa4dc33a5493713bce3cf334232db0bfc9d00221c71344da3a140c8554898c",
-   "size_bytes": 558,
-   "registered_in": [],
-   "verification": "NO_REGISTERED_HASH",
-   "disposition": "PRESERVED_AS_EVIDENCE",
-   "recovered_by": "second-pass"
-  },
-  {
-   "path": "results/states-dd9523d.txt",
-   "role": "result",
-   "origin": "/tmp/ev121-obl/dd9523d.txt",
-   "sha256": "a33fc043558250589473e8bc8ec6b65b19834f2a018f3e36f4bf55fa686eec4d",
-   "size_bytes": 2707,
-   "registered_in": [],
-   "verification": "NO_REGISTERED_HASH",
-   "disposition": "PRESERVED_AS_EVIDENCE",
-   "recovered_by": "second-pass"
-  },
-  {
-   "path": "scripts/annul-phase2.sh",
-   "role": "script",
-   "origin": "/tmp/ev121-obl2/annul.sh",
-   "sha256": "b24858c776b33deb58a54e9461d7d268a8b4c3689764fc908be7b2544ba73f40",
-   "size_bytes": 562,
-   "registered_in": [],
-   "verification": "NO_REGISTERED_HASH",
-   "disposition": "PRESERVED_AS_EVIDENCE",
-   "recovered_by": "second-pass"
-  },
-  {
-   "path": "scripts/compare.py",
-   "role": "script",
-   "origin": "/tmp/obl/compare.py",
-   "sha256": "136e29531bca4d7ed19b58adb23bd7fb186c178ace0fc55cd3fe860ed812da4d",
-   "size_bytes": 1023,
-   "registered_in": [],
-   "verification": "NO_REGISTERED_HASH",
-   "disposition": "PRESERVED_AS_EVIDENCE",
-   "recovered_by": "second-pass"
-  },
-  {
-   "path": "scripts/identifiers.py",
-   "role": "script",
-   "origin": "/tmp/obl/identifiers.py",
-   "sha256": "1d52fcb672a8aff241199ed9b62f1bec5a8a0c2239df076e183780279f6cbcc4",
-   "size_bytes": 1143,
-   "registered_in": [],
-   "verification": "NO_REGISTERED_HASH",
-   "disposition": "PRESERVED_AS_EVIDENCE",
-   "recovered_by": "second-pass"
-  },
-  {
-   "path": "scripts/build.py",
-   "role": "script",
-   "origin": "/tmp/obl/build.py",
-   "sha256": "4b2dc3b37711af928467d4ed443a7bca41ee564e28126759127b638c9faa69ab",
-   "size_bytes": 2977,
-   "registered_in": [],
-   "verification": "NO_REGISTERED_HASH",
-   "disposition": "PRESERVED_AS_EVIDENCE",
-   "recovered_by": "second-pass"
-  },
-  {
-   "path": "scripts/count-obligations-command.txt",
-   "role": "script",
-   "origin": "/tmp/obl/cmd.txt",
-   "sha256": "34277fbd2c812e6741e197c535f582d06f638cc0a9c139d47ef21e49a8d90ded",
-   "size_bytes": 307,
-   "registered_in": [],
-   "verification": "NO_REGISTERED_HASH",
-   "disposition": "PRESERVED_AS_EVIDENCE",
-   "recovered_by": "second-pass"
-  },
-  {
-   "path": "scripts/measure.py",
-   "role": "script",
-   "origin": "/tmp/obl/measure.py",
-   "sha256": "49df5efd06fc2f040a32a4f82b5fdefc8b8da4ff62fdca78afb4f2661942f60c",
-   "size_bytes": 4676,
-   "registered_in": [],
-   "verification": "NO_REGISTERED_HASH",
-   "disposition": "PRESERVED_AS_EVIDENCE",
-   "recovered_by": "second-pass"
-  },
-  {
-   "path": "scripts/dump.py",
-   "role": "script",
-   "origin": "/tmp/obl130/dump.py",
-   "sha256": "8b282f1bb6b0752376896b086c51338a44192ed99f87e3da17be6644179154ad",
-   "size_bytes": 485,
-   "registered_in": [],
-   "verification": "NO_REGISTERED_HASH",
-   "disposition": "PRESERVED_AS_EVIDENCE",
-   "recovered_by": "second-pass"
-  },
-  {
-   "path": "scripts/kw2.py",
-   "role": "script",
-   "origin": "/tmp/obl130/kw2.py",
-   "sha256": "387fd0269c237e4653ec92ce3b7c0d0c4cea9804ff67fa0a42e9d5359b73b856",
-   "size_bytes": 609,
-   "registered_in": [],
-   "verification": "NO_REGISTERED_HASH",
-   "disposition": "PRESERVED_AS_EVIDENCE",
-   "recovered_by": "second-pass"
-  },
-  {
-   "path": "scripts/kw.py",
-   "role": "script",
-   "origin": "/tmp/obl130/kw.py",
-   "sha256": "abb4be6221f5ff0ab28d330873e849b345d6b5bed5cb03f7b1b846b4f85f8325",
-   "size_bytes": 481,
-   "registered_in": [],
-   "verification": "NO_REGISTERED_HASH",
-   "disposition": "PRESERVED_AS_EVIDENCE",
-   "recovered_by": "second-pass"
-  },
-  {
-   "path": "scripts/open.py",
-   "role": "script",
-   "origin": "/tmp/obl130/open.py",
-   "sha256": "c66461d60bf130079f6c3b77835ef8c0e8ca8b77a8ab8a55515dbc33b80062d3",
-   "size_bytes": 376,
-   "registered_in": [],
-   "verification": "NO_REGISTERED_HASH",
-   "disposition": "PRESERVED_AS_EVIDENCE",
-   "recovered_by": "second-pass"
-  },
-  {
-   "path": "scripts/scopes.py",
-   "role": "script",
-   "origin": "/tmp/obl130/scopes.py",
-   "sha256": "b3cb6aa8d249d43eef623d7fa7c0e5d0d5e281b95ce62d416ea165721c6e2e10",
-   "size_bytes": 346,
-   "registered_in": [],
-   "verification": "NO_REGISTERED_HASH",
-   "disposition": "PRESERVED_AS_EVIDENCE",
-   "recovered_by": "second-pass"
-  },
-  {
-   "path": "scripts/crit.py",
-   "role": "script",
-   "origin": "/tmp/obl130/crit.py",
-   "sha256": "9134cc10425cf1888f161f2d75a87b6b3fb524626d0e8159c9184649539c9ea9",
-   "size_bytes": 341,
-   "registered_in": [],
-   "verification": "NO_REGISTERED_HASH",
-   "disposition": "PRESERVED_AS_EVIDENCE",
-   "recovered_by": "second-pass"
-  },
-  {
-   "path": "scripts/run.py",
-   "role": "script",
-   "origin": "/tmp/obl130/null/run.py",
-   "sha256": "1b62d0a92a922b044c6a681de08ead34f9dc1cbfc74989b276c76ae73f9a223d",
-   "size_bytes": 1659,
-   "registered_in": [],
-   "verification": "NO_REGISTERED_HASH",
-   "disposition": "PRESERVED_AS_EVIDENCE",
-   "recovered_by": "second-pass"
-  }
- ],
- "not_preserved": [
-  {
-   "origin": "/tmp/obl142/gen_rows.py, apply.py, multi.py, rows.py",
-   "disposition": "INTEGRATED",
-   "destination": "doc/project-management/compliance-matrix.rst",
-   "justification": "104/104 identificadores I142 presentes en la matriz; el texto de las filas es el de la autoridad",
-   "verification": "Ejecutado (identificadores)"
-  },
-  {
-   "origin": "/tmp/obl142 (csv.bak, index.bak, view*.rst, m3a.rst, matrix-*.rst, html, gates*.log)",
-   "disposition": "SUPERSEDED",
-   "destination": "autoridades de doc/",
-   "justification": "Copias de autoridades, construcciones y salidas de gates",
-   "verification": "-"
-  },
-  {
-   "origin": "/tmp/ctx141/obl141.py",
-   "disposition": "INTEGRATED",
-   "destination": "doc/project-management/compliance-matrix.rst",
-   "justification": "150/150 identificadores I141 presentes",
-   "verification": "Ejecutado (identificadores)",
-   "sha256": "05e9263e49bcdf9c8ce2688e98e7db37ebb848de1258a640f8285ca7ac616fba",
-   "size_bytes": 69703
-  },
-  {
-   "origin": "/tmp/ctx140/obl-gen/rows140.py, patch.py",
-   "disposition": "INTEGRATED",
-   "destination": "doc/project-management/compliance-matrix.rst",
-   "justification": "241/241 identificadores I140 presentes",
-   "verification": "Ejecutado (identificadores)"
-  },
-  {
-   "origin": "/tmp/obl130/rows130.py",
-   "disposition": "INTEGRATED",
-   "destination": "doc/project-management/compliance-matrix.rst",
-   "justification": "162/162 identificadores I130 presentes",
-   "verification": "Ejecutado (identificadores)",
-   "sha256": "eac8bf8cde22c25305cabbbcd025bce0c57257c66d4c66086ee19d87e30ad41d",
-   "size_bytes": 75523
-  },
-  {
-   "origin": "/tmp/ctx140/rows.tsv, i130rows.txt",
-   "disposition": "SUPERSEDED",
-   "destination": "doc/project-management/compliance-matrix.rst",
-   "justification": "Extractos de la matriz",
-   "verification": "Inspeccionado"
-  },
-  {
-   "origin": "/tmp/exp142/obligations/*.diff",
-   "disposition": "SUPERSEDED",
-   "destination": "doc/engineering/document-disposition.rst",
-   "justification": "Diferencias de la vista generada",
-   "verification": "-"
-  }
- ],
- "evidence": [],
- "target_authorities": [
-  "doc/project-management/compliance-matrix.rst"
- ],
- "integration": {
-  "state": "PENDING_INTEGRATION",
-  "branch": "ws/knowledge-recovery",
-  "commit": null,
-  "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
- },
- "reproduction": [],
- "limitations": [],
- "recovery": "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
- "disposition": "PRESERVED_AS_EVIDENCE"
+  "reproduction": [],
+  "limitations": [],
+  "recovery": "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
+  "disposition": "PRESERVED_AS_EVIDENCE"
 }

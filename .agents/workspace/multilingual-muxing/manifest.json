@@ -1,238 +1,238 @@
 {
- "activity": "multilingual-muxing",
- "kind": "experiment",
- "title": "Multiplexación multilingüe con FFmpeg (pistas de audio y subtítulos)",
- "objective": "Observar con material sintético qué operaciones de contenedor (MKV, MP4) conservan pistas de audio y subtítulos sin recodificar, con estilos, bilingüe, desfase, remultiplexación y el postprocesador de yt-dlp.",
- "git": {
-  "recovery": {
-   "base_branch": "process/agent-development-reconciliation",
-   "base_commit": "b76c634",
-   "branch": "ws/knowledge-recovery",
-   "worktree": "/tmp/w143-recovery"
+  "activity": "multilingual-muxing",
+  "kind": "experiment",
+  "title": "Multiplexación multilingüe con FFmpeg (pistas de audio y subtítulos)",
+  "objective": "Observar con material sintético qué operaciones de contenedor (MKV, MP4) conservan pistas de audio y subtítulos sin recodificar, con estilos, bilingüe, desfase, remultiplexación y el postprocesador de yt-dlp.",
+  "git": {
+    "recovery": {
+      "base_branch": "process/agent-development-reconciliation",
+      "base_commit": "b76c634",
+      "branch": "ws/knowledge-recovery",
+      "worktree": "/tmp/w143-recovery"
+    },
+    "origin": {
+      "research_branch": "research/model-resources-and-native-integration",
+      "front": "ws/product-platform y ws/corrections",
+      "evidence_commit": "4e1e386 (alta), 81ce94b (última modificación)",
+      "baseline_run": "research/multimedia-and-local-inference, ws/playback (f651134)"
+    },
+    "origin_commits_in_history": {
+      "4e1e386": true,
+      "81ce94b": true,
+      "f651134": true
+    },
+    "second_pass": {
+      "base_branch": "process/agent-development-reconciliation",
+      "base_commit": "698bae0",
+      "branch": "ws/knowledge-recovery-second-pass",
+      "worktree": "/tmp/w143-recovery2"
+    }
   },
-  "origin": {
-   "research_branch": "research/model-resources-and-native-integration",
-   "front": "ws/product-platform y ws/corrections",
-   "evidence_commit": "4e1e386 (alta), 81ce94b (última modificación)",
-   "baseline_run": "research/multimedia-and-local-inference, ws/playback (f651134)"
+  "scope": {
+    "write_scope": [
+      ".agents/workspace/multilingual-muxing/**"
+    ]
   },
-  "origin_commits_in_history": {
-   "4e1e386": true,
-   "81ce94b": true,
-   "f651134": true
+  "provenance": {
+    "instruction": "1.4.2 (ejecución extendida); 1.4.1 (ejecución base)",
+    "sections": [
+      "117-119 (1.4.2)",
+      "46-48 (1.4.1)"
+    ],
+    "agent": "product-platform; playback",
+    "execution": "RUN-1.4.2; RUN-1.4.1",
+    "recovered_by": "knowledge-recovery (RUN-1.4.3, instrucción 1.4.3 §14-§21, §27-§32, §205)",
+    "recovered_on": "2026-11-30",
+    "second_pass": {
+      "recovered_by": "knowledge-recovery, segunda pasada (RUN-1.4.3, instrucción 1.4.3 §14-§21, §31)",
+      "recovered_on": "2026-11-30",
+      "sources": [
+        "/tmp/corr-scripts/gen"
+      ],
+      "summary": "Generador del JSON de evidencia (mux.py): con results/extended-run/experiment.log, scripts/run.sh y scripts/embed_subs_pp.py regenera multilingual-muxing-experiment.json salvo la redacción posterior de stability_note."
+    }
   },
-  "second_pass": {
-   "base_branch": "process/agent-development-reconciliation",
-   "base_commit": "698bae0",
-   "branch": "ws/knowledge-recovery-second-pass",
-   "worktree": "/tmp/w143-recovery2"
-  }
- },
- "scope": {
-  "write_scope": [
-   ".agents/workspace/multilingual-muxing/**"
-  ]
- },
- "provenance": {
-  "instruction": "1.4.2 (ejecución extendida); 1.4.1 (ejecución base)",
-  "sections": [
-   "117-119 (1.4.2)",
-   "46-48 (1.4.1)"
+  "references": [
+    {
+      "kind": "tool",
+      "name": "ffmpeg/ffprobe 6.1.1-3ubuntu5 (sistema)"
+    },
+    {
+      "kind": "tool",
+      "name": "yt-dlp 2026.11.23 del entorno del proyecto (solo E8)"
+    }
   ],
-  "agent": "product-platform; playback",
-  "execution": "RUN-1.4.2; RUN-1.4.1",
-  "recovered_by": "knowledge-recovery (RUN-1.4.3, instrucción 1.4.3 §14-§21, §27-§32, §205)",
-  "recovered_on": "2026-11-30",
-  "second_pass": {
-   "recovered_by": "knowledge-recovery, segunda pasada (RUN-1.4.3, instrucción 1.4.3 §14-§21, §31)",
-   "recovered_on": "2026-11-30",
-   "sources": [
-    "/tmp/corr-scripts/gen"
-   ],
-   "summary": "Generador del JSON de evidencia (mux.py): con results/extended-run/experiment.log, scripts/run.sh y scripts/embed_subs_pp.py regenera multilingual-muxing-experiment.json salvo la redacción posterior de stability_note."
-  }
- },
- "references": [
-  {
-   "kind": "tool",
-   "name": "ffmpeg/ffprobe 6.1.1-3ubuntu5 (sistema)"
-  },
-  {
-   "kind": "tool",
-   "name": "yt-dlp 2026.11.23 del entorno del proyecto (solo E8)"
-  }
- ],
- "dependencies": [
-  "ffmpeg y ffprobe 6.1.1 con libx264 y libass",
-  "Python con yt_dlp para E8"
- ],
- "experimental_conditions": "Material sintético generado por el propio run.sh (lavfi y subtítulos escritos en el guion); sin red.",
- "artifacts": [
-  {
-   "path": "scripts/run.sh",
-   "role": "script",
-   "origin": "/tmp/exp142/playback-scripts/run.sh",
-   "sha256": "c34d079b76bd246d4409a39b47bd46942fb144fa00735eb71de34c05f05a6c78",
-   "size_bytes": 7466,
-   "registered_in": [
-    "doc/quality/experiments/multilingual-muxing-experiment.json#provenance.script.sha256"
-   ],
-   "verification": "MATCHES_REGISTERED",
-   "disposition": "PRESERVED_AS_EVIDENCE"
-  },
-  {
-   "path": "scripts/embed_subs_pp.py",
-   "role": "script",
-   "origin": "/tmp/exp142/playback-scripts/embed_subs_pp.py",
-   "sha256": "087cf84a31e652114daae218e34440493ab30a3a5a5ff398292f94e0b9ba37e4",
-   "size_bytes": 777,
-   "registered_in": [
-    "doc/quality/experiments/multilingual-muxing-experiment.json#provenance.helper.sha256"
-   ],
-   "verification": "MATCHES_REGISTERED",
-   "disposition": "PRESERVED_AS_EVIDENCE"
-  },
-  {
-   "path": "results/extended-run/experiment.log",
-   "role": "result",
-   "origin": "/tmp/exp142/playback/experiment.log",
-   "sha256": "92ed55fae5fce23dfc576e3a0b60b77be9aec60d98b342fdd88dd0cb2fbd393c",
-   "size_bytes": 8423,
-   "registered_in": [
-    "doc/quality/experiments/multilingual-muxing-experiment.json#provenance.log.sha256"
-   ],
-   "verification": "MATCHES_REGISTERED",
-   "disposition": "PRESERVED_AS_EVIDENCE"
-  },
-  {
-   "path": "results/baseline-run/experiment.log",
-   "role": "result",
-   "origin": "/tmp/exp141-playback/experiment.log",
-   "sha256": "1f5d2ad01d2ab6d5f93ae81ba4aaec000c11ab83958d6d390ff19a496ccdeeea",
-   "size_bytes": 3740,
-   "registered_in": [],
-   "verification": "NO_REGISTERED_HASH",
-   "disposition": "PRESERVED_AS_EVIDENCE"
-  },
-  {
-   "path": "results/baseline-run/before.sha",
-   "role": "result",
-   "origin": "/tmp/exp141-playback/before.sha",
-   "sha256": "be73087c7c617d4dad9ac2d1ed2843fc2c77e0f7a385c218c0c0797b3f7104f6",
-   "size_bytes": 302,
-   "registered_in": [],
-   "verification": "NO_REGISTERED_HASH",
-   "disposition": "PRESERVED_AS_EVIDENCE"
-  },
-  {
-   "path": "results/baseline-run/es.srt",
-   "role": "result",
-   "origin": "/tmp/exp141-playback/es.srt",
-   "sha256": "cd1c08946bfa842e1b386fa70d1944f329125bf8ed99594f5d14315718eb98e0",
-   "size_bytes": 111,
-   "registered_in": [],
-   "verification": "NO_REGISTERED_HASH",
-   "disposition": "PRESERVED_AS_EVIDENCE"
-  },
-  {
-   "path": "results/baseline-run/en.vtt",
-   "role": "result",
-   "origin": "/tmp/exp141-playback/en.vtt",
-   "sha256": "d2f8264dfea862eb7bd642bad91117134b0b2bc967f2899287a5780f3f80f019",
-   "size_bytes": 110,
-   "registered_in": [],
-   "verification": "NO_REGISTERED_HASH",
-   "disposition": "PRESERVED_AS_EVIDENCE"
-  },
-  {
-   "path": "scripts/mux.py",
-   "role": "script",
-   "origin": "/tmp/corr-scripts/gen/mux.py",
-   "sha256": "9e1ecb85803da55963c6643ea01a4a338802c57306432e2c6a1e6c7a917f5680",
-   "size_bytes": 8317,
-   "registered_in": [],
-   "verification": "NO_REGISTERED_HASH",
-   "disposition": "PRESERVED_AS_EVIDENCE",
-   "recovered_by": "second-pass"
-  }
- ],
- "not_preserved": [
-  {
-   "origin": "/tmp/exp142/playback/data",
-   "disposition": "DISCARDED",
-   "destination": "scripts/run.sh",
-   "justification": "Medios y subtítulos sintéticos generados por run.sh; SHA-256 registrados en el JSON publicado",
-   "verification": "Ejecutado (reproducción: 11/19 coinciden; los 8 MKV difieren por metadatos del multiplexor, hashes de paquetes iguales)",
-   "files": 28,
-   "size_bytes": 2631355
-  },
-  {
-   "origin": "/tmp/ctx142/findings/product-platform-experiment.log",
-   "disposition": "SUPERSEDED",
-   "destination": "results/extended-run/experiment.log",
-   "justification": "Copia idéntica del registro conservado",
-   "verification": "Ejecutado (cmp)",
-   "sha256": "92ed55fae5fce23dfc576e3a0b60b77be9aec60d98b342fdd88dd0cb2fbd393c",
-   "size_bytes": 8423
-  },
-  {
-   "origin": "/tmp/ctx141/findings/playback-experiment.log",
-   "disposition": "SUPERSEDED",
-   "destination": "results/baseline-run/experiment.log",
-   "justification": "Copia idéntica del registro conservado",
-   "verification": "Ejecutado (cmp)",
-   "sha256": "1f5d2ad01d2ab6d5f93ae81ba4aaec000c11ab83958d6d390ff19a496ccdeeea",
-   "size_bytes": 3740
-  },
-  {
-   "origin": "/tmp/exp141-playback (medios)",
-   "disposition": "DISCARDED",
-   "destination": "doc/knowledge-base/research/multimedia-playback-analysis.rst §6",
-   "justification": "Medios sintéticos (lavfi) regenerables con las órdenes del §6",
-   "verification": "-"
-  },
-  {
-   "origin": "registro de una ejecución anterior de la 1.4.2 (e2.mkv 43f19fc4…)",
-   "disposition": "NOT_RECOVERED",
-   "destination": "doc/quality/experiments/multilingual-muxing-experiment.json (stability_note)",
-   "justification": "La evidencia publicada declara que su registro no se conservó; no se localizó en /tmp",
-   "verification": "Inspeccionado"
-  }
- ],
- "evidence": [
-  {
-   "path": "doc/quality/experiments/multilingual-muxing-experiment.json",
-   "sha256_at_base": "a67e3e016dc1eb9809efe84846c69ba2fbc66cd5d9b8882c2edc1b2d71e7f05f"
-  }
- ],
- "target_authorities": [
-  "doc/knowledge-base/research/multimedia-playback-analysis.rst"
- ],
- "integration": {
-  "state": "PENDING_INTEGRATION",
-  "branch": "ws/knowledge-recovery",
-  "commit": null,
-  "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
- },
- "reproduction": [
-  "`bash scripts/run.sh <carpeta-vacía> <python-con-yt_dlp> > experiment.log` y comparar con `results/extended-run/experiment.log` y con inputs_sha256, outputs_sha256 e input_packet_sha256 del JSON publicado.",
-  "La ejecución base (1.4.1) no tiene guion: sus órdenes están en el §6 de multimedia-playback-analysis.rst y su registro en results/baseline-run/.",
-  "python3 -I scripts/mux.py results/extended-run/experiment.log scripts/run.sh scripts/embed_subs_pp.py > out.json; difiere de la evidencia publicada solo en experiment.stability_note (Ejecutado en la segunda pasada)."
- ],
- "limitations": [
-  "Los SHA-256 de contenedores MKV cambian entre ejecuciones (metadatos del multiplexor); los hashes de paquetes y de salidas MP4/SRT son estables (stability_note del JSON publicado; confirmado en esta recuperación).",
-  "El registro de una ejecución anterior de la 1.4.2 (e2.mkv 43f19fc4…) no se conservó (stability_note)."
- ],
- "recovery": "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
- "disposition": "PRESERVED_AS_EVIDENCE",
- "verification": {
-  "date_utc": "2026-11-30",
-  "kind": "independent re-execution of run.sh on this VM",
-  "summary": [
-   "run.sh y embed_subs_pp.py coinciden con provenance.script y provenance.helper; experiment.log coincide con provenance.log.",
-   "Nueva ejecución de run.sh (ffmpeg 6.1.1-3ubuntu5, yt-dlp 2026.11.23): 11/19 SHA-256 de entradas y salidas iguales a los publicados (todas las entradas, MP4 y SRT); los 8 contenedores MKV difieren; todos los hashes de paquetes del registro son iguales.",
-   "La diferencia de los MKV es la que anticipa stability_note del JSON publicado (metadatos del multiplexor); el registro solo difiere además en la ruta absoluta de E8."
+  "dependencies": [
+    "ffmpeg y ffprobe 6.1.1 con libx264 y libass",
+    "Python con yt_dlp para E8"
   ],
-  "result": "CONSISTENT_WITH_PUBLISHED (not byte-exact for MKV containers)"
- }
+  "experimental_conditions": "Material sintético generado por el propio run.sh (lavfi y subtítulos escritos en el guion); sin red.",
+  "artifacts": [
+    {
+      "path": "scripts/run.sh",
+      "role": "script",
+      "origin": "/tmp/exp142/playback-scripts/run.sh",
+      "sha256": "c34d079b76bd246d4409a39b47bd46942fb144fa00735eb71de34c05f05a6c78",
+      "size_bytes": 7466,
+      "registered_in": [
+        "doc/quality/experiments/multilingual-muxing-experiment.json#provenance.script.sha256"
+      ],
+      "verification": "MATCHES_REGISTERED",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "scripts/embed_subs_pp.py",
+      "role": "script",
+      "origin": "/tmp/exp142/playback-scripts/embed_subs_pp.py",
+      "sha256": "087cf84a31e652114daae218e34440493ab30a3a5a5ff398292f94e0b9ba37e4",
+      "size_bytes": 777,
+      "registered_in": [
+        "doc/quality/experiments/multilingual-muxing-experiment.json#provenance.helper.sha256"
+      ],
+      "verification": "MATCHES_REGISTERED",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/extended-run/experiment.log",
+      "role": "result",
+      "origin": "/tmp/exp142/playback/experiment.log",
+      "sha256": "92ed55fae5fce23dfc576e3a0b60b77be9aec60d98b342fdd88dd0cb2fbd393c",
+      "size_bytes": 8423,
+      "registered_in": [
+        "doc/quality/experiments/multilingual-muxing-experiment.json#provenance.log.sha256"
+      ],
+      "verification": "MATCHES_REGISTERED",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/baseline-run/experiment.log",
+      "role": "result",
+      "origin": "/tmp/exp141-playback/experiment.log",
+      "sha256": "1f5d2ad01d2ab6d5f93ae81ba4aaec000c11ab83958d6d390ff19a496ccdeeea",
+      "size_bytes": 3740,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/baseline-run/before.sha",
+      "role": "result",
+      "origin": "/tmp/exp141-playback/before.sha",
+      "sha256": "be73087c7c617d4dad9ac2d1ed2843fc2c77e0f7a385c218c0c0797b3f7104f6",
+      "size_bytes": 302,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/baseline-run/es.srt",
+      "role": "result",
+      "origin": "/tmp/exp141-playback/es.srt",
+      "sha256": "cd1c08946bfa842e1b386fa70d1944f329125bf8ed99594f5d14315718eb98e0",
+      "size_bytes": 111,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/baseline-run/en.vtt",
+      "role": "result",
+      "origin": "/tmp/exp141-playback/en.vtt",
+      "sha256": "d2f8264dfea862eb7bd642bad91117134b0b2bc967f2899287a5780f3f80f019",
+      "size_bytes": 110,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "scripts/mux.py",
+      "role": "script",
+      "origin": "/tmp/corr-scripts/gen/mux.py",
+      "sha256": "9e1ecb85803da55963c6643ea01a4a338802c57306432e2c6a1e6c7a917f5680",
+      "size_bytes": 8317,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    }
+  ],
+  "not_preserved": [
+    {
+      "origin": "/tmp/exp142/playback/data",
+      "disposition": "DISCARDED",
+      "destination": "scripts/run.sh",
+      "justification": "Medios y subtítulos sintéticos generados por run.sh; SHA-256 registrados en el JSON publicado",
+      "verification": "Ejecutado (reproducción: 11/19 coinciden; los 8 MKV difieren por metadatos del multiplexor, hashes de paquetes iguales)",
+      "files": 28,
+      "size_bytes": 2631355
+    },
+    {
+      "origin": "/tmp/ctx142/findings/product-platform-experiment.log",
+      "disposition": "SUPERSEDED",
+      "destination": "results/extended-run/experiment.log",
+      "justification": "Copia idéntica del registro conservado",
+      "verification": "Ejecutado (cmp)",
+      "sha256": "92ed55fae5fce23dfc576e3a0b60b77be9aec60d98b342fdd88dd0cb2fbd393c",
+      "size_bytes": 8423
+    },
+    {
+      "origin": "/tmp/ctx141/findings/playback-experiment.log",
+      "disposition": "SUPERSEDED",
+      "destination": "results/baseline-run/experiment.log",
+      "justification": "Copia idéntica del registro conservado",
+      "verification": "Ejecutado (cmp)",
+      "sha256": "1f5d2ad01d2ab6d5f93ae81ba4aaec000c11ab83958d6d390ff19a496ccdeeea",
+      "size_bytes": 3740
+    },
+    {
+      "origin": "/tmp/exp141-playback (medios)",
+      "disposition": "DISCARDED",
+      "destination": "doc/knowledge-base/research/multimedia-playback-analysis.rst §6",
+      "justification": "Medios sintéticos (lavfi) regenerables con las órdenes del §6",
+      "verification": "-"
+    },
+    {
+      "origin": "registro de una ejecución anterior de la 1.4.2 (e2.mkv 43f19fc4…)",
+      "disposition": "NOT_RECOVERED",
+      "destination": "doc/quality/experiments/multilingual-muxing-experiment.json (stability_note)",
+      "justification": "La evidencia publicada declara que su registro no se conservó; no se localizó en /tmp",
+      "verification": "Inspeccionado"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "doc/quality/experiments/multilingual-muxing-experiment.json",
+      "sha256_at_base": "a67e3e016dc1eb9809efe84846c69ba2fbc66cd5d9b8882c2edc1b2d71e7f05f"
+    }
+  ],
+  "target_authorities": [
+    "doc/knowledge-base/research/multimedia-playback-analysis.rst"
+  ],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "branch": "ws/knowledge-recovery",
+    "commit": null,
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+  },
+  "reproduction": [
+    "`bash scripts/run.sh <carpeta-vacía> <python-con-yt_dlp> > experiment.log` y comparar con `results/extended-run/experiment.log` y con inputs_sha256, outputs_sha256 e input_packet_sha256 del JSON publicado.",
+    "La ejecución base (1.4.1) no tiene guion: sus órdenes están en el §6 de multimedia-playback-analysis.rst y su registro en results/baseline-run/.",
+    "python3 -I scripts/mux.py results/extended-run/experiment.log scripts/run.sh scripts/embed_subs_pp.py > out.json; difiere de la evidencia publicada solo en experiment.stability_note (Ejecutado en la segunda pasada)."
+  ],
+  "limitations": [
+    "Los SHA-256 de contenedores MKV cambian entre ejecuciones (metadatos del multiplexor); los hashes de paquetes y de salidas MP4/SRT son estables (stability_note del JSON publicado; confirmado en esta recuperación).",
+    "El registro de una ejecución anterior de la 1.4.2 (e2.mkv 43f19fc4…) no se conservó (stability_note)."
+  ],
+  "recovery": "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
+  "disposition": "PRESERVED_AS_EVIDENCE",
+  "verification": {
+    "date_utc": "2026-11-30",
+    "kind": "independent re-execution of run.sh on this VM",
+    "summary": [
+      "run.sh y embed_subs_pp.py coinciden con provenance.script y provenance.helper; experiment.log coincide con provenance.log.",
+      "Nueva ejecución de run.sh (ffmpeg 6.1.1-3ubuntu5, yt-dlp 2026.11.23): 11/19 SHA-256 de entradas y salidas iguales a los publicados (todas las entradas, MP4 y SRT); los 8 contenedores MKV difieren; todos los hashes de paquetes del registro son iguales.",
+      "La diferencia de los MKV es la que anticipa stability_note del JSON publicado (metadatos del multiplexor); el registro solo difiere además en la ruta absoluta de E8."
+    ],
+    "result": "CONSISTENT_WITH_PUBLISHED (not byte-exact for MKV containers)"
+  }
 }

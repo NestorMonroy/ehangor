@@ -1,220 +1,220 @@
 {
- "activity": "domain-and-requirements-analysis",
- "kind": "findings",
- "title": "Análisis de negocio, dominio y requisitos",
- "objective": "Conservar los hallazgos operativos de los frentes business, requirements, current-state y domain (visión y dominio), conceptual y functional (multimedia e inferencia local) y domain (investigación diferencial).",
- "git": {
-  "recovery": {
-   "base_branch": "process/agent-development-reconciliation",
-   "base_commit": "b76c634",
-   "branch": "ws/knowledge-recovery",
-   "worktree": "/tmp/w143-recovery"
+  "activity": "domain-and-requirements-analysis",
+  "kind": "findings",
+  "title": "Análisis de negocio, dominio y requisitos",
+  "objective": "Conservar los hallazgos operativos de los frentes business, requirements, current-state y domain (visión y dominio), conceptual y functional (multimedia e inferencia local) y domain (investigación diferencial).",
+  "git": {
+    "recovery": {
+      "base_branch": "process/agent-development-reconciliation",
+      "base_commit": "b76c634",
+      "branch": "ws/knowledge-recovery",
+      "worktree": "/tmp/w143-recovery"
+    },
+    "origin": {
+      "fronts": {
+        "ws/business": "9ff4242",
+        "ws/requirements": "5dc917c",
+        "ws/domain (analysis)": "c14baba",
+        "ws/conceptual": "671675a",
+        "ws/functional": "bafdf53",
+        "ws/domain (research)": "b5ca55a"
+      },
+      "read_only": [
+        "current-state"
+      ]
+    },
+    "origin_commits_in_history": {
+      "9ff4242": true,
+      "5dc917c": true,
+      "c14baba": true,
+      "671675a": true,
+      "bafdf53": true,
+      "b5ca55a": true
+    },
+    "second_pass": {
+      "base_branch": "process/agent-development-reconciliation",
+      "base_commit": "698bae0",
+      "branch": "ws/knowledge-recovery-second-pass",
+      "worktree": "/tmp/w143-recovery2"
+    }
   },
-  "origin": {
-   "fronts": {
-    "ws/business": "9ff4242",
-    "ws/requirements": "5dc917c",
-    "ws/domain (analysis)": "c14baba",
-    "ws/conceptual": "671675a",
-    "ws/functional": "bafdf53",
-    "ws/domain (research)": "b5ca55a"
-   },
-   "read_only": [
-    "current-state"
-   ]
+  "scope": {
+    "write_scope": [
+      ".agents/workspace/domain-and-requirements-analysis/**"
+    ]
   },
-  "origin_commits_in_history": {
-   "9ff4242": true,
-   "5dc917c": true,
-   "c14baba": true,
-   "671675a": true,
-   "bafdf53": true,
-   "b5ca55a": true
+  "provenance": {
+    "instruction": "1.4.0; 1.4.1; 1.4.2",
+    "agent": "business; requirements; current-state; domain; conceptual; functional",
+    "execution": "RUN-1.4.0; RUN-1.4.1; RUN-1.4.2",
+    "recovered_by": "knowledge-recovery (RUN-1.4.3, instrucción 1.4.3 §14-§21, §27-§32, §205)",
+    "recovered_on": "2026-11-30",
+    "second_pass": {
+      "recovered_by": "knowledge-recovery, segunda pasada (RUN-1.4.3, instrucción 1.4.3 §14-§21, §31)",
+      "recovered_on": "2026-11-30",
+      "sources": [
+        "/tmp/biz-work",
+        "/tmp/w142work"
+      ],
+      "summary": "Medio y línea base citados por business-agent.md y diferencia de vista citada por domain-agent-differential-run.md."
+    }
   },
-  "second_pass": {
-   "base_branch": "process/agent-development-reconciliation",
-   "base_commit": "698bae0",
-   "branch": "ws/knowledge-recovery-second-pass",
-   "worktree": "/tmp/w143-recovery2"
-  }
- },
- "scope": {
-  "write_scope": [
-   ".agents/workspace/domain-and-requirements-analysis/**"
-  ]
- },
- "provenance": {
-  "instruction": "1.4.0; 1.4.1; 1.4.2",
-  "agent": "business; requirements; current-state; domain; conceptual; functional",
-  "execution": "RUN-1.4.0; RUN-1.4.1; RUN-1.4.2",
-  "recovered_by": "knowledge-recovery (RUN-1.4.3, instrucción 1.4.3 §14-§21, §27-§32, §205)",
-  "recovered_on": "2026-11-30",
-  "second_pass": {
-   "recovered_by": "knowledge-recovery, segunda pasada (RUN-1.4.3, instrucción 1.4.3 §14-§21, §31)",
-   "recovered_on": "2026-11-30",
-   "sources": [
-    "/tmp/biz-work",
-    "/tmp/w142work"
-   ],
-   "summary": "Medio y línea base citados por business-agent.md y diferencia de vista citada por domain-agent-differential-run.md."
-  }
- },
- "references": [],
- "dependencies": [],
- "experimental_conditions": null,
- "artifacts": [
-  {
-   "path": "findings/business-agent.md",
-   "role": "finding",
-   "origin": "/tmp/ctx140/findings/business.md",
-   "sha256": "7a741498cd0c70cbef22b1e1e6ba4d9f69f43095e3cfbf011b21b30cce4f6a5e",
-   "size_bytes": 13396,
-   "registered_in": [],
-   "verification": "NO_REGISTERED_HASH",
-   "disposition": "PRESERVED_AS_EVIDENCE"
+  "references": [],
+  "dependencies": [],
+  "experimental_conditions": null,
+  "artifacts": [
+    {
+      "path": "findings/business-agent.md",
+      "role": "finding",
+      "origin": "/tmp/ctx140/findings/business.md",
+      "sha256": "7a741498cd0c70cbef22b1e1e6ba4d9f69f43095e3cfbf011b21b30cce4f6a5e",
+      "size_bytes": 13396,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/requirements-agent.md",
+      "role": "finding",
+      "origin": "/tmp/ctx140/findings/requirements.md",
+      "sha256": "6e088da4f5d906d8b3c72da97cdf222b3f9f9e2cde5eba417710fef2727327a1",
+      "size_bytes": 16963,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/current-state-agent.md",
+      "role": "finding",
+      "origin": "/tmp/ctx140/findings/current-state.md",
+      "sha256": "8aba6a314a6a8f70c610ef988d6ce61a531182f2831946390393d38c954c5e25",
+      "size_bytes": 23628,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/domain-agent-vision-run.md",
+      "role": "finding",
+      "origin": "/tmp/ctx140/findings/domain.md",
+      "sha256": "9221c7d18cc3a1e77a3e4ecb293efaa0c58643df63e77c1d06bb6f1d003d2457",
+      "size_bytes": 9847,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/conceptual-agent.md",
+      "role": "finding",
+      "origin": "/tmp/ctx141/findings/conceptual.md",
+      "sha256": "de6b411552abb3cbe3d20afb3c739f1af179f19e20925000c880a5067e792084",
+      "size_bytes": 6842,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/functional-agent.md",
+      "role": "finding",
+      "origin": "/tmp/ctx141/findings/functional.md",
+      "sha256": "1b7403eb9a18e6ad3851bb4814674d7c8526dcc17078ba26213b72f2bdd60f76",
+      "size_bytes": 7860,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/domain-agent-differential-run.md",
+      "role": "finding",
+      "origin": "/tmp/ctx142/findings/domain.md",
+      "sha256": "60ec812ad768d1aec081b4658820d2add4dcc9130d4a11e61230e13e7a0f5697",
+      "size_bytes": 16208,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "scripts/rel.py",
+      "role": "script",
+      "origin": "/tmp/biz-work/rel.py",
+      "sha256": "d1ab3eda4eb708160c57f6d84aadbb380aae35d2934f93ea3bcb2d37d5f29beb",
+      "size_bytes": 352,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/rel-now.txt",
+      "role": "result",
+      "origin": "/tmp/biz-work/rel-now.txt",
+      "sha256": "9cb941d6182ff7295814d97303a5c2fcc9c4d1a2568b245b09782306b6f13456",
+      "size_bytes": 619,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/rel-before.txt",
+      "role": "result",
+      "origin": "/tmp/biz-work/rel-before.txt",
+      "sha256": "cb497986cfecfe37549ef75a3fcf9bf57bbdc31f916a4b468e5a806527d2060b",
+      "size_bytes": 614,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/disposition-view.diff",
+      "role": "result",
+      "origin": "/tmp/w142work/disposition-view.diff",
+      "sha256": "e35da217cee8f14ce5081b95013a25f7a50eb61ca3f4dcca570dbf968d1638e8",
+      "size_bytes": 1647,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    }
+  ],
+  "not_preserved": [
+    {
+      "origin": "/tmp/ctx141/conceptual-s2.rst",
+      "disposition": "INTEGRATED",
+      "destination": "doc/analysis/domain-model.rst; domain-dictionary.rst",
+      "justification": "475/477 líneas presentes literalmente",
+      "verification": "Ejecutado (contención de líneas)",
+      "sha256": "1b2429453785c7d1a0c4c7f64c4793d94db6c3164b2c91cae67576998eccf418",
+      "size_bytes": 29618
+    },
+    {
+      "origin": "/tmp/ctx141/work-functional (table, br, cap, sums, trace-*.rst, candidates.py)",
+      "disposition": "INTEGRATED",
+      "destination": "doc/requirements/traceability.rst; business-rules.rst; doc/analysis/capabilities.rst",
+      "justification": "345/345, 193/199, 500/504, 84/84, 12/12, 2/2 y 177/181 líneas presentes literalmente",
+      "verification": "Ejecutado (contención de líneas)"
+    }
+  ],
+  "evidence": [],
+  "target_authorities": [
+    "doc/analysis/domain-model.rst",
+    "doc/analysis/domain-dictionary.rst",
+    "doc/analysis/capabilities.rst",
+    "doc/analysis/processes.rst",
+    "doc/requirements/traceability.rst",
+    "doc/requirements/business-rules.rst",
+    "doc/requirements/functional-requirements.rst",
+    "doc/requirements/requirements-analysis.rst"
+  ],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "branch": "ws/knowledge-recovery",
+    "commit": null,
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
   },
-  {
-   "path": "findings/requirements-agent.md",
-   "role": "finding",
-   "origin": "/tmp/ctx140/findings/requirements.md",
-   "sha256": "6e088da4f5d906d8b3c72da97cdf222b3f9f9e2cde5eba417710fef2727327a1",
-   "size_bytes": 16963,
-   "registered_in": [],
-   "verification": "NO_REGISTERED_HASH",
-   "disposition": "PRESERVED_AS_EVIDENCE"
-  },
-  {
-   "path": "findings/current-state-agent.md",
-   "role": "finding",
-   "origin": "/tmp/ctx140/findings/current-state.md",
-   "sha256": "8aba6a314a6a8f70c610ef988d6ce61a531182f2831946390393d38c954c5e25",
-   "size_bytes": 23628,
-   "registered_in": [],
-   "verification": "NO_REGISTERED_HASH",
-   "disposition": "PRESERVED_AS_EVIDENCE"
-  },
-  {
-   "path": "findings/domain-agent-vision-run.md",
-   "role": "finding",
-   "origin": "/tmp/ctx140/findings/domain.md",
-   "sha256": "9221c7d18cc3a1e77a3e4ecb293efaa0c58643df63e77c1d06bb6f1d003d2457",
-   "size_bytes": 9847,
-   "registered_in": [],
-   "verification": "NO_REGISTERED_HASH",
-   "disposition": "PRESERVED_AS_EVIDENCE"
-  },
-  {
-   "path": "findings/conceptual-agent.md",
-   "role": "finding",
-   "origin": "/tmp/ctx141/findings/conceptual.md",
-   "sha256": "de6b411552abb3cbe3d20afb3c739f1af179f19e20925000c880a5067e792084",
-   "size_bytes": 6842,
-   "registered_in": [],
-   "verification": "NO_REGISTERED_HASH",
-   "disposition": "PRESERVED_AS_EVIDENCE"
-  },
-  {
-   "path": "findings/functional-agent.md",
-   "role": "finding",
-   "origin": "/tmp/ctx141/findings/functional.md",
-   "sha256": "1b7403eb9a18e6ad3851bb4814674d7c8526dcc17078ba26213b72f2bdd60f76",
-   "size_bytes": 7860,
-   "registered_in": [],
-   "verification": "NO_REGISTERED_HASH",
-   "disposition": "PRESERVED_AS_EVIDENCE"
-  },
-  {
-   "path": "findings/domain-agent-differential-run.md",
-   "role": "finding",
-   "origin": "/tmp/ctx142/findings/domain.md",
-   "sha256": "60ec812ad768d1aec081b4658820d2add4dcc9130d4a11e61230e13e7a0f5697",
-   "size_bytes": 16208,
-   "registered_in": [],
-   "verification": "NO_REGISTERED_HASH",
-   "disposition": "PRESERVED_AS_EVIDENCE"
-  },
-  {
-   "path": "scripts/rel.py",
-   "role": "script",
-   "origin": "/tmp/biz-work/rel.py",
-   "sha256": "d1ab3eda4eb708160c57f6d84aadbb380aae35d2934f93ea3bcb2d37d5f29beb",
-   "size_bytes": 352,
-   "registered_in": [],
-   "verification": "NO_REGISTERED_HASH",
-   "disposition": "PRESERVED_AS_EVIDENCE",
-   "recovered_by": "second-pass"
-  },
-  {
-   "path": "results/rel-now.txt",
-   "role": "result",
-   "origin": "/tmp/biz-work/rel-now.txt",
-   "sha256": "9cb941d6182ff7295814d97303a5c2fcc9c4d1a2568b245b09782306b6f13456",
-   "size_bytes": 619,
-   "registered_in": [],
-   "verification": "NO_REGISTERED_HASH",
-   "disposition": "PRESERVED_AS_EVIDENCE",
-   "recovered_by": "second-pass"
-  },
-  {
-   "path": "results/rel-before.txt",
-   "role": "result",
-   "origin": "/tmp/biz-work/rel-before.txt",
-   "sha256": "cb497986cfecfe37549ef75a3fcf9bf57bbdc31f916a4b468e5a806527d2060b",
-   "size_bytes": 614,
-   "registered_in": [],
-   "verification": "NO_REGISTERED_HASH",
-   "disposition": "PRESERVED_AS_EVIDENCE",
-   "recovered_by": "second-pass"
-  },
-  {
-   "path": "results/disposition-view.diff",
-   "role": "result",
-   "origin": "/tmp/w142work/disposition-view.diff",
-   "sha256": "e35da217cee8f14ce5081b95013a25f7a50eb61ca3f4dcca570dbf968d1638e8",
-   "size_bytes": 1647,
-   "registered_in": [],
-   "verification": "NO_REGISTERED_HASH",
-   "disposition": "PRESERVED_AS_EVIDENCE",
-   "recovered_by": "second-pass"
-  }
- ],
- "not_preserved": [
-  {
-   "origin": "/tmp/ctx141/conceptual-s2.rst",
-   "disposition": "INTEGRATED",
-   "destination": "doc/analysis/domain-model.rst; domain-dictionary.rst",
-   "justification": "475/477 líneas presentes literalmente",
-   "verification": "Ejecutado (contención de líneas)",
-   "sha256": "1b2429453785c7d1a0c4c7f64c4793d94db6c3164b2c91cae67576998eccf418",
-   "size_bytes": 29618
-  },
-  {
-   "origin": "/tmp/ctx141/work-functional (table, br, cap, sums, trace-*.rst, candidates.py)",
-   "disposition": "INTEGRATED",
-   "destination": "doc/requirements/traceability.rst; business-rules.rst; doc/analysis/capabilities.rst",
-   "justification": "345/345, 193/199, 500/504, 84/84, 12/12, 2/2 y 177/181 líneas presentes literalmente",
-   "verification": "Ejecutado (contención de líneas)"
-  }
- ],
- "evidence": [],
- "target_authorities": [
-  "doc/analysis/domain-model.rst",
-  "doc/analysis/domain-dictionary.rst",
-  "doc/analysis/capabilities.rst",
-  "doc/analysis/processes.rst",
-  "doc/requirements/traceability.rst",
-  "doc/requirements/business-rules.rst",
-  "doc/requirements/functional-requirements.rst",
-  "doc/requirements/requirements-analysis.rst"
- ],
- "integration": {
-  "state": "PENDING_INTEGRATION",
-  "branch": "ws/knowledge-recovery",
-  "commit": null,
-  "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
- },
- "reproduction": [],
- "limitations": [],
- "recovery": "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
- "disposition": "PRESERVED_AS_EVIDENCE"
+  "reproduction": [],
+  "limitations": [],
+  "recovery": "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
+  "disposition": "PRESERVED_AS_EVIDENCE"
 }
