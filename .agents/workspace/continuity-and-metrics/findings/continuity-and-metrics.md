@@ -93,6 +93,19 @@ Incidencias del medio (corregidas antes de publicar resultados):
 - §16.6 localiza las reglas del §229.
 - Ninguna decisión aprobada; todas listadas como pendientes del Responsable.
 
+## Verificación (sobre `7955ae3`, árbol limpio)
+
+- `uv run python -m tools.verification.run_checks`: format, lint, types,
+  architecture y requirements PASSED; docs FAILED solo por «view out of
+  date: doc/engineering/document-disposition.rst».
+- Con la vista regenerada en el árbol
+  (`tools.documentation.document_disposition --output`; 15 líneas cambian):
+  los siete gates PASSED (docs incluye `sphinx-build -E -W`; tests 1142
+  correctas, 16 deseleccionadas). Vista restaurada con `git checkout --`.
+- `sphinx-build -E -W --keep-going -q -b html doc /tmp/w143-cont-html`:
+  código 0 (salida borrada). `check_links`: 0 enlaces rotos.
+- Guion: `ruff check` y `ruff format --check` sin errores.
+
 ## Frontera
 
 - Hecho: §16.2 a §16.6 del plan; guion y resultados; propuestas.
