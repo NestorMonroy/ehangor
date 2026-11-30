@@ -9,11 +9,25 @@ Uso: python3 -I scan_deferred.py EHANGOR_BLOBS PREDECESSOR_BLOBS OUT.tsv DIR...
 ``git rev-list --all --objects`` filtrado a blobs).
 """
 
+# Guion de la segunda pasada de recuperación (c093e1a), conservado tal como
+# se ejecutó: sus entradas de /tmp ya no existen y no puede reejecutarse.
+# workspace-integrity solo lo formateó con AST idéntico; corregir estas
+# reglas cambiaría el AST (§19.6 de la coordinación de agentes).
+# ruff: noqa: E501, SIM115
+
 import hashlib
 import os
 import sys
 
-SKIP = {".git", ".venv", "__pycache__", "node_modules", ".mypy_cache", ".ruff_cache", ".pytest_cache"}
+SKIP = {
+    ".git",
+    ".venv",
+    "__pycache__",
+    "node_modules",
+    ".mypy_cache",
+    ".ruff_cache",
+    ".pytest_cache",
+}
 ehangor = set(open(sys.argv[1]).read().split())
 predecessor = set(open(sys.argv[2]).read().split())
 out = open(sys.argv[3], "w")
@@ -31,4 +45,6 @@ for name in sys.argv[4:]:
             data = open(path, "rb").read()
             sha = hashlib.sha256(data).hexdigest()
             blob = hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
-            out.write(f"{name}\t{path}\t{len(data)}\t{sha}\t{blob}\t{int(blob in ehangor)}\t{int(blob in predecessor)}\n")
+            out.write(
+                f"{name}\t{path}\t{len(data)}\t{sha}\t{blob}\t{int(blob in ehangor)}\t{int(blob in predecessor)}\n"
+            )

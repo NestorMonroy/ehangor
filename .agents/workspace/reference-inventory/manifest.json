@@ -194,15 +194,21 @@
     "doc/knowledge-base/research/reference-inventory.rst"
   ],
   "integration": {
-    "state": "PENDING_INTEGRATION",
+    "state": "PRESERVED_AS_EVIDENCE",
+    "commit": "351a05d",
     "branch": "ws/knowledge-recovery",
-    "commit": null,
-    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities.; Copia conservada de una ejecución anterior; el conocimiento está en target_authorities"
   },
   "reproduction": [
+    "scripts/avail.sh",
+    "scripts/scan.sh"
+  ],
+  "limitations": [
+    "[workspace-integrity] La actividad no declaró limitaciones (lista vacía o ausente en el manifiesto; README sin sección o con «(ninguno)»); no se reconstruyen"
+  ],
+  "recovery": [
+    "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
     "`scripts/scan.sh` (solo lectura) enumeró repositorios .git de /tmp → results/scan.tsv; `scripts/avail.sh` comprobó disponibilidad → results/avail.tsv. results/hf-datasets.tsv: revisión, licencia y acceso de 26 conjuntos de Hugging Face consultados en la 1.4.2."
   ],
-  "limitations": [],
-  "recovery": "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
   "disposition": "PRESERVED_AS_EVIDENCE"
 }

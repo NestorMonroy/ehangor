@@ -74,6 +74,18 @@
       "disposition": "PRESERVED_AS_EVIDENCE",
       "authority": "findings/reconciliation.md, §2.2",
       "sha256": "b5cafbde3c024dea7d8c0ca284b9b1316e4aee3890b7510695a0f8a237a749b5"
+    },
+    {
+      "path": "findings/proposals.md",
+      "sha256": "f40039cb473a6a1fa5e5bbf76cb80b80f65ff7dfe2617f9899e4a86d6e57eeaa",
+      "kind": "finding",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/reconciliation.md",
+      "sha256": "23934d2c8c54063cb92cd9ae28cf98ccc4f98d351bf3132db94b81f45668a661",
+      "kind": "finding",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     }
   ],
   "evidence": [
@@ -122,9 +134,12 @@
     ".agents/context/common.md"
   ],
   "integration": {
-    "state": "PENDING_INTEGRATION",
-    "commit": null
+    "state": "INTEGRATED",
+    "commit": "37adc62",
+    "branch": "ws/cross-authority-reconciliation"
   },
-  "recovery": "Leer assignment.md, después findings/reconciliation.md (tabla y Frontera) y git log 698bae0..ws/cross-authority-reconciliation",
-  "disposition": "PENDING_INTEGRATION"
+  "recovery": [
+    "Leer assignment.md, después findings/reconciliation.md (tabla y Frontera) y git log 698bae0..ws/cross-authority-reconciliation"
+  ],
+  "disposition": "PRESERVED_AS_EVIDENCE"
 }

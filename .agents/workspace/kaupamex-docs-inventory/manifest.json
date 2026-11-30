@@ -75,17 +75,20 @@
     "doc/knowledge-base/research/kaupamex-inventory.csv"
   ],
   "integration": {
-    "state": "PENDING_INTEGRATION",
+    "state": "PRESERVED_AS_EVIDENCE",
+    "commit": "4c7d65c",
     "branch": "ws/knowledge-recovery-second-pass",
-    "commit": null,
-    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities.; Copia conservada de una ejecución anterior; el conocimiento está en target_authorities"
   },
   "reproduction": [
-    "python3 -I scripts/digest.py <clon-de-kaupamex-docs> 8fa9ef9bf46bf72ac2ffdb6468123b1a3e86cc4f <pathspec> <salida> imprime el TSV de resumen (results/*.tsv)."
+    "scripts/digest.py"
   ],
   "limitations": [
     "Los extractos por archivo (digests/) no se conservan: son contenido de terceros regenerable con digest.py.",
     "El pathspec exacto de cada resumen no se registró."
   ],
-  "disposition": "PRESERVED_AS_EVIDENCE"
+  "disposition": "PRESERVED_AS_EVIDENCE",
+  "recovery": [
+    "python3 -I scripts/digest.py <clon-de-kaupamex-docs> 8fa9ef9bf46bf72ac2ffdb6468123b1a3e86cc4f <pathspec> <salida> imprime el TSV de resumen (results/*.tsv)."
+  ]
 }

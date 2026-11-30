@@ -47,6 +47,8 @@ medios en `.agents/workspace/<task_id>/`.
 
 - No versiona pesos, cachés ni entornos (common.md §6).
 - No selecciona modelo ni runtime para el producto (decisión reservada).
+- No utiliza su especialización como fundamento para introducir
+  automáticamente mecanismos técnicos (§71).
 - No eleva un nivel de evidencia sin la ejecución que lo sostiene (lección de
   los hallazgos QA142-T del registro de ejecuciones, RUN-1.4.2: un nivel
   «Inspeccionado» elevado sin la lectura que lo sostenía).

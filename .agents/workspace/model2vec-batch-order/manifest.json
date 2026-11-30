@@ -224,20 +224,26 @@
     "doc/knowledge-base/research/search-and-retrieval-analysis.rst"
   ],
   "integration": {
-    "state": "PENDING_INTEGRATION",
+    "state": "PRESERVED_AS_EVIDENCE",
+    "commit": "351a05d",
     "branch": "ws/knowledge-recovery",
-    "commit": null,
-    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities.; Copia conservada de una ejecución anterior; el conocimiento está en target_authorities"
   },
   "reproduction": [
-    "Regenerar la evidencia publicada: copiar `results/threads-*.json` a `/tmp/exp142/experiments/runs/m2v/` (ruta fija en el guion) y ejecutar `python3 -I scripts/finalize_m2v.py <salida>.json` (byte a byte idéntico en esta recuperación).",
-    "Repetir: clonar el sujeto en la revisión, ajustar la ruta #[path] de `scripts/harness/src/main.rs`, `cargo build --release` con el Cargo.lock conservado y ejecutar el binario con 1, 2 y 4 hilos sobre el modelo descargado por revisión."
+    "scripts/finalize_m2v.py",
+    "scripts/harness/Cargo.lock",
+    "scripts/harness/Cargo.toml",
+    "scripts/harness/src/main.rs"
   ],
   "limitations": [
     "finalize_m2v.py no tiene SHA-256 registrado en el JSON publicado: su identidad se demuestra solo porque regenera exactamente ese JSON.",
     "results/potion-base-8m-commits.txt es la lista de revisiones consultada para la observación lateral sobre los pesos incluidos en el sujeto."
   ],
-  "recovery": "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
+  "recovery": [
+    "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
+    "Regenerar la evidencia publicada: copiar `results/threads-*.json` a `/tmp/exp142/experiments/runs/m2v/` (ruta fija en el guion) y ejecutar `python3 -I scripts/finalize_m2v.py <salida>.json` (byte a byte idéntico en esta recuperación).",
+    "Repetir: clonar el sujeto en la revisión, ajustar la ruta #[path] de `scripts/harness/src/main.rs`, `cargo build --release` con el Cargo.lock conservado y ejecutar el binario con 1, 2 y 4 hilos sobre el modelo descargado por revisión."
+  ],
   "disposition": "PRESERVED_AS_EVIDENCE",
   "verification": {
     "date_utc": "2026-11-30",

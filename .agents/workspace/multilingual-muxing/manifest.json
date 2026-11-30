@@ -209,21 +209,26 @@
     "doc/knowledge-base/research/multimedia-playback-analysis.rst"
   ],
   "integration": {
-    "state": "PENDING_INTEGRATION",
+    "state": "PRESERVED_AS_EVIDENCE",
+    "commit": "351a05d",
     "branch": "ws/knowledge-recovery",
-    "commit": null,
-    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities.; Copia conservada de una ejecución anterior; el conocimiento está en target_authorities"
   },
   "reproduction": [
-    "`bash scripts/run.sh <carpeta-vacía> <python-con-yt_dlp> > experiment.log` y comparar con `results/extended-run/experiment.log` y con inputs_sha256, outputs_sha256 e input_packet_sha256 del JSON publicado.",
-    "La ejecución base (1.4.1) no tiene guion: sus órdenes están en el §6 de multimedia-playback-analysis.rst y su registro en results/baseline-run/.",
-    "python3 -I scripts/mux.py results/extended-run/experiment.log scripts/run.sh scripts/embed_subs_pp.py > out.json; difiere de la evidencia publicada solo en experiment.stability_note (Ejecutado en la segunda pasada)."
+    "scripts/embed_subs_pp.py",
+    "scripts/mux.py",
+    "scripts/run.sh"
   ],
   "limitations": [
     "Los SHA-256 de contenedores MKV cambian entre ejecuciones (metadatos del multiplexor); los hashes de paquetes y de salidas MP4/SRT son estables (stability_note del JSON publicado; confirmado en esta recuperación).",
     "El registro de una ejecución anterior de la 1.4.2 (e2.mkv 43f19fc4…) no se conservó (stability_note)."
   ],
-  "recovery": "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
+  "recovery": [
+    "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
+    "`bash scripts/run.sh <carpeta-vacía> <python-con-yt_dlp> > experiment.log` y comparar con `results/extended-run/experiment.log` y con inputs_sha256, outputs_sha256 e input_packet_sha256 del JSON publicado.",
+    "La ejecución base (1.4.1) no tiene guion: sus órdenes están en el §6 de multimedia-playback-analysis.rst y su registro en results/baseline-run/.",
+    "python3 -I scripts/mux.py results/extended-run/experiment.log scripts/run.sh scripts/embed_subs_pp.py > out.json; difiere de la evidencia publicada solo en experiment.stability_note (Ejecutado en la segunda pasada)."
+  ],
   "disposition": "PRESERVED_AS_EVIDENCE",
   "verification": {
     "date_utc": "2026-11-30",

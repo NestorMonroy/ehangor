@@ -335,13 +335,33 @@
     "doc/project-management/compliance-matrix.rst"
   ],
   "integration": {
-    "state": "PENDING_INTEGRATION",
+    "state": "PRESERVED_AS_EVIDENCE",
+    "commit": "351a05d",
     "branch": "ws/knowledge-recovery",
-    "commit": null,
-    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities.; Copia conservada de una ejecución anterior; el conocimiento está en target_authorities"
   },
-  "reproduction": [],
-  "limitations": [],
-  "recovery": "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
+  "reproduction": [
+    "configuration/instruction-headings-1-0-0-to-1-1-1.txt",
+    "scripts/annul-phase1.sh",
+    "scripts/annul-phase2.sh",
+    "scripts/build.py",
+    "scripts/compare.py",
+    "scripts/count-obligations-command.txt",
+    "scripts/crit.py",
+    "scripts/dump.py",
+    "scripts/identifiers.py",
+    "scripts/kw.py",
+    "scripts/kw2.py",
+    "scripts/measure.py",
+    "scripts/open.py",
+    "scripts/run.py",
+    "scripts/scopes.py"
+  ],
+  "limitations": [
+    "[workspace-integrity] La actividad no declaró limitaciones (lista vacía o ausente en el manifiesto; README sin sección o con «(ninguno)»); no se reconstruyen"
+  ],
+  "recovery": [
+    "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia."
+  ],
   "disposition": "PRESERVED_AS_EVIDENCE"
 }

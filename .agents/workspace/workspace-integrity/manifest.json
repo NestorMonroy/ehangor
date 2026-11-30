@@ -1,0 +1,93 @@
+{
+  "activity": "workspace-integrity",
+  "objective": "Normalizar los manifiestos al §19.5, fijar el estado de integración real, crear un verificador discriminante de manifiestos e identidad, resolver ruff en recovery-inventory/scripts, añadir la prohibición del §71 al rol ai-ml y completar asignaciones (AT-01, AT-02, AT-03, AT-07, AT-08, AC-03, AC-07, AC-12, P-08)",
+  "git": {
+    "base_branch": "process/agent-development-reconciliation",
+    "base_commit": "8dd4824",
+    "branch": "ws/workspace-integrity",
+    "worktree": "/tmp/w143-wsint"
+  },
+  "roles": [
+    "devops",
+    "qa"
+  ],
+  "provenance": {
+    "instruction": "1.4.3",
+    "sections": [
+      "200",
+      "201"
+    ],
+    "execution": "RUN-1.4.3"
+  },
+  "reproduction": [
+    "scripts/check_ast_equivalence.py",
+    "scripts/normalize_manifests.py"
+  ],
+  "limitations": [
+    "El verificador no decide si integration.state es verdadero: una actividad integrada que declare PENDING_INTEGRATION con commit null pasa",
+    "La pérdida de una carpeta entera o de una entrada solo se detecta con --baseline",
+    "Los cinco guiones de c093e1a no se reejecutaron (entradas de /tmp perdidas); su equivalencia se prueba por AST, no por salida",
+    "Las limitaciones de 14 manifiestos y los campos de asignación sin fuente no se reconstruyen",
+    "No se examinaron continuity-and-metrics ni clean-configuration-recovery (no están en la rama)"
+  ],
+  "target_authorities": [
+    "doc/project-management/agent-coordination.rst",
+    "doc/project-management/execution-register.rst"
+  ],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "commit": null
+  },
+  "artifacts": [
+    {
+      "path": "scripts/check_ast_equivalence.py",
+      "sha256": "9714cecc31cf918f735e1c4bc559e730cfb6492ca0aadab254cf633a14c5e952",
+      "kind": "script",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "authority": "doc/project-management/agent-coordination.rst"
+    },
+    {
+      "path": "scripts/normalize_manifests.py",
+      "sha256": "00c2e411544cbf0a35161c05425a6df1025d19d55ed35b0bf3b4e83dbd7e2f43",
+      "kind": "script",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "authority": "doc/project-management/agent-coordination.rst"
+    },
+    {
+      "path": "findings/workspace-integrity.md",
+      "sha256": "fadd7b36ad37c5cd34cfbbe097c3ffec9bcb50c9016fc3cccc9070a430a0a639",
+      "kind": "finding",
+      "disposition": "PENDING_INTEGRATION",
+      "authority": "doc/project-management/execution-register.rst"
+    }
+  ],
+  "recovery": [
+    "Leer assignment.md y la sección «Frontera» de findings/workspace-integrity.md; git log de ws/workspace-integrity"
+  ],
+  "disposition": "PENDING_INTEGRATION",
+  "scope": {
+    "write_scope": [
+      ".agents/workspace/*/manifest.json",
+      ".agents/workspace/*/assignment.md (actividades de la 1.4.3)",
+      ".agents/workspace/README.md",
+      ".agents/workspace/architecture-revalidation/README.md (línea de estado)",
+      ".agents/workspace/recovery-inventory/scripts/** (guiones de c093e1a)",
+      ".agents/roles/ai-ml.md",
+      "tools/governance/check_agent_workspace.py",
+      "tests/tools/governance/test_check_agent_workspace.py",
+      "pyproject.toml (comentario)",
+      "doc/project-management/agent-coordination.rst (§19.1, §19.5)",
+      ".agents/workspace/workspace-integrity/**"
+    ]
+  },
+  "evidence": [
+    {
+      "description": "Siete gates PASSED con la vista de disposición regenerada solo en el árbol; pytest 1196 total, 1180 passed, 16 deselected; sphinx-build -E -W salida 0, en 1ca8343",
+      "level": "Ejecutado"
+    },
+    {
+      "description": "check_agent_workspace --git --baseline 8dd4824: 40 carpetas, 0 problemas; casos A–H de AT-03 y 5 mutantes en findings/workspace-integrity.md",
+      "level": "Ejecutado"
+    }
+  ]
+}

@@ -11,15 +11,23 @@
     "base_commit": "c882fdf",
     "manifest_added_by": "coordinator, after integration (the activity had only README.md)"
   },
-  "reproduction": "Source passages are cited by file:line or PDF page in findings/source-verification.md",
-  "limitations": "Book sources are external and not versioned; RUP has no source text in the environment",
+  "reproduction": [],
+  "limitations": [
+    "Book sources are external and not versioned; RUP has no source text in the environment",
+    "[workspace-integrity] Sin medios de reproducción propios en la carpeta (sin scripts/ ni configuration/): reproduction vacía (§19.5)"
+  ],
   "target_authorities": [
     "doc/architecture/decisions/adr-0041-early-investigation-and-evidence-based-approval.rst",
     "doc/engineering/development-case.rst",
     "doc/project-management/governance.rst",
     "doc/knowledge-base/methodology/framework-integration.rst"
   ],
-  "integration": "INTEGRATED in 698bae0",
+  "integration": {
+    "state": "INTEGRATED",
+    "commit": "698bae0",
+    "branch": "ws/methodological-reconciliation",
+    "note": "INTEGRATED in 698bae0"
+  },
   "disposition": "PRESERVED_AS_EVIDENCE",
   "artifacts": [
     {
@@ -40,5 +48,8 @@
       "role": "finding",
       "disposition": "PRESERVED_AS_EVIDENCE"
     }
+  ],
+  "recovery": [
+    "Source passages are cited by file:line or PDF page in findings/source-verification.md"
   ]
 }

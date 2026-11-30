@@ -277,6 +277,18 @@
       "authority": "doc/project-management/agent-coordination.rst",
       "sha256_at_integration": "62166ca7c65f3cec410d2aedcc472224032f8aaa8f4f74199c8b50ea6491ada3",
       "integrated_in": "387782a"
+    },
+    {
+      "path": "findings/proposals.md",
+      "sha256": "20b277ce6ec2f60aae1a14b1c69a005da095da4bf9d0e8e06bf2d3e83818e191",
+      "kind": "finding",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/roles-and-skills-reconciliation.md",
+      "sha256": "e149973c05b503c50940d1b3eaf69349abeb93caf93f753444e4ccb98eb1d6d6",
+      "kind": "finding",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     }
   ],
   "evidence": [
@@ -293,9 +305,12 @@
     "doc/project-management/agent-coordination.rst"
   ],
   "integration": {
-    "state": "PENDING_INTEGRATION",
-    "commit": null
+    "state": "INTEGRATED",
+    "commit": "387782a",
+    "branch": "ws/agent-roles-and-skills"
   },
-  "recovery": "Read assignment.md, then the 'Frontera' section of findings/roles-and-skills-reconciliation.md, then git log of ws/agent-roles-and-skills",
-  "disposition": "PENDING_INTEGRATION"
+  "recovery": [
+    "Read assignment.md, then the 'Frontera' section of findings/roles-and-skills-reconciliation.md, then git log of ws/agent-roles-and-skills"
+  ],
+  "disposition": "PRESERVED_AS_EVIDENCE"
 }

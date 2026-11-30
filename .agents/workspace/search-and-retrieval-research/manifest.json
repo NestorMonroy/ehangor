@@ -167,19 +167,24 @@
     "doc/knowledge-base/research/search-and-retrieval-analysis.rst"
   ],
   "integration": {
-    "state": "PENDING_INTEGRATION",
+    "state": "PRESERVED_AS_EVIDENCE",
+    "commit": "351a05d",
     "branch": "ws/knowledge-recovery",
-    "commit": null,
-    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities.; Copia conservada de una ejecución anterior; el conocimiento está en target_authorities"
   },
   "reproduction": [
-    "`python3 -I scripts/gguf_meta.py <gguf>` → results/minilm-gguf-meta.json.",
-    "Compilar `scripts/smolvectordb/harness.cpp` con `g++ -fsanitize=address` incluyendo VectorDB.cpp del sujeto por ruta y comparar con results/smolvectordb-run-asan.log; `harness_padded.cpp` es la variante con búfer completo (results/smolvectordb-run-padded.log)."
+    "scripts/gguf_meta.py",
+    "scripts/smolvectordb/harness.cpp",
+    "scripts/smolvectordb/harness_padded.cpp"
   ],
   "limitations": [
     "Los binarios del arnés no se conservan (reconstruibles).",
     "Las copias de README de referencias visuales (CLIP, Depth-Anything, Segment-Anything) no se conservan: contenido de terceros."
   ],
-  "recovery": "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
+  "recovery": [
+    "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
+    "`python3 -I scripts/gguf_meta.py <gguf>` → results/minilm-gguf-meta.json.",
+    "Compilar `scripts/smolvectordb/harness.cpp` con `g++ -fsanitize=address` incluyendo VectorDB.cpp del sujeto por ruta y comparar con results/smolvectordb-run-asan.log; `harness_padded.cpp` es la variante con búfer completo (results/smolvectordb-run-padded.log)."
+  ],
   "disposition": "PRESERVED_AS_EVIDENCE"
 }

@@ -18,3 +18,27 @@ asignación ([coordinación de agentes, §4](../../../doc/project-management/age
 | Restricciones | No inventar interesados, departamentos, entrevistas, encuestas ni validación; no elegir *framework* gráfico; prototipos etiquetados como escenario, hipótesis o evaluación heurística; diagramas solo PlantUML con su SVG; preservar identificadores |
 | Verificación | Gates de `common.md` §7 sobre el commit con árbol limpio |
 | Entrega | Commits por hito; interesados revisados con conteo por clase de evidencia; necesidades reconciliadas; escenarios y prototipos; propuestas para visión, dominio, capacidades y requisitos |
+
+## Campos de la plantilla sin correspondencia (añadidos a posteriori)
+
+Añadidos por `workspace-integrity` (RUN-1.4.3, hallazgo AC-03 de la auditoría
+de coordinación de `97b50c5`) **solo** a partir de `README.md`,
+`manifest.json` y `findings/` de esta carpeta. Los campos anteriores
+corresponden a la plantilla así:
+
+- `Actividad` → `task_id`
+- `Agent Roles` → `role`
+- `Objetivo` → `objective`
+- `Obligaciones` y `Exclusiones` → `scope`
+- `Fuente externa autorizada` y `Contexto obligatorio` → `authorities`
+- `` `write_scope` (exclusivo) `` → `write_scope`
+- `Restricciones` → `constraints`
+- `Verificación` → `acceptance_criteria`
+- `Entrega` → `evidence`
+
+| Campo | Contenido |
+|---|---|
+| dependencies | No registrado en la asignación original |
+| allowed_operations | No registrado en la asignación original |
+| reviewer | No registrado en la asignación original |
+| continuation | No registrado en la asignación original (`findings/progress.md` registra el estado por hito; la carpeta no tiene sección «Frontera») |

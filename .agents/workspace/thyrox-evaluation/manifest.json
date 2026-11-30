@@ -10,12 +10,23 @@
     "base_commit": "b76c634",
     "manifest_added_by": "coordinator, after integration (the activity had only README.md)"
   },
-  "reproduction": "git -C <thyrox> ls-tree -r -l 5bc5c6b -- .claude/workbench and the commands recorded in each finding",
-  "limitations": "Requires a Thyrox clone with develop@59dfd02 and 5bc5c6b; the scratch extraction is not versioned",
+  "reproduction": [
+    "scripts/census.py",
+    "scripts/conform.py",
+    "scripts/verify_copy.sh"
+  ],
+  "limitations": [
+    "Requires a Thyrox clone with develop@59dfd02 and 5bc5c6b; the scratch extraction is not versioned"
+  ],
   "target_authorities": [
     "doc/knowledge-base/research/thyrox-analysis.rst"
   ],
-  "integration": "INTEGRATED in b59875f (thyrox-analysis.rst §17)",
+  "integration": {
+    "state": "INTEGRATED",
+    "commit": "b59875f",
+    "branch": "ws/thyrox-evaluation",
+    "note": "INTEGRATED in b59875f (thyrox-analysis.rst §17)"
+  },
   "disposition": "PRESERVED_AS_EVIDENCE",
   "artifacts": [
     {
@@ -124,5 +135,8 @@
       "disposition": "PRESERVED_AS_EVIDENCE",
       "transferred_from": "recovery-inventory/transfer/thyrox-evaluation (second preservation pass)"
     }
+  ],
+  "recovery": [
+    "git -C <thyrox> ls-tree -r -l 5bc5c6b -- .claude/workbench and the commands recorded in each finding"
   ]
 }

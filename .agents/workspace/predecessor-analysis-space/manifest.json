@@ -538,18 +538,21 @@
     "doc/requirements/supplementary-specification.rst"
   ],
   "integration": {
-    "state": "PENDING_INTEGRATION",
+    "state": "PRESERVED_AS_EVIDENCE",
+    "commit": "4c7d65c",
     "branch": "ws/knowledge-recovery-second-pass",
-    "commit": null,
-    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities.; Copia conservada de una ejecución anterior; el conocimiento está en target_authorities"
   },
   "reproduction": [
-    "snapshot/scripts/measure_footprint.py (citado por supplementary-specification.rst y ADR-0008) mide RSS y tiempo de carga de yt-dlp; requiere un entorno con yt-dlp 2026.10.26."
+    "snapshot/scripts/measure_footprint.py"
   ],
   "limitations": [
     "Instantánea congelada: su README remite al predecesor como documentación vigente; los enlaces a /tmp no resuelven.",
     "Los ADR y documentos idénticos a blobs del predecesor publicado no se copian (inventario).",
     "Clones, entornos, node_modules, binarios de FFmpeg y medios de las sondas no se conservan."
   ],
-  "disposition": "PRESERVED_AS_EVIDENCE"
+  "disposition": "PRESERVED_AS_EVIDENCE",
+  "recovery": [
+    "snapshot/scripts/measure_footprint.py (citado por supplementary-specification.rst y ADR-0008) mide RSS y tiempo de carga de yt-dlp; requiere un entorno con yt-dlp 2026.10.26."
+  ]
 }

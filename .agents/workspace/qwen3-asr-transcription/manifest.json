@@ -246,20 +246,26 @@
     "doc/knowledge-base/research/speech-processing-analysis.rst"
   ],
   "integration": {
-    "state": "PENDING_INTEGRATION",
+    "state": "PRESERVED_AS_EVIDENCE",
+    "commit": "351a05d",
     "branch": "ws/knowledge-recovery",
-    "commit": null,
-    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities.; Copia conservada de una ejecución anterior; el conocimiento está en target_authorities"
   },
   "reproduction": [
-    "Regenerar la evidencia publicada sin modelos: `python3 -I scripts/finalize_qwen3_asr.py results/raw-qwen3-asr.json <salida>.json` y comparar con el JSON publicado (byte a byte idéntico en esta recuperación).",
-    "Repetir la ejecución: compilar llama.cpp, descargar los GGUF por revisión y comprobar SHA-256, ajustar las rutas de `configuration/qwen3-asr-config.json` y ejecutar `run_qwen3_asr.py`; `vad_segment.py` produce los segmentos del caso con VAD."
+    "configuration/qwen3-asr-config.json",
+    "scripts/finalize_qwen3_asr.py",
+    "scripts/run_qwen3_asr.py",
+    "scripts/vad_segment.py"
   ],
   "limitations": [
     "Los segmentos de audio VAD (derivados de MLS) y los pesos no se versionan; se regeneran con vad_segment.py y las URL.",
     "findings/experiments-agent.md cubre también model2vec-batch-order."
   ],
-  "recovery": "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
+  "recovery": [
+    "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
+    "Regenerar la evidencia publicada sin modelos: `python3 -I scripts/finalize_qwen3_asr.py results/raw-qwen3-asr.json <salida>.json` y comparar con el JSON publicado (byte a byte idéntico en esta recuperación).",
+    "Repetir la ejecución: compilar llama.cpp, descargar los GGUF por revisión y comprobar SHA-256, ajustar las rutas de `configuration/qwen3-asr-config.json` y ejecutar `run_qwen3_asr.py`; `vad_segment.py` produce los segmentos del caso con VAD."
+  ],
   "disposition": "PRESERVED_AS_EVIDENCE",
   "verification": {
     "date_utc": "2026-11-30",

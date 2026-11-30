@@ -178,17 +178,20 @@
     "doc/knowledge-base/research/inference-qualification-analysis.rst"
   ],
   "integration": {
-    "state": "PENDING_INTEGRATION",
+    "state": "PRESERVED_AS_EVIDENCE",
+    "commit": "351a05d",
     "branch": "ws/knowledge-recovery",
-    "commit": null,
-    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities.; Copia conservada de una ejecución anterior; el conocimiento está en target_authorities"
   },
   "reproduction": [
-    "`wer_paired.py` (SHA-256 45b48b75…332a5e citado en el análisis de cualificación) produce paired.json a partir de las transcripciones y la referencia del manifiesto; contiene rutas absolutas de /tmp que deben adaptarse."
+    "scripts/wer_paired.py"
   ],
   "limitations": [
     "Las copias de fichas (cards/, pages/) no se conservan: contenido de terceros; solo sus prefijos de hash."
   ],
-  "recovery": "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
+  "recovery": [
+    "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
+    "`wer_paired.py` (SHA-256 45b48b75…332a5e citado en el análisis de cualificación) produce paired.json a partir de las transcripciones y la referencia del manifiesto; contiene rutas absolutas de /tmp que deben adaptarse."
+  ],
   "disposition": "PRESERVED_AS_EVIDENCE"
 }
