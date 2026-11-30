@@ -177,7 +177,7 @@ Recuento de rutas del árbol (``git ls-tree -r --name-only``) y responsabilidad 
 
 **Compatibilidad de datos.** Se comparte por contratos (``@offgrid/models``, ``@offgrid/sync``) y por un formato de transferencia probado contra el código real del escritorio (``BlobChannelE2ETest``, §12). La base de datos difiere: ``op-sqlite`` con FTS5 en móvil y ``better-sqlite3`` en escritorio (inferencia: la compatibilidad es de protocolo de sincronización, no de archivo).
 
-**Electron frente a iOS en Apple Silicon.** ``README.md:142`` de OGAM declara que la versión de App Store se ejecuta en Mac con Apple Silicon «via Mac Catalyst / iPad compatibility». Esa modalidad usa los componentes de iOS (``llama.rn`` en proceso, Core ML para imagen), no los de Electron (``llama-server``, MLX, ``onnxruntime-node``). Son dos aplicaciones distintas en el mismo equipo.
+**Electron frente a iOS en Apple Silicon.** ``README.md:143`` de OGAM declara que la versión de App Store se ejecuta en Mac con Apple Silicon «via Mac Catalyst / iPad compatibility». Esa modalidad usa los componentes de iOS (``llama.rn`` en proceso, Core ML para imagen), no los de Electron (``llama-server``, MLX, ``onnxruntime-node``). Son dos aplicaciones distintas en el mismo equipo.
 
 5. Construcción y dependencias privadas
 ---------------------------------------
@@ -518,7 +518,7 @@ Para cada combinación, las diez capas de §34. Abreviaturas: **D** declarado po
      - **No declarada** en ``third_party/`` (Restringido; UNVERIFIED)
    * - Identidad de hardware y selección
      - SoC Qualcomm con ``qnnVariant`` (``hardware.ts:30``, 8 Gen 1 = SM8450/SM8475; ``:366``, ``:508`` ``hasNpu = HTP_ENABLED && soc.hasNPU``); la arquitectura ``vNN`` la elige el propio ggml-hexagon al abrir la sesión (NV en esta revisión)
-     - ``qnnVariant`` del SoC elige la variante de modelo (``8gen1``, ``8gen2``, ``min``); los ``.so`` se copian a un directorio de ejecución y se exportan ``LD_LIBRARY_PATH``, ``DSP_LIBRARY_PATH`` y ``ADSP_LIBRARY_PATH`` (``LocalDreamModule.kt:205``, ``:253-281``)
+     - ``qnnVariant`` del SoC elige la variante de modelo (``8gen1``, ``8gen2``, ``min``); los ``.so`` se copian a un directorio de ejecución y se exportan ``LD_LIBRARY_PATH``, ``DSP_LIBRARY_PATH`` y ``ADSP_LIBRARY_PATH`` (``LocalDreamModule.kt:203-205``, ``:253-281``)
    * - Condiciones y operadores
      - Solo texto; *repack* de ``Q4_0``, ``Q8_0`` (y MXFP4); un K-quant carga y corre en CPU sin aviso, según el comentario y la lista de elegibilidad de la aplicación (``src/utils/acceleration.ts:5-17``; Declarado en código, véase la corrección al final de esta sección); *flash attention* desactivada y KV en F16 para HTP (``src/services/llmHelpers.ts:92`` KV en F16 con ``backendForcesF16Cache``; ``:116-120`` *flash attention*)
      - Modelos preconvertidos por SoC
@@ -526,7 +526,7 @@ Para cada combinación, las diez capas de §34. Abreviaturas: **D** declarado po
      - ``HTP_DEVICES = ['HTP0', 'CPU']`` (``llmHelpers.ts:27``): sin ``CPU`` explícito, si la sesión Hexagon no abre, llama.rn trata la lista como vacía y usa OpenCL, y el *driver* Adreno cerraba la aplicación; ``contextUsesHtp`` (``:30``) comprueba si el contexto aterrizó en la NPU e ``initContextWithFallback`` (``:223``) lo trata como intento fallido
      - ``--cpu`` (MNN) si no hay variante QNN
    * - Errores y riesgo de resultados incorrectos
-     - Gemma ilegible en HTP (``README.md:92``); B22: «loads but generation is gibberish» en SM8635 (DD); RESIDENCY_TEST_MISMATCHES T015 abierto (sin superficie JS)
+     - Arquitecturas ilegibles en HTP (``README.md:92``, sin nombrarlas); modelos «gemma-style» según ``docs/MANUAL_TEST_CHECKLIST.md:98`` (T015, DEV-B22) y ``docs/RESIDENCY_TEST_MISMATCHES.md:44``; B22: «loads but generation is gibberish» en SM8635 (DD); RESIDENCY_TEST_MISMATCHES T015 abierto (sin superficie JS)
      - No documentados en esta revisión
    * - Divergencias documentales
      - ``GPU-ACCELERATION-INVESTIGATION.md:302-307`` y ``PERFORMANCE_IMPROVEMENTS.md:27`` listan v69 a v81 (sin v85) y ``HTP_ENABLED = false``; el código tiene v73 a v85 y ``HTP_ENABLED = true`` (``src/config/featureFlags.ts:13``)
@@ -536,7 +536,7 @@ El runtime de vídeo aísla sus propias bibliotecas HTP: ``scripts/video/android
 
 **Corroboración de la 1.4.1 (corregida por la auditoría técnica QA142-T-01).** La afirmación «Hexagon solo acelera ``Q4_0`` y ``Q8_0``» (AP en la 1.4.1) se elevó en esta ejecución a **Inspeccionado** (``utils/acceleration.ts``), sin ejecución. *Disposición anterior conservada:* Inspeccionado; ALREADY_COVERED (corroborado). *Evidencia nueva:* ``src/utils/acceleration.ts:5-17`` es un comentario del proyecto y la lista de elegibilidad de la propia aplicación (``ACCELERABLE_QUANTS``, l. 17, que alimenta la insignia de modelos acelerables), no la implementación de ggml-hexagon; en llama.cpp ``0ec4027`` el *backend* Hexagon ya hace corresponder tipos HTP a ``Q4_1``, ``IQ4_NL``, ``Q4_K``, ``Q5_K``, ``Q6_K``, ``Q3_K``, ``Q2_K`` y ``BF16``, entre otros (``ggml/src/ggml-hexagon/ggml-hexagon.cpp:3370-3392``, ``static_assert`` de correspondencia de tipos), y ``htp_can_rt_repack`` (``ggml/src/ggml-hexagon/htp-common.h:54``) decide el reempaquetado en tiempo de ejecución (Inspeccionado en esa revisión, no ejecutado). *Fundamento:* lo inspeccionado es la política de OGAM; lo que acelera el *backend* depende de la revisión de llama.cpp con que se compilaron las ``libggml-htp`` incluidas, que no está determinada (tabla anterior, «Versión»). *Nueva disposición:* **Declarado en código; dependiente de la revisión de llama.cpp** (no corroborado en el *backend*). *Impacto:* OGP-12 y la fila correspondiente del :doc:`análisis de aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>` (§14.3 y §14.4); ninguna capacidad ni disposición de ehangor cambia.
 
-**Riesgos para ehangor (propuestos).** (a) Incorporar binarios de proveedor sin procedencia, versión ni licencia registradas impide auditarlos y redistribuirlos (amplía R-37 y R-46). (b) Un acelerador puede producir **salida incorrecta sin error** (Gemma en HTP, Wan en Hexagon): la ausencia de error no es evidencia de corrección (amplía R-39 y R-42).
+**Riesgos para ehangor (propuestos).** (a) Incorporar binarios de proveedor sin procedencia, versión ni licencia registradas impide auditarlos y redistribuirlos (amplía R-37 y R-46). (b) Un acelerador puede producir **salida incorrecta sin error** (arquitecturas «gemma-style» en HTP, Wan en Hexagon): la ausencia de error no es evidencia de corrección (amplía R-39 y R-42).
 
 .. _knowledge-base-research-off-grid-ai-analysis-engine-packs:
 
@@ -700,9 +700,12 @@ La licencia MIT de OGAM **no se extiende** a sus dependencias, binarios ni model
    * - Código del repositorio OGAM
      - MIT
      - ``LICENSE`` (Inspeccionado)
-   * - Doce paquetes ``@offgrid/*`` y ``@offgrid/automation``
+   * - Doce paquetes ``@offgrid/*``
      - AGPL-3.0-only
      - ``package-lock.json:130-262`` (Declarado; código no accesible)
+   * - ``@offgrid/automation`` (transitivo de ``@offgrid/sync``)
+     - No declarada en el *lockfile*
+     - ``package-lock.json:236`` (solo como dependencia ``"*"`` de ``sync``, sin entrada propia; UNVERIFIED). Corregido por QA142-T-02: antes figuraba en la fila AGPL-3.0-only
    * - ``pro/`` (``mobile-pro``)
      - Privada; comercial por clave (``docs/pro-licensing-plan.md``)
      - Declarado
@@ -821,7 +824,7 @@ Columnas según §161 en forma compacta: el hallazgo, su evidencia (§16), la di
      - NEW_CANDIDATE (riesgo de procedencia de binarios de proveedor)
      - R-37, R-46
    * - OGP-14
-     - Salida incorrecta sin error en aceleradores (Gemma en HTP, Wan en Hexagon)
+     - Salida incorrecta sin error en aceleradores (arquitecturas «gemma-style» en HTP, Wan en Hexagon)
      - Declarado; DD
      - Sí
      - EXTENDS_EXISTING
