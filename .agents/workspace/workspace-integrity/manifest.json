@@ -7,13 +7,22 @@
     "branch": "ws/workspace-integrity",
     "worktree": "/tmp/w143-wsint"
   },
-  "roles": ["devops", "qa"],
+  "roles": [
+    "devops",
+    "qa"
+  ],
   "provenance": {
     "instruction": "1.4.3",
-    "sections": ["200", "201"],
+    "sections": [
+      "200",
+      "201"
+    ],
     "execution": "RUN-1.4.3"
   },
-  "reproduction": [],
+  "reproduction": [
+    "scripts/check_ast_equivalence.py",
+    "scripts/normalize_manifests.py"
+  ],
   "limitations": [
     "En curso: se completa al cerrar la actividad"
   ],
@@ -24,7 +33,22 @@
     "state": "PENDING_INTEGRATION",
     "commit": null
   },
-  "artifacts": [],
+  "artifacts": [
+    {
+      "path": "scripts/check_ast_equivalence.py",
+      "sha256": "9714cecc31cf918f735e1c4bc559e730cfb6492ca0aadab254cf633a14c5e952",
+      "kind": "script",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "authority": "doc/project-management/agent-coordination.rst"
+    },
+    {
+      "path": "scripts/normalize_manifests.py",
+      "sha256": "00c2e411544cbf0a35161c05425a6df1025d19d55ed35b0bf3b4e83dbd7e2f43",
+      "kind": "script",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "authority": "doc/project-management/agent-coordination.rst"
+    }
+  ],
   "recovery": [
     "Leer assignment.md y la sección «Frontera» de findings/workspace-integrity.md; git log de ws/workspace-integrity"
   ],
