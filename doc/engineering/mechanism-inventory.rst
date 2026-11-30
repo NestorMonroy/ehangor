@@ -5,7 +5,7 @@ Inventario de mecanismos
 ========================
 
 :Responsabilidad: autoridad persistente sobre los mecanismos ejecutables y las automatizaciones propias del repositorio: qué existe, qué contrato cumple cada uno, quién lo invoca, qué responsabilidades mezclaba, qué disposición recibió y dónde está. Incluye la matriz de responsabilidades internas del verificador del modelo de requisitos y la organización de ``tools/``, ``scripts/`` y ``.githooks/``.
-:Estado: establecido en la instrucción ehangor 1.2.0 (§29 a §50, §82, §107), 2026-11-27, sobre la base ``cf43cf5``; ampliado en la 1.2.1 (§62 a §83, §116), 2026-11-28, con la infraestructura de lectura RST (§12), la reconciliación de las responsabilidades mezcladas (§13) y la organización (§14); ampliado en la 1.3.0 (§63 a §69, §83 a §87, §91, §100), 2026-11-28, con los mecanismos de diagramas (D5 a D7, agente de diagramas) y los de conversión a RST (D8, D9 y §15). Se mantiene cuando un mecanismo se crea, se traslada, se divide o se retira; no se crea un inventario por instrucción.
+:Estado: establecido en la instrucción ehangor 1.2.0 (§29 a §50, §82, §107), 2026-11-27, sobre la base ``cf43cf5``; ampliado en la 1.2.1 (§62 a §83, §116), 2026-11-28, con la infraestructura de lectura RST (§12), la reconciliación de las responsabilidades mezcladas (§13) y la organización (§14); ampliado en la 1.3.0 (§63 a §69, §83 a §87, §91, §100), 2026-11-28, con los mecanismos de diagramas (D5 a D7, agente de diagramas) y los de conversión a RST (D8, D9 y §15). Se mantiene cuando un mecanismo se crea, se traslada, se divide o se retira; no se crea un inventario por instrucción. Ampliado en la 1.4.3 (§153 a §156), 2026-11-30, con la evaluación AS-IS de los mecanismos del producto heredado (§16), por asignación de la coordinación; los §1 a §15 siguen cubriendo solo las automatizaciones del repositorio.
 :Fuentes: el árbol versionado (``git ls-files``), el código de cada mecanismo y sus pruebas. Las tablas están escritas a mano: ningún generador las mantiene. Las cifras citan la orden que las produjo.
 :Relación: el :doc:`modelo de verificación </quality/verification-model>` explica qué garantiza cada verificador, sus gates, su cobertura y sus controles de anulación; el :doc:`caso de desarrollo </engineering/development-case>` dice cómo se usan las herramientas.
 
@@ -2015,3 +2015,161 @@ La auditoría de la 1.4.0 (QA140-07) aplicó el §130: no se conserva un lector 
 - Sphinx (``035a07c``): la transformación ``SphinxSmartQuotes`` (``sphinx/transforms/__init__.py``, línea 372) y las opciones ``smartquotes``, ``smartquotes_action`` y ``smartquotes_excludes`` (``sphinx/config.py``, líneas 289 a 291) previenen por configuración; ningún constructor (``sphinx/builders/``: ``linkcheck``, ``text``, ``xml``…) verifica que un literal se publique igual.
 - kaupamex-docs (``8fa9ef9``): ``source/conf.py``, líneas 51 y 52, ``smartquotes_action = 'De'``; Thyrox (``59dfd027b``): la configuración de referencia de podman (``_references/podman-docs/docs/source/conf.py``, líneas 65 y 66, ``smartquotes_action = "qe"``) y los verificadores ``src/verify/check_binary_literal_citations.py`` (cita literal frente al ejecutable) y ``src/verify/check_rst_sintaxis.py`` (sintaxis con el analizador de Sphinx): ninguno compara fuente y sitio.
 - Alternativa de configuración (desactivar o limitar ``smartquotes``): evitaría las rayas, pero cambia las comillas de cita en español, que no son datos, y no verifica nada. Se mantuvo la configuración y se creó el experimento E5, bajo demanda, sin dependencias nuevas (``html.parser`` y ``rst_standard.literal_lines``); evidencia en ``quality/experiments/technical-literals.json``.
+
+.. _engineering-mechanism-inventory-16-inherited-implementation:
+
+16. Evaluación AS-IS de la implementación heredada (1.4.3, §153 a §156)
+-----------------------------------------------------------------------
+
+:Alcance: los mecanismos del **producto** (``ehangor/``), no las automatizaciones del repositorio de los §3 a §15. La implementación es la del predecesor con la identidad nueva y ffmpeg fuera del repositorio (:doc:`clasificación de la arquitectura </architecture/architecture-classification>`, §3); su existencia no demuestra que satisfaga las necesidades futuras (§153).
+:Método: lectura del código y de las pruebas en ``698bae0`` (rutas y líneas citadas); recuento de pruebas con ``uv run pytest --collect-only -q -m ""`` (Ejecutado, 2026-11-30: 1158 pruebas recogidas). No se ejecutó la suite completa ni nada en Windows.
+:Disposiciones (§155): ``RETAIN``, ``REUSE``, ``ADAPT``, ``REFACTOR``, ``REPLACE``, ``RESTRICT``, ``RETIRE``, ``DEFER``. Son conclusiones de evaluación: no autorizan ninguna modificación (la implementación nueva no está autorizada).
+:Relación: disposición de los ADR en la :ref:`auditoría de revalidación <architecture-decisions-index-revalidation-audit>`; acoplamientos A-1 a A-8 en la :doc:`arquitectura objetivo </architecture/target-architecture-and-evolution>`, §2.3 y §16.14.
+
+16.1 Mecanismos
+~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Mecanismo
+     - Responsabilidad y contrato
+     - Alcance y dependencias
+     - Pruebas
+     - Restricciones y acoplamiento
+     - Portabilidad y reutilización
+     - Disposición
+   * - Integración yt-dlp
+     - Expandir y descargar un job y traducir lo que ocurre a job events; contrato ``MediaSource`` (``media_extraction/media_source.py:23-39``), sin ``yt_dlp``. Un ``YoutubeDL`` nuevo por job (``yt_dlp_media_source.py:50-62``)
+     - Adquisición desde URL. ``yt-dlp[default,deno]==2026.11.23`` (``pyproject.toml:9``); deno como runtime de retos (``yt_dlp_parameters.py:83``)
+     - ``tests/media_extraction`` (114; 3 ``network``); contratos de textos de yt-dlp (``test_yt_dlp_format_error_contract.py``, ``test_yt_dlp_download_retry_contract.py``)
+     - Depende de textos de error de yt-dlp (``failure_classifier.py:28-35``) y de un módulo interno (``yt_dlp.utils._jsruntime``, ``yt_dlp_javascript_runtime.py:9``), cubiertos por pruebas de contrato con la versión fijada. Solo ``media_extraction`` importa ``yt_dlp`` (contrato de ``import-linter``)
+     - Escritorio. En iOS, condicionada por la guía 5.2.3 de la App Store y por la ausencia de procesos para deno y ffmpeg (multiplataforma, §17). El contrato ``MediaSource`` es reutilizable; la implementación, solo donde se use yt-dlp
+     - ``RESTRICT``
+   * - Integración FFmpeg
+     - Localizar y verificar ffmpeg y ffprobe (orden de ADR-0006) y pasar su ruta a yt-dlp; la unión y la extracción de audio las ejecuta yt-dlp como procesos (``yt_dlp_parameters.py:96-100``)
+     - ``ffmpeg_discovery/``; ``scripts/acquire_ffmpeg.py``; manifiesto ``third_party/ffmpeg/SOURCE.md``; build en los datos del usuario (``composition_root.py:100-128``)
+     - ``tests/ffmpeg_discovery`` (25; 3 ``windows``, 1 ``network``); ``tests/scripts`` (17)
+     - Build ``win64-lgpl-shared`` (``file_system_ffmpeg_locator.py:23``); rama de Windows probada con entradas simuladas
+     - Solo donde ffmpeg es un ejecutable. Bibliotecas FFmpeg, otras builds y la estrategia por plataforma no están evaluadas (multiplataforma, §17.4)
+     - ``RESTRICT``
+   * - Cola de trabajos
+     - Casos de uso de la cola y bucle de coordinación: ``RunQueue`` envía jobs a workers libres, aplica job events y procesa las job requests (``job_queue/run_queue.py:64-260``)
+     - ``job_queue/``; depende de los contratos ``JobStore``, ``JobRequestInbox`` y ``WorkerPool``
+     - ``tests/job_queue`` (83), con dobles en memoria y con workers reales (``test_cancellation_with_real_workers.py``, ``test_real_interruption_recovery.py``)
+     - Importa el transporte del pool (``WorkerMessage``, ``POOL_WORKER_ID``, ``run_queue.py:19-24``): acoplamiento A-2. No importa procesos, señales ni APIs nativas (contrato AR-08)
+     - Independiente de la plataforma salvo por A-2. Reutilizable como coordinación de descargas; no evaluada para otras operaciones (ADR-0034, ``REVALIDATE``)
+     - ``ADAPT`` (separar la observación del transporte, como propone ADR-0034)
+   * - Persistencia
+     - ``JobStore`` y ``JobRequestInbox`` sobre SQLite; migraciones versionadas con ``user_version`` y atómicas (``job_storage/sqlite_migrations.py:31-49``); WAL y ``busy_timeout`` (``sqlite_connection.py:8-17``)
+     - ``job_storage/``; 4 migraciones; ``sqlite3`` de la biblioteca estándar
+     - ``tests/job_storage`` (52), incluida la apertura de una base del predecesor
+     - Un escritor: el proceso de ``run``; los demás comandos escriben peticiones en la bandeja. ``state_directory`` por omisión dentro del clon (``settings_loader.py:74``)
+     - Contratos reutilizables; SQLite en otras plataformas no evaluado aquí. La generalización de outputs (ADR-0033) está diferida
+     - ``RETAIN``
+   * - Concurrencia
+     - Pool fijo de procesos ``spawn``, uno o más workers, reciclado tras ``max_jobs_per_worker`` (``workers/process_worker_pool.py:1-5``, ``312-327``)
+     - ``workers/``; ``multiprocessing``; terminadores Job Object y ``killpg``
+     - ``tests/workers`` (29; 4 ``windows``)
+     - Mecanismo de escritorio (ADR-0008, ``RESTRICT``); validación de ehangor en Windows pendiente
+     - No aplicable en iOS (sin procesos); en Android no soportado oficialmente por CPython. El contrato ``WorkerPool`` es reutilizable si se separa A-2
+     - ``RESTRICT``
+   * - Expansión de contenido
+     - Averiguar si una URL es un contenido o una lista y publicar sus entradas por lotes (``media_extraction/yt_dlp_expansion.py:35-55``); jobs de expansión que generan descargas (ADR-0009)
+     - ``media_extraction/``, ``jobs/`` (``JobKind``, ``PlaylistEntry``), ``job_queue/job_event_applier.py``
+     - ``tests/media_extraction/test_yt_dlp_playlist_entries.py``; ``tests/jobs``
+     - Ligada a los tipos de resultado de yt-dlp
+     - El modelo (expansión que crea jobs hijos visibles y cancelables) es independiente de yt-dlp
+     - ``RETAIN``
+   * - Configuración
+     - Cargar y validar ajustes con prioridad línea de comandos > ``EHANGOR_*`` > ``config.toml`` > valores por defecto (``configuration/settings_loader.py:1-14``)
+     - ``configuration/``; ``tomllib``
+     - ``tests/configuration`` (15)
+     - ``project_root()`` supone el uso desde el clon instalado en modo editable (``settings_loader.py:21-27``); ``state_directory`` por omisión es ``<proyecto>/state``
+     - Válida para la distribución por clon; otra forma de instalación necesita otra ubicación del estado
+     - ``RESTRICT``
+   * - Recuperación
+     - Devolver a la cola los jobs ``RUNNING`` y cancelar los ``CANCELLATION_REQUESTED`` antes de ejecutar (``job_queue/recover_interrupted_jobs.py:29-50``); reanudar con el formato guardado y la carpeta de parciales por job (ADR-0010)
+     - ``job_queue/``, ``media_extraction/partial_files.py``, ``jobs/job.py`` (``recover_from_interruption``)
+     - ``tests/job_queue/test_recover_interrupted_jobs.py``, ``test_real_interruption_recovery.py``; pruebas de reanudación de ``tests/media_extraction``
+     - La reanudación por ``.part`` es la de yt-dlp; la recuperación ante un cierre real se probó en Linux
+     - Las reglas son independientes de la plataforma
+     - ``RETAIN``
+   * - Cancelación
+     - Cooperativa (``JobCancelledError`` al publicar un evento no final, ``workers/worker_loop.py:70-88``; escucha en un hilo, ``workers/job_cancellation.py``) y forzada al vencer el plazo (``run_queue.py:174-192``)
+     - ``job_queue/cancel_job.py``, ``workers/``
+     - ``tests/job_queue/test_cancel_job.py``, ``test_cancellation_with_real_workers.py``; ``tests/workers``
+     - La cooperativa no actúa durante la extracción ni durante ffmpeg (ADR-0008); la forzada exige procesos
+     - La cooperativa es portable; la forzada solo en escritorio (ADR-0034, decisión 5: garantía menor documentada en móvil)
+     - ``RETAIN``
+   * - Identidad
+     - ``job_id`` ``AUTOINCREMENT`` (migración 0003), ``owner_token`` (id + instante de creación, ``jobs/job.py:129``), ``MediaKey`` para duplicados, reclamación del nombre final (``media_extraction/output_claims.py``)
+     - ``jobs/``, ``job_storage/``, ``media_extraction/``
+     - ``tests/jobs/test_media_key.py``, ``tests/media_extraction/test_output_claims.py`` (3 ``windows``), ``tests/command_line/test_output_ownership.py``
+     - Un output por job (``Job.output_path``, ``jobs/job.py:53``); la identidad del output es una ruta
+     - La identidad por ruta no vale en almacenamiento por URI; generalización propuesta en ADR-0033 (``DEFER``)
+     - ``RETAIN``
+   * - Interfaces actuales
+     - CLI (``command_line/``): comandos, presentación y ensamblaje del producto en ``composition_root.py`` (único que importa implementaciones)
+     - ``command_line/``; ``argparse`` solo aquí (contrato AR-02)
+     - ``tests/command_line`` (91; 1 ``network``), de extremo a extremo con servidor HTTP local
+     - El ensamblaje del producto y la secuencia de ``run`` viven en la CLI (acoplamiento A-1); ``composition_root`` importa ``sqlite3``
+     - La CLI es la primera interfaz (ADR-0032). Separar el ensamblaje se propone para cuando exista un segundo consumidor (ADR-0032, decisión 3)
+     - ``ADAPT`` (condicionada a un segundo consumidor)
+   * - Distribución
+     - Clon, ``uv sync`` y obtención de la build de ffmpeg; guion de campaña ``scripts/windows/validation_campaign.ps1``
+     - ``pyproject.toml`` (``[tool.uv] environments``), ``uv.lock``, ``scripts/``
+     - ``tests/scripts`` (17); campaña T42 del predecesor incompleta
+     - Smart App Control bloquea binarios sin firma (ADR-0026)
+     - Solo escritorio con uv. La distribución a usuarios finales no está decidida (ADR-0026, Transición; SUP-C07, SUP-C12)
+     - ``DEFER``
+   * - Dependencias Python
+     - Dependencia única del producto fijada (``yt-dlp[default,deno]``), árbol fijado en ``uv.lock``; herramientas en ``[dependency-groups]``
+     - ``pyproject.toml``, ``uv.lock``; Python ≥ 3.11
+     - Pruebas de contrato con la versión fijada; gates ``types``, ``lint``, ``architecture``
+     - Plataformas de resolución: Windows AMD64 y Linux x86_64 (``pyproject.toml``, ``[tool.uv] environments``)
+     - Python embebido en Android e iOS no cualificado (multiplataforma, §9.4 y §9.5)
+     - ``RETAIN``
+
+Ningún mecanismo recibe ``REPLACE`` ni ``RETIRE``: no hay evidencia que lo exija y la instrucción no autoriza una reescritura (§154).
+
+16.2 Evaluación de las pruebas (§156)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Recuento por directorio de la recogida del 2026-11-30 (1158 en total; los verificadores, el gobierno, la documentación y las herramientas suman el resto, §1 de este documento y ``tests/populations.py``). Un grupo no es una población de ``tests/populations.py``: describe qué contrato demuestra la prueba.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Grupo
+     - Dónde
+     - Contrato que demuestra
+     - Pertinencia futura
+   * - Funcionales
+     - ``tests/job_queue`` (83) y ``tests/command_line`` (91): casos de uso y comandos de extremo a extremo, con servidor HTTP local y medios generados
+     - Los escenarios de UC-01 a UC-10 implementados, en la CLI y con yt-dlp real sin internet
+     - Pertinentes mientras esos casos de uso sigan vigentes; la CLI como medio de prueba es específica de la primera interfaz
+   * - De implementación
+     - ``tests/jobs`` (152), ``tests/job_storage`` (52), ``tests/media_extraction`` (114), ``tests/workers`` (29), ``tests/ffmpeg_discovery`` (25), ``tests/configuration`` (15), ``tests/diagnostics`` (8)
+     - El comportamiento de cada componente y los contratos con la versión fijada de yt-dlp
+     - Pertinentes para la implementación Python; las de ``jobs`` expresan reglas del dominio que cualquier realización debe cumplir
+   * - Arquitectónicas
+     - ``tests/dependency_rules`` (5) y los 14 contratos de ``import-linter`` del gate ``architecture``
+     - Que la configuración de ``import-linter`` distingue un grafo válido de uno inválido; las reglas de dependencia
+     - El principio sigue; el mecanismo es de Python (ADR-0016 y ADR-0017, ``RESTRICT``)
+   * - De regresión
+     - Sin población propia: pruebas dentro de los grupos anteriores que reproducen defectos hallados (T19, T23, T44, T49, T50; por ejemplo ``tests/media_extraction/test_yt_dlp_parameters.py``, ``tests/command_line/test_run_command.py``)
+     - Que un defecto corregido no reaparece
+     - Pertinentes mientras exista el mecanismo; no se cuentan aparte (no hay marcador)
+   * - De cualificación
+     - Marcadores ``windows`` (10 recogidas; en Windows, además, las 6 del terminador parametrizadas) y ``network`` (5 del producto y 1 de herramientas); experimentos fuera de pytest (``doc/quality/experiments/``: T33, alternativas de ejecución)
+     - Comportamiento en el entorno real: Job Objects, build de Windows, mayúsculas de NTFS, retos de YouTube
+     - Pertinentes para la plataforma que cualifican; ninguna se ejecutó con ehangor en Windows
+   * - De aceptación
+     - No hay pruebas automatizadas de aceptación; la aceptación del alcance heredado depende de la campaña en Windows (T42, guion ``scripts/windows/validation_campaign.ps1``), incompleta en el predecesor
+     - —
+     - La aceptación de ehangor se define con sus criterios, no con los del alcance heredado
+
+Una prueba verde demuestra el contrato que comprueba, no que ese contrato siga siendo pertinente para todo el producto. Ninguna prueba se elimina ni se marca como obsoleta en esta instrucción.

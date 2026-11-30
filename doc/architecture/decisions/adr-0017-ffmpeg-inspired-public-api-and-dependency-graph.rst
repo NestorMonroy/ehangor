@@ -6,6 +6,7 @@ ADR-0017: API pública por componente, ensamblaje en el programa y grafo comprob
 
 :Estado: Aceptada
 :Fecha: 2026-11-22
+:Revalidación (1.4.3): RESTRICT — principios conservados; ``__init__.py`` e ``import-linter`` son su realización actual; ver la :ref:`auditoría del índice <architecture-decisions-index-revalidation-audit>`.
 :Completa: las reglas de importación de :doc:`ADR-0016 </architecture/decisions/adr-0016-component-packages-and-flat-layout>`
 :Resuelve en parte: el pendiente de herramientas de :doc:`ADR-0011 </architecture/decisions/adr-0011-code-conventions>` (linter de importaciones)
 

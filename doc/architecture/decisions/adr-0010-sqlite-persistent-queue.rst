@@ -6,6 +6,7 @@ ADR-0010: Cola persistente en SQLite
 
 :Estado: Aceptada
 :Fecha: 2026-11-22
+:Revalidación (1.4.3): RESTRICT — realización SQLite con un proceso principal escritor; se conserva el principio de dueño único del estado; ver la :ref:`auditoría del índice <architecture-decisions-index-revalidation-audit>`.
 :Nota: los términos vigentes (``selected_format_id``, ``job_requests``) están en :doc:`ADR-0014 </architecture/decisions/adr-0014-use-case-structure-and-vocabulary>`.
 
 Contexto

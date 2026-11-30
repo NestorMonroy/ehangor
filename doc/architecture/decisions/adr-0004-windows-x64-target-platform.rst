@@ -6,6 +6,7 @@ ADR-0004: Plataforma objetivo — Windows x64
 
 :Estado: Aceptada
 :Fecha: 2026-11-22
+:Revalidación (1.4.3): RESTRICT — primera plataforma; la exclusión de ARM64 depende de un dato de 2026-11; ver la :ref:`auditoría del índice <architecture-decisions-index-revalidation-audit>`.
 :Nota: :doc:`ADR-0026 </architecture/decisions/adr-0026-smart-app-control-precondition>` añade una precondición: Smart App Control desactivado o en modo de evaluación.
 
 Contexto

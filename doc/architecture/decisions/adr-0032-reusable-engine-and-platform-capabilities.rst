@@ -6,6 +6,7 @@ ADR-0032: Motor reutilizable con contratos independientes de la interfaz y capac
 
 :Estado: Aceptada. La orientación es una disposición del Responsable (instrucción 2.3.0); el diseño concreto de cada contrato es propuesto en la :doc:`Parte 3 del diseño </architecture/target-architecture-and-evolution>`.
 :Fecha: 2026-11-26
+:Revalidación (1.4.3): REVALIDATE — niveles de reutilización que compromete «motor reutilizable»; población de casos de uso de la 2.3.0; ver la :ref:`auditoría del índice <architecture-decisions-index-revalidation-audit>`.
 :Relación:
 
    - **aclara** :doc:`ADR-0001 </architecture/decisions/adr-0001-project-scope>`: la CLI es la primera interfaz, no la única;

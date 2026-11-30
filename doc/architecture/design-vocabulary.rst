@@ -1,9 +1,10 @@
 .. _architecture-00-vocabulary:
 
-==========================================
-Diseño — Parte 0: vocabulario del proyecto
-==========================================
+=====================
+Vocabulario de diseño
+=====================
 
+:Designación anterior: «Diseño — Parte 0» (título hasta la instrucción 1.4.3). Las citas «Parte 0, §N» de otros documentos, ADR y fuentes PlantUML remiten a este documento y a su sección N, cuya numeración no cambia; equivalencias en el :ref:`índice de arquitectura <architecture-index>`.
 :Estado: Borrador para revisión
 :Fecha: 2026-11-22; términos de producto, interfaz, contrato público y capacidades añadidos el 2026-11-26 (instrucción 2.3.0); términos propuestos del descubrimiento funcional el 2026-11-26 (instrucción 2.5.0, §1.2)
 :Separación de responsabilidades: instrucción ehangor 1.4.0 (§88): el significado de los términos del dominio lo fija el :ref:`diccionario del dominio <analysis-domain-dictionary>`; este documento conserva sus 144 términos como vocabulario de diseño (identificadores, términos técnicos y del método)

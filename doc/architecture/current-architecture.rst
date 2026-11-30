@@ -1,9 +1,10 @@
 .. _architecture-01-architecture:
 
-=======================================================
-Diseño — Parte 1: arquitectura, dominio y ciclo de vida
-=======================================================
+==========================================================
+Arquitectura vigente: componentes, dominio y ciclo de vida
+==========================================================
 
+:Designación anterior: «Diseño — Parte 1» (título hasta la instrucción 1.4.3). Las citas «Parte 1, §N» de otros documentos, ADR y fuentes PlantUML remiten a este documento y a su sección N, cuya numeración no cambia; equivalencias en el :ref:`índice de arquitectura <architecture-index>`.
 :Estado: Borrador para revisión (versión 4: componentes con API pública y grafo comprobado)
 :Fecha: 2026-11-22
 :Base: :doc:`vocabulario </architecture/design-vocabulary>` y :doc:`ADR-0001 a ADR-0017 </architecture/decisions/index>`

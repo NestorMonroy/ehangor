@@ -5,7 +5,7 @@ Organización multiplataforma, construcción y distribución
 =========================================================
 
 :Responsabilidad: preservar la investigación de cómo organizan, integran, construyen y distribuyen aplicaciones multiplataforma las referencias externas (Electron Cash como referencia prioritaria), qué significa la decisión aprobada del motor único y qué alternativas y restricciones de construcción, empaquetado y distribución existen por plataforma, con la evidencia y la disposición de cada hallazgo para ehangor. No diseña la arquitectura técnica de ehangor, no selecciona tecnologías, no crea repositorios y no modifica decisiones aprobadas.
-:Estado: investigación del 2026-11-29 (instrucción ehangor 1.4.1, Partes IX y X, §49 a §60). Análisis estático de código y configuración más documentación oficial primaria. No se compiló, instaló ni ejecutó ninguna referencia, ni se usó ningún dispositivo Android, iOS, Windows o macOS: ninguna afirmación de este documento es un resultado de ejecución. **Ampliado en la instrucción ehangor 1.4.2** (Parte XXII, §120 a §123; §94 y §95; preparación de D141-04), 2026-11-29: el §16 añade solo lo diferencial, también en análisis estático; los §1 a §15 se conservan como evidencia de la 1.4.1.
+:Estado: investigación del 2026-11-29 (instrucción ehangor 1.4.1, Partes IX y X, §49 a §60). Análisis estático de código y configuración más documentación oficial primaria. No se compiló, instaló ni ejecutó ninguna referencia, ni se usó ningún dispositivo Android, iOS, Windows o macOS: ninguna afirmación de este documento es un resultado de ejecución. **Ampliado en la instrucción ehangor 1.4.2** (Parte XXII, §120 a §123; §94 y §95; preparación de D141-04), 2026-11-29: el §16 añade solo lo diferencial, también en análisis estático; los §1 a §15 se conservan como evidencia de la 1.4.1. **Ampliado en la instrucción ehangor 1.4.3** (§170 a §174), 2026-11-30: el §17 registra las restricciones por plataforma, la cláusula vigente de las App Store Review Guidelines y las capacidades viables; los §1 a §16 se conservan.
 :Fuentes: referencias del §2 (repositorio, commit completo y profundidad); documentación oficial citada en cada tabla; investigación previa recuperada: :doc:`análisis de requisitos </requirements/requirements-analysis>` (§16.8, Electrum, Electron Cash y Chaquopy), :doc:`diseño, Parte 3 </architecture/target-architecture-and-evolution>` (§18.9, plataformas móviles), :doc:`inventario de referencias </knowledge-base/research/reference-inventory>`, :doc:`vlc-android y Android 17 </knowledge-base/research/vlc-android-android-17>` y :doc:`LibVLCSharp en Android y Android 17 </knowledge-base/research/libvlcsharp-android-17>`. En la 1.4.2, además: OGAM (``/tmp/ref141/OGAM``, ``25ed01f844eb7dbf1ff8cb2a267862e40e2b7b90``), SmolChat-Android (``/tmp/ref141/SmolChat-Android``, ``af1ad0a686a4fea8bd4d0f7bc05995a11c219fd3``), llama.rn (``/tmp/ref141/llama.rn``, ``a8b691b5be592ab540265f0d528d8f0c9ed7ce68``, disperso), :doc:`inferencia en dispositivo </knowledge-base/research/on-device-inference-analysis>` (§10) y :doc:`plan de continuidad </project-management/continuity-plan>` (§14.2, D141-04). El análisis detallado de OGAM y de SmolChat es de sus documentos propios (``off-grid-ai-analysis.rst`` y ``smolchat-android-analysis.rst``, en elaboración en esta misma ejecución); aquí solo se usa lo que toca a organización, construcción e integración.
 :Autoridades afectadas: :doc:`ADR-0032 </architecture/decisions/adr-0032-reusable-engine-and-platform-capabilities>` (solo interpretación, sin revocación), :doc:`ADR-0004 </architecture/decisions/adr-0004-windows-x64-target-platform>`, :doc:`ADR-0039 </architecture/decisions/adr-0039-ffmpeg-build-in-user-data-directory>`, :doc:`lista de riesgos </project-management/risk-list>` (R-32 a R-37), :doc:`especificación suplementaria </requirements/supplementary-specification>` (SUP-C06, SUP-C09, SUP-C12, SUP-C13), :doc:`necesidades </business/stakeholders-and-needs>` (NEED-03, NEED-07, NEED-08, NEED-10, NEED-12) y :doc:`capacidades </analysis/capabilities>` (C09, C13, C15, C16). Ninguna se modifica aquí: las propuestas están en el §14.
 
@@ -1511,3 +1511,234 @@ Disposición: EXTENDS_EXISTING (§5 de este documento, que separaba cuatro persp
 No se modificó ninguna autoridad compartida. Propuestas a la coordinación: insumo de D141-04 con el contraste del §16.2 (mantener la interpretación declarada; Binding, Backend y Build Artifact como dimensiones por plataforma); nota en ADR-0032 sobre la cifra de 26 casos de uso, si el Responsable lo autoriza (MP-18); criterio «propiedad de la copia del motor» en R-46 o R-50 (MP-23).
 
 **Limitaciones.** Análisis estático; llama.rn y Gallery son clones superficiales o dispersos; ``shared`` y ``pro`` de OGAM no son accesibles; no se compiló ninguna cadena ni se comprobó ningún artefacto.
+
+.. _knowledge-base-research-multiplatform-organization-analysis-platform-constraints:
+
+17. Restricciones por plataforma y capacidades viables (instrucción 1.4.3, §170 a §174)
+---------------------------------------------------------------------------------------
+
+:Fecha: 2026-11-30 (actividad ``architecture-revalidation``).
+:Método: reutiliza lo documentado en los §9 y §16 y en la :doc:`lista de riesgos </project-management/risk-list>` (R-34, R-35); la única consulta nueva es la de las App Store Review Guidelines (§17.2). Análisis documental y estático: nada se compiló ni se ejecutó en ninguna plataforma, y ninguna celda es un resultado de ejecución salvo donde se cita uno.
+:Alcance: viabilidad, no selección (§170). No se impone paridad tecnológica ni funcional entre plataformas, no se elige plataforma, tecnología ni topología, y no se modifica ningún ADR.
+
+17.1 Restricciones por dimensión
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Dimensión
+     - Windows
+     - Linux
+     - macOS
+     - Android
+     - iOS e iPadOS
+   * - Compatibilidad técnica
+     - Realización actual en x64; ARM64 fuera por un dato de 2026-11 sobre ``deno`` (ADR-0004; §9.1)
+     - Plataforma de desarrollo y pruebas x86_64 (``pyproject.toml``, ``[tool.uv] environments``); soporte no decidido (SUP-C06)
+     - No objetivo; ADR-0039 aplica la regla XDG y la build de ffmpeg es ``win64``
+     - Python solo embebido; Chaquopy sin ``multiprocessing``; procesos posibles pero no soportados oficialmente (§9.4, §9.6)
+     - Python solo embebido (``Python.xcframework``); sin subprocesos ni IPC (§9.5, §9.6): ni el pool, ni ffmpeg ni deno como procesos
+   * - Recursos
+     - Usuario con recursos mínimos; concurrencia útil 1–2 (ADR-0008)
+     - —
+     - —
+     - El sistema mata procesos por memoria; estado térmico y batería (§9.4)
+     - Jetsam; ``increased-memory-limit`` solo en algunos modelos (§9.5)
+   * - Construcción
+     - Sin código nativo propio; uv y ruedas (§9.1)
+     - AppImage, Flatpak, Snap diferidos (§9.2)
+     - Firma con *hardened runtime* y notarización (§9.3)
+     - NDK y alineación de 16 KB para ``.so``; AAB (§9.4)
+     - Xcode, *frameworks* por módulo binario (§9.5)
+   * - Distribución
+     - Clon y ``uv sync``; MSIX o instalador sin empaquetar por decidir; Smart App Control (ADR-0026)
+     - Diferida
+     - Developer ID y notarización fuera de la Mac App Store (§9.3)
+     - Google Play: propiedad intelectual (R-34) y prohibición de descargar código ejecutable (R-35)
+     - App Store: guías 5.2.3, 5.2.2 y 2.5.2 (§17.2)
+   * - Licencias
+     - Build LGPL v3 o posterior verificada contra su manifiesto; adecuación comercial no cualificada (ADR-0038)
+     - ffmpeg del ``PATH`` sin validar
+     - —
+     - Inclusión de bibliotecas o ejecutables FFmpeg en el paquete no evaluada
+     - Sin procesos, FFmpeg solo podría enlazarse; la separación de licencia de ADR-0007 se apoya en invocarlo como programa (evaluación, MP-27)
+   * - Seguridad
+     - Binarios sin firma bloqueados por Smart App Control (ADR-0026)
+     - *Sandbox* de Flatpak afectaría a la ubicación de datos (§9.2)
+     - *Hardened runtime* (§9.3)
+     - Acceso a archivos por URI con permiso persistente (ADR-0033)
+     - *Sandbox*; acceso a documentos con *bookmark* (ADR-0033)
+   * - Operación
+     - Terminación del árbol con Job Objects (ADR-0029)
+     - El árbol POSIX no muere con el proceso principal (ADR-0029, T34)
+     - —
+     - Servicios en primer plano con cuota (6 h cada 24 h para ``dataSync`` y ``mediaProcessing``, §9.4)
+     - ``BGProcessingTask`` y ``BGContinuedProcessingTask`` (iOS 26), con terminación posible (§9.5)
+   * - Experiencia del usuario
+     - CLI; GUI diferida (H2)
+     - CLI
+     - —
+     - Sin tecnología elegida (ADR-0032, decisión 8)
+     - Sin tecnología elegida
+   * - Cualificación
+     - Ninguna evidencia de ehangor en Windows; predecesor con campaña T42 incompleta
+     - Suite ejecutada en Linux (entorno de desarrollo)
+     - Ninguna
+     - Ninguna
+     - Viabilidad de UC-03, UC-04, UC-15, UC-21, UC-24 y UC-26 *no demostrada* (ADR-0032)
+
+17.2 Caso yt-dlp e iOS (§171)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Fuente consultada:** Apple, «App Review Guidelines» (``https://developer.apple.com/app-store/review/guidelines/``), consultada el 2026-11-30; la página muestra «Last Updated: October 16, 2026». Evidencia documental; la interpretación de la tabla es evaluación de esta investigación, no de Apple.
+
+**Guía 5.2.3, Audio/Video Downloading (texto literal):** «Apps should not facilitate illegal file sharing or include the ability to save, convert, or download media from third-party sources (such as Apple Music, YouTube, SoundCloud, Vimeo, etc.) without explicit authorization from those sources. Streaming of audio/video content may also violate Terms of Use, so be sure to check before your app accesses those services. Authorization must be provided upon request.»
+
+**Guía 5.2.2, Third-Party Sites/Services (texto literal):** «If your app uses, accesses, monetizes access to, or displays content from a third-party service, ensure that you are specifically permitted to do so under the service's terms of use. Authorization must be provided upon request.»
+
+**Guía 2.5.2 (relacionada, texto literal parcial):** «[Apps] may not download, install, or execute code which introduces or changes features or functionality of the app, including other apps.»
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Dimensión
+     - Lo que dice la guía
+     - Evaluación para ehangor
+   * - Comportamiento
+     - Restringe la capacidad de guardar, convertir o descargar medios de fuentes de terceros, y la de facilitar la compartición ilegal
+     - Se evalúa la función que ofrece la app, no la biblioteca que la realiza: la guía no nombra yt-dlp ni lo exime
+   * - Derechos
+     - La condición es la autorización explícita de la fuente, aportable si se pide
+     - Contenido propio del usuario o de fuentes que lo autorizan explícitamente no es el caso excluido; quien lo publique debe poder demostrar la autorización
+   * - Fuente
+     - Ejemplos: Apple Music, YouTube, SoundCloud, Vimeo
+     - Sin autorización de esas fuentes, guardar sus medios queda fuera de lo admisible en este canal
+   * - Canal
+     - Regla de revisión de la App Store
+     - Restringe la distribución por la App Store, no la técnica del sistema. Otros canales de iOS no se investigaron y no se proponen para evitar la regla
+   * - Ejecución (técnica, no de la guía)
+     - —
+     - Aun con autorización, la realización actual necesita procesos (deno, ffmpeg) que iOS no admite (§9.5): ya lo registra ADR-0032
+
+Lo que no se concluye: que yt-dlp esté prohibido por nombre, en iOS o en otras plataformas; que toda adquisición sea inadmisible en iOS; ni cómo aplica Apple la guía en revisiones concretas (no se leyeron casos de rechazo). Ningún mecanismo de elusión se considera. Registro de la consulta: ``.agents/workspace/architecture-revalidation/findings/apple-distribution-clause.md``.
+
+17.3 Capacidades por plataforma (§172)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Viabilidad bajo condiciones, no funcionalidad aprobada. «Sin restricción identificada» significa que esta investigación no encontró una restricción de distribución o de ejecución que la impida; no significa que esté cualificada ni implementada.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Actividad
+     - Windows
+     - Linux y macOS
+     - Android
+     - iOS e iPadOS
+   * - Importar archivos del usuario
+     - Sin restricción identificada
+     - Sin restricción identificada
+     - Sin restricción identificada; acceso por URI (ADR-0033)
+     - Sin restricción identificada; acceso con *bookmark* (ADR-0033)
+   * - Consultar resultados y organizar
+     - Realizado para la cola (UC-08, UC-09, CLI)
+     - Igual en Linux (entorno de pruebas)
+     - Sin restricción identificada
+     - Sin restricción identificada
+   * - Reproducir
+     - Sin restricción identificada (investigación multimedia)
+     - Sin restricción identificada
+     - Sin restricción identificada
+     - Sin restricción identificada
+   * - Transcribir y traducir
+     - Condicionada por recursos e inferencia (investigaciones de inferencia)
+     - Igual
+     - Condicionada por memoria, térmica y cuota de ejecución (§17.1)
+     - Condicionada por memoria y ejecución en segundo plano (§17.1)
+   * - Obtener contenido autorizado
+     - Realizado para descargas por URL con yt-dlp
+     - Igual en Linux
+     - Condicionada por R-34 y por la ejecución de procesos (§9.4)
+     - Admisible en la App Store solo con autorización explícita de la fuente (5.2.3); técnicamente condicionada por la ausencia de procesos
+   * - Descargar medios de fuentes de terceros sin autorización explícita
+     - Sin regla de canal identificada en esta investigación; sujeta a los derechos sobre el contenido y a las condiciones de uso de la fuente; sin evasión de controles (BR-12)
+     - Igual
+     - Restringida en Google Play (R-34)
+     - No admisible en la App Store (5.2.3)
+   * - Consumir productos previamente generados
+     - Sin restricción identificada
+     - Sin restricción identificada
+     - Sin restricción identificada
+     - Sin restricción identificada
+
+Una restricción concreta no elimina la utilidad de ehangor en una plataforma: en iOS siguen siendo candidatas todas las actividades salvo la descarga sin autorización.
+
+17.4 FFmpeg (§174)
+~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Papel
+     - Situación actual
+     - Lo decidido
+   * - Herramienta de investigación
+     - Experimentos de multiplexación multilingüe (``.agents/workspace/multilingual-muxing/``) y accesorios de prueba que generan medios
+     - Nada: es medio de investigación
+   * - Dependencia de la implementación existente
+     - yt-dlp invoca ``ffmpeg`` y ``ffprobe`` para unir formatos, cambiar de contenedor y extraer audio (ADR-0005, contexto; ``media_extraction/yt_dlp_parameters.py``)
+     - Localización y verificación (ADR-0006)
+   * - Bibliotecas nativas
+     - Las DLL de la build (``avcodec`` y otras) solo las carga ``ffmpeg.exe``; ehangor no enlaza ninguna
+     - Nada
+   * - Ejecutables
+     - ``ffmpeg.exe`` y ``ffprobe.exe`` de la build ``win64-lgpl-shared``
+     - ADR-0018 (build), ADR-0038 (fuera del repositorio), ADR-0039 (ubicación)
+   * - Artefactos de distribución
+     - Zip fechado verificado contra ``third_party/ffmpeg/SOURCE.md``; build en los datos del usuario
+     - Solo para Windows x64
+   * - Operaciones multimedia requeridas
+     - Hoy: unir, cambiar de contenedor, extraer audio sin recodificar video. Candidatas de la visión (multiplexar pistas y subtítulos, preparar audio para transcripción) sin cualificar
+     - Nada
+
+No se incorporan binarios a ``vendor/`` (ADR-0038) y no se selecciona una estrategia para las demás plataformas.
+
+17.5 Modalidades de ejecución y analogía de recursos (§112, §122, §173)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- **Modalidades (§112, §173).** Se mantienen como alternativas, sin topología universal: procesamiento en el mismo dispositivo, en otro dispositivo autorizado, mediante servidor y uso de resultados ya generados. «Doblaje solo en servidor» y «local donde sea viable, servidor para tareas pesadas» no son decisiones aprobadas. ADR-0034 solo evalúa la ejecución local de descargas (auditoría de ADR, ``REVALIDATE``).
+- **Analogía con sistemas incrustados (§122).** Sirve para leer las restricciones de §17.1 (memoria, energía, térmica, interrupción por el sistema), no para equiparar una aplicación móvil con un sistema incrustado. La reproducción tiene requisitos de tiempo real; la adquisición, la transcripción y la traducción son diferibles y pueden interrumpirse y reanudarse (como hoy la descarga, ADR-0010).
+- **Patrones (§121).** Esta sección no adopta ningún mecanismo (Model Residency, Global FIFO lock, Native Lane, Engine Packs, Model Routing, JNI, Ktor, Chain of Responsibility): ninguno se ha evaluado aquí con problema, contexto, consecuencias y alternativas.
+
+17.6 Hallazgos de la 1.4.3
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Id
+     - Hallazgo
+     - Evidencia
+     - Disposición
+     - Relación
+   * - MP-26
+     - La página de las App Store Review Guidelines muestra fecha de versión («Last Updated: October 16, 2026»); la fila de fuentes del análisis de requisitos dice que no la muestra. El contenido de 5.2.3 coincide con el resumen de R-34
+     - Documental (consulta del 2026-11-30)
+     - EXTENDS_EXISTING
+     - R-34; análisis de requisitos, tabla de fuentes
+   * - MP-27
+     - La separación de licencia de ADR-0007 depende de invocar ffmpeg como programa externo; en plataformas sin procesos solo cabría enlazar bibliotecas, lo que obliga a revisar el análisis de licencias
+     - Inspeccionado (ADR-0007, consecuencias); documental (§9.5); inferencia del investigador
+     - NEW_CANDIDATE
+     - ADR-0007; ADR-0038 (adecuación comercial pendiente)
+   * - MP-28
+     - La restricción de iOS para yt-dlp es de canal (5.2.3, autorización de la fuente) y de ejecución (sin procesos), no nominal
+     - Documental; Inspeccionado (§9.5, ADR-0032)
+     - EXTENDS_EXISTING
+     - R-34; ADR-0032

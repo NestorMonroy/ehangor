@@ -6,6 +6,7 @@ ADR-0020: Repositorio en GitHub, ramas y Git LFS
 
 :Estado: Aceptada
 :Fecha: 2026-11-23
+:Revalidación (1.4.3): RESTRICT — solo el alojamiento sigue vigente; ver la :ref:`auditoría del índice <architecture-decisions-index-revalidation-audit>`.
 :Nota: ehangor no usa Git LFS: ningún recurso lo necesita desde :doc:`ADR-0038 </architecture/decisions/adr-0038-ffmpeg-outside-the-repository>`. El alojamiento sigue vigente; la estrategia de ramas queda sustituida desde la instrucción 1.2.0 por el :doc:`estándar de ramas, commits y hooks </standards/git-branches-commits-and-hooks>`.
 
 Contexto
