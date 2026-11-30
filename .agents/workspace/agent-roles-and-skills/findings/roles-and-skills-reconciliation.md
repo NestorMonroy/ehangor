@@ -37,6 +37,42 @@ en `b76c634`; *worktree* `/tmp/w143-roles`.
   no existe al comenzar (sin commits en `ws/thyrox-evaluation`). Se reconsulta
   antes de cerrar.
 
-## Decisiones de reconciliación (en curso)
+## Hito 2 — Reconciliación de roles
 
-Ver secciones siguientes, que se completan por hito.
+Tres capas distintas, ninguna sustituye a otra:
+
+| Capa | Dónde | Naturaleza (§52) |
+|---|---|---|
+| Responsable del proyecto, Agente de implementación, Evaluador en Windows | ADR-0023; caso de desarrollo §5; actores §2 | Project Role / actor del proceso de desarrollo |
+| Gestión del producto … Calidad y aceptación (9) | Gobierno §2 | Project Role (responsabilidades con autoridad) |
+| investigación, análisis, modelado, ejecución, verificación, integración | Coordinación de agentes §4 (1.3.0 §15; 1.4.0 §154) | Modos operativos de una asignación: precursor del catálogo |
+| 14 archivos de `.agents/roles/` | 1.4.3 §57–§72 | Agent Role: responsabilidad operativa delegable que subdivide al Agente de implementación y a la coordinación del ejecutor |
+
+Decisiones (inferencia del investigador, fundada en las fuentes del hito 1):
+
+| Candidato §58 | Decisión | Motivo |
+|---|---|---|
+| Coordinator | Creado `coordinator.md` | Coordinación de agentes §2 ya describe la responsabilidad; el archivo la hace contrato de rol sin duplicar el procedimiento |
+| Business Analysis | Creado | Gobierno §2 «Análisis de negocio» |
+| Domain Analysis | Creado | Parte conceptual de «Análisis y diseño»; método en modelo conceptual §1 |
+| Requirements | Creado | Gobierno §2 «Requisitos» |
+| Research | Creado | «investigación» de §4; frentes de RUN-1.4.1/1.4.2 |
+| UI/UX | Creado | Sin rol de proyecto propio; prioritario en §72 |
+| Backend | **Renombrado a `core-engineering.md`** | «backend» ya significa backend de runtime de inferencia (vocabulario l. 374, 407); ADR-0032 rechaza cliente-servidor y no construye servidor; tabla Core/Backend/Server en el archivo |
+| Architecture | Creado | Gobierno §2 «Arquitectura» |
+| DevOps | Creado (activación según necesidad) | Gobierno §2 «Publicación y distribución»; herramientas y hooks del repositorio |
+| QA | Creado | «verificación» de §4 y §8; auditores de RUN-1.4.1/1.4.2 |
+| Knowledge Management | Creado | §70; combinable con Research |
+| Security | Creado (según necesidad) | Prohibición de credenciales (common.md §3); inventario de licencias de `ws/inventory` (RUN-1.4.2) |
+| AI/ML | Creado (según necesidad) | Frentes `ws/inference`, `ws/qualification`, `ws/speech`, `ws/model-acquisition` |
+| Multimedia | Creado (según necesidad) | Frente `ws/playback` (RUN-1.4.1) |
+
+Descartados: ninguno del catálogo. No creados por redundancia: «Evaluador en
+Windows» (persona, no Agent Role); «integración» (es del `coordinator`);
+«modelado» y «ejecución» de §4 (quedan repartidos entre `domain-analysis`,
+`requirements`, `architecture` y `core-engineering`). Sin rol de servidor: una
+topología con servidor no está aprobada (core-engineering §14).
+
+Comprobado: 14 archivos, 15 secciones numeradas cada uno, 0 apariciones de
+«eres un experto»; enlaces relativos de `.agents/` resueltos (guion
+`/tmp/w143-roles-tools/mdlinks.py`, fuera del repositorio: 0 rotos). Ejecutado.
