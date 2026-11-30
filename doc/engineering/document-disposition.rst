@@ -189,7 +189,7 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - Consolidado en la instrucción ehangor 1.0.0. La lista de actores sigue siendo autoridad …
-     - —
+     - ``.agents/roles/business-analysis.md``, ``.agents/workspace/agent-roles-and-skills/assignment.md``, ``.agents/workspace/agent-roles-and-skills/findings/proposals.md``, ``.agents/workspace/agent-roles-and-skills/findings/roles-and-skills-reconciliation.md``
      - 10
      - 5
      - ``MOVE``
@@ -637,8 +637,8 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.0.0 (§42)
-     - —
-     - 21
+     - ``.agents/roles/domain-analysis.md``, ``.agents/workspace/agent-roles-and-skills/findings/roles-and-skills-reconciliation.md``
+     - 22
      - 12
      - ``MOVE``
      - ``doc/analysis/domain-model.rst``
@@ -665,7 +665,7 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.0.0 (§39)
-     - —
+     - ``.agents/roles/business-analysis.md``
      - 13
      - 6
      - ``MOVE``
@@ -693,8 +693,8 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - Borrador para revisión
-     - —
-     - 24
+     - ``.agents/roles/ai-ml.md``, ``.agents/roles/core-engineering.md``, ``.agents/roles/domain-analysis.md``, ``.agents/workspace/agent-roles-and-skills/assignment.md``, ``.agents/workspace/agent-roles-and-skills/findings/proposals.md``, ``.agents/workspace/agent-roles-and-skills/findings/roles-and-skills-reconciliation.md``
+     - 25
      - 14
      - ``MOVE``
      - ``doc/architecture/00-vocabulary.rst``
@@ -1198,7 +1198,7 @@ Archivos: **308**.
      - reStructuredText
      - Aceptada
      - —
-     - 8
+     - 9
      - 8
      - ``MOVE``
      - ``doc/architecture/decisions/adr-0032-reusable-engine-and-platform-capabilities.rst``
@@ -1813,8 +1813,8 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - Versión 1.0 sin estado de aprobación declarado en el documento
-     - ``README.md``
-     - 14
+     - ``.agents/roles/core-engineering.md``, ``.agents/workspace/agent-roles-and-skills/assignment.md``, ``.agents/workspace/agent-roles-and-skills/findings/proposals.md``, ``.agents/workspace/agent-roles-and-skills/findings/roles-and-skills-reconciliation.md``, ``README.md``
+     - 15
      - 25
      - ``MOVE``
      - ``doc/engineering/development-case.rst``
@@ -1855,7 +1855,7 @@ Archivos: **308**.
      - Datos de una tabla generada
      - CSV
      - No declarado en la cabecera
-     - ``.agents/context/common.md``, ``.agents/workspace/integration-consistency/scripts/check_integration_line.sh``, ``tools/documentation/document_disposition.py``
+     - ``.agents/context/common.md``, ``.agents/roles/coordinator.md``, ``.agents/skills/consistent-integration/SKILL.md``, ``.agents/workspace/agent-roles-and-skills/findings/proposals.md``, ``.agents/workspace/integration-consistency/scripts/check_integration_line.sh``, ``tools/documentation/document_disposition.py``
      - 0
      - 0
      - ``MOVE``
@@ -1869,8 +1869,8 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - Preparación de la instrucción ehangor 1.1.1 (§61), 2026-11-27. La reorganización no se ha …
-     - ``.agents/workspace/integration-consistency/scripts/check_integration_line.sh``, ``tools/documentation/document_disposition.py``
-     - 5
+     - ``.agents/skills/consistent-integration/SKILL.md``, ``.agents/workspace/agent-roles-and-skills/findings/proposals.md``, ``.agents/workspace/integration-consistency/scripts/check_integration_line.sh``, ``tools/documentation/document_disposition.py``
+     - 6
      - 15
      - ``MOVE``
      - ``doc/engineering/document-disposition.rst``
@@ -1883,7 +1883,7 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - Propuesta normativa de la instrucción ehangor 1.1.0 (§46 a §50), 2026-11-27, completada …
-     - —
+     - ``.agents/roles/knowledge-management.md``
      - 7
      - 14
      - ``MOVE``
@@ -1981,7 +1981,7 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - Vigente desde la instrucción ehangor 1.0.0.
-     - —
+     - ``.agents/roles/business-analysis.md``
      - 3
      - 10
      - ``MOVE``
@@ -2023,8 +2023,8 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - Establecida en la instrucción ehangor 1.1.0 (§31 a §36 y §45), el 2026-11-27; ampliada en …
-     - —
-     - 7
+     - ``.agents/roles/business-analysis.md``, ``.agents/roles/research.md``, ``.agents/roles/security.md``, ``.agents/skills/differential-evaluation/SKILL.md``, ``.agents/workspace/agent-roles-and-skills/assignment.md``, ``.agents/workspace/agent-roles-and-skills/findings/roles-and-skills-reconciliation.md``
+     - 8
      - 13
      - ``MOVE``
      - ``doc/knowledge-base/methodology/external-research.rst``
@@ -2065,7 +2065,7 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - Establecido en la instrucción ehangor 1.1.0 (§37 a §39) el 2026-11-27, reconciliando la …
-     - —
+     - ``.agents/roles/requirements.md``
      - 13
      - 54
      - ``MOVE``
@@ -2093,8 +2093,8 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - Establecida en la instrucción ehangor 1.1.0 (§58 a §60), 2026-11-27; actualizada en la …
-     - —
-     - 11
+     - ``.agents/skills/differential-evaluation/SKILL.md``
+     - 12
      - 8
      - ``MOVE``
      - ``doc/knowledge-base/research/applicability-matrix.rst``
@@ -2135,7 +2135,7 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (§98–§105, §40–§41): investigación; todo lo propuesto es candidato
-     - —
+     - ``.agents/roles/ai-ml.md``
      - 12
      - 13
      - ``PRESERVE``
@@ -2261,7 +2261,7 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.1 (Parte VIII, §43, §44, §46 a §48), 2026-11-29: análisis estático y un experimento aislado con material sintético
-     - —
+     - ``.agents/roles/multimedia.md``
      - 8
      - 17
      - ``PRESERVE``
@@ -2388,7 +2388,7 @@ Archivos: **308**.
      - reStructuredText
      - Análisis estático y ejecución de seis suites, instrucción ehangor 1.1.0 (§26 a §30), …
      - ``.agents/workspace/thyrox-evaluation/README.md``, ``.agents/workspace/thyrox-evaluation/findings/sources-and-integrity.md``
-     - 6
+     - 7
      - 11
      - ``MOVE``
      - ``doc/knowledge-base/research/thyrox-analysis.rst``
@@ -2485,7 +2485,7 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - No declarado en la cabecera
-     - ``.agents/context/common.md``
+     - ``.agents/context/common.md``, ``.agents/roles/business-analysis.md``
      - 13
      - 10
      - ``MOVE``
@@ -2499,9 +2499,9 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - Establecido en la instrucción ehangor 1.2.1 (§6, §26 a §33), 2026-11-28.
-     - ``.agents/README.md``, ``.agents/workspace/thyrox-evaluation/findings/proposals.md``
+     - ``.agents/README.md``, ``.agents/context/assignment-template.md``, ``.agents/roles/coordinator.md``, ``.agents/roles/qa.md``, ``.agents/roles/research.md``, ``.agents/skills/configuration-recovery/SKILL.md``, ``.agents/skills/consistent-integration/SKILL.md``, ``.agents/skills/experiment-reproduction/SKILL.md``, ``.agents/skills/findings-preservation/SKILL.md``, ``.agents/skills/handoff/SKILL.md``, ``.agents/skills/independent-review/SKILL.md``, ``.agents/skills/systematic-debugging/SKILL.md``, ``.agents/workspace/agent-roles-and-skills/README.md``, ``.agents/workspace/agent-roles-and-skills/assignment.md``, ``.agents/workspace/agent-roles-and-skills/findings/roles-and-skills-reconciliation.md``, ``.agents/workspace/thyrox-evaluation/findings/proposals.md``
      - 5
-     - 3
+     - 13
      - ``MOVE``
      - ``doc/project-management/agent-coordination.rst``
      - ``CONVERTED``
@@ -2527,8 +2527,8 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - Establecido en la instrucción ehangor 1.0.0 (§58, §59 y §97); reconciliado en la 1.1.0 …
-     - —
-     - 12
+     - ``.agents/roles/coordinator.md``
+     - 13
      - 51
      - ``MOVE``
      - ``doc/project-management/continuity-plan.rst``
@@ -2583,7 +2583,7 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - Autoridad persistente desde la instrucción ehangor 1.2.1 (§34 a §41, §112, §113 y §117), 2026-11-28. Sustituye a los informes por instrucción retirados.
-     - ``.agents/context/common.md``
+     - ``.agents/context/common.md``, ``.agents/roles/coordinator.md``, ``.agents/skills/configuration-recovery/SKILL.md``, ``.agents/skills/publication/SKILL.md``
      - 11
      - 12
      - ``MOVE``
@@ -2597,7 +2597,7 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - Vigente
-     - ``.agents/README.md``
+     - ``.agents/README.md``, ``.agents/roles/ai-ml.md``, ``.agents/roles/architecture.md``, ``.agents/roles/business-analysis.md``, ``.agents/roles/devops.md``, ``.agents/roles/domain-analysis.md``, ``.agents/roles/knowledge-management.md``, ``.agents/roles/multimedia.md``, ``.agents/roles/qa.md``, ``.agents/roles/requirements.md``, ``.agents/roles/research.md``, ``.agents/roles/security.md``, ``.agents/roles/ui-ux.md``, ``.agents/workspace/agent-roles-and-skills/findings/proposals.md``, ``.agents/workspace/agent-roles-and-skills/findings/roles-and-skills-reconciliation.md``
      - 13
      - 5
      - ``MOVE``
@@ -3409,7 +3409,7 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - Instrucción ehangor 1.1.0 (§51 a §57), 2026-11-27; ampliado en la 1.1.1 (§76 a §80) con …
-     - —
+     - ``.agents/context/assignment-template.md``, ``.agents/roles/qa.md``, ``.agents/skills/experiment-reproduction/SKILL.md``, ``.agents/skills/independent-review/SKILL.md``, ``.agents/skills/publication/SKILL.md``, ``.agents/skills/systematic-debugging/SKILL.md``, ``.agents/workspace/agent-roles-and-skills/assignment.md``, ``.agents/workspace/agent-roles-and-skills/findings/roles-and-skills-reconciliation.md``
      - 11
      - 6
      - ``MOVE``
@@ -3661,7 +3661,7 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - Establecida en la instrucción ehangor 1.0.0 (§35, §54 a §57)
-     - ``tests/tools/requirements/test_rst_fixture_representation.py``
+     - ``.agents/skills/differential-evaluation/SKILL.md``, ``.agents/workspace/agent-roles-and-skills/findings/roles-and-skills-reconciliation.md``, ``tests/tools/requirements/test_rst_fixture_representation.py``
      - 13
      - 32
      - ``MOVE``
@@ -3675,7 +3675,7 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - No declarado en la cabecera
-     - ``tests/tools/requirements/fixtures/rst/README.md``, ``tests/tools/requirements/test_check_requirements_model.py``
+     - ``.agents/roles/ui-ux.md``, ``tests/tools/requirements/fixtures/rst/README.md``, ``tests/tools/requirements/test_check_requirements_model.py``
      - 14
      - 49
      - ``MOVE``
@@ -4263,7 +4263,7 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - Estándar propuesto
-     - —
+     - ``.agents/roles/devops.md``
      - 15
      - 11
      - ``MOVE``
@@ -4291,7 +4291,7 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - Estándar propuesto, establecido en la instrucción ehangor 1.2.0 (§11, §14, §16 y §17)
-     - —
+     - ``.agents/roles/devops.md``, ``.agents/skills/publication/SKILL.md``
      - 10
      - 7
      - ``MOVE``
@@ -4319,7 +4319,7 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - Estándar propuesto, establecido en la instrucción ehangor 1.2.0 (§57 y §58)
-     - —
+     - ``.agents/roles/research.md``
      - 4
      - 3
      - ``MOVE``
@@ -4333,8 +4333,8 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - Estándar propuesto, establecido en la instrucción ehangor 1.2.0 (§57 y §58)
-     - —
-     - 1
+     - ``.agents/roles/requirements.md``, ``.agents/workspace/agent-roles-and-skills/assignment.md``, ``.agents/workspace/agent-roles-and-skills/findings/roles-and-skills-reconciliation.md``
+     - 2
      - 18
      - ``MOVE``
      - ``doc/standards/requirements-and-modeling.rst``
