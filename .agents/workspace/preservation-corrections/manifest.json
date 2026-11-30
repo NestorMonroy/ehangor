@@ -45,7 +45,7 @@
       "kind": "finding",
       "disposition": "PENDING_INTEGRATION",
       "authority": "doc/project-management/execution-register.rst",
-      "sha256": "fd59a80f56ff868c5b5f0da7bef919122db3edc06439e7aa097111382ef06bcb"
+      "sha256": "e90c8cb9c6e449e9acd8d246cf3ec42bd8b71fdf532d0ca1b815ffbd523c4fa3"
     },
     {
       "path": "results/name-classification-sample.tsv",

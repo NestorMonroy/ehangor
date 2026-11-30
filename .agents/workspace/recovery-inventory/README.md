@@ -95,6 +95,12 @@ diferidas de `/tmp/ev130` (método y comprobaciones:
 | `SUPERSEDED` (blob solo en la historia, copia, versión anterior o salida regenerable) | 4026 | 115 832 506 |
 | `DISCARDED` (terceros, entornos, construcciones, salidas de gates, pruebas triviales) | 58 785 | 2 171 189 933 |
 
+Cifras de `c093e1a`. Los 8 `PENDING_INTEGRATION` se trasladaron a
+`thyrox-evaluation/` en `c250cf2`; `second-pass-classification.tsv` los
+registra ahora como `PRESERVED_AS_EVIDENCE` con su destino actual y conserva
+en la columna `evidence` el estado y el destino de `c093e1a` (AP-04,
+`preservation-corrections`).
+
 Copiados al workspace: 445 archivos únicos (4 895 942 bytes; ninguno supera
 5 MB) en 14 actividades, seis de ellas nuevas. Decisiones sobre lo grande:
 `internal-links-full.json` (1,1 MB) es `SUPERSEDED` porque se regenera con el

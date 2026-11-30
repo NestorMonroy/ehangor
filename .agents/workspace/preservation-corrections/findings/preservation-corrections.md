@@ -120,7 +120,30 @@ para autoridades del coordinador, en `findings/proposals.md`.
   propio perdido en la muestra; no se extrapola como garantía.
 - **Disposición:** CORRECTED.
 
+## AP-04 — `second-pass-classification.tsv` frente al inventario
+
+- **Premisa comprobada.** Filas 1569, 1573, 1574, 1576, 1577, 1578, 1580 y
+  1584: `PENDING_INTEGRATION` → `recovery-inventory/transfer/thyrox-evaluation/…`
+  (inexistente). Los 8 archivos están en `thyrox-evaluation/{results,scripts}/`
+  con el mismo SHA-256 (comprobado uno a uno) e `inventory.tsv:863-870` los
+  declara `PRESERVED_AS_EVIDENCE`. Las filas 1570–1583 no listadas eran
+  `SUPERSEDED` y no se tocan (el encargo decía «1569–1584»; solo 8 son
+  `PENDING_INTEGRATION`).
+- **Decisión: alinear, conservando el estado histórico en la fila.** El TSV
+  es la clasificación vigente archivo por archivo que se usa para auditar los
+  destinos; dejar un destino inexistente obliga a cada lector a reconciliar
+  con el inventario. La clasificación de `c093e1a` no se pierde: queda en la
+  columna `evidence` de cada fila («c093e1a: PENDING_INTEGRATION → <destino
+  anterior>; trasladado por c250cf2») y en la historia Git. No se añade
+  columna (cambiaría las 1780 filas) ni se reescriben las cifras históricas
+  del README (se añade una nota tras la tabla «Segunda pasada»).
+- **Verificación (Ejecutado).** Recuento por disposición del TSV: 448
+  `PRESERVED_AS_EVIDENCE`, 0 `PENDING_INTEGRATION`, 104 `INTEGRATED`, 186
+  `SUPERSEDED`, 1042 `DISCARDED`. Todos los destinos `PRESERVED_AS_EVIDENCE`
+  de los dos TSV existen (bucle `[ -e ]`: 0 ausentes).
+- **Disposición:** CORRECTED.
+
 ## Frontera
 
-- Hecho: AP-01, AP-02, AP-03.
-- Pendiente: AP-04 a AP-11, P4, P7–P10, verificaciones finales.
+- Hecho: AP-01, AP-02, AP-03, AP-04.
+- Pendiente: AP-05 a AP-11, P4, P7–P10, verificaciones finales.
