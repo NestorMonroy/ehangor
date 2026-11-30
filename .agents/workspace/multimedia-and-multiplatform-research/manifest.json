@@ -1,0 +1,93 @@
+{
+  "activity": "multimedia-and-multiplatform-research",
+  "kind": "findings",
+  "title": "Reproducción multimedia y organización multiplataforma",
+  "objective": "Conservar los hallazgos operativos de los frentes playback y multiplatform (primera investigación) y product-platform (ampliación).",
+  "git": {
+    "recovery": {
+      "base_branch": "process/agent-development-reconciliation",
+      "base_commit": "b76c634",
+      "branch": "ws/knowledge-recovery",
+      "worktree": "/tmp/w143-recovery"
+    },
+    "origin": {
+      "fronts": {
+        "ws/playback": "f651134",
+        "ws/multiplatform": "d1714ff",
+        "ws/product-platform": "c8520d2"
+      }
+    },
+    "origin_commits_in_history": {
+      "f651134": true,
+      "d1714ff": true,
+      "c8520d2": true
+    }
+  },
+  "scope": {
+    "write_scope": [
+      ".agents/workspace/multimedia-and-multiplatform-research/**"
+    ]
+  },
+  "provenance": {
+    "instruction": "1.4.1; 1.4.2",
+    "sections": [
+      "Partes VIII-X (1.4.1)",
+      "Partes XXI-XXII (1.4.2)"
+    ],
+    "agent": "playback; multiplatform; product-platform",
+    "execution": "RUN-1.4.1; RUN-1.4.2",
+    "recovered_by": "knowledge-recovery (RUN-1.4.3, instrucción 1.4.3 §14-§21, §27-§32, §205)",
+    "recovered_on": "2026-11-30"
+  },
+  "references": [],
+  "dependencies": [],
+  "experimental_conditions": null,
+  "artifacts": [
+    {
+      "path": "findings/playback-agent.md",
+      "role": "finding",
+      "origin": "/tmp/ctx141/findings/playback.md",
+      "sha256": "6be82a0cdfabdfb4feec816db685a8266c2237418ec26b7103662dd798d9715a",
+      "size_bytes": 9934,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/multiplatform-agent.md",
+      "role": "finding",
+      "origin": "/tmp/ctx141/findings/multiplatform.md",
+      "sha256": "3af6ed8324ef0d6a3282be8e7d6f15ed0c6e57b5b721eddcc1a843964b80ca2f",
+      "size_bytes": 14053,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/product-platform-agent.md",
+      "role": "finding",
+      "origin": "/tmp/ctx142/findings/product-platform.md",
+      "sha256": "d3f1a0f138644e0e7dcf62e5dcf4b6657938ea85e500039e781b7f1881176460",
+      "size_bytes": 29583,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    }
+  ],
+  "not_preserved": [],
+  "evidence": [],
+  "target_authorities": [
+    "doc/knowledge-base/research/multimedia-playback-analysis.rst",
+    "doc/knowledge-base/research/multiplatform-organization-analysis.rst"
+  ],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "branch": "ws/knowledge-recovery",
+    "commit": null,
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+  },
+  "reproduction": [],
+  "limitations": [],
+  "recovery": "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
+  "disposition": "PRESERVED_AS_EVIDENCE"
+}
