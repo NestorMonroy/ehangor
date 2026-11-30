@@ -1,0 +1,32 @@
+{
+ "configuration": {
+  "commit": "97b50c5",
+  "clone": "git clone --no-hardlinks /tmp/ehangor <clone>; git checkout 97b50c5 (detached)",
+  "environment": "uv 0.11.32 sync --offline; CPython 3.13.18; 53 packages from the existing uv cache; no network"
+ },
+ "date_utc": "2026-11-30",
+ "host": "Linux x86_64 VM, 2 vCPU",
+ "gates": [
+  {
+   "command": "uv run --offline python -m tools.verification.run_checks",
+   "exit_code": 0,
+   "checks": {
+    "format": "PASSED 0.2 s",
+    "lint": "PASSED 0.2 s",
+    "types": "PASSED 8.9 s",
+    "architecture": "PASSED 0.8 s (14 contracts kept, 0 broken)",
+    "requirements": "PASSED 19.9 s (requirements model OK; compliance matrix OK, 1086 obligations)",
+    "docs": "PASSED 462.5 s (links: 0 broken; disposition 309 rows, 0 problems; 34 PlantUML sources, 0 problems; sphinx -W)",
+    "tests": "PASSED 877.2 s (1142 passed, 16 deselected)"
+   },
+   "wall_time": "22m50s (concurrent with other work on 2 vCPU)"
+  },
+  {
+   "command": "uv run --offline sphinx-build -E -W -q -b html doc <tmp>/html",
+   "exit_code": 0,
+   "wall_time": "4m41s",
+   "warnings": 0
+  }
+ ],
+ "note": "Transcribed from the console output of both commands. run-checks-console.txt keeps the run_checks console without the pytest progress lines and the uv deprecation warning; the sphinx-build console contained only that warning and the timing."
+}

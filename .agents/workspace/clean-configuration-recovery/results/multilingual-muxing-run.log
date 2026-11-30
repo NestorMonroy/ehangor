@@ -1,0 +1,150 @@
+## entorno
+ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
+ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers
+ --enable-gpl
+ --enable-libass
+ --enable-libx264
+## E1 material sintético (mismas órdenes que 1.4.1)
+exit=0
+exit=0
+exit=0
+25c3eeb7ad60d929e7c7da71e6344d37b53a177acf9d16b9673833e24a950536  original.mp4
+a4fe6f06610f66afc609fbe4978b117155cab9241a11534b79ba6c8c7b25d3ab  dub-es.m4a
+2b2f2542e1f9af7c67f217249ecc23012587fc034f5a23f6ae3dc5fc8689452f  dub-es-r2.m4a
+50dbf0bc477bb677575bb7061c4acb0c7e52ae16a1d8c49677a42c3fea145247  es.srt
+a55eee6a7d9e5e0f8c251453695a4cd26b9fa13c06ca218f54df5baba781aaa8  en.srt
+41a306d20072056631385fdca259282a8338c12d0608789968ff50a8cfc51604  es.ass
+655a3aba677943ff095aec160b07f5f3fa965a6186134108e56b090cca0f4117  bilingual.srt
+-- hash de paquetes de las entradas (comparables con 1.4.1)
+original v:0 f2a2fa54e86e92aa647d4a6711f82bbc744ec525d0aeb170e95ed75bf2fbd8ef
+original a:0 2702cac78770797e971a8193468ef7babe43c78e941a80d6466a94e00c7356c9
+dub-es a:0 36dcd43e4d6c79cbc80be085e442f6fe656a18a044401f71c9cbcbb91209f49e
+## E2 SRT con estilos: MKV (copy) frente a MP4 (mov_text); extracción de vuelta a SRT
+exit=0
+exit=0
+exit=0
+exit=0
+-- diff es.srt e2-from-mkv.srt
+2c2
+< 00:00:00,500 --> 00:00:02,000
+---
+> 00:00:00,521 --> 00:00:02,021
+6c6
+< 00:00:02,500 --> 00:00:04,500
+---
+> 00:00:02,521 --> 00:00:04,521
+7a8
+> 
+diff_rc=1
+-- diff es.srt e2-from-mp4.srt
+7c7,8
+< <font color="#ffff00">Término técnico:</font> multiplexación.
+---
+> Término técnico: multiplexación.
+> 
+diff_rc=1
+## E3 ASS con posición: MKV (copy) frente a MP4 (mov_text)
+exit=0
+exit=0
+-- líneas Dialogue extraídas de MKV:
+Dialogue: 0,0:00:00.52,0:00:02.02,Default,Ponente,0,0,0,,{\an8}Hola, bienvenidos
+Dialogue: 0,0:00:02.52,0:00:04.52,Default,Ponente,0,0,0,,{\pos(160,120)}multiplexación
+exit=0
+exit=0
+-- líneas Dialogue extraídas de MP4:
+Dialogue: 0,0:00:00.50,0:00:02.00,Default,,0,0,0,,Hola, bienvenidos
+Dialogue: 0,0:00:02.50,0:00:04.50,Default,,0,0,0,,multiplexación
+## E4 bilingüe: (a) dos pistas seleccionables; (b) un archivo bilingüe; (c) quemado (hard)
+exit=0
+stream|index=0|codec_name=h264|codec_type=video|start_time=0.021000|disposition:default=1
+stream|index=1|codec_name=aac|codec_type=audio|start_time=0.000000|disposition:default=1
+stream|index=2|codec_name=subrip|codec_type=subtitle|start_time=0.000000|disposition:default=1|tag:language=eng
+stream|index=3|codec_name=subrip|codec_type=subtitle|start_time=0.000000|disposition:default=0|tag:language=spa
+exit=0
+stream|index=0|codec_name=h264|codec_type=video|start_time=0.021000|disposition:default=1
+stream|index=1|codec_name=aac|codec_type=audio|start_time=0.000000|disposition:default=1
+stream|index=2|codec_name=subrip|codec_type=subtitle|start_time=0.000000|disposition:default=0|tag:language=mul|tag:title=en+es
+exit=0 burn_seconds=0.652
+exit=0 copy_seconds=0.305
+e4c v:0 cb84d560439a6f044583fad3660041a404a0a15865cf5d018d6cff17029e43dc
+e4c a:0 2702cac78770797e971a8193468ef7babe43c78e941a80d6466a94e00c7356c9
+stream|index=0|codec_name=h264|codec_type=video|start_time=0.000000|disposition:default=1|tag:language=und
+stream|index=1|codec_name=aac|codec_type=audio|start_time=0.000000|disposition:default=1|tag:language=und
+## E5 asociar audio externo con desfase sin recodificar (-itsoffset)
+exit=0
+stream|index=0|codec_name=h264|codec_type=video|start_time=0.021000|disposition:default=1
+stream|index=1|codec_name=aac|codec_type=audio|start_time=0.000000|disposition:default=1
+stream|index=2|codec_name=aac|codec_type=audio|start_time=0.250000|disposition:default=1|tag:language=spa
+e5 a:1 36dcd43e4d6c79cbc80be085e442f6fe656a18a044401f71c9cbcbb91209f49e
+## E6 remultiplexación MKV->MP4 con todas las pistas (subtítulos convertidos)
+exit=0
+exit=0
+stream|index=0|codec_name=h264|codec_type=video|start_time=0.021000|disposition:default=1|tag:language=und
+stream|index=1|codec_name=aac|codec_type=audio|start_time=0.000000|disposition:default=1|tag:language=eng
+stream|index=2|codec_name=aac|codec_type=audio|start_time=0.000000|disposition:default=0|tag:language=spa
+stream|index=3|codec_name=mov_text|codec_type=subtitle|start_time=0.000000|disposition:default=1|tag:language=eng
+stream|index=4|codec_name=mov_text|codec_type=subtitle|start_time=0.000000|disposition:default=0|tag:language=spa
+multi.mkv v:0 f2a2fa54e86e92aa647d4a6711f82bbc744ec525d0aeb170e95ed75bf2fbd8ef | multi-remux.mp4 v:0 f2a2fa54e86e92aa647d4a6711f82bbc744ec525d0aeb170e95ed75bf2fbd8ef
+multi.mkv a:0 2702cac78770797e971a8193468ef7babe43c78e941a80d6466a94e00c7356c9 | multi-remux.mp4 a:0 2702cac78770797e971a8193468ef7babe43c78e941a80d6466a94e00c7356c9
+multi.mkv a:1 36dcd43e4d6c79cbc80be085e442f6fe656a18a044401f71c9cbcbb91209f49e | multi-remux.mp4 a:1 36dcd43e4d6c79cbc80be085e442f6fe656a18a044401f71c9cbcbb91209f49e
+## E7 revisión del doblaje: nuevo derivado a partir de un derivado, sin tocar el anterior
+exit=0
+stream|index=0|codec_name=h264|codec_type=video|start_time=0.042000|disposition:default=1
+stream|index=1|codec_name=aac|codec_type=audio|start_time=0.021000|disposition:default=1|tag:language=eng
+stream|index=2|codec_name=subrip|codec_type=subtitle|start_time=0.000000|disposition:default=1|tag:language=eng
+stream|index=3|codec_name=subrip|codec_type=subtitle|start_time=0.000000|disposition:default=0|tag:language=spa
+stream|index=4|codec_name=aac|codec_type=audio|start_time=0.000000|disposition:default=1|tag:language=spa|tag:title=Doblaje generado (revisión 2)
+multi-r2 v:0 f2a2fa54e86e92aa647d4a6711f82bbc744ec525d0aeb170e95ed75bf2fbd8ef
+multi-r2 a:1 407bc96f83cb22a685dada519607f69956cdb299b81a36fc23196550be3d3170
+dub-es-r2 a:0 407bc96f83cb22a685dada519607f69956cdb299b81a36fc23196550be3d3170
+multi.mkv: OK
+## E8 yt-dlp FFmpegEmbedSubtitlePP sobre una copia con un subtítulo ya incrustado
+antes: inode=4114321 sha=8fd4360c215f023e
+stream|index=0|codec_name=h264|codec_type=video|start_time=0.021000|disposition:default=1
+stream|index=1|codec_name=aac|codec_type=audio|start_time=0.000000|disposition:default=1
+stream|index=2|codec_name=subrip|codec_type=subtitle|start_time=0.000000|disposition:default=0|tag:language=spa
+salida_pp:
+files_to_delete= ['/tmp/w143-cleanrec-tmp/exp/mux/data/e8.en.srt']
+py_exit=0
+después: inode=4114337 sha=03f329a57400598c
+stream|index=0|codec_name=h264|codec_type=video|start_time=0.021000|disposition:default=1
+stream|index=1|codec_name=aac|codec_type=audio|start_time=0.000000|disposition:default=1
+stream|index=2|codec_name=subrip|codec_type=subtitle|start_time=0.000000|disposition:default=0|tag:language=eng
+e8.en.srt
+e8.mkv
+## E9 primer paquete por pista (desplazamiento de marcas de tiempo)
+original.mp4 stream=0 first_pkt_pts=0.000000
+original.mp4 stream=1 first_pkt_pts=-0.021333
+multi.mkv stream=0 first_pkt_pts=0.021000
+multi.mkv stream=1 first_pkt_pts=0.000000
+multi.mkv stream=2 first_pkt_pts=0.000000
+multi.mkv stream=3 first_pkt_pts=0.521000
+multi.mkv stream=4 first_pkt_pts=0.521000
+multi-r2.mkv stream=0 first_pkt_pts=0.042000
+multi-r2.mkv stream=1 first_pkt_pts=0.021000
+multi-r2.mkv stream=2 first_pkt_pts=0.542000
+multi-r2.mkv stream=3 first_pkt_pts=0.542000
+multi-r2.mkv stream=4 first_pkt_pts=0.000000
+## originales intactos
+original.mp4: OK
+dub-es.m4a: OK
+dub-es-r2.m4a: OK
+es.srt: OK
+en.srt: OK
+es.ass: OK
+bilingual.srt: OK
+## SHA-256 de salidas
+8fd4360c215f023e2f52a57ba0766b528557110ccae5d563cf7f4684a3891a44  e2.mkv
+2794fad9604014ccbb864e65d0e9cce15e37f364b1acfaab9c10052a79be7248  e2.mp4
+bafaf4c40eddcf66c4f571465f1c35488e06829740c518d19225ea3d9d734c6c  e2-from-mkv.srt
+199b6b98efe358bc8bc8840306494a5079b195faa5441084f2c9039c13dbb69c  e2-from-mp4.srt
+dd973ccb74fdff6f9fc795d2f208ce4882534ff64d554cddf4cd468f947db8da  e3.mkv
+3b0866a62ba1b27bc5dedac736bb3f5c011c8590fb8546f95675812113665a9d  e3.mp4
+159149264df59b1ccb945f1f8a03618f6f527557048a3d28a135624b39ffe466  e4a.mkv
+0bd6e62baf8ecd3b1067da4fc0445e8d37aadc1cda3afbebef79081915d9bbfa  e4b.mkv
+5662f79b497e2f444050ce4643f16e2133178191c0346bbff2ae0b4a3eb127dc  e4c-burned.mp4
+f748c8e9baf0aa997e88e9682934920ebfd3a40aec371bf54fb5555514b9bf75  e5.mkv
+fdfa67f43b516ba62f38990c6e7b87a8899c6eb0b806fa7b026a8e2bbf30d314  multi.mkv
+0c967f16beb78c1dc133cf1df819e0f66c863559bb435beb1192f6917e588eae  multi-remux.mp4
+3cab49c069d3334780bde283f828eca2aef8cd047601cda51aec5a8bfd554899  multi-r2.mkv
+03f329a57400598c48deb0cc4dfabae90179a7196d739e96bc7c14759d761cd4  e8.mkv
