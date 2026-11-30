@@ -444,3 +444,132 @@ no presentan su comprobación como auditoría independiente.
 **Corrección propuesta:** registrar en cada hallazgo de auditoría la
 procedencia (Agent Identity como procedencia, lo que la plantilla ya permite)
 y la rama, para que la independencia sea comprobable por rama y *worktree*.
+
+## Resultado de la línea de integración (`5d15513..97b50c5`)
+
+`check_integration_line.sh` del repositorio (SHA-256 `927e5543…`), intérprete
+`/tmp/ehangor/.venv/bin/python`, ejecutado en dos tramos porque el primero
+agotó el tiempo del entorno tras `3d1a272` (`5d15513..3d1a272` y
+`3d1a272..97b50c5`); árbol de cada commit en un *worktree* desprendido bajo
+`/tmp/w143-audit-coordination-tmp/`. No ejecuta Sphinx ni `check_compliance`.
+
+| Commit | Asunto | toctree | links | disposition |
+|---|---|---|---|---|
+| `b76c634` | Establish the .agents common context | PASS | PASS | PASS |
+| `c882fdf` | Settle the 1.4.2 publication and open RUN-1.4.3 | PASS | PASS | PASS |
+| `b59875f` | Merge ws/thyrox-evaluation into process | PASS | PASS | PASS |
+| `387782a` | Merge ws/agent-roles-and-skills into process | PASS | PASS | PASS |
+| `351a05d` | Merge ws/knowledge-recovery into process | PASS | PASS | PASS |
+| `2d0082b` | Merge ws/semantic-document-identity into process | PASS | **FAIL** | PASS |
+| `065758e` | Merge ws/domain-and-requirements-independence | PASS | **FAIL** | PASS |
+| `7368367` | Merge ws/stakeholder-reconciliation into process | PASS | PASS | PASS |
+| `698bae0` | Merge ws/methodological-reconciliation | PASS | PASS | PASS |
+| `8a9befc` | Add discriminating integration-line evidence | PASS | PASS | PASS |
+| `3d1a272` | Merge architecture revalidation | PASS | PASS | PASS |
+| `37adc62` | Merge cross-authority reconciliation | PASS | PASS | PASS |
+| `4c7d65c` | Merge second knowledge preservation pass | PASS | PASS | PASS |
+| `adff5b0` | Complete the workspace manifests and index | PASS | PASS | PASS |
+| `c250cf2` | Apply the second preservation pass proposals | PASS | PASS | PASS |
+| `97b50c5` | Record coordination and incidents of 1.4.3 | PASS | PASS | PASS |
+
+Resultado: 14 de 16 pasan; 2 fallan (AC-09). Frente a la 1.4.2 (17 de 26 con
+el mismo criterio, TSV de la actividad, no reejecutado), mejora clara, pero la
+línea no pasa completa. Commits fuera de la línea examinados con los mismos
+tres verificadores: `614e13c` (enmendado en `b76c634`): disposition FAIL;
+`e3d9b90` (enmendado en `7368367`): links código 2 y disposition con
+excepción; sonda `9c56e93`: toctree y disposition FAIL; sonda `6790fb2`: PASS.
+
+## Incidencias de RUN-1.4.3 contrastadas con Git
+
+| Incidencia declarada | Comprobación | Resultado |
+|---|---|---|
+| INC1: `git add -A` metió en `b59875f` el verificador de `integration-consistency` | `git diff --stat c882fdf b59875f` y `git show --remerge-diff --stat b59875f`: incluye `scripts/check_integration_line.sh` (+27); `8a9befc` lo modifica (2 líneas) y añade README, manifiesto y resultados | Confirmada |
+| INC2: fusión con marcadores en `system-context.rst`, enmendada en `7368367` | `git cat-file -t e3d9b90` = commit; `git grep -l '^<<<<<<< ' e3d9b90 -- doc` = `doc/analysis/system-context.rst`; reflog: «commit (amend)» a las 06:57:02; ninguna rama contiene `e3d9b90` | Confirmada; la explicación sobre `check_links` es incorrecta (AC-06); la enmienda es reescritura de historia (AC-05) |
+| INC3: sonda con `core.hooksPath=/dev/null`, repetida con hooks | Los objetos de la sonda válida (`9c56e93`, `6790fb2`) existen y sus mensajes cumplen la forma del hook; el intento descartado no es identificable en Git | No verificable |
+| `knowledge-recovery` dejó archivos del inventario de referencias en `709f605` | `git show --name-only 709f605`: 12 archivos de `reference-inventory/` en un commit con asunto «Preserve the independent audit reports»; ningún otro commit de la rama los añade | Confirmada |
+| `cross-authority-reconciliation` incluyó `thyrox-analysis.rst` en `75fad01` sin nombrarlo | `git show --name-only 75fad01`: `thyrox-analysis.rst` y `governance.rst`; asunto solo sobre gobierno. El archivo está en su `write_scope` | Confirmada |
+| `knowledge-recovery-second-pass` reescribió la sangría de siete manifiestos y la restauró en `8a1a921` | `git show --stat 8a1a921`: 7 manifiestos, 3586 inserciones y 3586 supresiones | Confirmada |
+| «Contexto común creado antes de que ningún agente ramificara» | `b76c634` a las 05:35:51 (reflog de la rama de trabajo); primera rama `ws/knowledge-recovery` a las 05:37:22 | Confirmada |
+| «Cada rama se integró con `--no-ff --no-commit`, filas, índices y vista en el mismo commit, comprobado con enlaces, navegación, cumplimiento y Sphinx antes del commit» | Las 10 fusiones tienen dos padres; `--remerge-diff` muestra en la propia fusión la vista (las 10), el CSV y el índice de ADR (`698bae0`), `pyproject.toml` (`351a05d`, declarado en el mensaje) y las resoluciones de `7368367`. `--no-commit` no es observable en Git | Forma confirmada; verificación previa falsa para `2d0082b` y `065758e` (AC-09) |
+| No declaradas | Enmienda `614e13c` → `b76c634` (AC-05); escritura de agentes en autoridades transversales (AC-01); referencias rotas en dos fusiones (AC-09) | Omitidas en RUN-1.4.3 |
+
+## Comprobaciones que pasaron
+
+- **Contratos de roles (§60).** Los 14 archivos de `.agents/roles/` tienen los
+  15 apartados del §60 en orden (encabezados `## 1. Identidad` a `## 15.
+  Límites de autoridad`, `grep -n '^#'`). Ninguno se define como «eres un
+  experto» (`grep -i 'eres un experto'` vacío). Las prohibiciones del §62–§71
+  constan con cita: `business-analysis.md:51`, `domain-analysis.md:48`,
+  `requirements.md:47`, `ui-ux.md:48-49`, `architecture.md:46`, `devops.md:47`,
+  `research.md:54`, `knowledge-management.md:50`, `security.md:48-49`,
+  `multimedia.md:45`; `core-engineering.md` §1 separa Core, Backend y Server
+  (§66); `coordinator.md` §3 recoge las once responsabilidades del §61 y §8
+  la reserva de decisiones; `qa.md` §8 la independencia (§68). Excepción:
+  AC-12.
+- **Fusiones `--no-ff`.** Los 10 commits de fusión de la línea tienen dos
+  padres (`git log --first-parent --format='%h %p'`) y cada segundo padre es la
+  punta de su rama `ws/*`; ningún commit de rama de agente está en la línea
+  *first-parent*.
+- **Documento nuevo integrado con fila e índice en la misma fusión.** El único
+  RST nuevo de la línea (ADR-0041) entra en `698bae0` junto con su fila del CSV,
+  su entrada en `doc/architecture/decisions/index.rst` y la vista
+  (`git show --remerge-diff --stat 698bae0`).
+- **Escritura dentro del `write_scope` declarado** en `thyrox-evaluation`,
+  `agent-roles-and-skills`, `stakeholder-reconciliation`,
+  `methodological-reconciliation`, `cross-authority-reconciliation`,
+  `knowledge-recovery` y su segunda pasada (`git diff --name-only
+  <base> <punta>` frente a la asignación). Las excepciones a la regla de la §5
+  están en AC-01.
+- **Regeneración delimitada.** Ninguna rama de agente salvo
+  `ws/semantic-document-identity` toca la vista o el CSV (`git log
+  <base>..<punta> -- <vista> <csv>` vacío en las otras nueve).
+- **Duplicación (§26).** Ningún blob de `.agents/workspace/` en `97b50c5`
+  aparece en dos actividades distintas (725 blobs; los duplicados están dentro
+  de una misma actividad preservada) ni coincide con un blob de `doc/`,
+  `tools/` o `tests/`. Las líneas de ≥60 caracteres de los hallazgos de las
+  actividades de la ejecución presentes literalmente en `doc/` son 0 salvo en
+  archivos de propuestas ya aplicadas (máximo 8 en
+  `methodological-reconciliation/findings/proposals.md`).
+- **Recuperación (§85).** La segunda pasada de recuperación reanudó la primera
+  desde lo persistido: `inventory.tsv` tenía 84 filas `DEFERRED` en `5ef1741` y
+  0 en `216553d` (recuento de la columna `disposition`). Seis actividades
+  tienen sección «Frontera» o «Recuperación» en sus hallazgos o README.
+- **Ejecución no bloqueante (§83), en lo observable.** La tercera ola se creó
+  a las 07:41:10 desde `37adc62` mientras `ws/knowledge-recovery-second-pass`
+  seguía abierta (integrada a las 07:45:17); las dependencias de la segunda ola
+  constan en sus asignaciones (`dependencies`) y son reales (renombrado,
+  ADR-0041, primera pasada); las fusiones de la primera ola siguieron el orden
+  de terminación de las ramas.
+- **Sonda sintética reproducida** (AC-10).
+
+## Limitaciones
+
+- La línea se comprobó con el instrumento de la actividad (sin Sphinx ni
+  `check_compliance`); no se ejecutaron los siete gates por commit. El TSV de
+  la 1.4.2 se recontó, no se reejecutó.
+- Lo que no deja rastro en Git no es verificable: archivos sin commit en los
+  *worktrees* de los agentes, el texto de los encargos de la primera ola, el
+  uso de `--no-commit`, la actividad del coordinador entre fusiones (05:40–06:32
+  y 07:06–07:38 sin commits en la línea) y el intento descartado de INC3.
+- `/tmp/ctx143/` se leyó como fuente del coordinador, no como prueba.
+- Observación remitida a la auditoría de preservación: el README de
+  `recovery-inventory` dice «1191 tras la segunda» filas; `inventory.tsv` en
+  `216553d` y en `97b50c5` tiene 1190 filas de datos (1191 líneas con la
+  cabecera).
+- Observación fuera de la configuración: en el momento de esta auditoría otra
+  auditoría ejecutaba el mismo instrumento sobre la misma línea (*worktree*
+  `/tmp/w143-audit-technical-tmp/…/tree` en `387782a`, `git worktree list`);
+  posible duplicación de coste entre auditorías (inferencia).
+
+## Frontera
+
+- Hecho: todos los puntos del §199 examinados; hallazgos AC-01 a AC-13;
+  línea de integración completa (16 commits) y cinco commits fuera de la línea.
+- Pendiente para la coordinación (§200): disposición de cada AC; añadir el TSV
+  de la línea de la 1.4.3 a `integration-consistency`; corregir RUN-1.4.3
+  (AC-05, AC-06, AC-09) e I141-124b (AC-09). El registro de ramas
+  (`doc/project-management/repository-branches.rst`) aún no nombra las ramas
+  `ws/*` de la 1.4.3 (`grep` = 0); se espera al cierre.
+- Reanudación: los resultados en bruto quedan solo en
+  `/tmp/w143-audit-coordination-tmp/` (se borra al terminar); se reproducen con
+  las órdenes de «Método».
