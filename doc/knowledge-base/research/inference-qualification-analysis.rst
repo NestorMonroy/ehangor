@@ -1429,7 +1429,7 @@ Contraste de :download:`whisper-cpp-cpu-transcription.json </quality/experiments
 18. Corpus diferenciados (§108)
 -------------------------------
 
-Amplía el §8. Fichas consultadas el 2026-11-29 hacia las 20:55 UTC (README de la ficha en Hugging Face, API ``/api/datasets/<id>`` para la revisión, la licencia y el acceso, y páginas oficiales con ``curl``); **no se descargó ningún corpus**. Las copias de las fichas leídas y sus SHA-256 están fuera del repositorio, en ``/tmp/exp142/qualification`` (``hashes.txt``). La licencia es la **declarada** por el titular (OD); cuando solo la declara un tercero que redistribuye el conjunto («espejo»), el estado es ``UNVERIFIED``. Ninguna licencia se extiende a los modelos entrenados con el corpus.
+Amplía el §8. Fichas consultadas el 2026-11-29 hacia las 20:55 UTC (README de la ficha en Hugging Face, API ``/api/datasets/<id>`` para la revisión, la licencia y el acceso, y páginas oficiales con ``curl``); **no se descargó ningún corpus**. Las copias de las fichas leídas estaban fuera del repositorio, en ``/tmp/exp142/qualification``, y no se conservan (copias de terceros); sus huellas SHA-256 abreviadas (``hashes.txt``) se conservan en ``.agents/workspace/inference-qualification-research/results/dataset-card-hashes.txt``. La licencia es la **declarada** por el titular (OD); cuando solo la declara un tercero que redistribuye el conjunto («espejo»), el estado es ``UNVERIFIED``. Ninguna licencia se extiende a los modelos entrenados con el corpus.
 
 .. _knowledge-base-research-inference-qualification-analysis-181-referencia-necesaria-por-actividad:
 

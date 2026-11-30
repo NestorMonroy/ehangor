@@ -1850,7 +1850,7 @@ Reutiliza ``test_markdown_rst_equivalence.py`` (V4 ``snapshot`` y ``differences`
 15.5 Piloto sin tocar el repositorio (§89)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Copia de ``docs/``, ``tools/``, ``README.md``, ``LICENSE`` y ``third_party/ffmpeg/SOURCE.md`` en ``/tmp/pilot130/repo``; correcciones de origen propuestas aplicadas a la copia; conversión de las 178 filas ``CONVERT`` de la matriz de disposición; ``conf.py`` copiado sin cambios (ya lee ``.md`` y ``.rst``). Evidencia estructurada y guiones: ``/tmp/ev130/rsttools-pilot-evidence.json`` y ``/tmp/ev130/rsttools/`` (fuera del repositorio).
+Copia de ``docs/``, ``tools/``, ``README.md``, ``LICENSE`` y ``third_party/ffmpeg/SOURCE.md`` en ``/tmp/pilot130/repo``; correcciones de origen propuestas aplicadas a la copia; conversión de las 178 filas ``CONVERT`` de la matriz de disposición; ``conf.py`` copiado sin cambios (ya lee ``.md`` y ``.rst``). Evidencia estructurada y guiones: ``/tmp/ev130/rsttools-pilot-evidence.json`` y ``/tmp/ev130/rsttools/`` (fuera del repositorio; conservados en ``.agents/workspace/documentation-root-migration/results/rsttools-pilot/`` y ``.agents/workspace/documentation-root-migration/scripts/``).
 
 .. list-table::
    :header-rows: 1

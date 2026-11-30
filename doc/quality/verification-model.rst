@@ -539,6 +539,43 @@ El registro de cierre se versiona en ``quality/experiments/`` con la instrucció
 
 **Mecanismos existentes que lo permiten:** en ehangor, las secciones generadas, los instrumentos de ``tools/research/`` y ``tools/experiments/`` y el registro de ``run_checks.py``; en Thyrox, ``check_evidence_tracked.py`` (evidencia citada que existe y está versionada), como referencia de conocimiento, clasificado ``DEFER`` (:ref:`análisis de Thyrox, §13 <knowledge-base-research-thyrox-analysis-13-evaluacion-de-los-mecanismos-prioritarios-120-25-y-26>`).
 
+**Medios de reproducción de la evidencia publicada (1.4.3).** Las evidencias de ``quality/experiments/`` no se editan y siguen nombrando el directorio temporal de origen (``/tmp/...``). Los guiones, entradas y resultados propios que las produjeron se conservan por contenido en la carpeta de su actividad del espacio de trabajo de agentes (``.agents/workspace/<actividad>/``, con ``manifest.json``: origen, SHA-256 y disposición de cada archivo); el inventario de lo recuperado y lo no recuperado está en ``.agents/workspace/recovery-inventory/``. Esa carpeta no es una autoridad: solo da el camino de la evidencia a sus medios.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Evidencia publicada
+     - Medios conservados
+     - Qué permite
+   * - ``asr-cpu-comparison.json``
+     - ``.agents/workspace/asr-cpu-comparison/`` (``scripts/``, ``configuration/``, ``results/``)
+     - Regenerarla con ``finalize_campaign.py`` desde las entradas conservadas (sin repetir la inferencia)
+   * - ``qwen3-asr-cpu-transcription.json``
+     - ``.agents/workspace/qwen3-asr-transcription/``
+     - Regenerarla con ``finalize_qwen3_asr.py``
+   * - ``whisper-cpp-cpu-transcription.json``
+     - ``.agents/workspace/whisper-cpp-cpu-transcription/``
+     - Regenerarla con ``finalize_evidence.py``
+   * - ``model2vec-batch-order.json``
+     - ``.agents/workspace/model2vec-batch-order/`` (arnés Rust y ``finalize_m2v.py``)
+     - Regenerarla con ``finalize_m2v.py``; recompilar el arnés
+   * - ``multilingual-muxing-experiment.json``
+     - ``.agents/workspace/multilingual-muxing/`` (``run.sh``, ``mux.py``)
+     - Repetir el experimento sintético; ``mux.py`` analiza solo el registro conservado
+   * - ``transcript-full-text-search.json``
+     - ``.agents/workspace/transcript-full-text-search/`` (``fts_segments.py``, ``fts.py``)
+     - Regenerarla byte a byte
+   * - ``internal-links.json``, ``rst-label-map.csv``, ``rst-conversion-comparison.json``, ``rst-conversion-accepted-differences.json``, ``documentation-baseline.json``, ``documentation-move-checks.json``, ``path-dependencies.json``
+     - ``.agents/workspace/documentation-root-migration/``
+     - Regenerar ``rst-label-map.csv`` y ``path-dependencies.json`` (salvo ``date``) desde los commits que declara su manifiesto
+   * - ``technical-literals.json``, ``predecessor-inventory-conversion.json``
+     - ``.agents/workspace/documentation-format-migration/``
+     - Guiones de la conversión; el sitio medido (``/tmp/site``) no se recuperó
+   * - ``closure-*.json``, ``t33-linux-results.json``
+     - No aplica
+     - Sus rutas ``/tmp`` son del entorno de la ejecución (entornos virtuales, clones limpios, directorios de pytest), no medios propios
+
 .. _quality-verification-model-10-controles-de-la-instruccion-111:
 
 10. Controles de la instrucción 1.1.1
@@ -1344,7 +1381,7 @@ D8: filas con celdas de más, líneas de tabla sin separador, texto pegado a una
 13.3 Controles de anulación (§123)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Defecto previo: antes de esta ejecución, una referencia de clase desconocida pasaba en D3 sin comprobarse, ``:download:`` no se leía (el lector rehusaba el documento), una tabla de rejilla o un título sin línea encima no se rechazaban, D4 contaba 420 copias de ``doc/_build`` como documentos y la matriz de disposición no validaba su columna ``conversion``. Cada control se anuló con un guion fuera del repositorio (``/tmp/ev130/rsttools/nullify.py`` y ``nullify2.py``), se ejecutó la suite del mecanismo, se restauró con ``git checkout`` y se volvió a ejecutar; ninguna expectativa se cambió.
+Defecto previo: antes de esta ejecución, una referencia de clase desconocida pasaba en D3 sin comprobarse, ``:download:`` no se leía (el lector rehusaba el documento), una tabla de rejilla o un título sin línea encima no se rechazaban, D4 contaba 420 copias de ``doc/_build`` como documentos y la matriz de disposición no validaba su columna ``conversion``. Cada control se anuló con un guion fuera del repositorio (``/tmp/ev130/rsttools/nullify.py`` y ``nullify2.py``; conservados en ``.agents/workspace/documentation-root-migration/scripts/``), se ejecutó la suite del mecanismo, se restauró con ``git checkout`` y se volvió a ejecutar; ninguna expectativa se cambió.
 
 .. list-table::
    :header-rows: 1
