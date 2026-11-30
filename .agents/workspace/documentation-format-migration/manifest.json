@@ -1,0 +1,103 @@
+{
+  "activity": "documentation-format-migration",
+  "kind": "findings",
+  "title": "Migración de la documentación a RST y diagramas PlantUML",
+  "objective": "Conservar los hallazgos y las salidas de verificación final de los frentes markdown y plantuml.",
+  "git": {
+    "recovery": {
+      "base_branch": "process/agent-development-reconciliation",
+      "base_commit": "b76c634",
+      "branch": "ws/knowledge-recovery",
+      "worktree": "/tmp/w143-recovery"
+    },
+    "origin": {
+      "fronts": {
+        "ws/markdown": "ebd01d4",
+        "ws/markdown2": "79db88e",
+        "ws/plantuml": "f3db241"
+      }
+    },
+    "origin_commits_in_history": {
+      "ebd01d4": true,
+      "79db88e": true,
+      "f3db241": true
+    }
+  },
+  "scope": {
+    "write_scope": [
+      ".agents/workspace/documentation-format-migration/**"
+    ]
+  },
+  "provenance": {
+    "instruction": "1.4.0",
+    "sections": [
+      "125-140"
+    ],
+    "agent": "markdown; plantuml",
+    "execution": "RUN-1.4.0",
+    "recovered_by": "knowledge-recovery (RUN-1.4.3, instrucción 1.4.3 §14-§21, §27-§32, §205)",
+    "recovered_on": "2026-11-30"
+  },
+  "references": [],
+  "dependencies": [],
+  "experimental_conditions": null,
+  "artifacts": [
+    {
+      "path": "findings/markdown-agent.md",
+      "role": "finding",
+      "origin": "/tmp/ctx140/findings/markdown.md",
+      "sha256": "8f76218637141091970ee1de5c6ab01e262256f37a3d578a46f01ce4327ee23f",
+      "size_bytes": 9205,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/plantuml-agent.md",
+      "role": "finding",
+      "origin": "/tmp/ctx140/findings/plantuml.md",
+      "sha256": "4a81663f2ffc2a98065b1fcb39c3828c046f7e7c54d66ad182258b6757acf25b",
+      "size_bytes": 14256,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/markdown-final-checks.json",
+      "role": "result",
+      "origin": "/tmp/ctx140/findings/markdown-final-checks.json",
+      "sha256": "86e175fdec2ec22d120f98ad9825d28f47b34cef5cc05de571e4e1552f65c010",
+      "size_bytes": 10365,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/markdown2-final-checks.json",
+      "role": "result",
+      "origin": "/tmp/ctx140/findings/markdown2-final-checks.json",
+      "sha256": "aa327568ea1f97ba01e056b6366d2bae2b34630286ef52d265530a8446a1e52e",
+      "size_bytes": 10374,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    }
+  ],
+  "not_preserved": [],
+  "evidence": [],
+  "target_authorities": [
+    "doc/standards/rst-representation.rst",
+    "doc/engineering/documentation-strategy.rst",
+    "doc/knowledge-base/references/index.rst"
+  ],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "branch": "ws/knowledge-recovery",
+    "commit": null,
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+  },
+  "reproduction": [],
+  "limitations": [],
+  "recovery": "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
+  "disposition": "PRESERVED_AS_EVIDENCE"
+}
