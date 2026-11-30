@@ -10,7 +10,8 @@
 # entorno (GIT_AUTHOR_* y GIT_COMMITTER_*).
 set -eu
 repo=$(cd "$1" && pwd); base=$2; py=$3; out=$4
-tree=$(mktemp -d)/probe
+parent=$(mktemp -d)
+tree=$parent/probe
 git -C "$repo" worktree add -q -b probe/reconstruction "$tree" "$base"
 cd "$tree"
 doc=doc/knowledge-base/research/synthetic-probe.rst
@@ -34,6 +35,7 @@ git add doc/engineering/document-disposition.csv doc/engineering/document-dispos
 git commit -q -m "Complete the probe integration" -m "Synthetic case: row, index entry and regenerated view together."
 cd "$repo"
 git worktree remove --force "$tree"
+rmdir "$parent"
 set +e
 PYTHON="$py" bash "$repo/.agents/workspace/integration-consistency/scripts/check_integration_line.sh" "$repo" "$base..probe/reconstruction" "$out"
 status=$?
