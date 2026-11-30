@@ -9,6 +9,12 @@
       "base_commit": "b76c634",
       "branch": "ws/knowledge-recovery",
       "worktree": "/tmp/w143-recovery"
+    },
+    "second_pass": {
+      "base_branch": "process/agent-development-reconciliation",
+      "base_commit": "698bae0",
+      "branch": "ws/knowledge-recovery-second-pass",
+      "worktree": "/tmp/w143-recovery2"
     }
   },
   "scope": {
@@ -26,44 +32,176 @@
     "role": "knowledge-management",
     "activity": "knowledge-recovery",
     "execution": "RUN-1.4.3",
-    "date": "2026-11-30"
+    "date": "2026-11-30",
+    "second_pass": {
+      "sections": [
+        "14-21",
+        "31"
+      ],
+      "activity": "knowledge-recovery (segunda pasada)",
+      "date": "2026-11-30",
+      "object": "77 directorios DEFERRED y 7 filas diferidas de /tmp/ev130"
+    }
   },
   "references": [],
   "dependencies": [
     "Python 3 (biblioteca estándar) para los guiones"
   ],
-  "artifacts": [],
+  "artifacts": [
+    {
+      "path": "transfer/thyrox-evaluation/results/links.txt",
+      "role": "pending-transfer",
+      "origin": "/tmp/thyrox-eval-scratch/links.txt",
+      "sha256": "6a67c486c7e6b3b144212163eec0cdfc01d1aadc74030cc9a6460c4341971bc8",
+      "size_bytes": 152,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PENDING_INTEGRATION",
+      "destination": "thyrox-evaluation/results/links.txt"
+    },
+    {
+      "path": "transfer/thyrox-evaluation/scripts/verify_copy.sh",
+      "role": "pending-transfer",
+      "origin": "/tmp/thyrox-eval-scratch/verify_copy.sh",
+      "sha256": "fa7ebd76f42ece7b6524a7145e3a2fe35163e0181c1b5d799e47a4cd993a5b6b",
+      "size_bytes": 677,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PENDING_INTEGRATION",
+      "destination": "thyrox-evaluation/scripts/verify_copy.sh"
+    },
+    {
+      "path": "transfer/thyrox-evaluation/scripts/conform.py",
+      "role": "pending-transfer",
+      "origin": "/tmp/thyrox-eval-scratch/conform.py",
+      "sha256": "67e3a119e5b9200e29dcee7dd903e4cee44a69b6f658ba67057cdda83e462a93",
+      "size_bytes": 1277,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PENDING_INTEGRATION",
+      "destination": "thyrox-evaluation/scripts/conform.py"
+    },
+    {
+      "path": "transfer/thyrox-evaluation/scripts/census.py",
+      "role": "pending-transfer",
+      "origin": "/tmp/thyrox-eval-scratch/census.py",
+      "sha256": "e2e242ef527abcdb11222e34ae47c038e6b480d59c7787f63b6dc85aab0673ef",
+      "size_bytes": 1365,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PENDING_INTEGRATION",
+      "destination": "thyrox-evaluation/scripts/census.py"
+    },
+    {
+      "path": "transfer/thyrox-evaluation/results/cited.txt",
+      "role": "pending-transfer",
+      "origin": "/tmp/thyrox-eval-scratch/cited.txt",
+      "sha256": "7b255de6dda48b6d2c12791e835908cf24b640c787b0628b1538e30eca857812",
+      "size_bytes": 3247,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PENDING_INTEGRATION",
+      "destination": "thyrox-evaluation/results/cited.txt"
+    },
+    {
+      "path": "transfer/thyrox-evaluation/results/out.txt",
+      "role": "pending-transfer",
+      "origin": "/tmp/thyrox-eval-scratch/out.txt",
+      "sha256": "beb4bcdf33e8e51bb37a613bbe54716d4d8f0569f601b3a868f0b0ec18d06b50",
+      "size_bytes": 42,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PENDING_INTEGRATION",
+      "destination": "thyrox-evaluation/results/out.txt"
+    },
+    {
+      "path": "transfer/thyrox-evaluation/results/runs.txt",
+      "role": "pending-transfer",
+      "origin": "/tmp/thyrox-eval-scratch/runs.txt",
+      "sha256": "bbe9081080985d3a9fbda7101c1114c5d2bd15cb4ec2b00eb4dd49c7daead4ef",
+      "size_bytes": 38205,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PENDING_INTEGRATION",
+      "destination": "thyrox-evaluation/results/runs.txt"
+    },
+    {
+      "path": "transfer/thyrox-evaluation/results/tids.txt",
+      "role": "pending-transfer",
+      "origin": "/tmp/thyrox-eval-scratch/tids.txt",
+      "sha256": "49fd4d01d54b95fb02e84e2921383c889d5e979ff3b92f797b6a09b88aa6d6e0",
+      "size_bytes": 142,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PENDING_INTEGRATION",
+      "destination": "thyrox-evaluation/results/tids.txt"
+    }
+  ],
   "outputs": [
     {
       "path": "inventory.tsv",
-      "sha256": "d131ecab205ab6fd77fc995a17ccd7a12181aaba4d4b8b024f9ff10550d65c77"
+      "sha256": "9366fef22be28267f4ae1b848a9bdb4e841f3ff3520a621e8d3639392684c922"
     },
     {
       "path": "verification.json",
-      "sha256": "42e062019f5d5a2fe7604b691e5bca952772d56d2b234cd09161a94819da2f5f"
+      "sha256": "bc935985da867d663d5dcf4047ce3764d8b38adc977d3310ece6a1e46c390c1d"
+    },
+    {
+      "path": "second-pass-classification.tsv",
+      "sha256": "b2e1bf46a84a09a8089804fd692daf94de60b7a612a23a0b3088024ce48560ae"
     },
     {
       "path": "scripts/verify_preserved.py",
-      "sha256": "a8bf2dedd1b1abb8e235efcdb3aa4a0049144384b39178aeb0d818c015f67ffb"
+      "sha256": "deb94dd2afb1f29b204f758226beed3666883d64a2c4dd2cd81516239f6aa99f"
     },
     {
       "path": "scripts/compare_fts.py",
       "sha256": "70e9c03b2c7a7200c38a0fffa087258ff437cf7d591fa0f6bbc78a4de595539a"
     },
     {
+      "path": "scripts/scan_deferred.py",
+      "sha256": "886f0a31a88568754bac4a3445496eee1f3b8a237ae1ec75d102b8531f7761ab"
+    },
+    {
+      "path": "scripts/build_corpus.py",
+      "sha256": "1175511c5c6d7207abe678895116b424db93d51b4310ba1e7b4f0a7612288e35"
+    },
+    {
+      "path": "scripts/contained_lines.py",
+      "sha256": "bf2ea8b839511a7321d91830427ddbc119953b698aef680ae94399e253cc7c65"
+    },
+    {
+      "path": "scripts/classify_deferred.py",
+      "sha256": "a9bf5c3c18506a23cd0db6593a7454d12c819cb22d3a5a2b3b826a87d0ccf210"
+    },
+    {
+      "path": "scripts/replace_deferred_rows.py",
+      "sha256": "e7b93e51052ac1dc02b4476e87593d72fc60c44c6afee53f13fa5d5cdfaa1ea8"
+    },
+    {
       "path": "findings/knowledge-recovery.md",
       "sha256": "8a3dcf64a3d5fd5a72e6d4c002463f3ebec82d2e85011d73a67be634541b9a60"
+    },
+    {
+      "path": "findings/knowledge-recovery-second-pass.md",
+      "sha256": "bfc4579ad86e8bcd904b18cd67e2526ec734b7ad25825b8916f74c256d66f205"
     }
   ],
   "evidence": [
     "doc/quality/experiments/asr-cpu-comparison.json",
-    "doc/quality/experiments/qwen3-asr-cpu-transcription.json",
+    "doc/quality/experiments/internal-links.json",
     "doc/quality/experiments/model2vec-batch-order.json",
     "doc/quality/experiments/multilingual-muxing-experiment.json",
-    "doc/quality/experiments/transcript-full-text-search.json",
-    "doc/quality/experiments/whisper-cpp-cpu-transcription.json",
     "doc/quality/experiments/path-dependencies.json",
-    "doc/quality/experiments/rst-label-map.csv"
+    "doc/quality/experiments/qwen3-asr-cpu-transcription.json",
+    "doc/quality/experiments/rst-conversion-accepted-differences.json",
+    "doc/quality/experiments/rst-conversion-comparison.json",
+    "doc/quality/experiments/rst-label-map.csv",
+    "doc/quality/experiments/t33-windows-results-candidate-1.json",
+    "doc/quality/experiments/t33-windows-results-f3e041a.json",
+    "doc/quality/experiments/technical-literals.json",
+    "doc/quality/experiments/transcript-full-text-search.json",
+    "doc/quality/experiments/whisper-cpp-cpu-transcription.json"
   ],
   "activities": [
     "agent-integration-coordination",
@@ -73,9 +211,11 @@
     "documentation-format-migration",
     "documentation-root-migration",
     "domain-and-requirements-analysis",
+    "engineering-mechanism-verification",
     "ffmpeg-acquisition",
     "independent-audit",
     "inference-qualification-research",
+    "kaupamex-docs-inventory",
     "linked-device-execution-research",
     "model-artifact-acquisition-research",
     "model2vec-batch-order",
@@ -83,12 +223,16 @@
     "multimedia-and-multiplatform-research",
     "off-grid-ai-research",
     "on-device-inference-research",
+    "predecessor-analysis-space",
     "qwen3-asr-transcription",
+    "reference-apk-static-analysis",
     "reference-inventory",
     "search-and-retrieval-research",
     "smolchat-android-research",
     "transcript-full-text-search",
-    "whisper-cpp-cpu-transcription"
+    "whisper-cpp-cpu-transcription",
+    "windows-validation-campaign",
+    "work-product-model-measurement"
   ],
   "target_authorities": [
     "doc/project-management/agent-coordination.rst",
@@ -100,6 +244,10 @@
     "branch": "ws/knowledge-recovery",
     "commit": null
   },
-  "recovery": "Leer README.md (cifras, §18, §20) y findings/knowledge-recovery.md (propuestas); ejecutar scripts/verify_preserved.py desde la raíz del repositorio.",
-  "disposition": "PENDING_INTEGRATION"
+  "recovery": "Leer README.md (cifras, segunda pasada, §18, §20), findings/knowledge-recovery.md y findings/knowledge-recovery-second-pass.md (propuestas); ejecutar scripts/verify_preserved.py desde la raíz del repositorio.",
+  "disposition": "PENDING_INTEGRATION",
+  "limitations": [
+    "La clasificación de la segunda pasada depende de /tmp para rehacerse; su resultado queda en inventory.tsv y second-pass-classification.tsv.",
+    "La contención de líneas mide presencia literal, no equivalencia semántica."
+  ]
 }

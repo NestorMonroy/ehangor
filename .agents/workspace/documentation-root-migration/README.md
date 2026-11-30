@@ -68,13 +68,13 @@ SHA-256), aunque no sigan *kebab-case*.
 
 - `/tmp/ev130/rst-label-map.csv` — INTEGRATED: Idéntico byte a byte a la evidencia publicada
 - `/tmp/ev130/move-checks.json` — INTEGRATED: Igual a la evidencia publicada salvo el campo description añadido
-- `/tmp/ev130/internal-links-full.json` — DEFERRED: Inventario completo (1,1 MB); summary y collisions iguales a la evidencia publicada; tamaño y relación exacta pendientes de decisión
-- `/tmp/ev130/accepted.json` — DEFERRED: Misma estructura y 53 entradas, pero no igual a la evidencia publicada; relación no examinada
-- `/tmp/ev130/full-compare.json` — DEFERRED: Estructura distinta de la evidencia publicada; relación no examinada
-- `/tmp/ev130/lots` — DEFERRED: Comparaciones y registros por lote A-F; relación con la evidencia publicada no examinada
-- `/tmp/ev130/rsttools-pilot-accepted.json, rsttools-pilot-evidence.json` — DEFERRED: Resultados del piloto de rsttools; relación con autoridades no examinada
-- `/tmp/ev130/fix` — DEFERRED: 17 MB (before, new, old, fix.diff); naturaleza no examinada
-- `/tmp/ev130 (*-checks.json, *-checks.log, make.log, *.out, README.*.md, diagrams-gate-proposal.diff, rsttools/nullify.log)` — DEFERRED: Salidas de gates, copias de README y una propuesta; no examinados uno a uno
+- `/tmp/ev130/internal-links-full.json` — SUPERSEDED (antes DEFERRED): Regenerado en la segunda pasada con scripts/anchor_labels.py desde 355e60d: summary, collisions y labels iguales; 2695/2706 enlaces iguales; los 11 restantes difieren solo en «resolved» de enlaces de terceros que salen de la raíz (depende de la ruta del clon). No se versiona; SHA-256 registrado
+- `/tmp/ev130/accepted.json` — SUPERSEDED (antes DEFERRED): Igual a rst-conversion-accepted-differences.json salvo «description», que la evidencia publicada reescribió
+- `/tmp/ev130/full-compare.json` — SUPERSEDED (antes DEFERRED): Todas sus claves son iguales a rst-conversion-comparison.json, que añade description, source_commit, converter_commit, exit_code y verdict
+- `/tmp/ev130/lots` — PRESERVED_AS_EVIDENCE (antes DEFERRED): Conservado en results/lots/ (18 archivos); E y F citados por audit-lot-f.md
+- `/tmp/ev130/rsttools-pilot-accepted.json, rsttools-pilot-evidence.json` — PRESERVED_AS_EVIDENCE (antes DEFERRED): Conservados en results/rsttools-pilot/; verification-model.rst cita el registro como «fuera del repositorio»
+- `/tmp/ev130/fix` — SUPERSEDED (antes DEFERRED): before/, old/ y new/ son blobs de la historia salvo conv.log y document-disposition.rst (idénticos en old y new, regenerables); fix.diff: 16/16 líneas añadidas presentes en la historia
+- `/tmp/ev130 (*-checks.json, *-checks.log, make.log, *.out, README.*.md, diagrams-gate-proposal.diff, rsttools/nullify.log)` — DISCARDED (antes DEFERRED): Salidas de gates descartadas salvo qa130-checks.json, reqa130-checks.json/.log y rsttools/nullify.log (conservados en results/); README.*.md son blobs de la historia; diagrams-gate-proposal.diff integrado (su línea está en la historia)
 
 Procedencia completa, referencias, dependencias y condiciones: `manifest.json`.
 

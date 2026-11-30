@@ -14,7 +14,11 @@ operativas; la coordinación integra.
 | `verification.json` | Verificación de hashes por actividad y reproducciones de la evidencia publicada |
 | `scripts/verify_preserved.py` | Verificador: recalcula el SHA-256 de cada artefacto de los manifiestos y comprueba que sigue registrado en la evidencia que cita; sale con 1 si algo no coincide |
 | `scripts/compare_fts.py` | Comparación de una nueva ejecución de `fts_segments.py` con la matriz publicada |
-| `findings/knowledge-recovery.md` | Hallazgos de la actividad, incidencias y propuestas para la coordinación |
+| `scripts/scan_deferred.py`, `build_corpus.py`, `contained_lines.py`, `classify_deferred.py`, `replace_deferred_rows.py` | Segunda pasada: escaneo por archivo (SHA-256 y blob Git), corpus de las historias, contención de líneas, clasificación por reglas (falla si un archivo queda sin regla) y sustitución de las filas diferidas |
+| `second-pass-classification.tsv` | Disposición archivo por archivo de la población propia de los directorios diferidos (1780 archivos) |
+| `transfer/thyrox-evaluation/` | Medios y resultados de `thyrox-eval-scratch` para la actividad `thyrox-evaluation` (fuera del `write_scope`; `PENDING_INTEGRATION`) |
+| `findings/knowledge-recovery.md` | Hallazgos de la primera pasada, incidencias y propuestas para la coordinación |
+| `findings/knowledge-recovery-second-pass.md` | Hallazgos de la segunda pasada, comprobaciones discriminantes y propuestas |
 
 ## Disposiciones
 
@@ -34,21 +38,24 @@ Los identificadores son los ocho estados de la coordinación de agentes
 
 ## Cifras
 
-Filas de `inventory.tsv`: 594.
+Filas de `inventory.tsv`: 594 tras la primera pasada; 1191 tras la segunda.
 
-| Disposición | Artefactos (filas con actividad) | Directorios de /tmp sin actividad | Total |
-|---|---:|---:|---:|
-| `PRESERVED_AS_EVIDENCE` | 142 | 0 | 142 |
-| `INTEGRATED` | 27 | 0 | 27 |
-| `SUPERSEDED` | 15 | 0 | 15 |
-| `DISCARDED` | 43 | 278 | 321 |
-| `DEFERRED` | 7 | 77 | 84 |
-| `NOT_RECOVERED` | 5 | 0 | 5 |
-| `UNVERIFIABLE` | 0 | 0 | 0 |
-| `PENDING_INTEGRATION` | 0 | 0 | 0 |
+| Disposición | Primera pasada (actividad / directorio / total) | Segunda pasada (actividad / directorio / total) |
+|---|---:|---:|
+| `PRESERVED_AS_EVIDENCE` | 142 / 0 / 142 | 582 / 0 / 582 |
+| `INTEGRATED` | 27 / 0 / 27 | 29 / 59 / 88 |
+| `SUPERSEDED` | 15 / 0 / 15 | 20 / 65 / 85 |
+| `DISCARDED` | 43 / 278 / 321 | 45 / 377 / 422 |
+| `DEFERRED` | 7 / 77 / 84 | 0 / 0 / 0 |
+| `NOT_RECOVERED` | 5 / 0 / 5 | 5 / 0 / 5 |
+| `UNVERIFIABLE` | 0 / 0 / 0 | 0 / 0 / 0 |
+| `PENDING_INTEGRATION` | 0 / 0 / 0 | 8 / 0 / 8 |
 
-Una fila de directorio agrupa todo su contenido; las cifras no son
-comparables entre ambas columnas.
+En la primera pasada una fila de directorio agrupaba todo su contenido; en la
+segunda, cada directorio diferido se sustituye por una fila por artefacto
+conservado y una fila por grupo (disposición, destino, justificación) con
+recuento y bytes en «verificación». Las cifras de filas no son comparables
+entre columnas; las de archivos están en «Segunda pasada».
 
 Medios propios con SHA-256 registrado previamente: 23 (22 en los seis JSON de
 experimentos y `wer_paired.py` en el análisis de cualificación). **Los 23 se
@@ -73,6 +80,32 @@ Reproducción (§205, sin descargar modelos):
 Son reproducciones parciales (finalización o experimento sintético); ninguna
 repite la inferencia de modelos.
 
+## Segunda pasada
+
+Examen archivo por archivo de los 77 directorios diferidos y de las 7 filas
+diferidas de `/tmp/ev130` (método y comprobaciones:
+`findings/knowledge-recovery-second-pass.md`).
+
+| Disposición (por archivo) | Archivos | Bytes |
+|---|---:|---:|
+| `PRESERVED_AS_EVIDENCE` | 440 | 4 858 387 |
+| `PENDING_INTEGRATION` | 8 | 45 107 |
+| `INTEGRATED` (blob en el árbol actual, generador o borrador integrado) | 6930 | 47 299 117 |
+| `SUPERSEDED` (blob solo en la historia, copia, versión anterior o salida regenerable) | 4026 | 115 832 506 |
+| `DISCARDED` (terceros, entornos, construcciones, salidas de gates, pruebas triviales) | 58 785 | 2 171 189 933 |
+
+Copiados al workspace: 445 archivos únicos (4 895 942 bytes; ninguno supera
+5 MB) en 14 actividades, seis de ellas nuevas. Decisiones sobre lo grande:
+`internal-links-full.json` (1,1 MB) es `SUPERSEDED` porque se regenera con el
+guion conservado (diferencias solo en rutas absolutas de enlaces de terceros);
+`fix/` (17 MB) es `SUPERSEDED` porque sus árboles son blobs de la historia y
+sus 16 líneas añadidas están en ella.
+
+Reproducciones nuevas: `transcript-full-text-search.json` regenerado byte a
+byte con el generador recuperado (`fts.py`); `multilingual-muxing-experiment.json`
+regenerado salvo la redacción posterior de `stability_note` (`mux.py`);
+`internal-links-full.json` regenerado (ver arriba).
+
 ## Artefactos no recuperados (§18)
 
 | Identidad | Investigación | Evidencia disponible | Conocimiento preservado | Reproducción perdida | Reconstrucción |
@@ -88,24 +121,27 @@ como recuperación exacta.
 
 ## Evaluación de ausencia de pérdida (§20)
 
-Sin veredicto absoluto: la evidencia es parcial.
+Sin veredicto absoluto: la evidencia es parcial. Estado tras la segunda pasada.
 
 | Dimensión | Evaluación | Fundamento y límite |
 |---|---|---|
-| Persistencia | Mejorada, parcial | 142 artefactos propios pasan a Git en `ws/knowledge-recovery`; persisten solo cuando la coordinación integre la rama. 77 directorios quedan diferidos sin examen individual |
-| Integridad | Alta para los experimentos de la población | Los medios registrados y las entradas brutas que regeneran la evidencia están completos; faltan los pesos y audio de terceros por política (recuperables por URL, revisión y SHA-256) |
-| Procedencia | Alta para los experimentos; media para hallazgos | Cada artefacto lleva su ruta de origen, SHA-256 y commits de origen comprobados en la historia; los hallazgos conservan su procedencia declarada, no verificada línea a línea |
-| Localización | Mejorada | Una carpeta por actividad con identidad semántica, índice en `.agents/workspace/README.md` y este inventario; depende de que la coordinación integre el índice |
-| Vigencia | Parcial | Los manifiestos distinguen instrucción y ejecución de origen; los hallazgos son históricos y no se marcan como vigentes; su contenido canónico está en las autoridades |
-| Reproducibilidad | Alta para la finalización; no comprobada para la inferencia | Seis evidencias regeneradas o reproducidas; las campañas con modelos no se repitieron (§205) y sus guiones conservan rutas absolutas de `/tmp` |
-| Trazabilidad | Media | Cada actividad declara autoridades de destino; la integración de cada hallazgo individual no se verificó, solo la fusión de su frente |
-| Continuidad | Mejorada | Otro agente puede regenerar la evidencia y comprobar identidades con `verify_preserved.py` sin repetir la investigación |
-| Completitud semántica | Parcial | Todos los artefactos identificados tienen disposición; los hallazgos dentro de cada archivo de hallazgos no reciben disposición individual en esta actividad |
-| Independencia | Pendiente | Lo conservado sobrevivirá a la VM cuando la rama se integre y publique; lo diferido y lo descartado no |
+| Persistencia | Mejorada, parcial | 587 artefactos propios (142 + 445) pasan a Git; persisten cuando la coordinación integre las ramas. Ningún directorio queda diferido |
+| Integridad | Alta para lo conservado | Se conservan medios, entradas y resultados citados; faltan por política pesos, medios y binarios de terceros (identidad por SHA-256) y salidas voluminosas regenerables (SHA-256 en el inventario) |
+| Procedencia | Alta | Cada artefacto lleva ruta de origen y SHA-256; lo no conservado lleva la prueba de su disposición (blob, contención medida o regeneración) |
+| Localización | Mejorada | Seis actividades nuevas con identidad semántica e índice actualizado; los demás directorios quedan en el inventario con destino |
+| Vigencia | Parcial | Los hallazgos de 1.1.0 a 1.3.0 y el espacio del predecesor son históricos; los manifiestos lo indican y remiten a las autoridades |
+| Reproducibilidad | Alta para la finalización; parcial para lo demás | Tres evidencias más regeneradas; los guiones de 1.1.0 a 1.3.0 conservan rutas absolutas y no registran el commit exacto; las ejecuciones en Windows no son repetibles sin el Responsable |
+| Trazabilidad | Media | Autoridad de destino por actividad; la integración de cada hallazgo individual de los informes de 1.2.1 no se verificó (solo su resumen por identificador en las autoridades) |
+| Continuidad | Mejorada | Otro agente puede comprobar identidades con `verify_preserved.py` y rehacer la clasificación con los guiones si `/tmp` sigue disponible |
+| Completitud semántica | Parcial | Todos los archivos tienen disposición; los hallazgos dentro de cada informe no reciben disposición individual |
+| Independencia | Pendiente | Depende de la integración y publicación; los `.7z` subidos por el Responsable solo existen en esta sesión |
 
 ## Limitaciones
 
-- Las poblaciones de instrucciones 1.0.0 a 1.2.x y gran parte de la 1.3.0
-  (77 directorios) se inventarían solo a nivel de directorio, como `DEFERRED`.
-- La clasificación de directorios es por nombre y remoto Git, no por contenido.
+- Primera pasada: 77 directorios inventariados solo a nivel de directorio;
+  resuelto en la segunda pasada (clasificación por contenido, archivo por
+  archivo).
+- La contención de líneas mide presencia literal en la historia, no
+  equivalencia semántica; las reglas por directorio se escribieron tras
+  inspección y su criterio queda en `classify_deferred.py`.
 - Las copias de fichas, páginas y README de terceros no se conservan.

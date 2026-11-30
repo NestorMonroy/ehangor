@@ -1589,62 +1589,111 @@
     },
     {
       "origin": "/tmp/ev130/internal-links-full.json",
-      "disposition": "DEFERRED",
+      "disposition": "SUPERSEDED",
       "destination": "doc/quality/experiments/internal-links.json",
-      "justification": "Inventario completo (1,1 MB); summary y collisions iguales a la evidencia publicada; tamaño y relación exacta pendientes de decisión",
-      "verification": "Ejecutado (comparación parcial)",
+      "justification": "Regenerado en la segunda pasada con scripts/anchor_labels.py desde 355e60d: summary, collisions y labels iguales; 2695/2706 enlaces iguales; los 11 restantes difieren solo en «resolved» de enlaces de terceros que salen de la raíz (depende de la ruta del clon). No se versiona; SHA-256 registrado",
+      "verification": "Ejecutado (regeneración)",
       "sha256": "0fbd10aa882f8383f5b117dffec179cac427d50e51baad95023c682ee3f202a6",
-      "size_bytes": 1105911
+      "size_bytes": 1105911,
+      "previous": {
+        "disposition": "DEFERRED",
+        "justification": "Inventario completo (1,1 MB); summary y collisions iguales a la evidencia publicada; tamaño y relación exacta pendientes de decisión",
+        "verification": "Ejecutado (comparación parcial)",
+        "by": "knowledge-recovery (primera pasada)"
+      },
+      "decided_by": "knowledge-recovery, segunda pasada (2026-11-30)"
     },
     {
       "origin": "/tmp/ev130/accepted.json",
-      "disposition": "DEFERRED",
+      "disposition": "SUPERSEDED",
       "destination": "doc/quality/experiments/rst-conversion-accepted-differences.json",
-      "justification": "Misma estructura y 53 entradas, pero no igual a la evidencia publicada; relación no examinada",
-      "verification": "Ejecutado (comparación JSON)",
+      "justification": "Igual a rst-conversion-accepted-differences.json salvo «description», que la evidencia publicada reescribió",
+      "verification": "Ejecutado (comparación JSON por clave)",
       "sha256": "2b99381fe7c2be2dc12d4f0f7eb67f99cc7327037cfadeda8633de04ec261c0d",
-      "size_bytes": 26117
+      "size_bytes": 26117,
+      "previous": {
+        "disposition": "DEFERRED",
+        "justification": "Misma estructura y 53 entradas, pero no igual a la evidencia publicada; relación no examinada",
+        "verification": "Ejecutado (comparación JSON)",
+        "by": "knowledge-recovery (primera pasada)"
+      },
+      "decided_by": "knowledge-recovery, segunda pasada (2026-11-30)"
     },
     {
       "origin": "/tmp/ev130/full-compare.json",
-      "disposition": "DEFERRED",
+      "disposition": "SUPERSEDED",
       "destination": "doc/quality/experiments/rst-conversion-comparison.json",
-      "justification": "Estructura distinta de la evidencia publicada; relación no examinada",
-      "verification": "Inspeccionado",
+      "justification": "Todas sus claves son iguales a rst-conversion-comparison.json, que añade description, source_commit, converter_commit, exit_code y verdict",
+      "verification": "Ejecutado (comparación JSON por clave)",
       "sha256": "ac94e761edd1863c19398fdd786af70771f8b1e3712b55e9ce35005aeb82760e",
-      "size_bytes": 33526
+      "size_bytes": 33526,
+      "previous": {
+        "disposition": "DEFERRED",
+        "justification": "Estructura distinta de la evidencia publicada; relación no examinada",
+        "verification": "Inspeccionado",
+        "by": "knowledge-recovery (primera pasada)"
+      },
+      "decided_by": "knowledge-recovery, segunda pasada (2026-11-30)"
     },
     {
       "origin": "/tmp/ev130/lots",
-      "disposition": "DEFERRED",
+      "disposition": "PRESERVED_AS_EVIDENCE",
       "destination": "doc/quality/experiments/rst-conversion-comparison.json",
-      "justification": "Comparaciones y registros por lote A-F; relación con la evidencia publicada no examinada",
-      "verification": "-",
+      "justification": "Conservado en results/lots/ (18 archivos); E y F citados por audit-lot-f.md",
+      "verification": "Inspeccionado",
       "files": 18,
-      "size_bytes": 53725
+      "size_bytes": 53725,
+      "previous": {
+        "disposition": "DEFERRED",
+        "justification": "Comparaciones y registros por lote A-F; relación con la evidencia publicada no examinada",
+        "verification": "-",
+        "by": "knowledge-recovery (primera pasada)"
+      },
+      "decided_by": "knowledge-recovery, segunda pasada (2026-11-30)"
     },
     {
       "origin": "/tmp/ev130/rsttools-pilot-accepted.json, rsttools-pilot-evidence.json",
-      "disposition": "DEFERRED",
+      "disposition": "PRESERVED_AS_EVIDENCE",
       "destination": "-",
-      "justification": "Resultados del piloto de rsttools; relación con autoridades no examinada",
-      "verification": "-"
+      "justification": "Conservados en results/rsttools-pilot/; verification-model.rst cita el registro como «fuera del repositorio»",
+      "verification": "Inspeccionado",
+      "previous": {
+        "disposition": "DEFERRED",
+        "justification": "Resultados del piloto de rsttools; relación con autoridades no examinada",
+        "verification": "-",
+        "by": "knowledge-recovery (primera pasada)"
+      },
+      "decided_by": "knowledge-recovery, segunda pasada (2026-11-30)"
     },
     {
       "origin": "/tmp/ev130/fix",
-      "disposition": "DEFERRED",
+      "disposition": "SUPERSEDED",
       "destination": "-",
-      "justification": "17 MB (before, new, old, fix.diff); naturaleza no examinada",
-      "verification": "-",
+      "justification": "before/, old/ y new/ son blobs de la historia salvo conv.log y document-disposition.rst (idénticos en old y new, regenerables); fix.diff: 16/16 líneas añadidas presentes en la historia",
+      "verification": "Ejecutado (blobs y contención de líneas)",
       "files": 962,
-      "size_bytes": 15055593
+      "size_bytes": 15055593,
+      "previous": {
+        "disposition": "DEFERRED",
+        "justification": "17 MB (before, new, old, fix.diff); naturaleza no examinada",
+        "verification": "-",
+        "by": "knowledge-recovery (primera pasada)"
+      },
+      "decided_by": "knowledge-recovery, segunda pasada (2026-11-30)"
     },
     {
       "origin": "/tmp/ev130 (*-checks.json, *-checks.log, make.log, *.out, README.*.md, diagrams-gate-proposal.diff, rsttools/nullify.log)",
-      "disposition": "DEFERRED",
+      "disposition": "DISCARDED",
       "destination": "-",
-      "justification": "Salidas de gates, copias de README y una propuesta; no examinados uno a uno",
-      "verification": "-"
+      "justification": "Salidas de gates descartadas salvo qa130-checks.json, reqa130-checks.json/.log y rsttools/nullify.log (conservados en results/); README.*.md son blobs de la historia; diagrams-gate-proposal.diff integrado (su línea está en la historia)",
+      "verification": "Inspeccionado",
+      "previous": {
+        "disposition": "DEFERRED",
+        "justification": "Salidas de gates, copias de README y una propuesta; no examinados uno a uno",
+        "verification": "-",
+        "by": "knowledge-recovery (primera pasada)"
+      },
+      "decided_by": "knowledge-recovery, segunda pasada (2026-11-30)"
     }
   ],
   "evidence": [
