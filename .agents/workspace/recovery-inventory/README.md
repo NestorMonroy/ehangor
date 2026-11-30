@@ -16,7 +16,6 @@ operativas; la coordinación integra.
 | `scripts/compare_fts.py` | Comparación de una nueva ejecución de `fts_segments.py` con la matriz publicada |
 | `scripts/scan_deferred.py`, `build_corpus.py`, `contained_lines.py`, `classify_deferred.py`, `replace_deferred_rows.py` | Segunda pasada: escaneo por archivo (SHA-256 y blob Git), corpus de las historias, contención de líneas, clasificación por reglas (falla si un archivo queda sin regla) y sustitución de las filas diferidas |
 | `second-pass-classification.tsv` | Disposición archivo por archivo de la población propia de los directorios diferidos (1780 archivos) |
-| `transfer/thyrox-evaluation/` | Medios y resultados de `thyrox-eval-scratch` para la actividad `thyrox-evaluation` (fuera del `write_scope`; `PENDING_INTEGRATION`) |
 | `findings/knowledge-recovery.md` | Hallazgos de la primera pasada, incidencias y propuestas para la coordinación |
 | `findings/knowledge-recovery-second-pass.md` | Hallazgos de la segunda pasada, comprobaciones discriminantes y propuestas |
 
@@ -42,14 +41,14 @@ Filas de `inventory.tsv`: 594 tras la primera pasada; 1191 tras la segunda.
 
 | Disposición | Primera pasada (actividad / directorio / total) | Segunda pasada (actividad / directorio / total) |
 |---|---:|---:|
-| `PRESERVED_AS_EVIDENCE` | 142 / 0 / 142 | 582 / 0 / 582 |
+| `PRESERVED_AS_EVIDENCE` | 142 / 0 / 142 | 590 / 0 / 590 |
 | `INTEGRATED` | 27 / 0 / 27 | 29 / 59 / 88 |
 | `SUPERSEDED` | 15 / 0 / 15 | 20 / 65 / 85 |
 | `DISCARDED` | 43 / 278 / 321 | 45 / 377 / 422 |
 | `DEFERRED` | 7 / 77 / 84 | 0 / 0 / 0 |
 | `NOT_RECOVERED` | 5 / 0 / 5 | 5 / 0 / 5 |
 | `UNVERIFIABLE` | 0 / 0 / 0 | 0 / 0 / 0 |
-| `PENDING_INTEGRATION` | 0 / 0 / 0 | 8 / 0 / 8 |
+| `PENDING_INTEGRATION` | 0 / 0 / 0 | 0 / 0 / 0 |
 
 En la primera pasada una fila de directorio agrupaba todo su contenido; en la
 segunda, cada directorio diferido se sustituye por una fila por artefacto

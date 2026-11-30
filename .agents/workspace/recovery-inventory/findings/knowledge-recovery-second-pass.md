@@ -185,3 +185,17 @@ guion aproximado ni se presenta una reconstrucción como original.
 - Cómo continuar: leer `recovery-inventory/README.md` («Segunda pasada»),
   este archivo y `git log ws/knowledge-recovery-second-pass`; recalcular con
   los guiones de `scripts/` si `/tmp` sigue disponible.
+
+## Aplicación por la coordinación
+
+- Propuesta 1 aplicada: los 8 archivos de `transfer/thyrox-evaluation/`
+  pasan a `thyrox-evaluation/scripts/` y `thyrox-evaluation/results/`, con
+  sus SHA-256 en el manifiesto de esa actividad y disposición
+  `PRESERVED_AS_EVIDENCE`; las 8 filas del inventario cambian de actividad y
+  destino. `second-pass-classification.tsv` y `classify_deferred.py`
+  conservan la clasificación tal como se hizo.
+- Propuesta 2 aplicada: `verification-model.rst` §13.4 cita la ubicación
+  conservada del registro del piloto, con la ruta de `/tmp` como origen.
+- Propuesta 4 aplicada: el manifiesto de `agent-roles-and-skills` registra
+  el hash de las autoridades vivas en el momento de su integración
+  (`sha256_at_integration`) en lugar de fijarlo.

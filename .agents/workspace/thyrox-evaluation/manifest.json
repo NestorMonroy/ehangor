@@ -35,6 +35,94 @@
       "sha256": "f75939bb13664f0797c8e64422626cb8686e50594bb4660560ade28a7f702ec0",
       "role": "finding",
       "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/links.txt",
+      "role": "result",
+      "origin": "/tmp/thyrox-eval-scratch/links.txt",
+      "sha256": "6a67c486c7e6b3b144212163eec0cdfc01d1aadc74030cc9a6460c4341971bc8",
+      "size_bytes": 152,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "transferred_from": "recovery-inventory/transfer/thyrox-evaluation (second preservation pass)"
+    },
+    {
+      "path": "scripts/verify_copy.sh",
+      "role": "script",
+      "origin": "/tmp/thyrox-eval-scratch/verify_copy.sh",
+      "sha256": "fa7ebd76f42ece7b6524a7145e3a2fe35163e0181c1b5d799e47a4cd993a5b6b",
+      "size_bytes": 677,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "transferred_from": "recovery-inventory/transfer/thyrox-evaluation (second preservation pass)"
+    },
+    {
+      "path": "scripts/conform.py",
+      "role": "script",
+      "origin": "/tmp/thyrox-eval-scratch/conform.py",
+      "sha256": "67e3a119e5b9200e29dcee7dd903e4cee44a69b6f658ba67057cdda83e462a93",
+      "size_bytes": 1277,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "transferred_from": "recovery-inventory/transfer/thyrox-evaluation (second preservation pass)"
+    },
+    {
+      "path": "scripts/census.py",
+      "role": "script",
+      "origin": "/tmp/thyrox-eval-scratch/census.py",
+      "sha256": "e2e242ef527abcdb11222e34ae47c038e6b480d59c7787f63b6dc85aab0673ef",
+      "size_bytes": 1365,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "transferred_from": "recovery-inventory/transfer/thyrox-evaluation (second preservation pass)"
+    },
+    {
+      "path": "results/cited.txt",
+      "role": "result",
+      "origin": "/tmp/thyrox-eval-scratch/cited.txt",
+      "sha256": "7b255de6dda48b6d2c12791e835908cf24b640c787b0628b1538e30eca857812",
+      "size_bytes": 3247,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "transferred_from": "recovery-inventory/transfer/thyrox-evaluation (second preservation pass)"
+    },
+    {
+      "path": "results/out.txt",
+      "role": "result",
+      "origin": "/tmp/thyrox-eval-scratch/out.txt",
+      "sha256": "beb4bcdf33e8e51bb37a613bbe54716d4d8f0569f601b3a868f0b0ec18d06b50",
+      "size_bytes": 42,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "transferred_from": "recovery-inventory/transfer/thyrox-evaluation (second preservation pass)"
+    },
+    {
+      "path": "results/runs.txt",
+      "role": "result",
+      "origin": "/tmp/thyrox-eval-scratch/runs.txt",
+      "sha256": "bbe9081080985d3a9fbda7101c1114c5d2bd15cb4ec2b00eb4dd49c7daead4ef",
+      "size_bytes": 38205,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "transferred_from": "recovery-inventory/transfer/thyrox-evaluation (second preservation pass)"
+    },
+    {
+      "path": "results/tids.txt",
+      "role": "result",
+      "origin": "/tmp/thyrox-eval-scratch/tids.txt",
+      "sha256": "49fd4d01d54b95fb02e84e2921383c889d5e979ff3b92f797b6a09b88aa6d6e0",
+      "size_bytes": 142,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "transferred_from": "recovery-inventory/transfer/thyrox-evaluation (second preservation pass)"
     }
   ]
 }
