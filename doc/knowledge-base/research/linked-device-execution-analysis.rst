@@ -774,7 +774,7 @@ Ejecutar en local no garantiza la privacidad: un servidor local mal expuesto con
 - **Evidencia nueva:** servidor Ktor en ``server/`` ejecutado en un servicio en primer plano ``specialUse`` (§4 y §8).
 - **Fundamento:** inspección de ``OpenAIServerManager.kt``, ``OpenAIServerService.kt`` y ``AndroidManifest.xml:67-74`` en el mismo commit que investigó la 1.4.1.
 - **Impacto:** la columna de modalidades de esa tabla y la comparación de seguridad de los modos de integración.
-- **Nueva disposición:** «Biblioteca en proceso; servidor HTTP opcional en servicio en primer plano». El documento de la 1.4.1 no se modifica aquí; la corrección se entrega como propuesta a la coordinación.
+- **Nueva disposición:** «Biblioteca en proceso; servidor HTTP opcional en servicio en primer plano». El documento de la 1.4.1 no se modificó en este frente; la corrección se entregó como propuesta y **se aplicó después** en el :doc:`análisis de aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>`, §4.1 (fila SmolChat-Android, ``5fc69de``; QA142-S-10).
 
 13. No aplicable
 ----------------

@@ -1534,7 +1534,7 @@ Las tablas anteriores conservan el texto de la 1.4.1 y añaden la corrección ma
      - R-53; Model Artifact Group
      - EXTENDS_EXISTING (sin cambio)
 
-**Corrección pendiente en otra autoridad (no aplicada aquí).** La :doc:`investigación de ejecución entre dispositivos </knowledge-base/research/linked-device-execution-analysis>`, §2.6, atribuye a la 1.4.1 el registro de un «servidor local de OGAM» (``localApiServer``); el registro de la 1.4.1 lo sitúa en PocketPal AI (``src/services/localApiServer/`` existe en ``25b1c1c``) y en OGAM ``25ed01f`` no aparece. Se entrega como propuesta a su responsable.
+**Corrección en otra autoridad (aplicada después por la coordinación en ``541c955``, QA142-S-10; se conserva el texto de la propuesta).** La :doc:`investigación de ejecución entre dispositivos </knowledge-base/research/linked-device-execution-analysis>`, §2.6, atribuye a la 1.4.1 el registro de un «servidor local de OGAM» (``localApiServer``); el registro de la 1.4.1 lo sitúa en PocketPal AI (``src/services/localApiServer/`` existe en ``25b1c1c``) y en OGAM ``25ed01f`` no aparece. Se entrega como propuesta a su responsable.
 
 14.5 Alternativas de integración y separación de responsabilidades (§94 y §95)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
