@@ -1,0 +1,98 @@
+{
+  "activity": "stakeholder-reconciliation",
+  "objective": "Reconcile stakeholders, actors, project and agent roles, declared needs and user processes; prepare labelled scenarios and low-fidelity prototypes without fabricated validation",
+  "git": {
+    "base_branch": "process/agent-development-reconciliation",
+    "base_commit": "c882fdf",
+    "branch": "ws/stakeholder-reconciliation",
+    "worktree": "/tmp/w143-stakeholders"
+  },
+  "scope": {
+    "write_scope": [
+      "doc/business/stakeholders-and-needs.rst",
+      "doc/business/business-objectives.rst",
+      "doc/analysis/actors.rst",
+      "doc/analysis/system-context.rst",
+      "doc/analysis/processes.rst",
+      ".agents/workspace/stakeholder-reconciliation/**"
+    ],
+    "excluded": [
+      "doc/product/vision.rst",
+      "doc/analysis/domain-model.rst",
+      "doc/analysis/capabilities.rst",
+      "doc/requirements/**",
+      "doc/**/index.rst",
+      "doc/engineering/document-disposition.csv",
+      "doc/engineering/document-disposition.rst (generated view)",
+      ".agents/workspace/** (other activities)"
+    ]
+  },
+  "roles": [
+    "business-analysis",
+    "ui-ux"
+  ],
+  "provenance": {
+    "instruction": "1.4.3",
+    "sections": [
+      "52",
+      "53",
+      "54",
+      "55",
+      "56",
+      "106",
+      "110",
+      "115",
+      "120",
+      "159",
+      "160"
+    ],
+    "execution": "RUN-1.4.3"
+  },
+  "dependencies": [],
+  "references": [
+    {
+      "identity": "BABOK Guide v3 (IIBA), plain-text extraction",
+      "location": "/tmp/babok/babok.txt (outside the repository, not versioned)",
+      "sections_examined": [
+        "2.4",
+        "10.36",
+        "10.43"
+      ]
+    }
+  ],
+  "artifacts": [
+    "prototypes/lecture-study-view.puml",
+    "prototypes/lecture-study-view.svg",
+    "prototypes/collection-navigation.puml",
+    "prototypes/collection-navigation.svg",
+    "prototypes/translation-review.puml",
+    "prototypes/translation-review.svg",
+    "prototypes/work-progress-and-recovery.puml",
+    "prototypes/work-progress-and-recovery.svg"
+  ],
+  "evidence": [
+    {
+      "kind": "documentation build",
+      "command": "uv run sphinx-build -E -W --keep-going -q -b html doc <out>",
+      "result": "no warnings"
+    },
+    {
+      "kind": "diagram check",
+      "command": "uv run python -m tools.documentation.diagrams.check_diagrams --root .agents/workspace/stakeholder-reconciliation/prototypes",
+      "result": "4 sources, 0 problems"
+    }
+  ],
+  "target_authorities": [
+    "doc/business/stakeholders-and-needs.rst",
+    "doc/business/business-objectives.rst",
+    "doc/analysis/actors.rst",
+    "doc/analysis/system-context.rst",
+    "doc/analysis/processes.rst"
+  ],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "commit": null
+  },
+  "recovery": "Read assignment.md, then findings/progress.md (state per milestone), then git log of ws/stakeholder-reconciliation",
+  "disposition": "PENDING_INTEGRATION"
+}

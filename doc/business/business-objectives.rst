@@ -6,7 +6,7 @@ Objetivos de negocio
 
 :Responsabilidad: registrar qué apuesta ehangor como negocio, qué necesidad justifica cada apuesta, qué resultado esperado persigue, para quién y cómo se sabrá si se logró. Los objetivos están por encima de la jerarquía de requisitos (:ref:`base de conocimiento <knowledge-base-foundations-requirements-hierarchy-4-objetivos-de-negocio-por-encima-de-la-jerarquia>`).
 :Estado: todos los objetivos son **candidatos** y **requieren la aprobación del Responsable**. La instrucción ehangor 1.4.0 (§43–§47) los reconcilió con la :doc:`visión 2.0 </product/vision>` y con las :doc:`necesidades </business/stakeholders-and-needs>`: conserva sus identificadores, enunciados y estados; añade su clase (§2), el contrato de cada objetivo (§3), las relaciones con el valor (§4) y los criterios de evaluación (§5). No se inventaron metas ni cifras: donde no hay línea base, la medida figura como **pendiente de cualificación**.
-:Fecha: 2026-11-27 (instrucción ehangor 1.0.0, §23); reconciliado el 2026-11-28 (instrucción ehangor 1.4.0).
+:Fecha: 2026-11-27 (instrucción ehangor 1.0.0, §23); reconciliado el 2026-11-28 (instrucción ehangor 1.4.0); el 2026-11-30 (instrucción ehangor 1.4.3, §56) se corrige la lectura de las necesidades de OBJ-05 en §1 y §3: declaradas por el Responsable, no hipótesis; la demanda externa sigue sin demostrar. Ningún objetivo, medida ni estado cambia.
 
 .. _business-business-objectives-1-catalogo:
 
@@ -46,7 +46,7 @@ Objetivos de negocio
      - Extender el valor del producto del obtener al organizar y procesar audio, video y texto (transcripción, traducción, subtítulos, voz)
      - Pendiente de cualificación: localización y reutilización, procedencia de los resultados, control de recursos (visión, §12)
      - :doc:`Hoja de ruta </product/product-roadmap>`; :ref:`visión, §1 y §8 <product-vision-4-capacidades-del-producto>`; NEED-04 a NEED-07
-     - Candidato; depende de D-28. Su necesidad de usuario es hipótesis (U-01 a U-03)
+     - Candidato; depende de D-28. Sus necesidades están declaradas por el Responsable como dirección (1.4.1, §33); la demanda de usuarios externos no está demostrada (U-01 a U-03)
 
 **Reconciliación con la visión 2.0.** Los cinco objetivos conservan su identidad, su resultado y su estado. El enunciado de OBJ-05 nombraba solo el procesamiento, aunque sus necesidades (NEED-04), la visión (§1, §12) y su requisito de negocio (BReq-06, que incluye las colecciones) cubren también organizar: se añade «organizar» sin cambiar la apuesta. Las fuentes citan ahora la necesidad que justifica cada objetivo, según la :ref:`tabla de relaciones <business-stakeholders-and-needs-6-relaciones>`.
 
@@ -150,7 +150,7 @@ Campos de la instrucción 1.4.0, §43. «Autoridad» es quien aprueba; «Estado�
    * - Necesidad
      - NEED-08 (declarada); se apoya en NEED-10 (ingeniería)
      - NEED-09 (declarada)
-     - NEED-04, NEED-05 (declaradas como objetivo; demanda: hipótesis), NEED-06 (declarada por el Responsable; demanda: hipótesis), NEED-07 (dirección)
+     - NEED-04, NEED-05, NEED-06 y NEED-07, declaradas por el Responsable como dirección (1.4.1, §33; reiteradas en la 1.4.3, §2); demanda de usuarios externos: no demostrada (:ref:`interesados y necesidades, §4.1 <business-stakeholders-and-needs-41-direcciones-declaradas-y-validacion-externa>`)
    * - Resultado esperado
      - Las capacidades esenciales disponibles en cada contexto, respetando sus límites
      - Ingresos según el modelo comercial aprobado, sin alterar los datos del Usuario

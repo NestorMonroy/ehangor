@@ -1,0 +1,53 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Monospaced
+skinparam rectangleBorderColor #555555
+skinparam rectangleBackgroundColor #FFFFFF
+skinparam legendBackgroundColor #F4F4F4
+title Prototipo de baja fidelidad: estudiar una conferencia traducida (ES-11, ES-14)
+
+rectangle NAV [
+Inicio > Colección «Curso de termodinámica» > Conferencia 3 de 12
+[< Conferencia 2]                               [Conferencia 4 >]
+]
+
+rectangle MEDIA [
+**Medio**
+----
+.
+.            ( área del medio: video o solo audio )
+.
+----
+[|<]  [ > ]  [>|]     00:12:09 / 01:15:40
+Audio:      [ original, inglés      v ]
+Subtítulos: [ español               v ]  2.º: [ ninguno v ]
+----
+[Abrir en otra aplicación]   (UC-25 A7)
+<i>Reproducción integrada o externa: sin decidir (D141-01)</i>
+]
+
+rectangle TEXT [
+**Transcripción y traducción**
+----
+Mostrar: [x] original   [x] traducción   [ ] solo segmentos revisados
+[ Buscar en esta conferencia...        ] [Buscar]  [ ] en todo el curso
+----
+|= Tiempo |= Original |= Traducción (es) |= |
+| 00:11:58 | We start from the first law. | Partimos del primer principio. | [ir] |
+| <b>> 00:12:09</b> | <b>Entropy is a state function.</b> | <b>La entropía es una función de estado.</b> | [ir] |
+| 00:12:16 | It does not depend on the path. | No depende del camino. | [ir] |
+----
+Procedencia: traducción generada desde la transcripción (revisión 2)
+Revisados: 12 de 340 segmentos     [Revisar traducción]
+]
+
+NAV -[hidden]down- MEDIA
+MEDIA -[hidden]right- TEXT
+
+legend bottom
+Escenario e hipótesis de interacción (instrucción 1.4.3, §55 y §120). No es una interfaz
+aprobada ni resultado de una prueba con usuarios. No elige plataforma ni framework.
+Cubre: navegación, acceso al contenido, selección de idioma, consulta de la transcripción,
+referencias temporales ([ir]: texto a medio; fila marcada «>»: medio a texto).
+endlegend
+@enduml

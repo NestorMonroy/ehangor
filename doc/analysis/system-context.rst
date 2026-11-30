@@ -5,7 +5,7 @@ Contexto del sistema
 ====================
 
 :Responsabilidad: delimitar ehangor sin necesidad de conocer su implementación: en qué entorno se usa, con qué participantes y entidades externas se relaciona, qué intercambia con ellos, qué alcance tiene y qué responsabilidades asume o deja fuera.
-:Estado: consolidado en la instrucción ehangor 1.0.0 a partir del :doc:`modelo de casos de uso </requirements/use-case-model>`, la :doc:`visión </product/vision>`, el :doc:`diseño </architecture/current-architecture>` y el :doc:`registro de dependencias </engineering/dependency-register>`. Reconciliado en la instrucción ehangor 1.4.0 (§58–§62) con la visión 2.0: el contexto se describe por responsabilidades y no por componentes internos; se añaden el alcance por estado (§4), los límites de responsabilidad (§5) y el contexto multiplataforma (§6); el diagrama Mermaid se sustituye por un diagrama de contexto en PlantUML.
+:Estado: consolidado en la instrucción ehangor 1.0.0 a partir del :doc:`modelo de casos de uso </requirements/use-case-model>`, la :doc:`visión </product/vision>`, el :doc:`diseño </architecture/current-architecture>` y el :doc:`registro de dependencias </engineering/dependency-register>`. Reconciliado en la instrucción ehangor 1.4.0 (§58–§62) con la visión 2.0: el contexto se describe por responsabilidades y no por componentes internos; se añaden el alcance por estado (§4), los límites de responsabilidad (§5) y el contexto multiplataforma (§6); el diagrama Mermaid se sustituye por un diagrama de contexto en PlantUML. Reconciliado en la instrucción ehangor 1.4.3 (§52, §106): la frontera excluye expresamente el modelo del desarrollo (§1, §3.1); se añade la aplicación del Usuario que abre un resultado (§3); la importación pasa de «sin necesidad registrada» a dirección declarada sin necesidad (§4, §8). El diagrama no cambia.
 
 .. _analysis-system-context-1-frontera:
 
@@ -15,6 +15,8 @@ Contexto del sistema
 **Dentro del sistema (responsabilidades de ehangor):** recibir lo que el Usuario pide; obtenerlo sin vigilancia; conservar el trabajo pedido y el realizado y retomarlo; administrar los resultados y su procedencia; informar del estado y de las causas; y, en la dirección aceptada, organizar y transformar el contenido. Hoy existe solo la obtención con una cola persistente y su primera interfaz, la línea de comandos.
 
 **Fuera del sistema:** las personas y los programas que lo usan; los sitios de los que procede el contenido; los servicios externos que aportan información o procesamiento; los componentes externos de extracción y conversión multimedia que ehangor usa sin reimplementar; el equipo del Usuario con su sistema operativo, su almacenamiento, su red y sus recursos de procesamiento; y los canales que distribuyen el producto.
+
+**Fuera del contexto del producto (modelo del desarrollo):** el Responsable en su función de autoridad de aprobación, los roles de proyecto, los *Agent Roles*, las instancias de agente, sus herramientas y sus modelos de inferencia. No son entidades externas de ehangor: construyen ehangor y no interactúan con él como producto (1.4.3, §52 y §106; :ref:`actores, §3.1 <analysis-actors-31-modelo-del-producto-y-modelo-del-desarrollo>`).
 
 .. _analysis-system-context-2-diagrama-de-contexto:
 
@@ -107,6 +109,12 @@ La columna «Clase» distingue participante (actor), servicio externo, fuente, c
      - Almacenamiento, procesos, conectividad, capacidad de cómputo
      - Implementado; validación en Windows pendiente
      - ADR-0013, ADR-0029
+   * - Aplicaciones del Usuario
+     - Sistema externo del equipo (no actor: recibe un archivo a través del sistema operativo)
+     - ehangor le entrega un resultado para abrirlo
+     - Reproducción o edición fuera de ehangor
+     - Aceptado, ausente (UC-25 A7)
+     - :doc:`Actores, §5 </analysis/actors>`
    * - Canales de distribución
      - Canal (SH-05)
      - Distribuyen el producto e imponen sus políticas
@@ -150,7 +158,7 @@ Alcance por estado (1.4.0, §59). Lo encontrado en referencias no entra automát
      - Clonación de voz; edición multimedia general; administración general de cuentas; recortes de voz para otros productos; mecanismos para evadir controles de los sitios; ejecución de comandos o scripts arbitrarios
      - :ref:`Visión, §9 <product-vision-9-limites>`
    * - Investigación pendiente
-     - Modelo de organización del contenido (NEED-04); viabilidad móvil (R-31, R-33); procesamiento local en los equipos del Usuario (U-04); importación de contenido ya obtenido fuera de ehangor (sin necesidad registrada); otras plataformas de escritorio (SUP-C06)
+     - Modelo de organización del contenido (NEED-04); viabilidad móvil (R-31, R-33); procesamiento local en los equipos del Usuario (U-04); importación de contenido ya obtenido fuera de ehangor (dirección declarada en la 1.4.3, §2, y «obtener o incorporar» en la 1.4.1, §4; sin necesidad registrada: :ref:`interesados y necesidades, §4.1 <business-stakeholders-and-needs-41-direcciones-declaradas-y-validacion-externa>`); otras plataformas de escritorio (SUP-C06)
      - :doc:`Modelo conceptual </analysis/domain-model>`; lista de riesgos; análisis estratégico, §7
 
 .. _analysis-system-context-5-limites-de-responsabilidad:
@@ -262,4 +270,5 @@ La dirección multiplataforma se conserva (ADR-0032). Los contextos no requieren
 - El contexto anterior mostraba componentes internos (cola, coordinación, workers, base de datos) y nombraba mecanismos del sistema operativo; la 1.4.0 (§58) pide un contexto comprensible sin la implementación. Esos detalles siguen en el :doc:`diseño </architecture/current-architecture>`.
 - El modelo de casos de uso trata el **sistema de archivos** como actor secundario; en el contexto es un recurso del equipo. Ambas lecturas se conservan: la de actor sirve a los casos de uso que reaccionan a fallos de almacenamiento (UC-17, UC-25).
 - **Fuentes de modelos** y **proveedor de procesamiento** no son actores del modelo de casos de uso; aparecen como precondiciones de UC-33 a UC-39. Se registran aquí como entidades externas; si se modelan como actores lo decide el modelo de casos de uso.
-- **Importación** de contenido obtenido fuera de ehangor: ninguna necesidad registrada la justifica; queda como investigación pendiente, no como alcance.
+- **Importación** de contenido obtenido fuera de ehangor: la 1.4.3 (§2) la incluye en la dirección del producto como población de análisis; ninguna necesidad registrada la traza todavía (propuesta de necesidad a la coordinación). Sigue siendo investigación pendiente, no alcance.
+- **Bibliotecas y agentes (1.4.3, §106).** Una biblioteca integrada es un componente externo (dependencia): ehangor no responde de ella (§1) y tampoco es un actor, porque no participa en las interacciones por sí misma; un servicio que el Usuario elige es un servicio externo; un agente que desarrolla ehangor no está en este contexto. Detalle en :ref:`actores, §3.1 y §5 <analysis-actors-31-modelo-del-producto-y-modelo-del-desarrollo>`.

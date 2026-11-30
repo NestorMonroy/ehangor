@@ -5,7 +5,7 @@ Modelo de actores
 =================
 
 :Responsabilidad: quién interactúa con ehangor, con qué objetivo y en qué casos de uso, y qué interesado desempeña cada actor.
-:Estado: consolidado en la instrucción ehangor 1.0.0. La lista de actores sigue siendo autoridad del :ref:`modelo de casos de uso, §1 <requirements-use-case-model-1-actores>`; este documento añade su clasificación, sus objetivos y su relación con los procesos. Reconciliado en la instrucción ehangor 1.4.0 (§56): distingue interesado, actor, rol, sistema externo, servicio externo y entidad del dominio (§3) y relaciona cada actor con los interesados de :doc:`interesados y necesidades </business/stakeholders-and-needs>` (§4). No se añadió ni retiró ningún actor.
+:Estado: consolidado en la instrucción ehangor 1.0.0. La lista de actores sigue siendo autoridad del :ref:`modelo de casos de uso, §1 <requirements-use-case-model-1-actores>`; este documento añade su clasificación, sus objetivos y su relación con los procesos. Reconciliado en la instrucción ehangor 1.4.0 (§56): distingue interesado, actor, rol, sistema externo, servicio externo y entidad del dominio (§3) y relaciona cada actor con los interesados de :doc:`interesados y necesidades </business/stakeholders-and-needs>` (§4). No se añadió ni retiró ningún actor. Reconciliado en la instrucción ehangor 1.4.3 (§52, §106): §2 distingue roles de proyecto, *Agent Roles* y actores del sistema de validación; §3.1 separa el modelo del producto del modelo del desarrollo con las ocho nociones del §52; §5 añade los hallazgos sobre bibliotecas integradas y agentes. Ningún actor se añade ni se retira.
 
 .. _analysis-actors-1-actores-del-producto:
 
@@ -69,27 +69,31 @@ Los procesos P1 a P6 están en el :doc:`modelo de procesos </analysis/processes>
 
 .. _analysis-actors-2-actores-del-proceso-de-desarrollo-y-validacion:
 
-2. Actores del proceso de desarrollo y validación
--------------------------------------------------
+2. Participantes del proceso de desarrollo y validación
+-------------------------------------------------------
 
-No son actores del producto: actúan sobre el proyecto.
+No son actores del producto: actúan sobre el proyecto. Hasta la 1.4.2 esta tabla los llamaba a todos «actores»; según el §52 de la 1.4.3, solo el Evaluador es actor, y lo es de otro sistema modelado (la validación), no de ehangor.
 
 .. list-table::
    :header-rows: 1
    :widths: auto
 
-   * - Actor
+   * - Participante
+     - Noción (§3.1)
      - Responsabilidad
      - Dónde
    * - Responsable
+     - Interesado (SH-02) y autoridad de aprobación; asume los roles de proyecto «Gestión del producto» y «Dirección del proyecto»
      - Decide alcance, aprobaciones y modelo comercial
      - :ref:`Gobierno, §2 <project-management-governance-2-roles-y-autoridades>`
    * - Evaluador
+     - Rol de proyecto (SH-04) y actor del sistema de validación
      - Valida un commit en Windows (VUC-01 a VUC-08)
      - :doc:`Modelo de casos de uso de la validación </engineering/validation-use-case-model>`
    * - Agente de implementación
+     - Denominación del gobierno para quien ejecuta los roles de proyecto delegados; lo desempeñan instancias de agente con *Agent Roles* (catálogo de la 1.4.3, §57 a §72, en integración)
      - Analiza, diseña, implementa y verifica según las instrucciones
-     - :ref:`Gobierno, §2 <project-management-governance-2-roles-y-autoridades>`
+     - :ref:`Gobierno, §2 <project-management-governance-2-roles-y-autoridades>`; :doc:`coordinación de agentes </project-management/agent-coordination>`
 
 .. _analysis-actors-3-interesado-actor-rol-y-entidad:
 
@@ -130,6 +134,63 @@ Seis nociones que no se confunden (1.4.0, §56). Un interesado puede desempeñar
      - Concepto del negocio sobre el que actúan los actores
      - Contenido, job, cola, resultado, suscripción, colección, modelo de inferencia (:doc:`modelo conceptual </analysis/domain-model>`)
      - Un actor: una suscripción origina jobs, pero no interactúa; «fuente de contenido» es entidad, el sitio que la sirve es el actor
+
+.. _analysis-actors-31-modelo-del-producto-y-modelo-del-desarrollo:
+
+3.1 Modelo del producto y modelo del desarrollo
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Ocho nociones de la instrucción 1.4.3, §52, en los dos modelos que no se confunden: el **modelo del producto** (ehangor y quienes interactúan con él) y el **modelo del desarrollo** (quienes y con qué construyen ehangor). Lo que pertenece solo al desarrollo no aparece en el :doc:`contexto del sistema </analysis/system-context>` ni en los casos de uso del producto.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Noción (§52)
+     - Responsabilidad
+     - En el modelo del producto
+     - En el modelo del desarrollo
+     - No es
+   * - Interesado (*stakeholder*)
+     - Persona u organización con intereses, necesidades, derechos, influencia o autoridad
+     - SH-01, SH-05 a SH-08
+     - SH-02; SH-03 y SH-04 como roles del Responsable (:ref:`interesados, §2.1 <business-stakeholders-and-needs-21-reconciliacion-de-cada-interesado>`)
+     - Un actor ni un agente: un agente no tiene intereses ni derechos propios en ehangor
+   * - Actor
+     - Rol externo que participa en una interacción con el sistema modelado
+     - User, Programa cliente, Media site, Mantenedor, Sistema de archivos, Servicio de SponsorBlock, Temporizador (§1)
+     - Evaluador, actor del sistema de validación (VUC-01 a VUC-08)
+     - Un agente que desarrolla ehangor ni una biblioteca integrada (§5)
+   * - Rol de proyecto (*project role*)
+     - Responsabilidad dentro del desarrollo
+     - —
+     - Gestión del producto, Dirección del proyecto, Análisis de negocio, Requisitos, Análisis y diseño, Arquitectura, Cualificación técnica, Publicación y distribución, Calidad y aceptación (:ref:`gobierno, §2 <project-management-governance-2-roles-y-autoridades>`)
+     - Una persona ni una herramienta (ADR-0023)
+   * - *Agent Role*
+     - Responsabilidad operativa delegable a un agente
+     - —
+     - Responsabilidad persistente al servicio de un rol de proyecto (por ejemplo, análisis de negocio o UI/UX); propone y ejecuta, no aprueba
+     - Un rol de proyecto ni una asignación concreta
+   * - Instancia de agente (*agent instance*)
+     - Instancia que ejecuta una asignación
+     - —
+     - Cada ejecución con su asignación, su rama ``ws/<actividad>`` y su *worktree* (:doc:`coordinación de agentes </project-management/agent-coordination>`, §4)
+     - Un actor del producto: cuando un agente ejecuta la línea de comandos para verificarla, desempeña el papel del User en una prueba del desarrollo, no un actor nuevo
+   * - Herramienta (*tool*)
+     - Recurso utilizado para actuar
+     - — (los componentes de extracción y conversión son **dependencias** del producto, no herramientas de un agente: §3)
+     - Git, uv, Sphinx, PlantUML, los verificadores del repositorio y las herramientas del entorno del agente
+     - Un actor ni un componente del producto
+   * - Modelo (*model*)
+     - Recurso de inferencia
+     - Modelo de inferencia (DC-18), entidad del dominio que el Usuario administra (UC-39); sus fuentes son entidades externas del contexto
+     - Modelo que usa un agente para inferir; recurso del entorno del desarrollo
+     - El mismo concepto: elegir el modelo que usa un agente no selecciona un modelo del producto, ni al revés
+   * - Autoridad de aprobación (*approval authority*)
+     - Autoridad facultada para aprobar una decisión
+     - — (las decisiones del Usuario sobre sus recursos y datos son interacciones del producto, no aprobaciones del proyecto)
+     - Responsable: decisiones reservadas (:ref:`gobierno, §2 <project-management-governance-2-roles-y-autoridades>`)
+     - Un agente ni el coordinador de agentes
 
 .. _analysis-actors-4-actores-e-interesados:
 
@@ -176,3 +237,5 @@ Seis nociones que no se confunden (1.4.0, §56). Un interesado puede desempeñar
 - No hay un actor para las **tiendas** ni para el **proveedor de pagos o de publicidad**: el modelo comercial aprobado (UC-41 candidato) no los ha seleccionado; se modelarán cuando D-25 a D-27 se resuelvan.
 - La descripción del actor User en el modelo de casos de uso («persona que usa la línea de comandos en Windows 10/11 x64») describe el primer contexto, no el actor: los casos de uso aceptados para el escritorio gráfico y los móviles lo nombran igual (ADR-0032). *Propuesta* para el modelo de casos de uso: describir al User sin la interfaz ni la plataforma.
 - Las **fuentes de modelos** y el **proveedor de procesamiento elegido por el Usuario** aparecen en precondiciones de UC-33 a UC-39 sin ser actores. Si se elevan a actores secundarios lo decide el modelo de casos de uso; aquí se registran como servicios externos del contexto.
+- **Bibliotecas integradas (1.4.3, §106).** Una biblioteca que ehangor integra es un componente externo (dependencia), no un actor, aunque ehangor no responda de ella (:ref:`contexto, §1 <analysis-system-context-1-frontera>`): la librería de extracción hoy (§3) y, si se eligieran, un reproductor usado como biblioteca o un motor de inferencia local (:doc:`reproducción multimedia </knowledge-base/research/multimedia-playback-analysis>`, alternativa C). La aplicación externa con la que el User abre un resultado (UC-25 A7, ausente) recibe un archivo a través del sistema operativo y no participa en el comportamiento del caso de uso; *propuesta* para el modelo de casos de uso: no modelarla como actor salvo que una alternativa (por ejemplo, un canal de control del reproductor) le dé interacción propia.
+- **Agentes de desarrollo (1.4.3, §106).** Ningún caso de uso aceptado o candidato tiene un agente de inteligencia artificial como actor. Los agentes pertenecen al modelo del desarrollo (§2, §3.1); el proveedor de procesamiento que elige el Usuario es un servicio externo del producto, no un agente.

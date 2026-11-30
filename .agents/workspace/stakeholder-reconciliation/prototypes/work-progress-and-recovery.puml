@@ -1,0 +1,36 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Monospaced
+skinparam rectangleBorderColor #555555
+skinparam rectangleBackgroundColor #FFFFFF
+skinparam legendBackgroundColor #F4F4F4
+title Prototipo de baja fidelidad: progreso, continuidad y dispositivo limitado (ES-18, ES-19)
+
+rectangle WORK [
+**Trabajo pedido**                                   Este dispositivo: teléfono
+----
+|= Contenido |= Operación |= Estado |= Acción |
+| Conferencia 4 | Transcribir | 62 %; interrumpida al cerrar, continuará desde lo hecho | [Pausar] |
+| Conferencia 5 | Obtener | esperando conexión; no gasta intentos | [Cancelar] |
+| Conferencia 6 | Traducir | pedida a «Equipo de escritorio»: no disponible, aplazada | [Ver] |
+| Conferencia 7 | Generar voz | no admitida en este dispositivo | [Pedir a otro equipo] [Cancelar] |
+| Conferencia 3 | Traducir | terminada | [Abrir] |
+]
+
+rectangle AVAIL [
+**Disponible sin procesar**
+----
+Conferencia 1 a 3: transcripción, traducción y subtítulos ya existen;
+se pueden consultar sin modelos instalados en este dispositivo.
+[Consultar]
+]
+
+WORK -[hidden]down- AVAIL
+
+legend bottom
+Escenario e hipótesis de interacción (instrucción 1.4.3, §55 y §120; 1.4.1, §4, pasos 18 a 20;
+procesos, ES-10). No es una interfaz aprobada ni resultado de una prueba con usuarios.
+Ninguna operación se degrada a otra modalidad sin avisar.
+Cubre: progreso, recuperación, continuidad entre dispositivos, dispositivos limitados.
+endlegend
+@enduml

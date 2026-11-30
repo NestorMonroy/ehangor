@@ -358,7 +358,7 @@ Complementa las seis nociones de :ref:`actores, §3 <analysis-actors-3-interesad
      - Operaciones del entorno y mecanismos de ``tools/``
    * - Model
      - Recurso de inferencia utilizado por el agente
-     - No se nombra como autor en documentos, código ni commits (:doc:`vocabulario </architecture/00-vocabulary>`)
+     - No se nombra como autor en documentos, código ni commits (:doc:`vocabulario </architecture/design-vocabulary>`)
    * - Approval Authority
      - Autoridad facultada para aprobar una decisión
      - El Responsable para las decisiones reservadas; el coordinador solo integra y verifica dentro de la delegación de la instrucción
@@ -452,7 +452,7 @@ Un *Agent Role* es una responsabilidad persistente; una asignación es una activ
 
 **Reconciliación.** Los roles de proyecto (gobierno, §2; ADR-0023; caso de desarrollo, §5) no cambian: el catálogo los subdivide para delegar, no los sustituye, y nada de lo reservado al Responsable (gestión del producto, dirección del proyecto, aceptación) es un *Agent Role*. Los seis roles operativos del §4 quedan absorbidos según la columna correspondiente. No se crearon roles para el Evaluador en Windows (persona) ni para la integración (es del Coordinator).
 
-**Backend, Core y Server (§66).** El candidato «Backend» se establece como **Core Engineering**: en el :doc:`vocabulario </architecture/00-vocabulary>` «backend» ya designa el backend de un runtime de inferencia, y :doc:`ADR-0032 </architecture/decisions/adr-0032-reusable-engine-and-platform-capabilities>` rechaza por ahora el cliente-servidor y fija un motor independiente de la interfaz. *Core* es el comportamiento interno del producto, con independencia de dónde se ejecute; *Backend*, la parte servidora de una topología cliente-servidor (inexistente) o el backend de inferencia; *Server*, una topología candidata que decide la arquitectura y aprueba el Responsable. El nombre del rol no impone topología; si una topología con servidor se aprobara, se evaluaría un rol distinto.
+**Backend, Core y Server (§66).** El candidato «Backend» se establece como **Core Engineering**: en el :doc:`vocabulario </architecture/design-vocabulary>` «backend» ya designa el backend de un runtime de inferencia, y :doc:`ADR-0032 </architecture/decisions/adr-0032-reusable-engine-and-platform-capabilities>` rechaza por ahora el cliente-servidor y fija un motor independiente de la interfaz. *Core* es el comportamiento interno del producto, con independencia de dónde se ejecute; *Backend*, la parte servidora de una topología cliente-servidor (inexistente) o el backend de inferencia; *Server*, una topología candidata que decide la arquitectura y aprueba el Responsable. El nombre del rol no impone topología; si una topología con servidor se aprobara, se evaluaría un rol distinto.
 
 **Restricciones específicas (§61 a §71)** en cada contrato: Coordinator no aprueba decisiones reservadas; Business Analysis no deriva necesidades solo de la implementación; Domain Analysis no empieza por tablas, clases, esquemas ni APIs; Requirements no adapta requisitos al código; UI/UX no elige *framework* ni presenta una propuesta como interfaz aprobada; Core Engineering no impone topología; Architecture no fija la arquitectura objetivo definitiva; QA no modifica criterios y mantiene independencia; DevOps no elige cadenas de construcción móvil; Research y Knowledge Management no crean una segunda autoridad (pueden combinarse si no comprometen la verificación); Security, AI/ML y Multimedia no introducen mecanismos por su especialización.
 
@@ -532,7 +532,7 @@ Una *Skill* es un procedimiento reutilizable; un *Agent Role*, una responsabilid
      - Quién aprueba
      - Gobierno, §2
 
-Una sesión puede terminar y otra asumir la misma asignación. ``task_id`` es el nombre de campo del §76: identifica una actividad delegada y no es una tarea ``Tnn`` de un slice (:doc:`vocabulario </architecture/00-vocabulary>`). El ``task_id`` no depende del nombre del agente ni es un ordinal de tablero ni lleva la versión de la instrucción (que es procedencia, en el manifiesto).
+Una sesión puede terminar y otra asumir la misma asignación. ``task_id`` es el nombre de campo del §76: identifica una actividad delegada y no es una tarea ``Tnn`` de un slice (:doc:`vocabulario </architecture/design-vocabulary>`). El ``task_id`` no depende del nombre del agente ni es un ordinal de tablero ni lleva la versión de la instrucción (que es procedencia, en el manifiesto).
 
 **Autoridad y permisos (§78).** Los agentes investigan, proponen, ejecutan y verifican dentro del alcance delegado. No inventan aprobaciones, no aprueban cambios de alcance, no declaran validada una hipótesis sin evidencia, no modifican políticas reservadas, no cambian criterios para obtener un veredicto favorable ni reinterpretan una restricción como autorización. Autonomía operativa, no estratégica.
 
