@@ -5,7 +5,7 @@ Modelo conceptual del dominio
 =============================
 
 :Responsabilidad: los conceptos del dominio de ehangor —qué representan, qué responsabilidad tienen, cómo se relacionan, qué los restringe y qué necesidades explican—, sin atributos técnicos, tipos, tablas ni clases de implementación. El significado de cada término lo fija el :ref:`diccionario del dominio <analysis-domain-dictionary>`; los cambios de estado, los :ref:`modelos de comportamiento <analysis-behavior-models>`.
-:Estado: nuevo en la instrucción ehangor 1.0.0 (§42); **reconstruido en la 1.4.0** (§75 a §87) con la técnica de modelado de conceptos (BABOK v3, 10.11) a partir de la visión 2.0, las necesidades, los procesos, las capacidades, las reglas, los casos de uso, el producto actual y las referencias. Cada concepto tiene contrato y estado de cualificación; los candidatos de la 1.4.0 (§77) se evalúan uno a uno; el diagrama Mermaid se sustituye por tres vistas en PlantUML. Nada de lo nuevo está aprobado: los conceptos cualificados lo están por la evidencia que citan, no por una decisión del Responsable sobre este modelo. **Revisado en la 1.4.1** (§111 a §116 y dimensión conceptual del §42) con los análisis de :doc:`VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>`, :doc:`reproducción multimedia </knowledge-base/research/multimedia-playback-analysis>`, :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>` y :doc:`cualificación de inferencia </knowledge-base/research/inference-qualification-analysis>`, los hallazgos aún no integrados de inferencia en dispositivo, multiplataforma y análisis funcional, y el código de ``ehangor/`` en ``c933494``: se evalúan los 33 candidatos del §112 y los 15 productos del §42 (§2.5 a §2.10), se añaden tres conceptos candidatos (DC-26 a DC-28), seis relaciones y tres invariantes candidatas, y las preguntas Q9 a Q17; ningún concepto existente se elimina y ninguna pregunta Q1 a Q8 se da por resuelta (§10). **Revisado en la 1.4.2** (§127 a §132 y faceta funcional del §85 y el §86): segmentaciones con y sin identidad, criterio entre revisión, versión de modelo y nueva ejecución, perspectiva del destino de ejecución, evidencia de la entidad ``Task`` de SmolChat-Android frente a *Workflow* y *Attempt* (§2.11 a §2.15), preparación de Q9 a Q17, nueva Q18 y síntesis para D141-08 (§9.1, §9.2); ningún concepto, relación ni invariante nuevos; Q11 y Q13 resueltas solo en parte por decisiones vigentes (§11).
+:Estado: nuevo en la instrucción ehangor 1.0.0 (§42); **reconstruido en la 1.4.0** (§75 a §87) con la técnica de modelado de conceptos (BABOK v3, 10.11) a partir de la visión 2.0, las necesidades, los procesos, las capacidades, las reglas, los casos de uso, el producto actual y las referencias. Cada concepto tiene contrato y estado de cualificación; los candidatos de la 1.4.0 (§77) se evalúan uno a uno; el diagrama Mermaid se sustituye por tres vistas en PlantUML. Nada de lo nuevo está aprobado: los conceptos cualificados lo están por la evidencia que citan, no por una decisión del Responsable sobre este modelo. **Revisado en la 1.4.1** (§111 a §116 y dimensión conceptual del §42) con los análisis de :doc:`VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>`, :doc:`reproducción multimedia </knowledge-base/research/multimedia-playback-analysis>`, :doc:`aplicaciones de IA local </knowledge-base/research/local-ai-applications-analysis>` y :doc:`cualificación de inferencia </knowledge-base/research/inference-qualification-analysis>`, los hallazgos aún no integrados de inferencia en dispositivo, multiplataforma y análisis funcional, y el código de ``ehangor/`` en ``c933494``: se evalúan los 33 candidatos del §112 y los 15 productos del §42 (§2.5 a §2.10), se añaden tres conceptos candidatos (DC-26 a DC-28), seis relaciones y tres invariantes candidatas, y las preguntas Q9 a Q17; ningún concepto existente se elimina y ninguna pregunta Q1 a Q8 se da por resuelta (§10). **Revisado en la 1.4.2** (§127 a §132 y faceta funcional del §85 y el §86): segmentaciones con y sin identidad, criterio entre revisión, versión de modelo y nueva ejecución, perspectiva del destino de ejecución, evidencia de la entidad ``Task`` de SmolChat-Android frente a *Workflow* y *Attempt* (§2.11 a §2.15), preparación de Q9 a Q17, nueva Q18 y síntesis para D141-08 (§9.1, §9.2); ningún concepto, relación ni invariante nuevos; Q11 y Q13 resueltas solo en parte por decisiones vigentes (§11). **Revisado en la 1.4.3** (Parte XIX, §101 a §104, §107, §116 a §119 y §123; §12): población verificada, perspectiva de siete valores de los conceptos del §158, contraste de conceptos con tecnologías (formulaciones T-01 a T-05), proyecto, colección y biblioteca como entidad o proyección, productos de información con importación, escenario de revisión de un segmento, estados por perspectiva y Q1 a Q18 con restricciones fundamentadas; nueva Q19; ningún concepto, relación ni invariante nuevos ni cambiados de estado.
 
 ----
 
@@ -2331,7 +2331,7 @@ Código de ``ehangor/`` en ``0f844b6``, leído sin modificarlo (§85). Las difer
 9. Decisiones pendientes
 ------------------------
 
-Preguntas para el Responsable; hasta la 1.4.1 ninguna se resolvía aquí. En la 1.4.2 se resuelven **en parte** Q11 y Q13, solo en lo que ya sostienen decisiones vigentes (§9.1) —BR-55, aprobada en su orientación, y el paso 1 de UC-33 a UC-35—; la extensión de BR-53 a revisiones y la inclusión de un proveedor configurado son inferencias por decidir. Se añade Q18.
+Preguntas para el Responsable; hasta la 1.4.1 ninguna se resolvía aquí. En la 1.4.2 se resuelven **en parte** Q11 y Q13, solo en lo que ya sostienen decisiones vigentes (§9.1) —BR-55, aprobada en su orientación, y el paso 1 de UC-33 a UC-35—; la extensión de BR-53 a revisiones y la inclusión de un proveedor configurado son inferencias por decidir. Se añade Q18. La 1.4.3 añade Q19 y restringe Q9, Q11 y Q13 sin responderlas (§12.10).
 
 .. list-table::
    :header-rows: 1
@@ -2413,6 +2413,10 @@ Preguntas para el Responsable; hasta la 1.4.1 ninguna se resolvía aquí. En la 
      - ¿Un reproceso o una regeneración parcial que cambia un atributo de la especificación (otro modelo en UC-33 A7, otra voz en UC-37 A4 o UC-38 A3) crea una revisión del mismo resultado, con la especificación registrada por segmento, o un resultado distinto que coexiste con el anterior (IN-15)?
      - Revisión (DC-27), Segmento (DC-26), Resultado derivado; BR-55 (1)
      - Revisión: procedencia por segmento y precisión de BR-55 (1). Resultado distinto: esos flujos crean otro resultado reutilizando lo válido (1.4.2, §2.13)
+   * - Q19
+     - ¿Una corrección de una transcripción que une o divide segmentos, o que mueve sus límites, conserva la identidad de los segmentos afectados (y su correspondencia con los de las traducciones y subtítulos derivados) o crea segmentos nuevos que sustituyen a los anteriores en la nueva revisión? (1.4.3, §12.8)
+     - Segmento (DC-26), Revisión (DC-27); RC-35, RC-36
+     - Conservar: la correspondencia con los derivados se mantiene para la parte que conserva la identidad. Crear nuevos: la correspondencia con la revisión anterior se registra aparte. No admitir: la transcripción solo corrige texto y tiempos (UC-33 A6)
 
 **Revisión de Q1 a Q8 en la 1.4.1.** Ninguna se resuelve: todas piden una decisión del Responsable y la evidencia nueva solo las informa.
 
@@ -3049,3 +3053,679 @@ La 1.4.2 (§127 a §132) precisa contratos y prepara decisiones; no hace crecer 
      - 4
      - 4
      - Sin cambio: la precisión de DC-26 a DC-28 no altera ningún diagrama
+
+.. _analysis-domain-model-12-reconciliacion-de-la-1-4-3:
+
+12. Reconciliación de la 1.4.3: dominio con independencia tecnológica
+---------------------------------------------------------------------
+
+Instrucción ehangor 1.4.3, Parte XIX (§157 a §164), §101 a §104, §107, §116 a §119 y §123. La 1.4.3 no hace crecer el modelo por cuota (§157, §116): verifica la población, precisa la perspectiva de los conceptos del §158, contrasta conceptos con tecnologías, reexamina organización, trabajo y productos de información, recorre el escenario de revisión de un segmento y las perspectivas de estado, y revisa Q1 a Q18. **Ningún concepto cambia de estado, no se añade ningún concepto, relación ni invariante, y ninguna pregunta se da por resuelta.** Se añade una pregunta (Q19) que nace del escenario del §164. Etiquetas de evidencia de la :doc:`coordinación de agentes </project-management/agent-coordination>`: *Inspeccionado* (autoridad y apartado citados), *inferencia del análisis* (marcada).
+
+.. _analysis-domain-model-121-poblacion-verificada:
+
+12.1 Población verificada (§157)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Recuento sobre el texto de este documento en la rama de la 1.4.3 (filas de las tablas del §2.1, §5, §6 y §9; Inspeccionado).
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Población (§157)
+     - Valor reportado
+     - Valor verificado
+     - Observación
+   * - Conceptos con contrato
+     - 28
+     - 28 (DC-01 a DC-28: 20 cualificados, 8 candidatos)
+     - Coincide; además 3 pendientes sin contrato (historial, medio local, anotación)
+   * - Relaciones
+     - 39
+     - 39 (RC-01 a RC-40 sin RC-31: 18 conocidas, 9 inferidas, 12 candidatas)
+     - Coincide; RC-31 no se asigna por depender de D-27 y Q8 (§5)
+   * - Cardinalidades pendientes
+     - 10
+     - 10 relaciones con un extremo o un aspecto pendiente
+     - Coincide con la definición del §5 («tienen una cardinalidad o un extremo pendiente»): nueve tienen pendiente una multiplicidad (RC-09, RC-10, RC-24, RC-25, RC-28, RC-29, RC-33, RC-34, RC-36) y RC-30 tiene pendiente **cómo** condiciona (su cardinalidad es «—»). Quien cuente solo multiplicidades obtendrá 9
+   * - Invariantes
+     - 16
+     - 16 (IN-01 a IN-16; IN-14 a IN-16 candidatas)
+     - Coincide
+   * - Preguntas
+     - Q1 a Q18
+     - 18 al empezar la 1.4.3 (Q11 y Q13 resueltas en parte)
+     - Coincide; el texto efectivo de cada una se comprueba en el §12.10. La 1.4.3 añade Q19 (§12.8)
+   * - Ambigüedades
+     - —
+     - 19 (A-01 a A-19; 3 abiertas: A-04, A-05, A-13)
+     - Sin cambio
+   * - Modelos de estados
+     - —
+     - 4 con diagrama (job, resultado, pausa de la cola, acceso comercial); el inventario del :ref:`comportamiento, §1.8 <analysis-behavior-models-1-modelos-de-estados>` lista además el ciclo ampliado y la suscripción sin diagrama
+     - Sin cambio (§12.9)
+
+**La población no se considera cerrada** (§157): Q1 a Q19 y los candidatos DC-21 a DC-28 siguen pendientes de decisión.
+
+.. _analysis-domain-model-122-perspectiva-de-los-conceptos:
+
+12.2 Perspectiva de los conceptos prioritarios (§158, §161)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El §2.5 clasificó la perspectiva con tres valores (*D*, *S*, *Q*). El §158 pide siete: **negocio** (lo que condiciona el modelo de negocio o comercial), **dominio** (lo que el Usuario nombra al pedir, consultar o reutilizar), **operativo** (lo que el Usuario observa o decide al operar el trabajo, sin ser entidad del dominio), **análisis** (forma de representar el dominio sin concepto propio), **diseño**, **implementación** e **infraestructura**. La tabla no cambia ninguna disposición: añade la perspectiva principal y la pertinencia en otra perspectiva, porque un concepto descartado como entidad del dominio puede seguir siendo pertinente en otra (§161). La asignación es inferencia del análisis a partir de las evidencias del §2.5.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Concepto (§158)
+     - Disposición vigente (§2.5)
+     - Perspectiva principal
+     - Pertinente también en
+     - Precisión de la 1.4.3
+   * - Media
+     - Cualificado (DC-01)
+     - Dominio
+     - —
+     - Definición ligada a la obtención (§12.3, T-01)
+   * - Audio Track
+     - Representación y especialización
+     - Dominio (pista producida)
+     - Implementación (flujo de un contenedor)
+     - —
+   * - Subtitle Track
+     - Especialización y representación
+     - Dominio
+     - Implementación (formato y contenedor)
+     - —
+   * - Language, Timestamp, Speaker, Model Revision
+     - Atributos
+     - Dominio
+     - —
+     - —
+   * - Chapter
+     - Atributo o parte
+     - Dominio
+     - —
+     - —
+   * - Transcript, Translation, Generated Speech
+     - Especializaciones de DC-11
+     - Dominio
+     - —
+     - Ninguna definición nombra el motor que las produce (§12.3)
+   * - Segment
+     - Candidato (DC-26)
+     - Dominio (segmentos de resultados publicados)
+     - Operativo e implementación (fragmentos y ventanas de una ejecución, A-17)
+     - Escenario del §164 en el §12.8
+   * - Voice
+     - Candidato (DC-24)
+     - Dominio
+     - —
+     - —
+   * - Voice Reference
+     - Descartado
+     - Dominio, **excluido del alcance** por la visión (§9)
+     - Negocio y legal (consentimiento, derechos, restricciones de uso), si el Responsable revisara la exclusión (D141-05)
+     - El motivo del descarte no es que no sea del dominio, sino la exclusión aprobada de la clonación (§2.5: «fuera del dominio por la visión»). Se precisa el motivo; el estado no cambia
+   * - Project
+     - Proyecto general descartado; DC-22 candidato
+     - Dominio (DC-22)
+     - Diseño de interfaz (agrupación visual), si un producto la muestra
+     - §12.4
+   * - Collection
+     - Cualificado con alcance limitado (DC-17)
+     - Dominio
+     - —
+     - §12.4
+   * - Library
+     - Descartado
+     - Diseño (proyección o vista de consulta)
+     - Operativo (consultar todo lo obtenido y producido)
+     - El fundamento del descarte es que no añade responsabilidad a Resultado, Contenido y la consulta (§2.4), no que VidBee use otro mecanismo (§160); §12.4
+   * - Job
+     - Cualificado (DC-08)
+     - Dominio
+     - Operativo (estado, intentos)
+     - §12.5
+   * - Execution
+     - Candidato (DC-21)
+     - Dominio y diseño (D/S)
+     - Operativo (condiciones de cada realización)
+     - §12.5
+   * - Attempt
+     - Descartado; propiedad del job
+     - Operativo (contador de reintentos pedidos por el Usuario, BR-15)
+     - —
+     - Pertinente como dato operativo visible, no como entidad (§161)
+   * - Workflow
+     - Descartado
+     - Diseño (orquestación interna de una operación compuesta, §2.9)
+     - Dominio solo con la alternativa (d) de Q12
+     - §12.5
+   * - Result, Revision
+     - Cualificado (DC-10); candidato (DC-27)
+     - Dominio
+     - —
+     - §12.8
+   * - Provenance
+     - Representación por relaciones
+     - Análisis
+     - —
+     - —
+   * - Model
+     - Cualificado (DC-18)
+     - Dominio
+     - Infraestructura (archivos, residencia)
+     - La identidad no depende del formato de pesos (§12.3)
+   * - Qualification
+     - Descartado
+     - Análisis de la solución (calidad del producto)
+     - Operativo (lo que el Usuario ve como compatibilidad, UC-39)
+     - Los grados de evidencia (compatible, instalado, ejecutable, verificado, cualificado, recomendado) son de una unidad de cualificación, no estados de DC-18 (§12.9; D141-07)
+   * - Runtime
+     - Descartado
+     - Implementación
+     - Infraestructura
+     - —
+   * - Device
+     - Descartado
+     - Infraestructura
+     - Operativo (a través de DC-28: dónde se procesa)
+     - —
+   * - Execution Target
+     - Candidato (DC-28)
+     - Dominio (frontera de control)
+     - Operativo (elección por operación)
+     - Ninguna modalidad obligatoria (§173 de la instrucción; plan de continuidad, §16.1)
+   * - Hardware Capability
+     - Descartado
+     - Infraestructura
+     - Operativo (admisión, Q14)
+     - —
+   * - Resource Availability
+     - Descartado como concepto
+     - Operativo (condición calculada de admisión, BR-46)
+     - Infraestructura
+     - Su efecto en el job sigue en Q14
+
+**Resultado:** ningún concepto pasa a cualificado ni a descartado; se precisa el motivo del descarte de *Voice Reference* (exclusión de alcance, no ajenidad al dominio) y se registra la pertinencia operativa de *Attempt*, *Library*, *Resource Availability* y *Qualification*.
+
+.. _analysis-domain-model-123-conceptos-frente-a-tecnologias:
+
+12.3 Conceptos frente a tecnologías (§101)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Contraste de los siete pares del §101** con el modelo y el :ref:`diccionario <analysis-domain-dictionary>` (búsqueda de los nombres de las tecnologías y lectura de las definiciones; Inspeccionado).
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Concepto
+     - Tecnología que no lo define
+     - Resultado en el modelo y el diccionario
+   * - Transcripción
+     - Whisper
+     - Conforme: ningún contrato ni definición nombra un motor. La definición del diccionario exige «marcas de tiempo» y «obtenido del audio» (DV-16, abierta), que no es tecnología sino un límite de alcance
+   * - Traducción
+     - Qwen
+     - Conforme
+   * - Contenido multimedia
+     - FFmpeg
+     - Conforme en cuanto a FFmpeg. **Hallazgo T-01:** la identidad del contenido se define con el término «extractor», que es vocabulario de yt-dlp (fila siguiente)
+   * - Adquisición
+     - yt-dlp
+     - **No conforme en la identidad:** DC-01 («``media key``: extractor + identificador del sitio»), DC-02 («el extractor que acepta la URL o, sin él, el host») y la entrada «Identidad del contenido» del diccionario usan «extractor», la unidad con que yt-dlp reconoce un sitio (DC-02, columna de implementación: ``extractor_key``). A-04 ya registra la consecuencia (agrupación de extractores de un mismo servicio)
+   * - Proyecto
+     - SQLite
+     - Conforme: DC-22 no menciona persistencia. DC-20 Instalación usa «su carpeta de estado» como identidad (inferida) y «sus reclamaciones», que son mecanismos (T-03)
+   * - Reproducción
+     - VLC
+     - Conforme: vlc-android y vlc-ios solo aparecen como evidencia (Q17)
+   * - Modelo
+     - GGUF
+     - Conforme: DC-18 define pesos y configuración con licencia; los formatos de pesos son técnicos (diccionario, §1.1)
+
+**Formulaciones que atan un concepto a su realización histórica** (detección; no se corrigen aquí porque cambiarían definiciones aprobadas o contratos cualificados).
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Id
+     - Formulación y ubicación
+     - Realización a la que ata
+     - Efecto
+     - Transición propuesta (para el Responsable; §168 de la instrucción)
+   * - T-01
+     - Identidad del contenido y del sitio por «extractor» (DC-01, DC-02; diccionario, §3)
+     - yt-dlp
+     - Una fuente que no se obtenga con ese componente, o un medio local (Q5), no tiene identidad definible
+     - Clarificación: «servicio que publica el contenido y el identificador que ese servicio le asigna», con el extractor como realización. Cambio semántico si se extiende a contenidos sin sitio (depende de Q5 y Q9)
+   * - T-02
+     - Contenido como obra «publicada por un sitio» (DC-01; diccionario, §3); Resultado como lo que «un job produce» (DC-10; BR-29)
+     - Obtención desde un sitio y trabajo en cola
+     - Lo importado o local queda fuera de la definición (Q5, Q9; §12.6)
+     - Ninguna mientras Q5 y Q9 no se decidan; ya registrado como DV-04 y Q9. Se cita aquí porque el §101 separa Contenido de Adquisición
+   * - T-03
+     - Propiedad de un resultado por «reclamación» y «sigue en su ruta» (IN-04; diccionario, «Propiedad de un resultado»); Instalación «con sus reclamaciones» e identidad por «carpeta de estado» (DC-20)
+     - Mecanismo de reclamación de archivos (ADR-0030) y almacenamiento en carpetas
+     - La invariante y la definición nombran el mecanismo que el §8 declara «no concepto del dominio»
+     - Clarificación: «el job registró el resultado y conserva la evidencia de haberlo escrito en esa ubicación»; el mecanismo, en el diseño
+   * - T-04
+     - Restricciones de DC-09 y del diccionario con el comando ``run`` y ``Ctrl+C`` («``run`` nunca cambia la pausa»; «cancelar / detener / interrumpir»)
+     - Interfaz de línea de comandos
+     - La regla del dominio queda redactada para una sola interfaz (ADR-0032: una lógica, varias interfaces)
+     - Corrección editorial: «la sesión de ejecución de la cola»; ya agrupado en BRF-02 para las reglas
+   * - T-05
+     - Ejemplos y contraejemplos de DC-10 (``info.json``, ``.part``)
+     - Artefactos de yt-dlp
+     - Solo ejemplos; no definen
+     - Corrección editorial opcional (metadatos; archivo parcial)
+
+DV-09 del diccionario afirma que «el diccionario define sin la tecnología»; T-01, T-03 y T-04 muestran que tres entradas del §3 del diccionario aún no lo cumplen. Se registran como DV-18 en el :ref:`diccionario, §6 <analysis-domain-dictionary-6-coherencia-y-divergencias>`.
+
+.. _analysis-domain-model-124-proyecto-coleccion-y-biblioteca:
+
+12.4 Proyecto, colección y biblioteca (§160, §104)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Entidad del dominio frente a proyección de interfaz.** Una entidad tiene identidad propia, la crea o la cambia una acción del Usuario y sobrevive a la vista que la muestra; una proyección se calcula a partir de otras entidades y desaparece sin pérdida si se deja de mostrar (criterio del análisis, inferencia a partir de BABOK v3, 10.11, y del §104 de la instrucción).
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Dimensión (§160)
+     - Colección (DC-17)
+     - Proyecto de procesamiento (DC-22, candidato)
+     - Biblioteca
+   * - Naturaleza
+     - Entidad: la crea el Usuario con nombre y orden (UC-40, pasos 1 a 3, aceptados)
+     - Entidad candidata: contexto persistente que se continúa (UC-42, candidato)
+     - Proyección: «ver todo lo obtenido y producido» se calcula desde Resultado y Contenido (§2.3)
+   * - Organización y agrupación
+     - Por un criterio del Usuario (tema, curso)
+     - Por un procesamiento que se continúa, no por tema
+     - Ninguna propia
+   * - Referencia y pertenencia
+     - Referencia, no contiene (UC-40, postcondición; IN-07); pertenencia múltiple pendiente (Q1)
+     - Referencia entradas y resultados (RC-25, pendiente)
+     - —
+   * - Identidad
+     - Nombre único (UC-40 E1, propuesto); identidad propia pendiente
+     - Propia; nueva al importar (UC-42 A2, candidato)
+     - Ninguna (no hay nada que identificar)
+   * - Propiedad
+     - No da propiedad sobre lo referenciado (IN-04: solo el job es propietario)
+     - Igual (inferencia)
+     - —
+   * - Reutilización
+     - Un elemento puede estar en varias colecciones si Q1 se responde «sí»
+     - Un proyecto puede referenciar resultados que otros reutilizan (BR-55 (4))
+     - —
+   * - Eliminación
+     - **Eliminar la colección elimina sus referencias y nada más** (UC-40 A6, propuesto; criterio de aceptación 1: «no toca ningún archivo»; IN-07). Coincide con el ejemplo del §104
+     - Igual (UC-42, criterio 1, candidato; IN-07)
+     - No aplica
+   * - Navegación
+     - Consulta con el estado de cada elemento (UC-40, paso 4)
+     - Continuar el procesamiento (UC-42)
+     - Toda la navegación es suya: es una vista
+   * - Relaciones múltiples
+     - Sin relación directa con el proyecto (§2.7)
+     - Sin relación directa con la colección (§2.7)
+     - —
+
+**Disposición.** *Project* no se descarta por lo que haga una referencia (§160): el proyecto general sigue descartado porque ninguna necesidad, regla ni caso de uso pide una agrupación orientada a objetivos (§2.2, E4), y DC-22 sigue candidato por UC-42. *Library* sigue descartada como entidad porque no añade responsabilidad (§2.4); la cita de VidBee del §2.2 es contraste, no fundamento. Que una interfaz futura presente una «biblioteca» o una agrupación visual llamada «proyecto» es diseño de interfaz y no exige una entidad (inferencia del análisis; §123: no convertir la interfaz en dominio).
+
+.. _analysis-domain-model-125-trabajo-ejecucion-intento-y-workflow:
+
+12.5 Actividad, trabajo, ejecución, intento y workflow (§161)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Noción (§161)
+     - En el modelo
+     - Autoridad que lo sostiene (no la cola)
+     - Perspectiva
+   * - Actividad solicitada
+     - Petición (DC-06)
+     - BR-32, BR-55 (1)
+     - Dominio
+   * - Trabajo
+     - Job (DC-08)
+     - BR-14, BR-15, BR-19, BR-47; UC-33 («job de transcripción»)
+     - Dominio
+   * - Ejecución
+     - DC-21 (candidato): condiciones de cada realización
+     - BR-55 (2)
+     - Dominio y diseño
+   * - Intento
+     - Propiedad *intentos* del job
+     - BR-15
+     - Operativo
+   * - Operación interna
+     - Etapas de una operación compuesta (extraer, transcribir, traducir, sintetizar, mezclar): diseño (§2.9)
+     - Diseño, §18.3
+     - Diseño
+   * - Perfil reutilizable
+     - Perfil de descarga (DC-14); perfil de procesamiento (propuesto, UC-18 A10)
+     - BR-33, D-19
+     - Dominio
+   * - Workflow
+     - Descartado; solo la alternativa (d) de Q12 lo reabriría
+     - Ninguna necesidad registrada (§2.9, §2.15)
+     - Diseño (orquestación) o dominio (si Q12 (d))
+   * - Resultado
+     - DC-10, DC-11
+     - BR-29, BR-55
+     - Dominio
+
+**La cola no es la autoridad única** (§161): cada noción se apoya en reglas y casos de uso; el código (``ehangor/jobs/job.py``) se usó en el §2.8 solo como corroboración. La única que depende en parte de la lectura del código es la ejecución en la obtención (Q6), y por eso Q6 sigue abierta. La definición de Job como «trabajo persistido **en la cola**» nombra un concepto del dominio (DC-09, BR-10), no una tecnología.
+
+.. _analysis-domain-model-126-productos-de-informacion-e-importacion:
+
+12.6 Productos de información e importación (§162)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Dimensión (§162)
+     - Representación vigente
+     - Suficiencia
+   * - Independencia
+     - Cada producto es un resultado con identidad propia; la transcripción no depende del doblaje (§4.23; VBP-01)
+     - Suficiente
+   * - Identidad
+     - Job más clave del resultado (DC-10); revisión dentro del resultado (DC-27)
+     - **Insuficiente** para lo importado sin job (Q9, Q5) y entre instalaciones (Q15)
+   * - Revisiones
+     - DC-27, RC-37 (candidatos)
+     - Candidata; retención pendiente (Q11)
+   * - Procedencia
+     - RC-11, RC-16, RC-19, RC-38 y el origen (generado, obtenido, importado, revisado)
+     - Suficiente con los candidatos; el modelo efectivo de un resultado forma parte de ella (§2.10)
+   * - Relaciones
+     - Derivación (RC-19, RC-38); correspondencia de segmentos (RC-36, pendiente)
+     - Candidata
+   * - Integridad
+     - BR-55 (3) para el contenido de un resultado; IN-05 para la correspondencia con su procedencia
+     - Suficiente en el nivel del resultado; en el nivel del segmento depende de RC-36 (§12.8). La correspondencia entre cada entrada y su resultado en un procesamiento por lotes (hallazgo SR-12) es responsabilidad de IN-05 cualquiera que sea el componente (inferencia del análisis)
+   * - Exportación
+     - Copia que no es resultado (BR-52)
+     - Suficiente
+   * - Reutilización
+     - BR-55 (4)
+     - Suficiente (aprobada en su orientación)
+   * - Validez
+     - IN-14: un derivado de una revisión superada deja de ser reutilizable para la nueva sin borrarse
+     - Candidata; distingue vigencia de existencia (§12.8)
+   * - Dependencias
+     - RC-19, RC-38
+     - Candidata
+
+**Importación de resultados existentes.** El modelo no exige que todo producto lo genere ehangor: el origen «importado» ya es valor de procedencia (§2.10) y UC-33 (importar transcripción, propuesto), UC-34 A3 y A6, UC-36 A1 y UC-38 A2 (propuestos) aportan entradas que el Usuario ya tiene. Lo que falta es la **identidad** de lo aportado (Q9, ligada a Q5). Tensión registrada: el :ref:`modelo de capacidades, §10 <analysis-capabilities-10-hallazgos>` dice que la importación de resultados no tiene necesidad registrada como capacidad; los flujos propuestos citados y R-48 (modalidades sin inferencia y resultado importado) muestran que sí hay escenarios, aunque ninguna necesidad la nombre. Propuesta para la autoridad de capacidades en los hallazgos de la actividad.
+
+.. _analysis-domain-model-127-procesos-del-usuario:
+
+12.7 Escenarios de procesos del usuario (§159)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Correspondencia de los escenarios del §159 con los conceptos vigentes. Son escenarios de análisis: **no tienen validación externa** y no se fabrica ninguna (U-01 a U-03).
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Escenario (§159)
+     - Conceptos que lo atienden
+     - Hueco o pregunta
+   * - Estudiar conferencias; organizar material educativo
+     - Colección (DC-17), resultados derivados, segmento con intervalo
+     - Q1 (pertenencia múltiple); procesar los elementos de una colección (trazabilidad, §13.4)
+   * - Consultar información técnica
+     - Búsqueda de un segmento de una revisión (capacidades, §15.3); traducción con propósito técnico
+     - Sin caso de uso de búsqueda (``F-06``); criterios de traducción técnica sin evidencia (D141-07, §190)
+   * - Consumir contenido en diferentes idiomas
+     - Pistas, subtítulos, medio multilingüe (§4.23)
+     - Modalidad de NEED-13 (D141-01); Q17
+   * - Recuperar una traducción; reutilizar resultados
+     - Reutilización (BR-55 (4)), procedencia
+     - Q15 entre instalaciones
+   * - Revisar una transcripción
+     - Revisión (DC-27), segmento (DC-26)
+     - Q11, Q18, Q19 (§12.8)
+   * - Continuar trabajos
+     - Job, recuperación (BR-19), resultados intermedios (DC-25), proyecto de procesamiento (DC-22, candidato)
+     - Q4
+   * - Acceder desde dispositivos limitados
+     - Destino de ejecución (DC-28), resultados existentes o importados
+     - Q9, Q13, Q15; ninguna modalidad de procesamiento es obligatoria (plan de continuidad, §16.1)
+
+.. _analysis-domain-model-128-revision-de-un-segmento:
+
+12.8 Revisión de un segmento: corrección de un término (§164)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Escenario.** El Usuario corrige un término mal reconocido en el texto de un segmento de una transcripción publicada, de la que ya derivan una traducción, unos subtítulos, un audio generado por segmentos y un índice de búsqueda. **Vigencia no es existencia** (§164): un resultado puede seguir existiendo sin ser vigente para la nueva revisión. No se diseña ningún mecanismo de invalidación ni de regeneración.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Elemento
+     - Consecuencia
+     - Fundamento
+     - ¿Existe? / ¿Vigente para la nueva revisión?
+     - Abierto
+   * - Identidad del segmento
+     - Se conserva: cambia el texto, no el segmento
+     - DC-26: identidad «estable entre revisiones» (candidata); UC-33 A6 (propuesto): se editan texto o marcas de tiempo
+     - Existe; es el mismo segmento en la nueva revisión
+     - Unir o dividir segmentos de una transcripción no tiene flujo ni regla (solo UC-36 A3 para subtítulos): **Q19**
+   * - Revisión anterior de la transcripción
+     - Se conserva sin modificar; la nueva pasa a ser la vigente
+     - UC-33 A6 («conserva la anterior»); IN-14; RC-37
+     - Existe; no vigente
+     - Retención (Q11)
+   * - Traducción
+     - Deriva de la revisión anterior (RC-38): no se modifica ni se borra; deja de ser reutilizable para la nueva revisión
+     - BR-55 (4) («ninguna modificación lo invalidó»); IN-14
+     - Existe; no vigente como derivada de la nueva revisión
+     - Si basta retraducir la unidad correspondiente (RC-36 uno a uno inferida; UC-38 A1 regenera «solo los segmentos afectados») y si eso es revisión o resultado nuevo (Q18); marcar o regenerar a petición (Q11)
+   * - Subtítulos
+     - Igual que la traducción; una línea puede cubrir varios segmentos (RC-36 de varios a varios, candidata)
+     - UC-36 A3; RC-36
+     - Existen; no vigentes para la nueva revisión
+     - Cardinalidad de RC-36 (pendiente)
+   * - Audio generado
+     - Sus fragmentos por segmento son resultados intermedios (DC-25); los de segmentos no afectados siguen siendo reutilizables si su especificación no cambió; el del segmento afectado solo cambia si cambia su texto de destino
+     - UC-37 A3 y A4; UC-38 A3 (propuestos); BR-55 (4)
+     - Existe; vigente solo lo no afectado (inferencia)
+     - Depende de la cadena transcripción → traducción → voz; Q18
+   * - Índices de búsqueda
+     - Técnicos: siguen a la revisión vigente; entre la corrección y la reindexación un índice puede devolver el segmento de la revisión superada
+     - §2.13 (fila «Reconstrucción de un índice»); SR-15: ninguna referencia liga el vector a la revisión de su entrada
+     - El índice no es un resultado del Usuario
+     - Que el resultado de una búsqueda sea «un segmento de una revisión» (capacidades, §15.3) está propuesto, no decidido
+   * - Referencias temporales
+     - No cambian si solo cambia el texto; si el Usuario corrige también el intervalo, cambian las de ese segmento y las de sus derivados temporizados
+     - IN-16; UC-33 A6
+     - Las marcas anteriores existen en la revisión anterior
+     - Q19 si la corrección cambia los límites
+   * - Resultados reutilizables
+     - Solo los que cumplen BR-55 (4) frente a la nueva revisión; nada se sustituye sin petición explícita (extensión de BR-53, interpretación por decidir)
+     - BR-55 (4); IN-14, IN-15; §9.1 (Q11)
+     - Lo no vigente sigue existiendo
+     - Q11
+
+**Divergencia terminológica.** UC-38 A1 (propuesto) dice que la corrección «invalida» los resultados posteriores de los segmentos afectados, y el vocabulario de diseño tiene *invalidated result* (técnico, diccionario §1). «Invalidar» no distingue si el resultado deja de existir o deja de ser vigente; IN-14 y el §164 de la instrucción exigen lo segundo. Registrada como DV-19 en el diccionario.
+
+**Q19 (nueva, 1.4.3).** ¿Una corrección de una transcripción que **une o divide** segmentos, o que mueve sus límites, conserva la identidad de los segmentos afectados (con su correspondencia con los segmentos de las traducciones y subtítulos derivados), o crea segmentos nuevos que sustituyen a los anteriores en la nueva revisión? *Conceptos:* DC-26, DC-27, RC-35, RC-36. *Evidencia:* UC-33 A6 solo edita texto o marcas de tiempo; UC-36 A3 une o divide líneas de subtítulos; DC-26 promete identidad estable entre revisiones sin decir qué ocurre al unir o dividir. *Alternativas:* (a) el segmento que se divide conserva su identidad en una de las partes y la otra es nueva; (b) unir o dividir crea segmentos nuevos y la correspondencia con la revisión anterior se registra; (c) no se admite unir ni dividir en la transcripción. *Sin recomendación:* no hay evidencia que discrimine; se deja al Responsable. *Relación:* condiciona RC-36 y la regeneración parcial de UC-38 A1.
+
+.. _analysis-domain-model-129-estados-por-perspectiva:
+
+12.9 Estados por perspectiva (§107)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Contraste de las siete perspectivas del §107 con las :ref:`dimensiones de estado <analysis-behavior-models-1-modelos-de-estados>` del modelo de comportamiento. Ni una sola máquina para todas ni una por perspectiva sin justificación: una perspectiva tiene modelo de estados solo si una regla o un caso de uso distingue condiciones que cambian lo que se puede hacer (comportamiento, §1.1).
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Perspectiva (§107)
+     - Representación vigente
+     - ¿Modelo de estados propio?
+     - Motivo
+   * - Actividad (proceso de negocio)
+     - «No se usa» (comportamiento, §1.2)
+     - No
+     - Una actividad de P1 a P6 no tiene estado fuera del job que la realiza
+   * - Trabajo
+     - Ciclo de vida del job (comportamiento, §1.3) y ciclo ampliado (análisis §13.13)
+     - Sí (vigente)
+     - BR-14
+   * - Resultado
+     - Ciclo de vida de un resultado (comportamiento, §1.4; BR-29)
+     - Sí (vigente, parcial)
+     - BR-29, BR-30
+   * - Revisión
+     - Vigente o superada es una **relación** (RC-37), no un estado (§2.5)
+     - No
+     - Ninguna regla distingue condiciones de una revisión además de ser o no la vigente; la vigencia de los derivados es relación con la revisión (IN-14)
+   * - Modelo de inferencia
+     - Solo «instalado» es condición del dominio (§4.18)
+     - No
+     - Compatible, ejecutable, verificado, cualificado y recomendado son grados de evidencia de una unidad de cualificación (modelo, runtime, hardware, configuración, actividad), no estados de DC-18 (D141-07; R-53: INSTALLED no equivale a VERIFIED ni a QUALIFIED)
+   * - Recurso de ejecución
+     - Residencia (``RESIDENT``) y disponibilidad: estado técnico interno (diccionario, §1.1; comportamiento, §1.2)
+     - No (en el dominio)
+     - Diseño de la admisión; su efecto en el job es Q14
+   * - Índice
+     - Técnico; sigue a la revisión vigente (§2.13)
+     - No (en el dominio)
+     - El índice no es un resultado del Usuario (§2.6)
+
+**Resultado:** ningún estado se reconcilia ni se añade; el modelo de comportamiento no cambia. Las filas de revisión, modelo, recurso e índice que faltan en la tabla de dimensiones del comportamiento (§1.2) se entregan como propuesta en los hallazgos de la actividad.
+
+.. _analysis-domain-model-1210-preguntas-q1-a-q19:
+
+12.10 Preguntas Q1 a Q19 (§163)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Formulación efectiva.** El texto de Q1 a Q18 de la tabla del §9 se comparó con el del §9.1 y con la síntesis del §9.2: coincide literalmente para Q9 a Q18 (Inspeccionado). D141-08 en el :ref:`plan de continuidad, §14.2 <project-management-continuity-plan-14-2-decisiones-del-responsable>` aún dice «Q9 a Q17»; el §15.1 ya incluye Q18. Ninguna pregunta se responde aquí: la columna «Estado tras la 1.4.3» indica si la 1.4.3 aporta una restricción fundamentada, nunca una respuesta.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Pregunta
+     - Estado tras la 1.4.2
+     - Estado tras la 1.4.3
+     - Restricción o evidencia de la 1.4.3
+   * - Q1 a Q8
+     - Abiertas (Q2, Q4, Q5, Q6 informadas)
+     - Abiertas
+     - Q5: T-01 y T-02 (§12.3) muestran que la identidad del contenido está atada al sitio y al componente de obtención; Q6: la cola no es autoridad única (§12.5)
+   * - Q9
+     - Abierta (prioritaria)
+     - Abierta (prioritaria), **restringida**
+     - El §162 de la instrucción pide no exigir que todos los productos se generen en ehangor: la importación es un escenario que el modelo debe admitir (§12.6). Restricción: la respuesta no puede excluir lo importado; puede elegir entre importación con job o elemento sin job. No se elige
+   * - Q10
+     - Abierta
+     - Abierta
+     - Sin evidencia nueva
+   * - Q11
+     - Resuelta en parte (prioritaria)
+     - Resuelta en parte, **restringida**
+     - El §164 de la instrucción fija que vigencia no es existencia: la respuesta sobre los derivados de una revisión superada no puede implicar su borrado automático. La retención sigue abierta
+   * - Q12
+     - Abierta
+     - Abierta
+     - Sin evidencia nueva
+   * - Q13
+     - Resuelta en parte (prioritaria)
+     - Resuelta en parte, **restringida**
+     - El §173 de la instrucción: «doblaje solo en servidor» y «local donde sea viable, servidor para tareas pesadas» no son decisiones aprobadas; se mantienen como alternativas el mismo dispositivo, otro dispositivo autorizado, un servidor y los resultados existentes (plan de continuidad, §16.1). Restricción: la respuesta no puede fijar una modalidad obligatoria a partir de las limitaciones actuales de modelos y dispositivos. D-28 sigue pendiente
+   * - Q14
+     - Abierta
+     - Abierta
+     - Sin evidencia nueva; la residencia (RES-02 a RES-05) y R-55 informan la admisión, no el estado del job
+   * - Q15
+     - Abierta
+     - Abierta, condicionada por D-28
+     - Sin cambio
+   * - Q16
+     - Abierta
+     - Abierta
+     - Sin evidencia nueva
+   * - Q17
+     - Abierta, condicionada por D141-01
+     - Abierta, condicionada por D141-01
+     - El §184 de la instrucción: no concluir que ehangor deba construir su propio reproductor; la pregunta solo tiene objeto si D141-01 elige reproducción integrada o un canal de control
+   * - Q18
+     - Abierta (nueva)
+     - Abierta (prioritaria)
+     - El escenario del §12.8 la hace aparecer en la corrección de un solo término cuando se regenera la traducción por unidad
+   * - Q19
+     - —
+     - Abierta (nueva)
+     - §12.8
+
+.. _analysis-domain-model-1211-poblaciones:
+
+12.11 Poblaciones antes y después de la 1.4.3
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Población
+     - Antes (1.4.2)
+     - Después (1.4.3)
+     - Detalle
+   * - Conceptos con contrato
+     - 28 (20 cualificados, 8 candidatos)
+     - 28 (20 cualificados, 8 candidatos)
+     - Ninguno nuevo ni cambiado de estado; perspectiva de siete valores para los 31 términos del §158 (§12.2); motivo del descarte de *Voice Reference* precisado
+   * - Relaciones
+     - 39
+     - 39
+     - Sin cambio
+   * - Cardinalidades pendientes
+     - 10
+     - 10
+     - Sin cambio (9 de multiplicidad más RC-30, §12.1)
+   * - Invariantes
+     - 16
+     - 16
+     - Sin cambio; T-03 propone redactar IN-04 sin el mecanismo
+   * - Modelos de estados
+     - 4
+     - 4
+     - Sin cambio (§12.9)
+   * - Preguntas del modelo
+     - 18 (Q11 y Q13 resueltas en parte)
+     - 19 (Q11 y Q13 resueltas en parte; Q9, Q11 y Q13 restringidas)
+     - Q19 nueva (§12.8); ninguna se cierra
+   * - Formulaciones atadas a una realización
+     - — (no inventariadas)
+     - 5 (T-01 a T-05)
+     - Detección; transiciones propuestas, no aplicadas
+   * - Ambigüedades
+     - 19 (3 abiertas)
+     - 19 (3 abiertas)
+     - Sin cambio
+   * - Vistas
+     - 4
+     - 4
+     - Sin cambio
