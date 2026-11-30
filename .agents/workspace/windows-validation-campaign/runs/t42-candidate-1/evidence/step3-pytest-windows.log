@@ -1,0 +1,12 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\Proyectos\queued-media-downloader\eval\queued-media-downloader
+configfile: pyproject.toml
+testpaths: tests
+collected 554 items / 538 deselected / 16 selected
+
+tests\media_extraction\test_output_claims.py ...                         [ 18%]
+tests\vendor\test_vendored_ffmpeg.py ...                                 [ 37%]
+tests\workers\test_process_tree_terminator.py ..........                 [100%]
+
+===================== 16 passed, 538 deselected in 8.63s ======================

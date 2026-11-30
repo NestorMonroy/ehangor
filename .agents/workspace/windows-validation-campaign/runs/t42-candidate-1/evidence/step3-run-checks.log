@@ -1,0 +1,161 @@
+
+=== format: ruff format --check .
+148 files already formatted
+
+=== lint: ruff check .
+All checks passed!
+
+=== types: mypy
+Success: no issues found in 146 source files
+
+=== architecture: lint-imports
+=============
+Import Linter
+=============
+
+
+---------
+Contracts
+---------
+
+Analyzed 113 files, 400 dependencies.
+-------------------------------------
+
+Components only depend on lower components KEPT
+jobs is only used through its public API KEPT
+job_queue is only used through its public API KEPT
+job_storage is only used through its public API KEPT
+workers is only used through its public API KEPT
+media_extraction is only used through its public API KEPT
+ffmpeg_discovery is only used through its public API KEPT
+diagnostics is only used through its public API KEPT
+configuration is only used through its public API KEPT
+command_line is only used through its public API KEPT
+Only media_extraction imports yt_dlp KEPT (7 ignored imports)
+
+Contracts: 11 kept, 0 broken.
+
+=== tests: pytest
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\Proyectos\queued-media-downloader\eval\queued-media-downloader
+configfile: pyproject.toml
+testpaths: tests
+collected 554 items / 19 deselected / 535 selected
+
+tests\command_line\test_cancel_command.py ...                            [  0%]
+tests\command_line\test_command_parser.py ..                             [  0%]
+tests\command_line\test_console_interruption.py .....                    [  1%]
+tests\command_line\test_diagnose_command.py ...                          [  2%]
+tests\command_line\test_enqueue_command.py .......                       [  3%]
+tests\command_line\test_enqueue_locked_database.py ....                  [  4%]
+tests\command_line\test_job_presenter.py ................                [  7%]
+tests\command_line\test_list_command.py ......                           [  8%]
+tests\command_line\test_output_ownership.py ....                         [  9%]
+tests\command_line\test_purge_command.py ..                              [  9%]
+tests\command_line\test_retry_command.py ...                             [ 10%]
+tests\command_line\test_run_command.py ................                  [ 13%]
+tests\command_line\test_run_interruption.py ssss                         [ 14%]
+tests\command_line\test_unusable_database.py ..                          [ 14%]
+tests\command_line\test_worker_start_failure.py ..                       [ 14%]
+tests\configuration\test_settings_loader.py ...............              [ 17%]
+tests\dependency_rules\test_import_contracts.py .....                    [ 18%]
+tests\diagnostics\test_diagnose_environment.py ......                    [ 19%]
+tests\ffmpeg_discovery\test_file_system_ffmpeg_locator.py .............s [ 22%]
+s                                                                        [ 22%]
+tests\job_queue\test_cancel_job.py ........                              [ 23%]
+tests\job_queue\test_cancellation_with_real_workers.py .F                [ 24%]
+tests\job_queue\test_enqueue_media.py .......                            [ 25%]
+tests\job_queue\test_job_event_applier.py ...........                    [ 27%]
+tests\job_queue\test_list_jobs.py .....                                  [ 28%]
+tests\job_queue\test_purge_finished_jobs.py ..............               [ 31%]
+tests\job_queue\test_real_interruption_recovery.py .                     [ 31%]
+tests\job_queue\test_recover_interrupted_jobs.py ...                     [ 31%]
+tests\job_queue\test_retry_job.py ...                                    [ 32%]
+tests\job_queue\test_run_queue.py ............                           [ 34%]
+tests\job_queue\test_run_queue_job_requests.py ...............           [ 37%]
+tests\job_storage\test_sqlite_connection.py ................             [ 40%]
+tests\job_storage\test_sqlite_job_request_inbox.py ....                  [ 41%]
+tests\job_storage\test_sqlite_job_store.py .........................     [ 45%]
+tests\jobs\test_job.py ............................                      [ 51%]
+tests\jobs\test_job_events.py ......................                     [ 55%]
+tests\jobs\test_job_lifecycle.py ....................................... [ 62%]
+.................................................                        [ 71%]
+tests\jobs\test_media_key.py ....                                        [ 72%]
+tests\jobs\test_playlist_context.py ......                               [ 73%]
+tests\jobs\test_playlist_entry.py ....                                   [ 74%]
+tests\media_extraction\test_failure_classifier.py ...............        [ 77%]
+tests\media_extraction\test_output_claims.py ..............s             [ 80%]
+tests\media_extraction\test_playlist_output_template.py ........         [ 81%]
+tests\media_extraction\test_progress_event_translator.py .........       [ 83%]
+tests\media_extraction\test_yt_dlp_format_error_contract.py .....        [ 84%]
+tests\media_extraction\test_yt_dlp_javascript_runtime.py .               [ 84%]
+tests\media_extraction\test_yt_dlp_media_source.py ..................... [ 88%]
+...........                                                              [ 90%]
+tests\media_extraction\test_yt_dlp_parameters.py .........               [ 91%]
+tests\media_extraction\test_yt_dlp_playlist_entries.py .............     [ 94%]
+tests\test_real_environment_guard.py ....                                [ 95%]
+tests\vendor\test_vendored_ffmpeg.py .......                             [ 96%]
+tests\workers\test_process_worker_pool.py ...................            [100%]
+
+================================== FAILURES ===================================
+_ test_job_without_progress_is_terminated_with_its_child_after_the_grace_period _
+
+tmp_path = WindowsPath('C:/Users/yollo/AppData/Local/Temp/pytest-of-yollo/pytest-4/test_job_without_progress_is_t0')
+
+    def test_job_without_progress_is_terminated_with_its_child_after_the_grace_period(
+        tmp_path: Path,
+    ) -> None:
+        # A2: como ffmpeg uniendo archivos, el job no publica nada y no ve la bandera.
+        url = "https://media.example/watch?v=a"
+        pid_file = tmp_path / "child.pids"
+        script: dict[ScriptKey, ScriptedBehavior] = {
+            ("expand", url): [
+                SingleMediaFound(
+                    media_key=MediaKey(extractor_key="Example", media_id="a"), title="A"
+                )
+            ],
+            ("download", url): SpawnChild(str(pid_file), then_crash=False),
+        }
+        job, seconds_to_stop = run_cancelling(
+            tmp_path,
+            functools.partial(FakeMediaSource, script),
+            url,
+            DOWNLOAD_OPTIONS,
+            cancel_on=JobStarted,
+            cancellation_grace_seconds=1.0,
+            skip=1,
+        )
+>       child = WatchedProcess(wait_for_roles(pid_file, ("child",))["child"])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\job_queue\test_cancellation_with_real_workers.py:181: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\doubles\process_tree.py:120: in __init__
+    self._handle = _open_process(process_id)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+process_id = 22420
+
+    def _open_process(process_id: int) -> Any:
+        access = _SYNCHRONIZE | _PROCESS_TERMINATE | _PROCESS_QUERY_LIMITED_INFORMATION
+        handle = _kernel32.OpenProcess(access, False, process_id)
+        if not handle:
+>           raise ctypes.WinError(ctypes.get_last_error())
+E           OSError: [WinError 87] El par�metro no es correcto.
+
+tests\doubles\process_tree.py:149: OSError
+------------------------------ Captured log call ------------------------------
+INFO     tests.doubles.fake_media_source:fake_media_source.py:77 Performing expand https://media.example/watch?v=a
+INFO     tests.doubles.fake_media_source:fake_media_source.py:77 Performing download https://media.example/watch?v=a
+=========================== short test summary info ===========================
+FAILED tests/job_queue/test_cancellation_with_real_workers.py::test_job_without_progress_is_terminated_with_its_child_after_the_grace_period
+===== 1 failed, 527 passed, 7 skipped, 19 deselected in 194.09s (0:03:14) =====
+
+=== summary
+format        PASSED                        2.0 s
+lint          PASSED                        0.1 s
+types         PASSED                        9.8 s
+architecture  PASSED                        4.7 s
+tests         FAILED (exit code 1)        205.0 s

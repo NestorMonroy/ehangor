@@ -1,0 +1,307 @@
+docs/source/architecture/00-vocabulary.md: missing ../requirements/use-cases/uc-11-preserve-jobs-under-external-conditions.md
+docs/source/architecture/00-vocabulary.md: missing ../requirements/use-cases/uc-11-preserve-jobs-under-external-conditions.md
+docs/source/architecture/00-vocabulary.md: missing ../requirements/use-cases/uc-17-preserve-work-under-storage-failures.md
+docs/source/architecture/00-vocabulary.md: missing ../requirements/use-cases/uc-24-retrieve-supplementary-media-information.md
+docs/source/architecture/00-vocabulary.md: missing ../requirements/use-cases/uc-18-manage-download-profiles.md
+docs/source/architecture/00-vocabulary.md: missing ../requirements/use-cases/uc-19-manage-authorized-access-profiles.md
+docs/source/architecture/00-vocabulary.md: missing ../requirements/use-cases/uc-21-schedule-queue-execution.md
+docs/source/architecture/00-vocabulary.md: missing ../requirements/use-cases/uc-14-control-queue-execution.md
+docs/source/architecture/00-vocabulary.md: missing ../requirements/use-cases/uc-11-preserve-jobs-under-external-conditions.md
+docs/source/architecture/00-vocabulary.md: missing ../requirements/use-cases/uc-14-control-queue-execution.md
+docs/source/architecture/decisions/adr-0031-site-waits-and-network-waits.md: missing ../../requirements/use-cases/uc-11-preserve-jobs-under-external-conditions.md
+docs/source/architecture/decisions/adr-0031-site-waits-and-network-waits.md: missing ../../requirements/use-cases/uc-14-control-queue-execution.md
+docs/source/knowledge-base/research/libvlcsharp-android-17.md: missing ../../requirements/use-cases/uc-27-manage-media-dependencies.md
+docs/source/knowledge-base/research/vlc-android-android-17.md: missing ../../requirements/use-cases/uc-27-manage-media-dependencies.md
+docs/source/knowledge-base/research/vlc-android-android-17.md: missing ../../requirements/use-cases/uc-03-download-single-media.md
+docs/source/knowledge-base/research/vlc-android-android-17.md: missing ../../requirements/use-cases/uc-25-manage-downloaded-media.md
+docs/source/knowledge-base/research/vlc-android-android-17.md: missing ../../requirements/use-cases/uc-28-receive-operational-notifications.md
+docs/source/knowledge-base/research/vlc-android-android-17.md: missing ../../requirements/use-cases/uc-03-download-single-media.md
+docs/source/knowledge-base/research/vlc-android-android-17.md: missing ../../requirements/use-cases/uc-25-manage-downloaded-media.md
+docs/source/knowledge-base/research/vlc-android-android-17.md: missing ../../requirements/use-cases/uc-27-manage-media-dependencies.md
+docs/source/project-management/iteration-plan-e1.md: missing ../requirements/use-cases/uc-01-install-and-verify-environment.md
+docs/source/project-management/iteration-plan-e1.md: missing ../requirements/use-cases/uc-02-enqueue-media.md
+docs/source/project-management/iteration-plan-e1.md: missing ../requirements/use-cases/uc-03-download-single-media.md
+docs/source/project-management/iteration-plan-e2.md: missing ../requirements/use-cases/uc-04-expand-playlist.md
+docs/source/project-management/iteration-plan-e2.md: missing ../requirements/use-cases/uc-05-cancel-job.md
+docs/source/project-management/iteration-plan-e2.md: missing ../requirements/use-cases/uc-06-recover-and-resume-queue.md
+docs/source/project-management/iteration-plan-e2.md: missing ../requirements/use-cases/uc-03-download-single-media.md
+docs/source/project-management/iteration-plan-e2.md: missing ../requirements/use-cases/uc-02-enqueue-media.md
+docs/source/project-management/iteration-plan-e2.md: missing ../requirements/use-cases/uc-07-retry-job.md
+docs/source/project-management/iteration-plan-e2.md: missing ../requirements/use-cases/uc-08-list-jobs.md
+docs/source/project-management/iteration-plan-e2.md: missing ../requirements/use-cases/uc-09-show-job.md
+docs/source/project-management/iteration-plan-e2.md: missing ../requirements/use-cases/uc-10-purge-finished-jobs.md
+docs/source/quality/experiments/t33-process-tree-termination.md: missing ../../../../scripts/experiments/process_tree_termination.py
+docs/source/requirements/business-rules.md: missing use-cases/uc-20-manage-application-configuration.md#contrato-del-modo-privado-a8
+docs/source/requirements/failure-conditions.md: missing use-cases/uc-17-preserve-work-under-storage-failures.md
+docs/source/requirements/requirements-analysis.md: missing use-cases/uc-20-manage-application-configuration.md#contrato-del-modo-privado-a8
+docs/source/requirements/supplementary-specification.md: missing use-cases/uc-11-preserve-jobs-under-external-conditions.md
+docs/source/requirements/supplementary-specification.md: missing use-cases/uc-11-preserve-jobs-under-external-conditions.md
+docs/source/requirements/supplementary-specification.md: missing use-cases/uc-17-preserve-work-under-storage-failures.md
+docs/source/requirements/supplementary-specification.md: missing use-cases/uc-06-recover-and-resume-queue.md
+docs/source/requirements/supplementary-specification.md: missing use-cases/uc-11-preserve-jobs-under-external-conditions.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-01-install-and-verify-environment.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-02-enqueue-media.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-03-download-single-media.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-04-expand-playlist.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-05-cancel-job.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-06-recover-and-resume-queue.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-07-retry-job.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-08-list-jobs.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-09-show-job.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-10-purge-finished-jobs.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-11-preserve-jobs-under-external-conditions.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-14-control-queue-execution.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-15-inspect-media-before-enqueueing.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-16-prepare-a-diagnostic-report.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-17-preserve-work-under-storage-failures.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-18-manage-download-profiles.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-19-manage-authorized-access-profiles.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-20-manage-application-configuration.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-21-schedule-queue-execution.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-22-export-and-import-queue.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-23-back-up-and-restore-queue.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-24-retrieve-supplementary-media-information.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-25-manage-downloaded-media.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-26-verify-downloaded-media.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-27-manage-media-dependencies.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-28-receive-operational-notifications.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-29-modify-pending-jobs.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-30-manage-content-subscriptions.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-31-retrieve-new-content.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-32-update-the-application.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-33-transcribe-media.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-34-translate-transcript.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-35-summarize-media-content.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-36-generate-subtitles.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-37-generate-speech.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-38-dub-media.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-39-manage-inference-models.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-40-manage-media-collections.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-41-acquire-ad-free-mode.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-42-manage-processing-projects.md
+docs/source/requirements/use-case-model.md: missing use-cases/uc-43-manage-voices.md
+README.md: missing third_party/ffmpeg/SOURCE.md
+README.md: missing LICENSE
+docs/source/requirements/functional-requirements.md: undefined FR-01.5
+docs/source/requirements/functional-requirements.md: undefined FR-01.6
+docs/source/requirements/functional-requirements.md: undefined FR-01.7
+docs/source/requirements/functional-requirements.md: undefined FR-01.8
+docs/source/requirements/functional-requirements.md: undefined FR-01.9
+docs/source/requirements/functional-requirements.md: undefined FR-02.2
+docs/source/requirements/functional-requirements.md: undefined FR-02.3
+docs/source/requirements/functional-requirements.md: undefined FR-02.4
+docs/source/requirements/functional-requirements.md: undefined FR-02.5
+docs/source/requirements/functional-requirements.md: undefined FR-03.10
+docs/source/requirements/functional-requirements.md: undefined FR-03.11
+docs/source/requirements/functional-requirements.md: undefined FR-03.12
+docs/source/requirements/functional-requirements.md: undefined FR-03.2
+docs/source/requirements/functional-requirements.md: undefined FR-03.3
+docs/source/requirements/functional-requirements.md: undefined FR-03.4
+docs/source/requirements/functional-requirements.md: undefined FR-03.5
+docs/source/requirements/functional-requirements.md: undefined FR-03.6
+docs/source/requirements/functional-requirements.md: undefined FR-03.7
+docs/source/requirements/functional-requirements.md: undefined FR-03.8
+docs/source/requirements/functional-requirements.md: undefined FR-03.9
+docs/source/requirements/functional-requirements.md: undefined FR-04.1
+docs/source/requirements/functional-requirements.md: undefined FR-04.2
+docs/source/requirements/functional-requirements.md: undefined FR-04.3
+docs/source/requirements/functional-requirements.md: undefined FR-04.4
+docs/source/requirements/functional-requirements.md: undefined FR-04.6
+docs/source/requirements/functional-requirements.md: undefined FR-05.2
+docs/source/requirements/functional-requirements.md: undefined FR-05.6
+docs/source/requirements/functional-requirements.md: undefined FR-05.7
+docs/source/requirements/functional-requirements.md: undefined FR-06.2
+docs/source/requirements/functional-requirements.md: undefined FR-06.3
+docs/source/requirements/functional-requirements.md: undefined FR-06.4
+docs/source/requirements/functional-requirements.md: undefined FR-06.5
+docs/source/requirements/functional-requirements.md: undefined FR-07.2
+docs/source/requirements/functional-requirements.md: undefined FR-07.5
+docs/source/requirements/functional-requirements.md: undefined FR-08.2
+docs/source/requirements/functional-requirements.md: undefined FR-08.3
+docs/source/requirements/functional-requirements.md: undefined FR-09.2
+docs/source/requirements/functional-requirements.md: undefined FR-09.3
+docs/source/requirements/functional-requirements.md: undefined FR-10.2
+docs/source/requirements/functional-requirements.md: undefined FR-10.3
+docs/source/requirements/functional-requirements.md: undefined FR-10.4
+docs/source/requirements/functional-requirements.md: undefined FR-10.5
+docs/source/requirements/functional-requirements.md: undefined FR-10.6
+docs/source/requirements/functional-requirements.md: undefined FR-11.2
+docs/source/requirements/functional-requirements.md: undefined FR-11.3
+docs/source/requirements/functional-requirements.md: undefined FR-11.4
+docs/source/requirements/functional-requirements.md: undefined FR-11.5
+docs/source/requirements/functional-requirements.md: undefined FR-14.2
+docs/source/requirements/functional-requirements.md: undefined FR-14.5
+docs/source/requirements/functional-requirements.md: undefined FR-15.2
+docs/source/requirements/functional-requirements.md: undefined FR-15.3
+docs/source/requirements/functional-requirements.md: undefined FR-15.4
+docs/source/requirements/functional-requirements.md: undefined FR-15.5
+docs/source/requirements/functional-requirements.md: undefined FR-16.2
+docs/source/requirements/functional-requirements.md: undefined FR-16.3
+docs/source/requirements/functional-requirements.md: undefined FR-16.4
+docs/source/requirements/functional-requirements.md: undefined FR-16.5
+docs/source/requirements/functional-requirements.md: undefined FR-17.2
+docs/source/requirements/functional-requirements.md: undefined FR-18.2
+docs/source/requirements/functional-requirements.md: undefined FR-18.3
+docs/source/requirements/functional-requirements.md: undefined FR-19.2
+docs/source/requirements/functional-requirements.md: undefined FR-19.3
+docs/source/requirements/functional-requirements.md: undefined FR-19.4
+docs/source/requirements/functional-requirements.md: undefined FR-19.5
+docs/source/requirements/functional-requirements.md: undefined FR-20.2
+docs/source/requirements/functional-requirements.md: undefined FR-20.3
+docs/source/requirements/functional-requirements.md: undefined FR-21.2
+docs/source/requirements/functional-requirements.md: undefined FR-22.2
+docs/source/requirements/functional-requirements.md: undefined FR-22.3
+docs/source/requirements/functional-requirements.md: undefined FR-22.5
+docs/source/requirements/functional-requirements.md: undefined FR-22.6
+docs/source/requirements/functional-requirements.md: undefined FR-22.7
+docs/source/requirements/functional-requirements.md: undefined FR-23.2
+docs/source/requirements/functional-requirements.md: undefined FR-23.3
+docs/source/requirements/functional-requirements.md: undefined FR-24.2
+docs/source/requirements/functional-requirements.md: undefined FR-24.3
+docs/source/requirements/functional-requirements.md: undefined FR-24.4
+docs/source/requirements/functional-requirements.md: undefined FR-25.2
+docs/source/requirements/functional-requirements.md: undefined FR-25.3
+docs/source/requirements/functional-requirements.md: undefined FR-26.2
+docs/source/requirements/functional-requirements.md: undefined FR-26.4
+docs/source/requirements/functional-requirements.md: undefined FR-27.2
+docs/source/requirements/functional-requirements.md: undefined FR-28.2
+docs/source/requirements/functional-requirements.md: undefined FR-28.3
+docs/source/requirements/functional-requirements.md: undefined FR-29.2
+docs/source/requirements/functional-requirements.md: undefined FR-29.3
+docs/source/requirements/functional-requirements.md: undefined FR-29.4
+docs/source/requirements/functional-requirements.md: undefined FR-29.5
+docs/source/requirements/functional-requirements.md: undefined FR-30.2
+docs/source/requirements/functional-requirements.md: undefined FR-30.3
+docs/source/requirements/functional-requirements.md: undefined FR-30.4
+docs/source/requirements/functional-requirements.md: undefined FR-31.2
+docs/source/requirements/functional-requirements.md: undefined FR-31.3
+docs/source/requirements/functional-requirements.md: undefined FR-31.4
+docs/source/requirements/functional-requirements.md: undefined FR-31.5
+docs/source/requirements/functional-requirements.md: undefined FR-31.6
+docs/source/requirements/functional-requirements.md: undefined FR-32.2
+docs/source/requirements/functional-requirements.md: undefined FR-32.3
+docs/source/requirements/functional-requirements.md: undefined FR-33.2
+docs/source/requirements/functional-requirements.md: undefined FR-33.3
+docs/source/requirements/functional-requirements.md: undefined FR-33.4
+docs/source/requirements/functional-requirements.md: undefined FR-33.5
+docs/source/requirements/functional-requirements.md: undefined FR-33.6
+docs/source/requirements/functional-requirements.md: undefined FR-34.2
+docs/source/requirements/functional-requirements.md: undefined FR-34.3
+docs/source/requirements/functional-requirements.md: undefined FR-34.4
+docs/source/requirements/functional-requirements.md: undefined FR-34.5
+docs/source/requirements/functional-requirements.md: undefined FR-35.2
+docs/source/requirements/functional-requirements.md: undefined FR-35.3
+docs/source/requirements/functional-requirements.md: undefined FR-35.4
+docs/source/requirements/functional-requirements.md: undefined FR-35.5
+docs/source/requirements/functional-requirements.md: undefined FR-36.2
+docs/source/requirements/functional-requirements.md: undefined FR-36.3
+docs/source/requirements/functional-requirements.md: undefined FR-36.4
+docs/source/requirements/functional-requirements.md: undefined FR-36.5
+docs/source/requirements/functional-requirements.md: undefined FR-37.2
+docs/source/requirements/functional-requirements.md: undefined FR-37.3
+docs/source/requirements/functional-requirements.md: undefined FR-37.4
+docs/source/requirements/functional-requirements.md: undefined FR-37.5
+docs/source/requirements/functional-requirements.md: undefined FR-38.2
+docs/source/requirements/functional-requirements.md: undefined FR-38.3
+docs/source/requirements/functional-requirements.md: undefined FR-38.4
+docs/source/requirements/functional-requirements.md: undefined FR-38.5
+docs/source/requirements/functional-requirements.md: undefined FR-38.6
+docs/source/requirements/functional-requirements.md: undefined FR-39.2
+docs/source/requirements/functional-requirements.md: undefined FR-39.4
+docs/source/requirements/functional-requirements.md: undefined FR-39.5
+docs/source/requirements/functional-requirements.md: undefined FR-39.6
+docs/source/requirements/functional-requirements.md: undefined FR-40.3
+docs/source/requirements/functional-requirements.md: undefined FR-41.2
+docs/source/requirements/functional-requirements.md: undefined FR-41.5
+docs/source/requirements/functional-requirements.md: undefined FR-42.3
+docs/source/requirements/functional-requirements.md: undefined FR-43.2
+docs/source/requirements/use-case-model.md: completeness-matrix is out of date (run with --write)
+docs/source/requirements/functional-requirements.md: functional-requirements is out of date (run with --write)
+docs/source/requirements/traceability.md: traceability-matrix is out of date (run with --write)
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-01, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-02, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-03, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-04, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-05, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-06, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-07, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-08, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-09, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-10, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-11, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-14, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-15, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-16, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-17, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-18, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-19, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-20, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-21, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-22, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-23, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-24, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-25, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-26, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-27, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-28, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-29, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-30, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-31, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-32, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-33, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-34, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-35, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-36, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-37, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-38, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-39, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-40, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-41, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-42, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-43, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: UC-41 must be 'Candidato' only if it is a candidate
+docs/source/architecture/03-target-architecture-and-evolution.md: UC-42 must be 'Candidato' only if it is a candidate
+docs/source/architecture/03-target-architecture-and-evolution.md: UC-43 must be 'Candidato' only if it is a candidate
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-01, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-02, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-03, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-04, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-05, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-06, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-07, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-08, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-09, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-10, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-11, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-14, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-15, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-16, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-17, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-18, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-19, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-20, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-21, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-22, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-23, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-24, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-25, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-26, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-27, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-28, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-29, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-30, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-31, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-32, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-33, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-34, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-35, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-36, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-37, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-38, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-39, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-40, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-41, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-42, which is not an accepted or candidate use case
+docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-43, which is not an accepted or candidate use case
+links: 84 broken; third-party (not modified, not failing): 11
+requirements model: 305 problems

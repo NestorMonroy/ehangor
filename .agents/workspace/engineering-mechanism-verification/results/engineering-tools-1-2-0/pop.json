@@ -1,0 +1,126 @@
+{
+  "arguments": [
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "tests/tools/repository/test_check_commit_message.py",
+    "tests/jobs/test_media_key.py",
+    "tests/command_line/test_youtube_challenge_solving.py",
+    "--population-summary",
+    "/tmp/et/pop.json"
+  ],
+  "markexpr": "not windows and not network",
+  "keywordexpr": "",
+  "exit_status": 0,
+  "rule": "primary population by test file directory (tests/populations.py)",
+  "totals": {
+    "passed": 10,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "xfailed": 0,
+    "xpassed": 0,
+    "deselected": 1,
+    "total": 11
+  },
+  "populations": {
+    "product": {
+      "passed": 4,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "deselected": 1,
+      "total": 5
+    },
+    "verifiers": {
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "deselected": 0,
+      "total": 0
+    },
+    "governance": {
+      "passed": 6,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "deselected": 0,
+      "total": 6
+    },
+    "documentation": {
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "deselected": 0,
+      "total": 0
+    },
+    "tools": {
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "deselected": 0,
+      "total": 0
+    },
+    "test-infrastructure": {
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "deselected": 0,
+      "total": 0
+    }
+  },
+  "areas": {
+    "command_line": {
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "deselected": 1,
+      "total": 1
+    },
+    "jobs": {
+      "passed": 4,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "deselected": 0,
+      "total": 4
+    },
+    "tools/repository": {
+      "passed": 6,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "deselected": 0,
+      "total": 6
+    }
+  },
+  "deselected_by_condition": {
+    "windows": {},
+    "network": {
+      "product": 1
+    }
+  }
+}

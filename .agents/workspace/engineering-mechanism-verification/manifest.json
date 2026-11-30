@@ -1,0 +1,461 @@
+{
+  "activity": "engineering-mechanism-verification",
+  "kind": "research-means",
+  "title": "Verificación de mecanismos de ingeniería (1.1.0 a 1.2.1)",
+  "objective": "Conservar los controles de anulación, el diferencial del verificador de requisitos, las poblaciones de pruebas y los resultados discriminantes de las instrucciones 1.1.0 a 1.2.1 que no están en el repositorio.",
+  "git": {
+    "recovery": {
+      "base_branch": "process/agent-development-reconciliation",
+      "base_commit": "698bae0",
+      "branch": "ws/knowledge-recovery-second-pass",
+      "worktree": "/tmp/w143-recovery2"
+    }
+  },
+  "scope": {
+    "write_scope": [
+      ".agents/workspace/engineering-mechanism-verification/**"
+    ]
+  },
+  "provenance": {
+    "instruction": "1.1.0; 1.2.0; 1.2.1",
+    "execution": "RUN-1.1.0; RUN-1.2.0; RUN-1.2.1",
+    "sources": [
+      "/tmp/ev110",
+      "/tmp/ev111",
+      "/tmp/et",
+      "/tmp/ev121/engineering",
+      "/tmp/eng121-scratch"
+    ],
+    "recovered_by": "knowledge-recovery, segunda pasada (RUN-1.4.3, instrucción 1.4.3 §14-§21, §31)",
+    "recovered_on": "2026-11-30"
+  },
+  "references": [],
+  "dependencies": [],
+  "experimental_conditions": null,
+  "artifacts": [
+    {
+      "path": "scripts/show_rst_negative_cases.py",
+      "role": "script",
+      "origin": "/tmp/eng121-scratch/show.py",
+      "sha256": "97a64a7208ac1f24e7e45ae6edebeedc946775cf30721c07494fc492f88a537a",
+      "size_bytes": 489,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/engineering-tools-1-2-0/clean-clone-hooks.txt",
+      "role": "result",
+      "origin": "/tmp/et/clean-clone-hooks.txt",
+      "sha256": "28526b00a49dfbabc15d703efccdcc9034547b3dd2d5b575d88d77dfc932b947",
+      "size_bytes": 483,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/engineering-tools-1-2-0/obl.txt",
+      "role": "result",
+      "origin": "/tmp/et/obl.txt",
+      "sha256": "fb23718eb5d660c0b91afaebc2931f8e2e1f7b108209e7c5651028bf857ab4f8",
+      "size_bytes": 8828,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "scripts/moved_compliance_tests.py",
+      "role": "script",
+      "origin": "/tmp/et/moved_compliance_tests.py",
+      "sha256": "26e8269caf3110d01bc45dc9089e68d6dd76b7900001a3e8e573fa8e258e5ad2",
+      "size_bytes": 3501,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/engineering-tools-1-2-0/pop-full.json",
+      "role": "result",
+      "origin": "/tmp/et/pop-full.json",
+      "sha256": "89f6cae391da0e5cfb827b48e9f489459ac006482a0a9d2cf83d5b72d4f99b43",
+      "size_bytes": 5286,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/engineering-tools-1-2-0/pop.json",
+      "role": "result",
+      "origin": "/tmp/et/pop.json",
+      "sha256": "42ad7e796e73ed9ef0deea543b94329cd123dfb2d01b58ce9359635e2ad90cc5",
+      "size_bytes": 2389,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/engineering-tools-1-2-0/baseline-crm.txt",
+      "role": "result",
+      "origin": "/tmp/et/baseline-crm.txt",
+      "sha256": "5de62b31ce420e78da676a2e71718074f9fccaba31dbd5d53cf25201bdb92289",
+      "size_bytes": 84,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/engineering-tools-1-2-0/baseline-per-file.txt",
+      "role": "result",
+      "origin": "/tmp/et/baseline-per-file.txt",
+      "sha256": "7ebd28f2d1725d53f2afd97e00a2e930fcd6d912e2a7f0cbd928c8cb8760152d",
+      "size_bytes": 3008,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "scripts/docpaths.py",
+      "role": "script",
+      "origin": "/tmp/et/docpaths.py",
+      "sha256": "1fc26a6f1d96bbf8776181e4c7aa10c06f4337ae172dcc368b627b2af7ff3c3a",
+      "size_bytes": 2612,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/engineering-tools-1-2-0/annul-hookspath.txt",
+      "role": "result",
+      "origin": "/tmp/et/annul-hookspath.txt",
+      "sha256": "b055679871741c53a257f698fb0522a2e7ad9ff3a9fe5a5ceea316cf0750d8d9",
+      "size_bytes": 1959,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/instruction-1-1-0/jbmr1.txt",
+      "role": "result",
+      "origin": "/tmp/ev110/jbmr1.txt",
+      "sha256": "07d03e04cb82ab9c93d06bc44d49fa181068432ff3bfb0bc7320049bfca0dc90",
+      "size_bytes": 5784,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/instruction-1-1-0/t.out",
+      "role": "result",
+      "origin": "/tmp/ev110/t.out",
+      "sha256": "8ede7c330d75267af82e958285ad21b4a6e78333f1b02987df5502971632a33d",
+      "size_bytes": 1730,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/instruction-1-1-0/annulment.txt",
+      "role": "result",
+      "origin": "/tmp/ev110/annulment.txt",
+      "sha256": "d609134e7d5987b66e8faddc9e8a210579c07c7020a99f4eddca8ebe312e7cae",
+      "size_bytes": 5187,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/instruction-1-1-0/empty-uc.txt",
+      "role": "result",
+      "origin": "/tmp/ev110/empty-uc.txt",
+      "sha256": "f64c39292410de9223c10a30bc5b40d7269cc8dfbcb703882f10f7a53c90b85b",
+      "size_bytes": 30920,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/instruction-1-1-0/thyrox-population.txt",
+      "role": "result",
+      "origin": "/tmp/ev110/thyrox-population.txt",
+      "sha256": "629537fda9d73a17315bce95cf2fb850a7ff25ec9e049a3e59e52f61885aa471",
+      "size_bytes": 515,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/instruction-1-1-0/empty-root.txt",
+      "role": "result",
+      "origin": "/tmp/ev110/empty-root.txt",
+      "sha256": "9a3750798a4e6c1ba9b67acf02817a0468a4dca3de6f3beef59fed530bdcac61",
+      "size_bytes": 1307,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/instruction-1-1-0/dup.txt",
+      "role": "result",
+      "origin": "/tmp/ev110/dup.txt",
+      "sha256": "d98c175422311901db23ce738a84bf405a3cab099f3a3822e658d4dcb1f55a14",
+      "size_bytes": 1960,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/instruction-1-1-0/thyrox-tests.txt",
+      "role": "result",
+      "origin": "/tmp/ev110/thyrox-tests.txt",
+      "sha256": "ef883d20f45c1b702863e121947e88b76ff0bae74f5ffedb2433488a2b003b45",
+      "size_bytes": 6889,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/instruction-1-1-0/quantities.txt",
+      "role": "result",
+      "origin": "/tmp/ev110/quantities.txt",
+      "sha256": "64b9a8f4eded441392c79e13d631b6404a633de127da9fe16aea2b23e835a2fc",
+      "size_bytes": 664,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/instruction-1-1-0/annulment2.txt",
+      "role": "result",
+      "origin": "/tmp/ev110/annulment2.txt",
+      "sha256": "28a78ff4a432640483b0fbaaeb8d9bf06badb16e4ac257897bf4e1bf41d70fdc",
+      "size_bytes": 4700,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/instruction-1-1-0/thyrox-priority-locations.txt",
+      "role": "result",
+      "origin": "/tmp/ev110/thyrox-priority-locations.txt",
+      "sha256": "d3a00df0348865e9cd410e320e60ba9122ce725d5d84861d654757b5d9f576f3",
+      "size_bytes": 2122,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/instruction-1-1-0/ffmpeg-state.txt",
+      "role": "result",
+      "origin": "/tmp/ev110/ffmpeg-state.txt",
+      "sha256": "2da08bd70839167f43d1fa47154e1b5f70f60cdd9b434d6f2a1604a0be3ec178",
+      "size_bytes": 727,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/instruction-1-2-0/t-comp.txt",
+      "role": "result",
+      "origin": "/tmp/ev111/t-comp.txt",
+      "sha256": "cd6a51c4524d5b99e4ff1db5bba1e7fcc7fd12eeb26d13611a8bb13de4f274ec",
+      "size_bytes": 180,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/instruction-1-2-0/fixes.txt",
+      "role": "result",
+      "origin": "/tmp/ev111/fixes.txt",
+      "sha256": "a456fca12efd6cdd86a3ec1afaed35d31b066d12b009426f7d3cdac9b2d0334a",
+      "size_bytes": 113,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/instruction-1-2-0/quantities.txt",
+      "role": "result",
+      "origin": "/tmp/ev111/quantities.txt",
+      "sha256": "6a5f90b53af287dd0ff31cb4b19a556de67c049e011600dec42be834416c8335",
+      "size_bytes": 151,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/instruction-1-2-0/annul-comp.txt",
+      "role": "result",
+      "origin": "/tmp/ev111/annul-comp.txt",
+      "sha256": "422921eb1f2fee3b375e7d0be45959c1febaba7465279a7acebbdfe3976e32a5",
+      "size_bytes": 6105,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/instruction-1-2-0/state.txt",
+      "role": "result",
+      "origin": "/tmp/ev111/state.txt",
+      "sha256": "4d9570d3fb47508f942c6be401f9b61b50fd3ddc72faf4df305d912395d09821",
+      "size_bytes": 1418,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "scripts/dump_new.py",
+      "role": "script",
+      "origin": "/tmp/ev121/engineering/dump_new.py",
+      "sha256": "dac5479950dbfd4a4a31d0fc130913ebcdf074b1e1cf0afb61a8db2bb0ff753c",
+      "size_bytes": 2364,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/nullify.json",
+      "role": "result",
+      "origin": "/tmp/ev121/engineering/nullify.json",
+      "sha256": "b0df41a60c649b8ac8eac2cc6d94ce21618e78dbfa4e207a6c1681fead31ccea",
+      "size_bytes": 1921,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "scripts/dump_old.py",
+      "role": "script",
+      "origin": "/tmp/ev121/engineering/dump_old.py",
+      "sha256": "d4f3964416a344ec387bfb61008f4ece3d1943ee01823ad4dbf439e4c890b22a",
+      "size_bytes": 1874,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/pop-final.json",
+      "role": "result",
+      "origin": "/tmp/ev121/engineering/pop-final.json",
+      "sha256": "03a4da01dac78c4b8573fa5ac4072e7ef313b1d11f0d373bb5e434b7190fd4b4",
+      "size_bytes": 5515,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "scripts/nullify.py",
+      "role": "script",
+      "origin": "/tmp/ev121/engineering/nullify.py",
+      "sha256": "31e10a3651f4809b269d37a761ed66256af9b8614c296417173e619d244d7b7c",
+      "size_bytes": 5750,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/new.json",
+      "role": "result",
+      "origin": "/tmp/ev121/engineering/new.json",
+      "sha256": "63b90d042d28763d65cb4457e8e98fc133bbfc788c0af72dff83184d7d0e492b",
+      "size_bytes": 121056,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "scripts/nullify2.py",
+      "role": "script",
+      "origin": "/tmp/ev121/engineering/nullify2.py",
+      "sha256": "e2e4246857ba4c38f8f5aa200066823ef585c5da68ed1b6ce949c5187c3e2223",
+      "size_bytes": 2533,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/old.json",
+      "role": "result",
+      "origin": "/tmp/ev121/engineering/old.json",
+      "sha256": "dfff756ad63ead6198f2dcc15a836b5dbd8e5e10f822d60dc2e07eb3cea3c955",
+      "size_bytes": 121162,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/nullify2.json",
+      "role": "result",
+      "origin": "/tmp/ev121/engineering/nullify2.json",
+      "sha256": "29e776b5ef39c3501868bbee228de603cb554a45e7bf951fd570d055a397b13e",
+      "size_bytes": 480,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    }
+  ],
+  "not_preserved": [
+    {
+      "see": ".agents/workspace/recovery-inventory/inventory.tsv",
+      "note": "Disposición archivo por archivo agregada por directorio de origen y regla"
+    }
+  ],
+  "evidence": [],
+  "target_authorities": [
+    "doc/quality/verification-model.rst",
+    "doc/engineering/mechanism-inventory.rst",
+    "doc/project-management/execution-register.rst"
+  ],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "branch": "ws/knowledge-recovery-second-pass",
+    "commit": null,
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+  },
+  "reproduction": [
+    "scripts/nullify.py y scripts/nullify2.py anulan cada control, ejecutan su suite y restauran; ROOT fijo /tmp/wt121-engineering (rama de ingeniería de la 1.2.1); results/nullify*.json son su salida.",
+    "scripts/dump_old.py y dump_new.py vuelcan la extracción del verificador en 267451a y en la rama; results/old.json y new.json son su salida.",
+    "results/instruction-1-1-0/ y instruction-1-2-0/ son salidas de consola de anulaciones y recuentos; la orden exacta no se registró."
+  ],
+  "limitations": [
+    "Los guiones tienen rutas absolutas de /tmp y no registran el commit exacto de ejecución.",
+    "Las salidas de gates intermedias se descartaron (precedente de la primera pasada)."
+  ],
+  "disposition": "PRESERVED_AS_EVIDENCE"
+}

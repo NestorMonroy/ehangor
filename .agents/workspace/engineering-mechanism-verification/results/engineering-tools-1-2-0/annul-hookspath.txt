@@ -1,0 +1,14 @@
+E        +  where 0 = CompletedProcess(args=('git', 'push', '-q', 'origin', 'main'), returncode=0, stdout='', stderr="fatal: expected 'acknowledgments', received 'packfile'\nwarning: push negotiation failed; proceeding anyway with push\n").returncode
+E        +  where 0 = CompletedProcess(args=('git', 'push', '-q', 'origin', 'main'), returncode=0, stdout='', stderr="fatal: expected 'acknowledgments', received 'packfile'\nwarning: push negotiation failed; proceeding anyway with push\n").returncode
+E        +  where 0 = CompletedProcess(args=('git', 'push', '-q', 'origin', 'main'), returncode=0, stdout='', stderr="fatal: expected 'acknowledgments', received 'packfile'\nwarning: push negotiation failed; proceeding anyway with push\n").returncode
+E        +  where 0 = CompletedProcess(args=('git', 'push', '-q', 'origin', 'f47c5c319f24e2cc2111e1f3c83484d3c8f0c6d0:refs/heads/main'), ret...tal: expected 'acknowledgments', received 'packfile'\nwarning: push negotiation failed; proceeding anyway with push\n").returncode
+FAILED tests/tools/repository/test_git_hooks.py::test_an_invalid_message_creates_no_commit
+FAILED tests/tools/repository/test_git_hooks.py::test_a_failing_gate_stops_the_push_and_keeps_its_exit_code
+FAILED tests/tools/repository/test_git_hooks.py::test_a_commit_that_skipped_the_hook_cannot_be_published
+FAILED tests/tools/repository/test_git_hooks.py::test_uncommitted_changes_block_publication
+FAILED tests/tools/repository/test_git_hooks.py::test_publishing_a_commit_other_than_head_is_refused
+FAILED tests/tools/repository/test_git_hooks.py::test_passing_checks_allow_the_push
+FAILED tests/tools/repository/test_git_hooks.py::test_install_activates_the_versioned_entry_points
+FAILED tests/tools/repository/test_git_hooks.py::test_a_clean_clone_validates_nothing_until_it_activates_the_hooks
+FAILED tests/tools/repository/test_git_hooks.py::test_install_removes_the_git_lfs_stub_and_superseded_copies
+9 failed, 6 passed in 3.29s

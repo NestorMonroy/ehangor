@@ -1,0 +1,16 @@
+check_rst_sintaxis | src: src/verify/check_rst_sintaxis.py  | bin: check_rst_sintaxis  | tests: NONE
+check_rst_referencias | src: src/verify/check_rst_referencias.py  | bin: check_rst_referencias  | tests: NONE
+check_rst_toctree | src: src/verify/check_rst_toctree.py  | bin: check_rst_toctree  | tests: tests/verify/test_check_rst_toctree.py 
+check_rst_convenciones | src: src/verify/check_rst_convenciones.py  | bin: check_rst_convenciones  | tests: NONE
+check_veredicto_de_gate | src: src/verify/check_veredicto_de_gate.py  | bin: check_veredicto_de_gate  | tests: NONE
+check_githooks_activos | src: src/verify/check_githooks_activos.py  | bin: check_githooks_activos  | tests: NONE
+commit_message | src: src/verify/commit_message.py  | bin: commit_message  | tests: tests/verify/test_commit_message.py tests/verify/test_commit_message_label.py 
+commit_identity | src: src/verify/commit_identity.py  | bin: commit_identity  | tests: tests/verify/test_commit_identity.py 
+check_ids_duplicados | src: NONE | bin: check-ids-duplicados  | tests: NONE
+check_evidence_tracked | src: src/verify/check_evidence_tracked.py  | bin: check_evidence_tracked  | tests: NONE
+check_generator_determinism | src: src/verify/check_generator_determinism.py  | bin: check_generator_determinism  | tests: NONE
+check_declared_state_drift | src: NONE | bin: NONE | tests: NONE
+check_absence_claim | src: src/verify/check_absence_claim.py  | bin: check_absence_claim  | tests: tests/verify/test_check_absence_claim.py 
+check_premise_drift | src: src/verify/check_premise_drift.py  | bin: check_premise_drift  | tests: NONE
+check_test_home_isolation | src: src/verify/check_test_home_isolation.py  | bin: check_test_home_isolation  | tests: tests/verify/test_check_test_home_isolation.py 
+check_identifier_language | src: src/verify/check_identifier_language.py  | bin: check_identifier_language  | tests: tests/verify/test_identifier_language.py tests/verify/test_identifier_language_baseline.py tests/verify/test_identifier_language_corpus.py tests/verify/test_identifier_language_shell.py tests/verify/test_identifier_language_typescript.py 

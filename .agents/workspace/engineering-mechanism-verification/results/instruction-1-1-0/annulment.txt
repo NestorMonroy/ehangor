@@ -1,0 +1,77 @@
+.......................................................FFFF........      [100%]
+=================================== FAILURES ===================================
+_______________ test_an_empty_root_is_refused_without_a_verdict ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-350/test_an_empty_root_is_refused_0')
+
+    def test_an_empty_root_is_refused_without_a_verdict(tmp_path: Path) -> None:
+        result = check(tmp_path)
+    
+>       assert result.returncode == 2, result.stdout
+E       AssertionError: 
+E       assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/tmp/ehangor/.venv/bin/python', '/tmp/ehangor/scripts/check_requirements_model.py', '--root', ...: [Errno 2] No such file or directory: \'/tmp/pytest-of-root/pytest-350/test_an_empty_root_is_refused_0/README.md\'\n').returncode
+
+tests/test_check_requirements_model.py:667: AssertionError
+_________________ test_an_empty_use_case_population_is_refused _________________
+
+repository = PosixPath('/tmp/pytest-of-root/pytest-350/test_an_empty_use_case_populat0')
+
+    def test_an_empty_use_case_population_is_refused(repository: Path) -> None:
+        for specification in (repository / "docs/source/requirements/use-cases").glob(
+            "uc-*.md"
+        ):
+            specification.unlink()
+    
+        result = check(repository)
+    
+>       assert result.returncode == 2, result.stdout
+E       AssertionError: docs/source/requirements/functional-requirements.md: undefined FR-01.2
+E         docs/source/requirements/functional-requirements.md: undefined FR-01.3
+E         docs/source/requirements/use-case-model.md: completeness-matrix is out of date (run with --write)
+E         docs/source/requirements/functional-requirements.md: functional-requirements is out of date (run with --write)
+E         docs/source/architecture/03-target-architecture-and-evolution.md: uc-realization has UC-01, which is not an accepted or candidate use case
+E         docs/source/architecture/03-target-architecture-and-evolution.md: platform-applicability has UC-01, which is not an accepted or candidate use case
+E         links: 0 broken; third-party (not modified, not failing): 0
+E         requirements model: 6 problems
+E         
+E       assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/tmp/ehangor/.venv/bin/python', '/tmp/ehangor/scripts/check_requirements_model.py', '--root', ...te use case\nlinks: 0 broken; third-party (not modified, not failing): 0\nrequirements model: 6 problems\n', stderr='').returncode
+
+tests/test_check_requirements_model.py:683: AssertionError
+___________________ test_a_missing_use_case_model_is_refused ___________________
+
+repository = PosixPath('/tmp/pytest-of-root/pytest-350/test_a_missing_use_case_model_0')
+
+    def test_a_missing_use_case_model_is_refused(repository: Path) -> None:
+        (repository / "docs/source/requirements/use-case-model.md").unlink()
+    
+        result = check(repository)
+    
+>       assert result.returncode == 2, result.stdout
+E       AssertionError: 
+E       assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/tmp/ehangor/.venv/bin/python', '/tmp/ehangor/scripts/check_requirements_model.py', '--root', ...tory: \'/tmp/pytest-of-root/pytest-350/test_a_missing_use_case_model_0/docs/source/requirements/use-case-model.md\'\n').returncode
+
+tests/test_check_requirements_model.py:692: AssertionError
+____________ test_the_refusal_disappears_when_the_population_exists ____________
+
+repository = PosixPath('/tmp/pytest-of-root/pytest-350/test_the_refusal_disappears_wh0')
+
+    def test_the_refusal_disappears_when_the_population_exists(repository: Path) -> None:
+        # Control de anulación: la misma raíz con su especificación vuelve a medir.
+        specifications = repository / "docs/source/requirements/use-cases"
+        text = (specifications / "uc-01-enqueue.md").read_text("utf-8")
+        (specifications / "uc-01-enqueue.md").unlink()
+>       assert check(repository).returncode == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/tmp/ehangor/.venv/bin/python', '/tmp/ehangor/scripts/check_requirements_model.py', '--root', ...te use case\nlinks: 0 broken; third-party (not modified, not failing): 0\nrequirements model: 6 problems\n', stderr='').returncode
+E        +    where CompletedProcess(args=['/tmp/ehangor/.venv/bin/python', '/tmp/ehangor/scripts/check_requirements_model.py', '--root', ...te use case\nlinks: 0 broken; third-party (not modified, not failing): 0\nrequirements model: 6 problems\n', stderr='') = check(PosixPath('/tmp/pytest-of-root/pytest-350/test_the_refusal_disappears_wh0'))
+
+tests/test_check_requirements_model.py:701: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_check_requirements_model.py::test_an_empty_root_is_refused_without_a_verdict
+FAILED tests/test_check_requirements_model.py::test_an_empty_use_case_population_is_refused
+FAILED tests/test_check_requirements_model.py::test_a_missing_use_case_model_is_refused
+FAILED tests/test_check_requirements_model.py::test_the_refusal_disappears_when_the_population_exists
+4 failed, 63 passed in 8.59s

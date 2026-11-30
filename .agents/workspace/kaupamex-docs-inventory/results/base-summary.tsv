@@ -1,0 +1,224 @@
+source/base-cognitiva/agentes-claude-code/agente-caps.rst	129	6	0	0	0	Anchura y profundidad — los dos caps, y por qué no son el mismo
+source/base-cognitiva/agentes-claude-code/agente-definicion.rst	276	14	0	0	1	La forma de una definición de agente
+source/base-cognitiva/agentes-claude-code/index.rst	123	3	0	0	0	Agentes del cliente — lo que el binario declara
+source/base-cognitiva/bpm/bpm-01-introduccion.txt	141	0	0	1	0	
+source/base-cognitiva/bpm/bpm-02-gestion-procesos.txt	1401	0	0	17	0	
+source/base-cognitiva/bpm/bpm-03-modelado-procesos.txt	2396	0	0	32	0	
+source/base-cognitiva/bpm/bpm-04-analisis-procesos.txt	1430	0	0	40	0	
+source/base-cognitiva/bpm/bpm-05-medicion-desempeno.txt	963	0	0	19	0	
+source/base-cognitiva/bpm/bpm-06-tecnologia-transformacion.txt	4541	0	0	40	0	
+source/base-cognitiva/bpm/bpm-07-organizacion-cultura.txt	1507	0	0	13	0	
+source/base-cognitiva/bpm/bpm-08-gestion-empresarial.txt	717	0	0	9	0	
+source/base-cognitiva/bpm/bpm-08-tecnologia-transformacion.pdf	0	0	0	0	0	(pdf)
+source/base-cognitiva/bpm/bpm-09-apendices.txt	2880	0	0	22	0	
+source/base-cognitiva/bpm/bpm-11-12-ac.pdf	0	0	0	0	0	(pdf)
+source/base-cognitiva/bpm/bpm-bravo-definiciones.txt	149	0	0	1	0	GESTIÓN DE PROCESOS — JUAN BRAVO CARRASCO
+source/base-cognitiva/bpm/bpm-bravo-gestion-procesos.rst	288	11	6	1	1	Gestión de procesos — Juan Bravo Carrasco (síntesis)
+source/base-cognitiva/bpm/bpm-bravo-gestion-procesos.txt	246	0	0	4	0	GESTIÓN DE PROCESOS SEGÚN JUAN BRAVO CARRASCO
+source/base-cognitiva/bpm/bpm-cbok-analisis-procesos.rst	454	17	1	2	0	BPM CBOK — Cap. 5: Análisis de procesos (síntesis)
+source/base-cognitiva/bpm/bpm-cbok-apendices.rst	181	9	7	0	0	BPM CBOK — Apéndices: competencias, currículo y glosario (adaptación)
+source/base-cognitiva/bpm/bpm-cbok-gestion-empresarial.rst	336	12	0	0	3	BPM CBOK — Cap. 10: Gestión de procesos empresariales (adaptación)
+source/base-cognitiva/bpm/bpm-cbok-gestion-procesos.rst	333	14	2	4	1	BPM CBOK — Cap. 3: Gestión de procesos de negocios (síntesis)
+source/base-cognitiva/bpm/bpm-cbok-introduccion.rst	167	9	2	0	0	BPM CBOK — Cap. 2: Introducción (síntesis)
+source/base-cognitiva/bpm/bpm-cbok-medicion-desempeno.rst	361	13	0	2	1	BPM CBOK — Cap. 7: Medición del desempeño de los procesos (adaptación)
+source/base-cognitiva/bpm/bpm-cbok-modelado-procesos.rst	632	32	2	2	2	BPM CBOK — Cap. 4: Modelado de procesos de negocios (síntesis)
+source/base-cognitiva/bpm/bpm-cbok-organizacion-cultura.rst	402	14	0	2	0	BPM CBOK — Cap. 9: Organización y cultura orientadas al proceso (adaptación)
+source/base-cognitiva/bpm/bpm-cbok-tecnologia-transformacion.rst	449	23	0	1	2	BPM CBOK — Cap. 8: Tecnología y transformación (adaptación)
+source/base-cognitiva/bpm/bpm-guia-general-procesos.txt	908	0	0	27	0	8.1. UNIDAD 1 LA ADMINISTRACIÓN POR PROCESOS
+source/base-cognitiva/bpm/bpm-metodologia-gestion-por-procesos.rst	372	12	2	0	0	Metodología para la gestión por procesos — modelo AMSAC/FONAFE (adaptación)
+source/base-cognitiva/bpm/index.rst	70	3	1	0	0	BPM CBOK — Referencia de consulta (síntesis)
+source/base-cognitiva/configuracion-claude-code/configuracion-ambitos.rst	199	15	0	0	0	De dónde sale un ajuste, y quién manda
+source/base-cognitiva/configuracion-claude-code/configuracion-esquema.rst	122	4	1	0	0	El esquema del archivo de ajustes
+source/base-cognitiva/configuracion-claude-code/configuracion-permisos.rst	149	5	0	1	0	Cómo se decide un permiso
+source/base-cognitiva/configuracion-claude-code/index.rst	77	3	4	0	0	Configuración del cliente — de dónde sale un ajuste y qué decide
+source/base-cognitiva/cosmic/cosmices.txt	728	0	0	0	0	Early Software Sizing with COSMIC: Practitioners Guide
+source/base-cognitiva/cosmic/cosmicllm.txt	359	0	0	0	0	LLM-Based Automation of COSMIC Functional Size Measurement from Use Cases
+source/base-cognitiva/cosmic/cosmicnfr.txt	4365	0	0	50	0	El Método de Medición de Tamaño Funcional COSMIC
+source/base-cognitiva/cosmic/cosmicp1.txt	947	0	0	12	0	Manual de medición DE COSMIC
+source/base-cognitiva/cosmic/cosmicp2.txt	924	0	0	18	0	Manual de Medición COSMIC
+source/base-cognitiva/cosmic/cosmicp3.txt	1421	0	0	48	0	Manual de Medición COSMIC
+source/base-cognitiva/cosmic/cosmicreqfmt.txt	471	0	0	0	0	COSMIC Measurement Manual
+source/base-cognitiva/cosmic/cosmictu1.txt	323	34	0	0	0	OVERVIEW — 7 TECHNIQUES
+source/base-cognitiva/cosmic/cosmictu2.txt	196	20	0	0	0	OVERVIEW
+source/base-cognitiva/cosmic/cosmictu3.txt	210	17	0	0	0	OVERVIEW
+source/base-cognitiva/cosmic/cosmicv402.txt	5119	0	0	187	0	El Método de Medición de Tamaño Funcional COSMIC
+source/base-cognitiva/cosmic/cosmicwa.txt	296	0	0	0	0	COSMIC Measurement Manual
+source/base-cognitiva/cosmic/cosmicwhatis.txt	221	10	0	2	0	1  COSMIC OVERVIEW
+source/base-cognitiva/cosmic/index.rst	56	3	2	0	0	COSMIC — Dimensionamiento funcional (ISO/IEC 19761)
+source/base-cognitiva/cs106x-abstracciones/cs106x-dfs-y-bfs.rst	349	9	4	0	1	Lectura 22 — Recorridos de grafos: DFS y BFS
+source/base-cognitiva/cs106x-abstracciones/cs106x-dijkstra-y-a-star.rst	272	8	5	0	1	Lectura 23 — Dijkstra y búsqueda A*
+source/base-cognitiva/cs106x-abstracciones/cs106x-flujos-y-rejilla.rst	921	30	5	7	1	Lectura 3 — Flujos de entrada/salida y la rejilla
+source/base-cognitiva/cs106x-abstracciones/cs106x-funciones-y-cadenas.rst	181	8	0	1	1	Lectura 2 — Funciones y cadenas
+source/base-cognitiva/cs106x-abstracciones/cs106x-herencia-y-polimorfismo.rst	344	13	3	1	0	CS 106X — Lectura 26: herencia y polimorfismo
+source/base-cognitiva/cs106x-abstracciones/cs106x-introduccion-y-cpp.rst	91	6	0	0	1	Lectura 1 — Introducción al curso y arranque en C++
+source/base-cognitiva/cs106x-abstracciones/cs106x-mapas-y-conjuntos.rst	549	12	6	5	1	Lectura 6 — Mapas, lexicones y conjuntos
+source/base-cognitiva/cs106x-abstracciones/cs106x-orden-topologico.rst	394	15	5	1	1	CS 106X — Lectura 25: orden topológico (Kahn y DFS recursivo)
+source/base-cognitiva/cs106x-abstracciones/cs106x-pilas-y-colas.rst	618	11	3	2	3	Lectura 5 — Big-O, pilas y colas
+source/base-cognitiva/cs106x-abstracciones/cs106x-tries-y-grafos.rst	450	13	4	0	1	Lectura 21 — Tries y grafos
+source/base-cognitiva/cs106x-abstracciones/cs106x-vectores-y-big-o.rst	1239	40	5	1	6	Lectura 4 — El vector, el ADT y la notación Big-O
+source/base-cognitiva/cs106x-abstracciones/index.rst	121	5	2	1	0	CS 106X — Abstracciones de programación (síntesis)
+source/base-cognitiva/entorno-claude-code/entorno-como-se-lee.rst	168	8	0	0	0	Una variable de entorno tiene tres estados, no dos
+source/base-cognitiva/entorno-claude-code/entorno-con-respaldo-declarado.rst	228	6	0	0	0	Qué hace el cliente cuando nadie asigna la variable
+source/base-cognitiva/entorno-claude-code/entorno-y-ajustes.rst	303	7	0	0	0	El entorno y el archivo de ajustes se escriben mutuamente
+source/base-cognitiva/entorno-claude-code/index.rst	84	3	4	0	0	Entorno del cliente — qué lee, con qué respaldo y de dónde
+source/base-cognitiva/erp-netsuite/erp-netsuite-accesos-adicionales.rst	97	6	0	0	0	Additional Access and Functionality: acceso externo y modulos instalables
+source/base-cognitiva/erp-netsuite/erp-netsuite-activos-fijos-fam.rst	96	6	0	0	0	Fixed Assets Management (FAM): ciclo de vida del activo fijo
+source/base-cognitiva/erp-netsuite/erp-netsuite-config-cuenta.rst	166	9	1	1	0	NetSuite ERP Fundamentals — Configuración de cuenta (síntesis)
+source/base-cognitiva/erp-netsuite/erp-netsuite-curso.rst	169	6	17	0	0	NetSuite ERP: Fundamentals — Estructura del curso (síntesis)
+source/base-cognitiva/erp-netsuite/erp-netsuite-finanzas-contabilidad.rst	180	8	0	0	1	ERP NetSuite — Configuracion financiera y contable (sintesis)
+source/base-cognitiva/erp-netsuite/erp-netsuite-glosario.rst	138	5	1	0	0	NetSuite ERP — Glosario (definiciones propias)
+source/base-cognitiva/erp-netsuite/erp-netsuite-herramientas-financieras.rst	106	7	0	0	0	Financial Tools: catalogo de cuentas, clasificaciones y presupuestos
+source/base-cognitiva/erp-netsuite/erp-netsuite-inventario-transacciones.rst	112	6	0	2	0	Transacciones de inventario en NetSuite
+source/base-cognitiva/erp-netsuite/erp-netsuite-item-master-items.rst	144	7	0	0	0	NetSuite ERP Fundamentals — Item Master: Items (síntesis)
+source/base-cognitiva/erp-netsuite/erp-netsuite-item-master-precios.rst	143	7	0	0	0	NetSuite ERP Fundamentals — Item Master: Pricing (síntesis)
+source/base-cognitiva/erp-netsuite/erp-netsuite-modelo-datos.rst	113	7	0	1	0	Modelo de datos de NetSuite
+source/base-cognitiva/erp-netsuite/erp-netsuite-navegacion.rst	178	10	1	0	0	NetSuite ERP Fundamentals — Navegación (síntesis)
+source/base-cognitiva/erp-netsuite/erp-netsuite-order-to-cash.rst	131	5	1	0	0	Order-to-Cash: del pedido al cobro
+source/base-cognitiva/erp-netsuite/erp-netsuite-procure-to-pay.rst	125	8	1	0	1	NetSuite ERP Fundamentals — Procure-to-Pay (síntesis)
+source/base-cognitiva/erp-netsuite/erp-netsuite-return-to-credit.rst	103	5	1	1	0	Return-to-Credit: devolucion y reembolso del cliente
+source/base-cognitiva/erp-netsuite/erp-netsuite-return-to-debit.rst	104	6	1	1	1	Return-to-Debit: devolucion al proveedor
+source/base-cognitiva/erp-netsuite/erp-netsuite-roles.rst	112	7	0	0	2	Roles y permisos en NetSuite
+source/base-cognitiva/erp-netsuite/index.rst	61	2	3	0	0	NetSuite ERP: Fundamentals — Referencia (síntesis)
+source/base-cognitiva/fundamentos/fnd-00-contexto-y-jerarquia.rst	833	26	0	2	1	FND_00: Contexto y Jerarquía de Documentación
+source/base-cognitiva/fundamentos/fnd-01-concepto-requisito.rst	547	31	4	41	0	FND_01: Concepto de Requisito
+source/base-cognitiva/fundamentos/fnd-02-reglas-de-negocio.rst	1011	43	6	19	0	FND_02: Reglas de Negocio
+source/base-cognitiva/fundamentos/fnd-03-casos-de-uso.rst	845	49	2	7	0	FND_03: Casos de Uso
+source/base-cognitiva/fundamentos/fnd-04-trazabilidad.rst	635	41	3	11	0	FND_04: Trazabilidad
+source/base-cognitiva/fundamentos/fnd-05-jerarquia-4-niveles.rst	714	46	1	15	0	FND_05: Jerarquia de 4 Niveles
+source/base-cognitiva/fundamentos/fnd-06-derivacion-vs-transformacion.rst	534	27	8	29	0	FND_06: Derivacion vs Transformacion
+source/base-cognitiva/fundamentos/fnd-07-requerimientos-funcionales.rst	609	38	5	34	0	FND_07: Requerimientos Funcionales
+source/base-cognitiva/fundamentos/fnd-08-solicitud-y-requerimiento-subsanacion.rst	397	19	6	11	2	FND_08: Solicitud y Requerimiento de subsanación (conceptos de intake)
+source/base-cognitiva/fundamentos/fnd-09-proceso-vs-procedimiento.rst	167	8	2	0	2	FND_09: Proceso vs Procedimiento
+source/base-cognitiva/fundamentos/fnd-10-objetivos-y-entrega-de-valor.rst	255	11	8	0	1	FND_10: Objetivos de negocio y entrega de valor
+source/base-cognitiva/fundamentos/index.rst	241	16	9	0	0	Fundamentos Conceptuales
+source/base-cognitiva/glosario.rst	400	6	6	4	3	Glosario
+source/base-cognitiva/harness-engineering/cap16-estado-medido.rst	217	6	4	0	0	Capítulo 16 — estado medido contra nuestro ejecutable
+source/base-cognitiva/harness-engineering/cap16-sistema-de-permisos.rst	693	43	1	3	3	Capítulo 16: Sistema de permisos
+source/base-cognitiva/harness-engineering/cap17-clasificador-yolo.rst	1106	36	2	4	10	Capítulo 17: El clasificador YOLO
+source/base-cognitiva/harness-engineering/cap17-estado-medido.rst	270	7	4	1	0	Capítulo 17 — estado medido contra nuestro ejecutable
+source/base-cognitiva/harness-engineering/cap17b-defensa-inyeccion-prompt.rst	493	17	1	5	17	Capítulo 17b: Defensa contra la inyección de prompt — del saneo Unicode a la defensa en pr
+source/base-cognitiva/harness-engineering/cap17b-estado-medido.rst	243	8	4	0	0	Capítulo 17b — qué sobrevive en el ejecutable que corremos
+source/base-cognitiva/harness-engineering/cap18-estado-medido.rst	332	8	3	0	1	Capítulo 18 — qué sobrevive en el ejecutable que corremos
+source/base-cognitiva/harness-engineering/cap18-hooks.rst	1152	56	1	1	14	Capítulo 18: Hooks — puntos de intercepción definidos por el usuario
+source/base-cognitiva/harness-engineering/cap18b-estado-medido.rst	494	9	5	2	0	Capítulo 18b — estado medido contra nuestro ejecutable
+source/base-cognitiva/harness-engineering/cap18b-sandbox.rst	1046	15	2	7	12	Capítulo 18b: sistema de sandbox — aislamiento multiplataforma de Seatbelt a Bubblewrap
+source/base-cognitiva/harness-engineering/cap19-claudemd.rst	1008	47	3	6	13	Capítulo 19 — CLAUDE.md: las instrucciones del usuario como capa de anulación
+source/base-cognitiva/harness-engineering/cap19-estado-medido.rst	306	7	3	1	1	Capítulo 19 — estado medido contra nuestro ejecutable
+source/base-cognitiva/harness-engineering/cap20-estado-medido.rst	412	9	3	0	2	Capítulo 20 — estado medido contra nuestro ejecutable
+source/base-cognitiva/harness-engineering/cap20-orquestacion-de-agentes.rst	899	28	3	5	1	Capítulo 20 — Derivación de agentes y orquestación
+source/base-cognitiva/harness-engineering/cap20b-equipos.rst	758	29	3	1	2	Capítulo 20b — Teams y colaboración multiproceso
+source/base-cognitiva/harness-engineering/cap20b-estado-medido.rst	438	9	16	0	2	Capítulo 20b — estado medido contra nuestro ejecutable
+source/base-cognitiva/harness-engineering/cap20c-estado-medido.rst	492	10	18	0	1	Capítulo 20c — estado medido contra nuestro ejecutable
+source/base-cognitiva/harness-engineering/cap20c-ultraplan.rst	527	14	0	0	6	Capítulo 20c: Ultraplan — planificación remota multiagente
+source/base-cognitiva/harness-engineering/cap21-effort-fast-mode-thinking.rst	686	32	0	4	2	Capítulo 21: Effort, Fast Mode y Thinking
+source/base-cognitiva/harness-engineering/cap21-estado-medido.rst	573	13	4	0	3	Capítulo 21 — qué sobrevive en nuestro ejecutable
+source/base-cognitiva/harness-engineering/index.rst	266	6	43	1	1	Harness engineering — Claude Code por dentro
+source/base-cognitiva/herramientas-claude-code/herramienta-conjuntos-declarados.rst	173	8	0	0	1	Los conjuntos de herramientas que el binario declara
+source/base-cognitiva/herramientas-claude-code/herramienta-permisos-por-regla.rst	136	6	0	1	0	La forma de una regla de permiso, validada por herramienta
+source/base-cognitiva/herramientas-claude-code/herramienta-timeout.rst	120	6	0	0	0	La espera de una herramienta — cómo se resuelve
+source/base-cognitiva/herramientas-claude-code/index.rst	245	3	1	0	0	Herramientas del cliente — los conjuntos que las gobiernan
+source/base-cognitiva/hexagonal-architecture/index.rst	275	8	0	0	1	Hexagonal Architecture — puertos y adaptadores
+source/base-cognitiva/hooks-claude-code/hook-catalogo-de-herramientas.rst	248	7	4	0	0	El catálogo de herramientas — y por qué contarlo engaña
+source/base-cognitiva/hooks-claude-code/hook-config-change.rst	145	9	1	0	0	ConfigChange — un cambio de configuración se puede vetar en caliente
+source/base-cognitiva/hooks-claude-code/hook-cwd-changed.rst	147	9	2	0	0	CwdChanged — el directorio de trabajo cambió, y trae un canal de entorno
+source/base-cognitiva/hooks-claude-code/hook-directory-added.rst	149	9	1	0	0	DirectoryAdded — un repo entró a la sesión a mitad de camino
+source/base-cognitiva/hooks-claude-code/hook-elicitation-result.rst	140	9	1	0	0	ElicitationResult — la respuesta del usuario todavía se puede cambiar
+source/base-cognitiva/hooks-claude-code/hook-elicitation.rst	140	9	1	0	0	Elicitation — un servidor MCP pide datos al usuario
+source/base-cognitiva/hooks-claude-code/hook-file-changed.rst	149	9	2	0	0	FileChanged — vigilar un archivo por nombre, con matcher propio
+source/base-cognitiva/hooks-claude-code/hook-instructions-loaded.rst	163	9	2	0	0	InstructionsLoaded — qué regla se cargó, por qué, y qué glob la trajo
+source/base-cognitiva/hooks-claude-code/hook-message-display.rst	140	9	0	0	0	MessageDisplay — reescribir lo que se ve, sin tocar lo que se guarda
+source/base-cognitiva/hooks-claude-code/hook-notification.rst	126	9	0	0	0	Notification — cuando el cliente emite un aviso
+source/base-cognitiva/hooks-claude-code/hook-payload-comun.rst	273	10	5	0	0	El payload — el bloque común y el de SubagentStart/Stop
+source/base-cognitiva/hooks-claude-code/hook-permission-denied.rst	141	9	1	0	0	PermissionDenied — el clasificador denegó, y se le puede decir al modelo que reintente
+source/base-cognitiva/hooks-claude-code/hook-permission-request.rst	142	9	2	1	0	PermissionRequest — decidir un permiso sin la persona
+source/base-cognitiva/hooks-claude-code/hook-post-compact.rst	132	9	1	0	0	PostCompact — después de compactar, con el resumen en la mano
+source/base-cognitiva/hooks-claude-code/hook-post-tool-batch.rst	144	9	1	1	0	PostToolBatch — una vez por bloque, no una vez por herramienta
+source/base-cognitiva/hooks-claude-code/hook-post-tool-use-failure.rst	144	9	1	0	0	PostToolUseFailure — la rama de fallo, con interrupción y timeout separados
+source/base-cognitiva/hooks-claude-code/hook-post-tool-use.rst	143	9	3	0	0	PostToolUse — después de una herramienta, con su respuesta
+source/base-cognitiva/hooks-claude-code/hook-pre-compact.rst	138	9	2	0	0	PreCompact — el único evento cuyo stdout dirige la compactación
+source/base-cognitiva/hooks-claude-code/hook-pre-tool-use.rst	145	9	2	0	1	PreToolUse — antes de la herramienta, y puede impedirla
+source/base-cognitiva/hooks-claude-code/hook-session-end.rst	126	9	2	0	0	SessionEnd — la sesión termina, con su razón
+source/base-cognitiva/hooks-claude-code/hook-session-start.rst	139	9	2	1	1	SessionStart — el arranque, y su stdout lo lee Claude
+source/base-cognitiva/hooks-claude-code/hook-setup.rst	135	9	0	0	0	Setup — init y mantenimiento del repositorio
+source/base-cognitiva/hooks-claude-code/hook-stop-failure.rst	152	9	3	0	0	StopFailure — el turno murió por un error de API, y nadie escucha
+source/base-cognitiva/hooks-claude-code/hook-stop.rst	157	9	4	0	0	Stop — el único evento que impide cerrar el turno
+source/base-cognitiva/hooks-claude-code/hook-subagent-start.rst	146	9	2	0	0	SubagentStart — el arranque del subagente, y su contexto
+source/base-cognitiva/hooks-claude-code/hook-subagent-stop.rst	158	9	3	0	0	SubagentStop — el fin del subagente, y el campo que decide su nivel
+source/base-cognitiva/hooks-claude-code/hook-task-completed.rst	148	9	2	0	0	TaskCompleted — impedir que una tarea se dé por cerrada
+source/base-cognitiva/hooks-claude-code/hook-task-created.rst	140	9	1	0	0	TaskCreated — impedir que una tarea nazca mal formada
+source/base-cognitiva/hooks-claude-code/hook-teammate-idle.rst	140	9	1	0	0	TeammateIdle — impedir que un compañero de equipo se detenga
+source/base-cognitiva/hooks-claude-code/hook-user-prompt-expansion.rst	138	9	1	0	0	UserPromptExpansion — cuando un slash command se convierte en prompt
+source/base-cognitiva/hooks-claude-code/hook-user-prompt-submit.rst	136	9	2	0	0	UserPromptSubmit — el prompt del usuario, antes de que lo vea el modelo
+source/base-cognitiva/hooks-claude-code/hook-worktree-create.rst	144	9	2	1	0	WorktreeCreate — el aislamiento, delegado a un script propio
+source/base-cognitiva/hooks-claude-code/hook-worktree-remove.rst	135	9	1	1	0	WorktreeRemove — la otra mitad del contrato de aislamiento
+source/base-cognitiva/hooks-claude-code/index.rst	254	5	33	0	1	Hooks del cliente — los 31 eventos que el binario declara
+source/base-cognitiva/index.rst	194	1	0	0	1	Base Cognitiva
+source/base-cognitiva/learning-by-doing/formas-probadas.rst	300	10	5	1	0	Formas probadas — qué opción sirvió, y con qué medición
+source/base-cognitiva/learning-by-doing/index.rst	159	7	1	0	0	Learning by doing — aprender haciendo
+source/base-cognitiva/modelado-negocios/bpmn-gateways-tipos.rst	200	8	5	1	0	BPMN — los siete tipos de puerta de enlace (*gateway*)
+source/base-cognitiva/modelado-negocios/bpmn-layout-kitzmann-2009.rst	339	13	3	2	0	Modelado de negocios — Layout automático de diagramas BPMN (adaptación)
+source/base-cognitiva/modelado-negocios/index.rst	53	2	1	0	0	Modelado de negocios — Referencia (adaptación)
+source/base-cognitiva/modelado-negocios/mn-u1-principios.rst	255	13	3	0	0	Modelado de negocios — U1: principios y modelado con UML (adaptación)
+source/base-cognitiva/modelado-negocios/mn-u2-bpmn.rst	317	19	3	2	0	Modelado de negocios — U2: notación BPMN (adaptación)
+source/base-cognitiva/modelado-negocios/mn-u3-uml-bpmn.rst	235	14	4	2	1	Modelado de negocios — U3: UML y BPMN en conjunto (adaptación)
+source/base-cognitiva/modelado-negocios/mn-u4-modelo-conceptual.rst	204	15	3	0	0	Modelado de negocios — U4: modelo conceptual (adaptación)
+source/base-cognitiva/oais/ccsds-650-0-m-3.pdf	0	0	0	0	0	(pdf)
+source/base-cognitiva/oais/ccsds-650-0-m-3.txt	8084	0	0	0	0	Recommendation for Space Data System Practices
+source/base-cognitiva/oais/index.rst	204	5	15	0	1	OAIS — Modelo de referencia (CCSDS 650.0-M-3, ISO 14721)
+source/base-cognitiva/oauth-browser-based-apps/cap5-amenaza-javascript-malicioso.rst	354	10	0	1	0	Capitulo 5 — La amenaza del JavaScript malicioso
+source/base-cognitiva/oauth-browser-based-apps/cap6-patrones-arquitectura-aplicacion.rst	1344	64	0	31	0	Capitulo 6 — Patrones de arquitectura de aplicacion
+source/base-cognitiva/oauth-browser-based-apps/cap7-patrones-desaconsejados-obsoletos.rst	383	16	1	6	0	Capitulo 7 — Patrones de arquitectura desaconsejados y obsoletos
+source/base-cognitiva/oauth-browser-based-apps/cap8-almacenamiento-tokens-navegador.rst	239	7	0	1	0	Capitulo 8 — Almacenamiento de tokens en el navegador
+source/base-cognitiva/oauth-browser-based-apps/cap9-consideraciones-seguridad.rst	119	5	0	0	0	Capitulo 9 — Consideraciones de seguridad
+source/base-cognitiva/oauth-browser-based-apps/index.rst	35	1	1	0	0	OAuth 2.0 para aplicaciones de navegador (draft IETF) — traduccion
+source/base-cognitiva/odoo-entorno-desarrollo/cap1-anatomia-de-una-instancia.rst	337	10	2	0	1	Capitulo 1 — La anatomia de una instancia, y por que sobrevivio a odoo.sh
+source/base-cognitiva/odoo-entorno-desarrollo/cap1-instalacion-y-suscripcion.rst	356	7	4	0	0	Capítulo 1 (4554OS) — suscripción, arranque operativo y gestión de bases
+source/base-cognitiva/odoo-entorno-desarrollo/cap1-plataforma-y-constructor-de-sitios.rst	235	6	1	0	1	Capitulo 1 (B17204) — la plataforma, sus ediciones, y el eje L0 que ilumina
+source/base-cognitiva/odoo-entorno-desarrollo/cap1-recetas-de-operacion.rst	400	6	3	0	0	Capitulo 1 — Recetas de operacion, edicion Odoo 19
+source/base-cognitiva/odoo-entorno-desarrollo/cap10-acceso-y-seguridad.rst	271	6	3	0	0	Capítulo 10 — Acceso y seguridad: grupos, ACL, record rules y sus siete recetas
+source/base-cognitiva/odoo-entorno-desarrollo/cap11-internacionalizacion.rst	294	8	2	0	0	B34177 cap. 11 — internacionalizacion
+source/base-cognitiva/odoo-entorno-desarrollo/cap12-automatizacion-y-reportes.rst	308	6	1	0	1	Capítulo 12 — Automatización, workflows y reportes
+source/base-cognitiva/odoo-entorno-desarrollo/cap13-servidor-web-y-rutas.rst	297	7	0	0	1	Capítulo 13 — Servidor web y rutas
+source/base-cognitiva/odoo-entorno-desarrollo/cap14-cliente-web.rst	300	6	1	1	1	Capítulo 14 — Cliente web: widgets, RPC, vistas nuevas y onboarding
+source/base-cognitiva/odoo-entorno-desarrollo/cap15-owl.rst	274	6	2	0	1	Capítulo 15 — La Odoo Web Library (OWL): componentes, hooks y ciclo de vida
+source/base-cognitiva/odoo-entorno-desarrollo/cap16-pruebas-automatizadas.rst	314	6	4	0	0	Capítulo 16 — Pruebas automatizadas: Python, HOOT y recorridos guiados
+source/base-cognitiva/odoo-entorno-desarrollo/cap17-llamadas-remotas.rst	308	6	3	1	0	Capítulo 17 — Llamadas remotas
+source/base-cognitiva/odoo-entorno-desarrollo/cap18-rendimiento.rst	303	6	2	1	0	Capítulo 18 — Rendimiento y optimización
+source/base-cognitiva/odoo-entorno-desarrollo/cap19-punto-de-venta.rst	328	7	3	1	1	Capítulo 19 — Punto de venta: arquitectura, extensión y pasarelas
+source/base-cognitiva/odoo-entorno-desarrollo/cap2-instancias-y-ciclo-de-modulos.rst	363	6	3	0	0	Capitulo 2 — Instancias y ciclo de vida de los modulos, edicion Odoo 19
+source/base-cognitiva/odoo-entorno-desarrollo/cap2-sitio-paginas-y-menus.rst	244	6	3	2	0	Capitulo 2 (B17204) — el modelo del sitio detras del constructor
+source/base-cognitiva/odoo-entorno-desarrollo/cap20-correo.rst	315	6	3	0	0	Capítulo 20 — Gestión de correo: servidores, chatter, plantillas y digest
+source/base-cognitiva/odoo-entorno-desarrollo/cap21-iot-box.rst	322	8	2	1	1	Capítulo 21 — La IoT Box: hardware de borde, emparejamiento y salida a dispositivo
+source/base-cognitiva/odoo-entorno-desarrollo/cap3-anatomia-de-un-addon.rst	398	12	6	0	0	Anatomía de un addon — manifiesto, estructura y ``scaffold``
+source/base-cognitiva/odoo-entorno-desarrollo/cap3-bloques-de-estructura.rst	153	5	3	0	1	B17204 cap. 3 — bloques de estructura y ajustes de sitio
+source/base-cognitiva/odoo-entorno-desarrollo/cap4-modelos-y-campos.rst	320	7	3	0	0	B34177 cap. 4 — modelos y campos
+source/base-cognitiva/odoo-entorno-desarrollo/cap5-metodos-y-recordsets.rst	300	5	2	0	2	B34177 cap. 5 — métodos y recordsets
+source/base-cognitiva/odoo-entorno-desarrollo/cap6-datos-de-modulo.rst	285	8	2	0	0	B34177 cap. 6 — datos de modulo
+source/base-cognitiva/odoo-entorno-desarrollo/cap7-depuracion.rst	229	5	6	0	0	Odoo Development Cookbook cap. 7 — depuracion de modulos
+source/base-cognitiva/odoo-entorno-desarrollo/cap8-tecnicas-avanzadas-de-servidor.rst	210	3	2	0	0	Capítulo 8 — Técnicas avanzadas de servidor
+source/base-cognitiva/odoo-entorno-desarrollo/cap9-vistas-de-backend.rst	296	3	1	0	0	Capítulo 9 — Vistas de backend: menús, acciones y sus veinte recetas
+source/base-cognitiva/odoo-entorno-desarrollo/index.rst	146	4	3	0	0	Entorno y plataforma de Odoo — sintesis por capitulo
+source/base-cognitiva/plantuml-guide/color-palette.rst	233	7	0	0	0	Color Palette — PlantUML Dark Theme Kaupamex
+source/base-cognitiva/plantuml-guide/diagramas-de-referencia.rst	120	6	11	1	0	Catálogo de diagramas de referencia Kaupamex
+source/base-cognitiva/plantuml-guide/guidelines.rst	175	9	1	2	0	PlantUML — Guia de uso centralizado
+source/base-cognitiva/plantuml-guide/index.rst	17	1	0	0	0	Guia PlantUML
+source/base-cognitiva/pmbok/PMBOK7_AC.pdf	0	0	0	0	0	(pdf)
+source/base-cognitiva/pmbok/index.rst	49	2	3	0	0	PMBOK 7 — Referencia de consulta (síntesis)
+source/base-cognitiva/pmbok/pmbok-gestion-requisitos.rst	323	12	9	1	1	PMBOK 7 — Cómo se gestionan los requisitos (síntesis)
+source/base-cognitiva/pmbok/pmbok-glosario.rst	247	7	5	1	1	PMBOK 7 — Glosario (definiciones propias)
+source/base-cognitiva/pmbok/pmbok-marco.rst	236	10	1	1	0	PMBOK 7 — Marco (síntesis para consulta interna)
+source/base-cognitiva/uml/cuando-usar-cada-diagrama.rst	569	22	14	1	0	Guía rápida — Cuándo usar cada diagrama UML
+source/base-cognitiva/uml/index.rst	101	6	4	0	0	UML — Notación y Diagramas
+source/base-cognitiva/uml/uml-01-introduccion.rst	503	20	4	0	0	UML_01: Introducción al UML
+source/base-cognitiva/uml/uml-02-orientacion-objetos.rst	1218	21	4	3	12	UML_02: Orientación a objetos
+source/base-cognitiva/uml/uml-03-uso-orientacion-objetos.rst	671	10	4	0	1	UML_03: Uso de la orientación a objetos
+source/base-cognitiva/uml/uml-04-uso-relaciones.rst	770	17	4	4	0	UML_04: Uso de relaciones
+source/base-cognitiva/uml/uml-05-agregacion-composicion-interfaces.rst	554	11	4	2	0	UML_05: Agregación, composición, interfaces y realización
+source/base-cognitiva/uml/uml-06-introduccion-casos-uso.rst	506	15	5	3	0	UML_06: Introducción a los casos de uso
+source/base-cognitiva/uml/uml-07-diagramas-casos-uso.rst	819	26	5	3	3	UML_07: Diagramas de casos de uso
+source/base-cognitiva/uml/uml-08-diagramas-estados.rst	637	16	4	3	0	UML_08: Diagramas de estados
+source/base-cognitiva/uml/uml-09-diagramas-secuencias.rst	674	15	4	2	0	UML_09: Diagramas de secuencias
+source/base-cognitiva/uml/uml-10-diagramas-colaboraciones.rst	637	19	4	1	0	UML_10: Diagramas de colaboraciones
+source/base-cognitiva/uml/uml-11-diagramas-actividades.rst	433	13	2	0	0	UML_11: Diagramas de actividades
+source/base-cognitiva/uml/uml-12-diagramas-componentes.rst	561	17	2	0	3	UML_12: Diagramas de componentes
+source/base-cognitiva/uml/uml-13-diagramas-distribucion.rst	426	12	2	0	0	UML_13: Diagramas de distribución

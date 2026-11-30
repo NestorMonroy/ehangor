@@ -1,0 +1,17 @@
+docs/source/knowledge-base/methodology/external-research.md: missing ../research/applicability-matrix.md
+docs/source/knowledge-base/methodology/external-research.md: missing ../research/thyrox-analysis.md
+docs/source/knowledge-base/methodology/framework-integration.md: missing anchor ../../requirements/functional-requirements.md#4-cualificación-preliminar-110
+docs/source/knowledge-base/methodology/framework-integration.md: missing ../../quality/verification-model.md#6-lecciones-aprendidas-y-controles
+docs/source/knowledge-base/methodology/framework-integration.md: missing ../../engineering/documentation-strategy.md#6-sphinx-plantuml-y-mermaid
+docs/source/knowledge-base/methodology/work-product-model.md: missing ../../quality/verification-model.md
+docs/source/knowledge-base/methodology/work-product-model.md: missing anchor ../../requirements/functional-requirements.md#4-cualificación-preliminar-110
+docs/source/knowledge-base/methodology/work-product-model.md: missing ../../engineering/documentation-strategy.md#4-dirección-hacia-restructuredtext
+docs/source/knowledge-base/methodology/work-product-model.md: missing anchor ../../project-management/continuity-plan.md#6-secuencia-de-continuidad-110
+docs/source/knowledge-base/methodology/work-product-model.md: missing anchor ../../requirements/functional-requirements.md#4-cualificación-preliminar-110
+docs/source/knowledge-base/research/kaupamex-analysis.md: missing anchor ../../requirements/functional-requirements.md#4-cualificación-preliminar-110
+docs/source/knowledge-base/research/kaupamex-analysis.md: missing ../../quality/verification-model.md#6-lecciones-aprendidas-y-controles
+docs/source/quality/experiments/t33-process-tree-termination.md: missing ../../../../scripts/experiments/process_tree_termination.py
+README.md: missing third_party/ffmpeg/SOURCE.md
+README.md: missing LICENSE
+links: 15 broken; third-party (not modified, not failing): 11
+requirements model: 15 problems

@@ -1,0 +1,16 @@
+Platform: Windows-11-10.0.26200-SP0 | Python 3.12.13
+| Scenario | Strategy | Alive after | Details |
+|---|---|---|---|
+| terminate_tree | worker_kill_only | child, grandchild | {"partial_bytes_kept": 417792, "partial_bytes_before": 12288, "partial_is_intact": true, "repeated_terminate": "no error"} |
+| isolation_other_tree_alive | worker_kill_only | worker, child, grandchild | {"target_alive_after": ["child", "grandchild"]} |
+| worker_already_dead | worker_kill_only | ERROR | {"error": "PermissionError(13, 'El proceso no tiene acceso al archivo porque est� siendo utilizado por otro proceso')"} |
+| main_process_dies | worker_kill_only | ERROR | {"error": "PermissionError(13, 'El proceso no tiene acceso al archivo porque est� siendo utilizado por otro proceso')"} |
+| terminate_tree | taskkill_tree | none | {"taskkill": ["0: CORRECTO: el proceso con PID 6336 (proceso secundario de PID 11800)\nha sido terminado.\nCORRECTO: el proceso con PID 11800 (proceso secundario de PID 10004)\nha sido terminado.\nCORRECTO: el proceso con PID 10004 (proceso secundario de PID 7884)\nha sido terminado.\nCORRECTO: el proceso con PID 7884 (proceso secundario de PID 3464)\nha sido terminado.\nCORRECTO: el proceso con PID 3464 (proceso secundario de PID 24928)\nha sido terminado.", "128: "], "partial_bytes_kept": 20480, "partial_bytes_before": 12288, "partial_is_intact": true, "repeated_terminate": "no error"} |
+| isolation_other_tree_alive | taskkill_tree | worker, child, grandchild | {"target_alive_after": []} |
+| worker_already_dead | taskkill_tree | ERROR | {"error": "PermissionError(13, 'El proceso no tiene acceso al archivo porque est� siendo utilizado por otro proceso')"} |
+| main_process_dies | taskkill_tree | ERROR | {"error": "PermissionError(13, 'El proceso no tiene acceso al archivo porque est� siendo utilizado por otro proceso')"} |
+| terminate_tree | job_object | none | {"job_total_processes": 5, "job_active_processes": 0, "partial_bytes_kept": 8192, "partial_bytes_before": 8192, "partial_is_intact": true, "repeated_terminate": "no error"} |
+| isolation_other_tree_alive | job_object | worker, child, grandchild | {"target_alive_after": []} |
+| worker_crashed_then_terminate | job_object | none | {"job_total_processes": 5, "job_active_processes": 0} |
+| main_process_killed | job_object | none | {} |
+| terminate_tree | job_object_assigned_late | ERROR | {"error": "PermissionError(13, 'El proceso no tiene acceso al archivo porque est� siendo utilizado por otro proceso')"} |

@@ -1,0 +1,923 @@
+{
+ "package": "by.green.tuber",
+ "version_name": "0.2.0.3",
+ "version_code": "152",
+ "min_sdk": "23",
+ "target_sdk": "36",
+ "permissions": [
+  "android.intent.action.QUICKBOOT_POWERON",
+  "android.permission.ACCESS_ADSERVICES_AD_ID",
+  "android.permission.ACCESS_ADSERVICES_ATTRIBUTION",
+  "android.permission.ACCESS_ADSERVICES_TOPICS",
+  "android.permission.ACCESS_NETWORK_STATE",
+  "android.permission.FOREGROUND_SERVICE",
+  "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+  "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+  "android.permission.INTERNET",
+  "android.permission.POST_NOTIFICATIONS",
+  "android.permission.READ_EXTERNAL_STORAGE",
+  "android.permission.RECEIVE_BOOT_COMPLETED",
+  "android.permission.REQUEST_DELETE_PACKAGES",
+  "android.permission.SYSTEM_ALERT_WINDOW",
+  "android.permission.WAKE_LOCK",
+  "android.permission.WRITE_EXTERNAL_STORAGE",
+  "by.green.tuber.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+  "com.android.vending.BILLING",
+  "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE",
+  "com.google.android.gms.permission.AD_ID"
+ ],
+ "features": [
+  "android.hardware.touchscreen",
+  "android.software.leanback"
+ ],
+ "components": [
+  {
+   "kind": "activity",
+   "name": "by.green.tuber.AccActivity",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "by.green.tuber.StopAdsActivity",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "by.green.tuber.update.UpdateActivity",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "by.green.tuber.util.feedback.FeedbackActivity",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "by.green.tuber.VipActivity",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "by.green.tuber.download.DownloadActivity",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "by.green.tuber.AccountActivity",
+   "exported": null,
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "by.green.tuber.SafetyActivity",
+   "exported": null,
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "by.green.tuber.MainActivity",
+   "exported": "true",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": [
+    {
+     "actions": [
+      "android.intent.action.MAIN"
+     ],
+     "categories": [
+      "android.intent.category.LAUNCHER",
+      "android.intent.category.LEANBACK_LAUNCHER"
+     ],
+     "data": []
+    }
+   ]
+  },
+  {
+   "kind": "activity",
+   "name": "by.green.tuber.player.PlayQueueActivity",
+   "exported": null,
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "by.green.tuber.settings.SettingsActivity",
+   "exported": null,
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "by.green.tuber.PanicResponderActivity",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": [
+    {
+     "actions": [
+      "info.guardianproject.panic.action.TRIGGER"
+     ],
+     "categories": [
+      "android.intent.category.DEFAULT"
+     ],
+     "data": []
+    }
+   ]
+  },
+  {
+   "kind": "activity",
+   "name": "by.green.tuber.ExitActivity",
+   "exported": null,
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "by.green.tuber.error.ErrorActivity",
+   "exported": null,
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "by.green.tuber.util.FilePickerActivityHelper",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": [
+    {
+     "actions": [
+      "android.intent.action.GET_CONTENT"
+     ],
+     "categories": [
+      "android.intent.category.DEFAULT"
+     ],
+     "data": []
+    }
+   ]
+  },
+  {
+   "kind": "activity",
+   "name": "by.green.tuber.error.ReCaptchaActivity",
+   "exported": null,
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "by.green.tuber.RouterActivity",
+   "exported": "true",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": [
+    {
+     "actions": [
+      "android.intent.action.VIEW",
+      "android.media.action.MEDIA_PLAY_FROM_SEARCH",
+      "android.nfc.action.NDEF_DISCOVERED"
+     ],
+     "categories": [
+      "android.intent.category.DEFAULT",
+      "android.intent.category.BROWSABLE"
+     ],
+     "data": [
+      {
+       "scheme": "http"
+      },
+      {
+       "scheme": "https"
+      }
+     ]
+    },
+    {
+     "actions": [
+      "android.intent.action.SEND"
+     ],
+     "categories": [
+      "android.intent.category.DEFAULT"
+     ],
+     "data": [
+      {
+       "mimeType": "text/plain"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "activity",
+   "name": "by.green.tuber.signup.SignUpActivity",
+   "exported": null,
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.yandex.mobile.ads.common.AdActivity",
+   "exported": null,
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.yandex.mobile.ads.features.debugpanel.ui.IntegrationInspectorActivity",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.google.android.gms.ads.AdActivity",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.google.android.gms.ads.OutOfContextTestingActivity",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.google.android.gms.ads.NotificationHandlerActivity",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.android.billingclient.api.ProxyBillingActivity",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.android.billingclient.api.ProxyBillingActivityV2",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.google.android.gms.common.api.GoogleApiActivity",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.facebook.ads.AudienceNetworkActivity",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.jakewharton.processphoenix.ProcessPhoenix",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.google.android.play.core.common.PlayCoreDialogWrapperActivity",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "service",
+   "name": "by.green.tuber.notifications.NotificationService",
+   "exported": "true",
+   "foregroundServiceType": null,
+   "permission": "android.permission.BIND_JOB_SERVICE",
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "service",
+   "name": "by.green.tuber.player.PlayerService",
+   "exported": "false",
+   "foregroundServiceType": "0x00000002",
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": [
+    {
+     "actions": [
+      "android.intent.action.MEDIA_BUTTON"
+     ],
+     "categories": [],
+     "data": []
+    }
+   ]
+  },
+  {
+   "kind": "service",
+   "name": "us.shandian.giga.service.DownloadManagerService",
+   "exported": null,
+   "foregroundServiceType": "0x00000001",
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "service",
+   "name": "by.green.tuber.RouterActivity$FetcherService",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "service",
+   "name": "io.appmetrica.analytics.internal.AppMetricaService",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": [
+    {
+     "actions": [
+      "io.appmetrica.analytics.IAppMetricaService"
+     ],
+     "categories": [
+      "android.intent.category.DEFAULT"
+     ],
+     "data": [
+      {
+       "scheme": "appmetrica"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "service",
+   "name": "com.google.android.gms.ads.AdService",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "service",
+   "name": "androidx.work.impl.background.systemalarm.SystemAlarmService",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "service",
+   "name": "androidx.work.impl.background.systemjob.SystemJobService",
+   "exported": "true",
+   "foregroundServiceType": null,
+   "permission": "android.permission.BIND_JOB_SERVICE",
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "service",
+   "name": "androidx.work.impl.foreground.SystemForegroundService",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "service",
+   "name": "com.google.firebase.components.ComponentDiscoveryService",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "service",
+   "name": "androidx.room.MultiInstanceInvalidationService",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "service",
+   "name": "org.acra.sender.LegacySenderService",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "service",
+   "name": "org.acra.sender.JobSenderService",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": "android.permission.BIND_JOB_SERVICE",
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "service",
+   "name": "com.google.android.datatransport.runtime.backends.TransportBackendDiscovery",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "service",
+   "name": "com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": "android.permission.BIND_JOB_SERVICE",
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "receiver",
+   "name": "by.green.tuber.notifications.NotificationDismissedReceiver",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "receiver",
+   "name": "by.green.tuber.WakeUpNotificationBroadcastReceiver",
+   "exported": "true",
+   "foregroundServiceType": null,
+   "permission": "android.permission.RECEIVE_BOOT_COMPLETED",
+   "targetActivity": null,
+   "intent_filters": [
+    {
+     "actions": [
+      "android.intent.action.BOOT_COMPLETED",
+      "android.intent.action.QUICKBOOT_POWERON"
+     ],
+     "categories": [],
+     "data": []
+    }
+   ]
+  },
+  {
+   "kind": "receiver",
+   "name": "androidx.media.session.MediaButtonReceiver",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": [
+    {
+     "actions": [
+      "android.intent.action.MEDIA_BUTTON"
+     ],
+     "categories": [],
+     "data": []
+    }
+   ]
+  },
+  {
+   "kind": "receiver",
+   "name": "androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "receiver",
+   "name": "androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": [
+    {
+     "actions": [
+      "android.intent.action.ACTION_POWER_CONNECTED",
+      "android.intent.action.ACTION_POWER_DISCONNECTED"
+     ],
+     "categories": [],
+     "data": []
+    }
+   ]
+  },
+  {
+   "kind": "receiver",
+   "name": "androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": [
+    {
+     "actions": [
+      "android.intent.action.BATTERY_OKAY",
+      "android.intent.action.BATTERY_LOW"
+     ],
+     "categories": [],
+     "data": []
+    }
+   ]
+  },
+  {
+   "kind": "receiver",
+   "name": "androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": [
+    {
+     "actions": [
+      "android.intent.action.DEVICE_STORAGE_LOW",
+      "android.intent.action.DEVICE_STORAGE_OK"
+     ],
+     "categories": [],
+     "data": []
+    }
+   ]
+  },
+  {
+   "kind": "receiver",
+   "name": "androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": [
+    {
+     "actions": [
+      "android.net.conn.CONNECTIVITY_CHANGE"
+     ],
+     "categories": [],
+     "data": []
+    }
+   ]
+  },
+  {
+   "kind": "receiver",
+   "name": "androidx.work.impl.background.systemalarm.RescheduleReceiver",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": [
+    {
+     "actions": [
+      "android.intent.action.BOOT_COMPLETED",
+      "android.intent.action.TIME_SET",
+      "android.intent.action.TIMEZONE_CHANGED"
+     ],
+     "categories": [],
+     "data": []
+    }
+   ]
+  },
+  {
+   "kind": "receiver",
+   "name": "androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": [
+    {
+     "actions": [
+      "androidx.work.impl.background.systemalarm.UpdateProxies"
+     ],
+     "categories": [],
+     "data": []
+    }
+   ]
+  },
+  {
+   "kind": "receiver",
+   "name": "androidx.work.impl.diagnostics.DiagnosticsReceiver",
+   "exported": "true",
+   "foregroundServiceType": null,
+   "permission": "android.permission.DUMP",
+   "targetActivity": null,
+   "intent_filters": [
+    {
+     "actions": [
+      "androidx.work.diagnostics.REQUEST_DIAGNOSTICS"
+     ],
+     "categories": [],
+     "data": []
+    }
+   ]
+  },
+  {
+   "kind": "receiver",
+   "name": "androidx.profileinstaller.ProfileInstallReceiver",
+   "exported": "true",
+   "foregroundServiceType": null,
+   "permission": "android.permission.DUMP",
+   "targetActivity": null,
+   "intent_filters": [
+    {
+     "actions": [
+      "androidx.profileinstaller.action.INSTALL_PROFILE"
+     ],
+     "categories": [],
+     "data": []
+    },
+    {
+     "actions": [
+      "androidx.profileinstaller.action.SKIP_FILE"
+     ],
+     "categories": [],
+     "data": []
+    },
+    {
+     "actions": [
+      "androidx.profileinstaller.action.SAVE_PROFILE"
+     ],
+     "categories": [],
+     "data": []
+    },
+    {
+     "actions": [
+      "androidx.profileinstaller.action.BENCHMARK_OPERATION"
+     ],
+     "categories": [],
+     "data": []
+    }
+   ]
+  },
+  {
+   "kind": "receiver",
+   "name": "com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "provider",
+   "name": "androidx.core.content.FileProvider",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "provider",
+   "name": "com.yandex.mobile.ads.core.initializer.MobileAdsInitializeProvider",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "provider",
+   "name": "com.yandex.mobile.ads.features.debugpanel.data.local.DebugPanelFileProvider",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "provider",
+   "name": "io.appmetrica.analytics.internal.PreloadInfoContentProvider",
+   "exported": "true",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "provider",
+   "name": "com.google.android.gms.ads.MobileAdsInitProvider",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "provider",
+   "name": "androidx.startup.InitializationProvider",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "provider",
+   "name": "com.google.firebase.provider.FirebaseInitProvider",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "provider",
+   "name": "com.facebook.ads.AudienceNetworkContentProvider",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "provider",
+   "name": "com.squareup.picasso.PicassoProvider",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "provider",
+   "name": "org.acra.attachment.AcraContentProvider",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  }
+ ],
+ "metadata": [
+  {
+   "name": "com.google.android.gms.ads.DELAY_APP_MEASUREMENT_INIT",
+   "value": "true"
+  },
+  {
+   "name": "android.app.lib_name",
+   "value": ""
+  },
+  {
+   "name": "com.google.android.gms.ads.APPLICATION_ID",
+   "value": "ca-app-pub-6748037308086919~3087677936"
+  },
+  {
+   "name": "com.yandex.mobile.ads.AUTOMATIC_SDK_INITIALIZATION",
+   "value": "false"
+  },
+  {
+   "name": "android.support.FILE_PROVIDER_PATHS",
+   "value": null
+  },
+  {
+   "name": "android.webkit.WebView.MetricsOptOut",
+   "value": "true"
+  },
+  {
+   "name": "com.samsung.android.keepalive.density",
+   "value": "true"
+  },
+  {
+   "name": "com.samsung.android.multidisplay.keep_process_alive",
+   "value": "true"
+  },
+  {
+   "name": "android.support.FILE_PROVIDER_PATHS",
+   "value": null
+  },
+  {
+   "name": "androidx.work.WorkManagerInitializer",
+   "value": "androidx.startup"
+  },
+  {
+   "name": "androidx.emoji2.text.EmojiCompatInitializer",
+   "value": "androidx.startup"
+  },
+  {
+   "name": "androidx.lifecycle.ProcessLifecycleInitializer",
+   "value": "androidx.startup"
+  },
+  {
+   "name": "androidx.profileinstaller.ProfileInstallerInitializer",
+   "value": "androidx.startup"
+  },
+  {
+   "name": "com.google.firebase.components:com.google.firebase.analytics.connector.internal.AnalyticsConnectorRegistrar",
+   "value": "com.google.firebase.components.ComponentRegistrar"
+  },
+  {
+   "name": "com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsKtxRegistrar",
+   "value": "com.google.firebase.components.ComponentRegistrar"
+  },
+  {
+   "name": "com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsRegistrar",
+   "value": "com.google.firebase.components.ComponentRegistrar"
+  },
+  {
+   "name": "com.google.firebase.components:com.google.firebase.ktx.FirebaseCommonLegacyRegistrar",
+   "value": "com.google.firebase.components.ComponentRegistrar"
+  },
+  {
+   "name": "com.google.firebase.components:com.google.firebase.FirebaseCommonKtxRegistrar",
+   "value": "com.google.firebase.components.ComponentRegistrar"
+  },
+  {
+   "name": "com.google.android.play.billingclient.version",
+   "value": "8.0.0"
+  },
+  {
+   "name": "com.google.android.gms.version",
+   "value": "@7F0B000A"
+  },
+  {
+   "name": "backend:com.google.android.datatransport.cct.CctBackendFactory",
+   "value": "cct"
+  }
+ ],
+ "certificates": [
+  {
+   "subject": "Common Name: TRUMods",
+   "sha256": "BB C9 4F 82 FD 46 16 91 DD 3B 40 86 C3 80 78 BA 46 97 EC C3 3D A5 C8 02 84 9C 57 CC 9F 61 2B A2"
+  }
+ ]
+}

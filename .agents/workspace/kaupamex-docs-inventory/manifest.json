@@ -1,0 +1,91 @@
+{
+  "activity": "kaupamex-docs-inventory",
+  "kind": "research-means",
+  "title": "Inspección por archivo de kaupamex-docs",
+  "objective": "Conservar el medio de inspección por archivo (digest.py) y sus resúmenes, base del inventario de kaupamex-docs.",
+  "git": {
+    "recovery": {
+      "base_branch": "process/agent-development-reconciliation",
+      "base_commit": "698bae0",
+      "branch": "ws/knowledge-recovery-second-pass",
+      "worktree": "/tmp/w143-recovery2"
+    }
+  },
+  "scope": {
+    "write_scope": [
+      ".agents/workspace/kaupamex-docs-inventory/**"
+    ]
+  },
+  "provenance": {
+    "instruction": "1.2.0",
+    "execution": "RUN-1.2.0",
+    "sources": [
+      "/tmp/ev111"
+    ],
+    "recovered_by": "knowledge-recovery, segunda pasada (RUN-1.4.3, instrucción 1.4.3 §14-§21, §31)",
+    "recovered_on": "2026-11-30"
+  },
+  "references": [],
+  "dependencies": [],
+  "experimental_conditions": null,
+  "artifacts": [
+    {
+      "path": "results/base-summary.tsv",
+      "role": "result",
+      "origin": "/tmp/ev111/base-summary.tsv",
+      "sha256": "223942ff3516023729ae5886336250e39184a9e4afd853556b37dd393df98f11",
+      "size_bytes": 28000,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "scripts/digest.py",
+      "role": "script",
+      "origin": "/tmp/ev111/digest.py",
+      "sha256": "f0f6b4c00ba801ac3e3f5d45fdea9e0458b5d4f03654a2c1b3d228e62ef1c81e",
+      "size_bytes": 2540,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/norm-summary.tsv",
+      "role": "result",
+      "origin": "/tmp/ev111/norm-summary.tsv",
+      "sha256": "359a26af23d620708cd0854ea3c85d59535f7f5727e49e519f88ddd46d305325",
+      "size_bytes": 6464,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    }
+  ],
+  "not_preserved": [
+    {
+      "see": ".agents/workspace/recovery-inventory/inventory.tsv",
+      "note": "Disposición archivo por archivo agregada por directorio de origen y regla"
+    }
+  ],
+  "evidence": [],
+  "target_authorities": [
+    "doc/knowledge-base/research/kaupamex-inventory.rst",
+    "doc/knowledge-base/research/kaupamex-inventory.csv"
+  ],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "branch": "ws/knowledge-recovery-second-pass",
+    "commit": null,
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+  },
+  "reproduction": [
+    "python3 -I scripts/digest.py <clon-de-kaupamex-docs> 8fa9ef9bf46bf72ac2ffdb6468123b1a3e86cc4f <pathspec> <salida> imprime el TSV de resumen (results/*.tsv)."
+  ],
+  "limitations": [
+    "Los extractos por archivo (digests/) no se conservan: son contenido de terceros regenerable con digest.py.",
+    "El pathspec exacto de cada resumen no se registró."
+  ],
+  "disposition": "PRESERVED_AS_EVIDENCE"
+}

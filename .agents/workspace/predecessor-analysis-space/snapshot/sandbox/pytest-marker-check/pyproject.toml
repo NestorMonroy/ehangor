@@ -1,0 +1,3 @@
+[tool.pytest.ini_options]
+addopts = ["-m", "not windows and not network", "--strict-markers"]
+markers = ["windows: requiere Windows", "network: requiere red"]

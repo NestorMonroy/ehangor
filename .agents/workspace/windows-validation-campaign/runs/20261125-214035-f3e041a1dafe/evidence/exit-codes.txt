@@ -1,0 +1,7 @@
+2026-11-25T21:40:36.0060857-06:00 dependencies: 0 (C:\qmd-validation\runs\20261125-214035-f3e041a1dafe\evidence\dependencies.log)
+2026-11-25T21:40:43.0307993-06:00 diagnose: 0 (C:\qmd-validation\runs\20261125-214035-f3e041a1dafe\evidence\diagnose.log)
+2026-11-25T21:43:56.2608780-06:00 suite-run-checks: 0 (C:\qmd-validation\runs\20261125-214035-f3e041a1dafe\evidence\suite-run-checks.log)
+2026-11-25T21:44:06.3715760-06:00 suite-pytest-windows: 0 (C:\qmd-validation\runs\20261125-214035-f3e041a1dafe\evidence\suite-pytest-windows.log)
+2026-11-25T21:44:25.7981241-06:00 suite-pytest-network: 0 (C:\qmd-validation\runs\20261125-214035-f3e041a1dafe\evidence\suite-pytest-network.log)
+2026-11-25T21:45:18.5246338-06:00 process-tree-termination: 0 (C:\qmd-validation\runs\20261125-214035-f3e041a1dafe\evidence\process-tree-termination.log)
+2026-11-25T21:45:46.6445957-06:00 queue-5.1: 0 (C:\qmd-validation\runs\20261125-214035-f3e041a1dafe\evidence\queue-5.1.log)

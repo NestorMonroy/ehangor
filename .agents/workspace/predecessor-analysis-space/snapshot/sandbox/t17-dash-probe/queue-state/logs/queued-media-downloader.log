@@ -1,0 +1,25 @@
+2026-11-23 16:41:47,200 worker-1 queued_media_downloader.yt_dlp DEBUG [generic] Extracting URL: http://127.0.0.1:8768/sample.mpd
+2026-11-23 16:41:47,200 worker-1 queued_media_downloader.yt_dlp DEBUG [generic] sample: Downloading webpage
+2026-11-23 16:41:47,226 worker-1 queued_media_downloader.yt_dlp WARNING [generic] Falling back on generic information extractor
+2026-11-23 16:41:47,226 worker-1 queued_media_downloader.yt_dlp DEBUG [generic] sample: Extracting information
+2026-11-23 16:41:47,264 worker-1 queued_media_downloader.yt_dlp DEBUG [generic] Extracting URL: http://127.0.0.1:8768/sample.mpd
+2026-11-23 16:41:47,265 worker-1 queued_media_downloader.yt_dlp DEBUG [generic] sample: Downloading webpage
+2026-11-23 16:41:47,273 worker-1 queued_media_downloader.yt_dlp WARNING [generic] Falling back on generic information extractor
+2026-11-23 16:41:47,273 worker-1 queued_media_downloader.yt_dlp DEBUG [generic] sample: Extracting information
+2026-11-23 16:41:47,280 worker-1 queued_media_downloader.yt_dlp DEBUG [info] sample: Downloading 1 format(s): 0+1
+2026-11-23 16:41:47,330 worker-1 queued_media_downloader.yt_dlp DEBUG [dashsegments] Total fragments: 3
+2026-11-23 16:41:47,330 worker-1 queued_media_downloader.yt_dlp DEBUG [download] Destination: /tmp/yt-dlp-gui-clone/sandbox/t17-dash-probe/downloads/sample [sample].f0.mp4
+2026-11-23 16:41:47,345 worker-1 queued_media_downloader.yt_dlp DEBUG [download] Download completed
+2026-11-23 16:41:47,345 worker-1 queued_media_downloader.yt_dlp DEBUG [dashsegments] Total fragments: 3
+2026-11-23 16:41:47,345 worker-1 queued_media_downloader.yt_dlp DEBUG [download] Destination: /tmp/yt-dlp-gui-clone/sandbox/t17-dash-probe/downloads/sample [sample].f1.m4a
+2026-11-23 16:41:47,359 worker-1 queued_media_downloader.yt_dlp DEBUG [download] Download completed
+2026-11-23 16:41:47,360 worker-1 queued_media_downloader.yt_dlp DEBUG [Merger] Merging formats into "/tmp/yt-dlp-gui-clone/sandbox/t17-dash-probe/downloads/sample [sample].mp4"
+2026-11-23 16:41:47,406 worker-1 queued_media_downloader.yt_dlp DEBUG Deleting original file /tmp/yt-dlp-gui-clone/sandbox/t17-dash-probe/downloads/sample [sample].f1.m4a (pass -k to keep)
+2026-11-23 16:41:47,406 worker-1 queued_media_downloader.yt_dlp DEBUG Deleting original file /tmp/yt-dlp-gui-clone/sandbox/t17-dash-probe/downloads/sample [sample].f0.mp4 (pass -k to keep)
+2026-11-23 16:41:47,448 worker-1 queued_media_downloader.yt_dlp DEBUG [generic] Extracting URL: http://127.0.0.1:8768/sample.mpd
+2026-11-23 16:41:47,448 worker-1 queued_media_downloader.yt_dlp DEBUG [generic] sample: Downloading webpage
+2026-11-23 16:41:47,456 worker-1 queued_media_downloader.yt_dlp WARNING [generic] Falling back on generic information extractor
+2026-11-23 16:41:47,456 worker-1 queued_media_downloader.yt_dlp DEBUG [generic] sample: Extracting information
+2026-11-23 16:41:47,498 worker-1 queued_media_downloader.yt_dlp DEBUG [generic] Extracting URL: http://127.0.0.1:8768/nope.mp4
+2026-11-23 16:41:47,498 worker-1 queued_media_downloader.yt_dlp DEBUG [generic] nope: Downloading webpage
+2026-11-23 16:41:47,510 worker-1 queued_media_downloader.yt_dlp ERROR ERROR: [generic] nope: Unable to download webpage: HTTP Error 404: File not found (caused by <HTTPError 404: File not found>)

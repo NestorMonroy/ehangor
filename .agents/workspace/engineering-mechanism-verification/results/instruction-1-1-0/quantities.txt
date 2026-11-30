@@ -1,0 +1,13 @@
+UC specifications (uc-*.md): 41
+UC definitions: {'aceptado': 38, 'candidato': 3}
+UseCaseCounts fields: ['identifier', 'definition', 'alternatives', 'exceptions', 'states', 'conditioned', 'proposed', 'verification', 'problems', 'pending_flows', 'proposed_flows', 'basic_pending', 'rules', 'supplementary', 'criteria', 'needs_windows']
+basic-flow steps: 213 FR: 133 UC with FR: 41
+alternative flows: 310 exception flows: 86 basic flows (one per spec): 41 total flows: 437
+acceptance criteria (verifier count): 137
+defined BR: 55
+defined D: 28
+defined FR: 133
+defined R: 42
+defined SUP: 76
+defined UC: 43
+UC identifiers in model not specified (retired): ['12', '13']

@@ -1,0 +1,12 @@
+commit: 20a0732bcb9fd57ba69c38ee761a047af3341218
+core.hooksPath before: ''
+hooks not activated (core.hooksPath is not .githooks); run 'install'
+check exit: 1
+invalid commit before install exit: 0
+activated: core.hooksPath = .githooks
+install exit: 0
+hooks activated
+check exit: 0
+commit rejected: [12] bad subject.: subject is not capitalized; subject ends with a period; no blank line between subject and body
+invalid commit after install exit: 1
+valid commit after install exit: 0

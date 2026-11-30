@@ -1,0 +1,29 @@
+{
+ "removed_dirs": {
+  "(raíz)": {
+   "files": 6,
+   "deleted_in": "70b2e80a 2025-12-20 Migrate to Kotlin DSL and build version catalog"
+  },
+  "playlist": {
+   "files": 2,
+   "deleted_in": "21e542e7 2017-06-29 Refactor extractor"
+  },
+  "services/youtube": {
+   "files": 1,
+   "deleted_in": "21e542e7 2017-06-29 Refactor extractor"
+  },
+  "src/main": {
+   "files": 1,
+   "deleted_in": "c08cef93 2018-02-21 Move SoundcloudExtractorHelper methods to SoundcloudParsingHelper"
+  },
+  "src/test": {
+   "files": 5,
+   "deleted_in": "171c00a8 2017-08-05 Try to fix tests"
+  },
+  "stream": {
+   "files": 1,
+   "deleted_in": "b1989c0a 2017-07-11 Fix dash parser and more refactor"
+  }
+ },
+ "removed_docs": {}
+}

@@ -1,0 +1,21 @@
+{
+ "removed_dirs": {
+  "(raíz)": {
+   "files": 2,
+   "deleted_in": "f5c89ef5 2023-02-12 Delete README-th.MD"
+  },
+  ".kotlin/sessions": {
+   "files": 1,
+   "deleted_in": "3fea076f 2024-06-11 feat(ui): download dialog refactor (wip)"
+  },
+  "README.assets": {
+   "files": 2,
+   "deleted_in": "2ea6435e 2022-06-18 Update README.md"
+  }
+ },
+ "removed_docs": {
+  "README-th.MD": "f5c89ef5 2023-02-12 Delete README-th.MD",
+  ".github/ISSUE_TEMPLATE/bug_report.md": "9fee3b40 2022-08-16 Easier bug reporting and feature requesting (#123)",
+  ".github/ISSUE_TEMPLATE/feature_request.md": "9fee3b40 2022-08-16 Easier bug reporting and feature requesting (#123)"
+ }
+}

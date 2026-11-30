@@ -1,0 +1,26 @@
+pwd=/tmp/ehangor
+origin	https://github.com/NestorMonroy/ehangor (fetch)
+branch=main
+HEAD=5e1af48105de00aa3b2b585385cfc37ce2e02691
+5e1af48 full=5e1af48105de00aa3b2b585385cfc37ce2e02691
+main=5e1af48105de00aa3b2b585385cfc37ce2e02691 origin/main=5e1af48105de00aa3b2b585385cfc37ce2e02691
+  analyze-libvlcsharp-android                bb96157 [origin/analyze-libvlcsharp-android] Qualify the Android 17 research evidence
+  instruction-1-1-0                          5e1af48 [origin/instruction-1-1-0] Record the 1.1.0 publication and clean clone
+* main                                       5e1af48 [origin/main] Record the 1.1.0 publication and clean clone
+  remotes/origin/analyze-libvlcsharp-android bb96157 Qualify the Android 17 research evidence
+  remotes/origin/instruction-1-1-0           5e1af48 Record the 1.1.0 publication and clean clone
+  remotes/origin/main                        5e1af48 Record the 1.1.0 publication and clean clone
+== status
+== stash
+== after 5e1af48
+== hooks
+hooks installed
+hooks_check=0
+remote.origin.url=https://github.com/NestorMonroy/ehangor
+remote.origin.fetch=+refs/heads/*:refs/remotes/origin/*
+branch.main.remote=origin
+branch.main.merge=refs/heads/main
+branch.analyze-libvlcsharp-android.remote=origin
+branch.analyze-libvlcsharp-android.merge=refs/heads/analyze-libvlcsharp-android
+branch.instruction-1-1-0.remote=origin
+branch.instruction-1-1-0.merge=refs/heads/instruction-1-1-0

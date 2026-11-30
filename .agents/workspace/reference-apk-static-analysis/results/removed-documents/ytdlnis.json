@@ -1,0 +1,60 @@
+{
+ "removed_dirs": {
+  "(raíz)": {
+   "files": 7,
+   "deleted_in": "83055c0a 2022-10-12 fixed updating items when downloads cancel and fixed item downloading the same type (again)"
+  },
+  ".idea/codeStyles": {
+   "files": 1,
+   "deleted_in": "1920afac 2023-03-21 added baselineprofile & fixed share file intent"
+  },
+  ".kotlin/sessions": {
+   "files": 1,
+   "deleted_in": "19677a6a 2026-08-16 bgutils pot generator integration finish"
+  },
+  "benchmark": {
+   "files": 2,
+   "deleted_in": "0b8cd712 2023-09-10 1.6.6.2-beta"
+  },
+  "benchmark/src": {
+   "files": 2,
+   "deleted_in": "0b8cd712 2023-09-10 1.6.6.2-beta"
+  },
+  "common": {
+   "files": 3,
+   "deleted_in": "2b28f347 2022-08-21 1.1.0"
+  },
+  "common/src": {
+   "files": 5,
+   "deleted_in": "2b28f347 2022-08-21 1.1.0"
+  },
+  "ffmpeg": {
+   "files": 3,
+   "deleted_in": "2b28f347 2022-08-21 1.1.0"
+  },
+  "ffmpeg/src": {
+   "files": 17,
+   "deleted_in": "2b28f347 2022-08-21 1.1.0"
+  },
+  "library": {
+   "files": 3,
+   "deleted_in": "2b28f347 2022-08-21 1.1.0"
+  },
+  "library/src": {
+   "files": 26,
+   "deleted_in": "2b28f347 2022-08-21 1.1.0"
+  }
+ },
+ "removed_docs": {
+  "README-sq.md": "eda1006a 2026-10-31 rework readmes",
+  "README-zh-Hans.md": "8698d728 2026-01-02 Delete README-zh-Hans.md",
+  "README-bn-IN.md": "3cefde08 2026-01-02 Delete README-bn-IN.md",
+  "app/src/main/assets/build_fake_node/README.md": "4c230620 2025-11-15 1.8.7",
+  "README-tr.txt": "9807ddf1 2025-09-07 Add turkish translation",
+  ".github/ISSUE_TEMPLATE/bug_report.md": "252fa1ee 2024-10-20 Update issue templates to yaml version",
+  ".github/ISSUE_TEMPLATE/feature_request.md": "252fa1ee 2024-10-20 Update issue templates to yaml version",
+  "app/src/main/baseline-prof.txt": "0b8cd712 2023-09-10 1.6.6.2-beta",
+  "BUILD_FFMPEG.md": "83055c0a 2022-10-12 fixed updating items when downloads cancel and fixed item downloading the same type (again)",
+  "BUILD_PYTHON.md": "83055c0a 2022-10-12 fixed updating items when downloads cancel and fixed item downloading the same type (again)"
+ }
+}

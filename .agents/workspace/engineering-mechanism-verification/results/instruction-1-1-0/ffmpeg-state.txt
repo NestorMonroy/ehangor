@@ -1,0 +1,27 @@
+vendor tracked files: 0
+vendor dir exists: no
+.gitattributes tracked: 0
+lfs filters in tree: 0
+tracked exe/dll: 0
+third_party tracked: third_party/ffmpeg/SOURCE.md 
+ignore rule: .gitignore:23:/third_party/ffmpeg/*/	third_party/ffmpeg/x/ffmpeg.exe
+== resolution order
+5:from pathlib import Path
+10:    """De dónde salió el ffmpeg que se usa, en el orden en que se busca."""
+13:    MANAGED = "MANAGED"
+14:    SYSTEM_PATH = "SYSTEM_PATH"
+22:    None significa que yt-dlp los busque en el PATH.
+26:    ffmpeg_location: Path | None
+33:        return self.source is FfmpegSource.MANAGED
+__init__.py
+__main__.py
+__pycache__
+command_line
+configuration
+diagnostics
+ffmpeg_discovery
+job_queue
+job_storage
+jobs
+media_extraction
+workers

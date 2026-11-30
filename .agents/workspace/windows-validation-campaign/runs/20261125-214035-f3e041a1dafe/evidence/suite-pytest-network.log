@@ -1,0 +1,11 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\Proyectos\queued-media-downloader\eval\queued-media-downloader
+configfile: pyproject.toml
+testpaths: tests
+collected 563 items / 559 deselected / 4 selected
+
+tests\command_line\test_youtube_challenge_solving.py .                   [ 25%]
+tests\media_extraction\test_yt_dlp_media_source.py ...                   [100%]
+
+===================== 4 passed, 559 deselected in 17.50s ======================

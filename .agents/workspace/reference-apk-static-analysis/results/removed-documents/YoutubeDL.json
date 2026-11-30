@@ -1,0 +1,110 @@
+{
+ "removed_dirs": {
+  "(raíz)": {
+   "files": 3,
+   "deleted_in": "74dda2b 2023-03-05 remove CocoaPods"
+  },
+  "Intents": {
+   "files": 2,
+   "deleted_in": "6e223c3 2020-11-19 prepare release"
+  },
+  "IntentsUI": {
+   "files": 2,
+   "deleted_in": "6e223c3 2020-11-19 prepare release"
+  },
+  "IntentsUI/Base.lproj": {
+   "files": 1,
+   "deleted_in": "6e223c3 2020-11-19 prepare release"
+  },
+  "Support": {
+   "files": 2,
+   "deleted_in": "470234f 2020-11-13 extract Swift packages"
+  },
+  "Support/BZip2": {
+   "files": 2,
+   "deleted_in": "470234f 2020-11-13 extract Swift packages"
+  },
+  "Support/OpenSSL": {
+   "files": 128,
+   "deleted_in": "470234f 2020-11-13 extract Swift packages"
+  },
+  "Support/Python": {
+   "files": 119,
+   "deleted_in": "470234f 2020-11-13 extract Swift packages"
+  },
+  "Support/XZ": {
+   "files": 16,
+   "deleted_in": "470234f 2020-11-13 extract Swift packages"
+  },
+  "build/Debug-iphonesimulator": {
+   "files": 257,
+   "deleted_in": "2df9d3d 2020-11-21 remove build from repository"
+  },
+  "build/Hello World.build": {
+   "files": 19,
+   "deleted_in": "2df9d3d 2020-11-21 remove build from repository"
+  },
+  "build/SharedPrecompiledHeaders": {
+   "files": 3,
+   "deleted_in": "2df9d3d 2020-11-21 remove build from repository"
+  },
+  "build/XCBuildData": {
+   "files": 4,
+   "deleted_in": "2df9d3d 2020-11-21 remove build from repository"
+  },
+  "helloworld": {
+   "files": 4,
+   "deleted_in": "470234f 2020-11-13 extract Swift packages"
+  },
+  "helloworld/Images.xcassets": {
+   "files": 14,
+   "deleted_in": "eedece7 2020-11-19 runs on device"
+  },
+  "helloworld/Module": {
+   "files": 2,
+   "deleted_in": "470234f 2020-11-13 extract Swift packages"
+  },
+  "helloworld/PythonKit": {
+   "files": 2,
+   "deleted_in": "470234f 2020-11-13 extract Swift packages"
+  },
+  "helloworld/app": {
+   "files": 9,
+   "deleted_in": "470234f 2020-11-13 extract Swift packages"
+  },
+  "helloworld/app_packages": {
+   "files": 1034,
+   "deleted_in": "eedece7 2020-11-19 runs on device"
+  }
+ },
+ "removed_docs": {
+  "build/Debug-iphonesimulator/Hello World.app/Library/Application Support/com.example.helloworld/app_packages/importlib_metadata-1.5.0.dist-info/top_level.txt": "2df9d3d 2020-11-21 remove build from repository",
+  "build/Debug-iphonesimulator/Hello World.app/Library/Application Support/com.example.helloworld/app_packages/importlib_metadata/docs/index.rst": "2df9d3d 2020-11-21 remove build from repository",
+  "build/Debug-iphonesimulator/Hello World.app/Library/Application Support/com.example.helloworld/app_packages/importlib_metadata/docs/using.rst": "2df9d3d 2020-11-21 remove build from repository",
+  "build/Debug-iphonesimulator/Hello World.app/Library/Application Support/com.example.helloworld/app_packages/rubicon_objc-0.3.1.dist-info/DESCRIPTION.rst": "2df9d3d 2020-11-21 remove build from repository",
+  "build/Debug-iphonesimulator/Hello World.app/Library/Application Support/com.example.helloworld/app_packages/rubicon_objc-0.3.1.dist-info/namespace_packages.txt": "2df9d3d 2020-11-21 remove build from repository",
+  "build/Debug-iphonesimulator/Hello World.app/Library/Application Support/com.example.helloworld/app_packages/rubicon_objc-0.3.1.dist-info/top_level.txt": "2df9d3d 2020-11-21 remove build from repository",
+  "build/Debug-iphonesimulator/Hello World.app/Library/Application Support/com.example.helloworld/app_packages/toga_core-0.3.0.dev19.dist-info/top_level.txt": "2df9d3d 2020-11-21 remove build from repository",
+  "build/Debug-iphonesimulator/Hello World.app/Library/Application Support/com.example.helloworld/app_packages/toga_iOS-0.3.0.dev19.dist-info/top_level.txt": "2df9d3d 2020-11-21 remove build from repository",
+  "build/Debug-iphonesimulator/Hello World.app/Library/Application Support/com.example.helloworld/app_packages/travertino-0.1.2.dist-info/DESCRIPTION.rst": "2df9d3d 2020-11-21 remove build from repository",
+  "build/Debug-iphonesimulator/Hello World.app/Library/Application Support/com.example.helloworld/app_packages/travertino-0.1.2.dist-info/top_level.txt": "2df9d3d 2020-11-21 remove build from repository",
+  "build/Debug-iphonesimulator/Hello World.app/Library/Application Support/com.example.helloworld/app_packages/zipp-3.1.0.dist-info/top_level.txt": "2df9d3d 2020-11-21 remove build from repository",
+  "helloworld/app_packages/certifi-2019.11.28.dist-info/DESCRIPTION.rst": "eedece7 2020-11-19 runs on device",
+  "helloworld/app_packages/certifi-2019.11.28.dist-info/top_level.txt": "eedece7 2020-11-19 runs on device",
+  "helloworld/app_packages/importlib_metadata-1.5.0.dist-info/top_level.txt": "eedece7 2020-11-19 runs on device",
+  "helloworld/app_packages/importlib_metadata/docs/index.rst": "eedece7 2020-11-19 runs on device",
+  "helloworld/app_packages/importlib_metadata/docs/using.rst": "eedece7 2020-11-19 runs on device",
+  "helloworld/app_packages/rubicon_objc-0.3.1.dist-info/DESCRIPTION.rst": "eedece7 2020-11-19 runs on device",
+  "helloworld/app_packages/rubicon_objc-0.3.1.dist-info/namespace_packages.txt": "eedece7 2020-11-19 runs on device",
+  "helloworld/app_packages/rubicon_objc-0.3.1.dist-info/top_level.txt": "eedece7 2020-11-19 runs on device",
+  "helloworld/app_packages/share/doc/youtube_dl/README.txt": "eedece7 2020-11-19 runs on device",
+  "helloworld/app_packages/toga_core-0.3.0.dev19.dist-info/top_level.txt": "eedece7 2020-11-19 runs on device",
+  "helloworld/app_packages/toga_iOS-0.3.0.dev19.dist-info/top_level.txt": "eedece7 2020-11-19 runs on device",
+  "helloworld/app_packages/travertino-0.1.2.dist-info/DESCRIPTION.rst": "eedece7 2020-11-19 runs on device",
+  "helloworld/app_packages/travertino-0.1.2.dist-info/top_level.txt": "eedece7 2020-11-19 runs on device",
+  "helloworld/app_packages/youtube_dl-2020.3.8.dist-info/DESCRIPTION.rst": "eedece7 2020-11-19 runs on device",
+  "helloworld/app_packages/youtube_dl-2020.3.8.dist-info/entry_points.txt": "eedece7 2020-11-19 runs on device",
+  "helloworld/app_packages/youtube_dl-2020.3.8.dist-info/top_level.txt": "eedece7 2020-11-19 runs on device",
+  "helloworld/app_packages/zipp-3.1.0.dist-info/top_level.txt": "eedece7 2020-11-19 runs on device"
+ }
+}

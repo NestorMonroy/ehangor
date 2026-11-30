@@ -1,0 +1,57 @@
+.......................................................F.FF............  [100%]
+=================================== FAILURES ===================================
+___________________ test_a_business_rule_defined_twice_fails ___________________
+
+repository = PosixPath('/tmp/pytest-of-root/pytest-355/test_a_business_rule_defined_t0')
+
+    def test_a_business_rule_defined_twice_fails(repository: Path) -> None:
+        rules = repository / "docs/source/requirements/business-rules.md"
+        rules.write_text(rules.read_text("utf-8") + "| BR-01 | C | Otra regla |\n", "utf-8")
+    
+        result = check(repository)
+    
+>       assert result.returncode == 1
+E       AssertionError: assert 0 == 1
+E        +  where 0 = CompletedProcess(args=['/tmp/ehangor/.venv/bin/python', '/tmp/ehangor/scripts/check_requirements_model.py', '--root', ...eturncode=0, stdout='links: 0 broken; third-party (not modified, not failing): 0\nrequirements model: OK\n', stderr='').returncode
+
+tests/test_check_requirements_model.py:670: AssertionError
+_____________ test_a_supplementary_requirement_defined_twice_fails _____________
+
+repository = PosixPath('/tmp/pytest-of-root/pytest-355/test_a_supplementary_requireme0')
+
+    def test_a_supplementary_requirement_defined_twice_fails(repository: Path) -> None:
+        supplementary = (
+            repository / "docs/source/requirements/supplementary-specification.md"
+        )
+        supplementary.write_text(
+            supplementary.read_text("utf-8") + "| SUP-F01 | Otra salida |\n", "utf-8"
+        )
+    
+>       assert "SUP-F01 defined 2 times" in check(repository).stdout
+E       AssertionError: assert 'SUP-F01 defined 2 times' in 'links: 0 broken; third-party (not modified, not failing): 0\nrequirements model: OK\n'
+E        +  where 'links: 0 broken; third-party (not modified, not failing): 0\nrequirements model: OK\n' = CompletedProcess(args=['/tmp/ehangor/.venv/bin/python', '/tmp/ehangor/scripts/check_requirements_model.py', '--root', ...eturncode=0, stdout='links: 0 broken; third-party (not modified, not failing): 0\nrequirements model: OK\n', stderr='').stdout
+E        +    where CompletedProcess(args=['/tmp/ehangor/.venv/bin/python', '/tmp/ehangor/scripts/check_requirements_model.py', '--root', ...eturncode=0, stdout='links: 0 broken; third-party (not modified, not failing): 0\nrequirements model: OK\n', stderr='') = check(PosixPath('/tmp/pytest-of-root/pytest-355/test_a_supplementary_requireme0'))
+
+tests/test_check_requirements_model.py:695: AssertionError
+______________ test_two_specifications_with_the_same_number_fail _______________
+
+repository = PosixPath('/tmp/pytest-of-root/pytest-355/test_two_specifications_with_t0')
+
+    def test_two_specifications_with_the_same_number_fail(repository: Path) -> None:
+        specifications = repository / "docs/source/requirements/use-cases"
+        write(
+            specifications / "uc-01-copy.md",
+            (specifications / "uc-01-enqueue.md").read_text("utf-8"),
+        )
+    
+>       assert "use-cases: UC-01 defined 2 times" in check(repository).stdout
+E       AssertionError: assert 'use-cases: UC-01 defined 2 times' in 'docs/source/requirements/use-case-model.md: completeness-matrix is out of date (run with --write)\ndocs/source/requir...date (run with --write)\nlinks: 0 broken; third-party (not modified, not failing): 0\nrequirements model: 2 problems\n'
+E        +  where 'docs/source/requirements/use-case-model.md: completeness-matrix is out of date (run with --write)\ndocs/source/requir...date (run with --write)\nlinks: 0 broken; third-party (not modified, not failing): 0\nrequirements model: 2 problems\n' = CompletedProcess(args=['/tmp/ehangor/.venv/bin/python', '/tmp/ehangor/scripts/check_requirements_model.py', '--root', ...th --write)\nlinks: 0 broken; third-party (not modified, not failing): 0\nrequirements model: 2 problems\n', stderr='').stdout
+E        +    where CompletedProcess(args=['/tmp/ehangor/.venv/bin/python', '/tmp/ehangor/scripts/check_requirements_model.py', '--root', ...th --write)\nlinks: 0 broken; third-party (not modified, not failing): 0\nrequirements model: 2 problems\n', stderr='') = check(PosixPath('/tmp/pytest-of-root/pytest-355/test_two_specifications_with_t0'))
+
+tests/test_check_requirements_model.py:705: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_check_requirements_model.py::test_a_business_rule_defined_twice_fails
+FAILED tests/test_check_requirements_model.py::test_a_supplementary_requirement_defined_twice_fails
+FAILED tests/test_check_requirements_model.py::test_two_specifications_with_the_same_number_fail
+3 failed, 68 passed in 8.80s

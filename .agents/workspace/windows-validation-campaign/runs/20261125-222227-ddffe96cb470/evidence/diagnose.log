@@ -1,0 +1,6 @@
+[ OK ] ffmpeg: ffmpeg version n9.0.2-39-g7adfbe40dc-20261031, bundled, in D:\Proyectos\queued-media-downloader\eval\queued-media-downloader\vendor\ffmpeg\n9.0.2-39-g7adfbe40dc-win64-lgpl-shared\bin
+[ OK ] ffprobe: ffprobe version n9.0.2-39-g7adfbe40dc-20261031
+[ OK ] yt-dlp: yt-dlp 2026.11.23 with yt-dlp-ejs 0.8.0
+[ OK ] deno: deno 2.9.8 in D:\Proyectos\queued-media-downloader\eval\queued-media-downloader\.venv\Scripts\deno.exe
+[ OK ] database: schema version 4
+Environment ready

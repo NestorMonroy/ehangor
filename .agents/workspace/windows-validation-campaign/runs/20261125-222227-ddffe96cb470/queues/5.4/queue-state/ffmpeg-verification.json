@@ -1,0 +1,47 @@
+{
+  "D:\\Proyectos\\queued-media-downloader\\eval\\queued-media-downloader\\vendor\\ffmpeg\\n9.0.2-39-g7adfbe40dc-win64-lgpl-shared\\bin\\avcodec-63.dll": {
+    "mtime_ns": 1795661314894886600,
+    "sha256": "c20d1a5b282a83b5bc586b65b23cf4837d83c2caa3b4dd4863ede2dd0f1858b5",
+    "size": 91810816
+  },
+  "D:\\Proyectos\\queued-media-downloader\\eval\\queued-media-downloader\\vendor\\ffmpeg\\n9.0.2-39-g7adfbe40dc-win64-lgpl-shared\\bin\\avdevice-63.dll": {
+    "mtime_ns": 1795661157976420700,
+    "sha256": "a806e0c109646c3dacdfadbf2a9bb33b1e8e4fa8b1d49b6e27c025e27f12ee60",
+    "size": 5008384
+  },
+  "D:\\Proyectos\\queued-media-downloader\\eval\\queued-media-downloader\\vendor\\ffmpeg\\n9.0.2-39-g7adfbe40dc-win64-lgpl-shared\\bin\\avfilter-12.dll": {
+    "mtime_ns": 1795661242933284100,
+    "sha256": "a56c3f9b6becf4809ee63f85fe1120bbbece56dd2ad700cf2403f8c36499ed4a",
+    "size": 31876096
+  },
+  "D:\\Proyectos\\queued-media-downloader\\eval\\queued-media-downloader\\vendor\\ffmpeg\\n9.0.2-39-g7adfbe40dc-win64-lgpl-shared\\bin\\avformat-63.dll": {
+    "mtime_ns": 1795661216585797300,
+    "sha256": "7c13073a52f7ad76cfc1c7e76d782e89d88c1155cf2500c3320d034b507605f6",
+    "size": 19888128
+  },
+  "D:\\Proyectos\\queued-media-downloader\\eval\\queued-media-downloader\\vendor\\ffmpeg\\n9.0.2-39-g7adfbe40dc-win64-lgpl-shared\\bin\\avutil-61.dll": {
+    "mtime_ns": 1795661148420167100,
+    "sha256": "cb50cdee16a5031090330997b51c016fe7788487150cd07fa20ddbda4d108d09",
+    "size": 3025408
+  },
+  "D:\\Proyectos\\queued-media-downloader\\eval\\queued-media-downloader\\vendor\\ffmpeg\\n9.0.2-39-g7adfbe40dc-win64-lgpl-shared\\bin\\ffmpeg.exe": {
+    "mtime_ns": 1795661129551447300,
+    "sha256": "ac68fc6b9c30b7378b54afccc7e9eff84b318ba1e876d9ab85c8b8cc1dd7e4ea",
+    "size": 551424
+  },
+  "D:\\Proyectos\\queued-media-downloader\\eval\\queued-media-downloader\\vendor\\ffmpeg\\n9.0.2-39-g7adfbe40dc-win64-lgpl-shared\\bin\\ffprobe.exe": {
+    "mtime_ns": 1795661132488730700,
+    "sha256": "d339923de7cd0827f634fe4faba661bdbf384dab1e36c2224c51673193537a44",
+    "size": 269824
+  },
+  "D:\\Proyectos\\queued-media-downloader\\eval\\queued-media-downloader\\vendor\\ffmpeg\\n9.0.2-39-g7adfbe40dc-win64-lgpl-shared\\bin\\swresample-7.dll": {
+    "mtime_ns": 1795661131027071500,
+    "sha256": "12b907ddfff765e10c3b7da1a7985513dc9282c08953259f337f952f7b8a9f2a",
+    "size": 747008
+  },
+  "D:\\Proyectos\\queued-media-downloader\\eval\\queued-media-downloader\\vendor\\ffmpeg\\n9.0.2-39-g7adfbe40dc-win64-lgpl-shared\\bin\\swscale-10.dll": {
+    "mtime_ns": 1795661144951357000,
+    "sha256": "40c20c66f9bdf08a79453056bd40293ff234927e8c4a1bae5fafdcf97da3be42",
+    "size": 2343936
+  }
+}

@@ -1,0 +1,35 @@
+[tool.importlinter]
+root_package = "queued_media_downloader"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Components only depend on lower components"
+type = "layers"
+containers = ["queued_media_downloader"]
+layers = [
+    "command_line",
+    "job_queue | diagnostics",
+    "workers",
+    "media_extraction | job_storage | ffmpeg_discovery",
+    "jobs | configuration",
+]
+
+[[tool.importlinter.contracts]]
+name = "Components are only used through their public API"
+type = "protected"
+protected_modules = [
+    "queued_media_downloader.job_storage.*",
+    "queued_media_downloader.media_extraction.*",
+]
+allowed_importers = [
+    "queued_media_downloader.job_storage",
+    "queued_media_downloader.media_extraction",
+    "queued_media_downloader.command_line.composition_root",
+]
+
+[[tool.importlinter.contracts]]
+name = "Only media_extraction imports yt_dlp"
+type = "forbidden"
+source_modules = ["queued_media_downloader"]
+forbidden_modules = ["yt_dlp"]
+ignore_imports = ["queued_media_downloader.media_extraction.** -> yt_dlp"]
