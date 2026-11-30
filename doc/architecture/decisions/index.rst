@@ -142,6 +142,224 @@ Convenciones de este registro
 
 - Nombre de archivo: ``adr-NNNN-<titulo-en-ingles>.md`` (:doc:`ADR-0011 </architecture/decisions/adr-0011-code-conventions>`).
 - Una decisión aceptada no se edita para cambiarla: se crea un ADR nuevo que la reemplaza y se marca la anterior como *Reemplazada por ADR-NNNN*. Si el ADR nuevo solo ajusta una parte o renombra términos, la anterior recibe una nota que remite a él.
+- Un ADR con disposición ``RESTRICT`` o ``REVALIDATE`` en la auditoría siguiente recibe un campo ``:Revalidación (1.4.3):`` de una línea que remite a ella; su texto y su estado no cambian.
+
+.. _architecture-decisions-index-revalidation-audit:
+
+Auditoría de revalidación (instrucción 1.4.3, §144 a §152)
+----------------------------------------------------------
+
+:Fecha: 2026-11-30
+:Población: 41 ADR (ADR-0001 a ADR-0041), comprobada en el árbol; la instrucción partía de 40.
+:Método: lectura completa de cada ADR y contraste con este índice, con la :doc:`clasificación de la arquitectura </architecture/architecture-classification>` y, donde el ADR afirma algo sobre el código, con ``ehangor/`` y ``pyproject.toml``. Los 17 puntos del §144 de cada ADR, el mapa de decisiones derivadas de ADR-0001 (§146) y los análisis de §147 a §150 están en los hallazgos de la actividad (``.agents/workspace/architecture-revalidation/findings/adr-audit.md``).
+:Autoridad: las disposiciones son conclusiones de evaluación del rol de arquitectura; aceptar, sustituir o retirar un ADR es decisión reservada al Responsable (:ref:`gobierno, §2 <project-management-governance-2-roles-y-autoridades>`).
+
+**Criterio de disposición (§151).**
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Disposición
+     - Criterio
+   * - ``RETAIN``
+     - Vigente en el ámbito que su propio texto declara
+   * - ``RESTRICT``
+     - Vigente, pero su texto o su lectura habitual excede el ámbito que la evidencia sostiene; la auditoría delimita el ámbito sin reescribirlo
+   * - ``REVALIDATE``
+     - Un hecho posterior registrado contradice parte de su texto o de su estado, o su significado necesita una decisión del Responsable
+   * - ``SUPERSEDE``
+     - Debería sustituirse por una decisión nueva (propuesta)
+   * - ``DEFER``
+     - Propuesta cuya aceptación o realización depende de condiciones no cumplidas
+   * - ``RETIRE``
+     - Ya no aplica y no aporta antecedente vivo (propuesta)
+   * - ``HISTORICAL``
+     - Sustituida; se conserva como antecedente
+
+**Resultado:** ``RETAIN`` 24, ``RESTRICT`` 9, ``REVALIDATE`` 4, ``DEFER`` 2, ``HISTORICAL`` 2; ``SUPERSEDE`` y ``RETIRE`` 0. Ninguna decisión derivada de ADR-0001 se invalida en bloque ni se conserva como universal: su ámbito (descarga, expansión de URLs, yt-dlp, Python, Windows, procesos, SQLite) queda en la columna «Motivo».
+
+**Población de casos de uso.** ADR-0032 (decisión 1) y ADR-0034 (contexto) citan «26 casos de uso»: es la población aceptada en la instrucción 2.3.0 del predecesor. La vigente, comprobada el 2026-11-30, tiene 43 identificadores, 38 aceptados, 3 candidatos y 2 retirados (:doc:`modelo de casos de uso </requirements/use-case-model>`; nota de reclasificación de la :doc:`arquitectura objetivo </architecture/target-architecture-and-evolution>`). El texto de los ADR se conserva.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - ADR
+     - Estado registrado
+     - Disposición
+     - Motivo
+   * - 0001
+     - Aceptada (aclarada por 0032)
+     - ``RESTRICT``
+     - Alcance del descargador heredado y de la CLI como primera interfaz; «yt-dlp como biblioteca» es una realización. No es el alcance de ehangor
+   * - 0002
+     - Aceptada
+     - ``RETAIN``
+     - Fijar una dependencia sin semver y actualizarla por procedimiento; vale mientras la adquisición use yt-dlp
+   * - 0003
+     - Aceptada
+     - ``RESTRICT``
+     - Construcción, dependencias y distribución actual por clon; no decide la distribución a usuarios finales (ADR-0026, Transición)
+   * - 0004
+     - Aceptada (aclarada por 0032)
+     - ``RESTRICT``
+     - Primera plataforma; la exclusión de ARM64 depende de un dato de PyPI de 2026-11
+   * - 0005
+     - Reemplazada por 0038
+     - ``HISTORICAL``
+     - Antecedente (opciones de distribución de ffmpeg)
+   * - 0006
+     - Aceptada (notas 0014, 0038, 0039)
+     - ``RETAIN``
+     - Ámbito: ffmpeg como ejecutable externo; no aplica donde no hay procesos o se usan bibliotecas
+   * - 0007
+     - Aceptada
+     - ``RETAIN``
+     - La separación de licencia se apoya en invocar ffmpeg como programa; enlazar bibliotecas obligaría a revisarla
+   * - 0008
+     - Aceptada (a validar en el prototipo; revisada por 0034)
+     - ``RESTRICT``
+     - Mecanismo de ejecución de escritorio, no contrato (0032); el estado «a validar» no recoge las validaciones posteriores
+   * - 0009
+     - Aceptada
+     - ``RETAIN``
+     - Adquisición desde listas con yt-dlp; el principio (cada contenido visible, cancelable y reintentable) es general
+   * - 0010
+     - Aceptada
+     - ``RESTRICT``
+     - Realización SQLite con un proceso principal escritor; se conserva el principio de dueño único del estado
+   * - 0011
+     - Aceptada
+     - ``RETAIN``
+     - Reglas de idioma y calidad independientes del lenguaje
+   * - 0012
+     - Aceptada
+     - ``RETAIN``
+     - Las reglas viven en el código; la base solo guarda
+   * - 0013
+     - Aceptada
+     - ``RETAIN``
+     - Patrón de capacidad inyectada que 0032 generaliza
+   * - 0014
+     - Aceptada (estructura reemplazada por 0016)
+     - ``RESTRICT``
+     - Solo el vocabulario sigue vigente
+   * - 0015
+     - Reemplazada por 0037
+     - ``HISTORICAL``
+     - Antecedente del análisis de nombres
+   * - 0016
+     - Aceptada
+     - ``RESTRICT``
+     - Principios (separación, contratos, sin ciclos) conservados; paquetes Python y ``module-root`` son realizaciones de la implementación Python
+   * - 0017
+     - Aceptada (A ampliada por 0032)
+     - ``RESTRICT``
+     - Principios conservados; ``__init__.py`` e ``import-linter`` son realizaciones Python
+   * - 0018
+     - Aceptada (ubicación ajustada por 0038)
+     - ``RETAIN``
+     - Elección de la build Windows x64; no es estrategia para otras plataformas
+   * - 0019
+     - Aceptada
+     - ``RETAIN``
+     - Herramientas para código Python
+   * - 0020
+     - Aceptada (LFS retirado por 0038; ramas por el estándar)
+     - ``RESTRICT``
+     - Solo el alojamiento sin servicios de la plataforma sigue vigente
+   * - 0021
+     - Aceptada
+     - ``REVALIDATE``
+     - La decisión 4 («al cerrar cada iteración») contradice la campaña única del plan de E2, §7, sin nota en el ADR
+   * - 0022
+     - Aceptada (ajustada por 0041)
+     - ``RETAIN``
+     - Coherencia con 0041 verificada: decisión 1 ajustada, 2 a 4 vigentes
+   * - 0023
+     - Aceptada
+     - ``RETAIN``
+     - El catálogo de Agent Roles subdivide los roles sin sustituirlos
+   * - 0024
+     - Aceptada
+     - ``RETAIN``
+     - Aplicable a cualquier realización
+   * - 0025
+     - Aceptada (ajustada por 0040)
+     - ``RETAIN``
+     - Distribución del material sin cambios
+   * - 0026
+     - Aceptada
+     - ``RETAIN``
+     - Precondición de las campañas; la distribución firmada sigue diferida a Transición por su propio texto
+   * - 0027
+     - Aceptada
+     - ``RETAIN``
+     - Comportamiento de adquisición
+   * - 0028
+     - Aceptada
+     - ``RETAIN``
+     - Ligada a rutas de archivos; no aplica tal cual a almacenamiento por URI
+   * - 0029
+     - Aceptada; validación en Windows pendiente
+     - ``REVALIDATE``
+     - Estado de validación: la tabla del ADR dice «PENDIENTE», pero el predecesor ejecutó en Windows T33 y ``pytest -m windows`` (T42); ADR-0034 la da por validada. La decisión no se discute
+   * - 0030
+     - Aceptada; validación en Windows pendiente
+     - ``RETAIN``
+     - Sus restricciones delimitan el ámbito; móvil por 0033
+   * - 0031
+     - Propuesta
+     - ``DEFER``
+     - Pendiente de D-1 a D-7 y de su revisión en Analysis and Design
+   * - 0032
+     - Aceptada (diseño propuesto)
+     - ``REVALIDATE``
+     - Fija modelo conceptual y contratos comunes; no fija código, componentes, runtime ni binario comunes en móvil. El alcance de «sin reescribir el motor» es decisión reservada
+   * - 0033
+     - Propuesta cualificada
+     - ``DEFER``
+     - Aceptación con la autorización de su realización; reclamación móvil pendiente
+   * - 0034
+     - Propuesta recomendada
+     - ``REVALIDATE``
+     - Antes de aceptarla: no evaluada para operaciones de procesamiento ni para ejecución en otro dispositivo o servidor; su decisión 4 no es la realización actual
+   * - 0035
+     - Orientación aceptada
+     - ``RETAIN``
+     - Orientación vigente; revisión, procedencia y regeneración no son explícitas y quedan para su cualificación
+   * - 0036
+     - Orientación aceptada
+     - ``RETAIN``
+     - Independiente de la plataforma
+   * - 0037
+     - Aceptada
+     - ``RETAIN``
+     - Identidad vigente
+   * - 0038
+     - Aceptada
+     - ``RETAIN``
+     - Artefacto de Windows x64; no estrategia para otras plataformas (§174)
+   * - 0039
+     - Aceptada
+     - ``RETAIN``
+     - Su texto ya excluye otras plataformas; Windows no verificado
+   * - 0040
+     - Aceptada
+     - ``RETAIN``
+     - No depende de la plataforma
+   * - 0041
+     - Orientación aceptada
+     - ``RETAIN``
+     - Criterios 3 y 4 pendientes de revisión del Responsable por su propio estado
+
+**Decisiones reservadas (§152).** Cada una es independiente y no bloquea otras actividades; alternativas, consecuencias y evidencia en los hallazgos de la actividad:
+
+- **R-A1.** Qué niveles de reutilización compromete ADR-0032 (modelo y contratos comunes; además código fuente compartido; además componentes y runtime comunes).
+- **R-A2.** Si ADR-0034 se acepta con E3 tal como está, limitada a la ejecución de descargas en escritorio, o se revalida antes su alcance.
+- **R-A3.** Cómo registrar en ADR-0021 la campaña única de validación en Windows (nota o ADR nuevo).
+- **R-A4.** Si la evidencia de Windows del predecesor cuenta para el estado de ADR-0029 en ehangor y qué falta para su aceptación final.
 
 .. toctree::
    :hidden:

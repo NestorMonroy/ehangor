@@ -6,6 +6,7 @@ ADR-0008: Pool fijo de workers en procesos
 
 :Estado: Aceptada (a validar en el prototipo)
 :Fecha: 2026-11-22
+:Revalidación (1.4.3): RESTRICT — mecanismo de ejecución de escritorio, no contrato; ver la :ref:`auditoría del índice <architecture-decisions-index-revalidation-audit>`.
 :Nota: el pendiente sobre Job Object o ``psutil`` se resuelve en :doc:`ADR-0013 </architecture/decisions/adr-0013-process-tree-terminator-abstraction>`; los términos vigentes están en :doc:`ADR-0014 </architecture/decisions/adr-0014-use-case-structure-and-vocabulary>`.
 
 Contexto

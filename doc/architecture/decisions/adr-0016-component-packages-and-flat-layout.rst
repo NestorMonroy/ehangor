@@ -6,6 +6,7 @@ ADR-0016: Paquetes por componente y paquete en la raíz del proyecto
 
 :Estado: Aceptada
 :Fecha: 2026-11-22
+:Revalidación (1.4.3): RESTRICT — principios conservados; los paquetes Python son su realización actual; ver la :ref:`auditoría del índice <architecture-decisions-index-revalidation-audit>`.
 :Nota: :doc:`ADR-0017 </architecture/decisions/adr-0017-ffmpeg-inspired-public-api-and-dependency-graph>` mueve ``composition_root.py`` a ``command_line/``, define la API pública de cada componente en su ``__init__.py`` y comprueba estas reglas con ``import-linter``.
 :Reemplaza: la estructura de paquetes de :doc:`ADR-0014 </architecture/decisions/adr-0014-use-case-structure-and-vocabulary>` (el vocabulario de ese ADR sigue vigente)
 :Ajusta: la carpeta del proyecto definida en :doc:`ADR-0015 </architecture/decisions/adr-0015-project-and-package-name>`

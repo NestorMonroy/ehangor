@@ -6,6 +6,7 @@ ADR-0001: Alcance inicial — cola de descargas sin GUI
 
 :Estado: Aceptada
 :Fecha: 2026-11-22
+:Revalidación (1.4.3): RESTRICT — alcance del descargador heredado y de la CLI como primera interfaz; ver la :ref:`auditoría del índice <architecture-decisions-index-revalidation-audit>`.
 :Nota: el proyecto y su paquete se llaman ``queued-media-downloader`` / ``queued_media_downloader`` desde :doc:`ADR-0015 </architecture/decisions/adr-0015-project-and-package-name>`; el producto sucesor se llama ``ehangor`` (:doc:`ADR-0037 </architecture/decisions/adr-0037-product-identity-ehangor>`).
 :Nota (2026-11-26): la interfaz gráfica sigue diferida; las necesidades que una GUI satisfaría están en los casos de uso, y el contrato para otros programas es SUP-I01 (D-17). Ver la :ref:`reconciliación de exclusiones <requirements-requirements-analysis-12-reconciliacion-de-exclusiones>`.
 

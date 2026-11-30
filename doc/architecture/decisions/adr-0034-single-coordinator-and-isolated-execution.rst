@@ -6,6 +6,7 @@ ADR-0034: Coordinación única con ejecución intercambiable; el pool de proceso
 
 :Estado: Propuesta, recomendada con evidencia (cierre de Analysis and Design, instrucción 2.4.0). Se acepta con la autorización de E3.
 :Fecha: 2026-11-26
+:Revalidación (1.4.3): REVALIDATE — alcance antes de su aceptación; población de casos de uso de la 2.3.0; ver la :ref:`auditoría del índice <architecture-decisions-index-revalidation-audit>`.
 :Relación:
 
    - **revisa** :doc:`ADR-0008 </architecture/decisions/adr-0008-process-based-worker-pool>`, sin reemplazarlo: lo preserva y lo especializa como mecanismo de escritorio;

@@ -6,6 +6,7 @@ ADR-0003: Empaquetado con uv y ``pyproject.toml``
 
 :Estado: Aceptada
 :Fecha: 2026-11-22
+:Revalidación (1.4.3): RESTRICT — construcción, dependencias y distribución actual por clon; no es la decisión de distribución del producto; ver la :ref:`auditoría del índice <architecture-decisions-index-revalidation-audit>`.
 
 Contexto
 --------

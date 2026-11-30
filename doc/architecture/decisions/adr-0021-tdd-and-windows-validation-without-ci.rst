@@ -6,6 +6,7 @@ ADR-0021: TDD y validación en Windows sin integración continua
 
 :Estado: Aceptada
 :Fecha: 2026-11-23
+:Revalidación (1.4.3): REVALIDATE — la decisión 4 frente a la campaña única del plan de E2, §7; ver la :ref:`auditoría del índice <architecture-decisions-index-revalidation-audit>`.
 
 Contexto
 --------

@@ -6,6 +6,7 @@ ADR-0014: Estructura por casos de uso y vocabulario del proyecto
 
 :Estado: Aceptada
 :Fecha: 2026-11-22
+:Revalidación (1.4.3): RESTRICT — solo el vocabulario sigue vigente; ver la :ref:`auditoría del índice <architecture-decisions-index-revalidation-audit>`.
 :Nota: la estructura de paquetes queda reemplazada por :doc:`ADR-0016 </architecture/decisions/adr-0016-component-packages-and-flat-layout>`; el vocabulario sigue vigente.
 :Nota: el prefijo de variables de entorno pasa a ser ``QUEUED_MEDIA_DOWNLOADER_`` en :doc:`ADR-0015 </architecture/decisions/adr-0015-project-and-package-name>`.
 :Nota (2026-11-26): las especificaciones de casos de uso siguen los elementos de BABOK v3, 10.47 (objetivo, disparador y garantías de éxito y mínima, además de los que ya tenían), y las reglas de negocio se separan de los flujos en un :doc:`catálogo </requirements/business-rules>` (BABOK 10.9). Ver el :doc:`análisis de requisitos </requirements/requirements-analysis>` y el formato común del :ref:`modelo de casos de uso, §2 <requirements-use-case-model-2-formato-de-los-casos-de-uso>`.

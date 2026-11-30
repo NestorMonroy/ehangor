@@ -6,6 +6,7 @@ ADR-0029: Implementación de ``ProcessTreeTerminator`` (D1)
 
 :Estado: Aceptada (D1 aprobada por el Responsable el 2026-11-25)
 :Fecha: 2026-11-25
+:Revalidación (1.4.3): REVALIDATE — estado de validación en Windows frente a los resultados de T42 y T33 del predecesor; ver la :ref:`auditoría del índice <architecture-decisions-index-revalidation-audit>`.
 
 .. list-table::
    :header-rows: 1
