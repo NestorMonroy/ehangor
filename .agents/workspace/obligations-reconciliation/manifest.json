@@ -43,7 +43,7 @@
       "kind": "finding",
       "disposition": "PENDING_INTEGRATION",
       "authority": "doc/project-management/compliance-matrix.rst",
-      "sha256": "655635b3a4400a4c49fe39aaf5ab252e48adf0e0de6d330d7f54b0f5f7ad9c74"
+      "sha256": "508eb1785404719f7adf28d3483595f2b9eb89dedfdb3bfdebf64c7c992745a8"
     },
     {
       "path": "findings/proposals.md",
@@ -112,7 +112,7 @@
     "state": "INTEGRATED",
     "commit": "8c911f8",
     "branch": "ws/obligations-reconciliation",
-    "note": "Segunda fase (recomprobación sobre 3ccdddd) en ws/obligations-closing (1620a52 y siguientes), pendiente de integración"
+    "note": "Fases segunda y final en ws/obligations-closing y ws/obligations-final, pendientes de integración en el commit de evidencia de cierre"
   },
   "recovery": "Leer assignment.md, findings/progress.md (sección «Frontera») y findings/proposals.md; git log de ws/obligations-reconciliation. python3 -I .agents/workspace/obligations-reconciliation/scripts/check_preserved_subset.py desde la raíz.",
   "disposition": "PENDING_INTEGRATION"
