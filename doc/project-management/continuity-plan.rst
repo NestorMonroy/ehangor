@@ -2187,3 +2187,189 @@ Reconstruidas desde sus autoridades al cerrar la 1.4.2. Una referencia no es un 
      - 136
      - 136
      - 124 ``SATISFIED``, 9 ``NOT_VERIFIED``, 2 ``PARTIAL`` y 1 ``NONCOMPLIANT`` tras asentar la publicación de la 1.4.1
+
+.. _project-management-continuity-plan-16-continuidad-tras-la-1-4-3:
+
+16. Continuidad tras la 1.4.3
+-----------------------------
+
+La 1.4.3 preserva conocimiento, reconcilia la metodología y el dominio con independencia tecnológica y revalida la solución existente; no implementa funcionalidad ni inicia la 1.5.0. Los §13 a §15 se conservan como registro de sus ejecuciones y este apartado no los reescribe.
+
+.. _project-management-continuity-plan-16-1-reconciliacion-de-d141:
+
+16.1 Reconciliación de las decisiones D141 (1.4.3, §186 a §190 y §173)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Cada decisión D141-01 a D141-09 se reconcilia con su orientación del §187 de la instrucción, partiendo de su preparación en el :ref:`§15.1 <project-management-continuity-plan-15-1-preparacion-de-las-decisiones-del-responsable>`, que no se repite. **Reconciliar no es aprobar** (§186): ninguna decisión se aprueba, ni en bloque ni por separado; todas siguen pendientes del Responsable y ninguna autoridad cambia de estado por este apartado.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Decisión
+     - Orientación (§187)
+     - Reconciliación en la 1.4.3
+     - Cambio frente al §15.1
+     - Estado
+   * - D141-01 Consumo multilingüe
+     - Reconciliar el consumo multilingüe con escenarios y visión
+     - La visión incluye la reproducción entre las capacidades **candidatas** de su dirección (visión, §8) y NEED-13 está declarada; el escenario «consumir contenido en diferentes idiomas» (§159; modelo conceptual, §12.7) lo atiende el alcance B o C. El §184 separa tres cosas que el alcance C no debe confundir: **construir un reproductor propio**, **integrar una biblioteca de reproducción** existente y **delegar en un reproductor externo**; ninguna autoridad obliga a la primera
+     - Precisa que «reproducción integrada» (C) no implica construir un reproductor; la recomendación (iii) del §15.1 se conserva como preparación
+     - Pendiente
+   * - D141-02 Subtítulos
+     - Evaluar los subtítulos como comportamiento requerido
+     - Generar subtítulos es comportamiento requerido: el objetivo y el flujo básico de UC-36 están aceptados (2.7.0) y NEED-13 pide elegir subtítulos. Lo que sigue abierto es la **forma de entrega** (seleccionables, permanentes, bilingües) y el significado de UC-36 A6 (propuesto)
+     - Separa lo ya requerido (producir subtítulos) de la preferencia pendiente
+     - Pendiente
+   * - D141-03 Preservación del original
+     - Preservar el principio de conservación; diferir mecanismos
+     - El principio está vigente (BR-52, BR-53 con D-22; visión, principio 3). La pregunta del §15.1 se formulaba con una opción de una herramienta (``--embed-subs``), contra el §185. **Pregunta reformulada sin mecanismo:** (a) ¿se admite, solo como petición explícita conforme a BR-53, una operación que reemplaza en su ubicación un resultado reclamado y descarta información del original (por ejemplo, pistas existentes), o toda composición es siempre un resultado nuevo?; (b) ¿se prefiere la asociación externa o un derivado compuesto que no copia el original, con la copia autocontenida a elección del Usuario? El postprocesador concreto queda para el diseño
+     - Reformula la pregunta exacta; las alternativas y la recomendación del §15.1 se conservan
+     - Pendiente
+   * - D141-04 Motor único
+     - Revalidar núcleo, contratos y modalidades de realización
+     - ADR-0032 (aceptada) decide núcleo funcional, contratos y modelo de información; la interpretación (i) del §15.1 deja runtime, biblioteca, *binding*, *backend*, destino de ejecución y artefacto por plataforma. Las modalidades de procesamiento del §173 (mismo dispositivo, otro dispositivo autorizado, servidor, resultados existentes) son valores del destino de ejecución o del origen de la procedencia (modelo conceptual, §2.14), no motores
+     - Añade las modalidades del §173 como dimensión de la realización, sin cambiar la interpretación
+     - Pendiente
+   * - D141-05 Clonación de voz
+     - Reconsiderar el alcance y el fundamento de las exclusiones de voz
+     - Distinciones del §188 en la tabla siguiente. La exclusión vigente es de la **clonación** (visión: «fuera del dominio»); la generación con voces predefinidas o diseñadas no la contradice (reglas, §7.4). Ni se aprueba una exclusión global por coherencia con la decisión histórica, ni se incorpora la clonación al alcance
+     - Sustituye la recomendación «mantener la exclusión completa» del §15.1 por una pregunta separada por categoría; ninguna categoría se decide aquí
+     - Pendiente (decisión preservada)
+   * - D141-06 Licencias de modelos
+     - Reconciliar licencias, revisión y condiciones de utilización
+     - La licencia es atributo de un modelo en una revisión (UC-39, paso 6; modelo conceptual, §4.18) y una dimensión de la unidad de cualificación (D141-07); la de los corpus, de R-58. Las condiciones de utilización se deciden por fase (investigación, experimentación, cualificación, uso por el producto, distribución), como en el §15.1
+     - Coincide; enlaza la licencia con la unidad de cualificación y con los corpus
+     - Pendiente
+   * - D141-07 Corpus y cualificación
+     - Desarrollar criterios de cualificación sin aprobar modelos
+     - Grados del §189 en la tabla siguiente. Aprobar un procedimiento de cualificación no convierte ningún modelo en cualificado; el veredicto es de la combinación de modelo, revisión, configuración, runtime, entorno, actividad y criterios
+     - Añade «instalado» y «verificado» a los cuatro conceptos de la investigación de cualificación
+     - Pendiente; ningún modelo cualificado
+   * - D141-08 Modelo conceptual
+     - Continuar la resolución fundamentada de las preguntas del dominio
+     - La población pasa de Q9 a Q18 a **Q9 a Q19** (Q19 nueva, :ref:`modelo conceptual, §12.8 <analysis-domain-model-128-revision-de-un-segmento>`). Q9, Q11 y Q13 quedan **restringidas** por la instrucción (§162, §164 y §173) sin responderse (:ref:`§12.10 <analysis-domain-model-1210-preguntas-q1-a-q19>`)
+     - Amplía la población; el §14.2 seguía diciendo «Q9 a Q17»
+     - Pendiente
+   * - D141-09 Opal
+     - Mantener sin verificar lo que no pueda demostrarse
+     - La correspondencia de ``opal-mediaplayer`` con la referencia «Opal» sigue ``UNVERIFIED``; su identidad está inspeccionada y su licencia, declarada (§15.1)
+     - Coincide
+     - Pendiente de respuesta
+
+**D141-05 — Distinciones del §188.** Estado de cada categoría en las autoridades vigentes (Inspeccionado) y lo que queda para el Responsable. Ninguna fila es una decisión.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Categoría
+     - Qué es
+     - Estado vigente
+     - ¿Afectada por la exclusión vigente?
+     - Lo que queda para el Responsable
+   * - Generación de voz
+     - Producir habla a partir de un texto con una voz
+     - UC-37: objetivo y flujo básico aceptados
+     - No
+     - Nada sobre el alcance
+   * - Voces predefinidas
+     - Voces sintéticas que ofrece un motor, sin identidad de una persona concreta
+     - Admitidas por UC-37; reglas, §7.4
+     - No
+     - Nada sobre el alcance; licencias (D141-06)
+   * - Diseño de voz
+     - Voz definida por atributos, sin grabación de referencia
+     - UC-43 (candidato), DC-24 (candidato)
+     - No (UC-43 se declara «sin clonación»)
+     - Aceptar o no UC-43
+   * - Transformación de voz
+     - Cambiar el timbre de una grabación existente hacia otra voz
+     - Sin caso de uso ni regla
+     - Depende del destino: hacia una voz predefinida o diseñada no reproduce la identidad de nadie (inferencia); hacia la voz de una persona real equivale a clonarla
+     - Si existe la necesidad y con qué destino
+   * - Clonación
+     - Reproducir la identidad vocal de una persona a partir de una referencia (*Voice Reference*, descartado por la exclusión)
+     - Visión: «fuera del dominio» (``7dc9842``); UC-37 y UC-43 lo repiten
+     - Sí
+     - Si se revisa, por separado para la voz propia y para la de terceros
+   * - Voz propia del Usuario
+     - Clonación de la voz de quien usa el producto
+     - Excluida (es clonación). La «voz propia verificada» de VoiceBlueprintPro se obtiene clonando (§15.1)
+     - Sí
+     - Si se admite, con verificación de identidad, consentimiento y revocación
+   * - Voz de terceros
+     - Clonación de la voz de otra persona, incluido el hablante original
+     - Excluida
+     - Sí
+     - Si se admite, con referencia autorizada y consentimiento de base declarada; la clonación sin consentimiento (patrón de VoiceBlueprintPro) es incompatible con cualquier alternativa preparada
+   * - Consentimiento
+     - Autorización registrada, con base y revocable, de la persona cuya voz se usa
+     - Sin regla en ehangor; evidencia en VoiceBlueprintPro, §7.2
+     - Condición, no categoría
+     - Exigible a cualquier revisión de la exclusión
+   * - Derechos
+     - Derechos de la persona sobre su voz y de los titulares sobre el contenido
+     - Sin regla; BR-12 trata los controles de los sitios, no la voz
+     - Condición
+     - Interpretación jurídica (no la hace esta reconciliación)
+   * - Restricciones de utilización
+     - Licencias de los modelos de clonación (p. ej., pesos CC-BY-NC y prohibición declarada de clonación no autorizada en OmniVoice, §15.1)
+     - D141-06; R-37
+     - Condición
+     - Por modelo y revisión
+
+**Pregunta exacta reconciliada:** para cada una de la transformación de voz, la clonación de la voz propia y la clonación de voces de terceros, ¿se mantiene fuera del dominio o se revisa la exclusión con consentimiento, derechos y licencias como condiciones? La generación, las voces predefinidas y el diseño de voz no necesitan esta decisión.
+
+**D141-07 — Grados del §189.** No son estados del modelo de inferencia (modelo conceptual, §12.9): son afirmaciones sobre una combinación identificada, cada una con su evidencia mínima.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Grado
+     - Qué afirma
+     - Evidencia mínima
+     - Qué no afirma
+     - Autoridad
+   * - Compatible
+     - El runtime declara o comprueba que admite el formato, la arquitectura y el *backend* en esa plataforma
+     - Documentación, metadatos, versión del runtime
+     - Que cargue ni que su salida sea correcta
+     - :doc:`Cualificación </knowledge-base/research/inference-qualification-analysis>`, §6
+   * - Instalado
+     - Los archivos del modelo están en el equipo y registrados con su licencia
+     - Registro de UC-39 (pasos 3 y 6, flujo básico aceptado)
+     - Que estén íntegros ni completos
+     - UC-39; modelo conceptual, §4.18
+   * - Verificado
+     - Cada archivo obligatorio coincide por SHA-256 con una revisión fijada y el conjunto está completo
+     - Resumen de cada miembro obligatorio
+     - Que el modelo se ejecute; homónimo de «resultado verificado» (BR-38), que es otro objeto
+     - R-53
+   * - Ejecutable
+     - La combinación cargó y produjo salida sin error con la configuración fijada en el equipo identificado
+     - Resultado experimental con código de salida, tiempos y recursos (``EXECUTABLE_NOT_QUALIFIED`` como veredicto)
+     - Que la salida sea suficiente; un código 0 no prueba una transcripción completa (R-45)
+     - Cualificación, §6 y §10
+   * - Cualificado
+     - La combinación satisface criterios de aceptación aprobados para la actividad sobre un corpus, con repeticiones
+     - Resultado contra criterios aprobados, recalculable desde la evidencia
+     - Que sea la mejor ni que se recomiende
+     - Cualificación, §6, §22; SUP-P10 (propuesto)
+   * - Recomendado
+     - Entre las combinaciones cualificadas para una actividad y un equipo, una se propone por omisión
+     - Cualificación más un criterio de preferencia declarado
+     - Que las demás no estén cualificadas
+     - Cualificación, §6
+
+**Traducción técnica (§190).** Se preserva la **ausencia de evidencia suficiente** para cualificar la traducción técnica inglés–español: no hay experimento de traducción en el proyecto (§15.2) ni corpus con licencia verificada que reúna conferencia técnica en inglés, referencia profesional en español y tiempos (R-58; cualificación, §18). Los criterios del §190 —fidelidad semántica, integridad, significante y significado, terminología técnica, consistencia, omisiones, adiciones, conservación del contexto, *spanglish* innecesario y diferencia entre traducción escrita y adaptación oral— ya tienen definición operativa y forma de detección, sin umbrales, en la :ref:`investigación de cualificación, §20 <knowledge-base-research-inference-qualification-analysis-20-calidad-de-traduccion-110>` (``ALREADY_COVERED`` como criterios; ``UNVERIFIED`` como evidencia). La diferencia entre traducción escrita y adaptación oral es además conceptual: resultados distintos que coexisten (IN-15; Q10; R-47). No se selecciona ningún modelo ni se inventan corpus o licencias.
+
+**Procesamiento local y servidor (§173).** Se registra expresamente:
+
+- Las expresiones **«doblaje solo en servidor»** y **«local donde sea viable, servidor para tareas pesadas»** **no son decisiones aprobadas ni restricciones permanentes del producto**. Ninguna autoridad de ``doc/`` las contiene (comprobado por búsqueda); D-28 y el :ref:`modelo de negocio, §4 <business-business-model-and-case>` dicen que no se deduce que todas las funciones de IA necesiten servicios externos.
+- Se mantienen como **alternativas**, sin elegir ni ordenar: (1) procesamiento en el mismo dispositivo; (2) procesamiento en otro dispositivo autorizado; (3) procesamiento mediante servidor; (4) utilización de resultados existentes (importados u obtenidos). En el dominio, (1) a (3) son valores candidatos del destino de ejecución (DC-28) y (4) no es una ejecución sino un origen de la procedencia (modelo conceptual, §2.14).
+- Ninguna modalidad se vuelve obligatoria a partir de las limitaciones de los modelos y dispositivos disponibles hoy (todas las unidades medidas son ``EXECUTABLE_NOT_QUALIFIED``; nada se ejecutó en Android, iOS ni Windows nativo, §15.2).
+- **D-28** (inferencia y costes de la IA, :ref:`análisis, §17.9 <requirements-requirements-analysis-17-consolidacion-270>`), **Q13** (modelo conceptual, §9.1 y §12.10) y las decisiones relacionadas (D-17, Q15) **siguen bajo evaluación** conforme a sus autoridades.
+
+**Actividades condicionadas (sin cambio):** las del §15.1. La reconciliación semántica de UC-33 a UC-40 en la 1.5.0 sigue condicionada a D141-01, D141-05, D141-07 y D141-08, ahora con Q19 dentro de D141-08.
