@@ -8,7 +8,7 @@
 # comprueba en un worktree desprendido temporal (la disposición lee Git).
 set -u
 repo=$1; range=$2; out=${3:-/dev/stdout}
-py="$repo/.venv/bin/python"
+py="${PYTHON:-$repo/.venv/bin/python}"
 tmp=$(mktemp -d)
 status=0
 printf 'commit\tsubject\ttoctree\tlinks\tdisposition\n' > "$out"

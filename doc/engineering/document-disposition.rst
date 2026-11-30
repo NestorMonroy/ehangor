@@ -2540,7 +2540,7 @@ Archivos: **309**.
      - Canónica
      - reStructuredText
      - Autoridad persistente
-     - ``.agents/workspace/compliance-reconciliation/README.md``, ``.agents/workspace/compliance-reconciliation/findings/obligations-agent-differential-run.md``, ``.agents/workspace/compliance-reconciliation/findings/obligations-agent-multimedia-run.md``, ``.agents/workspace/compliance-reconciliation/findings/obligations-agent-vision-run.md``, ``.agents/workspace/documentation-root-migration/findings/integral-audit-reverification.md``, ``.agents/workspace/documentation-root-migration/findings/integral-audit.md``, ``.agents/workspace/ffmpeg-acquisition/findings/ffmpeg-agent.md``, ``.agents/workspace/independent-audit/README.md``, ``.agents/workspace/independent-audit/scripts/matrix_rows.py``, ``.agents/workspace/semantic-document-identity/findings/decisions-and-proposals.md``, ``.agents/workspace/semantic-document-identity/findings/residual-occurrences.md``
+     - ``.agents/workspace/compliance-reconciliation/README.md``, ``.agents/workspace/compliance-reconciliation/findings/obligations-agent-differential-run.md``, ``.agents/workspace/compliance-reconciliation/findings/obligations-agent-multimedia-run.md``, ``.agents/workspace/compliance-reconciliation/findings/obligations-agent-vision-run.md``, ``.agents/workspace/documentation-root-migration/findings/integral-audit-reverification.md``, ``.agents/workspace/documentation-root-migration/findings/integral-audit.md``, ``.agents/workspace/ffmpeg-acquisition/findings/ffmpeg-agent.md``, ``.agents/workspace/independent-audit/README.md``, ``.agents/workspace/independent-audit/scripts/matrix_rows.py``, ``.agents/workspace/integration-consistency/README.md``, ``.agents/workspace/semantic-document-identity/findings/decisions-and-proposals.md``, ``.agents/workspace/semantic-document-identity/findings/residual-occurrences.md``
      - 11
      - 66
      - ``MOVE``
@@ -2610,7 +2610,7 @@ Archivos: **309**.
      - Canónica
      - reStructuredText
      - Autoridad persistente desde la instrucción ehangor 1.2.1 (§34 a §41, §112, §113 y §117), 2026-11-28. Sustituye a los informes por instrucción retirados.
-     - ``.agents/context/common.md``, ``.agents/roles/coordinator.md``, ``.agents/skills/configuration-recovery/SKILL.md``, ``.agents/skills/publication/SKILL.md``, ``.agents/workspace/agent-integration-coordination/README.md``, ``.agents/workspace/documentation-root-migration/findings/integral-audit-reverification.md``, ``.agents/workspace/independent-audit/README.md``, ``.agents/workspace/independent-audit/findings/audit-semantic-a250e61.md``
+     - ``.agents/context/common.md``, ``.agents/roles/coordinator.md``, ``.agents/skills/configuration-recovery/SKILL.md``, ``.agents/skills/publication/SKILL.md``, ``.agents/workspace/agent-integration-coordination/README.md``, ``.agents/workspace/documentation-root-migration/findings/integral-audit-reverification.md``, ``.agents/workspace/independent-audit/README.md``, ``.agents/workspace/independent-audit/findings/audit-semantic-a250e61.md``, ``.agents/workspace/integration-consistency/README.md``
      - 11
      - 12
      - ``MOVE``

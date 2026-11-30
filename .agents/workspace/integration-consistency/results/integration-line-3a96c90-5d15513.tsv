@@ -1,0 +1,27 @@
+commit	subject	toctree	links	disposition
+24ef86f	Settle the 1.4.1 publication and open RUN-1.4.2	PASS	PASS	PASS
+4a50bf7	Merge ws/ogam-platform into the research branch	FAIL	PASS	FAIL
+1d63359	Merge ws/retrieval into the research branch	FAIL	PASS	FAIL
+0362dae	Merge ws/model-acquisition into research	FAIL	PASS	FAIL
+b0fafaf	Merge ws/ogam-resources into research	FAIL	PASS	FAIL
+92a8815	Merge ws/linked-devices into research	FAIL	PASS	FAIL
+c8520d2	Merge ws/product-platform into research	FAIL	PASS	FAIL
+144b358	Merge ws/smolchat-native into research	FAIL	PASS	FAIL
+fc91f2a	Merge ws/qualification into research	FAIL	PASS	FAIL
+f797d18	Integrate the first wave research documents	PASS	PASS	PASS
+b5ca55a	Merge ws/domain into research	PASS	PASS	FAIL
+4889794	Merge ws/speech into research	FAIL	PASS	FAIL
+8bb9a89	Merge ws/coverage into research	FAIL	PASS	FAIL
+dd03102	Merge ws/decisions into research	FAIL	PASS	FAIL
+2f4ea29	Merge ws/inventory into research	FAIL	PASS	FAIL
+541c955	Integrate the second wave research results	PASS	PASS	PASS
+91d0284	Record the 1.4.2 continuity frontier	PASS	PASS	FAIL
+ccf844c	Merge ws/obligations into research	PASS	PASS	FAIL
+57e6ed1	Merge ws/experiments into research	PASS	PASS	FAIL
+a250e61	Integrate experiments and reconcile obligations	PASS	PASS	PASS
+d07711e	Record coordination and incidents of RUN-1.4.2	PASS	PASS	PASS
+5cd8d50	Merge ws/corrections into research	PASS	PASS	FAIL
+e316eab	Integrate the audit correction evidence	PASS	PASS	PASS
+3979a6c	Record the 1.4.2 audit and preventive efficacy	PASS	PASS	PASS
+81ce94b	Correct findings of the audit reverification	PASS	PASS	PASS
+5d15513	Record closing evidence of 1.4.2	PASS	PASS	PASS

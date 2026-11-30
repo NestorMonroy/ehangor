@@ -1,0 +1,28 @@
+{
+  "activity": "integration-consistency",
+  "objective": "Discriminating evidence for the I141-124b preventive measure",
+  "role": "coordinator",
+  "git": {
+    "base": "5d155136a326e6920aa25f46049591af0326cd15",
+    "branch": "process/agent-development-reconciliation"
+  },
+  "artifacts": {
+    "scripts/check_integration_line.sh": "927e5543bc53ba0c951bdb66969507f0ec5032e2ab97e65a5cba791b4f327a49",
+    "results/synthetic-probe.tsv": "c0091390d4a234d39c847685e5d01f0701f032a9b64d3beb32cef82b75fee1ee",
+    "results/integration-line-3a96c90-5d15513.tsv": "48a0a1c0ab144c837b64198711c9461a8e6a9a8ba593294c27fee2c2568560f2"
+  },
+  "reproduction": "scripts/check_integration_line.sh <repo> <range> <out.tsv>",
+  "metric": "commits failing check_toctree, check_links or document_disposition --check-output per first-parent commit",
+  "limitations": "no per-commit Sphinx build; view counts references from .agents Markdown",
+  "target_authorities": [
+    "doc/project-management/compliance-matrix.rst",
+    "doc/project-management/execution-register.rst"
+  ],
+  "disposition": "PRESERVED_AS_EVIDENCE",
+  "provenance": {
+    "instruction": "1.4.3 (§87–§91)",
+    "created_by": "coordinator",
+    "date": "2026-11-30"
+  },
+  "integration": "pending closing run"
+}
