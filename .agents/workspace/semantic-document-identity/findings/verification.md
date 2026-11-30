@@ -23,5 +23,14 @@ format, lint, types, architecture, requirements, docs y tests PASSED
 
 ## Siete gates sobre el último commit
 
-Resultado en el informe de entrega de la actividad y en el commit que sigue
-a este archivo.
+1. `d71010d` (persistencia), árbol limpio: docs FAILED, «view out of date» de
+   la vista de disposición: los registros de este directorio citan rutas de la
+   documentación y la vista los lista como dependencias. Corregido
+   regenerando la vista en un commit propio.
+2. `9571f86` (vista regenerada), árbol limpio: format, lint, types, architecture,
+   requirements, docs y tests PASSED; 1142 pruebas pasadas, 16
+   deseleccionadas. Evidencia: Ejecutado (2026-11-30).
+
+Este archivo, añadido después, no cita rutas de la documentación; los gates se
+repiten sobre el commit que lo contiene y su resultado consta en el informe de
+entrega.
