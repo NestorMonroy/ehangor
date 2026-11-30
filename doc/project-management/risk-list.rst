@@ -626,7 +626,7 @@ R-31 y R-33 son posteriores a E3. Ningún riesgo se mitiga con un cambio documen
      - Antes de UC-39
      - Abierto
    * - R-54
-     - Servicio local de procesamiento o de control expuesto sin autenticación: un modelo local se vuelve un servicio de red utilizable por cualquier equipo o página web (servidor de SmolChat-Android ``af1ad0a``: ``OpenAIServerManager.kt``, líneas 161 a 174, ``0.0.0.0`` por omisión, CORS ``anyHost()`` y ninguna ruta que lea ``Authorization``, :doc:`ejecución entre dispositivos </knowledge-base/research/linked-device-execution-analysis>`, LD-10); y un reproductor externo controlado por IPC sin autenticación permite ejecutar órdenes (mpv declara su IPC JSON inseguro y expone la orden ``run``, :doc:`reproducción multilingüe </knowledge-base/research/multimedia-playback-analysis>`, PB-29)
+     - Servicio local de procesamiento o de control expuesto sin autenticación: un modelo local se vuelve un servicio de red utilizable por cualquier equipo o página web (servidor de SmolChat-Android ``af1ad0a``: ``0.0.0.0`` por omisión en ``OpenAIServerManager.kt``, línea 68, y ``OpenAIServerService.kt``, línea 63; configuración del servidor y CORS ``anyHost()`` en ``OpenAIServerManager.kt``, líneas 161 a 174 y ninguna ruta que lea ``Authorization``, :doc:`ejecución entre dispositivos </knowledge-base/research/linked-device-execution-analysis>`, LD-10); y un reproductor externo controlado por IPC sin autenticación permite ejecutar órdenes (mpv declara su IPC JSON inseguro y expone la orden ``run``, :doc:`reproducción multilingüe </knowledge-base/research/multimedia-playback-analysis>`, PB-29)
      - Sin cualificar
      - Sin cualificar
      - Sin cualificar
