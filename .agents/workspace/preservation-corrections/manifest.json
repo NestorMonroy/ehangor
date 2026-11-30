@@ -32,7 +32,10 @@
     "scripts/group_members.py"
   ],
   "limitations": [
-    "Las comprobaciones sobre /tmp valen para el estado del 2026-11-30; los directorios de /tmp pueden desaparecer"
+    "Las comprobaciones sobre /tmp valen para su estado del 2026-11-30; los listados de AP-05 y AP-09 no pueden repetirse cuando /tmp desaparezca",
+    "AP-06 en archivos del coordinador queda como propuesta (findings/proposals.md, PC-1 a PC-3)",
+    "AP-10 depende de una decisión del Responsable",
+    "La pertenencia por directorio de 7 filas de la primera pasada (AP-05) es inferencia"
   ],
   "target_authorities": [
     "doc/project-management/agent-coordination.rst",
@@ -44,11 +47,25 @@
   },
   "artifacts": [
     {
+      "path": "findings/dispositions.md",
+      "kind": "finding",
+      "disposition": "PENDING_INTEGRATION",
+      "authority": "doc/project-management/execution-register.rst",
+      "sha256": "3b312bdf2e2c72c456a6dc6039682e9ca645579423f013152c622637e61104d6"
+    },
+    {
       "path": "findings/preservation-corrections.md",
       "kind": "finding",
       "disposition": "PENDING_INTEGRATION",
       "authority": "doc/project-management/execution-register.rst",
-      "sha256": "b1c262155902b3d7ed84f1748666b9d03812052557ee24ed9a374ca6a1c4eeed"
+      "sha256": "b22778d3b368bd6e8933cac8b6f87d26611f33e473cfa3f7090a43fd022ccc07"
+    },
+    {
+      "path": "findings/proposals.md",
+      "kind": "finding",
+      "disposition": "PENDING_INTEGRATION",
+      "authority": "doc/engineering/document-disposition.csv",
+      "sha256": "03851c44d471c45b9d0a822cf732258a8d08315bc616ed174e2e5659474350f5"
     },
     {
       "path": "results/name-classification-sample.tsv",
@@ -83,5 +100,14 @@
     "Leer assignment.md y la sección «Frontera» de findings/preservation-corrections.md; git log de ws/preservation-corrections"
   ],
   "disposition": "PENDING_INTEGRATION",
-  "evidence": []
+  "evidence": [
+    {
+      "description": "Siete gates PASSED con la vista de disposición regenerada solo en el árbol (pytest 1196 total, 1180 passed, 16 deselected); sphinx-build -E -W salida 0; check_agent_workspace --git 0 problemas; verify_preserved.py 0 problemas",
+      "level": "Ejecutado"
+    },
+    {
+      "description": "AP-05: salidas de los guiones de scripts/ idénticas byte a byte a las de los borradores ejecutados (group-members.tsv.gz 0d4641b0…)",
+      "level": "Ejecutado"
+    }
+  ]
 }

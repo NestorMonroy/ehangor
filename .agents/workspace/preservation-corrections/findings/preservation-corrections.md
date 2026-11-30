@@ -224,8 +224,228 @@ para autoridades del coordinador, en `findings/proposals.md`.
   `DISCARDED` (decisión de AP-05).
 - **Disposición:** CORRECTED.
 
+## AP-07 — borradores de mensajes de commit
+
+- **Comprobado.** `second-pass-classification.tsv:1665-1705` (41 borradores
+  de `/tmp/yt-dlp-gui-clone/sandbox/commit-messages/`). Primera línea de cada
+  uno frente a `git log --all --format=%s` de `/tmp/queued-media-downloader`
+  (114 asuntos) y de ehangor: no coinciden `t22`, `adr-0026`, `t23-guide`,
+  `t23`, `t23-progress` (cifra de la auditoría confirmada con su método).
+- **La premisa no se sostiene entera.** Con `git log --all --format=%B`:
+  el commit `bd5d02a` del predecesor tiene como asunto «    Correct the
+  evaluation guide after the first run» (con sangría) y su cuerpo es el de
+  `t23-guide.txt` salvo la sangría y una línea final en blanco (`diff`):
+  37/41 localizados. `bd5d02a` (16 archivos) reúne además los cambios de los
+  otros cuatro: `adr-0026-smart-app-control-precondition.md` y el riesgo R-13
+  (motivo de `adr-0026`), `yt_dlp_parameters.py` con ADR-0012 «Seguimiento
+  (T23)» y la fila T23 del plan (motivo de `t23`), las pruebas y la fila T22
+  del plan (motivo de `t22`), `progress_event_translator.py` y su prueba
+  (cambio de `t23-progress`, cuyo motivo —un archivo ya en disco mostrado al
+  0,0 %— no aparece en `bd5d02a`). Ejecutado (`git show --stat`, `grep` de
+  las líneas añadidas).
+- **Decisión** (en lugar del `DISCARDED` propuesto): `t23-guide`, `adr-0026`,
+  `t23`, `t22` siguen `SUPERSEDED` (historia del predecesor), con la
+  evidencia concreta en la columna `evidence`; `t23-progress` pasa a
+  `PRESERVED_AS_EVIDENCE` (copia en
+  `predecessor-analysis-space/snapshot/sandbox/commit-messages/t23-progress.txt`,
+  `4d5b2294…`, 301 B): es el único registro del motivo de un cambio. La
+  justificación común de las 41 filas pasa de «36/41 … los otros 5 no se
+  localizan» a «37/41 …». `inventory.tsv:1175` (grupo de 41) recibe la misma
+  justificación, y la fila nueva 1229 (`t23-progress.txt`) prevalece sobre
+  el grupo.
+- **Efecto en AP-05.** La clave de grupo de 1175 cambió;
+  `group_members_second_pass.py` busca entonces el grupo único con el mismo
+  directorio, disposición, destino y recuento. Salida idéntica a la anterior
+  (`67dda732…`).
+- **Disposición:** CORRECTED (la propuesta de la auditoría se rechaza para
+  `t23-guide` y se sustituye por evidencia para los otros cuatro).
+
+## AP-08 — cifras de integración por líneas
+
+- **Normalización recuperada.** La primera pasada usó
+  `scripts/first-pass/contained.py` (ahora conservado): líneas no vacías del
+  borrador **sin recortar**, buscadas como **subcadena** del texto
+  concatenado de las autoridades. Con ese guion y las autoridades de
+  `478bb1d` se reproducen exactamente 8 filas: 330 (438/444), 333 (311/311),
+  363 (475/477), 383 (250/250), 384 (396/396), 385 (255/257), 458
+  (208/208, 208/208, 86/86) y 459 (149/156). Ejecutado. La auditoría comparó
+  líneas completas recortadas, de ahí 249/250. No reproducidas: 364 y 462
+  (varios archivos y autoridades; no se tocan).
+- **Cambio de las cifras con la autoridad.** En `356cb9b`: ext1 249/250
+  (la baja es de `7c245b4`), ext3 254/257 (la baja es de `d3ba212`, cambio
+  de enlace `00-vocabulary` → `design-vocabulary`; la auditoría lo atribuyó a
+  `7c245b4`). Comprobado ejecutando el guion sobre `d3ba212`, `7c245b4~1` y
+  `7c245b4`.
+- **Error de destino encontrado.** Fila 459 (`licenses.rst`): 149/156 en
+  `reference-inventory.rst`, solo 25/156 en
+  `inference-qualification-analysis.rst`, su destino declarado. Destino
+  corregido en `inventory.tsv`, en `reference-inventory/manifest.json`
+  (`not_preserved`) y en su README.
+- **Cambio.** Columna «verificación» de las 8 filas: guion, normalización,
+  commit `478bb1d` y, para 383 y 385, la cifra en `356cb9b` con el commit que
+  la cambió. Las cifras históricas no se reescriben.
+- **Disposición:** CORRECTED.
+
+## AP-06 — citas de `/tmp` en `doc/`
+
+- **Método (Ejecutado).** Barrido de los `.rst` de `doc/` (sin los cinco
+  archivos del coordinador) en busca de rutas `/tmp/` a directorios propios
+  (`exp142`, `ev130`, `md140`, `ctx14*`, `ev1*`, `yt-dlp-gui-clone`…) sin
+  `.agents/workspace` en ±3 líneas, y cruce de cada ruta con los orígenes de
+  `inventory.tsv` y de los manifiestos. Las rutas de clones de referencia
+  (`/tmp/ref141/<repo>`, `/tmp/ref142`, `/tmp/thyrox`…) no se tocan.
+- **Delegación.** `reference-inventory.rst` figura en `common.md` §5 entre
+  las autoridades de la coordinación; la asignación delega `doc/` salvo cinco
+  archivos que no lo incluyen, y `cross-authority-reconciliation` hizo lo
+  mismo. Lo trato como delegado (decisión registrada aquí para el
+  coordinador).
+- **Cambios (`750a173`):**
+  - `mechanism-inventory.rst:1853`, `verification-model.rst:1347`: ubicación
+    conservada en `documentation-root-migration/` (`results/rsttools-pilot/`,
+    `scripts/`).
+  - `inference-qualification-analysis.rst:1432` y `reference-inventory.rst:343`:
+    las copias de fichas no se conservan (terceros; `inventory.tsv`
+    `cards`/`pages` `DISCARDED`); las huellas SHA-256 abreviadas (16
+    caracteres; comprobado: `sha256sum BeIR_scifact.md` empieza por
+    `b5f57be1839fdb75`) están en
+    `inference-qualification-research/results/dataset-card-hashes.txt`
+    (37 entradas).
+  - `reference-inventory.rst`, 24 filas «Ficha guardada…» (la auditoría
+    contó 25): cada una dice si su ficha tiene huella; 21 sí; `anton-l/earnings22`
+    y `kudo-research/mustc-en-es-text-only` no; para `distil-whisper/tedlium`
+    la lista conserva la de `LIUM_tedlium.md`, no la del espejo.
+  - `reference-inventory.rst:482`: contenido propio de `/tmp/yt-dlp-gui-clone`
+    en `predecessor-analysis-space/snapshot/`.
+  - `speech-processing-analysis.rst:74`: pesos y datos de terceros no
+    conservados; guiones y entradas en `asr-cpu-comparison/`.
+  - `smolchat-android-analysis.rst:380`: la autoridad basa la conclusión
+    sobre `-march` en `compile_commands.json` y la orden de enlace de
+    `build-arm64-sim`, que estaban `DISCARDED`. Comprobado (Ejecutado): 173
+    órdenes, `-march` solo en los 7 objetivos `smollm_v8*`;
+    `LINK_LIBRARIES` con `-landroid -llog … -lvulkan`. Se conservan
+    `compile_commands.json` y `build.ninja` (`758cfd6`, sin credenciales) y
+    la cita nombra su ubicación.
+  - `smolchat-android-analysis.rst:452` (**decisión con evidencia**): el
+    volcado `hs_err_null_14038.log` sigue `DISCARDED` (incluye el entorno del
+    proceso); `results/run-smollm.log` contiene «calling
+    getContextSizeUsed(0)», `SIGSEGV` y el marco `LLMInference::getContextSizeUsed()
+    const+0x4`, que es todo lo que la autoridad afirma. La cita pasa a nombrar
+    el registro conservado y el motivo de no conservar el volcado.
+- **Coordinador.** `document-disposition.rst:2368` (vía la fila CSV),
+  `compliance-matrix.rst:8624` y `:9240`: propuestas exactas PC-1 a PC-3 en
+  `findings/proposals.md`. `compliance-matrix.rst:9344` y
+  `execution-register.rst:550`: procedimiento del clon limpio, sin
+  propuesta.
+- **Disposición:** CORRECTED en `doc/` delegado; PARTIALLY_CORRECTED en
+  conjunto (tres citas dependen de PC-1 a PC-3).
+
+## AP-10 — nombre de cuenta local en evidencia conservada
+
+- **No se cambia** `windows-validation-campaign/runs/t42-candidate-1/evidence/step3-run-checks.log`
+  (evidencia con SHA-256 registrado), ni los dos JSON de `doc/quality/experiments/`.
+- **Decisión pendiente del Responsable:** sustituir o no el nombre de la
+  cuenta local de Windows (dentro de la ruta `tmp_path` de pytest) por un
+  marcador en los tres archivos, sin reescribir historia; si se sustituye, el
+  SHA-256 de los tres cambia y hay que actualizar el manifiesto de la
+  campaña y declarar la sustitución. No se copia aquí el nombre.
+- **Disposición:** NOT_CORRECTED (causa: decisión reservada al Responsable).
+
+## AP-11 — archivos sin entrada en manifiesto
+
+- **Comprobado.** En `356cb9b` los 10 `findings/*.md` de
+  `stakeholder-reconciliation`, `agent-roles-and-skills` y
+  `cross-authority-reconciliation` están en `artifacts` (añadidos por
+  `1dbabac`, `workspace-integrity`). Los 3 `assignment.md` restantes son
+  estructurales: `check_agent_workspace.py:24-25` y la coordinación de
+  agentes (`agent-coordination.rst:568`) no los exigen en `artifacts`.
+  `check_agent_workspace --git`: «0 undeclared files».
+- **Disposición:** CORRECTED (por `workspace-integrity`, `1dbabac`).
+
+## P4 — camino de la evidencia publicada a sus medios
+
+- `doc/quality/index.rst` es un índice *toctree*; la tabla va en
+  `doc/quality/verification-model.rst` §9 «Política de evidencia» (autoridad
+  de calidad): 9 filas que llevan de cada JSON de `quality/experiments/` que
+  cita `/tmp` a su carpeta de `.agents/workspace/`, y declara que las rutas
+  `/tmp` de `closure-*.json` y `t33-linux-results.json` son del entorno, no
+  medios. Origen de cada fila: `grep -l <json>` sobre los manifiestos y filas
+  del inventario (Ejecutado). Ninguna evidencia se edita. `750a173`.
+- **Disposición:** CORRECTED.
+
+## P7 — `transcript-full-text-search`
+
+- `integration.state` ya era `PRESERVED_AS_EVIDENCE` con `commit` `351a05d`
+  (corregido por `workspace-integrity`). La limitación contradictoria seguía
+  en manifiesto y README. Comprobado (Ejecutado, Python 3.13.18, SQLite
+  3.53.1): `fts.py` regenera `transcript-full-text-search.json` idéntico
+  (`cmp`) y `fts_segments.py` da `fts-result.json` `f09a5c8c…`. Limitación
+  reescrita en ambos. `3d9970e`.
+- **Disposición:** CORRECTED.
+
+## P8 — `multilingual-muxing`
+
+- `mux.py:8` afirma `burn_seconds=0.149` y `copy_seconds=0.043`;
+  `mux.py:94-99`, los SHA-256 de entradas, salidas y paquetes del registro.
+  `/tmp/kr2-work/mux-baseline-run.err` registra el `AssertionError` de la
+  línea 8 sobre una ejecución nueva. Limitación añadida en manifiesto y
+  README. `3d9970e`.
+- **Disposición:** CORRECTED.
+
+## P9 y P10 — skill `experiment-reproduction`
+
+- P9: paso 8 nuevo con el campo `reproduction_class` y los cinco grados del
+  §205 (`media-recovery`, `reconstruction`, `partial-reproduction`,
+  `exact-reproduction`, `independent-reproduction`), texto del §205 leído en
+  la instrucción. Aplicado a los dos manifiestos con valores libres:
+  `transcript-full-text-search` `exact-reproduction` (repetido hoy byte a
+  byte); `multilingual-muxing` `partial-reproduction` (misma VM, mismas
+  versiones, 11/19 SHA-256 iguales). `kind` se conserva.
+- P10: el paso 2 decía que `ruff` examina `.agents/`; ahora remite a
+  `common.md` §6 y a `pyproject.toml` (`extend-exclude`). Comprobado:
+  `ruff check` sobre las copias de AP-02 da 368 errores y los gates `format` y
+  `lint` pasan.
+- **Disposición:** CORRECTED (ambas). `3d9970e`.
+
+## Verificaciones finales
+
+- `uv run python -m tools.governance.check_agent_workspace --git`: «45
+  folders; 752 artifacts; 0 problems; 0 undeclared files».
+- `python3 -I .agents/workspace/recovery-inventory/scripts/verify_preserved.py`:
+  `manifests=45 artifacts=725 unverifiable=27 problems=0`.
+- `uv run python -m tools.verification.run_checks` sobre `3d9970e` (más este
+  hallazgo sin commitear): `docs` FAILED solo por «view out of date» de
+  `document-disposition.rst`. Con la vista regenerada en el árbol (36 líneas
+  cambiadas) los siete gates PASSED; pytest 1196 total, 1180 passed, 16
+  deselected (las mismas cifras que en `workspace-integrity`: sin
+  regresión). Vista restaurada con `git checkout`; no se commitea.
+- `uv run sphinx-build -E -W -q -b html doc /tmp/w143-prescor-tmp/html`:
+  salida 0.
+- `ruff check` y `ruff format --check` sobre `scripts/` de esta actividad:
+  sin errores.
+
+## Incidencias
+
+- Dos premisas de la auditoría corregidas con evidencia: números de línea de
+  AP-01 (484, 485, 488, no 11, 12, 15) y pasada de los guiones de
+  `kr2-work` (segunda, no primera, AP-02); recuento de filas de grupo de AP-05
+  (180 + 13, no 123); `sh-proto-test` no son blobs (AP-09); `t23-guide` sí
+  está en la historia (AP-07); la baja de ext3 es de `d3ba212` (AP-08).
+- Error nuevo encontrado y corregido: destino de `licenses.rst`
+  (`inventory.tsv:459`, AP-08).
+- Evidencia citada que estaba descartada: `build-arm64-sim/compile_commands.json`
+  y `build.ninja` (AP-06).
+- `common.md` §5 lista el inventario de referencias como autoridad de la
+  coordinación; lo edité por la delegación de `doc/` de la asignación (ver
+  AP-06). Si la coordinación no lo considera delegado, `750a173` contiene
+  los cambios exactos.
+
 ## Frontera
 
-- Hecho: AP-01 a AP-05, AP-09.
-- Pendiente: AP-06, AP-07, AP-08, AP-10, AP-11, P4, P7–P10, verificaciones
-  finales.
+- Hecho: AP-01 a AP-11 y P4, P7–P10 con su disposición; tabla en
+  `findings/dispositions.md`; propuestas PC-1 a PC-3 en `findings/proposals.md`.
+- Pendiente: integración por la coordinación (vista de disposición, PC-1 a
+  PC-3, decisión AP-10 del Responsable).
+- Cómo continuar: leer `findings/dispositions.md` y `git log
+  ws/preservation-corrections`; repetir AP-05 con
+  `scripts/untracked_rows.py`, `group_members_second_pass.py` y
+  `group_members.py` mientras exista `/tmp`.
