@@ -1,0 +1,252 @@
+{
+  "activity": "model2vec-batch-order",
+  "kind": "experiment",
+  "title": "Orden de lotes en StaticModel::encode (Model2Vec, Sentence-Embeddings-Android)",
+  "objective": "Comprobar si StaticModel::encode devuelve los embeddings de un lote en el orden de entrada (hallazgo SR-12 del análisis de búsqueda y recuperación).",
+  "git": {
+    "recovery": {
+      "base_branch": "process/agent-development-reconciliation",
+      "base_commit": "b76c634",
+      "branch": "ws/knowledge-recovery",
+      "worktree": "/tmp/w143-recovery"
+    },
+    "origin": {
+      "research_branch": "research/model-resources-and-native-integration",
+      "front": "ws/experiments",
+      "front_merge": "57e6ed1",
+      "evidence_commit": "ac6a526",
+      "run_date_utc": "2026-11-29"
+    },
+    "origin_commits_in_history": {
+      "57e6ed1": true,
+      "ac6a526": true
+    }
+  },
+  "scope": {
+    "write_scope": [
+      ".agents/workspace/model2vec-batch-order/**"
+    ]
+  },
+  "provenance": {
+    "instruction": "1.4.2",
+    "sections": [
+      "188"
+    ],
+    "agent": "experiments",
+    "execution": "RUN-1.4.2",
+    "recovered_by": "knowledge-recovery (RUN-1.4.3, instrucción 1.4.3 §14-§21, §27-§32, §205)",
+    "recovered_on": "2026-11-30"
+  },
+  "references": [
+    {
+      "kind": "subject",
+      "name": "Sentence-Embeddings-Android",
+      "url": "https://github.com/shubham0204/Sentence-Embeddings-Android",
+      "revision": "3945171c033e9369f340bed1b82aa118ac4f0dda",
+      "license": "Apache-2.0",
+      "file_under_test": "rs-model2vec/src/static_model.rs"
+    },
+    {
+      "kind": "model",
+      "name": "minishlab/potion-base-8M",
+      "url": "https://huggingface.co/minishlab/potion-base-8M",
+      "revision": "bf8b056651a2c21b8d2565580b8569da283cab23",
+      "license": "MIT",
+      "sha256": {
+        "model.safetensors": "f65d0f325faadc1e121c319e2faa41170d3fa07d8c89abd48ca5358d9a223de2",
+        "tokenizer.json": "e67e803f624fb4d67dea1c730d06e1067e1b14d830e2c2202569e3ef0f70bb50"
+      }
+    }
+  ],
+  "dependencies": [
+    "rustc/cargo 1.97.0",
+    "clon del sujeto en la revisión indicada en la ruta que fija main.rs mediante #[path] (/tmp/ref142/Sentence-Embeddings-Android)"
+  ],
+  "experimental_conditions": "VM compartida 2 vCPU; 200 llamadas por caso; un proceso por número de hilos rayon (1, 2, 4).",
+  "artifacts": [
+    {
+      "path": "scripts/harness/src/main.rs",
+      "role": "script",
+      "origin": "/tmp/exp142/experiments/m2v-harness/src/main.rs",
+      "sha256": "d18e741e08ce59e2357689abc9d3547f3cbb93edd2805e3ed853051bcb7e964d",
+      "size_bytes": 5414,
+      "registered_in": [
+        "doc/quality/experiments/model2vec-batch-order.json#harness.main_rs_sha256"
+      ],
+      "verification": "MATCHES_REGISTERED",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "scripts/harness/Cargo.toml",
+      "role": "script",
+      "origin": "/tmp/exp142/experiments/m2v-harness/Cargo.toml",
+      "sha256": "f384368649e313882dfb9429316231988fe87682070ac9378861ea1af351f00c",
+      "size_bytes": 479,
+      "registered_in": [
+        "doc/quality/experiments/model2vec-batch-order.json#harness.cargo_toml_sha256"
+      ],
+      "verification": "MATCHES_REGISTERED",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "scripts/harness/Cargo.lock",
+      "role": "script",
+      "origin": "/tmp/exp142/experiments/m2v-harness/Cargo.lock",
+      "sha256": "874f137470e1c4ea0bb79284422b9a6177a5be8aa28307843bebf90535cb55c9",
+      "size_bytes": 16775,
+      "registered_in": [
+        "doc/quality/experiments/model2vec-batch-order.json#harness.cargo_lock_sha256"
+      ],
+      "verification": "MATCHES_REGISTERED",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "scripts/finalize_m2v.py",
+      "role": "script",
+      "origin": "/tmp/exp142/experiments/scripts/finalize_m2v.py",
+      "sha256": "f4f47b56895577dcecbc1cb2aa424f263b1e91c892f6177593dc16293a01cdf5",
+      "size_bytes": 4538,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "identity_evidence": "Regenera la evidencia publicada byte a byte (2026-11-30)"
+    },
+    {
+      "path": "results/threads-1.json",
+      "role": "result",
+      "origin": "/tmp/exp142/experiments/runs/m2v/threads-1.json",
+      "sha256": "51cbe6433711370d93e9baef814cbe7785c8aac2cfb8985a5cad4cae8695ff89",
+      "size_bytes": 858,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "identity_evidence": "Entrada de finalize_m2v.py (regeneración byte a byte)"
+    },
+    {
+      "path": "results/threads-1.time",
+      "role": "result",
+      "origin": "/tmp/exp142/experiments/runs/m2v/threads-1.time",
+      "sha256": "8316a64b8e872acb245084d5dddfbcdb929506eb71e50dd5ac8e0e3ea1c2d50c",
+      "size_bytes": 60,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/threads-2.json",
+      "role": "result",
+      "origin": "/tmp/exp142/experiments/runs/m2v/threads-2.json",
+      "sha256": "1ad95120859674863dad83bf6d455b1de4c446ac648cf3f758591ddd3ad6871e",
+      "size_bytes": 982,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "identity_evidence": "Entrada de finalize_m2v.py (regeneración byte a byte)"
+    },
+    {
+      "path": "results/threads-2.time",
+      "role": "result",
+      "origin": "/tmp/exp142/experiments/runs/m2v/threads-2.time",
+      "sha256": "8316a64b8e872acb245084d5dddfbcdb929506eb71e50dd5ac8e0e3ea1c2d50c",
+      "size_bytes": 60,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/threads-4.json",
+      "role": "result",
+      "origin": "/tmp/exp142/experiments/runs/m2v/threads-4.json",
+      "sha256": "45b2c17eff01267bd41ec4e18bea7297eb3d7856f64a39ca4ea9edcaf129b253",
+      "size_bytes": 982,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "identity_evidence": "Entrada de finalize_m2v.py (regeneración byte a byte)"
+    },
+    {
+      "path": "results/threads-4.time",
+      "role": "result",
+      "origin": "/tmp/exp142/experiments/runs/m2v/threads-4.time",
+      "sha256": "8316a64b8e872acb245084d5dddfbcdb929506eb71e50dd5ac8e0e3ea1c2d50c",
+      "size_bytes": 60,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/potion-base-8m-commits.txt",
+      "role": "result",
+      "origin": "/tmp/exp142/experiments/m2v-commits.txt",
+      "sha256": "3e105a71b4e000dc91f1d765129cec8d2be5637de35bab82394e589f66c34474",
+      "size_bytes": 1647,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    }
+  ],
+  "not_preserved": [
+    {
+      "origin": "/tmp/exp142/experiments/out/model2vec-batch-order.json",
+      "disposition": "INTEGRATED",
+      "destination": "doc/quality/experiments/model2vec-batch-order.json",
+      "justification": "Idéntico byte a byte a la evidencia publicada",
+      "verification": "Ejecutado (cmp)",
+      "sha256": "96546df769e1a370bba63458d562c5616d02d874f7fc6fba111654fc40012553",
+      "size_bytes": 8665
+    },
+    {
+      "origin": "/tmp/exp142/experiments/m2v-harness/target/release/m2v-batch-order-harness",
+      "disposition": "DISCARDED",
+      "destination": "JSON publicado (harness.binary_sha256)",
+      "justification": "Compilación reconstruible; SHA-256 registrado coincide (f49ee433…)",
+      "verification": "Ejecutado (SHA-256)",
+      "sha256": "f49ee4335c1fa37f729e976b4af65bc7fe4799a5b02de59ad604fe29147f9d2d",
+      "size_bytes": 5670248
+    },
+    {
+      "origin": "/tmp/exp142/experiments/m2v-model",
+      "disposition": "DISCARDED",
+      "destination": "JSON publicado (model)",
+      "justification": "Archivos del modelo de terceros (pesos ya borrados); tokenizer.json coincide con e67e803f…",
+      "verification": "Ejecutado (SHA-256)",
+      "files": 3,
+      "size_bytes": 689071
+    }
+  ],
+  "evidence": [
+    {
+      "path": "doc/quality/experiments/model2vec-batch-order.json",
+      "sha256_at_base": "96546df769e1a370bba63458d562c5616d02d874f7fc6fba111654fc40012553"
+    }
+  ],
+  "target_authorities": [
+    "doc/knowledge-base/research/search-and-retrieval-analysis.rst"
+  ],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "branch": "ws/knowledge-recovery",
+    "commit": null,
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+  },
+  "reproduction": [
+    "Regenerar la evidencia publicada: copiar `results/threads-*.json` a `/tmp/exp142/experiments/runs/m2v/` (ruta fija en el guion) y ejecutar `python3 -I scripts/finalize_m2v.py <salida>.json` (byte a byte idéntico en esta recuperación).",
+    "Repetir: clonar el sujeto en la revisión, ajustar la ruta #[path] de `scripts/harness/src/main.rs`, `cargo build --release` con el Cargo.lock conservado y ejecutar el binario con 1, 2 y 4 hilos sobre el modelo descargado por revisión."
+  ],
+  "limitations": [
+    "finalize_m2v.py no tiene SHA-256 registrado en el JSON publicado: su identidad se demuestra solo porque regenera exactamente ese JSON.",
+    "results/potion-base-8m-commits.txt es la lista de revisiones consultada para la observación lateral sobre los pesos incluidos en el sujeto."
+  ],
+  "recovery": "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
+  "disposition": "PRESERVED_AS_EVIDENCE",
+  "verification": {
+    "date_utc": "2026-11-30",
+    "kind": "partial reproduction (finalization only)",
+    "summary": [
+      "main.rs, Cargo.toml y Cargo.lock coinciden con harness.*_sha256 del JSON publicado; el binario de /tmp coincidía con binary_sha256 (no se conserva).",
+      "finalize_m2v.py con results/threads-*.json regenera el JSON publicado byte a byte."
+    ],
+    "command": "python3 -I scripts/finalize_m2v.py out.json (lee /tmp/exp142/experiments/runs/m2v/threads-{1,2,4}.json)",
+    "result": "IDENTICAL"
+  }
+}

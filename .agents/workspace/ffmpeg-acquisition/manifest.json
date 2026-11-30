@@ -1,0 +1,88 @@
+{
+  "activity": "ffmpeg-acquisition",
+  "kind": "findings",
+  "title": "Obtención y verificación de ffmpeg",
+  "objective": "Conservar los hallazgos del frente ffmpeg y el resumen de población de pruebas de su línea base.",
+  "git": {
+    "recovery": {
+      "base_branch": "process/agent-development-reconciliation",
+      "base_commit": "b76c634",
+      "branch": "ws/knowledge-recovery",
+      "worktree": "/tmp/w143-recovery"
+    },
+    "origin": {
+      "fronts": {
+        "ws/ffmpeg": "9a40eff"
+      }
+    },
+    "origin_commits_in_history": {
+      "9a40eff": true
+    }
+  },
+  "scope": {
+    "write_scope": [
+      ".agents/workspace/ffmpeg-acquisition/**"
+    ]
+  },
+  "provenance": {
+    "instruction": "1.4.0",
+    "sections": [
+      "141-148"
+    ],
+    "agent": "ffmpeg",
+    "execution": "RUN-1.4.0",
+    "recovered_by": "knowledge-recovery (RUN-1.4.3, instrucción 1.4.3 §14-§21, §27-§32, §205)",
+    "recovered_on": "2026-11-30"
+  },
+  "references": [],
+  "dependencies": [],
+  "experimental_conditions": null,
+  "artifacts": [
+    {
+      "path": "findings/ffmpeg-agent.md",
+      "role": "finding",
+      "origin": "/tmp/ctx140/findings/ffmpeg.md",
+      "sha256": "89dd06d8cf0383e959ee38d112a9c96364b56c236415a2fa3d284fa4c0477126",
+      "size_bytes": 9551,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/ffmpeg-baseline.json",
+      "role": "result",
+      "origin": "/tmp/ctx140/ffmpeg-baseline.json",
+      "sha256": "ecb1025fee9df36a7b496c70cb53f01fcbfe3a65f4e00403883af1c209948c45",
+      "size_bytes": 5541,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    }
+  ],
+  "not_preserved": [
+    {
+      "origin": "/tmp/ctx140/acq.bak",
+      "disposition": "SUPERSEDED",
+      "destination": "scripts/acquire_ffmpeg.py",
+      "justification": "Idéntico byte a byte al guion versionado",
+      "verification": "Ejecutado (cmp)",
+      "sha256": "e2e887a3106b554132bb298c11a020113163febd164e966a477b1da60171c48c",
+      "size_bytes": 11972
+    }
+  ],
+  "evidence": [],
+  "target_authorities": [
+    "doc/architecture/decisions/adr-0039-ffmpeg-build-in-user-data-directory.rst",
+    "doc/engineering/dependency-register.rst"
+  ],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "branch": "ws/knowledge-recovery",
+    "commit": null,
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+  },
+  "reproduction": [],
+  "limitations": [],
+  "recovery": "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
+  "disposition": "PRESERVED_AS_EVIDENCE"
+}

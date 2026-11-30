@@ -1,0 +1,236 @@
+{
+  "activity": "whisper-cpp-cpu-transcription",
+  "kind": "experiment",
+  "title": "Transcripción con whisper.cpp en CPU (tiny.en, base.en)",
+  "objective": "Comprobar si una compilación fijada de whisper.cpp transcribe un flujo inglés corto de uso permitido en CPU Linux y con qué carga, RTF, RSS, error y cancelación.",
+  "git": {
+    "recovery": {
+      "base_branch": "process/agent-development-reconciliation",
+      "base_commit": "b76c634",
+      "branch": "ws/knowledge-recovery",
+      "worktree": "/tmp/w143-recovery"
+    },
+    "origin": {
+      "research_branch": "research/multimedia-and-local-inference",
+      "front": "ws/qualification",
+      "front_merge": "c933494",
+      "evidence_commit": "3d15d17",
+      "run_date_utc": "2026-11-29"
+    },
+    "origin_commits_in_history": {
+      "c933494": true,
+      "3d15d17": true
+    }
+  },
+  "scope": {
+    "write_scope": [
+      ".agents/workspace/whisper-cpp-cpu-transcription/**"
+    ]
+  },
+  "provenance": {
+    "instruction": "1.4.1",
+    "sections": [
+      "104"
+    ],
+    "agent": "qualification",
+    "execution": "RUN-1.4.1",
+    "recovered_by": "knowledge-recovery (RUN-1.4.3, instrucción 1.4.3 §14-§21, §27-§32, §205)",
+    "recovered_on": "2026-11-30"
+  },
+  "references": [
+    {
+      "kind": "runtime",
+      "name": "whisper.cpp",
+      "url": "https://github.com/ggml-org/whisper.cpp",
+      "revision": "79b11911d9d38c4be2fc7dc8b4efeff3324c090f",
+      "license": "MIT",
+      "binary_sha256": "e0b7151559a847df88c7ede14da98e0cf43ae632b51787a473bbc088cf43872b"
+    },
+    {
+      "kind": "models",
+      "name": "ggml-tiny.en.bin, ggml-base.en.bin",
+      "url": "https://huggingface.co/ggerganov/whisper.cpp",
+      "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+      "license": "MIT",
+      "sha256": {
+        "ggml-tiny.en.bin": "921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f",
+        "ggml-base.en.bin": "a03779c86df3323075f5e796cb2ce5029f00ec8869eee3fdfb897afe36c6d002"
+      }
+    },
+    {
+      "kind": "corpus",
+      "name": "LibriSpeech dev-clean, hablante 1272, diez enunciados",
+      "obtained_from": "edge-llm-bench evaldata/asr/librispeech-dev-clean-1272-82s",
+      "revision": "76711d45aee03541835a02cb1624cbbb3d112c31",
+      "license": "CC BY 4.0",
+      "stream_sha256": "052852e6cfea635451498cea71d3b6285719a9fa697656420e3a16d7459bcae9",
+      "parts_sha256": "provenance.audio.parts del JSON publicado",
+      "preparation": "scripts/prepare_audio.py"
+    }
+  ],
+  "dependencies": [
+    "clon de whisper.cpp en la revisión y compilación cmake (provenance.runtime.build del JSON publicado)",
+    "manifest.json de edge-llm-bench en la revisión indicada (lo lee finalize_evidence.py)"
+  ],
+  "experimental_conditions": "VM Linux x86_64, 2 vCPU, 2 hilos, 3 repeticiones por modelo; caché de páginas caliente tras la primera.",
+  "artifacts": [
+    {
+      "path": "scripts/prepare_audio.py",
+      "role": "script",
+      "origin": "/tmp/ref141/qual-scripts/prepare_audio.py",
+      "sha256": "54e24139d5818104a63f30eb123db3ab23c3d730e2ce6264708726bbfd5b3615",
+      "size_bytes": 1407,
+      "registered_in": [
+        "doc/quality/experiments/whisper-cpp-cpu-transcription.json#provenance.scripts.prepare_audio.py.sha256"
+      ],
+      "verification": "MATCHES_REGISTERED",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "scripts/run_whisper_experiment.py",
+      "role": "script",
+      "origin": "/tmp/ref141/qual-scripts/run_whisper_experiment.py",
+      "sha256": "af850574a4e66e42ca7ecd263bbdc4120e74b9d56b171b573017ae03ba2ed214",
+      "size_bytes": 7101,
+      "registered_in": [
+        "doc/quality/experiments/whisper-cpp-cpu-transcription.json#provenance.scripts.run_whisper_experiment.py.sha256"
+      ],
+      "verification": "MATCHES_REGISTERED",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "scripts/finalize_evidence.py",
+      "role": "script",
+      "origin": "/tmp/ref141/qual-scripts/finalize_evidence.py",
+      "sha256": "cd8d029cc34cc85e820e11fe0d5ff3df5d91360f7f3ff99017af52d47b07029e",
+      "size_bytes": 7597,
+      "registered_in": [
+        "doc/quality/experiments/whisper-cpp-cpu-transcription.json#provenance.scripts.finalize_evidence.py.sha256"
+      ],
+      "verification": "MATCHES_REGISTERED",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/raw-run.json",
+      "role": "result",
+      "origin": "/tmp/ref141/qual-exp/whisper-cpp-cpu-transcription.json",
+      "sha256": "355e39a793e691ac38e5387aebad9102c6cf2da3d0057cd1bc4de1867223516b",
+      "size_bytes": 15355,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "identity_evidence": "Entrada de finalize_evidence.py que regenera la evidencia publicada byte a byte (2026-11-30)"
+    },
+    {
+      "path": "results/cmake-config.log",
+      "role": "result",
+      "origin": "/tmp/ref141/qual-exp/cmake-config.log",
+      "sha256": "d06698b3913d9a417c9cf9903913877cc52efa49752d969d25da04f8b8f43c5d",
+      "size_bytes": 1387,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/cmake-build.log",
+      "role": "result",
+      "origin": "/tmp/ref141/qual-exp/cmake-build.log",
+      "sha256": "4044e1f232b3375313559d237a250da08d1c93989019e8288d94627ea8b3d85a",
+      "size_bytes": 3217,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    }
+  ],
+  "not_preserved": [
+    {
+      "origin": "/tmp/ref141/qual-exp/audio",
+      "disposition": "DISCARDED",
+      "destination": "references (LibriSpeech vía edge-llm-bench)",
+      "justification": "Audio de terceros (CC BY 4.0); los 10 WAV y el flujo concatenado coinciden con los SHA-256 registrados",
+      "verification": "Ejecutado (SHA-256)",
+      "files": 11,
+      "size_bytes": 5269920
+    },
+    {
+      "origin": "/tmp/ref141/qual-exp/models",
+      "disposition": "DISCARDED",
+      "destination": "JSON publicado (provenance.models)",
+      "justification": "Pesos de terceros con URL, revisión y SHA-256",
+      "verification": "-",
+      "files": 3,
+      "size_bytes": 225681696
+    },
+    {
+      "origin": "/tmp/ref141/qual-exp/whisper-src",
+      "disposition": "DISCARDED",
+      "destination": "JSON publicado (provenance.runtime)",
+      "justification": "Clon de terceros en la revisión registrada",
+      "verification": "-",
+      "files": 2311,
+      "size_bytes": 53100573
+    },
+    {
+      "origin": "/tmp/ref141/qual-exp/whisper-build",
+      "disposition": "DISCARDED",
+      "destination": "JSON publicado (provenance.runtime)",
+      "justification": "Compilación reconstruible; binario coincide con e0b71515…",
+      "verification": "Ejecutado (SHA-256)",
+      "files": 299,
+      "size_bytes": 16869303
+    },
+    {
+      "origin": "/tmp/ref141/qual-exp/final.csv",
+      "disposition": "SUPERSEDED",
+      "destination": "doc/engineering/document-disposition.csv",
+      "justification": "Copia de la CSV de disposición de ese momento",
+      "verification": "Inspeccionado (cabecera)",
+      "sha256": "a147f0786a2cfc6ab0fce30b7559beaa248963496c080f1e9b87169437b01194",
+      "size_bytes": 132476
+    },
+    {
+      "origin": "/tmp/ref141/qual-exp/run_checks.log",
+      "disposition": "DISCARDED",
+      "destination": "doc/quality/experiments/closure-1-4-1-checks.json",
+      "justification": "Salida de gates de un árbol de trabajo",
+      "verification": "-",
+      "sha256": "486fc4297ccfaf98c490c6ffcc21c8fc3d43a1060fee3fbc1a9e4e6086bee32e",
+      "size_bytes": 12278
+    }
+  ],
+  "evidence": [
+    {
+      "path": "doc/quality/experiments/whisper-cpp-cpu-transcription.json",
+      "sha256_at_base": "804b87c6da9d5685b73492f8ba2377828f199534148c610e3f0c0e220f058296"
+    }
+  ],
+  "target_authorities": [
+    "doc/knowledge-base/research/inference-qualification-analysis.rst"
+  ],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "branch": "ws/knowledge-recovery",
+    "commit": null,
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+  },
+  "reproduction": [
+    "Regenerar la evidencia publicada: `python3 -I scripts/finalize_evidence.py results/raw-run.json <salida>.json scripts/prepare_audio.py scripts/run_whisper_experiment.py scripts/finalize_evidence.py` con el manifiesto de edge-llm-bench, el clon de whisper.cpp y el binario en las rutas fijas del guion (byte a byte idéntico en esta recuperación, con los guiones en sus rutas originales).",
+    "Repetir: `prepare_audio.py` concatena los diez WAV del manifiesto; `run_whisper_experiment.py` ejecuta whisper-cli tres veces por modelo y escribe el JSON bruto."
+  ],
+  "limitations": [
+    "results/raw-run.json es la salida bruta de run_whisper_experiment.py (antes de finalize_evidence.py); en /tmp se llamaba whisper-cpp-cpu-transcription.json y se renombra para no confundirlo con la evidencia publicada.",
+    "finalize_evidence.py escribe en el JSON la ruta de los guiones que recibe; regenerar con otras rutas cambia esos campos."
+  ],
+  "recovery": "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
+  "disposition": "PRESERVED_AS_EVIDENCE",
+  "verification": {
+    "date_utc": "2026-11-30",
+    "kind": "partial reproduction (finalization only, no models)",
+    "summary": [
+      "prepare_audio.py, run_whisper_experiment.py y finalize_evidence.py coinciden con provenance.scripts; los 10 WAV, el flujo concatenado y el binario whisper-cli presentes en /tmp coincidían con los SHA-256 registrados.",
+      "finalize_evidence.py sobre results/raw-run.json (con los guiones en sus rutas originales) regenera el JSON publicado byte a byte."
+    ],
+    "command": "python3 -I finalize_evidence.py raw-run.json out.json prepare_audio.py run_whisper_experiment.py finalize_evidence.py",
+    "result": "IDENTICAL"
+  }
+}

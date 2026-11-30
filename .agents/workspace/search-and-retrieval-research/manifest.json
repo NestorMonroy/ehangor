@@ -1,0 +1,185 @@
+{
+  "activity": "search-and-retrieval-research",
+  "kind": "research",
+  "title": "Búsqueda y recuperación: metadatos GGUF del modelo integrado y SmolVectorDB",
+  "objective": "Conservar el lector GGUF propio, el arnés de SmolVectorDB (desbordamiento detectado con ASan) y sus salidas.",
+  "git": {
+    "recovery": {
+      "base_branch": "process/agent-development-reconciliation",
+      "base_commit": "b76c634",
+      "branch": "ws/knowledge-recovery",
+      "worktree": "/tmp/w143-recovery"
+    },
+    "origin": {
+      "research_branch": "research/model-resources-and-native-integration",
+      "front": "ws/retrieval",
+      "front_merge": "1d63359"
+    },
+    "origin_commits_in_history": {
+      "1d63359": true
+    }
+  },
+  "scope": {
+    "write_scope": [
+      ".agents/workspace/search-and-retrieval-research/**"
+    ]
+  },
+  "provenance": {
+    "instruction": "1.4.2",
+    "sections": [
+      "44-46",
+      "87",
+      "91",
+      "97",
+      "126"
+    ],
+    "agent": "retrieval",
+    "execution": "RUN-1.4.2",
+    "recovered_by": "knowledge-recovery (RUN-1.4.3, instrucción 1.4.3 §14-§21, §27-§32, §205)",
+    "recovered_on": "2026-11-30"
+  },
+  "references": [
+    {
+      "kind": "subject",
+      "name": "SmolChat-Android smolvectordb/VectorDB.cpp",
+      "note": "incluido por ruta, SHA-256 0cc46a30… citado en la autoridad"
+    },
+    {
+      "kind": "model",
+      "name": "all-MiniLM-L6-v2-Q8_0.gguf de Off Grid AI (iOS)",
+      "revision": "OGAM 25ed01f844eb7dbf1ff8cb2a267862e40e2b7b90"
+    }
+  ],
+  "dependencies": [
+    "Python 3 (gguf_meta.py)",
+    "g++ con -fsanitize=address"
+  ],
+  "experimental_conditions": "Anfitrión x86_64.",
+  "artifacts": [
+    {
+      "path": "scripts/gguf_meta.py",
+      "role": "script",
+      "origin": "/tmp/exp142/retrieval/scripts/gguf_meta.py",
+      "sha256": "0d829931bfa5a8c462a46a0946b4043b8b6e64054de38795218b6a1783343163",
+      "size_bytes": 926,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "scripts/smolvectordb/harness.cpp",
+      "role": "script",
+      "origin": "/tmp/exp142/retrieval/smolvectordb/harness.cpp",
+      "sha256": "b1f8bf51c27dec241432c473b24b0446a3ff78ac152c3ee56c9dcea365f57dbe",
+      "size_bytes": 1513,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "scripts/smolvectordb/harness_padded.cpp",
+      "role": "script",
+      "origin": "/tmp/exp142/retrieval/smolvectordb/harness_padded.cpp",
+      "sha256": "e1565bd087037a83531bb2d416c7e642a6a7d057318661455f2e63e008aaf9a6",
+      "size_bytes": 1092,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/minilm-gguf-meta.json",
+      "role": "result",
+      "origin": "/tmp/exp142/retrieval/minilm-gguf-meta.json",
+      "sha256": "5f827b0ea3c137efaa3f89d9c7304a583700fc3cf5eaa077a5924672de0a0718",
+      "size_bytes": 1173,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/smolvectordb-evidence.json",
+      "role": "result",
+      "origin": "/tmp/exp142/retrieval/smolvectordb-evidence.json",
+      "sha256": "195b2102522c74854e2b55f7b706157f5e0928438df241c209afecc706bd5d99",
+      "size_bytes": 1469,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/smolvectordb-run-asan.log",
+      "role": "result",
+      "origin": "/tmp/exp142/retrieval/smolvectordb/run-asan.log",
+      "sha256": "f0b5a1ccbb116ed2195ffd5fc2deae8dec53d9eff2235ce3cd0465a5a18b7865",
+      "size_bytes": 2846,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/smolvectordb-run-padded.log",
+      "role": "result",
+      "origin": "/tmp/exp142/retrieval/smolvectordb/run-padded.log",
+      "sha256": "bbb9292bde454c889347e8a7d27f275dc89fec91e6080c7efe6d4f33e553a716",
+      "size_bytes": 89,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/retrieval-agent.md",
+      "role": "finding",
+      "origin": "/tmp/ctx142/findings/retrieval.md",
+      "sha256": "9ade4d97b9df0fa54eaed8456ee2bb282ffebb5477ba5239deb63daec10f42fc",
+      "size_bytes": 31282,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    }
+  ],
+  "not_preserved": [
+    {
+      "origin": "/tmp/exp142/retrieval/readme-*.md",
+      "disposition": "DISCARDED",
+      "destination": "-",
+      "justification": "Copias de README de terceros",
+      "verification": "-"
+    },
+    {
+      "origin": "/tmp/exp142/retrieval/smolvectordb/harness_asan, harness_padded",
+      "disposition": "DISCARDED",
+      "destination": "scripts/smolvectordb",
+      "justification": "Binarios reconstruibles",
+      "verification": "-"
+    },
+    {
+      "origin": "/tmp/exp142/retrieval/run_checks-worktree.log",
+      "disposition": "DISCARDED",
+      "destination": "-",
+      "justification": "Salida de gates de un árbol de trabajo",
+      "verification": "-",
+      "sha256": "1abd8519bb23be6a7f5c5352b456230a264236f07c7d7b9c3f7547d8d2258c26",
+      "size_bytes": 12250
+    }
+  ],
+  "evidence": [],
+  "target_authorities": [
+    "doc/knowledge-base/research/search-and-retrieval-analysis.rst"
+  ],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "branch": "ws/knowledge-recovery",
+    "commit": null,
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+  },
+  "reproduction": [
+    "`python3 -I scripts/gguf_meta.py <gguf>` → results/minilm-gguf-meta.json.",
+    "Compilar `scripts/smolvectordb/harness.cpp` con `g++ -fsanitize=address` incluyendo VectorDB.cpp del sujeto por ruta y comparar con results/smolvectordb-run-asan.log; `harness_padded.cpp` es la variante con búfer completo (results/smolvectordb-run-padded.log)."
+  ],
+  "limitations": [
+    "Los binarios del arnés no se conservan (reconstruibles).",
+    "Las copias de README de referencias visuales (CLIP, Depth-Anything, Segment-Anything) no se conservan: contenido de terceros."
+  ],
+  "recovery": "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
+  "disposition": "PRESERVED_AS_EVIDENCE"
+}

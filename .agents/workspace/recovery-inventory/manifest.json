@@ -1,0 +1,105 @@
+{
+  "activity": "recovery-inventory",
+  "kind": "inventory",
+  "title": "Inventario de recuperación del conocimiento",
+  "objective": "Inventariar con disposición los artefactos propios que vivían solo en /tmp, verificar su identidad contra los hashes registrados y evaluar la ausencia de pérdida de información (§15, §18-§20).",
+  "git": {
+    "recovery": {
+      "base_branch": "process/agent-development-reconciliation",
+      "base_commit": "b76c634",
+      "branch": "ws/knowledge-recovery",
+      "worktree": "/tmp/w143-recovery"
+    }
+  },
+  "scope": {
+    "write_scope": [
+      ".agents/workspace/** (salvo thyrox-evaluation/)"
+    ]
+  },
+  "provenance": {
+    "instruction": "1.4.3",
+    "sections": [
+      "14-21",
+      "27-32",
+      "205"
+    ],
+    "role": "knowledge-management",
+    "activity": "knowledge-recovery",
+    "execution": "RUN-1.4.3",
+    "date": "2026-11-30"
+  },
+  "references": [],
+  "dependencies": [
+    "Python 3 (biblioteca estándar) para los guiones"
+  ],
+  "artifacts": [],
+  "outputs": [
+    {
+      "path": "inventory.tsv",
+      "sha256": "d131ecab205ab6fd77fc995a17ccd7a12181aaba4d4b8b024f9ff10550d65c77"
+    },
+    {
+      "path": "verification.json",
+      "sha256": "42e062019f5d5a2fe7604b691e5bca952772d56d2b234cd09161a94819da2f5f"
+    },
+    {
+      "path": "scripts/verify_preserved.py",
+      "sha256": "a8bf2dedd1b1abb8e235efcdb3aa4a0049144384b39178aeb0d818c015f67ffb"
+    },
+    {
+      "path": "scripts/compare_fts.py",
+      "sha256": "70e9c03b2c7a7200c38a0fffa087258ff437cf7d591fa0f6bbc78a4de595539a"
+    },
+    {
+      "path": "findings/knowledge-recovery.md",
+      "sha256": "8a3dcf64a3d5fd5a72e6d4c002463f3ebec82d2e85011d73a67be634541b9a60"
+    }
+  ],
+  "evidence": [
+    "doc/quality/experiments/asr-cpu-comparison.json",
+    "doc/quality/experiments/qwen3-asr-cpu-transcription.json",
+    "doc/quality/experiments/model2vec-batch-order.json",
+    "doc/quality/experiments/multilingual-muxing-experiment.json",
+    "doc/quality/experiments/transcript-full-text-search.json",
+    "doc/quality/experiments/whisper-cpp-cpu-transcription.json",
+    "doc/quality/experiments/path-dependencies.json",
+    "doc/quality/experiments/rst-label-map.csv"
+  ],
+  "activities": [
+    "agent-integration-coordination",
+    "asr-cpu-comparison",
+    "compliance-reconciliation",
+    "continuity-decisions",
+    "documentation-format-migration",
+    "documentation-root-migration",
+    "domain-and-requirements-analysis",
+    "ffmpeg-acquisition",
+    "independent-audit",
+    "inference-qualification-research",
+    "linked-device-execution-research",
+    "model-artifact-acquisition-research",
+    "model2vec-batch-order",
+    "multilingual-muxing",
+    "multimedia-and-multiplatform-research",
+    "off-grid-ai-research",
+    "on-device-inference-research",
+    "qwen3-asr-transcription",
+    "reference-inventory",
+    "search-and-retrieval-research",
+    "smolchat-android-research",
+    "transcript-full-text-search",
+    "whisper-cpp-cpu-transcription"
+  ],
+  "target_authorities": [
+    "doc/project-management/agent-coordination.rst",
+    "doc/project-management/execution-register.rst",
+    "doc/project-management/continuity-plan.rst"
+  ],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "branch": "ws/knowledge-recovery",
+    "commit": null
+  },
+  "recovery": "Leer README.md (cifras, §18, §20) y findings/knowledge-recovery.md (propuestas); ejecutar scripts/verify_preserved.py desde la raíz del repositorio.",
+  "disposition": "PENDING_INTEGRATION"
+}

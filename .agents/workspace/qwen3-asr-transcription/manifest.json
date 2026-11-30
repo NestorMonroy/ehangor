@@ -1,0 +1,275 @@
+{
+  "activity": "qwen3-asr-transcription",
+  "kind": "experiment",
+  "title": "Transcripción con Qwen3-ASR 0.6B en llama.cpp (CPU)",
+  "objective": "Comprobar si Qwen3-ASR 0.6B (GGUF + proyector de audio que usa Off Grid AI) transcribe los corpus de la campaña ASR en CPU con los límites de Off Grid AI y qué ocurre por encima de unos 236 s con y sin VAD.",
+  "git": {
+    "recovery": {
+      "base_branch": "process/agent-development-reconciliation",
+      "base_commit": "b76c634",
+      "branch": "ws/knowledge-recovery",
+      "worktree": "/tmp/w143-recovery"
+    },
+    "origin": {
+      "research_branch": "research/model-resources-and-native-integration",
+      "front": "ws/experiments",
+      "front_merge": "57e6ed1",
+      "evidence_commit": "82a47b9",
+      "run_date_utc": "2026-11-29"
+    },
+    "origin_commits_in_history": {
+      "57e6ed1": true,
+      "82a47b9": true
+    }
+  },
+  "scope": {
+    "write_scope": [
+      ".agents/workspace/qwen3-asr-transcription/**"
+    ]
+  },
+  "provenance": {
+    "instruction": "1.4.2",
+    "sections": [
+      "39",
+      "102-104",
+      "188"
+    ],
+    "agent": "experiments",
+    "execution": "RUN-1.4.2",
+    "recovered_by": "knowledge-recovery (RUN-1.4.3, instrucción 1.4.3 §14-§21, §27-§32, §205)",
+    "recovered_on": "2026-11-30"
+  },
+  "references": [
+    {
+      "kind": "runtime",
+      "name": "llama.cpp (llama-server, llama-mtmd-cli)",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "revision": "918fe468dbaae80bcdaf975c1b368023f2578ead",
+      "license": "MIT",
+      "binaries_sha256": {
+        "llama-server": "8f9e336731b1e2c3f1f9775816a186608c1d7c4a2ae911f6bc5297f1b3cce567",
+        "llama-mtmd-cli": "4f8dee0e019bc62b5a9aaa6cc968ca8d8c46b1c09fad88ce4e1a2cadd154f3f1"
+      }
+    },
+    {
+      "kind": "model",
+      "name": "ggml-org/Qwen3-ASR-0.6B-GGUF",
+      "url": "https://huggingface.co/ggml-org/Qwen3-ASR-0.6B-GGUF",
+      "revision": "b98bf4381df3b400b929dcaff0dc83b6dafe221b",
+      "license": "apache-2.0",
+      "sha256": {
+        "Qwen3-ASR-0.6B-Q8_0.gguf": "05c9e10cecb37f6fc0cac0e786195dba82f12c15021f0b8a09473dbf3b6f090d",
+        "mmproj-Qwen3-ASR-0.6B-Q8_0.gguf": "3b5e371a03e7d14bc1b5a66f38ff3c5eec3a99b3f96deb72b3814da9adafb16d"
+      }
+    },
+    {
+      "kind": "reference-code",
+      "name": "Off Grid AI src/services/qwenAsrEngine.ts",
+      "revision": "25ed01f844eb7dbf1ff8cb2a267862e40e2b7b90"
+    },
+    {
+      "kind": "corpus",
+      "name": "corpus en, es y es-long de asr-cpu-comparison",
+      "activity": "asr-cpu-comparison"
+    }
+  ],
+  "dependencies": [
+    "llama.cpp compilado en la revisión indicada (orden cmake en provenance.runtime.build del JSON publicado)",
+    "scripts/run_asr_campaign.py de asr-cpu-comparison (funciones de normalización y tasas, cargado por ruta)",
+    "Silero VAD (SHA-256 a35ebf52…) para vad_segment.py"
+  ],
+  "experimental_conditions": "Misma VM que asr-cpu-comparison; 3 repeticiones con llama-server nuevo por repetición; carga media registrada antes y después.",
+  "artifacts": [
+    {
+      "path": "scripts/run_qwen3_asr.py",
+      "role": "script",
+      "origin": "/tmp/exp142/experiments/scripts/run_qwen3_asr.py",
+      "sha256": "28d50e225cc7563c79a19be52e36be7ba1a91f982177c3254e400836fcfc53d9",
+      "size_bytes": 11182,
+      "registered_in": [
+        "doc/quality/experiments/qwen3-asr-cpu-transcription.json#provenance.scripts.run_qwen3_asr.py.sha256"
+      ],
+      "verification": "MATCHES_REGISTERED",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "scripts/vad_segment.py",
+      "role": "script",
+      "origin": "/tmp/exp142/experiments/scripts/vad_segment.py",
+      "sha256": "0ee7cbe534a1fb96b5e38826d30f10ef6ad9778b8c6b861c81bde272c8ce5f6e",
+      "size_bytes": 2818,
+      "registered_in": [
+        "doc/quality/experiments/qwen3-asr-cpu-transcription.json#provenance.scripts.vad_segment.py.sha256"
+      ],
+      "verification": "MATCHES_REGISTERED",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "scripts/finalize_qwen3_asr.py",
+      "role": "script",
+      "origin": "/tmp/exp142/experiments/scripts/finalize_qwen3_asr.py",
+      "sha256": "bfdf67b3244c154cbc90bd9ab2eedda30928177d03e04840c9ceff002e81937b",
+      "size_bytes": 10091,
+      "registered_in": [
+        "doc/quality/experiments/qwen3-asr-cpu-transcription.json#provenance.scripts.finalize_qwen3_asr.py.sha256"
+      ],
+      "verification": "MATCHES_REGISTERED",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "configuration/qwen3-asr-config.json",
+      "role": "configuration",
+      "origin": "/tmp/exp142/experiments/qwen3-asr-config.json",
+      "sha256": "0a0dd4b7e4807f31d5c912ef0a537001821a88dd24828e3a0cc0eba00f570aa2",
+      "size_bytes": 7825,
+      "registered_in": [
+        "doc/quality/experiments/qwen3-asr-cpu-transcription.json#provenance.scripts.qwen3-asr-config.json.sha256"
+      ],
+      "verification": "MATCHES_REGISTERED",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/raw-qwen3-asr.json",
+      "role": "result",
+      "origin": "/tmp/exp142/experiments/runs/raw-qwen3-asr.json",
+      "sha256": "d68e40bd44b29f96eea9b879bf2aa2092df9d6fd932d6a14b3338afeacc7147d",
+      "size_bytes": 113666,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "identity_evidence": "Entrada de finalize_qwen3_asr.py que regenera la evidencia publicada byte a byte (2026-11-30)"
+    },
+    {
+      "path": "results/smoke.json",
+      "role": "result",
+      "origin": "/tmp/exp142/experiments/runs/smoke.json",
+      "sha256": "3a8d5a2031d8390cc0e5bafd562483e741a07dc634d8fbe7ca2048e49acaf926",
+      "size_bytes": 8864,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/qwen3-asr.log",
+      "role": "result",
+      "origin": "/tmp/exp142/experiments/runs/qwen3-asr.log",
+      "sha256": "5057b35f41882018ba87ec337a764e0fb35f70ffa6ac76d5a3163defb3ca9fec",
+      "size_bytes": 2126,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/uptime-start.txt",
+      "role": "result",
+      "origin": "/tmp/exp142/experiments/runs/uptime-start.txt",
+      "sha256": "1700143ed60d83d6ac67f404b56c482785ece0781494ea1584b8b9e25bce8499",
+      "size_bytes": 122,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/experiments-agent.md",
+      "role": "finding",
+      "origin": "/tmp/ctx142/findings/experiments.md",
+      "sha256": "3ff37c56fe26237ec573b1da02238369fc78fa7bcc5944cf7c89946442bcf5ea",
+      "size_bytes": 15256,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    }
+  ],
+  "not_preserved": [
+    {
+      "origin": "/tmp/exp142/experiments/out/qwen3-asr-cpu-transcription.json",
+      "disposition": "INTEGRATED",
+      "destination": "doc/quality/experiments/qwen3-asr-cpu-transcription.json",
+      "justification": "Idéntico byte a byte a la evidencia publicada",
+      "verification": "Ejecutado (cmp)",
+      "sha256": "eb2baaf5f8610862f3ef52ce66ac3ddec605a0e7cf129dd900abedbc449226cc",
+      "size_bytes": 38332
+    },
+    {
+      "origin": "/tmp/exp142/experiments/src/llama.cpp",
+      "disposition": "DISCARDED",
+      "destination": "JSON publicado (provenance.runtime)",
+      "justification": "Clon de terceros y compilación reconstruible; SHA-256 de llama-server y llama-mtmd-cli coinciden con los registrados",
+      "verification": "Ejecutado (SHA-256)",
+      "files": 6370,
+      "size_bytes": 405319863
+    },
+    {
+      "origin": "/tmp/exp142/experiments/models",
+      "disposition": "DISCARDED",
+      "destination": "JSON publicado (provenance.model)",
+      "justification": "Pesos borrados tras la ejecución (solo quedan README.md y src_sha.txt); URL, revisión y SHA-256 registrados",
+      "verification": "Inspeccionado",
+      "files": 2,
+      "size_bytes": 890
+    },
+    {
+      "origin": "/tmp/exp142/experiments/audio/es-long-vad",
+      "disposition": "DISCARDED",
+      "destination": "scripts/vad_segment.py",
+      "justification": "Segmentos derivados del corpus MLS; regenerables",
+      "verification": "-",
+      "files": 110,
+      "size_bytes": 8094932
+    },
+    {
+      "origin": "/tmp/exp142/experiments/proposals/rows.csv",
+      "disposition": "INTEGRATED",
+      "destination": "doc/engineering/document-disposition.csv",
+      "justification": "Filas idénticas en la autoridad",
+      "verification": "Ejecutado (comparación CSV)",
+      "sha256": "73763a176a9cfa48ea5599cce07acd2656aa5d30de758ea89166a7562a698c35",
+      "size_bytes": 1226
+    },
+    {
+      "origin": "/tmp/exp142/experiments/proposals/run-checks.log",
+      "disposition": "DISCARDED",
+      "destination": "-",
+      "justification": "Salida de gates de un árbol de trabajo; los cierres están en closure-1-4-2-checks.json",
+      "verification": "-",
+      "sha256": "5ecf0faedf26900d5d0000b35dd1809b9778a6477a0172debeaa33f6320b8b58",
+      "size_bytes": 12264
+    }
+  ],
+  "evidence": [
+    {
+      "path": "doc/quality/experiments/qwen3-asr-cpu-transcription.json",
+      "sha256_at_base": "eb2baaf5f8610862f3ef52ce66ac3ddec605a0e7cf129dd900abedbc449226cc"
+    }
+  ],
+  "target_authorities": [
+    "doc/knowledge-base/research/speech-processing-analysis.rst"
+  ],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "branch": "ws/knowledge-recovery",
+    "commit": null,
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+  },
+  "reproduction": [
+    "Regenerar la evidencia publicada sin modelos: `python3 -I scripts/finalize_qwen3_asr.py results/raw-qwen3-asr.json <salida>.json` y comparar con el JSON publicado (byte a byte idéntico en esta recuperación).",
+    "Repetir la ejecución: compilar llama.cpp, descargar los GGUF por revisión y comprobar SHA-256, ajustar las rutas de `configuration/qwen3-asr-config.json` y ejecutar `run_qwen3_asr.py`; `vad_segment.py` produce los segmentos del caso con VAD."
+  ],
+  "limitations": [
+    "Los segmentos de audio VAD (derivados de MLS) y los pesos no se versionan; se regeneran con vad_segment.py y las URL.",
+    "findings/experiments-agent.md cubre también model2vec-batch-order."
+  ],
+  "recovery": "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
+  "disposition": "PRESERVED_AS_EVIDENCE",
+  "verification": {
+    "date_utc": "2026-11-30",
+    "kind": "partial reproduction (finalization only, no models)",
+    "summary": [
+      "4/4 medios registrados en provenance.scripts coinciden por SHA-256 (3 guiones y qwen3-asr-config.json); el quinto registro es run_asr_campaign.py de asr-cpu-comparison, también coincidente.",
+      "finalize_qwen3_asr.py sobre results/raw-qwen3-asr.json regenera el JSON publicado byte a byte.",
+      "Los binarios llama-server y llama-mtmd-cli presentes en /tmp coincidían con los SHA-256 registrados (no se conservan)."
+    ],
+    "command": "python3 -I scripts/finalize_qwen3_asr.py results/raw-qwen3-asr.json out.json",
+    "result": "IDENTICAL"
+  }
+}

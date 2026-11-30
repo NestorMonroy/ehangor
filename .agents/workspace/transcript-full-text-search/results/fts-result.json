@@ -1,0 +1,232 @@
+{
+ "sqlite_version": "3.53.1",
+ "python": "3.13.18",
+ "runs": {
+  "unicode61 remove_diacritics 0": {
+   "exact-es": [
+    {
+     "transcript": "t-es",
+     "lang": "es",
+     "start_s": 24.0,
+     "end_s": 30.0,
+     "text": "Añadimos azúcar y canela; la canela da el aroma."
+    }
+   ],
+   "accent-es-without": [],
+   "accent-es-with": [
+    {
+     "transcript": "t-es",
+     "lang": "es",
+     "start_s": 24.0,
+     "end_s": 30.0,
+     "text": "Añadimos azúcar y canela; la canela da el aroma."
+    }
+   ],
+   "phrase-en": [
+    {
+     "transcript": "t-en",
+     "lang": "en",
+     "start_s": 46.0,
+     "end_s": 52.0,
+     "text": "The learning rate controls the step size."
+    }
+   ],
+   "ru-inflected-query": [],
+   "ru-exact": [
+    {
+     "transcript": "t-ru",
+     "lang": "ru",
+     "start_s": 14.0,
+     "end_s": 20.0,
+     "text": "Это рецепт моей бабушки."
+    }
+   ],
+   "ru-prefix": [
+    {
+     "transcript": "t-ru",
+     "lang": "ru",
+     "start_s": 14.0,
+     "end_s": 20.0,
+     "text": "Это рецепт моей бабушки."
+    }
+   ],
+   "zh-word": [],
+   "zh-full-clause": [
+    {
+     "transcript": "t-zh",
+     "lang": "zh",
+     "start_s": 3.0,
+     "end_s": 6.0,
+     "text": "首先把烤箱预热到两百度。"
+    }
+   ],
+   "zh-3chars": [],
+   "lang-filter-ru": [
+    {
+     "transcript": "t-ru",
+     "lang": "ru",
+     "start_s": 5.0,
+     "end_s": 9.0,
+     "text": "Сначала разогреем духовку до двухсот градусов."
+    }
+   ],
+   "cross-lingual-semantic": []
+  },
+  "unicode61 remove_diacritics 2": {
+   "exact-es": [
+    {
+     "transcript": "t-es",
+     "lang": "es",
+     "start_s": 24.0,
+     "end_s": 30.0,
+     "text": "Añadimos azúcar y canela; la canela da el aroma."
+    }
+   ],
+   "accent-es-without": [
+    {
+     "transcript": "t-es",
+     "lang": "es",
+     "start_s": 24.0,
+     "end_s": 30.0,
+     "text": "Añadimos azúcar y canela; la canela da el aroma."
+    }
+   ],
+   "accent-es-with": [
+    {
+     "transcript": "t-es",
+     "lang": "es",
+     "start_s": 24.0,
+     "end_s": 30.0,
+     "text": "Añadimos azúcar y canela; la canela da el aroma."
+    }
+   ],
+   "phrase-en": [
+    {
+     "transcript": "t-en",
+     "lang": "en",
+     "start_s": 46.0,
+     "end_s": 52.0,
+     "text": "The learning rate controls the step size."
+    }
+   ],
+   "ru-inflected-query": [],
+   "ru-exact": [
+    {
+     "transcript": "t-ru",
+     "lang": "ru",
+     "start_s": 14.0,
+     "end_s": 20.0,
+     "text": "Это рецепт моей бабушки."
+    }
+   ],
+   "ru-prefix": [
+    {
+     "transcript": "t-ru",
+     "lang": "ru",
+     "start_s": 14.0,
+     "end_s": 20.0,
+     "text": "Это рецепт моей бабушки."
+    }
+   ],
+   "zh-word": [],
+   "zh-full-clause": [
+    {
+     "transcript": "t-zh",
+     "lang": "zh",
+     "start_s": 3.0,
+     "end_s": 6.0,
+     "text": "首先把烤箱预热到两百度。"
+    }
+   ],
+   "zh-3chars": [],
+   "lang-filter-ru": [
+    {
+     "transcript": "t-ru",
+     "lang": "ru",
+     "start_s": 5.0,
+     "end_s": 9.0,
+     "text": "Сначала разогреем духовку до двухсот градусов."
+    }
+   ],
+   "cross-lingual-semantic": []
+  },
+  "trigram": {
+   "exact-es": [
+    {
+     "transcript": "t-es",
+     "lang": "es",
+     "start_s": 24.0,
+     "end_s": 30.0,
+     "text": "Añadimos azúcar y canela; la canela da el aroma."
+    }
+   ],
+   "accent-es-without": [],
+   "accent-es-with": [
+    {
+     "transcript": "t-es",
+     "lang": "es",
+     "start_s": 24.0,
+     "end_s": 30.0,
+     "text": "Añadimos azúcar y canela; la canela da el aroma."
+    }
+   ],
+   "phrase-en": [
+    {
+     "transcript": "t-en",
+     "lang": "en",
+     "start_s": 46.0,
+     "end_s": 52.0,
+     "text": "The learning rate controls the step size."
+    }
+   ],
+   "ru-inflected-query": [],
+   "ru-exact": [
+    {
+     "transcript": "t-ru",
+     "lang": "ru",
+     "start_s": 14.0,
+     "end_s": 20.0,
+     "text": "Это рецепт моей бабушки."
+    }
+   ],
+   "ru-prefix": [
+    {
+     "transcript": "t-ru",
+     "lang": "ru",
+     "start_s": 14.0,
+     "end_s": 20.0,
+     "text": "Это рецепт моей бабушки."
+    }
+   ],
+   "zh-word": [],
+   "zh-full-clause": [
+    {
+     "transcript": "t-zh",
+     "lang": "zh",
+     "start_s": 3.0,
+     "end_s": 6.0,
+     "text": "首先把烤箱预热到两百度。"
+    }
+   ],
+   "zh-3chars": [
+    {
+     "transcript": "t-zh",
+     "lang": "zh",
+     "start_s": 3.0,
+     "end_s": 6.0,
+     "text": "首先把烤箱预热到两百度。"
+    }
+   ],
+   "lang-filter-ru": [
+    {
+     "transcript": "t-ru",
+     "lang": "ru",
+     "start_s": 5.0,
+     "end_s": 9.0,
+     "text": "Сначала разогреем духовку до двухсот градусов."
+    }
+   ],
+   "cross-lingual-semantic": []
+  }
+ }
+}

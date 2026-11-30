@@ -1,0 +1,208 @@
+{
+  "activity": "reference-inventory",
+  "kind": "findings",
+  "title": "Inventario de referencias",
+  "objective": "Conservar hallazgos, guiones de inspección de /tmp y datos de disponibilidad del inventario de referencias.",
+  "git": {
+    "recovery": {
+      "base_branch": "process/agent-development-reconciliation",
+      "base_commit": "b76c634",
+      "branch": "ws/knowledge-recovery",
+      "worktree": "/tmp/w143-recovery"
+    },
+    "origin": {
+      "fronts": {
+        "ws/inventory (multimedia)": "12d50d1",
+        "ws/inventory (differential)": "2f4ea29"
+      },
+      "read_only": [
+        "references (1.4.0)"
+      ]
+    },
+    "origin_commits_in_history": {
+      "12d50d1": true,
+      "2f4ea29": true
+    }
+  },
+  "scope": {
+    "write_scope": [
+      ".agents/workspace/reference-inventory/**"
+    ]
+  },
+  "provenance": {
+    "instruction": "1.4.0; 1.4.1; 1.4.2",
+    "agent": "references; inventory",
+    "execution": "RUN-1.4.0; RUN-1.4.1; RUN-1.4.2",
+    "recovered_by": "knowledge-recovery (RUN-1.4.3, instrucción 1.4.3 §14-§21, §27-§32, §205)",
+    "recovered_on": "2026-11-30"
+  },
+  "references": [],
+  "dependencies": [],
+  "experimental_conditions": null,
+  "artifacts": [
+    {
+      "path": "findings/references-agent.md",
+      "role": "finding",
+      "origin": "/tmp/ctx140/findings/references.md",
+      "sha256": "3f1f7e8773138828d25a1fd9949befbd1abd556706197a56a5798b83bafc9b89",
+      "size_bytes": 37745,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/inventory-agent-multimedia-run.md",
+      "role": "finding",
+      "origin": "/tmp/ctx141/findings/inventory.md",
+      "sha256": "3521413b804c40d888b3c03e9f416b772e41b7354b60e575616f9edbe4ec4c1b",
+      "size_bytes": 7041,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/inventory-agent-differential-run.md",
+      "role": "finding",
+      "origin": "/tmp/ctx142/findings/inventory.md",
+      "sha256": "9ae7ef949fd208929c36801d12d81df94d9f7d998ec464f85936473fa1f70be9",
+      "size_bytes": 21031,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "scripts/scan.sh",
+      "role": "script",
+      "origin": "/tmp/ctx141/inv-scripts/scan.sh",
+      "sha256": "25ab0d8cc2b7f6c8c35120677740b36a38422e98a7e7a27e81e762c3ae6ba48a",
+      "size_bytes": 1275,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "scripts/avail.sh",
+      "role": "script",
+      "origin": "/tmp/ctx141/inv-scripts/avail.sh",
+      "sha256": "27f26c2532c64c807fe40f404d4680400f3d6f8a938d3d1f182085fae7b3c40f",
+      "size_bytes": 762,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/scan.tsv",
+      "role": "result",
+      "origin": "/tmp/ctx141/inv-scripts/scan.tsv",
+      "sha256": "198ce59026f5b59fd78280d4eb05c22ea12db20a317b43caba5bc7870da70335",
+      "size_bytes": 13082,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/avail.tsv",
+      "role": "result",
+      "origin": "/tmp/ctx141/inv-scripts/avail.tsv",
+      "sha256": "017ae3f8f0a14374124ecacfa3914f65a68eef7c532db7474ce4bdae7f513b1c",
+      "size_bytes": 2789,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/existing.tsv",
+      "role": "result",
+      "origin": "/tmp/ctx141/inv-scripts/existing.tsv",
+      "sha256": "fa2eb9f0d19cf7f79e4a13eaccf0276f85638f78783028320ce2294cb4372d18",
+      "size_bytes": 2649,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/metrics.json",
+      "role": "result",
+      "origin": "/tmp/ctx141/inv-scripts/metrics.json",
+      "sha256": "598ff4f3fce868b4bfbc45af98d861926975a3176e68f8f26fd6fb1d994f35d1",
+      "size_bytes": 713,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/hf-datasets.tsv",
+      "role": "result",
+      "origin": "/tmp/exp142/inventory/hf-datasets.tsv",
+      "sha256": "ab5352565f5e780a2759098862d82bcad6a397d34a9fb7765d4e82f08ca4e970",
+      "size_bytes": 2989,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    }
+  ],
+  "not_preserved": [
+    {
+      "origin": "/tmp/exp142/inventory/corpora-id.rst, corpora-kn.rst, modalities.rst",
+      "disposition": "INTEGRATED",
+      "destination": "doc/knowledge-base/research/reference-inventory.rst; inference-qualification-analysis.rst",
+      "justification": "208/208, 208/208 y 86/86 líneas presentes literalmente",
+      "verification": "Ejecutado (contención de líneas)"
+    },
+    {
+      "origin": "/tmp/exp142/inventory/licenses.rst",
+      "disposition": "INTEGRATED",
+      "destination": "doc/knowledge-base/research/inference-qualification-analysis.rst",
+      "justification": "149/156 líneas presentes literalmente; 7 no encontradas literalmente",
+      "verification": "Ejecutado (contención de líneas)",
+      "sha256": "5fc978e12fdac63836d6e612326bc1e594a225d1340a938a364c9e544375460a",
+      "size_bytes": 9754
+    },
+    {
+      "origin": "/tmp/exp142/inventory/scripts",
+      "disposition": "INTEGRATED",
+      "destination": "doc/knowledge-base/research/reference-inventory.rst",
+      "justification": "Generadores (corpora.py, count.py, pend.py) de secciones ya integradas",
+      "verification": "Inspeccionado",
+      "files": 3,
+      "size_bytes": 13299
+    },
+    {
+      "origin": "/tmp/exp142/inventory (html, gates*.log, inv-before.rst, disposition-view.diff, p0.txt, p1.txt)",
+      "disposition": "DISCARDED",
+      "destination": "-",
+      "justification": "Construcciones, salidas de gates y copias de autoridades",
+      "verification": "-"
+    },
+    {
+      "origin": "/tmp/ctx141/inv-scripts (gen.py, assemble.py, data_refs.py, data_common.py, idmap.py, part-*.rst, out-classes.rst, dd.rst)",
+      "disposition": "INTEGRATED",
+      "destination": "doc/knowledge-base/research/reference-inventory.rst",
+      "justification": "Generadores y salidas; out-classes.rst 1542/1560 y part-intro.rst 56/57 líneas presentes literalmente",
+      "verification": "Ejecutado (contención de líneas)"
+    },
+    {
+      "origin": "/tmp/ref141, /tmp/ref142 (clones .git)",
+      "disposition": "DISCARDED",
+      "destination": "doc/knowledge-base/research/reference-inventory.rst",
+      "justification": "Repositorios de terceros; URL y revisión en el inventario de referencias",
+      "verification": "-"
+    }
+  ],
+  "evidence": [],
+  "target_authorities": [
+    "doc/knowledge-base/research/reference-inventory.rst"
+  ],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "branch": "ws/knowledge-recovery",
+    "commit": null,
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+  },
+  "reproduction": [
+    "`scripts/scan.sh` (solo lectura) enumeró repositorios .git de /tmp → results/scan.tsv; `scripts/avail.sh` comprobó disponibilidad → results/avail.tsv. results/hf-datasets.tsv: revisión, licencia y acceso de 26 conjuntos de Hugging Face consultados en la 1.4.2."
+  ],
+  "limitations": [],
+  "recovery": "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
+  "disposition": "PRESERVED_AS_EVIDENCE"
+}

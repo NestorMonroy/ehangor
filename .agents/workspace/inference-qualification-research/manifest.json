@@ -1,0 +1,194 @@
+{
+  "activity": "inference-qualification-research",
+  "kind": "research",
+  "title": "Cualificación de inferencia (metodología, corpus de referencia, análisis pareado)",
+  "objective": "Conservar los medios propios de la investigación de cualificación que no están en la autoridad: el análisis pareado de WER y la identidad de las fichas de corpus consultadas.",
+  "git": {
+    "recovery": {
+      "base_branch": "process/agent-development-reconciliation",
+      "base_commit": "b76c634",
+      "branch": "ws/knowledge-recovery",
+      "worktree": "/tmp/w143-recovery"
+    },
+    "origin": {
+      "fronts": [
+        "ws/qualification (research/multimedia-and-local-inference, c933494)",
+        "ws/qualification (research/model-resources-and-native-integration, fc91f2a)"
+      ]
+    },
+    "origin_commits_in_history": {
+      "c933494": true,
+      "fc91f2a": true
+    }
+  },
+  "scope": {
+    "write_scope": [
+      ".agents/workspace/inference-qualification-research/**"
+    ]
+  },
+  "provenance": {
+    "instruction": "1.4.1; 1.4.2",
+    "sections": [
+      "98-105 (1.4.1)",
+      "106-112 (1.4.2)"
+    ],
+    "agent": "qualification",
+    "execution": "RUN-1.4.1; RUN-1.4.2",
+    "recovered_by": "knowledge-recovery (RUN-1.4.3, instrucción 1.4.3 §14-§21, §27-§32, §205)",
+    "recovered_on": "2026-11-30"
+  },
+  "references": [
+    {
+      "kind": "dataset-cards",
+      "name": "fichas y páginas de corpus consultadas el 2026-11-29 hacia las 20:55 UTC",
+      "note": "results/dataset-card-hashes.txt lista prefijos de SHA-256 (16 hex) de 37 copias; las copias son contenido de terceros y no se versionan; licencias y revisiones integradas en el §18 de la autoridad"
+    }
+  ],
+  "dependencies": [
+    "Python 3 (biblioteca estándar)"
+  ],
+  "experimental_conditions": "Análisis sin nueva ejecución de modelos sobre las transcripciones conservadas en whisper-cpp-cpu-transcription.json.",
+  "artifacts": [
+    {
+      "path": "scripts/wer_paired.py",
+      "role": "script",
+      "origin": "/tmp/exp142/qualification/scripts/wer_paired.py",
+      "sha256": "45b48b75a7c63523e5ccdb884fbd2945c9785c228d5c5f80980a844221332a5e",
+      "size_bytes": 2635,
+      "registered_in": [
+        "doc/knowledge-base/research/inference-qualification-analysis.rst (wer_paired.py, SHA-256 45b48b75…332a5e)"
+      ],
+      "verification": "MATCHES_REGISTERED",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "identity_evidence": "SHA-256 citado como 45b48b75…332a5e en la autoridad"
+    },
+    {
+      "path": "results/paired.json",
+      "role": "result",
+      "origin": "/tmp/exp142/qualification/paired.json",
+      "sha256": "6b394365af6df143ba0a6519b52f3de11e9ca9ebc1826fbaf9ba886bd2e9ffa4",
+      "size_bytes": 764,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/dataset-card-hashes.txt",
+      "role": "result",
+      "origin": "/tmp/exp142/qualification/hashes.txt",
+      "sha256": "38237da03c6f4b6ac7cd0d328669658f6ebdf44d6055a0873580d49e28efb37f",
+      "size_bytes": 1466,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/qualification-agent-first-run.md",
+      "role": "finding",
+      "origin": "/tmp/ctx141/findings/qualification.md",
+      "sha256": "bcdaa51726503a1c941eb31ae5d427740afc08e7657fcc7948e84189091fa1b5",
+      "size_bytes": 7294,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/qualification-agent-extension.md",
+      "role": "finding",
+      "origin": "/tmp/ctx142/findings/qualification.md",
+      "sha256": "66e9d4529f7e49ff6fb380b9eb5a305e7c28c9a8f06682d20fe1cb1d8458d25d",
+      "size_bytes": 23493,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    }
+  ],
+  "not_preserved": [
+    {
+      "origin": "/tmp/exp142/qualification/cards",
+      "disposition": "DISCARDED",
+      "destination": "doc/knowledge-base/research/inference-qualification-analysis.rst §18",
+      "justification": "Copias de fichas de terceros; licencias y revisiones integradas en la autoridad; prefijos SHA-256 en results/dataset-card-hashes.txt",
+      "verification": "Inspeccionado",
+      "files": 47,
+      "size_bytes": 2083392
+    },
+    {
+      "origin": "/tmp/exp142/qualification/pages",
+      "disposition": "DISCARDED",
+      "destination": "doc/knowledge-base/research/inference-qualification-analysis.rst §18",
+      "justification": "Copias de páginas de terceros",
+      "verification": "Inspeccionado",
+      "files": 17,
+      "size_bytes": 2622166
+    },
+    {
+      "origin": "/tmp/exp142/qualification/ext1.rst",
+      "disposition": "INTEGRATED",
+      "destination": "doc/knowledge-base/research/inference-qualification-analysis.rst",
+      "justification": "Borrador: 250/250 líneas presentes literalmente en la autoridad",
+      "verification": "Ejecutado (contención de líneas)",
+      "sha256": "947ed45abcf3a33e22152343b276357fb97df5ad565983351f22fc2ae9367157",
+      "size_bytes": 19889
+    },
+    {
+      "origin": "/tmp/exp142/qualification/ext2.rst",
+      "disposition": "INTEGRATED",
+      "destination": "doc/knowledge-base/research/inference-qualification-analysis.rst",
+      "justification": "Borrador: 396/396 líneas presentes literalmente",
+      "verification": "Ejecutado (contención de líneas)",
+      "sha256": "e7220a6fa4a9e3bbe2492527b3590122bd7fe9a54dd45f8af762259daba959c7",
+      "size_bytes": 23053
+    },
+    {
+      "origin": "/tmp/exp142/qualification/ext3.rst",
+      "disposition": "INTEGRATED",
+      "destination": "doc/knowledge-base/research/inference-qualification-analysis.rst",
+      "justification": "Borrador: 255/257 líneas presentes literalmente; 2 no encontradas literalmente",
+      "verification": "Ejecutado (contención de líneas)",
+      "sha256": "34a984628f5f37aea1e7437f1b5faf6c357b0ee11724cb39076f28bd04f2d728",
+      "size_bytes": 17586
+    },
+    {
+      "origin": "/tmp/exp142/qualification/sect.py",
+      "disposition": "DISCARDED",
+      "destination": "-",
+      "justification": "Utilidad de lectura de secciones de fichas; sin valor de reproducción",
+      "verification": "Inspeccionado",
+      "sha256": "9bf5850a47799dcac1d8c28528f40d6c40feb05b201bfa6b657cdec63e43280d",
+      "size_bytes": 347
+    },
+    {
+      "origin": "/tmp/exp142/qualification/speech_update.py",
+      "disposition": "DISCARDED",
+      "destination": "doc/knowledge-base/research/inference-qualification-analysis.rst",
+      "justification": "Edición puntual de la autoridad; su resultado está en ella",
+      "verification": "Inspeccionado",
+      "sha256": "7515b801314d462a298a0b2e0b8912770820f625fca234b92ebe37ff3d625966",
+      "size_bytes": 2695
+    }
+  ],
+  "evidence": [
+    {
+      "path": "doc/quality/experiments/whisper-cpp-cpu-transcription.json",
+      "sha256_at_base": "804b87c6da9d5685b73492f8ba2377828f199534148c610e3f0c0e220f058296"
+    }
+  ],
+  "target_authorities": [
+    "doc/knowledge-base/research/inference-qualification-analysis.rst"
+  ],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "branch": "ws/knowledge-recovery",
+    "commit": null,
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+  },
+  "reproduction": [
+    "`wer_paired.py` (SHA-256 45b48b75…332a5e citado en el análisis de cualificación) produce paired.json a partir de las transcripciones y la referencia del manifiesto; contiene rutas absolutas de /tmp que deben adaptarse."
+  ],
+  "limitations": [
+    "Las copias de fichas (cards/, pages/) no se conservan: contenido de terceros; solo sus prefijos de hash."
+  ],
+  "recovery": "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
+  "disposition": "PRESERVED_AS_EVIDENCE"
+}

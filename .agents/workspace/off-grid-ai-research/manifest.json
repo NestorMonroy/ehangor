@@ -1,0 +1,110 @@
+{
+  "activity": "off-grid-ai-research",
+  "kind": "findings",
+  "title": "Off Grid AI (OGAM): plataforma y recursos de modelos",
+  "objective": "Conservar los hallazgos operativos de los frentes ogam-platform y ogam-resources.",
+  "git": {
+    "recovery": {
+      "base_branch": "process/agent-development-reconciliation",
+      "base_commit": "b76c634",
+      "branch": "ws/knowledge-recovery",
+      "worktree": "/tmp/w143-recovery"
+    },
+    "origin": {
+      "research_branch": "research/model-resources-and-native-integration",
+      "fronts": {
+        "ws/ogam-platform": "4a50bf7",
+        "ws/ogam-resources": "b0fafaf"
+      }
+    },
+    "origin_commits_in_history": {
+      "4a50bf7": true,
+      "b0fafaf": true
+    }
+  },
+  "scope": {
+    "write_scope": [
+      ".agents/workspace/off-grid-ai-research/**"
+    ]
+  },
+  "provenance": {
+    "instruction": "1.4.2",
+    "sections": [
+      "22-31",
+      "41",
+      "56",
+      "Parte IX"
+    ],
+    "agent": "ogam-platform; ogam-resources",
+    "execution": "RUN-1.4.2",
+    "recovered_by": "knowledge-recovery (RUN-1.4.3, instrucción 1.4.3 §14-§21, §27-§32, §205)",
+    "recovered_on": "2026-11-30"
+  },
+  "references": [],
+  "dependencies": [],
+  "experimental_conditions": null,
+  "artifacts": [
+    {
+      "path": "findings/ogam-platform-agent.md",
+      "role": "finding",
+      "origin": "/tmp/ctx142/findings/ogam-platform.md",
+      "sha256": "4494cba48d63773be87c5ee485d89b5eea3a0e68f4c989cc929739aa7fb169fb",
+      "size_bytes": 32345,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/ogam-resources-agent.md",
+      "role": "finding",
+      "origin": "/tmp/ctx142/findings/ogam-resources.md",
+      "sha256": "e44f8806a5ff4e6a5198a5a038fa11011e942cf6cad0a1840a52febc94aa1e2e",
+      "size_bytes": 21436,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    }
+  ],
+  "not_preserved": [
+    {
+      "origin": "/tmp/exp142/ogam-resources/csv-rows.csv",
+      "disposition": "INTEGRATED",
+      "destination": "doc/engineering/document-disposition.csv",
+      "justification": "3/3 filas idénticas en la autoridad",
+      "verification": "Ejecutado (comparación CSV)",
+      "sha256": "87c77eba2a72350ccb6c2b45dacf7b5e46a26cae1ab9042539713f8f890394aa",
+      "size_bytes": 2184
+    },
+    {
+      "origin": "/tmp/ctx142/ogp-csv-row.txt",
+      "disposition": "INTEGRATED",
+      "destination": "doc/engineering/document-disposition.csv",
+      "justification": "Fila idéntica en la autoridad",
+      "verification": "Ejecutado (comparación CSV)",
+      "sha256": "996857bd5217437050cb4a54edb9a6e5b5c6cd6d017ebffb32c13ce21b24cd2f",
+      "size_bytes": 1146
+    },
+    {
+      "origin": "/tmp/exp142/ogam-resources/gates-worktree*.log",
+      "disposition": "DISCARDED",
+      "destination": "-",
+      "justification": "Salidas de gates",
+      "verification": "-"
+    }
+  ],
+  "evidence": [],
+  "target_authorities": [
+    "doc/knowledge-base/research/off-grid-ai-analysis.rst",
+    "doc/knowledge-base/research/model-residency-and-memory-analysis.rst"
+  ],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "branch": "ws/knowledge-recovery",
+    "commit": null,
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+  },
+  "reproduction": [],
+  "limitations": [],
+  "recovery": "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
+  "disposition": "PRESERVED_AS_EVIDENCE"
+}

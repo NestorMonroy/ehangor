@@ -1,0 +1,5 @@
+R1 f797d18 coordinator: 8 rows (6 docs + puml/svg) from ogam-platform, retrieval, model-acquisition, ogam-resources, linked-devices, smolchat-native; plus product-platform and qualification link-count changes
+R2 541c955 coordinator: 2 rows (speech doc + asr json) + link-count changes of domain, speech, coverage, decisions, inventory merges
+R3 a250e61 coordinator: 2 rows (qwen3 json, model2vec json) + link-count changes of obligations, experiments, continuity 15.2-15.6
+R4 e316eab coordinator: 2 rows (muxing, fts json) + link counts of corrections
+R5 81ce94b coordinator: link counts of reverification corrections (same commit, per extended rule)

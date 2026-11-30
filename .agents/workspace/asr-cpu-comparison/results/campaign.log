@@ -1,0 +1,69 @@
+baseline-en 1 0 0.347 64292 foreign 0.551 waited 0.0 discarded 1 {'en-ascii': 1.0}
+baseline-en 2 0 0.622 64224 foreign 1.05 waited 0.0 discarded 1 {'en-ascii': 1.0}
+baseline-en 3 0 0.608 64356 foreign 1.075 waited 0.0 discarded 1 {'en-ascii': 1.0}
+whispercpp-tiny.en-en 1 0 47.983 259956 foreign 83.368 waited 0.0 discarded 1 {'en-ascii': 0.117}
+whispercpp-tiny.en-en 2 0 41.411 260056 foreign 71.332 waited 0.0 discarded 1 {'en-ascii': 0.117}
+whispercpp-tiny.en-en 3 0 46.274 260196 foreign 80.267 waited 0.0 discarded 1 {'en-ascii': 0.117}
+whispercpp-base.en-en 1 0 92.361 376224 foreign 160.963 waited 0.0 discarded 1 {'en-ascii': 0.1117}
+whispercpp-base.en-en 2 0 81.868 376080 foreign 139.809 waited 0.0 discarded 1 {'en-ascii': 0.1117}
+whispercpp-base.en-en 3 0 64.693 376184 foreign 106.701 waited 0.0 discarded 1 {'en-ascii': 0.1117}
+whispercpp-tiny-en 1 0 31.919 266004 foreign 52.207 waited 0.0 discarded 1 {'en-ascii': 0.1277}
+whispercpp-tiny-en 2 0 33.244 266128 foreign 55.018 waited 0.0 discarded 1 {'en-ascii': 0.1277}
+whispercpp-tiny-en 3 0 28.314 266248 foreign 45.153 waited 0.0 discarded 1 {'en-ascii': 0.1277}
+whispercpp-base-en 1 0 60.49 380920 foreign 97.566 waited 0.0 discarded 1 {'en-ascii': 0.1383}
+whispercpp-base-en 2 0 72.674 380944 foreign 122.457 waited 0.0 discarded 1 {'en-ascii': 0.1383}
+whispercpp-base-en 3 0 67.34 381000 foreign 111.849 waited 0.0 discarded 1 {'en-ascii': 0.1383}
+moonshine-tiny-en 1 0 41.076 279424 foreign 70.132 waited 0.0 discarded 1 {'en-ascii': 0.1649}
+moonshine-tiny-en 2 0 36.787 274796 foreign 62.456 waited 0.0 discarded 1 {'en-ascii': 0.1649}
+moonshine-tiny-en 3 0 34.749 274472 foreign 58.531 waited 0.0 discarded 1 {'en-ascii': 0.1649}
+moonshine-base-en 1 0 44.632 502016 foreign 71.723 waited 0.0 discarded 1 {'en-ascii': 0.117}
+moonshine-base-en 2 0 50.415 501972 foreign 83.206 waited 0.0 discarded 1 {'en-ascii': 0.117}
+moonshine-base-en 3 0 44.137 502184 foreign 70.878 waited 0.0 discarded 1 {'en-ascii': 0.117}
+moonshine-tiny-streaming-en 1 0 26.125 291012 foreign 39.057 waited 0.0 discarded 1 {'en-ascii': 0.1117}
+moonshine-tiny-streaming-en 2 0 20.387 300884 foreign 28.694 waited 0.0 discarded 1 {'en-ascii': 0.1117}
+moonshine-tiny-streaming-en 3 0 13.076 305656 foreign 13.106 waited 0.0 discarded 1 {'en-ascii': 0.1117}
+sherpa-moonshine-tiny-en 1 0 56.48 1696260 foreign 77.419 waited 0.0 discarded 1 {'en-ascii': 1.4415}
+sherpa-moonshine-tiny-en 2 0 56.425 1696200 foreign 76.826 waited 0.0 discarded 1 {'en-ascii': 1.4415}
+sherpa-moonshine-tiny-en 3 0 62.872 1696476 foreign 88.594 waited 0.0 discarded 1 {'en-ascii': 1.4415}
+sherpa-zipformer-small-en 1 0 11.823 2274800 foreign 15.737 waited 0.0 discarded 1 {'en-ascii': 0.0691}
+sherpa-zipformer-small-en 2 0 12.08 2274712 foreign 16.557 waited 0.0 discarded 1 {'en-ascii': 0.0691}
+sherpa-zipformer-small-en 3 0 9.221 2274512 foreign 10.546 waited 0.0 discarded 1 {'en-ascii': 0.0691}
+sherpa-parakeet-v3-en 1 0 30.992 2041328 foreign 32.209 waited 0.0 discarded 1 {'en-ascii': 0.0532}
+sherpa-parakeet-v3-en 2 0 27.542 2045804 foreign 27.821 waited 0.0 discarded 1 {'en-ascii': 0.0532}
+sherpa-parakeet-v3-en 3 0 26.595 2045628 foreign 25.543 waited 0.0 discarded 1 {'en-ascii': 0.0532}
+whispercpp-tiny-es 1 0 13.829 277936 foreign 11.625 waited 0.0 discarded 1 {'es-unicode': 0.3059, 'es-folded': 0.2785}
+whispercpp-tiny-es 2 0 14.702 278112 foreign 14.295 waited 0.0 discarded 1 {'es-unicode': 0.3059, 'es-folded': 0.2785}
+whispercpp-tiny-es 3 0 14.625 278044 foreign 14.312 waited 0.0 discarded 1 {'es-unicode': 0.3059, 'es-folded': 0.2785}
+whispercpp-base-es 1 0 21.563 391768 foreign 8.887 waited 0.0 discarded 1 {'es-unicode': 0.2329, 'es-folded': 0.2192}
+whispercpp-base-es 2 0 29.576 391832 foreign 28.567 waited 0.0 discarded 1 {'es-unicode': 0.2329, 'es-folded': 0.2192}
+whispercpp-base-es 3 0 28.686 391492 foreign 28.134 waited 0.0 discarded 1 {'es-unicode': 0.2329, 'es-folded': 0.2192}
+moonshine-tiny-streaming-es 1 0 11.366 257932 foreign 11.351 waited 0.0 discarded 1 {'es-unicode': 0.105, 'es-folded': 0.0776}
+moonshine-tiny-streaming-es 2 0 5.309 266920 foreign 0.149 waited 0.0 discarded 0 {'es-unicode': 0.105, 'es-folded': 0.0776}
+moonshine-tiny-streaming-es 3 0 5.456 265052 foreign 0.3 waited 0.0 discarded 0 {'es-unicode': 0.105, 'es-folded': 0.0776}
+sherpa-parakeet-v3-es 1 0 21.262 2054768 foreign 14.628 waited 0.0 discarded 1 {'es-unicode': 1.0, 'es-folded': 1.0}
+sherpa-parakeet-v3-es 2 0 25.532 2046516 foreign 25.122 waited 0.0 discarded 1 {'es-unicode': 1.0, 'es-folded': 1.0}
+sherpa-parakeet-v3-es 3 0 33.102 2050768 foreign 39.53 waited 0.0 discarded 1 {'es-unicode': 1.0, 'es-folded': 1.0}
+sherpa-parakeet-v3-vad-en 1 0 37.924 1131112 foreign 51.091 waited 0.0 discarded 1 {'en-ascii': 0.0745}
+sherpa-parakeet-v3-vad-en 2 0 29.544 1122932 foreign 32.749 waited 0.0 discarded 1 {'en-ascii': 0.0745}
+sherpa-parakeet-v3-vad-en 3 0 17.772 1127216 foreign 12.405 waited 0.0 discarded 1 {'en-ascii': 0.0745}
+sherpa-parakeet-v3-vad-es 1 0 30.355 1121432 foreign 30.832 waited 0.0 discarded 1 {'es-unicode': 0.1324, 'es-folded': 0.1096}
+sherpa-parakeet-v3-vad-es 2 0 16.167 1117272 foreign 8.163 waited 0.0 discarded 1 {'es-unicode': 0.1324, 'es-folded': 0.1096}
+sherpa-parakeet-v3-vad-es 3 0 13.546 1117252 foreign 1.03 waited 0.0 discarded 0 {'es-unicode': 0.1324, 'es-folded': 0.1096}
+sherpa-zipformer-small-vad-en 1 0 4.195 244100 foreign 0.806 waited 0.0 discarded 1 {'en-ascii': 0.0851}
+sherpa-zipformer-small-vad-en 2 0 3.42 244112 foreign 0.129 waited 0.0 discarded 0 {'en-ascii': 0.0851}
+sherpa-zipformer-small-vad-en 3 0 3.391 244236 foreign 0.329 waited 0.0 discarded 0 {'en-ascii': 0.0851}
+whispercpp-tiny-es-long 1 0 40.041 311828 foreign 4.221 waited 0.0 discarded 0 {'es-unicode': 0.1603, 'es-folded': 0.1454}
+whispercpp-tiny-es-long 2 0 34.153 311964 foreign 0.907 waited 0.0 discarded 0 {'es-unicode': 0.1603, 'es-folded': 0.1454}
+whispercpp-tiny-es-long 3 0 35.819 311972 foreign 5.401 waited 0.0 discarded 0 {'es-unicode': 0.1603, 'es-folded': 0.1454}
+whispercpp-base-es-long 1 0 62.07 424200 foreign 1.723 waited 0.0 discarded 0 {'es-unicode': 0.0734, 'es-folded': 0.0652}
+whispercpp-base-es-long 2 0 60.723 424288 foreign 1.225 waited 0.0 discarded 0 {'es-unicode': 0.0734, 'es-folded': 0.0652}
+whispercpp-base-es-long 3 0 58.867 424340 foreign 1.159 waited 0.0 discarded 0 {'es-unicode': 0.0734, 'es-folded': 0.0652}
+moonshine-tiny-streaming-es-long 1 0 22.139 476648 foreign 0.883 waited 0.0 discarded 0 {'es-unicode': 0.0625, 'es-folded': 0.0543}
+moonshine-tiny-streaming-es-long 2 0 22.182 476884 foreign 0.426 waited 0.0 discarded 0 {'es-unicode': 0.0625, 'es-folded': 0.0543}
+moonshine-tiny-streaming-es-long 3 0 21.187 479100 foreign 0.383 waited 0.0 discarded 0 {'es-unicode': 0.0625, 'es-folded': 0.0543}
+sherpa-parakeet-v3-vad-es-long 1 0 40.093 1175760 foreign 1.709 waited 0.0 discarded 0 {'es-unicode': 0.0625, 'es-folded': 0.0571}
+sherpa-parakeet-v3-vad-es-long 2 0 40.602 1174960 foreign 2.37 waited 0.0 discarded 0 {'es-unicode': 0.0625, 'es-folded': 0.0571}
+sherpa-parakeet-v3-vad-es-long 3 0 41.145 1175908 foreign 2.705 waited 0.0 discarded 0 {'es-unicode': 0.0625, 'es-folded': 0.0571}
+sherpa-parakeet-v3-es-long 1 0 79.195 4133428 foreign 5.31 waited 0.0 discarded 0 {'es-unicode': 0.0611, 'es-folded': 0.0611}
+sherpa-parakeet-v3-es-long 2 0 84.578 4133256 foreign 4.395 waited 0.0 discarded 0 {'es-unicode': 0.0611, 'es-folded': 0.0611}
+sherpa-parakeet-v3-es-long 3 0 118.201 4133400 foreign 98.069 waited 0.0 discarded 1 {'es-unicode': 0.0611, 'es-folded': 0.0611}

@@ -1,0 +1,66 @@
+{
+ "repetitions": 3,
+ "threads": 2,
+ "n_ctx": 4096,
+ "n_predict": 1024,
+ "media_marker": "<__media__>",
+ "max_quiet_wait_s": 120,
+ "campaign_driver": "/tmp/exp142/speech/scripts/run_asr_campaign.py",
+ "server": "/tmp/exp142/experiments/src/llama.cpp/build/bin/llama-server",
+ "model": "/tmp/exp142/experiments/models/Qwen3-ASR-0.6B-Q8_0.gguf",
+ "mmproj": "/tmp/exp142/experiments/models/mmproj-Qwen3-ASR-0.6B-Q8_0.gguf",
+ "corpora": {
+  "en": {
+   "audio": "/tmp/ref141/qual-exp/audio/librispeech-dev-clean-1272-82s.wav",
+   "duration_s": 82.335,
+   "language": "en",
+   "reference": "NOR IS MISTER QUILTER'S MANNER LESS INTERESTING THAN HIS MATTER HE HAS GRAVE DOUBTS WHETHER SIR FREDERICK LEIGHTON'S WORK IS REALLY GREEK AFTER ALL AND CAN DISCOVER IN IT BUT LITTLE OF ROCKY ITHACA LINNELL'S PICTURES ARE A SORT OF UP GUARDS AND AT EM PAINTINGS AND MASON'S EXQUISITE IDYLLS ARE AS NATIONAL AS A JINGO POEM MISTER BIRKET FOSTER'S LANDSCAPES SMILE AT ONE MUCH IN THE SAME WAY THAT MISTER CARKER USED TO FLASH HIS TEETH AND MISTER JOHN COLLIER GIVES HIS SITTER A CHEERFUL SLAP ON THE BACK BEFORE HE SAYS LIKE A SHAMPOOER IN A TURKISH BATH NEXT MAN HE LAMENTS MOST BITTERLY THE DIVORCE THAT HAS BEEN MADE BETWEEN DECORATIVE ART AND WHAT WE USUALLY CALL PICTURES MAKES THE CUSTOMARY APPEAL TO THE LAST JUDGMENT AND REMINDS US THAT IN THE GREAT DAYS OF ART MICHAEL ANGELO WAS THE FURNISHING UPHOLSTERER THE LITTLE GIRL HAD BEEN ASLEEP BUT SHE HEARD THE RAPS AND OPENED THE DOOR WHERE IS THAT THE BUZZER'S WHIRR TRIGGERED HIS MUSCLES INTO COMPLETE RELAXATION THE OTHER VOICE SNAPPED WITH A HARSH URGENCY CLEARLY USED TO COMMAND THE TWENTIES TEN SECONDS",
+   "normalizations": [
+    "en-ascii"
+   ]
+  },
+  "es": {
+   "audio": "/tmp/exp142/speech/audio/es/mls-es-test-4spk-83s.wav",
+   "duration_s": 82.73,
+   "language": "es",
+   "reference": "y las almas buscando algún alivio se revuelven ansiosas y hacen el mundo que así resulta ser del dolor obra el dolor o la nada quien tenga corazón venga y escoja como con esas cosas le verá vuestra merced si vive respondió el paje par dios términos lleva de caminar con papahígo con solos dos meses que le dure el gobierno y como mozo poco experimentado ni sabía qué decir ni qué hacer cuyo silencio admiraba más a leocadia la cual con las manos procuraba desengañarse si era fantasma o sombra la que con ella estaba contó las sillas y los escritorios notó la parte donde la puerta estaba y aunque vio pendientes de las paredes algunas tablas no pudo alcanzar a ver las pinturas que contenían la ventana era grande guarnecida y guardada de una gruesa reja yo no tenía historia y le referí lo poco que mi pasado encerraba creo que llegó a reconciliarse conmigo sin embargo notaba siempre en él algún recelo y mi amistad por víctor le contrariaba vivamente qué iba a ser de mí la tormenta había cesado esta nos había sorprendido muy de mañana y era bien entrada la tarde cuando logré hacerme cargo de mi situación hacia qué punto me encontraba había alguna hospitalaria tierra cerca de allí hallaría quien me socorriese",
+   "normalizations": [
+    "es-unicode",
+    "es-folded"
+   ]
+  },
+  "es-long": {
+   "audio": "/tmp/exp142/speech/audio/es/mls-es-test-2spk-long.wav",
+   "duration_s": 309.76,
+   "language": "es",
+   "reference": "todas las tardes a la hora del té se acordaban siempre del loro y recordaban también cuánto le gustaba comer pan mojado en té con leche pobre pedrito nunca más lo verían porque había muerto ahora bien en medio de esta felicidad sucedió que una tarde de lluvia salió por fin el sol después de cinco días de temporal y pedrito se puso a volar gritando qué lindo día lorito le gustaba también burlarse de las gallinas a las cuatro o cinco de la tarde que era la hora en que tomaban el té en la casa el loro entraba también en el comedor y se subía por el mantel a comer pan mojado en leche tenía locura por el té con leche vivieron en adelante muy contentos pero el loro no se olvidaba de lo que le había hecho el tigre y todas las tardes cuando entraba en el comedor para tomar el té se acercaba siempre a la piel del tigre tendida delante de la estufa y lo invitaba a tomar té con leche pero pedrito no había muerto sino que continuaba en su cueva sin dejarse ver por nadie porque sentía mucha vergüenza de verse pelado como un ratón de noche bajaba a comer y subía enseguida rica papa en casa repitió gritando cuanto podía más cerca no oigo respondió el tigre con su voz ronca y volviendo a entrar en la casa para tomar la escopeta emprendió junto con pedrito el viaje al paraguay convinieron en que cuando pedrito viera al tigre lo distraería charlando para que el hombre pudiera acercarse despacito con la escopeta y así pasó el loro pero entretanto en el comedor todos extrañaban su ausencia dónde estará pedrito decían y llamaban pedrito rica papa pedrito té con leche pedrito pero pedrito no se movía de su cueva ni respondía nada mudo y quieto y he aquí que de pronto vio brillar en el suelo a través de las ramas dos luces verdes como enormes bichos de luz qué será se dijo el loro entonces vio que aquellas dos luces verdes eran los ojos de un tigre que estaba agachado mirándolo fijamente pero pedrito estaba tan contento con el lindo día que no tuvo ningún miedo rica pata la pata pedrito y volaba lejos hasta que vio debajo de él muy abajo el río paraná que parecía una lejana y ancha cinta blanca y siguió siguió volando hasta que se asentó por fin en un árbol a descansar no fueron golpes dijo sancho sino que la peña tenía muchos picos y tropezones y que cada uno había hecho su cardenal esta gentil moza pues ayudó a la doncella y las dos hicieron una muy mala cama a don quijote en un camaranchón que en otros tiempos daba manifiestos indicios que había servido de pajar muchos años que a no mostrar que eran de lana por algunas roturas al tiento en la dureza semejaban de guijarro y dos sábanas hechas de cuero de adarga y una frazada cuyos hilos si se quisieran contar no se perdiera uno solo de la cuenta tenía el ventero por mujer a una no de la condición que suelen tener las de semejante trato porque naturalmente era caritativa y se dolía de las calamidades de sus prójimos y también le dijo haga vuestra merced señora de manera que queden algunas estopas que no faltará quien las haya menester que también me duelen a mí un poco los lomos desa manera respondió la ventera también debiste vos de caer y como al bizmalle viese la ventera tan acardenalado a partes a don quijote dijo que aquello más parecían golpes que caída servía en la venta asimesmo una moza asturiana ancha de cara llana de cogote de nariz roma del un ojo tuerta y del otro no muy sana y así acudió luego a curar a don quijote y hizo que una hija suya doncella muchacha y de muy buen parecer la ayudase a curar a su huésped en la cual también alojaba un arriero que tenía su cama hecha un poco más allá de la de nuestro don quijote y aunque era de las enjalmas y mantas de sus machos hacía mucha ventaja a la de don quijote en esta maldita cama se acostó don quijote y luego la ventera y su hija le emplastaron de arriba abajo alumbrándoles maritornes que así se llamaba la asturiana",
+   "normalizations": [
+    "es-unicode",
+    "es-folded"
+   ]
+  }
+ },
+ "runs": [
+  {
+   "id": "qwen3-asr-0.6b-q8-en",
+   "corpus": "en",
+   "language_name": "English"
+  },
+  {
+   "id": "qwen3-asr-0.6b-q8-es",
+   "corpus": "es",
+   "language_name": "Spanish"
+  },
+  {
+   "id": "qwen3-asr-0.6b-q8-es-long-whole",
+   "corpus": "es-long",
+   "language_name": "Spanish"
+  },
+  {
+   "id": "qwen3-asr-0.6b-q8-vad-es-long",
+   "corpus": "es-long",
+   "language_name": "Spanish",
+   "segments": "/tmp/exp142/experiments/audio/es-long-vad/segments.json"
+  }
+ ]
+}

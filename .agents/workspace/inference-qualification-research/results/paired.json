@@ -1,0 +1,55 @@
+{
+ "reference_words": 188,
+ "errors_tiny": 22,
+ "errors_base": 21,
+ "wer_tiny": 0.117,
+ "wer_base": 0.1117,
+ "wilson95_tiny": [
+  0.0786,
+  0.1708
+ ],
+ "wilson95_base": [
+  0.0742,
+  0.1647
+ ],
+ "discordant_only_tiny_wrong": 5,
+ "discordant_only_base_wrong": 4,
+ "both_wrong": 17,
+ "mcnemar_exact_p": 1.0,
+ "bootstrap_word_level_95ci_wer_diff_tiny_minus_base": [
+  -0.0266,
+  0.0372
+ ],
+ "only_tiny_wrong": [
+  "guards",
+  "on",
+  "makes",
+  "raps",
+  "his"
+ ],
+ "only_base_wrong": [
+  "linnell's",
+  "shampooer",
+  "upholsterer",
+  "the"
+ ],
+ "both_wrong_words": [
+  "mister",
+  "leighton's",
+  "at",
+  "em",
+  "idylls",
+  "mister",
+  "birket",
+  "mister",
+  "mister",
+  "in",
+  "the",
+  "michael",
+  "angelo",
+  "buzzer's",
+  "whirr",
+  "twenties",
+  "ten"
+ ]
+}

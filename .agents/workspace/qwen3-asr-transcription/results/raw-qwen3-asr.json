@@ -1,0 +1,2697 @@
+{
+ "date_utc": "2026-11-29T23:31:33+00:00",
+ "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+ "cpu_count": 2,
+ "config": {
+  "repetitions": 3,
+  "threads": 2,
+  "n_ctx": 4096,
+  "n_predict": 1024,
+  "media_marker": "<__media__>",
+  "max_quiet_wait_s": 120,
+  "campaign_driver": "/tmp/exp142/speech/scripts/run_asr_campaign.py",
+  "server": "/tmp/exp142/experiments/src/llama.cpp/build/bin/llama-server",
+  "model": "/tmp/exp142/experiments/models/Qwen3-ASR-0.6B-Q8_0.gguf",
+  "mmproj": "/tmp/exp142/experiments/models/mmproj-Qwen3-ASR-0.6B-Q8_0.gguf",
+  "runs": [
+   {
+    "id": "qwen3-asr-0.6b-q8-en",
+    "corpus": "en",
+    "language_name": "English"
+   },
+   {
+    "id": "qwen3-asr-0.6b-q8-es",
+    "corpus": "es",
+    "language_name": "Spanish"
+   },
+   {
+    "id": "qwen3-asr-0.6b-q8-es-long-whole",
+    "corpus": "es-long",
+    "language_name": "Spanish"
+   },
+   {
+    "id": "qwen3-asr-0.6b-q8-vad-es-long",
+    "corpus": "es-long",
+    "language_name": "Spanish",
+    "segments": "/tmp/exp142/experiments/audio/es-long-vad/segments.json"
+   }
+  ]
+ },
+ "corpora": {
+  "en": {
+   "audio": "/tmp/ref141/qual-exp/audio/librispeech-dev-clean-1272-82s.wav",
+   "duration_s": 82.335,
+   "language": "en",
+   "normalizations": [
+    "en-ascii"
+   ],
+   "sha256": "052852e6cfea635451498cea71d3b6285719a9fa697656420e3a16d7459bcae9"
+  },
+  "es": {
+   "audio": "/tmp/exp142/speech/audio/es/mls-es-test-4spk-83s.wav",
+   "duration_s": 82.73,
+   "language": "es",
+   "normalizations": [
+    "es-unicode",
+    "es-folded"
+   ],
+   "sha256": "7ee4ccfaa68d03fc5bb488d232315f34d545e90564f947dfda941c75f071bf66"
+  },
+  "es-long": {
+   "audio": "/tmp/exp142/speech/audio/es/mls-es-test-2spk-long.wav",
+   "duration_s": 309.76,
+   "language": "es",
+   "normalizations": [
+    "es-unicode",
+    "es-folded"
+   ],
+   "sha256": "0d754688dcc129a5d14546b73b0f5957cacfd28944bdadb78ec28f61808fef7a"
+  }
+ },
+ "runs": [
+  {
+   "id": "qwen3-asr-0.6b-q8-en",
+   "corpus": "en",
+   "segmentation": "whole-file",
+   "inputs": 1,
+   "segment_bounds": [
+    [
+     0.0,
+     82.335
+    ]
+   ],
+   "repetitions": [
+    {
+     "repetition": 1,
+     "exit_code": 0,
+     "wall_s": 40.378,
+     "serve_s": 38.958,
+     "load_s": 1.29,
+     "max_rss_kib": 2302636,
+     "user_s": 62.663,
+     "sys_s": 3.582,
+     "foreign_cpu_s": 0.855,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.01,
+     "loadavg_before": [
+      "1.19",
+      "2.18",
+      "1.74"
+     ],
+     "loadavg_after": [
+      "1.53",
+      "2.14",
+      "1.75"
+     ],
+     "server_log_tail": "warning: no usable GPU found, --gpu-layers option will be ignored\nwarning: one possible reason is that llama.cpp was compiled without GPU support\nwarning: consult docs/build.md for compilation instructions\n0.00.002.229 I srv  llama_server: initializing ...\n0.00.002.252 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)\n0.00.002.375 I srv  init_listene: The UI is disabled\n0.00.002.401 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable\n0.00.002.479 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)\n0.00.004.485 I srv    load_model: loading model '/tmp/exp142/experiments/models/Qwen3-ASR-0.6B-Q8_0.gguf'\n0.00.333.453 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden\n0.00.888.868 I cmn          init: llama threadpool init, n_threads = 2\n0.01.124.364 W init_audio: audio input is in experimental stage and may have reduced quality:\n    https://github.com/ggml-org/llama.cpp/discussions/13759\n0.01.124.488 I srv    load_model: loaded multimodal model, '/tmp/exp142/experiments/models/mmproj-Qwen3-ASR-0.6B-Q8_0.gguf'\n0.01.278.271 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'\n0.01.280.501 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)\n0.01.280.517 I srv  server_run_i: model loaded\n0.01.280.577 I srv  server_on_li: listening on http://127.0.0.1:18142\n0.01.515.121 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1\n0.01.515.189 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0\n0.27.270.664 I slot print_timing: id  0 | task 0 | n_gen =    100, tg =  11.45 t/s, tg_3s =  11.56 t/s\n0.30.303.943 I slot print_timing: id  0 | task 0 | n_gen =    132, tg =  11.21 t/s, tg_3s =  10.55 t/s\n0.33.328.340 I slot print_timing: id  0 | task 0 | n_gen =    163, tg =  11.02 t/s, tg_3s =  10.25 t/s\n0.36.427.589 I slot print_timing: id  0 | task 0 | n_gen =    195, tg =  10.90 t/s, tg_3s =  10.33 t/s\n0.39.448.047 I slot print_timing: id  0 | task 0 | n_gen =    227, tg =  10.85 t/s, tg_3s =  10.59 t/s\n0.40.242.317 I slot print_timing: id  0 | task 0 | prompt eval time =   17107.54 ms /  1084 tokens (   15.78 ms per token,    63.36 tokens per second)\n0.40.242.346 I slot print_timing: id  0 | task 0 |        eval time =   21619.55 ms /   235 tokens (   92.39 ms per token,    10.82 tokens per second)\n0.40.242.347 I slot print_timing: id  0 | task 0 |       total time =   38727.10 ms /  1319 tokens\n0.40.242.348 I slot print_timing: id  0 | task 0 |    graphs reused =        238\n0.40.242.348 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)\n0.40.242.368 I slot      release: id  0 | task 0 | stop processing: n_tokens = 1318, truncated = 0\n0.40.243.745 I srv    operator(): operator(): cleaning up before exit...\n",
+     "server_log_sha256": "ce83aa410c19707001de409521bfe03722879b82b61de5ce0443918844325412",
+     "server_log_lines_of_interest": [
+      "0.00.004.485 I srv    load_model: loading model '/tmp/exp142/experiments/models/Qwen3-ASR-0.6B-Q8_0.gguf'",
+      "0.01.124.364 W init_audio: audio input is in experimental stage and may have reduced quality:",
+      "0.01.124.488 I srv    load_model: loaded multimodal model, '/tmp/exp142/experiments/models/mmproj-Qwen3-ASR-0.6B-Q8_0.gguf'",
+      "0.01.278.271 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'"
+     ],
+     "rtf_cpu": 0.8046,
+     "rtf_wall": 0.4904,
+     "rtf_serve": 0.4732,
+     "prompt_ms_total": 17107.5,
+     "predicted_ms_total": 21619.6,
+     "rtf_engine": 0.4704,
+     "tokens_evaluated": [
+      1084
+     ],
+     "tokens_predicted": [
+      235
+     ],
+     "truncated": [
+      false
+     ],
+     "stop_type": [
+      "eos"
+     ],
+     "errors": [],
+     "text_sha256": "8de741b80ed5d179804d85e8fdc248baa4a4ee9a21ef44cd53a555a43efa5ac5",
+     "error_rates": {
+      "en-ascii": {
+       "substitutions": 8,
+       "deletions": 2,
+       "insertions": 0,
+       "reference_words": 188,
+       "wer": 0.0532,
+       "cer": 0.017
+      }
+     },
+     "transcript": "Nor is Mister Quilter's manner less interesting than his matter. He has grave doubts whether Sir Frederick Leighton's work is really Greek after all, and can discover in it but little of Rocky Ithaca. Linel's pictures are a sort of up guards and Adam paintings, and Mason's exquisite idles are as national as a jingo poem. Mister Berkett Foster's landscapes smile at one much in the same way that Mister Carker used to flash his teeth. And Mister John Collier gives his sitter a cheerful slap on the back before he says, like a shampooer in a Turkish bath, \"Next man.\" He laments most bitterly the divorce that has been made between decorative art and what we usually call pictures, makes a customary appeal to the last judgment and reminds us that in the great days of art, Michelangelo was the furnishing upholsterer. The little girl had been asleep, but she heard the raps and opened the door. \"Where is that?\" The buzzers were triggered; his muscles into complete relaxation. The other voice snapped with a harsh urgency, clearly used to command. The twenties, ten seconds.",
+     "raw_first_output": "Nor is Mister Quilter's manner less interesting than his matter. He has grave doubts whether Sir Frederick Leighton's work is really Greek after all, and can discover in it but little of Rocky Ithaca. Linel's pictures are a sort of up guards and Adam paintings, and Mason's exquisite idles are as national as a jingo poem. Mister Berkett Foster's landscapes smile at one much in the same way that Mis"
+    },
+    {
+     "repetition": 2,
+     "exit_code": 0,
+     "wall_s": 37.126,
+     "serve_s": 35.603,
+     "load_s": 1.397,
+     "max_rss_kib": 2303340,
+     "user_s": 58.78,
+     "sys_s": 3.173,
+     "foreign_cpu_s": 0.597,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.02,
+     "loadavg_before": [
+      "1.53",
+      "2.14",
+      "1.75"
+     ],
+     "loadavg_after": [
+      "1.62",
+      "2.09",
+      "1.75"
+     ],
+     "server_log_tail": "warning: no usable GPU found, --gpu-layers option will be ignored\nwarning: one possible reason is that llama.cpp was compiled without GPU support\nwarning: consult docs/build.md for compilation instructions\n0.00.002.295 I srv  llama_server: initializing ...\n0.00.002.319 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)\n0.00.002.439 I srv  init_listene: The UI is disabled\n0.00.002.449 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable\n0.00.002.527 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)\n0.00.004.722 I srv    load_model: loading model '/tmp/exp142/experiments/models/Qwen3-ASR-0.6B-Q8_0.gguf'\n0.00.327.611 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden\n0.00.911.066 I cmn          init: llama threadpool init, n_threads = 2\n0.01.183.702 W init_audio: audio input is in experimental stage and may have reduced quality:\n    https://github.com/ggml-org/llama.cpp/discussions/13759\n0.01.183.825 I srv    load_model: loaded multimodal model, '/tmp/exp142/experiments/models/mmproj-Qwen3-ASR-0.6B-Q8_0.gguf'\n0.01.359.055 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'\n0.01.361.728 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)\n0.01.361.799 I srv  server_run_i: model loaded\n0.01.361.878 I srv  server_on_li: listening on http://127.0.0.1:18142\n0.01.615.795 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1\n0.01.615.866 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0\n0.25.296.209 I slot print_timing: id  0 | task 0 | n_gen =    100, tg =  11.91 t/s, tg_3s =  12.03 t/s\n0.28.318.552 I slot print_timing: id  0 | task 0 | n_gen =    137, tg =  12.00 t/s, tg_3s =  12.24 t/s\n0.31.371.051 I slot print_timing: id  0 | task 0 | n_gen =    172, tg =  11.88 t/s, tg_3s =  11.47 t/s\n0.34.411.895 I slot print_timing: id  0 | task 0 | n_gen =    207, tg =  11.82 t/s, tg_3s =  11.51 t/s\n0.36.994.191 I slot print_timing: id  0 | task 0 | prompt eval time =   15367.22 ms /  1084 tokens (   14.18 ms per token,    70.54 tokens per second)\n0.36.994.218 I slot print_timing: id  0 | task 0 |        eval time =   20011.07 ms /   235 tokens (   85.52 ms per token,    11.69 tokens per second)\n0.36.994.219 I slot print_timing: id  0 | task 0 |       total time =   35378.29 ms /  1319 tokens\n0.36.994.220 I slot print_timing: id  0 | task 0 |    graphs reused =        238\n0.36.994.221 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)\n0.36.994.243 I slot      release: id  0 | task 0 | stop processing: n_tokens = 1318, truncated = 0\n0.36.995.306 I srv    operator(): operator(): cleaning up before exit...\n",
+     "server_log_sha256": "3f2e39efe380fcfe1eb70693cf725cc50c61c3c1997bdb7c3a3ec23da6d9266c",
+     "server_log_lines_of_interest": [
+      "0.00.004.722 I srv    load_model: loading model '/tmp/exp142/experiments/models/Qwen3-ASR-0.6B-Q8_0.gguf'",
+      "0.01.183.702 W init_audio: audio input is in experimental stage and may have reduced quality:",
+      "0.01.183.825 I srv    load_model: loaded multimodal model, '/tmp/exp142/experiments/models/mmproj-Qwen3-ASR-0.6B-Q8_0.gguf'",
+      "0.01.359.055 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'"
+     ],
+     "rtf_cpu": 0.7525,
+     "rtf_wall": 0.4509,
+     "rtf_serve": 0.4324,
+     "prompt_ms_total": 15367.2,
+     "predicted_ms_total": 20011.1,
+     "rtf_engine": 0.4297,
+     "tokens_evaluated": [
+      1084
+     ],
+     "tokens_predicted": [
+      235
+     ],
+     "truncated": [
+      false
+     ],
+     "stop_type": [
+      "eos"
+     ],
+     "errors": [],
+     "text_sha256": "8de741b80ed5d179804d85e8fdc248baa4a4ee9a21ef44cd53a555a43efa5ac5",
+     "error_rates": {
+      "en-ascii": {
+       "substitutions": 8,
+       "deletions": 2,
+       "insertions": 0,
+       "reference_words": 188,
+       "wer": 0.0532,
+       "cer": 0.017
+      }
+     },
+     "transcript": "Nor is Mister Quilter's manner less interesting than his matter. He has grave doubts whether Sir Frederick Leighton's work is really Greek after all, and can discover in it but little of Rocky Ithaca. Linel's pictures are a sort of up guards and Adam paintings, and Mason's exquisite idles are as national as a jingo poem. Mister Berkett Foster's landscapes smile at one much in the same way that Mister Carker used to flash his teeth. And Mister John Collier gives his sitter a cheerful slap on the back before he says, like a shampooer in a Turkish bath, \"Next man.\" He laments most bitterly the divorce that has been made between decorative art and what we usually call pictures, makes a customary appeal to the last judgment and reminds us that in the great days of art, Michelangelo was the furnishing upholsterer. The little girl had been asleep, but she heard the raps and opened the door. \"Where is that?\" The buzzers were triggered; his muscles into complete relaxation. The other voice snapped with a harsh urgency, clearly used to command. The twenties, ten seconds.",
+     "raw_first_output": "Nor is Mister Quilter's manner less interesting than his matter. He has grave doubts whether Sir Frederick Leighton's work is really Greek after all, and can discover in it but little of Rocky Ithaca. Linel's pictures are a sort of up guards and Adam paintings, and Mason's exquisite idles are as national as a jingo poem. Mister Berkett Foster's landscapes smile at one much in the same way that Mis"
+    },
+    {
+     "repetition": 3,
+     "exit_code": 0,
+     "wall_s": 39.864,
+     "serve_s": 38.475,
+     "load_s": 1.24,
+     "max_rss_kib": 2303600,
+     "user_s": 61.922,
+     "sys_s": 3.564,
+     "foreign_cpu_s": 0.984,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.022,
+     "loadavg_before": [
+      "1.62",
+      "2.09",
+      "1.75"
+     ],
+     "loadavg_after": [
+      "1.86",
+      "2.09",
+      "1.76"
+     ],
+     "server_log_tail": "warning: no usable GPU found, --gpu-layers option will be ignored\nwarning: one possible reason is that llama.cpp was compiled without GPU support\nwarning: consult docs/build.md for compilation instructions\n0.00.002.144 I srv  llama_server: initializing ...\n0.00.002.165 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)\n0.00.002.294 I srv  init_listene: The UI is disabled\n0.00.002.304 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable\n0.00.002.369 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)\n0.00.004.309 I srv    load_model: loading model '/tmp/exp142/experiments/models/Qwen3-ASR-0.6B-Q8_0.gguf'\n0.00.310.867 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden\n0.00.834.658 I cmn          init: llama threadpool init, n_threads = 2\n0.01.081.401 W init_audio: audio input is in experimental stage and may have reduced quality:\n    https://github.com/ggml-org/llama.cpp/discussions/13759\n0.01.081.489 I srv    load_model: loaded multimodal model, '/tmp/exp142/experiments/models/mmproj-Qwen3-ASR-0.6B-Q8_0.gguf'\n0.01.232.636 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'\n0.01.235.026 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)\n0.01.235.052 I srv  server_run_i: model loaded\n0.01.235.112 I srv  server_on_li: listening on http://127.0.0.1:18142\n0.01.435.290 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1\n0.01.435.369 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0\n0.27.600.146 I slot print_timing: id  0 | task 0 | n_gen =    100, tg =  11.24 t/s, tg_3s =  11.35 t/s\n0.30.675.288 I slot print_timing: id  0 | task 0 | n_gen =    137, tg =  11.44 t/s, tg_3s =  12.03 t/s\n0.33.720.517 I slot print_timing: id  0 | task 0 | n_gen =    170, tg =  11.32 t/s, tg_3s =  10.84 t/s\n0.36.760.534 I slot print_timing: id  0 | task 0 | n_gen =    203, tg =  11.24 t/s, tg_3s =  10.86 t/s\n0.39.709.597 I slot print_timing: id  0 | task 0 | prompt eval time =   17355.32 ms /  1084 tokens (   16.01 ms per token,    62.46 tokens per second)\n0.39.709.626 I slot print_timing: id  0 | task 0 |        eval time =   20918.87 ms /   235 tokens (   89.40 ms per token,    11.19 tokens per second)\n0.39.709.627 I slot print_timing: id  0 | task 0 |       total time =   38274.19 ms /  1319 tokens\n0.39.709.629 I slot print_timing: id  0 | task 0 |    graphs reused =        238\n0.39.709.630 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)\n0.39.710.376 I slot      release: id  0 | task 0 | stop processing: n_tokens = 1318, truncated = 0\n0.39.710.731 I srv    operator(): operator(): cleaning up before exit...\n",
+     "server_log_sha256": "e0d195641981cc5ddfdb3f394079ad0902b759451ee12530fa80d860df1baa52",
+     "server_log_lines_of_interest": [
+      "0.00.004.309 I srv    load_model: loading model '/tmp/exp142/experiments/models/Qwen3-ASR-0.6B-Q8_0.gguf'",
+      "0.01.081.401 W init_audio: audio input is in experimental stage and may have reduced quality:",
+      "0.01.081.489 I srv    load_model: loaded multimodal model, '/tmp/exp142/experiments/models/mmproj-Qwen3-ASR-0.6B-Q8_0.gguf'",
+      "0.01.232.636 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'"
+     ],
+     "rtf_cpu": 0.7954,
+     "rtf_wall": 0.4842,
+     "rtf_serve": 0.4673,
+     "prompt_ms_total": 17355.3,
+     "predicted_ms_total": 20918.9,
+     "rtf_engine": 0.4649,
+     "tokens_evaluated": [
+      1084
+     ],
+     "tokens_predicted": [
+      235
+     ],
+     "truncated": [
+      false
+     ],
+     "stop_type": [
+      "eos"
+     ],
+     "errors": [],
+     "text_sha256": "8de741b80ed5d179804d85e8fdc248baa4a4ee9a21ef44cd53a555a43efa5ac5",
+     "error_rates": {
+      "en-ascii": {
+       "substitutions": 8,
+       "deletions": 2,
+       "insertions": 0,
+       "reference_words": 188,
+       "wer": 0.0532,
+       "cer": 0.017
+      }
+     },
+     "transcript": "Nor is Mister Quilter's manner less interesting than his matter. He has grave doubts whether Sir Frederick Leighton's work is really Greek after all, and can discover in it but little of Rocky Ithaca. Linel's pictures are a sort of up guards and Adam paintings, and Mason's exquisite idles are as national as a jingo poem. Mister Berkett Foster's landscapes smile at one much in the same way that Mister Carker used to flash his teeth. And Mister John Collier gives his sitter a cheerful slap on the back before he says, like a shampooer in a Turkish bath, \"Next man.\" He laments most bitterly the divorce that has been made between decorative art and what we usually call pictures, makes a customary appeal to the last judgment and reminds us that in the great days of art, Michelangelo was the furnishing upholsterer. The little girl had been asleep, but she heard the raps and opened the door. \"Where is that?\" The buzzers were triggered; his muscles into complete relaxation. The other voice snapped with a harsh urgency, clearly used to command. The twenties, ten seconds.",
+     "raw_first_output": "Nor is Mister Quilter's manner less interesting than his matter. He has grave doubts whether Sir Frederick Leighton's work is really Greek after all, and can discover in it but little of Rocky Ithaca. Linel's pictures are a sort of up guards and Adam paintings, and Mason's exquisite idles are as national as a jingo poem. Mister Berkett Foster's landscapes smile at one much in the same way that Mis"
+    }
+   ]
+  },
+  {
+   "id": "qwen3-asr-0.6b-q8-es",
+   "corpus": "es",
+   "segmentation": "whole-file",
+   "inputs": 1,
+   "segment_bounds": [
+    [
+     0.0,
+     82.73
+    ]
+   ],
+   "repetitions": [
+    {
+     "repetition": 1,
+     "exit_code": 0,
+     "wall_s": 45.109,
+     "serve_s": 43.497,
+     "load_s": 1.494,
+     "max_rss_kib": 2303572,
+     "user_s": 70.273,
+     "sys_s": 4.212,
+     "foreign_cpu_s": 0.645,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.002,
+     "loadavg_before": [
+      "1.71",
+      "2.06",
+      "1.75"
+     ],
+     "loadavg_after": [
+      "1.87",
+      "2.05",
+      "1.77"
+     ],
+     "server_log_tail": "warning: no usable GPU found, --gpu-layers option will be ignored\nwarning: one possible reason is that llama.cpp was compiled without GPU support\nwarning: consult docs/build.md for compilation instructions\n0.00.002.439 I srv  llama_server: initializing ...\n0.00.002.470 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)\n0.00.002.619 I srv  init_listene: The UI is disabled\n0.00.002.633 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable\n0.00.002.729 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)\n0.00.004.848 I srv    load_model: loading model '/tmp/exp142/experiments/models/Qwen3-ASR-0.6B-Q8_0.gguf'\n0.00.453.902 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden\n0.01.069.757 I cmn          init: llama threadpool init, n_threads = 2\n0.01.317.214 W init_audio: audio input is in experimental stage and may have reduced quality:\n    https://github.com/ggml-org/llama.cpp/discussions/13759\n0.01.317.324 I srv    load_model: loaded multimodal model, '/tmp/exp142/experiments/models/mmproj-Qwen3-ASR-0.6B-Q8_0.gguf'\n0.01.475.682 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'\n0.01.478.222 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)\n0.01.478.266 I srv  server_run_i: model loaded\n0.01.478.330 I srv  server_on_li: listening on http://127.0.0.1:18142\n0.01.688.110 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1\n0.01.688.211 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0\n0.25.588.891 I slot print_timing: id  0 | task 0 | n_gen =    100, tg =  12.43 t/s, tg_3s =  12.56 t/s\n0.28.665.571 I slot print_timing: id  0 | task 0 | n_gen =    139, tg =  12.50 t/s, tg_3s =  12.68 t/s\n0.31.711.580 I slot print_timing: id  0 | task 0 | n_gen =    175, tg =  12.35 t/s, tg_3s =  11.82 t/s\n0.34.742.265 I slot print_timing: id  0 | task 0 | n_gen =    209, tg =  12.15 t/s, tg_3s =  11.22 t/s\n0.37.804.141 I slot print_timing: id  0 | task 0 | n_gen =    242, tg =  11.94 t/s, tg_3s =  10.78 t/s\n0.40.863.735 I slot print_timing: id  0 | task 0 | n_gen =    275, tg =  11.79 t/s, tg_3s =  10.79 t/s\n0.43.891.980 I slot print_timing: id  0 | task 0 | n_gen =    310, tg =  11.76 t/s, tg_3s =  11.56 t/s\n0.44.984.592 I slot print_timing: id  0 | task 0 | prompt eval time =   15936.67 ms /  1089 tokens (   14.63 ms per token,    68.33 tokens per second)\n0.44.984.618 I slot print_timing: id  0 | task 0 |        eval time =   27359.68 ms /   322 tokens (   85.23 ms per token,    11.73 tokens per second)\n0.44.984.619 I slot print_timing: id  0 | task 0 |       total time =   43296.35 ms /  1411 tokens\n0.44.984.620 I slot print_timing: id  0 | task 0 |    graphs reused =        325\n0.44.984.620 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)\n0.44.984.642 I slot      release: id  0 | task 0 | stop processing: n_tokens = 1410, truncated = 0\n0.44.985.590 I srv    operator(): operator(): cleaning up before exit...\n",
+     "server_log_sha256": "a291c4b7c3288938d18008257aecd984cc2e1aea86be7136d92cee73900fe8f0",
+     "server_log_lines_of_interest": [
+      "0.00.004.848 I srv    load_model: loading model '/tmp/exp142/experiments/models/Qwen3-ASR-0.6B-Q8_0.gguf'",
+      "0.01.317.214 W init_audio: audio input is in experimental stage and may have reduced quality:",
+      "0.01.317.324 I srv    load_model: loaded multimodal model, '/tmp/exp142/experiments/models/mmproj-Qwen3-ASR-0.6B-Q8_0.gguf'",
+      "0.01.475.682 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'"
+     ],
+     "rtf_cpu": 0.9003,
+     "rtf_wall": 0.5453,
+     "rtf_serve": 0.5258,
+     "prompt_ms_total": 15936.7,
+     "predicted_ms_total": 27359.7,
+     "rtf_engine": 0.5233,
+     "tokens_evaluated": [
+      1089
+     ],
+     "tokens_predicted": [
+      322
+     ],
+     "truncated": [
+      false
+     ],
+     "stop_type": [
+      "eos"
+     ],
+     "errors": [],
+     "text_sha256": "c4aedc0deb2337ea13c40ef5ce59a8b4ed479238a80a076f1649eb622533d01e",
+     "error_rates": {
+      "es-unicode": {
+       "substitutions": 8,
+       "deletions": 4,
+       "insertions": 1,
+       "reference_words": 219,
+       "wer": 0.0594,
+       "cer": 0.0123
+      },
+      "es-folded": {
+       "substitutions": 6,
+       "deletions": 4,
+       "insertions": 1,
+       "reference_words": 219,
+       "wer": 0.0502,
+       "cer": 0.0099
+      }
+     },
+     "transcript": "y las almas buscando algún alivio se revuelven ansiosas y hacen el mundo, que así resulta ser del dolor obra, el dolor o la nada quien tenga corazón venga y escoge. Como con esas cosas le verá vuestra merced si vive respondió el paje, pardios términos lleva de caminar con papa higo con solos dos meses que le dure el gobierno. Y como mozo poco experimentado ni sabía qué decir ni qué hacer cuyo silencio admiraba más aleocadia la cual con las manos procuraba desengañarse si era fantasma sombra la que con ella estaba. Contó las sillas y los escritorios, notó la parte donde la puerta estaba y aunque vi pendientes de las paredes algunas tablas no pudo alcanzar a ver las pinturas que contenían. La ventana era grande, guarnecida y guardada de una gruesa reja. Yo no tenía historia le referí lo poco que mi pasado encerraba. Creo que llegar a reconciliarse conmigo sin embargo notaba siempre en él algún recelo y mi amistad por víctor le contrariaba vivamente. Que iba a ser de mí la tormenta había cesado esta nos había sorprendido muy de mañana y era bien entrada la tarde cuando logré hacerme cargo de mi situación. Hacia qué punto me encontraba había alguna hospitalaria tierra cerca de allí hallaría quién me socorriese.",
+     "raw_first_output": "y las almas buscando algún alivio se revuelven ansiosas y hacen el mundo, que así resulta ser del dolor obra, el dolor o la nada quien tenga corazón venga y escoge. Como con esas cosas le verá vuestra merced si vive respondió el paje, pardios términos lleva de caminar con papa higo con solos dos meses que le dure el gobierno. Y como mozo poco experimentado ni sabía qué decir ni qué hacer cuyo sile"
+    },
+    {
+     "repetition": 2,
+     "exit_code": 0,
+     "wall_s": 44.666,
+     "serve_s": 43.158,
+     "load_s": 1.398,
+     "max_rss_kib": 2303324,
+     "user_s": 69.825,
+     "sys_s": 4.292,
+     "foreign_cpu_s": 0.163,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.002,
+     "loadavg_before": [
+      "1.72",
+      "2.01",
+      "1.76"
+     ],
+     "loadavg_after": [
+      "1.78",
+      "1.99",
+      "1.76"
+     ],
+     "server_log_tail": "warning: no usable GPU found, --gpu-layers option will be ignored\nwarning: one possible reason is that llama.cpp was compiled without GPU support\nwarning: consult docs/build.md for compilation instructions\n0.00.002.761 I srv  llama_server: initializing ...\n0.00.002.830 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)\n0.00.002.957 I srv  init_listene: The UI is disabled\n0.00.002.968 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable\n0.00.003.053 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)\n0.00.005.355 I srv    load_model: loading model '/tmp/exp142/experiments/models/Qwen3-ASR-0.6B-Q8_0.gguf'\n0.00.390.300 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden\n0.00.948.126 I cmn          init: llama threadpool init, n_threads = 2\n0.01.202.966 W init_audio: audio input is in experimental stage and may have reduced quality:\n    https://github.com/ggml-org/llama.cpp/discussions/13759\n0.01.203.063 I srv    load_model: loaded multimodal model, '/tmp/exp142/experiments/models/mmproj-Qwen3-ASR-0.6B-Q8_0.gguf'\n0.01.360.445 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'\n0.01.362.772 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)\n0.01.362.828 I srv  server_run_i: model loaded\n0.01.362.892 I srv  server_on_li: listening on http://127.0.0.1:18142\n0.01.592.297 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1\n0.01.592.371 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0\n0.25.232.113 I slot print_timing: id  0 | task 0 | n_gen =    100, tg =  12.17 t/s, tg_3s =  12.30 t/s\n0.28.232.112 I slot print_timing: id  0 | task 0 | n_gen =    137, tg =  12.22 t/s, tg_3s =  12.33 t/s\n0.31.236.513 I slot print_timing: id  0 | task 0 | n_gen =    172, tg =  12.10 t/s, tg_3s =  11.65 t/s\n0.34.310.138 I slot print_timing: id  0 | task 0 | n_gen =    208, tg =  12.03 t/s, tg_3s =  11.71 t/s\n0.37.348.474 I slot print_timing: id  0 | task 0 | n_gen =    242, tg =  11.90 t/s, tg_3s =  11.19 t/s\n0.40.370.355 I slot print_timing: id  0 | task 0 | n_gen =    276, tg =  11.82 t/s, tg_3s =  11.25 t/s\n0.43.391.310 I slot print_timing: id  0 | task 0 | n_gen =    309, tg =  11.71 t/s, tg_3s =  10.92 t/s\n0.44.549.559 I slot print_timing: id  0 | task 0 | prompt eval time =   15506.91 ms /  1089 tokens (   14.24 ms per token,    70.23 tokens per second)\n0.44.549.566 I slot print_timing: id  0 | task 0 |        eval time =   27450.22 ms /   322 tokens (   85.51 ms per token,    11.69 tokens per second)\n0.44.549.568 I slot print_timing: id  0 | task 0 |       total time =   42957.13 ms /  1411 tokens\n0.44.549.569 I slot print_timing: id  0 | task 0 |    graphs reused =        325\n0.44.549.569 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)\n0.44.549.594 I slot      release: id  0 | task 0 | stop processing: n_tokens = 1410, truncated = 0\n0.44.550.606 I srv    operator(): operator(): cleaning up before exit...\n",
+     "server_log_sha256": "c07bd915413a592a4c8d7ccf96d4d95f6538d655948ea581a562550fefdaec4d",
+     "server_log_lines_of_interest": [
+      "0.00.005.355 I srv    load_model: loading model '/tmp/exp142/experiments/models/Qwen3-ASR-0.6B-Q8_0.gguf'",
+      "0.01.202.966 W init_audio: audio input is in experimental stage and may have reduced quality:",
+      "0.01.203.063 I srv    load_model: loaded multimodal model, '/tmp/exp142/experiments/models/mmproj-Qwen3-ASR-0.6B-Q8_0.gguf'",
+      "0.01.360.445 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'"
+     ],
+     "rtf_cpu": 0.8959,
+     "rtf_wall": 0.5399,
+     "rtf_serve": 0.5217,
+     "prompt_ms_total": 15506.9,
+     "predicted_ms_total": 27450.2,
+     "rtf_engine": 0.5192,
+     "tokens_evaluated": [
+      1089
+     ],
+     "tokens_predicted": [
+      322
+     ],
+     "truncated": [
+      false
+     ],
+     "stop_type": [
+      "eos"
+     ],
+     "errors": [],
+     "text_sha256": "c4aedc0deb2337ea13c40ef5ce59a8b4ed479238a80a076f1649eb622533d01e",
+     "error_rates": {
+      "es-unicode": {
+       "substitutions": 8,
+       "deletions": 4,
+       "insertions": 1,
+       "reference_words": 219,
+       "wer": 0.0594,
+       "cer": 0.0123
+      },
+      "es-folded": {
+       "substitutions": 6,
+       "deletions": 4,
+       "insertions": 1,
+       "reference_words": 219,
+       "wer": 0.0502,
+       "cer": 0.0099
+      }
+     },
+     "transcript": "y las almas buscando algún alivio se revuelven ansiosas y hacen el mundo, que así resulta ser del dolor obra, el dolor o la nada quien tenga corazón venga y escoge. Como con esas cosas le verá vuestra merced si vive respondió el paje, pardios términos lleva de caminar con papa higo con solos dos meses que le dure el gobierno. Y como mozo poco experimentado ni sabía qué decir ni qué hacer cuyo silencio admiraba más aleocadia la cual con las manos procuraba desengañarse si era fantasma sombra la que con ella estaba. Contó las sillas y los escritorios, notó la parte donde la puerta estaba y aunque vi pendientes de las paredes algunas tablas no pudo alcanzar a ver las pinturas que contenían. La ventana era grande, guarnecida y guardada de una gruesa reja. Yo no tenía historia le referí lo poco que mi pasado encerraba. Creo que llegar a reconciliarse conmigo sin embargo notaba siempre en él algún recelo y mi amistad por víctor le contrariaba vivamente. Que iba a ser de mí la tormenta había cesado esta nos había sorprendido muy de mañana y era bien entrada la tarde cuando logré hacerme cargo de mi situación. Hacia qué punto me encontraba había alguna hospitalaria tierra cerca de allí hallaría quién me socorriese.",
+     "raw_first_output": "y las almas buscando algún alivio se revuelven ansiosas y hacen el mundo, que así resulta ser del dolor obra, el dolor o la nada quien tenga corazón venga y escoge. Como con esas cosas le verá vuestra merced si vive respondió el paje, pardios términos lleva de caminar con papa higo con solos dos meses que le dure el gobierno. Y como mozo poco experimentado ni sabía qué decir ni qué hacer cuyo sile"
+    },
+    {
+     "repetition": 3,
+     "exit_code": 0,
+     "wall_s": 45.567,
+     "serve_s": 44.166,
+     "load_s": 1.287,
+     "max_rss_kib": 2303284,
+     "user_s": 71.515,
+     "sys_s": 3.99,
+     "foreign_cpu_s": 0.565,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.003,
+     "loadavg_before": [
+      "1.71",
+      "1.98",
+      "1.76"
+     ],
+     "loadavg_after": [
+      "1.87",
+      "1.98",
+      "1.77"
+     ],
+     "server_log_tail": "warning: no usable GPU found, --gpu-layers option will be ignored\nwarning: one possible reason is that llama.cpp was compiled without GPU support\nwarning: consult docs/build.md for compilation instructions\n0.00.003.046 I srv  llama_server: initializing ...\n0.00.003.073 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)\n0.00.003.235 I srv  init_listene: The UI is disabled\n0.00.003.247 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable\n0.00.003.354 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)\n0.00.005.865 I srv    load_model: loading model '/tmp/exp142/experiments/models/Qwen3-ASR-0.6B-Q8_0.gguf'\n0.00.355.611 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden\n0.00.886.653 I cmn          init: llama threadpool init, n_threads = 2\n0.01.128.936 W init_audio: audio input is in experimental stage and may have reduced quality:\n    https://github.com/ggml-org/llama.cpp/discussions/13759\n0.01.129.034 I srv    load_model: loaded multimodal model, '/tmp/exp142/experiments/models/mmproj-Qwen3-ASR-0.6B-Q8_0.gguf'\n0.01.275.136 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'\n0.01.277.690 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)\n0.01.277.731 I srv  server_run_i: model loaded\n0.01.277.792 I srv  server_on_li: listening on http://127.0.0.1:18142\n0.01.492.638 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1\n0.01.492.710 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0\n0.26.186.377 I slot print_timing: id  0 | task 0 | n_gen =    100, tg =  11.16 t/s, tg_3s =  11.27 t/s\n0.29.233.877 I slot print_timing: id  0 | task 0 | n_gen =    137, tg =  11.41 t/s, tg_3s =  12.14 t/s\n0.32.269.301 I slot print_timing: id  0 | task 0 | n_gen =    174, tg =  11.57 t/s, tg_3s =  12.19 t/s\n0.35.275.246 I slot print_timing: id  0 | task 0 | n_gen =    209, tg =  11.58 t/s, tg_3s =  11.64 t/s\n0.38.300.793 I slot print_timing: id  0 | task 0 | n_gen =    243, tg =  11.53 t/s, tg_3s =  11.24 t/s\n0.41.359.785 I slot print_timing: id  0 | task 0 | n_gen =    278, tg =  11.52 t/s, tg_3s =  11.44 t/s\n0.44.446.824 I slot print_timing: id  0 | task 0 | n_gen =    312, tg =  11.46 t/s, tg_3s =  11.01 t/s\n0.45.446.146 I slot print_timing: id  0 | task 0 | prompt eval time =   15819.23 ms /  1089 tokens (   14.53 ms per token,    68.84 tokens per second)\n0.45.446.172 I slot print_timing: id  0 | task 0 |        eval time =   28134.17 ms /   322 tokens (   87.65 ms per token,    11.41 tokens per second)\n0.45.446.173 I slot print_timing: id  0 | task 0 |       total time =   43953.41 ms /  1411 tokens\n0.45.446.174 I slot print_timing: id  0 | task 0 |    graphs reused =        325\n0.45.446.174 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)\n0.45.446.191 I slot      release: id  0 | task 0 | stop processing: n_tokens = 1410, truncated = 0\n0.45.447.114 I srv    operator(): operator(): cleaning up before exit...\n",
+     "server_log_sha256": "d53627ea13e56fcb7db8ae9578ed67194c03bdd111a942085e049daf458fc841",
+     "server_log_lines_of_interest": [
+      "0.00.005.865 I srv    load_model: loading model '/tmp/exp142/experiments/models/Qwen3-ASR-0.6B-Q8_0.gguf'",
+      "0.01.128.936 W init_audio: audio input is in experimental stage and may have reduced quality:",
+      "0.01.129.034 I srv    load_model: loaded multimodal model, '/tmp/exp142/experiments/models/mmproj-Qwen3-ASR-0.6B-Q8_0.gguf'",
+      "0.01.275.136 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'"
+     ],
+     "rtf_cpu": 0.9127,
+     "rtf_wall": 0.5508,
+     "rtf_serve": 0.5339,
+     "prompt_ms_total": 15819.2,
+     "predicted_ms_total": 28134.2,
+     "rtf_engine": 0.5313,
+     "tokens_evaluated": [
+      1089
+     ],
+     "tokens_predicted": [
+      322
+     ],
+     "truncated": [
+      false
+     ],
+     "stop_type": [
+      "eos"
+     ],
+     "errors": [],
+     "text_sha256": "c4aedc0deb2337ea13c40ef5ce59a8b4ed479238a80a076f1649eb622533d01e",
+     "error_rates": {
+      "es-unicode": {
+       "substitutions": 8,
+       "deletions": 4,
+       "insertions": 1,
+       "reference_words": 219,
+       "wer": 0.0594,
+       "cer": 0.0123
+      },
+      "es-folded": {
+       "substitutions": 6,
+       "deletions": 4,
+       "insertions": 1,
+       "reference_words": 219,
+       "wer": 0.0502,
+       "cer": 0.0099
+      }
+     },
+     "transcript": "y las almas buscando algún alivio se revuelven ansiosas y hacen el mundo, que así resulta ser del dolor obra, el dolor o la nada quien tenga corazón venga y escoge. Como con esas cosas le verá vuestra merced si vive respondió el paje, pardios términos lleva de caminar con papa higo con solos dos meses que le dure el gobierno. Y como mozo poco experimentado ni sabía qué decir ni qué hacer cuyo silencio admiraba más aleocadia la cual con las manos procuraba desengañarse si era fantasma sombra la que con ella estaba. Contó las sillas y los escritorios, notó la parte donde la puerta estaba y aunque vi pendientes de las paredes algunas tablas no pudo alcanzar a ver las pinturas que contenían. La ventana era grande, guarnecida y guardada de una gruesa reja. Yo no tenía historia le referí lo poco que mi pasado encerraba. Creo que llegar a reconciliarse conmigo sin embargo notaba siempre en él algún recelo y mi amistad por víctor le contrariaba vivamente. Que iba a ser de mí la tormenta había cesado esta nos había sorprendido muy de mañana y era bien entrada la tarde cuando logré hacerme cargo de mi situación. Hacia qué punto me encontraba había alguna hospitalaria tierra cerca de allí hallaría quién me socorriese.",
+     "raw_first_output": "y las almas buscando algún alivio se revuelven ansiosas y hacen el mundo, que así resulta ser del dolor obra, el dolor o la nada quien tenga corazón venga y escoge. Como con esas cosas le verá vuestra merced si vive respondió el paje, pardios términos lleva de caminar con papa higo con solos dos meses que le dure el gobierno. Y como mozo poco experimentado ni sabía qué decir ni qué hacer cuyo sile"
+    }
+   ]
+  },
+  {
+   "id": "qwen3-asr-0.6b-q8-es-long-whole",
+   "corpus": "es-long",
+   "segmentation": "whole-file",
+   "inputs": 1,
+   "segment_bounds": [
+    [
+     0.0,
+     309.76
+    ]
+   ],
+   "repetitions": [
+    {
+     "repetition": 1,
+     "exit_code": 0,
+     "wall_s": 93.454,
+     "serve_s": 91.921,
+     "load_s": 1.39,
+     "max_rss_kib": 2485088,
+     "user_s": 162.664,
+     "sys_s": 2.663,
+     "foreign_cpu_s": 2.553,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.005,
+     "loadavg_before": [
+      "1.72",
+      "1.95",
+      "1.76"
+     ],
+     "loadavg_after": [
+      "1.92",
+      "1.95",
+      "1.78"
+     ],
+     "server_log_tail": "warning: no usable GPU found, --gpu-layers option will be ignored\nwarning: one possible reason is that llama.cpp was compiled without GPU support\nwarning: consult docs/build.md for compilation instructions\n0.00.003.331 I srv  llama_server: initializing ...\n0.00.003.362 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)\n0.00.003.526 I srv  init_listene: The UI is disabled\n0.00.003.539 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable\n0.00.003.681 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)\n0.00.006.057 I srv    load_model: loading model '/tmp/exp142/experiments/models/Qwen3-ASR-0.6B-Q8_0.gguf'\n0.00.357.321 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden\n0.00.955.905 I cmn          init: llama threadpool init, n_threads = 2\n0.01.186.247 W init_audio: audio input is in experimental stage and may have reduced quality:\n    https://github.com/ggml-org/llama.cpp/discussions/13759\n0.01.186.348 I srv    load_model: loaded multimodal model, '/tmp/exp142/experiments/models/mmproj-Qwen3-ASR-0.6B-Q8_0.gguf'\n0.01.341.449 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'\n0.01.343.676 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)\n0.01.343.703 I srv  server_run_i: model loaded\n0.01.343.758 I srv  server_on_li: listening on http://127.0.0.1:18142\n0.02.155.000 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1\n0.02.155.074 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0\n1.33.301.680 I slot print_timing: id  0 | task 0 | prompt eval time =   80288.41 ms /  4040 tokens (   19.87 ms per token,    50.32 tokens per second)\n1.33.301.701 I slot print_timing: id  0 | task 0 |        eval time =   10858.16 ms /    56 tokens (  197.42 ms per token,     5.07 tokens per second)\n1.33.301.702 I slot print_timing: id  0 | task 0 |       total time =   91146.57 ms /  4096 tokens\n1.33.301.704 I slot print_timing: id  0 | task 0 |    graphs reused =         77\n1.33.301.704 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)\n1.33.303.208 I slot      release: id  0 | task 0 | stop processing: n_tokens = 4095, truncated = 1\n1.33.305.253 I srv    operator(): operator(): cleaning up before exit...\n",
+     "server_log_sha256": "89a4f9324b343ebe4cefce7e944228d0ed3790727c43c06da37db68588550e1c",
+     "server_log_lines_of_interest": [
+      "0.00.006.057 I srv    load_model: loading model '/tmp/exp142/experiments/models/Qwen3-ASR-0.6B-Q8_0.gguf'",
+      "0.01.186.247 W init_audio: audio input is in experimental stage and may have reduced quality:",
+      "0.01.186.348 I srv    load_model: loaded multimodal model, '/tmp/exp142/experiments/models/mmproj-Qwen3-ASR-0.6B-Q8_0.gguf'",
+      "0.01.341.449 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'"
+     ],
+     "rtf_cpu": 0.5337,
+     "rtf_wall": 0.3017,
+     "rtf_serve": 0.2967,
+     "prompt_ms_total": 80288.4,
+     "predicted_ms_total": 10858.2,
+     "rtf_engine": 0.2942,
+     "tokens_evaluated": [
+      4040
+     ],
+     "tokens_predicted": [
+      56
+     ],
+     "truncated": [
+      true
+     ],
+     "stop_type": [
+      "limit"
+     ],
+     "errors": [],
+     "text_sha256": "9e03b04c72eaf7e2359dc2022d0428826bae9f74f6032fe9ef0086a0ab2469b2",
+     "error_rates": {
+      "es-unicode": {
+       "substitutions": 0,
+       "deletions": 695,
+       "insertions": 0,
+       "reference_words": 736,
+       "wer": 0.9443,
+       "cer": 0.944
+      },
+      "es-folded": {
+       "substitutions": 0,
+       "deletions": 695,
+       "insertions": 0,
+       "reference_words": 736,
+       "wer": 0.9443,
+       "cer": 0.944
+      }
+     },
+     "transcript": "todas las tardes a la hora del té se acordaban siempre del loro y recordaban también cuánto le gustaba comer pan mojado en té con leche pobre pedrito nunca más lo verían porque había muerto ahora bien en medio de esta",
+     "raw_first_output": "todas las tardes a la hora del té se acordaban siempre del loro y recordaban también cuánto le gustaba comer pan mojado en té con leche pobre pedrito nunca más lo verían porque había muerto ahora bien en medio de esta"
+    },
+    {
+     "repetition": 2,
+     "exit_code": 0,
+     "wall_s": 92.302,
+     "serve_s": 90.757,
+     "load_s": 1.393,
+     "max_rss_kib": 2485632,
+     "user_s": 161.568,
+     "sys_s": 2.601,
+     "foreign_cpu_s": 2.381,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.005,
+     "loadavg_before": [
+      "1.92",
+      "1.95",
+      "1.78"
+     ],
+     "loadavg_after": [
+      "1.70",
+      "1.88",
+      "1.78"
+     ],
+     "server_log_tail": "warning: no usable GPU found, --gpu-layers option will be ignored\nwarning: one possible reason is that llama.cpp was compiled without GPU support\nwarning: consult docs/build.md for compilation instructions\n0.00.002.690 I srv  llama_server: initializing ...\n0.00.002.709 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)\n0.00.002.826 I srv  init_listene: The UI is disabled\n0.00.002.836 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable\n0.00.002.913 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)\n0.00.005.174 I srv    load_model: loading model '/tmp/exp142/experiments/models/Qwen3-ASR-0.6B-Q8_0.gguf'\n0.00.394.182 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden\n0.00.950.015 I cmn          init: llama threadpool init, n_threads = 2\n0.01.195.157 W init_audio: audio input is in experimental stage and may have reduced quality:\n    https://github.com/ggml-org/llama.cpp/discussions/13759\n0.01.195.262 I srv    load_model: loaded multimodal model, '/tmp/exp142/experiments/models/mmproj-Qwen3-ASR-0.6B-Q8_0.gguf'\n0.01.343.832 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'\n0.01.346.299 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)\n0.01.346.334 I srv  server_run_i: model loaded\n0.01.346.395 I srv  server_on_li: listening on http://127.0.0.1:18142\n0.02.196.310 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1\n0.02.196.378 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0\n1.32.140.292 I slot print_timing: id  0 | task 0 | prompt eval time =   79142.71 ms /  4040 tokens (   19.59 ms per token,    51.05 tokens per second)\n1.32.140.312 I slot print_timing: id  0 | task 0 |        eval time =   10801.16 ms /    56 tokens (  196.38 ms per token,     5.09 tokens per second)\n1.32.140.313 I slot print_timing: id  0 | task 0 |       total time =   89943.87 ms /  4096 tokens\n1.32.140.314 I slot print_timing: id  0 | task 0 |    graphs reused =         77\n1.32.140.315 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)\n1.32.143.904 I slot      release: id  0 | task 0 | stop processing: n_tokens = 4095, truncated = 1\n1.32.144.575 I srv    operator(): operator(): cleaning up before exit...\n",
+     "server_log_sha256": "aedef96654f745dbb8b385cc01cd4fb68325be83ec77d9e852da26da9d2ca9bd",
+     "server_log_lines_of_interest": [
+      "0.00.005.174 I srv    load_model: loading model '/tmp/exp142/experiments/models/Qwen3-ASR-0.6B-Q8_0.gguf'",
+      "0.01.195.157 W init_audio: audio input is in experimental stage and may have reduced quality:",
+      "0.01.195.262 I srv    load_model: loaded multimodal model, '/tmp/exp142/experiments/models/mmproj-Qwen3-ASR-0.6B-Q8_0.gguf'",
+      "0.01.343.832 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'"
+     ],
+     "rtf_cpu": 0.53,
+     "rtf_wall": 0.298,
+     "rtf_serve": 0.293,
+     "prompt_ms_total": 79142.7,
+     "predicted_ms_total": 10801.2,
+     "rtf_engine": 0.2904,
+     "tokens_evaluated": [
+      4040
+     ],
+     "tokens_predicted": [
+      56
+     ],
+     "truncated": [
+      true
+     ],
+     "stop_type": [
+      "limit"
+     ],
+     "errors": [],
+     "text_sha256": "9e03b04c72eaf7e2359dc2022d0428826bae9f74f6032fe9ef0086a0ab2469b2",
+     "error_rates": {
+      "es-unicode": {
+       "substitutions": 0,
+       "deletions": 695,
+       "insertions": 0,
+       "reference_words": 736,
+       "wer": 0.9443,
+       "cer": 0.944
+      },
+      "es-folded": {
+       "substitutions": 0,
+       "deletions": 695,
+       "insertions": 0,
+       "reference_words": 736,
+       "wer": 0.9443,
+       "cer": 0.944
+      }
+     },
+     "transcript": "todas las tardes a la hora del té se acordaban siempre del loro y recordaban también cuánto le gustaba comer pan mojado en té con leche pobre pedrito nunca más lo verían porque había muerto ahora bien en medio de esta",
+     "raw_first_output": "todas las tardes a la hora del té se acordaban siempre del loro y recordaban también cuánto le gustaba comer pan mojado en té con leche pobre pedrito nunca más lo verían porque había muerto ahora bien en medio de esta"
+    },
+    {
+     "repetition": 3,
+     "exit_code": 0,
+     "wall_s": 92.793,
+     "serve_s": 91.272,
+     "load_s": 1.401,
+     "max_rss_kib": 2485596,
+     "user_s": 161.646,
+     "sys_s": 2.583,
+     "foreign_cpu_s": 2.702,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.003,
+     "loadavg_before": [
+      "1.70",
+      "1.88",
+      "1.78"
+     ],
+     "loadavg_after": [
+      "1.65",
+      "1.80",
+      "1.76"
+     ],
+     "server_log_tail": "warning: no usable GPU found, --gpu-layers option will be ignored\nwarning: one possible reason is that llama.cpp was compiled without GPU support\nwarning: consult docs/build.md for compilation instructions\n0.00.002.571 I srv  llama_server: initializing ...\n0.00.002.610 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)\n0.00.002.750 I srv  init_listene: The UI is disabled\n0.00.002.760 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable\n0.00.002.845 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)\n0.00.005.106 I srv    load_model: loading model '/tmp/exp142/experiments/models/Qwen3-ASR-0.6B-Q8_0.gguf'\n0.00.362.241 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden\n0.00.915.173 I cmn          init: llama threadpool init, n_threads = 2\n0.01.203.638 W init_audio: audio input is in experimental stage and may have reduced quality:\n    https://github.com/ggml-org/llama.cpp/discussions/13759\n0.01.203.734 I srv    load_model: loaded multimodal model, '/tmp/exp142/experiments/models/mmproj-Qwen3-ASR-0.6B-Q8_0.gguf'\n0.01.364.539 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'\n0.01.367.054 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)\n0.01.367.090 I srv  server_run_i: model loaded\n0.01.367.236 I srv  server_on_li: listening on http://127.0.0.1:18142\n0.02.220.929 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1\n0.02.221.035 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0\n1.32.663.404 I slot print_timing: id  0 | task 0 | prompt eval time =   80228.54 ms /  4040 tokens (   19.86 ms per token,    50.36 tokens per second)\n1.32.663.457 I slot print_timing: id  0 | task 0 |        eval time =   10213.79 ms /    56 tokens (  185.71 ms per token,     5.38 tokens per second)\n1.32.663.458 I slot print_timing: id  0 | task 0 |       total time =   90442.32 ms /  4096 tokens\n1.32.663.459 I slot print_timing: id  0 | task 0 |    graphs reused =         77\n1.32.663.472 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)\n1.32.664.482 I slot      release: id  0 | task 0 | stop processing: n_tokens = 4095, truncated = 1\n1.32.666.146 I srv    operator(): operator(): cleaning up before exit...\n",
+     "server_log_sha256": "5c238668b31d4ab9ece4e99fb240ad37bbf839957624f874bf17849b1b601672",
+     "server_log_lines_of_interest": [
+      "0.00.005.106 I srv    load_model: loading model '/tmp/exp142/experiments/models/Qwen3-ASR-0.6B-Q8_0.gguf'",
+      "0.01.203.638 W init_audio: audio input is in experimental stage and may have reduced quality:",
+      "0.01.203.734 I srv    load_model: loaded multimodal model, '/tmp/exp142/experiments/models/mmproj-Qwen3-ASR-0.6B-Q8_0.gguf'",
+      "0.01.364.539 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'"
+     ],
+     "rtf_cpu": 0.5302,
+     "rtf_wall": 0.2996,
+     "rtf_serve": 0.2947,
+     "prompt_ms_total": 80228.5,
+     "predicted_ms_total": 10213.8,
+     "rtf_engine": 0.292,
+     "tokens_evaluated": [
+      4040
+     ],
+     "tokens_predicted": [
+      56
+     ],
+     "truncated": [
+      true
+     ],
+     "stop_type": [
+      "limit"
+     ],
+     "errors": [],
+     "text_sha256": "9e03b04c72eaf7e2359dc2022d0428826bae9f74f6032fe9ef0086a0ab2469b2",
+     "error_rates": {
+      "es-unicode": {
+       "substitutions": 0,
+       "deletions": 695,
+       "insertions": 0,
+       "reference_words": 736,
+       "wer": 0.9443,
+       "cer": 0.944
+      },
+      "es-folded": {
+       "substitutions": 0,
+       "deletions": 695,
+       "insertions": 0,
+       "reference_words": 736,
+       "wer": 0.9443,
+       "cer": 0.944
+      }
+     },
+     "transcript": "todas las tardes a la hora del té se acordaban siempre del loro y recordaban también cuánto le gustaba comer pan mojado en té con leche pobre pedrito nunca más lo verían porque había muerto ahora bien en medio de esta",
+     "raw_first_output": "todas las tardes a la hora del té se acordaban siempre del loro y recordaban también cuánto le gustaba comer pan mojado en té con leche pobre pedrito nunca más lo verían porque había muerto ahora bien en medio de esta"
+    }
+   ]
+  },
+  {
+   "id": "qwen3-asr-0.6b-q8-vad-es-long",
+   "corpus": "es-long",
+   "segmentation": "vad",
+   "inputs": 109,
+   "segment_bounds": [
+    [
+     0.646,
+     2.886
+    ],
+    [
+     3.334,
+     5.126
+    ],
+    [
+     5.574,
+     9.894
+    ],
+    [
+     10.438,
+     11.494
+    ],
+    [
+     12.198,
+     14.598
+    ],
+    [
+     15.526,
+     16.134
+    ],
+    [
+     16.486,
+     18.022
+    ],
+    [
+     18.278,
+     23.334
+    ],
+    [
+     23.622,
+     25.926
+    ],
+    [
+     26.214,
+     27.75
+    ],
+    [
+     28.038,
+     30.374
+    ],
+    [
+     30.79,
+     32.454
+    ],
+    [
+     32.742,
+     36.966
+    ],
+    [
+     37.446,
+     38.854
+    ],
+    [
+     39.078,
+     40.806
+    ],
+    [
+     41.222,
+     43.206
+    ],
+    [
+     44.006,
+     52.262
+    ],
+    [
+     52.518,
+     54.694
+    ],
+    [
+     55.014,
+     58.918
+    ],
+    [
+     59.558,
+     60.934
+    ],
+    [
+     61.382,
+     64.518
+    ],
+    [
+     65.19,
+     68.614
+    ],
+    [
+     69.414,
+     71.654
+    ],
+    [
+     72.326,
+     72.806
+    ],
+    [
+     73.03,
+     76.71
+    ],
+    [
+     77.062,
+     78.406
+    ],
+    [
+     78.662,
+     80.134
+    ],
+    [
+     80.614,
+     82.982
+    ],
+    [
+     83.558,
+     88.902
+    ],
+    [
+     89.542,
+     93.414
+    ],
+    [
+     93.702,
+     97.67
+    ],
+    [
+     97.958,
+     99.302
+    ],
+    [
+     100.102,
+     103.942
+    ],
+    [
+     104.582,
+     106.95
+    ],
+    [
+     107.302,
+     107.942
+    ],
+    [
+     108.262,
+     109.67
+    ],
+    [
+     110.054,
+     113.35
+    ],
+    [
+     113.862,
+     115.014
+    ],
+    [
+     115.462,
+     116.422
+    ],
+    [
+     117.19,
+     119.91
+    ],
+    [
+     120.326,
+     121.958
+    ],
+    [
+     122.406,
+     123.846
+    ],
+    [
+     124.102,
+     125.894
+    ],
+    [
+     126.438,
+     127.142
+    ],
+    [
+     127.686,
+     129.894
+    ],
+    [
+     130.694,
+     133.286
+    ],
+    [
+     133.542,
+     136.678
+    ],
+    [
+     137.094,
+     138.694
+    ],
+    [
+     139.27,
+     143.43
+    ],
+    [
+     143.782,
+     145.03
+    ],
+    [
+     145.574,
+     150.182
+    ],
+    [
+     150.406,
+     151.43
+    ],
+    [
+     151.686,
+     154.118
+    ],
+    [
+     154.342,
+     154.918
+    ],
+    [
+     155.27,
+     156.102
+    ],
+    [
+     156.518,
+     159.174
+    ],
+    [
+     160.166,
+     162.182
+    ],
+    [
+     162.95,
+     166.502
+    ],
+    [
+     166.886,
+     169.478
+    ],
+    [
+     170.822,
+     172.678
+    ],
+    [
+     172.966,
+     174.31
+    ],
+    [
+     174.822,
+     178.662
+    ],
+    [
+     178.918,
+     180.262
+    ],
+    [
+     180.678,
+     182.086
+    ],
+    [
+     182.47,
+     187.622
+    ],
+    [
+     188.23,
+     191.942
+    ],
+    [
+     192.678,
+     195.398
+    ],
+    [
+     196.166,
+     198.79
+    ],
+    [
+     199.238,
+     200.39
+    ],
+    [
+     200.806,
+     203.302
+    ],
+    [
+     203.718,
+     205.926
+    ],
+    [
+     207.526,
+     209.83
+    ],
+    [
+     210.374,
+     214.118
+    ],
+    [
+     214.886,
+     217.35
+    ],
+    [
+     217.702,
+     220.678
+    ],
+    [
+     221.35,
+     222.438
+    ],
+    [
+     223.014,
+     224.934
+    ],
+    [
+     225.35,
+     227.814
+    ],
+    [
+     228.102,
+     230.63
+    ],
+    [
+     230.982,
+     233.83
+    ],
+    [
+     234.662,
+     236.806
+    ],
+    [
+     237.03,
+     239.078
+    ],
+    [
+     240.134,
+     245.414
+    ],
+    [
+     245.83,
+     249.062
+    ],
+    [
+     250.758,
+     252.902
+    ],
+    [
+     253.254,
+     254.918
+    ],
+    [
+     255.398,
+     256.422
+    ],
+    [
+     256.774,
+     258.022
+    ],
+    [
+     258.374,
+     259.462
+    ],
+    [
+     259.942,
+     261.478
+    ],
+    [
+     261.862,
+     263.654
+    ],
+    [
+     264.582,
+     265.222
+    ],
+    [
+     265.702,
+     268.102
+    ],
+    [
+     268.806,
+     271.142
+    ],
+    [
+     271.462,
+     272.262
+    ],
+    [
+     272.646,
+     275.014
+    ],
+    [
+     275.398,
+     277.83
+    ],
+    [
+     279.206,
+     279.942
+    ],
+    [
+     280.454,
+     282.342
+    ],
+    [
+     282.95,
+     285.83
+    ],
+    [
+     286.214,
+     287.622
+    ],
+    [
+     288.742,
+     290.694
+    ],
+    [
+     291.014,
+     292.774
+    ],
+    [
+     293.126,
+     295.846
+    ],
+    [
+     296.71,
+     299.878
+    ],
+    [
+     300.486,
+     302.566
+    ],
+    [
+     302.822,
+     304.71
+    ],
+    [
+     305.286,
+     307.174
+    ],
+    [
+     307.622,
+     309.35
+    ]
+   ],
+   "repetitions": [
+    {
+     "repetition": 1,
+     "exit_code": 0,
+     "wall_s": 115.13,
+     "serve_s": 113.699,
+     "load_s": 1.291,
+     "max_rss_kib": 2902464,
+     "user_s": 172.729,
+     "sys_s": 14.708,
+     "foreign_cpu_s": -0.557,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.003,
+     "loadavg_before": [
+      "1.52",
+      "1.77",
+      "1.75"
+     ],
+     "loadavg_after": [
+      "1.70",
+      "1.74",
+      "1.73"
+     ],
+     "server_log_tail": "6.38 ms /    45 tokens\n1.48.831.192 I slot print_timing: id  0 | task 1429 |    graphs reused =       1029\n1.48.831.193 I slot print_timing: id  0 | task 1429 |   graph reallocs =          0    /     0        (same size) / (changed size)\n1.48.831.210 I slot      release: id  0 | task 1429 | stop processing: n_tokens = 44, truncated = 0\n1.48.839.566 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 44, t_last = 9576953448\n1.48.842.918 I slot launch_slot_: id  0 | task 1440 | processing task, is_child = 0\n1.50.131.700 I slot print_timing: id  0 | task 1440 | prompt eval time =     670.23 ms /    48 tokens (   13.96 ms per token,    71.62 tokens per second)\n1.50.131.762 I slot print_timing: id  0 | task 1440 |        eval time =     618.48 ms /    16 tokens (   41.23 ms per token,    24.25 tokens per second)\n1.50.131.779 I slot print_timing: id  0 | task 1440 |       total time =    1288.71 ms /    64 tokens\n1.50.131.795 I slot print_timing: id  0 | task 1440 |    graphs reused =       1043\n1.50.131.810 I slot print_timing: id  0 | task 1440 |   graph reallocs =          0    /     0        (same size) / (changed size)\n1.50.132.100 I slot      release: id  0 | task 1440 | stop processing: n_tokens = 63, truncated = 0\n1.50.140.730 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 63, t_last = 9578254354\n1.50.146.264 I slot launch_slot_: id  0 | task 1458 | processing task, is_child = 0\n1.51.499.105 I slot print_timing: id  0 | task 1458 | prompt eval time =     698.71 ms /    54 tokens (   12.94 ms per token,    77.28 tokens per second)\n1.51.499.169 I slot print_timing: id  0 | task 1458 |        eval time =     654.08 ms /    17 tokens (   40.88 ms per token,    24.46 tokens per second)\n1.51.499.216 I slot print_timing: id  0 | task 1458 |       total time =    1352.79 ms /    71 tokens\n1.51.499.232 I slot print_timing: id  0 | task 1458 |    graphs reused =       1058\n1.51.499.247 I slot print_timing: id  0 | task 1458 |   graph reallocs =          0    /     0        (same size) / (changed size)\n1.51.499.298 I slot      release: id  0 | task 1458 | stop processing: n_tokens = 70, truncated = 0\n1.51.505.866 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 70, t_last = 9579621550\n1.51.511.278 I slot launch_slot_: id  0 | task 1477 | processing task, is_child = 0\n1.52.364.446 I slot print_timing: id  0 | task 1477 | prompt eval time =     470.10 ms /    40 tokens (   11.75 ms per token,    85.09 tokens per second)\n1.52.364.501 I slot print_timing: id  0 | task 1477 |        eval time =     383.00 ms /    10 tokens (   42.56 ms per token,    23.50 tokens per second)\n1.52.364.517 I slot print_timing: id  0 | task 1477 |       total time =     853.10 ms /    50 tokens\n1.52.364.533 I slot print_timing: id  0 | task 1477 |    graphs reused =       1066\n1.52.364.552 I slot print_timing: id  0 | task 1477 |   graph reallocs =          0    /     0        (same size) / (changed size)\n1.52.364.583 I slot      release: id  0 | task 1477 | stop processing: n_tokens = 49, truncated = 0\n1.52.370.407 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.108 (> 0.100 thold), f_keep = 0.082\n1.52.374.113 I slot launch_slot_: id  0 | task 1489 | processing task, is_child = 0\n1.53.239.663 I slot print_timing: id  0 | task 1489 | prompt eval time =     424.33 ms /    37 tokens (   11.47 ms per token,    87.20 tokens per second)\n1.53.239.754 I slot print_timing: id  0 | task 1489 |        eval time =     441.15 ms /    12 tokens (   40.10 ms per token,    24.93 tokens per second)\n1.53.239.772 I slot print_timing: id  0 | task 1489 |       total time =     865.49 ms /    49 tokens\n1.53.239.790 I slot print_timing: id  0 | task 1489 |    graphs reused =       1076\n1.53.239.807 I slot print_timing: id  0 | task 1489 |   graph reallocs =          0    /     0        (same size) / (changed size)\n1.53.240.165 I slot      release: id  0 | task 1489 | stop processing: n_tokens = 48, truncated = 0\n1.53.246.128 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.108 (> 0.100 thold), f_keep = 0.083\n1.53.250.629 I slot launch_slot_: id  0 | task 1503 | processing task, is_child = 0\n1.54.122.721 I slot print_timing: id  0 | task 1503 | prompt eval time =     457.45 ms /    37 tokens (   12.36 ms per token,    80.88 tokens per second)\n1.54.122.789 I slot print_timing: id  0 | task 1503 |        eval time =     414.57 ms /    11 tokens (   41.46 ms per token,    24.12 tokens per second)\n1.54.122.806 I slot print_timing: id  0 | task 1503 |       total time =     872.02 ms /    48 tokens\n1.54.122.823 I slot print_timing: id  0 | task 1503 |    graphs reused =       1085\n1.54.122.838 I slot print_timing: id  0 | task 1503 |   graph reallocs =          0    /     0        (same size) / (changed size)\n1.54.122.871 I slot      release: id  0 | task 1503 | stop processing: n_tokens = 47, truncated = 0\n1.54.128.581 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.114 (> 0.100 thold), f_keep = 0.085\n1.54.132.874 I slot launch_slot_: id  0 | task 1516 | processing task, is_child = 0\n1.54.983.335 I slot print_timing: id  0 | task 1516 | prompt eval time =     432.37 ms /    35 tokens (   12.35 ms per token,    80.95 tokens per second)\n1.54.983.364 I slot print_timing: id  0 | task 1516 |        eval time =     418.02 ms /    11 tokens (   41.80 ms per token,    23.92 tokens per second)\n1.54.983.365 I slot print_timing: id  0 | task 1516 |       total time =     850.39 ms /    46 tokens\n1.54.983.366 I slot print_timing: id  0 | task 1516 |    graphs reused =       1094\n1.54.983.366 I slot print_timing: id  0 | task 1516 |   graph reallocs =          0    /     0        (same size) / (changed size)\n1.54.983.410 I slot      release: id  0 | task 1516 | stop processing: n_tokens = 45, truncated = 0\n1.54.984.171 I srv    operator(): operator(): cleaning up before exit...\n",
+     "server_log_sha256": "1260eca131d650de259e3632ccad931d24bdf00e2f2bd51f4f4a80be3f826bff",
+     "server_log_lines_of_interest": [
+      "0.00.004.937 I srv    load_model: loading model '/tmp/exp142/experiments/models/Qwen3-ASR-0.6B-Q8_0.gguf'",
+      "0.01.116.151 W init_audio: audio input is in experimental stage and may have reduced quality:",
+      "0.01.116.279 I srv    load_model: loaded multimodal model, '/tmp/exp142/experiments/models/mmproj-Qwen3-ASR-0.6B-Q8_0.gguf'",
+      "0.01.271.917 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'"
+     ],
+     "rtf_cpu": 0.6051,
+     "rtf_wall": 0.3717,
+     "rtf_serve": 0.3671,
+     "prompt_ms_total": 60689.8,
+     "predicted_ms_total": 51378.3,
+     "rtf_engine": 0.3618,
+     "tokens_evaluated": [
+      42,
+      36,
+      69,
+      27,
+      44,
+      21,
+      33,
+      79,
+      43,
+      33,
+      44,
+      35,
+      68,
+      31,
+      35,
+      39,
+      121,
+      42,
+      64,
+      31,
+      54,
+      58,
+      42,
+      19,
+      61,
+      31,
+      32,
+      44,
+      83,
+      63,
+      64,
+      31,
+      63,
+      44,
+      21,
+      31,
+      56,
+      28,
+      25,
+      48,
+      34,
+      32,
+      36,
+      22,
+      42,
+      47,
+      54,
+      34,
+      67,
+      29,
+      73,
+      27,
+      45,
+      21,
+      24,
+      48,
+      40,
+      59,
+      47,
+      37,
+      31,
+      63,
+      31,
+      31,
+      80,
+      61,
+      48,
+      47,
+      28,
+      46,
+      42,
+      43,
+      62,
+      45,
+      52,
+      27,
+      38,
+      45,
+      46,
+      50,
+      41,
+      40,
+      82,
+      55,
+      41,
+      35,
+      27,
+      29,
+      27,
+      33,
+      36,
+      21,
+      44,
+      44,
+      23,
+      44,
+      45,
+      23,
+      37,
+      50,
+      31,
+      38,
+      36,
+      48,
+      54,
+      40,
+      37,
+      37,
+      35
+     ],
+     "tokens_predicted": [
+      11,
+      9,
+      21,
+      6,
+      13,
+      5,
+      9,
+      24,
+      13,
+      9,
+      12,
+      9,
+      25,
+      10,
+      11,
+      12,
+      43,
+      13,
+      21,
+      10,
+      17,
+      18,
+      14,
+      3,
+      13,
+      5,
+      5,
+      14,
+      30,
+      21,
+      19,
+      7,
+      16,
+      12,
+      4,
+      9,
+      21,
+      5,
+      7,
+      14,
+      8,
+      7,
+      9,
+      4,
+      13,
+      14,
+      17,
+      8,
+      21,
+      6,
+      22,
+      7,
+      16,
+      6,
+      6,
+      20,
+      10,
+      15,
+      11,
+      8,
+      10,
+      18,
+      7,
+      8,
+      17,
+      15,
+      17,
+      15,
+      5,
+      11,
+      12,
+      11,
+      19,
+      9,
+      15,
+      6,
+      10,
+      10,
+      12,
+      14,
+      10,
+      11,
+      22,
+      14,
+      10,
+      8,
+      6,
+      6,
+      7,
+      8,
+      8,
+      4,
+      14,
+      10,
+      5,
+      9,
+      14,
+      5,
+      12,
+      13,
+      10,
+      10,
+      9,
+      16,
+      17,
+      10,
+      12,
+      11,
+      11
+     ],
+     "truncated": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "stop_type": [
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos"
+     ],
+     "errors": [],
+     "text_sha256": "caceb06935b97db9b5074f8d385762083eca1c46c11fd5d42dd027844cfa8cc7",
+     "error_rates": {
+      "es-unicode": {
+       "substitutions": 36,
+       "deletions": 8,
+       "insertions": 7,
+       "reference_words": 736,
+       "wer": 0.0693,
+       "cer": 0.0227
+      },
+      "es-folded": {
+       "substitutions": 35,
+       "deletions": 8,
+       "insertions": 7,
+       "reference_words": 736,
+       "wer": 0.0679,
+       "cer": 0.0222
+      }
+     },
+     "transcript": "todas las tardes a la hora del té\nSe acordaban siempre del loro.\ny recordaban también cuánto le gustaba comer pan mojado en té con leche\nPobre Pedrito.\nNunca más lo verían porque había muerto.\nAhora bien.\nEn medio de esta felicidad.\nSucedió que una tarde de lluvia salió por fin el sol después de cinco días de temporal.\ny Pedrito se puso a volar gritando.\nQué lindo día, Lorito.\nle gustaba también burlarse de las gallinas\na las cuatro o cinco de la tarde\nQuería la hora en que tomaban el té en la casa. El oro entraba también en el comedor.\ny se subía por el mantel.\nA comer pan mojado en leche.\nTenía locura por el té con leche.\nvivieron en adelante muy contentos pero el loro no se olvidaba de lo que le había hecho el tigre y todas las tardes cuando entraban el comedor para tomar el té\nse acercaba siempre a la piel del tigre\ntendida delante de la estufa y lo invitaba a tomarte con leche\npero Pedrito no había muerto.\nsino que continuaba en su cueva sin dejarse ver por nadie\nporque sentía mucha vergüenza de verse pelado como un ratón\nDe noche bajaba a comer y subía en seguida.\nrica.\nPapa en casa repitió gritando cuanto podía.\nMás cerca.\nNo oigo.\nRespondió el tigre con su voz ronca.\ny volviendo a entrar en la casa para tomar la escopeta emprendió junto con Pedrito el viaje al Paraguay.\nConvinieron en que cuando Pedrito hubiera al tigre lo distraería charlando.\nPara que el hombre pudiera acercarse despacito con la escopeta.\ny así pasó el oro\npero entre tanto en el comedor todos extrañaban su ausencia\ndónde estará pedrito decían y llamaban\nPedrito.\nRica papa, Pedrito.\nTe con leche, Pedrito, pero Pedrito no se movía de su cueva.\nni respondía nada\nMudo y quieto.\ny aquí que de pronto vio brillar en el suelo\nA través de las ramas.\nDos luces verdes.\ncomo enormes bichos de luz\nQué será.\nSe dijo el loro: \"Rica, papa.\"\nEntonces vio que aquellas dos luces verdes.\neran los ojos de un tigre que estaba agachado.\nMirándolo fijamente.\npero pedrito estaba tan contento con el lindo día que no tuvo ningún miedo\nRica papa.\nPata pedrito y volaba lejos hasta que vio debajo de él muy abajo.\nEl río Paraná.\nque parecía una lejana y ancha cinta blanca.\nY siguió.\nSigue volando.\nHasta que se asentó por fin en un árbol a descansar.\nNo fueron golpes, dijo Sancho.\nsino que la peña tenía muchos picos y tropiezones\nY que cada uno había hecho su cardenal.\nEsta gentil moza pues.\nAyudó a la doncella.\ny las dos hicieron una muy mala cama a Don Quixote.\nEn un camaranchón.\nque en otros tiempos.\nDaba manifestos indicios que había servido de pajar muchos años.\nque a no mostrar que eran de lana por algunas roturas\nTiento en la dureza, se mejor antequillo.\ny dos sábanas hechas de cuero de adarga\ny una fraseada\ncuyos hilos si se quisieran contar\nNo se perdiera uno solo de las cuentas.\nTenía el ventero por mujer a una.\nNo de la condición que suelen tener las de semejante trato.\nporque naturalmente era caritativa\ny se dolía de las calamidades de sus prójimos.\ny también le dijo.\nHaga vuestra merced señora.\nde manera que queden algunas estopas\nQue no faltará quien las haya menester.\nque también me duelen a mí un poco los lomos\nDe esa manera respondió la ventera.\ntambién de viste voz de caer\ncomo al bisme y eviese la ventera tan acartonado aparte a Don Quixote\ndijo que aquello más parecía golpes que caída\nServía en la venta asimismo.\nUna moza asturiana.\nAncha de cara.\nllana de cogote\nDe nariz roja.\nDel un ojo tuerca\ny del otro no muy sana\ny así.\nAcudió luego a curar a Don Quixote.\nY hizo que una hija suya.\nTonseya.\nmuchacha y de muy buen parecer\nLa ayudase a curar a su huésped.\nEn el cual.\nTambién alojaba un arriero.\nque tenía su cama hecha un poco más allá\nde la de nuestro don Quijote.\nY aunque era de las enjalmas\nY mantas de sus machos.\nHacía mucha ventaja a la de Don Quixote.\nEn esta maldita cama se acostó Don Quijote.\ny luego la ventera y su hija\nle emplastaron de arriba abajo.\nAlumbrándoles maritornes.\nQue así se llamaba la Asturiana.",
+     "raw_first_output": "todas las tardes a la hora del té"
+    },
+    {
+     "repetition": 2,
+     "exit_code": 0,
+     "wall_s": 113.79,
+     "serve_s": 112.357,
+     "load_s": 1.292,
+     "max_rss_kib": 2901144,
+     "user_s": 171.325,
+     "sys_s": 14.492,
+     "foreign_cpu_s": -0.728,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.002,
+     "loadavg_before": [
+      "1.64",
+      "1.73",
+      "1.73"
+     ],
+     "loadavg_after": [
+      "1.55",
+      "1.70",
+      "1.72"
+     ],
+     "server_log_tail": "5.27 ms /    45 tokens\n1.47.139.647 I slot print_timing: id  0 | task 1429 |    graphs reused =       1029\n1.47.139.647 I slot print_timing: id  0 | task 1429 |   graph reallocs =          0    /     0        (same size) / (changed size)\n1.47.139.958 I slot      release: id  0 | task 1429 | stop processing: n_tokens = 44, truncated = 0\n1.47.147.144 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 44, t_last = 9698374563\n1.47.150.634 I slot launch_slot_: id  0 | task 1440 | processing task, is_child = 0\n1.48.469.454 I slot print_timing: id  0 | task 1440 | prompt eval time =     665.57 ms /    48 tokens (   13.87 ms per token,    72.12 tokens per second)\n1.48.469.467 I slot print_timing: id  0 | task 1440 |        eval time =     653.16 ms /    16 tokens (   43.54 ms per token,    22.97 tokens per second)\n1.48.469.469 I slot print_timing: id  0 | task 1440 |       total time =    1318.73 ms /    64 tokens\n1.48.469.470 I slot print_timing: id  0 | task 1440 |    graphs reused =       1043\n1.48.469.470 I slot print_timing: id  0 | task 1440 |   graph reallocs =          0    /     0        (same size) / (changed size)\n1.48.469.742 I slot      release: id  0 | task 1440 | stop processing: n_tokens = 63, truncated = 0\n1.48.480.181 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 63, t_last = 9699704351\n1.48.485.382 I slot launch_slot_: id  0 | task 1458 | processing task, is_child = 0\n1.49.917.510 I slot print_timing: id  0 | task 1458 | prompt eval time =     733.03 ms /    54 tokens (   13.57 ms per token,    73.67 tokens per second)\n1.49.917.529 I slot print_timing: id  0 | task 1458 |        eval time =     698.98 ms /    17 tokens (   43.69 ms per token,    22.89 tokens per second)\n1.49.917.531 I slot print_timing: id  0 | task 1458 |       total time =    1432.01 ms /    71 tokens\n1.49.917.532 I slot print_timing: id  0 | task 1458 |    graphs reused =       1058\n1.49.917.533 I slot print_timing: id  0 | task 1458 |   graph reallocs =          0    /     0        (same size) / (changed size)\n1.49.917.926 I slot      release: id  0 | task 1458 | stop processing: n_tokens = 70, truncated = 0\n1.49.926.239 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 70, t_last = 9701152534\n1.49.933.500 I slot launch_slot_: id  0 | task 1477 | processing task, is_child = 0\n1.50.860.107 I slot print_timing: id  0 | task 1477 | prompt eval time =     572.27 ms /    40 tokens (   14.31 ms per token,    69.90 tokens per second)\n1.50.860.122 I slot print_timing: id  0 | task 1477 |        eval time =     354.28 ms /    10 tokens (   39.36 ms per token,    25.40 tokens per second)\n1.50.860.123 I slot print_timing: id  0 | task 1477 |       total time =     926.56 ms /    50 tokens\n1.50.860.124 I slot print_timing: id  0 | task 1477 |    graphs reused =       1066\n1.50.860.125 I slot print_timing: id  0 | task 1477 |   graph reallocs =          0    /     0        (same size) / (changed size)\n1.50.860.145 I slot      release: id  0 | task 1477 | stop processing: n_tokens = 49, truncated = 0\n1.50.866.521 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.108 (> 0.100 thold), f_keep = 0.082\n1.50.871.861 I slot launch_slot_: id  0 | task 1489 | processing task, is_child = 0\n1.51.826.804 I slot print_timing: id  0 | task 1489 | prompt eval time =     485.23 ms /    37 tokens (   13.11 ms per token,    76.25 tokens per second)\n1.51.826.832 I slot print_timing: id  0 | task 1489 |        eval time =     469.65 ms /    12 tokens (   42.70 ms per token,    23.42 tokens per second)\n1.51.826.833 I slot print_timing: id  0 | task 1489 |       total time =     954.88 ms /    49 tokens\n1.51.826.834 I slot print_timing: id  0 | task 1489 |    graphs reused =       1076\n1.51.826.834 I slot print_timing: id  0 | task 1489 |   graph reallocs =          0    /     0        (same size) / (changed size)\n1.51.827.146 I slot      release: id  0 | task 1489 | stop processing: n_tokens = 48, truncated = 0\n1.51.832.912 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.108 (> 0.100 thold), f_keep = 0.083\n1.51.838.005 I slot launch_slot_: id  0 | task 1503 | processing task, is_child = 0\n1.52.724.372 I slot print_timing: id  0 | task 1503 | prompt eval time =     425.81 ms /    37 tokens (   11.51 ms per token,    86.89 tokens per second)\n1.52.724.398 I slot print_timing: id  0 | task 1503 |        eval time =     460.52 ms /    11 tokens (   46.05 ms per token,    21.71 tokens per second)\n1.52.724.399 I slot print_timing: id  0 | task 1503 |       total time =     886.33 ms /    48 tokens\n1.52.724.400 I slot print_timing: id  0 | task 1503 |    graphs reused =       1085\n1.52.724.400 I slot print_timing: id  0 | task 1503 |   graph reallocs =          0    /     0        (same size) / (changed size)\n1.52.724.422 I slot      release: id  0 | task 1503 | stop processing: n_tokens = 47, truncated = 0\n1.52.730.411 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.114 (> 0.100 thold), f_keep = 0.085\n1.52.746.104 I slot launch_slot_: id  0 | task 1516 | processing task, is_child = 0\n1.53.643.263 I slot print_timing: id  0 | task 1516 | prompt eval time =     420.15 ms /    35 tokens (   12.00 ms per token,    83.30 tokens per second)\n1.53.643.289 I slot print_timing: id  0 | task 1516 |        eval time =     476.96 ms /    11 tokens (   47.70 ms per token,    20.97 tokens per second)\n1.53.643.290 I slot print_timing: id  0 | task 1516 |       total time =     897.11 ms /    46 tokens\n1.53.643.291 I slot print_timing: id  0 | task 1516 |    graphs reused =       1094\n1.53.643.291 I slot print_timing: id  0 | task 1516 |   graph reallocs =          0    /     0        (same size) / (changed size)\n1.53.643.330 I slot      release: id  0 | task 1516 | stop processing: n_tokens = 45, truncated = 0\n1.53.644.277 I srv    operator(): operator(): cleaning up before exit...\n",
+     "server_log_sha256": "5c81b31d0ead490b5473991af26d003a20ea8da2a551b8f6fbe141750f0263dd",
+     "server_log_lines_of_interest": [
+      "0.00.005.389 I srv    load_model: loading model '/tmp/exp142/experiments/models/Qwen3-ASR-0.6B-Q8_0.gguf'",
+      "0.01.103.884 W init_audio: audio input is in experimental stage and may have reduced quality:",
+      "0.01.103.992 I srv    load_model: loaded multimodal model, '/tmp/exp142/experiments/models/mmproj-Qwen3-ASR-0.6B-Q8_0.gguf'",
+      "0.01.256.776 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'"
+     ],
+     "rtf_cpu": 0.5999,
+     "rtf_wall": 0.3673,
+     "rtf_serve": 0.3627,
+     "prompt_ms_total": 59876.1,
+     "predicted_ms_total": 50971.8,
+     "rtf_engine": 0.3579,
+     "tokens_evaluated": [
+      42,
+      36,
+      69,
+      27,
+      44,
+      21,
+      33,
+      79,
+      43,
+      33,
+      44,
+      35,
+      68,
+      31,
+      35,
+      39,
+      121,
+      42,
+      64,
+      31,
+      54,
+      58,
+      42,
+      19,
+      61,
+      31,
+      32,
+      44,
+      83,
+      63,
+      64,
+      31,
+      63,
+      44,
+      21,
+      31,
+      56,
+      28,
+      25,
+      48,
+      34,
+      32,
+      36,
+      22,
+      42,
+      47,
+      54,
+      34,
+      67,
+      29,
+      73,
+      27,
+      45,
+      21,
+      24,
+      48,
+      40,
+      59,
+      47,
+      37,
+      31,
+      63,
+      31,
+      31,
+      80,
+      61,
+      48,
+      47,
+      28,
+      46,
+      42,
+      43,
+      62,
+      45,
+      52,
+      27,
+      38,
+      45,
+      46,
+      50,
+      41,
+      40,
+      82,
+      55,
+      41,
+      35,
+      27,
+      29,
+      27,
+      33,
+      36,
+      21,
+      44,
+      44,
+      23,
+      44,
+      45,
+      23,
+      37,
+      50,
+      31,
+      38,
+      36,
+      48,
+      54,
+      40,
+      37,
+      37,
+      35
+     ],
+     "tokens_predicted": [
+      11,
+      9,
+      21,
+      6,
+      13,
+      5,
+      9,
+      24,
+      13,
+      9,
+      12,
+      9,
+      25,
+      10,
+      11,
+      12,
+      43,
+      13,
+      21,
+      10,
+      17,
+      18,
+      14,
+      3,
+      13,
+      5,
+      5,
+      14,
+      30,
+      21,
+      19,
+      7,
+      16,
+      12,
+      4,
+      9,
+      21,
+      5,
+      7,
+      14,
+      8,
+      7,
+      9,
+      4,
+      13,
+      14,
+      17,
+      8,
+      21,
+      6,
+      22,
+      7,
+      16,
+      6,
+      6,
+      20,
+      10,
+      15,
+      11,
+      8,
+      10,
+      18,
+      7,
+      8,
+      17,
+      15,
+      17,
+      15,
+      5,
+      11,
+      12,
+      11,
+      19,
+      9,
+      15,
+      6,
+      10,
+      10,
+      12,
+      14,
+      10,
+      11,
+      22,
+      14,
+      10,
+      8,
+      6,
+      6,
+      7,
+      8,
+      8,
+      4,
+      14,
+      10,
+      5,
+      9,
+      14,
+      5,
+      12,
+      13,
+      10,
+      10,
+      9,
+      16,
+      17,
+      10,
+      12,
+      11,
+      11
+     ],
+     "truncated": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "stop_type": [
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos"
+     ],
+     "errors": [],
+     "text_sha256": "caceb06935b97db9b5074f8d385762083eca1c46c11fd5d42dd027844cfa8cc7",
+     "error_rates": {
+      "es-unicode": {
+       "substitutions": 36,
+       "deletions": 8,
+       "insertions": 7,
+       "reference_words": 736,
+       "wer": 0.0693,
+       "cer": 0.0227
+      },
+      "es-folded": {
+       "substitutions": 35,
+       "deletions": 8,
+       "insertions": 7,
+       "reference_words": 736,
+       "wer": 0.0679,
+       "cer": 0.0222
+      }
+     },
+     "transcript": "todas las tardes a la hora del té\nSe acordaban siempre del loro.\ny recordaban también cuánto le gustaba comer pan mojado en té con leche\nPobre Pedrito.\nNunca más lo verían porque había muerto.\nAhora bien.\nEn medio de esta felicidad.\nSucedió que una tarde de lluvia salió por fin el sol después de cinco días de temporal.\ny Pedrito se puso a volar gritando.\nQué lindo día, Lorito.\nle gustaba también burlarse de las gallinas\na las cuatro o cinco de la tarde\nQuería la hora en que tomaban el té en la casa. El oro entraba también en el comedor.\ny se subía por el mantel.\nA comer pan mojado en leche.\nTenía locura por el té con leche.\nvivieron en adelante muy contentos pero el loro no se olvidaba de lo que le había hecho el tigre y todas las tardes cuando entraban el comedor para tomar el té\nse acercaba siempre a la piel del tigre\ntendida delante de la estufa y lo invitaba a tomarte con leche\npero Pedrito no había muerto.\nsino que continuaba en su cueva sin dejarse ver por nadie\nporque sentía mucha vergüenza de verse pelado como un ratón\nDe noche bajaba a comer y subía en seguida.\nrica.\nPapa en casa repitió gritando cuanto podía.\nMás cerca.\nNo oigo.\nRespondió el tigre con su voz ronca.\ny volviendo a entrar en la casa para tomar la escopeta emprendió junto con Pedrito el viaje al Paraguay.\nConvinieron en que cuando Pedrito hubiera al tigre lo distraería charlando.\nPara que el hombre pudiera acercarse despacito con la escopeta.\ny así pasó el oro\npero entre tanto en el comedor todos extrañaban su ausencia\ndónde estará pedrito decían y llamaban\nPedrito.\nRica papa, Pedrito.\nTe con leche, Pedrito, pero Pedrito no se movía de su cueva.\nni respondía nada\nMudo y quieto.\ny aquí que de pronto vio brillar en el suelo\nA través de las ramas.\nDos luces verdes.\ncomo enormes bichos de luz\nQué será.\nSe dijo el loro: \"Rica, papa.\"\nEntonces vio que aquellas dos luces verdes.\neran los ojos de un tigre que estaba agachado.\nMirándolo fijamente.\npero pedrito estaba tan contento con el lindo día que no tuvo ningún miedo\nRica papa.\nPata pedrito y volaba lejos hasta que vio debajo de él muy abajo.\nEl río Paraná.\nque parecía una lejana y ancha cinta blanca.\nY siguió.\nSigue volando.\nHasta que se asentó por fin en un árbol a descansar.\nNo fueron golpes, dijo Sancho.\nsino que la peña tenía muchos picos y tropiezones\nY que cada uno había hecho su cardenal.\nEsta gentil moza pues.\nAyudó a la doncella.\ny las dos hicieron una muy mala cama a Don Quixote.\nEn un camaranchón.\nque en otros tiempos.\nDaba manifestos indicios que había servido de pajar muchos años.\nque a no mostrar que eran de lana por algunas roturas\nTiento en la dureza, se mejor antequillo.\ny dos sábanas hechas de cuero de adarga\ny una fraseada\ncuyos hilos si se quisieran contar\nNo se perdiera uno solo de las cuentas.\nTenía el ventero por mujer a una.\nNo de la condición que suelen tener las de semejante trato.\nporque naturalmente era caritativa\ny se dolía de las calamidades de sus prójimos.\ny también le dijo.\nHaga vuestra merced señora.\nde manera que queden algunas estopas\nQue no faltará quien las haya menester.\nque también me duelen a mí un poco los lomos\nDe esa manera respondió la ventera.\ntambién de viste voz de caer\ncomo al bisme y eviese la ventera tan acartonado aparte a Don Quixote\ndijo que aquello más parecía golpes que caída\nServía en la venta asimismo.\nUna moza asturiana.\nAncha de cara.\nllana de cogote\nDe nariz roja.\nDel un ojo tuerca\ny del otro no muy sana\ny así.\nAcudió luego a curar a Don Quixote.\nY hizo que una hija suya.\nTonseya.\nmuchacha y de muy buen parecer\nLa ayudase a curar a su huésped.\nEn el cual.\nTambién alojaba un arriero.\nque tenía su cama hecha un poco más allá\nde la de nuestro don Quijote.\nY aunque era de las enjalmas\nY mantas de sus machos.\nHacía mucha ventaja a la de Don Quixote.\nEn esta maldita cama se acostó Don Quijote.\ny luego la ventera y su hija\nle emplastaron de arriba abajo.\nAlumbrándoles maritornes.\nQue así se llamaba la Asturiana.",
+     "raw_first_output": "todas las tardes a la hora del té"
+    },
+    {
+     "repetition": 3,
+     "exit_code": 0,
+     "wall_s": 120.19,
+     "serve_s": 118.595,
+     "load_s": 1.394,
+     "max_rss_kib": 2902176,
+     "user_s": 179.223,
+     "sys_s": 16.597,
+     "foreign_cpu_s": -1.769,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.005,
+     "loadavg_before": [
+      "1.50",
+      "1.68",
+      "1.72"
+     ],
+     "loadavg_after": [
+      "1.71",
+      "1.70",
+      "1.72"
+     ],
+     "server_log_tail": "2.73 ms /    45 tokens\n1.53.239.697 I slot print_timing: id  0 | task 1429 |    graphs reused =       1029\n1.53.239.715 I slot print_timing: id  0 | task 1429 |   graph reallocs =          0    /     0        (same size) / (changed size)\n1.53.240.111 I slot      release: id  0 | task 1429 | stop processing: n_tokens = 44, truncated = 0\n1.53.247.673 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 44, t_last = 9825580260\n1.53.264.810 I slot launch_slot_: id  0 | task 1440 | processing task, is_child = 0\n1.54.571.261 I slot print_timing: id  0 | task 1440 | prompt eval time =     656.78 ms /    48 tokens (   13.68 ms per token,    73.08 tokens per second)\n1.54.571.337 I slot print_timing: id  0 | task 1440 |        eval time =     649.59 ms /    16 tokens (   43.31 ms per token,    23.09 tokens per second)\n1.54.571.357 I slot print_timing: id  0 | task 1440 |       total time =    1306.37 ms /    64 tokens\n1.54.571.377 I slot print_timing: id  0 | task 1440 |    graphs reused =       1043\n1.54.571.396 I slot print_timing: id  0 | task 1440 |   graph reallocs =          0    /     0        (same size) / (changed size)\n1.54.571.805 I slot      release: id  0 | task 1440 | stop processing: n_tokens = 63, truncated = 0\n1.54.582.871 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 63, t_last = 9826911947\n1.54.594.923 I slot launch_slot_: id  0 | task 1458 | processing task, is_child = 0\n1.56.093.975 I slot print_timing: id  0 | task 1458 | prompt eval time =     815.58 ms /    54 tokens (   15.10 ms per token,    66.21 tokens per second)\n1.56.094.008 I slot print_timing: id  0 | task 1458 |        eval time =     683.39 ms /    17 tokens (   42.71 ms per token,    23.41 tokens per second)\n1.56.094.009 I slot print_timing: id  0 | task 1458 |       total time =    1498.97 ms /    71 tokens\n1.56.094.010 I slot print_timing: id  0 | task 1458 |    graphs reused =       1058\n1.56.094.010 I slot print_timing: id  0 | task 1458 |   graph reallocs =          0    /     0        (same size) / (changed size)\n1.56.094.292 I slot      release: id  0 | task 1458 | stop processing: n_tokens = 70, truncated = 0\n1.56.100.709 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 70, t_last = 9828434417\n1.56.121.684 I slot launch_slot_: id  0 | task 1477 | processing task, is_child = 0\n1.57.078.651 I slot print_timing: id  0 | task 1477 | prompt eval time =     529.89 ms /    40 tokens (   13.25 ms per token,    75.49 tokens per second)\n1.57.078.673 I slot print_timing: id  0 | task 1477 |        eval time =     427.02 ms /    10 tokens (   47.45 ms per token,    21.08 tokens per second)\n1.57.078.674 I slot print_timing: id  0 | task 1477 |       total time =     956.92 ms /    50 tokens\n1.57.078.675 I slot print_timing: id  0 | task 1477 |    graphs reused =       1066\n1.57.078.676 I slot print_timing: id  0 | task 1477 |   graph reallocs =          0    /     0        (same size) / (changed size)\n1.57.078.703 I slot      release: id  0 | task 1477 | stop processing: n_tokens = 49, truncated = 0\n1.57.085.958 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.108 (> 0.100 thold), f_keep = 0.082\n1.57.097.652 I slot launch_slot_: id  0 | task 1489 | processing task, is_child = 0\n1.58.020.940 I slot print_timing: id  0 | task 1489 | prompt eval time =     437.57 ms /    37 tokens (   11.83 ms per token,    84.56 tokens per second)\n1.58.020.964 I slot print_timing: id  0 | task 1489 |        eval time =     485.66 ms /    12 tokens (   44.15 ms per token,    22.65 tokens per second)\n1.58.020.964 I slot print_timing: id  0 | task 1489 |       total time =     923.24 ms /    49 tokens\n1.58.020.965 I slot print_timing: id  0 | task 1489 |    graphs reused =       1076\n1.58.020.966 I slot print_timing: id  0 | task 1489 |   graph reallocs =          0    /     0        (same size) / (changed size)\n1.58.021.266 I slot      release: id  0 | task 1489 | stop processing: n_tokens = 48, truncated = 0\n1.58.027.388 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.108 (> 0.100 thold), f_keep = 0.083\n1.58.042.850 I slot launch_slot_: id  0 | task 1503 | processing task, is_child = 0\n1.58.985.933 I slot print_timing: id  0 | task 1503 | prompt eval time =     440.50 ms /    37 tokens (   11.91 ms per token,    84.00 tokens per second)\n1.58.985.962 I slot print_timing: id  0 | task 1503 |        eval time =     502.53 ms /    11 tokens (   50.25 ms per token,    19.90 tokens per second)\n1.58.985.963 I slot print_timing: id  0 | task 1503 |       total time =     943.03 ms /    48 tokens\n1.58.985.964 I slot print_timing: id  0 | task 1503 |    graphs reused =       1085\n1.58.985.965 I slot print_timing: id  0 | task 1503 |   graph reallocs =          0    /     0        (same size) / (changed size)\n1.58.985.987 I slot      release: id  0 | task 1503 | stop processing: n_tokens = 47, truncated = 0\n1.58.994.078 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.114 (> 0.100 thold), f_keep = 0.085\n1.59.014.151 I slot launch_slot_: id  0 | task 1516 | processing task, is_child = 0\n1.59.980.892 I slot print_timing: id  0 | task 1516 | prompt eval time =     529.23 ms /    35 tokens (   15.12 ms per token,    66.13 tokens per second)\n1.59.980.920 I slot print_timing: id  0 | task 1516 |        eval time =     437.45 ms /    11 tokens (   43.75 ms per token,    22.86 tokens per second)\n1.59.980.921 I slot print_timing: id  0 | task 1516 |       total time =     966.68 ms /    46 tokens\n1.59.980.922 I slot print_timing: id  0 | task 1516 |    graphs reused =       1094\n1.59.980.922 I slot print_timing: id  0 | task 1516 |   graph reallocs =          0    /     0        (same size) / (changed size)\n1.59.980.952 I slot      release: id  0 | task 1516 | stop processing: n_tokens = 45, truncated = 0\n1.59.982.079 I srv    operator(): operator(): cleaning up before exit...\n",
+     "server_log_sha256": "06070c92307d2d24af908181b44492af67c6e5c3797c8d643b085a5a30ce666a",
+     "server_log_lines_of_interest": [
+      "0.00.006.838 I srv    load_model: loading model '/tmp/exp142/experiments/models/Qwen3-ASR-0.6B-Q8_0.gguf'",
+      "0.01.193.467 W init_audio: audio input is in experimental stage and may have reduced quality:",
+      "0.01.193.627 I srv    load_model: loaded multimodal model, '/tmp/exp142/experiments/models/mmproj-Qwen3-ASR-0.6B-Q8_0.gguf'",
+      "0.01.352.008 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'"
+     ],
+     "rtf_cpu": 0.6322,
+     "rtf_wall": 0.388,
+     "rtf_serve": 0.3829,
+     "prompt_ms_total": 63598.3,
+     "predicted_ms_total": 53262.9,
+     "rtf_engine": 0.3773,
+     "tokens_evaluated": [
+      42,
+      36,
+      69,
+      27,
+      44,
+      21,
+      33,
+      79,
+      43,
+      33,
+      44,
+      35,
+      68,
+      31,
+      35,
+      39,
+      121,
+      42,
+      64,
+      31,
+      54,
+      58,
+      42,
+      19,
+      61,
+      31,
+      32,
+      44,
+      83,
+      63,
+      64,
+      31,
+      63,
+      44,
+      21,
+      31,
+      56,
+      28,
+      25,
+      48,
+      34,
+      32,
+      36,
+      22,
+      42,
+      47,
+      54,
+      34,
+      67,
+      29,
+      73,
+      27,
+      45,
+      21,
+      24,
+      48,
+      40,
+      59,
+      47,
+      37,
+      31,
+      63,
+      31,
+      31,
+      80,
+      61,
+      48,
+      47,
+      28,
+      46,
+      42,
+      43,
+      62,
+      45,
+      52,
+      27,
+      38,
+      45,
+      46,
+      50,
+      41,
+      40,
+      82,
+      55,
+      41,
+      35,
+      27,
+      29,
+      27,
+      33,
+      36,
+      21,
+      44,
+      44,
+      23,
+      44,
+      45,
+      23,
+      37,
+      50,
+      31,
+      38,
+      36,
+      48,
+      54,
+      40,
+      37,
+      37,
+      35
+     ],
+     "tokens_predicted": [
+      11,
+      9,
+      21,
+      6,
+      13,
+      5,
+      9,
+      24,
+      13,
+      9,
+      12,
+      9,
+      25,
+      10,
+      11,
+      12,
+      43,
+      13,
+      21,
+      10,
+      17,
+      18,
+      14,
+      3,
+      13,
+      5,
+      5,
+      14,
+      30,
+      21,
+      19,
+      7,
+      16,
+      12,
+      4,
+      9,
+      21,
+      5,
+      7,
+      14,
+      8,
+      7,
+      9,
+      4,
+      13,
+      14,
+      17,
+      8,
+      21,
+      6,
+      22,
+      7,
+      16,
+      6,
+      6,
+      20,
+      10,
+      15,
+      11,
+      8,
+      10,
+      18,
+      7,
+      8,
+      17,
+      15,
+      17,
+      15,
+      5,
+      11,
+      12,
+      11,
+      19,
+      9,
+      15,
+      6,
+      10,
+      10,
+      12,
+      14,
+      10,
+      11,
+      22,
+      14,
+      10,
+      8,
+      6,
+      6,
+      7,
+      8,
+      8,
+      4,
+      14,
+      10,
+      5,
+      9,
+      14,
+      5,
+      12,
+      13,
+      10,
+      10,
+      9,
+      16,
+      17,
+      10,
+      12,
+      11,
+      11
+     ],
+     "truncated": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "stop_type": [
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos",
+      "eos"
+     ],
+     "errors": [],
+     "text_sha256": "caceb06935b97db9b5074f8d385762083eca1c46c11fd5d42dd027844cfa8cc7",
+     "error_rates": {
+      "es-unicode": {
+       "substitutions": 36,
+       "deletions": 8,
+       "insertions": 7,
+       "reference_words": 736,
+       "wer": 0.0693,
+       "cer": 0.0227
+      },
+      "es-folded": {
+       "substitutions": 35,
+       "deletions": 8,
+       "insertions": 7,
+       "reference_words": 736,
+       "wer": 0.0679,
+       "cer": 0.0222
+      }
+     },
+     "transcript": "todas las tardes a la hora del té\nSe acordaban siempre del loro.\ny recordaban también cuánto le gustaba comer pan mojado en té con leche\nPobre Pedrito.\nNunca más lo verían porque había muerto.\nAhora bien.\nEn medio de esta felicidad.\nSucedió que una tarde de lluvia salió por fin el sol después de cinco días de temporal.\ny Pedrito se puso a volar gritando.\nQué lindo día, Lorito.\nle gustaba también burlarse de las gallinas\na las cuatro o cinco de la tarde\nQuería la hora en que tomaban el té en la casa. El oro entraba también en el comedor.\ny se subía por el mantel.\nA comer pan mojado en leche.\nTenía locura por el té con leche.\nvivieron en adelante muy contentos pero el loro no se olvidaba de lo que le había hecho el tigre y todas las tardes cuando entraban el comedor para tomar el té\nse acercaba siempre a la piel del tigre\ntendida delante de la estufa y lo invitaba a tomarte con leche\npero Pedrito no había muerto.\nsino que continuaba en su cueva sin dejarse ver por nadie\nporque sentía mucha vergüenza de verse pelado como un ratón\nDe noche bajaba a comer y subía en seguida.\nrica.\nPapa en casa repitió gritando cuanto podía.\nMás cerca.\nNo oigo.\nRespondió el tigre con su voz ronca.\ny volviendo a entrar en la casa para tomar la escopeta emprendió junto con Pedrito el viaje al Paraguay.\nConvinieron en que cuando Pedrito hubiera al tigre lo distraería charlando.\nPara que el hombre pudiera acercarse despacito con la escopeta.\ny así pasó el oro\npero entre tanto en el comedor todos extrañaban su ausencia\ndónde estará pedrito decían y llamaban\nPedrito.\nRica papa, Pedrito.\nTe con leche, Pedrito, pero Pedrito no se movía de su cueva.\nni respondía nada\nMudo y quieto.\ny aquí que de pronto vio brillar en el suelo\nA través de las ramas.\nDos luces verdes.\ncomo enormes bichos de luz\nQué será.\nSe dijo el loro: \"Rica, papa.\"\nEntonces vio que aquellas dos luces verdes.\neran los ojos de un tigre que estaba agachado.\nMirándolo fijamente.\npero pedrito estaba tan contento con el lindo día que no tuvo ningún miedo\nRica papa.\nPata pedrito y volaba lejos hasta que vio debajo de él muy abajo.\nEl río Paraná.\nque parecía una lejana y ancha cinta blanca.\nY siguió.\nSigue volando.\nHasta que se asentó por fin en un árbol a descansar.\nNo fueron golpes, dijo Sancho.\nsino que la peña tenía muchos picos y tropiezones\nY que cada uno había hecho su cardenal.\nEsta gentil moza pues.\nAyudó a la doncella.\ny las dos hicieron una muy mala cama a Don Quixote.\nEn un camaranchón.\nque en otros tiempos.\nDaba manifestos indicios que había servido de pajar muchos años.\nque a no mostrar que eran de lana por algunas roturas\nTiento en la dureza, se mejor antequillo.\ny dos sábanas hechas de cuero de adarga\ny una fraseada\ncuyos hilos si se quisieran contar\nNo se perdiera uno solo de las cuentas.\nTenía el ventero por mujer a una.\nNo de la condición que suelen tener las de semejante trato.\nporque naturalmente era caritativa\ny se dolía de las calamidades de sus prójimos.\ny también le dijo.\nHaga vuestra merced señora.\nde manera que queden algunas estopas\nQue no faltará quien las haya menester.\nque también me duelen a mí un poco los lomos\nDe esa manera respondió la ventera.\ntambién de viste voz de caer\ncomo al bisme y eviese la ventera tan acartonado aparte a Don Quixote\ndijo que aquello más parecía golpes que caída\nServía en la venta asimismo.\nUna moza asturiana.\nAncha de cara.\nllana de cogote\nDe nariz roja.\nDel un ojo tuerca\ny del otro no muy sana\ny así.\nAcudió luego a curar a Don Quixote.\nY hizo que una hija suya.\nTonseya.\nmuchacha y de muy buen parecer\nLa ayudase a curar a su huésped.\nEn el cual.\nTambién alojaba un arriero.\nque tenía su cama hecha un poco más allá\nde la de nuestro don Quijote.\nY aunque era de las enjalmas\nY mantas de sus machos.\nHacía mucha ventaja a la de Don Quixote.\nEn esta maldita cama se acostó Don Quijote.\ny luego la ventera y su hija\nle emplastaron de arriba abajo.\nAlumbrándoles maritornes.\nQue así se llamaba la Asturiana.",
+     "raw_first_output": "todas las tardes a la hora del té"
+    }
+   ],
+   "vad": {
+    "settings": {
+     "threshold": 0.5,
+     "min_silence_s": 0.25,
+     "min_speech_s": 0.25,
+     "max_speech_s": 15
+    },
+    "vad_wall_s": 2.168,
+    "vad_cpu_s": 1.965,
+    "speech_s": 252.224,
+    "vad_model_sha256": "a35ebf52fd3ce5f1469b2a36158dba761bc47b973ea3382b3186ca15b1f5af28"
+   }
+  }
+ ]
+}

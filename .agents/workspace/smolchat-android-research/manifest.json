@@ -1,0 +1,245 @@
+{
+  "activity": "smolchat-android-research",
+  "kind": "research",
+  "title": "SmolChat-Android: lector GGUF, variantes de CPU y ciclo de vida nativo",
+  "objective": "Conservar el arnés propio y los registros de los experimentos aislados (lector GGUF con GGUF sintéticos, getContextSizeUsed sin modelo, plantilla con emoji) del análisis de SmolChat-Android.",
+  "git": {
+    "recovery": {
+      "base_branch": "process/agent-development-reconciliation",
+      "base_commit": "b76c634",
+      "branch": "ws/knowledge-recovery",
+      "worktree": "/tmp/w143-recovery"
+    },
+    "origin": {
+      "research_branch": "research/model-resources-and-native-integration",
+      "front": "ws/smolchat-native",
+      "front_merge": "144b358"
+    },
+    "origin_commits_in_history": {
+      "144b358": true
+    }
+  },
+  "scope": {
+    "write_scope": [
+      ".agents/workspace/smolchat-android-research/**"
+    ]
+  },
+  "provenance": {
+    "instruction": "1.4.2",
+    "sections": [
+      "58-74",
+      "88-90"
+    ],
+    "agent": "smolchat-native",
+    "execution": "RUN-1.4.2",
+    "recovered_by": "knowledge-recovery (RUN-1.4.3, instrucción 1.4.3 §14-§21, §27-§32, §205)",
+    "recovered_on": "2026-11-30"
+  },
+  "references": [
+    {
+      "kind": "subject",
+      "name": "SmolChat-Android",
+      "url": "https://github.com/shubham0204/SmolChat-Android",
+      "revision": "af1ad0a686a4fea8bd4d0f7bc05995a11c219fd3",
+      "note": "submódulos llama.cpp 0ec4027 y cpu_features 4539c9b (identidades completas en la autoridad)"
+    }
+  ],
+  "dependencies": [
+    "JDK",
+    "GCC/CMake del anfitrión",
+    "copia de smollm/src/main/cpp del sujeto y sus submódulos (no se versionan)"
+  ],
+  "experimental_conditions": "Anfitrión x86_64; sin SDK ni NDK de Android; stubs de log de Android hacia stderr.",
+  "artifacts": [
+    {
+      "path": "scripts/make_gguf.py",
+      "role": "script",
+      "origin": "/tmp/exp142/smolchat/scripts/make_gguf.py",
+      "sha256": "09b6d1a5bba5717aac220a9811bb51742ec2d5ff8b19a5ec32bc94f1e67807fa",
+      "size_bytes": 1946,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "scripts/harness/io/shubham0204/smollm/GGUFReader.java",
+      "role": "script",
+      "origin": "/tmp/exp142/smolchat/java/io/shubham0204/smollm/GGUFReader.java",
+      "sha256": "4520592809bf1f4cc45c1e5fd3eeadd111a4d19a62257e3f5f2ebfac0c7e7e50",
+      "size_bytes": 1240,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "scripts/harness/io/shubham0204/smollm/SmolLM.java",
+      "role": "script",
+      "origin": "/tmp/exp142/smolchat/java/io/shubham0204/smollm/SmolLM.java",
+      "sha256": "247877d67401a6f615a7f8fa314a906a66f05acfbf73f93d8866dce7084602c1",
+      "size_bytes": 693,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "scripts/harness/stubs/include/android/log.h",
+      "role": "script",
+      "origin": "/tmp/exp142/smolchat/stubs/include/android/log.h",
+      "sha256": "6b616029eb30143d1ac0f52acdca99ef60424c79a623420f3c9543da94d8fb5d",
+      "size_bytes": 331,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/run-gguf.log",
+      "role": "result",
+      "origin": "/tmp/exp142/smolchat/run-gguf.log",
+      "sha256": "a91ccb5f2e5696b56081ea2ab586eafdd91acfb5843aa56b2073e80d45ed30a4",
+      "size_bytes": 4427,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/run-smollm.log",
+      "role": "result",
+      "origin": "/tmp/exp142/smolchat/run-smollm.log",
+      "sha256": "49e8dcead405c5656596cf8dfd5f6f3b983f13f775670ae64e3af1cf20f41704",
+      "size_bytes": 690,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/run-emoji.log",
+      "role": "result",
+      "origin": "/tmp/exp142/smolchat/run-emoji.log",
+      "sha256": "00aae37707fd97dd93f17053f6029ab727dff50ee3187cd1c0494d8dd8c30976",
+      "size_bytes": 110,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/smolchat-native-agent.md",
+      "role": "finding",
+      "origin": "/tmp/ctx142/findings/smolchat-native.md",
+      "sha256": "6aaf80b34a648ac8a689f8bdf5c62cb7419772e8b9590c7cc5750e459851e808",
+      "size_bytes": 29855,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    }
+  ],
+  "not_preserved": [
+    {
+      "origin": "/tmp/exp142/smolchat/data",
+      "disposition": "DISCARDED",
+      "destination": "scripts/make_gguf.py",
+      "justification": "GGUF sintéticos regenerables",
+      "verification": "-",
+      "files": 6,
+      "size_bytes": 811
+    },
+    {
+      "origin": "/tmp/exp142/smolchat/build-host-x86_64",
+      "disposition": "DISCARDED",
+      "destination": "-",
+      "justification": "Compilación de código de terceros, reconstruible",
+      "verification": "-",
+      "files": 230,
+      "size_bytes": 76893232
+    },
+    {
+      "origin": "/tmp/exp142/smolchat/build-arm64-sim",
+      "disposition": "DISCARDED",
+      "destination": "doc/knowledge-base/research/smolchat-android-analysis.rst §9",
+      "justification": "Configuración CMake reconstruible; la conclusión sobre -march está en la autoridad",
+      "verification": "-",
+      "files": 55,
+      "size_bytes": 903707
+    },
+    {
+      "origin": "/tmp/exp142/smolchat/hs_err_13642.log",
+      "disposition": "DISCARDED",
+      "destination": "results/run-smollm.log",
+      "justification": "Volcado de la JVM con el entorno del proceso; el fallo está resumido en el registro conservado",
+      "verification": "Inspeccionado",
+      "sha256": "99bb4870f772118fb8c2badf443913d44eb1ea718fcb6329335fc05699085d7b",
+      "size_bytes": 60689
+    },
+    {
+      "origin": "/tmp/exp142/smolchat/hs_err_null_14038.log",
+      "disposition": "DISCARDED",
+      "destination": "results/run-smollm.log",
+      "justification": "Volcado de la JVM con el entorno del proceso",
+      "verification": "Inspeccionado",
+      "sha256": "34e448ac21cd3d98e50a6ce8695b567060b5de34f8001ce46137f00af2722fb3",
+      "size_bytes": 65022
+    },
+    {
+      "origin": "/tmp/exp142/smolchat/configure.log, configure-host.log, build-host.log",
+      "disposition": "DISCARDED",
+      "destination": "-",
+      "justification": "Registros de configuración y construcción de código de terceros",
+      "verification": "-"
+    },
+    {
+      "origin": "/tmp/exp142/smolchat/stubs/lib",
+      "disposition": "DISCARDED",
+      "destination": "-",
+      "justification": "Bibliotecas vacías (sin símbolos dinámicos definidos) para enlazar sin Android; reconstruibles",
+      "verification": "Ejecutado (nm -D)",
+      "files": 3,
+      "size_bytes": 44880
+    },
+    {
+      "origin": "/tmp/exp142/smolchat/java/classes",
+      "disposition": "DISCARDED",
+      "destination": "scripts/harness",
+      "justification": "Clases compiladas del arnés conservado",
+      "verification": "-",
+      "files": 2,
+      "size_bytes": 3450
+    },
+    {
+      "origin": "/tmp/exp142/smolchat/tree",
+      "disposition": "DISCARDED",
+      "destination": "references (SmolChat-Android)",
+      "justification": "Copia de código de terceros y enlaces simbólicos a clones",
+      "verification": "-",
+      "files": 6,
+      "size_bytes": 31269
+    },
+    {
+      "origin": "/tmp/ctx142/smolchat-csv-row.txt",
+      "disposition": "INTEGRATED",
+      "destination": "doc/engineering/document-disposition.csv",
+      "justification": "Fila idéntica en la autoridad",
+      "verification": "Ejecutado (comparación CSV)",
+      "sha256": "d3ad1aca06a493ba7ba4cdf149f1aa6995a30dc705f5a955d1ae433ee0cc9dc8",
+      "size_bytes": 1039
+    }
+  ],
+  "evidence": [],
+  "target_authorities": [
+    "doc/knowledge-base/research/smolchat-android-analysis.rst",
+    "doc/knowledge-base/research/model-residency-and-memory-analysis.rst"
+  ],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "branch": "ws/knowledge-recovery",
+    "commit": null,
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+  },
+  "reproduction": [
+    "Generar los GGUF sintéticos con `make_gguf.py`, compilar libggufreader y libsmollm del sujeto para el anfitrión con el stub `scripts/harness/stubs/include/android/log.h`, compilar las clases Java del arnés y ejecutar `java -cp … io.shubham0204.smollm.GGUFReader <lib> <gguf>`; comparar con results/run-*.log."
+  ],
+  "limitations": [
+    "La orden exacta de compilación del anfitrión no se conservó como guion (solo los registros de configuración y construcción, no versionados); el procedimiento está descrito en la autoridad (§ «Experimentos ejecutados»).",
+    "Los registros hs_err de la JVM no se conservan (incluyen el entorno del proceso); el fallo SIGSEGV está en results/run-smollm.log."
+  ],
+  "recovery": "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
+  "disposition": "PRESERVED_AS_EVIDENCE"
+}

@@ -1,0 +1,210 @@
+{
+ "experiment": {
+  "id": "asr-cpu-comparison",
+  "nature": "isolated research experiment (ehangor 1.4.2, sections 100-105); not product code, not a product dependency",
+  "question": "Under one fixed CPU environment, how do whisper.cpp (English-only and multilingual), Moonshine (native runtime and sherpa-onnx), Zipformer and Parakeet compare in error rate, memory, CPU cost and load time on short English and Spanish read speech, does the 1.4.1 whisper.cpp result reproduce, and what changes when a long file is decoded whole or split with VAD?",
+  "verdict_rule": "No acceptance criteria are approved (D141-07 pending), so no combination can be QUALIFIED; a combination that ran 3/3 with output is EXECUTABLE_NOT_QUALIFIED; a combination whose output is unusable without any error is reported as an observed failure mode, not as INCOMPATIBLE (the model is fine when the audio is segmented).",
+  "contention": "The VM was shared with other agents running builds and documentation checks. Each repetition records foreign_cpu_s (system busy CPU minus the child's CPU). Error rates, transcripts and peak RSS are not affected by contention; wall-clock RTF and load times of contaminated repetitions are not representative; rtf_cpu ((user+sys)/duration) is the contention-robust cost indicator (still affected by shared caches and hyper-threads). A timing-only re-run was attempted and aborted because contention persisted (runs/timing-aborted.log, outside Git)."
+ },
+ "environment": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz, 2 vCPU, AVX2/AVX-512/AVX-VNNI/AMX (whisper.cpp system_info)",
+  "memory_total_mib": 8023,
+  "swap": "none",
+  "os": "Ubuntu 24.04.5 LTS, kernel 6.18.44",
+  "python": "3.13.18 (uv venv)",
+  "ffmpeg": "6.1.1-3ubuntu5 (audio conversion only)",
+  "omp_wait_policy": "PASSIVE for every child process"
+ },
+ "provenance": {
+  "scripts": {
+   "prepare_spanish_audio.py": {
+    "path": "/tmp/exp142/speech/scripts/prepare_spanish_audio.py",
+    "sha256": "f02fd89c237173a0cdfbc58436598fd6e5add5d1a3b5d2d3dd9008bdec19cdc9"
+   },
+   "prepare_long_spanish.py": {
+    "path": "/tmp/exp142/speech/scripts/prepare_long_spanish.py",
+    "sha256": "e93a1583046dbb3ab54c2ad6ee98fcb4ce6f8027de8beb3954e3354b9b1f8e65"
+   },
+   "asr_worker.py": {
+    "path": "/tmp/exp142/speech/scripts/asr_worker.py",
+    "sha256": "071f627ed0855af80b116fd50b62dd30ba30fce06a97fbff0367f541c08fe6c9"
+   },
+   "run_asr_campaign.py": {
+    "path": "/tmp/exp142/speech/scripts/run_asr_campaign.py",
+    "sha256": "fcbe01403565d81816679a542a951d05def563d7025e4f473a07bf62ab5e973a"
+   },
+   "finalize_campaign.py": {
+    "path": "/tmp/exp142/speech/scripts/finalize_campaign.py",
+    "sha256": "5dfe73ff99401b117bbbbe74cbe84404f04307e4a31c5a1efffaa75f08806d1d"
+   },
+   "campaign.json": {
+    "path": "/tmp/exp142/speech/campaign.json",
+    "sha256": "19e7d9a3f4f8ea0e9fe37f2feb2cec4c16f62b3c592e114ba72dc9a249debc35"
+   }
+  },
+  "runtimes": {
+   "whisper.cpp": {
+    "commit": "79b11911d9d38c4be2fc7dc8b4efeff3324c090f",
+    "binary": "/tmp/ref141/qual-exp/whisper-build/bin/whisper-cli",
+    "binary_sha256": "e0b7151559a847df88c7ede14da98e0cf43ae632b51787a473bbc088cf43872b",
+    "build": "the 1.4.1 build (Release, GGML_NATIVE=ON, BUILD_SHARED_LIBS=OFF; dynamic PIE)",
+    "license": "MIT",
+    "command": "whisper-cli -m <model> -f <wav> -l <en|es> -t 2 -otxt -oj -of <tmp> (beam 5, best-of 5, flash attention default)"
+   },
+   "moonshine-voice": {
+    "version": "0.1.6",
+    "wheel": "moonshine_voice-0.1.6-py3-none-manylinux_2_34_x86_64.whl",
+    "wheel_sha256": "04e438f393af3f963ac7988204f379d04a9c8949801595cab4bd68a7ceedf6c7",
+    "source_repository": "https://github.com/moonshine-ai/moonshine",
+    "source_commit_inspected": "d8d8fa29d05ca67441a7719e70099f9f48917a93",
+    "license": "MIT",
+    "api": "Transcriber(model_dir, ModelArch, options={return_audio_data:false}).transcribe_without_streaming(samples, 16000)"
+   },
+   "sherpa-onnx": {
+    "version": "2.0.3",
+    "wheels": {
+     "sherpa_onnx-2.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": "fd9ae354b544781399efb3302d5a822627b8be3971ea7671198af490dbb38408",
+     "sherpa_onnx_core-2.0.3-py3-none-manylinux2014_x86_64.whl": "3c4e54ed9ac03ef8cc9b7340dc18a1203017bdd0e4ecc9923562560006d881e0"
+    },
+    "license": "Apache-2.0",
+    "api": "OfflineRecognizer.from_transducer / from_moonshine, num_threads=2, greedy_search; VAD: VoiceActivityDetector with silero (threshold 0.5, min_silence 0.25 s, min_speech 0.25 s, max_speech 15 s)"
+   }
+  },
+  "models": [
+   {
+    "name": "ggml-tiny.bin / ggml-base.bin",
+    "source": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/<file>",
+    "license": "MIT (model card)"
+   },
+   {
+    "name": "ggml-tiny.en.bin / ggml-base.en.bin",
+    "source": "same revision; reused from the 1.4.1 experiment",
+    "license": "MIT (model card)"
+   },
+   {
+    "name": "moonshine tiny-en, base-en, tiny-streaming-en, tiny-streaming-es",
+    "source": "https://download.moonshine.ai/model/{tiny-en/quantized/tiny-en, base-en/quantized/base-en, tiny-streaming-en/quantized_26_11_02, tiny-streaming-es/quantized_26_08_24}/<file>",
+    "revision": "dated CDN directory; sizes match core/moonshine-model-file-metadata.generated.cpp at d8d8fa2",
+    "license": "MIT (LICENSE of the repository: English and streaming models)"
+   },
+   {
+    "name": "sherpa-onnx-moonshine-tiny-en-int8",
+    "source": "https://huggingface.co/csukuangfj/sherpa-onnx-moonshine-tiny-en-int8/resolve/bf2b762c076d8ea61e2af0b3851c9564fb77552e/<file>",
+    "license": "MIT (LICENSE file in the repository; no card field)"
+   },
+   {
+    "name": "sherpa-onnx-zipformer-small-en-2023-06-26 (int8)",
+    "source": "https://huggingface.co/csukuangfj/sherpa-onnx-zipformer-small-en-2023-06-26/resolve/e8add5377a6cb7b629b5a0e08d6afe7a73442814/<file>",
+    "license": "Apache-2.0 (card)",
+    "training_data_note": "trained on LibriSpeech (Zengwei/icefall-asr-librispeech-zipformer-small-2023-05-16): the English corpus is LibriSpeech dev-clean, so the domain is shared"
+   },
+   {
+    "name": "sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8",
+    "source": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/ed5d745623472f97cfc2e6c2916ee248798fc5a8/<file>",
+    "license": "CC-BY-4.0 (card); export Apache-2.0"
+   },
+   {
+    "name": "silero_vad.onnx",
+    "source": "https://huggingface.co/csukuangfj/vad/resolve/fba88cd2e921609e7675c3aaf51e0b9b295da4bc/silero_vad.onnx",
+    "size_bytes": 1807522,
+    "sha256": "a35ebf52fd3ce5f1469b2a36158dba761bc47b973ea3382b3186ca15b1f5af28",
+    "license": "MIT (Silero VAD upstream; no card field in the mirror)"
+   }
+  ],
+  "downloads_total_bytes_approx": 1350000000
+ },
+ "corpora": {
+  "en": {
+   "source": "LibriSpeech dev-clean speaker 1272, ten utterances, via edge-llm-bench evaldata at 76711d45 (the 1.4.1 corpus)",
+   "license": "CC BY 4.0",
+   "words": 188
+  },
+  "es": {
+   "source": "MLS spanish/test, facebook/multilingual_librispeech@2e83e61823b4c47dcbcb1980bb88601274127609 (parquet sha256 ffc32cb4a2d015c9b812a3c1dab3b60d4ea3fd01e3c3f8c9631fd51b730c99f3)",
+   "license": "CC BY 4.0",
+   "stored_audio": "Ogg Opus in the parquet (lossy)",
+   "utterances": [
+    "11266_10604_000000",
+    "3471_1378_000100",
+    "5691_4369_000007",
+    "5691_4369_000008",
+    "8306_7405_000106",
+    "8306_7405_000105"
+   ],
+   "speakers": 4,
+   "stream_sha256": "7ee4ccfaa68d03fc5bb488d232315f34d545e90564f947dfda941c75f071bf66",
+   "words": 219,
+   "stream_rule": "concatenate in the listed order, no inserted silence"
+  },
+  "es-long": {
+   "source": "same parquet",
+   "license": "CC BY 4.0",
+   "rule": "consecutive utterances of the first chapter of speakers 10667 and 97 until each passes 150 s; no inserted silence",
+   "utterances": [
+    "10667_6706_000000",
+    "10667_6706_000001",
+    "10667_6706_000002",
+    "10667_6706_000003",
+    "10667_6706_000004",
+    "10667_6706_000005",
+    "10667_6706_000006",
+    "10667_6706_000007",
+    "10667_6706_000008",
+    "10667_6706_000009",
+    "10667_6706_000010",
+    "97_567_000000",
+    "97_567_000001",
+    "97_567_000002",
+    "97_567_000003",
+    "97_567_000004",
+    "97_567_000005",
+    "97_567_000006",
+    "97_567_000007",
+    "97_567_000008",
+    "97_567_000009"
+   ],
+   "speakers": 2,
+   "stream_sha256": "0d754688dcc129a5d14546b73b0f5957cacfd28944bdadb78ec28f61808fef7a",
+   "words": 736
+  }
+ },
+ "method": {
+  "repetitions": 3,
+  "process_per_repetition": "fresh process",
+  "peak_rss": "ru_maxrss of the child via os.wait4; baseline-en measures the interpreter with numpy, sherpa_onnx and moonshine_voice imported and no model (about 63 MiB)",
+  "normalization": {
+   "en-ascii": "the 1.4.1 rule: lowercase; hyphen -> space; keep a-z 0-9 apostrophe space; collapse; no number expansion",
+   "es-unicode": "lowercase (NFC); hyphen -> space; keep Unicode letters, digits and apostrophe; collapse; accents kept",
+   "es-folded": "es-unicode then remove combining marks (accent-insensitive), illustrative: MLS keeps old orthography such as 'á' as a preposition"
+  },
+  "wer": "word Levenshtein with backtrace for substitutions, deletions, insertions over the normalized reference",
+  "cer": "character Levenshtein over normalized words joined by single spaces",
+  "rtf": "rtf_processing = engine processing time without load / duration (whisper: total-load from whisper_print_timings; workers: decode time measured in-process, including conversion of samples to the engine input); rtf_wall = process wall time / duration; rtf_cpu = (user+sys CPU of the child) / duration",
+  "segments": "whisper JSON segments; moonshine lines; VAD segments; whole-file sherpa decoding returns no segments",
+  "clean_repetition": "foreign_cpu_s <= max(0.5 s, 10 % of the child's user+sys CPU); *_clean_median fields use only those repetitions; contaminated_repetitions counts the others"
+ },
+ "verdicts": {
+  "default": "EXECUTABLE_NOT_QUALIFIED",
+  "baseline-en": "NOT_APPLICABLE (measurement baseline)"
+ },
+ "not_executed": [
+  {
+   "combination": "Qwen3-ASR 0.6B Q8_0 + mmproj Q8_0 (ggml-org/Qwen3-ASR-0.6B-GGUF@b98bf4381df3b400b929dcaff0dc83b6dafe221b) on llama.cpp 918fe46 CPU",
+   "cause": "download of 1 019 142 080 B would exceed the 2 GB campaign budget together with the prioritized alternatives; the local llama.cpp checkout is partial (no src/) and a full build was not justified within the budget",
+   "evidence": "file sizes and sha256 from the Hugging Face tree API; llama.cpp docs/multimodal.md lines 119-121; OGAM qwenAsrEngine.ts lines 14-16, 48-54",
+   "preparation": "full clone of llama.cpp at a pinned commit; cmake -DGGML_NATIVE=ON; build llama-mtmd-cli and llama-server; download both Q8_0 files at the pinned revision and check sha256 (05c9e10c...f090d, 3b5e371a...fb16d)",
+   "procedure": "llama-server -m Qwen3-ASR-0.6B-Q8_0.gguf --mmproj mmproj-Qwen3-ASR-0.6B-Q8_0.gguf -c 4096 -t 2, then POST each corpus WAV to /v1/audio/transcriptions with language en|es, 3 repetitions, same normalization; repeat with -c 4096 and a 300 s file to observe the context bound",
+   "verdict": "UNVERIFIED"
+  },
+  {
+   "combination": "Whisper small and large-v3-turbo-q5_0; Moonshine small-streaming-es; Parakeet TDT-CTC 110M",
+   "cause": "outside the priorities and the remaining budget; Parakeet 110M int8 repository is empty and the FP32 conversion has no declared license",
+   "verdict": "UNVERIFIED"
+  },
+  {
+   "combination": "Moonshine base-es (non-streaming)",
+   "cause": "Moonshine Community License (non-commercial) for non-English non-streaming models",
+   "verdict": "UNVERIFIED (not downloaded)"
+  }
+ ]
+}

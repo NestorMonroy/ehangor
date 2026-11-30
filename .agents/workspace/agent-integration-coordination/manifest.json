@@ -1,0 +1,176 @@
+{
+  "activity": "agent-integration-coordination",
+  "kind": "findings",
+  "title": "Coordinación e integración de frentes",
+  "objective": "Conservar los contextos de asignación entregados a los frentes y los guiones y registros de integración de la coordinación.",
+  "git": {
+    "recovery": {
+      "base_branch": "process/agent-development-reconciliation",
+      "base_commit": "b76c634",
+      "branch": "ws/knowledge-recovery",
+      "worktree": "/tmp/w143-recovery"
+    },
+    "origin": {
+      "integration_branches": [
+        "analysis/product-vision-and-domain",
+        "research/multimedia-and-local-inference",
+        "research/model-resources-and-native-integration"
+      ]
+    },
+    "origin_commits_in_history": {}
+  },
+  "scope": {
+    "write_scope": [
+      ".agents/workspace/agent-integration-coordination/**"
+    ]
+  },
+  "provenance": {
+    "instruction": "1.4.0; 1.4.1; 1.4.2",
+    "agent": "coordinación",
+    "execution": "RUN-1.4.0; RUN-1.4.1; RUN-1.4.2",
+    "recovered_by": "knowledge-recovery (RUN-1.4.3, instrucción 1.4.3 §14-§21, §27-§32, §205)",
+    "recovered_on": "2026-11-30"
+  },
+  "references": [],
+  "dependencies": [],
+  "experimental_conditions": null,
+  "artifacts": [
+    {
+      "path": "assignments/vision-and-domain-analysis-context.md",
+      "role": "assignment",
+      "origin": "/tmp/ctx140/analysis.md",
+      "sha256": "1ac7087027b79867081c3cddd8790c3b9a28c507e4c1dc5ae965b7fa73fa54af",
+      "size_bytes": 3945,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "assignments/multimedia-and-local-inference-context.md",
+      "role": "assignment",
+      "origin": "/tmp/ctx141/research.md",
+      "sha256": "3827481a611a4e3ad52371715f559ae93b1d89fd779953fe5a630bc12e905e86",
+      "size_bytes": 4551,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "assignments/differential-research-context.md",
+      "role": "assignment",
+      "origin": "/tmp/ctx142/research.md",
+      "sha256": "5ef07651c3307e7d85504876f765d2f39ca291f0147a1f89ee13d5fe867b4f83",
+      "size_bytes": 6458,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "scripts/merge-multimedia-run.sh",
+      "role": "script",
+      "origin": "/tmp/ctx141/merge.sh",
+      "sha256": "fc081f53e4e872e3ef04f11f3f104f4a2106f9c322d2e9c463b4ce66f727e36e",
+      "size_bytes": 1413,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "scripts/merge-differential-run.sh",
+      "role": "script",
+      "origin": "/tmp/ctx142/merge.sh",
+      "sha256": "1a6ec5e58534146f0beb797ce972bd94fa540a6828743b372875ee112c3ac16c",
+      "size_bytes": 960,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/merge-log.txt",
+      "role": "result",
+      "origin": "/tmp/ctx142/merge-log.txt",
+      "sha256": "53e0833d61ae45cc3f2ee55134d242323f2e667fe32a4155ab66a4198654bd9f",
+      "size_bytes": 1160,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/regen-log.txt",
+      "role": "result",
+      "origin": "/tmp/ctx142/regen-log.txt",
+      "sha256": "c0b8308e19e89f0f68ee43b95fe59c69fd928cd48b4907a4044153b6f041b49f",
+      "size_bytes": 651,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    }
+  ],
+  "not_preserved": [
+    {
+      "origin": "/tmp/ctx140/common.md, /tmp/ctx141/common.md, /tmp/ctx142/common.md",
+      "disposition": "SUPERSEDED",
+      "destination": ".agents/context/common.md",
+      "justification": "Contexto común anterior sustituido por el contexto persistente",
+      "verification": "Inspeccionado"
+    },
+    {
+      "origin": "/tmp/ctx141/instr141.txt, /tmp/ctx141-audit-instr.txt, /tmp/ctx142-obl-instr.txt",
+      "disposition": "DISCARDED",
+      "destination": "instrucción del Responsable",
+      "justification": "Copias de instrucciones operativas del Responsable",
+      "verification": "-"
+    },
+    {
+      "origin": "/tmp/ctx141/risks.py",
+      "disposition": "INTEGRATED",
+      "destination": "doc/project-management/risk-list.rst",
+      "justification": "11/11 identificadores R-43 a R-53 presentes",
+      "verification": "Ejecutado (identificadores)",
+      "sha256": "a70d6821353462e0c7ce1c45a700547a87902a53c2268dbc87fbc74a59fecf94",
+      "size_bytes": 5710
+    },
+    {
+      "origin": "/tmp/ctx141/fix_index.py",
+      "disposition": "DISCARDED",
+      "destination": "doc/knowledge-base/index.rst",
+      "justification": "Corrección puntual de un conflicto de fusión del índice",
+      "verification": "Inspeccionado",
+      "sha256": "49bbea72e86f39d547611e1af964a940fe5cbe696adce43b6b1549fe7d64c7e8",
+      "size_bytes": 664
+    },
+    {
+      "origin": "/tmp/ctx141/dd-before.rst",
+      "disposition": "SUPERSEDED",
+      "destination": "doc/engineering/document-disposition.rst",
+      "justification": "Copia de la vista generada",
+      "verification": "-",
+      "sha256": "eb390831ff95e865743c51ee23fcccc6ab88ef42411b178e845ce20c9b45640c",
+      "size_bytes": 186861
+    },
+    {
+      "origin": "/tmp/ctx140 y /tmp/ctx141 (registros *.log, html-c, ffmpeg-html)",
+      "disposition": "DISCARDED",
+      "destination": "-",
+      "justification": "Salidas de gates y construcciones",
+      "verification": "-"
+    }
+  ],
+  "evidence": [],
+  "target_authorities": [
+    "doc/project-management/execution-register.rst",
+    "doc/project-management/agent-coordination.rst"
+  ],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "branch": "ws/knowledge-recovery",
+    "commit": null,
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+  },
+  "reproduction": [
+    "`scripts/merge-*.sh` fusionaban `ws/<frente>` con `--no-ff` y registraban si el frente tocó autoridades compartidas (results/merge-log.txt); results/regen-log.txt registra las regeneraciones de la vista de disposición."
+  ],
+  "limitations": [],
+  "recovery": "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
+  "disposition": "PRESERVED_AS_EVIDENCE"
+}

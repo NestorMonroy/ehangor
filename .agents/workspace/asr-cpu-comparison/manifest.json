@@ -1,0 +1,407 @@
+{
+  "activity": "asr-cpu-comparison",
+  "kind": "experiment",
+  "title": "Comparación de ASR en CPU (whisper.cpp, Moonshine, sherpa-onnx)",
+  "objective": "Medir error, memoria, CPU y carga de varias combinaciones ASR en CPU sobre habla leída corta en inglés y español y sobre un archivo largo con y sin VAD; reproducir el resultado de whisper.cpp anterior.",
+  "git": {
+    "recovery": {
+      "base_branch": "process/agent-development-reconciliation",
+      "base_commit": "b76c634",
+      "branch": "ws/knowledge-recovery",
+      "worktree": "/tmp/w143-recovery"
+    },
+    "origin": {
+      "research_branch": "research/model-resources-and-native-integration",
+      "front": "ws/speech",
+      "front_merge": "4889794",
+      "evidence_commit": "0b0d056",
+      "run_date_utc": "2026-11-29"
+    },
+    "origin_commits_in_history": {
+      "4889794": true,
+      "0b0d056": true
+    }
+  },
+  "scope": {
+    "write_scope": [
+      ".agents/workspace/asr-cpu-comparison/**"
+    ]
+  },
+  "provenance": {
+    "instruction": "1.4.2",
+    "sections": [
+      "100-105"
+    ],
+    "agent": "speech",
+    "execution": "RUN-1.4.2",
+    "recovered_by": "knowledge-recovery (RUN-1.4.3, instrucción 1.4.3 §14-§21, §27-§32, §205)",
+    "recovered_on": "2026-11-30"
+  },
+  "references": [
+    {
+      "kind": "runtime",
+      "name": "whisper.cpp",
+      "url": "https://github.com/ggml-org/whisper.cpp",
+      "revision": "79b11911d9d38c4be2fc7dc8b4efeff3324c090f",
+      "license": "MIT",
+      "binary_sha256": "e0b7151559a847df88c7ede14da98e0cf43ae632b51787a473bbc088cf43872b"
+    },
+    {
+      "kind": "runtime",
+      "name": "moonshine-voice 0.1.6 (wheel)",
+      "url": "https://github.com/moonshine-ai/moonshine",
+      "revision": "d8d8fa29d05ca67441a7719e70099f9f48917a93",
+      "license": "MIT",
+      "sha256": "04e438f393af3f963ac7988204f379d04a9c8949801595cab4bd68a7ceedf6c7"
+    },
+    {
+      "kind": "runtime",
+      "name": "sherpa-onnx 2.0.3 (wheels)",
+      "license": "Apache-2.0",
+      "sha256": [
+        "fd9ae354b544781399efb3302d5a822627b8be3971ea7671198af490dbb38408",
+        "3c4e54ed9ac03ef8cc9b7340dc18a1203017bdd0e4ecc9923562560006d881e0"
+      ]
+    },
+    {
+      "kind": "corpus",
+      "name": "MLS spanish/test",
+      "url": "https://huggingface.co/datasets/facebook/multilingual_librispeech",
+      "revision": "2e83e61823b4c47dcbcb1980bb88601274127609",
+      "license": "CC BY 4.0",
+      "parquet_sha256": "ffc32cb4a2d015c9b812a3c1dab3b60d4ea3fd01e3c3f8c9631fd51b730c99f3",
+      "stream_sha256": {
+        "es": "7ee4ccfaa68d03fc5bb488d232315f34d545e90564f947dfda941c75f071bf66",
+        "es-long": "0d754688dcc129a5d14546b73b0f5957cacfd28944bdadb78ec28f61808fef7a"
+      },
+      "preparation": [
+        "scripts/prepare_spanish_audio.py",
+        "scripts/prepare_long_spanish.py"
+      ]
+    },
+    {
+      "kind": "corpus",
+      "name": "LibriSpeech dev-clean, hablante 1272 (corpus de whisper-cpp-cpu-transcription)",
+      "license": "CC BY 4.0",
+      "stream_sha256": "052852e6cfea635451498cea71d3b6285719a9fa697656420e3a16d7459bcae9",
+      "activity": "whisper-cpp-cpu-transcription"
+    },
+    {
+      "kind": "models",
+      "name": "pesos ggml, Moonshine, Zipformer, Parakeet, Silero VAD",
+      "note": "URL con revisión, licencia y SHA-256 por archivo en provenance.models y runs[].model_files del JSON publicado"
+    }
+  ],
+  "dependencies": [
+    "Python 3.13 con numpy, sherpa_onnx 2.0.3 y moonshine_voice 0.1.6",
+    "binario whisper-cli de whisper-cpp-cpu-transcription",
+    "ffmpeg 6.1.1 (conversión de audio)"
+  ],
+  "experimental_conditions": "VM Linux x86_64 compartida, 2 vCPU Xeon 2.10 GHz, 8 GiB sin swap, Ubuntu 24.04.5; 3 repeticiones por combinación, proceso nuevo por repetición, OMP_WAIT_POLICY=PASSIVE; repeticiones contaminadas por CPU ajena registradas (environment y method del JSON publicado).",
+  "artifacts": [
+    {
+      "path": "scripts/prepare_spanish_audio.py",
+      "role": "script",
+      "origin": "/tmp/exp142/speech/scripts/prepare_spanish_audio.py",
+      "sha256": "f02fd89c237173a0cdfbc58436598fd6e5add5d1a3b5d2d3dd9008bdec19cdc9",
+      "size_bytes": 3118,
+      "registered_in": [
+        "doc/quality/experiments/asr-cpu-comparison.json#provenance.scripts.prepare_spanish_audio.py.sha256"
+      ],
+      "verification": "MATCHES_REGISTERED",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "scripts/prepare_long_spanish.py",
+      "role": "script",
+      "origin": "/tmp/exp142/speech/scripts/prepare_long_spanish.py",
+      "sha256": "e93a1583046dbb3ab54c2ad6ee98fcb4ce6f8027de8beb3954e3354b9b1f8e65",
+      "size_bytes": 2691,
+      "registered_in": [
+        "doc/quality/experiments/asr-cpu-comparison.json#provenance.scripts.prepare_long_spanish.py.sha256"
+      ],
+      "verification": "MATCHES_REGISTERED",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "scripts/asr_worker.py",
+      "role": "script",
+      "origin": "/tmp/exp142/speech/scripts/asr_worker.py",
+      "sha256": "071f627ed0855af80b116fd50b62dd30ba30fce06a97fbff0367f541c08fe6c9",
+      "size_bytes": 5803,
+      "registered_in": [
+        "doc/quality/experiments/asr-cpu-comparison.json#provenance.scripts.asr_worker.py.sha256"
+      ],
+      "verification": "MATCHES_REGISTERED",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "scripts/run_asr_campaign.py",
+      "role": "script",
+      "origin": "/tmp/exp142/speech/scripts/run_asr_campaign.py",
+      "sha256": "fcbe01403565d81816679a542a951d05def563d7025e4f473a07bf62ab5e973a",
+      "size_bytes": 10444,
+      "registered_in": [
+        "doc/quality/experiments/asr-cpu-comparison.json#provenance.scripts.run_asr_campaign.py.sha256",
+        "doc/quality/experiments/qwen3-asr-cpu-transcription.json#provenance.scripts.campaign_driver_functions.sha256"
+      ],
+      "verification": "MATCHES_REGISTERED",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "scripts/finalize_campaign.py",
+      "role": "script",
+      "origin": "/tmp/exp142/speech/scripts/finalize_campaign.py",
+      "sha256": "5dfe73ff99401b117bbbbe74cbe84404f04307e4a31c5a1efffaa75f08806d1d",
+      "size_bytes": 4041,
+      "registered_in": [
+        "doc/quality/experiments/asr-cpu-comparison.json#provenance.scripts.finalize_campaign.py.sha256"
+      ],
+      "verification": "MATCHES_REGISTERED",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "configuration/campaign.json",
+      "role": "configuration",
+      "origin": "/tmp/exp142/speech/campaign.json",
+      "sha256": "19e7d9a3f4f8ea0e9fe37f2feb2cec4c16f62b3c592e114ba72dc9a249debc35",
+      "size_bytes": 13496,
+      "registered_in": [
+        "doc/quality/experiments/asr-cpu-comparison.json#provenance.scripts.campaign.json.sha256"
+      ],
+      "verification": "MATCHES_REGISTERED",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "configuration/provenance.json",
+      "role": "configuration",
+      "origin": "/tmp/exp142/speech/provenance.json",
+      "sha256": "338cc264b762871b6a17366cb1a952a26073cb0f509b81c4d84fd97fc84d248d",
+      "size_bytes": 11671,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "identity_evidence": "Entrada de finalize_campaign.py que regenera la evidencia publicada byte a byte (2026-11-30)"
+    },
+    {
+      "path": "configuration/corpus-es-manifest.json",
+      "role": "configuration",
+      "origin": "/tmp/exp142/speech/audio/es/manifest.json",
+      "sha256": "8536ebc075ff77311b26df6b5abc3c351c2ec04ce889d486967c03e64b33d4e8",
+      "size_bytes": 6449,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "configuration/corpus-es-long-manifest.json",
+      "role": "configuration",
+      "origin": "/tmp/exp142/speech/audio/es/manifest-long.json",
+      "sha256": "576075fbe2a9ececfbf81d768a7d87da914876b73acfddffa58e640f0b3cd097",
+      "size_bytes": 13437,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/raw-merged.json",
+      "role": "result",
+      "origin": "/tmp/exp142/speech/runs/raw-merged.json",
+      "sha256": "35e70a2c4971681f058b04b45c83bfc190d48163419c43d9d44b3aabcf7df591",
+      "size_bytes": 302683,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "identity_evidence": "Entrada de finalize_campaign.py que regenera la evidencia publicada byte a byte (2026-11-30)"
+    },
+    {
+      "path": "results/campaign.log",
+      "role": "result",
+      "origin": "/tmp/exp142/speech/runs/campaign.log",
+      "sha256": "074136b6ee7bdfb9c0684ff90fa3ed2ac38f55ef1936d981bef15ff074791f66",
+      "size_bytes": 7567,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/extra.log",
+      "role": "result",
+      "origin": "/tmp/exp142/speech/runs/extra.log",
+      "sha256": "9f9e1bea407088716a2849b570ab58a8ba0567de6f7054a3bc880838bae0ab7b",
+      "size_bytes": 318,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/timing-aborted.log",
+      "role": "result",
+      "origin": "/tmp/exp142/speech/runs/timing-aborted.log",
+      "sha256": "96ab6c440d99da5725125da86ac563c32b425c579c87e8a70467f39cc58a6075",
+      "size_bytes": 538,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/speech-agent.md",
+      "role": "finding",
+      "origin": "/tmp/ctx142/findings/speech.md",
+      "sha256": "7e72e4cb909e39b2d2b9db3f77346457b3027715ca336a134c26aa81584ea112",
+      "size_bytes": 18558,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    }
+  ],
+  "not_preserved": [
+    {
+      "origin": "/tmp/exp142/speech/runs/raw-campaign.json",
+      "disposition": "SUPERSEDED",
+      "destination": "results/raw-merged.json",
+      "justification": "Contenido en raw-merged.json: 23/23 combinaciones idénticas y cabecera igual",
+      "verification": "Ejecutado (comparación JSON)",
+      "sha256": "5a618c74634fa4fb10acc9b192d014cc1f51668506dc8368615660950e7cf430",
+      "size_bytes": 292904
+    },
+    {
+      "origin": "/tmp/exp142/speech/runs/raw-extra.json",
+      "disposition": "SUPERSEDED",
+      "destination": "results/raw-merged.json",
+      "justification": "Contenido en raw-merged.json: 1/1 combinación idéntica; solo difiere date_utc (2026-11-29T22:29:27+00:00, registrado en el manifiesto)",
+      "verification": "Ejecutado (comparación JSON)",
+      "sha256": "bfa6a2a095c1d5a17ca743af5db3c57f4f6cc6aa43f312656d4f19973c063d6f",
+      "size_bytes": 10908
+    },
+    {
+      "origin": "/tmp/exp142/speech/out/asr-cpu-comparison.json",
+      "disposition": "INTEGRATED",
+      "destination": "doc/quality/experiments/asr-cpu-comparison.json",
+      "justification": "Idéntico byte a byte a la evidencia publicada; no se duplica (§30)",
+      "verification": "Ejecutado (cmp)",
+      "sha256": "d70ec26558a72f5011b82fad695e160a8d74e936879f16c372391165e91cbcbd",
+      "size_bytes": 165804
+    },
+    {
+      "origin": "/tmp/exp142/speech/audio",
+      "disposition": "DISCARDED",
+      "destination": "references (corpus MLS, LibriSpeech)",
+      "justification": "Audio de corpus de terceros (CC BY 4.0); se reconstruye con los guiones de preparación y el parquet por revisión; SHA-256 del flujo registrado y coincidente",
+      "verification": "Ejecutado (SHA-256 de mls-es-test-4spk-83s.wav y mls-es-test-2spk-long.wav coinciden con corpora.*.sha256)",
+      "files": 15,
+      "size_bytes": 15249002
+    },
+    {
+      "origin": "/tmp/exp142/speech/models",
+      "disposition": "DISCARDED",
+      "destination": "JSON publicado (provenance.models, runs[].model_files)",
+      "justification": "Pesos de modelos de terceros; URL con revisión y SHA-256 por archivo en la evidencia publicada",
+      "verification": "Inspeccionado (silero_vad.onnx coincide con a35ebf52…)",
+      "files": 30,
+      "size_bytes": 517698013
+    },
+    {
+      "origin": "/tmp/exp142/speech/wheels",
+      "disposition": "DISCARDED",
+      "destination": "JSON publicado (provenance.runtimes)",
+      "justification": "Ruedas de terceros con SHA-256 registrado",
+      "verification": "Inspeccionado",
+      "files": 0,
+      "size_bytes": 0
+    },
+    {
+      "origin": "/tmp/exp142/speech/venv",
+      "disposition": "DISCARDED",
+      "destination": "-",
+      "justification": "Entorno virtual reconstruible",
+      "verification": "-",
+      "files": 2384,
+      "size_bytes": 432969546
+    },
+    {
+      "origin": "/tmp/exp142/speech/rows.csv",
+      "disposition": "INTEGRATED",
+      "destination": "doc/engineering/document-disposition.csv",
+      "justification": "Filas propuestas idénticas en la autoridad",
+      "verification": "Ejecutado (comparación CSV)",
+      "sha256": "a32bdc30a8d3d9183cd1e17677008fc21fb3e22c951bfd045e2849831dcdac71",
+      "size_bytes": 1512
+    },
+    {
+      "origin": "/tmp/obl142/speech-rows.csv",
+      "disposition": "INTEGRATED",
+      "destination": "doc/engineering/document-disposition.csv",
+      "justification": "Filas propuestas idénticas en la autoridad",
+      "verification": "Ejecutado (comparación CSV)",
+      "sha256": "a32bdc30a8d3d9183cd1e17677008fc21fb3e22c951bfd045e2849831dcdac71",
+      "size_bytes": 1512
+    },
+    {
+      "origin": "/tmp/exp142/speech/proposed-disposition.csv",
+      "disposition": "SUPERSEDED",
+      "destination": "doc/engineering/document-disposition.csv",
+      "justification": "Copia de la CSV de disposición con las filas propuestas, ya integradas",
+      "verification": "Ejecutado (filas propias idénticas)",
+      "sha256": "8e9a34e2682594e40b5cdbaf1ad85cf7cdfcb9a1227dc2aef288d3ec32ac7b42",
+      "size_bytes": 139926
+    },
+    {
+      "origin": "/tmp/exp142/speech/proposed-index.diff",
+      "disposition": "SUPERSEDED",
+      "destination": "doc/knowledge-base/index.rst",
+      "justification": "Propuesta de índice; el documento figura en el índice",
+      "verification": "Inspeccionado (index.rst:73)",
+      "sha256": "a0fba38eac9b3ff8a364a19f33514961478eb9acbe7231793b8e6256c3c4a053",
+      "size_bytes": 3900
+    },
+    {
+      "origin": "/tmp/ref141/qual-exp/whisper-build/bin/whisper-cli",
+      "disposition": "DISCARDED",
+      "destination": "JSON publicado (provenance.runtimes.whisper.cpp)",
+      "justification": "Compilación reconstruible; SHA-256 registrado coincide (e0b71515…)",
+      "verification": "Ejecutado (SHA-256)",
+      "sha256": "e0b7151559a847df88c7ede14da98e0cf43ae632b51787a473bbc088cf43872b",
+      "size_bytes": 3616112
+    }
+  ],
+  "evidence": [
+    {
+      "path": "doc/quality/experiments/asr-cpu-comparison.json",
+      "sha256_at_base": "d70ec26558a72f5011b82fad695e160a8d74e936879f16c372391165e91cbcbd"
+    }
+  ],
+  "target_authorities": [
+    "doc/knowledge-base/research/speech-processing-analysis.rst",
+    "doc/knowledge-base/research/inference-qualification-analysis.rst"
+  ],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "branch": "ws/knowledge-recovery",
+    "commit": null,
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+  },
+  "reproduction": [
+    "Regenerar la evidencia publicada sin modelos: `python3 -I scripts/finalize_campaign.py results/raw-merged.json configuration/campaign.json configuration/provenance.json <salida>.json` y comparar con `doc/quality/experiments/asr-cpu-comparison.json` (byte a byte idéntico en esta recuperación).",
+    "Repetir la campaña: preparar los corpus con `prepare_spanish_audio.py` y `prepare_long_spanish.py` (manifiestos en `configuration/`), obtener pesos y ruedas por URL con revisión comprobando el SHA-256 del JSON publicado y ejecutar `run_asr_campaign.py` (driver) que lanza `asr_worker.py` por repetición. Los guiones contienen rutas absolutas de `/tmp/exp142/speech` que deben adaptarse."
+  ],
+  "limitations": [
+    "raw-merged.json reúne raw-campaign.json (23 combinaciones) y raw-extra.json (1); las 24 combinaciones son idénticas a las de los originales y los campos de cabecera son los de raw-campaign.json (raw-extra.json difería solo en date_utc = 2026-11-29T22:29:27+00:00). El procedimiento de fusión no se conservó como guion.",
+    "No se versionan audio, pesos, ruedas ni entorno virtual (recuperables por URL, revisión y SHA-256)."
+  ],
+  "recovery": "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
+  "disposition": "PRESERVED_AS_EVIDENCE",
+  "verification": {
+    "date_utc": "2026-11-30",
+    "kind": "partial reproduction (finalization only, no models)",
+    "summary": [
+      "6/6 medios registrados en provenance.scripts coinciden por SHA-256 (5 guiones y campaign.json).",
+      "finalize_campaign.py sobre raw-merged.json, campaign.json y provenance.json regenera doc/quality/experiments/asr-cpu-comparison.json byte a byte (SHA-256 d70ec265…cbd, ambos).",
+      "No se repitió la inferencia (§205: sin descargar modelos)."
+    ],
+    "command": "python3 -I scripts/finalize_campaign.py results/raw-merged.json configuration/campaign.json configuration/provenance.json out.json",
+    "output_sha256": "d70ec26558a72f5011b82fad695e160a8d74e936879f16c372391165e91cbcbd",
+    "published_sha256": "d70ec26558a72f5011b82fad695e160a8d74e936879f16c372391165e91cbcbd",
+    "result": "IDENTICAL"
+  }
+}

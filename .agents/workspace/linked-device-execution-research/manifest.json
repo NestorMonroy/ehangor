@@ -1,0 +1,70 @@
+{
+  "activity": "linked-device-execution-research",
+  "kind": "findings",
+  "title": "Ejecución en dispositivos vinculados (OGAM Personal Mesh, servidor de SmolChat)",
+  "objective": "Conservar los hallazgos operativos del frente linked-devices.",
+  "git": {
+    "recovery": {
+      "base_branch": "process/agent-development-reconciliation",
+      "base_commit": "b76c634",
+      "branch": "ws/knowledge-recovery",
+      "worktree": "/tmp/w143-recovery"
+    },
+    "origin": {
+      "research_branch": "research/model-resources-and-native-integration",
+      "fronts": {
+        "ws/linked-devices": "92a8815"
+      }
+    },
+    "origin_commits_in_history": {
+      "92a8815": true
+    }
+  },
+  "scope": {
+    "write_scope": [
+      ".agents/workspace/linked-device-execution-research/**"
+    ]
+  },
+  "provenance": {
+    "instruction": "1.4.2",
+    "sections": [
+      "52-54",
+      "75-80",
+      "147"
+    ],
+    "agent": "linked-devices",
+    "execution": "RUN-1.4.2",
+    "recovered_by": "knowledge-recovery (RUN-1.4.3, instrucción 1.4.3 §14-§21, §27-§32, §205)",
+    "recovered_on": "2026-11-30"
+  },
+  "references": [],
+  "dependencies": [],
+  "experimental_conditions": null,
+  "artifacts": [
+    {
+      "path": "findings/linked-devices-agent.md",
+      "role": "finding",
+      "origin": "/tmp/ctx142/findings/linked-devices.md",
+      "sha256": "6c66cfa63ed1ac8815f01812ad96ac13c0a89c4cc2b71a36d1b0361d51556896",
+      "size_bytes": 33403,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    }
+  ],
+  "not_preserved": [],
+  "evidence": [],
+  "target_authorities": [
+    "doc/knowledge-base/research/linked-device-execution-analysis.rst"
+  ],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "branch": "ws/knowledge-recovery",
+    "commit": null,
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+  },
+  "reproduction": [],
+  "limitations": [],
+  "recovery": "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
+  "disposition": "PRESERVED_AS_EVIDENCE"
+}

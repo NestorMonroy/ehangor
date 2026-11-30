@@ -48,7 +48,7 @@ target-version = "py311"
 line-length = 88
 # El material de terceros (Markdown original) y la build de ffmpeg obtenida no
 # son código; la configuración de Sphinx (doc/conf.py) sí se formatea y revisa.
-extend-exclude = ["doc/_build", "reference-material", "third_party"]
+extend-exclude = ["doc/_build", "reference-material", "third_party", ".agents/workspace"]
 
 [tool.ruff.lint]
 select = [
