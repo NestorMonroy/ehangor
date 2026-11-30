@@ -27,8 +27,8 @@ Comprobar si una compilación fijada de whisper.cpp transcribe un flujo inglés 
 | `results/cmake-config.log` | result | `d06698b3913d…` | sin hash registrado |
 | `results/cmake-build.log` | result | `4044e1f232b3…` | sin hash registrado |
 
-Los nombres de los guiones se conservan tal como los registra la evidencia
-(identidad por nombre y SHA-256), aunque no sigan *kebab-case*.
+Los nombres de los guiones se conservan tal como se usaron (identidad por nombre y
+SHA-256), aunque no sigan *kebab-case*.
 
 ## Cómo reproducir
 

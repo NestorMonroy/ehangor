@@ -27,12 +27,10 @@ Conservar los hallazgos y las salidas de verificación final de los frentes mark
 | `results/markdown-final-checks.json` | result | `86e175fdec2e…` | sin hash registrado |
 | `results/markdown2-final-checks.json` | result | `aa327568ea1f…` | sin hash registrado |
 
-Los nombres de los guiones se conservan tal como los registra la evidencia
-(identidad por nombre y SHA-256), aunque no sigan *kebab-case*.
 
 ## Cómo reproducir
 
-- (ninguno)
+- No aplica: la actividad conserva hallazgos operativos; su contenido canónico está en las autoridades de destino.
 
 ## Limitaciones
 

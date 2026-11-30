@@ -25,12 +25,10 @@ Conservar los hallazgos operativos de los frentes playback y multiplatform (prim
 | `findings/multiplatform-agent.md` | finding | `3af6ed8324ef…` | sin hash registrado |
 | `findings/product-platform-agent.md` | finding | `d3f1a0f13864…` | sin hash registrado |
 
-Los nombres de los guiones se conservan tal como los registra la evidencia
-(identidad por nombre y SHA-256), aunque no sigan *kebab-case*.
 
 ## Cómo reproducir
 
-- (ninguno)
+- No aplica: la actividad conserva hallazgos operativos; su contenido canónico está en las autoridades de destino.
 
 ## Limitaciones
 

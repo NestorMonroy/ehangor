@@ -30,8 +30,8 @@ Comprobar si Qwen3-ASR 0.6B (GGUF + proyector de audio que usa Off Grid AI) tran
 | `results/uptime-start.txt` | result | `1700143ed60d…` | sin hash registrado |
 | `findings/experiments-agent.md` | finding | `3ff37c56fe26…` | sin hash registrado |
 
-Los nombres de los guiones se conservan tal como los registra la evidencia
-(identidad por nombre y SHA-256), aunque no sigan *kebab-case*.
+Los nombres de los guiones se conservan tal como se usaron (identidad por nombre y
+SHA-256), aunque no sigan *kebab-case*.
 
 ## Cómo reproducir
 

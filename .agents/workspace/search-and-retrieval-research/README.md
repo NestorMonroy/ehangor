@@ -29,8 +29,8 @@ Conservar el lector GGUF propio, el arnés de SmolVectorDB (desbordamiento detec
 | `results/smolvectordb-run-padded.log` | result | `bbb9292bde45…` | sin hash registrado |
 | `findings/retrieval-agent.md` | finding | `9ade4d97b9df…` | sin hash registrado |
 
-Los nombres de los guiones se conservan tal como los registra la evidencia
-(identidad por nombre y SHA-256), aunque no sigan *kebab-case*.
+Los nombres de los guiones se conservan tal como se usaron (identidad por nombre y
+SHA-256), aunque no sigan *kebab-case*.
 
 ## Cómo reproducir
 

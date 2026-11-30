@@ -29,8 +29,8 @@ Conservar los informes de auditoría independiente (visión y dominio, multimedi
 | `findings/compliance-matrix-correction-proposals.txt` | finding | `944f9b8ce88f…` | sin hash registrado |
 | `scripts/matrix_rows.py` | script | `8faea04b0fa4…` | sin hash registrado |
 
-Los nombres de los guiones se conservan tal como los registra la evidencia
-(identidad por nombre y SHA-256), aunque no sigan *kebab-case*.
+Los nombres de los guiones se conservan tal como se usaron (identidad por nombre y
+SHA-256), aunque no sigan *kebab-case*.
 
 ## Cómo reproducir
 

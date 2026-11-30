@@ -22,12 +22,10 @@ Conservar los hallazgos operativos del frente linked-devices.
 |---|---|---|---|
 | `findings/linked-devices-agent.md` | finding | `6c66cfa63ed1…` | sin hash registrado |
 
-Los nombres de los guiones se conservan tal como los registra la evidencia
-(identidad por nombre y SHA-256), aunque no sigan *kebab-case*.
 
 ## Cómo reproducir
 
-- (ninguno)
+- No aplica: la actividad conserva hallazgos operativos; su contenido canónico está en las autoridades de destino.
 
 ## Limitaciones
 

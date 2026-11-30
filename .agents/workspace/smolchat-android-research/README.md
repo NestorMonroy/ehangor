@@ -30,8 +30,8 @@ Conservar el arnés propio y los registros de los experimentos aislados (lector 
 | `results/run-emoji.log` | result | `00aae37707fd…` | sin hash registrado |
 | `findings/smolchat-native-agent.md` | finding | `6aaf80b34a64…` | sin hash registrado |
 
-Los nombres de los guiones se conservan tal como los registra la evidencia
-(identidad por nombre y SHA-256), aunque no sigan *kebab-case*.
+Los nombres de los guiones se conservan tal como se usaron (identidad por nombre y
+SHA-256), aunque no sigan *kebab-case*.
 
 ## Cómo reproducir
 

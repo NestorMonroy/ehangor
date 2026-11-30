@@ -24,12 +24,10 @@ Conservar los hallazgos operativos de los frentes obligations. Los generadores d
 | `findings/obligations-agent-multimedia-run.md` | finding | `f11b13486e9b…` | sin hash registrado |
 | `findings/obligations-agent-differential-run.md` | finding | `19adc1d7bfd7…` | sin hash registrado |
 
-Los nombres de los guiones se conservan tal como los registra la evidencia
-(identidad por nombre y SHA-256), aunque no sigan *kebab-case*.
 
 ## Cómo reproducir
 
-- (ninguno)
+- No aplica: la actividad conserva hallazgos operativos; su contenido canónico está en las autoridades de destino.
 
 ## Limitaciones
 

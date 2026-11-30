@@ -30,8 +30,8 @@ Conservar los hallazgos operativos de inference, ai-apps, vbp y coverage y los g
 | `scripts/hfcards.py` | script | `f4ad2c2d43e2…` | sin hash registrado |
 | `scripts/hfverify.py` | script | `5d1e4a3ecc24…` | sin hash registrado |
 
-Los nombres de los guiones se conservan tal como los registra la evidencia
-(identidad por nombre y SHA-256), aunque no sigan *kebab-case*.
+Los nombres de los guiones se conservan tal como se usaron (identidad por nombre y
+SHA-256), aunque no sigan *kebab-case*.
 
 ## Cómo reproducir
 

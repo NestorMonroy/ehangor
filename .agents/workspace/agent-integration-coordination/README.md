@@ -29,8 +29,8 @@ Conservar los contextos de asignación entregados a los frentes y los guiones y 
 | `results/merge-log.txt` | result | `53e0833d61ae…` | sin hash registrado |
 | `results/regen-log.txt` | result | `c0b8308e19e8…` | sin hash registrado |
 
-Los nombres de los guiones se conservan tal como los registra la evidencia
-(identidad por nombre y SHA-256), aunque no sigan *kebab-case*.
+Los nombres de los guiones se conservan tal como se usaron (identidad por nombre y
+SHA-256), aunque no sigan *kebab-case*.
 
 ## Cómo reproducir
 

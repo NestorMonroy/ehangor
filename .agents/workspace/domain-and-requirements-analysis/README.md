@@ -35,12 +35,10 @@ Conservar los hallazgos operativos de los frentes business, requirements, curren
 | `findings/functional-agent.md` | finding | `1b7403eb9a18…` | sin hash registrado |
 | `findings/domain-agent-differential-run.md` | finding | `60ec812ad768…` | sin hash registrado |
 
-Los nombres de los guiones se conservan tal como los registra la evidencia
-(identidad por nombre y SHA-256), aunque no sigan *kebab-case*.
 
 ## Cómo reproducir
 
-- (ninguno)
+- No aplica: la actividad conserva hallazgos operativos; su contenido canónico está en las autoridades de destino.
 
 ## Limitaciones
 

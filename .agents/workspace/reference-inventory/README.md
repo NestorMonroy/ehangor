@@ -31,8 +31,8 @@ Conservar hallazgos, guiones de inspección de /tmp y datos de disponibilidad de
 | `results/metrics.json` | result | `598ff4f3fce8…` | sin hash registrado |
 | `results/hf-datasets.tsv` | result | `ab5352565f5e…` | sin hash registrado |
 
-Los nombres de los guiones se conservan tal como los registra la evidencia
-(identidad por nombre y SHA-256), aunque no sigan *kebab-case*.
+Los nombres de los guiones se conservan tal como se usaron (identidad por nombre y
+SHA-256), aunque no sigan *kebab-case*.
 
 ## Cómo reproducir
 

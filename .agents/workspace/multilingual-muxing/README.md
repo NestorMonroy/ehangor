@@ -28,8 +28,8 @@ Observar con material sintético qué operaciones de contenedor (MKV, MP4) conse
 | `results/baseline-run/es.srt` | result | `cd1c08946bfa…` | sin hash registrado |
 | `results/baseline-run/en.vtt` | result | `d2f8264dfea8…` | sin hash registrado |
 
-Los nombres de los guiones se conservan tal como los registra la evidencia
-(identidad por nombre y SHA-256), aunque no sigan *kebab-case*.
+Los nombres de los guiones se conservan tal como se usaron (identidad por nombre y
+SHA-256), aunque no sigan *kebab-case*.
 
 ## Cómo reproducir
 

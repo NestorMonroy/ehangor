@@ -43,8 +43,8 @@ Conservar los guiones propios de inventario, conversión por lotes y controles d
 | `findings/integral-audit.md` | finding | `7324457ec42b…` | sin hash registrado |
 | `findings/integral-audit-reverification.md` | finding | `753a0fec05a1…` | sin hash registrado |
 
-Los nombres de los guiones se conservan tal como los registra la evidencia
-(identidad por nombre y SHA-256), aunque no sigan *kebab-case*.
+Los nombres de los guiones se conservan tal como se usaron (identidad por nombre y
+SHA-256), aunque no sigan *kebab-case*.
 
 ## Cómo reproducir
 

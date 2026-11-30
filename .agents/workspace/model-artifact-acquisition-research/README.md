@@ -22,12 +22,10 @@ Conservar los hallazgos operativos del frente model-acquisition.
 |---|---|---|---|
 | `findings/model-acquisition-agent.md` | finding | `d82222fccbc6…` | sin hash registrado |
 
-Los nombres de los guiones se conservan tal como los registra la evidencia
-(identidad por nombre y SHA-256), aunque no sigan *kebab-case*.
 
 ## Cómo reproducir
 
-- (ninguno)
+- No aplica: la actividad conserva hallazgos operativos; su contenido canónico está en las autoridades de destino.
 
 ## Limitaciones
 

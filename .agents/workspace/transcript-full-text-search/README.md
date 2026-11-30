@@ -24,8 +24,8 @@ Comprobar si un segmento temporizado se localiza con su instante sin LLM, con tr
 | `results/fts-result.json` | result | `f09a5c8c2d2c…` | coincide con 1 registro(s) |
 | `results/fts-evidence.json` | result | `7232c4a8d228…` | coincide con 1 registro(s) |
 
-Los nombres de los guiones se conservan tal como los registra la evidencia
-(identidad por nombre y SHA-256), aunque no sigan *kebab-case*.
+Los nombres de los guiones se conservan tal como se usaron (identidad por nombre y
+SHA-256), aunque no sigan *kebab-case*.
 
 ## Cómo reproducir
 

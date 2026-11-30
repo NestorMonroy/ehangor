@@ -24,12 +24,10 @@ Conservar los hallazgos operativos de los frentes ogam-platform y ogam-resources
 | `findings/ogam-platform-agent.md` | finding | `4494cba48d63…` | sin hash registrado |
 | `findings/ogam-resources-agent.md` | finding | `e44f8806a5ff…` | sin hash registrado |
 
-Los nombres de los guiones se conservan tal como los registra la evidencia
-(identidad por nombre y SHA-256), aunque no sigan *kebab-case*.
 
 ## Cómo reproducir
 
-- (ninguno)
+- No aplica: la actividad conserva hallazgos operativos; su contenido canónico está en las autoridades de destino.
 
 ## Limitaciones
 

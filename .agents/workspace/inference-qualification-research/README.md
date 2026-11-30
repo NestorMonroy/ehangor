@@ -26,8 +26,8 @@ Conservar los medios propios de la investigación de cualificación que no está
 | `findings/qualification-agent-first-run.md` | finding | `bcdaa5172650…` | sin hash registrado |
 | `findings/qualification-agent-extension.md` | finding | `66e9d4529f7e…` | sin hash registrado |
 
-Los nombres de los guiones se conservan tal como los registra la evidencia
-(identidad por nombre y SHA-256), aunque no sigan *kebab-case*.
+Los nombres de los guiones se conservan tal como se usaron (identidad por nombre y
+SHA-256), aunque no sigan *kebab-case*.
 
 ## Cómo reproducir
 

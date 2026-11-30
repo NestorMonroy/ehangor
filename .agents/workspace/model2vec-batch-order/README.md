@@ -32,8 +32,8 @@ Comprobar si StaticModel::encode devuelve los embeddings de un lote en el orden 
 | `results/threads-4.time` | result | `8316a64b8e87…` | sin hash registrado |
 | `results/potion-base-8m-commits.txt` | result | `3e105a71b4e0…` | sin hash registrado |
 
-Los nombres de los guiones se conservan tal como los registra la evidencia
-(identidad por nombre y SHA-256), aunque no sigan *kebab-case*.
+Los nombres de los guiones se conservan tal como se usaron (identidad por nombre y
+SHA-256), aunque no sigan *kebab-case*.
 
 ## Cómo reproducir
 

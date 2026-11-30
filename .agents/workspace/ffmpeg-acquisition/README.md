@@ -24,12 +24,10 @@ Conservar los hallazgos del frente ffmpeg y el resumen de población de pruebas 
 | `findings/ffmpeg-agent.md` | finding | `89dd06d8cf03…` | sin hash registrado |
 | `results/ffmpeg-baseline.json` | result | `ecb1025fee9d…` | sin hash registrado |
 
-Los nombres de los guiones se conservan tal como los registra la evidencia
-(identidad por nombre y SHA-256), aunque no sigan *kebab-case*.
 
 ## Cómo reproducir
 
-- (ninguno)
+- No aplica: la actividad conserva hallazgos operativos; su contenido canónico está en las autoridades de destino.
 
 ## Limitaciones
 

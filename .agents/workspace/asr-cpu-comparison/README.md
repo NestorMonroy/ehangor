@@ -36,8 +36,8 @@ Medir error, memoria, CPU y carga de varias combinaciones ASR en CPU sobre habla
 | `results/timing-aborted.log` | result | `96ab6c440d99…` | sin hash registrado |
 | `findings/speech-agent.md` | finding | `7e72e4cb909e…` | sin hash registrado |
 
-Los nombres de los guiones se conservan tal como los registra la evidencia
-(identidad por nombre y SHA-256), aunque no sigan *kebab-case*.
+Los nombres de los guiones se conservan tal como se usaron (identidad por nombre y
+SHA-256), aunque no sigan *kebab-case*.
 
 ## Cómo reproducir
 
