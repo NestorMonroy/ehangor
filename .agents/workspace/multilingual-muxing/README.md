@@ -44,6 +44,7 @@ SHA-256), aunque no sigan *kebab-case*.
 
 ## Limitaciones
 
+- scripts/mux.py está atado al registro conservado: afirma los tiempos medidos de esa ejecución (mux.py:8, burn_seconds=0.149 y copy_seconds=0.043) y los SHA-256 de entradas, salidas y paquetes escritos en él (mux.py:94-99), así que solo regenera el JSON publicado desde ese registro y no analiza otra ejecución; sobre el registro de una ejecución nueva de run.sh falla con AssertionError en la línea 8 (/tmp/kr2-work/mux-baseline-run.err, segunda pasada). Añadido por preservation-corrections (P8 de clean-configuration-recovery).
 - Los SHA-256 de contenedores MKV cambian entre ejecuciones (metadatos del multiplexor); los hashes de paquetes y de salidas MP4/SRT son estables (stability_note del JSON publicado; confirmado en esta recuperación).
 - El registro de una ejecución anterior de la 1.4.2 (e2.mkv 43f19fc4…) no se conservó (stability_note).
 
