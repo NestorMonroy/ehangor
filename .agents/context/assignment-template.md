@@ -35,6 +35,19 @@ Además, la coordinación indica: rama y SHA de partida, ruta del *worktree* y
 Skills que debe aplicar (`.agents/skills/<skill>/SKILL.md`). Ningún entorno las
 descubre solo.
 
+## Reglas de uso
+
+- `objective` conserva el texto literal del encargo; si la coordinación lo
+  resume, cita también el original.
+- Al empezar, el agente comprueba las premisas de la asignación (rutas,
+  ramas, autoridades, estado declarado) y registra en sus hallazgos cualquier
+  corrección.
+- Si falta un campo necesario para actuar (por ejemplo `write_scope` o
+  `acceptance_criteria`), el agente no lo inventa: lo pide a la coordinación y
+  continúa solo con lo que no dependa de él.
+- Antes de lanzar asignaciones concurrentes, la coordinación comprueba que
+  ningún `write_scope` contiene a otro por prefijo de ruta.
+
 ## Identidades que la asignación no confunde
 
 | Identidad | Qué identifica | Dónde se registra | Persistente |

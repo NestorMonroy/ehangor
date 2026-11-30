@@ -41,7 +41,8 @@ reasignarse.
    nuevo, motivo).
 6. Commit del hito en la rama propia (`ws/<task_id>`), con mensaje conforme al
    *hook*.
-7. Actualizar en `manifest.json` `artifacts`, `evidence` e `integration`.
+7. Actualizar en `manifest.json` `artifacts`, `evidence`, `limitations` e
+   `integration`.
 
 ## Restricciones
 

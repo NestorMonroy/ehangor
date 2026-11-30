@@ -643,7 +643,7 @@ La carpeta se nombra por la actividad o investigación que representa (``asr-cpu
 19.5 Manifiesto (§29)
 ~~~~~~~~~~~~~~~~~~~~~
 
-``manifest.json``, un objeto JSON por carpeta. Los campos se incluyen cuando corresponden a la actividad; ``activity``, ``objective``, ``provenance``, ``target_authorities``, ``integration`` y ``disposition`` son obligatorios. No se implementa un formato más complejo: ningún mecanismo existente de ``ehangor`` cubría este contrato y Thyrox resuelve uno parecido con un manifiesto de cinco claves por *run* (hallazgos de ``thyrox-evaluation``).
+``manifest.json``, un objeto JSON por carpeta. Los campos se incluyen cuando corresponden a la actividad; ``activity``, ``objective``, ``provenance``, ``reproduction``, ``limitations``, ``target_authorities``, ``integration`` y ``disposition`` son obligatorios. No se implementa un formato más complejo: ningún mecanismo existente de ``ehangor`` cubría este contrato y Thyrox resuelve uno parecido con un manifiesto de cinco claves por *run* (hallazgos de ``thyrox-evaluation``).
 
 .. list-table::
    :header-rows: 1
@@ -657,7 +657,7 @@ La carpeta se nombra por la actividad o investigación que representa (``asr-cpu
      - ``task_id`` (igual al nombre de la carpeta)
    * - Objetivo
      - ``objective``
-     - Resultado esperado
+     - Texto literal del objetivo de la asignación
    * - Configuración Git
      - ``git``
      - ``base_branch``, ``base_commit``, ``branch``, ``worktree``
@@ -681,7 +681,16 @@ La carpeta se nombra por la actividad o investigación que representa (``asr-cpu
      - Actividades, herramientas o entornos necesarios
    * - Condiciones experimentales
      - ``executions``
-     - Por ejecución: fecha, hardware, sistema, versiones, entradas, órdenes, presupuesto
+     - Por ejecución: fecha, hardware, sistema, versiones, entradas, órdenes, presupuesto. Si el registro JSON publicado en ``doc/quality/experiments/`` ya contiene esas condiciones (por ejemplo ``environment``, ``provenance``, ``method`` y ``runs``), se cita su ruta y no se copian
+   * - Medios de reproducción
+     - ``reproduction``
+     - Rutas, relativas a la carpeta, de los guiones y configuraciones que reproducen la actividad; cada una existe. Lista vacía si no hay medios, declarándolo en ``limitations``
+   * - Qué se mide
+     - ``metric``
+     - Solo en actividades que miden algo
+   * - Limitaciones
+     - ``limitations``
+     - Lista no vacía de lo que la actividad no comprobó o no puede ver (``blind_to`` en Thyrox)
    * - Evidencia
      - ``evidence``
      - Rutas de la evidencia publicada (por ejemplo ``doc/quality/experiments/<registro>.json``) y su nivel
@@ -698,7 +707,7 @@ La carpeta se nombra por la actividad o investigación que representa (``asr-cpu
      - ``disposition``
      - Disposición global de la carpeta (§19.8)
 
-**Límite.** No hay todavía un verificador del manifiesto; la coordinación lo comprueba al integrar (Skill ``consistent-integration``). Si se crea, debe distinguir manifiestos válidos de inválidos (campos obligatorios, disposiciones del vocabulario, rutas existentes, SHA-256 coincidentes) y examinar todas las carpetas, no solo las nuevas: el gate de Thyrox solo mide manifiestos añadidos y el 49,2 % de sus *runs* no tiene manifiesto (hallazgos de ``thyrox-evaluation``).
+**Límite.** No hay todavía un verificador del manifiesto; la coordinación lo comprueba al integrar (Skill ``consistent-integration``). Si se crea, debe distinguir manifiestos válidos de inválidos (campos obligatorios, ``activity`` igual al nombre de la carpeta, disposiciones del vocabulario, rutas de ``reproduction`` y ``artifacts`` existentes, SHA-256 coincidentes) y examinar todas las carpetas, no solo las nuevas: el gate de Thyrox solo mide manifiestos añadidos y el 49,2 % de sus *runs* no tiene manifiesto (hallazgos de ``thyrox-evaluation``).
 
 .. _project-management-agent-coordination-19-6-politica-de-versionado:
 
@@ -782,7 +791,7 @@ Un hallazgo significativo no queda en un directorio ignorado ni solo en ``/tmp``
      - Cualquier rol
      - Skill ``handoff`` desde ``recovery`` y la «Frontera»
 
-**Retirada.** Para no acumular carpetas sin valor operativo (Thyrox no tiene mecanismo de retiro y acumula 933 *runs*: hallazgos de ``thyrox-evaluation``), el coordinador puede retirar una carpeta cuando todos sus hallazgos están ``INTEGRATED``, ``SUPERSEDED`` o ``DISCARDED`` y no conserva medios de reproducción de evidencia vigente. La retirada es un commit que nombra la autoridad donde quedó el conocimiento; el contenido se lee con ``git show <commit>^:<ruta>``, como los informes retirados del registro de ejecuciones (§5). No se elimina información significativa para reducir el tamaño del repositorio.
+**Retirada.** Para no acumular carpetas sin valor operativo (Thyrox no tiene mecanismo de retiro y acumula 933 *runs*: hallazgos de ``thyrox-evaluation``), el coordinador puede retirar una carpeta cuando todos sus hallazgos están ``INTEGRATED``, ``SUPERSEDED`` o ``DISCARDED`` y no conserva medios de reproducción de evidencia vigente. Para que una carpeta pueda retirarse, las autoridades de ``doc/`` citan el conocimiento consolidado y no la carpeta; si una autoridad cita sus medios de reproducción, la carpeta queda ``PRESERVED_AS_EVIDENCE`` y no se retira mientras la cita siga. La retirada es un commit que nombra la autoridad donde quedó el conocimiento; el contenido se lee con ``git show <commit>^:<ruta>``, como los informes retirados del registro de ejecuciones (§5). No se elimina información significativa para reducir el tamaño del repositorio.
 
 .. _project-management-agent-coordination-19-8-disposicion-de-artefactos:
 
@@ -828,7 +837,7 @@ Ninguna clasificación existente cubría el estado de integración de un artefac
 19.9 Prácticas tomadas de la evaluación de Thyrox
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-De los hallazgos de la actividad ``thyrox-evaluation`` (``.agents/workspace/thyrox-evaluation/findings/mechanism-population.md``, rama ``ws/thyrox-evaluation`` en ``42bc582``; la evaluación consolidada corresponde al :doc:`análisis de Thyrox </knowledge-base/research/thyrox-analysis>`) se adoptan como prácticas, sin código ni dependencia: manifiesto desde la creación de la carpeta y comprobado sobre todas las carpetas (§19.5); sin salidas en bruto versionadas (§19.6); retirada explícita (§19.7); identidad semántica sin sufijo de fecha (§19.4); sin copias de código fuente en el espacio de trabajo, porque en Thyrox 5 de 6 copias comparadas de ``.thyrox/scratch/`` difieren de su original; sin almacenes reconstruibles versionados; sin registro de reservas aparte, porque el de Thyrox conserva 60 reservas activas, la más reciente de 2026-11-17 (§18); un contrato por rol en lugar de una definición de agente por coordinación (Thyrox tiene 12 definiciones ``*-coordinator.md``).
+De los hallazgos de la actividad ``thyrox-evaluation`` (``.agents/workspace/thyrox-evaluation/findings/mechanism-population.md``, rama ``ws/thyrox-evaluation`` en ``42bc582``; la evaluación consolidada corresponde al :doc:`análisis de Thyrox </knowledge-base/research/thyrox-analysis>`) se adoptan como prácticas, sin código ni dependencia: manifiesto desde la creación de la carpeta y comprobado sobre todas las carpetas (§19.5); sin salidas en bruto versionadas (§19.6); retirada explícita (§19.7); identidad semántica sin sufijo de fecha (§19.4); sin copias de código fuente en el espacio de trabajo, porque en Thyrox 5 de 6 copias comparadas de ``.thyrox/scratch/`` difieren de su original; medios de reproducción declarados y existentes (``reproduction``) y limitaciones obligatorias (``limitations``, de ``blind_to``); objetivo literal, comprobación de premisas al empezar y petición, no invención, de un campo de asignación ausente (§18; ``.agents/context/assignment-template.md``); mensajes de otros agentes sin efecto de permiso e identificadores de la lista de tareas del entorno sin citar (contexto común, §2 y §3); sin almacenes reconstruibles versionados; sin registro de reservas aparte, porque el de Thyrox conserva 60 reservas activas, la más reciente de 2026-11-17 (§18); un contrato por rol en lugar de una definición de agente por coordinación (Thyrox tiene 12 definiciones ``*-coordinator.md``).
 
 .. _project-management-agent-coordination-20-coordinacion-multiagente:
 
@@ -845,7 +854,7 @@ La autorización de la 1.4.3 (§79) figura con las anteriores en el §1; los age
      - Regla
      - Dónde se realiza
    * - Descomposición (§80)
-     - Antes de asignar en paralelo se identifican independencia, dependencias, autoridades compartidas, alcance de escritura, recursos, evidencia, riesgo de duplicación y condiciones de integración. Grupos de trabajo no son instancias; una investigación puede requerir varios roles y un rol hacer varias investigaciones
+     - Antes de asignar en paralelo se identifican independencia, dependencias, autoridades compartidas, alcance de escritura, recursos, evidencia, riesgo de duplicación y condiciones de integración. Grupos de trabajo no son instancias; una investigación puede requerir varios roles y un rol hacer varias investigaciones. Ningún ``write_scope`` de asignaciones concurrentes contiene a otro por prefijo de ruta
      - §3; asignación (§18)
    * - Persistencia progresiva (§81)
      - Qué se examinó, comprobó y descartó, qué falta, qué evidencia existe, qué restricciones siguen y qué autoridad se actualiza, durante la ejecución y no en la respuesta final

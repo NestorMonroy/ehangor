@@ -28,7 +28,8 @@ una ejecución; al recuperar un experimento anterior.
    modelo o entrada (URL, revisión, SHA-256, licencia), presupuesto de disco y
    commit de partida.
 2. Guiones y configuración propios en
-   `.agents/workspace/<task_id>/scripts/` y `configuration/`. Los `.py` pasan
+   `.agents/workspace/<task_id>/scripts/` y `configuration/`, declarados en
+   `reproduction` del manifiesto. Los `.py` pasan
    los gates `format` y `lint` (`ruff` examina `.agents/`); `mypy` no los
    examina.
 3. Descargas, entornos y salidas intermedias fuera del repositorio.
@@ -36,7 +37,8 @@ una ejecución; al recuperar un experimento anterior.
    del de pared si la máquina está compartida.
 5. Resultado en un registro JSON en `doc/quality/experiments/` (autoridad de la
    evidencia; lo integra la coordinación con su fila de disposición). El
-   workspace referencia ese JSON y no lo copia.
+   workspace referencia ese JSON y no lo copia; si el JSON ya registra las
+   condiciones, `executions` cita su ruta en lugar de repetirlas.
 6. Al terminar, borrar lo descargado si el presupuesto lo exige, conservando
    URL, revisión y SHA-256.
 7. Para comprobar las siete verificaciones como evidencia:

@@ -53,7 +53,9 @@ mecanismos; lista de riesgos; modelo de verificación (§9).
 ## 7. Operaciones permitidas
 
 - Crear asignaciones con los campos de `.agents/context/assignment-template.md`
-  y reservar en ellas los identificadores compartidos que el agente puede crear.
+  y reservar en ellas los identificadores compartidos que el agente puede crear;
+  antes de lanzarlas en paralelo, comprobar que ningún `write_scope` contiene a
+  otro por prefijo de ruta.
 - Crear *worktrees* y ramas `ws/<task_id>`; crear carpetas de actividad en
   `.agents/workspace/`.
 - Integrar ramas de agentes en la rama de trabajo de la ejecución; aplicar
