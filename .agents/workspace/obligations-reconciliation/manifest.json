@@ -43,7 +43,7 @@
       "kind": "finding",
       "disposition": "PENDING_INTEGRATION",
       "authority": "doc/project-management/compliance-matrix.rst",
-      "sha256": "2b8a5d7c6775d09df9d2b4f559363ea1fd1c30e94572ed1ccbb0238b9463b69e"
+      "sha256": "655635b3a4400a4c49fe39aaf5ab252e48adf0e0de6d330d7f54b0f5f7ad9c74"
     },
     {
       "path": "findings/proposals.md",

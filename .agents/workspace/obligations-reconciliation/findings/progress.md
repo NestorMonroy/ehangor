@@ -250,3 +250,12 @@ publicados, contra `common.md` §4). Los decide la coordinación.
   individual de hallazgos (19); declaración de campos no recuperables (76).
 - Cómo continuar: editar la matriz y ejecutar
   `uv run python -m tools.governance.check_compliance --write`.
+
+## Verificación de la segunda fase (sobre `cab8fd6`, árbol limpio)
+
+- `run_checks` sin regenerar la vista: siete gates PASSED (1180 pruebas
+  satisfactorias, 16 deseleccionadas); con la vista regenerada solo en el
+  árbol: igual. `sphinx-build -E -W -q -b html doc /tmp/w143-oblig-tmp/html`:
+  código 0. Salida de Sphinx borrada, vista restaurada, `git status` limpio.
+- `check_compliance` OK (1219); `check_agent_workspace --git`: 45 carpetas,
+  757 artefactos, 0 problemas.
