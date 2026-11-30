@@ -10,12 +10,16 @@
     {
       "path": "scripts/check_integration_line.sh",
       "sha256": "927e5543bc53ba0c951bdb66969507f0ec5032e2ab97e65a5cba791b4f327a49",
-      "disposition": "PRESERVED_AS_EVIDENCE"
+      "disposition": "SUPERSEDED",
+      "superseded_by": "scripts/check-integration-line.sh",
+      "note": "Conservado tal como se ejecutó para los resultados de 1.4.2 y la primera sonda"
     },
     {
       "path": "results/synthetic-probe.tsv",
       "sha256": "c0091390d4a234d39c847685e5d01f0701f032a9b64d3beb32cef82b75fee1ee",
-      "disposition": "PRESERVED_AS_EVIDENCE"
+      "disposition": "SUPERSEDED",
+      "superseded_by": "results/synthetic-probe-three-defects.tsv",
+      "note": "Commits 9c56e93 y 6790fb2 sin referencia que los conserve"
     },
     {
       "path": "results/integration-line-3a96c90-5d15513.tsv",
@@ -33,16 +37,37 @@
       "role": "script",
       "sha256": "8cea94d79f2e81b6cde8a42c30e0788d7ada3b828eb97816d8f828c5f477b204",
       "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "scripts/check-integration-line.sh",
+      "role": "script",
+      "sha256": "bc88f4895414c9dc4afedd7bad97a6a61844bfb513a1facca9152b195295eb2b",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "scripts/run-synthetic-probe.sh",
+      "role": "script",
+      "sha256": "c6310932d53ff246d06b044ed4b63be6e251db1a171808866241bfee59424ffa",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/synthetic-probe-three-defects.tsv",
+      "role": "result",
+      "sha256": "fb25bba4caa9fa4a3a7a8a1e77d8efa8b71c94147e09ed093f7bfbbfbb21669d",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     }
   ],
   "reproduction": [
-    "scripts/check_integration_line.sh",
+    "scripts/check-integration-line.sh",
+    "scripts/run-synthetic-probe.sh",
     "scripts/merge-prepared.sh",
     "scripts/finish-integration.sh"
   ],
-  "metric": "commits failing check_toctree, check_links or document_disposition --check-output per first-parent commit",
+  "metric": "per first-parent commit: check_toctree, check_links, document_disposition --check-output and, when present, check_agent_workspace --git",
   "limitations": [
-    "no per-commit Sphinx build; view counts references from .agents Markdown"
+    "No per-commit Sphinx build: a PASS of the line checker is not a PASS of the docs gate",
+    "The disposition view counts references from .agents Markdown, so every merge of a ws branch regenerates it",
+    "The first probe commits 9c56e93 and 6790fb2 are not referenced by any branch; the probe is now rebuilt from run-synthetic-probe.sh"
   ],
   "target_authorities": [
     "doc/project-management/compliance-matrix.rst",
@@ -61,6 +86,7 @@
     "note": "pending closing run; Actividad del coordinador sin rama; b59875f introdujo antes solo scripts/check_integration_line.sh por error (INC1). El TSV de la línea de la 1.4.3 se añade al cerrar (README)"
   },
   "recovery": [
-    "scripts/check_integration_line.sh <repo> <range> <out.tsv>"
+    "scripts/check-integration-line.sh <repo> <range> <out.tsv> [<logs-dir>]",
+    "scripts/run-synthetic-probe.sh <disposable-clone> <base> <python> <out.tsv>"
   ]
 }
