@@ -1,0 +1,97 @@
+{
+  "activity": "continuity-decisions",
+  "kind": "findings",
+  "title": "Preparación de las decisiones del Responsable (plan de continuidad)",
+  "objective": "Conservar los hallazgos operativos del frente decisions.",
+  "git": {
+    "recovery": {
+      "base_branch": "process/agent-development-reconciliation",
+      "base_commit": "b76c634",
+      "branch": "ws/knowledge-recovery",
+      "worktree": "/tmp/w143-recovery"
+    },
+    "origin": {
+      "fronts": {
+        "ws/decisions": "dd03102"
+      }
+    },
+    "origin_commits_in_history": {
+      "dd03102": true
+    }
+  },
+  "scope": {
+    "write_scope": [
+      ".agents/workspace/continuity-decisions/**"
+    ]
+  },
+  "provenance": {
+    "instruction": "1.4.2",
+    "agent": "decisions",
+    "execution": "RUN-1.4.2",
+    "recovered_by": "knowledge-recovery (RUN-1.4.3, instrucción 1.4.3 §14-§21, §27-§32, §205)",
+    "recovered_on": "2026-11-30"
+  },
+  "references": [],
+  "dependencies": [],
+  "experimental_conditions": null,
+  "artifacts": [
+    {
+      "path": "findings/decisions-agent.md",
+      "role": "finding",
+      "origin": "/tmp/ctx142/findings/decisions.md",
+      "sha256": "e541d4e7cb39e893914b88e484d6d5cc02e2d305766540c71117b7ac3c6ecdf8",
+      "size_bytes": 11012,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    }
+  ],
+  "not_preserved": [
+    {
+      "origin": "/tmp/exp142/decisions/section15.rst",
+      "disposition": "INTEGRATED",
+      "destination": "doc/project-management/continuity-plan.rst",
+      "justification": "Borrador: 438/444 líneas presentes literalmente; 6 no encontradas literalmente",
+      "verification": "Ejecutado (contención de líneas)",
+      "sha256": "7d717258a6ce8a3d167fe3f3ec6884f7e3bf7311b539b95059126266dd09b070",
+      "size_bytes": 44193
+    },
+    {
+      "origin": "/tmp/exp142/decisions/*.json, omnivoice-readme.md",
+      "disposition": "DISCARDED",
+      "destination": "doc/project-management/continuity-plan.rst §15.1",
+      "justification": "Respuestas de la API de Hugging Face y README de terceros consultados para preparar decisiones",
+      "verification": "Inspeccionado"
+    },
+    {
+      "origin": "/tmp/exp142/decisions/view-*.rst, *.diff",
+      "disposition": "SUPERSEDED",
+      "destination": "doc/engineering/document-disposition.rst",
+      "justification": "Copias o diferencias de la vista generada",
+      "verification": "-"
+    },
+    {
+      "origin": "/tmp/ctx142/groups.rst",
+      "disposition": "INTEGRATED",
+      "destination": "doc/project-management/continuity-plan.rst §15.5",
+      "justification": "311/311 líneas presentes literalmente (bloque contenido completo)",
+      "verification": "Ejecutado (contención)",
+      "sha256": "3da1044f0bc46bfcb4e0dd6249d815127d1721baa478b4ae95cf1422771f34ab",
+      "size_bytes": 12492
+    }
+  ],
+  "evidence": [],
+  "target_authorities": [
+    "doc/project-management/continuity-plan.rst"
+  ],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "branch": "ws/knowledge-recovery",
+    "commit": null,
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+  },
+  "reproduction": [],
+  "limitations": [],
+  "recovery": "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
+  "disposition": "PRESERVED_AS_EVIDENCE"
+}
