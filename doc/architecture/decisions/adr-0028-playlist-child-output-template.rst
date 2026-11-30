@@ -7,7 +7,7 @@ ADR-0028: Plantilla de salida de los hijos de una playlist
 :Estado: Aceptada
 :Fecha: 2026-11-23
 :Decisión pendiente que resuelve: D3 del :ref:`plan de E2 <project-management-iteration-plan-e2-49-decisiones-pendientes-del-responsable>`
-:Sustituye en parte: el valor de ``playlist_output_template`` del :doc:`diseño, Parte 2 </architecture/02-flows-persistence-and-operations>`, que pasa a ser una regla y no un ajuste
+:Sustituye en parte: el valor de ``playlist_output_template`` del :doc:`diseño, Parte 2 </architecture/current-flows-persistence-and-operations>`, que pasa a ser una regla y no un ajuste
 
 Contexto
 --------

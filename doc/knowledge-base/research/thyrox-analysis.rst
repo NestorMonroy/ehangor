@@ -694,7 +694,7 @@ Población: los 17 mecanismos del §25 de la instrucción, en ``5bc5c6b``. Fuent
      - ``paths.reach`` (solo para la raíz por omisión)
    * - ``check_rst_convenciones.py`` (295)
      - ``:autor:`` con el nombre de un agente; tablas simples en lugar de ``list-table``
-     - No hay RST; la regla de autoría de ehangor es otra (roles, no productos: :doc:`vocabulario </architecture/00-vocabulary>`)
+     - No hay RST; la regla de autoría de ehangor es otra (roles, no productos: :doc:`vocabulario </architecture/design-vocabulary>`)
      - Convenciones de la referencia
      - Expresiones regulares y git
      - ``--strict``, ``--nuevos``

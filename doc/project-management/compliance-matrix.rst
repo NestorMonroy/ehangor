@@ -1169,7 +1169,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Diccionario canónico con los diez campos y las doce distinciones del §43
      - Modelos de análisis
      - ``PARTIAL``
-     - :doc:`Vocabulario </architecture/00-vocabulary>`: 144 términos con significado y términos que no se usan; distinciones resueltas en :ref:`ambigüedades <analysis-domain-model-3-ambiguedades>` A-01 a A-03 y en la jerarquía. En la 1.4.0, :doc:`diccionario del dominio </analysis/domain-dictionary>` (``e14dba5``) y contratos de concepto con contexto, relaciones, restricciones, invariantes, evidencia y estado (modelo conceptual, §4); Execution/Attempt resuelta (intento como propiedad del job; ejecución candidata)
+     - :doc:`Vocabulario </architecture/design-vocabulary>`: 144 términos con significado y términos que no se usan; distinciones resueltas en :ref:`ambigüedades <analysis-domain-model-3-ambiguedades>` A-01 a A-03 y en la jerarquía. En la 1.4.0, :doc:`diccionario del dominio </analysis/domain-dictionary>` (``e14dba5``) y contratos de concepto con contexto, relaciones, restricciones, invariantes, evidencia y estado (modelo conceptual, §4); Execution/Attempt resuelta (intento como propiedad del job; ejecución candidata)
      - Pendiente de instrucciones anteriores: distinciones Model/Model Installation y Voice/Voice Profile
    * - I100-44
      - 1.0.0, §44; criterio en §86

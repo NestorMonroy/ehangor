@@ -604,7 +604,7 @@ Cada área se juzga por contenido real, necesidad, autoridad y relaciones. **No 
      - Primera publicación. Las versiones de instrucciones **no** son versiones del producto
    * - ``glossary.rst``
      - Navegación del vocabulario
-     - ``architecture/00-vocabulary.rst``
+     - ``architecture/design-vocabulary.rst``
      - Ver §12: no se crea en la 1.3.0
      - —
    * - ``authors.rst``, ``faq.rst``, ``support.rst``

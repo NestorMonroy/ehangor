@@ -24,7 +24,7 @@ Comprobaciones (todas con stop-on-error en el código de salida):
    aceptación, que no son decisiones.
 3. Matriz de completitud (`completeness-matrix` en requirements/use-case-model)
    igual a la calculada a partir de las especificaciones.
-4. Diseño y plataformas (architecture/03-target-architecture-and-evolution):
+4. Diseño y plataformas (architecture/target-architecture-and-evolution):
    las tablas `uc-realization` y `platform-applicability` tienen una fila por
    cada caso de uso aceptado o candidato, y solo esas, con estados de su
    vocabulario (DESIGN_STATES y PLATFORM_STATES). Un candidato tiene el estado

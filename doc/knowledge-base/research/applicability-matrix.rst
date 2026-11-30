@@ -1131,7 +1131,7 @@ Matriz canónica de aplicabilidad
      - Disponible
      - Mide raíces de *addons* de Odoo de Kaupamex; ehangor no tiene esa estructura. Sin salida 2 ante una raíz inexistente
    * - 63
-     - Arquitectura objetivo con adaptadores de plataforma y de canal (:doc:`diseño, Parte 3 </architecture/03-target-architecture-and-evolution>`)
+     - Arquitectura objetivo con adaptadores de plataforma y de canal (:doc:`diseño, Parte 3 </architecture/target-architecture-and-evolution>`)
      - ``DEFER``
      - No implementado
      - No cualificado

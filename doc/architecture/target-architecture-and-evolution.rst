@@ -8,8 +8,8 @@ Diseño — Parte 3: arquitectura objetivo, contratos públicos y evolución mul
 :Fecha: 2026-11-26
 :Base:
 
-   - :doc:`Parte 1 </architecture/01-architecture>`: arquitectura vigente;
-   - :doc:`Parte 2 </architecture/02-flows-persistence-and-operations>`: flujos, persistencia y operación;
+   - :doc:`Parte 1 </architecture/current-architecture>`: arquitectura vigente;
+   - :doc:`Parte 2 </architecture/current-flows-persistence-and-operations>`: flujos, persistencia y operación;
    - :doc:`análisis de requisitos </requirements/requirements-analysis>`: decisiones D-1 a D-21 y contratos de §13;
    - :doc:`ADR-0032 </architecture/decisions/adr-0032-reusable-engine-and-platform-capabilities>` y :doc:`ADR-0033 </architecture/decisions/adr-0033-output-identity-and-storage-references>`.
 :Commit de partida: ``b4ac64a``.
@@ -239,10 +239,10 @@ Los conteos son del :download:`inventario <../quality/experiments/architecture-i
 
 Grafo de imports directos entre componentes, obtenido con grimp (la librería de ``lint-imports``); no tiene ciclos. Los contratos de :ref:`Parte 1, §3 <architecture-01-architecture-3-reglas-de-dependencia>` lo comprueban en cada ``run_checks``.
 
-.. figure:: diagrams/03-target-verified-dependency-graph.svg
+.. figure:: diagrams/target-architecture-verified-dependency-graph.svg
    :alt: Imports directos entre componentes, sin ciclos
 
-   Grafo de dependencias verificado (fuente: ``diagrams/03-target-verified-dependency-graph.puml``).
+   Grafo de dependencias verificado (fuente: ``diagrams/target-architecture-verified-dependency-graph.puml``).
 
 .. list-table::
    :header-rows: 1
@@ -2000,10 +2000,10 @@ La ejecución local no hace confiable toda entrada, y las garantías no impiden 
 
 El diagrama distingue lo que existe (borde continuo) de lo propuesto (borde discontinuo). Las aplicaciones futuras no implican que se ejecuten en el mismo proceso ni que usen Python directamente (§7.4).
 
-.. figure:: diagrams/03-target-logical-view.svg
+.. figure:: diagrams/target-architecture-logical-view.svg
    :alt: Componentes existentes y propuestos de la arquitectura objetivo
 
-   Vista lógica y de componentes (fuente: ``diagrams/03-target-logical-view.puml``).
+   Vista lógica y de componentes (fuente: ``diagrams/target-architecture-logical-view.puml``).
 
 - **Relaciones verificadas:** las de trazo continuo entre componentes existentes coinciden con el grafo de §2.2. La relación ``command_line`` → ``queue_installation`` es propuesta.
 - **Relaciones conceptuales:** las de trazo discontinuo.
@@ -3492,10 +3492,10 @@ Instrucción 2.4.0. Resolución en :doc:`ADR-0034 </architecture/decisions/adr-0
 16.2 Flujo vigente reconstruido desde el código
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. figure:: diagrams/03-target-current-execution-flow.svg
+.. figure:: diagrams/target-architecture-current-execution-flow.svg
    :alt: Procesos, almacén SQLite y mensajes entre la coordinación y los workers
 
-   Flujo vigente reconstruido desde el código (fuente: ``diagrams/03-target-current-execution-flow.puml``).
+   Flujo vigente reconstruido desde el código (fuente: ``diagrams/target-architecture-current-execution-flow.puml``).
 
 .. list-table::
    :header-rows: 1
@@ -4669,10 +4669,10 @@ Diseño de UC-33 a UC-40 (aceptados en la 2.7.0), de los candidatos UC-41 a UC-4
 
 El diagrama agrupa por **capacidad**, no por paquete. Las capacidades de procesamiento y el acceso comercial son futuros y se conectan por los mismos contratos públicos que las demás.
 
-.. figure:: diagrams/03-target-capabilities.svg
+.. figure:: diagrams/target-architecture-capabilities.svg
    :alt: Capacidades agrupadas: interfaces, contratos públicos, núcleo, mecanismos de ejecución y acceso comercial
 
-   Capacidades (fuente: ``diagrams/03-target-capabilities.puml``).
+   Capacidades (fuente: ``diagrams/target-architecture-capabilities.puml``).
 
 La admisión recibe la condición de acceso como una entrada de la elegibilidad a través de un contrato abstracto; ningún componente multimedia depende de un proveedor de pago, publicidad o tienda (§18.7).
 

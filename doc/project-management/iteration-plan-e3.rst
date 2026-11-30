@@ -8,7 +8,7 @@ Plan de la iteración E3
 :Fecha: 2026-11-26
 :Base:
 
-   - :doc:`diseño, Parte 3 </architecture/03-target-architecture-and-evolution>`: arquitectura objetivo, contratos públicos, arquitectura de ejecución (§16), realización de los 26 casos de uso;
+   - :doc:`diseño, Parte 3 </architecture/target-architecture-and-evolution>`: arquitectura objetivo, contratos públicos, arquitectura de ejecución (§16), realización de los 26 casos de uso;
    - :doc:`ADR-0032 </architecture/decisions/adr-0032-reusable-engine-and-platform-capabilities>`, :doc:`ADR-0033 </architecture/decisions/adr-0033-output-identity-and-storage-references>`, :doc:`ADR-0034 </architecture/decisions/adr-0034-single-coordinator-and-isolated-execution>`;
    - :doc:`análisis de requisitos </requirements/requirements-analysis>` y :doc:`lista de riesgos </project-management/risk-list>`.
 :Verificación del plan: ``tools/requirements/check_requirements_model.py`` comprueba:

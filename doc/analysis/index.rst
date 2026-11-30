@@ -43,7 +43,7 @@ Los modelos de análisis describen el problema, no la solución. Donde un modelo
      - :doc:`Modelo conceptual </analysis/domain-model>`
      - Reconstruido en la 1.4.0 y reconciliado en la 1.4.1: 28 conceptos con contrato (20 cualificados, 8 candidatos), 3 pendientes, 39 relaciones, 16 invariantes, 4 vistas en PlantUML, preguntas Q1 a Q17
    * - Diccionario del dominio
-     - Sí, mezclado: :doc:`vocabulario </architecture/00-vocabulary>`, 144 términos (dominio, técnicos, metodológicos e identificadores)
+     - Sí, mezclado: :doc:`vocabulario </architecture/design-vocabulary>`, 144 términos (dominio, técnicos, metodológicos e identificadores)
      - :doc:`Diccionario del dominio </analysis/domain-dictionary>` (significado); el vocabulario conserva los identificadores
      - Nuevo en la 1.4.0: 63 entradas, separación de los 144 términos, divergencias DV-01 a DV-15
    * - Modelos de estados
@@ -55,7 +55,7 @@ Los modelos de análisis describen el problema, no la solución. Donde un modelo
      - :ref:`Modelos de comportamiento, §2.1 <analysis-behavior-models-2-modelos-de-interaccion>`
      - Nuevo en la 1.4.0: siete clases de sucesos
    * - Modelos de interacción
-     - Sí: 5 diagramas de secuencia (:doc:`Parte 2, §1 </architecture/02-flows-persistence-and-operations>`)
+     - Sí: 5 diagramas de secuencia (:doc:`Parte 2, §1 </architecture/current-flows-persistence-and-operations>`)
      - :doc:`Modelos de comportamiento </analysis/behavior-models>`
      - Existente; 3 interacciones de análisis nuevas en la 1.4.0; brecha G-04
    * - Reglas y decisiones

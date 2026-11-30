@@ -90,66 +90,79 @@ Archivos: **308**.
      - Total
      - ``PRESERVE``
      - ``MOVE``
+     - ``RENAME``
      - ``UPDATE``
    * - (raíz)
      - 4
      - 2
+     - 0
      - 0
      - 2
    * - analysis
      - 36
      - 29
      - 6
+     - 0
      - 1
    * - architecture
      - 73
-     - 28
-     - 43
+     - 2
+     - 39
+     - 30
      - 2
    * - business
      - 5
      - 2
      - 2
+     - 0
      - 1
    * - engineering
      - 11
      - 2
      - 8
+     - 0
      - 1
    * - knowledge-base
      - 34
      - 15
      - 17
+     - 0
      - 2
    * - product
      - 3
      - 0
      - 2
+     - 0
      - 1
    * - project-management
      - 22
      - 2
      - 18
+     - 0
      - 2
    * - quality
      - 44
      - 19
      - 24
+     - 0
      - 1
    * - requirements
      - 60
      - 9
      - 50
+     - 0
      - 1
    * - standards
      - 16
      - 0
      - 14
+     - 0
      - 2
    * - **Total**
      - **308**
-     - 108
-     - 184
+     - 82
+     - 180
+     - 30
      - 16
 
 .. list-table::
@@ -688,62 +701,6 @@ Archivos: **308**.
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/00-vocabulary.rst``
-     - Diseño — Parte 0: vocabulario del proyecto
-     - Canónica
-     - reStructuredText
-     - Borrador para revisión
-     - —
-     - 24
-     - 14
-     - ``MOVE``
-     - ``doc/architecture/00-vocabulary.rst``
-     - ``CONVERTED``
-     - Vocabulario de diseño que fija una palabra por concepto para identificadores y términos del diseño (Parte 0 de la serie de diseño): su responsabilidad no es un glosario terminológico general ni el modelo del dominio (1.3.0, §72, §88). Se conserva en ``architecture/`` y se convierte a RST; no se crea ``glossary.rst`` (1.3.0, §71: no adoptar directorios ni documentos automáticamente). La propuesta anterior (RENAME a ``doc/glossary.rst`` con la directiva ``glossary``) se descartó en la conversión del lote E por ese motivo
-     - Ninguno nuevo: las 44 referencias entrantes conservan su destino
-     - ``check_links`` y construcción con ``-W``
-   * - ``architecture/01-architecture.rst``
-     - Diseño — Parte 1: arquitectura, dominio y ciclo de vida
-     - Canónica
-     - reStructuredText
-     - Borrador para revisión (versión 4: componentes con API pública y grafo comprobado)
-     - —
-     - 6
-     - 10
-     - ``MOVE``
-     - ``doc/architecture/01-architecture.rst``
-     - ``CONVERTED``
-     - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
-     - —
-     - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/02-flows-persistence-and-operations.rst``
-     - Diseño — Parte 2: flujos, persistencia y operación
-     - Canónica
-     - reStructuredText
-     - Borrador para revisión (versión 2: vocabulario corregido)
-     - —
-     - 7
-     - 15
-     - ``MOVE``
-     - ``doc/architecture/02-flows-persistence-and-operations.rst``
-     - ``CONVERTED``
-     - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
-     - —
-     - Construcción con ``-W``; enlaces del verificador
-   * - ``architecture/03-target-architecture-and-evolution.rst``
-     - Diseño — Parte 3: arquitectura objetivo, contratos públicos y evolución multiplataforma
-     - Canónica
-     - reStructuredText
-     - Analysis and Design cerrado (instrucciones 2.3.0 y 2.4.0; la 2.4.0 añade la cualificación …
-     - —
-     - 12
-     - 12
-     - ``MOVE``
-     - ``doc/architecture/03-target-architecture-and-evolution.rst``
-     - ``CONVERTED``
-     - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
-     - Ruta fija en el verificador
-     - Mismas poblaciones y tablas generadas del verificador antes y después
    * - ``architecture/architecture-classification.rst``
      - Separar la arquitectura que existe de la que se propone, y registrar qué mecanismos deben preservarse y qué decisiones siguen pendientes.
      - Canónica
@@ -756,6 +713,34 @@ Archivos: **308**.
      - ``doc/architecture/architecture-classification.rst``
      - ``CONVERTED``
      - Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
+     - —
+     - Construcción con ``-W``; enlaces del verificador
+   * - ``architecture/current-architecture.rst``
+     - Diseño — Parte 1: arquitectura, dominio y ciclo de vida
+     - Canónica
+     - reStructuredText
+     - Borrador para revisión (versión 4: componentes con API pública y grafo comprobado)
+     - —
+     - 6
+     - 10
+     - ``RENAME``
+     - ``doc/architecture/current-architecture.rst``
+     - ``CONVERTED``
+     - Renombrado en la 1.4.3 (§133 a §139) desde ``architecture/01-architecture.rst`` con ``git mv``: el prefijo ordinal solo fijaba el orden de lectura, que da el ``toctree``; describe la arquitectura vigente: principios, paquetes, reglas de dependencia, entidades, job events y ciclo de vida. Disposición anterior: MOVE. Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
+     - —
+     - Construcción con ``-W``; enlaces del verificador
+   * - ``architecture/current-flows-persistence-and-operations.rst``
+     - Diseño — Parte 2: flujos, persistencia y operación
+     - Canónica
+     - reStructuredText
+     - Borrador para revisión (versión 2: vocabulario corregido)
+     - —
+     - 7
+     - 15
+     - ``RENAME``
+     - ``doc/architecture/current-flows-persistence-and-operations.rst``
+     - ``CONVERTED``
+     - Renombrado en la 1.4.3 (§133 a §139) desde ``architecture/02-flows-persistence-and-operations.rst`` con ``git mv``: el prefijo ordinal solo fijaba el orden de lectura, que da el ``toctree``; describe los flujos, la persistencia y la operación vigentes (secuencias, esquema SQLite, contrato del worker, CLI y configuración, estrategia de pruebas). Disposición anterior: MOVE. Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
      - —
      - Construcción con ``-W``; enlaces del verificador
    * - ``architecture/decisions/adr-0001-project-scope.rst``
@@ -1332,7 +1317,21 @@ Archivos: **308**.
      - Índice: se traslada, se convierte y su ``toctree`` se revisa (1.3.0 §75; estrategia §13)
      - Documentos huérfanos
      - Construcción con ``-W``: 0 huérfanos
-   * - ``architecture/diagrams/01-architecture-component-dependencies.puml``
+   * - ``architecture/design-vocabulary.rst``
+     - Diseño — Parte 0: vocabulario del proyecto
+     - Canónica
+     - reStructuredText
+     - Borrador para revisión
+     - —
+     - 24
+     - 14
+     - ``RENAME``
+     - ``doc/architecture/design-vocabulary.rst``
+     - ``CONVERTED``
+     - Renombrado en la 1.4.3 (§133 a §139) desde ``architecture/00-vocabulary.rst`` con ``git mv``: el prefijo ordinal solo fijaba el orden de lectura, que da el ``toctree``; el documento es el vocabulario de diseño (identificadores y términos de la solución y del método); el significado de los términos del dominio lo fija el diccionario del dominio. Disposición anterior: MOVE. Vocabulario de diseño que fija una palabra por concepto para identificadores y términos del diseño (Parte 0 de la serie de diseño): su responsabilidad no es un glosario terminológico general ni el modelo del dominio (1.3.0, §72, §88). Se conserva en ``architecture/`` y se convierte a RST; no se crea ``glossary.rst`` (1.3.0, §71: no adoptar directorios ni documentos automáticamente). La propuesta anterior (RENAME a ``doc/glossary.rst`` con la directiva ``glossary``) se descartó en la conversión del lote E por ese motivo
+     - Ninguno nuevo: las 44 referencias entrantes conservan su destino
+     - ``check_links`` y construcción con ``-W``
+   * - ``architecture/diagrams/current-architecture-component-dependencies.puml``
      - Fuente PlantUML de un diagrama citado en architecture/
      - Fuente de diagrama
      - Otro
@@ -1340,27 +1339,27 @@ Archivos: **308**.
      - —
      - 0
      - 0
-     - ``PRESERVE``
-     - ``doc/architecture/diagrams/01-architecture-component-dependencies.puml``
+     - ``RENAME``
+     - ``doc/architecture/diagrams/current-architecture-component-dependencies.puml``
      - ``NONE``
-     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - Renombrado en la 1.4.3 (§133 a §139) desde ``architecture/diagrams/01-architecture-component-dependencies.puml`` con ``git mv``: el prefijo ordinal solo fijaba el orden de lectura, que da el ``toctree``; el prefijo ordinal del documento se sustituye por el nombre semántico del documento propietario; el resto del nombre ya era semántico. Disposición anterior: PRESERVE. Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
      - —
      - check\_diagrams (gate docs); construcción con ``-W``
-   * - ``architecture/diagrams/01-architecture-component-dependencies.svg``
-     - SVG generado de diagrams/01-architecture-component-dependencies.puml, citado con figure en architecture/
+   * - ``architecture/diagrams/current-architecture-component-dependencies.svg``
+     - SVG generado de diagrams/current-architecture-component-dependencies.puml, citado con figure en architecture/
      - Salida generada de su fuente
      - Otro
      - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
      - —
      - 0
      - 0
-     - ``PRESERVE``
-     - ``doc/architecture/diagrams/01-architecture-component-dependencies.svg``
+     - ``RENAME``
+     - ``doc/architecture/diagrams/current-architecture-component-dependencies.svg``
      - ``NONE``
-     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - Renombrado en la 1.4.3 (§133 a §139) desde ``architecture/diagrams/01-architecture-component-dependencies.svg`` con ``git mv``: el prefijo ordinal solo fijaba el orden de lectura, que da el ``toctree``; el prefijo ordinal del documento se sustituye por el nombre semántico del documento propietario; el resto del nombre ya era semántico. Disposición anterior: PRESERVE. Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
      - SVG desactualizado frente a su fuente
      - check\_diagrams (gate docs); construcción con ``-W``
-   * - ``architecture/diagrams/01-architecture-entities-and-contracts.puml``
+   * - ``architecture/diagrams/current-architecture-entities-and-contracts.puml``
      - Fuente PlantUML de un diagrama citado en architecture/
      - Fuente de diagrama
      - Otro
@@ -1368,27 +1367,27 @@ Archivos: **308**.
      - —
      - 0
      - 0
-     - ``PRESERVE``
-     - ``doc/architecture/diagrams/01-architecture-entities-and-contracts.puml``
+     - ``RENAME``
+     - ``doc/architecture/diagrams/current-architecture-entities-and-contracts.puml``
      - ``NONE``
-     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - Renombrado en la 1.4.3 (§133 a §139) desde ``architecture/diagrams/01-architecture-entities-and-contracts.puml`` con ``git mv``: el prefijo ordinal solo fijaba el orden de lectura, que da el ``toctree``; el prefijo ordinal del documento se sustituye por el nombre semántico del documento propietario; el resto del nombre ya era semántico. Disposición anterior: PRESERVE. Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
      - —
      - check\_diagrams (gate docs); construcción con ``-W``
-   * - ``architecture/diagrams/01-architecture-entities-and-contracts.svg``
-     - SVG generado de diagrams/01-architecture-entities-and-contracts.puml, citado con figure en architecture/
+   * - ``architecture/diagrams/current-architecture-entities-and-contracts.svg``
+     - SVG generado de diagrams/current-architecture-entities-and-contracts.puml, citado con figure en architecture/
      - Salida generada de su fuente
      - Otro
      - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
      - —
      - 0
      - 0
-     - ``PRESERVE``
-     - ``doc/architecture/diagrams/01-architecture-entities-and-contracts.svg``
+     - ``RENAME``
+     - ``doc/architecture/diagrams/current-architecture-entities-and-contracts.svg``
      - ``NONE``
-     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - Renombrado en la 1.4.3 (§133 a §139) desde ``architecture/diagrams/01-architecture-entities-and-contracts.svg`` con ``git mv``: el prefijo ordinal solo fijaba el orden de lectura, que da el ``toctree``; el prefijo ordinal del documento se sustituye por el nombre semántico del documento propietario; el resto del nombre ya era semántico. Disposición anterior: PRESERVE. Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
      - SVG desactualizado frente a su fuente
      - check\_diagrams (gate docs); construcción con ``-W``
-   * - ``architecture/diagrams/01-architecture-job-lifecycle.puml``
+   * - ``architecture/diagrams/current-architecture-job-lifecycle.puml``
      - Fuente PlantUML de un diagrama citado en architecture/
      - Fuente de diagrama
      - Otro
@@ -1396,27 +1395,27 @@ Archivos: **308**.
      - —
      - 0
      - 0
-     - ``PRESERVE``
-     - ``doc/architecture/diagrams/01-architecture-job-lifecycle.puml``
+     - ``RENAME``
+     - ``doc/architecture/diagrams/current-architecture-job-lifecycle.puml``
      - ``NONE``
-     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - Renombrado en la 1.4.3 (§133 a §139) desde ``architecture/diagrams/01-architecture-job-lifecycle.puml`` con ``git mv``: el prefijo ordinal solo fijaba el orden de lectura, que da el ``toctree``; el prefijo ordinal del documento se sustituye por el nombre semántico del documento propietario; el resto del nombre ya era semántico. Disposición anterior: PRESERVE. Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
      - —
      - check\_diagrams (gate docs); construcción con ``-W``
-   * - ``architecture/diagrams/01-architecture-job-lifecycle.svg``
-     - SVG generado de diagrams/01-architecture-job-lifecycle.puml, citado con figure en architecture/
+   * - ``architecture/diagrams/current-architecture-job-lifecycle.svg``
+     - SVG generado de diagrams/current-architecture-job-lifecycle.puml, citado con figure en architecture/
      - Salida generada de su fuente
      - Otro
      - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
      - —
      - 0
      - 0
-     - ``PRESERVE``
-     - ``doc/architecture/diagrams/01-architecture-job-lifecycle.svg``
+     - ``RENAME``
+     - ``doc/architecture/diagrams/current-architecture-job-lifecycle.svg``
      - ``NONE``
-     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - Renombrado en la 1.4.3 (§133 a §139) desde ``architecture/diagrams/01-architecture-job-lifecycle.svg`` con ``git mv``: el prefijo ordinal solo fijaba el orden de lectura, que da el ``toctree``; el prefijo ordinal del documento se sustituye por el nombre semántico del documento propietario; el resto del nombre ya era semántico. Disposición anterior: PRESERVE. Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
      - SVG desactualizado frente a su fuente
      - check\_diagrams (gate docs); construcción con ``-W``
-   * - ``architecture/diagrams/02-flows-cancellation.puml``
+   * - ``architecture/diagrams/current-flows-cancellation.puml``
      - Fuente PlantUML de un diagrama citado en architecture/
      - Fuente de diagrama
      - Otro
@@ -1424,27 +1423,27 @@ Archivos: **308**.
      - —
      - 0
      - 0
-     - ``PRESERVE``
-     - ``doc/architecture/diagrams/02-flows-cancellation.puml``
+     - ``RENAME``
+     - ``doc/architecture/diagrams/current-flows-cancellation.puml``
      - ``NONE``
-     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - Renombrado en la 1.4.3 (§133 a §139) desde ``architecture/diagrams/02-flows-cancellation.puml`` con ``git mv``: el prefijo ordinal solo fijaba el orden de lectura, que da el ``toctree``; el prefijo ordinal del documento se sustituye por el nombre semántico del documento propietario; el resto del nombre ya era semántico. Disposición anterior: PRESERVE. Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
      - —
      - check\_diagrams (gate docs); construcción con ``-W``
-   * - ``architecture/diagrams/02-flows-cancellation.svg``
-     - SVG generado de diagrams/02-flows-cancellation.puml, citado con figure en architecture/
+   * - ``architecture/diagrams/current-flows-cancellation.svg``
+     - SVG generado de diagrams/current-flows-cancellation.puml, citado con figure en architecture/
      - Salida generada de su fuente
      - Otro
      - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
      - —
      - 0
      - 0
-     - ``PRESERVE``
-     - ``doc/architecture/diagrams/02-flows-cancellation.svg``
+     - ``RENAME``
+     - ``doc/architecture/diagrams/current-flows-cancellation.svg``
      - ``NONE``
-     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - Renombrado en la 1.4.3 (§133 a §139) desde ``architecture/diagrams/02-flows-cancellation.svg`` con ``git mv``: el prefijo ordinal solo fijaba el orden de lectura, que da el ``toctree``; el prefijo ordinal del documento se sustituye por el nombre semántico del documento propietario; el resto del nombre ya era semántico. Disposición anterior: PRESERVE. Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
      - SVG desactualizado frente a su fuente
      - check\_diagrams (gate docs); construcción con ``-W``
-   * - ``architecture/diagrams/02-flows-download.puml``
+   * - ``architecture/diagrams/current-flows-download.puml``
      - Fuente PlantUML de un diagrama citado en architecture/
      - Fuente de diagrama
      - Otro
@@ -1452,27 +1451,27 @@ Archivos: **308**.
      - —
      - 0
      - 0
-     - ``PRESERVE``
-     - ``doc/architecture/diagrams/02-flows-download.puml``
+     - ``RENAME``
+     - ``doc/architecture/diagrams/current-flows-download.puml``
      - ``NONE``
-     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - Renombrado en la 1.4.3 (§133 a §139) desde ``architecture/diagrams/02-flows-download.puml`` con ``git mv``: el prefijo ordinal solo fijaba el orden de lectura, que da el ``toctree``; el prefijo ordinal del documento se sustituye por el nombre semántico del documento propietario; el resto del nombre ya era semántico. Disposición anterior: PRESERVE. Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
      - —
      - check\_diagrams (gate docs); construcción con ``-W``
-   * - ``architecture/diagrams/02-flows-download.svg``
-     - SVG generado de diagrams/02-flows-download.puml, citado con figure en architecture/
+   * - ``architecture/diagrams/current-flows-download.svg``
+     - SVG generado de diagrams/current-flows-download.puml, citado con figure en architecture/
      - Salida generada de su fuente
      - Otro
      - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
      - —
      - 0
      - 0
-     - ``PRESERVE``
-     - ``doc/architecture/diagrams/02-flows-download.svg``
+     - ``RENAME``
+     - ``doc/architecture/diagrams/current-flows-download.svg``
      - ``NONE``
-     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - Renombrado en la 1.4.3 (§133 a §139) desde ``architecture/diagrams/02-flows-download.svg`` con ``git mv``: el prefijo ordinal solo fijaba el orden de lectura, que da el ``toctree``; el prefijo ordinal del documento se sustituye por el nombre semántico del documento propietario; el resto del nombre ya era semántico. Disposición anterior: PRESERVE. Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
      - SVG desactualizado frente a su fuente
      - check\_diagrams (gate docs); construcción con ``-W``
-   * - ``architecture/diagrams/02-flows-enqueue.puml``
+   * - ``architecture/diagrams/current-flows-enqueue.puml``
      - Fuente PlantUML de un diagrama citado en architecture/
      - Fuente de diagrama
      - Otro
@@ -1480,27 +1479,27 @@ Archivos: **308**.
      - —
      - 0
      - 0
-     - ``PRESERVE``
-     - ``doc/architecture/diagrams/02-flows-enqueue.puml``
+     - ``RENAME``
+     - ``doc/architecture/diagrams/current-flows-enqueue.puml``
      - ``NONE``
-     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - Renombrado en la 1.4.3 (§133 a §139) desde ``architecture/diagrams/02-flows-enqueue.puml`` con ``git mv``: el prefijo ordinal solo fijaba el orden de lectura, que da el ``toctree``; el prefijo ordinal del documento se sustituye por el nombre semántico del documento propietario; el resto del nombre ya era semántico. Disposición anterior: PRESERVE. Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
      - —
      - check\_diagrams (gate docs); construcción con ``-W``
-   * - ``architecture/diagrams/02-flows-enqueue.svg``
-     - SVG generado de diagrams/02-flows-enqueue.puml, citado con figure en architecture/
+   * - ``architecture/diagrams/current-flows-enqueue.svg``
+     - SVG generado de diagrams/current-flows-enqueue.puml, citado con figure en architecture/
      - Salida generada de su fuente
      - Otro
      - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
      - —
      - 0
      - 0
-     - ``PRESERVE``
-     - ``doc/architecture/diagrams/02-flows-enqueue.svg``
+     - ``RENAME``
+     - ``doc/architecture/diagrams/current-flows-enqueue.svg``
      - ``NONE``
-     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - Renombrado en la 1.4.3 (§133 a §139) desde ``architecture/diagrams/02-flows-enqueue.svg`` con ``git mv``: el prefijo ordinal solo fijaba el orden de lectura, que da el ``toctree``; el prefijo ordinal del documento se sustituye por el nombre semántico del documento propietario; el resto del nombre ya era semántico. Disposición anterior: PRESERVE. Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
      - SVG desactualizado frente a su fuente
      - check\_diagrams (gate docs); construcción con ``-W``
-   * - ``architecture/diagrams/02-flows-expansion.puml``
+   * - ``architecture/diagrams/current-flows-expansion.puml``
      - Fuente PlantUML de un diagrama citado en architecture/
      - Fuente de diagrama
      - Otro
@@ -1508,27 +1507,27 @@ Archivos: **308**.
      - —
      - 0
      - 0
-     - ``PRESERVE``
-     - ``doc/architecture/diagrams/02-flows-expansion.puml``
+     - ``RENAME``
+     - ``doc/architecture/diagrams/current-flows-expansion.puml``
      - ``NONE``
-     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - Renombrado en la 1.4.3 (§133 a §139) desde ``architecture/diagrams/02-flows-expansion.puml`` con ``git mv``: el prefijo ordinal solo fijaba el orden de lectura, que da el ``toctree``; el prefijo ordinal del documento se sustituye por el nombre semántico del documento propietario; el resto del nombre ya era semántico. Disposición anterior: PRESERVE. Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
      - —
      - check\_diagrams (gate docs); construcción con ``-W``
-   * - ``architecture/diagrams/02-flows-expansion.svg``
-     - SVG generado de diagrams/02-flows-expansion.puml, citado con figure en architecture/
+   * - ``architecture/diagrams/current-flows-expansion.svg``
+     - SVG generado de diagrams/current-flows-expansion.puml, citado con figure en architecture/
      - Salida generada de su fuente
      - Otro
      - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
      - —
      - 0
      - 0
-     - ``PRESERVE``
-     - ``doc/architecture/diagrams/02-flows-expansion.svg``
+     - ``RENAME``
+     - ``doc/architecture/diagrams/current-flows-expansion.svg``
      - ``NONE``
-     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - Renombrado en la 1.4.3 (§133 a §139) desde ``architecture/diagrams/02-flows-expansion.svg`` con ``git mv``: el prefijo ordinal solo fijaba el orden de lectura, que da el ``toctree``; el prefijo ordinal del documento se sustituye por el nombre semántico del documento propietario; el resto del nombre ya era semántico. Disposición anterior: PRESERVE. Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
      - SVG desactualizado frente a su fuente
      - check\_diagrams (gate docs); construcción con ``-W``
-   * - ``architecture/diagrams/02-flows-recovery-and-resume.puml``
+   * - ``architecture/diagrams/current-flows-recovery-and-resume.puml``
      - Fuente PlantUML de un diagrama citado en architecture/
      - Fuente de diagrama
      - Otro
@@ -1536,27 +1535,27 @@ Archivos: **308**.
      - —
      - 0
      - 0
-     - ``PRESERVE``
-     - ``doc/architecture/diagrams/02-flows-recovery-and-resume.puml``
+     - ``RENAME``
+     - ``doc/architecture/diagrams/current-flows-recovery-and-resume.puml``
      - ``NONE``
-     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - Renombrado en la 1.4.3 (§133 a §139) desde ``architecture/diagrams/02-flows-recovery-and-resume.puml`` con ``git mv``: el prefijo ordinal solo fijaba el orden de lectura, que da el ``toctree``; el prefijo ordinal del documento se sustituye por el nombre semántico del documento propietario; el resto del nombre ya era semántico. Disposición anterior: PRESERVE. Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
      - —
      - check\_diagrams (gate docs); construcción con ``-W``
-   * - ``architecture/diagrams/02-flows-recovery-and-resume.svg``
-     - SVG generado de diagrams/02-flows-recovery-and-resume.puml, citado con figure en architecture/
+   * - ``architecture/diagrams/current-flows-recovery-and-resume.svg``
+     - SVG generado de diagrams/current-flows-recovery-and-resume.puml, citado con figure en architecture/
      - Salida generada de su fuente
      - Otro
      - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
      - —
      - 0
      - 0
-     - ``PRESERVE``
-     - ``doc/architecture/diagrams/02-flows-recovery-and-resume.svg``
+     - ``RENAME``
+     - ``doc/architecture/diagrams/current-flows-recovery-and-resume.svg``
      - ``NONE``
-     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - Renombrado en la 1.4.3 (§133 a §139) desde ``architecture/diagrams/02-flows-recovery-and-resume.svg`` con ``git mv``: el prefijo ordinal solo fijaba el orden de lectura, que da el ``toctree``; el prefijo ordinal del documento se sustituye por el nombre semántico del documento propietario; el resto del nombre ya era semántico. Disposición anterior: PRESERVE. Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
      - SVG desactualizado frente a su fuente
      - check\_diagrams (gate docs); construcción con ``-W``
-   * - ``architecture/diagrams/02-flows-sqlite-model.puml``
+   * - ``architecture/diagrams/current-flows-sqlite-model.puml``
      - Fuente PlantUML de un diagrama citado en architecture/
      - Fuente de diagrama
      - Otro
@@ -1564,27 +1563,27 @@ Archivos: **308**.
      - —
      - 0
      - 0
-     - ``PRESERVE``
-     - ``doc/architecture/diagrams/02-flows-sqlite-model.puml``
+     - ``RENAME``
+     - ``doc/architecture/diagrams/current-flows-sqlite-model.puml``
      - ``NONE``
-     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - Renombrado en la 1.4.3 (§133 a §139) desde ``architecture/diagrams/02-flows-sqlite-model.puml`` con ``git mv``: el prefijo ordinal solo fijaba el orden de lectura, que da el ``toctree``; el prefijo ordinal del documento se sustituye por el nombre semántico del documento propietario; el resto del nombre ya era semántico. Disposición anterior: PRESERVE. Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
      - —
      - check\_diagrams (gate docs); construcción con ``-W``
-   * - ``architecture/diagrams/02-flows-sqlite-model.svg``
-     - SVG generado de diagrams/02-flows-sqlite-model.puml, citado con figure en architecture/
+   * - ``architecture/diagrams/current-flows-sqlite-model.svg``
+     - SVG generado de diagrams/current-flows-sqlite-model.puml, citado con figure en architecture/
      - Salida generada de su fuente
      - Otro
      - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
      - —
      - 0
      - 0
-     - ``PRESERVE``
-     - ``doc/architecture/diagrams/02-flows-sqlite-model.svg``
+     - ``RENAME``
+     - ``doc/architecture/diagrams/current-flows-sqlite-model.svg``
      - ``NONE``
-     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - Renombrado en la 1.4.3 (§133 a §139) desde ``architecture/diagrams/02-flows-sqlite-model.svg`` con ``git mv``: el prefijo ordinal solo fijaba el orden de lectura, que da el ``toctree``; el prefijo ordinal del documento se sustituye por el nombre semántico del documento propietario; el resto del nombre ya era semántico. Disposición anterior: PRESERVE. Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
      - SVG desactualizado frente a su fuente
      - check\_diagrams (gate docs); construcción con ``-W``
-   * - ``architecture/diagrams/03-target-capabilities.puml``
+   * - ``architecture/diagrams/target-architecture-capabilities.puml``
      - Fuente PlantUML de un diagrama citado en architecture/
      - Fuente de diagrama
      - Otro
@@ -1592,27 +1591,27 @@ Archivos: **308**.
      - —
      - 0
      - 0
-     - ``PRESERVE``
-     - ``doc/architecture/diagrams/03-target-capabilities.puml``
+     - ``RENAME``
+     - ``doc/architecture/diagrams/target-architecture-capabilities.puml``
      - ``NONE``
-     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - Renombrado en la 1.4.3 (§133 a §139) desde ``architecture/diagrams/03-target-capabilities.puml`` con ``git mv``: el prefijo ordinal solo fijaba el orden de lectura, que da el ``toctree``; el prefijo ordinal del documento se sustituye por el nombre semántico del documento propietario; el resto del nombre ya era semántico. Disposición anterior: PRESERVE. Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
      - —
      - check\_diagrams (gate docs); construcción con ``-W``
-   * - ``architecture/diagrams/03-target-capabilities.svg``
-     - SVG generado de diagrams/03-target-capabilities.puml, citado con figure en architecture/
+   * - ``architecture/diagrams/target-architecture-capabilities.svg``
+     - SVG generado de diagrams/target-architecture-capabilities.puml, citado con figure en architecture/
      - Salida generada de su fuente
      - Otro
      - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
      - —
      - 0
      - 0
-     - ``PRESERVE``
-     - ``doc/architecture/diagrams/03-target-capabilities.svg``
+     - ``RENAME``
+     - ``doc/architecture/diagrams/target-architecture-capabilities.svg``
      - ``NONE``
-     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - Renombrado en la 1.4.3 (§133 a §139) desde ``architecture/diagrams/03-target-capabilities.svg`` con ``git mv``: el prefijo ordinal solo fijaba el orden de lectura, que da el ``toctree``; el prefijo ordinal del documento se sustituye por el nombre semántico del documento propietario; el resto del nombre ya era semántico. Disposición anterior: PRESERVE. Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
      - SVG desactualizado frente a su fuente
      - check\_diagrams (gate docs); construcción con ``-W``
-   * - ``architecture/diagrams/03-target-current-execution-flow.puml``
+   * - ``architecture/diagrams/target-architecture-current-execution-flow.puml``
      - Fuente PlantUML de un diagrama citado en architecture/
      - Fuente de diagrama
      - Otro
@@ -1620,27 +1619,27 @@ Archivos: **308**.
      - —
      - 0
      - 0
-     - ``PRESERVE``
-     - ``doc/architecture/diagrams/03-target-current-execution-flow.puml``
+     - ``RENAME``
+     - ``doc/architecture/diagrams/target-architecture-current-execution-flow.puml``
      - ``NONE``
-     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - Renombrado en la 1.4.3 (§133 a §139) desde ``architecture/diagrams/03-target-current-execution-flow.puml`` con ``git mv``: el prefijo ordinal solo fijaba el orden de lectura, que da el ``toctree``; el prefijo ordinal del documento se sustituye por el nombre semántico del documento propietario; el resto del nombre ya era semántico. Disposición anterior: PRESERVE. Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
      - —
      - check\_diagrams (gate docs); construcción con ``-W``
-   * - ``architecture/diagrams/03-target-current-execution-flow.svg``
-     - SVG generado de diagrams/03-target-current-execution-flow.puml, citado con figure en architecture/
+   * - ``architecture/diagrams/target-architecture-current-execution-flow.svg``
+     - SVG generado de diagrams/target-architecture-current-execution-flow.puml, citado con figure en architecture/
      - Salida generada de su fuente
      - Otro
      - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
      - —
      - 0
      - 0
-     - ``PRESERVE``
-     - ``doc/architecture/diagrams/03-target-current-execution-flow.svg``
+     - ``RENAME``
+     - ``doc/architecture/diagrams/target-architecture-current-execution-flow.svg``
      - ``NONE``
-     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - Renombrado en la 1.4.3 (§133 a §139) desde ``architecture/diagrams/03-target-current-execution-flow.svg`` con ``git mv``: el prefijo ordinal solo fijaba el orden de lectura, que da el ``toctree``; el prefijo ordinal del documento se sustituye por el nombre semántico del documento propietario; el resto del nombre ya era semántico. Disposición anterior: PRESERVE. Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
      - SVG desactualizado frente a su fuente
      - check\_diagrams (gate docs); construcción con ``-W``
-   * - ``architecture/diagrams/03-target-logical-view.puml``
+   * - ``architecture/diagrams/target-architecture-logical-view.puml``
      - Fuente PlantUML de un diagrama citado en architecture/
      - Fuente de diagrama
      - Otro
@@ -1648,27 +1647,27 @@ Archivos: **308**.
      - —
      - 0
      - 0
-     - ``PRESERVE``
-     - ``doc/architecture/diagrams/03-target-logical-view.puml``
+     - ``RENAME``
+     - ``doc/architecture/diagrams/target-architecture-logical-view.puml``
      - ``NONE``
-     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - Renombrado en la 1.4.3 (§133 a §139) desde ``architecture/diagrams/03-target-logical-view.puml`` con ``git mv``: el prefijo ordinal solo fijaba el orden de lectura, que da el ``toctree``; el prefijo ordinal del documento se sustituye por el nombre semántico del documento propietario; el resto del nombre ya era semántico. Disposición anterior: PRESERVE. Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
      - —
      - check\_diagrams (gate docs); construcción con ``-W``
-   * - ``architecture/diagrams/03-target-logical-view.svg``
-     - SVG generado de diagrams/03-target-logical-view.puml, citado con figure en architecture/
+   * - ``architecture/diagrams/target-architecture-logical-view.svg``
+     - SVG generado de diagrams/target-architecture-logical-view.puml, citado con figure en architecture/
      - Salida generada de su fuente
      - Otro
      - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
      - —
      - 0
      - 0
-     - ``PRESERVE``
-     - ``doc/architecture/diagrams/03-target-logical-view.svg``
+     - ``RENAME``
+     - ``doc/architecture/diagrams/target-architecture-logical-view.svg``
      - ``NONE``
-     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - Renombrado en la 1.4.3 (§133 a §139) desde ``architecture/diagrams/03-target-logical-view.svg`` con ``git mv``: el prefijo ordinal solo fijaba el orden de lectura, que da el ``toctree``; el prefijo ordinal del documento se sustituye por el nombre semántico del documento propietario; el resto del nombre ya era semántico. Disposición anterior: PRESERVE. Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
      - SVG desactualizado frente a su fuente
      - check\_diagrams (gate docs); construcción con ``-W``
-   * - ``architecture/diagrams/03-target-verified-dependency-graph.puml``
+   * - ``architecture/diagrams/target-architecture-verified-dependency-graph.puml``
      - Fuente PlantUML de un diagrama citado en architecture/
      - Fuente de diagrama
      - Otro
@@ -1676,24 +1675,24 @@ Archivos: **308**.
      - —
      - 0
      - 0
-     - ``PRESERVE``
-     - ``doc/architecture/diagrams/03-target-verified-dependency-graph.puml``
+     - ``RENAME``
+     - ``doc/architecture/diagrams/target-architecture-verified-dependency-graph.puml``
      - ``NONE``
-     - Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
+     - Renombrado en la 1.4.3 (§133 a §139) desde ``architecture/diagrams/03-target-verified-dependency-graph.puml`` con ``git mv``: el prefijo ordinal solo fijaba el orden de lectura, que da el ``toctree``; el prefijo ordinal del documento se sustituye por el nombre semántico del documento propietario; el resto del nombre ya era semántico. Disposición anterior: PRESERVE. Diagrama PlantUML (DN-08): fuente versionada junto a su SVG; no es un documento
      - —
      - check\_diagrams (gate docs); construcción con ``-W``
-   * - ``architecture/diagrams/03-target-verified-dependency-graph.svg``
-     - SVG generado de diagrams/03-target-verified-dependency-graph.puml, citado con figure en architecture/
+   * - ``architecture/diagrams/target-architecture-verified-dependency-graph.svg``
+     - SVG generado de diagrams/target-architecture-verified-dependency-graph.puml, citado con figure en architecture/
      - Salida generada de su fuente
      - Otro
      - Nuevo en la instrucción ehangor 1.4.0 (§132 a §140): sustituye un bloque Mermaid
      - —
      - 0
      - 0
-     - ``PRESERVE``
-     - ``doc/architecture/diagrams/03-target-verified-dependency-graph.svg``
+     - ``RENAME``
+     - ``doc/architecture/diagrams/target-architecture-verified-dependency-graph.svg``
      - ``NONE``
-     - Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
+     - Renombrado en la 1.4.3 (§133 a §139) desde ``architecture/diagrams/03-target-verified-dependency-graph.svg`` con ``git mv``: el prefijo ordinal solo fijaba el orden de lectura, que da el ``toctree``; el prefijo ordinal del documento se sustituye por el nombre semántico del documento propietario; el resto del nombre ya era semántico. Disposición anterior: PRESERVE. Generado con render\_diagrams; se versiona junto a su fuente (DN-08)
      - SVG desactualizado frente a su fuente
      - check\_diagrams (gate docs); construcción con ``-W``
    * - ``architecture/index.rst``
@@ -1710,6 +1709,20 @@ Archivos: **308**.
      - Índice: se traslada, se convierte y su ``toctree`` se revisa (1.3.0 §75; estrategia §13)
      - Documentos huérfanos
      - Construcción con ``-W``: 0 huérfanos
+   * - ``architecture/target-architecture-and-evolution.rst``
+     - Diseño — Parte 3: arquitectura objetivo, contratos públicos y evolución multiplataforma
+     - Canónica
+     - reStructuredText
+     - Analysis and Design cerrado (instrucciones 2.3.0 y 2.4.0; la 2.4.0 añade la cualificación …
+     - —
+     - 12
+     - 12
+     - ``RENAME``
+     - ``doc/architecture/target-architecture-and-evolution.rst``
+     - ``CONVERTED``
+     - Renombrado en la 1.4.3 (§133 a §139) desde ``architecture/03-target-architecture-and-evolution.rst`` con ``git mv``: el prefijo ordinal solo fijaba el orden de lectura, que da el ``toctree``; su responsabilidad sigue siendo la arquitectura objetivo propuesta, los contratos públicos y la evolución, con las cualificaciones que los sustentan; el estado y el alcance se expresan en sus metadatos, no en el nombre. Disposición anterior: MOVE. Misma responsabilidad (1.3.0 §72): mismo directorio bajo ``doc/``; traslado con el árbol (§77; estrategia §18, paso 2) y conversión a RST (§80; paso 4)
+     - Ruta fija en el verificador
+     - Mismas poblaciones y tablas generadas del verificador antes y después
    * - ``business/business-model-and-case.rst``
      - Gestión del producto (decide el Responsable del proyecto).
      - Canónica

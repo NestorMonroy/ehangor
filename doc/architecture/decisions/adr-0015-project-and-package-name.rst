@@ -23,7 +23,7 @@ Opciones consideradas
 
 1. ``queued_media_downloader``: describe el sistema completo: descarga contenidos mediante una cola.
 2. ``media_download_queue``: casi repite el paquete interior ``download_queue/`` (#3, distinciones sin sentido).
-3. ``media_fetcher``: usa *fetch*, verbo prohibido por el :doc:`vocabulario </architecture/00-vocabulary>`, y no menciona la cola.
+3. ``media_fetcher``: usa *fetch*, verbo prohibido por el :doc:`vocabulario </architecture/design-vocabulary>`, y no menciona la cola.
 
 Decisión
 --------

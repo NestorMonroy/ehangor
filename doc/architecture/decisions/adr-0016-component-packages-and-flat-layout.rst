@@ -37,7 +37,7 @@ Decisión
    - solo los módulos ``yt_dlp_*`` importan ``yt_dlp``;
    - sin ciclos entre paquetes.
 
-3. **Los job events viven en** ``jobs/`` y el término *worker event* pasa a ser *job event* (:doc:`vocabulario </architecture/00-vocabulary>`). En ``workers/`` habrían creado un ciclo con ``media_extraction/``.
+3. **Los job events viven en** ``jobs/`` y el término *worker event* pasa a ser *job event* (:doc:`vocabulario </architecture/design-vocabulary>`). En ``workers/`` habrían creado un ciclo con ``media_extraction/``.
 
 4. **Paquete en la raíz del proyecto, sin** ``src/``: ``queued-media-downloader/queued_media_downloader/``, con ``[tool.uv.build-backend] module-root = ""``. Comprobado: ``uv build`` genera el wheel con el paquete y ``uv sync`` lo importa correctamente.
 

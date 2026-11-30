@@ -1162,7 +1162,7 @@ Población: 113 símbolos de nivel superior en ``cf43cf5`` (``ast`` del archivo:
      - V2
    * - ``marked_table_rows``, ``coverage_problems``, ``design_problems`` y estados de diseño y plataforma
      - Realización y aplicabilidad por plataforma de cada UC
-     - ``03-target-architecture-and-evolution.md``
+     - ``architecture/target-architecture-and-evolution.rst``
      - ``use_case_rows``
      - ``main``
      - ``test_the_design_tables_*``, ``test_available_on_windows_requires_*``
@@ -1371,7 +1371,7 @@ No hay un lector único ni una plataforma documental: cada consumidor usa la est
      - Ídem en ``list-table``
      - Matriz de trazabilidad
    * - V2 (diseño), ``iteration_plan.py``, ``decision_register.py``
-     - ``architecture/03-target-architecture-and-evolution``, ``project-management/iteration-plan-e3``, ``project-management/governance``, ``product/product-roadmap``
+     - ``architecture/target-architecture-and-evolution``, ``project-management/iteration-plan-e3``, ``project-management/governance``, ``product/product-roadmap``
      - Tablas entre ``<!-- nombre:start -->`` y ``<!-- nombre:end -->``; filas ``HN.``
      - Tablas entre comentarios ``.. nombre:start`` / ``.. nombre:end``
      - Problemas de cobertura y estados

@@ -4,7 +4,7 @@
 ADR-0032: Motor reutilizable con contratos independientes de la interfaz y capacidades de plataforma por responsabilidad
 ========================================================================================================================
 
-:Estado: Aceptada. La orientación es una disposición del Responsable (instrucción 2.3.0); el diseño concreto de cada contrato es propuesto en la :doc:`Parte 3 del diseño </architecture/03-target-architecture-and-evolution>`.
+:Estado: Aceptada. La orientación es una disposición del Responsable (instrucción 2.3.0); el diseño concreto de cada contrato es propuesto en la :doc:`Parte 3 del diseño </architecture/target-architecture-and-evolution>`.
 :Fecha: 2026-11-26
 :Relación:
 

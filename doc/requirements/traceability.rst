@@ -51,7 +51,7 @@ Las once relaciones (INFLUENCES, CONSTRAINS, JUSTIFIES, GENERATES, DERIVES_FROM,
      - SATISFIES → BReq
      - Agrupa UC y SUP
    * - Concepto
-     - :doc:`Vocabulario </architecture/00-vocabulary>`, :doc:`modelo conceptual </analysis/domain-model>`
+     - :doc:`Vocabulario </architecture/design-vocabulary>`, :doc:`modelo conceptual </analysis/domain-model>`
      - Reglas de tipo hecho
      - Términos de UC y FR
    * - Caso de uso (``UC-NN``)

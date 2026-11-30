@@ -25,8 +25,8 @@ La primera versión del diseño organizaba el código por capas técnicas (``dom
 Decisión
 --------
 
-1. **Estructura por casos de uso.** Los paquetes de primer nivel son ``use_cases/`` (lo que el usuario puede hacer), ``download_queue/`` (reglas de la cola e interfaces) y un paquete por herramienta, nombrado por su propósito: ``job_storage/``, ``job_execution/``, ``media_extraction/``, ``ffmpeg_discovery/``, ``command_line/``. Las herramientas son plugins de las reglas (#10) y las dependencias apuntan hacia dentro (#11). Detalle en el :doc:`diseño, Parte 1 </architecture/01-architecture>`.
-2. **Vocabulario único.** El documento :doc:`00-vocabulary.md </architecture/00-vocabulary>` fija una palabra por concepto. Todo nombre nuevo sale de ahí; un concepto nuevo se añade ahí antes de usarse.
+1. **Estructura por casos de uso.** Los paquetes de primer nivel son ``use_cases/`` (lo que el usuario puede hacer), ``download_queue/`` (reglas de la cola e interfaces) y un paquete por herramienta, nombrado por su propósito: ``job_storage/``, ``job_execution/``, ``media_extraction/``, ``ffmpeg_discovery/``, ``command_line/``. Las herramientas son plugins de las reglas (#10) y las dependencias apuntan hacia dentro (#11). Detalle en el :doc:`diseño, Parte 1 </architecture/current-architecture>`.
+2. **Vocabulario único.** El documento :doc:`00-vocabulary.md </architecture/design-vocabulary>` fija una palabra por concepto. Todo nombre nuevo sale de ahí; un concepto nuevo se añade ahí antes de usarse.
 
 Equivalencias con decisiones anteriores
 ---------------------------------------

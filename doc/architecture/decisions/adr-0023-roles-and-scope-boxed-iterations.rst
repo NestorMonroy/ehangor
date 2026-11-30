@@ -36,4 +36,4 @@ Consecuencias
 
 - El plan de E1 asigna un rol a cada tarea: el Responsable crea el repositorio (T01) y confirma la licencia de ``doc/reference/`` (T05); el Evaluador cierra la iteración (T19); el Agente hace el resto.
 - El cuello de botella del proyecto es la revisión humana: tareas más pequeñas implican revisiones más rápidas y fiables.
-- El :ref:`caso de desarrollo <engineering-development-case-5-roles-y-duracion-de-las-iteraciones>` y el :doc:`vocabulario </architecture/00-vocabulary>` incorporan los tres roles.
+- El :ref:`caso de desarrollo <engineering-development-case-5-roles-y-duracion-de-las-iteraciones>` y el :doc:`vocabulario </architecture/design-vocabulary>` incorporan los tres roles.

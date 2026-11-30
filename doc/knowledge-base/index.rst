@@ -32,7 +32,7 @@ Organización
      - Material de terceros distribuido con el proyecto
      - :doc:`Material de referencia </knowledge-base/references/index>`
 
-La estructura candidata de la instrucción 1.1.0 (§21) incluía también ``ontology/`` y ``templates/``. No se crean aquí: la ontología del dominio es el :doc:`modelo conceptual </analysis/domain-model>` con su :doc:`diccionario del dominio </analysis/domain-dictionary>` (desde la 1.4.0; el :doc:`vocabulario </architecture/00-vocabulary>` conserva los términos de diseño), y desde la 1.2.0 las plantillas metodológicas, derivadas de los contratos del :doc:`modelo de productos de trabajo </knowledge-base/methodology/work-product-model>`, están en la :doc:`normativa </standards/templates/index>`, no en la base de conocimiento.
+La estructura candidata de la instrucción 1.1.0 (§21) incluía también ``ontology/`` y ``templates/``. No se crean aquí: la ontología del dominio es el :doc:`modelo conceptual </analysis/domain-model>` con su :doc:`diccionario del dominio </analysis/domain-dictionary>` (desde la 1.4.0; el :doc:`vocabulario </architecture/design-vocabulary>` conserva los términos de diseño), y desde la 1.2.0 las plantillas metodológicas, derivadas de los contratos del :doc:`modelo de productos de trabajo </knowledge-base/methodology/work-product-model>`, están en la :doc:`normativa </standards/templates/index>`, no en la base de conocimiento.
 
 Procedencia
 -----------

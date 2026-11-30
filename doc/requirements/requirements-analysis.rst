@@ -421,7 +421,7 @@ Las referencias solo aportan evidencia. No son dependencias del producto, no se 
    * - 10.6 Business Capability Analysis
      - §6: capacidades agrupadas por área
    * - 10.23 Glossary (corrección de cita, 1.4.0: decía 10.21, que es *Focus Groups*)
-     - :doc:`Vocabulario </architecture/00-vocabulary>`, §1.0
+     - :doc:`Vocabulario </architecture/design-vocabulary>`, §1.0
 
 .. _requirements-requirements-analysis-6-hallazgos-de-las-referencias-y-su-incorporacion:
 
@@ -3105,7 +3105,7 @@ Ningún valor se fija sin medición.
 14. Impacto en la arquitectura (insumo para Analysis and Design)
 ----------------------------------------------------------------
 
-**Situación posterior:** Analysis and Design (instrucción 2.3.0) tomó este insumo en el :doc:`diseño, Parte 3 </architecture/03-target-architecture-and-evolution>`, que tiene:
+**Situación posterior:** Analysis and Design (instrucción 2.3.0) tomó este insumo en el :doc:`diseño, Parte 3 </architecture/target-architecture-and-evolution>`, que tiene:
 
 - el inventario y los acoplamientos;
 - los contratos públicos y las capacidades por ambiente;

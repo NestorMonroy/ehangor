@@ -116,7 +116,7 @@ El Responsable del proyecto decidió implementar en E2 los casos de uso restante
      - Si aparece un requisito transversal
    * - Requisitos
      - Glosario
-     - :doc:`design/00-vocabulary.md </architecture/00-vocabulary>`
+     - :doc:`design/00-vocabulary.md </architecture/design-vocabulary>`
      - Antes de usar un concepto nuevo
    * - Requisitos
      - Reglas de negocio y sus parámetros
@@ -136,7 +136,7 @@ El Responsable del proyecto decidió implementar en E2 los casos de uso restante
      - Si cambia la campaña de Windows
    * - Análisis y diseño
      - Documento de arquitectura: vigente (Partes 1 y 2) y objetivo (Parte 3: contratos públicos, capacidades por ambiente, realización de los casos de uso, aplicabilidad por plataforma, matriz de evolución)
-     - :doc:`design/ </architecture/01-architecture>`, :doc:`Parte 3 </architecture/03-target-architecture-and-evolution>`
+     - :doc:`design/ </architecture/current-architecture>`, :doc:`Parte 3 </architecture/target-architecture-and-evolution>`
      - Al cambiar la estructura o un flujo; la Parte 3, al cambiar un contrato o la evaluación de una plataforma
    * - Análisis y diseño
      - Decisiones de arquitectura (ADR)
@@ -213,7 +213,7 @@ Reglas del modelo:
 Análisis y diseño: arquitectura multiplataforma
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-- **Evidencia con su nivel:** código, inventario reproducible, referencia, documental, inferido o pendiente (:doc:`Parte 3 </architecture/03-target-architecture-and-evolution>`). Una capacidad inferida no se declara demostrada.
+- **Evidencia con su nivel:** código, inventario reproducible, referencia, documental, inferido o pendiente (:doc:`Parte 3 </architecture/target-architecture-and-evolution>`). Una capacidad inferida no se declara demostrada.
 
 - **Inventario estructural:** se obtiene con ``tools/experiments/architecture_inventory.py``; los documentos citan sus conteos, no los copian a mano en catálogos paralelos.
 

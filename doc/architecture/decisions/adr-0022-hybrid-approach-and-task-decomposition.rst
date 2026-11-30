@@ -28,7 +28,7 @@ Decisión
 
 1. **El enfoque del proyecto es híbrido.** Se fija de antemano lo que es caro cambiar (alcance, arquitectura, contratos entre componentes, plataforma, licencias) y se decide durante la iteración lo que es barato cambiar (implementación interna de un componente, orden de las tareas de un slice).
 2. **Descomposición en cuatro niveles:** fase → iteración (por riesgo o por casos de uso) → **slice** (incremento ejecutable de extremo a extremo de un escenario de caso de uso) → **tarea** (un cambio en un componente con TDD, con una prueba como criterio de terminado, en un PR de menos de un día).
-3. **Término slice** en lugar de su traducción, añadido al :doc:`vocabulario </architecture/00-vocabulary>` junto con *phase*, *iteration* y *task*. *Task* es un concepto del proceso y nunca sinónimo de *job*.
+3. **Término slice** en lugar de su traducción, añadido al :doc:`vocabulario </architecture/design-vocabulary>` junto con *phase*, *iteration* y *task*. *Task* es un concepto del proceso y nunca sinónimo de *job*.
 4. **No se descompone por capas técnicas.** El primer slice de un proyecto prepara el entorno; los demás implementan escenarios de casos de uso.
 
 Consecuencias

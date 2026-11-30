@@ -5,7 +5,7 @@ Contexto del sistema
 ====================
 
 :Responsabilidad: delimitar ehangor sin necesidad de conocer su implementación: en qué entorno se usa, con qué participantes y entidades externas se relaciona, qué intercambia con ellos, qué alcance tiene y qué responsabilidades asume o deja fuera.
-:Estado: consolidado en la instrucción ehangor 1.0.0 a partir del :doc:`modelo de casos de uso </requirements/use-case-model>`, la :doc:`visión </product/vision>`, el :doc:`diseño </architecture/01-architecture>` y el :doc:`registro de dependencias </engineering/dependency-register>`. Reconciliado en la instrucción ehangor 1.4.0 (§58–§62) con la visión 2.0: el contexto se describe por responsabilidades y no por componentes internos; se añaden el alcance por estado (§4), los límites de responsabilidad (§5) y el contexto multiplataforma (§6); el diagrama Mermaid se sustituye por un diagrama de contexto en PlantUML.
+:Estado: consolidado en la instrucción ehangor 1.0.0 a partir del :doc:`modelo de casos de uso </requirements/use-case-model>`, la :doc:`visión </product/vision>`, el :doc:`diseño </architecture/current-architecture>` y el :doc:`registro de dependencias </engineering/dependency-register>`. Reconciliado en la instrucción ehangor 1.4.0 (§58–§62) con la visión 2.0: el contexto se describe por responsabilidades y no por componentes internos; se añaden el alcance por estado (§4), los límites de responsabilidad (§5) y el contexto multiplataforma (§6); el diagrama Mermaid se sustituye por un diagrama de contexto en PlantUML.
 
 .. _analysis-system-context-1-frontera:
 
@@ -259,7 +259,7 @@ La dirección multiplataforma se conserva (ADR-0032). Los contextos no requieren
 8. Hallazgos
 ------------
 
-- El contexto anterior mostraba componentes internos (cola, coordinación, workers, base de datos) y nombraba mecanismos del sistema operativo; la 1.4.0 (§58) pide un contexto comprensible sin la implementación. Esos detalles siguen en el :doc:`diseño </architecture/01-architecture>`.
+- El contexto anterior mostraba componentes internos (cola, coordinación, workers, base de datos) y nombraba mecanismos del sistema operativo; la 1.4.0 (§58) pide un contexto comprensible sin la implementación. Esos detalles siguen en el :doc:`diseño </architecture/current-architecture>`.
 - El modelo de casos de uso trata el **sistema de archivos** como actor secundario; en el contexto es un recurso del equipo. Ambas lecturas se conservan: la de actor sirve a los casos de uso que reaccionan a fallos de almacenamiento (UC-17, UC-25).
 - **Fuentes de modelos** y **proveedor de procesamiento** no son actores del modelo de casos de uso; aparecen como precondiciones de UC-33 a UC-39. Se registran aquí como entidades externas; si se modelan como actores lo decide el modelo de casos de uso.
 - **Importación** de contenido obtenido fuera de ehangor: ninguna necesidad registrada la justifica; queda como investigación pendiente, no como alcance.
