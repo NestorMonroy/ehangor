@@ -130,6 +130,83 @@
       "registered_in": [],
       "verification": "NO_REGISTERED_HASH",
       "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/host-build/build-host-x86_64/CMakeCache.txt",
+      "role": "build-configuration",
+      "origin": "/tmp/exp142/smolchat/build-host-x86_64/CMakeCache.txt",
+      "sha256": "2f29b89853adee0490f67bc5670eab1c284871484de89b8a764d070b54be273b",
+      "size_bytes": 32945,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "note": "Copia sin modificar; contiene rutas absolutas de la VM de la 1.4.2 (/tmp/exp142/..., /usr/lib/jvm/...); sin credenciales (búsqueda de patrones, preservation-corrections)"
+    },
+    {
+      "path": "results/host-build/build-host-x86_64/build.ninja",
+      "role": "build-configuration",
+      "origin": "/tmp/exp142/smolchat/build-host-x86_64/build.ninja",
+      "sha256": "5bc923872350190294b2b149d8793f9cfff2a51e36f5bd55891c1cacbd5f25d0",
+      "size_bytes": 294767,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "note": "Copia sin modificar; contiene rutas absolutas de la VM de la 1.4.2 (/tmp/exp142/..., /usr/lib/jvm/...); sin credenciales (búsqueda de patrones, preservation-corrections)"
+    },
+    {
+      "path": "results/host-build/build-host-x86_64/compile_commands.json",
+      "role": "build-configuration",
+      "origin": "/tmp/exp142/smolchat/build-host-x86_64/compile_commands.json",
+      "sha256": "bd439ca2cce2242d9c4f0a29ab9f323e8561aebb47fb0591d91f2d846c6d49bd",
+      "size_bytes": 147200,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "note": "Copia sin modificar; contiene rutas absolutas de la VM de la 1.4.2 (/tmp/exp142/..., /usr/lib/jvm/...); sin credenciales (búsqueda de patrones, preservation-corrections)"
+    },
+    {
+      "path": "results/host-build/build-arm64-sim/CMakeCache.txt",
+      "role": "build-configuration",
+      "origin": "/tmp/exp142/smolchat/build-arm64-sim/CMakeCache.txt",
+      "sha256": "34b5f6f13811f5f38f6ca4d602c61457dbdc2c747f0f1546d0ca34d906221f74",
+      "size_bytes": 36209,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "note": "Copia sin modificar; contiene rutas absolutas de la VM de la 1.4.2 (/tmp/exp142/..., /usr/lib/jvm/...); sin credenciales (búsqueda de patrones, preservation-corrections)"
+    },
+    {
+      "path": "results/host-build/configure.log",
+      "role": "build-configuration",
+      "origin": "/tmp/exp142/smolchat/configure.log",
+      "sha256": "a30ee281054b051dc71600370fa7683475f6b4204c5d35768fe3a5506d7a62b6",
+      "size_bytes": 2447,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "note": "Copia sin modificar; contiene rutas absolutas de la VM de la 1.4.2 (/tmp/exp142/..., /usr/lib/jvm/...); sin credenciales (búsqueda de patrones, preservation-corrections)"
+    },
+    {
+      "path": "results/host-build/configure-host.log",
+      "role": "build-configuration",
+      "origin": "/tmp/exp142/smolchat/configure-host.log",
+      "sha256": "77647c31b4c5ea9732287b60c0ea530a0a51687422e96994fdb80a4110a33277",
+      "size_bytes": 1595,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "note": "Copia sin modificar; contiene rutas absolutas de la VM de la 1.4.2 (/tmp/exp142/..., /usr/lib/jvm/...); sin credenciales (búsqueda de patrones, preservation-corrections)"
+    },
+    {
+      "path": "results/host-build/build-host.log",
+      "role": "build-configuration",
+      "origin": "/tmp/exp142/smolchat/build-host.log",
+      "sha256": "055ac10c95db92d7c580961782f84ca462583f00aa9e702555861dd7a4311b91",
+      "size_bytes": 15089,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "note": "Copia sin modificar; contiene rutas absolutas de la VM de la 1.4.2 (/tmp/exp142/..., /usr/lib/jvm/...); sin credenciales (búsqueda de patrones, preservation-corrections)"
     }
   ],
   "not_preserved": [
@@ -145,8 +222,8 @@
     {
       "origin": "/tmp/exp142/smolchat/build-host-x86_64",
       "disposition": "DISCARDED",
-      "destination": "-",
-      "justification": "Compilación de código de terceros, reconstruible",
+      "destination": "results/host-build/build-host-x86_64",
+      "justification": "Binarios, objetos y CMakeFiles de código de terceros, reconstruibles; CMakeCache.txt, build.ninja y compile_commands.json conservados en results/host-build/build-host-x86_64/ (preservation-corrections, AP-01)",
       "verification": "-",
       "files": 230,
       "size_bytes": 76893232
@@ -155,7 +232,7 @@
       "origin": "/tmp/exp142/smolchat/build-arm64-sim",
       "disposition": "DISCARDED",
       "destination": "doc/knowledge-base/research/smolchat-android-analysis.rst §9",
-      "justification": "Configuración CMake reconstruible; la conclusión sobre -march está en la autoridad",
+      "justification": "Configuración CMake reconstruible; la conclusión sobre -march está en la autoridad; CMakeCache.txt conservado en results/host-build/build-arm64-sim/ (preservation-corrections, AP-01)",
       "verification": "-",
       "files": 55,
       "size_bytes": 903707
@@ -177,13 +254,6 @@
       "verification": "Inspeccionado",
       "sha256": "34e448ac21cd3d98e50a6ce8695b567060b5de34f8001ce46137f00af2722fb3",
       "size_bytes": 65022
-    },
-    {
-      "origin": "/tmp/exp142/smolchat/configure.log, configure-host.log, build-host.log",
-      "disposition": "DISCARDED",
-      "destination": "-",
-      "justification": "Registros de configuración y construcción de código de terceros",
-      "verification": "-"
     },
     {
       "origin": "/tmp/exp142/smolchat/stubs/lib",
@@ -240,8 +310,9 @@
     "scripts/make_gguf.py"
   ],
   "limitations": [
-    "La orden exacta de compilación del anfitrión no se conservó como guion (solo los registros de configuración y construcción, no versionados); el procedimiento está descrito en la autoridad (§ «Experimentos ejecutados»).",
-    "Los registros hs_err de la JVM no se conservan (incluyen el entorno del proceso); el fallo SIGSEGV está en results/run-smollm.log."
+    "La orden de compilación del anfitrión no se conservó como guion; se reconstruye desde results/host-build/ (variables de línea de órdenes en CMakeCache.txt, reglas por objeto en build.ninja). Que CMAKE_C_FLAGS/CMAKE_CXX_FLAGS vinieran de CFLAGS/CXXFLAGS del entorno o de -D no es decidible desde la caché (inferencia). compile_commands.json no contiene las fuentes de smollm (solo llama.cpp y cpu_features); las de libggufreader y libsmollm están en build.ninja.",
+    "Los registros hs_err de la JVM no se conservan (incluyen el entorno del proceso); el fallo SIGSEGV está en results/run-smollm.log.",
+    "Los archivos de results/host-build/ contienen rutas absolutas de la VM de la 1.4.2 (/tmp/exp142/smolchat/tree, stubs, /usr/lib/jvm); no son reproducibles sin recrear esas rutas o reescribirlas."
   ],
   "recovery": [
     "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",

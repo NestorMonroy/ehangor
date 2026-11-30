@@ -1,0 +1,56 @@
+{
+  "activity": "preservation-corrections",
+  "kind": "correction",
+  "objective": "Comprobar y corregir los hallazgos AP-01 a AP-11 de la auditoría de preservación de 97b50c5 y aplicar las propuestas P4, P7, P8, P9 y P10 de clean-configuration-recovery (§198, §200)",
+  "git": {
+    "base_branch": "process/agent-development-reconciliation",
+    "base_commit": "356cb9b",
+    "branch": "ws/preservation-corrections",
+    "worktree": "/tmp/w143-prescor"
+  },
+  "roles": [
+    "research",
+    "knowledge-management",
+    "qa"
+  ],
+  "provenance": {
+    "instruction": "1.4.3",
+    "sections": [
+      "198",
+      "200"
+    ],
+    "execution": "RUN-1.4.3",
+    "sources": [
+      ".agents/workspace/independent-audit/findings/audit-preservation-97b50c5.md",
+      ".agents/workspace/clean-configuration-recovery/findings/proposals.md"
+    ]
+  },
+  "reproduction": [
+    "Releer findings/preservation-corrections.md; cada sección cita las órdenes y rutas comprobadas"
+  ],
+  "limitations": [
+    "Las comprobaciones sobre /tmp valen para el estado del 2026-11-30; los directorios de /tmp pueden desaparecer"
+  ],
+  "target_authorities": [
+    "doc/project-management/agent-coordination.rst",
+    "doc/project-management/execution-register.rst"
+  ],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "commit": null
+  },
+  "artifacts": [
+    {
+      "path": "findings/preservation-corrections.md",
+      "kind": "finding",
+      "disposition": "PENDING_INTEGRATION",
+      "authority": "doc/project-management/execution-register.rst",
+      "sha256": "af800219cb63f7239ab83e9a8d1c33f85cf342215fc133257db11e418fe99adf"
+    }
+  ],
+  "recovery": [
+    "Leer assignment.md y la sección «Frontera» de findings/preservation-corrections.md; git log de ws/preservation-corrections"
+  ],
+  "disposition": "PENDING_INTEGRATION",
+  "evidence": []
+}
