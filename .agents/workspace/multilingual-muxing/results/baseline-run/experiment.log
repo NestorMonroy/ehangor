@@ -1,0 +1,61 @@
+## versión
+ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
+ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers
+/usr/local/bin/ffmpeg
+/usr/bin/ffprobe
+## 1. material sintético (lavfi): video 5 s, audio 'original' 440 Hz y audio 'generado' 660 Hz
+exit=0
+exit=0
+## SHA-256 entradas (antes)
+25c3eeb7ad60d929e7c7da71e6344d37b53a177acf9d16b9673833e24a950536  original.mp4
+a4fe6f06610f66afc609fbe4978b117155cab9241a11534b79ba6c8c7b25d3ab  dub-es.m4a
+cd1c08946bfa842e1b386fa70d1944f329125bf8ed99594f5d14315718eb98e0  es.srt
+d2f8264dfea862eb7bd642bad91117134b0b2bc967f2899287a5780f3f80f019  en.vtt
+## 2. MKV: añadir pista de audio + 2 subtítulos sin recodificar (-c copy)
+exit=0
+## 3. MP4: lo mismo; subtítulos deben convertirse a mov_text (-c copy falla)
+[mp4 @ 0x562455a6cc40] Could not find tag for codec subrip in stream #3, codec not currently supported in container
+[out#0/mp4 @ 0x562455afa3c0] Could not write header (incorrect codec parameters ?): Invalid argument
+Error opening output file out-copy-fail.mp4.
+Error opening output files: Invalid argument
+exit=234
+exit=0
+## 4. ffprobe de salidas
+-- original.mp4
+stream|index=0|codec_name=h264|codec_type=video|disposition:default=1|tag:language=und
+stream|index=1|codec_name=aac|codec_type=audio|disposition:default=1|tag:language=und
+-- out.mkv
+stream|index=0|codec_name=h264|codec_type=video|disposition:default=1
+stream|index=1|codec_name=aac|codec_type=audio|disposition:default=1|tag:language=eng
+stream|index=2|codec_name=aac|codec_type=audio|disposition:default=0|tag:language=spa|tag:title=Doblaje generado
+stream|index=3|codec_name=webvtt|codec_type=subtitle|disposition:default=0|tag:language=eng
+stream|index=4|codec_name=subrip|codec_type=subtitle|disposition:default=0|tag:language=spa
+-- out.mp4
+stream|index=0|codec_name=h264|codec_type=video|disposition:default=1|tag:language=und
+stream|index=1|codec_name=aac|codec_type=audio|disposition:default=1|tag:language=eng
+stream|index=2|codec_name=aac|codec_type=audio|disposition:default=0|tag:language=spa
+stream|index=3|codec_name=mov_text|codec_type=subtitle|disposition:default=1|tag:language=eng
+stream|index=4|codec_name=mov_text|codec_type=subtitle|disposition:default=0|tag:language=spa
+## 5. ¿se recodificó? comparar hash de paquetes del video y del audio original (framemd5 sobre paquetes copiados)
+original.mp4 v:0 SHA256=f2a2fa54e86e92aa647d4a6711f82bbc744ec525d0aeb170e95ed75bf2fbd8ef
+original.mp4 a:0 SHA256=2702cac78770797e971a8193468ef7babe43c78e941a80d6466a94e00c7356c9
+out.mkv v:0 SHA256=f2a2fa54e86e92aa647d4a6711f82bbc744ec525d0aeb170e95ed75bf2fbd8ef
+out.mkv a:0 SHA256=2702cac78770797e971a8193468ef7babe43c78e941a80d6466a94e00c7356c9
+out.mp4 v:0 SHA256=f2a2fa54e86e92aa647d4a6711f82bbc744ec525d0aeb170e95ed75bf2fbd8ef
+out.mp4 a:0 SHA256=2702cac78770797e971a8193468ef7babe43c78e941a80d6466a94e00c7356c9
+dub-es.m4a a:0 SHA256=36dcd43e4d6c79cbc80be085e442f6fe656a18a044401f71c9cbcbb91209f49e
+out.mkv a:1 SHA256=36dcd43e4d6c79cbc80be085e442f6fe656a18a044401f71c9cbcbb91209f49e
+out.mp4 a:1 SHA256=36dcd43e4d6c79cbc80be085e442f6fe656a18a044401f71c9cbcbb91209f49e
+## 6. extracción de pista de audio sin decodificar (para transcripción posterior se requeriría decodificar)
+exit=0
+exit=0  (decodificación + remuestreo: transformación de audio)
+## 7. original intacto
+original.mp4: OK
+dub-es.m4a: OK
+es.srt: OK
+en.vtt: OK
+## SHA-256 salidas
+227e82dae4e0c2234be7fef16b39881c575288818c204ba858dcfd4e51859d63  out.mkv
+92bbfcca038c13de6cfbf8fd61097e480472639ae8ee75facf69e479dc3ea74e  out.mp4
+9c8f11e7f724a53780de23b9b35eb802d84c36e43b111ea7559b9da48d8d3497  extracted-spa.mka
+77c6a088ccfdb759e8da5b6cd0797ccbb5453d40c945df7ca3ebde1fcd20c9a6  asr-input.wav
