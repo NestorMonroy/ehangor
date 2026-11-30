@@ -333,5 +333,16 @@
     "Los resultados brutos de comparación por lotes y el inventario completo de enlaces (1,1 MB) quedan diferidos con su SHA-256 en el inventario de recuperación."
   ],
   "recovery": "Leer README.md y manifest.json; comprobar los SHA-256 de 'artifacts' con '.agents/workspace/recovery-inventory/scripts/verify_preserved.py'; las rutas /tmp de 'origin' ya no existen tras la desaparición de la VM y solo identifican la procedencia.",
-  "disposition": "PRESERVED_AS_EVIDENCE"
+  "disposition": "PRESERVED_AS_EVIDENCE",
+  "verification": {
+    "date_utc": "2026-11-30",
+    "kind": "partial reproduction on detached trees",
+    "summary": [
+      "Ningún medio de la 1.3.0 tiene SHA-256 registrado en la evidencia publicada; la identidad se apoya en la regeneración.",
+      "path_dependencies.py en un árbol de 9f2b0e9 regenera path-dependencies.json igual salvo date.",
+      "anchor_labels.py en un árbol de 355e60d regenera rst-label-map.csv byte a byte (481e1d73…) y el summary y collisions de internal-links.json; la salida completa no es igual a internal-links-full.json (diferido).",
+      "documentation_baseline.py no se reprodujo (ejecuta gates y una construcción)."
+    ],
+    "result": "PARTIAL"
+  }
 }

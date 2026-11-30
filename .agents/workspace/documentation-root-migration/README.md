@@ -52,6 +52,13 @@ Los nombres de los guiones se conservan tal como los registra la evidencia
 - `python scripts/anchor_labels.py --root docs/source --json <j> --csv <c>` desde un árbol en 355e60d con el entorno del proyecto regenera rst-label-map.csv byte a byte y el summary y collisions de internal-links.json (comprobado).
 - documentation_baseline.py ejecuta los gates y una construcción: no se reprodujo.
 
+## Verificación de la recuperación
+
+- Ningún medio de la 1.3.0 tiene SHA-256 registrado en la evidencia publicada; la identidad se apoya en la regeneración.
+- path_dependencies.py en un árbol de 9f2b0e9 regenera path-dependencies.json igual salvo date.
+- anchor_labels.py en un árbol de 355e60d regenera rst-label-map.csv byte a byte (481e1d73…) y el summary y collisions de internal-links.json; la salida completa no es igual a internal-links-full.json (diferido).
+- documentation_baseline.py no se reprodujo (ejecuta gates y una construcción).
+
 ## Limitaciones
 
 - Los guiones contienen rutas de /tmp/ev130 y /tmp/ehangor.
