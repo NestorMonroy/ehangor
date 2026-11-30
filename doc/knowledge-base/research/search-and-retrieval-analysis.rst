@@ -492,7 +492,7 @@ La necesidad (NEED-04: localizar y recuperar; escenario multilingüe del §115, 
 9.2 Experimento aislado: localizar un segmento sin LLM
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-**Ejecutado.** ``/tmp/exp142/retrieval/scripts/fts_segments.py`` (SHA-256 ``50347edd…``), SQLite 3.53.1 de la biblioteca estándar de Python 3.13.18, FTS5 sobre 10 segmentos sintéticos temporizados escritos para el experimento (español, ruso, chino e inglés), con tres tokenizadores. Evidencia: ``fts/fts-result.json`` y ``fts-evidence.json``.
+**Ejecutado.** ``/tmp/exp142/retrieval/scripts/fts_segments.py`` (SHA-256 ``50347edd…``), SQLite 3.53.1 de la biblioteca estándar de Python 3.13.18, FTS5 sobre 10 segmentos sintéticos temporizados escritos para el experimento (español, ruso, chino e inglés), con tres tokenizadores. Evidencia: :download:`transcript-full-text-search.json </quality/experiments/transcript-full-text-search.json>` (clase durable: corpus, consultas, matriz de resultados por tokenizador y procedencia, transcrita de ``/tmp/exp142/retrieval/fts/fts-result.json`` y ``fts-evidence.json``, que son desechables; QA142-S-06).
 
 .. list-table::
    :header-rows: 1

@@ -1118,7 +1118,7 @@ Criterio de lectura de las autoridades vigentes: una **revisión** (DC-27) es ot
      - Atributo de identidad (preservado)
    * - Reconstrucción de un índice de búsqueda
      - Técnico: ni revisión ni resultado del Usuario; el índice sigue a la revisión vigente
-     - §2.6 (Semantic Index); OGAM borra todos los vectores al cambiar el codificador y reindexa después (hallazgo O-04 del agente ``retrieval``)
+     - §2.6 (Semantic Index); OGAM borra todos los vectores al cambiar el codificador y reindexa después (:doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, §5 y SR-03)
      - Técnico
    * - Conservación de antecedentes
      - Qué revisiones anteriores se conservan
@@ -1126,8 +1126,8 @@ Criterio de lectura de las autoridades vigentes: una **revisión** (DC-27) es ot
      - Pendiente (Q11, parte no resuelta)
    * - Validez de dependientes
      - Un derivado de una revisión superada no es reutilizable para la nueva y no se sustituye sin petición explícita
-     - IN-14; BR-55 (4); BR-53 (D-22)
-     - Parte resuelta de Q11 (§9.1)
+     - IN-14; BR-55 (4), aprobada en su orientación; BR-53 (D-22) solo por extensión interpretativa (reemplazo de archivos)
+     - Parte resuelta de Q11 (§9.1) en lo que sostiene BR-55 (4); la no sustitución sin petición explícita es inferencia por decidir (QA142-S-02)
 
 **Cuatro sentidos que no se mezclan** (A-19): revisión de un resultado (DC-27), revisión de un modelo (atributo de DC-18), revisión de contexto de un perfil de acceso (vocabulario) y ejecución (DC-21). La relación de sucesión de RC-37 (0..1 — 0..1) se conserva candidata.
 
@@ -1136,7 +1136,7 @@ Criterio de lectura de las autoridades vigentes: una **revisión** (DC-27) es ot
 2.14 Destino de ejecución: dominio o perspectiva de soporte (§130)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-**Lo que ya fijan las autoridades.** (1) BR-55 (1), aprobada en su orientación: el dispositivo y el backend no forman parte de la especificación y «se registran en la ejecución». (2) Las precondiciones de UC-33, UC-34, UC-35, UC-37 y UC-38 admiten «un proveedor configurado por el User» y el paso 1 de sus flujos básicos aceptados hace que el User elija el modelo o el motor; que las precondiciones estén aceptadas es inferencia, porque la aceptación de la 2.7.0 nombra el objetivo y el flujo básico. (3) UC-34 A5 (propuesto) avisa antes de que el texto salga del equipo. (4) D-28 sigue **pendiente** en «local o remoto». (5) La visión, principio 5 (propuesta), prefiere el procesamiento local cuando resulte adecuado, y D-17 difiere el servidor de integración remota.
+**Lo que ya fijan las autoridades.** (1) BR-55 (1), aprobada en su orientación: el dispositivo y el backend no forman parte de la especificación y «se registran en la ejecución». (2) Las precondiciones de UC-33, UC-34, UC-35, UC-37 y UC-38 admiten «un proveedor configurado por el User» y el paso 1 de los flujos básicos aceptados de UC-33 a UC-35 hace que el User elija el modelo o el motor (el de UC-37 y UC-38 elige voz, texto o medio, no modelo ni motor; QA142-S-02); que las precondiciones estén aceptadas es inferencia, porque la aceptación de la 2.7.0 nombra el objetivo y el flujo básico. (3) UC-34 A5 (propuesto) avisa antes de que el texto salga del equipo. (4) D-28 sigue **pendiente** en «local o remoto». (5) La visión, principio 5 (propuesta), prefiere el procesamiento local cuando resulte adecuado, y D-17 difiere el servidor de integración remota.
 
 .. list-table::
    :header-rows: 1
@@ -1813,7 +1813,7 @@ Campos del §80 de la 1.4.0. Las relaciones (RC) e invariantes (IN) se detallan 
    * - Revisión de la 1.4.2
      - Sin cambio de estado; tabla de segmentaciones (§2.12)
      - Sin cambio de estado; criterio frente a nueva ejecución y versión de modelo, y tensión Q18 (§2.13)
-     - Sin cambio de estado; perspectiva precisada y valores del §130 (§2.14); la elección del motor y el registro en la ejecución ya los fijan UC-33 a UC-35, UC-37, UC-38 y BR-55 (1)
+     - Sin cambio de estado; perspectiva precisada y valores del §130 (§2.14); la elección del motor la fija el paso 1 de UC-33 a UC-35 (UC-37 y UC-38 solo mencionan modelos o proveedores en precondiciones) y el registro en la ejecución BR-55 (1), aprobada en su orientación
 
 4.23 Especializaciones de Resultado derivado por operación
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -2331,7 +2331,7 @@ Código de ``ehangor/`` en ``0f844b6``, leído sin modificarlo (§85). Las difer
 9. Decisiones pendientes
 ------------------------
 
-Preguntas para el Responsable; hasta la 1.4.1 ninguna se resolvía aquí. En la 1.4.2 se resuelven **en parte** Q11 y Q13, solo en lo que ya sostienen decisiones vigentes (§9.1), y se añade Q18.
+Preguntas para el Responsable; hasta la 1.4.1 ninguna se resolvía aquí. En la 1.4.2 se resuelven **en parte** Q11 y Q13, solo en lo que ya sostienen decisiones vigentes (§9.1) —BR-55, aprobada en su orientación, y el paso 1 de UC-33 a UC-35—; la extensión de BR-53 a revisiones y la inclusión de un proveedor configurado son inferencias por decidir. Se añade Q18.
 
 .. list-table::
    :header-rows: 1
@@ -2480,7 +2480,7 @@ El texto exacto de Q9 a Q17 se copia de la tabla anterior, que no cambia; Q18 es
    * - Evidencia existente
      - DC-10 (identidad: job más clave del resultado); BR-29 (resultado de un job); IN-03, IN-04 (la propiedad exige que el job registre el archivo); VoiceBlueprintPro: historial de transcripciones independientes sin referencia al medio, contraejemplo de procedencia (:doc:`capacidades </analysis/capabilities>`, §14.1)
    * - Evidencia nueva (1.4.2)
-     - OGAM identifica cada documento importado por el SHA-256 del archivo copiado y rechaza duplicados, sin job (hallazgo O-08 del agente ``retrieval``): prueba que (b) es realizable, no que ehangor lo necesite
+     - OGAM identifica cada documento importado por el SHA-256 del archivo copiado y rechaza duplicados, sin job (:doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, §3 filas «Importación» e «Identidad de documentos»): prueba que (b) es realizable, no que ehangor lo necesite
    * - Restricciones
      - IN-05 (procedencia); IN-04 y BR-31: importar no da la propiedad del archivo original del Usuario (inferencia: haría falta una copia, BR-52)
    * - Consecuencias
@@ -2558,7 +2558,7 @@ El texto exacto de Q9 a Q17 se copia de la tabla anterior, que no cambia; Q18 es
    * - Evidencia existente
      - BR-55 (4) («ninguna modificación lo invalidó»); BR-53 (D-22: reemplazo solo por petición explícita); IN-14 (candidata); VBP-08 (contador, no historial)
    * - Evidencia nueva (1.4.2)
-     - OGAM no tiene revisiones de documentos: un archivo cambiado es otro documento, y al cambiar el codificador borra todos los vectores (hallazgos O-04 y O-08 del agente ``retrieval``): el índice sigue a lo vigente y no guarda historial
+     - OGAM no tiene revisiones de documentos: un archivo cambiado es otro documento, y al cambiar el codificador borra todos los vectores (:doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, §3 fila «Actualización», §5 y SR-03): el índice sigue a lo vigente y no guarda historial
    * - Restricciones
      - IN-05: sin la revisión de la que deriva un resultado conservado se pierde su procedencia exacta (RC-38)
    * - Consecuencias
@@ -2570,7 +2570,7 @@ El texto exacto de Q9 a Q17 se copia de la tabla anterior, que no cambia; Q18 es
    * - Autoridad de aprobación
      - Responsable
    * - Estado tras la 1.4.2
-     - **Resuelta en parte** (§9.1): por BR-55 (4), un derivado de una revisión superada no es reutilizable para la nueva; por BR-53 (D-22), no sustituye ni es sustituido por el de la nueva revisión sin petición explícita. Abiertas: retención y conservación o regeneración de los derivados
+     - **Resuelta en parte** (§9.1), solo en la orientación aprobada de BR-55: por BR-55 (4), un derivado de una revisión superada no es reutilizable para la nueva; BR-55 está «aprobada en su orientación; las condiciones por tipo de operación están por cualificar» (:doc:`reglas de negocio </requirements/business-rules>`), de modo que esta parte hereda esa condición. **Inferencia, por decidir:** que el derivado no sustituya ni sea sustituido por el de la nueva revisión sin petición explícita extiende BR-53 (D-22), que regula el reemplazo de **archivos** existentes (UC-02 A18, UC-03 A7), a revisiones de resultados derivados; esa extensión es interpretación propuesta, no decisión vigente. Abiertas: retención, conservación o regeneración de los derivados y la extensión de BR-53. *Precisión QA142-S-02:* la redacción anterior atribuía a BR-53 (D-22) la no sustitución como decisión vigente y no indicaba el estado de BR-55
 
 **Q12**
 
@@ -2648,7 +2648,7 @@ El texto exacto de Q9 a Q17 se copia de la tabla anterior, que no cambia; Q18 es
    * - Autoridad de aprobación
      - Responsable (D-28 para local o remoto); regla: agente ``requirements``
    * - Estado tras la 1.4.2
-     - **Resuelta en parte** (§9.1): por BR-55 (1), el destino nunca forma parte de la especificación ni de la identidad y se registra en la ejecución; por los flujos básicos aceptados de UC-33 a UC-35, UC-37 y UC-38, el User elige el modelo o motor, incluido un proveedor configurado. Abiertas: aviso general, equipos vinculados y servidor propio
+     - **Resuelta en parte** (§9.1), solo en la orientación aprobada de BR-55: por BR-55 (1), el destino nunca forma parte de la especificación ni de la identidad y se registra en la ejecución (BR-55 está aprobada en su orientación, con las condiciones por operación por cualificar); por el paso 1 de los flujos básicos aceptados de UC-33, UC-34 y UC-35, el User elige el modelo o motor. UC-37 y UC-38 no eligen modelo ni motor en su paso 1 (eligen voz, texto o medio). **Inferencia:** que esa elección incluya «un proveedor configurado por el User» se apoya solo en las precondiciones de UC-33 a UC-35, UC-37 y UC-38, que la aceptación de la 2.7.0 no nombra (cubre objetivo y flujo básico; :doc:`trazabilidad </requirements/traceability>`, §13). Abiertas: aviso general, equipos vinculados, servidor propio y si las precondiciones forman parte de lo aceptado. *Precisión QA142-S-02:* la redacción anterior atribuía a los flujos básicos de UC-33 a UC-35, UC-37 y UC-38 la elección de modelo o motor «incluido un proveedor configurado»
 
 **Q14**
 
@@ -2714,7 +2714,7 @@ El texto exacto de Q9 a Q17 se copia de la tabla anterior, que no cambia; Q18 es
    * - Evidencia existente
      - BR-32 (parte portable de la identidad de la petición); §2.10 (portabilidad insuficiente)
    * - Evidencia nueva (1.4.2)
-     - OGAM sincroniza documentos entre equipos emparejados con un identificador de sincronización distinto del local (hallazgo O-08 del agente ``retrieval``): una identidad portable es realizable. Según el agente ``linked-devices``, 5 de los 7 escenarios del §54 de la instrucción 1.4.2 (consultar después, reproducir audio de otro equipo, recuperar lo sincronizado o importado, traducir sin repetir la inferencia fuera de la instalación, conservar transcripciones sin el modelo) dependen de esa identidad
+     - OGAM sincroniza documentos entre equipos emparejados con un identificador de sincronización distinto del local (:doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, §3 filas «Organización por proyectos» y «Privacidad»): una identidad portable es realizable. Según el agente ``linked-devices``, 5 de los 7 escenarios del §54 de la instrucción 1.4.2 (consultar después, reproducir audio de otro equipo, recuperar lo sincronizado o importado, traducir sin repetir la inferencia fuera de la instalación, conservar transcripciones sin el modelo) dependen de esa identidad
    * - Restricciones
      - IN-04: la propiedad local no viaja con la identidad
    * - Consecuencias
@@ -2924,7 +2924,7 @@ Insumo para la decisión D141-08 del :ref:`plan de continuidad, §14.2 <project-
      - RC-37; IN-14, IN-15
      - Redacción de UC-33 A7, UC-37 A4, UC-38 A3 y de BR-55 (1)
 
-**Conclusión.** Q9, Q11 y Q13 siguen siendo las que condicionan la reconciliación de UC-33 a UC-40 (plan de continuidad, §14.2); Q11 y Q13 quedan acotadas por BR-55 (1), BR-55 (4) y BR-53. Q18 se suma a ellas porque afecta a los mismos flujos de UC-33, UC-37 y UC-38.
+**Conclusión.** Q9, Q11 y Q13 siguen siendo las que condicionan la reconciliación de UC-33 a UC-40 (plan de continuidad, §14.2); Q11 y Q13 quedan acotadas por BR-55 (1) y BR-55 (4), aprobadas en su orientación; la extensión de BR-53 a revisiones es interpretación por decidir (§9.1). Q18 se suma a ellas porque afecta a los mismos flujos de UC-33, UC-37 y UC-38.
 
 .. _analysis-domain-model-10-reconciliacion-de-la-1-4-1:
 
@@ -3032,7 +3032,7 @@ La 1.4.2 (§127 a §132) precisa contratos y prepara decisiones; no hace crecer 
    * - Invariantes
      - 16 (13 y 3 candidatas)
      - 16
-     - Sin cambio; IN-14 recibe soporte parcial de BR-55 (4) y BR-53 (Q11)
+     - Sin cambio; IN-14 recibe soporte parcial de BR-55 (4), aprobada en su orientación (la extensión de BR-53 a revisiones es interpretación por decidir; Q11)
    * - Modelos de estados
      - 4
      - 4

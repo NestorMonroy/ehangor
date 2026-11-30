@@ -2760,7 +2760,7 @@ Verificación independiente del 2026-11-29: cada licencia se leyó en el archivo
      - ``facebook/nllb-200-distilled-600M`` en ``f8d333a098d19b4fd9a8b18f94170487ad3f821d``; además ``nllb-200-distilled-1.3B`` en ``7be3e24664b38ce1cac29b8aeed6911aa0cf0576`` y ``nllb-200-3.3B`` en ``1a07f7d195896b2114afcb79b7b57ab512e7b43e``
      - CC BY-NC 4.0 (las tres)
      - Fichas (Declarado; tamaños mayores aportados por el frente de decisiones y recomprobados)
-     - Corrobora la restricción de la 1.4.1 (INF-03) en la revisión actual y en la familia NLLB-200; licencia del código (fairseq) no verificada
+     - Corrobora la restricción de la 1.4.1 (INF-03) en la revisión actual y en las tres revisiones comprobadas (``distilled-600M``, ``distilled-1.3B`` y ``3.3B``, que declaran CC BY-NC 4.0); el resto de la familia NLLB-200 no se comprobó (corregido por QA142-S-05; antes «y en la familia NLLB-200»); licencia del código (fairseq) no verificada
    * - Sortformer 4spk v1
      - ``nvidia/diar_sortformer_4spk-v1`` en ``2617bffbd820aa29d8f1fb6ab6f9ed7f0adbc996``; ``nvidia/diar_streaming_sortformer_4spk-v2`` en ``84edd514b8ef68004c10086918cd62f2148cbd59``
      - v1: CC BY-NC 4.0; **v2 *streaming*: CC BY 4.0**
@@ -3093,10 +3093,10 @@ Métricas de referencias (1.4.2, §174)
      - —
      - 16
      - Referencias existentes con evidencia nueva: Off Grid AI, SmolChat-Android, llama.cpp, whisper.cpp y sherpa-onnx (campaña ASR), VLC, vlc-android, LibVLCSharp, mpv, Opal, ``llama.rn``, PocketPal AI, Google AI Edge Gallery, VoiceBlueprintPro, ONNX Runtime y la documentación de plataformas
-   * - Componentes con licencia verificada (§144)
+   * - Componentes con licencia registrada (§144)
      - —
      - 33
-     - Filas de la tabla de licencias por componente: 15 Inspeccionadas (una en copia de tercero, ONNX Runtime; una mixta, los *bindings* de llama.cpp), 13 Declaradas o comprobadas por SHA-256 contra la ficha (entre ellas el MiniLM de OGAM), 1 sin declarar (QNN y HTP) y 4 ``UNVERIFIED`` (``pro``, ``litertlm-android``, la exportación ``.pte`` de OGAM y los binarios fijados por el escritorio). Una divergencia: los modelos Moonshine que descarga SmolChat-Android
+     - **Verificadas (Inspeccionado): 15; Declaradas o comprobadas por SHA-256 contra la ficha: 13; sin declarar: 1; UNVERIFIED: 4.** *Corregido por QA142-S-04:* la métrica se llamaba «Componentes con licencia verificada» y contaba las 33 filas; solo las 15 inspeccionadas están verificadas en sentido propio. Filas de la tabla de licencias por componente: 15 Inspeccionadas (una en copia de tercero, ONNX Runtime; una mixta, los *bindings* de llama.cpp), 13 Declaradas o comprobadas por SHA-256 contra la ficha (entre ellas el MiniLM de OGAM), 1 sin declarar (QNN y HTP) y 4 ``UNVERIFIED`` (``pro``, ``litertlm-android``, la exportación ``.pte`` de OGAM y los binarios fijados por el escritorio). Una divergencia: los modelos Moonshine que descarga SmolChat-Android
 
 .. list-table:: Referencias por clase (1.4.2)
    :header-rows: 1

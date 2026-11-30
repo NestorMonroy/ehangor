@@ -803,7 +803,7 @@ Terminología observada en productos de referencia (lectura de la 1.4.0; no se a
      - SmolChat-Android (``af1ad0a``, ``data/TasksDB.kt``)
      - Perfil (configuración reutilizable que se copia al pedir: DC-14; perfil de procesamiento, propuesto). **No** es un job ni una secuencia; ``shortcutId`` es un acceso directo del lanzador, sin equivalente en el dominio (modelo, §2.15)
    * - *Knowledge base* de proyecto; búsqueda de documentos para el modelo
-     - Off Grid AI (``25ed01f``; hallazgos del agente ``retrieval`` de la 1.4.2)
+     - Off Grid AI (``25ed01f``; :doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, §3 y SR-04)
      - Sin equivalente: en ehangor la necesidad es localizar segmentos de resultados propios (``F-06``, C17); los documentos importados con identidad por resumen informan Q9
    * - ``QUALIFIED``, ``PARTIALLY_QUALIFIED``
      - Referencias de ehangor (inventario) y veredictos candidatos de cualificación

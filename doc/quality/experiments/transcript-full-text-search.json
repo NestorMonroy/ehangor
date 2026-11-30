@@ -1,0 +1,285 @@
+{
+ "experiment": {
+  "id": "transcript-full-text-search",
+  "nature": "isolated research experiment (ehangor 1.4.2, section 126); not product code, not a product dependency",
+  "question": "Can a relevant transcript segment and its time reference be located without an LLM, and where does plain text search stop?",
+  "finding": "SR-13 of the search and retrieval analysis (section 9.2)",
+  "date_utc": "2026-11-29 (file times 20:57-20:58 of /tmp/exp142/retrieval/fts)",
+  "evidence_level": "Ejecutado",
+  "persisted_by": "corrections front of the 1.4.2 run (QA142-S-06), transcribed from the disposable files listed in provenance; no value was recomputed"
+ },
+ "environment": {
+  "python": "3.13.18",
+  "sqlite": "3.53.1",
+  "module": "sqlite3 (stdlib) FTS5",
+  "host": "linux x86_64 VM"
+ },
+ "provenance": {
+  "script": {
+   "path": "/tmp/exp142/retrieval/scripts/fts_segments.py",
+   "sha256": "50347eddf23a83c07beb89f5646c79e8b2a31e669fb0199ae6577b6b9388e161"
+  },
+  "raw_result": {
+   "path": "/tmp/exp142/retrieval/fts/fts-result.json",
+   "sha256": "f09a5c8c2d2c38b724ba42e1a28b70a355160bfd41b7879005aa1fde1147f8e3"
+  },
+  "summary": {
+   "path": "/tmp/exp142/retrieval/fts-evidence.json",
+   "sha256": "7232c4a8d22860d70eaedbd227ff13815211cf6b849fc11c1abbe1d289572786"
+  },
+  "note": "the /tmp/exp142 files are disposable; this JSON is the durable copy"
+ },
+ "corpus": {
+  "description": "10 synthetic timed segments written for this experiment (es, ru, zh, en); no third-party content",
+  "segments": [
+   {
+    "transcript": "t-es",
+    "language": "es",
+    "start_s": 12.0,
+    "end_s": 17.5,
+    "text": "Primero calentamos el horno a doscientos grados."
+   },
+   {
+    "transcript": "t-es",
+    "language": "es",
+    "start_s": 17.5,
+    "end_s": 24.0,
+    "text": "La masa debe reposar una hora antes de hornear."
+   },
+   {
+    "transcript": "t-es",
+    "language": "es",
+    "start_s": 24.0,
+    "end_s": 30.0,
+    "text": "Añadimos azúcar y canela; la canela da el aroma."
+   },
+   {
+    "transcript": "t-ru",
+    "language": "ru",
+    "start_s": 5.0,
+    "end_s": 9.0,
+    "text": "Сначала разогреем духовку до двухсот градусов."
+   },
+   {
+    "transcript": "t-ru",
+    "language": "ru",
+    "start_s": 9.0,
+    "end_s": 14.0,
+    "text": "Тесто должно отдохнуть один час."
+   },
+   {
+    "transcript": "t-ru",
+    "language": "ru",
+    "start_s": 14.0,
+    "end_s": 20.0,
+    "text": "Это рецепт моей бабушки."
+   },
+   {
+    "transcript": "t-zh",
+    "language": "zh",
+    "start_s": 3.0,
+    "end_s": 6.0,
+    "text": "首先把烤箱预热到两百度。"
+   },
+   {
+    "transcript": "t-zh",
+    "language": "zh",
+    "start_s": 6.0,
+    "end_s": 10.0,
+    "text": "面团需要醒发一个小时。"
+   },
+   {
+    "transcript": "t-en",
+    "language": "en",
+    "start_s": 40.0,
+    "end_s": 46.0,
+    "text": "Gradient descent minimizes the loss function."
+   },
+   {
+    "transcript": "t-en",
+    "language": "en",
+    "start_s": 46.0,
+    "end_s": 52.0,
+    "text": "The learning rate controls the step size."
+   }
+  ]
+ },
+ "method": {
+  "engine": "SQLite FTS5 virtual table (text indexed; transcript_id, language, start_s, end_s unindexed)",
+  "query": "SELECT ... WHERE seg MATCH ? [AND language = ?] ORDER BY bm25(seg) LIMIT 3",
+  "tokenizers": [
+   "unicode61 remove_diacritics 0",
+   "unicode61 remove_diacritics 2",
+   "trigram"
+  ],
+  "queries": [
+   {
+    "id": "exact-es",
+    "match": "canela",
+    "language_filter": null
+   },
+   {
+    "id": "accent-es-without",
+    "match": "anadimos",
+    "language_filter": null
+   },
+   {
+    "id": "accent-es-with",
+    "match": "añadimos",
+    "language_filter": null
+   },
+   {
+    "id": "phrase-en",
+    "match": "\"learning rate\"",
+    "language_filter": null
+   },
+   {
+    "id": "ru-inflected-query",
+    "match": "рецепта",
+    "language_filter": null
+   },
+   {
+    "id": "ru-exact",
+    "match": "рецепт",
+    "language_filter": null
+   },
+   {
+    "id": "ru-prefix",
+    "match": "рецеп*",
+    "language_filter": null
+   },
+   {
+    "id": "zh-word",
+    "match": "烤箱",
+    "language_filter": null
+   },
+   {
+    "id": "zh-full-clause",
+    "match": "首先把烤箱预热到两百度",
+    "language_filter": null
+   },
+   {
+    "id": "zh-3chars",
+    "match": "预热到",
+    "language_filter": null
+   },
+   {
+    "id": "lang-filter-ru",
+    "match": "градусов",
+    "language_filter": "ru"
+   },
+   {
+    "id": "cross-lingual-semantic",
+    "match": "oven",
+    "language_filter": null
+   }
+  ]
+ },
+ "results": {
+  "format": "per tokenizer and query: list of matched segments as transcript@start_s-end_s (empty list = not found)",
+  "matrix": {
+   "unicode61 remove_diacritics 0": {
+    "exact-es": [
+     "t-es@24.0-30.0"
+    ],
+    "accent-es-without": [],
+    "accent-es-with": [
+     "t-es@24.0-30.0"
+    ],
+    "phrase-en": [
+     "t-en@46.0-52.0"
+    ],
+    "ru-inflected-query": [],
+    "ru-exact": [
+     "t-ru@14.0-20.0"
+    ],
+    "ru-prefix": [
+     "t-ru@14.0-20.0"
+    ],
+    "zh-word": [],
+    "zh-full-clause": [
+     "t-zh@3.0-6.0"
+    ],
+    "zh-3chars": [],
+    "lang-filter-ru": [
+     "t-ru@5.0-9.0"
+    ],
+    "cross-lingual-semantic": []
+   },
+   "unicode61 remove_diacritics 2": {
+    "exact-es": [
+     "t-es@24.0-30.0"
+    ],
+    "accent-es-without": [
+     "t-es@24.0-30.0"
+    ],
+    "accent-es-with": [
+     "t-es@24.0-30.0"
+    ],
+    "phrase-en": [
+     "t-en@46.0-52.0"
+    ],
+    "ru-inflected-query": [],
+    "ru-exact": [
+     "t-ru@14.0-20.0"
+    ],
+    "ru-prefix": [
+     "t-ru@14.0-20.0"
+    ],
+    "zh-word": [],
+    "zh-full-clause": [
+     "t-zh@3.0-6.0"
+    ],
+    "zh-3chars": [],
+    "lang-filter-ru": [
+     "t-ru@5.0-9.0"
+    ],
+    "cross-lingual-semantic": []
+   },
+   "trigram": {
+    "exact-es": [
+     "t-es@24.0-30.0"
+    ],
+    "accent-es-without": [],
+    "accent-es-with": [
+     "t-es@24.0-30.0"
+    ],
+    "phrase-en": [
+     "t-en@46.0-52.0"
+    ],
+    "ru-inflected-query": [],
+    "ru-exact": [
+     "t-ru@14.0-20.0"
+    ],
+    "ru-prefix": [
+     "t-ru@14.0-20.0"
+    ],
+    "zh-word": [],
+    "zh-full-clause": [
+     "t-zh@3.0-6.0"
+    ],
+    "zh-3chars": [
+     "t-zh@3.0-6.0"
+    ],
+    "lang-filter-ru": [
+     "t-ru@5.0-9.0"
+    ],
+    "cross-lingual-semantic": []
+   }
+  },
+  "observations": {
+   "exact_term_returns_segment_with_start_end": true,
+   "phrase_query": "found (en)",
+   "metadata_language_filter": "found (ru, combined MATCH + language column)",
+   "diacritics": "unicode61 remove_diacritics 0 and trigram miss 'anadimos' for 'Añadimos'; remove_diacritics 2 finds it",
+   "russian_inflection": "query 'рецепта' misses text 'рецепт' with every tokenizer; exact form and prefix 'рецеп*' find it",
+   "chinese": "unicode61 indexes an unspaced clause as one token: a 2-char word misses, the whole clause matches; trigram finds substrings of 3+ characters, not 2",
+   "cross_lingual_concept": "'oven' finds nothing (no English segment says it): needs translation of the query or a multilingual embedding"
+  }
+ },
+ "limitations": [
+  "Toy corpus, not a quality evaluation",
+  "No stemming/ICU tokenizer tried",
+  "No embedding run"
+ ]
+}
