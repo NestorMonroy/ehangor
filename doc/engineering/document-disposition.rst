@@ -1855,7 +1855,7 @@ Archivos: **308**.
      - Datos de una tabla generada
      - CSV
      - No declarado en la cabecera
-     - ``.agents/context/common.md``, ``tools/documentation/document_disposition.py``
+     - ``.agents/context/common.md``, ``.agents/workspace/integration-consistency/scripts/check_integration_line.sh``, ``tools/documentation/document_disposition.py``
      - 0
      - 0
      - ``MOVE``
@@ -1869,7 +1869,7 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - Preparación de la instrucción ehangor 1.1.1 (§61), 2026-11-27. La reorganización no se ha …
-     - ``tools/documentation/document_disposition.py``
+     - ``.agents/workspace/integration-consistency/scripts/check_integration_line.sh``, ``tools/documentation/document_disposition.py``
      - 5
      - 15
      - ``MOVE``
@@ -2317,7 +2317,7 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - Inventario de la instrucción ehangor 1.0.0; actualizado en la 1.2.0 (§18 y §19) con la …
-     - —
+     - ``.agents/workspace/thyrox-evaluation/findings/proposals.md``, ``.agents/workspace/thyrox-evaluation/findings/sources-and-integrity.md``
      - 14
      - 25
      - ``MOVE``
@@ -2387,9 +2387,9 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - Análisis estático y ejecución de seis suites, instrucción ehangor 1.1.0 (§26 a §30), …
-     - —
+     - ``.agents/workspace/thyrox-evaluation/README.md``, ``.agents/workspace/thyrox-evaluation/findings/sources-and-integrity.md``
      - 6
-     - 9
+     - 11
      - ``MOVE``
      - ``doc/knowledge-base/research/thyrox-analysis.rst``
      - ``CONVERTED``
@@ -2499,8 +2499,8 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - Establecido en la instrucción ehangor 1.2.1 (§6, §26 a §33), 2026-11-28.
-     - ``.agents/README.md``
-     - 4
+     - ``.agents/README.md``, ``.agents/workspace/thyrox-evaluation/findings/proposals.md``
+     - 5
      - 3
      - ``MOVE``
      - ``doc/project-management/agent-coordination.rst``
@@ -2584,7 +2584,7 @@ Archivos: **308**.
      - reStructuredText
      - Autoridad persistente desde la instrucción ehangor 1.2.1 (§34 a §41, §112, §113 y §117), 2026-11-28. Sustituye a los informes por instrucción retirados.
      - ``.agents/context/common.md``
-     - 10
+     - 11
      - 12
      - ``MOVE``
      - ``doc/project-management/execution-register.rst``

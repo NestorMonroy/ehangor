@@ -5,7 +5,7 @@ Análisis de Thyrox
 ==================
 
 :Responsabilidad: investigar Thyrox como **referencia de conocimiento e implementación** para ehangor en gestión, verificación, gobierno, automatización y continuidad: qué problema resuelve cada mecanismo, si ese problema existe en ehangor y cómo resolverlo con mecanismos propios. Thyrox **no es Provider** de ehangor y ehangor no es su Consumer (instrucción 1.2.0, §18; §11 de este documento).
-:Estado: análisis estático y ejecución de seis suites, instrucción ehangor 1.1.0 (§26 a §30), 2026-11-27. Actualizado por la 1.1.1 (§30 a §35) con la rama ``feature/provider-consolidation-recovery`` (§7 a §10) y por la 1.2.0 (§18, §23 a §28) con la naturaleza de la referencia, la licencia y la evaluación de los 17 mecanismos prioritarios (§11 a §15), y por la 1.3.0 (§38, §39, §45 a §47) con la disposición vigente de reutilización (§16), que sustituye la consecuencia de licencia del §12. Los §1 a §6 describen ``develop@59dfd02`` y se conservan como estaban; la 1.1.0 y la 1.1.1 evaluaron Thyrox como posible proveedor, y esa interpretación queda **sustituida** por la de la 1.2.0 donde se indica.
+:Estado: análisis estático y ejecución de seis suites, instrucción ehangor 1.1.0 (§26 a §30), 2026-11-27. Actualizado por la 1.1.1 (§30 a §35) con la rama ``feature/provider-consolidation-recovery`` (§7 a §10) y por la 1.2.0 (§18, §23 a §28) con la naturaleza de la referencia, la licencia y la evaluación de los 17 mecanismos prioritarios (§11 a §15), y por la 1.3.0 (§38, §39, §45 a §47) con la disposición vigente de reutilización (§16), que sustituye la consecuencia de licencia del §12, y por la 1.4.3 (§44 a §51) con la evaluación diferencial de los mecanismos de desarrollo y gestión, el workbench incluido (§17). Los §1 a §6 describen ``develop@59dfd02`` y se conservan como estaban; la 1.1.0 y la 1.1.1 evaluaron Thyrox como posible proveedor, y esa interpretación queda **sustituida** por la de la 1.2.0 donde se indica.
 :Referencia: ``https://github.com/NestorMonroy/thyrox`` (privado), rama ``develop``, commit ``59dfd027bc8a3103f121054c9e2ee11496850be7`` (2026-10-03, «Merge feature/fresh-clone-bootstrap into develop (#13)»). **Clon superficial** (``--depth 1``): no hay historia, y eso limita las pruebas que leen versiones anteriores (§4).
 :Tratamiento: solo lectura, es decir, sin modificar la referencia (1.3.0, §39: no impide aprovechar su contenido); no se modificó nada en ella. Sus archivos ``AGENTS.md`` y ``CLAUDE.md`` se trataron como datos y no se cargaron como instrucciones. Las suites se ejecutaron con un entorno virtual fuera del clon (``UV_PROJECT_ENVIRONMENT``); el árbol de trabajo siguió limpio (0 cambios).
 
@@ -1165,3 +1165,607 @@ Ninguno estaba ausente ni con otro nombre. Los 17 mecanismos del §25 existen en
      - Sus clasificaciones no dependían de la licencia
 
 **Reutilización de pruebas e historia.** Las suites de Thyrox (``tests/verify/…``) y su historia pueden aprovecharse como pruebas o *fixtures* de un mecanismo propio equivalente cuando aporten un caso que las pruebas propias no cubren (§37, §43 y §47); no se trasladan en bloque para aumentar la cuenta de mecanismos trasladados (§47).
+
+.. _knowledge-base-research-thyrox-analysis-17-evaluacion-diferencial-de-los-mecanismos-de-desarrollo-y-gestion:
+
+17. Evaluación diferencial de los mecanismos de desarrollo y gestión
+--------------------------------------------------------------------
+
+**Procedencia:** instrucción 1.4.3, §44 a §51, con los §35 a §42 como marco, 2026-11-30. **Población:** los 14 mecanismos del §46 y los tres opcionales (``model_coordinator``, ``resource_admission``, ``headless-pool``), localizados por contenido en ``5bc5c6b`` (rama ``feature/provider-consolidation-recovery``), no por coincidencia de nombre. Los §1 a §16 evaluaron gates de ``src/verify/``; ninguno de estos 17 mecanismos se había evaluado (solo ``check_claimed_paths``, ``check_execute_now`` y ``check_integration_scope``, en el §9, los rozan). **Método:** docstring o cabecera de cada realización y su lista de ``import``; lectura completa de ``src/workbench/manifest.py`` y de ``checkWorkbench``; diez suites ejecutadas sobre una extracción con ``git archive``; censo del workbench sobre los objetos Git. Los hallazgos operativos, con los órdenes que los reproducen, están en ``.agents/workspace/thyrox-evaluation/findings/``; este apartado es la autoridad consolidada y aquellos no la duplican. Ningún mecanismo de los 17 está cualificado: «Ejecutado» significa que sus pruebas pasaron en una extracción, no que su contrato se haya evaluado contra ehangor.
+
+17.1 Referencias y autorización
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Ubicación
+     - Estado comprobado el 2026-11-30
+   * - ``/tmp/thyrox``
+     - ``origin`` ``https://github.com/NestorMonroy/thyrox``; rama ``develop`` en ``59dfd02``, superficial, 0 cambios, ``git fsck --connectivity-only`` código 0. Contiene la rama remota ``feature/provider-consolidation-recovery`` en ``5bc5c6b`` con su historia hasta el injerto (9 892 commits): **el inventario la registra «sin clon»**, pero se lee con ``git show`` y ``git archive`` (propuesta de corrección en los hallazgos). ``git ls-remote``: ``develop``, la rama de recuperación y ``main`` (``9dbaba5``) sin cambios
+   * - ``/tmp/thyrox-dev``
+     - Sin Git. Los 7 069 blobs de ``59dfd02:{src,tests}`` están con hash idéntico; 0 ausentes, 0 distintos; solo sobran 7 ``__pycache__``. La procedencia «por fechas, inferencia» del inventario pasa a **comprobada por contenido**
+   * - ``/tmp/thyrox-pcr``
+     - Sin Git. Los 7 781 blobs de ``5bc5c6b:{src,tests}``, idénticos; 22 ``__pycache__`` de más. Ni esta copia ni la anterior contienen ``.claude/``: **el workbench solo es accesible por los objetos de** ``/tmp/thyrox``
+
+**Autorización por elemento (§50).** Lo comprobado y lo declarado se separan:
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Elemento
+     - Procedencia
+     - Autorización aplicable
+   * - Código y pruebas propios de los mecanismos (``src/workbench``, ``src/session``, ``src/task``, ``src/agents``, ``tests/``)
+     - Commit ``5bc5c6b`` con autor «Nestor Monroy», la identidad que el contexto común de ehangor fija para el Responsable, en un repositorio de la cuenta ``NestorMonroy``. Es evidencia de autoría de commits y de titularidad de la cuenta, **no de que todo el contenido sea propio**
+     - Declarada: el Responsable autoriza copiar y adaptar (1.3.0, §38; §16). Sin ``LICENSE`` en la raíz; ``"license": "UNLICENSED"`` (§12). En esta evaluación no se reutiliza código, así que la autorización no se ejerce
+   * - ``src/packages/workbench/manifest.ts`` y ``src/packages/coordination/{claims,ledger}.ts``
+     - Sus cabeceras los declaran portes del harness de ``kaupamex-docs``
+     - Material declarado del Responsable (inventario de referencias). No se reutiliza código
+   * - ``page_rank`` de ``src/task/closure_graph.py``
+     - Su docstring lo declara «adaptación nativa de ``cytoscape.js``», leída en el *bundle* de un ejecutable de terceros guardado en ``_references/``
+     - **Tercero; licencia no verificada.** No se reutiliza; la autorización del Responsable no cubre material de terceros (§16)
+   * - ``src/peer_mailbox/inbox.py``
+     - Su docstring lo declara «adaptación de ``ccnmt: packages/swarm/src/mailbox/index.ts``»
+     - **Titular y licencia de** ``ccnmt`` **no identificados.** No se reutiliza código; la práctica adoptada (§17.3) es una regla de contexto, no una copia
+   * - Las cinco claves del manifiesto del workbench (``manifest.py``, línea 45)
+     - Concepto de contrato; la cabecera de ``manifest.ts`` lo deriva de los manifiestos de ``kaupamex-api: scripts/workbench/``
+     - Se adapta el contrato, no el texto ni el código (§17.5); procedencia registrada aquí
+
+17.2 Criterios 1 a 7: problema, contrato, evidencia, dependencias, restricciones, complejidad y cualificación
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Las rutas son de ``5bc5c6b``; «líneas» es el tamaño del archivo principal. La complejidad es una estimación cualitativa por tamaño y dependencias, no una medida.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Mecanismo
+     - Problema que resuelve
+     - Contrato efectivo
+     - Evidencia (nivel)
+     - Dependencias
+     - Restricciones
+     - Complejidad
+     - Cualificación
+   * - workbench
+     - Que cada ejecución instrumentada sobreviva a la sesión dentro del repositorio, en lugar de archivos de trabajo en ``/tmp`` o ``/dev/shm`` (docstrings de ``src/workbench/manifest.py`` y ``src/lib/workbench.sh``)
+     - Run ``<slug>-<ISO básico>`` bajo ``.claude/workbench/``; ``manifest.jsonl`` con registros etiquetados ``declaration``, ``launch`` y ``settle``, el posterior gana; cinco claves obligatorias ``question``, ``instrument``, ``metric``, ``blind_to``, ``destination`` (``manifest.py``:45); el andamiaje crea ``tests/``, ``outputs/``, ``probes/`` y un manifiesto vacío, **no conforme hasta declarar** (``manifest.py``:286); ``checkWorkbench`` (``manifest.ts``:299) lista claves ausentes, sufijo ISO, instrumento inexistente y piezas de la forma; informe 0, ``--strict`` 1
+     - Inspeccionado; Ejecutado: ``test_manifest.py`` 37 / 0 y ``test_manifest_jsonl.py`` 37 / 0; censo del §17.5
+     - Gobernador de rutas ``paths`` (``.env`` del árbol); Bun y el CLI de Thyrox para el gate; ``pre-commit``
+     - Gate **prospectivo**: solo mide un ``manifest.jsonl`` añadido en el commit (``.githooks/pre-commit``:263–270); identidad temporal, contraria al §27; nombre histórico excluido (§22, §47)
+     - Media: 767 líneas de Python, gemelo TS, gate y hook
+     - No cualificado: 342 de 933 runs (36,7 %) cumplen sus cinco claves
+   * - ``agent_store``
+     - Roster de sesiones de agente vivas en el contenedor e historial de hallazgos entre sesiones para KNN
+     - Un SQLite por repositorio con ``agent_sessions`` y ``findings_history``; se declara **índice reconstruible, no fuente de verdad** (DEC-07 del docstring)
+     - Inspeccionado (docstring); pruebas no ejecutadas
+     - SQLite; ``paths``, ``corpus``, ``measurement``, ``task``
+     - El binario está versionado (``agent-results/agent_store.sqlite3``, 15 892 480 B), contra su propio DEC-07
+     - Alta: 4 751 líneas
+     - No cualificado
+   * - ``execution-records``
+     - Una fila por ejecución gestionada que el finalizador y el barrido de recuperación pueden escribir sin borrarse lo medido
+     - ``executionId``, ``reference`` (``task:…`` o ``work:…``) y ``kind`` obligatorios; *upsert* idempotente y no destructivo; la conexión la abre el llamador (``executionRecordStore.ts``)
+     - Inspeccionado; pruebas TS no ejecutadas (sin Bun)
+     - Bun, ``@thyrox/store`` (SQLite o Postgres), primitiva de ejecución en contenedor
+     - Atado al runtime de ejecución de Thyrox
+     - Media: 162 líneas más SQL y migraciones
+     - No cualificado
+   * - ``task_source``
+     - Tres lectores divergentes de fichas de tarea, uno con descarte silencioso
+     - Lector único; la fuente es un directorio, un flujo o un iterable; una ficha ilegible o sin ``id`` se avisa en ``stderr`` y se omite
+     - Ejecutado: ``test_task_source_store.py`` 14 / 0
+     - ``paths``
+     - Población de fichas de tarea JSON de la referencia
+     - Baja: 334 líneas
+     - No cualificado
+   * - ``task_ids``
+     - El ``#NNN`` de la lista de tareas del cliente se reinicia por sesión (el docstring declara 332 colisiones de 337)
+     - ``TASK-<CAPA>-NNNN``; llave natural ``(session_id, task_id)``; acuñar es aditivo, sin renumerar ni reutilizar; mapa versionado
+     - Ejecutado: ``test_task_ids.py``, 92 aserciones, 1 fallo («el directorio se crea»), causa no investigada
+     - Store SQLite, ``paths``, ``task``
+     - Capas propias de la referencia
+     - Alta: 1 400 líneas
+     - No cualificado
+   * - ``local_plan``
+     - El plan de un lote lo escribía el orquestador; aquí lo propone un modelo local
+     - Filas extraídas de la respuesta y validadas por el mismo validador que las consume, con la procedencia del modelo; falla cerrado. «El modelo propone; los validadores deterministas deciden»
+     - Ejecutado: ``test_local_plan.py`` 26 correctas
+     - ``headless-pool``, catálogo de modelos locales, ``plan.jsonl``
+     - Requiere modelos locales en el desarrollo
+     - Media: 658 líneas
+     - No cualificado
+   * - ``implementation_order``
+     - El KNN sobre el texto de las tareas no distingue dependencias reales (el docstring declara 1 de 5 vecinas)
+     - Tarjan → Kahn → conteo de desbloqueo → KNN → **verificación de la premisa antes de despachar**
+     - Inspeccionado; ``test-implementation-order.sh`` no ejecutada
+     - Tablero, ``vecinos_de_tarea.py``, ``verificar_premisa.py``
+     - Tablero de tareas de la referencia
+     - Media: 544 líneas más dependencias
+     - No cualificado
+   * - ``closure_graph``
+     - Cada hallazgo abierto registra un sucesor y cerrar uno destapa otros: hay que elegir qué cerrar primero
+     - Grafo de hallazgos; PageRank para el desbloqueo y Kruskal para frentes independientes; descarta Floyd–Warshall por coste
+     - Inspeccionado; no ejecutado
+     - ``paths``; hallazgos RST de la referencia
+     - ``page_rank`` de procedencia de terceros con licencia no verificada (§17.1)
+     - Media: 674 líneas
+     - No cualificado
+   * - ``continuation_frontier``
+     - Un cursor ``next_item`` ejecutaba de uno en uno un lote de ítems independientes
+     - Conjunto de ítems sin asentar con dependencias aceptadas, que no corren, sin credencial expuesta y sin conflicto (``runnable_items``, línea 109); estados desde ``continuation.jsonl``; funciones puras
+     - Ejecutado: ``test_continuation_frontier.py`` 26 / 0
+     - Ninguna
+     - Plan y registro del lote
+     - Baja: 135 líneas
+     - No cualificado
+   * - ``node_next_task``
+     - N nodos ociosos toman trabajo sin planificador central
+     - Frontera más carril del nodo más reservas de otros nodos, con caducidad por vivacidad (``expired_owners``, ``next_for_node``, líneas 62 a 106)
+     - Ejecutado: ``test_node_next_task.py`` 31 / 0
+     - Ledger de claims, grafo de tareas
+     - Varios nodos autónomos
+     - Baja a media: 232 líneas
+     - No cualificado
+   * - ``task_continuation``
+     - Consumir el plan declarado como DAG eligiendo la transición siguiente, sin crear trabajo
+     - Frontera → GNU Parallel → una unidad en contenedor por ítem → verificación determinista en otra unidad → transición; integración serializada por candado; candidato elegido por muestreo de Thompson
+     - Inspeccionado; no ejecutado
+     - Podman, GNU Parallel, ``learning``, ``roster``, ``verify``
+     - Es un runtime de agentes (§35)
+     - Muy alta: 1 849 líneas
+     - No cualificado
+   * - claims
+     - Dos trabajadores editan las mismas rutas; el ``diff`` solo ve lo que ya divergió
+     - Ledger JSONL versionado ``claim``, ``release``, ``transfer``; solape por contención de prefijo (``findOverlaps``, ``claims.ts``:174); ``fileOverlapGate`` por ``git diff`` antes de integrar (``claims.ts``:205); se escribe sin el harness
+     - Ejecutado: ``test_claim_fold.py`` 20 / 0; ledger plegado: 60 reservas activas al 2026-11-25, la más reciente del 2026-11-17
+     - git; el harness para leer
+     - Depende de que cada dueño libere: dos liberaciones las hizo un tercero, una «reserva sin release»
+     - Media: 470 líneas TS más paridad Python
+     - No cualificado
+   * - mailbox
+     - N agentes necesitan un medio durable para hablarse
+     - Un archivo por destinatario, solo se añade; acuse durable e idempotente; deduplicación por ``request_id``; ``authority="none"`` es constante del escritor y el lector rechaza cualquier otra (``envelope.py``:30); sobre con frontera aleatoria
+     - Ejecutado: ``tests/peer_mailbox`` 55 correctas
+     - ``paths``
+     - Procedencia ``ccnmt`` no identificada (§17.1)
+     - Media: 789 líneas
+     - No cualificado
+   * - ``pool_integrate``
+     - Integrar en el árbol principal los parches de N ítems aislados en *worktrees*
+     - Aplica en orden solo los ``verificado``; clasifica ``conflicto``, ``no-aplica``, ``ya-aplicado``, ``sin-cerrar``, ``incoherente``; no hace commit; salidas 0, 1 y 2
+     - Inspeccionado (cabecera); no ejecutado
+     - Salida de ``headless-pool``, git
+     - Formato de salida del pool
+     - Baja: 101 líneas
+     - No cualificado
+   * - ``model_coordinator``
+     - Ciclo de vida de un coordinador de modelos único por anfitrión
+     - ``start``, ``status`` (responde su protocolo), ``stop`` (rehúsa con 4 si hay trabajos vivos), ``run``
+     - Inspeccionado
+     - Daemon de Thyrox, ``thyrox-bg``, socket
+     - Infraestructura de ejecución propia
+     - Alta, con el daemon
+     - No cualificado
+   * - ``resource_admission``
+     - Carrera de comprobar y usar al admitir trabajo por RAM, VRAM o disco
+     - Comprobar y reservar en un solo paso bajo el candado del registro; la reserva va por el pid del dueño y caduca cuando muere; métrica y cegueras declaradas
+     - Inspeccionado; ``test_resource_admission.py`` no se recogió (falta ``.env.example`` en la extracción)
+     - ``/proc``, cgroups, ``gpu_monitor``, ``cache``
+     - Linux; anfitrión de desarrollo
+     - Media: 667 líneas
+     - No cualificado
+   * - ``headless-pool``
+     - N ítems independientes que exigen juicio, sin el contexto del orquestador ni su límite de subagentes
+     - Una conversación ``thyrox -p`` por ítem repartida con GNU Parallel; salida en disco por ítem; aislamiento opcional por *worktree*; política de modelo del consumidor
+     - Inspeccionado; 35 suites no ejecutadas
+     - Cliente de Thyrox, GNU Parallel, credenciales, Podman opcional
+     - Específico de un cliente y un runtime (§34, §35)
+     - Muy alta: 1 703 líneas de shell
+     - No cualificado
+
+17.3 Criterios 8 a 12: cobertura, necesidad, aplicabilidad, disposición y condiciones
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La cobertura se comparó por responsabilidad con la :doc:`coordinación de agentes </project-management/agent-coordination>`, el :doc:`registro de ejecuciones </project-management/execution-register>`, el :doc:`plan de continuidad </project-management/continuity-plan>`, la :doc:`matriz de cumplimiento </project-management/compliance-matrix>`, ``tools/``, ``.githooks/`` y ``.agents/`` sobre ``b76c634``. Disposiciones del §49.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Mecanismo
+     - Cobertura existente en ehangor
+     - Necesidad real
+     - Aplicabilidad
+     - Disposición
+     - Condiciones de reutilización
+   * - workbench
+     - ``.agents/workspace/`` por actividad (``.agents/README.md``; §23 a §32 de la instrucción); :ref:`política de evidencia <quality-verification-model-9-politica-de-evidencia>`; aislamiento por *worktree* (:ref:`coordinación, §6 <project-management-agent-coordination-6-aislamiento>`). **No hay** contrato de manifiesto ni validador, aunque ``.agents/README.md`` ya remite a «las autoridades de destino que declara cada ``manifest.json``»
+     - Real: continuidad y recuperación (§23); la falta de un contrato de manifiesto es una insuficiencia concreta
+     - Parcial: el contrato declarativo sí; la identidad temporal, el versionado de salidas, los gemelos y el gate prospectivo no
+     - ``ADAPT_ARTIFACT``
+     - Sin nombre ni código; se adapta el conjunto de claves (§17.5) con su procedencia
+   * - ``agent_store``
+     - Hallazgos en texto versionado (``findings/``, ``doc/``); Git como memoria (§36). La coordinación excluye «una base de datos de agentes» (:doc:`coordinación </project-management/agent-coordination>`, §7)
+     - Ninguna demostrada
+     - No
+     - ``NOT_APPLICABLE``
+     - Reconsiderar solo ante un caso medido en que la búsqueda en texto no baste
+   * - ``execution-records``
+     - Registro de ejecuciones (``RUN-<versión>``, campos del §2) y ``run_checks.py --record`` (``commit``, ``worktree_clean``); las actividades se identifican por rama ``ws/<actividad>`` y su espacio de trabajo
+     - Cubierta a la granularidad de ehangor (ejecución de instrucción y actividad)
+     - No: la granularidad de Thyrox es la ejecución de un ítem en contenedor
+     - ``REUSE_EXISTING``
+     - Si se necesitara identificar varias ejecuciones de una actividad, se registran en su manifiesto (§17.5), no en una base de datos
+   * - ``task_source``
+     - ehangor no tiene fichas de tarea
+     - Ninguna
+     - No
+     - ``NOT_APPLICABLE``
+     - La conducta declarada ante un registro ilegible (avisar, nunca descartar en silencio) se exige al futuro lector de manifiestos (§17.5)
+   * - ``task_ids``
+     - Identificadores persistentes propios (obligaciones de la matriz, ``RUN-…``, ADR, UC; contexto común, §3); reserva por la coordinación (:ref:`§5 <project-management-agent-coordination-5-propiedad-de-las-autoridades>`); identidad semántica de los espacios (§27)
+     - Cubierta
+     - La regla sí; el mecanismo no
+     - ``REUSE_EXISTING``
+     - Hacer explícito que el identificador efímero de la lista de tareas del entorno no se cita en un artefacto durable (propuesta del §17.7)
+   * - ``local_plan``
+     - La planificación es del coordinador (:doc:`coordinación </project-management/agent-coordination>`, §3)
+     - Ninguna: ehangor no planifica con modelos locales
+     - No
+     - ``NOT_APPLICABLE``
+     - —
+   * - ``implementation_order``
+     - Cada asignación declara precedentes y condiciones de inicio; el coordinador las ordena (§3)
+     - No demostrada: ninguna ejecución registrada documenta un orden que el coordinador no pudiera fijar (no se midió el número de dependencias)
+     - Solo su etapa 5 (verificar la premisa antes de despachar), que se recoge como práctica de asignación (§17.7)
+     - ``DEFER``
+     - Un caso medido de dependencias no ordenables a mano
+   * - ``closure_graph``
+     - ehangor no tiene la regla «un hallazgo abierto genera un sucesor» ni esa recursión
+     - Ninguna
+     - No; además, procedencia de terceros sin licencia verificada
+     - ``NOT_APPLICABLE``
+     - —
+   * - ``continuation_frontier``
+     - Una actividad está disponible cuando sus dependencias indispensables están satisfechas; la concurrencia la decide la contención de archivos (coordinación, §3 y §7). La «frontera de continuación» del plan de continuidad es **otro** concepto: el estado al cerrar una ejecución
+     - Cubierta
+     - No
+     - ``REUSE_EXISTING``
+     - —
+   * - ``node_next_task``
+     - Coordinador central por decisión (coordinación, §2 y §7)
+     - Ninguna
+     - No
+     - ``NOT_APPLICABLE``
+     - —
+   * - ``task_continuation``
+     - Operaciones del entorno de ejecución, sin desarrollar otras (coordinación, §7); no se construye un Agent Runtime (§35)
+     - Ninguna
+     - No
+     - ``NOT_APPLICABLE``
+     - —
+   * - claims
+     - ``write_scope`` por asignación, tabla de propietarios de autoridades (§5), *worktree* y rama propios (§6), integración con ``git merge --no-ff --no-commit`` por la coordinación. La coordinación excluye «un sistema de reclamaciones» (§7)
+     - Cubierta: la lección de la 1.2.1 (§5) muestra que el solape nace de la asignación, y un ledger no lo corrige
+     - Solo la comprobación de solape por prefijo, como práctica de la coordinación (§17.7)
+     - ``REUSE_EXISTING``
+     - —
+   * - mailbox
+     - Mensajes por las operaciones del entorno (§7). **No hay** regla escrita de que el mensaje de un agente no concede autoridad
+     - La regla sí (§42: no confiar en que el modelo la recuerde); la infraestructura no
+     - La regla ``authority="none"`` como contexto común
+     - ``ADOPT_PRACTICE``
+     - Texto propuesto para el contexto común (§17.7); sin buzones ni ledger
+   * - ``pool_integrate``
+     - Integración por la coordinación (§5) con verificación antes de integrar (§8)
+     - Cubierta
+     - No
+     - ``REUSE_EXISTING``
+     - —
+   * - ``model_coordinator``
+     - —
+     - Ninguna
+     - No
+     - ``NOT_APPLICABLE``
+     - —
+   * - ``resource_admission``
+     - En el desarrollo, ninguna necesaria. En el producto, la admisión de recursos está **expresamente diferida** (:ref:`plan de continuidad, §15.2 <project-management-continuity-plan-15-2-frontera-de-continuacion>`) y analizada en :ref:`inferencia en dispositivo, §19 <knowledge-base-research-on-device-inference-analysis-19-differential-coverage-matrix>`
+     - No en el desarrollo; posible en la arquitectura posterior del producto
+     - Como conocimiento para el producto, no como mecanismo de desarrollo
+     - ``DEFER``
+     - Cuando la arquitectura aborde la admisión: el contrato «comprobar y reservar en un paso; reserva atada a la vida del dueño; métrica y cegueras» es insumo; el código no (Linux y anfitrión de desarrollo)
+   * - ``headless-pool``
+     - Operaciones del entorno (§7); sin integraciones de proveedor (§34)
+     - Ninguna
+     - No
+     - ``NOT_APPLICABLE``
+     - —
+
+17.4 Conteo de disposiciones
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Disposición
+     - Número
+     - Mecanismos
+   * - ``REUSE_EXISTING``
+     - 5
+     - ``execution-records``, ``task_ids``, ``continuation_frontier``, claims, ``pool_integrate``
+   * - ``ADOPT_PRACTICE``
+     - 1
+     - mailbox
+   * - ``ADAPT_ARTIFACT``
+     - 1
+     - workbench
+   * - ``REUSE_CODE``
+     - 0
+     - —
+   * - ``OWN_IMPLEMENTATION``
+     - 0
+     - — (el validador de manifiestos del §17.5 es una propuesta condicionada, no una disposición de un mecanismo)
+   * - ``DEFER``
+     - 2
+     - ``implementation_order``, ``resource_admission``
+   * - ``NOT_APPLICABLE``
+     - 8
+     - ``agent_store``, ``task_source``, ``local_plan``, ``closure_graph``, ``node_next_task``, ``task_continuation``, ``model_coordinator``, ``headless-pool``
+   * - Total
+     - 17
+     - —
+
+Ninguna disposición se funda en la licencia: las ``NOT_APPLICABLE`` se fundan en la falta de población o de necesidad y en las exclusiones vigentes de la coordinación (§7) y de la instrucción (§35); la procedencia de terceros solo refuerza dos (``closure_graph``, mailbox en cuanto a código).
+
+.. _knowledge-base-research-thyrox-analysis-17-5-evaluacion-del-workbench-y-adaptacion-a-agents-workspace:
+
+17.5 Evaluación del workbench y adaptación a ``.agents/workspace/``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Población medida** (``git ls-tree -r -l <revisión> -- .claude/workbench``; la conformidad replica solo dos criterios de ``checkWorkbench``, las cinco claves no vacías tras fundir los registros, y es evaluación del investigador, no ejecución del gate):
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Métrica
+     - ``59dfd02`` (2026-10-03)
+     - ``5bc5c6b`` (2026-11-25)
+   * - Runs
+     - 676
+     - 933
+   * - Archivos
+     - 34 951
+     - 59 793
+   * - Bytes versionados
+     - 926 495 820
+     - 1 184 284 395
+   * - Runs sin ``manifest.jsonl``
+     - 395
+     - 459 (49,2 %)
+   * - Manifiestos con las cinco claves
+     - 170 de 281
+     - 342 de 474
+   * - Manifiestos sin ningún registro
+     - 64
+     - 85
+   * - Runs con ``README.md`` / ``RECORD.md`` / ``DIRECTIVE.md``
+     - 490 / 0 / 0
+     - 699 / 87 / 3
+   * - Runs con ``probes/`` / ``outputs/``
+     - 207 / 370
+     - 300 / 538
+
+En ``5bc5c6b``, ``outputs/`` ocupa el 41,1 % de los bytes y 107 archivos de más de 1 MB el 40,0 %; el run mayor (``tsc-zero-loop``, sin sufijo ISO) tiene 12 602 archivos y 388 MB. De los 85 runs citados desde ``src``, ``.claude/rules``, ``.githooks``, ``tests`` y ``bin``, 78 existen y 7 no (no se investigó si apuntan a otro repositorio). No se encontró un mecanismo de retiro de runs (búsqueda ``retir|archiv|prune|purg|caduc|dispos`` junto a ``workbench|run`` en ``src/workbench``, ``src/lib/workbench.sh``, ``src/session/job_runs.py`` y ``.claude/rules``); ``run_id_date`` declara que un directorio sin sufijo «no se renombra, porque un renombre rompe las citas».
+
+**Por qué el contrato no se cumple** (Inspeccionado): ``.githooks/pre-commit``:263–270 ejecuta ``--workbench-check --strict`` solo para un ``manifest.jsonl`` con ``--diff-filter=A`` y declara el gate «prospectivo: un banco que ya existía no se mide al tocarlo». Un run sin manifiesto nunca lo dispara. Es el defecto que el §42 de la instrucción prohíbe: un verificador cuya población la define la presencia del archivo que debería exigir.
+
+**Responsabilidades del §47:**
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Responsabilidad
+     - Thyrox (comportamiento comprobado)
+     - Cobertura en ehangor
+     - Adaptación a ``.agents/workspace/``
+     - Fundamento
+   * - Creación de espacios
+     - ``scaffold_workbench`` crea ``<slug>-<ISO>`` con ``tests/``, ``outputs/``, ``probes/``, manifiesto vacío y plantilla de ``README.md``
+     - La coordinación crea la carpeta de la actividad con identidad semántica (§27)
+     - **Se adapta** la regla «recién creado no es conforme hasta declarar»; **no** el sufijo temporal ni los subdirectorios fijos
+     - §27 (identidad por actividad) y §24 (sin directorios vacíos); pocos espacios: no hace falta una herramienta de andamiaje
+   * - Contratos comunes
+     - Cinco claves ``question``, ``instrument``, ``metric``, ``blind_to``, ``destination``; tres formas (``corpus``, ``measurement``, ``transformation``)
+     - Campos del §29 de la instrucción, sin esquema fijado
+     - **Se adaptan** las cinco claves como campos del manifiesto (tabla siguiente); **no** las formas
+     - Las claves cubren la pregunta, los medios, la métrica, las cegueras y la autoridad de destino, que el §29 pide; las formas no tienen consumidor en ehangor
+   * - Asignaciones
+     - El ``README.md`` pide «el encargo, verbatim, sin parafrasear» y «la premisa, si se corrigió al primer comando»; el rol ``workbench-instrumenter`` rehúsa si falta un insumo obligatorio; ``DIRECTIVE.md`` solo en 3 runs
+     - Contrato de asignación (coordinación, §4); ``assignment.md`` opcional (``.agents/README.md``)
+     - **Se adoptan** como prácticas: pregunta literal, corrección de premisa registrada, rehusar ante un insumo obligatorio ausente
+     - Refuerzan el §4 sin artefacto nuevo
+   * - Aislamiento entre agentes
+     - ``item_worktree``, propiedad de rutas duraderas y de ``probes/`` en ``pre-commit``, ledger de claims
+     - *Worktree* y rama por agente (§6), ``write_scope``, propietarios de autoridades (§5)
+     - **No se adapta**: ya cubierto
+     - Mismo comportamiento por mecanismos más simples
+   * - Manifiestos
+     - JSONL con registros etiquetados y precedencia del posterior; gemelos Python y TS; nombre heredado ``manifest.json`` aceptado para siempre
+     - Ninguno fijado
+     - **Se adapta** un único ``manifest.json`` (documento, un escritor); **no** JSONL, gemelos ni nombres heredados
+     - Sin escritores concurrentes por espacio; un gemelo es una segunda fuente de verdad que exige pruebas de paridad
+   * - Scripts y probes
+     - ``probes/``; el gate comprueba que el instrumento declarado existe en el run
+     - ``scripts/`` del espacio solo cuando la actividad tiene medios de reproducción (§28, §30)
+     - **Se adapta** «el medio de reproducción declarado existe en el espacio»
+     - Es el criterio de ``checkWorkbench`` que distingue declaración de realidad
+   * - Resultados
+     - ``outputs/`` versionado: 41,1 % de 1,18 GB
+     - :ref:`Política de evidencia <quality-verification-model-9-politica-de-evidencia>` (duradera, reproducible, temporal…); evidencia canónica en ``doc/quality/experiments/``
+     - **No se adapta**: se aplica la política propia; el espacio referencia la evidencia, no la copia (§30)
+     - Evitar la acumulación medida
+   * - Validadores
+     - ``checkWorkbench`` completo pero conectado de forma prospectiva; ``check_manifest_language`` aparte
+     - Ninguno para ``.agents/``
+     - **Implementación propia propuesta**, condicionada a que la coordinación fije el esquema: población = **todo** directorio de ``.agents/workspace/``; la ausencia de manifiesto es un defecto; campos no vacíos; medios de reproducción y autoridades de destino existentes; disposición del vocabulario de la coordinación; pruebas con controles de anulación
+     - §42 y la lección medida del gate prospectivo
+   * - Evidencia
+     - ``blind_to`` obligatorio; controles que discriminan (rol ``workbench-instrumenter``); ``check_evidence_tracked``
+     - Niveles de evidencia (contexto común, §8); controles de anulación en el modelo de verificación; ``check_evidence_tracked`` en ``DEFER`` (§16)
+     - **Se adapta** ``blind_to`` como campo obligatorio («cegueras»)
+     - ehangor ya declara cegueras en sus mecanismos (§14); el manifiesto lo generaliza
+   * - Control de configuración
+     - Todo versionado, binarios incluidos; ``.thyrox/scratch/`` versionado con copias divergentes del código
+     - :doc:`Gestión de configuración </standards/configuration-management>`; contexto común, §6; §31 de la instrucción
+     - **No se adapta**
+     - Se aplican las reglas propias
+   * - Recuperación
+     - ``runs_for`` y ``latest_run`` por orden de nombre; ``RECORD.md`` en 87 runs
+     - ``README.md`` y ``findings/`` del espacio; plan de continuidad; Handoff (§40)
+     - **Se adapta** una sección «Recuperación» en el ``README.md`` del espacio (aplicada en ``thyrox-evaluation``)
+     - Sin varias ejecuciones fechadas no hace falta resolver «la más reciente»
+   * - Ciclo de vida
+     - Andamiar → declarar → lanzar → asentar; sin estado de integración ni de cierre
+     - Los nueve pasos del §32 de la instrucción
+     - **Se adapta** solo el par declarado / asentado como campos del manifiesto (estado de integración y disposición)
+     - Thyrox no cierra runs; ehangor lo exige
+   * - Disposición
+     - No se encontró; los runs citados quedan como anclas permanentes
+     - Disposiciones de la coordinación (contexto común, §8)
+     - **Se adapta en sentido inverso**: las autoridades citan la autoridad consolidada de ``doc/``, no el espacio, para que el espacio pueda disponerse tras integrar
+     - Evitar anclas que impidan retirar
+
+**Campos propuestos para** ``manifest.json`` (propuesta para la coordinación, que fija la estructura de ``.agents/``):
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Campo
+     - Origen
+     - Regla
+   * - ``objective``
+     - ``question`` de Thyrox; «objetivo» del §29
+     - Texto literal de la asignación
+   * - ``reproduction``
+     - ``instrument``
+     - Lista de rutas relativas al espacio; cada una existe. Vacía si la actividad no tiene medios de reproducción, declarándolo
+   * - ``metric``
+     - ``metric``
+     - Qué mide la actividad
+   * - ``blind_to``
+     - ``blind_to``
+     - Lista no vacía de cegueras o limitaciones
+   * - ``target_authorities``
+     - ``destination``; «autoridades de destino» del §29
+     - Rutas de ``doc/`` existentes
+   * - ``git``
+     - §29
+     - Rama y commit base
+   * - ``references``, ``artifacts``
+     - §29
+     - Referencias con revisión; artefactos con SHA-256
+   * - ``integration_status``, ``disposition``
+     - §29; vocabulario de la coordinación
+     - Valores del vocabulario
+   * - Identidad
+     - Thyrox verifica la identidad contra la ruta, no contra una copia
+     - **No se exige un campo**: la identidad es el nombre del directorio (§27); si existe un campo, debe coincidir
+
+Antes de fijarlo, la coordinación debe comprobar si los registros JSON de ``doc/quality/experiments/`` (por ejemplo ``asr-cpu-comparison.json``: ``experiment``, ``date_utc``, ``environment``, ``provenance``, ``corpora``, ``method``, ``runs``, ``not_executed``) ya cubren algún campo, para referenciarlos y no duplicarlos (§29: «no implementar un formato complejo si los mecanismos existentes pueden satisfacer estos contratos»).
+
+17.6 Proliferación, duplicación y acumulación que ehangor no debe reproducir
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Patrón medido en Thyrox
+     - Evidencia
+     - Qué evita ehangor
+   * - Un directorio por ejecución fechada, sin retiro
+     - 676 → 933 runs y 0,93 → 1,18 GB entre ``59dfd02`` y ``5bc5c6b``
+     - Un espacio por actividad; varias ejecuciones como entradas, no como directorios (§27)
+   * - Contrato sin verificador efectivo
+     - 591 de 933 runs sin las cinco claves; gate prospectivo
+     - Un validador cuya población es el directorio completo
+   * - Salidas brutas versionadas
+     - ``outputs/`` 41,1 %; 107 archivos de más de 1 MB
+     - Política de evidencia; versionar resumen y orden, no la salida completa
+   * - Bases de datos binarias versionadas
+     - ``agent_store.sqlite3`` (15,9 MB) y una copia en ``.thyrox/scratch/`` (14,7 MB), declaradas índice reconstruible
+     - Ningún índice reconstruible en Git (contexto común, §6)
+   * - *Scratch* versionado con copias divergentes del código
+     - ``.thyrox/scratch/``: 1 168 archivos; 5 de 6 copias comparadas de ``src/session/`` difieren del original
+     - Sin copias de código de producción ni de herramientas dentro de un espacio
+   * - Gemelos del mismo contrato en dos lenguajes
+     - ``manifest.py`` ↔ ``manifest.ts``; ``coordination_ledger.py`` ↔ ``ledger.ts``; ``claim_fold.py`` ↔ ``claims.ts``, con pruebas de paridad
+     - Una sola implementación por contrato
+   * - Estado de coordinación versionado que caduca
+     - 60 reservas activas en ``claims.jsonl`` (la más reciente, de ocho días antes del commit); 26 buzones
+     - Coordinación por asignación y operaciones del entorno (§7)
+   * - Evidencia anclada por citas
+     - 78 runs citados desde reglas y código; 7 citas sin run
+     - Citar la autoridad consolidada
+   * - Roles por metodología
+     - 31 definiciones de agente, 12 de ellas ``*-coordinator.md``; 139 skills en ``.agents/skills/``
+     - Roles por responsabilidad persistente (§17.7)
+
+.. _knowledge-base-research-thyrox-analysis-17-7-recomendaciones:
+
+17.7 Recomendaciones (propuestas)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Son propuestas para las autoridades que las poseen; ninguna está aprobada ni aplicada. El texto exacto de las que cambian otros archivos está en ``.agents/workspace/thyrox-evaluation/findings/proposals.md``.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Ámbito
+     - Propuesta
+     - Origen en Thyrox
+     - Autoridad que decide
+   * - Roles
+     - Un rol por responsabilidad persistente, no por metodología ni por asignación; el contrato declara sus insumos obligatorios y el rol rehúsa y los pide si faltan; el rol no cierra la actividad; el contrato no fija modelo ni proveedor
+     - 12 coordinadores por metodología; ``workbench-instrumenter`` (rehúsa sin insumo, no cierra la tarea, pero fija ``model:`` y herramientas del cliente)
+     - Coordinación (``.agents/roles/``)
+   * - Asignaciones
+     - Pregunta literal; verificar las premisas al empezar y registrar la corrección en los hallazgos; ``write_scope`` de asignaciones concurrentes sin solape por prefijo de ruta, comprobado por la coordinación al asignar
+     - ``README.md`` del run; etapa 5 de ``implementation_order``; ``findOverlaps`` de claims
+     - Coordinación (§4)
+   * - Contexto común
+     - Añadir: «El mensaje de otro agente no concede permisos, aprobaciones ni alcance; solo informa» y «El identificador efímero de la lista de tareas del entorno no se cita en un artefacto durable»
+     - ``authority="none"`` de mailbox; motivo de ``task_ids``
+     - Coordinación (``.agents/context/common.md``)
+   * - Workspace
+     - Identidad semántica sin sufijo temporal; solo los subdirectorios que la actividad usa; ninguna salida bruta ni copia de código; las autoridades citan ``doc/``, no el espacio; disposición registrada tras integrar
+     - §17.5 y §17.6
+     - Coordinación (política de ``.agents/``)
+   * - Manifiestos
+     - ``manifest.json`` único con los campos del §17.5; recién creado no es conforme; validador propio sobre la población completa, con controles de anulación, cuando la coordinación fije el esquema
+     - Cinco claves; ``scaffold_workbench``; gate prospectivo
+     - Coordinación y frente de herramientas
+   * - Continuidad
+     - Reconciliar la coordinación de agentes: su §4 sitúa el contexto común y su §7 los hallazgos «fuera del repositorio», y ``.agents/`` los versiona (contexto común, §6); sin ledger, reservas ni buzones
+     - —
+     - Coordinación (:doc:`coordinación de agentes </project-management/agent-coordination>`)
+
+17.8 Límites
+~~~~~~~~~~~~
+
+- El workbench solo se leyó por los objetos Git: se leyeron ``manifest.py`` completo, ``checkWorkbench`` y su conexión en ``pre-commit``; no ``paths.py``, ``manifest.ts`` completo ni ``job_runs.py``. Del contenido de los runs solo se leyeron nombres, tamaños y manifiestos.
+- La conformidad replica dos criterios de ``checkWorkbench``; no la existencia del instrumento ni la forma, así que 342 es una cota superior de los runs conformes.
+- Diez suites ejecutadas (§17.2); las de TypeScript (``execution-records``, claims, ``model_coordinator``) y las de ``headless-pool`` no, por falta de Bun y del cliente de Thyrox. El fallo de ``test_task_ids.py`` y el error de ``test_resource_admission.py`` no se investigaron más allá de su mensaje.
+- ``agent_store``, ``task_continuation``, ``closure_graph`` e ``implementation_order`` se evaluaron por docstring, cabecera e ``import``, por proporcionalidad (§51): ninguna insuficiencia de ehangor exigía leerlos completos.
+- La procedencia de terceros (``cytoscape.js``, ``ccnmt``) se tomó de los docstrings; sus licencias no se verificaron. La autoría del Responsable se apoya en la identidad de los commits y en la declaración de la 1.3.0, §38, no en un examen del contenido.
+- La necesidad de ``implementation_order`` se descartó sin medir el número de dependencias por ejecución.
