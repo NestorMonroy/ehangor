@@ -1,0 +1,15 @@
+{
+  "experiment": "smolvectordb-core-dimension-contract",
+  "reference": {"repository": "https://github.com/shubham0204/SmolChat-Android", "commit": "af1ad0a686a4fea8bd4d0f7bc05995a11c219fd3",
+    "file": "smolvectordb/src/main/cpp/VectorDB.cpp", "sha256": "0cc46a308733e4c68e38135b06be78646bf1fa8b3c77a3347caf8277e5daae51"},
+  "environment": {"host": "linux x86_64 (VM)", "compiler": "g++ -std=c++17 -fsanitize=address[,undefined]", "android": false, "jni": false},
+  "question": "Does the instrumented-test scenario (3-float vectors) respect the native fixed-dimension contract?",
+  "method": "Host harness includes VectorDB.cpp by path and copies EMBEDDING_DIM floats from a 3-float buffer, as smolvectordb.cpp:97-100 does after GetFloatArrayElements.",
+  "results": [
+    {"case": "3-float vectors (SmolVectorDBTests scenario)", "outcome": "AddressSanitizer heap-buffer-overflow READ at the first element past the 12-byte buffer", "exit_code": 1},
+    {"case": "vectors padded to EMBEDDING_DIM=328", "outcome": "k=2 returns one, two; k=10 over 3 records returns 3", "exit_code": 0},
+    {"case": "zero vector stored", "outcome": "no crash; similarity is NaN (division by zero magnitude); still returned when fewer than k records", "exit_code": 0}
+  ],
+  "limitations": ["Not executed on Android; the JNI copy loop was reproduced, not the JVM", "Does not show what the instrumented test reports on a device"],
+  "evidence_level": "Ejecutado (núcleo C++ en host)"
+}
