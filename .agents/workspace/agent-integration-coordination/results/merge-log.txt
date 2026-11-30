@@ -1,0 +1,35 @@
+forbidden-touched: none
+ogam-platform 52c1d1d commits=1
+forbidden-touched: none
+retrieval a798003 commits=1
+forbidden-touched: none
+model-acquisition 639a1ba commits=1
+forbidden-touched: none
+ogam-resources 0f57541 commits=1
+forbidden-touched: none
+linked-devices 9cd7f86 commits=1
+forbidden-touched: none
+product-platform c198023 commits=2
+forbidden-touched: none
+smolchat-native b9a3549 commits=1
+forbidden-touched: none
+qualification 7f2d304 commits=2
+forbidden-touched: none
+domain 14d7e6a commits=4
+forbidden-touched: none
+speech 6c9f640 commits=2
+forbidden-touched: none
+coverage 68e2354 commits=4
+forbidden-touched: doc/project-management/continuity-plan.rst
+decisions b89ecd6 commits=1
+forbidden-touched: doc/knowledge-base/research/reference-inventory.rst
+doc/project-management/risk-list.rst
+inventory 75fde6a commits=4
+forbidden-touched: doc/project-management/compliance-matrix.rst
+obligations 4467ed4 commits=1
+forbidden-touched: none
+experiments be4d951 commits=4
+forbidden-touched: doc/knowledge-base/research/reference-inventory.rst
+doc/project-management/continuity-plan.rst
+doc/project-management/risk-list.rst
+corrections 7e0a1b6 commits=15
