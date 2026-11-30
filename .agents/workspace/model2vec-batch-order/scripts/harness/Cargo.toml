@@ -1,0 +1,17 @@
+[package]
+name = "m2v-batch-order-harness"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Same dependency requirements as rs-model2vec/Cargo.toml at Sentence-Embeddings-Android 3945171
+# (minus jni); Cargo.lock copied from that commit to keep the resolved versions.
+[dependencies]
+tokenizers = { version = "0.19.1", default-features = false, features = ["onig"] }
+safetensors = "0.5.2"
+memmap2 = "0.9.5"
+anyhow = "1.0.95"
+rayon = "1.10.0"
+
+[profile.release]
+debug = false
