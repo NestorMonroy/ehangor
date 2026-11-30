@@ -11,21 +11,24 @@
   },
   "scope": {
     "write_scope": [
-      "doc/architecture/decisions/index.rst",
-      "doc/architecture/architecture-classification.rst",
-      "doc/architecture/target-architecture-and-evolution.rst",
-      "doc/architecture/index.rst",
-      "doc/architecture/design-vocabulary.rst",
-      "doc/architecture/current-architecture.rst",
-      "doc/architecture/current-flows-persistence-and-operations.rst",
+      "doc/architecture/**",
       "doc/engineering/mechanism-inventory.rst",
       "doc/knowledge-base/research/multiplatform-organization-analysis.rst",
       ".agents/workspace/architecture-revalidation/**"
-    ]
+    ],
+    "note": "doc/architecture/** por la ampliación de la coordinación (P-01 a P-04); en los ADR individuales solo una nota de una línea de revalidación"
   },
   "provenance": {
     "instruction": "1.4.3",
-    "sections": ["111", "112", "121", "122", "142-156", "170-174", "221"],
+    "sections": [
+      "111",
+      "112",
+      "121",
+      "122",
+      "142-156",
+      "170-174",
+      "221"
+    ],
     "execution": "RUN-1.4.3"
   },
   "references": [
@@ -42,13 +45,50 @@
   ],
   "experimental_conditions": null,
   "artifacts": [
-    {"path": "assignment.md", "role": "assignment"},
-    {"path": "findings/apple-distribution-clause.md", "role": "finding"}
+    {
+      "path": "assignment.md",
+      "role": "assignment"
+    },
+    {
+      "path": "findings/adr-audit.md",
+      "role": "finding"
+    },
+    {
+      "path": "findings/apple-distribution-clause.md",
+      "role": "finding"
+    },
+    {
+      "path": "findings/proposals.md",
+      "role": "proposals"
+    },
+    {
+      "path": "findings/verification.md",
+      "role": "verification"
+    }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "level": "Inspeccionado",
+      "what": "41 ADR completos; código ehangor/ y pyproject.toml con ruta:línea en los hallazgos"
+    },
+    {
+      "level": "Ejecutado",
+      "what": "uv run pytest --collect-only -q -m \"\" (1158 pruebas, 2026-11-30)"
+    },
+    {
+      "level": "Documental",
+      "what": "App Store Review Guidelines, consultadas el 2026-11-30 (Last Updated: October 16, 2026)"
+    },
+    {
+      "level": "Ejecutado",
+      "what": "gates: ver findings/verification.md"
+    }
+  ],
   "target_authorities": [
     "doc/architecture/decisions/index.rst",
     "doc/architecture/architecture-classification.rst",
+    "doc/architecture/target-architecture-and-evolution.rst",
+    "doc/architecture/index.rst",
     "doc/engineering/mechanism-inventory.rst",
     "doc/knowledge-base/research/multiplatform-organization-analysis.rst"
   ],
@@ -58,7 +98,36 @@
     "commit": null
   },
   "reproduction": [],
-  "limitations": [],
+  "limitations": [
+    "Ninguna ejecución en Windows; la evidencia de Windows citada es del predecesor (T42, T33)",
+    "La interpretación de la guía 5.2.3 es evaluación del investigador; no se leyeron casos de revisión de Apple",
+    "Las disposiciones son conclusiones de evaluación; aceptar o retirar ADR es del Responsable"
+  ],
   "recovery": "Leer assignment.md, README.md (Frontera) y git log de ws/architecture-revalidation.",
-  "disposition": "PENDING_INTEGRATION"
+  "disposition": "PENDING_INTEGRATION",
+  "results": {
+    "adr_population": 41,
+    "adr_dispositions": {
+      "RETAIN": 24,
+      "RESTRICT": 9,
+      "REVALIDATE": 4,
+      "DEFER": 2,
+      "HISTORICAL": 2,
+      "SUPERSEDE": 0,
+      "RETIRE": 0
+    },
+    "mechanisms": 13,
+    "mechanism_dispositions": {
+      "RETAIN": 6,
+      "RESTRICT": 4,
+      "ADAPT": 2,
+      "DEFER": 1
+    },
+    "reserved_decisions": [
+      "R-A1",
+      "R-A2",
+      "R-A3",
+      "R-A4"
+    ]
+  }
 }
