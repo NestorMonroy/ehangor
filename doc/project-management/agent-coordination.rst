@@ -631,6 +631,8 @@ Restricciones comprobadas del repositorio: ``pyproject.toml`` excluye ``.agents/
 
 Una investigación cuyo contenido canónico está en ``doc/knowledge-base/`` no se copia al espacio de trabajo; un resultado experimental publicado en ``doc/quality/experiments/`` tampoco: la carpeta de la actividad guarda los medios para reproducirlo y lo referencia. Cada artefacto operativo declara su autoridad de destino en el manifiesto.
 
+**Referencias desde el espacio de trabajo a la vista de disposición.** La vista generada :doc:`disposición documental </engineering/document-disposition>` cuenta como referencias entrantes de cada documento de ``doc/`` también las que hace el Markdown de ``.agents/``: una carpeta de actividad que cita un documento es un uso real de ese documento y se mantiene en el recuento. Consecuencia operativa (comprobada en la 1.4.3: prueba de recuperación desde configuración limpia, propuesta P11, y auditoría de coordinación, AC-08): toda rama ``ws/*`` que añade o cambia citas a ``doc/`` deja la vista desactualizada hasta su integración, y el gate ``docs`` de esa rama falla solo por «view out of date». La rama no la regenera; la regenera el coordinador en el commit de fusión, como el resto de vistas compartidas (§5).
+
 .. _project-management-agent-coordination-19-4-identidad-semantica:
 
 19.4 Identidad semántica (§27)
