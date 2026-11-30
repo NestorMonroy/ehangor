@@ -225,3 +225,91 @@ asignación y la frontera inicial (como hicieron `agent-roles-and-skills` y
 preservar la evidencia de ambos objetos (diferencia y contenido relevante) en
 `.agents/workspace/integration-consistency/` antes de que se poden; decidir si
 la regla admite enmiendas locales no publicadas y escribirlo.
+
+### AC-06 — RUN-1.4.3, INC2: la explicación atribuye a `check_links` una limitación que no tiene (Media)
+
+**Evidencia.**
+
+- RUN-1.4.3, «Incidencias»
+  (`doc/project-management/execution-register.rst`, entrada RUN-1.4.3): «rutas
+  antiguas de arquitectura de ramas paralelas, que ``check_links`` no detecta
+  en ``:doc:``». Igual en `/tmp/ctx143/incidents.txt` («not caught by
+  check_links (only sphinx -W catches :doc: targets)»).
+- Prueba discriminante del auditor: *worktree* desprendido de `7368367` con
+  las líneas de `e3d9b90` que tenían rutas antiguas aplicadas sin commit
+  (`git diff 7368367 e3d9b90 -- doc/analysis/processes.rst
+  doc/project-management/agent-coordination.rst | git apply`): `check_links`
+  termina con código 1 y nombra las cuatro rutas
+  (`missing document /architecture/02-flows-persistence-and-operations`, tres
+  veces `/architecture/00-vocabulary`).
+- Sobre `e3d9b90` tal cual: `check_links` código 2 (rechaza
+  `system-context.rst:8` por los marcadores de conflicto) y
+  `document_disposition --check-output` termina con excepción
+  (`InterpretationError`). El instrumento `check_integration_line.sh` habría
+  marcado ese commit como FAIL.
+
+**Comprobado:** el defecto de INC2 sí era detectable por los verificadores
+existentes; la causa comprobable es la que el mismo registro da en segundo
+lugar (el bucle siguió tras el conflicto y `finish.sh` no se detenía ante un
+fallo). La explicación sobre `check_links` es incorrecta y podría llevar a
+introducir un control redundante.
+
+**Corrección propuesta:** corregir el texto de INC2 en RUN-1.4.3 con esta
+prueba como evidencia.
+
+### AC-07 — Manifiestos con estado de integración desactualizado en cuatro actividades integradas (Media)
+
+**Evidencia.**
+
+- `git merge-base --is-ancestor ws/<rama> 97b50c5` = 0 para
+  `agent-roles-and-skills`, `stakeholder-reconciliation`,
+  `architecture-revalidation` y `cross-authority-reconciliation`.
+- En `97b50c5` sus `manifest.json` dicen `"integration": {"state":
+  "PENDING_INTEGRATION", "commit": null}` y `"disposition": "PENDING_INTEGRATION"`;
+  el índice `.agents/workspace/README.md` repite `PENDING_INTEGRATION` en sus
+  filas. `adff5b0` («Complete the workspace manifests and index») editó esos
+  cuatro manifiestos sin actualizar el estado.
+- El campo `integration` tiene dos formas distintas (cadena en
+  `thyrox-evaluation`, `semantic-document-identity`,
+  `domain-and-requirements-independence`, `methodological-reconciliation`,
+  `recovery-inventory`; objeto en los otros cuatro).
+- Skill `consistent-integration`, paso 7: actualizar `integration.state` e
+  `integration.commit` al integrar.
+
+**Efecto:** una sesión que reanude desde el workspace (§85) leería como
+pendientes cuatro actividades ya integradas.
+
+**Corrección propuesta:** fijar `state` = `INTEGRATED` y `commit` = la fusión
+(`387782a`, `7368367`, `3d1a272`, `37adc62`), corregir el índice y unificar la
+forma del campo.
+
+### AC-08 — Regeneraciones de la vista de disposición sin cambio de disposición (Baja)
+
+**Evidencia** (`git diff --name-only <c>^1 <c>` por commit *first-parent* de
+`5d15513..97b50c5`):
+
+- La vista `doc/engineering/document-disposition.rst` cambia en 13 de los 16
+  commits de la línea; el CSV solo en 2 (`2d0082b`, `698bae0`) y solo
+  `698bae0` añade un documento RST. `8a9befc` cambia solo archivos de
+  `.agents/workspace/integration-consistency/` y la vista.
+- En el total del rango la vista cambia en 16 commits (`git log
+  5d15513..97b50c5 -- <vista>`): los 13 de la coordinación y 3 de
+  `ws/semantic-document-identity` (AC-01). En la 1.4.2 cambió en 6
+  (`3a96c90..5d15513`).
+- Causa documentada: la vista cuenta también referencias desde Markdown de
+  `.agents/` (`.agents/workspace/integration-consistency/README.md`,
+  «Limitaciones»).
+
+**Comprobado:** la responsabilidad de regenerar está concentrada en la
+coordinación (salvo AC-01) y cada punto de integración regenera una vez; pero
+11 de las 13 regeneraciones no responden a un cambio de disposición, sino al
+acoplamiento de la vista con el workspace operativo. Esto obliga a regenerar
+una autoridad compartida por cambios que no la afectan (§90, «regenerar
+únicamente las vistas afectadas») y hace que toda punta de rama de agente que
+añada una referencia quede con la vista desactualizada (lo declara
+`domain-and-requirements-independence/README.md`, «Verificación»).
+
+**Corrección propuesta:** propuesta al responsable de ingeniería: evaluar si las
+columnas de referencias de la vista deben excluir `.agents/`; mientras tanto,
+no contar estas regeneraciones como reincidencia de I141-124b, sino
+registrarlas aparte.
