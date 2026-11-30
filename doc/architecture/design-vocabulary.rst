@@ -7,6 +7,7 @@ Diseño — Parte 0: vocabulario del proyecto
 :Estado: Borrador para revisión
 :Fecha: 2026-11-22; términos de producto, interfaz, contrato público y capacidades añadidos el 2026-11-26 (instrucción 2.3.0); términos propuestos del descubrimiento funcional el 2026-11-26 (instrucción 2.5.0, §1.2)
 :Separación de responsabilidades: instrucción ehangor 1.4.0 (§88): el significado de los términos del dominio lo fija el :ref:`diccionario del dominio <analysis-domain-dictionary>`; este documento conserva sus 144 términos como vocabulario de diseño (identificadores, términos técnicos y del método)
+:Delimitación de la realización: instrucción ehangor 1.4.3 (§140): ``job``, ``job kind``, ``media``, ``media key``, ``playlist`` y ``format selector`` describen la realización actual (el descargador heredado sobre yt-dlp) y no sustituyen al diccionario del dominio; alcance en §1
 :Base: :download:`principios de nombres <../../reference-material/naming-principles/clean-code-naming-principles.md>` y :download:`guías de clean code <../../reference-material/clean-code-guidelines/practise/naming.md>`
 
 Este documento fija **una palabra por concepto** (principio #8). Todo identificador del código y todo término del diseño debe salir de aquí. Si hace falta un concepto nuevo, se añade aquí antes de usarlo.
@@ -19,6 +20,41 @@ Este documento fija **una palabra por concepto** (principio #8). Todo identifica
 ------------------------
 
 Identificadores de los conceptos del dominio y de algunos términos técnicos y del método que se usan junto a ellos (``format selector``, ``output claim``, ``verification``, ``business rule``…): la clasificación está en el :ref:`diccionario, §1 <analysis-domain-dictionary-1-autoridad-y-separacion-de-responsabilidades>`.
+
+**Términos de la realización actual (1.4.3, §140).** Seis filas de esta tabla definen los términos tal como los realiza el código heredado del predecesor: una cola de jobs que expande URL y descarga contenidos con yt-dlp. Sus definiciones se conservan sin cambios como vocabulario de diseño de esa realización: nombran identificadores del código (columna «Realización») y no fijan el significado del concepto en ehangor. El significado lo fija el :ref:`diccionario del dominio <analysis-domain-dictionary-3-terminos-del-dominio>`, que los clasifica como heredados del predecesor o dependientes de la implementación (:ref:`diccionario, §4 <analysis-domain-dictionary-4-sinonimos-polisemia-y-ambiguedades>`) y registra las divergencias (:ref:`diccionario, §6 <analysis-domain-dictionary-6-coherencia-y-divergencias>`). Una redacción nueva de estas filas la decide el Responsable; mientras tanto no se usan para definir conceptos de otras operaciones, plataformas o sitios.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Término
+     - Lo que delimita esta fila
+     - Realización
+     - Concepto en el diccionario
+   * - **job**
+     - Solo las dos clases de trabajo implementadas: expandir una URL o descargar un contenido
+     - ``ehangor/jobs/job.py`` (``Job``)
+     - Job: trabajo persistido que realiza una petición, de cualquier operación (DV-03)
+   * - **job kind**
+     - Los dos valores implementados, ``EXPANSION`` y ``DOWNLOAD``
+     - ``ehangor/jobs/job_kind.py`` (``JobKind``)
+     - Operación, de la que *job kind* es la parte implementada (§4 del diccionario, heredados del predecesor)
+   * - **media**
+     - Lo que yt-dlp puede descargar: video o audio
+     - Contenidos que acepta un extractor de yt-dlp
+     - Contenido; lo derivado es resultado (DV-04)
+   * - **media key**
+     - La identidad por extractor de yt-dlp: clave del extractor e identificador en el sitio
+     - ``ehangor/jobs/media_key.py`` (``MediaKey``: ``extractor_key``, ``media_id``)
+     - Identidad del contenido
+   * - **playlist**
+     - El origen de jobs hijos en la cola: un job ``EXPANSION`` que crea un job por entrada (ADR-0009)
+     - ``Job`` con ``JobKind.EXPANSION`` y ``ehangor/jobs/playlist_entry.py``
+     - Playlist: fuente de contenido ordenada que publica el sitio, distinta de la colección del Usuario (DV-01)
+   * - **format selector**
+     - La expresión de selección de formatos de yt-dlp (``bv*+ba/b``)
+     - ``ehangor/jobs/download_options.py`` (``format_selector``)
+     - Especificación del resultado, que el diccionario define sin la tecnología (§4 del diccionario, dependientes de la implementación)
 
 .. list-table::
    :header-rows: 1
