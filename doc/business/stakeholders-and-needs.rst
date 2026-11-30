@@ -6,7 +6,7 @@ Interesados y necesidades
 
 :Responsabilidad: autoridad de los interesados (``SH-NN``), de sus perfiles de utilización, de las necesidades que justifican ehangor (``NEED-NN``) y de las oportunidades (``OPP-NN``). La :doc:`visión </product/vision>` las resume y orienta; los requisitos de stakeholder (:doc:`catálogo </requirements/stakeholder-requirements>`) y los requisitos de negocio las aterrizan.
 :Estado: elaborado en la instrucción ehangor 1.4.0 (§39–§42, §53–§57) a partir de evidencia existente. **Ninguna necesidad está validada por usuarios**: no existen entrevistas, encuestas ni datos de uso de personas distintas del Responsable. Cada elemento declara su fuente y su estado de validación.
-:Fecha: 2026-11-28; actualizado el 2026-11-29 (instrucción ehangor 1.4.1, §33 y §35: necesidades declaradas por el Responsable, NEED-05 ampliada y NEED-13 nueva).
+:Fecha: 2026-11-28; actualizado el 2026-11-29 (instrucción ehangor 1.4.1, §33 y §35: necesidades declaradas por el Responsable, NEED-05 ampliada y NEED-13 nueva) y el 2026-11-30 (instrucción ehangor 1.4.3, §53, §54 y §56: reconciliación de cada interesado por existencia, participación, interés, necesidad, evidencia, autoridad e interacción en §2.1; categorías evaluadas en §2.2; adaptación de las categorías de BABOK v3 en §2.3; perfiles P-C y P-D y necesidades frente a la dirección de la 1.4.3 en §3 y §4.1). No se añade ni retira ningún interesado ni ninguna necesidad.
 
 .. _business-stakeholders-and-needs-1-fuentes-y-limites:
 
@@ -78,9 +78,9 @@ Un interesado tiene interés en ehangor o es afectado por él; no necesariamente
      - Desarrolla, decide técnicamente (ADR) y publica; interés: un motor limpio y documentado, y actualizar las dependencias de forma controlada
      - NEED-10, NEED-03
      - Alta sobre la solución técnica
-     - Rol; quién lo desempeña lo asigna el gobierno
-     - Visión 1.7, §3 («Autor y mantenedor»)
-     - Declarado
+     - Rol; quién lo desempeña lo asigna el gobierno. El gobierno (§2) no define un rol «Mantenedor»: la aceptación de ADR y la publicación son del Responsable y la redacción, del Agente (§3)
+     - Visión 1.7 del predecesor, §3: fila «Autor y mantenedor», un único interesado (``fd20093``, ``doc/requirements/vision.md``, línea 46)
+     - Declarado como rol; ninguna persona distinta del Responsable comprobada (§2.1)
    * - SH-04
      - Evaluador
      - Valida el producto en la plataforma de destino; interés: validar sin esperas ni pasos manuales innecesarios
@@ -88,7 +88,7 @@ Un interesado tiene interés en ehangor o es afectado por él; no necesariamente
      - Media: sus resultados deciden la aceptación de una entrega
      - Interviene en campañas (ADR-0021: validación integral después de implementar)
      - :ref:`Análisis, §1 y §2.2 <requirements-requirements-analysis-1-necesidad-61>` (51 % del tiempo de la sesión T42 en esperas)
-     - Observado en una campaña del predecesor
+     - Observado en una campaña del predecesor; rol de proyecto que desempeñó el Responsable (§1), no interesado del producto
    * - SH-05
      - Canales de distribución
      - Tiendas (Google Play, App Store, Microsoft Store) y distribución directa; interés: que el producto cumpla sus políticas de contenido, compras y privacidad
@@ -111,8 +111,8 @@ Un interesado tiene interés en ehangor o es afectado por él; no necesariamente
      - NEED-11, en su parte de respeto de los controles (su interés se expresa como restricción)
      - Alta: pueden restringir el acceso (R-20, R-21)
      - Restricción del Responsable (2026-11-26): no evadir controles, bloqueos ni restricciones geográficas. El actor Media site es el rol técnico del sitio, no este interesado
-     - Visión, §6; :ref:`análisis, §1 <requirements-requirements-analysis-1-necesidad-61>`
-     - Hipótesis de interesado: inferido de la restricción, no declarado como tal
+     - Visión, §6; :ref:`análisis, §1 <requirements-requirements-analysis-1-necesidad-61>`; efectos observados en T42: restricciones del sitio (R-20, R-21) y entradas retiradas por el sitio «por derechos de autor, normas» (:doc:`resultados de T42 </project-management/t42-results>`, T42-D5)
+     - Hipótesis de interesado en cuanto a su inclusión (confirmación del Responsable pendiente, §7); la clase tiene efectos observados, ningún titular concreto está identificado
    * - SH-08
      - Red de publicidad
      - Proveedora de anuncios en Android e iOS tras el periodo inicial; interés: mostrar anuncios con sus condiciones de privacidad
@@ -121,6 +121,193 @@ Un interesado tiene interés en ehangor o es afectado por él; no necesariamente
      - No elegida (D-26); nunca en Windows
      - Modelo comercial aprobado (:ref:`modelo de negocio, §3 <business-business-model-and-case-3-modelo-comercial-aprobado>`)
      - Candidato: existe solo si se elige una red
+
+.. _business-stakeholders-and-needs-21-reconciliacion-de-cada-interesado:
+
+2.1 Reconciliación de cada interesado
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Distinciones de la instrucción 1.4.3, §54. «—» indica ausencia comprobada en las autoridades del proyecto: ningún documento registra usuarios de ehangor distintos del Responsable, entrevistas, encuestas, datos de uso ni reguladores. Hallazgos y fuentes de cada fila: ``.agents/workspace/stakeholder-reconciliation/findings/stakeholder-catalogue.md``.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Id
+     - Existencia
+     - Participación efectiva
+     - Interés
+     - Necesidad
+     - Evidencia
+     - Autoridad o restricción
+     - Interacción con el producto
+   * - SH-01
+     - Categoría declarada por el Responsable (visión 1.0; 1.4.1, §4 y §33; 1.4.3, §2); ninguna persona concreta comprobada
+     - —
+     - Declarado por el Responsable en su nombre; no expresado por usuarios
+     - Declaradas (NEED-04 a NEED-08, NEED-11, NEED-13); observadas en el predecesor (NEED-01, NEED-02)
+     - Indirecta
+     - Derechos sobre sus datos, credenciales y recursos (BR-49, BR-54); sin autoridad en el proyecto
+     - Desempeña el actor User y el canal Programa cliente; ninguna interacción registrada con ehangor
+   * - SH-02
+     - Comprobada
+     - Efectiva
+     - Declarado
+     - Declaradas (NEED-09, NEED-10)
+     - Directa
+     - Única autoridad de aprobación
+     - Ninguna como actor del producto; actúa sobre el proyecto
+   * - SH-03
+     - Rol: la fuente nombra un único interesado («Autor y mantenedor»)
+     - La de quien asume las decisiones técnicas (Responsable: A de los ADR)
+     - Declarado
+     - Declaradas (NEED-03, NEED-10)
+     - Directa sobre la fuente
+     - Aceptar ADR y publicar (Responsable); operaciones delegables a *Agent Roles*
+     - Actor Mantenedor (UC-16, UC-27), sin implementar
+   * - SH-04
+     - Rol de proyecto desempeñado por el Responsable en T42
+     - Efectiva en una campaña del predecesor
+     - Observado
+     - Observada (NEED-12, del proyecto)
+     - Directa
+     - R de la evidencia en Windows; A, el Responsable
+     - Actor del sistema de validación, no del producto
+   * - SH-05
+     - Comprobada (documentación oficial de cada canal)
+     - —
+     - Expresado por ellos en sus políticas
+     - —
+     - Directa documental
+     - Restricción: pueden impedir la publicación
+     - Ninguna aceptada (UC-41 candidato, sin actor)
+   * - SH-06
+     - Comprobada (versiones fijadas y licencias leídas)
+     - —
+     - Propio, fuera de ehangor
+     - —
+     - Directa documental
+     - Restricción: licencias (R-37) y cambios (R-07)
+     - Componentes y fuentes, no actores
+   * - SH-07
+     - Clase con efectos observados (R-20, R-21, T42-D5); ningún titular concreto
+     - —
+     - Inferido de sus controles
+     - — (restricción de NEED-11)
+     - Indirecta
+     - Restricción: no evadir sus controles (Responsable, 2026-11-26)
+     - Ninguna: el actor Media site es el papel técnico del sitio
+   * - SH-08
+     - Candidata (D-26)
+     - —
+     - Potencial
+     - —
+     - Ninguna sobre una red concreta
+     - Privacidad de su SDK (R-41) si se elige
+     - Ninguna
+
+**Conteo por clase de evidencia (8 interesados):** existencia comprobada con evidencia directa, 3 (SH-02, SH-05, SH-06); clase con efectos observados y evidencia indirecta, 1 (SH-07); rol desempeñado por un interesado ya catalogado, 2 (SH-03, SH-04); categoría declarada sin persona comprobada, 1 (SH-01); candidato condicionado a una decisión, 1 (SH-08). Participación efectiva: solo SH-02, también en sus roles SH-03 y SH-04.
+
+.. _business-stakeholders-and-needs-22-categorias-evaluadas:
+
+2.2 Categorías evaluadas
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Categoría (1.4.3, §54)
+     - Interesado
+     - Estado
+   * - Responsable del producto
+     - SH-02
+     - Comprobado
+   * - Usuarios actuales
+     - —
+     - Ninguno registrado distinto del Responsable
+   * - Usuarios potenciales
+     - SH-01 (perfiles P-A a P-E)
+     - Categoría declarada; ninguna persona comprobada
+   * - Clientes potenciales
+     - SH-01 en los segmentos con compra (:ref:`modelo de negocio, §3 <business-business-model-and-case-3-modelo-comercial-aprobado>`)
+     - La misma persona que el Usuario; no se crea un interesado aparte
+   * - Titulares de contenido
+     - SH-07
+     - Clase con efectos observados; inclusión pendiente de confirmación (§7)
+   * - Canales de distribución
+     - SH-05
+     - Comprobados como organizaciones; canales sin decidir (D-27)
+   * - Proveedores
+     - SH-06; SH-08 (candidato)
+     - SH-06 comprobado
+   * - Entidades regulatorias
+     - —
+     - Ninguna identificada; las normas legales de privacidad y de derechos de autor no están analizadas: es un vacío registrado (§7), no un interesado
+
+No se añaden como interesados, por falta de evidencia de su existencia: las personas que aparecen o hablan en el contenido (la clonación de voz está fuera del dominio y ninguna capacidad aceptada trata su voz), los docentes o instituciones del escenario del curso (1.4.1, §4) ni la comunidad del servicio de segmentos (propuesta abierta en :ref:`actores, §4 <analysis-actors-4-actores-e-interesados>`).
+
+.. _business-stakeholders-and-needs-23-categorias-de-babok-v3:
+
+2.3 Categorías de BABOK v3 adaptadas
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+BABOK v3 (2.4) enumera categorías genéricas de interesados; no obliga a cubrirlas con personas distintas y admite que una misma persona desempeñe varias. La adaptación distingue lo que asume el Responsable, lo que es delegable a agentes (solo responsabilidades operativas) y lo que un agente no puede representar: consentimiento, derechos, autoridad o experiencia real (1.4.3, §53).
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Categoría (BABOK v3, 2.4)
+     - La asume en ehangor
+     - Delegable a agentes
+     - No representable por agentes
+   * - *Business analyst*
+     - Rol «Análisis de negocio» (:ref:`gobierno, §2 <project-management-governance-2-roles-y-autoridades>`): el Agente propone, el Responsable aprueba
+     - Investigar fuentes, redactar necesidades y propuestas, trazar
+     - Aprobar necesidades u objetivos
+   * - *Customer*
+     - SH-01 en los segmentos con compra; ninguno actual
+     - —
+     - Derechos, decisión de compra, consentimiento
+   * - *Domain subject matter expert*
+     - Responsable (dirección y escenarios declarados); fuentes documentales
+     - Investigación documental del dominio (evidencia indirecta)
+     - Experiencia real de estudiar, traducir o consumir contenido
+   * - *End user*
+     - SH-01 (actor User)
+     - Escenarios, evaluaciones heurísticas y prototipos de baja fidelidad (1.4.3, §55)
+     - Experiencia, preferencias, aceptación, consentimiento
+   * - *Implementation subject matter expert*
+     - Rol de SH-03; *Agent Roles* técnicos
+     - Análisis, diseño, implementación y verificación
+     - Aceptar ADR
+   * - *Operational support*
+     - Actor Mantenedor (UC-16); publicación
+     - Preparar informes, paquetes y diagnósticos
+     - Decidir publicar
+   * - *Project manager*
+     - Rol «Dirección del proyecto»: Responsable; coordinación operativa por el coordinador de agentes
+     - Planificar, descomponer, integrar y verificar
+     - Autorizar iteraciones y cambiar líneas base
+   * - *Regulator*
+     - Ninguno identificado. *Inferencia:* las políticas de SH-05 imponen normas, pero los canales no son reguladores
+     - Investigar normas aplicables
+     - Interpretar con autoridad una obligación legal
+   * - *Sponsor*
+     - Responsable
+     - —
+     - Iniciar, autorizar, controlar alcance y presupuesto
+   * - *Supplier*
+     - SH-06; SH-08 (candidato)
+     - Leer licencias y condiciones
+     - Conceder licencias o derechos
+   * - *Tester*
+     - Evaluador (SH-04) en Windows; comprobaciones locales por agentes
+     - Ejecutar comprobaciones y preparar campañas
+     - Aceptar una entrega
+
+Un agente que desarrolla ehangor no es un interesado: no tiene intereses ni derechos propios en el producto. Desempeña *Agent Roles* al servicio de roles de proyecto (:ref:`actores, §3 <analysis-actors-3-interesado-actor-rol-y-entidad>`).
 
 .. _business-stakeholders-and-needs-3-segmentos-perfiles-y-contextos:
 
@@ -151,22 +338,22 @@ No se elaboran perfiles demográficos: no hay datos. Se distinguen las dimension
      - ``dfa449d``
    * - Perfil P-C: organización y recuperación
      - Conserva, localiza y reutiliza lo obtenido y sus resultados
-     - Hipótesis: el Responsable aceptó UC-25 y UC-40; no hay evidencia de uso
-     - Instrucciones 2.6.0 y 2.7.0
+     - Declarado por el Responsable como dirección (1.4.1, §33, n.º 1; 1.4.3, §2: organización, reutilización); antes se leía como hipótesis por la sola aceptación de UC-25 y UC-40. No hay evidencia de uso ni de usuarios externos que lo tengan
+     - Instrucciones 2.6.0 y 2.7.0; 1.4.1, §33; 1.4.3, §2
    * - Perfil P-D: información derivada
      - Necesita texto, traducción, resumen, subtítulos o voz a partir del contenido
-     - Hipótesis: objetivos UC-33 a UC-38 aceptados; sin evidencia de demanda
-     - Instrucción 2.7.0; referencias VoiceStudio y VidBee
+     - Declarado por el Responsable como dirección (1.4.1, §33, n.º 2, n.º 5 y n.º 6; 1.4.3, §2); objetivos UC-33 a UC-38 aceptados. Demanda de usuarios externos no demostrada
+     - Instrucción 2.7.0; 1.4.1, §4 y §33; 1.4.3, §2; referencias VoiceStudio y VidBee
    * - Perfil P-E: automatización
      - Integra ehangor en otros programas o guiones
-     - Hipótesis inferida de referencias (SUP-I01)
+     - Hipótesis inferida de referencias (SUP-I01). La interoperabilidad figura en la dirección (1.4.3, §2), pero ninguna fuente declara un perfil de usuarios que automaticen
      - :ref:`Análisis, §15 <requirements-requirements-analysis-15-descubrimiento-funcional-250>`
    * - Contexto de uso
      - Línea de comandos, escritorio gráfico, móvil; con o sin conexión; recursos de procesamiento variables
      - Contextos previstos; solo la línea de comandos existe
      - ADR-0032; :doc:`contexto del sistema </analysis/system-context>`
 
-Un mismo Usuario puede tener varios perfiles; los perfiles no son actores ni segmentos de mercado medidos.
+Un mismo Usuario puede tener varios perfiles; los perfiles no son actores ni segmentos de mercado medidos ni *personas* en el sentido de BABOK v3 (10.43.3), que se construyen con investigación de usuarios y no existen en el proyecto.
 
 .. _business-stakeholders-and-needs-4-necesidades:
 
@@ -291,6 +478,56 @@ Cada necesidad se expresa sin solución. **Estado de validación:** *observada* 
      - Fragmentación entre reproductor, editor de subtítulos y documentos; pérdida de contexto al consultar
      - 1.4.1, §4 (escenario de referencia) y §33, n.º 6; reconciliación de C19 (:ref:`capacidades, §12 <analysis-capabilities-12-reproduccion-multilingue>`)
      - Declarada por el Responsable (1.4.1, §33, n.º 6); demanda de usuarios externos: pendiente
+
+.. _business-stakeholders-and-needs-41-direcciones-declaradas-y-validacion-externa:
+
+4.1 Direcciones declaradas frente a validación externa
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Instrucción 1.4.3, §56. Una dirección expresamente declarada por el Responsable no se degrada a hipótesis por falta de entrevistas, ni se eleva a demanda demostrada. Tres afirmaciones distintas: **declaración** (el Responsable la establece como dirección y autoriza investigarla), **demanda externa** (usuarios distintos del Responsable la expresan o se observa su uso) y **aprobación de alcance** (casos de uso o requisitos aceptados). La 1.4.3, §2, reitera la dirección y la define como población de análisis, no como funcionalidad aprobada.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Aspecto (§56)
+     - Necesidad
+     - Declaración del Responsable
+     - Aprobación de alcance
+     - Demanda externa
+     - Lo que no se afirma
+   * - Organización
+     - NEED-04
+     - 1.4.1, §33, n.º 1; 1.4.3, §2 (organización, reutilización)
+     - UC-25, UC-40 aceptados; modelo de organización sin decidir (Q1 a Q5)
+     - No demostrada (U-01)
+     - Que una colección, un proyecto o una biblioteca sean la forma de atenderla
+   * - Productos derivados
+     - NEED-05; NEED-13 en su consulta
+     - 1.4.1, §33, n.º 2, n.º 5 y n.º 6; 1.4.3, §2 (transcripción, traducción, subtitulado, voz, doblaje, consulta y aprovechamiento de productos de información, preservación de resultados)
+     - UC-33 a UC-38 aceptados con horizonte futuro; consumo multilingüe sin caso de uso (C19 candidata)
+     - No demostrada (U-02)
+     - Que el doblaje sea la vía para leer una traducción, o que el producto deba generar todo lo derivado
+   * - Reducción de fragmentación
+     - NEED-06
+     - 1.4.1, §33, n.º 3; 1.4.3, §2 («reducir la fragmentación de actividades»)
+     - Ningún caso de uso propio (ES-02)
+     - No demostrada (U-03): falta evidencia de que los usuarios encadenan las actividades
+     - Que la integración aporte más valor que herramientas separadas
+   * - Control de recursos
+     - NEED-07
+     - 1.4.1, §33, n.º 4 y n.º 7; 1.4.3, §2 (procesamiento local cuando resulte apropiado; control de recursos y datos por parte del usuario)
+     - C09 (obtención) con SUP-P04, SUP-P07 y SUP-P08 pendientes de medición; D-28 pendiente
+     - No demostrada; viabilidad local sin cualificar (U-04, R-39)
+     - Que el procesamiento local sea siempre viable o preferido
+   * - Privacidad
+     - NEED-07 (datos que salen del equipo, permanencia); NEED-11 (credenciales)
+     - 1.4.1, §33, n.º 4; restricción del Responsable (2026-11-26); BR-49
+     - BR-49 (modo privado) aprobada, sin implementar; BReq-07 candidato, como todos los BReq (:doc:`objetivos </business/business-objectives>`, §7)
+     - No demostrada como preferencia de usuarios externos
+     - Una norma legal aplicable: no está analizada (§7)
+
+**Elementos de la dirección de la 1.4.3 (§2) sin necesidad registrada.** La *importación de contenido existente* (también «obtener o incorporar» en 1.4.1, §4, paso 1) y la *interoperabilidad* (canal Programa cliente, SUP-I01) no tienen ``NEED`` propio: la primera figuraba como investigación pendiente «sin necesidad registrada» y ahora es dirección declarada; la segunda solo tiene el perfil hipotético P-E. Se proponen como candidatas a la coordinación, que reserva los identificadores (hallazgos de la actividad, ``findings/proposals.md``); aquí no se crea ningún ``NEED``. La *continuidad de trabajos* y la *preservación de resultados* las atienden NEED-02 y BR-54; la *reutilización*, NEED-04 y NEED-05.
 
 .. _business-stakeholders-and-needs-5-oportunidades:
 
@@ -441,8 +678,17 @@ La columna de requisitos de stakeholder y la de capacidades las mantienen sus au
      - Evidencia de que los usuarios encadenan obtención, organización y transformación
      - La integración no aportaría valor frente a herramientas separadas
    * - SH-07 como interesado
-     - Confirmación del Responsable
+     - Confirmación del Responsable. La 1.4.3 aporta evidencia indirecta (efectos observados en T42-D5) y la dirección «adquisición autorizada» (§2), que no equivalen a la confirmación
      - Restricciones mal atribuidas
+   * - SH-03 y SH-04 como interesados distintos del Responsable
+     - Que el Responsable asigne esos roles a otra persona
+     - Intereses del desarrollo atribuidos a personas inexistentes
+   * - Normas legales aplicables (privacidad, derechos de autor)
+     - Análisis con fuentes jurídicas adecuadas; hoy no hay ninguno
+     - Restricciones omitidas o inventadas; regulador atribuido sin fundamento
+   * - Importación e interoperabilidad como necesidades (§4.1)
+     - Identificador reservado por la coordinación y su contrato de necesidad
+     - Dirección declarada sin necesidad que la trace
    * - SH-08
      - Elección de una red (D-26)
      - Ninguna mientras no se elija
