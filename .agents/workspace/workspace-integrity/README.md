@@ -10,7 +10,7 @@ prohibición del §71 en el rol `ai-ml` y asignaciones reconstruidas.
 |---|---|
 | Rol | `devops` con `qa` |
 | Rama | `ws/workspace-integrity` desde `8dd4824` |
-| Estado | En curso |
+| Estado | Entregada; pendiente de integración por la coordinación |
 
 | Archivo | Contenido |
 |---|---|
