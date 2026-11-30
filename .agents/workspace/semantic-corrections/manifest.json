@@ -1,0 +1,144 @@
+{
+  "activity": "semantic-corrections",
+  "kind": "findings",
+  "title": "Corrección de los hallazgos AS-01 a AS-09 de la auditoría semántica independiente",
+  "objective": "Corregir dentro de alcance los hallazgos AS-01 a AS-09 de la auditoría semántica independiente, .agents/workspace/independent-audit/findings/audit-semantic-97b50c5.md (léela completa y comprueba cada hallazgo antes de corregir; si no se sostiene, recházalo con evidencia).",
+  "git": {
+    "base_branch": "process/agent-development-reconciliation",
+    "base_commit": "8dd4824",
+    "branch": "ws/semantic-corrections",
+    "worktree": "/tmp/w143-semfix"
+  },
+  "roles": [
+    "requirements",
+    "architecture"
+  ],
+  "provenance": {
+    "instruction": "1.4.3",
+    "sections": [
+      "200",
+      "2",
+      "52",
+      "93-96",
+      "112",
+      "140",
+      "141",
+      "144",
+      "173"
+    ],
+    "execution": "RUN-1.4.3",
+    "source": ".agents/workspace/independent-audit/findings/audit-semantic-97b50c5.md"
+  },
+  "scope": {
+    "write_scope": [
+      ".agents/workspace/semantic-corrections/**",
+      ".agents/workspace/architecture-revalidation/findings/adr-audit.md",
+      ".agents/workspace/architecture-revalidation/manifest.json (sha256 de adr-audit.md y R-A5)",
+      "doc/architecture/decisions/adr-0032-reusable-engine-and-platform-capabilities.rst (solo :Revalidación (1.4.3):)",
+      "doc/knowledge-base/research/multiplatform-organization-analysis.rst (§17.5)",
+      "doc/requirements/traceability.rst (§14.1, §14.3)",
+      "doc/knowledge-base/methodology/grapple.rst (§3)",
+      "doc/engineering/documentation-strategy.rst (§12)",
+      "doc/analysis/domain-model.rst",
+      "doc/knowledge-base/methodology/framework-integration.rst (§17)",
+      "doc/analysis/actors.rst (§2, §3, §3.1)",
+      "doc/project-management/agent-coordination.rst (solo §15)",
+      "doc/business/stakeholders-and-needs.rst (§2.1, §4.1)",
+      "doc/product/vision.rst (§8, nota de estado)",
+      "doc/engineering/development-case.rst (§1.2)"
+    ],
+    "excluded": [
+      "doc/**/index.rst",
+      "doc/engineering/document-disposition.csv",
+      "doc/engineering/document-disposition.rst",
+      "doc/project-management/compliance-matrix.rst",
+      "doc/project-management/execution-register.rst",
+      "doc/project-management/continuity-plan.rst"
+    ]
+  },
+  "dependencies": [
+    ".agents/workspace/independent-audit/findings/audit-semantic-97b50c5.md",
+    ".agents/workspace/architecture-revalidation/findings/adr-audit.md",
+    ".agents/workspace/cross-authority-reconciliation/findings/proposals.md"
+  ],
+  "artifacts": [
+    {
+      "path": "assignment.md",
+      "role": "assignment",
+      "sha256": "a872753c8e2ea882eee1b3fa8278073ad5436bcfccad51ecde98d88dedbad1a4"
+    },
+    {
+      "path": "findings/corrections.md",
+      "role": "finding",
+      "sha256": "07bd6802cc46145e223ad8160c28fd7ce79eff81aa8fc751c2abc80fe69f5733"
+    },
+    {
+      "path": "findings/proposals.md",
+      "role": "proposals",
+      "sha256": "84577b3a17e155fb20f4cd8deb933eebf0ed29a0fa3e3ec706886376707db06a"
+    },
+    {
+      "path": "scripts/check-adr-audit-points.py",
+      "role": "script",
+      "sha256": "7e9a15b6b80568c061ec9a498a7366ed63bc0b1cf61f263bfb66b7a85587e21c"
+    }
+  ],
+  "evidence": [
+    {
+      "level": "Inspeccionado",
+      "what": "cada hallazgo contrastado con ruta:línea en 8dd4824 (findings/corrections.md)"
+    },
+    {
+      "level": "Ejecutado",
+      "what": "scripts/check-adr-audit-points.py: 8dd4824 código 1 (18 problemas), tras 6c96540 código 0"
+    },
+    {
+      "level": "Ejecutado",
+      "what": "gates y sphinx-build: findings/verification.md"
+    }
+  ],
+  "target_authorities": [
+    "doc/architecture/decisions/adr-0032-reusable-engine-and-platform-capabilities.rst",
+    "doc/knowledge-base/research/multiplatform-organization-analysis.rst",
+    "doc/requirements/traceability.rst",
+    "doc/knowledge-base/methodology/grapple.rst",
+    "doc/engineering/documentation-strategy.rst",
+    "doc/analysis/domain-model.rst",
+    "doc/knowledge-base/methodology/framework-integration.rst",
+    "doc/analysis/actors.rst",
+    "doc/project-management/agent-coordination.rst",
+    "doc/business/stakeholders-and-needs.rst",
+    "doc/product/vision.rst",
+    "doc/engineering/development-case.rst",
+    "doc/architecture/decisions/index.rst (propuesta P-1)",
+    "doc/project-management/continuity-plan.rst (propuestas P-2, P-3)"
+  ],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "branch": "ws/semantic-corrections",
+    "commit": null
+  },
+  "reproduction": [
+    "python -I .agents/workspace/semantic-corrections/scripts/check-adr-audit-points.py .agents/workspace/architecture-revalidation/findings/adr-audit.md",
+    "uv run python -m tools.verification.run_checks",
+    "uv run sphinx-build -E -W -q -b html doc /tmp/w143-semfix-tmp/html"
+  ],
+  "limitations": [
+    "AS-02 parcial: el índice de decisiones y el plan de continuidad quedan como propuestas (fuera del alcance de escritura)",
+    "R-A5 y la lectura de ADR-0023 son decisiones del Responsable; no se resuelven",
+    "La vista de disposición no se regenera en la rama (la regenera la coordinación)"
+  ],
+  "recovery": "Leer assignment.md, findings/corrections.md (Frontera) y git log 8dd4824..ws/semantic-corrections.",
+  "disposition": "PENDING_INTEGRATION",
+  "results": {
+    "AS-01": "CORRECTED",
+    "AS-02": "PARTIALLY_CORRECTED",
+    "AS-03": "CORRECTED",
+    "AS-04": "CORRECTED",
+    "AS-05": "CORRECTED",
+    "AS-06": "CORRECTED",
+    "AS-07": "CORRECTED",
+    "AS-08": "CORRECTED",
+    "AS-09": "CORRECTED"
+  }
+}
