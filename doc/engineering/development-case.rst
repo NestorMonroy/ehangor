@@ -4,19 +4,23 @@
 Caso de desarrollo
 ==================
 
-:Versión: 1.0
-:Fecha: 2026-11-23
+:Versión: 1.1 (2026-11-30; instrucción ehangor 1.4.3, §92 a §98). 1.0 (2026-11-23).
+:Fecha: 2026-11-23; revalidado el 2026-11-30
 :Responsabilidad: adaptación de RUP a ehangor: fases, artefactos, prácticas, descomposición del trabajo y roles.
-:Estado: versión 1.0 sin estado de aprobación declarado en el documento. En la instrucción ehangor 1.2.0 su práctica de ramas se corrigió para remitir al :doc:`estándar de ramas, commits y hooks </standards/git-branches-commits-and-hooks>`, que sustituye la estrategia *trunk-based*.
+:Estado: versión 1.0 sin estado de aprobación declarado en el documento. En la instrucción ehangor 1.2.0 su práctica de ramas se corrigió para remitir al :doc:`estándar de ramas, commits y hooks </standards/git-branches-commits-and-hooks>`, que sustituye la estrategia *trunk-based*. En la 1.4.3 se revalidó (§0, §1.1 a §1.3 y §6): el principio de :doc:`ADR-0041 </architecture/decisions/adr-0041-early-investigation-and-evidence-based-approval>` sustituye la regla de equilibrio de ADR-0022, la madurez se evalúa por capacidad y los criterios históricos quedan acotados al alcance heredado. La versión 1.1 es **propuesta** del agente de análisis: el principio es disposición del Responsable (1.4.3, §93); su aplicación aquí está pendiente de su revisión.
 
 Adaptación de RUP a este proyecto: qué fases, artefactos y prácticas se usan, y cómo. El proyecto lo desarrolla un equipo pequeño, así que la adaptación es ligera: cada artefacto existe porque alguien lo va a leer o usar.
 
 ----
 
+.. _engineering-development-case-approach:
+
 0. Enfoque del proyecto: híbrido
 --------------------------------
 
-El proyecto combina una parte **predictiva** y una parte **ágil** (:doc:`ADR-0022 </architecture/decisions/adr-0022-hybrid-approach-and-task-decomposition>`):
+**Enfoque de desarrollo:** *Human-directed, agent-executed software development*. El Responsable conserva la dirección estratégica, las decisiones reservadas y la autoridad sobre el producto; los agentes ejecutan las actividades autorizadas de investigación, análisis, diseño, implementación, verificación y gestión. Es la adaptación operativa de ehangor, no una metodología estandarizada (:ref:`gobierno, §10 <project-management-governance-development-approach>`).
+
+El proyecto combina una parte **predictiva** y una parte **ágil** (:doc:`ADR-0022 </architecture/decisions/adr-0022-hybrid-approach-and-task-decomposition>`). PMBOK 8 (Estándar, 4.2.3 y 4.3) y BABOK v3 (3.1.4) admiten usar enfoques distintos en la misma iniciativa y para entregables distintos; en ehangor la mezcla se decide por responsabilidad y por madurez (§1.2), no una sola vez para todo el producto:
 
 .. list-table::
    :header-rows: 1
@@ -24,23 +28,46 @@ El proyecto combina una parte **predictiva** y una parte **ágil** (:doc:`ADR-00
 
    * - Parte predictiva (se planifica y documenta antes)
      - Parte ágil (se adapta durante la ejecución)
-   * - Fases de RUP con hitos de cierre definidos
-     - Iteraciones cortas que terminan en software ejecutable
-   * - Visión, modelo de casos de uso y especificación complementaria
+   * - Fases de RUP con hitos de cierre definidos, por capacidad (§1.2)
+     - Iteraciones que terminan en un resultado verificable (software ejecutable, experimento, modelo o decisión)
+   * - Visión, modelo de casos de uso y especificación complementaria, que se refinan con lo que revela el análisis
      - Slices verticales de extremo a extremo dentro de cada iteración
-   * - Arquitectura y decisiones registradas (ADR) antes de construir
+   * - Arquitectura investigada pronto y validada progresivamente; ADR aprobados con evidencia antes de construir sobre ellos (ADR-0041)
      - TDD: prueba primero, código mínimo, refactorización
    * - Lista de riesgos que ordena las iteraciones
-     - Ramas cortas, *pull requests* e integración frecuente en ``main``
+     - Ramas temporales por responsabilidad e integración frecuente en ``develop`` (:doc:`estándar de ramas </standards/git-branches-commits-and-hooks>`)
    * - Plan de cada iteración con alcance y criterios de evaluación
      - Evaluación al cerrar cada iteración que ajusta riesgos, plan y decisiones
 
-Regla de equilibrio: se fija de antemano **lo que es caro cambiar** (alcance, arquitectura, contratos entre componentes, plataforma, licencias) y se decide durante la iteración **lo que es barato cambiar** (implementación interna de un componente, orden de las tareas dentro de un slice).
+**Principio de decisión** (:doc:`ADR-0041 </architecture/decisions/adr-0041-early-investigation-and-evidence-based-approval>`; instrucción 1.4.3, §93): *investigar tempranamente aquello que sea costoso, riesgoso o difícil de revertir; aprobarlo cuando exista evidencia suficiente y una justificación proporcional.*
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Práctica anterior
+     - Orientación vigente
+   * - Fijar tempranamente arquitectura
+     - Evaluar y validar progresivamente arquitectura
+   * - Fijar plataforma
+     - Comprender escenarios y restricciones
+   * - Fijar contratos técnicos
+     - Comprender responsabilidades y comportamientos
+   * - Elegir dependencias
+     - Evaluar su aplicabilidad
+   * - Congelar decisiones
+     - Revalidarlas ante nueva evidencia
+
+Lo barato de cambiar (implementación interna de un componente, orden de las tareas dentro de un slice) se sigue decidiendo durante la iteración.
+
+**Antecedente** (versión 1.0, 2026-11-23, conservado): «Regla de equilibrio: se fija de antemano **lo que es caro cambiar** (alcance, arquitectura, contratos entre componentes, plataforma, licencias) y se decide durante la iteración **lo que es barato cambiar**». La tabla de esta sección decía además «Arquitectura y decisiones registradas (ADR) antes de construir», «Iteraciones cortas que terminan en software ejecutable» y «Ramas cortas, *pull requests* e integración frecuente en ``main``». ADR-0041 ajusta la regla; la integración en ``main`` ya estaba sustituida desde la 1.2.0 (§3, «Ramas»).
 
 ----
 
 1. Fases e hitos
 ----------------
+
+Las dos tablas siguientes son la configuración histórica de fases e hitos del **alcance heredado** (cola de descargas, UC-01 a UC-10, CLI en Windows x64). Se conservan; su validez para otros alcances se revalida en el §6, y la madurez del resto del producto se lee por capacidad (§1.2).
 
 .. list-table::
    :header-rows: 1
@@ -90,6 +117,91 @@ El Responsable del proyecto decidió implementar en E2 los casos de uso restante
 - **El hito de Elaboración** (arquitectura del ciclo de vida) y la **capacidad operativa** de UC-07 a UC-10 se deciden con la misma campaña: un defecto en Windows de un caso de uso no significativo no bloquea el hito de arquitectura, pero sí su aceptación (§3, estados del producto).
 - **La evaluación de cierre** (§3) se hace una sola vez, sobre un commit identificado, con la campaña de :doc:`windows-validation-campaign.md </project-management/windows-validation-campaign>`; las correcciones que provoque siguen el procedimiento de regresión de esa guía.
 - La evidencia de Windows de E1 (2026-11-23) se conserva como evidencia de E1; **no** valida la build actual, que cambió desde entonces, y la campaña la repite.
+
+.. _engineering-development-case-phases-and-disciplines:
+
+1.1 Fases, disciplinas e iteraciones (1.4.3, §94 y §95)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+RUP no tiene texto fuente en el entorno (:ref:`integración de marcos, §4 <knowledge-base-methodology-framework-integration-4-limites-de-las-fuentes>`); este apartado es la adaptación que describe la instrucción 1.4.3, no una cita.
+
+- **Fases** (Inception, Elaboration, Construction, Transition; aquí Inicio, Elaboración, Construcción y Transición) son hitos de madurez con su criterio de cierre. **Disciplinas** (requisitos, análisis y diseño, implementación, pruebas, despliegue, gestión, entorno) son tipos de trabajo. Una **iteración** combina varias disciplinas; su intensidad depende del objetivo, de los riesgos y de la madurez, no de la fase en sí.
+- Una iteración puede contener análisis, diseño, experimentación, implementación y pruebas. Las fases no son una cascada: una iteración de Elaboración puede implementar, y una de Construcción puede volver a analizar.
+- Agile no significa ausencia de análisis ni de arquitectura; significa adaptar el plan con la realimentación de resultados verificables.
+- **Arquitectura durante Elaboración:** se investiga y valida mediante iteraciones orientadas a resolver riesgos. En consecuencia: no se prohíbe la investigación técnica temprana; no se exige cerrar todos los requisitos antes de un experimento; no se aprueba una arquitectura completa solo por haber hecho experimentos; no se elige una tecnología sin declarar qué incertidumbre resuelve. El diseño se introduce cuando tiene un propósito verificable (ADR-0041, punto 4).
+
+.. _engineering-development-case-maturity:
+
+1.2 Madurez diferenciada por capacidad y producto de trabajo (1.4.3, §96)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+ehangor **no tiene una fase global**. Que exista una cola de descargas implementada no sitúa al producto en Construcción. El campo ``:Fase RUP:`` de un documento (por ejemplo, Inicio en la :doc:`visión </product/vision>` y Elaboración en el :doc:`modelo de casos de uso </requirements/use-case-model>`) dice en qué fase se produjo o reconcilió ese producto de trabajo, no la madurez del producto entero.
+
+Estado documentado el 2026-11-30 (cada fila remite a su autoridad; la columna «Lectura» es una interpretación de este caso de desarrollo, no una aprobación):
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Dimensión
+     - Estado documentado
+     - Autoridad
+     - Lectura en fases
+   * - Alcance heredado ejecutable
+     - Flujos básicos de UC-01 a UC-10 implementados; ``IMPLEMENTATION_COMPLETE`` y ``DEVELOPMENT_VERIFICATION_PASSED``; ``WINDOWS_VALIDATION_PENDING`` y ``FINAL_ACCEPTANCE_PENDING``
+     - :doc:`Plan de E2 </project-management/iteration-plan-e2>`, §8; :doc:`auditoría previa a la aceptación </project-management/pre-acceptance-audit>`
+     - Elaboración (E2) con implementación hecha; el hito de arquitectura del ciclo de vida depende de la campaña de Windows
+   * - Visión ampliada
+     - Visión 2.1; las afirmaciones nuevas son propuestas o hipótesis hasta su aprobación
+     - :doc:`Visión </product/vision>`, §14
+     - Inicio
+   * - Necesidades futuras
+     - NEED-01 a NEED-13 con fuente y estado; ninguna validada por usuarios distintos del Responsable
+     - :doc:`Interesados y necesidades </business/stakeholders-and-needs>`
+     - Inicio
+   * - Dominio
+     - Modelo conceptual reconstruido en la 1.4.0; definiciones nuevas del diccionario propuestas
+     - :doc:`Modelo conceptual </analysis/domain-model>`, :doc:`diccionario del dominio </analysis/domain-dictionary>`
+     - Elaboración del conocimiento, abierta a revisión (§1.3)
+   * - Requisitos
+     - Casos de uso aceptados en la línea base; UC-33 a UC-40 aceptados en su objetivo y flujo básico, demás flujos propuestos
+     - :doc:`Modelo de casos de uso </requirements/use-case-model>`; :ref:`gobierno, §6 <project-management-governance-6-lineas-base>`
+     - Elaboración para el alcance heredado; Inicio o Elaboración temprana para la visión ampliada
+   * - Alternativas
+     - Investigaciones diferenciales con veredictos candidatos; decisiones D-25 a D-28 pendientes
+     - :doc:`Base de conocimiento </knowledge-base/index>`; :ref:`gobierno, §8 <project-management-governance-8-registro-de-decisiones>`
+     - Elaboración (investigación de riesgos), sin selección
+   * - Viabilidad
+     - Experimentos de procesamiento local (por ejemplo, transcripción en CPU) registrados; ningún veredicto ``QUALIFIED`` por falta de criterios aprobados
+     - :doc:`Análisis del procesamiento de voz </knowledge-base/research/speech-processing-analysis>`; ``doc/quality/experiments/``
+     - Elaboración (evidencia parcial)
+   * - Diseño
+     - Diseño implementado (Partes 1 y 2) del alcance heredado; diseño objetivo (Parte 3) con contratos propuestos; ADR-0032 aceptada en su orientación, ADR-0033 a ADR-0035 propuestas u orientación aceptada
+     - :doc:`Arquitectura </architecture/index>`; :doc:`índice de ADR </architecture/decisions/index>`
+     - Construcción para el alcance heredado; Elaboración para el objetivo
+   * - Implementación
+     - Solo el alcance heredado; E3 planificada y no autorizada
+     - :doc:`Plan de E3 </project-management/iteration-plan-e3>`
+     - Construcción solo dentro del alcance heredado
+   * - Cualificación
+     - Verificación de desarrollo en Linux superada; validación en Windows pendiente; nada de la visión ampliada cualificado
+     - :doc:`Plan de E2 </project-management/iteration-plan-e2>`; investigaciones
+     - Pendiente
+   * - Distribución
+     - Ninguna publicación (versión ``0.1.0`` en ``pyproject.toml``, sin etiquetas); D-27 (distribución en Windows) pendiente; ADR-0026 remite la firma a Transición
+     - :ref:`Gobierno, §8 <project-management-governance-8-registro-de-decisiones>`; ADR-0026
+     - No iniciada
+
+Una fase se declara para una capacidad o un producto de trabajo cuando sus criterios de cierre se cumplen con evidencia; no se declara una fase global que oculte estas diferencias.
+
+.. _engineering-development-case-iterations-and-instructions:
+
+1.3 Iteraciones frente a instrucciones (1.4.3, §98)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- Una **instrucción operativa** es una configuración de trabajo con un objetivo autorizado por el Responsable (una solicitud de cambio ``S-n`` que se ejecuta, :ref:`integración de marcos, §13 <knowledge-base-methodology-framework-integration-13-pmbok-8-configuracion-cambios-conocimiento-y-cierre-111-27>`). No equivale a una fase de RUP ni a una iteración E1, E2, E3.
+- Cerrar una instrucción no cierra las disciplinas que tocó: un modelo, un requisito o una decisión pueden revisarse en una instrucción posterior cuando aparece evidencia nueva (retroalimentación).
+- Las configuraciones históricas se preservan: el texto de un ADR aceptado, los planes cerrados y las versiones anteriores de este caso de desarrollo no se reescriben; se ajustan con un registro trazable (ADR nuevo, nota, versión).
 
 2. Artefactos
 -------------
@@ -231,6 +343,8 @@ Análisis y diseño: arquitectura multiplataforma
   - cada evidencia identifica plataforma, versión y commit.
 
 No se usan: modelo de negocio, caso de negocio, modelo de análisis separado del diseño, plan de despliegue separado (el despliegue es el README) ni plan de gestión de configuración separado (lo cubre :doc:`ADR-0020 </architecture/decisions/adr-0020-repository-branching-and-lfs>`).
+
+**Revalidación de la frase anterior (1.4.3):** la frase es de la versión 1.0 y ya no describe el repositorio. Desde entonces existen el :doc:`modelo y caso de negocio </business/business-model-and-case>`, los :doc:`modelos de análisis </analysis/index>` separados del diseño y la :doc:`gestión de configuración </standards/configuration-management>`. Sigue sin existir un plan de despliegue separado. Se conserva como antecedente.
 
 3. Prácticas
 ------------
@@ -402,7 +516,7 @@ Definición de terminado (por cambio)
 4. Descomposición del trabajo
 -----------------------------
 
-Cada iteración se descompone en cuatro niveles. Los dos primeros son la parte predictiva; los dos últimos, la ágil.
+Cada iteración se descompone en cuatro niveles. Los dos primeros son la parte predictiva; los dos últimos, la ágil. Desde la 1.4.3 (ADR-0041): la fase se declara por capacidad o producto de trabajo (§1.2), no para todo el producto, y una iteración de investigación de riesgos puede terminar en un experimento o una decisión con evidencia, no solo en software ejecutable.
 
 .. code-block:: text
 
@@ -456,6 +570,8 @@ Los documentos nombran roles, nunca productos ni personas: así siguen siendo v�
 
 Correspondencia con los roles de RUP: el Responsable del proyecto cubre jefe de proyecto, interesado y revisor de arquitectura; el Agente de implementación cubre analista, diseñador, implementador y diseñador de pruebas; el Evaluador en Windows cubre el rol de probador.
 
+**Desarrollo mediante agentes (1.4.3):** la tabla anterior es la de un único agente. Cuando el Responsable autoriza varios agentes, el reparto, la propiedad de las autoridades, el aislamiento, la persistencia de hallazgos y la verificación independiente siguen la :doc:`coordinación de agentes </project-management/agent-coordination>`, y los recursos operativos (contexto común, contratos de rol, skills, espacio de trabajo persistente) están en ``.agents/`` del repositorio. Los roles de agente son responsabilidades de desarrollo, no actores del producto. La autoridad del Responsable no cambia (:ref:`gobierno, §10 <project-management-governance-development-approach>`).
+
 Duración: iteraciones delimitadas por alcance
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -464,3 +580,84 @@ Duración: iteraciones delimitadas por alcance
 - **Tamaño de una tarea:** un *pull request* que el Responsable del proyecto pueda revisar de una sentada; normalmente un cambio en un solo componente con sus pruebas.
 - **Qué revisa el Responsable:** que las pruebas expresen el criterio de terminado y el escenario del caso de uso, y que se respeten el vocabulario y los ADR. La corrección del código la verifican las pruebas y las herramientas (:doc:`ADR-0024 </architecture/decisions/adr-0024-verification-by-tdd-and-review-focus>`).
 - Si una iteración crece más de lo previsto, se divide moviendo slices a la siguiente iteración; no se alarga indefinidamente.
+
+----
+
+.. _engineering-development-case-revalidation:
+
+6. Revalidación del caso de desarrollo (1.4.3, §97)
+---------------------------------------------------
+
+Los criterios de las versiones anteriores se escribieron para la cola de descargas del predecesor. No son condiciones universales del producto futuro.
+
+6.1 Criterios históricos
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Criterio histórico
+     - Dónde
+     - ¿Sigue válido?
+     - Alcance para el que vale
+   * - Descargador: las fases, los hitos y la descomposición en slices se definieron sobre la cola de descargas
+     - §1, §4
+     - Sí, como configuración de ese alcance
+     - Alcance heredado. Las capacidades nuevas (consumo, transformación, organización, productos de información) definen sus propios criterios de cierre cuando una iteración autorizada las incluya
+   * - Casos de uso iniciales: seis significativos (UC-01 a UC-06) para el hito de Elaboración; UC-07 a UC-10 para Construcción (ajustado el 2026-11-25)
+     - §1
+     - Sí
+     - Hito de arquitectura del ciclo de vida del alcance heredado. Los casos de uso significativos de la visión ampliada no están elegidos; elegirlos es una decisión de planificación pendiente
+   * - Actualización de yt-dlp: procedimiento documentado como criterio de Construcción
+     - §1; :doc:`procedimiento </engineering/yt-dlp-update-procedure>`
+     - Sí, como procedimiento de una realización
+     - La adquisición mediante yt-dlp (ADR-0002, SUP-S01). No define la adquisición como concepto (:ref:`modelo de productos de trabajo, §28 <knowledge-base-methodology-work-product-model-abstraction-levels>`): otras realizaciones (importación, acceso autorizado, integración con una fuente) tendrán sus propios procedimientos
+   * - Pruebas Windows: ``pytest -m windows``, pasos manuales y memoria por el Evaluador en Windows; la evidencia de Linux nunca cuenta como validación en Windows
+     - §1, §3 («Cierre de cada iteración», «Estados del producto»)
+     - La regla de evidencia por plataforma es general; la campaña concreta es del alcance heredado
+     - La regla vale para toda plataforma: cada plataforma se valida con evidencia propia identificada por plataforma, versión y commit (§2, «Pruebas compartidas y específicas»). La campaña T42 y sus pasos valen para la CLI en Windows x64
+   * - Instalación del producto heredado: README verificado en Windows; instalación desde un clon nuevo por una persona ajena al desarrollo
+     - §1 (Construcción, Transición)
+     - Sí, para el alcance heredado
+     - CLI instalada desde el repositorio en Windows. La distribución de ehangor por canales y plataformas está pendiente (D-27) y no hereda este criterio
+
+6.2 Reconciliación con la dirección vigente
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Qué ofrece hoy este caso de desarrollo a cada tema de la dirección del producto y de la organización del desarrollo, y qué falta. La columna «Falta» registra condiciones del proceso, no requisitos del producto.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Tema
+     - Lo que el proceso ya ofrece
+     - Falta (en el proceso)
+   * - Visión ampliada
+     - Principio de ADR-0041; madurez por capacidad (§1.2); un solo modelo de casos de uso para todas las interfaces y plataformas (§2)
+     - Criterios de cierre por capacidad cuando una iteración autorizada incluya capacidades nuevas
+   * - Consumo multilingüe
+     - Casos de uso aceptados en su objetivo (UC-33 a UC-38) y necesidad NEED-13; investigaciones diferenciales de procesamiento de voz
+     - Criterios de aceptación aprobados que permitan cualificar (sin ellos ningún veredicto es ``QUALIFIED``)
+   * - Productos de información
+     - Concepto en el :doc:`modelo conceptual </analysis/domain-model>`; ADR-0035 (orientación aceptada)
+     - Representación y recuperación por operación, pendientes de cualificación (gobierno, §9)
+   * - Procesamiento
+     - Experimentos registrados con su entorno y evidencia; niveles de evidencia (§2, «Análisis y diseño»)
+     - Decisiones D-28 (local o remoto, modelos, runtimes) pendientes; ningún mecanismo elegido
+   * - Organización
+     - UC-40 aceptado en su objetivo; modelo de comportamiento de la colección
+     - Flujos propuestos sin aprobar
+   * - Diferentes dispositivos
+     - ADR-0032 (un motor, varias interfaces, capacidades por plataforma); regla de evidencia por plataforma (§6.1)
+     - Evaluadores y entornos para plataformas distintas de Windows; topología no declarada (procesamiento en el mismo dispositivo, en otro autorizado, en servidor o reutilizando resultados siguen siendo alternativas)
+   * - Desarrollo mediante agentes
+     - :doc:`Coordinación de agentes </project-management/agent-coordination>` y ``.agents/``; gobierno, §10
+     - Ninguna en este documento: lo amplía la coordinación
+   * - Recuperación
+     - En el producto: UC-06 implementado (recuperar y reanudar la cola), UC-23 aceptado sin implementar. En el desarrollo: espacio de trabajo persistente, hallazgos progresivos y recuperación de agentes interrumpidos (coordinación de agentes)
+     - Distinguir siempre la recuperación del producto de la del proceso de desarrollo
+   * - Verificación independiente
+     - Siete comprobaciones con stop-on-error (§3); auditoría QA independiente después de integrar (coordinación de agentes, §8)
+     - Ninguna nueva; la evidencia de una plataforma no se extrapola a otra

@@ -78,7 +78,7 @@ Cada decisión se registra en un archivo con: contexto, opciones consideradas, d
      - Aceptada
    * - :doc:`0022 </architecture/decisions/adr-0022-hybrid-approach-and-task-decomposition>`
      - Enfoque híbrido (predictivo y ágil) y descomposición en slices
-     - Aceptada (tamaño de tarea ajustado por 0023)
+     - Aceptada (tamaño de tarea ajustado por 0023; regla de equilibrio revalidada y ajustada por 0041)
    * - :doc:`0023 </architecture/decisions/adr-0023-roles-and-scope-boxed-iterations>`
      - Roles e iteraciones delimitadas por alcance
      - Aceptada (corregida por 0024 y 0025)
@@ -133,6 +133,9 @@ Cada decisión se registra en un archivo con: contexto, opciones consideradas, d
    * - :doc:`0040 </architecture/decisions/adr-0040-reference-material-outside-the-documentation>`
      - Material de referencia fuera de la documentación activa
      - Aceptada
+   * - :doc:`0041 </architecture/decisions/adr-0041-early-investigation-and-evidence-based-approval>`
+     - Investigar pronto lo costoso, riesgoso o difícil de revertir; aprobarlo con evidencia suficiente y justificación proporcional
+     - Orientación aceptada (instrucción 1.4.3, §93); aplicación propuesta
 
 Convenciones de este registro
 -----------------------------

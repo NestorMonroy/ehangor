@@ -8,6 +8,7 @@ ADR-0022: Enfoque híbrido y descomposición del trabajo en slices
 :Fecha: 2026-11-23
 :Nota: el plan de E1 tiene 18 tareas tras eliminar T05 (:doc:`ADR-0025 </architecture/decisions/adr-0025-reference-material-distribution>`).
 :Nota: el tamaño de una tarea ("menos de un día") y la duración de las iteraciones se redefinen en :doc:`ADR-0023 </architecture/decisions/adr-0023-roles-and-scope-boxed-iterations>`.
+:Nota: revalidada en la instrucción ehangor 1.4.3 (§93). La regla de equilibrio de la decisión 1 («se fija de antemano lo que es caro cambiar») la ajusta :doc:`ADR-0041 </architecture/decisions/adr-0041-early-investigation-and-evidence-based-approval>`: se investiga pronto lo costoso, riesgoso o difícil de revertir y se aprueba cuando hay evidencia suficiente y una justificación proporcional. La fase del primer nivel de la decisión 2 se lee por capacidad y producto de trabajo, no como estado global del producto. Las decisiones 2 a 4 siguen vigentes. El texto de este ADR se conserva como configuración histórica.
 
 Contexto
 --------

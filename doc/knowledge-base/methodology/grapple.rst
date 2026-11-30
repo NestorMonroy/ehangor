@@ -5,7 +5,7 @@ GRAPPLE en ehangor
 ==================
 
 :Responsabilidad: resumir el proceso GRAPPLE y relacionar cada una de sus acciones con los artefactos de ehangor y su estado.
-:Estado: vigente desde la instrucción ehangor 1.0.0 (§19).
+:Estado: vigente desde la instrucción ehangor 1.0.0 (§19); ampliado en la 1.4.3 (§114) con la superposición de los segmentos y el contrato de cada acción (§2.1).
 :Fuente: *UML en 24 horas*, Hora 15, «Adaptación del UML en un proceso de desarrollo» (copia OCR entregada en esta instrucción). El resumen es una paráfrasis; no reproduce el texto ni las figuras.
 
 1. Qué es
@@ -38,6 +38,21 @@ GRAPPLE es el proceso que el libro propone para usar UML en el desarrollo: cinco
    * - Distribución
      - Planificar respaldo y recuperación; instalar; verificar el sistema instalado
      - Plan de recuperación; sistema instalado y verificado
+
+.. _knowledge-base-methodology-grapple-overlapping-segments:
+
+2.1 Segmentos superpuestos y contrato de cada acción (1.4.3, §114)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Lo que dice la fuente** (texto de la Hora 15, pasajes en la :ref:`integración de marcos, §17.1 <knowledge-base-methodology-framework-integration-reconciliation-sources>`): el autor llama **segmentos** y no fases a las cinco partes —recopilación de necesidades, análisis, diseño, desarrollo y distribución— para eliminar la idea de que una debe terminar antes de empezar la otra; parte del análisis empieza durante la recopilación de necesidades, y la primera acción de la distribución puede empezar antes que el desarrollo. Cada acción tiene un producto de trabajo y un responsable, y el gerente puede añadir, subdividir o reordenar acciones. GRAPPLE es un conjunto de directivas adaptables, no una metodología rígida.
+
+**Aplicación en ehangor** (adaptación):
+
+- Los cinco segmentos pueden estar activos a la vez para capacidades distintas: el alcance heredado tiene desarrollo hecho y distribución pendiente, mientras la visión ampliada está en recopilación de necesidades y análisis (:ref:`caso de desarrollo, §1.2 <engineering-development-case-maturity>`).
+- La información fluye en los dos sentidos: un hallazgo del análisis o del diseño puede corregir una necesidad o un caso de uso (figuras 19.1 y 20.1 del libro; :ref:`integración de marcos, §17.4 <knowledge-base-methodology-framework-integration-figures>`).
+- **Contrato de una acción:** propósito (qué pregunta responde), responsable (rol, no persona ni herramienta) y producto de trabajo (con su contrato en el :doc:`modelo de productos de trabajo </knowledge-base/methodology/work-product-model>`). Una acción sin pregunta no se ejecuta; un producto sin lector no se crea.
+- **No es una secuencia de documentos:** la tabla del §3 dice qué artefacto atiende cada actividad, no el orden en que deben escribirse. Recorrer los segmentos no autoriza implementar: la autorización la da la iteración (gobierno, §5).
+- Un segmento de GRAPPLE no es una instrucción operativa ni una fase de RUP (:ref:`caso de desarrollo, §1.3 <engineering-development-case-iterations-and-instructions>`); la aplicación del resto de *UML en 24 horas* por hora está en la :ref:`integración de marcos, §17.3 <knowledge-base-methodology-framework-integration-uml-by-hour>`.
 
 .. _knowledge-base-methodology-grapple-3-las-quince-actividades-de-la-instruccion-frente-a-ehangor:
 

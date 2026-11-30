@@ -5,7 +5,7 @@ Modelo de productos de trabajo
 ==============================
 
 :Responsabilidad: decir qué productos de trabajo necesita ehangor, cuál es la responsabilidad de cada uno, dónde está su autoridad, cuál es su contrato semántico individual y cómo se relacionan.
-:Estado: establecido en la instrucción ehangor 1.1.0 (§37 a §39) el 2026-11-27, reconciliando la población de la instrucción con los artefactos que ya existen. Completa también la distinción de productos metodológicos que pedía la instrucción 1.0.0, §20, y que no se había hecho (hallazgo H-18). Ampliado en la 1.1.1 (§64 a §66) en los §6 a §8. Ampliado en la 1.2.0 (§66 a §76) sobre el mismo modelo, sin crear otro: población verificada y organizada por familias (§2 y §9), un contrato individual de 24 campos por tipo (§10 a §18, que sustituyen a la tabla resumen que tenía el §3), diferencias semánticas (§19), cualificación con artefactos reales (§20), métrica de completitud (§21), criterios de calidad de los requisitos (§22) y plantillas derivadas de los contratos (§23). Ampliado en la 1.2.1 (§42 a §49 y §57 a §61): campos desconocidos completados (§11.1, §12.1, §12.4, §14.9) y defectos demostrados corregidos; contratos de requisito de stakeholder (§12.3), de los seis registros de gestión en que se descompone su categoría (§17.6) y de obligación (§17.7); población de 48 tipos; cualificación de cada contrato (§24), vocabularios de estado (§25), ejemplos y contraejemplos (§26), decisiones del Responsable (§27) y métrica de completitud revisada (§21). **Ningún contrato está aprobado:** los propone el agente de implementación y los aprueba el Responsable.
+:Estado: establecido en la instrucción ehangor 1.1.0 (§37 a §39) el 2026-11-27, reconciliando la población de la instrucción con los artefactos que ya existen. Completa también la distinción de productos metodológicos que pedía la instrucción 1.0.0, §20, y que no se había hecho (hallazgo H-18). Ampliado en la 1.1.1 (§64 a §66) en los §6 a §8. Ampliado en la 1.2.0 (§66 a §76) sobre el mismo modelo, sin crear otro: población verificada y organizada por familias (§2 y §9), un contrato individual de 24 campos por tipo (§10 a §18, que sustituyen a la tabla resumen que tenía el §3), diferencias semánticas (§19), cualificación con artefactos reales (§20), métrica de completitud (§21), criterios de calidad de los requisitos (§22) y plantillas derivadas de los contratos (§23). Ampliado en la 1.2.1 (§42 a §49 y §57 a §61): campos desconocidos completados (§11.1, §12.1, §12.4, §14.9) y defectos demostrados corregidos; contratos de requisito de stakeholder (§12.3), de los seis registros de gestión en que se descompone su categoría (§17.6) y de obligación (§17.7); población de 48 tipos; cualificación de cada contrato (§24), vocabularios de estado (§25), ejemplos y contraejemplos (§26), decisiones del Responsable (§27) y métrica de completitud revisada (§21). Ampliado en la 1.4.3 (§96 y §125 a §132) con los niveles de abstracción, la independencia entre problema y solución y la madurez por producto de trabajo (§28). **Ningún contrato está aprobado:** los propone el agente de implementación y los aprueba el Responsable.
 :Regla: un producto de trabajo no es un archivo. Puede estar representado por un catálogo, una sección, una tabla generada, una prueba o un mecanismo. Ninguna fila de este modelo crea un documento; donde un producto no existe, se dice y se explica por qué no se crea.
 :Decisión de organización (1.2.0): los contratos viven en este documento, una sección por familia y una subsección por tipo, y no en documentos hijos. El documento crece, pero sigue siendo una sola autoridad navegable por sus encabezados (el repositorio ya tiene documentos más largos, como el :doc:`análisis de requisitos </requirements/requirements-analysis>`); repartirlo por familias obligaría a repetir los campos comunes y las reglas de lectura en cada hijo.
 
@@ -4383,3 +4383,93 @@ Pregunta, alternativas, recomendación e impacto en :ref:`FR, §6.2 <requirement
 - **Evidencia:** §12.3; visión, §3; gobierno, §4.5.
 - **Actividades bloqueadas:** fijar la autoridad y la identidad del tipo; cualificarlo con un artefacto real.
 - **Actividades no bloqueadas:** los otros 22 campos de su contrato (hechos); la elicitación preparatoria de necesidades por interesado.
+
+.. _knowledge-base-methodology-work-product-model-abstraction-levels:
+
+28. Niveles de abstracción e independencia entre problema y solución (1.4.3, §125 a §132)
+------------------------------------------------------------------------------------------
+
+**Fundamento.** BABOK v3, 2.5, separa requisitos (centrados en la necesidad) de diseños (centrados en la solución), advierte que la frontera no siempre es clara y describe el trabajo como recursivo: un requisito lleva a un diseño que puede descubrir más requisitos (pasaje en la :ref:`integración de marcos, §17.1 <knowledge-base-methodology-framework-integration-reconciliation-sources>`). Los siete niveles siguientes son la adaptación de la instrucción 1.4.3, §125.
+
+28.1 Niveles como perspectivas
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Los niveles son **perspectivas de conocimiento**, no fases secuenciales: un mismo producto de trabajo se ubica en un nivel por la pregunta que responde, y el trabajo puede pasar de uno a otro en cualquier sentido.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Nivel
+     - Pregunta principal
+     - Lado
+     - Productos de trabajo de este modelo
+   * - Negocio
+     - ¿Qué necesita conseguir el usuario?
+     - Problema
+     - Objetivo de negocio, propuesta de valor, interesado, necesidad, proceso de negocio (§11, §12, §13.2)
+   * - Dominio
+     - ¿Qué conceptos y relaciones intervienen?
+     - Problema
+     - Modelo de dominio, diccionario (§13.4, §13.5)
+   * - Requisitos
+     - ¿Qué debe proporcionar el sistema?
+     - Problema
+     - Regla de negocio, requisito de negocio y de stakeholder, caso de uso, requisito funcional y suplementario, restricción, condición de fallo (§14)
+   * - Análisis de solución
+     - ¿Qué responsabilidades deben satisfacerse?
+     - Frontera
+     - Contexto del sistema, capacidad, modelos de estado e interacción (§13.1, §13.3, §13.6, §13.7); realización conceptual
+   * - Diseño
+     - ¿Cómo se organiza una solución?
+     - Solución
+     - Decisión de arquitectura, realización (§15.2, §16.2); documentos de arquitectura
+   * - Implementación
+     - ¿Con qué mecanismos se construye?
+     - Solución
+     - Código, prueba, experimento (§16.3, §16.4)
+   * - Distribución
+     - ¿Cómo se entrega y opera?
+     - Solución
+     - Procedimientos de instalación y actualización; campañas de validación por plataforma
+
+**Regla de lectura.** Un producto del lado del problema no nombra una tecnología como definición de un concepto o de un comportamiento. Puede nombrarla como **restricción** cuando una decisión aprobada la impone, con su autoridad (por ejemplo, ADR-0002 para la versión fijada de la realización actual de la adquisición), o como **evidencia** de una solución examinada.
+
+28.2 Guía metodológica por ejemplos
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Ejemplos de la instrucción 1.4.3 (§128 a §132) como guía de separación. **No son requisitos:** la reconciliación de los requisitos concretos es otra actividad de la instrucción.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Tema
+     - Necesidad o responsabilidad (problema)
+     - Realizaciones posibles o históricas (solución)
+     - Lo que no se hace
+   * - Adquisición (§128)
+     - Incorporar contenido multimedia autorizado
+     - Importación; acceso autorizado; integración con una fuente; uso de un mecanismo existente (hoy, yt-dlp en el alcance heredado)
+     - Establecer yt-dlp como identidad conceptual de la adquisición
+   * - Transcripción (§129)
+     - Disponer de una representación textual del habla de un contenido
+     - Obtenida a mano, importada, generada con distintos modelos, revisada, sustituida o reutilizada
+     - Usar Whisper, Moonshine o Qwen3-ASR como definición del concepto
+   * - Traducción (§130)
+     - Comprender un contenido en otro idioma
+     - Representación textual, traducción escrita, adaptación oral, traducción técnica, subtítulos, doblaje; con distintos modelos y modalidades de ejecución
+     - Definir la traducción solo como una llamada a un LLM
+   * - Persistencia (§131)
+     - Conservar información con integridad, identidad, recuperación, procedencia y relaciones
+     - Un mecanismo físico (hoy, SQLite para la cola del alcance heredado, ADR-0010)
+     - Hacer de SQLite un requisito de persistencia del producto futuro solo porque existe
+   * - Concurrencia (§132)
+     - Evitar pérdida o corrupción de información ante actividades concurrentes
+     - Histórica: escritura centralizada mediante un proceso y una base de datos concreta (ADR-0034, propuesta; ADR-0010)
+     - Convertir la realización histórica, que puede ser adecuada para su alcance, en una regla universal del negocio
+
+28.3 Madurez por producto de trabajo (1.4.3, §96)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La madurez se declara por capacidad y por producto de trabajo, no para todo ehangor. La tabla del :ref:`caso de desarrollo, §1.2 <engineering-development-case-maturity>` la registra por dimensión; en este modelo, el estado de cada producto sigue en su contrato (campo 9) y en su autoridad. El metadato ``:Fase RUP:`` de un documento dice en qué fase se produjo o reconcilió, no la fase del producto.
