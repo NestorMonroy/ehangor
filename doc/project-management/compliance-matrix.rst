@@ -179,11 +179,11 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Verificación y evidencia
      - 66
      - 66
-     - 62
+     - 65
      - 1
      - 0
-     - 3
-     - ``PENDING``
+     - 0
+     - ``PARTIAL``
    * - Inventario y disposición
      - 2
      - 2
@@ -475,10 +475,10 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Agentes
      - 50
      - 50
-     - 37
+     - 39
      - 0
      - 3
-     - 10
+     - 8
      - ``NONCOMPLIANT``
    * - Lectura RST
      - 21
@@ -593,18 +593,18 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - 1.4.2
      - 104
-     - 83
+     - 88
      - 0
-     - 14
+     - 9
      - 0
      - 7
      - 0
      - 0
    * - Total
      - 1086
-     - 967
+     - 972
      - 27
-     - 15
+     - 10
      - 1
      - 70
      - 6
@@ -625,9 +625,9 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - ``NOT_APPLICABLE``
    * - Vigente sin cambios
      - 1074
-     - 959
+     - 964
      - 27
-     - 15
+     - 10
      - 1
      - 67
      - 5
@@ -693,18 +693,18 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - Implícitos, uno por obligación (1055 obligaciones)
      - 1055
-     - 957
+     - 962
      - 7
-     - 15
+     - 10
      - 1
      - 70
      - 5
      - 0
    * - Total
      - 1130
-     - 1006
+     - 1011
      - 11
-     - 36
+     - 31
      - 1
      - 70
      - 6
@@ -8740,7 +8740,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Reconstruir el comportamiento real de la residencia de modelos de OGAM (gestor, consumidores, contratos, carga, permanencia, protección, liberación, sustitución, recuperación y pruebas), sus políticas, el Memory Budget efectivo, la clasificación de memoria, mmap y presión, *pinning* y expulsión, la co-residencia en escenarios de ehangor, el *lock* FIFO global con su cadena real de llamadas y la presión de memoria en Android e iOS, sin reproducir sus porcentajes como política de ehangor, sin una estrategia universal de residencia y sin diseñar un coordinador de recursos
      - Investigación externa
      - ``SATISFIED``
-     - :doc:`residencia y memoria </knowledge-base/research/model-residency-and-memory-analysis>`, §2 a §11 y §13 a §14, con el diagrama PlantUML de la cadena del *lock* (``model-residency-fifo-chain``): política pura en ``@offgrid/models`` (no público), verificada por las pruebas; fracciones 0,50 / 0,60 / 0,70 confirmadas por pruebas y 0,78 en iOS solo por un comentario; sin llamadores de producción de ``markUsed`` ni ``pinned: true`` en ``src/``; liberaciones fuera del coordinador; en Android, memoria del sistema y no del proceso; disposición NOT_APPLICABLE para las cifras y escenarios A a E sin estrategia universal (§8)
+     - :doc:`residencia y memoria </knowledge-base/research/model-residency-and-memory-analysis>`, §2 a §11 y §13 a §14, con el diagrama PlantUML de la cadena del *lock* (``model-residency-fifo-chain``): política pura en ``@offgrid/models`` (no público), verificada por las pruebas; fracciones 0,50 y 0,60 confirmadas por aserciones exactas; 0,70 (Android) y 0,78 (iOS) solo en comentarios (la prueba de 0,70 es tautológica; QA142-T-05, ``f8842ff``); sin llamadores de producción de ``markUsed`` ni ``pinned: true`` en ``src/``; liberaciones fuera del coordinador; en Android, memoria del sistema y no del proceso; disposición NOT_APPLICABLE para las cifras y escenarios A a E sin estrategia universal (§8)
      - —
    * - I142-23
      - 1.4.2, §23
@@ -9219,9 +9219,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Actividad
      - Investigar la eficacia y las reincidencias de la medida preventiva de I141-124b reuniendo durante la ejecución su evidencia (regeneraciones necesarias y realizadas, quién y por qué, duplicadas, conflictos evitables y reincidencias), distinguiendo cambios de fuentes de regeneraciones de vistas, y ante una reincidencia identificar su causa, corregir el mecanismo, verificar de nuevo y preservar el incumplimiento, sin borrar el registro histórico ni cerrarlo retrospectivamente
      - Agentes
-     - ``PENDING``
-     - En ``dd03102``: una regeneración de la vista de disposición, por la coordinación (``f797d18``, ocho filas de seis documentos y un diagrama de la primera ola); ningún frente commiteó la vista, el CSV ni el índice; la segunda integración aún debe añadir las filas de ``speech-processing-analysis.rst`` y ``asr-cpu-comparison.json``, sin las cuales el gate ``docs`` falla en ``dd03102`` (``missing row``); I141-124b sigue abierto
-     - Pendiente de la instrucción actual: se completa al cierre con el recuento final de regeneraciones necesarias y realizadas y la auditoría de coordinación (I142-167); hasta entonces I141-124b no cambia de resolución
+     - ``SATISFIED``
+     - En la 1.4.2 la regla rigió desde el reparto (RUN-1.4.2): en ``3a96c90..`` la configuración publicada, la vista solo cambia en los commits de integración de la coordinación (una regeneración por punto de integración: ``f797d18``, ``541c955``, ``a250e61``, la integración de las correcciones de la auditoría y el commit de evidencia de cierre), ningún commit de los frentes (30 en ``3a96c90..a250e61`` y los de las correcciones) toca la vista, el CSV ni el índice, y ninguna fusión tuvo conflictos en ellos; la auditoría de coordinación (QA142-S, §184) lo confirma y deja como residuos la mezcla de regeneración y cambios semánticos (S-08), commits intermedios que no pasan ``docs`` (S-09) y delegaciones secuenciales de autoridades compartidas (S-07). Eficacia demostrada en la ejecución siguiente; el incumplimiento histórico de la 1.4.1 se conserva. El JSON de la campaña ASR (166 KB) supera el «JSON pequeño» del contexto de los frentes; la coordinación lo aceptó al integrarlo (QA142-S-15). Registro: I141-124b, §5.3
+     - —
    * - I142-155
      - 1.4.2, §155; reiterada con cambio de alcance en §159
      - Restricción
@@ -9283,33 +9283,33 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Actividad
      - Auditoría independiente de la cobertura de OGAM y SmolChat contra el código correspondiente, no contra las declaraciones de los agentes, manteniendo diferenciadas las funcionalidades declaradas y las implementadas
      - Verificación y evidencia
-     - ``PENDING``
+     - ``SATISFIED``
+     - Auditoría técnica independiente sobre ``a250e61`` (:doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.4.2, campo «Auditoría independiente»): unas 110 afirmaciones contrastadas con el código de OGAM, SmolChat, llama.cpp, cpu_features, Moonshine y PocketPal y con los tres JSON de evidencia; 11 hallazgos (QA142-T-01 a T-11, sin severidad alta) corregidos en ``ws/corrections``
      - —
-     - Pendiente de la instrucción actual: auditoría independiente sobre la configuración integrada, asentada en RUN-1.4.2
    * - I142-165
      - 1.4.2, §165
      - Actividad
      - Auditoría semántica (capacidades o requisitos no autorizados, conceptos impuestos, interpretaciones incorrectas, cobertura por similitud, arquitectura anticipada, dependencias, cualificación sin evidencia, falsa compatibilidad, licencias generalizadas, atribuciones incorrectas), corrigiendo las divergencias demostradas
      - Verificación y evidencia
-     - ``PENDING``
-     - En ``dd03102``: divergencias conocidas por corregir: el plan de continuidad, §15.1 (D141-07), y la cualificación de inferencia, §23, dicen pendiente de integración la campaña ASR, ya integrada (``4889794``); la ejecución vinculada, §2.6, atribuye a OGAM el servidor local ``localApiServer`` que la 1.4.1 registró en PocketPal AI
-     - Pendiente de la instrucción actual: auditoría independiente sobre la configuración integrada y corrección de lo demostrado antes de publicar
+     - ``SATISFIED``
+     - Auditoría semántica independiente sobre ``a250e61`` (:doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.4.2, campo «Auditoría independiente»): 15 hallazgos (QA142-S-01 a S-15, sin severidad alta); los de documentos corregidos en ``ws/corrections`` (fuentes solo en ``/tmp``, bases de Q11 y Q13, compatibilidad multiplataforma sin sustento, recuento de licencias, NLLB, evidencia ejecutada sin versionar, enunciados superados); los de coordinación registrados en RUN-1.4.2 sin reescribir historia; ningún requisito, capacidad ni concepto aprobado sin autorización
+     - —
    * - I142-166
      - 1.4.2, §166
      - Actividad
      - Auditoría individual de D141-01 a D141-09 y Q9 a Q17 (alternativas, evidencia, recomendaciones, impacto, autoridad, actividades condicionadas), sin declarar resuelta una decisión por existir una recomendación
      - Verificación y evidencia
-     - ``PENDING``
+     - ``SATISFIED``
+     - Auditoría de decisiones sobre ``a250e61`` (:doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.4.2, campo «Auditoría independiente»): D141-01 a D141-09 con los 16 elementos y ninguna como resuelta; Q9 a Q18 abiertas salvo Q11 y Q13 en parte, cuyas bases se precisaron (QA142-S-02)
      - —
-     - Pendiente de la instrucción actual: auditoría independiente sobre la configuración integrada
    * - I142-167
      - 1.4.2, §167
      - Actividad
      - Auditoría de coordinación (distribución, persistencia, exclusividad sobre autoridades, regeneraciones justificadas y duplicadas, conflictos, integración, eficacia de las medidas preventivas) que determine si la ejecución mejora respecto de I141-124b, con el veredicto histórico y la evidencia actual por separado
      - Agentes
-     - ``PENDING``
+     - ``SATISFIED``
+     - Auditoría de coordinación sobre ``a250e61`` (:doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.4.2, campo «Auditoría independiente»): tres regeneraciones de la vista, todas de la coordinación, ninguna de los frentes, sin conflictos; mejora demostrada frente a I141-124b (25 commits de vista en ``37c76d4..3a96c90``), con el veredicto histórico separado; residuos S-07, S-08, S-09 y S-11 registrados
      - —
-     - Pendiente de la instrucción actual: auditoría independiente al cierre, con la evidencia de I142-151b
    * - I142-169
      - 1.4.2, §169
      - Actividad
@@ -11967,10 +11967,10 @@ Un registro por incumplimiento (1.2.1, §93; 1.3.0, §106), entre las marcas ``c
      - En lo que queda de la 1.4.1, los frentes entregan sus filas de disposición y entradas de índice como propuesta y el coordinador las aplica con una sola regeneración por integración
      - Propuesta para la coordinación de agentes, §5: las filas del CSV de disposición y las entradas de los índices de la base de conocimiento son autoridad transversal del coordinador; el contexto de cada ejecución no autoriza a los frentes a editarlas
      - Regla preventiva aplicada en la :doc:`coordinación de agentes </project-management/agent-coordination>`, §5 («Filas de disposición e índices de la base de conocimiento»)
-     - La acción correctiva se registró en ``5c0256e`` y el mismo frente regeneró después la vista (``0ca5cc6``); la regla preventiva rige desde ``a9ff759`` y no hay frentes activos que editen la vista; su eficacia no está demostrada en la 1.4.1 y se comprueba en la siguiente ejecución con agentes; la vista coincide con el CSV (``document_disposition --check-output``). En la 1.4.2 la regla rige desde el reparto (RUN-1.4.2) y su eficacia se mide en I142-151b: hasta ``dd03102``, una regeneración de la vista, por la coordinación (``f797d18``), y ningún frente la commiteó; el resultado se evalúa al cierre, sin cerrar este registro retrospectivamente
-     - Abierto
+     - La acción correctiva se registró en ``5c0256e`` y el mismo frente regeneró después la vista (``0ca5cc6``); la regla preventiva rige desde ``a9ff759`` y no hay frentes activos que editen la vista; su eficacia no está demostrada en la 1.4.1 y se comprueba en la siguiente ejecución con agentes; la vista coincide con el CSV (``document_disposition --check-output``). En la 1.4.2 la regla rige desde el reparto (RUN-1.4.2) y su eficacia se mide en I142-151b: hasta ``dd03102``, una regeneración de la vista, por la coordinación (``f797d18``), y ningún frente la commiteó. En la 1.4.2 la regla rigió desde el reparto (RUN-1.4.2): en ``3a96c90..`` la configuración publicada, la vista solo cambia en los commits de integración de la coordinación (una regeneración por punto de integración: ``f797d18``, ``541c955``, ``a250e61``, la integración de las correcciones de la auditoría y el commit de evidencia de cierre), ningún commit de los frentes (30 en ``3a96c90..a250e61`` y los de las correcciones) toca la vista, el CSV ni el índice, y ninguna fusión tuvo conflictos en ellos; la auditoría de coordinación (QA142-S, §184) lo confirma y deja como residuos la mezcla de regeneración y cambios semánticos (S-08), commits intermedios que no pasan ``docs`` (S-09) y delegaciones secuenciales de autoridades compartidas (S-07). Eficacia demostrada en la ejecución siguiente; el incumplimiento histórico de la 1.4.1 se conserva
+     - Resuelto
      - Rige en cada ejecución con agentes que añadan documentos
-     - ``NONCOMPLIANT``: hecho consumado en esta ejecución; acción preventiva aplicada, eficacia por comprobar
+     - ``NONCOMPLIANT``: hecho consumado en la 1.4.1; acción preventiva aplicada y eficaz en la 1.4.2
 
 .. compliance-noncompliance:end
 
