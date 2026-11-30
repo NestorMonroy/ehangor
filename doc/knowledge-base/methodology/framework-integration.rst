@@ -1129,8 +1129,8 @@ Inspección del 2026-11-30 sobre ``c882fdf``: responsabilidad declarada de cada 
      - Correcto para su responsabilidad; no es un modelo del producto requerido (ingeniería inversa, :ref:`investigación externa, §14 <knowledge-base-methodology-external-research-reverse-and-forward-engineering>`)
    * - Arquitectura, Parte 3 (objetivo)
      - Solución propuesta
-     - Contratos, capacidades por plataforma, realización de casos de uso; su ``:Estado:`` dice «Analysis and Design cerrado»
-     - La palabra «cerrado» puede leerse como inmutable, contra las horas 19 y 20 y el caso de desarrollo, §1.3; propuesta al responsable de ese documento
+     - Contratos, capacidades por plataforma, realización de casos de uso; su ``:Estado:`` decía «Analysis and Design cerrado» y está reclasificado (1.4.3, §141): análisis y diseño del alcance heredado, cerrado en su configuración, «No es el cierre del análisis y diseño de ehangor»; el texto anterior se conserva en ``:Estado histórico:``
+     - Conforme tras la reclasificación del §141. Antes, la palabra «cerrado» podía leerse como inmutable, contra las horas 19 y 20 y el caso de desarrollo, §1.3 (motivo de la propuesta que esta fila hacía al responsable del documento)
    * - :doc:`Clasificación de la arquitectura </architecture/architecture-classification>`
      - Separa implementado de propuesto
      - Su ``:Responsabilidad:``
