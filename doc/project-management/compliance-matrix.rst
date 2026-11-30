@@ -5,7 +5,7 @@ Matriz de cumplimiento
 ======================
 
 :Responsabilidad: reconciliar, obligación por obligación, el cumplimiento de las instrucciones operativas del Responsable y derivar de ellas el estado de cada ámbito.
-:Estado: autoridad persistente. Creada en la instrucción 1.1.0 como matriz de la 1.0.0 por ámbitos (``succession/compliance-1-0-0.md``) y convertida en la 1.1.1 en esta autoridad única: inventario de obligaciones de todas las instrucciones y vista por ámbitos generada. En la 1.2.0 (§77 a §81) su unidad pasó de apartado a obligación individual; en la 1.2.1 (§9, §10 y §87 a §96) se añadieron los cambios autorizados, la vigencia, los criterios de aceptación y la clasificación de lo que falta. En la fase 2 de la 1.2.1 se fijaron los veredictos de la 1.2.0 que dependían del trabajo de esa ejecución, se añadieron las obligaciones de la 1.2.1 y el verificador pasó a leer la matriz en Markdown o en RST. En la 1.3.0 (§104 a §109) se añadieron sus obligaciones con el mismo método, se reconciliaron de forma focalizada las obligaciones históricas afectadas por la reorganización y los incumplimientos pasaron a registrar acción preventiva, estado de resolución y aplicabilidad actual (§5.3). En la 1.4.0 (§176 a §178) se añadieron sus obligaciones con el mismo método, agrupando los apartados que solo reiteran o precisan otros (§2), y se reconciliaron de forma focalizada las obligaciones de visión, negocio, interesados, dominio, RST, Mermaid, FFmpeg, reutilización y agentes, con dos cambios autorizados nuevos (AC-07 y AC-08). En la 1.4.1 (§11) se asentó la publicación de la 1.4.0 y se añadieron sus obligaciones con el mismo método, agrupando los apartados que solo reiteran o precisan otros, con las investigaciones integradas como evidencia, las dependientes del cierre ``PENDING`` y un incumplimiento nuevo (I141-124b, regeneraciones repetidas de una vista generada). En la 1.4.2 la coordinación asentó la publicación de la 1.4.1 (``24ef86f``) y se añadieron sus obligaciones con el mismo método, agrupando en una fila los apartados que precisan un aspecto de cada Parte de investigación, con las investigaciones integradas como evidencia, las dependientes del cierre ``PENDING`` y la eficacia de la medida preventiva de I141-124b por comprobar (I142-151b), sin cerrar ese incumplimiento. En la 1.4.3 se añadieron sus obligaciones con el mismo método sobre ``37adc62`` de la rama de trabajo ``process/agent-development-reconciliation``, con las actividades integradas como evidencia, las que dependen de actividades en curso ``PENDING`` o ``PARTIAL``, la eficacia de la medida preventiva de I141-124b ``PARTIAL`` sin cerrar ese incumplimiento (I143-91) y un incumplimiento nuevo (I143-88, referencias a un documento renombrado rotas en dos fusiones intermedias). Se mantiene con cada instrucción; no se crea una matriz por instrucción. Última comprobación: 2026-11-30, sobre ``3ccdddd`` para las filas de la 1.4.3 (antes, ``37adc62``); 2026-11-29, sobre ``1f3500a`` de la rama de trabajo de la 1.4.1 (``research/multimedia-and-local-inference``) y, para las filas reconciliadas tras la integración y la auditoría independiente, sobre ``a9ff759`` y las correcciones que la siguen; las filas de la 1.4.2, sobre ``dd03102`` de su rama de trabajo (``research/model-resources-and-native-integration``); las filas de cierre se completan con la configuración examinada.
+:Estado: autoridad persistente. Creada en la instrucción 1.1.0 como matriz de la 1.0.0 por ámbitos (``succession/compliance-1-0-0.md``) y convertida en la 1.1.1 en esta autoridad única: inventario de obligaciones de todas las instrucciones y vista por ámbitos generada. En la 1.2.0 (§77 a §81) su unidad pasó de apartado a obligación individual; en la 1.2.1 (§9, §10 y §87 a §96) se añadieron los cambios autorizados, la vigencia, los criterios de aceptación y la clasificación de lo que falta. En la fase 2 de la 1.2.1 se fijaron los veredictos de la 1.2.0 que dependían del trabajo de esa ejecución, se añadieron las obligaciones de la 1.2.1 y el verificador pasó a leer la matriz en Markdown o en RST. En la 1.3.0 (§104 a §109) se añadieron sus obligaciones con el mismo método, se reconciliaron de forma focalizada las obligaciones históricas afectadas por la reorganización y los incumplimientos pasaron a registrar acción preventiva, estado de resolución y aplicabilidad actual (§5.3). En la 1.4.0 (§176 a §178) se añadieron sus obligaciones con el mismo método, agrupando los apartados que solo reiteran o precisan otros (§2), y se reconciliaron de forma focalizada las obligaciones de visión, negocio, interesados, dominio, RST, Mermaid, FFmpeg, reutilización y agentes, con dos cambios autorizados nuevos (AC-07 y AC-08). En la 1.4.1 (§11) se asentó la publicación de la 1.4.0 y se añadieron sus obligaciones con el mismo método, agrupando los apartados que solo reiteran o precisan otros, con las investigaciones integradas como evidencia, las dependientes del cierre ``PENDING`` y un incumplimiento nuevo (I141-124b, regeneraciones repetidas de una vista generada). En la 1.4.2 la coordinación asentó la publicación de la 1.4.1 (``24ef86f``) y se añadieron sus obligaciones con el mismo método, agrupando en una fila los apartados que precisan un aspecto de cada Parte de investigación, con las investigaciones integradas como evidencia, las dependientes del cierre ``PENDING`` y la eficacia de la medida preventiva de I141-124b por comprobar (I142-151b), sin cerrar ese incumplimiento. En la 1.4.3 se añadieron sus obligaciones con el mismo método sobre ``37adc62`` de la rama de trabajo ``process/agent-development-reconciliation``, con las actividades integradas como evidencia, las que dependen de actividades en curso ``PENDING`` o ``PARTIAL``, la eficacia de la medida preventiva de I141-124b ``PARTIAL`` sin cerrar ese incumplimiento (I143-91) y un incumplimiento nuevo (I143-88, referencias a un documento renombrado rotas en dos fusiones intermedias). Se mantiene con cada instrucción; no se crea una matriz por instrucción. Última comprobación: 2026-11-30, sobre ``6e052e0`` (candidata de cierre) para las filas de la 1.4.3 (antes, ``3ccdddd`` y ``37adc62``); 2026-11-29, sobre ``1f3500a`` de la rama de trabajo de la 1.4.1 (``research/multimedia-and-local-inference``) y, para las filas reconciliadas tras la integración y la auditoría independiente, sobre ``a9ff759`` y las correcciones que la siguen; las filas de la 1.4.2, sobre ``dd03102`` de su rama de trabajo (``research/model-resources-and-native-integration``); las filas de cierre se completan con la configuración examinada.
 :Procedencia de las obligaciones: el texto de cada instrucción entregado por el Responsable. Cada obligación conserva la sección de la que procede; no se usa ningún registro de conversaciones y no se inventa contenido que no esté en el texto. Un cambio autorizado (§4.2) procede del texto de una instrucción o de una orden del Responsable que una instrucción posterior o un documento versionado registra; la matriz cita esa fuente.
 :Verificación: ``tools/governance/check_compliance.py``, que lee esta matriz en Markdown o en RST con los lectores comunes, comprueba identificadores, columnas, estados, evidencia, clasificación de lo que falta, población declarada, correspondencia, cambios autorizados, criterios y registros de incumplimiento (§5.3), y regenera la vista por ámbitos y las métricas (§2 y §3). Es una comprobación estructural: **no sustituye la auditoría semántica**; no comprueba que una fila sea una obligación individual ni que su estado corresponda a la evidencia.
 
@@ -171,16 +171,16 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Publicación
      - 45
      - 45
-     - 37
+     - 38
      - 0
      - 1
-     - 7
+     - 6
      - ``NONCOMPLIANT``
    * - Verificación y evidencia
      - 79
      - 79
-     - 72
-     - 5
+     - 73
+     - 4
      - 2
      - 0
      - ``NONCOMPLIANT``
@@ -291,8 +291,8 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Planificación
      - 51
      - 51
-     - 48
-     - 2
+     - 50
+     - 0
      - 1
      - 0
      - ``NONCOMPLIANT``
@@ -347,11 +347,11 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Gates
      - 6
      - 6
-     - 5
+     - 6
      - 0
      - 0
-     - 1
-     - ``PENDING``
+     - 0
+     - ``SATISFIED``
    * - Hooks
      - 2
      - 2
@@ -371,10 +371,10 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Condiciones de cierre
      - 76
      - 76
-     - 35
+     - 36
      - 1
      - 0
-     - 40
+     - 39
      - ``PENDING``
    * - Reconciliación de instrucciones
      - 56
@@ -411,11 +411,11 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Productos de trabajo
      - 36
      - 36
-     - 35
-     - 1
+     - 36
      - 0
      - 0
-     - ``PARTIAL``
+     - 0
+     - ``SATISFIED``
    * - Aplicabilidad
      - 18
      - 18
@@ -602,18 +602,18 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - 1.4.3
      - 133
-     - 105
-     - 13
-     - 6
+     - 112
+     - 9
+     - 3
      - 0
      - 5
      - 4
      - 0
    * - Total
      - 1219
-     - 1082
-     - 40
-     - 7
+     - 1089
+     - 36
+     - 4
      - 1
      - 79
      - 10
@@ -634,9 +634,9 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - ``NOT_APPLICABLE``
    * - Vigente sin cambios
      - 1207
-     - 1074
-     - 40
-     - 7
+     - 1081
+     - 36
+     - 4
      - 1
      - 76
      - 9
@@ -702,18 +702,18 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - Implícitos, uno por obligación (1188 obligaciones)
      - 1188
-     - 1072
-     - 20
-     - 7
+     - 1079
+     - 16
+     - 4
      - 1
      - 79
      - 9
      - 0
    * - Total
      - 1263
-     - 1121
-     - 24
-     - 28
+     - 1128
+     - 20
+     - 25
      - 1
      - 79
      - 10
@@ -9453,9 +9453,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Restricción
      - Ejecutar la instrucción de forma continua y no finalizar por hitos parciales (primera investigación, diagnóstico, plan, ola de agentes, matriz, resumen, restricción que afecta solo una parte, cantidad de documentos o commits); ante una actividad que no puede continuar, identificar su causa, preservar el estado y seleccionar otra elegible
      - Condiciones de cierre
-     - ``PENDING``
-     - En ``3ccdddd`` la ejecución siguió tras cada integración: segunda pasada de preservación (``4c7d65c``), obligaciones (``8c911f8``), continuidad y métricas (``c11ca41``), configuración limpia (``7d44959``), cuatro auditorías (``8dd4824``, ``defb14d``) y sus correcciones (``00f213b``, ``356cb9b``, ``1c4c8b3``, ``3ccdddd``); las decisiones reservadas (R-A1 a R-A5, D141) quedan registradas sin detener las demás actividades (:doc:`plan de continuidad </project-management/continuity-plan>`, §16.4)
-     - Pendiente de la instrucción actual: el veredicto sobre la finalización (I143-231) se completa en el commit de evidencia de cierre
+     - ``SATISFIED``
+     - La ejecución continuó tras cada hito parcial hasta la candidata de cierre ``6e052e0``: 30 integraciones *first-parent* en ``5d15513..ff35a4a`` (``.agents/workspace/integration-consistency/results/integration-line-5d15513-ff35a4a.tsv``) que incluyen la segunda pasada de preservación, las obligaciones, la continuidad y las métricas, la configuración limpia, cuatro auditorías independientes y sus correcciones; las restricciones parciales (decisiones reservadas R-A1 a R-A5 y D141, enmiendas, incidencias INC1 a INC6) se registraron sin detener las demás actividades (:doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.4.3; :doc:`plan de continuidad </project-management/continuity-plan>`, §16.4); ``doc/quality/experiments/closure-1-4-3-checks.json`` (en el commit de evidencia de cierre): ``run_checks --record`` sobre ``6e052e0`` (``process/agent-development-reconciliation``), árbol limpio, siete gates con código 0, 1196 recogidas, 1180 satisfactorias, 0 fallidas, 16 deseleccionadas
+     - —
    * - I143-06b
      - 1.4.3, §6
      - Restricción
@@ -9934,24 +9934,24 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Integrar, cuando proceda, con ``git merge --no-ff --no-commit``, preparando juntos productos, referencias, índices, disposiciones, vistas y correcciones, y verificar el árbol integrado antes de crear el commit, sin uso ceremonial
      - Verificación y evidencia
      - ``PARTIAL``
-     - Procedimiento en la :doc:`coordinación de agentes </project-management/agent-coordination>`, §5, y Skill ``consistent-integration``; guiones del coordinador conservados en ``.agents/workspace/integration-consistency/scripts/`` (``merge-prepared.sh``, ``finish-integration.sh``; ``600505e``). Hasta ``065758e`` el guion no se detenía ante un fallo y ``2d0082b`` y ``065758e`` se crearon con ``check_links`` fallando; desde ``7368367`` se detiene ante cualquier fallo de enlaces, navegación, cumplimiento o ``sphinx-build -W`` (:doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.4.3, «Coordinación» e INC2; I143-88)
-     - Pendiente de la instrucción actual: línea de integración completa de la 1.4.3 con ``check-integration-line.sh``; se completa en el commit de evidencia de cierre
+     - Procedimiento en la :doc:`coordinación de agentes </project-management/agent-coordination>`, §5, y guiones conservados en ``.agents/workspace/integration-consistency/scripts/``. ``.agents/workspace/integration-consistency/results/integration-line-5d15513-ff35a4a.tsv``: 30 commits *first-parent* de ``5d15513..ff35a4a``, 27 pasan; fallan ``2d0082b`` y ``065758e`` en enlaces (INC2, I143-88) y ``00f213b`` en el verificador del workspace (INC6: se creó antes de que ``check_agent_workspace`` estuviera en el gate y en el guion de cierre; corregido en ``356cb9b``); desde ``356cb9b`` los cuatro pasan las cuatro comprobaciones; la disposición pasa en los 30. Tres fusiones se crearon sin que la verificación del árbol integrado impidiera el commit: las dos primeras porque el guion no se detenía ante el fallo (I143-88, I143-202) y ``00f213b`` porque el verificador nuevo aún no formaba parte de la comprobación (INC6); las tres se corrigieron en commits posteriores
+     - Diferida deliberadamente: la verificación previa endurecida (desde ``7368367`` para enlaces y desde ``356cb9b`` para el workspace) solo cubre cuatro fusiones de la 1.4.3; su eficacia sobre una línea completa se comprueba en la siguiente ejecución con agentes, con I141-124b abierto
    * - I143-90
      - 1.4.3, §90
      - Restricción
      - Regenerar solo las vistas afectadas, sin que agentes independientes regeneren repetidamente autoridades compartidas y sin aplazar una regeneración necesaria más allá de una configuración que deba pasar los gates
      - Verificación y evidencia
-     - ``PARTIAL``
-     - En ``5d15513..356cb9b`` la vista cambia en 25 commits, 22 en la línea *first-parent*, casi todos fusiones de la coordinación, y 3 de la rama con delegación (``semantic-document-identity``) (``.agents/workspace/integration-consistency/README.md``); 11 de 13 regeneraciones auditadas no respondían a un cambio de disposición sino a referencias desde ``.agents/`` (auditoría de coordinación, hallazgo de coordinación n.º 8, ``.agents/workspace/independent-audit/findings/audit-coordination-97b50c5.md``); la :doc:`coordinación de agentes </project-management/agent-coordination>`, §19.1, decide desde ``5cf87e2`` que esas referencias cuentan como uso real y que cada rama ``ws/*`` deja la vista desactualizada hasta su integración. Las regeneraciones de la rama delegada son parte de I143-82
-     - Pendiente de la instrucción actual: recuento de regeneraciones en la línea completa de la 1.4.3; se completa en el commit de evidencia de cierre
+     - ``SATISFIED``
+     - En ``5d15513..6e052e0`` la vista de disposición cambia en 28 commits: 25 de la línea *first-parent*, de la coordinación, una vez por punto de integración, y 3 de ``ws/semantic-document-identity`` (``d3ba212``, ``14f26c9``, ``9571f86``) bajo una delegación registrada como incumplimiento en I143-82 (Ejecutado: ``git rev-list --count`` y ``--first-parent``). La comprobación de disposición pasa en los 30 commits de ``.agents/workspace/integration-consistency/results/integration-line-5d15513-ff35a4a.tsv``: ninguna regeneración necesaria se aplazó. Las regeneraciones sin cambio de disposición responden a referencias desde ``.agents/``, que la coordinación de agentes, §19.1, cuenta como uso real desde ``5cf87e2`` (hallazgo de coordinación n.º 8)
+     - —
    * - I143-91
      - 1.4.3, §91
      - Actividad
      - Cualificar la medida preventiva de I141-124b con evidencia discriminante: la integración consistente pasa los verificadores, una integración incompleta se detecta, la regeneración está delimitada, las configuraciones presentadas como integradas cumplen sus contratos y no se depende solo de una corrección posterior; sin confundir commits provisionales con configuraciones integradas y sin cerrar I141-124b hasta tener evidencia suficiente, preservando su historial
      - Verificación y evidencia
      - ``PARTIAL``
-     - ``.agents/workspace/integration-consistency/``: ``scripts/check-integration-line.sh`` (sucesor de ``check_integration_line.sh``, que queda ``SUPERSEDED``: guarda la salida de cada verificador y comprueba además los manifiestos) y ``results/synthetic-probe-three-defects.tsv`` (``f9362da``): seis commits sintéticos sobre ``356cb9b`` con hooks; cada commit con defecto (documento sin fila ni índice; enlace a un documento renombrado; carpeta sin manifiesto) falla solo en su columna y cada integración completa pasa las cuatro comprobaciones; la línea de la 1.4.2 da 17 de 26 commits con algún fallo. En la línea de la 1.4.3, ``2d0082b`` y ``065758e`` fallan en enlaces (I143-88; auditorías técnica y de coordinación sobre ``5d15513..97b50c5``: 14 de 16 pasan; hallazgo de coordinación n.º 9: «la medida no es eficaz todavía»). I141-124b sigue ``NONCOMPLIANT`` y «Abierto» (§5.3), con la nota de verificación de la 1.4.3
-     - Pendiente de la instrucción actual: la línea de integración de la 1.4.3 se mide al cierre con ``check-integration-line.sh`` y su resultado lo registra la coordinación; se completa en el commit de evidencia de cierre; la resolución de I141-124b queda para una ejecución posterior con evidencia
+     - ``.agents/workspace/integration-consistency/``: ``results/synthetic-probe-three-defects.tsv`` (seis commits sintéticos: cada defecto falla solo en su columna y cada integración completa pasa) e ``integration-line-3a96c90-5d15513.tsv`` (1.4.2: 17 de 26 con fallos). Línea de la 1.4.3, ``.agents/workspace/integration-consistency/results/integration-line-5d15513-ff35a4a.tsv``: 30 commits *first-parent* de ``5d15513..ff35a4a``, 27 pasan; fallan ``2d0082b`` y ``065758e`` en enlaces (INC2, I143-88) y ``00f213b`` en el verificador del workspace (INC6: se creó antes de que ``check_agent_workspace`` estuviera en el gate y en el guion de cierre; corregido en ``356cb9b``); desde ``356cb9b`` los cuatro pasan las cuatro comprobaciones; la disposición pasa en los 30. La configuración de cierre pasa los siete gates (``doc/quality/experiments/closure-1-4-3-checks.json``) y la verificación desde un clon limpio (``doc/quality/experiments/closure-1-4-3-clean-clone.json``); la regeneración está delimitada salvo en la rama de I143-82. Valoración frente a los cinco criterios del §91: la integración consistente pasa los verificadores y una integración incompleta se detecta (sonda y línea); la regeneración está delimitada con una excepción registrada; pero no todas las configuraciones presentadas como integradas cumplieron sus contratos (3 de 30) y en esas tres el cumplimiento dependió de una corrección posterior. Por eso no se declara ``SATISFIED``. I141-124b sigue ``NONCOMPLIANT`` y «Abierto» (§5.3)
+     - Diferida deliberadamente: la eficacia se demuestra con una línea de integración completa sin fallos en la siguiente ejecución con agentes; la decisión sobre I141-124b queda para esa ejecución
    * - I143-92
      - 1.4.3, §92
      - Obligación
@@ -10293,9 +10293,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Entregable
      - Los treinta productos de trabajo del apartado integrados en las autoridades pertinentes, no necesariamente treinta archivos
      - Productos de trabajo
-     - ``PARTIAL``
-     - En ``3ccdddd`` los productos 1 a 27 tienen su autoridad (filas citadas en la evaluación anterior) y los 29 (auditorías técnica, semántica, de coordinación y de preservación, ``.agents/workspace/independent-audit/findings/audit-*-97b50c5.md``, con sus disposiciones) también; 28 tiene la evidencia de ``integration-consistency`` (I143-91) y 30, el plan de continuidad, §16 (provisional)
-     - Pendiente de la instrucción actual: 28 (línea de integración completa de la 1.4.3) y 30 (estado de continuidad final); se completa en el commit de evidencia de cierre
+     - ``SATISFIED``
+     - En ``6e052e0`` los treinta productos tienen su autoridad: 1 a 27 (filas citadas en la evaluación anterior), 28 (``.agents/workspace/integration-consistency/``, con ``.agents/workspace/integration-consistency/results/integration-line-5d15513-ff35a4a.tsv`` y la sonda de tres defectos), 29 (cuatro auditorías independientes en ``.agents/workspace/independent-audit/findings/audit-*-97b50c5.md`` con sus disposiciones) y 30 (:doc:`plan de continuidad </project-management/continuity-plan>`, §16.4, sobre ``3ccdddd``, y RUN-1.4.3, «Frontera»)
+     - —
    * - I143-194
      - 1.4.3, §194
      - Restricción
@@ -10351,7 +10351,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Verificación y evidencia
      - ``PARTIAL``
      - Disposiciones con commit y verificación: AS en ``.agents/workspace/semantic-corrections/findings/corrections.md``; AP en ``.agents/workspace/preservation-corrections/findings/dispositions.md`` (AP-10 ``NOT_CORRECTED``: decisión del Responsable); AT-01 a AT-03, AT-07, AT-08, hallazgo de coordinación n.º 3, hallazgo de coordinación n.º 7 y hallazgo de coordinación n.º 12 en ``.agents/workspace/workspace-integrity/findings/workspace-integrity.md``; hallazgo de coordinación n.º 1 y hallazgo de coordinación n.º 5 como INC5 e INC4, hallazgo de coordinación n.º 6 y hallazgo de coordinación n.º 9 en INC2 (:doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.4.3, ``600505e``); hallazgo de coordinación n.º 10 y hallazgo de coordinación n.º 11 en ``.agents/workspace/integration-consistency/`` (``f9362da``, ``600505e``)
-     - Pendiente de la instrucción actual: no se localizó la disposición de hallazgo de coordinación n.º 2 (``write_scope`` concurrentes), hallazgo de coordinación n.º 4 (persistencia en ráfagas), hallazgo de coordinación n.º 8 (regeneraciones sin cambio de disposición) ni hallazgo de coordinación n.º 13 (independencia no verificable desde Git); la registra la coordinación
+     - Pendiente de la instrucción actual: no se localizó la disposición de los hallazgos de coordinación n.º 2 (``write_scope`` concurrentes), n.º 4 (persistencia en ráfagas) ni n.º 13 (independencia no verificable desde Git), como registra también el plan de continuidad, §16.2 (grupo BE); la del n.º 8 está en ``.agents/workspace/integration-consistency/README.md``; la reverificación independiente de las correcciones no se localizó (plan de continuidad, §16.3)
    * - I143-201
      - 1.4.3, §201
      - Obligación
@@ -10374,7 +10374,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Comprobar con aislamiento seguro, sin destruir originales, que una sesión, instancia, modelo o entorno nuevos recuperan el trabajo sin la conversación anterior, la identidad de un agente, temporales no preservados, un proveedor de IA, Thyrox como servicio ni configuraciones privadas no declaradas
      - Clon limpio
      - ``SATISFIED``
-     - ``.agents/workspace/clean-configuration-recovery/``: sesión nueva sobre un clon ``--no-hardlinks`` de ``97b50c5`` en un directorio desechable, sin la conversación ni temporales de otras actividades (``findings/independence.md``, §203: sin dependencia de la conversación, de un agente ni de un proveedor; tres casos de temporales no preservados, corregidos después: sonda sustituida por ``run-synthetic-probe.sh``, citas de ``/tmp`` del modelo conceptual en ``5cf87e2``, rutas de evidencia en ``750a173``). Se recomprueba en el clon limpio de cierre (I143-214)
+     - ``.agents/workspace/clean-configuration-recovery/``: sesión nueva sobre un clon ``--no-hardlinks`` de ``97b50c5`` en un directorio desechable, sin la conversación ni temporales de otras actividades (``findings/independence.md``, §203: sin dependencia de la conversación, de un agente ni de un proveedor; tres casos de temporales no preservados, corregidos después: sonda sustituida por ``run-synthetic-probe.sh``, citas de ``/tmp`` del modelo conceptual en ``5cf87e2``, rutas de evidencia en ``750a173``). Se recomprueba en el clon limpio de cierre (I143-214) Clon limpio de cierre: ``doc/quality/experiments/closure-1-4-3-clean-clone.json``: siete gates con código 0 y las mismas cifras de pruebas en un clon limpio de ``6e052e0``; según el coordinador (no consta en el JSON), con Thyrox y sus copias, kaupamex-docs, Sphinx, el predecesor, ``/tmp/ref141``, ``/tmp/ref142``, ``/tmp/exp142`` y ``/tmp/exp141-playback`` ocultos y restaurados, 1488 archivos, ``uv sync`` 0, ``ehangor --version`` → ``ehangor 0.1.0``, hooks ``install`` y ``check`` 0 y ``scripts.acquire_ffmpeg`` 0.
      - —
    * - I143-204
      - 1.4.3, §204
@@ -10398,16 +10398,16 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Verificar que ehangor sigue siendo independiente de Thyrox y de los repositorios de referencia para su funcionamiento ordinario, sin confundir referencia documental con dependencia de ejecución
      - Clon limpio
      - ``SATISFIED``
-     - ``.agents/workspace/clean-configuration-recovery/findings/independence.md`` y ``results/runtime-independence.json``: ``uv sync --offline``, siete gates, Sphinx y ``ehangor --help`` sin módulos de otro origen ni de Thyrox; ninguna dependencia de ejecución de Thyrox, repositorios de referencia ni ``/tmp``. Se recomprueba en el clon limpio de cierre (I143-214)
+     - ``.agents/workspace/clean-configuration-recovery/findings/independence.md`` y ``results/runtime-independence.json``: ``uv sync --offline``, siete gates, Sphinx y ``ehangor --help`` sin módulos de otro origen ni de Thyrox; ninguna dependencia de ejecución de Thyrox, repositorios de referencia ni ``/tmp``. Se recomprueba en el clon limpio de cierre (I143-214) Clon limpio de cierre: ``doc/quality/experiments/closure-1-4-3-clean-clone.json``: siete gates con código 0 y las mismas cifras de pruebas en un clon limpio de ``6e052e0``; según el coordinador (no consta en el JSON), con Thyrox y sus copias, kaupamex-docs, Sphinx, el predecesor, ``/tmp/ref141``, ``/tmp/ref142``, ``/tmp/exp142`` y ``/tmp/exp141-playback`` ocultos y restaurados, 1488 archivos, ``uv sync`` 0, ``ehangor --version`` → ``ehangor 0.1.0``, hooks ``install`` y ``check`` 0 y ``scripts.acquire_ffmpeg`` 0.
      - —
    * - I143-207
      - 1.4.3, §207; reiterada con cambio de alcance en §208 y §209
      - Actividad
      - Establecer métricas iniciales y finales comparables de configuración, conocimiento, agentes, metodología, arquitectura, dominio y requisitos y calidad, con su población, sin confundir frentes con instancias, resultados experimentales con modelos cualificados ni archivos con conocimiento, y distinguiendo configuraciones inicial, candidatas, verificada, integrada y publicada
      - Planificación
-     - ``PARTIAL``
-     - :doc:`plan de continuidad </project-management/continuity-plan>`, §16.3: métricas de ``5d15513`` (inicial) y ``37adc62`` (candidata provisional, «no es la configuración verificada, integrada ni publicada») con población y orden, y lecturas que la tabla no permite (§208); medio de reproducción ``.agents/workspace/continuity-and-metrics/scripts/measure-execution-metrics.py`` con ``results/metrics-5d15513.json`` y ``results/metrics-37adc62.json``
-     - Pendiente de la instrucción actual: métricas de la configuración publicada con el mismo guion (§209); se completa en el commit de evidencia de cierre
+     - ``SATISFIED``
+     - :doc:`plan de continuidad </project-management/continuity-plan>`, §16.3 («Métricas iniciales y de cierre»): configuraciones inicial ``5d15513``, intermedia ``37adc62`` e integrada de cierre ``3ccdddd`` en columnas separadas, con población y orden de cada métrica y advertencia de que ninguna cifra vale para otra configuración ni para el commit publicado; medio ``.agents/workspace/continuity-and-metrics/scripts/measure-execution-metrics.py`` con ``results/metrics-5d15513.json``, ``results/metrics-37adc62.json`` y ``results/metrics-3ccdddd.json``; lecturas no permitidas (§208)
+     - —
    * - I143-210
      - 1.4.3, §210
      - Obligación
@@ -10437,25 +10437,25 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Actividad
      - Integrar los productos de trabajo con los mecanismos existentes, reconciliando autoridades, índices, referencias, vistas, disposiciones, evidencia, contratos y métricas, y comprobar que la configuración integrada es consistente
      - Publicación
-     - ``PENDING``
-     - En ``3ccdddd``: las actividades se integran por fusiones en ``process/agent-development-reconciliation`` con filas, índices y vista en el mismo commit (:doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.4.3, «Coordinación»); 14 de 16 commits *first-parent* de ``5d15513..97b50c5`` pasan navegación, enlaces y disposición (auditoría técnica, ``.agents/workspace/independent-audit/findings/audit-technical-97b50c5.md``, «Comprobaciones que pasaron», 1; los dos que fallan son I143-88)
-     - Pendiente de la instrucción actual: integración en ``develop``; se completa en el commit de evidencia de cierre
+     - ``SATISFIED``
+     - Productos integrados por fusiones en ``process/agent-development-reconciliation`` con filas, índices, vistas y manifiestos en el mismo commit (:doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.4.3, «Coordinación»); configuración integrada de cierre comprobada: ``doc/quality/experiments/closure-1-4-3-checks.json`` (en el commit de evidencia de cierre): ``run_checks --record`` sobre ``6e052e0`` (``process/agent-development-reconciliation``), árbol limpio, siete gates con código 0, 1196 recogidas, 1180 satisfactorias, 0 fallidas, 16 deseleccionadas; ``check_agent_workspace --git`` en el gate ``requirements``; fallos intermedios de la línea en I143-89
+     - —
    * - I143-213
      - 1.4.3, §213
      - Actividad
      - Ejecutar los verificadores vigentes, incluidos los gates de formato, lint, tipos, arquitectura, requisitos, documentación y pruebas, comprobando sus nombres y contratos y añadiendo verificaciones solo ante una responsabilidad insuficientemente cubierta
      - Gates
-     - ``PENDING``
-     - Sobre ``97b50c5``: siete gates PASSED en un clon limpio (``.agents/workspace/clean-configuration-recovery/results/gates.json``) y en la auditoría técnica (1158 recogidas, 1142 satisfactorias, 16 deseleccionadas, sin pruebas borradas: ``.agents/workspace/independent-audit/findings/audit-technical-97b50c5.md``, «Comprobaciones que pasaron», 2 y 3); desde ``356cb9b`` el gate ``requirements`` incluye ``check_agent_workspace --git``
-     - Pendiente de la instrucción actual: siete gates sobre la configuración de cierre registrados en ``closure-1-4-3-checks.json``; se completa en el commit de evidencia de cierre
+     - ``SATISFIED``
+     - ``doc/quality/experiments/closure-1-4-3-checks.json`` (en el commit de evidencia de cierre): ``run_checks --record`` sobre ``6e052e0`` (``process/agent-development-reconciliation``), árbol limpio, siete gates con código 0, 1196 recogidas, 1180 satisfactorias, 0 fallidas, 16 deseleccionadas; ``doc/quality/experiments/closure-1-4-3-clean-clone.json``: siete gates con código 0 y las mismas cifras de pruebas en un clon limpio de ``6e052e0``; según el coordinador (no consta en el JSON), con Thyrox y sus copias, kaupamex-docs, Sphinx, el predecesor, ``/tmp/ref141``, ``/tmp/ref142``, ``/tmp/exp142`` y ``/tmp/exp141-playback`` ocultos y restaurados, 1488 archivos, ``uv sync`` 0, ``ehangor --version`` → ``ehangor 0.1.0``, hooks ``install`` y ``check`` 0 y ``scripts.acquire_ffmpeg`` 0. Nombres y contratos de los gates: ``tools/verification/run_checks.py``; verificación añadida solo donde había una responsabilidad sin cubrir (``check_agent_workspace``, ``356cb9b``)
+     - —
    * - I143-214
      - 1.4.3, §214
      - Actividad
      - Integrar en ``develop``, publicar, verificar el commit remoto y la correspondencia local y remota y confirmar el estado final, sin modificar ``main`` sin autorización, sin envío forzado, sin ``--no-verify`` y sin eliminar ramas con trabajo no recuperado
      - Publicación
      - ``PENDING``
-     - Antecedente registrado: INC3 de RUN-1.4.3 declara una omisión de hooks (``core.hooksPath=/dev/null``) en la sonda sintética, descartada y repetida con hooks; la auditoría de coordinación la da por no verificable (``.agents/workspace/independent-audit/findings/audit-coordination-97b50c5.md``, «Incidencias de RUN-1.4.3 contrastadas con Git»)
-     - Pendiente de la instrucción actual: integración en ``develop``, publicación, comprobación remota y clon limpio de cierre (``closure-1-4-3-clean-clone.json``); se completa en el commit de evidencia de cierre
+     - Configuración candidata ``6e052e0`` verificada (``doc/quality/experiments/closure-1-4-3-checks.json`` (en el commit de evidencia de cierre): ``run_checks --record`` sobre ``6e052e0`` (``process/agent-development-reconciliation``), árbol limpio, siete gates con código 0, 1196 recogidas, 1180 satisfactorias, 0 fallidas, 16 deseleccionadas; ``doc/quality/experiments/closure-1-4-3-clean-clone.json``: siete gates con código 0 y las mismas cifras de pruebas en un clon limpio de ``6e052e0``; según el coordinador (no consta en el JSON), con Thyrox y sus copias, kaupamex-docs, Sphinx, el predecesor, ``/tmp/ref141``, ``/tmp/ref142``, ``/tmp/exp142`` y ``/tmp/exp141-playback`` ocultos y restaurados, 1488 archivos, ``uv sync`` 0, ``ehangor --version`` → ``ehangor 0.1.0``, hooks ``install`` y ``check`` 0 y ``scripts.acquire_ffmpeg`` 0); ``main`` sin cambios en la candidata
+     - Pendiente de la instrucción actual: integración en ``develop``, envío, ``origin/develop`` y correspondencia local y remota solo pueden comprobarse después del commit de evidencia de cierre; se verifica al reanudar en la ejecución siguiente, como I142-172c e I142-173 en la 1.4.3
    * - I143-226
      - 1.4.3, §226
      - Obligación
@@ -10469,9 +10469,9 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Entregable
      - Frontera de continuación con actividades elegibles, dependencias, decisiones reservadas, preguntas del dominio, requisitos afectados, evidencia, restricciones, responsabilidades, artefactos y configuración, no un resumen narrativo
      - Planificación
-     - ``PARTIAL``
-     - :doc:`plan de continuidad </project-management/continuity-plan>`, §16.4 («Frontera de continuación (1.4.3, §227)», los diez aspectos del §227 más bloqueos, cada uno con su autoridad), declarado «provisional hasta el cierre» sobre ``37adc62``
-     - Pendiente de la instrucción actual: frontera sobre la configuración publicada; se completa en el commit de evidencia de cierre
+     - ``SATISFIED``
+     - :doc:`plan de continuidad </project-management/continuity-plan>`, §16.4 («Frontera de continuación (1.4.3, §227)»: estado en ``3ccdddd``, configuración integrada de cierre, con los aspectos del §227 y su autoridad) y §16.5; :doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.4.3, «Frontera» (abiertos: I141-124b, I143-82, I143-88, I143-202 e I143-211b; preguntas al Responsable)
+     - —
    * - I143-229
      - 1.4.3, §229
      - Obligación
@@ -10487,7 +10487,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Condiciones de cierre
      - ``PENDING``
      - —
-     - Pendiente de la instrucción actual: respuesta final al concluir; se completa en el commit de evidencia de cierre
+     - Pendiente de la instrucción actual: la respuesta final no se versiona; los datos que debe contener están en las autoridades y en los registros de cierre; se verifica al reanudar en la ejecución siguiente
    * - I143-231
      - 1.4.3, §231; reiterada con cambio de alcance en §225
      - Obligación
@@ -10495,7 +10495,7 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Condiciones de cierre
      - ``PENDING``
      - —
-     - Pendiente de la instrucción actual: veredicto con la evidencia de cierre; se completa en el commit de evidencia de cierre
+     - Pendiente de la instrucción actual: el veredicto se entrega en la respuesta final, que no se versiona; se verifica al reanudar en la ejecución siguiente
 
 .. compliance-obligations:end
 
@@ -13876,3 +13876,5 @@ Recalculadas el 2026-11-28 sobre ``3dcf0c4``; las referencias son las del §18 d
      - Sobre ``37adc62`` (rama ``process/agent-development-reconciliation``, con diez actividades integradas; segunda pasada de preservación, continuidad y métricas, auditorías independientes, configuración limpia, cierre y publicación en curso). 232 apartados, 133 obligaciones (``I143-…``), 15 apartados sin fila y 88 reiterados (§5.1). §13: la población de la 1.4.2 que declara la instrucción (91 / 7 / 6) es la anterior al asentamiento de ``c882fdf`` (93 / 11 / 0). I141-124b se conserva sin cambios en el §4 y el §5.3; la eficacia de su medida preventiva es ``PARTIAL`` en I143-91 con la evidencia discriminante de ``integration-consistency`` y falta su ejecución sobre la línea de la 1.4.3 al cierre. Incumplimiento nuevo: I143-88 (dos fusiones intermedias con referencias rotas a un documento renombrado, corregidas en ``7368367``), abierto con su acción preventiva propuesta (§5.3). AC-02 y AC-04 citan su confirmación en la 1.4.3
    * - Instrucción 1.4.3 (obligaciones, segunda fase)
      - Sobre ``3ccdddd`` (con la segunda pasada de preservación, continuidad y métricas, configuración limpia, cuatro auditorías independientes y sus correcciones integradas): las filas I143 ``PENDING``, ``PARTIAL`` y ``NOT_VERIFIED`` se recomprueban con la evidencia de esas actividades y de RUN-1.4.3; las que dependen del cierre (frontera y métricas finales, línea de integración, gates y clon limpio de cierre, publicación, respuesta y veredicto) siguen ``PENDING`` o ``PARTIAL`` y se completan en el commit de evidencia de cierre. Incumplimientos nuevos con registro «Abierto» (§5.3): I143-82 (autoridades transversales delegadas, hallazgo de coordinación n.º 1 y hallazgo de coordinación n.º 2), I143-202 (fusiones que siguieron tras conflicto y fallos, INC2) e I143-211b (dos enmiendas de commits no publicados, hallazgo de coordinación n.º 5); I143-88 añade su acción preventiva. I141-124b conserva su veredicto y su resolución «Abierto»: su registro añade la verificación de la 1.4.3
+   * - Instrucción 1.4.3 (obligaciones, cierre)
+     - Sobre la candidata de cierre ``6e052e0``: gates de cierre y clon limpio (``closure-1-4-3-checks.json`` y ``closure-1-4-3-clean-clone.json``, versionados en el commit de evidencia de cierre) y línea de integración de la 1.4.3 (30 commits, 27 pasan). Pasan a ``SATISFIED`` I143-06a, I143-90, I143-193, I143-207, I143-212, I143-213 e I143-227; I143-89 e I143-91 quedan ``PARTIAL`` («Diferida deliberadamente»: tres fusiones dependieron de una corrección posterior); la publicación (I143-214) y la respuesta final y su veredicto (I143-230, I143-231) quedan ``PENDING`` y se verifican al reanudar en la ejecución siguiente. Los veredictos de I143-82, I143-202 e I143-211b los acepta la coordinación. I141-124b sigue abierto
