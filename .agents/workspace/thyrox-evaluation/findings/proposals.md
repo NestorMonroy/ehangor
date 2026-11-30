@@ -81,6 +81,27 @@ porque no está en su `write_scope`; su `README.md` lleva los campos.
 
 ## Filas de disposición e índices
 
-No se crea ningún documento nuevo: no hacen falta filas de
-`document-disposition.csv` ni entradas de índice. La nueva etiqueta
+No se crea ningún documento nuevo: no hacen falta filas nuevas del CSV de
+disposición ni entradas de índice. La nueva etiqueta
 `knowledge-base-research-thyrox-analysis-17-...` es interna al documento.
+
+## P10. Vista generada de disposición (debe regenerarse al integrar)
+
+La vista mide referencias entrantes, también desde `.agents/`. Con esta rama,
+`document_disposition --check-output` informa «view out of date» y el gate
+`docs` falla sobre `25b3b18` (sobre la base `b76c634` pasa). Cambian cuatro
+filas: `knowledge-base/research/reference-inventory.rst`,
+`knowledge-base/research/thyrox-analysis.rst` (referencias entrantes 9 → 11,
+de `.agents/workspace/thyrox-evaluation/`),
+`project-management/agent-coordination.rst` (4 → 5) y
+`project-management/execution-register.rst` (10 → 11). La coordinación la
+regenera una vez en el commit de fusión (contexto común, §5) con
+`uv run python -m tools.documentation.document_disposition --data <csv> --output <vista>`.
+
+Verificación de la propuesta (aplicada solo en el árbol de trabajo y
+restaurada con `git checkout --` antes del commit): `run_checks --record`
+sobre `25b3b18` más la vista regenerada, árbol no limpio solo por la vista:
+format, lint, types, architecture, requirements, docs y tests PASSED;
+1 142 pruebas correctas, 16 deseleccionadas; código 0. El diff está en
+`/tmp/thyrox-eval-scratch/disposition-view.diff` (temporal; se reproduce con
+la orden anterior).
