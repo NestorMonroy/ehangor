@@ -318,7 +318,7 @@ Inferencia del investigador: la navegación texto → medio es alcanzable con un
 
 :Tipo: resultado experimental (§21), aislado, con material sintético. No usa la build gestionada ``win64``.
 :Entorno: Linux x86_64; ``ffmpeg version 6.1.1-3ubuntu5`` (``/usr/local/bin/ffmpeg``) y ``ffprobe`` 6.1.1-3ubuntu5 (``/usr/bin/ffprobe``) del sistema. Es una build con ``--enable-gpl``: sirve para demostrar las operaciones, **no** es evidencia de la build LGPL del producto. No se añadió ninguna dependencia.
-:Carpeta: ``/tmp/exp141-playback`` (desechable); registro completo en ``experiment.log``.
+:Carpeta: ``/tmp/exp141-playback`` (desechable); registro completo en ``experiment.log``. Registro, subtítulos de entrada y sumas iniciales conservados por contenido en ``.agents/workspace/multilingual-muxing/results/baseline-run/`` (1.4.3).
 
 Procedimiento (órdenes escritas para este experimento):
 
@@ -1336,7 +1336,7 @@ Se recuperan las identidades del §2 (mismos commits; sin reclonar). Solo se añ
 
 :Tipo: Ejecutado, aislado, material sintético, sin red.
 :Entorno: Linux x86_64; ``ffmpeg`` y ``ffprobe`` 6.1.1-3ubuntu5 del sistema (``--enable-gpl``, ``--enable-libass``, ``--enable-libx264``). La build gestionada de los datos del usuario (``n9.0.2-39-g7adfbe40dc-win64-lgpl-shared``) es un ejecutable de Windows y no se ejecutó: los resultados demuestran operaciones, **no** el comportamiento de la build del producto. yt-dlp 2026.11.23 del entorno del proyecto.
-:Carpetas: órdenes en ``/tmp/exp142/playback-scripts/`` (``run.sh``, ``embed_subs_pp.py``), datos y registro (``experiment.log``) en ``/tmp/exp142/playback/``; ambos fuera del repositorio y desechables.
+:Carpetas: órdenes en ``/tmp/exp142/playback-scripts/`` (``run.sh``, ``embed_subs_pp.py``), datos y registro (``experiment.log``) en ``/tmp/exp142/playback/``; ambos fuera del repositorio y desechables. Órdenes y registro conservados por contenido en ``.agents/workspace/multilingual-muxing/`` (``scripts/`` y ``results/extended-run/``, 1.4.3); los datos se regeneran con ``run.sh``.
 :Evidencia: :download:`multilingual-muxing-experiment.json </quality/experiments/multilingual-muxing-experiment.json>` (clase durable): órdenes y SHA-256 de los guiones, entorno, SHA-256 de entradas y salidas, hash de paquetes y resultado por ensayo, transcritos del registro conservado (QA142-S-06); antes la evidencia solo estaba en las carpetas desechables.
 
 .. list-table::
