@@ -78,6 +78,11 @@
       "sha256": "84577b3a17e155fb20f4cd8deb933eebf0ed29a0fa3e3ec706886376707db06a"
     },
     {
+      "path": "findings/verification.md",
+      "role": "verification",
+      "sha256": "2df7aaab8fa368270768a8b4224f14acb84a16e7a286b43344c537ed3e5adc39"
+    },
+    {
       "path": "scripts/check-adr-audit-points.py",
       "role": "script",
       "sha256": "7e9a15b6b80568c061ec9a498a7366ed63bc0b1cf61f263bfb66b7a85587e21c"
