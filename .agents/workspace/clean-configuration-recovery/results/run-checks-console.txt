@@ -1,0 +1,102 @@
+
+=== format: ruff format --check .
+246 files already formatted
+
+=== lint: ruff check .
+All checks passed!
+
+=== types: mypy
+Success: no issues found in 217 source files
+
+=== architecture: lint-imports
+
+╔══╗─────────▶╔╗ ╔╗      ╔╗◀───┐
+╚╣╠╝◀─────┐  ╔╝╚╗║║────▶╔╝╚╗   │
+ ║║   ╔══╦══╦╩╗╔╝║║  ╔╦═╩╗╔╝╔═╦══╗
+ ║║╔══╣╔╗║╔╗║╔╣║ ║║ ╔╬╣╔╗║║ ║│║╔═╝
+╔╣╠╣║║║╚╝║╚╝║║║╚╗║╚═╝║║║║║╚╗║═╣║
+╚══╩╩╩╣╔═╩══╩╝╚═╝╚═══╩╩╝╚╩═╩╩═╩╝
+  └──▶║║                    ▲ 
+      ╚╝────────────────────┘
+
+
+---------
+Contracts
+---------
+
+Analyzed 116 files, 415 dependencies.
+-------------------------------------
+
+Components only depend on lower components KEPT
+jobs is only used through its public API KEPT
+job_queue is only used through its public API KEPT
+job_storage is only used through its public API KEPT
+workers is only used through its public API KEPT
+media_extraction is only used through its public API KEPT
+ffmpeg_discovery is only used through its public API KEPT
+diagnostics is only used through its public API KEPT
+configuration is only used through its public API KEPT
+command_line is only used through its public API KEPT
+Only media_extraction imports yt_dlp KEPT (7 ignored imports)
+Only command_line imports argparse KEPT
+jobs does not import variable mechanisms KEPT
+job_queue does not import execution mechanisms KEPT
+
+Contracts: 14 kept, 0 broken.
+
+=== requirements: /tmp/w143-cleanrec-tmp/clone/.venv/bin/python3 -m tools.requirements.check_requirements_model
+population: 43 UC, 41 specifications, 41 basic flows, 396 alternative and exception flows, 213 basic steps, 133 FR, 137 criteria, 55 BR, 76 SUP, 28 D, 62 R
+requirements model: OK
+
+=== requirements: /tmp/w143-cleanrec-tmp/clone/.venv/bin/python3 -m tools.governance.check_compliance
+obligations: 1086; applicable: 1086
+compliance matrix: OK
+
+=== docs: /tmp/w143-cleanrec-tmp/clone/.venv/bin/python3 -m tools.documentation.check_links
+links: 0 broken
+
+=== docs: /tmp/w143-cleanrec-tmp/clone/.venv/bin/python3 -m tools.documentation.document_disposition --data doc/engineering/document-disposition.csv --check-output doc/engineering/document-disposition.rst
+population: 309; rows: 309; problems: 0
+
+=== docs: /tmp/w143-cleanrec-tmp/clone/.venv/bin/python3 -m tools.documentation.check_report_identity --root doc
+report identity: 200 narrative documents; 0 per-version reports; 0 admitted
+
+=== docs: /tmp/w143-cleanrec-tmp/clone/.venv/bin/python3 -m tools.documentation.diagrams.check_diagrams --root doc
+34 PlantUML source(s), 0 file(s) with problems
+
+=== docs: sphinx-build -E -W --keep-going -q -b html doc doc/_build/html
+
+=== tests: pytest
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/w143-cleanrec-tmp/clone
+configfile: pyproject.toml
+testpaths: tests
+collected 1158 items / 16 deselected / 1142 selected
+
+=============================== test populations ===============================
+
+population                total     passed     failed      error    skipped deselected
+product                     569        554          0          0          0         15
+verifiers                   117        117          0          0          0          0
+governance                  201        201          0          0          0          0
+documentation               223        222          0          0          0          1
+tools                        24         24          0          0          0          0
+test-infrastructure          24         24          0          0          0          0
+TOTAL                      1158       1142          0          0          0         16
+(ffmpeg)                     12          8          0          0          0          4
+=============== 1142 passed, 16 deselected in 870.26s (0:14:30) ================
+
+=== summary
+format        PASSED                        0.2 s
+lint          PASSED                        0.2 s
+types         PASSED                        8.9 s
+architecture  PASSED                        0.8 s
+requirements  PASSED                       19.9 s
+docs          PASSED                      462.5 s
+tests         PASSED                      877.2 s
+
+real	22m50.019s
+user	6m0.958s
+sys	0m19.150s
+rc=0

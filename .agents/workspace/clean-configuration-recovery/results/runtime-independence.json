@@ -1,0 +1,48 @@
+{
+ "grep_thyrox_tmp": [
+  "tests/media_extraction/test_progress_event_translator.py:21:    \"tmpfilename\": \"/tmp/out/sample [sample].mp4.part\",",
+  "tests/media_extraction/test_progress_event_translator.py:22:    \"filename\": \"/tmp/out/sample [sample].mp4\",",
+  "tests/media_extraction/test_progress_event_translator.py:32:    \"tmpfilename\": \"/tmp/out/sample [sample].mp4.part\",",
+  "tests/media_extraction/test_progress_event_translator.py:33:    \"filename\": \"/tmp/out/sample [sample].mp4\",",
+  "tests/media_extraction/test_progress_event_translator.py:42:    \"filename\": \"/tmp/out/sample [sample].mp4\",",
+  "tools/documentation/check_toctree.py:39:conocieron al investigar `src/verify/check_rst_toctree.py` de Thyrox en el",
+  "tools/experiments/technical_literals.py:21:    uv run sphinx-build -E -W -q -b html doc /tmp/site",
+  "tools/experiments/technical_literals.py:22:    uv run python tools/experiments/technical_literals.py --html /tmp/site"
+ ],
+ "grep_reference_names": [
+  "pyproject.toml:51:extend-exclude = [\"doc/_build\", \"reference-material\", \"third_party\", \".agents/workspace\"]",
+  "tests/command_line/test_ffmpeg_locations.py:16:HOME = Path(\"/home/someone\")",
+  "tests/documentation/test_documentation_build.py:152:    (tmp_path / \"reference-material\").mkdir()",
+  "tests/documentation/test_documentation_build.py:153:    (tmp_path / \"reference-material/guide.md\").write_text(\"# Guía\\n\", \"utf-8\")",
+  "tests/documentation/test_documentation_build.py:154:    other = OTHER + \"\\n:download:`guía <../reference-material/guide.md>`\\n\"",
+  "tests/documentation/test_documentation_build.py:164:    other = OTHER + \"\\n:download:`guía <../reference-material/gone.md>`\\n\"",
+  "tests/job_storage/test_predecessor_queue_database.py:1:\"\"\"Una cola creada por queued-media-downloader se abre igual en ehangor (ADR-0037).",
+  "tests/real_environment_guard.py:38:        \"predecessor_downloads\": Path.home() / \"Downloads\" / \"queued-media-downloader\",",
+  "tests/tools/documentation/diagrams/test_plantuml.py:89:    # Defecto previo (kaupamex-docs 8fa9ef9, prerender_plantuml.py:241-243):",
+  "tests/tools/documentation/test_check_links.py:135:    write(rst_repository / \"reference-material/guide.md\", \"# Guía\\n\")",
+  "tests/tools/documentation/test_check_links.py:136:    good = RST_OTHER + \"\\n:download:`guía <../reference-material/guide.md>`\\n\"",
+  "tests/tools/documentation/test_check_links.py:144:    assert \"missing file ../reference-material/gone.md\" in result.stdout",
+  "tools/documentation/check_links.py:18:  material de terceros de `reference-material/`). Además, la forma que fija el",
+  "tools/documentation/check_report_identity.py:24:(`reference-material/`, ADR-0040): no hay exclusión por omisión salvo la salida",
+  "tools/documentation/check_toctree.py:39:conocieron al investigar `src/verify/check_rst_toctree.py` de Thyrox en el",
+  "tools/documentation/diagrams/plantuml.py:30:`kaupamex-docs` (`8fa9ef9`): `scripts/prerender_plantuml.py`, líneas 56-75",
+  "tools/documentation/diagrams/render_diagrams.py:17:Procedencia: adaptado de `kaupamex-docs` (`8fa9ef9`),",
+  "tools/documentation/layout.py:18:REFERENCE_MATERIAL = Path(\"reference-material\")",
+  "tools/research/reference_inventory.py:14:        --data doc/knowledge-base/research/kaupamex-inventory.csv",
+  "tools/research/reference_inventory.py:15:        --output doc/knowledge-base/research/kaupamex-inventory.rst"
+ ],
+ "uv_lock_sources": {
+  "registry": 59,
+  "editable": 1
+ },
+ "help_probe": {
+  "exit_code": 0,
+  "module_origins": {
+   "standard_library": 216,
+   "virtual_environment": 260,
+   "clone_package": 83
+  },
+  "other_paths": [],
+  "thyrox_module_loaded": false
+ }
+}

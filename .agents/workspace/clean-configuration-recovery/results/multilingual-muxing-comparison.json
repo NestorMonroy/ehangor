@@ -1,0 +1,56 @@
+{
+ "log_lines": {
+  "preserved": 150,
+  "new": 150
+ },
+ "inputs_sha256": {
+  "total": 7,
+  "equal": [
+   "bilingual.srt",
+   "dub-es-r2.m4a",
+   "dub-es.m4a",
+   "en.srt",
+   "es.ass",
+   "es.srt",
+   "original.mp4"
+  ],
+  "differ": [],
+  "missing": []
+ },
+ "outputs_sha256": {
+  "total": 12,
+  "equal": [
+   "e2.mp4",
+   "e3.mp4",
+   "e4c-burned.mp4",
+   "multi-remux.mp4"
+  ],
+  "differ": [
+   "e2.mkv",
+   "e3.mkv",
+   "e4a.mkv",
+   "e4b.mkv",
+   "e5.mkv",
+   "e8.mkv",
+   "multi-r2.mkv",
+   "multi.mkv"
+  ],
+  "missing": []
+ },
+ "input_packet_sha256": {
+  "total": 3,
+  "equal": [
+   "dub-es.m4a a:0",
+   "original.mp4 a:0",
+   "original.mp4 v:0"
+  ],
+  "differ": [],
+  "missing": []
+ },
+ "log_line_differences": {
+  "measured_time": 2,
+  "inode_and_mkv_prefix": 2,
+  "absolute_path": 1,
+  "mkv_container_hash": 8
+ }
+}
