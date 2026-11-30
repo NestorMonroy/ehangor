@@ -265,3 +265,120 @@ justificación junto a la configuración. La justificación sí está en
 `agent-coordination.rst` §19.1.
 
 **Corrección propuesta:** ampliar el comentario y citar §19.1.
+
+## Comprobaciones que pasaron
+
+1. **Línea de integración (16 commits first-parent).**
+   `PYTHON=/tmp/ehangor/.venv/bin/python check_integration_line.sh
+   /tmp/w143-audit-technical 5d15513..97b50c5 …` (salida 1 por AT-05):
+
+   | Commit | Asunto | toctree | links | disposition |
+   |---|---|---|---|---|
+   | `b76c634` | Establish the .agents common context | PASS | PASS | PASS |
+   | `c882fdf` | Settle the 1.4.2 publication and open RUN-1.4.3 | PASS | PASS | PASS |
+   | `b59875f` | Merge ws/thyrox-evaluation into process | PASS | PASS | PASS |
+   | `387782a` | Merge ws/agent-roles-and-skills into process | PASS | PASS | PASS |
+   | `351a05d` | Merge ws/knowledge-recovery into process | PASS | PASS | PASS |
+   | `2d0082b` | Merge ws/semantic-document-identity into process | PASS | **FAIL** | PASS |
+   | `065758e` | Merge ws/domain-and-requirements-independence | PASS | **FAIL** | PASS |
+   | `7368367` | Merge ws/stakeholder-reconciliation into process | PASS | PASS | PASS |
+   | `698bae0` | Merge ws/methodological-reconciliation | PASS | PASS | PASS |
+   | `8a9befc` | Add discriminating integration-line evidence | PASS | PASS | PASS |
+   | `3d1a272` | Merge architecture revalidation | PASS | PASS | PASS |
+   | `37adc62` | Merge cross-authority reconciliation | PASS | PASS | PASS |
+   | `4c7d65c` | Merge second knowledge preservation pass | PASS | PASS | PASS |
+   | `adff5b0` | Complete the workspace manifests and index | PASS | PASS | PASS |
+   | `c250cf2` | Apply the second preservation pass proposals | PASS | PASS | PASS |
+   | `97b50c5` | Record coordination and incidents of 1.4.3 | PASS | PASS | PASS |
+
+   14 de 16 pasan las tres comprobaciones; disposición y vista coherentes en
+   los 16 (frente a 17 de 26 con algún FAIL en la 1.4.2).
+
+2. **Sin regresiones de gates.** `run_checks --record` en `5d15513`
+   (*worktree* desprendido, limpio) y en la configuración auditada: los siete
+   gates PASSED en ambas. Pruebas: TOTAL 1158, 1142 passed, 0 failed,
+   16 deselected en las dos; mismas cifras por población (product 569,
+   verifiers 117, governance 201, documentation 223, tools 24,
+   test-infrastructure 24). `pytest --collect-only -q` en ambas: 1142 IDs,
+   `comm -3` vacío (ninguna prueba borrada ni renombrada). Diferencias de
+   población documentales: disposición 308→309 filas, 199→200 documentos
+   narrativos, riesgos 58→62; obligaciones 1086 en ambas.
+3. **Ninguna prueba ni herramienta borrada.**
+   `git diff --stat --diff-filter=D 5d15513 97b50c5 -- tests tools ehangor`
+   vacío. Con `--no-renames` aparece un borrado: el *fixture*
+   `tests/tools/requirements/fixtures/rst/doc/architecture/03-target-architecture-and-evolution.rst`,
+   que es un renombrado al 100 % (`R100`) a `target-architecture-and-evolution.rst`.
+4. **Herramientas cambiadas.** Solo `d3ba212` toca `tools/` y `tests/`:
+   ruta `DESIGN` en `tools/requirements/requirements_sources.py:84`, docstring
+   de `tools/requirements/check_requirements_model.py:27`, `DESIGN_PATH` de
+   `tests/tools/requirements/test_check_requirements_model.py:171`, índice y
+   nombre del *fixture*. Sin referencias residuales a `03-target` en
+   `tools/`, `tests/`, `ehangor/` ni `scripts/` (la etiqueta RST del *fixture*
+   conserva su valor, como declara el commit). Sus pruebas pasan dentro del
+   gate `tests`. `ehangor/` sin cambios.
+5. **Independencia de Thyrox.** Ningún `import`, ruta ni orden a Thyrox en
+   `ehangor/`, `tools/`, `tests/`, `scripts/`, `pyproject.toml`,
+   `.githooks/`, `.agents/README.md`, `.agents/context/`, `.agents/roles/` ni
+   `.agents/skills/` (grep de `thyrox` y `/tmp/thyrox`). Las apariciones son
+   documentales (`tools/documentation/check_toctree.py:39`, comentario;
+   `doc/knowledge-base/research/thyrox-analysis.rst`,
+   `reference-inventory.rst`, `compliance-matrix.rst`) o medios de la
+   evaluación de Thyrox, que por naturaleza leen un clon de Thyrox
+   (`.agents/workspace/thyrox-evaluation/scripts/conform.py:3,9`, ruta fija
+   `/tmp/thyrox`; su manifiesto lo declara en `limitations`). Ningún gate
+   depende de ellos (`.agents/workspace` excluido de `ruff`; `mypy` y
+   `pytest` no lo recorren).
+6. **Estructura `.agents/`.** Existen `README.md`, `context/`
+   (`common.md`, `assignment-template.md`), `roles/` (14 contratos, los 14 con
+   las 15 secciones), `skills/` (9, cada `SKILL.md` con Propósito,
+   Condiciones de uso, Procedimiento, Restricciones, Evidencia y Resultado
+   esperado) y `workspace/` (39 carpetas, todas con `manifest.json` y
+   `activity` igual al nombre de la carpeta). Sin `.claude/` ni `workbench/`
+   versionados, sin nombres de proveedor en `README.md`, `context/`, `roles/`
+   ni `skills/`, sin directorios vacíos, sin `agents/`, `state/` ni
+   `config.toml` en `.agents/`. El índice `.agents/workspace/README.md`
+   lista las 39 carpetas y su número de artefactos y disposición coinciden con
+   cada manifiesto.
+7. **Integridad de artefactos declarados.** Los 621 artefactos con
+   `sha256` coinciden (`verify_preserved.py`, salida 0; y
+   `check_manifests.py`); las 27 entradas con `sha256_at_integration`
+   coinciden con `git show <integrated_in>:<path>`; todas las autoridades de
+   destino declaradas existen.
+8. **Commits y hooks.** Los 122 commits de `5d15513..97b50c5` pasan
+   `tools.repository.git_hooks commit-msg` (control negativo: «fix:
+   something» rechazado, salida 1); autor y *committer* son los mismos en los
+   122; ningún *trailer* ni asistente en los mensajes.
+   `core.hooksPath=.githooks` en la configuración del repositorio común
+   (`/tmp/ehangor/.git/config`). Que los hooks estuvieran activos en cada
+   commit no es comprobable a posteriori (inferencia: la INC3 del registro
+   declara una omisión de hooks solo en la sonda, repetida con hooks).
+
+## Limitaciones
+
+- Los gates de la configuración auditada se ejecutaron en este *worktree*;
+  durante la ejecución se creó el commit `5391e89` (solo este archivo,
+  `git diff --stat 97b50c5 5391e89`), y el registro de `run_checks` anota
+  ese commit. Los gates anteriores a `docs`/Sphinx terminaron antes del
+  commit; el efecto del archivo de hallazgos sobre Sphinx y `pytest` no se
+  aisló (inferencia: nulo, porque ni Sphinx ni las pruebas leen
+  `.agents/workspace/independent-audit/findings/`).
+- No se ejecutó Sphinx por commit de la línea (solo en `5d15513` y en la
+  configuración auditada).
+- No se comprobó que las órdenes en prosa de `reproduction`/`recovery`
+  reproduzcan sus resultados (requieren modelos, red o rutas de `/tmp` de
+  ejecuciones anteriores).
+- No se auditaron `ws/obligations-reconciliation` ni
+  `ws/continuity-and-metrics`.
+- VM compartida con otras auditorías: los tiempos no son representativos.
+
+## Frontera
+
+Completado: todos los puntos del encargo (estructura, manifiestos,
+`verify_preserved.py` con pruebas discriminantes, `check_integration_line.sh`
+sobre `5d15513..97b50c5`, configuración, integración, independencia de
+Thyrox, regresiones y herramientas cambiadas). Hallazgos AT-01 a AT-08.
+Pendiente para la coordinación (§200): aplicar las correcciones propuestas;
+añadir la línea de la 1.4.3 a `integration-consistency/results/` (la tabla
+anterior es su contenido a `97b50c5`); decidir si el verificador de
+manifiestos previsto en el §19.5 se crea en esta ejecución. Temporales en
+`/tmp/w143-audit-technical-tmp/` borrados al terminar.
