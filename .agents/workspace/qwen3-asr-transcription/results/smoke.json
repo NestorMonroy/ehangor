@@ -1,0 +1,171 @@
+{
+ "date_utc": "2026-11-29T23:15:53+00:00",
+ "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+ "cpu_count": 2,
+ "config": {
+  "repetitions": 1,
+  "threads": 2,
+  "n_ctx": 4096,
+  "n_predict": 1024,
+  "media_marker": "<__media__>",
+  "max_quiet_wait_s": 0,
+  "campaign_driver": "/tmp/exp142/speech/scripts/run_asr_campaign.py",
+  "server": "/tmp/exp142/experiments/src/llama.cpp/build/bin/llama-server",
+  "model": "/tmp/exp142/experiments/models/Qwen3-ASR-0.6B-Q8_0.gguf",
+  "mmproj": "/tmp/exp142/experiments/models/mmproj-Qwen3-ASR-0.6B-Q8_0.gguf",
+  "runs": [
+   {
+    "id": "smoke-es-long-vad3",
+    "corpus": "es-long",
+    "language_name": "Spanish",
+    "segments": "/tmp/exp142/experiments/audio/smoke/segments.json"
+   }
+  ]
+ },
+ "corpora": {
+  "en": {
+   "audio": "/tmp/ref141/qual-exp/audio/librispeech-dev-clean-1272-82s.wav",
+   "duration_s": 82.335,
+   "language": "en",
+   "normalizations": [
+    "en-ascii"
+   ],
+   "sha256": "052852e6cfea635451498cea71d3b6285719a9fa697656420e3a16d7459bcae9"
+  },
+  "es": {
+   "audio": "/tmp/exp142/speech/audio/es/mls-es-test-4spk-83s.wav",
+   "duration_s": 82.73,
+   "language": "es",
+   "normalizations": [
+    "es-unicode",
+    "es-folded"
+   ],
+   "sha256": "7ee4ccfaa68d03fc5bb488d232315f34d545e90564f947dfda941c75f071bf66"
+  },
+  "es-long": {
+   "audio": "/tmp/exp142/speech/audio/es/mls-es-test-2spk-long.wav",
+   "duration_s": 309.76,
+   "language": "es",
+   "normalizations": [
+    "es-unicode",
+    "es-folded"
+   ],
+   "sha256": "0d754688dcc129a5d14546b73b0f5957cacfd28944bdadb78ec28f61808fef7a"
+  }
+ },
+ "runs": [
+  {
+   "id": "smoke-es-long-vad3",
+   "corpus": "es-long",
+   "segmentation": "vad",
+   "inputs": 3,
+   "segment_bounds": [
+    [
+     0.646,
+     2.886
+    ],
+    [
+     3.334,
+     5.126
+    ],
+    [
+     5.574,
+     9.894
+    ]
+   ],
+   "repetitions": [
+    {
+     "repetition": 1,
+     "exit_code": 0,
+     "wall_s": 5.191,
+     "serve_s": 3.78,
+     "load_s": 1.233,
+     "max_rss_kib": 2183248,
+     "user_s": 6.59,
+     "sys_s": 1.343,
+     "foreign_cpu_s": -0.024,
+     "quiet_wait_s": 0.0,
+     "pre_busy_fraction": 0.003,
+     "loadavg_before": [
+      "1.35",
+      "2.26",
+      "1.76"
+     ],
+     "loadavg_after": [
+      "1.41",
+      "2.26",
+      "1.76"
+     ],
+     "server_log_tail": "warning: no usable GPU found, --gpu-layers option will be ignored\nwarning: one possible reason is that llama.cpp was compiled without GPU support\nwarning: consult docs/build.md for compilation instructions\n0.00.002.321 I srv  llama_server: initializing ...\n0.00.002.340 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)\n0.00.002.442 I srv  init_listene: The UI is disabled\n0.00.002.452 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable\n0.00.002.528 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)\n0.00.004.441 I srv    load_model: loading model '/tmp/exp142/experiments/models/Qwen3-ASR-0.6B-Q8_0.gguf'\n0.00.300.438 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden\n0.00.816.518 I cmn          init: llama threadpool init, n_threads = 2\n0.01.055.496 W init_audio: audio input is in experimental stage and may have reduced quality:\n    https://github.com/ggml-org/llama.cpp/discussions/13759\n0.01.055.594 I srv    load_model: loaded multimodal model, '/tmp/exp142/experiments/models/mmproj-Qwen3-ASR-0.6B-Q8_0.gguf'\n0.01.206.905 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'\n0.01.209.186 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)\n0.01.209.223 I srv  server_run_i: model loaded\n0.01.209.285 I srv  server_on_li: listening on http://127.0.0.1:18142\n0.01.238.389 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1\n0.01.238.450 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0\n0.02.303.619 I slot print_timing: id  0 | task 0 | prompt eval time =     620.17 ms /    42 tokens (   14.77 ms per token,    67.72 tokens per second)\n0.02.303.675 I slot print_timing: id  0 | task 0 |        eval time =     444.96 ms /    11 tokens (   44.50 ms per token,    22.47 tokens per second)\n0.02.303.676 I slot print_timing: id  0 | task 0 |       total time =    1065.12 ms /    53 tokens\n0.02.303.677 I slot print_timing: id  0 | task 0 |    graphs reused =         10\n0.02.303.678 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)\n0.02.303.709 I slot      release: id  0 | task 0 | stop processing: n_tokens = 52, truncated = 0\n0.02.310.919 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.111 (> 0.100 thold), f_keep = 0.077\n0.02.314.519 I slot launch_slot_: id  0 | task 13 | processing task, is_child = 0\n0.03.158.199 I slot print_timing: id  0 | task 13 | prompt eval time =     511.87 ms /    36 tokens (   14.22 ms per token,    70.33 tokens per second)\n0.03.158.225 I slot print_timing: id  0 | task 13 |        eval time =     331.76 ms /     9 tokens (   41.47 ms per token,    24.11 tokens per second)\n0.03.158.226 I slot print_timing: id  0 | task 13 |       total time =     843.64 ms /    45 tokens\n0.03.158.227 I slot print_timing: id  0 | task 13 |    graphs reused =         17\n0.03.158.228 I slot print_timing: id  0 | task 13 |   graph reallocs =          0    /     0        (same size) / (changed size)\n0.03.158.246 I slot      release: id  0 | task 13 | stop processing: n_tokens = 44, truncated = 0\n0.03.174.488 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 44, t_last = 8895675999\n0.03.178.999 I slot launch_slot_: id  0 | task 24 | processing task, is_child = 0\n0.05.008.496 I slot print_timing: id  0 | task 24 | prompt eval time =     885.90 ms /    69 tokens (   12.84 ms per token,    77.89 tokens per second)\n0.05.008.534 I slot print_timing: id  0 | task 24 |        eval time =     943.55 ms /    21 tokens (   47.18 ms per token,    21.20 tokens per second)\n0.05.008.535 I slot print_timing: id  0 | task 24 |       total time =    1829.44 ms /    90 tokens\n0.05.008.537 I slot print_timing: id  0 | task 24 |    graphs reused =         36\n0.05.008.538 I slot print_timing: id  0 | task 24 |   graph reallocs =          0    /     0        (same size) / (changed size)\n0.05.008.587 I slot      release: id  0 | task 24 | stop processing: n_tokens = 89, truncated = 0\n0.05.009.548 I srv    operator(): operator(): cleaning up before exit...\n",
+     "server_log_sha256": "ddc0df2e8233104463400391fb21de47cdf436dbc68051571a915f45b96e9adf",
+     "server_log_lines_of_interest": [
+      "0.00.004.441 I srv    load_model: loading model '/tmp/exp142/experiments/models/Qwen3-ASR-0.6B-Q8_0.gguf'",
+      "0.01.055.496 W init_audio: audio input is in experimental stage and may have reduced quality:",
+      "0.01.055.594 I srv    load_model: loaded multimodal model, '/tmp/exp142/experiments/models/mmproj-Qwen3-ASR-0.6B-Q8_0.gguf'",
+      "0.01.206.905 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'"
+     ],
+     "rtf_cpu": 0.0256,
+     "rtf_wall": 0.0168,
+     "rtf_serve": 0.0122,
+     "prompt_ms_total": 2017.9,
+     "predicted_ms_total": 1720.3,
+     "rtf_engine": 0.0121,
+     "tokens_evaluated": [
+      42,
+      36,
+      69
+     ],
+     "tokens_predicted": [
+      11,
+      9,
+      21
+     ],
+     "truncated": [
+      false,
+      false,
+      false
+     ],
+     "stop_type": [
+      "eos",
+      "eos",
+      "eos"
+     ],
+     "errors": [],
+     "text_sha256": "76beb1057bb48e584ef9128885dc57272d1d961b44d80eaf9dff4d831e4e5f50",
+     "error_rates": {
+      "es-unicode": {
+       "substitutions": 0,
+       "deletions": 710,
+       "insertions": 0,
+       "reference_words": 736,
+       "wer": 0.9647,
+       "cer": 0.9652
+      },
+      "es-folded": {
+       "substitutions": 0,
+       "deletions": 710,
+       "insertions": 0,
+       "reference_words": 736,
+       "wer": 0.9647,
+       "cer": 0.9652
+      }
+     },
+     "transcript": "todas las tardes a la hora del té\nSe acordaban siempre del loro.\ny recordaban también cuánto le gustaba comer pan mojado en té con leche",
+     "raw_first_output": "todas las tardes a la hora del té"
+    }
+   ],
+   "vad": {
+    "settings": {
+     "threshold": 0.5,
+     "min_silence_s": 0.25,
+     "min_speech_s": 0.25,
+     "max_speech_s": 15
+    },
+    "vad_wall_s": 2.168,
+    "vad_cpu_s": 1.965,
+    "speech_s": 252.224,
+    "vad_model_sha256": "a35ebf52fd3ce5f1469b2a36158dba761bc47b973ea3382b3186ca15b1f5af28"
+   }
+  }
+ ]
+}

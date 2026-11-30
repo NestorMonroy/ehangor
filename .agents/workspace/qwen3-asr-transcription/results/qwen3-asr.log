@@ -1,0 +1,13 @@
+qwen3-asr-0.6b-q8-en 1 exit 0 load 1.29 wall 40.378 cpu 66.2 rss_mib 2248.7 foreign 0.855 errors 0 {'en-ascii': 0.0532} loadavg ['1.19', '2.18', '1.74']
+qwen3-asr-0.6b-q8-en 2 exit 0 load 1.397 wall 37.126 cpu 62.0 rss_mib 2249.4 foreign 0.597 errors 0 {'en-ascii': 0.0532} loadavg ['1.53', '2.14', '1.75']
+qwen3-asr-0.6b-q8-en 3 exit 0 load 1.24 wall 39.864 cpu 65.5 rss_mib 2249.6 foreign 0.984 errors 0 {'en-ascii': 0.0532} loadavg ['1.62', '2.09', '1.75']
+qwen3-asr-0.6b-q8-es 1 exit 0 load 1.494 wall 45.109 cpu 74.5 rss_mib 2249.6 foreign 0.645 errors 0 {'es-unicode': 0.0594, 'es-folded': 0.0502} loadavg ['1.71', '2.06', '1.75']
+qwen3-asr-0.6b-q8-es 2 exit 0 load 1.398 wall 44.666 cpu 74.1 rss_mib 2249.3 foreign 0.163 errors 0 {'es-unicode': 0.0594, 'es-folded': 0.0502} loadavg ['1.72', '2.01', '1.76']
+qwen3-asr-0.6b-q8-es 3 exit 0 load 1.287 wall 45.567 cpu 75.5 rss_mib 2249.3 foreign 0.565 errors 0 {'es-unicode': 0.0594, 'es-folded': 0.0502} loadavg ['1.71', '1.98', '1.76']
+qwen3-asr-0.6b-q8-es-long-whole 1 exit 0 load 1.39 wall 93.454 cpu 165.3 rss_mib 2426.8 foreign 2.553 errors 0 {'es-unicode': 0.9443, 'es-folded': 0.9443} loadavg ['1.72', '1.95', '1.76']
+qwen3-asr-0.6b-q8-es-long-whole 2 exit 0 load 1.393 wall 92.302 cpu 164.2 rss_mib 2427.4 foreign 2.381 errors 0 {'es-unicode': 0.9443, 'es-folded': 0.9443} loadavg ['1.92', '1.95', '1.78']
+qwen3-asr-0.6b-q8-es-long-whole 3 exit 0 load 1.401 wall 92.793 cpu 164.2 rss_mib 2427.3 foreign 2.702 errors 0 {'es-unicode': 0.9443, 'es-folded': 0.9443} loadavg ['1.70', '1.88', '1.78']
+qwen3-asr-0.6b-q8-vad-es-long 1 exit 0 load 1.291 wall 115.13 cpu 187.4 rss_mib 2834.4 foreign -0.557 errors 0 {'es-unicode': 0.0693, 'es-folded': 0.0679} loadavg ['1.52', '1.77', '1.75']
+qwen3-asr-0.6b-q8-vad-es-long 2 exit 0 load 1.292 wall 113.79 cpu 185.8 rss_mib 2833.1 foreign -0.728 errors 0 {'es-unicode': 0.0693, 'es-folded': 0.0679} loadavg ['1.64', '1.73', '1.73']
+qwen3-asr-0.6b-q8-vad-es-long 3 exit 0 load 1.394 wall 120.19 cpu 195.8 rss_mib 2834.2 foreign -1.769 errors 0 {'es-unicode': 0.0693, 'es-folded': 0.0679} loadavg ['1.50', '1.68', '1.72']
+rc=0
