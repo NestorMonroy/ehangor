@@ -150,13 +150,9 @@
     "doc/project-management/execution-register.rst",
     "doc/project-management/continuity-plan.rst"
   ],
-  "integration": {
-    "state": "PENDING_INTEGRATION",
-    "branch": "ws/knowledge-recovery",
-    "commit": null
-  },
+  "integration": "INTEGRATED in 351a05d (first pass) and 4c7d65c (second pass)",
   "recovery": "Leer README.md (cifras, segunda pasada, §18, §20), findings/knowledge-recovery.md y findings/knowledge-recovery-second-pass.md (propuestas); ejecutar scripts/verify_preserved.py desde la raíz del repositorio.",
-  "disposition": "PENDING_INTEGRATION",
+  "disposition": "PRESERVED_AS_EVIDENCE",
   "limitations": [
     "La clasificación de la segunda pasada depende de /tmp para rehacerse; su resultado queda en inventory.tsv y second-pass-classification.tsv.",
     "La contención de líneas mide presencia literal, no equivalencia semántica."
