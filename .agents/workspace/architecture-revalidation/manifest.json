@@ -1,0 +1,64 @@
+{
+  "activity": "architecture-revalidation",
+  "kind": "findings",
+  "title": "Revalidación de la arquitectura, de las decisiones y de la implementación heredada",
+  "objective": "Auditar la población efectiva de ADR (§144), revisar la clasificación y las perspectivas (§142, §143), evaluar AS-IS la implementación heredada (§153-§156) y registrar restricciones multiplataforma (§170-§174).",
+  "git": {
+    "base_branch": "process/agent-development-reconciliation",
+    "base_commit": "698bae0",
+    "branch": "ws/architecture-revalidation",
+    "worktree": "/tmp/w143-arch"
+  },
+  "scope": {
+    "write_scope": [
+      "doc/architecture/decisions/index.rst",
+      "doc/architecture/architecture-classification.rst",
+      "doc/architecture/target-architecture-and-evolution.rst",
+      "doc/architecture/index.rst",
+      "doc/architecture/design-vocabulary.rst",
+      "doc/architecture/current-architecture.rst",
+      "doc/architecture/current-flows-persistence-and-operations.rst",
+      "doc/engineering/mechanism-inventory.rst",
+      "doc/knowledge-base/research/multiplatform-organization-analysis.rst",
+      ".agents/workspace/architecture-revalidation/**"
+    ]
+  },
+  "provenance": {
+    "instruction": "1.4.3",
+    "sections": ["111", "112", "121", "122", "142-156", "170-174", "221"],
+    "execution": "RUN-1.4.3"
+  },
+  "references": [
+    {
+      "id": "apple-app-review-guidelines",
+      "location": "https://developer.apple.com/app-store/review/guidelines/",
+      "revision": "Last Updated: October 16, 2026",
+      "consulted_on": "2026-11-30"
+    }
+  ],
+  "dependencies": [
+    ".agents/workspace/semantic-document-identity/findings/decisions-and-proposals.md",
+    ".agents/workspace/methodological-reconciliation/findings/proposals.md"
+  ],
+  "experimental_conditions": null,
+  "artifacts": [
+    {"path": "assignment.md", "role": "assignment"},
+    {"path": "findings/apple-distribution-clause.md", "role": "finding"}
+  ],
+  "evidence": [],
+  "target_authorities": [
+    "doc/architecture/decisions/index.rst",
+    "doc/architecture/architecture-classification.rst",
+    "doc/engineering/mechanism-inventory.rst",
+    "doc/knowledge-base/research/multiplatform-organization-analysis.rst"
+  ],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "branch": "ws/architecture-revalidation",
+    "commit": null
+  },
+  "reproduction": [],
+  "limitations": [],
+  "recovery": "Leer assignment.md, README.md (Frontera) y git log de ws/architecture-revalidation.",
+  "disposition": "PENDING_INTEGRATION"
+}
