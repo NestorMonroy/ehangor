@@ -1337,6 +1337,7 @@ Se recuperan las identidades del §2 (mismos commits; sin reclonar). Solo se añ
 :Tipo: Ejecutado, aislado, material sintético, sin red.
 :Entorno: Linux x86_64; ``ffmpeg`` y ``ffprobe`` 6.1.1-3ubuntu5 del sistema (``--enable-gpl``, ``--enable-libass``, ``--enable-libx264``). La build gestionada de los datos del usuario (``n9.0.2-39-g7adfbe40dc-win64-lgpl-shared``) es un ejecutable de Windows y no se ejecutó: los resultados demuestran operaciones, **no** el comportamiento de la build del producto. yt-dlp 2026.11.23 del entorno del proyecto.
 :Carpetas: órdenes en ``/tmp/exp142/playback-scripts/`` (``run.sh``, ``embed_subs_pp.py``), datos y registro (``experiment.log``) en ``/tmp/exp142/playback/``; ambos fuera del repositorio y desechables.
+:Evidencia: :download:`multilingual-muxing-experiment.json </quality/experiments/multilingual-muxing-experiment.json>` (clase durable): órdenes y SHA-256 de los guiones, entorno, SHA-256 de entradas y salidas, hash de paquetes y resultado por ensayo, transcritos del registro conservado (QA142-S-06); antes la evidencia solo estaba en las carpetas desechables.
 
 .. list-table::
    :header-rows: 1
@@ -1356,7 +1357,7 @@ Se recuperan las identidades del §2 (mismos commits; sin reclonar). Solo se añ
      - MKV conserva posiciones y nombre (+20 ms). MP4 los pierde: quedan solo el texto y el estilo por omisión
    * - E4. Bilingüe
      - (a) dos pistas seleccionables en MKV; (b) un SRT con dos líneas por evento como pista única (``language=mul``); (c) quemado con el filtro ``subtitles``
-     - (a) y (b) sin recodificar. (c) recodifica el video (hash de paquetes ``cb84d560…`` ≠ original) y copia el audio; 0,239 s frente a 0,052 s del (b) en un clip de 5 s a 320×240 (cifra indicativa, no medición de rendimiento). (c) usó ``libx264`` (GPL), ausente en la build gestionada (R-52)
+     - (a) y (b) sin recodificar. (c) recodifica el video (hash de paquetes ``cb84d560…`` ≠ original) y copia el audio; 0,239 s frente a 0,052 s del (b) en un clip de 5 s a 320×240 (cifra indicativa, no medición de rendimiento; procede de una primera ejecución cuyo registro no se conservó: la ejecución conservada en la evidencia da 0,149 s frente a 0,043 s). (c) usó ``libx264`` (GPL), ausente en la build gestionada (R-52)
    * - E5. Audio externo con desfase
      - Multiplexación con ``-itsoffset 0.25``
      - ``start_time`` 0,25 en la pista añadida; paquetes idénticos: el desfase se corrige en el contenedor **sin recodificar**
