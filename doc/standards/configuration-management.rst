@@ -112,7 +112,7 @@ Población: las **112** rutas versionadas fuera de ``knowledge-base/references/`
    * - Ordinal de lectura
      - ``architecture/00-vocabulary.md`` a ``03-target-architecture-and-evolution.md`` (4)
      - Orden de las partes del diseño
-     - Legítimo mientras las partes no cambien de orden; un ordinal no es identidad
+     - Legítimo mientras las partes no cambien de orden; un ordinal no es identidad. **Retirado en la 1.4.3** (§133 a §138): la serie se renombró por responsabilidad (``design-vocabulary``, ``current-architecture``, ``current-flows-persistence-and-operations``, ``target-architecture-and-evolution``) y el orden lo da el ``toctree`` (N5). El censo conserva el juicio de su fecha
    * - Iteración
      - ``iteration-plan-e1.md``, ``-e2.md``, ``-e3.md``, ``evaluation-guide-e1.md`` (4)
      - Un plan por iteración: la iteración forma parte de la responsabilidad
@@ -464,9 +464,9 @@ Reglas comprobables, para documentos propios de la raíz documental ``doc/`` (de
    * - N4. Identificadores de producto de trabajo como prefijo con ancho fijo
      - ``adr-NNNN-``, ``uc-NN-``; el número coincide con el identificador del contenido
      - —
-   * - N5. Ordinal de lectura solo en series cerradas con orden propio
-     - ``NN-`` en ``architecture/``
-     - Se revisa si se añade una parte
+   * - N5. Sin ordinales de lectura en los nombres: el orden de lectura lo da el ``toctree`` (1.4.3, §133 y §137)
+     - Revisión al crear o renombrar: ningún nombre base empieza por un número que solo fije el orden de lectura. Hasta la 1.4.3, «ordinal de lectura solo en series cerradas con orden propio» admitía ``NN-`` en ``architecture/``
+     - Números que son identidad (N4) o que distinguen una ejecución (N6)
    * - N6. Registros de evidencia con su ejecución
      - Prefijo de tarea (``tNN-``) y sufijo de ejecución o *commit*
      - —
@@ -667,9 +667,9 @@ Las reglas de nombres N1 a N9 del §8 y las condiciones de identidad y configura
      - Ninguna
      - Revisada
    * - N5
-     - Ordinal solo en series cerradas
-     - Convención propia
-     - ``architecture/``
+     - Sin ordinales de lectura (antes: ordinal solo en series cerradas)
+     - Instrucción 1.4.3, §133 y §137
+     - Nombres de documentos propios, diagramas y directorios
      - Obligatoria
      - Ninguna
      - Revisada
@@ -804,10 +804,10 @@ Las reglas de nombres N1 a N9 del §8 y las condiciones de identidad y configura
      - V2 toma el número del UC del nombre y rechaza duplicados; comparación nombre–título
      - V2: 0; correspondencia: 0 de 38 ADR y 0 de 41 UC distintos
    * - N5
-     - Los prefijos ``NN-`` solo aparecen en una serie cerrada y continua cuyo orden es parte de la lectura
+     - Ningún nombre lleva un número que solo fije el orden de lectura
      - Revisión semántica
-     - Revisión al añadir una parte
-     - 4 ordinales en ``architecture/``, serie ``00`` a ``03`` continua
+     - Revisión al crear o renombrar; nombres base de ``git ls-files doc tools tests`` que empiezan por dígitos y guion
+     - 0 tras la 1.4.3 (antes, 4 ordinales en ``architecture/``, serie ``00`` a ``03``, y 13 diagramas con su prefijo)
    * - N6
      - Un registro de evidencia que puede repetirse lleva en su nombre la tarea o la ejecución que lo distingue
      - Revisión semántica
