@@ -48,6 +48,10 @@ target-version = "py311"
 line-length = 88
 # El material de terceros (Markdown original) y la build de ffmpeg obtenida no
 # son código; la configuración de Sphinx (doc/conf.py) sí se formatea y revisa.
+# .agents/workspace conserva copias de ejecuciones anteriores cuyo nombre y
+# SHA-256 son su identidad registrada y no se reformatean; los guiones nuevos
+# de una actividad se comprueban con ruff invocado sobre su ruta
+# (doc/project-management/agent-coordination.rst, §19.1, §19.4 y §19.6).
 extend-exclude = ["doc/_build", "reference-material", "third_party", ".agents/workspace"]
 
 [tool.ruff.lint]

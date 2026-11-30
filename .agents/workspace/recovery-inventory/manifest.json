@@ -81,33 +81,43 @@
     },
     {
       "path": "scripts/scan_deferred.py",
-      "sha256": "886f0a31a88568754bac4a3445496eee1f3b8a237ae1ec75d102b8531f7761ab",
+      "sha256": "f5b03d5dc9029fdda8ddac67a319e67e619c5acd41ed20c83afb38c8d8937dbf",
       "kind": "script",
-      "disposition": "PRESERVED_AS_EVIDENCE"
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "sha256_as_executed": "886f0a31a88568754bac4a3445496eee1f3b8a237ae1ec75d102b8531f7761ab",
+      "note": "Formateado por workspace-integrity con AST idéntico al ejecutado (c093e1a; ast.dump comparado) y supresión justificada de las reglas cuya corrección cambiaría el AST; contenido ejecutado: sha256_as_executed"
     },
     {
       "path": "scripts/build_corpus.py",
-      "sha256": "1175511c5c6d7207abe678895116b424db93d51b4310ba1e7b4f0a7612288e35",
+      "sha256": "4a52421ffc573e0dc32f442928dcc5f3d2a06798388f3d133a3795ba74c9308c",
       "kind": "script",
-      "disposition": "PRESERVED_AS_EVIDENCE"
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "sha256_as_executed": "1175511c5c6d7207abe678895116b424db93d51b4310ba1e7b4f0a7612288e35",
+      "note": "Formateado por workspace-integrity con AST idéntico al ejecutado (c093e1a; ast.dump comparado) y supresión justificada de las reglas cuya corrección cambiaría el AST; contenido ejecutado: sha256_as_executed"
     },
     {
       "path": "scripts/contained_lines.py",
-      "sha256": "bf2ea8b839511a7321d91830427ddbc119953b698aef680ae94399e253cc7c65",
+      "sha256": "ddbd9e4ab7b8a86b93bf5b331266f5a8d7bee48fe28bfc15b32d402443930ff1",
       "kind": "script",
-      "disposition": "PRESERVED_AS_EVIDENCE"
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "sha256_as_executed": "bf2ea8b839511a7321d91830427ddbc119953b698aef680ae94399e253cc7c65",
+      "note": "Formateado por workspace-integrity con AST idéntico al ejecutado (c093e1a; ast.dump comparado) y supresión justificada de las reglas cuya corrección cambiaría el AST; contenido ejecutado: sha256_as_executed"
     },
     {
       "path": "scripts/classify_deferred.py",
-      "sha256": "a9bf5c3c18506a23cd0db6593a7454d12c819cb22d3a5a2b3b826a87d0ccf210",
+      "sha256": "2cb1f8d0b26887d6378279c8912302563a4d9b8d571ac6a7038c38ab9845a236",
       "kind": "script",
-      "disposition": "PRESERVED_AS_EVIDENCE"
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "sha256_as_executed": "a9bf5c3c18506a23cd0db6593a7454d12c819cb22d3a5a2b3b826a87d0ccf210",
+      "note": "Formateado por workspace-integrity con AST idéntico al ejecutado (c093e1a; ast.dump comparado) y supresión justificada de las reglas cuya corrección cambiaría el AST; contenido ejecutado: sha256_as_executed"
     },
     {
       "path": "scripts/replace_deferred_rows.py",
-      "sha256": "e7b93e51052ac1dc02b4476e87593d72fc60c44c6afee53f13fa5d5cdfaa1ea8",
+      "sha256": "ca2ac5bb1b4a67eb13ebb6a676bec22b3fc609fa5cc020239eb9a85e073b4681",
       "kind": "script",
-      "disposition": "PRESERVED_AS_EVIDENCE"
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "sha256_as_executed": "e7b93e51052ac1dc02b4476e87593d72fc60c44c6afee53f13fa5d5cdfaa1ea8",
+      "note": "Formateado por workspace-integrity con AST idéntico al ejecutado (c093e1a; ast.dump comparado) y supresión justificada de las reglas cuya corrección cambiaría el AST; contenido ejecutado: sha256_as_executed"
     },
     {
       "path": "findings/knowledge-recovery.md",
