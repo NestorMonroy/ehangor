@@ -39,8 +39,9 @@
 ## Hito 3 — Preservación
 
 - 23 actividades con identidad semántica más este inventario; 142 artefactos
-  conservados por contenido (1,77 MB en total con manifiestos y README; el
-  mayor, `asr-cpu-comparison/results/raw-merged.json`, 303 KB). Ningún archivo
+  conservados por contenido. La rama añade 196 archivos y 1 938 363 bytes
+  (artefactos, manifiestos, README e inventario); el mayor es
+  `asr-cpu-comparison/results/raw-merged.json` (302 683 bytes). Ningún archivo
   supera 5 MB.
 - Hallazgos de agentes de 1.4.0, 1.4.1 y 1.4.2 conservados en la actividad de
   su autoridad de destino; la fusión de cada frente se comprobó en la historia
@@ -52,6 +53,19 @@
   `inventory.tsv`). No se copian (§26, §30).
 - Escaneo de secretos (tokens, claves, URL con credenciales) sobre todo lo
   conservado: sin hallazgos; solo falsos positivos.
+
+## Hito 4 — Verificación
+
+- Siete gates sobre `ffb0b29` con árbol limpio salvo dos cambios temporales,
+  restaurados después: la exclusión de ruff de la propuesta 1 y la vista de
+  disposición regenerada (propuesta 2). Resultado: format, lint, types,
+  architecture, requirements, docs y tests en verde. Sin la exclusión, `lint`
+  y `format` fallan por los guiones conservados (evidencia de que la
+  propuesta es necesaria); sin regenerar la vista, `docs` falla con «view out
+  of date» (efecto previsto en la asignación).
+- `verify_preserved.py`: 24 manifiestos, 142 artefactos, 0 problemas; sobre
+  una copia desechable detecta un guion alterado y un hash retirado de la
+  evidencia (salida 1).
 
 ## Incidencias
 
