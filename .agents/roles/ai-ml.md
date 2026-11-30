@@ -24,7 +24,7 @@ servidor (instrucción 1.4.3, §71).
 La metodología candidata del
 [análisis de cualificación de inferencia](../../doc/knowledge-base/research/inference-qualification-analysis.rst);
 experimentos aislados en CPU; distinción modelo / runtime / backend del
-[vocabulario](../../doc/architecture/00-vocabulary.rst).
+[vocabulario](../../doc/architecture/design-vocabulary.rst).
 
 ## 5. Contexto obligatorio
 

@@ -21,10 +21,24 @@
       "path": "results/integration-line-3a96c90-5d15513.tsv",
       "sha256": "48a0a1c0ab144c837b64198711c9461a8e6a9a8ba593294c27fee2c2568560f2",
       "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "scripts/finish-integration.sh",
+      "role": "script",
+      "sha256": "d6e2289a46f9dd9a70a7392e5cf6105271de9e33585aeef5d5004a5bc0f1c1c2",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "scripts/merge-prepared.sh",
+      "role": "script",
+      "sha256": "8cea94d79f2e81b6cde8a42c30e0788d7ada3b828eb97816d8f828c5f477b204",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     }
   ],
   "reproduction": [
-    "scripts/check_integration_line.sh"
+    "scripts/check_integration_line.sh",
+    "scripts/merge-prepared.sh",
+    "scripts/finish-integration.sh"
   ],
   "metric": "commits failing check_toctree, check_links or document_disposition --check-output per first-parent commit",
   "limitations": [

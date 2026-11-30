@@ -1336,7 +1336,7 @@ Archivos: **309**.
      - Canónica
      - reStructuredText
      - Borrador para revisión
-     - ``.agents/workspace/clean-configuration-recovery/findings/proposals.md``, ``.agents/workspace/independent-audit/findings/audit-semantic-97b50c5.md``
+     - ``.agents/roles/ai-ml.md``, ``.agents/roles/core-engineering.md``, ``.agents/roles/domain-analysis.md``, ``.agents/workspace/clean-configuration-recovery/findings/proposals.md``, ``.agents/workspace/independent-audit/findings/audit-semantic-97b50c5.md``
      - 27
      - 14
      - ``RENAME``

@@ -3,7 +3,10 @@
   "kind": "findings",
   "title": "Registro de las obligaciones de la 1.4.3 en la matriz de cumplimiento",
   "objective": "Registrar las obligaciones I143-* de la instrucción 1.4.3 en doc/project-management/compliance-matrix.rst con el método, los estados y las clases de la matriz, con evidencia comprobada sobre 37adc62 y sin inventarla.",
-  "roles": ["requirements", "qa"],
+  "roles": [
+    "requirements",
+    "qa"
+  ],
   "git": {
     "base_branch": "process/agent-development-reconciliation",
     "base_commit": "37adc62",
@@ -38,13 +41,15 @@
       "path": "findings/progress.md",
       "kind": "finding",
       "disposition": "PENDING_INTEGRATION",
-      "authority": "doc/project-management/compliance-matrix.rst"
+      "authority": "doc/project-management/compliance-matrix.rst",
+      "sha256": "28e32508d67a1aed0ee943531d5dd238a234a51da7a042cbfa4f854a442ef7d1"
     },
     {
       "path": "findings/proposals.md",
       "kind": "finding",
       "disposition": "PENDING_INTEGRATION",
-      "authority": "doc/project-management/compliance-matrix.rst; doc/project-management/execution-register.rst; .agents/workspace/README.md"
+      "authority": "doc/project-management/compliance-matrix.rst; doc/project-management/execution-register.rst; .agents/workspace/README.md",
+      "sha256": "f7d2593488c189147c4860cde7a9b513bf2b8d47e3a4cbe789991fcab0662508"
     },
     {
       "path": "findings/integration-line-5d15513-37adc62.tsv",
@@ -101,9 +106,9 @@
     "doc/project-management/compliance-matrix.rst"
   ],
   "integration": {
-    "state": "PENDING_INTEGRATION",
-    "branch": "ws/obligations-reconciliation",
-    "commit": null
+    "state": "INTEGRATED",
+    "commit": "8c911f8",
+    "branch": "ws/obligations-reconciliation"
   },
   "recovery": "Leer assignment.md, findings/progress.md (sección «Frontera») y findings/proposals.md; git log de ws/obligations-reconciliation. python3 -I .agents/workspace/obligations-reconciliation/scripts/check_preserved_subset.py desde la raíz.",
   "disposition": "PENDING_INTEGRATION"

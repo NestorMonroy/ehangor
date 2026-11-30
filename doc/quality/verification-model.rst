@@ -67,6 +67,10 @@ Modelo de verificación
      - Matriz de cumplimiento de las instrucciones operativas
      - Propio (1.2.0, separado del anterior)
      - Vigente, gate ``requirements``
+   * - ``tools/governance/check_agent_workspace.py``
+     - Manifiestos e identidad del espacio de trabajo de agentes; pruebas discriminantes en ``tests/tools/governance/test_check_agent_workspace.py``
+     - Propio (1.4.3, actividad ``workspace-integrity``)
+     - Vigente, gate ``requirements``
    * - ``sphinx-build -E -W --keep-going``
      - Construcción de la documentación, sin avisos propios
      - Propio (configuración)
@@ -622,8 +626,8 @@ Instrucción ehangor 1.2.0, §51 a §54, §82, §91 y §94 a §100. El contrato,
      - Ídem
      - Ídem
    * - ``requirements``
-     - Consistencia documental del modelo de requisitos **y** de la matriz de cumplimiento
-     - ``check_requirements_model.py``, después ``check_compliance.py``
+     - Consistencia documental del modelo de requisitos **y** de la matriz de cumplimiento; desde la 1.4.3, también de los manifiestos del espacio de trabajo de agentes
+     - ``check_requirements_model.py``, después ``check_compliance.py`` y ``check_agent_workspace.py --git`` (1.4.3)
      - 122 (``tests/tools/requirements/``) y 151 (``tests/tools/governance/``; 141 sobre ``0d62c5f``), medidas el 2026-11-28 sobre ``2d0815c``; en ``2a7e964`` eran 73 y 47 (corrección C5 de la auditoría: el texto decía «73 y 45»)
      - Ídem
      - Ídem

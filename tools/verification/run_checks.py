@@ -56,6 +56,12 @@ REQUIREMENTS_COMMAND = [
     "tools.requirements.check_requirements_model",
 ]
 COMPLIANCE_COMMAND = [sys.executable, "-m", "tools.governance.check_compliance"]
+WORKSPACE_COMMAND = [
+    sys.executable,
+    "-m",
+    "tools.governance.check_agent_workspace",
+    "--git",
+]
 LINKS_COMMAND = [sys.executable, "-m", "tools.documentation.check_links"]
 DISPOSITION_COMMAND = [
     sys.executable,
@@ -85,13 +91,15 @@ DIAGRAMS_COMMAND = [
 # consistencia documental del modelo de requisitos y la de la matriz de
 # cumplimiento: son verificadores distintos (responsabilidades distintas) que
 # antes estaban en un solo script, y el gate sigue fallando ante los mismos
-# defectos.
+# defectos. Desde la 1.4.3 incluye también los manifiestos e identidades del
+# espacio de trabajo de agentes (.agents/workspace), otra responsabilidad de
+# gobierno del desarrollo con su propio verificador.
 CHECKS: tuple[tuple[str, tuple[list[str], ...]], ...] = (
     ("format", (["ruff", "format", "--check", "."],)),
     ("lint", (["ruff", "check", "."],)),
     ("types", (["mypy"],)),
     ("architecture", (["lint-imports"],)),
-    ("requirements", (REQUIREMENTS_COMMAND, COMPLIANCE_COMMAND)),
+    ("requirements", (REQUIREMENTS_COMMAND, COMPLIANCE_COMMAND, WORKSPACE_COMMAND)),
     # Enlaces, anclas y etiquetas de los documentos y de README.md (separado del
     # verificador de requisitos en la 1.2.1); una fila de disposición por
     # documento (sin --output: solo verifica); ningún informe identificado por

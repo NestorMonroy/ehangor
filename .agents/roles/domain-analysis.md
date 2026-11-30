@@ -35,7 +35,7 @@ clasificación de afirmaciones).
 
 `doc/analysis/` (modelo conceptual, diccionario del dominio, procesos,
 capacidades, modelos de comportamiento); reglas de negocio de tipo hecho;
-casos de uso; `doc/architecture/00-vocabulary.rst`.
+casos de uso; `doc/architecture/design-vocabulary.rst`.
 
 ## 7. Operaciones permitidas
 

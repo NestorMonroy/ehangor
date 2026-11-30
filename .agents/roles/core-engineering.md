@@ -9,7 +9,7 @@
   pruebas y código con TDD.
 
 **Por qué no «Backend».** En el
-[vocabulario](../../doc/architecture/00-vocabulary.rst) «backend» ya designa el
+[vocabulario](../../doc/architecture/design-vocabulary.rst) «backend» ya designa el
 backend de un runtime de inferencia (CPU, GPU…), y el término sugiere un
 servidor. ADR-0032 rechaza por ahora el cliente-servidor y fija un motor
 (`ehangor`) con contratos independientes de la interfaz. El nombre del rol no

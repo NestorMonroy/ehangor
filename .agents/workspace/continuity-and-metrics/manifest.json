@@ -55,6 +55,18 @@
       "sha256": "2c59627473b3114fac4d8f732f13a78bb941ace097ba25b366da787af9963100",
       "disposition": "PRESERVED_AS_EVIDENCE",
       "authority": "doc/project-management/continuity-plan.rst, §16.3"
+    },
+    {
+      "path": "findings/continuity-and-metrics.md",
+      "role": "finding",
+      "sha256": "a3979f4e35859da3ac2285f15ac520737eb2120aeef595e5496c139acee18ab2",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/proposals.md",
+      "role": "finding",
+      "sha256": "30e441d3ff3c4b6fc5d3591a2e0eaf59b457ada0c3189d02aac980e3060aa9ce",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     }
   ],
   "evidence": [
@@ -78,7 +90,7 @@
     }
   ],
   "reproduction": [
-    "python3 -I .agents/workspace/continuity-and-metrics/scripts/measure-execution-metrics.py --repo . --base 5d15513 --rev <sha> --python .venv/bin/python --output <salida.json> [--run-gates]"
+    "scripts/measure-execution-metrics.py"
   ],
   "limitations": [
     "37adc62 es una candidata provisional: la rama de trabajo avanzó después (97b50c5); las métricas de cierre se recalculan con el mismo guion",
@@ -92,9 +104,13 @@
     "doc/project-management/continuity-plan.rst"
   ],
   "integration": {
-    "state": "PENDING_INTEGRATION",
-    "commit": null
+    "state": "INTEGRATED",
+    "commit": "c11ca41",
+    "branch": "ws/continuity-and-metrics"
   },
   "recovery": "Leer assignment.md, findings/continuity-and-metrics.md (Frontera) y git log 37adc62..ws/continuity-and-metrics",
-  "disposition": "PENDING_INTEGRATION"
+  "disposition": "PENDING_INTEGRATION",
+  "reproduction_commands": [
+    "python3 -I .agents/workspace/continuity-and-metrics/scripts/measure-execution-metrics.py --repo . --base 5d15513 --rev <sha> --python .venv/bin/python --output <salida.json> [--run-gates]"
+  ]
 }

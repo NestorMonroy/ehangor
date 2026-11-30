@@ -261,6 +261,12 @@
       "disposition": "PENDING_INTEGRATION",
       "authority": "doc/project-management/execution-register.rst",
       "note": "Auditoría de 97b50c5 (RUN-1.4.3), integrada en 8dd4824; disposición de sus hallazgos pendiente (§200)"
+    },
+    {
+      "path": "findings/audit-preservation-97b50c5.md",
+      "role": "finding",
+      "sha256": "0e5325df7f8d9465450415c5a6b22519763bad6310c1a54d9c8758ed0d88ee6d",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     }
   ],
   "not_preserved": [

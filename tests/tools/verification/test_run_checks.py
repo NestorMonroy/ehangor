@@ -129,14 +129,16 @@ def test_a_gate_stops_at_its_first_failing_verifier(tmp_path: Path) -> None:
     assert gates["not_run"] == ["next"]
 
 
-def test_the_requirements_gate_runs_the_requirements_and_compliance_verifiers() -> None:
+def test_the_requirements_gate_runs_requirements_compliance_and_workspace() -> None:
     gates = dict(run_checks.CHECKS)
 
     assert len(run_checks.CHECKS) == 7
     assert [command[-1] for command in gates["requirements"]] == [
         "tools.requirements.check_requirements_model",
         "tools.governance.check_compliance",
+        "--git",
     ]
+    assert gates["requirements"][2] == run_checks.WORKSPACE_COMMAND
     names = [command[-1] for commands in gates.values() for command in commands]
     assert names.count("tools.governance.check_compliance") == 1
 
