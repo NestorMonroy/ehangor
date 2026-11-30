@@ -33,6 +33,8 @@ Conservar el arnés propio y los registros de los experimentos aislados (lector 
 | `results/host-build/build-host-x86_64/build.ninja` | build-configuration | `5bc923872350…` | sin hash registrado |
 | `results/host-build/build-host-x86_64/compile_commands.json` | build-configuration | `bd439ca2cce2…` | sin hash registrado |
 | `results/host-build/build-arm64-sim/CMakeCache.txt` | build-configuration | `34b5f6f13811…` | sin hash registrado |
+| `results/host-build/build-arm64-sim/compile_commands.json` | build-configuration | `6c75d2950c49…` | sin hash registrado (evidencia de §9) |
+| `results/host-build/build-arm64-sim/build.ninja` | build-configuration | `b5cbe0b0b12e…` | sin hash registrado (evidencia de §9) |
 | `results/host-build/configure.log` | build-configuration | `a30ee281054b…` | sin hash registrado |
 | `results/host-build/configure-host.log` | build-configuration | `77647c31b4c5…` | sin hash registrado |
 | `results/host-build/build-host.log` | build-configuration | `055ac10c95db…` | sin hash registrado |
@@ -70,7 +72,7 @@ SHA-256), aunque no sigan *kebab-case*.
 
 - `/tmp/exp142/smolchat/data` — DISCARDED: GGUF sintéticos regenerables
 - `/tmp/exp142/smolchat/build-host-x86_64` — DISCARDED (salvo `CMakeCache.txt`, `build.ninja` y `compile_commands.json`, conservados en `results/host-build/build-host-x86_64/`): binarios y objetos de código de terceros, reconstruibles
-- `/tmp/exp142/smolchat/build-arm64-sim` — DISCARDED (salvo `CMakeCache.txt`, conservado en `results/host-build/build-arm64-sim/`): configuración CMake reconstruible; la conclusión sobre -march está en la autoridad
+- `/tmp/exp142/smolchat/build-arm64-sim` — DISCARDED (salvo `CMakeCache.txt`, `compile_commands.json` y `build.ninja`, conservados en `results/host-build/build-arm64-sim/` porque la autoridad §9 los cita como evidencia de la conclusión sobre -march): objetos y CMakeFiles reconstruibles
 - `/tmp/exp142/smolchat/hs_err_13642.log` — DISCARDED: Volcado de la JVM con el entorno del proceso; el fallo está resumido en el registro conservado
 - `/tmp/exp142/smolchat/hs_err_null_14038.log` — DISCARDED: Volcado de la JVM con el entorno del proceso
 - `/tmp/exp142/smolchat/stubs/lib` — DISCARDED: Bibliotecas vacías (sin símbolos dinámicos definidos) para enlazar sin Android; reconstruibles

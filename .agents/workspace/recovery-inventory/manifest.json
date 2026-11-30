@@ -50,7 +50,7 @@
   "artifacts": [
     {
       "path": "inventory.tsv",
-      "sha256": "c6b84f3622ea4a99f0022acf1ddf7b107e9c3b7a9cfbfd9c4e0abe8e8538f40c",
+      "sha256": "9063c01debba6c2235248d3fc23a0ed90e29354daf78cfcab729d2dc692681ba",
       "kind": "result",
       "disposition": "PRESERVED_AS_EVIDENCE",
       "note": "sha256 actualizado por workspace-integrity: c250cf2 cambió el archivo sin actualizar el manifiesto (antes 9366fef22be28267f4ae1b848a9bdb4e841f3ff3520a621e8d3639392684c922)"

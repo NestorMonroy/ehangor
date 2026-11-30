@@ -207,6 +207,28 @@
       "verification": "NO_REGISTERED_HASH",
       "disposition": "PRESERVED_AS_EVIDENCE",
       "note": "Copia sin modificar; contiene rutas absolutas de la VM de la 1.4.2 (/tmp/exp142/..., /usr/lib/jvm/...); sin credenciales (búsqueda de patrones, preservation-corrections)"
+    },
+    {
+      "path": "results/host-build/build-arm64-sim/compile_commands.json",
+      "role": "build-configuration",
+      "origin": "/tmp/exp142/smolchat/build-arm64-sim/compile_commands.json",
+      "sha256": "6c75d2950c49b225176787c18aead178a43b21d0475163d6abb1ab17c48af055",
+      "size_bytes": 166611,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "note": "Evidencia citada por smolchat-android-analysis.rst §9 (-march solo en los siete objetivos smollm_v8*); copia sin modificar; rutas absolutas de la VM; sin credenciales (preservation-corrections, AP-06)"
+    },
+    {
+      "path": "results/host-build/build-arm64-sim/build.ninja",
+      "role": "build-configuration",
+      "origin": "/tmp/exp142/smolchat/build-arm64-sim/build.ninja",
+      "sha256": "b5cbe0b0b12eff79e4637649b9c5518553433b824a048a576df7662198fb3ee0",
+      "size_bytes": 312491,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "note": "Orden de enlace de las variantes citada en §9 (LINK_LIBRARIES); copia sin modificar; rutas absolutas de la VM; sin credenciales (preservation-corrections, AP-06)"
     }
   ],
   "not_preserved": [
@@ -231,8 +253,8 @@
     {
       "origin": "/tmp/exp142/smolchat/build-arm64-sim",
       "disposition": "DISCARDED",
-      "destination": "doc/knowledge-base/research/smolchat-android-analysis.rst §9",
-      "justification": "Configuración CMake reconstruible; la conclusión sobre -march está en la autoridad; CMakeCache.txt conservado en results/host-build/build-arm64-sim/ (preservation-corrections, AP-01)",
+      "destination": "results/host-build/build-arm64-sim",
+      "justification": "Objetos y CMakeFiles reconstruibles; CMakeCache.txt, compile_commands.json y build.ninja (evidencia citada en la autoridad §9) conservados en results/host-build/build-arm64-sim/ (preservation-corrections, AP-01, AP-06)",
       "verification": "-",
       "files": 55,
       "size_bytes": 903707
