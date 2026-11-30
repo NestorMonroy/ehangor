@@ -1855,7 +1855,7 @@ Archivos: **308**.
      - Datos de una tabla generada
      - CSV
      - No declarado en la cabecera
-     - ``tools/documentation/document_disposition.py``
+     - ``.agents/context/common.md``, ``tools/documentation/document_disposition.py``
      - 0
      - 0
      - ``MOVE``
@@ -2485,7 +2485,7 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - No declarado en la cabecera
-     - —
+     - ``.agents/context/common.md``
      - 13
      - 10
      - ``MOVE``
@@ -2499,7 +2499,7 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - Establecido en la instrucción ehangor 1.2.1 (§6, §26 a §33), 2026-11-28.
-     - —
+     - ``.agents/README.md``
      - 4
      - 3
      - ``MOVE``
@@ -2583,7 +2583,7 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - Autoridad persistente desde la instrucción ehangor 1.2.1 (§34 a §41, §112, §113 y §117), 2026-11-28. Sustituye a los informes por instrucción retirados.
-     - —
+     - ``.agents/context/common.md``
      - 10
      - 12
      - ``MOVE``
@@ -2597,7 +2597,7 @@ Archivos: **308**.
      - Canónica
      - reStructuredText
      - Vigente
-     - —
+     - ``.agents/README.md``
      - 13
      - 5
      - ``MOVE``
