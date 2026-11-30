@@ -639,7 +639,7 @@ Archivos: **306**.
      - Nuevo en la instrucción ehangor 1.0.0 (§42)
      - —
      - 21
-     - 10
+     - 12
      - ``MOVE``
      - ``doc/analysis/domain-model.rst``
      - ``CONVERTED``
@@ -2206,7 +2206,7 @@ Archivos: **306**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.2 (§52–§54, §75–§80, §147): análisis estático del 2026-11-29, sin ejecución
      - —
-     - 7
+     - 8
      - 5
      - ``PRESERVE``
      - ``doc/knowledge-base/research/linked-device-execution-analysis.rst``
@@ -2248,7 +2248,7 @@ Archivos: **306**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.2 (Parte V, §22–§31, §41, §56): análisis estático del 2026-11-29, sin ejecución
      - —
-     - 8
+     - 9
      - 0
      - ``PRESERVE``
      - ``doc/knowledge-base/research/model-residency-and-memory-analysis.rst``
@@ -2360,7 +2360,7 @@ Archivos: **306**.
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.4.2 (Parte VII §37–§43, Parte XV §81–§82, Parte XIX §100–§105): investigación; todo lo propuesto es candidato
      - —
-     - 7
+     - 8
      - 5
      - ``PRESERVE``
      - ``doc/knowledge-base/research/speech-processing-analysis.rst``
@@ -3635,7 +3635,7 @@ Archivos: **306**.
      - Establecida en la instrucción ehangor 1.0.0 (§35, §54 a §57)
      - ``tests/tools/requirements/test_rst_fixture_representation.py``
      - 13
-     - 31
+     - 32
      - ``MOVE``
      - ``doc/requirements/traceability.rst``
      - ``CONVERTED``

@@ -1057,7 +1057,7 @@ Esta sección contrasta las aplicaciones de inteligencia artificial de §53 (Poc
      - No hay experimento propio
      - Afirmación del proyecto; no se adopta como dato
    * - Hexagon de Off Grid AI solo acelera ``Q4_0`` y ``Q8_0`` (``README.md:92``)
-     - No se leyó el código de selección de *backend*. **Corregido en la 1.4.2 (de AP a OC):** ``ACCELERABLE_QUANTS = ['Q4_0', 'Q8_0']`` y el comentario de que un K-quant carga pero corre en CPU sin aviso (``src/utils/acceleration.ts:5-18``; :doc:`Off Grid AI, §9 </knowledge-base/research/off-grid-ai-analysis>`, OGP-12)
+     - No se leyó el código de selección de *backend*. **1.4.2 (OC de la política de la aplicación, no del *backend*; QA142-T-10):** ``ACCELERABLE_QUANTS = ['Q4_0', 'Q8_0']`` y el comentario de que un K-quant carga pero corre en CPU sin aviso (``src/utils/acceleration.ts:5-18``; :doc:`Off Grid AI, §9 </knowledge-base/research/off-grid-ai-analysis>`, OGP-12)
      - Afirmación del proyecto, coherente con la documentación de MNN para su propio *backend* Hexagon (§5.3) pero no comprobada. **1.4.2:** verificado en código (elegibilidad); la aceleración efectiva en dispositivo sigue sin medirse. **Corrección QA142-T-10:** lo verificado es la lista de elegibilidad y un comentario de la aplicación (Declarado en código), no el *backend*; en llama.cpp ``0ec4027`` ggml-hexagon ya define tipos K-quant, por lo que la restricción depende de la revisión de llama.cpp de las ``libggml-htp`` incluidas, no determinada
    * - PocketPal AI tiene benchmarks y clasificación de dispositivos
      - Sí, con pruebas existentes (no ejecutadas) para la clasificación

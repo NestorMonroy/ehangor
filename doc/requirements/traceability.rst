@@ -2410,7 +2410,7 @@ La clase se lee del texto del §12.2 («Contraste» y «Corresponde a»); no es 
      - ``DEFERRED`` (sin cambio)
    * - ``E-03``
      - ``EXTENDS_EXISTING``
-     - Un motor de voz de OGAM declara clonación de voz en sus pruebas (hallazgos del agente ``speech``)
+     - Un motor de voz de OGAM declara clonación de voz en sus pruebas (:doc:`procesamiento de voz </knowledge-base/research/speech-processing-analysis>`, §4)
      - La clonación sigue fuera del dominio (visión, §9); la voz por hablante se atiende con voces elegidas o diseñadas
      - Ninguno
      - ``EXTENDS_EXISTING`` (sin cambio)

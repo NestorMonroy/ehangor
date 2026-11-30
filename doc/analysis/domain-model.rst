@@ -993,7 +993,7 @@ Cada propiedad se justifica por la **calidad** (saber con qué se produjo un res
 2.11 Reconciliación funcional y conceptual de la 1.4.2 (§127 a §131)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Revisión diferencial de la instrucción ehangor 1.4.2 (Parte XXIII y faceta funcional del §85 y el §86). No repite el §2.5: recupera los contratos de DC-26 a DC-28 y los descartes de *Workflow* y *Attempt*, y solo los precisa donde hay evidencia nueva o una tensión no registrada. **Ningún concepto cambia de estado, no se añade ningún concepto, relación ni invariante**; se añade la pregunta Q18 (§9). Evidencia nueva: la entidad ``Task`` de SmolChat-Android (``af1ad0a``, inspeccionada en esta asignación, §2.15), la búsqueda de OGAM (``25ed01f``; hallazgos del agente ``retrieval`` de la misma ejecución, destinados a la investigación de búsqueda y recuperación, en integración) y la relectura de las precondiciones y flujos de UC-33 a UC-38.
+Revisión diferencial de la instrucción ehangor 1.4.2 (Parte XXIII y faceta funcional del §85 y el §86). No repite el §2.5: recupera los contratos de DC-26 a DC-28 y los descartes de *Workflow* y *Attempt*, y solo los precisa donde hay evidencia nueva o una tensión no registrada. **Ningún concepto cambia de estado, no se añade ningún concepto, relación ni invariante**; se añade la pregunta Q18 (§9). Evidencia nueva: la entidad ``Task`` de SmolChat-Android (``af1ad0a``, inspeccionada en esta asignación, §2.15), la búsqueda de OGAM (``25ed01f``; :doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`, §3 a §5 y §9) y la relectura de las precondiciones y flujos de UC-33 a UC-38.
 
 .. _analysis-domain-model-212-segmento:
 
@@ -1801,7 +1801,7 @@ Campos del §80 de la 1.4.0. Las relaciones (RC) e invariantes (IN) se detallan 
    * - Evidencia
      - UC-33 (objetivo aceptado); flujos propuestos citados; VBP (``id`` estable de segmento, PT)
      - Flujos propuestos citados; ``G-07``; contraejemplo VBP-08
-     - BR-55 (1), (2); UC-34 A5 (propuesto); hallazgos de inferencia §10.4 (equipos vinculados, NEW_CANDIDATE como necesidad); 1.4.2: hallazgos de ejecución entre dispositivos del agente ``linked-devices`` (OGAM y SmolChat-Android)
+     - BR-55 (1), (2); UC-34 A5 (propuesto); hallazgos de inferencia §10.4 (equipos vinculados, NEW_CANDIDATE como necesidad); 1.4.2: :doc:`ejecución entre dispositivos </knowledge-base/research/linked-device-execution-analysis>`, §2 a §10 (OGAM y SmolChat-Android)
    * - Motivo del estado
      - Solo flujos alternativos propuestos le dan identidad estable
      - Solo flujos propuestos
@@ -2636,7 +2636,7 @@ El texto exacto de Q9 a Q17 se copia de la tabla anterior, que no cambia; Q18 es
    * - Evidencia existente
      - BR-55 (1): el dispositivo y el backend no forman parte de la especificación y se registran en la ejecución; paso 1 de los flujos básicos aceptados; hallazgos de inferencia de la 1.4.1 (§10.4, equipos vinculados)
    * - Evidencia nueva (1.4.2)
-     - Valores del §130 contrastados (§2.14): la importación y las actividades sin inferencia no son destinos. Hallazgos del agente ``linked-devices``: OGAM registra el equipo que ejecuta y el solicitante en la ejecución sincronizada de una tarea (pruebas del submódulo privado, no ejecutables); SmolChat-Android no registra destino ni cliente y sustituye en silencio el modelo pedido en su servidor (contraejemplo)
+     - Valores del §130 contrastados (§2.14): la importación y las actividades sin inferencia no son destinos. Según :doc:`ejecución entre dispositivos </knowledge-base/research/linked-device-execution-analysis>`, §2: OGAM registra el equipo que ejecuta y el solicitante en la ejecución sincronizada de una tarea (pruebas del submódulo privado, no ejecutables); SmolChat-Android no registra destino ni cliente y sustituye en silencio el modelo pedido en su servidor (contraejemplo)
    * - Restricciones
      - Ningún destino obligatorio distinto de esta instalación; SUP-SEC01 (credenciales del proveedor); BR-49 no decide por sí misma local o remoto
    * - Consecuencias
@@ -2675,7 +2675,7 @@ El texto exacto de Q9 a Q17 se copia de la tabla anterior, que no cambia; Q18 es
    * - Evidencia existente
      - BR-46 distingue «disponibilidad de recursos» de la condición que aplaza; BR-15: una admisión denegada no gasta intentos; BR-09 (unidad sin espacio)
    * - Evidencia nueva (1.4.2)
-     - OGAM resuelve la falta de memoria liberando otros modelos o deteniendo la generación en curso, antes de cargar (hallazgos del agente ``ogam-resources``): es admisión técnica; no dice qué estado ve el trabajo
+     - OGAM resuelve la falta de memoria liberando otros modelos o deteniendo la generación en curso, antes de cargar (:doc:`residencia y memoria </knowledge-base/research/model-residency-and-memory-analysis>`, §2 y §7): es admisión técnica; no dice qué estado ve el trabajo
    * - Restricciones
      - IN-10: una condición externa nunca deja un job ``FAILED``; Resource Availability descartado como concepto (§2.5)
    * - Consecuencias

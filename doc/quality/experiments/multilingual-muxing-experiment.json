@@ -186,7 +186,7 @@
   "multi-r2.mkv": "65c7d06bbfa01c5ced41c0d949fd58293986ba50af75e18cbf066011c6cdab55",
   "e8.mkv": "5b850a818cc9589d55e6e739a9dd521a53c26130246ab22d0689c1b03f6da8b2"
  },
- "stability_note": "MKV container SHA-256 differ between runs (e2.mkv 43f19fc4... in the earlier run, 1ea29d34... here) because of muxer metadata; packet hashes are stable and are what shows the absence of re-encoding",
+ "stability_note": "MKV container SHA-256 differ between runs (e2.mkv 1ea29d34... here; 43f19fc4... reported for the earlier run in the multimedia playback analysis, section 14.6, whose log was not retained) because of muxer metadata; packet hashes are stable and are what shows the absence of re-encoding",
  "limitations": [
   "System ffmpeg 6.1.1, not the managed build",
   "Synthetic 5 s clip; timings indicative only",

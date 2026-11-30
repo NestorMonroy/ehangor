@@ -1499,7 +1499,7 @@ Licencias consultadas el 2026-11-29 en la API de Hugging Face (ficha de cada rev
      - ``b36554cf`` (fijada por OGAM)
      - LFM Open License v1.0
      - —
-     - Umbral de ingresos para el uso comercial (agente ``inventory``)
+     - Umbral de ingresos para el uso comercial (:doc:`inventario </knowledge-base/research/reference-inventory>`, licencias por componente)
    * - Alternativas permisivas de contraste
      - ``55c2e61b``, ``fa184c67``, ``5bc4493d``, ``db04f0e6``
      - M2M100 mit; MADLAD-400 apache-2.0; opus-mt-en-es apache-2.0; Pocket TTS cc-by-4.0 (acceso con aceptación)
