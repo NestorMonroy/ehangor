@@ -28,7 +28,8 @@
     "instruction": "1.4.3 (§1–§232)",
     "execution": "RUN-1.4.3",
     "source_text": "Texto de la instrucción 1.4.3 entregado por el Responsable (4512 líneas, 232 apartados con encabezado '## N.')",
-    "date": "2026-11-30"
+    "date": "2026-11-30",
+    "second_phase": "Encargo de cierre del coordinador sobre 3ccdddd (2026-11-30)"
   },
   "references": [],
   "dependencies": [
@@ -42,14 +43,14 @@
       "kind": "finding",
       "disposition": "PENDING_INTEGRATION",
       "authority": "doc/project-management/compliance-matrix.rst",
-      "sha256": "28e32508d67a1aed0ee943531d5dd238a234a51da7a042cbfa4f854a442ef7d1"
+      "sha256": "2b8a5d7c6775d09df9d2b4f559363ea1fd1c30e94572ed1ccbb0238b9463b69e"
     },
     {
       "path": "findings/proposals.md",
       "kind": "finding",
       "disposition": "PENDING_INTEGRATION",
       "authority": "doc/project-management/compliance-matrix.rst; doc/project-management/execution-register.rst; .agents/workspace/README.md",
-      "sha256": "f7d2593488c189147c4860cde7a9b513bf2b8d47e3a4cbe789991fcab0662508"
+      "sha256": "4612af6353ce00dac9e67456797acaeb2c468d1e0a74abb7fb3be6be0d6de14a"
     },
     {
       "path": "findings/integration-line-5d15513-37adc62.tsv",
@@ -100,7 +101,9 @@
     "La línea de integración se midió solo en 5d15513..37adc62, con check_toctree, check_links y document_disposition --check-output, sin Sphinx por commit.",
     "Las conductas sin rastro (§6, §14, §78, §79, §83, §202, §211) quedan NOT_VERIFIED con su indicio.",
     "El registro de la obligación I143-13 lo hace el mismo frente que registra las filas; la auditoría independiente (I143-197) puede revisarlo.",
-    "Los guiones del generador no se conservan (precedente de la 1.4.2)."
+    "Los guiones del generador no se conservan (precedente de la 1.4.2).",
+    "Segunda fase: las filas se recomprobaron sobre 3ccdddd; las que dependen del cierre se completan en el commit de evidencia de cierre. Los veredictos NONCOMPLIANT nuevos (I143-82, I143-202, I143-211b) son propuestas que decide la coordinación.",
+    "check_preserved_subset.py carga verify_preserved.py con importlib y deja __pycache__ en recovery-inventory/scripts si se ejecuta sin PYTHONDONTWRITEBYTECODE=1; ese directorio no se versiona."
   ],
   "target_authorities": [
     "doc/project-management/compliance-matrix.rst"
@@ -108,7 +111,8 @@
   "integration": {
     "state": "INTEGRATED",
     "commit": "8c911f8",
-    "branch": "ws/obligations-reconciliation"
+    "branch": "ws/obligations-reconciliation",
+    "note": "Segunda fase (recomprobación sobre 3ccdddd) en ws/obligations-closing (1620a52 y siguientes), pendiente de integración"
   },
   "recovery": "Leer assignment.md, findings/progress.md (sección «Frontera») y findings/proposals.md; git log de ws/obligations-reconciliation. python3 -I .agents/workspace/obligations-reconciliation/scripts/check_preserved_subset.py desde la raíz.",
   "disposition": "PENDING_INTEGRATION"
