@@ -1233,8 +1233,8 @@ El §6.1 ya recuperó :doc:`ADR-0032 </architecture/decisions/adr-0032-reusable-
      - ¿Compartible entre plataformas?
      - Evidencia
    * - Código fuente del motor (C/C++)
-     - Sí: llama.cpp compila en las cinco (cada referencia lo integra en su cadena)
-     - SmolChat, llama.rn, VoiceBlueprintPro (Inspeccionado)
+     - Sí en Android e iOS: cada referencia lo integra en su cadena (Inspeccionado: SmolChat, llama.rn); en Windows por VoiceBlueprintPro (Inspeccionado). Linux y macOS: **no verificado** en las referencias; Declarado por llama.cpp (``docs/build.md``, líneas 108 y 156, en ``0ec4027``); VoiceBlueprintPro declara macOS y Linux «no mantenidos» y Off Grid AI Desktop fija binarios precompilados de llama.cpp ``b12810`` para Linux y Windows (``resources/engine-pins.json``), sin compilarlos. Única ejecución propia: llama.cpp ``918fe46`` compilado y ejecutado en Linux x86_64 (Ubuntu 24.04) en la campaña de Qwen3-ASR (:doc:`voz </knowledge-base/research/speech-processing-analysis>`, §11.8; ``qwen3-asr-cpu-transcription.json``), que no es una referencia ni una cadena de producto. macOS: sin evidencia propia. *Corregido por QA142-S-03;* antes: «Sí: llama.cpp compila en las cinco (cada referencia lo integra en su cadena)»
+     - SmolChat, llama.rn, VoiceBlueprintPro (Inspeccionado); :doc:`VoiceBlueprintPro </knowledge-base/research/voiceblueprintpro-analysis>`, §1 y §2 (plataformas); :doc:`Off Grid AI, §4 </knowledge-base/research/off-grid-ai-analysis>` (*pins* del escritorio, Declarado)
    * - Código de producto (lógica y contratos)
      - Sí, en el mismo lenguaje o detrás de un contrato: TypeScript en OGAM, Python en Electron Cash, especificación común en VoiceBlueprintPro
      - §3, §7; ``@offgrid/*`` (Inspeccionado)
