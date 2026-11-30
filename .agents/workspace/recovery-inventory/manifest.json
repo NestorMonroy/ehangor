@@ -50,7 +50,7 @@
   "artifacts": [
     {
       "path": "inventory.tsv",
-      "sha256": "b43201859a7210b8a89048e42279973ec3a1650045ab941422a78804649a18ae",
+      "sha256": "e5a435f88a6e1d8124e182653cd87e406988d2d950140b0b8a6b13bd55f0d815",
       "kind": "result",
       "disposition": "PRESERVED_AS_EVIDENCE",
       "note": "sha256 actualizado por workspace-integrity: c250cf2 cambió el archivo sin actualizar el manifiesto (antes 9366fef22be28267f4ae1b848a9bdb4e841f3ff3520a621e8d3639392684c922)"
@@ -251,6 +251,95 @@
       "origin": "/tmp/kr2-work/update_activities.py",
       "note": "Copia ejecutada de la segunda pasada (c093e1a), sin reformatear; build_inventory.py es el nombre ejecutado de replace_deferred_rows.py (iguales salvo espacios y el nombre en «Uso»); añadida por preservation-corrections (AP-02)",
       "size_bytes": 17018
+    },
+    {
+      "path": "scripts/first-pass/registered.tsv",
+      "sha256": "a69425c313bee0d52478ffdc64395757eef692ffe409f984b3c8679554d8aacc",
+      "kind": "configuration",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "authority": "doc/project-management/agent-coordination.rst",
+      "origin": "/tmp/recovery-tools/registered.tsv",
+      "note": "Entrada o salida intermedia de build.py de la primera pasada (TOOLS/registered.tsv), copia sin modificar; añadida por preservation-corrections (AP-02, AP-09)",
+      "size_bytes": 12451
+    },
+    {
+      "path": "scripts/first-pass/plan.tsv",
+      "sha256": "07fafb5b3ba9eeb6773f064af2d7c3410bce504e900fe978a49bf616f7d86a61",
+      "kind": "configuration",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "authority": "doc/project-management/agent-coordination.rst",
+      "origin": "/tmp/recovery-tools/plan.tsv",
+      "note": "Entrada o salida intermedia de build.py de la primera pasada (TOOLS/plan.tsv), copia sin modificar; añadida por preservation-corrections (AP-02, AP-09)",
+      "size_bytes": 13258
+    },
+    {
+      "path": "scripts/first-pass/not_preserved.tsv",
+      "sha256": "c12e1c4262b372c7a5784cc950551476f2f1571b3b1f02c4261d3e6c56714cbf",
+      "kind": "configuration",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "authority": "doc/project-management/agent-coordination.rst",
+      "origin": "/tmp/recovery-tools/not_preserved.tsv",
+      "note": "Entrada o salida intermedia de build.py de la primera pasada (TOOLS/not_preserved.tsv), copia sin modificar; añadida por preservation-corrections (AP-02, AP-09)",
+      "size_bytes": 18287
+    },
+    {
+      "path": "scripts/first-pass/ident.json",
+      "sha256": "52b9f2ae062d70cda3bfb77a82a9507fd9aae8bf6b98514fdd9dae93265aa9b5",
+      "kind": "configuration",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "authority": "doc/project-management/agent-coordination.rst",
+      "origin": "/tmp/recovery-tools/ident.json",
+      "note": "Entrada o salida intermedia de build.py de la primera pasada (TOOLS/ident.json), copia sin modificar; añadida por preservation-corrections (AP-02, AP-09)",
+      "size_bytes": 1078
+    },
+    {
+      "path": "scripts/first-pass/verif.json",
+      "sha256": "08e3d3e7cfc89d01e1a9e1c013983340425bbd4593de8596a3d70372cc11f75f",
+      "kind": "result",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "authority": "doc/project-management/agent-coordination.rst",
+      "origin": "/tmp/recovery-tools/verif.json",
+      "note": "Entrada o salida intermedia de build.py de la primera pasada (TOOLS/verif.json), copia sin modificar; añadida por preservation-corrections (AP-02, AP-09)",
+      "size_bytes": 4868
+    },
+    {
+      "path": "scripts/first-pass/reg-hashes",
+      "sha256": "a8a8bb513cbf03939b96ac7039813ca51b79f560e52d346dff9e97eb87d37ed4",
+      "kind": "result",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "authority": "doc/project-management/agent-coordination.rst",
+      "origin": "/tmp/recovery-tools/reg-hashes",
+      "note": "Entrada o salida intermedia de build.py de la primera pasada (TOOLS/reg-hashes), copia sin modificar; añadida por preservation-corrections (AP-02, AP-09)",
+      "size_bytes": 4680
+    },
+    {
+      "path": "scripts/first-pass/ruff-tmp.toml",
+      "sha256": "474cc5599fb5f370163f98312ea552f5c97afac7a838030858c0d02e0cbd17dd",
+      "kind": "configuration",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "authority": "doc/project-management/agent-coordination.rst",
+      "origin": "/tmp/recovery-tools/ruff-tmp.toml",
+      "note": "Configuración de ruff usada en la primera pasada; añadida por preservation-corrections (AP-09)",
+      "size_bytes": 190
+    },
+    {
+      "path": "scripts/second-pass/peek.sh",
+      "sha256": "7d8dd653d8292396d1049f0395036e1aecfc879e6e540b6d636a48b0ad7a1de6",
+      "kind": "script",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "authority": "doc/project-management/agent-coordination.rst",
+      "origin": "/tmp/kr2-work/peek.sh",
+      "note": "Inspección de cabeceras de archivos no versionados (nivel «Inspeccionado» de la segunda pasada); añadido por preservation-corrections (AP-09)",
+      "size_bytes": 391
+    },
+    {
+      "path": "group-members.tsv.gz",
+      "sha256": "0d4641b0d605c8b71978b0c5e3583b57e0bc392d37624b0ba43c946e2d421e29",
+      "kind": "result",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "authority": "doc/project-management/agent-coordination.rst",
+      "note": "Miembros archivo por archivo de 205 filas de grupo o patrón de inventory.tsv (y 19 remitidos a su fila propia) (73 926 archivos). Columnas: inventory_line, group, disposition, path, size, sha256 (solo INTEGRATED/SUPERSEDED y miembros no descartados; «-» en DISCARDED), source. Fuente: classified2.tsv de la segunda pasada o listado de /tmp del 2026-11-30. Generado por preservation-corrections/scripts (AP-05); gzip -9 -n",
+      "size_bytes": 1245453
     }
   ],
   "evidence": [

@@ -143,7 +143,89 @@ para autoridades del coordinador, en `findings/proposals.md`.
   de los dos TSV existen (bucle `[ -e ]`: 0 ausentes).
 - **Disposición:** CORRECTED.
 
+## AP-05 — miembros de las filas de grupo
+
+- **Premisa comprobada, con corrección de cifra.** `inventory.tsv` tiene 180
+  filas `<dir>: <n> archivos` de la segunda pasada (la auditoría cita 123; mi
+  recuento por identidad `^.+: \d+ archivos$`), 7 filas de directorio de la
+  primera pasada con origen `/tmp/X (…)` (323, 364, 375, 414, 431, 461, 462) y
+  6 con patrones (`*.diff`, `*.log`…: 292, 328, 331, 332, 423, 472). Ningún
+  archivo del repositorio listaba sus miembros.
+- **Fuente de los miembros.** `/tmp/kr2-work/classified2.tsv` (70 189 filas,
+  SHA-256 por archivo, idéntico a `classified.tsv`) es la clasificación de la
+  que `build_inventory.py` derivó los grupos. `scripts/group_members_second_pass.py`
+  reproduce la clave de agrupación de `build_inventory.py:31-34` y asigna las
+  180 filas (recuento igual en las 180; 0 sin asignar). Muestra aleatoria de
+  400 miembros (semilla 143205) contra `/tmp` actual: 400/400 iguales en
+  tamaño y SHA-256. Ejecutado.
+- **Cambio.** `recovery-inventory/group-members.tsv.gz` (1 245 453 B,
+  `gzip -9 -n`): 73 926 miembros de 205 filas de grupo (180 + 7 + 6 + 12 filas de
+  grupo nuevas de AP-09); 19 archivos de los listados se remiten a su fila
+  propia. Columnas `inventory_line, group, disposition, path,
+  size, sha256, source`. Generado con `scripts/untracked_rows.py`,
+  `scripts/group_members_second_pass.py` y `scripts/group_members.py` (pasan
+  `ruff check` y `ruff format --check`; los reescribí para ruff y comprobé que
+  sus salidas son idénticas byte a byte a las de los borradores ejecutados:
+  `ae35f333…` para el TSV sin comprimir, `0d4641b0…` para el `.gz`).
+- **Volumen y decisión.** Son decenas de miles: SHA-256 solo para los 11 029
+  miembros no descartados (la disposición `INTEGRATED`/`SUPERSEDED` se apoya
+  en el contenido y puede recomprobarse contra la historia); para los
+  `DISCARDED` (58 743 de la segunda pasada, en su mayoría terceros,
+  construcciones y entornos) solo ruta y tamaño. Sin comprimir serían 11 MB;
+  con todos los SHA-256, 3,5 MB comprimidos.
+- **Límites.** En las 7 filas de directorio de la primera pasada la
+  pertenencia es por directorio (**inferencia**; los archivos con fila propia
+  se marcan con ella: 19). La fila 463 (objetos `.git` de `ref141`/`ref142`)
+  no se lista. Los listados de la primera pasada y de AP-09 reflejan `/tmp` el
+  2026-11-30, no el momento de la clasificación.
+- **Muestra de la auditoría.** Los 8 archivos «sin fila asignable» quedan
+  cubiertos: 5 de `thyrox-eval-scratch/pcr/` y los de `ctx141/html-c`,
+  `ctx140/ffmpeg-html` por el archivo de miembros (7 169 rutas de
+  `thyrox-eval-scratch/pcr/`; fila 292); `m2v-harness/target/` y
+  `recovery-tools/repro/mux/e3.mkv` por filas nuevas (AP-09).
+- **Disposición:** CORRECTED.
+
+## AP-09 — elementos de /tmp sin fila
+
+- **Comprobado.** Sin fila en `inventory.tsv`: `/tmp/ref141/clone-playback.log`,
+  `/tmp/recovery-tools` (588 archivos), `/tmp/kr2-work` (567), `/tmp/sh-png`
+  (8), `/tmp/sh-proto-test` (21) y, además (no señalado por la auditoría salvo
+  un archivo de la muestra), `/tmp/exp142/experiments/m2v-harness/target`
+  (696 archivos; solo el binario tenía fila, 402).
+- **Corrección de la auditoría.** «sus 4 `.puml` son blobs» vale para
+  `sh-png` (blobs de `d0f032b`); los 10 `.puml` de `sh-proto-test` **no** son
+  blobs: son pruebas de sintaxis de PlantUML Salt de 3–20 líneas («title
+  Prueba», «Bob -> Alice : hi»). Ejecutado (`git hash-object`, lectura).
+- **Hecho nuevo.** `clone-playback.log` registra tres `sparse-checkout set`
+  fallidos («is not a directory») para vlc, FFmpeg y xbmc; los clones tienen
+  hoy conjuntos distintos (`git sparse-checkout list`: p. ej. vlc incluye
+  `/modules/video_output/` y FFmpeg `/libavutil/hwcontext.h`, que la orden
+  registrada no tenía),
+  así que se repitieron con otra orden no registrada (**inferencia**). Las
+  fichas del inventario de referencias describen el estado final.
+- **Cambio.** Copias: `reference-inventory/results/clone-playback.log`;
+  `recovery-inventory/scripts/first-pass/` además de los guiones de AP-02:
+  `registered.tsv`, `plan.tsv`, `not_preserved.tsv`, `ident.json`,
+  `verif.json`, `reg-hashes` (entradas y salidas de `build.py`, que las lee
+  de su directorio: `build.py:23,73,92,188-189`) y `ruff-tmp.toml`;
+  `scripts/second-pass/peek.sh`. Sin credenciales (búsqueda de patrones; las
+  coincidencias son «tokenizer»). 33 filas nuevas al final de `inventory.tsv`
+  (1196–1228): 21 de artefactos conservados y 12 de grupo con disposición
+  (`repro/` DISCARDED; `disc/` DISCARDED: copia del repositorio para la prueba
+  discriminante, 498/501 blobs y 3 mutantes de una línea; `rows/`
+  SUPERSEDED; corpus DISCARDED; datos intermedios de la segunda pasada
+  SUPERSEDED; borradores SUPERSEDED; `il/` DISCARDED, 516/521 blobs y 5
+  `.pyc`; `sh-png` 4 `.puml` INTEGRATED y 4 PNG DISCARDED; `sh-proto-test`
+  DISCARDED; `target/` DISCARDED). `model2vec-batch-order/manifest.json`:
+  entrada `not_preserved` para `target/`.
+- **Sobre `classified2.tsv` (20 MB).** No se conserva: su contenido útil
+  queda en `second-pass-classification.tsv` (población propia) y en
+  `group-members.tsv.gz` (grupos); se pierde el SHA-256 de los miembros
+  `DISCARDED` (decisión de AP-05).
+- **Disposición:** CORRECTED.
+
 ## Frontera
 
-- Hecho: AP-01, AP-02, AP-03, AP-04.
-- Pendiente: AP-05 a AP-11, P4, P7–P10, verificaciones finales.
+- Hecho: AP-01 a AP-05, AP-09.
+- Pendiente: AP-06, AP-07, AP-08, AP-10, AP-11, P4, P7–P10, verificaciones
+  finales.

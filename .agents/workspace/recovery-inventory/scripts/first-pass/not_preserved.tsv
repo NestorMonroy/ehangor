@@ -1,0 +1,93 @@
+asr-cpu-comparison	/tmp/exp142/speech/runs/raw-campaign.json	SUPERSEDED	results/raw-merged.json	Contenido en raw-merged.json: 23/23 combinaciones idénticas y cabecera igual	Ejecutado (comparación JSON)
+asr-cpu-comparison	/tmp/exp142/speech/runs/raw-extra.json	SUPERSEDED	results/raw-merged.json	Contenido en raw-merged.json: 1/1 combinación idéntica; solo difiere date_utc (2026-11-29T22:29:27+00:00, registrado en el manifiesto)	Ejecutado (comparación JSON)
+asr-cpu-comparison	/tmp/exp142/speech/out/asr-cpu-comparison.json	INTEGRATED	doc/quality/experiments/asr-cpu-comparison.json	Idéntico byte a byte a la evidencia publicada; no se duplica (§30)	Ejecutado (cmp)
+asr-cpu-comparison	/tmp/exp142/speech/audio	DISCARDED	references (corpus MLS, LibriSpeech)	Audio de corpus de terceros (CC BY 4.0); se reconstruye con los guiones de preparación y el parquet por revisión; SHA-256 del flujo registrado y coincidente	Ejecutado (SHA-256 de mls-es-test-4spk-83s.wav y mls-es-test-2spk-long.wav coinciden con corpora.*.sha256)
+asr-cpu-comparison	/tmp/exp142/speech/models	DISCARDED	JSON publicado (provenance.models, runs[].model_files)	Pesos de modelos de terceros; URL con revisión y SHA-256 por archivo en la evidencia publicada	Inspeccionado (silero_vad.onnx coincide con a35ebf52…)
+asr-cpu-comparison	/tmp/exp142/speech/wheels	DISCARDED	JSON publicado (provenance.runtimes)	Ruedas de terceros con SHA-256 registrado	Inspeccionado
+asr-cpu-comparison	/tmp/exp142/speech/venv	DISCARDED	-	Entorno virtual reconstruible	-
+asr-cpu-comparison	/tmp/exp142/speech/rows.csv	INTEGRATED	doc/engineering/document-disposition.csv	Filas propuestas idénticas en la autoridad	Ejecutado (comparación CSV)
+asr-cpu-comparison	/tmp/obl142/speech-rows.csv	INTEGRATED	doc/engineering/document-disposition.csv	Filas propuestas idénticas en la autoridad	Ejecutado (comparación CSV)
+asr-cpu-comparison	/tmp/exp142/speech/proposed-disposition.csv	SUPERSEDED	doc/engineering/document-disposition.csv	Copia de la CSV de disposición con las filas propuestas, ya integradas	Ejecutado (filas propias idénticas)
+asr-cpu-comparison	/tmp/exp142/speech/proposed-index.diff	SUPERSEDED	doc/knowledge-base/index.rst	Propuesta de índice; el documento figura en el índice	Inspeccionado (index.rst:73)
+asr-cpu-comparison	/tmp/ref141/qual-exp/whisper-build/bin/whisper-cli	DISCARDED	JSON publicado (provenance.runtimes.whisper.cpp)	Compilación reconstruible; SHA-256 registrado coincide (e0b71515…)	Ejecutado (SHA-256)
+qwen3-asr-transcription	/tmp/exp142/experiments/out/qwen3-asr-cpu-transcription.json	INTEGRATED	doc/quality/experiments/qwen3-asr-cpu-transcription.json	Idéntico byte a byte a la evidencia publicada	Ejecutado (cmp)
+qwen3-asr-transcription	/tmp/exp142/experiments/src/llama.cpp	DISCARDED	JSON publicado (provenance.runtime)	Clon de terceros y compilación reconstruible; SHA-256 de llama-server y llama-mtmd-cli coinciden con los registrados	Ejecutado (SHA-256)
+qwen3-asr-transcription	/tmp/exp142/experiments/models	DISCARDED	JSON publicado (provenance.model)	Pesos borrados tras la ejecución (solo quedan README.md y src_sha.txt); URL, revisión y SHA-256 registrados	Inspeccionado
+qwen3-asr-transcription	/tmp/exp142/experiments/audio/es-long-vad	DISCARDED	scripts/vad_segment.py	Segmentos derivados del corpus MLS; regenerables	-
+qwen3-asr-transcription	/tmp/exp142/experiments/proposals/rows.csv	INTEGRATED	doc/engineering/document-disposition.csv	Filas idénticas en la autoridad	Ejecutado (comparación CSV)
+qwen3-asr-transcription	/tmp/exp142/experiments/proposals/run-checks.log	DISCARDED	-	Salida de gates de un árbol de trabajo; los cierres están en closure-1-4-2-checks.json	-
+model2vec-batch-order	/tmp/exp142/experiments/out/model2vec-batch-order.json	INTEGRATED	doc/quality/experiments/model2vec-batch-order.json	Idéntico byte a byte a la evidencia publicada	Ejecutado (cmp)
+model2vec-batch-order	/tmp/exp142/experiments/m2v-harness/target/release/m2v-batch-order-harness	DISCARDED	JSON publicado (harness.binary_sha256)	Compilación reconstruible; SHA-256 registrado coincide (f49ee433…)	Ejecutado (SHA-256)
+model2vec-batch-order	/tmp/exp142/experiments/m2v-model	DISCARDED	JSON publicado (model)	Archivos del modelo de terceros (pesos ya borrados); tokenizer.json coincide con e67e803f…	Ejecutado (SHA-256)
+multilingual-muxing	/tmp/exp142/playback/data	DISCARDED	scripts/run.sh	Medios y subtítulos sintéticos generados por run.sh; SHA-256 registrados en el JSON publicado	Ejecutado (reproducción: 11/19 coinciden; los 8 MKV difieren por metadatos del multiplexor, hashes de paquetes iguales)
+multilingual-muxing	/tmp/ctx142/findings/product-platform-experiment.log	SUPERSEDED	results/extended-run/experiment.log	Copia idéntica del registro conservado	Ejecutado (cmp)
+multilingual-muxing	/tmp/ctx141/findings/playback-experiment.log	SUPERSEDED	results/baseline-run/experiment.log	Copia idéntica del registro conservado	Ejecutado (cmp)
+multilingual-muxing	/tmp/exp141-playback (medios)	DISCARDED	doc/knowledge-base/research/multimedia-playback-analysis.rst §6	Medios sintéticos (lavfi) regenerables con las órdenes del §6	-
+multilingual-muxing	registro de una ejecución anterior de la 1.4.2 (e2.mkv 43f19fc4…)	NOT_RECOVERED	doc/quality/experiments/multilingual-muxing-experiment.json (stability_note)	La evidencia publicada declara que su registro no se conservó; no se localizó en /tmp	Inspeccionado
+whisper-cpp-cpu-transcription	/tmp/ref141/qual-exp/audio	DISCARDED	references (LibriSpeech vía edge-llm-bench)	Audio de terceros (CC BY 4.0); los 10 WAV y el flujo concatenado coinciden con los SHA-256 registrados	Ejecutado (SHA-256)
+whisper-cpp-cpu-transcription	/tmp/ref141/qual-exp/models	DISCARDED	JSON publicado (provenance.models)	Pesos de terceros con URL, revisión y SHA-256	-
+whisper-cpp-cpu-transcription	/tmp/ref141/qual-exp/whisper-src	DISCARDED	JSON publicado (provenance.runtime)	Clon de terceros en la revisión registrada	-
+whisper-cpp-cpu-transcription	/tmp/ref141/qual-exp/whisper-build	DISCARDED	JSON publicado (provenance.runtime)	Compilación reconstruible; binario coincide con e0b71515…	Ejecutado (SHA-256)
+whisper-cpp-cpu-transcription	/tmp/ref141/qual-exp/final.csv	SUPERSEDED	doc/engineering/document-disposition.csv	Copia de la CSV de disposición de ese momento	Inspeccionado (cabecera)
+whisper-cpp-cpu-transcription	/tmp/ref141/qual-exp/run_checks.log	DISCARDED	doc/quality/experiments/closure-1-4-1-checks.json	Salida de gates de un árbol de trabajo	-
+inference-qualification-research	/tmp/exp142/qualification/cards	DISCARDED	doc/knowledge-base/research/inference-qualification-analysis.rst §18	Copias de fichas de terceros; licencias y revisiones integradas en la autoridad; prefijos SHA-256 en results/dataset-card-hashes.txt	Inspeccionado
+inference-qualification-research	/tmp/exp142/qualification/pages	DISCARDED	doc/knowledge-base/research/inference-qualification-analysis.rst §18	Copias de páginas de terceros	Inspeccionado
+inference-qualification-research	/tmp/exp142/qualification/ext1.rst	INTEGRATED	doc/knowledge-base/research/inference-qualification-analysis.rst	Borrador: 250/250 líneas presentes literalmente en la autoridad	Ejecutado (contención de líneas)
+inference-qualification-research	/tmp/exp142/qualification/ext2.rst	INTEGRATED	doc/knowledge-base/research/inference-qualification-analysis.rst	Borrador: 396/396 líneas presentes literalmente	Ejecutado (contención de líneas)
+inference-qualification-research	/tmp/exp142/qualification/ext3.rst	INTEGRATED	doc/knowledge-base/research/inference-qualification-analysis.rst	Borrador: 255/257 líneas presentes literalmente; 2 no encontradas literalmente	Ejecutado (contención de líneas)
+inference-qualification-research	/tmp/exp142/qualification/sect.py	DISCARDED	-	Utilidad de lectura de secciones de fichas; sin valor de reproducción	Inspeccionado
+inference-qualification-research	/tmp/exp142/qualification/speech_update.py	DISCARDED	doc/knowledge-base/research/inference-qualification-analysis.rst	Edición puntual de la autoridad; su resultado está en ella	Inspeccionado
+smolchat-android-research	/tmp/exp142/smolchat/data	DISCARDED	scripts/make_gguf.py	GGUF sintéticos regenerables	-
+smolchat-android-research	/tmp/exp142/smolchat/build-host-x86_64	DISCARDED	-	Compilación de código de terceros, reconstruible	-
+smolchat-android-research	/tmp/exp142/smolchat/build-arm64-sim	DISCARDED	doc/knowledge-base/research/smolchat-android-analysis.rst §9	Configuración CMake reconstruible; la conclusión sobre -march está en la autoridad	-
+smolchat-android-research	/tmp/exp142/smolchat/hs_err_13642.log	DISCARDED	results/run-smollm.log	Volcado de la JVM con el entorno del proceso; el fallo está resumido en el registro conservado	Inspeccionado
+smolchat-android-research	/tmp/exp142/smolchat/hs_err_null_14038.log	DISCARDED	results/run-smollm.log	Volcado de la JVM con el entorno del proceso	Inspeccionado
+smolchat-android-research	/tmp/exp142/smolchat/configure.log, configure-host.log, build-host.log	DISCARDED	-	Registros de configuración y construcción de código de terceros	-
+smolchat-android-research	/tmp/exp142/smolchat/stubs/lib	DISCARDED	-	Bibliotecas vacías (sin símbolos dinámicos definidos) para enlazar sin Android; reconstruibles	Ejecutado (nm -D)
+smolchat-android-research	/tmp/exp142/smolchat/java/classes	DISCARDED	scripts/harness	Clases compiladas del arnés conservado	-
+smolchat-android-research	/tmp/exp142/smolchat/tree	DISCARDED	references (SmolChat-Android)	Copia de código de terceros y enlaces simbólicos a clones	-
+search-and-retrieval-research	/tmp/exp142/retrieval/readme-*.md	DISCARDED	-	Copias de README de terceros	-
+search-and-retrieval-research	/tmp/exp142/retrieval/smolvectordb/harness_asan, harness_padded	DISCARDED	scripts/smolvectordb	Binarios reconstruibles	-
+search-and-retrieval-research	/tmp/exp142/retrieval/run_checks-worktree.log	DISCARDED	-	Salida de gates de un árbol de trabajo	-
+off-grid-ai-research	/tmp/exp142/ogam-resources/csv-rows.csv	INTEGRATED	doc/engineering/document-disposition.csv	3/3 filas idénticas en la autoridad	Ejecutado (comparación CSV)
+off-grid-ai-research	/tmp/ctx142/ogp-csv-row.txt	INTEGRATED	doc/engineering/document-disposition.csv	Fila idéntica en la autoridad	Ejecutado (comparación CSV)
+off-grid-ai-research	/tmp/exp142/ogam-resources/gates-worktree*.log	DISCARDED	-	Salidas de gates	-
+smolchat-android-research	/tmp/ctx142/smolchat-csv-row.txt	INTEGRATED	doc/engineering/document-disposition.csv	Fila idéntica en la autoridad	Ejecutado (comparación CSV)
+continuity-decisions	/tmp/exp142/decisions/section15.rst	INTEGRATED	doc/project-management/continuity-plan.rst	Borrador: 438/444 líneas presentes literalmente; 6 no encontradas literalmente	Ejecutado (contención de líneas)
+continuity-decisions	/tmp/exp142/decisions/*.json, omnivoice-readme.md	DISCARDED	doc/project-management/continuity-plan.rst §15.1	Respuestas de la API de Hugging Face y README de terceros consultados para preparar decisiones	Inspeccionado
+continuity-decisions	/tmp/exp142/decisions/view-*.rst, *.diff	SUPERSEDED	doc/engineering/document-disposition.rst	Copias o diferencias de la vista generada	-
+continuity-decisions	/tmp/ctx142/groups.rst	INTEGRATED	doc/project-management/continuity-plan.rst §15.5	311/311 líneas presentes literalmente (bloque contenido completo)	Ejecutado (contención)
+reference-inventory	/tmp/exp142/inventory/corpora-id.rst, corpora-kn.rst, modalities.rst	INTEGRATED	doc/knowledge-base/research/reference-inventory.rst; inference-qualification-analysis.rst	208/208, 208/208 y 86/86 líneas presentes literalmente	Ejecutado (contención de líneas)
+reference-inventory	/tmp/exp142/inventory/licenses.rst	INTEGRATED	doc/knowledge-base/research/inference-qualification-analysis.rst	149/156 líneas presentes literalmente; 7 no encontradas literalmente	Ejecutado (contención de líneas)
+reference-inventory	/tmp/exp142/inventory/scripts	INTEGRATED	doc/knowledge-base/research/reference-inventory.rst	Generadores (corpora.py, count.py, pend.py) de secciones ya integradas	Inspeccionado
+reference-inventory	/tmp/exp142/inventory (html, gates*.log, inv-before.rst, disposition-view.diff, p0.txt, p1.txt)	DISCARDED	-	Construcciones, salidas de gates y copias de autoridades	-
+reference-inventory	/tmp/ctx141/inv-scripts (gen.py, assemble.py, data_refs.py, data_common.py, idmap.py, part-*.rst, out-classes.rst, dd.rst)	INTEGRATED	doc/knowledge-base/research/reference-inventory.rst	Generadores y salidas; out-classes.rst 1542/1560 y part-intro.rst 56/57 líneas presentes literalmente	Ejecutado (contención de líneas)
+compliance-reconciliation	/tmp/obl142/gen_rows.py, apply.py, multi.py, rows.py	INTEGRATED	doc/project-management/compliance-matrix.rst	104/104 identificadores I142 presentes en la matriz; el texto de las filas es el de la autoridad	Ejecutado (identificadores)
+compliance-reconciliation	/tmp/obl142 (csv.bak, index.bak, view*.rst, m3a.rst, matrix-*.rst, html, gates*.log)	SUPERSEDED	autoridades de doc/	Copias de autoridades, construcciones y salidas de gates	-
+compliance-reconciliation	/tmp/ctx141/obl141.py	INTEGRATED	doc/project-management/compliance-matrix.rst	150/150 identificadores I141 presentes	Ejecutado (identificadores)
+compliance-reconciliation	/tmp/ctx140/obl-gen/rows140.py, patch.py	INTEGRATED	doc/project-management/compliance-matrix.rst	241/241 identificadores I140 presentes	Ejecutado (identificadores)
+compliance-reconciliation	/tmp/obl130/rows130.py	INTEGRATED	doc/project-management/compliance-matrix.rst	162/162 identificadores I130 presentes	Ejecutado (identificadores)
+compliance-reconciliation	/tmp/ctx140/rows.tsv, i130rows.txt	SUPERSEDED	doc/project-management/compliance-matrix.rst	Extractos de la matriz	Inspeccionado
+compliance-reconciliation	/tmp/exp142/obligations/*.diff	SUPERSEDED	doc/engineering/document-disposition.rst	Diferencias de la vista generada	-
+domain-and-requirements-analysis	/tmp/ctx141/conceptual-s2.rst	INTEGRATED	doc/analysis/domain-model.rst; domain-dictionary.rst	475/477 líneas presentes literalmente	Ejecutado (contención de líneas)
+domain-and-requirements-analysis	/tmp/ctx141/work-functional (table, br, cap, sums, trace-*.rst, candidates.py)	INTEGRATED	doc/requirements/traceability.rst; business-rules.rst; doc/analysis/capabilities.rst	345/345, 193/199, 500/504, 84/84, 12/12, 2/2 y 177/181 líneas presentes literalmente	Ejecutado (contención de líneas)
+independent-audit	/tmp/audit141-scripts (rows.json, m.diff, m3.rst, gates*.log)	SUPERSEDED	doc/project-management/compliance-matrix.rst	Salida del guion conservado, diferencias y copia de la matriz	-
+agent-integration-coordination	/tmp/ctx140/common.md, /tmp/ctx141/common.md, /tmp/ctx142/common.md	SUPERSEDED	.agents/context/common.md	Contexto común anterior sustituido por el contexto persistente	Inspeccionado
+agent-integration-coordination	/tmp/ctx141/instr141.txt, /tmp/ctx141-audit-instr.txt, /tmp/ctx142-obl-instr.txt	DISCARDED	instrucción del Responsable	Copias de instrucciones operativas del Responsable	-
+agent-integration-coordination	/tmp/ctx141/risks.py	INTEGRATED	doc/project-management/risk-list.rst	11/11 identificadores R-43 a R-53 presentes	Ejecutado (identificadores)
+agent-integration-coordination	/tmp/ctx141/fix_index.py	DISCARDED	doc/knowledge-base/index.rst	Corrección puntual de un conflicto de fusión del índice	Inspeccionado
+agent-integration-coordination	/tmp/ctx141/dd-before.rst	SUPERSEDED	doc/engineering/document-disposition.rst	Copia de la vista generada	-
+agent-integration-coordination	/tmp/ctx140 y /tmp/ctx141 (registros *.log, html-c, ffmpeg-html)	DISCARDED	-	Salidas de gates y construcciones	-
+ffmpeg-acquisition	/tmp/ctx140/acq.bak	SUPERSEDED	scripts/acquire_ffmpeg.py	Idéntico byte a byte al guion versionado	Ejecutado (cmp)
+on-device-inference-research	/tmp/scripts141inf (*.log, html, gates.log, sphinx.log)	DISCARDED	doc/knowledge-base/research/reference-inventory.rst	Registros de clonado (identidades en el inventario de referencias) y construcciones	-
+on-device-inference-research	/tmp/ref141/qual-sites	DISCARDED	-	Copias de páginas web de terceros	-
+reference-inventory	/tmp/ref141, /tmp/ref142 (clones .git)	DISCARDED	doc/knowledge-base/research/reference-inventory.rst	Repositorios de terceros; URL y revisión en el inventario de referencias	-
+documentation-root-migration	/tmp/ev130/rst-label-map.csv	INTEGRATED	doc/quality/experiments/rst-label-map.csv	Idéntico byte a byte a la evidencia publicada	Ejecutado (SHA-256)
+documentation-root-migration	/tmp/ev130/move-checks.json	INTEGRATED	doc/quality/experiments/documentation-move-checks.json	Igual a la evidencia publicada salvo el campo description añadido	Ejecutado (comparación JSON)
+documentation-root-migration	/tmp/ev130/internal-links-full.json	DEFERRED	doc/quality/experiments/internal-links.json	Inventario completo (1,1 MB); summary y collisions iguales a la evidencia publicada; tamaño y relación exacta pendientes de decisión	Ejecutado (comparación parcial)
+documentation-root-migration	/tmp/ev130/accepted.json	DEFERRED	doc/quality/experiments/rst-conversion-accepted-differences.json	Misma estructura y 53 entradas, pero no igual a la evidencia publicada; relación no examinada	Ejecutado (comparación JSON)
+documentation-root-migration	/tmp/ev130/full-compare.json	DEFERRED	doc/quality/experiments/rst-conversion-comparison.json	Estructura distinta de la evidencia publicada; relación no examinada	Inspeccionado
+documentation-root-migration	/tmp/ev130/lots	DEFERRED	doc/quality/experiments/rst-conversion-comparison.json	Comparaciones y registros por lote A-F; relación con la evidencia publicada no examinada	-
+documentation-root-migration	/tmp/ev130/rsttools-pilot-accepted.json, rsttools-pilot-evidence.json	DEFERRED	-	Resultados del piloto de rsttools; relación con autoridades no examinada	-
+documentation-root-migration	/tmp/ev130/fix	DEFERRED	-	17 MB (before, new, old, fix.diff); naturaleza no examinada	-
+documentation-root-migration	/tmp/ev130 (*-checks.json, *-checks.log, make.log, *.out, README.*.md, diagrams-gate-proposal.diff, rsttools/nullify.log)	DEFERRED	-	Salidas de gates, copias de README y una propuesta; no examinados uno a uno	-

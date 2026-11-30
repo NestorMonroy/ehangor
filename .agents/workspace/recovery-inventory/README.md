@@ -17,6 +17,7 @@ operativas; la coordinación integra.
 | `scripts/scan_deferred.py`, `build_corpus.py`, `contained_lines.py`, `classify_deferred.py`, `replace_deferred_rows.py` | Segunda pasada: escaneo por archivo (SHA-256 y blob Git), corpus de las historias, contención de líneas, clasificación por reglas (falla si un archivo queda sin regla) y sustitución de las filas diferidas |
 | `scripts/first-pass/` | Copias ejecutadas, sin reformatear, de los guiones de la primera pasada (`/tmp/recovery-tools`): `classify_tmp.py` (disposición de directorios por nombre), `build.py`, `meta.py`, `registered.py`, `ids_integrated.py`, `contained.py` y las versiones previas de `compare_fts.py` y `verify_preserved.py`; `tmpdirs.tsv` es la entrada de `classify_tmp.py`. Añadidas por `preservation-corrections` (AP-02); no pasan `ruff` (excluido de los gates) |
 | `scripts/second-pass/` | Copias ejecutadas de `materialize.py`, `update_activities.py` y `build_inventory.py` (nombre ejecutado de `replace_deferred_rows.py`) de `/tmp/kr2-work` (AP-02) |
+| `group-members.tsv.gz` | Miembros archivo por archivo de las filas de grupo o de patrón de `inventory.tsv` (AP-05; ver «Filas de grupo») |
 | `second-pass-classification.tsv` | Disposición archivo por archivo de la población propia de los directorios diferidos (1780 archivos) |
 | `findings/knowledge-recovery.md` | Hallazgos de la primera pasada, incidencias y propuestas para la coordinación |
 | `findings/knowledge-recovery-second-pass.md` | Hallazgos de la segunda pasada, comprobaciones discriminantes y propuestas |
@@ -112,6 +113,33 @@ Reproducciones nuevas: `transcript-full-text-search.json` regenerado byte a
 byte con el generador recuperado (`fts.py`); `multilingual-muxing-experiment.json`
 regenerado salvo la redacción posterior de `stability_note` (`mux.py`);
 `internal-links-full.json` regenerado (ver arriba).
+
+## Filas de grupo
+
+`group-members.tsv.gz` (añadido por `preservation-corrections`, AP-05) lista,
+para 205 filas de `inventory.tsv` que agrupan archivos (`/tmp/X (a, b, …)`,
+patrones como `*.diff` y las filas de grupo nuevas de AP-09), cada archivo
+miembro: `inventory_line`, `group`, `disposition`, `path`, `size`, `sha256`,
+`source`. 73 926 archivos:
+
+- 69 691 de las 180 filas de grupo de la segunda pasada, reconstruidos desde
+  `/tmp/kr2-work/classified2.tsv` con la misma clave que
+  `scripts/second-pass/build_inventory.py` (directorio, disposición, destino o
+  «historia Git (blobs)», justificación); cada grupo coincide en número con su
+  fila. Muestra de 400 contra `/tmp` del 2026-11-30: 400 iguales en tamaño y
+  SHA-256.
+- 4 235 de un listado de `/tmp` del 2026-11-30 para las 7 filas de directorio y
+  las 6 de patrón de la primera pasada y las filas de grupo nuevas. En las
+  filas de directorio de la primera pasada la pertenencia es por directorio
+  (**inferencia**); los 19 archivos con fila propia se remiten a ella.
+
+Volumen: decenas de miles de archivos. Se registra el SHA-256 solo de los
+11 029 miembros cuya disposición se apoya en el contenido (`INTEGRATED`,
+`SUPERSEDED` y miembros no descartados); de los `DISCARDED` (en su mayoría
+terceros, construcciones y entornos) solo ruta y tamaño. Comprimido con
+`gzip -9 -n` (1,2 MB). Excluida la fila 463 (objetos `.git` de los clones de
+`/tmp/ref141` y `/tmp/ref142`): identidad por URL y commit en el inventario de
+referencias.
 
 ## Artefactos no recuperados (§18)
 

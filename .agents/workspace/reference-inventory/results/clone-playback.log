@@ -1,0 +1,12 @@
+++ git clone -q --depth 1 --filter=blob:none --sparse https://github.com/videolan/vlc.git vlc
+++ git -C vlc sparse-checkout set include modules/demux/mkv modules/mux include/vlc_player.h src/player lib modules/codec/subsdec.c modules/codec/webvtt modules/codec/ttml modules/hw doc COPYING COPYING.LIB README.md
+fatal: 'include/vlc_player.h' is not a directory; to treat it as a directory anyway, rerun with --skip-checks
+++ git clone -q --depth 1 --filter=blob:none https://github.com/videolan/vlc-ios.git vlc-ios
+++ git clone -q --depth 1 --filter=blob:none https://github.com/mpv-player/mpv.git mpv
+++ git clone -q --depth 1 --filter=blob:none --sparse https://github.com/FFmpeg/FFmpeg.git FFmpeg
+++ git -C FFmpeg sparse-checkout set doc libavformat libavcodec/hwconfig.h fftools LICENSE.md COPYING.GPLv2 COPYING.LGPLv2.1 COPYING.LGPLv3 COPYING.GPLv3 configure
+fatal: 'libavcodec/hwconfig.h' is not a directory; to treat it as a directory anyway, rerun with --skip-checks
+++ git clone -q --depth 1 --filter=blob:none --sparse https://github.com/xbmc/xbmc.git xbmc
+++ git -C xbmc sparse-checkout set xbmc/cores/VideoPlayer xbmc/utils xbmc/settings LICENSE.md LICENSES docs
+fatal: 'LICENSE.md' is not a directory; to treat it as a directory anyway, rerun with --skip-checks
+++ git clone -q --depth 1 --filter=blob:none https://github.com/jellyfin/jellyfin.git jellyfin

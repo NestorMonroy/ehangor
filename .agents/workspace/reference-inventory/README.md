@@ -30,6 +30,7 @@ Conservar hallazgos, guiones de inspección de /tmp y datos de disponibilidad de
 | `results/existing.tsv` | result | `fa2eb9f0d19c…` | sin hash registrado |
 | `results/metrics.json` | result | `598ff4f3fce8…` | sin hash registrado |
 | `results/hf-datasets.tsv` | result | `ab5352565f5e…` | sin hash registrado |
+| `results/clone-playback.log` | result | `74bf21f88fa3…` | sin hash registrado (añadido por `preservation-corrections`, AP-09: órdenes de clonado de vlc, vlc-ios, mpv, FFmpeg, xbmc y jellyfin; tres `sparse-checkout set` fallaron con «is not a directory») |
 
 Los nombres de los guiones se conservan tal como se usaron (identidad por nombre y
 SHA-256), aunque no sigan *kebab-case*.

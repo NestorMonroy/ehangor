@@ -139,6 +139,17 @@
       "registered_in": [],
       "verification": "NO_REGISTERED_HASH",
       "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "results/clone-playback.log",
+      "sha256": "74bf21f88fa3108775c121ded27a43c393e533a8ba88137951a8d2a3c2fc64de",
+      "role": "result",
+      "origin": "/tmp/ref141/clone-playback.log",
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "note": "Órdenes de clonado de las referencias de reproducción (vlc, vlc-ios, mpv, FFmpeg, xbmc, jellyfin) con sus conjuntos sparse; registra tres errores fatales de sparse-checkout (vlc, FFmpeg, xbmc). Añadido por preservation-corrections (AP-09)",
+      "size_bytes": 1369
     }
   ],
   "not_preserved": [
