@@ -64,3 +64,54 @@ del repositorio, `/tmp/w143-oblig-scripts/vp_subset.py`): 169
 comprobados, 15 omitidos, 27 problemas, todos de rutas relativas al
 repositorio; los 142 de las actividades recuperadas coinciden.
 Disposición: no corregido (fuera del `write_scope`); propuesta P-2.
+
+## Hito 2 — comprobaciones complementarias y línea de integración de la 1.4.3
+
+Comprobado (Ejecutado):
+
+- Manifiestos (coordinación de agentes, §19.5, campos obligatorios): sin
+  `manifest.json` `thyrox-evaluation`, `semantic-document-identity`,
+  `domain-and-requirements-independence` y `methodological-reconciliation`;
+  sin `reproduction` ni `limitations` `recovery-inventory` y
+  `stakeholder-reconciliation`.
+- Los 14 contratos de `.agents/roles/` tienen 15 secciones numeradas; los 9
+  `SKILL.md`, las seis secciones exigidas.
+- Commits sin fusión por carpeta de actividad en `5d15513..37adc62`:
+  stakeholder 6; thyrox, agent-roles, domain, architecture 4;
+  methodological 3; recovery-inventory, semantic, cross-authority 2;
+  integration-consistency 1.
+- Vista de disposición en `5d15513..37adc62`: 14 commits (9 fusiones,
+  `b76c634`, `8a9befc`, y `d3ba212`, `14f26c9`, `9571f86` de
+  `ws/semantic-document-identity`, con delegación exclusiva). CSV: `d3ba212`,
+  `14f26c9`, `698bae0`.
+- ADR-0041 entra en `698bae0` con fila de CSV y entrada de índice que la
+  rama no tocó (`git log 7368367..3600196` vacío sobre esos archivos).
+- I141-124b: fila del §4 y registro del §5.3 idénticos en `5d15513` y
+  `37adc62` (md5 de los bloques).
+- Poblaciones de §87: 25 commits cambian la vista en `37c76d4..3a96c90` (22
+  hasta `a9ff759`); 6 en `3a96c90..5d15513`; 20 *first-parent* en
+  `3a96c90..a250e61`.
+- Autoría: los 112 commits de `5d15513..37adc62` tienen autor «Nestor
+  Monroy» y *committer* «jcg-admin».
+
+### Hallazgo H-1 (incumplimiento de §88 en la línea de la 1.4.3)
+
+`scripts/check_integration_line.sh` de `integration-consistency`, copiado
+fuera del repositorio y ejecutado sobre un clon local compartido
+(`/tmp/w143-oblig-line`, para no tocar los metadatos de `/tmp/ehangor`),
+rango `5d15513..37adc62`: `2d0082b` (fusión de
+`ws/semantic-document-identity`) y `065758e` (fusión de
+`ws/domain-and-requirements-independence`) fallan `check_links`. Causa,
+comprobada sobre extracciones `git archive` de ambos commits: tres
+`:doc:` de `doc/project-management/agent-coordination.rst` (integrado en
+`387782a`) apuntan a `/architecture/00-vocabulary`, renombrado por la rama
+integrada en `2d0082b`. Los corrige la fusión `7368367`
+(`git diff 065758e 7368367 -- doc/project-management/agent-coordination.rst`),
+cuyo mensaje no lo menciona. Inferencia: el paso 5 de
+`consistent-integration` (verificar el árbol integrado antes del commit)
+no se ejecutó sobre `2d0082b` o su fallo no impidió el commit; los
+registros no permiten distinguirlo.
+
+Disposición: I143-88 `NONCOMPLIANT`, registro «Abierto» en el §5.3 de la
+matriz; I143-89 e I143-91 lo citan. La decisión final corresponde a la
+coordinación.
