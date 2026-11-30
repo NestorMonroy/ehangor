@@ -5,7 +5,7 @@ Modelo de procesos
 ==================
 
 :Responsabilidad: los procesos de negocio y del usuario que ehangor soporta y el comportamiento observable del producto en ellos: qué transforman, quién responde por su resultado, qué valor persiguen, qué necesidad y qué objetivo atienden y qué casos de uso automatizan cada actividad.
-:Estado: nuevo en la instrucción ehangor 1.0.0 (§39), agrupando los casos de uso del :doc:`modelo </requirements/use-case-model>` por el resultado que persiguen, con los objetivos del User del :ref:`análisis, §4.1 <requirements-requirements-analysis-41-lista-de-actores-y-objetivos>`. Reconciliado en la instrucción ehangor 1.4.0 (§63–§67): nivel de análisis de cada proceso (§1), contrato completo por proceso (§2), subprocesos de P5 (§2.3), diagramas de actividades en PlantUML que sustituyen el bloque Mermaid (§3, §4) y escenarios de análisis (§5). Los identificadores P1 a P6 y los casos de uso de cada uno no cambian; no se añade comportamiento ni casos de uso.
+:Estado: nuevo en la instrucción ehangor 1.0.0 (§39), agrupando los casos de uso del :doc:`modelo </requirements/use-case-model>` por el resultado que persiguen, con los objetivos del User del :ref:`análisis, §4.1 <requirements-requirements-analysis-41-lista-de-actores-y-objetivos>`. Reconciliado en la instrucción ehangor 1.4.0 (§63–§67): nivel de análisis de cada proceso (§1), contrato completo por proceso (§2), subprocesos de P5 (§2.3), diagramas de actividades en PlantUML que sustituyen el bloque Mermaid (§3, §4) y escenarios de análisis (§5). Los identificadores P1 a P6 y los casos de uso de cada uno no cambian; no se añade comportamiento ni casos de uso. Ampliado en la instrucción ehangor 1.4.3 (§110, §115, §159, §160): perspectivas de análisis (§1.2), procesos del usuario (§5.1), escenarios ES-11 a ES-19 (§5.2) y organización desde la perspectiva del usuario (§5.3); ningún proceso, caso de uso ni concepto nuevo.
 :Fundamento: :doc:`proceso, procedimiento y valor </knowledge-base/foundations/process-and-value>`.
 
 .. _analysis-processes-1-catalogo:
@@ -108,6 +108,36 @@ Cuatro niveles (1.4.0, §64); este documento trata los tres primeros. Los proces
      - Sí: sostiene el producto (OBJ-04)
      - Consultar el acceso, adquirir, restaurar
      - Iniciar el periodo inicial (automático, D-25); registrar la modalidad
+
+.. _analysis-processes-12-perspectivas:
+
+1.2 Perspectivas de análisis
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La instrucción 1.4.3 (§110) pide investigar los procesos del usuario antes de diseñar *pipelines* y distinguir cinco perspectivas. Este documento trata las dos primeras; las demás pertenecen al diseño y a la implementación y no se deducen de un proceso repetible.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Perspectiva
+     - Ejemplo
+     - Dónde está en ehangor
+   * - Proceso del usuario
+     - Estudiar una conferencia
+     - §5.1 y §5.2 (escenarios ES-11 a ES-19); columna «Proceso del usuario» de §1.1
+   * - Proceso funcional
+     - Obtener y traducir una transcripción
+     - P1 a P6 (§1, §2) y los casos de uso que automatizan sus actividades
+   * - *Workflow*
+     - Repetir actividades bajo determinadas condiciones
+     - Sin concepto aprobado: Workflow está descartado en el :doc:`modelo conceptual </analysis/domain-model>` (§2.9) y la necesidad de repetir secuencias es la pregunta Q12; los perfiles de descarga repiten preferencias, no secuencias
+   * - *Pipeline* técnico
+     - Realizar las operaciones con mecanismos concretos
+     - :doc:`Diseño </architecture/02-flows-persistence-and-operations>`; fuera de este documento
+   * - Implementación
+     - Código y recursos
+     - ``ehangor/``; fuera de este documento
 
 .. _analysis-processes-2-contratos:
 
@@ -397,6 +427,212 @@ Escenarios representativos para comprender necesidades (1.4.0, §67). **No son c
      - NEED-07, NEED-08
      - Investigación; el destino de ejecución es pregunta del modelo conceptual (Q13); sin caso de uso nuevo
 
+.. _analysis-processes-51-procesos-del-usuario:
+
+5.1 Procesos del usuario
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+Preguntas de la instrucción 1.4.3, §115. **No existe investigación con usuarios** (:ref:`interesados y necesidades, §1 <business-stakeholders-and-needs-1-fuentes-y-limites>`): la columna «Declarado» recoge escenarios del Responsable (1.4.1, §4; 1.4.2, §29, §86 y §115); «Referencias» recoge lo que productos inspeccionados permiten hacer (evidencia indirecta: muestra que alguien decidió atenderlo, no cómo actúan los usuarios de ehangor); «Se desconoce» es lo que solo podría responder la observación o la declaración de usuarios reales.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Pregunta (§115)
+     - Declarado
+     - Referencias
+     - Se desconoce
+     - Necesidad
+   * - ¿Cómo obtienen contenido?
+     - Obtener o incorporar los videos de un curso (1.4.1, §4, pasos 1 y 2)
+     - Obtención por URL, playlist o canal en todas las referencias de descarga (:ref:`interesados, §8 <business-stakeholders-and-needs-8-organizacion-en-productos-de-referencia>`)
+     - Qué proporción llega con contenido ya obtenido fuera de ehangor (importación)
+     - NEED-01; importación sin necesidad (:ref:`§4.1 <business-stakeholders-and-needs-41-direcciones-declaradas-y-validacion-externa>`)
+   * - ¿Cómo lo organizan?
+     - Organizar los contenidos y sus resultados (paso 17)
+     - Playlists, grupos, etiquetas, favoritos y categorías (interesados, §8)
+     - Si agrupan por curso, por tema o por proyecto; si un elemento pertenece a varias agrupaciones (Q1)
+     - NEED-04
+   * - ¿Cómo lo consultan?
+     - Reproducir; consultar original y traducción a la vez; navegar desde la transcripción (pasos 3, 8, 13 y 14)
+     - Reproductores con pistas y subtítulos seleccionables; ninguno con vista de transcripción sincronizada (:doc:`reproducción multimedia </knowledge-base/research/multimedia-playback-analysis>`, §14.4)
+     - Si consultan con el medio o solo con el texto
+     - NEED-13, NEED-05
+   * - ¿Cómo estudian?
+     - Resúmenes, notas, capítulos, glosarios; buscar entre conferencias (pasos 15 y 16)
+     - Búsqueda en transcripciones experimentada sin usuarios (:doc:`búsqueda y recuperación </knowledge-base/research/search-and-retrieval-analysis>`)
+     - Qué productos usan de verdad al estudiar y en qué orden
+     - NEED-05, NEED-04
+   * - ¿Cómo aprovechan la información?
+     - Reutilizar los resultados (paso 19; 1.4.2, §115, paso 12)
+     - Resultados derivados como entradas de otros (VidBee, VoiceStudio; interesados, §8)
+     - Con qué otras herramientas la combinan
+     - NEED-05, NEED-06
+   * - ¿Cómo resuelven barreras lingüísticas?
+     - Traducir al español conservando la terminología; subtítulos en varios idiomas; audio en español (pasos 6, 7, 9 y 10)
+     - Subtítulos del sitio (UC-24); transcripción y traducción (UC-33, UC-34); voz (UC-37)
+     - Si prefieren leer, escuchar o ambas; si revisan la terminología
+     - NEED-13, NEED-05
+   * - ¿Cómo recuperan resultados?
+     - Ejecutar solo las operaciones necesarias (paso 20); no regenerar lo que existe (BR-55)
+     - Historial y listas de resultados; el borrado del historial borró archivos en YTDLnis (interesados, §8)
+     - Cómo buscan un resultado concreto semanas después
+     - NEED-04, NEED-02
+   * - ¿Cómo continúan entre dispositivos?
+     - Continuar un trabajo interrumpido; reutilizar desde dispositivos autorizados (pasos 18 y 19); procesar en un equipo vinculado (ES-10)
+     - Traslado de la cola sin archivos (UC-22, UC-23); ejecución entre dispositivos (:doc:`análisis </knowledge-base/research/linked-device-execution-analysis>`)
+     - Qué dispositivos usan y para qué parte del trabajo
+     - NEED-08, NEED-07, NEED-02
+
+.. _analysis-processes-52-escenarios-de-procesos-del-usuario:
+
+5.2 Escenarios de procesos del usuario
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Escenarios de la instrucción 1.4.3, §159, con la misma regla que §5: **no son casos de uso, requisitos ni validación externa**. Son escenarios de análisis desde la perspectiva del proceso del usuario; la columna «Proceso funcional» los recorre con lo existente y «*Workflow*» indica si plantean repetir una secuencia (Q12). Su análisis de interacción y los prototipos de baja fidelidad (hipótesis y evaluación heurística, nunca interfaz aprobada) están en ``.agents/workspace/stakeholder-reconciliation/``.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Escenario
+     - Proceso del usuario
+     - Proceso funcional
+     - *Workflow*
+     - Qué revela
+     - Necesidad
+     - Disposición
+   * - ES-11 Estudiar una conferencia traducida (§55, §159)
+     - Escuchar o leer la conferencia, seguir el texto, volver a un pasaje, buscar un término, anotar
+     - P5.3 (C19, sin caso de uso); P5.1 si faltan resultados (UC-33, UC-34)
+     - No
+     - Consultar exige transcripción y traducción alineadas por tiempo y navegables en los dos sentidos; un reproductor externo no ofrece vista de transcripción ni búsqueda (reproducción multimedia, §14.4). El progreso de estudio (qué conferencias o pasajes ya se estudiaron) no aparece en ninguna autoridad; la anotación del Usuario solo en referencias (:ref:`interesados, §8 <business-stakeholders-and-needs-8-organizacion-en-productos-de-referencia>`)
+     - NEED-13, NEED-05
+     - Coincide con ES-09 en lo funcional; plantea, como hipótesis, información de progreso y de anotación sin concepto (propuesta al modelo conceptual)
+   * - ES-12 Organizar material educativo
+     - Reunir las conferencias de un curso, ordenarlas y ver qué falta de cada una
+     - P5.2 (UC-40); P1 (UC-04 para la playlist del curso)
+     - No
+     - La colección referencia contenidos y resultados (IN-07); ver «qué falta» por elemento combina organización y estado de los resultados derivados; la playlist del sitio y la colección del Usuario son distintas
+     - NEED-04
+     - Cubierto en lo conceptual por la colección; la multiplicidad sigue en Q1
+   * - ES-13 Consultar información técnica
+     - Encontrar dónde se explica un término en varias fuentes y en otro idioma
+     - P5.2 (UC-25); búsqueda entre transcripciones (candidato F-06 de C17)
+     - No
+     - *Inferencia:* una búsqueda exacta encuentra el término solo en el idioma en que se escribe; la terminología conservada (1.4.1, §4, paso 7) remite al glosario (Q16)
+     - NEED-04, NEED-05
+     - Investigación (búsqueda y recuperación); sin caso de uso nuevo
+   * - ES-14 Consumir contenido en diferentes idiomas
+     - Cambiar de audio o de subtítulos sin perder la posición; ver dos idiomas a la vez
+     - P5.3 (C19); UC-36 A6; UC-25 A7
+     - No
+     - Las alternativas A, B y C de la reproducción multimedia (§10) satisfacen pasos distintos; la elección es D141-01
+     - NEED-13
+     - Pendiente de decisión del Responsable
+   * - ES-15 Recuperar una traducción
+     - Volver semanas después a una traducción ya hecha, sin repetirla
+     - P5.2 (UC-25); P5.1 (BR-55)
+     - No
+     - Exige identidad y procedencia del resultado (de qué contenido, qué revisión) y una consulta por contenido, no por archivo
+     - NEED-04, NEED-02
+     - Cubierto por BR-55 y UC-25 en su orientación; consulta por contenido sin caso de uso
+   * - ES-16 Revisar una transcripción
+     - Escuchar cada segmento dudoso, corregirlo y seguir con el siguiente
+     - P5.1 (UC-33; UC-34 A4 y A7 propuestos para la traducción)
+     - No
+     - La corrección es una revisión que conserva la generada (DC-27 candidato); escuchar un segmento necesita posicionamiento por tiempo (nivel B o C de reproducción)
+     - NEED-05, NEED-13
+     - Al modelo conceptual (revisión) y a requisitos (flujos de revisión propuestos)
+   * - ES-17 Reutilizar resultados
+     - Usar subtítulos o texto en otra aplicación o como entrada de otra operación
+     - P5.1 (RC-19: un resultado es entrada de otro); UC-25 A7 a A10
+     - Posible: aplicar la misma operación a muchos elementos (ES-02)
+     - Reutilizar fuera exige formatos interoperables; dentro, identidad y procedencia
+     - NEED-05, NEED-06
+     - Cubierto en parte; la exportación de resultados sigue sin necesidad registrada (§7)
+   * - ES-18 Continuar trabajos
+     - Cerrar, volver otro día y seguir donde se quedó, en el procesamiento y en la consulta
+     - P3 (UC-06); P5.1 (UC-38); UC-42 candidato
+     - No
+     - La continuidad del procesamiento está cubierta por P3; la de la consulta (posición, pistas elegidas) es la pregunta PB-07 de la reproducción multimedia
+     - NEED-02, NEED-13
+     - Procesamiento cubierto; estado de consumo pendiente de decisión
+   * - ES-19 Acceder desde dispositivos limitados
+     - Consultar en el teléfono lo producido en otro equipo; pedir lo que el teléfono no puede hacer
+     - P3 (UC-22, UC-23); P5.3; ES-08 y ES-10
+     - No
+     - Consultar resultados existentes no exige modelos (1.4.1, §4); trasladar la cola no traslada archivos (ES-08); una operación no admitida se pide a otro equipo o se informa, sin degradarla en silencio (ES-10)
+     - NEED-08, NEED-07
+     - Investigación; sin caso de uso nuevo
+
+.. _analysis-processes-53-organizacion-desde-la-perspectiva-del-usuario:
+
+5.3 Organización desde la perspectiva del usuario
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Instrucción 1.4.3, §160. Lo que el Usuario ve (una vista) no es necesariamente una entidad del dominio. Las disposiciones de concepto son del :doc:`modelo conceptual </analysis/domain-model>` (§2.3, §2.7) y no cambian aquí.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Aspecto
+     - Pregunta del Usuario (escenario)
+     - Entidad del dominio
+     - Vista de interfaz
+     - Pendiente
+   * - Organización y agrupación
+     - ¿Dónde está todo lo del curso? (ES-12)
+     - Colección (DC-17)
+     - Lista de colecciones; colección abierta
+     - —
+   * - Referencia y pertenencia
+     - ¿Quitarla del curso la borra? (ES-12)
+     - Colección *referencia* elementos (RC-24); IN-07
+     - Acción «quitar» distinta de «eliminar»
+     - ¿En varias colecciones a la vez? (Q1)
+   * - Identidad
+     - ¿Es la misma conferencia que obtuve en otro formato? (ES-15)
+     - Contenido (DC-01) y resultado (DC-10) con identidad propia
+     - Un elemento por contenido, con sus variantes
+     - ¿Variante y complementario son el mismo contenido? (Q2)
+   * - Propiedad
+     - ¿Qué se borra si borro esto? (ES-12, ES-17)
+     - El historial no es propiedad de los archivos (BR-18); la colección no posee elementos (IN-07)
+     - Confirmaciones que nombran lo que se borra y lo que no
+     - —
+   * - Reutilización
+     - ¿Puedo usar esta traducción para los subtítulos? (ES-17)
+     - Derivación entre resultados (RC-19); BR-55
+     - Productos de un contenido y su procedencia
+     - —
+   * - Eliminación
+     - ¿Puedo borrar el video y conservar la transcripción? (ES-15)
+     - Sin regla explícita en las autoridades examinadas
+     - —
+     - Pregunta para el modelo conceptual (propuesta)
+   * - Navegación
+     - ¿Cómo paso de una conferencia a la siguiente? (ES-11)
+     - Orden de la colección (RC-24, «en orden»)
+     - Anterior y siguiente dentro de la colección
+     - —
+   * - Relaciones múltiples
+     - ¿Puede una charla estar en dos cursos? (ES-12)
+     - Pendiente (Q1)
+     - —
+     - Q1, Q3 (etiquetas)
+   * - «Biblioteca»
+     - ¿Dónde veo todo lo que tengo? (ES-15)
+     - Ninguna: *Library* descartada como concepto porque no añade responsabilidad a Resultado y Contenido, no solo por el uso que hace de ella una referencia
+     - Vista de consulta de todo lo obtenido y producido
+     - —
+   * - «Proyecto»
+     - ¿Dónde sigo el trabajo de traducir el curso? (ES-18)
+     - Proyecto de procesamiento candidato (DC-22, UC-42); proyecto general descartado por falta de regla o caso de uso, no por una referencia
+     - —
+     - Si el progreso de estudio (ES-11) pide un contexto propio (propuesta)
+
 6. Procedimientos que ejecutan los procesos
 -------------------------------------------
 
@@ -407,4 +643,5 @@ Los procesos de negocio los ejecuta el producto; los **procedimientos** del proy
 
 - No hay medidas de desempeño de los procesos (tiempo de ciclo, tasa de éxito). Los criterios de evaluación de los :ref:`objetivos, §5 <business-business-objectives-5-criterios-de-evaluacion>` están sin línea base; si el Responsable aprueba OBJ-01 con una medida, P1 y P3 serán los procesos que la produzcan.
 - P5 y P6 no se representan con diagramas de actividades: sus actividades no están implementadas y P5 depende de un modelo de organización sin decidir; dibujarlos fijaría una secuencia sin evidencia.
-- **Importación** de contenido obtenido fuera de ehangor y **exportación** de resultados (no de la cola) no tienen necesidad registrada: investigación pendiente.
+- **Importación** de contenido obtenido fuera de ehangor y **exportación** de resultados (no de la cola) no tienen necesidad registrada: investigación pendiente. La importación figura desde la 1.4.3 (§2) en la dirección del producto; su necesidad es una propuesta a la coordinación (:ref:`interesados y necesidades, §4.1 <business-stakeholders-and-needs-41-direcciones-declaradas-y-validacion-externa>`).
+- **Procesos del usuario sin evidencia de usuarios.** §5.1 y §5.2 se apoyan en escenarios declarados y en referencias; ninguna fila describe cómo actúan usuarios reales.
