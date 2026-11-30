@@ -1,20 +1,26 @@
 {
   "activity": "continuity-and-metrics",
-  "objective": "Cobertura de los grupos de trabajo A-BG (§191), métricas iniciales y finales con denominador y medio de reproducción (§207-§209), frontera de la 1.4.3 y preparación para la 1.5.0 (§169, §226-§229) en el plan de continuidad, sin aprobar decisiones",
+  "objective": "Fase 1: cobertura de los grupos de trabajo A-BG (§191), métricas iniciales y finales con denominador y medio de reproducción (§207-§209), frontera de la 1.4.3 y preparación para la 1.5.0 (§169, §226-§229) en el plan de continuidad, sin aprobar decisiones. Fase 2 (propuesta P-5): actualizar §16.2, añadir la columna de cierre medida en 3ccdddd al §16.3 y ampliar §16.4 con R-A5, AP-10, P-4 de semantic-corrections e I143-88",
   "roles": [
     "research",
     "knowledge-management"
   ],
   "git": {
+    "phase_1": {
+      "base_commit": "37adc62",
+      "branch": "ws/continuity-and-metrics"
+    },
+    "phase_2": {
+      "base_commit": "3ccdddd",
+      "branch": "ws/continuity-closing"
+    },
     "base_branch": "process/agent-development-reconciliation",
-    "base_commit": "37adc62",
-    "branch": "ws/continuity-and-metrics",
     "worktree": "/tmp/w143-cont"
   },
   "scope": {
     "write_scope": [
       ".agents/workspace/continuity-and-metrics/**",
-      "doc/project-management/continuity-plan.rst (ampliar §16 sin duplicar §16.1)"
+      "doc/project-management/continuity-plan.rst (delegación exclusiva en la fase 2)"
     ],
     "excluded": [
       "doc/engineering/document-disposition.csv",
@@ -31,14 +37,14 @@
     "date": "2026-11-30"
   },
   "dependencies": [
-    "Actividades integradas en process/agent-development-reconciliation hasta 37adc62",
-    "No bloqueantes: knowledge-recovery-second-pass, obligations-reconciliation, auditorías independientes, prueba desde configuración limpia, cierre y publicación"
+    "Fase 1: actividades integradas hasta 37adc62",
+    "Fase 2: actividades integradas hasta 3ccdddd; la publicación y la línea de integración completa de la 1.4.3 quedan para el commit de evidencia de cierre"
   ],
   "artifacts": [
     {
       "path": "scripts/measure-execution-metrics.py",
       "kind": "script",
-      "sha256": "139caef514ab93f1cc1194b163b2404d968370ddfdaea764a222984ff7efa85e",
+      "sha256": "e55a1eea9740c7ed53b68db76916d13be7a6678adb0ef443fabb56041c08214e",
       "disposition": "PRESERVED_AS_EVIDENCE",
       "authority": "doc/project-management/continuity-plan.rst, §16.3"
     },
@@ -57,15 +63,29 @@
       "authority": "doc/project-management/continuity-plan.rst, §16.3"
     },
     {
+      "path": "results/metrics-3ccdddd.json",
+      "kind": "result",
+      "sha256": "c21b86df7b976f61f57bee9b546b7ed12d1cd6ed5d5aa8461a0e011d0af65ea9",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "authority": "doc/project-management/continuity-plan.rst, §16.3"
+    },
+    {
+      "path": "results/check-agent-workspace-37adc62.txt",
+      "kind": "result",
+      "sha256": "1c6f6fbb3c4328ea49d7d4538c0584e02dd8845aea470bfd8ba588625eb9f4e7",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "authority": "doc/project-management/continuity-plan.rst, §16.3"
+    },
+    {
       "path": "findings/continuity-and-metrics.md",
-      "role": "finding",
-      "sha256": "a3979f4e35859da3ac2285f15ac520737eb2120aeef595e5496c139acee18ab2",
+      "kind": "finding",
+      "sha256": "6cb3f0e96f8819379fa17276317a104fdfb8b50bc493dca50f35ed5ea3bf6a0b",
       "disposition": "PRESERVED_AS_EVIDENCE"
     },
     {
       "path": "findings/proposals.md",
-      "role": "finding",
-      "sha256": "30e441d3ff3c4b6fc5d3591a2e0eaf59b457ada0c3189d02aac980e3060aa9ce",
+      "kind": "finding",
+      "sha256": "1bae563b1d34a747f69bfe18187e0033db36e540de689610a19d1d95407a6646",
       "disposition": "PRESERVED_AS_EVIDENCE"
     }
   ],
@@ -87,30 +107,48 @@
       "command": "lectura de la autoridad de destino de cada grupo en 37adc62",
       "result": "Cubierto 46, Parcial 9, Pendiente 4, Fuera de alcance 0",
       "level": "Inspeccionado"
+    },
+    {
+      "kind": "métricas de la configuración integrada de cierre",
+      "command": "python3 -I scripts/measure-execution-metrics.py --repo <repo> --base 5d15513 --rev 3ccdddd --python .venv/bin/python --output results/metrics-3ccdddd.json --scratch /tmp/w143-cont-tmp --run-gates",
+      "result": "7/7 verificaciones con código 0 en worktree desprendido limpio; 1196/1180/0/16; 1219 obligaciones; 45/45 carpetas pasan check_agent_workspace --git",
+      "level": "Ejecutado"
+    },
+    {
+      "kind": "verificador del workspace de 3ccdddd aplicado a 37adc62",
+      "command": "git worktree add --detach <tmp> 37adc62; python -m tools.governance.check_agent_workspace --repository <tmp> --git",
+      "result": "0 de 33 carpetas sin problemas: 69 problemas, 23 archivos no declarados (results/check-agent-workspace-37adc62.txt)",
+      "level": "Ejecutado"
     }
   ],
   "reproduction": [
     "scripts/measure-execution-metrics.py"
   ],
   "limitations": [
-    "37adc62 es una candidata provisional: la rama de trabajo avanzó después (97b50c5); las métricas de cierre se recalculan con el mismo guion",
-    "Instancias de agente, handoffs y recuperaciones no son medibles desde el repositorio (NOT_VERIFIED, evidencia no localizada)",
-    "Roles utilizados, cardinalidades pendientes y contradicciones son lecturas de autoridades (Inspeccionado), no recálculos del guion",
+    "37adc62 fue una candidata intermedia; 3ccdddd es la configuración integrada de cierre, no la publicada: el commit de evidencia de cierre añade evidencia y no se mide aquí",
+    "5d15513 y 37adc62 se midieron con la versión 1271fa2 del guion (git archive indexado sin commits; git show 1271fa2:<ruta>); 3ccdddd, con la versión 9afeec4 o posterior (worktree desprendido, verificador del workspace y auditorías)",
+    "Instancias de agente, handoffs, recuperaciones y reverificaciones independientes no son medibles desde el repositorio (NOT_VERIFIED, evidencia no localizada)",
+    "Roles utilizados en 37adc62, cardinalidades pendientes, contradicciones e incidencias son lecturas de autoridades (Inspeccionado), no recálculos del guion",
+    "La métrica de auditorías solo cuenta disposiciones en tablas de findings/; las registradas en otro sitio (registro de ejecuciones, README) se localizaron leyendo",
     "El estado del repositorio (ramas, worktrees, stashes) se mide en el momento de ejecutar el guion, no es propiedad de un commit",
-    "Con --run-gates el guion tarda entre 10 y 24 min por commit en la VM de 2 vCPU con otros agentes en paralelo",
-    "El texto de la instrucción se leyó del archivo subido; la población de §191 es de 59 grupos, no 75 como decía el encargo"
+    "Con --run-gates el guion tarda entre 9 y 24 min por commit en la VM de 2 vCPU con otros agentes en paralelo",
+    "La población de §191 es de 59 grupos, no 75 como decía el primer encargo"
   ],
   "target_authorities": [
     "doc/project-management/continuity-plan.rst"
   ],
   "integration": {
-    "state": "INTEGRATED",
-    "commit": "c11ca41",
-    "branch": "ws/continuity-and-metrics"
+    "state": "PENDING_INTEGRATION",
+    "branch": "ws/continuity-closing",
+    "previous": {
+      "state": "INTEGRATED",
+      "commit": "c11ca41",
+      "branch": "ws/continuity-and-metrics"
+    }
   },
-  "recovery": "Leer assignment.md, findings/continuity-and-metrics.md (Frontera) y git log 37adc62..ws/continuity-and-metrics",
+  "recovery": "Leer assignment.md, findings/continuity-and-metrics.md (Frontera) y git log 3ccdddd..ws/continuity-closing",
   "disposition": "PENDING_INTEGRATION",
   "reproduction_commands": [
-    "python3 -I .agents/workspace/continuity-and-metrics/scripts/measure-execution-metrics.py --repo . --base 5d15513 --rev <sha> --python .venv/bin/python --output <salida.json> [--run-gates]"
+    "python3 -I .agents/workspace/continuity-and-metrics/scripts/measure-execution-metrics.py --repo . --base 5d15513 --rev <sha> --python .venv/bin/python --output <salida.json> --scratch <temporal> [--run-gates]"
   ]
 }

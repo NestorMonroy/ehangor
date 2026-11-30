@@ -57,3 +57,15 @@ Ninguna está aplicada. Cada una indica autoridad, texto y quién decide.
   `git archive` en lugar de `git clone` fallará en ese gate por esa causa,
   no por el contenido (comprobado: «REFUSED: cannot list the documentation
   (fatal: not a git repository …)»).
+
+## Estado en la fase 2 (`3ccdddd`)
+
+- P-1, P-2, P-4, P-6: no comprobadas una a una por esta actividad.
+- P-3: la mitad Q1 a Q21 está aplicada (`9c5a6bf`); la línea de la fila P5
+  de la trazabilidad, §14.3 (`traceability.rst:2604`), conserva el texto
+  antiguo. Sigue propuesta.
+- P-5: aplicada por esta actividad en la fase 2 (plan de continuidad,
+  §16.2 y §16.3), salvo la columna de la configuración publicada, que
+  depende del commit de evidencia de cierre.
+- **P-7 (nueva). Vista generada de disposición**: regenerar al integrar
+  `ws/continuity-closing` (el plan y esta carpeta cambian referencias).

@@ -172,3 +172,90 @@ frentes ejecutando pruebas en la misma VM); vista restaurada con
   `sphinx-build -E -W -q -b html doc /tmp/w143-oblig-html` código 0. Salida
   de Sphinx borrada y vista restaurada con `git checkout`; `git status`
   limpio.
+
+# Segunda fase (cierre) — rama `ws/obligations-closing` desde `3ccdddd`
+
+Encargo del coordinador: recomprobar sobre `3ccdddd` las filas I143
+`PENDING`, `PARTIAL` y `NOT_VERIFIED`; I143-88 sigue `NONCOMPLIANT` con la
+medida añadida; I143-91 `PARTIAL` con la sonda de tres defectos; nota de
+verificación de la 1.4.3 en I141-124b sin cambiar su estado; delegación
+exclusiva de la matriz. Reglas: `/tmp/ctx143/agent-rules.md`.
+
+## Hito 4 — evidencia nueva leída (sobre `3ccdddd`)
+
+- Estado inicial: I143 87 / 18 / 19 / 8 / 1 (`SATISFIED` / `PARTIAL` /
+  `PENDING` / `NOT_VERIFIED` / `NONCOMPLIANT`); `check_compliance` OK.
+- RUN-1.4.3 (`97b50c5`, `600505e`): «Coordinación» (olas, fusiones, guion
+  que se detiene ante fallos desde `7368367`, guiones conservados en
+  `integration-consistency/scripts/`) e «Incidencias» INC1 a INC5 (INC2:
+  `2d0082b` y `065758e` creadas con `check_links` fallando; enmiendas de
+  `e3d9b90` → `7368367` e INC4 `614e13c` → `b76c634`; INC3 hooks omitidos
+  en la sonda; INC5 autoridades transversales con más de un responsable).
+- Auditorías sobre `97b50c5` (`independent-audit/findings/`): técnica AT-01
+  a AT-08; semántica AS-01 a AS-09; coordinación AC-01 a AC-13;
+  preservación AP-01 a AP-11. Ninguna auditó la rama de obligaciones ni la
+  de continuidad (sus «Alcance»).
+- Disposiciones localizadas: AS en `semantic-corrections/findings/corrections.md`
+  (8 CORRECTED, AS-02 PARTIALLY_CORRECTED → R-A5); AP en
+  `preservation-corrections/findings/dispositions.md` (AP-10 NOT_CORRECTED,
+  decisión del Responsable; AP-06 PARTIALLY_CORRECTED); AT-01–03, AT-07,
+  AT-08, AC-03 (parcial), AC-07, AC-12 en `workspace-integrity`; AC-01 y
+  AC-05 en RUN-1.4.3 (INC5, INC4); AC-06, AC-09 en INC2; AC-10 y AC-11 en
+  `integration-consistency` (`f9362da`, `600505e`). **No localizadas**:
+  AC-02, AC-04, AC-08 y AC-13.
+- Ejecutado: `verify_preserved.py` 45 manifiestos, 730 artefactos, 0
+  problemas (27 sin SHA-256 declarados no verificables);
+  `check_agent_workspace --git` 45 carpetas, 757 artefactos, 0 problemas.
+- Inventario: 1230 filas, 0 `DEFERRED` (620 / 429 / 89 / 88 / 4).
+- Continuidad §16.2 a §16.6 (`c11ca41`); prueba desde configuración limpia
+  sobre `97b50c5` (`7d44959`) y propuestas P1, P3, P5, P11 aplicadas
+  (`5cf87e2`), P2 (`356cb9b`), P4 parcial (`750a173`).
+
+Veredictos propuestos con evidencia de incumplimiento (nuevos): I143-82
+(AC-01, AC-02, INC5), I143-202 (INC2 y AC-09: el bucle siguió tras
+conflicto y fallos) e I143-211b (AC-05, INC4: dos enmiendas de commits no
+publicados, contra `common.md` §4). Los decide la coordinación.
+
+## Hito 5 — filas recomprobadas (`1620a52`)
+
+- Generador fuera del repositorio (`/tmp/w143-oblig-tmp/close143.py`, no
+  conservado: su resultado es la matriz). Los identificadores `AC-NN` de la
+  auditoría de coordinación coinciden con el patrón de los cambios
+  autorizados (`AC-NN`) que valida `compliance_changes`: en el texto nuevo
+  se escriben «hallazgo de coordinación n.º N».
+- I143: antes 87 / 18 / 19 / 8 / 1; después 105 `SATISFIED`, 13 `PARTIAL`,
+  6 `PENDING`, 5 `NOT_VERIFIED`, 4 `NONCOMPLIANT`.
+- Pasan a `SATISFIED`: 14a, 15, 29, 84, 85, 86, 191, 194, 196, 197, 198,
+  199, 201, 203, 204, 205, 206, 226, 229.
+- Nuevos `NONCOMPLIANT` (registro «Abierto»): 82, 202, 211b. I143-88 añade
+  su acción preventiva y la reincidencia confirmada por AT-05 y AC-09.
+- Siguen o pasan a `PARTIAL`: 12, 19, 76 (antes `SATISFIED`: AC-03), 80,
+  81, 89, 90, 91, 165, 193, 200, 207, 227.
+- `PENDING` del cierre: 06a, 212, 213, 214, 230, 231.
+- `NOT_VERIFIED`: 06b, 14b, 78, 79, 83 (evidencia nueva de las auditorías
+  como indicio).
+- Evidencia ampliada en filas `SATISFIED` con hallazgos de auditoría y su
+  corrección: 16, 52, 56, 60, 87, 96, 140, 141, 144, 152, 163, 173.
+- I141-124b: nota de verificación de la 1.4.3 en el §5.3 (columna
+  «Verificación»); veredicto y resolución sin cambios.
+
+## Frontera (segunda fase)
+
+- Hecho: matriz reconciliada sobre `3ccdddd`; `check_compliance` OK (1219).
+- Pendiente del cierre (coordinación): filas con «se completa en el commit
+  de evidencia de cierre» (06a, 89, 90, 91, 193, 207, 212, 213, 214, 227,
+  230, 231); disposición de los hallazgos de coordinación n.º 2, 4, 8 y 13
+  (filas 80, 81, 200); decisión sobre la regla de enmiendas (211b);
+  propuesta R-4 (165); registro de autoridades efectivas (12); disposición
+  individual de hallazgos (19); declaración de campos no recuperables (76).
+- Cómo continuar: editar la matriz y ejecutar
+  `uv run python -m tools.governance.check_compliance --write`.
+
+## Verificación de la segunda fase (sobre `cab8fd6`, árbol limpio)
+
+- `run_checks` sin regenerar la vista: siete gates PASSED (1180 pruebas
+  satisfactorias, 16 deseleccionadas); con la vista regenerada solo en el
+  árbol: igual. `sphinx-build -E -W -q -b html doc /tmp/w143-oblig-tmp/html`:
+  código 0. Salida de Sphinx borrada, vista restaurada, `git status` limpio.
+- `check_compliance` OK (1219); `check_agent_workspace --git`: 45 carpetas,
+  757 artefactos, 0 problemas.

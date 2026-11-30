@@ -2381,7 +2381,7 @@ Cada decisión D141-01 a D141-09 se reconcilia con su orientación del §187 de 
 16.2 Cobertura de los grupos de trabajo (1.4.3, §191)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Control de cobertura de los grupos A a BG del §191. Son responsabilidades, no agentes, documentos ni tareas, y esta tabla no es una segunda autoridad de planificación (§191): cada grupo remite a la autoridad que lo trata, comprobada leyéndola en ``37adc62``. **La población es de 59 grupos** (A a Z, AA a AZ y BA a BG; siete bloques de 7, 10, 9, 10, 9, 8 y 6 filas), no de 75: la cifra de 75 es la de los grupos de la 1.4.2 (§15.5). Estados: **Cubierto** (el resultado está en la autoridad citada; «con restricción», «regla» o «decisiones pendientes» precisan su alcance), **Parcial** (una parte está integrada y el resto tiene actividad prevista), **Pendiente** (sin resultado integrado; se indica la actividad prevista) y **Fuera de alcance** (ninguno). Una actividad «en curso» no está integrada en ``37adc62``; el estado de esas filas se actualiza al integrarla.
+Control de cobertura de los grupos A a BG del §191. Son responsabilidades, no agentes, documentos ni tareas, y esta tabla no es una segunda autoridad de planificación (§191): cada grupo remite a la autoridad que lo trata, comprobada leyéndola en ``3ccdddd`` (la versión anterior de esta tabla se comprobó en ``37adc62``). **La población es de 59 grupos** (A a Z, AA a AZ y BA a BG; siete bloques de 7, 10, 9, 10, 9, 8 y 6 filas), no de 75: la cifra de 75 es la de los grupos de la 1.4.2 (§15.5). Estados: **Cubierto** (el resultado está en la autoridad citada; «con restricción», «regla» o «decisiones pendientes» precisan su alcance), **Parcial** (una parte está integrada y el resto tiene actividad prevista), **Pendiente** (sin resultado integrado; se indica la actividad prevista) y **Fuera de alcance** (ninguno). Solo queda pendiente lo que depende de la publicación, con la indicación «se completa en el commit de evidencia de cierre».
 
 .. list-table::
    :header-rows: 1
@@ -2399,19 +2399,19 @@ Control de cobertura de los grupos A a BG del §191. Son responsabilidades, no a
      - Registro de ejecuciones, RUN-1.4.3, «Configuración inicial» (``develop`` = ``origin/develop`` = ``5d15513``, árbol, *stash*, *worktrees*, hooks, temporales); cifras de cierre de la 1.4.2 (§11) contrastadas en RUN-1.4.2 (71 commits, 35 archivos)
    * - B
      - Reconciliación focalizada de obligaciones
-     - Parcial
-     - coordinación (``c882fdf``); ``obligations-reconciliation`` (en curso)
-     - Matriz de cumplimiento: obligaciones de cierre de la 1.4.2 reconciliadas (``PENDING`` a ``SATISFIED`` o ``NOT_VERIFIED``). Pendiente: I141-07, I141-46 e I141-124b sin cambio de estado y ninguna obligación I143 en la matriz (0 filas en ``37adc62``)
+     - Cubierto
+     - coordinación (``c882fdf``); ``obligations-reconciliation`` (``8c911f8``)
+     - Matriz de cumplimiento: obligaciones de cierre de la 1.4.2 contrastadas una a una (``c882fdf``); I141-07 e I141-46 siguen ``PARTIAL`` e I141-124b ``NONCOMPLIANT`` tras contrastarlas (``obligations-reconciliation/findings/progress.md``); 133 obligaciones I143 registradas con evidencia de ``37adc62``. La actualización de las filas I143 que dependen del cierre se completa en el commit de evidencia de cierre
    * - C
      - Inventario de artefactos propios
-     - Parcial
-     - ``knowledge-recovery`` (carpeta ``recovery-inventory/``); ``knowledge-recovery-second-pass``
-     - ``.agents/workspace/recovery-inventory/inventory.tsv`` (594 filas) y :ref:`coordinación de agentes, §19.8 <project-management-agent-coordination-19-8-disposicion-de-artefactos>`. En ``37adc62`` quedan 84 filas ``DEFERRED`` (77 directorios de ``/tmp`` clasificados solo por nombre); su resolución es de la segunda pasada
+     - Cubierto
+     - ``knowledge-recovery``; ``knowledge-recovery-second-pass`` (``4c7d65c``); ``preservation-corrections``
+     - ``.agents/workspace/recovery-inventory/inventory.tsv``: 1230 filas, ninguna ``DEFERRED`` (las 84 de ``37adc62`` resueltas archivo por archivo); miembros de las filas de grupo y elementos sueltos de ``/tmp`` inventariados (AP-05, AP-09 corregidos); coordinación de agentes, §19.8
    * - D
      - Recuperación de hallazgos
      - Parcial
      - ``knowledge-recovery``; ``knowledge-recovery-second-pass``
-     - Hallazgos de agentes de la 1.4.0 a la 1.4.2 conservados en once carpetas de ``.agents/workspace/`` (``PRESERVED_AS_EVIDENCE``); la disposición es por archivo, no por hallazgo individual (evaluación del §20 en ``recovery-inventory/README.md``, «Completitud semántica: parcial»)
+     - Todo archivo de hallazgos conservado tiene disposición; los hallazgos **dentro** de cada archivo no la tienen individualmente (``recovery-inventory/README.md``, §20, «Completitud semántica: parcial»; matriz, I143-19 ``PARTIAL``). No depende de la publicación: queda para una instrucción posterior
    * - E
      - Preservación experimental
      - Cubierto
@@ -2424,9 +2424,9 @@ Control de cobertura de los grupos A a BG del §191. Son responsabilidades, no a
      - ``recovery-inventory/verification.json``: siete evidencias con reproducción (cinco idénticas, una coherente sin igualdad de bytes, una parcial). Restricción: ninguna repite la inferencia de modelos
    * - G
      - Reconciliación de conocimiento y evidencia
-     - Parcial
-     - ``knowledge-recovery``; ``cross-authority-reconciliation``
-     - Ubicaciones conservadas añadidas a seis investigaciones de ``doc/knowledge-base/research/`` (KR-4); coordinación de agentes, §19.4 y §19.6 corregidas (KR-3). La evaluación de ausencia de pérdida (§20) vive solo en el workspace y sin veredicto absoluto
+     - Cubierto con restricción
+     - ``knowledge-recovery``; ``cross-authority-reconciliation``; ``preservation-corrections``
+     - Evaluación de ausencia de pérdida por las diez dimensiones del §20, sin veredicto absoluto (``recovery-inventory/README.md``; matriz, I143-20 ``SATISFIED``); citas de ``/tmp`` en ``doc/`` con su copia conservada al lado (KR-4; AP-06). Restricción: la dimensión «Independencia» depende de la publicación y se completa en el commit de evidencia de cierre
    * - H
      - Establecimiento de ``.agents/``
      - Cubierto
@@ -2444,9 +2444,9 @@ Control de cobertura de los grupos A a BG del §191. Son responsabilidades, no a
      - Coordinación de agentes, §7 y §19.6; ``.agents/context/common.md`` §6; Skill ``findings-preservation``
    * - K
      - Manifiestos y procedencia
-     - Parcial
-     - ``agent-roles-and-skills``; todas las actividades
-     - Coordinación de agentes, §19.5 (ocho campos obligatorios). Medido en ``37adc62``: cuatro carpetas integradas sin ``manifest.json`` y dos manifiestos sin ``reproduction`` ni ``limitations`` (§16.3)
+     - Cubierto
+     - ``agent-roles-and-skills``; ``workspace-integrity`` (``00f213b``); coordinación (``adff5b0``, ``356cb9b``)
+     - Coordinación de agentes, §19.5; ``tools/governance/check_agent_workspace.py`` (38 pruebas) dentro del gate ``requirements``. Medido en ``3ccdddd``: 45 de 45 carpetas lo pasan con ``--git`` (§16.3); en ``37adc62`` no pasaba ninguna de 33
    * - L
      - Context Engineering
      - Cubierto
@@ -2496,12 +2496,12 @@ Control de cobertura de los grupos A a BG del §191. Son responsabilidades, no a
      - Ejecución concurrente
      - Cubierto (regla)
      - ``agent-roles-and-skills``
-     - Coordinación de agentes, §20 (descomposición, §80) y §3; su aplicación en esta ejecución la verifica BE
+     - Coordinación de agentes, §20 (descomposición, §80) y §3; aplicación auditada en BE
    * - V
      - Aislamiento de escritura
      - Cubierto (regla)
      - ``agent-roles-and-skills``
-     - Coordinación de agentes, §5, §6 y §20 (§82)
+     - Coordinación de agentes, §5, §6 y §20 (§82). Aplicación auditada: AC-01 (autoridades transversales con más de un responsable) y AC-02 (``write_scope`` que se contienen)
    * - W
      - Recuperación de agentes
      - Cubierto (regla)
@@ -2514,14 +2514,14 @@ Control de cobertura de los grupos A a BG del §191. Son responsabilidades, no a
      - Coordinación de agentes, §7 y §20 (§83); campo ``dependencies`` de la asignación
    * - Y
      - Integración consistente
-     - Cubierto
+     - Cubierto con restricción
      - coordinación; ``integration-consistency``
-     - Coordinación de agentes, §5 (fusión con ``--no-commit``, filas, índices y vista en el mismo commit); Skill ``consistent-integration``
+     - Coordinación de agentes, §5 (fusión con ``--no-commit``, filas, índices y vista en el mismo commit); Skill ``consistent-integration``; guiones de integración conservados en ``integration-consistency/scripts/``. Restricción: dos fusiones (``2d0082b``, ``065758e``) se crearon con enlaces rotos (I143-88)
    * - Z
      - Cualificación de I141-124b
      - Parcial
-     - ``integration-consistency``
-     - ``.agents/workspace/integration-consistency/``: la sonda sintética discrimina y la línea de la 1.4.2 da 17 de 26 commits con fallo. Pendiente: resultado sobre la línea de la 1.4.3 (al cierre) y la fila de I141-124b, que sigue ``NONCOMPLIANT`` en la matriz de cumplimiento
+     - ``integration-consistency`` (``8a9befc``, ``f9362da``)
+     - ``.agents/workspace/integration-consistency/``: sonda sintética con tres tipos de defecto que falla solo en su columna; poblaciones del §87 comprobadas; en la 1.4.3 la vista cambia en 25 commits (22 en la línea) y 11 de 13 regeneraciones auditadas no correspondían a un cambio de disposición (AC-08). I141-124b sigue ``NONCOMPLIANT`` y la reincidencia I143-88 está abierta (§16.4). El resultado sobre la línea completa de la 1.4.3 se completa en el commit de evidencia de cierre
    * - AA
      - Revalidación de ADR-0022
      - Cubierto
@@ -2654,50 +2654,50 @@ Control de cobertura de los grupos A a BG del §191. Son responsabilidades, no a
      - Trazabilidad, §14.2 (§175 a §185); organización multiplataforma, §17.5
    * - BA
      - Preparación de reconciliación semántica
-     - Parcial
-     - ``domain-and-requirements-independence``; ``continuity-and-metrics``
-     - Trazabilidad, §14.3; §16.5 de este plan (pendiente de integración)
+     - Cubierto
+     - ``domain-and-requirements-independence``; ``continuity-and-metrics``; ``semantic-corrections``
+     - Trazabilidad, §14.3 (Q1 a Q21 tras AS-04); §16.5 de este plan
    * - BB
      - Auditoría técnica independiente
-     - Pendiente
-     - auditorías independientes (en curso)
-     - —
+     - Cubierto
+     - auditoría técnica (``8dd4824``); ``workspace-integrity``; coordinación (``adff5b0``, ``f9362da``)
+     - ``independent-audit/findings/audit-technical-97b50c5.md`` (AT-01 a AT-08); disposiciones en ``workspace-integrity/findings/workspace-integrity.md`` (AT-01 a AT-03, AT-07, AT-08); AT-04 por los manifiestos de ``adff5b0``, AT-05 como I143-88 y AT-06 por el verificador sucesor de ``f9362da``
    * - BC
      - Auditoría semántica independiente
-     - Pendiente
-     - auditorías independientes (en curso)
-     - —
+     - Cubierto
+     - auditoría semántica (``8dd4824``); ``semantic-corrections`` (``defb14d``, ``1c4c8b3``)
+     - ``independent-audit/findings/audit-semantic-97b50c5.md`` (AS-01 a AS-09); ``semantic-corrections/findings/corrections.md``: 8 ``CORRECTED`` y AS-02 ``PARTIALLY_CORRECTED`` (decisión reservada R-A5)
    * - BD
      - Auditoría de preservación y recuperación
-     - Pendiente
-     - auditorías independientes; prueba desde configuración limpia (en curso)
-     - —
+     - Cubierto
+     - auditoría de preservación (``defb14d``); ``clean-configuration-recovery`` (``7d44959``); ``preservation-corrections`` (``3ccdddd``)
+     - ``independent-audit/findings/audit-preservation-97b50c5.md`` (AP-01 a AP-11); ``preservation-corrections/findings/dispositions.md``: AP-10 ``NOT_CORRECTED`` por decisión reservada (§16.4) y AP-06 ``PARTIALLY_CORRECTED`` con PC-1 a PC-3 aplicadas en la fusión; recuperación desde un clon limpio de ``97b50c5``: 10 de 11 elementos documentales, siete gates, una reproducción exacta y una parcial, sin dependencia de Thyrox, referencias ni ``/tmp`` (``clean-configuration-recovery/README.md``)
    * - BE
      - Verificación de coordinación
-     - Pendiente
-     - auditorías independientes (en curso)
-     - —
+     - Cubierto con restricción
+     - auditoría de coordinación (``8dd4824``); coordinación (``600505e``, ``f9362da``); ``workspace-integrity``
+     - ``independent-audit/findings/audit-coordination-97b50c5.md`` (AC-01 a AC-13); RUN-1.4.3, «Coordinación» e «Incidencias» (INC1 a INC5). Restricción: no hay una tabla de disposición de los AC; tienen disposición localizada AC-03, AC-07 y AC-12 (``workspace-integrity``), AC-01, AC-05, AC-06 y AC-09 (RUN-1.4.3), AC-08, AC-10 y AC-11 (``integration-consistency/README.md``); no se localizó la de AC-02, AC-04 y AC-13 (§16.3)
    * - BF
      - Integración y publicación
      - Parcial
      - coordinación
-     - Integración en curso en ``process/agent-development-reconciliation`` (12 commits *first-parent* hasta ``37adc62``); publicación en ``develop`` pendiente (``develop`` = ``5d15513``)
+     - Integración en ``process/agent-development-reconciliation`` hasta ``3ccdddd`` (29 commits *first-parent*); ``develop`` = ``5d15513``. La publicación se completa en el commit de evidencia de cierre
    * - BG
      - Continuidad efectiva
      - Parcial
      - ``continuity-and-metrics``; cierre
-     - §16.2 a §16.6 de este plan (pendientes de integración); la frontera definitiva se fija al cierre
+     - §16.2 a §16.6 de este plan medidos en ``3ccdddd``; la frontera definitiva y la configuración publicada se completa en el commit de evidencia de cierre
 
-**Recuento** (59 grupos): Cubierto 46 (dos con restricción, cuatro como regla cuya aplicación verifica BE y uno con decisiones pendientes), Parcial 9 (B, C, D, G, K, Z, BA, BF, BG), Pendiente 4 (BB, BC, BD, BE), Fuera de alcance 0. El porcentaje de grupos cubiertos no es una medida de la completitud de ehangor (§208).
+**Recuento** (59 grupos, en ``3ccdddd``): Cubierto 55 (cinco con restricción: F, AB, G, Y y BE; cuatro como regla: U, V, W y X; uno con decisiones pendientes: AY), Parcial 4 (D, Z, BF y BG; D no depende de la publicación), Pendiente 0, Fuera de alcance 0. En ``37adc62`` eran 46, 9, 4 y 0. El porcentaje de grupos cubiertos no es una medida de la completitud de ehangor (§208).
 
 .. _project-management-continuity-plan-16-3-metricas:
 
-16.3 Métricas iniciales y provisionales (1.4.3, §207 a §209)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+16.3 Métricas iniciales y de cierre (1.4.3, §207 a §209)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-**Configuraciones (§209).** *Inicial*: ``5d15513`` (publicación de la 1.4.2 e inicio de la 1.4.3; RUN-1.4.3). *Candidata provisional*: ``37adc62``, punta de ``process/agent-development-reconciliation`` cuando se encargó esta medición. ``37adc62`` **no** es la configuración verificada, integrada ni publicada de la 1.4.3: la rama de trabajo ya avanzó después (segunda pasada de preservación y manifiestos completados) y los valores de cierre se recalculan con el mismo medio sobre la configuración de cierre; ninguna cifra de esta tabla es definitiva para otra configuración.
+**Configuraciones (§209).** *Inicial*: ``5d15513`` (publicación de la 1.4.2 e inicio de la 1.4.3; RUN-1.4.3). *Candidata intermedia*: ``37adc62`` (medición de la primera fase de esta actividad; se conserva, no se reescribe). *Integrada de cierre*: ``3ccdddd``, última fusión de ``process/agent-development-reconciliation`` antes del cierre. El commit publicado añadirá sobre ``3ccdddd`` solo la evidencia de cierre (y la respuesta de cierre, que no se versiona); las cifras de ``3ccdddd`` no son las de la configuración publicada en lo que ese commit cambie (commits, archivos, obligaciones de cierre). Ninguna cifra de una columna vale para otra configuración.
 
-**Medio de reproducción.** ``.agents/workspace/continuity-and-metrics/scripts/measure-execution-metrics.py`` extrae cada commit con ``git archive`` en un directorio temporal, lo indexa sin commits y ejecuta los verificadores **de ese commit**; cada métrica del resultado lleva su población y su orden (``results/metrics-5d15513.json`` y ``results/metrics-37adc62.json``; la columna «Clave» nombra el campo). Orden: ``python3 -I .agents/workspace/continuity-and-metrics/scripts/measure-execution-metrics.py --repo . --base 5d15513 --rev <sha> --python .venv/bin/python --output <salida.json> --run-gates``. Las filas marcadas *Inspeccionado* se leen de la autoridad citada y no las recalcula el guion; las ``NOT_VERIFIED`` usan las clases de la :doc:`matriz de cumplimiento </project-management/compliance-matrix>` (§1).
+**Medio de reproducción.** ``.agents/workspace/continuity-and-metrics/scripts/measure-execution-metrics.py`` ejecuta, sobre cada commit, los verificadores **de ese commit**; cada métrica del resultado lleva su población y su orden (``results/metrics-5d15513.json``, ``results/metrics-37adc62.json`` y ``results/metrics-3ccdddd.json``; la columna «Clave» nombra el campo). ``5d15513`` y ``37adc62`` se midieron con la versión ``1271fa2`` (árbol de ``git archive`` indexado sin commits); ``3ccdddd``, con la versión ``9afeec4`` (*worktree* desprendido, que se elimina al terminar, y dos métricas nuevas: verificador del workspace y auditorías). Orden: ``python3 -I .agents/workspace/continuity-and-metrics/scripts/measure-execution-metrics.py --repo . --base 5d15513 --rev <sha> --python .venv/bin/python --output <salida.json> --scratch <temporal> --run-gates``. Las filas *Inspeccionado* se leen de la autoridad citada y no las recalcula el guion; las ``NOT_VERIFIED`` usan las clases de la :doc:`matriz de cumplimiento </project-management/compliance-matrix>` (§1).
 
 **Lecturas que la tabla no permite (§208).** Los grupos cubiertos (§16.2) no son un porcentaje de completitud de ehangor; las actividades no son instancias de agentes; un experimento reproducido no es un modelo cualificado (ninguno lo está); los archivos modificados no son conocimiento preservado.
 
@@ -2709,109 +2709,137 @@ Control de cobertura de los grupos A a BG del §191. Son responsabilidades, no a
      - Métrica y población (denominador)
      - ``5d15513``
      - ``37adc62``
+     - ``3ccdddd`` (cierre)
      - Clave o fuente
    * - Configuración
      - Commits alcanzables desde la configuración
      - 445
      - 557
+     - 638
      - ``configuration.commits_reachable``
    * - Configuración
      - Commits de la ejecución (``5d15513..<sha>``); fusiones; commits de la línea de integración (*first-parent*)
      - 0; 0; 0
      - 112; 9; 12
+     - 193; 17; 29
      - ``configuration.commits_since_base``, ``merges_since_base``, ``first_parent_commits_since_base``
    * - Configuración
      - Archivos versionados en el árbol
      - 623
      - 907
+     - 1485
      - ``configuration.tracked_files``
    * - Configuración
-     - Rutas distintas entre ``5d15513`` y la configuración (renombrados con ``-M``)
+     - Rutas distintas desde ``5d15513`` (renombrados con ``-M``)
      - 0
      - 393: 284 añadidas, 78 modificadas, 31 renombradas, 0 eliminadas. Fuera de ``doc/``: 283 en ``.agents/``, 3 en ``tests/``, 2 en ``tools/`` y ``pyproject.toml``; en ``doc/``: 104 (1 añadida, ADR-0041; 73 modificadas; 30 renombradas)
+     - 976: 862 añadidas, 83 modificadas, 31 renombradas, 0 eliminadas. Fuera de ``doc/``: 859 en ``.agents/``, 5 en ``tests/``, 4 en ``tools/``, ``pyproject.toml`` y ``README.md``; en ``doc/``: 106 (1 añadida, ADR-0041; 75 modificadas; 30 renombradas)
      - ``configuration.files_changed_since_base``
    * - Configuración
      - Ramas locales, *worktrees* y *stashes* (estado del repositorio, no de un commit)
      - Inspeccionado en RUN-1.4.3, «Configuración inicial»: ramas locales ``develop`` y ``main``, un *worktree*, *stash* vacío
-     - Medido el 2026-11-30 a las 08:47 UTC: 20 ramas locales, 12 *worktrees*, 0 *stashes*; incluye ramas y *worktrees* de actividades posteriores a ``37adc62`` (auditorías, recuperación limpia)
+     - Medido el 2026-11-30 a las 08:47 UTC: 20 ramas locales, 12 *worktrees*, 0 *stashes*
+     - Medido el 2026-11-30 a las 11:11 UTC: 25 ramas locales, 4 *worktrees*, 0 *stashes*; incluye las ramas ``ws/`` de las actividades de cierre
      - ``repository_state``
    * - Agentes
-     - Commits que cambian la vista generada de disposición: en la línea de integración (frente a su primer padre) y en ramas, sin fusiones
+     - Commits que cambian la vista generada de disposición: en la línea de integración (frente a su primer padre); en ramas, sin fusiones
      - 0; 0
-     - 11 en la línea (las nueve fusiones, ``b76c634`` y ``8a9befc``); 3 en ramas, los tres de ``ws/semantic-document-identity``, que tenía delegación exclusiva del CSV y de la vista: ``d3ba212``, ``14f26c9`` y ``9571f86``
+     - 11 (las nueve fusiones, ``b76c634`` y ``8a9befc``); 3, los tres de ``ws/semantic-document-identity``, que tenía delegación exclusiva del CSV y de la vista: ``d3ba212``, ``14f26c9`` y ``9571f86``
+     - 24 (las 17 fusiones y siete commits del coordinador); los mismos 3
      - ``configuration.view_regenerations``
    * - Conocimiento
-     - Carpetas de ``.agents/workspace/``: con ``manifest.json``; con ``assignment.md``
+     - Carpetas de ``.agents/workspace/``; con ``manifest.json``; con ``assignment.md``
      - 0 (``.agents/`` no existe)
      - 33; 29; 4
+     - 45; 45; 16
      - ``knowledge.workspace_activities``
    * - Conocimiento
      - Manifiestos con los ocho campos obligatorios de la :ref:`coordinación de agentes, §19.5 <project-management-agent-coordination-19-5-manifiesto>`
      - —
      - 27 de 29; sin ``reproduction`` ni ``limitations``: ``recovery-inventory`` y ``stakeholder-reconciliation``; sin manifiesto: ``domain-and-requirements-independence``, ``methodological-reconciliation``, ``semantic-document-identity`` y ``thyrox-evaluation``
+     - 45 de 45
      - ``knowledge.manifest_required_fields``
    * - Conocimiento
-     - Filas del inventario de recuperación por disposición. Artefactos con actividad (239) y directorios de ``/tmp`` sin actividad (355) son unidades distintas y no se suman
+     - Carpetas que pasan ``check_agent_workspace --git`` (contrato del §19.5, identidad SHA-256 de los artefactos y commit de integración)
+     - — (sin ``.agents/``)
+     - 0 de 33, con el verificador de ``3ccdddd`` (no existía en ``37adc62``): 69 problemas y 23 archivos no declarados (``results/check-agent-workspace-37adc62.txt``)
+     - 45 de 45; «agent workspace: 45 folders; 757 artifacts; 0 problems; 0 undeclared files»
+     - ``knowledge.workspace_verifier``
+   * - Conocimiento
+     - Filas del inventario de recuperación por disposición: artefactos con actividad y filas sin actividad (directorios o grupos de ``/tmp``), unidades distintas que no se suman
      - — (inventario inexistente)
-     - Artefactos: ``PRESERVED_AS_EVIDENCE`` 142, ``INTEGRATED`` 27, ``SUPERSEDED`` 15, ``DISCARDED`` 43, ``DEFERRED`` 7, ``NOT_RECOVERED`` 5. Directorios: ``DISCARDED`` 278, ``DEFERRED`` 77. ``UNVERIFIABLE`` y ``PENDING_INTEGRATION`` 0
+     - 594. Artefactos (239): ``PRESERVED_AS_EVIDENCE`` 142, ``INTEGRATED`` 27, ``SUPERSEDED`` 15, ``DISCARDED`` 43, ``DEFERRED`` 7, ``NOT_RECOVERED`` 5. Sin actividad (355): ``DISCARDED`` 278, ``DEFERRED`` 77
+     - 1230. Artefactos (729): ``PRESERVED_AS_EVIDENCE`` 620, ``INTEGRATED`` 30, ``SUPERSEDED`` 23, ``DISCARDED`` 52, ``NOT_RECOVERED`` 4. Sin actividad (501): ``DISCARDED`` 377, ``SUPERSEDED`` 65, ``INTEGRATED`` 59. ``DEFERRED`` 0
      - ``knowledge.recovery_inventory``
    * - Conocimiento
-     - Evidencias con reproducción registrada; medios propios con SHA-256 registrado que se localizaron y coinciden
+     - Evidencias con reproducción registrada en ``verification.json``; medios propios con SHA-256 registrado que se localizaron y coinciden
      - —
-     - 7: 5 idénticas, 1 coherente sin igualdad de bytes (contenedores MKV), 1 parcial; 23 de 23 medios coinciden. Ninguna repite la inferencia de modelos
+     - 7: 5 idénticas, 1 coherente sin igualdad de bytes (contenedores MKV), 1 parcial; 23 de 23. Ninguna repite la inferencia de modelos
+     - Igual (7; 23 de 23)
      - ``knowledge.reproductions``
    * - Agentes
      - Contratos de rol; Skills
      - 0; 0
      - 14; 9
+     - 14; 9
      - ``agents.roles_defined``, ``agents.skills_defined``
    * - Agentes
-     - Roles declarados por las diez actividades integradas de la 1.4.3 (README, ``assignment.md`` o manifiesto de cada una)
+     - Roles declarados por las actividades de la 1.4.3
      - —
-     - 9 de 14: ``coordinator``, ``research``, ``knowledge-management``, ``business-analysis``, ``domain-analysis``, ``requirements``, ``ui-ux``, ``architecture``, ``qa``. Sin uso: ``core-engineering``, ``devops``, ``security``, ``ai-ml``, ``multimedia``
-     - Inspeccionado; el guion solo cuenta el campo de rol de los manifiestos (``agents.roles_declared_in_manifests``)
+     - 9 de 14 (Inspeccionado en README, ``assignment.md`` o manifiesto de las diez actividades integradas)
+     - 10 de 14, medido en los campos ``role``/``roles`` de los manifiestos: ``architecture``, ``business-analysis``, ``coordinator``, ``devops``, ``domain-analysis``, ``knowledge-management``, ``qa``, ``requirements``, ``research``, ``ui-ux``. Sin uso: ``core-engineering``, ``security``, ``ai-ml``, ``multimedia``
+     - ``agents.roles_declared_in_manifests``
    * - Agentes
-     - Actividades de la 1.4.3 integradas (fusiones y la actividad propia del coordinador)
+     - Actividades de la 1.4.3 integradas (ramas ``ws/`` fusionadas y la actividad propia del coordinador)
      - 0
      - 10
-     - ``git log --first-parent 5d15513..37adc62``; §16.2
+     - 21 (20 ramas ``ws/`` y ``integration-consistency``)
+     - ``git branch --merged 3ccdddd``; ``git log --first-parent``
    * - Agentes
      - Instancias de agente ejecutadas, *handoffs* y recuperaciones
      - ``NOT_VERIFIED``
      - ``NOT_VERIFIED``
+     - ``NOT_VERIFIED``
      - Evidencia no localizada: el repositorio no registra instancias del entorno; una actividad no es una instancia
    * - Agentes
-     - Incumplimientos, conflictos e incidencias de coordinación
-     - ``NOT_VERIFIED`` en esta configuración
-     - ``NOT_VERIFIED`` en esta configuración
-     - Evidencia no localizada en ``37adc62``: el registro de ejecuciones los recoge después (campo «Incidencias» de RUN-1.4.3). Los incumplimientos de la matriz están en la fila de obligaciones (``NONCOMPLIANT``; entre ellos, I141-124b abierto)
+     - Incumplimientos (``NONCOMPLIANT`` de la matriz); conflictos e incidencias de coordinación
+     - 6; ``NOT_VERIFIED``
+     - 6; ``NOT_VERIFIED`` (registro posterior)
+     - 7 (I143-88 nuevo, reincidencia de I141-124b); RUN-1.4.3, «Incidencias»: INC1 a INC5, entre ellas un conflicto de fusión (INC2), y tres incidencias de agentes (Inspeccionado)
+     - ``compliance.obligations``; registro de ejecuciones, RUN-1.4.3
    * - Metodología
      - ADR; disposiciones de la auditoría individual (§144 a §152)
      - 40; sin auditoría
      - 41; ``RETAIN`` 24, ``RESTRICT`` 9, ``REVALIDATE`` 4, ``DEFER`` 2, ``HISTORICAL`` 2 (41 de 41)
+     - Igual; decisiones reservadas R-A1 a R-A5 (R-A5 nueva, sin cambiar disposiciones)
      - ``architecture.adr_files``, ``architecture.adr_audit_dispositions``
    * - Metodología
      - Autoridades evaluadas y reconciliadas; contradicciones
      - ``NOT_VERIFIED``
-     - ``NOT_VERIFIED``; contradicciones halladas y corregidas por ``cross-authority-reconciliation``: 2 (filas «derivada» de AR-P-04 y KR-3, Inspeccionado)
-     - Evidencia insuficiente: no hay una población cerrada de autoridades evaluadas; los 104 archivos de ``doc/`` cambiados no equivalen a autoridades reconciliadas
+     - ``NOT_VERIFIED``; contradicciones halladas y corregidas por ``cross-authority-reconciliation``: 2 (Inspeccionado)
+     - ``NOT_VERIFIED``; más las corregidas por la auditoría semántica (AS-03 a AS-09)
+     - Evidencia insuficiente: no hay una población cerrada de autoridades evaluadas; los archivos de ``doc/`` cambiados no equivalen a autoridades reconciliadas
    * - Arquitectura
      - Renombrados por extensión
      - 0
      - 31: 13 ``.puml``, 13 ``.svg``, 5 ``.rst`` (cuatro documentos de arquitectura y un *fixture*)
+     - Igual (31)
      - ``architecture.renamed_paths_since_base``
    * - Arquitectura
      - Filas de ``semantic-document-identity/findings/updated-references.tsv``
      - —
      - 46 filas (la actividad declara 102 referencias en 44 archivos)
+     - Igual
      - ``architecture.updated_reference_rows``
    * - Dominio
      - Conceptos (DC); relaciones (RC); invariantes (IN); preguntas (Q): identificadores distintos en tablas del modelo conceptual
      - 28; 39; 16; 18
      - 28; 39; 16; 21 (Q19 a Q21 nuevas)
+     - 28; 39; 16; 21
      - ``domain_and_requirements.concepts``, ``relations``, ``invariants``, ``questions``
    * - Dominio
      - Cardinalidades pendientes
+     - 10
      - 10
      - 10
      - Inspeccionado: :ref:`modelo conceptual, §12.11 <analysis-domain-model-1211-poblaciones>`; no recalculado
@@ -2819,41 +2847,48 @@ Control de cobertura de los grupos A a BG del §191. Son responsabilidades, no a
      - Población del modelo de requisitos: UC; especificaciones; FR; BR; SUP; D; R
      - 43; 41; 133; 55; 76; 28; 58
      - 43; 41; 133; 55; 76; 28; 62 (R-59 a R-62 nuevos)
+     - 43; 41; 133; 55; 76; 28; 62
      - ``domain_and_requirements.requirements_population``
    * - Requisitos
      - Entradas del inventario de requisitos condicionados por tecnología (clasificación de requisitos, §6.2)
      - 0 (sección inexistente)
-     - 80 (la autoridad declara 149 identificadores distintos; transiciones propuestas, no aplicadas)
+     - 80 (149 identificadores declarados; transiciones propuestas, no aplicadas)
+     - 80
      - ``domain_and_requirements.technology_conditioned_entries``
    * - Calidad
      - Pruebas: recogidas; satisfactorias; fallidas; deseleccionadas (población ``not windows and not network``)
      - 1158; 1142; 0; 16
      - 1158; 1142; 0; 16
+     - 1196; 1180; 0; 16 (38 recogidas más que en ``37adc62``; el verificador del workspace declara 38 pruebas)
      - ``quality.gates.value.record.tests.totals``
    * - Calidad
-     - Verificaciones de ``run_checks`` con código 0, sobre el árbol extraído
-     - 7 de 7 (format, lint, types, architecture, requirements, docs, tests)
-     - 7 de 7 (las mismas)
+     - Verificaciones de ``run_checks`` con código 0
+     - 7 de 7 (format, lint, types, architecture, requirements, docs, tests), árbol extraído
+     - 7 de 7, árbol extraído
+     - 7 de 7 en un *worktree* desprendido; ``requirements`` incluye ya ``check_agent_workspace --git``
      - ``quality.gates``
    * - Calidad
-     - Obligaciones de la matriz de cumplimiento: total; ``SATISFIED``; ``PARTIAL``; ``PENDING``; ``DEFERRED``; ``NOT_VERIFIED``; ``NONCOMPLIANT``. Filas I143
+     - Obligaciones de la matriz de cumplimiento: total; ``SATISFIED``; ``PARTIAL``; ``PENDING``; ``DEFERRED``; ``NOT_VERIFIED``; ``NONCOMPLIANT``. De ellas, I143
      - 1086; 975; 27; 7; 1; 70; 6. I143: 0
-     - 1086; 977; 27; 1; 1; 74; 6. I143: 0 (``obligations-reconciliation`` en curso)
-     - ``compliance.obligations``, ``compliance.i143_rows``
+     - 1086; 977; 27; 1; 1; 74; 6. I143: 0
+     - 1219; 1064; 45; 20; 1; 82; 7. I143: 133 (87 ``SATISFIED``, 18 ``PARTIAL``, 19 ``PENDING``, 8 ``NOT_VERIFIED``, 1 ``NONCOMPLIANT``), con evidencia de ``37adc62``; las filas de cierre se actualizan en el cierre
+     - ``compliance.obligations``
    * - Calidad
-     - Auditorías independientes de la 1.4.3; hallazgos (QA143); correcciones y reverificaciones
+     - Auditorías independientes de la 1.4.3 (informes ``audit-<tipo>-<sha>.md``); hallazgos; disposiciones en tablas de ``findings/``; reverificaciones
      - 0
-     - 0 (auditorías en curso, no integradas)
-     - ``quality.audit_findings_qa143``
+     - 0 (en curso)
+     - 4 auditorías de ``97b50c5`` (técnica 8, semántica 9, preservación 11, coordinación 13): 41 hallazgos; en tablas: ``CORRECTED`` 24, ``PARTIALLY_CORRECTED`` 3, ``NOT_CORRECTED`` 1; sin fila de tabla 13 (AC-01, AC-02, AC-04, AC-05, AC-06, AC-08, AC-09, AC-10, AC-11, AC-13, AT-04, AT-05, AT-06), de los que diez tienen disposición en otro registro (§16.2, BB y BE). Reverificación independiente de las correcciones: ``NOT_VERIFIED`` (evidencia no localizada)
+     - ``quality.independent_audits``
 
-**Diferencia de obligaciones.** Entre ``5d15513`` y ``37adc62`` la población de la matriz no cambia (1086): seis obligaciones de cierre de la 1.4.2 pasan de ``PENDING`` a ``SATISFIED`` (2) o ``NOT_VERIFIED`` (4). Las obligaciones de la 1.4.3 no están todavía en la matriz.
+**Diferencia de obligaciones.** De ``5d15513`` a ``37adc62`` la población no cambia (1086): seis obligaciones de cierre de la 1.4.2 pasan de ``PENDING`` a ``SATISFIED`` (2) o ``NOT_VERIFIED`` (4). De ``37adc62`` a ``3ccdddd`` se añaden las 133 obligaciones I143 (1086 + 133 = 1219); las demás instrucciones no cambian de recuento por estado salvo por esas filas.
+
 
 .. _project-management-continuity-plan-16-4-frontera:
 
 16.4 Frontera de continuación (1.4.3, §227)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Estado en ``37adc62``, provisional hasta el cierre de la 1.4.3. Cada fila remite a la autoridad que conserva el detalle; no sustituye a ninguna (§227).
+Estado en ``3ccdddd``, configuración integrada de cierre (en ``37adc62`` se registró una primera versión); lo que depende de la publicación se completa en el commit de evidencia de cierre. Cada fila remite a la autoridad que conserva el detalle; no sustituye a ninguna (§227).
 
 .. list-table::
    :header-rows: 1
@@ -2863,20 +2898,20 @@ Estado en ``37adc62``, provisional hasta el cierre de la 1.4.3. Cada fila remite
      - Estado
      - Autoridad
    * - Configuración
-     - ``develop`` = ``origin/develop`` = ``5d15513``; ``main`` = ``origin/main`` = ``2409ffe``, sin cambios. Rama de trabajo ``process/agent-development-reconciliation``; ``37adc62`` es candidata provisional, no publicada. Población medida en el §16.3
+     - ``develop`` = ``origin/develop`` = ``5d15513``; ``main`` = ``origin/main`` = ``2409ffe``, sin cambios. Rama de trabajo ``process/agent-development-reconciliation`` en ``3ccdddd`` (193 commits desde ``5d15513``, 29 en la línea *first-parent*, 17 fusiones); siete verificaciones con código 0 en ``3ccdddd`` (§16.3). La publicación en ``develop`` se completa en el commit de evidencia de cierre
      - :doc:`Registro de ejecuciones </project-management/execution-register>`, RUN-1.4.3; :doc:`registro de ramas </project-management/repository-branches>`
    * - Actividades elegibles en la 1.4.3
-     - Por integrar o terminar: segunda pasada de preservación (``knowledge-recovery-second-pass``), obligaciones I143 (``obligations-reconciliation``), auditorías técnica, semántica, de preservación y de coordinación (§196 a §199; grupos BB a BE), prueba desde configuración limpia (§203 a §206), métricas de cierre con el medio del §16.3, cierre y publicación (grupo BF). Propuestas pendientes de la coordinación: ``proposals.md`` de cada actividad integrada (lista en ``cross-authority-reconciliation/findings/proposals.md``, C-5) y PR-01, PR-03 y PR-07 de ``architecture-revalidation``
-     - §16.2; ``.agents/workspace/<actividad>/findings/proposals.md``
+     - Del cierre: ejecución de ``integration-consistency/scripts/check-integration-line.sh`` sobre la línea completa de la 1.4.3 (I143-91); filas I143 que dependen del cierre en la matriz; RUN-1.4.3, «Examinada, publicada, resultado» y «Frontera»; ramas ``ws/`` de la 1.4.3 en el registro de ramas (la auditoría de coordinación halló que no se nombran); métricas de la configuración publicada con el guion del §16.3. Sin disposición localizada: AC-02, AC-04 y AC-13 de la auditoría de coordinación. Propuestas de los ``proposals.md`` de las actividades integradas: esta actividad no comprobó una a una cuáles siguen sin aplicar (entre ellas, el texto de la fila P5 de la trazabilidad, §14.3)
+     - §16.2; §16.3; ``.agents/workspace/<actividad>/findings/proposals.md``; :doc:`matriz de cumplimiento </project-management/compliance-matrix>`
    * - Actividades elegibles después de la 1.4.3
      - Reconciliación semántica de requisitos de la 1.5.0 (§16.5), sin implementación general de arquitectura (§226); experimentos que no dependen de D141-07 (§15.3, «Requiere cualificación adicional»)
      - §16.5; §15.3
    * - Dependencias
-     - La cobertura de B, Z y BF depende de ``obligations-reconciliation`` y de la línea de integración de la 1.4.3; BB a BE, de las auditorías; C, D, G y K, de la segunda pasada y de la corrección de manifiestos. La reconciliación semántica de UC-33 a UC-40 depende de D141-01, D141-05, D141-07 y D141-08 (§16.1)
+     - Z, BF y BG dependen del cierre y la publicación; D (disposición de los hallazgos dentro de cada archivo conservado) no depende de la publicación y queda para una instrucción posterior. La reconciliación semántica de UC-33 a UC-40 depende de D141-01, D141-05, D141-07 y D141-08 (§16.1), y R-A5 condiciona la lectura de la alternativa de procesamiento mediante servidor
      - §16.1; §16.2
    * - Decisiones reservadas (pendientes del Responsable; ninguna aprobada aquí)
-     - D141-01 a D141-09 (§16.1, con la pregunta reformulada de D141-03 y la de D141-05 por categoría); R-A1 a R-A4 (niveles de reutilización de ADR-0032, alcance de ADR-0034, campaña única en ADR-0021, evidencia del predecesor en ADR-0029); criterios de aprobación de ADR-0041 y versiones 1.1 del caso de desarrollo y del gobierno; DV-18 (definiciones con términos de la realización) y DV-19 (vigencia frente a existencia en UC-33 a UC-38); T-03 (redacción de IN-04 sin mecanismo); SH-07 como interesado; SH-03 y SH-04 como personas distintas; F-1 (actor User); dirección de la visión con importación y consumo multilingüe (R-1) y necesidades de importación e interoperabilidad (R-2, identificador por reservar); D-25 a D-28 (D-28, con Q13, Q15 y D-17, sigue en evaluación); reglas candidatas y DV-19 de DR-P-04
-     - §16.1; :doc:`índice de decisiones </architecture/decisions/index>`, «Auditoría de revalidación»; :doc:`diccionario del dominio </analysis/domain-dictionary>`, §6; ``cross-authority-reconciliation/findings/proposals.md`` (R-1 a R-5); ``stakeholder-reconciliation/findings/proposals.md`` (H); ``methodological-reconciliation/findings/methodological-reconciliation.md`` («Frontera»)
+     - D141-01 a D141-09 (§16.1, con la pregunta reformulada de D141-03 y la de D141-05 por categoría) y si Q20 y Q21 entran en D141-08 (§16.1); R-A1 a R-A4 (niveles de reutilización de ADR-0032, alcance de ADR-0034, campaña única en ADR-0021, evidencia del predecesor en ADR-0029) y **R-A5** (si la decisión 7 de ADR-0032, «No se construye un servidor», alcanza al procesamiento de UC-33 a UC-40 o solo a la ejecución del motor de la cola); **lectura de ADR-0023, decisión 1** (P-4 de ``semantic-corrections``: si Responsable del proyecto, Agente de implementación y Evaluador en Windows son *Project Roles* o denominaciones de quien asume los nueve roles del gobierno, §2); **AP-10** (sustituir o no por un marcador el nombre de la cuenta local de Windows que aparece en evidencia conservada de la campaña de Windows y en dos JSON de ``doc/quality/experiments/``, sin reescribir historia; si se sustituye, cambian tres SHA-256 y el manifiesto de la campaña); criterios de aprobación de ADR-0041 y versiones 1.1 del caso de desarrollo y del gobierno; DV-18 y DV-19; T-03 (IN-04); SH-07 como interesado; SH-03 y SH-04 como personas distintas; F-1 (actor User); dirección de la visión con importación y consumo multilingüe (R-1) y necesidades de importación e interoperabilidad (R-2); D-25 a D-28 (D-28, con Q13, Q15 y D-17, sigue en evaluación); reglas candidatas y DV-19 de DR-P-04; declaraciones del Responsable que solo constan fuera del repositorio (procesamiento en servidor, usuarios de ejemplo), registradas como preguntas en RUN-1.4.3
+     - §16.1; :doc:`índice de decisiones </architecture/decisions/index>`, «Auditoría de revalidación» (R-A1 a R-A5); :doc:`diccionario del dominio </analysis/domain-dictionary>`, §6; ``semantic-corrections/findings/proposals.md`` (P-4); ``preservation-corrections/findings/preservation-corrections.md`` (AP-10); ``cross-authority-reconciliation/findings/proposals.md`` (R-1 a R-5); ``stakeholder-reconciliation/findings/proposals.md`` (H); ``methodological-reconciliation/findings/methodological-reconciliation.md`` («Frontera»); :doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.4.3, «Incidencias»
    * - Preguntas del dominio
      - Q1 a Q21 abiertas o resueltas en parte; Q9, Q11 y Q13 restringidas por la instrucción sin responderse; Q19 (revisión de un segmento), Q20 (eliminación de un contenido y sus derivados) y Q21 (progreso de estudio) nuevas en la 1.4.3
      - :doc:`Modelo conceptual </analysis/domain-model>`, §9 y §12.10
@@ -2884,8 +2919,8 @@ Estado en ``37adc62``, provisional hasta el cierre de la 1.4.3. Cada fila remite
      - 80 entradas condicionadas por tecnología (149 identificadores; transiciones propuestas, no aplicadas); UC-33 a UC-40 y los de la frontera del §14.3 de la trazabilidad; residuo de MR-P-07 («modelo de lenguaje» en UC-35 y en el modelo de casos de uso, R-4); fecha de las guías de Apple en el análisis de requisitos (PR-02); población de casos de uso citada fuera de arquitectura (PR-06)
      - :doc:`Clasificación de requisitos </requirements/requirements-classification>`, §6; :doc:`trazabilidad </requirements/traceability>`, §14.3
    * - Evidencia disponible
-     - Investigaciones de la base de conocimiento; experimentos de ``doc/quality/experiments/`` y sus medios conservados en ``.agents/workspace/``; auditoría de ADR; evaluación AS-IS; métricas del §16.3 con su guion. Ningún modelo cualificado (``EXECUTABLE_NOT_QUALIFIED``); nada ejecutado en Android, iOS ni Windows nativo
-     - :doc:`Base de conocimiento </knowledge-base/index>`; :doc:`inventario de mecanismos </engineering/mechanism-inventory>`, §16; §15.2
+     - Investigaciones de la base de conocimiento; experimentos de ``doc/quality/experiments/`` y sus medios conservados en ``.agents/workspace/`` (45 carpetas que pasan ``check_agent_workspace --git``); auditoría de ADR; evaluación AS-IS; cuatro auditorías independientes de ``97b50c5`` y sus correcciones; recuperación desde un clon limpio; métricas del §16.3 con su guion. Ningún modelo cualificado (``EXECUTABLE_NOT_QUALIFIED``); nada ejecutado en Android, iOS ni Windows nativo
+     - :doc:`Base de conocimiento </knowledge-base/index>`; :doc:`inventario de mecanismos </engineering/mechanism-inventory>`, §16; ``.agents/workspace/independent-audit/findings/``; ``.agents/workspace/clean-configuration-recovery/``; §15.2
    * - Restricciones
      - Prohibido en la 1.4.3 seleccionar lenguaje, *framework* o *runtime*, implementar funcionalidad o fijar la arquitectura objetivo; «doblaje solo en servidor» y «local donde sea viable» no son decisiones (§16.1); licencias no comerciales por revisión; código privado de OGAM; guía 5.2.3 de Apple como evaluación, no como aplicación real; evidencia de Windows del predecesor, no de ehangor
      - §16.1; :doc:`organización multiplataforma </knowledge-base/research/multiplatform-organization-analysis>`, §17; :doc:`lista de riesgos </project-management/risk-list>`
@@ -2893,8 +2928,11 @@ Estado en ``37adc62``, provisional hasta el cierre de la 1.4.3. Cada fila remite
      - Responsable: decisiones reservadas. Coordinación: integración, filas de disposición, índices, vista generada, matriz de cumplimiento, registro de ejecuciones y este plan. Roles de agente: contratos de ``.agents/roles/`` (14), activados por asignación
      - :doc:`Gobierno </project-management/governance>`, §2; :doc:`coordinación de agentes </project-management/agent-coordination>`, §5 y §16
    * - Artefactos
-     - 33 carpetas de actividad en ``.agents/workspace/`` (índice ``README.md``), cada una con su autoridad de destino; inventario de recuperación; medios experimentales y guiones con SHA-256 registrado
+     - 45 carpetas de actividad en ``.agents/workspace/`` (índice ``README.md``), cada una con su autoridad de destino y verificadas por ``check_agent_workspace --git`` en el gate ``requirements``; inventario de recuperación de 1230 filas sin ``DEFERRED``; medios experimentales y guiones con SHA-256 registrado
      - Coordinación de agentes, §19; ``.agents/workspace/README.md``
+   * - Incumplimientos abiertos
+     - I141-124b (regeneraciones repetidas de la vista e integraciones inconsistentes) sigue ``NONCOMPLIANT``. **I143-88** (``NONCOMPLIANT``) es su reincidencia en la 1.4.3: las fusiones ``2d0082b`` y ``065758e`` se crearon con tres enlaces ``:doc:`` rotos; acción correctiva aplicada en ``7368367``; desde ese commit el guion de integración se detiene ante cualquier fallo de comprobación; la eficacia de la medida sobre la línea completa de la 1.4.3 (I143-91) se completa en el commit de evidencia de cierre. La resolución de ambos registros la decide la coordinación con esa evidencia
+     - Matriz de cumplimiento, §5.3 (I141-124b, I143-88); RUN-1.4.3, «Incidencias» (INC2); ``.agents/workspace/integration-consistency/``
    * - Bloqueos
      - Los heredados: borrado de ramas remotas integradas y protección de ramas (DN-09)
      - Registro de ramas, §7
@@ -2904,7 +2942,7 @@ Estado en ``37adc62``, provisional hasta el cierre de la 1.4.3. Cada fila remite
 16.5 Preparación para la 1.5.0 (1.4.3, §169 y §226)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-La reconciliación semántica de la 1.5.0 parte, en el orden del §169, de visión, necesidades, objetivos, procesos, dominio, comportamientos y restricciones, y solo después evalúa las realizaciones existentes; el código no es autoridad superior a las necesidades. El orden, la autoridad de partida y lo que condiciona cada paso están en la :ref:`trazabilidad, §14.3 <requirements-traceability-143-frontera-para-la-1-5-0>`, que este apartado no repite. Aquí se registra lo que cambió en las autoridades **después** de esa tabla y antes de ``37adc62``, por actividades integradas más tarde (comprobado leyendo cada autoridad):
+La reconciliación semántica de la 1.5.0 parte, en el orden del §169, de visión, necesidades, objetivos, procesos, dominio, comportamientos y restricciones, y solo después evalúa las realizaciones existentes; el código no es autoridad superior a las necesidades. El orden, la autoridad de partida y lo que condiciona cada paso están en la :ref:`trazabilidad, §14.3 <requirements-traceability-143-frontera-para-la-1-5-0>`, que este apartado no repite. Aquí se registra lo que cambió en las autoridades **después** de esa tabla, por actividades integradas más tarde (comprobado leyendo cada autoridad en ``3ccdddd``):
 
 .. list-table::
    :header-rows: 1
@@ -2926,7 +2964,7 @@ La reconciliación semántica de la 1.5.0 parte, en el orden del §169, de visi�
      - La entrada de P5 admite resultados importados solo en flujos propuestos y sin necesidad registrada (DR-P-02 aplicada); procesos del usuario y escenarios, §5.1 a §5.3, remiten a Q20 y Q21
      - :doc:`Procesos </analysis/processes>`
    * - 5. Dominio
-     - Preguntas Q1 a **Q21** (la tabla del §14.3 dice Q1 a Q19): Q20 (eliminación) y Q21 (progreso de estudio) añadidas por ``cross-authority-reconciliation``; población de conceptos, relaciones e invariantes sin cambio
+     - Preguntas Q1 a **Q21**: Q20 (eliminación) y Q21 (progreso de estudio) añadidas por ``cross-authority-reconciliation``; la tabla del §14.3 ya dice Q1 a Q21 (AS-04, ``semantic-corrections``). Si Q20 y Q21 entran en D141-08 lo decide el Responsable (§16.1). Población de conceptos, relaciones e invariantes sin cambio
      - :doc:`Modelo conceptual </analysis/domain-model>`, §9
    * - 6. Comportamientos
      - Sin transición aplicada; residuo de MR-P-07 («modelo de lenguaje» en UC-35) para el inventario de la clasificación (R-4)
@@ -2938,7 +2976,7 @@ La reconciliación semántica de la 1.5.0 parte, en el orden del §169, de visi�
      - Auditoría individual de los 41 ADR (cuatro ``REVALIDATE`` con decisiones R-A1 a R-A4) y evaluación AS-IS de 13 mecanismos y seis grupos de pruebas: insumos para evaluar las realizaciones, no autoridad sobre los pasos anteriores
      - :doc:`Índice de decisiones </architecture/decisions/index>`; :doc:`inventario de mecanismos </engineering/mechanism-inventory>`, §16
 
-**Determinación (provisional hasta el cierre).** La frontera de la 1.5.0 queda localizada en la trazabilidad, §14.3, en el §16.1 y en este apartado; cada paso tiene autoridad y las decisiones que lo condicionan están en el §16.4. **No se inicia la 1.5.0** y no se comienza bajo esa denominación ninguna implementación general de arquitectura (§226); ninguna decisión del §16.4 queda aprobada por este plan.
+**Determinación (comprobada en ``3ccdddd``).** La frontera de la 1.5.0 queda localizada en la trazabilidad, §14.3, en el §16.1 y en este apartado; cada paso tiene autoridad y las decisiones que lo condicionan están en el §16.4. **No se inicia la 1.5.0** y no se comienza bajo esa denominación ninguna implementación general de arquitectura (§226); ninguna decisión del §16.4 queda aprobada por este plan.
 
 .. _project-management-continuity-plan-16-6-recuperacion-y-reduccion:
 
@@ -2956,7 +2994,7 @@ La responsabilidad pertenece al proyecto, su configuración, sus autoridades y s
    * - Git
      - ``.agents/context/common.md`` §4; :doc:`estándar de ramas, commits y hooks </standards/git-branches-commits-and-hooks>`; ``.githooks/``
    * - Preservación
-     - :doc:`Coordinación de agentes </project-management/agent-coordination>`, §7 y §19; Skill ``findings-preservation``
+     - :doc:`Coordinación de agentes </project-management/agent-coordination>`, §7 y §19; Skill ``findings-preservation``; ``tools/governance/check_agent_workspace.py``
    * - Roles
      - Coordinación de agentes, §16; ``.agents/roles/``
    * - Evidencia
@@ -2966,9 +3004,9 @@ La responsabilidad pertenece al proyecto, su configuración, sus autoridades y s
    * - Context Engineering
      - Coordinación de agentes, §11 a §13; ``.agents/README.md`` (carga progresiva)
    * - Integración
-     - Coordinación de agentes, §5; Skill ``consistent-integration``
+     - Coordinación de agentes, §5; Skill ``consistent-integration``; guiones de integración del coordinador en ``.agents/workspace/integration-consistency/scripts/``
    * - Verificación
-     - ``.agents/context/common.md`` §7; ``tools/verification/run_checks.py``; Skill ``independent-review``
+     - ``.agents/context/common.md`` §7; ``tools/verification/run_checks.py`` (el gate ``requirements`` incluye ``tools.governance.check_agent_workspace --git`` desde ``356cb9b``); Skill ``independent-review``
    * - Metodología
      - :doc:`Caso de desarrollo </engineering/development-case>`; :doc:`gobierno </project-management/governance>`, §10; ADR-0041
 

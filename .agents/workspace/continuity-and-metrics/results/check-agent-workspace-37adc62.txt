@@ -1,0 +1,93 @@
+agent-integration-coordination: empty field 'limitations'
+agent-integration-coordination: reproduction path not found: `scripts/merge-*.sh` fusionaban `ws/<frente>` con `--no-ff` y registraban si el frente tocó autoridades compartidas (results/merge-log.txt); results/regen-log.txt registra las regeneraciones de la vista de disposición.
+agent-roles-and-skills: .agents/context/common.md: sha256 differs from manifest
+agent-roles-and-skills: doc/project-management/agent-coordination.rst: sha256 differs from manifest
+agent-roles-and-skills: undeclared file findings/proposals.md
+agent-roles-and-skills: undeclared file findings/roles-and-skills-reconciliation.md
+architecture-revalidation: assignment.md: unknown disposition 'None'
+architecture-revalidation: assignment.md: no sha256 and not NOT_RECOVERED
+architecture-revalidation: findings/adr-audit.md: unknown disposition 'None'
+architecture-revalidation: findings/adr-audit.md: no sha256 and not NOT_RECOVERED
+architecture-revalidation: findings/apple-distribution-clause.md: unknown disposition 'None'
+architecture-revalidation: findings/apple-distribution-clause.md: no sha256 and not NOT_RECOVERED
+architecture-revalidation: findings/proposals.md: unknown disposition 'None'
+architecture-revalidation: findings/proposals.md: no sha256 and not NOT_RECOVERED
+architecture-revalidation: findings/verification.md: unknown disposition 'None'
+architecture-revalidation: findings/verification.md: no sha256 and not NOT_RECOVERED
+asr-cpu-comparison: reproduction path not found: Regenerar la evidencia publicada sin modelos: `python3 -I scripts/finalize_campaign.py results/raw-merged.json configuration/campaign.json configuration/provenance.json <salida>.json` y comparar con `doc/quality/experiments/asr-cpu-comparison.json` (byte a byte idéntico en esta recuperación).
+asr-cpu-comparison: reproduction path not found: Repetir la campaña: preparar los corpus con `prepare_spanish_audio.py` y `prepare_long_spanish.py` (manifiestos en `configuration/`), obtener pesos y ruedas por URL con revisión comprobando el SHA-256 del JSON publicado y ejecutar `run_asr_campaign.py` (driver) que lanza `asr_worker.py` por repetición. Los guiones contienen rutas absolutas de `/tmp/exp142/speech` que deben adaptarse.
+compliance-reconciliation: empty field 'limitations'
+continuity-decisions: empty field 'limitations'
+cross-authority-reconciliation: scripts/origin-map.py: no sha256 and not NOT_RECOVERED
+cross-authority-reconciliation: undeclared file findings/proposals.md
+cross-authority-reconciliation: undeclared file findings/reconciliation.md
+documentation-format-migration: empty field 'limitations'
+documentation-root-migration: reproduction path not found: `python3 -I scripts/path_dependencies.py <salida>.json` desde un árbol en 9f2b0e9 regenera path-dependencies.json igual salvo el campo date (comprobado en esta recuperación).
+documentation-root-migration: reproduction path not found: `python scripts/anchor_labels.py --root docs/source --json <j> --csv <c>` desde un árbol en 355e60d con el entorno del proyecto regenera rst-label-map.csv byte a byte y el summary y collisions de internal-links.json (comprobado).
+documentation-root-migration: reproduction path not found: documentation_baseline.py ejecuta los gates y una construcción: no se reprodujo.
+domain-and-requirements-analysis: empty field 'limitations'
+domain-and-requirements-independence: manifest.json not found
+ffmpeg-acquisition: empty field 'limitations'
+independent-audit: empty field 'limitations'
+independent-audit: reproduction path not found: `scripts/matrix_rows.py` extrae las filas I141 de la matriz de un árbol de auditoría (ruta fija /tmp/w141-audit) para contarlas y comprobarlas.
+inference-qualification-research: reproduction path not found: `wer_paired.py` (SHA-256 45b48b75…332a5e citado en el análisis de cualificación) produce paired.json a partir de las transcripciones y la referencia del manifiesto; contiene rutas absolutas de /tmp que deben adaptarse.
+integration-consistency: limitations is not a list of non-empty strings
+integration-consistency: reproduction is not a list of paths
+integration-consistency: integration is not an object {state, commit}
+integration-consistency: artifacts is not a list
+linked-device-execution-research: empty field 'limitations'
+methodological-reconciliation: manifest.json not found
+model-artifact-acquisition-research: empty field 'limitations'
+model2vec-batch-order: reproduction path not found: Regenerar la evidencia publicada: copiar `results/threads-*.json` a `/tmp/exp142/experiments/runs/m2v/` (ruta fija en el guion) y ejecutar `python3 -I scripts/finalize_m2v.py <salida>.json` (byte a byte idéntico en esta recuperación).
+model2vec-batch-order: reproduction path not found: Repetir: clonar el sujeto en la revisión, ajustar la ruta #[path] de `scripts/harness/src/main.rs`, `cargo build --release` con el Cargo.lock conservado y ejecutar el binario con 1, 2 y 4 hilos sobre el modelo descargado por revisión.
+multilingual-muxing: reproduction path not found: `bash scripts/run.sh <carpeta-vacía> <python-con-yt_dlp> > experiment.log` y comparar con `results/extended-run/experiment.log` y con inputs_sha256, outputs_sha256 e input_packet_sha256 del JSON publicado.
+multilingual-muxing: reproduction path not found: La ejecución base (1.4.1) no tiene guion: sus órdenes están en el §6 de multimedia-playback-analysis.rst y su registro en results/baseline-run/.
+multimedia-and-multiplatform-research: empty field 'limitations'
+off-grid-ai-research: empty field 'limitations'
+on-device-inference-research: empty field 'limitations'
+on-device-inference-research: reproduction path not found: `scripts/clone.sh <nombre> <url> <rutas…>` hizo los clones dispersos de /tmp/ref141 (identidades en el inventario de referencias); `hfcards.py` y `hfverify.py` consultan la API de Hugging Face (fichas, licencias, SHA-256 de blobs). Requieren red.
+qwen3-asr-transcription: reproduction path not found: Regenerar la evidencia publicada sin modelos: `python3 -I scripts/finalize_qwen3_asr.py results/raw-qwen3-asr.json <salida>.json` y comparar con el JSON publicado (byte a byte idéntico en esta recuperación).
+qwen3-asr-transcription: reproduction path not found: Repetir la ejecución: compilar llama.cpp, descargar los GGUF por revisión y comprobar SHA-256, ajustar las rutas de `configuration/qwen3-asr-config.json` y ejecutar `run_qwen3_asr.py`; `vad_segment.py` produce los segmentos del caso con VAD.
+recovery-inventory: missing field 'reproduction'
+recovery-inventory: missing field 'limitations'
+recovery-inventory: key 'outputs' outside §19.5: use 'artifacts'
+recovery-inventory: undeclared file findings/knowledge-recovery.md
+recovery-inventory: undeclared file inventory.tsv
+recovery-inventory: undeclared file scripts/compare_fts.py
+recovery-inventory: undeclared file scripts/verify_preserved.py
+recovery-inventory: undeclared file verification.json
+reference-inventory: empty field 'limitations'
+reference-inventory: reproduction path not found: `scripts/scan.sh` (solo lectura) enumeró repositorios .git de /tmp → results/scan.tsv; `scripts/avail.sh` comprobó disponibilidad → results/avail.tsv. results/hf-datasets.tsv: revisión, licencia y acceso de 26 conjuntos de Hugging Face consultados en la 1.4.2.
+search-and-retrieval-research: reproduction path not found: `python3 -I scripts/gguf_meta.py <gguf>` → results/minilm-gguf-meta.json.
+search-and-retrieval-research: reproduction path not found: Compilar `scripts/smolvectordb/harness.cpp` con `g++ -fsanitize=address` incluyendo VectorDB.cpp del sujeto por ruta y comparar con results/smolvectordb-run-asan.log; `harness_padded.cpp` es la variante con búfer completo (results/smolvectordb-run-padded.log).
+semantic-document-identity: manifest.json not found
+smolchat-android-research: reproduction path not found: Generar los GGUF sintéticos con `make_gguf.py`, compilar libggufreader y libsmollm del sujeto para el anfitrión con el stub `scripts/harness/stubs/include/android/log.h`, compilar las clases Java del arnés y ejecutar `java -cp … io.shubham0204.smollm.GGUFReader <lib> <gguf>`; comparar con results/run-*.log.
+stakeholder-reconciliation: missing field 'reproduction'
+stakeholder-reconciliation: missing field 'limitations'
+stakeholder-reconciliation: artifact entry without 'path'
+stakeholder-reconciliation: artifact entry without 'path'
+stakeholder-reconciliation: artifact entry without 'path'
+stakeholder-reconciliation: artifact entry without 'path'
+stakeholder-reconciliation: artifact entry without 'path'
+stakeholder-reconciliation: artifact entry without 'path'
+stakeholder-reconciliation: artifact entry without 'path'
+stakeholder-reconciliation: artifact entry without 'path'
+stakeholder-reconciliation: undeclared file findings/actor-distinctions.md
+stakeholder-reconciliation: undeclared file findings/needs-reconciliation.md
+stakeholder-reconciliation: undeclared file findings/progress.md
+stakeholder-reconciliation: undeclared file findings/proposals.md
+stakeholder-reconciliation: undeclared file findings/stakeholder-catalogue.md
+stakeholder-reconciliation: undeclared file findings/user-processes-and-scenarios.md
+stakeholder-reconciliation: undeclared file prototypes/collection-navigation.puml
+stakeholder-reconciliation: undeclared file prototypes/collection-navigation.svg
+stakeholder-reconciliation: undeclared file prototypes/lecture-study-view.puml
+stakeholder-reconciliation: undeclared file prototypes/lecture-study-view.svg
+stakeholder-reconciliation: undeclared file prototypes/translation-review.puml
+stakeholder-reconciliation: undeclared file prototypes/translation-review.svg
+stakeholder-reconciliation: undeclared file prototypes/work-progress-and-recovery.puml
+stakeholder-reconciliation: undeclared file prototypes/work-progress-and-recovery.svg
+thyrox-evaluation: manifest.json not found
+transcript-full-text-search: reproduction path not found: `python3 -I scripts/fts_segments.py > fts-result.json` y comparar con `results/fts-result.json` (SHA-256 f09a5c8c… registrado en el JSON publicado; idéntico en esta recuperación) y con la matriz `results.matrix` del JSON publicado.
+whisper-cpp-cpu-transcription: reproduction path not found: Regenerar la evidencia publicada: `python3 -I scripts/finalize_evidence.py results/raw-run.json <salida>.json scripts/prepare_audio.py scripts/run_whisper_experiment.py scripts/finalize_evidence.py` con el manifiesto de edge-llm-bench, el clon de whisper.cpp y el binario en las rutas fijas del guion (byte a byte idéntico en esta recuperación, con los guiones en sus rutas originales).
+whisper-cpp-cpu-transcription: reproduction path not found: Repetir: `prepare_audio.py` concatena los diez WAV del manifiesto; `run_whisper_experiment.py` ejecuta whisper-cli tres veces por modelo y escribe el JSON bruto.
+agent workspace: 33 folders; 183 artifacts; 69 problems; 23 undeclared files

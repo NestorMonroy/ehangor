@@ -39,3 +39,27 @@ Rama `ws/continuity-and-metrics` desde
 - El encargo dice «75 grupos A–BG»; el §191 de la instrucción tiene **59**
   (A–Z, AA–AZ, BA–BG). 75 es la población de grupos de la 1.4.2 (plan de
   continuidad, §15.5). Se usa la población de la instrucción.
+
+## Fase 2 — cierre (`ws/continuity-closing`)
+
+Encargo de la coordinación del 2026-11-30, aplicación de la propuesta P-5.
+
+| Campo | Contenido |
+|---|---|
+| role | `research` con `knowledge-management` |
+| task_id | `continuity-and-metrics` (misma actividad, segunda fase) |
+| objective | Literal (resumen): «(1) actualiza en §16.2 las filas que dejaste parciales o pendientes (B, C, D, G, K, Z, BA, BB–BG, BF, BG) leyendo las autoridades en `3ccdddd`; deja como pendiente solo lo que dependa de la publicación (con «se completa en el commit de evidencia de cierre»). (2) §16.3: añade la columna de cierre medida en `3ccdddd` con tu mismo guion (y `--run-gates`), indicando que el commit publicado añadirá solo evidencia de cierre y la respuesta no versionada; guarda `results/metrics-3ccdddd.json`. […] incluye la métrica de manifiestos que pasan `check_agent_workspace --git`. (3) §16.4: añade R-A5, AP-10 (nombre de cuenta local en evidencia de Windows: decide el Responsable), P-4 de semantic-corrections (lectura de ADR-0023) y la reincidencia I143-88; §16.6 si cambia. Ninguna decisión se aprueba.» |
+| scope | Instrucción 1.4.3, §191, §207–§209, §226–§229; plan de continuidad, §16.2 a §16.6 |
+| dependencies | Actividades integradas hasta `3ccdddd` (`git log --first-parent 37adc62..3ccdddd`). La publicación no es dependencia: lo que depende de ella queda marcado |
+| authorities | Plan de continuidad (escritura); matriz de cumplimiento, registro de ejecuciones, índice de decisiones, trazabilidad, modelo conceptual y carpetas de `.agents/workspace/` (lectura) |
+| allowed_operations | Leer; *worktrees* desprendidos en `/tmp/w143-cont-tmp` (borrados al terminar); ejecutar verificadores; commits en `ws/continuity-closing` |
+| write_scope | `.agents/workspace/continuity-and-metrics/**`; `doc/project-management/continuity-plan.rst` en exclusiva |
+| constraints | `/tmp/ctx143/agent-rules.md` (salvo la delegación del plan); no `git archive` para medir; sin CSV, vista, índices, matriz ni registro |
+| acceptance_criteria | Filas actualizadas con autoridad leída en `3ccdddd`; columna de cierre con `--run-gates`; métrica del verificador del workspace; §16.4 ampliado; ninguna decisión aprobada; `run_checks` (solo «view out of date») y `sphinx-build -E -W` en verde |
+| evidence | Inspeccionado para la cobertura y la frontera; Ejecutado para las métricas |
+| reviewer | Coordinación (§84) |
+| continuation | `findings/continuity-and-metrics.md`, «Fase 2» y «Frontera» |
+
+Premisas comprobadas: `3ccdddd` es la base de `ws/continuity-closing`; la
+fusión `c11ca41` integró la fase 1; desde `7955ae3` el plan solo cambió en
+§16.1 (`1c4c8b3`: R-A5 y relación de Q20 y Q21 con D141-08).

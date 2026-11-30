@@ -105,3 +105,27 @@ que añadir. La vista `doc/engineering/document-disposition.rst` queda
 desactualizada por esta rama (la matriz añade enlaces `:doc:` y los
 Markdown de esta carpeta citan rutas de `doc/`); la regenera la
 coordinación al integrar.
+
+## Segunda fase (sobre `3ccdddd`)
+
+- P-1 aplicada por esta actividad por delegación del encargo: nota de la
+  1.4.3 en el registro de I141-124b (`1620a52`).
+- P-2 y P-3: resueltas por `workspace-integrity` (`00f213b`, `356cb9b`;
+  `verify_preserved.py` y `check_agent_workspace --git` con 0 problemas).
+- P-4: `.agents/workspace/README.md` regenerado desde los manifiestos
+  (`workspace-integrity`, AT-02).
+- P-5: resuelta (archivos de `domain-and-requirements-independence`
+  renombrados sin ordinal ni versión). La evidencia de I143-175 citaba
+  `03-results-of-1-4-2.md`; corregida a `results-of-1-4-2.md` en la matriz
+  en esta fase.
+- P-6: resuelta (`97b50c5`, `600505e`).
+- P-8 (nueva): decidir el veredicto de I143-82, I143-202 e I143-211b,
+  registrados `NONCOMPLIANT` con la evidencia de RUN-1.4.3 y de la
+  auditoría de coordinación; en 211b, si «historial legítimo» excluye
+  commits locales no publicados, el veredicto del §211 cambiaría, pero no
+  el incumplimiento del contexto común, §4.
+- P-9 (nueva): registrar la disposición de los hallazgos de coordinación
+  n.º 2, 4, 8 y 13 (no localizada en `3ccdddd`).
+- P-10 (nueva): los identificadores `AC-NN` de la auditoría de coordinación
+  colisionan con los cambios autorizados `AC-NN` de la matriz; usar otro
+  prefijo en auditorías futuras (por ejemplo `QA143-C-NN`).
