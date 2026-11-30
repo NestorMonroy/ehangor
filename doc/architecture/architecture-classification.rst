@@ -269,3 +269,142 @@ Ningún mecanismo se sustituyó por otra tecnología. Problemas estructurales de
      - Capacidad C16
 
 Estas decisiones no se resolvieron para cerrar la transición.
+
+.. _architecture-architecture-classification-5-contracts-and-perspectives:
+
+5. Contratos de los estados y perspectivas (1.4.3, §142 y §143)
+---------------------------------------------------------------
+
+:Revisión: instrucción ehangor 1.4.3, 2026-11-30 (actividad ``architecture-revalidation``). No se crea otra taxonomía: se verifican los contratos de los siete estados del §1, se explicita cómo se leen y se añaden dos columnas descriptivas en una tabla complementaria.
+
+**Verificación de los contratos.** Los siete estados pertenecen a dos ejes que la columna «Estado» del §2 mezcla:
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Eje
+     - Estados
+     - Contrato verificado
+   * - Realización (acumulativo)
+     - ``AS_IS`` → ``IMPLEMENTED`` → ``QUALIFIED``
+     - Cada nivel incluye el anterior; ``QUALIFIED`` exige nombrar el entorno de la evidencia. Las filas del §2 lo cumplen («``QUALIFIED`` en Linux»)
+   * - Decisión y vigencia
+     - ``PROPOSED``, ``ACCEPTED_DIRECTION``, ``DEFERRED``, ``SUPERSEDED``
+     - Un elemento aceptado y vigente no tiene valor propio en este eje: se entiende vigente si no está ``SUPERSEDED``
+
+Cuando un elemento está realizado y además tiene una revisión propuesta, el §2 lo expresa con texto compuesto (por ejemplo «``IMPLEMENTED`` (un resultado) / ``PROPOSED`` (N)» en el §4, o el pool ``QUALIFIED`` revisado por ADR-0034 ``PROPOSED``). Esa lectura en dos ejes es la que se adopta; no requiere estados nuevos.
+
+**Qué representa y qué no.**
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Dimensión (§143)
+     - Representación actual
+     - Lo que falta y cómo se cubre
+   * - Estado de realización
+     - Eje de realización
+     - —
+   * - Vigencia
+     - Eje de decisión; la disposición de cada ADR en la :ref:`auditoría de revalidación <architecture-decisions-index-revalidation-audit>`
+     - —
+   * - Aplicabilidad futura
+     - No representada
+     - Columna «Ámbito de validez y aplicabilidad futura» de la tabla siguiente
+   * - Evidencia
+     - Columna «Evidencia» del §2, sin nivel
+     - Nivel de evidencia (``.agents/context/common.md``, §8) en la tabla siguiente
+   * - Restricciones
+     - Texto libre dentro del estado («validación en Windows pendiente»)
+     - Columna «Restricciones» de la tabla siguiente
+
+**Perspectivas (§142).** La clasificación cubre la arquitectura de ehangor; las arquitecturas de referencia no tienen estado en ella.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Perspectiva
+     - Estados que le corresponden
+     - Dónde está
+   * - AS-IS
+     - ``AS_IS``, ``IMPLEMENTED``, ``QUALIFIED``
+     - :doc:`arquitectura vigente </architecture/current-architecture>`, :doc:`flujos, persistencia y operación vigentes </architecture/current-flows-persistence-and-operations>`, §2 y §3 de este documento
+   * - Reference
+     - Ninguno (evidencia, no arquitectura propia)
+     - ``doc/knowledge-base/research/`` y las secciones de referencias de la arquitectura objetivo
+   * - Candidate
+     - ``PROPOSED`` (y ``DEFERRED`` cuando ni siquiera hay propuesta concreta)
+     - ADR-0031, ADR-0033, ADR-0034; arquitectura objetivo, §10 y §11
+   * - TO-BE
+     - ``ACCEPTED_DIRECTION`` (orientación); no hay arquitectura objetivo aprobada
+     - ADR-0032, ADR-0035, ADR-0036
+   * - Transition
+     - ``PROPOSED``
+     - Arquitectura objetivo, §11.2; ADR-0033, punto 5
+
+Una candidata no es una arquitectura aprobada, y una referencia investigada no es una candidata mientras no se proponga para ehangor.
+
+.. _architecture-architecture-classification-5-1-scope-of-realized-elements:
+
+5.1 Ámbito y restricciones de los elementos realizados
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Elementos del §2 con estado de realización. «pred.» indica evidencia obtenida con el predecesor ``queued-media-downloader`` (:doc:`resultados de T42 </project-management/t42-results>`), cuyo código es el de ehangor con otra identidad (ADR-0037); no es evidencia de ehangor en Windows.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Elemento
+     - Realización
+     - Evidencia (nivel)
+     - Ámbito de validez y aplicabilidad futura
+     - Restricciones
+   * - Paquetes por componente en la raíz del proyecto
+     - ``IMPLEMENTED``
+     - Ejecutado: gate ``architecture``
+     - Implementación Python; los principios (separación, contratos, sin ciclos) son generales (ADR-0016, ``RESTRICT``)
+     - —
+   * - API pública y grafo de dependencias
+     - ``IMPLEMENTED``
+     - Ejecutado: gate ``architecture``; 14 contratos en ``pyproject.toml``
+     - Implementación Python; principios generales (ADR-0017, ``RESTRICT``)
+     - —
+   * - Entidades, estados y reglas sin mecanismos variables
+     - ``IMPLEMENTED``
+     - Ejecutado: gate ``architecture``; Cubierto por pruebas (``tests/jobs``)
+     - Candidato a núcleo común; si se comparte su código en otras plataformas es la decisión reservada R-A1
+     - —
+   * - Cola persistente en SQLite
+     - ``IMPLEMENTED``
+     - Cubierto por pruebas (``tests/job_storage``)
+     - Escritorio, con un proceso principal escritor (ADR-0010, ``RESTRICT``); SQLite en otras plataformas no evaluado aquí
+     - Una autoridad por ``state_directory``
+   * - Pool fijo de workers en procesos
+     - ``QUALIFIED`` en Linux
+     - Ejecutado en Linux (experimentos de alternativas); Ejecutado en Windows en el pred. (T42, candidato 1)
+     - Mecanismo de escritorio (ADR-0008, ``RESTRICT``); no aplicable en iOS (sin procesos)
+     - Validación de ehangor en Windows pendiente
+   * - Terminación del árbol de procesos
+     - ``QUALIFIED`` en Linux; Windows parcial
+     - Ejecutado en Linux; Ejecutado en Windows en el pred. (T33, ``pytest -m windows``)
+     - Escritorio; patrón de capacidad generalizable (ADR-0013)
+     - Estado de ADR-0029 por revalidar (R-A4)
+   * - Reclamaciones de nombres finales
+     - ``IMPLEMENTED``
+     - Cubierto por pruebas
+     - Sistemas de archivos locales con ``O_EXCL``; móvil por ADR-0033 (``DEFER``)
+     - Las de ADR-0030, «Restricciones»
+   * - Localización y verificación de ffmpeg
+     - ``IMPLEMENTED``
+     - Cubierto por pruebas (``tests/ffmpeg_discovery``)
+     - ffmpeg como ejecutable externo; no aplica donde no hay procesos
+     - Rama de Windows probada con entradas simuladas (ADR-0039)
+   * - Obtención reproducible de la build de ffmpeg
+     - ``QUALIFIED``
+     - Ejecutado (descarga verificada el 2026-11-27)
+     - Artefacto ``win64``; no es estrategia para otras plataformas
+     - Depende de que el origen conserve la release fechada (ADR-0038)

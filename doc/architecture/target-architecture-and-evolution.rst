@@ -48,6 +48,33 @@ Arquitectura objetivo, contratos públicos y evolución multiplataforma
      - ``DEFERRED``
      - GUI de Windows, Android, iOS
 
+**Revalidación (1.4.3, ADR-0041).** El cierre se refiere a la configuración de esas instrucciones. El diseño objetivo sigue abierto a revalidación con evidencia nueva: se investiga pronto lo costoso, riesgoso o difícil de revertir y se aprueba con evidencia suficiente (:doc:`ADR-0041 </architecture/decisions/adr-0041-early-investigation-and-evidence-based-approval>`), y la madurez se evalúa por capacidad y producto de trabajo, no como estado global (:ref:`caso de desarrollo, §1.2 <engineering-development-case-maturity>`). Las decisiones en que se apoya este documento tienen la disposición de la :ref:`auditoría de revalidación de los ADR <architecture-decisions-index-revalidation-audit>`: ADR-0032 y ADR-0034 están en ``REVALIDATE``.
+
+**Perspectivas (1.4.3, §142).** El título «arquitectura objetivo» no hace de este documento una arquitectura objetivo aprobada: no existe ninguna (TO-BE), salvo las orientaciones aceptadas de ADR-0032, ADR-0035 y ADR-0036. Lectura de sus secciones por perspectiva:
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Perspectiva
+     - Secciones
+     - Estado en la clasificación
+   * - AS-IS (arquitectura existente)
+     - :ref:`§2 <architecture-03-target-architecture-and-evolution-2-arquitectura-vigente>`; :ref:`§16.2 <architecture-03-target-architecture-and-evolution-162-flujo-vigente-reconstruido-desde-el-codigo>` y §16.3
+     - ``IMPLEMENTED`` / ``QUALIFIED`` según el elemento
+   * - Reference (arquitecturas investigadas)
+     - §7.2 y §7.3 (dependencias y Python en móvil), §16.5 (mecanismos de las referencias)
+     - Sin estado propio: son evidencia, no arquitectura de ehangor
+   * - Candidate (alternativas bajo evaluación)
+     - §4 a §6, §8, :ref:`§10 <architecture-03-target-architecture-and-evolution-10-arquitectura-objetivo>`, §11.1, §16.8 a §16.19, §17 y §18 (salvo lo que sus ADR aceptan como orientación)
+     - ``PROPOSED``
+   * - TO-BE (arquitectura objetivo aprobada)
+     - Solo las orientaciones de ADR-0032 (decisiones 1 y 2), ADR-0035 y ADR-0036 recogidas en §4, §5 y §18
+     - ``ACCEPTED_DIRECTION``
+   * - Transition (configuraciones intermedias)
+     - §11.2; punto 5 de ADR-0033
+     - ``PROPOSED``
+
 **Evidencia.** Cada conclusión indica su nivel:
 
 .. list-table::
