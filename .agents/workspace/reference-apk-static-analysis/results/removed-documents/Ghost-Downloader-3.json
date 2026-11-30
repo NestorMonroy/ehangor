@@ -1,0 +1,89 @@
+{
+ "removed_dirs": {
+  "\".github/DISCUSSION_TEMPLATE": {
+   "files": 1,
+   "deleted_in": "ec3e0710 2026-11-23 fix(github): 修复翻译讨论模板无法加载"
+  },
+  "(raíz)": {
+   "files": 15,
+   "deleted_in": "5ff4819d 2026-07-01 refactor(core): 重构核心架构与异步任务引擎"
+  },
+  "android": {
+   "files": 10,
+   "deleted_in": "9c176477 2026-09-08 refactor: remove Qt Android"
+  },
+  "android/assets": {
+   "files": 1,
+   "deleted_in": "e76edfb7 2026-07-01 feat(mobile): 重构 Android 移动端"
+  },
+  "android/java": {
+   "files": 1,
+   "deleted_in": "9c176477 2026-09-08 refactor: remove Qt Android"
+  },
+  "android/patches": {
+   "files": 2,
+   "deleted_in": "9c176477 2026-09-08 refactor: remove Qt Android"
+  },
+  "android/recipes": {
+   "files": 4,
+   "deleted_in": "9c176477 2026-09-08 refactor: remove Qt Android"
+  },
+  "android/res": {
+   "files": 5,
+   "deleted_in": "9c176477 2026-09-08 refactor: remove Qt Android"
+  },
+  "app/bases": {
+   "files": 2,
+   "deleted_in": "5ff4819d 2026-07-01 refactor(core): 重构核心架构与异步任务引擎"
+  },
+  "app/common": {
+   "files": 12,
+   "deleted_in": "e62e7f72 2026-02-09 Initial Commit."
+  },
+  "app/components": {
+   "files": 23,
+   "deleted_in": "e62e7f72 2026-02-09 Initial Commit."
+  },
+  "app/supports": {
+   "files": 8,
+   "deleted_in": "5ff4819d 2026-07-01 refactor(core): 重构核心架构与异步任务引擎"
+  },
+  "chrome_extension": {
+   "files": 7,
+   "deleted_in": "8f6bd92e 2026-03-24 移除现有 `chrome_extension` 和 `firefox_extension`"
+  },
+  "features/disk_pack": {
+   "files": 4,
+   "deleted_in": "bef53eb7 2026-08-14 feat(update): delta 更新系统"
+  },
+  "features/extract_pack": {
+   "files": 2,
+   "deleted_in": "f13c5d14 2026-05-27 refactor: 重构三个模块 (#460)"
+  },
+  "firefox_extension": {
+   "files": 7,
+   "deleted_in": "8f6bd92e 2026-03-24 移除现有 `chrome_extension` 和 `firefox_extension`"
+  },
+  "plugins": {
+   "files": 1,
+   "deleted_in": "e62e7f72 2026-02-09 Initial Commit."
+  },
+  "resources": {
+   "files": 7,
+   "deleted_in": "e62e7f72 2026-02-09 Initial Commit."
+  },
+  "resources/i18n": {
+   "files": 7,
+   "deleted_in": "e62e7f72 2026-02-09 Initial Commit."
+  }
+ },
+ "removed_docs": {
+  "docs/adr/0003-unified-error-boundary-in-task-run.md": "ce36b5de 2026-09-16 docs(adr): 清理过时的 ADR，精简 0010",
+  "docs/adr/0004-android-popup-must-be-child-widget.md": "ce36b5de 2026-09-16 docs(adr): 清理过时的 ADR，精简 0010",
+  "docs/adr/0005-android-native-binary-exec-via-linker64.md": "ce36b5de 2026-09-16 docs(adr): 清理过时的 ADR，精简 0010",
+  "docs/adr/0006-android-package-name.md": "ce36b5de 2026-09-16 docs(adr): 清理过时的 ADR，精简 0010",
+  "android/BUILD.md": "9c176477 2026-09-08 refactor: remove Qt Android",
+  "requirements.txt": "0b58eb5c 2026-07-12 fix(ci): 桌面构建切换到 uv 修复 macOS 产物缺失 http.cookies",
+  "README_en.md": "1d6210ba 2025-05-01 docs: 更新 README 文件"
+ }
+}

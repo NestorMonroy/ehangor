@@ -20,6 +20,12 @@
       "4e1e386": true,
       "81ce94b": true,
       "f651134": true
+    },
+    "second_pass": {
+      "base_branch": "process/agent-development-reconciliation",
+      "base_commit": "698bae0",
+      "branch": "ws/knowledge-recovery-second-pass",
+      "worktree": "/tmp/w143-recovery2"
     }
   },
   "scope": {
@@ -36,7 +42,15 @@
     "agent": "product-platform; playback",
     "execution": "RUN-1.4.2; RUN-1.4.1",
     "recovered_by": "knowledge-recovery (RUN-1.4.3, instrucción 1.4.3 §14-§21, §27-§32, §205)",
-    "recovered_on": "2026-11-30"
+    "recovered_on": "2026-11-30",
+    "second_pass": {
+      "recovered_by": "knowledge-recovery, segunda pasada (RUN-1.4.3, instrucción 1.4.3 §14-§21, §31)",
+      "recovered_on": "2026-11-30",
+      "sources": [
+        "/tmp/corr-scripts/gen"
+      ],
+      "summary": "Generador del JSON de evidencia (mux.py): con results/extended-run/experiment.log, scripts/run.sh y scripts/embed_subs_pp.py regenera multilingual-muxing-experiment.json salvo la redacción posterior de stability_note."
+    }
   },
   "references": [
     {
@@ -129,6 +143,17 @@
       "registered_in": [],
       "verification": "NO_REGISTERED_HASH",
       "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "scripts/mux.py",
+      "role": "script",
+      "origin": "/tmp/corr-scripts/gen/mux.py",
+      "sha256": "9e1ecb85803da55963c6643ea01a4a338802c57306432e2c6a1e6c7a917f5680",
+      "size_bytes": 8317,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
     }
   ],
   "not_preserved": [
@@ -191,7 +216,8 @@
   },
   "reproduction": [
     "`bash scripts/run.sh <carpeta-vacía> <python-con-yt_dlp> > experiment.log` y comparar con `results/extended-run/experiment.log` y con inputs_sha256, outputs_sha256 e input_packet_sha256 del JSON publicado.",
-    "La ejecución base (1.4.1) no tiene guion: sus órdenes están en el §6 de multimedia-playback-analysis.rst y su registro en results/baseline-run/."
+    "La ejecución base (1.4.1) no tiene guion: sus órdenes están en el §6 de multimedia-playback-analysis.rst y su registro en results/baseline-run/.",
+    "python3 -I scripts/mux.py results/extended-run/experiment.log scripts/run.sh scripts/embed_subs_pp.py > out.json; difiere de la evidencia publicada solo en experiment.stability_note (Ejecutado en la segunda pasada)."
   ],
   "limitations": [
     "Los SHA-256 de contenedores MKV cambian entre ejecuciones (metadatos del multiplexor); los hashes de paquetes y de salidas MP4/SRT son estables (stability_note del JSON publicado; confirmado en esta recuperación).",

@@ -1,0 +1,232 @@
+{
+ "project-management/agent-coordination": {
+  "old": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "project-management/compliance-matrix": {
+  "old": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "project-management/continuity-plan": {
+  "old": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "project-management/evaluation-guide-e1": {
+  "old": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "project-management/execution-register": {
+  "old": {
+   "in_strong_em": [
+    "E"
+   ],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "project-management/governance": {
+  "old": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "project-management/index": {
+  "old": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "project-management/iteration-plan-e1": {
+  "old": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "project-management/iteration-plan-e2": {
+  "old": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "project-management/iteration-plan-e3": {
+  "old": {
+   "in_strong_em": [
+    "output_path"
+   ],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "project-management/pre-acceptance-audit": {
+  "old": {
+   "in_strong_em": [
+    "READY_FOR_WINDOWS_VALIDATION"
+   ],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "project-management/repository-branches": {
+  "old": {
+   "in_strong_em": [
+    "develop"
+   ],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "project-management/risk-list": {
+  "old": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "project-management/succession/final-report": {
+  "old": {
+   "in_strong_em": [
+    "vendor/"
+   ],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "project-management/succession/index": {
+  "old": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "project-management/succession/provenance-baseline": {
+  "old": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "project-management/succession/test-equivalence": {
+  "old": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "project-management/t42-results": {
+  "old": {
+   "in_strong_em": [
+    "upstream/source/yt-dlp-gui-kannagi",
+    "upstream/source/yt-dlp-2026.10.26",
+    "tv",
+    "player_js_variant"
+   ],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "project-management/windows-validation-campaign": {
+  "old": {
+   "in_strong_em": [
+    "--playlist",
+    "--keep-waiting"
+   ],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": [
+   "--playlist",
+   "--keep-waiting"
+  ]
+ }
+}

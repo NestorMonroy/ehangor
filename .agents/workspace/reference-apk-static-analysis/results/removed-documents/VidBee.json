@@ -1,0 +1,89 @@
+{
+ "removed_dirs": {
+  "(raíz)": {
+   "files": 5,
+   "deleted_in": "512b9d1 2025-10-29 feat: playlist (#2)"
+  },
+  ".cursor": {
+   "files": 1,
+   "deleted_in": "3652de3 2026-08-22 feat: add local transcripts, speaker labels, and AI summaries"
+  },
+  ".vscode": {
+   "files": 4,
+   "deleted_in": "3652de3 2026-08-22 feat: add local transcripts, speaker labels, and AI summaries"
+  },
+  "apps/docs": {
+   "files": 81,
+   "deleted_in": "3652de3 2026-08-22 feat: add local transcripts, speaker labels, and AI summaries"
+  },
+  "docs": {
+   "files": 3,
+   "deleted_in": "9c06eb9 2026-02-21 refactor(monorepo): migrate project into apps workspace (#270)"
+  },
+  "docs/src": {
+   "files": 3,
+   "deleted_in": "129899e 2026-01-17 fix(docs): resolve TypeScript build errors (#144)"
+  },
+  "extension": {
+   "files": 1,
+   "deleted_in": "9c06eb9 2026-02-21 refactor(monorepo): migrate project into apps workspace (#270)"
+  },
+  "internal/tests": {
+   "files": 12,
+   "deleted_in": "3652de3 2026-08-22 feat: add local transcripts, speaker labels, and AI summaries"
+  },
+  "monkey": {
+   "files": 6,
+   "deleted_in": "9c06eb9 2026-02-21 refactor(monorepo): migrate project into apps workspace (#270)"
+  },
+  "monkey/dist": {
+   "files": 1,
+   "deleted_in": "9c06eb9 2026-02-21 refactor(monorepo): migrate project into apps workspace (#270)"
+  },
+  "monkey/src": {
+   "files": 3,
+   "deleted_in": "9c06eb9 2026-02-21 refactor(monorepo): migrate project into apps workspace (#270)"
+  },
+  "skills/video-localization": {
+   "files": 1,
+   "deleted_in": "6082e26 2026-11-08 refactor(desktop): share agent UI and record v2.4.0"
+  },
+  "src/renderer": {
+   "files": 4,
+   "deleted_in": "9d377dd 2026-01-15 refactor(download): split dialog into single/playlist (#115)"
+  }
+ },
+ "removed_docs": {
+  "skills/video-localization/SKILL.md": "6082e26 2026-11-08 refactor(desktop): share agent UI and record v2.4.0",
+  "apps/desktop/src/main/lib/agent-skills/overview/SKILL.md": "89bbd36 2026-11-01 feat(desktop): expand agent workflows and media localization",
+  "apps/desktop/docs/sentry-fixes.md": "3652de3 2026-08-22 feat: add local transcripts, speaker labels, and AI summaries",
+  "apps/docs/README.md": "3652de3 2026-08-22 feat: add local transcripts, speaker labels, and AI summaries",
+  "apps/docs/content/cookies.mdx": "3652de3 2026-08-22 feat: add local transcripts, speaker labels, and AI summaries",
+  "apps/docs/content/faq.mdx": "3652de3 2026-08-22 feat: add local transcripts, speaker labels, and AI summaries",
+  "apps/docs/content/formats.mdx": "3652de3 2026-08-22 feat: add local transcripts, speaker labels, and AI summaries",
+  "apps/docs/content/fr/cookies.mdx": "3652de3 2026-08-22 feat: add local transcripts, speaker labels, and AI summaries",
+  "apps/docs/content/fr/faq.mdx": "3652de3 2026-08-22 feat: add local transcripts, speaker labels, and AI summaries",
+  "apps/docs/content/fr/formats.mdx": "3652de3 2026-08-22 feat: add local transcripts, speaker labels, and AI summaries",
+  "apps/docs/content/fr/index.mdx": "3652de3 2026-08-22 feat: add local transcripts, speaker labels, and AI summaries",
+  "apps/docs/content/fr/protocol.mdx": "3652de3 2026-08-22 feat: add local transcripts, speaker labels, and AI summaries",
+  "apps/docs/content/fr/rss.mdx": "3652de3 2026-08-22 feat: add local transcripts, speaker labels, and AI summaries",
+  "apps/docs/content/index.mdx": "3652de3 2026-08-22 feat: add local transcripts, speaker labels, and AI summaries",
+  "apps/docs/content/protocol.mdx": "3652de3 2026-08-22 feat: add local transcripts, speaker labels, and AI summaries",
+  "apps/docs/content/rss.mdx": "3652de3 2026-08-22 feat: add local transcripts, speaker labels, and AI summaries",
+  "apps/docs/content/ru/cookies.mdx": "3652de3 2026-08-22 feat: add local transcripts, speaker labels, and AI summaries",
+  "apps/docs/content/ru/faq.mdx": "3652de3 2026-08-22 feat: add local transcripts, speaker labels, and AI summaries",
+  "apps/docs/content/ru/formats.mdx": "3652de3 2026-08-22 feat: add local transcripts, speaker labels, and AI summaries",
+  "apps/docs/content/ru/index.mdx": "3652de3 2026-08-22 feat: add local transcripts, speaker labels, and AI summaries",
+  "apps/docs/content/ru/protocol.mdx": "3652de3 2026-08-22 feat: add local transcripts, speaker labels, and AI summaries",
+  "apps/docs/content/ru/rss.mdx": "3652de3 2026-08-22 feat: add local transcripts, speaker labels, and AI summaries",
+  "apps/docs/content/zh/cookies.mdx": "3652de3 2026-08-22 feat: add local transcripts, speaker labels, and AI summaries",
+  "apps/docs/content/zh/faq.mdx": "3652de3 2026-08-22 feat: add local transcripts, speaker labels, and AI summaries",
+  "apps/docs/content/zh/formats.mdx": "3652de3 2026-08-22 feat: add local transcripts, speaker labels, and AI summaries",
+  "apps/docs/content/zh/index.mdx": "3652de3 2026-08-22 feat: add local transcripts, speaker labels, and AI summaries",
+  "apps/docs/content/zh/protocol.mdx": "3652de3 2026-08-22 feat: add local transcripts, speaker labels, and AI summaries",
+  "apps/docs/content/zh/rss.mdx": "3652de3 2026-08-22 feat: add local transcripts, speaker labels, and AI summaries",
+  "apps/docs/public/ICONS.md": "3652de3 2026-08-22 feat: add local transcripts, speaker labels, and AI summaries",
+  "apps/docs/public/robots.txt": "3652de3 2026-08-22 feat: add local transcripts, speaker labels, and AI summaries",
+  "docs/vidbee-issue-triage.md": "75d702b 2026-04-11 fix(desktop): accept FFMPEG_PATH binary or dir; improve subscription errors"
+ }
+}

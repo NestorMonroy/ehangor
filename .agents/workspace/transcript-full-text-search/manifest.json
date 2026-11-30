@@ -18,6 +18,12 @@
     },
     "origin_commits_in_history": {
       "20c4fe5": true
+    },
+    "second_pass": {
+      "base_branch": "process/agent-development-reconciliation",
+      "base_commit": "698bae0",
+      "branch": "ws/knowledge-recovery-second-pass",
+      "worktree": "/tmp/w143-recovery2"
     }
   },
   "scope": {
@@ -33,7 +39,15 @@
     "agent": "retrieval",
     "execution": "RUN-1.4.2",
     "recovered_by": "knowledge-recovery (RUN-1.4.3, instrucción 1.4.3 §14-§21, §27-§32, §205)",
-    "recovered_on": "2026-11-30"
+    "recovered_on": "2026-11-30",
+    "second_pass": {
+      "recovered_by": "knowledge-recovery, segunda pasada (RUN-1.4.3, instrucción 1.4.3 §14-§21, §31)",
+      "recovered_on": "2026-11-30",
+      "sources": [
+        "/tmp/corr-scripts/gen"
+      ],
+      "summary": "Generador del JSON de evidencia (fts.py): con scripts/fts_segments.py, results/fts-result.json y results/fts-evidence.json regenera transcript-full-text-search.json byte a byte."
+    }
   },
   "references": [],
   "dependencies": [
@@ -77,6 +91,17 @@
       ],
       "verification": "MATCHES_REGISTERED",
       "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "scripts/fts.py",
+      "role": "script",
+      "origin": "/tmp/corr-scripts/gen/fts.py",
+      "sha256": "fe0e50ab43468da467196895c39014b2545e278eba5741002311d4aa6e0e1448",
+      "size_bytes": 2526,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
     }
   ],
   "not_preserved": [],
@@ -96,7 +121,8 @@
     "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
   },
   "reproduction": [
-    "`python3 -I scripts/fts_segments.py > fts-result.json` y comparar con `results/fts-result.json` (SHA-256 f09a5c8c… registrado en el JSON publicado; idéntico en esta recuperación) y con la matriz `results.matrix` del JSON publicado."
+    "`python3 -I scripts/fts_segments.py > fts-result.json` y comparar con `results/fts-result.json` (SHA-256 f09a5c8c… registrado en el JSON publicado; idéntico en esta recuperación) y con la matriz `results.matrix` del JSON publicado.",
+    "python3 -I scripts/fts.py scripts/fts_segments.py results/fts-result.json results/fts-evidence.json > out.json; igual byte a byte a doc/quality/experiments/transcript-full-text-search.json (Ejecutado en la segunda pasada)."
   ],
   "limitations": [
     "fts-evidence.json (resumen intermedio) se conserva porque su SHA-256 está registrado; el JSON publicado es la copia durable y no se regenera con un guion conservado."

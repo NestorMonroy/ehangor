@@ -1,0 +1,6 @@
+2026-11-25 23:37:01,096 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] Extracting URL: https://www.youtube.com/watch?v=HQ_FRYebb3o
+2026-11-25 23:37:01,097 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] HQ_FRYebb3o: Downloading webpage
+2026-11-25 23:37:01,940 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] HQ_FRYebb3o: Downloading tv samsung player API JSON
+2026-11-25 23:37:02,037 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] HQ_FRYebb3o: Downloading visionos player API JSON
+2026-11-25 23:37:02,153 worker-1 queued_media_downloader.yt_dlp WARNING [youtube] No title found in player responses; falling back to title from initial data. Other metadata may also be missing
+2026-11-25 23:37:02,160 worker-1 queued_media_downloader.yt_dlp ERROR ERROR: [youtube] HQ_FRYebb3o: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies

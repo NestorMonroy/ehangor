@@ -1,0 +1,3 @@
+UC ids 43 defs {'aceptado': 38, 'candidato': 3} retired 2
+flows basic 41 alt 310 exc 86 total 437 steps 213
+BR 55 SUP 76 D 28 R 42 FR 133 criteria 137

@@ -1,0 +1,1015 @@
+{
+ "package": "cm.aptoide.pt",
+ "version_name": "10.0.3",
+ "version_code": "13005",
+ "min_sdk": "26",
+ "target_sdk": "36",
+ "permissions": [
+  "android.permission.ACCESS_ADSERVICES_AD_ID",
+  "android.permission.ACCESS_ADSERVICES_ATTRIBUTION",
+  "android.permission.ACCESS_ADSERVICES_TOPICS",
+  "android.permission.ACCESS_NETWORK_STATE",
+  "android.permission.ACCESS_WIFI_STATE",
+  "android.permission.ENFORCE_UPDATE_OWNERSHIP",
+  "android.permission.FOREGROUND_SERVICE",
+  "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION",
+  "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
+  "android.permission.INTERNET",
+  "android.permission.PACKAGE_USAGE_STATS",
+  "android.permission.POST_NOTIFICATIONS",
+  "android.permission.QUERY_ALL_PACKAGES",
+  "android.permission.READ_EXTERNAL_STORAGE",
+  "android.permission.READ_PHONE_STATE",
+  "android.permission.REQUEST_DELETE_PACKAGES",
+  "android.permission.REQUEST_INSTALL_PACKAGES",
+  "android.permission.SYSTEM_ALERT_WINDOW",
+  "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION",
+  "android.permission.USE_BIOMETRIC",
+  "android.permission.USE_FINGERPRINT",
+  "android.permission.VIBRATE",
+  "android.permission.WAKE_LOCK",
+  "android.permission.WRITE_EXTERNAL_STORAGE",
+  "cm.aptoide.pt.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+  "com.amazon.privacypass.ATTEST",
+  "com.android.vending.CHECK_LICENSE",
+  "com.google.android.c2dm.permission.RECEIVE",
+  "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE",
+  "com.google.android.gms.permission.AD_ID"
+ ],
+ "features": [],
+ "components": [
+  {
+   "kind": "activity",
+   "name": "com.aptoide.android.aptoidegames.MainActivity",
+   "exported": "true",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": [
+    {
+     "actions": [
+      "android.intent.action.VIEW"
+     ],
+     "categories": [
+      "android.intent.category.DEFAULT",
+      "android.intent.category.BROWSABLE"
+     ],
+     "data": [
+      {
+       "scheme": "aptoide"
+      }
+     ]
+    },
+    {
+     "actions": [
+      "android.intent.action.VIEW"
+     ],
+     "categories": [
+      "android.intent.category.BROWSABLE",
+      "android.intent.category.DEFAULT"
+     ],
+     "data": [
+      {
+       "scheme": "http"
+      },
+      {
+       "scheme": "https"
+      },
+      {
+       "host": "*.aptoide.com"
+      },
+      {
+       "path": "/app"
+      },
+      {
+       "pathPattern": "/editorial/.*"
+      }
+     ]
+    },
+    {
+     "actions": [
+      "android.intent.action.VIEW"
+     ],
+     "categories": [
+      "android.intent.category.DEFAULT",
+      "android.intent.category.BROWSABLE"
+     ],
+     "data": [
+      {
+       "scheme": "market",
+       "host": "details"
+      },
+      {
+       "scheme": "market",
+       "host": "search"
+      }
+     ]
+    },
+    {
+     "actions": [
+      "android.intent.action.MAIN"
+     ],
+     "categories": [
+      "android.intent.category.LAUNCHER"
+     ],
+     "data": []
+    }
+   ]
+  },
+  {
+   "kind": "activity",
+   "name": "com.aptoide.android.aptoidegames.UrlActivity",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.aptoide.android.aptoidegames.SupportActivity",
+   "exported": "true",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.aptoide.android.aptoidegames.feature_rtb.presentation.AdRedirectWebViewActivity",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.aptoide.android.aptoidegames.play_and_earn.presentation.permissions.OverlayPermissionActivity",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.aptoide.android.aptoidegames.play_and_earn.presentation.permissions.UsageStatsPermissionActivity",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.google.android.gms.ads.AdActivity",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.google.android.gms.ads.OutOfContextTestingActivity",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.google.android.gms.ads.NotificationHandlerActivity",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.google.android.play.core.hsdp.service.HsdpShimActivity",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "androidx.credentials.playservices.controllers.identityauth.HiddenActivity",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "androidx.credentials.playservices.controllers.identitycredentials.IdentityCredentialApiHiddenActivity",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.unity3d.ads.adplayer.FullScreenWebViewDisplay",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.applovin.adview.AppLovinFullscreenActivity",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.applovin.adview.AppLovinFullscreenImmersiveActivity",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.applovin.sdk.AppLovinWebViewActivity",
+   "exported": null,
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.applovin.mediation.MaxDebuggerActivity",
+   "exported": null,
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.applovin.mediation.MaxDebuggerDetailActivity",
+   "exported": null,
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.applovin.mediation.MaxDebuggerMultiAdActivity",
+   "exported": null,
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.applovin.mediation.MaxDebuggerAdUnitsListActivity",
+   "exported": null,
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.applovin.mediation.MaxDebuggerAdUnitWaterfallsListActivity",
+   "exported": null,
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.applovin.mediation.MaxDebuggerAdUnitDetailActivity",
+   "exported": null,
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.applovin.mediation.MaxDebuggerCmpNetworksListActivity",
+   "exported": null,
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.applovin.mediation.MaxDebuggerTcfConsentStatusesListActivity",
+   "exported": null,
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.applovin.mediation.MaxDebuggerTcfInfoListActivity",
+   "exported": null,
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.applovin.mediation.MaxDebuggerTcfStringActivity",
+   "exported": null,
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.applovin.mediation.MaxDebuggerTestLiveNetworkActivity",
+   "exported": null,
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.applovin.mediation.MaxDebuggerTestModeNetworkActivity",
+   "exported": null,
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.applovin.mediation.MaxDebuggerUnifiedFlowActivity",
+   "exported": null,
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.applovin.mediation.MaxDebuggerWaterfallSegmentsActivity",
+   "exported": null,
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.applovin.mediation.MaxDebuggerAxonEventsListActivity",
+   "exported": null,
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.applovin.creative.MaxCreativeDebuggerActivity",
+   "exported": null,
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.applovin.creative.MaxCreativeDebuggerDisplayedAdActivity",
+   "exported": null,
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.inmobi.ads.rendering.InMobiAdActivity",
+   "exported": null,
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.inmobi.ads.rendering.InMobiInAppBrowserActivity",
+   "exported": null,
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.google.android.gms.auth.api.signin.internal.SignInHubActivity",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.google.android.gms.common.api.GoogleApiActivity",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "androidx.compose.ui.tooling.PreviewActivity",
+   "exported": "true",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.vungle.ads.internal.ui.VungleActivity",
+   "exported": null,
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.mbridge.msdk.config.activity.MBRewardVideoActivity",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.mbridge.msdk.activity.MBCommonActivity",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.mbridge.msdk.out.LoadingActivity",
+   "exported": null,
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "activity",
+   "name": "com.mbridge.msdk.reward.player.MBRewardVideoActivity",
+   "exported": null,
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "service",
+   "name": "com.aptoide.android.aptoidegames.notifications.AptoideGamesNotificationsService",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": [
+    {
+     "actions": [
+      "com.google.firebase.MESSAGING_EVENT"
+     ],
+     "categories": [],
+     "data": []
+    }
+   ]
+  },
+  {
+   "kind": "service",
+   "name": "com.aptoide.android.aptoidegames.gamegenie.presentation.GameGenieOverlayService",
+   "exported": "false",
+   "foregroundServiceType": "0x00000020",
+   "permission": "android.permission.FOREGROUND_SERVICE",
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "service",
+   "name": "com.aptoide.android.aptoidegames.play_and_earn.presentation.service.PaEForegroundService",
+   "exported": "false",
+   "foregroundServiceType": "0x40000000",
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "service",
+   "name": "cm.aptoide.pt.installer.obb.ObbService",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "service",
+   "name": "com.google.android.gms.ads.AdService",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "service",
+   "name": "androidx.credentials.playservices.CredentialProviderMetadataHolder",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "service",
+   "name": "com.applovin.impl.adview.activity.FullscreenAdService",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "service",
+   "name": "com.applovin.impl.adview.activity.AppRestartDuringAdDetectionService",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "service",
+   "name": "com.google.android.gms.measurement.AppMeasurementService",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "service",
+   "name": "com.google.android.gms.measurement.AppMeasurementJobService",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": "android.permission.BIND_JOB_SERVICE",
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "service",
+   "name": "com.google.firebase.components.ComponentDiscoveryService",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "service",
+   "name": "com.google.android.gms.auth.api.signin.RevocationBoundService",
+   "exported": "true",
+   "foregroundServiceType": null,
+   "permission": "com.google.android.gms.auth.api.signin.permission.REVOCATION_NOTIFICATION",
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "service",
+   "name": "com.google.firebase.messaging.FirebaseMessagingService",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": [
+    {
+     "actions": [
+      "com.google.firebase.MESSAGING_EVENT"
+     ],
+     "categories": [],
+     "data": []
+    }
+   ]
+  },
+  {
+   "kind": "service",
+   "name": "androidx.work.impl.background.systemjob.SystemJobService",
+   "exported": "true",
+   "foregroundServiceType": null,
+   "permission": "android.permission.BIND_JOB_SERVICE",
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "service",
+   "name": "androidx.work.impl.foreground.SystemForegroundService",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "service",
+   "name": "androidx.room.MultiInstanceInvalidationService",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "service",
+   "name": "com.google.firebase.sessions.SessionLifecycleService",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "service",
+   "name": "com.google.android.datatransport.runtime.backends.TransportBackendDiscovery",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "service",
+   "name": "com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": "android.permission.BIND_JOB_SERVICE",
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "service",
+   "name": "com.mbridge.msdk.config.activity.MBAdTaskWatchService",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "receiver",
+   "name": "com.google.android.gms.measurement.AppMeasurementReceiver",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "receiver",
+   "name": "com.google.firebase.iid.FirebaseInstanceIdReceiver",
+   "exported": "true",
+   "foregroundServiceType": null,
+   "permission": "com.google.android.c2dm.permission.SEND",
+   "targetActivity": null,
+   "intent_filters": [
+    {
+     "actions": [
+      "com.google.android.c2dm.intent.RECEIVE"
+     ],
+     "categories": [],
+     "data": []
+    }
+   ]
+  },
+  {
+   "kind": "receiver",
+   "name": "androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "receiver",
+   "name": "androidx.work.impl.background.systemalarm.RescheduleReceiver",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": [
+    {
+     "actions": [
+      "android.intent.action.BOOT_COMPLETED"
+     ],
+     "categories": [],
+     "data": []
+    }
+   ]
+  },
+  {
+   "kind": "receiver",
+   "name": "androidx.work.impl.diagnostics.DiagnosticsReceiver",
+   "exported": "true",
+   "foregroundServiceType": null,
+   "permission": "android.permission.DUMP",
+   "targetActivity": null,
+   "intent_filters": [
+    {
+     "actions": [
+      "androidx.work.diagnostics.REQUEST_DIAGNOSTICS"
+     ],
+     "categories": [],
+     "data": []
+    }
+   ]
+  },
+  {
+   "kind": "receiver",
+   "name": "androidx.profileinstaller.ProfileInstallReceiver",
+   "exported": "true",
+   "foregroundServiceType": null,
+   "permission": "android.permission.DUMP",
+   "targetActivity": null,
+   "intent_filters": [
+    {
+     "actions": [
+      "androidx.profileinstaller.action.INSTALL_PROFILE"
+     ],
+     "categories": [],
+     "data": []
+    },
+    {
+     "actions": [
+      "androidx.profileinstaller.action.SKIP_FILE"
+     ],
+     "categories": [],
+     "data": []
+    },
+    {
+     "actions": [
+      "androidx.profileinstaller.action.SAVE_PROFILE"
+     ],
+     "categories": [],
+     "data": []
+    },
+    {
+     "actions": [
+      "androidx.profileinstaller.action.BENCHMARK_OPERATION"
+     ],
+     "categories": [],
+     "data": []
+    }
+   ]
+  },
+  {
+   "kind": "receiver",
+   "name": "com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "receiver",
+   "name": "com.mbridge.msdk.foundation.same.broadcast.NetWorkChangeReceiver",
+   "exported": "true",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": [
+    {
+     "actions": [
+      "android.net.conn.CONNECTIVITY_CHANGE"
+     ],
+     "categories": [],
+     "data": []
+    }
+   ]
+  },
+  {
+   "kind": "provider",
+   "name": "androidx.startup.InitializationProvider",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "provider",
+   "name": "androidx.core.content.FileProvider",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "provider",
+   "name": "com.google.android.gms.ads.MobileAdsInitProvider",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "provider",
+   "name": "com.applovin.sdk.AppLovinInitProvider",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "provider",
+   "name": "com.google.firebase.provider.FirebaseInitProvider",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "provider",
+   "name": "com.vungle.ads.VungleProvider",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "provider",
+   "name": "com.squareup.picasso.PicassoProvider",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  },
+  {
+   "kind": "provider",
+   "name": "com.mbridge.msdk.config.component.status.MBComponentLifecycleProvider",
+   "exported": "false",
+   "foregroundServiceType": null,
+   "permission": null,
+   "targetActivity": null,
+   "intent_filters": []
+  }
+ ],
+ "metadata": [
+  {
+   "name": "com.google.android.gms.ads.APPLICATION_ID",
+   "value": "ca-app-pub-3843297631747161~8560674274"
+  },
+  {
+   "name": "com.google.firebase.messaging.default_notification_icon",
+   "value": null
+  },
+  {
+   "name": "com.google.firebase.messaging.default_notification_icon",
+   "value": null
+  },
+  {
+   "name": "com.google.firebase.messaging.default_notification_color",
+   "value": null
+  },
+  {
+   "name": "com.google.firebase.messaging.default_notification_color",
+   "value": null
+  },
+  {
+   "name": "androidx.lifecycle.ProcessLifecycleInitializer",
+   "value": "androidx.startup"
+  },
+  {
+   "name": "com.unity3d.services.core.configuration.AdsSdkInitializer",
+   "value": "androidx.startup"
+  },
+  {
+   "name": "androidx.emoji2.text.EmojiCompatInitializer",
+   "value": "androidx.startup"
+  },
+  {
+   "name": "okhttp3.internal.platform.PlatformInitializer",
+   "value": "androidx.startup"
+  },
+  {
+   "name": "androidx.profileinstaller.ProfileInstallerInitializer",
+   "value": "androidx.startup"
+  },
+  {
+   "name": "android.support.FILE_PROVIDER_PATHS",
+   "value": null
+  },
+  {
+   "name": "com.google.android.gms.ads.flag.OPTIMIZE_AD_LOADING",
+   "value": "true"
+  },
+  {
+   "name": "com.google.android.gms.ads.flag.OPTIMIZE_INITIALIZATION",
+   "value": "true"
+  },
+  {
+   "name": "androidx.credentials.CREDENTIAL_PROVIDER_KEY",
+   "value": "androidx.credentials.playservices.CredentialProviderPlayServicesImpl"
+  },
+  {
+   "name": "com.google.firebase.components:com.google.firebase.analytics.connector.internal.AnalyticsConnectorRegistrar",
+   "value": "com.google.firebase.components.ComponentRegistrar"
+  },
+  {
+   "name": "com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingKtxRegistrar",
+   "value": "com.google.firebase.components.ComponentRegistrar"
+  },
+  {
+   "name": "com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingRegistrar",
+   "value": "com.google.firebase.components.ComponentRegistrar"
+  },
+  {
+   "name": "com.google.firebase.components:com.google.firebase.crashlytics.FirebaseCrashlyticsKtxRegistrar",
+   "value": "com.google.firebase.components.ComponentRegistrar"
+  },
+  {
+   "name": "com.google.firebase.components:com.google.firebase.crashlytics.CrashlyticsRegistrar",
+   "value": "com.google.firebase.components.ComponentRegistrar"
+  },
+  {
+   "name": "com.google.firebase.components:com.google.firebase.sessions.FirebaseSessionsRegistrar",
+   "value": "com.google.firebase.components.ComponentRegistrar"
+  },
+  {
+   "name": "com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsKtxRegistrar",
+   "value": "com.google.firebase.components.ComponentRegistrar"
+  },
+  {
+   "name": "com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsRegistrar",
+   "value": "com.google.firebase.components.ComponentRegistrar"
+  },
+  {
+   "name": "com.google.firebase.components:com.google.firebase.FirebaseCommonKtxRegistrar",
+   "value": "com.google.firebase.components.ComponentRegistrar"
+  },
+  {
+   "name": "com.google.firebase.components:com.google.firebase.datatransport.TransportRegistrar",
+   "value": "com.google.firebase.components.ComponentRegistrar"
+  },
+  {
+   "name": "com.google.android.gms.cloudmessaging.FINISHED_AFTER_HANDLED",
+   "value": "true"
+  },
+  {
+   "name": "com.google.android.gms.version",
+   "value": "@7F0B000B"
+  },
+  {
+   "name": "backend:com.google.android.datatransport.cct.CctBackendFactory",
+   "value": "cct"
+  }
+ ],
+ "certificates": [
+  {
+   "subject": "State/Province: Portugal",
+   "sha256": "73 53 4D 45 C1 34 5A 47 83 C7 EF F2 CF 60 38 55 1A B5 FD F0 96 73 F3 2C 68 C3 B0 86 4B AA 80 E4"
+  }
+ ]
+}

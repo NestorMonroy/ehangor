@@ -1,0 +1,1 @@
+uv run python -c "import collections,re;t=open('docs/source/project-management/compliance-matrix.md',encoding='utf-8').read().split('compliance-obligations:start -->')[1].split('<!--')[0];c=collections.Counter(re.findall(r'^\| (I\d{3})-\S+ \|(?:[^|]*\|){4} \x60(\w+)\x60',t,re.M));print(sorted(c.items()))"

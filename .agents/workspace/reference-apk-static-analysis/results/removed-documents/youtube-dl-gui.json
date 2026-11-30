@@ -1,0 +1,71 @@
+{
+ "removed_dirs": {
+  "(raíz)": {
+   "files": 10,
+   "deleted_in": "1f81e84 2025-11-24 feat: rewrite app in tauri/rust"
+  },
+  "binaries": {
+   "files": 9,
+   "deleted_in": "fd947b4 2021-10-18 feat: ship without binaries, download only when needed"
+  },
+  "build/appx": {
+   "files": 4,
+   "deleted_in": "1f81e84 2025-11-24 feat: rewrite app in tauri/rust"
+  },
+  "modules": {
+   "files": 26,
+   "deleted_in": "1f81e84 2025-11-24 feat: rewrite app in tauri/rust"
+  },
+  "modules/download": {
+   "files": 2,
+   "deleted_in": "1f81e84 2025-11-24 feat: rewrite app in tauri/rust"
+  },
+  "modules/exceptions": {
+   "files": 2,
+   "deleted_in": "1f81e84 2025-11-24 feat: rewrite app in tauri/rust"
+  },
+  "modules/info": {
+   "files": 2,
+   "deleted_in": "1f81e84 2025-11-24 feat: rewrite app in tauri/rust"
+  },
+  "modules/persistence": {
+   "files": 3,
+   "deleted_in": "1f81e84 2025-11-24 feat: rewrite app in tauri/rust"
+  },
+  "modules/size": {
+   "files": 2,
+   "deleted_in": "1f81e84 2025-11-24 feat: rewrite app in tauri/rust"
+  },
+  "modules/types": {
+   "files": 5,
+   "deleted_in": "1f81e84 2025-11-24 feat: rewrite app in tauri/rust"
+  },
+  "renderer": {
+   "files": 4,
+   "deleted_in": "1f81e84 2025-11-24 feat: rewrite app in tauri/rust"
+  },
+  "renderer/img": {
+   "files": 8,
+   "deleted_in": "1f81e84 2025-11-24 feat: rewrite app in tauri/rust"
+  },
+  "renderer/lib": {
+   "files": 2,
+   "deleted_in": "1f81e84 2025-11-24 feat: rewrite app in tauri/rust"
+  },
+  "resources/assets": {
+   "files": 1,
+   "deleted_in": "2235b37 2021-01-19 Add new icons"
+  },
+  "test": {
+   "files": 1,
+   "deleted_in": "edafa95 2021-03-14 Add more unit-tests"
+  },
+  "web-resources": {
+   "files": 10,
+   "deleted_in": "1e057b8 2021-01-15 Restructure project again"
+  }
+ },
+ "removed_docs": {
+  ".github/ISSUE_TEMPLATE/question-template.md": "7962b14 2020-11-18 Delete question-template.md"
+ }
+}

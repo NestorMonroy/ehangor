@@ -1,0 +1,82 @@
+{
+ "documents": 16,
+ "formats": {
+  ".md->.rst": 16
+ },
+ "blocks": 4442,
+ "block_kinds": {
+  "cell": 3871,
+  "code": 15,
+  "directive": 2,
+  "end-list": 8,
+  "field": 52,
+  "heading": 137,
+  "item": 29,
+  "list": 8,
+  "paragraph": 216,
+  "table": 104
+ },
+ "converted": [
+  "standards/configuration-management",
+  "standards/engineering-mechanisms",
+  "standards/git-branches-commits-and-hooks",
+  "standards/index",
+  "standards/references-and-external-research",
+  "standards/requirements-and-modeling",
+  "standards/rst-representation",
+  "standards/templates/business-rule",
+  "standards/templates/decision",
+  "standards/templates/experiment",
+  "standards/templates/finding",
+  "standards/templates/functional-requirement",
+  "standards/templates/index",
+  "standards/templates/supplementary-requirement",
+  "standards/templates/use-case",
+  "standards/verification-and-evidence"
+ ],
+ "requirements_population": null,
+ "differences": [],
+ "accepted": [
+  {
+   "difference": "standards/configuration-management: readers/strong: only before \"Estado:\"",
+   "reason": "Lector Markdown: cuenta como negrita el texto `**…**` escrito dentro de código en línea; ni la publicación ni el lector RST lo tratan como negrita. Artefacto del lector, no pérdida."
+  },
+  {
+   "difference": "standards/configuration-management: readers/strong: only before \"Fuentes:\"",
+   "reason": "Lector Markdown: cuenta como negrita el texto `**…**` escrito dentro de código en línea; ni la publicación ni el lector RST lo tratan como negrita. Artefacto del lector, no pérdida."
+  },
+  {
+   "difference": "standards/configuration-management: readers/strong: only before \"Responsabilidad:\"",
+   "reason": "Lector Markdown: cuenta como negrita el texto `**…**` escrito dentro de código en línea; ni la publicación ni el lector RST lo tratan como negrita. Artefacto del lector, no pérdida."
+  },
+  {
+   "difference": "standards/configuration-management: readers/strong: only before \"kebab-case\"",
+   "reason": "Conversión: `***x***` es negrita y cursiva anidadas; RST no anida y se conserva la marca exterior (cursiva). Se pierde el realce de negrita, no el texto."
+  },
+  {
+   "difference": "standards/git-branches-commits-and-hooks: readers/strong: only after \"Los commits de merge pasan por el hook commit-msg.\"",
+   "reason": "Lector Markdown: su expresión de negrita (`\\*\\*([^*\\n]+?)\\*\\*`) no reconoce una negrita con `*` o cursiva interior, o empareja marcas de dos negritas distintas; la publicación (markdown-it) y el lector RST sí la leen. Artefacto del lector, no pérdida."
+  },
+  {
+   "difference": "standards/requirements-and-modeling: readers/strong: only before \"conocimiento documentado en la integración de marcos, §5 (primaria consultada en la 1.1.0, Hora 15); el 2026-11-28 el entorno solo tiene el PDF (/tmp/uml24-src/UMLen24hs--.pdf), sin texto extraído, y no se releyó → RQ8.\"",
+   "reason": "Lector Markdown: su expresión de negrita (`\\*\\*([^*\\n]+?)\\*\\*`) no reconoce una negrita con `*` o cursiva interior, o empareja marcas de dos negritas distintas; la publicación (markdown-it) y el lector RST sí la leen. Artefacto del lector, no pérdida."
+  },
+  {
+   "difference": "standards/requirements-and-modeling: readers/strong: only after \"Convenciones propias de ehangor:\"",
+   "reason": "Lector Markdown: su expresión de negrita (`\\*\\*([^*\\n]+?)\\*\\*`) no reconoce una negrita con `*` o cursiva interior, o empareja marcas de dos negritas distintas; la publicación (markdown-it) y el lector RST sí la leen. Artefacto del lector, no pérdida."
+  },
+  {
+   "difference": "standards/requirements-and-modeling: readers/strong: only after \"UML en 24 horas y GRAPPLE:\"",
+   "reason": "Lector Markdown: su expresión de negrita (`\\*\\*([^*\\n]+?)\\*\\*`) no reconoce una negrita con `*` o cursiva interior, o empareja marcas de dos negritas distintas; la publicación (markdown-it) y el lector RST sí la leen. Artefacto del lector, no pérdida."
+  },
+  {
+   "difference": "standards/templates/use-case: readers/strong: only before \"A<n>. <nombre>:\"",
+   "reason": "Lector Markdown: cuenta como negrita el texto `**…**` escrito dentro de código en línea; ni la publicación ni el lector RST lo tratan como negrita. Artefacto del lector, no pérdida."
+  },
+  {
+   "difference": "standards/templates/use-case: readers/strong: only before \"E<n>. <nombre>:\"",
+   "reason": "Lector Markdown: cuenta como negrita el texto `**…**` escrito dentro de código en línea; ni la publicación ni el lector RST lo tratan como negrita. Artefacto del lector, no pérdida."
+  }
+ ],
+ "stale_acceptances": []
+}

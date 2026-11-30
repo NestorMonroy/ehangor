@@ -1,0 +1,45 @@
+2026-11-25 20:56:37,815 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] Extracting URL: https://www.youtube.com/watch?v=jNQXAC9IVRw
+2026-11-25 20:56:37,815 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading webpage
+2026-11-25 20:56:38,545 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading tv samsung player API JSON
+2026-11-25 20:56:38,655 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading visionos player API JSON
+2026-11-25 20:56:38,775 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading player b485e332-main
+2026-11-25 20:56:38,965 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] [jsc:deno] Solving JS challenges using deno
+2026-11-25 20:56:40,565 worker-1 queued_media_downloader.yt_dlp WARNING [youtube] [jsc] Error solving n challenge request using "deno" provider: Error running deno process (returncode: 1): [0m[1m[31merror[0m: Uncaught (in promise) TypeError: a.addOnDisposeCallback is not a function
+    at [0m[1m[3mObject.g.X[0m ([0m[36meval at <anonymous> (file:///D:/Proyectos/queued-media-downloader/eval/queued-media-downloader/$deno$stdin.js:58:6268)[0m, [0m[36m<anonymous>[0m:[0m[33m4345[0m:[0m[33m7[0m)
+    at new [0m[1m[3mQD[0m ([0m[36meval at <anonymous> (file:///D:/Proyectos/queued-media-downloader/eval/queued-media-downloader/$deno$stdin.js:58:6268)[0m, [0m[36m<anonymous>[0m:[0m[33m20769[0m:[0m[33m7[0m)
+    at [0m[1m[3meval[0m ([0m[36meval at <anonymous> (file:///D:/Proyectos/queued-media-downloader/eval/queued-media-downloader/$deno$stdin.js:58:6268)[0m, [0m[36m<anonymous>[0m:[0m[33m90934[0m:[0m[33m13[0m)
+    at [0m[1m[3meval[0m ([0m[36meval at <anonymous> (file:///D:/Proyectos/queued-media-downloader/eval/queued-media-downloader/$deno$stdin.js:58:6268)[0m, [0m[36m<anonymous>[0m:[0m[33m128694[0m:[0m[33m3[0m)
+    at [0m[2m[38;5;245mfile:///D:/Proyectos/queued-media-downloader/eval/queued-media-downloader/[0m[0m[36m$deno$stdin.js[0m:[0m[33m58[0m:[0m[33m6289[0m
+    at [0m[2m[38;5;245mfile:///D:/Proyectos/queued-media-downloader/eval/queued-media-downloader/[0m[0m[36m$deno$stdin.js[0m:[0m[33m58[0m:[0m[33m6295[0m
+    at [0m[2m[38;5;245mfile:///D:/Proyectos/queued-media-downloader/eval/queued-media-downloader/[0m[0m[36m$deno$stdin.js[0m:[0m[33m59[0m:[0m[33m36[0m.
+         input = NChallengeInput(player_url='https://www.youtube.com/s/player/b485e332/player_ias.vflset/en_US/base.js', challenges=['4m9ozGUrUbsOaDJnF', 'XTRmc0ro4P-ojDaUW'])
+         Please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+2026-11-25 20:56:40,565 worker-1 queued_media_downloader.yt_dlp WARNING [youtube] jNQXAC9IVRw: n challenge solving failed: Some formats may be missing. Ensure you have a supported JavaScript runtime and challenge solver script distribution installed. Review any warnings presented before this message. For more details, refer to  https://github.com/yt-dlp/yt-dlp/wiki/EJS
+2026-11-25 20:56:40,594 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading m3u8 information
+2026-11-25 20:56:40,979 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] Extracting URL: https://www.youtube.com/watch?v=jNQXAC9IVRw
+2026-11-25 20:56:40,979 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading webpage
+2026-11-25 20:56:41,555 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading tv samsung player API JSON
+2026-11-25 20:56:41,685 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading visionos player API JSON
+2026-11-25 20:56:41,807 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading player b485e332-main
+2026-11-25 20:56:41,957 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] [jsc:deno] Solving JS challenges using deno
+2026-11-25 20:56:43,528 worker-1 queued_media_downloader.yt_dlp WARNING [youtube] [jsc] Error solving n challenge request using "deno" provider: Error running deno process (returncode: 1): [0m[1m[31merror[0m: Uncaught (in promise) TypeError: a.addOnDisposeCallback is not a function
+    at [0m[1m[3mObject.g.X[0m ([0m[36meval at <anonymous> (file:///D:/Proyectos/queued-media-downloader/eval/queued-media-downloader/$deno$stdin.js:58:6268)[0m, [0m[36m<anonymous>[0m:[0m[33m4345[0m:[0m[33m7[0m)
+    at new [0m[1m[3mQD[0m ([0m[36meval at <anonymous> (file:///D:/Proyectos/queued-media-downloader/eval/queued-media-downloader/$deno$stdin.js:58:6268)[0m, [0m[36m<anonymous>[0m:[0m[33m20769[0m:[0m[33m7[0m)
+    at [0m[1m[3meval[0m ([0m[36meval at <anonymous> (file:///D:/Proyectos/queued-media-downloader/eval/queued-media-downloader/$deno$stdin.js:58:6268)[0m, [0m[36m<anonymous>[0m:[0m[33m90934[0m:[0m[33m13[0m)
+    at [0m[1m[3meval[0m ([0m[36meval at <anonymous> (file:///D:/Proyectos/queued-media-downloader/eval/queued-media-downloader/$deno$stdin.js:58:6268)[0m, [0m[36m<anonymous>[0m:[0m[33m128694[0m:[0m[33m3[0m)
+    at [0m[2m[38;5;245mfile:///D:/Proyectos/queued-media-downloader/eval/queued-media-downloader/[0m[0m[36m$deno$stdin.js[0m:[0m[33m58[0m:[0m[33m6289[0m
+    at [0m[2m[38;5;245mfile:///D:/Proyectos/queued-media-downloader/eval/queued-media-downloader/[0m[0m[36m$deno$stdin.js[0m:[0m[33m58[0m:[0m[33m6295[0m
+    at [0m[2m[38;5;245mfile:///D:/Proyectos/queued-media-downloader/eval/queued-media-downloader/[0m[0m[36m$deno$stdin.js[0m:[0m[33m59[0m:[0m[33m36[0m.
+         input = NChallengeInput(player_url='https://www.youtube.com/s/player/b485e332/player_ias.vflset/en_US/base.js', challenges=['8uC5IzCJOZy8udS2C', 'VvA4RwqlChpCzzUlW'])
+         Please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+2026-11-25 20:56:43,528 worker-1 queued_media_downloader.yt_dlp WARNING [youtube] jNQXAC9IVRw: n challenge solving failed: Some formats may be missing. Ensure you have a supported JavaScript runtime and challenge solver script distribution installed. Review any warnings presented before this message. For more details, refer to  https://github.com/yt-dlp/yt-dlp/wiki/EJS
+2026-11-25 20:56:43,565 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading m3u8 information
+2026-11-25 20:56:43,910 worker-1 queued_media_downloader.yt_dlp DEBUG [info] jNQXAC9IVRw: Downloading 1 format(s): 395+251
+2026-11-25 20:56:44,070 worker-1 queued_media_downloader.yt_dlp DEBUG [download] Destination: C:\qmd-t42\t42-candidate-1\queues\5.1\downloads\.partial\job-1\Me at the zoo [jNQXAC9IVRw].f395.mp4
+2026-11-25 20:56:44,108 worker-1 queued_media_downloader.yt_dlp DEBUG [download] Download completed
+2026-11-25 20:56:44,174 worker-1 queued_media_downloader.yt_dlp DEBUG [download] Destination: C:\qmd-t42\t42-candidate-1\queues\5.1\downloads\.partial\job-1\Me at the zoo [jNQXAC9IVRw].f251.webm
+2026-11-25 20:56:44,199 worker-1 queued_media_downloader.yt_dlp DEBUG [download] Download completed
+2026-11-25 20:56:44,208 worker-1 queued_media_downloader.yt_dlp DEBUG [Merger] Merging formats into "C:\qmd-t42\t42-candidate-1\queues\5.1\downloads\.partial\job-1\Me at the zoo [jNQXAC9IVRw].webm"
+2026-11-25 20:56:44,307 worker-1 queued_media_downloader.yt_dlp DEBUG Deleting original file C:\qmd-t42\t42-candidate-1\queues\5.1\downloads\.partial\job-1\Me at the zoo [jNQXAC9IVRw].f251.webm (pass -k to keep)
+2026-11-25 20:56:44,307 worker-1 queued_media_downloader.yt_dlp DEBUG Deleting original file C:\qmd-t42\t42-candidate-1\queues\5.1\downloads\.partial\job-1\Me at the zoo [jNQXAC9IVRw].f395.mp4 (pass -k to keep)
+2026-11-25 20:56:44,307 worker-1 queued_media_downloader.yt_dlp DEBUG [MoveFiles] Moving file "C:\qmd-t42\t42-candidate-1\queues\5.1\downloads\.partial\job-1\Me at the zoo [jNQXAC9IVRw].webm" to "C:\qmd-t42\t42-candidate-1\queues\5.1\downloads\Me at the zoo [jNQXAC9IVRw].webm"

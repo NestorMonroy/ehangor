@@ -1,0 +1,109 @@
+
+=== format: ruff format --check .
+152 files already formatted
+
+=== lint: ruff check .
+All checks passed!
+
+=== types: mypy
+Success: no issues found in 152 source files
+
+=== architecture: lint-imports
+=============
+Import Linter
+=============
+
+
+---------
+Contracts
+---------
+
+Analyzed 114 files, 403 dependencies.
+-------------------------------------
+
+Components only depend on lower components KEPT
+jobs is only used through its public API KEPT
+job_queue is only used through its public API KEPT
+job_storage is only used through its public API KEPT
+workers is only used through its public API KEPT
+media_extraction is only used through its public API KEPT
+ffmpeg_discovery is only used through its public API KEPT
+diagnostics is only used through its public API KEPT
+configuration is only used through its public API KEPT
+command_line is only used through its public API KEPT
+Only media_extraction imports yt_dlp KEPT (7 ignored imports)
+
+Contracts: 11 kept, 0 broken.
+
+=== tests: pytest
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\Proyectos\queued-media-downloader\eval\queued-media-downloader
+configfile: pyproject.toml
+testpaths: tests
+collected 563 items / 20 deselected / 543 selected
+
+tests\command_line\test_cancel_command.py ...                            [  0%]
+tests\command_line\test_command_parser.py ..                             [  0%]
+tests\command_line\test_console_interruption.py .....                    [  1%]
+tests\command_line\test_diagnose_command.py ...                          [  2%]
+tests\command_line\test_enqueue_command.py .......                       [  3%]
+tests\command_line\test_enqueue_locked_database.py ....                  [  4%]
+tests\command_line\test_job_presenter.py ................                [  7%]
+tests\command_line\test_list_command.py ......                           [  8%]
+tests\command_line\test_output_ownership.py ....                         [  9%]
+tests\command_line\test_purge_command.py ..                              [  9%]
+tests\command_line\test_retry_command.py ...                             [ 10%]
+tests\command_line\test_run_command.py ................                  [ 13%]
+tests\command_line\test_run_interruption.py ssss                         [ 13%]
+tests\command_line\test_unusable_database.py ..                          [ 14%]
+tests\command_line\test_worker_start_failure.py ..                       [ 14%]
+tests\configuration\test_settings_loader.py ...............              [ 17%]
+tests\dependency_rules\test_import_contracts.py .....                    [ 18%]
+tests\diagnostics\test_diagnose_environment.py ........                  [ 19%]
+tests\ffmpeg_discovery\test_file_system_ffmpeg_locator.py .............s [ 22%]
+s                                                                        [ 22%]
+tests\job_queue\test_cancel_job.py ........                              [ 23%]
+tests\job_queue\test_cancellation_with_real_workers.py ..                [ 24%]
+tests\job_queue\test_enqueue_media.py .......                            [ 25%]
+tests\job_queue\test_job_event_applier.py ...........                    [ 27%]
+tests\job_queue\test_list_jobs.py .....                                  [ 28%]
+tests\job_queue\test_purge_finished_jobs.py ..............               [ 31%]
+tests\job_queue\test_real_interruption_recovery.py .                     [ 31%]
+tests\job_queue\test_recover_interrupted_jobs.py ...                     [ 31%]
+tests\job_queue\test_retry_job.py ...                                    [ 32%]
+tests\job_queue\test_run_queue.py ............                           [ 34%]
+tests\job_queue\test_run_queue_job_requests.py ...............           [ 37%]
+tests\job_storage\test_sqlite_connection.py ................             [ 40%]
+tests\job_storage\test_sqlite_job_request_inbox.py ....                  [ 41%]
+tests\job_storage\test_sqlite_job_store.py .........................     [ 45%]
+tests\jobs\test_job.py ............................                      [ 50%]
+tests\jobs\test_job_events.py ......................                     [ 54%]
+tests\jobs\test_job_lifecycle.py ....................................... [ 62%]
+.................................................                        [ 71%]
+tests\jobs\test_media_key.py ....                                        [ 71%]
+tests\jobs\test_playlist_context.py ......                               [ 72%]
+tests\jobs\test_playlist_entry.py ....                                   [ 73%]
+tests\media_extraction\test_failure_classifier.py ...............        [ 76%]
+tests\media_extraction\test_output_claims.py ..............s             [ 79%]
+tests\media_extraction\test_playlist_output_template.py ........         [ 80%]
+tests\media_extraction\test_progress_event_translator.py .........       [ 82%]
+tests\media_extraction\test_yt_dlp_format_error_contract.py .....        [ 83%]
+tests\media_extraction\test_yt_dlp_javascript_runtime.py .               [ 83%]
+tests\media_extraction\test_yt_dlp_media_source.py ..................... [ 87%]
+...........                                                              [ 89%]
+tests\media_extraction\test_yt_dlp_parameters.py .........               [ 90%]
+tests\media_extraction\test_yt_dlp_playlist_entries.py .............     [ 93%]
+tests\test_check_commit_message.py ......                                [ 94%]
+tests\test_real_environment_guard.py ....                                [ 95%]
+tests\vendor\test_vendored_ffmpeg.py .......                             [ 96%]
+tests\workers\test_process_worker_pool.py ...................            [100%]
+
+========== 536 passed, 7 skipped, 20 deselected in 185.22s (0:03:05) ==========
+
+=== summary
+format        PASSED                        0.9 s
+lint          PASSED                        0.1 s
+types         PASSED                        2.8 s
+architecture  PASSED                        1.2 s
+tests         PASSED                      187.5 s

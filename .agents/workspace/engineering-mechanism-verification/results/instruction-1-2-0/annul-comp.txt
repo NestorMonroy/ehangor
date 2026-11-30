@@ -1,0 +1,133 @@
+........................................................FFFF...F........ [ 86%]
+...........                                                              [100%]
+=================================== FAILURES ===================================
+_ test_a_scope_takes_the_most_severe_state_of_its_obligations[states1-PARTIAL] _
+
+states = ['SATISFIED', 'PARTIAL'], expected = 'PARTIAL'
+
+    @pytest.mark.parametrize(
+        ("states", "expected"),
+        [
+            (["SATISFIED", "SATISFIED"], "SATISFIED"),
+            (["SATISFIED", "PARTIAL"], "PARTIAL"),
+            (["SATISFIED", "PENDING", "PARTIAL"], "PENDING"),
+            (["DEFERRED", "SATISFIED"], "DEFERRED"),
+            (["PARTIAL", "NONCOMPLIANT", "PENDING"], "NONCOMPLIANT"),
+            (["NOT_APPLICABLE", "SATISFIED"], "SATISFIED"),
+            (["NOT_APPLICABLE"], "NOT_APPLICABLE"),
+        ],
+    )
+    def test_a_scope_takes_the_most_severe_state_of_its_obligations(
+        states: list[str], expected: str
+    ) -> None:
+>       assert load_script().consolidated_state(states) == expected
+E       AssertionError: assert 'SATISFIED' == 'PARTIAL'
+E         
+E         - PARTIAL
+E         + SATISFIED
+
+tests/test_check_requirements_model.py:705: AssertionError
+_ test_a_scope_takes_the_most_severe_state_of_its_obligations[states2-PENDING] _
+
+states = ['SATISFIED', 'PENDING', 'PARTIAL'], expected = 'PENDING'
+
+    @pytest.mark.parametrize(
+        ("states", "expected"),
+        [
+            (["SATISFIED", "SATISFIED"], "SATISFIED"),
+            (["SATISFIED", "PARTIAL"], "PARTIAL"),
+            (["SATISFIED", "PENDING", "PARTIAL"], "PENDING"),
+            (["DEFERRED", "SATISFIED"], "DEFERRED"),
+            (["PARTIAL", "NONCOMPLIANT", "PENDING"], "NONCOMPLIANT"),
+            (["NOT_APPLICABLE", "SATISFIED"], "SATISFIED"),
+            (["NOT_APPLICABLE"], "NOT_APPLICABLE"),
+        ],
+    )
+    def test_a_scope_takes_the_most_severe_state_of_its_obligations(
+        states: list[str], expected: str
+    ) -> None:
+>       assert load_script().consolidated_state(states) == expected
+E       AssertionError: assert 'SATISFIED' == 'PENDING'
+E         
+E         - PENDING
+E         + SATISFIED
+
+tests/test_check_requirements_model.py:705: AssertionError
+_ test_a_scope_takes_the_most_severe_state_of_its_obligations[states3-DEFERRED] _
+
+states = ['DEFERRED', 'SATISFIED'], expected = 'DEFERRED'
+
+    @pytest.mark.parametrize(
+        ("states", "expected"),
+        [
+            (["SATISFIED", "SATISFIED"], "SATISFIED"),
+            (["SATISFIED", "PARTIAL"], "PARTIAL"),
+            (["SATISFIED", "PENDING", "PARTIAL"], "PENDING"),
+            (["DEFERRED", "SATISFIED"], "DEFERRED"),
+            (["PARTIAL", "NONCOMPLIANT", "PENDING"], "NONCOMPLIANT"),
+            (["NOT_APPLICABLE", "SATISFIED"], "SATISFIED"),
+            (["NOT_APPLICABLE"], "NOT_APPLICABLE"),
+        ],
+    )
+    def test_a_scope_takes_the_most_severe_state_of_its_obligations(
+        states: list[str], expected: str
+    ) -> None:
+>       assert load_script().consolidated_state(states) == expected
+E       AssertionError: assert 'SATISFIED' == 'DEFERRED'
+E         
+E         - DEFERRED
+E         + SATISFIED
+
+tests/test_check_requirements_model.py:705: AssertionError
+_ test_a_scope_takes_the_most_severe_state_of_its_obligations[states4-NONCOMPLIANT] _
+
+states = ['PARTIAL', 'NONCOMPLIANT', 'PENDING'], expected = 'NONCOMPLIANT'
+
+    @pytest.mark.parametrize(
+        ("states", "expected"),
+        [
+            (["SATISFIED", "SATISFIED"], "SATISFIED"),
+            (["SATISFIED", "PARTIAL"], "PARTIAL"),
+            (["SATISFIED", "PENDING", "PARTIAL"], "PENDING"),
+            (["DEFERRED", "SATISFIED"], "DEFERRED"),
+            (["PARTIAL", "NONCOMPLIANT", "PENDING"], "NONCOMPLIANT"),
+            (["NOT_APPLICABLE", "SATISFIED"], "SATISFIED"),
+            (["NOT_APPLICABLE"], "NOT_APPLICABLE"),
+        ],
+    )
+    def test_a_scope_takes_the_most_severe_state_of_its_obligations(
+        states: list[str], expected: str
+    ) -> None:
+>       assert load_script().consolidated_state(states) == expected
+E       AssertionError: assert 'SATISFIED' == 'NONCOMPLIANT'
+E         
+E         - NONCOMPLIANT
+E         + SATISFIED
+
+tests/test_check_requirements_model.py:705: AssertionError
+______________ test_a_pending_obligation_makes_its_scope_pending _______________
+
+repository = PosixPath('/tmp/pytest-of-root/pytest-369/test_a_pending_obligation_make0')
+
+    def test_a_pending_obligation_makes_its_scope_pending(repository: Path) -> None:
+        set_obligation_state(repository, "I100-03", "`PENDING`")
+    
+        assert "compliance-scopes is out of date" in check(repository).stdout
+        subprocess.run(
+            [sys.executable, str(SCRIPT), "--root", str(repository), "--write"],
+            check=True,
+            capture_output=True,
+            timeout=60,
+        )
+        text = (repository / COMPLIANCE_PATH).read_text("utf-8")
+>       assert "| Identidad | 2 | 2 | 1 | 0 | 0 | 1 | `PENDING` |" in text
+E       AssertionError: assert '| Identidad | 2 | 2 | 1 | 0 | 0 | 1 | `PENDING` |' in '# Cumplimiento\n\n<!-- compliance-scopes:start -->\n| Ámbito | Obligaciones | Aplicables | `SATISFIED` | `PARTIAL` | ...| I100-03 | 1.0.0, §3 | Obligación | Nombre | Identidad | `PENDING` | ADR | — |\n<!-- compliance-obligations:end -->\n'
+
+tests/test_check_requirements_model.py:726: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_check_requirements_model.py::test_a_scope_takes_the_most_severe_state_of_its_obligations[states1-PARTIAL]
+FAILED tests/test_check_requirements_model.py::test_a_scope_takes_the_most_severe_state_of_its_obligations[states2-PENDING]
+FAILED tests/test_check_requirements_model.py::test_a_scope_takes_the_most_severe_state_of_its_obligations[states3-DEFERRED]
+FAILED tests/test_check_requirements_model.py::test_a_scope_takes_the_most_severe_state_of_its_obligations[states4-NONCOMPLIANT]
+FAILED tests/test_check_requirements_model.py::test_a_pending_obligation_makes_its_scope_pending
+5 failed, 78 passed in 8.97s

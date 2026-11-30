@@ -1,0 +1,16 @@
+standards/configuration-management
+standards/engineering-mechanisms
+standards/git-branches-commits-and-hooks
+standards/index
+standards/references-and-external-research
+standards/requirements-and-modeling
+standards/rst-representation
+standards/templates/business-rule
+standards/templates/decision
+standards/templates/experiment
+standards/templates/finding
+standards/templates/functional-requirement
+standards/templates/index
+standards/templates/supplementary-requirement
+standards/templates/use-case
+standards/verification-and-evidence

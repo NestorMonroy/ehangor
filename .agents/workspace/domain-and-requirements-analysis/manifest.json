@@ -30,6 +30,12 @@
       "671675a": true,
       "bafdf53": true,
       "b5ca55a": true
+    },
+    "second_pass": {
+      "base_branch": "process/agent-development-reconciliation",
+      "base_commit": "698bae0",
+      "branch": "ws/knowledge-recovery-second-pass",
+      "worktree": "/tmp/w143-recovery2"
     }
   },
   "scope": {
@@ -42,7 +48,16 @@
     "agent": "business; requirements; current-state; domain; conceptual; functional",
     "execution": "RUN-1.4.0; RUN-1.4.1; RUN-1.4.2",
     "recovered_by": "knowledge-recovery (RUN-1.4.3, instrucción 1.4.3 §14-§21, §27-§32, §205)",
-    "recovered_on": "2026-11-30"
+    "recovered_on": "2026-11-30",
+    "second_pass": {
+      "recovered_by": "knowledge-recovery, segunda pasada (RUN-1.4.3, instrucción 1.4.3 §14-§21, §31)",
+      "recovered_on": "2026-11-30",
+      "sources": [
+        "/tmp/biz-work",
+        "/tmp/w142work"
+      ],
+      "summary": "Medio y línea base citados por business-agent.md y diferencia de vista citada por domain-agent-differential-run.md."
+    }
   },
   "references": [],
   "dependencies": [],
@@ -117,6 +132,50 @@
       "registered_in": [],
       "verification": "NO_REGISTERED_HASH",
       "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "scripts/rel.py",
+      "role": "script",
+      "origin": "/tmp/biz-work/rel.py",
+      "sha256": "d1ab3eda4eb708160c57f6d84aadbb380aae35d2934f93ea3bcb2d37d5f29beb",
+      "size_bytes": 352,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/rel-now.txt",
+      "role": "result",
+      "origin": "/tmp/biz-work/rel-now.txt",
+      "sha256": "9cb941d6182ff7295814d97303a5c2fcc9c4d1a2568b245b09782306b6f13456",
+      "size_bytes": 619,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/rel-before.txt",
+      "role": "result",
+      "origin": "/tmp/biz-work/rel-before.txt",
+      "sha256": "cb497986cfecfe37549ef75a3fcf9bf57bbdc31f916a4b468e5a806527d2060b",
+      "size_bytes": 614,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/disposition-view.diff",
+      "role": "result",
+      "origin": "/tmp/w142work/disposition-view.diff",
+      "sha256": "e35da217cee8f14ce5081b95013a25f7a50eb61ca3f4dcca570dbf968d1638e8",
+      "size_bytes": 1647,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
     }
   ],
   "not_preserved": [

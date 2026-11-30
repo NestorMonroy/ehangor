@@ -1,0 +1,4 @@
+tag: t42-candidate-1
+commit: 5f30151f055c2f9b8b2602a19aa79a9a093531de
+github commit: 5f30151f055c2f9b8b2602a19aa79a9a093531de
+checked at: 2026-11-25T20:49:21.0492756-06:00

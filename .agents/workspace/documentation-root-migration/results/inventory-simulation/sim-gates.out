@@ -1,0 +1,180 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+
+=== format: ruff format --check .
+225 files already formatted
+
+=== lint: ruff check .
+All checks passed!
+
+=== types: mypy
+Success: no issues found in 204 source files
+
+=== architecture: lint-imports
+
+╔══╗─────────▶╔╗ ╔╗      ╔╗◀───┐
+╚╣╠╝◀─────┐  ╔╝╚╗║║────▶╔╝╚╗   │
+ ║║   ╔══╦══╦╩╗╔╝║║  ╔╦═╩╗╔╝╔═╦══╗
+ ║║╔══╣╔╗║╔╗║╔╣║ ║║ ╔╬╣╔╗║║ ║│║╔═╝
+╔╣╠╣║║║╚╝║╚╝║║║╚╗║╚═╝║║║║║╚╗║═╣║
+╚══╩╩╩╣╔═╩══╩╝╚═╝╚═══╩╩╝╚╩═╩╩═╩╝
+  └──▶║║                    ▲ 
+      ╚╝────────────────────┘
+
+
+---------
+Contracts
+---------
+
+Analyzed 116 files, 414 dependencies.
+-------------------------------------
+
+Components only depend on lower components KEPT
+jobs is only used through its public API KEPT
+job_queue is only used through its public API KEPT
+job_storage is only used through its public API KEPT
+workers is only used through its public API KEPT
+media_extraction is only used through its public API KEPT
+ffmpeg_discovery is only used through its public API KEPT
+diagnostics is only used through its public API KEPT
+configuration is only used through its public API KEPT
+command_line is only used through its public API KEPT
+Only media_extraction imports yt_dlp KEPT (7 ignored imports)
+Only command_line imports argparse KEPT
+jobs does not import variable mechanisms KEPT
+job_queue does not import execution mechanisms KEPT
+
+Contracts: 14 kept, 0 broken.
+
+=== requirements: /tmp/venv130-inventory/bin/python3 -m tools.requirements.check_requirements_model
+population: 43 UC, 41 specifications, 41 basic flows, 396 alternative and exception flows, 213 basic steps, 133 FR, 137 criteria, 55 BR, 76 SUP, 28 D, 42 R
+requirements model: OK
+
+=== requirements: /tmp/venv130-inventory/bin/python3 -m tools.governance.check_compliance
+obligations: 545; applicable: 545
+compliance matrix: OK
+
+=== docs: /tmp/venv130-inventory/bin/python3 -m tools.documentation.check_links
+links: 0 broken; third-party (not modified, not failing): 11
+
+=== docs: /tmp/venv130-inventory/bin/python3 -m tools.documentation.document_disposition --data doc/engineering/document-disposition.csv
+population: 254; rows: 254; problems: 0
+
+=== docs: /tmp/venv130-inventory/bin/python3 -m tools.documentation.check_report_identity --root doc
+report identity: 179 narrative documents; 0 per-version reports; 0 admitted
+
+=== docs: sphinx-build -E -W --keep-going -q -b html doc doc/_build/html
+
+=== tests: pytest --population-summary=/tmp/tmpdj8pvahf/populations.json
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/inv130/sim
+configfile: pyproject.toml
+testpaths: tests
+collected 1033 items / 15 deselected / 1018 selected
+
+tests/command_line/test_cancel_command.py ....                           [  0%]
+tests/command_line/test_command_parser.py ..                             [  0%]
+tests/command_line/test_console_interruption.py .....                    [  1%]
+tests/command_line/test_diagnose_command.py ...                          [  1%]
+tests/command_line/test_enqueue_command.py .......                       [  2%]
+tests/command_line/test_enqueue_locked_database.py ....                  [  2%]
+tests/command_line/test_job_presenter.py ................                [  4%]
+tests/command_line/test_list_command.py ......                           [  4%]
+tests/command_line/test_output_encoding.py .                             [  4%]
+tests/command_line/test_output_ownership.py ....                         [  5%]
+tests/command_line/test_purge_command.py ..                              [  5%]
+tests/command_line/test_retry_command.py ...                             [  5%]
+tests/command_line/test_run_busy_queue.py .                              [  5%]
+tests/command_line/test_run_command.py ................                  [  7%]
+tests/command_line/test_run_interruption.py ....                         [  7%]
+tests/command_line/test_unusable_database.py ..                          [  7%]
+tests/command_line/test_worker_start_failure.py ..                       [  8%]
+tests/configuration/test_settings_loader.py ...............              [  9%]
+tests/dependency_rules/test_import_contracts.py .....                    [ 10%]
+tests/diagnostics/test_diagnose_environment.py ........                  [ 10%]
+tests/documentation/test_documentation_build.py ....................     [ 12%]
+tests/ffmpeg_discovery/test_file_system_ffmpeg_locator.py .............. [ 14%]
+.                                                                        [ 14%]
+tests/ffmpeg_discovery/test_managed_ffmpeg_build.py ....ss               [ 14%]
+tests/job_queue/test_cancel_job.py .........                             [ 15%]
+tests/job_queue/test_cancellation_with_real_workers.py ..                [ 15%]
+tests/job_queue/test_enqueue_media.py .......                            [ 16%]
+tests/job_queue/test_job_event_applier.py ............                   [ 17%]
+tests/job_queue/test_list_jobs.py .....                                  [ 18%]
+tests/job_queue/test_purge_finished_jobs.py ..............               [ 19%]
+tests/job_queue/test_real_interruption_recovery.py .                     [ 19%]
+tests/job_queue/test_recover_interrupted_jobs.py ...                     [ 20%]
+tests/job_queue/test_retry_job.py ...                                    [ 20%]
+tests/job_queue/test_run_queue.py ............                           [ 21%]
+tests/job_queue/test_run_queue_job_requests.py ...............           [ 22%]
+tests/job_storage/test_busy_queue_waiting.py ...                         [ 23%]
+tests/job_storage/test_predecessor_queue_database.py ....                [ 23%]
+tests/job_storage/test_sqlite_connection.py ................             [ 25%]
+tests/job_storage/test_sqlite_job_request_inbox.py ....                  [ 25%]
+tests/job_storage/test_sqlite_job_store.py .........................     [ 28%]
+tests/jobs/test_job.py ............................                      [ 30%]
+tests/jobs/test_job_events.py ......................                     [ 33%]
+tests/jobs/test_job_lifecycle.py ....................................... [ 36%]
+.................................................                        [ 41%]
+tests/jobs/test_media_key.py ....                                        [ 42%]
+tests/jobs/test_playlist_context.py ......                               [ 42%]
+tests/jobs/test_playlist_entry.py ....                                   [ 43%]
+tests/media_extraction/test_failure_classifier.py ...............        [ 44%]
+tests/media_extraction/test_output_claims.py ...............             [ 45%]
+tests/media_extraction/test_playlist_output_template.py ........         [ 46%]
+tests/media_extraction/test_progress_event_translator.py .........       [ 47%]
+tests/media_extraction/test_yt_dlp_download_retry_contract.py .          [ 47%]
+tests/media_extraction/test_yt_dlp_format_error_contract.py .....        [ 48%]
+tests/media_extraction/test_yt_dlp_javascript_runtime.py .               [ 48%]
+tests/media_extraction/test_yt_dlp_media_source.py ..................... [ 50%]
+...........                                                              [ 51%]
+tests/media_extraction/test_yt_dlp_parameters.py .........               [ 52%]
+tests/media_extraction/test_yt_dlp_playlist_entries.py .............     [ 53%]
+tests/scripts/test_acquire_ffmpeg.py ............                        [ 54%]
+tests/test_populations.py ....................                           [ 56%]
+tests/test_real_environment_guard.py ....                                [ 57%]
+tests/tools/documentation/test_anchors.py ...                            [ 57%]
+tests/tools/documentation/test_check_links.py ............               [ 58%]
+tests/tools/documentation/test_check_report_identity.py ................ [ 60%]
+.......                                                                  [ 60%]
+tests/tools/documentation/test_check_toctree.py .......................  [ 63%]
+tests/tools/documentation/test_document_disposition.py .........         [ 64%]
+tests/tools/documentation/test_document_readers.py ...............       [ 65%]
+tests/tools/documentation/test_generated_sections.py .......             [ 66%]
+tests/tools/documentation/test_layout.py ..                              [ 66%]
+tests/tools/governance/test_check_compliance.py ........................ [ 68%]
+........................................................................ [ 75%]
+.......................................................                  [ 81%]
+tests/tools/repository/test_check_commit_message.py ..............       [ 82%]
+tests/tools/repository/test_git_hooks.py ...............                 [ 84%]
+tests/tools/requirements/test_check_requirements_model.py .............. [ 85%]
+.........................................................                [ 91%]
+tests/tools/requirements/test_markdown_rst_equivalence.py .............. [ 92%]
+.                                                                        [ 92%]
+tests/tools/requirements/test_rst_negative_cases.py .................... [ 94%]
+................                                                         [ 96%]
+tests/tools/research/test_reference_inventory.py .......                 [ 96%]
+tests/tools/verification/test_run_checks.py ........                     [ 97%]
+tests/workers/test_process_tree_terminator.py ......                     [ 98%]
+tests/workers/test_process_worker_pool.py ...................            [100%]
+=============================== test populations ===============================
+
+population                total     passed     failed      error    skipped deselected
+product                     561        544          0          0          2         15
+verifiers                   135        135          0          0          0          0
+governance                  180        180          0          0          0          0
+documentation               114        114          0          0          0          0
+tools                        19         19          0          0          0          0
+test-infrastructure          24         24          0          0          0          0
+TOTAL                      1033       1016          0          0          2         15
+(ffmpeg)                     12          6          0          0          2          4
+========== 1016 passed, 2 skipped, 15 deselected in 223.78s (0:03:43) ==========
+
+=== summary
+format        PASSED                        0.1 s
+lint          PASSED                        0.1 s
+types         PASSED                        5.1 s
+architecture  PASSED                        0.2 s
+requirements  PASSED                        0.7 s
+docs          PASSED                       78.6 s
+tests         PASSED                      224.7 s

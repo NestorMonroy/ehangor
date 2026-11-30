@@ -1,0 +1,4982 @@
+{
+ "applicability": [
+  [
+   "UC-01",
+   "Disponible",
+   "Futura",
+   "Restringida",
+   "Restringida",
+   "En móvil la instalación es la de la tienda; se verifican capacidades, no uv sync"
+  ],
+  [
+   "UC-02",
+   "Disponible",
+   "Futura",
+   "Futura",
+   "Futura",
+   "—"
+  ],
+  [
+   "UC-03",
+   "Disponible",
+   "Futura",
+   "Restringida",
+   "No demostrada",
+   "Android: límite de servicios en primer plano y ejecutables empaquetados. iOS: sin procesos para FFmpeg ni para el runtime de JavaScript"
+  ],
+  [
+   "UC-04",
+   "Disponible",
+   "Futura",
+   "Futura",
+   "No demostrada",
+   "iOS: retos de JavaScript sin procesos"
+  ],
+  [
+   "UC-05",
+   "Disponible",
+   "Futura",
+   "Restringida",
+   "Restringida",
+   "En móvil, cancelación cooperativa; terminación forzada solo de procesos lanzados (Android)"
+  ],
+  [
+   "UC-06",
+   "Disponible",
+   "Futura",
+   "Restringida",
+   "Restringida",
+   "El sistema termina o suspende la aplicación; permisos revocables"
+  ],
+  [
+   "UC-07",
+   "Disponible",
+   "Futura",
+   "Futura",
+   "Futura",
+   "—"
+  ],
+  [
+   "UC-08",
+   "Disponible",
+   "Futura",
+   "Futura",
+   "Futura",
+   "—"
+  ],
+  [
+   "UC-09",
+   "Disponible",
+   "Futura",
+   "Futura",
+   "Futura",
+   "—"
+  ],
+  [
+   "UC-10",
+   "Disponible",
+   "Futura",
+   "Restringida",
+   "Restringida",
+   "Borrar parciales en el almacenamiento elegido por el User (SAF, selector)"
+  ],
+  [
+   "UC-11",
+   "Futura",
+   "Futura",
+   "Restringida",
+   "Restringida",
+   "Políticas de red y energía del sistema"
+  ],
+  [
+   "UC-14",
+   "Futura",
+   "Futura",
+   "Restringida",
+   "Restringida",
+   "La suspensión del sistema no es una pausa del User"
+  ],
+  [
+   "UC-15",
+   "Futura",
+   "Futura",
+   "Futura",
+   "No demostrada",
+   "iOS: retos de JavaScript"
+  ],
+  [
+   "UC-16",
+   "Futura",
+   "Futura",
+   "Futura",
+   "Futura",
+   "Se comparte con el mecanismo del sistema"
+  ],
+  [
+   "UC-17",
+   "Futura",
+   "Futura",
+   "Restringida",
+   "Restringida",
+   "Cuotas y errores de SAF o del selector de documentos sin cualificar"
+  ],
+  [
+   "UC-18",
+   "Futura",
+   "Futura",
+   "Futura",
+   "Futura",
+   "—"
+  ],
+  [
+   "UC-19",
+   "Futura",
+   "Futura",
+   "Restringida",
+   "Restringida",
+   "Keystore o Keychain; sin lectura de cookies del navegador (A10 no aplica en móvil)"
+  ],
+  [
+   "UC-20",
+   "Parcial",
+   "Futura",
+   "Futura",
+   "Futura",
+   "En móvil no se expone el archivo de configuración"
+  ],
+  [
+   "UC-21",
+   "Futura",
+   "Futura",
+   "Restringida",
+   "No demostrada",
+   "Android: WorkManager sin hora exacta. iOS: sin ejecución garantizada en segundo plano"
+  ],
+  [
+   "UC-22",
+   "Futura",
+   "Futura",
+   "Futura",
+   "Futura",
+   "Intercambio versionado sin rutas absolutas"
+  ],
+  [
+   "UC-23",
+   "Parcial",
+   "Futura",
+   "Restringida",
+   "Restringida",
+   "Solo dentro del mismo ambiente; entre plataformas se usa UC-22"
+  ],
+  [
+   "UC-24",
+   "Futura",
+   "Futura",
+   "Futura",
+   "No demostrada",
+   "iOS: incrustar subtítulos y metadatos requiere FFmpeg"
+  ],
+  [
+   "UC-25",
+   "Parcial",
+   "Futura",
+   "Restringida",
+   "Restringida",
+   "Borrar en MediaStore o SAF requiere el consentimiento del User"
+  ],
+  [
+   "UC-26",
+   "Futura",
+   "Futura",
+   "Restringida",
+   "No demostrada",
+   "ffprobe como ejecutable en Android; iOS sin cualificar"
+  ],
+  [
+   "UC-27",
+   "Futura",
+   "Futura",
+   "Restringida",
+   "Restringida",
+   "Políticas de tienda sobre código descargado"
+  ],
+  [
+   "UC-28",
+   "Futura",
+   "Futura",
+   "Futura",
+   "Futura",
+   "Requiere permiso de notificaciones; el producto funciona sin él"
+  ],
+  [
+   "UC-29",
+   "Futura",
+   "Futura",
+   "Futura",
+   "Futura",
+   "Mismo comando público en todas las interfaces"
+  ],
+  [
+   "UC-30",
+   "Futura",
+   "Futura",
+   "Futura",
+   "Futura",
+   "—"
+  ],
+  [
+   "UC-31",
+   "Futura",
+   "Futura",
+   "Restringida",
+   "No demostrada",
+   "En Android la consulta programada es inexacta (WorkManager); en iOS la ejecución en segundo plano no está demostrada (R-31)"
+  ],
+  [
+   "UC-32",
+   "Futura",
+   "Futura",
+   "Restringida",
+   "Restringida",
+   "En tiendas la instalación la hace la tienda (BR-51, R-35)"
+  ],
+  [
+   "UC-33",
+   "Futura",
+   "Futura",
+   "No demostrada",
+   "No demostrada",
+   "Candidato; en móviles depende del motor y de la memoria (§18.9)"
+  ],
+  [
+   "UC-34",
+   "Futura",
+   "Futura",
+   "No demostrada",
+   "No demostrada",
+   "Candidato; los proveedores remotos funcionan en todas"
+  ],
+  [
+   "UC-35",
+   "Futura",
+   "Futura",
+   "No demostrada",
+   "No demostrada",
+   "Candidato"
+  ],
+  [
+   "UC-36",
+   "Futura",
+   "Futura",
+   "Futura",
+   "Futura",
+   "Candidato"
+  ],
+  [
+   "UC-37",
+   "Futura",
+   "Futura",
+   "No demostrada",
+   "No demostrada",
+   "Candidato"
+  ],
+  [
+   "UC-38",
+   "Futura",
+   "Futura",
+   "No demostrada",
+   "No demostrada",
+   "Candidato"
+  ],
+  [
+   "UC-39",
+   "Futura",
+   "Futura",
+   "Restringida",
+   "Restringida",
+   "Candidato; políticas de tienda sobre contenido descargado (R-35)"
+  ],
+  [
+   "UC-40",
+   "Futura",
+   "Futura",
+   "Futura",
+   "Futura",
+   "Candidato"
+  ],
+  [
+   "UC-41",
+   "Futura",
+   "Futura",
+   "Futura",
+   "Futura",
+   "Candidato; en Windows no hay publicidad y la continuidad tras el periodo inicial está pendiente (D-27)"
+  ],
+  [
+   "UC-42",
+   "Futura",
+   "Futura",
+   "Futura",
+   "Futura",
+   "Candidato"
+  ],
+  [
+   "UC-43",
+   "Futura",
+   "Futura",
+   "No demostrada",
+   "No demostrada",
+   "Candidato; depende del motor de voz"
+  ]
+ ],
+ "catalog": "Pasos de flujos básicos: **213**. FR derivados (pasos con el sistema como sujeto): **133**, de **41** casos de uso.\n\n| FR | Origen | Capacidad (paso del sistema) | Definición del UC | Flujo básico |\n|---|---|---|---|---|\n| FR-01.5 | UC-01 paso 5 | El sistema carga y valida la configuración. | aceptado | implementado |\n| FR-01.6 | UC-01 paso 6 | El sistema localiza ffmpeg siguiendo el orden de ADR-0006 (ruta configurada, build gestionada en `third_party/ffmpeg/<build>/`, `PATH`). | aceptado | implementado |\n| FR-01.7 | UC-01 paso 7 | El sistema verifica que `ffmpeg.exe` y `ffprobe.exe` existen y responden a `-version`, y calcula su SHA-256 si no lo tiene en caché o si el archivo cambió. | aceptado | implementado |\n| FR-01.8 | UC-01 paso 8 | El sistema verifica que deno está disponible y que la base de datos se abre y tiene las migraciones aplicadas (las aplica si faltan). | aceptado | implementado |\n| FR-01.9 | UC-01 paso 9 | El sistema muestra, en inglés, la versión y la ruta de cada componente y el resultado de cada comprobación, y termina con código de salida `0`. | aceptado | implementado |\n| FR-02.2 | UC-02 paso 2 | El sistema construye las download options combinando los argumentos con la configuración (argumentos > variables de entorno > `config.toml` > valores por defecto). | aceptado | implementado |\n| FR-02.3 | UC-02 paso 3 | El sistema valida cada URL (forma de URL) y las download options. | aceptado | implementado |\n| FR-02.4 | UC-02 paso 4 | Para cada URL, el sistema crea un job `EXPANSION` en estado `PENDING` con sus download options fijadas. | aceptado | implementado |\n| FR-02.5 | UC-02 paso 5 | El sistema muestra el id de cada job creado (por ejemplo, `Queued job 42`) y termina con código `0`. | aceptado | implementado |\n| FR-03.2 | UC-03 paso 2 | El sistema recupera los jobs interrumpidos (UC-06) y verifica ffmpeg con el estado guardado. | aceptado | implementado |\n| FR-03.3 | UC-03 paso 3 | El sistema arranca el pool con `worker_count` workers. | aceptado | implementado |\n| FR-03.4 | UC-03 paso 4 | El sistema toma un job `EXPANSION` pendiente y lo envía a un worker libre; el job pasa a `RUNNING`. | aceptado | implementado |\n| FR-03.5 | UC-03 paso 5 | El worker extrae la URL con el Media site y descubre que es un solo contenido; publica `SingleMediaFound`. El job pasa a `DOWNLOAD` y vuelve a `PENDING`. | aceptado | implementado |\n| FR-03.6 | UC-03 paso 6 | El sistema vuelve a enviar el job a un worker; pasa a `RUNNING`. | aceptado | implementado |\n| FR-03.7 | UC-03 paso 7 | El worker construye los parámetros de yt-dlp y la plantilla de salida, y empieza la descarga. | aceptado | implementado |\n| FR-03.8 | UC-03 paso 8 | Antes de descargar, el worker publica `FormatSelected`; el sistema guarda `selected_format_id`. | aceptado | implementado |\n| FR-03.9 | UC-03 paso 9 | Durante la descarga, el worker publica `DownloadProgressed` como máximo cada `progress_interval_seconds`; el sistema muestra el progreso en inglés. | aceptado | implementado |\n| FR-03.10 | UC-03 paso 10 | Si el formato requiere unir audio y video, ffmpeg los une; el worker publica `PostprocessingProgressed`. | aceptado | implementado |\n| FR-03.11 | UC-03 paso 11 | El worker publica `JobCompleted` con la ruta final; el job pasa a `COMPLETED`. | aceptado | implementado |\n| FR-03.12 | UC-03 paso 12 | Cuando no quedan jobs pendientes, el sistema detiene el pool y termina con código `0`. | aceptado | implementado |\n| FR-04.1 | UC-04 paso 1 | El worker extrae la URL sin resolver sus entradas (`process=False`). | aceptado | implementado |\n| FR-04.2 | UC-04 paso 2 | El worker recorre las playlist entries de forma perezosa, calculando `playlist_index` al enumerar. | aceptado | implementado |\n| FR-04.3 | UC-04 paso 3 | Por cada lote (por ejemplo, de 50 entradas), el worker publica `PlaylistEntriesFound`. | aceptado | implementado |\n| FR-04.4 | UC-04 paso 4 | El sistema crea un job hijo `DOWNLOAD` `PENDING` por entrada, con su `PlaylistContext` (id, título, índice y número de entradas de la playlist). | aceptado | implementado |\n| FR-04.6 | UC-04 paso 6 | El worker publica `JobCompleted`; la expansión pasa a `COMPLETED`. | aceptado | implementado |\n| FR-05.2 | UC-05 paso 2 | El sistema registra una job request `CANCEL` por cada job y termina con código `0`. | aceptado | implementado |\n| FR-05.6 | UC-05 paso 6 | El worker publica `JobCancelled`; el job pasa a `CANCELLED`. | aceptado | implementado |\n| FR-05.7 | UC-05 paso 7 | El sistema marca la job request como procesada. | aceptado | implementado |\n| FR-06.2 | UC-06 paso 2 | El sistema pasa los jobs `RUNNING` a `PENDING` y los `CANCELLATION_REQUESTED` a `CANCELLED`. | aceptado | implementado |\n| FR-06.3 | UC-06 paso 3 | El sistema procesa las job requests pendientes (por ejemplo, cancelaciones registradas mientras `run` no estaba activo). | aceptado | implementado |\n| FR-06.4 | UC-06 paso 4 | El sistema envía un job de descarga interrumpido a un worker. | aceptado | implementado |\n| FR-06.5 | UC-06 paso 5 | El worker pide a yt-dlp el formato `selected_format_id` guardado, con la misma plantilla de salida y `continuedl` activo. | aceptado | implementado |\n| FR-07.2 | UC-07 paso 2 | El sistema registra, en una sola transacción, una job request `RETRY` por cada job `FAILED` o `CANCELLED` (una sola por job aunque se repita el id), informa de cada una y termina con código `0`. | aceptado | implementado |\n| FR-07.5 | UC-07 paso 5 | El sistema marca la job request como procesada; el job se ejecuta como en UC-03 o UC-04. | aceptado | implementado |\n| FR-08.2 | UC-08 paso 2 | El sistema lee los jobs en orden de creación, con los filtros indicados. | aceptado | implementado |\n| FR-08.3 | UC-08 paso 3 | El sistema escribe una línea por job: id, tipo, estado, título (o la URL, si aún no tiene título) y, si falló, su failure reason. Termina con código `0`. | aceptado | implementado |\n| FR-09.2 | UC-09 paso 2 | El sistema lee el job. | aceptado | implementado |\n| FR-09.3 | UC-09 paso 3 | El sistema escribe: id, tipo, estado, URL, título, intento (`attempt_count + 1`), formato elegido (o el format selector), solo audio, carpeta de descargas y archivo final. Termina con código `0`. | aceptado | implementado |\n| FR-10.2 | UC-10 paso 2 | El sistema elige los estados: los indicados o, **sin opciones, `COMPLETED` y `CANCELLED`** (decisión del Responsable). | aceptado | implementado |\n| FR-10.3 | UC-10 paso 3 | Por cada job en esos estados, el sistema reúne sus descendientes (si es una playlist). | aceptado | implementado |\n| FR-10.4 | UC-10 paso 4 | El sistema borra los jobs en una sola transacción (con sus job requests, por `ON DELETE CASCADE`). | aceptado | implementado |\n| FR-10.5 | UC-10 paso 5 | El sistema borra la carpeta de parciales de cada job borrado y las reclamaciones de nombres finales cuyo job ya no está en la cola. | aceptado | implementado |\n| FR-10.6 | UC-10 paso 6 | El sistema informa cuántos jobs borró (`downloaded files are kept`) y termina con código `0`. | aceptado | implementado |\n| FR-11.2 | UC-11 paso 2 | El sistema aplaza el job (BR-04): vuelve a la cola sin gastar un intento y conserva sus parciales y la reclamación de su nombre. | aceptado | pendiente |\n| FR-11.3 | UC-11 paso 3 | El sistema deja de enviar los jobs afectados por la condición (BR-03); los demás continúan (continuidad selectiva). | aceptado | pendiente |\n| FR-11.4 | UC-11 paso 4 | El sistema informa al User de la condición, su alcance, los jobs aplazados y lo que hará la cola (BR-11). | aceptado | pendiente |\n| FR-11.5 | UC-11 paso 5 | El sistema aplica la política de continuidad (decisión D-2): esperar y comprobar, o terminar de forma ordenada cuando solo queden jobs aplazados. | aceptado | pendiente |\n| FR-14.2 | UC-14 paso 2 | El sistema registra la pausa, informa (`Queue paused; running jobs will finish`) y termina con código `0`. | aceptado | pendiente |\n| FR-14.5 | UC-14 paso 5 | El sistema registra la continuación, informa (`Queue resumed`) y termina con código `0`. | aceptado | pendiente |\n| FR-15.2 | UC-15 paso 2 | El sistema valida la URL, como en UC-02. | aceptado | pendiente |\n| FR-15.3 | UC-15 paso 3 | El sistema extrae la información del contenido con yt-dlp, sin descargar. | aceptado | pendiente |\n| FR-15.4 | UC-15 paso 4 | El sistema muestra: | aceptado | pendiente |\n| FR-15.5 | UC-15 paso 5 | El sistema termina con código `0`. La cola no cambia. | aceptado | pendiente |\n| FR-16.2 | UC-16 paso 2 | El sistema ejecuta las comprobaciones de `diagnose` (UC-01). | aceptado | pendiente |\n| FR-16.3 | UC-16 paso 3 | El sistema recoge: | aceptado | pendiente |\n| FR-16.4 | UC-16 paso 4 | El sistema limpia los datos sensibles de todo el contenido (SUP-SEC01). | aceptado | pendiente |\n| FR-16.5 | UC-16 paso 5 | El sistema escribe el `.zip` y muestra su ruta. | aceptado | pendiente |\n| FR-17.2 | UC-17 paso 2 | El sistema comprueba el destino del job (BR-28): la carpeta de descargas y la de parciales existen o se pueden crear, admiten escritura, y sus unidades tienen espacio libre por encima del tamaño estimado del job, si se conoce, más el margen configurado. | aceptado | pendiente |\n| FR-18.2 | UC-18 paso 2 | El sistema valida cada opción y su combinación (BR-33). | aceptado | pendiente |\n| FR-18.3 | UC-18 paso 3 | El sistema guarda el perfil en la configuración y muestra su contenido efectivo. | aceptado | pendiente |\n| FR-19.2 | UC-19 paso 2 | El sistema valida el archivo: formato Netscape, tamaño razonable y cookies del sitio indicado. Nunca muestra su contenido. | aceptado | pendiente |\n| FR-19.3 | UC-19 paso 3 | El sistema guarda el perfil con la referencia al archivo y los sitios. No copia las cookies a la configuración ni a la base de datos (BR-34). | aceptado | pendiente |\n| FR-19.4 | UC-19 paso 4 | Al enviar un job de ese sitio, el sistema hace una copia temporal de las cookies para ese job (BR-35) y se la pasa a yt-dlp. | aceptado | pendiente |\n| FR-19.5 | UC-19 paso 5 | Al terminar el job, con cualquier resultado, el sistema borra la copia. El archivo original no cambia. | aceptado | pendiente |\n| FR-20.2 | UC-20 paso 2 | El sistema resuelve la configuración con la precedencia vigente (SUP-F03). | aceptado | pendiente |\n| FR-20.3 | UC-20 paso 3 | El sistema muestra cada clave con su valor efectivo y su origen (argumento, variable de entorno, `config.toml` o valor por defecto) y oculta los valores sensibles (SUP-SEC01). | aceptado | pendiente |\n| FR-21.2 | UC-21 paso 2 | El sistema valida la ventana y la guarda con la zona horaria local. | aceptado | pendiente |\n| FR-22.2 | UC-22 paso 2 | El sistema lee los jobs en una transacción de solo lectura. | aceptado | pendiente |\n| FR-22.3 | UC-22 paso 3 | El sistema escribe el documento con la versión del formato, la versión del programa y la fecha, sin credenciales ni rutas de reclamaciones (BR-34). | aceptado | pendiente |\n| FR-22.5 | UC-22 paso 5 | El sistema valida el documento completo: versión, campos y URLs. | aceptado | pendiente |\n| FR-22.6 | UC-22 paso 6 | El sistema crea un job `PENDING` por cada entrada que requiere trabajo, con sus download options, en una sola transacción. Las playlists se reconstruyen con su relación con las entradas. | aceptado | pendiente |\n| FR-22.7 | UC-22 paso 7 | El sistema muestra cuántos jobs creó, cuántos omitió por duplicados y por qué. | aceptado | pendiente |\n| FR-23.2 | UC-23 paso 2 | El sistema copia la base de datos con la API de copia de seguridad de SQLite, también si `run` está activo, y copia las reclamaciones. | aceptado | pendiente |\n| FR-23.3 | UC-23 paso 3 | El sistema verifica la copia (integridad de SQLite) y muestra su ruta y su tamaño. | aceptado | pendiente |\n| FR-24.2 | UC-24 paso 2 | El sistema crea el job con esas opciones (UC-02). | aceptado | pendiente |\n| FR-24.3 | UC-24 paso 3 | `run` envía el job; el worker extrae la información sin descargar el contenido. | aceptado | pendiente |\n| FR-24.4 | UC-24 paso 4 | El worker escribe cada resultado pedido junto al nombre del contenido, con la reclamación de ese nombre (BR-31). | aceptado | pendiente |\n| FR-25.2 | UC-25 paso 2 | El sistema lee los resultados registrados del job. | aceptado | pendiente |\n| FR-25.3 | UC-25 paso 3 | El sistema comprueba cada ruta en el disco y muestra el tipo, la ruta, el tamaño y su estado (presente, ausente o cambiado de tamaño). | aceptado | pendiente |\n| FR-26.2 | UC-26 paso 2 | El sistema obtiene los resultados registrados del job y lo que se pidió. | aceptado | pendiente |\n| FR-26.4 | UC-26 paso 4 | El sistema informa por resultado: correcto, ausente, ajeno, ilegible o distinto de lo pedido, con el motivo. | aceptado | pendiente |\n| FR-27.2 | UC-27 paso 2 | El sistema muestra cada dependencia con su versión en uso, la cualificada y su origen (incluida, del sistema o configurada). | aceptado | pendiente |\n| FR-28.2 | UC-28 paso 2 | El sistema comprueba si ya avisó de ese mismo suceso en el intervalo de agrupación (BR-39). | aceptado | pendiente |\n| FR-28.3 | UC-28 paso 3 | El sistema emite un aviso con el suceso, su alcance (job, sitio, unidad o cola) y, si hace falta, la acción esperada. | aceptado | pendiente |\n| FR-29.2 | UC-29 paso 2 | El sistema comprueba el estado de cada job: un job terminado no se modifica (A3) y uno activo exige detenerlo antes (A6). | aceptado | pendiente |\n| FR-29.3 | UC-29 paso 3 | El sistema valida el resultado de aplicar los cambios con las mismas reglas que UC-02 y UC-18 (combinaciones incompatibles, perfil de acceso existente). | aceptado | pendiente |\n| FR-29.4 | UC-29 paso 4 | El sistema clasifica cada cambio con la matriz de modificaciones: recalcula la identidad **portable** si cambia la especificación del resultado o la clase de contexto de acceso, recalcula la identidad **local** si cambia la portable o el destino, y comprueba duplicados con la identidad local (BR-32, BR-47). | aceptado | pendiente |\n| FR-29.5 | UC-29 paso 5 | El sistema registra los cambios con un suceso por job, conserva el identificador, el orden y la procedencia, e informa del resultado por job. | aceptado | pendiente |\n| FR-30.2 | UC-30 paso 2 | El sistema comprueba que la URL corresponde a una fuente que yt-dlp puede listar (canal, playlist o feed), sin descargar contenido. | aceptado | pendiente |\n| FR-30.3 | UC-30 paso 3 | El sistema registra la suscripción y, si el User lo pidió, marca como conocido el contenido actual de la fuente sin encolarlo (solo lo nuevo a partir de ahora). | aceptado | pendiente |\n| FR-30.4 | UC-30 paso 4 | El sistema informa de la suscripción creada. | aceptado | pendiente |\n| FR-31.2 | UC-31 paso 2 | El sistema lista cada fuente con yt-dlp sin descargar contenido. | aceptado | pendiente |\n| FR-31.3 | UC-31 paso 3 | El sistema calcula el contenido nuevo: lo que no está en el conjunto conocido y supera los filtros. | aceptado | pendiente |\n| FR-31.4 | UC-31 paso 4 | El sistema presenta el contenido nuevo por suscripción. | aceptado | pendiente |\n| FR-31.5 | UC-31 paso 5 | El User selecciona qué encolar; el sistema crea los jobs como en UC-02, con el perfil y el destino de la suscripción y la procedencia «suscripción». | aceptado | pendiente |\n| FR-31.6 | UC-31 paso 6 | El sistema añade al conjunto conocido lo presentado (encolado o descartado) y registra la consulta. | aceptado | pendiente |\n| FR-32.2 | UC-32 paso 2 | El sistema identifica el canal de la instalación y consulta la versión publicada en él. | aceptado | pendiente |\n| FR-32.3 | UC-32 paso 3 | El sistema informa de la versión instalada, de la publicada y de sus notas. | aceptado | pendiente |\n| FR-33.2 | UC-33 paso 2 | El sistema calcula la especificación de procesamiento y busca un resultado reutilizable que cumpla las condiciones de BR-55. | aceptado | pendiente |\n| FR-33.3 | UC-33 paso 3 | Si no lo hay, el sistema crea un job de transcripción admitido según los recursos de la operación (diseño, §18.4). | aceptado | pendiente |\n| FR-33.4 | UC-33 paso 4 | El sistema prepara la entrada de audio: la extrae del archivo local o del resultado, o la obtiene del contenido remoto sin exigir el video completo. | aceptado | pendiente |\n| FR-33.5 | UC-33 paso 5 | El sistema transcribe por segmentos y conserva cada segmento terminado como evidencia de recuperación. | aceptado | pendiente |\n| FR-33.6 | UC-33 paso 6 | El sistema publica la transcripción (texto, segmentos, marcas de tiempo e idioma) como resultado del job, con su procedencia. | aceptado | pendiente |\n| FR-34.2 | UC-34 paso 2 | El sistema busca un resultado reutilizable según BR-55. | aceptado | pendiente |\n| FR-34.3 | UC-34 paso 3 | Si no lo hay, el sistema crea un job de traducción. | aceptado | pendiente |\n| FR-34.4 | UC-34 paso 4 | El sistema traduce por segmentos, conservando sus marcas de tiempo cuando existen. | aceptado | pendiente |\n| FR-34.5 | UC-34 paso 5 | El sistema publica la traducción como resultado del job, con su procedencia. | aceptado | pendiente |\n| FR-35.2 | UC-35 paso 2 | El sistema obtiene la transcripción de la entrada. | aceptado | pendiente |\n| FR-35.3 | UC-35 paso 3 | El sistema busca un resultado reutilizable según BR-55. | aceptado | pendiente |\n| FR-35.4 | UC-35 paso 4 | Si no lo hay, el sistema crea un job y genera el resumen. | aceptado | pendiente |\n| FR-35.5 | UC-35 paso 5 | El sistema publica el resumen como resultado del job, con su procedencia y las referencias a segmentos cuando existen. | aceptado | pendiente |\n| FR-36.2 | UC-36 paso 2 | El sistema busca un resultado reutilizable según BR-55. | aceptado | pendiente |\n| FR-36.3 | UC-36 paso 3 | El sistema segmenta el texto en líneas con límites de longitud y duración. | aceptado | pendiente |\n| FR-36.4 | UC-36 paso 4 | El sistema escribe el archivo con escritura atómica y lo registra como output reclamado (ADR-0033). | aceptado | pendiente |\n| FR-36.5 | UC-36 paso 5 | El sistema informa de la ruta del archivo. | aceptado | pendiente |\n| FR-37.2 | UC-37 paso 2 | El sistema busca un resultado reutilizable según BR-55. | aceptado | pendiente |\n| FR-37.3 | UC-37 paso 3 | El sistema crea un job y divide el texto en fragmentos. | aceptado | pendiente |\n| FR-37.4 | UC-37 paso 4 | El sistema sintetiza cada fragmento y conserva cada uno terminado como evidencia de recuperación. | aceptado | pendiente |\n| FR-37.5 | UC-37 paso 5 | El sistema compone el audio, lo escribe con escritura atómica y lo registra como output. | aceptado | pendiente |\n| FR-38.2 | UC-38 paso 2 | El sistema determina qué operaciones hacen falta y busca resultados reutilizables según BR-55. | aceptado | pendiente |\n| FR-38.3 | UC-38 paso 3 | El sistema obtiene el texto de destino: reutiliza la traducción, traduce una transcripción o subtítulos existentes, o transcribe y traduce. | aceptado | pendiente |\n| FR-38.4 | UC-38 paso 4 | El sistema genera la voz de cada segmento (UC-37), o usa la voz o las pistas aportadas. | aceptado | pendiente |\n| FR-38.5 | UC-38 paso 5 | El sistema sincroniza, mezcla la voz con el fondo si se pidió y compone el medio doblado. | aceptado | pendiente |\n| FR-38.6 | UC-38 paso 6 | El sistema publica el medio doblado como output nuevo, con reclamación, y conserva el original. | aceptado | pendiente |\n| FR-39.2 | UC-39 paso 2 | El sistema muestra, para cada modelo conocido o instalado, sus operaciones, formato, tamaño, requisitos, compatibilidad con el equipo, licencia y estado. | aceptado | pendiente |\n| FR-39.4 | UC-39 paso 4 | El sistema comprueba el espacio y descarga con reanudación. | aceptado | pendiente |\n| FR-39.5 | UC-39 paso 5 | El sistema verifica la integridad y publica el modelo con escritura atómica. | aceptado | pendiente |\n| FR-39.6 | UC-39 paso 6 | El sistema registra el modelo con su procedencia y su licencia. | aceptado | pendiente |\n| FR-40.3 | UC-40 paso 3 | El sistema guarda las referencias en orden. | aceptado | pendiente |\n| FR-41.2 | UC-41 paso 2 | El sistema muestra el estado del periodo inicial y la modalidad vigente. | candidato | pendiente |\n| FR-41.5 | UC-41 paso 5 | El sistema registra el resultado de la adquisición y la interfaz deja de mostrar publicidad; los jobs, outputs y datos no cambian. | candidato | pendiente |\n| FR-42.3 | UC-42 paso 3 | El sistema guarda el proyecto. | candidato | pendiente |\n| FR-43.2 | UC-43 paso 2 | El sistema genera una muestra con la voz. | candidato | pendiente |",
+ "coverage": [
+  [
+   "UC-01",
+   "A9",
+   "U12",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-01",
+   "A10",
+   "U8",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-01",
+   "A11",
+   "U6",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-02",
+   "A5, A6",
+   "U12",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-02",
+   "A7, A8, A10, A11, A14",
+   "U9",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-02",
+   "A9, A12, A13",
+   "U6",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-03",
+   "A1, A16, A17",
+   "U3",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-03",
+   "A2, A15",
+   "U1",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-03",
+   "A11, A12, A14",
+   "U7",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-03",
+   "A13, E1",
+   "U8",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-03",
+   "A18, A19",
+   "U9",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-04",
+   "A6",
+   "U7",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-04",
+   "A8",
+   "U12",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-05",
+   "A9",
+   "U2",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-06",
+   "A4, A11, A12",
+   "U5",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-06",
+   "A10",
+   "U7",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-07",
+   "A8",
+   "U5",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-08",
+   "A4",
+   "U7",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-08",
+   "A5, A6",
+   "U4",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-09",
+   "A2, A5",
+   "U4",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-09",
+   "A4",
+   "U7",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-09",
+   "A6",
+   "U3",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-10",
+   "A5",
+   "U5",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-10",
+   "A6",
+   "U11",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-11",
+   "Básico, A1, A2, A4, A5, A6, A7, A8, A9, E1, E2, E4",
+   "U7",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-11",
+   "A3, E3",
+   "U8",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-14",
+   "Básico, A1, A2, A3, A4, A5, A6, E1",
+   "U7",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-15",
+   "Básico, A1, A2, A3, A4, A5, A6, E1, E2, E3",
+   "U12",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-16",
+   "Básico, A1, A2, E1",
+   "U12",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-17",
+   "Básico, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, E1, E2",
+   "U8",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-18",
+   "Básico, A1, A2, A3, A4, A5, A6, E1, E2, E3",
+   "U6",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-18",
+   "A7",
+   "U11",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-19",
+   "Básico, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, E1, E2, E3",
+   "U6",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-20",
+   "Básico, A1, A2, A3, A4, A6, A7, E1, E2",
+   "U6",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-20",
+   "A5",
+   "U11",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-21",
+   "Básico, A1, A2, A3, A4, A5, A6, A7, A8, A9, E1, E2",
+   "U10",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-22",
+   "Básico, A1, A2, A3, A4, A5, A6, E1, E2, E3",
+   "U11",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-23",
+   "Básico, A1, A2, A3, E1, E2, E3",
+   "U11",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-24",
+   "Básico, A1, A2, A3, A4, A5, A6, A7, A8, E1, E2",
+   "U9",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-25",
+   "Básico, A1, A2, A3, A4, A5, A6, E1, E2, E3",
+   "U5",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-26",
+   "Básico, A1, A2, A3, A4, E1, E2",
+   "U5",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-27",
+   "Básico, A1, A2, A3, A4, A5, E1, E2",
+   "U12",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-28",
+   "Básico, A1, A2, A3, A4, E1",
+   "U10",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-02",
+   "A17",
+   "U13",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-05",
+   "A10",
+   "U13",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-10",
+   "A7",
+   "U13",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-14",
+   "A7, A8, A9, E2",
+   "U13",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-21",
+   "A10",
+   "U13",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-29",
+   "Básico, A1, A2, A3, A4, A5, A6, E1, E2",
+   "U13",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-30",
+   "Básico, A1, A2, A3, A4, A5, A6, A7, A8, E1, E2, E3",
+   "U14",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-31",
+   "Básico, A1, A2, A3, A4, A5, A6, A7, E1, E2",
+   "U14",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-02",
+   "A15, A16, E1",
+   "U15",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-25",
+   "A7, A8, A9, A10, E4",
+   "U15",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-18",
+   "A8, A9",
+   "U6",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-19",
+   "A11",
+   "U6",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-20",
+   "A8, A9, A10",
+   "U16",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-32",
+   "Básico, A1, A2, A3, A4, A5, E1, E2, E3",
+   "U16",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-02",
+   "A18",
+   "U5",
+   "Planificado",
+   "E3"
+  ],
+  [
+   "UC-33",
+   "Básico",
+   "—",
+   "Futuro",
+   "H5"
+  ],
+  [
+   "UC-33",
+   "A1, A2, A3, A4, A5, A6, A7, A8, A9, E1, E2, E3",
+   "—",
+   "Candidato",
+   "H5"
+  ],
+  [
+   "UC-34",
+   "Básico",
+   "—",
+   "Futuro",
+   "H6"
+  ],
+  [
+   "UC-34",
+   "A1, A2, A3, A4, A5, A6, A7, E1, E2",
+   "—",
+   "Candidato",
+   "H6"
+  ],
+  [
+   "UC-35",
+   "Básico",
+   "—",
+   "Futuro",
+   "H6"
+  ],
+  [
+   "UC-35",
+   "A1, A2, A3, A4, A5, E1",
+   "—",
+   "Candidato",
+   "H6"
+  ],
+  [
+   "UC-36",
+   "Básico",
+   "—",
+   "Futuro",
+   "H5"
+  ],
+  [
+   "UC-36",
+   "A1, A2, A3, A4, A5, A6, A7, E1, E2",
+   "—",
+   "Candidato",
+   "H5"
+  ],
+  [
+   "UC-37",
+   "Básico",
+   "—",
+   "Futuro",
+   "H6"
+  ],
+  [
+   "UC-37",
+   "A1, A2, A3, A4, A5, E1, E2",
+   "—",
+   "Candidato",
+   "H6"
+  ],
+  [
+   "UC-38",
+   "Básico",
+   "—",
+   "Futuro",
+   "H6"
+  ],
+  [
+   "UC-38",
+   "A1, A2, A3, A4, A5, A6, A7, E1, E2",
+   "—",
+   "Candidato",
+   "H6"
+  ],
+  [
+   "UC-39",
+   "Básico",
+   "—",
+   "Futuro",
+   "H5"
+  ],
+  [
+   "UC-39",
+   "A1, A2, A3, A4, A5, A6, A7, A8, E1, E2, E3, E4",
+   "—",
+   "Candidato",
+   "H5"
+  ],
+  [
+   "UC-40",
+   "Básico",
+   "—",
+   "Futuro",
+   "H7"
+  ],
+  [
+   "UC-40",
+   "A1, A2, A3, A4, A5, A6, E1",
+   "—",
+   "Candidato",
+   "H7"
+  ],
+  [
+   "UC-41",
+   "Básico, A1, A2, A3, A4, E1, E2",
+   "—",
+   "Candidato",
+   "H9"
+  ],
+  [
+   "UC-42",
+   "Básico, A1, A2, E1",
+   "—",
+   "Candidato",
+   "H6"
+  ],
+  [
+   "UC-43",
+   "Básico, A1, A2, E1",
+   "—",
+   "Candidato",
+   "H6"
+  ],
+  [
+   "UC-18",
+   "A10",
+   "—",
+   "Candidato",
+   "H5"
+  ]
+ ],
+ "decisions": [
+  [
+   "D-1",
+   "Cookies: archivo del User, perfiles y selección por job y por sitio",
+   "Requisitos",
+   "Aprobada"
+  ],
+  [
+   "D-2",
+   "Continuidad selectiva cuando nada es elegible",
+   "Requisitos",
+   "Aprobada"
+  ],
+  [
+   "D-3",
+   "Ritmo de peticiones con las capacidades nativas de yt-dlp",
+   "Requisitos",
+   "Aprobada"
+  ],
+  [
+   "D-4",
+   "Restricciones temporales con política limitada y configurable",
+   "Requisitos",
+   "Aprobada"
+  ],
+  [
+   "D-5",
+   "Almacenamiento preventivo adaptativo",
+   "Requisitos",
+   "Aprobada"
+  ],
+  [
+   "D-6",
+   "Pausa gradual e inmediata recuperable",
+   "Requisitos",
+   "Aprobada"
+  ],
+  [
+   "D-7",
+   "Proxy: sistema, directo y explícito",
+   "Requisitos",
+   "Aprobada"
+  ],
+  [
+   "D-8",
+   "Administración de dependencias controlada y reversible",
+   "Arquitectura",
+   "Aprobada"
+  ],
+  [
+   "D-9",
+   "Recuperación local primero",
+   "Arquitectura",
+   "Aprobada"
+  ],
+  [
+   "D-10",
+   "Directos y programados dentro del alcance",
+   "Requisitos",
+   "Aprobada"
+  ],
+  [
+   "D-11",
+   "Purga: registros y archivos separados",
+   "Requisitos",
+   "Aprobada"
+  ],
+  [
+   "D-12",
+   "Fallos de almacenamiento clasificados",
+   "Requisitos",
+   "Aprobada"
+  ],
+  [
+   "D-13",
+   "Programación propia",
+   "Requisitos",
+   "Aprobada"
+  ],
+  [
+   "D-14",
+   "Avisos configurables",
+   "Requisitos",
+   "Aprobada"
+  ],
+  [
+   "D-15",
+   "Cero, uno o N resultados por job",
+   "Arquitectura",
+   "Aprobada"
+  ],
+  [
+   "D-16",
+   "Identidad del contenido separada de la del resultado",
+   "Arquitectura",
+   "Aprobada"
+  ],
+  [
+   "D-17",
+   "Integración transversal; CLI primero",
+   "Arquitectura",
+   "Aprobada"
+  ],
+  [
+   "D-18",
+   "Transformaciones ligadas a la obtención",
+   "Requisitos",
+   "Aprobada"
+  ],
+  [
+   "D-19",
+   "Perfiles fijados al encolar",
+   "Requisitos",
+   "Aprobada"
+  ],
+  [
+   "D-20",
+   "Ancho de banda individual y global",
+   "Requisitos",
+   "Aprobada"
+  ],
+  [
+   "D-21",
+   "Retención y privacidad diferenciadas",
+   "Requisitos",
+   "Aprobada"
+  ],
+  [
+   "D-22",
+   "Reemplazo de archivos solo por petición explícita",
+   "Requisitos",
+   "Aprobada"
+  ],
+  [
+   "D-23",
+   "Consumo e IA descompuestos en objetivos distintos",
+   "Gestión del producto",
+   "Aprobada"
+  ],
+  [
+   "D-24",
+   "Modelo comercial y canales separados por responsabilidad",
+   "Gestión del producto",
+   "Aprobada"
+  ],
+  [
+   "D-25",
+   "Periodo inicial (duración resuelta): evento, cómputo, persistencia, reinstalación, sin conexión, transición",
+   "Gestión del producto",
+   "Pendiente"
+  ],
+  [
+   "D-26",
+   "Adquisición comercial: precio, modalidad, alcance, restauración, capacidades incluidas",
+   "Gestión del producto",
+   "Pendiente"
+  ],
+  [
+   "D-27",
+   "Windows tras el periodo y distribución, en cinco cuestiones separadas",
+   "Estrategia de negocio, Gestión del producto, Requisitos, Arquitectura, Publicación",
+   "Pendiente"
+  ],
+  [
+   "D-28",
+   "IA y modelo comercial, en seis cuestiones separadas",
+   "Alcance, Modelo de negocio, Finanzas, Arquitectura, Cualificación, Diseño técnico",
+   "Pendiente"
+  ]
+ ],
+ "defined": {
+  "BR": [
+   "01",
+   "02",
+   "03",
+   "04",
+   "05",
+   "06",
+   "07",
+   "08",
+   "09",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15",
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45",
+   "46",
+   "47",
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55"
+  ],
+  "D": [
+   "1",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15",
+   "16",
+   "17",
+   "18",
+   "19",
+   "2",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27",
+   "28",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9"
+  ],
+  "FR": [
+   "01.5",
+   "01.6",
+   "01.7",
+   "01.8",
+   "01.9",
+   "02.2",
+   "02.3",
+   "02.4",
+   "02.5",
+   "03.10",
+   "03.11",
+   "03.12",
+   "03.2",
+   "03.3",
+   "03.4",
+   "03.5",
+   "03.6",
+   "03.7",
+   "03.8",
+   "03.9",
+   "04.1",
+   "04.2",
+   "04.3",
+   "04.4",
+   "04.6",
+   "05.2",
+   "05.6",
+   "05.7",
+   "06.2",
+   "06.3",
+   "06.4",
+   "06.5",
+   "07.2",
+   "07.5",
+   "08.2",
+   "08.3",
+   "09.2",
+   "09.3",
+   "10.2",
+   "10.3",
+   "10.4",
+   "10.5",
+   "10.6",
+   "11.2",
+   "11.3",
+   "11.4",
+   "11.5",
+   "14.2",
+   "14.5",
+   "15.2",
+   "15.3",
+   "15.4",
+   "15.5",
+   "16.2",
+   "16.3",
+   "16.4",
+   "16.5",
+   "17.2",
+   "18.2",
+   "18.3",
+   "19.2",
+   "19.3",
+   "19.4",
+   "19.5",
+   "20.2",
+   "20.3",
+   "21.2",
+   "22.2",
+   "22.3",
+   "22.5",
+   "22.6",
+   "22.7",
+   "23.2",
+   "23.3",
+   "24.2",
+   "24.3",
+   "24.4",
+   "25.2",
+   "25.3",
+   "26.2",
+   "26.4",
+   "27.2",
+   "28.2",
+   "28.3",
+   "29.2",
+   "29.3",
+   "29.4",
+   "29.5",
+   "30.2",
+   "30.3",
+   "30.4",
+   "31.2",
+   "31.3",
+   "31.4",
+   "31.5",
+   "31.6",
+   "32.2",
+   "32.3",
+   "33.2",
+   "33.3",
+   "33.4",
+   "33.5",
+   "33.6",
+   "34.2",
+   "34.3",
+   "34.4",
+   "34.5",
+   "35.2",
+   "35.3",
+   "35.4",
+   "35.5",
+   "36.2",
+   "36.3",
+   "36.4",
+   "36.5",
+   "37.2",
+   "37.3",
+   "37.4",
+   "37.5",
+   "38.2",
+   "38.3",
+   "38.4",
+   "38.5",
+   "38.6",
+   "39.2",
+   "39.4",
+   "39.5",
+   "39.6",
+   "40.3",
+   "41.2",
+   "41.5",
+   "42.3",
+   "43.2"
+  ],
+  "R": [
+   "01",
+   "02",
+   "03",
+   "04",
+   "05",
+   "06",
+   "07",
+   "08",
+   "09",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15",
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42"
+  ],
+  "SUP": [
+   "C01",
+   "C02",
+   "C03",
+   "C04",
+   "C05",
+   "C06",
+   "C07",
+   "C08",
+   "C09",
+   "C10",
+   "C11",
+   "C12",
+   "C13",
+   "D01",
+   "D02",
+   "D03",
+   "F01",
+   "F02",
+   "F03",
+   "I01",
+   "I02",
+   "I03",
+   "I04",
+   "I05",
+   "I06",
+   "L01",
+   "L02",
+   "L03",
+   "M01",
+   "O01",
+   "O02",
+   "O03",
+   "P01",
+   "P02",
+   "P03",
+   "P04",
+   "P05",
+   "P06",
+   "P07",
+   "P08",
+   "P09",
+   "P10",
+   "R01",
+   "R02",
+   "R03",
+   "R04",
+   "R05",
+   "R06",
+   "R07",
+   "R08",
+   "R09",
+   "R10",
+   "R11",
+   "R12",
+   "S01",
+   "S02",
+   "S03",
+   "S04",
+   "S05",
+   "S06",
+   "SEC01",
+   "SEC02",
+   "SEC03",
+   "SEC04",
+   "SEC05",
+   "SEC06",
+   "SEC07",
+   "U01",
+   "U02",
+   "U03",
+   "U04",
+   "U05",
+   "U06",
+   "V01",
+   "V02",
+   "V03"
+  ],
+  "UC": [
+   "01",
+   "02",
+   "03",
+   "04",
+   "05",
+   "06",
+   "07",
+   "08",
+   "09",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15",
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43"
+  ]
+ },
+ "deps": [
+  [
+   "U1",
+   "—",
+   "—",
+   "Corrige comportamiento vigente sin contratos nuevos"
+  ],
+  [
+   "U2",
+   "—",
+   "Diseño",
+   "Contrato de ejecución y ensamblaje definidos en ADR-0034 y en la Parte 3, §16.15"
+  ],
+  [
+   "U3",
+   "U2",
+   "Verificación",
+   "Sus pruebas usan el programa cliente y el canal de observación de U2"
+  ],
+  [
+   "U4",
+   "U2",
+   "Implementación",
+   "Las vistas y la observación pública se ofrecen a través de la instalación"
+  ],
+  [
+   "U4",
+   "U3",
+   "Diseño e implementación",
+   "Las vistas incluyen los outputs; definirlas antes daría un contrato temporal"
+  ],
+  [
+   "U5",
+   "U3",
+   "Implementación y migración",
+   "La evidencia es por output y por reclamación"
+  ],
+  [
+   "U6",
+   "U3",
+   "Implementación y migración",
+   "La identidad de la petición incluye la clase de contexto de acceso"
+  ],
+  [
+   "U7",
+   "U1",
+   "Implementación",
+   "La admisión reacciona a las condiciones que clasifica U1"
+  ],
+  [
+   "U7",
+   "U2",
+   "Implementación",
+   "La admisión vive en la coordinación de la sesión"
+  ],
+  [
+   "U7",
+   "U4",
+   "Implementación",
+   "El estado de los jobs aplazados y de la cola se expone en las vistas"
+  ],
+  [
+   "U8",
+   "U1",
+   "Implementación",
+   "Clasificación de las condiciones de almacenamiento (R-28)"
+  ],
+  [
+   "U8",
+   "U7",
+   "Implementación",
+   "Los recursos son clases de la admisión"
+  ],
+  [
+   "U9",
+   "U3",
+   "Implementación",
+   "Los outputs complementarios son outputs"
+  ],
+  [
+   "U9",
+   "U6",
+   "Implementación",
+   "Los perfiles fijan las transformaciones pedidas"
+  ],
+  [
+   "U10",
+   "U4",
+   "Implementación",
+   "Los avisos consumen el canal público"
+  ],
+  [
+   "U10",
+   "U7",
+   "Implementación",
+   "Las ventanas se aplican en la admisión"
+  ],
+  [
+   "U11",
+   "U3",
+   "Implementación",
+   "El intercambio usa las identidades portables"
+  ],
+  [
+   "U11",
+   "U5",
+   "Implementación",
+   "Restaurar concilia con la evidencia local"
+  ],
+  [
+   "U11",
+   "U6",
+   "Implementación",
+   "Se exportan perfiles sin secretos"
+  ],
+  [
+   "U12",
+   "U4",
+   "Implementación",
+   "La consulta previa y el informe usan las vistas y la salida para otros programas"
+  ],
+  [
+   "U12",
+   "U9",
+   "Implementación",
+   "El diagnóstico informa las capacidades de transformación"
+  ],
+  [
+   "U13",
+   "U3",
+   "Diseño e implementación",
+   "La modificación recalcula la identidad de la petición y respeta las reclamaciones"
+  ],
+  [
+   "U13",
+   "U7",
+   "Implementación",
+   "Elegibilidad, prioridad y orden viven en la admisión"
+  ],
+  [
+   "U14",
+   "U4",
+   "Implementación",
+   "Suscripciones y contenido nuevo se exponen con el contrato estructurado"
+  ],
+  [
+   "U14",
+   "U10",
+   "Implementación",
+   "La consulta programada usa la programación y los avisos"
+  ],
+  [
+   "U14",
+   "U13",
+   "Implementación",
+   "Los jobs de una suscripción tienen procedencia y prioridad (BR-46)"
+  ],
+  [
+   "U15",
+   "U4",
+   "Implementación",
+   "La solicitud externa es el comando público de encolado (BR-48)"
+  ],
+  [
+   "U15",
+   "U5",
+   "Implementación",
+   "Abrir, compartir y exportar operan sobre outputs registrados y verificados"
+  ],
+  [
+   "U16",
+   "U11",
+   "Implementación",
+   "El modo privado y el borrado por categoría dependen de la retención (D-21)"
+  ],
+  [
+   "U16",
+   "U12",
+   "Implementación",
+   "La comprobación de versión comparte el diagnóstico de la instalación"
+  ]
+ ],
+ "dups": [],
+ "fr": [
+  {
+   "basic_pending": false,
+   "capability": "El sistema carga y valida la configuración.",
+   "definition": "aceptado",
+   "identifier": "FR-01.5",
+   "step": 5,
+   "use_case": "UC-01"
+  },
+  {
+   "basic_pending": false,
+   "capability": "El sistema localiza ffmpeg siguiendo el orden de ADR-0006 (ruta configurada, build gestionada en `third_party/ffmpeg/<build>/`, `PATH`).",
+   "definition": "aceptado",
+   "identifier": "FR-01.6",
+   "step": 6,
+   "use_case": "UC-01"
+  },
+  {
+   "basic_pending": false,
+   "capability": "El sistema verifica que `ffmpeg.exe` y `ffprobe.exe` existen y responden a `-version`, y calcula su SHA-256 si no lo tiene en caché o si el archivo cambió.",
+   "definition": "aceptado",
+   "identifier": "FR-01.7",
+   "step": 7,
+   "use_case": "UC-01"
+  },
+  {
+   "basic_pending": false,
+   "capability": "El sistema verifica que deno está disponible y que la base de datos se abre y tiene las migraciones aplicadas (las aplica si faltan).",
+   "definition": "aceptado",
+   "identifier": "FR-01.8",
+   "step": 8,
+   "use_case": "UC-01"
+  },
+  {
+   "basic_pending": false,
+   "capability": "El sistema muestra, en inglés, la versión y la ruta de cada componente y el resultado de cada comprobación, y termina con código de salida `0`.",
+   "definition": "aceptado",
+   "identifier": "FR-01.9",
+   "step": 9,
+   "use_case": "UC-01"
+  },
+  {
+   "basic_pending": false,
+   "capability": "El sistema construye las download options combinando los argumentos con la configuración (argumentos > variables de entorno > `config.toml` > valores por defecto).",
+   "definition": "aceptado",
+   "identifier": "FR-02.2",
+   "step": 2,
+   "use_case": "UC-02"
+  },
+  {
+   "basic_pending": false,
+   "capability": "El sistema valida cada URL (forma de URL) y las download options.",
+   "definition": "aceptado",
+   "identifier": "FR-02.3",
+   "step": 3,
+   "use_case": "UC-02"
+  },
+  {
+   "basic_pending": false,
+   "capability": "Para cada URL, el sistema crea un job `EXPANSION` en estado `PENDING` con sus download options fijadas.",
+   "definition": "aceptado",
+   "identifier": "FR-02.4",
+   "step": 4,
+   "use_case": "UC-02"
+  },
+  {
+   "basic_pending": false,
+   "capability": "El sistema muestra el id de cada job creado (por ejemplo, `Queued job 42`) y termina con código `0`.",
+   "definition": "aceptado",
+   "identifier": "FR-02.5",
+   "step": 5,
+   "use_case": "UC-02"
+  },
+  {
+   "basic_pending": false,
+   "capability": "El sistema recupera los jobs interrumpidos (UC-06) y verifica ffmpeg con el estado guardado.",
+   "definition": "aceptado",
+   "identifier": "FR-03.2",
+   "step": 2,
+   "use_case": "UC-03"
+  },
+  {
+   "basic_pending": false,
+   "capability": "El sistema arranca el pool con `worker_count` workers.",
+   "definition": "aceptado",
+   "identifier": "FR-03.3",
+   "step": 3,
+   "use_case": "UC-03"
+  },
+  {
+   "basic_pending": false,
+   "capability": "El sistema toma un job `EXPANSION` pendiente y lo envía a un worker libre; el job pasa a `RUNNING`.",
+   "definition": "aceptado",
+   "identifier": "FR-03.4",
+   "step": 4,
+   "use_case": "UC-03"
+  },
+  {
+   "basic_pending": false,
+   "capability": "El worker extrae la URL con el Media site y descubre que es un solo contenido; publica `SingleMediaFound`. El job pasa a `DOWNLOAD` y vuelve a `PENDING`.",
+   "definition": "aceptado",
+   "identifier": "FR-03.5",
+   "step": 5,
+   "use_case": "UC-03"
+  },
+  {
+   "basic_pending": false,
+   "capability": "El sistema vuelve a enviar el job a un worker; pasa a `RUNNING`.",
+   "definition": "aceptado",
+   "identifier": "FR-03.6",
+   "step": 6,
+   "use_case": "UC-03"
+  },
+  {
+   "basic_pending": false,
+   "capability": "El worker construye los parámetros de yt-dlp y la plantilla de salida, y empieza la descarga.",
+   "definition": "aceptado",
+   "identifier": "FR-03.7",
+   "step": 7,
+   "use_case": "UC-03"
+  },
+  {
+   "basic_pending": false,
+   "capability": "Antes de descargar, el worker publica `FormatSelected`; el sistema guarda `selected_format_id`.",
+   "definition": "aceptado",
+   "identifier": "FR-03.8",
+   "step": 8,
+   "use_case": "UC-03"
+  },
+  {
+   "basic_pending": false,
+   "capability": "Durante la descarga, el worker publica `DownloadProgressed` como máximo cada `progress_interval_seconds`; el sistema muestra el progreso en inglés.",
+   "definition": "aceptado",
+   "identifier": "FR-03.9",
+   "step": 9,
+   "use_case": "UC-03"
+  },
+  {
+   "basic_pending": false,
+   "capability": "Si el formato requiere unir audio y video, ffmpeg los une; el worker publica `PostprocessingProgressed`.",
+   "definition": "aceptado",
+   "identifier": "FR-03.10",
+   "step": 10,
+   "use_case": "UC-03"
+  },
+  {
+   "basic_pending": false,
+   "capability": "El worker publica `JobCompleted` con la ruta final; el job pasa a `COMPLETED`.",
+   "definition": "aceptado",
+   "identifier": "FR-03.11",
+   "step": 11,
+   "use_case": "UC-03"
+  },
+  {
+   "basic_pending": false,
+   "capability": "Cuando no quedan jobs pendientes, el sistema detiene el pool y termina con código `0`.",
+   "definition": "aceptado",
+   "identifier": "FR-03.12",
+   "step": 12,
+   "use_case": "UC-03"
+  },
+  {
+   "basic_pending": false,
+   "capability": "El worker extrae la URL sin resolver sus entradas (`process=False`).",
+   "definition": "aceptado",
+   "identifier": "FR-04.1",
+   "step": 1,
+   "use_case": "UC-04"
+  },
+  {
+   "basic_pending": false,
+   "capability": "El worker recorre las playlist entries de forma perezosa, calculando `playlist_index` al enumerar.",
+   "definition": "aceptado",
+   "identifier": "FR-04.2",
+   "step": 2,
+   "use_case": "UC-04"
+  },
+  {
+   "basic_pending": false,
+   "capability": "Por cada lote (por ejemplo, de 50 entradas), el worker publica `PlaylistEntriesFound`.",
+   "definition": "aceptado",
+   "identifier": "FR-04.3",
+   "step": 3,
+   "use_case": "UC-04"
+  },
+  {
+   "basic_pending": false,
+   "capability": "El sistema crea un job hijo `DOWNLOAD` `PENDING` por entrada, con su `PlaylistContext` (id, título, índice y número de entradas de la playlist).",
+   "definition": "aceptado",
+   "identifier": "FR-04.4",
+   "step": 4,
+   "use_case": "UC-04"
+  },
+  {
+   "basic_pending": false,
+   "capability": "El worker publica `JobCompleted`; la expansión pasa a `COMPLETED`.",
+   "definition": "aceptado",
+   "identifier": "FR-04.6",
+   "step": 6,
+   "use_case": "UC-04"
+  },
+  {
+   "basic_pending": false,
+   "capability": "El sistema registra una job request `CANCEL` por cada job y termina con código `0`.",
+   "definition": "aceptado",
+   "identifier": "FR-05.2",
+   "step": 2,
+   "use_case": "UC-05"
+  },
+  {
+   "basic_pending": false,
+   "capability": "El worker publica `JobCancelled`; el job pasa a `CANCELLED`.",
+   "definition": "aceptado",
+   "identifier": "FR-05.6",
+   "step": 6,
+   "use_case": "UC-05"
+  },
+  {
+   "basic_pending": false,
+   "capability": "El sistema marca la job request como procesada.",
+   "definition": "aceptado",
+   "identifier": "FR-05.7",
+   "step": 7,
+   "use_case": "UC-05"
+  },
+  {
+   "basic_pending": false,
+   "capability": "El sistema pasa los jobs `RUNNING` a `PENDING` y los `CANCELLATION_REQUESTED` a `CANCELLED`.",
+   "definition": "aceptado",
+   "identifier": "FR-06.2",
+   "step": 2,
+   "use_case": "UC-06"
+  },
+  {
+   "basic_pending": false,
+   "capability": "El sistema procesa las job requests pendientes (por ejemplo, cancelaciones registradas mientras `run` no estaba activo).",
+   "definition": "aceptado",
+   "identifier": "FR-06.3",
+   "step": 3,
+   "use_case": "UC-06"
+  },
+  {
+   "basic_pending": false,
+   "capability": "El sistema envía un job de descarga interrumpido a un worker.",
+   "definition": "aceptado",
+   "identifier": "FR-06.4",
+   "step": 4,
+   "use_case": "UC-06"
+  },
+  {
+   "basic_pending": false,
+   "capability": "El worker pide a yt-dlp el formato `selected_format_id` guardado, con la misma plantilla de salida y `continuedl` activo.",
+   "definition": "aceptado",
+   "identifier": "FR-06.5",
+   "step": 5,
+   "use_case": "UC-06"
+  },
+  {
+   "basic_pending": false,
+   "capability": "El sistema registra, en una sola transacción, una job request `RETRY` por cada job `FAILED` o `CANCELLED` (una sola por job aunque se repita el id), informa de cada una y termina con código `0`.",
+   "definition": "aceptado",
+   "identifier": "FR-07.2",
+   "step": 2,
+   "use_case": "UC-07"
+  },
+  {
+   "basic_pending": false,
+   "capability": "El sistema marca la job request como procesada; el job se ejecuta como en UC-03 o UC-04.",
+   "definition": "aceptado",
+   "identifier": "FR-07.5",
+   "step": 5,
+   "use_case": "UC-07"
+  },
+  {
+   "basic_pending": false,
+   "capability": "El sistema lee los jobs en orden de creación, con los filtros indicados.",
+   "definition": "aceptado",
+   "identifier": "FR-08.2",
+   "step": 2,
+   "use_case": "UC-08"
+  },
+  {
+   "basic_pending": false,
+   "capability": "El sistema escribe una línea por job: id, tipo, estado, título (o la URL, si aún no tiene título) y, si falló, su failure reason. Termina con código `0`.",
+   "definition": "aceptado",
+   "identifier": "FR-08.3",
+   "step": 3,
+   "use_case": "UC-08"
+  },
+  {
+   "basic_pending": false,
+   "capability": "El sistema lee el job.",
+   "definition": "aceptado",
+   "identifier": "FR-09.2",
+   "step": 2,
+   "use_case": "UC-09"
+  },
+  {
+   "basic_pending": false,
+   "capability": "El sistema escribe: id, tipo, estado, URL, título, intento (`attempt_count + 1`), formato elegido (o el format selector), solo audio, carpeta de descargas y archivo final. Termina con código `0`.",
+   "definition": "aceptado",
+   "identifier": "FR-09.3",
+   "step": 3,
+   "use_case": "UC-09"
+  },
+  {
+   "basic_pending": false,
+   "capability": "El sistema elige los estados: los indicados o, **sin opciones, `COMPLETED` y `CANCELLED`** (decisión del Responsable).",
+   "definition": "aceptado",
+   "identifier": "FR-10.2",
+   "step": 2,
+   "use_case": "UC-10"
+  },
+  {
+   "basic_pending": false,
+   "capability": "Por cada job en esos estados, el sistema reúne sus descendientes (si es una playlist).",
+   "definition": "aceptado",
+   "identifier": "FR-10.3",
+   "step": 3,
+   "use_case": "UC-10"
+  },
+  {
+   "basic_pending": false,
+   "capability": "El sistema borra los jobs en una sola transacción (con sus job requests, por `ON DELETE CASCADE`).",
+   "definition": "aceptado",
+   "identifier": "FR-10.4",
+   "step": 4,
+   "use_case": "UC-10"
+  },
+  {
+   "basic_pending": false,
+   "capability": "El sistema borra la carpeta de parciales de cada job borrado y las reclamaciones de nombres finales cuyo job ya no está en la cola.",
+   "definition": "aceptado",
+   "identifier": "FR-10.5",
+   "step": 5,
+   "use_case": "UC-10"
+  },
+  {
+   "basic_pending": false,
+   "capability": "El sistema informa cuántos jobs borró (`downloaded files are kept`) y termina con código `0`.",
+   "definition": "aceptado",
+   "identifier": "FR-10.6",
+   "step": 6,
+   "use_case": "UC-10"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema aplaza el job (BR-04): vuelve a la cola sin gastar un intento y conserva sus parciales y la reclamación de su nombre.",
+   "definition": "aceptado",
+   "identifier": "FR-11.2",
+   "step": 2,
+   "use_case": "UC-11"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema deja de enviar los jobs afectados por la condición (BR-03); los demás continúan (continuidad selectiva).",
+   "definition": "aceptado",
+   "identifier": "FR-11.3",
+   "step": 3,
+   "use_case": "UC-11"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema informa al User de la condición, su alcance, los jobs aplazados y lo que hará la cola (BR-11).",
+   "definition": "aceptado",
+   "identifier": "FR-11.4",
+   "step": 4,
+   "use_case": "UC-11"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema aplica la política de continuidad (decisión D-2): esperar y comprobar, o terminar de forma ordenada cuando solo queden jobs aplazados.",
+   "definition": "aceptado",
+   "identifier": "FR-11.5",
+   "step": 5,
+   "use_case": "UC-11"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema registra la pausa, informa (`Queue paused; running jobs will finish`) y termina con código `0`.",
+   "definition": "aceptado",
+   "identifier": "FR-14.2",
+   "step": 2,
+   "use_case": "UC-14"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema registra la continuación, informa (`Queue resumed`) y termina con código `0`.",
+   "definition": "aceptado",
+   "identifier": "FR-14.5",
+   "step": 5,
+   "use_case": "UC-14"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema valida la URL, como en UC-02.",
+   "definition": "aceptado",
+   "identifier": "FR-15.2",
+   "step": 2,
+   "use_case": "UC-15"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema extrae la información del contenido con yt-dlp, sin descargar.",
+   "definition": "aceptado",
+   "identifier": "FR-15.3",
+   "step": 3,
+   "use_case": "UC-15"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema muestra:",
+   "definition": "aceptado",
+   "identifier": "FR-15.4",
+   "step": 4,
+   "use_case": "UC-15"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema termina con código `0`. La cola no cambia.",
+   "definition": "aceptado",
+   "identifier": "FR-15.5",
+   "step": 5,
+   "use_case": "UC-15"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema ejecuta las comprobaciones de `diagnose` (UC-01).",
+   "definition": "aceptado",
+   "identifier": "FR-16.2",
+   "step": 2,
+   "use_case": "UC-16"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema recoge:",
+   "definition": "aceptado",
+   "identifier": "FR-16.3",
+   "step": 3,
+   "use_case": "UC-16"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema limpia los datos sensibles de todo el contenido (SUP-SEC01).",
+   "definition": "aceptado",
+   "identifier": "FR-16.4",
+   "step": 4,
+   "use_case": "UC-16"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema escribe el `.zip` y muestra su ruta.",
+   "definition": "aceptado",
+   "identifier": "FR-16.5",
+   "step": 5,
+   "use_case": "UC-16"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema comprueba el destino del job (BR-28): la carpeta de descargas y la de parciales existen o se pueden crear, admiten escritura, y sus unidades tienen espacio libre por encima del tamaño estimado del job, si se conoce, más el margen configurado.",
+   "definition": "aceptado",
+   "identifier": "FR-17.2",
+   "step": 2,
+   "use_case": "UC-17"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema valida cada opción y su combinación (BR-33).",
+   "definition": "aceptado",
+   "identifier": "FR-18.2",
+   "step": 2,
+   "use_case": "UC-18"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema guarda el perfil en la configuración y muestra su contenido efectivo.",
+   "definition": "aceptado",
+   "identifier": "FR-18.3",
+   "step": 3,
+   "use_case": "UC-18"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema valida el archivo: formato Netscape, tamaño razonable y cookies del sitio indicado. Nunca muestra su contenido.",
+   "definition": "aceptado",
+   "identifier": "FR-19.2",
+   "step": 2,
+   "use_case": "UC-19"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema guarda el perfil con la referencia al archivo y los sitios. No copia las cookies a la configuración ni a la base de datos (BR-34).",
+   "definition": "aceptado",
+   "identifier": "FR-19.3",
+   "step": 3,
+   "use_case": "UC-19"
+  },
+  {
+   "basic_pending": true,
+   "capability": "Al enviar un job de ese sitio, el sistema hace una copia temporal de las cookies para ese job (BR-35) y se la pasa a yt-dlp.",
+   "definition": "aceptado",
+   "identifier": "FR-19.4",
+   "step": 4,
+   "use_case": "UC-19"
+  },
+  {
+   "basic_pending": true,
+   "capability": "Al terminar el job, con cualquier resultado, el sistema borra la copia. El archivo original no cambia.",
+   "definition": "aceptado",
+   "identifier": "FR-19.5",
+   "step": 5,
+   "use_case": "UC-19"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema resuelve la configuración con la precedencia vigente (SUP-F03).",
+   "definition": "aceptado",
+   "identifier": "FR-20.2",
+   "step": 2,
+   "use_case": "UC-20"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema muestra cada clave con su valor efectivo y su origen (argumento, variable de entorno, `config.toml` o valor por defecto) y oculta los valores sensibles (SUP-SEC01).",
+   "definition": "aceptado",
+   "identifier": "FR-20.3",
+   "step": 3,
+   "use_case": "UC-20"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema valida la ventana y la guarda con la zona horaria local.",
+   "definition": "aceptado",
+   "identifier": "FR-21.2",
+   "step": 2,
+   "use_case": "UC-21"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema lee los jobs en una transacción de solo lectura.",
+   "definition": "aceptado",
+   "identifier": "FR-22.2",
+   "step": 2,
+   "use_case": "UC-22"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema escribe el documento con la versión del formato, la versión del programa y la fecha, sin credenciales ni rutas de reclamaciones (BR-34).",
+   "definition": "aceptado",
+   "identifier": "FR-22.3",
+   "step": 3,
+   "use_case": "UC-22"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema valida el documento completo: versión, campos y URLs.",
+   "definition": "aceptado",
+   "identifier": "FR-22.5",
+   "step": 5,
+   "use_case": "UC-22"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema crea un job `PENDING` por cada entrada que requiere trabajo, con sus download options, en una sola transacción. Las playlists se reconstruyen con su relación con las entradas.",
+   "definition": "aceptado",
+   "identifier": "FR-22.6",
+   "step": 6,
+   "use_case": "UC-22"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema muestra cuántos jobs creó, cuántos omitió por duplicados y por qué.",
+   "definition": "aceptado",
+   "identifier": "FR-22.7",
+   "step": 7,
+   "use_case": "UC-22"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema copia la base de datos con la API de copia de seguridad de SQLite, también si `run` está activo, y copia las reclamaciones.",
+   "definition": "aceptado",
+   "identifier": "FR-23.2",
+   "step": 2,
+   "use_case": "UC-23"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema verifica la copia (integridad de SQLite) y muestra su ruta y su tamaño.",
+   "definition": "aceptado",
+   "identifier": "FR-23.3",
+   "step": 3,
+   "use_case": "UC-23"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema crea el job con esas opciones (UC-02).",
+   "definition": "aceptado",
+   "identifier": "FR-24.2",
+   "step": 2,
+   "use_case": "UC-24"
+  },
+  {
+   "basic_pending": true,
+   "capability": "`run` envía el job; el worker extrae la información sin descargar el contenido.",
+   "definition": "aceptado",
+   "identifier": "FR-24.3",
+   "step": 3,
+   "use_case": "UC-24"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El worker escribe cada resultado pedido junto al nombre del contenido, con la reclamación de ese nombre (BR-31).",
+   "definition": "aceptado",
+   "identifier": "FR-24.4",
+   "step": 4,
+   "use_case": "UC-24"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema lee los resultados registrados del job.",
+   "definition": "aceptado",
+   "identifier": "FR-25.2",
+   "step": 2,
+   "use_case": "UC-25"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema comprueba cada ruta en el disco y muestra el tipo, la ruta, el tamaño y su estado (presente, ausente o cambiado de tamaño).",
+   "definition": "aceptado",
+   "identifier": "FR-25.3",
+   "step": 3,
+   "use_case": "UC-25"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema obtiene los resultados registrados del job y lo que se pidió.",
+   "definition": "aceptado",
+   "identifier": "FR-26.2",
+   "step": 2,
+   "use_case": "UC-26"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema informa por resultado: correcto, ausente, ajeno, ilegible o distinto de lo pedido, con el motivo.",
+   "definition": "aceptado",
+   "identifier": "FR-26.4",
+   "step": 4,
+   "use_case": "UC-26"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema muestra cada dependencia con su versión en uso, la cualificada y su origen (incluida, del sistema o configurada).",
+   "definition": "aceptado",
+   "identifier": "FR-27.2",
+   "step": 2,
+   "use_case": "UC-27"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema comprueba si ya avisó de ese mismo suceso en el intervalo de agrupación (BR-39).",
+   "definition": "aceptado",
+   "identifier": "FR-28.2",
+   "step": 2,
+   "use_case": "UC-28"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema emite un aviso con el suceso, su alcance (job, sitio, unidad o cola) y, si hace falta, la acción esperada.",
+   "definition": "aceptado",
+   "identifier": "FR-28.3",
+   "step": 3,
+   "use_case": "UC-28"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema comprueba el estado de cada job: un job terminado no se modifica (A3) y uno activo exige detenerlo antes (A6).",
+   "definition": "aceptado",
+   "identifier": "FR-29.2",
+   "step": 2,
+   "use_case": "UC-29"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema valida el resultado de aplicar los cambios con las mismas reglas que UC-02 y UC-18 (combinaciones incompatibles, perfil de acceso existente).",
+   "definition": "aceptado",
+   "identifier": "FR-29.3",
+   "step": 3,
+   "use_case": "UC-29"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema clasifica cada cambio con la matriz de modificaciones: recalcula la identidad **portable** si cambia la especificación del resultado o la clase de contexto de acceso, recalcula la identidad **local** si cambia la portable o el destino, y comprueba duplicados con la identidad local (BR-32, BR-47).",
+   "definition": "aceptado",
+   "identifier": "FR-29.4",
+   "step": 4,
+   "use_case": "UC-29"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema registra los cambios con un suceso por job, conserva el identificador, el orden y la procedencia, e informa del resultado por job.",
+   "definition": "aceptado",
+   "identifier": "FR-29.5",
+   "step": 5,
+   "use_case": "UC-29"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema comprueba que la URL corresponde a una fuente que yt-dlp puede listar (canal, playlist o feed), sin descargar contenido.",
+   "definition": "aceptado",
+   "identifier": "FR-30.2",
+   "step": 2,
+   "use_case": "UC-30"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema registra la suscripción y, si el User lo pidió, marca como conocido el contenido actual de la fuente sin encolarlo (solo lo nuevo a partir de ahora).",
+   "definition": "aceptado",
+   "identifier": "FR-30.3",
+   "step": 3,
+   "use_case": "UC-30"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema informa de la suscripción creada.",
+   "definition": "aceptado",
+   "identifier": "FR-30.4",
+   "step": 4,
+   "use_case": "UC-30"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema lista cada fuente con yt-dlp sin descargar contenido.",
+   "definition": "aceptado",
+   "identifier": "FR-31.2",
+   "step": 2,
+   "use_case": "UC-31"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema calcula el contenido nuevo: lo que no está en el conjunto conocido y supera los filtros.",
+   "definition": "aceptado",
+   "identifier": "FR-31.3",
+   "step": 3,
+   "use_case": "UC-31"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema presenta el contenido nuevo por suscripción.",
+   "definition": "aceptado",
+   "identifier": "FR-31.4",
+   "step": 4,
+   "use_case": "UC-31"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El User selecciona qué encolar; el sistema crea los jobs como en UC-02, con el perfil y el destino de la suscripción y la procedencia «suscripción».",
+   "definition": "aceptado",
+   "identifier": "FR-31.5",
+   "step": 5,
+   "use_case": "UC-31"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema añade al conjunto conocido lo presentado (encolado o descartado) y registra la consulta.",
+   "definition": "aceptado",
+   "identifier": "FR-31.6",
+   "step": 6,
+   "use_case": "UC-31"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema identifica el canal de la instalación y consulta la versión publicada en él.",
+   "definition": "aceptado",
+   "identifier": "FR-32.2",
+   "step": 2,
+   "use_case": "UC-32"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema informa de la versión instalada, de la publicada y de sus notas.",
+   "definition": "aceptado",
+   "identifier": "FR-32.3",
+   "step": 3,
+   "use_case": "UC-32"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema calcula la especificación de procesamiento y busca un resultado reutilizable que cumpla las condiciones de BR-55.",
+   "definition": "aceptado",
+   "identifier": "FR-33.2",
+   "step": 2,
+   "use_case": "UC-33"
+  },
+  {
+   "basic_pending": true,
+   "capability": "Si no lo hay, el sistema crea un job de transcripción admitido según los recursos de la operación (diseño, §18.4).",
+   "definition": "aceptado",
+   "identifier": "FR-33.3",
+   "step": 3,
+   "use_case": "UC-33"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema prepara la entrada de audio: la extrae del archivo local o del resultado, o la obtiene del contenido remoto sin exigir el video completo.",
+   "definition": "aceptado",
+   "identifier": "FR-33.4",
+   "step": 4,
+   "use_case": "UC-33"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema transcribe por segmentos y conserva cada segmento terminado como evidencia de recuperación.",
+   "definition": "aceptado",
+   "identifier": "FR-33.5",
+   "step": 5,
+   "use_case": "UC-33"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema publica la transcripción (texto, segmentos, marcas de tiempo e idioma) como resultado del job, con su procedencia.",
+   "definition": "aceptado",
+   "identifier": "FR-33.6",
+   "step": 6,
+   "use_case": "UC-33"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema busca un resultado reutilizable según BR-55.",
+   "definition": "aceptado",
+   "identifier": "FR-34.2",
+   "step": 2,
+   "use_case": "UC-34"
+  },
+  {
+   "basic_pending": true,
+   "capability": "Si no lo hay, el sistema crea un job de traducción.",
+   "definition": "aceptado",
+   "identifier": "FR-34.3",
+   "step": 3,
+   "use_case": "UC-34"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema traduce por segmentos, conservando sus marcas de tiempo cuando existen.",
+   "definition": "aceptado",
+   "identifier": "FR-34.4",
+   "step": 4,
+   "use_case": "UC-34"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema publica la traducción como resultado del job, con su procedencia.",
+   "definition": "aceptado",
+   "identifier": "FR-34.5",
+   "step": 5,
+   "use_case": "UC-34"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema obtiene la transcripción de la entrada.",
+   "definition": "aceptado",
+   "identifier": "FR-35.2",
+   "step": 2,
+   "use_case": "UC-35"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema busca un resultado reutilizable según BR-55.",
+   "definition": "aceptado",
+   "identifier": "FR-35.3",
+   "step": 3,
+   "use_case": "UC-35"
+  },
+  {
+   "basic_pending": true,
+   "capability": "Si no lo hay, el sistema crea un job y genera el resumen.",
+   "definition": "aceptado",
+   "identifier": "FR-35.4",
+   "step": 4,
+   "use_case": "UC-35"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema publica el resumen como resultado del job, con su procedencia y las referencias a segmentos cuando existen.",
+   "definition": "aceptado",
+   "identifier": "FR-35.5",
+   "step": 5,
+   "use_case": "UC-35"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema busca un resultado reutilizable según BR-55.",
+   "definition": "aceptado",
+   "identifier": "FR-36.2",
+   "step": 2,
+   "use_case": "UC-36"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema segmenta el texto en líneas con límites de longitud y duración.",
+   "definition": "aceptado",
+   "identifier": "FR-36.3",
+   "step": 3,
+   "use_case": "UC-36"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema escribe el archivo con escritura atómica y lo registra como output reclamado (ADR-0033).",
+   "definition": "aceptado",
+   "identifier": "FR-36.4",
+   "step": 4,
+   "use_case": "UC-36"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema informa de la ruta del archivo.",
+   "definition": "aceptado",
+   "identifier": "FR-36.5",
+   "step": 5,
+   "use_case": "UC-36"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema busca un resultado reutilizable según BR-55.",
+   "definition": "aceptado",
+   "identifier": "FR-37.2",
+   "step": 2,
+   "use_case": "UC-37"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema crea un job y divide el texto en fragmentos.",
+   "definition": "aceptado",
+   "identifier": "FR-37.3",
+   "step": 3,
+   "use_case": "UC-37"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema sintetiza cada fragmento y conserva cada uno terminado como evidencia de recuperación.",
+   "definition": "aceptado",
+   "identifier": "FR-37.4",
+   "step": 4,
+   "use_case": "UC-37"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema compone el audio, lo escribe con escritura atómica y lo registra como output.",
+   "definition": "aceptado",
+   "identifier": "FR-37.5",
+   "step": 5,
+   "use_case": "UC-37"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema determina qué operaciones hacen falta y busca resultados reutilizables según BR-55.",
+   "definition": "aceptado",
+   "identifier": "FR-38.2",
+   "step": 2,
+   "use_case": "UC-38"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema obtiene el texto de destino: reutiliza la traducción, traduce una transcripción o subtítulos existentes, o transcribe y traduce.",
+   "definition": "aceptado",
+   "identifier": "FR-38.3",
+   "step": 3,
+   "use_case": "UC-38"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema genera la voz de cada segmento (UC-37), o usa la voz o las pistas aportadas.",
+   "definition": "aceptado",
+   "identifier": "FR-38.4",
+   "step": 4,
+   "use_case": "UC-38"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema sincroniza, mezcla la voz con el fondo si se pidió y compone el medio doblado.",
+   "definition": "aceptado",
+   "identifier": "FR-38.5",
+   "step": 5,
+   "use_case": "UC-38"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema publica el medio doblado como output nuevo, con reclamación, y conserva el original.",
+   "definition": "aceptado",
+   "identifier": "FR-38.6",
+   "step": 6,
+   "use_case": "UC-38"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema muestra, para cada modelo conocido o instalado, sus operaciones, formato, tamaño, requisitos, compatibilidad con el equipo, licencia y estado.",
+   "definition": "aceptado",
+   "identifier": "FR-39.2",
+   "step": 2,
+   "use_case": "UC-39"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema comprueba el espacio y descarga con reanudación.",
+   "definition": "aceptado",
+   "identifier": "FR-39.4",
+   "step": 4,
+   "use_case": "UC-39"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema verifica la integridad y publica el modelo con escritura atómica.",
+   "definition": "aceptado",
+   "identifier": "FR-39.5",
+   "step": 5,
+   "use_case": "UC-39"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema registra el modelo con su procedencia y su licencia.",
+   "definition": "aceptado",
+   "identifier": "FR-39.6",
+   "step": 6,
+   "use_case": "UC-39"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema guarda las referencias en orden.",
+   "definition": "aceptado",
+   "identifier": "FR-40.3",
+   "step": 3,
+   "use_case": "UC-40"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema muestra el estado del periodo inicial y la modalidad vigente.",
+   "definition": "candidato",
+   "identifier": "FR-41.2",
+   "step": 2,
+   "use_case": "UC-41"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema registra el resultado de la adquisición y la interfaz deja de mostrar publicidad; los jobs, outputs y datos no cambian.",
+   "definition": "candidato",
+   "identifier": "FR-41.5",
+   "step": 5,
+   "use_case": "UC-41"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema guarda el proyecto.",
+   "definition": "candidato",
+   "identifier": "FR-42.3",
+   "step": 3,
+   "use_case": "UC-42"
+  },
+  {
+   "basic_pending": true,
+   "capability": "El sistema genera una muestra con la voz.",
+   "definition": "candidato",
+   "identifier": "FR-43.2",
+   "step": 2,
+   "use_case": "UC-43"
+  }
+ ],
+ "idprobs": [],
+ "links": [
+  [],
+  [
+   "docs/source/knowledge-base/references/clean-code-guidelines/method/extraction.md: missing ../../../../../../../../demo/page.md",
+   "docs/source/knowledge-base/references/clean-code-guidelines/method/inversion.md: missing ../../../../../../../../demo/page.md",
+   "docs/source/knowledge-base/references/clean-code-guidelines/practise/class.md: missing ../../../../../../../../glossary/cohesion.md",
+   "docs/source/knowledge-base/references/clean-code-guidelines/practise/class.md: missing ../../../../../../../../glossary/coupling.md",
+   "docs/source/knowledge-base/references/clean-code-guidelines/practise/comment.md: missing ../../../../../../../../practise/magic.md",
+   "docs/source/knowledge-base/references/clean-code-guidelines/practise/naming.md: missing ../../../../../../../../glossary/case.md#pascal-case",
+   "docs/source/knowledge-base/references/clean-code-guidelines/practise/naming.md: missing ../../../../../../../../glossary/case.md#camel-case",
+   "docs/source/knowledge-base/references/clean-code-guidelines/practise/naming.md: missing ../../../../../../../../glossary/case.md#camel-case",
+   "docs/source/knowledge-base/references/clean-code-guidelines/practise/naming.md: missing ../../../../../../../../glossary/case.md#screaming-snake-case",
+   "docs/source/knowledge-base/references/clean-code-guidelines/practise/nesting.md: missing ../../../../../../../../method/extraction.md",
+   "docs/source/knowledge-base/references/clean-code-guidelines/practise/nesting.md: missing ../../../../../../../../method/inversion.md"
+  ]
+ ],
+ "matrix": "| UC | Definición | Alternativos | Excepciones | Implementado | Parcial | Defecto | Divergente | Ausente | Sin cualificar | Condicionados | Propuestos | Reglas | Suplementarios | Criterios | Verificación | Necesita Windows |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| UC-01 | aceptado | 11 | 0 | 8 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 3 | 7 | 3 | prueba en desarrollo | Sí |\n| UC-02 | aceptado | 18 | 1 | 4 | 0 | 0 | 0 | 15 | 0 | 1 | 0 | 8 | 3 | 3 | prueba en desarrollo | No |\n| UC-03 | aceptado | 19 | 2 | 9 | 0 | 1 | 2 | 9 | 0 | 1 | 0 | 15 | 9 | 4 | prueba en desarrollo | Sí |\n| UC-04 | aceptado | 8 | 0 | 6 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 2 | 2 | 3 | prueba en desarrollo | No |\n| UC-05 | aceptado | 10 | 3 | 11 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 2 | 2 | 4 | prueba en desarrollo | Sí |\n| UC-06 | aceptado | 12 | 0 | 8 | 0 | 1 | 0 | 3 | 0 | 0 | 0 | 9 | 3 | 4 | prueba en desarrollo | Sí |\n| UC-07 | aceptado | 8 | 3 | 10 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 4 | 2 | 3 | prueba en desarrollo | Sí |\n| UC-08 | aceptado | 6 | 3 | 6 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 2 | 2 | prueba en desarrollo | Sí |\n| UC-09 | aceptado | 6 | 2 | 4 | 1 | 0 | 0 | 3 | 0 | 0 | 0 | 1 | 3 | 2 | prueba en desarrollo | Sí |\n| UC-10 | aceptado | 7 | 2 | 6 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 2 | 1 | 3 | prueba en desarrollo | Sí |\n| UC-11 | aceptado | 9 | 4 | 0 | 0 | 0 | 0 | 13 | 0 | 0 | 0 | 10 | 7 | 5 | sin evidencia | Sí |\n| UC-14 | aceptado | 9 | 2 | 0 | 0 | 0 | 0 | 11 | 0 | 0 | 0 | 3 | 2 | 4 | sin evidencia | Sí |\n| UC-15 | aceptado | 6 | 3 | 0 | 0 | 0 | 0 | 9 | 0 | 0 | 0 | 3 | 3 | 3 | sin evidencia | Sí |\n| UC-16 | aceptado | 2 | 1 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 3 | 3 | sin evidencia | No |\n| UC-17 | aceptado | 10 | 2 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 8 | 4 | 5 | sin evidencia | Sí |\n| UC-18 | aceptado | 10 | 3 | 0 | 0 | 0 | 0 | 13 | 0 | 0 | 1 | 2 | 2 | 3 | sin evidencia | No |\n| UC-19 | aceptado | 11 | 3 | 0 | 0 | 0 | 0 | 14 | 0 | 1 | 0 | 3 | 3 | 4 | sin evidencia | Sí |\n| UC-20 | aceptado | 10 | 2 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 4 | 6 | 3 | sin evidencia | No |\n| UC-21 | aceptado | 10 | 2 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 3 | 2 | 3 | sin evidencia | Sí |\n| UC-22 | aceptado | 6 | 3 | 0 | 0 | 0 | 0 | 9 | 0 | 0 | 0 | 4 | 2 | 4 | sin evidencia | No |\n| UC-23 | aceptado | 3 | 3 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 4 | 2 | 3 | sin evidencia | No |\n| UC-24 | aceptado | 8 | 2 | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 | 5 | 3 | 3 | sin evidencia | Sí |\n| UC-25 | aceptado | 10 | 4 | 0 | 0 | 0 | 0 | 14 | 0 | 0 | 0 | 5 | 2 | 3 | sin evidencia | Sí |\n| UC-26 | aceptado | 4 | 2 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 5 | 2 | 3 | sin evidencia | Sí |\n| UC-27 | aceptado | 5 | 2 | 0 | 0 | 0 | 0 | 7 | 0 | 1 | 0 | 0 | 3 | 3 | sin evidencia | No |\n| UC-28 | aceptado | 4 | 1 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 2 | 3 | 2 | sin evidencia | Sí |\n| UC-29 | aceptado | 6 | 2 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 5 | 0 | 5 | sin evidencia | No |\n| UC-30 | aceptado | 8 | 3 | 0 | 0 | 0 | 0 | 11 | 0 | 0 | 0 | 1 | 0 | 4 | sin evidencia | No |\n| UC-31 | aceptado | 7 | 2 | 0 | 0 | 0 | 0 | 9 | 0 | 0 | 0 | 3 | 0 | 4 | sin evidencia | No |\n| UC-32 | aceptado | 5 | 3 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 2 | 2 | 3 | sin evidencia | No |\n| UC-33 | aceptado | 9 | 3 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 12 | 2 | 0 | 5 | sin evidencia | Sí |\n| UC-34 | aceptado | 7 | 2 | 0 | 0 | 0 | 0 | 9 | 0 | 0 | 9 | 1 | 2 | 4 | sin evidencia | No |\n| UC-35 | aceptado | 5 | 1 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 6 | 2 | 0 | 3 | sin evidencia | No |\n| UC-36 | aceptado | 7 | 2 | 0 | 0 | 0 | 0 | 9 | 0 | 0 | 9 | 3 | 0 | 4 | sin evidencia | No |\n| UC-37 | aceptado | 5 | 2 | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 7 | 1 | 0 | 3 | sin evidencia | No |\n| UC-38 | aceptado | 7 | 2 | 0 | 0 | 0 | 0 | 9 | 0 | 0 | 9 | 2 | 0 | 4 | sin evidencia | No |\n| UC-39 | aceptado | 8 | 4 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 12 | 0 | 1 | 4 | sin evidencia | No |\n| UC-40 | aceptado | 6 | 1 | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 7 | 1 | 1 | 3 | sin evidencia | No |\n| UC-41 | candidato | 4 | 2 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 2 | 2 | 3 | sin evidencia | No |\n| UC-42 | candidato | 2 | 1 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 2 | sin evidencia | No |\n| UC-43 | candidato | 2 | 1 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 1 | sin evidencia | No |\n| **Total** | **41** | **310** | **86** | **72** | **2** | **2** | **2** | **318** | **0** | **4** | **72** | — | — | **137** | **10 con prueba** | **19 de 41** |",
+ "pending": [
+  [
+   "BR-01",
+   "BR-02",
+   "BR-03",
+   "BR-04",
+   "BR-05",
+   "BR-06",
+   "BR-07",
+   "BR-08",
+   "BR-09",
+   "BR-10",
+   "BR-11",
+   "BR-12",
+   "BR-23",
+   "BR-24",
+   "BR-25",
+   "BR-26",
+   "BR-27",
+   "BR-28",
+   "BR-29",
+   "BR-30",
+   "BR-31",
+   "BR-32",
+   "BR-33",
+   "BR-34",
+   "BR-35",
+   "BR-36",
+   "BR-37",
+   "BR-38",
+   "BR-39",
+   "BR-40",
+   "BR-41",
+   "BR-42",
+   "BR-43",
+   "BR-44",
+   "BR-45",
+   "BR-46",
+   "BR-47",
+   "BR-48",
+   "BR-49",
+   "BR-50",
+   "BR-51",
+   "BR-52",
+   "BR-53",
+   "BR-54",
+   "BR-55"
+  ],
+  [
+   "SUP-C06",
+   "SUP-C08",
+   "SUP-C09",
+   "SUP-C10",
+   "SUP-C11",
+   "SUP-C12",
+   "SUP-C13",
+   "SUP-D01",
+   "SUP-D02",
+   "SUP-D03",
+   "SUP-I01",
+   "SUP-I02",
+   "SUP-I03",
+   "SUP-I04",
+   "SUP-I05",
+   "SUP-I06",
+   "SUP-M01",
+   "SUP-O03",
+   "SUP-P04",
+   "SUP-P05",
+   "SUP-P06",
+   "SUP-P07",
+   "SUP-P08",
+   "SUP-P09",
+   "SUP-P10",
+   "SUP-R06",
+   "SUP-R07",
+   "SUP-R08",
+   "SUP-R09",
+   "SUP-R10",
+   "SUP-R11",
+   "SUP-R12",
+   "SUP-S06",
+   "SUP-SEC01",
+   "SUP-SEC02",
+   "SUP-SEC03",
+   "SUP-SEC04",
+   "SUP-SEC05",
+   "SUP-SEC07",
+   "SUP-U04",
+   "SUP-U05",
+   "SUP-U06",
+   "SUP-V01",
+   "SUP-V02",
+   "SUP-V03"
+  ]
+ ],
+ "planning_context": [
+  [
+   "H1",
+   "H2",
+   "H3",
+   "H4",
+   "H5",
+   "H6",
+   "H7",
+   "H8",
+   "H9"
+  ],
+  [
+   "D-25",
+   "D-26",
+   "D-27",
+   "D-28"
+  ]
+ ],
+ "realization": [
+  [
+   "UC-01",
+   "Verificar dependencias y capacidades",
+   "diagnostics, ffmpeg_discovery, media_extraction",
+   "Capacidades (§8.7)",
+   "Instalación y dependencias",
+   "Ninguna",
+   "tests/diagnostics más capacidades",
+   "U6, U8, U12",
+   "Definido"
+  ],
+  [
+   "UC-02",
+   "Validar y persistir la petición",
+   "job_queue.EnqueueMedia, JobStore",
+   "Identidad de la petición (§6.2), perfiles (§6.4), vista (§5.2)",
+   "Ninguno",
+   "Jobs",
+   "tests/job_queue más identidad compartida",
+   "U6, U9, U12",
+   "Definido"
+  ],
+  [
+   "UC-03",
+   "Descargar, procesar, publicar, completar",
+   "RunQueue, WorkerPool, MediaSource, OutputClaims, applier",
+   "N outputs (§6.1), progreso (§5.4), errores (§5.5), reintentos (D-3)",
+   "Ejecución, multimedia, almacenamiento",
+   "Jobs, outputs, reclamaciones",
+   "tests/media_extraction, tests/workers; pruebas windows",
+   "U1, U3, U7, U8, U9",
+   "Definido"
+  ],
+  [
+   "UC-04",
+   "Expandir sin descargar",
+   "yt_dlp_expansion, applier",
+   "Ritmo (D-3)",
+   "Runtime de JavaScript",
+   "Hijos",
+   "tests/media_extraction",
+   "U7, U12",
+   "Realizado"
+  ],
+  [
+   "UC-05",
+   "Cancelar cooperativa y forzadamente",
+   "CancelJob, bandeja, ProcessTreeTerminator",
+   "Código de error (§5.5)",
+   "Terminación",
+   "Bandeja",
+   "tests/job_queue, tests/workers; windows",
+   "U2",
+   "Realizado"
+  ],
+  [
+   "UC-06",
+   "Recuperar local primero",
+   "RecoverInterruptedJobs, OutputClaims",
+   "Evidencia por output (D-9), sesión (§4.2)",
+   "Almacenamiento",
+   "Jobs, reclamaciones",
+   "Criterio de regresión de R-25",
+   "U5, U7",
+   "Definido"
+  ],
+  [
+   "UC-07",
+   "Reintentar",
+   "RetryJob",
+   "Código de error",
+   "Ninguno",
+   "Jobs",
+   "tests/job_queue",
+   "U5",
+   "Realizado"
+  ],
+  [
+   "UC-08",
+   "Listar",
+   "ListJobs",
+   "Vista pública (§5.2)",
+   "Ninguno",
+   "Lectura",
+   "Pruebas de vistas",
+   "U4, U7",
+   "Definido"
+  ],
+  [
+   "UC-09",
+   "Ver un job",
+   "ShowJob",
+   "Vista pública, errores (§5.5)",
+   "Ninguno",
+   "Lectura",
+   "Pruebas de vistas",
+   "U3, U4, U7",
+   "Definido"
+  ],
+  [
+   "UC-10",
+   "Purgar registros y parciales",
+   "PurgeFinishedJobs, remove_partial_directory",
+   "Evidencia por operación (análisis §13.12)",
+   "Almacenamiento",
+   "Jobs",
+   "tests/job_queue",
+   "U5, U11",
+   "Realizado"
+  ],
+  [
+   "UC-11",
+   "Aplazar ante el sitio o la red",
+   "RunQueue (sin admisión)",
+   "Admisión (D-2), restricciones temporales (D-4)",
+   "Red (tipo de red en móvil)",
+   "Condición del job",
+   "Pruebas de admisión",
+   "U7, U8",
+   "Definido"
+  ],
+  [
+   "UC-14",
+   "Pausar, continuar, detener",
+   "Bandeja, interrupción",
+   "Intención persistida (BR-42)",
+   "Ciclo de vida (§8.4)",
+   "Bandeja",
+   "Pruebas de la bandeja",
+   "U7",
+   "Definido"
+  ],
+  [
+   "UC-15",
+   "Consultar antes de encolar",
+   "MediaSource (extracción)",
+   "Operación y vista (§5.1)",
+   "Runtime de JavaScript",
+   "Ninguna",
+   "Servidor local",
+   "U12",
+   "Definido"
+  ],
+  [
+   "UC-16",
+   "Preparar un informe enmascarado",
+   "diagnostics, log",
+   "Enmascarado en el origen (SUP-SEC01)",
+   "Compartir el archivo",
+   "Ninguna",
+   "Valores trampa (R-27)",
+   "U12",
+   "Definido"
+  ],
+  [
+   "UC-17",
+   "Preservar ante fallos de almacenamiento",
+   "failure_classifier",
+   "Cadena de causas (BR-25), admisión por recurso",
+   "Almacenamiento (§8.8)",
+   "Condición del job",
+   "Criterio de regresión de R-28",
+   "U8",
+   "Definido"
+  ],
+  [
+   "UC-18",
+   "Administrar perfiles de descarga",
+   "configuration (sin perfiles)",
+   "Identidad de perfiles (§6.4)",
+   "Ninguno",
+   "Perfiles",
+   "Pruebas compartidas de perfiles",
+   "U6, U11",
+   "Definido"
+  ],
+  [
+   "UC-19",
+   "Administrar perfiles de acceso",
+   "—",
+   "Almacén de secretos (§8.9), clase de contexto de acceso (§6.2)",
+   "Credenciales",
+   "Perfiles y secretos",
+   "Valores trampa; windows (ACL)",
+   "U6",
+   "Condicionado"
+  ],
+  [
+   "UC-20",
+   "Administrar la configuración",
+   "configuration",
+   "Clases y precedencia (análisis §13.17)",
+   "Ubicación (A-8)",
+   "Archivo",
+   "tests/configuration",
+   "U6, U11",
+   "Definido"
+  ],
+  [
+   "UC-21",
+   "Programar",
+   "—",
+   "Programación y lanzador (§8.5)",
+   "Programación",
+   "Programación",
+   "Pruebas de ventanas; windows (lanzador)",
+   "U10",
+   "Condicionado"
+  ],
+  [
+   "UC-22",
+   "Exportar e importar",
+   "—",
+   "Intercambio versionado (§6.5)",
+   "Selector de archivos",
+   "Ninguna nueva",
+   "Ida y vuelta entre instalaciones con rutas distintas (AAC-04)",
+   "U11",
+   "Definido"
+  ],
+  [
+   "UC-23",
+   "Respaldar y restaurar",
+   "JobStore, owner token",
+   "Copia coherente y reconciliación (§6.5)",
+   "Ubicación",
+   "Copia",
+   "Experimento E2 convertido en prueba; reconciliación",
+   "U11",
+   "Definido"
+  ],
+  [
+   "UC-24",
+   "Información complementaria",
+   "MediaSource",
+   "N outputs con sidecars (§6.1, R-30)",
+   "Multimedia",
+   "Outputs",
+   "Servidor local",
+   "U9",
+   "Definido"
+  ],
+  [
+   "UC-25",
+   "Administrar los outputs",
+   "output_path",
+   "Referencia de almacenamiento y autorización (§6.1, BR-17, BR-31)",
+   "Almacenamiento",
+   "Outputs",
+   "Pruebas compartidas de propiedad",
+   "U5",
+   "Definido"
+  ],
+  [
+   "UC-26",
+   "Verificar los outputs",
+   "ffmpeg_discovery",
+   "Verificación con ffprobe (§10.4)",
+   "Multimedia",
+   "Evidencia",
+   "ffprobe con archivos de prueba",
+   "U5",
+   "Condicionado"
+  ],
+  [
+   "UC-27",
+   "Administrar las dependencias",
+   "diagnostics",
+   "Procedimiento cualificado (D-8), capacidades",
+   "Distribución (§7.2)",
+   "Ninguna",
+   "Entorno aislado",
+   "U12",
+   "Condicionado"
+  ],
+  [
+   "UC-28",
+   "Recibir avisos",
+   "—",
+   "Canal de observación (§5.3), entrega (§8.6)",
+   "Avisos",
+   "Preferencias",
+   "Pruebas del canal; entrega sin permiso",
+   "U10",
+   "Definido"
+  ],
+  [
+   "UC-29",
+   "Modificar la petición de jobs no terminados",
+   "queue_store, run_queue",
+   "Comando modify con resultado por job; suceso de modificación; recálculo de identidad (§17.2); compatibilidad de parciales y reclamaciones (BR-47)",
+   "No",
+   "Sucesos del job",
+   "Pruebas de identidad conservada, duplicado, parciales incompatibles y carrera con el envío",
+   "U13",
+   "Definido"
+  ],
+  [
+   "UC-30",
+   "Registrar fuentes y su contenido conocido",
+   "—",
+   "Consultas y comandos de suscripción; documento de intercambio versionado",
+   "No",
+   "Suscripciones y contenido conocido (nuevas, sin esquema)",
+   "Pruebas con fuentes simuladas",
+   "U14",
+   "Definido"
+  ],
+  [
+   "UC-31",
+   "Descubrir contenido nuevo y crear jobs con procedencia",
+   "media_extraction (listado sin descarga)",
+   "Procedencia en la creación de jobs; suceso de consulta",
+   "Programación (como UC-21)",
+   "Contenido conocido, consultas",
+   "Consultas sucesivas con fuente simulada",
+   "U14",
+   "Definido"
+  ],
+  [
+   "UC-32",
+   "Comprobar y aplicar versiones del producto por canal",
+   "diagnostics",
+   "Identidad del canal de la instalación; consulta de versión",
+   "Canal de distribución",
+   "Ninguna nueva (migraciones existentes)",
+   "Canal simulado; migración desde la versión anterior",
+   "U16",
+   "Definido"
+  ],
+  [
+   "UC-33",
+   "Transcribir un medio",
+   "—",
+   "Operación de procesamiento con resultado derivado (§18.2); motor aislado (§18.4)",
+   "Inferencia",
+   "Resultados derivados, etapas",
+   "Motor simulado sin modelos",
+   "H5",
+   "Condicionado"
+  ],
+  [
+   "UC-34",
+   "Traducir una transcripción",
+   "—",
+   "Resultado derivado de otro; proveedor remoto con secreto (§18.8)",
+   "Inferencia, red",
+   "Resultados derivados",
+   "Motor y proveedor simulados",
+   "H6",
+   "Condicionado"
+  ],
+  [
+   "UC-35",
+   "Resumir el contenido",
+   "—",
+   "Etapa previa de transcripción; modelo de lenguaje",
+   "Inferencia",
+   "Resultados derivados",
+   "Modelo simulado",
+   "H6",
+   "Condicionado"
+  ],
+  [
+   "UC-36",
+   "Generar subtítulos",
+   "output_claims",
+   "Output con reclamación (ADR-0033) desde un resultado derivado",
+   "Almacenamiento",
+   "Outputs",
+   "Validación de formato",
+   "H5",
+   "Definido"
+  ],
+  [
+   "UC-37",
+   "Generar voz",
+   "—",
+   "Síntesis por fragmentos con recuperación por fragmento (§18.3)",
+   "Inferencia, GPU",
+   "Resultados derivados, etapas",
+   "Motor simulado",
+   "H6",
+   "Condicionado"
+  ],
+  [
+   "UC-38",
+   "Doblar un medio",
+   "output_claims",
+   "Composición de etapas con identidad por etapa (§18.3); varios outputs (D-15)",
+   "Inferencia, multimedia",
+   "Etapas, outputs",
+   "Canalización simulada con cierre a mitad",
+   "H6",
+   "Condicionado"
+  ],
+  [
+   "UC-39",
+   "Administrar modelos",
+   "partial_files (reutilizable)",
+   "Descarga reanudable y verificada de modelos con los mecanismos de descarga e integridad (§18.6)",
+   "Almacenamiento, red",
+   "Modelos instalados",
+   "Descarga simulada con cortes",
+   "H5",
+   "Condicionado"
+  ],
+  [
+   "UC-40",
+   "Administrar colecciones",
+   "—",
+   "Referencias ordenadas a outputs registrados",
+   "No",
+   "Colecciones",
+   "Ciclo de vida con outputs que desaparecen",
+   "H7",
+   "Definido"
+  ],
+  [
+   "UC-41",
+   "Adquirir acceso a la aplicación",
+   "—",
+   "Contrato de acceso compartido y adaptadores de canal (§18.7, BR-54)",
+   "Canal de distribución",
+   "Estado de acceso (fuera de los componentes multimedia)",
+   "Adaptador de canal simulado",
+   "H9",
+   "Candidato"
+  ],
+  [
+   "UC-42",
+   "Administrar proyectos de procesamiento",
+   "—",
+   "Entidad persistente con borradores y referencias, distinta del job (§18.2)",
+   "No",
+   "Proyectos",
+   "Borradores y eliminación",
+   "H6",
+   "Candidato"
+  ],
+  [
+   "UC-43",
+   "Administrar voces",
+   "—",
+   "Entidad referenciada por UC-37 y UC-38",
+   "Inferencia",
+   "Voces",
+   "Motor simulado",
+   "H6",
+   "Candidato"
+  ]
+ ],
+ "steps": 213,
+ "tmatrix": "| UC | Definición | BReq | Procesos | Capacidades | Alternativos | Excepciones | FR | Criterios | Flujo básico | Verificación |\n|---|---|---|---|---|---|---|---|---|---|---|\n| UC-01 | aceptado | BReq-03 | P4 | C11, C13 | 11 | 0 | 5 | 3 | implementado | prueba en desarrollo |\n| UC-02 | aceptado | BReq-02 | P1 | C01, C02 | 18 | 1 | 4 | 3 | implementado | prueba en desarrollo |\n| UC-03 | aceptado | BReq-02 | P1 | C01, C02 | 19 | 2 | 11 | 4 | implementado | prueba en desarrollo |\n| UC-04 | aceptado | BReq-02 | P1 | C01 | 8 | 0 | 5 | 3 | implementado | prueba en desarrollo |\n| UC-05 | aceptado | BReq-02 | P2 | C03 | 10 | 3 | 3 | 4 | implementado | prueba en desarrollo |\n| UC-06 | aceptado | BReq-01 | P3 | C05 | 12 | 0 | 4 | 4 | implementado | prueba en desarrollo |\n| UC-07 | aceptado | BReq-02 | P2 | C03 | 8 | 3 | 2 | 3 | implementado | prueba en desarrollo |\n| UC-08 | aceptado | BReq-02 | P2 | C03 | 6 | 3 | 2 | 2 | implementado | prueba en desarrollo |\n| UC-09 | aceptado | BReq-02 | P2 | C03 | 6 | 2 | 2 | 2 | implementado | prueba en desarrollo |\n| UC-10 | aceptado | BReq-02 | P2 | C03 | 7 | 2 | 5 | 3 | implementado | prueba en desarrollo |\n| UC-11 | aceptado | BReq-01 | P3 | C07 | 9 | 4 | 4 | 5 | pendiente | sin evidencia |\n| UC-14 | aceptado | BReq-02 | P2 | C07 | 9 | 2 | 2 | 4 | pendiente | sin evidencia |\n| UC-15 | aceptado | BReq-02 | P1 | C01 | 6 | 3 | 4 | 3 | pendiente | sin evidencia |\n| UC-16 | aceptado | BReq-03 | P4 | C11 | 2 | 1 | 4 | 3 | pendiente | sin evidencia |\n| UC-17 | aceptado | BReq-01 | P3 | C07 | 10 | 2 | 1 | 5 | pendiente | sin evidencia |\n| UC-18 | aceptado | BReq-03 | P4 | C06 | 10 | 3 | 2 | 3 | pendiente | sin evidencia |\n| UC-19 | aceptado | BReq-07 | P4 | C08 | 11 | 3 | 4 | 4 | pendiente | sin evidencia |\n| UC-20 | aceptado | BReq-03, BReq-07 | P4 | C06, C12 | 10 | 2 | 2 | 3 | pendiente | sin evidencia |\n| UC-21 | aceptado | BReq-02 | P2 | C07 | 10 | 2 | 1 | 3 | pendiente | sin evidencia |\n| UC-22 | aceptado | BReq-01 | P3 | C12 | 6 | 3 | 5 | 4 | pendiente | sin evidencia |\n| UC-23 | aceptado | BReq-01 | P3 | C05, C12 | 3 | 3 | 2 | 3 | pendiente | sin evidencia |\n| UC-24 | aceptado | BReq-02 | P1 | C02 | 8 | 2 | 3 | 3 | pendiente | sin evidencia |\n| UC-25 | aceptado | BReq-02 | P1 | C04 | 10 | 4 | 2 | 3 | pendiente | sin evidencia |\n| UC-26 | aceptado | BReq-01 | P1 | C05 | 4 | 2 | 2 | 3 | pendiente | sin evidencia |\n| UC-27 | aceptado | BReq-03 | P4 | C13 | 5 | 2 | 1 | 3 | pendiente | sin evidencia |\n| UC-28 | aceptado | BReq-02 | P2 | C07 | 4 | 1 | 2 | 2 | pendiente | sin evidencia |\n| UC-29 | aceptado | BReq-02 | P2 | C14 | 6 | 2 | 4 | 5 | pendiente | sin evidencia |\n| UC-30 | aceptado | BReq-02 | P2 | C14 | 8 | 3 | 3 | 4 | pendiente | sin evidencia |\n| UC-31 | aceptado | BReq-02 | P2 | C14 | 7 | 2 | 5 | 4 | pendiente | sin evidencia |\n| UC-32 | aceptado | BReq-03 | P4 | C15 | 5 | 3 | 2 | 3 | pendiente | sin evidencia |\n| UC-33 | aceptado | BReq-06 | P5 | C16 | 9 | 3 | 5 | 5 | pendiente | sin evidencia |\n| UC-34 | aceptado | BReq-06 | P5 | C16 | 7 | 2 | 4 | 4 | pendiente | sin evidencia |\n| UC-35 | aceptado | BReq-06 | P5 | C16 | 5 | 1 | 4 | 3 | pendiente | sin evidencia |\n| UC-36 | aceptado | BReq-06 | P5 | C16 | 7 | 2 | 4 | 4 | pendiente | sin evidencia |\n| UC-37 | aceptado | BReq-06 | P5 | C16 | 5 | 2 | 4 | 3 | pendiente | sin evidencia |\n| UC-38 | aceptado | BReq-06 | P5 | C16 | 7 | 2 | 5 | 4 | pendiente | sin evidencia |\n| UC-39 | aceptado | BReq-06 | P5 | C16 | 8 | 4 | 4 | 4 | pendiente | sin evidencia |\n| UC-40 | aceptado | BReq-06 | P5 | C17 | 6 | 1 | 1 | 3 | pendiente | sin evidencia |\n| UC-41 | candidato | BReq-05 | P6 | C18 | 4 | 2 | 2 | 3 | pendiente | sin evidencia |\n| UC-42 | candidato | BReq-06 | P5 | C16 | 2 | 1 | 1 | 2 | pendiente | sin evidencia |\n| UC-43 | candidato | BReq-06 | P5 | C16 | 2 | 1 | 1 | 1 | pendiente | sin evidencia |",
+ "trace": [
+  [
+   "UC-01",
+   [
+    "BReq-03"
+   ],
+   [
+    "P4"
+   ],
+   [
+    "C11",
+    "C13"
+   ]
+  ],
+  [
+   "UC-02",
+   [
+    "BReq-02"
+   ],
+   [
+    "P1"
+   ],
+   [
+    "C01",
+    "C02"
+   ]
+  ],
+  [
+   "UC-03",
+   [
+    "BReq-02"
+   ],
+   [
+    "P1"
+   ],
+   [
+    "C01",
+    "C02"
+   ]
+  ],
+  [
+   "UC-04",
+   [
+    "BReq-02"
+   ],
+   [
+    "P1"
+   ],
+   [
+    "C01"
+   ]
+  ],
+  [
+   "UC-05",
+   [
+    "BReq-02"
+   ],
+   [
+    "P2"
+   ],
+   [
+    "C03"
+   ]
+  ],
+  [
+   "UC-06",
+   [
+    "BReq-01"
+   ],
+   [
+    "P3"
+   ],
+   [
+    "C05"
+   ]
+  ],
+  [
+   "UC-07",
+   [
+    "BReq-02"
+   ],
+   [
+    "P2"
+   ],
+   [
+    "C03"
+   ]
+  ],
+  [
+   "UC-08",
+   [
+    "BReq-02"
+   ],
+   [
+    "P2"
+   ],
+   [
+    "C03"
+   ]
+  ],
+  [
+   "UC-09",
+   [
+    "BReq-02"
+   ],
+   [
+    "P2"
+   ],
+   [
+    "C03"
+   ]
+  ],
+  [
+   "UC-10",
+   [
+    "BReq-02"
+   ],
+   [
+    "P2"
+   ],
+   [
+    "C03"
+   ]
+  ],
+  [
+   "UC-11",
+   [
+    "BReq-01"
+   ],
+   [
+    "P3"
+   ],
+   [
+    "C07"
+   ]
+  ],
+  [
+   "UC-14",
+   [
+    "BReq-02"
+   ],
+   [
+    "P2"
+   ],
+   [
+    "C07"
+   ]
+  ],
+  [
+   "UC-15",
+   [
+    "BReq-02"
+   ],
+   [
+    "P1"
+   ],
+   [
+    "C01"
+   ]
+  ],
+  [
+   "UC-16",
+   [
+    "BReq-03"
+   ],
+   [
+    "P4"
+   ],
+   [
+    "C11"
+   ]
+  ],
+  [
+   "UC-17",
+   [
+    "BReq-01"
+   ],
+   [
+    "P3"
+   ],
+   [
+    "C07"
+   ]
+  ],
+  [
+   "UC-18",
+   [
+    "BReq-03"
+   ],
+   [
+    "P4"
+   ],
+   [
+    "C06"
+   ]
+  ],
+  [
+   "UC-19",
+   [
+    "BReq-07"
+   ],
+   [
+    "P4"
+   ],
+   [
+    "C08"
+   ]
+  ],
+  [
+   "UC-20",
+   [
+    "BReq-03",
+    "BReq-07"
+   ],
+   [
+    "P4"
+   ],
+   [
+    "C06",
+    "C12"
+   ]
+  ],
+  [
+   "UC-21",
+   [
+    "BReq-02"
+   ],
+   [
+    "P2"
+   ],
+   [
+    "C07"
+   ]
+  ],
+  [
+   "UC-22",
+   [
+    "BReq-01"
+   ],
+   [
+    "P3"
+   ],
+   [
+    "C12"
+   ]
+  ],
+  [
+   "UC-23",
+   [
+    "BReq-01"
+   ],
+   [
+    "P3"
+   ],
+   [
+    "C05",
+    "C12"
+   ]
+  ],
+  [
+   "UC-24",
+   [
+    "BReq-02"
+   ],
+   [
+    "P1"
+   ],
+   [
+    "C02"
+   ]
+  ],
+  [
+   "UC-25",
+   [
+    "BReq-02"
+   ],
+   [
+    "P1"
+   ],
+   [
+    "C04"
+   ]
+  ],
+  [
+   "UC-26",
+   [
+    "BReq-01"
+   ],
+   [
+    "P1"
+   ],
+   [
+    "C05"
+   ]
+  ],
+  [
+   "UC-27",
+   [
+    "BReq-03"
+   ],
+   [
+    "P4"
+   ],
+   [
+    "C13"
+   ]
+  ],
+  [
+   "UC-28",
+   [
+    "BReq-02"
+   ],
+   [
+    "P2"
+   ],
+   [
+    "C07"
+   ]
+  ],
+  [
+   "UC-29",
+   [
+    "BReq-02"
+   ],
+   [
+    "P2"
+   ],
+   [
+    "C14"
+   ]
+  ],
+  [
+   "UC-30",
+   [
+    "BReq-02"
+   ],
+   [
+    "P2"
+   ],
+   [
+    "C14"
+   ]
+  ],
+  [
+   "UC-31",
+   [
+    "BReq-02"
+   ],
+   [
+    "P2"
+   ],
+   [
+    "C14"
+   ]
+  ],
+  [
+   "UC-32",
+   [
+    "BReq-03"
+   ],
+   [
+    "P4"
+   ],
+   [
+    "C15"
+   ]
+  ],
+  [
+   "UC-33",
+   [
+    "BReq-06"
+   ],
+   [
+    "P5"
+   ],
+   [
+    "C16"
+   ]
+  ],
+  [
+   "UC-34",
+   [
+    "BReq-06"
+   ],
+   [
+    "P5"
+   ],
+   [
+    "C16"
+   ]
+  ],
+  [
+   "UC-35",
+   [
+    "BReq-06"
+   ],
+   [
+    "P5"
+   ],
+   [
+    "C16"
+   ]
+  ],
+  [
+   "UC-36",
+   [
+    "BReq-06"
+   ],
+   [
+    "P5"
+   ],
+   [
+    "C16"
+   ]
+  ],
+  [
+   "UC-37",
+   [
+    "BReq-06"
+   ],
+   [
+    "P5"
+   ],
+   [
+    "C16"
+   ]
+  ],
+  [
+   "UC-38",
+   [
+    "BReq-06"
+   ],
+   [
+    "P5"
+   ],
+   [
+    "C16"
+   ]
+  ],
+  [
+   "UC-39",
+   [
+    "BReq-06"
+   ],
+   [
+    "P5"
+   ],
+   [
+    "C16"
+   ]
+  ],
+  [
+   "UC-40",
+   [
+    "BReq-06"
+   ],
+   [
+    "P5"
+   ],
+   [
+    "C17"
+   ]
+  ],
+  [
+   "UC-41",
+   [
+    "BReq-05"
+   ],
+   [
+    "P6"
+   ],
+   [
+    "C18"
+   ]
+  ],
+  [
+   "UC-42",
+   [
+    "BReq-06"
+   ],
+   [
+    "P5"
+   ],
+   [
+    "C16"
+   ]
+  ],
+  [
+   "UC-43",
+   [
+    "BReq-06"
+   ],
+   [
+    "P5"
+   ],
+   [
+    "C16"
+   ]
+  ]
+ ],
+ "use_cases": [
+  {
+   "alternatives": 11,
+   "basic_pending": false,
+   "conditioned": 0,
+   "criteria": 3,
+   "definition": "aceptado",
+   "exceptions": 0,
+   "identifier": "UC-01",
+   "needs_windows": true,
+   "pending_flows": [
+    "A9",
+    "A10",
+    "A11"
+   ],
+   "problems": [],
+   "proposed": 0,
+   "proposed_flows": [],
+   "rules": 3,
+   "states": {
+    "ausente": 3,
+    "implementado": 8
+   },
+   "supplementary": 7,
+   "verification": "prueba en desarrollo"
+  },
+  {
+   "alternatives": 18,
+   "basic_pending": false,
+   "conditioned": 1,
+   "criteria": 3,
+   "definition": "aceptado",
+   "exceptions": 1,
+   "identifier": "UC-02",
+   "needs_windows": false,
+   "pending_flows": [
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9",
+    "A10",
+    "A11",
+    "A12",
+    "A13",
+    "A14",
+    "A15",
+    "A16",
+    "A17",
+    "A18",
+    "E1"
+   ],
+   "problems": [],
+   "proposed": 0,
+   "proposed_flows": [],
+   "rules": 8,
+   "states": {
+    "ausente": 15,
+    "implementado": 4
+   },
+   "supplementary": 3,
+   "verification": "prueba en desarrollo"
+  },
+  {
+   "alternatives": 19,
+   "basic_pending": false,
+   "conditioned": 1,
+   "criteria": 4,
+   "definition": "aceptado",
+   "exceptions": 2,
+   "identifier": "UC-03",
+   "needs_windows": true,
+   "pending_flows": [
+    "A1",
+    "A2",
+    "A11",
+    "A12",
+    "A13",
+    "A14",
+    "A15",
+    "A16",
+    "A17",
+    "A18",
+    "A19",
+    "E1"
+   ],
+   "problems": [],
+   "proposed": 0,
+   "proposed_flows": [],
+   "rules": 15,
+   "states": {
+    "ausente": 9,
+    "defecto": 1,
+    "divergente": 2,
+    "implementado": 9
+   },
+   "supplementary": 9,
+   "verification": "prueba en desarrollo"
+  },
+  {
+   "alternatives": 8,
+   "basic_pending": false,
+   "conditioned": 0,
+   "criteria": 3,
+   "definition": "aceptado",
+   "exceptions": 0,
+   "identifier": "UC-04",
+   "needs_windows": false,
+   "pending_flows": [
+    "A6",
+    "A8"
+   ],
+   "problems": [],
+   "proposed": 0,
+   "proposed_flows": [],
+   "rules": 2,
+   "states": {
+    "ausente": 1,
+    "implementado": 6,
+    "parcial": 1
+   },
+   "supplementary": 2,
+   "verification": "prueba en desarrollo"
+  },
+  {
+   "alternatives": 10,
+   "basic_pending": false,
+   "conditioned": 0,
+   "criteria": 4,
+   "definition": "aceptado",
+   "exceptions": 3,
+   "identifier": "UC-05",
+   "needs_windows": true,
+   "pending_flows": [
+    "A9",
+    "A10"
+   ],
+   "problems": [],
+   "proposed": 0,
+   "proposed_flows": [],
+   "rules": 2,
+   "states": {
+    "ausente": 2,
+    "implementado": 11
+   },
+   "supplementary": 2,
+   "verification": "prueba en desarrollo"
+  },
+  {
+   "alternatives": 12,
+   "basic_pending": false,
+   "conditioned": 0,
+   "criteria": 4,
+   "definition": "aceptado",
+   "exceptions": 0,
+   "identifier": "UC-06",
+   "needs_windows": true,
+   "pending_flows": [
+    "A4",
+    "A10",
+    "A11",
+    "A12"
+   ],
+   "problems": [],
+   "proposed": 0,
+   "proposed_flows": [],
+   "rules": 9,
+   "states": {
+    "ausente": 3,
+    "defecto": 1,
+    "implementado": 8
+   },
+   "supplementary": 3,
+   "verification": "prueba en desarrollo"
+  },
+  {
+   "alternatives": 8,
+   "basic_pending": false,
+   "conditioned": 0,
+   "criteria": 3,
+   "definition": "aceptado",
+   "exceptions": 3,
+   "identifier": "UC-07",
+   "needs_windows": true,
+   "pending_flows": [
+    "A8"
+   ],
+   "problems": [],
+   "proposed": 0,
+   "proposed_flows": [],
+   "rules": 4,
+   "states": {
+    "ausente": 1,
+    "implementado": 10
+   },
+   "supplementary": 2,
+   "verification": "prueba en desarrollo"
+  },
+  {
+   "alternatives": 6,
+   "basic_pending": false,
+   "conditioned": 0,
+   "criteria": 2,
+   "definition": "aceptado",
+   "exceptions": 3,
+   "identifier": "UC-08",
+   "needs_windows": true,
+   "pending_flows": [
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "problems": [],
+   "proposed": 0,
+   "proposed_flows": [],
+   "rules": 0,
+   "states": {
+    "ausente": 3,
+    "implementado": 6
+   },
+   "supplementary": 2,
+   "verification": "prueba en desarrollo"
+  },
+  {
+   "alternatives": 6,
+   "basic_pending": false,
+   "conditioned": 0,
+   "criteria": 2,
+   "definition": "aceptado",
+   "exceptions": 2,
+   "identifier": "UC-09",
+   "needs_windows": true,
+   "pending_flows": [
+    "A2",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "problems": [],
+   "proposed": 0,
+   "proposed_flows": [],
+   "rules": 1,
+   "states": {
+    "ausente": 3,
+    "implementado": 4,
+    "parcial": 1
+   },
+   "supplementary": 3,
+   "verification": "prueba en desarrollo"
+  },
+  {
+   "alternatives": 7,
+   "basic_pending": false,
+   "conditioned": 0,
+   "criteria": 3,
+   "definition": "aceptado",
+   "exceptions": 2,
+   "identifier": "UC-10",
+   "needs_windows": true,
+   "pending_flows": [
+    "A5",
+    "A6",
+    "A7"
+   ],
+   "problems": [],
+   "proposed": 0,
+   "proposed_flows": [],
+   "rules": 2,
+   "states": {
+    "ausente": 3,
+    "implementado": 6
+   },
+   "supplementary": 1,
+   "verification": "prueba en desarrollo"
+  },
+  {
+   "alternatives": 9,
+   "basic_pending": true,
+   "conditioned": 0,
+   "criteria": 5,
+   "definition": "aceptado",
+   "exceptions": 4,
+   "identifier": "UC-11",
+   "needs_windows": true,
+   "pending_flows": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9",
+    "E1",
+    "E2",
+    "E3",
+    "E4"
+   ],
+   "problems": [],
+   "proposed": 0,
+   "proposed_flows": [],
+   "rules": 10,
+   "states": {
+    "ausente": 13
+   },
+   "supplementary": 7,
+   "verification": "sin evidencia"
+  },
+  {
+   "alternatives": 9,
+   "basic_pending": true,
+   "conditioned": 0,
+   "criteria": 4,
+   "definition": "aceptado",
+   "exceptions": 2,
+   "identifier": "UC-14",
+   "needs_windows": true,
+   "pending_flows": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9",
+    "E1",
+    "E2"
+   ],
+   "problems": [],
+   "proposed": 0,
+   "proposed_flows": [],
+   "rules": 3,
+   "states": {
+    "ausente": 11
+   },
+   "supplementary": 2,
+   "verification": "sin evidencia"
+  },
+  {
+   "alternatives": 6,
+   "basic_pending": true,
+   "conditioned": 0,
+   "criteria": 3,
+   "definition": "aceptado",
+   "exceptions": 3,
+   "identifier": "UC-15",
+   "needs_windows": true,
+   "pending_flows": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "problems": [],
+   "proposed": 0,
+   "proposed_flows": [],
+   "rules": 3,
+   "states": {
+    "ausente": 9
+   },
+   "supplementary": 3,
+   "verification": "sin evidencia"
+  },
+  {
+   "alternatives": 2,
+   "basic_pending": true,
+   "conditioned": 0,
+   "criteria": 3,
+   "definition": "aceptado",
+   "exceptions": 1,
+   "identifier": "UC-16",
+   "needs_windows": false,
+   "pending_flows": [
+    "A1",
+    "A2",
+    "E1"
+   ],
+   "problems": [],
+   "proposed": 0,
+   "proposed_flows": [],
+   "rules": 0,
+   "states": {
+    "ausente": 3
+   },
+   "supplementary": 3,
+   "verification": "sin evidencia"
+  },
+  {
+   "alternatives": 10,
+   "basic_pending": true,
+   "conditioned": 0,
+   "criteria": 5,
+   "definition": "aceptado",
+   "exceptions": 2,
+   "identifier": "UC-17",
+   "needs_windows": true,
+   "pending_flows": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9",
+    "A10",
+    "E1",
+    "E2"
+   ],
+   "problems": [],
+   "proposed": 0,
+   "proposed_flows": [],
+   "rules": 8,
+   "states": {
+    "ausente": 12
+   },
+   "supplementary": 4,
+   "verification": "sin evidencia"
+  },
+  {
+   "alternatives": 10,
+   "basic_pending": true,
+   "conditioned": 0,
+   "criteria": 3,
+   "definition": "aceptado",
+   "exceptions": 3,
+   "identifier": "UC-18",
+   "needs_windows": false,
+   "pending_flows": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9",
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "problems": [],
+   "proposed": 1,
+   "proposed_flows": [
+    "A10"
+   ],
+   "rules": 2,
+   "states": {
+    "ausente": 13
+   },
+   "supplementary": 2,
+   "verification": "sin evidencia"
+  },
+  {
+   "alternatives": 11,
+   "basic_pending": true,
+   "conditioned": 1,
+   "criteria": 4,
+   "definition": "aceptado",
+   "exceptions": 3,
+   "identifier": "UC-19",
+   "needs_windows": true,
+   "pending_flows": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9",
+    "A10",
+    "A11",
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "problems": [],
+   "proposed": 0,
+   "proposed_flows": [],
+   "rules": 3,
+   "states": {
+    "ausente": 14
+   },
+   "supplementary": 3,
+   "verification": "sin evidencia"
+  },
+  {
+   "alternatives": 10,
+   "basic_pending": true,
+   "conditioned": 0,
+   "criteria": 3,
+   "definition": "aceptado",
+   "exceptions": 2,
+   "identifier": "UC-20",
+   "needs_windows": false,
+   "pending_flows": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9",
+    "A10",
+    "E1",
+    "E2"
+   ],
+   "problems": [],
+   "proposed": 0,
+   "proposed_flows": [],
+   "rules": 4,
+   "states": {
+    "ausente": 12
+   },
+   "supplementary": 6,
+   "verification": "sin evidencia"
+  },
+  {
+   "alternatives": 10,
+   "basic_pending": true,
+   "conditioned": 0,
+   "criteria": 3,
+   "definition": "aceptado",
+   "exceptions": 2,
+   "identifier": "UC-21",
+   "needs_windows": true,
+   "pending_flows": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9",
+    "A10",
+    "E1",
+    "E2"
+   ],
+   "problems": [],
+   "proposed": 0,
+   "proposed_flows": [],
+   "rules": 3,
+   "states": {
+    "ausente": 12
+   },
+   "supplementary": 2,
+   "verification": "sin evidencia"
+  },
+  {
+   "alternatives": 6,
+   "basic_pending": true,
+   "conditioned": 0,
+   "criteria": 4,
+   "definition": "aceptado",
+   "exceptions": 3,
+   "identifier": "UC-22",
+   "needs_windows": false,
+   "pending_flows": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "problems": [],
+   "proposed": 0,
+   "proposed_flows": [],
+   "rules": 4,
+   "states": {
+    "ausente": 9
+   },
+   "supplementary": 2,
+   "verification": "sin evidencia"
+  },
+  {
+   "alternatives": 3,
+   "basic_pending": true,
+   "conditioned": 0,
+   "criteria": 3,
+   "definition": "aceptado",
+   "exceptions": 3,
+   "identifier": "UC-23",
+   "needs_windows": false,
+   "pending_flows": [
+    "A1",
+    "A2",
+    "A3",
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "problems": [],
+   "proposed": 0,
+   "proposed_flows": [],
+   "rules": 4,
+   "states": {
+    "ausente": 6
+   },
+   "supplementary": 2,
+   "verification": "sin evidencia"
+  },
+  {
+   "alternatives": 8,
+   "basic_pending": true,
+   "conditioned": 0,
+   "criteria": 3,
+   "definition": "aceptado",
+   "exceptions": 2,
+   "identifier": "UC-24",
+   "needs_windows": true,
+   "pending_flows": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "E1",
+    "E2"
+   ],
+   "problems": [],
+   "proposed": 0,
+   "proposed_flows": [],
+   "rules": 5,
+   "states": {
+    "ausente": 10
+   },
+   "supplementary": 3,
+   "verification": "sin evidencia"
+  },
+  {
+   "alternatives": 10,
+   "basic_pending": true,
+   "conditioned": 0,
+   "criteria": 3,
+   "definition": "aceptado",
+   "exceptions": 4,
+   "identifier": "UC-25",
+   "needs_windows": true,
+   "pending_flows": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9",
+    "A10",
+    "E1",
+    "E2",
+    "E3",
+    "E4"
+   ],
+   "problems": [],
+   "proposed": 0,
+   "proposed_flows": [],
+   "rules": 5,
+   "states": {
+    "ausente": 14
+   },
+   "supplementary": 2,
+   "verification": "sin evidencia"
+  },
+  {
+   "alternatives": 4,
+   "basic_pending": true,
+   "conditioned": 0,
+   "criteria": 3,
+   "definition": "aceptado",
+   "exceptions": 2,
+   "identifier": "UC-26",
+   "needs_windows": true,
+   "pending_flows": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "E1",
+    "E2"
+   ],
+   "problems": [],
+   "proposed": 0,
+   "proposed_flows": [],
+   "rules": 5,
+   "states": {
+    "ausente": 6
+   },
+   "supplementary": 2,
+   "verification": "sin evidencia"
+  },
+  {
+   "alternatives": 5,
+   "basic_pending": true,
+   "conditioned": 1,
+   "criteria": 3,
+   "definition": "aceptado",
+   "exceptions": 2,
+   "identifier": "UC-27",
+   "needs_windows": false,
+   "pending_flows": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "E1",
+    "E2"
+   ],
+   "problems": [],
+   "proposed": 0,
+   "proposed_flows": [],
+   "rules": 0,
+   "states": {
+    "ausente": 7
+   },
+   "supplementary": 3,
+   "verification": "sin evidencia"
+  },
+  {
+   "alternatives": 4,
+   "basic_pending": true,
+   "conditioned": 0,
+   "criteria": 2,
+   "definition": "aceptado",
+   "exceptions": 1,
+   "identifier": "UC-28",
+   "needs_windows": true,
+   "pending_flows": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "E1"
+   ],
+   "problems": [],
+   "proposed": 0,
+   "proposed_flows": [],
+   "rules": 2,
+   "states": {
+    "ausente": 5
+   },
+   "supplementary": 3,
+   "verification": "sin evidencia"
+  },
+  {
+   "alternatives": 6,
+   "basic_pending": true,
+   "conditioned": 0,
+   "criteria": 5,
+   "definition": "aceptado",
+   "exceptions": 2,
+   "identifier": "UC-29",
+   "needs_windows": false,
+   "pending_flows": [
+    "A1",
+    "A2",
+    "A3",
+    "A5",
+    "A6",
+    "A4",
+    "E1",
+    "E2"
+   ],
+   "problems": [],
+   "proposed": 0,
+   "proposed_flows": [],
+   "rules": 5,
+   "states": {
+    "ausente": 8
+   },
+   "supplementary": 0,
+   "verification": "sin evidencia"
+  },
+  {
+   "alternatives": 8,
+   "basic_pending": true,
+   "conditioned": 0,
+   "criteria": 4,
+   "definition": "aceptado",
+   "exceptions": 3,
+   "identifier": "UC-30",
+   "needs_windows": false,
+   "pending_flows": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "problems": [],
+   "proposed": 0,
+   "proposed_flows": [],
+   "rules": 1,
+   "states": {
+    "ausente": 11
+   },
+   "supplementary": 0,
+   "verification": "sin evidencia"
+  },
+  {
+   "alternatives": 7,
+   "basic_pending": true,
+   "conditioned": 0,
+   "criteria": 4,
+   "definition": "aceptado",
+   "exceptions": 2,
+   "identifier": "UC-31",
+   "needs_windows": false,
+   "pending_flows": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "E1",
+    "E2"
+   ],
+   "problems": [],
+   "proposed": 0,
+   "proposed_flows": [],
+   "rules": 3,
+   "states": {
+    "ausente": 9
+   },
+   "supplementary": 0,
+   "verification": "sin evidencia"
+  },
+  {
+   "alternatives": 5,
+   "basic_pending": true,
+   "conditioned": 0,
+   "criteria": 3,
+   "definition": "aceptado",
+   "exceptions": 3,
+   "identifier": "UC-32",
+   "needs_windows": false,
+   "pending_flows": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "problems": [],
+   "proposed": 0,
+   "proposed_flows": [],
+   "rules": 2,
+   "states": {
+    "ausente": 8
+   },
+   "supplementary": 2,
+   "verification": "sin evidencia"
+  },
+  {
+   "alternatives": 9,
+   "basic_pending": true,
+   "conditioned": 0,
+   "criteria": 5,
+   "definition": "aceptado",
+   "exceptions": 3,
+   "identifier": "UC-33",
+   "needs_windows": true,
+   "pending_flows": [],
+   "problems": [],
+   "proposed": 12,
+   "proposed_flows": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9",
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rules": 2,
+   "states": {
+    "ausente": 12
+   },
+   "supplementary": 0,
+   "verification": "sin evidencia"
+  },
+  {
+   "alternatives": 7,
+   "basic_pending": true,
+   "conditioned": 0,
+   "criteria": 4,
+   "definition": "aceptado",
+   "exceptions": 2,
+   "identifier": "UC-34",
+   "needs_windows": false,
+   "pending_flows": [],
+   "problems": [],
+   "proposed": 9,
+   "proposed_flows": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "E1",
+    "E2"
+   ],
+   "rules": 1,
+   "states": {
+    "ausente": 9
+   },
+   "supplementary": 2,
+   "verification": "sin evidencia"
+  },
+  {
+   "alternatives": 5,
+   "basic_pending": true,
+   "conditioned": 0,
+   "criteria": 3,
+   "definition": "aceptado",
+   "exceptions": 1,
+   "identifier": "UC-35",
+   "needs_windows": false,
+   "pending_flows": [],
+   "problems": [],
+   "proposed": 6,
+   "proposed_flows": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "E1"
+   ],
+   "rules": 2,
+   "states": {
+    "ausente": 6
+   },
+   "supplementary": 0,
+   "verification": "sin evidencia"
+  },
+  {
+   "alternatives": 7,
+   "basic_pending": true,
+   "conditioned": 0,
+   "criteria": 4,
+   "definition": "aceptado",
+   "exceptions": 2,
+   "identifier": "UC-36",
+   "needs_windows": false,
+   "pending_flows": [],
+   "problems": [],
+   "proposed": 9,
+   "proposed_flows": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "E1",
+    "E2"
+   ],
+   "rules": 3,
+   "states": {
+    "ausente": 9
+   },
+   "supplementary": 0,
+   "verification": "sin evidencia"
+  },
+  {
+   "alternatives": 5,
+   "basic_pending": true,
+   "conditioned": 0,
+   "criteria": 3,
+   "definition": "aceptado",
+   "exceptions": 2,
+   "identifier": "UC-37",
+   "needs_windows": false,
+   "pending_flows": [],
+   "problems": [],
+   "proposed": 7,
+   "proposed_flows": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "E1",
+    "E2"
+   ],
+   "rules": 1,
+   "states": {
+    "ausente": 7
+   },
+   "supplementary": 0,
+   "verification": "sin evidencia"
+  },
+  {
+   "alternatives": 7,
+   "basic_pending": true,
+   "conditioned": 0,
+   "criteria": 4,
+   "definition": "aceptado",
+   "exceptions": 2,
+   "identifier": "UC-38",
+   "needs_windows": false,
+   "pending_flows": [],
+   "problems": [],
+   "proposed": 9,
+   "proposed_flows": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "E1",
+    "E2"
+   ],
+   "rules": 2,
+   "states": {
+    "ausente": 9
+   },
+   "supplementary": 0,
+   "verification": "sin evidencia"
+  },
+  {
+   "alternatives": 8,
+   "basic_pending": true,
+   "conditioned": 0,
+   "criteria": 4,
+   "definition": "aceptado",
+   "exceptions": 4,
+   "identifier": "UC-39",
+   "needs_windows": false,
+   "pending_flows": [],
+   "problems": [],
+   "proposed": 12,
+   "proposed_flows": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "E1",
+    "E2",
+    "E3",
+    "E4"
+   ],
+   "rules": 0,
+   "states": {
+    "ausente": 12
+   },
+   "supplementary": 1,
+   "verification": "sin evidencia"
+  },
+  {
+   "alternatives": 6,
+   "basic_pending": true,
+   "conditioned": 0,
+   "criteria": 3,
+   "definition": "aceptado",
+   "exceptions": 1,
+   "identifier": "UC-40",
+   "needs_windows": false,
+   "pending_flows": [],
+   "problems": [],
+   "proposed": 7,
+   "proposed_flows": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "E1"
+   ],
+   "rules": 1,
+   "states": {
+    "ausente": 7
+   },
+   "supplementary": 1,
+   "verification": "sin evidencia"
+  },
+  {
+   "alternatives": 4,
+   "basic_pending": true,
+   "conditioned": 0,
+   "criteria": 3,
+   "definition": "candidato",
+   "exceptions": 2,
+   "identifier": "UC-41",
+   "needs_windows": false,
+   "pending_flows": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "E1",
+    "E2"
+   ],
+   "problems": [],
+   "proposed": 0,
+   "proposed_flows": [],
+   "rules": 2,
+   "states": {
+    "ausente": 6
+   },
+   "supplementary": 2,
+   "verification": "sin evidencia"
+  },
+  {
+   "alternatives": 2,
+   "basic_pending": true,
+   "conditioned": 0,
+   "criteria": 2,
+   "definition": "candidato",
+   "exceptions": 1,
+   "identifier": "UC-42",
+   "needs_windows": false,
+   "pending_flows": [
+    "A1",
+    "A2",
+    "E1"
+   ],
+   "problems": [],
+   "proposed": 0,
+   "proposed_flows": [],
+   "rules": 0,
+   "states": {
+    "ausente": 3
+   },
+   "supplementary": 0,
+   "verification": "sin evidencia"
+  },
+  {
+   "alternatives": 2,
+   "basic_pending": true,
+   "conditioned": 0,
+   "criteria": 1,
+   "definition": "candidato",
+   "exceptions": 1,
+   "identifier": "UC-43",
+   "needs_windows": false,
+   "pending_flows": [
+    "A1",
+    "A2",
+    "E1"
+   ],
+   "problems": [],
+   "proposed": 0,
+   "proposed_flows": [],
+   "rules": 0,
+   "states": {
+    "ausente": 3
+   },
+   "supplementary": 0,
+   "verification": "sin evidencia"
+  }
+ ]
+}

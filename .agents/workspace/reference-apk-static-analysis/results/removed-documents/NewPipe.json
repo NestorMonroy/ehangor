@@ -1,0 +1,27 @@
+{
+ "removed_dirs": {
+  "(raíz)": {
+   "files": 14,
+   "deleted_in": "d99435c4a 2025-10-14 Migrate build scripts to kotlin DSL"
+  },
+  ".idea/copyright": {
+   "files": 1,
+   "deleted_in": "873564f2a 2015-11-10 removed .idea folder"
+  },
+  ".idea/dictionaries": {
+   "files": 1,
+   "deleted_in": "224e7a896 2015-11-10 update date extracting regex pattern + fix some strings in English"
+  },
+  "screenshots": {
+   "files": 9,
+   "deleted_in": "7588c8de5 2017-09-19 Update screenshots"
+  }
+ },
+ "removed_docs": {
+  ".github/ISSUE_TEMPLATE/bug_report.md": "e2a7b9ac5 2022-02-12 Switch to GitHub issue forms (#7773)",
+  ".github/ISSUE_TEMPLATE/feature_request.md": "e2a7b9ac5 2022-02-12 Switch to GitHub issue forms (#7773)",
+  ".github/ISSUE_TEMPLATE/question.md": "e2a7b9ac5 2022-02-12 Switch to GitHub issue forms (#7773)",
+  ".github/ISSUE_TEMPLATE.md": "495b495f2 2020-02-22 deleting old template",
+  "LICENSE.txt": "9d8b99135 2017-11-21 Revert \"Rename LICENSE to LICENSE.txt\""
+ }
+}

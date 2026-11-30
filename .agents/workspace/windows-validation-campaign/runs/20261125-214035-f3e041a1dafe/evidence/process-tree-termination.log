@@ -1,0 +1,16 @@
+Platform: Windows-11-10.0.26200-SP0 | Python 3.12.13
+| Scenario | Strategy | Alive after | Details |
+|---|---|---|---|
+| terminate_tree | worker_kill_only | child, grandchild | {"partial_bytes_kept": 417792, "partial_bytes_before": 12288, "partial_is_intact": true, "repeated_terminate": "no error"} |
+| isolation_other_tree_alive | worker_kill_only | worker, child, grandchild | {"target_alive_after": ["child", "grandchild"]} |
+| worker_crashed_then_terminate | worker_kill_only | child, grandchild | {} |
+| main_process_killed | worker_kill_only | worker, child, grandchild | {} |
+| terminate_tree | taskkill_tree | none | {"taskkill": ["0: CORRECTO: el proceso con PID 20120 (proceso secundario de PID 1580)\nha sido terminado.\nCORRECTO: el proceso con PID 1580 (proceso secundario de PID 2272)\nha sido terminado.\nCORRECTO: el proceso con PID 2272 (proceso secundario de PID 2528)\nha sido terminado.\nCORRECTO: el proceso con PID 2528 (proceso secundario de PID 15484)\nha sido terminado.\nCORRECTO: el proceso con PID 15484 (proceso secundario de PID 23144)\nha sido terminado.", "128: "], "partial_bytes_kept": 20480, "partial_bytes_before": 12288, "partial_is_intact": true, "repeated_terminate": "no error"} |
+| isolation_other_tree_alive | taskkill_tree | worker, child, grandchild | {"target_alive_after": []} |
+| worker_crashed_then_terminate | taskkill_tree | child, grandchild | {"taskkill": ["128: "]} |
+| main_process_killed | taskkill_tree | worker, child, grandchild | {} |
+| terminate_tree | job_object | none | {"job_total_processes": 5, "job_active_processes": 0, "partial_bytes_kept": 12288, "partial_bytes_before": 12288, "partial_is_intact": true, "repeated_terminate": "no error"} |
+| isolation_other_tree_alive | job_object | worker, child, grandchild | {"target_alive_after": []} |
+| worker_crashed_then_terminate | job_object | none | {"job_total_processes": 5, "job_active_processes": 0} |
+| main_process_killed | job_object | none | {} |
+| terminate_tree | job_object_assigned_late | child, grandchild | {"job_total_processes": 1, "job_active_processes": 0, "partial_bytes_kept": 413696, "partial_bytes_before": 8192, "partial_is_intact": true, "repeated_terminate": "no error"} |

@@ -1,0 +1,235 @@
+{
+ "knowledge-base/foundations/business-rules": {
+  "old": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "knowledge-base/foundations/process-and-value": {
+  "old": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "knowledge-base/foundations/requirements-hierarchy": {
+  "old": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "knowledge-base/index": {
+  "old": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "knowledge-base/methodology/external-research": {
+  "old": {
+   "in_strong_em": [
+    "toctree",
+    "ebd219a"
+   ],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "knowledge-base/methodology/framework-integration": {
+  "old": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "knowledge-base/methodology/grapple": {
+  "old": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "knowledge-base/methodology/work-product-model": {
+  "old": {
+   "in_strong_em": [],
+   "in_link": [
+    "knowledge-base/foundations/",
+    "quality/experiments/",
+    "project-management/execution-register.md",
+    "quality/experiments/",
+    "t33-process-tree-termination.md",
+    "succession/final-report.md",
+    "project-management/execution-register.md",
+    "project-management/execution-register.md",
+    "standards/templates/",
+    "standards/templates/"
+   ]
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "knowledge-base/references/index": {
+  "old": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "knowledge-base/research/applicability-matrix": {
+  "old": {
+   "in_strong_em": [
+    "REUSE",
+    "INTEGRATE",
+    "REFERENCE"
+   ],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "knowledge-base/research/kaupamex-analysis": {
+  "old": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "knowledge-base/research/kaupamex-inventory": {
+  "old": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "knowledge-base/research/libvlcsharp-android-17": {
+  "old": {
+   "in_strong_em": [
+    "static final",
+    "MessageQueue"
+   ],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "knowledge-base/research/reference-inventory": {
+  "old": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "knowledge-base/research/sphinx-analysis": {
+  "old": {
+   "in_strong_em": [
+    "doc/"
+   ],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "knowledge-base/research/thyrox-analysis": {
+  "old": {
+   "in_strong_em": [
+    "develop",
+    "src/verify/",
+    "source",
+    "run_checks.py",
+    "check_unbounded_pipe.py",
+    "check_reference_root_resolution.py",
+    "PORT"
+   ],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "knowledge-base/research/vlc-android-android-17": {
+  "old": {
+   "in_strong_em": [
+    "static final",
+    "MessageQueue",
+    "IntentSender"
+   ],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "knowledge-base/traceability/semantic-relations": {
+  "old": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ }
+}

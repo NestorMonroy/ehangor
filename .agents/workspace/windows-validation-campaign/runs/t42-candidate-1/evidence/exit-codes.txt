@@ -1,0 +1,5 @@
+2026-11-25T20:54:13.8840910-06:00 step3-run-checks: 1 (C:\qmd-t42\t42-candidate-1\evidence\step3-run-checks.log)
+2026-11-25T20:54:24.3876675-06:00 step3-pytest-windows: 0 (C:\qmd-t42\t42-candidate-1\evidence\step3-pytest-windows.log)
+2026-11-25T20:54:34.7171603-06:00 step3-pytest-network: 0 (C:\qmd-t42\t42-candidate-1\evidence\step3-pytest-network.log)
+2026-11-25T20:56:07.9114615-06:00 step4-t33-experiment: 0 (C:\qmd-t42\t42-candidate-1\evidence\step4-t33-experiment.log)
+2026-11-25T20:56:46.1415927-06:00 queue-5.1: 0 (C:\qmd-t42\t42-candidate-1\evidence\queue-5.1.log)

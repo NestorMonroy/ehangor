@@ -1,0 +1,20 @@
+{
+ "documents": 1,
+ "formats": {
+  ".md->.rst": 1
+ },
+ "blocks": 3677,
+ "block_kinds": {
+  "cell": 3666,
+  "field": 4,
+  "heading": 4,
+  "table": 3
+ },
+ "converted": [
+  "project-management/succession/predecessor-inventory"
+ ],
+ "requirements_population": null,
+ "differences": [],
+ "accepted": [],
+ "stale_acceptances": []
+}

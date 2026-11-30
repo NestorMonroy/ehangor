@@ -25,6 +25,12 @@
       "a9ff759": true,
       "a250e61": true,
       "5cd8d50": true
+    },
+    "second_pass": {
+      "base_branch": "process/agent-development-reconciliation",
+      "base_commit": "698bae0",
+      "branch": "ws/knowledge-recovery-second-pass",
+      "worktree": "/tmp/w143-recovery2"
     }
   },
   "scope": {
@@ -37,7 +43,16 @@
     "agent": "audit; audit-sem; audit-tech; corrections",
     "execution": "RUN-1.4.0; RUN-1.4.1; RUN-1.4.2",
     "recovered_by": "knowledge-recovery (RUN-1.4.3, instrucción 1.4.3 §14-§21, §27-§32, §205)",
-    "recovered_on": "2026-11-30"
+    "recovered_on": "2026-11-30",
+    "second_pass": {
+      "recovered_by": "knowledge-recovery, segunda pasada (RUN-1.4.3, instrucción 1.4.3 §14-§21, §31)",
+      "recovered_on": "2026-11-30",
+      "sources": [
+        "/tmp/ev121",
+        "/tmp/reqa2-tools"
+      ],
+      "summary": "Auditorías de la 1.2.1 (auditoría inicial, QA final y dos reauditorías), sus registros de run_checks citados y las entradas del control de anulación de remolques."
+    }
   },
   "references": [],
   "dependencies": [],
@@ -112,6 +127,116 @@
       "registered_in": [],
       "verification": "NO_REGISTERED_HASH",
       "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "path": "findings/audit-initial-267451a.md",
+      "role": "finding",
+      "origin": "/tmp/ev121/audit-findings.md",
+      "sha256": "fdc64b8f1e556ce1dbedd82c990e9018c77d10bd5a826cee30f871ad768bf20f",
+      "size_bytes": 31627,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "findings/reaudit-second-0b4fdbf.md",
+      "role": "finding",
+      "origin": "/tmp/ev121/reqa2-findings.md",
+      "sha256": "dd3e8177a8b155dd8ce63052716a6afe29ce2ad1da58e5dabfe0ab5fef754933",
+      "size_bytes": 31892,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/qa-checks.json",
+      "role": "result",
+      "origin": "/tmp/ev121/qa-checks.json",
+      "sha256": "3cc4237eabf03ed7cd486c25d6dbc1401d72e4af3931fb78261007d1c2fb47b6",
+      "size_bytes": 1160,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "findings/reaudit-fd96e7e.md",
+      "role": "finding",
+      "origin": "/tmp/ev121/reqa-findings.md",
+      "sha256": "213435cfc0094beb2f4aed2c14c0f639be54600f9b66dfc939e39d38fbbde83c",
+      "size_bytes": 22852,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/qa-checks-formatfix.json",
+      "role": "result",
+      "origin": "/tmp/ev121/qa-checks-formatfix.json",
+      "sha256": "bca2e6da9ec239057951dc9bc9e8167554c178fea5c13b3f252fe8e35cac6f2c",
+      "size_bytes": 9990,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/reqa2-checks.json",
+      "role": "result",
+      "origin": "/tmp/ev121/reqa2-checks.json",
+      "sha256": "bae6087086ab3bdea0a1026f357428addab5ccbb0d2d58966fa6347fc633b864",
+      "size_bytes": 9980,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "findings/qa-final-982765d.md",
+      "role": "finding",
+      "origin": "/tmp/ev121/qa-findings.md",
+      "sha256": "19a0445fe06f0afb4001fcaeb8bdd9995bdb39f31a1ff24567c3de81a40c6b78",
+      "size_bytes": 32139,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "results/reqa-checks.json",
+      "role": "result",
+      "origin": "/tmp/ev121/reqa-checks.json",
+      "sha256": "198f5c135884cb432e803fdab3bafb65b06932b8634a434958f7ad40d1bb0b8d",
+      "size_bytes": 1423,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "configuration/probe",
+      "role": "configuration",
+      "origin": "/tmp/reqa2-tools/probe",
+      "sha256": "975313869f615bb9b4f4ef7be5138167e464e739ed46f9087f98b2a596e08bec",
+      "size_bytes": 43,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "configuration/probe2",
+      "role": "configuration",
+      "origin": "/tmp/reqa2-tools/probe2",
+      "sha256": "032e50828fe98cd260a46942fb2d248b27eb90feea719414447c7611f4b8548b",
+      "size_bytes": 45,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
     }
   ],
   "not_preserved": [

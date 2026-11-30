@@ -1,0 +1,195 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+
+=== format: ruff format --check .
+240 files already formatted
+
+=== lint: ruff check .
+All checks passed!
+
+=== types: mypy
+Success: no issues found in 219 source files
+
+=== architecture: lint-imports
+
+╔══╗─────────▶╔╗ ╔╗      ╔╗◀───┐
+╚╣╠╝◀─────┐  ╔╝╚╗║║────▶╔╝╚╗   │
+ ║║   ╔══╦══╦╩╗╔╝║║  ╔╦═╩╗╔╝╔═╦══╗
+ ║║╔══╣╔╗║╔╗║╔╣║ ║║ ╔╬╣╔╗║║ ║│║╔═╝
+╔╣╠╣║║║╚╝║╚╝║║║╚╗║╚═╝║║║║║╚╗║═╣║
+╚══╩╩╩╣╔═╩══╩╝╚═╝╚═══╩╩╝╚╩═╩╩═╩╝
+  └──▶║║                    ▲ 
+      ╚╝────────────────────┘
+
+
+---------
+Contracts
+---------
+
+Analyzed 116 files, 414 dependencies.
+-------------------------------------
+
+Components only depend on lower components KEPT
+jobs is only used through its public API KEPT
+job_queue is only used through its public API KEPT
+job_storage is only used through its public API KEPT
+workers is only used through its public API KEPT
+media_extraction is only used through its public API KEPT
+ffmpeg_discovery is only used through its public API KEPT
+diagnostics is only used through its public API KEPT
+configuration is only used through its public API KEPT
+command_line is only used through its public API KEPT
+Only media_extraction imports yt_dlp KEPT (7 ignored imports)
+Only command_line imports argparse KEPT
+jobs does not import variable mechanisms KEPT
+job_queue does not import execution mechanisms KEPT
+
+Contracts: 14 kept, 0 broken.
+
+=== requirements: /tmp/venv130-reqa/bin/python3 -m tools.requirements.check_requirements_model
+population: 43 UC, 41 specifications, 41 basic flows, 396 alternative and exception flows, 213 basic steps, 133 FR, 137 criteria, 55 BR, 76 SUP, 28 D, 42 R
+requirements model: OK
+
+=== requirements: /tmp/venv130-reqa/bin/python3 -m tools.governance.check_compliance
+obligations: 689; applicable: 689
+compliance matrix: OK
+
+=== docs: /tmp/venv130-reqa/bin/python3 -m tools.documentation.check_links
+links: 0 broken; third-party (not modified, not failing): 11
+
+=== docs: /tmp/venv130-reqa/bin/python3 -m tools.documentation.document_disposition --data doc/engineering/document-disposition.csv --check-output doc/engineering/document-disposition.rst
+population: 263; rows: 263; problems: 0
+
+=== docs: /tmp/venv130-reqa/bin/python3 -m tools.documentation.check_report_identity --root doc
+report identity: 179 narrative documents; 0 per-version reports; 0 admitted
+
+=== docs: /tmp/venv130-reqa/bin/python3 -m tools.documentation.diagrams.check_diagrams --root doc
+0 PlantUML source(s), 0 file(s) with problems
+
+=== docs: sphinx-build -E -W --keep-going -q -b html doc doc/_build/html
+
+=== tests: pytest --population-summary=/tmp/tmp8g31w9ik/populations.json
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/wt130-reqa
+configfile: pyproject.toml
+testpaths: tests
+collected 1203 items / 16 deselected / 1187 selected
+
+tests/command_line/test_cancel_command.py ....                           [  0%]
+tests/command_line/test_command_parser.py ..                             [  0%]
+tests/command_line/test_console_interruption.py .....                    [  0%]
+tests/command_line/test_diagnose_command.py ...                          [  1%]
+tests/command_line/test_enqueue_command.py .......                       [  1%]
+tests/command_line/test_enqueue_locked_database.py ....                  [  2%]
+tests/command_line/test_job_presenter.py ................                [  3%]
+tests/command_line/test_list_command.py ......                           [  3%]
+tests/command_line/test_output_encoding.py .                             [  4%]
+tests/command_line/test_output_ownership.py ....                         [  4%]
+tests/command_line/test_purge_command.py ..                              [  4%]
+tests/command_line/test_retry_command.py ...                             [  4%]
+tests/command_line/test_run_busy_queue.py .                              [  4%]
+tests/command_line/test_run_command.py ................                  [  6%]
+tests/command_line/test_run_interruption.py ....                         [  6%]
+tests/command_line/test_unusable_database.py ..                          [  6%]
+tests/command_line/test_worker_start_failure.py ..                       [  6%]
+tests/configuration/test_settings_loader.py ...............              [  8%]
+tests/dependency_rules/test_import_contracts.py .....                    [  8%]
+tests/diagnostics/test_diagnose_environment.py ........                  [  9%]
+tests/documentation/test_documentation_build.py .....................    [ 11%]
+tests/ffmpeg_discovery/test_file_system_ffmpeg_locator.py .............. [ 12%]
+.                                                                        [ 12%]
+tests/ffmpeg_discovery/test_managed_ffmpeg_build.py ....ss               [ 12%]
+tests/job_queue/test_cancel_job.py .........                             [ 13%]
+tests/job_queue/test_cancellation_with_real_workers.py ..                [ 13%]
+tests/job_queue/test_enqueue_media.py .......                            [ 14%]
+tests/job_queue/test_job_event_applier.py ............                   [ 15%]
+tests/job_queue/test_list_jobs.py .....                                  [ 15%]
+tests/job_queue/test_purge_finished_jobs.py ..............               [ 16%]
+tests/job_queue/test_real_interruption_recovery.py .                     [ 17%]
+tests/job_queue/test_recover_interrupted_jobs.py ...                     [ 17%]
+tests/job_queue/test_retry_job.py ...                                    [ 17%]
+tests/job_queue/test_run_queue.py ............                           [ 18%]
+tests/job_queue/test_run_queue_job_requests.py ...............           [ 19%]
+tests/job_storage/test_busy_queue_waiting.py ...                         [ 20%]
+tests/job_storage/test_predecessor_queue_database.py ....                [ 20%]
+tests/job_storage/test_sqlite_connection.py ................             [ 21%]
+tests/job_storage/test_sqlite_job_request_inbox.py ....                  [ 22%]
+tests/job_storage/test_sqlite_job_store.py .........................     [ 24%]
+tests/jobs/test_job.py ............................                      [ 26%]
+tests/jobs/test_job_events.py ......................                     [ 28%]
+tests/jobs/test_job_lifecycle.py ....................................... [ 31%]
+.................................................                        [ 35%]
+tests/jobs/test_media_key.py ....                                        [ 36%]
+tests/jobs/test_playlist_context.py ......                               [ 36%]
+tests/jobs/test_playlist_entry.py ....                                   [ 36%]
+tests/media_extraction/test_failure_classifier.py ...............        [ 38%]
+tests/media_extraction/test_output_claims.py ...............             [ 39%]
+tests/media_extraction/test_playlist_output_template.py ........         [ 40%]
+tests/media_extraction/test_progress_event_translator.py .........       [ 40%]
+tests/media_extraction/test_yt_dlp_download_retry_contract.py .          [ 41%]
+tests/media_extraction/test_yt_dlp_format_error_contract.py .....        [ 41%]
+tests/media_extraction/test_yt_dlp_javascript_runtime.py .               [ 41%]
+tests/media_extraction/test_yt_dlp_media_source.py ..................... [ 43%]
+...........                                                              [ 44%]
+tests/media_extraction/test_yt_dlp_parameters.py .........               [ 44%]
+tests/media_extraction/test_yt_dlp_playlist_entries.py .............     [ 46%]
+tests/scripts/test_acquire_ffmpeg.py ............                        [ 47%]
+tests/test_populations.py ....................                           [ 48%]
+tests/test_real_environment_guard.py ....                                [ 49%]
+tests/tools/documentation/diagrams/test_acquire_plantuml.py ......       [ 49%]
+tests/tools/documentation/diagrams/test_check_diagrams.py ..........     [ 50%]
+tests/tools/documentation/diagrams/test_plantuml.py .................... [ 52%]
+........................                                                 [ 54%]
+tests/tools/documentation/diagrams/test_render_diagrams.py ...........   [ 55%]
+tests/tools/documentation/diagrams/test_sphinx_build.py .                [ 55%]
+tests/tools/documentation/test_anchors.py ...                            [ 55%]
+tests/tools/documentation/test_check_links.py .................          [ 56%]
+tests/tools/documentation/test_check_report_identity.py ................ [ 58%]
+........                                                                 [ 58%]
+tests/tools/documentation/test_check_toctree.py .......................  [ 60%]
+tests/tools/documentation/test_compare_conversion.py ..................  [ 62%]
+tests/tools/documentation/test_convert_markdown.py ...................   [ 63%]
+tests/tools/documentation/test_document_disposition.py ................. [ 65%]
+...                                                                      [ 65%]
+tests/tools/documentation/test_document_readers.py ...................   [ 67%]
+tests/tools/documentation/test_generated_sections.py .......             [ 67%]
+tests/tools/documentation/test_layout.py ..                              [ 67%]
+tests/tools/documentation/test_rst_standard.py ............              [ 68%]
+tests/tools/governance/test_check_compliance.py ........................ [ 71%]
+........................................................................ [ 77%]
+........................................................................ [ 83%]
+.........                                                                [ 83%]
+tests/tools/repository/test_check_commit_message.py ..............       [ 85%]
+tests/tools/repository/test_git_hooks.py ...............                 [ 86%]
+tests/tools/requirements/test_check_requirements_model.py .............. [ 87%]
+.........................................................                [ 92%]
+tests/tools/requirements/test_markdown_rst_equivalence.py .............. [ 93%]
+.                                                                        [ 93%]
+tests/tools/requirements/test_rst_negative_cases.py .................... [ 95%]
+................                                                         [ 96%]
+tests/tools/research/test_reference_inventory.py .......                 [ 97%]
+tests/tools/verification/test_run_checks.py ........                     [ 97%]
+tests/workers/test_process_tree_terminator.py ......                     [ 98%]
+tests/workers/test_process_worker_pool.py ...................            [100%]
+=============================== test populations ===============================
+
+population                total     passed     failed      error    skipped deselected
+product                     561        544          0          0          2         15
+verifiers                   135        135          0          0          0          0
+governance                  206        206          0          0          0          0
+documentation               258        257          0          0          0          1
+tools                        19         19          0          0          0          0
+test-infrastructure          24         24          0          0          0          0
+TOTAL                      1203       1185          0          0          2         16
+(ffmpeg)                     12          6          0          0          2          4
+========== 1185 passed, 2 skipped, 16 deselected in 201.18s (0:03:21) ==========
+
+=== summary
+format        PASSED                        0.1 s
+lint          PASSED                        0.1 s
+types         PASSED                        4.5 s
+architecture  PASSED                        0.4 s
+requirements  PASSED                        5.1 s
+docs          PASSED                       92.7 s
+tests         PASSED                      202.8 s
+rc=0

@@ -1,0 +1,111 @@
+{
+ "documents": 180,
+ "literals": 21234,
+ "missing_literals": {},
+ "altered_tokens": {
+  "\"...\"\")": 1,
+  "\"...100%": 1,
+  "\"A": 1,
+  "\"Auditoría": 1,
+  "\"For": 1,
+  "\"Functions": 1,
+  "\"Me": 2,
+  "\"Pausar": 1,
+  "\"Requested": 1,
+  "\"Save": 1,
+  "\"Sin": 1,
+  "\"Terminada": 1,
+  "\"Una": 2,
+  "\"[download]": 1,
+  "\"cancela\";": 1,
+  "\"cinco": 1,
+  "\"copy": 1,
+  "\"fuera": 1,
+  "\"hasta": 1,
+  "\"menos": 1,
+  "\"pueden": 1,
+  "\"sustituir": 1,
+  "\"un": 1,
+  "\"ya": 4,
+  "(\"This": 1,
+  "(\"el": 1,
+  "(\"found": 1,
+  "(\"menos": 1,
+  "(\"nothing": 1,
+  "(review)\",": 1,
+  "---": 4,
+  "...).": 1,
+  "Aren't": 1,
+  "Don't": 1,
+  "ONNX...)": 1,
+  "archivo\".": 2,
+  "available\"": 1,
+  "bundle\"": 1,
+  "changed\"),": 1,
+  "cola\".": 1,
+  "completitud...\",": 1,
+  "contratos\"": 1,
+  "cualificar\"": 1,
+  "cuando\"": 1,
+  "descargado\"": 3,
+  "descargado\".": 1,
+  "día\")": 1,
+  "día\".": 2,
+  "ejecutable\"": 1,
+  "error\"": 1,
+  "escenarios\"": 1,
+  "fallos...)": 1,
+  "file\"": 1,
+  "formatos\".": 1,
+  "hora\",": 1,
+  "humana\")": 1,
+  "only\"": 1,
+  "report\"": 1,
+  "sherpa-onnx...)": 1,
+  "users\",": 1,
+  "zoo\"": 2,
+  "😎😎\"": 1
+ },
+ "significant_alterations": [
+  "Aren't",
+  "Don't"
+ ],
+ "nested_residue": {
+  "architecture/02-flows-persistence-and-operations.rst": [
+   "**-\\-playlist:**",
+   "**-\\-audio-only:**",
+   "**-\\-keep-waiting**"
+  ],
+  "architecture/decisions/adr-0030-final-file-ownership-claims.rst": [
+   "**nopostoverwrites=True y -\\-no-overwrites:**"
+  ],
+  "architecture/decisions/adr-0031-site-waits-and-network-waits.rst": [
+   "**Repetir con -\\-cookies-from-browser al ver el error,**"
+  ],
+  "project-management/windows-validation-campaign.rst": [
+   "**5.3 Video dentro de una lista (-\\-playlist, ADR-0027)**",
+   "**5.4 -\\-keep-waiting y dos terminales (UC-03 A5; UC-02 A2)**"
+  ],
+  "requirements/use-cases/uc-03-download-single-media.rst": [
+   "**A5. -\\-keep-waiting**"
+  ],
+  "requirements/use-cases/uc-07-retry-job.rst": [
+   "**A1. -\\-all-failed**",
+   "**E1. Sin ids ni -\\-all-failed:**"
+  ],
+  "requirements/use-cases/uc-08-list-jobs.rst": [
+   "**A2. -\\-parent**",
+   "**E2. -\\-parent de un job inexistente:**"
+  ],
+  "requirements/use-cases/uc-14-control-queue-execution.rst": [
+   "**A1. pause -\\-now**",
+   "**A4. run con la cola en pausa y sin -\\-keep-waiting:**"
+  ],
+  "requirements/use-cases/uc-15-inspect-media-before-enqueueing.rst": [
+   "**A3. -\\-format SELECTOR**"
+  ],
+  "standards/git-branches-commits-and-hooks.rst": [
+   "**No se usa -\\-reset-author**"
+  ]
+ }
+}

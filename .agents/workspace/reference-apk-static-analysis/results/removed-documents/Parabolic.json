@@ -1,0 +1,347 @@
+{
+ "removed_dirs": {
+  "(raíz)": {
+   "files": 21,
+   "deleted_in": "e6d8992e 2024-09-04 C# --> C++ (#782)"
+  },
+  ".config": {
+   "files": 1,
+   "deleted_in": "e6d8992e 2024-09-04 C# --> C++ (#782)"
+  },
+  "Nickvision.Parabolic.Shared.Tests": {
+   "files": 9,
+   "deleted_in": "97c6d46c 2026-02-23 feat: Builder pattern"
+  },
+  "NickvisionTubeConverter": {
+   "files": 10,
+   "deleted_in": "6c542606 2022-10-07 Start Gtk Rewrite"
+  },
+  "NickvisionTubeConverter.GNOME": {
+   "files": 8,
+   "deleted_in": "e6d8992e 2024-09-04 C# --> C++ (#782)"
+  },
+  "NickvisionTubeConverter.GNOME/.fleet": {
+   "files": 1,
+   "deleted_in": "ce4f39b9 2023-07-28 Remove Fleet Config"
+  },
+  "NickvisionTubeConverter.GNOME/Blueprints": {
+   "files": 8,
+   "deleted_in": "e6d8992e 2024-09-04 C# --> C++ (#782)"
+  },
+  "NickvisionTubeConverter.GNOME/Controls": {
+   "files": 6,
+   "deleted_in": "e6d8992e 2024-09-04 C# --> C++ (#782)"
+  },
+  "NickvisionTubeConverter.GNOME/Helpers": {
+   "files": 2,
+   "deleted_in": "e6d8992e 2024-09-04 C# --> C++ (#782)"
+  },
+  "NickvisionTubeConverter.GNOME/Resources": {
+   "files": 16,
+   "deleted_in": "e6d8992e 2024-09-04 C# --> C++ (#782)"
+  },
+  "NickvisionTubeConverter.GNOME/Screenshots": {
+   "files": 4,
+   "deleted_in": "e6d8992e 2024-09-04 C# --> C++ (#782)"
+  },
+  "NickvisionTubeConverter.GNOME/Views": {
+   "files": 6,
+   "deleted_in": "e6d8992e 2024-09-04 C# --> C++ (#782)"
+  },
+  "NickvisionTubeConverter.GNOME/flatpak": {
+   "files": 1,
+   "deleted_in": "e9d7ccea 2023-04-24 GNOME - Don't use shared modules for flatpak"
+  },
+  "NickvisionTubeConverter.Shared": {
+   "files": 1,
+   "deleted_in": "e6d8992e 2024-09-04 C# --> C++ (#782)"
+  },
+  "NickvisionTubeConverter.Shared/Controllers": {
+   "files": 4,
+   "deleted_in": "e6d8992e 2024-09-04 C# --> C++ (#782)"
+  },
+  "NickvisionTubeConverter.Shared/Controls": {
+   "files": 1,
+   "deleted_in": "e6d8992e 2024-09-04 C# --> C++ (#782)"
+  },
+  "NickvisionTubeConverter.Shared/Docs": {
+   "files": 72,
+   "deleted_in": "e6d8992e 2024-09-04 C# --> C++ (#782)"
+  },
+  "NickvisionTubeConverter.Shared/Events": {
+   "files": 3,
+   "deleted_in": "71f94021 2023-11-17 All - Update to .NET 8"
+  },
+  "NickvisionTubeConverter.Shared/Helpers": {
+   "files": 9,
+   "deleted_in": "e6d8992e 2024-09-04 C# --> C++ (#782)"
+  },
+  "NickvisionTubeConverter.Shared/Linux": {
+   "files": 2,
+   "deleted_in": "e6d8992e 2024-09-04 C# --> C++ (#782)"
+  },
+  "NickvisionTubeConverter.Shared/Models": {
+   "files": 16,
+   "deleted_in": "e6d8992e 2024-09-04 C# --> C++ (#782)"
+  },
+  "NickvisionTubeConverter.Shared/Resources": {
+   "files": 64,
+   "deleted_in": "e6d8992e 2024-09-04 C# --> C++ (#782)"
+  },
+  "NickvisionTubeConverter.WinUI": {
+   "files": 8,
+   "deleted_in": "e6d8992e 2024-09-04 C# --> C++ (#782)"
+  },
+  "NickvisionTubeConverter.WinUI/Assets": {
+   "files": 54,
+   "deleted_in": "ccb285e6 2023-05-22 Remove WinUI"
+  },
+  "NickvisionTubeConverter.WinUI/Controls": {
+   "files": 20,
+   "deleted_in": "e6d8992e 2024-09-04 C# --> C++ (#782)"
+  },
+  "NickvisionTubeConverter.WinUI/Dependencies": {
+   "files": 38,
+   "deleted_in": "58111ff3 2023-10-10 WinUI - Don't Use Embedded Python -> Bundle With Installer"
+  },
+  "NickvisionTubeConverter.WinUI/Installer": {
+   "files": 1,
+   "deleted_in": "e6d8992e 2024-09-04 C# --> C++ (#782)"
+  },
+  "NickvisionTubeConverter.WinUI/Properties": {
+   "files": 1,
+   "deleted_in": "e6d8992e 2024-09-04 C# --> C++ (#782)"
+  },
+  "NickvisionTubeConverter.WinUI/Screenshots": {
+   "files": 8,
+   "deleted_in": "e6d8992e 2024-09-04 C# --> C++ (#782)"
+  },
+  "NickvisionTubeConverter.WinUI/Views": {
+   "files": 16,
+   "deleted_in": "e6d8992e 2024-09-04 C# --> C++ (#782)"
+  },
+  "NickvisionTubeConverter/Extensions": {
+   "files": 1,
+   "deleted_in": "af34a233 2022-06-02 Start C++ Rewrite"
+  },
+  "NickvisionTubeConverter/Helpers": {
+   "files": 6,
+   "deleted_in": "6c542606 2022-10-07 Start Gtk Rewrite"
+  },
+  "NickvisionTubeConverter/Models": {
+   "files": 17,
+   "deleted_in": "6c542606 2022-10-07 Start Gtk Rewrite"
+  },
+  "NickvisionTubeConverter/Resources": {
+   "files": 21,
+   "deleted_in": "6c542606 2022-10-07 Start Gtk Rewrite"
+  },
+  "NickvisionTubeConverter/UI": {
+   "files": 30,
+   "deleted_in": "6c542606 2022-10-07 Start Gtk Rewrite"
+  },
+  "NickvisionTubeConverter/Update": {
+   "files": 6,
+   "deleted_in": "6c542606 2022-10-07 Start Gtk Rewrite"
+  },
+  "NickvisionTubeConverter/ViewModels": {
+   "files": 2,
+   "deleted_in": "af34a233 2022-06-02 Start C++ Rewrite"
+  },
+  "NickvisionTubeConverter/Views": {
+   "files": 4,
+   "deleted_in": "af34a233 2022-06-02 Start C++ Rewrite"
+  },
+  "cmake": {
+   "files": 1,
+   "deleted_in": "325e65a0 2025-12-30 feat: Remove C++"
+  },
+  "controls": {
+   "files": 6,
+   "deleted_in": "f47bff5b 2022-02-20 V2022.2.0-alpha1"
+  },
+  "docs/html": {
+   "files": 505,
+   "deleted_in": "7cbeb47b 2025-12-31 feat: Remove documentation"
+  },
+  "docs/po": {
+   "files": 44,
+   "deleted_in": "7cbeb47b 2025-12-31 feat: Remove documentation"
+  },
+  "docs/yelp": {
+   "files": 378,
+   "deleted_in": "7cbeb47b 2025-12-31 feat: Remove documentation"
+  },
+  "flatpak/cake_repo": {
+   "files": 6,
+   "deleted_in": "0f5896f5 2023-07-04 Flatpak - Change cake sources"
+  },
+  "flatpak/intltool": {
+   "files": 2,
+   "deleted_in": "e70f1a1c 2023-09-26 Flatpak - Remove intltool"
+  },
+  "flatpak/libsecret": {
+   "files": 1,
+   "deleted_in": "6419d15d 2023-09-08 Flatpak - Move libsecret json"
+  },
+  "helpers": {
+   "files": 4,
+   "deleted_in": "cdb8ce5d 2022-08-05 Start Qt Rewrite"
+  },
+  "libparabolic": {
+   "files": 1,
+   "deleted_in": "325e65a0 2025-12-30 feat: Remove C++"
+  },
+  "libparabolic/include": {
+   "files": 48,
+   "deleted_in": "325e65a0 2025-12-30 feat: Remove C++"
+  },
+  "libparabolic/src": {
+   "files": 32,
+   "deleted_in": "325e65a0 2025-12-30 feat: Remove C++"
+  },
+  "libyt/helpers": {
+   "files": 4,
+   "deleted_in": "20fa0d15 2022-01-04 Scrapped libyt"
+  },
+  "models": {
+   "files": 13,
+   "deleted_in": "cdb8ce5d 2022-08-05 Start Qt Rewrite"
+  },
+  "models/update": {
+   "files": 6,
+   "deleted_in": "f47bff5b 2022-02-20 V2022.2.0-alpha1"
+  },
+  "org.nickvision.tubeconverter.gnome": {
+   "files": 1,
+   "deleted_in": "325e65a0 2025-12-30 feat: Remove C++"
+  },
+  "org.nickvision.tubeconverter.gnome/blueprints": {
+   "files": 7,
+   "deleted_in": "325e65a0 2025-12-30 feat: Remove C++"
+  },
+  "org.nickvision.tubeconverter.gnome/include": {
+   "files": 13,
+   "deleted_in": "325e65a0 2025-12-30 feat: Remove C++"
+  },
+  "org.nickvision.tubeconverter.gnome/resources": {
+   "files": 36,
+   "deleted_in": "325e65a0 2025-12-30 feat: Remove C++"
+  },
+  "org.nickvision.tubeconverter.gnome/screenshots": {
+   "files": 4,
+   "deleted_in": "325e65a0 2025-12-30 feat: Remove C++"
+  },
+  "org.nickvision.tubeconverter.gnome/src": {
+   "files": 11,
+   "deleted_in": "325e65a0 2025-12-30 feat: Remove C++"
+  },
+  "org.nickvision.tubeconverter.qt": {
+   "files": 3,
+   "deleted_in": "cba27a22 2025-05-04 V2025.5.0-next (#1065)"
+  },
+  "org.nickvision.tubeconverter.qt/include": {
+   "files": 18,
+   "deleted_in": "0495ad85 2025-07-05 V2025.7.0-beta1 (#1215)"
+  },
+  "org.nickvision.tubeconverter.qt/resources": {
+   "files": 3,
+   "deleted_in": "0495ad85 2025-07-05 V2025.7.0-beta1 (#1215)"
+  },
+  "org.nickvision.tubeconverter.qt/screenshots": {
+   "files": 4,
+   "deleted_in": "0495ad85 2025-07-05 V2025.7.0-beta1 (#1215)"
+  },
+  "org.nickvision.tubeconverter.qt/src": {
+   "files": 31,
+   "deleted_in": "0495ad85 2025-07-05 V2025.7.0-beta1 (#1215)"
+  },
+  "org.nickvision.tubeconverter.winui": {
+   "files": 9,
+   "deleted_in": "325e65a0 2025-12-30 feat: Remove C++"
+  },
+  "org.nickvision.tubeconverter.winui/Controls": {
+   "files": 24,
+   "deleted_in": "325e65a0 2025-12-30 feat: Remove C++"
+  },
+  "org.nickvision.tubeconverter.winui/Helpers": {
+   "files": 1,
+   "deleted_in": "325e65a0 2025-12-30 feat: Remove C++"
+  },
+  "org.nickvision.tubeconverter.winui/Views": {
+   "files": 20,
+   "deleted_in": "325e65a0 2025-12-30 feat: Remove C++"
+  },
+  "org.nickvision.tubeconverter.winui/screenshots": {
+   "files": 4,
+   "deleted_in": "325e65a0 2025-12-30 feat: Remove C++"
+  },
+  "po": {
+   "files": 11,
+   "deleted_in": "91a91e1d 2023-02-10 Clear C++ Version"
+  },
+  "resources/windows": {
+   "files": 2,
+   "deleted_in": "325e65a0 2025-12-30 feat: Remove C++"
+  },
+  "snap": {
+   "files": 4,
+   "deleted_in": "325e65a0 2025-12-30 feat: Remove C++"
+  },
+  "snap/meta": {
+   "files": 4,
+   "deleted_in": "419dd8d2 2023-05-29 Fixed symbolic icons"
+  },
+  "src": {
+   "files": 2,
+   "deleted_in": "91a91e1d 2023-02-10 Clear C++ Version"
+  },
+  "src/controllers": {
+   "files": 6,
+   "deleted_in": "91a91e1d 2023-02-10 Clear C++ Version"
+  },
+  "src/helpers": {
+   "files": 6,
+   "deleted_in": "91a91e1d 2023-02-10 Clear C++ Version"
+  },
+  "src/models": {
+   "files": 8,
+   "deleted_in": "91a91e1d 2023-02-10 Clear C++ Version"
+  },
+  "src/resources": {
+   "files": 3,
+   "deleted_in": "91a91e1d 2023-02-10 Clear C++ Version"
+  },
+  "src/ui": {
+   "files": 25,
+   "deleted_in": "91a91e1d 2023-02-10 Clear C++ Version"
+  },
+  "ui": {
+   "files": 4,
+   "deleted_in": "cdb8ce5d 2022-08-05 Start Qt Rewrite"
+  },
+  "ui/controls": {
+   "files": 9,
+   "deleted_in": "cdb8ce5d 2022-08-05 Start Qt Rewrite"
+  },
+  "ui/views": {
+   "files": 10,
+   "deleted_in": "cdb8ce5d 2022-08-05 Start Qt Rewrite"
+  },
+  "views": {
+   "files": 6,
+   "deleted_in": "f47bff5b 2022-02-20 V2022.2.0-alpha1"
+  }
+ },
+ "removed_docs": {
+  "CMakeLists.txt": "42450237 2026-02-08 feat: Version bump",
+  ".github/ISSUE_TEMPLATE/bug.md": "707c2557 2026-01-27 bye md templates",
+  ".github/ISSUE_TEMPLATE/download-error.md": "707c2557 2026-01-27 bye md templates",
+  ".github/ISSUE_TEMPLATE/feature-request.md": "707c2557 2026-01-27 bye md templates",
+  "libparabolic/CMakeLists.txt": "325e65a0 2025-12-30 feat: Remove C++",
+  "org.nickvision.tubeconverter.gnome/CMakeLists.txt": "325e65a0 2025-12-30 feat: Remove C++",
+  "org.nickvision.tubeconverter.winui/CMakeLists.txt": "325e65a0 2025-12-30 feat: Remove C++",
+  "org.nickvision.tubeconverter.qt/CMakeLists.txt": "0495ad85 2025-07-05 V2025.7.0-beta1 (#1215)",
+  "NickvisionTubeConverter.WinUI/Dependencies/LICENSE.txt": "58111ff3 2023-10-10 WinUI - Don't Use Embedded Python -> Bundle With Installer"
+ }
+}

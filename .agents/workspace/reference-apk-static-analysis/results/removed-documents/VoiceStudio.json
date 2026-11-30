@@ -1,0 +1,278 @@
+{
+ "removed_dirs": {
+  "(raíz)": {
+   "files": 17,
+   "deleted_in": "67328d04f 2026-04-18 refactor: split backend into api/core/services/schemas, harden security + fd pressure, add searchable language picker, fix segment fragmentation"
+  },
+  ".agents/rules": {
+   "files": 1,
+   "deleted_in": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)"
+  },
+  ".planning": {
+   "files": 5,
+   "deleted_in": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)"
+  },
+  ".planning/codebase": {
+   "files": 4,
+   "deleted_in": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)"
+  },
+  ".planning/issue-clusters": {
+   "files": 5,
+   "deleted_in": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)"
+  },
+  ".planning/phases": {
+   "files": 38,
+   "deleted_in": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)"
+  },
+  ".planning/quick": {
+   "files": 12,
+   "deleted_in": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)"
+  },
+  ".planning/research": {
+   "files": 6,
+   "deleted_in": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)"
+  },
+  "backend/hooks": {
+   "files": 2,
+   "deleted_in": "c4d63ef20 2026-10-03 fix(app): align Electron, backend, packaging and documentation (#2578)"
+  },
+  "backend/worker": {
+   "files": 37,
+   "deleted_in": "daa702448 2026-10-11 feat!: remove remote devices and remote workers (moved to VoiceStudio Pro)"
+  },
+  "backlog": {
+   "files": 1,
+   "deleted_in": "5229a9504 2026-07-30 chore: untrack local backlog/ task tracker (gitignored)"
+  },
+  "backlog/tasks": {
+   "files": 2,
+   "deleted_in": "5229a9504 2026-07-30 chore: untrack local backlog/ task tracker (gitignored)"
+  },
+  "design": {
+   "files": 10,
+   "deleted_in": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)"
+  },
+  "examples/speech-platform": {
+   "files": 1,
+   "deleted_in": "c4d63ef20 2026-10-03 fix(app): align Electron, backend, packaging and documentation (#2578)"
+  },
+  "frontend/e2e": {
+   "files": 5,
+   "deleted_in": "d6348b56f 2026-09-26 chore: retire legacy Tauri app and UI"
+  },
+  "frontend/e2e-perf": {
+   "files": 1,
+   "deleted_in": "d6348b56f 2026-09-26 chore: retire legacy Tauri app and UI"
+  },
+  "frontend/e2e-prod": {
+   "files": 2,
+   "deleted_in": "d6348b56f 2026-09-26 chore: retire legacy Tauri app and UI"
+  },
+  "frontend/src": {
+   "files": 113,
+   "deleted_in": "df194e2a9 2026-07-01 refactor(ui): consolidate component CSS into index.css — collapse to ~one stylesheet (#837)"
+  },
+  "frontend/src-tauri": {
+   "files": 88,
+   "deleted_in": "d6348b56f 2026-09-26 chore: retire legacy Tauri app and UI"
+  },
+  "infra/install-redirect": {
+   "files": 2,
+   "deleted_in": "c4d63ef20 2026-10-03 fix(app): align Electron, backend, packaging and documentation (#2578)"
+  },
+  "pics": {
+   "files": 3,
+   "deleted_in": "f31c44040 2026-04-14 feat: implement v1.2.0 production features including undo/redo, per-segment gain control, model telemetry, and UI polish."
+  },
+  "research": {
+   "files": 1,
+   "deleted_in": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)"
+  },
+  "research/legacy_gradio": {
+   "files": 2,
+   "deleted_in": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)"
+  },
+  "skills/omnivoice": {
+   "files": 1,
+   "deleted_in": "f21fab4e0 2026-09-16 Polish Electron navigation and theme, refresh README and agent skills"
+  },
+  "specs/001-pipeline-error-transparency": {
+   "files": 8,
+   "deleted_in": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)"
+  },
+  "specs/002-windows-model-storage": {
+   "files": 3,
+   "deleted_in": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)"
+  },
+  "specs/003-windows-runtime-integrity": {
+   "files": 3,
+   "deleted_in": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)"
+  },
+  "specs/004-installer-network-resilience": {
+   "files": 3,
+   "deleted_in": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)"
+  },
+  "specs/005-voice-design-validator": {
+   "files": 3,
+   "deleted_in": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)"
+  },
+  "specs/006-dubbing-singing-mode": {
+   "files": 2,
+   "deleted_in": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)"
+  },
+  "specs/007-donate-cta": {
+   "files": 2,
+   "deleted_in": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)"
+  },
+  "tests/evals": {
+   "files": 7,
+   "deleted_in": "340df20a8 2026-11-12 chore(electron): retire unreachable legacy shared pages and feature folders (batch 1)"
+  }
+ },
+ "removed_docs": {
+  "docs/searchable-select-activation.md": "81f13d03d 2026-11-23 test(ui): update SearchableSelect recents tests for click activation, cover focus retention",
+  "electron/src/shared/ui/README.md": "0aa129c16 2026-11-14 chore(electron): retire unreachable legacy shared UI, batch 5 (#2603)",
+  "electron/src/shared/test/visual/README.md": "340df20a8 2026-11-12 chore(electron): retire unreachable legacy shared pages and feature folders (batch 1)",
+  "docs/superpowers/plans/2026-10-28-vulkan-probe-reliability.md": "0ce6f3196 2026-11-08 chore(#3648): drop agent planning doc, credit contributor",
+  "docs/STORE-PUBLISHING-HANDOVER.md": "8ca40db62 2026-11-02 docs: retire obsolete plans and consolidate current guides (#3768)",
+  "docs/css-to-tailwind-migration.md": "8ca40db62 2026-11-02 docs: retire obsolete plans and consolidate current guides (#3768)",
+  "docs/maintenance-pages-modularization.md": "8ca40db62 2026-11-02 docs: retire obsolete plans and consolidate current guides (#3768)",
+  "docs/shadcn-migration.md": "8ca40db62 2026-11-02 docs: retire obsolete plans and consolidate current guides (#3768)",
+  "docs/specs/00-roadmap-elevenlabs-parity.md": "8ca40db62 2026-11-02 docs: retire obsolete plans and consolidate current guides (#3768)",
+  "docs/specs/2026-05-29-v0.3.0-stabilization-sweep.md": "8ca40db62 2026-11-02 docs: retire obsolete plans and consolidate current guides (#3768)",
+  "docs/specs/2026-06-12-elevenlabs-parity-program.md": "8ca40db62 2026-11-02 docs: retire obsolete plans and consolidate current guides (#3768)",
+  "docs/specs/2026-06-13-stories-audiobook-maturity.md": "8ca40db62 2026-11-02 docs: retire obsolete plans and consolidate current guides (#3768)",
+  "docs/specs/longform/22-shared-voice-selector.md": "8ca40db62 2026-11-02 docs: retire obsolete plans and consolidate current guides (#3768)",
+  "docs/specs/longform/23-transcriptions-import.md": "8ca40db62 2026-11-02 docs: retire obsolete plans and consolidate current guides (#3768)",
+  "docs/specs/longform/24-story-audiobook-export.md": "8ca40db62 2026-11-02 docs: retire obsolete plans and consolidate current guides (#3768)",
+  "docs/specs/longform/25-inline-create-voice.md": "8ca40db62 2026-11-02 docs: retire obsolete plans and consolidate current guides (#3768)",
+  "docs/specs/longform/26-gallery-use-handoff.md": "8ca40db62 2026-11-02 docs: retire obsolete plans and consolidate current guides (#3768)",
+  "docs/specs/longform/27-unify-longform-parsers.md": "8ca40db62 2026-11-02 docs: retire obsolete plans and consolidate current guides (#3768)",
+  "docs/specs/longform/29-ovsvoice-format.md": "8ca40db62 2026-11-02 docs: retire obsolete plans and consolidate current guides (#3768)",
+  "docs/specs/longform/30-dub-to-stories.md": "8ca40db62 2026-11-02 docs: retire obsolete plans and consolidate current guides (#3768)",
+  "docs/specs/longform/33-cue-sheet-export.md": "8ca40db62 2026-11-02 docs: retire obsolete plans and consolidate current guides (#3768)",
+  "docs/specs/longform/34-runtime-verify.md": "8ca40db62 2026-11-02 docs: retire obsolete plans and consolidate current guides (#3768)",
+  "docs/specs/studio-v1.md": "8ca40db62 2026-11-02 docs: retire obsolete plans and consolidate current guides (#3768)",
+  "docs/superpowers/plans/2026-05-30-network-sharing.md": "8ca40db62 2026-11-02 docs: retire obsolete plans and consolidate current guides (#3768)",
+  "docs/superpowers/plans/2026-06-02-updates-status-bar.md": "8ca40db62 2026-11-02 docs: retire obsolete plans and consolidate current guides (#3768)",
+  "docs/superpowers/specs/2026-06-01-preview-channel-rollback.md": "8ca40db62 2026-11-02 docs: retire obsolete plans and consolidate current guides (#3768)",
+  "docs/superpowers/specs/2026-06-02-updates-status-bar-design.md": "8ca40db62 2026-11-02 docs: retire obsolete plans and consolidate current guides (#3768)",
+  ".claude/skills/omnivoice/references/engines-comparison.md": "24131b68d 2026-10-27 chore(skills): drop the archived omnivoice skill's helper scripts and references",
+  ".claude/skills/omnivoice/references/mcp-setup.md": "24131b68d 2026-10-27 chore(skills): drop the archived omnivoice skill's helper scripts and references",
+  "docs/adr/inbound-node-mode.md": "daa702448 2026-10-11 feat!: remove remote devices and remote workers (moved to VoiceStudio Pro)",
+  "docs/remote-workers.md": "daa702448 2026-10-11 feat!: remove remote devices and remote workers (moved to VoiceStudio Pro)",
+  "docs/desktop-build.md": "c4d63ef20 2026-10-03 fix(app): align Electron, backend, packaging and documentation (#2578)",
+  "frontend/README.md": "d6348b56f 2026-09-26 chore: retire legacy Tauri app and UI",
+  "skills/omnivoice/SKILL.md": "f21fab4e0 2026-09-16 Polish Electron navigation and theme, refresh README and agent skills",
+  "backlog/tasks/task-1 - Investigate-OmniVoice-VRAM-lifecycle-stuck-model-loads.md": "5229a9504 2026-07-30 chore: untrack local backlog/ task tracker (gitignored)",
+  "backlog/tasks/task-2 - Exploration-durable-fixes-for-OmniVoice-VRAM-pressure.md": "5229a9504 2026-07-30 chore: untrack local backlog/ task tracker (gitignored)",
+  ".agents/rules/antigravity-rtk-rules.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/PROJECT.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/REQUIREMENTS.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/ROADMAP.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/STATE.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/codebase/ARCHITECTURE.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/codebase/CONVENTIONS.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/codebase/INTEGRATIONS.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/codebase/STACK.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/issue-clusters/01-windows-model-storage-hf-cache.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/issue-clusters/02-windows-runtime-integrity.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/issue-clusters/03-installer-bootstrap-network.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/issue-clusters/04-pipeline-error-transparency.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/issue-clusters/05-voice-design-instruct-validator.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/00-gates/00-PATTERNS.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/00-gates/CONTEXT.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/00-gates/PLAN.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/00-gates/RESEARCH.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/00-gates/VERIFICATION.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/01-install-token-persistence-docs-scaffolding-error-ux/01-01-PLAN.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/01-install-token-persistence-docs-scaffolding-error-ux/01-01-SUMMARY.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/01-install-token-persistence-docs-scaffolding-error-ux/01-02-PLAN.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/01-install-token-persistence-docs-scaffolding-error-ux/01-02-SUMMARY.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/01-install-token-persistence-docs-scaffolding-error-ux/01-03-PLAN.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/01-install-token-persistence-docs-scaffolding-error-ux/01-03-SUMMARY.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/01-install-token-persistence-docs-scaffolding-error-ux/01-RESEARCH.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/01-install-token-persistence-docs-scaffolding-error-ux/01-VALIDATION.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/02-engine-isolation-subprocessbackend-indextts-wav-export-dubbi/02-01-PLAN.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/02-engine-isolation-subprocessbackend-indextts-wav-export-dubbi/02-01-SUMMARY.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/02-engine-isolation-subprocessbackend-indextts-wav-export-dubbi/02-02-PLAN.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/02-engine-isolation-subprocessbackend-indextts-wav-export-dubbi/02-02-SUMMARY.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/02-engine-isolation-subprocessbackend-indextts-wav-export-dubbi/02-03-PLAN.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/02-engine-isolation-subprocessbackend-indextts-wav-export-dubbi/02-03-SUMMARY.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/02-engine-isolation-subprocessbackend-indextts-wav-export-dubbi/02-04-PLAN.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/02-engine-isolation-subprocessbackend-indextts-wav-export-dubbi/02-04-SUMMARY.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/02-engine-isolation-subprocessbackend-indextts-wav-export-dubbi/02-RESEARCH.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/03-supertonic-3-engine-installer-mirror-reliability/03-01-PLAN.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/03-supertonic-3-engine-installer-mirror-reliability/03-01-SUMMARY.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/03-supertonic-3-engine-installer-mirror-reliability/03-02-PLAN.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/03-supertonic-3-engine-installer-mirror-reliability/03-RESEARCH.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/04-adaptive-specialty-engines-spike-first/04-01-PLAN.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/04-adaptive-specialty-engines-spike-first/04-01-SUMMARY.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/04-adaptive-specialty-engines-spike-first/04-02-PLAN.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/05-opt-in-bug-reporting/05-01-PLAN.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/05-opt-in-bug-reporting/05-02-PLAN.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/05-opt-in-bug-reporting/05-03-PLAN.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/05-opt-in-bug-reporting/05-RESEARCH.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/06-release-verification-retro/06-01-PLAN.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/06-release-verification-retro/06-02-PLAN.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/06-release-verification-retro/06-03-PLAN.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/06-release-verification-retro/06-04-PLAN.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/phases/06-release-verification-retro/06-RESEARCH.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/quick/260518-ivy-add-loopback-origin-check-to-system-set-/260518-ivy-PLAN.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/quick/260518-ivy-add-loopback-origin-check-to-system-set-/260518-ivy-SUMMARY.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/quick/260518-ivy-add-loopback-origin-check-to-system-set-/260518-ivy-deferred-items.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/quick/260518-lp7-hide-dictation-pill-widget-when-idle-sho/260518-lp7-PLAN.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/quick/260518-lp7-hide-dictation-pill-widget-when-idle-sho/260518-lp7-SUMMARY.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/quick/260518-p0-release-and-security/260518-p0-SUMMARY.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/quick/260613-fdl-fast-model-downloads/260613-fdl-PLAN.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/quick/260613-fdl-fast-model-downloads/260613-fdl-RESEARCH.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/quick/260613-fdl-fast-model-downloads/260613-fdl-SPIKE.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/quick/260613-fdl-fast-model-downloads/260613-fdl-SUMMARY.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/quick/260613-mm2-clean-model-management-v2/260613-mm2-PLAN.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/quick/260613-mm2-clean-model-management-v2/260613-mm2-SUMMARY.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/research/2026-07-10-adjacent-projects.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/research/ARCHITECTURE.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/research/FEATURES.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/research/PITFALLS.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/research/STACK.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".planning/research/SUMMARY.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  "design/00-architecture.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  "design/01-launchpad.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  "design/02-dub-studio.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  "design/03-voice-library.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  "design/04-translation-workbench.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  "design/05-batch-queue.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  "design/06-export-center.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  "design/07-tools.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  "design/08-settings.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  "design/README.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  "research/LEARNINGS.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  "specs/001-pipeline-error-transparency/checklists/requirements.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  "specs/001-pipeline-error-transparency/contracts/sse-error-event.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  "specs/001-pipeline-error-transparency/data-model.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  "specs/001-pipeline-error-transparency/plan.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  "specs/001-pipeline-error-transparency/quickstart.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  "specs/001-pipeline-error-transparency/research.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  "specs/001-pipeline-error-transparency/spec.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  "specs/001-pipeline-error-transparency/tasks.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  "specs/002-windows-model-storage/plan.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  "specs/002-windows-model-storage/spec.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  "specs/002-windows-model-storage/tasks.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  "specs/003-windows-runtime-integrity/plan.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  "specs/003-windows-runtime-integrity/spec.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  "specs/003-windows-runtime-integrity/tasks.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  "specs/004-installer-network-resilience/plan.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  "specs/004-installer-network-resilience/spec.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  "specs/004-installer-network-resilience/tasks.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  "specs/005-voice-design-validator/plan.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  "specs/005-voice-design-validator/spec.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  "specs/005-voice-design-validator/tasks.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  "specs/006-dubbing-singing-mode/plan.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  "specs/006-dubbing-singing-mode/spec.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  "specs/007-donate-cta/plan.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  "specs/007-donate-cta/spec.md": "bd85bab62 2026-07-12 chore: retire finished planning archives from the repo root (#1095)",
+  ".github/ISSUE_TEMPLATE/bug_report.md": "875f840d8 2026-06-14 chore(issues): structured GitHub Issue Forms (bug / install / feature) + config (#456)",
+  ".github/ISSUE_TEMPLATE/feature_request.md": "875f840d8 2026-06-14 chore(issues): structured GitHub Issue Forms (bug / install / feature) + config (#456)",
+  "crash_log.txt": "67328d04f 2026-04-18 refactor: split backend into api/core/services/schemas, harden security + fd pressure, add searchable language picker, fix segment fragmentation"
+ }
+}

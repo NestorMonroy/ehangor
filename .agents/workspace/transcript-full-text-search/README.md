@@ -46,3 +46,19 @@ SHA-256), aunque no sigan *kebab-case*.
 - (ninguno)
 
 Procedencia completa, referencias, dependencias y condiciones: `manifest.json`.
+
+## Segunda pasada de recuperación
+
+Generador del JSON de evidencia (fts.py): con scripts/fts_segments.py, results/fts-result.json y results/fts-evidence.json regenera transcript-full-text-search.json byte a byte.
+
+Procedencia: `/tmp/corr-scripts/gen`.
+
+| Ruta | Papel | SHA-256 | Origen |
+|---|---|---|---|
+| `scripts/fts.py` | script | `fe0e50ab4346…` | `corr-scripts/gen/fts.py` |
+
+Reproducción:
+
+- python3 -I scripts/fts.py scripts/fts_segments.py results/fts-result.json results/fts-evidence.json > out.json; igual byte a byte a doc/quality/experiments/transcript-full-text-search.json (Ejecutado en la segunda pasada).
+
+Disposición del resto de esos directorios: `recovery-inventory/inventory.tsv`.

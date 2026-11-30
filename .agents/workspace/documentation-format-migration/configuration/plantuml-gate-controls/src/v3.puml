@@ -1,0 +1,5 @@
+' header comment
+@startuml
+class Ñandú
+note "a -- b" as N
+@enduml

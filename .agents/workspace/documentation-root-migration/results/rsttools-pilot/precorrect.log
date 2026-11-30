@@ -1,0 +1,18 @@
+replace engineering/mechanism-inventory.md: '`python -m tools.repository.git_hooks commit-msg|pre-push|in'
+replace requirements/requirements-analysis.md: 'archivo por lotes `URL | carpeta | nombre`'
+replace requirements/requirements-analysis.md: '`--vidbee-priority user|subscription|background`'
+replace requirements/supplementary-specification.md: 'no cambia la identidad de una petición | UC-18 A9; vocabular'
+replace architecture/00-vocabulary.md: '| **project lead** (Responsable'
+replace knowledge-base/research/sphinx-analysis.md: '| Linux y Windows |'
+replace quality/verification-model.md: '| Tabla de correspondencia aceptada'
+replace requirements/supplementary-specification.md: '| SUP-I03 |'
+replace project-management/iteration-plan-e2.md: 'uc-10-purge-finished-jobs.md)).'
+replace project-management/iteration-plan-e2.md: '|---|---|---|---|---|\nEspecificaciones completas desde T49'
+escape requirements/functional-requirements.md:429: ['<n>']
+escape standards/requirements-and-modeling.md:95: ['<n>']
+escape standards/templates/finding.md:15: ['<mecanismo>']
+escape standards/templates/functional-requirement.md:12: ['<objeto>', '<verbo>']
+escape standards/templates/functional-requirement.md:14: ['<n>', '<nn>', '<s>']
+escape standards/templates/functional-requirement.md:17: ['<n>', '<nn>']
+escape standards/templates/use-case.md:25: ['<estado>']
+escape standards/templates/use-case.md:26: ['<estado>']

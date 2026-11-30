@@ -1,0 +1,7779 @@
+{
+ "index": {
+  "link_count": [
+   9,
+   9
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [],
+  "text_count": [
+   34,
+   34
+  ],
+  "tags": {
+   "span": [
+    25,
+    26
+   ]
+  }
+ },
+ "requirements/business-requirements": {
+  "link_count": [
+   3,
+   3
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Responsabilidad: catálogo canónico de los requisitos de negocio (BReq): por qué existe ehangor y qué debe lograr, de forma medible, en el nivel 2 de la jerarquía."
+     ],
+     [
+      "p",
+      "Estado: todos candidatos, identificados en la instrucción ehangor 1.0.0 (§29) a partir de la visión, la necesidad del análisis, el caso de negocio y las decisiones de arquitectura aceptadas. Requieren la aprobación del Responsable. No cambian el alcance aceptado: cada uno remite a casos de uso que ya existen."
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Responsabilidad:"
+     ],
+     [
+      "p",
+      "catálogo canónico de los requisitos de negocio (BReq): por qué existe ehangor y qué debe lograr, de forma medible, en el nivel 2 de la jerarquía."
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "todos candidatos, identificados en la instrucción ehangor 1.0.0 (§29) a partir de la visión, la necesidad del análisis, el caso de negocio y las decisiones de arquitectura aceptadas. Requieren la aprobación del Responsable. No cambian el alcance aceptado: cada uno remite a casos de uso que ya existen."
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   77,
+   79
+  ],
+  "tags": {
+   "dd": [
+    0,
+    2
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    2
+   ],
+   "li": [
+    6,
+    4
+   ],
+   "span": [
+    4,
+    7
+   ],
+   "strong": [
+    8,
+    6
+   ],
+   "ul": [
+    2,
+    1
+   ]
+  }
+ },
+ "requirements/business-rules": {
+  "link_count": [
+   10,
+   10
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Fase RUP: Elaboración"
+     ],
+     [
+      "p",
+      "Versión: 3.3 (2026-11-26; instrucción 2.7.0: BR-49 delimitada al modo privado; BR-54 separa preservación y elegibilidad comercial; BR-55 aprobada en su orientación con identidad, ejecución, integridad y reutilización diferenciadas). 3.2 (2026-11-26; instrucción 2.6.0: BR-46 a BR-52 aprobadas con redacción revisada y BR-53, BR-54 nuevas en §2; BR-55 propuesta en §5). 3.1 (2026-11-26; reglas propuestas BR-46 a BR-52, §5, pendientes de aprobación). 3.0 (2026-11-26; alcance aceptado por el Responsable: estado de cada regla según su resolución; BR-29, BR-30 y BR-38 corregidos; BR-40 a BR-45). 2.2 (2026-11-26; resultados de un job, identidad de las variantes, perfiles, credenciales, intercambio, programación, verificación y avisos). 2.1: las condiciones de almacenamiento se separan. 2.0 (2026-11-26). Las reglas vigentes describen el código de main; las propuestas indican la decisión de la que dependen."
+     ],
+     [
+      "p",
+      "Técnica (BABOK v3): 10.9 Business Rules Analysis"
+     ],
+     [
+      "p",
+      "Origen: análisis de requisitos y casos de uso vigentes"
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Fase RUP:"
+     ],
+     [
+      "p",
+      "Elaboración"
+     ],
+     [
+      "dt",
+      "Versión:"
+     ],
+     [
+      "p",
+      "3.3 (2026-11-26; instrucción 2.7.0: BR-49 delimitada al modo privado; BR-54 separa preservación y elegibilidad comercial; BR-55 aprobada en su orientación con identidad, ejecución, integridad y reutilización diferenciadas). 3.2 (2026-11-26; instrucción 2.6.0: BR-46 a BR-52 aprobadas con redacción revisada y BR-53, BR-54 nuevas en §2; BR-55 propuesta en §5). 3.1 (2026-11-26; reglas propuestas BR-46 a BR-52, §5, pendientes de aprobación). 3.0 (2026-11-26; alcance aceptado por el Responsable: estado de cada regla según su resolución; BR-29, BR-30 y BR-38 corregidos; BR-40 a BR-45). 2.2 (2026-11-26; resultados de un job, identidad de las variantes, perfiles, credenciales, intercambio, programación, verificación y avisos). 2.1: las condiciones de almacenamiento se separan. 2.0 (2026-11-26). Las reglas vigentes describen el código de main; las propuestas indican la decisión de la que dependen."
+     ],
+     [
+      "dt",
+      "Técnica (BABOK v3):"
+     ],
+     [
+      "p",
+      "10.9 Business Rules Analysis"
+     ],
+     [
+      "dt",
+      "Origen:"
+     ],
+     [
+      "p",
+      "análisis de requisitos y casos de uso vigentes"
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   419,
+   423
+  ],
+  "tags": {
+   "dd": [
+    0,
+    4
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    4
+   ],
+   "li": [
+    6,
+    2
+   ],
+   "span": [
+    127,
+    132
+   ],
+   "strong": [
+    94,
+    90
+   ],
+   "ul": [
+    2,
+    1
+   ]
+  }
+ },
+ "requirements/failure-conditions": {
+  "link_count": [
+   7,
+   7
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Fase RUP: Elaboración (consolidación de requisitos)"
+     ],
+     [
+      "p",
+      "Versión: 1.4 (2026-11-26; instrucción 2.7.0: condiciones propuestas de las operaciones de procesamiento, §7). 1.3 (2026-11-26; Retry-After, autenticación y directos según las resoluciones aprobadas). 1.2: separa las condiciones de almacenamiento y documenta la cadena de causas"
+     ],
+     [
+      "p",
+      "Responsabilidad: autoridad única sobre qué condiciones impiden o interrumpen una descarga, a qué alcanzan y qué garantiza el producto ante cada una. Los casos de uso enlazan aquí en lugar de repetirlo: UC-03 A2, UC-06, UC-11, UC-15 E2 y UC-17."
+     ],
+     [
+      "p",
+      "Técnicas (BABOK v3): 10.40 Root Cause Analysis, 10.44 State Modelling, 10.17 Decision Modelling (número corregido en la 2.7.0), 10.1 Acceptance and Evaluation Criteria"
+     ],
+     [
+      "p",
+      "Mecanismos actuales:"
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Fase RUP:"
+     ],
+     [
+      "p",
+      "Elaboración (consolidación de requisitos)"
+     ],
+     [
+      "dt",
+      "Versión:"
+     ],
+     [
+      "p",
+      "1.4 (2026-11-26; instrucción 2.7.0: condiciones propuestas de las operaciones de procesamiento, §7). 1.3 (2026-11-26; Retry-After, autenticación y directos según las resoluciones aprobadas). 1.2: separa las condiciones de almacenamiento y documenta la cadena de causas"
+     ],
+     [
+      "dt",
+      "Responsabilidad:"
+     ],
+     [
+      "p",
+      "autoridad única sobre qué condiciones impiden o interrumpen una descarga, a qué alcanzan y qué garantiza el producto ante cada una. Los casos de uso enlazan aquí en lugar de repetirlo: UC-03 A2, UC-06, UC-11, UC-15 E2 y UC-17."
+     ],
+     [
+      "dt",
+      "Técnicas (BABOK v3):"
+     ],
+     [
+      "p",
+      "10.40 Root Cause Analysis, 10.44 State Modelling, 10.17 Decision Modelling (número corregido en la 2.7.0), 10.1 Acceptance and Evaluation Criteria"
+     ],
+     [
+      "dt",
+      "Mecanismos actuales:"
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   376,
+   380
+  ],
+  "tags": {
+   "code": [
+    230,
+    228
+   ],
+   "dd": [
+    0,
+    5
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    5
+   ],
+   "li": [
+    17,
+    12
+   ],
+   "p": [
+    365,
+    364
+   ],
+   "span": [
+    241,
+    247
+   ],
+   "strong": [
+    22,
+    17
+   ],
+   "ul": [
+    4,
+    3
+   ]
+  }
+ },
+ "requirements/functional-requirements": {
+  "link_count": [
+   27,
+   27
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Responsabilidad: catálogo de los requisitos funcionales (FR) derivados de los casos de uso."
+     ],
+     [
+      "p",
+      "Estado: primera derivación, instrucción ehangor 1.0.0 (2026-11-27); cualificación preliminar del procedimiento en la 1.1.0 (§4); procedimiento de derivación, identidad y autoridad del catálogo cualificados en la 1.1.1 (§5 a §7); procedimiento ampliado con las dimensiones de la 1.2.0 (§84), pasos que no derivan FR medidos, casos evaluados contra los contratos individuales y evolución del catálogo hacia una autoridad propia (§5.5 a §5.7, §6.1 y §7.1); decisión pendiente sobre el formato del identificador canónico con alternativas en la 1.2.1 (§6.2). Los 133 FR del §3 se conservan sin cambios como conocimiento existente sujeto a reconciliación (§83 de la 1.2.0). El catálogo del §3 sigue siendo preliminar: que la verificación requirements pase prueba que coincide con las especificaciones, no que cada FR esté cualificado. Los FR heredan el estado de su caso de uso (aceptado o candidato); derivarlos no aprueba nada nuevo."
+     ],
+     [
+      "p",
+      "Fundamento: jerarquía de requisitos, §5."
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Responsabilidad:"
+     ],
+     [
+      "p",
+      "catálogo de los requisitos funcionales (FR) derivados de los casos de uso."
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "primera derivación, instrucción ehangor 1.0.0 (2026-11-27); cualificación preliminar del procedimiento en la 1.1.0 (§4); procedimiento de derivación, identidad y autoridad del catálogo cualificados en la 1.1.1 (§5 a §7); procedimiento ampliado con las dimensiones de la 1.2.0 (§84), pasos que no derivan FR medidos, casos evaluados contra los contratos individuales y evolución del catálogo hacia una autoridad propia (§5.5 a §5.7, §6.1 y §7.1); decisión pendiente sobre el formato del identificador canónico con alternativas en la 1.2.1 (§6.2). Los 133 FR del §3 se conservan sin cambios como conocimiento existente sujeto a reconciliación (§83 de la 1.2.0). El catálogo del §3 sigue siendo preliminar: que la verificación requirements pase prueba que coincide con las especificaciones, no que cada FR esté cualificado. Los FR heredan el estado de su caso de uso (aceptado o candidato); derivarlos no aprueba nada nuevo."
+     ],
+     [
+      "dt",
+      "Fundamento:"
+     ],
+     [
+      "p",
+      "jerarquía de requisitos, §5."
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   1306,
+   1309
+  ],
+  "tags": {
+   "code": [
+    157,
+    155
+   ],
+   "dd": [
+    0,
+    3
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    3
+   ],
+   "li": [
+    46,
+    43
+   ],
+   "span": [
+    227,
+    229
+   ],
+   "strong": [
+    99,
+    96
+   ],
+   "ul": [
+    4,
+    3
+   ]
+  }
+ },
+ "requirements/index": {
+  "link_count": [
+   51,
+   51
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [],
+  "text_count": [
+   53,
+   53
+  ],
+  "tags": {
+   "span": [
+    1,
+    2
+   ]
+  }
+ },
+ "requirements/requirements-analysis": {
+  "link_count": [
+   41,
+   41
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Fase RUP: Elaboración (consolidación del modelo de requisitos tras la campaña T42)"
+     ],
+     [
+      "p",
+      "Versión: 4.3 (2026-11-26; consolidación 2.7.0, §17: modelo de evidencia en dos dimensiones, revisión de disposiciones absolutas, comparación exacta de VoiceStudio y VoiceBlueprintPro, GreenTuber, UC-41, D-25 a D-28 descompuestas). 4.2 (2026-11-26; descubrimiento de IA, privacidad y modelo comercial, §16, instrucción 2.6.0; D-22 a D-24 resueltas; D-25 a D-28 nuevas). 4.1 (2026-11-26; descubrimiento funcional, §15, instrucción 2.5.0). 4.0 (2026-11-26; alcance de 26 casos de uso aceptado por el Responsable; resolución de D-1 a D-21, §9; contratos, §13.11 a §13.19; impacto en la arquitectura, §14). 3.3: reconciliación de exclusiones y contratos transversales. 3.2 (2026-11-26; condiciones de almacenamiento separadas en UC-17 y análisis del acceso con proxy y cookies). 3.1 (añade YTDownload-2026 y VoiceBlueprintPro). 3.0 (2026-11-26). La versión 2.0 se titulaba «funcionamiento sin vigilancia y validación sin esperas»; esta integra el análisis de los proyectos de referencia en el modelo canónico y deja abiertas las decisiones."
+     ],
+     [
+      "p",
+      "Responsabilidad: razonamiento y evidencia del modelo de requisitos. Los requisitos están en sus artefactos: modelo de casos de uso, reglas de negocio, especificación complementaria, catálogo de condiciones de fallo y modelo de validación."
+     ],
+     [
+      "p",
+      "Técnicas (BABOK v3): ver §5.2."
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Fase RUP:"
+     ],
+     [
+      "p",
+      "Elaboración (consolidación del modelo de requisitos tras la campaña T42)"
+     ],
+     [
+      "dt",
+      "Versión:"
+     ],
+     [
+      "p",
+      "4.3 (2026-11-26; consolidación 2.7.0, §17: modelo de evidencia en dos dimensiones, revisión de disposiciones absolutas, comparación exacta de VoiceStudio y VoiceBlueprintPro, GreenTuber, UC-41, D-25 a D-28 descompuestas). 4.2 (2026-11-26; descubrimiento de IA, privacidad y modelo comercial, §16, instrucción 2.6.0; D-22 a D-24 resueltas; D-25 a D-28 nuevas). 4.1 (2026-11-26; descubrimiento funcional, §15, instrucción 2.5.0). 4.0 (2026-11-26; alcance de 26 casos de uso aceptado por el Responsable; resolución de D-1 a D-21, §9; contratos, §13.11 a §13.19; impacto en la arquitectura, §14). 3.3: reconciliación de exclusiones y contratos transversales. 3.2 (2026-11-26; condiciones de almacenamiento separadas en UC-17 y análisis del acceso con proxy y cookies). 3.1 (añade YTDownload-2026 y VoiceBlueprintPro). 3.0 (2026-11-26). La versión 2.0 se titulaba «funcionamiento sin vigilancia y validación sin esperas»; esta integra el análisis de los proyectos de referencia en el modelo canónico y deja abiertas las decisiones."
+     ],
+     [
+      "dt",
+      "Responsabilidad:"
+     ],
+     [
+      "p",
+      "razonamiento y evidencia del modelo de requisitos. Los requisitos están en sus artefactos: modelo de casos de uso, reglas de negocio, especificación complementaria, catálogo de condiciones de fallo y modelo de validación."
+     ],
+     [
+      "dt",
+      "Técnicas (BABOK v3):"
+     ],
+     [
+      "p",
+      "ver §5.2."
+     ]
+    ]
+   },
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      ""
+     ],
+     [
+      "p",
+      ""
+     ]
+    ],
+    "after": [
+     [
+      "cell",
+      ""
+     ],
+     [
+      "cell",
+      ""
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   4974,
+   4978
+  ],
+  "tags": {
+   "code": [
+    1234,
+    1216
+   ],
+   "dd": [
+    0,
+    4
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    4
+   ],
+   "li": [
+    432,
+    428
+   ],
+   "p": [
+    4866,
+    4864
+   ],
+   "span": [
+    1368,
+    1365
+   ],
+   "strong": [
+    484,
+    480
+   ],
+   "ul": [
+    105,
+    104
+   ]
+  }
+ },
+ "requirements/requirements-classification": {
+  "link_count": [
+   4,
+   4
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Responsabilidad: clasificar las reglas de negocio con los cinco tipos y su modalidad (§28 de la instrucción) y los requisitos suplementarios en RNF, restricciones y funciones transversales (§34). Los textos de cada requisito siguen en su catálogo: aquí solo se citan los identificadores."
+     ],
+     [
+      "p",
+      "Estado: clasificación propuesta en la instrucción ehangor 1.0.0 (2026-11-27), pendiente de revisión del Responsable. No cambia ninguna regla, ningún suplementario ni su estado de aprobación."
+     ],
+     [
+      "p",
+      "Fundamento: reglas de negocio y jerarquía de requisitos de la base de conocimiento."
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Responsabilidad:"
+     ],
+     [
+      "p",
+      "clasificar las reglas de negocio con los cinco tipos y su modalidad (§28 de la instrucción) y los requisitos suplementarios en RNF, restricciones y funciones transversales (§34). Los textos de cada requisito siguen en su catálogo: aquí solo se citan los identificadores."
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "clasificación propuesta en la instrucción ehangor 1.0.0 (2026-11-27), pendiente de revisión del Responsable. No cambia ninguna regla, ningún suplementario ni su estado de aprobación."
+     ],
+     [
+      "dt",
+      "Fundamento:"
+     ],
+     [
+      "p",
+      "reglas de negocio y jerarquía de requisitos de la base de conocimiento."
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   424,
+   427
+  ],
+  "tags": {
+   "dd": [
+    0,
+    3
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    3
+   ],
+   "li": [
+    6,
+    3
+   ],
+   "span": [
+    10,
+    14
+   ],
+   "strong": [
+    10,
+    7
+   ],
+   "ul": [
+    2,
+    1
+   ]
+  }
+ },
+ "requirements/supplementary-specification": {
+  "link_count": [
+   73,
+   73
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Fase RUP: Inicio"
+     ],
+     [
+      "p",
+      "Versión: 3.5 (2026-11-27; ehangor 1.0.0: SUP-F03 con el prefijo EHANGOR_; SUP-C03, SUP-L02 y SUP-U01 revisados por ADR-0038; SUP-L03 con la ubicación nueva del material de referencia). 3.4 (2026-11-26; instrucción 2.7.0: SUP-D03 sin la prohibición general de analítica y telemetría, que no estaba aprobada; SUP-P10 propuesto). 3.3 (2026-11-26; instrucción 2.6.0: SUP-I06, SUP-D02, SUP-C11 a SUP-C13 y SUP-U06 aceptados; SUP-C13 aplica solo si se elige Google Play; nuevos SUP-SEC07 y SUP-D03). 3.2 (2026-11-26; propuestos SUP-I06, SUP-D02, SUP-C11 a SUP-C13 y SUP-U06, pendientes de aprobación). 3.1 (2026-11-26; Analysis and Design: independencia de la interfaz, contratos públicos versionados, portabilidad de identidades, capacidades por ambiente, compatibilidad de instalaciones). 3.0 (2026-11-26; alcance aceptado; seguridad de entradas y rutas, retención, contrato programático). 2.1 (2026-11-26; reconciliación de exclusiones: interoperabilidad, compatibilidad multimedia, portabilidad, credenciales y respaldo). 2.0: consolidación del modelo de requisitos"
+     ],
+     [
+      "p",
+      "Técnica (BABOK v3): 10.30 Non-Functional Requirements Analysis"
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Fase RUP:"
+     ],
+     [
+      "p",
+      "Inicio"
+     ],
+     [
+      "dt",
+      "Versión:"
+     ],
+     [
+      "p",
+      "3.5 (2026-11-27; ehangor 1.0.0: SUP-F03 con el prefijo EHANGOR_; SUP-C03, SUP-L02 y SUP-U01 revisados por ADR-0038; SUP-L03 con la ubicación nueva del material de referencia). 3.4 (2026-11-26; instrucción 2.7.0: SUP-D03 sin la prohibición general de analítica y telemetría, que no estaba aprobada; SUP-P10 propuesto). 3.3 (2026-11-26; instrucción 2.6.0: SUP-I06, SUP-D02, SUP-C11 a SUP-C13 y SUP-U06 aceptados; SUP-C13 aplica solo si se elige Google Play; nuevos SUP-SEC07 y SUP-D03). 3.2 (2026-11-26; propuestos SUP-I06, SUP-D02, SUP-C11 a SUP-C13 y SUP-U06, pendientes de aprobación). 3.1 (2026-11-26; Analysis and Design: independencia de la interfaz, contratos públicos versionados, portabilidad de identidades, capacidades por ambiente, compatibilidad de instalaciones). 3.0 (2026-11-26; alcance aceptado; seguridad de entradas y rutas, retención, contrato programático). 2.1 (2026-11-26; reconciliación de exclusiones: interoperabilidad, compatibilidad multimedia, portabilidad, credenciales y respaldo). 2.0: consolidación del modelo de requisitos"
+     ],
+     [
+      "dt",
+      "Técnica (BABOK v3):"
+     ],
+     [
+      "p",
+      "10.30 Non-Functional Requirements Analysis"
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   283,
+   286
+  ],
+  "tags": {
+   "dd": [
+    0,
+    3
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    3
+   ],
+   "li": [
+    3,
+    0
+   ],
+   "span": [
+    176,
+    180
+   ],
+   "strong": [
+    61,
+    58
+   ],
+   "ul": [
+    1,
+    0
+   ]
+  }
+ },
+ "requirements/traceability": {
+  "link_count": [
+   57,
+   57
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Responsabilidad: navegar de las necesidades a la evidencia y de la evidencia a las necesidades; registrar la completitud del análisis y las solicitudes y hallazgos de la transición."
+     ],
+     [
+      "p",
+      "Estado: establecida en la instrucción ehangor 1.0.0 (§35, §54 a §57). La matriz descendente del §3 se genera desde las relaciones canónicas (catálogo de BReq, modelo de procesos, modelo de capacidades y especificaciones) con uv run python -m tools.requirements.check_requirements_model --write, y la verificación requirements falla si un caso de uso no tiene BReq, proceso o capacidad, o si la matriz no coincide."
+     ],
+     [
+      "p",
+      "Fundamento: relaciones semánticas."
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Responsabilidad:"
+     ],
+     [
+      "p",
+      "navegar de las necesidades a la evidencia y de la evidencia a las necesidades; registrar la completitud del análisis y las solicitudes y hallazgos de la transición."
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "establecida en la instrucción ehangor 1.0.0 (§35, §54 a §57). La matriz descendente del §3 se genera desde las relaciones canónicas (catálogo de BReq, modelo de procesos, modelo de capacidades y especificaciones) con uv run python -m tools.requirements.check_requirements_model --write, y la verificación requirements falla si un caso de uso no tiene BReq, proceso o capacidad, o si la matriz no coincide."
+     ],
+     [
+      "dt",
+      "Fundamento:"
+     ],
+     [
+      "p",
+      "relaciones semánticas."
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   861,
+   864
+  ],
+  "tags": {
+   "dd": [
+    0,
+    3
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    3
+   ],
+   "li": [
+    6,
+    3
+   ],
+   "span": [
+    158,
+    162
+   ],
+   "strong": [
+    5,
+    2
+   ],
+   "ul": [
+    2,
+    1
+   ]
+  }
+ },
+ "requirements/use-case-model": {
+  "link_count": [
+   59,
+   59
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Fase RUP: Elaboración"
+     ],
+     [
+      "p",
+      "Versión: 3.5 (2026-11-27; ehangor 1.0.0: requisitos de UC-01 con la build gestionada de ffmpeg, ADR-0038; comando ehangor). 3.4 (2026-11-26; instrucción 2.7.0: UC-33 a UC-40 aceptados, 38 casos de uso aceptados; UC-41 reconciliado como «Adquirir acceso a la aplicación»; candidatos UC-42 y UC-43, §4.3). 3.3 (2026-11-26; instrucción 2.6.0: UC-29 a UC-32 aceptados, 30 casos de uso aceptados; candidatos UC-33 a UC-41 con horizonte futuro, §4.3). 3.2 (2026-11-26; casos de uso candidatos UC-29 a UC-32 y ampliaciones propuestas, §4.3, instrucción 2.5.0). 3.1 (2026-11-26; trazabilidad con la realización arquitectónica y la aplicabilidad por plataforma). 3.0 (2026-11-26; alcance de los 26 casos de uso aceptado por el Responsable). 2.1: reconciliación de exclusiones, UC-18 a UC-28. 2.0 (2026-11-26; consolidación del modelo de requisitos). La 1.1 era la auditoría previa a la aceptación (T49)."
+     ],
+     [
+      "p",
+      "Términos: vocabulario"
+     ],
+     [
+      "p",
+      "Razonamiento y evidencia: análisis de requisitos"
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Fase RUP:"
+     ],
+     [
+      "p",
+      "Elaboración"
+     ],
+     [
+      "dt",
+      "Versión:"
+     ],
+     [
+      "p",
+      "3.5 (2026-11-27; ehangor 1.0.0: requisitos de UC-01 con la build gestionada de ffmpeg, ADR-0038; comando ehangor). 3.4 (2026-11-26; instrucción 2.7.0: UC-33 a UC-40 aceptados, 38 casos de uso aceptados; UC-41 reconciliado como «Adquirir acceso a la aplicación»; candidatos UC-42 y UC-43, §4.3). 3.3 (2026-11-26; instrucción 2.6.0: UC-29 a UC-32 aceptados, 30 casos de uso aceptados; candidatos UC-33 a UC-41 con horizonte futuro, §4.3). 3.2 (2026-11-26; casos de uso candidatos UC-29 a UC-32 y ampliaciones propuestas, §4.3, instrucción 2.5.0). 3.1 (2026-11-26; trazabilidad con la realización arquitectónica y la aplicabilidad por plataforma). 3.0 (2026-11-26; alcance de los 26 casos de uso aceptado por el Responsable). 2.1: reconciliación de exclusiones, UC-18 a UC-28. 2.0 (2026-11-26; consolidación del modelo de requisitos). La 1.1 era la auditoría previa a la aceptación (T49)."
+     ],
+     [
+      "dt",
+      "Términos:"
+     ],
+     [
+      "p",
+      "vocabulario"
+     ],
+     [
+      "dt",
+      "Razonamiento y evidencia:"
+     ],
+     [
+      "p",
+      "análisis de requisitos"
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   1158,
+   1162
+  ],
+  "tags": {
+   "dd": [
+    0,
+    4
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    4
+   ],
+   "li": [
+    28,
+    24
+   ],
+   "span": [
+    178,
+    183
+   ],
+   "strong": [
+    81,
+    77
+   ],
+   "ul": [
+    7,
+    6
+   ]
+  }
+ },
+ "requirements/use-cases/uc-01-install-and-verify-environment": {
+  "link_count": [
+   13,
+   13
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: el entorno queda instalado y verificado, listo para descargar, siguiendo solo el README."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Disparador: el User quiere usar el programa por primera vez, o tras actualizar el clon."
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: sí"
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, 2026-11-26); pasos 1 y 6 y flujos A1, A2, A4 y A5 revisados el 2026-11-27 por ADR-0038 (ffmpeg fuera del repositorio), sin cambiar el objetivo ni los identificadores. Implementación: los escenarios originales están implementados; los ampliados tienen la marca de su flujo ([estado: …])."
+     ],
+     [
+      "p",
+      "Verificación: escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, registro)."
+     ],
+     [
+      "p",
+      "Decisiones relacionadas: ADR-0003, ADR-0005 (reemplazada por ADR-0038), ADR-0006, ADR-0018, ADR-0020"
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "el entorno queda instalado y verificado, listo para descargar, siguiendo solo el README."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "el User quiere usar el programa por primera vez, o tras actualizar el clon."
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "sí"
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, 2026-11-26); pasos 1 y 6 y flujos A1, A2, A4 y A5 revisados el 2026-11-27 por ADR-0038 (ffmpeg fuera del repositorio), sin cambiar el objetivo ni los identificadores. Implementación: los escenarios originales están implementados; los ampliados tienen la marca de su flujo ([estado: …])."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, registro)."
+     ],
+     [
+      "dt",
+      "Decisiones relacionadas:"
+     ],
+     [
+      "p",
+      "ADR-0003, ADR-0005 (reemplazada por ADR-0038), ADR-0006, ADR-0018, ADR-0020"
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   74,
+   81
+  ],
+  "tags": {
+   "code": [
+    66,
+    65
+   ],
+   "dd": [
+    0,
+    7
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    7
+   ],
+   "li": [
+    43,
+    36
+   ],
+   "span": [
+    111,
+    118
+   ],
+   "strong": [
+    26,
+    19
+   ],
+   "ul": [
+    6,
+    5
+   ]
+  }
+ },
+ "requirements/use-cases/uc-02-enqueue-media": {
+  "link_count": [
+   15,
+   15
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: los contenidos que interesan al User quedan en la cola, con sus opciones, para descargarse después."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Disparador: el User encuentra contenidos que quiere descargar."
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: sí"
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, 2026-11-26). Implementación: los escenarios originales están implementados; los ampliados tienen la marca de su flujo ([estado: …])."
+     ],
+     [
+      "p",
+      "Verificación: escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, registro)."
+     ],
+     [
+      "p",
+      "Ampliaciones aceptadas (instrucción 2.6.0): A15, A16, A17 y E1, propuestas en la 2.5.0, y A18 (D-22); análisis de requisitos, §15."
+     ],
+     [
+      "p",
+      "Decisiones relacionadas: ADR-0009, ADR-0010"
+     ],
+     [
+      "p",
+      "Diseño: Parte 2, §1.1"
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "los contenidos que interesan al User quedan en la cola, con sus opciones, para descargarse después."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "el User encuentra contenidos que quiere descargar."
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "sí"
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, 2026-11-26). Implementación: los escenarios originales están implementados; los ampliados tienen la marca de su flujo ([estado: …])."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, registro)."
+     ],
+     [
+      "dt",
+      "Ampliaciones aceptadas (instrucción 2.6.0):"
+     ],
+     [
+      "p",
+      "A15, A16, A17 y E1, propuestas en la 2.5.0, y A18 (D-22); análisis de requisitos, §15."
+     ],
+     [
+      "dt",
+      "Decisiones relacionadas:"
+     ],
+     [
+      "p",
+      "ADR-0009, ADR-0010"
+     ],
+     [
+      "dt",
+      "Diseño:"
+     ],
+     [
+      "p",
+      "Parte 2, §1.1"
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   66,
+   75
+  ],
+  "tags": {
+   "code": [
+    85,
+    83
+   ],
+   "dd": [
+    0,
+    9
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    9
+   ],
+   "li": [
+    44,
+    35
+   ],
+   "span": [
+    147,
+    155
+   ],
+   "strong": [
+    33,
+    24
+   ],
+   "ul": [
+    7,
+    6
+   ]
+  }
+ },
+ "requirements/use-cases/uc-03-download-single-media": {
+  "link_count": [
+   19,
+   19
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: los contenidos de la cola quedan descargados en la carpeta de destino sin que el User vigile cada descarga."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Actor secundario: Media site"
+     ],
+     [
+      "p",
+      "Disparador: el User ejecuta run."
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: sí (recorre todos los componentes)"
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, 2026-11-26). Implementación: los escenarios originales están implementados; los ampliados tienen la marca de su flujo ([estado: …])."
+     ],
+     [
+      "p",
+      "Verificación: escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, registro)."
+     ],
+     [
+      "p",
+      "Decisiones relacionadas: ADR-0008, ADR-0010, ADR-0013"
+     ],
+     [
+      "p",
+      "Diseño: Parte 2, §1.2 y §1.3"
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "los contenidos de la cola quedan descargados en la carpeta de destino sin que el User vigile cada descarga."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Actor secundario:"
+     ],
+     [
+      "p",
+      "Media site"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "el User ejecuta run."
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "sí (recorre todos los componentes)"
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, 2026-11-26). Implementación: los escenarios originales están implementados; los ampliados tienen la marca de su flujo ([estado: …])."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, registro)."
+     ],
+     [
+      "dt",
+      "Decisiones relacionadas:"
+     ],
+     [
+      "p",
+      "ADR-0008, ADR-0010, ADR-0013"
+     ],
+     [
+      "dt",
+      "Diseño:"
+     ],
+     [
+      "p",
+      "Parte 2, §1.2 y §1.3"
+     ]
+    ]
+   },
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "A5. --keep-waiting [estado: implementado] (paso 12): el sistema no termina; espera jobs nuevos."
+     ]
+    ],
+    "after": [
+     [
+      "p",
+      "A5. –keep-waiting [estado: implementado] (paso 12): el sistema no termina; espera jobs nuevos."
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   88,
+   97
+  ],
+  "tags": {
+   "code": [
+    102,
+    99
+   ],
+   "dd": [
+    0,
+    9
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    9
+   ],
+   "li": [
+    57,
+    48
+   ],
+   "span": [
+    156,
+    163
+   ],
+   "strong": [
+    43,
+    34
+   ],
+   "ul": [
+    7,
+    6
+   ]
+  }
+ },
+ "requirements/use-cases/uc-04-expand-playlist": {
+  "link_count": [
+   6,
+   6
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: cada entrada de una playlist o de un canal queda como una descarga propia, sin descargar dos veces el mismo contenido."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Actor secundario: Media site"
+     ],
+     [
+      "p",
+      "Disparador: run toma un job cuya URL resulta ser una playlist."
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: sí"
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, 2026-11-26). Implementación: los escenarios originales están implementados; los ampliados tienen la marca de su flujo ([estado: …])."
+     ],
+     [
+      "p",
+      "Verificación: escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, registro)."
+     ],
+     [
+      "p",
+      "Decisiones relacionadas: ADR-0009, ADR-0012"
+     ],
+     [
+      "p",
+      "Diseño: Parte 2, §1.2"
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "cada entrada de una playlist o de un canal queda como una descarga propia, sin descargar dos veces el mismo contenido."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Actor secundario:"
+     ],
+     [
+      "p",
+      "Media site"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "run toma un job cuya URL resulta ser una playlist."
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "sí"
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, 2026-11-26). Implementación: los escenarios originales están implementados; los ampliados tienen la marca de su flujo ([estado: …])."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, registro)."
+     ],
+     [
+      "dt",
+      "Decisiones relacionadas:"
+     ],
+     [
+      "p",
+      "ADR-0009, ADR-0012"
+     ],
+     [
+      "dt",
+      "Diseño:"
+     ],
+     [
+      "p",
+      "Parte 2, §1.2"
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   57,
+   66
+  ],
+  "tags": {
+   "code": [
+    54,
+    53
+   ],
+   "dd": [
+    0,
+    9
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    9
+   ],
+   "li": [
+    36,
+    27
+   ],
+   "span": [
+    71,
+    80
+   ],
+   "strong": [
+    24,
+    15
+   ],
+   "ul": [
+    6,
+    5
+   ]
+  }
+ },
+ "requirements/use-cases/uc-05-cancel-job": {
+  "link_count": [
+   9,
+   9
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: un job deja de ejecutarse sin dejar procesos vivos ni perder sus archivos parciales."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Disparador: el User decide que ya no quiere un contenido, o que una descarga debe parar."
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: sí"
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, 2026-11-26). Implementación: los escenarios originales están implementados; los ampliados tienen la marca de su flujo ([estado: …])."
+     ],
+     [
+      "p",
+      "Verificación: escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, registro)."
+     ],
+     [
+      "p",
+      "Ampliaciones aceptadas (instrucción 2.6.0): A10, propuestas en la 2.5.0; análisis de requisitos, §15."
+     ],
+     [
+      "p",
+      "Decisiones relacionadas: ADR-0008, ADR-0013"
+     ],
+     [
+      "p",
+      "Diseño: Parte 2, §1.4"
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "un job deja de ejecutarse sin dejar procesos vivos ni perder sus archivos parciales."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "el User decide que ya no quiere un contenido, o que una descarga debe parar."
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "sí"
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, 2026-11-26). Implementación: los escenarios originales están implementados; los ampliados tienen la marca de su flujo ([estado: …])."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, registro)."
+     ],
+     [
+      "dt",
+      "Ampliaciones aceptadas (instrucción 2.6.0):"
+     ],
+     [
+      "p",
+      "A10, propuestas en la 2.5.0; análisis de requisitos, §15."
+     ],
+     [
+      "dt",
+      "Decisiones relacionadas:"
+     ],
+     [
+      "p",
+      "ADR-0008, ADR-0013"
+     ],
+     [
+      "dt",
+      "Diseño:"
+     ],
+     [
+      "p",
+      "Parte 2, §1.4"
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   89,
+   98
+  ],
+  "tags": {
+   "code": [
+    92,
+    85
+   ],
+   "dd": [
+    0,
+    9
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    9
+   ],
+   "li": [
+    43,
+    34
+   ],
+   "span": [
+    130,
+    133
+   ],
+   "strong": [
+    33,
+    24
+   ],
+   "ul": [
+    7,
+    6
+   ]
+  }
+ },
+ "requirements/use-cases/uc-06-recover-and-resume-queue": {
+  "link_count": [
+   8,
+   8
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: la cola continúa tras un cierre inesperado sin perder jobs ni lo ya descargado."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Actor secundario: Media site"
+     ],
+     [
+      "p",
+      "Disparador: el User ejecuta run después de un cierre inesperado o de un Ctrl+C."
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: sí"
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, 2026-11-26). Implementación: los escenarios originales están implementados; los ampliados tienen la marca de su flujo ([estado: …])."
+     ],
+     [
+      "p",
+      "Verificación: escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, registro)."
+     ],
+     [
+      "p",
+      "Decisiones relacionadas: ADR-0010"
+     ],
+     [
+      "p",
+      "Diseño: Parte 2, §1.5"
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "la cola continúa tras un cierre inesperado sin perder jobs ni lo ya descargado."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Actor secundario:"
+     ],
+     [
+      "p",
+      "Media site"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "el User ejecuta run después de un cierre inesperado o de un Ctrl+C."
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "sí"
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, 2026-11-26). Implementación: los escenarios originales están implementados; los ampliados tienen la marca de su flujo ([estado: …])."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, registro)."
+     ],
+     [
+      "dt",
+      "Decisiones relacionadas:"
+     ],
+     [
+      "p",
+      "ADR-0010"
+     ],
+     [
+      "dt",
+      "Diseño:"
+     ],
+     [
+      "p",
+      "Parte 2, §1.5"
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   75,
+   84
+  ],
+  "tags": {
+   "code": [
+    56,
+    53
+   ],
+   "dd": [
+    0,
+    9
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    9
+   ],
+   "li": [
+    43,
+    34
+   ],
+   "span": [
+    84,
+    91
+   ],
+   "strong": [
+    29,
+    20
+   ],
+   "ul": [
+    7,
+    6
+   ]
+  }
+ },
+ "requirements/use-cases/uc-07-retry-job": {
+  "link_count": [
+   6,
+   6
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: los jobs fallidos o cancelados vuelven a la cola y continúan desde lo ya descargado."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Disparador: el User ve jobs FAILED o CANCELLED que quiere volver a intentar."
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: no (reutiliza las job requests de UC-05 y la reanudación de UC-06)"
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, 2026-11-26). Implementación: los escenarios originales están implementados; los ampliados tienen la marca de su flujo ([estado: …])."
+     ],
+     [
+      "p",
+      "Verificación: escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, registro)."
+     ],
+     [
+      "p",
+      "Decisiones relacionadas: ADR-0010, ADR-0030"
+     ],
+     [
+      "p",
+      "Diseño: Parte 2, §2.4 y §4.1"
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "los jobs fallidos o cancelados vuelven a la cola y continúan desde lo ya descargado."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "el User ve jobs FAILED o CANCELLED que quiere volver a intentar."
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "no (reutiliza las job requests de UC-05 y la reanudación de UC-06)"
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, 2026-11-26). Implementación: los escenarios originales están implementados; los ampliados tienen la marca de su flujo ([estado: …])."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, registro)."
+     ],
+     [
+      "dt",
+      "Decisiones relacionadas:"
+     ],
+     [
+      "p",
+      "ADR-0010, ADR-0030"
+     ],
+     [
+      "dt",
+      "Diseño:"
+     ],
+     [
+      "p",
+      "Parte 2, §2.4 y §4.1"
+     ]
+    ]
+   },
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "A1. --all-failed [estado: implementado] (paso 1): se registran los reintentos de todos los jobs FAILED; los CANCELLED no se incluyen. Sin jobs FAILED, el sistema informa No failed jobs to retry y termina con código 0."
+     ]
+    ],
+    "after": [
+     [
+      "p",
+      "A1. –all-failed [estado: implementado] (paso 1): se registran los reintentos de todos los jobs FAILED; los CANCELLED no se incluyen. Sin jobs FAILED, el sistema informa No failed jobs to retry y termina con código 0."
+     ]
+    ]
+   },
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "E1. Sin ids ni --all-failed: [estado: implementado] error de uso, código 2."
+     ]
+    ],
+    "after": [
+     [
+      "p",
+      "E1. Sin ids ni –all-failed: [estado: implementado] error de uso, código 2."
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   80,
+   88
+  ],
+  "tags": {
+   "code": [
+    81,
+    77
+   ],
+   "dd": [
+    0,
+    8
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    8
+   ],
+   "li": [
+    36,
+    28
+   ],
+   "span": [
+    125,
+    130
+   ],
+   "strong": [
+    26,
+    18
+   ],
+   "ul": [
+    7,
+    6
+   ]
+  }
+ },
+ "requirements/use-cases/uc-08-list-jobs": {
+  "link_count": [
+   2,
+   2
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: el User ve el estado de la cola sin cambiar nada."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Disparador: el User quiere saber qué hay en la cola y cómo va."
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: no"
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, 2026-11-26). Implementación: los escenarios originales están implementados; los ampliados tienen la marca de su flujo ([estado: …])."
+     ],
+     [
+      "p",
+      "Verificación: escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, registro)."
+     ],
+     [
+      "p",
+      "Diseño: Parte 2, §4.1"
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "el User ve el estado de la cola sin cambiar nada."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "el User quiere saber qué hay en la cola y cómo va."
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "no"
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, 2026-11-26). Implementación: los escenarios originales están implementados; los ampliados tienen la marca de su flujo ([estado: …])."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, registro)."
+     ],
+     [
+      "dt",
+      "Diseño:"
+     ],
+     [
+      "p",
+      "Parte 2, §4.1"
+     ]
+    ]
+   },
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "A2. --parent [estado: implementado] (paso 2): solo los hijos directos de esa expansión."
+     ]
+    ],
+    "after": [
+     [
+      "p",
+      "A2. –parent [estado: implementado] (paso 2): solo los hijos directos de esa expansión."
+     ]
+    ]
+   },
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "E2. --parent de un job inexistente: [estado: implementado] código 2."
+     ]
+    ],
+    "after": [
+     [
+      "p",
+      "E2. –parent de un job inexistente: [estado: implementado] código 2."
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   44,
+   51
+  ],
+  "tags": {
+   "code": [
+    26,
+    23
+   ],
+   "dd": [
+    0,
+    7
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    7
+   ],
+   "li": [
+    27,
+    20
+   ],
+   "span": [
+    59,
+    64
+   ],
+   "strong": [
+    21,
+    14
+   ],
+   "ul": [
+    6,
+    5
+   ]
+  }
+ },
+ "requirements/use-cases/uc-09-show-job": {
+  "link_count": [
+   2,
+   2
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: el User ve todos los datos de un job: su archivo o por qué falló."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Disparador: el User quiere saber dónde quedó un contenido o por qué falló."
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: no"
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, 2026-11-26). Implementación: los escenarios originales están implementados; los ampliados tienen la marca de su flujo ([estado: …])."
+     ],
+     [
+      "p",
+      "Verificación: escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, registro)."
+     ],
+     [
+      "p",
+      "Diseño: Parte 2, §4.1"
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "el User ve todos los datos de un job: su archivo o por qué falló."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "el User quiere saber dónde quedó un contenido o por qué falló."
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "no"
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, 2026-11-26). Implementación: los escenarios originales están implementados; los ampliados tienen la marca de su flujo ([estado: …])."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, registro)."
+     ],
+     [
+      "dt",
+      "Diseño:"
+     ],
+     [
+      "p",
+      "Parte 2, §4.1"
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   45,
+   52
+  ],
+  "tags": {
+   "dd": [
+    0,
+    7
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    7
+   ],
+   "li": [
+    26,
+    19
+   ],
+   "span": [
+    41,
+    49
+   ],
+   "strong": [
+    21,
+    14
+   ],
+   "ul": [
+    6,
+    5
+   ]
+  }
+ },
+ "requirements/use-cases/uc-10-purge-finished-jobs": {
+  "link_count": [
+   7,
+   7
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: la cola queda sin los jobs terminados que ya no interesan, sin tocar ningún archivo descargado."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Disparador: la lista de jobs crece con jobs terminados."
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: no"
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, 2026-11-26). Implementación: los escenarios originales están implementados; los ampliados tienen la marca de su flujo ([estado: …])."
+     ],
+     [
+      "p",
+      "Verificación: escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, registro)."
+     ],
+     [
+      "p",
+      "Ampliaciones aceptadas (instrucción 2.6.0): A7, propuestas en la 2.5.0; análisis de requisitos, §15."
+     ],
+     [
+      "p",
+      "Decisiones relacionadas: ADR-0010 (ids que no se reutilizan), ADR-0030"
+     ],
+     [
+      "p",
+      "Diseño: Parte 2, §4.1"
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "la cola queda sin los jobs terminados que ya no interesan, sin tocar ningún archivo descargado."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "la lista de jobs crece con jobs terminados."
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "no"
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, 2026-11-26). Implementación: los escenarios originales están implementados; los ampliados tienen la marca de su flujo ([estado: …])."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "escenarios implementados verificados con pruebas automáticas en desarrollo (Linux); validación en Windows pendiente de la campaña integral (T42 parcial, registro)."
+     ],
+     [
+      "dt",
+      "Ampliaciones aceptadas (instrucción 2.6.0):"
+     ],
+     [
+      "p",
+      "A7, propuestas en la 2.5.0; análisis de requisitos, §15."
+     ],
+     [
+      "dt",
+      "Decisiones relacionadas:"
+     ],
+     [
+      "p",
+      "ADR-0010 (ids que no se reutilizan), ADR-0030"
+     ],
+     [
+      "dt",
+      "Diseño:"
+     ],
+     [
+      "p",
+      "Parte 2, §4.1"
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   82,
+   91
+  ],
+  "tags": {
+   "code": [
+    62,
+    58
+   ],
+   "dd": [
+    0,
+    9
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    9
+   ],
+   "li": [
+    37,
+    28
+   ],
+   "span": [
+    106,
+    112
+   ],
+   "strong": [
+    26,
+    17
+   ],
+   "ul": [
+    7,
+    6
+   ]
+  }
+ },
+ "requirements/use-cases/uc-11-preserve-jobs-under-external-conditions": {
+  "link_count": [
+   16,
+   16
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: cuando algo ajeno al contenido impide descargar (el sitio restringe el acceso o el equipo pierde la conexión), ningún job sano se pierde, no se gastan sus intentos, no se insiste ante quien está restringiendo, y el User sabe qué pasa y qué hará la cola."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Actor secundario: Media site"
+     ],
+     [
+      "p",
+      "Disparador: suceso externo durante run, reconocido por una regla definicional: restricción del sitio (BR-01) o corte de conectividad (BR-05). Las condiciones del almacenamiento tienen su propio caso de uso, UC-17, que comparte el aplazamiento y la política de continuidad."
+     ],
+     [
+      "p",
+      "Relación: extiende UC-03 (pasos 4 a 11) y UC-04 (paso 2). UC-03 funciona sin esta extensión: hoy cada job afectado falla con su motivo (UC-03 A2)."
+     ],
+     [
+      "p",
+      "Prioridad: alta"
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: sí (nuevo job event, control de admisión en la planificación de run)"
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, 2026-11-26). Implementación: ausente. Condiciones técnicas: D-2, D-3 y D-4 (análisis, §9)."
+     ],
+     [
+      "p",
+      "Verificación: sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "p",
+      "Origen: campaña T42 (corte de red en el paso 5.2; bloqueo antibots desde el paso 5.7) y las referencias del análisis, §6."
+     ],
+     [
+      "p",
+      "Historial: consolidó los antiguos UC-11 (bloqueo del sitio), UC-12 (red) y UC-13 (disco), propuestos y retirados el 2026-11-26. El mismo día, el almacenamiento salió de nuevo a UC-17: sus condiciones no se reducen a esperar. Los tres seguían el mismo flujo: reconocer, aplazar, no insistir, informar y continuar. Solo diferían en la regla que los reconoce y en su alcance, que aquí son escenarios."
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "cuando algo ajeno al contenido impide descargar (el sitio restringe el acceso o el equipo pierde la conexión), ningún job sano se pierde, no se gastan sus intentos, no se insiste ante quien está restringiendo, y el User sabe qué pasa y qué hará la cola."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Actor secundario:"
+     ],
+     [
+      "p",
+      "Media site"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "suceso externo durante run, reconocido por una regla definicional: restricción del sitio (BR-01) o corte de conectividad (BR-05). Las condiciones del almacenamiento tienen su propio caso de uso, UC-17, que comparte el aplazamiento y la política de continuidad."
+     ],
+     [
+      "dt",
+      "Relación:"
+     ],
+     [
+      "p",
+      "extiende UC-03 (pasos 4 a 11) y UC-04 (paso 2). UC-03 funciona sin esta extensión: hoy cada job afectado falla con su motivo (UC-03 A2)."
+     ],
+     [
+      "dt",
+      "Prioridad:"
+     ],
+     [
+      "p",
+      "alta"
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "sí (nuevo job event, control de admisión en la planificación de run)"
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, 2026-11-26). Implementación: ausente. Condiciones técnicas: D-2, D-3 y D-4 (análisis, §9)."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "dt",
+      "Origen:"
+     ],
+     [
+      "p",
+      "campaña T42 (corte de red en el paso 5.2; bloqueo antibots desde el paso 5.7) y las referencias del análisis, §6."
+     ],
+     [
+      "dt",
+      "Historial:"
+     ],
+     [
+      "p",
+      "consolidó los antiguos UC-11 (bloqueo del sitio), UC-12 (red) y UC-13 (disco), propuestos y retirados el 2026-11-26. El mismo día, el almacenamiento salió de nuevo a UC-17: sus condiciones no se reducen a esperar. Los tres seguían el mismo flujo: reconocer, aplazar, no insistir, informar y continuar. Solo diferían en la regla que los reconoce y en su alcance, que aquí son escenarios."
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   76,
+   87
+  ],
+  "tags": {
+   "code": [
+    32,
+    31
+   ],
+   "dd": [
+    0,
+    11
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    11
+   ],
+   "li": [
+    50,
+    39
+   ],
+   "span": [
+    62,
+    73
+   ],
+   "strong": [
+    35,
+    24
+   ],
+   "ul": [
+    9,
+    8
+   ]
+  }
+ },
+ "requirements/use-cases/uc-14-control-queue-execution": {
+  "link_count": [
+   8,
+   8
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: el User suspende o detiene de forma ordenada la ejecución de la cola desde cualquier terminal, sin cancelar ningún job ni perder lo descargado, y la reanuda cuando quiere."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Disparador: el User necesita la conexión o el equipo para otra cosa, o quiere que run termine al acabar lo que está haciendo."
+     ],
+     [
+      "p",
+      "Prioridad: baja. Hoy hay una alternativa: Ctrl+C en la terminal de run (UC-05 A6) y volver a ejecutarlo."
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: no (reutiliza las job requests de UC-05 y la interrupción de UC-05 A6)"
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, 2026-11-26). Implementación: ausente (la interrupción con Ctrl+C de UC-05 A6 sí existe). Condición técnica: D-6."
+     ],
+     [
+      "p",
+      "Verificación: sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "p",
+      "Ampliaciones aceptadas (instrucción 2.6.0): A7, A8, A9 y E2, propuestas en la 2.5.0; análisis de requisitos, §15."
+     ],
+     [
+      "p",
+      "Origen:"
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "el User suspende o detiene de forma ordenada la ejecución de la cola desde cualquier terminal, sin cancelar ningún job ni perder lo descargado, y la reanuda cuando quiere."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "el User necesita la conexión o el equipo para otra cosa, o quiere que run termine al acabar lo que está haciendo."
+     ],
+     [
+      "dt",
+      "Prioridad:"
+     ],
+     [
+      "p",
+      "baja. Hoy hay una alternativa: Ctrl+C en la terminal de run (UC-05 A6) y volver a ejecutarlo."
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "no (reutiliza las job requests de UC-05 y la interrupción de UC-05 A6)"
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, 2026-11-26). Implementación: ausente (la interrupción con Ctrl+C de UC-05 A6 sí existe). Condición técnica: D-6."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "dt",
+      "Ampliaciones aceptadas (instrucción 2.6.0):"
+     ],
+     [
+      "p",
+      "A7, A8, A9 y E2, propuestas en la 2.5.0; análisis de requisitos, §15."
+     ],
+     [
+      "dt",
+      "Origen:"
+     ]
+    ]
+   },
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Historial: antes «Pausar y continuar la cola». El nombre describía la solución; la necesidad es controlar temporalmente la ejecución."
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Historial:"
+     ],
+     [
+      "p",
+      "antes «Pausar y continuar la cola». El nombre describía la solución; la necesidad es controlar temporalmente la ejecución."
+     ]
+    ]
+   },
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "A1. pause --now [estado: ausente] (paso 1): los jobs en curso se detienen como con un Ctrl+C y se reanudan al continuar (BR-10)."
+     ]
+    ],
+    "after": [
+     [
+      "p",
+      "A1. pause –now [estado: ausente] (paso 1): los jobs en curso se detienen como con un Ctrl+C y se reanudan al continuar (BR-10)."
+     ]
+    ]
+   },
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "A4. run con la cola en pausa y sin --keep-waiting: [estado: ausente] run espera la continuación con el aviso periódico. Si el User pulsa Ctrl+C, run termina con código 130."
+     ]
+    ],
+    "after": [
+     [
+      "p",
+      "A4. run con la cola en pausa y sin –keep-waiting: [estado: ausente] run espera la continuación con el aviso periódico. Si el User pulsa Ctrl+C, run termina con código 130."
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   59,
+   68
+  ],
+  "tags": {
+   "code": [
+    75,
+    65
+   ],
+   "dd": [
+    0,
+    10
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    10
+   ],
+   "li": [
+    40,
+    30
+   ],
+   "p": [
+    49,
+    48
+   ],
+   "strong": [
+    28,
+    18
+   ],
+   "ul": [
+    7,
+    6
+   ]
+  }
+ },
+ "requirements/use-cases/uc-15-inspect-media-before-enqueueing": {
+  "link_count": [
+   1,
+   1
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: el User sabe qué contiene una URL (título, duración, formatos y calidades disponibles; si es una playlist, cuántas entradas tiene) para decidir qué y cómo encolar, sin descargar nada y sin tocar la cola."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Actor secundario: Media site"
+     ],
+     [
+      "p",
+      "Disparador: el User tiene una URL y no sabe qué formato pedir, si es una playlist o cuánto ocupa."
+     ],
+     [
+      "p",
+      "Prioridad: media"
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: no (reutiliza la extracción de media_extraction; es el único comando de consulta que accede a la red)"
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, 2026-11-26). Implementación: ausente."
+     ],
+     [
+      "p",
+      "Verificación: sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "p",
+      "Origen:"
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "el User sabe qué contiene una URL (título, duración, formatos y calidades disponibles; si es una playlist, cuántas entradas tiene) para decidir qué y cómo encolar, sin descargar nada y sin tocar la cola."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Actor secundario:"
+     ],
+     [
+      "p",
+      "Media site"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "el User tiene una URL y no sabe qué formato pedir, si es una playlist o cuánto ocupa."
+     ],
+     [
+      "dt",
+      "Prioridad:"
+     ],
+     [
+      "p",
+      "media"
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "no (reutiliza la extracción de media_extraction; es el único comando de consulta que accede a la red)"
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, 2026-11-26). Implementación: ausente."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "dt",
+      "Origen:"
+     ]
+    ]
+   },
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "A3. --format SELECTOR [estado: ausente] (paso 4): muestra qué formatos elegiría ese selector, sin descargar."
+     ]
+    ],
+    "after": [
+     [
+      "p",
+      "A3. –format SELECTOR [estado: ausente] (paso 4): muestra qué formatos elegiría ese selector, sin descargar."
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   58,
+   66
+  ],
+  "tags": {
+   "code": [
+    41,
+    40
+   ],
+   "dd": [
+    0,
+    9
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    9
+   ],
+   "li": [
+    39,
+    30
+   ],
+   "p": [
+    48,
+    47
+   ],
+   "span": [
+    61,
+    69
+   ],
+   "strong": [
+    28,
+    19
+   ],
+   "ul": [
+    8,
+    7
+   ]
+  }
+ },
+ "requirements/use-cases/uc-16-prepare-a-diagnostic-report": {
+  "link_count": [
+   0,
+   0
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: el User entrega al Mantenedor, en un solo archivo seguro para compartir, todo lo necesario para entender un problema (entorno, versiones, configuración, estado de la cola, fallos recientes y log) sin copiar consolas ni exponer credenciales."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Actor secundario: Mantenedor (recibe el informe)"
+     ],
+     [
+      "p",
+      "Disparador: algo no funciona y el User quiere reportarlo."
+     ],
+     [
+      "p",
+      "Prioridad: baja"
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: no (reutiliza diagnose y el log)"
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, 2026-11-26). Implementación: ausente (diagnose de UC-01 sí existe)."
+     ],
+     [
+      "p",
+      "Verificación: sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "p",
+      "Origen:"
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "el User entrega al Mantenedor, en un solo archivo seguro para compartir, todo lo necesario para entender un problema (entorno, versiones, configuración, estado de la cola, fallos recientes y log) sin copiar consolas ni exponer credenciales."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Actor secundario:"
+     ],
+     [
+      "p",
+      "Mantenedor (recibe el informe)"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "algo no funciona y el User quiere reportarlo."
+     ],
+     [
+      "dt",
+      "Prioridad:"
+     ],
+     [
+      "p",
+      "baja"
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "no (reutiliza diagnose y el log)"
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, 2026-11-26). Implementación: ausente (diagnose de UC-01 sí existe)."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "dt",
+      "Origen:"
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   57,
+   65
+  ],
+  "tags": {
+   "dd": [
+    0,
+    9
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    9
+   ],
+   "li": [
+    39,
+    30
+   ],
+   "p": [
+    47,
+    46
+   ],
+   "span": [
+    20,
+    30
+   ],
+   "strong": [
+    19,
+    10
+   ],
+   "ul": [
+    9,
+    8
+   ]
+  }
+ },
+ "requirements/use-cases/uc-17-preserve-work-under-storage-failures": {
+  "link_count": [
+   6,
+   6
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: cuando el almacenamiento impide escribir (falta espacio, se excede la cuota, una carpeta no existe o no admite escritura, otro programa retiene un archivo), no se pierde nada de lo descargado, ningún archivo del User se borra para hacer sitio, los jobs que escriben en otras unidades siguen, y el User sabe qué condición es, en qué unidad o carpeta, y qué hacer."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Actor secundario: Sistema de archivos (unidades locales, extraíbles y de red; programas que retienen archivos, como antivirus y clientes de sincronización)"
+     ],
+     [
+      "p",
+      "Disparador:"
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "cuando el almacenamiento impide escribir (falta espacio, se excede la cuota, una carpeta no existe o no admite escritura, otro programa retiene un archivo), no se pierde nada de lo descargado, ningún archivo del User se borra para hacer sitio, los jobs que escriben en otras unidades siguen, y el User sabe qué condición es, en qué unidad o carpeta, y qué hacer."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Actor secundario:"
+     ],
+     [
+      "p",
+      "Sistema de archivos (unidades locales, extraíbles y de red; programas que retienen archivos, como antivirus y clientes de sincronización)"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ]
+    ]
+   },
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Relación: extiende UC-03 (pasos 4 a 11) y UC-04 (paso 2). Comparte con UC-11 el aplazamiento sin gastar intentos (BR-04) y la política de continuidad (D-2). UC-01 A10 hace la misma comprobación preventiva en diagnose."
+     ],
+     [
+      "p",
+      "Prioridad: media"
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: sí: control de admisión por unidad e identificación de la condición en toda la cadena de causas"
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, 2026-11-26). Implementación: ausente; hoy cada condición termina el job FAILED (catálogo de condiciones, §3.2). Condiciones técnicas: D-5 y D-12."
+     ],
+     [
+      "p",
+      "Verificación: sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "p",
+      "Origen:"
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Relación:"
+     ],
+     [
+      "p",
+      "extiende UC-03 (pasos 4 a 11) y UC-04 (paso 2). Comparte con UC-11 el aplazamiento sin gastar intentos (BR-04) y la política de continuidad (D-2). UC-01 A10 hace la misma comprobación preventiva en diagnose."
+     ],
+     [
+      "dt",
+      "Prioridad:"
+     ],
+     [
+      "p",
+      "media"
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "sí: control de admisión por unidad e identificación de la condición en toda la cadena de causas"
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, 2026-11-26). Implementación: ausente; hoy cada condición termina el job FAILED (catálogo de condiciones, §3.2). Condiciones técnicas: D-5 y D-12."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "dt",
+      "Origen:"
+     ]
+    ]
+   },
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Historial: el UC-13 retirado («esperar espacio en disco») solo trataba el disco lleno y se consolidó en UC-11 A3. Esta revisión muestra que el almacenamiento tiene condiciones de naturaleza distinta (espacio, cuota, permisos, disponibilidad, uso compartido), con prevención y reacción propias, y que no todas se resuelven esperando. Por eso vuelve a ser un caso de uso propio, con un identificador nuevo; el 13 no se reutiliza."
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Historial:"
+     ],
+     [
+      "p",
+      "el UC-13 retirado («esperar espacio en disco») solo trataba el disco lleno y se consolidó en UC-11 A3. Esta revisión muestra que el almacenamiento tiene condiciones de naturaleza distinta (espacio, cuota, permisos, disponibilidad, uso compartido), con prevención y reacción propias, y que no todas se resuelven esperando. Por eso vuelve a ser un caso de uso propio, con un identificador nuevo; el 13 no se reutiliza."
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   87,
+   96
+  ],
+  "tags": {
+   "dd": [
+    0,
+    11
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    11
+   ],
+   "li": [
+    58,
+    47
+   ],
+   "p": [
+    77,
+    75
+   ],
+   "span": [
+    71,
+    83
+   ],
+   "strong": [
+    41,
+    30
+   ],
+   "ul": [
+    13,
+    12
+   ]
+  }
+ },
+ "requirements/use-cases/uc-18-manage-download-profiles": {
+  "link_count": [
+   7,
+   7
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: el User guarda combinaciones de preferencias de descarga con un nombre y las reutiliza al encolar, sin repetir opciones ni conocer la sintaxis de yt-dlp. Las preferencias pueden ser calidad, audio o video, subtítulos, metadatos, miniatura, capítulos, carpeta, plantilla de nombres o límite de ancho de banda."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Actor secundario: Programa cliente (encola con un perfil por la línea de comandos)"
+     ],
+     [
+      "p",
+      "Disparador: el User descarga a menudo con las mismas preferencias, o quiere cambiar las preferencias por omisión."
+     ],
+     [
+      "p",
+      "Relación: UC-02 lo usa al encolar (A13); UC-20 guarda los perfiles en la configuración."
+     ],
+     [
+      "p",
+      "Prioridad: media"
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: no; las download options ya se fijan por job al encolar"
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, 2026-11-26). Implementación: ausente. Condición técnica: D-19."
+     ],
+     [
+      "p",
+      "Verificación: sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "p",
+      "Ampliaciones aceptadas (instrucción 2.6.0): A8 y A9, propuestas en la 2.5.0; análisis de requisitos, §15."
+     ],
+     [
+      "p",
+      "Origen:"
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "el User guarda combinaciones de preferencias de descarga con un nombre y las reutiliza al encolar, sin repetir opciones ni conocer la sintaxis de yt-dlp. Las preferencias pueden ser calidad, audio o video, subtítulos, metadatos, miniatura, capítulos, carpeta, plantilla de nombres o límite de ancho de banda."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Actor secundario:"
+     ],
+     [
+      "p",
+      "Programa cliente (encola con un perfil por la línea de comandos)"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "el User descarga a menudo con las mismas preferencias, o quiere cambiar las preferencias por omisión."
+     ],
+     [
+      "dt",
+      "Relación:"
+     ],
+     [
+      "p",
+      "UC-02 lo usa al encolar (A13); UC-20 guarda los perfiles en la configuración."
+     ],
+     [
+      "dt",
+      "Prioridad:"
+     ],
+     [
+      "p",
+      "media"
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "no; las download options ya se fijan por job al encolar"
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, 2026-11-26). Implementación: ausente. Condición técnica: D-19."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "dt",
+      "Ampliaciones aceptadas (instrucción 2.6.0):"
+     ],
+     [
+      "p",
+      "A8 y A9, propuestas en la 2.5.0; análisis de requisitos, §15."
+     ],
+     [
+      "dt",
+      "Origen:"
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   60,
+   70
+  ],
+  "tags": {
+   "dd": [
+    0,
+    11
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    11
+   ],
+   "li": [
+    43,
+    32
+   ],
+   "p": [
+    50,
+    49
+   ],
+   "span": [
+    82,
+    94
+   ],
+   "strong": [
+    35,
+    24
+   ],
+   "ul": [
+    7,
+    6
+   ]
+  }
+ },
+ "requirements/use-cases/uc-19-manage-authorized-access-profiles": {
+  "link_count": [
+   5,
+   5
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: el User configura, una vez, el acceso legítimo que necesita para ciertos sitios (un archivo de cookies que él proporciona, un proxy con o sin credenciales) y lo reutiliza en sus descargas. Sus credenciales nunca se exponen, se copian a la cola ni se mezclan entre sitios."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Actores secundarios: Media site; Proxy"
+     ],
+     [
+      "p",
+      "Disparador:"
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "el User configura, una vez, el acceso legítimo que necesita para ciertos sitios (un archivo de cookies que él proporciona, un proxy con o sin credenciales) y lo reutiliza en sus descargas. Sus credenciales nunca se exponen, se copian a la cola ni se mezclan entre sitios."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Actores secundarios:"
+     ],
+     [
+      "p",
+      "Media site; Proxy"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ]
+    ]
+   },
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Relación: UC-02 A12 y UC-18 lo referencian; UC-01 A11 lo diagnostica; UC-03 lo usa al descargar."
+     ],
+     [
+      "p",
+      "Prioridad: media"
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: sí: ciclo de vida de credenciales, aislamiento por worker y limpieza tras un cierre"
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, 2026-11-26). Implementación: ausente. Condiciones técnicas: D-1 y D-7; la lectura de cookies del navegador (A10) queda condicionada."
+     ],
+     [
+      "p",
+      "Verificación: sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "p",
+      "Propuestas pendientes de aprobación (2.5.0): A11, marcada como propuesta; análisis de requisitos, §15."
+     ],
+     [
+      "p",
+      "Origen:"
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Relación:"
+     ],
+     [
+      "p",
+      "UC-02 A12 y UC-18 lo referencian; UC-01 A11 lo diagnostica; UC-03 lo usa al descargar."
+     ],
+     [
+      "dt",
+      "Prioridad:"
+     ],
+     [
+      "p",
+      "media"
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "sí: ciclo de vida de credenciales, aislamiento por worker y limpieza tras un cierre"
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, 2026-11-26). Implementación: ausente. Condiciones técnicas: D-1 y D-7; la lectura de cookies del navegador (A10) queda condicionada."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "dt",
+      "Propuestas pendientes de aprobación (2.5.0):"
+     ],
+     [
+      "p",
+      "A11, marcada como propuesta; análisis de requisitos, §15."
+     ],
+     [
+      "dt",
+      "Origen:"
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   73,
+   82
+  ],
+  "tags": {
+   "dd": [
+    0,
+    11
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    11
+   ],
+   "li": [
+    54,
+    43
+   ],
+   "p": [
+    63,
+    61
+   ],
+   "span": [
+    75,
+    87
+   ],
+   "strong": [
+    32,
+    21
+   ],
+   "ul": [
+    10,
+    9
+   ]
+  }
+ },
+ "requirements/use-cases/uc-20-manage-application-configuration": {
+  "link_count": [
+   4,
+   4
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: el User sabe qué configuración está vigente y de dónde sale cada valor; la cambia y la valida sin editar archivos a ciegas, y puede llevarla a otro equipo."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Actor secundario: Programa cliente"
+     ],
+     [
+      "p",
+      "Disparador: el programa no se comporta como el User espera, o el User quiere cambiar una preferencia permanente."
+     ],
+     [
+      "p",
+      "Relación: UC-01 valida la configuración al verificar el entorno (A6); UC-18 guarda los perfiles en ella; UC-19 guarda las referencias de acceso, nunca los secretos."
+     ],
+     [
+      "p",
+      "Prioridad: media"
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: no; reutiliza configuration y la precedencia existente (SUP-F03)"
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, 2026-11-26). Implementación: parcial (la carga con precedencia y la validación existen; la consulta, la modificación y el traslado no)."
+     ],
+     [
+      "p",
+      "Verificación: sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "p",
+      "Ampliaciones aceptadas (instrucción 2.6.0): A8, A9 y A10, propuestas en la 2.5.0; análisis de requisitos, §15."
+     ],
+     [
+      "p",
+      "Origen:"
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "el User sabe qué configuración está vigente y de dónde sale cada valor; la cambia y la valida sin editar archivos a ciegas, y puede llevarla a otro equipo."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Actor secundario:"
+     ],
+     [
+      "p",
+      "Programa cliente"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "el programa no se comporta como el User espera, o el User quiere cambiar una preferencia permanente."
+     ],
+     [
+      "dt",
+      "Relación:"
+     ],
+     [
+      "p",
+      "UC-01 valida la configuración al verificar el entorno (A6); UC-18 guarda los perfiles en ella; UC-19 guarda las referencias de acceso, nunca los secretos."
+     ],
+     [
+      "dt",
+      "Prioridad:"
+     ],
+     [
+      "p",
+      "media"
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "no; reutiliza configuration y la precedencia existente (SUP-F03)"
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, 2026-11-26). Implementación: parcial (la carga con precedencia y la validación existen; la consulta, la modificación y el traslado no)."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "dt",
+      "Ampliaciones aceptadas (instrucción 2.6.0):"
+     ],
+     [
+      "p",
+      "A8, A9 y A10, propuestas en la 2.5.0; análisis de requisitos, §15."
+     ],
+     [
+      "dt",
+      "Origen:"
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   114,
+   124
+  ],
+  "tags": {
+   "code": [
+    53,
+    51
+   ],
+   "dd": [
+    0,
+    11
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    11
+   ],
+   "li": [
+    43,
+    32
+   ],
+   "p": [
+    103,
+    102
+   ],
+   "span": [
+    90,
+    101
+   ],
+   "strong": [
+    37,
+    26
+   ],
+   "ul": [
+    8,
+    7
+   ]
+  }
+ },
+ "requirements/use-cases/uc-21-schedule-queue-execution": {
+  "link_count": [
+   4,
+   4
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: la cola descarga solo cuando el User lo permite (más tarde, en ciertas horas, de forma recurrente) sin que él tenga que estar presente para iniciarla ni detenerla, y el User puede consultar y cambiar esa programación."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Actor secundario: Temporizador (el reloj del sistema; para arrancar sin run activo, el Programador de tareas de Windows, D-13)"
+     ],
+     [
+      "p",
+      "Disparador: el User quiere descargar de noche, fuera del horario de trabajo o cuando la conexión es más barata o está libre."
+     ],
+     [
+      "p",
+      "Relación: usa el control de ejecución de UC-14 (pausa, continuación, detención) y la admisión de run. Convive con los aplazamientos de UC-11 y UC-17: una ventana cerrada no aplaza un job, solo impide enviarlo."
+     ],
+     [
+      "p",
+      "Prioridad: media"
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: sí; la programación es una capacidad del producto (D-13, resuelta funcionalmente)"
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, 2026-11-26). Implementación: ausente. Condición técnica: D-13."
+     ],
+     [
+      "p",
+      "Verificación: sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "p",
+      "Ampliaciones aceptadas (instrucción 2.6.0): A10, propuestas en la 2.5.0; análisis de requisitos, §15."
+     ],
+     [
+      "p",
+      "Origen: revisión de la exclusión «lo cubre el Programador de tareas de Windows»: esa herramienta puede arrancar run, pero no ofrece ventanas de descarga ni las combina con la pausa, los aplazamientos y la recuperación de la cola (análisis, §12)."
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "la cola descarga solo cuando el User lo permite (más tarde, en ciertas horas, de forma recurrente) sin que él tenga que estar presente para iniciarla ni detenerla, y el User puede consultar y cambiar esa programación."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Actor secundario:"
+     ],
+     [
+      "p",
+      "Temporizador (el reloj del sistema; para arrancar sin run activo, el Programador de tareas de Windows, D-13)"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "el User quiere descargar de noche, fuera del horario de trabajo o cuando la conexión es más barata o está libre."
+     ],
+     [
+      "dt",
+      "Relación:"
+     ],
+     [
+      "p",
+      "usa el control de ejecución de UC-14 (pausa, continuación, detención) y la admisión de run. Convive con los aplazamientos de UC-11 y UC-17: una ventana cerrada no aplaza un job, solo impide enviarlo."
+     ],
+     [
+      "dt",
+      "Prioridad:"
+     ],
+     [
+      "p",
+      "media"
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "sí; la programación es una capacidad del producto (D-13, resuelta funcionalmente)"
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, 2026-11-26). Implementación: ausente. Condición técnica: D-13."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "dt",
+      "Ampliaciones aceptadas (instrucción 2.6.0):"
+     ],
+     [
+      "p",
+      "A10, propuestas en la 2.5.0; análisis de requisitos, §15."
+     ],
+     [
+      "dt",
+      "Origen:"
+     ],
+     [
+      "p",
+      "revisión de la exclusión «lo cubre el Programador de tareas de Windows»: esa herramienta puede arrancar run, pero no ofrece ventanas de descarga ni las combina con la pausa, los aplazamientos y la recuperación de la cola (análisis, §12)."
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   55,
+   66
+  ],
+  "tags": {
+   "dd": [
+    0,
+    11
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    11
+   ],
+   "li": [
+    38,
+    27
+   ],
+   "span": [
+    69,
+    81
+   ],
+   "strong": [
+    30,
+    19
+   ],
+   "ul": [
+    6,
+    5
+   ]
+  }
+ },
+ "requirements/use-cases/uc-22-export-and-import-queue": {
+  "link_count": [
+   4,
+   4
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: el User lleva sus jobs pendientes, su historial o sus listas de URLs a otra instalación, a otro equipo o a otra herramienta, en un formato legible y versionado, sin credenciales y sin que la instalación de destino se apropie de archivos que no escribió."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Actor secundario: Programa cliente (consume o produce el formato de intercambio)"
+     ],
+     [
+      "p",
+      "Disparador: el User cambia de equipo, reparte la cola entre dos equipos o quiere conservar un registro de lo descargado."
+     ],
+     [
+      "p",
+      "Relación: UC-02 A5 (encolar URLs de un archivo) es el caso mínimo de la importación; UC-23 resuelve otra necesidad: restaurar la misma instalación."
+     ],
+     [
+      "p",
+      "Prioridad: media"
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: sí: formato de intercambio versionado e identidad de los jobs importados"
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, 2026-11-26). Implementación: ausente. Condiciones técnicas: D-16 y D-21."
+     ],
+     [
+      "p",
+      "Verificación: sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "p",
+      "Origen:"
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "el User lleva sus jobs pendientes, su historial o sus listas de URLs a otra instalación, a otro equipo o a otra herramienta, en un formato legible y versionado, sin credenciales y sin que la instalación de destino se apropie de archivos que no escribió."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Actor secundario:"
+     ],
+     [
+      "p",
+      "Programa cliente (consume o produce el formato de intercambio)"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "el User cambia de equipo, reparte la cola entre dos equipos o quiere conservar un registro de lo descargado."
+     ],
+     [
+      "dt",
+      "Relación:"
+     ],
+     [
+      "p",
+      "UC-02 A5 (encolar URLs de un archivo) es el caso mínimo de la importación; UC-23 resuelve otra necesidad: restaurar la misma instalación."
+     ],
+     [
+      "dt",
+      "Prioridad:"
+     ],
+     [
+      "p",
+      "media"
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "sí: formato de intercambio versionado e identidad de los jobs importados"
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, 2026-11-26). Implementación: ausente. Condiciones técnicas: D-16 y D-21."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "dt",
+      "Origen:"
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   59,
+   68
+  ],
+  "tags": {
+   "code": [
+    27,
+    26
+   ],
+   "dd": [
+    0,
+    10
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    10
+   ],
+   "li": [
+    42,
+    32
+   ],
+   "p": [
+    49,
+    48
+   ],
+   "span": [
+    48,
+    58
+   ],
+   "strong": [
+    27,
+    17
+   ],
+   "ul": [
+    8,
+    7
+   ]
+  }
+ },
+ "requirements/use-cases/uc-23-back-up-and-restore-queue": {
+  "link_count": [
+   0,
+   0
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: el User conserva una copia coherente del estado de la cola y la recupera en la misma instalación si la base de datos se daña, sin que la restauración cambie la propiedad de los archivos ni haga creer que algo está descargado cuando no lo está."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Disparador: antes de un cambio arriesgado (actualizar el programa, mover la carpeta de estado) o tras dañarse la base de datos."
+     ],
+     [
+      "p",
+      "Relación: UC-06 A8 describe hoy la restauración de una copia antigua hecha a mano; este caso de uso la convierte en una operación del producto. UC-22 resuelve el traslado entre instalaciones."
+     ],
+     [
+      "p",
+      "Prioridad: baja"
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: sí: copia coherente con run activo y restauración con el owner token"
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, 2026-11-26). Implementación: parcial (el owner token y las reclamaciones protegen una base de datos restaurada, UC-06 A8; el respaldo no existe). Condiciones técnicas: D-9 y D-21."
+     ],
+     [
+      "p",
+      "Verificación: sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "p",
+      "Origen:"
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "el User conserva una copia coherente del estado de la cola y la recupera en la misma instalación si la base de datos se daña, sin que la restauración cambie la propiedad de los archivos ni haga creer que algo está descargado cuando no lo está."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "antes de un cambio arriesgado (actualizar el programa, mover la carpeta de estado) o tras dañarse la base de datos."
+     ],
+     [
+      "dt",
+      "Relación:"
+     ],
+     [
+      "p",
+      "UC-06 A8 describe hoy la restauración de una copia antigua hecha a mano; este caso de uso la convierte en una operación del producto. UC-22 resuelve el traslado entre instalaciones."
+     ],
+     [
+      "dt",
+      "Prioridad:"
+     ],
+     [
+      "p",
+      "baja"
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "sí: copia coherente con run activo y restauración con el owner token"
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, 2026-11-26). Implementación: parcial (el owner token y las reclamaciones protegen una base de datos restaurada, UC-06 A8; el respaldo no existe). Condiciones técnicas: D-9 y D-21."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "dt",
+      "Origen:"
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   47,
+   55
+  ],
+  "tags": {
+   "code": [
+    23,
+    20
+   ],
+   "dd": [
+    0,
+    9
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    9
+   ],
+   "li": [
+    30,
+    21
+   ],
+   "p": [
+    37,
+    36
+   ],
+   "span": [
+    31,
+    38
+   ],
+   "strong": [
+    23,
+    14
+   ],
+   "ul": [
+    7,
+    6
+   ]
+  }
+ },
+ "requirements/use-cases/uc-24-retrieve-supplementary-media-information": {
+  "link_count": [
+   2,
+   2
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: el User obtiene y conserva la información asociada a un contenido sin descargar el video ni el audio:"
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "el User obtiene y conserva la información asociada a un contenido sin descargar el video ni el audio:"
+     ]
+    ]
+   },
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Actor secundario: Media site"
+     ],
+     [
+      "p",
+      "Disparador: el User quiere indexar, estudiar o leer un contenido (un curso, una conferencia) sin ocupar espacio con el video, o completar después la información de un contenido ya descargado."
+     ],
+     [
+      "p",
+      "Relación: se ejecuta como un job de la cola (run), como UC-03, porque hace peticiones al sitio y puede ir en lote. UC-03 A16 cubre el caso de descargar esta información junto con el contenido. UC-15 la muestra en pantalla sin guardar nada."
+     ],
+     [
+      "p",
+      "Prioridad: media"
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: sí: un job cuyo resultado no es un archivo multimedia (D-15)"
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, 2026-11-26). Implementación: ausente. Condiciones técnicas: D-15 y D-16."
+     ],
+     [
+      "p",
+      "Verificación: sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "p",
+      "Origen:"
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Actor secundario:"
+     ],
+     [
+      "p",
+      "Media site"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "el User quiere indexar, estudiar o leer un contenido (un curso, una conferencia) sin ocupar espacio con el video, o completar después la información de un contenido ya descargado."
+     ],
+     [
+      "dt",
+      "Relación:"
+     ],
+     [
+      "p",
+      "se ejecuta como un job de la cola (run), como UC-03, porque hace peticiones al sitio y puede ir en lote. UC-03 A16 cubre el caso de descargar esta información junto con el contenido. UC-15 la muestra en pantalla sin guardar nada."
+     ],
+     [
+      "dt",
+      "Prioridad:"
+     ],
+     [
+      "p",
+      "media"
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "sí: un job cuyo resultado no es un archivo multimedia (D-15)"
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, 2026-11-26). Implementación: ausente. Condiciones técnicas: D-15 y D-16."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "dt",
+      "Origen:"
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   63,
+   72
+  ],
+  "tags": {
+   "dd": [
+    0,
+    10
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    10
+   ],
+   "li": [
+    43,
+    33
+   ],
+   "p": [
+    53,
+    52
+   ],
+   "span": [
+    64,
+    75
+   ],
+   "strong": [
+    31,
+    21
+   ],
+   "ul": [
+    9,
+    8
+   ]
+  }
+ },
+ "requirements/use-cases/uc-25-manage-downloaded-media": {
+  "link_count": [
+   5,
+   5
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: el User sabe qué archivos produjo cada job, dónde están, cuáles faltan y cuánto ocupan. Puede eliminar sus propios resultados con autorización explícita, sin que el sistema toque nunca un archivo que no escribió."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Actor secundario: Sistema de archivos"
+     ],
+     [
+      "p",
+      "Disparador: el User busca lo descargado, quiere liberar espacio o nota que falta un archivo."
+     ],
+     [
+      "p",
+      "Relación: UC-09 muestra un job y ahora también sus resultados (A6). UC-10 purga registros y nunca archivos; su A5 (purgar con archivos) pasa a este caso de uso. UC-26 verifica la integridad."
+     ],
+     [
+      "p",
+      "Prioridad: media"
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: sí: requiere el registro de los resultados de cada job (D-15)"
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, 2026-11-26). Implementación: parcial (output_path, un archivo por job). Condiciones técnicas: D-11 y D-15."
+     ],
+     [
+      "p",
+      "Verificación: sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "p",
+      "Ampliaciones aceptadas (instrucción 2.6.0): A7, A8, A9, A10 y E4, propuestas en la 2.5.0; análisis de requisitos, §15."
+     ],
+     [
+      "p",
+      "Origen:"
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "el User sabe qué archivos produjo cada job, dónde están, cuáles faltan y cuánto ocupan. Puede eliminar sus propios resultados con autorización explícita, sin que el sistema toque nunca un archivo que no escribió."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Actor secundario:"
+     ],
+     [
+      "p",
+      "Sistema de archivos"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "el User busca lo descargado, quiere liberar espacio o nota que falta un archivo."
+     ],
+     [
+      "dt",
+      "Relación:"
+     ],
+     [
+      "p",
+      "UC-09 muestra un job y ahora también sus resultados (A6). UC-10 purga registros y nunca archivos; su A5 (purgar con archivos) pasa a este caso de uso. UC-26 verifica la integridad."
+     ],
+     [
+      "dt",
+      "Prioridad:"
+     ],
+     [
+      "p",
+      "media"
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "sí: requiere el registro de los resultados de cada job (D-15)"
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, 2026-11-26). Implementación: parcial (output_path, un archivo por job). Condiciones técnicas: D-11 y D-15."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "dt",
+      "Ampliaciones aceptadas (instrucción 2.6.0):"
+     ],
+     [
+      "p",
+      "A7, A8, A9, A10 y E4, propuestas en la 2.5.0; análisis de requisitos, §15."
+     ],
+     [
+      "dt",
+      "Origen:"
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   67,
+   77
+  ],
+  "tags": {
+   "dd": [
+    0,
+    11
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    11
+   ],
+   "li": [
+    46,
+    35
+   ],
+   "p": [
+    57,
+    56
+   ],
+   "span": [
+    72,
+    84
+   ],
+   "strong": [
+    36,
+    25
+   ],
+   "ul": [
+    9,
+    8
+   ]
+  }
+ },
+ "requirements/use-cases/uc-26-verify-downloaded-media": {
+  "link_count": [
+   1,
+   1
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: el User comprueba, sin volver a descargar, que los resultados de sus jobs existen, son suyos, son legibles y corresponden a lo que pidió: streams esperados, duración y archivos complementarios."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Disparador: el User duda de un archivo (un reproductor falla, el equipo se apagó) o quiere comprobar una carpeta antes de borrar originales o moverla."
+     ],
+     [
+      "p",
+      "Relación: comparte el mecanismo con la verificación al completar (UC-03, BR-30) y en la recuperación (UC-06 A11, BR-23). UC-25 usa su resultado antes de borrar. La validación de la campaña usa el mismo mecanismo y no lo duplica."
+     ],
+     [
+      "p",
+      "Prioridad: media"
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: no; reutiliza ffprobe, ya incluido"
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, 2026-11-26). Implementación: ausente. Condiciones técnicas: D-9 y D-15."
+     ],
+     [
+      "p",
+      "Verificación: sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "p",
+      "Origen:"
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "el User comprueba, sin volver a descargar, que los resultados de sus jobs existen, son suyos, son legibles y corresponden a lo que pidió: streams esperados, duración y archivos complementarios."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "el User duda de un archivo (un reproductor falla, el equipo se apagó) o quiere comprobar una carpeta antes de borrar originales o moverla."
+     ],
+     [
+      "dt",
+      "Relación:"
+     ],
+     [
+      "p",
+      "comparte el mecanismo con la verificación al completar (UC-03, BR-30) y en la recuperación (UC-06 A11, BR-23). UC-25 usa su resultado antes de borrar. La validación de la campaña usa el mismo mecanismo y no lo duplica."
+     ],
+     [
+      "dt",
+      "Prioridad:"
+     ],
+     [
+      "p",
+      "media"
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "no; reutiliza ffprobe, ya incluido"
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, 2026-11-26). Implementación: ausente. Condiciones técnicas: D-9 y D-15."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "dt",
+      "Origen:"
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   57,
+   65
+  ],
+  "tags": {
+   "dd": [
+    0,
+    9
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    9
+   ],
+   "li": [
+    39,
+    30
+   ],
+   "p": [
+    47,
+    46
+   ],
+   "span": [
+    28,
+    38
+   ],
+   "strong": [
+    25,
+    16
+   ],
+   "ul": [
+    8,
+    7
+   ]
+  }
+ },
+ "requirements/use-cases/uc-27-manage-media-dependencies": {
+  "link_count": [
+   0,
+   0
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: el User sabe qué versiones de yt-dlp, yt-dlp-ejs, deno y ffmpeg usa y si son las cualificadas. Cuando un sitio cambia, puede pasar a una versión candidata sin esperar una versión del programa y volver a la cualificada si algo falla, sin perder la reproducibilidad."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Actor secundario: Mantenedor (cualifica las versiones con las pruebas de contrato)"
+     ],
+     [
+      "p",
+      "Disparador: un extractor deja de funcionar (EXTRACTOR_OUTDATED), o diagnose avisa de una versión que no es la cualificada."
+     ],
+     [
+      "p",
+      "Relación: UC-01 ya muestra versiones y verifica ffmpeg y deno; este caso de uso añade el cambio controlado. Sustituye al candidato «Actualizar yt-dlp»."
+     ],
+     [
+      "p",
+      "Prioridad: media"
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: sí; contradice en parte ADR-0002 si D-8 admite versiones no cualificadas"
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, 2026-11-26). Implementación: ausente (diagnose informa de las versiones). Condición técnica: D-8; la versión candidata no cualificada (A2) queda condicionada."
+     ],
+     [
+      "p",
+      "Verificación: sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "p",
+      "Origen:"
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "el User sabe qué versiones de yt-dlp, yt-dlp-ejs, deno y ffmpeg usa y si son las cualificadas. Cuando un sitio cambia, puede pasar a una versión candidata sin esperar una versión del programa y volver a la cualificada si algo falla, sin perder la reproducibilidad."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Actor secundario:"
+     ],
+     [
+      "p",
+      "Mantenedor (cualifica las versiones con las pruebas de contrato)"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "un extractor deja de funcionar (EXTRACTOR_OUTDATED), o diagnose avisa de una versión que no es la cualificada."
+     ],
+     [
+      "dt",
+      "Relación:"
+     ],
+     [
+      "p",
+      "UC-01 ya muestra versiones y verifica ffmpeg y deno; este caso de uso añade el cambio controlado. Sustituye al candidato «Actualizar yt-dlp»."
+     ],
+     [
+      "dt",
+      "Prioridad:"
+     ],
+     [
+      "p",
+      "media"
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "sí; contradice en parte ADR-0002 si D-8 admite versiones no cualificadas"
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, 2026-11-26). Implementación: ausente (diagnose informa de las versiones). Condición técnica: D-8; la versión candidata no cualificada (A2) queda condicionada."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "dt",
+      "Origen:"
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   57,
+   66
+  ],
+  "tags": {
+   "dd": [
+    0,
+    10
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    10
+   ],
+   "li": [
+    40,
+    30
+   ],
+   "p": [
+    47,
+    46
+   ],
+   "span": [
+    40,
+    51
+   ],
+   "strong": [
+    29,
+    19
+   ],
+   "ul": [
+    9,
+    8
+   ]
+  }
+ },
+ "requirements/use-cases/uc-28-receive-operational-notifications": {
+  "link_count": [
+   3,
+   3
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: el User se entera de lo que requiere su atención sin vigilar la consola: la cola terminó, falló un job, la cola se detuvo, hace falta una acción, hay una restricción del sitio o un fallo de almacenamiento. Puede elegir qué avisos recibe y sin que se repitan."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Actor secundario: Centro de notificaciones de Windows, u otro mecanismo según D-14"
+     ],
+     [
+      "p",
+      "Disparador: un suceso de la cola durante run."
+     ],
+     [
+      "p",
+      "Relación:"
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "el User se entera de lo que requiere su atención sin vigilar la consola: la cola terminó, falló un job, la cola se detuvo, hace falta una acción, hay una restricción del sitio o un fallo de almacenamiento. Puede elegir qué avisos recibe y sin que se repitan."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Actor secundario:"
+     ],
+     [
+      "p",
+      "Centro de notificaciones de Windows, u otro mecanismo según D-14"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "un suceso de la cola durante run."
+     ],
+     [
+      "dt",
+      "Relación:"
+     ]
+    ]
+   },
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Prioridad: baja"
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: no; un consumidor más de los job events"
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, 2026-11-26). Implementación: ausente. Condición técnica: D-14."
+     ],
+     [
+      "p",
+      "Verificación: sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "p",
+      "Origen:"
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Prioridad:"
+     ],
+     [
+      "p",
+      "baja"
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "no; un consumidor más de los job events"
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, 2026-11-26). Implementación: ausente. Condición técnica: D-14."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "dt",
+      "Origen:"
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   49,
+   57
+  ],
+  "tags": {
+   "dd": [
+    0,
+    10
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    10
+   ],
+   "li": [
+    31,
+    21
+   ],
+   "p": [
+    39,
+    37
+   ],
+   "span": [
+    26,
+    37
+   ],
+   "strong": [
+    24,
+    14
+   ],
+   "ul": [
+    8,
+    7
+   ]
+  }
+ },
+ "requirements/use-cases/uc-29-modify-pending-jobs": {
+  "link_count": [
+   10,
+   10
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: el User cambia lo que pidió para uno o varios jobs que todavía no han terminado (resultado, perfil, destino, hora de inicio o retención) sin cancelarlos y volver a encolarlos, y sin perder su lugar ni su historial."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Disparador: el User se da cuenta, después de encolar, de que quiere otra calidad, otro idioma, otro destino u otro perfil."
+     ],
+     [
+      "p",
+      "Prioridad: media. Hoy la alternativa es cancelar (UC-05) y volver a encolar (UC-02), que pierde el orden y crea otro job."
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: sí: toca la identidad de la petición (D-16, ADR-0033), la detección de duplicados, las reclamaciones de outputs y la admisión."
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, instrucción 2.6.0; propuesto en la 2.5.0). Implementación: ausente. La aceptación no autoriza implementar."
+     ],
+     [
+      "p",
+      "Verificación: sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "p",
+      "Origen: YTDLnis (cambio de formato de varios jobs en cola con UpdateMultipleDownloadsFormatsWorker y DownloadItemConfigureMultiple; estados Saved, Scheduled y QueuedPaused; pausar y reanudar un job es UC-14 A7); evidencia y nivel en el análisis de requisitos, §15."
+     ],
+     [
+      "p",
+      "Independencia: UC-02 crea jobs, UC-05 los cancela, UC-07 reintenta los fallidos y UC-18 gestiona los perfiles que se aplicarán a jobs futuros. Ninguno cambia la petición de un job existente; hacerlo con cancelar y encolar cambia la identidad del job y pierde el orden, la procedencia y el historial."
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "el User cambia lo que pidió para uno o varios jobs que todavía no han terminado (resultado, perfil, destino, hora de inicio o retención) sin cancelarlos y volver a encolarlos, y sin perder su lugar ni su historial."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "el User se da cuenta, después de encolar, de que quiere otra calidad, otro idioma, otro destino u otro perfil."
+     ],
+     [
+      "dt",
+      "Prioridad:"
+     ],
+     [
+      "p",
+      "media. Hoy la alternativa es cancelar (UC-05) y volver a encolar (UC-02), que pierde el orden y crea otro job."
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "sí: toca la identidad de la petición (D-16, ADR-0033), la detección de duplicados, las reclamaciones de outputs y la admisión."
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, instrucción 2.6.0; propuesto en la 2.5.0). Implementación: ausente. La aceptación no autoriza implementar."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "dt",
+      "Origen:"
+     ],
+     [
+      "p",
+      "YTDLnis (cambio de formato de varios jobs en cola con UpdateMultipleDownloadsFormatsWorker y DownloadItemConfigureMultiple; estados Saved, Scheduled y QueuedPaused; pausar y reanudar un job es UC-14 A7); evidencia y nivel en el análisis de requisitos, §15."
+     ],
+     [
+      "dt",
+      "Independencia:"
+     ],
+     [
+      "p",
+      "UC-02 crea jobs, UC-05 los cancela, UC-07 reintenta los fallidos y UC-18 gestiona los perfiles que se aplicarán a jobs futuros. Ninguno cambia la petición de un job existente; hacerlo con cancelar y encolar cambia la identidad del job y pierde el orden, la procedencia y el historial."
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   104,
+   113
+  ],
+  "tags": {
+   "dd": [
+    0,
+    9
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    9
+   ],
+   "li": [
+    35,
+    26
+   ],
+   "span": [
+    33,
+    43
+   ],
+   "strong": [
+    21,
+    12
+   ],
+   "ul": [
+    7,
+    6
+   ]
+  }
+ },
+ "requirements/use-cases/uc-30-manage-content-subscriptions": {
+  "link_count": [
+   3,
+   3
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: el User registra fuentes de contenido que le interesan (un canal, una playlist o un feed) con las preferencias con que quiere obtener lo que publiquen, y las consulta, modifica, desactiva, elimina, importa y exporta."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Disparador: el User quiere seguir una fuente sin tener que copiar cada URL nueva."
+     ],
+     [
+      "p",
+      "Prioridad: media."
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: sí: introduce la fuente de contenido y su conjunto de contenido conocido en el modelo de información."
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, instrucción 2.6.0; propuesto en la 2.5.0). Implementación: ausente. La aceptación no autoriza implementar."
+     ],
+     [
+      "p",
+      "Verificación: sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "p",
+      "Origen: NewPipe (SubscriptionEntity, FeedGroupEntity, importar y exportar suscripciones), GreenTuber (SubsFragment), YTDLnis (ObserveSourcesItem) y VidBee (suscripciones RSS con directorio, plantilla, filtro de palabras y etiquetas por suscripción; una URL de feed solo se admite una vez, según su documentación de d483045); evidencia y nivel en el análisis de requisitos, §15."
+     ],
+     [
+      "p",
+      "Independencia: UC-04 expande una playlist una vez; UC-18 guarda preferencias de descarga; UC-21 programa la ejecución de jobs existentes. Ninguno conserva una fuente ni lo que ya se conoce de ella. La suscripción es local: no requiere una cuenta en el servicio ni lo modifica."
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "el User registra fuentes de contenido que le interesan (un canal, una playlist o un feed) con las preferencias con que quiere obtener lo que publiquen, y las consulta, modifica, desactiva, elimina, importa y exporta."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "el User quiere seguir una fuente sin tener que copiar cada URL nueva."
+     ],
+     [
+      "dt",
+      "Prioridad:"
+     ],
+     [
+      "p",
+      "media."
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "sí: introduce la fuente de contenido y su conjunto de contenido conocido en el modelo de información."
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, instrucción 2.6.0; propuesto en la 2.5.0). Implementación: ausente. La aceptación no autoriza implementar."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "dt",
+      "Origen:"
+     ],
+     [
+      "p",
+      "NewPipe (SubscriptionEntity, FeedGroupEntity, importar y exportar suscripciones), GreenTuber (SubsFragment), YTDLnis (ObserveSourcesItem) y VidBee (suscripciones RSS con directorio, plantilla, filtro de palabras y etiquetas por suscripción; una URL de feed solo se admite una vez, según su documentación de d483045); evidencia y nivel en el análisis de requisitos, §15."
+     ],
+     [
+      "dt",
+      "Independencia:"
+     ],
+     [
+      "p",
+      "UC-04 expande una playlist una vez; UC-18 guarda preferencias de descarga; UC-21 programa la ejecución de jobs existentes. Ninguno conserva una fuente ni lo que ya se conoce de ella. La suscripción es local: no requiere una cuenta en el servicio ni lo modifica."
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   48,
+   57
+  ],
+  "tags": {
+   "dd": [
+    0,
+    9
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    9
+   ],
+   "li": [
+    32,
+    23
+   ],
+   "span": [
+    31,
+    41
+   ],
+   "strong": [
+    20,
+    11
+   ],
+   "ul": [
+    7,
+    6
+   ]
+  }
+ },
+ "requirements/use-cases/uc-31-retrieve-new-content": {
+  "link_count": [
+   5,
+   5
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: el User sabe qué publicaron sus fuentes desde la última consulta y encola lo que le interesa, o deja que se encole automáticamente según la política de cada suscripción, sin duplicados."
+     ],
+     [
+      "p",
+      "Actor principal: User; el reloj del sistema cuando la consulta está programada."
+     ],
+     [
+      "p",
+      "Disparador: el User pide consultar sus suscripciones, o llega la hora de una consulta programada."
+     ],
+     [
+      "p",
+      "Prioridad: media."
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: sí: crea jobs desde un proceso no interactivo con procedencia propia y comparte la admisión con la cola."
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, instrucción 2.6.0; propuesto en la 2.5.0). Implementación: ausente. La aceptación no autoriza implementar."
+     ],
+     [
+      "p",
+      "Verificación: sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "p",
+      "Origen: NewPipe (NotificationWorker con intervalo y red configurables que avisa de contenido nuevo de los canales elegidos), GreenTuber (VideoNotifWorker), YTDLnis (ObserveSourceWorker: solo lo nuevo, reintentar lo que falta, enlaces ignorados y procesados, fin tras N ejecuciones) y VidBee (descarga automática o revisión manual, filtros por palabras clave, solo el último); evidencia y nivel en el análisis de requisitos, §15."
+     ],
+     [
+      "p",
+      "Independencia: UC-21 programa cuándo se ejecutan jobs que ya existen; aquí se descubre contenido que todavía no es un job y se decide si se crea. UC-15 inspecciona una URL que el User ya tiene."
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "el User sabe qué publicaron sus fuentes desde la última consulta y encola lo que le interesa, o deja que se encole automáticamente según la política de cada suscripción, sin duplicados."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User; el reloj del sistema cuando la consulta está programada."
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "el User pide consultar sus suscripciones, o llega la hora de una consulta programada."
+     ],
+     [
+      "dt",
+      "Prioridad:"
+     ],
+     [
+      "p",
+      "media."
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "sí: crea jobs desde un proceso no interactivo con procedencia propia y comparte la admisión con la cola."
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, instrucción 2.6.0; propuesto en la 2.5.0). Implementación: ausente. La aceptación no autoriza implementar."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "dt",
+      "Origen:"
+     ],
+     [
+      "p",
+      "NewPipe (NotificationWorker con intervalo y red configurables que avisa de contenido nuevo de los canales elegidos), GreenTuber (VideoNotifWorker), YTDLnis (ObserveSourceWorker: solo lo nuevo, reintentar lo que falta, enlaces ignorados y procesados, fin tras N ejecuciones) y VidBee (descarga automática o revisión manual, filtros por palabras clave, solo el último); evidencia y nivel en el análisis de requisitos, §15."
+     ],
+     [
+      "dt",
+      "Independencia:"
+     ],
+     [
+      "p",
+      "UC-21 programa cuándo se ejecutan jobs que ya existen; aquí se descubre contenido que todavía no es un job y se decide si se crea. UC-15 inspecciona una URL que el User ya tiene."
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   49,
+   58
+  ],
+  "tags": {
+   "dd": [
+    0,
+    9
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    9
+   ],
+   "li": [
+    33,
+    24
+   ],
+   "span": [
+    27,
+    37
+   ],
+   "strong": [
+    18,
+    9
+   ],
+   "ul": [
+    7,
+    6
+   ]
+  }
+ },
+ "requirements/use-cases/uc-32-update-the-application": {
+  "link_count": [
+   4,
+   4
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: el User sabe si hay una versión nueva del producto en su canal de distribución y pasa a ella sin perder jobs, resultados, configuración ni perfiles."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Disparador: el User pide comprobar actualizaciones, o la comprobación periódica activada detecta una versión nueva."
+     ],
+     [
+      "p",
+      "Prioridad: media."
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: sí: depende del canal de distribución y encadena la migración del esquema y la recuperación (SUP-C10)."
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, instrucción 2.6.0; propuesto en la 2.5.0). Implementación: ausente. La aceptación no autoriza implementar."
+     ],
+     [
+      "p",
+      "Verificación: sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "p",
+      "Origen: NewPipe (NewVersionWorker: comprueba un JSON publicado solo si la instalación es la del canal propio, avisa y abre la página del paquete; no instala), Open Video Downloader (updater_check, updater_download, updater_install), YTDLnis (UpdateCheckWorker), VidBee (:upgrade de su CLI en d483045: consulta el registro, guarda el resultado 30 días y no instala) y GreenTuber (aviso de actualización); evidencia y nivel en el análisis de requisitos, §15."
+     ],
+     [
+      "p",
+      "Independencia: UC-27 cambia las dependencias multimedia (yt-dlp, yt-dlp-ejs, deno, ffmpeg) dentro de la misma versión del producto. Aquí cambia el producto (motor, interfaces, contratos públicos y esquema), con migración y vuelta atrás propias."
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "el User sabe si hay una versión nueva del producto en su canal de distribución y pasa a ella sin perder jobs, resultados, configuración ni perfiles."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "el User pide comprobar actualizaciones, o la comprobación periódica activada detecta una versión nueva."
+     ],
+     [
+      "dt",
+      "Prioridad:"
+     ],
+     [
+      "p",
+      "media."
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "sí: depende del canal de distribución y encadena la migración del esquema y la recuperación (SUP-C10)."
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, instrucción 2.6.0; propuesto en la 2.5.0). Implementación: ausente. La aceptación no autoriza implementar."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "dt",
+      "Origen:"
+     ],
+     [
+      "p",
+      "NewPipe (NewVersionWorker: comprueba un JSON publicado solo si la instalación es la del canal propio, avisa y abre la página del paquete; no instala), Open Video Downloader (updater_check, updater_download, updater_install), YTDLnis (UpdateCheckWorker), VidBee (:upgrade de su CLI en d483045: consulta el registro, guarda el resultado 30 días y no instala) y GreenTuber (aviso de actualización); evidencia y nivel en el análisis de requisitos, §15."
+     ],
+     [
+      "dt",
+      "Independencia:"
+     ],
+     [
+      "p",
+      "UC-27 cambia las dependencias multimedia (yt-dlp, yt-dlp-ejs, deno, ffmpeg) dentro de la misma versión del producto. Aquí cambia el producto (motor, interfaces, contratos públicos y esquema), con migración y vuelta atrás propias."
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   47,
+   56
+  ],
+  "tags": {
+   "dd": [
+    0,
+    9
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    9
+   ],
+   "li": [
+    29,
+    20
+   ],
+   "span": [
+    33,
+    43
+   ],
+   "strong": [
+    17,
+    8
+   ],
+   "ul": [
+    7,
+    6
+   ]
+  }
+ },
+ "requirements/use-cases/uc-33-transcribe-media": {
+  "link_count": [
+   4,
+   4
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: el User obtiene el texto hablado de un audio o un video, con segmentos y marcas de tiempo, como un resultado que puede consultar, corregir, exportar y reutilizar."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Disparador: el User pide la transcripción de un medio local, de un resultado ya obtenido o de un contenido remoto compatible."
+     ],
+     [
+      "p",
+      "Prioridad: media."
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: sí: primer resultado derivado (BR-55, ADR-0035), con recursos, cancelación y recuperación distintos de los de yt-dlp."
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, instrucción 2.7.0): el objetivo y su flujo básico están en el alcance del producto. Los flujos alternativos y de excepción son propuestas (instrucciones 2.6.0 y 2.7.0) pendientes de aprobación: aceptar el objetivo no aprueba todos sus flujos, mecanismos, modelos ni runtimes. Implementación: ausente."
+     ],
+     [
+      "p",
+      "Verificación: sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "p",
+      "Origen: VoiceStudio (asr_backend.py, subprocess_asr_base.py; historial de transcripciones; exportación de texto) como evidencia de flujos; orientación estratégica aprobada en la instrucción 2.6.0 y objetivo aceptado en la 2.7.0. Evidencia en el análisis, §16.2 y §17."
+     ],
+     [
+      "p",
+      "Independencia: UC-24 obtiene subtítulos o transcripciones que ya publica el sitio; aquí se generan a partir del audio. UC-36 convierte una transcripción en subtítulos sincronizados. UC-34 traduce."
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "el User obtiene el texto hablado de un audio o un video, con segmentos y marcas de tiempo, como un resultado que puede consultar, corregir, exportar y reutilizar."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "el User pide la transcripción de un medio local, de un resultado ya obtenido o de un contenido remoto compatible."
+     ],
+     [
+      "dt",
+      "Prioridad:"
+     ],
+     [
+      "p",
+      "media."
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "sí: primer resultado derivado (BR-55, ADR-0035), con recursos, cancelación y recuperación distintos de los de yt-dlp."
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, instrucción 2.7.0): el objetivo y su flujo básico están en el alcance del producto. Los flujos alternativos y de excepción son propuestas (instrucciones 2.6.0 y 2.7.0) pendientes de aprobación: aceptar el objetivo no aprueba todos sus flujos, mecanismos, modelos ni runtimes. Implementación: ausente."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "dt",
+      "Origen:"
+     ],
+     [
+      "p",
+      "VoiceStudio (asr_backend.py, subprocess_asr_base.py; historial de transcripciones; exportación de texto) como evidencia de flujos; orientación estratégica aprobada en la instrucción 2.6.0 y objetivo aceptado en la 2.7.0. Evidencia en el análisis, §16.2 y §17."
+     ],
+     [
+      "dt",
+      "Independencia:"
+     ],
+     [
+      "p",
+      "UC-24 obtiene subtítulos o transcripciones que ya publica el sitio; aquí se generan a partir del audio. UC-36 convierte una transcripción en subtítulos sincronizados. UC-34 traduce."
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   57,
+   66
+  ],
+  "tags": {
+   "dd": [
+    0,
+    9
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    9
+   ],
+   "li": [
+    39,
+    30
+   ],
+   "span": [
+    43,
+    53
+   ],
+   "strong": [
+    24,
+    15
+   ],
+   "ul": [
+    7,
+    6
+   ]
+  }
+ },
+ "requirements/use-cases/uc-34-translate-transcript": {
+  "link_count": [
+   1,
+   1
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: el User obtiene un texto en otro idioma a partir de una transcripción, unos subtítulos o un texto, conservando la segmentación y las marcas de tiempo cuando existen."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Disparador: el User pide traducir un texto temporizado o no temporizado a uno o varios idiomas."
+     ],
+     [
+      "p",
+      "Prioridad: media."
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: sí: resultado derivado de otro resultado o de una entrada del User; motores locales o remotos con secretos del User."
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, instrucción 2.7.0): el objetivo y su flujo básico están en el alcance del producto. Los flujos alternativos y de excepción son propuestas (instrucciones 2.6.0 y 2.7.0) pendientes de aprobación: aceptar el objetivo no aprueba todos sus flujos, mecanismos, modelos ni runtimes. Implementación: ausente."
+     ],
+     [
+      "p",
+      "Verificación: sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "p",
+      "Origen: VoiceStudio (docs/dubbing/translation-engines.md: motores sin conexión, servicios en línea y traducción aportada por el User). Objetivo aceptado en la instrucción 2.7.0."
+     ],
+     [
+      "p",
+      "Independencia: UC-33 genera la transcripción; UC-36 da formato de subtítulos; UC-37 genera voz. La traducción de subtítulos se hace aquí (A2) y UC-36 se limita a la sincronización y al formato."
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "el User obtiene un texto en otro idioma a partir de una transcripción, unos subtítulos o un texto, conservando la segmentación y las marcas de tiempo cuando existen."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "el User pide traducir un texto temporizado o no temporizado a uno o varios idiomas."
+     ],
+     [
+      "dt",
+      "Prioridad:"
+     ],
+     [
+      "p",
+      "media."
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "sí: resultado derivado de otro resultado o de una entrada del User; motores locales o remotos con secretos del User."
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, instrucción 2.7.0): el objetivo y su flujo básico están en el alcance del producto. Los flujos alternativos y de excepción son propuestas (instrucciones 2.6.0 y 2.7.0) pendientes de aprobación: aceptar el objetivo no aprueba todos sus flujos, mecanismos, modelos ni runtimes. Implementación: ausente."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "dt",
+      "Origen:"
+     ],
+     [
+      "p",
+      "VoiceStudio (docs/dubbing/translation-engines.md: motores sin conexión, servicios en línea y traducción aportada por el User). Objetivo aceptado en la instrucción 2.7.0."
+     ],
+     [
+      "dt",
+      "Independencia:"
+     ],
+     [
+      "p",
+      "UC-33 genera la transcripción; UC-36 da formato de subtítulos; UC-37 genera voz. La traducción de subtítulos se hace aquí (A2) y UC-36 se limita a la sincronización y al formato."
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   49,
+   58
+  ],
+  "tags": {
+   "dd": [
+    0,
+    9
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    9
+   ],
+   "li": [
+    33,
+    24
+   ],
+   "span": [
+    30,
+    40
+   ],
+   "strong": [
+    18,
+    9
+   ],
+   "ul": [
+    7,
+    6
+   ]
+  }
+ },
+ "requirements/use-cases/uc-35-summarize-media-content": {
+  "link_count": [
+   2,
+   2
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: el User obtiene un resumen del contenido hablado de un medio, general o por secciones, en el idioma y con el nivel de detalle que pide."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Disparador: el User pide un resumen de un medio, de una transcripción o de una traducción."
+     ],
+     [
+      "p",
+      "Prioridad: baja."
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: sí: modelo de lenguaje local o remoto con recursos distintos de los de la transcripción."
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, instrucción 2.7.0): el objetivo y su flujo básico están en el alcance del producto. Los flujos alternativos y de excepción son propuestas (instrucciones 2.6.0 y 2.7.0) pendientes de aprobación: aceptar el objetivo no aprueba todos sus flujos, mecanismos, modelos ni runtimes. Implementación: ausente."
+     ],
+     [
+      "p",
+      "Verificación: sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "p",
+      "Origen: Necesidad aceptada en la instrucción 2.7.0 con independencia de las referencias: en las revisadas no se identificó un flujo completo de resumen de contenido (las funciones llamadas summary de VoiceStudio son estadísticas, no un flujo de resumen)."
+     ],
+     [
+      "p",
+      "Independencia: UC-33 produce el texto; aquí se condensa. La descripción que publica el sitio (UC-24) no es un resumen del contenido."
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "el User obtiene un resumen del contenido hablado de un medio, general o por secciones, en el idioma y con el nivel de detalle que pide."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "el User pide un resumen de un medio, de una transcripción o de una traducción."
+     ],
+     [
+      "dt",
+      "Prioridad:"
+     ],
+     [
+      "p",
+      "baja."
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "sí: modelo de lenguaje local o remoto con recursos distintos de los de la transcripción."
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, instrucción 2.7.0): el objetivo y su flujo básico están en el alcance del producto. Los flujos alternativos y de excepción son propuestas (instrucciones 2.6.0 y 2.7.0) pendientes de aprobación: aceptar el objetivo no aprueba todos sus flujos, mecanismos, modelos ni runtimes. Implementación: ausente."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "dt",
+      "Origen:"
+     ],
+     [
+      "p",
+      "Necesidad aceptada en la instrucción 2.7.0 con independencia de las referencias: en las revisadas no se identificó un flujo completo de resumen de contenido (las funciones llamadas summary de VoiceStudio son estadísticas, no un flujo de resumen)."
+     ],
+     [
+      "dt",
+      "Independencia:"
+     ],
+     [
+      "p",
+      "UC-33 produce el texto; aquí se condensa. La descripción que publica el sitio (UC-24) no es un resumen del contenido."
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   45,
+   54
+  ],
+  "tags": {
+   "dd": [
+    0,
+    9
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    9
+   ],
+   "li": [
+    29,
+    20
+   ],
+   "span": [
+    22,
+    32
+   ],
+   "strong": [
+    15,
+    6
+   ],
+   "ul": [
+    7,
+    6
+   ]
+  }
+ },
+ "requirements/use-cases/uc-36-generate-subtitles": {
+  "link_count": [
+   4,
+   4
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: el User obtiene subtítulos sincronizados a partir de una transcripción o una traducción, los ajusta y los exporta o los incorpora a un medio."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Disparador: el User pide subtítulos de un medio."
+     ],
+     [
+      "p",
+      "Prioridad: media."
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: no por sí solo: da formato y sincronización a un resultado derivado; reutiliza la identidad y el registro de outputs."
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, instrucción 2.7.0): el objetivo y su flujo básico están en el alcance del producto. Los flujos alternativos y de excepción son propuestas (instrucciones 2.6.0 y 2.7.0) pendientes de aprobación: aceptar el objetivo no aprueba todos sus flujos, mecanismos, modelos ni runtimes. Implementación: ausente."
+     ],
+     [
+      "p",
+      "Verificación: sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "p",
+      "Origen: VoiceStudio (subtitle_segmenter.py, fitted_subtitles.py, validación de SRT sin crear job). Objetivo aceptado en la instrucción 2.7.0."
+     ],
+     [
+      "p",
+      "Independencia: UC-24 obtiene subtítulos existentes; UC-33 genera el texto; UC-34 traduce (también subtítulos); aquí se generan subtítulos sincronizados, se ajustan y se exportan."
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "el User obtiene subtítulos sincronizados a partir de una transcripción o una traducción, los ajusta y los exporta o los incorpora a un medio."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "el User pide subtítulos de un medio."
+     ],
+     [
+      "dt",
+      "Prioridad:"
+     ],
+     [
+      "p",
+      "media."
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "no por sí solo: da formato y sincronización a un resultado derivado; reutiliza la identidad y el registro de outputs."
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, instrucción 2.7.0): el objetivo y su flujo básico están en el alcance del producto. Los flujos alternativos y de excepción son propuestas (instrucciones 2.6.0 y 2.7.0) pendientes de aprobación: aceptar el objetivo no aprueba todos sus flujos, mecanismos, modelos ni runtimes. Implementación: ausente."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "dt",
+      "Origen:"
+     ],
+     [
+      "p",
+      "VoiceStudio (subtitle_segmenter.py, fitted_subtitles.py, validación de SRT sin crear job). Objetivo aceptado en la instrucción 2.7.0."
+     ],
+     [
+      "dt",
+      "Independencia:"
+     ],
+     [
+      "p",
+      "UC-24 obtiene subtítulos existentes; UC-33 genera el texto; UC-34 traduce (también subtítulos); aquí se generan subtítulos sincronizados, se ajustan y se exportan."
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   48,
+   57
+  ],
+  "tags": {
+   "dd": [
+    0,
+    9
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    9
+   ],
+   "li": [
+    32,
+    23
+   ],
+   "span": [
+    34,
+    44
+   ],
+   "strong": [
+    19,
+    10
+   ],
+   "ul": [
+    7,
+    6
+   ]
+  }
+ },
+ "requirements/use-cases/uc-37-generate-speech": {
+  "link_count": [
+   1,
+   1
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: el User obtiene audio hablado a partir de un texto, con un idioma, una voz y unas indicaciones de pronunciación, velocidad y pausas."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Disparador: el User pide convertir un texto, una traducción o unos subtítulos en voz."
+     ],
+     [
+      "p",
+      "Prioridad: baja."
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: sí: síntesis por fragmentos con recursos de GPU, recuperación por fragmento y cancelación de inferencia (diseño, §18.4)."
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, instrucción 2.7.0): el objetivo y su flujo básico están en el alcance del producto. Los flujos alternativos y de excepción son propuestas (instrucciones 2.6.0 y 2.7.0) pendientes de aprobación: aceptar el objetivo no aprueba todos sus flujos, mecanismos, modelos ni runtimes. Implementación: ausente."
+     ],
+     [
+      "p",
+      "Verificación: sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "p",
+      "Origen: VoiceStudio (chunked_tts.py, sentence_chunker.py, tabla voice_profiles). Objetivo aceptado en la instrucción 2.7.0."
+     ],
+     [
+      "p",
+      "Independencia: UC-38 usa la voz como etapa posible de un doblaje; UC-43 (candidato) administra voces reutilizables; aquí el resultado es solo audio."
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "el User obtiene audio hablado a partir de un texto, con un idioma, una voz y unas indicaciones de pronunciación, velocidad y pausas."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "el User pide convertir un texto, una traducción o unos subtítulos en voz."
+     ],
+     [
+      "dt",
+      "Prioridad:"
+     ],
+     [
+      "p",
+      "baja."
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "sí: síntesis por fragmentos con recursos de GPU, recuperación por fragmento y cancelación de inferencia (diseño, §18.4)."
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, instrucción 2.7.0): el objetivo y su flujo básico están en el alcance del producto. Los flujos alternativos y de excepción son propuestas (instrucciones 2.6.0 y 2.7.0) pendientes de aprobación: aceptar el objetivo no aprueba todos sus flujos, mecanismos, modelos ni runtimes. Implementación: ausente."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "dt",
+      "Origen:"
+     ],
+     [
+      "p",
+      "VoiceStudio (chunked_tts.py, sentence_chunker.py, tabla voice_profiles). Objetivo aceptado en la instrucción 2.7.0."
+     ],
+     [
+      "dt",
+      "Independencia:"
+     ],
+     [
+      "p",
+      "UC-38 usa la voz como etapa posible de un doblaje; UC-43 (candidato) administra voces reutilizables; aquí el resultado es solo audio."
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   44,
+   53
+  ],
+  "tags": {
+   "dd": [
+    0,
+    9
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    9
+   ],
+   "li": [
+    28,
+    19
+   ],
+   "span": [
+    27,
+    37
+   ],
+   "strong": [
+    16,
+    7
+   ],
+   "ul": [
+    7,
+    6
+   ]
+  }
+ },
+ "requirements/use-cases/uc-38-dub-media": {
+  "link_count": [
+   2,
+   2
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: el User obtiene una versión de un audio o un video con la voz en otro idioma, sincronizada con el original, usando las partes que ya tiene."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Disparador: el User pide doblar un medio a un idioma."
+     ],
+     [
+      "p",
+      "Prioridad: baja."
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: sí: composición de operaciones con entradas existentes, resultados intermedios, recuperación por etapa y varios outputs (ADR-0035)."
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, instrucción 2.7.0): el objetivo y su flujo básico están en el alcance del producto. Los flujos alternativos y de excepción son propuestas (instrucciones 2.6.0 y 2.7.0) pendientes de aprobación: aceptar el objetivo no aprueba todos sus flujos, mecanismos, modelos ni runtimes. Implementación: ausente."
+     ],
+     [
+      "p",
+      "Verificación: sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "p",
+      "Origen: VoiceStudio (dub_pipeline.py, dub_resume.py, incremental.py, proyectos guardados). Objetivo aceptado en la instrucción 2.7.0."
+     ],
+     [
+      "p",
+      "Independencia: Compone UC-33, UC-34, UC-36 y UC-37 cuando hacen falta; no es un diseñador genérico de flujos de trabajo."
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "el User obtiene una versión de un audio o un video con la voz en otro idioma, sincronizada con el original, usando las partes que ya tiene."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "el User pide doblar un medio a un idioma."
+     ],
+     [
+      "dt",
+      "Prioridad:"
+     ],
+     [
+      "p",
+      "baja."
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "sí: composición de operaciones con entradas existentes, resultados intermedios, recuperación por etapa y varios outputs (ADR-0035)."
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, instrucción 2.7.0): el objetivo y su flujo básico están en el alcance del producto. Los flujos alternativos y de excepción son propuestas (instrucciones 2.6.0 y 2.7.0) pendientes de aprobación: aceptar el objetivo no aprueba todos sus flujos, mecanismos, modelos ni runtimes. Implementación: ausente."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "dt",
+      "Origen:"
+     ],
+     [
+      "p",
+      "VoiceStudio (dub_pipeline.py, dub_resume.py, incremental.py, proyectos guardados). Objetivo aceptado en la instrucción 2.7.0."
+     ],
+     [
+      "dt",
+      "Independencia:"
+     ],
+     [
+      "p",
+      "Compone UC-33, UC-34, UC-36 y UC-37 cuando hacen falta; no es un diseñador genérico de flujos de trabajo."
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   49,
+   58
+  ],
+  "tags": {
+   "dd": [
+    0,
+    9
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    9
+   ],
+   "li": [
+    33,
+    24
+   ],
+   "span": [
+    33,
+    43
+   ],
+   "strong": [
+    18,
+    9
+   ],
+   "ul": [
+    7,
+    6
+   ]
+  }
+ },
+ "requirements/use-cases/uc-39-manage-inference-models": {
+  "link_count": [
+   0,
+   0
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: el User consulta, obtiene, verifica, actualiza, selecciona y elimina los modelos que usan las operaciones de procesamiento, conociendo su compatibilidad, su tamaño y su licencia."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Disparador: el User abre la administración de modelos u otra operación necesita un modelo que falta."
+     ],
+     [
+      "p",
+      "Prioridad: media."
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: sí: descarga, integridad y recuperación de archivos grandes con los mecanismos existentes (diseño, §18.5 y §18.6)."
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, instrucción 2.7.0): el objetivo y su flujo básico están en el alcance del producto. Los flujos alternativos y de excepción son propuestas (instrucciones 2.6.0 y 2.7.0) pendientes de aprobación: aceptar el objetivo no aprueba todos sus flujos, mecanismos, modelos ni runtimes. Implementación: ausente."
+     ],
+     [
+      "p",
+      "Verificación: sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "p",
+      "Origen: VoiceStudio (descarga segmentada con verificación; model_licenses.py), Edge0 (licencia del modelo distinta de la del motor; presupuesto de memoria al cargar), Janas (descarga tras preguntar; configuración medida por máquina y modelo). Objetivo aceptado en la instrucción 2.7.0."
+     ],
+     [
+      "p",
+      "Independencia: UC-27 administra las dependencias del producto (yt-dlp, FFmpeg, Deno); UC-32 actualiza la aplicación; un modelo es un recurso de una operación, con su propia licencia y compatibilidad."
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "el User consulta, obtiene, verifica, actualiza, selecciona y elimina los modelos que usan las operaciones de procesamiento, conociendo su compatibilidad, su tamaño y su licencia."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "el User abre la administración de modelos u otra operación necesita un modelo que falta."
+     ],
+     [
+      "dt",
+      "Prioridad:"
+     ],
+     [
+      "p",
+      "media."
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "sí: descarga, integridad y recuperación de archivos grandes con los mecanismos existentes (diseño, §18.5 y §18.6)."
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, instrucción 2.7.0): el objetivo y su flujo básico están en el alcance del producto. Los flujos alternativos y de excepción son propuestas (instrucciones 2.6.0 y 2.7.0) pendientes de aprobación: aceptar el objetivo no aprueba todos sus flujos, mecanismos, modelos ni runtimes. Implementación: ausente."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "dt",
+      "Origen:"
+     ],
+     [
+      "p",
+      "VoiceStudio (descarga segmentada con verificación; model_licenses.py), Edge0 (licencia del modelo distinta de la del motor; presupuesto de memoria al cargar), Janas (descarga tras preguntar; configuración medida por máquina y modelo). Objetivo aceptado en la instrucción 2.7.0."
+     ],
+     [
+      "dt",
+      "Independencia:"
+     ],
+     [
+      "p",
+      "UC-27 administra las dependencias del producto (yt-dlp, FFmpeg, Deno); UC-32 actualiza la aplicación; un modelo es un recurso de una operación, con su propia licencia y compatibilidad."
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   51,
+   60
+  ],
+  "tags": {
+   "dd": [
+    0,
+    9
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    9
+   ],
+   "li": [
+    35,
+    26
+   ],
+   "span": [
+    38,
+    48
+   ],
+   "strong": [
+    21,
+    12
+   ],
+   "ul": [
+    7,
+    6
+   ]
+  }
+ },
+ "requirements/use-cases/uc-40-manage-media-collections": {
+  "link_count": [
+   1,
+   1
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: el User agrupa contenidos —remotos, locales, resultados y pendientes de obtener— en colecciones con nombre y orden, sin tener que descargarlos para organizarlos."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Disparador: el User quiere organizar contenidos por tema, curso o proyecto."
+     ],
+     [
+      "p",
+      "Prioridad: baja."
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: sí, moderadamente: una colección guarda referencias a elementos de naturalezas distintas, cuya representación persistente se elige después de definir sus relaciones (diseño, §18.2)."
+     ],
+     [
+      "p",
+      "Estado: aceptado (Responsable, instrucción 2.7.0): el objetivo y su flujo básico están en el alcance del producto. Los flujos alternativos y de excepción son propuestas (instrucciones 2.6.0 y 2.7.0) pendientes de aprobación: aceptar el objetivo no aprueba todos sus flujos, mecanismos, modelos ni runtimes. Implementación: ausente."
+     ],
+     [
+      "p",
+      "Verificación: sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "p",
+      "Origen: Listas locales de NewPipe; exportación M3U de UC-25 A10. Objetivo aceptado en la instrucción 2.7.0."
+     ],
+     [
+      "p",
+      "Independencia: Distinta de una playlist remota (UC-04), de una suscripción de contenido (UC-30), de un lote de descarga (una petición de UC-02), de la cola de jobs (UC-14), del historial de descargas y de un proyecto de procesamiento (UC-42, candidato)."
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "el User agrupa contenidos —remotos, locales, resultados y pendientes de obtener— en colecciones con nombre y orden, sin tener que descargarlos para organizarlos."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "el User quiere organizar contenidos por tema, curso o proyecto."
+     ],
+     [
+      "dt",
+      "Prioridad:"
+     ],
+     [
+      "p",
+      "baja."
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "sí, moderadamente: una colección guarda referencias a elementos de naturalezas distintas, cuya representación persistente se elige después de definir sus relaciones (diseño, §18.2)."
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "aceptado (Responsable, instrucción 2.7.0): el objetivo y su flujo básico están en el alcance del producto. Los flujos alternativos y de excepción son propuestas (instrucciones 2.6.0 y 2.7.0) pendientes de aprobación: aceptar el objetivo no aprueba todos sus flujos, mecanismos, modelos ni runtimes. Implementación: ausente."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "dt",
+      "Origen:"
+     ],
+     [
+      "p",
+      "Listas locales de NewPipe; exportación M3U de UC-25 A10. Objetivo aceptado en la instrucción 2.7.0."
+     ],
+     [
+      "dt",
+      "Independencia:"
+     ],
+     [
+      "p",
+      "Distinta de una playlist remota (UC-04), de una suscripción de contenido (UC-30), de un lote de descarga (una petición de UC-02), de la cola de jobs (UC-14), del historial de descargas y de un proyecto de procesamiento (UC-42, candidato)."
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   43,
+   52
+  ],
+  "tags": {
+   "dd": [
+    0,
+    9
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    9
+   ],
+   "li": [
+    27,
+    18
+   ],
+   "span": [
+    23,
+    33
+   ],
+   "strong": [
+    16,
+    7
+   ],
+   "ul": [
+    7,
+    6
+   ]
+  }
+ },
+ "requirements/use-cases/uc-41-acquire-ad-free-mode": {
+  "link_count": [
+   3,
+   3
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: el User consulta su acceso a la aplicación (periodo inicial, modalidad vigente) y, en las plataformas donde existe, adquiere o restaura la modalidad sin publicidad."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Disparador: el User consulta su acceso, termina su periodo inicial o quiere quitar la publicidad."
+     ],
+     [
+      "p",
+      "Prioridad: baja."
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: sí: el acceso se evalúa con un contrato compartido por todas las interfaces y fuera de los componentes multimedia (ADR-0036)."
+     ],
+     [
+      "p",
+      "Estado: candidato (propuesta de la instrucción 2.7.0, pendiente de aprobación del Responsable). Implementación: ausente."
+     ],
+     [
+      "p",
+      "Verificación: sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "p",
+      "Origen: Modelo comercial aprobado y ratificado (instrucciones 2.6.0 y 2.7.0, modelo de negocio, §3); mecanismos documentados de Google Play y App Store (§6 del mismo documento). Reconciliado en la instrucción 2.7.0: el objetivo anterior («Adquirir el modo sin anuncios») no tenía sentido en Windows."
+     ],
+     [
+      "p",
+      "Independencia: El periodo inicial empieza por un comportamiento del sistema (evento pendiente en D-25), no por una petición del User. El modo privado (UC-20 A8) no cambia la publicidad y la modalidad comercial no cambia qué datos se guardan."
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "el User consulta su acceso a la aplicación (periodo inicial, modalidad vigente) y, en las plataformas donde existe, adquiere o restaura la modalidad sin publicidad."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "el User consulta su acceso, termina su periodo inicial o quiere quitar la publicidad."
+     ],
+     [
+      "dt",
+      "Prioridad:"
+     ],
+     [
+      "p",
+      "baja."
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "sí: el acceso se evalúa con un contrato compartido por todas las interfaces y fuera de los componentes multimedia (ADR-0036)."
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "candidato (propuesta de la instrucción 2.7.0, pendiente de aprobación del Responsable). Implementación: ausente."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "dt",
+      "Origen:"
+     ],
+     [
+      "p",
+      "Modelo comercial aprobado y ratificado (instrucciones 2.6.0 y 2.7.0, modelo de negocio, §3); mecanismos documentados de Google Play y App Store (§6 del mismo documento). Reconciliado en la instrucción 2.7.0: el objetivo anterior («Adquirir el modo sin anuncios») no tenía sentido en Windows."
+     ],
+     [
+      "dt",
+      "Independencia:"
+     ],
+     [
+      "p",
+      "El periodo inicial empieza por un comportamiento del sistema (evento pendiente en D-25), no por una petición del User. El modo privado (UC-20 A8) no cambia la publicidad y la modalidad comercial no cambia qué datos se guardan."
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   43,
+   52
+  ],
+  "tags": {
+   "dd": [
+    0,
+    9
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    9
+   ],
+   "li": [
+    27,
+    18
+   ],
+   "span": [
+    16,
+    26
+   ],
+   "strong": [
+    15,
+    6
+   ],
+   "ul": [
+    7,
+    6
+   ]
+  }
+ },
+ "requirements/use-cases/uc-42-manage-processing-projects": {
+  "link_count": [
+   1,
+   1
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: el User guarda el contexto de un trabajo de procesamiento —entradas, preferencias, transcripciones y traducciones editadas, segmentos, voz elegida y pistas— para continuarlo, revisarlo y volver a ejecutarlo más tarde."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Disparador: el User prepara un doblaje u otro procesamiento en varias sesiones."
+     ],
+     [
+      "p",
+      "Prioridad: baja."
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: sí: un proyecto es una entidad persistente distinta del job, de la colección y del output (diseño, §18.2)."
+     ],
+     [
+      "p",
+      "Estado: candidato (propuesta de la instrucción 2.7.0, pendiente de aprobación del Responsable). Implementación: ausente."
+     ],
+     [
+      "p",
+      "Verificación: sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "p",
+      "Origen: VoiceStudio: tabla studio_projects con estado editable y glosario por proyecto, distinta de jobs y de dub_history; borrar un proyecto no borra medios, voces ni audio generado; project_bundle.py: intercambio versionado de proyectos sin credenciales, pesos ni rutas absolutas. VoiceBlueprintPro endurece la validación de ese intercambio. Análisis, §17.4."
+     ],
+     [
+      "p",
+      "Independencia: Un job es una ejecución; una colección agrupa contenido; un output es un resultado; un proyecto conserva el borrador y las decisiones entre ejecuciones. Guardar un proyecto no es conservar un job terminado."
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "el User guarda el contexto de un trabajo de procesamiento —entradas, preferencias, transcripciones y traducciones editadas, segmentos, voz elegida y pistas— para continuarlo, revisarlo y volver a ejecutarlo más tarde."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "el User prepara un doblaje u otro procesamiento en varias sesiones."
+     ],
+     [
+      "dt",
+      "Prioridad:"
+     ],
+     [
+      "p",
+      "baja."
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "sí: un proyecto es una entidad persistente distinta del job, de la colección y del output (diseño, §18.2)."
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "candidato (propuesta de la instrucción 2.7.0, pendiente de aprobación del Responsable). Implementación: ausente."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "dt",
+      "Origen:"
+     ],
+     [
+      "p",
+      "VoiceStudio: tabla studio_projects con estado editable y glosario por proyecto, distinta de jobs y de dub_history; borrar un proyecto no borra medios, voces ni audio generado; project_bundle.py: intercambio versionado de proyectos sin credenciales, pesos ni rutas absolutas. VoiceBlueprintPro endurece la validación de ese intercambio. Análisis, §17.4."
+     ],
+     [
+      "dt",
+      "Independencia:"
+     ],
+     [
+      "p",
+      "Un job es una ejecución; una colección agrupa contenido; un output es un resultado; un proyecto conserva el borrador y las decisiones entre ejecuciones. Guardar un proyecto no es conservar un job terminado."
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   39,
+   48
+  ],
+  "tags": {
+   "dd": [
+    0,
+    9
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    9
+   ],
+   "li": [
+    23,
+    14
+   ],
+   "span": [
+    12,
+    22
+   ],
+   "strong": [
+    12,
+    3
+   ],
+   "ul": [
+    7,
+    6
+   ]
+  }
+ },
+ "requirements/use-cases/uc-43-manage-voices": {
+  "link_count": [
+   1,
+   1
+  ],
+  "link_diffs": [],
+  "broken": [],
+  "text_diffs": [
+   {
+    "op": "replace",
+    "before": [
+     [
+      "p",
+      "Objetivo: el User mantiene voces reutilizables —predefinidas o diseñadas por atributos— para usarlas en la generación de voz y en el doblaje."
+     ],
+     [
+      "p",
+      "Actor principal: User"
+     ],
+     [
+      "p",
+      "Disparador: el User quiere usar la misma voz en varias generaciones."
+     ],
+     [
+      "p",
+      "Prioridad: baja."
+     ],
+     [
+      "p",
+      "Significativo para la arquitectura: no por sí solo: entidad referenciada por UC-37 y UC-38."
+     ],
+     [
+      "p",
+      "Estado: candidato (propuesta de la instrucción 2.7.0, pendiente de aprobación del Responsable). Implementación: ausente."
+     ],
+     [
+      "p",
+      "Verificación: sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "p",
+      "Origen: VoiceStudio: tabla voice_profiles como entidad propia (nombre, idioma, instrucciones, tipo, receta de diseño, campos de consentimiento) referenciada por el historial de generación; borrar un proyecto no borra voces. Análisis, §17.4."
+     ],
+     [
+      "p",
+      "Independencia: UC-37 genera audio con una voz; aquí se crean, consultan y eliminan voces. La clonación a partir de audio de referencia está fuera del dominio según la Visión; este candidato no la incluye y su revisión es una cuestión abierta del Responsable."
+     ]
+    ],
+    "after": [
+     [
+      "dt",
+      "Objetivo:"
+     ],
+     [
+      "p",
+      "el User mantiene voces reutilizables —predefinidas o diseñadas por atributos— para usarlas en la generación de voz y en el doblaje."
+     ],
+     [
+      "dt",
+      "Actor principal:"
+     ],
+     [
+      "p",
+      "User"
+     ],
+     [
+      "dt",
+      "Disparador:"
+     ],
+     [
+      "p",
+      "el User quiere usar la misma voz en varias generaciones."
+     ],
+     [
+      "dt",
+      "Prioridad:"
+     ],
+     [
+      "p",
+      "baja."
+     ],
+     [
+      "dt",
+      "Significativo para la arquitectura:"
+     ],
+     [
+      "p",
+      "no por sí solo: entidad referenciada por UC-37 y UC-38."
+     ],
+     [
+      "dt",
+      "Estado:"
+     ],
+     [
+      "p",
+      "candidato (propuesta de la instrucción 2.7.0, pendiente de aprobación del Responsable). Implementación: ausente."
+     ],
+     [
+      "dt",
+      "Verificación:"
+     ],
+     [
+      "p",
+      "sin evidencia de implementación; la especificación está verificada por inspección y por tools/requirements/check_requirements_model.py."
+     ],
+     [
+      "dt",
+      "Origen:"
+     ],
+     [
+      "p",
+      "VoiceStudio: tabla voice_profiles como entidad propia (nombre, idioma, instrucciones, tipo, receta de diseño, campos de consentimiento) referenciada por el historial de generación; borrar un proyecto no borra voces. Análisis, §17.4."
+     ],
+     [
+      "dt",
+      "Independencia:"
+     ],
+     [
+      "p",
+      "UC-37 genera audio con una voz; aquí se crean, consultan y eliminan voces. La clonación a partir de audio de referencia está fuera del dominio según la Visión; este candidato no la incluye y su revisión es una cuestión abierta del Responsable."
+     ]
+    ]
+   }
+  ],
+  "text_count": [
+   37,
+   46
+  ],
+  "tags": {
+   "dd": [
+    0,
+    9
+   ],
+   "dl": [
+    0,
+    1
+   ],
+   "dt": [
+    0,
+    9
+   ],
+   "li": [
+    21,
+    12
+   ],
+   "span": [
+    9,
+    19
+   ],
+   "strong": [
+    12,
+    3
+   ],
+   "ul": [
+    7,
+    6
+   ]
+  }
+ }
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Local feed</title><link>http://127.0.0.1:8769/</link><description>d</description>
+<item><title>Video A</title><link>http://127.0.0.1:8769/a.mp4</link></item>
+<item><title>Video B</title><link>http://127.0.0.1:8769/b.mp4</link></item>
+<item><title>Nested</title><link>http://127.0.0.1:8769/three.html</link></item>
+</channel></rss>

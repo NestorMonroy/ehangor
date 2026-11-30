@@ -1,0 +1,50 @@
+2026-11-25 21:45:28,131 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] Extracting URL: https://www.youtube.com/watch?v=jNQXAC9IVRw
+2026-11-25 21:45:28,141 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading webpage
+2026-11-25 21:45:28,994 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading tv samsung player API JSON
+2026-11-25 21:45:29,100 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading visionos player API JSON
+2026-11-25 21:45:29,217 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading player b485e332-tv
+2026-11-25 21:45:29,295 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] [jsc:deno] Solving JS challenges using deno
+2026-11-25 21:45:30,994 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading m3u8 information
+2026-11-25 21:45:31,431 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] Extracting URL: https://www.youtube.com/watch?v=jNQXAC9IVRw
+2026-11-25 21:45:31,431 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading webpage
+2026-11-25 21:45:32,126 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading tv samsung player API JSON
+2026-11-25 21:45:32,241 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading visionos player API JSON
+2026-11-25 21:45:32,374 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading player b485e332-tv
+2026-11-25 21:45:32,450 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] [jsc:deno] Solving JS challenges using deno
+2026-11-25 21:45:34,104 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading m3u8 information
+2026-11-25 21:45:34,436 worker-1 queued_media_downloader.yt_dlp DEBUG [info] jNQXAC9IVRw: Downloading 1 format(s): 395+251
+2026-11-25 21:45:34,595 worker-1 queued_media_downloader.yt_dlp DEBUG [download] Destination: C:\qmd-validation\runs\20261125-214035-f3e041a1dafe\queues\5.1\downloads\.partial\job-1\Me at the zoo [jNQXAC9IVRw].f395.mp4
+2026-11-25 21:45:34,610 worker-1 queued_media_downloader.yt_dlp DEBUG [download] Download completed
+2026-11-25 21:45:34,651 worker-1 queued_media_downloader.yt_dlp DEBUG [download] Destination: C:\qmd-validation\runs\20261125-214035-f3e041a1dafe\queues\5.1\downloads\.partial\job-1\Me at the zoo [jNQXAC9IVRw].f251.webm
+2026-11-25 21:45:34,718 worker-1 queued_media_downloader.yt_dlp DEBUG [download] Download completed
+2026-11-25 21:45:34,724 worker-1 queued_media_downloader.yt_dlp DEBUG [Merger] Merging formats into "C:\qmd-validation\runs\20261125-214035-f3e041a1dafe\queues\5.1\downloads\.partial\job-1\Me at the zoo [jNQXAC9IVRw].webm"
+2026-11-25 21:45:34,831 worker-1 queued_media_downloader.yt_dlp DEBUG Deleting original file C:\qmd-validation\runs\20261125-214035-f3e041a1dafe\queues\5.1\downloads\.partial\job-1\Me at the zoo [jNQXAC9IVRw].f251.webm (pass -k to keep)
+2026-11-25 21:45:34,831 worker-1 queued_media_downloader.yt_dlp DEBUG Deleting original file C:\qmd-validation\runs\20261125-214035-f3e041a1dafe\queues\5.1\downloads\.partial\job-1\Me at the zoo [jNQXAC9IVRw].f395.mp4 (pass -k to keep)
+2026-11-25 21:45:34,831 worker-1 queued_media_downloader.yt_dlp DEBUG [MoveFiles] Moving file "C:\qmd-validation\runs\20261125-214035-f3e041a1dafe\queues\5.1\downloads\.partial\job-1\Me at the zoo [jNQXAC9IVRw].webm" to "C:\qmd-validation\runs\20261125-214035-f3e041a1dafe\queues\5.1\downloads\Me at the zoo [jNQXAC9IVRw].webm"
+2026-11-25 21:45:34,931 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] Extracting URL: https://www.youtube.com/watch?v=jNQXAC9IVRw
+2026-11-25 21:45:34,931 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading webpage
+2026-11-25 21:45:35,700 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading tv samsung player API JSON
+2026-11-25 21:45:35,810 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading visionos player API JSON
+2026-11-25 21:45:35,926 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading player b485e332-tv
+2026-11-25 21:45:36,030 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] [jsc:deno] Solving JS challenges using deno
+2026-11-25 21:45:37,678 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading m3u8 information
+2026-11-25 21:45:38,050 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] Extracting URL: https://www.youtube.com/watch?v=jNQXAC9IVRw
+2026-11-25 21:45:38,050 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading webpage
+2026-11-25 21:45:38,782 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading tv samsung player API JSON
+2026-11-25 21:45:38,921 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading visionos player API JSON
+2026-11-25 21:45:39,053 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading player b485e332-tv
+2026-11-25 21:45:39,218 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] [jsc:deno] Solving JS challenges using deno
+2026-11-25 21:45:40,860 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading m3u8 information
+2026-11-25 21:45:41,309 worker-1 queued_media_downloader.yt_dlp DEBUG [info] jNQXAC9IVRw: Downloading 1 format(s): 251
+2026-11-25 21:45:41,384 worker-1 queued_media_downloader.yt_dlp DEBUG [download] Destination: C:\qmd-validation\runs\20261125-214035-f3e041a1dafe\queues\5.1\downloads\.partial\job-2\Me at the zoo [jNQXAC9IVRw].webm
+2026-11-25 21:45:41,460 worker-1 queued_media_downloader.yt_dlp DEBUG [download] Download completed
+2026-11-25 21:45:41,589 worker-1 queued_media_downloader.yt_dlp DEBUG [ExtractAudio] Destination: C:\qmd-validation\runs\20261125-214035-f3e041a1dafe\queues\5.1\downloads\.partial\job-2\Me at the zoo [jNQXAC9IVRw].opus
+2026-11-25 21:45:41,664 worker-1 queued_media_downloader.yt_dlp DEBUG Deleting original file C:\qmd-validation\runs\20261125-214035-f3e041a1dafe\queues\5.1\downloads\.partial\job-2\Me at the zoo [jNQXAC9IVRw].webm (pass -k to keep)
+2026-11-25 21:45:41,666 worker-1 queued_media_downloader.yt_dlp DEBUG [MoveFiles] Moving file "C:\qmd-validation\runs\20261125-214035-f3e041a1dafe\queues\5.1\downloads\.partial\job-2\Me at the zoo [jNQXAC9IVRw].opus" to "C:\qmd-validation\runs\20261125-214035-f3e041a1dafe\queues\5.1\downloads\audio\Me at the zoo [jNQXAC9IVRw].opus"
+2026-11-25 21:45:41,765 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] Extracting URL: https://www.youtube.com/watch?v=jNQXAC9IVRw
+2026-11-25 21:45:41,765 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading webpage
+2026-11-25 21:45:42,550 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading tv samsung player API JSON
+2026-11-25 21:45:42,671 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading visionos player API JSON
+2026-11-25 21:45:42,811 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading player b485e332-tv
+2026-11-25 21:45:42,887 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] [jsc:deno] Solving JS challenges using deno
+2026-11-25 21:45:44,472 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading m3u8 information

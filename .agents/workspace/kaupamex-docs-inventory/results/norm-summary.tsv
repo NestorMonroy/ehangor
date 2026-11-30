@@ -1,0 +1,54 @@
+source/normativa/estandares/catalogo-de-scripts.rst	588	5	0	0	0	Catálogo de guiones — el fondo de mecanismo y su frontera
+source/normativa/estandares/index.rst	19	1	0	0	0	Estandares
+source/normativa/estandares/metodologia/catalogo-de-errores.rst	171	8	2	1	0	Catálogo de errores — dos clases, seis tipos, un archivo por error
+source/normativa/estandares/metodologia/catalogo-de-tipos-documentales.rst	294	8	6	4	0	Catálogo de tipos documentales — qué tipos de documento produce este proyecto
+source/normativa/estandares/metodologia/censo-estructura-documental.rst	420	10	2	1	0	Censo de la estructura documental — las carpetas y el grafo
+source/normativa/estandares/metodologia/censo-vocabulario-tecnico.rst	268	13	0	0	0	Censo de vocabulario técnico — por sentido, no por cadena
+source/normativa/estandares/metodologia/clasificacion-documental-por-tipo.rst	200	10	4	2	0	Clasificación documental — qué tipo de documento va dónde
+source/normativa/estandares/metodologia/convencion-cita-referencia-odoo.rst	330	12	2	1	0	Convención — cómo se cita la referencia Odoo
+source/normativa/estandares/metodologia/convencion-desactivacion-de-artefactos.rst	153	11	3	1	0	Convención: un artefacto con defecto medido se desactiva, no se barre
+source/normativa/estandares/metodologia/convencion-nombres-codigo.rst	289	10	3	2	0	Convencion de Nombres para Identificadores
+source/normativa/estandares/metodologia/convencion-nombres-gestion.rst	215	8	1	6	0	Convención de Nombres para Archivos de Gestión del Proyecto
+source/normativa/estandares/metodologia/documentacion-interfaz-en-implementacion.rst	143	8	3	3	0	Documentación de interfaz de usuario en el pase de implementación
+source/normativa/estandares/metodologia/index.rst	28	1	0	0	0	Metodologia
+source/normativa/estandares/metodologia/mapa-skills-a-hogar-documental.rst	842	29	3	0	0	Mapa de skills — qué documento produce cada uno y dónde vive
+source/normativa/estandares/metodologia/metodologia-abstraccion-roles.rst	429	18	0	14	0	Normativa de Abstraccion de Roles en la Documentacion
+source/normativa/estandares/metodologia/metodologia-oop-uc.rst	600	15	10	4	2	Metodologia OOP para Casos de Uso (UCs)
+source/normativa/estandares/metodologia/procedimiento-nueva-iniciativa-gestion.rst	445	11	5	8	0	Procedimiento: Crear una Nueva Iniciativa en source/gestion/pm/
+source/normativa/estandares/plantillas/index.rst	27	1	0	0	0	Plantillas
+source/normativa/estandares/plantillas/tpl-adr.rst	76	7	0	0	0	Plantilla: Architecture Decision Record
+source/normativa/estandares/plantillas/tpl-br.rst	62	6	0	0	0	Plantilla: Regla de Negocio (BR)
+source/normativa/estandares/plantillas/tpl-fr.rst	106	7	0	1	0	Plantilla: Requisito Funcional (FR)
+source/normativa/estandares/plantillas/tpl-iniciativa-alcance.rst	184	8	0	5	0	Plantilla: Alcance de Iniciativa
+source/normativa/estandares/plantillas/tpl-iniciativa-index.rst	54	2	0	1	0	Plantilla: Index de Iniciativa
+source/normativa/estandares/plantillas/tpl-iniciativa-progreso.rst	131	6	0	1	0	Plantilla: Progreso de Iniciativa
+source/normativa/estandares/plantillas/tpl-iniciativa-simple-alcance.rst	77	6	0	1	0	Plantilla: Alcance de Iniciativa (Template B — simple)
+source/normativa/estandares/plantillas/tpl-iniciativa-simple-index.rst	60	2	0	0	0	Plantilla: Index de Iniciativa (Template B — simple)
+source/normativa/estandares/plantillas/tpl-iniciativa-simple-tareas.rst	98	3	0	0	0	Plantilla: Tareas de Iniciativa (Template B — simple)
+source/normativa/estandares/plantillas/tpl-iniciativa-tareas.rst	280	13	1	1	0	Plantilla: Tareas de Iniciativa
+source/normativa/estandares/plantillas/tpl-proceso-bpmn.rst	326	16	5	0	0	Plantilla: Proceso de negocio (BPMN, As-Is / To-Be)
+source/normativa/estandares/plantillas/tpl-rnf.rst	134	9	0	1	0	Plantilla: Requisito No Funcional (RNF)
+source/normativa/estandares/plantillas/tpl-sprint.rst	184	9	2	2	0	Plantilla: Sprint (governance Gantt-manda) — SUPERADA
+source/normativa/estandares/plantillas/tpl-uc.rst	507	29	5	4	0	Plantilla: Caso de Uso
+source/normativa/estandares/plantillas/tpl-user-story.rst	92	8	0	0	0	Plantilla: Historia de usuario
+source/normativa/estandares/plantillas/tpl-ventana.rst	155	2	3	0	0	Plantilla: Registro de ventana de medición
+source/normativa/index.rst	32	1	0	0	0	Normativa
+source/normativa/principios/index.rst	17	1	0	1	0	Principios
+source/normativa/principios/principio-aprender-haciendo.rst	169	12	3	2	1	Principio — Aprender haciendo (*learning by doing*)
+source/normativa/principios/principio-rector-rup-arquitectura.rst	275	13	3	5	0	Principio Rector — Analisis antes de ejecucion (RUP + arquitectura)
+source/normativa/principios/principio-separacion-de-ejes.rst	152	12	1	0	0	Principio — Separacion de ejes: que puede y que no puede ser el mismo campo
+source/normativa/procedimientos/index.rst	24	1	0	0	0	Procedimientos
+source/normativa/procedimientos/proc-cierre-hallazgo-rup-end-to-end.rst	214	10	5	4	0	Cierre de hallazgo RUP end-to-end (8 capas)
+source/normativa/procedimientos/proc-construccion-guiada-por-referencia.rst	216	7	5	0	0	Construcción guiada por referencia — el procedimiento
+source/normativa/procedimientos/proc-construccion-por-triangulacion.rst	297	9	5	0	0	Construcción por triangulación — el camino del harness
+source/normativa/procedimientos/proc-documentar-caso-uso-nuevo.rst	228	10	5	5	0	Procedimiento: Documentar un caso de uso nuevo (con sizing COSMIC)
+source/normativa/procedimientos/proc-documentar-endpoint-nuevo.rst	199	10	2	3	0	Procedimiento: Documentar un endpoint nuevo en OpenAPI
+source/normativa/procedimientos/proc-ejecutar-pruebas.rst	428	16	7	5	1	Procedimiento: Ejecución de pruebas db + api + ui
+source/normativa/procedimientos/proc-escribir-migraciones.rst	268	12	2	2	0	Escribir migraciones
+source/normativa/procedimientos/proc-gestion-backlog.rst	661	19	20	9	1	Procedimiento: Gestion del backlog de solicitudes
+source/normativa/procedimientos/proc-git-workflow.rst	136	6	0	1	0	Git Workflow
+source/normativa/procedimientos/proc-mantenimiento-de-repositorio.rst	175	12	2	0	1	Procedimiento: Mantenimiento del object store de un clon
+source/normativa/procedimientos/proc-tdd.rst	180	8	0	2	0	Ciclo TDD — Kaupamex
+source/normativa/procedimientos/proc-traducir-capitulo-de-corpus.rst	214	12	2	0	0	Traducir e integrar un capítulo de corpus externo a ``base-cognitiva``
+source/normativa/restricciones/cnst-arquitectura.rst	325	8	2	13	1	Restricciones Arquitectonicas
+source/normativa/restricciones/index.rst	13	1	0	0	0	Restricciones (CNST)

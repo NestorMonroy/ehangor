@@ -1,0 +1,6 @@
+@startuml
+!pragma layout graphviz
+class A
+class B
+A --> B
+@enduml

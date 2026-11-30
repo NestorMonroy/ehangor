@@ -1,0 +1,318 @@
+I130-03 | Antes de crear una herramienta, documento, procedimiento, matriz, verificador o estructura, identificar necesidad, problema demostrado, autoridad existente, mec 
+  EV: Mecanismos nuevos de la 1.3.0 (``git diff b257475 d1e0363``, archivos añadidos en ``tools/``): convertidor D8 y comparador D9, con alternativas, elección (``IMPLEMENT`` sobre ``PRESERVE`` del analizador de MyST), reutilización de V4 y carácter de instrumento de migración (inventario de mecanismos, §15.1 y §15.4); diagramas (cuatro módulos en ``tools/documentation/diagrams/``) con alternativas, impacto y mantenimiento en DN-08 (normativa, §11); `` 
+
+I130-06 | Durante la 1.3.0: sin E3, capacidades nuevas, móviles, interfaces gráficas, frameworks, motor multimedia, LibVLC, rediseño de concurrencia o persistencia, arqui 
+  EV: ``git diff b257475 d1e0363`` ``-- ehangor``: vacío; en ``scripts/`` solo cambia una línea de comentario de ``scripts/windows/validation_campaign.ps1``; ``pyproject.toml`` solo cambia las exclusiones de Ruff; sin ``.ehangor/`` (``git ls-tree d1e0363``). Verificador de requisitos en ``d1e0363``: 43 UC, 41 flujos básicos, 396 alternativos y de excepción, 213 pasos, 133 FR, 137 criterios, 55 BR, 76 SUP, 28 D, 42 R, igual que en la línea base ``9f2b0e 
+
+I130-07a | Sin push forzado, sin reescribir commits publicados, sin eliminar trabajo exclusivo, sin promover ``develop`` a ``main``, sin releases ni tags por instrucción,  
+  EV: ``main`` = ``origin/main`` = ``2409ffe`` y ``develop`` = ``origin/develop`` = ``b257475`` (``git branch -a``, 2026-11-28), los mismos que al empezar (registro de ramas, §6); ``git tag``: ninguna; los 51 commits de ``b257475..d1e0363`` tienen autor Nestor Monroy y committer jcg-admin con las direcciones de las reglas (``git log --format``); ninguna referencia remota borrada (las cuatro del registro de ramas, §6, siguen). Evaluada sobre ``d1e0363`` 
+
+I130-08a | Individualizar cada decisión reservada sin usar una decisión pendiente como bloqueo general y, ante una condición externa, identificar la obligación, preservar  
+  EV: Fichas DN-01 a DN-09 con decisión reservada, actividades bloqueadas y actividades que continúan (normativa, §11); DN-09 no bloquea la 1.3.0; condición externa del borrado remoto (HTTP 403, H-37): evidencia y disposición en el registro de ramas, §6, y la reorganización continuó (``0d15699`` y siguientes) 
+
+I130-09a | Agentes y subagentes de VM-a753 en el alcance autorizado (investigación, análisis, documentación, ingeniería, pruebas y auditoría) (AC-02, confirmada por la 1.3 
+  EV: Cuatro agentes de preparación en ramas ``ws/norms``, ``ws/inventory``, ``ws/rsttools`` y ``ws/diagrams`` desde ``9f2b0e9`` (registro de ejecuciones, RUN-1.3.0) e integrados en ``50bab43``, ``226784b``, ``00a99e8`` y ``951c7cf``; sus archivos son normativa, inventario y disposición, herramientas RST y diagramas (``git diff --name-only`` de cada rama contra su base); ninguno toca ``ehangor/``; procedimiento y límites en la coordinación de agentes,  
+
+I130-10 | El coordinador conserva la responsabilidad del resultado integrado (planificación, asignación, propiedad, verificación, conflictos, integración, cumplimiento, e 
+  EV: Coordinación de agentes, §2 y §5; las ramas de agentes se integran solo en la rama de trabajo, con mensajes que nombran lo integrado y los conflictos (ninguno: ``50bab43``, ``226784b``, ``00a99e8``, ``951c7cf``); ninguna rama ``ws/*`` en ``origin``. La integración en ``develop`` y la publicación se evalúan en I130-138 
+
+I130-11 | Planificación dinámica (``Plan → Execute → Observe → RePlan → Verify``) que incorpora el trabajo descubierto y replanifica ante fallos sin repetir una estrategi 
+  EV: Procedimiento en la coordinación de agentes, §3. Aplicado: los hallazgos de las auditorías por lotes se corrigieron en la misma ejecución, cambiando el convertidor en lugar de repetirlo (``0b96773``, ``d4ab588``; inventario de mecanismos, §15.8); el generador I2 se retiró al demostrarse no aplicable (``1b17135``); el borrado remoto rechazado no se repitió (registro de ramas, §6) 
+
+I130-12 | Descomposición objetivo → obligación → actividad → operación → criterio → evidencia, sin una obligación por orden ni una tarea por apartado 
+  EV: Coordinación de agentes, §3; esta matriz agrupa los apartados de la 1.3.0 por obligación (§5.1) y no registra órdenes ni estados operativos 
+
+I130-13 | Cada actividad con entradas, resultados, precedentes, independientes, autoridades y condiciones de inicio y terminación; sin actividades incompatibles simultáne 
+  EV: Coordinación de agentes, §3. Orden comprobable en Git: inventario de rutas (``path-dependencies.json``, ``9f2b0e9``) antes del traslado (``0d15699``); convertidor y comparador (``b935cb3``) antes del primer lote (``627fee2``); PlantUML en paralelo con el inventario (ramas desde ``9f2b0e9``) 
+
+I130-14 | Usar los estados existentes y no introducir los estados operativos en la matriz de cumplimiento; ejecución, vigencia y veredicto son dimensiones distintas 
+  EV: Estados operativos en la coordinación de agentes, §3, fuera de la matriz; ``ALL_STATES`` de ``tools/governance/compliance_vocabulary.py`` sigue con los siete veredictos y la vigencia se deriva de los cambios (§1 de esta matriz) 
+
+I130-15 | Agentes organizados por responsabilidad (investigación, ejecución, verificación, integración); la verificación no corrige en silencio lo que audita 
+  EV: Roles en la coordinación de agentes, §4; responsabilidades por agente en el registro de ejecuciones, RUN-1.3.0; las correcciones de los hallazgos de las auditorías por lotes las hizo la coordinación en commits propios (``0b96773``, ``d4ab588``, ``e51339d``, ``bf1f448``) y ninguna rama de auditoría se integró 
+
+I130-16 | Asignaciones delimitadas con objetivo, obligaciones, contexto, alcance, mecanismos existentes con su contrato, dependencias, criterios, ejecución y entrega; sin 
+  EV: Comprobable: contrato de asignación en la coordinación de agentes, §4 (incluye nombre, ubicación, interfaz, contrato, pruebas y limitaciones de los mecanismos); apartados y responsabilidad de cada agente en el registro de ejecuciones, RUN-1.3.0; archivos disjuntos entre las cuatro ramas integradas. Declarado: el texto de cada encargo, que se conserva fuera del repositorio por diseño (coordinación, §4) 
+
+I130-17 | Contexto en tres niveles (común obligatorio, específico y bajo demanda) con carga progresiva, sin resúmenes en lugar de fuentes cuando se debe comprobar su cont 
+  EV: Comprobable: los tres niveles y la carga progresiva en la coordinación de agentes, §4. Declarado: el archivo de reglas comunes de la ejecución y los encargos, fuera del repositorio por diseño 
+
+I130-19 | El estado se recupera de las autoridades existentes y de Git, no del historial conversacional, sin una plataforma de memoria nueva 
+  EV: Ningún documento ni herramienta de memoria o estado de agentes añadido (``git diff b257475 d1e0363`` ``--name-status``: los añadidos son conversiones, evidencia y herramientas documentales); las autoridades del §19 existen (matriz, plan de continuidad, registro de ejecuciones, inventario de referencias, inventario de mecanismos, coordinación) 
+
+I130-22 | Ejecución no bloqueante: esperar solo cuando un resultado es indispensable y avanzar lo independiente 
+  EV: Procedimiento en la coordinación de agentes, §7. En Git: mientras los cuatro agentes de preparación trabajaban desde ``9f2b0e9``, la coordinación avanzó en la rama de trabajo (``190981a``, ``6dfd8ae``, ``74fa45a``) e integró cada rama al terminar 
+
+I130-23 | Concurrencia según actividades independientes, contención y recursos, sin un número fijo de agentes ni agentes para trabajo que resuelve un mecanismo determinis 
+  EV: Coordinación de agentes, §7; preparación en cuatro frentes con archivos disjuntos; la conversión de los 178 documentos la hizo el convertidor D8 por lotes, no agentes (estrategia documental, §22) 
+
+I130-24 | Presupuesto y progreso con las métricas que dé el entorno, sin inventarlas; el agotamiento preserva estado y lleva a reanudar o reasignar, no a un veredicto 
+  EV: Comprobable: regla del agotamiento en la coordinación de agentes, §7. Las métricas disponibles se informan en la respuesta final (I130-149) 
+
+I130-25 | Un responsable de modificación por autoridad compartida; los demás entregan propuestas; se preserva la lección de la propiedad concurrente 
+  EV: Regla y lección de la 1.2.1 en la coordinación de agentes, §5. En la 1.3.0, los conjuntos de archivos de las cuatro ramas de agentes integradas son disjuntos (normativa e investigación; disposición, estrategia y evidencia; herramientas RST y sus pruebas; diagramas) y ninguna modificó la matriz, el plan de continuidad, el registro de ejecuciones ni el registro de ramas, que solo cambian en commits de la coordinación (``git log b257475..d1e0363 --` 
+
+I130-26a | Aislamiento comprobable de cada agente: rama y SHA iniciales, entorno propio; sin integraciones unilaterales en ramas permanentes, publicaciones no coordinadas  
+  EV: Las cuatro ramas parten de ``9f2b0e9`` (``git merge-base``); ``develop`` y ``main`` sin cambios (I130-07a); ninguna rama ``ws/*`` en ``origin``; las referencias remotas del registro de ramas, §6, intactas 
+
+I130-31 | Actualizar la autoridad de coordinación de agentes con las prácticas de la parte III, sin documentos por técnica, y usar las operaciones del entorno sin constru 
+  EV: ``9f2b0e9`` reconcilia la coordinación de agentes con la 1.3.0 (§9 a §31; operaciones del entorno en su §7); ningún documento ni módulo de agentes añadido (``git diff b257475 d1e0363`` ``--name-status``) 
+
+I130-33 | Comprobar el estado real (remoto, ramas, HEAD, ``main``, ``develop``, árbol, índice, stash, worktrees, hooks, configuración, commits y evidencia) sin asumir los 
+  EV: Registro de ramas, §6 (``git fetch --prune``, API: 0 solicitudes; ``main`` y ``develop`` con los SHA del §32) y registro de ejecuciones, RUN-1.3.0 (árbol limpio, sin stash, un worktree, hooks activos); rama ``docs/documentation-reorganization`` desde ``b257475`` (``git merge-base --is-ancestor b257475 d1e0363`` = 0) 
+
+I130-34 | Recalcular las poblaciones pertinentes frente a las históricas sin ajustar resultados 
+  EV: Requisitos recalculados antes del traslado (``documentation-baseline.json``, ``9f2b0e9``), después del traslado (``documentation-move-checks.json``, ``1d129ac``) y después de convertir (``rst-conversion-comparison.json``): las mismas cifras que el §34 (437 flujos = 41 + 396); 545 obligaciones (verificador de cumplimiento); pruebas del producto 561 y siete verificaciones (``documentation-move-checks.json``). Las demás poblaciones del §34 están en  
+
+I130-35 | Preservar lectores, representación, generadores, verificadores, resolución de raíces, navegación, registro de ejecuciones, matrices, contratos, estándares, plan 
+  EV: Los mecanismos siguen en ``tools/`` con sus pruebas y las siete verificaciones dan código 0 tras el traslado (``documentation-move-checks.json``); D9 reutiliza V4 en lugar de otro comparador (inventario de mecanismos, §15.4); I2 se retiró por no aplicable, con su disposición (I130-65) 
+
+I130-36 | Principio obligatorio de aprovechar conocimiento e implementaciones existentes de todas las referencias, no solo de Thyrox 
+  EV: RF4 y RF11 del estándar de referencias (``a1dc9f7``; origen 1.3.0, §38, §39 y §46); disposición vigente en el inventario de referencias, la investigación externa y la matriz de aplicabilidad (``a1dc9f7``) 
+
+I130-37 | Aprovechar código, pruebas, configuraciones y demás material pertinente de las referencias disponibles, sin limitarse a su descripción conceptual 
+  EV: Diagramas adaptados de kaupamex-docs ``8fa9ef9`` (``scripts/prerender_plantuml.py`` y ``source/plantuml_cached.py``), con procedencia en el mensaje de ``3283e54`` y en DN-08; ``doc/Makefile`` y ``doc/make.bat`` de la plantilla de ``sphinx-quickstart`` de Sphinx 8.2.3 (estrategia documental, §22); D8 usa el analizador de MyST fijado en ``uv.lock`` (inventario de mecanismos, §15.1) 
+
+I130-38 | Copiar, trasladar y adaptar material propio o con derechos del Responsable sin usar ``UNLICENSED`` como impedimento, conservando las condiciones de terceros y s 
+  EV: RF11 del estándar de referencias; restricción general de copia de Thyrox sustituida con su antecedente (``a1dc9f7``, ``74fa45a``; AC-05 en esta matriz) 
+
+I130-39 | Preservar las fuentes de solo lectura sin modificaciones, distinguiendo modificar, consultar, trasladar, adaptar, incorporar pruebas y crear dependencias 
+  EV: RF4 del estándar de referencias (significado de solo lectura); ``/tmp/thyrox`` ``59dfd02``, ``/tmp/kaupamex-docs`` ``8fa9ef9`` y ``/tmp/sphinx`` ``035a07c`` sin cambios locales (``git status --porcelain`` vacío, 2026-11-28) 
+
+I130-40 | Orden de aprovechamiento ``PRESERVE → PORT → ADAPT → EXTEND → IMPLEMENT`` como preferencia, justificando lo implementado desde cero 
+  EV: D8: ``IMPLEMENT`` justificado frente a pandoc y al analizador de MyST (inventario de mecanismos, §15.1); D9: ``EXTEND`` de V4 (§15.4); diagramas: ``ADAPT`` de kaupamex-docs (DN-08); ``check_toctree`` y lectores: ``PRESERVE`` 
+
+I130-41 | Inspeccionar las referencias disponibles y recuperar el inventario con identidad, origen, ruta, commit, rama, investigación, mecanismos, condiciones y aplicabil 
+  EV: Inventario de referencias actualizado con la disposición de la 1.3.0 (``a1dc9f7``); sin clones nuevos de Thyrox, kaupamex-docs ni Sphinx (mismos commits que en la 1.2.1) 
+
+I130-45 | Corregir en las autoridades de referencias las expresiones generales que impiden copiar, trasladar, aprovechar pruebas, adaptar, consultar versiones históricas  
+  EV: ``a1dc9f7`` (investigación externa, matriz de aplicabilidad, inventario de referencias, análisis de Thyrox y estándar de referencias) y ``74fa45a`` (fecha de la restricción de Thyrox sustituida) 
+
+I130-46 | Preservar las nueve clasificaciones de aplicabilidad, sin categorías nuevas ni ``NOT_APPLICABLE`` fundado solo en una condición general de licencia 
+  EV: Matriz de aplicabilidad reconciliada en ``a1dc9f7``; RF11 del estándar de referencias (aplicabilidad no fundada en la licencia) 
+
+I130-47 | No sustituir mecanismos propios suficientes y probados; aprovechar de una referencia solo la mejora necesaria 
+  EV: Sin sustituciones de mecanismos propios en ``git diff b257475 d1e0363`` ``-- tools``: se añaden D8, D9, D3 (``rst_standard.py``) y diagramas, y se retira I2; los lectores, ``check_toctree`` y ``check_links`` se amplían (inventario de mecanismos, §15) 
+
+I130-48 | Revisar individualmente los siete estándares en sus ubicaciones reales, sin versiones nuevas, y comprobar su consistencia con las disposiciones vigentes 
+  EV: ``a1dc9f7``, ``f93a722`` y ``5dd6a7a`` editan los siete en su sitio; normativa, §11 («Reconciliación con la 1.3.0») 
+
+I130-49 | Reconciliar DN-01 a DN-07 separando disposiciones autorizadas, condiciones cualificadas, condiciones corregidas, propuestas no aprobadas y decisiones reservadas 
+  EV: Tabla «Reconciliación (1.3.0)» con las cinco clases en cada ficha DN-01 a DN-07 y correspondencia de las decisiones autorizadas (normativa, §11; ``f93a722``) 
+
+I130-50 | Aplicar las decisiones documentales confirmadas sin pedir de nuevo su aprobación: ``doc/`` sin ``source/``, RST, Sphinx, Furo, ``doc/_build/``, identidad persis 
+  EV: ``git ls-tree d1e0363``: raíz ``doc/`` y ningún ``docs/``; 178 ``.rst`` propios; ``doc/conf.py``: ``html_theme = "furo"``, ``exclude_patterns`` con ``_build``; ``.gitignore``: ``/doc/_build/``; etiquetas fijadas al convertir (estrategia documental, §19); DN-08 resuelta con PlantUML prerenderizado; ``check_report_identity``: 0 informes por versión (2026-11-28); registro de ejecuciones, RUN-1.3.0 
+
+I130-51 | Separar identidad, revisión, vigencia, aprobación, línea base, estado, procedencia, evidencia, sustitución y retirada; un commit no es una aprobación; las versi 
+  EV: Gestión de configuración, §6, y CM1, CM7, CM11 y CM13 como disposiciones autorizadas (normativa, §11, DN-01); etiquetas de documento derivadas de la ruta, no de la instrucción (estrategia documental, §19); ``check_report_identity``: 0 
+
+I130-52 | Dirección de identificadores persistentes de FR (``FR-0001``) sin renumerar ni reconciliar los 133 FR preliminares, que conservan identidad y condición 
+  EV: Dirección registrada en el catálogo de FR (``74fa45a``) y RQ12 del estándar de requisitos; 133 FR con los mismos identificadores (comparación completa con el modelo de requisitos: ``EQUIVALENT``) 
+
+I130-53 | Criterios de identidad de BR por clase de cambio, sin cambiar las 55 BR por la reorganización 
+  EV: RQ13 del estándar de requisitos y análisis de requisitos (``74fa45a``); 55 BR iguales antes y después (``rst-conversion-comparison.json``) 
+
+I130-54 | Conservar el contrato de requisito de stakeholder para su aplicación posterior, sin inventar requisitos ni usar su ausencia como bloqueo 
+  EV: Estado del contrato en el modelo de productos de trabajo (``74fa45a``); ningún requisito de stakeholder añadido (verificador de requisitos sin población nueva) 
+
+I130-55 | Plantilla FR cualificada por ejemplos, contraejemplos y casos controlados, utilizable sin dependencia circular de los FR reales 
+  EV: Plantilla de requisito funcional marcada como utilizable, con la validación por FR reales remitida a la reconciliación semántica (``74fa45a``) 
+
+I130-56 | Automatización proporcionada: priorizar controles de pérdidas, identidades, poblaciones vacías, referencias, navegación y duplicaciones; sin expresiones regular 
+  EV: Siete verificaciones antes y después del traslado (``documentation-move-checks.json``); los controles nuevos entran en el gate ``docs`` (diagramas, ``4addf7f``; R1, R2, R3, R6 y R15 en D3) y la comparación D9 rehúsa lo que no sabe comparar (modelo de verificación, §13) 
+
+I130-57 | Recalcular el inventario documental antes del traslado (archivos, directorios, canónicos, históricos, generados, diagramas, recursos, configuraciones, plantilla 
+  EV: ``documentation-baseline.json`` sobre ``9f2b0e9``: 254 archivos versionados, 28 directorios, clases, 16 vistas generadas, 22 bloques Mermaid en 10 documentos, 2 enlaces externos, sin ``_static``, ``_templates`` ni imágenes (estrategia documental, §21) 
+
+I130-58 | Matriz de disposición actualizada al árbol real con disposiciones fundamentadas, sin eliminar documentos que no encajen 
+  EV: Matriz de disposición: 258 filas con destino bajo ``doc/`` y columna de conversión (estrategia documental, §20; ``355e60d``, ``8b607bd``, ``17e7cc3``); ninguna fila eliminada sin destino 
+
+I130-59 | Inventario exhaustivo de consumidores de rutas, incluidas las construidas por ``Path``, variables, padres, resolución de raíz, globs y expresiones regulares 
+  EV: ``path-dependencies.json`` (``9f2b0e9``): 52 consumidores de código y configuración revisados, 344 líneas en 40 documentos, y simulación del traslado en un clon desechable con siete verificaciones 
+
+I130-60 | Contrato de disposición por documento o conjunto homogéneo: origen, identidad, responsabilidad, formato, autoridad, consumidores, referencias, recursos, destino 
+  EV: Matriz de disposición (ruta, responsabilidad, autoridad, estado, disposición, destino, conversión, justificación, riesgos y pruebas) más consumidores (``path-dependencies.json``), enlaces entrantes y salientes (``internal-links.json``) y etiquetas (``rst-label-map.csv``) 
+
+I130-61 | Correspondencia entre anclas Markdown, encabezados, etiquetas, enlaces, identificadores y referencias Sphinx, con etiquetas explícitas y sin reescribir referenc 
+  EV: ``rst-label-map.csv`` y esquema determinista de etiquetas, 429 anclas citadas y 0 colisiones (estrategia documental, §19); referencias ``git show <sha>:docs/source/…`` conservadas (§19); la comparación completa compara referencias por destino (``EQUIVALENT``) 
+
+I130-62 | Línea base previa al traslado con árbol, poblaciones, construcción, mecanismos, problemas preexistentes y configuración examinada 
+  EV: Estrategia documental, §21, y ``documentation-baseline.json`` (``9f2b0e9``, siete órdenes con código 0 y problemas preexistentes) 
+
+I130-63 | Recuperar los mecanismos documentales vigentes en sus ubicaciones e interfaces reales sin reconstruirlos 
+  EV: Inventario de mecanismos, §15 (con las órdenes y los hechos medidos en ``ws/rsttools``) 
+
+I130-64 | Condiciones R1, R2, R3, R6, R14 y R15 con significado, responsabilidad, necesidad, aplicabilidad, mecanismo, limitación, verificación, artefactos y dependencia, 
+  EV: Inventario de mecanismos, §15.2 (los ocho atributos por condición, significado en el estándar RST, §16); controles en D3 dentro del gate ``docs`` y anulaciones N12 a N16 (modelo de verificación, §13.3) 
+
+I130-65 | Localizar el generador I2, determinar su responsabilidad y necesidad de salida RST y completar su soporte o demostrar que dejó de aplicar 
+  EV: Inventario de mecanismos, §15.3: responsabilidad terminada en la 1.0.0, sin consumidores automáticos y sin poder reproducir su registro; retirado (``1b17135``), recuperable con ``git show 951c7cf:tools/research/predecessor_disposition.py``; su salida se conserva como registro histórico en Markdown (disposición ``NONE``) 
+
+I130-67 | Comparación Markdown–RST por representación estructurada en las dimensiones pertinentes, sin confundir equivalencia con identidad textual ni omitir campos desco 
+  EV: D9 (``compare_conversion.py``): dimensiones del §67 y rechazo de nodos que no sabe comparar (inventario de mecanismos, §15.4; anulaciones N5 a N8 en el modelo de verificación, §13.3) 
+
+I130-68 | Preservar y ampliar los casos negativos cuando haya condiciones no cubiertas, sin dar por satisfactorio lo no interpretado y con ``PASS``, ``FAIL`` y ``REFUSED` 
+  EV: Modelo de verificación, §13.1 (veredictos 0, 1 y 2 de D8, D9 y D3) y §13.2 (casos negativos); pruebas ``test_convert_markdown.py``, ``test_compare_conversion.py`` y ``test_rst_standard.py`` 
+
+I130-69 | Investigar los mecanismos de las referencias antes de ampliar lectores o verificadores, sin otro verificador para una condición ya comprobada 
+  EV: Alternativas examinadas para D8 (pandoc, analizador de MyST; inventario de mecanismos, §15.1); construcción real de Sphinx con ``-W`` como validación de referencias, etiquetas y ``toctree``; ``check_toctree`` y ``check_links`` se amplían en lugar de duplicarse (``82d1dca``) 
+
+I130-70 | Raíz documental única ``doc/``, sin ``doc/source/`` ni dos raíces canónicas 
+  EV: ``git ls-tree d1e0363``: ``doc/`` sin ``source/`` y sin ``docs/``; ``DOCUMENTATION_ROOT`` = ``doc`` (``tools/documentation/layout.py``); ``check_toctree --root doc``: 237 de 237 alcanzables (2026-11-28) 
+
+I130-71 | Evaluar la estructura candidata sin adoptarla automáticamente, sin directorios vacíos, documentación ficticia ni de capacidades inexistentes 
+  EV: Estrategia documental, §20: ubicación de cada directorio por responsabilidad y directorios candidatos no creados; ``git ls-tree d1e0363 doc/``: solo áreas con contenido 
+
+I130-72 | Ubicar cada documento por su responsabilidad, no por la similitud de nombres 
+  EV: Estrategia documental, §20 (columna «Fundamento»); ningún documento cambia de área en el traslado (``0d15699``: misma ruta relativa) 
+
+I130-73 | Configuración Sphinx con raíz directa, ``Makefile``, ``make.bat``, ``conf.py``, ``index.rst``, ``toctree``, referencias, glosario, recursos, plantillas y exclus 
+  EV: ``doc/conf.py`` (extensiones ``myst_parser`` y ``sphinxcontrib.mermaid``; Furo); ``doc/Makefile`` y ``doc/make.bat`` (``382148e``); ``doc/index.rst``; sin tema propio ni ``_static``/``_templates`` (no hacen falta); glosario: el vocabulario se conserva en ``architecture/`` (estrategia documental, §12 y §22) 
+
+I130-74 | Directorios auxiliares según su responsabilidad, ``doc/_build/`` excluido de Git y sin evidencia canónica solo en ``_build/`` 
+  EV: ``.gitignore``: ``/doc/_build/``; ``exclude_patterns`` con ``_build``; ``check_report_identity`` excluye ``_build/**`` (``6d7e749``); evidencia versionada en ``doc/quality/experiments/`` 
+
+I130-75 | Navegación que identifique fundamentos, normativa, negocio, producto, análisis, requisitos, gestión, ingeniería y calidad, sin índices redundantes 
+  EV: ``doc/index.rst`` y los índices de área convertidos; ``check_toctree --root doc``: 0 rotas, 0 huérfanos, 237 de 237 alcanzables (2026-11-28) 
+
+I130-76 | Traslado y conversión como actividades distinguibles, sin mezclar movimiento, renombrado, conversión, corrección semántica, cambio de autoridad ni sustitución 
+  EV: ``0d15699``: 258 renombrados ``R100`` sin cambios de contenido; consumidores en ``9d56743``; menciones en ``1d129ac``; conversión en seis commits de lote (``627fee2`` a ``5ec0b9e``); correcciones en commits propios (``2133fe4``, ``a40412b``, ``e51339d``, ``bf1f448``) 
+
+I130-77 | Trasladar según la matriz de disposición preservando contenido, identidad, procedencia, historial, relaciones, recursos, configuración y evidencia, con movimien 
+  EV: ``git show -M --name-status 0d15699``: 258 ``R100``, los mismos archivos que la matriz de disposición 
+
+I130-78 | Actualizar todos los consumidores del cambio de raíz sin dejar mecanismos dependientes de una ruta retirada ni aliases permanentes 
+  EV: ``9d56743`` (los once cambios obligatorios del inventario y los recomendados en herramientas); siete verificaciones con código 0 sobre ``1d129ac`` (``documentation-move-checks.json``); ``DOCUMENTATION_ROOT`` = ``doc`` sin alias (la opción ``--documentation-root`` solo se prueba con otra raíz). Las menciones de nombres ``.md`` que deja la conversión se evalúan en I130-87 
+
+I130-79 | Verificar el traslado antes de la conversión general (población, disposición, referencias, rutas, navegación, construcción, mecanismos, pruebas y ausencia de pé 
+  EV: ``documentation-move-checks.json``: ``1d129ac``, árbol limpio, siete verificaciones con código 0, 1 173 pruebas (1 157 satisfactorias, 16 deseleccionadas; producto 561), antes del primer lote (``627fee2``) 
+
+I130-80 | Documentos canónicos propios en RST, sin Markdown como segundo formato canónico, con excepciones según la naturaleza del artefacto 
+  EV: 178 documentos propios en ``.rst``; quedan 59 ``.md``: 58 de terceros en ``knowledge-base/references/`` y ``succession/predecessor-inventory.md`` (registro generado), con disposición ``NONE`` (matriz de disposición; estrategia documental, §20 y §22); JSON, CSV, configuración y ``README.md`` conservan su formato 
+
+I130-81 | Conversión por poblaciones y dependencias (lotes A a G) 
+  EV: Seis lotes (``627fee2``, ``0a68203``, ``708ccc5``, ``006b9ac``, ``5c38f45``, ``5ec0b9e``); los índices y el índice raíz se convierten con su lote (estrategia documental, §22); Mermaid se conserva (I130-92) 
+
+I130-82 | Antes de convertir un lote: población, autoridades, contratos, estructuras, lectores, referencias, criterios y línea base; sin convertir lo que no se puede comp 
+  EV: Población y destino de cada documento en la matriz de disposición; comparador D9 (``b935cb3``) y piloto de las 178 conversiones (inventario de mecanismos, §15.5) antes de ``627fee2``; línea base ``documentation-baseline.json`` 
+
+I130-83 | Representación RST adecuada, sin sustituciones textuales indiscriminadas ni estructuras que alteren el significado 
+  EV: D8 convierte desde el árbol de ``markdown-it``, no por sustitución de texto (inventario de mecanismos, §15.1); defecto original: un literal dentro de una negrita perdía ``--`` en el sitio (auditorías por lotes F-01 y AUD-ABC-01), corregido en el convertidor (``0b96773``, prueba ``test_inline_code_inside_bold_keeps_its_dashes_on_the_site``) y en los documentos (``d4ab588``); en la construcción de ``d1e0363`` ningún ``<strong>`` contiene «–» seguid 
+
+I130-84 | Conservar identificadores, estados, autoridades, definiciones, condiciones, flujos, relaciones, criterios, decisiones, riesgos, hallazgos, limitaciones y proced 
+  EV: ``rst-conversion-comparison.json``: 237 documentos, 70 694 bloques, ``EQUIVALENT`` con 53 diferencias aceptadas y justificadas, modelo de requisitos igual; verificador de requisitos igual en ``d1e0363``. La pérdida de marcas de literal en negritas es límite declarado (inventario de mecanismos, §15.8) 
+
+I130-85 | Comparación estructural antes y después de los catálogos que leen lectores y verificadores (población, identidad, campos, estados, relaciones, referencias, orde 
+  EV: ``rst-conversion-comparison.json`` incluye el modelo de requisitos (UC, flujos, pasos, FR, criterios, BR, SUP, D, R), también para el lote F, cuya comparación de lote no lo incluía 
+
+I130-86 | Criterios para los documentos narrativos sin un analizador por documento 
+  EV: D9 compara la secuencia de bloques de los narrativos (secciones, texto, tablas, citas, código, recursos y referencias) con un único comparador (inventario de mecanismos, §15.4) 
+
+I130-88 | Preservar y reconciliar el glosario distinguiendo glosario, diccionario del dominio, modelo conceptual, definiciones normativas e identificadores, sin investiga 
+  EV: Vocabulario convertido en su sitio, ``architecture/00-vocabulary.rst`` (``2430545``), sin ``glossary.rst``; autoridades de cada vocabulario en la estrategia documental, §12 
+
+I130-90 | Retirar las representaciones Markdown sustituidas una vez demostrada la preservación, sin copias Markdown y RST equivalentes ni retirar fuentes originales 
+  EV: Ningún ``.rst`` de ``d1e0363`` tiene un ``.md`` con la misma ruta (``git ls-files doc``); el material de terceros se conserva (``knowledge-base/references/`` sin cambios de contenido, auditoría del lote B) 
+
+I130-91 | Determinar las dependencias reales de MyST, sin retirarla prematuramente ni conservarla por precaución 
+  EV: Inventario de mecanismos, §15.6: dependencias y condición de retirada; necesidad vigente por los 59 ``.md`` de la construcción (estrategia documental, §22) 
+
+I130-92 | PlantUML preferente para UML formal sin transformar automáticamente los Mermaid; la herramienta responde a la naturaleza del modelo 
+  EV: DN-08 (normativa, §11): los Mermaid no cambian y los diez modelos UML formales candidatos se sustituyen uno a uno; ``check_diagrams``: 0 fuentes PlantUML en ``doc`` (2026-11-28) 
+
+I130-93 | Recuperar e investigar ``plantuml_cached.py`` y ``prerender_plantuml.py`` (código, contratos, dependencias, pruebas, historial, limitaciones) y aprovecharlos 
+  EV: Adaptados de kaupamex-docs ``8fa9ef9`` (``3283e54``; DN-08, «Evidencia»), con la limitación encontrada (su comprobación de errores dejó versionadas tres imágenes de error) 
+
+I130-94 | Mecanismos que rendericen, preserven SVG, detecten cambios, dependencias, recursos ausentes, correspondencia, configuraciones, resultados desactualizados y erro 
+  EV: ``tools/documentation/diagrams/`` (``render_diagrams``, ``check_diagrams``, ``plantuml``, ``acquire_plantuml``): sello de fuente, JAR y Graphviz; comprobación de frescura sin Java en el gate ``docs`` (``4addf7f``) 
+
+I130-95 | Prerenderizado reproducible justificado por pruebas, con versiones, configuración, identificación de cambios, integridad y correspondencia, sin una plataforma d 
+  EV: DN-08: JAR 1.2026.10 verificado por SHA-256, una invocación de Java por lote, sello en el SVG; pruebas en ``tests/tools/documentation/diagrams/`` y seis anulaciones registradas (modelo de verificación, §13) 
+
+I130-96 | Detectar resultados inválidos aunque la construcción termine con 0, sin usar la existencia del SVG como evidencia 
+  EV: Rechazo de imágenes de error, también la salida con código 0 sin Graphviz, y de SVG sin correspondencia (DN-08; fixtures ``error-images/`` y ``test_check_diagrams.py``; ``9a2e5e7``) 
+
+I130-97 | Investigar Java, ``plantuml.jar``, Graphviz, fuentes, extensiones y renderizado aislado con versiones y fuentes verificables 
+  EV: DN-08, «Dependencias»: Java y Graphviz solo para regenerar; JAR de Maven Central verificado por SHA-256 con adquisición idempotente fuera del repositorio; ``sphinxcontrib-plantuml`` descartado por el falso verde sin Graphviz 
+
+I130-98 | Resolver técnicamente DN-08 con una solución proporcionada y documentarla, sin convertirla en decisión de arquitectura del producto 
+  EV: DN-08 «Resuelta técnicamente en la 1.3.0 (§98)» (``1dc7cde``; normativa, §11), sin cambios en ``ehangor/`` 
+
+I130-99 | Preservar ``ehangor/``, ``doc/``, ``tools/``, ``tests/`` y ``.githooks/`` por responsabilidad, sin hacer de ``tools/`` un cajón ni trasladar ``scripts/`` indisc 
+  EV: ``git ls-tree d1e0363``; ``scripts/`` sin traslados en ``git diff b257475 d1e0363``; herramientas nuevas en ``tools/documentation/`` y ``tools/documentation/diagrams/`` 
+
+I130-100 | Determinar si la separación del registro de decisiones y de la planificación de E3 corresponde a esta ejecución, sin iniciar E3 
+  EV: Inventario de mecanismos, §15.7: no la exige la conversión (leen la estructura común y el piloto da las mismas filas en RST); traslado diferido 
+
+I130-102 | Pruebas de los mecanismos nuevos o modificados (contrato, entradas válidas e inválidas, ausencias, poblaciones vacías, errores, códigos, determinismo, aislamien 
+  EV: Pruebas añadidas para D8, D9, D3 y diagramas (``git diff b257475 d1e0363`` ``-- tests``); veredictos, casos negativos y anulaciones en el modelo de verificación, §13 
+
+I130-103 | Sin directorio de estado operativo nuevo ni datos reales de usuarios en el repositorio 
+  EV: ``git ls-tree d1e0363``: sin directorios nuevos en la raíz ni ``.ehangor/``; ``.gitignore`` excluye el estado de la aplicación 
+
+I130-108 | Resolver las ambigüedades terminológicas que afectan a representación, lectura, identidades, referencias, contratos, estados y conversión, sin bloquear el trasl 
+  EV: Resueltas: vocabulario de disposición y conversión (estrategia documental, §20), esquema de etiquetas e identidad documental (§19), significado de R1 a R15 (estándar RST, §16), separación entre estados operativos, vigencia y veredicto (coordinación de agentes, §3) y criterio terminológico de la documentación propia (CM14, :doc:`gestión de configuración </standards/configuration-management>`, §8); las cuestiones terminológicas de negocio y dominio 
+
+I130-109 | Preservar el registro de ejecuciones como autoridad, sin ``report-1-3-0`` ni informes por fecha o sesión ni matrices por instrucción, sin duplicar cifras 
+  EV: Registro de ejecuciones, RUN-1.3.0; ``check_report_identity`` en ``d1e0363``: 179 narrativos, 0 informes por versión (2026-11-28); esta matriz sigue siendo la única de cumplimiento y la 1.3.0 se añade a ella; sus cifras se generan (§3.1). Evaluada sobre ``d1e0363``; se recomprueba en la configuración publicada (I130-126). 
+
+I130-110 | Preservar ``main`` y ``develop``, trabajar en ramas temporales desde ``develop`` y no promover a ``main`` 
+  EV: ``main`` = ``origin/main`` = ``2409ffe``; ``develop`` = ``origin/develop`` = ``b257475``; rama de trabajo y ramas de agentes descendientes de ``b257475``. Evaluada sobre ``d1e0363``; se recomprueba en la configuración publicada (I130-126). 
+
+I130-111 | Comprobar las ramas remotas pendientes y las demás (SHA, ascendencia, commits exclusivos, integración, trabajo activo, solicitudes, disposición) 
+  EV: Registro de ramas, §6: las cuatro referencias con el mismo SHA, antecesoras de ``develop``, 0 commits exclusivos, 0 solicitudes (API) 
+
+I130-112 | Comprobar si cambió el bloqueo del borrado remoto, registrar evidencia, conservar la disposición y continuar sin eludir controles 
+  EV: Registro de ramas, §6: un intento de ``git push origin --delete instruction-1-1-0`` respondió de nuevo HTTP 403 (H-37); no se repitió ni se buscó otra vía 
+
+I130-113 | Evaluar la protección de ``main`` y ``develop`` (DN-09), registrar la configuración efectiva y las recomendaciones sin aprobaciones obligatorias, sin cambiar co 
+  EV: DN-09 (normativa, §11; ``5dd6a7a``): configuración efectiva medida por la API (sin protección ni *rulesets*; HTTP 403 en ``…/protection``), recomendación (a) y «DN-09 no bloquea la 1.3.0» 
+
+I130-114 | Commits separados por responsabilidad (normativa, herramientas, traslado, rutas, lotes, diagramas, referencias, pruebas, evidencia, retirada de dependencias) 
+  EV: ``git log --oneline b257475..d1e0363``: normativa (``a1dc9f7``, ``f93a722``, ``5dd6a7a``), herramientas (``82d1dca``, ``67f5c6c``, ``b935cb3``), traslado (``0d15699``), rutas (``9d56743``, ``1d129ac``), lotes (``627fee2`` a ``5ec0b9e``), diagramas (``3283e54``, ``9a2e5e7``), evidencia (``291e356``), retirada (``1b17135``); mensajes validados por el hook ``commit-msg`` 
+
+I130-115 | Antes de integrar un agente examinar diff, alcance, criterios, dependencias y conflictos sin ``--ours``/``--theirs``, y verificar después la configuración común 
+  EV: Integraciones ``50bab43``, ``226784b``, ``00a99e8`` y ``951c7cf`` sin conflictos, con el alcance en su mensaje; siete verificaciones con código 0 sobre la configuración posterior a las integraciones y al traslado (``documentation-move-checks.json``, ``1d129ac``) 
+
+I130-116 | No modificar el comportamiento funcional de ``ehangor``; los cambios por rutas se limitan a consumidores de infraestructura 
+  EV: ``git diff b257475 d1e0363`` ``-- ehangor``: vacío; pruebas del producto: 561 (``documentation-move-checks.json``). Evaluada sobre ``d1e0363``; se recomprueba en la configuración publicada (I130-126). 
+
+I130-117 | Comprobar la ubicación real de la build de FFmpeg (no basta ``.gitignore``) y, si hay una instalación administrada en el árbol, registrar la divergencia y evalu 
+  EV: Ubicación medida: ``third_party/ffmpeg/n9.0.2-39-g7adfbe40dc-win64-lgpl-shared/`` (149 MB) dentro del árbol, fuera de Git por ``.gitignore`` (``git ls-files``, ``git check-ignore -v``); divergencia registrada y resolución acotada evaluada y no aplicada por cambiar la ruta que resuelve el producto (§116) en el :ref:`plan de continuidad, §12.1 <project-management-continuity-plan-12-1-ubicacion-de-la-build-de-ffmpeg-117>`; adquisición, procedencia,  
+
+I130-118 | Preservar las decisiones comerciales y de alcance, sin resolver D-25 a D-28 ni cambiar estados de capacidades por la conversión 
+  EV: 28 decisiones y 42 riesgos iguales; comparación completa ``EQUIVALENT`` (estados incluidos); ningún cambio de contenido fuera de la representación salvo las correcciones de ``2133fe4``, ``a40412b``, ``e51339d`` y ``bf1f448``. Evaluada sobre ``d1e0363``; se recomprueba en la configuración publicada (I130-126). 
+
+I130-120 | Preservar los códigos de salida reales, sin tuberías que oculten fallos, y tratar cada fallo hasta su corrección y evidencia 
+  EV: ``run_checks.py`` se detiene en el primer fallo y registra el código de cada verificación (``documentation-move-checks.json``: ``exit_code`` por verificación); D8 y D9 terminan con 2 cuando rehúsan (modelo de verificación, §13.1) 
+
+I130-121 | Comprobar la construcción con el motor real de Sphinx (sintaxis, configuración, extensiones, etiquetas, referencias, navegación, directivas, recursos, diagramas 
+  EV: Gate ``docs`` (``sphinx-build -E -W``) con código 0 tras el traslado (``documentation-move-checks.json``) y en cada lote (estrategia documental, §22); ``sphinx-build -E -W --keep-going`` sobre ``d1e0363``: código 0 (2026-11-28) 
+
+I130-122 | Comparar las poblaciones antes y después y explicar toda diferencia, preservando autoridades, identidades, relaciones, estados, contenido, evidencia y procedenc 
+  EV: ``rst-conversion-comparison.json`` (``EQUIVALENT``; 53 diferencias aceptadas, cada una con su motivo, y 0 aceptaciones obsoletas); 258 archivos trasladados ``R100`` 
+
+I130-123 | Controles discriminantes de los mecanismos incorporados o corregidos (defecto previo, prueba, corrección, anulación, fallo, restauración), sin cambiar expectati 
+  EV: Modelo de verificación, §13.3 (N1 a N19, con defecto previo) y seis anulaciones de los diagramas; corrección del convertidor con prueba que falla sin el escape (inventario de mecanismos, §15.8) 
+
+I130-124 | Diferenciar las poblaciones de pruebas y comprobar la preservación de las 561 del producto 
+  EV: ``documentation-move-checks.json``: producto 561 (546 satisfactorias, 15 deseleccionadas), verificadores 135, gobernanza 180, documentación 254, herramientas 19, infraestructura 24; en ``d1e0363`` el producto sigue con 561 (``run_checks``, 2026-11-28) 
+
+I130-132 | Bloque inicial: recuperación Git y de autoridades, reconciliación pertinente, procedimiento de agentes, actividades, asignación, referencias y dependencias 
+  EV: Registro de ramas, §6; coordinación reconciliada (``9f2b0e9``); cierre de la 1.2.1 asentado (``190981a``, ``6dfd8ae``); asignaciones de preparación en el registro de ejecuciones, RUN-1.3.0 
+
+I130-133 | Bloque de preparación con las actividades independientes en paralelo, sin esperar a todos los frentes 
+  EV: Cuatro frentes desde ``9f2b0e9`` (normativa y reutilización; inventario, rutas y anclas; mecanismos RST; PlantUML), integrados por separado al terminar cada uno 
+
+I130-134 | Bloque de reorganización: traslado, consumidores, construcción, preservación y configuración 
+  EV: ``0d15699``, ``9d56743``, ``382148e``, ``1d129ac`` y ``documentation-move-checks.json`` 
+
+I130-135 | Bloque de conversión (lotes, comparación, verificación, corrección e integración), sin dejarla como propuesta futura 
+  EV: Seis lotes convertidos e incorporados a la rama de trabajo con su comparación y sus correcciones (estrategia documental, §22; ``0b96773``, ``d4ab588``). Lo pendiente de la auditoría por lotes está en I130-128 
+
+I130-156 | No iniciar el análisis del negocio y del dominio durante la 1.3.0; la reorganización debe facilitarlo 
+  EV: Ningún producto de análisis nuevo en ``git diff b257475 d1e0363`` (los ``.rst`` añadidos son conversiones con contenido ``EQUIVALENT``); poblaciones de requisitos iguales. Evaluada sobre ``d1e0363``; se recomprueba en la configuración publicada (I130-126). 
+
+I130-157b | No iniciar la 1.4.0 
+  EV: Sin ramas, commits ni autoridades de la 1.4.0 en ``b257475..d1e0363``. Evaluada sobre ``d1e0363``; se recomprueba en la configuración publicada (I130-126). 
+

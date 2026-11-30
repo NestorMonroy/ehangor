@@ -1,0 +1,13 @@
+architecture/00-vocabulary.md:209: table lines without a separator row (source defect)
+engineering/mechanism-inventory.md:90: table row with more cells than its header (12 > 9); the published page drops them (source defect)
+knowledge-base/research/sphinx-analysis.md:88: table lines without a separator row (source defect)
+project-management/iteration-plan-e2.md:323: text right after a table becomes one of its rows; the verifier reads a paragraph (source defect)
+quality/verification-model.md:253: table lines without a separator row (source defect)
+requirements/functional-requirements.md:429: unsupported inline html_inline
+requirements/requirements-analysis.md:1638: table row with more cells than its header (5 > 3); the published page drops them (source defect)
+requirements/supplementary-specification.md:30: table row with more cells than its header (3 > 2); the published page drops them (source defect)
+standards/requirements-and-modeling.md:95: unsupported inline html_inline
+standards/templates/finding.md:15: unsupported inline html_inline
+standards/templates/functional-requirement.md:12: unsupported inline html_inline
+standards/templates/use-case.md:25: unsupported inline html_inline
+conversion: REFUSED (nothing written)

@@ -650,7 +650,7 @@ Archivos: **309**.
      - Canónica
      - reStructuredText
      - Nuevo en la instrucción ehangor 1.0.0 (§42)
-     - ``.agents/roles/domain-analysis.md``, ``.agents/workspace/agent-integration-coordination/assignments/vision-and-domain-analysis-context.md``, ``.agents/workspace/agent-roles-and-skills/findings/roles-and-skills-reconciliation.md``, ``.agents/workspace/domain-and-requirements-analysis/README.md``, ``.agents/workspace/domain-and-requirements-analysis/findings/conceptual-agent.md``, ``.agents/workspace/domain-and-requirements-analysis/findings/domain-agent-differential-run.md``, ``.agents/workspace/domain-and-requirements-analysis/findings/domain-agent-vision-run.md``, ``.agents/workspace/domain-and-requirements-analysis/findings/requirements-agent.md``, ``.agents/workspace/domain-and-requirements-independence/README.md``, ``.agents/workspace/domain-and-requirements-independence/findings/01-domain-reconciliation.md``, ``.agents/workspace/independent-audit/findings/audit-semantic-a250e61.md``, ``.agents/workspace/independent-audit/findings/audit-technical-a250e61.md``, ``.agents/workspace/reference-inventory/findings/references-agent.md``, ``.agents/workspace/stakeholder-reconciliation/findings/proposals.md``, ``.agents/workspace/stakeholder-reconciliation/findings/user-processes-and-scenarios.md``
+     - ``.agents/roles/domain-analysis.md``, ``.agents/workspace/agent-integration-coordination/assignments/vision-and-domain-analysis-context.md``, ``.agents/workspace/agent-roles-and-skills/findings/roles-and-skills-reconciliation.md``, ``.agents/workspace/domain-and-requirements-analysis/README.md``, ``.agents/workspace/domain-and-requirements-analysis/findings/conceptual-agent.md``, ``.agents/workspace/domain-and-requirements-analysis/findings/domain-agent-differential-run.md``, ``.agents/workspace/domain-and-requirements-analysis/findings/domain-agent-vision-run.md``, ``.agents/workspace/domain-and-requirements-analysis/findings/requirements-agent.md``, ``.agents/workspace/domain-and-requirements-independence/README.md``, ``.agents/workspace/domain-and-requirements-independence/findings/01-domain-reconciliation.md``, ``.agents/workspace/independent-audit/findings/audit-semantic-a250e61.md``, ``.agents/workspace/independent-audit/findings/audit-technical-a250e61.md``, ``.agents/workspace/recovery-inventory/scripts/classify_deferred.py``, ``.agents/workspace/reference-inventory/findings/references-agent.md``, ``.agents/workspace/stakeholder-reconciliation/findings/proposals.md``, ``.agents/workspace/stakeholder-reconciliation/findings/user-processes-and-scenarios.md``
      - 25
      - 13
      - ``MOVE``
@@ -846,7 +846,7 @@ Archivos: **309**.
      - Canónica
      - reStructuredText
      - Aceptada (a validar en el prototipo)
-     - —
+     - ``.agents/workspace/recovery-inventory/findings/knowledge-recovery-second-pass.md``
      - 12
      - 3
      - ``MOVE``
@@ -1812,7 +1812,7 @@ Archivos: **309**.
      - Configuración
      - Python
      - No declarado en la cabecera
-     - ``.agents/workspace/documentation-format-migration/findings/plantuml-agent.md``, ``.agents/workspace/documentation-root-migration/findings/integral-audit-reverification.md``, ``.agents/workspace/documentation-root-migration/findings/integral-audit.md``, ``.agents/workspace/documentation-root-migration/scripts/path_dependencies.py``, ``.agents/workspace/semantic-document-identity/README.md``, ``.agents/workspace/semantic-document-identity/findings/residual-occurrences.md``, ``pyproject.toml``, ``tests/documentation/test_documentation_build.py``, ``tests/tools/documentation/test_document_disposition.py``
+     - ``.agents/workspace/documentation-format-migration/findings/plantuml-agent.md``, ``.agents/workspace/documentation-root-migration/findings/integral-audit-reverification.md``, ``.agents/workspace/documentation-root-migration/findings/integral-audit.md``, ``.agents/workspace/documentation-root-migration/scripts/build_disposition_csv.py``, ``.agents/workspace/documentation-root-migration/scripts/path_dependencies.py``, ``.agents/workspace/semantic-document-identity/README.md``, ``.agents/workspace/semantic-document-identity/findings/residual-occurrences.md``, ``pyproject.toml``, ``tests/documentation/test_documentation_build.py``, ``tests/tools/documentation/test_document_disposition.py``
      - 0
      - 0
      - ``UPDATE``
@@ -1882,7 +1882,7 @@ Archivos: **309**.
      - Datos de una tabla generada
      - CSV
      - No declarado en la cabecera
-     - ``.agents/context/common.md``, ``.agents/roles/coordinator.md``, ``.agents/skills/consistent-integration/SKILL.md``, ``.agents/workspace/agent-integration-coordination/assignments/differential-research-context.md``, ``.agents/workspace/agent-integration-coordination/assignments/multimedia-and-local-inference-context.md``, ``.agents/workspace/agent-integration-coordination/assignments/vision-and-domain-analysis-context.md``, ``.agents/workspace/agent-integration-coordination/scripts/merge-multimedia-run.sh``, ``.agents/workspace/agent-roles-and-skills/findings/proposals.md``, ``.agents/workspace/architecture-revalidation/findings/proposals.md``, ``.agents/workspace/architecture-revalidation/findings/verification.md``, ``.agents/workspace/asr-cpu-comparison/findings/speech-agent.md``, ``.agents/workspace/cross-authority-reconciliation/findings/proposals.md``, ``.agents/workspace/documentation-format-migration/findings/plantuml-agent.md``, ``.agents/workspace/documentation-root-migration/scripts/convert_lot.sh``, ``.agents/workspace/documentation-root-migration/scripts/lot_commit.sh``, ``.agents/workspace/documentation-root-migration/scripts/path_dependencies.py``, ``.agents/workspace/documentation-root-migration/scripts/sync_disposition.py``, ``.agents/workspace/independent-audit/findings/corrections-agent.md``, ``.agents/workspace/integration-consistency/scripts/check_integration_line.sh``, ``.agents/workspace/linked-device-execution-research/findings/linked-devices-agent.md``, ``.agents/workspace/methodological-reconciliation/findings/proposals.md``, ``.agents/workspace/model-artifact-acquisition-research/findings/model-acquisition-agent.md``, ``.agents/workspace/multimedia-and-multiplatform-research/findings/multiplatform-agent.md``, ``.agents/workspace/off-grid-ai-research/findings/ogam-platform-agent.md``, ``.agents/workspace/off-grid-ai-research/findings/ogam-resources-agent.md``, ``.agents/workspace/on-device-inference-research/findings/ai-apps-agent.md``, ``.agents/workspace/on-device-inference-research/findings/voiceblueprintpro-agent.md``, ``.agents/workspace/qwen3-asr-transcription/findings/experiments-agent.md``, ``.agents/workspace/search-and-retrieval-research/findings/retrieval-agent.md``, ``.agents/workspace/semantic-document-identity/README.md``, ``.agents/workspace/semantic-document-identity/findings/decisions-and-proposals.md``, ``.agents/workspace/semantic-document-identity/findings/residual-occurrences.md``, ``.agents/workspace/smolchat-android-research/findings/smolchat-native-agent.md``, ``.agents/workspace/stakeholder-reconciliation/findings/proposals.md``, ``tools/documentation/document_disposition.py``
+     - ``.agents/context/common.md``, ``.agents/roles/coordinator.md``, ``.agents/skills/consistent-integration/SKILL.md``, ``.agents/workspace/agent-integration-coordination/assignments/differential-research-context.md``, ``.agents/workspace/agent-integration-coordination/assignments/multimedia-and-local-inference-context.md``, ``.agents/workspace/agent-integration-coordination/assignments/vision-and-domain-analysis-context.md``, ``.agents/workspace/agent-integration-coordination/scripts/merge-multimedia-run.sh``, ``.agents/workspace/agent-roles-and-skills/findings/proposals.md``, ``.agents/workspace/architecture-revalidation/findings/proposals.md``, ``.agents/workspace/architecture-revalidation/findings/verification.md``, ``.agents/workspace/asr-cpu-comparison/findings/speech-agent.md``, ``.agents/workspace/cross-authority-reconciliation/findings/proposals.md``, ``.agents/workspace/documentation-format-migration/findings/plantuml-agent.md``, ``.agents/workspace/documentation-root-migration/scripts/convert_lot.sh``, ``.agents/workspace/documentation-root-migration/scripts/lot_commit.sh``, ``.agents/workspace/documentation-root-migration/scripts/path_dependencies.py``, ``.agents/workspace/documentation-root-migration/scripts/sync_disposition.py``, ``.agents/workspace/independent-audit/findings/corrections-agent.md``, ``.agents/workspace/integration-consistency/scripts/check_integration_line.sh``, ``.agents/workspace/linked-device-execution-research/findings/linked-devices-agent.md``, ``.agents/workspace/methodological-reconciliation/findings/proposals.md``, ``.agents/workspace/model-artifact-acquisition-research/findings/model-acquisition-agent.md``, ``.agents/workspace/multimedia-and-multiplatform-research/findings/multiplatform-agent.md``, ``.agents/workspace/off-grid-ai-research/findings/ogam-platform-agent.md``, ``.agents/workspace/off-grid-ai-research/findings/ogam-resources-agent.md``, ``.agents/workspace/on-device-inference-research/findings/ai-apps-agent.md``, ``.agents/workspace/on-device-inference-research/findings/voiceblueprintpro-agent.md``, ``.agents/workspace/qwen3-asr-transcription/findings/experiments-agent.md``, ``.agents/workspace/recovery-inventory/scripts/classify_deferred.py``, ``.agents/workspace/search-and-retrieval-research/findings/retrieval-agent.md``, ``.agents/workspace/semantic-document-identity/README.md``, ``.agents/workspace/semantic-document-identity/findings/decisions-and-proposals.md``, ``.agents/workspace/semantic-document-identity/findings/residual-occurrences.md``, ``.agents/workspace/smolchat-android-research/findings/smolchat-native-agent.md``, ``.agents/workspace/stakeholder-reconciliation/findings/proposals.md``, ``tools/documentation/document_disposition.py``
      - 0
      - 0
      - ``MOVE``
@@ -1896,7 +1896,7 @@ Archivos: **309**.
      - Canónica
      - reStructuredText
      - Preparación de la instrucción ehangor 1.1.1 (§61), 2026-11-27. La reorganización no se ha …
-     - ``.agents/skills/consistent-integration/SKILL.md``, ``.agents/workspace/agent-integration-coordination/assignments/differential-research-context.md``, ``.agents/workspace/agent-integration-coordination/assignments/multimedia-and-local-inference-context.md``, ``.agents/workspace/agent-integration-coordination/scripts/merge-multimedia-run.sh``, ``.agents/workspace/agent-roles-and-skills/findings/proposals.md``, ``.agents/workspace/architecture-revalidation/findings/verification.md``, ``.agents/workspace/cross-authority-reconciliation/findings/proposals.md``, ``.agents/workspace/documentation-format-migration/findings/plantuml-agent.md``, ``.agents/workspace/documentation-root-migration/README.md``, ``.agents/workspace/documentation-root-migration/findings/integral-audit.md``, ``.agents/workspace/documentation-root-migration/scripts/lot_commit.sh``, ``.agents/workspace/inference-qualification-research/findings/qualification-agent-extension.md``, ``.agents/workspace/integration-consistency/scripts/check_integration_line.sh``, ``.agents/workspace/methodological-reconciliation/findings/proposals.md``, ``.agents/workspace/multimedia-and-multiplatform-research/findings/product-platform-agent.md``, ``.agents/workspace/reference-inventory/findings/inventory-agent-multimedia-run.md``, ``.agents/workspace/stakeholder-reconciliation/findings/proposals.md``, ``tools/documentation/document_disposition.py``
+     - ``.agents/skills/consistent-integration/SKILL.md``, ``.agents/workspace/agent-integration-coordination/assignments/differential-research-context.md``, ``.agents/workspace/agent-integration-coordination/assignments/multimedia-and-local-inference-context.md``, ``.agents/workspace/agent-integration-coordination/scripts/merge-multimedia-run.sh``, ``.agents/workspace/agent-roles-and-skills/findings/proposals.md``, ``.agents/workspace/architecture-revalidation/findings/verification.md``, ``.agents/workspace/cross-authority-reconciliation/findings/proposals.md``, ``.agents/workspace/documentation-format-migration/findings/plantuml-agent.md``, ``.agents/workspace/documentation-root-migration/README.md``, ``.agents/workspace/documentation-root-migration/findings/integral-audit.md``, ``.agents/workspace/documentation-root-migration/scripts/lot_commit.sh``, ``.agents/workspace/inference-qualification-research/findings/qualification-agent-extension.md``, ``.agents/workspace/integration-consistency/scripts/check_integration_line.sh``, ``.agents/workspace/methodological-reconciliation/findings/proposals.md``, ``.agents/workspace/multimedia-and-multiplatform-research/findings/product-platform-agent.md``, ``.agents/workspace/recovery-inventory/scripts/classify_deferred.py``, ``.agents/workspace/reference-inventory/findings/inventory-agent-multimedia-run.md``, ``.agents/workspace/stakeholder-reconciliation/findings/proposals.md``, ``tools/documentation/document_disposition.py``
      - 6
      - 15
      - ``MOVE``
@@ -1938,7 +1938,7 @@ Archivos: **309**.
      - Canónica
      - reStructuredText
      - Establecido en la instrucción ehangor 1.2.0 (§29 a §50, §82, §107), 2026-11-27, sobre la …
-     - ``.agents/workspace/architecture-revalidation/README.md``, ``.agents/workspace/architecture-revalidation/assignment.md``, ``.agents/workspace/cross-authority-reconciliation/assignment.md``, ``.agents/workspace/documentation-format-migration/findings/plantuml-agent.md``
+     - ``.agents/workspace/architecture-revalidation/README.md``, ``.agents/workspace/architecture-revalidation/assignment.md``, ``.agents/workspace/cross-authority-reconciliation/assignment.md``, ``.agents/workspace/documentation-format-migration/findings/plantuml-agent.md``, ``.agents/workspace/engineering-mechanism-verification/README.md``, ``.agents/workspace/recovery-inventory/scripts/classify_deferred.py``
      - 6
      - 8
      - ``MOVE``
@@ -2092,7 +2092,7 @@ Archivos: **309**.
      - Canónica
      - reStructuredText
      - Establecido en la instrucción ehangor 1.1.0 (§37 a §39) el 2026-11-27, reconciliando la …
-     - ``.agents/roles/requirements.md``, ``.agents/workspace/agent-integration-coordination/assignments/vision-and-domain-analysis-context.md``, ``.agents/workspace/domain-and-requirements-analysis/findings/requirements-agent.md``, ``.agents/workspace/methodological-reconciliation/findings/methodological-reconciliation.md``, ``.agents/workspace/reference-inventory/findings/references-agent.md``
+     - ``.agents/roles/requirements.md``, ``.agents/workspace/agent-integration-coordination/assignments/vision-and-domain-analysis-context.md``, ``.agents/workspace/domain-and-requirements-analysis/findings/requirements-agent.md``, ``.agents/workspace/methodological-reconciliation/findings/methodological-reconciliation.md``, ``.agents/workspace/recovery-inventory/scripts/classify_deferred.py``, ``.agents/workspace/reference-inventory/findings/references-agent.md``, ``.agents/workspace/work-product-model-measurement/README.md``
      - 14
      - 54
      - ``MOVE``
@@ -2106,7 +2106,7 @@ Archivos: **309**.
      - Índice
      - reStructuredText
      - Vigente (1.4.0 §128; ADR-0040)
-     - ``.agents/workspace/documentation-format-migration/README.md``, ``.agents/workspace/documentation-format-migration/findings/markdown-agent.md``
+     - ``.agents/workspace/documentation-format-migration/README.md``, ``.agents/workspace/documentation-format-migration/findings/markdown-agent.md``, ``.agents/workspace/recovery-inventory/scripts/classify_deferred.py``
      - 7
      - 3
      - ``UPDATE``
@@ -2190,7 +2190,7 @@ Archivos: **309**.
      - Datos de una tabla generada
      - CSV
      - No declarado en la cabecera
-     - ``tools/research/reference_inventory.py``
+     - ``.agents/workspace/kaupamex-docs-inventory/README.md``, ``.agents/workspace/recovery-inventory/scripts/classify_deferred.py``, ``tools/research/reference_inventory.py``
      - 0
      - 0
      - ``MOVE``
@@ -2204,7 +2204,7 @@ Archivos: **309**.
      - Canónica
      - reStructuredText
      - Autoridad persistente, establecida en la instrucción ehangor 1.1.1 el 2026-11-27. Se …
-     - ``tools/research/reference_inventory.py``
+     - ``.agents/workspace/kaupamex-docs-inventory/README.md``, ``tools/research/reference_inventory.py``
      - 12
      - 2
      - ``MOVE``
@@ -2344,7 +2344,7 @@ Archivos: **309**.
      - Canónica
      - reStructuredText
      - Inventario de la instrucción ehangor 1.0.0; actualizado en la 1.2.0 (§18 y §19) con la …
-     - ``.agents/workspace/independent-audit/findings/audit-semantic-a250e61.md``, ``.agents/workspace/linked-device-execution-research/findings/linked-devices-agent.md``, ``.agents/workspace/off-grid-ai-research/findings/ogam-platform-agent.md``, ``.agents/workspace/reference-inventory/README.md``, ``.agents/workspace/reference-inventory/findings/inventory-agent-differential-run.md``, ``.agents/workspace/reference-inventory/findings/inventory-agent-multimedia-run.md``, ``.agents/workspace/reference-inventory/findings/references-agent.md``, ``.agents/workspace/search-and-retrieval-research/findings/retrieval-agent.md``, ``.agents/workspace/thyrox-evaluation/findings/proposals.md``, ``.agents/workspace/thyrox-evaluation/findings/sources-and-integrity.md``
+     - ``.agents/workspace/independent-audit/findings/audit-semantic-a250e61.md``, ``.agents/workspace/linked-device-execution-research/findings/linked-devices-agent.md``, ``.agents/workspace/off-grid-ai-research/findings/ogam-platform-agent.md``, ``.agents/workspace/predecessor-analysis-space/README.md``, ``.agents/workspace/reference-apk-static-analysis/README.md``, ``.agents/workspace/reference-inventory/README.md``, ``.agents/workspace/reference-inventory/findings/inventory-agent-differential-run.md``, ``.agents/workspace/reference-inventory/findings/inventory-agent-multimedia-run.md``, ``.agents/workspace/reference-inventory/findings/references-agent.md``, ``.agents/workspace/search-and-retrieval-research/findings/retrieval-agent.md``, ``.agents/workspace/thyrox-evaluation/findings/proposals.md``, ``.agents/workspace/thyrox-evaluation/findings/sources-and-integrity.md``
      - 14
      - 25
      - ``MOVE``
@@ -2526,7 +2526,7 @@ Archivos: **309**.
      - Canónica
      - reStructuredText
      - Establecido en la instrucción ehangor 1.2.1 (§6, §26 a §33), 2026-11-28.
-     - ``.agents/README.md``, ``.agents/context/assignment-template.md``, ``.agents/roles/coordinator.md``, ``.agents/roles/qa.md``, ``.agents/roles/research.md``, ``.agents/skills/configuration-recovery/SKILL.md``, ``.agents/skills/consistent-integration/SKILL.md``, ``.agents/skills/experiment-reproduction/SKILL.md``, ``.agents/skills/findings-preservation/SKILL.md``, ``.agents/skills/handoff/SKILL.md``, ``.agents/skills/independent-review/SKILL.md``, ``.agents/skills/systematic-debugging/SKILL.md``, ``.agents/workspace/agent-integration-coordination/README.md``, ``.agents/workspace/agent-roles-and-skills/README.md``, ``.agents/workspace/agent-roles-and-skills/assignment.md``, ``.agents/workspace/agent-roles-and-skills/findings/roles-and-skills-reconciliation.md``, ``.agents/workspace/methodological-reconciliation/findings/methodological-reconciliation.md``, ``.agents/workspace/stakeholder-reconciliation/assignment.md``, ``.agents/workspace/thyrox-evaluation/findings/proposals.md``
+     - ``.agents/README.md``, ``.agents/context/assignment-template.md``, ``.agents/roles/coordinator.md``, ``.agents/roles/qa.md``, ``.agents/roles/research.md``, ``.agents/skills/configuration-recovery/SKILL.md``, ``.agents/skills/consistent-integration/SKILL.md``, ``.agents/skills/experiment-reproduction/SKILL.md``, ``.agents/skills/findings-preservation/SKILL.md``, ``.agents/skills/handoff/SKILL.md``, ``.agents/skills/independent-review/SKILL.md``, ``.agents/skills/systematic-debugging/SKILL.md``, ``.agents/workspace/agent-integration-coordination/README.md``, ``.agents/workspace/agent-roles-and-skills/README.md``, ``.agents/workspace/agent-roles-and-skills/assignment.md``, ``.agents/workspace/agent-roles-and-skills/findings/roles-and-skills-reconciliation.md``, ``.agents/workspace/methodological-reconciliation/findings/methodological-reconciliation.md``, ``.agents/workspace/recovery-inventory/findings/knowledge-recovery-second-pass.md``, ``.agents/workspace/stakeholder-reconciliation/assignment.md``, ``.agents/workspace/thyrox-evaluation/findings/proposals.md``
      - 12
      - 13
      - ``MOVE``
@@ -2540,7 +2540,7 @@ Archivos: **309**.
      - Canónica
      - reStructuredText
      - Autoridad persistente
-     - ``.agents/workspace/compliance-reconciliation/README.md``, ``.agents/workspace/compliance-reconciliation/findings/obligations-agent-differential-run.md``, ``.agents/workspace/compliance-reconciliation/findings/obligations-agent-multimedia-run.md``, ``.agents/workspace/compliance-reconciliation/findings/obligations-agent-vision-run.md``, ``.agents/workspace/documentation-root-migration/findings/integral-audit-reverification.md``, ``.agents/workspace/documentation-root-migration/findings/integral-audit.md``, ``.agents/workspace/ffmpeg-acquisition/findings/ffmpeg-agent.md``, ``.agents/workspace/independent-audit/README.md``, ``.agents/workspace/independent-audit/scripts/matrix_rows.py``, ``.agents/workspace/integration-consistency/README.md``, ``.agents/workspace/semantic-document-identity/findings/decisions-and-proposals.md``, ``.agents/workspace/semantic-document-identity/findings/residual-occurrences.md``
+     - ``.agents/workspace/compliance-reconciliation/README.md``, ``.agents/workspace/compliance-reconciliation/findings/obligations-agent-differential-run.md``, ``.agents/workspace/compliance-reconciliation/findings/obligations-agent-multimedia-run.md``, ``.agents/workspace/compliance-reconciliation/findings/obligations-agent-vision-run.md``, ``.agents/workspace/compliance-reconciliation/scripts/crit.py``, ``.agents/workspace/compliance-reconciliation/scripts/dump.py``, ``.agents/workspace/compliance-reconciliation/scripts/kw.py``, ``.agents/workspace/compliance-reconciliation/scripts/kw2.py``, ``.agents/workspace/compliance-reconciliation/scripts/open.py``, ``.agents/workspace/compliance-reconciliation/scripts/scopes.py``, ``.agents/workspace/documentation-root-migration/findings/integral-audit-reverification.md``, ``.agents/workspace/documentation-root-migration/findings/integral-audit.md``, ``.agents/workspace/ffmpeg-acquisition/findings/ffmpeg-agent.md``, ``.agents/workspace/independent-audit/README.md``, ``.agents/workspace/independent-audit/scripts/matrix_rows.py``, ``.agents/workspace/integration-consistency/README.md``, ``.agents/workspace/recovery-inventory/scripts/classify_deferred.py``, ``.agents/workspace/semantic-document-identity/findings/decisions-and-proposals.md``, ``.agents/workspace/semantic-document-identity/findings/residual-occurrences.md``
      - 11
      - 66
      - ``MOVE``
@@ -2610,7 +2610,7 @@ Archivos: **309**.
      - Canónica
      - reStructuredText
      - Autoridad persistente desde la instrucción ehangor 1.2.1 (§34 a §41, §112, §113 y §117), 2026-11-28. Sustituye a los informes por instrucción retirados.
-     - ``.agents/context/common.md``, ``.agents/roles/coordinator.md``, ``.agents/skills/configuration-recovery/SKILL.md``, ``.agents/skills/publication/SKILL.md``, ``.agents/workspace/agent-integration-coordination/README.md``, ``.agents/workspace/documentation-root-migration/findings/integral-audit-reverification.md``, ``.agents/workspace/independent-audit/README.md``, ``.agents/workspace/independent-audit/findings/audit-semantic-a250e61.md``, ``.agents/workspace/integration-consistency/README.md``
+     - ``.agents/context/common.md``, ``.agents/roles/coordinator.md``, ``.agents/skills/configuration-recovery/SKILL.md``, ``.agents/skills/publication/SKILL.md``, ``.agents/workspace/agent-integration-coordination/README.md``, ``.agents/workspace/documentation-root-migration/findings/integral-audit-reverification.md``, ``.agents/workspace/engineering-mechanism-verification/README.md``, ``.agents/workspace/independent-audit/README.md``, ``.agents/workspace/independent-audit/findings/audit-semantic-a250e61.md``, ``.agents/workspace/integration-consistency/README.md``
      - 11
      - 12
      - ``MOVE``
@@ -2778,7 +2778,7 @@ Archivos: **309**.
      - Registro histórico
      - reStructuredText
      - Verificada el 2026-11-26 y el 2026-11-27 (instrucción ehangor 1.0.0, §7, §8 y §62).
-     - —
+     - ``.agents/workspace/predecessor-analysis-space/README.md``
      - 2
      - 4
      - ``MOVE``
@@ -2806,7 +2806,7 @@ Archivos: **309**.
      - Canónica
      - reStructuredText
      - No declarado en la cabecera
-     - ``.agents/workspace/domain-and-requirements-analysis/findings/current-state-agent.md``, ``.agents/workspace/stakeholder-reconciliation/findings/stakeholder-catalogue.md``
+     - ``.agents/workspace/domain-and-requirements-analysis/findings/current-state-agent.md``, ``.agents/workspace/stakeholder-reconciliation/findings/stakeholder-catalogue.md``, ``.agents/workspace/windows-validation-campaign/README.md``
      - 20
      - 3
      - ``MOVE``
@@ -3170,7 +3170,7 @@ Archivos: **309**.
      - Evidencia
      - JSON
      - Medido sobre ``9f2b0e9`` (1.3.0)
-     - ``.agents/workspace/documentation-root-migration/README.md``
+     - ``.agents/workspace/documentation-root-migration/README.md``, ``.agents/workspace/recovery-inventory/scripts/classify_deferred.py``
      - 0
      - 0
      - ``MOVE``
@@ -3296,7 +3296,7 @@ Archivos: **309**.
      - Evidencia
      - JSON
      - Medido sobre ``1d129ac`` con el convertidor de ``0b96773`` (1.3.0)
-     - ``.agents/workspace/documentation-root-migration/findings/integral-audit.md``
+     - ``.agents/workspace/documentation-root-migration/findings/integral-audit.md``, ``.agents/workspace/recovery-inventory/scripts/classify_deferred.py``
      - 0
      - 0
      - ``PRESERVE``
@@ -3338,7 +3338,7 @@ Archivos: **309**.
      - Evidencia
      - reStructuredText
      - No declarado en la cabecera
-     - —
+     - ``.agents/workspace/windows-validation-campaign/README.md``
      - 4
      - 2
      - ``MOVE``
@@ -3352,7 +3352,7 @@ Archivos: **309**.
      - Evidencia
      - JSON
      - No declarado en la cabecera
-     - —
+     - ``.agents/workspace/windows-validation-campaign/README.md``
      - 0
      - 0
      - ``MOVE``
@@ -3366,7 +3366,7 @@ Archivos: **309**.
      - Evidencia
      - JSON
      - No declarado en la cabecera
-     - —
+     - ``.agents/workspace/windows-validation-campaign/README.md``
      - 0
      - 0
      - ``MOVE``
@@ -3380,7 +3380,7 @@ Archivos: **309**.
      - Evidencia
      - JSON
      - Medido en la 1.4.0 con ``tools/experiments/technical_literals.py``
-     - ``.agents/workspace/documentation-format-migration/findings/markdown-agent.md``
+     - ``.agents/workspace/documentation-format-migration/findings/markdown-agent.md``, ``.agents/workspace/recovery-inventory/scripts/classify_deferred.py``
      - 0
      - 0
      - ``PRESERVE``
@@ -3436,7 +3436,7 @@ Archivos: **309**.
      - Canónica
      - reStructuredText
      - Instrucción ehangor 1.1.0 (§51 a §57), 2026-11-27; ampliado en la 1.1.1 (§76 a §80) con …
-     - ``.agents/context/assignment-template.md``, ``.agents/roles/qa.md``, ``.agents/skills/experiment-reproduction/SKILL.md``, ``.agents/skills/independent-review/SKILL.md``, ``.agents/skills/publication/SKILL.md``, ``.agents/skills/systematic-debugging/SKILL.md``, ``.agents/workspace/agent-roles-and-skills/assignment.md``, ``.agents/workspace/agent-roles-and-skills/findings/roles-and-skills-reconciliation.md``
+     - ``.agents/context/assignment-template.md``, ``.agents/roles/qa.md``, ``.agents/skills/experiment-reproduction/SKILL.md``, ``.agents/skills/independent-review/SKILL.md``, ``.agents/skills/publication/SKILL.md``, ``.agents/skills/systematic-debugging/SKILL.md``, ``.agents/workspace/agent-roles-and-skills/assignment.md``, ``.agents/workspace/agent-roles-and-skills/findings/roles-and-skills-reconciliation.md``, ``.agents/workspace/engineering-mechanism-verification/README.md``, ``.agents/workspace/recovery-inventory/findings/knowledge-recovery-second-pass.md``, ``.agents/workspace/recovery-inventory/scripts/classify_deferred.py``
      - 11
      - 6
      - ``MOVE``
@@ -3632,7 +3632,7 @@ Archivos: **309**.
      - Canónica
      - reStructuredText
      - No declarado en la cabecera
-     - ``.agents/workspace/agent-integration-coordination/assignments/multimedia-and-local-inference-context.md``, ``.agents/workspace/architecture-revalidation/findings/proposals.md``, ``.agents/workspace/domain-and-requirements-analysis/README.md``, ``.agents/workspace/domain-and-requirements-analysis/findings/current-state-agent.md``, ``.agents/workspace/domain-and-requirements-analysis/findings/requirements-agent.md``, ``.agents/workspace/reference-inventory/findings/references-agent.md``
+     - ``.agents/workspace/agent-integration-coordination/assignments/multimedia-and-local-inference-context.md``, ``.agents/workspace/architecture-revalidation/findings/proposals.md``, ``.agents/workspace/domain-and-requirements-analysis/README.md``, ``.agents/workspace/domain-and-requirements-analysis/findings/current-state-agent.md``, ``.agents/workspace/domain-and-requirements-analysis/findings/requirements-agent.md``, ``.agents/workspace/reference-apk-static-analysis/README.md``, ``.agents/workspace/reference-inventory/findings/references-agent.md``
      - 19
      - 15
      - ``MOVE``
@@ -3674,7 +3674,7 @@ Archivos: **309**.
      - Canónica
      - reStructuredText
      - No declarado en la cabecera
-     - —
+     - ``.agents/workspace/predecessor-analysis-space/README.md``, ``.agents/workspace/recovery-inventory/findings/knowledge-recovery-second-pass.md``
      - 18
      - 28
      - ``MOVE``
@@ -4290,7 +4290,7 @@ Archivos: **309**.
      - Canónica
      - reStructuredText
      - Estándar propuesto
-     - ``.agents/roles/devops.md``, ``.agents/workspace/documentation-root-migration/findings/audit-lots-a-b-c.md``, ``.agents/workspace/methodological-reconciliation/findings/methodological-reconciliation.md``, ``.agents/workspace/semantic-document-identity/README.md``, ``.agents/workspace/semantic-document-identity/findings/residual-occurrences.md``
+     - ``.agents/roles/devops.md``, ``.agents/workspace/documentation-root-migration/findings/audit-lots-a-b-c.md``, ``.agents/workspace/methodological-reconciliation/findings/methodological-reconciliation.md``, ``.agents/workspace/recovery-inventory/scripts/classify_deferred.py``, ``.agents/workspace/semantic-document-identity/README.md``, ``.agents/workspace/semantic-document-identity/findings/residual-occurrences.md``
      - 16
      - 11
      - ``MOVE``
@@ -4332,7 +4332,7 @@ Archivos: **309**.
      - Índice
      - reStructuredText
      - Propuesta normativa establecida en la instrucción ehangor 1.2.0 (§55 a §59)
-     - ``.agents/workspace/documentation-root-migration/findings/audit-lots-a-b-c.md``, ``.agents/workspace/documentation-root-migration/findings/integral-audit-reverification.md``
+     - ``.agents/workspace/documentation-root-migration/findings/audit-lots-a-b-c.md``, ``.agents/workspace/documentation-root-migration/findings/integral-audit-reverification.md``, ``.agents/workspace/recovery-inventory/scripts/classify_deferred.py``
      - 4
      - 19
      - ``UPDATE``
@@ -4374,7 +4374,7 @@ Archivos: **309**.
      - Canónica
      - reStructuredText
      - Estándar propuesto, establecido en la instrucción ehangor 1.2.0 (§93)
-     - ``.agents/workspace/agent-integration-coordination/assignments/multimedia-and-local-inference-context.md``, ``.agents/workspace/documentation-format-migration/README.md``, ``.agents/workspace/documentation-format-migration/findings/plantuml-agent.md``, ``.agents/workspace/documentation-root-migration/README.md``, ``.agents/workspace/documentation-root-migration/findings/integral-audit-reverification.md``, ``.agents/workspace/documentation-root-migration/findings/integral-audit.md``, ``.agents/workspace/semantic-document-identity/findings/residual-occurrences.md``, ``tools/documentation/rst_reader.py``
+     - ``.agents/workspace/agent-integration-coordination/assignments/multimedia-and-local-inference-context.md``, ``.agents/workspace/documentation-format-migration/README.md``, ``.agents/workspace/documentation-format-migration/findings/plantuml-agent.md``, ``.agents/workspace/documentation-root-migration/README.md``, ``.agents/workspace/documentation-root-migration/findings/integral-audit-reverification.md``, ``.agents/workspace/documentation-root-migration/findings/integral-audit.md``, ``.agents/workspace/recovery-inventory/scripts/classify_deferred.py``, ``.agents/workspace/semantic-document-identity/findings/residual-occurrences.md``, ``tools/documentation/rst_reader.py``
      - 7
      - 7
      - ``MOVE``

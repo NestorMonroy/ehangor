@@ -1,0 +1,36 @@
+2026-11-25 23:27:36,126 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] Extracting URL: https://www.youtube.com/watch?v=HQ_FRYebb3o
+2026-11-25 23:27:36,127 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] HQ_FRYebb3o: Downloading webpage
+2026-11-25 23:27:36,886 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] HQ_FRYebb3o: Downloading tv samsung player API JSON
+2026-11-25 23:27:37,097 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] HQ_FRYebb3o: Downloading visionos player API JSON
+2026-11-25 23:27:37,239 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] HQ_FRYebb3o: Downloading player b485e332-tv
+2026-11-25 23:27:37,307 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] [jsc:deno] Solving JS challenges using deno
+2026-11-25 23:27:38,975 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] HQ_FRYebb3o: Downloading m3u8 information
+2026-11-25 23:27:39,535 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] Extracting URL: https://www.youtube.com/watch?v=HQ_FRYebb3o
+2026-11-25 23:27:39,535 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] HQ_FRYebb3o: Downloading webpage
+2026-11-25 23:27:40,256 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] HQ_FRYebb3o: Downloading tv samsung player API JSON
+2026-11-25 23:27:40,439 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] HQ_FRYebb3o: Downloading visionos player API JSON
+2026-11-25 23:27:40,549 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] HQ_FRYebb3o: Downloading player b485e332-tv
+2026-11-25 23:27:40,625 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] [jsc:deno] Solving JS challenges using deno
+2026-11-25 23:27:42,222 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] HQ_FRYebb3o: Downloading m3u8 information
+2026-11-25 23:27:42,754 worker-1 queued_media_downloader.yt_dlp DEBUG [info] HQ_FRYebb3o: Downloading 1 format(s): 399+251
+2026-11-25 23:27:42,868 worker-1 queued_media_downloader.yt_dlp DEBUG [download] Sleeping 4.00 seconds as required by the site...
+2026-11-25 23:27:46,958 worker-1 queued_media_downloader.yt_dlp DEBUG [download] Destination: C:\qmd-validation\runs\20261125-222227-ddffe96cb470\queues\5.7-r2\downloads\.partial\job-2\YT-DLP Full Tutorial for Windows ｜ Download, Install & Setup [HQ_FRYebb3o].f399.mp4
+2026-11-25 23:27:48,681 worker-1 queued_media_downloader.yt_dlp DEBUG [download] Download completed
+2026-11-25 23:27:48,755 worker-1 queued_media_downloader.yt_dlp DEBUG [download] Destination: C:\qmd-validation\runs\20261125-222227-ddffe96cb470\queues\5.7-r2\downloads\.partial\job-2\YT-DLP Full Tutorial for Windows ｜ Download, Install & Setup [HQ_FRYebb3o].f251.webm
+2026-11-25 23:27:49,153 worker-1 queued_media_downloader.yt_dlp DEBUG [download] Download completed
+2026-11-25 23:27:49,173 worker-1 queued_media_downloader.yt_dlp DEBUG [Merger] Merging formats into "C:\qmd-validation\runs\20261125-222227-ddffe96cb470\queues\5.7-r2\downloads\.partial\job-2\YT-DLP Full Tutorial for Windows ｜ Download, Install & Setup [HQ_FRYebb3o].webm"
+2026-11-25 23:27:49,933 worker-1 queued_media_downloader.yt_dlp DEBUG Deleting original file C:\qmd-validation\runs\20261125-222227-ddffe96cb470\queues\5.7-r2\downloads\.partial\job-2\YT-DLP Full Tutorial for Windows ｜ Download, Install & Setup [HQ_FRYebb3o].f251.webm (pass -k to keep)
+2026-11-25 23:27:49,936 worker-1 queued_media_downloader.yt_dlp DEBUG Deleting original file C:\qmd-validation\runs\20261125-222227-ddffe96cb470\queues\5.7-r2\downloads\.partial\job-2\YT-DLP Full Tutorial for Windows ｜ Download, Install & Setup [HQ_FRYebb3o].f399.mp4 (pass -k to keep)
+2026-11-25 23:27:49,946 worker-1 queued_media_downloader.yt_dlp DEBUG [MoveFiles] Moving file "C:\qmd-validation\runs\20261125-222227-ddffe96cb470\queues\5.7-r2\downloads\.partial\job-2\YT-DLP Full Tutorial for Windows ｜ Download, Install & Setup [HQ_FRYebb3o].webm" to "C:\qmd-validation\runs\20261125-222227-ddffe96cb470\queues\5.7-r2\downloads\YT-DLP Full Tutorial for Windows ｜ Download, Install & Setup [HQ_FRYebb3o].webm"
+2026-11-25 23:36:20,259 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] Extracting URL: https://www.youtube.com/watch?v=jNQXAC9IVRw
+2026-11-25 23:36:20,260 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading webpage
+2026-11-25 23:36:21,090 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading tv samsung player API JSON
+2026-11-25 23:36:21,184 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] jNQXAC9IVRw: Downloading visionos player API JSON
+2026-11-25 23:36:21,287 worker-1 queued_media_downloader.yt_dlp WARNING [youtube] No title found in player responses; falling back to title from initial data. Other metadata may also be missing
+2026-11-25 23:36:21,293 worker-1 queued_media_downloader.yt_dlp ERROR ERROR: [youtube] jNQXAC9IVRw: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+2026-11-25 23:36:21,361 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] Extracting URL: https://www.youtube.com/watch?v=HQ_FRYebb3o
+2026-11-25 23:36:21,362 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] HQ_FRYebb3o: Downloading webpage
+2026-11-25 23:36:22,148 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] HQ_FRYebb3o: Downloading tv samsung player API JSON
+2026-11-25 23:36:22,240 worker-1 queued_media_downloader.yt_dlp DEBUG [youtube] HQ_FRYebb3o: Downloading visionos player API JSON
+2026-11-25 23:36:22,340 worker-1 queued_media_downloader.yt_dlp WARNING [youtube] No title found in player responses; falling back to title from initial data. Other metadata may also be missing
+2026-11-25 23:36:22,343 worker-1 queued_media_downloader.yt_dlp ERROR ERROR: [youtube] HQ_FRYebb3o: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies

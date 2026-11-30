@@ -1,0 +1,45 @@
+files_total=84210
+bin files=322
+src files=6364
+src/verify files=184
+src/paths files=6
+src/session files=72
+scripts files=2
+tests files=705
+_archived files=1308
+_references files=22649
+agent-results files=1
+src/verify check_* files=68
+bin entries=322
+bin check* entries=79
+agents
+board
+cache
+commands
+conformance
+corpus
+docs
+graph
+hallazgo
+hooks
+learning
+lib
+measurement
+packages
+packaging
+paths
+peer_mailbox
+reference
+repo
+roster
+rules
+session
+skills
+store
+task
+testing
+transcript
+types
+typescript
+verify
+workbench

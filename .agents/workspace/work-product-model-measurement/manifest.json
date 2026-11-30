@@ -1,0 +1,78 @@
+{
+  "activity": "work-product-model-measurement",
+  "kind": "research-means",
+  "title": "Medición del modelo de productos de trabajo",
+  "objective": "Conservar los guiones de medición de estados reales y pasos de los catálogos de ehangor usados para el modelo de productos de trabajo (1.1.1/1.2.0).",
+  "git": {
+    "recovery": {
+      "base_branch": "process/agent-development-reconciliation",
+      "base_commit": "698bae0",
+      "branch": "ws/knowledge-recovery-second-pass",
+      "worktree": "/tmp/w143-recovery2"
+    }
+  },
+  "scope": {
+    "write_scope": [
+      ".agents/workspace/work-product-model-measurement/**"
+    ]
+  },
+  "provenance": {
+    "instruction": "1.1.1; 1.2.0",
+    "execution": "RUN-1.2.0",
+    "sources": [
+      "/tmp/ev111-wp"
+    ],
+    "recovered_by": "knowledge-recovery, segunda pasada (RUN-1.4.3, instrucción 1.4.3 §14-§21, §31)",
+    "recovered_on": "2026-11-30"
+  },
+  "references": [],
+  "dependencies": [],
+  "experimental_conditions": null,
+  "artifacts": [
+    {
+      "path": "scripts/steps.py",
+      "role": "script",
+      "origin": "/tmp/ev111-wp/steps.py",
+      "sha256": "186daf295197152279c2466a1dd4b76cd744d0f492132d52b9bda93fd628668d",
+      "size_bytes": 860,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "scripts/measure.py",
+      "role": "script",
+      "origin": "/tmp/ev111-wp/measure.py",
+      "sha256": "61dc1887035b8cf0da51472bd6fdaaa65b707b11d46e0e4f80659686a02851cd",
+      "size_bytes": 3942,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    }
+  ],
+  "not_preserved": [
+    {
+      "see": ".agents/workspace/recovery-inventory/inventory.tsv",
+      "note": "Disposición archivo por archivo agregada por directorio de origen y regla"
+    }
+  ],
+  "evidence": [],
+  "target_authorities": [
+    "doc/knowledge-base/methodology/work-product-model.rst"
+  ],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "branch": "ws/knowledge-recovery-second-pass",
+    "commit": null,
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+  },
+  "reproduction": [
+    "python3 -I scripts/measure.py <raíz-del-repositorio> sobre un árbol con docs/source (anterior a la migración a doc/)."
+  ],
+  "limitations": [
+    "El resultado de la medición se integró en la autoridad (wpm-final.md es un blob de la historia); la salida de consola no se conservó."
+  ],
+  "disposition": "PRESERVED_AS_EVIDENCE"
+}

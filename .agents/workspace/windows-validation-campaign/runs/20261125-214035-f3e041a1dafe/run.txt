@@ -1,0 +1,6 @@
+commit: f3e041a1dafed8a597a94c47bc4929ff8146065b
+published main: f3e041a1dafed8a597a94c47bc4929ff8146065b
+commit is the published main: True
+branch: main
+started at: 2026-11-25T21:40:35.1046011-06:00
+run directory: C:\qmd-validation\runs\20261125-214035-f3e041a1dafe

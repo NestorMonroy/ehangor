@@ -1,0 +1,205 @@
+{
+ "standards/configuration-management": {
+  "old": {
+   "in_strong_em": [
+    "docs"
+   ],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "standards/engineering-mechanisms": {
+  "old": {
+   "in_strong_em": [
+    "knowledge-base/references/clean-code-guidelines/",
+    "5bc5c6b"
+   ],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "standards/git-branches-commits-and-hooks": {
+  "old": {
+   "in_strong_em": [
+    "develop",
+    "commit-msg",
+    "--reset-author"
+   ],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": [
+   "--reset-author"
+  ]
+ },
+ "standards/index": {
+  "old": {
+   "in_strong_em": [
+    "G1",
+    "N1",
+    "982765d"
+   ],
+   "in_link": [
+    "templates/"
+   ]
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "standards/references-and-external-research": {
+  "old": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "standards/requirements-and-modeling": {
+  "old": {
+   "in_strong_em": [
+    "babok.txt"
+   ],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "standards/rst-representation": {
+  "old": {
+   "in_strong_em": [
+    ".rst"
+   ],
+   "in_link": [
+    "templates/"
+   ]
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "standards/templates/business-rule": {
+  "old": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "standards/templates/decision": {
+  "old": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "standards/templates/experiment": {
+  "old": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "standards/templates/finding": {
+  "old": {
+   "in_strong_em": [
+    "H"
+   ],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "standards/templates/functional-requirement": {
+  "old": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "standards/templates/index": {
+  "old": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "standards/templates/supplementary-requirement": {
+  "old": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "standards/templates/use-case": {
+  "old": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ },
+ "standards/verification-and-evidence": {
+  "old": {
+   "in_strong_em": [
+    "5bc5c6b"
+   ],
+   "in_link": []
+  },
+  "new": {
+   "in_strong_em": [],
+   "in_link": []
+  },
+  "smart_risk": []
+ }
+}

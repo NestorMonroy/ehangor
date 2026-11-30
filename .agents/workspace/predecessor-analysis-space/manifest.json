@@ -1,0 +1,555 @@
+{
+  "activity": "predecessor-analysis-space",
+  "kind": "findings",
+  "title": "Espacio de análisis del predecesor (yt-dlp-gui-clone)",
+  "objective": "Conservar lo propio del espacio de análisis del predecesor que no está en ningún repositorio: README, instantánea de diseño y ADR, guiones de medición, borradores y sondas textuales.",
+  "git": {
+    "recovery": {
+      "base_branch": "process/agent-development-reconciliation",
+      "base_commit": "698bae0",
+      "branch": "ws/knowledge-recovery-second-pass",
+      "worktree": "/tmp/w143-recovery2"
+    }
+  },
+  "scope": {
+    "write_scope": [
+      ".agents/workspace/predecessor-analysis-space/**"
+    ]
+  },
+  "provenance": {
+    "instruction": "previa a 1.0.0 (análisis del predecesor)",
+    "execution": "2026-11-21 a 2026-11-25",
+    "sources": [
+      "/tmp/yt-dlp-gui-clone"
+    ],
+    "recovered_by": "knowledge-recovery, segunda pasada (RUN-1.4.3, instrucción 1.4.3 §14-§21, §31)",
+    "recovered_on": "2026-11-30"
+  },
+  "references": [],
+  "dependencies": [],
+  "experimental_conditions": null,
+  "artifacts": [
+    {
+      "path": "snapshot/README.md",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/README.md",
+      "sha256": "7915c6c3940630c250c6260b30b426cb9ecd209dc9b56a4dd1bcdb723a170d65",
+      "size_bytes": 2459,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/sandbox/part1_sections_1_3.md",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/sandbox/part1_sections_1_3.md",
+      "sha256": "fa661f04e874272407d7df6321205584f81faccafe996ebae88464519b0554fa",
+      "size_bytes": 12480,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/sandbox/e1_work_section.md",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/sandbox/e1_work_section.md",
+      "sha256": "4e2b30178bdef579756f5b69f1c5daa7e08fb7ed25ff9e7257c1fb0f348c7794",
+      "size_bytes": 5163,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/sandbox/import-linter-check/pyproject.toml",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/sandbox/import-linter-check/pyproject.toml",
+      "sha256": "902c76fe2d69d0c79d73dacfeb440105b95db2b49a56b1e21c5f6086b31ef39e",
+      "size_bytes": 1055,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/sandbox/import-linter-check/queued_media_downloader/jobs/__init__.py",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/sandbox/import-linter-check/queued_media_downloader/jobs/__init__.py",
+      "sha256": "6f8cc14185cd0fa8f73a2a17ad35e28acaf6c2d1e63fd73b96309fcff58dd188",
+      "size_bytes": 49,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/sandbox/import-linter-check/queued_media_downloader/jobs/job.py",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/sandbox/import-linter-check/queued_media_downloader/jobs/job.py",
+      "sha256": "679b95a6e31ff637b192e638d230c1011498d9e0dc2e2ad0e5d748d386484362",
+      "size_bytes": 15,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/sandbox/import-linter-check/queued_media_downloader/media_extraction/media_source.py",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/sandbox/import-linter-check/queued_media_downloader/media_extraction/media_source.py",
+      "sha256": "4c1ffcf7ef24814ad897cd246427f892980edc86d098e22ce2cd1d3337d0f0d1",
+      "size_bytes": 68,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/sandbox/import-linter-check/queued_media_downloader/media_extraction/__init__.py",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/sandbox/import-linter-check/queued_media_downloader/media_extraction/__init__.py",
+      "sha256": "4cfd391c5f9e25d5a9c5fbf230979973aef5a7c36f0dd85e4a5c7d23704c4d7d",
+      "size_bytes": 78,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/sandbox/import-linter-check/queued_media_downloader/media_extraction/yt_dlp_media_source.py",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/sandbox/import-linter-check/queued_media_downloader/media_extraction/yt_dlp_media_source.py",
+      "sha256": "86e348ce43b01385dcd47533f82e563bea131c8822318a3d4b9504f2c64cfe74",
+      "size_bytes": 92,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/sandbox/import-linter-check/queued_media_downloader/job_storage/sqlite_job_store.py",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/sandbox/import-linter-check/queued_media_downloader/job_storage/sqlite_job_store.py",
+      "sha256": "87f12e41f7aca30a54638c43336cb0699171dcc62ceb1bfb870d8b594d0ef7ec",
+      "size_bytes": 135,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/sandbox/import-linter-check/queued_media_downloader/job_storage/__init__.py",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/sandbox/import-linter-check/queued_media_downloader/job_storage/__init__.py",
+      "sha256": "dc318dc42dca36245b4a4dc5a09dfd4101e1647b22ea0436edb3113ae6e45e52",
+      "size_bytes": 67,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/sandbox/import-linter-check/queued_media_downloader/job_storage/job_store.py",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/sandbox/import-linter-check/queued_media_downloader/job_storage/job_store.py",
+      "sha256": "96a3ebecbb164a507058e49782590c91b218c8a0981ef7fc9d3d8d2425b4da93",
+      "size_bytes": 65,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/sandbox/import-linter-check/queued_media_downloader/job_storage/sqlite_connection.py",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/sandbox/import-linter-check/queued_media_downloader/job_storage/sqlite_connection.py",
+      "sha256": "0abae1e0ae728216ee44993c5a3a755f8b1c387d947fc4c4f72cab0e4a84214b",
+      "size_bytes": 6,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/sandbox/import-linter-check/queued_media_downloader/command_line/composition_root.py",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/sandbox/import-linter-check/queued_media_downloader/command_line/composition_root.py",
+      "sha256": "de5c0769df41fb99c721363cdf179bd2b79de96b0b5079d8733c3e7e0c0de3b9",
+      "size_bytes": 202,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/sandbox/import-linter-check/queued_media_downloader/job_queue/enqueue_media.py",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/sandbox/import-linter-check/queued_media_downloader/job_queue/enqueue_media.py",
+      "sha256": "bbb57c0409892e4aa7055f493ff8dc779b7225276e16d47b28a642e4a15e4809",
+      "size_bytes": 112,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/sandbox/import-linter-check/queued_media_downloader/workers/__init__.py",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/sandbox/import-linter-check/queued_media_downloader/workers/__init__.py",
+      "sha256": "f091839554ee3a8170d6c70fedc692c68c8d1f7ad534765f6df5724cd8eda175",
+      "size_bytes": 67,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/sandbox/import-linter-check/queued_media_downloader/workers/worker_pool.py",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/sandbox/import-linter-check/queued_media_downloader/workers/worker_pool.py",
+      "sha256": "4b2bcbc380fd5318f8bada1cf932c61810c31cf1babf3a1b1fb0f9652aeced4c",
+      "size_bytes": 87,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/sandbox/import-linter-check/queued_media_downloader/diagnostics/diagnose_environment.py",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/sandbox/import-linter-check/queued_media_downloader/diagnostics/diagnose_environment.py",
+      "sha256": "e970404270e2fa7194388d95d08d31f1232e684fb26fad9d02e31d257187e723",
+      "size_bytes": 57,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/sandbox/flat-layout-check/pyproject.toml",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/sandbox/flat-layout-check/pyproject.toml",
+      "sha256": "c29a4a3ef3f1c7f5dcccae5073183dac0db1de6f33884dc6f9142bbba109dda5",
+      "size_bytes": 209,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/sandbox/flat-layout-check/uv.lock",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/sandbox/flat-layout-check/uv.lock",
+      "sha256": "6eb7ea18316b104a737b05003ff3f29773869b76c4047b976f1c778f6793cc4c",
+      "size_bytes": 144,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/sandbox/flat-layout-check/queued_media_downloader/__init__.py",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/sandbox/flat-layout-check/queued_media_downloader/__init__.py",
+      "sha256": "a3e617701bf39d291a59462c59f5ca7f1da79afe80baa7e49243fbc327f6f99f",
+      "size_bytes": 25,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/sandbox/pytest-marker-check/test_m.py",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/sandbox/pytest-marker-check/test_m.py",
+      "sha256": "a31bb970678b4d66af6723a8434d443c623b8a8f2243c72c870e2be3165945b6",
+      "size_bytes": 77,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/sandbox/pytest-marker-check/pyproject.toml",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/sandbox/pytest-marker-check/pyproject.toml",
+      "sha256": "5806e6175205b19bc12d6bb448145fb14b3306d0f8adb33d0e18b4abdf922dc1",
+      "size_bytes": 159,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/sandbox/t27-probe/served/three.html",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/sandbox/t27-probe/served/three.html",
+      "sha256": "44cd03975715366f99d37fca044fecf36a7419a85252a70e494cd9c04d3188b0",
+      "size_bytes": 147,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/sandbox/t27-probe/served/redirect.html",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/sandbox/t27-probe/served/redirect.html",
+      "sha256": "e15b6613954f70f2057b8614e644544ac7412ddafced6ee76798f637ff405d08",
+      "size_bytes": 105,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/sandbox/t27-probe/served/feed.xml",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/sandbox/t27-probe/served/feed.xml",
+      "sha256": "8dbcea67e59608abd990db69f55e03abd6731dceb1eabfaec0f7f9cc59af2648",
+      "size_bytes": 405,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/sandbox/ffmpeg-vendor-t04/checksums.sha256",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/sandbox/ffmpeg-vendor-t04/checksums.sha256",
+      "sha256": "7d2e17125fcd15c8165ad735c7088e9bff6027a44a5f9d8fcca95cbbfff1b77f",
+      "size_bytes": 5728,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/sandbox/ffmpeg-vendor-t04/expected.sha256",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/sandbox/ffmpeg-vendor-t04/expected.sha256",
+      "sha256": "d3b014e64e5658aff1a228f294d2f9c195a7f118a3aa44b3a437f0f6b7005706",
+      "size_bytes": 121,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/sandbox/t23-webm-probe/sample.mpd",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/sandbox/t23-webm-probe/sample.mpd",
+      "sha256": "580e8345f0601550e27bf0dd6cd7a3549db992b47639a47770b398d70e74d3c8",
+      "size_bytes": 1896,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/sandbox/src-as-package-check/pyproject.toml",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/sandbox/src-as-package-check/pyproject.toml",
+      "sha256": "c5eb6debf307e3379ee7569f505b1c41d3a118352448a3f5f0d7cb693a3a19fb",
+      "size_bytes": 227,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/sandbox/src-as-package-check/src/__init__.py",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/sandbox/src-as-package-check/src/__init__.py",
+      "sha256": "4941fd37a916c61096d2f709fabbb6740312c4609020d81fcab375d1df39e851",
+      "size_bytes": 14,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/sandbox/src-as-package-check/src/jobs/__init__.py",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/sandbox/src-as-package-check/src/jobs/__init__.py",
+      "sha256": "4941fd37a916c61096d2f709fabbb6740312c4609020d81fcab375d1df39e851",
+      "size_bytes": 14,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/sandbox/t17-dash-probe/served/sample.mpd",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/sandbox/t17-dash-probe/served/sample.mpd",
+      "sha256": "8a8ddcb2d6bba00cadc5796493e72a1c50bd9cb80da8a5a5edbf5b88fd0a0520",
+      "size_bytes": 1747,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/sandbox/t17-dash-probe/queue-state/logs/queued-media-downloader.log",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/sandbox/t17-dash-probe/state/logs/queued-media-downloader.log",
+      "sha256": "01620a2aaf4f2348607ac2fb049a4c2db71a11281c8049f8e1e40b3c3857a9b1",
+      "size_bytes": 3278,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/doc/design/00-vocabulary.md",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/doc/design/00-vocabulary.md",
+      "sha256": "6dec3f807e1048f088559139e2dd109041b3f6cefc9c802f96eeeaba185d20a2",
+      "size_bytes": 5198,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/doc/design/01-architecture.md",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/doc/design/01-architecture.md",
+      "sha256": "4fc8b94bbfcf672a0bd6c84d20dfb86626ac87f22ce9cbafed20afa32a12a004",
+      "size_bytes": 16190,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/doc/design/02-flows-persistence-and-operations.md",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/doc/design/02-flows-persistence-and-operations.md",
+      "sha256": "3603c5bd6ba19fb6190b88094eb9e6141a3293057f298e6cc25a3ca33bbceee7",
+      "size_bytes": 25368,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/doc/notes/adr-0014-use-case-structure-and-vocabulary.md",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/doc/notes/adr-0014-use-case-structure-and-vocabulary.md",
+      "sha256": "7d124d8c87525086790c328c617983b9f1c50a8801140844c767ae397672361d",
+      "size_bytes": 2729,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/doc/notes/README.md",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/doc/notes/README.md",
+      "sha256": "871e17bbcd08189986420f94084f580e2872711bc6634f5a11963463c4d13e83",
+      "size_bytes": 2178,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/doc/notes/adr-0005-vendored-ffmpeg-lgpl-shared.md",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/doc/notes/adr-0005-vendored-ffmpeg-lgpl-shared.md",
+      "sha256": "f3f359187eb2d4ee3a41da0b3ce323f798ba6454bdafb644488a057359d206c4",
+      "size_bytes": 2336,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/doc/notes/adr-0012-no-download-archive-no-database-triggers.md",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/doc/notes/adr-0012-no-download-archive-no-database-triggers.md",
+      "sha256": "ae72be18850bfe21e75a03acf5c81370114f2c3ce1703b17cbda5808cdecd51e",
+      "size_bytes": 2840,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/doc/notes/adr-0011-code-conventions.md",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/doc/notes/adr-0011-code-conventions.md",
+      "sha256": "7c51ee104d602b641806107b88806a686af002d3de66e163d3f9dee6a8bae987",
+      "size_bytes": 2095,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/doc/notes/adr-0001-project-scope.md",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/doc/notes/adr-0001-project-scope.md",
+      "sha256": "95939dc5a4502a460e89d8bcb73adcbf1fe087d76d2826612e8853e4c03e93b8",
+      "size_bytes": 1284,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/scripts/measure_footprint.py",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/scripts/measure_footprint.py",
+      "sha256": "28c32119b73026d6072356d703f6be9e256d0b7dd1a3f06f0015f294a292b689",
+      "size_bytes": 1153,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/scripts/check_commit_message.py",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/scripts/check_commit_message.py",
+      "sha256": "53b2e6da3364496b5958d5e77d25eaf7a8e047dc21a641d05afe2cdeac6a3fd0",
+      "size_bytes": 821,
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "second-pass"
+    }
+  ],
+  "not_preserved": [
+    {
+      "see": ".agents/workspace/recovery-inventory/inventory.tsv",
+      "note": "Disposición archivo por archivo agregada por directorio de origen y regla"
+    }
+  ],
+  "evidence": [],
+  "target_authorities": [
+    "doc/project-management/succession/provenance-baseline.rst",
+    "doc/knowledge-base/research/reference-inventory.rst",
+    "doc/requirements/supplementary-specification.rst"
+  ],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "branch": "ws/knowledge-recovery-second-pass",
+    "commit": null,
+    "note": "Contenido conservado como evidencia operativa; la autoridad canónica es target_authorities."
+  },
+  "reproduction": [
+    "snapshot/scripts/measure_footprint.py (citado por supplementary-specification.rst y ADR-0008) mide RSS y tiempo de carga de yt-dlp; requiere un entorno con yt-dlp 2026.10.26."
+  ],
+  "limitations": [
+    "Instantánea congelada: su README remite al predecesor como documentación vigente; los enlaces a /tmp no resuelven.",
+    "Los ADR y documentos idénticos a blobs del predecesor publicado no se copian (inventario).",
+    "Clones, entornos, node_modules, binarios de FFmpeg y medios de las sondas no se conservan."
+  ],
+  "disposition": "PRESERVED_AS_EVIDENCE"
+}

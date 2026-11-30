@@ -1,0 +1,37 @@
+2760  execve("/usr/bin/java", ["java", "-jar", "/tmp/plantuml-dl-mvn/plantuml-1."..., "-tsvg", "-o", "/tmp/puml130-exp/t/e", "d/p1.puml"], 0x7ffed1958038 /* 246 vars */) = 0
+2761  --- SIGSEGV {si_signo=SIGSEGV, si_code=SEGV_MAPERR, si_addr=NULL} ---
+2788  execve("/usr/lib/jvm/java-21-openjdk-amd64/lib/jspawnhelper", ["/usr/lib/jvm/java-21-openjdk-amd"..., "21.0.13.0.3+1-1-24.04.1-Ubuntu", "13:14:16"], 0x7ffc4afd0208 /* 246 vars */) = 0
+2788  execve("/usr/bin/dot", ["/usr/bin/dot", "-V"], 0x7ffdde68f648 /* 246 vars */) = 0
+2788  +++ exited with 0 +++
+2780  --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=2788, si_uid=0, si_status=0, si_utime=1 /* 0.01 s */, si_stime=0} ---
+2790  execve("/usr/lib/jvm/java-21-openjdk-amd64/lib/jspawnhelper", ["/usr/lib/jvm/java-21-openjdk-amd"..., "21.0.13.0.3+1-1-24.04.1-Ubuntu", "13:14:16"], 0x7ffc4afd0208 /* 246 vars */) = 0
+2790  execve("/usr/bin/dot", ["/usr/bin/dot", "-V"], 0x7ffe6a3ed998 /* 246 vars */) = 0
+2790  +++ exited with 0 +++
+2789  --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=2790, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+2791  execve("/usr/lib/jvm/java-21-openjdk-amd64/lib/jspawnhelper", ["/usr/lib/jvm/java-21-openjdk-amd"..., "21.0.13.0.3+1-1-24.04.1-Ubuntu", "13:14:16"], 0x7ffc4afd0208 /* 246 vars */) = 0
+2791  execve("/usr/bin/dot", ["/usr/bin/dot", "-Tsvg"], 0x7ffe12f11818 /* 246 vars */) = 0
+2791  +++ exited with 0 +++
+2789  --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=2791, si_uid=0, si_status=0, si_utime=0, si_stime=1 /* 0.01 s */} ---
+2780  +++ exited with 0 +++
+2792  +++ exited with 0 +++
+2767  +++ exited with 0 +++
+2765  +++ exited with 0 +++
+2766  +++ exited with 0 +++
+2763  +++ exited with 0 +++
+2771  +++ exited with 0 +++
+2768  +++ exited with 0 +++
+2761  +++ exited with 0 +++
+2789  +++ exited with 0 +++
+2783  +++ exited with 0 +++
+2778  +++ exited with 0 +++
+2776  +++ exited with 0 +++
+2769  +++ exited with 0 +++
+2774  +++ exited with 0 +++
+2775  +++ exited with 0 +++
+2770  +++ exited with 0 +++
+2764  +++ exited with 0 +++
+2773  +++ exited with 0 +++
+2777  +++ exited with 0 +++
+2772  +++ exited with 0 +++
+2762  +++ exited with 0 +++
+2760  +++ exited with 0 +++

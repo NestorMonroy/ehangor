@@ -1,0 +1,136 @@
+{
+ "experiment": "rst-conversion-pilot",
+ "base": {
+  "branch": "ws/rsttools",
+  "commit": "30ce8fd",
+  "documentation_root": "docs/source",
+  "includes": "docs/documentation-reorganization 226784b (merge 951c7cf)"
+ },
+ "procedure": [
+  "copy docs/, tools/, README.md, LICENSE, pyproject.toml, third_party/ffmpeg/SOURCE.md to /tmp/pilot130/repo",
+  "precorrect.py: 8 representation corrections + 15 escaped <x> placeholders in 6 documents (proposals; see delivery)",
+  "copy the corrected root to /tmp/pilot130/md-corrected (comparison baseline)",
+  "uv run python -m tools.documentation.convert_markdown --root /tmp/pilot130/repo --paths <178 CONVERT rows of document-disposition.csv>",
+  "check_links, check_requirements_model, check_compliance, check_toctree on the copy",
+  "compare_conversion --root md-corrected --compare-root repo --accept rsttools-pilot-accepted.json",
+  "sphinx-build -E -W --keep-going -q -b html (conf.py copied unchanged; source_suffix already .md and .rst)"
+ ],
+ "results": {
+  "conversion": {
+   "exit": 0,
+   "line": "conversion: 178 converted, 1 adapted",
+   "converted": 178,
+   "adapted": 1,
+   "refused_before_corrections": {
+    "exit": 2,
+    "source_defects": 13
+   }
+  },
+  "check_links": {
+   "exit": 0,
+   "line": "links: 0 broken; third-party (not modified, not failing): 11"
+  },
+  "requirements": {
+   "exit": 0,
+   "lines": [
+    "population: 43 UC, 41 specifications, 41 basic flows, 396 alternative and exception flows, 213 basic steps, 133 FR, 137 criteria, 55 BR, 76 SUP, 28 D, 42 R",
+    "requirements model: OK"
+   ]
+  },
+  "compliance": {
+   "exit": 0,
+   "lines": [
+    "obligations: 545; applicable: 545",
+    "compliance matrix: OK"
+   ]
+  },
+  "toctree": {
+   "exit": 0,
+   "line": "toctree: 0 broken entries, 0 orphans, 0 declared orphans; 237 reachable of 237 documents"
+  },
+  "comparison": {
+   "exit": 0,
+   "documents": 237,
+   "formats": {
+    ".md->.md": 59,
+    ".md->.rst": 178
+   },
+   "blocks": 69984,
+   "block_kinds": {
+    "cell": 52748,
+    "code": 69,
+    "colon-fence": 40,
+    "directive": 38,
+    "end-list": 992,
+    "end-quote": 4,
+    "field": 816,
+    "front-matter": 57,
+    "heading": 1988,
+    "item": 4673,
+    "list": 992,
+    "marker": 32,
+    "paragraph": 6609,
+    "quote": 4,
+    "table": 873,
+    "transition": 49
+   },
+   "requirements_population": {
+    "UC": 43,
+    "specifications": 41,
+    "basic flows": 41,
+    "alternative and exception flows": 396,
+    "basic steps": 213,
+    "FR": 133,
+    "criteria": 137,
+    "BR": 55,
+    "SUP": 76,
+    "D": 28,
+    "R": 42
+   },
+   "differences": 0,
+   "accepted": 52,
+   "accepted_by_category": {
+    "S2": 9,
+    "S1": 23,
+    "L1": 2,
+    "L2": 3,
+    "T1": 2,
+    "S3": 11,
+    "S4": 1,
+    "F1": 1
+   },
+   "stale_acceptances": 0
+  },
+  "sphinx_build": {
+   "exit": 0,
+   "warnings": 0,
+   "seconds": "0m59.446s"
+  },
+  "requirements_versus_original_markdown": {
+   "exit": 1,
+   "differences": 1,
+   "difference": "/supplementary[8][1]: SUP-U06 now includes the cell text that the pipe correction makes visible"
+  },
+  "labels": {
+   "rst_labels": 622,
+   "label_map_rows_converted": 607,
+   "missing_from_map": 0,
+   "extra_over_map": 15,
+   "note": "the 15 extra are anchors cited only in documents changed after the map was generated"
+  },
+  "batch": {
+   "paths": "requirements/*.md requirements/use-cases/*.md analysis/*.md",
+   "converted": 58,
+   "adapted": 57,
+   "check_links": "0 broken",
+   "requirements": "OK",
+   "compliance": "OK",
+   "comparison": "EQUIVALENT (accepted 1)",
+   "sphinx_build": {
+    "exit": 0,
+    "warnings": 0
+   },
+   "base": "pre-merge tree (9f2b0e9 docs)"
+  }
+ }
+}

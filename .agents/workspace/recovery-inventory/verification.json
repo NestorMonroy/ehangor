@@ -227,5 +227,37 @@
       "result": "PARTIAL"
     }
   },
-  "discriminating_check": "verify_preserved.py termina con 1 cuando se altera un guion conservado o se retira su SHA-256 de la evidencia (comprobado en una copia desechable)"
+  "discriminating_check": "verify_preserved.py termina con 1 cuando se altera un guion conservado o se retira su SHA-256 de la evidencia (comprobado en una copia desechable)",
+  "second_pass": {
+    "date": "2026-11-30",
+    "reproductions": [
+      {
+        "evidence": "doc/quality/experiments/transcript-full-text-search.json",
+        "means": "transcript-full-text-search/scripts/fts.py",
+        "result": "byte a byte"
+      },
+      {
+        "evidence": "doc/quality/experiments/multilingual-muxing-experiment.json",
+        "means": "multilingual-muxing/scripts/mux.py con results/extended-run/experiment.log",
+        "result": "igual salvo experiment.stability_note (redacción posterior)"
+      },
+      {
+        "artifact": "/tmp/ev130/internal-links-full.json (0fbd10aa…)",
+        "means": "documentation-root-migration/scripts/anchor_labels.py sobre 355e60d",
+        "result": "summary, collisions y labels iguales; 2695/2706 enlaces iguales; 11 difieren solo en resolved (ruta del clon); salida igual byte a byte a /tmp/inv130/neg.json (f3c429ad…); rst-label-map.csv igual byte a byte"
+      }
+    ],
+    "verify_preserved": {
+      "manifests": 32,
+      "artifacts": 614,
+      "unverifiable": 8,
+      "problems": 1,
+      "problem": "agent-roles-and-skills: SHA-256 registrado de doc/project-management/agent-coordination.rst distinto del archivo actual"
+    },
+    "classification": {
+      "full_sha256": "4591e4dea59e75bc5005c4e713ca36cc7932a40a3df5b749b8167055d29a4a6f",
+      "scan_sha256": "1d94f91c3e74678cd829d1c201dbd21d31af41e632aed3666499905c7257864d",
+      "rules_without_match": 0
+    }
+  }
 }
