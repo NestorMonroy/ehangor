@@ -86,3 +86,113 @@ Ver `source-verification.md`. RUP: sin texto fuente.
 ### Frontera
 
 Siguiente: ADR-0041 y nota en ADR-0022.
+
+## Hito 2 — ADR-0022 y ADR-0041 (`5c690dd`)
+
+- Mecanismo aplicado: el del registro de ADR (ajuste parcial → ADR nuevo con
+  `:Ajusta:` y nota en el anterior). ADR-0022 conserva texto y estado
+  («Aceptada») y recibe una `:Nota:` en la cabecera (no se tocó la línea 31,
+  que edita el renombrado).
+- ADR-0041 «Investigación temprana y aprobación proporcional a la evidencia»:
+  estado «Orientación aceptada» (vocabulario existente del §15.2 del modelo
+  de productos de trabajo). Lo aceptado es lo que dispone el Responsable en
+  la 1.4.3, §93 (principio y tabla); los criterios de aprobación (punto 4) y
+  las consecuencias son **propuesta**. No se inventó aprobación.
+- Hechos del contexto tomados del índice de ADR (aclaraciones y revisiones de
+  ADR-0001, ADR-0004, ADR-0005, ADR-0008). Fuentes: BABOK 3.1.4, PMBOK 8
+  4.3.1 (la variable «facilidad de cambio» apoya la regla histórica; «riesgo»
+  y «certeza de requisitos» apoyan la orientación nueva: se declaró la
+  tensión en vez de citar solo lo favorable).
+
+## Hito 3 — Caso de desarrollo (`4e12ee8`)
+
+- §0 reescrito: enfoque *Human-directed, agent-executed*, principio y tabla
+  de ADR-0041; la regla histórica y las filas sustituidas se conservan como
+  «Antecedente».
+- §1: las tablas de fases se declaran configuración histórica del alcance
+  heredado; §1.1 fases frente a disciplinas e iteraciones y arquitectura en
+  Elaboración (adaptación declarada: RUP sin fuente); §1.2 madurez por 11
+  dimensiones con estado documentado y autoridad; §1.3 instrucciones frente a
+  iteraciones.
+- §2: la frase «No se usan: modelo de negocio, caso de negocio, modelo de
+  análisis separado…» estaba desactualizada (existen
+  `business/business-model-and-case.rst`, `analysis/` y
+  `standards/configuration-management.rst`): se conserva y se anota.
+- §4 y §5: lectura de la fase por capacidad; enlace a la coordinación de
+  agentes y a `.agents/`.
+- §6 nuevo: cinco criterios históricos con su validez y alcance; nueve temas
+  de reconciliación (lo que el proceso ofrece y lo que falta).
+
+## Hito 4 — Gobierno (`ec5f316`)
+
+- §10 nuevo: definición del enfoque (adaptación, no metodología
+  estandarizada), separación desarrollo/producto (§4 de la instrucción),
+  autoridad del Responsable, adaptación de PMBOK 8 al desarrollo mediante
+  agentes con los pasajes leídos (1.1, 2.1.6.6, 2.5.3, X3.1.1).
+- Filas corregidas del §4.1 (con el texto anterior citado): «inicia una fase
+  de trabajo» (contradecía §98), «Seis comprobaciones» (son siete),
+  «``docs/source/`` (antes ``doc/``)» (la raíz es ``doc/``), «una rama por
+  tarea, integración ``--ff-only``» (remite al estándar de ramas).
+
+## Hito 5 — Marcos, UML y GRAPPLE (`d3e6ac8`, `13d6f9b`)
+
+- `framework-integration.rst` §17: fuentes leídas (17.1), diez marcos por
+  responsabilidad con «lo que no decide» (17.2), 24 horas con la pregunta de
+  cada modelo (17.3), figuras del §124 contrastadas (17.4) y evaluación de los
+  modelos existentes (17.5). Fila del §6 «Diagramas de componentes,
+  distribución y patrones» pasa de «No aplicable ahora» a «Condicionada», con
+  el texto anterior citado.
+- `grapple.rst` §2.1: superposición de segmentos y contrato de acción.
+  Primero se añadió como §5 al final del archivo; una fusión de prueba con
+  `ws/semantic-document-identity` (`git merge-tree`) dio conflicto en la
+  última línea, que edita el renombrado. Se movió a §2.1 (commit propio) y la
+  fusión de prueba quedó limpia; `check_links` sobre el árbol fusionado: 0
+  enlaces rotos (Ejecutado).
+
+### Evaluación §100 (resumen)
+
+`analysis/*` describe el producto requerido y aparta la solución de forma
+explícita (diccionario sin tecnologías, modelo conceptual con términos
+técnicos excluidos, actores que tratan las librerías como dependencias).
+`architecture/*` describe la realización heredada (Partes 1 y 2) o una
+solución propuesta (Parte 3). Observaciones: «Analysis and Design cerrado» en
+la Parte 3 (propuesta P-04); los procesos se agruparon desde los casos de uso
+existentes (conviene contrastarlos con procesos del usuario, hora 16);
+no existen prototipos de baja fidelidad (hora 21). No se rehízo ningún
+modelo.
+
+## Hito 6 — Niveles de abstracción (`47906e3`)
+
+- `work-product-model.rst` §28: siete niveles como perspectivas (fundamento:
+  BABOK 2.5), regla de lectura (una tecnología solo como restricción aprobada
+  o evidencia), ejemplos §128–§132 como guía (no requisitos) y madurez por
+  producto de trabajo.
+- `external-research.rst` §14: ingeniería inversa y directa aplicada al
+  código propio heredado.
+
+## Verificación
+
+- Siete gates con P-01 y P-02 aplicadas solo en el árbol de trabajo
+  (`run_checks`, 2026-11-30, sobre `47906e3` + propuestas): format, lint,
+  types, architecture, requirements, docs y tests PASSED; pytest 1142
+  passed, 16 deselected. Sin P-01 el gate `docs` falla por la fila ausente
+  (esperado: el CSV es de la coordinación). Propuestas restauradas con
+  `git checkout --` antes de cada commit.
+- Reverificación sobre el commit final: ver el hito 7.
+
+## Descartado
+
+- Cambiar el estado de ADR-0022 a «Reemplazada»: solo se ajusta la
+  decisión 1; las decisiones 2–4 siguen vigentes.
+- Reescribir los planes E1/E2 o ADR-0023: dependen de las decisiones 2–4.
+- Crear diagramas nuevos: la instrucción no impone un diagrama por concepto
+  y ninguna pregunta de esta actividad lo requería.
+
+## Restricciones y pendientes
+
+- RUP sin fuente en el entorno: todo lo de fases y disciplinas es adaptación
+  declarada.
+- Los criterios de aprobación de ADR-0041 y las versiones 1.1 del caso de
+  desarrollo y del gobierno son propuestas pendientes de revisión del
+  Responsable.
+- Fuera de alcance, entregado en `proposals.md`: P-01 a P-09.
