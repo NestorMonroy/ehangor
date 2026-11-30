@@ -79,7 +79,7 @@
     {
       "path": "findings/continuity-and-metrics.md",
       "kind": "finding",
-      "sha256": "46096a5a621a7eafaf97d90e7da1af974831b52a44a987be33f6be87806dbe58",
+      "sha256": "6cb3f0e96f8819379fa17276317a104fdfb8b50bc493dca50f35ed5ea3bf6a0b",
       "disposition": "PRESERVED_AS_EVIDENCE"
     },
     {

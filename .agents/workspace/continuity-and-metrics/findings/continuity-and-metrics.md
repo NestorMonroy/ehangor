@@ -163,6 +163,16 @@ Hechos leídos que fundan los cambios de estado:
 - §16.6: el gate `requirements` incluye el verificador del workspace;
   guiones de integración conservados.
 
+### Verificación de la fase 2 (sobre `13f47b9`, árbol limpio)
+
+- `run_checks`: cinco gates PASSED; `docs` FAILED solo por «view out of
+  date». Con la vista regenerada en el árbol (una línea cambia): siete
+  PASSED (tests 1180 correctas, 16 deseleccionadas); vista restaurada con
+  `git checkout --`.
+- `sphinx-build -E -W -q -b html doc /tmp/w143-cont-tmp/html`: código 0.
+- `check_links`: 0 rotos. `check_agent_workspace --git`: 45 carpetas,
+  0 problemas, 0 archivos no declarados.
+
 ## Frontera
 
 - Hecho (fase 2): §16.2 a §16.6 del plan comprobados en `3ccdddd`;
