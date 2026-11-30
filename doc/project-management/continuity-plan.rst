@@ -1479,7 +1479,7 @@ Licencias consultadas el 2026-11-29 en la API de Hugging Face (ficha de cada rev
      - ``f8d333a0``
      - cc-by-nc-4.0
      - No verificada en esta ejecución
-     - No comercial; las variantes ``distilled-1.3B`` (``7be3e246``) y ``3.3B`` (``1a07f7d1``) también: toda la familia NLLB-200 publicada lo es
+     - No comercial; las variantes ``distilled-1.3B`` (``7be3e246``) y ``3.3B`` (``1a07f7d1``) también: las tres revisiones comprobadas declaran cc-by-nc-4.0; el resto de la familia NLLB-200 no se comprobó (corregido por QA142-S-05; antes «toda la familia NLLB-200 publicada lo es»)
    * - ``nvidia/diar_sortformer_4spk-v1``
      - ``2617bffb``
      - cc-by-nc-4.0
