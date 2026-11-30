@@ -1,0 +1,227 @@
+# Auditoría de coordinación de la ejecución 1.4.3 (`97b50c5`)
+
+Prefijo de hallazgos: `AC`. Rol: `qa`, auditoría independiente (instrucción
+1.4.3, §199, con §79–§91 y §26). El auditor no participó en el trabajo
+auditado. Nada de lo que declaran el registro RUN-1.4.3, los README, los
+hallazgos o los mensajes de commit se acepta como prueba: cada afirmación se
+contrasta con Git, los archivos o la ejecución de verificadores.
+
+## Alcance
+
+- Configuración auditada: `97b50c5` (`process/agent-development-reconciliation`).
+- Configuración de partida: `5d15513` (`develop`).
+- Historia: `git log --first-parent 5d15513..97b50c5` (16 commits: 10 fusiones
+  y 6 commits directos de la coordinación).
+- Ramas integradas auditadas: `ws/thyrox-evaluation`, `ws/agent-roles-and-skills`,
+  `ws/knowledge-recovery`, `ws/semantic-document-identity`,
+  `ws/domain-and-requirements-independence`, `ws/stakeholder-reconciliation`,
+  `ws/methodological-reconciliation`, `ws/architecture-revalidation`,
+  `ws/cross-authority-reconciliation`, `ws/knowledge-recovery-second-pass`;
+  actividad sin rama: `integration-consistency` (`8a9befc`).
+- Fuera de la configuración auditada (no auditadas; solo se anotan
+  observaciones de Git cuando afectan a la coordinación):
+  `ws/obligations-reconciliation`, `ws/continuity-and-metrics` y las ramas de
+  auditoría `ws/audit-*` y `ws/clean-configuration-recovery`.
+
+## Método
+
+- Contratos de roles: encabezados de `.agents/roles/*.md` frente a los 15
+  campos del §60; búsqueda de la responsabilidad y la prohibición de cada rol
+  del §61–§71.
+- Asignaciones: campos del §76 y de `.agents/context/assignment-template.md`
+  en `assignment.md` o en el README/hallazgos de cada actividad.
+- Persistencia: `git log --format='%h %ad %s' --date=iso <base>..<punta>` por
+  rama, con `<base>` = `git merge-base <fusión>^1 <fusión>^2`, y
+  `git reflog show ws/<rama>` (hora de creación de cada rama).
+- Escritura delimitada: `git diff --name-only <base> <punta>` frente al
+  `write_scope` declarado y a la coordinación de agentes §5 vigente en `c882fdf`
+  y en `97b50c5`.
+- Integración: padres de cada commit *first-parent*;
+  `git show --remerge-diff --format= --stat <fusión>` (lo que la coordinación
+  añadió a cada fusión); `git reflog show process/agent-development-reconciliation`;
+  `check_integration_line.sh` (SHA-256 `927e5543…`, el del manifiesto) con
+  `PYTHON=/tmp/ehangor/.venv/bin/python` sobre `5d15513..97b50c5`.
+- Duplicación: blobs idénticos entre actividades del workspace y entre el
+  workspace y `doc/`, `tools/`, `tests/` (`git ls-tree -r 97b50c5`); líneas
+  normalizadas de ≥60 caracteres de los hallazgos de las actividades de la
+  ejecución presentes en `doc/**/*.rst`.
+- Incidencias de RUN-1.4.3: cada una contra `git show`, `git cat-file`,
+  `git reflog` y los guiones del coordinador en `/tmp/ctx143/`.
+
+## Hallazgos
+
+### AC-01 — Agentes con escritura en autoridades transversales que la coordinación de agentes §5 prohíbe delegar (Alta)
+
+**Evidencia.**
+
+- Regla vigente en `c882fdf` y en `97b50c5`
+  (`doc/project-management/agent-coordination.rst:76`): las autoridades
+  transversales (matriz de cumplimiento, plan de continuidad, índices
+  compartidos, inventario de mecanismos, registro de ejecuciones…) solo las
+  edita el responsable de integración; «**Tampoco** se autoriza en un contrato
+  que otro agente edite líneas de una autoridad transversal, ni siquiera para
+  reapuntar enlaces a un archivo que retira». El párrafo «Filas de disposición
+  e índices…» de la misma §5 atribuye el CSV de disposición, su vista y los
+  índices de la base de conocimiento al coordinador.
+- `git diff --stat b76c634 20d3f14` (`ws/semantic-document-identity`):
+  `doc/project-management/compliance-matrix.rst` (1 línea reapuntada),
+  `doc/engineering/mechanism-inventory.rst` (4), `doc/knowledge-base/index.rst`
+  (2), `doc/engineering/document-disposition.csv` (30 filas) y la vista
+  `document-disposition.rst` regenerada en tres commits de la rama
+  (`d3ba212`, `14f26c9`, `9571f86`; `git log b76c634..20d3f14 -- <vista> <csv>`).
+- `git diff --stat c882fdf de903fc -- doc/project-management/continuity-plan.rst`
+  (`ws/domain-and-requirements-independence`): +186 líneas en el plan de
+  continuidad.
+- `git diff --stat 698bae0 d845155 -- doc/engineering/mechanism-inventory.rst`
+  (`ws/architecture-revalidation`): +160 líneas en el inventario de mecanismos.
+- Las asignaciones lo declaran como «delegación exclusiva»
+  (`.agents/workspace/semantic-document-identity/README.md`, fila «Alcance de
+  escritura»; `.agents/workspace/architecture-revalidation/assignment.md:16`) o
+  como autoridad de destino (`.agents/workspace/domain-and-requirements-independence/README.md`,
+  fila «Autoridades de destino»).
+- La plantilla de asignación contradice la §5: prevé «delegaciones exclusivas
+  de autoridades transversales, si las hay, nombradas una a una»
+  (`.agents/context/assignment-template.md`, fila `write_scope`).
+
+**Comprobado:** las ediciones existen en las ramas de agentes y la regla que las
+prohíbe estaba vigente al lanzarlas y sigue vigente. Las regeneraciones de la
+vista en la rama de renombrado son exactamente la conducta que dio origen a
+I141-124b. No se perdió contenido: `git show --remerge-diff` de `2d0082b`,
+`065758e` y `3d1a272` solo muestra la vista regenerada por la coordinación.
+
+**Causa probable (inferencia):** la coordinación prefirió delegar el renombrado
+y las secciones nuevas para no aplicar a mano propuestas extensas, y la
+plantilla nueva (`c3dedc7`, integrada en `387782a`) institucionalizó esa
+excepción sin conciliarla con la §5.
+
+**Corrección propuesta (coordinación):** o bien registrar las tres excepciones
+como incumplimiento de la §5 con su causa, o bien que el Responsable decida
+una regla de delegación explícita y se modifique la §5; en ambos casos,
+conciliar la plantilla con la §5 (hoy dicen cosas opuestas).
+
+### AC-02 — `write_scope` concurrentes que se contienen por prefijo y conflicto derivado (Media)
+
+**Evidencia.**
+
+- Regla de la plantilla: «Antes de lanzar asignaciones concurrentes, la
+  coordinación comprueba que ningún `write_scope` contiene a otro por prefijo
+  de ruta» (`.agents/context/assignment-template.md`, «Reglas de uso»).
+- `ws/semantic-document-identity` (creada 05:37:45, `git reflog`) declaró
+  «`doc/` (documentos, diagramas, referencias)». Concurrentes:
+  `ws/thyrox-evaluation` (05:38:06, `write_scope`
+  `doc/knowledge-base/research/thyrox-analysis.rst`) y, desde 05:56,
+  `ws/methodological-reconciliation` (`development-case.rst`, `grapple.rst`,
+  `work-product-model.rst`), `ws/stakeholder-reconciliation` y
+  `ws/domain-and-requirements-independence`.
+- La rama de renombrado editó `thyrox-analysis.rst`, `development-case.rst`,
+  `grapple.rst` y `work-product-model.rst`
+  (`git diff --name-only b76c634 20d3f14`).
+- `ws/knowledge-recovery` declaró `.agents/workspace/**` salvo
+  `thyrox-evaluation/` (`recovery-inventory/findings/knowledge-recovery.md:6`),
+  que contiene por prefijo `.agents/workspace/agent-roles-and-skills/**` y las
+  carpetas de las demás actividades de la primera ola.
+- Efecto comprobado: `git show --remerge-diff --format= 7368367 --
+  doc/analysis/system-context.rst` muestra el conflicto entre la ruta nueva
+  `architecture/current-architecture` y la antigua `architecture/01-architecture`
+  que la rama de interesados seguía usando; es el origen de la incidencia INC2.
+
+**Causa probable (inferencia):** el renombrado transversal se lanzó en paralelo
+con actividades que leían y escribían los documentos afectados; la regla de
+prefijos se escribió después (`387782a`, 06:47) de la primera ola.
+
+**Corrección propuesta:** registrar el solapamiento en RUN-1.4.3 como causa de
+INC2; en adelante, secuenciar los renombrados transversales antes de las demás
+actividades o entregar sus cambios en otros documentos como propuesta.
+
+### AC-03 — Contratos de asignación incompletos o no persistidos en siete actividades (Media)
+
+**Evidencia** (campos del §76 / plantilla; «—» = no consta en
+`assignment.md`, README, manifiesto ni cabecera de hallazgos):
+
+| Actividad | Registro | Campos que faltan |
+|---|---|---|
+| `agent-roles-and-skills` | `assignment.md` | ninguno |
+| `architecture-revalidation` | `assignment.md` | ninguno |
+| `cross-authority-reconciliation` | `assignment.md` | ninguno |
+| `stakeholder-reconciliation` | `assignment.md` (campos en español) | dependencies, allowed_operations, reviewer, continuation |
+| `methodological-reconciliation` | README, «Asignación» | dependencies, allowed_operations, evidence, reviewer (continuación solo como «Frontera» en hallazgos) |
+| `thyrox-evaluation` | README | dependencies, allowed_operations, constraints, acceptance_criteria, evidence, reviewer |
+| `semantic-document-identity` | README | objective explícito, dependencies, allowed_operations, constraints, acceptance_criteria, evidence, reviewer, continuation |
+| `domain-and-requirements-independence` | README | write_scope explícito (solo «Autoridades de destino» y exclusiones), dependencies, allowed_operations, acceptance_criteria, evidence, reviewer, continuation |
+| `knowledge-recovery` (y segunda pasada) | cabecera de `recovery-inventory/findings/*.md` | objective, dependencies, authorities, allowed_operations, constraints, acceptance_criteria, evidence, reviewer, continuation |
+| `integration-consistency` | README y manifiesto | scope, dependencies, allowed_operations, write_scope, constraints, acceptance_criteria, reviewer, continuation |
+
+Comprobación: lectura de cada archivo y `grep -w` de los nombres de campo.
+
+**Comprobado:** las tres asignaciones completas son de la segunda ola (creada
+la plantilla). La primera ola se lanzó (05:37–05:56) antes de la plantilla
+(`387782a`, 06:47), pero el §76 de la instrucción rige desde el inicio. El
+texto del encargo de esas actividades no está en el repositorio, de modo que
+`acceptance_criteria` y `reviewer` no son recuperables por otra sesión.
+
+**Corrección propuesta:** completar en cada carpeta un `assignment.md` con los
+campos que faltan, marcando «reconstruido a posteriori» y la fuente; o
+declarar en RUN-1.4.3 que esos campos no son recuperables.
+
+### AC-04 — Persistencia progresiva parcial: periodos largos sin commit y commits en ráfaga al final (Media)
+
+**Evidencia** (`git reflog show ws/<rama>`, hora UTC de creación; `git log
+--format='%h %ad'` de la rama):
+
+| Rama | Creada | Primer commit | Sin commit | Patrón |
+|---|---|---|---|---|
+| `thyrox-evaluation` | 05:38:06 | 05:45:00 | 6 min 54 s | 5 commits repartidos hasta 06:21 |
+| `agent-roles-and-skills` | 05:38:07 | 05:42:50 | 4 min 43 s | 9 commits repartidos hasta 06:35 |
+| `knowledge-recovery` | 05:37:22 | 06:04:32 | 27 min 10 s | 23 commits entre 06:04:32 y 06:05:17; 4 más hasta 06:44 |
+| `semantic-document-identity` | 05:37:45 | 05:53:52 | 16 min 7 s | 7 commits hasta 06:31 |
+| `domain-and-requirements-independence` | 05:56:28 | 06:15:19 | 18 min 51 s | 4 commits hasta 06:50 |
+| `stakeholder-reconciliation` | 05:56:09 | 06:14:33 | 18 min 24 s | 7 commits hasta 06:51 |
+| `methodological-reconciliation` | 05:56:09 | 06:01:24 | 5 min 15 s | 10 commits hasta 06:54 |
+| `architecture-revalidation` | 07:00:18 | 07:04:42 | 4 min 24 s | 9 commits hasta 07:32 |
+| `cross-authority-reconciliation` | 07:00:48 | 07:19:53 | 19 min 5 s | 21 commits entre 07:19:53 y 07:20:21; 1 a las 07:29 |
+| `knowledge-recovery-second-pass` | 07:00:22 | 07:27:36 | 27 min 14 s | 5 commits entre 07:27:36 y 07:28:08; 2 más hasta 07:41 |
+
+**Comprobado:** todas las ramas tienen commits intermedios (ninguna es un único
+commit final). En tres ramas (`knowledge-recovery`, `cross-authority-reconciliation`,
+`knowledge-recovery-second-pass`) el trabajo se versionó tras 19–27 minutos y
+en ráfagas de 21–23 commits en menos de un minuto: si la sesión se hubiera
+interrumpido antes, nada habría quedado en Git. La Skill
+`findings-preservation` exige «un commit por hito»
+(`.agents/skills/findings-preservation/SKILL.md`, «Evidencia»).
+
+**Inferencia:** las ráfagas indican commits preparados al final y partidos por
+responsabilidad, no persistencia por hito durante el trabajo; no puede
+descartarse que hubiera archivos escritos y no versionados en los *worktrees*
+(no verificable desde Git).
+
+**Observación fuera de la configuración auditada:** `ws/continuity-and-metrics`
+fue creada a las 07:41:10 y a las 08:08 seguía sin ningún commit
+(`git reflog show ws/continuity-and-metrics`).
+
+**Corrección propuesta:** que la coordinación compruebe en cada entrega el
+intervalo creación→primer commit y exija un commit de apertura con la
+asignación y la frontera inicial (como hicieron `agent-roles-and-skills` y
+`architecture-revalidation`).
+
+### AC-05 — Reescritura de historia en la línea de integración, una de ellas no declarada (Media)
+
+**Evidencia** (`git reflog show process/agent-development-reconciliation`):
+
+- `614e13c` (05:34:12) → `b76c634` (05:35:51) «commit (amend)»;
+  `git diff --stat 614e13c b76c634`: solo
+  `doc/engineering/document-disposition.rst` (vista regenerada). El commit
+  original dejaba la vista desactualizada y la enmienda lo ocultó. No figura en
+  las incidencias de RUN-1.4.3.
+- `e3d9b90` (06:53:45) → `7368367` (06:57:02) «commit (amend)»: declarada como
+  INC2.
+- Regla: «Prohibido: … reescribir historia» (`.agents/context/common.md:75-76`;
+  ya en `b76c634`, línea 65). La regla no exceptúa commits no publicados.
+
+**Comprobado:** ambos objetos originales existen solo como objetos inalcanzables
+(`git cat-file -t` = `commit`; ninguna rama los contiene), expuestos a
+`git gc`.
+
+**Corrección propuesta:** registrar la enmienda de `614e13c` como incidencia;
+preservar la evidencia de ambos objetos (diferencia y contenido relevante) en
+`.agents/workspace/integration-consistency/` antes de que se poden; decidir si
+la regla admite enmiendas locales no publicadas y escribirlo.
