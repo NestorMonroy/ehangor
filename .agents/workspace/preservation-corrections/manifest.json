@@ -69,7 +69,7 @@
       "kind": "script",
       "disposition": "PENDING_INTEGRATION",
       "authority": "doc/project-management/execution-register.rst",
-      "sha256": "686afc811c2fa5e5309079c61b3ef5f81335dbd51c1cf7706130e0b511e489b1"
+      "sha256": "44174c2cf16ba6d3dc6b668a80be28826d16b7d1503b5bb81a0a9aefe8b55ebf"
     },
     {
       "path": "scripts/untracked_rows.py",

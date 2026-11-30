@@ -163,8 +163,8 @@
     {
       "origin": "/tmp/exp142/inventory/licenses.rst",
       "disposition": "INTEGRATED",
-      "destination": "doc/knowledge-base/research/inference-qualification-analysis.rst",
-      "justification": "149/156 líneas presentes literalmente; 7 no encontradas literalmente",
+      "destination": "doc/knowledge-base/research/reference-inventory.rst",
+      "justification": "149/156 líneas presentes literalmente; 7 no encontradas literalmente; destino corregido por preservation-corrections (AP-08): 149/156 en reference-inventory.rst, 25/156 en inference-qualification-analysis.rst (478bb1d, contained.py)",
       "verification": "Ejecutado (contención de líneas)",
       "sha256": "5fc978e12fdac63836d6e612326bc1e594a225d1340a938a364c9e544375460a",
       "size_bytes": 9754

@@ -50,7 +50,7 @@
   "artifacts": [
     {
       "path": "inventory.tsv",
-      "sha256": "e5a435f88a6e1d8124e182653cd87e406988d2d950140b0b8a6b13bd55f0d815",
+      "sha256": "c6b84f3622ea4a99f0022acf1ddf7b107e9c3b7a9cfbfd9c4e0abe8e8538f40c",
       "kind": "result",
       "disposition": "PRESERVED_AS_EVIDENCE",
       "note": "sha256 actualizado por workspace-integrity: c250cf2 cambió el archivo sin actualizar el manifiesto (antes 9366fef22be28267f4ae1b848a9bdb4e841f3ff3520a621e8d3639392684c922)"
@@ -63,7 +63,7 @@
     },
     {
       "path": "second-pass-classification.tsv",
-      "sha256": "2b4ebc92f5cad59957a8806b23b0bced0bf22379679bbb3938b3235a1950c56e",
+      "sha256": "8a6a1c8340f1404e83d1b0d38ea49b46319f6644474ad5029ed800384239f012",
       "kind": "result",
       "disposition": "PRESERVED_AS_EVIDENCE"
     },

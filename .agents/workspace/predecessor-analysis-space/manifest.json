@@ -523,6 +523,18 @@
       "verification": "NO_REGISTERED_HASH",
       "disposition": "PRESERVED_AS_EVIDENCE",
       "recovered_by": "second-pass"
+    },
+    {
+      "path": "snapshot/sandbox/commit-messages/t23-progress.txt",
+      "sha256": "4d5b2294a86f06c2a85826a905b9981f969c4d75f430900067c5a4856b54b209",
+      "role": "result",
+      "origin": "/tmp/yt-dlp-gui-clone/sandbox/commit-messages/t23-progress.txt",
+      "registered_in": [],
+      "verification": "NO_REGISTERED_HASH",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "recovered_by": "preservation-corrections (AP-07)",
+      "note": "Borrador de mensaje de commit cuyo asunto no está en la historia del predecesor; bd5d02a contiene el cambio pero no su motivo",
+      "size_bytes": 301
     }
   ],
   "not_preserved": [
