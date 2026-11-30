@@ -77,7 +77,50 @@ para autoridades del coordinador, en `findings/proposals.md`.
   extensión a manifiestos anidados, REJECTED (no son manifiestos de
   actividad).
 
+## AP-02 — guiones de la primera pasada y descarte por nombre
+
+- **Premisa comprobada, con una corrección.** Los guiones de
+  `/tmp/recovery-tools/` (fechas 05:37–06:44; commits `478bb1d` 06:11 y
+  `5ef1741` 06:44) son de la primera pasada. Los tres de `/tmp/kr2-work/`
+  (`build_inventory.py`, `materialize.py`, `update_activities.py`, 07:23–07:28)
+  son de la **segunda** pasada (`c093e1a`, 07:32), no de la primera.
+  `build_inventory.py` coincide con `scripts/replace_deferred_rows.py` de
+  `c093e1a` salvo espacios y el nombre en «Uso» (diff sin espacios: 1 línea);
+  `materialize.py` y `update_activities.py` no tenían copia. Ninguno de los 11
+  estaba en Git (`git cat-file -e` sobre `git hash-object`: ausente en la
+  base). `/tmp/kr2-work/final/*.py` son idénticos (SHA-256) a los guiones de
+  `c093e1a`. Ejecutado.
+- **Cambio.** Copias con `cp -p` (SHA-256 iguales al origen) en
+  `recovery-inventory/scripts/first-pass/` (8 `.py` y `tmpdirs.tsv`, entrada de
+  `classify_tmp.py`) y `scripts/second-pass/` (3 `.py`); 12 artefactos en el
+  manifiesto con `origin` y nota; README (tabla de contenido y limitación
+  «Descarte por nombre»); limitación en el manifiesto. `ruff check` sobre las
+  copias: 368 errores; no se reformatean (§19.4) y `.agents/workspace` está
+  excluido de los gates.
+- **Descarte por nombre.** `classify_tmp.py:4-7,18-26` decide por nombre y
+  remoto. Recuento en `inventory.tsv`: 158 «Temporal del sistema o de
+  herramientas» + 63 «Construcción o salida generada, reconstruible» = 221
+  (cifra de la auditoría confirmada); además 32 «Entorno virtual» y 4
+  «Material de terceros» por la misma regla.
+- **Evaluación por muestra (Ejecutado).** Población: 217 de los 221
+  directorios que aún existen, sin `claude-0` ni `claude-tool-results`
+  (conversaciones, §21). 30 elegidos con `shuf --random-source` sobre
+  `openssl enc -aes-256-ctr -pass pass:PC143AP02` (semilla propia). 3235
+  archivos; 225 de tipo propio (fuera de `.doctrees`, `_static`, `.git`,
+  `__pycache__`, < 2 MB). `git hash-object` + `git cat-file -e`: 217 en el
+  almacén de objetos de ehangor; 8 no: `tmp55liz6k9` y `tmp05ynay9c`
+  (`kept.md`, `moved.md`, `sample_baseline.txt`), `tmpwa3rheux/11.json`
+  («Tarjeta nueva de thyrox»): cadenas localizadas en
+  `/tmp/thyrox-pcr/tests/verify/test_check_baseline_paths.py` y
+  `tests/task/test_board_ordinal_identity.py` (accesorios de pruebas de un
+  tercero); `tmp.B7PSORmZVl/.../uc-01-enqueue.md` y
+  `tmpv0ozuh_7/.../business-rules.md` (marcador `rules:start` duplicado;
+  accesorio de prueba: **inferencia**, ya señalada por la auditoría). Resultado
+  por archivo: `results/name-classification-sample.tsv`. Ningún contenido
+  propio perdido en la muestra; no se extrapola como garantía.
+- **Disposición:** CORRECTED.
+
 ## Frontera
 
-- Hecho: AP-01, AP-03.
-- Pendiente: AP-02, AP-04 a AP-11, P4, P7–P10, verificaciones finales.
+- Hecho: AP-01, AP-02, AP-03.
+- Pendiente: AP-04 a AP-11, P4, P7–P10, verificaciones finales.

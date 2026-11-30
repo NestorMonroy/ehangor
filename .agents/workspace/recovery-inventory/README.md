@@ -15,6 +15,8 @@ operativas; la coordinación integra.
 | `scripts/verify_preserved.py` | Verificador: recalcula el SHA-256 de cada artefacto de los manifiestos y comprueba que sigue registrado en la evidencia que cita; sale con 1 si algo no coincide |
 | `scripts/compare_fts.py` | Comparación de una nueva ejecución de `fts_segments.py` con la matriz publicada |
 | `scripts/scan_deferred.py`, `build_corpus.py`, `contained_lines.py`, `classify_deferred.py`, `replace_deferred_rows.py` | Segunda pasada: escaneo por archivo (SHA-256 y blob Git), corpus de las historias, contención de líneas, clasificación por reglas (falla si un archivo queda sin regla) y sustitución de las filas diferidas |
+| `scripts/first-pass/` | Copias ejecutadas, sin reformatear, de los guiones de la primera pasada (`/tmp/recovery-tools`): `classify_tmp.py` (disposición de directorios por nombre), `build.py`, `meta.py`, `registered.py`, `ids_integrated.py`, `contained.py` y las versiones previas de `compare_fts.py` y `verify_preserved.py`; `tmpdirs.tsv` es la entrada de `classify_tmp.py`. Añadidas por `preservation-corrections` (AP-02); no pasan `ruff` (excluido de los gates) |
+| `scripts/second-pass/` | Copias ejecutadas de `materialize.py`, `update_activities.py` y `build_inventory.py` (nombre ejecutado de `replace_deferred_rows.py`) de `/tmp/kr2-work` (AP-02) |
 | `second-pass-classification.tsv` | Disposición archivo por archivo de la población propia de los directorios diferidos (1780 archivos) |
 | `findings/knowledge-recovery.md` | Hallazgos de la primera pasada, incidencias y propuestas para la coordinación |
 | `findings/knowledge-recovery-second-pass.md` | Hallazgos de la segunda pasada, comprobaciones discriminantes y propuestas |
@@ -111,7 +113,7 @@ regenerado salvo la redacción posterior de `stability_note` (`mux.py`);
 |---|---|---|---|---|---|
 | Registro de una ejecución anterior de la multiplexación (e2.mkv `43f19fc4…`) | `multilingual-muxing` | `stability_note` del JSON publicado; registro de la ejecución retenida | Todo lo publicado; la ejecución retenida está completa | Comparar aquella ejecución concreta | No procede: una nueva ejecución es otra ejecución, no aquella |
 | Procedimiento de fusión de `raw-campaign.json` y `raw-extra.json` | `asr-cpu-comparison` | `raw-merged.json` conservado; 24/24 combinaciones iguales a sus entradas | Completo (el resultado de la fusión) | Ninguna para regenerar la evidencia | Podría escribirse una fusión nueva; sería una reconstrucción, no el original, y no se ha generado |
-| Órdenes de compilación del anfitrión de SmolChat | `smolchat-android-research` | Registros de ejecución conservados; procedimiento descrito en la autoridad | Resultados y procedimiento descriptivo | La orden exacta | Reconstruible desde el CMakeLists del sujeto en su revisión; sería reconstrucción |
+| Órdenes de compilación del anfitrión de SmolChat — **recuperadas** después (AP-01, `preservation-corrections`): `inventory.tsv:509` es ahora `PRESERVED_AS_EVIDENCE` | `smolchat-android-research` | `results/host-build/` (`CMakeCache.txt`, `build.ninja`, registros) | Variables de configuración y órdenes por objeto | Solo la orden literal de `cmake`, reconstruida en el README de la actividad | — |
 | `/tmp/tmp2rqu2c3t/populations.json` | `documentation-root-migration` | `documentation-move-checks.json` publicado | Los datos publicados | El archivo temporal intermedio | No procede |
 | `/tmp/site` | `documentation-format-migration` | `technical-literals.json` publicado | Las mediciones publicadas | El sitio medido | Construcción reconstruible desde la fuente de los commits citados; sería una nueva construcción |
 
@@ -144,3 +146,24 @@ Sin veredicto absoluto: la evidencia es parcial. Estado tras la segunda pasada.
   equivalencia semántica; las reglas por directorio se escribieron tras
   inspección y su criterio queda en `classify_deferred.py`.
 - Las copias de fichas, páginas y README de terceros no se conservan.
+- **Descarte por nombre (primera pasada).** `scripts/first-pass/classify_tmp.py`
+  (líneas 4–7 y 18–26) dio disposición a los directorios de `/tmp` no tratados
+  por actividad según su **nombre** y su remoto Git, sin examinar el
+  contenido. 221 filas de directorio de `inventory.tsv` llevan las dos
+  justificaciones genéricas que produce por nombre: «Temporal del sistema o
+  de herramientas» (158) y «Construcción o salida generada, reconstruible»
+  (63); otras 32 «Entorno virtual reconstruible» y 4 «Material de terceros»
+  salen de la misma regla. Comprobación por muestra (`preservation-corrections`,
+  AP-02): 30 de los 217 directorios aún existentes (excluidos `claude-0` y
+  `claude-tool-results`, conversaciones), elegidos con semilla fija; de sus
+  3235 archivos, 225 de tipo propio (`.py`, `.rst`, `.md`, `.json`, `.tsv`,
+  `.txt`, `.log`…); 217 son blobs del repositorio y 8 no: 6 accesorios de
+  pruebas de Thyrox (cadenas localizadas en `/tmp/thyrox-pcr/tests/`) y 2
+  variantes Markdown de `uc-01-enqueue` y `business-rules` en árboles de
+  prueba (accesorios: **inferencia**). Ningún contenido propio perdido en la
+  muestra; el método sigue sin garantizarlo para el resto. Detalle:
+  `preservation-corrections/results/name-classification-sample.tsv`.
+- Correcciones posteriores a la segunda pasada (AP-01, AP-02, AP-04, AP-05,
+  AP-07, AP-08, AP-09): `preservation-corrections/findings/dispositions.md`.
+  Las cifras de «Cifras» y «Segunda pasada» son las de la segunda pasada y no
+  se reescriben.

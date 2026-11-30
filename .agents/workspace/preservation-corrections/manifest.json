@@ -26,7 +26,7 @@
     ]
   },
   "reproduction": [
-    "Releer findings/preservation-corrections.md; cada sección cita las órdenes y rutas comprobadas"
+    "findings/preservation-corrections.md"
   ],
   "limitations": [
     "Las comprobaciones sobre /tmp valen para el estado del 2026-11-30; los directorios de /tmp pueden desaparecer"
@@ -45,7 +45,14 @@
       "kind": "finding",
       "disposition": "PENDING_INTEGRATION",
       "authority": "doc/project-management/execution-register.rst",
-      "sha256": "af800219cb63f7239ab83e9a8d1c33f85cf342215fc133257db11e418fe99adf"
+      "sha256": "fd59a80f56ff868c5b5f0da7bef919122db3edc06439e7aa097111382ef06bcb"
+    },
+    {
+      "path": "results/name-classification-sample.tsv",
+      "kind": "result",
+      "disposition": "PENDING_INTEGRATION",
+      "authority": "doc/project-management/execution-register.rst",
+      "sha256": "680db2cc7609f0daabac20ecf69a6677935c64d8896a5a7b516ae0b057eb511f"
     }
   ],
   "recovery": [
