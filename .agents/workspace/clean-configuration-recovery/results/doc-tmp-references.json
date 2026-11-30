@@ -1,0 +1,1325 @@
+{
+ "criterion": "léxico por línea; ver docstring del guion",
+ "lines_by_class": {
+  "unresolved": 223,
+  "preserved_location": 19,
+  "upstream_url": 21,
+  "revision_identity": 47,
+  "disposable_declared": 2,
+  "environment_record": 102
+ },
+ "per_file": {
+  "doc/analysis/domain-model.rst": {
+   "unresolved": 2
+  },
+  "doc/engineering/document-disposition.csv": {
+   "unresolved": 4
+  },
+  "doc/engineering/document-disposition.rst": {
+   "unresolved": 4
+  },
+  "doc/engineering/mechanism-inventory.rst": {
+   "unresolved": 2
+  },
+  "doc/knowledge-base/methodology/external-research.rst": {
+   "unresolved": 1
+  },
+  "doc/knowledge-base/research/inference-qualification-analysis.rst": {
+   "preserved_location": 3,
+   "unresolved": 5,
+   "upstream_url": 4
+  },
+  "doc/knowledge-base/research/linked-device-execution-analysis.rst": {
+   "preserved_location": 1
+  },
+  "doc/knowledge-base/research/local-ai-applications-analysis.rst": {
+   "unresolved": 3
+  },
+  "doc/knowledge-base/research/model-residency-and-memory-analysis.rst": {
+   "revision_identity": 2
+  },
+  "doc/knowledge-base/research/multimedia-playback-analysis.rst": {
+   "revision_identity": 12,
+   "preserved_location": 2
+  },
+  "doc/knowledge-base/research/multiplatform-organization-analysis.rst": {
+   "revision_identity": 2,
+   "upstream_url": 6,
+   "unresolved": 3
+  },
+  "doc/knowledge-base/research/off-grid-ai-analysis.rst": {
+   "revision_identity": 1,
+   "unresolved": 2
+  },
+  "doc/knowledge-base/research/on-device-inference-analysis.rst": {
+   "revision_identity": 1,
+   "upstream_url": 11
+  },
+  "doc/knowledge-base/research/reference-inventory.rst": {
+   "unresolved": 105,
+   "revision_identity": 13
+  },
+  "doc/knowledge-base/research/search-and-retrieval-analysis.rst": {
+   "revision_identity": 1,
+   "preserved_location": 5
+  },
+  "doc/knowledge-base/research/smolchat-android-analysis.rst": {
+   "unresolved": 3,
+   "revision_identity": 2,
+   "preserved_location": 3
+  },
+  "doc/knowledge-base/research/speech-processing-analysis.rst": {
+   "preserved_location": 3,
+   "revision_identity": 8,
+   "disposable_declared": 1
+  },
+  "doc/knowledge-base/research/thyrox-analysis.rst": {
+   "revision_identity": 1,
+   "unresolved": 5
+  },
+  "doc/knowledge-base/research/voiceblueprintpro-analysis.rst": {
+   "unresolved": 2
+  },
+  "doc/project-management/compliance-matrix.rst": {
+   "unresolved": 13,
+   "revision_identity": 1
+  },
+  "doc/project-management/execution-register.rst": {
+   "unresolved": 1,
+   "revision_identity": 2,
+   "preserved_location": 1
+  },
+  "doc/project-management/pre-acceptance-audit.rst": {
+   "unresolved": 1
+  },
+  "doc/quality/experiments/asr-cpu-comparison.json": {
+   "unresolved": 7
+  },
+  "doc/quality/experiments/closure-1-1-1-checks.json": {
+   "environment_record": 1
+  },
+  "doc/quality/experiments/closure-1-1-1-clean-clone.json": {
+   "unresolved": 1
+  },
+  "doc/quality/experiments/closure-1-2-0-checks.json": {
+   "environment_record": 5,
+   "unresolved": 1
+  },
+  "doc/quality/experiments/closure-1-2-0-clean-clone.json": {
+   "environment_record": 3,
+   "unresolved": 3
+  },
+  "doc/quality/experiments/closure-1-2-1-checks.json": {
+   "environment_record": 8,
+   "unresolved": 1
+  },
+  "doc/quality/experiments/closure-1-2-1-clean-clone.json": {
+   "environment_record": 3,
+   "unresolved": 6
+  },
+  "doc/quality/experiments/closure-1-3-0-checks.json": {
+   "environment_record": 9,
+   "unresolved": 1
+  },
+  "doc/quality/experiments/closure-1-3-0-clean-clone.json": {
+   "environment_record": 9,
+   "unresolved": 1
+  },
+  "doc/quality/experiments/closure-1-4-0-checks.json": {
+   "environment_record": 9,
+   "unresolved": 1
+  },
+  "doc/quality/experiments/closure-1-4-0-clean-clone.json": {
+   "environment_record": 9,
+   "unresolved": 1
+  },
+  "doc/quality/experiments/closure-1-4-1-checks.json": {
+   "environment_record": 9,
+   "unresolved": 1
+  },
+  "doc/quality/experiments/closure-1-4-1-clean-clone.json": {
+   "environment_record": 9,
+   "unresolved": 1
+  },
+  "doc/quality/experiments/closure-1-4-2-checks.json": {
+   "environment_record": 9,
+   "unresolved": 1
+  },
+  "doc/quality/experiments/closure-1-4-2-clean-clone.json": {
+   "environment_record": 9,
+   "unresolved": 1
+  },
+  "doc/quality/experiments/documentation-baseline.json": {
+   "unresolved": 1
+  },
+  "doc/quality/experiments/documentation-move-checks.json": {
+   "environment_record": 9,
+   "unresolved": 1
+  },
+  "doc/quality/experiments/internal-links.json": {
+   "unresolved": 1
+  },
+  "doc/quality/experiments/model2vec-batch-order.json": {
+   "unresolved": 2
+  },
+  "doc/quality/experiments/multilingual-muxing-experiment.json": {
+   "unresolved": 4
+  },
+  "doc/quality/experiments/predecessor-inventory-conversion.json": {
+   "unresolved": 3
+  },
+  "doc/quality/experiments/qwen3-asr-cpu-transcription.json": {
+   "unresolved": 11
+  },
+  "doc/quality/experiments/rst-conversion-accepted-differences.json": {
+   "unresolved": 1
+  },
+  "doc/quality/experiments/rst-conversion-comparison.json": {
+   "unresolved": 1
+  },
+  "doc/quality/experiments/t33-linux-results.json": {
+   "environment_record": 1
+  },
+  "doc/quality/experiments/technical-literals.json": {
+   "unresolved": 2
+  },
+  "doc/quality/experiments/transcript-full-text-search.json": {
+   "unresolved": 4,
+   "disposable_declared": 1
+  },
+  "doc/quality/experiments/whisper-cpp-cpu-transcription.json": {
+   "unresolved": 2,
+   "revision_identity": 1
+  },
+  "doc/quality/verification-model.rst": {
+   "unresolved": 1,
+   "preserved_location": 1
+  },
+  "doc/requirements/requirements-analysis.rst": {
+   "unresolved": 4
+  },
+  "doc/requirements/requirements-classification.rst": {
+   "unresolved": 1
+  },
+  "doc/standards/requirements-and-modeling.rst": {
+   "unresolved": 1
+  }
+ },
+ "unresolved": [
+  {
+   "file": "doc/analysis/domain-model.rst",
+   "line": 17,
+   "text": "**Técnica.** Modelado de conceptos (BABOK v3, 10.11, ``/tmp/babok/babok.txt`` l. 11775–11850): el modelo organiza el vocabulario del negocio con definiciones independientes del diseño y libres de sesg"
+  },
+  {
+   "file": "doc/analysis/domain-model.rst",
+   "line": 21,
+   "text": "- **GRAPPLE, análisis del dominio** (*UML en 24 horas*, hora 15, ``/tmp/uml24-src/uml24.txt`` l. 7953–7970): se adopta que el análisis «trata de conceptos, no del sistema». **No** se adopta la regla d"
+  },
+  {
+   "file": "doc/engineering/document-disposition.csv",
+   "line": 119,
+   "text": "knowledge-base/research/local-ai-applications-analysis.rst,\"Identificar, verificar y evaluar las aplicaciones de inteligencia artificial local de referencia, sus estrategias de integración y ejecución"
+  },
+  {
+   "file": "doc/engineering/document-disposition.csv",
+   "line": 295,
+   "text": "knowledge-base/research/search-and-retrieval-analysis.rst,\"Conocimiento investigado sobre búsqueda textual, búsqueda semántica, recuperación de fragmentos y RAG en las referencias, ciclo de vida de em"
+  },
+  {
+   "file": "doc/engineering/document-disposition.csv",
+   "line": 296,
+   "text": "knowledge-base/research/model-artifact-acquisition-analysis.rst,\"Conocimiento investigado sobre la adquisición de modelos y artefactos de ejecución en las referencias (descargas de OGAM y su evolución"
+  },
+  {
+   "file": "doc/engineering/document-disposition.csv",
+   "line": 300,
+   "text": "knowledge-base/research/linked-device-execution-analysis.rst,\"Conocimiento investigado sobre la ejecución y el aprovechamiento de resultados entre dispositivos del Usuario: Personal Mesh de Off Grid A"
+  },
+  {
+   "file": "doc/engineering/document-disposition.rst",
+   "line": 2242,
+   "text": "- Código de OGAM en repositorios privados no inspeccionables (pro, shared); referencias externas en ``/tmp/ref141`` no persistentes: la evidencia queda en rutas, líneas y commits"
+  },
+  {
+   "file": "doc/engineering/document-disposition.rst",
+   "line": 2256,
+   "text": "- Referencias externas en ``/tmp/ref141`` no persistentes: la evidencia queda en rutas, líneas y commits"
+  },
+  {
+   "file": "doc/engineering/document-disposition.rst",
+   "line": 2270,
+   "text": "- Referencias externas en ``/tmp/ref141`` y ``/tmp/ref142`` no persistentes: la evidencia queda en rutas, líneas y commits; submódulo ``pro`` y paquetes ``@offgrid/*`` no disponibles"
+  },
+  {
+   "file": "doc/engineering/document-disposition.rst",
+   "line": 2368,
+   "text": "- Referencias externas en ``/tmp/ref141`` y ``/tmp/ref142`` y evidencias en ``/tmp/exp142/retrieval`` no persistentes: la evidencia queda en rutas, líneas, commits y SHA-256"
+  },
+  {
+   "file": "doc/engineering/mechanism-inventory.rst",
+   "line": 1837,
+   "text": "- Ejecutado el 2026-11-28 contra ``/tmp/queued-media-downloader`` (solo lectura) con ``--output`` en ``/tmp``: termina con 0, pero 13 archivos quedan sin destino y la salida difiere en 107 líneas del "
+  },
+  {
+   "file": "doc/engineering/mechanism-inventory.rst",
+   "line": 1853,
+   "text": "Copia de ``docs/``, ``tools/``, ``README.md``, ``LICENSE`` y ``third_party/ffmpeg/SOURCE.md`` en ``/tmp/pilot130/repo``; correcciones de origen propuestas aplicadas a la copia; conversión de las 178 f"
+  },
+  {
+   "file": "doc/knowledge-base/methodology/external-research.rst",
+   "line": 537,
+   "text": "- Búsqueda en el mecanismo y sus pruebas de nombres y rutas de las referencias (por ejemplo, ``git grep -n -i -e thyrox -e kaupamex -e /tmp/ -- <mecanismo> <pruebas>``): solo se admiten las menciones "
+  },
+  {
+   "file": "doc/knowledge-base/research/inference-qualification-analysis.rst",
+   "line": 31,
+   "text": "**Repositorios** (adquiridos el 2026-11-29 en ``/tmp/ref141/``, solo lectura):"
+  },
+  {
+   "file": "doc/knowledge-base/research/inference-qualification-analysis.rst",
+   "line": 78,
+   "text": "**Restricción de adquisición (OC):** el clon ``/tmp/ref141/whisper.cpp`` del agente de inferencia, en el mismo commit, tiene un *sparse checkout* sin ``src/`` ni ``ggml/``; ``cmake`` falla con ``insta"
+  },
+  {
+   "file": "doc/knowledge-base/research/inference-qualification-analysis.rst",
+   "line": 1143,
+   "text": "Contraste de :download:`whisper-cpp-cpu-transcription.json </quality/experiments/whisper-cpp-cpu-transcription.json>` con las dieciséis dimensiones (EA). «Registrada» significa que el JSON permite rec"
+  },
+  {
+   "file": "doc/knowledge-base/research/inference-qualification-analysis.rst",
+   "line": 1278,
+   "text": "- **En este entorno (EA):** se puede repetir. El binario, los dos modelos, las diez partes y el flujo concatenado conservados en ``/tmp/ref141/qual-exp`` tienen los SHA-256 registrados (comprobado el "
+  },
+  {
+   "file": "doc/knowledge-base/research/inference-qualification-analysis.rst",
+   "line": 1432,
+   "text": "Amplía el §8. Fichas consultadas el 2026-11-29 hacia las 20:55 UTC (README de la ficha en Hugging Face, API ``/api/datasets/<id>`` para la revisión, la licencia y el acceso, y páginas oficiales con ``"
+  },
+  {
+   "file": "doc/knowledge-base/research/local-ai-applications-analysis.rst",
+   "line": 9,
+   "text": ":Fuentes: 19 repositorios públicos clonados en ``/tmp/ref141/`` (§2), ``mybigday/llama.rn`` como dependencia de PocketPal AI, el clon de MLC LLM adquirido para la investigación de inferencia, los catá"
+  },
+  {
+   "file": "doc/knowledge-base/research/local-ai-applications-analysis.rst",
+   "line": 58,
+   "text": "**Adquisición.** El 2026-11-29, en ``/tmp/ref141/<nombre>``, con ``git clone --depth 1 --filter=blob:limit=5m`` (MNN con ``--filter=blob:none --sparse`` sobre ``apps``, ``docs``, ``transformers/llm``,"
+  },
+  {
+   "file": "doc/knowledge-base/research/local-ai-applications-analysis.rst",
+   "line": 1251,
+   "text": "- MIT (``/tmp/ref141/llama.cpp`` y ``whisper.cpp``)"
+  },
+  {
+   "file": "doc/knowledge-base/research/multiplatform-organization-analysis.rst",
+   "line": 64,
+   "text": "- ``/tmp/vlc-android`` y ``/tmp/libvlcsharp``"
+  },
+  {
+   "file": "doc/knowledge-base/research/multiplatform-organization-analysis.rst",
+   "line": 69,
+   "text": "- ``/tmp/ref141/vlc`` y ``/tmp/ref141/vlc-ios``, adquiridos por otro agente de esta ejecución"
+  },
+  {
+   "file": "doc/knowledge-base/research/multiplatform-organization-analysis.rst",
+   "line": 74,
+   "text": "- ``/tmp/ref141/{pocketpal-ai,google-ai-edge-gallery,MNN,open-edge-ai-core-app}``, adquiridos por otros agentes (no se clonaron aquí)"
+  },
+  {
+   "file": "doc/knowledge-base/research/off-grid-ai-analysis.rst",
+   "line": 29,
+   "text": "- ``/tmp/ref141/OGAM`` (1.4.1; no se reclonó, §13)"
+  },
+  {
+   "file": "doc/knowledge-base/research/off-grid-ai-analysis.rst",
+   "line": 30,
+   "text": "- ``/tmp/ref142/ogam-desktop`` (``git clone --depth 1``, 2026-11-29)"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 122,
+   "text": "- ``587f0d0``, historial completo (``/tmp/ref-new/VidBee`` es un duplicado superficial)"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 288,
+   "text": "- RUP (sin texto fuente); ONNX Runtime (clon fallido); ``sandbox/ffmpeg-release-9.0`` (repositorio sin commits). Hasta la 1.4.3 figuraba aquí también la revisión ``5bc5c6b`` de Thyrox «sin clon»; está"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 296,
+   "text": "Comprobado el 2026-11-29. Las copias de la 1.4.1 (``/tmp/ref141``, ``/tmp/VoiceBlueprintPro``, ``/tmp/Electron-Cash``, ``/tmp/libvlcsharp``, ``/tmp/vlc-android`` y las demás de la tabla anterior) sigu"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 302,
+   "text": "* - Copia en ``/tmp/ref142``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 320,
+   "text": "- Es la revisión que fija SmolChat-Android; ``/tmp/ref141/llama.cpp`` está en ``918fe46`` y sin blobs (``blob:none``)"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 343,
+   "text": "Otras adquisiciones sin clon: CLIP-Android, Segment-Anything-Android y Depth-Anything-Android se identificaron con ``git ls-remote`` y su ``README.md`` y ``LICENSE`` leídos en el commit fijado (§91, s"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 386,
+   "text": "- ``/tmp/queued-media-downloader``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 394,
+   "text": "- ``/tmp/kaupamex-docs``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 402,
+   "text": "- ``/tmp/thyrox``. Copias sin Git de ``src/`` y ``tests/``: ``/tmp/thyrox-dev`` y ``/tmp/thyrox-pcr`` (comprobadas por contenido el 2026-11-30: extracciones exactas de ``src/`` y ``tests/`` de ``59dfd"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 410,
+   "text": "- ``/tmp/sphinx``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 442,
+   "text": "- ``/tmp/yt-dlp-gui-clone/reference/{clean-code-guidelines,naming-principles}``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 450,
+   "text": "- ``/tmp/kaupamex-docs/source/base-cognitiva/cosmic/``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 482,
+   "text": "- ``/tmp/yt-dlp-gui-clone`` (``doc/``, ``reference/``, ``scripts/``, ``sandbox/``, ``upstream/``); ``sandbox/ffmpeg-release-9.0`` es un repositorio vacío (sin commits)"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 623,
+   "text": "- ``/tmp/VoiceBlueprintPro``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 631,
+   "text": "- ``/tmp/VoiceStudio``. Documentos borrados copiados en ``/tmp/ref-history/VoiceStudio`` (borrados en ``8ca40db62``)"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 655,
+   "text": "- ``/tmp/ref141/vlc``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 663,
+   "text": "- ``/tmp/vlc-android``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 671,
+   "text": "- ``/tmp/ref141/vlc-ios``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 687,
+   "text": "- ``/tmp/ref141/mpv``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 695,
+   "text": "- ``/tmp/ref141/xbmc``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 703,
+   "text": "- ``/tmp/ref141/jellyfin``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 711,
+   "text": "- ``/tmp/ref141/opal-mediaplayer``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 719,
+   "text": "- ``/tmp/Seal``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 727,
+   "text": "- ``/tmp/VidBee``. ``/tmp/ref-new/VidBee`` duplicado superficial del mismo commit; ``/tmp/VidBee-d483045`` copia de ``apps/{cli,docs,extension}`` en ``d483045``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 735,
+   "text": "- ``/tmp/Ghost-Downloader-3``. Documentos borrados copiados en ``/tmp/ref-history/GD3`` (``ce36b5de^``, ``9c176477^``)"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 743,
+   "text": "- ``/tmp/YTDownload-2026``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 751,
+   "text": "- ``/tmp/gt-ref/NewPipe``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 759,
+   "text": "- ``/tmp/gt-ref/NewPipeExtractor``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 767,
+   "text": "- ``/tmp/ref-new/ytdlnis``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 775,
+   "text": "- ``/tmp/ref-new/Parabolic``. Páginas de ayuda borradas copiadas en ``/tmp/ref-history/Parabolic-docs`` (``7cbeb47b^``)"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 783,
+   "text": "- ``/tmp/ref-new/youtube-dl-gui``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 791,
+   "text": "- ``/tmp/ref-new/YoutubeDL``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 799,
+   "text": "- ``/tmp/yt-dlp-gui-clone/upstream/source/yt-dlp-gui-kannagi``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1036,
+   "text": "- ``/tmp/ref141/pocketpal-ai``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1044,
+   "text": "- ``/tmp/ref141/llama.rn``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1052,
+   "text": "- ``/tmp/ref141/google-ai-edge-gallery``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1068,
+   "text": "- ``/tmp/ref141/OGAM``; historial de commits sin árboles ni contenidos en ``/tmp/ref142/ogam-history`` (*bare*, ``--filter=tree:0``, 7488 commits; 1.4.2)"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1076,
+   "text": "- ``/tmp/ref142/ogam-desktop``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1084,
+   "text": "- ``/tmp/ref141/open-edge-ai-core-app``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1092,
+   "text": "- ``/tmp/ref141/SmolChat-Android``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1100,
+   "text": "- ``/tmp/ref142/Android-Document-QA``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1132,
+   "text": "- ``/tmp/ref141/ChatterUI``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1140,
+   "text": "- ``/tmp/ref141/OfflineLLM``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1148,
+   "text": "- ``/tmp/ref141/Local-LLM``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1156,
+   "text": "- ``/tmp/ref141/PrismLocal``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1164,
+   "text": "- ``/tmp/ref141/AIPaca``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1172,
+   "text": "- ``/tmp/ref141/local-llms-on-android``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1180,
+   "text": "- ``/tmp/ref141/hushai-android``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1188,
+   "text": "- ``/tmp/ref141/llmobi``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1212,
+   "text": "- ``/tmp/ref141/mobileLLM``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1220,
+   "text": "- ``/tmp/ref141/local-llm-ios``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1228,
+   "text": "- ``/tmp/ref141/Local-AI-Studio``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1236,
+   "text": "- ``/tmp/ref141/lantern``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1481,
+   "text": "- ``/tmp/ref141/llama.cpp``; 1.4.2: ``/tmp/ref142/llama.cpp-0ec4027``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1489,
+   "text": "- ``/tmp/ref141/whisper.cpp``. Clon completo del mismo commit en ``/tmp/ref141/qual-exp/whisper-src`` (el disperso no compila: falta ``src/`` y ``ggml/``)"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1497,
+   "text": "- ``/tmp/ref141/sherpa-onnx``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1505,
+   "text": "- ``/tmp/ref141/LiteRT-LM``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1513,
+   "text": "- ``/tmp/ref141/executorch``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1529,
+   "text": "- ``/tmp/ref141/mlc-llm``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1537,
+   "text": "- ``/tmp/ref141/MNN``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1545,
+   "text": "- ``/tmp/ref141/mlx``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1553,
+   "text": "- ``/tmp/ref141/mlx-swift``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1561,
+   "text": "- ``/tmp/ref141/cactus``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1569,
+   "text": "- ``/tmp/ref141/omnivoice.cpp``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1577,
+   "text": "- ``/tmp/ref-history/Edge0``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1585,
+   "text": "- ``/tmp/ref-history/janas``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1593,
+   "text": "- ``/tmp/ref-history/kimi-k3-in-c``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1601,
+   "text": "- ``/tmp/ref142/cpu_features-4539c9b``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1609,
+   "text": "- ``/tmp/ref142/Sentence-Embeddings-Android``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1617,
+   "text": "- ``/tmp/ref142/moonshine``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1800,
+   "text": "- ``/tmp/ref141/pocketpal-device-rules``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1808,
+   "text": "- ``/tmp/ref141/xebench``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1816,
+   "text": "- ``/tmp/ref141/edge-llm-bench``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1856,
+   "text": "- Ficha guardada en ``/tmp/exp142/qualification`` (no persistente); diez enunciados del experimento de la 1.4.1 en ``/tmp/ref141/qual-exp``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1864,
+   "text": "- Ficha guardada en ``/tmp/exp142/qualification`` (no persistente); seis enunciados de ``spanish/test`` usados por el frente de voz (borrados tras registrar su SHA-256)"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1872,
+   "text": "- Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1880,
+   "text": "- Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1888,
+   "text": "- Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1896,
+   "text": "- Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1904,
+   "text": "- Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1912,
+   "text": "- Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1920,
+   "text": "- Ficha guardada en ``/tmp/exp142/qualification`` (no persistente) (artículo en PDF)"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1928,
+   "text": "- Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1936,
+   "text": "- Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1944,
+   "text": "- Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1952,
+   "text": "- Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1960,
+   "text": "- Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1968,
+   "text": "- Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1976,
+   "text": "- Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1984,
+   "text": "- Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 1992,
+   "text": "- Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 2000,
+   "text": "- Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 2008,
+   "text": "- Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 2016,
+   "text": "- Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 2024,
+   "text": "- Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 2032,
+   "text": "- Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 2040,
+   "text": "- Ficha guardada en ``/tmp/exp142/qualification`` (no persistente)"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 2357,
+   "text": "- ``/tmp/Electron-Cash``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 2365,
+   "text": "- ``/tmp/electrum``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 2373,
+   "text": "- ``/tmp/ref141/chaquopy``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 2381,
+   "text": "- ``/tmp/ref141/briefcase``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 2389,
+   "text": "- ``/tmp/ref141/cpython-docs``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 2466,
+   "text": "- ``/tmp/ref141/awesome-mobile-llm``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 2474,
+   "text": "- ``/tmp/ref141/awesome-build-local-ai-apps``"
+  },
+  {
+   "file": "doc/knowledge-base/research/reference-inventory.rst",
+   "line": 3075,
+   "text": "- Los siete de ``/tmp/ref142`` (incluidos el historial de OGAM y la segunda revisión de llama.cpp)"
+  },
+  {
+   "file": "doc/knowledge-base/research/smolchat-android-analysis.rst",
+   "line": 9,
+   "text": ":Fuentes: clon ``/tmp/ref141/SmolChat-Android``; revisiones exactas de los submódulos adquiridas en ``/tmp/ref142`` (§1); investigaciones previas de ehangor: :doc:`aplicaciones de IA local </knowledge"
+  },
+  {
+   "file": "doc/knowledge-base/research/smolchat-android-analysis.rst",
+   "line": 380,
+   "text": "- **EJE:** configuración CMake del ``CMakeLists.txt`` de SmolChat con los submódulos exactos, simulando ``arm64-v8a`` con el compilador del anfitrión (``/tmp/exp142/smolchat/build-arm64-sim``). En ``c"
+  },
+  {
+   "file": "doc/knowledge-base/research/smolchat-android-analysis.rst",
+   "line": 452,
+   "text": "Estado común: ``nativePtr`` (no ``@Volatile``) en Kotlin; en C++, ``_model``, ``_ctx``, ``_sampler``, ``_batch``, ``_messages`` (``vector<llama_chat_message>`` con cadenas ``strdup``), ``_response``, "
+  },
+  {
+   "file": "doc/knowledge-base/research/thyrox-analysis.rst",
+   "line": 1077,
+   "text": "**Independencia:** búsqueda ``git grep -n -i -e thyrox -e kaupamex -e /tmp/ -- tools tests/tools`` → código 0, 2 coincidencias, ambas en la nota de procedencia del docstring. El mecanismo no importa n"
+  },
+  {
+   "file": "doc/knowledge-base/research/thyrox-analysis.rst",
+   "line": 1185,
+   "text": "* - ``/tmp/thyrox``"
+  },
+  {
+   "file": "doc/knowledge-base/research/thyrox-analysis.rst",
+   "line": 1187,
+   "text": "* - ``/tmp/thyrox-dev``"
+  },
+  {
+   "file": "doc/knowledge-base/research/thyrox-analysis.rst",
+   "line": 1189,
+   "text": "* - ``/tmp/thyrox-pcr``"
+  },
+  {
+   "file": "doc/knowledge-base/research/thyrox-analysis.rst",
+   "line": 1190,
+   "text": "- Sin Git. Los 7 781 blobs de ``5bc5c6b:{src,tests}``, idénticos; 22 ``__pycache__`` de más. Ni esta copia ni la anterior contienen ``.claude/``: **el workbench solo es accesible por los objetos de** "
+  },
+  {
+   "file": "doc/knowledge-base/research/voiceblueprintpro-analysis.rst",
+   "line": 9,
+   "text": ":Fuentes: clon local ``/tmp/VoiceBlueprintPro``; investigaciones previas de ehangor sobre VoiceStudio y VoiceBlueprintPro (:ref:`análisis de requisitos, §16 <requirements-requirements-analysis-16-desc"
+  },
+  {
+   "file": "doc/knowledge-base/research/voiceblueprintpro-analysis.rst",
+   "line": 28,
+   "text": "- ``/tmp/VoiceBlueprintPro``; no se modificó. No se creó copia en ``/tmp/ref141``: ``git ls-remote`` muestra ``refs/heads/main`` en el mismo commit que el clon, así que no hacía falta historial más re"
+  },
+  {
+   "file": "doc/project-management/compliance-matrix.rst",
+   "line": 4212,
+   "text": "- Ramas ``ws/*`` desde ``267451a`` en ``/tmp/wt121-<agente>`` (:doc:`registro de ejecuciones </project-management/execution-register>`, RUN-1.2.1; :doc:`registro de ramas </project-management/reposito"
+  },
+  {
+   "file": "doc/project-management/compliance-matrix.rst",
+   "line": 5165,
+   "text": "- Indicio, no prueba: los repositorios de referencia siguen en sus commits sin cambios locales (``/tmp/thyrox`` ``59dfd02``, ``/tmp/kaupamex-docs`` ``8fa9ef9``, ``/tmp/sphinx`` ``035a07c``; ``git stat"
+  },
+  {
+   "file": "doc/project-management/compliance-matrix.rst",
+   "line": 5365,
+   "text": "- RF4 del estándar de referencias (significado de solo lectura); ``/tmp/thyrox`` ``59dfd02``, ``/tmp/kaupamex-docs`` ``8fa9ef9`` y ``/tmp/sphinx`` ``035a07c`` sin cambios locales (``git status --porce"
+  },
+  {
+   "file": "doc/project-management/compliance-matrix.rst",
+   "line": 6050,
+   "text": "- Evidencia durable con orden, código, commit, rama, entorno, población, exclusiones, resultado, limitaciones, fecha e integridad, no solo en ``/tmp/`` y con los mecanismos estructurados existentes"
+  },
+  {
+   "file": "doc/project-management/compliance-matrix.rst",
+   "line": 6982,
+   "text": "- ``pyproject.toml`` y ``uv.lock`` sin dependencias de referencias; ``git grep /tmp/ -- tools ehangor scripts``: ninguna ruta a referencias"
+  },
+  {
+   "file": "doc/project-management/compliance-matrix.rst",
+   "line": 7595,
+   "text": "- Recuperar exhaustivamente las referencias de ``/tmp/`` (repositorios, *worktrees*, clones, copias, distribuciones, material documental, experimental, histórico y metodológico, duplicados e indisponi"
+  },
+  {
+   "file": "doc/project-management/compliance-matrix.rst",
+   "line": 8615,
+   "text": "- ``git diff --name-status 3a96c90 dd03102``: solo ``doc/`` (22 ``.rst``, un ``.csv``, un ``.json`` de evidencia y un ``.puml`` con su ``.svg``); nada en ``ehangor/``, ``tools/``, ``scripts/``, ``test"
+  },
+  {
+   "file": "doc/project-management/compliance-matrix.rst",
+   "line": 8684,
+   "text": "- Recuperar las referencias locales de ``/tmp/`` (incluidas las de la 1.4.1: VoiceBlueprintPro, Electron Cash, ``/tmp/ref141`` y las enumeradas) con su identidad por Git y el inventario vigente, sin p"
+  },
+  {
+   "file": "doc/project-management/compliance-matrix.rst",
+   "line": 8695,
+   "text": "- OGAM y SmolChat se investigan sobre las copias de ``/tmp/ref141`` (mismos commits que la 1.4.1; :doc:`Off Grid AI </knowledge-base/research/off-grid-ai-analysis>`, §1; :doc:`SmolChat-Android </knowl"
+  },
+  {
+   "file": "doc/project-management/compliance-matrix.rst",
+   "line": 8895,
+   "text": "- Moonshine (:doc:`procesamiento de voz </knowledge-base/research/speech-processing-analysis>`, §6.2), ``cpu_features`` en el commit fijado por SmolChat (:doc:`SmolChat-Android </knowledge-base/resear"
+  },
+  {
+   "file": "doc/project-management/compliance-matrix.rst",
+   "line": 9231,
+   "text": "- ``git diff --stat 3a96c90 dd03102 -- tools scripts ehangor``: vacío; los frentes usan ``run_checks``, ``render_diagrams``, ``check_links`` y ``document_disposition`` existentes; los guiones de los e"
+  },
+  {
+   "file": "doc/project-management/compliance-matrix.rst",
+   "line": 9332,
+   "text": "- La configuración resultante no depende de clones de ``/tmp/``, entornos experimentales, componentes privados, modelos descargados, Thyrox, kaupamex-docs ni referencias metodológicas no distribuidas,"
+  },
+  {
+   "file": "doc/project-management/compliance-matrix.rst",
+   "line": 9335,
+   "text": "- Clon limpio de la candidata con Thyrox, kaupamex-docs, Sphinx, el predecesor, ``/tmp/ref142`` y ``/tmp/exp142`` ocultos (:download:`closure-1-4-2-clean-clone.json <../quality/experiments/closure-1-4"
+  },
+  {
+   "file": "doc/project-management/execution-register.rst",
+   "line": 418,
+   "text": "- Trabajo: ``analysis/qualification-closure``, desde ``2a7e964`` (``267451a``, procedimiento de agentes; ``9a7cd2c``, estado de ramas). Agentes, desde ``267451a``, cada uno en su *worktree* ``/tmp/wt1"
+  },
+  {
+   "file": "doc/project-management/pre-acceptance-audit.rst",
+   "line": 168,
+   "text": "``tests/conftest.py`` toma, al empezar y al terminar la sesión, la huella de cada archivo bajo ``project_root()/state``, ``~/Downloads/queued-media-downloader`` y ``config.toml`` (ruta, tamaño, fecha "
+  },
+  {
+   "file": "doc/quality/experiments/asr-cpu-comparison.json",
+   "line": 26,
+   "text": "\"path\": \"/tmp/exp142/speech/scripts/prepare_spanish_audio.py\","
+  },
+  {
+   "file": "doc/quality/experiments/asr-cpu-comparison.json",
+   "line": 30,
+   "text": "\"path\": \"/tmp/exp142/speech/scripts/prepare_long_spanish.py\","
+  },
+  {
+   "file": "doc/quality/experiments/asr-cpu-comparison.json",
+   "line": 34,
+   "text": "\"path\": \"/tmp/exp142/speech/scripts/asr_worker.py\","
+  },
+  {
+   "file": "doc/quality/experiments/asr-cpu-comparison.json",
+   "line": 38,
+   "text": "\"path\": \"/tmp/exp142/speech/scripts/run_asr_campaign.py\","
+  },
+  {
+   "file": "doc/quality/experiments/asr-cpu-comparison.json",
+   "line": 42,
+   "text": "\"path\": \"/tmp/exp142/speech/scripts/finalize_campaign.py\","
+  },
+  {
+   "file": "doc/quality/experiments/asr-cpu-comparison.json",
+   "line": 46,
+   "text": "\"path\": \"/tmp/exp142/speech/campaign.json\","
+  },
+  {
+   "file": "doc/quality/experiments/asr-cpu-comparison.json",
+   "line": 53,
+   "text": "\"binary\": \"/tmp/ref141/qual-exp/whisper-build/bin/whisper-cli\","
+  },
+  {
+   "file": "doc/quality/experiments/closure-1-1-1-clean-clone.json",
+   "line": 58,
+   "text": "\"/tmp/ehangor-clean-111-venv/bin/python3\","
+  },
+  {
+   "file": "doc/quality/experiments/closure-1-2-0-checks.json",
+   "line": 7,
+   "text": "\"/tmp/ev111/closure-1-2-0-checks.json\""
+  },
+  {
+   "file": "doc/quality/experiments/closure-1-2-0-clean-clone.json",
+   "line": 7,
+   "text": "\"/tmp/ev111/closure-1-2-0-clean-clone.json\""
+  },
+  {
+   "file": "doc/quality/experiments/closure-1-2-0-clean-clone.json",
+   "line": 92,
+   "text": "\"/tmp/ehangor-clean-120-venv/bin/python3\","
+  },
+  {
+   "file": "doc/quality/experiments/closure-1-2-0-clean-clone.json",
+   "line": 101,
+   "text": "\"/tmp/ehangor-clean-120-venv/bin/python3\","
+  },
+  {
+   "file": "doc/quality/experiments/closure-1-2-1-checks.json",
+   "line": 7,
+   "text": "\"/tmp/ev121/closure-1-2-1-checks.json\""
+  },
+  {
+   "file": "doc/quality/experiments/closure-1-2-1-clean-clone.json",
+   "line": 7,
+   "text": "\"/tmp/ev121/closure-1-2-1-clean-clone.json\""
+  },
+  {
+   "file": "doc/quality/experiments/closure-1-2-1-clean-clone.json",
+   "line": 92,
+   "text": "\"/tmp/ehangor-clean-121-venv/bin/python3\","
+  },
+  {
+   "file": "doc/quality/experiments/closure-1-2-1-clean-clone.json",
+   "line": 101,
+   "text": "\"/tmp/ehangor-clean-121-venv/bin/python3\","
+  },
+  {
+   "file": "doc/quality/experiments/closure-1-2-1-clean-clone.json",
+   "line": 117,
+   "text": "\"/tmp/ehangor-clean-121-venv/bin/python3\","
+  },
+  {
+   "file": "doc/quality/experiments/closure-1-2-1-clean-clone.json",
+   "line": 126,
+   "text": "\"/tmp/ehangor-clean-121-venv/bin/python3\","
+  },
+  {
+   "file": "doc/quality/experiments/closure-1-2-1-clean-clone.json",
+   "line": 137,
+   "text": "\"/tmp/ehangor-clean-121-venv/bin/python3\","
+  },
+  {
+   "file": "doc/quality/experiments/closure-1-3-0-checks.json",
+   "line": 7,
+   "text": "\"/tmp/closure/closing-checks.json\""
+  },
+  {
+   "file": "doc/quality/experiments/closure-1-3-0-clean-clone.json",
+   "line": 7,
+   "text": "\"/tmp/closure/clean-clone.json\""
+  },
+  {
+   "file": "doc/quality/experiments/closure-1-4-0-checks.json",
+   "line": 7,
+   "text": "\"/tmp/closure140/closure-1-4-0-checks.json\""
+  },
+  {
+   "file": "doc/quality/experiments/closure-1-4-0-clean-clone.json",
+   "line": 7,
+   "text": "\"/tmp/closure140/closure-1-4-0-clean-clone.json\""
+  },
+  {
+   "file": "doc/quality/experiments/closure-1-4-1-checks.json",
+   "line": 7,
+   "text": "\"/tmp/closure141/closure-1-4-1-checks.json\""
+  },
+  {
+   "file": "doc/quality/experiments/closure-1-4-1-clean-clone.json",
+   "line": 7,
+   "text": "\"/tmp/closure141/closure-1-4-1-clean-clone.json\""
+  },
+  {
+   "file": "doc/quality/experiments/closure-1-4-2-checks.json",
+   "line": 7,
+   "text": "\"/tmp/closure142/closure-1-4-2-checks.json\""
+  },
+  {
+   "file": "doc/quality/experiments/closure-1-4-2-clean-clone.json",
+   "line": 7,
+   "text": "\"/tmp/closure142/closure-1-4-2-clean-clone.json\""
+  },
+  {
+   "file": "doc/quality/experiments/documentation-baseline.json",
+   "line": 585,
+   "text": "\"command\": \"sphinx-build -E -W --keep-going -q -b html docs/source /tmp/build130-inventory\","
+  },
+  {
+   "file": "doc/quality/experiments/documentation-move-checks.json",
+   "line": 8,
+   "text": "\"/tmp/ev130/move-checks.json\""
+  },
+  {
+   "file": "doc/quality/experiments/internal-links.json",
+   "line": 7,
+   "text": "\"uv run python -I /tmp/ev130/inventory-tools/anchor_labels.py --root docs/source --json internal-links-full.json --csv docs/source/quality/experiments/rst-label-map.csv\""
+  },
+  {
+   "file": "doc/quality/experiments/model2vec-batch-order.json",
+   "line": 19,
+   "text": "\"file_under_test\": \"rs-model2vec/src/static_model.rs (lines 58-89, encode), compiled unmodified through #[path] from /tmp/ref142/Sentence-Embeddings-Android\","
+  },
+  {
+   "file": "doc/quality/experiments/model2vec-batch-order.json",
+   "line": 29,
+   "text": "\"location\": \"/tmp/exp142/experiments/m2v-harness (outside Git)\","
+  },
+  {
+   "file": "doc/quality/experiments/multilingual-muxing-experiment.json",
+   "line": 19,
+   "text": "\"path\": \"/tmp/exp142/playback-scripts/run.sh\","
+  },
+  {
+   "file": "doc/quality/experiments/multilingual-muxing-experiment.json",
+   "line": 23,
+   "text": "\"path\": \"/tmp/exp142/playback-scripts/embed_subs_pp.py\","
+  },
+  {
+   "file": "doc/quality/experiments/multilingual-muxing-experiment.json",
+   "line": 27,
+   "text": "\"path\": \"/tmp/exp142/playback/experiment.log\","
+  },
+  {
+   "file": "doc/quality/experiments/multilingual-muxing-experiment.json",
+   "line": 28,
+   "text": "\"copy\": \"/tmp/ctx142/findings/product-platform-experiment.log (identical)\","
+  },
+  {
+   "file": "doc/quality/experiments/predecessor-inventory-conversion.json",
+   "line": 5,
+   "text": "\"git archive 14c5642 | tar -x -C /tmp/md140/pre\","
+  },
+  {
+   "file": "doc/quality/experiments/predecessor-inventory-conversion.json",
+   "line": 7,
+   "text": "\"uv run python -m tools.documentation.compare_conversion --root /tmp/md140/pre --compare-root . --paths project-management/succession/predecessor-inventory.md --json pure.json\","
+  },
+  {
+   "file": "doc/quality/experiments/predecessor-inventory-conversion.json",
+   "line": 8,
+   "text": "\"uv run python -m tools.documentation.compare_conversion --root /tmp/md140/pre --compare-root . --paths project-management/succession/predecessor-inventory.md --accept accept.json --json with-note.jso"
+  },
+  {
+   "file": "doc/quality/experiments/qwen3-asr-cpu-transcription.json",
+   "line": 28,
+   "text": "\"acquisition\": \"git fetch --depth 1 of the commit into /tmp/exp142/experiments/src/llama.cpp (the /tmp/ref141 checkout of the same commit is sparse, without src/)\","
+  },
+  {
+   "file": "doc/quality/experiments/qwen3-asr-cpu-transcription.json",
+   "line": 39,
+   "text": "\"0.00.004.485 I srv    load_model: loading model '/tmp/exp142/experiments/models/Qwen3-ASR-0.6B-Q8_0.gguf'\","
+  },
+  {
+   "file": "doc/quality/experiments/qwen3-asr-cpu-transcription.json",
+   "line": 41,
+   "text": "\"0.01.124.488 I srv    load_model: loaded multimodal model, '/tmp/exp142/experiments/models/mmproj-Qwen3-ASR-0.6B-Q8_0.gguf'\","
+  },
+  {
+   "file": "doc/quality/experiments/qwen3-asr-cpu-transcription.json",
+   "line": 69,
+   "text": "\"path\": \"/tmp/exp142/experiments/scripts/run_qwen3_asr.py\","
+  },
+  {
+   "file": "doc/quality/experiments/qwen3-asr-cpu-transcription.json",
+   "line": 73,
+   "text": "\"path\": \"/tmp/exp142/experiments/scripts/vad_segment.py\","
+  },
+  {
+   "file": "doc/quality/experiments/qwen3-asr-cpu-transcription.json",
+   "line": 77,
+   "text": "\"path\": \"/tmp/exp142/experiments/scripts/finalize_qwen3_asr.py\","
+  },
+  {
+   "file": "doc/quality/experiments/qwen3-asr-cpu-transcription.json",
+   "line": 81,
+   "text": "\"path\": \"/tmp/exp142/experiments/qwen3-asr-config.json\","
+  },
+  {
+   "file": "doc/quality/experiments/qwen3-asr-cpu-transcription.json",
+   "line": 85,
+   "text": "\"path\": \"/tmp/exp142/speech/scripts/run_asr_campaign.py\","
+  },
+  {
+   "file": "doc/quality/experiments/qwen3-asr-cpu-transcription.json",
+   "line": 100,
+   "text": "\"audio\": \"/tmp/ref141/qual-exp/audio/librispeech-dev-clean-1272-82s.wav\","
+  },
+  {
+   "file": "doc/quality/experiments/qwen3-asr-cpu-transcription.json",
+   "line": 109,
+   "text": "\"audio\": \"/tmp/exp142/speech/audio/es/mls-es-test-4spk-83s.wav\","
+  },
+  {
+   "file": "doc/quality/experiments/qwen3-asr-cpu-transcription.json",
+   "line": 119,
+   "text": "\"audio\": \"/tmp/exp142/speech/audio/es/mls-es-test-2spk-long.wav\","
+  },
+  {
+   "file": "doc/quality/experiments/rst-conversion-accepted-differences.json",
+   "line": 235,
+   "text": "\"difference\": \"standards/requirements-and-modeling: readers/strong: only before \\\"conocimiento documentado en la integración de marcos, §5 (primaria consultada en la 1.1.0, Hora 15); el 2026-11-28 el "
+  },
+  {
+   "file": "doc/quality/experiments/rst-conversion-comparison.json",
+   "line": 419,
+   "text": "\"difference\": \"standards/requirements-and-modeling: readers/strong: only before \\\"conocimiento documentado en la integración de marcos, §5 (primaria consultada en la 1.1.0, Hora 15); el 2026-11-28 el "
+  },
+  {
+   "file": "doc/quality/experiments/technical-literals.json",
+   "line": 12,
+   "text": "\"uv run sphinx-build -E -W -q -b html doc /tmp/site\","
+  },
+  {
+   "file": "doc/quality/experiments/technical-literals.json",
+   "line": 13,
+   "text": "\"uv run python tools/experiments/technical_literals.py --html /tmp/site --output result.json\""
+  },
+  {
+   "file": "doc/quality/experiments/transcript-full-text-search.json",
+   "line": 7,
+   "text": "\"date_utc\": \"2026-11-29 (file times 20:57-20:58 of /tmp/exp142/retrieval/fts)\","
+  },
+  {
+   "file": "doc/quality/experiments/transcript-full-text-search.json",
+   "line": 19,
+   "text": "\"path\": \"/tmp/exp142/retrieval/scripts/fts_segments.py\","
+  },
+  {
+   "file": "doc/quality/experiments/transcript-full-text-search.json",
+   "line": 23,
+   "text": "\"path\": \"/tmp/exp142/retrieval/fts/fts-result.json\","
+  },
+  {
+   "file": "doc/quality/experiments/transcript-full-text-search.json",
+   "line": 27,
+   "text": "\"path\": \"/tmp/exp142/retrieval/fts-evidence.json\","
+  },
+  {
+   "file": "doc/quality/experiments/whisper-cpp-cpu-transcription.json",
+   "line": 353,
+   "text": "\"note\": \"Built from a separate full shallow clone at the same commit as /tmp/ref141/whisper.cpp, whose sparse checkout lacks src/ and ggml/.\""
+  },
+  {
+   "file": "doc/quality/experiments/whisper-cpp-cpu-transcription.json",
+   "line": 454,
+   "text": "\"not_versioned\": \"model weights, audio files and binaries stay outside Git (/tmp/ref141/qual-exp)\""
+  },
+  {
+   "file": "doc/quality/verification-model.rst",
+   "line": 1343,
+   "text": "Defecto previo: antes de esta ejecución, una referencia de clase desconocida pasaba en D3 sin comprobarse, ``:download:`` no se leía (el lector rehusaba el documento), una tabla de rejilla o un título"
+  },
+  {
+   "file": "doc/requirements/requirements-analysis.rst",
+   "line": 342,
+   "text": "- 2026.11.23 (la fijada, sdist en ``/tmp/ytdlp-new``); 2026.10.26 en el espacio de análisis"
+  },
+  {
+   "file": "doc/requirements/requirements-analysis.rst",
+   "line": 3326,
+   "text": "5. Repositorios clonados y leídos en su commit (§15.2). Las conclusiones de código citan clase, método o archivo. Todos los repositorios se leen con su historial completo: los clones superficiales ini"
+  },
+  {
+   "file": "doc/requirements/requirements-analysis.rst",
+   "line": 3419,
+   "text": "- Clon completo en ``/tmp/VidBee``"
+  },
+  {
+   "file": "doc/requirements/requirements-analysis.rst",
+   "line": 3465,
+   "text": "- Copia del Responsable (``/tmp/babok``)"
+  },
+  {
+   "file": "doc/requirements/requirements-classification.rst",
+   "line": 471,
+   "text": "Fuente primaria: BABOK v3, 10.9 (``/tmp/babok/babok.txt``, líneas 11537–11541: política frente a regla; 11555–11563 y 11569–11572: principios, entre ellos expresar la regla separada de cómo se hace cu"
+  },
+  {
+   "file": "doc/standards/requirements-and-modeling.rst",
+   "line": 76,
+   "text": "- **Fuente primaria leída (BABOK v3,** ``babok.txt``): 5.1 *Trace Requirements* (línea 3915) → RQ3 y RQ9; 5.2 *Maintain Requirements* (línea 4142) → RQ1 y RQ2; 5.4 *Assess Requirements Changes* (línea"
+  }
+ ]
+}

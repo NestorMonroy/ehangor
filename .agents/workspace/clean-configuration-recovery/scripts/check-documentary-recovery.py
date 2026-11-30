@@ -14,6 +14,8 @@ Desde la raíz de un clon (argumento 1) comprueba, sin modificar nada:
    ``.agents/workspace/README.md`` y cada fila del índice tiene carpeta.
 4. Menciones de ``/tmp/`` por archivo en ``.agents/`` y ``doc/``.
 5. Si ``README.md`` y ``doc/index.rst`` nombran ``.agents``.
+6. Para cada actividad, si alguna de sus autoridades de destino (rutas
+   ``doc/…`` de ``target_authorities``) nombra ``.agents/workspace/<actividad>``.
 
 Escribe un JSON en la salida estándar. Uso::
 
@@ -112,16 +114,21 @@ def tmp_mentions(root: Path) -> dict[str, object]:
     per_file: dict[str, int] = {}
     for base in (".agents", "doc"):
         for f in sorted((root / base).rglob("*")):
-            if not f.is_file() or f.suffix not in {
-                ".md",
-                ".json",
-                ".tsv",
-                ".rst",
-                ".csv",
-                ".py",
-                ".sh",
-                ".txt",
-            }:
+            if (
+                "_build" in f.parts
+                or not f.is_file()
+                or f.suffix
+                not in {
+                    ".md",
+                    ".json",
+                    ".tsv",
+                    ".rst",
+                    ".csv",
+                    ".py",
+                    ".sh",
+                    ".txt",
+                }
+            ):
                 continue
             try:
                 n = len(TMP.findall(f.read_text(encoding="utf-8")))
@@ -138,6 +145,31 @@ def tmp_mentions(root: Path) -> dict[str, object]:
         "doc_mentions": sum(v for k, v in per_file.items() if k.startswith("doc/")),
     }
     return {"totals": totals, "per_file": per_file}
+
+
+def authority_backreferences(root: Path) -> dict[str, object]:
+    """Indica qué actividades nombra alguna de sus autoridades de destino."""
+    ws = root / ".agents/workspace"
+    result: dict[str, object] = {}
+    for manifest in sorted(ws.glob("*/manifest.json")):
+        activity = manifest.parent.name
+        data = json.loads(manifest.read_text(encoding="utf-8"))
+        targets = [
+            t
+            for t in data.get("target_authorities", [])
+            if isinstance(t, str) and t.startswith("doc/")
+        ]
+        files = [root / t for t in targets if (root / t).is_file()]
+        needle = f".agents/workspace/{activity}"
+        result[activity] = {
+            "kind": data.get("kind"),
+            "doc_targets": len(targets),
+            "named_by_a_target": any(
+                needle in f.read_text(encoding="utf-8") for f in files
+            ),
+        }
+    named = sum(1 for v in result.values() if v["named_by_a_target"])  # type: ignore[index]
+    return {"activities": len(result), "named_by_a_target": named, "detail": result}
 
 
 def entry_points(root: Path) -> dict[str, bool]:
@@ -160,6 +192,7 @@ def main() -> int:
         "backtick_paths": backtick_paths(root),
         "workspace_index": workspace_index(root),
         "tmp_mentions": tmp_mentions(root),
+        "authority_backreferences": authority_backreferences(root),
     }
     json.dump(report, sys.stdout, ensure_ascii=False, indent=1)
     sys.stdout.write("\n")

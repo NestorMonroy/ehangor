@@ -313,5 +313,206 @@
    "doc/requirements/requirements-classification.rst": 1,
    "doc/standards/requirements-and-modeling.rst": 1
   }
+ },
+ "authority_backreferences": {
+  "activities": 39,
+  "named_by_a_target": 14,
+  "detail": {
+   "agent-integration-coordination": {
+    "kind": "findings",
+    "doc_targets": 2,
+    "named_by_a_target": false
+   },
+   "agent-roles-and-skills": {
+    "kind": null,
+    "doc_targets": 1,
+    "named_by_a_target": false
+   },
+   "architecture-revalidation": {
+    "kind": "findings",
+    "doc_targets": 6,
+    "named_by_a_target": true
+   },
+   "asr-cpu-comparison": {
+    "kind": "experiment",
+    "doc_targets": 2,
+    "named_by_a_target": true
+   },
+   "compliance-reconciliation": {
+    "kind": "findings",
+    "doc_targets": 1,
+    "named_by_a_target": false
+   },
+   "continuity-decisions": {
+    "kind": "findings",
+    "doc_targets": 1,
+    "named_by_a_target": false
+   },
+   "cross-authority-reconciliation": {
+    "kind": null,
+    "doc_targets": 20,
+    "named_by_a_target": false
+   },
+   "documentation-format-migration": {
+    "kind": "findings",
+    "doc_targets": 3,
+    "named_by_a_target": false
+   },
+   "documentation-root-migration": {
+    "kind": "research",
+    "doc_targets": 3,
+    "named_by_a_target": true
+   },
+   "domain-and-requirements-analysis": {
+    "kind": "findings",
+    "doc_targets": 8,
+    "named_by_a_target": false
+   },
+   "domain-and-requirements-independence": {
+    "kind": null,
+    "doc_targets": 5,
+    "named_by_a_target": false
+   },
+   "engineering-mechanism-verification": {
+    "kind": "research-means",
+    "doc_targets": 3,
+    "named_by_a_target": false
+   },
+   "ffmpeg-acquisition": {
+    "kind": "findings",
+    "doc_targets": 2,
+    "named_by_a_target": false
+   },
+   "independent-audit": {
+    "kind": "findings",
+    "doc_targets": 2,
+    "named_by_a_target": false
+   },
+   "inference-qualification-research": {
+    "kind": "research",
+    "doc_targets": 1,
+    "named_by_a_target": true
+   },
+   "integration-consistency": {
+    "kind": null,
+    "doc_targets": 2,
+    "named_by_a_target": false
+   },
+   "kaupamex-docs-inventory": {
+    "kind": "research-means",
+    "doc_targets": 2,
+    "named_by_a_target": false
+   },
+   "linked-device-execution-research": {
+    "kind": "findings",
+    "doc_targets": 1,
+    "named_by_a_target": true
+   },
+   "methodological-reconciliation": {
+    "kind": null,
+    "doc_targets": 4,
+    "named_by_a_target": false
+   },
+   "model-artifact-acquisition-research": {
+    "kind": "findings",
+    "doc_targets": 1,
+    "named_by_a_target": false
+   },
+   "model2vec-batch-order": {
+    "kind": "experiment",
+    "doc_targets": 1,
+    "named_by_a_target": true
+   },
+   "multilingual-muxing": {
+    "kind": "experiment",
+    "doc_targets": 1,
+    "named_by_a_target": true
+   },
+   "multimedia-and-multiplatform-research": {
+    "kind": "findings",
+    "doc_targets": 2,
+    "named_by_a_target": false
+   },
+   "off-grid-ai-research": {
+    "kind": "findings",
+    "doc_targets": 2,
+    "named_by_a_target": false
+   },
+   "on-device-inference-research": {
+    "kind": "findings",
+    "doc_targets": 3,
+    "named_by_a_target": false
+   },
+   "predecessor-analysis-space": {
+    "kind": "findings",
+    "doc_targets": 3,
+    "named_by_a_target": false
+   },
+   "qwen3-asr-transcription": {
+    "kind": "experiment",
+    "doc_targets": 1,
+    "named_by_a_target": true
+   },
+   "recovery-inventory": {
+    "kind": "inventory",
+    "doc_targets": 3,
+    "named_by_a_target": false
+   },
+   "reference-apk-static-analysis": {
+    "kind": "research-means",
+    "doc_targets": 2,
+    "named_by_a_target": false
+   },
+   "reference-inventory": {
+    "kind": "findings",
+    "doc_targets": 1,
+    "named_by_a_target": false
+   },
+   "search-and-retrieval-research": {
+    "kind": "research",
+    "doc_targets": 1,
+    "named_by_a_target": true
+   },
+   "semantic-document-identity": {
+    "kind": null,
+    "doc_targets": 3,
+    "named_by_a_target": false
+   },
+   "smolchat-android-research": {
+    "kind": "research",
+    "doc_targets": 2,
+    "named_by_a_target": true
+   },
+   "stakeholder-reconciliation": {
+    "kind": null,
+    "doc_targets": 5,
+    "named_by_a_target": true
+   },
+   "thyrox-evaluation": {
+    "kind": null,
+    "doc_targets": 1,
+    "named_by_a_target": true
+   },
+   "transcript-full-text-search": {
+    "kind": "experiment",
+    "doc_targets": 1,
+    "named_by_a_target": true
+   },
+   "whisper-cpp-cpu-transcription": {
+    "kind": "experiment",
+    "doc_targets": 1,
+    "named_by_a_target": true
+   },
+   "windows-validation-campaign": {
+    "kind": "evidence",
+    "doc_targets": 2,
+    "named_by_a_target": false
+   },
+   "work-product-model-measurement": {
+    "kind": "research-means",
+    "doc_targets": 1,
+    "named_by_a_target": false
+   }
+  }
  }
 }
