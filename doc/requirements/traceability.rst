@@ -5,7 +5,7 @@ Trazabilidad
 ============
 
 :Responsabilidad: navegar de las necesidades a la evidencia y de la evidencia a las necesidades; registrar la completitud del análisis y las solicitudes y hallazgos de la transición.
-:Estado: establecida en la instrucción ehangor 1.0.0 (§35, §54 a §57). La instrucción ehangor 1.4.0 (§111–§115) añade las relaciones prioritarias por tipo (§8), la cobertura (§9) y la información para la reconciliación semántica de la 1.5.0 (§10), y registra como entrada para esa reconciliación las dependencias y contradicciones de los FR y los UC (§11), sin iniciarla. La instrucción ehangor 1.4.1 (§36–§38) añade el contraste individual de sus 56 candidatos funcionales con las autoridades vigentes y la recuperación de los contratos de los casos de uso relacionados (§12), sin crear casos de uso ni modificar especificaciones. La matriz descendente del §3 se **genera** desde las relaciones canónicas (catálogo de BReq, modelo de procesos, modelo de capacidades y especificaciones) con ``uv run python -m tools.requirements.check_requirements_model --write``, y la verificación ``requirements`` falla si un caso de uso no tiene BReq, proceso o capacidad, o si la matriz no coincide. **Ampliada en la 1.4.2** (§124): clases de cobertura de los 56 candidatos, evidencia nueva sin cambio de disposición y propuestas para la 1.5.0 (§13).
+:Estado: establecida en la instrucción ehangor 1.0.0 (§35, §54 a §57). La instrucción ehangor 1.4.0 (§111–§115) añade las relaciones prioritarias por tipo (§8), la cobertura (§9) y la información para la reconciliación semántica de la 1.5.0 (§10), y registra como entrada para esa reconciliación las dependencias y contradicciones de los FR y los UC (§11), sin iniciarla. La instrucción ehangor 1.4.1 (§36–§38) añade el contraste individual de sus 56 candidatos funcionales con las autoridades vigentes y la recuperación de los contratos de los casos de uso relacionados (§12), sin crear casos de uso ni modificar especificaciones. La matriz descendente del §3 se **genera** desde las relaciones canónicas (catálogo de BReq, modelo de procesos, modelo de capacidades y especificaciones) con ``uv run python -m tools.requirements.check_requirements_model --write``, y la verificación ``requirements`` falla si un caso de uso no tiene BReq, proceso o capacidad, o si la matriz no coincide. **Ampliada en la 1.4.2** (§124): clases de cobertura de los 56 candidatos, evidencia nueva sin cambio de disposición y propuestas para la 1.5.0 (§13). **Ampliada en la 1.4.3** (§165 a §169 y §175 a §185): resumen del inventario de requisitos condicionados por tecnología, aprovechamiento de los resultados de la 1.4.2 y frontera de la 1.5.0 (§14).
 :Fundamento: :doc:`relaciones semánticas </knowledge-base/traceability/semantic-relations>`.
 
 1. Relaciones
@@ -2471,3 +2471,150 @@ Entrada para la reconciliación semántica; **ningún caso de uso ni regla se mo
      - Las precondiciones de los casos de uso aceptados en la 2.7.0 (por ejemplo, «un proveedor configurado por el User») no están nombradas en la aceptación, que cubre objetivo y flujo básico
      - UC-33 a UC-38
      - Declarar si las precondiciones forman parte de lo aceptado; autoridad: Responsable y agente ``requirements``
+
+.. _requirements-traceability-14-independencia-tecnologica-1-4-3:
+
+14. Independencia tecnológica y aprovechamiento de la 1.4.2 (instrucción 1.4.3)
+-------------------------------------------------------------------------------
+
+Instrucción ehangor 1.4.3, Partes XX (§165 a §169) y XXII (§175 a §185). **Ningún caso de uso, requisito funcional, regla ni suplementario se modifica aquí**: se resume el inventario, se registra dónde retroalimentan los hallazgos de la 1.4.2 a las autoridades y se fija la frontera de la 1.5.0.
+
+.. _requirements-traceability-141-requisitos-condicionados-por-tecnologia:
+
+14.1 Requisitos condicionados por tecnología (resumen)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El inventario completo, con texto afectado, perspectiva, tecnología, clase y transición propuesta de cada elemento, está en la :ref:`clasificación de requisitos, §6 <requirements-requirements-classification-6-requisitos-condicionados-por-tecnologia>`. Ochenta entradas cubren 149 identificadores: 1 necesidad, 9 comportamientos con la tecnología como sujeto o ejemplo, 7 restricciones legítimas, 5 decisiones enunciadas como requisito, 13 implementaciones, 31 mixtos, 14 dependientes de tecnología histórica y 0 sin fundamento.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Ejemplo del §167
+     - Dónde aparece
+     - Clase predominante
+     - Transición predominante
+   * - yt-dlp como definición de la adquisición
+     - BR-02, BR-07, SUP-P05, SUP-P06, SUP-P09, SUP-R11, SUP-S01, FR-15.3, FR-30.2, FR-31.2, UC-15, UC-27, UC-30, UC-31, D-3; además la identidad del contenido por «extractor» en el dominio (modelo conceptual, §12.3, T-01)
+     - Dependiente de tecnología histórica
+     - Refinamiento o clarificación; sustitución para BR-07 y SUP-R11
+   * - SQLite como definición de la persistencia
+     - SUP-C04, SUP-R12, FR-23.2, FR-23.3, UC-23; «base de datos» en BR-30, BR-34, SUP-C10, SUP-P03
+     - Dependiente de tecnología histórica (SUP-C04, SUP-R12, FR-23.x, UC-23)
+     - Sustitución (SUP-C04); refinamiento (el resto)
+   * - Python como definición del procesamiento
+     - SUP-C01, SUP-S05, SUP-S06, BR-25, D-17
+     - Mixto o implementación
+     - División o retiro con sucesor
+   * - Clase concreta como definición de una necesidad
+     - FR-04.4 (``PlaylistContext``), eventos de FR-03 y FR-04, ``WORKER_CRASHED`` (SUP-R04)
+     - Implementación
+     - Refinamiento en la 1.5.0
+   * - Servidor como condición universal de doblaje
+     - **Ninguna autoridad lo establece** (comprobado); D-28 lo niega expresamente
+     - —
+     - —; registro explícito en el :doc:`plan de continuidad </project-management/continuity-plan>`, §16.1
+
+.. _requirements-traceability-142-aprovechamiento-de-la-1-4-2:
+
+14.2 Aprovechamiento de los resultados de la 1.4.2 (§175 a §185)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Para cada hallazgo clave: dónde retroalimenta hoy a necesidades, requisitos, dominio, restricciones, riesgos o criterios (Inspeccionado en esas autoridades) y, donde no llega, dónde debería llegar (propuesta). No se inicia otra campaña de descubrimiento (§175).
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Hallazgo clave
+     - Dónde retroalimenta hoy
+     - Dónde no llega
+     - Propuesta (no aplicada)
+   * - OGAM (§176): dependencias privadas, reproducibilidad, residencia, serialización, integridad de descargas, sustitución, procedencia, voz, Personal Mesh
+     - Riesgos R-33, R-39, R-42, R-43, R-50, R-53, R-54, R-55, R-56 (OGP, RES, MA, LD); preguntas Q13 a Q15 del modelo conceptual (§9.1); D141-04 y D141-07
+     - Necesidades y requisitos: ninguno, y es lo correcto mientras no haya implementación ni decisión. Ninguna implementación de OGAM se declara cualificada (código privado, plan de continuidad, §15.2) y ninguna autoridad de requisitos traslada porcentajes de memoria como constantes (búsqueda sin coincidencias)
+     - Ninguna; mantener la disposición
+   * - Model Residency (§177)
+     - R-55, R-56; Q14 (§9.1); SUP-P10 (propuesto)
+     - Ningún requisito aprobado; ningún gestor de residencia implementado (plan de continuidad, §15.2: diferido)
+     - Ninguna: la cobertura de riesgo basta hasta diseñar la admisión (diseño, §18.4). Problema, necesidad (NEED-07), aplicabilidad y cualificación siguen separados
+   * - Model Routing y sustitución (§178)
+     - R-38 (registrar el modelo efectivo; LD-09, RES-05, SP-02), R-42 (*backend* efectivo), R-49 (no sustituir el destino en silencio); procedencia del resultado en el modelo conceptual (§2.10); Q13 (recomendación: nunca sustituir en silencio)
+     - Requisitos: BR-55 (1) registra el *backend* en la ejecución, pero ningún requisito obliga a registrar el **modelo efectivo** en la procedencia del resultado ni a informar de una sustitución; ninguno distingue selección explícita, recomendación, selección automática, sustitución por incompatibilidad y por recursos insuficientes
+     - Para la 1.5.0 (agente ``requirements``): regla candidata «la procedencia de un resultado derivado registra el modelo y la revisión que lo produjeron; una sustitución se informa y no rebaja los criterios de la operación sin aviso»; sin Model Router
+   * - SmolChat-Android (§179)
+     - R-33 (SC-LIFE-01, SC-GGUF-01), R-39 (SC-VAR-01: enlazado no es ejecución efectiva), R-54 (servidor HTTP expuesto, LD-10); entidad ``Task`` como perfil (modelo conceptual, §2.15; diccionario, perfil de procesamiento)
+     - Criterios: la cualificación (D141-07) ya registra *backend* e ISA efectivos como dimensiones; ningún requisito lo exige todavía
+     - Ninguna nueva: se integra con D141-07 (plan de continuidad, §16.1)
+   * - Procesamiento de voz (§180): finalización no es completitud
+     - R-45 (segmentación explícita, cobertura temporal, «un código 0 no prueba una transcripción válida»); R-38; IN-12 en el dominio exige resultados «verificados» para completar un job
+     - Requisitos y criterios: BR-38 define la verificación del multimedia y de los complementarios, **no la de un resultado derivado**; ningún criterio de UC-33 comprueba la cobertura temporal ni la continuidad entre segmentos
+     - Para la 1.5.0: criterio de UC-33 y condición de verificación de un resultado derivado temporizado (cobertura temporal de la entrada y continuidad entre segmentos); en D141-07, como criterio de aceptación además del WER (plan de continuidad, §15.1, integración posterior)
+   * - Experimentos ASR (§181): sin superioridad general
+     - D141-07 (todas las unidades ``EXECUTABLE_NOT_QUALIFIED``; McNemar p = 1,0); ningún UC de UC-33 a UC-43 nombra un modelo (clasificación, §6.3)
+     - Ninguno: no hay modelo universal seleccionado en ninguna autoridad
+     - Ninguna; no repetir experimentos para aumentar resultados
+   * - Búsqueda y recuperación (§182): sin LLM obligatorio
+     - Capacidades, §5 («no todo procesamiento con IA requiere un modelo de lenguaje») y :ref:`§15.3 <analysis-capabilities-153-busqueda-entre-transcripciones>` (SR-13: un segmento con su instante sin LLM); diccionario, §1.1 (buscar frente a RAG, SR-14); R-42 (SR-03, SR-10, SR-15)
+     - Requisitos: ningún caso de uso de búsqueda (``F-06`` sin caso de uso)
+     - Ninguna nueva; el caso de uso de búsqueda, si se crea en la 1.5.0, no exige un LLM
+   * - Model2Vec (§183): correspondencia entre entrada y resultado
+     - R-42 (SR-12, confirmado por ejecución); dominio: IN-05 en el nivel del resultado y RC-36 en el del segmento (modelo conceptual, §12.6)
+     - Requisitos: ninguno exige la correspondencia como responsabilidad, cualquiera que sea el componente (SR-12, cobertura «No cubierta»)
+     - Para la 1.5.0: criterio de integridad «cada resultado de un procesamiento por lotes se asocia a su entrada por identidad, no por posición en la salida», como condición de BR-55 (3) o de un SUP de integridad; sin mecanismo específico
+   * - Reproducción multilingüe (§184): sin reproductor propio obligatorio
+     - D141-01 (alcances A, B y C con secuencia, sin elegir reproductor); R-57; C19 candidata; Q17 condicionada
+     - Ninguno: ninguna autoridad obliga a un reproductor propio
+     - Ninguna
+   * - Preservación del original (§185): BR-53, D-22
+     - BR-52 (compartir, copiar, exportar, mover, reemplazar, eliminar); BR-53 (reemplazo solo por petición explícita, atómico: reversible hasta verificar); R-51 (conversión con pérdida en MP4); IN-14 e IN-15 en el dominio; D141-02 y D141-03
+     - (1) BR-53 regula el reemplazo de **archivos**; su extensión a revisiones de resultados derivados es interpretación por decidir (Q11). (2) Ninguna regla trata la **transformación con pérdida** (convertir subtítulos a ``mov_text``, quemar): solo R-51 y D141-02 piden advertir. (3) La pregunta de D141-03 se formula con una opción de una herramienta (``--embed-subs``)
+     - Distinción para la 1.5.0, sin opciones de herramientas: **preservación** (el original no cambia: BR-52), **transformación** (produce un resultado nuevo: UC-36 A6, UC-38 paso 6), **exportación** (copia: BR-52), **sustitución autorizada** (BR-53), **pérdida de información** (se advierte antes y nunca se aplica sobre el original sin petición explícita; regla candidata) y **reversibilidad** (el original sigue intacto hasta verificar lo nuevo: BR-53). D141-03 reformulada en el plan de continuidad, §16.1
+
+.. _requirements-traceability-143-frontera-para-la-1-5-0:
+
+14.3 Frontera para la 1.5.0 (§169)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La reconciliación semántica de la 1.5.0 parte, en este orden, de las autoridades del problema y solo después evalúa las realizaciones existentes. **El código no es autoridad superior a las necesidades** (§169): el inventario del §14.1 marca qué textos de requisitos son realización.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Orden (§169)
+     - Autoridad de partida
+     - Estado al cerrar la 1.4.3
+     - Lo que condiciona su uso
+   * - 1. Visión
+     - :doc:`Visión </product/vision>`
+     - Propuesta 2.1; principios candidatos
+     - Ninguna tecnología seleccionada; «procesamiento local cuando resulte adecuado» es principio candidato, no modalidad obligatoria (§173)
+   * - 2. Necesidades
+     - NEED-01 a NEED-13
+     - Declaradas; validación externa pendiente (U-01 a U-03)
+     - Criterios de NEED-03 ligados a la instalación de la CLI (clasificación, §6)
+   * - 3. Objetivos
+     - OBJ-01 a OBJ-05
+     - Candidatos
+     - Criterios de OBJ-01 y OBJ-02 con la realización CLI (clasificación, §6)
+   * - 4. Procesos
+     - P1 a P6
+     - Sin cambio
+     - La entrada de P5 dice «resultados descargados» y excluye lo importado (propuesta a la autoridad de procesos en los hallazgos de la actividad)
+   * - 5. Dominio
+     - Modelo conceptual y diccionario
+     - 28 conceptos, 39 relaciones, 16 invariantes, Q1 a Q19 (§12 del modelo)
+     - Q9, Q11 (resto), Q13 (resto), Q18 y Q19 antes de reconciliar UC-33 a UC-40; T-01 a T-05 y DV-18
+   * - 6. Comportamientos
+     - UC, FR, BR
+     - Inventariados (clasificación, §6)
+     - Transiciones propuestas por elemento; ninguna aplicada
+   * - 7. Restricciones
+     - SUP; restricciones por plataforma
+     - Inventariadas (clasificación, §6)
+     - Decisiones enunciadas como requisito (SUP-C02, SUP-C03, SUP-C05) a sus ADR; SUP-C04 por sustituir
+   * - Después: realizaciones existentes
+     - Diseño, ADR, código ``ehangor/``
+     - Realización histórica: su existencia no prueba que siga siendo adecuada
+     - Se evalúan contra lo anterior; no lo definen
