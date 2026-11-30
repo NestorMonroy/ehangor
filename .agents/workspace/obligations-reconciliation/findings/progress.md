@@ -14,12 +14,6 @@
   lo dependiente del cierre.
 - Instrucción 1.4.3: 232 encabezados `## N.` (§1 a §232), 4512 líneas.
 
-## Frontera
-
-- Hecho: contexto y esqueleto de la carpeta.
-- Pendiente: lectura de la instrucción por partes, comprobación de evidencia
-  en las carpetas de las actividades integradas, filas en la matriz.
-
 ## Hito 1 — instrucción y evidencia integrada (sobre `37adc62`)
 
 Comprobado (Ejecutado salvo indicación):
@@ -115,3 +109,55 @@ registros no permiten distinguirlo.
 Disposición: I143-88 `NONCOMPLIANT`, registro «Abierto» en el §5.3 de la
 matriz; I143-89 e I143-91 lo citan. La decisión final corresponde a la
 coordinación.
+
+## Hito 3 — filas I143 en la matriz (`e295697`)
+
+- Generador fuera del repositorio (`/tmp/w143-oblig-scripts/rows143.py` y
+  `apply143.py`, no conservados: su contenido es el de la matriz, como en
+  la 1.4.2). Comprueba que cada apartado de 1 a 232 tiene fila o
+  correspondencia y ninguno ambas.
+- 232 apartados: 129 con fila (4 subdivididos: §6, §13, §14, §211), 15 sin
+  obligación propia (4 de contexto: §1, §2, §3, §7; 11 criterios: §215 a
+  §224 y §232), 88 reiterados con cambio de alcance; 133 obligaciones.
+  Acumulado: 1550 apartados, 1219 obligaciones (57 subdivididos).
+- Estados I143: 87 `SATISFIED`, 18 `PARTIAL`, 19 `PENDING`, 8
+  `NOT_VERIFIED`, 1 `NONCOMPLIANT` (I143-88, registro «Abierto» en el
+  §5.3).
+- I141-124b sin cambios (fila y registro); I143-91 `PARTIAL` con la
+  evidencia de `integration-consistency` y la ejecución parcial de la línea
+  de la 1.4.3 (`findings/integration-line-5d15513-37adc62.tsv`).
+- Además: población 1.4.3 = 232 en `compliance-population`; fila 1.4.3 y
+  total del recuento del §5.1 y su lectura; `:Estado:`; fila de historia
+  del §6; procedencia de AC-02 (1.4.3, §79) y AC-04 (1.4.3, §44); vistas
+  generadas con `check_compliance --write`.
+- `uv run python -m tools.governance.check_compliance`: OK, 1219
+  obligaciones (Ejecutado sobre el árbol del commit).
+
+### Verificación previa (sobre `b5bf6d3`, antes de tocar la matriz)
+
+`run_checks` con árbol limpio: format, lint, types, architecture y
+requirements PASSED; docs FAILED solo por «view out of date» de la vista de
+disposición (los Markdown de esta carpeta citan rutas de `doc/`). Con la
+vista regenerada solo en el árbol de trabajo: siete gates PASSED, 1142
+pruebas satisfactorias y 16 deseleccionadas (792 s de pruebas, con otros
+frentes ejecutando pruebas en la misma VM); vista restaurada con
+`git checkout`.
+
+## Frontera
+
+- Hecho: obligaciones I143 registradas en la matriz con evidencia
+  comprobada sobre `37adc62`; propuestas P-1 a P-7 en `proposals.md`;
+  guion `scripts/check_preserved_subset.py` (ruff limpio sobre su ruta).
+- Pendiente (de otras actividades o de la coordinación): las filas
+  `PENDING` y `PARTIAL` con «Pendiente de la instrucción actual» dependen
+  de la segunda pasada de preservación, continuidad y métricas,
+  auditorías, configuración limpia, cierre y publicación; I143-91 y la
+  resolución de I141-124b las decide la coordinación; I143-88 queda
+  «Abierto» hasta aplicar y comprobar la acción preventiva.
+- Restricciones vigentes: no editar CSV, vista de disposición ni índices;
+  la vista queda desactualizada por esta rama y la regenera la
+  coordinación.
+- Cómo continuar: leer `assignment.md`, esta frontera y `proposals.md`;
+  `git log process/agent-development-reconciliation..ws/obligations-reconciliation`.
+  Para actualizar filas, editar la matriz y ejecutar
+  `uv run python -m tools.governance.check_compliance --write`.

@@ -1,0 +1,13 @@
+commit	subject	toctree	links	disposition
+b76c634	Establish the .agents common context	PASS	PASS	PASS
+c882fdf	Settle the 1.4.2 publication and open RUN-1.4.3	PASS	PASS	PASS
+b59875f	Merge ws/thyrox-evaluation into process	PASS	PASS	PASS
+387782a	Merge ws/agent-roles-and-skills into process	PASS	PASS	PASS
+351a05d	Merge ws/knowledge-recovery into process	PASS	PASS	PASS
+2d0082b	Merge ws/semantic-document-identity into process	PASS	FAIL	PASS
+065758e	Merge ws/domain-and-requirements-independence	PASS	FAIL	PASS
+7368367	Merge ws/stakeholder-reconciliation into process	PASS	PASS	PASS
+698bae0	Merge ws/methodological-reconciliation	PASS	PASS	PASS
+8a9befc	Add discriminating integration-line evidence	PASS	PASS	PASS
+3d1a272	Merge architecture revalidation	PASS	PASS	PASS
+37adc62	Merge cross-authority reconciliation	PASS	PASS	PASS
