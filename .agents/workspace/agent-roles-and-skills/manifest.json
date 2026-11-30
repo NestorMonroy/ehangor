@@ -1,0 +1,55 @@
+{
+  "activity": "agent-roles-and-skills",
+  "objective": "Establish the persistent Agent Role catalogue, the Skills, the assignment contract and the Persistent Agent Workspace policy, reconciled with the existing authorities",
+  "git": {
+    "base_branch": "process/agent-development-reconciliation",
+    "base_commit": "b76c634",
+    "branch": "ws/agent-roles-and-skills",
+    "worktree": "/tmp/w143-roles"
+  },
+  "scope": {
+    "write_scope": [
+      ".agents/roles/**",
+      ".agents/skills/**",
+      ".agents/context/**",
+      ".agents/README.md",
+      ".agents/workspace/agent-roles-and-skills/**",
+      "doc/project-management/agent-coordination.rst"
+    ],
+    "excluded": [
+      ".agents/workspace/** (other activities)",
+      "doc/** except agent-coordination.rst",
+      "doc/engineering/document-disposition.rst (generated view)"
+    ]
+  },
+  "roles": ["coordinator", "knowledge-management"],
+  "provenance": {
+    "instruction": "1.4.3",
+    "sections": ["5", "19", "22-34", "35-43", "52", "57-72", "73-78", "79-86"],
+    "execution": "RUN-1.4.3"
+  },
+  "dependencies": [
+    {
+      "activity": "thyrox-evaluation",
+      "kind": "optional input",
+      "location": "/tmp/w143-thyrox/.agents/workspace/thyrox-evaluation/findings/"
+    },
+    {
+      "activity": "knowledge-recovery",
+      "kind": "structural coherence",
+      "location": ".agents/workspace/<activity>/"
+    }
+  ],
+  "references": [],
+  "artifacts": [],
+  "evidence": [],
+  "target_authorities": [
+    "doc/project-management/agent-coordination.rst"
+  ],
+  "integration": {
+    "state": "PENDING_INTEGRATION",
+    "commit": null
+  },
+  "recovery": "Read assignment.md, then the 'Frontera' section of findings/roles-and-skills-reconciliation.md, then git log of ws/agent-roles-and-skills",
+  "disposition": "PENDING_INTEGRATION"
+}
