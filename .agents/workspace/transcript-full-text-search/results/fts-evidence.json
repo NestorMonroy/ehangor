@@ -1,0 +1,18 @@
+{
+  "experiment": "segment-text-search-without-llm",
+  "question": "Can a relevant transcript segment and its time reference be located without an LLM, and where does plain text search stop?",
+  "environment": {"python": "3.13.18", "sqlite": "3.53.1", "module": "sqlite3 (stdlib) FTS5", "host": "linux x86_64 VM"},
+  "script": {"path": "/tmp/exp142/retrieval/scripts/fts_segments.py", "sha256": "50347eddf23a83c07beb89f5646c79e8b2a31e669fb0199ae6577b6b9388e161"},
+  "corpus": "10 synthetic timed segments written for this experiment (es, ru, zh, en); no third-party content",
+  "results": {
+    "exact_term_returns_segment_with_start_end": true,
+    "phrase_query": "found (en)",
+    "metadata_language_filter": "found (ru, combined MATCH + language column)",
+    "diacritics": "unicode61 remove_diacritics 0 and trigram miss 'anadimos' for 'Añadimos'; remove_diacritics 2 finds it",
+    "russian_inflection": "query 'рецепта' misses text 'рецепт' with every tokenizer; exact form and prefix 'рецеп*' find it",
+    "chinese": "unicode61 indexes an unspaced clause as one token: a 2-char word misses, the whole clause matches; trigram finds substrings of 3+ characters, not 2",
+    "cross_lingual_concept": "'oven' finds nothing (no English segment says it): needs translation of the query or a multilingual embedding"
+  },
+  "limitations": ["Toy corpus, not a quality evaluation", "No stemming/ICU tokenizer tried", "No embedding run"],
+  "evidence_level": "Ejecutado"
+}
