@@ -1,0 +1,94 @@
+### valid-u32.gguf
+handle_nonzero=true
+context_size=131072
+chat_template_len=71 codepoints=71
+exit=0
+### no-arch.gguf
+handle_nonzero=true
+context_size=-1
+chat_template_len=71 codepoints=71
+exit=0
+### emoji-template.gguf
+handle_nonzero=true
+context_size=-1
+chat_template_len=9 codepoints=9
+exit=0
+### ctx-u64.gguf
+handle_nonzero=true
+/tmp/exp142/smolchat/tree/external/llama.cpp/ggml/src/gguf.cpp:196: GGML_ASSERT(type_to_gguf_type<T>::value == type) failed
+[New LWP 13576]
+[New LWP 13575]
+[New LWP 13574]
+[New LWP 13573]
+[New LWP 13572]
+[New LWP 13571]
+[New LWP 13570]
+[New LWP 13569]
+[New LWP 13568]
+[New LWP 13567]
+[New LWP 13566]
+[New LWP 13565]
+[New LWP 13564]
+[New LWP 13563]
+[New LWP 13562]
+[New LWP 13561]
+[New LWP 13560]
+Installing openjdk unwinder
+Python Exception <class 'gdb.error'>: No type named CodeBlob.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+0x00007f39ed698e31 in __futex_abstimed_wait_common64 (private=128, cancel=true, abstime=0x0, op=265, expected=13560, futex_word=0x7f39ebfff990) at ./nptl/futex-internal.c:57
+warning: 57	./nptl/futex-internal.c: No such file or directory
+#0  0x00007f39ed698e31 in __futex_abstimed_wait_common64 (private=128, cancel=true, abstime=0x0, op=265, expected=13560, futex_word=0x7f39ebfff990) at ./nptl/futex-internal.c:57
+57	in ./nptl/futex-internal.c
+#1  __futex_abstimed_wait_common (cancel=true, private=128, abstime=0x0, clockid=0, expected=13560, futex_word=0x7f39ebfff990) at ./nptl/futex-internal.c:87
+87	in ./nptl/futex-internal.c
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x7f39ebfff990, expected=13560, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=128) at ./nptl/futex-internal.c:139
+139	in ./nptl/futex-internal.c
+#3  0x00007f39ed69e863 in __pthread_clockjoin_ex (threadid=139886749284032, thread_return=0x7ffff74a1628, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+warning: 102	./nptl/pthread_join_common.c: No such file or directory
+#4  0x00007f39ed9970e3 in CallJavaMainInNewThread () from /usr/lib/jvm/java-21-openjdk-amd64/bin/../lib/libjli.so
+#5  0x00007f39ed9940d1 in ContinueInNewThread () from /usr/lib/jvm/java-21-openjdk-amd64/bin/../lib/libjli.so
+#6  0x00007f39ed994bca in JLI_Launch () from /usr/lib/jvm/java-21-openjdk-amd64/bin/../lib/libjli.so
+#7  0x0000555dd59712b1 in ?? ()
+#8  0x00007f39ed62a1ca in __libc_start_call_main (main=main@entry=0x555dd5971180, argc=argc@entry=8, argv=argv@entry=0x7ffff74a59d8) at ../sysdeps/nptl/libc_start_call_main.h:58
+warning: 58	../sysdeps/nptl/libc_start_call_main.h: No such file or directory
+#9  0x00007f39ed62a28b in __libc_start_main_impl (main=0x555dd5971180, argc=8, argv=0x7ffff74a59d8, init=<optimized out>, fini=<optimized out>, rtld_fini=<optimized out>, stack_end=0x7ffff74a59c8) at ../csu/libc-start.c:360
+warning: 360	../csu/libc-start.c: No such file or directory
+#10 0x0000555dd5971345 in ?? ()
+[Inferior 1 (process 13559) detached]
+exit=134
+### not-gguf.bin
+gguf_init_from_reader: invalid magic characters: 'NOTG', expected 'GGUF'
+handle_nonzero=false
+skip: null handle
+exit=0
+### truncated.gguf
+gguf_init_from_reader: failed to read key-value pairs
+handle_nonzero=false
+skip: null handle
+exit=0
+### not-gguf.bin (sin guarda, como SmolLM.kt con assert deshabilitado)
+gguf_init_from_reader: invalid magic characters: 'NOTG', expected 'GGUF'
+handle_nonzero=false
+#
+# A fatal error has been detected by the Java Runtime Environment:
+#
+#  SIGSEGV (0xb) at pc=0x00007f23e43be1be, pid=13642, tid=13643
+#
+# JRE version: OpenJDK Runtime Environment (21.0.13+1) (build 21.0.13.0.3+1-1-24.04.1-Ubuntu)
+# Java VM: OpenJDK 64-Bit Server VM (21.0.13.0.3+1-1-24.04.1-Ubuntu, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, linux-amd64)
+# Problematic frame:
+# C  [libggml-base.so.0+0x961be]  gguf_get_n_kv+0xe
+#
+# No core dump will be written. Core dumps have been disabled. To enable core dumping, try "ulimit -c unlimited" before starting Java again
+#
+# An error report file with more information is saved as:
+# /tmp/exp142/smolchat/hs_err_13642.log
+#
+# If you would like to submit a bug report, please visit:
+#   https://bugs.launchpad.net/ubuntu/+source/openjdk-21
+# The crash happened outside the Java Virtual Machine in native code.
+# See problematic frame for where to report the bug.
+#
+exit=134
