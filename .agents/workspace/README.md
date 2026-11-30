@@ -1,0 +1,43 @@
+# Persistent Agent Workspace — índice de actividades
+
+Una carpeta por actividad o investigación, con identidad semántica (instrucción
+1.4.3, §27). Cada carpeta tiene `README.md` y `manifest.json`; las autoridades
+de destino de `doc/` prevalecen y el workspace no es una segunda base de
+conocimiento (§26). La versión de la instrucción figura solo como procedencia
+en cada manifiesto.
+
+Estado común de integración: `PENDING_INTEGRATION` (rama
+`ws/knowledge-recovery`, pendiente de la coordinación). Disposiciones y cifras:
+[`recovery-inventory/`](recovery-inventory/README.md). Verificación de
+identidad: `python3 -I .agents/workspace/recovery-inventory/scripts/verify_preserved.py`
+desde la raíz del repositorio.
+
+| Actividad | Tipo | Contenido | Artefactos | Disposición | Autoridades de destino |
+|---|---|---|---:|---|---|
+| [`asr-cpu-comparison/`](asr-cpu-comparison/README.md) | Experimento | Comparación de ASR en CPU (whisper.cpp, Moonshine, sherpa-onnx) | 14 | `PRESERVED_AS_EVIDENCE` | `speech-processing-analysis.rst`, `inference-qualification-analysis.rst` |
+| [`model2vec-batch-order/`](model2vec-batch-order/README.md) | Experimento | Orden de lotes en StaticModel::encode (Model2Vec, Sentence-Embeddings-Android) | 11 | `PRESERVED_AS_EVIDENCE` | `search-and-retrieval-analysis.rst` |
+| [`multilingual-muxing/`](multilingual-muxing/README.md) | Experimento | Multiplexación multilingüe con FFmpeg (pistas de audio y subtítulos) | 7 | `PRESERVED_AS_EVIDENCE` | `multimedia-playback-analysis.rst` |
+| [`qwen3-asr-transcription/`](qwen3-asr-transcription/README.md) | Experimento | Transcripción con Qwen3-ASR 0.6B en llama.cpp (CPU) | 9 | `PRESERVED_AS_EVIDENCE` | `speech-processing-analysis.rst` |
+| [`transcript-full-text-search/`](transcript-full-text-search/README.md) | Experimento | Búsqueda de texto completo en segmentos de transcripción (SQLite FTS5) | 3 | `PRESERVED_AS_EVIDENCE` | `search-and-retrieval-analysis.rst` |
+| [`whisper-cpp-cpu-transcription/`](whisper-cpp-cpu-transcription/README.md) | Experimento | Transcripción con whisper.cpp en CPU (tiny.en, base.en) | 6 | `PRESERVED_AS_EVIDENCE` | `inference-qualification-analysis.rst` |
+| [`documentation-root-migration/`](documentation-root-migration/README.md) | Investigación con medios propios | Traslado de la documentación a doc/ y conversión de Markdown a RST | 16 | `PRESERVED_AS_EVIDENCE` | `documentation-strategy.rst`, `document-disposition.rst`, `rst-representation.rst` |
+| [`inference-qualification-research/`](inference-qualification-research/README.md) | Investigación con medios propios | Cualificación de inferencia (metodología, corpus de referencia, análisis pareado) | 5 | `PRESERVED_AS_EVIDENCE` | `inference-qualification-analysis.rst` |
+| [`search-and-retrieval-research/`](search-and-retrieval-research/README.md) | Investigación con medios propios | Búsqueda y recuperación: metadatos GGUF del modelo integrado y SmolVectorDB | 8 | `PRESERVED_AS_EVIDENCE` | `search-and-retrieval-analysis.rst` |
+| [`smolchat-android-research/`](smolchat-android-research/README.md) | Investigación con medios propios | SmolChat-Android: lector GGUF, variantes de CPU y ciclo de vida nativo | 8 | `PRESERVED_AS_EVIDENCE` | `smolchat-android-analysis.rst`, `model-residency-and-memory-analysis.rst` |
+| [`agent-integration-coordination/`](agent-integration-coordination/README.md) | Hallazgos de agentes | Coordinación e integración de frentes | 7 | `PRESERVED_AS_EVIDENCE` | `execution-register.rst`, `agent-coordination.rst` |
+| [`compliance-reconciliation/`](compliance-reconciliation/README.md) | Hallazgos de agentes | Reconciliación de obligaciones (matriz de cumplimiento) | 3 | `PRESERVED_AS_EVIDENCE` | `compliance-matrix.rst` |
+| [`continuity-decisions/`](continuity-decisions/README.md) | Hallazgos de agentes | Preparación de las decisiones del Responsable (plan de continuidad) | 1 | `PRESERVED_AS_EVIDENCE` | `continuity-plan.rst` |
+| [`documentation-format-migration/`](documentation-format-migration/README.md) | Hallazgos de agentes | Migración de la documentación a RST y diagramas PlantUML | 4 | `PRESERVED_AS_EVIDENCE` | `rst-representation.rst`, `documentation-strategy.rst`, `index.rst` |
+| [`domain-and-requirements-analysis/`](domain-and-requirements-analysis/README.md) | Hallazgos de agentes | Análisis de negocio, dominio y requisitos | 7 | `PRESERVED_AS_EVIDENCE` | `domain-model.rst`, `domain-dictionary.rst`, `capabilities.rst` … |
+| [`ffmpeg-acquisition/`](ffmpeg-acquisition/README.md) | Hallazgos de agentes | Obtención y verificación de ffmpeg | 2 | `PRESERVED_AS_EVIDENCE` | `adr-0039-ffmpeg-build-in-user-data-directory.rst`, `dependency-register.rst` |
+| [`independent-audit/`](independent-audit/README.md) | Hallazgos de agentes | Auditorías independientes y sus correcciones | 7 | `PRESERVED_AS_EVIDENCE` | `execution-register.rst`, `compliance-matrix.rst` |
+| [`linked-device-execution-research/`](linked-device-execution-research/README.md) | Hallazgos de agentes | Ejecución en dispositivos vinculados (OGAM Personal Mesh, servidor de SmolChat) | 1 | `PRESERVED_AS_EVIDENCE` | `linked-device-execution-analysis.rst` |
+| [`model-artifact-acquisition-research/`](model-artifact-acquisition-research/README.md) | Hallazgos de agentes | Adquisición de artefactos de modelos | 1 | `PRESERVED_AS_EVIDENCE` | `model-artifact-acquisition-analysis.rst` |
+| [`multimedia-and-multiplatform-research/`](multimedia-and-multiplatform-research/README.md) | Hallazgos de agentes | Reproducción multimedia y organización multiplataforma | 3 | `PRESERVED_AS_EVIDENCE` | `multimedia-playback-analysis.rst`, `multiplatform-organization-analysis.rst` |
+| [`off-grid-ai-research/`](off-grid-ai-research/README.md) | Hallazgos de agentes | Off Grid AI (OGAM): plataforma y recursos de modelos | 2 | `PRESERVED_AS_EVIDENCE` | `off-grid-ai-analysis.rst`, `model-residency-and-memory-analysis.rst` |
+| [`on-device-inference-research/`](on-device-inference-research/README.md) | Hallazgos de agentes | Inferencia local y aplicaciones de IA local | 7 | `PRESERVED_AS_EVIDENCE` | `on-device-inference-analysis.rst`, `local-ai-applications-analysis.rst`, `voiceblueprintpro-analysis.rst` |
+| [`reference-inventory/`](reference-inventory/README.md) | Hallazgos de agentes | Inventario de referencias | 10 | `PRESERVED_AS_EVIDENCE` | `reference-inventory.rst` |
+| [`recovery-inventory/`](recovery-inventory/README.md) | Inventario | Inventario de recuperación del conocimiento | 0 | `PENDING_INTEGRATION` | `agent-coordination.rst`, `execution-register.rst`, `continuity-plan.rst` |
+
+Actividades de otras ramas, no presentes en este árbol: `agent-roles-and-skills/`
+(`ws/agent-roles-and-skills`) y `thyrox-evaluation/` (`ws/thyrox-evaluation`).
