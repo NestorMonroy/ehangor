@@ -1420,7 +1420,7 @@ Revisiones: OGAM ``25ed01f844eb7dbf1ff8cb2a267862e40e2b7b90``; SmolChat-Android 
      - **No cubierta:** una instancia por función (chat y servidor), sin registro ni coordinación de memoria; descarga en ``onStop`` si no hay inferencia
      - «Investigar cobertura» de SmolChat: **ausente**
    * - Memory Budget
-     - Fracciones por plataforma y RAM, verificadas por pruebas, no por código (política privada)
+     - Fracciones por plataforma y RAM; 50 % y 60 % con aserciones exactas en pruebas, 70 % (Android) y 78 % (iOS) solo en comentarios; la política está en un paquete privado (corregido por QA142-T-11; antes «verificadas por pruebas, no por código»)
      - **Ausente:** delega en ``mmap``; muestra ``availMem`` como memoria «usada» (:doc:`SmolChat, §15 </knowledge-base/research/smolchat-android-analysis>`)
      - «Política identificada» en OGAM: verificada con restricción; SmolChat: **ausente**
    * - ASR

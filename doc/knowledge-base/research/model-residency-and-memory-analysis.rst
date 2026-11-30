@@ -190,7 +190,7 @@ Las seis rutas de la instrucción existen en la revisión leída (no cambiaron).
    * - ``markUsed(key)``
      - 243-246
      - No
-     - Actualiza ``lastUsedAt``; **sin llamadores de producción** en ``src``
+     - Actualiza ``lastUsedAt``; **sin llamadores de producción efectivos** en ``src``: su único llamador es ``ensureResident`` (l. 404), que a su vez no tiene llamadores (QA142-T-06)
    * - ``setLoadPolicy`` / ``getBudgetMB`` / ``setBudgetOverrideMB``
      - 155-191
      - No
@@ -302,7 +302,7 @@ Hallazgos de inspección; ninguno se reprodujo. Se registran porque muestran **q
      - Evidencia
      - Nivel
    * - RES-01
-     - El orden «LRU» es en la práctica el **orden de carga**: ``lastUsedAt`` solo se fija al registrar, porque ``markUsed`` no tiene llamadores
+     - El orden «LRU» es en la práctica el **orden de carga**: ``lastUsedAt`` solo se fija al registrar, porque ``markUsed`` solo se invoca desde ``ensureResident`` (``index.ts:404``), que no tiene llamadores en ``src`` (corregido por QA142-T-06; antes «``markUsed`` no tiene llamadores»)
      - ``index.ts:243-246``, 258, 415-419; búsqueda en ``src`` sin llamadores (``pro`` no verificable)
      - IN; consecuencia II
    * - RES-02
@@ -496,8 +496,8 @@ Inspeccionada en ``memoryBudget.ts:122-132`` y ``index.ts:174-191``:
      - **No verificada** para ``balanced`` (la función ``phoneLoaderShare`` es RE). En ``aggressive`` los operadores son ``≤ 4`` y ``≤ 8`` y el resto va al tramo alto (``memoryBudget.ts:106-108``)
      - RE; IN
    * - 12 GB o más en Android: 70 %
-     - Corroborado, pero el tramo empieza **por encima de 8 GB informados**, no en 12: el teléfono «de 12 GB» informa ~11,03 GiB y recibe 0,70
-     - CP ``memoryBudget.test.ts:21-31``; II sobre el límite exacto (RE)
+     - **Solo declarado**: 0,70 figura en comentarios (``memoryBudget.ts:16``, 109; ``memoryBudget.test.ts:26-27``); la prueba ``:24-31`` compara ``effectiveAvailableMB`` con ``modelMemoryBudgetMB`` y no aserta la fracción. Que el teléfono que informa 11 297 MB reciba el tramo alto es inferencia del comentario; el límite inferior del tramo es RE. *Antes (corregido por QA142-T-05):* «Corroborado, pero el tramo empieza por encima de 8 GB informados, no en 12: el teléfono “de 12 GB” informa ~11,03 GiB y recibe 0,70», con evidencia «CP ``memoryBudget.test.ts:21-31``; II sobre el límite exacto (RE)»; *fundamento:* la aserción ``expect(eff).toBe(modelMemoryBudgetMB(TOTAL_12GB, 'android'))`` compara la función con la política, no con 0,70 (prueba tautológica respecto de la fracción), igual que el caso de iOS de la fila siguiente; *impacto:* de la hipótesis 50/60/70 solo 50 % y 60 % quedan corroborados por aserciones exactas
+     - DE ``memoryBudget.ts:16``; CP tautológica ``memoryBudget.test.ts:24-31``; RE
    * - 12 GB o más en iOS: 78 %
      - **Solo declarado**: las pruebas afirman «> 0,60» y «> Android», no 0,78
      - DE ``memoryBudget.ts:16``, 110; CP ``memoryBudget.test.ts:60-63``, 67-70 (un modelo de 7 GB cabe en 12 GB)
