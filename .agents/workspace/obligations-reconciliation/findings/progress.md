@@ -161,3 +161,14 @@ frentes ejecutando pruebas en la misma VM); vista restaurada con
   `git log process/agent-development-reconciliation..ws/obligations-reconciliation`.
   Para actualizar filas, editar la matriz y ejecutar
   `uv run python -m tools.governance.check_compliance --write`.
+
+## Verificación final (sobre `a2f8b5b`, árbol limpio)
+
+- Sin regenerar la vista: `check_links` 0 rotos; `check_requirements_model`
+  OK; `check_compliance` OK (1219); `document_disposition --check-output`:
+  309 filas, 0 problemas y «view out of date» (esperado).
+- Con la vista regenerada solo en el árbol de trabajo: `run_checks` código
+  0, siete gates PASSED, 1142 pruebas satisfactorias y 16 deseleccionadas;
+  `sphinx-build -E -W -q -b html doc /tmp/w143-oblig-html` código 0. Salida
+  de Sphinx borrada y vista restaurada con `git checkout`; `git status`
+  limpio.
