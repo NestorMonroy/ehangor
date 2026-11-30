@@ -2729,7 +2729,7 @@ Categorías: **Cubierta**, **Parcialmente cubierta**, **No cubierta**, **No apli
      - No cubierta; requiere ampliación conceptual
      - EXTENDS_EXISTING
      - NEED-07; C09, C16; diseño §18.4
-     - Contrato diferenciado (admisión y adaptador del runtime)
+     - Contrato diferenciado (admisión y adaptador del runtime). Ubicación **Propuesta (PC)**: el «adaptador del runtime» no lo define el diseño; queda para una decisión de diseño posterior (QA142-S-14)
    * - Model Eviction
      - Parcialmente cubierta
      - EXTENDS_EXISTING
@@ -2749,12 +2749,12 @@ Categorías: **Cubierta**, **Parcialmente cubierta**, **No cubierta**, **No apli
      - Parcialmente cubierta (proceso aislado sí; biblioteca integrada no)
      - EXTENDS_EXISTING
      - NEED-02; C16; UC-05; R-33
-     - Contrato diferenciado del adaptador del runtime
+     - Contrato diferenciado del adaptador del runtime. Ubicación **Propuesta (PC)**: el «adaptador del runtime» no lo define el diseño; queda para una decisión de diseño posterior (QA142-S-14)
    * - Native Operation Serialization
      - No cubierta en proceso; no necesaria bajo las condiciones actuales
      - EXTENDS_EXISTING
      - C16; R-33
-     - Contrato diferenciado por contexto; nunca una segunda cola
+     - Contrato diferenciado por contexto; nunca una segunda cola. Ubicación **Propuesta (PC)** (§19.6; QA142-S-14)
    * - Runtime Selection
      - Parcialmente cubierta (orientación)
      - ALREADY_COVERED en parte; EXTENDS_EXISTING (§12.4, sin cambio)
@@ -2891,7 +2891,7 @@ Cada entrada tiene los diez campos del §97. «Implementación existente» se re
 - *Pruebas:* ninguna en ehangor; en OGAM, pruebas unitarias no ejecutadas.
 - *Cobertura:* No cubierta; requiere ampliación conceptual.
 - *Restricciones:* el diseño, §18.4, deja la reutilización de runtimes como hipótesis por medir.
-- *Disposición:* EXTENDS_EXISTING (contrato de la admisión y del adaptador de cada runtime; no un componente nuevo).
+- *Disposición:* EXTENDS_EXISTING (contrato de la admisión y, como ubicación **Propuesta (PC)**, del adaptador de cada runtime, elemento que el diseño no define; no un componente nuevo; QA142-S-14).
 - *Relación funcional:* NEED-07; C09, C16; diseño §18.4; R-39.
 - *Trabajo futuro:* decidir, cuando se cualifique un runtime, si el modelo vive en el worker, en un proceso propio o se carga por operación (diseño §18.4).
 
@@ -2945,7 +2945,7 @@ Cada entrada tiene los diez campos del §97. «Implementación existente» se re
 - *Restricciones:* R-33 (un fallo nativo termina el proceso); en iOS no hay proceso aparte (R-31).
 - *Disposición:* EXTENDS_EXISTING.
 - *Relación funcional:* NEED-02; C16; UC-05; R-33.
-- *Trabajo futuro:* contrato de terminación de la operación nativa antes de liberar, en el adaptador de cada runtime.
+- *Trabajo futuro:* contrato de terminación de la operación nativa antes de liberar; su ubicación en un adaptador de cada runtime es **Propuesta (PC)**, porque el diseño no define ese elemento (QA142-S-14).
 
 **Native Operation Serialization (operaciones incompatibles).**
 
@@ -3047,7 +3047,7 @@ Cada entrada tiene los diez campos del §97. «Implementación existente» se re
 
 **Necesitan contrato diferenciado:** Resource Admission (con Memory Budget como entrada y Co-residency como resultado), Model Residency y Model Eviction, Native Context Lifecycle y Native Operation Serialization, Backend Selection y Model Fallback. Son diferenciadas porque garantizan cosas que la cola no garantiza: la cola decide **qué trabajo** se ejecuta; la admisión, **si hay recursos**; la residencia, **qué está cargado**; el contrato del contexto nativo, **qué operación toca un contexto** dentro de un proceso.
 
-**Diferenciar no es separar en servicios (II, PC).** Esos contratos pueden ser obligaciones de la admisión existente (BR-46, diseño §18.4) y del adaptador de cada runtime, dentro del proceso donde viva la operación. La separación en procesos o servicios es una decisión técnica posterior que depende de la cualificación (diseño §18.4, «Reutilización de runtimes») y no se toma aquí.
+**Diferenciar no es separar en servicios (II, PC).** Esos contratos pueden ser obligaciones de la admisión existente (BR-46, diseño §18.4) y de un adaptador de cada runtime, dentro del proceso donde viva la operación. **Cada ubicación es Propuesta (PC):** el diseño define adaptadores de canal y de plataforma (:doc:`diseño </architecture/03-target-architecture-and-evolution>`, §17.3 y §18.7), no un «adaptador del runtime»; dónde residen Model Residency, Native Context Lifecycle y Native Operation Serialization queda para una decisión de diseño posterior (QA142-S-14). La separación en procesos o servicios es una decisión técnica posterior que depende de la cualificación (diseño §18.4, «Reutilización de runtimes») y no se toma aquí.
 
 **Antipatrón observado.** OGAM tiene dos exclusiones distintas (un *lock* global para cargas y descargas y un carril por contexto para operaciones) y su respaldo de ASR cruza ambas sin pasar por la primera (:doc:`residencia, §2.5 </knowledge-base/research/model-residency-and-memory-analysis>`): cuando un contrato diferenciado tiene dos implementaciones que no se conocen, aparecen liberaciones fuera de la contabilidad. Para ehangor (II): un solo punto que registre carga y liberación de contextos, consultado por la admisión.
 
