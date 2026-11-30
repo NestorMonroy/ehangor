@@ -1,0 +1,202 @@
+{
+ "dataset": "facebook/multilingual_librispeech",
+ "dataset_revision": "2e83e61823b4c47dcbcb1980bb88601274127609",
+ "config_split": "spanish/test",
+ "rule": "consecutive utterances of the first chapter of speakers 10667 and 97 until each passes 150 s; no inserted silence",
+ "parts": [
+  {
+   "id": "10667_6706_000000",
+   "speaker_id": "10667",
+   "chapter_id": "6706",
+   "source_sha256": "c2f8735336d818b76fc21a9aa8cde860182e48fb989dcac24a9997c5f57aab6f",
+   "duration_s": 15.01,
+   "start_s": 0,
+   "transcript": "todas las tardes a la hora del té se acordaban siempre del loro y recordaban también cuánto le gustaba comer pan mojado en té con leche pobre pedrito nunca más lo verían porque había muerto"
+  },
+  {
+   "id": "10667_6706_000001",
+   "speaker_id": "10667",
+   "chapter_id": "6706",
+   "source_sha256": "fcdfe4a1f08a090e7346120865f19f17b9fcee01f84a9930cbaa7c7c0071c082",
+   "duration_s": 12.79,
+   "start_s": 15.01,
+   "transcript": "ahora bien en medio de esta felicidad sucedió que una tarde de lluvia salió por fin el sol después de cinco días de temporal y pedrito se puso a volar gritando qué lindo día lorito"
+  },
+  {
+   "id": "10667_6706_000002",
+   "speaker_id": "10667",
+   "chapter_id": "6706",
+   "source_sha256": "17a14bf3779d53dbb493f0ea0ee403a71797dda80d5a7d63076d965882cdea18",
+   "duration_s": 15.79,
+   "start_s": 27.8,
+   "transcript": "le gustaba también burlarse de las gallinas a las cuatro o cinco de la tarde que era la hora en que tomaban el té en la casa el loro entraba también en el comedor y se subía por el mantel a comer pan mojado en leche tenía locura por el té con leche"
+  },
+  {
+   "id": "10667_6706_000003",
+   "speaker_id": "10667",
+   "chapter_id": "6706",
+   "source_sha256": "07de56c20d3dac79f97c213326d58bbb0d10ec0ddb7b92450f5dd76cfa631a4f",
+   "duration_s": 15.46,
+   "start_s": 43.59,
+   "transcript": "vivieron en adelante muy contentos pero el loro no se olvidaba de lo que le había hecho el tigre y todas las tardes cuando entraba en el comedor para tomar el té se acercaba siempre a la piel del tigre tendida delante de la estufa y lo invitaba a tomar té con leche"
+  },
+  {
+   "id": "10667_6706_000004",
+   "speaker_id": "10667",
+   "chapter_id": "6706",
+   "source_sha256": "4f5759218005a144cafb1be1e93e55d5396665c5c14ad6c179c41160b2dcf037",
+   "duration_s": 12.95,
+   "start_s": 59.05,
+   "transcript": "pero pedrito no había muerto sino que continuaba en su cueva sin dejarse ver por nadie porque sentía mucha vergüenza de verse pelado como un ratón de noche bajaba a comer y subía enseguida"
+  },
+  {
+   "id": "10667_6706_000005",
+   "speaker_id": "10667",
+   "chapter_id": "6706",
+   "source_sha256": "0ade2c56286bc070ce64313f7686cd340c99d977038d71b040bfcc09a510cf1e",
+   "duration_s": 11.36,
+   "start_s": 72.0,
+   "transcript": "rica papa en casa repitió gritando cuanto podía más cerca no oigo respondió el tigre con su voz ronca"
+  },
+  {
+   "id": "10667_6706_000006",
+   "speaker_id": "10667",
+   "chapter_id": "6706",
+   "source_sha256": "99670a5dd09f0807fe51ce9cb761d074654fbe13d2ab91f9c65945a0d53de08e",
+   "duration_s": 16.06,
+   "start_s": 83.36,
+   "transcript": "y volviendo a entrar en la casa para tomar la escopeta emprendió junto con pedrito el viaje al paraguay convinieron en que cuando pedrito viera al tigre lo distraería charlando para que el hombre pudiera acercarse despacito con la escopeta y así pasó el loro"
+  },
+  {
+   "id": "10667_6706_000007",
+   "speaker_id": "10667",
+   "chapter_id": "6706",
+   "source_sha256": "10265363ec3a36b245278398a7e50bdabdc41bf2bbd9f6e34d0dfad6be56dc69",
+   "duration_s": 17.32,
+   "start_s": 99.42,
+   "transcript": "pero entretanto en el comedor todos extrañaban su ausencia dónde estará pedrito decían y llamaban pedrito rica papa pedrito té con leche pedrito pero pedrito no se movía de su cueva ni respondía nada mudo y quieto"
+  },
+  {
+   "id": "10667_6706_000008",
+   "speaker_id": "10667",
+   "chapter_id": "6706",
+   "source_sha256": "4d6d40f3ff74a27c529d08b289344fe349b1070438be281710985eb58778a6ee",
+   "duration_s": 13.44,
+   "start_s": 116.74,
+   "transcript": "y he aquí que de pronto vio brillar en el suelo a través de las ramas dos luces verdes como enormes bichos de luz qué será se dijo el loro"
+  },
+  {
+   "id": "10667_6706_000009",
+   "speaker_id": "10667",
+   "chapter_id": "6706",
+   "source_sha256": "2a1475a62757a38d9155db86f6fa2f5b589a08a966b5d5b9c4b81e5247fd70df",
+   "duration_s": 13.39,
+   "start_s": 130.18,
+   "transcript": "entonces vio que aquellas dos luces verdes eran los ojos de un tigre que estaba agachado mirándolo fijamente pero pedrito estaba tan contento con el lindo día que no tuvo ningún miedo"
+  },
+  {
+   "id": "10667_6706_000010",
+   "speaker_id": "10667",
+   "chapter_id": "6706",
+   "source_sha256": "da843d4952904f2143a70d75ee2fed1ad435acda5aac7f91ea2a5082e2012a11",
+   "duration_s": 16.01,
+   "start_s": 143.57,
+   "transcript": "rica pata la pata pedrito y volaba lejos hasta que vio debajo de él muy abajo el río paraná que parecía una lejana y ancha cinta blanca y siguió siguió volando hasta que se asentó por fin en un árbol a descansar"
+  },
+  {
+   "id": "97_567_000000",
+   "speaker_id": "97",
+   "chapter_id": "567",
+   "source_sha256": "308075ca576518a6306118ab1a6fb02854f07cad171a30d3b9f356f00ceade13",
+   "duration_s": 10.23,
+   "start_s": 159.58,
+   "transcript": "no fueron golpes dijo sancho sino que la peña tenía muchos picos y tropezones y que cada uno había hecho su cardenal"
+  },
+  {
+   "id": "97_567_000001",
+   "speaker_id": "97",
+   "chapter_id": "567",
+   "source_sha256": "15e5e06744ee1f3fd79c1e43a7baf20dcf6c8ec43c5daf15cffeaeb43035ccd1",
+   "duration_s": 18.02,
+   "start_s": 169.81,
+   "transcript": "esta gentil moza pues ayudó a la doncella y las dos hicieron una muy mala cama a don quijote en un camaranchón que en otros tiempos daba manifiestos indicios que había servido de pajar muchos años"
+  },
+  {
+   "id": "97_567_000002",
+   "speaker_id": "97",
+   "chapter_id": "567",
+   "source_sha256": "5c0157f17d4257a0dd6602538038994d6f2643d96274e5e5e0f22274f32a6efe",
+   "duration_s": 18.86,
+   "start_s": 187.83,
+   "transcript": "que a no mostrar que eran de lana por algunas roturas al tiento en la dureza semejaban de guijarro y dos sábanas hechas de cuero de adarga y una frazada cuyos hilos si se quisieran contar no se perdiera uno solo de la cuenta"
+  },
+  {
+   "id": "97_567_000003",
+   "speaker_id": "97",
+   "chapter_id": "567",
+   "source_sha256": "664b0261a8161ac8450a00f68a213ad48718730d7ba5c5efd79a7f16cf66f237",
+   "duration_s": 14.26,
+   "start_s": 206.69,
+   "transcript": "tenía el ventero por mujer a una no de la condición que suelen tener las de semejante trato porque naturalmente era caritativa y se dolía de las calamidades de sus prójimos"
+  },
+  {
+   "id": "97_567_000004",
+   "speaker_id": "97",
+   "chapter_id": "567",
+   "source_sha256": "aea4770c7cdfecba5edefc125e4ee39c4c7f4020cdc378c6b12462b28c367b34",
+   "duration_s": 18.55,
+   "start_s": 220.95,
+   "transcript": "y también le dijo haga vuestra merced señora de manera que queden algunas estopas que no faltará quien las haya menester que también me duelen a mí un poco los lomos desa manera respondió la ventera también debiste vos de caer"
+  },
+  {
+   "id": "97_567_000005",
+   "speaker_id": "97",
+   "chapter_id": "567",
+   "source_sha256": "99d95ca92236fb507938b302d1b5cb9de14e6b82b421d733440106cce873e35f",
+   "duration_s": 10.11,
+   "start_s": 239.5,
+   "transcript": "y como al bizmalle viese la ventera tan acardenalado a partes a don quijote dijo que aquello más parecían golpes que caída"
+  },
+  {
+   "id": "97_567_000006",
+   "speaker_id": "97",
+   "chapter_id": "567",
+   "source_sha256": "7bca4c7b6b636208a4cdc4a02873e9bd81d429204e31353d432008d42bfb6397",
+   "duration_s": 14.49,
+   "start_s": 249.61,
+   "transcript": "servía en la venta asimesmo una moza asturiana ancha de cara llana de cogote de nariz roma del un ojo tuerta y del otro no muy sana"
+  },
+  {
+   "id": "97_567_000007",
+   "speaker_id": "97",
+   "chapter_id": "567",
+   "source_sha256": "0eba0a046cc16b7d2dab170fc060e4f28c0abe6b45d443860aba52d22d462dd2",
+   "duration_s": 14.73,
+   "start_s": 264.1,
+   "transcript": "y así acudió luego a curar a don quijote y hizo que una hija suya doncella muchacha y de muy buen parecer la ayudase a curar a su huésped"
+  },
+  {
+   "id": "97_567_000008",
+   "speaker_id": "97",
+   "chapter_id": "567",
+   "source_sha256": "2b1232d5736aa36125cc9b23061790f83a2b79fb268a1fcd6ce8f95cad946a37",
+   "duration_s": 17.27,
+   "start_s": 278.83,
+   "transcript": "en la cual también alojaba un arriero que tenía su cama hecha un poco más allá de la de nuestro don quijote y aunque era de las enjalmas y mantas de sus machos hacía mucha ventaja a la de don quijote"
+  },
+  {
+   "id": "97_567_000009",
+   "speaker_id": "97",
+   "chapter_id": "567",
+   "source_sha256": "fb94808f4f529ca63f70716e1a6c0002f5ef45df00526f9ef3e5df131bdefe35",
+   "duration_s": 13.66,
+   "start_s": 296.1,
+   "transcript": "en esta maldita cama se acostó don quijote y luego la ventera y su hija le emplastaron de arriba abajo alumbrándoles maritornes que así se llamaba la asturiana"
+  }
+ ],
+ "stream_file": "mls-es-test-2spk-long.wav",
+ "stream_sha256": "0d754688dcc129a5d14546b73b0f5957cacfd28944bdadb78ec28f61808fef7a",
+ "stream_frames": 4956160,
+ "stream_duration_s": 309.76,
+ "reference": "todas las tardes a la hora del té se acordaban siempre del loro y recordaban también cuánto le gustaba comer pan mojado en té con leche pobre pedrito nunca más lo verían porque había muerto ahora bien en medio de esta felicidad sucedió que una tarde de lluvia salió por fin el sol después de cinco días de temporal y pedrito se puso a volar gritando qué lindo día lorito le gustaba también burlarse de las gallinas a las cuatro o cinco de la tarde que era la hora en que tomaban el té en la casa el loro entraba también en el comedor y se subía por el mantel a comer pan mojado en leche tenía locura por el té con leche vivieron en adelante muy contentos pero el loro no se olvidaba de lo que le había hecho el tigre y todas las tardes cuando entraba en el comedor para tomar el té se acercaba siempre a la piel del tigre tendida delante de la estufa y lo invitaba a tomar té con leche pero pedrito no había muerto sino que continuaba en su cueva sin dejarse ver por nadie porque sentía mucha vergüenza de verse pelado como un ratón de noche bajaba a comer y subía enseguida rica papa en casa repitió gritando cuanto podía más cerca no oigo respondió el tigre con su voz ronca y volviendo a entrar en la casa para tomar la escopeta emprendió junto con pedrito el viaje al paraguay convinieron en que cuando pedrito viera al tigre lo distraería charlando para que el hombre pudiera acercarse despacito con la escopeta y así pasó el loro pero entretanto en el comedor todos extrañaban su ausencia dónde estará pedrito decían y llamaban pedrito rica papa pedrito té con leche pedrito pero pedrito no se movía de su cueva ni respondía nada mudo y quieto y he aquí que de pronto vio brillar en el suelo a través de las ramas dos luces verdes como enormes bichos de luz qué será se dijo el loro entonces vio que aquellas dos luces verdes eran los ojos de un tigre que estaba agachado mirándolo fijamente pero pedrito estaba tan contento con el lindo día que no tuvo ningún miedo rica pata la pata pedrito y volaba lejos hasta que vio debajo de él muy abajo el río paraná que parecía una lejana y ancha cinta blanca y siguió siguió volando hasta que se asentó por fin en un árbol a descansar no fueron golpes dijo sancho sino que la peña tenía muchos picos y tropezones y que cada uno había hecho su cardenal esta gentil moza pues ayudó a la doncella y las dos hicieron una muy mala cama a don quijote en un camaranchón que en otros tiempos daba manifiestos indicios que había servido de pajar muchos años que a no mostrar que eran de lana por algunas roturas al tiento en la dureza semejaban de guijarro y dos sábanas hechas de cuero de adarga y una frazada cuyos hilos si se quisieran contar no se perdiera uno solo de la cuenta tenía el ventero por mujer a una no de la condición que suelen tener las de semejante trato porque naturalmente era caritativa y se dolía de las calamidades de sus prójimos y también le dijo haga vuestra merced señora de manera que queden algunas estopas que no faltará quien las haya menester que también me duelen a mí un poco los lomos desa manera respondió la ventera también debiste vos de caer y como al bizmalle viese la ventera tan acardenalado a partes a don quijote dijo que aquello más parecían golpes que caída servía en la venta asimesmo una moza asturiana ancha de cara llana de cogote de nariz roma del un ojo tuerta y del otro no muy sana y así acudió luego a curar a don quijote y hizo que una hija suya doncella muchacha y de muy buen parecer la ayudase a curar a su huésped en la cual también alojaba un arriero que tenía su cama hecha un poco más allá de la de nuestro don quijote y aunque era de las enjalmas y mantas de sus machos hacía mucha ventaja a la de don quijote en esta maldita cama se acostó don quijote y luego la ventera y su hija le emplastaron de arriba abajo alumbrándoles maritornes que así se llamaba la asturiana"
+}

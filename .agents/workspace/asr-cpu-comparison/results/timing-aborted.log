@@ -1,0 +1,6 @@
+baseline-en 1 0 0.3 64252 foreign 0.444 waited 0.0 discarded 0 {'en-ascii': 1.0}
+baseline-en 2 0 0.256 64368 foreign 0.337 waited 0.0 discarded 1 {'en-ascii': 1.0}
+baseline-en 3 0 0.286 64436 foreign 0.418 waited 0.0 discarded 2 {'en-ascii': 1.0}
+whispercpp-tiny.en-en 1 0 19.468 259680 foreign 27.99 waited 0.0 discarded 3 {'en-ascii': 0.117}
+whispercpp-tiny.en-en 2 0 21.57 259460 foreign 31.22 waited 0.0 discarded 3 {'en-ascii': 0.117}
+whispercpp-tiny.en-en 3 0 20.075 259684 foreign 28.551 waited 0.0 discarded 3 {'en-ascii': 0.117}
