@@ -1,0 +1,287 @@
+{
+  "models": [
+    {
+      "file": "ggml-tiny.en.bin",
+      "size_bytes": 77704715,
+      "sha256": "921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f",
+      "repetitions": [
+        {
+          "repetition": 1,
+          "exit_code": 0,
+          "wall_s": 8.755,
+          "max_rss_kib": 259604,
+          "user_s": 15.509,
+          "sys_s": 0.218,
+          "timings": {
+            "load_time_ms": 101.31,
+            "mel_time_ms": 180.15,
+            "sample_time_ms": 1346.09,
+            "encode_time_ms": 2041.43,
+            "decode_time_ms": 45.71,
+            "batchd_time_ms": 4563.13,
+            "prompt_time_ms": 356.87,
+            "total_time_ms": 8715.42
+          },
+          "rtf_processing": 0.1046,
+          "rtf_wall": 0.1063,
+          "segments": 18,
+          "last_segment_end_s": 81.78,
+          "segment_offsets_monotonic": true,
+          "text_sha256": "2128a4a2bc3ba4861b08c4d8546f3ef206edbee02e6ef1522d3b4f2ccd4a4ad7",
+          "error_rates": {
+            "substitutions": 20,
+            "deletions": 2,
+            "insertions": 0,
+            "reference_words": 188,
+            "wer": 0.117,
+            "cer": 0.0537
+          },
+          "transcript": "Nor is Mr. Quilter's manner less interesting than his matter.\nHe has grave doubts whether Sir Frederick Layton's work is really Greek after all, and\ncan discover in it but little of rocky Ithaca.\nLinnell's pictures are a sort of up-gards and atom paintings, and Mason's exquisite\nidles are as national as a jingo poem.\nMr. Burkett Foster's landscapes smile at one much in the same way that Mr. Carker used\nto flash his teeth.\nAnd Mr. John Collier gives his sitter a cheerful slap in the back, before he says, like\na shampooer and a Turkish bath.\nNext man, he laments most bitterly the divorce that has been made between decorative\nart and what we usually call pictures.\nSix a customary appeal to the last judgment and reminds us that in the great days of art\nMichelangelo was the furnishing upholsterer.\nThe little girl had been asleep, but she heard the wraps and opened the door.\nWhere is that?\nThe buzzers were triggered as muscles into complete relaxation.\nThe other voice snapped with a harsh urgency, clearly used to command.\nthe 20s, 10 seconds."
+        },
+        {
+          "repetition": 2,
+          "exit_code": 0,
+          "wall_s": 8.252,
+          "max_rss_kib": 259840,
+          "user_s": 14.781,
+          "sys_s": 0.212,
+          "timings": {
+            "load_time_ms": 124.62,
+            "mel_time_ms": 184.1,
+            "sample_time_ms": 1257.01,
+            "encode_time_ms": 2146.4,
+            "decode_time_ms": 44.12,
+            "batchd_time_ms": 4039.2,
+            "prompt_time_ms": 345.82,
+            "total_time_ms": 8216.51
+          },
+          "rtf_processing": 0.0983,
+          "rtf_wall": 0.1002,
+          "segments": 18,
+          "last_segment_end_s": 81.78,
+          "segment_offsets_monotonic": true,
+          "text_sha256": "2128a4a2bc3ba4861b08c4d8546f3ef206edbee02e6ef1522d3b4f2ccd4a4ad7",
+          "error_rates": {
+            "substitutions": 20,
+            "deletions": 2,
+            "insertions": 0,
+            "reference_words": 188,
+            "wer": 0.117,
+            "cer": 0.0537
+          },
+          "transcript": "Nor is Mr. Quilter's manner less interesting than his matter.\nHe has grave doubts whether Sir Frederick Layton's work is really Greek after all, and\ncan discover in it but little of rocky Ithaca.\nLinnell's pictures are a sort of up-gards and atom paintings, and Mason's exquisite\nidles are as national as a jingo poem.\nMr. Burkett Foster's landscapes smile at one much in the same way that Mr. Carker used\nto flash his teeth.\nAnd Mr. John Collier gives his sitter a cheerful slap in the back, before he says, like\na shampooer and a Turkish bath.\nNext man, he laments most bitterly the divorce that has been made between decorative\nart and what we usually call pictures.\nSix a customary appeal to the last judgment and reminds us that in the great days of art\nMichelangelo was the furnishing upholsterer.\nThe little girl had been asleep, but she heard the wraps and opened the door.\nWhere is that?\nThe buzzers were triggered as muscles into complete relaxation.\nThe other voice snapped with a harsh urgency, clearly used to command.\nthe 20s, 10 seconds."
+        },
+        {
+          "repetition": 3,
+          "exit_code": 0,
+          "wall_s": 8.421,
+          "max_rss_kib": 259724,
+          "user_s": 15.039,
+          "sys_s": 0.301,
+          "timings": {
+            "load_time_ms": 142.26,
+            "mel_time_ms": 224.96,
+            "sample_time_ms": 1278.86,
+            "encode_time_ms": 2266.26,
+            "decode_time_ms": 46.56,
+            "batchd_time_ms": 4031.66,
+            "prompt_time_ms": 317.07,
+            "total_time_ms": 8382.46
+          },
+          "rtf_processing": 0.1001,
+          "rtf_wall": 0.1023,
+          "segments": 18,
+          "last_segment_end_s": 81.78,
+          "segment_offsets_monotonic": true,
+          "text_sha256": "2128a4a2bc3ba4861b08c4d8546f3ef206edbee02e6ef1522d3b4f2ccd4a4ad7",
+          "error_rates": {
+            "substitutions": 20,
+            "deletions": 2,
+            "insertions": 0,
+            "reference_words": 188,
+            "wer": 0.117,
+            "cer": 0.0537
+          },
+          "transcript": "Nor is Mr. Quilter's manner less interesting than his matter.\nHe has grave doubts whether Sir Frederick Layton's work is really Greek after all, and\ncan discover in it but little of rocky Ithaca.\nLinnell's pictures are a sort of up-gards and atom paintings, and Mason's exquisite\nidles are as national as a jingo poem.\nMr. Burkett Foster's landscapes smile at one much in the same way that Mr. Carker used\nto flash his teeth.\nAnd Mr. John Collier gives his sitter a cheerful slap in the back, before he says, like\na shampooer and a Turkish bath.\nNext man, he laments most bitterly the divorce that has been made between decorative\nart and what we usually call pictures.\nSix a customary appeal to the last judgment and reminds us that in the great days of art\nMichelangelo was the furnishing upholsterer.\nThe little girl had been asleep, but she heard the wraps and opened the door.\nWhere is that?\nThe buzzers were triggered as muscles into complete relaxation.\nThe other voice snapped with a harsh urgency, clearly used to command.\nthe 20s, 10 seconds."
+        }
+      ],
+      "cancellation": [
+        {
+          "repetition": 1,
+          "exit_code": -2,
+          "wall_s": 3.014,
+          "signal": "SIGINT",
+          "sent_after_s": 3.004,
+          "exit_latency_s": 0.01,
+          "stdout_chars": 490
+        },
+        {
+          "repetition": 2,
+          "exit_code": -2,
+          "wall_s": 3.015,
+          "signal": "SIGINT",
+          "sent_after_s": 3.005,
+          "exit_latency_s": 0.01,
+          "stdout_chars": 490
+        },
+        {
+          "repetition": 3,
+          "exit_code": -2,
+          "wall_s": 3.013,
+          "signal": "SIGINT",
+          "sent_after_s": 3.001,
+          "exit_latency_s": 0.012,
+          "stdout_chars": 490
+        }
+      ]
+    },
+    {
+      "file": "ggml-base.en.bin",
+      "size_bytes": 147964211,
+      "sha256": "a03779c86df3323075f5e796cb2ce5029f00ec8869eee3fdfb897afe36c6d002",
+      "repetitions": [
+        {
+          "repetition": 1,
+          "exit_code": 0,
+          "wall_s": 15.122,
+          "max_rss_kib": 375564,
+          "user_s": 27.588,
+          "sys_s": 0.35,
+          "timings": {
+            "load_time_ms": 129.74,
+            "mel_time_ms": 167.8,
+            "sample_time_ms": 1237.77,
+            "encode_time_ms": 4624.74,
+            "decode_time_ms": 50.93,
+            "batchd_time_ms": 8140.63,
+            "prompt_time_ms": 637.12,
+            "total_time_ms": 15090.93
+          },
+          "rtf_processing": 0.1817,
+          "rtf_wall": 0.1837,
+          "segments": 17,
+          "last_segment_end_s": 81.78,
+          "segment_offsets_monotonic": true,
+          "text_sha256": "6dc378f5d40dfd121309e58c661214fbdfd227b7d8d3d1de9217b301591a4d56",
+          "error_rates": {
+            "substitutions": 18,
+            "deletions": 3,
+            "insertions": 0,
+            "reference_words": 188,
+            "wer": 0.1117,
+            "cer": 0.0537
+          },
+          "transcript": "Nor is Mr. Quilter's manner less interesting than his matter.\nHe has grave doubts whether Sir Frederick Layton's work is really Greek after all, and\ncan discover in it but little of rocky Ithaca.\nLynille's pictures are a sort of up-guards and atom paintings, and Mason's exquisite\nidols are as national as a jingo poem.\nMr. Birkett Foster's landscapes smile at one much in the same way that Mr. Carker used\nto flash his teeth.\nAnd Mr. John Collier gives his sitter a cheerful slap on the back, before he says, like a shampoo\nor a Turkish bath.\nNext man, he laments most bitterly the divorce that has been made between decorative art\nand what we usually call pictures, makes a customary appeal to the last judgment and\nreminds us that in the great days of art Michelangelo was the furnishing upholsteror.\nThe little girl had been asleep, but she heard the raps and opened the door.\nWhere is that?\nThe buzzers were triggered his muscles into complete relaxation.\nThe other voice snapped with a harsh urgency clearly used to command.\n20s, 10 seconds."
+        },
+        {
+          "repetition": 2,
+          "exit_code": 0,
+          "wall_s": 15.23,
+          "max_rss_kib": 375736,
+          "user_s": 27.461,
+          "sys_s": 0.35,
+          "timings": {
+            "load_time_ms": 135.51,
+            "mel_time_ms": 236.64,
+            "sample_time_ms": 1251.22,
+            "encode_time_ms": 4510.74,
+            "decode_time_ms": 44.58,
+            "batchd_time_ms": 8464.66,
+            "prompt_time_ms": 459.51,
+            "total_time_ms": 15198.67
+          },
+          "rtf_processing": 0.1829,
+          "rtf_wall": 0.185,
+          "segments": 17,
+          "last_segment_end_s": 81.78,
+          "segment_offsets_monotonic": true,
+          "text_sha256": "6dc378f5d40dfd121309e58c661214fbdfd227b7d8d3d1de9217b301591a4d56",
+          "error_rates": {
+            "substitutions": 18,
+            "deletions": 3,
+            "insertions": 0,
+            "reference_words": 188,
+            "wer": 0.1117,
+            "cer": 0.0537
+          },
+          "transcript": "Nor is Mr. Quilter's manner less interesting than his matter.\nHe has grave doubts whether Sir Frederick Layton's work is really Greek after all, and\ncan discover in it but little of rocky Ithaca.\nLynille's pictures are a sort of up-guards and atom paintings, and Mason's exquisite\nidols are as national as a jingo poem.\nMr. Birkett Foster's landscapes smile at one much in the same way that Mr. Carker used\nto flash his teeth.\nAnd Mr. John Collier gives his sitter a cheerful slap on the back, before he says, like a shampoo\nor a Turkish bath.\nNext man, he laments most bitterly the divorce that has been made between decorative art\nand what we usually call pictures, makes a customary appeal to the last judgment and\nreminds us that in the great days of art Michelangelo was the furnishing upholsteror.\nThe little girl had been asleep, but she heard the raps and opened the door.\nWhere is that?\nThe buzzers were triggered his muscles into complete relaxation.\nThe other voice snapped with a harsh urgency clearly used to command.\n20s, 10 seconds."
+        },
+        {
+          "repetition": 3,
+          "exit_code": 0,
+          "wall_s": 15.027,
+          "max_rss_kib": 375800,
+          "user_s": 27.356,
+          "sys_s": 0.39,
+          "timings": {
+            "load_time_ms": 139.5,
+            "mel_time_ms": 169.37,
+            "sample_time_ms": 1244.76,
+            "encode_time_ms": 4588.28,
+            "decode_time_ms": 47.3,
+            "batchd_time_ms": 8156.48,
+            "prompt_time_ms": 532.87,
+            "total_time_ms": 14986.28
+          },
+          "rtf_processing": 0.1803,
+          "rtf_wall": 0.1825,
+          "segments": 17,
+          "last_segment_end_s": 81.78,
+          "segment_offsets_monotonic": true,
+          "text_sha256": "6dc378f5d40dfd121309e58c661214fbdfd227b7d8d3d1de9217b301591a4d56",
+          "error_rates": {
+            "substitutions": 18,
+            "deletions": 3,
+            "insertions": 0,
+            "reference_words": 188,
+            "wer": 0.1117,
+            "cer": 0.0537
+          },
+          "transcript": "Nor is Mr. Quilter's manner less interesting than his matter.\nHe has grave doubts whether Sir Frederick Layton's work is really Greek after all, and\ncan discover in it but little of rocky Ithaca.\nLynille's pictures are a sort of up-guards and atom paintings, and Mason's exquisite\nidols are as national as a jingo poem.\nMr. Birkett Foster's landscapes smile at one much in the same way that Mr. Carker used\nto flash his teeth.\nAnd Mr. John Collier gives his sitter a cheerful slap on the back, before he says, like a shampoo\nor a Turkish bath.\nNext man, he laments most bitterly the divorce that has been made between decorative art\nand what we usually call pictures, makes a customary appeal to the last judgment and\nreminds us that in the great days of art Michelangelo was the furnishing upholsteror.\nThe little girl had been asleep, but she heard the raps and opened the door.\nWhere is that?\nThe buzzers were triggered his muscles into complete relaxation.\nThe other voice snapped with a harsh urgency clearly used to command.\n20s, 10 seconds."
+        }
+      ],
+      "cancellation": [
+        {
+          "repetition": 1,
+          "exit_code": -2,
+          "wall_s": 3.019,
+          "signal": "SIGINT",
+          "sent_after_s": 3.001,
+          "exit_latency_s": 0.018,
+          "stdout_chars": 0
+        },
+        {
+          "repetition": 2,
+          "exit_code": -2,
+          "wall_s": 3.021,
+          "signal": "SIGINT",
+          "sent_after_s": 3.001,
+          "exit_latency_s": 0.02,
+          "stdout_chars": 0
+        },
+        {
+          "repetition": 3,
+          "exit_code": -2,
+          "wall_s": 3.013,
+          "signal": "SIGINT",
+          "sent_after_s": 3.001,
+          "exit_latency_s": 0.012,
+          "stdout_chars": 0
+        }
+      ]
+    }
+  ],
+  "date_utc": "2026-11-29T02:38:31+00:00",
+  "system_info": "n_threads = 2 / 2 | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | OPENMP = 1 | REPACK = 1 |",
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 2,
+  "threads": 2,
+  "repetitions_per_model": 3,
+  "audio": {
+    "path_role": "concatenated stream (not versioned)",
+    "sha256": "052852e6cfea635451498cea71d3b6285719a9fa697656420e3a16d7459bcae9",
+    "duration_s": 82.335
+  },
+  "reference_normalization": "lowercase; hyphen -> space; drop every character except a-z, 0-9, apostrophe, space; collapse whitespace; no number expansion (a spelled-out reference vs a digit hypothesis counts as an error)"
+}
