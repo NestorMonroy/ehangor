@@ -1,0 +1,499 @@
+{
+  "record_format": 2,
+  "mechanism": "tools/verification/run_checks.py",
+  "command": [
+    "/tmp/ehangor/tools/verification/run_checks.py",
+    "--record",
+    "/tmp/closure143/closure-1-4-3-checks.json"
+  ],
+  "commit": "6e052e04910b72f1aa70f08bf2b969a0408a1f87",
+  "branch": "process/agent-development-reconciliation",
+  "worktree_clean": true,
+  "date_utc": "2026-11-30T11:50:48+00:00",
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "tools": {
+    "ruff": "0.17.6",
+    "mypy": "2.4.1",
+    "import-linter": "2.17",
+    "sphinx": "8.2.3",
+    "furo": "2025.9.25",
+    "pytest": "9.2.0"
+  },
+  "uv_lock_sha256": "9938a101ac8f4148a149baa26aeef3154e193917035d5309abbba9902bfb00ba",
+  "checks": [
+    {
+      "name": "format",
+      "commands": [
+        {
+          "command": [
+            "ruff",
+            "format",
+            "--check",
+            "."
+          ],
+          "exit_code": 0,
+          "seconds": 0.0
+        }
+      ],
+      "exit_code": 0,
+      "seconds": 0.0
+    },
+    {
+      "name": "lint",
+      "commands": [
+        {
+          "command": [
+            "ruff",
+            "check",
+            "."
+          ],
+          "exit_code": 0,
+          "seconds": 0.0
+        }
+      ],
+      "exit_code": 0,
+      "seconds": 0.0
+    },
+    {
+      "name": "types",
+      "commands": [
+        {
+          "command": [
+            "mypy"
+          ],
+          "exit_code": 0,
+          "seconds": 0.3
+        }
+      ],
+      "exit_code": 0,
+      "seconds": 0.3
+    },
+    {
+      "name": "architecture",
+      "commands": [
+        {
+          "command": [
+            "lint-imports"
+          ],
+          "exit_code": 0,
+          "seconds": 0.2
+        }
+      ],
+      "exit_code": 0,
+      "seconds": 0.2
+    },
+    {
+      "name": "requirements",
+      "commands": [
+        {
+          "command": [
+            "/tmp/ehangor/.venv/bin/python3",
+            "-m",
+            "tools.requirements.check_requirements_model"
+          ],
+          "exit_code": 0,
+          "seconds": 4.4
+        },
+        {
+          "command": [
+            "/tmp/ehangor/.venv/bin/python3",
+            "-m",
+            "tools.governance.check_compliance"
+          ],
+          "exit_code": 0,
+          "seconds": 2.6
+        },
+        {
+          "command": [
+            "/tmp/ehangor/.venv/bin/python3",
+            "-m",
+            "tools.governance.check_agent_workspace",
+            "--git"
+          ],
+          "exit_code": 0,
+          "seconds": 0.3
+        }
+      ],
+      "exit_code": 0,
+      "seconds": 7.3
+    },
+    {
+      "name": "docs",
+      "commands": [
+        {
+          "command": [
+            "/tmp/ehangor/.venv/bin/python3",
+            "-m",
+            "tools.documentation.check_links"
+          ],
+          "exit_code": 0,
+          "seconds": 27.7
+        },
+        {
+          "command": [
+            "/tmp/ehangor/.venv/bin/python3",
+            "-m",
+            "tools.documentation.document_disposition",
+            "--data",
+            "doc/engineering/document-disposition.csv",
+            "--check-output",
+            "doc/engineering/document-disposition.rst"
+          ],
+          "exit_code": 0,
+          "seconds": 28.6
+        },
+        {
+          "command": [
+            "/tmp/ehangor/.venv/bin/python3",
+            "-m",
+            "tools.documentation.check_report_identity",
+            "--root",
+            "doc"
+          ],
+          "exit_code": 0,
+          "seconds": 0.1
+        },
+        {
+          "command": [
+            "/tmp/ehangor/.venv/bin/python3",
+            "-m",
+            "tools.documentation.diagrams.check_diagrams",
+            "--root",
+            "doc"
+          ],
+          "exit_code": 0,
+          "seconds": 0.1
+        },
+        {
+          "command": [
+            "sphinx-build",
+            "-E",
+            "-W",
+            "--keep-going",
+            "-q",
+            "-b",
+            "html",
+            "doc",
+            "doc/_build/html"
+          ],
+          "exit_code": 0,
+          "seconds": 80.2
+        }
+      ],
+      "exit_code": 0,
+      "seconds": 136.6
+    },
+    {
+      "name": "tests",
+      "commands": [
+        {
+          "command": [
+            "pytest",
+            "--population-summary=/tmp/tmpjlocygdn/populations.json"
+          ],
+          "exit_code": 0,
+          "seconds": 255.7
+        }
+      ],
+      "exit_code": 0,
+      "seconds": 255.7
+    }
+  ],
+  "not_run": [],
+  "tests": {
+    "arguments": [
+      "--population-summary=/tmp/tmpjlocygdn/populations.json"
+    ],
+    "markexpr": "not windows and not network",
+    "keywordexpr": "",
+    "exit_status": 0,
+    "rule": "primary population by test file directory (tests/populations.py)",
+    "totals": {
+      "passed": 1180,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "deselected": 16,
+      "total": 1196
+    },
+    "populations": {
+      "product": {
+        "passed": 554,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 15,
+        "total": 569
+      },
+      "verifiers": {
+        "passed": 117,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "total": 117
+      },
+      "governance": {
+        "passed": 239,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "total": 239
+      },
+      "documentation": {
+        "passed": 222,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 1,
+        "total": 223
+      },
+      "tools": {
+        "passed": 24,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "total": 24
+      },
+      "test-infrastructure": {
+        "passed": 24,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "total": 24
+      }
+    },
+    "areas": {
+      "command_line": {
+        "passed": 90,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 1,
+        "total": 91
+      },
+      "configuration": {
+        "passed": 15,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "total": 15
+      },
+      "dependency_rules": {
+        "passed": 5,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "total": 5
+      },
+      "diagnostics": {
+        "passed": 8,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "total": 8
+      },
+      "documentation": {
+        "passed": 21,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "total": 21
+      },
+      "ffmpeg_discovery": {
+        "passed": 21,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 4,
+        "total": 25
+      },
+      "job_queue": {
+        "passed": 83,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "total": 83
+      },
+      "job_storage": {
+        "passed": 52,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "total": 52
+      },
+      "jobs": {
+        "passed": 152,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "total": 152
+      },
+      "media_extraction": {
+        "passed": 108,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 6,
+        "total": 114
+      },
+      "scripts": {
+        "passed": 17,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "total": 17
+      },
+      "tests": {
+        "passed": 24,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "total": 24
+      },
+      "tools/documentation": {
+        "passed": 201,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 1,
+        "total": 202
+      },
+      "tools/governance": {
+        "passed": 210,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "total": 210
+      },
+      "tools/repository": {
+        "passed": 29,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "total": 29
+      },
+      "tools/requirements": {
+        "passed": 104,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "total": 104
+      },
+      "tools/research": {
+        "passed": 7,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "total": 7
+      },
+      "tools/verification": {
+        "passed": 8,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "total": 8
+      },
+      "workers": {
+        "passed": 25,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 4,
+        "total": 29
+      }
+    },
+    "deselected_by_condition": {
+      "windows": {
+        "product": 10
+      },
+      "network": {
+        "product": 5,
+        "documentation": 1
+      }
+    },
+    "dependencies": {
+      "ffmpeg": {
+        "passed": 8,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 4,
+        "total": 12
+      }
+    }
+  },
+  "exit_code": 0
+}

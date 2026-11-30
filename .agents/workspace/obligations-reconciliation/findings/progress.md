@@ -259,3 +259,39 @@ publicados, contra `common.md` §4). Los decide la coordinación.
   código 0. Salida de Sphinx borrada, vista restaurada, `git status` limpio.
 - `check_compliance` OK (1219); `check_agent_workspace --git`: 45 carpetas,
   757 artefactos, 0 problemas.
+
+# Fase final — rama `ws/obligations-final` desde `6e052e0`
+
+Encargo: actualizar 06a, 89, 90, 91, 193, 207, 212, 213, 214, 227, 230 y
+231 con los hechos de cierre; la coordinación acepta los veredictos de
+I143-82, I143-202 e I143-211b.
+
+## Hito 6 — filas de cierre
+
+- Leído: `/tmp/w143-oblig-facts/closure-1-4-3-checks.json` y
+  `closure-1-4-3-clean-clone.json` (ambos `run_checks --record` sobre
+  `6e052e0`, árbol limpio, siete gates 0, 1196 / 1180 / 0 / 16); los
+  directorios ocultos del clon, los 1488 archivos, `uv sync`,
+  `ehangor --version`, hooks y `acquire_ffmpeg` constan solo en el mensaje
+  del coordinador (no en el JSON) y la matriz lo dice.
+- `integration-consistency/results/integration-line-5d15513-ff35a4a.tsv`:
+  30 commits, 27 pasan (Ejecutado: recuento); fallan `2d0082b`, `065758e`
+  (enlaces) y `00f213b` (workspace, INC6).
+- Vista de disposición en `5d15513..6e052e0`: 28 commits, 25
+  *first-parent* y 3 de `ws/semantic-document-identity` (Ejecutado).
+- `main` = `origin/main` = `2409ffe`; `develop` = `origin/develop` =
+  `5d15513` (Ejecutado).
+- I143-91 `PARTIAL` («Diferida deliberadamente»): cumple detectar
+  integraciones incompletas y delimitar la regeneración, pero 3 de 30
+  configuraciones integradas no cumplieron su contrato y dependieron de una
+  corrección posterior (§91, criterios 4 y 5). I143-89, igual.
+- Resultado: 112 `SATISFIED`, 9 `PARTIAL`, 3 `PENDING`, 5
+  `NOT_VERIFIED`, 4 `NONCOMPLIANT`; `check_compliance` OK (1219).
+
+## Frontera (fase final)
+
+- Pendiente de la coordinación: I143-214, I143-230 e I143-231 se
+  verifican al reanudar en la ejecución siguiente. Las filas 12, 19, 76,
+  80, 81, 165 y 200 siguen con «Pendiente de la instrucción actual»; si no
+  se resuelven antes de publicar, la coordinación debe decidir su clase
+  (por ejemplo, diferirlas con fundamento en la frontera, §16.4).

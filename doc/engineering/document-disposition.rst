@@ -80,7 +80,7 @@ Qué se hace con cada autoridad afectada por la 1.1.1, sin sustituciones destruc
 
 .. document-disposition:start
 
-Archivos: **309**.
+Archivos: **311**.
 
 .. list-table::
    :header-rows: 1
@@ -141,8 +141,8 @@ Archivos: **309**.
      - 0
      - 2
    * - quality
-     - 44
-     - 19
+     - 46
+     - 21
      - 24
      - 0
      - 1
@@ -159,8 +159,8 @@ Archivos: **309**.
      - 0
      - 2
    * - **Total**
-     - **309**
-     - 83
+     - **311**
+     - 85
      - 180
      - 30
      - 16
@@ -3091,6 +3091,34 @@ Archivos: **309**.
      - 0
      - ``PRESERVE``
      - ``doc/quality/experiments/closure-1-4-2-clean-clone.json``
+     - ``NONE``
+     - Evidencia estructurada; no se edita
+     - Ninguno
+     - Registro de ``run_checks --record``
+   * - ``quality/experiments/closure-1-4-3-checks.json``
+     - Siete verificaciones de la configuración candidata de la 1.4.3 (1.4.3 §212 y §213)
+     - Evidencia
+     - JSON
+     - Medido sobre ``6e052e0`` (1.4.3)
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/quality/experiments/closure-1-4-3-checks.json``
+     - ``NONE``
+     - Evidencia estructurada; no se edita
+     - Ninguno
+     - Registro de ``run_checks --record``
+   * - ``quality/experiments/closure-1-4-3-clean-clone.json``
+     - Siete verificaciones desde un clon limpio de la candidata con Thyrox, las referencias y los experimentos ocultos (1.4.3 §203, §206 y §213)
+     - Evidencia
+     - JSON
+     - Medido sobre ``6e052e0`` (1.4.3)
+     - —
+     - 0
+     - 0
+     - ``PRESERVE``
+     - ``doc/quality/experiments/closure-1-4-3-clean-clone.json``
      - ``NONE``
      - Evidencia estructurada; no se edita
      - Ninguno
