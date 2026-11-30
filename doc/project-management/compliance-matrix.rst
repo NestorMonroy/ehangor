@@ -331,11 +331,11 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Dependencias externas
      - 3
      - 3
-     - 2
+     - 3
      - 0
      - 0
-     - 1
-     - ``PENDING``
+     - 0
+     - ``SATISFIED``
    * - Pruebas
      - 12
      - 12
@@ -347,11 +347,11 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Gates
      - 5
      - 5
-     - 4
+     - 5
      - 0
      - 0
-     - 1
-     - ``PENDING``
+     - 0
+     - ``SATISFIED``
    * - Hooks
      - 2
      - 2
@@ -435,11 +435,11 @@ Calculada a partir del §4 con ``uv run python -m tools.governance.check_complia
    * - Sphinx
      - 17
      - 17
-     - 16
+     - 17
      - 0
      - 0
-     - 1
-     - ``PENDING``
+     - 0
+     - ``SATISFIED``
    * - Gestión de configuración
      - 52
      - 52
@@ -593,18 +593,18 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - 1.4.2
      - 104
-     - 88
+     - 91
      - 0
-     - 9
+     - 6
      - 0
      - 7
      - 0
      - 0
    * - Total
      - 1086
-     - 972
+     - 975
      - 27
-     - 10
+     - 7
      - 1
      - 70
      - 6
@@ -625,9 +625,9 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - ``NOT_APPLICABLE``
    * - Vigente sin cambios
      - 1074
-     - 964
+     - 967
      - 27
-     - 10
+     - 7
      - 1
      - 67
      - 5
@@ -693,18 +693,18 @@ Calculadas con la misma orden a partir del §4, del §4.2 y del §4.3 (1.2.1, §
      - 0
    * - Implícitos, uno por obligación (1055 obligaciones)
      - 1055
-     - 962
+     - 965
      - 7
-     - 10
+     - 7
      - 1
      - 70
      - 5
      - 0
    * - Total
      - 1130
-     - 1011
+     - 1014
      - 11
-     - 31
+     - 28
      - 1
      - 70
      - 6
@@ -9315,25 +9315,25 @@ Una fila por obligación individual (§1). La columna «Procedencia» da el apar
      - Actividad
      - Verificación técnica con los siete mecanismos vigentes, sin desactivarlos ni modificar pruebas para ocultar errores, corrigiendo las regresiones y distinguiendo errores preexistentes, restricciones externas y errores nuevos
      - Gates
-     - ``PENDING``
-     - En ``dd03102``: format, lint, types, architecture y requirements en código 0; ``docs`` falla por las dos filas de disposición no integradas (I142-151b) y ``tests`` no se ejecuta por parada en el primer error
-     - Pendiente de la instrucción actual: siete verificaciones sobre la configuración final con árbol limpio, con su registro
+     - ``SATISFIED``
+     - Siete verificaciones sobre la candidata ``81ce94b`` con árbol limpio (:download:`closure-1-4-2-checks.json <../quality/experiments/closure-1-4-2-checks.json>`): 1158 recogidas, 1142 satisfactorias, 0 fallidas, 0 errores, 0 omitidas, 16 deseleccionadas; ningún mecanismo desactivado ni prueba modificada (``tests/`` y ``tools/`` sin cambios desde ``3a96c90``)
+     - —
    * - I142-170
      - 1.4.2, §170
      - Actividad
      - Verificación documental (Sphinx, advertencias, referencias, índices, identidades, tablas, PlantUML, integridad de autoridades, trazabilidad, inventario, disposición de referencias, sin duplicaciones) sin convertirla en un proyecto de infraestructura
      - Sphinx
-     - ``PENDING``
+     - ``SATISFIED``
+     - Gate ``docs`` de la candidata en código 0 en los dos registros (enlaces, disposición con ``--check-output``, identidad de informes, PlantUML y ``sphinx-build -W``); inventario y disposición coherentes (306 filas antes del commit de evidencia)
      - —
-     - Pendiente de la instrucción actual: gate ``docs`` y comprobación del inventario y de la disposición sobre la configuración final
    * - I142-171
      - 1.4.2, §171
      - Restricción
      - La configuración resultante no depende de clones de ``/tmp/``, entornos experimentales, componentes privados, modelos descargados, Thyrox, kaupamex-docs ni referencias metodológicas no distribuidas, y la documentación conserva el conocimiento aunque desaparezcan
      - Dependencias externas
-     - ``PENDING``
-     - En ``dd03102``: ningún cambio fuera de ``doc/``; las investigaciones conservan commit, ruta, línea y símbolo de lo citado y la evidencia experimental tiene procedencia y SHA-256 (:download:`asr-cpu-comparison.json <../quality/experiments/asr-cpu-comparison.json>`)
-     - Pendiente de la instrucción actual: verificación sobre la configuración final con las referencias temporales ocultas
+     - ``SATISFIED``
+     - Clon limpio de la candidata con Thyrox, kaupamex-docs, Sphinx, el predecesor, ``/tmp/ref142`` y ``/tmp/exp142`` ocultos (:download:`closure-1-4-2-clean-clone.json <../quality/experiments/closure-1-4-2-clean-clone.json>`): siete verificaciones con código 0; la documentación conserva commit, árbol, ruta, línea, licencia y SHA-256 de lo citado
+     - —
    * - I142-172a
      - 1.4.2, §172
      - Restricción
