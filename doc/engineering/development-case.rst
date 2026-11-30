@@ -178,11 +178,11 @@ Estado documentado el 2026-11-30 (cada fila remite a su autoridad; la columna «
    * - Diseño
      - Diseño implementado (Partes 1 y 2) del alcance heredado; diseño objetivo (Parte 3) con contratos propuestos; ADR-0032 aceptada en su orientación, ADR-0033 a ADR-0035 propuestas u orientación aceptada
      - :doc:`Arquitectura </architecture/index>`; :doc:`índice de ADR </architecture/decisions/index>`
-     - Construcción para el alcance heredado; Elaboración para el objetivo
+     - Elaboración (E2) para el alcance heredado: diseño implementado, con el hito de arquitectura del ciclo de vida pendiente de la campaña de Windows; Elaboración para el objetivo
    * - Implementación
      - Solo el alcance heredado; E3 planificada y no autorizada
      - :doc:`Plan de E3 </project-management/iteration-plan-e3>`
-     - Construcción solo dentro del alcance heredado
+     - Elaboración (E2) con implementación hecha, solo dentro del alcance heredado: incluye UC-07 a UC-10, adelantados de Construcción a E2 (ajuste de 2026-11-25, §1); ninguna iteración se declara de Construcción (los planes de E1 y E2 declaran Elaboración; el de E3 no declara fase y su ejecución no está autorizada)
    * - Cualificación
      - Verificación de desarrollo en Linux superada; validación en Windows pendiente; nada de la visión ampliada cualificado
      - :doc:`Plan de E2 </project-management/iteration-plan-e2>`; investigaciones
